@@ -1,11 +1,12 @@
 // THE NIGHT'S ENDINGS BY THE PLAYER'S OWN HANDS AND PRESSES (the lead's B8279 and B8280, Dec 16, 2026: "cover
 // all-in/bust/keys from actual player presses ... all mixed with shop purchases, cash, returns, hand over and
-// another night"). Four nights in one process, each on the real engine and the real systems, the player's every
+// another night"). Five nights in one process, each on the real engine and the real systems, the player's every
 // move made by the hand scripts of src/hands/player-script.ts (the wrists and grips a controller gives, read by
 // the real move reader) and every purchase by a press of the menu ("shop.buy:"). No move is given to the game
 // by name. Every reading is in ticks or counts.
 //   CALL    seed 1987: three things bought, four stacks thrown at Vince, two thrown off the table, three stacks
 //           pushed too many, hands over, all in, out of money, the keys offered and staked by his left hand.
+//   OVERLAP Same, but Sal takes the price of the ball before the fourth grip of the push.
 //   SHOP    seed 7, with the memory CALL left: five things bought until he has nothing, two more refused, all in
 //           by spending, out of money, the keys kept until the hold runs out.
 //   LEAVE   seed 3, with the memory SHOP left: one thing bought, his roll thrown at Sal, then the watch and its
@@ -70,6 +71,9 @@ interface Plan {
   leavesAfter?: number;
 }
 interface Played {
+  /** Actual new left-hand grips between the overbet decision and its first refund, not the plan. */
+  grips: string[];
+  beforePush?: { game: number; felt: number };
   events: GameEvent[];
   endTick: number;
   over: boolean;
@@ -121,6 +125,7 @@ const play = (p: Plan): Played => {
       const loose = tablePort.playerMoney(world).filter((m) => !m.pastLine && m.units === 1).length - owedOf(world);
       if (loose < view.betStacks + p.over) return undefined;
       overDone = true;
+      out.beforePush = { game: view.seats.You.stacks, felt: tableOf(world)[0] - owedOf(world) };
       return { do: "push_stacks", stacks: view.betStacks + p.over };
     },
   });
@@ -136,7 +141,7 @@ const play = (p: Plan): Played => {
   } as unknown as InputSource);
   const referee = new Referee(gameNumbers(config));
   const events: GameEvent[] = [];
-  const out: Played = { events, endTick: -1, over: false, apart: 0, apartRun: 0, notWhole: 0, thrown: [], shop: [], plans: [], notScripted: [], owedLeft: 0, takes: [], takenBack: [], refund: null, spentAfter: 0, memoryAfter: world.talk.memory, problems: referee.problems, last: { game: [], table: [] }, stakedByTest: -1, leftAt: -1 };
+  const out: Played = { events, grips: [], endTick: -1, over: false, apart: 0, apartRun: 0, notWhole: 0, thrown: [], shop: [], plans: [], notScripted: [], owedLeft: 0, takes: [], takenBack: [], refund: null, spentAfter: 0, memoryAfter: world.talk.memory, problems: referee.problems, last: { game: [], table: [] }, stakedByTest: -1, leftAt: -1 };
   const eyes = tablePort.layout(world).menEyes;
   let whole = -1;
   let run = 0;
@@ -148,7 +153,11 @@ const play = (p: Plan): Played => {
   let pastWas: { id: string; units: number }[] = [];
   const thing = (id: string) => world.things.list.find((t) => t.id === id);
   const counted = (id: string) => SEATS.some((s) => moneyOf(world.things, s).some((t) => t.id === id)) || potOf(world.things).some((t) => t.id === id);
+  let lastGrip: string | null = null;
   const read = () => {
+    const grip = world.hands.left.holds;
+    if (overDone && !out.refund && grip && grip !== lastGrip && thing(grip)?.kind === "stack" && thing(grip)?.heldBy === "left") out.grips.push(grip);
+    lastGrip = grip;
     // The table's takes: a take stays written until the next; each is read once, by its own tick and row.
     for (const t of world.things.owedTakes ?? []) {
       if (out.takes.some((x) => x.tick === t.tick && x.n === t.n)) continue;
@@ -280,11 +289,14 @@ const say = (name: string, o: Played) =>
     `MEASURED ${name}: ended on tick ${o.endTick} (${of(o, "night_ended")[0]?.reason ?? "not ended"}), hands over ${of(o, "hand_ended").length}; spends ${spends(o).join(", ")}; all in ${of(o, "player_all_in").map((e) => `${e.by} at ${e.tick}`).join(", ") || "none"}; keys offered ${of(o, "keys_offered").map((e) => e.tick).join(", ") || "never"}, staked ${of(o, "keys_staked").map((e) => e.tick).join(", ") || "never"}${o.stakedByTest >= 0 ? ` (his hand set out on ${o.stakedByTest})` : ""}, won ${of(o, "keys_won").length}, lost ${of(o, "keys_lost").length}, kept ${of(o, "keys_kept").length}; felt apart from the game's count and what is owed on ${o.apart} ticks, the longest run ${o.apartRun}; ticks the felt's money was not whole ${o.notWhole}; owed at the end ${o.owedLeft}; at the end the game ${o.last.game.join("/")}, the felt ${o.last.table.join("/")}; throws ${o.thrown.map((t) => `${t.id} at ${t.to} +${t.tick}: ${t.hit ? `hit ${t.hit.on} ${t.hit.tick}` : "no hit"}${t.spend !== null ? `, spend ${t.spend}` : ""}${t.back !== null ? `, back ${t.back}` : ""}`).join("; ") || "none"}; refused moves ${of(o, "move_refused").map((e) => `${e.tried} ${e.reason}`).join(", ") || "none"}; referee ${o.problems.length}`,
   );
 
-const nights: { call?: Played; shop?: Played; leave?: Played; again?: Played } = {};
+const nights: { call?: Played; overlap?: Played; shop?: Played; leave?: Played; again?: Played } = {};
+const callWithBallAt = (tick: number) => play({ seed: 1987, buys: { 200: "shop.buy:beer", [tick]: "shop.buy:ball", 4000: "shop.buy:darts" }, throws: ["Vince", "Vince", "off", "Vince", "Vince", "off"], stakes: true, over: 3 });
 const SHOP_BUYS = { 200: "shop.buy:boombox", 700: "shop.buy:camera", 1200: "shop.buy:extinguisher", 1700: "shop.buy:clippers", 2200: "shop.buy:tonic", 2700: "shop.buy:beer", 3200: "shop.buy:dice" };
 
 beforeAll(() => {
-  nights.call = play({ seed: 1987, buys: { 200: "shop.buy:beer", 2500: "shop.buy:ball", 4000: "shop.buy:darts" }, throws: ["Vince", "Vince", "off", "Vince", "Vince", "off"], stakes: true, over: 3 });
+  // At 2500 the price takes the fourth intended stack; at 3200 all four have crossed and the three are home.
+  nights.call = callWithBallAt(3200);
+  nights.overlap = callWithBallAt(2500);
   nights.shop = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [], keeps: true });
   nights.leave = play({ seed: 3, memory: nights.shop.memoryAfter, buys: { 200: "shop.buy:peanuts" }, throws: [], roll: "Sal", leavesAfter: 1 });
   nights.again = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [], keeps: true });
@@ -294,7 +306,7 @@ beforeAll(() => {
 }, 900_000);
 
 describe("every night here: the hands had a script for every move, the game's rules held, the felt kept the money", () => {
-  for (const name of ["call", "shop", "leave", "again"] as const) {
+  for (const name of ["call", "overlap", "shop", "leave", "again"] as const) {
     test(name, () => {
       const o = nights[name]!;
       expect(o.over, "the night is over").toBe(true);
@@ -345,6 +357,29 @@ describe("CALL: purchases, cash thrown, returns, hands over, all in by a call, t
     for (const what of ["buy.beer", "buy.ball", "buy.darts"]) expect(o.shop.filter((e) => e === what).length, what).toBe(1);
   });
 
+  test("the ball price is collected during the push: three actual grips, one bet and two home", () => {
+    const o = nights.overlap!;
+    const r = o.refund!;
+    const paid = of(o, "money_spent").filter((e) => e.what === "ball");
+    const takes = o.takes.filter((t) => t.what === "ball");
+    console.log("MEASURED OVERLAP", o.beforePush, o.grips, takes, r);
+    expect(paid.map((e) => [e.to, e.stacks])).toEqual([["house", 1]]);
+    expect(takes.map((t) => [t.hand, t.spent, t.things.length, t.left])).toEqual([["Sal", paid[0].tick, 1, 0]]);
+    expect(takes[0].tick).toBeLessThan(r.tick);
+    expect(o.grips).toHaveLength(3);
+    expect(new Set([...o.grips, ...takes[0].things]).size).toBe(4);
+    expect(r.pushed.map((m) => m.id).sort()).toEqual([...o.grips].sort());
+    expect([r.bet, r.slidBack, r.pot.length, r.back.length]).toEqual([1, 2, 1, 2]);
+    expect([...r.pot, ...r.back].sort()).toEqual([...o.grips].sort());
+    expect(r.home).not.toBeNull();
+    expect(r.home!).toBeLessThan(of(o, "move").find((e) => e.seat === "You" && e.tick > r.tick)!.tick);
+    expect(of(o, "move_refused").filter((e) => e.tried === "push_stacks")).toEqual([]);
+    const start = o.beforePush!;
+    expect(start.felt).toBe(start.game);
+    expect([r.gameBefore, r.feltBefore]).toEqual([start.game - 1, start.game - 1]);
+    expect([r.gameAfter, r.feltAfter]).toEqual([start.game - 2, start.game - 2]);
+  });
+
   test("three stacks pushed too many are named slid back on the move itself, with no refusal", () => {
     const o = nights.call!;
     const over = of(o, "move").filter((e) => e.seat === "You" && e.stacksSlidBack > 0);
@@ -353,6 +388,8 @@ describe("CALL: purchases, cash thrown, returns, hands over, all in by a call, t
     expect(of(o, "move_refused").filter((e) => e.tried === "push_stacks")).toEqual([]);
     // The three come back to his side, thing by thing, before his next move.
     const r = o.refund!;
+    expect(o.grips).toHaveLength(4);
+    expect(r.pushed.map((m) => m.id).sort()).toEqual([...o.grips].sort());
     const next = of(o, "move").find((e) => e.seat === "You" && e.tick > r.tick);
     const units = (ids: string[]) => r.pushed.filter((m) => ids.includes(m.id)).reduce((a, m) => a + m.units, 0);
     console.log(`MEASURED CALL, the three slid back: on tick ${r.tick} past his line ${r.pushed.map((m) => `${m.id} ${m.units}`).join(", ")}; the pot took ${r.pot.join(", ") || "none"}; sent back ${r.back.join(", ") || "none"}; all of them asleep on his side ${r.home === null ? "never" : `${r.home - r.tick} ticks after the move`}; his money by the game ${r.gameBefore} then ${r.gameAfter}, on the felt less owed ${r.feltBefore} then ${r.feltAfter}; his next move on tick ${next?.tick ?? "none"}`);
