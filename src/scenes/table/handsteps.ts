@@ -704,7 +704,10 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
   for (const t of list) {
     if (!t || !t.data || typeof t.data.mvSeat !== "string") continue;
     const first = Number(t.data.mvFirst);
-    if (tick - first > STAMP_KEPT_SECONDS * tickHz) {
+    // (A stack held back for a roll still left in the player's hand keeps its stamp however long he holds it, B9302.
+    // MEASURED before, EVADE_UP=99999, break 6145: the stamp was taken off here on +1201 with the roll in his hand
+    // and all five went to his piles with no stamp and no hand; three of them were then taken as a price.)
+    if (tick - first > STAMP_KEPT_SECONDS * tickHz && !(typeof t.data.mvHold === "number" && rollNotHandedOver(list, t.data.mvHold))) {
       unstampMove(t);
       continue;
     }
