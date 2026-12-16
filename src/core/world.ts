@@ -1309,6 +1309,8 @@ export interface Page {
   sitDown(options?: { headset?: boolean }): Promise<{ seed: number; nightNumber: number; sessionRefused?: boolean }>;
   /** The night is over or the player left: back to the page. */
   standUp(): void;
+  /** The farewell is over and the live room has finished dimming. */
+  readyForLobby?(): boolean;
   /**
    * The engine tells the page that a headset session has ended: by the headset's own button, because the
    * browser took it away, or because the night ended in it. The player has stood up and the ticks have

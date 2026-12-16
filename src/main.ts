@@ -31,7 +31,7 @@ import { wordTimesList } from "./capture/wordtimes";
 import { useWordlessStarts } from "./faces/laugh-sound";
 import { useWordTimes } from "./talk/captions";
 import { LINE } from "./talk/data";
-import { mouseTakesKey } from "./hands/sources/mouse";
+import { mouseKeys, mouseTakesKey } from "./hands/sources/mouse";
 import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
 import { waitForButtonLines } from "./ui/page/button-decode";
 import { faceViewerLoader, mountFace, readFaceAsk } from "./ui/faceview";
@@ -212,6 +212,8 @@ const makeStage = (): Api => {
         return !!a && a !== document.body && a !== canvas && /^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(a.tagName);
       };
       const held = new Set<string>();
+      const leanCodes = mouseKeys.keys.find(k => k.do === "lean")!.codes;
+      let shiftedLean: string | null = null;
       window.addEventListener("keydown", (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey || !api.seated() || !world) return;
         if (e.code === "Backquote" && !e.repeat && !focused()) {
@@ -223,7 +225,10 @@ const makeStage = (): Api => {
         if (mode === "live" && mouseTakesKey(world, e.code, focused())) {
           // A key of the mouse hands: the page's own doing of it (Tab moving the focus, Space scrolling) is stopped.
           e.preventDefault();
-          if (!e.repeat && api.mouse({ type: "key", code: e.code, down: true })) held.add(e.code);
+          if (!e.repeat && api.mouse({ type: "key", code: e.code, down: true, shift: e.shiftKey })) {
+            held.add(e.code);
+            if (e.shiftKey && leanCodes.includes(e.code)) shiftedLean = e.code;
+          }
           return;
         }
         if (e.repeat || focused()) return;
@@ -231,7 +236,11 @@ const makeStage = (): Api => {
         if (move) api.press(`move:${JSON.stringify(move)}`);
       });
       window.addEventListener("keyup", (e) => {
-        if (held.delete(e.code)) api.mouse({ type: "key", code: e.code, down: false });
+        // Releasing either half of Shift+E ends the lean. Shift itself is
+        // never claimed, and ordinary E does not change if Shift comes later.
+        const code = shiftedLean && e.key === "Shift" && !e.shiftKey ? shiftedLean : e.code;
+        if (code === shiftedLean) shiftedLean = null;
+        if (held.delete(code)) api.mouse({ type: "key", code, down: false });
       });
       // The page loses the keyboard with a key down (another window, another tab): no keyup comes, so every held key
       // of the mouse hands is let go here (a held lean sits back, a held tip rights itself).
@@ -245,6 +254,7 @@ const makeStage = (): Api => {
       const letGoAll = () => {
         for (const code of held) api.mouse({ type: "key", code, down: false });
         held.clear();
+        shiftedLean = null;
         cancelPointer();
       };
       window.addEventListener("blur", letGoAll);
@@ -459,6 +469,7 @@ const page: Page = {
     const requestedSession = options?.headset ? reserveHeadset(() => navigator.xr) : null;
     try {
       const api = await started;
+      page.readyForLobby = api.readyForLobby;
       // B8399: the night before is over (its farewell said): this press starts a fresh one, before its opening lines are
       // decoded and before the session starts. A seed named in the address is played again; else a new one is drawn, as a
       // reload draws one. A night in progress (a session lost and asked for again) goes on where it stopped.

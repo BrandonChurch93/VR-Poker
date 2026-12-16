@@ -36,7 +36,7 @@ import { gradeNumbers } from "../world";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
-import { nightKeeper, startsAgain } from "./remember";
+import { nightKeeper, readyForLobby, startsAgain } from "./remember";
 import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, wristsBeforeAt, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
 import { captionsForView } from "../ui/system";
 import type { SeatView } from "../ui/placer";
@@ -269,6 +269,12 @@ export const createStage = (o: StageOptions) => {
       return headset && headsetHands ? headsetHands.name : ("mouse" as const);
     },
     at: (tick, world): Inputs => {
+      // During the live fade the hands hold their last pose. The headset's
+      // view follows the head, but a new press cannot play into another night.
+      if (world.game.over && !stepped && night?.engine.lastInputs) {
+        const last = night.engine.lastInputs;
+        return { ...last, tick, head: headset?.latest()?.head ?? last.head, presses: [] };
+      }
       noteSeatAgain(world);
       const from = headset && headsetHands && headset.latest() ? headsetHands.at(tick, world) : mouse ? mouse.at(tick, world) : stillInputs(tick, config);
       return pressed.length ? { ...from, presses: [...from.presses, ...pressed.splice(0)] } : from;
@@ -588,8 +594,8 @@ export const createStage = (o: StageOptions) => {
             wantStill(o.canvas.toDataURL("image/png"));
             wantStill = null;
           }
-          // The night is over and its farewell is said (B8405: game.over, not the leaving itself): the session ends, and with it the player stands up.
-          if (night.engine.world.game.over) void session.end();
+          // Match the desktop. A player ending a session by hand still leaves immediately.
+          if (readyForLobby(night.engine.world, stepped)) void session.end();
         } else {
           if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
             if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
@@ -1031,6 +1037,7 @@ export const createStage = (o: StageOptions) => {
     },
     /** Has "Sit down" been pressed (always true outside live play). */
     seated: () => seated,
+    readyForLobby: () => !!night && readyForLobby(night.engine.world, stepped),
     /** True: the made-up player plays the player's moves from the next tick. */
     setAutoplay: (on: boolean) => {
       if (night) night.engine.world.hands.autoplay = !!on;

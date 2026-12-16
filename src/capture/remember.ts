@@ -47,3 +47,11 @@ export const nightKeeper = (mode: Mode, store: () => Store | null): NightKeeper 
  * a headset session or the WebGL context lost and found again goes on at the tick it stopped on.
  */
 export const startsAgain = (world: Readonly<World> | null): boolean => !!world && world.game.over;
+
+/**
+ * The farewell settles the night immediately, but the last frame of a live
+ * night is the end of the room's lamp fade. A tool may stop advancing the
+ * clock at game.over. Waiting for another tick there would strand the seat.
+ */
+export const readyForLobby = (world: Readonly<World>, stepped: boolean): boolean =>
+  world.game.over && (stepped || world.room.lamp.on || world.room.lamp.level === 0);

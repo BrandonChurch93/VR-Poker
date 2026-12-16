@@ -490,4 +490,94 @@ describe("a piece of the pot in the player's hand when the pot is paid (B9092)",
     expect(fromHome * 1000).toBeLessThanOrEqual(120);
     expect([t.data.potWait, t.data.potLand, t.data.potHeld, t.data.potThen]).toEqual([undefined, undefined, undefined, undefined]);
   });
+  /** A pot of `pot` of the player's lies; his left hand has its top stack 250 mm up. */
+  const heldOfPot = (pot: number) => {
+    const n = night();
+    const took = pushToPot(n.world.things, "You", pot, n.now(), clock);
+    for (let k = 0; k < 200; k++) n.step();
+    const held = [...took].sort((a, b) => b.p[1] - a.p[1])[0]!;
+    const s0: Vec3 = [held.p[0], held.p[1], held.p[2]];
+    n.hand(s0, held.id);
+    n.step();
+    n.step();
+    for (let k = 1; k <= 25; k++) { n.hand([s0[0], s0[1] + 0.01 * k, s0[2]], held.id); n.step(); }
+    expect([held.heldBy, held.where, held.owner, moneySpotOf(held)]).toEqual(["left", "hand", null, "pot"]);
+    return { n, held, took };
+  };
+
+  it("N. a pot of 4 shared by Vince and Donnie on one tick (index.ts, pot_pushed: each his even share) while the player holds its top stack: 2 and 2 by count on the tick; the held one is the second winner's and stays in the hand; after the let go it goes on to Donnie's pile", () => {
+    const { n, held, took } = heldOfPot(4);
+    const before = all(n);
+    const share = Math.floor(before.pot / 2);
+    const sentV = potTo(n.world.things, WINNER, share, n.now(), clock);
+    const sentD = potTo(n.world.things, OTHER, share, n.now(), clock);
+    const on = all(n);
+    let off = 0, notHeld = 0;
+    for (let k = 0; k < 300; k++) { n.step(); if (!same(all(n), on)) off++; if (held.heldBy !== "left" || held.where !== "hand") notHeld++; }
+    const inHand = { owner: held.owner, spot: moneySpotOf(held) };
+    n.hand(null, null);
+    let lies = -1, goes = -1;
+    const F = n.now();
+    for (let k = 0; k < 600; k++) { n.step(); if (!same(all(n), on)) off++; if (lies < 0 && lying(held)) lies = n.now() - 1 - F; if (lies >= 0 && goes < 0 && held.data.path === true) goes = n.now() - 1 - F; }
+    console.log(`HELDAWARD N: shares of ${share}: sent Vince ${sentV}, Donnie ${sentD}; counts Vince ${before.vince} to ${on.vince}, Donnie ${before.donnie} to ${on.donnie}, pot ${before.pot} to ${on.pot}; 300 ticks: not in his hand ${notHeld}; in the hand owner ${String(inHand.owner)}, spot ${inHand.spot}; let go: lies +${lies}, sent on +${goes}; counts off ${off}; at the end: ${took.map((t) => `${t.id} ${String(t.owner)} lying ${lying(t)} ${(Math.min(nearestOf(n, t, WINNER), nearDonnie(n, t)) * 1000).toFixed(0)} mm from its owner's or the other winner's`).join("; ")}`);
+    expect([sentV, sentD]).toEqual([share, share]);
+    expect([on.vince, on.donnie, on.pot]).toEqual([before.vince + share, before.donnie + share, 0]);
+    expect([off, notHeld]).toEqual([0, 0]);
+    expect([inHand.owner, inHand.spot]).toEqual([OTHER, "pile"]);
+    expect([held.owner, lying(held)]).toEqual([OTHER, true]);
+    expect(nearDonnie(n, held) * 1000).toBeLessThanOrEqual(120);
+    expect(took.every((t) => lying(t) && t.data.potWait === undefined && t.data.potLand === undefined && t.data.potGoes === undefined)).toBe(true);
+  });
+
+  it("O. a pot of 3 shared by two: one stack cannot be shared and stays in the middle: it is the one in his hand, the pot's by count with no wait on it; where he lays it it lies, the pot's; the next pot's push takes it", () => {
+    const { n, held } = heldOfPot(3);
+    const before = all(n);
+    const share = Math.floor(before.pot / 2);
+    const sentV = potTo(n.world.things, WINNER, share, n.now(), clock);
+    const sentD = potTo(n.world.things, OTHER, share, n.now(), clock);
+    const on = all(n);
+    const onTick = [held.heldBy, held.where, held.owner, moneySpotOf(held), held.data.potWait, held.data.potLand, held.data.potHeld];
+    let off = 0, notHeld = 0;
+    for (let k = 0; k < 300; k++) { n.step(); if (!same(all(n), on)) off++; if (held.heldBy !== "left" || held.where !== "hand") notHeld++; }
+    n.hand(null, null);
+    for (let k = 0; k < 300; k++) { n.step(); if (!same(all(n), on)) off++; }
+    const laid = { owner: held.owner, spot: moneySpotOf(held), lying: lying(held), way: held.data.path === true };
+    const next = potTo(n.world.things, WINNER, 1, n.now(), clock);
+    const paid = all(n);
+    for (let k = 0; k < 300; k++) n.step();
+    console.log(`HELDAWARD O: shares of ${share}: sent ${sentV}, ${sentD}; counts Vince ${on.vince}, Donnie ${on.donnie}, pot ${on.pot}; on the tick ${onTick.map(String).join(", ")}; 300 ticks: not in his hand ${notHeld}, counts off ${off}; laid: owner ${String(laid.owner)}, spot ${laid.spot}, lying ${laid.lying}; the next pot of 1 to Vince sent ${next}: Vince ${paid.vince}, pot ${paid.pot}; at the end owner ${String(held.owner)}, lying ${lying(held)}, ${(nearestOf(n, held, WINNER) * 1000).toFixed(0)} mm from the nearest of Vince's`);
+    expect([sentV, sentD, share]).toEqual([1, 1, 1]);
+    expect([on.vince, on.donnie, on.pot]).toEqual([before.vince + 1, before.donnie + 1, 1]);
+    expect(onTick).toEqual(["left", "hand", null, "pot", undefined, undefined, undefined]);
+    expect([off, notHeld]).toEqual([0, 0]);
+    expect(laid).toEqual({ owner: null, spot: "pot", lying: true, way: false });
+    expect([next, paid.vince, paid.pot]).toEqual([1, on.vince + 1, 0]);
+    expect([held.owner, lying(held)]).toEqual([WINNER, true]);
+    expect(nearestOf(n, held, WINNER) * 1000).toBeLessThanOrEqual(120);
+  });
+
+  it("P. he throws the held stack (the hand lets go while it moves, 2.4 m/s toward his own side): it flies as any thrown thing; Vince's by count on every tick; wherever it comes to rest it ends on Vince's pile, and no mark is left", () => {
+    const { n, held, on } = heldAtAward();
+    const from = n.gripNow();
+    for (let k = 1; k <= 6; k++) { n.hand([from[0], from[1], from[2] + 0.04 * k], held.id); n.step(); }
+    const at = n.gripNow();
+    n.hand(null, null);
+    let off = 0, notHis = 0, floorAt = -1, airMost = 0;
+    const F = n.now();
+    for (let k = 0; k < 1500; k++) {
+      n.step();
+      const c = n.counts();
+      if (c.you !== on.you || c.win !== on.win || c.pot !== on.pot) off++;
+      if (held.owner !== WINNER || moneySpotOf(held) !== "pile") notHis++;
+      if (floorAt < 0 && held.where === "floor") floorAt = n.now() - 1 - F;
+      if (held.where === "air" && held.data.path !== true) airMost = Math.max(airMost, far(held.p, at));
+    }
+    const fromHome = nearestOf(n, held, WINNER);
+    console.log(`HELDAWARD P: ${held.id} let go at ${mm(at)} with the hand moving; farthest in free flight ${(airMost * 1000).toFixed(0)} mm from there; on the floor ${floorAt < 0 ? "never" : `+${floorAt}`}; counts off ${off}, not Vince's ${notHis}; at the end where ${held.where}, lying ${lying(held)} at ${mm(held.p)}, ${(fromHome * 1000).toFixed(0)} mm from the nearest of Vince's`);
+    expect(airMost * 1000).toBeGreaterThan(100);
+    expect([off, notHis]).toEqual([0, 0]);
+    expect(lying(held)).toBe(true);
+    expect(fromHome * 1000).toBeLessThanOrEqual(120);
+    expect([held.data.potWait, held.data.potLand, held.data.potHeld, held.data.potGoes, held.data.potThen]).toEqual([undefined, undefined, undefined, undefined, undefined]);
+  });
 });
