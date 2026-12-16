@@ -207,7 +207,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
         // "deal the draw" for him (swapWaiting, below). At any other time, and for every man: as before.
         if (e.seat === "You" && dealerHandsWaitForTest.enabled && dealerHandsBusy(world, config.game.dealer as ManName, tick)) {
           matchHand(world, e.seat, tick, clock, false);
-          things.waitingSwap = { seat: e.seat, since: tick, freeAt: null, dealt: null };
+          things.waitingSwap = { seat: e.seat, since: tick, hand: view?.handNumber ?? -1, freeAt: null, dealt: null };
         } else matchHand(world, e.seat, tick, clock);
       }
       break;
@@ -330,11 +330,20 @@ const SWAP_KEEPS_AT_MOST_TICKS = 240;
  * sees the dealer's "deal the draw" for him begun since the exchange; with his hands free and no such action
  * within DEAL_WAITS_AT_MOST_STEPS puppet steps (no puppet at his seat), or past DEALER_HANDS_WAIT_MOST_TICKS,
  * they are dealt as they were before. It is kept until that deal of his ends, then forgotten.
+ * A FOLD OR AN END IN BETWEEN (the lead's B9315: "guard against a legitimate fold with a card in the air being
+ * resurrected by the new deal"): when the game no longer has that seat in that hand (he folded, the hand or the
+ * night is over, another hand is on), the waiting exchange is forgotten and nothing is dealt to him.
  */
-const swapWaiting = (world: World, tick: number, clock: Clock) => {
+export const swapWaiting = (world: World, tick: number, clock: Clock) => {
   const things = world.things;
   const w = things.waitingSwap;
   if (!w) return;
+  const view = world.game.view;
+  const seat = view?.seats[w.seat];
+  if (!view || !seat || view.nightOver || view.handNumber !== w.hand || !seat.inHand || seat.folded) {
+    things.waitingSwap = null;
+    return;
+  }
   const dealer = config.game.dealer as ManName;
   const sal = world.men[dealer];
   const his = sal.action === "deal the draw" && sal.args[0] === w.seat && sal.actionSince >= w.since;
