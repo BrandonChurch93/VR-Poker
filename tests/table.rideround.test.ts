@@ -23,12 +23,15 @@
 //      path's own turn at the most; its face's normal never swings back from the pile's; over any one tick's
 //      time, begun at any of the 16 places, it turns 30 degrees at the most;
 //   5. the same let go at every 5 degrees round, at each of the six places of his hand (see the note at the row).
+//   6. row 5 for Vince and Donnie, whose rows lie a quarter turn either way, from the hand each holds his fan in.
 // Ticks and turns are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset
 // (Headset: UNKNOWN).
 import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
 import type { Pose, Quat, Vec3 } from "../src/core/world";
 import type { SeatName } from "../src/game/events";
 import { FAN_WAY_TICKS, WAY_TURN_DEGREES, fanCardPose, holdPointOf, rideWayPose, rowCardPose, salFanHoldAt } from "../src/scenes/table/cards";
+import { manFanHold } from "../src/scenes/table/fanhold";
 import { qLying, qMul, qTurn, yawOf } from "../src/scenes/table/kinds";
 
 const BAR_DEG = 30;
@@ -231,5 +234,46 @@ describe("a card that leaves a hand onto a path goes round as the path started (
     console.log(`MEASURED Sal's five let go at every 5 degrees round, six places of his hand, the pile -30, 0 and 25 on, read at ${SUB} places a tick: ${ways} ways; in any one tick's time ${mostWindow.toFixed(1)} degrees at the most (${at}); the normal back ${mostSwingBack.toFixed(3)} degrees at the most; turned back past the path's own ${Math.max(0, mostBack).toFixed(2)}; about its own normal ${mostTwist.toFixed(1)} degrees in all at the most`);
     expect(ways).toBe(6 * 72 * 5 * 3);
     expect(bad.slice(0, 12), `ways over the bar in a tick's time, with the normal back, turned back past the path's own, or a whole turn (${bad.length})`).toEqual([]);
+  });
+  // Vince's row lies at yaw 90 and Donnie's at -90, and each holds his fan another way than Sal: row 5's ways
+  // from the hold the port gives each on the first tick of a night (seed 2), at the same six places about it.
+  // BEFORE (MEASURED Dec 16, 2026, on the code before row 5's change): Vince 144 of 6,480 ways out (31.4
+  // degrees in a tick's time, the normal 14.1 back), Donnie 504 (53.4 and 19.1).
+  it("6. Vince's and Donnie's five the same, from the hand each holds his fan in: 30 degrees in any one tick's time, the normal never back, nothing turned back but the path's own, no whole turn", () => {
+    const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    night.engine.step(1);
+    const world = night.engine.world;
+    for (const seat of ["Vince", "Donnie"] as const) {
+      const lying = rowCardPose(seat, 0, false).q;
+      const hold = manFanHold(seat, world.men[seat], world.tick, 4, world);
+      expect(hold, `${seat}'s hold of his fan on tick ${world.tick}`).toBeTruthy();
+      let ways = 0;
+      let mostWindow = 0;
+      let mostSwingBack = 0;
+      let mostBack = 0;
+      let mostTwist = 0;
+      let at = "";
+      const bad: string[] = [];
+      for (const [h, [dx, dy, dz]] of ([[0, 0, 0], [0.04, 0, 0], [-0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.04], [0, 0, -0.04]] as const).entries()) {
+        const here: Pose = { p: [hold!.p[0] + dx, hold!.p[1] + dy, hold!.p[2] + dz], q: hold!.q };
+        const cards = [0, 1, 2, 3, 4].map((i) => fanCardPose(here, i, 5));
+        for (let from = -180; from < 180; from += 5) {
+          for (const [i, inHand] of cards.entries()) {
+            for (const to of [-30, 0, 25]) {
+              const r = rideFine(inHand, here.p, lying, rad(from), rad(from + to));
+              ways += 1;
+              mostTwist = Math.max(mostTwist, Math.abs(r.twist));
+              if (r.window > mostWindow) { mostWindow = r.window; at = `hand ${h}, let go at ${from}, card ${i}, the pile ${to} on`; }
+              mostSwingBack = Math.max(mostSwingBack, r.swingBack);
+              mostBack = Math.max(mostBack, r.back - Math.abs(to));
+              if (Math.abs(r.twist) >= 330 || r.back > Math.abs(to) + 0.5 || r.window > BAR_DEG || r.swingBack > 0.01) bad.push(`hand ${h} from ${from} card ${i} to ${to}: about its normal ${r.twist.toFixed(1)}, back ${r.back.toFixed(2)}, a tick's time ${r.window.toFixed(1)}, normal back ${r.swingBack.toFixed(2)}`);
+            }
+          }
+        }
+      }
+      console.log(`MEASURED ${seat}'s five (his row at yaw ${deg(yawOf(lying)).toFixed(0)}) let go at every 5 degrees round, six places of his hand, the pile -30, 0 and 25 on, read at ${SUB} places a tick: ${ways} ways; in any one tick's time ${mostWindow.toFixed(1)} degrees at the most (${at}); the normal back ${mostSwingBack.toFixed(3)} degrees at the most; turned back past the path's own ${Math.max(0, mostBack).toFixed(2)}; about its own normal ${mostTwist.toFixed(1)} degrees in all at the most`);
+      expect(ways).toBe(6 * 72 * 5 * 3);
+      expect(bad.slice(0, 12), `${seat}: ways over the bar in a tick's time, with the normal back, turned back past the path's own, or a whole turn (${bad.length})`).toEqual([]);
+    }
   });
 });
