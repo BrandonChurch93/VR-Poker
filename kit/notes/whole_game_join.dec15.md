@@ -434,3 +434,8 @@
 ## 4:29 AM Dec 16: Donnie exchange, second patch on C
 - MEASURED on 60f96dcea (C): kit/notes/patches/donnieswap2-on-lead-60f96dce.patch (3 files: donnie/built/played.ts halves 8, 9, 10; tests/men.donnieswap; tests/men.swap). 4 files, 32 pass + 2 todo (men.donnieswap, men.swap, men.wriststeps, scene.men.holds); on b36a6909d with both patches 10 files, 80 pass + 2 todo incl. table.fanaim.
 - MEASURED rough, 4 seeds, 110,000 ticks with it: swap ticks 56.0 mm at the most; over 60 left: the sip cut-in (seed 2@12352-12368, 61.4-72.9) and the lean back cut-in (3@94388, 62.9), both the men's by his word of 4:16 AM.
+
+## 4:44 AM Dec 16: Sal's own discards on C, in work
+- MEASURED on 60f96dcea, seed 1987 rough, his first draw (tick 6437, three cards): his giver names a carry in his left hand from deck_pick to deck_hold; the cards lie in his row and are then carried 20 ticks about 200 mm from his left hold before they go to the pile. No hand of his comes within 150 mm of his row in "dealer draws".
+- In work (not offered yet): src/scenes/sal/built/discard.ts (new) and a 4-line hook in sal/built/handsteps.ts section 7; tests/men.saldiscard.test.ts. The 47-step swap-cards.1 is NOT played: his draw is 20 steps and its clock is the lead's.
+- The lead's B8505/B8517: no register change from me; Donnie's contact audit and the knock audit after this.
