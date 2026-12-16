@@ -617,3 +617,8 @@ MEASURED: game.endsbyhands 1 failed of 14 on 61dca3191 (hand 1 bet tick 3030); n
 MEASURED M5 (61dca3191 + 3 joins + the 615766890 hunk + my 4 files): table.rollsplit 8 passed, guard 13 passed, rollbreak 6, men.rollbreak 9, rollbreakhome 3, rollqueue 8, brokenroll 1, handsteps 17.
 MEASURED new tests/table.changelands.test.ts: 2 failed of 3 on 4095d25fe573, 3 passed on V5.
 MEASURED B9116 on 61dca3191: build:play exit 0, strict hostcheck 14 of 14; film room shader test 1 passed, least memory free 2,863 MB.
+
+## 1:18 PM Dec 16: B9134 pushed agent/whole-game-changelands-on-61dca3191 = c70c4b413536 (18 commits over 61dca3191, each named in mail 2091)
+MEASURED on its tree but for comment lines: table.rollsplit 8 passed, guard 13 passed, table.changelands 3 passed; 1987/27400 drawn through 4 to 0; still red roll_in 27090 "no hand's steps" (sent to men).
+MEASURED without the landingOf line on the same tree: guard 1 failed of 13.
+B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consolidated patch on 1052dd0cc with no ancestry is being made; scratch R1 9fc00ffb7629 (1052dd0cc + the chain) under test.
