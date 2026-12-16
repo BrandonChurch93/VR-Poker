@@ -349,12 +349,46 @@ const reserveCardRoutes = (world: Readonly<World>, c: ShowcaseConfig, out: Box[]
   if (!firstDeal && !view.seats.You.inHand) return;
   const left = world.hands.left.holds === "fan.You";
   if (left || world.hands.right.holds === "fan.You") {
-    if (view.turn !== "You" || view.stage !== "before_draw") return;
     const hand = world.hands[left ? "right" : "left"];
+    if (view.stage === "draw" && view.turn === "You" && view.seats.You.swapped === null) {
+      // Reserve the movement as the free hand comes up to the fan, before
+      // it pinches a card. The same words can still be up at the discard.
+      const card = world.things.list.find(t => t.kind === "card" && t.owner === "You" && t.data.spot === "loose" && t.where !== "away");
+      const wrist = hand.wrist.p;
+      const pinching = !hand.holds && wrist[1] > c.seat.tableHeightM + 0.16 && Math.abs(wrist[0]) < 0.20;
+      if (card || pinching) {
+        // The loose card crosses the line, not the fan. Leave open the
+        // angle between the two as it descends toward the discard pile.
+        const side = left ? 1 : -1;
+        const near = world.hands[left ? "left" : "right"].wrist.p[2] - 0.11;
+        const felt = c.seat.tableHeightM;
+        out.push(cardBounds([side * 0.08, wrist[1], wrist[2]], 0.065));
+        out.push(cardBounds([side * 0.08, felt, 0.08], 0.065));
+        if (card) {
+          // A second card can join the first. Cover the near corner of
+          // their combined box through the turn back toward the fan.
+          out.push(cardBounds([side * 0.14, felt + 0.09, near], 0.09));
+          out.push(cardBounds([side * 0.12, felt + 0.16, (near + 0.08) / 2], 0.09));
+        }
+      }
+      return;
+    }
+    if (view.turn !== "You" || view.stage !== "before_draw") return;
+    if (hand.holds) {
+      // As the betting hand goes out, the other hand brings the fan
+      // back toward the middle of the player's field of view.
+      const fan = world.hands[left ? "left" : "right"].wrist.p;
+      out.push(cardBounds([fan[0] + (left ? 0.14 : -0.14), fan[1] + 0.04, fan[2] - 0.08], 0.09));
+    }
     for (const t of world.things.list) {
       if (t.kind !== "stack" || t.owner !== "You" || t.data.spot !== "pile" || (t.where !== "table" && t.id !== hand.holds)) continue;
       if (hand.holds && t.id !== hand.holds) continue;
       reach.push(cardBounds([t.p[0], t.p[1] + 0.06, t.p[2] + 0.07], 0.09));
+      if (!hand.holds) continue;
+      // The cuff trails the stack by a palm's length on the way to
+      // the line. It shouldn't arrive underneath a freshly placed line.
+      reach.push(cardBounds([t.p[0], t.p[1] + 0.035, t.p[2] + 0.21], 0.095));
+      reach.push(cardBounds([t.p[0] * 0.54, t.p[1] + 0.085, t.p[2] * 0.54 + 0.08], 0.085));
     }
     return;
   }
