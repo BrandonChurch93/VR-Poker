@@ -130,6 +130,7 @@ interface State {
   looking: boolean;
   yaw: number;
   pitch: number;
+  seatReturn?: { yaw: number; pitch: number; start: number };
   /** How far his head stands from its place over the seat now (LEAN), and where the lean key sends it (null: not held). */
   lean: Vec3;
   leanTo: Vec3 | null;
@@ -143,6 +144,9 @@ interface State {
    * press, one press of the watch (the lead's B8069, B8175: a second H did not close the help).
    */
   helpWaits?: boolean;
+  /** The key still down on an open help card. Only its own release ends the hold. */
+  watchKey?: "seat" | "leave";
+  tappingHelp?: boolean;
   /** The hand the mouse was on when a nearer hand was lent it for one of his own things (B1286, 1); a press on any other thing goes back to it. */
   lent: HandSide | null;
   left: Hand;
@@ -2772,6 +2776,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const watchReady = (): boolean => s.watchUp && s.right.mode === "free" && s.right.line.length === 0 && dist(s.left.p, watchPose(c, headAt).p) < 0.004;
   const press = (item: "watch" | "seat" | "leave", stays: boolean) => {
     const h = s.right;
+    if (item === "watch") s.tappingHelp = true;
     const wrist: Pose = { p: s.left.p, q: s.left.q };
     const ready = pressPose(c, wrist, item, 0.05, true);
     const over = pressPose(c, wrist, item, 0.05);
@@ -2822,6 +2827,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // a hand that is only coming away from a put-down may be sent again at once (a fumble taken back)
       const comingAway = h.holds === null && !s.watchUp && h.line.length > 0 && h.line.every((p, i) => p.holds === undefined || (i === 0 && h.lineTick > 0 && p.holds === null));
       if (h.mode === "watch" || h.mode === "press" || (h.line.length > 0 && !comingAway)) return;
+      // A new aim or look belongs to the picture the player actually pressed.
+      delete s.seatReturn;
       if (h.holds !== null) {
         h.mode = "carry"; // a latched hand follows the mouse again
         return;
@@ -2975,7 +2982,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           }
           if (s.recline) s.recline = "return";
         }
-        if ((what === "seat" || what === "leave") && (s.right.mode === "press" || (s.right.mode === "reach" && s.right.stay !== null && s.right.line.some((p) => p.then === "press")))) {
+        if ((what === "seat" || what === "leave") && s.watchKey === what) {
+          delete s.watchKey;
+          if (s.right.mode !== "press" && !s.right.line.some(p => p.then === "press")) return;
           const rest = s.right.mode === "press" ? [] : s.right.line.map((p) => ({ ...p, then: undefined }));
           s.right.mode = "reach";
           s.right.stay = null;
@@ -3037,11 +3046,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       else if (what === "watch") {
         if (s.watchUp) {
-          // Reading the rank under the fan uses the right hand. Lower the left
-          // wrist so it can knock or draw without first putting the fan down.
-          const reading = (s.right.mode === "carry" || s.right.mode === "latched") &&
-            !s.right.stroke && !s.right.sendTo && held(world, s.right)?.kind === "fan";
-          if (s.right.line.length > 0 || (s.right.mode !== "free" && !reading)) return;
+          // W moves only the watch wrist. Keep a confirmed grip in the other
+          // hand, but never interrupt its reach, stroke, tool use or press.
+          const r = s.right;
+          const carrying = (r.mode === "carry" || r.mode === "latched") &&
+            r.holds !== null && world.hands.right.holds === r.holds &&
+            !r.stroke && !r.sendTo && !r.tipping && !r.squeeze && r.tip === 0;
+          if (r.line.length > 0 || (r.mode !== "free" && !carrying)) return;
           s.watchUp = false;
           s.left.mode = "free";
         } else if (s.left.holds === null && s.left.line.length === 0 && s.right.line.length === 0 && s.right.holds === null) {
@@ -3050,8 +3061,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s.active = "right";
           s.lent = null;
         }
+      } else if (what === "seat" || what === "leave") {
+        // Help can be open while the index finger is still coming away from H.
+        // Wait only for that tap, never for a held thing to be let go.
+        if (!s.watchKey && s.watchUp && world.ui.helpOpen && !s.button && s.right.holds === null &&
+            (watchReady() || s.tappingHelp)) s.watchKey = what;
       } else if (watchReady()) {
-        press(what === "help" ? "watch" : what, what !== "help");
+        press("watch", false);
       } else if (what === "help" && s.watchUp && s.right.holds === null) s.helpWaits = true;
     }
   };
@@ -3467,12 +3483,25 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       clearStaleHold(world, "right");
       callBack(world, "left");
       callBack(world, "right");
+      // The previous tick's real fingertip hold, not R down. Only the mouse
+      // that made the hold turns; a headset owns its own recentering.
+      if (s.tick === world.tick && s.watchKey === "seat" && world.hands.presses.includes("watch.seat")) {
+        s.seatReturn = { yaw: s.yaw, pitch: s.pitch, start: s.tick };
+      }
       while (queue.length > 0 && queue[0].tick <= s.tick) {
         const event = queue.shift()!.event;
         take(world, event);
         // A down may lend the pointer to the nearer hand. Remember it after that choice.
         if (event.type === "down" && s.button) s.buttonHand = s.active;
         if (event.type === "up" || event.type === "cancel") delete s.buttonHand;
+      }
+      const home = s.seatReturn;
+      if (home) {
+        const t = Math.min(1, (s.tick - home.start + 1) / ticks(0.55));
+        const left = 1 - t * t * (3 - 2 * t);
+        s.yaw = home.yaw * left;
+        s.pitch = startPitch + (home.pitch - startPitch) * left;
+        if (t === 1) delete s.seatReturn;
       }
       {
         // the lean follows its keys, no faster than LEAN.mPerSecond; the eyes and the shoulders go with it
@@ -3521,8 +3550,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         h.tip = tidy(h.tip + clamp(to - h.tip, -back / hz, USE.radPerSecond / hz));
       }
       // a help press that waited for the hand: made now that the watch is up and the hand is free
-      if (!s.watchUp) s.helpWaits = false;
-      else if (s.helpWaits && watchReady()) {
+      if (s.tappingHelp && !s.right.line.length) delete s.tappingHelp;
+      if (!s.watchUp) {
+        s.helpWaits = false;
+        delete s.watchKey;
+      } else if (s.watchKey && watchReady()) {
+        if (world.ui.helpOpen && !s.button && s.right.holds === null) press(s.watchKey, true);
+        else delete s.watchKey;
+      } else if (s.helpWaits && watchReady()) {
         s.helpWaits = false;
         press("watch", false);
       }
