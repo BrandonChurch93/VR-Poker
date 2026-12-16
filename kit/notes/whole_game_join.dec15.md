@@ -607,3 +607,8 @@ Next: lead test men.reserve-payment crossings after release (B9065).
 MEASURED: SEED=1987 MOST_TICKS=27400 PAST 4 to 0, PILE ORDER through 4 to 0; table.rollsplit 4 failed to 2 failed of 8 (4 pot, 5 pot left).
 MEASURED: guard 4 failed of 13: the 3 held cases and :426 (You.17/You.19 heights swapped: You.19 lies +46, a tick after You.17).
 MEASURED on prior lead/gameplay 32846850970d: men.salfine 2 failed of 3 (as on J2); game.endsbyhands 14 passed (J2: 1 failed of 14).
+
+## 12:57 PM Dec 16: B9097/B9102 scratch (not pushed): V4 d0843619cc36, V5 57e2fda44a8d on the 52 trial; K3 489b415ca1c5, M3 bb6cb2bc11d7
+MEASURED V4: table.rollsplit 8 passed (was 4 failed); guard 4 failed of 13 (:426). V5 (mates read turned as they lie): guard 3 failed, B8886 passes.
+MEASURED: men.salfine earliest bad 57a868d94128 (Sal's ante on tick 1135 inside the test's window); sent to men.
+MEASURED: game.endsbyhands 1 failed of 14 on 61dca3191 (hand 1 bet tick 3030); night_exit has it (B9103, B9107).
