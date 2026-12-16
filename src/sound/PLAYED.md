@@ -52,12 +52,12 @@ THE COUNTS of the table (the manager's call M49). Rows played today: 88. Rows pl
 | card.ranking | cards | src/sound/things.ts:431 (`sounding`) | plays today | src/sound/loader.ts:260 | the hand-ranking card; the worn ranking card picked up or put down |  |  |
 | glass.down_felt | drinks | src/sound/system.ts:338 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/things.ts:102 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:186 | the glass; a tumbler set down on the felt |  |  |
 | glass.down_wood | drinks | src/sound/things.ts:103 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:235 | the glass; a tumbler set down on the rail or the side table |  |  |
-| glass.clink | drinks | src/sound/things.ts:105 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten); src/sound/things.ts:508 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `glass.clink` (src/scenes/table/drinks.ts:186)) | plays today | src/scenes/table/drinks.ts:186; src/sound/loader.ts:237 | the two glasses; two glasses touch |  |  |
-| pour.short | drinks | src/sound/things.ts:520 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pour.short` (src/scenes/table/pour.ts:231)) | plays today | src/scenes/table/pour.ts:231; src/sound/loader.ts:277; src/sound/things.ts:378 | the bottle mouth and the glass; a short pour |  |  |
+| glass.clink | drinks | src/sound/things.ts:105 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten); src/sound/things.ts:508 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `glass.clink` (src/scenes/table/drinks.ts:190)) | plays today | src/scenes/table/drinks.ts:190; src/sound/loader.ts:237 | the two glasses; two glasses touch |  |  |
+| pour.short | drinks | src/sound/things.ts:520 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pour.short` (src/scenes/table/pour.ts:244)) | plays today | src/scenes/table/pour.ts:244; src/sound/loader.ts:277; src/sound/things.ts:378 | the bottle mouth and the glass; a short pour |  |  |
 | pour.stream | drinks | src/sound/things.ts:370 (`sounding`) | plays today | src/sound/loader.ts:257; src/sound/things.ts:314 | the bottle mouth and the glass; while the player holds the bottle tipped; pitch rises a little as the glass fills |  |  |
-| pour.glug | drinks | src/sound/things.ts:505 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pour.own` (src/scenes/table/pour.ts:296)); src/sound/things.ts:506 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pour.for` (src/scenes/table/pour.ts:296)) | plays today | src/sound/loader.ts:267 | the bottle neck; over the stream, as air goes back into the bottle |  |  |
+| pour.glug | drinks | src/sound/things.ts:505 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pour.own` (src/scenes/table/pour.ts:321)); src/sound/things.ts:506 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pour.for` (src/scenes/table/pour.ts:321)) | plays today | src/sound/loader.ts:267 | the bottle neck; over the stream, as air goes back into the bottle |  |  |
 | pour.end | drinks | src/sound/things.ts:381 (`sounding`) | plays today | src/sound/loader.ts:258 | the bottle mouth; the pour stops |  |  |
-| pour.overflow | drinks | src/sound/things.ts:507 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pour.overfill` (src/scenes/table/pour.ts:304)) | plays today | src/sound/loader.ts:268 | the glass and the felt; the glass runs over |  |  |
+| pour.overflow | drinks | src/sound/things.ts:507 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pour.overfill` (src/scenes/table/pour.ts:329)) | plays today | src/sound/loader.ts:268 | the glass and the felt; the glass runs over |  |  |
 | glass.tip | drinks | src/sound/things.ts:106 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:238 | the glass; a glass is knocked over |  |  |
 | bottle.down | drinks | src/sound/things.ts:108 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:239 | the whiskey bottle; the bottle set down |  |  |
 | beer.cap | drinks | src/sound/things.ts:513 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `beer.pop` (src/scenes/table/beer.ts:129)) | plays today | src/sound/loader.ts:275 | the beer bottle and the opener; the cap comes off |  |  |
@@ -155,10 +155,10 @@ none
 
 A unit writes a row `{ what: "activity", cue }` to `world.things.happened` at the instant of an action (the lead's B8051; src/core/CONTRACT.md). ACTIVITY_SOUNDS of src/sound/things.ts names the sound of a cue. The sound listens only: a line plays where a file of `src/` outside `src/sound/` says its cue (a line of code with the word `cue` and the cue as a string). Lines: 17. Said by a unit in this tree: 15. Listening, said by nobody yet: 2.
 
-- `pour.own` plays pour.glug (src/sound/things.ts:505): said at src/scenes/table/pour.ts:296
-- `pour.for` plays pour.glug (src/sound/things.ts:506): said at src/scenes/table/pour.ts:296
-- `pour.overfill` plays pour.overflow (src/sound/things.ts:507): said at src/scenes/table/pour.ts:304
-- `glass.clink` plays glass.clink (src/sound/things.ts:508): said at src/scenes/table/drinks.ts:186
+- `pour.own` plays pour.glug (src/sound/things.ts:505): said at src/scenes/table/pour.ts:321
+- `pour.for` plays pour.glug (src/sound/things.ts:506): said at src/scenes/table/pour.ts:321
+- `pour.overfill` plays pour.overflow (src/sound/things.ts:507): said at src/scenes/table/pour.ts:329
+- `glass.clink` plays glass.clink (src/sound/things.ts:508): said at src/scenes/table/drinks.ts:190
 - `glass.smash` plays glass.smash (src/sound/things.ts:509): said at src/scenes/table/things.ts:1263
 - `bottle.smash` plays beer.smash (src/sound/things.ts:510): said at src/scenes/table/things.ts:1263
 - `bottle.smash` plays bottle.smash (src/sound/things.ts:511): said at src/scenes/table/things.ts:1263
@@ -168,7 +168,7 @@ A unit writes a row `{ what: "activity", cue }` to `world.things.happened` at th
 - `cigar.cut` plays cigar.cut (src/sound/things.ts:515): said at src/shop/cigar.ts:69, src/shop/cigar.ts:184
 - `cigar.light` plays cigar.light (src/sound/things.ts:516): said at src/shop/cigar.ts:69, src/shop/cigar.ts:207
 - `peanut.crack` plays peanut.crack (src/sound/things.ts:517): said at src/scenes/table/crack.ts:29
-- `pour.short` plays pour.short (src/sound/things.ts:520): said at src/scenes/table/pour.ts:231
+- `pour.short` plays pour.short (src/sound/things.ts:520): said at src/scenes/table/pour.ts:244
 - `chair.scrape` plays chair.scrape (src/sound/things.ts:521): said by nobody in this tree; the line plays nothing today
 - `lighter.open` plays lighter.open (src/sound/things.ts:522): said at src/shop/engine.ts:689
 - `lighter.miss` plays lighter.miss (src/sound/things.ts:523): said by nobody in this tree; the line plays nothing today
