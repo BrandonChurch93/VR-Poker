@@ -2,9 +2,12 @@
 // drawn, not the actor's logical resting hand or the initial catch point.
 import { beforeAll, describe, expect, it } from "vitest";
 import { Object3D, Quaternion, Vector3 } from "three";
+import { config } from "../src/core/config";
 import type { Thing, World } from "../src/core/world";
 import { linePoseAt } from "../src/scenes/men/lineplay";
 import { BAR_MM, seatThree } from "../src/scenes/men/nightwrists.tool";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import type { BuiltSal } from "../src/scenes/sal/built/man";
 import { kindOf } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
 import { heldBallAt, placeHeldBallsInList } from "../src/shop/ballback";
@@ -28,6 +31,9 @@ describe("the reply belongs to the thrown object, not a line that may be late", 
   for (const tier of ["rough", "film"] as const) {
     it(tier + ": both wrists, hand to prop, recovery, time of speech and out-of-order seek", async () => {
       const seats = await seatThree(tier, true);
+      // The purchase can put Sal's next ante inside the recovery window.
+      // Give him the same stack and reach as the page, not the raw clip.
+      const off = registerSalHandSteps(seats.men.Sal as unknown as BuiltSal, config);
       try {
         for (const [man, kind, line, event, how] of routes) {
           const { night, e, w, id } = gameThrow(man, kind);
@@ -59,7 +65,7 @@ describe("the reply belongs to the thrown object, not a line that may be late", 
             if (tick > hit + 180 && hit >= 0 && !ball && !dart && !s.catchMotion && (word > 0 || tick > hit + 640) &&
                 (letGo < 0 || tick >= letGo + 60)) break;
             if (w.tick % 4 || (hit < 0 && obj.where !== "air")) continue;
-            // The next ante has its own entry and acceleration tests.
+            // Include any overlapping payments, even after a bounce.
             if (hit >= 0 && tick > Math.max(hit + 148, letGo + 60) && !ball && !dart) continue;
             const draw = m.drawAt(w, w.tick) as { order: string[] };
             const pose = linePoseAt(w, man, w.tick, 4, draw.order.includes("answer"));
@@ -135,7 +141,7 @@ describe("the reply belongs to the thrown object, not a line that may be late", 
           tips.forEach((o, i) => expect(point(o).distanceTo(snap!.pads[i]!), line).toBeLessThan(0.00001));
           expect(JSON.stringify(copy)).toEqual(before);
         }
-      } finally { seats.leave(); }
+      } finally { off(); seats.leave(); }
     }, 420_000);
   }
 });

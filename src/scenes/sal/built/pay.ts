@@ -146,7 +146,13 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
   if (tick < a || tick > end + PAY.outTicks) return null;
   // In: from the action's first step, on the stack a step before the touch and still on it at the touch.
   const arrive = Math.max(a + 1, steps.touch - k);
-  const inShare = (t: number): number => smooth((t - a) / (arrive - a));
+  // The short ante reach has only four body steps. A full ease puts 69% of
+  // the travel into the middle pair (67 mm in a step from "call the ante").
+  // Blend toward even travel, keeping the start, touch and release unchanged.
+  const inShare = (t: number): number => {
+    const u = Math.min(1, Math.max(0, (t - a) / (arrive - a)));
+    return move.kind === "ante" && arrive - a <= 4 * k ? (smooth(u) + 2 * u) / 3 : smooth(u);
+  };
   const share = tick <= end ? inShare(tick) : inShare(end) * (1 - smooth((tick - end) / PAY.outTicks));
   if (!(share > 0)) return null;
   // The place on his body's last whole step of the action, from the touch on (before it: the place at the touch).

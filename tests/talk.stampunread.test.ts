@@ -1,0 +1,156 @@
+// B9254: with an early purchase, Sal finishes taking payment on the very
+// tick the game asks for his ante. Before the fix the stack ran by itself,
+// tagged "answer" (a hit) or "idle" (no hit) from tick 624, not "ante" from 628.
+import { Vector3, type Object3D } from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { InputSource, Thing } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { BAR_MM, seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import type { BuiltSal } from "../src/scenes/sal/built/man";
+import { payHoldAt } from "../src/scenes/sal/built/pay";
+import { stampMen, STEPS } from "../src/scenes/table/handsteps";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+import { gameThrow } from "./men.gamethrow";
+
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const point = (o: Object3D) => o.getWorldPosition(new Vector3());
+
+function control(buy: boolean) {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random);
+  const when = night.engine.world.tick + 30;
+  const source: InputSource & { gripBlend: number } = {
+    name: "scripted", gripBlend: 1,
+    at(tick, world) {
+      const input = hands.at(tick, world);
+      if (buy && tick === when) input.presses.push("shop.buy:ball");
+      return input;
+    },
+  };
+  night.setSource(source);
+  return night;
+}
+
+describe("the hand that pays after an early purchase", () => {
+  let seats: SeatedMen;
+  const fingers: Object3D[] = [];
+  beforeAll(async () => {
+    await readTheList();
+    seats = await seatThree("rough", true);
+    const off = registerSalHandSteps(seats.men.Sal as unknown as BuiltSal, config);
+    seats.bones.Sal.R.traverse(o => { if (o.type === "Bone") fingers.push(o); });
+    return () => { off(); seats.leave(); };
+  }, 120_000);
+
+  for (const [route, first, since] of [["throw", 625, 628], ["buy", 625, 628], ["neither", 250, 252]] as const) {
+    it(route + ": the stack waits for the hand, then travels with it on the original game clock", () => {
+      const night = route === "throw" ? gameThrow("Sal", "ball").night : control(route === "buy");
+      const w = night.engine.world;
+      const hand = seats.bones.Sal.R;
+      const paid = new Set<number>(), touched = new Set<string>(), stacks = new Set<string>();
+      let previous: Vector3 | undefined;
+      let peak = 0, at = -1, gap = Infinity, led = -1, waited = 0, carried = 0;
+      while (w.tick < 900) {
+        night.engine.step(1);
+        const tick = w.tick, sal = w.men.Sal;
+        if (sal.action === "take the money") paid.add(sal.actionSince);
+        if (tick >= first - K && tick <= since + 80) {
+          seats.men.Sal.drawAt(w, tick);
+          const wrist = point(hand);
+          const mm = previous ? 1000 * wrist.distanceTo(previous) : 0;
+          if (mm > peak) { peak = mm; at = tick; }
+          previous = wrist;
+        }
+        const list = w.things.list;
+        for (const t of list) {
+          if (t.kind !== "stack" || t.data.mvSeat !== "Sal" || t.data.mvKind !== "ante") continue;
+          const d = t.data;
+          expect(d.mvFirst).toBe(first);
+          stacks.add(t.id);
+          const drawn = drawnOnMove(w, t, tick);
+          if (typeof d.mvSince !== "number") {
+            expect(tick).toBeLessThanOrEqual(first + K);
+            expect(drawn).toMatchObject({ part: "stands", p: [d.mvFx, d.mvFy, d.mvFz] });
+            waited++;
+            continue;
+          }
+          expect(d.mvAction).toBe("ante");
+          expect(d.mvSince).toBe(since);
+          expect(d.mvAlone).not.toBe(true);
+          const on = stepsOnMove(list, t);
+          if (!on || on.alone) continue;
+          const hold = payHoldAt(list, tick - ((tick - sal.actionSince) % K), K);
+          if (led < 0 && sal.action === "ante" && hold?.ids.includes(t.id)) led = tick;
+          if (tick < on.steps.touch) expect(drawn?.p).toEqual(on.move.from);
+          if (tick === on.steps.touch) {
+            expect(sal).toMatchObject({ action: "ante", actionSince: since });
+            const stack = new Vector3(...(drawn?.p ?? t.p));
+            expect(stack.distanceTo(new Vector3(...on.steps.holdAt(tick)))).toBeLessThanOrEqual(STEPS.touchMostM);
+            gap = Math.min(...fingers.map(b => 1000 * point(b).distanceTo(stack)));
+            expect(gap).toBeLessThanOrEqual(60);
+            touched.add(t.id);
+          }
+          if (tick > on.steps.touch && drawn?.part === "rides") carried++;
+        }
+      }
+      const hits = night.set.shop.dispatchedEvents().filter(a => a.event === "use.ball.hit.sal");
+      console.log("MEASURED early ante", { route, first, since, waited, led, gap, carried, peak, at });
+      expect(hits).toHaveLength(route === "throw" ? 1 : 0);
+      expect(paid.size).toBe(route === "neither" ? 0 : 1);
+      expect(stacks.size).toBe(1);
+      expect(touched).toEqual(stacks);
+      expect(waited).toBeGreaterThan(0);
+      expect(led).toBeGreaterThanOrEqual(since);
+      expect(carried).toBeGreaterThan(0);
+      expect(peak).toBeLessThanOrEqual(BAR_MM);
+    }, 120_000);
+  }
+
+  it("a fold ordered just as the dealer goes idle belongs to his next gesture, all five cards together", () => {
+    const night = startNight({ preset: "night.later", seed: 2, mode: "capture", autoplay: true });
+    const w = night.engine.world;
+    night.engine.step(10673);
+    const ids = new Set<string>();
+    // The systems process w.tick; the engine advances the clock after the step.
+    while (w.tick < 10680) {
+      const tick = w.tick;
+      night.engine.step(1);
+      const cards = w.things.list.filter(t => t.data.mvSeat === "Sal" && t.data.mvFirst === 10673 && t.data.mvKind === "fold");
+      expect(cards.length, `cards in Sal's fold at ${tick}`).toBe(5);
+      for (const card of cards) {
+        ids.add(card.id);
+        if (tick < 10676) {
+          expect(typeof card.data.mvSince).not.toBe("number");
+          expect(drawnOnMove(w, card, tick)?.part).toBe("stands");
+        } else {
+          expect(card.data).toMatchObject({ mvAction: "fold", mvSince: 10676, mvKnown: 10676, mvUntil: 10724 });
+          expect(w.men.Sal.action).toBe("fold");
+        }
+      }
+    }
+    expect(ids).toEqual(new Set(["card.18", "card.21", "card.24", "card.37", "card.43"]));
+  }, 120_000);
+
+  it("unread moves wait at most one puppet step; unrelated orders do not delay them", () => {
+    const w = control(false).engine.world;
+    const man = { ...w.men.Sal, action: "idle", actionSince: 200 };
+    for (const [kind, action] of [
+      ["ante", "ante"], ["bet", "push a bet"], ["call", "call"], ["raise", "raise"], ["fold", "fold"],
+      ["top_up", "top up"], ["show", "show his cards"], ["deal", "deal"], ["deal", "deal the draw"],
+      ["deal", "dealer draws"], ["discard", "ask for cards"], ["discard", "dealer draws"],
+    ] as const) {
+      for (const order of [action, "answer"]) {
+        const thingKind = ["fold", "show", "deal", "discard"].includes(kind) ? "card" : "stack";
+        const t: Thing = { ...w.things.list.find(o => o.kind === thingKind)!, data: { mvFirst: 201, mvKind: kind, mvSeat: "Sal" } };
+        const men = { Sal: { ...man, inbox: [{ action: order, must: true }] } };
+        for (let lag = 0; lag <= K; lag++) stampMen([t], men, 201 + lag, config.clock.tickHz, K);
+        expect(t.data.mvKnown).toBe(201 + (order === action ? K : 0));
+      }
+    }
+  });
+});

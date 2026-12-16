@@ -565,6 +565,14 @@ export const TAKE_ACTIONS: readonly string[] = ["take the money"];
  */
 /** The dealer's action for a roll of the player's that the game breaks (src/scenes/sal/puppet/respond.ts, roll_broken). */
 export const ROLL_ACTION = "break a roll";
+// Match the compulsory orders in sal/puppet/respond.ts. A look or a
+// reaction isn't a reason to hold up cash or cards. Both the initial
+// deal and replacements are stamped "deal"; the dealer can draw too.
+const moveOrders: Partial<Record<HandMoveKind, readonly string[]>> = {
+  ante: ["ante"], bet: ["push a bet"], call: ["call"], raise: ["raise"], fold: ["fold"],
+  top_up: ["top up"], show: ["show his cards"],
+  deal: ["deal", "deal the draw", "dealer draws"], discard: ["ask for cards", "dealer draws"],
+};
 const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]; own?: readonly string[]; fresh?: true }>> = {
   gather: { name: "gather the cards", his: ["gather the cards"] },
   pot: { name: "pull in the pot", his: ["pull in the pot", "gather the cards", "push the pot"], own: ["push the pot"] },
@@ -589,7 +597,7 @@ const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]
  * A new stamp gets the man's action. The game says a move on one tick; the table shows it on the next
  * (`first`); the man's own action for it begins on his next puppet step, which is `first` itself or up to
  * `waitTicks` after it (MEASURED Dec 5, 2026, hand.whole seed 2: 0 to 3 ticks after). So: an action that
- * began on `first - 1` or later is the move's and is written at once; otherwise the stamp waits, at most
+ * began on `first - 1` or later is the move's unless its order is still unread; otherwise the stamp waits, at most
  * `waitTicks`, for him to begin one, and takes the action he is doing then if he begins none.
  * A gather and a pot are written by the move's own name and not by what he is doing (`NAMED`).
  * An older stamp gets the tick on which he first did another action (`mvCut`); one older than
@@ -740,7 +748,16 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
         if (!doing) t.data.mvAlone = true;
         continue;
       }
-      if (man.actionSince < first - 1 && tick - first < waitTicks) continue;
+      if (tick - first < waitTicks) {
+        if (man.actionSince < first - 1) continue;
+        // The puppet steps BEFORE the game. If he started (say) an answer on the
+        // tick the game ordered the ante, it cannot be that ante. Keep the thing
+        // at its source until he reads the order, within the usual one-step limit.
+        if (man.actionSince === first - 1) {
+          const orders = moveOrders[t.data.mvKind as HandMoveKind];
+          if (orders && man.inbox?.some(q => q.action && orders.includes(q.action))) continue;
+        }
+      }
       t.data.mvAction = man.action;
       t.data.mvVariant = man.variant;
       t.data.mvSince = man.actionSince;
