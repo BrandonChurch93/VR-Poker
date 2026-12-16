@@ -110,6 +110,45 @@ export const oweOf = (things: ThingsSlice, e: { readonly to: unknown; readonly s
   return row;
 };
 
+/**
+ * THE GAME GAVE A PRICE BACK: NO HAND TAKES IT OFF THE FELT AFTER THAT (the shop's builder, 9:54 AM MT Dec 16,
+ * 2026, MEASURED on his price-before-thing, seed 93: boombox pressed 30, spent 32, the player leaves on 100, the
+ * game gives the 5 stacks back on 101 (`player_left.givenBack`, 200 dollars; game.ts, giveBackHeld: the prices the
+ * shop held for things not yet handed over); the table's row stayed and the dealer's hand still took 5 stacks on
+ * 157: the pile showed 10 where the game counts 15. The lead's B8259: "Preserve gameplay ledger as owner of
+ * amount, only display follows ... Maintain table totals always").
+ * NOW: on the game's `player_left` and `night_ended`, the stacks given back (`givenBack` dollars by the game's
+ * stack value; `night_ended` says the night's whole sum, so what was counted before is not counted again:
+ * `made.owedBack`) are struck from the house's rows, the newest price first (the shop charges one order at a time
+ * and the one not handed over is the last), each row by no more than it still owes. A take of his that is on its
+ * way to its touch takes what its rows still owe then (doTake), or nothing.
+ * NOT BUILT, counted honestly: stacks of a price given back that his hand had ALREADY taken off the felt are not
+ * brought back by a hand here; their number is kept in `made.owedBackShort` (the felt shows that many too few).
+ * A fine is never struck. Nothing is made and nothing moves.
+ */
+export const givenBackOf = (things: ThingsSlice, e: { readonly givenBack?: number }, stackValue: number): { stacks: number; struck: number; short: number } | null => {
+  const total = typeof e.givenBack === "number" && Number.isFinite(e.givenBack) && stackValue > 0 ? Math.round(e.givenBack / stackValue) : 0;
+  let need = total - Number(things.made.owedBack ?? 0);
+  if (!(need > 0)) return null;
+  const stacks = need;
+  things.made.owedBack = total;
+  const rows = things.owed ?? [];
+  for (let i = rows.length - 1; i >= 0 && need > 0; i--) {
+    const row = rows[i]!;
+    if (row.kind !== "purchase" || row.stacks <= 0) continue;
+    const cut = Math.min(row.stacks, need);
+    row.stacks -= cut;
+    need -= cut;
+    if (row.stacks <= 0) {
+      row.aim = null;
+      row.take = null;
+    }
+  }
+  if (rows.some((r) => r.stacks <= 0)) things.owed = rows.filter((r) => r.stacks > 0);
+  if (need > 0) things.made.owedBackShort = Number(things.made.owedBackShort ?? 0) + need;
+  return { stacks, struck: stacks - need, short: need };
+};
+
 /** How many stacks the felt still shows too many of at the player's seat: what is owed and not taken yet. */
 export const owedStacksOf = (things: Readonly<ThingsSlice>): number => (things.owed ?? []).reduce((sum, r) => sum + Math.max(0, r.stacks), 0);
 

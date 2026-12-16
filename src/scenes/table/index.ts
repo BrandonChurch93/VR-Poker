@@ -36,7 +36,7 @@ import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong 
 import { stepTakenOff } from "./takeoff";
 import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { keepThrownCash } from "./cashkept";
-import { oweOf, stepOwed } from "./owed";
+import { givenBackOf, oweOf, stepOwed } from "./owed";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
@@ -220,6 +220,11 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       // Money thrown at a man that the game took as his (the lead's B8217; cashkept.ts): any other spend is not shown here.
       keepThrownCash(things, e, tick, clock);
       oweOf(things, e, tick);
+      break;
+    case "player_left":
+    case "night_ended":
+      // A price the game gave back is no longer taken off the felt by a hand (owed.ts, givenBackOf).
+      givenBackOf(things, e, config.game.stackValue);
       break;
     case "move_refused":
       // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
