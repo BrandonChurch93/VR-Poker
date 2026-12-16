@@ -43,7 +43,11 @@ afterEach(() => {
   forgetNoSteps();
 });
 
-const night = () => {
+/** CONSTRUCTED (the lead's B9160: "one explicitly CONSTRUCTED alternate placement"): places no night of the game
+ *  laid. His roll 34.5 mm and 38 mm off where the table laid it, his one lying stack 13 mm and 18 mm off and turned a
+ *  quarter turn. Put by this test, by hand, before the push; the table is not asked whether it would lay them so. */
+const ALT = { roll: [-0.3, 0.008 - 0.038] as const, lies: [-0.4, 0.05] as const, liesQ: [0, Math.SQRT1_2, 0, Math.SQRT1_2] as const };
+const night = (alt = false) => {
   const world: World = emptyWorld(config, config.seed);
   const ctx: Ctx = { config, random: createRandom(config.seed), clock };
   system.init(world, ctx);
@@ -61,6 +65,12 @@ const night = () => {
   const rolls = moneyOf(world.things, MAN).filter((t) => t.kind === "roll");
   const roll = rolls[0]!;
   for (const t of rolls.slice(1)) { t.owner = null; t.data.spot = "gone"; t.where = "away"; }
+  if (alt) {
+    roll.p[0] = ALT.roll[0]; roll.p[2] = ALT.roll[1];
+    lies.p[0] = ALT.lies[0]; lies.p[2] = ALT.lies[1];
+    lies.q = [...ALT.liesQ] as typeof lies.q;
+    for (let i = 0; i < 30; i++) step();
+  }
   const counts = () => ({ his: worthOf(moneyOf(world.things, MAN)), pot: worthOf(potOf(world.things)) });
   const man = (action: string, since: number, until: number) => {
     (world.men as Record<string, unknown>)[MAN] = { action, variant: 0, actionSince: since, actionUntil: until, args: [], queue: [] };
@@ -97,8 +107,8 @@ const giverOf = (five: number, lying: Vec3, seen: HandMove[]): StepsGiver => (mo
   return { touch: S + 36, letGo: S + 64, holdAt: layer(0) };
 };
 
-const run = (five: number, register: "yes" | "no" | "other shape", noGiver = false) => {
-  const { world, step, lies, roll, counts, man, now } = night();
+const run = (five: number, register: "yes" | "no" | "other shape", noGiver = false, alt = false) => {
+  const { world, step, lies, roll, counts, man, now } = night(alt);
   const seen: HandMove[] = [];
   const shapes: OwnBreakShape[] = [];
   const giver = giverOf(five, [lies.p[0], lies.p[1], lies.p[2]], seen);
@@ -224,10 +234,23 @@ describe("a man's own roll, broken for a raise of his, is his hand's move where 
     expect(r.five5.filter((t) => t.where === "table" && t.data.path !== true).length).toBe(WORTH);
   });
 
-  for (const FIVE of [24, 25]) {
-    it(`REGISTERED, the five stacks' touch +${FIVE} (the roll's let go +24): the roll is stamped his own "roll_in" and lies where it lay until its touch, away after its let go; the five are made at the roll's place, three the raise's and two his own "change_out", all with the break's tick; none is seen before its touch nor anywhere but at the hand; the lying stack is live and seen where it lies until its touch; the ids and the counts are as before`, () => {
-      const r = run(FIVE, "yes");
+  for (const [FIVE, PLACED] of [[24, false], [25, false], [24, true]] as const) {
+    it(`REGISTERED${PLACED ? ", CONSTRUCTED ALTERNATE PLACEMENT (B9160; put by this test, laid by no night)" : ""}, the five stacks' touch +${FIVE} (the roll's let go +24): the roll is stamped his own "roll_in" and lies where it lay until its touch, away after its let go; the five are made at the roll's place, three the raise's and two his own "change_out", all with the break's tick; none is seen before its touch nor anywhere but at the hand; the lying stack is live and seen where it lies until its touch; the ids and the counts are as before`, () => {
+      const r = run(FIVE, "yes", false, PLACED);
       const F = r.F;
+      if (PLACED) {
+        // The made places are the ones the break was read at (they stayed put over 30 ticks before the push), the
+        // roll and the lying stack are not one in another there, and no other thing on the table is at either.
+        const others = r.world.things.list.filter((t) => t && t !== r.roll && t !== r.lies && !r.five5.includes(t) && t.where === "table");
+        const near = others.map((t) => ({ id: t.id, roll: flat(t.p, r.lay) - (Math.hypot(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) + Math.hypot(kindOf("roll").size[0], kindOf("roll").size[2])) / 2, lies: flat(t.p, r.liesAt) - (Math.hypot(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) + Math.hypot(STACK_W, STACK_D)) / 2 }));
+        const least = (k: "roll" | "lies") => near.reduce((a, b) => (b[k] < a[k] ? b : a), { id: "-", roll: Infinity, lies: Infinity });
+        console.log(`OWNBREAK CONSTRUCTED PLACEMENT: the roll put at ${mm(r.lay)}, the lying stack at ${mm(r.liesAt)} turned a quarter turn; between their outlines' circles ${((flat(r.lay, r.liesAt) - (Math.hypot(kindOf("roll").size[0], kindOf("roll").size[2]) + Math.hypot(STACK_W, STACK_D)) / 2) * 1000).toFixed(1)} mm; other things on the table ${others.length}, the nearest circle to the roll ${least("roll").id} ${(least("roll").roll * 1000).toFixed(1)} mm, to the lying stack ${least("lies").id} ${(least("lies").lies * 1000).toFixed(1)} mm`);
+        expect([r.lay[0], r.lay[2]]).toEqual([ALT.roll[0], ALT.roll[1]]);
+        expect([r.liesAt[0], r.liesAt[2]]).toEqual([ALT.lies[0], ALT.lies[1]]);
+        expect(flat(r.lay, r.liesAt) - (Math.hypot(kindOf("roll").size[0], kindOf("roll").size[2]) + Math.hypot(STACK_W, STACK_D)) / 2).toBeGreaterThan(0);
+        expect(least("roll").roll).toBeGreaterThan(0);
+        expect(least("lies").lies).toBeGreaterThan(0);
+      }
       const ids = r.five5.map((t) => t.id);
       const pots = r.five5.filter((t) => moneySpotOf(t) === "pot");
       const piles = r.five5.filter((t) => moneySpotOf(t) === "pile");
