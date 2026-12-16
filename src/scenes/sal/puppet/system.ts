@@ -39,7 +39,7 @@ import { forgetRest, keepRest, keptRest } from "./rides";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
-import { respond, type Response } from "./respond";
+import { BACK_MOST, respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
 
 /** What takes away the steps given for a take with no body drawn (below, "WITH NO BODY DRAWN"); null when none are given. */
@@ -165,6 +165,31 @@ const isFiniteV3 = (p: readonly number[] | null | undefined): p is Vec3 =>
   !!p && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
 const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.call(ACTIONS, name);
 /** His answer to a thing done to him (./respond.ts, `thing_done`): one of the three moves, with the event's name. */
+/**
+ * A RETURN OF MONEY BY THE DEALER'S HAND (the lead's B8473 and B8482, Dec 16, 2026: "two unsqueezed distinct
+ * carries"). The game sends money back to two or three men on one tick (the player is all in for less: game.ts,
+ * `stacks_returned`, one a man). Each is a carry of his one right hand from the pot to a pile (../built/back.ts):
+ * his hand is at the stack late in the action, by the way's length, and lets it go on its step 12. A carry squeezed to its share of
+ * a run (MEASURED seed 26, tick 21380: 24 ticks each) or cut is over before his hand is at the stack. So a return
+ * keeps its own seconds (actions.ts) whatever is ordered with it, and a later order of the game waits behind it
+ * as behind a top up. The cause is the carry and the time is the action's own. The slide of what the player
+ * pushed too much back to the player (B5.01) is not one of these and goes as it did.
+ */
+/**
+ * A RETURN OF SEVERAL STACKS UNDER ONE HAND (the lead's B8528, B8542, B8553): his hand comes over each stack of
+ * the return before it goes to the pile, so the action is longer than its seconds by 4 steps of his body a stack
+ * after the first: 3 to come over it (built/back.ts, `BACK.hopSteps`) and 1 for its own let go, the first taken
+ * let go first, a step apart, and none before the last is taken (the first touch no later than the action's
+ * step 11: the last touch is then step 11 + 3 (m - 1), the first let go step 12 + 3 (m - 1)). By the count the
+ * game's event gave (respond.ts puts it last in the args, no more than `BACK_MOST` a carry). A count of the
+ * game, not a measure of the night: the length is the same whatever plays.
+ */
+export const backMoreTicks = (args: readonly (string | number)[], k: number): number => {
+  const n = args[args.length - 1];
+  return typeof n === "number" && Number.isFinite(n) && n > 1 ? 4 * k * (Math.min(BACK_MOST, Math.floor(n)) - 1) : 0;
+};
+const carriesBack = (action: string, args: readonly (string | number)[]): boolean => action === "take stacks back" || (action === "slide stacks back" && args[1] !== "extra");
+
 const waitsAsAnswer = (action: string, args: readonly (string | number)[]): boolean =>
   (action === "answer" || action === "lean back" || action === "lean in") && typeof args[0] === "string" && args[0].includes(".");
 
@@ -429,7 +454,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026: "Fix the actual top-up timing; do not register a cut"):
     // the next order of the game waits in his queue until the money is on the table. MEASURED before on
     // night.first seed 1987: Vince's top up of tick 68,892 was ended by his ante 24 ticks into its 104.
-    s.action === "top up" || s.action === TAKE_ACTION ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+    s.action === "top up" || s.action === TAKE_ACTION || carriesBack(s.action, s.args) ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
 
   /** The most ticks past his top up's end a queued order waits for the table to send its stacks. */
   const PUSH_WAIT_MOST_TICKS = 32;
@@ -941,7 +966,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
       const totalSeconds = seconds.reduce((a, b) => a + b, 0);
       const squeeze = totalSeconds > 0 ? runMostSeconds(seconds) / totalSeconds : 1;
-      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
+      // THE RETURNS UNSQUEEZED (`carriesBack`): one after the other, each its own seconds.
+      const carry = (r: (typeof musts)[number]): boolean => me === "Sal" && carriesBack(r.action as string, r.args ?? []);
+      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * (carry(r) ? 1 : squeeze), ctx) + (carry(r) ? backMoreTicks(r.args ?? [], k) : 0) }));
       // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
@@ -952,7 +979,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const inTopUp = s.action === "top up" && T < s.actionUntil;
       // THE TAKE WHOLE (B8265): and behind his take of money owed.
       const inTake = me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil;
-      if (inRow || inTopUp || inTake) {
+      // THE RETURN WHOLE (`carriesBack`): and behind a return of money that is going.
+      const inBack = me === "Sal" && carriesBack(s.action, s.args) && T < s.actionUntil;
+      if (inRow || inTopUp || inTake || inBack) {
         // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
         s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
