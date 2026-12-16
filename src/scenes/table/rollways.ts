@@ -183,6 +183,36 @@ export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: Cl
   }
 };
 
+/**
+ * READ ONLY, FOR THE NIGHT'S END (the whole-game joiner's ask, 4:27 PM MT Dec 16, 2026; the lead's B9326: the night's
+ * exit is his): every break whose change is still in the dealer's hand because the roll was not handed over.
+ * Nothing is written by it.
+ *   "held"  the roll is still the one the table left in the player's hand after a miss (`handOff`, `handOffMissed`:
+ *           in his hand, or let go and not lying yet); its stacks are held back (`mvHold`).
+ *   "again" the roll lies, stamped anew (`mvAgain`), and no action of the dealer's is written on it yet; its stacks
+ *           wait with it (`mvAgain`, none written).
+ * `stacks`: the ids of the stacks of that break's change that are in his hand in that state (none where the change
+ * was out before the miss). A break whose pieces his action is written on is in his hand's move and is not listed.
+ */
+export type HeldChange = { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again"; rollHeldBy: string | null; stacks: string[] };
+export const heldChangeOf = (world: { readonly things: { readonly list: readonly Thing[] } }): HeldChange[] => {
+  const out: HeldChange[] = [];
+  const list = world.things.list;
+  for (const t of list) {
+    const d = t?.data;
+    if (!d || t.kind !== "roll" || t.where === "away") continue;
+    const held = typeof d.handOff === "number" && typeof d.handOffMissed === "number";
+    const again = !held && d.mvAgain === true && typeof d.brokeAt === "number" && d.mvKind === "roll_in" && typeof d.mvSince !== "number";
+    if (!held && !again) continue;
+    const brokeAt = Number(held ? d.handOff : d.brokeAt);
+    const stacks = list
+      .filter((c) => !!c?.data && c.kind === "stack" && c.where === "man" && c.data.mvKind === "change_out" && (held ? c.data.mvHold === brokeAt : c.data.brokeAt === brokeAt && c.data.mvAgain === true && typeof c.data.mvHold !== "number" && typeof c.data.mvSince !== "number"))
+      .map((c) => c.id);
+    out.push({ roll: t.id, owner: t.owner as SeatName, brokeAt, state: held ? "held" : "again", rollHeldBy: t.heldBy ?? null, stacks });
+  }
+  return out;
+};
+
 /** How many ticks apart the world's ways of a change's stacks begin (money.ts, bringStacks: 1 + n * 4). */
 const CHANGE_APART_TICKS = 4;
 /** What stampMen writes of his action on a piece: taken off a stack that is held back, so that it waits anew. */
