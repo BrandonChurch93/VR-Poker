@@ -42,6 +42,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 543, Dec 15, 2026, 11:50 PM MT. Chat only, quiet hours. Attached Working Looks 1365 and 1366, Holding the house card before and after, and the prior finished Phase 2 Preview 01 One Hand With Stand-Ins, 114 seconds. Dec 14 public link unchanged. MEASURED in the gameplay tree: 1,670/1,838 entries pass the register, 90.9% of entries, not the whole project. Sal 29, Vince 56, Donnie 48, hands 4 and sound 31 outstanding. The five shop takes recorded successfully. Four timed tests and the slower graphics-tier check still need an isolated pass. No physical Quest evidence. Project and low score unjudged; quality paused, 0/36, 18 reserved. MEASURED offline plan: 25,407 of the STATED 25,000 credits, 4,162 on 117 ledger rows without a shipped cut. No paid calls. Next the last-step replies, the whole hand, checks and updating the existing preview.
+
 - Status 542, Dec 15, 2026, clock stamp 11:27 PM MT. Delivered in this chat with the Dec 14 live address. Attached Working Looks 1361 Before the draw, 1362 The next hand, 1363 Wrist guide and 1364 Leaving the table, plus the prior completed Phase 2 Preview 01 One Hand With Stand-Ins (114 s). The visitor switching two cards saw replacements, ante/check/call/show, help and leaving. That was an alternate route, not the plain visitor pass; its record says passed false and whole false. MEASURED on the 542 register record: 1,662 of 1,838, 90.4% of the register only; 176 remaining (Sal 29, Vince 56, Donnie 48, hands 4, sound 39). A built part is not visual approval. Physical Quest UNKNOWN. Quality paused, 0/36 hours, 18 reserved, project and low score unjudged. MEASURED 25,407 credits of the STATED 25,000. No paid calls. No routine phone notice.
 
 - Status 541, Dec 15, 2026, clock stamp 11:00 PM MT. Attached to this chat: Working Look 1358 Pulling the lamp chain, 1359 Lights out, 1360 Three held and two on the table, opened whole (1280x720), and the last completed preview Phase 2 Preview 01 One Hand With Stand-Ins (MEASURED 114 s, earlier build). Live address is still Dec 14, not these tests. MEASURED on b4367b8b1: capture and autopilot on seeds 1987, 1988, 1989 end by leaving after the same 23, 16, 17 hands, 52 distinct cards on every tick they were out. Not visitor evidence. The real browser draw gives the two replacement cards but the release of the remaining three failed repeatedly. MEASURED 1,626/1,838 rows marked built, 212 stand-ins. Physical headset UNKNOWN. Quality paused, 0/36 h, 18 held for the finished game, no score. MEASURED 25,407 of the stated 25,000, no paid calls. Routine chat update only; no phone notice.
@@ -586,13 +588,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 15, 2026, 11:27 PM MT
+- Tick: Dec 15, 2026, 11:50 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 226 h 58 min (open); phase 4 226 h 58 min (open); phase 5 226 h 58 min (open); phase 6 2 h 13 min (open); phase 7 2 h 13 min (open).
-- Last status: Dec 15, 2026, 11:27 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 227 h 21 min (open); phase 4 227 h 21 min (open); phase 5 227 h 21 min (open); phase 6 2 h 36 min (open); phase 7 2 h 36 min (open).
+- Last status: Dec 15, 2026, 11:50 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2530,6 +2532,15 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8236 to B8239 (Dec 15, 11:28 to 11:31 PM MT). Use actual player hands for Phase 6 clips. Accept the unbroken roll's return and the aligned controls. Take shop through 4c4868c93, including return times and kept item paths; next coins, darts, walls and the four by-hand cases. Check Sal's nape in the animated call before changing any detection rule. MEASURED after resuming: both copies have the same manifest, 15 hashes each pass, the copy guard passes.
 - B8240 (Dec 15, 11:31 PM MT). The men owner isolates Sal sitting back into the intended 150 mm nape gap on tick 212. Preserve the performance and the real 120 mm boundary. Next shop targets the next drawn posture in the test driver alone, checks the actual per-tick gap and separately tests the case where a stationary hand is reached by a moving head; men continue Sal's cards and the paired top-up.
 - B8241 (Dec 15, 11:32 PM MT). Take the bowl handoff as well as the slide in 0c3cb4353. The first layout has no clear place on the left for this bowl. Do not disturb keys or cash. Next verify the nut or bowl can be taken one-handed, check the actual line and wrist, then die, beer case and piles.
+- B8242 (Dec 15, between Status 542 and 543). Correct proof claims rather than extrapolating from the first hand to a whole night. Give each row its own recorded evidence and do not mark an incomplete night finished. Next check Vince's F1.18 in a separate whole night and regenerate the playback tables.
+- B8243 (same interval). Hold the printed cards by the edge, text to the player. Keep the real mouse purchase, not a shortcut. Next check the remaining grips and controllers.
+- B8244 (same interval). A man keeps money thrown at him, with one game spend. Do not treat an ante as taken from a stack already in the hand. Next prove last stack, rolls, hand contact and the next ante.
+- B8245 (same interval). Use the recorded player-hand routes for the menu, quarters, extinguisher, hairspray and flare. MEASURED all five recordings succeeded in the gameplay tree with their requested sound rows. The new video is still running. Next make the Phase 7 recording with hand actions, gags, banter and settlement and check replay.
+- B8246 (same interval). MEASURED F1.18 whole-night check passed on seed 9; update the two playback records. No paid sound. Next prove tape, missed lighter and other free triggers from what actually ships.
+- B8247 (same interval). The player's taking the offered bowl must not leave Vince's hand behind. Take ba7344f0a and 581f0651c, leave E4.08 open until its way through the ante and its natural trigger have been checked. Next close the floating interval and check the real nut take.
+- B8248 (same interval). The dealing clearance is on the joined gameplay branch. Distinguish the 30-second timeouts from the observed money path gaps. Next run the long tests in isolation, and pair the late top-ups, returns, order and settlement across hands.
+- B8249 (Dec 15, 11:50 PM MT). Take the bowl and miss-pour probes, not the old playback tables, and keep silence distinct from an existing sound. The offline plan's 4,162 credits on takes not kept are measured against the shipped list, all 635 voice timing records present. Next check the full 17 nights and the grip or contact gaps without purchases.
+- B8250 and B8251 (Dec 15, 11:50 PM MT). Share the arm target type with the money join. Keep the shop's own action first, the physical answer next and the last-step line last. Never move the viewer, cancel a wager or stretch a limb to fake a contact. Next lead joins those replies, the men owner finishes the open poker actions and checks each response, the whole-game joiner measures the cash hand.
 
 ## Calls by the manager
 
