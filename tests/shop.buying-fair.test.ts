@@ -27,16 +27,28 @@ const GAP_PAID_BY_TICKS = 2;
 /** The game's order is read through the player's second turn of the first hand. */
 const TURNS_OF_YOURS = 2;
 const RUN_TICKS = 4200;
+/** The burst: this many things pressed, one every BURST_EVERY ticks from PRESS_FROM (the batch, B8551). */
+const BURST_PRESSES = 6;
+const BURST_EVERY = 30;
+/** His body's present action is this old before a serve begins in front of a due step of his (src/shop/system.ts, SAL_BODY_FOLLOWS_TICKS). */
+const BODY_FREE_TICKS = 4;
 
-type Presses = "none" | "one" | "all";
-interface Begin { tick: number; item: string; next: string; due: boolean; salSpeaks: boolean; salAction: string; salBusy: boolean; owedFree: boolean }
+type Presses = "none" | "one" | "all" | "burst";
+interface Begin { tick: number; item: string; next: string; due: boolean; salSpeaks: boolean; salAction: string; salActionAge: number; salBusy: boolean; owedFree: boolean }
 interface Take { tick: number; next: string; steps: number }
+/** One touch of Sal's hand: the tick, and for each row it paid the row's number, what was bought and the stacks taken. */
+interface Touch { tick: number; rows: { n: number; what: string; stacks: number; left: number }[] }
+interface Spend { tick: number; what: string; stacks: number }
 interface Played {
   order: string[];
   first: Record<string, number>;
   antes: string[];
   begins: Begin[];
   takes: Take[];
+  touches: Touch[];
+  spends: Spend[];
+  downs: { tick: number; item: string }[];
+  serveInATake: number[];
   dollars: number;
   over: boolean;
   ticks: number;
@@ -53,13 +65,15 @@ const play = (presses: Presses, upTo: number): Played => {
     name: "scripted",
     at: (tick: number) => {
       const inputs = stillInputs(tick, config);
-      const n = (tick - night.startTick - PRESS_FROM) / PRESS_EVERY;
-      const press = presses === "all" ? n >= 0 && Number.isInteger(n) : presses === "one" ? n === 0 : false;
+      const n = (tick - night.startTick - PRESS_FROM) / (presses === "burst" ? BURST_EVERY : PRESS_EVERY);
+      const press = presses === "all" ? n >= 0 && Number.isInteger(n) : presses === "one" ? n === 0 : presses === "burst" ? n >= 0 && n < BURST_PRESSES && Number.isInteger(n) : false;
       if (press) inputs.presses.push(`shop.buy:${items[(n + SEED) % items.length]}`);
       return inputs;
     },
   } as never);
-  const out: Played = { order: [], first: {}, antes: [], begins: [], takes: [], dollars: 0, over: false, ticks: 0 };
+  const out: Played = { order: [], first: {}, antes: [], begins: [], takes: [], touches: [], spends: [], downs: [], serveInATake: [], dollars: 0, over: false, ticks: 0 };
+  const inService = new Map<string, string>();
+  let touchWas = -1;
   let last = "";
   let steps = 0;
   let yours = 0;
@@ -76,10 +90,22 @@ const play = (presses: Presses, upTo: number): Played => {
       if (next === "You:turn") yours += 1;
       last = next;
     }
-    for (const h of w.game.happenings as readonly { kind: string; seat?: string }[]) {
+    for (const h of w.game.happenings as readonly { kind: string; seat?: string; to?: string; what?: string; stacks?: number }[]) {
       if (out.first[h.kind] === undefined) out.first[h.kind] = t;
       if (h.kind === "ante_paid" && h.seat) out.antes.push(h.seat);
+      if (h.kind === "money_spent" && h.to === "house") out.spends.push({ tick: t, what: String(h.what), stacks: Number(h.stacks) });
     }
+    // The touch of this tick: every row it paid (the table's owedTakes; one row where the table gives no list).
+    const taken = w.things.owedTaken;
+    if (taken && taken.tick !== touchWas && taken.hand === "Sal") {
+      touchWas = taken.tick;
+      const list = (w.things as { owedTakes?: readonly (typeof taken)[] }).owedTakes ?? [taken];
+      out.touches.push({ tick: taken.tick - night.startTick, rows: list.map((r) => ({ n: r.n, what: r.what, stacks: r.things.length, left: r.left })) });
+    }
+    const serving = shop.buying.queue.filter((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding");
+    if (w.men.Sal.action === "take the money" && serving.length > 0) out.serveInATake.push(t);
+    for (const [id, item] of inService) if (!shop.buying.queue.some((o) => o.orderId === id)) { inService.delete(id); out.downs.push({ tick: t, item }); }
+    for (const o of serving) inService.set(o.orderId, o.itemId);
     const sal = w.men.Sal;
     const salBusy = sal.busyUntil !== null && w.tick < sal.busyUntil;
     for (const o of shop.buying.queue) {
@@ -89,7 +115,7 @@ const play = (presses: Presses, upTo: number): Played => {
       const dueTick = w.game.nextStepTick;
       const due = his(next) && typeof dueTick === "number" && w.tick >= dueTick;
       const salSpeaks = w.talk.speaking.some((l) => l.speaker === "Sal" && l.what === "line");
-      out.begins.push({ tick: t, item: o.itemId, next, due, salSpeaks, salAction: sal.action, salBusy, owedFree });
+      out.begins.push({ tick: t, item: o.itemId, next, due, salSpeaks, salAction: sal.action, salActionAge: w.tick - sal.actionSince, salBusy, owedFree });
     }
     // One take is one action of his with its own price named (the men's args), so a take that follows a take on
     // the next tick is read as a second one.
@@ -107,11 +133,13 @@ describe("shop.buying-fair: the menu pressed all night does not stall the table 
   let none: Played;
   let one: Played;
   let all: Played;
+  let burst: Played;
   beforeAll(async () => {
     await readTheList();
     none = play("none", RUN_TICKS);
     one = play("one", RUN_TICKS);
     all = play("all", RUN_TICKS);
+    burst = play("burst", RUN_TICKS);
   }, 180_000);
 
   it("THE ANTE GOES ON: all four seats pay, the pack is shuffled and the first card is dealt, with a press every 300 ticks", () => {
@@ -145,6 +173,26 @@ describe("shop.buying-fair: the menu pressed all night does not stall the table 
     expect(all.takes.length).toBeGreaterThanOrEqual(2);
     const stalled = all.takes.filter((take, i) => i > 0 && his(all.takes[i - 1]!.next) && take.steps === all.takes[i - 1]!.steps);
     expect(stalled).toEqual([]);
+  });
+
+  it("NO SERVE BEGINS ON THE TICK HIS BODY COMES FREE IN FRONT OF A DUE STEP OF HIS: his step comes first, with a press every 300 ticks and with six things pressed from tick 30; no serve runs in a take", () => {
+    // BEFORE (MEASURED, a press every 300 ticks): the peanuts' serve began on tick 1588, the tick his body came
+    // free, with his shuffle due; the game steps before the men in a tick, so the shuffle came on 1589 and the
+    // thing was reached for and slid with his hands in the shuffle.
+    expect(burst.begins.length).toBeGreaterThanOrEqual(4);
+    for (const run of [burst, all]) {
+      expect(run.begins.filter((b) => b.due && b.salActionAge < BODY_FREE_TICKS)).toEqual([]);
+      expect(run.serveInATake).toEqual([]);
+    }
+    // Every price is paid once and taken once, by one touch each where the table takes one row a touch.
+    const taken = burst.touches.flatMap((touch) => touch.rows);
+    for (const row of taken) expect(taken.filter((r) => r.n === row.n).reduce((sum, r) => sum + r.stacks, 0)).toBe(burst.spends.find((sp) => sp.what === row.what)!.stacks);
+    expect(burst.first.deal_started).toBeLessThanOrEqual(FIRST_DEAL_BY_TICKS);
+    expect(burst.order).toEqual(none.order);
+    console.log(
+      `MEASURED six things pressed every ${BURST_EVERY} ticks from ${PRESS_FROM}: serves begun ${burst.begins.map((b) => `${b.item}@${b.tick} (${b.next}${b.due ? ", due" : ""})`).join(", ")}; ` +
+        `touches ${burst.touches.map((touch) => `${touch.tick}: ${touch.rows.map((r) => `${r.what} ${r.stacks}`).join(" + ")}`).join("; ")}; first card ${burst.first.deal_started}; the player at ${burst.dollars} dollars.`,
+    );
   });
 
   it("REAL SERVICE AT A GAP: the first press is paid for at once, and serves begin inside the hand, in a wait for another seat and in the pause before a step of his", () => {
@@ -182,6 +230,8 @@ describe("shop.buying-fair: the queue's own gate", () => {
 // guard. The guard as first written held it past the start of the first hand (STATED, B8527: it landed on tick 2307).
 describe("shop.buying-fair: the first night, a thing bought while the game's own talk holds the first hand (B8527)", () => {
   const SEED_FIRST = 1987;
+  // The list is read here too, so the row's night is the page's night when the row is run alone.
+  beforeAll(async () => { await readTheList(); });
   const PRESSED = [200, 230] as const;
   /** The first order is in the taking by this many ticks after the first tick with no line said (MEASURED 1: gap 240, begun 241). */
   const BEGUN_AFTER_GAP_TICKS = 2;

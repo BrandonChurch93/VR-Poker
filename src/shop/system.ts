@@ -211,8 +211,13 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   const next = world.game.pending;
   const dueTick = world.game.nextStepTick;
   const salSpeaks = world.talk.speaking.some((line) => line.speaker === "Sal" && line.what === "line");
+  // And a step of his that is due on the tick his body ends an action: the game steps before the men in a tick,
+  // so it was held by that action on this tick and comes on the next (MEASURED, seed 93, a press every 300
+  // ticks: the peanuts' serve began on tick 1588 with his shuffle due, shuffle_started on 1589). His body's
+  // present action has to be SAL_BODY_FOLLOWS_TICKS old before a serve begins in front of a due step of his.
+  const hisStepDue = next !== null && next.actor === "Sal" && typeof dueTick === "number" && world.tick >= dueTick;
   const tableWaitsOnSal =
-    (next !== null && next.actor === "Sal" && typeof dueTick === "number" && world.tick >= dueTick && salSpeaks) ||
+    (hisStepDue && (salSpeaks || world.tick - sal.actionSince < SAL_BODY_FOLLOWS_TICKS)) ||
     (next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS);
   return {
     level1TalkActive,
