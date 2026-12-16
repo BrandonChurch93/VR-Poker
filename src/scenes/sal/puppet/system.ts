@@ -410,7 +410,29 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
    * `busyUntil` one step on only after that end has passed). Without it: `actionUntil`, as before.
    */
   const orderedUntil = (s: Readonly<ManState>): number =>
-    options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+    // THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026: "Fix the actual top-up timing; do not register a cut"):
+    // the next order of the game waits in his queue until the money is on the table. MEASURED before on
+    // night.first seed 1987: Vince's top up of tick 68,892 was ended by his ante 24 ticks into its 104.
+    s.action === "top up" ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+
+  /** The most ticks past his top up's end a queued order waits for the table to send its stacks. */
+  const PUSH_WAIT_MOST_TICKS = 32;
+  /**
+   * THE PUSH AFTER A TOP UP BEGINS WHEN ITS STACKS GO (B8233; the table's cb029bfa, src/scenes/table/money.ts,
+   * `stepPotWaits`): the stacks a push took while his top up was under way wait on his pile (`data.potWait`,
+   * `potSeat`) until the top up's last stack lies, and get the push's stamp on that tick. His push begins on his
+   * first tick with none waiting, so its hand finds its stacks on its first tick as in any push. MEASURED before
+   * this, night.first seed 1987, Vince: the ante began 7 ticks before its stamp and his wrist went 77.4 mm in the
+   * one tick it came. While he waits he stays in his top up, on its last step: a rest begun between the two
+   * would be the action the table's stamp takes (it takes the one begun on the move's tick; MEASURED seed 3:
+   * the stamp said "idle" and the ante's hand found no stack, 83.2 mm in a tick). Bounded: after
+   * `PUSH_WAIT_MOST_TICKS` he goes on whatever the table says.
+   */
+  const pushWaits = (s: Readonly<ManState>, world: World, T: number): boolean => {
+    if (s.action !== "top up" || s.queue.length === 0 || T >= s.actionUntil + PUSH_WAIT_MOST_TICKS) return false;
+    for (const t of world.things.list) if (t && t.data && t.data.potSeat === me && typeof t.data.potWait === "string") return true;
+    return false;
+  };
 
   const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
     const safeHold = Number.isFinite(holdTicks) ? Math.max(0, Math.min(1e9, holdTicks)) : 0;
@@ -632,6 +654,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // B520 (2): the action lasts as long as the performance drawn for it. `busyUntil` (above) is not moved.
       const steps = options.clipSteps(s, k);
       if (steps !== null && Number.isFinite(steps) && steps >= 1) s.actionUntil = T + Math.floor(steps) * k;
+    }
+    if (name === "top up" && !options.clipSteps && gatesByRows) {
+      // THE TOP UP WHOLE (B8233), for a man drawn at the engine's ticks: the run's squeeze gave his top up 24 ticks
+      // of its built row's 160. It is drawn its row's own length; what the game waits for (`busyUntil`) is not moved.
+      const row = rowSeconds(ch.unit, name, v, args, me, undefined);
+      if (row !== null) s.actionUntil = Math.max(s.actionUntil, T + Math.max(k, Math.floor(ticksOf(row, ctx) / k) * k));
     }
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
@@ -863,7 +891,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
       const curDraw = s.action === "deal the draw" || s.action === "dealer draws" ? (() => { const pc = placeAndCount(s.args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
       const inRow = keeps && T < s.actionUntil && safeActionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
-      if (inRow) {
+      // THE TOP UP WHOLE (B8233): an order that comes while he tops up waits behind it too.
+      const inTopUp = s.action === "top up" && T < s.actionUntil;
+      if (inRow || inTopUp) {
         s.queue = [...s.queue, ...run];
       } else {
         const all = keeps ? [...s.queue, ...run] : run;
@@ -871,7 +901,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
       }
       if (cards) s.cards = cards;
-    } else if (T >= orderedUntil(s) && s.queue.length > 0) {
+    } else if (T >= orderedUntil(s) && s.queue.length > 0 && !pushWaits(s, world, T)) {
       const next = s.queue[0];
       s.queue = s.queue.slice(1);
       start(s, next.action, next.args, T, world, ctx, k, next.ticks);
@@ -987,7 +1017,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         start(s, "idle", [], T, world, ctx, k);
       }
     }
-    if (T >= s.actionUntil && s.action !== "idle") {
+    if (T >= s.actionUntil && s.action !== "idle" && !pushWaits(s, world, T)) {
       // An action he plays whole (`rideSteps`): it runs out here as it always did and his rest begins as it
       // always did; where its performance has steps left, they ride that rest from this step on.
       const steps = ridesForTest.enabled && options.rideSteps ? options.rideSteps(s, k) : null;

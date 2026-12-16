@@ -44,6 +44,7 @@
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3, World } from "../../core/world";
+import { TABLE_GUARD_ROWS } from "./tableguard.rows";
 import { registerHandSteps, registerTouchTick, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver, type TouchNamer } from "../table/handsteps";
 import { pathEnd } from "../table/cards";
 import { moneySpots, placeOf, TABLE } from "../table/layout";
@@ -144,6 +145,19 @@ export const BRING = {
    */
   pushOwn: false,
 } as const;
+
+/**
+ * THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026). By top-up clip: the step his right hand has the money
+ * (in his jacket; in his pocket) and the step the clip lets it go at his piles. MEASURED on the two files'
+ * right wrists: Vince's stands at his jacket on steps 6 to 9 and over his piles on 16 to 19; Donnie's turns
+ * at his pocket on step 6, is up over the rail by 8, and stands over his piles on 14 and 15.
+ */
+export const TOP_UP_STEPS: Readonly<Record<string, readonly [touch: number, letGo: number]>> = {
+  "vince.action.top-up-his-money.1": [9, 19],
+  "donnie.action.top-up-his-money.1": [8, 15],
+};
+/** Half the length of a stack under his palm, metres: how far from the palm's point the wad is over the table. */
+export const WAD_HALF_M = 0.067;
 
 /** The stamp's keys of the place the highest thing of a move lay at (the table writes them: src/scenes/table/handsteps.ts). */
 export const TOP = ["mvTx", "mvTy", "mvTz"] as const;
@@ -1168,6 +1182,9 @@ export const makeReach = (
   ): Brought | null => {
     const since = s.before ? s.before.since : null;
     if (since === null || !knuckle) return null;
+    // THE TOP UP WHOLE (B8233): the top up he came from ran to its last step, the money went to his piles in it.
+    const upSteps = man.clips.get(after.came.before.name)?.steps;
+    if (upSteps !== undefined && s.actionSince - since >= upSteps * k) return null;
     const kept = brought.get(since);
     const same = !!kept && kept.push === s.actionSince && kept.name === now.name && kept.cameStep === after.came.step && kept.steps === after.steps;
     if (same && now.step !== after.came.step) return kept!;
@@ -1251,6 +1268,8 @@ export const makeReach = (
   /** What the namer says of a stack of a top up: his hand has it from the push's first tick. Null: nothing is kept of that top up (the stack is the table's). */
   const nameBrought = (move: Readonly<HandMove>, world: Readonly<World>): { touch: number; letGo: number; cutAt: number | null; holdAt(tick: number): Vec3 } | number | null => {
     if (move.cutAt === null) return null;
+    // THE TOP UP WHOLE (B8233): his top up ran to its end; the money rode in it (`bringer`), none on the push after.
+    if (wholeTicks(move) !== null && move.cutAt >= move.actionSince + wholeTicks(move)!) return null;
     const s = world.men?.[seat];
     const b = brought.get(move.actionSince);
     // His body is not drawn in that push yet (it is drawn on this tick): the stack is not out.
@@ -1278,13 +1297,226 @@ export const makeReach = (
   };
   const broughtAt = (move: Readonly<HandMove>, tick: number, world: Readonly<World>): { touch: number; letGo: number; at: Vec3 } | null => {
     const named = isTopUp(move) ? nameBrought(move, world) : null;
+    if (!named && isTopUp(move) && move.kind === "top_up") {
+      const own = wholeOfMove(move) ? bringer(move) : null;
+      if (own) return { touch: own.touch, letGo: own.letGo, at: own.holdAt(Math.min(Math.max(tick, own.touch), own.letGo)) };
+    }
     return named && typeof named === "object" ? { touch: named.touch, letGo: named.letGo, at: named.holdAt(Math.min(Math.max(tick, named.touch), named.letGo)) } : null;
+  };
+  // -------------------------------------------------------------------------------------------------
+  // THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026: "Fix the actual top-up timing; do not register a cut").
+  // The puppet no longer ends a top up for the push it was for (src/scenes/sal/puppet/system.ts, `orderedUntil`),
+  // so the money is in his hand IN the top up: out with his hand on the clip's step of the touch (`TOP_UP_STEPS`),
+  // one wad under the middle of his palm, the first to go lowest; let go one a tick over the steps of the clip on
+  // which his palm is nearest his piles; each goes to its place on his piles by the table's own way.
+  // His wrist's road is the file's with the table guard's row (tableguard.rows.ts), lifted so that the wad's
+  // underside is over the rail's top and over his piles as they stand with what has landed, and so that no step
+  // of it is longer than the reach's most. The hold is a closed form of that road.
+  // -------------------------------------------------------------------------------------------------
+  interface Whole {
+    name: string;
+    steps: number;
+    touch: number;
+    n: number;
+    /** The tick after the action's first on which each stack is let go, by its number in the move (the first lowest). */
+    goAt: number[];
+    lastStep: number;
+    wrist: THREE.Vector3[];
+    turn: THREE.Quaternion[];
+    /** How far the road is lifted over the file's with its guard row, metres, by step. */
+    liftM: number[];
+  }
+  const wholes = new Map<string, Whole>();
+  const wholeBy = new Map<number, Whole>();
+  const fileHands = new Map<string, { p: THREE.Vector3; q: THREE.Quaternion }[]>();
+  /** The hand in the room on every step of a clip as its file poses it, the guard's row laid on the wrist. The bones are put back. */
+  const handsOfFile = (name: string): { p: THREE.Vector3; q: THREE.Quaternion }[] => {
+    let list = fileHands.get(name);
+    if (list) return list;
+    list = [];
+    const steps = man.clips.get(name)?.steps ?? 0;
+    for (let i = 0; i < man.bones.length; i++) {
+      const o = man.bones[i]!;
+      keepP[i]!.copy(o.position);
+      keepQ[i]!.copy(o.quaternion);
+      keepS[i]!.copy(o.scale);
+    }
+    const rootTurn = new THREE.Quaternion();
+    const row = TABLE_GUARD_ROWS[name];
+    for (let st = 0; st < steps; st++) {
+      man.pose(name, st);
+      man.root.updateMatrixWorld(true);
+      man.root.getWorldQuaternion(rootTurn);
+      const at = { p: hand.getWorldPosition(new THREE.Vector3()), q: hand.getWorldQuaternion(new THREE.Quaternion()) };
+      const by = row && row.side === "R" ? row.steps[st] : undefined;
+      if (by) at.p.add(new THREE.Vector3(by[0], by[1], by[2]).applyQuaternion(rootTurn));
+      list.push(at);
+    }
+    for (let i = 0; i < man.bones.length; i++) {
+      const o = man.bones[i]!;
+      o.position.copy(keepP[i]!);
+      o.quaternion.copy(keepQ[i]!);
+      o.scale.copy(keepS[i]!);
+    }
+    man.root.updateMatrixWorld(true);
+    fileHands.set(name, list);
+    return list;
+  };
+  /** How many of the wad are in his hand on a tick after the action's first. */
+  const wholeInHand = (w: Pick<Whole, "goAt" | "n">, t: number): number => {
+    let gone = 0;
+    for (const g of w.goAt) if (g < t) gone++;
+    return w.n - gone;
+  };
+  /** The road of a whole top up of `n` stacks, `lying` on his two piles before it, each going to pile `pileOf[nth]`. */
+  const makeWhole = (name: string, n: number, lying: readonly [number, number], pileOf: readonly number[]): Whole | null => {
+    const pair = TOP_UP_STEPS[name];
+    const steps = man.clips.get(name)?.steps;
+    if (!pair || !steps || !knuckle || n < 1) return null;
+    const key = `${name}|${n}|${lying[0]},${lying[1]}|${pileOf.join("")}`;
+    const had = wholes.get(key);
+    if (had) return had;
+    const [touch, letGo] = pair;
+    const hands = handsOfFile(name);
+    const palm = hands.map((h) => offOf(h.q, new THREE.Vector3()).add(h.p));
+    const far = (st: number): number => Math.hypot(palm[st]!.x - midPiles[0], palm[st]!.z - midPiles[1]);
+    // The steps he lets go on: as many as a stack a tick needs, the let-go step among them, his palm nearest his piles.
+    const span = Math.max(1, Math.ceil(n / k));
+    let from = Math.max(touch + 1, Math.min(letGo, steps - 1 - REACH.easeSteps - span + 1));
+    let least = Infinity;
+    for (let f = Math.max(touch + 1, letGo - span + 1); f <= letGo && f + span - 1 <= steps - 1 - REACH.easeSteps; f++) {
+      let most = 0;
+      for (let st = f; st < f + span; st++) most = Math.max(most, far(st));
+      if (most < least - 1e-9) {
+        least = most;
+        from = f;
+      }
+    }
+    const w: Whole = { name, steps, touch, n, goAt: [], lastStep: 0, wrist: hands.map((h) => h.p.clone()), turn: hands.map((h) => h.q), liftM: hands.map(() => 0) };
+    for (let r = 0; r < n; r++) w.goAt.push(from * k + r);
+    w.lastStep = Math.min(steps - 1, Math.floor(w.goAt[n - 1]! / k));
+    // The least height of the wrist on each step with money in his hand.
+    for (let st = touch; st <= w.lastStep; st++) {
+      const held = wholeInHand(w, Math.max(touch * k, (st - 1) * k));
+      if (held <= 0) continue;
+      const on: [number, number] = [lying[0], lying[1]];
+      for (let r = 0; r < n; r++) if (w.goAt[r]! < (st + 1) * k) on[pileOf[r] === 1 ? 1 : 0]!++;
+      const r = Math.hypot(palm[st]!.x, palm[st]!.z);
+      let floor = -Infinity;
+      if (r - WAD_HALF_M < TABLE.radius && r + WAD_HALF_M > TABLE.feltRadius) floor = railTop + BRING.railClearM;
+      if (r - WAD_HALF_M < TABLE.feltRadius) floor = Math.max(floor, TABLE.feltY + Math.max(on[0], on[1]) * REACH.stackM + BRING.clearM);
+      if (floor === -Infinity) continue;
+      const need = floor + held * REACH.stackM + BRING.underM - (palm[st]!.y - hands[st]!.p.y);
+      if (need > w.wrist[st]!.y) w.wrist[st]!.y = need;
+    }
+    // No step of the road longer than the reach's most: the lower of two steps too far apart is lifted (not the
+    // clip's first step nor its last: it is come into and left as it always was).
+    for (let pass = 0; pass < 400; pass++) {
+      let moved = false;
+      for (let st = 0; st + 1 < steps; st++) {
+        const a = w.wrist[st]!, b = w.wrist[st + 1]!;
+        if (a.distanceTo(b) <= REACH.stepMostM - 1e-6) continue;
+        const flat = Math.hypot(b.x - a.x, b.z - a.z);
+        if (flat >= REACH.stepMostM) continue;
+        const most = Math.sqrt(REACH.stepMostM * REACH.stepMostM - flat * flat) - 2e-6;
+        const low = a.y < b.y ? st : st + 1;
+        if (low === 0 || low === steps - 1) continue;
+        w.wrist[low]!.y = Math.max(a.y, b.y) - most;
+        moved = true;
+      }
+      if (!moved) break;
+    }
+    for (let st = 0; st < steps; st++) w.liftM[st] = w.wrist[st]!.y - hands[st]!.p.y;
+    if (wholes.size > 64) wholes.clear();
+    wholes.set(key, w);
+    return w;
+  };
+  /** The ticks his top up's clip lasts, or null where the move's clip is no top up with steps of its own. */
+  const wholeTicks = (move: Readonly<HandMove>): number | null => {
+    const name = clipOf(move.action, move.variant);
+    const steps = name && TOP_UP_STEPS[name] ? man.clips.get(name)?.steps : undefined;
+    return steps ? steps * k : null;
+  };
+  /** His stacks of the top up that began on `since` as the world's stamps have them: how many, the pile of each by its number, and how many lay on each pile. */
+  const wholeMoney = (world: ThingsOf, since: number): { n: number; pileOf: number[]; lying: [number, number] } | null => {
+    const lying: [number, number] = [0, 0];
+    const pileOf: number[] = [];
+    let n = 0;
+    for (const t of world.things?.list ?? []) {
+      const d = t?.data;
+      if (!d || t.kind !== "stack") continue;
+      if (d.mvSeat === seat && d.mvSince === since && (d.mvKind === "top_up" || d.mvFromHand === true)) {
+        n++;
+        const nth = Number(d.mvNth);
+        if (Number.isFinite(nth) && nth >= 0) pileOf[nth] = d.pile === 1 ? 1 : 0;
+      } else if (t.owner === seat && d.spot === "pile" && (d.pile === 0 || d.pile === 1)) lying[d.pile]++;
+    }
+    if (n === 0) return null;
+    for (let i = 0; i < Math.max(n, pileOf.length); i++) if (pileOf[i] === undefined) pileOf[i] = i % 2;
+    return { n: Math.max(n, pileOf.length), pileOf, lying };
+  };
+  /** The road of the top up he is drawn in, made from the world's stamps the first time they are seen and kept by the tick it began. */
+  const wholeOfDrawn = (world: ThingsOf, s: Readonly<ManState>, name: string): Whole | null => {
+    const kept = wholeBy.get(s.actionSince);
+    if (kept && kept.name === name) return kept;
+    if (!TOP_UP_STEPS[name]) return null;
+    const money = wholeMoney(world, s.actionSince);
+    if (!money) return null;
+    const w = makeWhole(name, money.n, money.lying, money.pileOf);
+    if (!w) return null;
+    if (wholeBy.size > 32) wholeBy.clear();
+    wholeBy.set(s.actionSince, w);
+    return w;
+  };
+  /** The road a move's stack rides: the one kept where his body was drawn in that top up, else one with nothing lying. */
+  const wholeOfMove = (move: Readonly<HandMove>): Whole | null => {
+    const name = clipOf(move.action, move.variant);
+    if (!name || !TOP_UP_STEPS[name]) return null;
+    const kept = wholeBy.get(move.actionSince);
+    if (kept && kept.name === name) return kept;
+    return makeWhole(name, Math.max(1, move.of), [0, 0], Array.from({ length: Math.max(1, move.of) }, (_, i) => i % 2));
+  };
+  const wholeHold = (w: Whole, nth: number, t: number): Vec3 => {
+    const st = Math.min(w.lastStep, Math.max(w.touch, Math.floor(t / k)));
+    offOf(w.turn[st]!, _o).add(w.wrist[st]!);
+    const down = w.n - 1 - Math.max(0, Math.min(w.n - 1, nth));
+    return [_o.x, _o.y - BRING.underM - (down + 0.5) * REACH.stackM, _o.z];
   };
   const bringer: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
     if (!isTopUp(move)) return null;
+    const w = move.kind === "top_up" ? wholeOfMove(move) : null;
+    if (w) {
+      // THE TOP UP WHOLE: out on the step of the touch, let go on its own tick, in his hand between.
+      const nth = Math.max(0, Math.min(w.n - 1, move.nth));
+      const touch = Math.max(move.first, move.actionSince + w.touch * k);
+      const letGo = Math.max(touch, move.actionSince + w.goAt[nth]!);
+      return { touch, letGo, holdAt: (tick: number): Vec3 => wholeHold(wholeOfMove(move) ?? w, nth, tick - move.actionSince) };
+    }
     const steps = man.clips.get(clipOf(move.action, move.variant)!)?.steps ?? 1;
     const at = Math.max(move.first, move.actionSince + (steps - 1) * k);
     return { touch: at, letGo: at, holdAt: (): Vec3 => [move.from[0], move.from[1], move.from[2]] };
+  };
+  /** His arm in a top up's clip: the wrist on the road of the wad from `easeSteps` before the touch to as many after the last let go. */
+  const applyTopUp = (world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>): Reached | null => {
+    const w = wholeOfDrawn(world, s, now.name);
+    if (!w) return null;
+    const st = Math.min(w.steps - 1, Math.max(0, now.step));
+    // The lift is the road's own on every step (it is 0 on the clip's first and last, and no step of it is over the
+    // most); the share lays only the file's place over where the chest's turn and the breath have carried the hand.
+    const share = Math.max(0, st < w.touch ? (st - (w.touch - REACH.easeSteps)) / REACH.easeSteps : st <= w.lastStep ? 1 : 1 - (st - w.lastStep) / REACH.easeSteps);
+    const lift = w.liftM[st]!;
+    if (!(share > 0) && !(lift > 1e-6)) return null;
+    man.root.updateMatrixWorld(true);
+    hand.getWorldPosition(wNow);
+    hand.getWorldQuaternion(qNow);
+    wrist.copy(w.wrist[st]!);
+    wrist.y -= lift;
+    wrist.lerpVectors(wNow, wrist, Math.min(1, share));
+    wrist.y += lift;
+    t0.copy(qNow).slerp(w.turn[st]!, Math.min(1, share));
+    const shortM = solveArm(upper, fore, hand, wrist, t0);
+    const t = typeof world.tick === "number" ? world.tick - s.actionSince : st * k;
+    return { share: Math.min(1, share), shortM, late: 0, money: Math.max(0, st < w.touch ? 0 : wholeInHand(w, t)) };
   };
 
   const pushAfterTopUp = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void, world?: ThingsOf, s?: Readonly<ManState>): Reached | null => {
@@ -1325,7 +1557,7 @@ export const makeReach = (
   const apply = (world: ThingsOf, s0: Readonly<ManState>, now: Readonly<NowLike>, entered0?: (of?: Readonly<ManState>) => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     if (now.as !== "PLAYS") return null;
     const track = tracks.get(now.name);
-    if (!track) return null;
+    if (!track) return topUps.has(now.name) && s0.action === "top up" ? applyTopUp(world, s0, now) : null;
     // (his rest begun while the push's clip, joined late, is still drawn: the push's own slice, `pushOf`)
     const s = pushOf(s0, now);
     const entered = entered0 && s !== s0 ? () => entered0(s) : entered0;
