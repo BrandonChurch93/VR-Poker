@@ -10,6 +10,8 @@
 //   - the button's up with the pointer past the arm throws nothing: the thing is laid within the arm, upright;
 //   - clippers and the tonic are carried on the arm the same way, and T squeezes neither.
 // By ticks, never by seconds. Numbers are printed as measures.
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
@@ -26,6 +28,8 @@ import { readTheList } from "../src/sound/testing/listread";
 
 const ARM_M = SLEEVE.upperArmM + SLEEVE.forearmM;
 const MEN = ["Sal", "Vince", "Donnie"] as const;
+/** The shop's aimed stream (src/shop/stream.ts, the lead's B8380) is on this tree: then what the shop hears by T is held too. */
+const STREAM_ON_TREE = existsSync(fileURLToPath(new URL("../src/shop/stream.ts", import.meta.url)));
 const seatHead: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
 const code = (what: MouseDo) => mouseKeys.keys.find((k) => k.do === what)!.codes[0]!;
 const deg = (a: Vec3, b: Vec3) => (Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b))))) * 180) / Math.PI;
@@ -62,7 +66,7 @@ const served = (item: string) => {
   }
   expect(id).not.toBeNull();
   const thing = (): Thing => world.things.list.find((t) => t.id === id)!;
-  const read = { wristMost: 0, headMost: 0, held: true };
+  const read = { wristMost: 0, headMost: 0, held: true, low: Infinity };
   let side: HandSide | null = null;
   let watch = false;
   const step = (k: number) => {
@@ -73,6 +77,13 @@ const served = (item: string) => {
       const S = shoulderOf(side, config);
       read.wristMost = Math.max(read.wristMost, dist(world.hands[side].wrist.p, [S[0] + head[0] - seatHead[0], S[1] + head[1] - seatHead[1], S[2] + head[2] - seatHead[2]]));
       read.headMost = Math.max(read.headMost, dist(head, seatHead));
+      // the carried thing's body over the felt: its round's lowest point, as the hand holds it on this tick
+      const shape = tablePort.shape(world, id!);
+      const t = moreOf(world)[side].thing;
+      if (shape && t && world.hands[side].holds === id) {
+        const up = rot(t.q, [0, 1, 0])[1];
+        read.low = Math.min(read.low, t.p[1] - (shape.halfHeight * Math.abs(up) + shape.radius * Math.sqrt(Math.max(0, 1 - up * up))) - tablePort.layout(world).feltY);
+      }
     }
   };
   let x = 0;
@@ -120,7 +131,9 @@ const served = (item: string) => {
     const t = moreOf(world)[s].thing;
     return t ? { ...thing(), p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] } : thing();
   };
-  return { world, mouse, side: s, id: id!, thing, inHand, step, point, key, read, pinch, headOf, up: () => mouse.push(world.tick, { type: "up" }) };
+  /** The events of use the shop has sent out so far in this night ("use...."). */
+  const uses = (): string[] => night.set.shop.dispatchedEvents().map((d) => d.event).filter((e) => e.startsWith("use."));
+  return { world, mouse, side: s, id: id!, thing, inHand, step, point, key, read, pinch, headOf, uses, up: () => mouse.push(world.tick, { type: "up" }) };
 };
 
 /** The button let go with the pointer on Sal's head: what became of the thing over the next `ticks`. */
@@ -150,7 +163,10 @@ describe("a served thing held by the mouse from the seat (B8382, B8385)", () => 
       const { world, side } = n;
       expect(isAimed({ kind: n.thing().kind })).toBe(true);
       const took = world.hands[side].wrist.q;
-      for (const man of MEN) {
+      // the extinguisher's first squeeze pulls its pin (src/shop/hears.ts), so Sal is aimed at once more at the end
+      const order = item === "extinguisher" ? ([...MEN, "Sal"] as const) : MEN;
+      const heard: string[][] = [];
+      for (const man of order) {
         expect(n.point(n.headOf(man), 30), `${man}'s head is in the picture`).toBe(true);
         n.step(40);
         n.point(n.headOf(man), 4);
@@ -178,6 +194,7 @@ describe("a served thing held by the mouse from the seat (B8382, B8385)", () => 
         // T: the finger closes (the source's own pinch), nothing tips, nothing is let go
         const open = n.pinch[side];
         const upBefore = rot(t.q, [0, 1, 0])[1];
+        const usesBefore = n.uses().length;
         n.key("tip", true);
         let closedOn = -1;
         let upLeast = 1;
@@ -197,7 +214,20 @@ describe("a served thing held by the mouse from the seat (B8382, B8385)", () => 
         expect(after).toBeLessThan(1);
         expect(upLeast).toBeGreaterThan(upBefore - 0.02);
         expect(world.hands[side].holds).toBe(n.id);
+        heard.push(n.uses().slice(usesBefore));
       }
+      // WHAT THE SHOP HEARD BY EACH T (the lead's B8409: "buying and aiming at least one spray to each man without a
+      // forced event, from the desktop seat"): nothing but the pointer, the button and the keys was given. Held
+      // where the shop's stream is on the tree; printed either way.
+      console.log(
+        `${item}: by T at ${order.join(", ")} the shop heard ${heard.map((h) => h.join(" ") || "nothing").join(" | ")}` +
+          `${STREAM_ON_TREE ? "" : " (src/shop/stream.ts is not on this tree: nothing is held of what the shop hears)"}; the carried body's lowest point ${(n.read.low * 1000).toFixed(1)} mm over the felt`,
+      );
+      if (STREAM_ON_TREE) {
+        if (item === "hairspray") expect(heard).toEqual(order.map((man) => [`use.hairspray.spray.${man.toLowerCase()}`]));
+        else expect(heard).toEqual([[], ["use.extinguisher.blast.vince"], ["use.extinguisher.blast.donnie"], ["use.extinguisher.blast.sal"]]);
+      }
+      expect(n.read.low, "the carried body's lowest point over the felt, metres").toBeGreaterThan(0.02);
       const end = laid(n, 120);
       console.log(`${item}: wrist at most ${n.read.wristMost.toFixed(3)} m from the shoulder (arm ${ARM_M} m), eyes at most ${n.read.headMost.toFixed(3)} m from the seat; button up on Sal: laid ${end.fromShoulder.toFixed(3)} m from the shoulder, ${end.went.toFixed(3)} m from the hand, fastest ${end.fastest.toFixed(2)} m/s, up.y ${end.upY.toFixed(3)}`);
       expect(n.read.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
