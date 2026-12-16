@@ -1,0 +1,38 @@
+{
+ "what": "refusal",
+ "when": "Dec 15, 2026, 10:40 PM MT",
+ "commit": "5a696d0aa+changes",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "builtFrom": "this tree at 5a696d0aa, its dist as `npm run -s build` left it (Dec 15, 2026, 10:29 PM MT) and served from this machine: not the live address",
+ "seed": 1987,
+ "error": "NotAllowedError",
+ "asked": [
+  {
+   "mode": "immersive-vr",
+   "required": [
+    "local-floor"
+   ],
+   "optional": [
+    "hand-tracking"
+   ]
+  }
+ ],
+ "seated": true,
+ "said": "The headset session did not start; the game plays on the page.",
+ "links": [],
+ "buttons": [],
+ "coverPercent": 0,
+ "consoleSaid": 1,
+ "pressedAt": [
+  810,
+  540
+ ],
+ "underThePress": "canvas#view",
+ "tookGlass": true,
+ "holds": [
+  null,
+  "glass.You"
+ ],
+ "pageErrors": [],
+ "faults": []
+}

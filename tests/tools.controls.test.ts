@@ -55,6 +55,8 @@ describe("the acts done by real controls", () => {
     expect(quiet.slice(1, 5)).toEqual(["  the table said: nothing", "  the game heard of the player: nothing", "  the hands' reader: nothing", "  lines that began: none"]);
     expect(linesOf({ name: "x", control: "c", wanted: ["w"], fromTick: 1, toTick: 2, stopped: "glass.You is not in the picture" })[0]).toContain("MEASURED: stopped: glass.You is not in the picture.");
     expect(linesOf({ name: "watch", control: "W", wanted: ["watch.help"], fromTick: 1, toTick: 2, helpOpened: true, helpClosed: true })[0]).toContain("MEASURED: helpOpened true, helpClosed true.");
+    // the H that came too soon and the H that closed it are both printed
+    expect(linesOf({ name: "watch", control: "W", wanted: ["watch.help"], fromTick: 1, toTick: 2, helpOpened: true, helpClosed: false, helpClosedByAnHFiveSecondsLater: true, watchUpAtTheEnd: false })[0]).toContain("MEASURED: helpOpened true, helpClosed false, helpClosedByAnHFiveSecondsLater true, watchUpAtTheEnd false.");
     const leaned = linesOf({ name: "lean-bottle", control: "E held", wanted: ["lean.in"], fromTick: 1, toTick: 2, thing: "whiskey_bottle", took: true, roseM: 0.1, says: { tookFromTheSeat: false, leanedM: 0.31 } });
     expect(leaned[1]).toBe("  measures: tookFromTheSeat false, leanedM 0.31");
     expect(leaned[2]).toBe("  the table said: nothing");

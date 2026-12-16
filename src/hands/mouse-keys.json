@@ -2,7 +2,7 @@
   "note": "The mouse hands of the desktop page (kit/05-ARCHITECTURE.md, Modes). One data file: the page's How to play imports it, src/hands/sources/mouse.ts reads the same codes. Codes are KeyboardEvent.code values.",
   "mouse": [
     { "do": "aim", "input": "Move the mouse", "says": "The hand goes to what the mouse points to." },
-    { "do": "grab", "input": "Press on a thing", "says": "The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E)." },
+    { "do": "grab", "input": "Press on a thing", "says": "The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). A press on the peanuts in the bowl takes one peanut, F eats it; a press on the bowl's rim takes the bowl." },
     { "do": "release", "input": "Let the button go", "says": "Slowly: the thing is put down. While moving fast: it is thrown. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold." },
     { "do": "lift", "input": "Wheel", "says": "Lifts and lowers what the hand holds." },
     { "do": "turn", "input": "Shift and wheel", "says": "Turns what the hand holds: face down, facing you, facing the men, face up." },

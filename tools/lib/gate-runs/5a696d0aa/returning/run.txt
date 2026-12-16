@@ -1,0 +1,9 @@
+returning: the page of this tree at 5a696d0aa, its dist as `npm run -s build` left it (Dec 15, 2026, 10:29 PM MT) and served from this machine: not the live address, the storage key "vr-poker.memory", seed 1987, at most 1500 ticks a case.
+  as kit/11 section 5  first (nothing kept: a first visit, or the storage removed): night 1, first line E1.02 of E1.m01 at tick 252, 0 page errors
+  as kit/11 section 5  second (one night kept: the browser closed and opened again): night 2, first line E3.04 of E3.m01 at tick 13, 0 page errors
+  as kit/11 section 5  after-bust (one night kept, ended out of money): night 2, first line B12.22 of B12.m06 at tick 13, 0 page errors
+  as kit/11 section 5  broken (the kept text is not a memory): night 1, first line E1.02 of E1.m01 at tick 252, 0 page errors
+  as kit/11 section 5  other-version (a memory of another version): night 1, first line E1.02 of E1.m01 at tick 252, 0 page errors
+  as kit/11 section 5  refusing (the browser refuses the storage itself): night 1, first line E1.02 of E1.m01 at tick 252, 0 page errors
+  as kit/11 section 5  throwing (every read and write of the storage throws): night 1, first line E1.01 of E1.m01 at tick 1, 0 page errors
+returning: stopped: page.waitForFunction: Timeout 180000ms exceeded.
