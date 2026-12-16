@@ -92,6 +92,8 @@ npm run hostcheck # a clean build against budgets.site, the headset permission, 
 
 For the embedded preview, run `npm run build:embedded`, then `npm run hostcheck -- --skip-build --strict --dist out/work/embedded/site`. Upload only `out/work/embedded/site/`. This build omits the test emulator and browser storage, not native WebXR. Sit down again on the same page to start the next night. Reloading the preview starts a first night. A frame that denies headset tracking cannot start an immersive session.
 
+For the smaller shared player use `npm run build:play`, then `npm run hostcheck -- --skip-build --strict --dist out/work/play/site`. Only upload that site's contents. It uses the default live (rough) models, textures and face viewer, keeps both sound formats, and requests the modules without waiting for a service worker. A request for a recording tier falls back to live. Use the ordinary full build for filming, the emulator, and tests of the browser's persistent memory or cache.
+
 ## Check
 
 ```bash

@@ -6,6 +6,7 @@ import { createFenceGate } from "./fencegate";
 import * as THREE from "three";
 import facts from "virtual:vr-poker-facts";
 import { clockNumbers, config, look, type Tier } from "../core/config";
+import { playOnly } from "../core/release";
 import { valueAt } from "../core/random";
 import { Sampler } from "../core/sampler";
 import { sendBonesIfChanged } from "../core/sendonce";
@@ -57,7 +58,7 @@ export type { Mode };
 /** The modes of kit/05. `probe` and `face` are stubs in Phase 2: they say so and show the game. */
 export const modeNames: Mode[] = ["live", "autopilot", "capture"];
 export const stubModeNames: Mode[] = ["probe", "face"];
-export const tierNames: Tier[] = ["rough", "preview", "film"];
+export const tierNames: Tier[] = playOnly() ? ["rough"] : ["rough", "preview", "film"];
 /** The diagnostic views built so far; the full list is kit/04-LOOK.md, section 9. */
 export const diagnostics = ["none", "standins", "normals", "linear"];
 

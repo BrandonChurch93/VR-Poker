@@ -151,7 +151,7 @@ self.addEventListener("fetch", (event) => {
 });
 `;
 
-export const packDistAssets = ({ distDir, commitSha, compact = false }) => {
+export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWorker = true }) => {
   const packsDir = join(distDir, "packs");
   mkdirSync(packsDir, { recursive: true });
 
@@ -392,7 +392,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false }) => {
   // 11:13 to 11:15 AM MT outside the repo, one machine, software drawing, rough tier, a new browser each time,
   // the folders served no-store, read in turn (before, after, before, ...), seconds from the address to Sit down
   // being offered: before 11.56, 11.67, 10.99 (middle 11.56); after 11.54, 10.96, 11.40 (middle 11.40).
-  if (existsSync(indexHtmlPath)) {
+  if (holdForWorker && existsSync(indexHtmlPath)) {
     const html = readFileSync(indexHtmlPath, "utf8");
     const tag = html.match(/<script type="module" crossorigin src="(\.\/assets\/index-[^"]+\.js)"><\/script>/);
     if (tag && !html.includes('id="vr-poker-main"') && html.includes("</body>")) {
