@@ -479,3 +479,10 @@
 - MEASURED at cc0486fc7: awardride seed 26 passes (18 s), seeds 5 and 11 pass; men.salback 4 + 4 (seed 26); the four addresses 4 of 4 play (gate-plays); shop.buying-fair 8; shop.wiring 1 of 5 red (2 on D); shop.guard 1 of 2 red ("orders the guard dropped: expected 0 to be greater than 0"; D's baseline not read yet); seed 26 showdown_started at 7625, 15562, 21568.
 - Made, local until tsc reads 0: 079c35c5a = merge of the table's a30a7a96f5; 70948f65f = merge of the shop's fine wallet ce75b6c769. Third round of checks waits on the second.
 - Sal's exchange: 7660e3813 on scratch/whole-game-salswap (local, in work, not offered). A headset: UNKNOWN.
+
+## 6:28 AM Dec 16: rehearsal pushed at 70948f65f; Sal's cash answer under way on E
+- PUSHED scratch/whole-game-rehearsal-on-d = 70948f65f (cc0486fc7 + table a30a7a96f5 + shop fine wallet ce75b6c769). MEASURED: tsc 0 in the full tree; table.extraspend 5, extraonce 1, fine 2, pricebatch 1, backheld 3, backstamp 9, backbundle 4, shop.finewallet 11.
+- MEASURED seed 26 to 23,000: cc0486fc7 against D and aa396eafd: one row differs (showdown_started 21530 -> 21568); seed 5: 0 rows differ from D. RED at cc0486fc7: men.owedfirst (men's), shop.guard (also red on D).
+- The lead's new base E = lead/gameplay 6d1c26d881. Of the assembly's 37 files, E lacks only three bench pictures; `sal:played --check` exits 1 on E (PLAYED.md row order).
+- B8596 cash hit on Sal (local branch scratch/whole-game-salcash-on-e, not pushed): the answer started, plus the men's cash pose laid on his arm inside it (new sal/built/cashreach.ts, 4 lines in man.ts, asked of men). MEASURED both throws: 420 ticks, 0 differ in happenings, counts, owners and places with the answer and without; index on the stack 0.00 mm; wrist step 58.3 mm alone, 74.0 mm where it cuts his call for the antes (OPEN).
+- Sal's swap: card in his hand evened, longest step 45 mm (was 260); men said yes to one respond.ts line (two musts).
