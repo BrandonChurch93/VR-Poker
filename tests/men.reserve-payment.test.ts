@@ -8,6 +8,7 @@ import type { World } from "../src/core/world";
 import { REACH } from "../src/scenes/men/reach";
 import { kindOf } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
+import { halfOf, tipped } from "../src/scenes/table/things";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
 import { seatMen } from "./men.reach.helpers";
@@ -53,21 +54,53 @@ const [width, height, depth] = kindOf("stack").size;
 
 // Flat stack boxes: shared vertical axis and both horizontal axes of
 // each box. Faces touching exactly are not a volume intersection.
-const overlap = (a: Box, b: Box) => {
+const outlinesMeet = (a: Box, b: Box, otherWidth = width, otherDepth = depth) => {
   const delta = a.center.clone().sub(b.center);
-  if (Math.abs(delta.y) >= height - 1e-9) return false;
   const axes = [a, b].map(o => [
     new THREE.Vector3(1, 0, 0).applyQuaternion(o.turn),
     new THREE.Vector3(0, 0, 1).applyQuaternion(o.turn),
   ] as const);
   return axes.flat().every(v => {
-    const span = axes.reduce((sum, [x, z]) => sum + (width * Math.abs(v.dot(x)) + depth * Math.abs(v.dot(z))) / 2, 0);
+    const span = axes.reduce((sum, [x, z], i) => sum + ((i ? otherWidth : width) * Math.abs(v.dot(x)) + (i ? otherDepth : depth) * Math.abs(v.dot(z))) / 2, 0);
     return Math.abs(delta.dot(v)) < span - 1e-9;
   });
 };
+const overlap = (a: Box, b: Box) => Math.abs(a.center.y - b.center.y) < height - 1e-9 && outlinesMeet(a, b);
 
-const checkPayments = async (who: "Donnie" | "Vince", seed: number, rows: readonly (readonly [number, number, number, number])[]) => {
-  const seated = await seatMen("rough");
+// Certify separation over the entire tick, not only its endpoints. Use
+// a fixed horizontal axis and bound every turning corner's travel by its
+// arc length. Linear centre travel has its minimum at one of the endpoints.
+const clearThrough = (a: Box, b: Box, nextA: Box, nextB: Box, depthLeft = 8): boolean => {
+  const y = a.center.y - b.center.y, nextY = nextA.center.y - nextB.center.y;
+  if (Math.min(y, nextY) >= height - 1e-9 || Math.max(y, nextY) <= -height + 1e-9) return true;
+  const turn = Math.hypot(width, depth) / 2 * (a.turn.angleTo(nextA.turn) + b.turn.angleTo(nextB.turn));
+  const axes = [a, b].map(o => [new THREE.Vector3(1, 0, 0).applyQuaternion(o.turn), new THREE.Vector3(0, 0, 1).applyQuaternion(o.turn)] as const);
+  if (axes.flat().some(axis => {
+    const span = axes.reduce((sum, [x, z]) => sum + (width * Math.abs(axis.dot(x)) + depth * Math.abs(axis.dot(z))) / 2, turn);
+    const from = axis.dot(a.center) - axis.dot(b.center), to = axis.dot(nextA.center) - axis.dot(nextB.center);
+    return Math.min(from, to) > span || Math.max(from, to) < -span;
+  })) return true;
+  if (!depthLeft) return false;
+  const middle = (p: Box, q: Box) => ({ id: p.id, center: p.center.clone().lerp(q.center, 0.5), turn: p.turn.clone().slerp(q.turn, 0.5) });
+  const midA = middle(a, nextA), midB = middle(b, nextB);
+  return clearThrough(a, b, midA, midB, depthLeft - 1) && clearThrough(midA, midB, nextA, nextB, depthLeft - 1);
+};
+
+it("two clear endpoint boxes can still cross through one another between draws", () => {
+  // The old final step: both endpoints pass the volume-only guard.
+  const box = (x: number, y: number, z: number, yaw: number): Box => ({
+    id: "stack", center: new THREE.Vector3(x, y, z), turn: new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw),
+  });
+  const a = box(-0.040412544, 0.765, -0.070528961, 2.294429592);
+  const b = box(0.05315, 0.755, -0.0465, 1.57361);
+  const end = box(-0.04166, 0.749, -0.07091, 2.28941);
+  expect(overlap(a, b)).toBe(false);
+  expect(overlap(end, b)).toBe(false);
+  expect(clearThrough(a, b, end, b)).toBe(false);
+});
+
+const checkPayments = async (who: "Donnie" | "Vince", seed: number, rows: readonly (readonly [number, number, number, number])[], tier: "rough" | "film" = "rough") => {
+  const seated = await seatMen(tier);
   try {
     await readTheList();
     const night = startNight({ preset: "night.first", mode: "capture", seed, autoplay: true });
@@ -75,12 +108,14 @@ const checkPayments = async (who: "Donnie" | "Vince", seed: number, rows: readon
     const man = seated.men[who], wrist = man.root.getObjectByName("hand_R")!;
     const skin = skinOf(man.root);
     const k = config.clock.tickHz / config.clock.puppetStepHz;
-    const inHand: string[] = [], afterRelease: string[] = [];
+    const inHand: string[] = [], afterRelease: string[] = [], outside: string[] = [], reversed: string[] = [];
+    const nonstack: string[] = [], atRelease: string[] = [], swept: string[] = [];
     for (const [since, touch, release, count] of rows) {
       const history: THREE.Vector3[] = [];
       const previous = new Map<string, THREE.Vector3>();
       const landed = new Set<string>();
       const lastIn = new Map<string, number>();
+      const prior = new Map<string, Box>();
       let end = release;
       while (w.tick < end + k && !w.game.over) {
         night.engine.step(1);
@@ -135,10 +170,39 @@ const checkPayments = async (who: "Donnie" | "Vince", seed: number, rows: readon
           previous.set(o.id, p);
         }
         if (t >= touch) {
+          if (who === "Donnie" && t >= release) {
+            for (const o of w.things.list) {
+              if (group.includes(o) || o.where === "away") continue;
+              const d = drawnOnMove(w, o, t);
+              if (d?.hidden || !d && o.where === "man") continue;
+              const b = { id: o.id, center: new THREE.Vector3(...(d?.p ?? o.p)), turn: new THREE.Quaternion(...(d?.q ?? o.q)) };
+              const { shape, size } = kindOf(o.kind);
+              for (const a of surfaces) {
+                if (o.kind === "stack" && t > release && prior.has(b.id) && !clearThrough(prior.get(a.id)!, prior.get(b.id)!, a, b)) {
+                  swept.push(a.id + " / " + b.id + " at " + t);
+                }
+                if (Math.abs(a.center.y - b.center.y) >= height / 2 + halfOf(o) - 1e-9) continue;
+                const local = b.center.clone().sub(a.center).applyQuaternion(a.turn.clone().invert());
+                const radial = Math.hypot(Math.max(0, Math.abs(local.x) - width / 2), Math.max(0, Math.abs(local.z) - depth / 2));
+                const hits = shape === "disc" || tipped(o)
+                  ? radial < (tipped(o) ? Math.hypot(size[1], size[2]) : size[0]) / 2 - 1e-9
+                  : outlinesMeet(a, b, size[0], size[2]);
+                if (hits) (o.kind === "stack" ? outside : t === release ? atRelease : nonstack).push(a.id + " / " + b.id + " at " + t);
+              }
+              if (o.kind === "stack") prior.set(b.id, b);
+            }
+          }
           for (let i = 0; i < surfaces.length; i++) for (let j = 0; j < i; j++) {
             const a = surfaces[i]!, b = surfaces[j]!;
             if (overlap(a, b)) (held ? inHand : afterRelease).push(a.id + " / " + b.id + " at " + t);
+            // A stack can end up entirely below its mate in one tick:
+            // absence of a volume intersection alone misses that swap.
+            if (who === "Donnie" && t > release) {
+              const p = prior.get(a.id)!, q = prior.get(b.id)!;
+              if (!clearThrough(p, q, a, b)) reversed.push(at);
+            }
           }
+          for (const a of surfaces) prior.set(a.id, a);
         }
         if (held) {
           surfaces.sort((a, b) => b.center.y - a.center.y);
@@ -161,8 +225,21 @@ const checkPayments = async (who: "Donnie" | "Vince", seed: number, rows: readon
     console.log(who, seed, "overlapping stack pair-ticks in hand", inHand.length,
       "after release", afterRelease.length, afterRelease.join("; "));
     expect(inHand).toEqual([]);
+    if (who === "Donnie") {
+      console.log("Reserve", tier, "uncleared intervals inside", reversed.length, "outside", swept.length, "outside overlaps", outside.length);
+      console.log("Nonstacks", tier, "at release", atRelease.length, atRelease.join("; "), "after", nonstack.length, nonstack.join("; "));
+      // Report existing prop contacts separately. No new one may appear on
+      // the slide, and the existing one may disappear if the props move.
+      expect(nonstack.length).toBeLessThanOrEqual(1);
+      if (nonstack.length) expect(nonstack).toEqual(["stack.You.13 / glass.Donnie at 62361"]);
+      expect(outside).toEqual([]);
+      expect(afterRelease).toEqual([]);
+      expect(reversed).toEqual([]);
+      expect(swept).toEqual([]);
+    }
   } finally { seated.leave(); }
 };
 
 it("Donnie: both reserve piles, wrist and physical grip through release", () => checkPayments("Donnie", 3, donnie), 300_000);
+it("Donnie: both reserve piles, grip and landing on film", () => checkPayments("Donnie", 3, donnie, "film"), 300_000);
 it("Vince: both reserve piles, wrist and physical grip through release", () => checkPayments("Vince", 93, vince), 300_000);
