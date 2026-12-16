@@ -2,7 +2,8 @@
 
 A night of five-card draw in a back room, against three clay men, Sal, Vince and Donnie, who talk, bluff and answer back. Played in a desktop browser with mouse hands, or in a headset. Built by Brandon Church with Perplexity Computer.
 
-- Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg
+- [Play it in a desktop browser](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). Open **How to play** for the controls, then choose **Sit down**.
+- For immersive play, serve the standalone build as a top-level HTTPS page that allows `xr-spatial-tracking`. The shared desktop page did not grant that permission in the signed-out test. A physical Quest 3 is still unverified.
 - Where the build stands: `kit/PROGRESS.md`. The plan: `AGENTS.md` and `kit/`.
 - For the plan that films it: `FILMING.md`.
 
@@ -47,12 +48,17 @@ At a desktop, the mouse hands:
 | Shift and wheel | Turns what the hand holds: face down, facing you, facing the men, face up. |
 | Drag on empty space | Looks around from the seat. |
 | Hold E and T with the clippers or tonic | Point at the hair and lean in until the tool reaches it. Aim alone is not enough. Sal is too far away in his chair; catch him leaning over the table to serve another order. |
+| Roll the dice | Hold E and press on a die to take both. Let go of E but keep the mouse button down. Aim at open felt and press T to roll. Letting go of the button first just puts them down. |
+| Open a beer | Switch to your left hand with Tab. Hold E and press on a bottle in the open case. Bring it back and set it upright on the felt. Take the opener from the crate and point at the bottle until the cap pops. |
+| Light a cigar | Press on the open box and set a cigar on the felt. Point the cutter at it and press T. Put the cutter down, take the lighter, press T and hold the flame to the cigar. Pick it up and press F to take a puff. |
+| Crack the roll of quarters | Pick up the roll. Hold it over the padded rail on your right and press T to break it open. Over the felt it stays in one piece. |
+| Drop a quarter or peanut into a glass | Pick up a loose quarter or a peanut. Point at the opening of an upright glass within reach and release the mouse button. No T needed. |
 | Tab or Q | Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. To buy: take the house card, press F so it faces you, press Tab and let go; then click a price with the other hand. With a thing in each hand, Tab changes the hand the mouse works: let the button go and press again, and that hand follows the mouse with what it holds. |
 | Space or K | Knocks on the felt with a free hand: check, or keep all five. |
 | F | Turns what the hand holds, as Shift and wheel does. To show your hand at the end: take your cards and press F twice, so they face the men. |
 | Up arrow | Lifts what the hand holds, as the wheel does. |
 | Down arrow | Lowers what the hand holds. |
-| Hold T | Tips a bottle to pour where the mouse points. Turn a glass, bottle or peanut toward you (F), then press T to drink or eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next one sprays. T works the clippers, camera and flare, and opens the tonic on its first press. Hold a roll of quarters over the table's padded rail and press T: it is cracked open on the rail and the quarters lie loose. |
+| Hold T | Tips a bottle to pour where the mouse points. Turn a glass, bottle or peanut toward you (F), then press T to drink or eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next one sprays. T works the clippers, camera and flare, and opens the tonic on its first press. |
 | Hold E | Leans you toward what the mouse points at, up to 0.45 m: a press then takes what lies up to about 1 m from your shoulder (the bottle, the pot, what lies before Vince and Donnie; not Sal's side of the table). Let go and you sit back with what you took. A thing Sal served is carried no farther than your arm reaches (0.56 m from your shoulder): let the button go past that and it is laid on the felt within reach, and nothing is thrown. With E held and the pointer on Vince or Donnie, a bottle in your hand is brought over his head, and T pours it on him. Sal is too far for that: throw a glass at him. |
 | W | Brings the watch up, and down again. W, then H, opens the help; with it open, hold L to leave the table. |
 | H | With the watch up: presses it. The help opens or closes. |
@@ -98,6 +104,7 @@ For the smaller shared player use `npm run build:play`, then `npm run hostcheck 
 
 ```bash
 npm run typecheck
+npm run hands                         # check every core grip at each tick; use -- --out FILE.json for a record
 npm test                              # every test of the repo; hours on a machine that draws in software
 npm run parts                         # the register of parts: what is built and what is a stand-in
 npm run gate -- --phase 7             # the gate of a phase, 0 to 8: one line a check
@@ -172,6 +179,8 @@ Besides the kit's nine, the page reads `mode` (`?mode=capture`, also `live` and 
 - Built on three.js and Meta's Immersive Web SDK (`@iwsdk/core`); the headset emulator of the tests is Meta's Immersive Web Emulation Runtime (`iwer`). Versions: `package.json`.
 
 ## What is MEASURED and what is UNKNOWN
+
+MEASURED on the gameplay branch at `dce74c8b3`, Dec 16: the core grip check passed all 17 grips across 3,887 simulated ticks. This includes the five-card fan, individual cards, lamp chain, house card and cigar cutter. The older grip failures below describe earlier commits. This check uses scripted hands, not headset hardware, and does not test the three opponents' arms.
 
 MEASURED on the lead's gameplay branch at 0fb961bf5 and on a throwaway merge d9c954f5a (the lead's 701f148df with the hands' 74209adaf; never pushed), builds served from this machine (not the live address), a headless Chrome at 1280 x 720 drawing in software, real mouse and key events, the night of Dec 15 to 16, 2026. Records: `tools/lib/gate-runs/0fb961bf5/`, `tools/lib/gate-runs/d9c954f5a/`, `tools/lib/gate-runs/581f0651c/`.
 
