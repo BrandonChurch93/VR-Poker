@@ -385,6 +385,31 @@ describe("an empty hand keeps out of the boombox the other hand has, by the mous
   }
 
   for (const which of ["right", "left"] as const) {
+    it(`the ${which} hand turns the door toward the player: the other hand presses Eject without passing through the case`, () => {
+      const n = bought();
+      lookAtIt(n);
+      if (which === "left") {
+        tab(n);
+        n.step(10);
+      }
+      expect(take(n)).toBe(which);
+      n.key("lean", false);
+      n.step(150);
+      n.key("turn", true);
+      n.step(2);
+      n.key("turn", false);
+      n.step(100);
+      const e = seen(n, 160, tKey(n, true));
+      say("Eject with door facing player", n, e);
+      expect([...e.keys]).toEqual(["eject"]);
+      expect(e.comings).toBe(1);
+      expect(e.sounds).toEqual(["tape.buttons"]);
+      expect(n.world.shop?.tapeDoorOpen).toBe(true);
+      expect(e.otherSkin, "the pressing hand's skin").toBe(0);
+      expect(e.heldSkin, "the carrying hand's skin").toBe(0);
+      expect(e.endOther).toBe(0);
+    }, 120_000);
+
     it(`after Tab with the ${which} hand's boombox latched: the hand the mouse moves does not go into it, T and Shift and T do nothing; taken again, T stops and Shift and T ejects, once each`, () => {
       const n = bought();
       const { world } = n;

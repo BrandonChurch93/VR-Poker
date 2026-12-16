@@ -428,7 +428,12 @@ export const TAP = { offM: 0.05, inM: 0.002, toS: 0.3, pressS: 0.14, holdS: 0.1,
  * is before it goes across to the key and after it has come off it (out past the bar's end on the hand's own
  * side, and up from the bar), metres.
  */
-export const EJECT = { offM: 0.03, inM: 0.002, outM: 0.01, toS: 0.3, pressS: 0.14, holdS: 0.1, backS: 0.25, downDeg: [35, 45, 55], turnDeg: [0, -30, 30], clearM: 0.03, readyOutM: 0.2, readyUpM: 0.06 };
+export const EJECT = {
+  offM: 0.03, inM: 0.002, outM: 0.01, toS: 0.3, pressS: 0.14, holdS: 0.1, backS: 0.25,
+  downDeg: [35, 45, 55], turnDeg: [0, -30, 30], clearM: 0.03, readyOutM: 0.2, readyUpM: 0.06,
+  // With the cassette toward the player (F): past the speaker's end, up and back toward the seat.
+  frontDeg: [60, 90, 120, -60, -90, -120], pastM: 0.145, upM: 0.09, backM: 0.19,
+};
 /**
  * AN EMPTY HAND KEEPS OUT OF THE BOOMBOX THE OTHER HAND HAS (the lead's B9229; `clearOfBoom` and `eject`, below).
  * The hand is read as balls: one about each of its joints and a row of them down the sleeve's line toward the elbow
@@ -1065,6 +1070,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const turn = onFelt ? (TURNS[h.turn] === "up" ? "up" : "down") : TURNS[h.turn];
     // turned to him: a thing that is drunk from, eaten or smoked is at his mouth, tipped as far as the key has tipped it
     if (turn === "you" && goesToMouth(shape.kind)) return mouthPose(side, c, shape, { p: headAt, q: headTurn() }, h.tip);
+    if (turn === "you" && shape.kind === "boombox") {
+      // The fist keeps the turn it picked the handle up at. Present the cassette (+Z),
+      // not the palm, with a little of the top visible for the other hand's keys.
+      const hand = world.hands[side];
+      const box = world.hands.more?.[side]?.thing;
+      if (hand.holds === shape.id && box && hand.gripBlend === 1) {
+        const back = qConj(hand.wrist.q);
+        const local = rot(back, sub(box.p as Vec3, hand.wrist.p));
+        const relative = qMul(back, box.q as Quat);
+        const mid: Vec3 = [headAt[0] + (side === "right" ? 0.045 : -0.045), Math.max(feltY + 0.245, headAt[1] - 0.2), headAt[2] - 0.4];
+        const face = sub(headAt, mid);
+        const upright = qFacing([-face[0], -0.42 * face[1], -face[2]], [0, -1, 0]);
+        const q = tidyQ(qMul(upright, qConj(relative)));
+        return { p: tidy3(onArm(side, wristFor(q, local, mid))), q, ...closedFor(grip) };
+      }
+    }
     if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
     // a thing that is aimed: held on the arm, its nozzle at what the pointer is on (AIM)
@@ -1867,7 +1888,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!box) return;
     const by = other(side);
     const normal = rot(box.q, [0, 1, 0]);
-    const point = add(box.p, rot(box.q, [BOOM_KEYS.x.eject + EJECT.outM, BOOM_KEYS.topY + BOOM_KEYS.upM, BOOM_KEYS.z]));
+    const facing = TURNS[s[side].turn] === "you";
+    // With the door facing us the handle lies across the knuckles. Come from
+    // the player side onto the near lip of the key instead of through the grip.
+    const point = add(box.p, rot(box.q, [BOOM_KEYS.x.eject + EJECT.outM, BOOM_KEYS.topY + BOOM_KEYS.upM, BOOM_KEYS.z + (facing ? BOOM_KEYS.deepM / 3 : 0)]));
     // (THE PRESSING HAND OUT OF THE BOOMBOX, the lead's B9229: every joint but the pressing finger's own last three
     // is BOOM_CLEAR.pressJointM and its margin from the body under the keys and from the handle over them, as the
     // hand waits, over the key and on it. MEASURED before this, the hands and the boombox as drawn: on the key the
@@ -1881,7 +1905,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const inBoom = (at: HandPose): boolean => ballsIn(handBalls(by, at, BOOM_CLEAR.pressJointM, null, (joint) => joint >= 7 && joint <= 9), box.p, back, solids) > 0;
     let best: { ready: HandPose; over: HandPose; on: HandPose; clear: boolean; apart: number; far: number } | null = null;
     for (const down of EJECT.downDeg) {
-      for (const turn of EJECT.turnDeg) {
+      for (const turn of facing ? EJECT.frontDeg : EJECT.turnDeg) {
         const over = ejectPose(by, point, normal, EJECT.offM, (down * Math.PI) / 180, (turn * Math.PI) / 180);
         const on = ejectPose(by, point, normal, -EJECT.inM, (down * Math.PI) / 180, (turn * Math.PI) / 180);
         // (beside the bar's end and over it first, then across to the key: the hand comes over the boombox, not through it)
@@ -1900,19 +1924,28 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     if (best === null) return;
     const h = s[by];
-    h.mode = "reach";
     // (and back the way it came, to where it was: an empty hand does not cross the boombox to its place, B9229, and
     // MEASURED with the line ending where the hand waits, the left hand carrying: the right hand stayed there,
     // 1.205 m up, the straight way down to its place not clear)
     const was: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+    // Facing the player, the free wrist starts under the speaker. Clear the
+    // end of the case before turning the finger in. Come back the same way.
+    const past = (by === "left" ? -1 : 1) * (half[0] + EJECT.pastM);
+    const start: HandPose = facing ? { ...was, p: add(box.p, [past, EJECT.upM, EJECT.backM]) } : was;
+    if (facing && dist(start.p, shoulderNow(by, c)) > BOUND_FULL_M - 0.002) return;
+    const around = reachTicks(was.p, start.p);
+    const approach = Math.max(ticks(EJECT.toS), reachTicks(start.p, best.ready.p));
+    h.mode = "reach";
     play(h, [
-      { to: best.ready, ticks: Math.max(ticks(EJECT.toS), reachTicks(h.p, best.ready.p)), lift: 0.02 },
+      ...(facing ? [{ to: start, ticks: around }] : []),
+      { to: best.ready, ticks: approach, lift: 0.02 },
       { to: best.over, ticks: reachTicks(best.ready.p, best.over.p) },
       { to: best.on, ticks: ticks(EJECT.pressS) },
       { ticks: ticks(EJECT.holdS) },
       { to: best.over, ticks: ticks(EJECT.backS) },
       { to: best.ready, ticks: reachTicks(best.over.p, best.ready.p), tap: true },
-      { to: was, ticks: Math.max(ticks(EJECT.toS), reachTicks(best.ready.p, was.p)), then: "free" as Mode, tap: true },
+      { to: start, ticks: approach, then: facing ? undefined : "free", tap: true },
+      ...(facing ? [{ to: was, ticks: around, then: "free" as Mode, tap: true }] : []),
     ]);
     play(s[side], [{ ticks: h.line.reduce((n, ph) => n + ph.ticks, 0) }]);
   };

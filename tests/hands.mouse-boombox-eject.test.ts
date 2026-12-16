@@ -17,7 +17,7 @@ import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import type { HandSide, Vec3 } from "../src/core/world";
-import { dist } from "../src/hands/math";
+import { dist, dot, norm, rot, sub } from "../src/hands/math";
 import { BOUND } from "../src/hands/reach";
 import { jointsOf } from "../src/hands/skeleton";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
@@ -203,6 +203,68 @@ beforeAll(async () => {
 });
 
 describe("the boombox's Eject key by the mouse: Shift and T with the boombox in the hand (B9186)", () => {
+  // B9328. From a normal table view, the player must be able to see the cassette,
+  // not just a click on a hidden door. The free fingertip still has to make contact.
+  for (const which of ["right", "left"] as const) {
+    it(`F brings the cassette into view from the ${which} hand, then the other finger can eject it`, () => {
+      const n = bought();
+      const { world } = n;
+      const tab = () => {
+        n.key("switch", true);
+        n.step(2);
+        n.key("switch", false);
+        n.step(8);
+      };
+      if (which === "left") tab();
+      lookAtIt(n);
+      expect(take(n)).toBe(which);
+      tab();
+      n.up();
+      n.step(5);
+      n.key("lean", false);
+      n.step(105);
+      n.go(0.91, -0.90, 5);
+      n.down();
+      n.step(2);
+      n.go(0.02, -0.10, 24);
+      n.up();
+      n.step(35);
+      tab();
+      const at = n.mouse.screenOf([0.066, 0.741, 0.35])!;
+      n.go(at[0], at[1], 15);
+      n.down();
+      n.step(80);
+      expect(world.hands[which].holds).toBe(n.box()!.id);
+      n.key("turn", true);
+      n.step(2);
+      n.key("turn", false);
+      n.step(100);
+      const held = moreOf(world)[which].thing!;
+      const front = rot(held.q, [0, 0, 1]);
+      const facesPlayer = dot(front, norm(sub(world.hands.head.p, held.p)));
+      const up = rot(held.q, [0, 1, 0])[1];
+      const inView = n.inPicture(held.p);
+      const keys = n.sounds().length;
+      shiftT(n, true);
+      const r = watch(n, which, PRESS_TICKS, i => { if (i === 8) shiftT(n, false); });
+      console.log("B9328", which, { at: held.p, facesPlayer, up, inView, keys: [...r.keys], farM: r.farM, apartM: r.apartM, heldM: n.read.wristMost });
+      expect(inView).toBe(true);
+      expect(facesPlayer).toBeGreaterThan(0.8);
+      expect(up).toBeGreaterThan(0.8);
+      expect([...r.keys]).toEqual([`${otherOf(which)}:eject`]);
+      expect(r.comings).toBe(1);
+      expect(r.movedOnM).toBeLessThan(0.001);
+      expect(r.farM).toBeLessThanOrEqual(BOUND_M);
+      expect(n.read.wristMost).toBeLessThanOrEqual(BOUND_M);
+      expect(r.apartM).toBeGreaterThanOrEqual(EJECT.clearM - 0.0005);
+      expect(tapeSounds(n, keys).filter(id => id === "tape.buttons")).toHaveLength(1);
+      expect(doorShareOf(world)).toBe(1);
+      expect(world.hands[which].holds).toBe(n.box()!.id);
+      pressT(n);
+      expect(doorShareOf(world)).toBe(0);
+      expect(world.shop?.boomboxPlaying).toBe(true);
+    }, 90_000);
+  }
   for (const which of ["right", "left"] as const) {
     for (const leaned of [true, false]) {
       it(`the ${which} hand carries it, ${leaned ? "leaned to it (E down)" : "sat back (E up)"}: the other hand's fingertip comes onto Eject once, the door opens, the boombox does not move under the finger`, () => {
