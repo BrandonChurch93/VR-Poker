@@ -1,0 +1,152 @@
+// B8963. Read Donnie's seated bones, not just the planner's arm tables.
+import * as THREE from "three";
+import { beforeAll, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers } from "../src/core/config";
+import type { Before, Pose, World } from "../src/core/world";
+import type { BuiltDonnie } from "../src/scenes/donnie/built/man";
+import { SWAP, SWAP_HALVES, ownDrawnAt } from "../src/scenes/donnie/built/played";
+import type { Drawn } from "../src/scenes/men/drawn";
+import { FACE_BACK_DEGREES, faceToSeat, fanHoldOf, glassRowOf, holdsGlassAt } from "../src/scenes/men/holds";
+import { BAR_MM, seatThree } from "../src/scenes/men/nightwrists.tool";
+import { fanCardPose } from "../src/scenes/table/cards";
+import { salSipGlassPose } from "../src/scenes/table/glass";
+import { qTurn } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+import { readTheList } from "../src/sound/testing/listread";
+
+const clock = clockNumbers();
+const k = clock.tickHz / clock.puppetStepHz;
+const point = (o: THREE.Object3D) => o.getWorldPosition(new THREE.Vector3());
+const turn = (o: THREE.Object3D) => o.getWorldQuaternion(new THREE.Quaternion());
+const pose = (o: THREE.Object3D): Pose => ({ p: point(o).toArray(), q: turn(o).toArray() });
+// Step the actual night, including the swap and the glass lift. The same
+// entry below also supplies the look and start history for all 15 joins.
+const frames: World[] = [];
+beforeAll(async () => {
+  await readTheList();
+  const seated = await seatThree("rough", true);
+  try {
+    const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    const world = night.engine.world as World;
+    while (world.tick < 12384 && !world.game.over) {
+      night.engine.step(1);
+      if (world.tick >= 12284) frames.push(structuredClone(world));
+    }
+    expect(frames.at(-1)?.tick).toBe(12384);
+  } finally {
+    seated.leave();
+  }
+}, 120000);
+
+for (const tier of ["rough", "film"] as const) {
+  it(`${tier}: swap into a sip, through the glass grab and lift`, async () => {
+    const seated = await seatThree(tier, true);
+    try {
+      const man = seated.men.Donnie as BuiltDonnie;
+      const bones = seated.bones.Donnie;
+      const world = frames.find(w => w.tick === 12352)!;
+      const s = world.men.Donnie;
+      expect(s).toMatchObject({ action: "sip", actionSince: world.tick, variant: 1 });
+      const rest = s.before!;
+      const glass = world.things.list.find(t => t.id === "glass.Donnie")!;
+      const read = (w: World, tick: number) => {
+        const { now, drawn } = man.drawAt({ ...w, tick } as World, tick);
+        man.root.updateMatrixWorld(true);
+        expect(drawn).toEqual(now);
+        expect(now).toEqual(ownDrawnAt(w.men.Donnie, tick, k));
+        return {
+          now: now as Drawn, L: point(bones.L), R: point(bones.R), head: turn(man.body.mount),
+          fan: fanHoldOf("Donnie", pose(man.body.holds.L)), hold: pose(man.body.holds.R),
+        };
+      };
+      const previous = { ...world, men: { ...world.men, Donnie: {
+        ...s, action: rest.action, variant: rest.variant, actionSince: rest.since,
+        actionUntil: rest.since + rest.span!, before: s.befores![1]!,
+        befores: s.befores!.slice(1), beforesLong: s.beforesLong!.slice(1),
+      } } };
+      const over: string[] = [];
+      let peak = 0, head = 0, least = 180, count = 0, cuts = 0, cutPeak = 0;
+      type Frame = ReturnType<typeof read>;
+      const check = (prev: Frame, at: Frame, where: string, cut = false) => {
+        const mm = Math.max(at.L.distanceTo(prev.L), at.R.distanceTo(prev.R)) * 1000;
+        if (mm > BAR_MM) over.push(`${where}: ${mm}`);
+        if (cut) cutPeak = Math.max(cutPeak, mm);
+        else peak = Math.max(peak, mm);
+        head = Math.max(head, at.head.angleTo(prev.head));
+        for (let n = 1; n <= 5; n++) for (let i = 0; i < n; i++) {
+          const card = fanCardPose(at.fan, i, n);
+          least = Math.min(least, faceToSeat(card.p, qTurn(card.q, [0, 1, 0])).degrees);
+        }
+      };
+      let lastFrame: Frame | undefined;
+      const joined: number[] = [];
+      for (const w of frames) {
+        const at = read(w, w.tick);
+        if (lastFrame) check(lastFrame, at, `seed 2 tick ${w.tick}`);
+        if (w.tick === 12351) expect(at.now).toMatchObject({ name: SWAP, step: 13 });
+        if (w.tick >= 12352) {
+          expect(at.now).toMatchObject({ name: "donnie.action.sip.2", step: Math.floor((w.tick - 12352) / k) });
+          if (w.tick < 12372 && w.tick % k === 0) joined.push(at.R.distanceTo(lastFrame!.R) * 1000);
+        }
+        lastFrame = at;
+      }
+      expect(joined).toHaveLength(5);
+      for (let file = 12; file <= 16; file++) for (let variant = 0; variant < 3; variant++) {
+        const since = rest.since + (file + SWAP_HALVES.length + 1) * k;
+        const name = `donnie.action.sip.${variant + 1}`;
+        const steps = seated.steps[name]!;
+        const w = { ...world, men: { ...world.men, Donnie: {
+          ...s, variant, actionSince: since, actionUntil: since + steps * k,
+        } } };
+        const from = read(previous, since - k);
+        expect(from.now).toMatchObject({ name: SWAP, step: file });
+        const row = glassRowOf("Donnie", { name, as: "PLAYS", step: 0 }, steps)!;
+        let grab: Pose | undefined;
+        let prev = from;
+        const seen: Frame[] = [];
+        for (let j = 0; j <= row.grab + 2; j++) {
+          const at = read(w, since + j * k);
+          expect(at.now).toMatchObject({ name, step: j });
+          check(prev, at, `${file} -> ${name} step ${j}`);
+          expect(holdsGlassAt("Donnie", at.now, steps)).toBe(j > row.grab);
+          if (j >= row.grab) {
+            expect(at.now.from).toBeUndefined();
+            grab ??= at.hold;
+            const g = salSipGlassPose(at.hold, grab, glass, TABLE.feltY);
+            if (j === row.grab) expect(g.p).toEqual(glass.p);
+            else expect(g.p[1]).toBeGreaterThan(glass.p[1]);
+          }
+          seen.push(at);
+          prev = at;
+        }
+        for (let j = seen.length - 1; j >= 0; j--) expect(read(w, since + j * k)).toEqual(seen[j]);
+        for (let cut = 1; cut <= row.grab; cut++) {
+          const before: Before = { action: "sip", variant, since, span: steps * k, line: null, lineSince: -1 };
+          const t = since + cut * k;
+          const after = { ...w, men: { ...w.men, Donnie: {
+            ...w.men.Donnie, action: "idle", variant: 0, actionSince: t, actionUntil: t + 16,
+            cut: true, cutOf: before, before, befores: [before, ...s.befores!], beforesLong: [before, ...s.beforesLong!],
+          } } };
+          let last = seen[cut - 1]!;
+          for (let j = 0; j <= cut + 9; j++) {
+            const at = read(after, t + j * k);
+            check(last, at, `${file} -> ${name} cut ${cut} step ${j}`, true);
+            if (j < cut - 1) expect(at.now).toMatchObject({ name, step: cut - 2 - j });
+            expect(holdsGlassAt("Donnie", at.now, steps)).toBe(false);
+            last = at;
+          }
+          cuts++;
+        }
+        count++;
+      }
+      console.log(`${tier}: seed 2 right wrist mm ${joined.map(x => x.toFixed(4))}; ${count} joins, max ${peak} mm; ${cuts} cuts, max ${cutPeak} mm; most head turn ${head} rad, least card angle ${least} degrees`);
+      expect(count).toBe(15);
+      expect(over).toEqual([]);
+      expect(head).toBeLessThanOrEqual(0.30);
+      expect(least).toBeGreaterThanOrEqual(FACE_BACK_DEGREES);
+    } finally {
+      seated.leave();
+    }
+  }, 120000);
+}
