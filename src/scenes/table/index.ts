@@ -26,6 +26,7 @@ import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
+import { carriedGlassesIn } from "./glasshold";
 import { lostByLean, stepPours } from "./pour";
 import { stepDrinks } from "./drinks";
 import { stepBought } from "./bought";
@@ -464,7 +465,7 @@ export const system: System = {
         const told = world.hands.more?.knocks.find((k) => k.side === side);
         const free = was.knockTick === undefined || !Number.isFinite(was.knockTick) || safeTick < was.knockTick || safeTick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
         if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
-        pushWith(things, was.p, now, null, clock.tickHz);
+        pushWith(things, was.p, now, null, clock.tickHz, world, safeTick);
       }
       things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
@@ -485,7 +486,15 @@ export const system: System = {
     );
     stepPeanutReplies(world, safeTick, clock);
     // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
-    stepFreeThings(things, clock, safeTick, headsOf(world.men));
+    // A glass a man has in his hand is not on the felt for what moves there (glasshold.ts; B8358): for the solver's
+    // step it is with him, and stands at its rest again after it. Nothing of it is moved, slept or woken by this.
+    const lifted = carriedGlassesIn(world, things.list, safeTick);
+    for (const g of lifted) g.where = "man";
+    try {
+      stepFreeThings(things, clock, safeTick, headsOf(world.men));
+    } finally {
+      for (const g of lifted) g.where = "table";
+    }
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf, headsOf(world.men));
     // The dice: the pair's name, the face of each that lies, a thrown die's rest said once (dice.ts; B8055).

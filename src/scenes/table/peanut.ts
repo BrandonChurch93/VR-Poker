@@ -20,6 +20,7 @@ import { handsTuning } from "../../hands/tuning";
 import { hyp2, hyp3 } from "./hyp";
 import { qTurn } from "./kinds";
 import { fanAimOf } from "./fanhold";
+import { glassAimOf } from "./glasshold";
 import { gripPointOf, sayGrabbed } from "./queries";
 import { SIM, clampInRoom, groundAt, halfOf, letFly, makeThing, radiusOf, tipped, wake } from "./things";
 
@@ -210,7 +211,10 @@ export const stepPeanuts = (world: World, tick: number): void => {
     const told = world.hands.more?.[side]?.closedAt;
     if (typeof told === "number" && told >= 0 ? told !== tick : !now || was) continue;
     // The tick a hand closes from open: a closing on a man's own thing is told (queries.ts, sayGrabbed).
-    sayGrabbed(things, hand, fanAimOf(things.list, world.men, tick));
+    // (a card of a man's fan and a glass a man carries are measured where they are drawn: fanhold.ts, glasshold.ts)
+    const fanAim = fanAimOf(things.list, world.men, tick);
+    const glassAim = glassAimOf(world, tick);
+    sayGrabbed(things, hand, (t) => fanAim(t) ?? glassAim(t));
     if (hand.holds !== null) continue;
     const at = gripPointOf(hand.wrist);
     if (!at.every(Number.isFinite)) continue;

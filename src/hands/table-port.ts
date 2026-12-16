@@ -18,6 +18,7 @@ import { HAND_SIDES } from "../core/world";
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
 import { fanAimOf } from "../scenes/table/fanhold";
+import { carriedGlassOf } from "../scenes/table/glasshold";
 import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../shop/touch";
 import { timing as roomTiming } from "../scenes/room/layout";
 import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
@@ -191,6 +192,13 @@ const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
 
 export const realTablePort = (): TablePort => {
   const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), ...boxHalfOf(t), flat: isFlat(t), where: t.where, owner: t.owner });
+  // A glass a man carries stands where it is drawn in his hand (src/scenes/table/glasshold.ts, the lead's B8358):
+  // the place the table measures a closing from, so the pointer and the hand go to the glass that is seen. Its
+  // own place in the world, its rest on the felt, is where it stands at every other tick.
+  const seenShapeOf = (world: Readonly<World>, t: Thing): ThingShape => {
+    const carried = t.kind === "glass" ? carriedGlassOf(world, t, world.tick) : null;
+    return carried ? { ...shapeOf(t), p: carried.p, q: carried.q } : shapeOf(t);
+  };
   const fanShape = (world: Readonly<World>): ThingShape | null => {
     const held = heldFan(world);
     if (held.length > 0) {
@@ -234,7 +242,7 @@ export const realTablePort = (): TablePort => {
         if (spotOf(t) === "fan" && side(t) !== null && (other === null || side(t) === other)) out.push(shapeOf(t));
         continue;
       }
-      if (isFree(t) || (t.data.path && t.where === "air")) out.push(shapeOf(t));
+      if (isFree(t) || (t.data.path && t.where === "air")) out.push(seenShapeOf(world, t));
     }
     return out;
   };
@@ -247,7 +255,7 @@ export const realTablePort = (): TablePort => {
     shape: (world, id) => {
       if (id === FAN_ID) return fanShape(world);
       const t = world.things.list.find((x) => x.id === id);
-      return t && t.where !== "away" && t.where !== "man" ? shapeOf(t) : null;
+      return t && t.where !== "away" && t.where !== "man" ? seenShapeOf(world, t) : null;
     },
     near: (world, point, reach, hand) =>
       grabbableBy(world, hand)

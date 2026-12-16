@@ -7,6 +7,7 @@ import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlic
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import type { FanAim } from "./fanhold";
+import { carriedGlassOf, type GlassHoldWorld } from "./glasshold";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
@@ -182,6 +183,8 @@ export const isMans = (t: Readonly<Thing> | undefined | null): boolean => !!t &&
  * `aim` says (fanhold.ts, `fanAimOf`: a pure reading of his row of world.men), and the row's `at` is that
  * place: the point the hand closed at. Its own place in the world, the seat's fixed hold, then counts for
  * nothing. Where `aim` has no place for it, its own place stands.
+ * A GLASS A MAN CARRIES (the lead's B8355 and B8358) the same: while he drinks it is measured in his hand
+ * (glasshold.ts, `glassAimOf`), and a closing on the felt where it stood names nothing.
  */
 export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: FanAim | null = null): void => {
   let his: Thing | null = null;
@@ -890,7 +893,7 @@ export const readStruck = (things: ThingsSlice, id: string, grip: Pose, tick: nu
  *     the speed that clears the overlap in HAND.easeTicks ticks, at most the hand's own speed and at most
  *     HAND.easeMostSpeed. From the next tick on, a hand still at it pushes it as above.
  */
-export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number): string[] => {
+export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number, world?: GlassHoldWorld, tick?: number): string[] => {
   if (holds !== null) return [];
   if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return [];
   const mx = now[0] - was[0];
@@ -911,6 +914,9 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     const reach = HAND.pushRadiusM + (isFlat(t) ? Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2 : radiusOf(t));
     const far = hyp2(dx, dz);
     if (far > reach || dx * mx + dz * mz <= 0) continue;
+    // A glass a man has in his hand on this tick is not on the felt where the world keeps its rest (glasshold.ts;
+    // the lead's B8358): a hand that passes over that place pushes nothing. Asked only of a glass the hand is at.
+    if (world && tick !== undefined && t.kind === "glass" && carriedGlassOf(world, t, tick) !== null) continue;
     // Was the hand at it a tick ago? The thing is looked for where it was then (it has moved since by its
     // own speed), and the hand at the height it had then.
     const wx = t.p[0] - t.v[0] / tickHz - was[0];

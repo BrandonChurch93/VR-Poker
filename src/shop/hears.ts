@@ -11,6 +11,7 @@ import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
+import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
 import { eyesOf } from "../scenes/table/layout";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { isManName, secondsToTicks } from "./catalog";
@@ -962,9 +963,11 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       // On his head by the shop's own measure, held back or not: the real wrist inside the ellipsoid of his head as
       // drawn, grown by HEAD_MARGIN_M. A man whose head is not given as drawn has none by this measure.
       let least = 1;
+      // (a hand at the glass he drinks from is on his head only inside the head itself: `atCarriedGlass`, below)
+      const atGlass = atCarriedGlass(world, real, tick);
       for (const name of MEN) {
         const drawn = drawnHeadOf(world, name, real, false);
-        const out = drawn === FAR || drawn === null ? Infinity : outOfHead(drawn, real, HEAD_MARGIN_M);
+        const out = drawn === FAR || drawn === null ? Infinity : atGlass?.man === name ? (outOfHead(drawn, real, 0) <= 1 ? outOfHead(drawn, real, HEAD_MARGIN_M) : Infinity) : outOfHead(drawn, real, HEAD_MARGIN_M);
         if (out <= least) {
           least = out;
           man = name;
@@ -988,7 +991,12 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     const closed = st !== undefined && st.holds === null && !threw && (Number(inputs?.hands?.[side]?.pinch) >= handsTuning.grabPinch || (Array.isArray(curl) && (Number(curl[2]) + Number(curl[3]) + Number(curl[4])) / 3 >= handsTuning.grabFist));
     if (closed && !mem.fistWas[side] && isPlace(real)) {
       const own = ownThingAt(world, real, HAND_LENGTH_M);
-      if (own !== null) {
+      // ONE CLOSING IS ONE HOLD: the glass he drinks from is at his mouth, a hand's length from his toothpick or
+      // his cigar. A closing that is the glass's (`closedOnCarriedGlass`) is no hold of his own thing, and the
+      // landing that brought the hand there is that hold: no pat is said of it (grabsHeard says the glass).
+      const glass = closedOnCarriedGlass(world, real, own === null ? Infinity : dist(real, own.p), tick);
+      if (glass !== null) mem.heldOn[side] = glass.man;
+      else if (own !== null) {
         const key = `${own.thing}.${own.man}`;
         const last = mem.grabbedAt.get(key);
         mem.grabbedAt.set(key, tick);
@@ -1021,6 +1029,42 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
 
 /** A man's own glass in world.things: his name is its owner. */
 const mansGlass = (t: Thing): ManName | null => (t.kind === "glass" && isManName(t.owner) ? t.owner : null);
+/**
+ * A MAN'S GLASS WHILE HE DRINKS FROM IT (the lead's B8355 and B8358, Dec 16, 2026). The world keeps his glass at
+ * its rest on the felt all night; while he plays a sip his body is drawn with it in his hand, up to half a metre
+ * away (MEASURED: Vince 508 mm, Donnie 503 mm). src/scenes/table/glasshold.ts says where it is drawn on a tick
+ * from his row of world.men alone (no picture): that place is the glass's for a hand, and its rest counts for
+ * nothing until he has put it down.
+ */
+const glassPlaceOf = (world: Readonly<World>, t: Thing, tick: number): Vec3 => carriedGlassOf(world, t, tick)?.p ?? t.p;
+/** The glass a man has in his hand on this tick that is nearest `at`, no further than HAND_LENGTH_M, or null. */
+const atCarriedGlass = (world: Readonly<World>, at: Vec3, tick: number): { glass: Thing; man: ManName; p: Vec3; d: number } | null => {
+  let best: { glass: Thing; man: ManName; p: Vec3; d: number } | null = null;
+  for (const man of MEN) {
+    // (asked of his row alone on every tick; his glass is looked for only while he may have it in his hand)
+    if (!mayCarryOn(world, man, tick)) continue;
+    const t = Array.isArray(world.things?.list) ? world.things.list.find((x) => x && x.id === GLASS_ID[man]) : undefined;
+    if (!t || mansGlass(t) !== man || t.where === "away") continue;
+    const p = carriedGlassOf(world, t, tick)?.p;
+    if (!p || !isPlace(p)) continue;
+    const d = dist(at, p);
+    if (d <= HAND_LENGTH_M && (best === null || d < best.d)) best = { glass: t, man, p, d };
+  }
+  return best;
+};
+/**
+ * The glass in a man's hand that a closing with the wrist at `at` is on, or null. It is the glass's hold where
+ * the table names that glass in a row "grabbed" of this tick (queries.ts, sayGrabbed: the grip point within the
+ * grab's radius of the glass as drawn), or where no own thing of a man's is nearer the wrist (`ownFar`, metres).
+ */
+const closedOnCarriedGlass = (world: Readonly<World>, at: Vec3, ownFar: number, tick: number): { glass: Thing; man: ManName } | null => {
+  const near = atCarriedGlass(world, at, tick);
+  if (near === null) return null;
+  if (near.d <= ownFar) return near;
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  return rows.some((row) => row && row.what === "grabbed" && row.id === near.glass.id) ? near : null;
+};
+
 /**
  * A man's cards or money in world.things (the lead's B8059, Dec 15, 2026: the shop says hands.grab.cards.<man> and
  * hands.grab.money.<man>, the core does not): a card dealt to him, or a banded stack, a roll or a bill of his pile.
@@ -1075,16 +1119,24 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
       // The hands gave the hold of a card or of money that is a man's: heard, whether the table wrote a row or not.
       else if (paper) hearPaper(paper);
     } else if (holds === null && !tableSaysPaper && st && isPlace(st.wrist?.p) && world.hands?.more?.[side]?.closedAt === tick) {
-      // ONE CLOSING IS ONE HOLD: of the glasses within HAND_LENGTH_M of the wrist, the nearest.
+      // ONE CLOSING IS ONE HOLD: of the glasses within HAND_LENGTH_M of the wrist, the nearest. A glass he drinks
+      // from is measured in his hand (`glassPlaceOf`), not at its rest on the felt.
       let best: Thing | null = null;
       let least = HAND_LENGTH_M;
       for (const t of list) {
         if (mansGlass(t) === null || t.where === "away" || !isPlace(t.p)) continue;
-        const d = dist(st.wrist.p, t.p);
+        const d = dist(st.wrist.p, glassPlaceOf(world, t, tick));
         if (d <= least) {
           least = d;
           best = t;
         }
+      }
+      // (in his hand at his mouth it is a hand's length from his toothpick or his cigar: touchesHeard's closing
+      // is asked the same question, and the closing is heard of one of the two)
+      const real = world.hands?.more?.[side]?.real?.p;
+      if (best && carriedGlassOf(world, best, tick) !== null && isPlace(real)) {
+        const own = ownThingAt(world, real, HAND_LENGTH_M);
+        if (closedOnCarriedGlass(world, real, own === null ? Infinity : dist(real, own.p), tick)?.glass !== best) best = null;
       }
       if (best) hear(best, mansGlass(best)!);
     }

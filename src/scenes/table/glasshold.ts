@@ -36,7 +36,7 @@ import { ownDrawnAt as donnieDrawnAt } from "../donnie/built/played";
 import type { Drawn } from "../men/drawn";
 import { mayCarryGlass, sipHomeTicks } from "../men/holds";
 import salGlass from "../sal/built/glass.json";
-import { headPlanAt, sipLipsWeightOf, sipTiltOf } from "../sal/built/headdrawn";
+import { headDrawnOf, headPlanAt, sipLipsWeightOf, sipTiltOf } from "../sal/built/headdrawn";
 import vinceGlass from "../vince/built/glass.json";
 import { ownDrawnAt as vinceDrawnAt } from "../vince/built/played";
 import { salSipGlassPose, tiltOf } from "./glass";
@@ -136,7 +136,7 @@ const SAL_ARC_M = 0.028;
  * and the rig, not the clip, says where the hand is: from the hold at `grab` to the hold that sets the rim's
  * lowest point at his lips with the glass tilted for its whiskey's level (`sipTiltOf`), by the weight, bowed out
  * to his left. His lips are a fixed point of his head as drawn (`head`: world.men.Sal.headDrawn's p and q, which
- * has the sip's tip of the head back in it). With no such head there is no place.
+ * has the sip's tip of the head back in it).
  */
 const salHoldsAt = (state: Readonly<ManState>, glass: Readonly<Thing>, head: Readonly<{ p: Vec3; q: readonly number[] }> | null | undefined, tick: number): { now: Pose; grab: Pose } | null => {
   const table = TABLES.Sal;
@@ -192,7 +192,8 @@ export const carriedGlassAt = (man: ManName, world: GlassHoldWorld, glass: Reado
   try {
     if (!mayCarryGlass(state, tick, sipHomeTicks(man))) return null;
     if (tiltOf(glass as Thing) >= 0.25) return null;
-    const holds = man === "Sal" ? salHoldsAt(state, glass, state.headDrawn, tick) : holdsAt(man, state, tick, k);
+    // (Sal's head as drawn: his system's read on his row; in a world that has none, a take's or a copy's, the same sum made here)
+    const holds = man === "Sal" ? salHoldsAt(state, glass, state.headDrawn ?? headDrawnOf(world as never, tick), tick) : holdsAt(man, state, tick, k);
     if (!holds) return null;
     const pose = salSipGlassPose(holds.now, holds.grab, { p: glass.p, q: glass.q }, TABLE.feltY);
     return pose.p.every(Number.isFinite) && pose.q.every(Number.isFinite) ? pose : null;
@@ -201,11 +202,40 @@ export const carriedGlassAt = (man: ManName, world: GlassHoldWorld, glass: Reado
   }
 };
 
-/** The man whose own glass `t` is (the table sets one at each man's place: `glass.<man>`), or null. */
-export const glassManOf = (t: Readonly<Thing> | null | undefined): ManName | null => {
-  if (!t || t.kind !== "glass" || typeof t.id !== "string" || !t.id.startsWith("glass.")) return null;
-  const man = t.id.slice(6);
-  return isMan(man) ? man : null;
+/** The man whose own glass `t` is (the table sets one at each man's place: `glass.<man>`, the one draw.ts carries), or null. */
+export const glassManOf = (t: Readonly<Thing> | null | undefined): ManName | null =>
+  !t || t.kind !== "glass" ? null : t.id === "glass.Sal" ? "Sal" : t.id === "glass.Vince" ? "Vince" : t.id === "glass.Donnie" ? "Donnie" : null;
+
+/** Where the glass `t` is in its man's hand on `tick`, or null: it is no man's own glass, or he does not carry it (`carriedGlassAt`). */
+export const carriedGlassOf = (world: GlassHoldWorld, t: Readonly<Thing> | null | undefined, tick: number, k: number = PER_STEP): Pose | null => {
+  const man = glassManOf(t);
+  return man ? carriedGlassAt(man, world, t, tick, k) : null;
+};
+
+/** The id of each man's own glass (the table's setup). */
+export const GLASS_ID: Readonly<Record<ManName, string>> = { Sal: "glass.Sal", Vince: "glass.Vince", Donnie: "glass.Donnie" };
+/** Whether a man may have his glass in his hand on `tick` (`mayCarryGlass`: he sips, or walks a cut sip home): asked before his glass is looked for. Makes nothing. */
+export const mayCarryOn = (world: GlassHoldWorld, man: ManName, tick: number): boolean => {
+  const state = world?.men?.[man];
+  if (!state || !Number.isFinite(tick)) return false;
+  try {
+    return mayCarryGlass(state, tick, sipHomeTicks(man));
+  } catch {
+    return false;
+  }
+};
+
+const NO_GLASSES: readonly Thing[] = Object.freeze([]) as readonly Thing[];
+/** The men's own glasses of `list` that a man has in his hand on `tick` (none, most ticks: one shared empty list, nothing made). */
+export const carriedGlassesIn = (world: GlassHoldWorld, list: readonly Thing[], tick: number, k: number = PER_STEP): readonly Thing[] => {
+  let out: Thing[] | null = null;
+  for (const man of ["Sal", "Vince", "Donnie"] as const) {
+    if (!mayCarryOn(world, man, tick)) continue;
+    const id = GLASS_ID[man];
+    const t = list.find((x) => x && x.id === id);
+    if (t && carriedGlassAt(man, world, t, tick, k) !== null) (out ??= []).push(t);
+  }
+  return out ?? NO_GLASSES;
 };
 
 /** Where a thing is drawn where that is not its own place in the world, or null: its own place is all there is. */
@@ -216,7 +246,4 @@ export type GlassAim = (t: Readonly<Thing>) => Vec3 | null;
  * (queries.ts, `sayGrabbed`; the hands' port; the shop's hearing). Null for every other thing and for a glass
  * that stands at its own place.
  */
-export const glassAimOf = (world: GlassHoldWorld, tick: number, k: number = PER_STEP): GlassAim => (t) => {
-  const man = glassManOf(t);
-  return man ? (carriedGlassAt(man, world, t, tick, k)?.p ?? null) : null;
-};
+export const glassAimOf = (world: GlassHoldWorld, tick: number, k: number = PER_STEP): GlassAim => (t) => carriedGlassOf(world, t, tick, k)?.p ?? null;
