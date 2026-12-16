@@ -130,6 +130,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
           fetchBytes: deps.fetchBytes ?? browserFetch,
           decode: deps.decode ?? ((bytes) => context.decodeAudioData(bytes)),
           log: deps.log,
+          now: deps.now,
         },
         {
           manifestUrl: options.manifestUrl,
@@ -250,16 +251,34 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
 };
 export type Sound = ReturnType<typeof createSound>;
 
-const browserFetch = async (url: string): Promise<ArrayBuffer | null> => {
-  const packed = await fetchPackedAudio(url);
-  if (packed) return packed;
-  if (!(await canFetchLooseAudio(url))) return null;
-  const answer = await fetch(url);
-  if (!answer.ok) return null;
-  // A site that answers a missing file with its own page is "not on the site" too.
-  if ((answer.headers.get("content-type") ?? "").startsWith("text/html")) return null;
-  return answer.arrayBuffer();
-};
+/** What the browser's own fetch is here: given, so that a test can stand in for the site. */
+export interface SiteIo {
+  packed(url: string): Promise<ArrayBuffer | null>;
+  looseAllowed(url: string): Promise<boolean>;
+  fetch(url: string): Promise<{ ok: boolean; status: number; headers: { get(name: string): string | null }; arrayBuffer(): Promise<ArrayBuffer> }>;
+}
+/**
+ * A file of the site. It answers null only where the site SAYS the file is not there (the loader then asks no
+ * more): HTTP 404 or 410, or the site's own page in the file's place. Everything else that brings no bytes is a
+ * failed load and THROWS (the loader asks again, LOAD_ASKS times in all; the lead's B9255): the fetch itself
+ * failing, a body cut short, any other status, and a file of a site in packs that no pack gave. That last one
+ * cannot be told apart here from a file that is in no pack: src/core/packs.ts answers null for both (read, not
+ * changed), so it is asked the same three times, and each further ask of a file that is in no pack costs no fetch.
+ */
+export const siteFetch =
+  (io: SiteIo) =>
+  async (url: string): Promise<ArrayBuffer | null> => {
+    const packed = await io.packed(url);
+    if (packed) return packed;
+    if (!(await io.looseAllowed(url))) throw new Error("no pack gave it: a pack or the list of packs did not come, or the file is in no pack");
+    const answer = await io.fetch(url);
+    if (answer.status === 404 || answer.status === 410) return null;
+    if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
+    // A site that answers a missing file with its own page is "not on the site" too.
+    if ((answer.headers.get("content-type") ?? "").startsWith("text/html")) return null;
+    return answer.arrayBuffer();
+  };
+const browserFetch = siteFetch({ packed: fetchPackedAudio, looseAllowed: canFetchLooseAudio, fetch: (url) => fetch(url) });
 
 const browserAudio = (): AudioLike | null => {
   const w = globalThis as unknown as { AudioContext?: new (o?: object) => unknown; webkitAudioContext?: new (o?: object) => unknown };

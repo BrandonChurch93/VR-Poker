@@ -59,7 +59,7 @@ export interface SkippedRow {
   id: string;
   tick: number;
   piece: number;
-  /** "waiting" or "fetched": on its way. "missing": not on the site. "undecodable". "absent": not on the list. */
+  /** "waiting" or "fetched": on its way. "missing": not on the site. "failed": its fetch failed at every ask. "undecodable". "absent": not on the list. */
   file: string;
 }
 

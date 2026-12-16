@@ -34,6 +34,10 @@
 // 3. "Is this line loaded": the talk engine asks before it calls a line, and picks another when it is not.
 // 4. A file that is not on the site, or that does not decode, is logged once and the game goes on
 //    without that sound.
+// 5. A file whose fetch FAILS (the site did not say "not here": the line dropped, a pack did not come) is
+//    asked again, LOAD_ASKS times in all and no more, one such file at a time and no sooner than
+//    ASK_AGAIN_SECONDS after the last failure (the lead's B9255). Until then it is "waiting", as a file
+//    on its way is. After the last ask it is "failed": logged once, by that name, and never asked again.
 //
 // Nothing here times the game: a line's length is the measured length in the list, whether or not
 // its file has arrived.
@@ -85,7 +89,7 @@ export interface LoaderOptions {
  * "waiting": not fetched yet. "fetched": a line whose bytes are here and are decoded when it is
  * wanted (the decoded lines are kept inside TUNING.decodedLinesMb). "loaded": decoded, can start now.
  */
-export type FileState = "absent" | "waiting" | "fetched" | "loaded" | "missing" | "undecodable";
+export type FileState = "absent" | "waiting" | "fetched" | "loaded" | "missing" | "undecodable" | "failed";
 export type Stage = "button" | "night";
 export interface LoaderStats {
   state: StartState | "not started";
@@ -94,6 +98,10 @@ export interface LoaderStats {
   files: number;
   loaded: number;
   missing: number;
+  /** Files given up after LOAD_ASKS asks that all failed: a failed load, not a file the site says it has not. */
+  failed: number;
+  /** Asks that failed, in all (a file that came at its second ask is one here and none in `failed`). */
+  failedAsks: number;
   undecodable: number;
   waiting: number;
   /** Lines fetched and not decoded now: decoded when the talk comes to them. */
@@ -123,6 +131,16 @@ export const MANIFEST_URL = "audio/manifest.json";
  * line takes it out of the hold at once.
  */
 export const WANTED_HOLD_SECONDS = 10;
+/**
+ * A fetch that fails (`fetchBytes` rejects) is not "not on the site" (`fetchBytes` answers null: asked once, never
+ * again). The lead's B9255, Dec 16, 2026: such a file is asked LOAD_ASKS times in all; the count starts again only
+ * when the file has come. No timer runs: a file is asked again when the loading or the game next comes to it, one
+ * such file at a time, and no sooner after the last failed ask of any file than ASK_AGAIN_SECONDS (after a file's
+ * first failure; after its second and its last), by the loader's own clock. So while a site fails every ask, it is
+ * asked again once in four seconds at most. The two waits are the sound builder's call.
+ */
+export const LOAD_ASKS = 3;
+export const ASK_AGAIN_SECONDS: readonly number[] = [1, 4];
 const keyOf = (id: string, piece: number) => `${id}#${piece}`;
 
 /** kit/02-SUBJECT.md, Progressive loading: is this row one of "the first night's lines". */
@@ -369,6 +387,23 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const decoding = new Map<string, Promise<void>>();
   const inFlight = new Map<string, Promise<void>>();
   let demanding = 0;
+  /** The files whose fetch failed and that are to be asked again, in the order they failed. */
+  let again: Job[] = [];
+  /** How many asks of a file have failed since it last came. */
+  const failures = new Map<string, number>();
+  let failedAsks = 0;
+  /** No file is asked again before this time of the loader's clock, nor while another one asked again is on its way. */
+  let againNotBefore = 0;
+  let askingAgain: string | null = null;
+  /** Takes the first file to be asked again that `mine` names, when one may be asked now. */
+  const takeAgain = (mine: (job: Job) => boolean): Job | null => {
+    if (!again.length || askingAgain !== null || clock() < againNotBefore) return null;
+    const job = again.find(mine);
+    if (!job) return null;
+    again = again.filter((j) => j !== job);
+    askingAgain = keyOf(job.id, job.piece);
+    return job;
+  };
   const lineBudget = (options.decodedLinesMb ?? TUNING.decodedLinesMb) * 1024 * 1024;
   /** What the lines being decoded by the loading now are expected to take. */
   let expected = 0;
@@ -562,6 +597,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const pump = () => {
     if (!result || result.state !== "ready" || !result.set) return;
     const set = result.set;
+    // One file whose fetch failed, when one may be asked again now: next, whatever its place was.
+    const failed = takeAgain(() => true);
+    if (failed) queue.unshift(failed);
     while (running < TUNING.loaderParallel && queue.length) {
       // An item the list keeps out of the first load waits until the button's share is in.
       const next = buttonLeft > 0 ? queue.findIndex((j) => manifest.items[j.id]?.firstLoad !== false) : 0;
@@ -592,11 +630,31 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     const key = keyOf(job.id, job.piece);
     const url = urlOfFile(manifest, set, job.file, manifestUrl) as string;
     let data: ArrayBuffer | null = null;
+    let why: string | null = null;
     try {
       data = await deps.fetchBytes(url);
-    } catch {
-      data = null;
+    } catch (e) {
+      why = e instanceof Error && e.message ? e.message : "its fetch failed";
     }
+    if (askingAgain === key) askingAgain = null;
+    if (why !== null) {
+      // A failed fetch: the site did not say the file is not there. It never holds "Sit down" a second time.
+      const asks = (failures.get(key) ?? 0) + 1;
+      failures.set(key, asks);
+      failedAsks++;
+      finishButton(job);
+      job.stage = "night";
+      // Every failed ask holds the asking again of every file: by the last wait when this was a file's last ask.
+      againNotBefore = Math.max(againNotBefore, clock() + (ASK_AGAIN_SECONDS[asks - 1] ?? ASK_AGAIN_SECONDS[ASK_AGAIN_SECONDS.length - 1] ?? 0));
+      if (asks >= LOAD_ASKS) {
+        state.set(key, "failed");
+        log(`${url} failed to load (${why}), asked ${asks} times: the game goes on without ${job.id}`);
+        return;
+      }
+      again.push(job);
+      return;
+    }
+    failures.delete(key);
     if (!data) {
       state.set(key, "missing");
       log(`${url} is not on the site: the game goes on without ${job.id}`);
@@ -654,6 +712,12 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
    * Music is not touched: it waits on its shelf until `want` asks for it.
    */
   const toFront = (id: string, piece: number) => {
+    // A file of this id whose fetch failed, and that may be asked again now, is asked now.
+    const failed = begun ? takeAgain((j) => j.id === id) : null;
+    if (failed) {
+      queue.unshift(failed);
+      pump();
+    }
     const mine = queue.filter((j) => j.id === id);
     if (!mine.length) return;
     mine.sort((a, b) => Number(b.piece === piece) - Number(a.piece === piece) || a.piece - b.piece);
@@ -733,7 +797,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
           const key = keyOf(id, 0);
           if (state.get(key) === "fetched") void decodeLine(key, id, urlOfFile(manifest, set, manifest.items[id].pieces[0].file, manifestUrl) as string, true);
         }
-      const front = [...shelf, ...queue].filter((j) => ids.includes(j.id));
+      const failed = begun ? takeAgain((j) => ids.includes(j.id)) : null;
+      const front = [...(failed ? [failed] : []), ...shelf, ...queue].filter((j) => ids.includes(j.id));
       if (!front.length) return;
       shelf = shelf.filter((j) => !ids.includes(j.id));
       queue = [...front, ...queue.filter((j) => !ids.includes(j.id))];
@@ -761,11 +826,15 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       else {
         const si = shelf.findIndex((j) => j.id === id && j.piece === piece);
         if (si >= 0) job = shelf.splice(si, 1)[0];
+        // Its fetch failed before: asked again here when it may be, and by the next asking when it may not yet.
+        else job = takeAgain((j) => j.id === id && j.piece === piece) ?? undefined;
       }
       if (!job) return Promise.resolve();
       demanding++;
       return load(job, set).finally(() => {
         demanding--;
+        // The next file to be asked again, if one waits, goes on from here.
+        if (begun && again.length) pump();
         settle();
       });
     },
@@ -793,6 +862,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         files: all.length,
         loaded: count("loaded"),
         missing: count("missing"),
+        failed: count("failed"),
+        failedAsks,
         undecodable: count("undecodable"),
         waiting: count("waiting") - shelf.length,
         fetched: count("fetched"),
@@ -811,5 +882,5 @@ export type Loader = ReturnType<typeof createLoader>;
 export const statsLine = (s: LoaderStats, start: SoundStart | null): string => {
   if (!start) return "sound: not started";
   if (start.state !== "ready") return `sound: NONE (${start.state}): ${start.reason}`;
-  return `sound: the ${s.set} set (${s.format}); ${s.loaded} of ${s.files} files loaded, ${s.fetched} lines fetched and decoded when said, ${s.missing} not on the site, ${s.undecodable} not decoded, ${s.onShelf} of music not asked for yet, ${s.megabytes.toFixed(1)} MB`;
+  return `sound: the ${s.set} set (${s.format}); ${s.loaded} of ${s.files} files loaded, ${s.fetched} lines fetched and decoded when said, ${s.missing} not on the site, ${s.undecodable} not decoded, ${s.onShelf} of music not asked for yet, ${s.megabytes.toFixed(1)} MB${s.failedAsks ? `; ${s.failed} failed to load after ${LOAD_ASKS} asks each, ${s.failedAsks} asks failed in all` : ""}`;
 };
