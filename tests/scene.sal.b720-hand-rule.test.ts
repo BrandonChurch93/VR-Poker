@@ -80,7 +80,9 @@ type Frame = {
   active: boolean; bone: number; grip: Vec3; destination: Destination;
   settled: boolean; target: Vec3; restingAt: Vec3 | null;
 };
-type MoveRead = { mv: HandMove; steps: HandSteps | null; frames?: Frame[] };
+// B9259. What the table itself draws of a thing on one tick: `seen` false where it draws nothing of it.
+type TableRow = { tick: number; seen: boolean; p: Vec3; part: string | null };
+type MoveRead = { mv: HandMove; steps: HandSteps | null; frames?: Frame[]; table?: TableRow[] };
 const destinationOf = (t: Thing): Destination =>
   t.owner === "You" && moneySpotOf(t) === "pile" ? "pile" :
     t.owner === null && moneySpotOf(t) === "pot" ? "pot" : "wrong";
@@ -134,6 +136,59 @@ const faults = ({ mv, steps, frames = [] }: MoveRead): string[] => {
     if (!toward(prior.p, held.p, last.p) || !toward(prior.grip, held.grip, last.p)) errors.add("wrong release direction");
   } else if (frames.some(f => f.tick > letGo && (f.part === "goes" || dist3(f.p, held.p) > 1e-6))) errors.add("not delivered in hand");
   return [...errors];
+};
+
+// Rule (b) on the hand's own model (placeOnMove), as it has always been counted: a moving tick that is neither
+// riding in his hand nor the flight of a named toss clip his hand had, and a flight tick over 60 mm.
+const modelTicks = (mv: HandMove, steps: HandSteps, isTossClip: boolean, tickHz: number): { unhanded: number; over: number } => {
+  let unhanded = 0, over = 0;
+  const start = placeOnMove(mv, steps, mv.first, tickHz);
+  let hadHand = start.part === "rides";
+  let prev = start.p;
+  const endTick = Math.max(steps.letGo, mv.first) + 120;
+  for (let tick = mv.first + 1; tick <= endTick; tick++) {
+    const cur = placeOnMove(mv, steps, tick, tickHz);
+    if (cur.part === "rides") hadHand = true;
+    const stepM = dist3(prev, cur.p);
+    if (stepM > 1e-5) {
+      if (cur.part === "goes") {
+        if (!isTossClip || !hadHand) unhanded++;
+        if (stepM > STEPS.stepMostM + 1e-6) over++;
+      } else if (cur.part !== "rides" && cur.part !== "landed") {
+        unhanded++;
+      }
+    }
+    prev = cur.p;
+    if (cur.part === "landed") break;
+  }
+  return { unhanded, over };
+};
+
+// B9259 (the lead, Dec 16, 2026: "adjust reader to use the table's own output", "Keep strict time/distance bars
+// unchanged"). The same rule (b), the same 1e-5 m and 60 mm, on what the table itself drew of the thing, tick by
+// tick, in place of the model: a step is from the last tick it was drawn to this one, so a thing that is drawn
+// again somewhere else has moved; a tick it is not drawn on (away, hidden) is no step.
+const tableTicks = (rows: readonly TableRow[], isTossClip: boolean): { unhanded: number; over: number; ticks: number[] } => {
+  let unhanded = 0, over = 0, hadHand = false;
+  const ticks: number[] = [];
+  let prev: TableRow | null = null;
+  for (const row of rows) {
+    if (!row.seen) continue;
+    if (row.part === "rides") hadHand = true;
+    const stepM = prev ? dist3(prev.p, row.p) : 0;
+    if (stepM > 1e-5) {
+      if (row.part === "goes") {
+        if (!isTossClip || !hadHand) { unhanded++; ticks.push(row.tick); }
+        if (stepM > STEPS.stepMostM + 1e-6) over++;
+      } else if (row.part !== "rides" && row.part !== "landed") {
+        unhanded++;
+        ticks.push(row.tick);
+      }
+    }
+    prev = row;
+    if (row.part === "landed") break;
+  }
+  return { unhanded, over, ticks };
 };
 
 const checkGroup = (group: MoveRead[]) => {
@@ -269,7 +324,7 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
       }
     }
 
-    for (const { mv, steps, frames } of seen.values()) {
+    for (const { mv, steps, frames, table } of seen.values()) {
       if (mv.kind === "discard" && !steps) discardNoSteps++;
       if (!steps) continue;
 
@@ -283,25 +338,20 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
       if (frames) continue; // all frames, including the landing, checked against the actual table above
       const clipName = playedFor(mv.action, mv.variant, clipNames).name;
       const isTossClip = clipName !== null && SAL_TOSS_CLIPS.has(clipName);
-      const start = placeOnMove(mv, steps, mv.first, tickHz);
-      let hadHand = start.part === "rides";
-      let prev = start.p;
-      const endTick = Math.max(steps.letGo, mv.first) + 120;
-      for (let tick = mv.first + 1; tick <= endTick; tick++) {
-        const cur = placeOnMove(mv, steps, tick, tickHz);
-        if (cur.part === "rides") hadHand = true;
-        const stepM = dist3(prev, cur.p);
-        if (stepM > 1e-5) {
-          if (cur.part === "goes") {
-            if (!isTossClip || !hadHand) unhandedFlightTicks++;
-            if (stepM > STEPS.stepMostM + 1e-6) overStepBarTicks++;
-          } else if (cur.part !== "rides" && cur.part !== "landed") {
-            unhandedFlightTicks++;
-          }
-        }
-        prev = cur.p;
-        if (cur.part === "landed") break;
+      const model = modelTicks(mv, steps, isTossClip, tickHz);
+      if (table) {
+        // B9259. A break he stands for: every tick of it was read off the table's own drawing (readTick).
+        const drawn = tableTicks(table, isTossClip);
+        console.log(`B9259 ${label} stood break ${mv.kind} ${mv.thing} first ${mv.first} touch ${steps.touch} let go ${steps.letGo}: ` +
+          `the model ${model.unhanded} ticks (over 60 mm ${model.over}); the table's drawing ${drawn.unhanded} ticks` +
+          `${drawn.ticks.length ? ` (${drawn.ticks.join(",")})` : ""} (over 60 mm ${drawn.over}); ` +
+          `ticks read ${table.length}, not drawn on ${table.filter(r => !r.seen).length}`);
+        unhandedFlightTicks += drawn.unhanded;
+        overStepBarTicks += drawn.over;
+        continue;
       }
+      unhandedFlightTicks += model.unhanded;
+      overStepBarTicks += model.over;
     }
 
     expect(touchAfterCut, `${label}: touch > cutAt overruns`).toBe(0);
@@ -311,6 +361,26 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     expect(overStepBarTicks, `${label}: flight ticks > 60 mm`).toBe(0);
   };
 
+  // B9259. What the table itself draws of a thing on this tick, by the things' loop of its own draw.ts: nothing of
+  // one that is away, of one hidden on its move, or of a stack still in a man's hand with no move to draw it by;
+  // else at its place on its move (drawnOnMove), or where the world has it. (A thing Sal's own body draws as a
+  // prop in his hand is his hand's: no such prop is among a stood break's pieces here.)
+  const tableRow = (world: World, t: Thing): TableRow => {
+    const d = drawnOnMove(world, t, world.tick);
+    const seen = t.where !== "away" && !d?.hidden && !(!d && t.kind === "stack" && t.where === "man");
+    return { tick: world.tick, seen, p: [...(d?.p ?? t.p)] as Vec3, part: d?.part ?? null };
+  };
+  // A stood break's record (args[0] "roll", the ordinary audit's) is read off the table on every tick of the
+  // model's own span, to 120 ticks after its let go. No other record is: rule (b) reads those as before.
+  const stoodKeys = new Map<string, string>();
+  const tableRead = (world: World, thing: Thing, seen: Map<string, MoveRead>, sig: string): void => {
+    const key = stoodKeys.get(thing.id + "|" + sig);
+    const r = key ? seen.get(key) : undefined;
+    if (!r || r.frames || r.mv.args?.[0] !== "roll" || !r.steps) return;
+    if (world.tick > Math.max(r.steps.letGo, r.mv.first) + 120) return;
+    (r.table ??= []).push(tableRow(world, thing));
+  };
+
   // One tick's read of Sal's moves, as the nights below are read (B9242: also the made stood break's reader).
   const readTick = (world: World, seen: Map<string, MoveRead>, lastSig: Map<string, string>, keepStood = true): void => {
     for (const thing of world.things.list) {
@@ -318,7 +388,10 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
       if (!d || d.mvSeat !== "Sal" || typeof d.mvSince !== "number") continue;
       if (d.mvKind === "change_out" && recordChange(world, thing, seen, keepStood)) continue;
       const sig = `${d.mvKind}|${d.mvSince}|${d.mvActionSince ?? ""}|${d.mvCutAt ?? ""}`;
-      if (lastSig.get(thing.id) === sig) continue;
+      if (lastSig.get(thing.id) === sig) {
+        tableRead(world, thing, seen, sig);
+        continue;
+      }
       lastSig.set(thing.id, sig);
       const to: Vec3 = [
         typeof d.toX === "number" ? d.toX : thing.p[0],
@@ -328,9 +401,10 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
       const mv = moveOf(thing, to);
       if (!mv) continue;
       const key = `${mv.kind}|${mv.thing}|${mv.first}|${mv.actionSince}`;
+      stoodKeys.set(thing.id + "|" + sig, key);
       const prev = seen.get(key);
-      if (prev && prev.mv.cutAt === mv.cutAt) continue;
-      seen.set(key, { mv, steps: handStepsOf(mv) });
+      if (!(prev && prev.mv.cutAt === mv.cutAt)) seen.set(key, { mv, steps: handStepsOf(mv), ...(prev?.table ? { table: prev.table } : {}) });
+      tableRead(world, thing, seen, sig);
     }
   };
 
@@ -514,7 +588,7 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
   // B9242. A break he stands for, in a made table: the roll at the player's place, out of his seated reach, his
   // "break a roll" with the arguments his standing body is laid by (built/rollbreak.ts, rollBreakHomeArgs), read
   // by the nights' own reader on every tick.
-  const makeStoodBreak = (keepStood: boolean) => {
+  const makeStoodBreak = (keepStood: boolean, runaway = false) => {
     forgetNoSteps();
     const w = emptyWorld(config, config.seed);
     const ctx = { config, clock, random: createRandom(config.seed) };
@@ -546,6 +620,9 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
         actionUntil: w.tick === since ? until : until + 600, args: w.tick === since ? args : [], queue: [],
       });
       step();
+      // B9259, THE RUNAWAY (a control alone): the table has the roll out of the game from the tick after his let
+      // go; here it is kept in play instead, so the table itself draws it going on alone to its landing.
+      if (runaway && roll.where === "away") roll.where = "air";
       readTick(w, seen, lastSig, keepStood);
     }
     return seen;
@@ -582,6 +659,50 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     expect(checkGroup(seated)).toEqual([]);
     // And a seated record is not let go by the guard: a stood stamp on it is still a fault of the seated bars.
     expect(faults({ ...seated[0]!, mv: { ...seated[0]!.mv, args: ["roll"] } })).toContain("wrong seated stamp");
+  });
+
+  it("B9259 a break he stands for is read off the table's own drawing: a roll the table has taken away is no flight, a runaway still is", () => {
+    const clipOf = (r: MoveRead) => { const c = playedFor(r.mv.action, r.mv.variant, clipNames).name; return c !== null && SAL_TOSS_CLIPS.has(c); };
+    const read = (seen: Map<string, MoveRead>) => [...seen.values()].map(r => ({
+      thing: r.mv.thing, kind: r.mv.kind, rows: r.table?.length ?? 0, notDrawn: r.table?.filter(x => !x.seen).length ?? 0,
+      model: r.steps ? modelTicks(r.mv, r.steps, clipOf(r), tickHz).unhanded : -1,
+      table: r.table ? tableTicks(r.table, clipOf(r)).unhanded : -1,
+      over: r.table ? tableTicks(r.table, clipOf(r)).over : -1,
+    }));
+    // The made break he stands for (B9242's): every record of it is read off the table; the roll is not drawn
+    // from the tick after his let go (the table has it away), so what the model went on with is no flight.
+    const stoodSeen = makeStoodBreak(true);
+    const stood = read(stoodSeen);
+    for (const r of stood) console.log(`B9259 made stood break: ${JSON.stringify(r)}`);
+    expect(stood.map(r => r.kind).sort()).toEqual([...Array(worth).fill("change_out"), "roll_in"]);
+    expect(stood.filter(r => r.rows === 0)).toEqual([]);
+    const roll = stood.find(r => r.kind === "roll_in")!;
+    expect(roll.notDrawn, "ticks the table does not draw the roll on").toBeGreaterThan(0);
+    expect(stood.map(r => r.table + r.over), "the table's drawing: ticks moving with no hand, and over 60 mm").toEqual(Array(worth + 1).fill(0));
+    // THE RUNAWAY, a control: the same break with the roll kept in play after his let go. The table draws it going
+    // on alone and the same count has every tick of it.
+    const away = read(makeStoodBreak(true, true));
+    for (const r of away) console.log(`B9259 made stood break, the runaway: ${JSON.stringify(r)}`);
+    const run = away.find(r => r.kind === "roll_in")!;
+    expect(run.notDrawn).toBe(0);
+    expect(run.table, "the runaway roll: ticks the table draws it moving with no hand").toBeGreaterThan(0);
+    expect(run.table, "no fewer than the model has").toBeGreaterThanOrEqual(run.model);
+    expect(away.filter(r => r.kind === "change_out").map(r => r.table + r.over)).toEqual(Array(worth).fill(0));
+    // THE BARS, controls on a stack's own rows: one drawn tick 1 mm on after its let go is a tick with no hand;
+    // one drawn 150 mm on is that and over 60 mm; a tick it is not drawn on is none.
+    const stack = [...stoodSeen.values()].find(r => r.mv.kind === "change_out")!;
+    const rows = stack.table!.map(r => ({ ...r, p: [...r.p] as Vec3 }));
+    const after = rows.findIndex(r => r.tick > stack.steps!.letGo && r.seen);
+    expect(after).toBeGreaterThan(0);
+    const moved = (dx: number, seen = true) => tableTicks(rows.map((r, i) => i === after ? { ...r, seen, part: "goes", p: [r.p[0] + dx, r.p[1], r.p[2]] as Vec3 } : r), false);
+    expect(tableTicks(rows, false)).toMatchObject({ unhanded: 0, over: 0 });
+    expect(moved(0.001).unhanded).toBeGreaterThan(0);
+    expect(moved(0.001).over).toBe(0);
+    expect(moved(0.15).unhanded).toBeGreaterThan(0);
+    expect(moved(0.15).over).toBeGreaterThan(0);
+    expect(moved(0.15, false)).toMatchObject({ unhanded: 0, over: 0 });
+    // A seated push is not read this way: its frames and bars are as they were.
+    expect([...makeBreak(false, 3).values()].filter(r => r.table)).toEqual([]);
   });
 
   it("hand.whole seed 2: 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks", () => {
