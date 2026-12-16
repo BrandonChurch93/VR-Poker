@@ -56,7 +56,8 @@ import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import { freshDeck } from "../src/game/cards";
 import type { Card } from "../src/game/events";
-import { yawOf } from "../src/scenes/table/kinds";
+import { kindOf, yawOf } from "../src/scenes/table/kinds";
+import { TABLE as TABLE_AT } from "../src/scenes/table/layout";
 import { stacksMeet } from "../src/scenes/table/things";
 import type { Thing, Vec3, World } from "../src/core/world";
 import { config } from "../src/core/config";
@@ -86,7 +87,7 @@ const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "D
 const BONE_MOST_M = 0.06;
 /** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
 const LANDED = 240;
-type Row = { id: string; man: Man; kind: string; first: number; sent: number; stampAlone?: boolean; stampKnown?: number; stampSince?: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number; own?: { tick: number; owner: string | null; fromHand: boolean; lay: Vec3 }; ownTrace?: { tick: number; part: string; hidden: boolean; boneMm: number; boneAt: string; at: Vec3 }[] };
+type Row = { id: string; man: Man; kind: string; first: number; sent: number; stampAlone?: boolean; stampKnown?: number; stampSince?: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number; own?: { tick: number; owner: string | null; fromHand: boolean; lay: Vec3 }; ownTrace?: { tick: number; part: string; hidden: boolean; boneMm: number; boneAt: string; at: Vec3; act: string; inProp: string }[]; ownAct?: string };
 /** The stacked first deal of a tied hand: the seats of `tied` hold ace to ten in other suits, the others eight high; the rest in a fixed made order. */
 const tiedDeck = (tied: readonly string[]): Card[] => givenDeck(Object.fromEntries(tied.map((seat) => [seat, "top"])));
 /** The hands a made deal may give a seat (GIVE): ace to ten; a pair of sevens; eight high. */
@@ -460,7 +461,16 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         const d = drawnOnMove(world, t, shown);
         const at: Vec3 = d ? [d.p[0], d.p[1], d.p[2]] : [t.p[0], t.p[1], t.p[2]];
         // An own break, printed only (B9139): every tick of its first 60, shown or not, with his nearest bone to it.
-        if (r.own && shown <= r.sent + 60) { const b = nearBone(r.man, at, shown); (r.ownTrace ??= []).push({ tick: shown, part: d ? String(d.part) : "-", hidden: !!(d && d.hidden), boneMm: b.mm, boneAt: b.name, at }); }
+        // (A THIRD PROP it is drawn in, B9144 "no pop through a third prop": any other thing on the table, not of this
+        // break, whose middle is nearer in the flat than the two narrow half-widths together and nearer in height than
+        // the two half-heights together, each less 1 mm. Middles and narrow sides only: a long thing's end is not read.)
+        if (r.own && shown <= r.sent + 60) {
+          const b = nearBone(r.man, at, shown);
+          if (typeof t.data.mvAction === "string") r.ownAct = t.data.mvAction;
+          const mine = kindOf(t.kind).size;
+          const inProp = d && d.hidden ? "" : list.filter((g) => g && g !== t && g.where === "table" && !(g.data && g.data.mvOwn === r.own!.tick && g.data.mvSeat === r.man)).map((g) => { const z = kindOf(g.kind).size; return { g, flat: Math.hypot(g.p[0] - at[0], g.p[2] - at[2]) - (Math.min(mine[0], mine[2]) + Math.min(z[0], z[2])) / 2, up: Math.abs(g.p[1] - at[1]) - (mine[1] + z[1]) / 2 }; }).filter((x) => x.flat < -0.001 && x.up < -0.001).map((x) => `${x.g.id} (${(-x.flat * 1000).toFixed(1)} mm in, flat; ${(-x.up * 1000).toFixed(1)} mm in, up)`).join(", ");
+          (r.ownTrace ??= []).push({ tick: shown, part: d ? String(d.part) : "-", hidden: !!(d && d.hidden), boneMm: b.mm, boneAt: b.name, at, act: String(world.men[r.man].action), inProp });
+        }
         // One not out of his hand yet is not drawn (`hidden`): its first place is where it is first shown.
         if (d && d.hidden) { r.last = null; }
         else {
@@ -820,6 +830,16 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       let nearPair = "-", nearMm = Infinity;
       for (let i = 0; i < atFirst.length; i++) for (let j = i + 1; j < atFirst.length; j++) { const a2 = atFirst[i]!, b2 = atFirst[j]!; const m = dist(a2.at, b2.at) * 1000; if (m < nearMm) { nearMm = m; nearPair = `${a2.id} and ${b2.id}: ${m.toFixed(1)} mm (flat ${(Math.hypot(a2.at[0] - b2.at[0], a2.at[2] - b2.at[2]) * 1000).toFixed(1)}, up ${(Math.abs(a2.at[1] - b2.at[1]) * 1000).toFixed(1)})`; } }
       console.log(`AWARDRIDE OWN BREAK SEPARATION ${r.id}: the roll last drawn +${((r.ownTrace ?? []).filter((x) => !x.hidden).at(-1)?.tick ?? NaN) - r.sent}; all ${out.length} pieces first drawn together +${firstAll - r.sent}${atFirst.length === out.length ? "" : ` (ONLY ${atFirst.length} READ)`}: ${atFirst.map((x) => `${x.id} ${mmOf(x.at)}, ${(dist(x.at, o.lay) * 1000).toFixed(1)} mm from where the roll lay`).join("; ")}; the nearest two ${nearPair}`);
+      // THE FOOT, A THIRD PROP, THE PUBLIC ACTION (the lead's B9144: "Verify the foot of the five stacks, no pop through a third prop, matching public action").
+      const half = kindOf("stack").size[1] / 2, rollHalf = kindOf("roll").size[1] / 2;
+      const foot = Math.min(...atFirst.map((x) => x.at[1])) - half, top = Math.max(...atFirst.map((x) => x.at[1])) + half;
+      const lastOf = (x: Row) => (x.ownTrace ?? []).filter((y) => !y.hidden).at(-1);
+      console.log(`AWARDRIDE OWN BREAK FOOT ${r.id}: the felt ${(TABLE_AT.feltY * 1000).toFixed(1)} mm; the roll lay from ${((o.lay[1] - rollHalf) * 1000).toFixed(1)} to ${((o.lay[1] + rollHalf) * 1000).toFixed(1)}; the ${atFirst.length} stacks first drawn (+${firstAll - r.sent}) from ${(foot * 1000).toFixed(1)} to ${(top * 1000).toFixed(1)}: their foot ${((foot - (o.lay[1] - rollHalf)) * 1000).toFixed(1)} mm over the roll's foot, their top ${((o.lay[1] + rollHalf - top) * 1000).toFixed(1)} mm under the roll's top`);
+      const props = [r, ...out].flatMap((x) => (x.ownTrace ?? []).filter((y) => y.inProp !== "").map((y) => `${x.id} +${y.tick - r.sent} in ${y.inProp}`));
+      console.log(`AWARDRIDE OWN BREAK THIRD PROP ${r.id}: ticks the roll or a stack out of it is drawn in another thing on the table that is not of this break, over the 60 ticks from the send: ${props.length}${props.length ? `: ${props.slice(0, 8).join("; ")}` : ""}`);
+      const acts: string[] = [];
+      for (const y of r.ownTrace ?? []) if (acts.at(-1)?.split(" from +")[0] !== y.act) acts.push(`${y.act} from +${y.tick - r.sent}`);
+      console.log(`AWARDRIDE OWN BREAK PUBLIC ${r.id}: what the game says from 2 ticks before the send to the let go: ${said.filter((h) => h.tick >= r.sent - 2 && h.tick <= r.letGo).map((h) => `${h.kind} ${h.tick - r.sent >= 0 ? "+" : ""}${h.tick - r.sent}`).join(", ") || "nothing"}; the action written on the roll "${String(r.ownAct ?? "-")}"; his action as drawn, by its first tick: ${acts.join(", ") || "-"}; where each stack out of it is last read within 60 ticks: ${out.map((x) => { const l = lastOf(x); return l ? `${x.id} ${l.part} +${l.tick - r.sent} ${(dist(l.at, o.lay) * 1000).toFixed(0)} mm off` : `${x.id} -`; }).join("; ")}`);
       for (const x of out) console.log(`AWARDRIDE OWN BREAK TRACE ${x.id} ${x.kind}, EVERY TICK FROM THE ROLL'S TOUCH TO 8 PAST ITS LET GO (tick: part, his nearest bone mm, off where the roll lay mm): ${(x.ownTrace ?? []).filter((y) => y.tick >= r.touch && y.tick <= r.letGo + 8).map((y) => `+${y.tick - r.sent}: ${y.hidden ? "NOT DRAWN" : y.part}, ${y.boneMm.toFixed(1)}, ${(dist(y.at, o.lay) * 1000).toFixed(1)}`).join("; ") || "-"}`);
       console.log(`AWARDRIDE OWN BREAK TRACE ${r.id}, IN THE GRIP AND AFTER (tick: part, his nearest bone mm, his hold point from it mm, its step mm, drawn at): ${(r.grip ?? []).map((x) => `+${x.tick - r.sent}: ${x.part}, ${x.boneMm.toFixed(1)}, ${x.holdMm.toFixed(1)}, ${x.stepMm.toFixed(1)}, ${mmOf(x.at)}`).join("; ") || "-"}`);
       for (const x of out) console.log(`AWARDRIDE OWN BREAK PIECE ${x.id} ${x.kind} sent ${x.sent}: its stamp's from ${(dist(x.from, o.lay) * 1000).toFixed(1)} mm from where the roll lay; touch +${x.touch - x.sent} (the roll's let go +${r.letGo - r.sent}), bone at the touch ${x.boneMm.toFixed(1)} mm, on its ride most ${x.rideBoneMm.toFixed(1)} mm; longest drawn step ${x.stepMm.toFixed(1)} mm (the bar ${STEPS.stepMostM * 1000}); rest +${x.rest - x.sent} owner ${String(x.restOwner)}, spot ${String(x.restSpot)}`);
