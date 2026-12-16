@@ -73,7 +73,7 @@ import { ROLL_WAIT_MOST_SECONDS, STEPS, hasGiver, registerHandSteps, waitingForH
 import { heldBackLacks, ownLacks, routesOf, type Held } from "./table.rollroutes";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { owedStacksOf } from "../src/scenes/table/owed";
-import { newOwedEnd, owedAtNightEnd, readOwedEnd } from "./table.owedend";
+import { blockedPaymentOf, ghostAtNightEnd, newOwedEnd, owedAtNightEnd, readOwedEnd, type Piece } from "./table.owedend";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -158,7 +158,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // (HOLD_BUYS at the most, 8); HOLD_AFTER (30) ticks after the break
     // the left hand raises the roll to look at it (the script's "look": a move of the hand, the roll in it) and
     // keeps it; the men play the hand out; HOLD_PAST (60) ticks after the game's next ante (hand_started,
-    // ante_called or ante_paid of his) the left hand lays the roll back where it took it from and rests. Nothing of
+    // ante_called or ante_paid of his) the left hand lays the roll back where it took it from (LAY_AT="x,z" in room mm: there) and rests. Nothing of
     // the game, the shop or the table is written: the fold is a move of his, the orders are presses, the rest are
     // his hands. No tick and no seed is written here.
     const HOLDHAND = process.env.HOLDHAND ?? "";
@@ -168,6 +168,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       const w = e.world as World;
       const H = holdHand;
       const FROM = Number(process.env.HOLD_HAND ?? 2);
+      // LAY_AT="x,z" in room mm (the men's builder's ask, 4:42 PM MT Dec 16, 2026): where the left hand lays the roll
+      // back, for a place out of the dealer's reach. Left out: where it took it from.
+      const layAt = process.env.LAY_AT ? (process.env.LAY_AT.split(",").map((v) => Number(v) / 1000) as [number, number]) : null;
       const ph = playerHands(config, tablePort, e.ctx.random, {
         override: (step, view) => {
           if (H.phase !== "before" || step.what !== "turn" || view.handNumber < FROM) return undefined;
@@ -215,7 +218,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             say(`the game said ${H.nextAnteKind}`);
           }
           if (H.phase === "ante" && tick >= H.layTick && ph.idle() && process.env.HOLD_NEVER !== "1") {
-            if (w.hands.left.holds === H.roll) { ph.add([{ do: "put", hand: "left", at: H.from! }, { do: "rest", hand: "left" }]); H.phase = "laying"; say("the left hand lays the roll back"); }
+            if (w.hands.left.holds === H.roll) { ph.add([{ do: "put", hand: "left", at: layAt ?? H.from! }, { do: "rest", hand: "left" }]); H.phase = "laying"; say("the left hand lays the roll back"); }
             else { H.phase = "laid"; say("THE LEFT HAND NO LONGER HOLDS THE ROLL"); }
           }
           if (H.phase === "laying" && w.hands.left.holds !== H.roll) { H.laidTick = tick; H.phase = "laid"; say("the left hand let the roll go"); }
@@ -671,7 +674,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         // (A CONTROL that must be red: OWED_SKEW=<n> reads what is owed n stacks off, on every tick with a row owed.)
         const owedNow = owedStacksOf(things) + (owedStacksOf(things) > 0 ? OWED_SKEW : 0);
         const less = table.You! - owedNow;
-        readOwedEnd(owedEnd, tick, (view as { handNumber?: number }).handNumber, world.game.happenings as { kind: string; seat?: string }[], (things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent })));
+        // (A CONTROL that must be red on a night with a held roll at an ante: BLOCK_OFF=1 reads no row as blocked, so the
+        // debt is one into the ante as before B9348.)
+        readOwedEnd(owedEnd, tick, (view as { handNumber?: number }).handNumber, world.game.happenings as { kind: string; seat?: string }[], (things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent })), (r) => (process.env.BLOCK_OFF === "1" ? null : blockedPaymentOf(things.list as unknown as Piece[], r.spent)), (things.owedTakes ?? []).filter((x) => x.tick === tick).map((x) => ({ n: x.n, left: x.left })));
         const whole = less === now.You || (gameBefore !== null && less === gameBefore.You);
         {
           if (owedNow > 0 && !whole) owedWrong.push(`tick ${tick}: You table ${table.You}, owed ${owedNow}, game ${now.You}${gameBefore ? ` (the tick before ${gameBefore.You})` : ""}`);
@@ -973,7 +978,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       }
       const ls = [...landsOn.values()];
       console.log(`AWARDRIDE LANDS: stacks that come back with others under one hand ${ls.length}; with every landing of the group on the move ${ls.filter((x) => x.has).length}; its own landing the one it lies on in the end ${ls.filter((x) => x.own).length}`);
-      expect(ls.filter((x) => !x.has || !x.own).length, "a stack of a group without its group's landings, or with another's as its own").toBe(0);
+      expect.soft(ls.filter((x) => !x.has || !x.own).length, "a stack of a group without its group's landings, or with another's as its own").toBe(0);
       for (const [sent, l] of least) console.log(`AWARDRIDE NEAR A LANDING sent ${sent}: a stack under his hand is ${l.mm.toFixed(0)} mm in the flat at the least from a landing place of its return (${l.what})`);
     }
     const fin = (xs: number[]) => xs.filter((x) => Number.isFinite(x));
@@ -1014,6 +1019,14 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const nightOver = (world.game as { over?: boolean }).over === true;
     const owedAtEnd = owedAtNightEnd(nightOver, (world.things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent })), owedStacksOf(world.things));
     console.log(`AWARDRIDE OWED AT THE END: hands the game said ended ${owedEnd.settlements}; ticks the game said a hand started, the ante called or the player's ante paid ${owedEnd.antes}; of them with a row owed that was spent on or before the settlement of the hand before: ${owedEnd.intoAnte.length}${owedEnd.intoAnte.length ? `: ${owedEnd.intoAnte.slice(0, SAY).join(" | ")}` : ""}; the run ends on tick ${world.tick} with the game ${nightOver ? "over" : "NOT over (the ended night is not read on this run)"}; still owed then, of a night that is over: ${owedAtEnd.length}${owedAtEnd.length ? `: ${owedAtEnd.join("; ")}` : ""}; stacks owed on the felt then ${owedStacksOf(world.things)}`);
+    // BLOCKED PAYMENTS (the lead's B9348), listed apart: rows owed while the roll of their own spend is in the player's
+    // hand after a miss, let go and not lying, stamped anew for the dealer, or its change stamped anew and not lying.
+    console.log(`AWARDRIDE BLOCKED PAYMENTS: rows blocked on a tick ${owedEnd.blockedTicks.size}${[...owedEnd.blockedTicks].map(([n, b]) => `: row ${n} from ${b.from} to ${b.to} (${b.ticks} ticks: ${Object.entries(b.how).map(([k, v]) => `${k} ${v}`).join(", ")})`).join("")}; antes of a hand begun with a blocked row ${owedEnd.blockedIntoAnte.length}${owedEnd.blockedIntoAnte.length ? `: ${owedEnd.blockedIntoAnte.join(" | ")}` : ""}; ticks a blocked row's stacks changed with no take said for it ${owedEnd.lockedBroken.length}${owedEnd.lockedBroken.length ? `: ${owedEnd.lockedBroken.slice(0, SAY).join(" | ")}` : ""}`);
+    // NO LINGERING AFTER THE RETURN (B9348): a row that was blocked, is blocked no more and is still owed when the read ends.
+    const lingering = (world.things.owed ?? []).filter((r) => r.stacks > 0 && owedEnd.blockedTicks.has(r.n) && !blockedPaymentOf(world.things.list as unknown as Piece[], r.spent)).map((r) => `row ${r.n} ${String(r.kind)} "${String(r.what)}" ${r.stacks} stacks spent ${r.spent}: blocked to ${owedEnd.blockedTicks.get(r.n)!.to}, still owed on ${world.tick} (${world.tick - owedEnd.blockedTicks.get(r.n)!.to} ticks on)`);
+    console.log(`AWARDRIDE BLOCKED PAYMENTS, AFTER THE RETURN: rows once blocked, blocked no more and still owed at the end of the read ${lingering.length}${lingering.length ? `: ${lingering.join(" | ")}` : ""}; ${[...owedEnd.blockedTicks].map(([n, b]) => { const run = owedRuns.find((o) => o.rows.includes(`row ${n} `) && o.to >= b.to); return `row ${n}: blocked to ${b.to}, ${run ? `its run of owed ticks ends ${run.to} (${run.to - b.to} ticks on): ${run.ended}` : "its run of owed ticks is not ended in the read"}`; }).join("; ")}`);
+    const ghosts = ghostAtNightEnd(nightOver, world.things.list as unknown as Piece[]);
+    console.log(`AWARDRIDE GHOSTS AT THE NIGHT'S END: ${nightOver ? `${ghosts.length}${ghosts.length ? `: ${ghosts.join("; ")}` : ""}` : "the game is NOT over at the end of the read (not asked)"}`);
     if (HOLDHAND && process.env.BYHANDS === "1") {
       // THE TWO-HANDED CASE WAS PLAYED (not a pass by a night in which it never came): he folded, the left hand held
       // his roll when the game broke it, still held it when the game said the hand ended and when it said the next
@@ -1021,15 +1034,15 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       const H = holdHand;
       const again = salDid.filter((d) => d.action === "break a roll" && d.since > Math.max(H.laidTick, H.broke));
       console.log(`AWARDRIDE HOLDHAND "${HOLDHAND}": folded on his turn of tick ${H.foldTick}; the left hand held his roll from tick ${H.tookTick}; presses of shop.buy on ticks ${H.presses.join(", ") || "NONE"}; the game broke the roll on tick ${H.broke}; the hand raised it from +${H.lookTick - H.broke}; the hand ended +${H.handEnded - H.broke} (${H.heldAtEnd}); the next ${H.nextAnteKind || "ante NOT REACHED"} +${H.nextAnte - H.broke} (${H.heldAtAnte}); the left hand let it go ${H.laidTick < 0 ? "NEVER in the read" : `+${H.laidTick - H.broke}`}; the dealer's "break a roll" after that: ${again.map((d) => `since +${d.since - H.broke} until +${d.until - H.broke}`).join("; ") || "NONE"}; the read ends on tick ${world.tick} in the phase "${H.phase}"`);
-      expect(H.broke, "HOLDHAND: the game broke his roll while his left hand held it").toBeGreaterThan(0);
-      expect([H.handEnded > H.broke, H.heldAtEnd], "HOLDHAND: the hand ended after the break with the roll still in his left hand").toEqual([true, `left holds ${H.roll}`]);
-      expect([H.nextAnte > H.handEnded, H.heldAtAnte], "HOLDHAND: the next hand began with the roll still in his left hand").toEqual([true, `left holds ${H.roll}`]);
+      expect.soft(H.broke, "HOLDHAND: the game broke his roll while his left hand held it").toBeGreaterThan(0);
+      expect.soft([H.handEnded > H.broke, H.heldAtEnd], "HOLDHAND: the hand ended after the break with the roll still in his left hand").toEqual([true, `left holds ${H.roll}`]);
+      expect.soft([H.nextAnte > H.handEnded, H.heldAtAnte], "HOLDHAND: the next hand began with the roll still in his left hand").toEqual([true, `left holds ${H.roll}`]);
       if (process.env.HOLD_NEVER !== "1") {
-        expect(H.phase, "HOLDHAND: he let the roll go after the next hand began").toBe("laid");
-        expect(H.laidTick).toBeGreaterThan(H.nextAnte);
-        expect(again.length, "HOLDHAND: a fresh \"break a roll\" of the dealer's after he let it go").toBeGreaterThan(0);
+        expect.soft(H.phase, "HOLDHAND: he let the roll go after the next hand began").toBe("laid");
+        expect.soft(H.laidTick).toBeGreaterThan(H.nextAnte);
+        expect.soft(again.length, "HOLDHAND: a fresh \"break a roll\" of the dealer's after he let it go").toBeGreaterThan(0);
         const roll = world.things.list.find((t) => t && t.id === H.roll)!;
-        expect([roll.where, moneySpotOf(roll)], "HOLDHAND: the spent roll is away at the end of the read").toEqual(["away", "gone"]);
+        expect.soft([roll.where, moneySpotOf(roll)], "HOLDHAND: the spent roll is away at the end of the read").toEqual(["away", "gone"]);
       }
     }
     if (LATEBUY) {
@@ -1247,19 +1260,19 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     expect.soft(ownGone.filter((g) => !g.marked).map((g) => `${g.id} out of ${g.seat}'s money on tick ${g.tick}: ${g.made.length} stacks made, no hand's move registered for it`), "rolls a man breaks himself that the table has no hand's move for (unregistered: OPEN, B9172, B9212)").toEqual([]);
     expect.soft(ownFaults, "a man's own break with the table's mark that is not the owner's own stationary, exact exchange (B9160)").toEqual([]);
     expect.soft(ownPairsFree, "stacks of one own break drawn in one another after a let go or before a touch (B9172)").toEqual([]);
-    expect(cutOff.map((p) => `pushed ${p.tick} to ${p.to.join(",")}`), "pots of the run not judged when its tail ends").toEqual([]);
+    expect.soft(cutOff.map((p) => `pushed ${p.tick} to ${p.to.join(",")}`), "pots of the run not judged when its tail ends").toEqual([]);
     if (!TIE.length) expect(unrested.map(say), "stacks of the run not at rest when its tail ends").toEqual([]);
-    expect(pots.filter((p) => p.stamped !== whole(p)).map((p) => `${p.tick}: stamped ${p.stamped}, the game's ${p.game} to ${p.to.length}`), "pots whose stamped pieces are not the game's pot (shared: its even shares)").toEqual([]);
+    expect.soft(pots.filter((p) => p.stamped !== whole(p)).map((p) => `${p.tick}: stamped ${p.stamped}, the game's ${p.game} to ${p.to.length}`), "pots whose stamped pieces are not the game's pot (shared: its even shares)").toEqual([]);
     if (TIE.length) expect(shared.map((p) => [...p.to].sort().join("+")), "the pot of the tied hand is shared by the seats tied").toEqual([[...TIE].sort().join("+")]);
     // A STACK THAT COMES BACK AND A SHARED POT'S PIECES: a hand's steps for every one, none from under one that lies.
     const sharedIds = new Set(shared.flatMap((p) => p.ids.map((id) => `${id}@${p.tick}`)));
     const mustHand = all.filter((r) => r.kind === "take_back" || (r.kind === "pot" && [...sharedIds].some((k) => k.startsWith(`${r.id}@`) && Math.abs(Number(k.split("@")[1]) - r.sent) <= 1)));
-    expect(mustHand.filter((r) => r.steps !== "hand").map(say), "stacks that come back, and pieces of a shared pot, with no hand's steps").toEqual([]);
+    expect.soft(mustHand.filter((r) => r.steps !== "hand").map(say), "stacks that come back, and pieces of a shared pot, with no hand's steps").toEqual([]);
     // Steps alone are no hand at the stack: his action must last to the touch, so that the stack is in the grip a tick
     // at least (MEASURED before this line, seed 5, hand 4 made so that stacks come back to Donnie and to Sal on one
     // tick, the men's 89fa03aaa3 joined: "slide stacks back" lasted 24 ticks, the touch was at +46; 4 of 4 stacks had
     // steps and none was ever in the grip). How near the bones are in the grip is printed (GRIP), not asked here yet.
-    expect(mustHand.filter((r) => r.steps === "hand" && r.rideTicks === 0).map(say), "stacks that come back, and pieces of a shared pot, whose hand's action ended before its touch").toEqual([]);
+    expect.soft(mustHand.filter((r) => r.steps === "hand" && r.rideTicks === 0).map(say), "stacks that come back, and pieces of a shared pot, whose hand's action ended before its touch").toEqual([]);
     // EACH TO ITS OWN SEAT, BY THE GESTURE TO THAT SEAT (the lead's B8483: "each take_back stamped to its real
     // destination ... must not attach all stacks to the first ... proper recipients"). A stack that comes back with a
     // hand's steps rides the dealer's gesture to the seat it goes to ("take stacks back" to himself, "slide stacks
@@ -1267,10 +1280,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const backs = all.filter((r) => r.kind === "take_back" && r.toSeat !== undefined);
     const itsGesture = (r: Row) => (r.toSeat === r.man ? r.act === "take stacks back" : r.act === "slide stacks back" && (JSON.parse(r.actArgs ?? "[]") as unknown[])[0] === r.toSeat);
     for (const r of backs) console.log(`AWARDRIDE TO ${r.id} sent ${r.sent}: goes to ${String(r.toSeat)}; stamped "${String(r.act)}" ${String(r.actArgs)}: ${itsGesture(r) ? "ITS OWN" : "ANOTHER'S"}; at rest +${r.rest - r.sent} owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
-    expect(backs.filter((r) => r.steps === "hand" && !itsGesture(r)).map((r) => `${r.id} sent ${r.sent} to ${String(r.toSeat)}: "${String(r.act)}" ${String(r.actArgs)}`), "stacks that come back on a gesture that is not to their seat").toEqual([]);
-    expect(backs.filter((r) => r.restOwner !== undefined && (r.restOwner !== r.toSeat || r.restSpot === "pot")).map((r) => `${r.id} sent ${r.sent} to ${String(r.toSeat)}: owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`), "stacks that come back and do not rest with the seat they were for").toEqual([]);
-    expect(under.filter((u) => u.kind === "pot" || u.kind === "take_back").map((u) => u.line), "stacks of the pot drawn leaving from under one still drawn lying").toEqual([]);
-    expect(pots.flatMap((p) => p.bad.map((b) => `${p.tick} ${b}`)), "pieces of a pot not at rest in a winner's pile").toEqual([]);
+    expect.soft(backs.filter((r) => r.steps === "hand" && !itsGesture(r)).map((r) => `${r.id} sent ${r.sent} to ${String(r.toSeat)}: "${String(r.act)}" ${String(r.actArgs)}`), "stacks that come back on a gesture that is not to their seat").toEqual([]);
+    expect.soft(backs.filter((r) => r.restOwner !== undefined && (r.restOwner !== r.toSeat || r.restSpot === "pot")).map((r) => `${r.id} sent ${r.sent} to ${String(r.toSeat)}: owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`), "stacks that come back and do not rest with the seat they were for").toEqual([]);
+    expect.soft(under.filter((u) => u.kind === "pot" || u.kind === "take_back").map((u) => u.line), "stacks of the pot drawn leaving from under one still drawn lying").toEqual([]);
+    expect.soft(pots.flatMap((p) => p.bad.map((b) => `${p.tick} ${b}`)), "pieces of a pot not at rest in a winner's pile").toEqual([]);
     // THE COUNTS, every tick.
     // Asked as ever, and still red where it is red. By the mouse's buys it is asked softly, so that the roll's lines
     // below are printed too: MEASURED there (seed 1987), the game takes a price on the tick Sal comes to the order
@@ -1281,10 +1294,13 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     expect.soft(owedWrong, "ticks with money owed on which the table's count less what is owed is not the game's").toEqual([]);
     expect.soft(owedEnd.intoAnte, "antes of a hand with money still owed that was spent on or before the settlement of the hand before (B9257)").toEqual([]);
     expect.soft(owedAtEnd, "money still owed when the night is over (B9257)").toEqual([]);
+    expect.soft(owedEnd.lockedBroken, "ticks a blocked payment's stacks changed with no take said for that row (B9348: it stays locked)").toEqual([]);
+    expect.soft(lingering, "rows that were blocked, are blocked no more and are still owed when the read ends (B9348: no lingering after the return)").toEqual([]);
+    expect.soft(ghosts, "a spent roll not away, or change still in the dealer's hand, when the night is over (B9348)").toEqual([]);
     expect.soft(owedRuns.filter((o) => o.to >= 0 && !o.ended.startsWith("a take said")).map((o) => `${o.from} to ${o.to}: ${o.rows}; ${o.ended}`), "runs of money owed that end on a tick the table says no take").toEqual([]);
     // THE RIDE: Vince's and Donnie's bones at the stack on the touch tick and on every tick it rides.
-    expect(rideFar.filter((r) => r.man !== "Sal").map(say), "stacks Vince and Donnie carry with no bone of a hand at them").toEqual([]);
-    expect(longStep.map(say), `stacks drawn over ${STEPS.stepMostM * 1000} mm in a tick`).toEqual([]);
+    expect.soft(rideFar.filter((r) => r.man !== "Sal").map(say), "stacks Vince and Donnie carry with no bone of a hand at them").toEqual([]);
+    expect.soft(longStep.map(say), `stacks drawn over ${STEPS.stepMostM * 1000} mm in a tick`).toEqual([]);
     // A REAL GRIP AND RELEASE for every stack that comes back (B8496, B8498). Asked last and softly: see the head, 4.
     const lacks = (r: Row): string[] => {
       const held = (r.grip ?? []).filter((x) => x.part === "rides");
