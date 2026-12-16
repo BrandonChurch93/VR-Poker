@@ -17,6 +17,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "..
 import { TABLE } from "../src/scenes/table/layout";
 import { createShopEngine } from "../src/shop";
 import { buildShopScene } from "../src/shop/draw3d";
+import { shopSystem } from "../src/shop/system";
 import { loadShopFaces, PEN, SHOP_FACES, shopFacesFailed, shopFacesIn, TYPEWRITER, type FaceScope } from "../src/shop/type";
 import { withTable } from "./shop.things-helper";
 
@@ -112,6 +113,48 @@ describe("the card's two faces travel with the game (B1845, 6)", () => {
     expect(card.fonts.size).toBeGreaterThan(0);
     for (const font of card.fonts) expect(font.includes(`'${SHOP_FACES.typewriter.family}'`) || font.includes(`'${SHOP_FACES.pen.family}'`), font).toBe(true);
   });
+
+  // THE LOBBY'S ONE FRAME (the lead's B8660 and B8920, Dec 16, 2026). Before "Sit down" a live night draws its first
+  // view once (src/capture/api.ts: the frozen tick 0, drawn again only on a resize). BEFORE (MEASURED on d4f7eeb4c
+  // by this row): the shop's build was done with the faces still on their way, the one frame showed the card with
+  // nothing drawn on its face (0 draws, 0 words: a black rectangle on the page), and no later frame came.
+  for (const [how, settle] of [["come in", (p: ReturnType<typeof page>) => p.arrive()], ["cannot be had", (p: ReturnType<typeof page>) => p.fail("no such file")]] as const) {
+    it(`the lobby's one frame: the shop is not built while the faces are on their way; they ${how}, it is built, and the first frame drawn after shows the card with its face drawn`, async () => {
+      const made: ReturnType<typeof canvasOf>[] = [];
+      vi.stubGlobal("document", { createElement: () => { const c = canvasOf(512, 337); made.push(c); return c.canvas; } });
+      try {
+        await import("../src/shop/draw3d");
+        const p = page();
+        const loading = loadShopFaces(p.scope, true);
+        const scene = new THREE.Scene();
+        const root = new THREE.Group();
+        scene.add(root);
+        const stage = { scene, root, tier: "rough", standIn: vi.fn() } as unknown as Stage;
+        const sys = shopSystem({ config });
+        let built = false;
+        const building = Promise.resolve(sys.build!(stage, { config } as unknown as Ctx)).then(() => { built = true; });
+        // Turns of the page's own queue, many more than the build needs with the faces in: it is still not built.
+        for (let i = 0; i < 20; i++) await new Promise((r) => setTimeout(r, 0));
+        expect(built, "built while the faces are on their way").toBe(false);
+        settle(p);
+        await loading;
+        await building;
+        expect(built).toBe(true);
+        expect(shopFacesIn()).toBe(true);
+        // The lobby's one frame: the night's first tick, the card lying on the felt.
+        const world: World = emptyWorld(config, config.seed, "live", "hand.before-draw");
+        world.things.list.push({ id: "house_card.0", kind: "house_card", p: [0.055, TABLE.feltY, 0.29], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, where: "table", owner: "You", data: {} });
+        sys.draw!(world, { frame: 1, dt: 1 / 60, t: 0, diagnostic: "none" } as unknown as FrameInfo);
+        const card = root.getObjectByName("shop.house-card.lit") as THREE.Mesh | undefined;
+        const words = made.flatMap((c) => c.words);
+        expect(words.length, "words drawn on the card's face by the one frame").toBeGreaterThan(0);
+        expect(card?.visible, "the card is shown").toBe(true);
+        sys.dispose?.();
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+  }
 
   it("a face that cannot be had does not hold the card back for good: the card is drawn in the device's type and the reason is kept", async () => {
     const card = openCard();

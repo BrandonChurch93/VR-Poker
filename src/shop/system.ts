@@ -49,6 +49,7 @@ import { TABLE, insideReach } from "../scenes/table/layout";
 import { KINDS, yawOf } from "../scenes/table/kinds";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
+import { whenShopFacesIn } from "./typeface";
 
 export interface DispatchedShopEvent {
   readonly answerTo?: RaisedShopEvent["answerTo"];
@@ -961,6 +962,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       drawer = null;
       const { buildShopScene } = await import("./draw3d");
       const next = buildShopScene(stage, ctx);
+      // THE LOBBY'S ONE FRAME (the lead's B8660 and B8920, Dec 16, 2026). A live night draws its first view once
+      // and then nothing until "Sit down" (src/capture/api.ts, the frozen tick 0). The card's first draw waits for
+      // its two faces (draw3d.ts): BEFORE, with the faces still on their way at that one frame, the card stood
+      // shown with a face never drawn, a black rectangle, until the night began. NOW the shop is not built until
+      // the faces are in (or cannot be had: the device's type is drawn then), so the page's first frame has them.
+      await whenShopFacesIn();
       if (gen !== buildGen) {
         next.dispose();
         return;
