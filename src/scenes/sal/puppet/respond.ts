@@ -39,10 +39,13 @@ const MOVE_ACTION = { check: "knock", bet: "push a bet", call: "call", raise: "r
  * thrown makes the man lean back from it (his "lean back"); a thing that is a touch, a grab, a picture, the
  * tonic or his temper rising makes him turn his body to the player (his "lean in", which plays his look at the
  * player). Both are reactions: they begin only when he is free and cut nothing. By the event's name alone.
+ * The event's name goes with the move (`args`): his built body lays his hand's own answer on the base move by
+ * it (src/scenes/men/handanswer.ts; B8089): a cover of the face, a hand to the hair, a guard of his own thing, a
+ * catch and give, a duck (a thing thrown: he ducks forward under it, so its base is the turn, not the lean back).
  */
 const RECOILS: readonly string[] = [
   "use.darts.hit", "use.ball.hit", "use.ball.head", "use.quarters.hit", "use.hairspray.spray", "use.hairspray.fire", "use.firecrackers.single",
-  "use.extinguisher.blast", "use.lighter.flame", "use.clippers.", "hands.slap", "hands.fist", "hands.throw", "hands.cutter", "hands.drink",
+  "use.extinguisher.blast", "use.lighter.flame", "use.clippers.", "hands.slap", "hands.fist", "hands.cutter", "hands.drink",
 ];
 export const bodyAnswerOf = (event: string): "lean back" | "lean in" => (RECOILS.some((stem) => event.startsWith(stem)) ? "lean back" : "lean in");
 /** The bangs and the ball of fire that are done to no man: every man at the table starts back from them. */
@@ -148,7 +151,7 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   thing_done: (e, me) => {
     if (e.man === me && answers(me, e.name)) return [{ action: "answer", args: [e.name], look: "You" }];
     // An answer of Sal's that waits (ANSWER_WAITS: the moment's line plays the same move) is left to that line.
-    if (e.man === me) return ANSWER_WAITS[e.name] ? lookAt("You") : [{ action: bodyAnswerOf(e.name), look: "You" }];
+    if (e.man === me) return ANSWER_WAITS[e.name] ? lookAt("You") : [{ action: bodyAnswerOf(e.name), args: [e.name], look: "You" }];
     if (e.man === null) return STARTLES.includes(e.name) ? [{ action: "lean back", look: "You" }] : lookAt("You");
     return none();
   },

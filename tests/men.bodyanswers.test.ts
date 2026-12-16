@@ -44,7 +44,7 @@ describe("Vince's and Donnie's bodies at a thing done to them", () => {
       expect(his.length, man).toBe(31);
       for (const e of his) {
         const move = bodyAnswerOf(e.event);
-        expect(respond(thing(e.event, man), man, told), e.event).toEqual([{ action: move, look: "You" }]);
+        expect(respond(thing(e.event, man), man, told), e.event).toEqual([{ action: move, args: [e.event], look: "You" }]);
         // A reaction: it holds no game and begins only when he is free.
         expect(ACTIONS[move]!.kind).toBe("react");
         for (let v = 0; v < ACTIONS[move]!.variants; v += 1) {
@@ -62,7 +62,9 @@ describe("Vince's and Donnie's bodies at a thing done to them", () => {
     }
     console.log(`MEASURED: of 31 things done to each, lean back / turn to the player: Vince ${counts.Vince["lean back"]} / ${counts.Vince["lean in"]}, Donnie ${counts.Donnie["lean back"]} / ${counts.Donnie["lean in"]}`);
     // By the name: what hits, burns, sprays, cuts or is thrown; and what touches, grabs, flashes or pours.
-    for (const stem of ["use.darts.hit", "use.extinguisher.blast", "use.hairspray.fire", "hands.slap", "hands.fist", "hands.throw", "use.clippers.hair"]) expect(bodyAnswerOf(`${stem}.vince`), stem).toBe("lean back");
+    for (const stem of ["use.darts.hit", "use.extinguisher.blast", "use.hairspray.fire", "hands.slap", "hands.fist", "use.clippers.hair"]) expect(bodyAnswerOf(`${stem}.vince`), stem).toBe("lean back");
+    // A thing thrown at him: he ducks under it (src/scenes/men/handanswer.ts), and the duck's base is the turn, not the start back.
+    expect(bodyAnswerOf("hands.throw.vince")).toBe("lean in");
     for (const stem of ["hands.pat", "hands.grab.glass", "use.camera.shot", "use.tonic.grow", "hands.cash"]) expect(bodyAnswerOf(`${stem}.donnie`), stem).toBe("lean in");
     expect(bodyAnswerOf("temper.vince.2")).toBe("lean in");
   });

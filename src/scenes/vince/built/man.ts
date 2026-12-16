@@ -2,6 +2,7 @@
 // head hung on `vince_head_mount` with the faces' reader driving its shapes, its eyes and the turn of `neck` and
 // `head` (the lead's ruling B480). Joined without a head (a test of the body alone), the body's stand-in ovoid stays.
 // three.js and no drawing: both browser and Node tests run it.
+import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
 import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
@@ -87,6 +88,8 @@ export interface Shown {
   sipOff: number;
   /** What the reach did on this step (src/scenes/men/reach.ts); null: nothing. */
   reached: Reached | null;
+  /** His hand's made answer to a thing done to him on this step (src/scenes/men/handanswer.ts); left out: none. */
+  answered?: HandAnswered;
 }
 
 export interface BuiltVince {
@@ -267,6 +270,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   const guard = makeGuard({ root, bones }, clips);
 
   const marks = markPainter(root, "Vince");
+  // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
+  const handAnswer = makeHandAnswer(root, "Vince", c);
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
     const rowWorld = faceRowWorld(world, "Vince");
@@ -708,13 +713,18 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         : null;
     if (reached) order.push("reach");
 
+    // A thing done to him: his right hand's (or his trunk's) made move on the base move's pose, by his body's
+    // whole steps (src/scenes/men/handanswer.ts). Not on a bench's own play of a clip.
+    const answered: HandAnswered | null = o.play ? null : handAnswer.apply(s as never, tick);
+    if (answered) order.push("answer");
+
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
     const holdingCards = world.game?.view ? world.game.view.stillIn.includes("Vince") : true;
     props.update(drawn.name, drawn.step, holdingCards);
     order.push("props");
 
     root.updateMatrixWorld(true);
-    return { ...(breathAct > 0 ? { breathAct } : {}), now, drawn, face, order, breathM, sipOff: off, reached };
+    return { ...(breathAct > 0 ? { breathAct } : {}), ...(answered ? { answered } : {}), now, drawn, face, order, breathM, sipOff: off, reached };
   };
 
   const dispose = (): void => {

@@ -1,6 +1,7 @@
 // THE BUILT DONNIE, JOINED: his body GLB (with skeleton, seated/table actions, and Phase 4 clean clay
 // stand-in head mounted on `donnie_head_mount`), posed deterministically for any tick.
 // Three.js with no browser-only drawing so both the app and Node tests run it directly.
+import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
@@ -81,6 +82,8 @@ export interface ShownDonnie {
   sipOff: number;
   /** What the reach did on this step (src/scenes/men/reach.ts); null: nothing. */
   reached: Reached | null;
+  /** His hand's made answer to a thing done to him on this step (src/scenes/men/handanswer.ts); left out: none. */
+  answered?: HandAnswered;
 }
 
 export interface BuiltDonnie {
@@ -262,6 +265,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   const laughOverBody: LaughOverBody | null = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
 
   const marks = markPainter(root, "Donnie");
+  // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
+  const handAnswer = makeHandAnswer(root, "Donnie", c);
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
     const rowWorld = faceRowWorld(world, "Donnie");
@@ -665,6 +670,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         : null;
     if (reached) order.push("reach");
 
+    // A thing done to him: his right hand's (or his trunk's) made move on the base move's pose, by his body's
+    // whole steps (src/scenes/men/handanswer.ts). Not on a bench's own play of a clip.
+    const answered: HandAnswered | null = o.play ? null : handAnswer.apply(s as never, tick);
+    if (answered) order.push("answer");
+
     // The laugh laid over the action he is in (the lead's B1581 (2), (3); src/scenes/men/laughover.ts): the trunk
     // takes the laugh's turns and both arms are solved back to where this drawing has the hands.
     let laughOver = 0;
@@ -686,7 +696,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     const propState = props.apply(drawn, clips);
     order.push("props");
     root.updateMatrixWorld(true);
-    return { ...(laughOver > 0 ? { laughOver } : {}), now, drawn, face, props: propState, order, breathM, sipOff: off, reached  };
+    return { ...(laughOver > 0 ? { laughOver } : {}), ...(answered ? { answered } : {}), now, drawn, face, props: propState, order, breathM, sipOff: off, reached  };
   };
 
   const dispose = (): void => {
