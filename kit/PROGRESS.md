@@ -15,6 +15,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Held notifications (quiet hours): (1) Status 535, stamped 1:16 AM MT, Dec 15, 2026: delivered in the chat at once; its notice held by the lead's call at about 1:17 AM MT, answered suppressed, Brandon's last word in the chat being 12:04 AM MT, more than an hour before. (2) Status 536, stamped 1:30 AM MT, Dec 15, 2026: delivered in the chat in the same turn; its notice held by the lead's call at about 1:31 AM MT, answered suppressed, on the same ground. The first status after 7:00 AM MT notifies once for everything on this line; the lead then clears it. Line last written after the lead's clock read of 1:31:11 AM MST. Dec 16 carry: routine notices for 543 to 546 held, 12:06 AM and 1:06 AM MT wakes confirmed suppressed. Deliver in chat as usual and notify once with the first status after 7 AM MT.
 - Quiet-hours carry, Dec 16, 1:09 AM MT: Status 546 in chat. No new decision, finished phase or stop. No change to the build authorization.
 - Quiet-hours carry, Dec 16, 1:34 AM MT: Status 547 in chat. No new decision, finished phase or stop. No outside notice. The one after 7 AM MT is still due.
+- Quiet-hours carry, Dec 16, 1:55 AM MT: Status 548 in chat. No new decision, finished phase or stop. No outside notice. The one after 7 AM MT is still due.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
@@ -43,6 +44,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 548, Dec 16, 2026, stamp 1:55 AM MT (message rounded to 1:56). Attached Working Looks 1383 Cassette door closed and 1384 Cassette door open, both 1280 by 720, the shop's local view of the hinge and the tape with the live captions, not the public page. Attached again Phase 2 Preview 01 One Hand With Stand-Ins. Dec 14 address unchanged. MEASURED on the gameplay tree: 1,700 built of 1,838 (92.5% of parts only). 138 stand-ins: Sal 24, Vince 42, Donnie 47, sound 25. The 15 quarter, winnings, coin, counter and catch checks passed together, Donnie's interrupted reach 53.107 and 53.111 mm against the 60 mm bar; 13 door checks, 3 card aim. Repeat of the long winnings test timed out under load, verify again alone. STATED by shop: mid-sip grab still hits the empty felt; assigned. Quality paused 0 of 36 hours, 18 reserved; no grade or lowest unit. Physical Quest UNKNOWN. MEASURED on the gameplay ledger: 842 rows, last running total 25,407 of 25,000, 407 over. No paid call.
 
 - Status 547, Dec 16, 2026, 1:34 AM MT. Attached Working Looks 1379 Reading the rankings before, 1380 Reading the rankings now, 1381 The ace rule up close and 1382 Donnie greets the player (local builds, not the live page), and Phase 2 Preview 01 One Hand With Stand-Ins, MEASURED 114 s, 3420 frames, AAC. The Dec 14 play address is unchanged. MEASURED on the gameplay working tree: 1,700 of 1,838 pass (92.5% of parts, not the whole project); 138 remain: Sal 24, Vince 42, Donnie 47, sound 25. Room integration 8/8, dialogue 27/27, private cards 8/8, interruptions 20/20, Sal table show 6/6. Real fan test failed on both bodies; Donnie's quarter reach breaks into a bet with a 93.9 mm step, over the 60 mm bar. No grade or lowest unit; quality paused 0/36 h, 18 reserved. Physical Quest UNKNOWN. Ledger MEASURED on gameplay: 842 closed, none open, 25,407 of 25,000, 407 over. No new call.
 
@@ -598,13 +601,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 1:34 AM MT
+- Tick: Dec 16, 2026, 1:55 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 229 h 05 min (open); phase 4 229 h 05 min (open); phase 5 229 h 05 min (open); phase 6 4 h 20 min (open); phase 7 4 h 20 min (open).
-- Last status: Dec 16, 2026, 1:34 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 229 h 26 min (open); phase 4 229 h 26 min (open); phase 5 229 h 26 min (open); phase 6 4 h 41 min (open); phase 7 4 h 41 min (open).
+- Last status: Dec 16, 2026, 1:55 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2598,6 +2601,10 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8334 to B8338 (same interval). Keep the room's speech and paper replay in step and clear the stare on leave and on a change of light. Stage the bowl rim and use the head where drawn for a hand, fan and clippers. Continue the fan at the actual shoulder turn; the port alone does not clear it. First table next closes the missed payments for Vince and Donnie and then the award. STATED by first table: 11/55 and 10/70 misses respectively.
 - B8339 to B8343 (same interval). Carry the proven rows only, without erasing the waiting sound or treating playback of another line as proof. Men's next is Sal's ante recovery and the 54/59 missed payments they report. Sound next: use the real reminder tick, check F1.45 and D2.29 and playback parity, with no purchases. Keep the working copy of the reports with the changes they measure.
 - B8344 to B8348 (same interval). Shop keeps the door's actual position on reversal, save and restore. Joiner next tackles Sal's extra money back, Vince's jacket, the hand and cross-night shows. Keep the two requested shop clips at the requested size and rate; measure any faster draw only between clips, and do not use it if the pixels differ. Page next tests re-entry and both controls. Room next checks the E9 exit and help. A local visitor view must not be presented as a signed-out visit to the public build. Lead retains the one existing address and all publication.
+
+- B8349 to B8353 (Dec 16, 1:34 to 1:55 AM MT). Second table: keep tracking the moving fan including outer cards and shoulder turn. Shop: prove what the hinge shows, and the difference between touching the cards on the table and after the lift. Sound: find the real first all-in and winning bluff for F1.24 and F1.26, not the other two cues. First table: accept the reserve pile and push work for the gameplay join, prove awards, clearance and seed 2 next. Reader: check the head where drawn, grip catch-up, the heldRound step and the clippers, not a trial on its own.
+- B8354 to B8357 (same interval). Room: let an ending reach the men once during departure and check paper against live speech. Shop: prove the three glasses, no-money refusal and the interrupted fine independently. Joiner: prove Sal and Donnie exchanging cards, and dealer draw on top of the newer work. Men: Sal takes his price, fine, ante and change with no duplicate charge. Also check Donnie's near miss on seed 3, G5.13, H1.15 and H1.16, H2.02 and H2.03.
+- B8358 and B8359 (Dec 16, about 1:55 AM MT). Shop owns the world position of each glass during a sip as well as grab checks; a reaching hand at the old place must not touch it. The sound change for cutting a wordless action before a pending line is eligible as a delta only. Preserve current nudges, account for the 25 open sound entries by actual missing source or route, do not purchase or substitute. MEASURED on lead at 1:56: the repeat table allocation check passed all 22 with 19 modules read and 532 of 2,096 MB in use at its last row. One heavy job at a time beside the recording, with unchanged limits.
 
 ## Calls by the manager
 
