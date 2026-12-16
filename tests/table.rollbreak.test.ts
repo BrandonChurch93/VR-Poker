@@ -19,7 +19,7 @@
 // What it does NOT show: the men's own giver and arm (made-up here); any bone at any piece (tests/table.awardride,
 // BYHANDS=1 SEED=5 reads that on the real night); a roll that lies at the player's own place and not past his line;
 // anything in a headset. Ticks are asserted, nothing is timed. Headset: UNKNOWN.
-import { heldChangeOf } from "../src/scenes/table/rollways";
+import { closeHeldChange, heldChangeOf } from "../src/scenes/table/rollways";
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
@@ -689,6 +689,60 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     expect([roll.data.mvKind, roll.data.mvAgain, roll.data.brokeAt, roll.data.mvAlone]).toEqual(["roll_in", true, F, undefined]);
     expect(got.changeOutFirst).toBe(-1);
     expect(got.heldAgain).toBe(0);
+  });
+
+  it("5d3. the night's end closes a settled break (closeHeldChange; the joiner's call, B9326: the terminal is his): MADE, held and waiting anew; it returns the roll and the five, moves nothing, changes no owner, count, spot or place; a second call does nothing; in 700 ticks after it no rule of the table stamps, holds or moves any of the six, and the spent roll is no hand's to take", () => {
+    for (const AGAIN of [false, true]) {
+      const h = heldBreak();
+      const { world, man, roll, heldAt, F, counts } = h;
+      takeAway.push(registerHandSteps(DEALER, inTheBreak));
+      const since = F + 3;
+      const UP = F + 60;
+      const each = (stepped: number) => {
+        if (stepped === since) man(ROLL_ACTION, since, since + LEN);
+        if (stepped === since + LEN) man("idle", since + LEN, since + LEN + 6000);
+      };
+      const hand = (stepped: number) => ({ at: [heldAt[0] + 0.1 * Math.min(1, Math.max(0, (stepped - F - 7) / 5)), heldAt[1], heldAt[2]], holds: AGAIN ? stepped < UP : true });
+      const got = follow(h, 200, hand, each);
+      const six = [roll, ...got.change];
+      const want = counts();
+      expect(heldChangeOf(world).map((e) => [e.brokeAt, e.state, e.stacks.length])).toEqual([[F, AGAIN ? "again" : "held", WORTH]]);
+      const seen = () => six.map((t) => [t.id, t.owner, t.where, t.heldBy, moneySpotOf(t), t.data.count, t.p[0], t.p[1], t.p[2]]);
+      const before = seen();
+      // A break of another tick: nothing.
+      expect(closeHeldChange(world, F + 1)).toEqual([]);
+      expect(seen()).toEqual(before);
+      expect(closeHeldChange(world, F)).toEqual(six.map((t) => t.id));
+      expect(seen()).toEqual(before);
+      expect(counts()).toEqual(want);
+      expect(heldChangeOf(world)).toEqual([]);
+      expect(closeHeldChange(world, F)).toEqual([]);
+      const marks = (t: Thing) => Object.keys(t.data).filter((key) => key.startsWith("mv") || key.startsWith("handOff") || key === "brokeAt");
+      expect(six.map(marks)).toEqual(six.map(() => []));
+      expect(six.map((t) => t.data.path === true)).toEqual(six.map(() => false));
+      // 700 ticks on: the player lets the roll go 100 ticks in (where he still held it); the dealer is in a "break a roll" again.
+      const T0 = F + 200;
+      let stamped = 0;
+      let moved = 0;
+      let offered = 0;
+      const lay = got.change.map((t) => [t.p[0], t.p[1], t.p[2]]);
+      for (let k = 0; k < 700; k++) {
+        const stepped = T0 + k;
+        if (k === 150) man(ROLL_ACTION, stepped, stepped + LEN);
+        if (k === 150 + LEN) man("idle", stepped, stepped + 6000);
+        setHand(world, "right", [heldAt[0] + 0.1, heldAt[1], heldAt[2]], !AGAIN && k < 100 && roll.heldBy !== null ? roll.id : null);
+        h.step();
+        if (six.some((t) => marks(t).length > 0 || t.data.path === true)) stamped++;
+        if (got.change.some((t, i) => far([t.p[0], t.p[1], t.p[2]], lay[i] as Vec3) > 1e-6 || t.where !== "man")) moved++;
+        if (roll.heldBy === null && grabbable(world.things, roll.p, 0.2).some((g) => g.id === roll.id)) offered++;
+      }
+      console.log(`ROLLBREAK 5d3 (MADE; ${AGAIN ? "waiting anew" : "held"}): closed ${six.length}; in 700 ticks after: ticks with a stamp or a way on any of the six ${stamped}, ticks a stack moved or left the dealer's hand ${moved}, ticks the roll was offered to a hand ${offered}; the roll where ${roll.where}, held by ${roll.heldBy}, spot ${moneySpotOf(roll)}; counts you ${counts().you} pot ${counts().pot} (before ${want.you}, ${want.pot})`);
+      expect([stamped, moved, offered]).toEqual([0, 0, 0]);
+      expect(counts()).toEqual(want);
+      expect([roll.where === "away", moneySpotOf(roll), roll.heldBy]).toEqual([false, "gone", null]);
+      expect(got.change.map((t) => [t.owner, moneySpotOf(t)])).toEqual(got.change.map(() => ["You", "pile"]));
+      for (const off of takeAway.splice(0)) off();
+    }
   });
 
   it("5e. a bet of the player's while the change is held back (B8982: 'never delay the game itself, debit twice'): the bet's stacks are the pot's on the bet's tick, counted once, and stay held back with the others; they come with the fresh action, to the pot and to his piles", () => {
