@@ -13,6 +13,7 @@ import type { FaceWorld } from "../src/faces/types";
 import { stepWitness, witnessAt } from "../src/faces/witness";
 import type { HandKind, MoveMade } from "../src/game/events";
 import { createNight } from "../src/game/night";
+import { TURN_TO_PLAYER } from "../src/scenes/sal/puppet/actions";
 import { menSystems } from "../src/scenes/sal/puppet/night";
 import type { BuiltDonnie } from "../src/scenes/donnie/built/man";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
@@ -228,6 +229,115 @@ it("missed cue, early cut, release, seek: no late revival after a dip, gesture, 
     }
   }
 });
+
+// B9114. Sal's frown at a raise of his bet (F1.07) under his own turn to the player.
+it("F1.07 runs whole under Sal's turn to the player and under nothing else; no other direction gets the pass", () => {
+  expect(TURN_TO_PLAYER).toBe("turn to the player");
+  // The turn begins on the cue's own tick, or a few ticks into the frown: either way the frown runs its span.
+  for (const when of [0, 1, 3]) {
+    const w = move(), seen: number[] = [];
+    for (let n = 0; n <= span; ++n) {
+      if (n === when) w.men.Sal.action = TURN_TO_PLAYER;
+      const before = JSON.stringify({ ...w.men.Sal, witness: undefined });
+      advance(w, "Sal", start + n);
+      // Nothing of Sal but the face's marker is written: the turn is neither held, cut nor asked for.
+      expect(JSON.stringify({ ...w.men.Sal, witness: undefined })).toBe(before);
+      if (n < span) expect(w.men.Sal.witness).toEqual({ id: "F1.07", since: start });
+      else expect(w.men.Sal.witness).toBeUndefined();
+      seen.push(witnessAt(w, "Sal", start + n, config)?.values.browDownLeft ?? 0);
+      // Seek: a copy of the world read at the same tick gives the same face.
+      if (n === 12) expect(witnessAt(JSON.parse(JSON.stringify(w)), "Sal", start + n, config)).toEqual(witnessAt(w, "Sal", start + n, config));
+      w.game.happenings = [];
+    }
+    expect(Math.max(...seen)).toBeGreaterThan(0.3);
+    expect(seen[0]).toBe(0);
+    expect(seen[span]).toBe(0);
+    // Replay: the same happenings give the same frown, value for value.
+    const again = move(), replay: number[] = [];
+    for (let n = 0; n <= span; ++n) {
+      if (n === when) again.men.Sal.action = TURN_TO_PLAYER;
+      advance(again, "Sal", start + n);
+      replay.push(witnessAt(again, "Sal", start + n, config)?.values.browDownLeft ?? 0);
+      again.game.happenings = [];
+    }
+    expect(replay).toEqual(seen);
+  }
+  // Under the turn, everything that ended the frown before still ends it on its own tick.
+  const enders: Partial<ManState>[] = [
+    { action: "turn to a man" }, { action: "nudge" }, { action: "puff his cigar" }, { action: "call" },
+    { lineId: "B1.10", lineSince: start + 10, lineUntil: start + 60 }, { faceLineId: "B1.10" },
+    { gesture: { id: "H1.17", cue: start + 9, since: start + 10, until: start + 65 } },
+    { startledAt: start + 10 }, { busyUntil: start + 40 },
+  ];
+  for (const ender of enders) for (const when of [0, 10]) {
+    const w = move();
+    w.men.Sal.action = TURN_TO_PLAYER;
+    if (when) advance(w, "Sal");
+    w.game.happenings = when ? [] : w.game.happenings;
+    Object.assign(w.men.Sal, when ? ender : { ...ender, ...(ender.startledAt ? { startledAt: start } : {}) });
+    advance(w, "Sal", start + when);
+    if (when) expect(w.men.Sal.witness?.cut).toBe(start + when);
+    else expect(w.men.Sal.witness).toBeUndefined();
+  }
+  // A line of the room's talk by Sal himself ends it too, and the siren still blocks it.
+  const spoken = move();
+  spoken.men.Sal.action = TURN_TO_PLAYER;
+  advance(spoken, "Sal");
+  spoken.talk.speaking = [{ lineId: "B1.10", speaker: "Sal", startTick: start + 11, endTick: start + 109, cutTick: null }] as World["talk"]["speaking"];
+  advance(spoken, "Sal", start + 11);
+  expect(spoken.men.Sal.witness?.cut).toBe(start + 11);
+  const street = move();
+  street.men.Sal.action = TURN_TO_PLAYER;
+  advance(street, "Sal", start, true);
+  expect(street.men.Sal.witness).toBeUndefined();
+  // The pass is F1.07's alone: Sal's F1.09 and Donnie's F1.43 are still missed and still cut by the same action.
+  for (const [man, raw] of [["Sal", table()], ["Donnie", move({ raisedWhose: "Donnie" })]] as const) {
+    const missed = structuredClone(raw);
+    missed.men[man].action = TURN_TO_PLAYER;
+    advance(missed, man);
+    expect(missed.men[man].witness).toBeUndefined();
+    const cut = structuredClone(raw);
+    advance(cut, man);
+    expect(cut.men[man].witness?.id).toBe(man === "Sal" ? "F1.09" : "F1.43");
+    cut.men[man].action = TURN_TO_PLAYER;
+    advance(cut, man, start + 2);
+    expect(cut.men[man].witness?.cut).toBe(start + 2);
+  }
+});
+
+it("a played night, seed 1987: Donnie raises Sal's bet, the turn passes to the player, and the frown runs whole", async () => {
+  await readTheList();
+  const play = () => {
+    const engine = startNight({ preset: "night.first", mode: "capture", seed: 1987, autoplay: true }).engine;
+    const w = engine.world, since = 16847, rows: [number, string, number][] = [];
+    while (!w.game.over && w.tick < since + span + 2) {
+      engine.step(1);
+      const a = w.men.Sal.witness;
+      if (w.tick < since) expect(a).toBeUndefined();
+      if (w.tick >= since && w.tick < since + span) {
+        expect(a).toEqual({ id: "F1.07", since });
+        const read = (world: World) => faceAt({ world, man: "Sal", tick: world.tick, config, stepped: false });
+        rows.push([w.tick, w.men.Sal.action, read(w).shapes.browDownLeft! - read(bare(w, "Sal")).shapes.browDownLeft!]);
+      }
+      if (w.tick === since) {
+        // The public cue and nothing else: Donnie's raise of Sal's bet a tick before, and the player's turn begun.
+        const raise = w.game.happenings.find((e) => e.kind === "move");
+        expect(raise).toMatchObject({ seat: "Donnie", move: "raise", raisedWhose: "Sal", tick: since - 1 });
+        expect(w.game.pending).toMatchObject({ actor: "You", what: "turn" });
+      }
+      if (w.tick >= since + span) expect(a).toBeUndefined();
+    }
+    return rows;
+  };
+  const rows = play();
+  expect(rows.length).toBe(span);
+  expect(rows[0]![1]).toBe("idle");
+  // His turn to the player begins on the next tick and plays through the whole frown.
+  expect(rows.slice(1).every((r) => r[1] === TURN_TO_PLAYER)).toBe(true);
+  expect(Math.max(...rows.map((r) => r[2]))).toBeGreaterThan(0.3);
+  expect(rows[span - 1]![2]).toBe(0);
+  expect(play()).toEqual(rows);
+}, 180_000);
 
 it("a new night clears even a live marker and an old take with none plays nothing", () => {
   const w = table("push_pot", "flush");

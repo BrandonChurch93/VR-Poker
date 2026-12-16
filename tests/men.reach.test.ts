@@ -202,6 +202,20 @@ describe("Vince's and Donnie's hands are at the stacks they put in the pot (B795
         const nights: NightMeasure[] = [];
         for (const seed of [2, 5, 9]) nights.push(await measureNight(seated, "hand.whole", seed, Math.round(gamePresets["hand.whole"].seconds * clock.tickHz)));
         hold(tier, nights, "hand.whole", false);
+        // The first free stride climbs over a standing stack. Keep the
+        // climb, the clock and the destination, not just a zero jump count.
+        const hand = nights.find(n => n.seed === 5)!;
+        const call = hand.rows.filter(r => r.man === "Donnie" && r.since === 5712 && r.kind === "call");
+        expect(call).toHaveLength(1);
+        const paid = call[0]!;
+        expect(paid).toMatchObject({ touch: 5728, letGo: 5752, landed: true, prev: [0.03457, 0.755, 0.05918] });
+        expect(paid.firstAlone).toBeCloseTo(tier === "rough" ? 0.057529357 : 0.057532223, 7);
+        expect(paid.lastIn).toBeGreaterThanOrEqual(paid.firstAlone);
+        for (const n of nights) expect(n.wristStepMostM.Donnie).toBeLessThanOrEqual(REACH.stepMostM);
+        // Replay the old last held distance against this same free stride.
+        const old = tier === "rough" ? 0.050143561 : 0.050134270;
+        const slow = { ...paid, lastIn: old, lastMoveIn: old };
+        expect(sumOf("Donnie", [{ ...hand, rows: [slow] }]).sum).toMatchObject({ jumps: 1, jumpsOverLastMove: 1 });
         // The giver reads the move alone: the same move asked again, and after other moves, gives the same.
         for (const who of MEN) {
           const spot = moneySpots(who).stacks[0]!.at;

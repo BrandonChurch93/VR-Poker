@@ -5,9 +5,12 @@ import { afterEach, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
 import { HAND_SIDES } from "../src/core/world";
-import { dist } from "../src/hands/math";
+import { add, dist, rot } from "../src/hands/math";
+import type { ThingShape } from "../src/hands/port";
 import { BOUND, HOVER, PUSH, mouseKeys } from "../src/hands/sources/mouse";
 import { HAND } from "../src/scenes/table/queries";
+import { sharedArea } from "../src/scenes/table/potheap";
+import { supportOf } from "../src/scenes/table/things";
 import { tablePort } from "../src/hands/table-port";
 import {
   LONG,
@@ -21,6 +24,16 @@ import {
   farPlace,
   CARD_PLACES,
 } from "./hands.mouse-reach.bench";
+
+// Clip the four rotated corners, independently of the table's stacksMeet test.
+const corners = (s: ThingShape): [number, number][] => {
+  const [x, z] = s.flatHalf!;
+  return [[x, z], [x, -z], [-x, -z], [-x, z]].map(([u, v]) => {
+    const p = add(s.p, rot(s.q, [u, 0, v]));
+    return [p[0], p[2]];
+  });
+};
+
 describe("the player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295)", () => {
   const was = HOVER.onArm;
   const wasBound = BOUND.on;
@@ -48,6 +61,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         ["stack", 0, -0.3],
         ["stack", 0.2, -0.2],
         ["stack", 0, -0.15],
+        ["stack", 0, -0.17], // B9128: 20 mm farther, clear of Donnie's ante
         ["keys", 0, -0.44],
         ["keys", 0, -0.3],
         ["keys", 0.3, -0.33],
@@ -64,6 +78,12 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
             : ownThings(b)[0];
         const lay = [...tablePort.shape(b.world, id)!.p] as Vec3;
+        const overAnte = what === "stack" && px === 0 && pz === -0.15;
+        const bareControl = what === "stack" && px === 0 && pz === -0.17;
+        const anteId = "stack.Donnie.14";
+        const before = overAnte || bareControl
+          ? structuredClone(tablePort.shape(b.world, anteId)!)
+          : null;
         const by = b.take(id);
         const say = `${id} in the ${by} hand, sent to (${px}, ${pz})`;
         expect(by, `${say}: taken`).not.toBeNull();
@@ -84,6 +104,11 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         let still = 0;
         for (let i = 1; i <= 240; i++) {
           b.step(1);
+          if (before) {
+            const lower = tablePort.shape(b.world, anteId)!;
+            expect(lower.p, `${say}: ante did not slide`).toEqual(before.p);
+            expect(lower.q, `${say}: ante did not turn`).toEqual(before.q);
+          }
           const now = [...tablePort.shape(b.world, id)!.p] as Vec3;
           still =
             b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
@@ -117,10 +142,31 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         ).toBeLessThanOrEqual(10);
         expect(shape.kind, `${say}: what it is at rest`).toBe(what);
         expect(shape.where, `${say}: where it is at rest`).toBe("table");
-        // lying flat on the felt: its middle half its own height over it
+        // B9128: only the original (0, -0.15) stack overlaps Donnie's ante.
+        // The game keeps stacks flat even for this tiny corner (~1.57 mm²).
+        // Contact under that rule is not evidence of real-world stability.
+        let floorY = feltY;
+        if (before) {
+          const list = b.world.things.list;
+          const top = list.find(t => t.id === id)!;
+          const ante = list.find(t => t.id === anteId)!;
+          expect([ante.kind, ante.where, ante.data.spot]).toEqual(["stack", "table", "pot"]);
+          const outline = corners(shape);
+          const under = list.filter(t =>
+            t !== top && t.kind === "stack" && t.where === "table" &&
+            sharedArea(outline, corners(tablePort.shape(b.world, t.id)!)) > 0
+          );
+          expect(under.map(t => t.id), say).toEqual(overAnte ? [anteId] : []);
+          expect(Math.abs(supportOf(list.filter(t => t !== ante), top) - feltY) * 1000).toBeLessThanOrEqual(0.5);
+          if (overAnte) {
+            floorY = ante.p[1] + before.halfHeight;
+            expect(Math.abs((floorY - feltY) * 1000 - 6)).toBeLessThanOrEqual(0.5);
+          }
+          expect(Math.abs(supportOf(list, top) - floorY) * 1000).toBeLessThanOrEqual(0.5);
+        }
         expect(
-          Math.abs(shape.p[1] - feltY - shape.halfHeight) * 1000,
-          `${say}: its middle over the felt, less half its height, mm`,
+          Math.abs(shape.p[1] - floorY - shape.halfHeight) * 1000,
+          `${say}: underside to ${overAnte ? anteId : "felt"}, mm`,
         ).toBeLessThanOrEqual(0.5);
         expect(
           b.strokeStep(),

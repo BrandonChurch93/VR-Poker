@@ -11,6 +11,7 @@ import { config } from "../../core/config";
 import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { hyp2, hyp3 } from "./hyp";
+import { TABLE } from "./layout";
 import { kindOf, qLying } from "./kinds";
 import { groundAt, halfOf, stacksMeet, tipped } from "./things";
 import type { ManName } from "../../game/events";
@@ -1029,6 +1030,65 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
       const was = drawnOnMove(world, under, tick);
       const g: Readonly<Thing> = was ? { ...under, p: was.p, q: was.q } : under;
       if (meets(at.p[0], at.p[2], yawOnWay, g, 0, kindOf(t.kind).size)) at.p[1] = Math.max(at.p[1], g.p[1] + halfOf(under) + halfOf(t));
+    }
+  }
+  // Donnie slides a reserve pile off the rail in one grip, top stack first
+  // in the move's list. Keep its physical order while the outlines still
+  // meet. Only ask lower layers, so the support chain cannot cycle.
+  if (!bare && at.part === "goes" && t.kind === "stack" && move.seat === "Donnie" && move.of > 1 &&
+      (move.kind === "ante" || move.kind === "bet" || move.kind === "raise" || move.kind === "call") &&
+      !on.alone && !move.fromHand && typeof t.data.mvOwn !== "number" && hadIt === steps.letGo &&
+      hyp2(move.from[0], move.from[2]) > TABLE.feltRadius) {
+    const size = kindOf(t.kind).size;
+    const seen = memo ?? new Map<string, DrawnOnMove | null>();
+    // Reach the height needed over standing stacks before entering their
+    // outline. Read the uncorrected slide, never another adjusted future.
+    if (tick > hadIt + 1 && tick + 1 < lands) {
+      const next = bareAt(world, t, tick + 1, seen);
+      if (next && next.p[1] > at.p[1] && list.some(o => o.kind === "stack" && o.where === "table" &&
+          o.data.mvSince !== move.actionSince && o.p[1] + size[1] > at.p[1] &&
+          meets(next.p[0], next.p[2], next.yaw, o, OVER.sideM, size))) at.p[1] = next.p[1];
+    }
+    for (const under of list) {
+      if (under.kind !== "stack" || under.data.mvSeat !== move.seat || under.data.mvKind !== move.kind ||
+          under.data.mvFirst !== move.first || under.data.mvSince !== move.actionSince ||
+          under.data.mvFromHand === true || typeof under.data.mvOwn === "number" ||
+          !(Number(under.data.mvFy) < move.from[1]) ||
+          !stacksMeet(move.from[0], move.from[2], fromYaw, Number(under.data.mvFx), Number(under.data.mvFz), fin(under.data.fromYaw, 0))) continue;
+      const was = drawnSeen(world, under, tick, seen);
+      if (was?.hidden || under.where === "away" || !was && under.where === "man") continue;
+      const g = was ? { ...under, p: was.p, q: was.q } : under;
+      const over = meets(at.p[0], at.p[2], yawOnWay, g, 0, size);
+      // Leave the edge before dropping, not in the same tick.
+      if (at.p[1] < g.p[1] + size[1]) {
+        const last = !over && bareAt(world, t, tick - 1, seen);
+        const other = last && drawnSeen(world, under, tick - 1, seen);
+        if (over || last && meets(last.p[0], last.p[2], last.yaw, other ? { ...under, p: other.p, q: other.q } : under, 0, size)) {
+          at.p[1] = g.p[1] + size[1];
+        }
+      }
+      // A pair can finish in the opposite order. When the lower piece
+      // already rests on the lip above this destination, clear that edge
+      // before descending, then slide back in level on the last step.
+      const underneath = (!was || was.part === "landed") &&
+          move.to[1] + size[1] <= g.p[1] + 1e-9 && meets(move.to[0], move.to[2], toYaw, g, 0, size);
+      if (move.of === 2 && (underneath ? lands - tick <= 2 : over && lands - tick === 1)) {
+        const base = underneath ? move.to : at.p;
+        const dx = base[0] - g.p[0], dz = base[2] - g.p[2];
+        const span = hyp2(dx, dz);
+        if (span === 0) continue;
+        for (let by = OVER.sideM; by <= DODGE.mostM; by += OVER.sideM) {
+          const x = base[0] + by * dx / span, z = base[2] + by * dz / span;
+          if (meets(x, z, yawOnWay, g, OVER.sideM, size)) continue;
+          if (list.some(o => o !== t && o !== under && o.kind === "stack" && o.where === "table" &&
+              o.p[1] > move.to[1] - size[1] + 1e-9 && (meets(x, z, toYaw, o, OVER.sideM, size) ||
+              meets(x, z, yawOnWay, o, OVER.sideM, size)))) continue;
+          at.p[0] = x;
+          at.p[2] = z;
+          if (underneath && lands - tick === 1) at.p[1] = move.to[1];
+          break;
+        }
+      }
     }
   }
   // THE CHANGE OF A ROLL STAYS A PILLAR WHILE ITS STACKS ARE OVER ONE ANOTHER (the lead's B8748, Dec 16, 2026: "line
