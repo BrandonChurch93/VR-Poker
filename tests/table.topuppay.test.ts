@@ -13,6 +13,7 @@
 //     bone of his two hands (wrists and fingers) to the middle of the stack.
 // Ticks are counted; nothing waits on wall time. Env: SEED (1987), MOST_TICKS (75000), EVENTS_OUT (a file the
 // game's events are written to, one a line, to compare two trees' nights).
+import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
@@ -33,6 +34,9 @@ const MENS: readonly Man[] = ["Sal", "Vince", "Donnie"];
 const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "Donnie";
 /** The most a hand's nearest bone is from the middle of a stack it touches: a finger's pad on a stack 6 mm high and 66 mm long. */
 const BONE_MOST_M = 0.06;
+const BETTING = new Set(["hand_started", "ante_called", "ante_paid", "man_tops_up", "move", "cards_swapped", "stacks_returned", "pot_pushed", "pot_ended", "hand_ended", "deal_started", "roll_broken", "keys_matched", "keys_staked"]);
+/** Count and sha1 of the betting events of night.first, seed 1987, to tick 75,000, MEASURED on the lead's 505ad5ed1c (Dec 16, 2026). */
+const BETTING_1987 = "307 c28d9a6ec0ce8ccddb0c9467228e7e0466829892";
 type Row = { id: string; fromHand: boolean; man: Man; kind: string; first: number; cut: boolean; sent: number; lay: boolean; waited: boolean; topUp: number; steps: "none" | "alone" | "hand"; touch: number; movedBeforeMm: number; holdMm: number; boneMm: number; rest: number; from: Vec3 };
 const dist = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 
@@ -151,6 +155,13 @@ describe("every payment of a man's is touched by his hand where it lies", () => 
       console.log(`TOPUPPAY ${m}: ${mine.length} stacks, hand not at it on the touch tick (hold over ${STEPS.touchMostM * 1000} mm or nearest bone over ${BONE_MOST_M * 1000} mm) ${f.length}; action cut before the touch ${mine.filter((r) => r.cut).length}; hold most ${most(fin(mine.map((r) => r.holdMm)))} mm, bone most ${most(fin(mine.map((r) => r.boneMm)))} mm`);
     }
     console.log(`TOPUPPAY not standing until the touch (did not lie, no hand's steps, or drawn off its place) ${all.filter((r) => !stood(r)).length} of ${all.length}; of those that waited for a top up: held ${waited.length - badOf(waited).length} of ${waited.length}; hand ends with felt not the game's: ${ends.length}${ends.length ? " " + ends.slice(0, 5).join(" | ") : ""}`);
+    // THE NIGHT'S BETTING IS THE GAME'S, IN ITS ORDER AND ON ITS TICKS (B8304: "never change betting timing, accounting or
+    // ownership ... compare to exact previous night event order"): the betting events of seed 1987 to tick 75,000 (tick, kind,
+    // seat, stacks, move) are, line for line, those of the lead's 505ad5ed1c before the table's waiting stacks were touched.
+    const betting = events.filter((e) => BETTING.has(e.split(" ")[1]!));
+    const sha = createHash("sha1").update(betting.join("\n") + "\n").digest("hex");
+    console.log(`TOPUPPAY betting events ${betting.length}, sha1 ${sha}`);
+    if (seed === 1987 && MOST === 75000) expect(`${betting.length} ${sha}`, "the night's betting events").toBe(BETTING_1987);
     expect(tops.length, "top ups seen").toBeGreaterThan(0);
     expect(waited.length, "stacks that waited for a top up").toBeGreaterThan(0);
     expect(ends, "hand ends").toEqual([]);
