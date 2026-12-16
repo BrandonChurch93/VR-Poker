@@ -18,7 +18,7 @@ const controller = ({ wrist, pinch, curl }: HandInput) => ({
   grip: { p: sub(wrist.p, rot(wrist.q, GRIP_TO_WRIST)), q: wrist.q }, trigger: pinch, squeeze: curl[3],
 });
 
-const run = (source: Source, opens: number, expires = Infinity) => {
+const run = (source: Source, opens: number, expires = Infinity, lostAt = Infinity) => {
   const b = handsBench({ seed: 5 });
   const { world, table, engine } = b;
   table.put(world, "keys", 0.28, 0.42, {}, "You");
@@ -34,7 +34,7 @@ const run = (source: Source, opens: number, expires = Infinity) => {
     aim(0, table.port.shape(world, id)!.p);
     mouse.push(25, { type: "down" });
     aim(110, [0.02, config.seat.tableHeightM, 0.05]);
-    mouse.push(mouseUp, { type: "up" });
+    mouse.push(mouseUp, { type: lostAt === mouseUp ? "cancel" : "up" });
     engine.setSource(mouse);
   } else {
     const path = scriptedHands(config, table.port, createRandom(5), [
@@ -43,10 +43,11 @@ const run = (source: Source, opens: number, expires = Infinity) => {
     const first = stillInputs(0, config);
     engine.setSource(source === "tracked" ? trackedHands((tick, w) => {
       const i = path.at(tick, w);
-      return { head: i.head, left: i.hands.left.joints, right: i.hands.right.joints };
+      return { head: i.head, left: i.hands.left.joints, right: tick === lostAt ? null : i.hands.right.joints };
     }, first) : controllerHands((tick, w) => {
       const i = path.at(tick, w);
-      return { head: i.head, left: controller(i.hands.left), right: controller(i.hands.right) };
+      const right = controller(i.hands.right);
+      return { head: i.head, left: controller(i.hands.left), right: tick === lostAt ? { ...right, grip: null } : right };
     }, first));
   }
   let release = -1, rest = -1;
@@ -60,10 +61,25 @@ const run = (source: Source, opens: number, expires = Infinity) => {
     if (rest < 0 && table.port.pastTheLine(world).keys) rest = tick;
     if (world.hands.moves.some(m => m.do === "stake_keys")) stakes.push(tick);
   }
-  return { release, rest, stakes };
+  return { release, rest, stakes, held: world.hands.right.holds };
 };
 
 describe.each(["mouse", "tracked", "controller"] as const)("%s keys gesture", (source) => {
+  it("a cancelled pointer or one frame of tracking loss does not consent to a stake", () => {
+    const at = source === "mouse" ? mouseUp : run(source, 0).release;
+    expect(at).toBeGreaterThan(0);
+    const interrupted = run(source, 0, Infinity, at);
+    expect(interrupted.stakes).toEqual([]);
+    if (source === "mouse") {
+      expect(interrupted.held).toBe("keys.You.1");
+      expect(interrupted.release).toBe(-1);
+    } else {
+      expect(interrupted.release).toBe(at);
+      expect(interrupted.rest).toBeGreaterThanOrEqual(at);
+      expect(interrupted.held).toBeNull();
+    }
+  });
+
   it("counts the release only inside the offer and still needs the entire settle window", () => {
     const { release, rest, stakes } = run(source, 0);
     expect(release).toBeGreaterThan(0);
