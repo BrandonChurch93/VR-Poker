@@ -497,3 +497,8 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - agent/b8627-game = ca8ab076cd over 26956e550b: reader fc8bd94a2a, shop 1137c9c786, table ec94d333d0 and 94d56df32f, sound 3814080f25, wet glass 2ae4609a2c, rollover 6ab9f6bc4c, three proof tests as files (4aaca1624), three played tables remade. 0 conflicts. MEASURED.
 - tsc exit 1: 2 errors in tests/men.fist-grabcard.test.ts (asked the light builder). Area tests running in /dev/shm/b8022/int2.
 - Donnie cash sha fa1a20c2c2 sent to men. Men 8de6f3042e and sound 4c97393a7 NOT joined.
+
+## 7:16 AM Dec 16: B8639, B8643
+- agent/b8627-game = c443e92284: men 12ef6b86b6 (merged with base 1847d7440a named, commit c799e3e79), 8de6f3042e, sound 4c97393a79, light fix f9ba6b6a54 as a file (7318f0eba4), reader keys 15fcaad61b12. tsc 0. MEASURED.
+- Build exit 0 and mouse visitor exit 0 on 7318f0eba4 (/dev/shm/b8022/visitor). Area tests in /dev/shm/b8022/int2/A.txt.
+- endsbyhands probe: /dev/shm/b8022/zz.ends.probe.ts, log ends.call.log.
