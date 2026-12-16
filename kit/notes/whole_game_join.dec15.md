@@ -246,3 +246,6 @@
 ## 6:37 PM Dec 15: n40 run
 - MEASURED: n40 6f608b00b99e: files 105, exit 0 102; tests passed 681, failed 5, skipped 0, todo 0, expected fail 28; red files so far: men.pacestep scene.donnie.mouth-inside scene.sal.b2701-iris-lower-arc.browser 
 - MEASURED: n41 d61989d0b0f9 = n40 + Donnie head mend 13 b6c40bb88448; no conflict; UNTESTED. Mail (1998) 6:25 PM.
+
+## 6:54 PM Dec 15: n40 run
+- MEASURED: n40 6f608b00b99e: files 124, exit 0 121; tests passed 779, failed 5, skipped 0, todo 0, expected fail 30; red files so far: men.pacestep scene.donnie.mouth-inside scene.sal.b2701-iris-lower-arc.browser 
