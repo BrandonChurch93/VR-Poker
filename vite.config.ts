@@ -120,6 +120,7 @@ const BROWSER_TESTS = [
   "tests/engine.headset.b8649.test.ts",
   "tests/engine.headsetgrade.test.ts",
   "tests/faces.downward-head-cap.test.ts",
+  "tests/faces.viewer-loading.browser.test.ts",
   // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
   "tests/faces.eye-disc-drawn.test.ts",
   "tests/faces.sal-laugh-eye-arch.test.ts",
