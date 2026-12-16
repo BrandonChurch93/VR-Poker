@@ -42,7 +42,7 @@
 //           now, else taken back the whole way (MEASURED on played nights, seeds 5 and 9: the line starts on
 //           the tick the shuffle starts, the deal 240 ticks later, his look at his cards 531 later).
 //   "game"  a move of the game is his action while the bowl is in his hand (a line said later in a hand):
-//           back below the rim in `gameBackTicks`; and it is not made on a tick a move of the game has his hand.
+//           back below the rim in `gameBackTicks` (20); and it is not made on a tick a move of the game has his hand.
 //   The way back: restTick (it starts, from `backFrom`) .. backOverTick (over `origin`) .. backDownTick (at
 //   `origin`) .. awayTick (put away; it stands `handTicks` at `origin` first, but for "game").
 import type { SpokenLine, Thing, ThingsSlice, Vec3, World } from "../../core/world";
@@ -84,9 +84,11 @@ export const VINCE_BOWL = {
   handTicks: 20,
   /**
    * Ticks of the whole way back where a move of the game has taken his hand (the men's bowlhand.ts lets go of it
-   * over 6 of his body's steps from the move's first: 20 ticks of the 24).
+   * over 6 of his body's steps from the move's first: its share of his arm is 0 from the move's 20th tick).
+   * MEASURED at 16 on the men's built Vince (his ante 83 ticks after a line said by hand at tick 3,400): no tick
+   * with the bowl out and his hand wholly the move's (80 before), the bowl's longest step 54.3 mm, his wrist's 101.
    */
-  gameBackTicks: 16,
+  gameBackTicks: 20,
   /** The player's left hand over the felt: the places are tried nearest this first. */
   leftHandAt: [-0.22, 0.4] as Flat,
   /** The grid the places are taken from, and how far from Vince's seat a place may be (his arm and his lean). */
