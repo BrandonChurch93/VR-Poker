@@ -607,8 +607,14 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
   // B912 (1): left margin >= 1.0 capital height on screen; drop unreadable tiny example cards so all 13 lines
   // reach >= 12 px capitals at 1280x720 in the 0.30 m reading pose with strokes L <= 40.
   const edge = Math.round(capPx * 1.35);
-  let gripMargin = Math.round(capPx * 1.9);
-  let pitch = Math.round(capPx * 1.15);
+  // B8301 (Dec 16, 2026): the hand that holds the card to read lays its thumb's pad on the face (grips.ts,
+  // RANKING_CARD_HOLD), and from the seat its skin hides the face up to 26.4 mm from the foot, at either corner
+  // by the hand. The foot of the print is blank for that and 2 mm more (tests/ui.ranking.grip-print.test.ts): the
+  // room is taken from the head margin (1.35 to 0.65 capitals), the lines' pitch (1.15 to 1.13) and the footnote's
+  // (1.2 to 1.17). Every word, the capitals' height and the card's width in capitals are as they were.
+  const topEdge = Math.round(capPx * 0.65);
+  let gripMargin = Math.round(capPx * 2.86);
+  let pitch = Math.round(capPx * 1.13);
   const titleCap = Math.round(capPx * 1.12);
   const titleH = Math.round(titleCap * 1.1);
   const nameCol = Math.ceil(Math.max(...r.rows.map(([name]) => measureText(name, capPx))));
@@ -626,10 +632,10 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
   const gapY = Math.round(capPx * 0.34);
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
   const width = edge * 2 + contentWidth;
-  const footLinePitch = Math.round(footCapPx * 1.2);
+  const footLinePitch = Math.round(footCapPx * 1.17);
 
   const naturalHeight =
-    edge +
+    topEdge +
     titleH +
     pitch +
     Math.round(gapY * 0.7) +
@@ -658,7 +664,7 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
     }
   }
 
-  let y = edge;
+  let y = topEdge;
   const titleY = y;
   y += titleH;
   const subY = y;
