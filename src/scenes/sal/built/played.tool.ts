@@ -143,6 +143,9 @@ const WHERE: Record<string, [string, string]> = {
   manApplyBody: ["src/scenes/sal/built/man.ts", "applyBody(body, face);"],
   // the words stop before the call's close: at a take-off the same call adds his chest's turn to the face's yaw
   manShoulders: ["src/scenes/sal/built/man.ts", "yawOnTop(chest, face.shoulders.yaw"],
+  takeStart: ["src/scenes/sal/puppet/system.ts", "start(s, TAKE_ACTION, fineArgs("],
+  takeArm: ["src/scenes/sal/built/man.ts", "fineRig.arm(fineStep)"],
+  takeMoney: ["src/scenes/table/owed.ts", "things.owedTakes = paid.map("],
   kitTell: ["kit/02-SUBJECT.md", "| His tell |"],
   gameTell: ["src/game/game.ts", 'want.push("sal_puffs_faster")'],
   puppetTell: ["src/scenes/sal/puppet/system.ts", 's.tells.includes("sal_puffs_faster")'],

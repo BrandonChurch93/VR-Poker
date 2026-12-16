@@ -3,7 +3,7 @@
 // The men never guess: an action of the game starts because the game said so, on the tick it said so.
 import { config, type ShowcaseConfig } from "../../../core/config";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../../../game/events";
-import { ANSWER_WAITS, answers, TURN_TO_MAN, TURN_TO_PLAYER } from "./actions";
+import { ANSWER_WAITS, FINE_ANSWER, answers, TURN_TO_MAN, TURN_TO_PLAYER } from "./actions";
 
 /** One thing a man does about a happening. `must`: an action of the game, it cuts what he is doing. */
 export interface Response {
@@ -209,8 +209,9 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   thing_done: (e, me) => {
     if (standsStill(me, e.name, e.man)) return none();
     if (me === "Donnie" && e.man === null && DONNIE_DIPS.includes(e.name)) return none();
-    if (e.man === me && answers(me, e.name)) return [{ action: "answer", args: [e.name], look: "You" }];
     // Sal takes actual money through the table's transfer, never with a second empty-handed move.
+    if (me === "Sal" && e.man === me && e.name === FINE_ANSWER) return lookAt("You");
+    if (e.man === me && answers(me, e.name)) return [{ action: "answer", args: [e.name], look: "You" }];
     if (e.man === me && lineAnswers(e.name)) return none();
     if (e.man === me) return ANSWER_WAITS[e.name] ? lookAt("You") : [{ action: bodyAnswerOf(e.name), args: [e.name], look: "You" }];
     if (e.man === null) return STARTLES.includes(e.name) ? [{ action: "lean back", look: "You" }] : lookAt("You");

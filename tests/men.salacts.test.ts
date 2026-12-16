@@ -302,6 +302,10 @@ describe("Sal's acts H2.02 and H2.03 in the night of the gag temper.sal.3 with o
     // The game's charges: two, a stack each. His takes: two, the first and the second.
     expect(p.spent.map((s) => [s.what, s.stacks])).toEqual([["fine", 1], ["fine", 1]]);
     const takes = p.starts.filter((s) => s.action === TAKE_ACTION);
+    // The notification and either line must not trigger a separate clip or body answer.
+    expect(p.starts.filter((s) => s.args.includes("temper.sal.3") || /^act H2\.0[23]$/.test(s.action))).toEqual([]);
+    expect(p.ticks.some((t) => t.name === "sal.answer.temper.sal.3.1")).toBe(false);
+    expect(new Set(p.taken.map((t) => t.thing)).size).toBe(2);
     expect(takes.map((t) => fineAskOf(t.args as never)?.kind)).toEqual(["fine", "fine"]);
     expect(takes.map((t) => fineAskOf(t.args as never)?.n)).toEqual([1, 2]);
     expect(p.taken.map((t) => [t.kind, t.n])).toEqual([["fine", 1], ["fine", 2]]);

@@ -101,10 +101,11 @@ export const ANSWER_EVENTS: readonly string[] = [
   // own catch (table/cashkept.ts) as before; this starts his body's own answer to it and moves no thing.
   "hands.cash.sal",
 ];
-/** The answers the body holds that are not started, each with what it waits for. */
-export const ANSWER_WAITS: Readonly<Record<string, string>> = {
-  "temper.sal.3": "the performance is a stand-in by the lead's B108 (the reach stops at the edge of what he can reach from his chair); it takes the fine drawn in his hand",
-};
+/** This answer belongs to a real transfer, not to an "answer" clip. The event and
+ * the spoken line must never start another reach (system.ts, world.things.owed). */
+export const FINE_ANSWER = "temper.sal.3";
+/** Answers still waiting on a body move. Keep the register separate from live transfers. */
+export const ANSWER_WAITS: Readonly<Record<string, string>> = {};
 /** The variant of "answer" for a thing done, or -1 where no answer is started for it. */
 export const answerVariant = (event: string): number => ANSWER_EVENTS.indexOf(event);
 /** The man a thing is done to, by its name (`hands.slap.sal`, `temper.sal.2`): his unit, or null. */

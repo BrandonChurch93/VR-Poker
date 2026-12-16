@@ -10,7 +10,7 @@ puppet has one of an action and the file has several, it is not ruled which: the
 plays until it is ruled (the lead, Dec 2, 2026). Anything else is UNKNOWN (no word says which) or NONE (nothing
 to play): he then holds the home pose, step 0 of `sal.action.idle-at-the-table.1`. Nothing is guessed.
 
-Counts: 192 rows of the game: 152 PLAYS (6 of them the live layer, no performance), 13 UNKNOWN (10 of them play number 1 until ruled), 27 NONE. 143 performances in the file: 110 played, 0 played as number 1 of a row not ruled, 3 built and never started (the other numbers of those rows), 1 with no word which row plays them, 29 that no code starts today.
+Counts: 192 rows of the game: 156 PLAYS (10 of them the live layer, no performance), 13 UNKNOWN (10 of them play number 1 until ruled), 23 NONE. 143 performances in the file: 110 played, 0 played as number 1 of a row not ruled, 3 built and never started (the other numbers of those rows), 1 with no word which row plays them, 29 that no code starts today.
 
 The length: a performance is played one step of the file each puppet step, from the action's first tick.
 If the puppet's action is shorter, the performance is cut where the action ends; if longer, its last step holds.
@@ -38,7 +38,7 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | action break a roll #0 | NONE |  |  |  | 0.90 |  | parts.ts names no part for this action |
 | action offer the keys hand #0 | NONE |  |  |  | 1.20 |  | parts.ts names no part for this action |
 | action take the keys #0 | NONE |  |  |  | 1.20 |  | parts.ts names no part for this action |
-| action take the money #0 | NONE |  |  |  | 0.90 |  | parts.ts names no part for this action |
+| action take the money #0 | PLAYS |  |  |  | 5.00 |  | live reach for money owed: src/scenes/sal/puppet/system.ts:1131 starts a 300-tick take; src/scenes/sal/built/man.ts:3398 puts his palm on the stack; src/scenes/table/owed.ts:329 records the transfer at contact |
 | action nudge #0 | NONE |  |  |  | 0.80 |  | parts.ts names no part for this action |
 | action wave it back #0 | NONE |  |  |  | 0.80 |  | parts.ts names no part for this action |
 | action ante #0 | PLAYS | `sal.action.push-a-bet.1` | 36 | 2.40 | 0.90 | takes a stack and pushes it over the line | variant v plays sal.action.push-a-bet.<v + 1> (3 and 3) |
@@ -176,8 +176,8 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | act H1.10 | PLAYS | `sal.act.H1.10.1` | 33 | 2.20 |  | dripping, he has not moved: a hold in the home pose | parts.ts, ACTS: the line starts "act H1.10" when he is free; that action then plays the act's own performance |
 | act H1.15 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
 | act H1.16 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
-| act H2.02 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
-| act H2.03 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act H2.02 | PLAYS |  |  |  | 5.00 |  | the first fine: "take the money" is the act, not a second reach when the line is said |
+| act H2.03 | PLAYS |  |  |  | 5.00 |  | the second fine: "take the money" is the act, not a second reach when the line is said |
 | answer use.lighter.flame.sal | PLAYS | `sal.answer.use.lighter.flame.sal.1` | 30 | 2.00 |  | he leans in to the flame (the act of line C9.03, 'he leans in': the same move) | respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place 29); that action plays the answer's own performance |
 | answer use.darts.hit.sal | PLAYS | `sal.answer.use.darts.hit.sal.1` | 27 | 1.80 |  | he catches the dart in front of his chest (the act of line G3.04, 'he catches it': the same move) | respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place 0); that action plays the answer's own performance |
 | answer use.ball.head.sal | PLAYS | `sal.answer.use.ball.head.sal.1` | 28 | 1.87 |  | the ball off his head: he ducks at once, shoulders up, then his right hand goes up round the outside to the top of his head, holds there, and comes back (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line G3.09 that follows names no move) | respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place 1); that action plays the answer's own performance |
@@ -210,7 +210,7 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | answer hands.grab.cards.sal | PLAYS | `sal.answer.hands.grab.cards.sal.1` | 27 | 1.80 |  | the player takes hold of his cards: he pulls back at once, then turns to his own left with the cards drawn up against his chest, away from the player, and holds on (kit/13-SHOP.md, section 6: 'He holds on, pulls back or covers them') | respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place 26); that action plays the answer's own performance |
 | answer hands.grab.money.sal | PLAYS | `sal.answer.hands.grab.money.sal.1` | 25 | 1.67 |  | the player takes hold of his money: his right hand comes down on his own money and holds on (kit/13-SHOP.md, section 6: 'He holds on, pulls back or covers them') | respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place 27); that action plays the answer's own performance |
 | answer temper.sal.2 | PLAYS | `sal.answer.temper.sal.2.1` | 40 | 2.67 |  | he warns: he leans in to the player slowly, shoulders set, raises one finger of his right hand over the table toward the player and marks the warning with it twice, holds, and sits back (kit/13-SHOP.md, section 6: 'Then he warns'; the line H2.01 that follows is 'low, even, a warning') | respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place 28); that action plays the answer's own performance |
-| answer temper.sal.3 | NONE |  |  |  |  |  | the puppet starts no action for this answer. It waits: the performance is a stand-in by the lead's B108 (the reach stops at the edge of what he can reach from his chair); it takes the fine drawn in his hand |
+| answer temper.sal.3 | PLAYS |  |  |  | 5.00 |  | he looks at the player; the actual fine, not the event alone, starts "take the money" through world.things.owed |
 
 ## B. From the file to the game
 

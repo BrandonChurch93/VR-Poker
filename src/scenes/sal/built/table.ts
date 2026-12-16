@@ -1,7 +1,9 @@
 // THE TABLE FROM THE GAME TO THE BODY'S FILE AND BACK, as text. Made by `npm run sal:played`
 // (played.tool.ts) and never by hand; tests/scene.sal.played.test.ts holds that every row is in it once.
 // No file is read here: the tool and the test hand in what they read.
-import { ACTIONS, ANSWER_WAITS, answerVariant } from "../puppet/actions";
+import { clockNumbers, config } from "../../../core/config";
+import { ACTIONS, ANSWER_WAITS, FINE_ANSWER, answerVariant } from "../puppet/actions";
+import { FINE, TAKE_ACTION } from "./fine";
 import { DRAW_SELF, DRAW_TO } from "../draw";
 import { ACT_OF_LINE, ANTE_HOW, countOf, LOOKS, PART_OF, playedFor, POT_TO, SIDE_PARTS, TELL_ACTION, TELL_PERFORMANCE, TURN_MAN_HOW, TURN_PLAYER_HOW, type CigarStepsRow } from "./played";
 
@@ -23,6 +25,8 @@ export interface GameRow {
   id: string;
   kind: "PLAYS" | "NONE" | "UNKNOWN";
   name: string | null;
+  /** An explicit duration overrides the generic puppet's fallback, as in system.ts. */
+  seconds?: number;
   why: string;
 }
 
@@ -63,8 +67,18 @@ export const gameRows = (input: TableInput): GameRow[] => {
   const names = new Set(input.performances.map((p) => p.name));
   const w = (key: string): string => input.where[key] ?? `${key}: not found`;
   const rows: GameRow[] = [];
+  // The action, fine event and two lines describe the SAME take. The hand is
+  // posed against the actual stack, not by any of the old short-reach clips.
+  const take = (id: string, why: string): GameRow => ({
+    id, kind: "PLAYS", name: null, seconds: FINE.ticks / clockNumbers(config).tickHz, why,
+  });
   for (const [action, def] of Object.entries(ACTIONS)) {
-    for (let v = 0; v < def.variants; v++) rows.push({ id: `action ${action} #${v}`, ...playedFor(action, v, names) });
+    for (let v = 0; v < def.variants; v++) {
+      const id = `action ${action} #${v}`;
+      rows.push(action === TAKE_ACTION
+        ? take(id, `live reach for money owed: ${w("takeStart")} starts a ${FINE.ticks}-tick take; ${w("takeArm")} puts his palm on the stack; ${w("takeMoney")} records the transfer at contact`)
+        : { id, ...playedFor(action, v, names) });
+    }
   }
   // The pot's other two (actions.ts, byArgs): no variant of the puppet's, picked by whom the pot goes to.
   for (let v = 1; v < POT_TO.length; v++) rows.push({ id: `pot to ${POT_TO[v]}`, ...playedFor("push the pot", v, names) });
@@ -104,7 +118,8 @@ export const gameRows = (input: TableInput): GameRow[] => {
     const line = id.slice("sal.act.".length);
     const action = ACT_OF_LINE[line];
     const name = `${id}.1`;
-    if (action && names.has(name)) rows.push({ id: `act ${line}`, kind: "PLAYS", name, why: `parts.ts, ACTS: the line starts "${action}" when he is free; that action then plays the act's own performance` });
+    if (line === "H2.02" || line === "H2.03") rows.push(take(`act ${line}`, `the ${line === "H2.02" ? "first" : "second"} fine: "${TAKE_ACTION}" is the act, not a second reach when the line is said`));
+    else if (action && names.has(name)) rows.push({ id: `act ${line}`, kind: "PLAYS", name, why: `parts.ts, ACTS: the line starts "${action}" when he is free; that action then plays the act's own performance` });
     else if (action) rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: `parts.ts, ACTS, starts "${action}", and the file holds no ${name}` });
     else rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: "the puppet starts no action for this line (parts.ts, ACTS, does not name it)" });
   }
@@ -112,7 +127,8 @@ export const gameRows = (input: TableInput): GameRow[] => {
     const event = id.slice("sal.answer.".length);
     const name = `${id}.1`;
     const v = answerVariant(event);
-    if (v >= 0 && names.has(name)) rows.push({ id: `answer ${event}`, kind: "PLAYS", name, why: `respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place ${v}); that action plays the answer's own performance` });
+    if (event === FINE_ANSWER) rows.push(take(`answer ${event}`, `he looks at the player; the actual fine, not the event alone, starts "${TAKE_ACTION}" through world.things.owed`));
+    else if (v >= 0 && names.has(name)) rows.push({ id: `answer ${event}`, kind: "PLAYS", name, why: `respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place ${v}); that action plays the answer's own performance` });
     else if (v >= 0) rows.push({ id: `answer ${event}`, kind: "NONE", name: null, why: `respond.ts starts "answer" for it, and the file holds no ${name}` });
     else if (ANSWER_WAITS[event]) rows.push({ id: `answer ${event}`, kind: "NONE", name: null, why: `the puppet starts no action for this answer. It waits: ${ANSWER_WAITS[event]}` });
     else rows.push({ id: `answer ${event}`, kind: "NONE", name: null, why: "the puppet starts no action for this answer: respond.ts answers the thing with a look (actions.ts, ANSWER_EVENTS, does not name it)" });
@@ -191,8 +207,9 @@ export const tableText = (input: TableInput): string => {
   for (const r of rows) {
     const steps = r.name ? stepsOf.get(r.name) : undefined;
     const action = ofAnAction(r.id) ? nameOfRow(r.id) : null;
+    const seconds = r.seconds?.toFixed(2) ?? (action ? secondsOf(action) : "");
     out.push(
-      `| ${cell(r.id)} | ${r.kind} | ${r.name ? `\`${r.name}\`` : ""} | ${steps ?? ""} | ${steps ? (steps / input.stepHz).toFixed(2) : ""} | ${action ? secondsOf(action) : ""} | ${r.name ? cell(whatOf.get(r.name) ?? "") : ""} | ${cell(r.why)} |`,
+      `| ${cell(r.id)} | ${r.kind} | ${r.name ? `\`${r.name}\`` : ""} | ${steps ?? ""} | ${steps ? (steps / input.stepHz).toFixed(2) : ""} | ${seconds} | ${r.name ? cell(whatOf.get(r.name) ?? "") : ""} | ${cell(r.why)} |`,
     );
   }
   out.push("");

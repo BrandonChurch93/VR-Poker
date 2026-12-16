@@ -9,10 +9,11 @@ import { describe, expect, it } from "vitest";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
 import { ACT_OF_LINE, HOME_PERFORMANCE, PART_OF, performanceAt, playedFor } from "../src/scenes/sal/built/played";
 import { readInput } from "../src/scenes/sal/built/played.tool";
-import { gameRows, tableText } from "../src/scenes/sal/built/table";
+import { fileRows, gameRows, tableText } from "../src/scenes/sal/built/table";
+import { FINE, TAKE_ACTION } from "../src/scenes/sal/built/fine";
 import { builtPaths } from "../src/scenes/sal/built/testing";
 import { emptyWorld } from "../src/core/world";
-import { config } from "../src/core/config";
+import { clockNumbers, config } from "../src/core/config";
 
 const TABLE = "src/scenes/sal/built/PLAYED.md";
 const CIGAR = "src/scenes/sal/built/cigar.json";
@@ -58,6 +59,20 @@ describe("the table from the game to Sal's body file", () => {
     // and no row twice
     expect(new Set(rows).size).toBe(rows.length);
     console.log(`MEASURED ${rows.length} rows of the game in ${TABLE}: ${want.length} action rows, ${rows.filter((r) => r.startsWith("look ")).length} looks, 1 tell, ${rows.filter((r) => r.startsWith("act ")).length} acts, ${rows.filter((r) => r.startsWith("answer ")).length} answers`);
+  });
+
+  it.skipIf(!built)("the two fine lines and the event describe the same live reach, not three plays of obsolete clips", () => {
+    const { input } = readInput(BODY, RECORD);
+    const rows = gameRows(input);
+    const files = fileRows(input);
+    const seconds = FINE.ticks / clockNumbers(config).tickHz;
+    for (const id of [`action ${TAKE_ACTION} #0`, "act H2.02", "act H2.03", "answer temper.sal.3"]) {
+      expect(rows.find((r) => r.id === id), id).toMatchObject({ kind: "PLAYS", name: null, seconds });
+      expect(sectionA).toContain(`| ${id} | PLAYS |  |  |  | ${seconds.toFixed(2)} |`);
+    }
+    for (const name of ["sal.act.H2.02.1", "sal.act.H2.03.1", "sal.answer.temper.sal.3.1"]) {
+      expect(files.find((f) => f.name === name), name).toMatchObject({ state: "NEVER", playedBy: [] });
+    }
   });
 
   it("nothing is guessed: a name the file does not hold is never given, and with no file every row holds the home pose", () => {

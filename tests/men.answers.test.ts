@@ -4,8 +4,8 @@
 // What was so: his body file holds a performance for each thing of script/shop_events.json that is done to him
 // (a slap, a pat, a dart, the clippers...) and no code started one: the puppet answered `thing_done` with a look.
 // Now: a thing named in ANSWER_EVENTS starts the puppet's action "answer" when he is free, as any reaction; its
-// variant is the thing's place in that list (no stream is read) and its length the performance's own. Two
-// things wait and say why (ANSWER_WAITS). Vince and Donnie have no such performances: they lean back or turn to
+// variant is the thing's place in that list (no stream is read) and its length the performance's own. Sal's
+// fine is a live transfer instead. Vince and Donnie have no such performances: they lean back or turn to
 // the player with what their files hold (the lead's B8047; tests/men.bodyanswers.test.ts).
 //
 // The rows read ticks, steps and names only; seconds are printed, never asserted against a wall clock.
@@ -19,7 +19,7 @@ import { readAnswer } from "../src/scenes/men/answers.tool";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { performanceAt, playedFor } from "../src/scenes/sal/built/played";
 import seconds from "../src/scenes/sal/built/seconds.json";
-import { ACTIONS, ANSWER_EVENTS, ANSWER_WAITS, answers, answerVariant } from "../src/scenes/sal/puppet/actions";
+import { ACTIONS, ANSWER_EVENTS, ANSWER_WAITS, FINE_ANSWER, answers, answerVariant } from "../src/scenes/sal/puppet/actions";
 import { respond } from "../src/scenes/sal/puppet/respond";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -34,7 +34,7 @@ const ACT_AFTER: Readonly<Record<string, string>> = { "use.hairspray.fire.sal": 
 const told = { seatsIn: ["You", "Donnie", "Vince", "Sal"] } as never;
 
 describe("Sal's answers to what the player does to him", () => {
-  it("names only things the shop's list says are done to Sal, each with a performance in his file; with the ones that wait they are every answer the file holds", () => {
+  it("accounts for every answer in the file, including the one replaced by a live transfer", () => {
     const toSal = new Set(EVENTS.filter((e) => e.man === "Sal").map((e) => e.event));
     expect(new Set(ANSWER_EVENTS).size).toBe(ANSWER_EVENTS.length);
     for (const event of ANSWER_EVENTS) {
@@ -47,8 +47,18 @@ describe("Sal's answers to what the player does to him", () => {
       expect(why.length, event).toBeGreaterThan(40);
     }
     const inFile = Object.keys(STEPS).filter((n) => n.startsWith("sal.answer.")).sort();
-    expect([...ANSWER_EVENTS, ...Object.keys(ANSWER_WAITS)].map(clipOf).sort()).toEqual(inFile);
-    console.log(`MEASURED: ${inFile.length} answers in Sal's file: ${ANSWER_EVENTS.length} started, ${Object.keys(ANSWER_WAITS).length} wait (${Object.keys(ANSWER_WAITS).join(", ")}).`);
+    expect([...ANSWER_EVENTS, FINE_ANSWER, ...Object.keys(ANSWER_WAITS)].map(clipOf).sort()).toEqual(inFile);
+    console.log(`MEASURED: ${inFile.length} answers in Sal's file: ${ANSWER_EVENTS.length} started, one replaced by a live transfer, ${Object.keys(ANSWER_WAITS).length} wait.`);
+  });
+
+  it("the fine notification alone gives a look, never a clip, a generic body reaction or a second take", () => {
+    expect(FINE_ANSWER).toBe("temper.sal.3");
+    expect(EVENTS.some((e) => e.event === FINE_ANSWER && e.man === "Sal")).toBe(true);
+    expect(ANSWER_WAITS[FINE_ANSWER]).toBeUndefined();
+    expect(answerVariant(FINE_ANSWER)).toBe(-1);
+    expect(answers("Sal", FINE_ANSWER)).toBe(false);
+    expect(respond(thing(FINE_ANSWER, "Sal"), "Sal", told)).toEqual([{ look: "You" }]);
+    for (const other of ["Vince", "Donnie"] as const) expect(respond(thing(FINE_ANSWER, "Sal"), other, told)).toEqual([]);
   });
 
   it("is a reaction whose performance is the thing's place in the list and whose length is the performance's own", () => {
