@@ -777,12 +777,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const q = tidyQ(qMul(inRoom, qConj(turned)));
       return { p: sub(mid, rot(q, inHand)), q };
     };
-    // BEHIND THE FLAME (FLAME): the lit lighter in his other hand, the thing is held on the far side of it from
+    // BEHIND THE FLAME (FLAME): the lit lighter in his other hand, the spray can (and no other aimed thing: the
+    // lead's B8673) is held on the far side of it from
     // the place, so that what leaves the nozzle passes the flame; only where its wrist is on the arm and
     // APART_M and more from the other wrist. With no such place it is held as it was.
     const o = s[other(side)];
     const lit = o.holds !== null && (world as { shop?: { lighterLit?: boolean } }).shop?.lighterLit === true ? held(world, o) : null;
-    if (lit && lit.kind === "lighter" && dist(to, lit.p) > FLAME.behindM) {
+    if (lit && lit.kind === "lighter" && shape.kind === "hairspray" && dist(to, lit.p) > FLAME.behindM) {
       const u = norm(sub(to, lit.p));
       // the ways tried: straight behind the flame first, then round it to the side of the hand that holds the thing, and under
       const round = side === "left" ? 1 : -1;

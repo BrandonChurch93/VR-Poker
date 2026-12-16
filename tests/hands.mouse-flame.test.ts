@@ -158,7 +158,7 @@ const APART_M = 0.2;
  * `lit` is false, the hairspray in the other. `lighterTo`: Tab, the button up and down, and the lighter is carried
  * there and lifted `lifts` notches, then Tab back. The pointer on the man, T held 20 ticks.
  */
-const sprayed = (o: { man: Man; mirror?: boolean; lit?: boolean; lighterTo?: Vec3; lifts?: number }) => {
+const sprayed = (o: { man: Man; mirror?: boolean; lit?: boolean; lighterTo?: Vec3; lifts?: number; item?: string }) => {
   const n = served("lighter");
   const w = n.world;
   const tab = () => {
@@ -198,7 +198,7 @@ const sprayed = (o: { man: Man; mirror?: boolean; lit?: boolean; lighterTo?: Vec
   }
   const lighterHand = holderOf(n.id);
   const before = new Set(w.things.list.map((t) => t.id));
-  n.buy("hairspray");
+  n.buy(o.item ?? "hairspray");
   let can: string | null = null;
   for (let i = 0; i < 2400 && can === null; i++) {
     n.step(1);
@@ -245,15 +245,18 @@ const sprayed = (o: { man: Man; mirror?: boolean; lit?: boolean; lighterTo?: Vec
     return [t.p[0], t.p[1], t.p[2]];
   };
   let apartOnT = Infinity;
+  /** Where the aimed thing is held on the last tick of T. */
+  let heldAt: Vec3 | null = null;
   n.key("tip", true);
   for (let i = 0; i < 20; i++) {
     n.step(1);
     if (canHand && lighterHand) apartOnT = Math.min(apartOnT, dist(held(canHand), held(lighterHand)));
+    if (canHand) heldAt = held(canHand);
   }
   n.key("tip", false);
   n.step(30);
   const S = canHand ? shoulderOf(canHand, config) : ([0, 0, 0] as Vec3);
-  return { n, can, canHand, lighterHand, carried, pointed, lit: w.shop?.lighterLit === true, apartOnT, canFromShoulder: canHand ? dist(held(canHand), S) : NaN, heard: n.uses().slice(e0) };
+  return { n, can, canHand, lighterHand, carried, pointed, heldAt, lit: w.shop?.lighterLit === true, apartOnT, canFromShoulder: canHand ? dist(held(canHand), S) : NaN, heard: n.uses().slice(e0) };
 };
 const said = (name: string, r: ReturnType<typeof sprayed>) =>
   console.log(
@@ -315,4 +318,26 @@ describe("the spray past the flame, the mouse alone (B8591)", () => {
     expect(r.heard).toContain("use.hairspray.spray.donnie");
     expect(r.heard.filter((e) => e.startsWith("use.hairspray.fire"))).toEqual([]);
   }, 240_000);
+
+  // THE CAN ALONE (the lead's B8673): another aimed thing is not brought behind the flame. The extinguisher with the
+  // lighter lit in the other hand is held where it is held with the lighter not lit, to SAME_M, on the pointer that
+  // brings the can to the flame (Donnie).
+  it("the extinguisher, the lighter lit in the other hand: held as with the lighter not lit, not behind the flame", () => {
+    const SAME_M = 0.001;
+    const lit = sprayed({ man: "Donnie", item: "extinguisher" });
+    const not = sprayed({ man: "Donnie", item: "extinguisher", lit: false });
+    said("extinguisher, lit: Donnie", lit);
+    said("extinguisher, not lit: Donnie", not);
+    kept(lit);
+    kept(not);
+    expect(lit.lit).toBe(true);
+    expect(not.lit).toBe(false);
+    expect(lit.heldAt).not.toBeNull();
+    expect(not.heldAt).not.toBeNull();
+    const off = dist(lit.heldAt!, not.heldAt!);
+    console.log(`extinguisher, MEASURED: held ${(off * 1000).toFixed(2)} mm from where it is held with the lighter not lit; ${lit.apartOnT.toFixed(3)} m from the lit lighter (FLAME.mostM ${FLAME.mostM})`);
+    expect(off, "the extinguisher's place with the lighter lit against not lit, metres").toBeLessThanOrEqual(SAME_M);
+    expect(lit.apartOnT, "the extinguisher is not brought to the flame").toBeGreaterThan(FLAME.mostM);
+    expect(lit.heard.filter((e) => e.startsWith("use.hairspray"))).toEqual([]);
+  }, 480_000);
 });
