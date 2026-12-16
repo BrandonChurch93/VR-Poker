@@ -46,6 +46,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 581, Dec 16, 2026, 2:36:07 PM MT, 25 min 47 s since 580. Decision needed: none. Direct chat, routine notification suppressed, none held. Attached VR Poker Working Looks 1485 The public ante and 1486 Ready for hand two, signed out on Build I. MEASURED in the signed-out log: index-CKj7An6p.js; real browser events with manual clock; jack high, Vince won $200, hand 2 started 11712, $800 accounted for (You 140, Sal 140, Donnie 180, Vince 340). This browser's wrapper did not grant xr-spatial-tracking. NOT a speed or headset check. Working Looks 1487 Cap in flight and 1488 The open bottle are at ticks 804 and 986 on local adad64a06. Table Test 14 One bottle cap, 474 H.264 frames at 640x360 60 fps, 7.9 s, silent, SHA-256 84be1a41a8a22a529e1fb7358d7c76fac7d81b788cee862fe79f3e99307721ad. Cap airborne 796, lands on the felt. The old extra lid is gone.
+
 - Status 580, Dec 16, 2026, 2:10:20 PM MT, 27 min 19 s since 579. Decision needed: none. Direct chat, routine notification suppressed, none held. Attached VR Poker Working Looks 1481 Your seat, 1482 Leaning back, 1483 Going somewhere and 1484 At the table again. MEASURED clips: Table Test 12 Leaning back, 331 frames, SHA-256 ef2dd6bbe010d669f370d2f888e50a4269dcd59b558b7dc953851acefb7ac579; Table Test 13 Opening a beer, 474 frames, SHA-256 cadecf259a2f42db09c409c535ab0686caea3129d29b3875991ea35724329b16. Both 640x360 H.264 at 60 fps, silent. Local live-mode ad36203b5, night.later 1987, not a headset. Seven trusted inputs: 0.45 m back, Sal C12.01, release 315, seat 354. 84 trusted inputs: pop 795, cap.3 down by 823, Donnie C4.05, 30.26 mL consumed, bottle at rest 1185. The film shows a second, drawn lid after the actual cap is off: keep the evidence, fix the model.
 
 - Status 579, Dec 16, 2026, 1:43:01 PM MT, 27 min 30 s since 578. Decision needed: none. Direct chat, routine notification suppressed, none held. Attached VR Poker Working Looks 1475 Two stacks in, 1476 Returning change, 1478 Holding the pot, 1480 Stack in transit, and both finished clips. MEASURED: Table Test 10 Making change (359 pictures, 5.983 s, SHA-256 2c977e7bc830ce38a0f2857a9bdcdae1b6727746124addf278f880038d4edcea) and Table Test 11 Vince's pot (346 pictures, 5.767 s, SHA-256 da13fc01eb12862d24b54d201cc7990a8eef11f59493e60441e656731d751376), both H.264 at 640 by 360, 60 fps, silent. Local live first nights, seed 1987, no autoplay. The first capture's input log shows a two-stack shove paid $10 at 3873 and the extra stack back at 3904. On ad36203b5 the player folded, kept hold of stack.Sal.13 while ownership went to Vince on his $100 win at 7724, let it go at 7801 and the stack reached his pile by 7840. Not public or headset evidence. Build G remains the live player.
@@ -655,13 +657,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 2:10 PM MT
+- Tick: Dec 16, 2026, 2:36 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 241 h 41 min (open); phase 4 241 h 41 min (open); phase 5 241 h 41 min (open); phase 6 16 h 56 min (open); phase 7 16 h 56 min (open).
-- Last status: Dec 16, 2026, 2:10 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 242 h 06 min (open); phase 4 242 h 06 min (open); phase 5 242 h 06 min (open); phase 6 17 h 22 min (open); phase 7 17 h 22 min (open).
+- Last status: Dec 16, 2026, 2:36 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -696,6 +698,8 @@ Units and their approved pictures: `units` in `config/showcase.json`. Judged vie
 Score reads a number and its word, for example `6, clear` (`kit/07-QUALITY-BAR.md`, The critics). "What ended its loop" is one of `Accepted by Brandon`, `parked`, or the hours.
 
 ### Parts
+
+Dec 16, 2:36 PM MT. MEASURED at 67d873640, 918-parts: 1,815 of 1,838. Sal 398, Vince 263, Donnie 274, room 17, table 30, hands 27, shop 38 and code 7 all pass. Sound 761/784; 22 F1 voices and tape.load not produced. All 22 wordless performances have files and have passed the 25-case proof with each one removed separately. They do not replace those missing sound rows. This is a register count, NOT a score, completion estimate or phase gate.
 
 Dec 16, 10:15 AM MT. MEASURED by 751: 1,793 passing rows of 1,838; Sal 390/398, Vince 259/263, Donnie 264/274, sound 761/784; room, table, hands, shop and code green here. Sal's left swap and right overbet return now have live, two-tier checks, not duplicate clips. Still 22 F1 wordless performances plus their 22 voices and tape.load. FAIL. The register is neither a rating, a whole-project percentage nor a test that the queue never stalls.
 
@@ -2779,6 +2783,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - Dec 16, 1:43 to 2:10 PM MT, B9170 to B9205 grouped. Keep Build I's clean stamp, local replay and hosted checks distinct. For all 22 wordless acts test the delivered files, compare each with the single-file-off case, require an unmodified mouth and a real game cue. Put them in the starting pack so a delay or 404 later cannot remove a first-deal reaction. No changes to sound rows. Price desktop keys after physical hands and only for their own prompt. Render the open bottle without its fixed cap. Keep the five tested rolled-cash links separate from the four still under check and the own-break series; recheck three B8839 fixtures and shop grip, cash, fan and sound on the integrated branch.
 
+- Dec 16, 2:10 to 2:36 PM MT, B9206 to B9226 grouped. Keep per-tick and independent mouse checks for the money and the house card. No returning live cards or the pot to get a test through. A dropped unheld guide beyond reach returns even if it first skids. Count from when it went out: 2522 to 2702 by Sal after the missed pickup. Use one cap on the bottle, the loose one after opening. Scope shortcuts to one decision, after physical hands; keep physical release and timing available. Match knock, check and glass to the drawn contact. Keep all unpaid sound entries missing and track the actual silent files separately. Test fan, aimed tools, shop release and the probe on the integrated game. For the cash exchanges take only changes that preserve the actual roll, stacks, ownership and timing. Track dealer break, own break, the three newly identified no-loose shapes and the ordinary post-release overlap separately. No new site, polishing, or paid work.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3056,6 +3062,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 2:36 PM MT. 906: all 25 reaction file tests. 914 and 917: 102 and 7 desktop tests. 918: 23 missing sound rows only. 919: 3 failures before returning guide cards. 920: 32/32 after. 922 native typecheck clean. 923 just passed 21/21, 6 sound files, including interruptions, actual checks and ante. 926 typecheck then 927 fan and sip tests. Only one heavy command here. Build J will be separate from I.
+
 - Dec 16, 2:10 PM MT. 887 Build I ready; 888 hostcheck 14/14; 889 seated at tick 3. 890/891 local Chromium ended at the memory guard; alternate packed visitor PASS, no page error. 900 native typecheck clean; 901 backed22: 216480 single-file checks, 18 ordinary, 3 waits, 1 scripted hit, none forced by marker. 902 proposed histories only. 903 passed 24/24 in 177 s. 904 page suite reached the memory guard, no verdict. 905 smaller bet and short-offer set running, expected 2 min. Next: stronger 25-test proof, expected 3 min, and separate browser tests. No judgment or spend.
 
 - Dec 16, 1:15 PM MT. 852: nine trusted inputs, pot grab and B9.01, $190/$50 matched cash. 854: before the payout fix, B and C both failed. 859: 16/16 collection/exit checks. 845: 20/21, time limit on the long siren read, same case alone 860 passed in 310810 ms. 855: Sal glass reaction through the long exchange, one selected test passed. 856: rough pass, film timeout. 857 mouse and 861 pot/wrist in progress. 862: twelve far-place rows, no position error, ran over the limit. 863 retry pending.
@@ -3121,6 +3129,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 2:36 PM MT. Keyboard tester B9222 reports three hands and unique ante on @ab, checking physical cash. Signed-out I and beer replay returned. Table 21 clarified the fan dependencies B9223; no 84fbba5a5. Hands 25 returned 8143c1708; two inherited cash failures. Table 20 B9224 post-release pushes, joiner B9225, men B9226 and wrist on named exchange cases. Shop and hands: no room, boombox, darts and release. Talk B9221 independent Vince reaction; sound timing tests. No quality round.
 
 - Dec 16, 2:10 PM MT. Gates: signed-out I. Reader 3: packed startup and 22 tracks. Reader 2: house card comeback. Joiner, wrist and tables: B8839, stationary and held exchanges, fan and nudge. Men: dealer and sip. Exit and engine: lamp, emulator and shaders. Shop and hands: grip, room, boombox, tools and dartboard. Talk: Vince. Sound: sip, knock. Renderer: beer replay recipe and trusted lighter route. Local priorities: bottle and keyboard; no new spending or quality rounds.
 
@@ -5060,6 +5070,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 16, 2:36 PM MT. Remote lead/gameplay through c09a75b725795f2190922ffe95e0f5c8ee3971e3, including adad64a06, 67d873640 and 70d3ebb03. Five further sound picks through a89faf3bb under typecheck. Journal follows f7f04329f on main. Build I remains at the public address.
+
 - Dec 16, 2:10 PM MT. Fast-forward verified lead/gameplay through b1eacf3d2cd35341fe9160ffb17a2cb7a6fc94ce, including 4b1944b53, 1f0871cf2 and 64e7c9a52. Journal follows 72d37695c on main. Clean stamped Build I replaces G at the existing address.
 
 - Dec 16, 1:16 PM MT. Fetched, checked diff and six attribution trailers, fast-forward pushed 61dca3191 to 1052dd0cc on lead/gameplay. Remote verified. Journal follows 92c60be55 on main. Public G unchanged.
@@ -5151,6 +5163,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 16, 2:36:07 PM MT. Status 581, direct chat. Public hand and local bottle, four stills, one clip. Project and lowest unjudged. 0 of 36 quality hours used, 18 reserved. ElevenLabs via the ledger CSV parser: 842 rows, 841 positive, 25,407 charged, 407 above the explicit 25,000, 0 open. No new paid calls. Continuing gameplay.
 
 - Dec 16, 2:10:20 PM MT. Status 580, direct chat. Two local clips and four stills, project and lowest unjudged. Wake copy 15/15 against unchanged manifest. 0 of 36 quality hours used, 18 reserved. ElevenLabs 842 ledger rows, 841 positive, 25407 charged, 407 above explicit 25000; no new calls. No hold on building.
 
