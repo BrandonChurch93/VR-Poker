@@ -11,13 +11,16 @@
 //   - OFF THE HAND: the furthest a stack that rides is from the middle of his palm (halfway from his wrist to
 //     the knuckle of his middle finger), flat.
 //
-// Run: npx tsx src/scenes/men/topupmoney.tool.ts --man Donnie [--seed 1987] [--nth 1] [--ticks 140] [--tier rough] [--giver page|reach]
+// Run: npx tsx src/scenes/men/topupmoney.tool.ts --man Donnie [--seed 1987] [--nth 1] [--ticks 140] [--tier rough] [--giver page|reach] [--preset night.first]
 //   --giver reach: the reach's own giver alone is asked (it answers null for a top up: the game before B8024 (4)(ii)).
+//   --man Sal: his own giver is registered (src/scenes/sal/built/handsteps.ts); he tops up in `--preset night.later`
+//     of seed 1987 (ticks 59,532 and 79,361), in no `night.first` of seeds 1987 and 3.
 import * as THREE from "three";
 import { startNight } from "../../capture/worldtake";
 import { config } from "../../core/config";
 import type { Thing, World } from "../../core/world";
 import { readTheList } from "../../sound/testing/listread";
+import { registerSalHandSteps } from "../sal/built/handsteps";
 import { registerHandSteps, type StepsGiver } from "../table/handsteps";
 import { kindOf } from "../table/kinds";
 import { drawnOnMove, stepsOnMove } from "../table/onmove";
@@ -51,11 +54,13 @@ export interface TopUpMoney {
   man: string; seed: number; tick: number; brought: number; ticks: TopUpTick[];
   /** Whether the table's reader has a stack of a top up AT the hold from the touch (`HandMove.fromHand`, the first table's 200123526c). Without it a stack is drawn for the touch's one tick where the world made it. */
   fromHand: boolean;
+  /** Whether the table's move says the tick his action ends (`HandMove.actionUntil`, the first table's 4930a5c0a3): Sal's giver counts his top up inside it. */
+  saysEnd: boolean;
 }
 
 /** Plays the night of `seed` to `man`'s `nth` top up and reads `ticks` ticks from it. The givers registered are asked as they are. */
-export const readTopUp = (seated: SeatedMen, man: "Vince" | "Donnie", seed: number, nth = 1, ticks = 140, mostTicks = 400_000): TopUpMoney | null => {
-  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+export const readTopUp = (seated: SeatedMen, man: "Sal" | "Vince" | "Donnie", seed: number, nth = 1, ticks = 140, mostTicks = 400_000, preset = "night.first"): TopUpMoney | null => {
+  const night = startNight({ preset, seed, mode: "capture", autoplay: true });
   const world = night.engine.world as World;
   let seen = 0, found = false;
   for (let i = 0; i < mostTicks && !world.game.over && !found; i++) {
@@ -72,6 +77,7 @@ export const readTopUp = (seated: SeatedMen, man: "Vince" | "Donnie", seed: numb
   const ids = new Set<string>();
   const rode = new Set<string>();
   let fromHand: boolean | null = null;
+  let saysEnd = false;
   const out: TopUpTick[] = [];
   const at = new THREE.Vector3();
   for (let n = 0; n <= ticks; n++) {
@@ -116,8 +122,9 @@ export const readTopUp = (seated: SeatedMen, man: "Vince" | "Donnie", seed: numb
       if (ofTopUp && part === "rides" && Math.hypot(p[0] - Number(t.data.mvFx), p[1] - Number(t.data.mvFy), p[2] - Number(t.data.mvFz)) < 0.001) row.atMade++;
       else if (ofTopUp && part === "rides" && knuckle) row.offHandMm = Math.max(row.offHandMm ?? 0, Math.hypot(p[0] - at.x, p[2] - at.z) * 1000);
       if (ofTopUp && fromHand !== true) {
-        const mv = stepsOnMove(world.things.list, t)?.move as { fromHand?: boolean } | undefined;
+        const mv = stepsOnMove(world.things.list, t)?.move as { fromHand?: boolean; actionUntil?: number } | undefined;
         if (mv) fromHand = mv.fromHand === true;
+        if (mv && typeof mv.actionUntil === "number") saysEnd = true;
       }
     }
     for (let i = 0; i < drawn.length; i++) for (let j = i + 1; j < drawn.length; j++) {
@@ -140,7 +147,7 @@ export const readTopUp = (seated: SeatedMen, man: "Vince" | "Donnie", seed: numb
     wasAt = nowAt;
     out.push(row);
   }
-  return { man, seed, tick: start, brought: ids.size, ticks: out, fromHand: fromHand === true };
+  return { man, seed, tick: start, brought: ids.size, ticks: out, fromHand: fromHand === true, saysEnd };
 };
 
 const flag = (name: string, or: string): string => {
@@ -149,12 +156,13 @@ const flag = (name: string, or: string): string => {
 };
 
 const main = async (): Promise<void> => {
-  const man = flag("man", "Donnie") as "Vince" | "Donnie", seed = Number(flag("seed", "1987")), nth = Number(flag("nth", "1")), ticks = Number(flag("ticks", "140"));
+  const man = flag("man", "Donnie") as "Sal" | "Vince" | "Donnie", seed = Number(flag("seed", "1987")), nth = Number(flag("nth", "1")), ticks = Number(flag("ticks", "140"));
   const read = await readTheList();
   const seated = await seatThree(flag("tier", "rough") as Tier);
   let off: (() => void) | null = null;
-  if (flag("giver", "page") === "reach") off = registerHandSteps(man, seated.reaches[man]!.giver as StepsGiver);
-  const r = readTopUp(seated, man, seed, nth, ticks);
+  if (man === "Sal") off = registerSalHandSteps(seated.men.Sal as never, config);
+  else if (flag("giver", "page") === "reach") off = registerHandSteps(man, seated.reaches[man]!.giver as StepsGiver);
+  const r = readTopUp(seated, man, seed, nth, ticks, 400_000, flag("preset", "night.first"));
   if (!r) { console.log(`${man} does not top up ${nth} time(s) in the night of seed ${seed}.`); process.exit(1); }
   console.log(`${man} tops up on tick ${r.tick} of the night of seed ${seed} (list ${String(read.said).slice(0, 40)}); ${r.brought} stacks of the top up seen; giver ${flag("giver", "page")}`);
   console.log("tick  hidden stands rides goes flies lies  through  off the hand mm  over the pile mm");

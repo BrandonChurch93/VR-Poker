@@ -151,6 +151,16 @@ Small additions to the slices, made while the engine was built. Nothing above ch
 - The address: `src/core/address.ts`, `readAddress(search, known)`; it returns the repaired values and the notes for the console.
 - A take of the game: `src/capture/worldtake.ts`, format `vr-poker-world-take`. `worldAt(take, t)` is the world `t` ticks into the take; drawing reads that and nothing else.
 
+### An action with a thing (B8051, Dec 15, 2026)
+
+The table may write `{what:"activity",cue,id,at,on,speed}` to the current tick's
+`things.happened` at the physical instant of an action. One start per action, not one
+per tick of a held pose. The thing's id, contact position, target (seat or thing id)
+and magnitude belong to the real interaction. The sound reads it in place. The game
+receives only the named table actions, not sound-only contacts. In particular a
+`pour.for` with a man's name goes through `pour_for` so his tell changes for the
+correct number of hands, never through a second generic `thing` as well.
+
 ## I. The page and the frame interface as built (Dec 2, 2026, 1:20 AM MT)
 
 - `window.vrPoker` has everything `kit/05-ARCHITECTURE.md` names: `ready`, `info`, `setFormat`, `setTier`, `setDiagnostic`, `setCaptions`, `loadTake`, `frame`, `still`, `setCamera`, `step`, `state`, `events`, `hands`. The Phase 0 extras stay (`png`, `reset`, `makeTake`, `measure`, `stats`), and two are new: `press(name)` gives a press on the next tick, `setAutoplay(on)` switches the made-up player.

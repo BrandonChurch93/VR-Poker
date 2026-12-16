@@ -16,6 +16,7 @@ import { ACTIONS, actionOf, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actio
 import { actionMarks, CHARACTERS, headBox, handPoints, isActing, isBusy, manSolids, marksNow, MEN, mouthPoint, mouthsAtRest } from "../src/scenes/sal/puppet/api";
 import { menSystems, playMenNight } from "../src/scenes/sal/puppet/night";
 import { IDLE_PLACES_WITHIN_M } from "../src/scenes/sal/puppet/system";
+import { ridesRest, underRide } from "../src/scenes/sal/puppet/rides";
 import { HEAD_CIRCLE_PX, HEIGHT_PX, NOT_IN_CONFIG, PICTURE_T } from "../src/scenes/sal/puppet/picture";
 import { LINE, placeOf, ROWS, SEATS, SEAT_HEIGHT_M } from "../src/scenes/table/layout";
 import { FAN, holdPointOf } from "../src/scenes/table/cards";
@@ -212,7 +213,8 @@ const readNight = (seed: number): Read => {
         }
         if (onStep) {
           if (s.lineId === null) settleAct(man, s, tick);
-          const pose = poseOf(s, tick, world.seed, CHARACTERS[man]);
+          // The pose the other folders are given (api.ts, manPose): his rest's while something drawn rides it.
+          const pose = poseOf(underRide(s as ManState), tick, world.seed, CHARACTERS[man]);
           const sig = signature(pose);
           hash.update(sig);
           still[man] = sig === lastSig[man] ? still[man] + 1 : 1;
@@ -266,7 +268,9 @@ const readNight = (seed: number): Read => {
             }
             // The same places as plain data on his slice, for the folders that read only the world: exact while he acts, near while he only idles.
             const off = (p: readonly number[] | undefined, q: readonly number[]) => (p === undefined ? 9 : Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]));
-            const idles = s.action === "idle";
+            // While something drawn rides his rest (src/scenes/sal/puppet/rides.ts) he idles under it: his places and
+            // the pose the other folders are given are his rest's.
+            const idles = s.action === "idle" || ridesRest(s as ManState);
             const W = IDLE_PLACES_WITHIN_M;
             for (const [what, d, within] of [
               ["head", off(s.head, pose.head), W.head],
@@ -282,7 +286,7 @@ const readNight = (seed: number): Read => {
           }
         } else if (tick < everyTickUntil) {
           // Between two puppet steps the pose is the pose of the step, number for number.
-          const sig = signature(poseOf(s, tick, world.seed, CHARACTERS[man]));
+          const sig = signature(poseOf(underRide(s as ManState), tick, world.seed, CHARACTERS[man]));
           // (The ticks before the first step of the night are held against each other.)
           if (stepSig[man] === undefined) stepSig[man] = sig;
           if (sig !== stepSig[man]) r.posesOffStep++;
@@ -450,7 +454,9 @@ describe("the men: every happening of the game has its action, inside the game's
       { action: "shuffle", from: "shuffle_started", to: ["deal_started"], seconds: paceSeconds.shuffle },
       // Rulings B112 and B133: his deal starts at `deal_done` (the cards have their names) and the round opens only after it.
       { action: "deal", from: "deal_done", to: ["betting_round_started"], seconds: paceSeconds.deal },
-      { action: "push the pot", from: "pot_ended", to: ["pot_pushed"], seconds: paceSeconds.potPush },
+      // The lead's B8045 (Dec 15, 2026): he pushes when the game pushes the pot (`pot_pushed`), with the money, and
+      // the hand does not end under his hands. (Before: from `pot_ended` to `pot_pushed`, ahead of the money.)
+      { action: "push the pot", from: "pot_pushed", to: ["hand_ended"], seconds: paceSeconds.potPush },
       // Ruling B931 (2): his gather starts at `hand_ended` (when the table gathers the cards) and finishes before the next hand's ante call.
       { action: "gather the cards", from: "hand_ended", to: ["ante_called", "night_ended"], seconds: paceSeconds.beforeAnteCall },
     ];
@@ -548,7 +554,7 @@ describe("the men: the table they act on, and the parts they stand in for", () =
         const files = shippedFiles("");
         expect(files).toEqual({ body: "assets/men/sal-body", head: "assets/men/sal-head" });
         for (const tier of ["film", "rough"]) for (const file of [files.body, files.head]) expect(existsSync(join(__dirname, "..", "public", `${file}.${tier}.glb`)), `public/${file}.${tier}.glb`).toBe(true);
-        expect(readFileSync(join(root, unit, "index.ts"), "utf8")).toContain("makeManSystem(SAL, { drawer: builtSal() })");
+        expect(readFileSync(join(root, unit, "index.ts"), "utf8")).toContain("makeManSystem(SAL, { drawer: builtSal(), rideSteps: wholeSteps })");
         continue;
       }
       for (const f of walk(join(root, unit))) {

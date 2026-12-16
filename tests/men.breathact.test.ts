@@ -29,7 +29,7 @@
 // row's first tick is printed beside (all that moves him), not held to a bar. Where the game's own laugh holds him
 // under the row, bar 5 holds what bars 1 and 2 cannot see on a tree without the act: that the laugh's clip is drawn.
 //
-// The read: night.first, seeds 1987, 2 and 3, the sound's list read (the page's nights), stepped whole to the
+// The read: night.first, seeds 1987, 6 and 13, the sound's list read (the page's nights), stepped whole to the
 // night's end; both tiers seated at once (rough with his reach, as the page; film without: two reaches are not
 // registered at once; the reach solves his right arm and moves neither bone read here); on every tick of the 48
 // from a saying's first tick he is drawn twice, without the act and then as the page draws him.
@@ -49,7 +49,9 @@ const CHEST_MOST_MM = 5;
 const HEAD_MOST_MM = 10;
 /** Ticks read from a saying's first tick: the row is 44 ticks (0.740 s); one step more. */
 const SPAN = 48;
-const SEEDS = [1987, 2, 3] as const;
+// B8049: D2.r04 belongs to Sal's Pride. Seeds 2 and 3 said it only as an
+// illegal extra laugh. Require actual performances on three complete nights.
+const SEEDS = [1987, 6, 13] as const;
 const TIERS = ["rough", "film"] as const;
 type Tier = (typeof TIERS)[number];
 const MS = 1000 / config.clock.tickHz;

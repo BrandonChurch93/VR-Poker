@@ -31,8 +31,13 @@ import { buildPrintPictures } from "./printpicture3d";
 import { buildBoomKeys } from "./boomkeys3d";
 import { buildUsesFx } from "./uses3d";
 import { placeRocketInList, shopRocketOf } from "./rocket";
-import { placeStuckInList, stuckDartsOf } from "./stuck";
-import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
+import { dartsHeldOf, placeDartsHeldInList, placeStuckInList, stuckDartsOf } from "./stuck";
+import { heldBallsOf, placeHeldBallsInList } from "./ballback";
+import { placeKeptInList } from "./kept";
+import { placePrintsOutInList, printsOutOf } from "./printout";
+import { vinceKeptOf } from "./vincekeeps";
+import { placeShownInList, shownOf } from "./showrows";
+import { boughtUidOf, drawnThings, MAX_DRAWN_THINGS, SHOP_MODEL_OF_KIND } from "./things";
 import { layDart } from "./dartlay";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
 
@@ -2534,6 +2539,16 @@ export const buildShopScene = (
     // A stuck dart is drawn where it stuck, by the shop's word alone (src/shop/stuck.ts).
     // The tick drawn is the last step's own (world.tick is one on): the shop's rows are stamped with theirs.
     placeStuckInList(list, stuckDartsOf(world), lastThings, world.tick - 1);
+    // A dart a man caught is drawn where he caught it while he holds it (src/shop/stuck.ts, DartHeld).
+    placeDartsHeldInList(list, dartsHeldOf(world), lastThings);
+    // A ball a man caught is drawn in his hand until he gives it back (src/shop/ballback.ts).
+    placeHeldBallsInList(list, heldBallsOf(world), lastThings, MAX_DRAWN_THINGS);
+    // A thing Vince took is drawn on its way to his hand and at its rest by him until he gives it back (src/shop/kept.ts).
+    placeKeptInList(list, vinceKeptOf(world), lastThings, world.tick - 1, MAX_DRAWN_THINGS);
+    // A print slides out of the camera before it lies where the table has it (src/shop/printout.ts).
+    placePrintsOutInList(list, printsOutOf(world), lastThings, world.tick - 1);
+    // The eighteen set out in rows that the table has not made: the shop's own models (src/shop/showrows.ts).
+    placeShownInList(list, shownOf(world), lastThings);
     let changed = false;
     let leftShadowShape = false;
     let leftStillShape = false;

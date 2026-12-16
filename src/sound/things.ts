@@ -78,7 +78,9 @@ export interface ThingSound {
 const TOPS = ["felt", "rail", "side table", "crate"] as const;
 const WOOD = ["rail", "side table", "crate"] as const;
 /** The small metal things of the table (the list's own words: "the lighter, or another small metal thing"). */
-const SMALL_METAL = ["lighter", "cigar_cutter", "bottle_opener"] as const;
+// A beer's cap (src/scenes/table/beer.ts makes one where the opener takes it off; three more lie by the case) is
+// "another small metal thing" by the list's own words: where it comes down it sounds as the opener does.
+const SMALL_METAL = ["lighter", "cigar_cutter", "bottle_opener", "cap"] as const;
 /** The things heavy enough to shift the bottles of the beer case when they meet it (a peanut, a die, a card, a bill are not). */
 const HEAVY = ["glass", "whiskey_bottle", "beer_bottle", "ashtray", "cigar_box", "peanut_bowl", "keys", "camera", "boombox"] as const;
 
@@ -105,6 +107,14 @@ export const THING_SOUNDS: readonly ThingSound[] = [
   // The bottles. "The bottle set down"; "a beer bottle set down".
   { what: "landed", kinds: ["whiskey_bottle"], on: TOPS, standing: true, id: "bottle.down", once: 0.5 },
   { what: "landed", kinds: ["beer_bottle"], on: TOPS, standing: true, id: "beer.down", once: 0.5 },
+  // A glass or a bottle in the player's hand brought down on the rail (the table's row "struck", on "rail":
+  // src/scenes/table/queries.ts, readStruck; slower than its STRUCK.minSpeed the table says none). The same two
+  // bodies meet as when that thing is set down on the rail, so it sounds as its coming down on the rail does, and
+  // within `once` of it the set-down that follows is the same one sound. Every other kind struck there is silent
+  // here (the roll of quarters is the shop's own: src/shop/hears.ts). The sound builder's call, Dec 15, 2026.
+  { what: "struck", kinds: ["glass"], on: ["rail"], id: "glass.down_wood", once: 0.5 },
+  { what: "struck", kinds: ["whiskey_bottle"], on: ["rail"], id: "bottle.down", once: 0.5 },
+  { what: "struck", kinds: ["beer_bottle"], on: ["rail"], id: "beer.down", once: 0.5 },
   // The car keys. "Landing on paper money on felt"; "keys picked up, shaken or dropped on the floor".
   { what: "landed", kinds: ["keys"], on: ["felt"], id: "keys.drop", once: 0.5 },
   { what: "landed", kinds: ["keys"], on: ["floor"], id: "keys.handle", once: 1.5 },
@@ -135,11 +145,12 @@ const thingOf = (list: readonly Thing[], id: string): Thing | undefined => {
 };
 
 /** Does the log hold a row of this sound that started inside the last `ticks` ticks. Read from the end; the log is in tick order. */
-const soundedWithin = (events: readonly SoundEvent[], id: string, tick: number, ticks: number): boolean => {
+const soundedWithin = (events: readonly SoundEvent[], id: string, tick: number, ticks: number, placedOnly = false): boolean => {
   for (let i = events.length - 1; i >= 0; i--) {
     const e = events[i]!;
     if (e.tick <= tick - ticks) return false;
-    if (e.id === id && e.action === "play" && e.tick <= tick) return true;
+    // `placedOnly`: only a row with a place of its own and no named source (a thing's or a hand's, not a seat's).
+    if (e.id === id && e.action === "play" && e.tick <= tick && (!placedOnly || (e.source === null && e.at !== null))) return true;
   }
   return false;
 };
@@ -154,13 +165,25 @@ export const soundsOfThings = (world: Readonly<World>, tickHz: number, table: re
   const rows = world.things?.happened;
   if (!table.length || !Array.isArray(rows) || !rows.length) return out;
   const list = world.things.list;
+  let broke: Set<string> | null = null;
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i] as { what?: unknown; cue?: unknown; id?: unknown };
+    if (r.what === "activity" && typeof r.cue === "string" && r.cue.endsWith(".smash") && typeof r.id === "string") (broke ??= new Set()).add(r.id);
+  }
   for (let i = 0; i < rows.length; i++) {
     const h = rows[i]!;
     // A thing that comes to rest at the end of a way (a card dealt, a bet pushed) is said "landed" with speed 0: not a landing.
     if ((h.what === "landed" || h.what === "hit") && !(h.speed > 0)) continue;
+    // A thing the table says broke on this tick (an action whose cue ends ".smash": the lead's B8051) sounds its
+    // break alone (stepActivities): its landing is not also "a tumbler lands without breaking".
+    if (broke !== null && (broke.has(h.id) || broke.has(h.on))) continue;
     const thing = thingOf(list, h.id);
     if (!thing) continue;
     const met = thingOf(list, h.on);
+    // What is left of a thing the table broke (`data.broken`, src/scenes/table/things.ts; whole again when it comes
+    // back) is not a tumbler or a bottle that lands or is set down: the list holds no take of broken glass moving, so
+    // it is silent, and so is a thing that meets it.
+    if (thing.data?.broken === true || met?.data?.broken === true) continue;
     for (const row of table) {
       if (row.what !== h.what) continue;
       if (row.onKinds) {
@@ -208,6 +231,38 @@ export const takenFromTheBowl = (world: Readonly<World>): ThingSounding[] => {
   return out;
 };
 
+// ---- the player's knuckles on the table ----
+
+/**
+ * THE PLAYER'S OWN KNOCK (the table's row "knock": src/scenes/table/queries.ts, knockAt; its id is the hand,
+ * "hand:left" or "hand:right", its place the point struck, on "felt" or "rail"). The list's row table.knock is "the
+ * player's or a man's knuckles ... on the table" (sound/sounds.json): the knuckles sound where and when they land,
+ * whether or not the game takes the knock as a move. `once`: a kept piece holds its raps already, so a second strike
+ * inside it starts no second one. `moveSeconds`: the game's own knock of the player's seat (a check, or keeping all
+ * five) that comes this soon after his knuckles sounded is that same knock and sounds no second time (the move goes
+ * out when the hand has come up again, within the hands' `tapLiftSeconds`, 0.5 s: src/hands/tuning.ts;
+ * tests/sound.handknock.test.ts holds this number over theirs). The sound builder's call, Dec 15, 2026.
+ */
+export const HAND_KNOCK = { id: "table.knock", once: 0.5, moveSeconds: 0.6 } as const;
+
+/** The player's knocks of this tick that sound, by HAND_KNOCK. Pure: it reads the world and writes nothing. */
+export const knocksOfHands = (world: Readonly<World>, tickHz: number): ThingSounding[] => {
+  const out: ThingSounding[] = [];
+  const rows = world.things?.happened;
+  if (!Array.isArray(rows)) return out;
+  for (let i = 0; i < rows.length; i++) {
+    const h = rows[i]!;
+    if (h.what !== "knock" || typeof h.id !== "string" || !h.id.startsWith("hand:")) continue;
+    if (out.length > 0 || soundedWithin(world.sound.events, HAND_KNOCK.id, world.tick, Math.round(HAND_KNOCK.once * tickHz), true)) break;
+    out.push({ id: HAND_KNOCK.id, at: [h.at[0], h.at[1], h.at[2]], speed: h.speed > 0 ? h.speed : null });
+  }
+  return out;
+};
+
+/** Did the player's own knuckles sound (a row of knocksOfHands: a place and no named source) inside HAND_KNOCK.moveSeconds before this tick, or on it. */
+export const handKnockHeard = (world: Readonly<World>, tickHz: number): boolean =>
+  soundedWithin(world.sound.events, HAND_KNOCK.id, world.tick, Math.round(HAND_KNOCK.moveSeconds * tickHz) + 1, true);
+
 /** Called once a tick by the sound system, after the things have stepped. Returns the rows it wrote. */
 export const stepThings = (world: World, ctx: Ctx, table: readonly ThingSound[] = THING_SOUNDS): SoundEvent[] => {
   const written: SoundEvent[] = [];
@@ -220,6 +275,10 @@ export const stepThings = (world: World, ctx: Ctx, table: readonly ThingSound[] 
   if (table === THING_SOUNDS) {
     for (const s of takenFromTheBowl(world)) {
       const row = sounding(world, ctx, { id: "peanut.bowl", at: s.at });
+      if (row) written.push(row);
+    }
+    for (const s of knocksOfHands(world, ctx.clock.tickHz)) {
+      const row = sounding(world, ctx, s.speed === null ? { id: s.id, at: s.at } : { id: s.id, at: s.at, speed: s.speed });
       if (row) written.push(row);
     }
   }
@@ -292,4 +351,306 @@ export const stepLighter = (world: World, ctx: Ctx): SoundEvent | null => {
     if (!blasting) sounding(world, ctx, { id: "lighter.close", source: flameWasAt.get(log) ?? "seat:You" });
   }
   return struck;
+};
+
+// ---- the pour ----
+
+/** The key of the stream's loop: one looped voice, stopped by a stop row under this key. */
+export const POUR_KEY = "pour.stream";
+/** The bottles that pour ("the bottle mouth"; a beer's drink is counted, poured and spilt as the whiskey's is: src/scenes/table/glass.ts). */
+export const POURING_KINDS: readonly string[] = ["whiskey_bottle", "beer_bottle"];
+/**
+ * Starting numbers of the sound builder's (Dec 15, 2026), the lead's to move. `holdSeconds`: the stream runs on for
+ * so long after the table's last "spill" row of the held bottle, so that a wrist that stops for a few ticks is one
+ * pour (MEASURED: a bottle 0.4 full tipped over 4 s loses it in 27 rows on 27 ticks running). `fadeSeconds`: the
+ * loop comes up and goes down over so long.
+ */
+export const POUR = { holdSeconds: 0.25, fadeSeconds: 0.05 } as const;
+
+/** The tick and the source of the last "spill" row of a bottle in a hand, by the log the stream is written in. */
+const pouredLast = new WeakMap<object, { tick: number; source: string }>();
+
+/** Is the bottle at the player's mouth on this tick (the table's `data.sipTick`: what leaves it is drunk, not poured)? */
+const drunkNow = (t: Thing, tick: number): boolean => t.data?.sipTick === tick;
+
+/**
+ * The bottle in a hand of the player that pours on this tick, or null. Pure. Two things of the table say it: a
+ * "spill" row (the bottle's level fell: it was leant further), and `data.pourTick` of the bottle (drink left its
+ * mouth on this tick: src/scenes/table/pour.ts, since Dec 15, 2026; at a lean held still the level falls once and
+ * the drink runs on for seconds, MEASURED 15 ticks of stream over a pour of 480). A bottle he drinks from is not
+ * pouring: the list has no row of drinking.
+ */
+export const pouringNow = (world: Readonly<World>): Thing | null => {
+  const rows = world.things?.happened;
+  const list = world.things?.list;
+  if (!Array.isArray(rows) || !Array.isArray(list)) return null;
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row || row.what !== "spill" || typeof row.id !== "string") continue;
+    const t = thingOf(list, row.id);
+    if (t && POURING_KINDS.includes(t.kind) && held(t) && !drunkNow(t, world.tick)) return t;
+  }
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i]!;
+    if (t.data?.pourTick === world.tick && POURING_KINDS.includes(t.kind) && held(t) && !drunkNow(t, world.tick)) return t;
+  }
+  return null;
+};
+
+/**
+ * Called once a tick by the sound system, after the things have stepped. "While the player holds the bottle
+ * tipped": the stream's loop from the first tick the table says a bottle in his hand lost drink until
+ * POUR.holdSeconds after the last such tick; then the stop row, and "the pour stops" (pour.end) from the same
+ * bottle. The air going back into the bottle, a glass run over and a short pour are the table's actions (pour.glug,
+ * pour.overflow, pour.short: stepActivities below). A short pour is its own end: on the tick the table says it, a
+ * stream that no longer runs is stopped with no pour.end (the sound builder's call, Dec 15, 2026; the lead may rule
+ * otherwise). A stream that still runs then (it misses the glass) goes on and ends as any other.
+ */
+export const stepPour = (world: World, ctx: Ctx): void => {
+  const log = world.sound.events;
+  const bottle = pouringNow(world);
+  if (bottle) {
+    const source = `thing:${bottle.id}`;
+    pouredLast.set(log, { tick: world.tick, source });
+    if (!isSounding(world, POUR_KEY)) sounding(world, ctx, { id: "pour.stream", key: POUR_KEY, source, force: 1, fadeTicks: Math.max(1, Math.round(POUR.fadeSeconds * ctx.clock.tickHz)) });
+    return;
+  }
+  if (!isSounding(world, POUR_KEY)) return;
+  const last = pouredLast.get(log);
+  // The table says a short pour on this tick: the stream stops, and "a short pour" (pour.short, by stepActivities) is
+  // its end; no pour.end beside it, so that one pour does not end twice.
+  const rows = world.things?.happened as readonly unknown[] | undefined;
+  if (Array.isArray(rows) && rows.some((h) => cueOf(h) === "pour.short")) return void quiet(world, ctx, POUR_KEY, POUR.fadeSeconds);
+  if (last && world.tick - last.tick < Math.round(POUR.holdSeconds * ctx.clock.tickHz)) return;
+  quiet(world, ctx, POUR_KEY, POUR.fadeSeconds);
+  sounding(world, ctx, { id: "pour.end", source: last?.source ?? "seat:You" });
+};
+
+// ---- a thing taken up, and the dice shaken in the hand ----
+
+/**
+ * Starting numbers of the sound builder's (Dec 15, 2026), the lead's to move; the first three are the shop's for
+ * its can (NOISE of src/shop/hears.ts). "Dice shaken in the hand": a die in a hand of the player turns back
+ * `turns` times, each at `speedMps` or faster, within `windowSeconds`; not again for `restSeconds` (a piece is 1.2 s
+ * of dice in a closed hand).
+ */
+export const DICE_SHAKE = { speedMps: 0.9, turns: 3, windowSeconds: 0.7, restSeconds: 1.2 } as const;
+
+interface HandMemory {
+  /** The ranking cards that are up: a hand took each and it has not come to rest on the table since. */
+  cards: Set<string>;
+  /** Each die in a hand: where it was, the way it last went fast, the ticks of its turns. */
+  dice: Map<string, { p: Vec3; way: Vec3 | null; turns: number[] }>;
+  /** The tick the dice last sounded shaken. */
+  shookAt: number;
+}
+const handMemory = new WeakMap<object, HandMemory>();
+
+/**
+ * Called once a tick by the sound system, after the things have stepped. Writes "the worn ranking card picked up or
+ * put down" (card.ranking) on the tick a hand of the player takes it and on the tick it is at rest on the table
+ * again (the table says no "landed" for it: let go, it goes home along a path, MEASURED Dec 15, 2026; on the floor
+ * it is not put down), and "dice shaken in the hand" (dice.shake) by DICE_SHAKE. Returns the rows it wrote.
+ */
+export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
+  const written: SoundEvent[] = [];
+  const log = world.sound.events;
+  let mem = handMemory.get(log);
+  if (!mem) handMemory.set(log, (mem = { cards: new Set(), dice: new Map(), shookAt: -Infinity }));
+  const list = world.things?.list;
+  if (!Array.isArray(list)) return written;
+  const hz = ctx.clock.tickHz;
+  const dice = new Set<string>();
+  let shaken: Thing | null = null;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || typeof t !== "object" || typeof t.id !== "string") continue;
+    if (t.kind === "ranking_card") {
+      const up = mem.cards.has(t.id);
+      const inHand = t.heldBy === "left" || t.heldBy === "right";
+      const down = !inHand && t.where === "table" && t.data?.path !== true;
+      if (t.where === "away") mem.cards.delete(t.id);
+      else if ((inHand && !up) || (down && up)) {
+        if (down) mem.cards.delete(t.id);
+        else mem.cards.add(t.id);
+        const row = sounding(world, ctx, { id: "card.ranking", source: `thing:${t.id}` });
+        if (row) written.push(row);
+      }
+      continue;
+    }
+    if (t.where === "away" || !held(t)) continue;
+    if (!Array.isArray(t.p) || t.p.length < 3 || !Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) continue;
+    if (t.kind === "die") {
+      dice.add(t.id);
+      const was = mem.dice.get(t.id);
+      if (!was) {
+        mem.dice.set(t.id, { p: [t.p[0], t.p[1], t.p[2]], way: null, turns: [] });
+        continue;
+      }
+      const v: Vec3 = [(t.p[0] - was.p[0]) * hz, (t.p[1] - was.p[1]) * hz, (t.p[2] - was.p[2]) * hz];
+      was.p = [t.p[0], t.p[1], t.p[2]];
+      if (Math.hypot(v[0], v[1], v[2]) < DICE_SHAKE.speedMps) continue;
+      if (was.way && v[0] * was.way[0] + v[1] * was.way[1] + v[2] * was.way[2] < 0) {
+        was.turns.push(world.tick);
+        while (was.turns.length > 0 && world.tick - was.turns[0]! > DICE_SHAKE.windowSeconds * hz) was.turns.shift();
+        if (was.turns.length >= DICE_SHAKE.turns) {
+          was.turns.length = 0;
+          shaken ??= t;
+        }
+      }
+      was.way = v;
+    }
+  }
+  for (const id of mem.dice.keys()) if (!dice.has(id)) mem.dice.delete(id);
+  if (shaken && world.tick - mem.shookAt >= DICE_SHAKE.restSeconds * hz) {
+    mem.shookAt = world.tick;
+    const row = sounding(world, ctx, { id: "dice.shake", source: `thing:${shaken.id}` });
+    if (row) written.push(row);
+  }
+  return written;
+};
+
+// ---- the table's actions (the lead's B8051, Dec 15, 2026; src/core/CONTRACT.md, "An action with a thing") ----
+// The table may write `{ what: "activity", cue, id, at, on, speed }` to world.things.happened at the physical
+// instant of an action, one row an action. The sound listens only: it reads the row on its tick and writes the
+// bought sound ACTIVITY_SOUNDS names for the cue, at the row's place. It builds no action and writes nothing of
+// the table's. `what` and `cue` are read BY NAME off the row, so that this file holds on a tree whose
+// src/core/world.ts does not yet have them (the contract is the lead's edf502d7, on its own line).
+
+/** One line of what an action of the table sounds like. */
+export interface ActivitySound {
+  /** The row's `cue`. */
+  cue: string;
+  /** Only when the row's thing (`id`) is of one of these kinds. Left out: any thing. */
+  kinds?: readonly string[];
+  /** A sound id of sound/sounds.json: an existing take, none bought for this. */
+  id: string;
+  /** The row's `speed` is how fast two things met, in metres a second: the force is read from it. Else plain force. */
+  bySpeed?: true;
+  /** Not again within so many seconds of the last row of this sound in the log, whoever wrote it. */
+  once?: number;
+}
+
+/**
+ * The first line that fits sounds; a cue with no line is silent and is counted (`unheardActivities`).
+ * The list's own `when` beside each:
+ *   pour.glug       "over the stream, as air goes back into the bottle": once as real drink goes into a glass from a
+ *                   bottle (the table says pour.own or pour.for when 0.03 l has gone in). The stream itself and its
+ *                   end sound already, off the table's "spill" rows (stepPour): no second sound is laid on them.
+ *   pour.overflow   "the glass runs over".
+ *   glass.clink     "two glasses touch": the same sound the table's "hit" of two glasses has; `once` holds the two
+ *                   to one when the table says both of one touch.
+ *   glass.smash, bottle.smash, beer.smash   "a tumbler breaks", "the whiskey bottle breaks", "a beer bottle breaks":
+ *                   a bottle's break is read by the kind of the thing that broke.
+ *   beer.cap        "the cap comes off". beer.crate "a bottle is pulled from the case".
+ *   cigar.cut, cigar.light, peanut.crack, chair.scrape, lighter.open, lighter.miss: the cue is the sound's own name,
+ *                   for the unit that builds the action to say.
+ */
+export const ACTIVITY_SOUNDS: readonly ActivitySound[] = [
+  { cue: "pour.own", kinds: POURING_KINDS, id: "pour.glug" },
+  { cue: "pour.for", kinds: POURING_KINDS, id: "pour.glug" },
+  { cue: "pour.overfill", id: "pour.overflow", once: 1 },
+  { cue: "glass.clink", id: "glass.clink", bySpeed: true, once: 0.3 },
+  { cue: "glass.smash", id: "glass.smash" },
+  { cue: "bottle.smash", kinds: ["beer_bottle"], id: "beer.smash" },
+  { cue: "bottle.smash", id: "bottle.smash" },
+  { cue: "beer.smash", id: "beer.smash" },
+  { cue: "beer.pop", id: "beer.cap" },
+  { cue: "beer.take", id: "beer.crate", once: 1 },
+  { cue: "cigar.cut", id: "cigar.cut" },
+  { cue: "cigar.light", id: "cigar.light" },
+  { cue: "peanut.crack", id: "peanut.crack" },
+  // A short pour (src/scenes/table/pour.ts; the lead's B8124): the take is the pour's own end, so stepPour stops the
+  // stream on that tick and writes no pour.end.
+  { cue: "pour.short", id: "pour.short" },
+  { cue: "chair.scrape", id: "chair.scrape" },
+  // Vince's own bowl come down on the felt and pushed to the player (script E4.08; the lead's B8226; the table's
+  // src/scenes/table/vincebowl.ts says the row once, on the tick it really slides, and not when he holds it out).
+  // The list: "an object pushed across felt and let go: a soft drag and stop". The shop's own slide of a bought
+  // thing (src/shop/buying.ts, source "Sal") is another event and is not this line.
+  { cue: "shop.slide", id: "shop.slide" },
+  { cue: "lighter.open", id: "lighter.open" },
+  { cue: "lighter.miss", id: "lighter.miss" },
+];
+
+/**
+ * The cues the table has named that the list holds NO take for (sound/sounds.json, read Dec 15, 2026): silent, and
+ * said so here, so that a silence is a known one. No take is bought and none is borrowed from another row.
+ */
+export const ACTIVITY_SILENT: Readonly<Record<string, string>> = {
+  sip: "the list has no row of a man or the player drinking: no swallow, no sip",
+  "drink.bottle": "the same: no row of drinking from the bottle",
+  "beer.drink": "the same: no row of drinking a beer",
+  "glass.up": "a glass raised touches nothing; the clink is its own cue",
+  "beer.struggle": "the list has the cap coming off (beer.cap) and no row of a cap that will not",
+  "bottle.pickup": "the list has a bottle set down (bottle.down, beer.down) and no row of one taken up",
+  // The table's src/scenes/table/dice.ts says it once a throw, on the tick a thrown die comes to lie.
+  "die.rest": "a die that has come to lie makes no sound: its roll and its landing are heard as it lands (dice.roll, dice.floor)",
+};
+
+/** The cues heard that no line and no silence names, by the log they would have been written in: for a test or a report to read. */
+const unheard = new WeakMap<object, Map<string, number>>();
+export const unheardActivities = (world: Readonly<World>): ReadonlyMap<string, number> => unheard.get(world.sound.events) ?? new Map();
+
+/** The row's cue when the row is an action of the table, else null. Read by name (see the head of this part). */
+export const cueOf = (row: unknown): string | null => {
+  if (!row || typeof row !== "object") return null;
+  const r = row as { what?: unknown; cue?: unknown };
+  return r.what === "activity" && typeof r.cue === "string" && r.cue.length > 0 ? r.cue : null;
+};
+
+/** The line an action sounds by: the first of the table given whose cue and kinds fit. Pure. */
+export const soundOfActivity = (cue: string, kind: string | undefined, table: readonly ActivitySound[] = ACTIVITY_SOUNDS): ActivitySound | null => {
+  for (const line of table) if (line.cue === cue && (!line.kinds || (kind !== undefined && line.kinds.includes(kind)))) return line;
+  return null;
+};
+
+/**
+ * Called once a tick by the sound system, after stepThings (so that a touch the table said both ways is one
+ * sound). Returns the rows it wrote.
+ */
+export const stepActivities = (world: World, ctx: Ctx, table: readonly ActivitySound[] = ACTIVITY_SOUNDS): SoundEvent[] => {
+  const written: SoundEvent[] = [];
+  const rows = world.things?.happened as readonly unknown[] | undefined;
+  if (!Array.isArray(rows) || !rows.length) return written;
+  const list = Array.isArray(world.things.list) ? world.things.list : [];
+  for (let i = 0; i < rows.length; i++) {
+    const cue = cueOf(rows[i]);
+    if (cue === null) continue;
+    const h = rows[i] as { id?: unknown; at?: unknown; speed?: unknown };
+    const thing = typeof h.id === "string" ? thingOf(list, h.id) : undefined;
+    const line = soundOfActivity(cue, thing?.kind, table);
+    if (!line) {
+      if (!(cue in ACTIVITY_SILENT)) {
+        let seen = unheard.get(world.sound.events);
+        if (!seen) unheard.set(world.sound.events, (seen = new Map()));
+        seen.set(cue, (seen.get(cue) ?? 0) + 1);
+      }
+      continue;
+    }
+    if (line.once !== undefined && soundedWithin(world.sound.events, line.id, world.tick, Math.round(line.once * ctx.clock.tickHz))) continue;
+    const at = h.at;
+    const placed = Array.isArray(at) && at.length >= 3 && Number.isFinite(at[0]) && Number.isFinite(at[1]) && Number.isFinite(at[2]);
+    // No place on the row (a made-up row): at the thing, else at the player's seat.
+    const where = placed ? { at: [at[0], at[1], at[2]] as Vec3 } : { source: thing ? `thing:${thing.id}` : "seat:You" };
+    const speed = line.bySpeed && typeof h.speed === "number" && h.speed > 0 ? { speed: h.speed } : {};
+    const row = sounding(world, ctx, { id: line.id, ...where, ...speed });
+    if (row) written.push(row);
+  }
+  return written;
+};
+
+// ---- the chair as the player gets up (the lead's B8050, Dec 15, 2026: "chair scrape on actual leave or movement") ----
+
+/**
+ * Called once a tick by the sound system, after the game has stepped. The game says `player_left` on the tick the
+ * player leaves the table ("Leave the table" on the watch): his chair goes back. The list: "a chair is shoved a few
+ * inches". One row, at his seat, at plain force. (A chair that a unit moves says the action `chair.scrape` itself:
+ * ACTIVITY_SOUNDS.) Returns the row it wrote, or null.
+ */
+export const stepLeft = (world: World, ctx: Ctx): SoundEvent | null => {
+  const rows = world.game?.happenings as readonly { kind?: unknown }[] | undefined;
+  if (!Array.isArray(rows)) return null;
+  for (let i = 0; i < rows.length; i++) if (rows[i]?.kind === "player_left") return sounding(world, ctx, { id: "chair.scrape", source: "seat:You" }) ?? null;
+  return null;
 };

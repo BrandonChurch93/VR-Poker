@@ -19,6 +19,65 @@ npx vite          # the page, served from the source; open the address it prints
 
 The page opens on the first view and waits for "Sit down". The mouse hands play in a desktop browser; a headset is asked for from the same press where the browser has one.
 
+## Play
+
+STATED by the files the page itself reads: `src/copy.ts` (`howTo`, the page's "How to play"), `src/hands/mouse-keys.json` (the mouse hands and their keys) and `src/main.ts` (`moveOf`, the keys beside the hands). Press "Sit down" first; no key does anything before that.
+
+The moves, by your two hands:
+
+| Move | How |
+| --- | --- |
+| Ante | Push one stack past the line. |
+| Look | Pick up your five cards. They come up as a fan. |
+| Check | Knock on the table. |
+| Bet, call or raise | Push stacks past the line. |
+| Fold | Toss your cards past the line, or lay them face down there. |
+| Draw | Slide the cards you do not want, face down, toward Sal. To keep all five, knock. |
+| Show | Lay your cards face up, or turn the fan to the men. |
+
+At a desktop, the mouse hands:
+
+<!-- keys:begin (made by node tools/lib/keys-table.mjs --write from src/hands/mouse-keys.json; do not edit by hand) -->
+| Mouse or key | What it does |
+| --- | --- |
+| Move the mouse | The hand goes to what the mouse points to. |
+| Press on a thing | The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). A press on the peanuts in the bowl takes one peanut, F eats it; a press on the bowl's rim takes the bowl. |
+| Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold. |
+| Wheel | Lifts and lowers what the hand holds. |
+| Shift and wheel | Turns what the hand holds: face down, facing you, facing the men, face up. |
+| Drag on empty space | Looks around from the seat. |
+| Tab or Q | Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. |
+| Space or K | Knocks on the felt with a free hand: check, or keep all five. |
+| F | Turns what the hand holds, as Shift and wheel does. To show your hand at the end: take your cards and press F twice, so they face the men. |
+| Up arrow | Lifts what the hand holds, as the wheel does. |
+| Down arrow | Lowers what the hand holds. |
+| Hold T | Tips what the hand holds: a bottle pours where the mouse points. Turned to you (F), a glass or a bottle is at your mouth and T drinks from it; a peanut there is eaten. |
+| Hold E | Leans you toward what the mouse points at, up to 0.45 m: a press then takes what lies up to about 1 m from your shoulder (the bottle, the pot, what lies before Vince and Donnie; not Sal's side of the table). Let go and you sit back with what you took. |
+| W | Brings the watch up, and down again. W, then H, opens the help; with it open, hold L to leave the table. |
+| H | With the watch up: presses it. The help opens or closes. |
+| Hold R | With the help open: Set my seat again. Hold for a second. |
+| Hold L | With the help open: Leave the table. Hold for a second. |
+<!-- keys:end -->
+
+A first hand at a desktop, by the mouse hands alone. None of the keys beside the hands is used. Each step names what tells a new player to do it: Sal's own lines of the first night (`E2.01` to `E2.04` in `script/lines.json`), the help card on the watch and the table above.
+
+1. Sit down. Sal asks for the ante (`E2.01`: "See the line on the felt? Push one stack past it."): press on one of your stacks, keep the button down, carry it past the line of stitches, let go.
+2. Press on your five cards: they come up as a fan. `F` turns the faces to you.
+3. Your turn before the draw (`E2.02`: "Knock on the table to check. Push a stack past the line to bet."): `Space` knocks, which checks. A stack carried past the line bets. Later (`E2.03`: "One stack to call, two to raise. Or toss your cards in to fold."): stacks past the line call or raise; the cards let go past the line fold.
+4. The draw (`E2.04`: "Pinch the cards you don't want and slide 'em to me, up to three. Love 'em all, keep 'em all."): `Space` keeps all five. To give cards up: take the fan, press `Tab`, and with the other hand press on a card of the fan, carry it past the line and let go; once for each card, three at most. Then `Tab` back, a press, and let go over your side of the felt to lay the fan down.
+5. The show (Sal: "Show 'em."; the help card: "Show: lay cards up"): `F` until the faces are up, then let the cards go on the felt.
+6. To leave (the help card: "Leave the table", "Hold for a second"): `W` brings the watch up, `H` opens the help, hold `L` for a second.
+
+What no man and no card at the table says, so a new player has it only from the page's "How to play": that a knock keeps all five at the draw (the help card says "Draw: up to 3 to Sal"), how a mouse hand takes one card out of the fan (`Tab`), and the keys of the watch (`W`, `H`, hold `L`).
+
+At 1280 x 720 the felt nearest you (nearer than about 0.42 m from the table's middle, your own row at the picture's lower edge) is under the picture: drag on empty space to look down before you point there. A press outside the picture is no input.
+
+Keys beside the hands, for now (the page's own note says "For now"): `A` ante or call, `B` bet or raise, `1` to `5` mark cards, `D` draw the marked cards (with none marked: knock), `S` show, `Y` stake the keys. The backquote key shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
+
+Help at the table: press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.
+
+In a headset: sit down, then use your own hands or the controllers; the table comes to your reach. That is what the page says. Where the browser refuses the headset session, the seated page says "The headset session did not start; the game plays on the page." and the night is played there with mouse hands; the page offers no link out of that. Nobody in the build has played it in a real headset: UNKNOWN (the last section). The controllers are a stand-in in the register (`hands.controllers`).
+
 ## Build
 
 ```bash
@@ -56,6 +115,11 @@ npm run compare -- --frame FRAME.png --key V1
 npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
 node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
+node tools/visitor.mjs --seed 1987 --hand 1 --moves swap   # the same visit with other moves of kit/02 (two-at-ante, early, short, raise, swap, fold): what the game said to each, and the lines that taught it
+node tools/refusal.mjs                # a browser that refuses the headset session (a stand-in navigator.xr): the seated page's one sentence, no link, the night by mouse hands; a real headset's refusal is NOT MEASURED
+node tools/returning.mjs              # the second visit: what the page keeps in the browser's storage and how Sal greets by it, seven states of the storage
+node tools/lib/keys-table.mjs --check # the mouse hands' table above against src/hands/mouse-keys.json; --write makes it again
+node tools/controls.mjs               # the player's other doings by real pointer and keys (glass, bottle, dice, lighter, watch, a look away): what the hand took, what the table and the game heard
 node tools/nightsheet.mjs --seed 1987 # sheets of frames from one whole scripted night, a frame a minute of the game's time
 node tools/fit.mjs --from CLIP.mp4    # a copy of a clip under repo.maxFileMb (50 MB): the picture encoded again, every frame and the sound kept
 node tools/keyimages.mjs             # one comparison image for each of the 14 keys at the kit's judged view, film tier; --keep-in out/gates/compare keeps them where the gates read; MADE or NOT MADE, never PASS
@@ -101,6 +165,27 @@ Besides the kit's nine, the page reads `mode` (`?mode=capture`, also `live` and 
 
 ## What is MEASURED and what is UNKNOWN
 
+MEASURED on throwaway merges of the stage with the hands' and the lead's gameplay branches (never pushed; the builds were served from this machine, not the live address), a headless Chrome at 1280 x 720 drawing in software, real mouse and key events, Dec 15, 2026. Records: `tools/lib/gate-runs/0b23c81f2/` and `tools/lib/gate-runs/5a696d0aa/`.
+
+- `node tools/visitor.mjs --seed 1987 --hand 1 --moves swap` on 0b23c81f2: exit 0 in 13 min 30 s, 0 page errors. From the first view: "Sit down" by a real click, ante by one stack, check by Space, two cards given up (the game: cards_swapped 2), the fan laid again 20 ticks after the button's up, call by two stacks, show, the showdown won, hand 2 begun, the help by W and H, leaving by L held. Keys: Space, F, Tab, W, H, L; none of the keys beside the hands. Every button down was on the picture (`canvas#view`), read before it was pressed.
+- `node tools/controls.mjs --only watch` on 0b23c81f2: exit 0. H opens the help; an H one second later does not close it, an H five seconds after that does (the press is taken only by a hand at rest).
+- `node tools/controls.mjs --only lean-bottle,watch` on 5a696d0aa: exit 0. A press on the whiskey bottle from the seat took nothing; with E held the player leaned 0.23 m and the press took it; F brought it 0.23 m from the head, T held tipped it (the table said spill), the game heard `thing_done drink.bottle`.
+- `node tools/refusal.mjs` on 5a696d0aa: exit 0. A stand-in `navigator.xr` refused `immersive-vr` with NotAllowedError: the visitor is seated, the page says "The headset session did not start; the game plays on the page.", shows no link and no button, and a real press took his glass. A real headset's refusal is NOT MEASURED.
+- `node tools/returning.mjs` on 5a696d0aa: exit 1. The seven states of the storage each read as kit/11 section 5 says (first night E1.m01, a second night E3.m01, after going bust B12.m06; a broken, another version's or a refused storage: a first night), 0 page errors. The written half (a night played to its end, then the page opened again) is NOT MEASURED: the tool's own wait ran out.
+- `node tools/visitor.mjs --seed 1987 --hand 2 --moves two-at-ante,early,short,raise,swap,fold` on 5a696d0aa: exit 1 by the tool's own fault (it pressed under the picture; mended since). Before that, four moves as kit/02 says: two stacks at the ante count as one, a knock out of turn is refused, one stack is a bet, two cards are swapped. `short` and `fold` were NOT RUN.
+
+MEASURED on the joined top 08d54891 (this branch's merge of it, 73a18e351, and the commits on it up to ee91b2026, which change what the page reports and no rule of the game), in a headless browser that draws in software, on Dec 15, 2026. Records: `tools/lib/gate-runs/08d54891/`.
+
+- `npx tsc --noEmit`: exit 0. `node tools/hostcheck.mjs --strict`: exit 0, 14 of 14 lines pass. The site is 3,915 files, 283.06 MB (the budget is 400 MB); the first load is 4 files, 4.91 MB (the budget is 25 MB).
+- `node tools/visitor.mjs --seed 1987`: exit 0. "Sit down" by a real click, one whole hand by mouse hands (ante, check, keep all five, call, show), the help on the watch, leaving; the money held; 0 page errors.
+- `npx tsx tools/lib/gate-night.ts --seeds 1987,1988,1989`, in `capture` and in `autopilot`: exit 1 in both. All three nights end by leaving (23, 16 and 17 hands), 52 cards on every tick, the longest quiet 779 ticks. The one fault: the once-a-night line D2.r04 is said twice in each night. STATED by the lead: mended on his branch after this run.
+- `npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989`: exit 1. Seeds 1987 and 1988 pass; in 1989 a caption lies over the player's cards for 59 ticks from tick 7,325. STATED by the lead: mended on his branch after this run.
+- `node tools/controls.mjs`: exit 0, 0 page errors, a build of ee91b2026, seed 1987, 11 doings by real pointer and keys while the game waits on the ante: `tools/lib/gate-runs/ee91b2026/controls/`. The hand took the player's glass (it rose 0.379 m), turned it over (the table said spill, 62 ticks) and took the ranking card; a press on the peanut bowl, the bottle, a die, the lighter, Vince's glass and Sal's roll took nothing (the mouse hand is not sent past the arm's length: `src/hands/sources/mouse.ts`); W and H opened the help, the second H did not close it; a drag turned the head. After none of the 11 did the game hear anything of the player: the only happenings were the men's lines and nudges.
+- `node tools/lib/men-read.mjs`: exit 0. The page names all three men, each drawn from his built files; with one man's file refused in the browser (`--block vince-body`, `--block donnie-head`: exit 0 each) it says that man fell back to the stand-in and why.
+- What is still a stand-in, as the page itself now says (`vrPoker.info().standInStatus`): 357 of the register's 1,838 rows (Sal 88, Vince 88, Donnie 74, the hands 6, the sound 101). The game is not whole: Phase 7's "no stand-in path left" is not reached.
+- `npx vitest run --project unit tests/shop.by-hands.test.ts`: exit 0, 88 passed and 4 expected failures (a hand on Sal's cigar, Vince's toothpick, Donnie's chain and Vince's jacket are not heard).
+- Everything else below was last run on 68f01c26 and not again on 08d54891.
+
 MEASURED on the joined top 68f01c26 with this branch's tools (commits 53c67ccb9 to 0efb9faa6, which hold the same game files as 68f01c26; a clean tree), in a headless browser that draws in software, on a 4-processor machine with no graphics card. Nothing below was run at the live address:
 
 - `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
@@ -120,10 +205,11 @@ MEASURED on the joined top 68f01c26 with this branch's tools (commits 53c67ccb9 
 - `npm run gate -- --phase N`, each once (7 and 8 with `--no-tests`): every one exit 1. Phase 3: 14 of 21 lines not passed (8 FAIL, 6 NOT MEASURED). Phase 4: 24 of 42 (12 FAIL, 12 NOT MEASURED). Phase 5: 6 of 26 (5 FAIL, 1 NOT MEASURED). Phase 6: 5 of 14 (4 FAIL, 1 NOT MEASURED). Phase 7: 25 of 43 (18 FAIL, 7 NOT MEASURED). Phase 8: "Phase 8 gate: FAIL, 39 of 59 lines not passed: 30 FAIL, 9 NOT MEASURED." The whole outputs and the five worst lines of each: `tools/lib/gate-runs/68f01c26/`.
 - `node tools/modepass.mjs`: exit 0, 9 lines pass. `?mode=probe`, after a real click on "Sit down", ends in 14 lines of plain text in a read-only field that selects whole, and the page's own "Copy the text" puts the same text on the clipboard (1,647.7 s to its end here, beside another run: this machine draws a frame in about 6 s). `?mode=face` plays every row its list holds for each man, stepped and smooth: 294 of Sal, 174 of Vince, 189 of Donnie, the same count as the index of the faces; a real press on "Play with sound" runs a row of each man to its end; the "Stepped" box switches the way. What a face looks like, and whether a sound is heard, is not measured: `tools/lib/gate-runs/68f01c26/modepass/`.
 - `node tools/slownet.mjs`: exit 1, 2 lines pass and 1 is NOT MEASURED. With the browser's network slowed to 1,600 kbit/s down, 750 up and 150 ms of delay (the largest file, 7.6 MB, came at 1,418 kbit/s), "Sit down" could be pressed 359.5 s after the page was asked for. In 18,000 ticks after the press 26 lines started, 24 of them while files were still arriving; none is marked not loaded by the page, and each one's voice file and face file had wholly arrived before the tick it started. Whether a man is seen frozen while something loads is an eye's (each man's state changed 43 to 57 times while files arrived; two stills are kept): `tools/lib/gate-runs/68f01c26/slownet/`.
+- `node tools/comfort.mjs`: exit 1, 8 lines pass and 1 is NOT MEASURED (a real headset). 290 frames from the eyes at 640x360, one a tick, about five changes of the light. The frame's mean brightness went from 5% to 95% of its change in 33 frame steps as the lamp went out, 17 as it came on, 15 as the flare was struck, 47 as it burned out, 22 as the fireball came and 9 as it went ("a few frames" is read as 3: the kit gives no number); the largest single step was 28% of a change. The head the game holds stayed put on 2,775 of 2,775 ticks, and each frame lay unmoved over the one before, to one pixel (0.22 degrees): `tools/lib/gate-runs/68f01c26/comfort/`.
 - `npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989`, in `capture` and in `autopilot`: exit 1 in both. On every tick of three whole nights each caption is inside the view and off each man's face, and every line said (654, 500 and 551) had a drawn caption; but on the third night a caption lay over three cards the player had thrown away for 59 ticks (from tick 7,325, line E2.04): the game still counts them as his cards. With `--off` (the capture switch): exit 0, no caption in the world: `tools/lib/gate-runs/68f01c26/captions/`.
 - `node tools/nightsheet.mjs --seed 1987`: exit 0. 34 frames of one whole night (ticks 0 to 122,400, 23 hands) on three sheets, with the help open on the raised watch in one and the house card open in one; 0 page errors. What the sheets show is read by eye, and nobody has scored them: `tools/lib/gate-runs/68f01c26/nightsheet/`.
 - `node tools/reading.mjs`: exit 0 in 75 s. 4 frames from the seat at 1440x1080 through a lens of 41.31 degrees, which is `captions.readingPixelsPerDegree` (25) pixels to a degree in the picture's middle: the help card on the watch, the name of the hand under the player's cards, one caption, the house card in the left hand. Nobody fresh has read them, so the reading test is NOT MEASURED: `tools/lib/gate-runs/68f01c26/reading/` (the key lies there too: a reviewer is given the four pictures only).
-- `node tools/lib/qa-rows.mjs`, the 22 rows of `kit/09-QA-GAUNTLET.md` from gate 8 and the records above: exit 1, 0 PASS, 2 FAIL, 20 NOT MEASURED of 22. The FAILs are row 10 (the whole night: a once line sounds twice) and row 13 (captions: the caption over the player's thrown cards). Rows 14, 16, 17, 18 and 19 lack one thing only, a run at the live address: `tools/lib/gate-runs/68f01c26/qa-rows.md`.
+- `node tools/lib/qa-rows.mjs`, the 22 rows of `kit/09-QA-GAUNTLET.md` from gate 8 and the records above: exit 1, 0 PASS, 2 FAIL, 20 NOT MEASURED of 22. The FAILs are row 10 (the whole night: a once line sounds twice) and row 13 (captions: the caption over the player's thrown cards). Rows 3, 14, 16, 17, 18 and 19 lack one thing only, a run at the live address (row 3: the visitor's clip of one whole hand and `state()` before and after are kept in `tools/lib/gate-runs/68f01c26/visitor/`): `tools/lib/gate-runs/68f01c26/qa-rows.md`.
 - Review stop 3: no preview of a whole hand and no unit still is kept in the repo, so nothing is delivered to measure (the seven lines of gate 8 on the last preview all FAIL: there is no preview to check); "Final scores" and "QA results" in `kit/PROGRESS.md` hold nothing.
 - `npm run signedout`: exit 2 from this machine. The host's bot check answered its headless browser with HTTP 403, so what a visitor is served at the live address is NOT MEASURED here.
 - `npm test`, the whole run: not run for this paper (hours on this machine).

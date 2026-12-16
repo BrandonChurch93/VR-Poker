@@ -72,6 +72,10 @@ const loadCounted = async (without?: string): Promise<Counted> => {
     "./items": await import("../src/shop/items"),
     "./menu": await import("../src/shop/menu"),
     "./temper": await import("../src/shop/temper"),
+    "./jolt": await import("../src/shop/jolt"),
+    "./returns": await import("../src/shop/returns"),
+    "./printout": await import("../src/shop/printout"),
+    "./markhold": await import("../src/shop/markhold"),
   };
   g.__shopSyncReal = real;
   let raw = fs.readFileSync(path.join(root, "src/shop/engine.ts"), "utf8");
@@ -134,7 +138,8 @@ const asItStood = (e: Inside): Pick<ShopSlice, Part> => {
   const marks = {} as ShopSlice["marks"];
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
     const m = e.recovery.men[man];
-    marks[man] = { frostUntil: m.frostedUntilTick, sootUntil: m.sootyUntilTick, wetUntil: m.wetUntilTick };
+    // The drawn frost and soot are the held ones (src/shop/markhold.ts): the engine keeps them as it writes them.
+    marks[man] = { frostUntil: e.marksHeld[man].frost.until, sootUntil: e.marksHeld[man].soot.until, wetUntil: m.wetUntilTick };
   }
   const hair = e.recovery.hair;
   return {
@@ -299,14 +304,15 @@ describe("the shop writes a part of its slice of the world anew only when what i
     ["flare.until", "record", (e) => { e.recovery.room.flareLitUntilTick = e.tick + 500; }],
     ["flare.thing", "record", (e) => { e.flareStruckThing = "bought.3"; }],
     ["flare, put out", "record", (e) => { e.recovery.room.flareLitUntilTick = null; }],
-    ["marks.Sal.frostUntil", "record", (e) => { e.recovery.men.Sal.frostedUntilTick = e.tick + 9; }],
-    ["marks.Sal.sootUntil", "record", (e) => { e.recovery.men.Sal.sootyUntilTick = e.tick + 9; }],
+    // The drawn frost and soot are the held ones (src/shop/markhold.ts): the change is to the field the writing reads.
+    ["marks.Sal.frostUntil", "record", (e) => { e.marksHeld.Sal.frost.until = e.tick + 9; }],
+    ["marks.Sal.sootUntil", "record", (e) => { e.marksHeld.Sal.soot.until = e.tick + 9; }],
     ["marks.Sal.wetUntil", "record", (e) => { e.recovery.men.Sal.wetUntilTick = e.tick + 9; }],
-    ["marks.Vince.frostUntil", "record", (e) => { e.recovery.men.Vince.frostedUntilTick = e.tick + 9; }],
-    ["marks.Vince.sootUntil", "record", (e) => { e.recovery.men.Vince.sootyUntilTick = e.tick + 9; }],
+    ["marks.Vince.frostUntil", "record", (e) => { e.marksHeld.Vince.frost.until = e.tick + 9; }],
+    ["marks.Vince.sootUntil", "record", (e) => { e.marksHeld.Vince.soot.until = e.tick + 9; }],
     ["marks.Vince.wetUntil", "record", (e) => { e.recovery.men.Vince.wetUntilTick = e.tick + 9; }],
-    ["marks.Donnie.frostUntil", "record", (e) => { e.recovery.men.Donnie.frostedUntilTick = e.tick + 9; }],
-    ["marks.Donnie.sootUntil", "record", (e) => { e.recovery.men.Donnie.sootyUntilTick = e.tick + 9; }],
+    ["marks.Donnie.frostUntil", "record", (e) => { e.marksHeld.Donnie.frost.until = e.tick + 9; }],
+    ["marks.Donnie.sootUntil", "record", (e) => { e.marksHeld.Donnie.soot.until = e.tick + 9; }],
     ["marks.Donnie.wetUntil", "record", (e) => { e.recovery.men.Donnie.wetUntilTick = e.tick + 9; }],
     ["hair.salBald", "record", (e) => { e.recovery.hair.salBald = !e.recovery.hair.salBald; }],
     ["hair.salSidesCut", "record", (e) => { e.recovery.hair.salSidesCut = !e.recovery.hair.salSidesCut; }],

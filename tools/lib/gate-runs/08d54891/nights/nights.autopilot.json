@@ -1,0 +1,77 @@
+{
+ "what": "gate-night",
+ "mode": "autopilot",
+ "timed": "the list read",
+ "listRead": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+ "tickHz": 60,
+ "ceilingTicks": 432000,
+ "stuckTicks": 7200,
+ "nights": [
+  {
+   "seed": 1987,
+   "mode": "autopilot",
+   "ended": true,
+   "ticks": 122309,
+   "seconds": 2038.5,
+   "reason": "left",
+   "handsPlayed": 23,
+   "playerDollars": 840,
+   "happenings": 1740,
+   "longestQuietTicks": 779,
+   "stuck": false,
+   "cardsWrongAtTick": null,
+   "cardsWrong": null,
+   "cardTicks": 122309,
+   "linesSaid": 654,
+   "linesTwice": [
+    "the once line D2.r04 twice in the night at tick 33686"
+   ],
+   "threw": null
+  },
+  {
+   "seed": 1988,
+   "mode": "autopilot",
+   "ended": true,
+   "ticks": 93660,
+   "seconds": 1561,
+   "reason": "left",
+   "handsPlayed": 16,
+   "playerDollars": 660,
+   "happenings": 1328,
+   "longestQuietTicks": 779,
+   "stuck": false,
+   "cardsWrongAtTick": null,
+   "cardsWrong": null,
+   "cardTicks": 93660,
+   "linesSaid": 500,
+   "linesTwice": [
+    "the once line D2.r04 twice in the night at tick 50452",
+    "the once line D2.r04 twice in the night at tick 54688",
+    "the once line D2.r04 twice in the night at tick 71488"
+   ],
+   "threw": null
+  },
+  {
+   "seed": 1989,
+   "mode": "autopilot",
+   "ended": true,
+   "ticks": 102964,
+   "seconds": 1716.1,
+   "reason": "left",
+   "handsPlayed": 17,
+   "playerDollars": 240,
+   "happenings": 1453,
+   "longestQuietTicks": 779,
+   "stuck": false,
+   "cardsWrongAtTick": null,
+   "cardsWrong": null,
+   "cardTicks": 102964,
+   "linesSaid": 551,
+   "linesTwice": [
+    "the once line D2.r04 twice in the night at tick 43128",
+    "the once line D2.r04 twice in the night at tick 56488"
+   ],
+   "threw": null
+  }
+ ]
+}

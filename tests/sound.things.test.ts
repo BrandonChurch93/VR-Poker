@@ -117,7 +117,12 @@ const CASES: Case[] = [
   { name: "a card of the deck thrown off the table", go: (r) => r.letGo(r.any("card"), [0, Y + 0.3, 0.6], [0, 1, 4]), hears: ["cards.floor"] },
   { name: "a second glass let go over the rail", go: (r) => r.letGo(r.made("glass", { fill: 0.5 }), [0, Y + 0.2, TABLE.radius - 0.04], [0, 0, 0]), hears: ["glass.down_wood"] },
   { name: "a second glass let go over the felt", go: (r) => r.letGo(r.made("glass", { fill: 0.5 }), [0, Y + 0.15, 0.1], [0, 0, 0]), hears: ["glass.down_felt"] },
-  { name: "a second glass pushed off the table's edge", go: (r) => r.letGo(r.made("glass", { fill: 0.5 }), [0, Y + 0.3, 0.5], OFF_EDGE), hears: ["glass.bounce"] },
+  // The table breaks a glass that meets the floor at BREAK.hardMps or more (src/scenes/table/things.ts, Dec 15, 2026):
+  // off the table's edge it breaks. Its smash is the table's action (stepActivities; tests/sound.breaksays.test.ts);
+  // of THING_SOUNDS it has nothing, on the tick it breaks and when what is left of it comes down again. Until then
+  // this case heard glass.bounce.
+  { name: "a second glass pushed off the table's edge (it breaks: no sound of a glass that lands)", go: (r) => r.letGo(r.made("glass", { fill: 0.5 }), [0, Y + 0.3, 0.5], OFF_EDGE), hears: [] },
+  { name: "a second glass let go 0.15 m over the floor beside the table (under the speed that breaks it)", go: (r) => r.letGo(r.made("glass", { fill: 0 }), [-0.3, 0.15 + kindOf("glass").size[1] / 2, 1.3], [0, 0, 0]), hears: ["glass.bounce"] },
   { name: "the player's own glass let go over the felt (it goes to its place by a way: the table says no row)", go: (r) => r.letGo(r.own("glass"), [0.2, Y + 0.15, 0.1], [0, 0, 0]), hears: [] },
   { name: "the whiskey bottle let go over the felt", go: (r) => r.letGo(r.own("whiskey_bottle"), [0, Y + 0.25, 0.1], [0, 0, 0]), hears: ["bottle.down"] },
   { name: "a beer bottle let go over the felt", go: (r) => r.letGo(r.made("beer_bottle"), [0, Y + 0.25, 0.1], [0, 0, 0]), hears: ["beer.down"] },
@@ -129,7 +134,8 @@ const CASES: Case[] = [
   { name: "a camera pushed off the table's edge", go: (r) => r.letGo(r.made("camera"), [0, Y + 0.3, 0.5], OFF_EDGE), hears: ["drop.plastic_floor"] },
   { name: "a boombox pushed off the table's edge", go: (r) => r.letGo(r.made("boombox"), [0, Y + 0.3, 0.6], OFF_EDGE), hears: ["drop.plastic_floor"] },
   // The beer case (on its crate at the player's left). The glass is knocked over by it, bumps it, and goes to the floor.
-  { name: "a second glass thrown at the beer case", go: (r) => { const a = r.place("beer_case"); r.letGo(r.made("glass"), [a[0] + 0.4, a[1], a[2]], [-3, 0, 0]); }, hears: ["glass.tip", "beer.crate", "glass.bounce"] },
+  // (It broke on the floor since the table breaks glasses, Dec 15, 2026: until then glass.bounce was heard third.)
+  { name: "a second glass thrown at the beer case", go: (r) => { const a = r.place("beer_case"); r.letGo(r.made("glass"), [a[0] + 0.4, a[1], a[2]], [-3, 0, 0]); }, hears: ["glass.tip", "beer.crate"] },
   { name: "the beer case lifted 0.1 m and let go", go: (r) => { const a = r.place("beer_case"); r.letGo(r.any("beer_case"), [a[0], a[1] + 0.1, a[2]], [0, 0, 0]); }, hears: ["beer.crate"] },
   { name: "a die let go over the beer case (too light to shift the bottles)", go: (r) => { const a = r.place("beer_case"); r.letGo(r.own("die"), [a[0], a[1] + 0.3, a[2]], [0, 0, 0]); }, hears: [] },
 ];
@@ -144,7 +150,7 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
         expect(["roll", "stack", "bill"], `${row.id} is not money's`).not.toContain(kind);
       }
     }
-    expect(THING_SOUNDS.length).toBe(22);
+    expect(THING_SOUNDS.length).toBe(25); // 22 and the three struck lines (glass, whiskey, beer on the rail)
     expect(IDS.size).toBe(21);
   });
 
@@ -304,9 +310,12 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
     // peanut.bowl is the one that is no row of the table's: the peanut made says it (`takenFromTheBowl`). The lighter's wheel
     // is read from the shop's row of its flame (`stepLighter`; tests/sound.lighter.test.ts). A peanut on a man's head or
     // jacket (peanut.head, peanut.leather) is read from the table's "hit" row in src/sound/peanutman.ts
-    // (tests/sound.peanutman.test.ts; Dec 15, 2026).
+    // (tests/sound.peanutman.test.ts; Dec 15, 2026). The pour, the ranking card and the dice shaken are read from the table's
+    // "spill" rows and the things the player's hands hold (`stepPour`, `stepTaken`; tests/sound.pour.test.ts). The player's
+    // chair as he gets up is read from the game's `player_left` (`stepLeft`; tests/sound.activity.test.ts).
+    // The breaks, the cap, the shell and the short pour are the tables' actions (`stepActivities`; tests/sound.breaksays.test.ts).
     for (const id of PLAYED_BY_A_LOOSE_THING) {
-      expect(IDS.has(id) || ["peanut.bowl", "lighter.strike", "lighter.flame", "lighter.close", "peanut.head", "peanut.leather"].includes(id), id).toBe(true);
+      expect(IDS.has(id) || ["peanut.bowl", "lighter.strike", "lighter.flame", "lighter.close", "peanut.head", "peanut.leather", "pour.stream", "pour.end", "card.ranking", "dice.shake", "chair.scrape", "pour.glug", "pour.overflow", "glass.smash", "bottle.smash", "beer.smash", "beer.cap", "peanut.crack", "pour.short", "cigar.cut", "cigar.light", "lighter.open"].includes(id), id).toBe(true);
       expect(PLAYED_AHEAD, id).not.toContain(id);
       expect(loadRank(id, "sound").ahead, id).toBeUndefined();
     }

@@ -1,0 +1,167 @@
+{
+ "what": "returning",
+ "when": "Dec 15, 2026, 10:41 PM MT",
+ "commit": "5a696d0aa+changes",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "builtFrom": "this tree at 5a696d0aa, its dist as `npm run -s build` left it (Dec 15, 2026, 10:29 PM MT) and served from this machine: not the live address",
+ "seed": 1987,
+ "key": "vr-poker.memory",
+ "cases": [
+  {
+   "name": "first",
+   "what": "nothing kept: a first visit, or the storage removed",
+   "storage": "plain",
+   "text": null,
+   "night": 1,
+   "moment": "E1.m01",
+   "read": {
+    "seated": true,
+    "night": 1,
+    "firstLine": {
+     "lineId": "E1.02",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 252
+    },
+    "over": false,
+    "ticksStepped": 240,
+    "pageErrors": []
+   },
+   "faults": []
+  },
+  {
+   "name": "second",
+   "what": "one night kept: the browser closed and opened again",
+   "storage": "plain",
+   "text": "{\"version\":1,\"nightsPlayed\":1,\"lastNightBust\":false,\"heard\":[]}",
+   "night": 2,
+   "moment": "E3.m01",
+   "read": {
+    "seated": true,
+    "night": 2,
+    "firstLine": {
+     "lineId": "E3.04",
+     "moment": "E3.m01",
+     "speaker": "Donnie",
+     "tick": 13
+    },
+    "over": false,
+    "ticksStepped": 9,
+    "pageErrors": []
+   },
+   "faults": []
+  },
+  {
+   "name": "after-bust",
+   "what": "one night kept, ended out of money",
+   "storage": "plain",
+   "text": "{\"version\":1,\"nightsPlayed\":1,\"lastNightBust\":true,\"heard\":[]}",
+   "night": 2,
+   "moment": "B12.m06",
+   "read": {
+    "seated": true,
+    "night": 2,
+    "firstLine": {
+     "lineId": "B12.22",
+     "moment": "B12.m06",
+     "speaker": "Sal",
+     "tick": 13
+    },
+    "over": false,
+    "ticksStepped": 13,
+    "pageErrors": []
+   },
+   "faults": []
+  },
+  {
+   "name": "broken",
+   "what": "the kept text is not a memory",
+   "storage": "plain",
+   "text": "{not a memory",
+   "night": 1,
+   "moment": "E1.m01",
+   "read": {
+    "seated": true,
+    "night": 1,
+    "firstLine": {
+     "lineId": "E1.02",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 252
+    },
+    "over": false,
+    "ticksStepped": 240,
+    "pageErrors": []
+   },
+   "faults": []
+  },
+  {
+   "name": "other-version",
+   "what": "a memory of another version",
+   "storage": "plain",
+   "text": "{\"version\":99,\"nightsPlayed\":4,\"lastNightBust\":false,\"heard\":[]}",
+   "night": 1,
+   "moment": "E1.m01",
+   "read": {
+    "seated": true,
+    "night": 1,
+    "firstLine": {
+     "lineId": "E1.02",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 252
+    },
+    "over": false,
+    "ticksStepped": 248,
+    "pageErrors": []
+   },
+   "faults": []
+  },
+  {
+   "name": "refusing",
+   "what": "the browser refuses the storage itself",
+   "storage": "refusing",
+   "text": null,
+   "night": 1,
+   "moment": "E1.m01",
+   "read": {
+    "seated": true,
+    "night": 1,
+    "firstLine": {
+     "lineId": "E1.02",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 252
+    },
+    "over": false,
+    "ticksStepped": 240,
+    "pageErrors": []
+   },
+   "faults": []
+  },
+  {
+   "name": "throwing",
+   "what": "every read and write of the storage throws",
+   "storage": "throwing",
+   "text": null,
+   "night": 1,
+   "moment": "E1.m01",
+   "read": {
+    "seated": true,
+    "night": 1,
+    "firstLine": {
+     "lineId": "E1.01",
+     "moment": "E1.m01",
+     "speaker": "Donnie",
+     "tick": 1
+    },
+    "over": false,
+    "ticksStepped": 1,
+    "pageErrors": []
+   },
+   "faults": []
+  }
+ ],
+ "faults": [],
+ "stopped": "page.waitForFunction: Timeout 180000ms exceeded."
+}

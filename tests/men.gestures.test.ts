@@ -1,0 +1,106 @@
+import { beforeAll, expect, it } from "vitest";
+import { Quaternion, Vector3, type Object3D } from "three";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { gestureAt } from "../src/scenes/men/gesture";
+import { linePoseAt } from "../src/scenes/men/lineplay";
+import { BAR_MM, seatThree } from "../src/scenes/men/nightwrists.tool";
+import { readTheList } from "../src/sound/testing/listread";
+
+const k = clockNumbers().tickHz / clockNumbers().puppetStepHz;
+// Trigger the shop, not the script. A pose on its own cannot prove that a
+// purchase, third hit, short line or delayed reaction actually reaches it.
+const routes = [
+  ["use.camera.shot.vince", "Vince", "G3.15", 1],
+  ["use.camera.shot.donnie", "Donnie", "G3.16", 2],
+  ["buy.ball", "Donnie", "G3.07", 2],
+  ["use.hairspray.fire.donnie", "Donnie", "G4.10", 1],
+  ["use.extinguisher.blast.donnie", "Donnie", "G4.24", 2],
+  ["use.clippers.mullet.donnie", "Donnie", "G5.03", 2],
+  ["use.clippers.mustache.donnie", "Donnie", "G5.05", 2],
+  ["use.clippers.sides.sal", "Sal", "G5.07", 1],
+  ["use.tonic.grow.donnie", "Donnie", "G5.11", 2],
+  ["use.tonic.grow.vince", "Vince", "G5.12", 1],
+  ["hands.fist.vince", "Vince", "H1.05", 1],
+  ["hands.hair.donnie", "Donnie", "H1.13", 2],
+  ["hands.grab.chain.donnie", "Donnie", "H1.17", 1],
+] as const;
+const point = (o: Object3D) => o.getWorldPosition(new Vector3());
+
+beforeAll(async () => { await readTheList(); }, 90_000);
+for (const tier of ["rough", "film"] as const) {
+  it(tier + ": acts seen on the actual route, including entry, both wrists, contact, clearance and exit", async () => {
+    const seated = await seatThree(tier, true);
+    const errors: string[] = [];
+    try {
+      for (const [gag, man, id, count] of routes) {
+        const e = startNight({ preset: "night.later", seed: 1987, autoplay: false, gag }).engine;
+        const w = e.world, s = w.men[man], m = seated.men[man];
+        const sides = count === 2 ? ["R", "L"] as const : ["R"] as const;
+        const tips = sides.map(side => m.root.getObjectByName("index_3_" + side)!);
+        let started = -1, spoke = -1, contact = 0, maxError = 0, worst = 0, when = 0, finished = false;
+        let prev: Vector3[] | undefined, seek: { w: World; p: Vector3[] } | undefined;
+        for (let t = 0; t < 2100; ++t) {
+          e.step(1);
+          const said = w.talk.started.find(l => l.lineId === id);
+          if (said) spoke = said.startTick;
+          if (finished && spoke >= 0) break;
+          const g = gestureAt(s, w.tick, k);
+          if (!finished && (g?.id === id || started >= 0)) {
+            if (started < 0) started = w.tick;
+            const draw = m.drawAt(w, w.tick) as { order: string[] };
+            const wrists = sides.map(side => point(seated.bones[man][side]));
+            if (prev) for (let j = 0; j < count; ++j) {
+              const d = wrists[j]!.distanceTo(prev[j]!);
+              if (d > worst) { worst = d; when = w.tick; }
+            }
+            prev = wrists;
+            const pose = linePoseAt(w, man, w.tick, k);
+            if (!g || g.id !== id) {
+              finished = true;
+              if (pose?.id === id) errors.push(id + " remained after withdrawal");
+              continue;
+            }
+            if (!g.share) continue;
+            if (pose?.id !== id || !draw.order.includes("line") || (count === 2 && !pose.L)) {
+              errors.push(id + " not drawn at " + w.tick + " (" + s.action + ")");
+              break;
+            }
+            if (g.share !== 1) continue;
+            ++contact;
+            // WorldTake serializes slices as JSON. In particular it never
+            // stores the non-enumerable getter for the live head.
+            if (!seek) seek = { w: JSON.parse(JSON.stringify(w)), p: tips.map(point) };
+            for (let j = 0; j < count; ++j) {
+              const tip = point(tips[j]!);
+              maxError = Math.max(maxError, tip.distanceTo(new Vector3(...pose[sides[j]!]!.at)));
+              if (id === "G5.05") {
+                const h = s.headDrawn!;
+                const lip = tip.sub(new Vector3(...h.p)).applyQuaternion(new Quaternion(...h.q).invert());
+                if (lip.y >= 0 || lip.y < -0.08 || lip.z < 0.1 || Math.abs(lip.x) > 0.055)
+                  errors.push(id + " missed his mustache at " + w.tick);
+              }
+            }
+          }
+        }
+        const log = [id, started, spoke, contact, "miss mm", (maxError * 1000).toFixed(3),
+          "wrist mm", (worst * 1000).toFixed(3), "at", when].join(" ");
+        console.log("MEASURED", tier, log);
+        if (started < 0 || spoke < 0 || !finished || contact < 6 * k || maxError >= 0.012 || worst * 1000 > BAR_MM) errors.push(log);
+        if (id === "H1.05" && started >= spoke) errors.push("Vince waited for the verdict");
+        if ((id === "H1.13" || id === "H1.17") && started <= spoke) errors.push(id + " did not exercise the ante");
+        if (seek) {
+          expect(seek.w.men[man].headDrawn).toBeUndefined();
+          const recorded = JSON.stringify(seek.w);
+          m.drawAt(seek.w, seek.w.tick);
+          tips.forEach((tip, i) => {
+            if (point(tip).distanceTo(seek!.p[i]!) > 0.00001) errors.push(id + " " + sides[i] + " changed on a seek");
+          });
+          expect(JSON.stringify(seek.w)).toBe(recorded);
+        }
+      }
+      expect(errors).toEqual([]);
+    } finally { seated.leave(); }
+  }, 240_000);
+}

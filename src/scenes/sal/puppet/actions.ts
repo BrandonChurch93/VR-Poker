@@ -50,9 +50,85 @@ export interface Drawn {
 }
 /** The seconds of the built performance that is drawn for this man's action and variant; null where he has no built body or the action has no performance. */
 export const drawnSeconds = (unit: string, action: string, variant: number): number | null => {
-  const of = (builtSeconds.drawn as Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>)[unit];
-  return of?.[action]?.[variant] ?? null;
+  type Table = Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>;
+  const of = (builtSeconds.drawn as Table)[unit];
+  // A performance the arguments pick (`byArgs`: whom the pot goes to, the thing done to him) is no variant: its
+  // seconds stand in the table's `drawnByArgs`, by the same number.
+  const picked = ((builtSeconds as { drawnByArgs?: Table }).drawnByArgs ?? {})[unit];
+  return of?.[action]?.[variant] ?? picked?.[action]?.[variant] ?? null;
 };
+/**
+ * THE THINGS DONE TO A MAN THAT HIS BODY ANSWERS WITH A MOVE OF ITS OWN (the names of script/shop_events.json;
+ * the body's `<unit>.answer.<name>.1`). The place in this list is the variant of the action "answer": a place
+ * is never taken out or moved, new names go at the end (a kept take holds the number).
+ */
+export const ANSWER_EVENTS: readonly string[] = [
+  "use.darts.hit.sal",
+  "use.ball.head.sal",
+  "use.ball.hit.sal",
+  "use.quarters.hit.sal",
+  "use.camera.shot.sal",
+  "use.hairspray.spray.sal",
+  "use.hairspray.fire.sal",
+  "use.firecrackers.single.sal",
+  "use.extinguisher.blast.sal",
+  "use.clippers.sides.sal",
+  "use.clippers.bald.sal",
+  "use.clippers.newhair.sal",
+  "use.clippers.skin.sal",
+  "use.tonic.grow.sal",
+  "use.tonic.nothing.sal",
+  "hands.slap.sal",
+  "hands.pat.sal",
+  "hands.drink.sal",
+  "hands.hair.sal",
+  "hands.head.sal",
+  "hands.peanut.sal",
+  "hands.cards.sal",
+  "hands.throw.sal",
+  "hands.cutter.sal",
+  "hands.grab.cigar.sal",
+  "hands.grab.glass.sal",
+  "hands.grab.cards.sal",
+  "hands.grab.money.sal",
+  "temper.sal.2",
+];
+/** The answers the body holds that are not started, each with what it waits for. */
+export const ANSWER_WAITS: Readonly<Record<string, string>> = {
+  "use.lighter.flame.sal": "the moment's line C9.03 starts \"lean in\" and that plays the same move (sal.act.C9.03.1); started here too he would lean in twice",
+  "hands.fist.sal": "the moment's line H1.04 starts \"lean back\" and that plays his lean out of reach (sal.act.H1.04.1); started here too he would lean back twice",
+  "hands.cash.sal": "money_spent starts \"take the money\" on the same tick, and the sound of the stack picked up is on that action's mark (src/sound/system.ts); it takes one action that carries both, agreed with the sound's builder",
+  "temper.sal.3": "the performance is a stand-in by the lead's B108 (the reach stops at the edge of what he can reach from his chair); it takes the fine drawn in his hand",
+};
+/** The variant of "answer" for a thing done, or -1 where no answer is started for it. */
+export const answerVariant = (event: string): number => ANSWER_EVENTS.indexOf(event);
+/** The man a thing is done to, by its name (`hands.slap.sal`, `temper.sal.2`): his unit, or null. */
+const unitOfEvent = (event: string): string | null => event.split(".").find((part) => part === "sal" || part === "vince" || part === "donnie") ?? null;
+/** The seconds of the answer to a thing done: those of the performance of the man it is done to; null where he has none. By the name alone: the game's pace, not a pick, sets a reaction's length. */
+export const answerSeconds = (event: string): number | null => {
+  const v = answerVariant(event), unit = unitOfEvent(event);
+  return v < 0 || unit === null ? null : drawnSeconds(unit, "answer", v);
+};
+/**
+ * True where the action asked is the answer he is at already, to the same thing: a tool held on a man raises its
+ * name again every 1.5 s or later (src/shop/temper.ts), and an answer is 76 to 160 ticks. The first is played
+ * whole and the one that comes while it plays is not started. Another thing's answer cuts it as before.
+ */
+export const sameAnswerGoing = (action: string, variant: number, asked: string, args: readonly (string | number)[]): boolean =>
+  action === "answer" && asked === "answer" && answerVariant(String(args[0])) === variant;
+/** True where the man named has an answer of his own to the thing done to him, by the seconds of his built body. */
+export const answers = (man: string, event: string): boolean => unitOfEvent(event) === man.toLowerCase() && answerSeconds(event) !== null;
+
+/**
+ * Sal's lines whose act is a performance of its own in his body file (`sal.act.<line>.1`) and no action of the
+ * table: each has an action of its own, "act <line>", a reaction as long as that performance, started by the
+ * line (src/scenes/sal/parts.ts, ACTS) when he is free. The acts that are an action of the table (a laugh, a
+ * lean in, a puff) stay as they were.
+ */
+export const ACT_LINES: readonly string[] = ["E2.01", "A11.07", "C2.09", "C6.02", "C11.01", "C11.04", "C11.05", "D1.58", "G4.08", "G4.22", "G5.04", "G5.15", "C8.02", "H1.10"];
+/** The action that is the act of one of ACT_LINES. */
+export const actActionOf = (line: string): string => `act ${line}`;
+
 export interface ActionDef {
   /** game: the game's own happening, it cuts whatever he is doing. react: only when he is free. business: his idle business. */
   kind: ActionKind;
@@ -65,9 +141,28 @@ export interface ActionDef {
   seconds(args: readonly (string | number)[], drawn?: Drawn): number;
   /** How many performances there are. */
   variants: number;
+  /**
+   * Where given, the performance is not a way the puppet draws: it is this, by the action's arguments (whom the
+   * pot goes to; the thing done to him). No stream is read for it, so no other draw of the night moves (Dec 15,
+   * 2026). The number is kept where a variant is kept (the man's `variant`), under `byArgs`. `last`: the number
+   * this action was last started as in this night (the man's `lastVariant`), left out where it never was.
+   */
+  variantOf?(args: readonly (string | number)[], last?: number): number;
+  /**
+   * How many performances `variantOf` picks among. They are NOT variants: `variants` counts the ways the puppet
+   * draws among for one and the same order, and stays 1. The same order twice running (the same man wins two
+   * pots; the same thing is done to him twice) is drawn the same way twice: the file holds one for each.
+   */
+  byArgs?: number;
   keys(variant: number, args: readonly (string | number)[], ch: Character): Key[];
   /** Where he looks while he does it: a look target, or "arg0" for the seat named first in the arguments. */
   look?: string;
+  /**
+   * A reaction that rides his rest (system.ts, `ridesForTest`): begun only where nothing of his is going, it
+   * cuts nothing and holds nothing back, and the look it came with is a look, as before. It names no look of
+   * its own and its stand-in has no keys: the stand-in rests.
+   */
+  inRest?: boolean;
 }
 
 /** The plain time a change of pose takes, seconds. A stand-in number of the acting, held here once. */
@@ -112,6 +207,50 @@ export const pushVariantFor = (action: string, picked: number, ticks: number): n
   }
   return picked;
 };
+
+/**
+ * "push the pot" by whom it goes to. The dealer is Sal (config.game.dealer), at -z, facing +z: the man on his
+ * left is Donnie (+x) and the man on his right is Vince (-x) (pose.ts, frameOf). Anybody else: variant 0.
+ */
+const POT_VARIANT_BY_SEAT: Readonly<Record<string, number>> = { Donnie: 1, Vince: 2 };
+
+/**
+ * "call the ante" by the hand it opens (the event's `hand`, 1 for the night's first): the file's three in turn,
+ * 1, 2, 3, 1, ... so no two hands running open the same way. No argument (a start with no event): number 1.
+ */
+export const ANTE_WAYS = 3;
+const anteWayOf = (args: readonly (string | number)[]): number => {
+  const hand = args[0];
+  if (typeof hand !== "number" || !Number.isFinite(hand)) return 0;
+  return (((Math.trunc(hand) - 1) % ANTE_WAYS) + ANTE_WAYS) % ANTE_WAYS;
+};
+
+/**
+ * THE DEALER'S BODY TURNS TO THE SEAT WHOSE TURN BEGINS (respond.ts, turn_started; Dec 15, 2026). Two reactions,
+ * begun only in his rest (`inRest`): to the player at each turn of his, and to a man when the bet is his to open
+ * (no bet stands before him). The arguments are the seat, the hand's number and the round, as the event has them;
+ * the performance is picked by them and nothing is drawn.
+ *   The player: the file's three in turn (he leans in; he sits back; he leans in and taps the table), the one
+ *   after the one he last did (the puppet's `lastVariant`), so no two of them running are the same.
+ *   A man: the file has one turned to his left (Donnie, +x) and two to his right (Vince, -x): Donnie number 1,
+ *   Vince number 2 (his chest turns) before the draw and number 3 (he leans on his right forearm) after it on the
+ *   odd hands, the other way round on the even ones. Any other seat: number 1.
+ * STATED: Donnie's is one performance, drawn the same every time; Vince's two can come the same twice running
+ * (a round of his skipped, or a second turn of his in one round).
+ */
+export const TURN_TO_PLAYER = "turn to the player";
+export const TURN_TO_MAN = "turn to a man";
+export const TURN_PLAYER_WAYS = 3;
+export const TURN_MAN_WAYS = 3;
+/** The rounds of one night counted from 0: two a hand, the one before the draw first. */
+const roundOf = (args: readonly (string | number)[]): number => {
+  const hand = args.find((a) => typeof a === "number");
+  const n = typeof hand === "number" && Number.isFinite(hand) ? Math.max(0, Math.trunc(hand) - 1) : 0;
+  return 2 * n + (args.includes("after_draw") ? 1 : 0);
+};
+const turnPlayerWayOf = (_args: readonly (string | number)[], last?: number): number =>
+  typeof last === "number" && Number.isFinite(last) ? (((Math.trunc(last) + 1) % TURN_PLAYER_WAYS) + TURN_PLAYER_WAYS) % TURN_PLAYER_WAYS : 0;
+const turnManWayOf = (args: readonly (string | number)[]): number => (args[0] === "Vince" ? 1 + (roundOf(args) % 2) : 0);
 
 function low(v: number | readonly [number, number]): number {
   return typeof v === "number" ? v : v[0];
@@ -175,7 +314,11 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   "call the ante": {
     kind: "game",
     seconds: fixed(P.manAnte * 0.9),
+    // One way; three performances in turn by the hand it opens (the built dealer's: pats the felt, raps his
+    // knuckles, his finger goes round the table). The number comes with the event; nothing is drawn.
     variants: 1,
+    byArgs: ANTE_WAYS,
+    variantOf: anteWayOf,
     look: "You",
     keys: (_v, _a, ch) => [{ at: 0.55, move: 0.12, R: R("knock", 0.01), lean: 0.06 * ch.gesture, mark: "knock" }],
   },
@@ -275,7 +418,11 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   "push the pot": {
     kind: "game",
     seconds: fixed(P.potPush * 0.92),
+    // One way; three performances by whom the pot goes to (the built dealer's: to the player and to himself,
+    // both hands; to the man on his left; to the man on his right). Of several winners, the first.
     variants: 1,
+    byArgs: 3,
+    variantOf: (args) => POT_VARIANT_BY_SEAT[String(seatsOf(args)[0] ?? "")] ?? 0,
     look: "pot",
     keys: (_v, args) => {
       const to = seatsOf(args);
@@ -613,6 +760,38 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
       return [{ at: 0.3, lean: -0.22 * g, R: R("restR", 0, 0, -0.1), nod: -0.1 }, { at: 0.85, lean: -0.18 * g }];
     },
   },
+  // His answer to a thing the player does to him (respond.ts, thing_done): the variant is the thing's place in
+  // ANSWER_EVENTS, by the argument, and the seconds are those of his body's own answer. The keys are the
+  // stand-in's: a start back with the shoulders up, the same for every thing.
+  answer: {
+    kind: "react",
+    seconds: (a) => answerSeconds(String(a[0])) ?? 1,
+    variants: 1,
+    byArgs: ANSWER_EVENTS.length,
+    variantOf: (a) => Math.max(0, answerVariant(String(a[0]))),
+    look: "You",
+    keys: (_v, _a, ch) => [{ at: 0.15, move: 0.12, lean: -0.14 * ch.gesture, shrug: 0.6, brow: 0.6 }, { at: 0.8, lean: -0.06 * ch.gesture, shrug: 0.2 }],
+  },
+  // The dealer's turn to the seat whose turn begins (respond.ts, turn_started): the seconds are those of his
+  // body's own performance; the stand-in rests. He rides his rest (system.ts, `ridesForTest`); nothing is drawn.
+  [TURN_TO_PLAYER]: {
+    kind: "react",
+    seconds: (_a, drawn) => drawnSeconds("sal", TURN_TO_PLAYER, drawn ? drawn.variant : 0) ?? 1.2,
+    variants: 1,
+    byArgs: TURN_PLAYER_WAYS,
+    variantOf: turnPlayerWayOf,
+    inRest: true,
+    keys: () => [],
+  },
+  [TURN_TO_MAN]: {
+    kind: "react",
+    seconds: (a) => drawnSeconds("sal", TURN_TO_MAN, turnManWayOf(a)) ?? 1.2,
+    variants: 1,
+    byArgs: TURN_MAN_WAYS,
+    variantOf: turnManWayOf,
+    inRest: true,
+    keys: () => [],
+  },
   "lean in": { kind: "react", seconds: fixed(1), variants: 1, look: "You", keys: (_v, _a, ch) => [{ at: 0.3, lean: 0.25 * ch.gesture, nod: -0.05, brow: 0.5 }, { at: 0.8, lean: 0.2 * ch.gesture }] },
   nod: { kind: "react", seconds: fixed(0.8), variants: 1, keys: () => [{ at: 0.4, move: 0.15, nod: 0.22 }, { at: 0.75, nod: 0.04 }] },
   "good night": {
@@ -765,8 +944,15 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
  * The action table. An action he picks on his own takes the seconds of the performance drawn for it, when the
  * caller says whose it is and which variant (ActionDef.seconds); every other action is the row above unchanged.
  */
+/** The acts of ACT_LINES: the seconds are those of the act's performance; the keys are the stand-in's, a small lean in. */
+const ACT_ACTIONS: Readonly<Record<string, ActionDef>> = Object.fromEntries(
+  ACT_LINES.map((line): [string, ActionDef] => [
+    actActionOf(line),
+    { kind: "react", seconds: () => drawnSeconds("sal", actActionOf(line), 0) ?? 1, variants: 1, keys: (_v, _a, ch) => [{ at: 0.3, lean: 0.12 * ch.gesture, brow: 0.3 }, { at: 0.8, lean: 0.06 * ch.gesture }] },
+  ]),
+);
 export const ACTIONS: Readonly<Record<string, ActionDef>> = Object.fromEntries(
-  Object.entries(STAND_IN_ACTIONS).map(([name, def]): [string, ActionDef] => [
+  Object.entries({ ...STAND_IN_ACTIONS, ...ACT_ACTIONS }).map(([name, def]): [string, ActionDef] => [
     name,
     def.kind !== "business" ? def : { ...def, seconds: (args, drawn) => (drawn ? drawnSeconds(drawn.unit, name, drawn.variant) : null) ?? def.seconds(args) },
   ]),

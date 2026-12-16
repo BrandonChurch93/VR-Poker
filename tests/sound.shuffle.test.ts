@@ -115,10 +115,14 @@ describe("the shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system
     expect(world.sound.events).toEqual([]);
   });
 
-  it("a played night (seed 3, 23,000 ticks): five shuffles, each sounded once on the tick Sal's hands start, 1 to 4 ticks after the game says it; the fifth is the strips and sounds cards.overhand", () => {
+  it("a played night (seed 3, 23,000 ticks): five shuffles, each sounded once on the tick Sal's hands start, 1 to 4 ticks after the game says it; the fourth is the strips and sounds cards.overhand", () => {
     const n = night(3, 23000, true);
-    expect(n.said).toEqual([3855, 7904, 11837, 16669, 22332]);
-    expect(n.starts).toEqual([{ since: 3856, variant: 0 }, { since: 7908, variant: 2 }, { since: 11840, variant: 0 }, { since: 16672, variant: 2 }, { since: 22336, variant: 1 }]);
+    // [3855, 7904, 11837, 16669, 22332] until the joiner's stage 72b62091351e (Dec 15, 2026): the night moved from its
+    // second hand on (STATED by the joiner: the dealer pushes the pot on `pot_pushed`); MEASURED the same on the bare stage.
+    expect(n.said).toEqual([3855, 7922, 11872, 16724, 22387]);
+    // The hands' starts moved with it, and the strips (variant 1) are now his fourth shuffle, not his fifth:
+    // [3856/0, 7908/2, 11840/0, 16672/2, 22336/1] before.
+    expect(n.starts).toEqual([{ since: 3856, variant: 0 }, { since: 7924, variant: 2 }, { since: 11876, variant: 0 }, { since: 16728, variant: 1 }, { since: 22388, variant: 2 }]);
     expect(n.rows.map((e) => `${e.tick} ${e.id} ${e.source} ${e.action} ${e.kind}`)).toEqual(n.starts.map((s) => `${s.since} ${s.variant === OVERHAND_VARIANT ? "cards.overhand" : "cards.riffle"} seat:Sal play sound`));
     n.said.forEach((t, i) => {
       expect(n.rows[i].tick - t).toBeGreaterThanOrEqual(1);

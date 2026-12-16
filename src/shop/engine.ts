@@ -2,7 +2,7 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, Thing, Vec3, World } from "../core/world";
+import type { ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
@@ -14,10 +14,19 @@ import { capCallWhy, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingO
 import { createTakeOffState, stepTakeOff, TAKE_OFF, type MayTakeOff, type TakeOffState, type TakeOffStep } from "./takeoff";
 import { plateOf, type ShopPlate } from "./plate";
 import type { HeardNoise } from "./hears";
-import type { StuckDart } from "./stuck";
+import type { DartHeld, StuckDart } from "./stuck";
+import type { BallBack, BallHeld } from "./ballback";
+import type { VinceKept } from "./vincekeeps";
+import { stringJolt, type JoltRow } from "./jolt";
+import { RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
+import { clearMarkHeld, markHeldStep, newMarkHeld, type MarkHeld } from "./markhold";
+import { PRINT_OUT, type PrintOut } from "./printout";
+import type { CigarState, CigarStep } from "./cigar";
+import type { ShowFeed, ShownThing } from "./showrows";
 import {
   createBuyingState,
   netAvailableDollars,
+  orderUidOfThing,
   nonPotDollars,
   orderUid,
   placePurchaseOrder,
@@ -78,6 +87,7 @@ import {
   stopClippersBuzz,
   stopClippersCut,
   stopFlareBurn,
+  stepTape,
   stopSprayStream,
   type ActionEffect,
   type HandOnManAction,
@@ -133,6 +143,7 @@ export interface ShopActionOutcome {
 
 type PlateRow = World["shop"]["full"][number];
 const MEN_MARKED = ["Sal", "Vince", "Donnie"] as const;
+const NO_LINES: readonly SpokenLine[] = [];
 const blankOrder = (): ShopOrder => ({ uid: "", item: "", tick: 0 });
 const blankHeld = (): ShopHeld => ({ uid: "", item: "", stacks: 0 });
 const blankPlate = (): PlateRow => ({ item: "", tick: 0 });
@@ -248,10 +259,41 @@ export class ShopEngine {
    * and the newest rocket bought tonight is the one.
    */
   private rocketNamed: string | null = null;
+  /**
+   * The launch (its tick) whose rocket was already said spent: use.bottle_rocket.spent is said once for one launch,
+   * by the flight's end (src/shop/system.ts) or by a press, whichever comes first (the lead's B8059).
+   */
+  private rocketSpentFor: number | null = null;
   /** The darts asked of the table on this tick, and the darts that stuck on it (src/shop/stuck.ts): written by syncWorld, then emptied. */
   private readonly dartsAsk: string[] = [];
   private readonly dartsNew: StuckDart[] = [];
   private dartsMost = 1;
+  /** The balls given back on this tick and the balls the men have, where that list changed (src/shop/ballback.ts): written by syncWorld, then emptied. */
+  private readonly ballsBack: BallBack[] = [];
+  /** The orders Vince's step 3 took since they were last read (src/shop/vincekeeps.ts). */
+  private readonly vinceTook: string[] = [];
+  /** The orders whose things he has in the world: their mark stays until the things are given back. */
+  private readonly vinceHas = new Set<string>();
+  /** What Vince keeps, where that list is other than it was (null: as it was); the things taken on this tick. */
+  private keptNow: VinceKept[] | null = null;
+  private readonly takenNow: string[] = [];
+  /** Donnie's hand on its way back to the player (src/shop/returns.ts); `at` null until the world is read for it. */
+  private readonly returns: (Omit<ShopReturn, "at"> & { at: Vec3 | null })[] = [];
+  private returnsChanged = false;
+  /** The prints on their way out of the camera (src/shop/printout.ts). */
+  private readonly printsOut: PrintOut[] = [];
+  /** The darts the men hold (src/shop/stuck.ts, the system's memory of them), and the ids the world was last told. */
+  private dartsHeld: readonly DartHeld[] = [];
+  private dartsHeldSaid = "";
+  private printsOutChanged = false;
+  /** The bangs of this tick that kick what lies near (src/shop/jolt.ts). */
+  private readonly joltsNow: JoltRow[] = [];
+  /** The player's cigar as the shop last heard it (src/shop/cigar.ts): undefined, as it was. */
+  private cigarNow: CigarState | null | undefined = undefined;
+  /** Actions of this tick said to the sound (world.things.happened, what "activity"). */
+  private readonly activities: { cue: string; id: string; at: Vec3 }[] = [];
+  private ballsHeld: BallHeld[] | null = null;
+  private showAsk: { things: ShownThing[]; feed: ShowFeed } | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
   /** The play hooks of the loops stopped at a gag's end (onGagEnd), to be asked for again if the night goes on. */
@@ -268,6 +310,9 @@ export class ShopEngine {
   private readonly nowShort: PlateRow[] = [];
   private readonly nowTemper: World["shop"]["temper"] = { Sal: 0, Vince: 0, Donnie: 0 };
   private readonly nowMark: ShopManMarks = { frostUntil: null, sootUntil: null, wetUntil: null };
+  /** The drawn frost and soot of each man, held through his line about it (src/shop/markhold.ts). */
+  private readonly marksHeld: Record<(typeof MEN_MARKED)[number], { frost: MarkHeld; soot: MarkHeld }> = { Sal: { frost: newMarkHeld(), soot: newMarkHeld() }, Vince: { frost: newMarkHeld(), soot: newMarkHeld() }, Donnie: { frost: newMarkHeld(), soot: newMarkHeld() } };
+  private readonly markLinesSaid = new Set<string>();
   private readonly nowHair: ShopHair = { salBald: false, salSidesCut: false, salNewHairCut: false, donnieMulletCut: false, donnieMustacheWhole: false, vinceHairCut: false };
   private readonly nowPrints: ShopPrint[] = [];
   private readonly nowServe: ShopServe = { uid: "", item: "", phase: "taking_payment", since: 0 };
@@ -499,6 +544,20 @@ export class ShopEngine {
     this.ensureValidWallet();
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
+    for (let i = this.printsOut.length - 1; i >= 0; i--) {
+      if (this.tick <= this.printsOut[i]!.outTick) continue;
+      this.printsOut.splice(i, 1);
+      this.printsOutChanged = true;
+    }
+    // Donnie's hand lands (src/shop/returns.ts): its sound on the tick of the landing; the row stands through it.
+    for (let i = this.returns.length - 1; i >= 0; i--) {
+      const r = this.returns[i]!;
+      if (this.tick === r.impactTick) this.sounds.push({ ...RETURN_SOUND[r.how], tick: this.tick });
+      else if (this.tick > r.impactTick) {
+        this.returns.splice(i, 1);
+        this.returnsChanged = true;
+      }
+    }
     // THE NIGHT WENT ON PAST A GAG'S LAST TICK (onGagEnd; the lead's B3586 (1)): the take is named longer than the
     // gag. The loops stopped there whose source still runs are asked for again, each under its key.
     if (this.heldOver.length > 0 && this.tick >= this.heldOverFrom) {
@@ -549,6 +608,8 @@ export class ShopEngine {
     // A looped voice does not outlive its source (the lead's B3537 (1), (3)): the flare's burn ends when the flare
     // is out: burnt down (stepRecovery, just above), put out by the extinguisher, or gone from the room (readWorld).
     if (this.recovery.room.flareBurnSounding && this.recovery.room.flareLitUntilTick === null) stopFlareBurn(this.recovery, this.tick, this.sounds);
+    // Donnie's tape runs out after its own length (src/shop/items.ts, stepTape): the radio comes back, nothing is raised.
+    stepTape(this.recovery, this.tick, this.sounds, this.config);
     // The spray's stream ends on the first tick it was not asked for (the nozzle is held down no more).
     const sprayAsked = this.recovery.room.sprayStreamAskedTick;
     if (sprayAsked !== null && sprayAsked < baseTick) stopSprayStream(this.recovery, this.tick, this.sounds);
@@ -642,8 +703,23 @@ export class ShopEngine {
         };
       }
     }
+    if (action.item === "bottle_rocket" && action.kind === "spent") {
+      const launched = this.recovery.room.rocketLaunchedAtTick;
+      if (launched !== null && this.rocketSpentFor === launched) return { effect: { events: [], sounds: [], notes: ["rocket_already_said_spent"], blocked: true }, resolutions: [] };
+      this.rocketSpentFor = launched;
+    }
+    const litBefore = this.recovery.room.lighterLit === true;
     const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config);
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
+    // The string lit kicks what lies near it (src/shop/jolt.ts); the lighter's lid opened is said to the sound
+    // (the lead's B8127: `lighter.open` on the tick the flame comes up). Both from where the thing held is.
+    if (effect.blocked !== true && action.item === "firecrackers" && action.kind === "light_string") this.joltOfTick(stringJolt(this.placeOfBought(heldItem?.uid ?? null)?.p ?? null));
+    if (!litBefore && this.recovery.room.lighterLit === true) {
+      // The lighter the flame is on: the bought one, else the one the use names, else one a hand holds (the table's
+      // own lighter, id "lighter", lies there from the start and is no order: the sound's builder's measure, Dec 15, 2026).
+      const lighter = this.placeOfBought(heldItem?.uid ?? null) ?? this.placeOfLighter(typeof namedThing === "string" ? namedThing : null);
+      if (lighter !== null) this.activity("lighter.open", lighter.id, lighter.p);
+    }
     // A launch that names its thing (the hands'; B6023 (3)) is said for that thing; one that names none, for the newest bought.
     if (effect.blocked !== true && action.item === "bottle_rocket" && action.kind === "launch") this.rocketNamed = typeof namedThing === "string" && namedThing !== "" ? namedThing : null;
     const resolutions = this.resolveEffectEvents(effect);
@@ -685,6 +761,116 @@ export class ShopEngine {
       // (src/shop/items.ts), without that use's own sound (the dart's is asked for above).
       if (row.bull === true && nightOn) this.resolveEffectEvents({ events: [{ event: "use.darts.bull" }], sounds: [], notes: [] });
     }
+  }
+
+  /**
+   * The balls of this tick (src/shop/ballback.ts, ballStep). `ask`: bought balls that came within reach of a free hand
+   * of a man who catches: named to the table in world.shop.usedUp on this tick, as a dart is. `back`: the balls
+   * given back on this tick: named in world.shop.back for this one tick, each with the place and the speed it leaves
+   * the man with (the table's to make real). `held`: the balls the men have, where that list is other than it was
+   * (null: as it was): kept in world.shop.ballHeld for the drawer, absent while none is held.
+   */
+  ballsOfTick(ask: readonly string[], back: readonly BallBack[], held: readonly BallHeld[] | null): void {
+    for (const id of ask) if (!this.dartsAsk.includes(id)) this.dartsAsk.push(id);
+    for (const row of back) this.ballsBack.push({ id: row.id, p: [row.p[0], row.p[1], row.p[2]], v: [row.v[0], row.v[1], row.v[2]] });
+    if (held !== null) this.ballsHeld = held.map((h) => ({ ...h, p: [h.p[0], h.p[1], h.p[2]] }));
+  }
+
+  /** The extinguisher is being squeezed (it puts out the player's cigar too: src/shop/cigar.ts). */
+  get extinguisherBlasting(): boolean {
+    return this.recovery.room.extinguisherBlasting === true;
+  }
+
+  /** Where the first thing of an order that is in the room is, as the world was last read (readWorld), or null. */
+  private placeOfBought(uid: string | null): { id: string; p: Vec3 } | null {
+    if (uid === null || this.roomThings === null) return null;
+    for (const t of this.roomThings) {
+      if (!t || t.data?.bought !== uid || t.where === "away" || !Array.isArray(t.p) || !t.p.every(Number.isFinite)) continue;
+      return { id: t.id, p: [t.p[0], t.p[1], t.p[2]] };
+    }
+    return null;
+  }
+
+  /** A lighter in the room that is not away: the one named, else the first a hand holds; null with none. */
+  private placeOfLighter(named: string | null): { id: string; p: Vec3 } | null {
+    if (this.roomThings === null) return null;
+    let held: Thing | null = null;
+    for (const t of this.roomThings) {
+      if (!t || t.kind !== "lighter" || t.where === "away" || !Array.isArray(t.p) || !t.p.every(Number.isFinite)) continue;
+      if (named !== null && t.id === named) return { id: t.id, p: [t.p[0], t.p[1], t.p[2]] };
+      if (held === null && t.heldBy !== null && t.heldBy !== undefined) held = t;
+    }
+    return held === null ? null : { id: held.id, p: [held.p[0], held.p[1], held.p[2]] };
+  }
+
+  /** The darts the men hold on this tick (src/shop/stuck.ts, StickMemory.held): written to world.shop.dartHeld. */
+  dartsHeldOfTick(held: readonly DartHeld[]): void {
+    this.dartsHeld = held;
+  }
+
+  /** The orders Vince's step 3 took since this was last asked (src/shop/vincekeeps.ts); the list is emptied. */
+  drainVinceTook(): string[] {
+    return this.vinceTook.splice(0, this.vinceTook.length);
+  }
+
+  /**
+   * What Vince keeps on this tick (src/shop/vincekeeps.ts, keepStep). `orders`: named in world.shop.gone on this
+   * tick; `taken`: their things, named in world.shop.usedUp (so the table takes one out of a hand too) and in
+   * world.shop.taken, for this one tick; `back`: given back, in world.shop.back as a ball is; `kept`: what he has,
+   * where the list is other than it was (null: as it was), kept in world.shop.kept and absent while he has nothing.
+   */
+  keptOfTick(orders: readonly string[], taken: readonly string[], back: readonly BallBack[], kept: readonly VinceKept[] | null): void {
+    for (const uid of orders) {
+      if (!this.gone.includes(uid)) this.gone.push(uid);
+      this.vinceHas.add(uid);
+    }
+    for (const id of taken) {
+      if (!this.dartsAsk.includes(id)) this.dartsAsk.push(id);
+      if (!this.takenNow.includes(id)) this.takenNow.push(id);
+    }
+    for (const row of back) this.ballsBack.push({ id: row.id, p: [row.p[0], row.p[1], row.p[2]], v: [row.v[0], row.v[1], row.v[2]] });
+    if (kept !== null) {
+      this.keptNow = kept.map((k) => ({ ...k }));
+      // An order none of whose things he has any more is the player's again: its mark comes off.
+      for (const uid of [...this.vinceHas]) {
+        if (kept.some((k) => orderUidOfThing(k.id) === uid)) continue;
+        this.vinceHas.delete(uid);
+        const item = this.buying.looseItems.find((l) => l.uid === uid);
+        if (item && !this.temper.vinceConfiscatedUids.includes(uid)) item.confiscatedByVince = false;
+      }
+    }
+  }
+
+  /** A bang of this tick that kicks what lies near it (src/shop/jolt.ts): said in world.shop.jolt for this one tick. */
+  joltOfTick(row: JoltRow | null): void {
+    if (row !== null) this.joltsNow.push({ p: [row.p[0], row.p[1], row.p[2]], reachM: row.reachM, mps: row.mps });
+  }
+
+  /** An action of this tick said to the sound: one row of world.things.happened, what "activity" (the lead's B8051). */
+  activity(cue: string, id: string, at: Vec3): void {
+    this.activities.push({ cue, id, at: [at[0], at[1], at[2]] });
+  }
+
+  /**
+   * The player's cigar on this tick (src/shop/cigar.ts, cigarStep). `takeFrom`: the box one is taken out of: one row
+   * of world.shop.made for the table to make it. `state`: written in world.shop.cigar, absent while he has none.
+   * `lighted`: the talk's own name `cigar.light` (C15.m01) is raised once.
+   */
+  cigarOfTick(step: CigarStep): void {
+    if (step.takeFrom !== null) this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "cigar", count: 1, from: step.takeFrom });
+    this.cigarNow = step.state;
+    for (const c of step.cues) this.activity(c.cue, c.id, c.at);
+    if (step.lighted) this.raiseTableName("cigar.light");
+  }
+
+  /**
+   * The eighteen set out in rows (src/shop/showrows.ts; the press `shop.show` of the preset `show.things`): said to
+   * the table in world.shop.show on this one step and kept for the drawer in world.shop.shown. Nothing is paid, no
+   * order is queued and nothing is written among tonight's buys (the shown things' names are their own: shownUid).
+   * `feed` is showFeedOf(things), made by the caller (this file takes only types from ./showrows).
+   */
+  show(things: readonly ShownThing[], feed: ShowFeed): void {
+    this.showAsk = { things: things.map((t) => ({ ...t, p: [t.p[0], t.p[1], t.p[2]], half: [t.half[0], t.half[1]] })), feed };
   }
 
   /**
@@ -758,6 +944,10 @@ export class ShopEngine {
       const id = `made.${this.nextMadeSeq++}`;
       this.made.push({ id, kind: "print", count: 1, from });
       this.printThings.set(newest.id, id);
+      // It slides out of the camera (src/shop/printout.ts): a row from this tick until it is wholly out.
+      const since = this.ensureValidTick();
+      this.printsOut.push({ id, from, since, outTick: since + PRINT_OUT.ticks });
+      this.printsOutChanged = true;
       // At most shop.printsKept prints are kept: the thing of one that is dropped is sent away.
       for (const [printId, madeId] of [...this.printThings.entries()]) {
         if (prints.some((p) => p.id === printId)) continue;
@@ -793,6 +983,8 @@ export class ShopEngine {
   onHandEnd(): { readonly returnedVinceUids: string[]; readonly cooledMen: ManName[] } {
     const cooled = coolTempersOnHandEnd(this.temper, this.config);
     for (const uid of cooled.returnedVinceUids) {
+      // One whose things he has in the world keeps its mark until they are given back (keptOfTick).
+      if (this.vinceHas.has(uid)) continue;
       const item = this.buying.looseItems.find((l) => l.uid === uid);
       if (item) item.confiscatedByVince = false;
     }
@@ -938,6 +1130,23 @@ export class ShopEngine {
     this.gone.length = 0;
     this.made.length = 0;
     this.nextMadeSeq = 1;
+    this.vinceTook.length = 0;
+    this.vinceHas.clear();
+    this.takenNow.length = 0;
+    this.keptNow = [];
+    this.returns.length = 0;
+    this.returnsChanged = true;
+    this.printsOut.length = 0;
+    this.printsOutChanged = true;
+    this.dartsHeld = [];
+    for (const man of MEN_MARKED) {
+      clearMarkHeld(this.marksHeld[man].frost);
+      clearMarkHeld(this.marksHeld[man].soot);
+    }
+    this.markLinesSaid.clear();
+    this.joltsNow.length = 0;
+    this.cigarNow = null;
+    this.activities.length = 0;
     this.quartersMade = 0;
     this.crackersPulled.clear();
     this.printThings.clear();
@@ -954,6 +1163,7 @@ export class ShopEngine {
     this.rocketShown = null;
     this.rocketLookedTick = null;
     this.rocketNamed = null;
+    this.rocketSpentFor = null;
     this.blastShown = null;
   }
 
@@ -1032,6 +1242,23 @@ export class ShopEngine {
     this.gone.length = 0;
     this.made.length = 0;
     this.nextMadeSeq = 1;
+    this.vinceTook.length = 0;
+    this.vinceHas.clear();
+    this.takenNow.length = 0;
+    this.keptNow = [];
+    this.returns.length = 0;
+    this.returnsChanged = true;
+    this.printsOut.length = 0;
+    this.printsOutChanged = true;
+    this.dartsHeld = [];
+    for (const man of MEN_MARKED) {
+      clearMarkHeld(this.marksHeld[man].frost);
+      clearMarkHeld(this.marksHeld[man].soot);
+    }
+    this.markLinesSaid.clear();
+    this.joltsNow.length = 0;
+    this.cigarNow = null;
+    this.activities.length = 0;
     this.quartersMade = 0;
     this.crackersPulled.clear();
     this.printThings.clear();
@@ -1182,6 +1409,78 @@ export class ShopEngine {
     if (usedUp !== null || this.dartsAsk.length > 0) withUsedUp.usedUp = usedUp !== null ? [usedUp, ...this.dartsAsk] : [...this.dartsAsk];
     else if (withUsedUp.usedUp !== undefined) delete withUsedUp.usedUp;
     this.dartsAsk.length = 0;
+    // The balls given back (src/shop/ballback.ts): said on this one step and absent on every other, as `usedUp` is;
+    // the balls the men have: kept while one is held. Neither is a field of ShopSlice (the engine's owner's file).
+    const withBalls = shop as typeof shop & { back?: BallBack[]; ballHeld?: BallHeld[] };
+    if (this.ballsBack.length > 0) {
+      withBalls.back = [...this.ballsBack];
+      this.ballsBack.length = 0;
+    } else if (withBalls.back !== undefined) delete withBalls.back;
+    if (this.ballsHeld !== null) {
+      if (this.ballsHeld.length > 0) withBalls.ballHeld = this.ballsHeld;
+      else if (withBalls.ballHeld !== undefined) delete withBalls.ballHeld;
+      this.ballsHeld = null;
+    }
+    // What Vince took on this step and what he keeps (src/shop/vincekeeps.ts), the bangs that kick (src/shop/jolt.ts)
+    // and the player's cigar (src/shop/cigar.ts). `taken` and `jolt` stand for this one step; `kept` and `cigar`
+    // while there is one. `taken` and `kept` are no fields of ShopSlice (the engine's owner's file).
+    const withKept = shop as typeof shop & { taken?: string[]; kept?: VinceKept[] };
+    if (this.takenNow.length > 0) withKept.taken = this.takenNow.splice(0, this.takenNow.length);
+    else if (withKept.taken !== undefined) delete withKept.taken;
+    if (this.keptNow !== null) {
+      if (this.keptNow.length > 0) withKept.kept = this.keptNow;
+      else if (withKept.kept !== undefined) delete withKept.kept;
+      this.keptNow = null;
+    }
+    {
+      // The darts the men hold: a row's values never change while it stands, so the ids say whether the list has.
+      let ids = "";
+      for (let i = 0; i < this.dartsHeld.length; i++) ids += `${this.dartsHeld[i]!.id}@${this.dartsHeld[i]!.since};`;
+      if (ids !== this.dartsHeldSaid) {
+        const withDarts = shop as unknown as { dartHeld?: DartHeld[] };
+        if (this.dartsHeld.length > 0) withDarts.dartHeld = this.dartsHeld.map((r) => ({ ...r, from: [r.from[0], r.from[1], r.from[2]] as Vec3, q: [r.q[0], r.q[1], r.q[2], r.q[3]] as DartHeld["q"] }));
+        else delete withDarts.dartHeld;
+        this.dartsHeldSaid = ids;
+      }
+    }
+    if (this.printsOutChanged) {
+      const withPrints = shop as typeof shop & { printOut?: PrintOut[] };
+      if (this.printsOut.length > 0) withPrints.printOut = this.printsOut.map((r) => ({ ...r }));
+      else if (withPrints.printOut !== undefined) delete withPrints.printOut;
+      this.printsOutChanged = false;
+    }
+    if (this.returnsChanged) {
+      const withReturns = shop as typeof shop & { returns?: ShopReturn[] };
+      for (const r of this.returns) if (r.at === null) r.at = resolveSoundPlacement(RETURN_SOUND[r.how].source, world, this.config).at;
+      if (this.returns.length > 0) withReturns.returns = this.returns.map((r) => ({ man: r.man, how: r.how, at: [r.at![0], r.at![1], r.at![2]], since: r.since, impactTick: r.impactTick }));
+      else if (withReturns.returns !== undefined) delete withReturns.returns;
+      this.returnsChanged = false;
+    }
+    if (this.joltsNow.length > 0) shop.jolt = this.joltsNow.splice(0, this.joltsNow.length);
+    else if (shop.jolt !== undefined) delete shop.jolt;
+    if (this.cigarNow !== undefined) {
+      if (this.cigarNow === null) {
+        if (shop.cigar !== undefined) delete shop.cigar;
+      } else {
+        const was = shop.cigar;
+        const now = this.cigarNow;
+        if (!was || was.thing !== now.thing || was.cut !== now.cut || was.lit !== now.lit || was.litTick !== now.litTick || was.drawTick !== now.drawTick) shop.cigar = now;
+      }
+      this.cigarNow = undefined;
+    }
+    if (this.activities.length > 0) {
+      const happened = world.things?.happened;
+      if (Array.isArray(happened)) for (const a of this.activities) happened.push({ what: "activity", cue: a.cue, id: a.id, at: a.at, speed: 0, on: "You" });
+      this.activities.length = 0;
+    }
+    // The eighteen set out (src/shop/showrows.ts): `show` for the table on this one step, `shown` kept for the drawer.
+    // Neither is a field of ShopSlice.
+    const withShow = shop as typeof shop & { show?: ShowFeed; shown?: ShownThing[] };
+    if (this.showAsk !== null) {
+      withShow.show = this.showAsk.feed;
+      withShow.shown = this.showAsk.things;
+      this.showAsk = null;
+    } else if (withShow.show !== undefined) delete withShow.show;
     // The darts that stuck (src/shop/stuck.ts): kept in the world for the night, the oldest going past its STICK.most.
     // Absent until one sticks. Not a field of ShopSlice (the engine's owner's file), as `usedUp` is not.
     if (this.dartsNew.length > 0) {
@@ -1233,8 +1532,10 @@ export class ShopEngine {
     for (let i = 0; i < MEN_MARKED.length; i++) {
       const man = MEN_MARKED[i];
       const m = this.recovery.men[man];
-      mark.frostUntil = m.frostedUntilTick;
-      mark.sootUntil = m.sootyUntilTick;
+      const held = this.marksHeld[man];
+      const speaking = world.talk?.speaking ?? NO_LINES;
+      mark.frostUntil = markHeldStep(held.frost, "frost", man, m.frostedUntilTick, this.tick, secondsToTicks(this.config.shop.frostThawSeconds, this.config), speaking, this.markLinesSaid);
+      mark.sootUntil = markHeldStep(held.soot, "soot", man, m.sootyUntilTick, this.tick, secondsToTicks(this.config.shop.sootFadeSeconds, this.config), speaking, this.markLinesSaid);
       mark.wetUntil = m.wetUntilTick;
       shop.marks[man] = keptRecord(mark, shop.marks[man]);
     }
@@ -1396,13 +1697,21 @@ export class ShopEngine {
         continue;
       }
       if (!res.debounced) {
-        for (const s of res.sounds) this.sounds.push(s);
+        // Donnie gives a bare hand back (src/shop/returns.ts): a row from this tick, the sound when it lands.
+        const how = res.answerBack.kind === "donnie_return_slap" ? "slap" : res.answerBack.kind === "donnie_return_pat" ? "pat" : null;
+        if (how !== null) {
+          const since = this.ensureValidTick();
+          this.returns.push({ man: "Donnie", how, at: null, since, impactTick: since + RETURNS.impactTicks });
+          this.returnsChanged = true;
+        }
+        for (const s of res.sounds) if (how === null || s.id !== RETURN_SOUND[how].id || s.source !== RETURN_SOUND[how].source) this.sounds.push(s);
         for (const ev of res.raisedEvents) this.recordShopEvent(ev);
         if (res.spend) this.pendingSpends.push(res.spend);
         if (res.answerBack.kind === "vince_take_item") {
           const takenUid = res.answerBack.itemUid;
           const loose = this.buying.looseItems.find((l) => l.uid === takenUid);
           if (loose) loose.confiscatedByVince = true;
+          if (loose && !this.vinceTook.includes(takenUid)) this.vinceTook.push(takenUid);
         }
       }
     }

@@ -1,0 +1,52 @@
+{
+  "made": "Dec 15, 2026, 5:59 PM MT",
+  "agent": "lead",
+  "commit": "40dd1041+changes",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still by the free camera of capture (setCamera): from the seat's eye place 0,1.2,0.9 aimed at -0.6,0.9,0, the head turned down to the floor by the chair; NOT the player's head of the take",
+  "view": "eyes",
+  "frame": 290,
+  "tick": 580,
+  "preset": "night.later",
+  "script": {
+    "file": "out/shop/finish/b10/ballcatch-vince.script.rows.json.gz",
+    "sha256OfTheUnpackedFile": "bc1ee529b8500d1fa6d262b1aee4d0eacf318d2b5192c65271c77d7fa081cbb5",
+    "rows": 1021,
+    "what": "the recorded hand rows of one scripted night (startNight script, preset night.later, seed 1987): shop.buy:ball pressed at tick 30, the left hand takes the ball and tosses it at Vince (from tick 381); the table says it hit Vince on the step of tick 556, he has it from 557 and gives it back by a throw on 605 (world.shop.back): the felt is full, no way for his roll is free"
+  },
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "seatStill"
+  },
+  "diagnostic": "none",
+  "takeSha256": "af74e589b98621581c27eb1a0e0672105cc0918f6844d34c46520bee035e3c4c",
+  "framesDrawnBefore": [],
+  "stats": {
+    "calls": 4459,
+    "triangles": 26534242,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 118,
+    "textures": 149,
+    "programs": 95,
+    "perSample": {
+      "calls": 277.625,
+      "triangles": 1658388
+    }
+  },
+  "standIns": []
+}

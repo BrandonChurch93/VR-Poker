@@ -417,7 +417,15 @@ export const realTablePort = (): TablePort => {
         const half = halfOf(b);
         if (Math.hypot(off[0], off[2]) <= OPENING.inM && off[1] >= -half && off[1] <= half + OPENING.overM) return b.id;
       }
-      return null;
+      // THE BEER CASE'S OPEN TOP (the lead's B8053, batch 4, Dec 15, 2026; written by the table's builder for the
+      // hands' review): the same rule as the bowl. The table makes a beer at the grip point of an empty hand that
+      // closes in the top of the standing case (src/scenes/table/beer.ts, beerCaseAt, the one reading of where
+      // that is); the hand is not given the case, and its close window takes the beer a tick later.
+      // VINCE'S BOWL HELD OUT (the lead's B8241, Dec 15, 2026; written by the table's builder for the hands' review):
+      // the same rule again. While Vince holds his bowl out over the felt (src/scenes/table/vincebowl.ts) a hand that
+      // closes in its opening is given a peanut by the table (peanut.ts, offeredBowlAt, the one reading), not the
+      // bowl; a closing on its wall or rim from outside takes the bowl out of his hand as any closing does.
+      return table.beerCaseAt(world.things, at)?.id ?? table.offeredBowlAt(world.things, at)?.id ?? null;
     },
     solids: (): Solid[] => {
       solid ??= deepFrozen<Solid[]>([

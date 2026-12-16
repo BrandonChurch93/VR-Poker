@@ -136,8 +136,18 @@ const ARMS = (name: string, step: number): readonly number[] | null => {
   if (!own) ARMS_HELD.set(key, (own = row.map((x) => x / arms.parts)));
   return own;
 };
+/**
+ * His tell (kit/02-SUBJECT.md: "He cannot stop grinning with good cards"): the word the game puts on his slice
+ * while it shows, and the file's one performance of it for his body (he cannot sit still: his left hand comes up
+ * off the felt twice). Drawn inside his rest (`BOOK.tell`).
+ */
+export const TELL_WORD = "donnie_grins";
+export const TELL = "donnie.action.his-tell.1";
 export const BOOK: Book = {
   home: HOME_PERFORMANCE,
+  // HIS TELL (the register's row donnie.action.his-tell; the lead's B8028): the puppet has no action for it. It is
+  // drawn once a showing of the word, inside his rest (src/scenes/men/drawn.ts, `Book.tell`).
+  ...(CLIP_STEPS[TELL] !== undefined ? { tell: { word: TELL_WORD, plays: TELL } } : {}),
   nameOf: (start, k, names) =>
     actFor({ action: start.action, actionSince: start.since, lineId: start.line, lineSince: start.lineSince, lastLineId: start.line }, k, names) ??
     playedFor(start.action, start.variant, names).name,
@@ -162,6 +172,11 @@ export type Now = Drawn;
  * of its performance; where another begins first, or it ends, he goes over from the pose he was in
  * (src/scenes/men/drawn.ts; the lead's ruling B520 (2)): never a cut to the home pose.
  */
+/** Every performance name of his body's file (seconds.json, `steps`). */
+export const FILE_NAMES: ReadonlySet<string> = new Set(Object.keys((table as unknown as { steps: Record<string, number> }).steps));
+/** What is drawn of him on a tick, read with his file's own names: for his own things' places (src/scenes/men/own.ts). */
+export const ownDrawnAt = (s: Readonly<ManState>, tick: number, k: number): Drawn => drawnAt(BOOK, s, tick, k, FILE_NAMES);
+
 export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => drawnAt(BOOK, s, tick, k, names);
 
 /** How he came into the performance he is in: the pose before it and its first drawn step (src/scenes/men/drawn.ts, `enteredAt`). */

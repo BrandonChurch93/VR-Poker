@@ -6,13 +6,19 @@
 //      v plays number v + 1. Where the puppet has one and the file has one, that one plays.
 //   3. An action that began with a line of his whose act is that action (parts.ts, ACTS) plays the act's own
 //      performance, "sal.act.<line>.1".
+//   3b. A puff he begins while his tell's word shows plays the tell's own performance (TELL_PERFORMANCE below).
 //   4. Where the puppet has one of an action and the file has several, no word says which: the row stays
 //      UNKNOWN and number 1 plays until it is ruled (the lead, Dec 2, 2026).
+//   4b. Where the puppet has several of an action and the file has ONE performance of its part, that one is
+//      the only one it can be and it plays for every variant ("knock": sal.action.check.1), as the lead's
+//      ruling B520 (Dec 5, 2026) has it for Vince: no action of his that the file holds is left at the home
+//      pose. One row waits (NOT_YET below): "show his cards", until his cards ride his hand through it.
 //   5. Everything else is UNKNOWN (the code and the file do not say which) or NONE (no part): he then holds
 //      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
 import type { ManState } from "../../../core/world";
 import { laughOnBeats } from "../../men/laughs";
-import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
+import { ACTIONS, ACT_LINES, actActionOf, ANSWER_EVENTS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
+import builtSeconds from "./seconds.json";
 
 /** The puppet's action -> the part id, as src/scenes/sal/parts.ts has it (tests/scene.sal.played.test.ts holds the two equal). */
 export const PART_OF: Readonly<Record<string, string>> = {
@@ -42,6 +48,8 @@ export const PART_OF: Readonly<Record<string, string>> = {
   "slide stacks back": "sal.action.push-the-pot",
   "take stacks back": "sal.action.pull-in-the-pot",
   "lean in": "sal.action.look-at-the-player",
+  "turn to the player": "sal.action.look-at-the-player",
+  "turn to a man": "sal.action.look-at-another-man",
   "puff his cigar": "sal.action.idle-at-the-table",
   "square the deck": "sal.action.idle-at-the-table",
   "shoot his cuffs": "sal.action.idle-at-the-table",
@@ -54,8 +62,8 @@ export const PART_OF: Readonly<Record<string, string>> = {
 /** Parts parts.ts flags beside an action's own, or for a look or a tell: no puppet action is theirs alone. */
 export const SIDE_PARTS: Readonly<Record<string, string>> = {
   "sal.action.swap-cards": "flagged with \"ask for cards\" (parts.ts): the puppet has one action for the ask and the swap",
-  "sal.action.look-at-the-player": "flagged by a look at the player (parts.ts, look) and by \"lean in\"",
-  "sal.action.look-at-another-man": "flagged by a look at another man (parts.ts, look)",
+  "sal.action.look-at-the-player": "flagged by a look at the player (parts.ts, look), by \"lean in\" and by \"turn to the player\"",
+  "sal.action.look-at-another-man": "flagged by a look at another man (parts.ts, look) and by \"turn to a man\"",
   "sal.action.his-tell": "flagged when a tell shows (parts.ts, tell)",
 };
 /** The line of his -> the puppet action that is its act (parts.ts, ACTS; the same test holds it). */
@@ -66,6 +74,20 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
   "D2.38": "laugh",
   "E8.06": "puff his cigar",
   "H1.04": "lean back",
+  "E2.01": "act E2.01",
+  "A11.07": "act A11.07",
+  "C2.09": "act C2.09",
+  "C6.02": "act C6.02",
+  "C11.01": "act C11.01",
+  "C11.04": "act C11.04",
+  "C11.05": "act C11.05",
+  "D1.58": "act D1.58",
+  "G4.08": "act G4.08",
+  "G4.22": "act G4.22",
+  "G5.04": "act G5.04",
+  "G5.15": "act G5.15",
+  "C8.02": "act C8.02",
+  "H1.10": "act H1.10",
 };
 
 /**
@@ -75,12 +97,63 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
  *   - `sal.action.idle-at-the-table.4`: "idle: a long deep puff on the cigar: he sits up as he draws, his chest and both shoulders rise high and hold, then he lets it out forward and low"
  *   - `sal.action.idle-at-the-table.5`: "idle: two slow puffs with a turn: his trunk turns a little and his right shoulder rises with each draw, a long one and a shorter one"
  */
+/** Whom each performance of "push the pot" goes to, in the order of the file's numbers. */
+export const POT_TO: readonly string[] = ["the player and himself", "the man on his left (Donnie)", "the man on his right (Vince)"];
+/** How he calls the ante in each of the file's three, in the order of the file's numbers (hands 1, 2, 3, then round again). */
+export const ANTE_HOW: readonly string[] = ["pats the felt twice", "raps his knuckles twice and opens his palm", "his finger goes round the table"];
+/** How his body turns to the player whose turn begins, in the order of the file's numbers (one on by each round of each hand). */
+export const TURN_PLAYER_HOW: readonly string[] = ["he leans in across the table", "he sits back and lays his right hand flat on the felt", "he leans in and taps the table"];
+/** How his body turns to a man whose bet it is to open, in the order of the file's numbers. */
+export const TURN_MAN_HOW: readonly string[] = ["he turns his chest to the man on his left (Donnie)", "he turns his chest to the man on his right (Vince)", "he leans on his right forearm towards the man on his right (Vince)"];
 export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> = {
   "puff his cigar": [
     "sal.action.idle-at-the-table.1",
     "sal.action.idle-at-the-table.4",
     "sal.action.idle-at-the-table.5",
   ],
+  // His answer to a thing done to him: number v is the thing ANSWER_EVENTS[v] (puppet/actions.ts, `byArgs`).
+  answer: ANSWER_EVENTS.map((event) => `sal.answer.${event}.1`),
+  // The pot by whom it goes to (puppet/actions.ts, `byArgs`): 0 the player and himself, 1 the man on his left
+  // (Donnie), 2 the man on his right (Vince). One way in the puppet; the argument picks, nothing is drawn.
+  "push the pot": POT_TO.map((_to, v) => `sal.action.push-the-pot.${v + 1}`),
+  // The ante by the hand it opens (puppet/actions.ts, `byArgs`): the file's three in turn, hand 1 the first.
+  "call the ante": ANTE_HOW.map((_how, v) => `sal.action.call-the-ante.${v + 1}`),
+  // His body's turn to the seat whose turn begins (puppet/actions.ts, `byArgs`, `inRest`; respond.ts, turn_started).
+  "turn to the player": TURN_PLAYER_HOW.map((_how, v) => `sal.action.look-at-the-player.${v + 1}`),
+  "turn to a man": TURN_MAN_HOW.map((_how, v) => `sal.action.look-at-another-man.${v + 1}`),
+  // The act of a line that is no action of the table (puppet/actions.ts, ACT_LINES): its own performance.
+  ...Object.fromEntries(ACT_LINES.map((line) => [actActionOf(line), [`sal.act.${line}.1`]])),
+};
+
+/**
+ * Rule 4b's rows that wait, each with what it waits for. MEASURED Dec 15, 2026 (night.first, seed 1987, the
+ * show at tick 8,104, from the seat, rough): the table lays his cards down on the first ticks of "show his
+ * cards" and the action lasts 18 puppet steps; the performance lays them at its step 25 of 45. Played so, he
+ * lifts and turns an empty left hand before his mouth.
+ */
+export const NOT_YET: Readonly<Record<string, string>> = {
+  "show his cards":
+    "It waits: the table lays his cards down on the action's first ticks and the action lasts 18 puppet steps, and the performance lays them at its step 25 of 45, so he would lift and turn an empty hand before his mouth (MEASURED Dec 15, 2026). It takes his fan riding his left hold to that step (the table's) and the action lasting the performance (the night's pace)",
+};
+
+/**
+ * THE ACTIONS OF THE GAME HE PLAYS WHOLE (the puppet's `rideSteps`, src/scenes/sal/puppet/system.ts): the action
+ * runs out where the game's seconds end it, as before, his rest begins as before, and the steps the performance
+ * has left ride that rest: his slice names the action to the performance's last step and nothing else of the
+ * night moves (no business, look, laugh or order of the game comes on another tick). A start of his in those
+ * steps ends it, as a start ends any action. "call the ante": the game gives it 6 puppet steps and the file's
+ * three are 33, 40 and 34, so he was cut to his rest as his hand reached the felt (MEASURED Dec 15, 2026, seed
+ * 1987: 23 of 23 calls cut at step 6).
+ */
+export const WHOLE_ACTIONS: readonly string[] = ["call the ante"];
+const STEPS_OF: Readonly<Record<string, number>> = builtSeconds.steps;
+const NAMES_OF: ReadonlySet<string> = new Set(Object.keys(STEPS_OF));
+/** The puppet steps of the performance drawn for the action just written on his slice, for the actions he plays whole; null for every other. */
+export const wholeSteps = (s: Readonly<Pick<ManState, "action" | "variant">>, _k: number): number | null => {
+  if (!WHOLE_ACTIONS.includes(s.action)) return null;
+  const name = playedFor(s.action, s.variant, NAMES_OF).name;
+  const steps = name === null ? undefined : ownProp(STEPS_OF, name);
+  return typeof steps === "number" && Number.isFinite(steps) && steps >= 1 ? steps : null;
 };
 
 /** He holds its first step when nothing else is named: the home pose (the body's own word: every performance starts there). */
@@ -107,14 +180,21 @@ const ownProp = <T>(rec: Readonly<Record<string, T>>, key: string): T | undefine
 /** Rules 1, 2 and 4 for one puppet action and variant. `names`: every performance name of the body's file. */
 export const playedFor = (action: string, variant: number, names: ReadonlySet<string>): Played => {
   const part = ownProp(PART_OF, action);
+  const safeVariant = Number.isFinite(variant) ? Math.max(0, Math.trunc(variant)) : 0;
+  const explicit = ownProp(VARIANT_PERFORMANCES, action);
+  // An action with no part of its own whose every variant is named (his answers): the named one plays.
+  if (!part && explicit) {
+    const name = explicit[safeVariant] ?? null;
+    if (!name || !names.has(name)) return { kind: "NONE", name: null, why: `the file holds no performance ${name ?? `for variant ${variant}`}` };
+    return { kind: "PLAYS", name, why: `variant ${safeVariant} is named: ${name}` };
+  }
   if (!part) return { kind: "NONE", name: null, why: "parts.ts names no part for this action" };
   const inFile = countOf(part, names);
   if (inFile === 0) return { kind: "NONE", name: null, why: `the file holds no performance of ${part}` };
-  const safeVariant = Number.isFinite(variant) ? Math.max(0, Math.trunc(variant)) : 0;
-  const explicit = ownProp(VARIANT_PERFORMANCES, action);
   if (explicit) {
     const name = explicit[safeVariant] ?? null;
     if (!name || !names.has(name)) return { kind: "NONE", name: null, why: `the file holds no performance ${name ?? `for variant ${variant}`}` };
+    if (ownProp(ACTIONS, action)?.byArgs) return { kind: "PLAYS", name, why: `picked by the action's arguments, not drawn (actions.ts, byArgs): number ${safeVariant} of ${explicit.length} is ${name}` };
     return { kind: "PLAYS", name, why: `explicitly mapped to ${name} (actions.json shows: ["${action}"])` };
   }
   const variants = ownProp(ACTIONS, action)?.variants ?? 1;
@@ -130,11 +210,42 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
             ? `not ruled which: the puppet has 1 of it, the file has ${inFile} of ${part}. ${looked}. The first step of number 1 is held (the home pose): the puppet's idle has no end, and the breath on top is the face player's`
             : `not ruled which: the puppet has 1 of it, the file has ${inFile} of ${part}. ${looked}. Number 1 plays until it is ruled`,
       };
+    // Rule 4b: several in the puppet, one in the file: that one plays, whichever variant the puppet drew.
+    if (inFile === 1) {
+      const waits = ownProp(NOT_YET, action);
+      if (waits) return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has one of ${part}. ${waits}. He holds the home pose` };
+      return { kind: "PLAYS", name: `${part}.1`, why: `the puppet has ${variants} of it, the file has one of ${part}: that one plays for each (B520)` };
+    }
     return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}. ${looked}. He holds the home pose` };
   }
   const clampedVariant = Math.min(inFile - 1, safeVariant);
   return { kind: "PLAYS", name: `${part}.${clampedVariant + 1}`, why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})` };
 };
+
+/**
+ * Rule 3b, HIS TELL (kit/02-SUBJECT.md: "He puffs faster when he is bluffing"). A puff he begins while the word
+ * `sal_puffs_faster` shows on his slice is the tell's own performance: four quick puffs, his shoulders up with
+ * each, in the two seconds a puff of his takes. The game puts the word on and takes it off (world.men.Sal.tells);
+ * the puppet makes his puffs come sooner and oftener while it shows (puppet/system.ts, character.ts); here the
+ * puff itself becomes the quick one. Whether the word showed on the action's first tick is read from the slice's
+ * own `tellSince` and `tellUntil` (CONTRACT.md section M), so a word taken off part way does not change the
+ * performance he is in.
+ */
+export const TELL_WORD = "sal_puffs_faster";
+export const TELL_ACTION = "puff his cigar";
+export const TELL_PERFORMANCE = "sal.action.his-tell.1";
+export type TellSlice = Readonly<Pick<ManState, "tellSince" | "tellUntil">>;
+/** Whether his tell's word showed on `tick` (a tick of now or of the showing before this one). */
+export const tellShowedAt = (s: TellSlice | null | undefined, tick: number): boolean => {
+  if (!s || !Number.isFinite(tick)) return false;
+  const on = s.tellSince ? ownProp(s.tellSince, TELL_WORD) : undefined;
+  if (typeof on === "number" && Number.isFinite(on) && on <= tick) return true;
+  const was = s.tellUntil ? ownProp(s.tellUntil, TELL_WORD) : undefined;
+  return !!was && Number.isFinite(was.since) && Number.isFinite(was.until) && was.since <= tick && tick < was.until;
+};
+/** The tell's performance for an action begun on `since`, or null: the action is not his puff, the word did not show then, or the file holds none. */
+export const tellFor = (s: TellSlice | null | undefined, action: string, since: number, names: ReadonlySet<string>): string | null =>
+  action === TELL_ACTION && tellShowedAt(s, since) && names.has(TELL_PERFORMANCE) ? TELL_PERFORMANCE : null;
 
 /** Rule 3: the act's performance, when this action began with the line whose act it is (within one puppet step of the line), or is the row's laugh begun on the row's beats (src/scenes/men/laughs.ts, `laughOnBeats`). */
 export const actFor = (s: Readonly<Pick<ManState, "action" | "actionSince" | "lineId" | "lineSince" | "lastLineId">>, k: number, names: ReadonlySet<string>): string | null => {
@@ -186,7 +297,7 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
     tick < s.actionSince
   )
     return hold;
-  const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
+  const name = actFor(s, k, names) ?? tellFor(s, s.action, s.actionSince, names) ?? playedFor(s.action, s.variant, names).name;
   if (name === null) return hold;
   const kEff = stepTicksOf(name, s.actionUntil - s.actionSince, k);
   const elapsed = Math.floor((tick - s.actionSince) / k) * k;

@@ -1,0 +1,15 @@
+controls: a build of 5a696d0aa+changes, seed 1987; the game waits on the player at tick 3613 (ante). 2 acts by real pointer and keys.
+lean-bottle: a press on the whiskey bottle from the seat; then E held, a press on it, E let go; F turns it to the mouth, T held tips it; F back, E held, put it back. Ticks 3613 to 5021. MEASURED: the hand took whiskey_bottle, it rose 0.030 m.
+  measures: tookFromTheSeat false, leanedM 0.23, satBackWithinM 0, bottleFromHeadAtMouthM 0.23, movedWhileTHeldM 0.237, putBackWithinM 0
+  the table said: spill whiskey_bottle on felt x13, activity whiskey_bottle on You
+  the game heard of the player: thing_done drink.bottle
+  the hands' reader: move thing
+  lines that began: D4.03 (D4.m01), A1.10 (A1.m02), A1.11 (A1.m03), C1.07 (C1.m03)
+  the script waits on: bottle.pickup, drink.bottle, lean.in
+watch: W brings the watch up, H presses it, H again, W down. Ticks 5021 to 5449. MEASURED: helpOpened true, helpClosed false.
+  the table said: nothing
+  the game heard of the player: thing_done watch.help
+  the hands' reader: move thing, press watch.help
+  lines that began: B11.05 (B11.m02)
+  the script waits on: watch.help
+controls: 2 acts tried; 2 after which the game heard something of the player; 0 page errors. Record: out/work/controls-lean/controls.json

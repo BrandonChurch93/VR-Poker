@@ -13,6 +13,15 @@
 //   world.shop.usedUp the ids of the things used up this tick with nothing made of them (a launched rocket):
 //                     one of them that `gone` sends away leaves the hand that holds it too. Absent or empty
 //                     on every tick but that one (the shop's word of Dec 8, 2026).
+//   world.shop.taken  the ids of the bought things a man takes and keeps this tick: each is let go by the hand
+//                     that holds it and set away, alone of its order; `back` brings it back. Absent on every
+//                     tick but that one (the shop's word of Dec 15, 2026, 10:38 PM MT).
+//   world.shop.back   the bought things given back this tick, each `{ id, p, v }`: one that is away is set in
+//                     the air at `p` with the speed `v` (a ball a man caught and throws back). Absent on
+//                     every tick but that one (the shop's word of Dec 15, 2026).
+//   world.shop.show   the shop's fixed view of all it sells, `{ bare, rows: { uid, item, p, yaw }[] }`, read for
+//                     one tick as `back` is (the shop's word of Dec 15, 2026, 6:24 PM MT; `stepBought`). For a
+//                     capture preset alone: with `bare` the money is set away too, and the night is no game after.
 //
 // Where it lands is landing.ts: on the felt if its footprint has a clear place there, else by the floor.
 //   On the felt: it leaves Sal over the rail beside his left hand (`serveStart`), is carried over what lies
@@ -33,7 +42,8 @@ import { config } from "../../core/config";
 import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
 import { SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
-import { halfOf, makeThing, radiusOf, wake } from "./things";
+import { halfOf, letFly, makeThing, radiusOf, wake } from "./things";
+import { comeBack } from "./queries";
 import { START_FILL } from "./setup";
 import { comesOutAt, firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
@@ -148,9 +158,19 @@ interface ShopFeed {
   made?: readonly MadeRow[];
   /** The ids of the things used up on this tick (the shop's word of Dec 8, 2026; see `stepBought`). */
   usedUp?: readonly string[];
+  /** The ids of the bought things a man takes and keeps on this tick, out of a hand or not (the shop's word of Dec 15, 2026; see `stepBought`). */
+  taken?: readonly string[];
+  /** The things given back on this tick, each with the place and the speed it comes back with (see `stepBought`). */
+  back?: readonly BackRow[];
+  /** The shop's fixed view on this tick: the felt bared, and bought things made at rest at their rows' places (see `stepBought`). */
+  show?: { bare?: boolean; rows?: readonly ShowRow[] } | null;
 }
+interface BackRow { id: string; p: Vec3; v: Vec3 }
+interface ShowRow { uid: string; item: string; p: Vec3; yaw: number; at?: readonly Vec3[] }
+const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length === 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
 /** No thing: what a list of the shop's that is absent reads as, made once. */
 const NONE: readonly string[] = [];
+const NO_ROWS: readonly ShowRow[] = [];
 
 /**
  * WHAT A USE MAKES (rulings B367, 4 and B380, 7; the names settled with the shop's builder): the shop names
@@ -202,6 +222,9 @@ const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] =
   const flatLength = hyp2(off[0], off[2]);
   off = flatLength > 0.3 ? [off[0] / flatLength, 0, off[2] / flatLength] : [0, 0, 1];
   if (off[2] < 0) off = [-off[0], 0, -off[2]];
+  // OUT OF THE CIGAR BOX (the shop's ask, Dec 15, 2026, 9:38 PM MT: "beside the box on the side table where a
+  // hand can take it"): off the end of the box that is nearer the player's seat, not the far one.
+  if (from.kind === "cigar_box" && off[0] * (SEATS.You.at[0] - from.p[0]) + off[2] * (SEATS.You.at[1] - from.p[2]) < 0) off = [-off[0], 0, -off[2]];
   const out: Thing[] = [];
   for (let n = 0; n < count; n++) {
     const step = count === 1 ? 0 : ((n + 0.5) / count - 0.5) * size[axis];
@@ -319,6 +342,7 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
     const step = memberStep(item, n, landing.yaw);
     const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, stepX: step[0], stepZ: step[1] };
     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
+    // (A bought beer is served with its cap off: Sal opens what he sells. The beers of the case are sealed, beer.ts.)
     if (landing.on === "felt") {
       // Sal's hand on that side of him carries it: his left to the player's right, his right to the player's left.
       const t = makeThing(things, row.kind, [start[0] + step[0], start[1], start[2] + step[1]], { id, q, owner: "You", where: "air", data });
@@ -425,6 +449,90 @@ export const servePoseAt = (list: readonly Thing[], t: Thing, tick: number): { p
   return { p: at.p, q: at.q };
 };
 
+/**
+ * A BANG MAKES WHAT LIES NEAR IT JUMP (the shop's builder's ask, Dec 15, 2026, 9:18 PM MT; the lead's B8045,
+ * B8048 and the type of 5444f1c76). `world.shop.jolt` is read as `back` is, for one tick: rows { p, reachM,
+ * mps }. Every loose thing that lies on the table, in no hand and on no way, whose middle is within reachM of p
+ * across the table (level; the heights are not read) is woken and leaves with the speed mps x (1 - d / reachM)
+ * away from p across the table and half of that upward, with no spin. A thing right at p goes straight up.
+ * Bought things too. Left as they are: the house card, what a hand holds, what Sal is taking off, what is on a
+ * way. A row whose place or numbers are not finite, or whose reach or speed is not above 0, is not read.
+ * WHAT COMES BACK: a jolted card of a row, of the deck or of the discards and a jolted stack or roll of a
+ * seat's piles is put back at its own place by `comeBack` (a man's hand, as a knocked thing is) on the first
+ * tick it lies still again, on the table or the floor. The pot's money, the dice and every other loose thing
+ * stay where they come to lie; what goes off the table says "left_table" as ever. A die that jumps so is no
+ * throw: it carries no throwTick and says no "die.rest".
+ */
+const JOLT_HOUSE_CARD = "house_card";
+const comesBackAfterJolt = (t: Thing): boolean => {
+  if (t.kind === "card") return t.data.spot === "row" || t.data.spot === "deck" || t.data.spot === "discards";
+  if (t.kind === "stack" || t.kind === "roll") return t.data.spot === "pile" && typeof t.owner === "string";
+  return false;
+};
+/**
+ * WHAT THE SHOP SAYS OF A THING, COPIED ONTO THE THING (the shop's ask, Dec 15, 2026, 9:38 PM MT; the lead's
+ * B8063: "single cigar geometry/ember/cut and table lighter open/shut lid (functional changes only)").
+ *   THE PLAYER'S CIGAR: `world.shop.cigar = { thing, cut, lit, ... }` names one thing; its `data.cut` and
+ *     `data.lit` are the shop's. The cigar's own frame: the lit end at +z (0, 0, +half its length), the cut end,
+ *     the mouth's, at -z.
+ *   THE LIGHTER'S LID: `data.open` true on the lighter in the player's hand while `world.shop.lighterLit` is
+ *     true (the first such in the list, as src/shop/uses.ts litLighterOf finds it); on no other, and gone when
+ *     the flame is. The lighter's mesh is one piece with the lid built open: the flag is not drawn yet.
+ * Written only when it changes.
+ */
+const stepShopSaid = (world: World): void => {
+  const shop = world.shop;
+  if (!shop) return;
+  const lit = shop.lighterLit === true;
+  const cigar = shop.cigar && typeof shop.cigar.thing === "string" ? shop.cigar : null;
+  let open = false;
+  for (const t of world.things.list) {
+    if (!t || !t.data) continue;
+    if (t.kind === "lighter") {
+      const mine = lit && !open && (t.heldBy === "left" || t.heldBy === "right") && t.where !== "away";
+      if (mine) open = true;
+      if (mine && t.data.open !== true) t.data.open = true;
+      if (!mine && "open" in t.data) delete t.data.open;
+    } else if (cigar && t.id === cigar.thing) {
+      const cut = cigar.cut === true;
+      const burns = cigar.lit === true;
+      if (t.data.cut !== cut) t.data.cut = cut;
+      if (t.data.lit !== burns) t.data.lit = burns;
+    }
+  }
+};
+const stepJolts = (world: World, tick: number, clock: ClockNumbers): void => {
+  const things = world.things;
+  const jolts = (world.shop as { jolt?: readonly { p: Vec3; reachM: number; mps: number }[] }).jolt;
+  if (Array.isArray(jolts)) {
+    for (const row of jolts) {
+      if (!row || !finite3(row.p) || !(row.reachM > 0) || !(row.mps > 0) || !Number.isFinite(row.reachM) || !Number.isFinite(row.mps)) continue;
+      for (const t of things.list) {
+        if (!t || t.where !== "table" || t.heldBy !== null || t.data?.path === true || !hasKind(t.kind)) continue;
+        if (t.kind === JOLT_HOUSE_CARD || typeof t.data.takeSince === "number") continue;
+        const dx = t.p[0] - row.p[0];
+        const dz = t.p[2] - row.p[2];
+        const d = hyp2(dx, dz);
+        if (!(d < row.reachM)) continue;
+        const speed = row.mps * (1 - d / row.reachM);
+        if (!(speed > 0)) continue;
+        const ux = d > 1e-6 ? dx / d : 0;
+        const uz = d > 1e-6 ? dz / d : 0;
+        letFly(t, [ux * speed, speed / 2 + (d > 1e-6 ? 0 : speed / 2), uz * speed]);
+        wake(t);
+        if (comesBackAfterJolt(t)) t.data.jolt = tick;
+      }
+    }
+  }
+  for (const t of things.list) {
+    if (!t || typeof t.data?.jolt !== "number") continue;
+    if (t.heldBy !== null || t.where === "away" || t.where === "hand" || t.where === "man" || t.data.path === true || !comesBackAfterJolt(t)) { delete t.data.jolt; continue; }
+    if (!t.asleep || tick <= t.data.jolt) continue;
+    delete t.data.jolt;
+    comeBack(things, t, tick, clock);
+  }
+};
+
 /** One tick of the bought things: what the shop sent away is taken away, and a serve that has begun to slide is made. */
 export const stepBought = (world: World, tick: number, clock: ClockNumbers): void => {
   const things = world.things;
@@ -451,6 +559,117 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
       t.w = [0, 0, 0];
       if (t.data.path) t.data.path = false;
       wake(t);
+    }
+  }
+  // A BOUGHT THING THE SHOP NAMES IN `usedUp` BY ITSELF, WHERE NO HAND HOLDS IT, IS TAKEN AWAY (the shop's
+  // builder's ask, Dec 15, 2026, 10:19 and 11:18 AM MT: a dart that sticks in the board is the shop's to show
+  // from then, src/shop/stuck.ts; its order's other darts stay). Before, a named thing went only when its whole
+  // order was in `gone` on that tick too. One in a hand named so stays in the hand (tests/table.usedup).
+  for (const id of usedUp) {
+    if (typeof id !== "string") continue;
+    const t = things.list.find((x) => x && x.id === id);
+    if (!t || t.where === "away" || t.heldBy !== null || typeof t.data?.bought !== "string") continue;
+    t.where = "away";
+    t.v = [0, 0, 0];
+    t.w = [0, 0, 0];
+    if (t.data.path) t.data.path = false;
+    wake(t);
+  }
+  // A BOUGHT THING A MAN TAKES OUT OF THE PLAYER'S HAND AND KEEPS (the shop's builder's ask, Dec 15, 2026, 10:38 PM
+  // MT, by the lead's B8161; kit/13: "Vince takes the thing out of the player's hand and keeps it until the hand
+  // is over"). `world.shop.taken` is read as `usedUp` is, for one tick: each bought thing named that is not away
+  // is let go by the hand that holds it and set away, in a hand or not; its order's other things stay, and its
+  // order is not `gone`, so `world.shop.back` brings it back as it brings the ball.
+  const taken: readonly string[] = Array.isArray(feed.taken) ? feed.taken : NONE;
+  for (const id of taken) {
+    if (typeof id !== "string") continue;
+    const t = things.list.find((x) => x && x.id === id);
+    if (!t || t.where === "away" || typeof t.data?.bought !== "string") continue;
+    t.heldBy = null;
+    t.where = "away";
+    t.v = [0, 0, 0];
+    t.w = [0, 0, 0];
+    if (t.data.path) t.data.path = false;
+    wake(t);
+  }
+  // A BOUGHT THING THE SHOP GIVES BACK COMES BACK INTO THE WORLD (the shop's builder's ask, Dec 15, 2026, 1:17 and
+  // 1:55 PM MT: the ball a man caught, src/shop/ballback.ts). `world.shop.back` is read as `usedUp` is, for one
+  // tick: each named thing that is bought and away is in the air at the row's place with its speed, with no
+  // spin, awake, in no hand, the player's. A row whose thing is not away, or whose place or speed is no three
+  // finite numbers, is not read. It is before the hands and the things' own step, so it goes on from this tick.
+  const back = Array.isArray(feed.back) ? feed.back : null;
+  if (back) {
+    for (let i = 0; i < back.length; i++) {
+      const row = back[i];
+      if (!row || typeof row.id !== "string" || !finite3(row.p) || !finite3(row.v)) continue;
+      const t = things.list.find((x) => x && x.id === row.id);
+      if (!t || t.where !== "away" || typeof t.data?.bought !== "string") continue;
+      t.where = "air";
+      t.p = [row.p[0], row.p[1], row.p[2]];
+      t.v = [row.v[0], row.v[1], row.v[2]];
+      t.w = [0, 0, 0];
+      t.heldBy = null;
+      t.owner = "You";
+      if (t.data.path) t.data.path = false;
+      wake(t);
+    }
+  }
+  stepJolts(world, tick, clock);
+  stepShopSaid(world);
+  // THE SHOP'S FIXED VIEW OF ALL IT SELLS (the shop's builder's ask, Dec 15, 2026, 6:24 PM MT: the view
+  // `shop.things`, "all eighteen things in rows on the felt"; the eighteen at true size fit only a bare felt).
+  // `world.shop.show` is read as `back` is, for one tick. With `bare` true every thing of the table's own that
+  // lies on the felt in no hand is set away, the money too, and the house card is kept: so it is for a capture
+  // preset alone, the night is no game after it. Then for each row the things of BOUGHT[item] are made as a serve
+  // makes them (the ids of `boughtIds`, the player's, `bought` and `item` and its step in the order), but at
+  // rest, on no way, turned `yaw` about +y. WHERE EACH THING LIES: at the row's `at[n]`, the shop's own middle
+  // of each thing of the buy, where `at` names as many places as the buy has things, each three finite numbers
+  // (the shop's word of 6:27 PM MT: `p` is the first thing's middle and `at` every thing's); with no such `at`,
+  // `p` is the order's middle as a serve's landing is and each thing lies `memberStep` from it. A row whose uid
+  // has things already, whose item is not sold, or whose place or turn is no finite number is not read. The
+  // places are the shop's: nothing here tests them clear.
+  const show = feed.show;
+  if (show && typeof show === "object") {
+    if (show.bare === true) {
+      for (const t of things.list) {
+        if (!t || t.where !== "table" || t.heldBy !== null || t.kind === "house_card") continue;
+        if (typeof t.data?.bought === "string" || typeof t.data?.made === "string") continue;
+        if (hyp2(t.p[0], t.p[2]) > TABLE.feltRadius) continue;
+        t.where = "away";
+        t.v = [0, 0, 0];
+        t.w = [0, 0, 0];
+        if (t.data.path) t.data.path = false;
+        wake(t);
+      }
+    }
+    const rows = Array.isArray(show.rows) ? show.rows : NO_ROWS;
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r || typeof r.uid !== "string" || r.uid === "" || typeof r.item !== "string" || !finite3(r.p) || !Number.isFinite(r.yaw)) continue;
+      const sold = BOUGHT[r.item];
+      if (!sold || !hasKind(sold.kind)) continue;
+      if (things.list.some((t) => t && (t.id === r.uid || t.data?.bought === r.uid))) continue;
+      const ids = boughtIds(r.uid, sold.count);
+      const q = landingQ(r.yaw);
+      const each = Array.isArray(r.at) && r.at.length === ids.length && r.at.every(finite3) ? r.at : null;
+      // The order's middle, from which each thing's step is said as a serve says it.
+      let midX = r.p[0];
+      let midZ = r.p[2];
+      if (each) {
+        midX = 0;
+        midZ = 0;
+        for (let n = 0; n < each.length; n++) {
+          midX += each[n][0] / each.length;
+          midZ += each[n][2] / each.length;
+        }
+      }
+      for (let n = 0; n < ids.length; n++) {
+        const step = memberStep(r.item, n, r.yaw);
+        const at: Vec3 = each ? [each[n][0], each[n][1], each[n][2]] : [r.p[0] + step[0], r.p[1], r.p[2] + step[1]];
+        const data: Thing["data"] = { bought: r.uid, item: r.item, orderN: n, orderOf: ids.length, stepX: at[0] - midX, stepZ: at[2] - midZ };
+        if (sold.kind in SERVE.fill) data.fill = SERVE.fill[sold.kind];
+        makeThing(things, sold.kind, at, { id: ids[n], q, owner: "You", where: "table", data });
+      }
     }
   }
   const serve = feed.serve;

@@ -1,7 +1,7 @@
 {
  "note": "MEASURED by src/scenes/men/drawnnight.tool.ts: for each whole night, the ticks on which each man's own drawAt drew each performance of his body's file (the three built men seated, rough files, the page's clock with the list read). Each list is in the order of `nights`. Made by the tool, not by hand.",
- "commit": "4518e48a294b6b104f068ac52d42932b087fa455",
- "at": "Dec 15, 2026, 2:34 AM MT",
+ "commit": "f5f23f3238d551afa7abe06daf6f010dc3ea3e38",
+ "at": "Dec 15, 2026, 8:29 PM MT",
  "nights": [
   {
    "preset": "night.first",
@@ -30,6 +30,24 @@
  ],
  "drawn": {
   "Sal": {
+   "sal.act.A11.07.1": [
+    100,
+    100,
+    0,
+    100
+   ],
+   "sal.act.C2.09.1": [
+    172,
+    0,
+    0,
+    172
+   ],
+   "sal.act.D1.58.1": [
+    116,
+    112,
+    0,
+    116
+   ],
    "sal.act.D2.10.1": [
     0,
     96,
@@ -48,89 +66,119 @@
     0,
     60
    ],
+   "sal.act.E2.01.1": [
+    132,
+    132,
+    132,
+    0
+   ],
    "sal.action.call-the-ante.1": [
-    552,
-    408,
-    288,
-    552
+    1020,
+    780,
+    504,
+    1012
+   ],
+   "sal.action.call-the-ante.2": [
+    1120,
+    756,
+    528,
+    1084
+   ],
+   "sal.action.call-the-ante.3": [
+    904,
+    660,
+    508,
+    916
    ],
    "sal.action.call.1": [
-    232,
     260,
-    52,
-    260
+    312,
+    156,
+    312
    ],
    "sal.action.call.2": [
-    520,
-    260,
-    208,
-    416
-   ],
-   "sal.action.call.3": [
-    312,
+    440,
     364,
     156,
     388
    ],
+   "sal.action.call.3": [
+    364,
+    208,
+    104,
+    364
+   ],
+   "sal.action.check.1": [
+    80,
+    0,
+    80,
+    80
+   ],
    "sal.action.deal-the-draw.1": [
-    5276,
+    5280,
     4948,
     3120,
     5280
    ],
    "sal.action.deal.1": [
     1728,
-    2016,
-    1152,
+    1728,
+    864,
     1728
    ],
    "sal.action.deal.2": [
     2592,
-    2016,
-    1152,
+    1728,
+    1440,
     2280
    ],
    "sal.action.deal.3": [
     2304,
-    1152,
+    1728,
     1152,
     2592
    ],
    "sal.action.fold.1": [
-    180,
-    96,
+    132,
     48,
-    180
+    0,
+    192
    ],
    "sal.action.fold.2": [
-    84,
+    144,
     96,
-    96,
-    180
+    144,
+    144
    ],
    "sal.action.fold.3": [
-    216,
-    48,
+    204,
+    96,
     144,
-    120
+    144
+   ],
+   "sal.action.his-tell.1": [
+    1228,
+    920,
+    1740,
+    920
    ],
    "sal.action.idle-at-the-table.1": [
-    85681,
-    70434,
-    51000,
-    81473
+    81009,
+    67183,
+    48548,
+    78649
    ],
    "sal.action.idle-at-the-table.4": [
-    2612,
-    3088,
-    1460,
-    2020
+    2552,
+    3032,
+    1248,
+    1352
    ],
    "sal.action.idle-at-the-table.5": [
-    1696,
-    1804,
-    1344,
-    1996
+    1452,
+    1224,
+    764,
+    936
    ],
    "sal.action.laugh.1": [
     380,
@@ -139,8 +187,8 @@
     64
    ],
    "sal.action.laugh.2": [
-    336,
-    220,
+    304,
+    212,
     0,
     96
    ],
@@ -148,139 +196,151 @@
     444,
     152,
     104,
-    48
+    16
    ],
    "sal.action.lean-back.1": [
-    176,
-    264,
-    256,
-    188
+    140,
+    260,
+    204,
+    440
    ],
    "sal.action.lean-back.2": [
     132,
-    440,
-    260,
-    164
+    276,
+    188,
+    228
    ],
    "sal.action.lean-back.3": [
+    100,
     188,
-    332,
-    160,
-    188
+    232,
+    236
    ],
    "sal.action.look-at-his-cards.1": [
     720,
-    400,
+    480,
     240,
-    720
+    640
    ],
    "sal.action.look-at-his-cards.2": [
-    480,
+    560,
     480,
     400,
     640
    ],
    "sal.action.look-at-his-cards.3": [
-    640,
     560,
+    480,
     320,
-    480
+    560
    ],
    "sal.action.pull-in-the-pot.1": [
     2592,
-    2052,
+    2160,
     1512,
     2700
    ],
    "sal.action.pull-in-the-pot.2": [
-    216,
     108,
     216,
-    108
+    216,
+    0
    ],
    "sal.action.pull-in-the-pot.3": [
-    108,
     216,
     0,
-    108
+    0,
+    216
    ],
    "sal.action.push-a-bet.1": [
     364,
-    364,
-    364,
-    364
+    208,
+    312,
+    468
    ],
    "sal.action.push-a-bet.2": [
-    388,
-    312,
-    308,
-    520
+    364,
+    364,
+    260,
+    364
    ],
    "sal.action.push-a-bet.3": [
-    468,
-    364,
-    104,
-    336
+    492,
+    416,
+    208,
+    388
    ],
    "sal.action.push-the-pot.1": [
-    2944,
-    2448,
-    1632,
-    2944
+    1732,
+    952,
+    680,
+    1732
+   ],
+   "sal.action.push-the-pot.2": [
+    1076,
+    1088,
+    544,
+    1076
+   ],
+   "sal.action.push-the-pot.3": [
+    136,
+    408,
+    408,
+    136
    ],
    "sal.action.raise.1": [
-    112,
+    168,
+    168,
     56,
-    56,
-    112
+    168
    ],
    "sal.action.raise.2": [
-    168,
-    168,
+    112,
+    112,
     168,
     224
    ],
    "sal.action.raise.3": [
     224,
+    112,
     168,
-    168,
-    168
+    112
    ],
    "sal.action.shuffle.1": [
-    1596,
-    912,
-    684,
-    1824
-   ],
-   "sal.action.shuffle.2": [
     1824,
     1368,
+    912,
+    1368
+   ],
+   "sal.action.shuffle.2": [
+    1804,
+    1596,
     1140,
-    1544
+    1852
    ],
    "sal.action.shuffle.3": [
-    1824,
-    1824,
-    912,
+    1524,
+    1124,
+    600,
     1824
    ],
    "sal.action.sip.1": [
-    592,
-    284,
-    212,
-    1004
+    1060,
+    556,
+    432,
+    840
    ],
    "sal.action.sip.2": [
-    736,
-    564,
-    388,
-    1208
+    1112,
+    1079,
+    336,
+    1396
    ],
    "sal.action.sip.3": [
-    500,
-    440,
-    488,
-    1044
+    556,
+    876,
+    492,
+    1540
    ],
    "sal.action.top-up-his-money.1": [
     48,
@@ -350,11 +410,17 @@
     116,
     580
    ],
+   "vince.action.his-tell.1": [
+    252,
+    252,
+    84,
+    216
+   ],
    "vince.action.idle-at-the-table.1": [
-    107657,
-    89246,
-    64051,
-    104581
+    105973,
+    87494,
+    63467,
+    102925
    ],
    "vince.action.lean-back.1": [
     1920,
@@ -433,6 +499,12 @@
     688,
     0,
     216
+   ],
+   "vince.action.swap-cards.1": [
+    1432,
+    1500,
+    500,
+    1440
    ],
    "vince.action.top-up-his-money.1": [
     48,
@@ -520,11 +592,17 @@
     92,
     92
    ],
+   "donnie.action.his-tell.1": [
+    416,
+    308,
+    276,
+    296
+   ],
    "donnie.action.idle-at-the-table.1": [
-    94315,
-    77146,
-    55471,
-    89293
+    93899,
+    76838,
+    55195,
+    88997
    ],
    "donnie.action.idle-at-the-table.2": [
     3394,
@@ -698,6 +776,30 @@
  },
  "actions": {
   "Sal": {
+   "act A11.07": [
+    100,
+    100,
+    0,
+    100
+   ],
+   "act C2.09": [
+    172,
+    0,
+    0,
+    172
+   ],
+   "act D1.58": [
+    116,
+    116,
+    0,
+    116
+   ],
+   "act E2.01": [
+    132,
+    132,
+    132,
+    0
+   ],
    "ante": [
     1168,
     884,
@@ -723,10 +825,10 @@
     936
    ],
    "call the ante": [
-    552,
-    408,
-    288,
-    552
+    3044,
+    2196,
+    1540,
+    3012
    ],
    "deal": [
     6624,
@@ -765,10 +867,10 @@
     0
    ],
    "idle": [
-    76065,
-    61582,
-    45071,
-    73097
+    72177,
+    59287,
+    43703,
+    69849
    ],
    "knock": [
     80,
@@ -777,16 +879,16 @@
     80
    ],
    "laugh": [
-    1224,
-    640,
+    1192,
+    632,
     132,
-    364
+    332
    ],
    "lean back": [
-    496,
-    1036,
-    676,
-    540
+    372,
+    724,
+    624,
+    904
    ],
    "lean in": [
     60,
@@ -819,10 +921,10 @@
     0
    ],
    "puff his cigar": [
-    5376,
-    6632,
-    4276,
-    5156
+    6456,
+    6320,
+    4468,
+    4468
    ],
    "pull in the pot": [
     432,
@@ -867,16 +969,16 @@
     5244
    ],
    "sip": [
-    1576,
-    1084,
-    924,
-    2880
+    2344,
+    2143,
+    984,
+    3344
    ],
    "square the deck": [
-    3004,
-    1756,
-    1052,
-    1744
+    2188,
+    1488,
+    836,
+    2036
    ],
    "take a fold": [
     1336,

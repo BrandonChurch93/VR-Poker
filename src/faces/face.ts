@@ -3,6 +3,7 @@
 // the performance file and the tick, and reads no letter time and no word time.
 // The order of who owns what is kit/14-FACES.md, section 6, last point, and CONTRACT section 6.
 import { clockNumbers, shapeNames } from "../core/config";
+import { staringBack, watchingBrow } from "../core/stare";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
 import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
@@ -166,14 +167,22 @@ export const faceAt = (input: FaceInput): Face => {
     }
   }
   const look = lookAtTick(world, man, tick, c, input.seat, numbers, input.appliedLook);
+  // The look belongs to the current world, not a clip. Read the row the face
+  // sees (the body's row can be one puppet step behind). Keep the actor's
+  // smile, puff and laugh, and never mutate an input shared with another read.
+  const actor = world.men[man];
+  const brow = man === "Vince" && actor ? watchingBrow(actor, tick, c) : 0;
+  const body = brow > (input.body?.browOne ?? 0) ? { ...input.body, browOne: brow } : input.body;
   const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
-  const { adds, headYaw, headPitch, laughSoundActive, laughWeight: addsLaughWeight } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
+  const { adds, headYaw, headPitch, laughSoundActive, laughWeight: addsLaughWeight } = addsAt(world, man, tick, c, body, line, laughSound, input.wordlessStart);
   const laughWeight = Math.max(addsLaughWeight, beatFloorJaw > 0 ? 1 : 0);
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
   const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;
   if (stepped) for (let t = tick; t < tick + per; t++) blink = Math.max(blink, blinkAt(world, man, t, c, input.seat, laughSince));
   else blink = blinkAt(world, man, tick, c, input.seat, laughSince);
+  // B8084: a stare the men's line acts hold outside a row: no blink of his shows.
+  if (body?.lids === "open" || (actor?.lookAt === "You" && staringBack(man, actor, tick, c))) blink = 0;
 
   const lineLook = line.file !== null && line.ease < 1 && line.frame >= 0 && lookMarkedAt(line.file, Math.round(line.frame));
   const eyeLook: Record<string, number> = {};

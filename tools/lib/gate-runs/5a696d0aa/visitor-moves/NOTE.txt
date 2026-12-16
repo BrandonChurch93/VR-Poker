@@ -1,0 +1,1 @@
+The run ended with exit 1 by the tool's own fault: its press to lay the fan down was at y 725 of a 720 high picture, so the page got no pointerdown. The four moves before it stand. Mended in tools/visitor.mjs (every point inside the picture's box; every button down read to be on canvas#view). The run on 0b23c81f2 lays the fan and ends the hand.

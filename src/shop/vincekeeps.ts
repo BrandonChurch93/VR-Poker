@@ -1,0 +1,139 @@
+// VINCE TAKES THE THING AND KEEPS IT TILL THE HAND IS OVER (kit/13-SHOP.md, section 6: "Vince takes the thing out of
+// the player's hand and keeps it until the hand is over"; the lead's B8118, B8145 and B8161, Dec 15, 2026).
+//
+// BEFORE THIS the take was a mark alone (LooseShopItem.confiscatedByVince, src/shop/engine.ts): no use of the thing
+// was taken while he had it, and the thing itself stayed in the player's hand in the world.
+//
+// THE SHOP'S HALF. On the tick of his step 3 with a thing he can take (src/shop/temper.ts, vince_take_item) the
+// order is named for ONE tick in world.shop.gone and each thing of it that is in the world in world.shop.usedUp
+// beside it: the table's own words of today (src/scenes/table/bought.ts, stepBought: an order named gone goes, and a
+// thing of it in a hand goes too when usedUp names it: the hand is let go). The same ids stand for that tick in
+// world.shop.taken (the men's cue of the instant). While he has them a row each stands in world.shop.kept,
+// `{ id, man: "Vince", since, away, source, p, slot }`: the shop's drawer shows the thing at keptAt(row, tick)
+// (src/shop/kept.ts: from where it was, by his hand, to its rest on the rail at his far side) and the men's solver
+// aims his hand at the same point. On the tick the hand is over
+// (the game's hand_ended; coolTempersOnHandEnd gives his things back) they are said in world.shop.back, one every
+// KEEP.betweenTicks ticks, each for ONE tick with the place and the speed it leaves him with: the ball's own road
+// (src/shop/ballback.ts, ballBackOf: his roll over the felt where a way is free, his throw where none is).
+// NOT HERE: no arm of his moves for the take or the return (the men's). A new night clears it (newKeepMemory).
+import type { Thing, Vec3, World } from "../core/world";
+import { ballBackOf, feltThingsOf, type BallBack, type FeltKinds } from "./ballback";
+import { keptRestOf } from "./kept";
+
+/** Ticks between two things given back: no two are set in the air in one another. */
+export const KEEP = { betweenTicks: 12, awayWithinTicks: 3 } as const;
+
+/**
+ * One thing he has: its id in world.things, since which tick; `away`: the table has set it away; `dueAt`: the tick it
+ * is given back on. `source`: where the thing was on the tick he took it; `p`: where it rests while he has it; `slot`:
+ * which place of rest (src/shop/kept.ts: keptAt(row, tick) is where it is drawn on a tick, from `source` to `p`).
+ */
+export interface VinceKept {
+  id: string;
+  man: "Vince";
+  since: number;
+  away: boolean;
+  dueAt?: number;
+  source: Vec3;
+  p: Vec3;
+  slot: number;
+}
+export interface KeepMemory {
+  kept: VinceKept[];
+}
+export const newKeepMemory = (): KeepMemory => ({ kept: [] });
+
+export interface KeepOfTick {
+  /** The orders named gone on this tick (world.shop.gone). */
+  orders: readonly string[];
+  /** The things said to the table on this tick: let go and set away (world.shop.usedUp, world.shop.taken). */
+  taken: readonly string[];
+  /** Given back on this tick (world.shop.back). */
+  back: readonly BallBack[];
+  /** The list of what he has is other than it was. */
+  changed: boolean;
+}
+const NO_IDS: readonly string[] = [];
+const NO_BACKS: readonly BallBack[] = [];
+const NOTHING: KeepOfTick = { orders: NO_IDS, taken: NO_IDS, back: NO_BACKS, changed: false };
+
+const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
+
+/** The hand of his it is given back from: world.men.Vince.handR, else handL, as his own system writes them; none written: null. */
+export const vinceGivingHand = (world: Readonly<World>): Vec3 | null => {
+  const row = (world.men as unknown as Record<string, { handL?: unknown; handR?: unknown } | undefined> | undefined)?.Vince;
+  if (!row) return null;
+  if (finite3(row.handR)) return [row.handR[0], row.handR[1], row.handR[2]];
+  if (finite3(row.handL)) return [row.handL[0], row.handL[1], row.handL[2]];
+  return null;
+};
+
+/**
+ * One tick of what Vince keeps. `took`: the ORDERS (uids) his step 3 took on this tick; `handOver`: the hand's end
+ * gave his things back on this tick (both the engine's). Reads the world and `mem`; writes only `mem`.
+ */
+export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, took: readonly string[], handOver: boolean, feltY: number, feltRadius: number, kinds?: FeltKinds): KeepOfTick => {
+  if (took.length === 0 && mem.kept.length === 0) return NOTHING;
+  const list: readonly Thing[] = Array.isArray(world.things?.list) ? world.things.list : [];
+  let orders: string[] | null = null;
+  let taken: string[] | null = null;
+  let back: BallBack[] | null = null;
+  let changed = false;
+  // What the table has set away since it was asked.
+  for (const k of mem.kept) {
+    if (k.away) continue;
+    const t = list.find((x) => x && x.id === k.id);
+    if (t && t.where === "away") {
+      k.away = true;
+      changed = true;
+    }
+  }
+  for (const uid of took) {
+    if (typeof uid !== "string") continue;
+    for (const t of list) {
+      // Every thing of the order that is in the world: one away already (a stuck dart, a launched rocket) is not his to take.
+      if (!t || t.data?.bought !== uid || t.where === "away" || mem.kept.some((k) => k.id === t.id)) continue;
+      // The first place of rest none of his things has.
+      let slot = 0;
+      while (mem.kept.some((k) => k.slot === slot)) slot++;
+      const rest = keptRestOf(slot, feltY);
+      mem.kept.push({ id: t.id, man: "Vince", since: tick, away: false, source: finite3(t.p) ? [t.p[0], t.p[1], t.p[2]] : rest, p: rest, slot });
+      (taken ??= []).push(t.id);
+      if (!(orders ??= []).includes(uid)) orders.push(uid);
+      changed = true;
+    }
+  }
+  // The hand is over: each is due, one every KEEP.betweenTicks ticks, the oldest first.
+  if (handOver) {
+    let n = 0;
+    for (const k of mem.kept) if (k.dueAt === undefined) k.dueAt = tick + n++ * KEEP.betweenTicks;
+  }
+  for (let i = 0; i < mem.kept.length; i++) {
+    const k = mem.kept[i]!;
+    if (k.dueAt === undefined || tick < k.dueAt) continue;
+    if (!k.away) {
+      // Asked of the table a tick or two ago: it is given back once it is away. One the table never took is dropped.
+      if (tick - k.since <= KEEP.awayWithinTicks) continue;
+      mem.kept.splice(i--, 1);
+      changed = true;
+      continue;
+    }
+    mem.kept.splice(i--, 1);
+    changed = true;
+    const hand = vinceGivingHand(world);
+    // His system writes no hand (a world without the men): it comes down on the felt before the player.
+    if (hand === null) {
+      (back ??= []).push({ id: k.id, p: [0, feltY + 0.15, feltRadius * 0.4], v: [0, 0, 0] });
+      continue;
+    }
+    const { p, v } = ballBackOf("Vince", hand, feltY, feltRadius, kinds ? feltThingsOf(world, k.id, feltY, feltRadius, kinds) : [], kinds?.inReach);
+    (back ??= []).push({ id: k.id, p, v });
+  }
+  return taken === null && back === null && !changed ? NOTHING : { orders: orders ?? NO_IDS, taken: taken ?? NO_IDS, back: back ?? NO_BACKS, changed };
+};
+
+/** What he has, as the world keeps it (world.shop.kept; absent while he has nothing). */
+export const vinceKeptOf = (world: Readonly<World>): readonly VinceKept[] => {
+  const rows = (world.shop as unknown as { kept?: unknown } | undefined)?.kept;
+  return Array.isArray(rows) ? (rows as VinceKept[]) : [];
+};

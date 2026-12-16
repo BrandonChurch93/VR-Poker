@@ -119,6 +119,14 @@ const joins = new WeakMap<World, TalkJoin>();
 export const sayLine = (world: World, lineId: string): boolean => joins.get(world)?.sayLine(world, lineId) ?? false;
 /** True if `lineId` has a shipped voice file on this world's join. */
 export const hasLineFile = (world: World, lineId: string): boolean => joins.get(world)?.hasLineFile(lineId) ?? false;
+/** Read only this world's clock. A stand-alone drawing or a saved world has no live queue. */
+export const nextLineTick = (world: World, man?: ManName): number | null => {
+  let first = joins.get(world)?.talk()?.talk.nextLineTick(man) ?? Infinity;
+  for (const l of world.talk.coming) {
+    if (l.cutTick === null && (!man || l.speaker === man)) first = Math.min(first, l.startTick);
+  }
+  return Number.isFinite(first) ? first : null;
+};
 
 // ---- THE DOOR BETWEEN THE ROOM AND THE TALK (kit/addenda/014, the manager's call M69) ----
 // The room's schedule says from when a siren is due; the talk says when it starts: on the first tick the

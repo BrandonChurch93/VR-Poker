@@ -703,8 +703,17 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         const toldOffMm = toldAt
           ? Math.hypot(toldAt[0] - px, toldAt[1] - pz) * 1000
           : Infinity;
-        // the third place on a table that tells the hand the let-go's own place (f6183c21): a place it can reach
-        const laidByHand = what === "stack" && px === -0.4 && toldOffMm > 1;
+        // the third place on a table that tells the hand the let-go's own place (f6183c21): a place it can reach.
+        // RESTATED Dec 15 (the lead's B8045: the table's first builder owns the reach and the free place with the
+        // hands' reader). The row read "a place it can reach" from the asked x alone. Since the men's piles moved
+        // (the table's 64e7e5ea83) Vince's first pile stands at the third place: the table tells (-0.3013, -0.0530),
+        // 150.0 mm off and past the bound, the hand names it as this row's first rule asks, and the thing lies
+        // 0.00 mm from the place the let-go takes. Whether a told place is past the bound is the hand's own
+        // reckoning (the wrist's place for it against the leaned shoulder), so the row reads from the hand which
+        // of the two it did, and holds each to its own bar as before: a place named is the place told to
+        // 0.001 mm; no place named and the thing lies within 1 mm of the place told. Told the pointer's place
+        // itself (the first two), the hand must name it, as before. No bar is changed.
+        const laidByHand = toldOffMm > 1 && named === null;
         console.log(
           `${say}: the table told the hand ${toldAt ? `(${toldAt[0].toFixed(4)}, ${toldAt[1].toFixed(4)}), ${toldOffMm.toFixed(1)} mm from the pointer's place` : "no place"}; read as ${laidByHand ? "a laying at the place told (no place named)" : "a stroke to the place told (the place named)"}; the farthest a wrist stood from its shoulder ${b.farthest().toFixed(4)} m`,
         );

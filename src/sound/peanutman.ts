@@ -57,6 +57,8 @@ export const peanutsOnMen = (world: Readonly<World>, menNames: readonly string[]
   for (let i = 0; i < rows.length; i++) {
     const h = rows[i]!;
     if (h.what !== "hit" || !(h.speed > 0) || !menNames.includes(h.on)) continue;
+    // The third throw is intercepted. It sounds at Vince's mouth, not his head.
+    if (h.on === "Vince" && world.shop?.peanutReplies?.some(r => r.man === "Vince" && r.thing === h.id && r.tick === world.tick)) continue;
     const thing = world.things.list.find((t) => t && t.id === h.id);
     if (!thing || thing.kind !== "peanut") continue;
     const head = (world.men as Record<string, { headDrawn?: { p: Vec3; q: readonly number[]; halfM: Vec3 } } | undefined> | undefined)?.[h.on]?.headDrawn;

@@ -41,10 +41,9 @@ export const PART_OF: Readonly<Record<string, string>> = {
 
 /** Parts parts.ts flags beside an action's own, or for a look or a tell. */
 export const SIDE_PARTS: Readonly<Record<string, string>> = {
-  "vince.action.swap-cards": 'flagged with "ask for cards" (parts.ts): the puppet has one action for the ask and the swap',
   "vince.action.look-at-the-player": 'flagged by a look at the player (parts.ts, look) and by "lean in"',
   "vince.action.look-at-another-man": "flagged by a look at another man (parts.ts, look)",
-  "vince.action.his-tell": "flagged when a tell shows (parts.ts, tell)",
+  "vince.action.his-tell": "drawn inside his rest when his tell's word shows (BOOK.tell below); no puppet action is its own",
 };
 
 /** The line of his -> the puppet action that is its act (parts.ts, ACTS). */
@@ -52,6 +51,17 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
   "C6.21": "laugh",
   "E1.06": "nod",
 };
+
+/** His asks for cards and the swap that is drawn after one (`BOOK.thenOf`). */
+const ASK = "vince.action.ask-for-cards.";
+export const SWAP = "vince.action.swap-cards.1";
+/**
+ * His tell (kit/02-SUBJECT.md: "The toothpick stops moving when his hand is good"): the word the game puts on his
+ * slice while it shows, and the file's one performance of it for his body (he settles, his right hand flat on the
+ * felt and still). Drawn inside his rest (`BOOK.tell`).
+ */
+export const TELL_WORD = "vince_toothpick_stops";
+export const TELL = "vince.action.his-tell.1";
 
 /** Home pose: first step of his table idle performance. */
 export const HOME_PERFORMANCE = "vince.action.idle-at-the-table.1";
@@ -153,6 +163,13 @@ export const BOOK: Book = {
   // The row a laugh began with is read from his slice (the puppet's record of the start holds the row before it).
   sliceOf: (s, k) => breathSliceOf(s, k),
   stepsOf: (name) => CLIP_STEPS[name] ?? null,
+  // THE SWAP AFTER THE ASK (the register's row vince.action.swap-cards; the lead's B8028, "the next unbuilt thing"): the
+  // puppet has one action for the two ("ask for cards"), as long as his ask's performance. Where his rest follows
+  // it, the file's one swap is drawn first and his rest begins on its last step (src/scenes/men/drawn.ts, `Book.thenOf`).
+  thenOf: (name) => (name.startsWith(ASK) && CLIP_STEPS[SWAP] !== undefined ? SWAP : null),
+  // HIS TELL (the register's row vince.action.his-tell; the lead's B8028): the puppet has no action for it. It is drawn
+  // once a showing of the word, inside his rest (src/scenes/men/drawn.ts, `Book.tell`).
+  ...(CLIP_STEPS[TELL] !== undefined ? { tell: { word: TELL_WORD, plays: TELL } } : {}),
   sipOf: (name) => SIPS[name] ?? null,
   arms: arms.chain,
   armsOf: (name, step) => ARMS(name, step),
@@ -173,6 +190,11 @@ export type Now = Drawn;
  * of its performance; where another begins first, or it ends, he goes over from the pose he was in
  * (src/scenes/men/drawn.ts; the lead's ruling B520 (2)): never a cut to the home pose.
  */
+/** Every performance name of his body's file (seconds.json, `steps`). */
+export const FILE_NAMES: ReadonlySet<string> = new Set(Object.keys((table as unknown as { steps: Record<string, number> }).steps));
+/** What is drawn of him on a tick, read with his file's own names: for his own things' places (src/scenes/men/own.ts). */
+export const ownDrawnAt = (s: Readonly<ManState>, tick: number, k: number): Drawn => drawnAt(BOOK, s, tick, k, FILE_NAMES);
+
 export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => drawnAt(BOOK, s, tick, k, names);
 
 /** How he came into the performance he is in: the pose before it and its first drawn step (src/scenes/men/drawn.ts, `enteredAt`). */

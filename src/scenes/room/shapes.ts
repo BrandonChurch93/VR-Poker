@@ -26,7 +26,8 @@ import {
   fanTasselMaterial,
 } from "./fan";
 import { BULB_HDR_GAIN, buildLampGeometries, lampDomeInsideY, lampInsideMaterial, lampShadeMaterial } from "./lamp";
-import { lampPlaces, smokeStateOf } from "./room";
+import { lampPlaces, playerLitCigarTip, smokeStateOf } from "./room";
+import { isSalCigarExtinguished, makeRoomEffects } from "./effects";
 import {
   beadsRailMaterial,
   beadsStrandMaterial,
@@ -572,28 +573,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
 
   // The smoke: the shared look's (src/world/smoke.ts), a function of tick, seed and room smoke state
   // (night thickening + hand/thrown-thing swirls + fan coupling). Thread 0 tracks Sal's cigar, thread 1 the ashtray,
-  // thread 2 a lit cigar in the player's hand.
+  // thread 2 the player's own lit cigar (world.shop.cigar, B8064).
   const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
-  const cigarTipQuat = new THREE.Quaternion();
-  const cigarTipOffset = new THREE.Vector3();
-  const playerLitCigarTip = (world: Readonly<World>): [number, number, number] | null => {
-    const list = world.things?.list;
-    if (!list) return null;
-    for (const thing of list) {
-      if (thing.kind !== "cigar" || thing.where === "away") continue;
-      if (thing.heldBy === null && !thing.data?.lit) continue;
-      const p = thing.p;
-      if (!p || !Number.isFinite(p[0]) || !Number.isFinite(p[1]) || !Number.isFinite(p[2])) continue;
-      const q = thing.q;
-      if (q && Number.isFinite(q[0]) && Number.isFinite(q[1]) && Number.isFinite(q[2]) && Number.isFinite(q[3])) {
-        cigarTipQuat.set(q[0], q[1], q[2], q[3]);
-        cigarTipOffset.set(0, 0, 0.065).applyQuaternion(cigarTipQuat);
-        return [p[0] + cigarTipOffset.x, p[1] + cigarTipOffset.y, p[2] + cigarTipOffset.z];
-      }
-      return [p[0], p[1], p[2] + 0.065];
-    }
-    return null;
-  };
+  const roomEffects = makeRoomEffects(parts["room.smoke-in-the-room"]);
 
   // All 17 room parts (including room.smoke-in-the-room) are built; no room standIn flags remain.
   // The plain stand-in light is not a shape: it is the plain material's uniforms, set in draw() below.
@@ -739,11 +721,13 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     tubeGlow.uniforms.uNeonLevel.value = neonLevel;
     tubeGlow.uniforms.uFlagged.value = flagged ? 1 : 0;
     const smokeNow = smokeStateOf(room);
+    const salTip = builtCigarTip();
+    const salExtinguished = isSalCigarExtinguished(world, safeTick);
     roomSmoke.set(
       { lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot },
       safeFrame,
       hz,
-      builtCigarTip(),
+      salExtinguished ? null : salTip,
       {
         nightThick: smokeNow.nightThick,
         swirls: smokeNow.swirls,
@@ -751,6 +735,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
         playerCigarTip: playerLitCigarTip(world),
       },
     );
+    roomEffects.set(world, safeTick, hz, salTip);
   };
 
   let disposed = false;
@@ -808,6 +793,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       }
     }
     curtain.dispose();
+    roomEffects.dispose();
     for (const geo of geometries) geo.dispose();
     for (const mat of materials) mat.dispose();
     light?.map.dispose();

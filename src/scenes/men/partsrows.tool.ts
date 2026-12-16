@@ -116,9 +116,9 @@ for (const [unit, { man, played, own }] of Object.entries(UNITS)) {
   const reached = new Set<string>();
   const startedBy = new Map<string, string[]>();
   for (const action of Object.keys(played.PART_OF)) {
-    const def = (ACTIONS as Record<string, { variants: number }>)[action];
+    const def = (ACTIONS as Record<string, { variants: number; byArgs?: number }>)[action];
     if (!def) continue;
-    for (let v = 0; v < def.variants; v++) {
+    for (let v = 0; v < (def.byArgs ?? def.variants); v++) {
       const name = played.playedFor(action, v, names).name;
       if (name === null || !names.has(name)) continue;
       reached.add(name);

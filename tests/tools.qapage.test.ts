@@ -2,7 +2,7 @@
 // or tools/keyboardpass.mjs counts only when it is of this commit; a red line fails the row; none makes it PASS.
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of tools/
-import { pageEvidence, rowOf, STILLS_LACK, KEYBOARD_LACK, REVIEW_LACK, MODES_LACK, MODES_STILLS, SLOW_LACK } from "../tools/lib/qa-page.mjs";
+import { pageEvidence, rowOf, STILLS_LACK, KEYBOARD_LACK, REVIEW_LACK, MODES_LACK, MODES_STILLS, SLOW_LACK, COMFORT_LACK } from "../tools/lib/qa-page.mjs";
 // @ts-expect-error a plain module of tools/
 import { ROWS } from "../tools/lib/qa-rows.mjs";
 
@@ -143,5 +143,33 @@ describe("rows 16 and 17's evidence from the page tools' records", () => {
     const red = pageEvidence(20, slow({ lines: [{ state: "FAIL", name: "No line is called before its sound and face are loaded", words: "3 called too soon" }] }), HEAD);
     expect(red.red).toBe(true);
     expect(red.lines[0]).toMatch(/: FAIL\s/);
+  });
+  it("row 21: the frame runs take the lack away; a real headset stands as a lack in its own words; a change in one frame is red", () => {
+    const comfort = (over = {}) => ({
+      what: "comfort: kit/09-QA-GAUNTLET.md row 21",
+      commit: HEAD,
+      from: "a copy of this tree, built and served from this machine in capture",
+      liveAddress: false,
+      stills: ["out/lamp.out.strip.jpg", "out/fireball.strip.jpg"],
+      lines: [
+        { state: "PASS", name: "nothing moves the player: the head the game holds, read on every tick of each run's night", words: "2,000 of 2,000 ticks" },
+        { state: "PASS", name: "nothing moves the horizon: each drawn frame laid over the frame before, by the edges of the picture", words: "260 of 260 frames" },
+        { state: "PASS", name: "the lamp going out changes the light over at least a few frames (a few read as 3; a frame is a tick)", words: "in 33 frame steps" },
+        { state: "NOT MEASURED", name: "nothing moves the player or the horizon in a real headset", words: "nobody in the build has a headset" },
+      ],
+      ...over,
+    });
+    expect(ROWS.find((r: { n: number }) => r.n === 21).lacks).toEqual([COMFORT_LACK]);
+    expect(rowOf(comfort())).toBe(21);
+    expect(pageEvidence(21, null, HEAD)).toEqual({ lines: [], lacks: [COMFORT_LACK], red: false });
+    const e = pageEvidence(21, comfort(), HEAD);
+    expect(e.red).toBe(false);
+    expect(e.lacks).toEqual(["nothing moves the player or the horizon in a real headset (not measured by tools/comfort.mjs)"]);
+    expect(e.lines.at(-1)).toMatch(/tools\/comfort\.mjs, commit .*stills out\/lamp\.out\.strip\.jpg, out\/fireball\.strip\.jpg; not run at the live address/);
+    const red = pageEvidence(21, comfort({ lines: [{ state: "FAIL", name: "the fireball coming changes the light over at least a few frames (a few read as 3; a frame is a tick)", words: "in 1 frame step" }] }), HEAD);
+    expect(red.red).toBe(true);
+    expect(red.lines[0]).toMatch(/: FAIL\s/);
+    // A record of another commit is not read.
+    expect(pageEvidence(21, comfort({ commit: "0000000aaaa" }), HEAD).lacks).toEqual([COMFORT_LACK]);
   });
 });

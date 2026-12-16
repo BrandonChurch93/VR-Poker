@@ -3,6 +3,7 @@
 // The men never guess: an action of the game starts because the game said so, on the tick it said so.
 import { config, type ShowcaseConfig } from "../../../core/config";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../../../game/events";
+import { ANSWER_WAITS, answers, TURN_TO_MAN, TURN_TO_PLAYER } from "./actions";
 
 /** One thing a man does about a happening. `must`: an action of the game, it cuts what he is doing. */
 export interface Response {
@@ -30,6 +31,51 @@ const none = (): Response[] => [];
 const lookAt = (target: string): Response[] => [{ look: target }];
 const MOVE_ACTION = { check: "knock", bet: "push a bet", call: "call", raise: "raise", fold: "fold" } as const;
 
+/**
+ * THE BODY'S ANSWER WHERE THE FILE HOLDS NONE (the lead's B8047, Dec 15, 2026: "actual behaviour and answers on
+ * Vince and Donnie as well as the dealer"). Vince's and Donnie's body files hold no performance for a thing done
+ * to them (their 62 rows `<man>.answer.*` are stand-ins and stay so), and until now they only turned their eyes
+ * to the player. They now do one of two moves their files do hold: a thing that hits, burns, sprays, cuts or is
+ * thrown makes the man lean back from it (his "lean back"); a thing that is a touch, a grab, a picture, the
+ * tonic or his temper rising makes him turn his body to the player (his "lean in", which plays his look at the
+ * player). Both are reactions: they begin only when he is free and cut nothing. By the event's name alone.
+ * The event's name goes with the move (`args`): his built body lays his hand's own answer on the base move by
+ * it (src/scenes/men/handanswer.ts; B8089): a cover of the face, a hand to the hair, a guard of his own thing, a
+ * catch and give, a duck (a thing thrown: he ducks forward under it, so its base is the turn, not the lean back).
+ */
+const RECOILS: readonly string[] = [
+  "use.darts.hit", "use.ball.hit", "use.ball.head", "use.quarters.hit", "use.hairspray.spray", "use.hairspray.fire", "use.firecrackers.single",
+  "use.extinguisher.blast", "use.lighter.flame", "use.clippers.", "hands.slap", "hands.fist", "hands.cutter", "hands.drink",
+];
+export const bodyAnswerOf = (event: string): "lean back" | "lean in" => (RECOILS.some((stem) => event.startsWith(stem)) ? "lean back" : "lean in");
+/**
+ * VINCE HAS NOT MOVED (the lead's B8183, Dec 15, 2026; the script's directions of G4.09 "sooty, he has not
+ * moved", G4.23 "frosted white, he has not moved", H1.02 and H1.11 "he has not moved", and of G4.17 after the
+ * string of firecrackers). For these his reaction starts nothing and turns no look: his body stays in what it
+ * was doing, the marks are drawn on him (src/scenes/men/marks.ts) and his line is said with his face.
+ */
+export const VINCE_STILL: readonly string[] = ["use.hairspray.fire.vince", "use.extinguisher.blast.vince", "hands.slap.vince", "hands.drink.vince"];
+export const standsStill = (me: string, event: string, man: string | null): boolean =>
+  me === "Vince" && (man === null ? STARTLES.includes(event) : man === me && VINCE_STILL.includes(event));
+/**
+ * THINGS DONE TO A MAN THAT HIS LINE'S OWN ACT ANSWERS (the lead's B8182 and B8203, Dec 15, 2026). Vince's and
+ * Donnie's peanut (C6.10, C6.11) is played from the real peanut an instant after it lands, the dart thrown at
+ * Vince (G3.05) is caught "without looking", and a fist at Vince or Donnie (H1.05 and after) is met by a palm or
+ * a duck laid on the event's clock (B8216): all by the lead's line play. The names are whole event names. A base move begun here too would
+ * be a second one over it, and a look turned here would turn him to the player: his reaction starts nothing and
+ * turns no look.
+ */
+export const LINE_ANSWERS: readonly string[] = ["hands.peanut.vince", "hands.peanut.donnie", "use.darts.hit.vince", "hands.fist.vince", "hands.fist.donnie"];
+/**
+ * BANGS DONE TO NO MAN THAT DONNIE'S OWN DIP ANSWERS (the lead's B8216: his dip below the table's edge at the
+ * string, G4.16, and at the rocket is laid on the event's clock by the lead's line play). The base start back is
+ * not begun for him there; the ball of fire still makes him start back.
+ */
+export const DONNIE_DIPS: readonly string[] = ["use.firecrackers.string", "use.bottle_rocket.launch"];
+export const lineAnswers = (event: string): boolean => LINE_ANSWERS.includes(event);
+/** The bangs and the ball of fire that are done to no man: every man at the table starts back from them. */
+export const STARTLES: readonly string[] = ["use.firecrackers.string", "use.bottle_rocket.launch", "use.hairspray.fire"];
+
 export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // ---- the night ----
   night_started: () => lookAt("You"),
@@ -37,7 +83,8 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   player_left: () => lookAt("You"),
   // ---- ante and deal ----
   hand_started: () => [{ cards: "none" }],
-  ante_called: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "call the ante", must: true }] : lookAt(dealer(c))),
+  // The hand's number goes with it: the dealer's three ways of calling come in turn by it (actions.ts, `byArgs`).
+  ante_called: (e, me, _t, c) => (me === dealer(c) ? [{ action: "call the ante", args: [e.hand], must: true }] : lookAt(dealer(c))),
   ante_paid: (e, me) => (e.seat === me ? [{ action: "ante", must: true }] : e.seat === "You" ? lookAt("You") : none()),
   nudge_due: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "nudge", look: "You" }] : lookAt("You")),
   shuffle_started: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "shuffle", must: true }] : lookAt("deck")),
@@ -60,10 +107,21 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   betting_round_started: () => none(),
   betting_round_skipped: () => lookAt("You"),
   betting_round_ended: () => lookAt("pot"),
-  turn_started: (e, me) => (e.seat === me ? lookAt("cards") : lookAt(e.seat)),
+  // The dealer's body turns with his eyes (actions.ts, TURN_TO_PLAYER, TURN_TO_MAN; only in his rest): to the
+  // player at each turn of his, to a man when the bet is his to open. Any other turn: a look, as before.
+  turn_started: (e, me, _t, c) => {
+    if (e.seat === me) return lookAt("cards");
+    if (me !== dealer(c)) return lookAt(e.seat);
+    if (e.seat === "You") return [{ action: TURN_TO_PLAYER, args: [e.seat, e.hand, e.round], look: e.seat }];
+    return e.toCallStacks === 0 ? [{ action: TURN_TO_MAN, args: [e.seat, e.hand, e.round], look: e.seat }] : lookAt(e.seat);
+  },
   move: (e, me, _t, c) => {
     if (e.seat === me) return [{ action: MOVE_ACTION[e.move], must: true, ...(e.move === "fold" ? { cards: "none" } : {}) }];
     if (e.move === "fold" && me === dealer(c)) return [{ action: "take a fold", args: [e.seat], must: true }];
+    // The player pushed more than the round allows (B5.m01, "he slides the extra back"): the game says it on his move
+    // (`stacksSlidBack`), never as `stacks_returned`, and the table sends the extra from the pot to his pile under the
+    // dealer's name on that tick. The dealer's hand goes with it, when no action of the game holds him (B8152).
+    if (e.seat === "You" && e.stacksSlidBack > 0 && me === dealer(c)) return [{ action: "slide stacks back", args: [e.seat], look: "You" }];
     return lookAt(e.move === "check" || e.move === "fold" ? e.seat : "pot");
   },
   move_refused: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "wave it back", look: "You" }] : lookAt("You")),
@@ -79,11 +137,13 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // ---- the showdown and the pot ----
   showdown_started: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "call for the cards", must: true }] : lookAt(dealer(c))),
   hand_shown: (e, me, _t, c) => (e.seat === me ? [{ action: "show his cards", must: true, cards: "shown" }] : me === dealer(c) ? [{ action: "read a hand", args: [e.seat], must: true }] : lookAt(e.seat)),
-  pot_ended: (e, me, _t, c) => {
-    if (me === dealer(c)) {
-      const push: Response = { action: "push the pot", args: [...e.winners], must: true };
-      return e.winners.includes(me) ? [push, { action: "laugh" }] : [push];
-    }
+  // THE POT IS PUSHED WHEN THE GAME PUSHES IT (the lead's B8045, Dec 15, 2026: "dealer pushes to player and
+  // others on pot_pushed not pot_ended"). Before, the dealer pushed on pot_ended; the game held its own push
+  // while he was busy, so pot_pushed came when his hands were done and the table moved the money with no hand
+  // on it. Now pot_ended is the news of who won for every man alike, the dealer too, and on pot_pushed, the tick
+  // the table starts the money, the dealer pushes it to whoever won (to himself: he pulls it in, as any winner
+  // does). The game's end of the hand waits while he is busy, as it waits on any step of his.
+  pot_ended: (e, me) => {
     if (e.winners.includes(me)) return [{ action: "laugh" }];
     return e.lostAtTheEnd.includes(me) ? [{ action: "lean back", look: e.winners[0] ?? "pot" }] : lookAt(e.winners[0] ?? "pot");
   },
@@ -92,7 +152,13 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // "gather the cards" on pot_pushed either finished 10..12 ticks before hand_ended or blocked hand_ended via
   // mayMove(Sal) until actionUntil + 1. Starting it on hand_ended aligns Sal's clip with the table's gather
   // (actionSince = hand_ended + 0..3, step 6 touch at +24..27 ticks, letGo at +60..63, ends at +108..111 before ante_called at +120).
-  pot_pushed: (e, me) => (e.to.includes(me) ? [{ action: "pull in the pot", must: true }] : lookAt(e.to[0] ?? "pot")),
+  pot_pushed: (e, me, _t, c) => {
+    if (e.to.includes(me)) return [{ action: "pull in the pot", must: true }];
+    // The player's share first: of several winners the performance goes to the first, and his share is the one
+    // the dealer's hands move (the table stamps a man's own share to that man's pull).
+    const to = [...e.to].sort((a, b) => Number(b === "You") - Number(a === "You"));
+    return me === dealer(c) ? [{ action: "push the pot", args: to, must: true }] : lookAt(e.to[0] ?? "pot");
+  },
   hand_ended: (_e, me, t, c) => (me === dealer(c) ? [{ action: "gather the cards", args: [...t.seatsIn], must: true, cards: "none" }] : [{ cards: "none" }]),
   // ---- the keys ----
   out_of_money: () => lookAt("You"),
@@ -106,7 +172,21 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // ---- things the player does ----
   cards_seen: (e, me) => (e.by.includes(me) ? [{ action: "lean in", look: "You" }] : none()),
   drink_poured_for: (e, me) => (e.man === me ? [{ action: "sip" }] : lookAt("You")),
-  thing_done: (e, me) => (e.man === me || e.man === null ? lookAt("You") : none()),
+  // A thing done to him that his body has an answer of its own to (actions.ts, ANSWER_EVENTS): he does it when
+  // he is free, as any reaction. Any other thing done to him, or to no man: a look, as before.
+  // A man whose file holds no answer of its own (Vince, Donnie; and Sal's that wait) moves his body all the
+  // same, with what his file holds (BODY_ANSWER below; the lead's B8047, Dec 15, 2026). A bang at the table that
+  // is done to no man makes all three start.
+  thing_done: (e, me) => {
+    if (standsStill(me, e.name, e.man)) return none();
+    if (me === "Donnie" && e.man === null && DONNIE_DIPS.includes(e.name)) return none();
+    if (e.man === me && answers(me, e.name)) return [{ action: "answer", args: [e.name], look: "You" }];
+    // An answer of Sal's that waits (ANSWER_WAITS: the moment's line plays the same move) is left to that line.
+    if (e.man === me && lineAnswers(e.name)) return none();
+    if (e.man === me) return ANSWER_WAITS[e.name] ? lookAt("You") : [{ action: bodyAnswerOf(e.name), args: [e.name], look: "You" }];
+    if (e.man === null) return STARTLES.includes(e.name) ? [{ action: "lean back", look: "You" }] : lookAt("You");
+    return none();
+  },
   money_spent: (e, me, _t, c) => ((e.to === "house" ? dealer(c) : e.to) === me ? [{ action: "take the money", look: "You" }] : none()),
   // ---- not happenings at the table ----
   line_said: () => none(),

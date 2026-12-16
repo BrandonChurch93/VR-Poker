@@ -210,8 +210,12 @@ export interface Talk {
   siren(): { startTick: number; soundEndTick: number } | null;
   /** Every siren of the night so far, the one passing now included. */
   sirens(): readonly SirenRecord[];
+  /** Only a story actually in progress can notice the player looking away. */
+  activeTeller(): Man | null;
   /** The lines being said right now. */
   saying(): { lineId: string; speaker: Man; startTick: number; endTick: number; level: number }[];
+  /** Earliest possible scheduled voice or trigger, not a prediction of choices or new events. */
+  nextLineTick(man?: Man): number | null;
   /** Vince has seen the player's cards in this hand (B7.m01). The game asks before Vince's next turn. */
   vinceSawCards(): boolean;
   /** Is anything of level 1 or 2 waiting or being said? */
@@ -905,6 +909,27 @@ export const createTalk = (options: TalkOptions): Talk => {
     if (lastStart && lastStart.cause !== p.cause && !item.actOnly) due = Math.max(due, lastStart.tick + betweenCauses);
     return due;
   };
+  // Read the queue, never run it. In particular don't draw a row, ask a condition,
+  // reserve a line or fire a timer just to find out if a breath will fit.
+  const nextLineTick = (man?: Man): number | null => {
+    let first = Infinity;
+    const matches = (item: Planned) => !item.actOnly && (!man || LINE.get(item.lineId)?.speaker === man);
+    // A stare at one man can prompt another, so timers apply to every speaker.
+    for (const t of timers) first = Math.min(first, t.at);
+    for (const u of unders) if (matches(u.item)) first = Math.min(first, u.at);
+    for (const p of queue) {
+      const item = p.items[p.idx];
+      if (!item || p.held) continue;
+      // In an exchange a later speaker's line cannot start before its current
+      // entry. It may be cut or passed over, so never add speculative duration.
+      for (let i = p.idx; i < p.items.length; ++i) {
+        if (!matches(p.items[i])) continue;
+        first = Math.min(first, dueOf(p, item));
+        break;
+      }
+    }
+    return Number.isFinite(first) ? Math.max(now, first) : null;
+  };
   /** Is the start of this play's next entry held back by a siren's quiet? A line of level 3 or 4 that is not D1.m15's own. */
   const quietHolds = (p: Play): boolean => siren !== null && p.level >= 3 && p !== siren.play && p.idx < p.items.length && !p.items[p.idx].actOnly;
 
@@ -1548,7 +1573,12 @@ export const createTalk = (options: TalkOptions): Talk => {
     sirenDue,
     siren: () => (siren ? { startTick: siren.record.startTick, soundEndTick: siren.soundEnd } : null),
     sirens: () => sirenLog,
+    activeTeller: () => {
+      const s = story();
+      return s?.started && !s.paused ? (s.moment.teller as Man) : null;
+    },
     saying: () => liveVoices().map((v) => ({ lineId: v.lineId, speaker: v.speaker, startTick: v.start, endTick: v.end, level: v.level })),
+    nextLineTick,
     vinceSawCards: () => vinceSaw,
     busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),
     memory: () => ({

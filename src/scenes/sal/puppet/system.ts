@@ -8,19 +8,25 @@
 // changes only there too: a stepped puppet, never a still one.
 import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
+import { noteStare, staringBack } from "../../../core/stare";
 import { lookFromNow } from "../../../faces/live";
+import { hisRow } from "../../../faces/wordless";
 import { wordTimesOf } from "../../../talk/captions";
-import { LINE } from "../../../talk/data";
+import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
+import { answeringLook, lineLookOf, linePointOf, reactionLook } from "../../men/lineacts";
+import { stepGesture } from "../../men/gesture";
+import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
 import { serveAfterOf, servedThingOf } from "../built/serve";
-import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf } from "./actions";
+import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import { HOMING_STEPS, type Character } from "./character";
+import { forgetRest, keepRest, keptRest } from "./rides";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
@@ -76,6 +82,14 @@ export const laughRowsFor = (world: World, man: ManName): { shipped: string[]; p
   }
   return { shipped, plannedOnly };
 };
+
+/** A shipped cue can still belong exclusively to a once-a-night story. Calling
+ * sayLine on it as a reaction would bypass the moment's lockout (B8049).
+ * Keep the inventory intact: scripted performances still count for the pool. */
+export const reactiveLaughRowsFor = (world: World, man: ManName): string[] =>
+  laughRowsFor(world, man).shipped.filter((id) =>
+    !MOMENT_OF_ENTRY.get(id)?.entries.some((entry) => entry.id === id && entry.repeat === "once"),
+  );
 
 /**
  * The row of `man`'s pool that a line of his sounds (the lead's B4826 (3), Dec 9, 2026: "a row said aloud is a row
@@ -165,6 +179,15 @@ const rawLookPointOf = (target: string | null, ch: Character, s: ManState, world
       : tidy3([p[0], p[1], p[2]]);
   }
   if (isMan(target)) return tidy3(seatedHead(target, c));
+  if (target === "your-chair") {
+    const seat = frameOf("You", c).seat;
+    return tidy3([seat[0], c.seat.seatHeightM, seat[2]]);
+  }
+  const cue = linePointOf(target, ch.name, world, seatedHead(ch.name, c), fr);
+  if (cue) return tidy3(cue);
+  if (target === "mustache") return tidy3(seatedHead("Donnie", c));
+  if (target === "study-glass") return tidy3(pointOf("glass", ch, fr, sz, tr));
+  if (target === "your-hand" || target === "peanut") return tidy3(pointOf("table", ch, fr, sz, tr));
   if (target === "serve_thing") {
     const thing = servedThingOf(world.things.list, world.shop?.serve ?? null);
     const way = thing ? serveWayOf(world.things.list, thing) : null;
@@ -180,6 +203,33 @@ const rawLookPointOf = (target: string | null, ch: Character, s: ManState, world
  * first move), so that one test can step the same night both ways and hold that the game does not move.
  */
 export const cutsForTest = { eased: true };
+
+/**
+ * HE RIDES HIS REST (Dec 15, 2026). A reaction of the kind `inRest` (actions.ts: the dealer's body turns to the
+ * seat whose turn begins) is begun only in his rest and moves nothing else of the night: while it goes, every
+ * rule of his step reads his rest as it stood when it began (the keys below: its start, its end, what was
+ * before it), so his business, his looks, his laughs and what the game asks of him come on the ticks and with
+ * the draws they came with; what begins then cuts the turn as a start cuts any action, and a turn that runs out
+ * leaves his rest as it was, with no start and no draw. Between his steps his slice names the turn, for the
+ * drawers. The rest he rides on is kept outside the world, beside the laughs' memory; a slice that names a turn
+ * with no rest kept (one made by hand) is a reaction like any other.
+ * The same carries the end of an action he plays whole (the option `rideSteps` below: the dealer's call of the
+ * ante): the action runs out where it always did, his rest begins as it always did, and the steps his
+ * performance has left ride that rest.
+ * For a test only: false begins no such reaction, so that one test can step the same night both ways and hold
+ * that nothing else of it moves.
+ */
+export const ridesForTest = { enabled: true };
+const RIDE_KEYS = ["action", "variant", "args", "actionSince", "actionUntil", "from", "carried", "cutOf", "cut", "before", "befores", "beforesLong", "lineAtStart", "lineSinceAtStart", "homing"] as const;
+type RideSet = Partial<Record<(typeof RIDE_KEYS)[number], unknown>>;
+const takeSet = (s: ManState): RideSet => {
+  const out: RideSet = {};
+  for (const key of RIDE_KEYS) if (key in s) out[key] = (s as unknown as Record<string, unknown>)[key];
+  return out;
+};
+const putSet = (s: ManState, set: RideSet): void => {
+  for (const key of RIDE_KEYS) if (key in set && key in s) (s as unknown as Record<string, unknown>)[key] = set[key];
+};
 
 /** The idle's draw is a whole number below this: the smallest number every count of rows from 1 to 16 divides, so `idlePick % rows` is even for each. */
 export const IDLE_PICKS = 720720;
@@ -331,6 +381,22 @@ export interface ManSystemOptions {
    * begun and he waits for his next one.
    */
   businessMayBegin?: (action: string, s: Readonly<ManState>, T: number, world: Readonly<World>, ctx: Ctx) => boolean;
+  /**
+   * WHERE HIS OWN THINGS ARE (the lead's B8064, Dec 15, 2026; src/scenes/men/own.ts): given by a man whose built
+   * body has a toothpick, a chain or a jacket, it answers their places in room metres for what is drawn of him
+   * on puppet step T, and the step writes them in his slice's `own` on every puppet step. Left out: no `own`.
+   */
+  own?: (s: Readonly<ManState>, T: number, k: number) => { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
+  /**
+   * AN ACTION PLAYED WHOLE WITH NOTHING ELSE MOVED (`ridesForTest` above; Dec 15, 2026). Given by a man whose
+   * body has a performance longer than the seconds an action is given: the puppet steps of the performance
+   * drawn for the action on his slice, null for an action that ends where it always ended. Where the action
+   * runs out and its performance has steps left, his rest begins as it always did and the rest of the
+   * performance rides it: his slice names the action on to the performance's last step, for the drawers, and
+   * every rule of his step reads the rest. Not `clipSteps`: nothing here lengthens the action for his own
+   * rules, so no business, look or order of the game comes on another tick by it.
+   */
+  rideSteps?: (s: Readonly<Pick<ManState, "action" | "variant">>, k: number) => number | null;
 }
 
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
@@ -399,6 +465,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
 
   /** True only while the block "THE BODY'S LAUGH BY THE ROW'S BEATS" begins a run of the laugh (read in `start`). */
   let byBeats = false;
+  /** The rest a turn of his rides on (`ridesForTest` above), and, within one step of his, the turn his slice named when the step began. */
+  // The rest itself is kept by his slice in rides.ts, where api.ts reads it too.
+  let riding: RideSet | null = null;
   const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
     // The row he asked of the talk on this very step, for the laugh that begins with it (the record below).
     const askedNow = rawName === "laugh" ? askedRow : null;
@@ -439,6 +508,16 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     s.from = fromOf(before);
     s.carried = carried;
+    // A start while he rides his rest (`ridesForTest` above) ends the turn he is in. For the stand-in and for
+    // every reader of a cut (a sip's, a laugh's) this start is one out of his rest, as above: the stand-in's
+    // hands never left it. From here his slice names the turn again, so that what is written of the start
+    // before this one (`before`, `befores`) is the turn, for the drawer that was playing it and eases out of it.
+    if (riding !== null) {
+      const { action, variant, args: rode, actionSince, actionUntil, before: was, befores, beforesLong, lineAtStart, lineSinceAtStart } = riding;
+      putSet(s, { action, variant, args: rode, actionSince, actionUntil, before: was, befores, beforesLong, lineAtStart, lineSinceAtStart });
+      riding = null;
+      forgetRest(s);
+    }
     // The action that was cut, for a drawer that plays whole performances (the built man): it finds the pose he
     // was in from this and `actionSince`, and keeps no history of its own (B237).
     s.cutOf = sameTick ? s.cutOf : cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
@@ -494,7 +573,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lineAtStart = askedNow ?? s.lineId ?? s.lastLineId ?? null;
     s.lineSinceAtStart = askedNow !== null ? T - 1 : s.lineSince;
     let v = 0;
-    if (def.variants > 1) {
+    // An action whose variant is its arguments' (actions.ts, `variantOf`: the pot, by whom it goes to) draws
+    // nothing: no stream is read and `lastVariant` does not turn it. The number it was last drawn as goes to
+    // the pick (his turn to the player takes the file's three in turn by it); the others do not read it.
+    if (def.variantOf) v = Math.max(0, Math.min((def.byArgs ?? def.variants) - 1, Math.trunc(def.variantOf(args, s.lastVariant[name])) || 0));
+    else if (def.variants > 1) {
       // A run of the laugh begun by the row's beats (below) draws from a stream nothing else reads (B1920 (2)), as
       // his rest's own draw does (B237 (3)): the game never asked for that run, and no other draw of the night
       // moves by it. MEASURED on 2fbdb30f, seed 3: with those runs drawing from `.variant`, Sal's seven sips
@@ -577,9 +660,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     return m;
   };
   const init = (world: World, ctx: Ctx): void => {
+    forgetRest(world.men?.[me]);
+    riding = null;
     laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
+    delete s.watched;
+    delete s.gesture;
+    delete s.dip;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);
@@ -591,6 +679,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const wait = ctx.random.stream(`${ch.unit}.business`);
     s.nextBusinessAt = ticksOf(wait.range(ch.businessSeconds[0] * 0.3, ch.businessSeconds[1] * 0.6), ctx);
     if (writesPlaces) places(s, 0, world, ctx);
+    if (options.own) (s as ManState & { own?: unknown }).own = options.own(s, 0, k);
   };
 
   const step = (world: World, _inputs: Inputs, tick: number, ctx: Ctx): void => {
@@ -624,6 +713,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        if (e.kind === "thing_done" && me === "Vince" && e.name === "hands.fist.vince") {
+          s.gesture = { id: "H1.05", cue: T, until: T + 28 * k };
+        }
+        if (e.kind === "thing_done" && me === "Donnie") noteDip(s, e.name, T);
+        if (e.kind === "thing_done" && e.man === me && (e.name === "stare.start" || e.name === "stare.end")) {
+          noteStare(s, e, ticksOf(ctx.config.game.stareSeconds, ctx));
+        }
         for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
       }
     }
@@ -635,7 +731,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // Who began to speak when (src/scenes/men/saidto.ts): read on every tick, kept outside the world.
     noteTalk(world);
     // The line he is saying, from the talk as it stood a tick ago (the talk steps after the men).
-    const mine = world.talk.speaking.find((l) => l.speaker === me && l.cutTick === null && l.endTick > T);
+    const mine = hisRow(world, me, T, ctx, world.talk.speaking.find((l) => l.speaker === me && l.cutTick === null && l.endTick > T));
     // HIS FACE TAKES A ROW UP ON THE TICK HIS STEP FIRST READS IT (the lead's B2279 (2), Dec 7, 2026), not on his
     // next puppet step: MEASURED on 5609903a, three nights of the page (seeds 2, 1987, 3, the list read), 1,606
     // plays: his state named a play 2, 3, 4 or 5 ticks after its start tick (378, 397, 398 and 433 plays), so
@@ -652,6 +748,20 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (T % k !== 0) return;
 
     // ---- a puppet step ----
+    // He rides his rest (`ridesForTest` above): a turn that has run out leaves the rest as it was; one that
+    // goes on is put aside for this step, and the step reads the rest.
+    riding = null;
+    {
+      const kept = keptRest(s);
+      if (kept && (kept.action !== s.action || kept.since !== s.actionSince)) forgetRest(s);
+      else if (kept && T >= s.actionUntil) {
+        putSet(s, kept.rest);
+        forgetRest(s);
+      } else if (kept) {
+        riding = takeSet(s);
+        putSet(s, kept.rest);
+      }
+    }
     const wasSaying = s.lineId;
     if (mine) {
       s.lineId = mine.lineId;
@@ -670,6 +780,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const musts: Response[] = [];
     let may: Response | null = null;
     let lookTo: string | null | undefined;
+    let asked: Response | null = null;
     let cards: string | null = null;
     for (const r of inbox) {
       // An action that waits for his cards (ruling B159) is kept, with what it does to his cards, until they have landed.
@@ -695,9 +806,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         }
       }
       if (r.cards) cards = r.cards;
-      if (r.action) {
+      if (r.action && safeActionOf(r.action).inRest) {
+        // A reaction that rides his rest: its look is a look, as it was before his body turned; the turn
+        // itself is begun at the end of this step, where nothing else of his has begun (below).
+        asked = r;
+        if (r.look !== undefined) lookTo = r.look;
+      } else if (r.action) {
         if (r.must) musts.push(r);
-        else if (!may) may = r;
+        // One reaction a step, the first; but money handed to him is taken before a thing done to him on the same
+        // step is answered (MEASURED by the sound's builder on stage 5e8e190f, the gag temper.sal.3: money_spent
+        // {to: Sal, what: fine} read on tick 544 with the third thing done, he began "answer" and "take the
+        // money" never came, so the fine lay untaken and the stack's sound was not written).
+        else if (!may || (may.action === "answer" && r.action === "take the money")) may = r;
       } else if (r.look !== undefined) lookTo = r.look;
     }
     // His cards have landed and no action of the game of his is going (the dealer's deal): what waited for
@@ -756,14 +876,19 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.queue = s.queue.slice(1);
       start(s, next.action, next.args, T, world, ctx, k, next.ticks);
       if (cards) s.cards = cards;
-    } else if (free && may?.action) {
+    } else if (free && may?.action && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, may.action, may.args ?? [])) && !(me === "Sal" && s.action === "serve")) {
+      // (A reaction does not begin in a serve: it began, and the serve began again from its first step on the
+      // same puppet step, below. MEASURED by the shop's builder on stage 5e8e190f, night.later seed 1987, clippers
+      // bought on tick 31, hands.head.sal said on tick 226 in the serve: his drawn crown 140 mm in the one tick
+      // 228, his action "serve" before and after. He looks, as he did before he had answers.)
+      // (An answer to a thing done is played whole: the same thing done again while it plays, a tool held on him, starts nothing.)
       const fromAct = Boolean(act && may.action === act.action);
       if (may.action === "laugh" && !fromAct) {
         const lockout = ticksOf(ctx.config.talk.betweenCausesSeconds, ctx);
         const lineBusy =
           world.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) ||
           world.talk.coming.some((l) => l.speaker === me && l.cutTick === null && l.startTick <= T + lockout);
-        const pool = laughRowsFor(world, me).shipped;
+        const pool = reactiveLaughRowsFor(world, me);
         const offLockout = pool.filter((id) => {
           const prev = lm.lastLaughRowAt.get(id);
           return prev === undefined || T - prev >= lockout;
@@ -862,7 +987,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         start(s, "idle", [], T, world, ctx, k);
       }
     }
-    if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
+    if (T >= s.actionUntil && s.action !== "idle") {
+      // An action he plays whole (`rideSteps`): it runs out here as it always did and his rest begins as it
+      // always did; where its performance has steps left, they ride that rest from this step on.
+      const steps = ridesForTest.enabled && options.rideSteps ? options.rideSteps(s, k) : null;
+      const whole = steps !== null && Number.isFinite(steps) ? s.actionSince + Math.floor(steps) * k : 0;
+      const tail = whole > T ? { ...takeSet(s), actionUntil: whole } : null;
+      start(s, "idle", [], T, world, ctx, k);
+      if (tail !== null && s.action === "idle") {
+        keepRest(s, takeSet(s), String(tail.action), Number(tail.actionSince));
+        riding = tail;
+      }
+    }
     // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
 
@@ -910,7 +1046,26 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const coming = s.lineId === null && !acting ? world.talk.coming.find((l) => l.speaker === me && l.cutTick === null) : undefined;
     const comingSpan = coming ? spanOf(coming.lineId, coming.startTick, coming.endTick) : null;
     const comingTo = coming && comingSpan && T >= comingSpan.from && T <= comingSpan.last ? saidToOf(world, me, coming.lineId, coming.startTick) : null;
-    if (saidTo !== null) {
+    // A line's explicit stage direction takes priority over a default reaction's stare at
+    // the player. Never take the dealer's glance or a game action's own target away from it.
+    const contest = staringBack(me, s, T, ctx.config);
+    const directed = contest ? "You" : reactionLook(world, me, T) ?? (
+      s.lineId !== null ? lineLookOf(s.lineId, T - s.lineSince, s.lineUntil - s.lineSince)
+      : coming && comingTo !== null ? lineLookOf(coming.lineId, T - coming.startTick, coming.endTick - coming.startTick)
+      : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null);
+    const current = safeActionOf(s.action);
+    if (directed && !(acting && (HANDS_ACTIONS.includes(s.action) || (current.kind === "game" && current.look)))) {
+      const until = directed === "beer-cap" ? T + k : s.lineId !== null ? s.lineUntil : coming && comingTo !== null ? coming.endTick : T + k;
+      // Jitter should not restart the turn, but lifting a bottle well away
+      // from the first point should bring his eyes with it.
+      const movedCap = () => {
+        if (directed !== "beer-cap" || T - s.lookSince < 4 * k) return false;
+        const p = lookPointOf(directed, ch, s, world, ctx);
+        return Math.hypot(p[0] - s.lookPoint[0], p[1] - s.lookPoint[1], p[2] - s.lookPoint[2]) > 0.05;
+      };
+      if (s.lookAt !== directed || movedCap()) look(s, directed, T, Math.max(k, until - T), world, ctx, k);
+      else s.lookUntil = Math.max(s.lookUntil, until);
+    } else if (saidTo !== null) {
       const own = safeActionOf(s.action).look;
       if (acting && HANDS_ACTIONS.includes(s.action)) {
         const glance = saidTo === "table" ? null : glanceOf(T - s.lineSince, s.lineUntil - T, s.lookAt === saidTo, T - s.lookSince, s.lookSince > s.lineSince && s.lookSince > s.actionSince);
@@ -964,7 +1119,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
 
     // ---- his idle business, when nothing of the game is his to do ----
-    if (s.action === "idle" && T >= s.nextBusinessAt) {
+    if (s.dip) stepDip(s, T, k);
+    if (s.action === "idle" && !contest && !s.dip && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
       const hisTurn = view?.turn === me;
       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
@@ -985,6 +1141,25 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // His places are written while he acts and while he settles after; a man who only idles keeps the ones
     // of his settled pose (his idle life moves them no more than IDLE_PLACES_WITHIN_M), so a night nobody draws is cheap to step.
     if (writesPlaces && (s.action !== "idle" || T - s.actionSince <= ticksOf(PLACES_SETTLE_SECONDS, ctx) || s.head === undefined)) places(s, T, world, ctx);
+    // His own things' places for what is drawn of him on this step (the option `own`).
+    if (options.own) (s as ManState & { own?: unknown }).own = options.own(s, T, k);
+    // He rides his rest (`ridesForTest` above). Nothing of his began on this step: the turn he was in goes on.
+    // Else a turn asked for on this step begins, in his rest alone: nothing of his going, nothing of the
+    // game's waiting on him. His rest is kept as it stands, and what the game reads of him (`busyUntil`, the
+    // engine's end) stays the rest's.
+    if (riding !== null) {
+      putSet(s, riding);
+      riding = null;
+    } else if (asked?.action && ridesForTest.enabled && s.action === "idle" && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0) {
+      const rest = takeSet(s);
+      const busy = s.busyUntil;
+      const engine = (s as { engineUntil?: number }).engineUntil;
+      start(s, asked.action, asked.args ?? [], T, world, ctx, k);
+      s.busyUntil = busy;
+      if (engine !== undefined) (s as { engineUntil?: number }).engineUntil = engine;
+      if (safeActionOf(s.action).inRest && s.actionSince === T) keepRest(s, rest, s.action, T);
+    }
+    stepGesture(world, me, T, k);
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.

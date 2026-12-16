@@ -7,6 +7,7 @@ import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
 import { createShopEngine } from "../src/shop/engine";
 import { BLAST_CLOUD_CLEAR_SECONDS } from "../src/shop/flare";
+import { MARK_HOLD } from "../src/shop/markhold";
 
 const HZ = config.clock.tickHz;
 const ticks = (s: number) => Math.round(s * HZ);
@@ -35,7 +36,10 @@ describe("what the things leave, in world.shop", () => {
     expect(emptyWorld(config, 1).shop.hair).toEqual(w.shop.hair);
   });
 
-  it("a drink on a man wets him for shop.dryOffSeconds, the fire ball soots him for shop.sootFadeSeconds, the blast frosts him for shop.frostThawSeconds, and each is gone at its tick", () => {
+  // Since Dec 15, 2026 (the lead's mail; src/shop/markhold.ts) the DRAWN soot and frost wait for the man's line about
+  // it: with no line said (this engine has no talk) the end is MARK_HOLD.waitTicks later than the game's own length.
+  // tests/shop.markhold.test.ts has the line said and the game's own length after it. The wet is as it was.
+  it("a drink on a man wets him for shop.dryOffSeconds; the fire ball soots him and the blast frosts him, drawn for the wait for his line and then shop.sootFadeSeconds and shop.frostThawSeconds; each is gone at its tick", () => {
     const { shop, w } = start();
     shop.useItem({ item: "beer", kind: "pour_on_man", man: "Donnie" });
     shop.syncWorld(w);
@@ -48,20 +52,20 @@ describe("what the things leave, in world.shop", () => {
     expect(w.shop.lighterLit).toBe(true);
     shop.useItem({ item: "hairspray", kind: "spray_through_flame", men: ["Vince"] });
     shop.syncWorld(w);
-    expect(w.shop.marks.Vince).toEqual({ ...NONE, sootUntil: 160 + ticks(config.shop.sootFadeSeconds) });
+    expect(w.shop.marks.Vince).toEqual({ ...NONE, sootUntil: 160 + MARK_HOLD.waitTicks + ticks(config.shop.sootFadeSeconds) });
 
     shop.advanceTicks(60);
     shop.useItem({ item: "extinguisher", kind: "squeeze", men: ["Sal"] });
     shop.syncWorld(w);
-    expect(w.shop.marks.Sal).toEqual({ ...NONE, frostUntil: 220 + ticks(config.shop.frostThawSeconds) });
+    expect(w.shop.marks.Sal).toEqual({ ...NONE, frostUntil: 220 + MARK_HOLD.waitTicks + ticks(config.shop.frostThawSeconds) });
     // the blast puts the lighter's flame out
     expect(w.shop.lighterLit).toBe(false);
 
     // each mark is gone from the state at its own tick, and not a tick before
     const ends: [("Sal" | "Vince" | "Donnie"), keyof typeof NONE, number][] = [
-      ["Sal", "frostUntil", 220 + ticks(config.shop.frostThawSeconds)],
+      ["Sal", "frostUntil", 220 + MARK_HOLD.waitTicks + ticks(config.shop.frostThawSeconds)],
       ["Donnie", "wetUntil", 100 + ticks(config.shop.dryOffSeconds)],
-      ["Vince", "sootUntil", 160 + ticks(config.shop.sootFadeSeconds)],
+      ["Vince", "sootUntil", 160 + MARK_HOLD.waitTicks + ticks(config.shop.sootFadeSeconds)],
     ];
     ends.sort((a, b) => a[2] - b[2]);
     let now = 220;

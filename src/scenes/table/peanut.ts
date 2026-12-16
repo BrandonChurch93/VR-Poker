@@ -15,11 +15,12 @@
 //     (`world.things.made["peanut.eaten"]`) and the thing keeps the tick (`data.eaten`).
 //   NO MORE THAN `most` lie about: one more made, and the oldest lying free is away.
 import { HAND_SIDES, type HandState, type Thing, type ThingsSlice, type Vec3, type World } from "../../core/world";
+import type { ClockNumbers } from "../../core/tick";
 import { handsTuning } from "../../hands/tuning";
 import { hyp2, hyp3 } from "./hyp";
 import { qTurn } from "./kinds";
 import { gripPointOf, sayGrabbed } from "./queries";
-import { clampInRoom, halfOf, makeThing, radiusOf, tipped, wake } from "./things";
+import { SIM, clampInRoom, groundAt, halfOf, letFly, makeThing, radiusOf, tipped, wake } from "./things";
 
 /** The numbers. Lengths in metres. */
 export const PEANUT = {
@@ -56,6 +57,18 @@ const closed = (h: Readonly<HandState>): boolean => h.pinch >= handsTuning.grabP
 const standsOpen = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data.path && typeof g.data.takeSince !== "number" && !tipped(g) && qTurn(g.q, [0, 1, 0])[1] >= 0.99;
 
 /**
+ * VINCE'S BOWL WHILE HE HOLDS IT OUT (vincebowl.ts; the lead's B8241, Dec 15, 2026: "confirm player can take a
+ * nut while the offer is extended"): upright in his hand over the felt, in no hand of the player's. A hand that
+ * closes in its opening has a peanut out of it, as out of a bowl that stands; the bowl stays in Vince's hand.
+ */
+const offered = (b: Thing): boolean => b.data.vinceBowl === true && b.data.path === true && b.where === "air" && b.heldBy === null && qTurn(b.q, [0, 1, 0])[1] >= 0.99;
+/** Vince's held-out bowl whose opening the point is in, or null: for the hands' port, which gives a hand that closes there no bowl. */
+export const offeredBowlAt = (things: ThingsSlice, at: Vec3): Thing | null => {
+  const b = peanutBowlAt(things, at);
+  return b && offered(b) ? b : null;
+};
+
+/**
  * The bowl whose opening the point is in, or null: a bowl that stands free, or one the player's OTHER hand
  * holds (`side` is the hand that reaches in). A held bowl is read in its own frame, so it may be held leaning.
  */
@@ -63,7 +76,7 @@ export const peanutBowlAt = (things: ThingsSlice, at: Vec3, side: string | null 
   for (const b of things.list) {
     if (!b || b.kind !== "peanut_bowl" || b.where === "away") continue;
     const held = b.heldBy !== null && b.heldBy !== side;
-    if (!held && !standsOpen(b)) continue;
+    if (!held && !standsOpen(b) && !offered(b)) continue;
     const half = halfOf(b);
     const [x, y, z, w] = b.q;
     // the point in the bowl's own frame (q's inverse turn)
@@ -79,6 +92,103 @@ const sendAway = (t: Thing): void => {
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
   t.asleep = true;
+};
+
+/** Keep the ones in either player's hand, including the men, out of the free pool. */
+const roomForOne = (things: ThingsSlice): boolean => {
+  const about = peanutsOf(things);
+  for (let n = 0; about.length - n >= PEANUT.most; n++) {
+    const oldest = about.find(t => t.heldBy === null && t.where !== "man" && t.where !== "away");
+    if (!oldest) return false;
+    sendAway(oldest);
+  }
+  return true;
+};
+
+/** Times are in whole body poses, never display frames. */
+export const PEANUT_REPLY = { meet: 9, Vince: 17, Donnie: 18, recover: 11 } as const;
+export const peanutMeet = (man: "Donnie" | "Vince"): Vec3 =>
+  man === "Vince" ? [-0.54, 1.077, 0.165] : [0.58, 1.09, -0.15];
+const blend = (a: Vec3, b: Vec3, t: number): Vec3 => {
+  const u = Math.max(0, Math.min(1, t));
+  const s = u * u * (3 - 2 * u);
+  return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s];
+};
+
+/** After the shop accepts a hit, intercept it BEFORE the next free step. The
+ * men's drawers use the same target, including in a seek to a single frame.
+ * No special landing: ordinary collisions, glasses and a real bounce still apply. */
+export const stepPeanutReplies = (world: World, tick: number, clock: ClockNumbers): void => {
+  const things = world.things;
+  const orders = world.shop?.peanutReplies;
+  if (!orders && !things.peanutActs) return;
+  const k = Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz));
+  for (const r of orders ?? []) {
+    if (r.tick !== tick - 1 || things.peanutActs?.some(a => a.man === r.man && !a.released)) continue;
+    let nut = r.thing === null ? undefined : things.list.find(t => t.id === r.thing && t.kind === "peanut");
+    if (nut && (nut.heldBy || nut.where === "man" || nut.where === "away" || nut.data.path)) continue;
+    if (!nut) {
+      if (r.man !== "Donnie" || !roomForOne(things)) continue;
+      const palm = world.men.Donnie.handR;
+      nut = makeThing(things, "peanut", palm?.every(Number.isFinite) ? palm : [0.56, 0.82, -0.16]);
+    }
+    nut.where = "man";
+    nut.owner = r.man;
+    nut.asleep = true;
+    nut.v = [0, 0, 0];
+    nut.w = [0, 0, 0];
+    (things.peanutActs ??= []).push({ man: r.man, id: nut.id, since: tick + 1, from: [...nut.p], at: [...nut.p], released: false });
+  }
+  const acts = things.peanutActs;
+  if (!acts) return;
+  for (let i = acts.length - 1; i >= 0; i--) {
+    const a = acts[i]!;
+    const end = PEANUT_REPLY[a.man];
+    // A step run for tick N produces the world drawn at N + 1.
+    const step = Math.floor((tick + 1 - a.since) / k);
+    if (a.released) {
+      if (step >= end + PEANUT_REPLY.recover) acts.splice(i, 1);
+      continue;
+    }
+    const nut = things.list.find(t => t.id === a.id);
+    if (!nut || nut.where !== "man" || nut.owner !== a.man) {
+      acts.splice(i, 1);
+      continue;
+    }
+    if ((tick + 1 - a.since) % k !== 0) continue;
+    const meet = peanutMeet(a.man);
+    const after = (step - PEANUT_REPLY.meet) / (end - PEANUT_REPLY.meet);
+    if (step <= PEANUT_REPLY.meet) {
+      a.at = blend(a.from, meet, step / PEANUT_REPLY.meet);
+    } else if (a.man === "Vince") {
+      // Keep the knuckles in front of the cheek until the last two poses.
+      const vince = world.men.Vince;
+      const actual = vince.headDrawn?.next?.mouth ?? vince.headDrawn?.mouth ?? vince.mouth;
+      const mouth: Vec3 = actual?.every(Number.isFinite) ? [...actual] : [-0.65, 1.17, 0.04];
+      a.at = blend(meet, mouth, after);
+    } else {
+      // Draw back to his own shoulder, flick across the rail, open his hand.
+      a.at = blend(meet, [0.41, 1.055, 0.058], after);
+    }
+    nut.p = [...a.at];
+    if (step < end) continue;
+    a.released = true;
+    if (a.man === "Vince") {
+      sendAway(nut);
+      nut.data.eaten = tick;
+      things.happened.push({ what: "eaten", id: nut.id, at: [...nut.p], speed: 0, on: "Vince" });
+    } else {
+      // Target the near half of the felt, never the player's head. Account
+      // for the solver applying gravity before moving each substep.
+      const x = 0.015, z = 0.33;
+      const y = groundAt(x, z).y + halfOf(nut);
+      const t = 0.44;
+      const h = 1 / (clock.tickHz * clock.physicsSubsteps);
+      nut.owner = null;
+      letFly(nut, [(x - nut.p[0]) / t, (y - nut.p[1]) / t + SIM.gravity * (t + h) / 2, (z - nut.p[2]) / t], [2, 4, 3]);
+    }
+  }
+  if (!acts.length) delete things.peanutActs;
 };
 
 /** Whether the hand was closed on the tick before is kept in the world, beside the counts (`made`): 1 closed, 0 open. */
@@ -106,20 +216,20 @@ export const stepPeanuts = (world: World, tick: number): void => {
     const bowl = peanutBowlAt(things, at, side);
     if (!bowl) continue;
     // No more than `most` lie about: the oldest that is in no hand goes.
-    const about = peanutsOf(things);
-    for (let n = 0; about.length - n >= PEANUT.most; n++) {
-      const oldest = about.find((t) => t.heldBy === null && t.where !== "away");
-      if (!oldest) break;
-      sendAway(oldest);
-    }
+    if (!roomForOne(things)) continue;
     const t = makeThing(things, "peanut", at, { owner: "You", where: "air", data: { from: bowl.id, madeAt: tick } });
     wake(t);
   }
   let mouth: Vec3 | null = null;
   for (const t of things.list) {
-    if (!t || t.kind !== "peanut" || t.where === "away") continue;
+    // A carried nut belongs to the catch until released. A loose quarter
+    // can land in a glass too, but never counts as something to eat.
+    if (!t || t.where === "away" || t.where === "man") continue;
+    const coin = t.kind === "quarter";
+    if (t.kind !== "peanut" && !coin) continue;
     // EATEN: in the player's hand, at his mouth.
     if (t.heldBy !== null) {
+      if (coin) continue;
       mouth ??= mouthOf(world);
       if (mouth.every(Number.isFinite) && hyp3(t.p[0] - mouth[0], t.p[1] - mouth[1], t.p[2] - mouth[2]) <= PEANUT.mouthM) {
         sendAway(t);
@@ -136,7 +246,8 @@ export const stepPeanuts = (world: World, tick: number): void => {
       const rim = g.p[1] + halfOf(g);
       if (hyp2(t.p[0] - g.p[0], t.p[2] - g.p[2]) > Math.min(PEANUT.inGlassM, radiusOf(g)) || t.p[1] < rim - 0.01 || t.p[1] - halfOf(t) > rim + PEANUT.overGlassM) continue;
       things.happened.push({ what: "landed", id: t.id, at: clampInRoom([t.p[0], rim, t.p[2]]), speed: hyp3(t.v[0], t.v[1], t.v[2]), on: g.id });
-      g.data.peanuts = (typeof g.data.peanuts === "number" ? g.data.peanuts : 0) + 1;
+      if (coin) g.data.quarters = (typeof g.data.quarters === "number" ? g.data.quarters : 0) + 1;
+      else g.data.peanuts = (typeof g.data.peanuts === "number" ? g.data.peanuts : 0) + 1;
       sendAway(t);
       t.data.inGlass = g.id;
       break;

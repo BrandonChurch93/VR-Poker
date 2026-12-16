@@ -145,6 +145,12 @@ export const AHEAD_IN_AIR = { on: true };
 
 const KINDS_LET_GO: ReadonlySet<string> = new Set(["roll", "keys", "house_card", "ranking_card", "glass"]);
 /** The things of B1295 (3): the roll, the keys, the two cards of words, and the player's own glass. */
+/**
+ * A glass let go this fast or faster is thrown, metres a second (B8064). The speed is the hand's mean over its
+ * last HAND.throwTicks ticks. The lead's bar of let-goes (tests/table.letgo) reads a hand at 2.6 m/s as a
+ * let-go, and that stands; the scripted hand's toss is 1.15 to 1.3 m/s.
+ */
+export const GLASS_THROW = { mps: 3 } as const;
 export const isLetGoThing = (t: Thing): boolean => Boolean(t && KINDS_LET_GO.has(t.kind) && (t.kind !== "glass" || t.owner === "You"));
 
 export type Home = { at: Flat; q: Quat } | null;
@@ -2136,6 +2142,13 @@ const goHomeUnlet = (things: ThingsSlice, t: Thing, why: string | null, home: Ho
  */
 export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Home, clock: ClockNumbers = clockNumbers(), heads?: HeadsSaid): boolean => {
   if (!isLetGoThing(t)) return false;
+  // A GLASS THROWN ON PURPOSE FLIES (the lead's B8064, Dec 15, 2026: "keep glass gentle set-down but supersede
+  // B3359 for a deliberate fast throw, so a thrown drink can hit a man, splash, break"). Let go by a hand whose
+  // mean speed over its last ticks (queries.ts, throwOf) is GLASS_THROW.mps or more, the glass is none of the
+  // let-go things on this let-go: the caller lets it fly as any thing (queries.ts, release, dropFree). Slower,
+  // it is stood on the felt as before. A hand the source lost lets go with no speed (index.ts), so a glass in
+  // it is stood down.
+  if (t.kind === "glass" && hyp3(v[0], v[1], v[2]) >= GLASS_THROW.mps) return false;
   t.data.letGo = true;
   t.data.letGoTries = 0;
   if ("letGoRule" in t.data) delete t.data.letGoRule;
@@ -2216,11 +2229,22 @@ export const sendTo = (things: ThingsSlice, t: Thing, asked: Flat, q: Quat, head
       const top = g.p[1] + halfOf(g);
       if (top <= most) continue;
       const reach = radiusOf(g) + r + LET_GO.standClearM;
-      for (let i = 1; i < legs.length; i++) {
-        if (farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) >= reach) continue;
-        most = top;
-        break;
+      let near = false;
+      for (let i = 1; i < legs.length && !near; i++) near = farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) < reach;
+      // A LONG THING IS NOT ITS ROUND (Dec 15, 2026). `radiusOf` is half a thing's SHORTER side: a banded stack
+      // (134 by 63 mm) was read as a round of 31.5 mm, so a way that passed its long end was not lifted over it.
+      // MEASURED (tests/table.namedplace, a stack sent to (0.25, -0.02) with Donnie's piles off his resting
+      // hand): it went level 30 mm over the felt through the two top stacks of his pile of eight, 12 and 18 mm
+      // under their tops, on two ticks. So a thing longer than its round is read by its outline as it lies.
+      if (!near && kindOf(g.kind).shape !== "disc") {
+        const poly = keptOutlineOf(g).b.poly;
+        for (let i = 1; i < legs.length && !near; i++) {
+          const a = legs[i - 1]!;
+          const b = legs[i]!;
+          near = gapBetween(poly, [[a[0], a[1]], [b[0], b[1]], [b[0] + 1e-7, b[1] + 1e-7]]) - r < LET_GO.standClearM;
+        }
       }
+      if (near) most = top;
     }
     let high = Math.max(sy, most + half + LET_GO.liftClearM, endY);
     // A man's drawn head on the level stretch (the lead's B3087 (4)): it goes over the head's top, as over a

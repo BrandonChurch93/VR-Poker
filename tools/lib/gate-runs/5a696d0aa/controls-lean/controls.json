@@ -1,0 +1,399 @@
+{
+ "what": "controls",
+ "when": "Dec 15, 2026, 10:38 PM MT",
+ "commit": "5a696d0aa+changes",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "builtFrom": "this tree at 5a696d0aa, its dist as `npm run -s build` left it (Dec 15, 2026, 10:29 PM MT) and served from this machine: not the live address",
+ "seed": 1987,
+ "acts": [
+  {
+   "name": "lean-bottle",
+   "control": "a press on the whiskey bottle from the seat; then E held, a press on it, E let go; F turns it to the mouth, T held tips it; F back, E held, put it back",
+   "wanted": [
+    "bottle.pickup",
+    "drink.bottle",
+    "lean.in"
+   ],
+   "fromTick": 3613,
+   "thing": "whiskey_bottle",
+   "took": true,
+   "roseM": 0.03,
+   "says": {
+    "tookFromTheSeat": false,
+    "leanedM": 0.23,
+    "satBackWithinM": 0,
+    "bottleFromHeadAtMouthM": 0.23,
+    "movedWhileTHeldM": 0.237,
+    "putBackWithinM": 0
+   },
+   "toTick": 5021,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [
+     {
+      "tick": 4412,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4412,
+      "what": "activity",
+      "id": "whiskey_bottle",
+      "on": "You"
+     },
+     {
+      "tick": 4413,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4414,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4415,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4416,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4417,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4418,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4419,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4420,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4421,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4422,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4485,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     },
+     {
+      "tick": 4486,
+      "what": "spill",
+      "id": "whiskey_bottle",
+      "on": "felt"
+     }
+    ],
+    "game": [
+     {
+      "tick": 3708,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Vince",
+       "lineId": "D4.03",
+       "words": "He didn't get a vote.",
+       "why": "D4.m01 (Lou: Lou comes up), set off by talk.calm",
+       "momentId": "D4.m01",
+       "startTick": 3708
+      }
+     },
+     {
+      "tick": 3868,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Sal",
+       "lineId": "A1.10",
+       "words": "One stack past the line, new guy.",
+       "why": "A1.m02 (Ante: You have not paid after 6 seconds), set off by talk.ante_nudge",
+       "momentId": "A1.m02",
+       "startTick": 3868
+      }
+     },
+     {
+      "tick": 3928,
+      "kind": "nudge_due",
+      "hand": 1,
+      "about": "ante",
+      "which": 1,
+      "seconds": 6
+     },
+     {
+      "tick": 4408,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Sal",
+       "lineId": "A1.11",
+       "words": "We're all waiting on your ten, new guy.",
+       "why": "A1.m03 (Ante: Still not paid after 15 seconds), set off by talk.ante_nudge",
+       "momentId": "A1.m03",
+       "startTick": 4408
+      }
+     },
+     {
+      "tick": 4411,
+      "kind": "thing_done",
+      "name": "drink.bottle",
+      "man": null,
+      "happenedTick": 4411,
+      "hand": 1
+     },
+     {
+      "tick": 4468,
+      "kind": "nudge_due",
+      "hand": 1,
+      "about": "ante",
+      "which": 2,
+      "seconds": 15
+     },
+     {
+      "tick": 4546,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Sal",
+       "lineId": "C1.07",
+       "words": "Glass! We're not animals. We're mostly not animals.",
+       "why": "C1.m03 (Your whiskey: You drink straight from the bottle), set off by drink.bottle",
+       "momentId": "C1.m03",
+       "startTick": 4546
+      }
+     }
+    ],
+    "lines": [
+     {
+      "tick": 3709,
+      "lineId": "D4.03",
+      "speaker": "Vince",
+      "momentId": "D4.m01"
+     },
+     {
+      "tick": 3869,
+      "lineId": "A1.10",
+      "speaker": "Sal",
+      "momentId": "A1.m02"
+     },
+     {
+      "tick": 4409,
+      "lineId": "A1.11",
+      "speaker": "Sal",
+      "momentId": "A1.m03"
+     },
+     {
+      "tick": 4547,
+      "lineId": "C1.07",
+      "speaker": "Sal",
+      "momentId": "C1.m03"
+     }
+    ],
+    "moves": [
+     {
+      "tick": 4412,
+      "do": "thing",
+      "name": "drink.bottle",
+      "man": null,
+      "happenedTick": 4411
+     }
+    ],
+    "presses": []
+   }
+  },
+  {
+   "name": "watch",
+   "control": "W brings the watch up, H presses it, H again, W down",
+   "wanted": [
+    "watch.help"
+   ],
+   "fromTick": 5021,
+   "helpOpened": true,
+   "helpClosed": false,
+   "toTick": 5449,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [
+     {
+      "tick": 5116,
+      "kind": "thing_done",
+      "name": "watch.help",
+      "man": null,
+      "happenedTick": 5116,
+      "hand": 1
+     },
+     {
+      "tick": 5128,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Sal",
+       "lineId": "B11.05",
+       "words": "You got somewhere to be, new guy?",
+       "why": "B11.m02 (The ranking card and your watch: You open the help on your wrist), set off by watch.help",
+       "momentId": "B11.m02",
+       "startTick": 5128
+      }
+     }
+    ],
+    "lines": [
+     {
+      "tick": 5129,
+      "lineId": "B11.05",
+      "speaker": "Sal",
+      "momentId": "B11.m02"
+     }
+    ],
+    "moves": [
+     {
+      "tick": 5117,
+      "do": "thing",
+      "name": "watch.help",
+      "man": null,
+      "happenedTick": 5116
+     }
+    ],
+    "presses": [
+     {
+      "tick": 5117,
+      "press": "watch.help"
+     }
+    ]
+   }
+  }
+ ],
+ "waitingAt": {
+  "tick": 3613,
+  "stage": "ante",
+  "pending": {
+   "actor": "You",
+   "what": "ante"
+  },
+  "linesBefore": 20
+ },
+ "things": [
+  "glass.You",
+  "whiskey_bottle",
+  "keys",
+  "ashtray",
+  "lighter",
+  "dice.0",
+  "dice.1",
+  "glass.Sal",
+  "glass.Vince",
+  "glass.Donnie",
+  "cigar_box",
+  "cigar_cutter",
+  "matchbook",
+  "peanut_bowl",
+  "beer_case",
+  "bottle_opener",
+  "caps.0",
+  "caps.1",
+  "caps.2",
+  "house_card",
+  "ranking_card",
+  "stack.Donnie.0",
+  "stack.Donnie.1",
+  "stack.Donnie.2",
+  "stack.Donnie.3",
+  "stack.Donnie.4",
+  "stack.Donnie.5",
+  "stack.Donnie.6",
+  "stack.Donnie.7",
+  "stack.Donnie.8",
+  "stack.Donnie.9",
+  "stack.Donnie.10",
+  "stack.Donnie.11",
+  "stack.Donnie.12",
+  "stack.Donnie.13",
+  "stack.Donnie.14",
+  "roll.Donnie.0",
+  "stack.You.0",
+  "stack.You.1",
+  "stack.You.2",
+  "stack.You.3",
+  "stack.You.4",
+  "stack.You.5",
+  "stack.You.6",
+  "stack.You.7",
+  "stack.You.8",
+  "stack.You.9",
+  "stack.You.10",
+  "stack.You.11",
+  "stack.You.12",
+  "stack.You.13",
+  "stack.You.14",
+  "roll.You.0",
+  "stack.Vince.0",
+  "stack.Vince.1",
+  "stack.Vince.2",
+  "stack.Vince.3",
+  "stack.Vince.4",
+  "stack.Vince.5",
+  "stack.Vince.6",
+  "stack.Vince.7",
+  "stack.Vince.8",
+  "stack.Vince.9",
+  "stack.Vince.10",
+  "stack.Vince.11",
+  "stack.Vince.12",
+  "stack.Vince.13",
+  "stack.Vince.14",
+  "roll.Vince.0",
+  "stack.Sal.0",
+  "stack.Sal.1",
+  "stack.Sal.2",
+  "stack.Sal.3",
+  "stack.Sal.4",
+  "stack.Sal.5",
+  "stack.Sal.6",
+  "stack.Sal.7",
+  "stack.Sal.8",
+  "stack.Sal.9",
+  "stack.Sal.10",
+  "stack.Sal.11",
+  "stack.Sal.12",
+  "stack.Sal.13",
+  "stack.Sal.14",
+  "roll.Sal.0"
+ ],
+ "pageErrors": []
+}
