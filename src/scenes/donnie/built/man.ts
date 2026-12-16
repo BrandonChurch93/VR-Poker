@@ -7,6 +7,7 @@ import { arm, coinPlace, makeLinePlay } from "../../men/lineplay";
 import { makeCashHold } from "./cashhold";
 import { makeDip } from "./dip";
 import { makeLoss } from "./loss";
+import { makeDrum } from "./drum";
 import { makeCounter } from "../../men/counterdraw";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
@@ -26,7 +27,7 @@ import { makePoser } from "../../men/mix";
 import { makeGuard } from "../../men/tableguard";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
-import { ACT_OF_LINE, BOOK } from "./played";
+import { ACT_OF_LINE, BOOK, SWAP } from "./played";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
@@ -276,6 +277,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   const coinArm = arm(root, "R");
   const dip = makeDip(root, k);
   const loss = makeLoss(root, k);
+  const drum = makeDrum(root, k);
   const counter = makeCounter(root, k);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
   const handAnswer = makeHandAnswer(root, "Donnie", c);
@@ -694,7 +696,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // Money thrown to him is his left hand's (./cashhold.ts): the line play does not also send his right hand to it.
     const cashHeld = !o.play && !off && !sips.has(drawn.name) && cashHold(world, tick);
     if (cashHeld) order.push("cash");
-    if (!o.play && !reached && !off && !sips.has(drawn.name) && !cashHeld && linePlay(world, tick, !!answered)) order.push("line");
+    const onLine = !o.play && !reached && !off && !sips.has(drawn.name) && !cashHeld && linePlay(world, tick, !!answered);
+    if (onLine) order.push("line");
 
     // The laugh laid over the action he is in (the lead's B1581 (2), (3); src/scenes/men/laughover.ts): the trunk
     // takes the laugh's turns and both arms are solved back to where this drawing has the hands.
@@ -715,6 +718,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     if (!o.play && loss(s, tick)) order.push("shown loss");
     if (!o.play && dip(s, tick)) order.push("dip");
     if (!o.play && !reached && !off && counter(s, tick)) order.push("counter");
+    if (!o.play && !reached && !off && !answered && !cashHeld && !laughOver && !onLine &&
+        drawn.name === HOME_PERFORMANCE && drum(world, tick, drawn.from?.name === SWAP)) order.push("drum");
 
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
     const propState = props.apply(drawn, clips);
