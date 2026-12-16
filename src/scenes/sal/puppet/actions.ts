@@ -121,7 +121,7 @@ export const answers = (man: string, event: string): boolean => unitOfEvent(even
  * line (src/scenes/sal/parts.ts, ACTS) when he is free. The acts that are an action of the table (a laugh, a
  * lean in, a puff) stay as they were.
  */
-export const ACT_LINES: readonly string[] = ["E2.01", "A11.07", "C2.09", "C6.02", "C11.01", "C11.04", "C11.05", "D1.58", "G4.08", "G4.22", "G5.04", "G5.15", "C8.02"];
+export const ACT_LINES: readonly string[] = ["E2.01", "A11.07", "C2.09", "C6.02", "C11.01", "C11.04", "C11.05", "D1.58", "G4.08", "G4.22", "G5.04", "G5.15", "C8.02", "H1.10"];
 /** The action that is the act of one of ACT_LINES. */
 export const actActionOf = (line: string): string => `act ${line}`;
 

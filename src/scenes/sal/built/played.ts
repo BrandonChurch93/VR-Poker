@@ -83,6 +83,7 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
   "G5.04": "act G5.04",
   "G5.15": "act G5.15",
   "C8.02": "act C8.02",
+  "H1.10": "act H1.10",
 };
 
 /**

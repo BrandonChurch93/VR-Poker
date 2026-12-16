@@ -27,6 +27,7 @@ const ACTS: Flags["acts"] = {
   "G5.04": { action: "act G5.04", flag: NOOP_STR }, // wiping his eyes
   "G5.15": { action: "act G5.15", flag: NOOP_STR }, // he tosses his hair back first
   "C8.02": { action: "act C8.02", flag: NOOP_STR }, // in the dark, his right hand out to the near edge of the pot
+  "H1.10": { action: "act H1.10", flag: NOOP_STR }, // dripping, he has not moved
 };
 
 export const SAL_FLAGS: Flags = {
