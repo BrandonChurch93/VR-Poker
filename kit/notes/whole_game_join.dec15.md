@@ -382,3 +382,9 @@
 - MEASURED (seed 1, rough, by hands): Sal's right hold stands 24.2 mm from the top stack of the extra he slides back (236 mm before); tests/men.salslideback 4 rows pass in the check copy.
 - MEASURED: with the slide laid as a serve's plan his glass (left side of the picture) sat up to 230 mm lower than the parent has it; the slide now has its own plan laid last, glass within about 60 mm of the parent's path. Still being measured.
 - STATED: next the neighbours' runs, then the port to the stage and a patch on the lead's tip. A real headset is UNKNOWN.
+
+## 2:13 AM Dec 16: B5.01 measures corrected, B8367/B8368 read
+- CORRECTION of the 1:53 AM note: what I called the glass there was his LEFT HOLD. MEASURED: glass.Sal stands on the table and moves 0.000 mm over the slide, with and without the plan.
+- MEASURED (seed 1, rough, by hands): right hold 24.2 mm from the extra's top stack, within 9.3 mm of its place from touch to let go, longest step 53.7 mm; left hold longest step 71.8 mm (parent 92 mm at the same ticks), lowest left-hand bone 20.4 mm over the felt, left hold 67 mm from the glass's place at the least.
+- MEASURED: neighbours red: men.storyphysical 2 rows that pin the action's args as ["You"] (my change adds "extra"); men.test 1 row (night 1987, Sal's ante and call 4 ticks late), being run on the stage tip to see whose it is; scene.sal.serve row 7 as before.
+- STATED: B8368: the lead takes H1.14; mine are B5.01 on b36a6909d, then A12.04 with hands.jacket.vince as one right-hand move, then shows, swaps, dealer draw. A real headset is UNKNOWN.
