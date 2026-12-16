@@ -14,8 +14,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import { scriptedSource, type InputSource } from "../src/core/inputs";
-import { stillInputs, type World } from "../src/core/world";
+import { scriptedSource } from "../src/core/inputs";
+import { stillInputs, type InputSource, type World } from "../src/core/world";
 import { plateFromWorld } from "../src/shop/plate";
 import type { ShopItemId } from "../src/shop/catalog";
 import { readTheList } from "../src/sound/testing/listread";
