@@ -155,6 +155,7 @@ const BROWSER_TESTS = [
   "tests/page.test.ts",
   "tests/page.restart.test.ts",
   "tests/page.restart-session.test.ts",
+  "tests/page.wrist-session.test.ts",
   "tests/shop.canvas.browser.test.ts",
   // tests/shop.flaredraws.browser opens a page (the lead's B4000 (2a)); listed here by the shop by rule 7.
   "tests/shop.flaredraws.browser.test.ts",

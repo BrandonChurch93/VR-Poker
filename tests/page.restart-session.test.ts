@@ -5,114 +5,11 @@
 // stepped by the test (vrPokerEmulator.play); the bars are ticks and counts, the waits are on the page's state.
 // THE EMULATOR IS NOT A HEADSET: what a real Quest 3 does stays UNKNOWN.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createServer, type ViteDevServer } from "vite";
-import type { Browser, Page as BrowserPage } from "playwright-core";
-// @ts-expect-error plain JavaScript helpers shared with the tools
-import { closeBrowser, launch } from "../tools/lib/browser.mjs";
-// @ts-expect-error plain JavaScript helpers shared with the tools
-import { freePort } from "../tools/lib/page.mjs";
-import { waitForEmulatedFirstFrame } from "./engine.headset.helpers";
+import type { Page as BrowserPage } from "playwright-core";
+import { FAREWELL_CAP_TICKS, openVisitor, sessionOff, sitInSession } from "./page.session.helpers";
 
 const SEED = 1987;
-const KEY = "vr-poker.memory";
-/** The farewell's guard, in ticks (MEASURED with no browser on seed 1987: 662 from the leaving to game.over). */
-const FAREWELL_CAP_TICKS = 3000;
 /* eslint-disable @typescript-eslint/no-explicit-any */
-interface Look {
-  tick: number;
-  seed: number;
-  seated: boolean;
-  page: string | undefined;
-  on: boolean;
-  presenting: boolean;
-  nightOver: boolean;
-  over: boolean;
-  nights: number;
-  stored: number | null;
-  sets: number;
-}
-/** Runs in the page before its own code: counts the writes of the memory's key. */
-const counted = () => {
-  const w = window as any;
-  w.__sets = 0;
-  const set = Storage.prototype.setItem;
-  Storage.prototype.setItem = function (this: Storage, k: string, v: string) {
-    if (k === "vr-poker.memory") w.__sets++;
-    return set.call(this, k, v);
-  };
-};
-const look = (page: BrowserPage): Promise<Look> =>
-  page.evaluate((key) => {
-    const v = (window as any).vrPoker;
-    const w = v.state();
-    const h = v.headset.state();
-    const text = window.localStorage.getItem(key);
-    return {
-      tick: w.tick,
-      seed: w.seed,
-      seated: v.seated(),
-      page: document.body.dataset.page,
-      on: h.on,
-      presenting: h.presenting,
-      nightOver: !!w.game.view?.nightOver,
-      over: w.game.over,
-      nights: w.talk.memory.nightsPlayed,
-      stored: text ? JSON.parse(text).nightsPlayed : null,
-      sets: (window as any).__sets,
-    };
-  }, KEY);
-const pause = () => new Promise<void>((r) => setTimeout(r, 5));
-/** One frame of the session, and the page's own promises get their turn. */
-const pumpOnce = (page: BrowserPage) =>
-  page.evaluate(async () => {
-    await new Promise<void>((r) => queueMicrotask(r));
-    (window as any).vrPokerEmulator.pump(1);
-  });
-/** "Sit down" is pressed and frames are pumped until the room is placed and the player sits in a session. */
-const sitInSession = async (page: BrowserPage, label: string): Promise<Look> => {
-  await page.click("#sit");
-  const placed = () =>
-    page.evaluate(() => {
-      const v = (window as any).vrPoker;
-      const h = v.headset.state();
-      return !!(h.seat && h.head && h.presenting && v.seated() && document.body.dataset.page === "seated");
-    });
-  let pumps = 0;
-  // The guard: 6,000 looks of 5 ms each. A fresh night's opening lines are decoded before the session starts.
-  for (; pumps < 6000 && !(await placed()); pumps++) {
-    await pumpOnce(page);
-    await pause();
-  }
-  const now = await look(page);
-  if (!(await placed())) throw new Error(`${label}: not seated in a session after ${pumps} pumped frames: ${JSON.stringify(now)}`);
-  console.log(`MEASURED ${label}: seated in a session after ${pumps} pumped frames, tick ${now.tick}, night ${now.nights + 1}`);
-  return now;
-};
-/** Frames are pumped until the session is off, the player has stood up and the page shows "Sit down"; then the ticks stand still. */
-const sessionOff = async (page: BrowserPage, label: string) => {
-  const off = () =>
-    page.evaluate(() => {
-      const v = (window as any).vrPoker;
-      const h = v.headset.state();
-      return !h.on && !h.presenting && !v.seated() && document.body.dataset.page === "first";
-    });
-  let pumps = 0;
-  for (; pumps < 2000 && !(await off()); pumps++) {
-    await pumpOnce(page);
-    await pause();
-  }
-  if (!(await off())) throw new Error(`${label}: the session is still on after ${pumps} pumped frames: ${JSON.stringify(await look(page))}`);
-  const before = await look(page);
-  await page.evaluate(() => (window as any).vrPokerEmulator.pump(5));
-  const after = await look(page);
-  const sit = await page.evaluate(() => {
-    const b = document.getElementById("sit") as HTMLButtonElement;
-    const box = b.getBoundingClientRect();
-    return { shown: box.width > 0 && box.height > 0 && getComputedStyle(b).visibility !== "hidden", disabled: b.disabled };
-  });
-  console.log(`MEASURED ${label}: the session was off after ${pumps} pumped frames, at tick ${after.tick}`);
-  return { pumps, stopped: before.tick === after.tick, sit, ...after };
-};
 /**
  * Plays on, one tick and one frame of the session at a time, to the first tick that `until` names (the leaving read
  * by the game, or the night's end) or to the cap. `early` counts the ticks of the farewell (the night left, not yet
@@ -150,35 +47,14 @@ const playTo = (page: BrowserPage, until: "nightOver" | "over", cap: number, ext
   );
 
 describe("the night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)", () => {
-  let server: ViteDevServer;
-  let browser: Browser;
   let page: BrowserPage;
   let consoleLines: string[] = [];
+  let close: (() => Promise<void>) | undefined;
 
   beforeAll(async () => {
-    const port = await freePort();
-    server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false, optimizeDeps: { include: ["iwer"] } });
-    await server.listen();
-    const opened = await launch({ width: 1280, height: 720 });
-    browser = opened.browser;
-    page = opened.page;
-    consoleLines = opened.consoleLines;
-    await page.addInitScript(counted);
-    await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=${SEED}&tier=rough&w=640&h=360`, { waitUntil: "load" });
-    await page.waitForFunction(() => "vrPoker" in window && "vrPokerEmulator" in window, null, { timeout: 120_000 });
-    await waitForEmulatedFirstFrame(page, "the night's end in a session, setup");
-    await page.evaluate(() => {
-      const e = (window as any).vrPokerEmulator;
-      e.input("hand");
-      e.setHead({ p: [0, 1.5, 0], q: [0, 0, 0, 1] });
-      e.pump(2);
-    });
+    ({ page, consoleLines, close } = await openVisitor("the night's end in a session, setup", SEED, { p: [0, 1.5, 0], q: [0, 0, 0, 1] }));
   }, 300_000);
-  afterAll(async () => {
-    await closeBrowser(browser);
-    if (server?.httpServer && "closeAllConnections" in server.httpServer) server.httpServer.closeAllConnections();
-    await server?.close();
-  });
+  afterAll(async () => { await close?.(); });
 
   it("left by the watch: the session stays on through the farewell, the night is kept once at its end, then the session ends; Sit down again is a fresh night in a new session", async () => {
     const first = await sitInSession(page, "night 1");
