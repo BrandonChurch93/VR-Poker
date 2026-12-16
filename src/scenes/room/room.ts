@@ -693,6 +693,7 @@ const resetTransientOnNightStart = (world: World): void => {
     l.on = true;
     l.level = 1;
     l.changedAt = -1;
+    delete l.darkSince;
   }
   l.swing = 0;
   l.swingSpeed = 0;
@@ -706,6 +707,7 @@ const resetTransientOnNightStart = (world: World): void => {
   r.beads.swing = 0;
   r.beads.swingSpeed = 0;
   r.beads.touched = false;
+  r.marks = [];
   r.soundLastAt = {};
   (r as RoomWithSmoke).smoke = { swirls: [], nightThick: 0 };
 };
