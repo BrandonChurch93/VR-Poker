@@ -2,7 +2,7 @@
 // The night is the game's own (startNight, live, played by hands); the leaving is the watch's press; every
 // bar counts ticks. The storage is the test's own: one that works, one that throws, none at all.
 import { describe, expect, it } from "vitest";
-import { nightKeeper, startsAgain } from "../src/capture/remember";
+import { nightKeeper, readyForLobby, startsAgain } from "../src/capture/remember";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { STORAGE_KEY, type Store } from "../src/core/storage";
@@ -83,6 +83,36 @@ const play = (keeper: ReturnType<typeof nightKeeper>, o: { leaveAt?: number | nu
 };
 
 describe("the night's end is kept once, and the next Sit down is the next night (B8396, B8399, B8405)", () => {
+  it("a live night fades to dark after saving; a stopped tool clock needs no extra tick", () => {
+    const store = working();
+    const keeper = nightKeeper("live", () => store);
+    const night = startNight({ preset: "night.first", seed: SEED, mode: "live", memory: keeper.start(), byHands: true });
+    night.setSource({ name: "mouse", at: tick => ({
+      ...stillInputs(tick, config), presses: tick === LEAVE_AT ? ["watch.leave"] : [],
+    }) });
+    const w = night.engine.world;
+    let fading = 0, last = 1;
+    for (let t = 0; t < MOST; ++t) {
+      night.engine.step(1);
+      keeper.keep(w);
+      if (!w.game.over) {
+        if (w.game.view?.nightOver) expect(readyForLobby(w, false) || readyForLobby(w, true)).toBe(false);
+        continue;
+      }
+      expect(store.sets()).toBe(1);
+      expect(readyForLobby(w, true)).toBe(true);
+      expect(w.room.lamp.on).toBe(false);
+      expect(w.room.lamp.level).toBeLessThan(last);
+      last = w.room.lamp.level;
+      if (readyForLobby(w, false)) break;
+      ++fading;
+    }
+    expect(fading).toBeGreaterThan(1);
+    expect(last).toBe(0);
+    expect(readyForLobby(w, false)).toBe(true);
+    expect(store.sets()).toBe(1);
+  });
+
   it("a night left by the watch, stepped: the farewell is said before the night is over, and it is kept on that tick alone", () => {
     const store = working();
     const keeper = nightKeeper("live", () => store);

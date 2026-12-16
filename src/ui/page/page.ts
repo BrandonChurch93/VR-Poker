@@ -327,8 +327,8 @@ export const buildPage = (): PageHandle => {
     if (state === "seated" && page) {
       let over = false;
       try {
-        // B8405: the farewell is said (game.over), not the leaving itself (ui.screen "over"): the ticks run until then.
-        over = page.world().game.over;
+        // A full live stage also draws the room's fade. A bare Page has only the farewell.
+        over = page.readyForLobby?.() ?? page.world().game.over;
       } catch {
         over = false;
       }

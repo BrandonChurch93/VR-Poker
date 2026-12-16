@@ -469,6 +469,7 @@ const page: Page = {
     const requestedSession = options?.headset ? reserveHeadset(() => navigator.xr) : null;
     try {
       const api = await started;
+      page.readyForLobby = api.readyForLobby;
       // B8399: the night before is over (its farewell said): this press starts a fresh one, before its opening lines are
       // decoded and before the session starts. A seed named in the address is played again; else a new one is drawn, as a
       // reload draws one. A night in progress (a session lost and asked for again) goes on where it stopped.
