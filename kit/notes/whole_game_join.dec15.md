@@ -293,3 +293,7 @@
 ## 9:42 PM Dec 15: stage3 run
 - MEASURED: stage3 72b62091351e: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
 - stage-next 72b62091351e: + heads rows 43f55e23, shop 5c11823f, gates ee91b202, second table 4fda9f5a, hands c75d0cdb; tsc 0, build 0; RED scene.sal.body-wholestep 7 of 27 on 8bed43f2 (men push the pot), shop.nomoney 8 of 32
+
+## 10:04 PM Dec 15: stage4 run
+- MEASURED: stage4 4d397d6c0afb: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
+- stage-next 4d397d6c0afb (room street out: sound:played exit 2 on the join with it); Trial E seed 2 first3Hit 84 -> 121 on the stage
