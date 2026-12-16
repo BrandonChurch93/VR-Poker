@@ -32,6 +32,15 @@ for (const tier of ["rough", "film"] as const) it("mixed raise: only the witness
     miss("early transfer", () => { piece("raise", 1).touch!--; });
     miss("late transfer", () => { piece("raise", 2).touch!++; });
     miss("wrong layer", () => { piece("raise", 2).pos[1]! += 0.006; });
+    miss("column lowered through the lying stack", () => {
+      for (const f of night.exchanges!.filter(f => f.step === 6)) {
+        for (const p of f.pieces) if (p.kind === "stack" && p.fromHand) p.pos[1]! -= 0.006;
+      }
+    });
+    miss("column slides before the next draw", () => {
+      const last = night.exchanges!.find(f => f.tick === exchange.tick + 3)!;
+      for (const p of last.pieces) if (p.kind === "stack" && p.fromHand) p.pos[0]! += 0.001;
+    });
     miss("other break stamp", () => { piece("raise", 3).stamp = 0; });
     miss("same stack paid twice", () => { row(2).id = row(1).id; });
     miss("change reused", () => { piece("change_out", 4).id = piece("raise", 3).id; });

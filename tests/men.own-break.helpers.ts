@@ -85,7 +85,7 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
           p.visible !== (i === 0 || broken) || p.part !== (riding ? "rides" : "stands") ||
           riding && p.pad > 0.03 || distance(p.from, i === 0 ? lying : lay) > 1e-6) return false;
       if (!riding || i === 0 && t === 9 * k) return distance(p.pos, p.from) < 1e-6;
-      if (t === 6 * k) return distance(p.pos, [rx, TABLE.feltY + height * (i + 0.5), rz]) < 1e-6;
+      if (t < 7 * k) return distance(p.pos, [rx, TABLE.feltY + height * (i + 0.5), rz]) < 1e-6;
       return true;
     });
   });
