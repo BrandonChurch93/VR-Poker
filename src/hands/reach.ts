@@ -81,6 +81,16 @@ export const bodied = <T extends object>(hand: T): T => {
 export const isBodied = (hand: unknown): boolean => typeof hand === "object" && hand !== null && BODIED.has(hand);
 export const BOUND: { on: boolean; armM: number; leanMostM: number; reachM: number } = { on: asked("BOUND", "handsBound"), armM: 0.56, leanMostM: 0.08, reachM: 0.71 };
 /**
+ * THE MOUSE'S OWN BOUND, A CANDIDATE (the lead's B8712, Dec 16, 2026). The bound above is shared: it turns on the
+ * stroke in reverse (a thing comes to a waiting hand) and the shoulder's lean in every drawing. This one is read by
+ * the mouse's hands alone (sources/mouse.ts): the wrist is asked no farther than armM + leanMostM from the shoulder
+ * where it is now (over the seat, gone with the head on the player's own E lean); a thing that lies farther is not
+ * reached for and does not come to the hand: he leans (E). The eyes are not moved by it, and no hand a headset, a
+ * controller or the made-up player gives reads it. OFF unless asked: `?mouseBound=1`, VRPOKER_HANDS_MOUSE_BOUND=1,
+ * or MOUSE_BOUND.on set by a test. With BOUND.on the shared bound's rules stand as they are.
+ */
+export const MOUSE_BOUND: { on: boolean; armM: number; leanMostM: number } = { on: asked("MOUSE_BOUND", "mouseBound"), armM: 0.56, leanMostM: 0.08 };
+/**
  * THE STROKE IN REVERSE (the lead's B1347, 1). A stack, a card or the keys of the player's own that lies past the
  * leaned reach is not taken by a hand going out to it: the hand goes to its waiting place inside the bound and the
  * thing comes to it in the stroke's ticks. The hands' system gives the hold from that far (src/hands/system.ts) only
