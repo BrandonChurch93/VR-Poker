@@ -1,0 +1,5 @@
+street.car_pass	addSound wrote it while tests/room.street.test.ts ran (passed; the room's own street, streetDoor bound in src/core/systems.ts)
+street.car_pass	addSound wrote it while tests/talk.siren.test.ts ran (passed; the room's own street, streetDoor bound in src/core/systems.ts)
+street.horn_far	addSound wrote it while tests/talk.siren.test.ts ran (passed; the room's own street, streetDoor bound in src/core/systems.ts)
+street.siren_pass	addSound wrote it while tests/room.street.test.ts ran (passed; the room's own street, streetDoor bound in src/core/systems.ts)
+street.siren_pass	addSound wrote it while tests/talk.siren.test.ts ran (passed; the room's own street, streetDoor bound in src/core/systems.ts)
