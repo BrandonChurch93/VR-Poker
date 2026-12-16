@@ -126,6 +126,7 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
           stacks: s.stacks,
           to: s.to,
           what: s.what,
+          ...(Number.isInteger(s.rolls) && Number(s.rolls) > 0 ? { rolls: Number(s.rolls) } : {}),
         }));
         const inputs = spends.length > 0 ? [...world.hands.moves, ...spends] : world.hands.moves;
         night.step(inputs);

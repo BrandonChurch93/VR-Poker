@@ -63,7 +63,7 @@ export type PlayerInput =
       readonly happenedTick?: number;
     }
   /** Money that leaves his pile outside a bet: a thing bought from Sal ("house"), or money thrown at a man. */
-  | { readonly do: "spend"; readonly stacks: number; readonly to: "house" | ManName; readonly what: string };
+  | { readonly do: "spend"; readonly stacks: number; readonly to: "house" | ManName; readonly what: string; /** Whole rolls of his handed over as that money: `stacks` is their worth, and none is broken for it. */ readonly rolls?: number };
 
 /** What comes next and whose it is. A dealer's step is Sal's. */
 export type StepKind =
@@ -1157,8 +1157,14 @@ export class Game {
   private playerSpends(input: Extract<PlayerInput, { do: "spend" }>): boolean {
     const you = this.seats.You;
     if (!Number.isInteger(input.stacks) || input.stacks <= 0 || input.stacks > you.stacks) return this.refuse(input, "not_now");
+    // WHOLE ROLLS HANDED OVER (the lead's B8263, Dec 16, 2026: a roll tossed at a man is his): `rolls` of his
+    // rolls go as they are, `stacks` is their worth to the stack, no roll is broken for it (no roll_broken) and
+    // his loose stacks are as they were. Rolls he has not, or a worth that is not theirs: refused, nothing moves.
+    const whole = input.rolls ?? 0;
+    if (whole !== 0 && (!Number.isInteger(whole) || whole < 0 || whole > this.rolls || whole * this.n.rollStacks !== input.stacks)) return this.refuse(input, "not_now");
     // A roll is broken first, while the money is still his, so that every happening leaves the count whole.
-    this.breakRolls(input.stacks);
+    if (whole > 0) this.rolls -= whole;
+    else this.breakRolls(input.stacks);
     you.stacks -= input.stacks;
     if (input.to === "house") {
       this.house += input.stacks;

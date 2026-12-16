@@ -688,6 +688,8 @@ export interface ShopSpend {
   stacks: number;
   to: "house" | ManName;
   what: string;
+  /** How many of his whole rolls are handed over as that money (a roll thrown at a man, B8263); `stacks` is their worth. */
+  rolls?: number;
 }
 /**
  * A price the shop holds (the lead's ruling B1379, 1): taken by the house for a thing not yet handed over. `uid` is
