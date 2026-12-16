@@ -68,7 +68,7 @@ import { getHouseCardLayout } from "../src/shop/card";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../src/shop/touch";
 import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
-import { STEPS, hasGiver, waitingForHisAction } from "../src/scenes/table/handsteps";
+import { STEPS, hasGiver, registerHandSteps, waitingForHisAction } from "../src/scenes/table/handsteps";
 import { ownLacks, routesOf } from "./table.rollroutes";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
@@ -114,6 +114,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const TIE_HAND = Number(process.env.TIE_HAND ?? 1);
     const seed = Number(process.env.SEED ?? 1987);
     const MOST = Number(process.env.MOST_TICKS ?? 75000);
+    const NO_STEPS = (process.env.OWN_NO_STEPS ?? "").split(",").filter((x) => x !== "");
+    if (NO_STEPS.length) console.log(`AWARDRIDE CONTROL RUN, NOT A NIGHT OF THE GAME: the givers of ${NO_STEPS.join(", ")} are replaced by one that gives no steps; this run must be RED`);
     const SAY = Number(process.env.SAY_MOST ?? 20);
     await readTheList();
     const seated: SeatedMen = await seatThree("rough");
@@ -324,6 +326,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (!waits || world.tick >= scopeEnd + TAIL_MOST) break;
       }
       if (mouseSteps) (mouseSteps as Generator<void, void, void>).next();
+      // A CONTROL RUN, NEVER A NIGHT OF THE GAME (the lead's B9212: "Include a red negative control on missing giver"):
+      // with OWN_NO_STEPS="Vince" (seats, comma) the giver registered for each named seat is replaced before every
+      // tick by one that gives no steps. The table and the game are not changed; the run MUST then be red.
+      for (const seat of NO_STEPS) registerHandSteps(seat as Man, () => null);
       engine.step(1);
       const tick = world.tick - 1;
       // THE DRAWN TICK. The game draws the world it has after a step at that world's own tick (src/core/world.ts, the
