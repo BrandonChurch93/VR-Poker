@@ -7,7 +7,7 @@
 // The first seven are set off by the game's own happenings (a man's move, a top-up, cards seen, the talk's own
 // reply and calm table). The last three are set off by a thing of the room or the hands (the lamp, a stare, the
 // beer's cap): here the thing is handed to the game as the player's `thing` by the night's script, and the
-// rows marked todo say what no system of this tree gives the game yet.
+// the independent physical givers are exercised separately in tests/engine.activity.test.ts.
 import { beforeAll, describe, expect, test } from "vitest";
 import { config } from "../src/core/config";
 import type { GameEvent, ManName } from "../src/game/events";
@@ -222,7 +222,8 @@ describe("set off by a thing of the room or the hands, handed to the game by the
     const plain = nights.get(seed)!;
     for (const id of ["C8.01", "C8.02", "C8.03"]) expect(said(plain, id).length, id).toBe(0);
   });
-  test.todo("C8.03, the giving: a pull of the lamp's chain by a hand gives the game `lamp.out` (on this tree no system does: src/scenes/room turns the lamp, and the game hears nothing of it)");
+  // tests/engine.activity.test.ts exercises the other end of C8.03: a real chain pinch, a short
+  // tug, a full pull and release, then all three rows on that same clock with the light out.
 
   test("C11.10 (Donnie): game.stareSeconds of ticks after the player starts to stare at him, the first time tonight; not when the stare ends sooner; never a second time", () => {
     const seed = 3;
@@ -243,7 +244,7 @@ describe("set off by a thing of the room or the hands, handed to the game by the
     expect(said(short, "C11.10").length).toBe(0);
     expect(said(nights.get(seed)!, "C11.10").length).toBe(0);
   });
-  test.todo("C11.10, the giving: the player's head turned to Donnie gives the game `stare.start` and `stare.end` (on this tree no system does)");
+  // The real, interrupted and resumed head turn and both end events are checked by the C11.10 engine test.
 
   test("C4.04 (Vince): said after the game hears the player struggle with the beer's cap, once a night", () => {
     const seed = 3;

@@ -199,6 +199,41 @@ describe("physical outcomes reach the other seats once, on the game clock", () =
     expect(n.named("lamp.on")).toHaveLength(1);
   });
 
+  it("C8.03: the hand pulls the actual chain, and all three answers start while the lamp is out", async () => {
+    await readTheList();
+    const n = scene(true);
+    n.step(3 * hz);
+    const [x, y, z] = lampPlaces(n.w.room).handle;
+    const tug = (down: number, pinch = 1): Sample => (s) => {
+      const h = s.hands.right;
+      h.tracked = true;
+      h.pinch = pinch;
+      h.wrist = { p: [x, y - down, z], q: [0, 0, 0, 1] };
+    };
+    n.step(1, tug(0));
+    n.step(3, tug(0.025));
+    expect(n.w.room.lamp.chainHeldBy).toBe("right");
+    expect(n.w.room.lamp.on).toBe(true);
+    expect(n.named("lamp.out")).toEqual([]);
+    const time = n.w.tick;
+    n.step(3, tug(0.06));
+    n.step(1, tug(0.06, 0));
+    expect(n.w.room.lamp.chainHeldBy).toBeNull();
+    expect(n.named("lamp.out")).toMatchObject([{ happenedTick: time }]);
+    const inDark: string[] = [];
+    for (let k = 0; k < 16 * hz && !n.rows("C8.03").length; k++) {
+      n.step();
+      expect(n.w.room.lamp.on).toBe(false);
+      for (const row of n.w.talk.started) if (row.momentId === "C8.m01") {
+        inDark.push(row.lineId);
+        if (row.lineId === "C8.03") expect(n.w.room.lamp.level).toBe(0);
+      }
+    }
+    expect(inDark).toEqual(["C8.01", "C8.02", "C8.03"]);
+    expect(n.named("lamp.on")).toEqual([]);
+    expect(n.w.room.lamp.pulls).toBe(1);
+  }, 60000);
+
   it("cancels a stare when the player looks back at the table; sustained eye contact sets off real dialogue", () => {
     const n = scene(true);
     const hold = config.game.stareSeconds * hz;
