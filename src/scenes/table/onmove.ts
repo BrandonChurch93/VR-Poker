@@ -1229,10 +1229,27 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   // 32355 among stack.Vince.1, .15, .16, .17 (on 32349 .16 at 757.8 mm and .17 at 762.9 mm, 5.1 mm apart, 6.0 mm
   // thick); in a made world with a made-up giver (tests/table.ownbreak) 9. The same rule as the change's, for the
   // lower ones of its own push (`ownPushMatesUnder`), and the fall of `CHANGE_FALL` for all of them (none goes to a pile).
+  // EVERY PUSH THAT LETS SEVERAL STACKS GO FROM ONE PLACE IS SUCH A PILLAR, NOT ONLY ONE OUT OF AN OWN BREAK (the lead's
+  // B9224, Dec 16, 2026: "Go ahead with general post-release free-slide overlap, every ordinary/rail push not just
+  // own break ... No schedule skip, no changing cash, settled places, wager timing, or bars"). MEASURED before on
+  // the join of the wrist's builder's 7873ab0158 (tests/table.awardride, the line "PUSH PAIRS", night.first seed 1987
+  // to 61,500 ticks): of 92 pushes 23 had stacks drawn one in another from the let go on, 409 stack-pair ticks in
+  // all; Vince's raise sent on 61184, six stacks off his rail piles let go on 61256, 108 of them on +73 to +89, two
+  // stacks 4 mm apart in the flat at one height. The same rule for every stack of a push (ante, call, bet, raise):
+  // held no lower than on the top of every lower one of its push whose outline it is over, and what it was held
+  // up by given back by `CHANGE_FALL`. Only where it is DRAWN on its way; when it is sent, where it lands, when
+  // the world lays it and whose it is are not read here and not changed.
+  // WHICH ONE IS THE LOWER: the one that left lower (`leftAtY`: where the hand held it on its let go, or where it
+  // lay when no hand had it), not the one with the lower nth. An ordinary push takes the top of a pile first
+  // (nth 0 is the highest in his grip), and stacks off several piles ride side by side. MEASURED on the first
+  // cut of this rule, by nth (the same night, to 75,000 ticks): 9 stacks stepped over 60 mm on the tick after
+  // their let go (Vince's raise sent on 61184: stack.You.11 84.7 mm on +73), each lifted on to one that rode
+  // over it. A push out of a man's own break keeps its own order (nth, as before: the lying one is nth 0).
   const ownPush = t.kind === "stack" && typeof t.data.mvOwn === "number" && move.kind !== "change_out" && move.kind !== "roll_in";
+  const anyPush = t.kind === "stack" && !ownPush && typeof t.data.mvOwn !== "number" && PUSH_KINDS.has(move.kind);
   // (`late` is of a change stack only: a stack of an own push is read here while it "goes", as before.)
-  if ((at.part === "goes" || late) && t.kind === "stack" && (move.kind === "change_out" || ownPush) && !bare) {
-    const mates = ownPush ? ownPushMatesUnder(list, t) : changeMatesUnder(list, t);
+  if ((at.part === "goes" || late) && t.kind === "stack" && (move.kind === "change_out" || ownPush || anyPush) && !bare) {
+    const mates = ownPush ? ownPushMatesUnder(list, t) : anyPush ? pushMatesUnder(world, t, tick) : changeMatesUnder(list, t);
     if (mates.length > 0) {
       const seen = memo ?? new Map<string, DrawnOnMove | null>();
       const size = kindOf(t.kind).size;
@@ -1310,12 +1327,26 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
           // them and comes down by `CHANGE_FALL` after it has left their outline, as on every tick before.
           const overNow = k === tick ? up : upBy(own.p, own.yaw, k);
           if (late && k === lands && overNow <= CHANGE_DOWN_M && before && hyp2(own.p[0] - before[0], own.p[2] - before[2]) ** 2 + (before[1] + held - own.p[1]) ** 2 <= CHANGE_FALL.stepM * CHANGE_FALL.stepM + 1e-12) { lay = true; break; }
+          const heldBefore = held;
           held = Math.max(overNow, held - give);
+          // A stack of an ordinary push rises on a tick by no more than leaves its whole step under `PUSH_RISE`
+          // (the bar on a step is STEPS.stepMostM; its way across is not changed): the rest of the rise is the next
+          // tick's. MEASURED on the second cut (the order by where it left, no such limit), Donnie's bet sent on
+          // 18381, two stacks one in another in his grip: stack.Donnie.14 60.6 mm on the tick after its let go.
+          // (Tried and taken out again: not lifting one that is clear under a mate. 76 stack-pair ticks in 8 pushes.)
+          if (anyPush) {
+            const from = before ? { p: before, y: before[1] + heldBefore } : (() => { const r = ownAt(hadIt); return r ? { p: r.p, y: r.p[1] } : null; })();
+            if (from) {
+              const flatStep = hyp2(own.p[0] - from.p[0], own.p[2] - from.p[2]);
+              const most = from.y + (flatStep < PUSH_RISE.stepM ? Math.sqrt(PUSH_RISE.stepM * PUSH_RISE.stepM - flatStep * flatStep) : 0) - own.p[1];
+              if (held > most) held = Math.max(0, most);
+            }
+          }
           before = [own.p[0], own.p[1], own.p[2]];
           // Down on a tick before this one, after its way across: it lies from then on, whatever goes over it later.
           if (late && k >= lands && k < tick && held <= CHANGE_DOWN_M) { lay = true; break; }
         }
-        up = lay ? 0 : Math.max(up, held);
+        up = lay ? 0 : anyPush ? held : Math.max(up, held);
       }
       if (late) {
         // Down and the world has laid it: it lies, and is drawn as the world has it.
@@ -1365,6 +1396,35 @@ const changeMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =
         Number(g.data.mvNth) < Number(t.data.mvNth),
     )
     .sort((a2, b2) => Number(a2.data.mvNth) - Number(b2.data.mvNth));
+/** The longest whole step of a stack of an ordinary push on a tick it rises over a mate: under STEPS.stepMostM. */
+export const PUSH_RISE = { stepM: STEPS.stepMostM - 0.0005 } as const;
+/** The kinds of move that push stacks to the pot. */
+const PUSH_KINDS: ReadonlySet<string> = new Set(["ante", "call", "bet", "raise"]);
+/** How high a thing on a move was when it left: where the hand held it on its let go (or its cut), or where it lay when no hand had it; null with no move to read. */
+const leftAtY = (world: Readonly<World>, g: Thing, tick: number): number | null => {
+  const on = withNamedTouch(world, g, stepsOnMove(world.things.list, g), tick);
+  if (!on) return null;
+  const move = ownMove(on.move);
+  const leaves = move.cutAt !== null && move.cutAt < on.steps.letGo ? move.cutAt : on.steps.letGo;
+  return leaves >= on.steps.touch && leaves < Number.MAX_SAFE_INTEGER ? on.steps.holdAt(leaves)[1] + (move.fromHand === true ? 0 : move.from[1] - on.steps.holdAt(on.steps.touch)[1]) : move.from[1];
+};
+/**
+ * The stacks of the same push (not out of a man's own break) that left lower than `t` (`leftAtY`; at one height the
+ * lower nth), lowest first. One with no move to read any more (it lies) is under.
+ */
+const pushMatesUnder = (world: Readonly<World>, t: Thing, tick: number): Thing[] => {
+  const own = leftAtY(world, t, tick);
+  if (own === null) return [];
+  const out: { g: Thing; y: number }[] = [];
+  for (const g of world.things.list) {
+    if (!g || g === t || g.kind !== "stack" || typeof g.data.mvOwn === "number" || g.data.mvKind !== t.data.mvKind ||
+        g.data.mvSeat !== t.data.mvSeat || g.data.mvFirst !== t.data.mvFirst) continue;
+    const y = g.heldBy === null ? leftAtY(world, g, tick) : null;
+    if (y === null) { if (g.heldBy === null) out.push({ g, y: -Infinity }); continue; }
+    if (y < own - 1e-6 || (Math.abs(y - own) <= 1e-6 && Number(g.data.mvNth) < Number(t.data.mvNth))) out.push({ g, y });
+  }
+  return out.sort((a2, b2) => a2.y - b2.y || Number(a2.g.data.mvNth) - Number(b2.g.data.mvNth)).map((x) => x.g);
+};
 /** The stacks of the same push out of a man's own break (handsteps.ts, `ownBreak`) that were lower than `t` in his grip (a lower nth), lowest first. */
 const ownPushMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =>
   list
