@@ -412,6 +412,26 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    */
   let stepping = false;
   let shapesNow: ThingShape[] | null = null;
+  /**
+   * THE THING IN A MAN'S HAND THE POINTER IS ON (the lead's B8077, B8139): the nearest to the eye of the things the
+   * port says the men hold (TablePort.theirs) that the pointer's line passes within its own size of. It is reached
+   * for and closed on (touch, below), never taken: the hand names no hold, and the table says the contact.
+   */
+  const theirsPointed = (world: Readonly<World>): ThingShape | null => {
+    const d = ray();
+    let best: ThingShape | null = null;
+    let bestT = Number.POSITIVE_INFINITY;
+    for (const shape of port.theirs?.(world) ?? []) {
+      const to = sub(shape.p, headAt);
+      const t = dot(to, d);
+      if (!(t > 0) || t >= bestT) continue;
+      const off = len(sub(to, scale(d, t)));
+      if (off > Math.max(shape.radius, shape.halfHeight, shape.halfLength ?? 0)) continue;
+      best = shape;
+      bestT = t;
+    }
+    return best;
+  };
   const everything = (world: Readonly<World>): ThingShape[] => (stepping ? (shapesNow ??= port.all(world)) : port.all(world));
   const held = (world: Readonly<World>, h: Hand): ThingShape | null => (h.holds ? port.shape(world, h.holds) : null);
   /**
@@ -928,6 +948,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: { ...pose, ...closed }, ticks: ticks(0.1), holds: shape.id },
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, 0.012, 0]) }, ticks: ticks(0.1), then: "carry" as Mode }]),
+    ]);
+  };
+  /** The wrist that puts the hand's grip point (the table's, PUSH.grip) on a thing a man holds. */
+  const touchPose = (side: HandSide, shape: ThingShape): HandPose => {
+    const g = graspPose(side, c, shape);
+    return { ...g, p: wristFor(g.q, PUSH.grip, shape.p), pinch: 0, curl: CURLS.open };
+  };
+  /** The reach for a thing in a man's hand: there, closed on it, held closed a moment, opened; nothing is held. */
+  const touch = (side: HandSide, shape: ThingShape) => {
+    const h = s[side];
+    const pose = touchPose(side, shape);
+    const closed = closedFor(gripFor(side, shape));
+    h.mode = "reach";
+    play(h, [
+      { to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 },
+      { to: { ...pose, ...closed }, ticks: ticks(0.1) },
+      { ticks: ticks(0.3) },
+      { to: pose, ticks: ticks(0.12), then: "free" },
     ]);
   };
   /** A thing of his own that lies at rest on the table and comes back by the stroke in reverse when it lies past the reach (the lead's B1347, 1). */
@@ -1469,7 +1507,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const o = s[s.lent];
         if (h.holds === null && h.mode === "free" && h.line.length === 0 && o.holds === null && o.mode === "free" && o.line.length === 0) by = s.lent;
       }
-      if (!shape) s.looking = true;
+      // A THING IN A MAN'S HAND (his fan, his glass): the empty hand goes to it and closes on it where the arm of the
+      // leaned shoulder reaches it, and comes away with nothing; past the arm nothing is done. No hold is asked.
+      const mans = theirsPointed(world);
+      if (mans && (!shape || dist(headAt, mans.p) < dist(headAt, shape.p))) {
+        if (atEase(side) && dist(touchPose(side, mans).p, shoulderNow(side, c)) <= ARM_FULL_M) touch(side, mans);
+      } else if (!shape) s.looking = true;
       // past the bound the hand is not sent (B1275, 1; B1286, 2): it stays on its arm, toward the pointer
       else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, by) || from(by, shape) <= (BOUND.on ? BOUND_FULL_M : ARM_FULL_M)) {
         if (by !== side && s.lent === null) s.lent = side;
@@ -1552,7 +1595,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
       } else if (what === "lean") {
         // toward the thing the pointer is on, or the place on the felt it points at; kept while the key is down
-        if (s.leanTo === null) s.leanTo = pointed(world, s.active)?.p ?? aim();
+        if (s.leanTo === null) s.leanTo = pointed(world, s.active)?.p ?? theirsPointed(world)?.p ?? aim();
       }
       else if (what === "watch") {
         if (s.watchUp) {

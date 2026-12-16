@@ -252,6 +252,11 @@ export const realTablePort = (): TablePort => {
         .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
         .map((x) => x.s),
     all: (world) => grabbableBy(world, null),
+    theirs: (world) => {
+      const out: ThingShape[] = [];
+      for (const t of world.things.list) if (t.where === "man" && t.owner !== "You" && Number.isFinite(t.p[0] + t.p[1] + t.p[2])) out.push(shapeOf(t));
+      return out;
+    },
     pastTheLine: (world): PastTheLine => {
       const money: PastTheLine["money"] = [];
       const cards: PlayerCard[] = [];
