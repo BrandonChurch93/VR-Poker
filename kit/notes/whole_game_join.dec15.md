@@ -353,3 +353,9 @@
 - MEASURED: local merge 3e5e9248e757 (stage 01b2e5a7 + first table 087f75345a): tsc 0; table.fine 2, storylast 6, storyroll 11, storycash 10 (+2 todo), realhands 4, answertaken 4, vincebowl 8, usedup 4, vincebowl-night 1, shop.nomoney 32 pass; men.vincebowl 2 red (two men's pins, B8247, not mine). Run not ended when written. Not pushed yet.
 - HELD (lead's base): gates 9ef056c297e7, sound a963bc036, twentyone 9bc300e66558. To join: twentyone 7376af31468d, hands 842da166afb9.
 - NEXT: endings test by the player's own hands (all-in, bust, keys, shop buys, cash, returns, another night); A9.13 and B5.01 routes. A headset: UNKNOWN.
+
+## 12:58 AM Dec 16: endings by hands pushed, A12.04 test in work, B8305 read
+- MEASURED: scratch/joiner-stage-next = c584f27a1338 (tests/game.endsbyhands.test.ts, 14 of 14 on stage and as a copy on lead d72d9e47cc11).
+- Mail (2022) sent 12:56 AM: A9.13 and B5.01 routes and values, owed finding, held offers.
+- A12.04: tests/men.storyjacket.test.ts, 13 of 14 on the first whole run (my control bar 30 mm, measured 46.3 mm film); 0 of 20 stacks behind the jacket's shape. A headset: UNKNOWN.
+- B8305 read: Sal's A9.13 and B5.01 fixes, then Vince A12.04, with men and first table.
