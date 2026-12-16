@@ -1442,7 +1442,39 @@ export interface HouseCardRenderContext {
   readonly ownedCounts?: Readonly<Partial<Record<ShopItemId, number>>>;
   /** What the BUY plate of the thing's page says (src/shop/plate.ts; read from the world by `plateFromWorld`). With none, or BUY, the plate is drawn as before. */
   readonly plate?: ShopPlate;
+  /** What each thing's order says on its tile of the grid (the lead's B8954, i): the same plate its own page has, for every thing whose plate is not BUY. */
+  readonly tilePlates?: Readonly<Partial<Record<ShopItemId, ShopPlate>>>;
 }
+
+/**
+ * THE GRID SAYS WHAT A THING'S ORDER DOES (the lead's B8920 and B8954, i; Dec 16, 2026). BEFORE the words ORDERED,
+ * TABLE'S FULL and NO MONEY stood on the thing's own page alone: with the grid or another page up, an order that
+ * waited, was dropped by the guard or left for want of dollars showed nothing. NOW the thing's tile says the
+ * plate's own words (src/shop/plate.ts), in a badge of the plates' family under OWNED and SHORT, for as long as
+ * the page says them.
+ *
+ * The words go into the tile's width at the bar's size: the typewriter's face is of one advance (half its size)
+ * and a badge's letters stand `BADGE_WEIGHT` of the size apart, so 9 letters go into a tile of four columns and 12
+ * into one of three. Words longer than that are broken at their last space into two badges, one under the other.
+ */
+export const TILE_WORD_LETTERS = { 3: 12, 4: 9 } as const;
+export const tileWordsOf = (text: string, cols: number): readonly string[] => {
+  const most = cols >= 4 ? TILE_WORD_LETTERS[4] : TILE_WORD_LETTERS[3];
+  const cut = text.lastIndexOf(" ");
+  return text.length <= most || cut <= 0 ? [text] : [text.slice(0, cut), text.slice(cut + 1)];
+};
+
+/** The plate of every thing with an order that waits, is under way, or left within the plate's time: none for a thing whose plate is BUY. Null with nothing to say. */
+export const tilePlatesFromWorld = (shop: Parameters<typeof plateFromWorld>[0], items: readonly { readonly id: string }[]): Partial<Record<ShopItemId, ShopPlate>> | null => {
+  const some = (list: unknown): boolean => Array.isArray(list) && list.length > 0;
+  if (!some(shop.orders) && !shop.serve && !some(shop.full) && !some(shop.short)) return null;
+  let out: Partial<Record<ShopItemId, ShopPlate>> | null = null;
+  for (const item of items) {
+    const plate = plateFromWorld(shop, item.id);
+    if (plate.word !== "BUY") (out ??= Object.create(null) as Partial<Record<ShopItemId, ShopPlate>>)[item.id as ShopItemId] = plate;
+  }
+  return out;
+};
 
 /**
  * How the plate looks when it says ORDERED or TABLE'S FULL (the lead's B907, 3 and B930, 3). The numbers are
@@ -1848,8 +1880,30 @@ export const renderHouseCardCanvas = (
     const shortW = !affordable ? badgeWidthOf("SHORT") : 0;
     ctx.restore();
     const sideBySide = ownedCount === 0 || affordable || ownedW + badgeGap + shortW <= innerBadgeSpan;
+    // The order's words (B8954, i), under the badges above. Three lines of badges at most lie over the picture:
+    // where OWNED over SHORT and two lines of the order's words would make four, OWNED gives way while they stand.
+    const tilePlate = renderCtx?.tilePlates?.[tile.id];
+    const orderWords = tilePlate && tilePlate.word !== "BUY" ? tileWordsOf(plateText(tilePlate), layout.cols) : [];
+    const ownedShown = ownedCount > 0 && !(orderWords.length > 1 && !affordable && !sideBySide);
+    const shortLine = ownedShown && !sideBySide ? 1 : 0;
+    const orderLine = ownedShown || !affordable ? shortLine + 1 : 0;
+    orderWords.forEach((word, i) => {
+      drawCornerBadge(
+        ctx,
+        word,
+        x + cellW - badgeInsetX,
+        y + badgeInsetY + (orderLine + i) * (badgeH + badgeGap),
+        "right",
+        tilePlate!.word === "ORDERED" ? PLATE_LOOK.orderedFill : PLATE_LOOK.fullFill,
+        barFontPx,
+        badgeH,
+        w * 0.006,
+        innerBadgeSpan,
+        ownedLook,
+      );
+    });
 
-    if (ownedCount > 0) {
+    if (ownedShown) {
       drawCornerBadge(
         ctx,
         ownedLabel,
@@ -1870,7 +1924,7 @@ export const renderHouseCardCanvas = (
         ctx,
         "SHORT",
         x + badgeInsetX,
-        y + badgeInsetY + (sideBySide ? 0 : badgeH + badgeGap),
+        y + badgeInsetY + shortLine * (badgeH + badgeGap),
         "left",
         PALETTE.shortBadgeBg,
         barFontPx,
@@ -1933,6 +1987,7 @@ export const buildHouseCardRenderKey = (
   playerNonPotDollars: number,
   ownedCounts: Readonly<Partial<Record<ShopItemId, number>>>,
   plate?: ShopPlate,
+  tilePlates?: Readonly<Partial<Record<ShopItemId, ShopPlate>>> | null,
 ): string => {
   const safeDollars = sanitizeNonNegFinite(playerNonPotDollars, 0);
   const ownedKey = Object.entries(ownedCounts)
@@ -1941,7 +1996,15 @@ export const buildHouseCardRenderKey = (
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([k, v]) => `${k}:${v}`)
     .join(",");
-  return `${state.open ? "open" : "closed"}|${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${state.detailFocus ?? ""}|${safeDollars}|${ownedKey}${plate && plate.word !== "BUY" ? `|${plateText(plate)}` : ""}`;
+  // The orders' words on the grid's tiles (B8954, i): nothing is added to the key where no tile says one.
+  const tilesKey = tilePlates && state.view === "grid"
+    ? Object.entries(tilePlates)
+        .filter(([, p]) => p && p.word !== "BUY")
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, p]) => `|${k}=${plateText(p as ShopPlate)}`)
+        .join("")
+    : "";
+  return `${state.open ? "open" : "closed"}|${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${state.detailFocus ?? ""}|${safeDollars}|${ownedKey}${plate && plate.word !== "BUY" ? `|${plateText(plate)}` : ""}${tilesKey}`;
 };
 
 export interface ShopSceneDrawer {
@@ -2280,7 +2343,7 @@ export const buildShopScene = (
   // (src/shop/plate.ts). It changes no world and play never calls it.
   let plateForStill: ShopPlate | null = null;
   /** What the card's canvas was last drawn from: kept for the tool's `canvas`, read by nothing else. */
-  let lastCardDraw: { state: HouseCardState; dollars: number; ownedCounts: Partial<Record<ShopItemId, number>>; plate: ShopPlate | undefined } | null = null;
+  let lastCardDraw: { state: HouseCardState; dollars: number; ownedCounts: Partial<Record<ShopItemId, number>>; plate: ShopPlate | undefined; tilePlates?: Partial<Record<ShopItemId, ShopPlate>> } | null = null;
   const toolHandle = {
     plateForStill: (plate: ShopPlate | null) => {
       plateForStill = plate && typeof plate.word === "string" ? { word: plate.word, orders: Number.isFinite(plate.orders) ? plate.orders : 0 } : null;
@@ -2320,7 +2383,7 @@ export const buildShopScene = (
       };
       ctx.fillText = keep("fill");
       ctx.strokeText = keep("stroke");
-      renderHouseCardCanvas(again, lastCardDraw.state, lastCardDraw.dollars, cfg, { ownedCounts: lastCardDraw.ownedCounts, plate: lastCardDraw.plate });
+      renderHouseCardCanvas(again, lastCardDraw.state, lastCardDraw.dollars, cfg, { ownedCounts: lastCardDraw.ownedCounts, plate: lastCardDraw.plate, ...(lastCardDraw.tilePlates ? { tilePlates: lastCardDraw.tilePlates } : {}) });
       return { width: canvas.width, height: canvas.height, rgba: pixelsOf(canvas), again: pixelsOf(again), words, drew: { view: lastCardDraw.state.view, category: lastCardDraw.state.category, selectedItemId: lastCardDraw.state.selectedItemId, dollars: lastCardDraw.dollars } };
     },
     /** Where the card was drawn on the last frame: its middle in the room, and whether it was shown. */
@@ -2687,13 +2750,15 @@ export const buildShopScene = (
       }
       // What the plate of the page that is open says, read from the world alone (src/shop/plate.ts).
       const plate = state.view === "detail" && state.selectedItemId ? plateForStill ?? (world.shop ? plateFromWorld(world.shop, state.selectedItemId) : undefined) : undefined;
-      const key = buildHouseCardRenderKey(state, dollars, ownedCounts, plate);
+      // What each tile of the grid says of its thing's order, from the world alone (B8954, i). A still's own plate is of one page.
+      const tilePlates = state.view === "grid" && world.shop && !plateForStill ? tilePlatesFromWorld(world.shop, cfg.shop.items) : null;
+      const key = buildHouseCardRenderKey(state, dollars, ownedCounts, plate, tilePlates);
       // The card's first draw waits for its two faces (src/shop/type.ts): until they are in, nothing is drawn and
       // no key is kept, so the first tick after them draws the card.
       if (key !== lastKey && shopFacesIn()) {
         if (canvas && canvas.getContext?.("2d")) {
-          renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts, plate });
-          lastCardDraw = { state: { ...state }, dollars, ownedCounts: { ...ownedCounts }, plate };
+          renderHouseCardCanvas(canvas, state, dollars, cfg, tilePlates ? { ownedCounts, plate, tilePlates } : { ownedCounts, plate });
+          lastCardDraw = { state: { ...state }, dollars, ownedCounts: { ...ownedCounts }, plate, ...(tilePlates ? { tilePlates } : {}) };
           if (tex) tex.needsUpdate = true;
           redrawCount += 1;
         }
