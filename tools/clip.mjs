@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // npm run clip -- [--take FILE.take.json | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view eyes]
 //                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions | --no-captions] [--sounds DIR] [--shipped] [--chunk N]
-//                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]
+//                 [--workers N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]
 //                 --status NAME
 // Run it as: node tools/clip.mjs --preset phase0.throw --seconds 4
 // A video drawn frame by frame from a take, with its mixed sound (kit/05-ARCHITECTURE.md, The helper
@@ -41,7 +41,15 @@ import { holdPeak } from "./lib/cardvideo.mjs";
 // The name under which a kept take is served to the page, beside the site.
 export const HANDED_TAKE = "clip-take.json";
 
-export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--shipped] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
+export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--shipped] [--chunk N] [--workers N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
+
+/** Parallel chunk-worker count, capped by the machine's render-process budget. Pure. */
+export const workersOf = (asked, cap) => {
+  const limit = Math.max(1, Math.floor(cap ?? 1));
+  if (asked === null || asked === undefined) return 1;
+  if (!Number.isInteger(asked) || asked < 1) throw new UsageError("--workers must be a whole number of 1 or more.");
+  return Math.min(asked, limit);
+};
 
 /** The chunks of a run of frames. Pure. */
 export const chunksOf = (from, frames, chunk) => {
@@ -83,6 +91,36 @@ export const whereOf = ({ estimateSeconds, stepMinutes, attached = false, detach
 export const stillOf = async (page, view, i) => {
   try {
     return await page.evaluate(({ view, i }) => window.vrPoker.still(view, i), { view, i });
+  } catch (e) {
+    throw new Error(`frame ${i} is not drawn and no file is written for it: ${String(e?.message ?? e).split("\n")[0].trim()}`);
+  }
+};
+
+/**
+ * One frame of a clip plus the page's post-draw info/state readings in a single page.evaluate round-trip.
+ * Exact same window.vrPoker.still(view, i) call and exact same readings as stillOf + separate info/state evaluates.
+ */
+export const stillAndSeenOf = async (page, view, i, { readMeta = false } = {}) => {
+  try {
+    return await page.evaluate(({ view, i, readMeta }) => {
+      const dataUrl = window.vrPoker.still(view, i);
+      const info = window.vrPoker.info();
+      const world = window.vrPoker.state?.();
+      const speaking = world?.talk?.speaking;
+      const said = world?.ui?.captions;
+      const seenNow = {
+        mouths: info.mouths,
+        plates: info.plates,
+        boxes: info.plateBoxes,
+        speaking: Array.isArray(speaking) ? speaking.length : null,
+        speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null,
+        hung: Array.isArray(said) ? said.filter((c) => c.place).map((c) => ({ lineId: c.lineId, speaker: c.speaker, text: c.text, fromTick: c.fromTick })) : null,
+        tick: world?.tick,
+        lines: Array.isArray(speaking) ? speaking.map((l) => ({ lineId: l.lineId, speaker: l.speaker, startTick: l.startTick, endTick: l.endTick })) : null,
+      };
+      const meta = readMeta ? { standIns: info.standInUnits ?? info.standIns, captions: info.captions } : null;
+      return { dataUrl, seenNow, meta };
+    }, { view, i, readMeta });
   } catch (e) {
     throw new Error(`frame ${i} is not drawn and no file is written for it: ${String(e?.message ?? e).split("\n")[0].trim()}`);
   }
@@ -446,7 +484,7 @@ const status = (name) => {
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "no-captions", "attached", "detached", "fresh", "shipped"] });
+  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "workers", "name", "status", "max-chunks", "dir"], switches: ["captions", "no-captions", "attached", "detached", "fresh", "shipped"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
   // --dir: another folder than out/work/clips for the clip and its working folder (never an approved one).
   if (o.dir) clipsAt = dirname(safeOutput(join(resolve(o.dir), "x")));
@@ -461,6 +499,7 @@ const run = async (argv) => {
   const secondsAsked = o.seconds !== undefined ? Number(o.seconds) : null;
   if (secondsAsked !== null && !(secondsAsked > 0)) throw new UsageError("--seconds must be a number over 0.");
   const chunk = o.chunk ? whole(o.chunk, "chunk", 1) : null;
+  const workersAsked = o.workers !== undefined ? whole(o.workers, "workers", 1) : null;
   const maxChunks = o["max-chunks"] ? whole(o["max-chunks"], "max-chunks", 1) : null;
   const seed = o.seed ? whole(o.seed, "seed") : cfg.seed;
   const preset = o.preset ?? "phase0.throw";
@@ -512,6 +551,7 @@ const run = async (argv) => {
   // No more clips at once on one machine than work.renderProcessesPerMachine.
   const others = busyClips(clipsDir(), name);
   if (others.length >= cfg.work.renderProcessesPerMachine) throw new Error(`${others.length} clips are being made on this machine already (${others.join(", ")}); work.renderProcessesPerMachine is ${cfg.work.renderProcessesPerMachine}. This one carries on with the same command once one of them is done.`);
+  const workers = workersOf(workersAsked, cfg.work.renderProcessesPerMachine - others.length);
   const resumed = !!state && !o.fresh && !state.finished && state.request === request && !!state.plan && existsSync(join(dir, "take.json")) && existsSync(site) && siteHash(site).sha256 === state.site?.sha256;
   if (!resumed) {
     mkdirSync(dir, { recursive: true });
@@ -532,12 +572,11 @@ const run = async (argv) => {
   Object.assign(state, { pid: process.pid, now: null, finished: null, failed: null, log: existsSync(join(dir, "clip.log")) ? shown(join(dir, "clip.log")) : null });
   save();
 
-  let opened = null;
+  const openedSessions = [];
   let consoleLines = [];
   const close = async () => {
-    const o2 = opened;
-    opened = null;
-    if (o2) await o2.close();
+    const sessions = openedSessions.splice(0, openedSessions.length);
+    for (const s of sessions) await s.close().catch(() => {});
   };
   try {
     // A clip that carries on draws the take it began with, whatever the code would make of the preset now.
@@ -551,7 +590,8 @@ const run = async (argv) => {
       mkdirSync(handed, { recursive: true });
       writeFileSync(join(handed, HANDED_TAKE), kept);
     }
-    opened = await openSite(site, { width: format.width, height: format.height, tier, seed, query: { preset }, beside: kept !== null ? [handed] : [] });
+    const opened = await openSite(site, { width: format.width, height: format.height, tier, seed, query: { preset }, beside: kept !== null ? [handed] : [] });
+    openedSessions.push(opened);
     const { page } = opened;
     consoleLines = opened.consoleLines;
     const info = await page.evaluate(() => window.vrPoker.info());
@@ -589,23 +629,19 @@ const run = async (argv) => {
     if (!resumed) writeFileSync(join(dir, "take.json"), madeText);
     save();
     const usedAgain = state.done.length;
-    if (o.captions) await page.evaluate(() => window.vrPoker.setCaptions(true));
-    // --no-captions (B1730 (1)): the page's own switch off before any frame is drawn, so no plate of its words lies in a frame.
-    if (o["no-captions"]) await page.evaluate(() => window.vrPoker.setCaptions(false));
+    const applyCaptions = async (p) => {
+      if (o.captions) await p.evaluate(() => window.vrPoker.setCaptions(true));
+      // --no-captions (B1730 (1)): the page's own switch off before any frame is drawn, so no plate of its words lies in a frame.
+      if (o["no-captions"]) await p.evaluate(() => window.vrPoker.setCaptions(false));
+    };
+    await applyCaptions(page);
 
     const draw = async (i) => pngOf(await stillOf(page, view, i));
     let where = null;
     let frameSeconds = null;
-    let drawnNow = 0;
-    for (const c of plan.chunks) {
-      if (state.done.some((d) => d.index === c.index)) continue;
-      if (maxChunks !== null && drawnNow >= maxChunks) {
-        state.pid = null;
-        save();
-        console.log(`Clip ${name}: stopped after ${drawnNow} chunks as --max-chunks asked; ${state.done.length} of ${plan.chunks.length} chunks are done. The same command carries on.`);
-        return 0;
-      }
-      drawnNow++;
+    let activeWorkers = 1;
+
+    const drawChunk = async (wPage, c, { checkDetach = false, savePerFrame = true } = {}) => {
       needDisk(cfg);
       const frames = join(dir, chunkName(c));
       rmSync(frames, { recursive: true, force: true });
@@ -619,15 +655,11 @@ const run = async (argv) => {
       for (let k = 0; k < c.count; k++) {
         const f0 = now();
         const frameIdx = c.from + k;
-        const bytes = await draw(frameIdx);
+        const isFirst = frameIdx === plan.from;
+        const isLast = frameIdx === plan.from + plan.frames - 1;
+        const { dataUrl, seenNow, meta } = await stillAndSeenOf(wPage, view, frameIdx, { readMeta: isFirst || isLast });
+        const bytes = pngOf(dataUrl);
         writeFileSync(join(frames, frameName(k)), bytes);
-        const seenNow = await page.evaluate(() => {
-          const i = window.vrPoker.info();
-          const world = window.vrPoker.state?.();
-          const speaking = world?.talk?.speaking;
-          const said = world?.ui?.captions;
-          return { mouths: i.mouths, plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null, hung: Array.isArray(said) ? said.filter((c) => c.place).map((c) => ({ lineId: c.lineId, speaker: c.speaker, text: c.text, fromTick: c.fromTick })) : null, tick: world?.tick, lines: Array.isArray(speaking) ? speaking.map((l) => ({ lineId: l.lineId, speaker: l.speaker, startTick: l.startTick, endTick: l.endTick })) : null };
-        });
         const mouthRow = mouthsRowOf(frameIdx, seenNow.mouths);
         if (mouthRow === null) mouthRows = null;
         else if (mouthRows) mouthRows.push(mouthRow);
@@ -641,24 +673,20 @@ const run = async (argv) => {
           wordsRows.push(wordsRow);
           console.log(wordsLineOf(wordsRow));
         }
-        if (frameIdx === plan.from) {
+        if (isFirst) {
           state.firstFrameSha256 = sha256(bytes);
-          state.standInsFirst = await page.evaluate(() => {
-            const i = window.vrPoker.info();
-            return i.standInUnits ?? i.standIns;
-          });
-          state.captionsFirst = await page.evaluate(() => window.vrPoker.info().captions);
+          state.standInsFirst = meta.standIns;
+          state.captionsFirst = meta.captions;
         }
-        if (frameIdx === plan.from + plan.frames - 1) {
-          state.captionsLast = await page.evaluate(() => window.vrPoker.info().captions);
-          state.standInsLast = await page.evaluate(() => {
-            const i = window.vrPoker.info();
-            return i.standInUnits ?? i.standIns;
-          });
+        if (isLast) {
+          state.captionsLast = meta.captions;
+          state.standInsLast = meta.standIns;
         }
-        state.now = { chunk: c.index, frames: k + 1, of: c.count };
-        save();
-        if (where === null && k === Math.min(1, c.count - 1)) {
+        if (savePerFrame) {
+          state.now = { chunk: c.index, frames: k + 1, of: c.count };
+          save();
+        }
+        if (checkDetach && where === null && k === Math.min(1, c.count - 1)) {
           // The second frame drawn says how long the rest will take (the first one also warms the page up).
           frameSeconds = seconds(f0);
           const left = plan.frames - state.done.reduce((a, d) => a + d.frames, 0);
@@ -670,7 +698,7 @@ const run = async (argv) => {
             state.pid = null;
             save();
             await close();
-            return sendOff(name, dir, o.detached ? "--detached was given" : `a frame took ${frameSeconds.toFixed(2)} s, so ${left} frames would take about ${(estimateSeconds / 60).toFixed(1)} minutes, over one step of ${cfg.work.stepMinutes}`);
+            return { detached: true, why: o.detached ? "--detached was given" : `a frame took ${frameSeconds.toFixed(2)} s, so ${left} frames would take about ${(estimateSeconds / 60).toFixed(1)} minutes, over one step of ${cfg.work.stepMinutes}` };
           }
         }
       }
@@ -685,6 +713,58 @@ const run = async (argv) => {
       state.drawSeconds = Number((state.drawSeconds + seconds(t0)).toFixed(2));
       save();
       console.log(`  chunk ${c.index + 1} of ${plan.chunks.length}: frames ${c.from} to ${c.from + c.count - 1}, ${seconds(t0).toFixed(1)} s`);
+      return { detached: false };
+    };
+
+    const pending = plan.chunks.filter((c) => !state.done.some((d) => d.index === c.index));
+    const toDraw = maxChunks !== null ? pending.slice(0, maxChunks) : pending;
+    const hitMaxChunks = maxChunks !== null && pending.length > maxChunks;
+    const queue = [...toDraw];
+
+    if (queue.length > 0 && (workers === 1 || !o.attached)) {
+      const firstChunk = queue.shift();
+      const res = await drawChunk(page, firstChunk, { checkDetach: true, savePerFrame: true });
+      if (res.detached) return sendOff(name, dir, res.why);
+    }
+
+    if (queue.length > 0) {
+      const extraNeeded = Math.min(workers - 1, queue.length - 1);
+      const workerPages = [page];
+      if (extraNeeded > 0) {
+        mkdirSync(handed, { recursive: true });
+        writeFileSync(join(handed, HANDED_TAKE), madeText);
+        try {
+          for (let w = 0; w < extraNeeded; w++) {
+            const extra = await openSite(site, { width: format.width, height: format.height, tier, seed, query: { preset }, beside: [handed] });
+            openedSessions.push(extra);
+            const loaded = await extra.page.evaluate(async ({ file }) => {
+              const text = await (await fetch(`/${file}`, { cache: "no-store" })).text();
+              await window.vrPoker.loadTake(text);
+              return text.length;
+            }, { file: HANDED_TAKE });
+            if (loaded !== madeText.length) throw new Error(`Worker ${w + 2} read ${loaded} characters of the take; the take has ${madeText.length}.`);
+            await applyCaptions(extra.page);
+            workerPages.push(extra.page);
+          }
+        } finally {
+          rmSync(handed, { recursive: true, force: true });
+        }
+      }
+      activeWorkers = workerPages.length;
+      const savePerFrame = activeWorkers === 1;
+      await Promise.all(workerPages.map(async (wPage) => {
+        while (queue.length > 0) {
+          const nextChunk = queue.shift();
+          await drawChunk(wPage, nextChunk, { checkDetach: false, savePerFrame });
+        }
+      }));
+    }
+
+    if (hitMaxChunks) {
+      state.pid = null;
+      save();
+      console.log(`Clip ${name}: stopped after ${toDraw.length} chunks as --max-chunks asked; ${state.done.length} of ${plan.chunks.length} chunks are done. The same command carries on.`);
+      return 0;
     }
     const stats = await page.evaluate(() => window.vrPoker.stats()).catch(() => null);
     const endInfo = await page.evaluate(() => window.vrPoker.info()).catch(() => info);
@@ -734,7 +814,7 @@ const run = async (argv) => {
       ...base, what: "clip", name,
       take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
       view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done), words: wordsSeenOf(state.done), letters: plateWordsOf(state.done, spokenOf) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
-      drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
+      drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, workers: activeWorkers, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
       renderer: endInfo.renderer, standIns, stats, mouths: mouthsRecordOf(state.done),
       sound: { mixCode, mixedFrom: m.mixedFrom, roads: roadsOf(m.used), mix: cfg.mix, stats: m.stats, levelRule: m.rule,
         finished: { what: "MEASURED on the sound read back out of the AAC coder at 192 kb/s, the coder of this clip (Decision B49); trimDb is what the one gain of the whole clip was lowered by to hold mix.truePeakMaxDb; stats above are of the mix before the coder and before the trim", truePeakMaxDb: cfg.mix.truePeakMaxDb, trimDb: held.trimDb, marginDb: held.marginDb, tries: held.tries, readBack: { lufs: Number(held.readBack.lufs.toFixed(2)), truePeakDb: Number(held.readBack.truePeakDb.toFixed(3)) } }, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
