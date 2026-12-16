@@ -1598,6 +1598,26 @@ export const makeReach = (
     // (`came.before`) and from the clip's step 0; `came.step` is there the walk's length on the action's clock.
     const came = came0 && joinedLate(s) ? { ...came0, step: 0 } : came0;
     const paced = came !== null && now.step >= came.step && first > came.step;
+    // Donnie's off-pile bets can arrive later than the clip's standing tail.
+    // Leave every touch, release and step of the solve alone. Once its ease
+    // is over, give the free wrist its missing return keys in the remaining
+    // ticks. The body and the head still play the original delayed steps.
+    if (seat === "Donnie" && late > track.tail && shares.abs === 0 && typeof world.tick === "number") {
+      const home = track.pairs[track.pairs.length - 1]![1] + REACH.easeSteps;
+      const ticks = (track.steps - home - late) * k;
+      const elapsed = (step - home) * k + (world.tick - s.actionSince) % k;
+      if (elapsed >= 0 && elapsed < ticks) {
+        const target = home + Math.floor((elapsed + 1) * (track.steps - track.tail - home) / ticks);
+        if (target > step) {
+          // Read the return in the current wrist's frame (including his look
+          // and breath), not from the state of the previous drawing.
+          man.root.updateMatrixWorld(true);
+          m.copy(track.hand[step]!).invert().premultiply(hand.matrixWorld).multiply(track.hand[target]!);
+          m.decompose(wrist, t0, _scale);
+          return { share: 1, shortM: solveArm(upper, fore, hand, wrist, t0), late };
+        }
+      }
+    }
     if (shares.abs <= 0 && !paced) return null;
     if (paced && came) {
       // Where the wrist was: the pose of the step before the action's first, with what this drawing laid on
