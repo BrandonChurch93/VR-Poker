@@ -996,6 +996,7 @@ export const createStage = (o: StageOptions) => {
         ...(headset?.counts() ?? { frames: 0, seated: 0 }),
         hands: headsetHands?.kinds() ?? null,
         head: headset?.latest()?.head ?? null,
+        field: headset?.latest()?.headsetField ?? null,
       }),
       /** The picture on the canvas at the end of the next frame of the session, as a PNG data address. */
       still: () => new Promise<string>((resolve) => (wantStill = resolve)),

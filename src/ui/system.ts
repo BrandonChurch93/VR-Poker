@@ -1353,7 +1353,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       });
     }
     if (active.length > 0) {
-      const eyes = eyesViewInto(inputs.head, c);
+      const eyes = eyesViewInto(inputs.head, c, undefined, inputs.headsetField);
       {
         const hw = cache.headWatchQ;
         const hq0 = inputs.head.q;
@@ -1986,7 +1986,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             cache,
           );
         }
-        const eyes = eyesView(inputs.head, c);
+        const eyes = eyesView(inputs.head, c, inputs.headsetField);
         const { cardsHandObstacles, reachObstacles, restObstacles } = trialEPlayerObstacles(world, c);
         reserveCardRoutes(world, c, cardsHandObstacles, reachObstacles);
         cardsHandObstacles.push(...job.cardsHandObstacles);
@@ -2041,7 +2041,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   // and clear of every face, man's hand, player hand, held card, and active caption.
   const activeRefusal = (u as { refusalLine?: string | null }).refusalLine ?? null;
   if (activeRefusal) {
-    const eyes = eyesView(inputs.head, c);
+    const eyes = eyesView(inputs.head, c, inputs.headsetField);
     const drawn = { ...world, tick: tick + 1 };
     const { faces, menHands } = menFacesAndObstacles(drawn, c, undefined, cache);
     const pHands = playerHandObstacles(world, 0.065, true);

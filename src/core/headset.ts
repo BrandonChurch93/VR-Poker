@@ -16,7 +16,8 @@
 import type { ShowcaseConfig } from "./config";
 import type { HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "./world";
 import { controllerHand } from "../hands/sources/controllers";
-import { headFromXR, jointsFromXR, trackedHand, type XRFrameLike, type XRHandLike } from "../hands/sources/tracked";
+import { poseFromXR, jointsFromXR, trackedHand, type XRFrameLike, type XRHandLike } from "../hands/sources/tracked";
+import { commonField } from "./eyes";
 
 export const HEADSET_MODE = "immersive-vr";
 /**
@@ -101,6 +102,7 @@ export interface HeadsetHand {
 export interface HeadsetFrame {
   /** The viewer's pose; null when the headset gave none this frame (the last one is kept). */
   head: Pose | null;
+  headsetField?: Inputs["headsetField"];
   left: HeadsetHand;
   right: HeadsetHand;
 }
@@ -132,7 +134,9 @@ export const headsetSource = (read: (tick: number, world: Readonly<World>) => He
       const f = read(tick, world) ?? { head: null, left: noHeadsetHand(), right: noHeadsetHand() };
       kinds.left = kindOf(f.left);
       kinds.right = kindOf(f.right);
+      const field = f.headsetField ?? last.headsetField;
       last = { tick, head: f.head ?? last.head, hands: { left: headsetHand("left", f.left, last.hands.left), right: headsetHand("right", f.right, last.hands.right) }, presses: [] };
+      if (field) last.headsetField = field;
       return last;
     },
   };
@@ -153,7 +157,11 @@ export interface XRHeadsetFrameLike extends XRFrameLike {
 }
 /** One frame of the headset in a space: the head, and for each hand its joints or its controller. */
 export const readHeadsetFrame = (frame: XRHeadsetFrameLike, sources: Iterable<XRInputSourceLike>, space: unknown): HeadsetFrame => {
-  const out: HeadsetFrame = { head: headFromXR(frame, space), left: noHeadsetHand(), right: noHeadsetHand() };
+  const viewer = frame?.getViewerPose?.(space);
+  const head = poseFromXR(viewer);
+  const out: HeadsetFrame = { head, left: noHeadsetHand(), right: noHeadsetHand() };
+  const field = head && commonField(head, viewer?.views);
+  if (field) out.headsetField = field;
   for (const source of sources) {
     if (source.handedness !== "left" && source.handedness !== "right") continue;
     const hand = out[source.handedness];

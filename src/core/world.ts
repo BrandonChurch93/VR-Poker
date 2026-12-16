@@ -66,11 +66,20 @@ export interface HandInput {
   sentTo?: [number, number];
 }
 
+/** A centred cone in the viewer's axes that fits all the headset's views. */
+export interface HeadsetField {
+  fovXDegrees: number;
+  fovYDegrees: number;
+  minDepthM: number;
+}
+
 export interface Inputs {
   /** The tick these inputs are for. */
   tick: number;
   /** The player's head (the eyes), in room space. */
   head: Pose;
+  /** Only present when the headset has supplied its projection. Never a browser object. */
+  headsetField?: HeadsetField;
   hands: Record<HandSide, HandInput>;
   /**
    * Presses that are not a pose: the watch's two buttons and the house card's rows, by name

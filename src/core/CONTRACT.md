@@ -30,7 +30,7 @@ Need a field your slice does not have? Add it to your slice's type in `world.ts`
 
 ## B. The inputs of one tick
 
-`Inputs`: `tick`, `head` (pose of the eyes), `hands.left` and `hands.right`, `presses`.
+`Inputs`: `tick`, `head` (pose of the eyes), `hands.left` and `hands.right`, `presses`. A headset may also give `headsetField`: the common centred horizontal and vertical angles in degrees and the least forward depth in metres at which they fit both eyes. The source derives these three numbers from the same viewer pose as the head, keeping the last valid field across a lost frame. The UI uses it at step time for plates in the room. A level headset is level, not the desktop's default downward look. Mouse, still, scripted and named-camera inputs need no projection.
 
 `HandInput`: `tracked`; `wrist` (pose); `pinch` 0 to 1; `curl` of five fingers 0 to 1, thumb first; `joints` (25 WebXR joints, 7 numbers each, or null); `holds`.
 

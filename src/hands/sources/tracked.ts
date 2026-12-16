@@ -71,9 +71,12 @@ export const trackedHands = (read: (tick: number, world: Readonly<World>) => Tra
 interface XRPoseLike {
   transform: { position: { x: number; y: number; z: number }; orientation: { x: number; y: number; z: number; w: number } };
 }
+export interface XRViewerLike extends XRPoseLike {
+  views?: readonly (XRPoseLike & { projectionMatrix: ArrayLike<number> })[];
+}
 export interface XRFrameLike {
   getJointPose?(joint: unknown, base: unknown): XRPoseLike | null | undefined;
-  getViewerPose(base: unknown): XRPoseLike | null | undefined;
+  getViewerPose(base: unknown): XRViewerLike | null | undefined;
 }
 export interface XRHandLike {
   get(name: string): unknown;
@@ -104,11 +107,12 @@ export const jointsFromXR = (frame: XRFrameLike, hand: XRHandLike | null | undef
   }
   return out;
 };
-export const headFromXR = (frame: XRFrameLike, base: unknown): Pose | null => {
-  if (!frame || !frame.getViewerPose) return null;
-  const pose = frame.getViewerPose(base);
+/** Read either the viewer or an individual eye, without asking for the frame again. */
+export const poseFromXR = (pose: XRPoseLike | null | undefined): Pose | null => {
   if (!pose?.transform?.position || !pose.transform.orientation) return null;
   const { position: p, orientation: q } = pose.transform;
   if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(p.z) || Math.abs(p.x) > 1e6 || Math.abs(p.y) > 1e6 || Math.abs(p.z) > 1e6) return null;
   return { p: [p.x, p.y, p.z], q: qSafe([q.x, q.y, q.z, q.w]) };
 };
+export const headFromXR = (frame: XRFrameLike, base: unknown): Pose | null =>
+  poseFromXR(frame?.getViewerPose?.(base));

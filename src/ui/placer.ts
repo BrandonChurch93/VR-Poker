@@ -4,7 +4,8 @@
 // A pure function of what it is given: no state, no clock, no random number, no browser.
 import { config, type ShowcaseConfig } from "../core/config";
 import { eyesFovDegrees, gameViews } from "../capture/views";
-import type { Quat, Vec3 } from "../core/world";
+import type { HeadsetField, Quat, Vec3 } from "../core/world";
+import { CLOSEST_PLATE_M } from "../core/eyes";
 import { TABLE } from "../scenes/table/layout";
 import { ui } from "./tuning";
 
@@ -20,6 +21,8 @@ export interface SeatView {
   q: Quat;
   fovXDegrees: number;
   fovYDegrees: number;
+  /** Rehang a stationary plate when the player leans too close for the shared eye cone. */
+  minDepthM?: number;
 }
 /** A rectangle on the view: the tangent of the angle from straight ahead, x to the right and y up. */
 export interface Rect {
@@ -415,7 +418,7 @@ export const boxOfPlacement = (placed: Pick<Placement, "p" | "q" | "widthM" | "h
 /** The rectangle a hanging caption covers on the view; null when behind the eyes. */
 export const rectOfPlacement = (view: SeatView, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): Rect | null => {
   const pts = cornersOfPlacement(placed);
-  if (pts.some((p) => seen(view, p)[2] <= NEAR)) return null;
+  if (pts.some((p) => seen(view, p)[2] <= (view.minDepthM ?? NEAR))) return null;
   return rectOfPoints(view, pts);
 };
 
@@ -534,7 +537,7 @@ export const stillInView = (view: SeatView, placed: Pick<Placement, "p" | "q" | 
     const dy = py0 + sw * hwy + sh * hhy;
     const dz = pz0 + sw * hwz + sh * hhz;
     const sz = -(r20 * dx + r21 * dy + r22 * dz);
-    if (sz <= NEAR) return false;
+    if (sz <= (view.minDepthM ?? NEAR)) return false;
     const sx = (r00 * dx + r01 * dy + r02 * dz) / sz;
     const sy = (r10 * dx + r11 * dy + r12 * dz) / sz;
     if (sx < -tx || sx > tx || sy < -ty || sy > ty) return false;
@@ -1400,7 +1403,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   if (input.distanceM === undefined) {
     const hitT = minTableRailHitT(view.eye, { p: hung.p, q: hung.q, widthM, heightM }, 0.02);
     if (hitT < 1) {
-      const pulled = Math.max(0.28, finalDist * hitT * 0.94);
+      const pulled = Math.max(CLOSEST_PLATE_M, finalDist * hitT * 0.94);
       const scale = pulled / finalDist;
       finalDist = pulled;
       capM *= scale;
@@ -1462,7 +1465,16 @@ const _scratchEyesView: SeatView = { eye: [0, 0, 0], q: _defaultRoomQ, fovXDegre
  * Allocation-free `eyesView` writing into a reusable `SeatView` (default: module scratch).
  * Callers that only inspect the view synchronously within the same tick avoid per-tick object/array churn.
  */
-export const eyesViewInto = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config, out: SeatView = _scratchEyesView): SeatView => {
+export const eyesViewInto = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config, out: SeatView = _scratchEyesView, field?: HeadsetField): SeatView => {
+  if (field) {
+    out.eye = head.p;
+    out.q = head.q;
+    out.fovXDegrees = field.fovXDegrees;
+    out.fovYDegrees = field.fovYDegrees;
+    out.minDepthM = field.minDepthM;
+    return out;
+  }
+  if (out.minDepthM !== undefined) delete out.minDepthM;
   const aspect = c.formats.preview.width / c.formats.preview.height;
   const fovY = eyesFovDegrees(c, aspect);
   const fovX = (2 * Math.atan(Math.tan(rad(fovY) / 2) * aspect) * 180) / Math.PI;
@@ -1478,7 +1490,8 @@ export const eyesViewInto = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = con
  * The same for the head of the world at a tick, as the capture draws it (src/capture/gamescene.ts, aim): a
  * head that is not turned (no headset, no script) looks the way of room.v1, the view straight ahead from the seat.
  */
-export const eyesView = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config): SeatView => {
+export const eyesView = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config, field?: HeadsetField): SeatView => {
+  if (field) return { eye: head.p, q: head.q, ...field };
   const turned = head.q[0] !== 0 || head.q[1] !== 0 || head.q[2] !== 0;
   if (turned) return seatView(head.p, head.q, c);
   return seatView(head.p, _defaultRoomQ, c);
