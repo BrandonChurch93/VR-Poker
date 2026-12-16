@@ -597,3 +597,8 @@ A headset: UNKNOWN. Nothing is called MET.
 ## 12:08 PM Dec 16: B9042 scratch join
 J1 e69c2ab55f0a = lead/gameplay 32846850970d + night exit fcf8146cee41 (no conflict; owed.ts + tests/table.exit-refund only). J2 95afa8e846b0 = J1 + tests/table.owedbooks (new file). tsc 0. Unpushed scratch.
 Focused runs started on J2 and on 32846850970d for the before row. B withdrawn by men; books check sent to lead (2083).
+
+## 12:28 PM Dec 16: B9053 prototype, B9065
+P1 4c1d7e8b2584 (scratch on trial-52 4095d25fe573, onmove.ts +12/-2): night 1987/27400 PAST 4 to 0; rollsplit still 4 red of 8 (2 moved to the one-landing bar), guard 4 red of 13 (was 3). Not a fix; sent to lead (2086) and twenty.
+J2 95afa8e846b0 focused rows sent (2084); owedbooks file and patch sent to lead (2085). men.salfine 2 red on J2, prior pending.
+Next: lead test men.reserve-payment crossings after release (B9065).
