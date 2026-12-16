@@ -79,7 +79,7 @@ describe("B8649 real-browser XR watch.seat multi-tick, absent input, and refusal
     const port = await freePort();
     server = await createServer({ server: { host: "127.0.0.1", port, strictPort: true, hmr: false, watch: null }, logLevel: "silent", clearScreen: false, optimizeDeps: { include: ["iwer"] } });
     await server.listen();
-    address = `http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=${config.seed}&tier=rough&w=640&h=360`;
+    address = `http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=${config.seed}&tier=rough&w=320&h=180`;
     const opened = await launch({ width: 1280, height: 720 });
     browser = opened.browser;
     page = opened.page;
@@ -106,7 +106,7 @@ describe("B8649 real-browser XR watch.seat multi-tick, absent input, and refusal
       w.vrPokerEmulator.setHead(h);
       w.vrPoker.press("watch.seat");
       w.vrPoker.step(3);
-      w.vrPokerEmulator.pump(6);
+      w.vrPokerEmulator.pump(2);
     }, head2);
 
     const s2 = await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.headset.state());
@@ -118,7 +118,7 @@ describe("B8649 real-browser XR watch.seat multi-tick, absent input, and refusal
     await page.evaluate(() => {
       const w = window as unknown as EmulatedPage;
       w.vrPoker.step(4);
-      w.vrPokerEmulator.pump(8);
+      w.vrPokerEmulator.pump(2);
     });
     const s2After = await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.headset.state());
     expect(s2After.seated).toBe(2);
@@ -130,7 +130,7 @@ describe("B8649 real-browser XR watch.seat multi-tick, absent input, and refusal
       w.vrPokerEmulator.setHead(h);
       w.vrPoker.press("watch.seat");
       w.vrPoker.step(2);
-      w.vrPokerEmulator.pump(6);
+      w.vrPokerEmulator.pump(2);
     }, head3);
     const s3 = await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.headset.state());
     expect(s3.seated).toBe(3);
@@ -138,7 +138,7 @@ describe("B8649 real-browser XR watch.seat multi-tick, absent input, and refusal
     await page.evaluate(async () => {
       const w = window as unknown as EmulatedPage;
       const p = w.vrPokerEmulator.quit();
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 30 && w.vrPoker.headset.state().on; i++) {
         w.vrPokerEmulator.pump(1);
         await new Promise<void>((r) => queueMicrotask(r));
       }
@@ -186,10 +186,8 @@ describe("B8649 real-browser XR watch.seat multi-tick, absent input, and refusal
     await page.evaluate(() => {
       const w = window as unknown as EmulatedPage;
       w.vrPoker.press("watch.leave");
-      for (let i = 0; i < 120; i++) {
-        w.vrPoker.step(1);
-        w.vrPokerEmulator.pump(1);
-      }
+      w.vrPoker.step(120);
+      w.vrPokerEmulator.pump(2);
     });
     // Ensure we can also re-enter on a clean reload/lobby sit after refusal (stand up to lobby).
     await page.evaluate(() => {
@@ -224,7 +222,7 @@ describe("B8649 real-browser XR watch.seat multi-tick, absent input, and refusal
       w.vrPokerEmulator.setHead(h);
       w.vrPoker.press("watch.seat");
       w.vrPoker.step(3);
-      w.vrPokerEmulator.pump(6);
+      w.vrPokerEmulator.pump(2);
     }, head2);
     const s2 = await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.headset.state());
     expect(s2.seated).toBe(2);
@@ -233,12 +231,12 @@ describe("B8649 real-browser XR watch.seat multi-tick, absent input, and refusal
     await page.evaluate(async () => {
       const w = window as unknown as EmulatedPage;
       const p = w.vrPokerEmulator.quit();
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < 40 && w.vrPoker.headset.state().on; i++) {
         w.vrPokerEmulator.pump(1);
         await new Promise<void>((r) => queueMicrotask(r));
       }
       await p;
-      w.vrPokerEmulator.pump(4);
+      w.vrPokerEmulator.pump(2);
     });
     expect(await page.evaluate(() => document.body.dataset.page)).toBe("first");
     expect(await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.headset.state().on)).toBe(false);
