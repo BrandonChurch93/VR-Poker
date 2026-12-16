@@ -183,7 +183,7 @@ describe("shop.pricefirst-hand: the shop alone (controls)", () => {
   };
 
   it("the gate of a table with no stack and no man's hand at work says nothing can be taken", () => {
-    expect(idle(5).handTakes).toEqual({ owed: false, room: false, busy: false, rollBroken: false });
+    expect(idle(5).handTakes).toEqual({ owed: false, room: false, busy: false, rollBroken: false, priceOwed: false });
   });
 
   it("no hand at the table, or nothing his hand can come to: the reach begins on the debit's own tick, as before", () => {
@@ -226,7 +226,42 @@ describe("shop.pricefirst-hand: the shop alone (controls)", () => {
     expect(order.phase).toBe("reaching_under");
   });
 
-  it("a price his hand never comes to holds the thing no longer than the shop's own limit: the reach begins on that tick", () => {
+  it("NO COUNT SERVES A THING WHOSE PRICE IS NOT HIS (B9348): stacks of the price lying untaken, or kept from him with a spent roll in the player's hand, hold it past the limit; one debit; then the reach", () => {
+    for (const shape of ["lying" , "kept in the player's hand"] as const) {
+      const { shop, spends, step, paid } = asked("beer");
+      const order = shop.buying.queue[0]!;
+      step(2, { ...paid, handTakes: hand(shape === "lying" ? { room: true } : { rollBroken: true }) });
+      expect([order.phase, order.paid, order.priceDueSince]).toEqual(["taking_payment", true, 2]);
+      // lying: a row with its aim; kept: a row of the price with no aim (no stack of it lies for his hand).
+      const owing = shape === "lying" ? hand({ owed: true, priceOwed: true }) : hand({ priceOwed: true });
+      let t = 3;
+      for (; t < 2 + 3 * LIMIT; t++) { step(t, { handTakes: owing }); if (order.phase !== "taking_payment") break; }
+      expect([t, order.phase, order.paid], `${shape}: still held, paid, three limits on`).toEqual([2 + 3 * LIMIT, "taking_payment", true]);
+      expect(shop.buying.queue.map((o) => [o.itemId, o.phase, o.paid === true]), "the order behind it is not asked").toEqual([["glass", "taking_payment", true], ["beer", "queued", false]]);
+      // the player lets go, the change lies, his hand takes it: then, and only then, the reach
+      step(t++, { handTakes: hand({ owed: true, priceOwed: true }) });
+      step(t++, { handTakes: hand({ owed: true, priceOwed: true, busy: true }) });
+      expect(order.phase).toBe("taking_payment");
+      step(t, { handTakes: hand({}) });
+      expect([order.phase, order.phaseSinceTick], shape).toEqual(["reaching_under", t]);
+      expect(spends, "one debit").toEqual(["glass"]);
+    }
+  });
+
+  it("B9348, the night ends with the price still not his, long past the limit: given back once, nothing served", () => {
+    const { shop, step, paid } = asked();
+    step(2, { ...paid, handTakes: hand({ rollBroken: true }) });
+    let t = 3;
+    for (; t < 2 + 2 * LIMIT; t++) step(t, { handTakes: hand({ priceOwed: true }) });
+    expect(shop.buying.queue[0]!.phase).toBe("taking_payment");
+    step(t++, { handTakes: hand({ priceOwed: true }), nightOver: true });
+    step(t, { handTakes: hand({ priceOwed: true }), nightOver: true });
+    expect(shop.buying.queue).toEqual([]);
+    expect(shop.givenBack.map((g) => [g.item, g.stacks, g.phase])).toEqual([["glass", 1, "taking_payment"]]);
+    expect(shop.buying.purchaseHistory).toEqual([]);
+  });
+
+  it("other money owed him (no price of a thing) that his hand never comes to holds the thing no longer than the shop's own limit: the reach begins on that tick", () => {
     const { shop, step, paid } = asked();
     const order = shop.buying.queue[0]!;
     step(2, { ...paid, handTakes: hand({ owed: true, room: true }) });
