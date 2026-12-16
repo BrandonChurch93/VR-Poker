@@ -119,12 +119,13 @@ const nightByHands = (press: string | null) => {
 };
 
 /** Plays `ticks` ticks and reads what the hands, the table and the shop raised in them. */
-const play = (n: ReturnType<typeof nightByHands>, ticks: number, thing: string | null, hand: HandSide) => {
+const play = (n: ReturnType<typeof nightByHands>, ticks: number, thing: string | null, hand: HandSide, verifyGrip = false) => {
   const { night, world } = n;
   const eventsBefore = night.set.shop.dispatchedEvents().length;
   const presses: string[] = [];
   const tableRows: string[] = [];
   let held = 0;
+  const grips = new Set<string>();
   let heldBack = 0;
   const when: string[] = [];
   let seen = eventsBefore;
@@ -132,13 +133,21 @@ const play = (n: ReturnType<typeof nightByHands>, ticks: number, thing: string |
     night.engine.step(1);
     const all = night.set.shop.dispatchedEvents();
     for (; seen < all.length; seen++) when.push(`${all[seen]!.event} on tick ${world.tick}`);
-    if (thing !== null && world.hands[hand].holds === thing) held++;
+    if (thing !== null && world.hands[hand].holds === thing) {
+      held++;
+      if (verifyGrip) {
+        const grip = world.hands[hand].grip;
+        expect(grip, `${thing}: no grip on tick ${world.tick}`).toBeTruthy();
+        expect(world.things.list.find(t => t.id === thing)?.heldBy, `${thing} on tick ${world.tick}`).toBe(hand);
+        grips.add(grip!);
+      }
+    }
     if ((world.hands as unknown as { more?: Record<HandSide, { blocked?: boolean }> }).more?.[hand]?.blocked) heldBack++;
     for (const h of world.things.happened) if (h.id === thing && h.what !== "spill") tableRows.push(`${h.what} on ${h.on}`);
     for (const p of world.hands.presses) if (p.startsWith("shop.use:") || p.startsWith("shop.hands:")) presses.push(p);
   }
   const events = night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => e.event);
-  return { heard: [...presses, ...events], held, heldBack, tableRows: [...new Set(tableRows)], when };
+  return { heard: [...presses, ...events], held, heldBack, grips: [...grips], tableRows: [...new Set(tableRows)], when };
 };
 
 /**
@@ -241,7 +250,10 @@ const boughtThrownAt = (item: string, man: Man) => {
   const eyes = eyesOf(world, man);
   const steps: ScriptStep[] = [{ do: "take", hand: "left", thing: id! }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }];
   hands.add(steps);
-  const got = play(n, 480, id, "left");
+  const got = play(n, 480, id, "left", true);
+  // The later hit or catch alone does not say the player's hand ever held the purchase.
+  console.log(`MEASURED ${item} (${id}): held ${got.held} ticks in ${got.grips.join(", ")}`);
+  expect(got.held, `the hand never held the bought ${item}`).toBeGreaterThan(0);
   return { ...got, shop: world.shop, ended: endedOf(world, id!), route: `ROUTE ${item} thrown at ${man}: Buy pressed on tick 31, it lay still on ${still}, the take asked on ${still + 120}, ${got.when.filter((w) => onAMan(w)).join(", ") || "nothing heard"}` };
 };
 const boughtThrownAtVince = (item: string) => boughtThrownAt(item, "Vince");
