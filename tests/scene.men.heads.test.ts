@@ -6,17 +6,21 @@
 //   2. joined with his head, a man has no stand-in ovoid anywhere under him, the head hangs on `<man>_head_mount`
 //      at the mount's own place, and the faces' reader drives its shapes, its eyes and the bones `neck` and `head`;
 //   3. with his look on the player (what the men's system writes at rest) the eyes aim at the player's seat;
-//   4. the parts list keeps the two heads' rows at stand-in (the joiner's check moves them, not this lane);
+//   4. the parts list names the three heads built, each by its two real files, and each of the six files is the
+//      head its tier loads (the lead's B8052, Dec 15, 2026; until then this row held the rows at stand-in);
 //   5. the loaders throw, with the head file's name, when the head's file is not named or is not there, and the
 //      drawers print that (console.error) and draw the stand-in whole: never the built body with a ball.
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { config } from "../src/core/config";
+import { config, shapeNames } from "../src/core/config";
 import { seatEyes } from "../src/core/headset";
 import { emptyWorld, type Ctx, type Stage } from "../src/core/world";
-import { headOf } from "../src/faces/head";
+import { readGlb } from "../src/faces/glb";
+import { headFile, headOf, headSetOf } from "../src/faces/head";
+import { shippedHeadUrl } from "../src/faces/names";
 import { builtDonnie, builtDonnieState, shippedDonnieFiles } from "../src/scenes/donnie/built";
 import { loadBuiltDonnie } from "../src/scenes/donnie/built/load";
 import { joinDonnie, seatDonnie, STANDIN_HEAD_NODE } from "../src/scenes/donnie/built/man";
@@ -82,15 +86,50 @@ describe("the two built heads' files", () => {
 });
 
 describe("the parts list", () => {
-  it("keeps the two heads' rows at stand-in: they move only when the joiner's check has passed (B480, 5)", () => {
-    const rows = (JSON.parse(readFileSync("parts/PARTS.json", "utf8")) as { rows: { id: string; state: string; files: string[] }[] }).rows;
-    for (const id of ["vince.head", "donnie.head"]) {
+  // The lead's B8052 (Dec 15, 2026): the three head rows are real. Until then this row held vince.head and
+  // donnie.head at stand-in with no file (B480, 5), while the six files below were loaded and drawn.
+  const HEAD_MEN = ["Sal", "Vince", "Donnie"] as const;
+  const headFiles = (man: string): string[] => (["film", "rough"] as const).map((set) => `public/assets/men/${man.toLowerCase()}-head.${set}.glb`);
+
+  it("names the three heads built, each by its two real files, with the history's last entry built", () => {
+    type Row = { id: string; state: string; files: string[]; standInHash: string; history: { state: string }[] };
+    const rows = (JSON.parse(readFileSync("parts/PARTS.json", "utf8")) as { rows: Row[] }).rows;
+    for (const man of HEAD_MEN) {
+      const id = `${man.toLowerCase()}.head`;
       const row = rows.find((r) => r.id === id)!;
       expect(row, id).toBeDefined();
-      expect(row.state, id).toBe("stand-in");
-      expect(row.files, id).toEqual([]);
+      expect(row.state, id).toBe("built");
+      expect(row.files, id).toEqual(headFiles(man));
+      for (const f of row.files) {
+        expect(existsSync(f), f).toBe(true);
+        expect(statSync(f).size, f).toBeGreaterThan(0);
+      }
+      // Not a relabel: as a stand-in the row named no file (its hash is the sha256 of nothing), and it is kept.
+      expect(row.standInHash, id).toBe(createHash("sha256").digest("hex"));
+      expect(row.history[row.history.length - 1]!.state, id).toBe("built");
     }
   });
+
+  for (const man of HEAD_MEN) {
+    for (const tier of ["film", "preview", "rough"] as const) {
+      it(`${man}, ${tier}: the file the loader asks for is his row's, and it is his head: the node head, two eyeballs, his shapes by name`, () => {
+        const set = headSetOf(tier);
+        const asked = headFile(shippedHeadUrl("/", man), tier);
+        expect(asked).toBe(`/assets/men/${man.toLowerCase()}-head.${set}.glb`);
+        const file = `public${asked}`;
+        expect(headFiles(man)).toContain(file);
+        const glb = readGlb(new Uint8Array(readFileSync(file)));
+        expect(glb.parts.get("head")?.primitives.length, file).toBeGreaterThan(0);
+        expect(glb.parts.has("eyeball_L") && glb.parts.has("eyeball_R"), file).toBe(true);
+        // Every shape of his list is in the file; a rough file may lack the names nothing drives and no other.
+        const leftOut: readonly string[] = config.faces.budgets.rough.shapesLeftOut;
+        const lacks = shapeNames(man).filter((n) => !glb.shapeNames.includes(n));
+        if (set === "film") expect(lacks, file).toEqual([]);
+        else expect(lacks.filter((n) => !leftOut.includes(n)), file).toEqual([]);
+        console.log(`MEASURED ${man} ${tier}: ${file}, ${statSync(file).size} bytes, ${glb.shapeNames.length} shape names, lacks ${lacks.length} of his ${shapeNames(man).length}`);
+      });
+    }
+  }
 });
 
 describe("each man joined with his built head", () => {
