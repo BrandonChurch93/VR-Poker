@@ -392,8 +392,61 @@ export const stepRake = (world: World, ctx: Ctx): SoundEvent | null => {
   return s ? (sounding(world, ctx, s) ?? out) : out;
 };
 
+// ---- a man's check, heard where his knuckles land (Dec 16, 2026; the lead's B9125: "heard at the right event") ----
+// The game says a man's check (`move`, "check") on one tick; his action `knock` starts up to one puppet step after it
+// and its first key marked `knock` is where his knuckles come down. MEASURED, night.first of seed 2, 24,000 ticks, 9
+// checks of the three men: the row written on the `move` came 16 to 49 ticks (0.27 to 0.82 s) before that mark, every
+// check. So the row waits, as the shuffle's and the pot's do, and is written once:
+//   his `knock` started, a mark ahead    the tick of its first `knock` mark (the piece holds both raps: nudge, above)
+//   his `knock` started, no mark          the tick it is read
+//   his `knock` ended before the mark    the first tick he does something else (a cut): the row is not lost
+//   no `knock` of his in a puppet step   that tick, as it was before (no men's engine, a made event)
+// The player's check and a seat with no man are not held: they sound on the move, as before (HAND_KNOCK).
+
+/** The checks of men that were said and are not yet sounded, by seat, and the tick each was said; by the log. */
+const knockSaid = new WeakMap<object, Map<string, { tick: number; e: GameEvent }>>();
+
+/** Called once a tick, after the men have stepped. Returns the rows it wrote. */
+export const stepKnock = (world: World, ctx: Ctx): SoundEvent[] => {
+  const out: SoundEvent[] = [];
+  const waits = knockSaid.get(world.sound.events);
+  if (!waits?.size) return out;
+  const k = ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : 0;
+  for (const [seat, said] of [...waits]) {
+    // A clock gone back under a waiting check (the log of another night) drops it.
+    if (world.tick < said.tick) {
+      waits.delete(seat);
+      continue;
+    }
+    const man = world.men?.[seat as (typeof MEN)[number]];
+    const his = !!man && k > 0 && man.action === "knock" && man.actionSince >= said.tick - k;
+    if (his) {
+      const first = actionMarks(world, seat as (typeof MEN)[number]).find((m) => m.action === "knock" && m.mark === "knock");
+      if (first && world.tick < first.tick) continue;
+    } else if (!!man && k > 0 && world.tick <= said.tick + k) continue;
+    waits.delete(seat);
+    const s = soundOfHappening(said.e);
+    const row = s ? sounding(world, ctx, s) : null;
+    if (row) out.push(row);
+  }
+  return out;
+};
+
 const stepGame = (world: World, ctx: Ctx) => {
   for (const e of world.game.happenings) {
+    // A man's check waits for his knuckles (stepKnock, above). One wait a seat: a second check of his writes the first.
+    if (e.kind === "move" && e.move === "check" && (MEN as readonly string[]).includes(e.seat) && world.men?.[e.seat as (typeof MEN)[number]]) {
+      const log = world.sound.events;
+      const waits = knockSaid.get(log) ?? new Map<string, { tick: number; e: GameEvent }>();
+      const before = waits.get(e.seat);
+      if (before) {
+        const s = soundOfHappening(before.e);
+        if (s) sounding(world, ctx, s);
+      }
+      waits.set(e.seat, { tick: world.tick, e });
+      knockSaid.set(log, waits);
+      continue;
+    }
     // The shuffle's sound waits for Sal's hands (stepShuffle, above).
     if (e.kind === "shuffle_started") continue;
     // The pot's sound waits for the hand that moves it (stepRake, above).
@@ -408,6 +461,7 @@ const stepGame = (world: World, ctx: Ctx) => {
   }
   stepShuffle(world, ctx);
   stepRake(world, ctx);
+  stepKnock(world, ctx);
 };
 
 // ---- a business's mark (the lead's mail B4173 (7), Dec 8, 2026) ----

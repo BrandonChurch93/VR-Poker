@@ -150,14 +150,18 @@ describe("the player's knuckles on the table", () => {
       expect(n.tick).toBe(struck + MOVE);
       n.says = [said("You")];
       n.step(1);
-      expect(n.plays().map((p) => `${p.tick} ${p.source}`)).toEqual([`${struck} null`, `${sal} seat:Sal`]);
+      // A man's CHECK waits for his knuckles (the lead's B9125, Dec 16, 2026; stepKnock of src/sound/system.ts,
+      // tests/sound.checkknock.test.ts): in this world no man takes up a knock, so it is written the first tick
+      // after one puppet step. His keeping all five (no card asked) is not held and sounds on its tick, as before.
+      const salHeard = said === check ? sal + Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz)) + 1 : sal;
+      expect(n.plays().map((p) => `${p.tick} ${p.source}`)).toEqual([`${struck} null`, `${salHeard} seat:Sal`]);
       // Later than the window it is a knock of its own (a key, a script): at his seat.
       n.step(1);
       const later = n.tick;
       expect(later).toBe(struck + MOVE + 2);
       n.says = [said("You")];
       n.step(1);
-      expect(n.plays().map((p) => `${p.tick} ${p.source}`)).toEqual([`${struck} null`, `${sal} seat:Sal`, `${later} seat:You`]);
+      expect(n.plays().map((p) => `${p.tick} ${p.source}`)).toEqual([`${struck} null`, `${salHeard} seat:Sal`, `${later} seat:You`]);
     }
     // With no hand in it at all: at his seat, on the game's tick.
     const n = night(true);
