@@ -244,10 +244,11 @@ const broughtToHead = (shape: Pick<ThingShape, "kind">): boolean => isBrought(sh
  * when one that was thrown hits a man (src/shop/hears.ts, actOfThrownThing: use.firecrackers.single.<man>,
  * use.darts.hit.<man>, use.ball.hit.<man>; a die that hits him is hands.throw.<man>). The button let go with the
  * pointer on a man, the hand throws one at him by a stroke inside the arm (THROW, below). The pointer on no man it
- * is laid as it was. NOT HERE, not measured by the mouse: a peanut (its bowl is out of the seat's picture) and a
- * loose quarter (the roll is not cracked by the mouse yet).
+ * is laid as it was. A PEANUT TOO (the lead's B8591): its bowl is out of the seat's picture until he looks (a drag
+ * on empty space); taken out of it and thrown, the shop hears hands.peanut.<man> (tests/hands.mouse-peanut.test.ts).
+ * NOT HERE, not measured by the mouse: a loose quarter (the roll is not cracked by the mouse yet).
  */
-export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die"];
+export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the

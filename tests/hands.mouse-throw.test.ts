@@ -154,8 +154,8 @@ beforeAll(async () => {
 });
 
 describe("a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)", () => {
-  it("the things that are thrown are the cracker, the dart, the ball and the die", () => {
-    expect([...THROWN_KINDS].sort()).toEqual(["ball", "dart", "die", "firecracker"]);
+  it("the things that are thrown are the cracker, the dart, the ball, the die and a peanut", () => {
+    expect([...THROWN_KINDS].sort()).toEqual(["ball", "dart", "die", "firecracker", "peanut"]);
   });
 
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
