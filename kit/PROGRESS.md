@@ -19,6 +19,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Quiet-hours carry, Dec 16, 2:08 AM MT: Status 549 in chat. No new decision, finished phase or stop. Outside notice suppressed. One notice after 7 AM MT still due.
 - Quiet-hours carry, Dec 16, 2:25, 2:38, 2:54, 3:20 and 3:31 AM MT: Status 550 to 554 in chat. No new decision, finished phase or review stop. Hold outside notices. One combined notice after 7 AM MT still due.
 - Quiet-hours carry, Dec 16, 3:49 and 4:16 AM MT: Status 555 and 556 in chat. No new decision from Brandon, phase gate or stop. No outside notice. The single combined notice after 7 AM MT remains due.
+- Quiet-hours carry, Dec 16, 5:06 AM MT: Status 558, gameplay D on lead/gameplay, not main. The public page still has the Dec 14 game. No outside notice; carry through this status to the first one after 7 AM MT. No quality time, marks, review decision or new purchase.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
@@ -48,6 +49,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 558, Dec 16, 2026, stamped 5:06:10 AM MT. Working Looks 1408 Vince's grip at the draw, 1409 A greeting at the table and 1410 Sal leans over the next ante, delivered in chat from copies. Local desktop work, not live proof. The gap at the cards is an open question. Attached Table Test 01 Buying from the house card and the earlier Phase 2 Preview 01 One Hand With Stand-Ins; the new continuous full hand is still recording.
 - Status 557, Dec 16, 2026, stamped 4:41:03 AM MT. Working Looks 1406 First seat of the night and 1407 At the draw, both 1280 by 720 and inspected. The first is the lead's local desktop visit on C, the second a working frame from the whole hand (2129), not a finished preview. Table Test 01 Buying from the house card and the earlier Phase 2 Preview 01 One Hand With Stand-Ins also attached. The Dec 14 public preview was still current at this status. No outside notice.
 - Status 556, Dec 16, 2026, stamped 4:16:03 AM MT. Working Looks 1404 Five cards at showdown and 1405 Help on the wrist. Local visitor views, not a new deployment. Attached Table Test 01 Buying from the house card and Phase 2 Preview 01 One Hand With Stand-Ins. The long-hand input file was not a finished video. Quality paused, no scores or paid work.
 - Status 555, Dec 16, 2026, stamped 3:49:08 AM MT. Working Looks 1401 Saying goodbye at the table, 1402 Back in the lobby and 1403 Sitting down again. Local visitor views with the same two finished videos. The site at the Dec 14 address had not changed. Stamps from the clock; titles from retained delivery copies. No attempt to reconstruct a missing message verbatim.
@@ -615,13 +617,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 4:41 AM MT
+- Tick: Dec 16, 2026, 5:06 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 232 h 11 min (open); phase 4 232 h 11 min (open); phase 5 232 h 11 min (open); phase 6 7 h 27 min (open); phase 7 7 h 27 min (open).
-- Last status: Dec 16, 2026, 4:41 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 232 h 37 min (open); phase 4 232 h 37 min (open); phase 5 232 h 37 min (open); phase 6 7 h 52 min (open); phase 7 7 h 52 min (open).
+- Last status: Dec 16, 2026, 5:06 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2645,6 +2647,12 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8511 to B8513 (Dec 16, 4:40 AM MT). Make the third shop example show Sal's own hairspray answer, 45 ticks later, where the script has words and a real reaction. No runtime change for that shot. Check a 12-tick exit from a wordless act on the first new row of the same speaker, even when another new row follows before his face has caught up. Keep the sound patch on the capture base separate until tested; look for the real tape load, no new recordings. All three calls sent to their builders.
 - B8514 (Dec 16, 4:41 AM MT). MEASURED on the lead's machine: C built clean, 3915 files, 284172042 bytes, host checks 13/13, local first load 5.86 MB, ready 65.96 MB. Mouse-hand visitor seed 1987: ante, check, stand pat, call, show, Vince won, 800 dollars before and after, second hand 9818, leave 10762, one write, reseat and reload each night 2, zero page errors. The end and help pictures were identical despite a true help state. Not visual proof of help: make the visitor wait for the draw even without a clip and reject an identical picture. Seed 2 head test with old tables: Vince over 15 mm on 453 ticks, 59.8 mm worst; stopped the old run before the other nights. Both head tables failed the generator's check. Rebuilt both from the shipped models and current pile spots, check now green; measure again against the rendered heads, not just the files. Register read: 122 of 1838 marked stand-in (Sal 23, Vince 36, Donnie 38, sound 25). No score. Desktop is not a headset.
 
+- B8515 to B8520 (Dec 16, between Status 557 and 558; grouped from working records, not quotations). Continue the desktop visitor, shader and emulator checks on C separately. Keep the storage path in the standalone game, the actual words on the captions and one sound per visible movement. Sal's discard, extra cards and exchanges and open interruptions stay on the dealer's list. The sound and the gesture cannot be inferred from each other.
+- B8521 to B8527 (same interval). MEASURED by the lead: same-address update with C not accepted; browser storage is present in that bundle. No new host, no bypass and no change to who can see it. Make a separate embedded build with no browser store or emulator, preserving native WebXR and play in one visit; never share a build stamp with standalone. Retain a standalone version with saves and emulation. Guard serving when the next hand cannot start, without moving charges or the queue bound. Test the short deliveries and the exact gesture route. Desktop restart 3/3, two emulator cases timed out in the combined job. Run the latter alone. An emulator is not a headset.
+- B8528 to B8534 (same interval). Treat the hand and the table's return stamps as a pair, including approach, pickup, carry, release and any interruption. Demand real multi-stack and sip cases, not just a single return. Men's builder and first table own the pair. Carry the head-target check and the full withdrawal of the physical answers without moving their start limit. Keep a single take and mix for the whole hand on C. No paid sound.
+- B8535 to B8541 (through 5:04 AM MT). The lead takes the two false or missing grip benches: a real five-card hand is five thin bodies, not a disc, and the chain has a real handle and mouse pull. Keep all four limits and measure every tick. Continue the independent acting checks, dealer actions, visits and long-hand capture. MEASURED: gameplay D pushed and remote tip read back as d436a9f3b6cb59ddfc7fec5bcd74809bf1d34f18, 54 files, no game file to main. New reactions, contact controls, head targets, Sal's replies, Donnie's exchange, sound changes, separate preview build and help-still correction. Typecheck clean, 24/24 combined controls, stamp and store tests. Embedded build complete in 102.4 seconds, 3915 files, 283.84 MB; strict checks pending at stamp. The game register is still 1716 of 1838 built, not a grade; 97 acting/performance and 25 audio rows remain. No physical Quest result.
+- B8542 to B8544 (Dec 16, 5:05 to 5:06 AM MT). Keep deterministic extra time for multi-stack pickups only when the payout, following act, conservation and next ante are correct. Examine both sides of the reveal. Compare decoded RGB and timing, not just PNG container hashes, where the two machines meet on the same recording; no unchanged rerender. The sound builder reports the seed 2 differences limited to real cloth moves and removed false ash. Independently retest before accepting new counts. Check both recorded Vince reactions and the player's stack pickup with keys excluded. No unbought take is a recording. MEASURED: copied manifest and all 15 digests passed again. Moved eight inactive temporary scratch directories to memory with paths retained and verified their digests to maintain disk room for captures.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2906,6 +2914,7 @@ none
 
 ## Running jobs
 
+- Dec 16, 5:06 AM MT. Clean gameplay D embedded build finished; strict host check and both shader tiers next, allow 8 minutes each. Play one whole hand locally without storage, including the watch, exit and two restarts, then update only the existing preview and check it signed out. Allow 15 minutes for the visitor. C hand capture in parallel: Q1 and Q3 expected about 5:36 and 5:31, then Q2 and Q4. The upload and real headset are not claimed. Continue grip and register work throughout.
 - Dec 16, 4:23 AM MT. Prepare a shared gameplay cut for the whole hand, shop answers, host and visitor checks. The previous build remains live while the new one is checked. Hold the follow-on cigar and multi-seat return changes separate until their events and contacts agree. No quality clock or new purchases.
 - Dec 16, 3:33 AM MT. The moving hand and card, guard, coat, pot, payment, live caption, restart and recording join is under test. Keep the scripted preview and the last complete clip distinct. Local shader check passed. Next: end the false withdrawal event, verify the joined branch, capture and test it cleanly and update only the existing game address. Log the finished hand and three gags with the commit they actually show.
 
