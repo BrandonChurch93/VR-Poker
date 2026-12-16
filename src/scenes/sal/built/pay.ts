@@ -35,8 +35,10 @@ export const PAY = {
   cupM: 0.006,
   /** The ticks his hand goes back to the pose in, after it let the stack go or his action was cut. */
   outTicks: 24,
-  /** How far round the place a stack is asked whether it stands under his fingers, metres (his hand is 0.2 m long). */
-  underM: 0.3,
+  /** How far round the place a stack is asked whether it stands under his hand and forearm, metres (0.2 m and 0.25 m long). */
+  underM: 0.45,
+  /** The most askings of his arm in one draw: it is turned, read, and lifted by what is still under a top. */
+  liftTurns: 4,
   /**
    * The room left between his hand and a stack it would stand in, over its top and round its sides, metres: the
    * clear's own cushion (sip.ts, `RIGHT_CLEAR_CUSHION_M`, 2.5 mm) and 0.5 mm, so the clear after it finds his
@@ -155,8 +157,8 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
 };
 
 const FINGERS = /^(thumb|index|middle|ring|little)_[123]_R$/;
-/** The skin asked clear of the stacks under it: his fingers' and his hand's. */
-const HAND = /^(hand|thumb|index|middle|ring|little)(_[123])?_R$/;
+/** The skin asked clear of the stacks under it: his fingers', his hand's and his forearm's (his cuff rides it). */
+const HAND = /^(forearm|hand|thumb|index|middle|ring|little)(_[123])?_R$/;
 const TIPS = ["index_3_R", "middle_3_R", "ring_3_R", "little_3_R"] as const;
 
 interface TipSkin {
@@ -181,8 +183,8 @@ export interface PayTips {
   /** The place, read from the pose as it stands. False where there is no skin to read. */
   at(out: THREE.Vector3): boolean;
   /**
-   * How far up his fingers have to go, metres, so that no point of their skin (as `at` last read it, moved by
-   * `by`) is under the top of a stack of `under` it stands over. `half`: half a stack's size.
+   * How far up his hand has to go, metres, so that no point of his fingers', hand's or forearm's skin (as `at`
+   * last read it, moved by `by`) is under the top of a stack of `under` it stands over. `half`: half a stack's size.
    */
   liftOver(under: readonly PayBox[], half: readonly number[], by: THREE.Vector3): number;
 }
@@ -298,6 +300,7 @@ const _tips = new THREE.Vector3();
 const _turn = new THREE.Quaternion();
 const _to = new THREE.Vector3();
 const _by = new THREE.Vector3();
+const _none = new THREE.Vector3();
 
 /**
  * His right arm turned at its own length (`solveArm`: no bone made longer, the elbow on the side the pose has it)
@@ -317,13 +320,23 @@ export const makePayArm = (root: THREE.Object3D): ((pay: Readonly<PayHold>) => n
     hand.getWorldQuaternion(_turn);
     // The wrist goes as far as the ends of his fingers have to: the hand keeps its turn, so they keep their place in it.
     _by.set(pay.hold[0], pay.hold[1], pay.hold[2]).sub(_tips).multiplyScalar(pay.share);
-    // And no further down than the highest stack standing under them (a pile beside the one he takes from, higher than it).
-    const lift = tips.liftOver(pay.under, half, _by);
-    if (lift > 0) _by.y += lift;
-    _to.copy(_wrist).add(_by);
-    solveArm(upper, fore, hand, _to, _turn);
-    root.updateMatrixWorld(true);
-    if (pay.share < 1 || !tips.at(_tips)) return 0;
+    // And no further down than the highest stack standing under his hand (a pile beside the one he takes from,
+    // higher than it): his hand goes with its turn, so it is read before his arm is turned.
+    _by.y += tips.liftOver(pay.under, half, _by);
+    // His forearm turns as his wrist goes, so it is read as it stands turned and his wrist lifted by what of it is
+    // still under a top, a few times over. The clear after this then finds his arm clear and leaves it here.
+    let read = false;
+    for (let turn = 0; turn <= PAY.liftTurns; turn++) {
+      _to.copy(_wrist).add(_by);
+      solveArm(upper, fore, hand, _to, _turn);
+      root.updateMatrixWorld(true);
+      read = tips.at(_tips);
+      if (!read || turn === PAY.liftTurns) break;
+      const more = tips.liftOver(pay.under, half, _none);
+      if (more <= 0) break;
+      _by.y += more;
+    }
+    if (pay.share < 1 || !read) return 0;
     return _tips.distanceTo(_to.set(pay.hold[0], pay.hold[1], pay.hold[2]));
   };
 };

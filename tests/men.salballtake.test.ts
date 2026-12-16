@@ -12,7 +12,7 @@
 //   - the price is taken once: one `money.price`, one row in owedTaken, no row left owed, no second take;
 //   - his answer to the hit is not lost: it waits in his queue and begins on the step the take is over, the
 //     event's own name with it; the game's next order of his (his ante) begins on the tick it began before;
-//   - his right wrist in the take: no step over 60 mm. (In the ante after it: a reading; see below.)
+//   - his right wrist in the take and in the ante after it: no step over 60 mm.
 // MEASURED and not held (the answer's own clip is the lead's): the wrists' longest steps in the answer.
 // Ticks are counted; nothing waits on wall time. A headset: UNKNOWN.
 import * as THREE from "three";
@@ -130,8 +130,6 @@ describe("a ball thrown at Sal while he takes a price", () => {
     expect(ante?.since).toBe(740);
     // His right wrist in the take and in the ante after it.
     expect(most[`R ${TAKE_ACTION}`]!.mm).toBeLessThanOrEqual(BAR_MM);
-    // His ante after it: a reading, no bar here. Its longest step is the clip's own (sal.action.push-a-bet.1,
-    // step 9 to 10), over 60 mm with and without this night's ball; the clip is not re-timed here. OPEN.
-    console.log(`MEASURED his right wrist's longest step in the ante after it: ${most["R ante"]!.mm.toFixed(1)} mm (${most["R ante"]!.at}); over ${BAR_MM} mm, open`);
+    expect(most["R ante"]!.mm).toBeLessThanOrEqual(BAR_MM);
   });
 });
