@@ -213,6 +213,35 @@ export const heldChangeOf = (world: { readonly things: { readonly list: readonly
   return out;
 };
 
+/** What the table keeps on a roll that is still to be handed over, and on the pieces of its break (above). */
+const HELD_KEYS = ["handOff", "handOffBy", "handOffMissed", "handOffMissedM", "handOffLetGo", "handOffAt", "handOffAgain", "brokeAt", "mvHold", "mvBound", "mvAgain"] as const;
+
+/**
+ * FOR THE NIGHT'S END, CALLED BY ITS OWNER AFTER HE HAS SETTLED A BREAK (the whole-game joiner's yes, 4:31 PM MT
+ * Dec 16, 2026; nothing of the table calls it): the breaks of that tick that `heldChangeOf` lists are closed. The
+ * table's stamps and its ways are taken off the roll and off the listed stacks, so that no rule of the table (the
+ * hold, the stamp anew, stampMen, the hands' ways) and no later `heldChangeOf` sees them again.
+ * IT MOVES NOTHING and changes no owner, count, spot or place: a stack is left where and as the caller put it (one
+ * he left in the dealer's hand stays there, on no way), the roll stays where it is, spent as before (`spot` "gone":
+ * no money, no hand's to take; money.ts, isBrokenRoll). Returns the ids it closed, the roll first; [] where no
+ * such break is listed, so a second call does nothing.
+ */
+export const closeHeldChange = (world: { readonly things: { readonly list: readonly Thing[] } }, brokeAt: number): string[] => {
+  const closed: string[] = [];
+  for (const entry of heldChangeOf(world)) {
+    if (entry.brokeAt !== brokeAt) continue;
+    for (const id of [entry.roll, ...entry.stacks]) {
+      const t = world.things.list.find((x) => x?.id === id);
+      if (!t) continue;
+      unstampMove(t);
+      for (const key of HELD_KEYS) delete t.data[key];
+      if (t.data.path === true) t.data.path = false;
+      closed.push(id);
+    }
+  }
+  return closed;
+};
+
 /** How many ticks apart the world's ways of a change's stacks begin (money.ts, bringStacks: 1 + n * 4). */
 const CHANGE_APART_TICKS = 4;
 /** What stampMen writes of his action on a piece: taken off a stack that is held back, so that it waits anew. */
