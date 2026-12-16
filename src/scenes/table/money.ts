@@ -914,6 +914,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
   // A return of more than one: each stack carries where all of them lay, for the one hand that takes them (B8528).
-  if (by?.kind === "take_back" && typeof by.to === "string") stampGroup(went, byHeight[0]?.s.to);
+  // More than the dealer's hand takes at once (BACK_CARRY_MOST): carries, each its own group and its own landing.
+  if (by?.kind === "take_back" && typeof by.to === "string") stampGroup(went, (t) => sends.find((s) => s.t === t)?.to, stacksWorth);
   return stacks - left;
 };

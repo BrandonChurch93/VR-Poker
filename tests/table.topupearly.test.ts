@@ -245,9 +245,21 @@ describe("a payment that waits for a top up, and what comes before the top up is
       const first = atOnce.filter((t) => Number(t.data.mvNth) === 0);
       const highest = Math.max(...atOnce.map((t) => Number(t.data.mvFy)));
       console.log(`EARLY +104 one top, taken at once: ${atOnce.length} stacks, tops ${new Set(atOnce.map(topOf)).size}, nth 0 on ${first.length}, its from ${first[0] ? fromOf(first[0]) : "-"}, the top ${topOf(atOnce[0]!)}, mvOf ${[...new Set(atOnce.map((t) => Number(t.data.mvOf)))].join(",")}`);
-      expect(new Set(atOnce.map(topOf)).size, "taken at once: one top on all").toBe(1);
+      // CHANGED (the lead's B8553 and B8560, Dec 16, 2026: five stacks a gesture at the most, a larger return is
+      // carries one after the other). It read: one top on all 28. This made return is 28 stacks, far over the
+      // game's six: now ONE TOP A CARRY, the place the first stack of that carry lay; the carries are five each
+      // and the rest, in the order they go; the first carry's top is the highest of all, as it was.
+      const carries = new Map<number, Thing[]>();
+      for (const t of [...atOnce].sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth))) carries.set(Number(t.data.mvCarry ?? 0), [...(carries.get(Number(t.data.mvCarry ?? 0)) ?? []), t]);
+      expect([...carries.keys()], "taken at once: carries from 0, in the order they go").toEqual(Array.from({ length: Math.ceil(atOnce.length / 5) }, (_, c) => c));
+      for (const [c, mine] of carries) {
+        expect(mine.length, `carry ${c}: five, the last what is left`).toBe(Math.min(5, atOnce.length - 5 * c));
+        expect(mine.map((t) => Number(t.data.mvNth)), `carry ${c}: its stacks are next to each other in the order they go`).toEqual(mine.map((_, k) => 5 * c + k));
+        expect(new Set(mine.map(topOf)).size, `carry ${c}: one top on all of it`).toBe(1);
+        expect(topOf(mine[0]!), `carry ${c}: the top is where its first stack lay`).toBe(fromOf(mine[0]!));
+      }
       expect(first.length, "taken at once: one stack is nth 0").toBe(1);
-      expect(topOf(atOnce[0]!), "taken at once: the top is where the nth 0 stack lay").toBe(fromOf(first[0]!));
+      expect(topOf(first[0]!), "taken at once: the top of the first carry is where the nth 0 stack lay").toBe(fromOf(first[0]!));
       expect(Number(first[0]!.data.mvFy), "taken at once: the nth 0 stack is the highest").toBe(highest);
       expect([...new Set(atOnce.map((t) => Number(t.data.mvOf)))], "taken at once: mvOf is their number").toEqual([atOnce.length]);
     }
@@ -261,10 +273,21 @@ describe("a payment that waits for a top up, and what comes before the top up is
       const want = JSON.stringify([...atOnce].sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth)).map((t) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)]));
       console.log(`EARLY +104 the group, taken at once: ${atOnce.length} stacks, group written on ${atOnce.filter((t) => typeof t.data.mvGroup === "string").length}, texts ${new Set(atOnce.map((t) => String(t.data.mvGroup))).size}, as the froms in nth order ${atOnce.filter((t) => t.data.mvGroup === want).length}; sent on after landing with a group ${later.filter((t) => "mvGroup" in t.data).length}`);
       expect(atOnce.length, "a return of more than one").toBeGreaterThan(1);
-      for (const t of atOnce) expect(t.data.mvGroup, `${t.id}: the group is the froms of all, in the order they go`).toBe(want);
-      // Where the first of them lands (its way's own toX, toZ), on each: the one hand's one way after it has them all.
-      const first = atOnce.find((t) => Number(t.data.mvNth) === 0)!;
-      for (const t of atOnce) expect([t.data.mvGroupX, t.data.mvGroupZ], `${t.id}: the group's landing is the first's`).toEqual([first.data.toX, first.data.toZ]);
+      // CHANGED with the carries (B8553, B8560): it read: one list of all 28 on each, and the landing of nth 0.
+      // Now each carry is its own group: the froms of its own stacks in the order they go, and the landing of its
+      // own first stack; a carry of one stack has no list.
+      const all = JSON.parse(want) as number[][];
+      const sorted = [...atOnce].sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth));
+      for (const t of sorted) {
+        const c = Number(t.data.mvCarry ?? 0);
+        const mine = sorted.filter((x) => Number(x.data.mvCarry ?? 0) === c);
+        if (mine.length < 2) {
+          expect("mvGroup" in t.data, `${t.id}: a carry of one has no group`).toBe(false);
+          continue;
+        }
+        expect(t.data.mvGroup, `${t.id}: the group is the froms of its carry, in the order they go`).toBe(JSON.stringify(all.slice(5 * c, 5 * c + mine.length)));
+        expect([t.data.mvGroupX, t.data.mvGroupZ], `${t.id}: the group's landing is its carry's first's`).toEqual([mine[0]!.data.toX, mine[0]!.data.toZ]);
+      }
     }
     // MEASURED: the two of the payment land on ticks of their own, so each is sent on as a send of one: its top is
     // its own place, nth 0, mvOf 1, and it has no group.

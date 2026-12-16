@@ -13,7 +13,7 @@
 import { describe, expect, it } from "vitest";
 import { clockNumbers } from "../src/core/config";
 import type { Thing } from "../src/core/world";
-import { BACK_WAIT_SECONDS, moveOf, stampGroup, stampMen, stampMove, stampTop, unstampMove } from "../src/scenes/table/handsteps";
+import { BACK_CARRY_MOST, BACK_WAIT_MOST_SECONDS, moveOf, stampGroup, stampMen, stampMove, stampTop, unstampMove } from "../src/scenes/table/handsteps";
 
 const clock = clockNumbers();
 const WAIT = 4;
@@ -65,14 +65,24 @@ describe("a stack that comes back is written to the dealer's gesture to its own 
     stampMen([t], other, 3000 + WAIT, clock.tickHz, WAIT);
     expect(written(t)).toEqual(["sip", "[]", 2900, 3200, 3000 + WAIT]);
   });
-  it("its gesture waits in his queue and never begins: the stack waits BACK_WAIT_SECONDS at most, then is written with what he does", () => {
+  // CHANGED (the lead's B8560, Dec 16, 2026: "variable queue wait based on actual queue length with an explicit
+  // finite tick limit using the longest legal sequence, not swallowing a timeout"). It read: waits
+  // BACK_WAIT_SECONDS (180 ticks) at most. Now: while its gesture is in his queue it waits, 516 ticks at the most
+  // (the 180 and the gestures of the longest legal return, 116 + 52 + 68 + 100), and a wait that ends at that
+  // limit is written on the stack (`mvWaitOut`).
+  it("its gesture waits in his queue and never begins: the stack waits BACK_WAIT_MOST_SECONDS at most, then is written with what he does, and the limit is said on it", () => {
     const t = back("stack.You.2", "Sal", 5000);
     const stuck = sal("top up", [], 4990, [{ action: "take stacks back", args: [], ticks: 52 }], 600);
-    const most = BACK_WAIT_SECONDS * clock.tickHz;
+    const most = Math.round(BACK_WAIT_MOST_SECONDS * clock.tickHz);
+    expect(most).toBe(180 + 116 + 52 + 68 + 100);
     for (let tick = 5000; tick < 5000 + most; tick++) stampMen([t], stuck, tick, clock.tickHz, WAIT);
-    expect(t.data.mvSince).toBe(undefined);
+    expect([t.data.mvSince, t.data.mvWaitOut]).toEqual([undefined, undefined]);
     stampMen([t], stuck, 5000 + most, clock.tickHz, WAIT);
-    expect([t.data.mvAction, t.data.mvSince, t.data.mvKnown]).toEqual(["top up", 4990, 5000 + most]);
+    expect([t.data.mvAction, t.data.mvSince, t.data.mvKnown, t.data.mvWaitOut]).toEqual(["top up", 4990, 5000 + most, 5000 + most]);
+    // A gesture that is in his queue no more ends the wait at once, with nothing said: as it was.
+    const u = back("stack.You.3", "Sal", 5000);
+    stampMen([u], sal("top up", [], 4990, [], 600), 5000 + WAIT, clock.tickHz, WAIT);
+    expect([u.data.mvAction, u.data.mvWaitOut]).toEqual(["top up", undefined]);
   });
   it("a gesture of the same name to another seat is not its own: to Donnie does not ride a slide to the player", () => {
     const t = back("stack.Donnie.1", "Donnie", 6000);
@@ -123,5 +133,71 @@ describe("a stack that comes back is written to the dealer's gesture to its own 
     // Its next way is nobody's: the group goes with the stamp.
     unstampMove(three[0]!);
     expect(["mvGroup", "mvGroupX", "mvGroupZ"].filter((k) => k in three[0]!.data)).toEqual([]);
+  });
+
+  // CARRIES (the lead's B8553 and B8560, Dec 16, 2026: "cap based on reachable returns, include the 5 stack and
+  // over-cap boundary tests"; "Verify the 6/2/4 distribution and show no starvation"). The men's builder's dealer
+  // takes five stacks at the most in one gesture and orders a return of more as carries one after the other
+  // (respond.ts, backCarries: 6 is [seat, 5] then [seat, 1]; a gesture of m stacks is 52 + 16 x (m - 1) ticks).
+  const some = (n: number, to: string, first: number, idOf = (i: number) => `stack.${to}.${i}`): Thing[] => {
+    const all = Array.from({ length: n }, (_, i) => {
+      const t = aStack(idOf(i));
+      t.p = [0.01 * i, 0.773 + 0.006 * (n - 1 - i), -0.05];
+      stampMove(t, { seat: "Sal", kind: "take_back", nth: i, of: n, to }, first);
+      return t;
+    });
+    stampTop(all);
+    return all;
+  };
+  const landOf = (t: Thing): [number, number] => [0.3 + Number(t.data.mvNth) * 0.001, 0.07];
+  it("five to one seat: one carry, one list of five; six: the first five one list, the sixth the second carry with no list, each landing its own carry's first", () => {
+    expect(BACK_CARRY_MOST).toBe(5);
+    const five = some(5, "Donnie", 9000);
+    stampGroup(five, landOf);
+    expect(five.map((t) => [t.data.mvCarry, JSON.parse(String(t.data.mvGroup)).length, t.data.mvGroupX])).toEqual([0, 1, 2, 3, 4].map(() => [undefined, 5, 0.3]));
+    const six = some(6, "Donnie", 9000);
+    stampGroup(six, landOf);
+    expect(six.map((t) => [t.data.mvCarry, typeof t.data.mvGroup === "string" ? JSON.parse(t.data.mvGroup).length : 0, t.data.mvGroupX])).toEqual([[0, 5, 0.3], [0, 5, 0.3], [0, 5, 0.3], [0, 5, 0.3], [0, 5, 0.3], [1, 0, undefined]]);
+    // The top of the second carry is its own first stack, not one that went with the first.
+    expect([six[5]!.data.mvTx, six[5]!.data.mvTy, six[5]!.data.mvTz]).toEqual([six[5]!.data.mvFx, six[5]!.data.mvFy, six[5]!.data.mvFz]);
+    // A roll worth five and a stack, worth six: two gestures are ordered, and the second has the stack under it.
+    const two = some(2, "Donnie", 9000);
+    stampGroup(two, landOf, (t) => (t === two[0] ? 5 : 1));
+    expect(two.map((t) => [t.data.mvCarry, "mvGroup" in t.data])).toEqual([[0, false], [1, false]]);
+    // Seven stacks: five and two, the second carry its own list of two and its own landing.
+    const seven = some(7, "Donnie", 9000);
+    stampGroup(seven, landOf);
+    expect(seven.slice(5).map((t) => [t.data.mvCarry, JSON.parse(String(t.data.mvGroup)), t.data.mvGroupX])).toEqual([5, 6].map(() => [1, [[0.05, 0.779, -0.05], [0.06, 0.773, -0.05]], 0.305]));
+  });
+  it("six to Donnie, two to Vince, four to himself on one tick (the longest legal return): each stack is written on the first tick of its own gesture, none before, none at the limit; his own four wait 236 ticks", () => {
+    const first = 9000;
+    const donnie = some(6, "Donnie", first);
+    const vince = some(2, "Vince", first);
+    const own = some(4, "Sal", first);
+    for (const g of [donnie, vince, own]) stampGroup(g, landOf);
+    const all = [...donnie, ...vince, ...own];
+    // His gestures as the men's builder orders them, one after the other from the tick after the return.
+    const orders: Order[] = [
+      { action: "slide stacks back", args: ["Donnie", 5], ticks: 116 },
+      { action: "slide stacks back", args: ["Donnie", 1], ticks: 52 },
+      { action: "slide stacks back", args: ["Vince", 2], ticks: 68 },
+      { action: "take stacks back", args: [4], ticks: 100 },
+    ];
+    const starts = orders.map((_, i) => first + 1 + orders.slice(0, i).reduce((sum, o) => sum + o.ticks, 0));
+    const end = starts[3]! + orders[3]!.ticks;
+    const knownOn = new Map<string, number>();
+    for (let tick = first; tick <= end + 10; tick++) {
+      const i = starts.findIndex((s, k) => tick >= s && tick < s + orders[k]!.ticks);
+      const man = tick < starts[0]! ? sal("sip", [], first - 100, orders, 101) : i >= 0 ? sal(orders[i]!.action, orders[i]!.args, starts[i]!, orders.slice(i + 1), orders[i]!.ticks) : sal("idle", [], end, [], 16);
+      stampMen(all, man, tick, clock.tickHz, WAIT);
+      for (const t of all) if (typeof t.data.mvSince === "number" && !knownOn.has(t.id)) knownOn.set(t.id, tick);
+    }
+    const want = [...donnie.slice(0, 5).map((t) => [t.id, 0]), [donnie[5]!.id, 1], ...vince.map((t) => [t.id, 2]), ...own.map((t) => [t.id, 3])] as [string, number][];
+    for (const [id, g] of want) {
+      const t = all.find((x) => x.id === id)!;
+      expect([t.data.mvAction, t.data.mvArgs, t.data.mvSince, t.data.mvUntil, knownOn.get(id), t.data.mvWaitOut, t.data.mvAlone], id).toEqual([orders[g]!.action, JSON.stringify(orders[g]!.args), starts[g], starts[g]! + orders[g]!.ticks, starts[g], undefined, undefined]);
+    }
+    expect([starts[1]! - first, starts[2]! - first, starts[3]! - first, end - first]).toEqual([117, 169, 237, 337]);
+    expect(Math.round(BACK_WAIT_MOST_SECONDS * clock.tickHz)).toBeGreaterThan(end - first);
   });
 });

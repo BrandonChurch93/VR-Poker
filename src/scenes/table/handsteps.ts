@@ -378,7 +378,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -429,16 +429,52 @@ export const stampTop = (things: readonly Thing[]) => {
  * move, in the order they go (`mvGroup`, JSON text: thing.data holds no list), which `moveOf` gives as `group`.
  * `to`: where the first of them (nth 0) lands on the felt (`mvGroupX`, `mvGroupZ`; the move's `groupTo`).
  * Fewer than two: none is written. Called where the table sends the stacks of one return (money.ts, potTo).
+ *
+ * A RETURN OF MORE THAN ONE CARRY (the lead's B8553, B8560): a return worth more than BACK_CARRY_MOST stacks is
+ * carries one after the other, the highest pieces first. Each carry is its own group (its own list, its own
+ * first piece's landing: `to` as a function gives a piece's), and each piece is given its carry (`mvCarry`, from
+ * 0), which `stampMen` reads: carry c of a seat is written to his c-th gesture to that seat. `worthOf`: a
+ * piece's worth in stacks (a roll's is more than one). A return of one carry is written as it was, with no `mvCarry`.
  */
-export const stampGroup = (things: readonly Thing[], to?: readonly [number, number]) => {
+export const stampGroup = (things: readonly Thing[], to?: readonly [number, number] | ((t: Thing) => readonly [number, number] | undefined), worthOf: (t: Thing) => number = () => 1) => {
   const all = things.filter((t) => typeof t.data.mvSeat === "string").sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth));
-  if (all.length < 2) return;
-  const text = JSON.stringify(all.map((t) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)]));
+  // THE CARRIES (see BACK_CARRY_MOST): by worth, as the dealer's gestures are ordered: the pieces before which
+  // less than five stacks' worth goes are the first carry, less than ten the second, and so on.
+  const worth = all.reduce((sum, t) => sum + Math.max(1, worthOf(t)), 0);
+  const carries = Math.max(1, Math.ceil(worth / BACK_CARRY_MOST));
+  if (all.length < 2 && carries < 2) return;
+  const of: number[] = [];
+  let before = 0;
   for (const t of all) {
-    t.data.mvGroup = text;
-    if (to && Number.isFinite(to[0]) && Number.isFinite(to[1])) {
-      t.data.mvGroupX = to[0];
-      t.data.mvGroupZ = to[1];
+    of.push(Math.min(carries - 1, Math.floor(before / BACK_CARRY_MOST)));
+    before += Math.max(1, worthOf(t));
+  }
+  // No gesture of his with nothing under it while a carry before it has a piece to spare: its last goes with the next.
+  for (let c = carries - 1; c >= 1; c--) {
+    if (of.includes(c)) continue;
+    let i = of.length - 1;
+    while (i >= 0 && of[i]! >= c) i--;
+    if (i >= 0 && of.filter((x) => x === of[i]).length > 1) of[i] = c;
+  }
+  for (let c = 0; c < carries; c++) {
+    const mine = all.filter((_, i) => of[i] === c);
+    if (mine.length === 0) continue;
+    const text = mine.length >= 2 ? JSON.stringify(mine.map((t) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)])) : null;
+    const lands = typeof to === "function" ? to(mine[0]!) : c === 0 ? to : undefined;
+    for (const t of mine) {
+      if (carries > 1) {
+        t.data.mvCarry = c;
+        // The top of a carry is its own first piece: the one of the whole return went with the first carry.
+        t.data.mvTx = mine[0]!.data.mvFx;
+        t.data.mvTy = mine[0]!.data.mvFy;
+        t.data.mvTz = mine[0]!.data.mvFz;
+      }
+      if (text === null) continue;
+      t.data.mvGroup = text;
+      if (lands && Number.isFinite(lands[0]) && Number.isFinite(lands[1])) {
+        t.data.mvGroupX = lands[0];
+        t.data.mvGroupZ = lands[1];
+      }
     }
   }
 };
@@ -492,6 +528,28 @@ const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]
 export const BACK_WAIT_SECONDS = 3;
 
 /**
+ * THE MOST STACKS' WORTH OF ONE GESTURE OF THE DEALER'S FOR STACKS THAT COME BACK (the lead's B8553, Dec 16, 2026:
+ * "a shared formula and cap based on reachable returns"; the men's builder's BACK.most and `backCarries`,
+ * src/scenes/sal/puppet/respond.ts: the same number, his to order by). The game's bound, STATED from game.ts and
+ * showcase.json: a return to one seat is his round's money less the player's, 2 x (1 + 2 raises) = 6 stacks at the
+ * most after the draw with the player in for nothing.
+ */
+export const BACK_CARRY_MOST = 5;
+
+/**
+ * THE LIMIT OF THAT WAIT (the lead's B8560, Dec 16, 2026: "variable queue wait based on actual queue length with
+ * an explicit finite tick limit using the longest legal sequence, not swallowing a timeout"). A stack that comes
+ * back waits where it lay for as long as its own gesture is still to come in his queue (the queue as it is on
+ * each tick), and no longer than this: BACK_WAIT_SECONDS for what he is doing first, and the gestures of the
+ * longest legal return, Donnie 6, Vince 2 and his own 4 on one tick: 116 + 52 + 68 + 100 = 336 ticks at 60 a
+ * second (a gesture of m stacks is 52 + 16 x (m - 1) ticks, the men's builder's). A wait that ends at the limit
+ * with the gesture still in his queue is written on the stack (`mvWaitOut`, the tick): it is then written with
+ * what he does, as before, and a reader can tell. BEFORE: BACK_WAIT_SECONDS alone, 180 ticks; his own four of that
+ * return begin 236 ticks after it.
+ */
+export const BACK_WAIT_MOST_SECONDS = BACK_WAIT_SECONDS + 336 / 60;
+
+/**
  * THE DEALER'S GESTURE FOR A STACK THAT COMES BACK, BY THE SEAT IT GOES TO (the lead's B8483, Dec 16, 2026: "each
  * take_back stamped to its real destination ... the two distinct full 52-tick gestures must not attach all stacks
  * to the first"). To himself: "take stacks back". To another seat: "slide stacks back" with that seat as its first
@@ -520,10 +578,22 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
       if (t.data.mvKind === "take_back" && typeof t.data.mvTo === "string") {
         const to = t.data.mvTo;
         const dealer = t.data.mvSeat as string;
-        const doing = backGestureIs(man.action, man.args, dealer, to) && man.actionSince >= first - 1;
+        // Its carry (stampGroup): carry c is written to his c-th gesture to that seat since the return. Each
+        // gesture of his to that seat is counted once on the stack, by its first tick.
+        const carry = typeof t.data.mvCarry === "number" ? t.data.mvCarry : 0;
+        const his = backGestureIs(man.action, man.args, dealer, to) && man.actionSince >= first - 1;
+        if (his && t.data.mvSeenSince !== man.actionSince) {
+          t.data.mvSeenSince = man.actionSince;
+          t.data.mvSeenN = Number(t.data.mvSeenN ?? 0) + 1;
+        }
+        const ahead = carry + 1 - Number(t.data.mvSeenN ?? 0);
+        const doing = his && ahead === 0;
         if (!doing) {
-          const queued = Array.isArray(man.queue) && man.queue.some((q) => backGestureIs(q.action, q.args, dealer, to));
-          if ((queued && tick - first < BACK_WAIT_SECONDS * tickHz) || tick - first < waitTicks) continue;
+          // Its own gesture is still to come while as many gestures to that seat as it has yet to see are in his queue.
+          const queued = ahead >= 1 && Array.isArray(man.queue) && man.queue.filter((q) => backGestureIs(q.action, q.args, dealer, to)).length >= ahead;
+          const most = Math.round(BACK_WAIT_MOST_SECONDS * tickHz);
+          if ((queued && tick - first < most) || tick - first < waitTicks) continue;
+          if (queued) t.data.mvWaitOut = tick;
         }
       }
       const named = NAMED[t.data.mvKind as HandMoveKind];
