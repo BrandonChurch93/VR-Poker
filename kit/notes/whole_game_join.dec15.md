@@ -413,3 +413,8 @@
 - MEASURED baseline: table.topupearly 1 red and men.reach 8 red are the same with the row taken out (same numbers 273.578 and 274.991 mm, Donnie 1): reds of b36a6909d, not of this patch.
 - STATED: the stage tree has no top up road (no B8233), so this one is a patch on the lead tip only, not a stage commit. The jacket has no panel that opens: the hand passes through the cloth face (said in the test header).
 - STATED next (B8434): matrix for sal deal-the-draw, call-the-ante, show-his-cards, swap-cards and donnie swap-cards on game paths.
+
+## 3:33 AM Dec 16: matrix for B8434/B8436 under way (lead tip b36a6909d)
+- MEASURED table.topupearly +104: bodyless top up at 36368 lies +75, wait ends +85 (mvUntil 36452); at +104 the four stacks are on the call's own way (call@36453, air +95..+125). The case is past the wait: the target moved, no money contact in it.
+- MEASURED drawn night 1987: sal call-the-ante .1/.2/.3 980/1040/848 ticks, deal-the-draw.1 5264, show-his-cards.1 864; sal swap-cards and deal-the-draw .2/.3 and donnie swap-cards 0.
+- men.reach cases listed per stack (Vince seed 2 tick 32284 raise.3 pad 273.6 mm, hold 1.3; Donnie seed 3 from tick 62315). Cause UNKNOWN yet. Headset UNKNOWN.
