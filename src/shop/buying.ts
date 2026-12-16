@@ -68,6 +68,8 @@ export interface PendingServe {
    * steps before the game in a tick: SYSTEM_ORDER). Not set: the reach began with the payment.
    */
   paidAtTick?: number;
+  /** Its price was asked ahead of its turn, with the price of the order before it (the walk shared, ServeGate.priceRoomStacks). */
+  paidAhead?: boolean;
 }
 
 /** The guard's clock of an order on a tick (B993, 3; B1650, 4): the ticks since its press, less those it stood behind or Sal was kept from it. */
@@ -154,6 +156,16 @@ export interface ServeGate {
    * price touched on 6500 and 6800): the thing was across the felt before he took a dollar for it.
    */
   readonly priceFirst?: boolean;
+  /**
+   * THE WALK SHARED (the lead's B8813, B8838, B8848: "sharing the walk to and back with the adjacent paid order",
+   * "make service one walk"). The stacks of a NEW house price that the dealer's coming touch could still take with
+   * the price that lies (the table's own count, src/scenes/table/owed.ts priceRoomOf: one column, 0 once his take
+   * is on its way or a fine waits). While it is at or over the next queued order's stacks, and the order before it
+   * is paid for and waits for his hand, that next order's price is asked too (stepServeQueue): one touch takes
+   * both, and the two things are handed over one after the other with no walk for money between them.
+   * 0 or absent: no order is paid for ahead of its turn.
+   */
+  readonly priceRoomStacks?: number;
 }
 
 export interface ServeStepOutput {
@@ -180,7 +192,11 @@ export interface ServeStepOutput {
 
 /** Asked before Sal's reach for an order begins: what goes first, or that the order waits (src/shop/cap.ts; B851, 1). */
 /** `headHoldsNothing` true: asked for a paid order past the guard's limit; the head's view holds no order back. */
-export type ServeCap = (itemId: ShopItemId, headHoldsNothing?: boolean) => { readonly go: readonly string[]; readonly waits: boolean; readonly floor?: boolean };
+/**
+ * `ahead`: the items of orders paid for and not yet handed over that come before this one (the shared walk, below):
+ * the cap counts their things as standing already, each as an order by the floor that may not go.
+ */
+export type ServeCap = (itemId: ShopItemId, headHoldsNothing?: boolean, ahead?: readonly ShopItemId[]) => { readonly go: readonly string[]; readonly waits: boolean; readonly floor?: boolean };
 
 export const REACH_UNDER_SECONDS = config.shop.reachUnderSeconds;
 export const SLIDE_ACROSS_SECONDS = config.shop.slideAcrossSeconds;
@@ -655,6 +671,50 @@ export const stepServeQueue = (
       sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
       active = next;
       break;
+    }
+  }
+
+  // THE WALK SHARED (ServeGate.priceRoomStacks). The orders first in line are paid for and wait for his hand, their
+  // prices lying; the order right behind them is not paid for. Its price is asked now, ahead of its turn, when:
+  // his coming touch can still take its stacks with theirs (the table's count); no line of level 1 is said, he
+  // does not deal, no thing is being taken off; the player's dollars, less an ante called and not put in, cover
+  // it; and the room holds its things with theirs and nothing has to go for it. Any of these not so: it waits its
+  // turn as before, nothing lost. One order a tick (the game takes one spend and answers on the next tick).
+  // BEFORE (MEASURED Dec 16, 2026, night.later seed 2, a press every 300 ticks, the price first): each order its
+  // own take of 300 ticks and its own serve of 228; of the first 3,000 ticks 1,117 in a take, 684 in a serve; the
+  // tenth order handed over 6,453 ticks after its press.
+  if (
+    !active &&
+    gate.priceFirst === true &&
+    gate.deferSpendToGame === true &&
+    (gate.priceRoomStacks ?? 0) > 0 &&
+    !gate.nightOver &&
+    !gate.takeOffRuns &&
+    !gate.level1TalkActive &&
+    !gate.salDealing
+  ) {
+    const firstIdx = buying.queue.findIndex((o) => o.phase === "queued" || o.phase === "waiting");
+    let idx = firstIdx;
+    const ahead: ShopItemId[] = [];
+    while (idx >= 0 && idx < buying.queue.length && buying.queue[idx].paid && buying.queue[idx].phase === "waiting") ahead.push(buying.queue[idx++].itemId);
+    const next = idx >= 0 ? buying.queue[idx] : undefined;
+    if (
+      next &&
+      ahead.length > 0 &&
+      !next.paid &&
+      next.phase === "queued" &&
+      next.paidStacks <= (gate.priceRoomStacks ?? 0) &&
+      wallet !== undefined &&
+      nonPotDollars(wallet, c) - Math.max(0, gate.anteOwedDollars ?? 0) >= next.paidDollars
+    ) {
+      const call = cap ? cap(next.itemId, false, ahead) : { go: [], waits: false };
+      if (!call.waits && call.go.length === 0) {
+        spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
+        next.phase = "taking_payment";
+        next.phaseSinceTick = safeTick;
+        next.paidAhead = true;
+        active = next;
+      }
     }
   }
 

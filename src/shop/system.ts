@@ -35,6 +35,7 @@ import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import { cashSpendOf } from "../scenes/table/cashkept";
+import { priceRoomOf } from "../scenes/table/owed";
 import type { ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
@@ -243,6 +244,11 @@ const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultCon
     // The price before the thing (kit/13-SHOP.md:37; the lead's B8777): the table shows a price as money owed
     // and his hand takes it (salTakesMoney above), so the reach waits for it.
     priceFirst: true,
+    // The walk shared: what his coming touch could still take of a new price, by the table's own count; only
+    // while a price lies owed to his hand and wholly untaken (a walk there is to share). With no price lying an
+    // order is never paid for ahead: MEASURED without this (Dec 16, 2026, seed 1, a press every 300 ticks) each
+    // press was paid for at once, each a take of its own, and the first order's reach began on tick 1623, not 705.
+    priceRoomStacks: owedToSal.some((row) => row.kind === "purchase" && row.take === null && row.takes === 0) ? priceRoomOf(world.things, "Sal") : 0,
     gameMoneySpent,
     gameSpendRefused,
   };

@@ -344,11 +344,15 @@ export class ShopEngine {
    * The cap (src/shop/cap.ts, B813), asked before Sal's reach for an order begins (B851, 1): the orders to
    * go first, or that it waits. With no room read yet nothing stands, so nothing goes and nothing waits.
    */
-  private readonly capOf: ServeCap = (itemId, headHoldsNothing = false) => this.capOn(this.roomThings, itemId, headHoldsNothing);
+  private readonly capOf: ServeCap = (itemId, headHoldsNothing = false, ahead) => this.capOn(this.roomThings, itemId, headHoldsNothing, ahead);
   /** The cap's answer on a list: the room's, or the room's less some things (the take-off asks what its things gone would leave). */
-  private capOn(list: readonly Thing[] | null, itemId: ShopItemId, headHoldsNothing = false): ReturnType<ServeCap> {
+  private capOn(list: readonly Thing[] | null, itemId: ShopItemId, headHoldsNothing = false, ahead?: readonly ShopItemId[]): ReturnType<ServeCap> {
     if (!list) return { go: [], waits: false };
-    return capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, (gone) => {
+    // Orders paid for ahead and not yet handed over (the walk shared, src/shop/buying.ts): their things count as
+    // standing, each order as one by the floor that may not go, the worst they can be for the one asked about.
+    const standing = standingOrders(list, this.roomHead, !headHoldsNothing);
+    const all = ahead && ahead.length > 0 ? [...standing, ...ahead.map((item, i) => ({ uid: `ahead.${i}`, n: Number.MAX_SAFE_INTEGER - ahead.length + i, things: BOUGHT[item]?.count ?? 1, byFloor: true, mayGo: false }))] : standing;
+    return capCallWhy(all, BOUGHT[itemId]?.count ?? 1, (gone) => {
       // The table's choice is a search of the floor: asked again only when a thing has moved, come or gone.
       let sum = 0;
       let count = 0;
