@@ -32,7 +32,13 @@
 //      alone); none of them is drawn leaving from under a stack that is still drawn lying on it; a shared pot's
 //      stamped pieces are the winners' even shares and what cannot be shared stays the pot's (the counts, 3).
 //      A stack that comes back with a hand's steps is in that hand's grip a tick at least (B8455, B8471); the grip
-//      and the free slide after it are printed a stack (GRIP). The nearest bone in the grip is printed, not asked yet.
+//      and the free slide after it are printed a stack (GRIP).
+//      A REAL GRIP AND RELEASE (the lead's B8496, B8498: "Do not count whole returns until with real grip and
+//      release"). A stack that comes back is counted whole only when: it has a hand's steps; it is in the grip two
+//      ticks or more; on every tick of the grip a bone of his hand is within BONE_MOST_M of its middle; it is
+//      carried in the grip (its place on the last tick of it is not its place on the first); and his action lasts to
+//      the let go (it is not cut before it). Printed (WHOLE) with what each one lacks, and asked last, softly, so
+//      that every line above it is still judged in a run where a return is not whole.
 //   5. THE TAIL (B8471). The run's pots and stacks are all judged: the world is stepped past the run's last tick
 //      until they are (LANDED + 400 ticks at most); one still not judged then is red.
 //   The man and the stack are read at the tick the game draws them (the world's tick after the step).
@@ -67,7 +73,7 @@ const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "D
 const BONE_MOST_M = 0.06;
 /** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
 const LANDED = 240;
-type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number }[]; cut?: number };
+type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; cut?: number };
 /** The stacked first deal of a tied hand: the seats of `tied` hold ace to ten in other suits, the others eight high; the rest in a fixed made order. */
 const tiedDeck = (tied: readonly string[]): Card[] => givenDeck(Object.fromEntries(tied.map((seat) => [seat, "top"])));
 /** The hands a made deal may give a seat (GIVE): ace to ten; a pair of sevens; eight high. */
@@ -212,7 +218,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           // A stack that comes back: every tick from the touch on, the hand's part told from the free slide after it.
           if (r.kind === "take_back" && sm && !sm.alone && d && shown >= sm.steps.touch && d.part !== "landed") {
             const b = nearBone(r.man, at, shown);
-            (r.grip ??= []).push({ tick: shown, part: d.part, boneMm: b.mm, holdMm: dist(sm.steps.holdAt(shown), at) * 1000, stepMm: r.last ? dist(at, r.last) * 1000 : 0 });
+            (r.grip ??= []).push({ tick: shown, part: d.part, boneMm: b.mm, holdMm: dist(sm.steps.holdAt(shown), at) * 1000, stepMm: r.last ? dist(at, r.last) * 1000 : 0, at });
             if (typeof t.data.mvCut === "number") r.cut = t.data.mvCut;
           }
           r.last = at;
@@ -348,5 +354,22 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // THE RIDE: Vince's and Donnie's bones at the stack on the touch tick and on every tick it rides.
     expect(rideFar.filter((r) => r.man !== "Sal").map(say), "stacks Vince and Donnie carry with no bone of a hand at them").toEqual([]);
     expect(longStep.map(say), `stacks drawn over ${STEPS.stepMostM * 1000} mm in a tick`).toEqual([]);
+    // A REAL GRIP AND RELEASE for every stack that comes back (B8496, B8498). Asked last and softly: see the head, 4.
+    const lacks = (r: Row): string[] => {
+      const held = (r.grip ?? []).filter((x) => x.part === "rides");
+      const out: string[] = [];
+      if (r.steps !== "hand") return ["no hand's steps"];
+      if (held.length < 2) out.push(`in the grip ${held.length} tick${held.length === 1 ? "" : "s"}`);
+      const far = held.filter((x) => x.boneMm > BONE_MOST_M * 1000 + 0.05);
+      if (far.length > 0) out.push(`no bone within ${BONE_MOST_M * 1000} mm on ${far.length} of ${held.length} ticks of the grip (most ${Math.max(...far.map((x) => x.boneMm)).toFixed(1)} mm)`);
+      if (held.length >= 2 && dist(held[0]!.at, held.at(-1)!.at) <= 0.003) out.push("not carried in the grip");
+      if (r.cut !== undefined && r.cut < r.letGo) out.push(`his action cut +${r.cut - r.sent} before the let go +${r.letGo - r.sent}`);
+      return out;
+    };
+    const returned = all.filter((r) => r.kind === "take_back");
+    const notWhole = returned.map((r) => ({ r, lacks: lacks(r) })).filter((x) => x.lacks.length > 0);
+    console.log(`AWARDRIDE WHOLE: stacks that came back ${returned.length}; with a real grip and release ${returned.length - notWhole.length}; not whole ${notWhole.length}`);
+    for (const x of notWhole.slice(0, SAY)) console.log(`AWARDRIDE NOT WHOLE ${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`);
+    expect.soft(notWhole.map((x) => `${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`), "stacks that come back with no real grip and release").toEqual([]);
   });
 });
