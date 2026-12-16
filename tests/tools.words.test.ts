@@ -4,7 +4,7 @@
 // Pure: no page, no file, no network, no wall-time wait.
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper command
-import { costWords, shapesWords } from "../tools/lib/words.mjs";
+import { costWords, drawnWords, shapesWords } from "../tools/lib/words.mjs";
 
 describe("the words of a still", () => {
   const perSample = { calls: 211, triangles: 123456.4 };
@@ -22,5 +22,15 @@ describe("the words of a still", () => {
     expect(shapesWords({})).toContain("the page named none for this scene");
     expect(costWords(undefined)).toContain("the page gave no count of triangles and draws");
     expect(costWords({ perSample, built: { triangles: 12 } })).toBe("One sample: 123,456 triangles in 211 draws. Built: 12 triangles.");
+  });
+  it("says what the page says is drawn: each man, and the stand-ins by the register and the page's flags (B8065)", () => {
+    const men = { Sal: { drawn: "built", why: "x", set: "rough" }, Vince: { drawn: "stand-in", why: "404 vince-body.rough.glb", set: null }, Donnie: { drawn: "built", why: "y", set: "film" } };
+    const status = { registerKnown: true, registerRows: 1838, registerStandIns: 357, byUnit: { sal: 88, sound: 101 }, flagged: ["a.b", "c.d"], flaggedNotInRegister: ["c.d"], total: 358 };
+    expect(drawnWords(men, status)).toBe(
+      "Men: Sal built (rough), Vince stand-in (404 vince-body.rough.glb), Donnie built (film). Stand-ins: 357 of 1,838 rows of the register are stand-ins (sal 88, sound 101); 2 flagged on this page; 358 in all. 1 flagged on the page and not a stand-in in the register: c.d.",
+    );
+    expect(drawnWords(men, { registerKnown: false, flagged: ["a.b"], flaggedNotInRegister: [], total: 1 })).toContain("the build had no register, so the count is the page's flags alone; 1 flagged on this page; 1 in all.");
+    expect(drawnWords(null, null)).toBe("Men: the page named none for this scene. Stand-ins: the page gave no status for this scene.");
+    expect(drawnWords(undefined, undefined)).toContain("the page gave no status");
   });
 });

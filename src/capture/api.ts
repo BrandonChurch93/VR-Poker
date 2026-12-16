@@ -22,11 +22,13 @@ import { startHeadsetSession, type HeadsetSession } from "./headset";
 import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
-import { assetsOf, builtUnits, manInfoOf, standInUnitsOf, type ManInfo } from "./meninfo";
+import { assetsOf, builtUnits, manInfoOf, registerOf, standInStatusOf, standInUnitsOf, type ManInfo, type StandInStatus } from "./meninfo";
 import { mouthsIn, type Mouth } from "./mouths";
 import { plateBoxesIn, platesIn, type PlateBox } from "./plates";
 import { tierScenes } from "./tierscenes";
 import { builtState } from "../scenes/sal/built";
+import { builtState as builtVinceState } from "../scenes/vince/built";
+import { builtDonnieState } from "../scenes/donnie/built";
 import { menDrawn } from "../scenes/sal/puppet/limit";
 import { gradeNumbers } from "../world";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
@@ -208,6 +210,9 @@ export const createStage = (o: StageOptions) => {
   let mouthsDrawn: Mouth[] | null = null;
   /** What info() says of the men of the scene in use (B208, 4c). */
   let gameMen: Record<string, ManInfo> | null = null;
+  /** The register's totals as the build counted them; null where the build had no register. */
+  const register = registerOf(facts);
+  const standInStatus = (): StandInStatus => standInStatusOf({ units: Object.keys(config.units), register, flagged: gameScene ? gameScene.standIns() : [], men: gameMen });
   /** Live play waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
   let seated = o.mode !== "live";
   /** True once the frozen tick-0 view has been drawn on a live night; cleared on resize or any picture-changing update (B2353 (2)). */
@@ -303,8 +308,16 @@ export const createStage = (o: StageOptions) => {
     async (t: Tier) => {
       const from = night ?? startNight({ preset: defaultGamePreset, seed, mode: engineMode, captions });
       const scene = await buildGameScene(from.engine.systems, from.engine.ctx, t);
-      // The scene's and the puppet's own word of which Sal this build drew, read before another build changes it.
-      return { scene, men: { Sal: manInfoOf(builtState(), menDrawn("Sal")) } };
+      // Each scene's and the puppet's own word of which man this build drew (the built one, or the stand-in his
+      // files fell back to, and why), read before another build changes it. All three men (B8065).
+      return {
+        scene,
+        men: {
+          Sal: manInfoOf(builtState(), menDrawn("Sal")),
+          Vince: manInfoOf(builtVinceState(), menDrawn("Vince")),
+          Donnie: manInfoOf(builtDonnieState(), menDrawn("Donnie")),
+        },
+      };
     },
     (old) => {
       // The scene that is no longer drawn gives back its shapes and its programs; a picture shared with the next scene is loaded again when it is used.
@@ -654,10 +667,21 @@ export const createStage = (o: StageOptions) => {
       return ready;
     },
     /**
-     * What the game's scene in use draws, for the note under the picture (M53): the units whose built shape is
-     * drawn, and how many stand-in parts are flagged. Null with no game's scene.
+     * What the game's scene in use draws, for the note under the picture (M53, B8065). Null with no game's scene.
+     *   built     the men drawn from their built files now (any of "sal", "vince", "donnie"), by info().men;
+     *   fellBack  the men whose files fell back to the stand-in (the reason is in info().men and info().standInStatus);
+     *   flagged   how many parts a code path of this page flagged as a stand-in since it loaded (info().standIns);
+     *   standIns  how many parts are still a stand-in: the register's stand-in rows (parts/PARTS.json, counted by
+     *             the build) and the flagged ids together, an id counted once. With no register in the build it is
+     *             the flags alone and `registerKnown` is false. No count and no name is written here by hand.
+     *   continuing  whether anything is still a stand-in: `standIns` above 0, or a man fell back, or the build
+     *             had no register (B8068); the last two hold it true even when `standIns` is 0.
      */
-    drawn: (): { built: string[]; standIns: number } | null => ((night || worldTake) && gameScene ? { built: builtUnits(gameMen), standIns: gameScene.standIns().length } : null),
+    drawn: (): { built: string[]; fellBack: string[]; flagged: number; standIns: number; registerKnown: boolean; continuing: boolean } | null => {
+      if (!((night || worldTake) && gameScene)) return null;
+      const status = standInStatus();
+      return { built: builtUnits(gameMen), fellBack: status.fellBack.map((f) => f.man), flagged: status.flagged.length, standIns: status.total, registerKnown: status.registerKnown, continuing: status.continuing };
+    },
     info: () => ({
       name: config.name,
       page: night || worldTake ? "game-stand-ins" : "phase0-test",
@@ -672,6 +696,8 @@ export const createStage = (o: StageOptions) => {
       /** The tier the scene in use was built at (B208, 2a), and which Sal it draws and why (B208, 4c). Null with no game's scene. */
       sceneTier: (night || worldTake) && gameScene ? games.currentTier() : null,
       men: (night || worldTake) && gameScene ? gameMen : null,
+      /** What is still a stand-in, from the register and this page's flags (meninfo.ts, `StandInStatus`). Null with no game's scene. */
+      standInStatus: (night || worldTake) && gameScene ? standInStatus() : null,
       samples: config.tiers[tier].samples,
       seed: worldTake ? worldTake.seed : take ? take.seed : seed,
       preset: worldTake ? worldTake.preset : take ? take.preset : preset,

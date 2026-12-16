@@ -1,0 +1,32 @@
+{
+ "what": "gate-night",
+ "mode": "capture",
+ "timed": "the list read",
+ "listRead": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+ "tickHz": 60,
+ "ceilingTicks": 34000,
+ "stuckTicks": 7200,
+ "nights": [
+  {
+   "seed": 1987,
+   "mode": "capture",
+   "ended": false,
+   "ticks": 34000,
+   "seconds": 566.7,
+   "reason": null,
+   "handsPlayed": null,
+   "playerDollars": null,
+   "happenings": 449,
+   "longestQuietTicks": 531,
+   "stuck": false,
+   "cardsWrongAtTick": null,
+   "cardsWrong": null,
+   "cardTicks": 34000,
+   "linesSaid": 169,
+   "linesTwice": [
+    "the once line D2.r04 twice in the night at tick 33686"
+   ],
+   "threw": null
+  }
+ ]
+}
