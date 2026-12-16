@@ -114,6 +114,8 @@ interface Hand extends HandPose {
   squeeze: boolean;
   /** The carried thing was held back on the arm this tick: the pointer asks a place past it (SERVED, below). */
   pastArm: boolean;
+  /** Last pointer motion while carrying cash in this hand; survives a save and replay. */
+  cashMove?: number;
 }
 interface State {
   tick: number;
@@ -846,6 +848,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const manPointed = (world: Readonly<World>): "Donnie" | "Vince" | "Sal" | null => {
     aimedAt(world);
     return aimSeen.man;
+  };
+  // A cash sweep crosses the whole felt before it points at a man. Keep the wrist in while
+  // the pointer travels, then let a deliberate stop over the felt reach the pot as before.
+  // The fan can be flicked across the line, so never brake it early on the way to a fold.
+  const windingUp = (world: Readonly<World>, h: Hand): boolean => {
+    const item = held(world, h);
+    if (!item || !pokerToss(world, item)) return false;
+    if (manPointed(world) !== null) return true;
+    return (item.kind === "stack" || item.kind === "roll") &&
+      (h.cashMove === undefined || s.tick - h.cashMove < STROKE.ticks);
   };
   /** The shortest turn that takes the unit way `a` to the unit way `b`. */
   const qArc = (a: Vec3, b: Vec3): Quat => {
@@ -1619,6 +1631,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.turn = 0;
     h.upWaiting = false;
     h.tookAt = [shape.p[0], shape.p[1], shape.p[2]];
+    delete h.cashMove;
     h.mode = "reach";
     play(h, [
       ...(up ? [{ to: up, ticks: reachTicks(h.p, up.p) }] : []),
@@ -2731,6 +2744,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.yaw = clamp(s.yaw - (event.x - s.x) * ((N.lookYawDegrees * Math.PI) / 180), (-N.lookYawDegrees * Math.PI) / 180, (N.lookYawDegrees * Math.PI) / 180);
         s.pitch = clamp(s.pitch + (event.y - s.y) * ((N.lookPitchDegrees * Math.PI) / 180), (-N.lookPitchDegrees * Math.PI) / 180, (N.lookPitchDegrees * Math.PI) / 180);
       }
+      if ((event.x !== s.x || event.y !== s.y) && h.mode === "carry" && h.holds !== null) {
+        const item = held(world, h);
+        if (item?.kind === "stack" || item?.kind === "roll") h.cashMove = s.tick;
+      }
       s.x = clamp(event.x, -1, 1);
       s.y = clamp(event.y, -1, 1);
     } else if (event.type === "down") {
@@ -3247,7 +3264,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // A THING SAL SERVED, OR CARDS OR CASH CARRIED TOWARD A MAN, STAYS ON THE ARM: the wrist no farther from its shoulder than the arm as drawn,
     // and brought back onto it no faster than a tick's top step (he sits back from a lean with it in his hand)
     h.pastArm = false;
-    if (HOVER.onArm && !BOUND.on && h.mode === "carry" && dist(next, shoulderNow(side, c)) > ARM_FULL_M - 5e-7 && (servedHeld(world, h) || pokerToss(world, held(world, h)))) {
+    if (HOVER.onArm && !BOUND.on && h.mode === "carry" && dist(next, shoulderNow(side, c)) > ARM_FULL_M - 5e-7 &&
+        (servedHeld(world, h) || windingUp(world, h))) {
       const on = onArm(side, next);
       next = dist(on, h.p) <= top + 1e-9 ? on : add(h.p, scale(norm(sub(on, h.p)), top));
       h.pastArm = true;
