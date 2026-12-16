@@ -444,3 +444,8 @@
 - MEASURED on C, both tiers, seeds 1987 (24,200 ticks) and 2 (13,200), his 5 draws, 12 cards, as the page draws: with C's carry 240 carry ticks, 238 over 60 mm from his nearer hold (most 227.3 mm), 11 of 12 cards down after his first fresh card left.
 - First try (go on the tick his draw begins): 338.7 mm in one tick (1987, card.24@23813): the table takes a card with a hand's steps to be down at the touch. Second try (down in 12 ticks): tests/table.fansteps whole night seed 2 red, 41 steps of his cards over 30 degrees a tick. Both withdrawn.
 - Third, in test: down by the same tick as C (deck_pick, step 5), then to the pile at once, no carry. OPEN either way: his nearer hold is 219.6 to 264.6 mm from the card when it goes.
+
+## 5:08 AM Dec 16: Sal's discards, patch on C
+- kit/notes/patches/saldiscard-on-lead-60f96dce.patch: src/scenes/sal/built/discard.ts (new), src/scenes/sal/built/handsteps.ts (2 lines + import), tests/men.saldiscard.test.ts (new).
+- MEASURED on C with it: tests/men.saldiscard 3 pass + 1 todo; tests/table.fansteps 6 pass; 8 neighbour files 47 pass; the sound log is the same list with the rule on and off (seed 1987 to 24,200: 902 events; seed 2 to 30,000: 1,212). Both tiers the same numbers: carried on 0 ticks (was 240, 238 over 60 mm); 0 of 12 cards down after his first fresh card left (was 11); longest step 46.3 mm.
+- OPEN: his nearer hold is 184.7 to 227.3 mm from the card on the tick it goes (todo row). His right hand picking out of his fan is not played.

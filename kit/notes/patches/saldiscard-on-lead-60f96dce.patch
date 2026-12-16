@@ -1,0 +1,327 @@
+diff --git a/src/scenes/sal/built/discard.ts b/src/scenes/sal/built/discard.ts
+new file mode 100644
+index 000000000..4f624a1d4
+--- /dev/null
++++ b/src/scenes/sal/built/discard.ts
+@@ -0,0 +1,45 @@
++// SAL'S OWN DISCARDS IN HIS DRAW (the lead's B8356, B8498, Dec 16, 2026: "address Sal's discarded cards, not
++// the dealer release"). The cards alone: no step of his body, no tick of the game or of his draw is here.
++//
++// The game says his swap on one tick; the table puts what he gives up on its way to the discards under his
++// name on the next, and his action "dealer draws" begins up to three ticks after (handsteps.ts of the table,
++// `stampMen`). With a hand's steps the table has a card of his fan come down to where it lies in his row by
++// the touch (onmove.ts, `drawnOnMove`): so do the cards he keeps, as he lays his fan down for the draw.
++//
++// MEASURED before this file, the lead's 60f96dce, night.first of seeds 1987 (to tick 24,200) and 2 (to
++// 13,200) as the page draws it, both tiers, his 5 draws, 12 cards (tests/men.saldiscard.test.ts reads it
++// again with `DISCARD.thrown` off): his giver named a carry in his left hand from the step it is at the deck
++// (5) to the step it holds the deck up (10). On 238 of the 240 ticks of that carry the card was over 60 mm
++// from his nearer hold (the most 227.3 mm): it went through the air back toward him and then to the pile, and 11
++// of the 12 were down only after his first fresh card had left his hand (51 ticks after his draw began).
++//
++// What it says now: no carry. The card comes down with his fan to the same tick as before (the step his left
++// hand is at the deck: the way down and its turn are not changed) and goes from his row to the pile on that
++// tick, slowing to its place (handsteps.ts, `placeOnMove`). It is down before his first fresh card leaves
++// his hand (../draw.ts: the earliest release is step 10).
++//
++// NOT IN IT, AND OPEN: no hand of his is at the card when it goes from his row (MEASURED, the same nights: his
++// nearer hold is 184.7 to 227.3 mm from it on that tick; a todo row of tests/men.saldiscard). His right hand picking the cards out of his fan (sal.action.swap-cards.1, 47
++// steps) is not played: his draw is 20 steps and its clock is the lead's; an arm that goes to his row is his
++// body's (./man.ts), not this file's.
++//
++// A closed form of the move alone: the same answer on any tick it is asked, with nothing kept.
++import type { HandMove, HandSteps } from "../../table/handsteps";
++
++/** The action of his in which his own discards go (puppet/respond.ts, his own `cards_swapped`). */
++export const DISCARD_ACTION = "dealer draws";
++/** A check's switch (tests/men.saldiscard reads the night with the old carry beside this one); nothing else writes it. */
++export const DISCARD = { thrown: true };
++
++/**
++ * The steps for a card he gives up in his own draw, or null where the move is not one. `downTicks`: the
++ * ticks from the start of his draw by which the card is down from his fan (his giver's: the step of his clip
++ * at which his left hand is at the deck).
++ */
++export const dealerDiscardSteps = (move: Readonly<HandMove>, downTicks: number): HandSteps | null => {
++  if (!DISCARD.thrown || move.seat !== "Sal" || move.kind !== "discard" || move.action !== DISCARD_ACTION || move.thingKind !== "card") return null;
++  if (!Number.isFinite(move.first) || !Number.isFinite(move.actionSince) || !(downTicks >= 0)) return null;
++  const leaves = Math.max(move.first, move.actionSince + Math.round(downTicks));
++  const from = move.from;
++  return { touch: leaves, letGo: leaves, holdAt: () => [from[0], from[1], from[2]] };
++};
+diff --git a/src/scenes/sal/built/handsteps.ts b/src/scenes/sal/built/handsteps.ts
+index 0ce610e3d..77c6acc5d 100644
+--- a/src/scenes/sal/built/handsteps.ts
++++ b/src/scenes/sal/built/handsteps.ts
+@@ -9,6 +9,7 @@ import * as THREE from "three";
+ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+ import type { Vec3 } from "../../../core/world";
+ import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
++import { dealerDiscardSteps } from "./discard";
+ import type { BuiltSal } from "./man";
+ import { HOME_PERFORMANCE, playedFor, stepTicksOf } from "./played";
+ import { makeSalFineGiver } from "./fine";
+@@ -409,6 +410,9 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
+         const touchStep = heldStepOf(keys, (p) => p === "deck_pick");
+         const letGoStep = heldStepOf(keys, (p) => p === "deck_hold");
+         if (touchStep < 0 || letGoStep < touchStep) return null;
++        // His own discards in his draw: down from his fan by the same tick, and no carry after it (./discard.ts; the lead's B8498).
++        const laid = dealerDiscardSteps(move, touchStep * k);
++        if (laid) return laid;
+         return makeSteps(track, "L", move, touchStep, letGoStep);
+       }
+       if (clipName.startsWith("sal.action.ask-for-cards.")) {
+diff --git a/tests/men.saldiscard.test.ts b/tests/men.saldiscard.test.ts
+new file mode 100644
+index 000000000..a70ce4bf1
+--- /dev/null
++++ b/tests/men.saldiscard.test.ts
+@@ -0,0 +1,248 @@
++// SAL'S OWN DISCARDS LEAVE HIS FAN HAND AS HIS DRAW BEGINS AND ARE CARRIED BY NO HAND THAT IS NOT AT THEM
++// (the lead's B8356 and B8498, Dec 16, 2026: "address Sal's discarded cards, not the dealer release").
++// src/scenes/sal/built/discard.ts has the rule. Counted in ticks; nothing waits on wall time.
++//
++// What is read:
++//   1. The rule alone, every count (1 to 3), every card of it, the stamp 0 to 3 ticks before his action: the
++//      card stands, goes on the tick his draw begins, 60 mm a tick at the most, and is down before the step
++//      his first fresh card leaves his hand (src/scenes/sal/draw.ts). The same asked on any tick and in any
++//      order; the same with his draw cut on any later tick. No other move is answered.
++//   2. Both tiers, nights as played (night.first; seed 1987 to tick 24,200: draws of 3, 3 and 2; seed 2 to
++//      13,200: 3 and 1), his body seated and his giver registered, each card read as the page draws it
++//      (table/draw.ts, `carryFan`: the table's place of the move and what is left of its way from his built
++//      hand): where it starts, its longest step, the ticks it is carried and how far from his nearer hold it is
++//      then, the tick it is down against his first fresh card's let go. The same night is read with the rule
++//      off (the carry the lead's 60f96dce had): the men's actions and the game's happenings are the same on
++//      every tick, and the cards lie in the same places at the end.
++// NOT READ: his right hand picking the cards out of his fan (sal.action.swap-cards.1 is not played: his draw
++// is 20 steps and its clock is the lead's); a card in a finger. A headset: UNKNOWN.
++import * as THREE from "three";
++import { describe, expect, it, vi } from "vitest";
++import { startNight } from "../src/capture/worldtake";
++import { config } from "../src/core/config";
++import type { Thing, Vec3, World } from "../src/core/world";
++import { seatThree } from "../src/scenes/men/nightwrists.tool";
++import { DISCARD, DISCARD_ACTION, dealerDiscardSteps } from "../src/scenes/sal/built/discard";
++import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
++import { DRAW_PICK, DRAW_SELF } from "../src/scenes/sal/draw";
++import { ACTIONS } from "../src/scenes/sal/puppet/actions";
++import { fanCardPose, rideWayPose, rowCardPose, salFanHoldAt, wayFromOf } from "../src/scenes/table/cards";
++import { placeOnMove, STEPS, type HandMove } from "../src/scenes/table/handsteps";
++import { placeOf, rowPlace, TABLE } from "../src/scenes/table/layout";
++import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
++import { readTheList } from "../src/sound/testing/listread";
++
++vi.setConfig({ testTimeout: 1_500_000 });
++const HZ = config.clock.tickHz;
++const K = HZ / config.clock.puppetStepHz;
++const dist = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
++const mm = (m: number) => (m * 1000).toFixed(1);
++/** The step of his draw at which his left hand is at the deck (src/scenes/sal/draw.ts), in ticks: his giver gives it to the rule. */
++const DOWN = DRAW_PICK * K;
++
++describe("Sal's own discards", () => {
++  it("the rule alone: every count and card, any tick, any order, any cut", () => {
++    const since = 240;
++    const pile = placeOf("discards").parts;
++    let moves = 0, stepMost = 0, downLatest = 0, cutStepMost = 0;
++    for (let count = 1; count <= config.game.maxSwap; count++) {
++      const variant = ACTIONS[DISCARD_ACTION]!.variantOf!([count]);
++      const release = DRAW_SELF[variant]!.releases[0]!;
++      for (let nth = 0; nth < count; nth++) for (const before of [0, 1, 2, 3]) {
++        const row = rowPlace("Sal", nth);
++        const spot = pile[nth % pile.length]!;
++        const move: HandMove = {
++          seat: "Sal", kind: "discard", thing: "card." + nth, thingKind: "card", first: since - before, nth, of: count,
++          from: [row[0], TABLE.feltY + 0.002, row[1]], to: [spot.at[0], TABLE.feltY + 0.002, spot.at[1]],
++          action: DISCARD_ACTION, variant, actionSince: since, cutAt: null,
++        };
++        const steps = dealerDiscardSteps(move, DOWN)!;
++        const goes = since + DOWN;
++        expect(steps.touch).toBe(goes);
++        expect(steps.letGo).toBe(goes);
++        expect(dist(steps.holdAt(goes), move.from)).toBeLessThanOrEqual(STEPS.touchMostM);
++        // In order, then last to first with fresh steps: the same places.
++        const inOrder: Vec3[] = [];
++        let down = -1;
++        for (let tick = move.first; tick <= since + 20 * K; tick++) {
++          const at = placeOnMove(move, steps, tick, HZ);
++          if (tick < goes) expect(at.part).toBe("stands");
++          if (tick > goes && down < 0) expect(at.part === "goes" || at.part === "landed").toBe(true);
++          if (at.part === "landed" && down < 0) down = tick;
++          if (inOrder.length) stepMost = Math.max(stepMost, dist(at.p, inOrder[inOrder.length - 1]!));
++          inOrder.push(at.p);
++        }
++        expect(down).toBeGreaterThan(goes);
++        expect(down).toBeLessThan(since + release * K);
++        downLatest = Math.max(downLatest, down - since);
++        expect(dist(inOrder[inOrder.length - 1]!, move.to)).toBeLessThan(1e-9);
++        for (let tick = since + 20 * K; tick >= move.first; tick--) {
++          expect(dist(placeOnMove(move, dealerDiscardSteps(move, DOWN)!, tick, HZ).p, inOrder[tick - move.first]!)).toBeLessThan(1e-12);
++        }
++        // His draw cut on the tick it goes or after: nothing is in his hand to drop, so the same places.
++        for (const cutAt of [goes, goes + 1, since + 5 * K, since + 9 * K]) {
++          const cut = { ...move, cutAt };
++          for (let tick = move.first; tick <= since + 20 * K; tick += 3) {
++            expect(dist(placeOnMove(cut, dealerDiscardSteps(cut, DOWN)!, tick, HZ).p, inOrder[tick - move.first]!)).toBeLessThan(1e-12);
++          }
++        }
++        // Cut before it goes: it goes alone from where it lies on that tick (the table's rule), and comes to the pile.
++        for (const cutAt of [since + 1, since + K, goes - 1]) {
++          const cut = { ...move, cutAt };
++          let was: Vec3 | null = null, part = "";
++          for (let tick = move.first; tick <= since + 30 * K; tick++) {
++            const at = placeOnMove(cut, dealerDiscardSteps(cut, DOWN)!, tick, HZ);
++            if (tick < cutAt) expect(at.part).toBe("stands");
++            if (was) cutStepMost = Math.max(cutStepMost, dist(at.p, was));
++            was = at.p;
++            part = at.part;
++          }
++          expect(part).toBe("landed");
++          expect(dist(was!, move.to)).toBeLessThan(1e-9);
++        }
++        moves++;
++      }
++    }
++    // No other move is answered: another man's, another kind, another action of his, a thing that is no card.
++    const one: HandMove = { seat: "Sal", kind: "discard", thing: "card.1", thingKind: "card", first: 10, nth: 0, of: 1, from: [0, 0.74, -0.25], to: [0.14, 0.74, -0.2], action: DISCARD_ACTION, variant: 0, actionSince: 12, cutAt: null };
++    expect(dealerDiscardSteps(one, DOWN)).not.toBeNull();
++    expect(dealerDiscardSteps({ ...one, seat: "Vince" }, DOWN)).toBeNull();
++    expect(dealerDiscardSteps({ ...one, kind: "deal" }, DOWN)).toBeNull();
++    expect(dealerDiscardSteps({ ...one, action: "ask for cards" }, DOWN)).toBeNull();
++    expect(dealerDiscardSteps({ ...one, action: "idle" }, DOWN)).toBeNull();
++    expect(dealerDiscardSteps({ ...one, thingKind: "stack" }, DOWN)).toBeNull();
++    console.log(`MEASURED the rule alone: ${moves} moves (counts 1 to 3, each card, the stamp 0 to 3 ticks before): longest step ${mm(stepMost)} mm (cut before it goes: ${mm(cutStepMost)} mm); down ${downLatest} ticks after his draw begins at the latest (his first fresh card leaves at step 10, 12 or 14: ${10 * K}, ${12 * K}, ${14 * K} ticks).`);
++    expect(moves).toBe(24);
++    expect(stepMost).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
++    expect(cutStepMost).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
++  });
++
++  interface Read { keys: string[]; cards: number; draws: Map<number, number>; startMost: number; stepMost: number; stepAt: string; carried: number; carriedFar: number; carriedMost: number; downLate: number; downLatest: number; other: number; goGapLeast: number; goGapMost: number; cutEarly: number; end: string }
++
++  // OPEN, and not this file's to close by a number: MEASURED below, his nearer hold is 184.7 to 227.3 mm from the card
++  // on the tick it goes from his row. His arm is his body's (src/scenes/sal/built/man.ts); his swap's own
++  // performance (sal.action.swap-cards.1, 47 steps) needs more than the 20 steps of his draw.
++  it.todo("a hand of his is within 60 mm of each card he gives up on the tick it goes (as drawn, both tiers)");
++
++  for (const tier of ["rough", "film"] as const) {
++    it(`${tier}: nights as played, as the page draws his discards: down from his fan, carried on no tick, 60 mm a tick, down before his first fresh card leaves, and the night is the same night`, async () => {
++      await readTheList();
++      const seated = await seatThree(tier);
++      const sal = seated.men.Sal as unknown as { drawAt(w: World, tick: number): unknown; root: THREE.Object3D; body: { holds: Record<"L" | "R", THREE.Object3D> } };
++      const off = registerSalHandSteps(sal as never, config);
++      const v = new THREE.Vector3();
++      const holdOf = (world: World, tick: number, side: "L" | "R"): Vec3 => {
++        sal.drawAt(world, tick);
++        sal.root.updateMatrixWorld(true);
++        sal.body.holds[side].getWorldPosition(v);
++        return [v.x, v.y, v.z];
++      };
++      const lying = rowCardPose("Sal", 0, false).q;
++      const key = (w: World): string => `${(["Sal", "Vince", "Donnie"] as const).map((m) => `${w.men[m].action}@${w.men[m].actionSince}`).join("|")}|${w.game.happenings.length}`;
++      const read = (seed: number, ticks: number): Read => {
++        const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
++        const world = night.engine.world as World;
++        const r: Read = { keys: [], cards: 0, draws: new Map(), startMost: 0, stepMost: 0, stepAt: "", carried: 0, carriedFar: 0, carriedMost: 0, downLate: 0, downLatest: 0, other: 0, goGapLeast: Infinity, goGapMost: 0, cutEarly: 0, end: "" };
++        // A discard of his in the air: its id and first tick, where it was drawn last, his left hold as it left.
++        const live = new Map<string, { t: Thing; was: Vec3 | null; then: Vec3 | null; since: number }>();
++        for (let n = 0; n < ticks; n++) {
++          night.engine.step(1);
++          r.keys.push(key(world));
++          const tick = world.tick;
++          const list = world.things.list as Thing[];
++          for (const t of list) {
++            if (!t || t.kind !== "card" || !t.data || t.data.mvSeat !== "Sal" || t.data.mvKind !== "discard") continue;
++            const id = `${t.id}@${String(t.data.mvFirst)}`;
++            if (!live.has(id) && tick - Number(t.data.mvFirst) <= 1) live.set(id, { t, was: null, then: null, since: -1 });
++          }
++          for (const [id, c] of live) {
++            const t = c.t;
++            const base = drawnOnMove(world, t, tick);
++            // No steps yet: the stamp waits for his action (the table's `stampMen`), and the card is drawn where it stands.
++            const sm = stepsOnMove(list, t);
++            if (t.data.mvKind !== "discard" || tick - Number(t.data.mvFirst) > 30 * K) { live.delete(id); continue; }
++            if (t.data.mvAction !== undefined && t.data.mvAction !== DISCARD_ACTION) { r.other++; live.delete(id); continue; }
++            if (base) {
++            // As the page draws it (table/draw.ts, carryFan): the move's place, and what is left of its way from his built hand.
++            const from = wayFromOf(t);
++            let at: Vec3 = [base.p[0], base.p[1], base.p[2]];
++            if (from) {
++              if (!c.then) c.then = holdOf(world, from.at ?? tick, "L");
++              const inHand = fanCardPose(salFanHoldAt(c.then), from.i, from.n);
++              at = rideWayPose({ p: base.p, q: base.q }, inHand, from.hand, base.way ?? 0, lying, false, list).p;
++              if (!c.was) { r.cards++; r.startMost = Math.max(r.startMost, dist(at, inHand.p)); }
++            } else if (!c.was) r.cards++;
++            if (c.was) {
++              const step = dist(at, c.was);
++              if (step > r.stepMost) { r.stepMost = step; r.stepAt = `seed ${seed} ${t.id}@${tick}`; }
++            }
++            c.was = at;
++            }
++            if (sm && typeof t.data.mvSince === "number" && !sm.alone) {
++              c.since = t.data.mvSince;
++              const part = placeOnMove(sm.move, sm.steps, tick, HZ).part;
++              // The tick it goes from where it lies: how far his nearer hold is from it, as drawn. A measure, no bar.
++              if (tick === sm.steps.letGo && c.was) {
++                const gap = Math.min(dist(c.was, holdOf(world, tick, "L")), dist(c.was, holdOf(world, tick, "R")));
++                r.goGapLeast = Math.min(r.goGapLeast, gap);
++                r.goGapMost = Math.max(r.goGapMost, gap);
++                if (sm.move.cutAt !== null && sm.move.cutAt < sm.steps.touch) r.cutEarly++;
++              }
++              // Carried: it rides his hold on a tick after the touch.
++              if (part === "rides" && tick > sm.steps.touch && c.was) {
++                const at = c.was;
++                r.carried++;
++                const gap = Math.min(dist(at, holdOf(world, tick, "L")), dist(at, holdOf(world, tick, "R")));
++                r.carriedMost = Math.max(r.carriedMost, gap);
++                if (gap > 0.06) r.carriedFar++;
++              }
++              if (part === "landed") {
++                // His first fresh card of this draw: the tick it leaves his hand.
++                let fresh = Infinity;
++                for (const d of list) {
++                  if (!d || d.kind !== "card" || d.data?.mvSeat !== "Sal" || d.data.mvKind !== "deal" || d.data.mvSince !== c.since) continue;
++                  const ds = stepsOnMove(list, d);
++                  if (ds && !ds.alone) fresh = Math.min(fresh, ds.steps.letGo);
++                }
++                r.draws.set(c.since, (r.draws.get(c.since) ?? 0) + 1);
++                r.downLatest = Math.max(r.downLatest, tick - c.since);
++                if (!(tick < fresh)) r.downLate++;
++                live.delete(id);
++              }
++            }
++          }
++        }
++        r.end = list2(world);
++        return r;
++      };
++      const list2 = (world: World): string => (world.things.list as Thing[]).filter((t) => t && t.kind === "card" && !t.data.path).map((t) => `${t.id}:${String(t.data.spot)}:${t.p.map((x) => x.toFixed(4)).join(",")}`).join(" ");
++      try {
++        for (const [seed, ticks, counts] of [[1987, 24_200, [3, 3, 2]], [2, 13_200, [3, 1]]] as const) {
++          DISCARD.thrown = false;
++          const old = read(seed, ticks);
++          DISCARD.thrown = true;
++          const now = read(seed, ticks);
++          console.log(`MEASURED ${tier}, night.first seed ${seed}, ${ticks} ticks, as the page draws: his draws' discards ${[...now.draws.values()].join(", ")} (${now.cards} cards). ` +
++            `NOW: from his fan in his hand ${mm(now.startMost)} mm at the most on the first tick drawn; longest step ${mm(now.stepMost)} mm (${now.stepAt}); carried on ${now.carried} ticks; his nearer hold ${mm(now.goGapLeast)} to ${mm(now.goGapMost)} mm from the card on the tick it goes (OPEN: no hand is at it); his draw cut before it goes on ${now.cutEarly}; down ${now.downLatest} ticks after his draw begins at the latest, ${now.downLate} after his first fresh card left. ` +
++            `WITH THE RULE OFF (60f96dce): longest step ${mm(old.stepMost)} mm; carried on ${old.carried} ticks, ${old.carriedFar} of them over 60 mm from his nearer hold (the most ${mm(old.carriedMost)} mm); down ${old.downLatest} ticks after at the latest, ${old.downLate} after his first fresh card left.`);
++          expect([...now.draws.values()]).toEqual([...counts]);
++          expect(now.cards).toBe(counts.reduce((a: number, b: number) => a + b, 0));
++          expect(now.other).toBe(0);
++          expect(now.carried).toBe(0);
++          expect(now.downLate).toBe(0);
++          expect(now.stepMost, now.stepAt).toBeLessThanOrEqual(0.06);
++          // The same night: the men's actions and the game's happenings on every tick, the cards at rest at the end.
++          expect(now.keys.length).toBe(old.keys.length);
++          let unlike = -1;
++          for (let i = 0; i < now.keys.length && unlike < 0; i++) if (now.keys[i] !== old.keys[i]) unlike = i;
++          expect(unlike).toBe(-1);
++          expect(now.end).toBe(old.end);
++        }
++      } finally {
++        DISCARD.thrown = true;
++        off();
++        seated.leave();
++      }
++    });
++  }
++});
