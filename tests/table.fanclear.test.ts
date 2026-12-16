@@ -34,6 +34,10 @@
 //      a card of his was in his glass on its way (MEASURED on 91d7820b: 12 and 11 card-ticks in the night, to
 //      8.35 mm): no card is over 1 mm in his glass at any of 36 places; a tick's step is 58 mm at the most;
 //      on the way up none comes down.
+//  14. Vince's five cards with his hand where the drawer had it on the twelfth tick of a show of his (the
+//      night of seed 5, tick 25868; the lead's B8664), laid face up and face down: no card is over 1 mm in his
+//      glass at any of 36 places; a tick's step is 58 mm at the most; on the way up none comes down. (His own
+//      five had landed a tick before: no night of the 15 read had a card of his DRAWN in his glass.)
 //   Row 6 reads the cards of row 7 too, as drawn, on to tick 27,000 (Vince's first fold with his glass standing).
 //   Row 6 asks Sal's and Donnie's cards on a way against their own glass too (the lead's B8598, Dec 16, 2026:
 //   until then they were printed and not asked, and one of Sal's was 1.7 mm in his glass at tick 26232).
@@ -119,12 +123,12 @@ const far = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a
 
 interface Way { inside: string[]; deepest: number; longest: number; lift: number; ends: number }
 /** One card's way read at PLACES places: what it is in, its longest tick's step, its most lift over the straight way. */
-const readWay = (row: Pose, inHand: Pose, things: readonly Thing[] | undefined, name: string): Way => {
+const readWay = (row: Pose, inHand: Pose, things: readonly Thing[] | undefined, name: string, open = false): Way => {
   const out: Way = { inside: [], deepest: 0, longest: 0, lift: 0, ends: 0 };
   const at: Vec3[] = [];
   for (let k = 0; k <= PLACES; k++) {
     const s = k / PLACES;
-    const pose = things ? fanWayPose(row, inHand, s, inHand.p, false, things) : fanWayPose(row, inHand, s, inHand.p, false);
+    const pose = things ? fanWayPose(row, inHand, s, inHand.p, open, things) : fanWayPose(row, inHand, s, inHand.p, open);
     at.push(pose.p);
     out.lift = Math.max(out.lift, pose.p[1] - (row.p[1] + (inHand.p[1] - row.p[1]) * s));
     // The ends are the row's and the hand's: where the hand holds the card is the hand's.
@@ -167,6 +171,25 @@ const SAL_HANDS: { tick: number; p: Vec3[] }[] = [
   { tick: 12264, p: [[0.3426, 0.90131, -0.55177], [0.32889, 0.9057, -0.54761], [0.31437, 0.90731, -0.54423], [0.29964, 0.90608, -0.54179], [0.28526, 0.90208, -0.54039]] },
   { tick: 26232, p: [[0.36471, 0.8986, -0.54242], [0.35099, 0.90299, -0.53826], [0.33648, 0.9046, -0.53489], [0.32174, 0.90337, -0.53244], [0.30737, 0.89937, -0.53104]] },
 ];
+/**
+ * Vince's five cards in his hand as the drawer had them (draw.ts, carryFan: the `inHand` it gives `fanWayPose`),
+ * MEASURED on 51a193449b5a, the night of seed 5, rough, the three men built, tick 25868: the twelfth tick of his
+ * "show his cards" #2, his left hold at -394, 890, -206 mm (the lead's B8664, Dec 16, 2026). His five were laid
+ * face up from the first tick of it and had landed the tick before: this is the hand a card laid a tick or two
+ * later would have come from. The way of his slot 1 (card.9) from that hand, face up, was 6.2 mm in his glass
+ * at 7 of 36 (nothing was drawn in the glass: the card was down).
+ */
+const VINCE_SHOWN: { tick: number; p: Vec3[]; q: Quat[] } = {
+  tick: 25868,
+  p: [[-0.46403, 0.8929, -0.25926], [-0.47213, 0.88984, -0.24703], [-0.47768, 0.88727, -0.23334], [-0.48043, 0.88527, -0.21874], [-0.48028, 0.8839, -0.20382]],
+  q: [
+    [0.41723, 0.02222, 0.90188, -0.10976],
+    [0.50518, 0.03306, 0.85572, -0.10699],
+    [0.58809, 0.04358, 0.80101, -0.10315],
+    [0.66512, 0.05366, 0.73829, -0.09829],
+    [0.7355, 0.0632, 0.66821, -0.09244],
+  ],
+};
 const vinceGlass = (): Thing => {
   const at = placeOf("glass.Vince").at;
   return standing("glass.Vince", "glass", at[0], at[1]);
@@ -551,6 +574,63 @@ describe("a man's card between his row and his hand goes over what stands on its
     expect(ends, "how far the ends are from the row's place and the hand's, metres").toBeLessThan(1e-9);
     expect(down, "places where a card on its way up is lower than the place before").toEqual([]);
   });
+
+  it("14. Vince's five cards and his glass, his hand where it was drawn as he shows them, laid face up and face down: none is in it on the way, a tick's step is 58 mm at the most, on the way up none comes down", () => {
+    const glass = vinceGlass();
+    const before: string[] = [];
+    const inside: string[] = [];
+    const down: string[] = [];
+    let deepest = -Infinity;
+    let longest = 0;
+    let lift = 0;
+    let ends = 0;
+    for (const open of [false, true]) {
+      for (let slot = 0; slot < 5; slot++) {
+        const name = `tick ${VINCE_SHOWN.tick} slot ${slot} face ${open ? "up" : "down"}`;
+        const row = rowCardPose("Vince", slot, open);
+        const inHand: Pose = { p: VINCE_SHOWN.p[slot]!, q: qUnit(VINCE_SHOWN.q[slot]!) };
+        for (let k = 1; k < PLACES; k++) {
+          const straight = fanWayPose(row, inHand, k / PLACES, inHand.p, open);
+          if (deepIn(pointsOf(straight.p, straight.q), glass) > INSIDE_M) before.push(`${name} at ${k}`);
+          const pose = fanWayPose(row, inHand, k / PLACES, inHand.p, open, [glass]);
+          deepest = Math.max(deepest, deepIn(pointsOf(pose.p, pose.q), glass));
+        }
+        const way = readWay(row, inHand, [glass], name, open);
+        inside.push(...way.inside);
+        longest = Math.max(longest, way.longest);
+        lift = Math.max(lift, way.lift);
+        ends = Math.max(ends, way.ends);
+        let was = -Infinity;
+        for (let k = 0; k <= PLACES * 4; k++) {
+          const y = fanWayPose(row, inHand, k / (PLACES * 4), inHand.p, open, [glass]).p[1];
+          if (y < was - 1e-9) down.push(`${name} at ${k} of ${PLACES * 4}: ${((was - y) * 1000).toFixed(3)} mm down`);
+          was = y;
+        }
+      }
+    }
+    console.log(
+      `MEASURED Vince's five cards, row to his hand as drawn on tick ${VINCE_SHOWN.tick} of the night of seed 5 (rough, the three men built: "show his cards" #2, its twelfth tick), face down and face up, his glass at its place, ${PLACES - 1} places of each way: on the straight way ${before.length} places in the glass; on the way over ${inside.length}, the nearest ${(-deepest * 1000).toFixed(1)} mm clear of it; the longest step of a tick ${(longest * 1000).toFixed(1)} mm (the bar ${STEP_MOST_M * 1000}); the most lift ${(lift * 1000).toFixed(1)} mm; places where a card comes down on its way up ${down.length}. SEEN FAILING on 51a193449b5a: slot 1 face up 6.2 mm in the glass at 7 of ${PLACES}.`,
+    );
+    expect(before.length, "the straight way goes through the glass (the case is the one asked)").toBeGreaterThan(0);
+    expect(inside, "places of a card in the glass on its way").toEqual([]);
+    expect(longest, "the longest step of a tick, metres").toBeLessThanOrEqual(STEP_MOST_M);
+    expect(ends, "how far the ends are from the row's place and the hand's, metres").toBeLessThan(1e-9);
+    expect(down, "places where a card on its way up is lower than the place before").toEqual([]);
+  });
+
+  // NOT A PASS, AND NOT SEEN IN A NIGHT (the lead's B8664: "which are real vs hypothetical"). MEASURED on
+  // 51a193449b5a with Vince's body built (rough), every step of his 38 performances played alone: on 15 steps
+  // of each of his three sips his glass stands (he has not taken it yet, or has set it down) and some card of
+  // his five would be over 1 mm in it on its way, the deepest 34.1 mm; no step of his other 35 performances
+  // has one. His left hold goes up and back with him in a sip (to x -581, y 962, z -272 mm): on steps 5 and
+  // 10 of sip #3 his slots 0 and 1 are 488 to 503 mm from their places in his row (slot 0 32.8 mm in at step
+  // 10). 504 mm is all that nine steps of 56 mm allow, so the way has next to no length to go over the glass
+  // with and is drawn tight, through it. In the nights of seeds 1 to 40 and 1987 (27,000 ticks each, the game
+  // alone) he sipped 83 times and no way of a card of his began in a sip; Donnie sipped 174 times and took
+  // his row up in a sip 3 times (seeds 15, 19, 29; no step of Donnie's has a way in his glass). So it can
+  // happen in kind and has not been seen for Vince. No way within 56 mm a tick clears it: what would is not
+  // this file's to choose (when a man may take his cards up, or where his hand is then).
+  it.todo("15. a way begun while Vince's left hand is where a sip of his has it with his glass standing: 488 to 503 mm of straight way, to 34.1 mm in his glass");
 });
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");

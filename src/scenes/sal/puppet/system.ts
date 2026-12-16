@@ -1116,7 +1116,16 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     if (me === "Sal" && !taking && !s.catchMotion && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0 && !world.shop?.serve && s.action !== "serve" && (s.action === "idle" || T >= s.actionUntil)) {
       const row = (world.things.owed ?? []).find((r) => r.hand === me && r.stacks > 0);
-      if (row && row.aim && row.take === null && T > row.usedAct) {
+      // A PRICE THAT THE NEXT ORDER'S JOINS WAITS (the lead's B8724; asked by the shop's builder): while the shop
+      // says so (`world.shop.priceJoins`, written only by the shop) he begins no take of a price, so the two go
+      // in one touch (the table's batch, owed.ts). The row, its order among the rows and its stacks are not
+      // touched: the oldest row is still the one taken, when he takes. A fine is never held: its own take is
+      // not, and no price waits while a fine lies owed to anyone (it would stand before or behind it in the order).
+      const priceWaits =
+        row?.kind === "purchase" &&
+        (world.shop as { priceJoins?: boolean } | undefined)?.priceJoins === true &&
+        !(world.things.owed ?? []).some((r) => r.kind === "fine" && r.stacks > 0);
+      if (row && row.aim && row.take === null && T > row.usedAct && !priceWaits) {
         const fr = frameOf(me, ctx.config);
         const top = row.aim.at;
         if (fineBendOf(fineOwn(top, fr.seat as Vec3, fr.f as Vec3)) !== null) {

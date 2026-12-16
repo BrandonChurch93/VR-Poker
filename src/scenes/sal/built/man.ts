@@ -38,6 +38,7 @@ import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
+import { rollBreakIn, rollBreakLeanAt, rollBreakPlanAt } from "./rollbreak";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
@@ -2482,7 +2483,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // 1b'. The extra he slides back (./slideback.ts, B5.01): where no serve and no take-off has him, his hand
       // goes to the stacks the table sends back under his name. From the stamps and the tick alone.
       if (!servePlan && leanRad <= 0) {
-        const back = slideBackIn(worldThings, safeTick);
+        const slid = slideBackIn(worldThings, safeTick);
+        // A roll of the player's he breaks (./rollbreak.ts): the same rig and the same rules, another way of the hold.
+        const broke = slid ? null : rollBreakIn(worldThings, safeTick);
+        const back = slid ?? broke;
         if (back) {
           body.holds.L.getWorldPosition(restHoldV);
           const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
@@ -2495,8 +2499,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           const restShoulders = serveRig.measureRestShoulders();
           if (cL) cL.quaternion.copy(_slideCollarQ);
           if (cR) cR.quaternion.copy(_slideCollarQ2);
-          leanRad = slideBackLeanAt(back, safeTick, restShoulders, serveRig.palmReachM, s);
-          servePlan = slideBackPlanAt(back, safeTick, { L: holdL, R: holdR }, leanRad, s);
+          leanRad = broke ? rollBreakLeanAt(broke, safeTick, restShoulders, serveRig.palmReachM, s) : slideBackLeanAt(back, safeTick, restShoulders, serveRig.palmReachM, s);
+          servePlan = broke ? rollBreakPlanAt(broke, safeTick, { L: holdL, R: holdR }, leanRad, s) : slideBackPlanAt(back, safeTick, { L: holdL, R: holdR }, leanRad, s);
           isSlidePlan = servePlan !== null;
           slideMend = isSlidePlan ? slideBackMendAt(back, safeTick, s) : 0;
           // His other arm: toward its rest in his idle by the plan's own weight, so it plays no part of the
