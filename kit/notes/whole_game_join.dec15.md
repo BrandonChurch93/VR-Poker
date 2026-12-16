@@ -393,3 +393,8 @@
 - MEASURED: stage scratch/joiner-stage-next f6f628c4d4af (on 34441c2ae44e). On b36a6909d + patch: men.salslideback 4 of 4, men.storyphysical 8 passed 1 todo, 7 neighbour files 59 passed, tsc 0 lines.
 - MEASURED: the men.test red of the 2:13 note was the older base c6cb36aeb5 with my copy on it; it passes on the stage tip and on b36a6909d with B5.01. scene.sal.head-takeoff film row is red the same at the stage's parent in my sparse tree (8 ticks, 10.8 mm).
 - STATED: H1.14 is the lead's (B8368). Next: A12.04 with hands.jacket.vince as one right-hand move. A real headset is UNKNOWN.
+
+## 2:47 AM Dec 16: B5.01 left arm (B8391) on the stage 42b876e73262, patch v2 sent on b36a6909d604
+- MEASURED seed 1, rough and film, by the hands' own push: left wrist bone longest step 24.0 mm a tick, 1.3 mm of movement touch to let go; nearest left-hand bone 7.4 mm outside the glass's wall (bones, not skin); right hand as before (24.2 mm, 9.3 mm, 53.7 mm).
+- MEASURED: men.salslideback 5 of 5 on the lead's tip and on the stage; neighbours pass but scene.sal.serve row 7 (red before too).
+- STATED: A12.04 is scoped to the real refill; hands.jacket.vince is the lead's. Skin against the glass UNKNOWN; a real headset UNKNOWN.
