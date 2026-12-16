@@ -815,6 +815,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const ownFaults: string[] = [];
     const ownPairsGrip: string[] = [];
     const ownPairsFree: string[] = [];
+    let ownPairsRead = 0, ownPairsOver = 0;
     {
       const worth = Math.round(config.game.rollValue / config.game.stackValue);
       const rollSize = kindOf("roll").size, stackSize = kindOf("stack").size;
@@ -879,14 +880,17 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           for (let a = 0; a < row.length; a++) for (let c = a + 1; c < row.length; c++) {
             const A = row[a]!, B = row[c]!;
             const deep = stackSize[1] - Math.abs(A.at[1] - B.at[1]);
-            if (deep <= 1e-6 || !stacksMeet(A.at[0], A.at[2], A.yaw, B.at[0], B.at[2], B.yaw)) continue;
+            ownPairsRead++;
+            const meet = stacksMeet(A.at[0], A.at[2], A.yaw, B.at[0], B.at[2], B.yaw);
+            if (meet && deep <= 1e-6) ownPairsOver++;
+            if (deep <= 1e-6 || !meet) continue;
             const line = `${tag}: ${A.id.replace("stack.", "")}/${B.id.replace("stack.", "")} +${t - own} ${A.part}/${B.part} ${(deep * 1000).toFixed(1)} mm deep`;
             (A.part === "rides" && B.part === "rides" ? ownPairsGrip : ownPairsFree).push(line);
           }
         }
         console.log(`AWARDRIDE OWN BREAK EXCHANGE ${roll.id} (${tag}): owner ${String(roll.owner)}; action written "${roll.act}" from +${wrote - own}; stacks out of his hand ${outE.length} for a roll worth ${worth}; the roll shown to +${rollLast - own}, the stacks from +${outFirst - own}, both on ${both.length} ticks, neither on ${Number.isFinite(gap) ? gap : "-"}; the roll off its place on ${moved.length} ticks; pieces read ${mine.length} over ${OWN_TICKS} ticks`);
       }
-      console.log(`AWARDRIDE OWN BREAK PAIRS: stack-pair ticks one in another among the stacks of one own break: both riding in his grip ${ownPairsGrip.length} (the hand's, printed)${ownPairsGrip.length ? `: ${ownPairsGrip.slice(0, 6).join("; ")}` : ""}; AFTER A LET GO OR BEFORE A TOUCH ${ownPairsFree.length} (the table's, asked)${ownPairsFree.length ? `: ${ownPairsFree.slice(0, 12).join("; ")}` : ""}`);
+      console.log(`AWARDRIDE OWN BREAK PAIRS: stack-pair ticks read ${ownPairsRead} (both shown), of them one over another a stack's height or more apart ${ownPairsOver}; one in another among the stacks of one own break: both riding in his grip ${ownPairsGrip.length} (the hand's, printed)${ownPairsGrip.length ? `: ${ownPairsGrip.slice(0, 6).join("; ")}` : ""}; AFTER A LET GO OR BEFORE A TOUCH ${ownPairsFree.length} (the table's, asked)${ownPairsFree.length ? `: ${ownPairsFree.slice(0, 12).join("; ")}` : ""}`);
       console.log(`AWARDRIDE OWN BREAK EXCHANGES: own breaks with the table's mark judged ${breaks.length}${breaks.length === 0 ? " (NOTHING WAS JUDGED: no reach registered an own break in this run; that is no pass)" : ""}; faults ${ownFaults.length}${ownFaults.length ? `: ${ownFaults.join(" | ")}` : ""}`);
     }
     expect.soft(ownFaults, "a man's own break with the table's mark that is not the owner's own stationary, exact exchange (B9160)").toEqual([]);
