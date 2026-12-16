@@ -267,6 +267,8 @@ export interface Before {
 }
 
 export interface ManState {
+  /** This step's drawn contact points in room metres. No point for an absent prop. */
+  own?: { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
   action: string;
   variant: number;
@@ -785,6 +787,10 @@ export interface ShopCardFace {
 
 /** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
+  /** One pulse per bang, absent the rest of the night. The table applies it on its next step. */
+  jolt?: { p: Vec3; reachM: number; mps: number }[];
+  /** The player's cigar, independent of Sal's: the table and the room read this same state. */
+  cigar?: { thing: string; cut: boolean; lit: boolean; litTick: number | null; drawTick: number | null } | null;
   cardOpen: boolean;
   card: ShopCardFace;
   /** The things bought this night, in order: each with its order's name and the tick its slide ended. */
