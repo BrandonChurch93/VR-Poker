@@ -18,16 +18,23 @@
 //     is the player's or no man's) or `pour.for` (`on` the man whose glass it is); and one `pour.overfill` a
 //     pour, on the tick that glass first runs over. A pour is over when the vessel has let nothing go for
 //     `POUR.gapSeconds` or the stream goes into another glass.
+//   AT THE PLAYER'S MOUTH: what leaves a vessel in his hand while its mouth is within `POUR.atMouthM` of his
+//     own (`mouthOf`, peanut.ts) is drunk: nothing falls, nothing is wet. One row a visit to his mouth, on the
+//     first tick drink goes in: `sip` (a glass), `drink.bottle` (the whiskey bottle), `beer.drink` (a beer),
+//     `on` "You", `at` his mouth. A visit is over when the vessel's mouth has been away from his for
+//     `POUR.visitSeconds` (`data.mouthTick`, kept by drinks.ts on every tick it is there); leant further
+//     without leaving, it is the same sip. An empty vessel at his mouth says nothing.
 //
 // WHAT THIS DOES NOT DO: nothing is thrown on a man (the shop reads the "spill" rows for that, as before); a
 // stream is stopped by nothing but a glass's mouth and the ground; a sealed beer (`data.sealed === true`) and
 // a broken vessel (`data.broken === true`), both written by the table's first builder, lose and take nothing.
 // Headset: UNKNOWN.
-import type { Thing, ThingsSlice, Vec3 } from "../../core/world";
+import type { Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { hasKind, kindOf, qTurn, qUnit } from "./kinds";
 import { hyp2, hyp3 } from "./hyp";
 import { holdsLiquid, mostFillAt, tiltOf } from "./glass";
 import { clampInRoom, groundAt } from "./things";
+import { mouthOf } from "./peanut";
 
 export const POUR = {
   /** What each holds when `data.fill` is 1, litres. */
@@ -44,7 +51,12 @@ export const POUR = {
   saidAtL: 0.03,
   /** A vessel that let nothing go for this long begins a new pour, seconds. */
   gapSeconds: 1,
+  /** The mouth of a vessel in the player's hand this near his own: what leaves it is drunk, metres. */
+  atMouthM: 0.09,
+  /** Away from his mouth for this long: the next is a new sip, seconds. */
+  visitSeconds: 0.5,
 } as const;
+const CUE_AT_MOUTH: Record<string, string> = { glass: "sip", whiskey_bottle: "drink.bottle", beer_bottle: "beer.drink" };
 
 const MEN = ["Sal", "Vince", "Donnie"] as const;
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
@@ -126,16 +138,13 @@ const landsWet = (from: Thing, x: number, z: number, litres: number, tick: numbe
 };
 
 /**
- * One tick of every vessel with drink behind its mouth. `drunk`, when given, is asked first for each stream:
- * it says true when the drink went into the player's mouth (drinks.ts), and then nothing falls.
+ * One tick of every vessel with drink behind its mouth. `world`, when given, is read for the player's head
+ * alone: what leaves a vessel in his hand at his mouth is drunk, and then nothing falls.
  */
-export const stepPours = (
-  things: ThingsSlice,
-  tick: number,
-  tickHz: number,
-  drunk?: (from: Thing, mouth: Readonly<Vec3>, litres: number) => boolean,
-): void => {
+export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, world?: Readonly<World>): void => {
   const gapTicks = Math.round(POUR.gapSeconds * tickHz);
+  const visitTicks = Math.round(POUR.visitSeconds * tickHz);
+  let his: Vec3 | null = null;
   for (const t of things.list) {
     const had = t.data?.neck;
     if (typeof had !== "number" || !(had > 0)) continue;
@@ -159,7 +168,18 @@ export const stepPours = (
     t.data.neck = neck > 1e-12 ? neck : 0;
     t.data.pourTick = tick;
     mouthPointOf(t, mouthAt);
-    if (drunk && drunk(t, mouthAt, out)) continue;
+    if (world && t.heldBy !== null) {
+      his ??= mouthOf(world);
+      if (his.every(Number.isFinite) && hyp3(mouthAt[0] - his[0], mouthAt[1] - his[1], mouthAt[2] - his[2]) <= POUR.atMouthM) {
+        // The same visit while its mouth has not been away from his for the visit's gap (drinks.ts keeps `mouthTick`).
+        const fresh = typeof t.data.mouthTick !== "number" || typeof t.data.sipTick !== "number" || tick - t.data.mouthTick > visitTicks;
+        t.data.sipL = (fresh ? 0 : num(t.data.sipL)) + out;
+        t.data.sipTick = tick;
+        t.data.mouthTick = tick;
+        if (fresh) things.happened.push({ what: "activity", cue: CUE_AT_MOUTH[t.kind] ?? "sip", id: t.id, at: clampInRoom(his), speed: out * tickHz, on: "You" });
+        continue;
+      }
+    }
     const g = glassUnder(things.list, t, mouthAt);
     if (g === null) {
       landsWet(t, mouthAt[0], mouthAt[2], out, tick, gapTicks);
