@@ -27,6 +27,9 @@ const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length >= 3 && 
 /** The ball's fall, metres a second squared (the table's own: SIM.gravity of src/scenes/table/things.ts; tests/shop.ballback.test.ts holds the two equal). */
 export const BALL_FALL_MPS2 = 9.81;
 
+/** Which hand of a man's: the names of world.men.<man>'s own rows. */
+export type HandSide = "handL" | "handR";
+
 export const BALL_CATCH = {
   /** Who catches a ball (Sal never: kit/addenda/001-shop-lines.md). */
   men: ["Donnie", "Vince"] as readonly string[],
@@ -36,12 +39,25 @@ export const BALL_CATCH = {
   inHandUpM: 0.04,
   /**
    * A man whose hand at rest does not lie open under that place: his ball is drawn `upM` over the hand's place and
-   * `inM` toward the middle of the table. Donnie: MEASURED Dec 15, 2026 in stills from the side (night.later, seed
-   * 1987, tick 700): his hand hangs from the wrist, its top 0.85 m over the floor, his cuff round the hand's place;
-   * at inHandUpM the ball was wholly inside the cuff and not seen. It lies on the back of his hand now. No arm of
-   * his moves for it (the men's).
+   * `inM` toward the middle of the table (under 0: away from it), by the hand of his that has it. MEASURED Dec 15,
+   * 2026 in stills from the side, level with the hand (night.later, seed 1987; Donnie tick 700, Vince tick 580).
+   * Donnie's handL hangs from the wrist, its top 0.85 m over the floor, his cuff round the hand's place: at
+   * inHandUpM the ball was wholly inside the cuff and not seen. His handR lies flat, its top 0.82 m: at handL's
+   * numbers the ball hung 30 mm over it. Vince's handR lies flat on the rail, its back 0.846 m over the floor from
+   * 90 mm outside the hand's place to 19 mm inside it: at inHandUpM two thirds of the ball were inside his wrist.
+   * The ball lies on the back of the hand now. No arm of theirs moves for it (the men's): world.men's hand places
+   * are the places at rest, and the numbers hold for the men as they sit idle.
    */
-  inHandOf: { Donnie: { upM: 0.09, inM: 0.04 } } as Readonly<Record<string, { upM: number; inM: number }>>,
+  inHandOf: {
+    Donnie: { handL: { upM: 0.09, inM: 0.04 }, handR: { upM: 0.06, inM: 0.025 } },
+    Vince: { handR: { upM: 0.085, inM: -0.02 } },
+  } as Readonly<Record<string, Readonly<Partial<Record<HandSide, { upM: number; inM: number }>>>>>,
+  /**
+   * A man who has the ball in one hand of his whichever hand it came to (who catches is still by the nearer hand).
+   * Vince: MEASURED in the same stills, his handL is raised from the wrist, its back on edge, the hand's place at
+   * the underside of his cuff: no place on it for a ball to lie.
+   */
+  handOf: { Vince: "handR" } as Readonly<Record<string, HandSide>>,
   /** The least time a man has it before he gives it back, seconds. */
   holdSeconds: 0.8,
   /**
@@ -127,8 +143,9 @@ export interface BallMemory {
 export const newBallMemory = (): BallMemory => ({ toCatch: [], catching: [], held: [] });
 
 /**
- * The hand of his the ball came within reach of, or null: the nearer of world.men.<man>.handL and handR to `at`
- * where that is no farther than BALL_CATCH.reachM, he is one of BALL_CATCH.men and he is idle.
+ * The hand of his that takes the ball, or null: the nearer of world.men.<man>.handL and handR to `at` where that is
+ * no farther than BALL_CATCH.reachM, he is one of BALL_CATCH.men and he is idle; for a man of BALL_CATCH.handOf,
+ * that hand of his where either is within reach.
  */
 export const ballCatchHand = (world: Readonly<World>, man: string, at: unknown): Vec3 | null => {
   if (!BALL_CATCH.men.includes(man) || !finite3(at)) return null;
@@ -141,6 +158,9 @@ export const ballCatchHand = (world: Readonly<World>, man: string, at: unknown):
     const d = Math.hypot(hand[0] - at[0], hand[1] - at[1], hand[2] - at[2]);
     if (d <= far) (far = d), (best = [hand[0], hand[1], hand[2]]);
   }
+  const own = BALL_CATCH.handOf[man];
+  const his = own === undefined ? undefined : row[own];
+  if (best !== null && finite3(his)) return [his[0], his[1], his[2]];
   return best;
 };
 
@@ -307,9 +327,22 @@ const lineUnderWay = (world: Readonly<World>): boolean => {
   return false;
 };
 
-/** Where the ball a man has is drawn: over the hand that has it (BALL_CATCH.inHandUpM, or the man's own inHandOf). */
-export const ballInHandAt = (man: string, hand: Readonly<Vec3>): Vec3 => {
-  const own = BALL_CATCH.inHandOf[man];
+/**
+ * Which hand of his is at `hand`: the nearer of world.men.<man>.handL and handR (handL where he has neither or they
+ * are as near).
+ */
+export const ballHandSide = (world: Readonly<World>, man: string, hand: Readonly<Vec3>): HandSide => {
+  const row = (world.men as unknown as Record<string, { handL?: unknown; handR?: unknown } | undefined> | undefined)?.[man];
+  const far = (h: unknown): number => (finite3(h) ? Math.hypot(h[0] - hand[0], h[1] - hand[1], h[2] - hand[2]) : Infinity);
+  return row && far(row.handR) < far(row.handL) ? "handR" : "handL";
+};
+
+/**
+ * Where the ball a man has is drawn: over the hand that has it (BALL_CATCH.inHandUpM, or the man's own inHandOf
+ * for that hand, `side`).
+ */
+export const ballInHandAt = (man: string, hand: Readonly<Vec3>, side: HandSide = "handL"): Vec3 => {
+  const own = BALL_CATCH.inHandOf[man]?.[side];
   if (!own) return [hand[0], hand[1] + BALL_CATCH.inHandUpM, hand[2]];
   const far = Math.hypot(hand[0], hand[2]);
   const k = far > 1e-9 ? own.inM / far : 0;
@@ -343,7 +376,7 @@ export const ballStep = (
       if (t && t.where === "away") {
         if (caught === NO_CATCHES) caught = [];
         caught.push(c);
-        mem.held.push({ id: c.id, man: c.man, p: ballInHandAt(c.man, c.hand), hand: [c.hand[0], c.hand[1], c.hand[2]], since: tick });
+        mem.held.push({ id: c.id, man: c.man, p: ballInHandAt(c.man, c.hand, ballHandSide(world, c.man, c.hand)), hand: [c.hand[0], c.hand[1], c.hand[2]], since: tick });
         changed = true;
       } else {
         if (missed === NO_CATCHES) missed = [];

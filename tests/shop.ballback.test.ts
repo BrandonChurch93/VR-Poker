@@ -19,7 +19,7 @@ import { tablePort } from "../src/hands/table-port";
 import { TABLE } from "../src/scenes/table/layout";
 import { KINDS, qLying, yawOf } from "../src/scenes/table/kinds";
 import { footprintHolds, SIM } from "../src/scenes/table/things";
-import { askBallCatch, BALL_CATCH, BALL_FALL_MPS2, ballBackOf, ballCatchHand, ballInHandAt, ballStep, feltThingsOf, freeRun, heldBallsOf, newBallMemory, placeHeldBallsInList, type BallBack, type FeltKinds, type FeltThing } from "../src/shop/ballback";
+import { askBallCatch, BALL_CATCH, BALL_FALL_MPS2, ballBackOf, ballCatchHand, ballHandSide, ballInHandAt, ballStep, feltThingsOf, freeRun, heldBallsOf, newBallMemory, placeHeldBallsInList, type BallBack, type FeltKinds, type FeltThing } from "../src/shop/ballback";
 import { drawnThings, MAX_DRAWN_THINGS } from "../src/shop/things";
 
 const hz = config.clock.tickHz;
@@ -44,6 +44,12 @@ describe("the catch and the giving back by their own steps (no night)", () => {
     expect(ballCatchHand(world, "Donnie", [0.65, 0.87, 0.14])).toEqual(DONNIE.handL);
     expect(ballCatchHand(world, "Donnie", [0.65, 0.87, -0.14])).toEqual(DONNIE.handR);
     expect(ballCatchHand(world, "Vince", [-0.64, 0.87, 0.11])).toEqual(VINCE.handR);
+    // Vince has it in his right hand whichever hand it came to (BALL_CATCH.handOf); who catches is by the nearer hand:
+    // 0.44 m over his left hand is in reach of it and 0.55 m from his right.
+    expect(BALL_CATCH.handOf).toEqual({ Vince: "handR" });
+    expect(ballCatchHand(world, "Vince", [-0.64, 0.87, -0.14])).toEqual(VINCE.handR);
+    expect(ballCatchHand(world, "Vince", [-0.55, 0.79 + 0.44, -0.17])).toEqual(VINCE.handR);
+    expect(ballCatchHand(world, "Vince", [-0.55, 0.79 + BALL_CATCH.reachM + 0.01, -0.6])).toBeNull();
     // His head as he sits (0.86, 1.28, 0): 0.6 m from a hand on the rail.
     expect(ballCatchHand(world, "Donnie", [0.86, 1.28, 0])).toBeNull();
     // On the edge of the reach, and a finger past it.
@@ -66,7 +72,7 @@ describe("the catch and the giving back by their own steps (no night)", () => {
     const second = step(roomOf([b]), 101, mem);
     expect(second.caught).toEqual([{ id: "bought.3", man: "Vince", hand: VINCE.handR }]);
     expect(second.changed).toBe(true);
-    expect(mem.held).toEqual([{ id: "bought.3", man: "Vince", p: [VINCE.handR[0], VINCE.handR[1] + BALL_CATCH.inHandUpM, VINCE.handR[2]], hand: VINCE.handR, since: 101 }]);
+    expect(mem.held).toEqual([{ id: "bought.3", man: "Vince", p: ballInHandAt("Vince", VINCE.handR, "handR"), hand: VINCE.handR, since: 101 }]);
     // Drawn in his hand while it is away.
     const list = drawnThings([]);
     expect(placeHeldBallsInList(list, mem.held, [b], MAX_DRAWN_THINGS)).toBe(1);
@@ -440,12 +446,33 @@ describe("the catch in the real night: the player's own hand throws the bought b
     const hand = ballCatchHand(got.world, "Donnie", hit.at);
     expect(hand, told).not.toBeNull();
     // Over the back of his hand, toward the middle of the table (his cuff is round the hand's place: BALL_CATCH.inHandOf).
-    const own = BALL_CATCH.inHandOf.Donnie!;
-    const shownAt = ballInHandAt("Donnie", hand!);
+    const side = ballHandSide(got.world, "Donnie", hand!);
+    const own = BALL_CATCH.inHandOf.Donnie![side]!;
+    const shownAt = ballInHandAt("Donnie", hand!, side);
     expect(shownAt[1]).toBeCloseTo(hand![1] + own.upM, 9);
     expect(Math.hypot(hand![0], hand![2]) - Math.hypot(shownAt[0], shownAt[2])).toBeCloseTo(own.inM, 9);
-    expect(own.upM - KINDS.ball!.size[1] / 2, "the whole ball is over the top of his hand").toBeGreaterThanOrEqual(0.06);
-    expect(ballInHandAt("Vince", VINCE.handR)).toEqual([VINCE.handR[0], VINCE.handR[1] + BALL_CATCH.inHandUpM, VINCE.handR[2]]);
+    // By the hand: the top of his left is 60 mm over the hand's place, of his right 30 mm (BALL_CATCH.inHandOf), and
+    // the ball lies on it: its lowest point no lower than the top and no more than 5 mm over it.
+    const tops = { handL: 0.06, handR: 0.03 } as const;
+    const men = got.world.men as unknown as Record<string, { handL: [number, number, number]; handR: [number, number, number] }>;
+    for (const each of ["handL", "handR"] as const) {
+      const place = men.Donnie![each];
+      expect(ballHandSide(got.world, "Donnie", place), each).toBe(each);
+      const over = ballInHandAt("Donnie", place, each)[1] - place[1] - KINDS.ball!.size[1] / 2 - tops[each];
+      expect(over, `${each}: the ball's lowest point over the top of the hand, metres`).toBeGreaterThanOrEqual(-1e-9);
+      expect(over, `${each}: the ball's lowest point over the top of the hand, metres`).toBeLessThanOrEqual(0.005 + 1e-9);
+    }
+    expect(ballInHandAt("Donnie", men.Donnie!.handR, "handR")).not.toEqual(ballInHandAt("Donnie", men.Donnie!.handR, "handL"));
+    // Vince's right lies flat on the rail, its back 56 mm over the hand's place, from 90 mm outside it to 19 mm inside:
+    // the ball lies on it, wholly over the back. A hand with no numbers of its own: inHandUpM over the place.
+    const vinces = BALL_CATCH.inHandOf.Vince!.handR!;
+    const onVince = ballInHandAt("Vince", VINCE.handR, "handR");
+    expect(onVince[1] - VINCE.handR[1] - KINDS.ball!.size[1] / 2 - 0.056, "over the back of Vince's hand, metres").toBeGreaterThanOrEqual(-0.002);
+    expect(onVince[1] - VINCE.handR[1] - KINDS.ball!.size[1] / 2 - 0.056, "over the back of Vince's hand, metres").toBeLessThanOrEqual(0.005);
+    expect(Math.hypot(onVince[0], onVince[2]) - Math.hypot(VINCE.handR[0], VINCE.handR[2])).toBeCloseTo(-vinces.inM, 9);
+    expect(-vinces.inM, "on the back, not past its ends").toBeGreaterThanOrEqual(-0.019);
+    expect(-vinces.inM, "on the back, not past its ends").toBeLessThanOrEqual(0.09);
+    expect(ballInHandAt("Sal", VINCE.handR)).toEqual([VINCE.handR[0], VINCE.handR[1] + BALL_CATCH.inHandUpM, VINCE.handR[2]]);
     for (const d of got.drawn) expect(d.p).toEqual(shownAt);
     // When he has said it: no sooner than the least hold; where his line of the catch is said, on the tick after its end.
     expect(back.tick - caughtAt, told).toBeGreaterThanOrEqual(LEAST);
