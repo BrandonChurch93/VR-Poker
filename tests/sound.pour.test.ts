@@ -122,7 +122,7 @@ describe("the bottle poured from the player's hand", () => {
     // Over to 1.45 rad (some of it out), still for `still` steps, then on to 2.4 rad. What left the level in the first
     // go runs out of the mouth for some 6.3 s after the wrist is still (MEASURED: to step 497), so the wrist is held
     // still till just after that, or well after it.
-    // RESTATED Dec 15, 2026, 11:45 PM MT by the table's second builder (the lead's B8200: the bottle's flow follows
+    // RESTATED Dec 15, 2026, 11:20 PM MT by the table's second builder (the lead's B8200: the bottle's flow follows
     // its lean, src/scenes/table/pour.ts, POUR.riseRad): held still at 1.45 rad the bottle is within 0.2 rad of the
     // lean that holds what is left, so it lets less than its whole flow go and runs longer (was: to step 270). The
     // two still times were 160 and 200 steps and the nights 700; what is asked of the rows is as it was.
