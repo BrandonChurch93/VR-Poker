@@ -42,7 +42,7 @@ import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { endTopUpWaysWithAction } from "./topupways";
-import { endChangeWaysWithHand, endRollWaysWithHand, handOffHeldRolls, holdRollWaysWhileQueued } from "./rollways";
+import { endChangeWaysWithHand, endRollWaysWithHand, handOffHeldRolls, holdRollWaysWhileQueued, revertOwnBreaksWithNoHand } from "./rollways";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -433,6 +433,8 @@ export const system: System = {
     stepOwed(world, safeTick, clock);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
+    // A man's own break that no hand has steps for goes as it did before it was his hand's move (rollways.ts; B9047, B9069).
+    revertOwnBreaksWithNoHand(things.list, safeTick, clock);
     // The stacks of a top up lie by the end of the action he brings them with (topupways.ts).
     endTopUpWaysWithAction(things.list, safeTick);
     // A roll the dealer breaks is in the world until his hand lets it go (rollways.ts; B8694).
