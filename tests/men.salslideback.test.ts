@@ -7,8 +7,13 @@
 // Rows here: the plan is read from the table's stamps alone and only for the extra; the hold is on the stacks
 // from the table's own touch to its let go; no tick of the game or of the table's move has moved; the same
 // tick drawn twice gives the same hand; an autoplay night has no such plan on any tick.
-// What is NOT here: a film body, a headset, any other seed, and a carry (the stacks leave his hand at the let
-// go and go on alone, three ticks apart, as the table sends them).
+// THE PUSH (the lead's B8625, Dec 16, 2026: "the pile must start moving during a real touch, on or before
+// release"). MEASURED before, same seed and push: the hold on the pile from +47, the pile standing to +55 and
+// going alone from +56 by 55.4 mm. Now the hold goes `SLIDE_BACK.pushM` along the stacks' road from the touch
+// to the let go and the stacks ride it (./handsteps.ts gives the table the plan's own place): the row reads the
+// top stack as the table DRAWS it going with his drawn hand, on the same ticks as before.
+// What is NOT here: a headset, any other seed, and a carry to the pile (the stacks leave his hand at the let
+// go and go on alone, as the table sends them).
 import * as THREE from "three";
 import { describe, expect, test } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -21,7 +26,7 @@ import type { GameEvent } from "../src/game/events";
 import { playerHands } from "../src/hands/player-script";
 import { tablePort } from "../src/hands/table-port";
 import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
-import { SLIDE_BACK, slideBackEnd, slideBackHoldOn, slideBackIn, slideBackPlanAt, slideBackShare, type SlideBack } from "../src/scenes/sal/built/slideback";
+import { SLIDE_BACK, slideBackEnd, slideBackHoldAt, slideBackHoldOn, slideBackIn, slideBackPlanAt, slideBackShare, slideBackWayAt, type SlideBack } from "../src/scenes/sal/built/slideback";
 import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
 import { joinFromDisk as joinSalFromDisk } from "../src/scenes/sal/built/testing";
@@ -87,6 +92,21 @@ describe("the plan of Sal's hand for the extra, from the stamps alone (B5.01)", 
     const at = slideBackPlanAt(b, 147, hold, 0)!;
     expect(at.armWeight).toBe(1);
     expect(Math.hypot(at.target[0] - on[0], at.target[1] - on[1], at.target[2] - on[2])).toBeLessThan(1e-9);
+    // From the touch to the let go it goes `pushM` along the road, each tick further than the one before, and
+    // its last step in his hand is no longer than the follow's first (no jump of pace at the let go).
+    let went = 0;
+    for (let t = 148; t <= 155; t++) {
+      const now = slideBackWayAt(147, 155, t);
+      expect(now - went, `tick ${t}`).toBeGreaterThan(slideBackWayAt(147, 155, t - 1) - slideBackWayAt(147, 155, t - 2));
+      went = now;
+    }
+    expect(slideBackWayAt(147, 155, 147)).toBe(0);
+    expect(slideBackWayAt(147, 155, 155)).toBeCloseTo(SLIDE_BACK.pushM, 12);
+    expect(slideBackWayAt(147, 155, 155) - slideBackWayAt(147, 155, 154)).toBeLessThanOrEqual(slideBackWayAt(147, 155, 156) - slideBackWayAt(147, 155, 155));
+    const pushedTo = slideBackPlanAt(b, 155, hold, 0)!;
+    expect(Math.hypot(pushedTo.target[0] - on[0], pushedTo.target[2] - on[2])).toBeCloseTo(SLIDE_BACK.pushM, 9);
+    // The same place from any tick: a closed form of the tick.
+    expect(slideBackHoldAt(b, 151)).toEqual(slideBackHoldAt({ ...b }, 151));
     // 12 mm over the top face, 12 mm behind its middle against the stacks' road.
     expect(on[1] - b.top[1]).toBeCloseTo(SLIDE_BACK.overM, 9);
     expect(Math.hypot(on[0] - b.top[0], on[2] - b.top[2])).toBeCloseTo(SLIDE_BACK.behindM, 9);
@@ -165,6 +185,14 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
     let nearest = { mm: Infinity, at: 0 };
     let offMost = { mm: 0, at: 0 };
     let offOn = 0;
+    // The push: the top stack as the table draws it while it rides, and where it is against his drawn hold.
+    let topFrom: number[] | null = null;
+    let topWas: number[] | null = null;
+    let inHand: number[] | null = null;
+    let firstMoved = -1;
+    const pushSteps: number[] = [];
+    let pushed3 = 0;
+    let slipMost = { mm: 0, at: 0 };
     let leanForward = 0;
     let headZ0 = 0;
     let twice = -1;
@@ -236,9 +264,21 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
         const p = d ? d.p : top.p;
         const far = Math.hypot(p[0] - R.x, p[1] - R.y, p[2] - R.z) * 1000;
         if (firstGo < 0 && far < nearest.mm) nearest = { mm: far, at };
+        if (d && d.part === "rides") {
+          topFrom ??= [...p];
+          inHand ??= [p[0] - R.x, p[1] - R.y, p[2] - R.z];
+          const step = topWas ? Math.hypot(p[0] - topWas[0]!, p[1] - topWas[1]!, p[2] - topWas[2]!) * 1000 : 0;
+          if (topWas) pushSteps.push(step);
+          if (step > 0.5 && firstMoved < 0) firstMoved = at;
+          pushed3 = Math.hypot(p[0] - topFrom[0]!, p[1] - topFrom[1]!, p[2] - topFrom[2]!) * 1000;
+          const slip = Math.hypot(p[0] - R.x - inHand[0]!, p[1] - R.y - inHand[1]!, p[2] - R.z - inHand[2]!) * 1000;
+          if (slip > slipMost.mm) slipMost = { mm: slip, at };
+          topWas = [...p];
+        }
       }
       if (plan && tick >= plan.touch && tick <= plan.letGo) {
-        const on = slideBackHoldOn(plan);
+        // Its place on the stacks on this tick: on them at the touch, with them along their road to the let go.
+        const on = slideBackHoldAt(plan, tick);
         const off = Math.hypot(on[0] - R.x, on[1] - R.y, on[2] - R.z) * 1000;
         offOn++;
         if (off > offMost.mm) offMost = { mm: off, at };
@@ -309,6 +349,7 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
       `MEASURED seed 1, ${tier}, by hands: the move on tick ${T} with ${extra} stacks too many; Sal's "slide stacks back" [+${action?.since}, +${action?.until}) args ${JSON.stringify(action?.args)}; ` +
         `plan: ${b.count} things, side ${b.side}, touch +${b.touch - T}, let go +${b.letGo - T}, last tick +${lastPlanTick}; the top stack rides from +${firstRide}, goes from +${firstGo}, is down +${landed}; ` +
         `his right hold: nearest the top stack before it goes ${nearest.mm.toFixed(1)} mm (+${nearest.at}; before this change 236 mm), off its place on the stacks at most ${offMost.mm.toFixed(1)} mm (+${offMost.at}) over ${offOn} ticks, ` +
+        `THE PUSH: the top stack as drawn first moves at +${firstMoved}, its steps while it rides his hand, mm: ${pushSteps.map((x) => x.toFixed(1)).join(", ")} (${pushed3.toFixed(1)} mm from where it lay at the let go), against his drawn hold it shifts ${slipMost.mm.toFixed(1)} mm at the most (+${slipMost.at}); ` +
         `longest step in a tick ${longest.mm.toFixed(1)} mm (+${longest.at}); his head ${leanForward.toFixed(0)} mm forward at the most; the same tick drawn twice ${twice.toFixed(6)} mm apart; ` +
         `world.men.Sal.headDrawn.p from the middle of his head's drawn skin: at most ${sumIn.mm.toFixed(1)} mm (+${sumIn.at}) over the plan's ${sumIn.ticks} ticks, ${sumBefore.mm.toFixed(1)} mm over the ${sumBefore.ticks} ticks before it; read to +${homeAt}; ` +
         `his left hold: longest step in a tick ${longestL.mm.toFixed(1)} mm (+${longestL.at}), the lowest bone of that hand ${(lowestL.mm - FELT_MM).toFixed(1)} mm over the felt (+${lowestL.at}) in the plan; ` +
@@ -330,6 +371,16 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
     // On the stacks: the hold within 15 mm of its place over the top stack on every tick from the touch to the let go.
     expect(offOn).toBe(9);
     expect(offMost.mm).toBeLessThan(15);
+    // THE PUSH, through his hand (B8625): the top stack as the table draws it starts moving on the tick after
+    // the touch, inside the grip; every step in his hand is longer than the one before and none over the bar;
+    // by the let go it is `pushM` from where it lay; and it keeps its place against his DRAWN hold all the way.
+    expect(firstMoved, "the first tick the drawn stack moves").toBe(firstRide + 1);
+    expect(firstMoved).toBeLessThanOrEqual(b.letGo - T);
+    expect(pushSteps.length).toBe(b.letGo - b.touch);
+    for (let i = 1; i < pushSteps.length; i++) expect(pushSteps[i]!, `step ${i + 1} of the push`).toBeGreaterThan(pushSteps[i - 1]!);
+    expect(Math.max(...pushSteps)).toBeLessThan(60);
+    expect(pushed3).toBeCloseTo(SLIDE_BACK.pushM * 1000, 3);
+    expect(slipMost.mm, `the stack against his drawn hold, +${slipMost.at}`).toBeLessThan(15);
     expect(nearest.mm).toBeLessThan(40);
     // The men's pace for a wrist: no step over 60 mm in a tick.
     expect(longest.mm).toBeLessThan(60);
