@@ -24,10 +24,11 @@
 //   a business's mark  the sound `MARK_SOUNDS` names for a man's action, once on the tick of each of its
 //                   marks, at his seat (the lead's mail B4173 (7), Dec 8, 2026). An id the list does not
 //                   hold is asked for and stays silent (kit/12-SOUND.md, section 3).
-import type { GameEvent } from "../game/events";
+import type { GameEvent, ManName } from "../game/events";
 import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
+import { hasGiver } from "../scenes/table/handsteps";
 import { TELL_ACTION, TELL_PERFORMANCE, tellShowedAt, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
 import puffSteps from "../scenes/sal/built/puff.json";
 import { config as showcase } from "../core/config";
@@ -274,7 +275,7 @@ export const stepShuffle = (world: World, ctx: Ctx): SoundEvent | null => {
   return riffle ? (sounding(world, ctx, riffle) ?? null) : null;
 };
 
-// ---- the pot raked in (Dec 16, 2026; the lead's B8587: "an evidence-backed source keyed to the real grab") ----
+// ---- the pot raked in (Dec 16, 2026; the lead's B8587: "an evidence-backed source keyed to the real grab"; B8609) ----
 // The list: money.rake, "The pot raked in", from "the pot as it is pulled in". The game says `pot_pushed` on one tick;
 // the table sends the pot's pieces on the next and writes on each whose hand moves it and by which action of his (the
 // stamp: mvKind "pot", mvFirst, mvAction, mvSince, mvAlone, mvCut; src/scenes/table/handsteps.ts, `stampMen`). A piece
@@ -283,36 +284,58 @@ export const stepShuffle = (world: World, ctx: Ctx): SoundEvent | null => {
 // of the record, `touch = max(first, actionSince + step * k)`). MEASURED Dec 16, 2026, night.first of seeds 2, 5 and
 // 1987 with the built dealer's giver, 53 pots: the first piece is touched 24 ticks after "pull in the pot" starts and
 // 44 after "push the pot" starts, every pot, every variant, one hand and two; the row written on `pot_pushed` came
-// 25 to 48 ticks before it. So the row waits and is written on the tick of that touch:
+// 25 to 48 ticks before it. So the row waits and is written on the tick the pot is first moved:
 //   a pot with a hand at it     the tick of the touch, by the stamp's own action and start
 //   his action cut before it    the tick of the cut: the pieces go alone from that tick (`placeOnMove`, `cutAt`)
 //   a pot with no hand at it    (`mvAlone`: he began no pot action within one puppet step) the tick the stamp was
 //                               written, when the first piece leaves
+//   a dealer drawn with no hand (B8609. Bodies are drawn, for another man has a giver of steps, and the dealer has
+//                               none: his pieces are drawn where the world has them, src/scenes/table/onmove.ts
+//                               `stepsOnMove`) the tick the first piece is first off its place: the tick after the
+//                               least `pathT0` of the pieces, two after the pot is said
 //   a pot shared                one `pot_pushed`, one action of his, one touch: one row
-//   no piece sent at all        (no table, or nothing in the middle) the rule alone, on the tick after it was said
+//   a pot of the rules alone    (no money lies in the middle on the tick it is said: no table, a made event) the row
+//                               on that tick, as it always was; a real pot is never held for it. Money in the
+//                               middle that no table then sends: the tick after
+// One row a pot said, never two: the pot leaves the wait as its row is written, a later cut, a hand taken away or
+// a seat left writes no other. A pot whose stamps are gone before the hand's tick (no night read does it) sounds on
+// the tick they are gone, not after. A clock gone back under a waiting pot (the log of another night) drops it.
+// WHERE NO BODY IS DRAWN AT ALL (no giver for any man: a night stepped in Node, a take) nothing tells this file which
+// body will draw it; a take is drawn by the built dealer, so the hand's rule holds there, as the men's own bodiless
+// take does (src/scenes/sal/puppet/system.ts, B8329): a take and the page write the same row. UNKNOWN: a page that
+// draws no built man at all (the shipping page stops without the built dealer, src/scenes/sal/built/index.ts).
 // The sound reads the table and the men and writes nothing of theirs. The steps are held against the body's record
 // and against the built dealer's own answer by tests/sound.rake.test.ts.
 
 /** The puppet step of his action on which the built dealer's hands meet the pile (the body's record, read). */
 export const RAKE_TOUCH_STEPS: Readonly<Record<string, number>> = { "pull in the pot": 6, "push the pot": 11 };
 
-/** The pot that was said and is not yet sounded, and the tick it was said, by the log it will be in. */
+/** The pot that was said and is not yet sounded: the tick it was said, by the log it will be in. */
 const rakeSaid = new WeakMap<object, { tick: number; e: GameEvent }>();
 
-/** The tick the pot said on `said` is first moved, as far as the world knows on this tick: a tick, or null (wait). */
+type Piece = { kind?: string; data?: Record<string, unknown> };
+const piecesOf = (world: Readonly<World>): readonly Piece[] => (world.things as { list?: readonly Piece[] } | undefined)?.list ?? [];
+/** Bodies are drawn (some man has a giver of steps) and this seat has none: its pieces are drawn where the world has them. */
+const drawnWithNoHand = (seat: string): boolean => !hasGiver(seat as ManName) && MEN.some((m) => hasGiver(m as ManName));
+
+/**
+ * The tick the pot said on `said` is first moved, as far as the world knows on this tick: a tick (this one or an
+ * earlier one: write the row), a later one, or null (not known yet: wait).
+ */
 export const rakeDue = (world: Readonly<World>, ctx: Readonly<Pick<Ctx, "clock">>, said: number): number | null => {
   const k = ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : 0;
   if (!(k > 0)) return world.tick;
-  // The table shows a move on the tick after the game says it.
-  if (world.tick <= said) return null;
-  const list = (world.things as { list?: readonly { data?: Record<string, unknown> }[] } | undefined)?.list ?? [];
+  const list = piecesOf(world);
   let due: number | null = null;
+  let way: number | null = null;
   let unwritten = false;
-  let sent = 0;
+  let seat = "";
   for (const t of list) {
     const d = t?.data;
     if (!d || d.mvKind !== "pot" || typeof d.mvSeat !== "string" || !(Number(d.mvFirst) > said)) continue;
-    sent++;
+    seat = d.mvSeat;
+    const t0 = Number(d.pathT0);
+    if (Number.isFinite(t0) && (way === null || t0 < way)) way = t0;
     if (typeof d.mvSince !== "number") {
       unwritten = true;
       continue;
@@ -328,8 +351,15 @@ export const rakeDue = (world: Readonly<World>, ctx: Readonly<Pick<Ctx, "clock">
     }
     if (due === null || at < due) due = at;
   }
-  // Nothing sent: the rule alone. Sent and not yet written: the table waits one puppet step for his action.
-  if (sent === 0) return world.tick;
+  if (seat === "") {
+    // No piece of it is on a move. After the tick it was said: the rule alone, now. On that tick: now, unless
+    // money lies in the middle for the table to send on the next (src/scenes/table/money.ts, `potOf`).
+    if (world.tick > said) return world.tick;
+    return list.some((t) => (t?.kind === "stack" || t?.kind === "roll") && t.data?.spot === "pot") ? null : world.tick;
+  }
+  // Bodies are drawn and the dealer has no hand in it: the world's own way is what is seen, off its place one tick on.
+  if (drawnWithNoHand(seat)) return way !== null ? Math.max(said + 1, way) + 1 : world.tick;
+  // Sent and not yet written: the table waits one puppet step for his action.
   if (due === null) return unwritten && world.tick <= said + 1 + k ? null : world.tick;
   return due;
 };
@@ -337,23 +367,29 @@ export const rakeDue = (world: Readonly<World>, ctx: Readonly<Pick<Ctx, "clock">
 /** Called once a tick, after the table and the men have stepped. Returns the row it wrote, or null. */
 export const stepRake = (world: World, ctx: Ctx): SoundEvent | null => {
   const log = world.sound.events;
-  const write = (e: GameEvent): SoundEvent | null => {
-    const s = soundOfHappening(e);
-    return s ? (sounding(world, ctx, s) ?? null) : null;
-  };
-  const now = world.game?.happenings?.find((e) => e.kind === "pot_pushed");
-  if (now) {
-    // A pot said while another still waits (no night does it): the one that waits is not lost.
-    const waited = rakeSaid.get(log);
-    if (waited) write(waited.e);
-    rakeSaid.set(log, { tick: world.tick, e: now });
+  let waits = rakeSaid.get(log);
+  // The clock went back under it (another night on this log): it is that night's no more.
+  if (waits && world.tick < waits.tick) {
+    rakeSaid.delete(log);
+    waits = undefined;
   }
-  const waits = rakeSaid.get(log);
-  if (!waits) return null;
+  const now = world.game?.happenings?.find((e) => e.kind === "pot_pushed");
+  let out: SoundEvent | null = null;
+  if (now) {
+    // A pot said while another still waits (no night does it): the one that waited sounds now, not later.
+    if (waits) {
+      const s = soundOfHappening(waits.e);
+      if (s) out = sounding(world, ctx, s) ?? null;
+    }
+    waits = { tick: world.tick, e: now };
+    rakeSaid.set(log, waits);
+  }
+  if (!waits) return out;
   const due = rakeDue(world, ctx, waits.tick);
-  if (due === null || world.tick < due) return null;
+  if (due === null || world.tick < due) return out;
   rakeSaid.delete(log);
-  return write(waits.e);
+  const s = soundOfHappening(waits.e);
+  return s ? (sounding(world, ctx, s) ?? out) : out;
 };
 
 const stepGame = (world: World, ctx: Ctx) => {
