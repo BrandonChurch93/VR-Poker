@@ -40,6 +40,16 @@ const shopTable = shopMusicTable(s.rows, s.music, readTree(ROOT), s.config, s.sh
 if (shopTable.faults.length) throw new Error(`playedshop.mjs: ${shopTable.faults.join("; ")}`);
 const shop = new Map(shopTable.rows.map((r) => ["sound." + r.id, r]));
 const by = "sound_builder, handed the write by whole_read_third_reader (his mail of Dec 15, 2026), on the lead's rulings B8034 and B8096, by src/sound/testing/partsbuilt.mjs after his sound7.mjs: proof (a) as proof.mjs measured it, the files read unchanged since; proof (b) from src/sound/testing/played.mjs and playedshop.mjs on this tree; (c) by B8099";
+const wordless = new Map();
+{
+  const file = "src/faces/wordless.ts";
+  const src = existsSync(file) ? readFileSync(file, "utf8").split("\n") : [];
+  const says = src.findIndex((l) => /addSound\(world, \{ id: row\.id, kind: "line", source/.test(l)) + 1;
+  for (const [i, l] of src.entries()) {
+    const m = /^  \{ id: "(F1\.\d+)", man: "(Sal|Vince|Donnie)"/.exec(l);
+    if (m && says > 0) wordless.set("sound.voice." + m[1], { file, line: i + 1, how: `${m[2]}'s row of ROWS, said from his mouth by the addSound of ${file}:${says}` });
+  }
+}
 const lines = readFileSync("parts/PARTS.json", "utf8").split("\n");
 const built = [], left = [];
 for (const [i, line] of lines.entries()) {
@@ -52,7 +62,10 @@ for (const [i, line] of lines.entries()) {
   const last = row.history[row.history.length - 1];
   const a = /\(a\) The file is real: (.*?)\. \(b\) /.exec(last.note ?? "")?.[1];
   const g = game.get(row.id), h = shop.get(row.id);
-  const plays = g ? g.plays : h && h.verdict === "PLAYED" && h.real ? h.plays : [];
+  // A voice row of the men's wordless sounds (the lead's B8052, B8067): its row of ROWS in src/faces/wordless.ts,
+  // said by that file's one addSound of a play. Read off the file as it stands; a row not named there has no line.
+  const w = row.group === "voice" && !g && !h ? wordless.get(row.id) : undefined;
+  const plays = g ? g.plays : h && h.verdict === "PLAYED" && h.real ? h.plays : w ? [w] : [];
   const ran = runtime.get(row.id) ?? [];
   if (row.files.length && a && plays.length && !ran.length) { left.push(`${row.id}\tleft a stand-in: a line plays it, but no row of it was written at runtime in ${runtimeFile}`); continue; }
   if (!row.files.length || !a || !plays.length) {
@@ -65,7 +78,7 @@ for (const [i, line] of lines.entries()) {
   const bad = heard.filter((d) => d.why);
   if (bad.length) throw new Error(`${row.id}: ${bad.map((d) => `${d.f} ${d.why}`).join("; ")}`);
   const now = `decoded again at this commit by ffmpeg: ${heard.length} files, none empty, ${heard.reduce((n, d) => n + d.seconds, 0).toFixed(2)} s in all, peaks ${Math.min(...heard.map((d) => d.db)).toFixed(1)} to ${Math.max(...heard.map((d) => d.db)).toFixed(1)} dBFS`;
-  const tool = g ? "npm run sound:played" : "npm run sound:played -- --shop-music";
+  const tool = g ? "npm run sound:played" : w ? "src/sound/testing/partsbuilt.mjs" : "npm run sound:played -- --shop-music";
   const reading = `a line of code plays it: ${plays.map((p) => `${p.file}:${p.line} (${p.how})`).join("; ")}, as ${tool} reads the code`;
   row.state = "built";
   row.history.push({ state: "built", at, by, commit: head, note: `Built by two proofs, both by script. (a) The file is real: ${a} (measured at ${last.commit.slice(0, 10)}; git reads each of the files unchanged from there to this commit; ${now}). (b) The page reaches it: ${reading}. (c) Written at runtime (the lead's B8099): ${ran.slice(0, 4).join("; ")}${ran.length > 4 ? `; and ${ran.length - 4} more` : ""} (${runtimeFile}, measured on 80fa5c86: the sound's 108 test files, 1,510 of 1,510 passed, and the takes of a night and of the 125 gags). Not heard by a person.` });
