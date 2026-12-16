@@ -502,7 +502,11 @@ describe("the tool, on a made-up tree", () => {
     expect(t.waiting).toEqual([]);
     expect(plan.entries.some((e: { id: string }) => e.id === "felt.brush")).toBe(false);
     expect(t.rows.find((r: { id: string }) => r.id === "felt.brush").plays.map((p: { file: string }) => p.file)).toEqual(["src/sound/brush.ts"]);
-    for (const id of ["cigar.ash", "money.jacket", "money.handle", "keys.handle", "chair.creak", "cigar.draw", "cloth.wool", "cloth.leather", "cloth.satin", "glass.down_felt", "cards.pickup", "money.roll", "table.slap", "cards.overhand"]) {
+    // cigar.ash left the men's marks on Dec 16, 2026 (the lead's B8468: the drawn body taps no ash on that mark); it
+    // plays where the player's own lit cigar is pressed out in the ashtray (stepCigarOut, src/sound/things.ts).
+    expect(plan.entries.some((e: { id: string }) => e.id === "cigar.ash")).toBe(false);
+    expect(t.rows.find((r: { id: string }) => r.id === "cigar.ash").plays.map((p: { file: string }) => p.file)).toEqual(["src/sound/things.ts"]);
+    for (const id of ["money.jacket", "money.handle", "keys.handle", "chair.creak", "cigar.draw", "cloth.wool", "cloth.leather", "cloth.satin", "glass.down_felt", "cards.pickup", "money.roll", "table.slap", "cards.overhand"]) {
       expect(plan.entries.some((e: { id: string }) => e.id === id), id).toBe(false);
       expect(t.rows.find((r: { id: string }) => r.id === id).plays.some((p: { file: string }) => p.file === "src/sound/system.ts"), id).toBe(true);
     }

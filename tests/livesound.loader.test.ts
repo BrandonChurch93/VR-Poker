@@ -185,7 +185,7 @@ describe("the order of loading", () => {
     const ofAThing = ["src/sound/things.ts", "src/sound/peanut.ts", "src/sound/peanutman.ts"];
     const looseThing = table.filter((r) => r.plays.some((p) => ofAThing.includes(p.file)) && r.plays.every((p) => ofAThing.includes(p.file) || p.file.startsWith("src/shop/"))).map((r) => r.id);
     expect([...looseThing].sort()).toEqual([...PLAYED_BY_A_LOOSE_THING].sort());
-    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(41); // 40 until the shop said the lighter missed in the blast (lighter.miss; Dec 16, 2026), 37 until the shop said the cigar cut and lit and the lighter's lid (cigar.cut, cigar.light, lighter.open; stepActivities), 31 until the tables said the breaks, the cap, the shell and the short pour (glass.smash, bottle.smash, beer.smash, beer.cap, peanut.crack, pour.short; stepActivities), 29 until the table said the pour (pour.glug, pour.overflow; stepActivities), 28 until the chair as the player gets up (stepLeft), 19 until the lighter's wheel (stepLighter), 20 until a peanut on a man, 22 until the lighter's flame and lid shut, 24 until the pour, the ranking card and the dice shaken, Dec 15, 2026
+    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(42); // 41 until the ash left the men's marks and the player's cigar pressed out in the ashtray played it alone (cigar.ash; stepCigarOut; the lead's B8468, Dec 16, 2026), 40 until the shop said the lighter missed in the blast (lighter.miss; Dec 16, 2026), 37 until the shop said the cigar cut and lit and the lighter's lid (cigar.cut, cigar.light, lighter.open; stepActivities), 31 until the tables said the breaks, the cap, the shell and the short pour (glass.smash, bottle.smash, beer.smash, beer.cap, peanut.crack, pour.short; stepActivities), 29 until the table said the pour (pour.glug, pour.overflow; stepActivities), 28 until the chair as the player gets up (stepLeft), 19 until the lighter's wheel (stepLighter), 20 until a peanut on a man, 22 until the lighter's flame and lid shut, 24 until the pour, the ranking card and the dice shaken, Dec 15, 2026
     for (const id of PLAYED_BY_A_LOOSE_THING) {
       expect(planned.has(id), id).toBe(false);
       expect(PLAYED_AHEAD, id).not.toContain(id);
@@ -261,7 +261,8 @@ describe("the order of loading", () => {
     // 94 since a man's palm on the table as he laughs (table.slap, three files; MARK_SOUNDS).
     // 95 since the shuffle hand over hand (cards.overhand, one file; stepShuffle of src/sound/system.ts).
     // 98 since the player's sleeve on the felt (felt.brush, three files; stepBrush of src/sound/brush.ts).
-    expect([beds, ahead.length]).toEqual([8, 98]);
+    // 95 since the ash left the men's marks (cigar.ash, three files; the lead's B8468, Dec 16, 2026: a loose thing's now).
+    expect([beds, ahead.length]).toEqual([8, 95]);
     const place = (file: string) => order.indexOf(file) + 1;
     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
     // The time of the last of them, from the first file's asking, at 0.35 files a second from the first file
@@ -320,13 +321,18 @@ describe("the order of loading", () => {
     //   and the first line that is not of the opening was the 113th.
     // SINCE THE SLEEVE ON THE FELT (Dec 15, 2026; felt.brush, of order 3): three played files more, so the last played
     // file is the 115th, asked for 317,143 ms after the first file, 8,571 ms later.
-    expect(Math.round(askedMs.get(last) as number)).toBe(317143);
-    expect(place(last)).toBe(115);
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(317143); expect(place(last)).toBe(115);
+    //   and the first line that is not of the opening was the 116th.
+    // SINCE THE ASH LEFT THE MEN'S MARKS (the lead's B8468, Dec 16, 2026; cigar.ash is a loose thing's now and does not
+    // go ahead): three played files fewer, so the last played file is the 112th, asked for 308,571 ms after the first
+    // file, 8,571 ms sooner; every line but the nine waits three files less.
+    expect(Math.round(askedMs.get(last) as number)).toBe(308571);
+    expect(place(last)).toBe(112);
     const opening = order.slice(beds, beds + 9);
     expect(opening.every((f) => /^voice\/(E1\.01|E3\.\d+|A1\.\d+)$/.test(f)), opening.join(" ")).toBe(true);
     expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(9);
     // The first line that is not of the opening comes after the last played file.
-    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(116);
+    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(113);
     // What the street's builder measured on the page in the sandbox (his Report 12): 239 audio requests by
     // the seat, 79 s after the page was opened, and 16 to 24 files a minute after it; his four files were
     // asked for 996 to 1,009 s after the page was opened. Here they are the 57th to the 60th file (the 44th

@@ -29,7 +29,7 @@ const FORCES = [1, 0.8, 0.6, 0.45, 0.3, 0.2];
 const LEVELS = [0.4, 0.5, 0.45, 0.55, 0.45, 0.35];
 
 /** A night with the sound system given, and every start of the business as the men's engine holds it on its first tick. */
-const night = (sound: System) => {
+const night = (sound: System, ticks: number = TICKS) => {
   const starts: { man: string; since: number; marks: number[] }[] = [];
   const rec: System = {
     name: "test.rec",
@@ -43,7 +43,7 @@ const night = (sound: System) => {
     },
   };
   const systems = makeSystems().systems.flatMap((s) => (s.slot === "sound" ? [sound] : s.slot === "room" ? [rec, s] : [s]));
-  const world = createEngine({ seed: SEED, mode: "capture", preset: "night.first", config, systems, autoplay: true }).step(TICKS);
+  const world = createEngine({ seed: SEED, mode: "capture", preset: "night.first", config, systems, autoplay: true }).step(ticks);
   return { world, starts, rows: world.sound.events as SoundEvent[] };
 };
 
@@ -90,22 +90,21 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     expect(mine.starts).toEqual(plain.starts);
   }, 30000);
 
-  it("four more takes that were bought and that nothing played (Dec 15, 2026): the roll out of the jacket, the keys picked up, the stack picked up, the ash knocked off; each on a mark the man's action carries, at his seat, at the plain force; a night gains those rows alone and the men's night is not timed by them", () => {
+  // The fourth of Dec 15, 2026, the ash knocked off on the `knock` of "puff his cigar", is out since Dec 16, 2026 (the
+  // lead's B8468): the body the page draws taps no ash there (tests/sound.ashseen.test.ts). No way of the puff plays cigar.ash.
+  it("three more takes that were bought and that nothing played (Dec 15, 2026): the roll out of the jacket, the keys picked up, the stack picked up; each on a mark the man's action carries, at his seat, at the plain force; no ash on any way of the puff; a night gains those rows alone and the men's night is not timed by them", () => {
     const FOUR: MarkSound[] = [
       { action: "top up", mark: "grab", id: "money.jacket" },
       { action: "take the keys", mark: "grab", id: "keys.handle" },
       { action: "take the money", mark: "grab", id: "money.handle" },
-      { action: "puff his cigar", mark: "knock", id: "cigar.ash" },
     ];
-    expect(MARK_SOUNDS.slice(1, 5)).toEqual(FOUR);
+    expect(MARK_SOUNDS.slice(1, 4)).toEqual(FOUR);
     for (const row of FOUR) expect(SOUND.has(row.id), row.id).toBe(true);
     // The reading alone: each action as the men's engine holds it, on the tick of its mark and a tick off.
     const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
     const men = (sal: object, tick: number) => ({ tick, men: { Sal: sal, Vince: still, Donnie: still } }) as unknown as World;
     for (const row of FOUR) {
-      // "puff his cigar" knocks the ash off in its second variant alone.
-      const variant = row.action === "puff his cigar" ? 2 : 0;
-      const doing = { action: row.action, variant, args: [], actionSince: 1000, actionUntil: 1120 };
+      const doing = { action: row.action, variant: 0, args: [], actionSince: 1000, actionUntil: 1120 };
       const marks = actionMarks(men(doing, 1000), "Sal").filter((m) => m.mark === row.mark).map((m) => m.tick);
       expect(marks.length, row.action).toBe(1);
       // Asked of the four's own rows (the table holds two more since, at a point of an action; their test is the next).
@@ -114,7 +113,10 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
       expect(soundsOfMarks(men(doing, marks[0] + 1))).toEqual([]);
       expect(soundsOfMarks(men(doing, marks[0] - 1))).toEqual([]);
     }
-    for (const variant of [0, 1, 3]) {
+    // The puppet's third way (variant 2) still carries its one `knock`; no row of the table reads it.
+    expect(actionMarks(men({ action: "puff his cigar", variant: 2, args: [], actionSince: 1000, actionUntil: 1120 }, 1000), "Sal").filter((m) => m.mark === "knock").length).toBe(1);
+    expect(MARK_SOUNDS.filter((r) => r.id === "cigar.ash")).toEqual([]);
+    for (const variant of [0, 1, 2, 3]) {
       const puff = { action: "puff his cigar", variant, args: [], actionSince: 1000, actionUntil: 1120 };
       // No ash is knocked off: by the whole table no row of cigar.ash, by the four's own rows nothing.
       for (let tick = 1000; tick <= 1120; tick++) {
@@ -122,9 +124,12 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
         expect(soundsOfMarks(men(puff, tick), FOUR), `variant ${variant}, tick ${tick}`).toEqual([]);
       }
     }
-    // A night: the rows gained are rows of the four alone, each at a man's seat; every other row stands as it stood.
-    const before = night(createSoundSystem({ markSounds: [MARK_SOUNDS[0]] }));
-    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 5) }));
+    // A night: the rows gained are rows of the three alone, each at a man's seat; every other row stands as it stood.
+    // 27,000 ticks, not the file's 6,000, since the ash is out: the three stand on rarer actions, and the first of
+    // them in this night is a man's top up (MEASURED Dec 16, 2026: money.jacket at Vince's seat, tick 26,630).
+    const LONG = 27000;
+    const before = night(createSoundSystem({ markSounds: [MARK_SOUNDS[0]] }), LONG);
+    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 4) }), LONG);
     const ids = FOUR.map((r) => r.id);
     const gained = after.rows.filter((e) => ids.includes(e.id));
     expect(before.rows.filter((e) => ids.includes(e.id))).toEqual([]);
@@ -132,16 +137,16 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     expect(gained.every((e) => e.action === "play" && e.kind === "sound" && /^seat:(Sal|Vince|Donnie)$/.test(String(e.source)))).toBe(true);
     expect(JSON.stringify(after.rows.filter((e) => !ids.includes(e.id)))).toBe(JSON.stringify(before.rows));
     expect(after.starts).toEqual(before.starts);
-    // A measure, printed: how many of each the first 100 seconds of seed 3 hold.
-    console.log(`MEASURED, night.first seed ${SEED}, ${TICKS} ticks: ${ids.map((id) => `${id} ${gained.filter((e) => e.id === id).length}`).join(", ")}`);
-  }, 60000);
+    // A measure, printed: how many of each the first 450 seconds of seed 3 hold.
+    console.log(`MEASURED, night.first seed ${SEED}, ${LONG} ticks: ${ids.map((id) => `${id} ${gained.filter((e) => e.id === id).length}`).join(", ")}`);
+  }, 240000);
 
   it("two more at a point of an action that carries no mark there (Dec 15, 2026): a chair creaks at 0.1 of \"lean back\", the tobacco sounds at 0.05 of \"puff his cigar\"; one start on that tick alone, at the man's seat, at the plain force; a night gains those rows alone and the men's night is not timed by them", () => {
     const TWO: MarkSound[] = [
       { action: "lean back", at: 0.1, id: "chair.creak" },
       { action: "puff his cigar", at: 0.05, id: "cigar.draw" },
     ];
-    expect(MARK_SOUNDS.slice(5, 7)).toEqual(TWO);
+    expect(MARK_SOUNDS.slice(4, 6)).toEqual(TWO);
     for (const row of TWO) expect(SOUND.has(row.id), row.id).toBe(true);
     const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
     const men = (man: "Sal" | "Vince" | "Donnie", doing: object, tick: number) => ({ tick, men: { Sal: still, Vince: still, Donnie: still, [man]: doing } }) as unknown as World;
@@ -164,8 +169,8 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     expect(soundsOfMarks(men("Sal", { action: "lean in", variant: 0, args: [], actionSince: 1000, actionUntil: 1090 }, 1009), TWO)).toEqual([]);
     expect(soundsOfMarks(men("Sal", { action: "lean back", variant: 0, args: [], actionSince: 1000, actionUntil: 1090 }, 1009), [{ action: "lean back", id: "chair.creak" }])).toEqual([]);
     // A night: the rows gained are rows of the two alone, each at a man's seat; every other row stands as it stood.
-    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 5) }));
-    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 7) }));
+    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 4) }));
+    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 6) }));
     const ids = TWO.map((r) => r.id);
     const gained = after.rows.filter((e) => ids.includes(e.id));
     expect(before.rows.filter((e) => ids.includes(e.id))).toEqual([]);
@@ -186,7 +191,7 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
       ...MEN3.map((man) => ({ action: "lean back", at: 0.05, id: CLOTH[man], man })),
       { action: "smooth his jacket", at: 0.3, id: "cloth.leather", man: "Vince" },
     ];
-    expect(MARK_SOUNDS.slice(7, 14)).toEqual(CLOTHS);
+    expect(MARK_SOUNDS.slice(6, 13)).toEqual(CLOTHS);
     for (const row of CLOTHS) expect(SOUND.has(row.id), row.id).toBe(true);
     const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
     const men = (man: "Sal" | "Vince" | "Donnie", doing: object, tick: number) => ({ tick, men: { Sal: still, Vince: still, Donnie: still, [man]: doing } }) as unknown as World;
@@ -211,8 +216,8 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     expect(soundsOfMarks(men("Donnie", drum, 127), [{ action: BUSINESS, mark: "knock", id: STAND_IN, man: "Sal" }])).toEqual([]);
     expect(soundsOfMarks(men("Donnie", drum, 127), [{ action: BUSINESS, mark: "knock", id: STAND_IN, man: "Donnie" }]).length).toBe(1);
     // A night: the rows gained are the three cloths alone, each at its own man's seat; every other row stands as it stood.
-    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 7) }));
-    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 14) }));
+    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 6) }));
+    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 13) }));
     const ids: string[] = Object.values(CLOTH);
     const gained = after.rows.filter((e) => ids.includes(e.id));
     expect(before.rows.filter((e) => ids.includes(e.id))).toEqual([]);
@@ -225,7 +230,7 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
 
   it("the glass set down (Dec 15, 2026): a man's sip ends with his glass let go on the felt, and glass.down_felt starts on that mark's tick, once, at his seat, in each of the sip's three variants; a sip cut short before the mark sounds nothing; a night gains that row alone and the men's night is not timed by it", () => {
     const GLASS: MarkSound = { action: "sip", mark: "release", id: "glass.down_felt" };
-    expect(MARK_SOUNDS.slice(14, 15)).toEqual([GLASS]);
+    expect(MARK_SOUNDS.slice(13, 14)).toEqual([GLASS]);
     expect(SOUND.has(GLASS.id)).toBe(true);
     const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
     const men = (man: "Sal" | "Vince" | "Donnie", doing: object, tick: number) => ({ tick, men: { Sal: still, Vince: still, Donnie: still, [man]: doing } }) as unknown as World;
@@ -242,8 +247,8 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
       }
     }
     // A night: the rows gained are the glass's alone, each at a man's seat; every other row stands as it stood.
-    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 14) }));
-    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 15) }));
+    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 13) }));
+    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 14) }));
     const gained = after.rows.filter((e) => e.id === GLASS.id);
     expect(before.rows.filter((e) => e.id === GLASS.id)).toEqual([]);
     expect(gained.length).toBeGreaterThan(0);
@@ -258,7 +263,7 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
       { action: "look at his cards", mark: "grab", id: "cards.pickup" },
       { action: "top up", at: 0.55, id: "money.roll" },
     ];
-    expect(MARK_SOUNDS.slice(15, 17)).toEqual(TWO);
+    expect(MARK_SOUNDS.slice(14, 16)).toEqual(TWO);
     for (const row of TWO) expect(SOUND.has(row.id), row.id).toBe(true);
     const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
     const men = (man: "Sal" | "Vince" | "Donnie", doing: object, tick: number) => ({ tick, men: { Sal: still, Vince: still, Donnie: still, [man]: doing } }) as unknown as World;
@@ -275,8 +280,8 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     // Cut before the point (the men's engine sets another action): no roll is laid, so none sounds.
     expect(soundsOfMarks(men("Donnie", still, 1055))).toEqual([]);
     // A night: the rows gained are the two's alone, each at a man's seat; every other row stands as it stood.
-    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 15) }));
-    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 17) }));
+    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 14) }));
+    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 16) }));
     const ids = TWO.map((r) => r.id);
     const gained = after.rows.filter((e) => ids.includes(e.id));
     expect(before.rows.filter((e) => ids.includes(e.id))).toEqual([]);
@@ -289,7 +294,7 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
 
   it("the palm on the table (Dec 15, 2026): table.slap starts on the knock of a man's laugh, once, at his seat, in the one variant that brings his hand down on the felt; the two other laughs, a laugh cut before the knock and another action's knock sound none; a night gains that row alone", () => {
     const ONE: MarkSound[] = [{ action: "laugh", mark: "knock", id: "table.slap" }];
-    expect(MARK_SOUNDS.slice(17, 18)).toEqual(ONE); // five more stand after it since Dec 16, 2026 (tests/sound.moremarks.test.ts)
+    expect(MARK_SOUNDS.slice(16, 17)).toEqual(ONE); // five more stand after it since Dec 16, 2026 (tests/sound.moremarks.test.ts)
     expect(SOUND.has("table.slap")).toBe(true);
     const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
     const men = (man: "Sal" | "Vince" | "Donnie", doing: object, tick: number) => ({ tick, men: { Sal: still, Vince: still, Donnie: still, [man]: doing } }) as unknown as World;
@@ -315,8 +320,8 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     // A night: no row but table.slap's moves, and the men's night is not timed by it. In these 6,000 ticks of seed 3
     // no man laughs that way, so the count printed is 0 (MEASURED in 60,000 ticks: seed 2 one, Donnie at tick 55,583,
     // gain 0.371; seeds 3 and 1987 none).
-    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 17) }));
-    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 18) }));
+    const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 16) }));
+    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 17) }));
     const gained = after.rows.filter((e) => e.id === "table.slap");
     expect(before.rows.filter((e) => e.id === "table.slap")).toEqual([]);
     expect(gained.every((e) => e.action === "play" && e.kind === "sound" && /^seat:(Sal|Vince|Donnie)$/.test(String(e.source)))).toBe(true);
