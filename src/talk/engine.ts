@@ -334,6 +334,13 @@ export const createTalk = (options: TalkOptions): Talk => {
   const useCauses = new Map<string, number>();
   let lastTriedCalm = -1;
   let antePaid = false;
+  /**
+   * The men who still owe their ante in this hand, where the game has said that it takes the player's ante only
+   * after theirs (hand.start with menFirst; the lead's B8919 and B8932). Empty: the player may pay.
+   */
+  let menOwe = new Set<Man>();
+  /** An ante nudge came due while a man still owed his ante. It was not said: the player could not pay then. */
+  let nudgeHeld = false;
   /** The player's keys are past the line (keys.in) and the hand for them is not yet decided (B1454, 5). */
   let keysIn = false;
 
@@ -1248,17 +1255,23 @@ export const createTalk = (options: TalkOptions): Talk => {
         talkStartedThisHand = !!story() || queue.some((p) => p.kind === "exchange" && p.started);
         antePaid = !!h.keysHand; // the hand for the keys has no ante
         dropWaiting(["B10.m01"], "the hand it was for is over"); // B8932: see pot.end
+        // A new ante call starts clean: who owes is told anew, and no held nudge of the hand before is kept.
+        menOwe = new Set(h.menFirst && !h.keysHand ? MEN : []);
+        nudgeHeld = false;
         // The nudges are counted from the end of the ante call, when it has been said (see start()).
         cancel("ante.");
         break;
       }
       case "ante.paid":
         antePaid = true;
+        nudgeHeld = false;
         cancel("ante.");
         dropWaiting(["A1.m02", "A1.m03"], "the player has paid");
         break;
       case "shuffle.start": {
         cancel("ante.");
+        menOwe.clear();
+        nudgeHeld = false;
         const waiting = story();
         if (waiting) waiting.held = false;
         break;
@@ -1481,6 +1494,17 @@ export const createTalk = (options: TalkOptions): Talk => {
       }
       nightStarted = true;
     }
+    if (h.kind === "ante.man") {
+      // A man has paid his ante. It sets nothing off and is no cause: only who still owes is kept. When the last
+      // man has paid, the game takes the player's ante from this tick. Only nudges that came due before it are
+      // counted again, from this tick, with the config's own seconds; a nudge that has not come due keeps its
+      // time, so a night where the men pay in time is said as it always was. Never for a player who has paid.
+      if (h.who && h.who !== "You" && menOwe.delete(h.who) && !menOwe.size && nudgeHeld) {
+        nudgeHeld = false;
+        if (!antePaid) armAnteNudges(0);
+      }
+      return;
+    }
     current = h;
     before(h);
     const rows = ROWS_BY_KIND.get(h.kind) ?? [];
@@ -1550,7 +1574,15 @@ export const createTalk = (options: TalkOptions): Talk => {
       const due = timers.filter((t) => t.at <= now);
       if (due.length) {
         timers = timers.filter((t) => t.at > now);
-        for (const t of due) internal(t.kind, { man: t.man, count: t.count });
+        for (const t of due) {
+          // "One stack past the line" is not said to a player whose ante the game cannot take yet (B8919).
+          if (t.kind === "talk.ante_nudge" && menOwe.size) {
+            nudgeHeld = true;
+            note(`A1.m0${(t.count ?? 0) + 1}`, `not raised now: ${[...menOwe].join(" and ")} still owe${menOwe.size === 1 ? "s" : ""} the ante, so the game cannot take the player's yet; the nudges are counted again from the tick it can`);
+            continue;
+          }
+          internal(t.kind, { man: t.man, count: t.count });
+        }
       }
     }
     for (let i = 0; i < unders.length; i++)
