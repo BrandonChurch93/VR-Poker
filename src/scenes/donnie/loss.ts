@@ -7,6 +7,7 @@ export const LOSS_ARG = "shown loss";
 // the winner. A full return uses these same poses in reverse.
 const FULL = [0, .08, .18, .28, .38, .48, .58, .67, .745, .82, .92, 1];
 const SHORT = [0, .08, .18, .28, .36, .43, .5];
+const SHORT_RETURN = [.45, .37, .27, .17, .07];
 
 /** The first step of a cut is the same one the previous tick predicted.
  * Every following step gives back what is left, never jumping to standing. */
@@ -17,7 +18,7 @@ export function lossAt(s: Readonly<ManState>, tick: number, k: number): number {
   // The second clip raises his right hand to his chest. Let it pass:
   // lower first and be up again before that wrist occupies his collar.
   const path = a.short ? SHORT : FULL;
-  const down = path.length - 1, held = a.short ? 1 : 3;
+  const down = path.length - 1, held = a.short ? 0 : 3;
   if (!(i > 0 && i < 2 * down + held)) return 0;
   const back = a.left === undefined ? down + held : Math.min(down + held, Math.floor((a.left - a.since) / k));
   if (back > 1 && back < Math.min(8, down) && i > back) {
@@ -29,6 +30,9 @@ export function lossAt(s: Readonly<ManState>, tick: number, k: number): number {
     const steps = Math.min(down, Math.ceil(atCut / .072));
     return i - back >= steps ? 0 : atCut * (1 - (i - back) / steps);
   }
+  // The second clip brings the fingers up to the zipper on steps 11–12.
+  // Leave the peak at step 6 and be completely upright at 12.
+  if (a.short && back === down && i > down) return SHORT_RETURN[i - down - 1];
   const j = Math.min(i, down, back) - Math.max(0, i - back);
   return path[j] ?? 0;
 }
