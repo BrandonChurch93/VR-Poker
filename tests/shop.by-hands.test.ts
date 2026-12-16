@@ -82,6 +82,18 @@ const aimedTurn = (w: Readonly<World>, side: HandSide, at: Vec3, man: Man): Quat
 };
 /** The two things the shop hears at the man their stream is on. */
 const AIMED = new Set(["hairspray", "extinguisher"]);
+// WHERE THE TWO ARE HELD TO BE AIMED: the wrist this far from the middle of his head as drawn, on the line to the
+// player's own head. The other things are led to 0.25 m short of his eyes; a can whose nozzle is turned at him
+// there stands in his head where the hands keep a hand out of a drawn head (agent/player-hands 550921fe: MEASURED
+// on the join, 2:55 AM MT, the hand held back on every tick, the aim never still, nothing heard). The can still
+// stands under 0.4 m from his head, the old rows' own bar, kept, by either grip: MEASURED at Donnie 386 mm by
+// the grip of 267d15ba; on the join 348 mm at 0.42 and 407 mm at 0.48.
+const STAND_OFF_M = 0.4;
+const standOff = (world: World, man: Man): Vec3 => {
+  const mid = world.men[man].headDrawn!.p, head = world.hands.head.p;
+  const d = Math.hypot(head[0] - mid[0], head[1] - mid[1], head[2] - mid[2]);
+  return [mid[0] + ((head[0] - mid[0]) * STAND_OFF_M) / d, mid[1] + ((head[1] - mid[1]) * STAND_OFF_M) / d, mid[2] + ((head[2] - mid[2]) * STAND_OFF_M) / d];
+};
 
 /** A night whose inputs are the hands' own scripted source from the first tick; `press` is pressed once, on tick 30. */
 const nightByHands = (press: string | null) => {
@@ -494,7 +506,7 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
     // A forearm short of his face, on the line from the player's own head.
     const head = world.hands.head.p;
     const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
-    const short: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+    const short: Vec3 = AIMED.has(item) ? standOff(world, "Vince") : [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
     // The clippers alone are run where the row says, "through his hair": at the top of his head as drawn (until
     // Dec 8, 2026, 0.15 m over world.men.Vince.head, the stand-in: B3339). A forearm short of his face they are
     // only near him, and since the lead's B3301 (4) clippers that are only near a man cut nothing: SEEN FAILING
@@ -1410,7 +1422,7 @@ describe("the held can and the blast on Donnie, by the hands (the lead's B8269, 
     const eyes = eyesOf(world, man);
     const head = world.hands.head.p;
     const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
-    const short: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+    const short: Vec3 = AIMED.has(item) ? standOff(world, man) : [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
     // The clippers and the tonic are worked on his head: at the top of his head as drawn (the rows at Vince above).
     const led = world.tick;
     n.leadAndWork("left", item === "clippers" || item === "tonic" ? onDrawnHead(world, man, [0, 0, 0], "top", 0) : short, 40, 90, AIMED.has(item) ? man : undefined);
