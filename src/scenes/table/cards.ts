@@ -1651,9 +1651,17 @@ export const stepFanWays = (things: ThingsSlice, bodySteps?: (seat: SeatName) =>
       t.p = [row[0] + (inHand[0] - row[0]) * s, row[1] + (inHand[1] - row[1]) * s, row[2] + (inHand[2] - row[2]) * s];
     }
   }
-  // A card that came down this tick lies in the row where `layFanDown` lays it.
-  for (const t of landed) {
-    if (spotOf(t) !== "row") continue;
+  // A card that came down this tick lies in the row where `layFanDown` lays it: by slot, each on those laid
+  // before it. THE CARDS THAT LAND TOGETHER HOLD ONE ANOTHER UP ONLY ONCE LAID (the lead's B8408, Dec 16, 2026:
+  // "fix contact if false"). On the way's last tick they stand at the row's place all in one plane, and each was
+  // laid in the order of the world's list on the others still standing there. MEASURED before (tests/
+  // table.private, seed 1987, Vince's five at B8.01): 3 2 1 2 3 cards' thicknesses over the felt on the tick
+  // they lay (the middle one on nothing; 4 in another night's order: 1.2 mm), then steps of 0.3 mm on three
+  // ticks to 2 1 0 1 2, slots 1 and 3 in one plane and over one another. So the ones landing are first in the
+  // air, where a flat thing holds up nothing (things.ts, `pileUnderAt`), and are laid slot by slot.
+  const down = landed.filter((t) => spotOf(t) === "row").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+  for (const t of down) t.where = "air";
+  for (const t of down) {
     const seat = t.data.seat as SeatName;
     const at = rowPlace(seat, Number(t.data.slot));
     layAt(things, t, at[0], at[1], qLying(ROWS[seat].yaw, t.data.faceUp === true));
