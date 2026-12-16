@@ -1,16 +1,42 @@
 // Reads from disk what startup validation needs to know about the files around the config
 // (src/core/validate.ts, ConfigFacts). Used by the build, the gate and the tests; the page gets the
 // file list from the build (vite.config.ts) and never ships the pictures themselves.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from "node:fs";
+import { basename, join } from "node:path";
 import { createHash } from "node:crypto";
 import { at, readJson, config, git } from "./paths.mjs";
 
 export const sha256File = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
 
+// A sparse checkout can keep the masters out of its working tree. Name their
+// copies only after checking the committed manifest and every byte it covers.
+// Neither the local directory nor the picture contents are sent to the page.
+const verifiedNames = (directory) => {
+  const fail = () => { throw new Error("BLOCKED: the reference images are not approved."); };
+  const dir = realpathSync(directory);
+  if (!/\/(out|deliver)\//.test(dir) || dir.includes("/references/approved")) fail();
+  const manifest = join(dir, "MANIFEST.sha256");
+  const expected = git("rev-parse", "--verify", "HEAD:references/approved/MANIFEST.sha256");
+  if (!expected || !lstatSync(manifest).isFile() || git("hash-object", "--", manifest) !== expected) fail();
+  const names = new Set();
+  for (const row of readFileSync(manifest, "utf8").trimEnd().split("\n")) {
+    const entry = /^([0-9a-f]{64}) [ *](.+)$/.exec(row);
+    if (!entry || basename(entry[2]) !== entry[2]) fail();
+    const file = join(dir, entry[2]);
+    if (!lstatSync(file).isFile() || sha256File(file) !== entry[1]) fail();
+    names.add("references/approved/" + entry[2]);
+  }
+  if (names.size !== 15) fail();
+  return names;
+};
+
 /** The paths the config names that exist on disk, written as the config writes them. */
 export const existingFiles = (cfg = config()) => {
   const named = [...Object.values(cfg.keys).map((k) => k.file), cfg.look.file, cfg.talk.reviewSet];
-  return named.filter((f) => typeof f === "string" && existsSync(at(f)));
+  const dir = process.env.VRPOKER_REFERENCE_COPY;
+  const copied = dir ? verifiedNames(dir) : null;
+  return named.filter((f) => typeof f === "string" &&
+    (copied && f.startsWith("references/approved/") ? copied.has(f) : existsSync(at(f))));
 };
 
 const readIf = (...p) => (existsSync(at(...p)) ? readJson(...p) : undefined);
