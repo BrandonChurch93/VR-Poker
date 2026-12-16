@@ -11,7 +11,7 @@ export const sha256File = (path) => createHash("sha256").update(readFileSync(pat
 // A sparse checkout can keep the masters out of its working tree. Name their
 // copies only after checking the committed manifest and every byte it covers.
 // Neither the local directory nor the picture contents are sent to the page.
-const verifiedNames = (directory) => {
+export const verifiedNames = (directory) => {
   const fail = () => { throw new Error("BLOCKED: the reference images are not approved."); };
   const dir = realpathSync(directory);
   if (!/\/(out|deliver)\//.test(dir) || dir.includes("/references/approved")) fail();

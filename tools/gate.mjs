@@ -9,6 +9,7 @@ import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { args } from "./lib/page.mjs";
 import { root, at, git, config } from "./lib/paths.mjs";
+import { verifiedNames } from "./lib/facts.mjs";
 import { laterPhase, lastLine } from "./lib/gate3.mjs";
 import { testsLine, testsRunLine, failedRowsOf, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, asItWas, liveLine, partsLine, judgedLine, sectionOf, statusLine } from "./lib/gate2.mjs";
 
@@ -88,6 +89,25 @@ export const signedOutLine = (progress) => {
   return { ok: false, detail: 'no MEASURED signed-out open of the deployed address is logged under "Status" in kit/PROGRESS.md yet' };
 };
 
+// The originals are never test inputs. Check the same working copy as the
+// build, even on a full checkout. An absent or bad copy must not fall back.
+export const approvedLine = (directory) => {
+  if (!directory) return { ok: false, detail: "set VRPOKER_REFERENCE_COPY to a verified copy under out/ or deliver/" };
+  let names;
+  try {
+    names = verifiedNames(directory);
+  } catch {
+    return { ok: false, detail: "the copied manifest or a copied picture is missing, changed, or not a regular file in the copy" };
+  }
+  const { keys } = config();
+  const missing = Object.keys(keys).filter((key) => !names.has(keys[key].file));
+  if (missing.length) return { ok: false, detail: `missing from the checked copy: ${missing.join(", ")}` };
+  const status = spawnSync("git", ["status", "--short", "--", "references/approved"], { cwd: root, encoding: "utf8" });
+  if (status.status !== 0) return { ok: false, detail: "the git status of the originals could not be verified" };
+  if (status.stdout.trim()) return { ok: false, detail: `git sees changes: ${status.stdout.trim()}` };
+  return { ok: true, detail: `${names.size} of 15 copied files match the committed manifest and git sees no change` };
+};
+
 const runGateCli = () => {
 const a = args();
 const phase = Number(a.flag("phase", "0"));
@@ -113,22 +133,13 @@ const run = (what, cmd, cmdArgs) => {
   say(r.status === 0, what, r.status === 0 ? `\`${cmd} ${cmdArgs.join(" ")}\` exit 0. ${short(tail.replace(/\u001b\[[0-9;]*m/g, ""), 110)}` : `\`${cmd} ${cmdArgs.join(" ")}\` exit ${r.status}. ${short(tail, 200)}`);
 };
 
-// In every phase: the approved pictures (AGENTS.md, stop condition 1). Read only, never rewritten.
-const approved = () => {
-  const dir = at("references", "approved");
-  const manifest = at("references", "approved", "MANIFEST.sha256");
-  if (!existsSync(manifest)) return say(false, "the approved pictures", "references/approved/MANIFEST.sha256 is missing");
-  const rows = readFileSync(manifest, "utf8").split("\n").filter((l) => l.trim());
-  const bad = [];
-  for (const row of rows) {
-    const [hash, ...rest] = row.trim().split(/\s+/);
-    const name = rest.join(" ").replace(/^\*/, "");
-    const file = `${dir}/${name}`;
-    if (!existsSync(file) || createHash("sha256").update(readFileSync(file)).digest("hex") !== hash) bad.push(name);
-  }
-  const changed = git("status", "--short", "references/approved");
-  say(!bad.length && !changed, "the approved pictures", bad.length ? `missing or changed: ${bad.join(", ")}` : changed ? `git sees changes: ${changed}` : `${rows.length} of ${rows.length} files match the manifest and git sees no change`);
-};
+// Fail before starting any subprocess that could load assets without a copy.
+const checked = approvedLine(process.env.VRPOKER_REFERENCE_COPY);
+const approved = () => say(checked.ok, "the approved pictures", checked.detail);
+if (!checked.ok) {
+  approved();
+  process.exit(1);
+}
 
 const phase0 = () => {
   approved();
