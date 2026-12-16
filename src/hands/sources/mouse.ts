@@ -10,7 +10,7 @@
 import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { carriedAt, gripFor, isFlatCore } from "../grips";
+import { carriedAt, chainGripFor, gripFor, isFlatCore } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -1077,11 +1077,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: off, ticks: ticks(TAP.backS), then: "free" as Mode },
     ]);
   };
-  /** The wrist that puts the pinch on a hanging handle: the hand comes up to it from below, its fingers up and ahead. */
+  /**
+   * The wrist that has a hanging handle in the hands' own grip of it (grips.ts, chainGripFor: the handle upright
+   * between the pads of the thumb and the forefinger), the fingers lying away from the shoulder as nearly as that
+   * grip lets them. It is the place the hands' system shows a hand that has the chain at (system.ts, the chain in
+   * the hand), so the clay hand does not leave the mouse's as it takes it. Before this the pinch point was put on
+   * the handle's axis, the fingers 60 degrees up: MEASURED, both pads inside the handle.
+   */
   const pullPose = (side: HandSide, one: Pull, downM = 0): HandPose => {
     const S = shoulderNow(side, c);
-    const q = qMul(qAxis([0, 1, 0], Math.atan2(-(one.p[0] - S[0]), -(one.p[2] - S[2]))), qAxis([1, 0, 0], PULL.upRad));
-    return { p: wristFor(q, pinchPointLocal(side), [one.p[0], one.p[1] - downM, one.p[2]]), q, pinch: 0, curl: CURLS.open };
+    const grip = chainGripFor(side);
+    const back = qConj(grip.thingInHand.q);
+    // (the way the fingers lie in the handle's own frame, and the turn about the cord that lays them away from the shoulder)
+    const lie = rot(back, [0, 0, -1]);
+    const q = qMul(qAxis([0, 1, 0], Math.atan2(one.p[0] - S[0], one.p[2] - S[2]) - Math.atan2(lie[0], lie[2])), back);
+    return { p: wristFor(q, grip.thingInHand.p, [one.p[0], one.p[1] - downM, one.p[2]]), q, pinch: 0, curl: CURLS.open };
   };
   /** One pull of a chain: to the handle, pinched, drawn down past the room's pull, let go; nothing is held. */
   const pull = (side: HandSide, one: Pull) => {

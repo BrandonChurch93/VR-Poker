@@ -84,9 +84,11 @@ export interface TablePort {
   /**
    * What hangs in the room to be pulled (the lamp's chain): where its handle is now, how near a pinching wrist has
    * hold of it, how hard the pinch and how far down one pull is (the room's own numbers; the room reads the hand).
-   * Read only. A port that does not say: none.
+   * `pinchOff`: the pinch under which the room lets it go; `maxPullM`: the farthest the handle comes down;
+   * `heldBy`: the hand the room says has it now, or null. The hands show their own grip on it (system.ts, the chain
+   * in the hand). Read only. A port that does not say: none.
    */
-  pulls?(world: Readonly<World>): { id: string; p: Vec3; grabM: number; pinchOn: number; pullM: number }[];
+  pulls?(world: Readonly<World>): { id: string; p: Vec3; grabM: number; pinchOn: number; pullM: number; pinchOff: number; maxPullM: number; heldBy: HandSide | null }[];
   /** Everything a hand can grab, for a mouse that aims at what it points to. */
   all(world: Readonly<World>): ThingShape[];
   pastTheLine(world: Readonly<World>): PastTheLine;

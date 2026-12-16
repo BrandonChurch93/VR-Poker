@@ -6,7 +6,7 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { bodyTurnInto, closeLimits, closeLimitsHeld, fistOn, flatMidY, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
+import { bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, fistOn, flatMidY, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -763,6 +763,43 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     }
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
+    // THE LAMP'S CHAIN IN THE HAND (config hands.coreGrips, "lamp chain"; the lead's B8045 and his mail of Dec 15,
+    // 2026, 11:57 PM MT). The room gives its chain to an empty hand that pinches with its wrist within `grabM` of the
+    // handle and reads the pull from that wrist's height (src/scenes/room/room.ts); it names no hold. Before this the
+    // hand was shown where the source had it, its thumb and forefinger closed on each other: MEASURED, the mouse's
+    // pinch point stood on the handle's own axis, both pads inside it. Now, by the room's own rule and on the same
+    // tick, the clay hand is put on the handle in the grip of grips.ts (chainGripFor: the handle between the pads of
+    // the thumb and the forefinger, upright, the cord rising past the thumb), keeping the turn it had by the shortest
+    // way; it goes down with the real wrist as far as the handle goes and stays on it, and the fingers stand on the
+    // handle's skin. The room reads this wrist: its height as the chain is taken is the handle's at rest less the
+    // grip's own, so the pull the room reads is the real wrist's way down. Let go as the room lets go: the pinch under
+    // `pinchOff`; the clay hand then catches the real one up (m.lag).
+    const pullsNow = port.pulls ? port.pulls(world) : [];
+    if (m.chain) {
+      const one = pullsNow.find((x) => x.id === m.chain!.id);
+      if (!one || st.holds !== null || inPinch < one.pinchOff || (one.heldBy !== null && one.heldBy !== side)) m.chain = undefined;
+    }
+    if (!m.chain && st.holds === null)
+      for (const one of pullsNow) {
+        if (one.heldBy !== null || inPinch < one.pinchOn || dist(st.wrist.p, one.p) > one.grabM) continue;
+        const up = rot(m.real.q, rot(chainGripFor(side).thingInHand.q, [0, 1, 0]));
+        const axis = cross(up, [0, 1, 0]);
+        const sin = len(axis);
+        const q = sin > 1e-9 ? qMul(qAxis(norm(axis), Math.atan2(sin, up[1])), m.real.q) : up[1] > 0 ? m.real.q : qMul(qAxis([1, 0, 0], Math.PI), m.real.q);
+        m.chain = { id: one.id, q: tidyQ(q), realY: m.real.p[1], restY: one.p[1], since: tick, from: [...st.curl] as FiveFingers };
+        break;
+      }
+    if (m.chain) {
+      const one = pullsNow.find((x) => x.id === m.chain!.id)!;
+      const grip = chainGripFor(side);
+      const down = Math.max(0, Math.min(one.maxPullM, m.chain.realY - m.real.p[1]));
+      st.wrist = { p: tidy3(sub([one.p[0], m.chain.restY - down, one.p[2]], rot(m.chain.q, grip.thingInHand.p))), q: m.chain.q };
+      // (a finger closed further than the handle lets it stands on the handle at once; one more open closes onto it over the grip's blend)
+      const k = smooth(clamp01((tick + 1 - m.chain.since) / blendTicks));
+      const from = m.chain.from;
+      st.curl = grip.curl.map((c, f) => tidy(lerp(Math.min(from[f]!, c), c, k))) as FiveFingers;
+      m.lag = tidy(dist(st.wrist.p, m.real.p));
+    }
     m.blocked = kept.moved;
     // by whom, on a tick a man holds it back (B2816, 2): the source's wrist's speed over this tick, and its fingers
     const man = kept.moved ? heldBackBy(kept.by, solids) : null;
@@ -858,6 +895,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       was.pinch === st.pinch &&
       was.curl.every((c, i) => c === st.curl[i]) &&
       was.lag === m.lag &&
+      !m.chain &&
       was.blocked === m.blocked &&
       was.height === m.heightBefore &&
       was.knockAt === m.knockAt &&

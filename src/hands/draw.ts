@@ -168,7 +168,8 @@ export const buildHands = (stage: Stage): HandsDrawer => {
       const safeQ = hand?.wrist?.q ? qSafe(hand.wrist.q) : lastGood[side].q;
       lastGood[side] = { p: safeP, q: safeQ };
       const safeWrist: Pose = { p: safeP, q: safeQ };
-      const safePinch = clamp01(hand?.pinch ?? 0);
+      // (a hand that has the lamp's chain is drawn at its curls on the handle, not at its pinch: system.ts, the chain in the hand)
+      const safePinch = world.hands.more?.[side]?.chain ? 0 : clamp01(hand?.pinch ?? 0);
       const safeCurl: FiveFingers = [
         clamp01(hand?.curl?.[0] ?? 0),
         clamp01(hand?.curl?.[1] ?? 0),
