@@ -588,3 +588,8 @@ A headset: UNKNOWN. Nothing is called MET.
 - PUSHED agent/whole-game-split-on-e96f14ac6 c5a6c7aa4051 (68-tick: table 14e0a3107a + byhands af0167f751, men c2f418f0fe, guard df708bb933). Unpushed: 52-tick 4095d25fe573, on lead d2fb45fba 2ff0e65ea80a, +men 2612feb1cf dde537f31891. tsc 0 on the first three (MEASURED).
 - MEASURED 52 and 68 alike: guard 10 of 13 (3 held cases, line 387, after 736d4320fa; 13 of 13 before), rollsplit 4 failed of 8, HOLDROLL night ROLL WHOLE 6 of 6, fails on COUNT OFF only (from tick 4182).
 - Nights m27400, BYHANDS 5/1987/1/2 running on both. A headset: UNKNOWN.
+
+## 11:59 AM Dec 16: B8992/B9012, isolated trials only
+- PUSHED: agent/whole-game-split-on-e96f14ac6 214d6d240ea6 (68 + men A/B 2612feb1cf + wrist 6fe3c2963c); trial-52 4095d25fe573; trial-d2fb45 2ff0e65ea80a. Supported line unmoved.
+- MEASURED: 1987/27400 passes with B; guard seed-2 night red at 64140-64156 isolated to B (A alone passes); rollsplit 4 failed of 8 on 52, 68, 68+B. Sent to men, wrist, twenty.
+- B9012 books check (new file, not committed yet): pile - owed rows + to-come-back = game on every tick, 4 cases seed 1987, 0 open ticks.
