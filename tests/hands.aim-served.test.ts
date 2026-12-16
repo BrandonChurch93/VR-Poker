@@ -466,4 +466,55 @@ describe("a tool is brought to a man's head by E, the pointer and T, the mouse a
     expect(got.holds).toBe(true);
     bounds(n);
   }, 300_000);
+
+  /**
+   * SAL, ACROSS THE TABLE (the lead's B8508: "Preserve the limits ... check ... the parts of the stroke that put him
+   * in legal reach ... Do not force a touch, enlarge the hit region, or alter the player's view"). In his chair the
+   * middle of his head is 1.631 m from either shoulder over the seat and the arm and the lean together do not come
+   * to it (MEASURED below, printed). He comes over the felt himself when he serves a thing bought and when he takes
+   * the money for it (src/hands/head-ball.ts, HEAD_GATE_LEAN): then the tool held out to him is at his head.
+   */
+  for (const [item, heardOf] of [["tonic", "use.tonic."], ["clippers", "use.clippers."]] as const) {
+    it(`Sal: in his chair he is not reached with the ${item}; as he leans over the felt to serve and to take the money for a second thing, T works it on him`, () => {
+      const n = served(item);
+      const { world, side } = n;
+      const sat = bring(n, "Sal");
+      expect(sat.near).toBeLessThan(sat.before);
+      expect(sat.skin).toBeGreaterThan(1);
+      expect(sat.heard.some((h) => h.startsWith(heardOf) && h.endsWith(".sal")), "in his chair he is not reached").toBe(false);
+      // a second thing is bought: he serves it and takes the money, leaning over the felt
+      expect(n.point(n.headOf("Sal"), 20)).toBe(true);
+      n.key("lean", true);
+      for (let i = 0; i < 24; i++) n.point(n.headOf("Sal"), 5);
+      const usesBefore = n.uses().length;
+      n.buy("flare");
+      let least = Infinity;
+      let leastAt = -1;
+      let skin = Infinity;
+      let doing = "";
+      for (let k = 0; k < 150; k++) {
+        if (k % 12 === 0) n.key("tip", true);
+        if (k % 12 === 4) n.key("tip", false);
+        n.point(n.headOf("Sal"), 5);
+        const d = dist(n.inHand().p, n.headOf("Sal"));
+        skin = Math.min(skin, outOf(n, "Sal", n.inHand().p));
+        if (d < least) {
+          least = d;
+          leastAt = world.tick;
+          doing = String((world.men.Sal as { action?: unknown }).action);
+        }
+      }
+      n.key("tip", false);
+      n.key("lean", false);
+      n.step(90);
+      const heard = n.uses().slice(usesBefore);
+      console.log(`${item} at Sal: in his chair ${sat.near.toFixed(3)} m from the middle of his head; as he leans over the felt ${least.toFixed(3)} m at tick ${leastAt} ("${doing}"), least ${skin.toFixed(2)} of his head's half sizes; heard ${heard.join(", ")}`);
+      expect(least).toBeLessThan(0.3);
+      expect(skin, "the thing's middle stays out of his head").toBeGreaterThan(1);
+      expect(heard.some((h) => h.startsWith(heardOf) && h.endsWith(".sal")), heard.join(",")).toBe(true);
+      expect(world.hands[side].holds).toBe(n.id);
+      expect(dist(world.hands.head.p, seatHead), "E up: he sits back").toBeLessThan(0.001);
+      bounds(n);
+    }, 300_000);
+  }
 });
