@@ -19,7 +19,7 @@ import { drawnAt } from "../src/scenes/men/drawn";
 import { BOOK as DONNIE_BOOK, playedFor as donniePlays } from "../src/scenes/donnie/built/played";
 import donnieSeconds from "../src/scenes/donnie/built/seconds.json";
 import { ACTIONS, ANSWER_EVENTS, ANSWER_WAITS } from "../src/scenes/sal/puppet/actions";
-import { bodyAnswerOf, lineAnswers, respond, standsStill, STARTLES, VINCE_STILL } from "../src/scenes/sal/puppet/respond";
+import { bodyAnswerOf, DONNIE_DIPS, LINE_ANSWERS, lineAnswers, respond, standsStill, STARTLES, VINCE_STILL } from "../src/scenes/sal/puppet/respond";
 import { BOOK as VINCE_BOOK, playedFor as vincePlays } from "../src/scenes/vince/built/played";
 import vinceSeconds from "../src/scenes/vince/built/seconds.json";
 import { readTheList } from "../src/sound/testing/listread";
@@ -68,10 +68,13 @@ describe("Vince's and Donnie's bodies at a thing done to them", () => {
     }
     // The counts to the event, so that a thing taken from a man's moves or given back is seen here. Vince: of his
     // 31, four are his stillness (B8183) and two his line's own act (the peanut, the dart: B8182, B8203).
-    expect(counts.Vince["lean back"] + counts.Vince["lean in"]).toBe(31 - 4 - 2);
-    expect(counts.Donnie["lean back"] + counts.Donnie["lean in"]).toBe(31 - 1);
-    expect(counts.Vince["lean back"]).toBe(9);
-    expect(counts.Donnie["lean back"]).toBeGreaterThanOrEqual(10);
+    // The line play's events by their whole names (B8216: the lead lays his moves on these events' clocks).
+    expect([...LINE_ANSWERS].sort()).toEqual(["hands.fist.donnie", "hands.fist.vince", "hands.peanut.donnie", "hands.peanut.vince", "use.darts.hit.vince"]);
+    expect([...DONNIE_DIPS].sort()).toEqual(["use.bottle_rocket.launch", "use.firecrackers.string"]);
+    expect(counts.Vince["lean back"] + counts.Vince["lean in"]).toBe(31 - 4 - 3);
+    expect(counts.Donnie["lean back"] + counts.Donnie["lean in"]).toBe(31 - 2);
+    expect(counts.Vince["lean back"]).toBe(8);
+    expect(counts.Donnie["lean back"]).toBe(14);
     console.log(`MEASURED: of 31 things done to each, lean back / turn to the player: Vince ${counts.Vince["lean back"]} / ${counts.Vince["lean in"]}, Donnie ${counts.Donnie["lean back"]} / ${counts.Donnie["lean in"]}`);
     // By the name: what hits, burns, sprays, cuts or is thrown; and what touches, grabs, flashes or pours.
     for (const stem of ["use.darts.hit", "use.extinguisher.blast", "use.hairspray.fire", "hands.slap", "hands.fist", "use.clippers.hair"]) expect(bodyAnswerOf(`${stem}.vince`), stem).toBe("lean back");
@@ -91,19 +94,22 @@ describe("Vince's and Donnie's bodies at a thing done to them", () => {
     }
     expect(respond(thing("hands.cutter.vince", "Vince"), "Vince", told)).toEqual([{ action: "lean back", args: ["hands.cutter.vince"], look: "You" }]);
     for (const man of ["vince", "donnie"] as const) expect(lineAnswers(`hands.peanut.${man}`)).toBe(true);
+    for (const [event, man] of [["hands.fist.vince", "Vince"], ["hands.fist.donnie", "Donnie"]] as const) expect(respond(thing(event, man), man, told), event).toEqual([]);
     expect(lineAnswers("use.darts.hit.vince")).toBe(true);
     expect(lineAnswers("use.darts.hit.donnie")).toBe(false);
     for (const [event, man] of [["hands.peanut.vince", "Vince"], ["hands.peanut.donnie", "Donnie"], ["use.darts.hit.vince", "Vince"]] as const) expect(respond(thing(event, man), man, told), event).toEqual([]);
     expect(respond(thing("hands.peanut.sal", "Sal"), "Sal", told)).toEqual([{ action: "answer", args: ["hands.peanut.sal"], look: "You" }]);
   });
 
-  it("Sal's answers stand as they stood, and a bang done to no man makes Sal and Donnie start back", () => {
+  it("Sal's answers stand as they stood, and a bang done to no man makes Sal start back, and Donnie at the ball of fire", () => {
     for (const event of ANSWER_EVENTS) expect(respond(thing(event, "Sal"), "Sal", told), event).toEqual([{ action: "answer", args: [event], look: "You" }]);
     for (const event of Object.keys(ANSWER_WAITS)) expect(respond(thing(event, "Sal"), "Sal", told), event).toEqual([{ look: "You" }]);
     for (const name of STARTLES) {
       expect(EVENTS.some((x) => x.event === name && x.man === null), name).toBe(true);
       // Vince has not moved (G4.17 after the string; B8183): the other two start back.
-      for (const man of ["Sal", "Donnie"] as const) expect(respond(thing(name, null), man, told), name).toEqual([{ action: "lean back", look: "You" }]);
+      expect(respond(thing(name, null), "Sal", told), name).toEqual([{ action: "lean back", look: "You" }]);
+      // Donnie's dip at the string and the rocket is the lead's line play (B8216); the ball of fire starts him back.
+      expect(respond(thing(name, null), "Donnie", told), name).toEqual(DONNIE_DIPS.includes(name) ? [] : [{ action: "lean back", look: "You" }]);
       expect(respond(thing(name, null), "Vince", told), name).toEqual([]);
     }
     for (const name of ["use.dice.roll", "use.boombox.play", "use.darts.bull", "buy.beer"]) for (const man of ["Sal", "Vince", "Donnie"] as const) expect(respond(thing(name, null), man, told), name).toEqual([{ look: "You" }]);
@@ -165,10 +171,12 @@ describe("Vince's and Donnie's bodies at a thing done to them", () => {
     for (const name of STARTLES) {
       const done = play(name, null);
       expect(done.vince, name).toEqual(quiet.vince);
-      // The same bang moves Donnie: the stillness is Vince's, not a thing that was not said.
-      expect(done.donnie.some((x) => x.startsWith("lean back|")), name).toBe(true);
+      // The ball of fire moves Donnie: the stillness is Vince's, not a thing that was not said. At the string and
+      // the rocket Donnie's slice too is the quiet night's (his dip is the lead's line play, B8216).
+      expect(done.donnie.some((x) => x.startsWith("lean back|")), name).toBe(!DONNIE_DIPS.includes(name));
+      if (DONNIE_DIPS.includes(name)) expect(done.donnie, name).toEqual(quiet.donnie);
       expect(quiet.donnie.some((x) => x.startsWith("lean back|"))).toBe(false);
     }
-    console.log(`MEASURED (night.first, seed 1987, the thing on tick ${AT}, ${AT + TICKS} ticks read): Vince's slice equal to the quiet night's on every tick for ${VINCE_STILL.join(", ")} and for ${STARTLES.join(", ")}; Donnie starts "lean back" at each of the ${STARTLES.length} bangs`);
+    console.log(`MEASURED (night.first, seed 1987, the thing on tick ${AT}, ${AT + TICKS} ticks read): Vince's slice equal to the quiet night's on every tick for ${VINCE_STILL.join(", ")} and for ${STARTLES.join(", ")}; Donnie starts "lean back" at ${STARTLES.filter((x) => !DONNIE_DIPS.includes(x)).join(", ")} alone`);
   }, 120_000);
 });
