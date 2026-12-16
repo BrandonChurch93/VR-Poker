@@ -43,6 +43,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 564, Dec 16, 2026, 7:29 AM MT. Working Looks 1427 Retry after interruption, 1428 Ready without browser storage and 1429 At the table after retry are from the local play folder F (56e29789c). Table Test 05 One hand from the seat is the last finished rough 121 s file from C, with voices crossing near 1:34. It is not the closing preview. These are already attached. Neither the shots nor the video prove a change at the public address. Ordinary notice suppressed; no held overnight items.
+
 - Status 563, Dec 16, 2026, 7:06 AM MT. Working Looks 1423 Donnie at the first visit, 1424 Returning to the table, 1425 Payout from the seat, 1426 Ready for hand two. Table Test 05 One hand from the seat: rough 121 s viewing copy of C (60f96dcea), not the closing preview. There is an offline voice overlap near 1:34. Local desktop evidence, not a new deployment. No change to quality, spending or review stops.
 - Status 562, Dec 16, 2026, about 6:56 AM MT. Delivered during the interruption without a stamp. Working Looks 1420 One hand in fifteen frames, 1421 Reaching toward Vince, 1422 At the compact table. Table Test 04 Sal and the hairspray.
 
@@ -618,13 +620,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 7:06 AM MT
+- Tick: Dec 16, 2026, 7:28 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 234 h 37 min (open); phase 4 234 h 37 min (open); phase 5 234 h 37 min (open); phase 6 9 h 52 min (open); phase 7 9 h 52 min (open).
-- Last status: Dec 16, 2026, 7:06 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 234 h 59 min (open); phase 4 234 h 59 min (open); phase 5 234 h 59 min (open); phase 6 10 h 15 min (open); phase 7 10 h 15 min (open).
+- Last status: Dec 16, 2026, 7:28 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2672,6 +2674,11 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8635 to B8641 (through Status 563; grouped). Faces: rollover and Donnie's slump. Sound: physical events, one trigger a movement, no added spend, and a correction to the offline mixer playing unready speech over the following line. Men: price, reach, returns, slide-back. Joiner: add deal fixes and sound tests and regenerate the played table. Light: typing and emulator proofs. Lead: save the superseded mouse work separately and drive Vince's reaction from the accepted hit and its actual object, not from the closest peanut or an eventual voice. MEASURED: Sal's four pot tests pass including the night to tick 25,000. Vince's test needs to account for the physical turn limit when the rebound passes behind his chair. No exception to the bound. Quality paused.
 - B8642 (Dec 16, 7:06 AM MT). MEASURED: 674-visitor on local embedded E, seed 1987, passed from the lobby to leaving with help, zero page errors. Ante, check, stand pat, two-stack call, show. Vince's pair of tens beat Sal's nines, Donnie's fives and the player's seven high, 12 stacks in the pot, table 800 dollars before and after. Hand two at tick 9821, wrist help at 10003, return to the lobby. No shortcut move keys. The parts register is 1,719 built, 119 stand-ins: Sal 23, Vince 36, Donnie 37 and sound 23; not a completion percentage. Test the packed E output with a second client before replacing the existing public build. No new site, approval, score or hardware result.
 
+- B8643 to B8648 (Dec 16, 7:06 to 7:29 AM MT, grouped from the checks and work orders). Continue the playable build on lead/gameplay, never merge the finished Sal work to main before Look lock. Bring in the deal from the top, Sal's empty reach, stack return order, the wet glass counted once, the adjusted mouse and scripted checks, played rows and file-backed sound routing. Check actual gestures for the fixed set of 57 rows, not a query that shrinks as rows leave stand-in. Preserve contact evidence for changes to the register. Keep Donnie's actual slump, rollover and the reactions to unvoiced rows in the work list. No new paid calls. MEASURED: the joined shader test 687 passed both tiers, and 691 passed 34 of 34 player-related tests. The 32-file run is separate and not yet counted.
+- B8649 to B8653 (same interval). Check recenter when several physics ticks fall between headset frames, the mixer's handling of an unready or silent line and real timing in a full capture. STATED: the recenter check changed from two failures to two passes on the headset emulator, not on hardware. MEASURED: F at 56e29789c puts the playable tier on the shared page without dropping the full recording build. 692 and 693: 127 files, 145.92 MB; first 6.51 MB, until ready 67.15 MB, strict hosting checks 14/14. The attempt to replace the same app timed out. The old script was seen in the public frame, not the new one. Signed-out automation 688 met HTTP 403 at the verification screen. Keep that distinct from a failure of the poker program. No second address.
+- B8654 to B8660 (same interval). Keep testing the show, the glass, the open palm, the deals, draws, fines and swaps, the return of three piles on seed 1, the physical visitor with storage refused, and shop regressions including the pen. Keep the slope bound and the 34 straight card paths. STATED: the retimed take is not ready to deliver; G4.22 is still cut. The staged hand remains a test only. MEASURED: 694 had an interrupted request, showed Try again, opened the controls and the nine credit paragraphs, entered the seat without storage at tick 18 on E1.01, 103 normal requests with no further failures. The separate Vince C6.21 viewer said NO FILE at tick 48 despite a packed face row; investigate loading and playback. 695 independently at tick 15 has Donnie's E1.01. 1,719 built, 119 stand-ins in 1,838 rows; not a project score. Gameplay ledger reread: 842 entries, 25,407 credits, 407 over the 25,000 limit. MEASURED: 4,538 byte-identical archived generated files consolidated by hard link on tmpfs, saving 251.89 MiB. Do not write into those archived files.
+- B8661 and B8662 (Dec 16, 7:28 AM MT). Joining the silent-line mixer and the headset recenter work on F. Protect value conservation after purchases, distinguish intended key stakes from incidental ones, test lost hands and controller changes while carrying cards or money. STATED: the joiner's 35-file selection passed in 33 files, two reporting differences on Sal's pot and the end-by-hands fixtures. The table's offered glass fix covers the observed Sal crossing, not every hypothetical approach by Vince. Check the evidence on the actual joined branch.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2933,6 +2940,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 7:29 AM MT. Local server 40323, embedded play F. 695 reached its seat. 696 is the next whole desktop visitor with storage refused (allow 16 minutes, then check the remaining transitions in short pieces). 689 is the serial 32-file joined check, account for the slow night tests separately (allow 32 minutes, split remainder at twice the estimate). Next: trace the packed face viewer, run the targeted headset check and both room shader checks on the next join. Keep browsers serial. Upload still open for the single public address.
+
 - Dec 16, 6:29 AM MT. Two E test groups in progress after a workspace slowdown; isolate any failures on the actual commit. The narrow film shader retry has a 3 minute test limit; run one browser at a time. Next: rebuild the checked embedded folder, host check, client and new visitor, allow 8 minutes per step. The old address remains until an update and signed-out visit succeed. The full hand is a separate job on the capture machine, not finished at this entry.
 
 - Dec 16, 6:03 AM MT. The card-turn and lamp-pull group passed. The wider 22-file job was slowed by the workspace outage. It is printing measurements again, including the rough seed 2 night; inspect completion and rerun smaller groups on overrun. Next join, shader pair and type check expected 10 minutes of responsive machine time, a split game/host check after that. Hand recording quarters and seam checks continue on the other machines. Keep responsive work going throughout. The D uploads ended without replacing the public game.
@@ -2970,6 +2979,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 7:29 AM MT. Same ten roles: whole_game_joiner (B8643, B8661); whole_read_third_reader (B8656); table_builder_twenty (seed 1 three-stack return); table_builder_twentyone (B8654, B8657); men_builder (B8655); shop_builder (B8660); sound_builder (B8650); gates_builder (B8651, B8658); donnie_head_second (B8644, B8659); world_light_m193 (B8649, B8662). Work on actions, not appearance. Time limits unchanged.
 
 ### Active roster (Dec 15, 2026, 9:23 PM MT)
 
