@@ -16,10 +16,14 @@ import { plateOf, type ShopPlate } from "./plate";
 import type { HeardNoise } from "./hears";
 import type { StuckDart } from "./stuck";
 import type { BallBack, BallHeld } from "./ballback";
+import type { VinceKept } from "./vincekeeps";
+import { stringJolt, type JoltRow } from "./jolt";
+import type { CigarState, CigarStep } from "./cigar";
 import type { ShowFeed, ShownThing } from "./showrows";
 import {
   createBuyingState,
   netAvailableDollars,
+  orderUidOfThing,
   nonPotDollars,
   orderUid,
   placePurchaseOrder,
@@ -262,6 +266,19 @@ export class ShopEngine {
   private dartsMost = 1;
   /** The balls given back on this tick and the balls the men have, where that list changed (src/shop/ballback.ts): written by syncWorld, then emptied. */
   private readonly ballsBack: BallBack[] = [];
+  /** The orders Vince's step 3 took since they were last read (src/shop/vincekeeps.ts). */
+  private readonly vinceTook: string[] = [];
+  /** The orders whose things he has in the world: their mark stays until the things are given back. */
+  private readonly vinceHas = new Set<string>();
+  /** What Vince keeps, where that list is other than it was (null: as it was); the things taken on this tick. */
+  private keptNow: VinceKept[] | null = null;
+  private readonly takenNow: string[] = [];
+  /** The bangs of this tick that kick what lies near (src/shop/jolt.ts). */
+  private readonly joltsNow: JoltRow[] = [];
+  /** The player's cigar as the shop last heard it (src/shop/cigar.ts): undefined, as it was. */
+  private cigarNow: CigarState | null | undefined = undefined;
+  /** Actions of this tick said to the sound (world.things.happened, what "activity"). */
+  private readonly activities: { cue: string; id: string; at: Vec3 }[] = [];
   private ballsHeld: BallHeld[] | null = null;
   private showAsk: { things: ShownThing[]; feed: ShowFeed } | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
@@ -661,8 +678,16 @@ export class ShopEngine {
       if (launched !== null && this.rocketSpentFor === launched) return { effect: { events: [], sounds: [], notes: ["rocket_already_said_spent"], blocked: true }, resolutions: [] };
       this.rocketSpentFor = launched;
     }
+    const litBefore = this.recovery.room.lighterLit === true;
     const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config);
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
+    // The string lit kicks what lies near it (src/shop/jolt.ts); the lighter's lid opened is said to the sound
+    // (the lead's B8127: `lighter.open` on the tick the flame comes up). Both from where the thing held is.
+    if (effect.blocked !== true && action.item === "firecrackers" && action.kind === "light_string") this.joltOfTick(stringJolt(this.placeOfBought(heldItem?.uid ?? null)?.p ?? null));
+    if (!litBefore && this.recovery.room.lighterLit === true) {
+      const lighter = this.placeOfBought(heldItem?.uid ?? null);
+      if (lighter !== null) this.activity("lighter.open", lighter.id, lighter.p);
+    }
     // A launch that names its thing (the hands'; B6023 (3)) is said for that thing; one that names none, for the newest bought.
     if (effect.blocked !== true && action.item === "bottle_rocket" && action.kind === "launch") this.rocketNamed = typeof namedThing === "string" && namedThing !== "" ? namedThing : null;
     const resolutions = this.resolveEffectEvents(effect);
@@ -717,6 +742,76 @@ export class ShopEngine {
     for (const id of ask) if (!this.dartsAsk.includes(id)) this.dartsAsk.push(id);
     for (const row of back) this.ballsBack.push({ id: row.id, p: [row.p[0], row.p[1], row.p[2]], v: [row.v[0], row.v[1], row.v[2]] });
     if (held !== null) this.ballsHeld = held.map((h) => ({ ...h, p: [h.p[0], h.p[1], h.p[2]] }));
+  }
+
+  /** The extinguisher is being squeezed (it puts out the player's cigar too: src/shop/cigar.ts). */
+  get extinguisherBlasting(): boolean {
+    return this.recovery.room.extinguisherBlasting === true;
+  }
+
+  /** Where the first thing of an order that is in the room is, as the world was last read (readWorld), or null. */
+  private placeOfBought(uid: string | null): { id: string; p: Vec3 } | null {
+    if (uid === null || this.roomThings === null) return null;
+    for (const t of this.roomThings) {
+      if (!t || t.data?.bought !== uid || t.where === "away" || !Array.isArray(t.p) || !t.p.every(Number.isFinite)) continue;
+      return { id: t.id, p: [t.p[0], t.p[1], t.p[2]] };
+    }
+    return null;
+  }
+
+  /** The orders Vince's step 3 took since this was last asked (src/shop/vincekeeps.ts); the list is emptied. */
+  drainVinceTook(): string[] {
+    return this.vinceTook.splice(0, this.vinceTook.length);
+  }
+
+  /**
+   * What Vince keeps on this tick (src/shop/vincekeeps.ts, keepStep). `orders`: named in world.shop.gone on this
+   * tick; `taken`: their things, named in world.shop.usedUp (so the table takes one out of a hand too) and in
+   * world.shop.taken, for this one tick; `back`: given back, in world.shop.back as a ball is; `kept`: what he has,
+   * where the list is other than it was (null: as it was), kept in world.shop.kept and absent while he has nothing.
+   */
+  keptOfTick(orders: readonly string[], taken: readonly string[], back: readonly BallBack[], kept: readonly VinceKept[] | null): void {
+    for (const uid of orders) {
+      if (!this.gone.includes(uid)) this.gone.push(uid);
+      this.vinceHas.add(uid);
+    }
+    for (const id of taken) {
+      if (!this.dartsAsk.includes(id)) this.dartsAsk.push(id);
+      if (!this.takenNow.includes(id)) this.takenNow.push(id);
+    }
+    for (const row of back) this.ballsBack.push({ id: row.id, p: [row.p[0], row.p[1], row.p[2]], v: [row.v[0], row.v[1], row.v[2]] });
+    if (kept !== null) {
+      this.keptNow = kept.map((k) => ({ ...k }));
+      // An order none of whose things he has any more is the player's again: its mark comes off.
+      for (const uid of [...this.vinceHas]) {
+        if (kept.some((k) => orderUidOfThing(k.id) === uid)) continue;
+        this.vinceHas.delete(uid);
+        const item = this.buying.looseItems.find((l) => l.uid === uid);
+        if (item && !this.temper.vinceConfiscatedUids.includes(uid)) item.confiscatedByVince = false;
+      }
+    }
+  }
+
+  /** A bang of this tick that kicks what lies near it (src/shop/jolt.ts): said in world.shop.jolt for this one tick. */
+  joltOfTick(row: JoltRow | null): void {
+    if (row !== null) this.joltsNow.push({ p: [row.p[0], row.p[1], row.p[2]], reachM: row.reachM, mps: row.mps });
+  }
+
+  /** An action of this tick said to the sound: one row of world.things.happened, what "activity" (the lead's B8051). */
+  activity(cue: string, id: string, at: Vec3): void {
+    this.activities.push({ cue, id, at: [at[0], at[1], at[2]] });
+  }
+
+  /**
+   * The player's cigar on this tick (src/shop/cigar.ts, cigarStep). `takeFrom`: the box one is taken out of: one row
+   * of world.shop.made for the table to make it. `state`: written in world.shop.cigar, absent while he has none.
+   * `lighted`: the talk's own name `cigar.light` (C15.m01) is raised once.
+   */
+  cigarOfTick(step: CigarStep): void {
+    if (step.takeFrom !== null) this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "cigar", count: 1, from: step.takeFrom });
+    this.cigarNow = step.state;
+    for (const c of step.cues) this.activity(c.cue, c.id, c.at);
+    if (step.lighted) this.raiseTableName("cigar.light");
   }
 
   /**
@@ -835,6 +930,8 @@ export class ShopEngine {
   onHandEnd(): { readonly returnedVinceUids: string[]; readonly cooledMen: ManName[] } {
     const cooled = coolTempersOnHandEnd(this.temper, this.config);
     for (const uid of cooled.returnedVinceUids) {
+      // One whose things he has in the world keeps its mark until they are given back (keptOfTick).
+      if (this.vinceHas.has(uid)) continue;
       const item = this.buying.looseItems.find((l) => l.uid === uid);
       if (item) item.confiscatedByVince = false;
     }
@@ -980,6 +1077,13 @@ export class ShopEngine {
     this.gone.length = 0;
     this.made.length = 0;
     this.nextMadeSeq = 1;
+    this.vinceTook.length = 0;
+    this.vinceHas.clear();
+    this.takenNow.length = 0;
+    this.keptNow = [];
+    this.joltsNow.length = 0;
+    this.cigarNow = null;
+    this.activities.length = 0;
     this.quartersMade = 0;
     this.crackersPulled.clear();
     this.printThings.clear();
@@ -1075,6 +1179,13 @@ export class ShopEngine {
     this.gone.length = 0;
     this.made.length = 0;
     this.nextMadeSeq = 1;
+    this.vinceTook.length = 0;
+    this.vinceHas.clear();
+    this.takenNow.length = 0;
+    this.keptNow = [];
+    this.joltsNow.length = 0;
+    this.cigarNow = null;
+    this.activities.length = 0;
     this.quartersMade = 0;
     this.crackersPulled.clear();
     this.printThings.clear();
@@ -1236,6 +1347,34 @@ export class ShopEngine {
       if (this.ballsHeld.length > 0) withBalls.ballHeld = this.ballsHeld;
       else if (withBalls.ballHeld !== undefined) delete withBalls.ballHeld;
       this.ballsHeld = null;
+    }
+    // What Vince took on this step and what he keeps (src/shop/vincekeeps.ts), the bangs that kick (src/shop/jolt.ts)
+    // and the player's cigar (src/shop/cigar.ts). `taken` and `jolt` stand for this one step; `kept` and `cigar`
+    // while there is one. `taken` and `kept` are no fields of ShopSlice (the engine's owner's file).
+    const withKept = shop as typeof shop & { taken?: string[]; kept?: VinceKept[] };
+    if (this.takenNow.length > 0) withKept.taken = this.takenNow.splice(0, this.takenNow.length);
+    else if (withKept.taken !== undefined) delete withKept.taken;
+    if (this.keptNow !== null) {
+      if (this.keptNow.length > 0) withKept.kept = this.keptNow;
+      else if (withKept.kept !== undefined) delete withKept.kept;
+      this.keptNow = null;
+    }
+    if (this.joltsNow.length > 0) shop.jolt = this.joltsNow.splice(0, this.joltsNow.length);
+    else if (shop.jolt !== undefined) delete shop.jolt;
+    if (this.cigarNow !== undefined) {
+      if (this.cigarNow === null) {
+        if (shop.cigar !== undefined) delete shop.cigar;
+      } else {
+        const was = shop.cigar;
+        const now = this.cigarNow;
+        if (!was || was.thing !== now.thing || was.cut !== now.cut || was.lit !== now.lit || was.litTick !== now.litTick || was.drawTick !== now.drawTick) shop.cigar = now;
+      }
+      this.cigarNow = undefined;
+    }
+    if (this.activities.length > 0) {
+      const happened = world.things?.happened;
+      if (Array.isArray(happened)) for (const a of this.activities) happened.push({ what: "activity", cue: a.cue, id: a.id, at: a.at, speed: 0, on: "You" });
+      this.activities.length = 0;
     }
     // The eighteen set out (src/shop/showrows.ts): `show` for the table on this one step, `shown` kept for the drawer.
     // Neither is a field of ShopSlice.
@@ -1466,6 +1605,7 @@ export class ShopEngine {
           const takenUid = res.answerBack.itemUid;
           const loose = this.buying.looseItems.find((l) => l.uid === takenUid);
           if (loose) loose.confiscatedByVince = true;
+          if (loose && !this.vinceTook.includes(takenUid)) this.vinceTook.push(takenUid);
         }
       }
     }

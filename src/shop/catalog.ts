@@ -102,6 +102,7 @@ export const TABLE_NAMES_THE_SHOP_RAISES: ReadonlyMap<string, { readonly man: Ma
   ["peanut.in_glass", { man: "Sal" }],
   ["peanut.eat", { man: null }],
   ["lighter.flick", { man: null }],
+  ["cigar.light", { man: null }],
 ]);
 
 /** Every event name declared in script/shop_events.json (125 events). */

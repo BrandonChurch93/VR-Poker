@@ -712,7 +712,8 @@ export const readLooseFromWorld = (
   buying.looseItems = buying.looseItems.filter((item) => {
     const t = byId.get(item.uid);
     if (!t) return true;
-    if (t.where === "away") return false;
+    // Away because Vince has it (src/shop/vincekeeps.ts) is not gone: it is the player's again when the hand is over.
+    if (t.where === "away") return item.confiscatedByVince === true;
     item.inView = headSees(head, t.p);
     item.onTable = t.where === "table";
     return true;
