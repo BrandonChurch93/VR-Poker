@@ -1,0 +1,18 @@
+tests/men.storyjacket.test.ts on 60f96dceacf813930e6e672b2b309ab5ade38924 (clean tree, detached), npx vitest run --maxWorkers=1, nothing else running; the file's 600 s kept
+MEASURED A12.04, rough, seed 1987: man_tops_up (200 dollars) read at world tick 68462; his "top up" from +2 to +106; lines in the 130 ticks after: +12 A12.04 Vince (to +120); his shapes: vince_body, vince_jacket, head, eyeball_L, eyeball_R, toothpick
+MEASURED A12.04 money, rough: 20 stacks; hidden on every tick before step 9 (+38); on it 20 ride, the furthest 0.0 mm from the middle of his palm
+MEASURED A12.04 inside, rough: on the touch step (+38) 20 of 20 riding stacks have the jacket's shape before them from the eyes, the least 41 mm behind its first face; riding stacks behind it by step: 9:20/20 10:0/20 11:0/20 12:0/20 13:0/20 14:0/20 15:0/20 16:0/20 17:0/16 18:0/12 19:0/8 20:0/4; the first step none is behind it: 10; the first thing on the line to his palm on the touch step: vince_jacket 46 mm before it
+MEASURED A12.04 release, rough: his right wrist against the control, mm, on the steps it differs: 6:10.6 7:21.2 8:31.8 9:42.4 10:22.6 11:15.0 12:7.5; the most 42.4 mm; on every other tick of the 131 read 0.0000 mm at most. The control on the touch step: the palm -7 mm against the jacket's face (under 0: before it), 0 of 20 stacks behind it
+MEASURED A12.04 entered, rough: drawn first on +34 (step 8), then on +38 (step 9), +42 (step 10), +54 (step 13), +70 (step 17) only; against the night drawn on every tick: his two wrists 0.0000 mm apart at most, 80 drawn stacks 0.0000 mm at most, every stack's part the same
+MEASURED A12.04 control, rough: on the line from the eyes to the jacket's front point the jacket's shape is met 1.6 to 27.7 mm from the point, on 26 of 26 steps
+MEASURED A12.04, film, seed 1987: man_tops_up (200 dollars) read at world tick 68462; his "top up" from +2 to +106; lines in the 130 ticks after: +12 A12.04 Vince (to +120); his shapes: vince_belt, vince_body, vince_buckle, vince_buttons, vince_jacket, vince_shoes, vince_trousers, vince_turtleneck, head, eyeball_L, eyeball_R, toothpick
+MEASURED A12.04 money, film: 20 stacks; hidden on every tick before step 9 (+38); on it 20 ride, the furthest 0.0 mm from the middle of his palm
+MEASURED A12.04 inside, film: on the touch step (+38) 20 of 20 riding stacks have the jacket's shape before them from the eyes, the least 41 mm behind its first face; riding stacks behind it by step: 9:20/20 10:0/20 11:0/20 12:0/20 13:0/20 14:0/20 15:0/20 16:0/20 17:0/16 18:0/12 19:0/8 20:0/4; the first step none is behind it: 10; the first thing on the line to his palm on the touch step: vince_jacket 46 mm before it
+MEASURED A12.04 release, film: his right wrist against the control, mm, on the steps it differs: 6:10.6 7:21.2 8:31.8 9:42.4 10:22.6 11:15.0 12:7.5; the most 42.4 mm; on every other tick of the 131 read 0.0000 mm at most. The control on the touch step: the palm -7 mm against the jacket's face (under 0: before it), 0 of 20 stacks behind it
+MEASURED A12.04 entered, film: drawn first on +34 (step 8), then on +38 (step 9), +42 (step 10), +54 (step 13), +70 (step 17) only; against the night drawn on every tick: his two wrists 0.0000 mm apart at most, 80 drawn stacks 0.0000 mm at most, every stack's part the same
+MEASURED A12.04 control, film: on the line from the eyes to the jacket's front point the jacket's shape is met 1.1 to 46.2 mm from the point, on 26 of 26 steps
+ ✓  unit  tests/men.storyjacket.test.ts (20 tests) 163789ms
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Duration  167.30s (transform 2.63s, setup 0ms, import 3.33s, tests 163.79s, environment 0ms)
+exit 0

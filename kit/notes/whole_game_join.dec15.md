@@ -449,3 +449,8 @@
 - kit/notes/patches/saldiscard-on-lead-60f96dce.patch: src/scenes/sal/built/discard.ts (new), src/scenes/sal/built/handsteps.ts (2 lines + import), tests/men.saldiscard.test.ts (new).
 - MEASURED on C with it: tests/men.saldiscard 3 pass + 1 todo; tests/table.fansteps 6 pass; 8 neighbour files 47 pass; the sound log is the same list with the rule on and off (seed 1987 to 24,200: 902 events; seed 2 to 30,000: 1,212). Both tiers the same numbers: carried on 0 ticks (was 240, 238 over 60 mm); 0 of 12 cards down after his first fresh card left (was 11); longest step 46.3 mm.
 - OPEN: his nearer hold is 184.7 to 227.3 mm from the card on the tick it goes (todo row). His right hand picking out of his fan is not played.
+
+## 5:19 AM Dec 16: B8520 run, B8546 begun, B8551 read
+- MEASURED: tests/men.storyjacket on C 60f96dce, one worker: 20 of 20, 163.8 s; excerpt kit/notes/runs/storyjacket-on-60f96dce.txt (sent to the lead, 2037).
+- B8546: Sal's whole exchange is mine, base D d436a9f3b. Plan sent to table twentyone: one action still ("dealer draws"), its first steps his file swap-cards.1 (pick 11, lay 18, pick 25, lay 31), then the draw's 20; the table part in a new file table/salswap.ts with two hooks in table/index.ts. STATED, nothing built yet.
+- B8551: reading sal/puppet/system.ts line 1262 (his own business) against line 1029 (his take). Probe next.
