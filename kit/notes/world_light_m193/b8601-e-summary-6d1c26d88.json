@@ -1,0 +1,73 @@
+{
+  "baseCommit": "6d1c26d881d3b8b9d8d52a46142d3ff591b0e5a6",
+  "branch": "agent/b8601-e-proof",
+  "checks": {
+    "fistAndGrabCard": {
+      "test": "tests/men.fist-grabcard.test.ts",
+      "status": "PASS 2/2 (5.3s)",
+      "donnieFist": {
+        "event": "hands.fist.donnie",
+        "eventTick": 19,
+        "dipStart": 24,
+        "peakBendRad": -1.704,
+        "dipEnd": 140,
+        "lineH1_06": 221,
+        "temperDonnie": 2
+      },
+      "vinceGrabCard": {
+        "event": "hands.grab.cards.vince",
+        "cardId": "card.32",
+        "eventTick": 1116,
+        "gestureB8_01": "1392..1488",
+        "lineB8_01": 1116,
+        "heldByPlayerTicks": 0
+      }
+    },
+    "runtime57": {
+      "test": "tests/men.57-runtime.test.ts",
+      "status": "PASS 1/1 (27.2s)",
+      "distinctMotion": 50,
+      "vinceStill": 4,
+      "genericLine": [
+        "donnie.answer.hands.peanut.donnie",
+        "vince.answer.hands.peanut.vince"
+      ],
+      "noResponseUnderShopGagsAlone": [
+        "vince.answer.hands.grab.cards.vince"
+      ]
+    },
+    "twoHandsEmulator": {
+      "controller": {
+        "file": "kit/notes/world_light_m193/b8601-e-two-hands-controller-6d1c26d88.json",
+        "status": "PASS 3/3 (seeds 2,4,5)",
+        "totalTicks": 32854,
+        "mismatch": 0,
+        "lost": 0,
+        "netStacks": 80
+      },
+      "hand": {
+        "file": "kit/notes/world_light_m193/b8601-e-two-hands-hand-6d1c26d88.json",
+        "status": "PASS 3/3 (seeds 2,4,5)",
+        "totalTicks": 33294,
+        "mismatch": 0,
+        "lost": 0,
+        "netStacks": 80
+      }
+    },
+    "storageFreeVisitorAndEmbeddedLive": {
+      "unitAndRestartTests": "tests/page.embedded-packs.test.ts 4/4 PASS; tests/page.restart.test.ts 3/3 PASS (unstepped, stepped, throwing storage)",
+      "embeddedBuild": "out/work/embedded/site (108 files, 240.94 MB, deleted after probe)",
+      "totalRequests": 60,
+      "notFound": 0,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "faceRequests": [
+        "/packs/faces.b03b0bea.json (200 at boot, 657 index rows, 400 rows)",
+        "/packs/faces-later.695935fc.json (200 at sit)"
+      ],
+      "looseFaceRequests": 0,
+      "performancesDraw": "YES: Donnie:E1.01 jawOpen animated 0.0097..0.1726 across live rAF frames",
+      "leaveRestartReload": "leave->over:true nights:1 tick:857 -> sit2 nights:1 -> reload+sit nights:0"
+    }
+  }
+}
