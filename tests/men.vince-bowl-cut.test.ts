@@ -7,7 +7,8 @@ import { emptyWorld, stillInputs, type Ctx, type World } from "../src/core/world
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { HAND, system } from "../src/scenes/table";
 import { carriedGlassOf } from "../src/scenes/table/glasshold";
-import { VINCE_BOWL } from "../src/scenes/table/vincebowl";
+import { VINCE_BOWL, vinceBowlPalmAt } from "../src/scenes/table/vincebowl";
+import { BOWL_HAND } from "../src/scenes/vince/bowlhand";
 
 const clock = clockNumbers();
 const fixture = (jacket: boolean, endTick = 74128) => {
@@ -30,10 +31,102 @@ const fixture = (jacket: boolean, endTick = 74128) => {
       lineSince: 74076, lineAtStart: "E4.08", lineSinceAtStart: 74076 });
     world.tick++;
   };
-  return { world, step, glass: world.things.list.find(t => t.id === "glass.Vince")! };
+  return { world, step, ctx, glass: world.things.list.find(t => t.id === "glass.Vince")! };
 };
 
+it("a fresh offer and a return clear old release coordinates; an unsuccessful pickup leaves none", () => {
+  const { world, step } = fixture(true);
+  while (world.tick < 74078) step();
+  const bowl = world.things.list.find(t => t.id === VINCE_BOWL.id)!;
+  const stale = { releaseX: 1, releaseY: 2, releaseZ: 3 };
+  const clear = () => { for (const key of Object.keys(stale)) expect(bowl.data).not.toHaveProperty(key); };
+  expect(world.things.vinceBowl).toBeUndefined();
+  Object.assign(bowl.data, stale);
+  while (world.tick < 74121) step();
+  clear();
+  const way = world.things.vinceBowl!;
+  while (world.tick < way.downTick + 2) step();
+  Object.assign(bowl.data, stale);
+  world.game.happenings = [{ kind: "deal_started" }] as never;
+  step();
+  world.game.happenings = [];
+  clear();
+  expect(way.back).toBe(true);
+  while (world.tick < way.awayTick!) step();
+  world.hands.left.holds = VINCE_BOWL.id;
+  step();
+  expect(bowl.where).toBe("away");
+  expect(way.givenTick).toBeNull();
+  clear();
+});
+
 for (const tier of ["rough", "film"] as const) {
+  it(tier + ": once the bowl is taken, moving it left or right cannot steer Vince's returning arm", async () => {
+    const seated = await seatThree(tier, true);
+    try {
+      const vince = seated.men.Vince;
+      const wrist = seated.bones.Vince.R;
+      const arm = ["upper_arm_R", "forearm_R", "hand_R"].map(name => vince.root.getObjectByName(name)!);
+      const pose = (w: World) => {
+        vince.drawAt(w, w.tick);
+        wrist.updateWorldMatrix(true, false);
+        return arm.flatMap(b => b.matrixWorld.toArray());
+      };
+      for (const when of ["held", "carried", "over the felt"] as const) {
+        const grab = (direction: number) => {
+          const { world, step, ctx } = fixture(false);
+          if (when === "over the felt") {
+            // Same clear landing fixture as table.vincebowl.test; a catch on the landing arc.
+            for (const x of world.things.list) if (x.kind === "keys" || ((x.kind === "stack" || x.kind === "roll") && x.owner === "Vince")) x.where = "away";
+          }
+          while (world.tick < 74079) step();
+          const way = world.things.vinceBowl!;
+          expect(way.held).toBe(when !== "over the felt");
+          const t = when === "held" ? way.downTick + 55 : way.downTick - 10;
+          while (world.tick < t) step();
+          const b = world.things.list.find(x => x.id === VINCE_BOWL.id)!;
+          const hand = world.hands.left, o = HAND.gripOffset;
+          const point = vinceBowlPalmAt(world, t)!;
+          pose(world);
+          const last = wrist.getWorldPosition(new THREE.Vector3());
+          hand.wrist = { p: [b.p[0] - o[0], b.p[1] - o[1], b.p[2] - o[2]], q: [0, 0, 0, 1] };
+          hand.pinch = 1;
+          hand.holds = b.id;
+          step();
+          expect(way.givenTick).toBe(t);
+          const frames = [pose(world)];
+          const startX = b.p[0];
+          let peak = last.distanceTo(wrist.getWorldPosition(new THREE.Vector3())) * 1000;
+          const restart: World = JSON.parse(JSON.stringify(world));
+          for (let i = 1; i <= BOWL_HAND.fallSteps * (clock.tickHz / clock.puppetStepHz); i++) {
+            const before = wrist.getWorldPosition(new THREE.Vector3());
+            if (i <= 6) hand.wrist.p[0] += direction * 0.015;
+            restart.hands.left.wrist.p[0] = hand.wrist.p[0];
+            system.step(restart, stillInputs(restart.tick, config), restart.tick, ctx);
+            restart.tick++;
+            step();
+            frames.push(pose(world));
+            peak = Math.max(peak, before.distanceTo(wrist.getWorldPosition(new THREE.Vector3())) * 1000);
+            expect(pose(restart)).toEqual(frames[i]);
+            expect(restart.things.list.find(x => x.id === b.id)).toEqual(b);
+            if (i === 5) {
+              // A seek has no preceding draw of this world to supply the release point.
+              const seek: World = JSON.parse(JSON.stringify(world));
+              expect(pose(seek)).toEqual(frames[i]);
+              const shown = vince.drawAt(seek, seek.tick) as { bowl?: { asked: number[] } };
+              expect(shown.bowl?.asked).toEqual([point[0], point[1] + BOWL_HAND.palmOverM, point[2]]);
+            }
+          }
+          expect((b.p[0] - startX) * direction).toBeGreaterThan(0.08);
+          expect(peak).toBeLessThanOrEqual(60);
+          return frames;
+        };
+        const left = grab(-1), right = grab(1);
+        for (let i = 0; i < left.length; i++) expect(left[i], "return tick +" + i).toEqual(right[i]);
+      }
+    } finally { seated.leave(); }
+  }, 60000);
+
   it(tier + ": Vince puts the glass down before reaching for his bowl and gives it once", async () => {
     const seated = await seatThree(tier, true);
     try {

@@ -45,7 +45,7 @@
 //           back below the rim in `gameBackTicks` (20); and it is not made on a tick a move of the game has his hand.
 //   The way back: restTick (it starts, from `backFrom`) .. backOverTick (over `origin`) .. backDownTick (at
 //   `origin`) .. awayTick (put away; it stands `handTicks` at `origin` first, but for "game").
-import type { SpokenLine, Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import type { HandSide, SpokenLine, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
 import { kindOf } from "./kinds";
@@ -211,8 +211,13 @@ export const vinceBowlInHand = (world: World, tick: number): boolean => {
 /** Where his palm is on it at a tick: on its rim on the side away from where it goes, at its top. */
 export const vinceBowlPalmAt = (world: World, tick: number): Vec3 | null => {
   const way = vinceBowlWay(world);
-  const p = vinceBowlPoseAt(world, tick);
-  if (!way || !p) return null;
+  if (!way) return null;
+  // A seek may start in his return. At release his palm was on the original
+  // path, not at the new position in the player's grip.
+  const at = tick === way.givenTick ? thingById(world.things, way.id)?.data : null;
+  const p: Vec3 | null = at && typeof at.releaseX === "number" && typeof at.releaseY === "number" && typeof at.releaseZ === "number"
+    ? [at.releaseX, at.releaseY, at.releaseZ] : vinceBowlPoseAt(world, tick);
+  if (!p) return null;
   const kind = kindOf(VINCE_BOWL.kind);
   const far = hyp2(way.rest[0] - way.from[0], way.rest[2] - way.from[2]);
   const ux = far > 1e-9 ? (way.rest[0] - way.from[0]) / far : 0;
@@ -249,7 +254,14 @@ const inHand = (t: Thing, at: Vec3, tick: number, clock: ClockNumbers): void => 
   t.where = "air";
 };
 
+const clearRelease = (t: Thing): void => {
+  delete t.data.releaseX;
+  delete t.data.releaseY;
+  delete t.data.releaseZ;
+};
+
 const start = (world: World, lineStart: number, offered: number, t: Thing, tick: number, clock: ClockNumbers): void => {
+  clearRelease(t);
   const things = world.things;
   const kind = kindOf(VINCE_BOWL.kind);
   const origin = vinceBowlOrigin();
@@ -288,6 +300,7 @@ const dealStarts = (world: World): boolean => {
  * tick. `why` "game": a move of the game has his hand already, and it is back below the rim in `gameBackTicks`.
  */
 const takeBack = (world: World, t: Thing, way: VinceBowlWay, tick: number, clock: ClockNumbers, why: "time" | "deal" | "game"): void => {
+  clearRelease(t);
   const at = vinceBowlPoseAt(world, tick) ?? [t.p[0], t.p[1], t.p[2]];
   if (!way.held) {
     // carried toward a clear place on cards.ts's way: that way ends here
@@ -311,6 +324,27 @@ const takeBack = (world: World, t: Thing, way: VinceBowlWay, tick: number, clock
   way.backOverTick = tick + Math.round(level * k);
   way.backDownTick = tick + Math.max(Math.round(level * k) + 1, Math.round((level + down) * k));
   way.awayTick = way.backDownTick + (why === "game" ? 0 : VINCE_BOWL.handTicks);
+};
+
+const give = (t: Thing, way: VinceBowlWay, tick: number): void => {
+  t.owner = "You";
+  way.given = true;
+  way.givenTick = tick;
+};
+
+/** hold succeeds after stepVinceBowl. The player has it now, not on the next table step. */
+export const takeVinceBowl = (things: ThingsSlice, side: HandSide, tick: number): void => {
+  const way = things.vinceBowl;
+  if (!way || way.given || way.id !== VINCE_BOWL.id) return;
+  const t = thingById(things, way.id);
+  if (t?.where !== "hand" || t.heldBy !== side || t.data.path) return;
+  if (tick < way.letGoTick) {
+    // hold already moved t.p. Sample the original hand path or landing arc at
+    // the pickup tick, while the path's numbers still belong to the offer.
+    const p = inHandAt(way, tick) ?? pathAt(things.list, t, tick).p;
+    [t.data.releaseX, t.data.releaseY, t.data.releaseZ] = p;
+  }
+  give(t, way, tick);
 };
 
 /** One tick of Vince's bowl: made at E4.08, brought up, slid over or held out, the player's once given. Before the paths are stepped. */
@@ -351,10 +385,8 @@ export const stepVinceBowl = (world: World, tick: number, clock: ClockNumbers): 
   const t: Thing | undefined = thingById(things, way.id);
   if (!t || t.where === "away") return;
   if (!t.data.path) {
-    // Its way is over (it lies at its place), or the player's hand took it out of the air or out of his hand: it is the player's.
-    t.owner = "You";
-    way.given = true;
-    way.givenTick = tick;
+    // Its way ended on the felt, or a saved night already has it in the player's hand.
+    give(t, way, tick);
     return;
   }
   // HIS HAND IS THE GAME'S FIRST (the lead's B8154 and B8247). A move of the game has his hand: the bowl in it

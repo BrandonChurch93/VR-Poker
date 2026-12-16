@@ -31,7 +31,7 @@ import { carriedGlassesIn } from "./glasshold";
 import { lostByLean, stepPours } from "./pour";
 import { stepDrinks } from "./drinks";
 import { stepBought } from "./bought";
-import { stepVinceBowl } from "./vincebowl";
+import { stepVinceBowl, takeVinceBowl } from "./vincebowl";
 import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { stepTakenOff } from "./takeoff";
@@ -476,6 +476,7 @@ export const system: System = {
           // (A die's pair's other die lying beside it comes up with it: dice.ts; B8056.)
           const mate = dieMateNear(things, hand.holds);
           if (hold(things, hand.holds, side, grip)) {
+            if (hand.holds === things.vinceBowl?.id) takeVinceBowl(things, side, safeTick);
             takeMateAlong(things, hand.holds, mate, side);
             // What he took is said once: the pot's money, the whiskey bottle, a capped beer (acts.ts; B8063).
             sayTaken(things, hand.holds, safeTick);

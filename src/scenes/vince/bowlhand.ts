@@ -20,8 +20,8 @@
 //     Where the table ends the offer at that move (its cc20ead5: `ended` "game", the bowl below the rim in 20
 //     ticks) his hand does not follow the bowl down: it goes to the move from where the palm was on the tick
 //     the bowl started back (MEASURED by the table's builder with the hand following: 90.7 mm in a step).
-//   - TAKEN OUT OF HIS HAND by the player (the table then has no tick of it): the hand goes home from the tick
-//     after the last one the table had it in his hand, from where his palm was asked on that tick.
+//   - TAKEN OUT OF HIS HAND by the player: the table keeps the release point at givenTick. The hand goes home
+//     from there, never following the player's grip. Only this return samples the same ease between body keys.
 // A closed form of the world and the tick but for two things kept by the world (a WeakMap, as ./still.ts keeps
 // its own): the last tick a move of the game had his hand, and the last tick and place the bowl was in it. A world drawn from a later tick alone reads the
 // action before his present one instead.
@@ -115,7 +115,11 @@ export const bowlHandShareAt = (world: Readonly<World>, tick: number, k: number)
   const kept = lastIn.get(world);
   const off = bowlHandOffTick(world, tick) ?? (kept && kept.tick < tick ? kept.tick + 1 : null);
   if (off === null) return 0;
-  return Math.min(up, 1 - ease((Math.floor((tick - off) / k) + 1) / BOWL_HAND.fallSteps));
+  // A handoff can fall between body steps. Keep the same keys and end tick,
+  // distributing the wrist's travel between them only on a player catch.
+  const fall = (tick - off) / k;
+  const caught = way.given && way.givenTick === off && off < way.letGoTick && !gameEnded(way);
+  return Math.min(up, 1 - ease(((caught ? fall : Math.floor(fall)) + 1) / BOWL_HAND.fallSteps));
 };
 
 const lastGame = new WeakMap<object, number>();
