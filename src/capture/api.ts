@@ -935,7 +935,10 @@ export const createStage = (o: StageOptions) => {
     },
     /** An event of the mouse or of a key for the mouse hands of live play, at the next tick (src/hands, MouseEvent). False where no mouse hands play. */
     mouse: (event: MouseEvent) => {
-      if (!mouse || !night || headset || contextHold.lost()) return false;
+      if (!mouse || !night || headset) return false;
+      // A key released (also on blur) cancels an existing hold on the first
+      // restored tick. Mouse up can lay down or throw a thing, so keep it blocked.
+      if (contextHold.lost() && !(event.type === "key" && !event.down)) return false;
       mouse.push(night.engine.world.tick, event);
       return true;
     },
