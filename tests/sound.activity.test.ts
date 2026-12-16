@@ -239,6 +239,16 @@ describe("built is \"the page reaches it\": the tool counts a line as a play onl
     // A file of the sound's own that names the cue says nothing; nor does a comment; nor a line without the word `cue`.
     const own = playedTable(rows, [["src/sound/things.ts", things], ["src/sound/other.ts", pour], ["src/scenes/table/a.ts", '// cue: "pour.overfill"\nconst x = "pour.overfill";\n']]);
     expect(own.played).toEqual([]);
+    // The core's reader of the cues says none (the lead's B8147): a line there with `cue` and the cue's string is not a sayer.
+    const reader = playedTable(rows, [["src/sound/things.ts", things], ["src/core/activity.ts", 'if (row.cue === "pour.own") spend();\n']]);
+    expect(reader.played).toEqual([]);
+    expect(reader.listens.map((a: { said: unknown[] }) => a.said.length)).toEqual([0, 0]);
+    // A table of cues by kind, named in capitals and ending _CUE, says them (BREAK_CUE of src/scenes/table/things.ts);
+    // a name that only holds the letters does not (rescue, CUES, MY_CUE_X).
+    const byKind = playedTable(rows, [["src/sound/things.ts", things], ["src/scenes/table/b.ts", 'const POUR_CUE = { own: "pour.own", over: "pour.overfill" };\n']]);
+    expect(byKind.played).toEqual(["pour.glug", "pour.overflow"]);
+    const notATable = playedTable(rows, [["src/sound/things.ts", things], ["src/scenes/table/b.ts", 'const rescue = "pour.own";\nconst CUES = "pour.own";\nconst MY_CUE_X = "pour.own";\nconst aB_CUE = "pour.own";\n']]);
+    expect(notATable.played).toEqual([]);
     // The caller without the list is a road that went missing, not a silence.
     expect(activityRoad([["src/sound/things.ts", "stepActivities(world, ctx);"]], new Set(["pour.glug"])).broken).toBe(true);
     expect(playedTable(rows, [["src/sound/things.ts", "const x = stepActivities(world, ctx);"]]).missingRoads.map((m: { file: string }) => m.file)).toContain("src/sound/things.ts");
