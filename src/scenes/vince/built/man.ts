@@ -10,6 +10,7 @@ import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { seatHeadYawBounds } from "../../../faces/live";
 import { applyFace, type Head } from "../../../faces/head";
+import { applyHair, shopHairOf } from "../../../faces/hair";
 import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
@@ -655,6 +656,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       order.push("faceAt");
       applyFace(head, face);
       order.push("applyFace");
+      applyHair(head, shopHairOf(world)); // the shop's clippers and tonic (src/faces/hair.ts); writes only when a flag of his changed
       applyBody(body, face);
       order.push("applyBody");
       // The shoulders' share of a big look, on the bone that carries both arms and the neck: the reader took it
