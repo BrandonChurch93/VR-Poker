@@ -31,6 +31,7 @@ import type { ShowcaseConfig } from "../../core/config";
 import type { World } from "../../core/world";
 import { solveArm } from "../men/reach";
 import { ACTIONS } from "../sal/puppet/actions";
+import { mayCarryOn } from "../table/glasshold";
 import { vinceBowlInHand, vinceBowlPalmAt, vinceBowlWay } from "../table/vincebowl";
 
 export const BOWL_HAND = {
@@ -90,7 +91,26 @@ export const bowlHandOffTick = (world: Readonly<World>, tick: number): number | 
 export const bowlHandShareAt = (world: Readonly<World>, tick: number, k: number): number => {
   const way = vinceBowlWay(world as World);
   if (!way || tick < way.madeTick) return 0;
-  const up = ease((Math.floor((tick - way.madeTick) / k) + 1) / BOWL_HAND.riseSteps);
+  // The returning sip wrist is still moving. Preserve the same approach keys
+  // and lift, sharing the distance between them on non-body ticks. If the
+  // keys themselves coincide with body ticks, sample the ease continuously.
+  const man = world.men?.Vince;
+  const elapsed = tick - way.madeTick;
+  const step = Math.floor(elapsed / k);
+  let up = ease((step + 1) / BOWL_HAND.riseSteps);
+  if (step < BOWL_HAND.riseSteps - 1 && elapsed % k !== 0 && man &&
+      (man.action === "sip" || (man.action === "idle" && man.cutOf?.action === "sip" && mayCarryOn(world, "Vince", way.madeTick)))) {
+    if ((way.madeTick - man.actionSince) % k === 0 || k <= 2) {
+      up = ease((elapsed / k + 1) / BOWL_HAND.riseSteps);
+    } else {
+      // First visible tick is made + 1. Don't skip the initial key.
+      const start = way.madeTick + step * k + (step === 0 ? 1 : 0);
+      const next = way.madeTick + (step + 1) * k;
+      const bodyStep = (t: number) => Math.floor((t - man.actionSince) / k);
+      const free = (end: number) => end - start - (bodyStep(end) - bodyStep(start));
+      up += (ease((step + 2) / BOWL_HAND.riseSteps) - up) * free(tick) / free(next);
+    }
+  }
   if (bowlHandOn(world, tick)) return up;
   const kept = lastIn.get(world);
   const off = bowlHandOffTick(world, tick) ?? (kept && kept.tick < tick ? kept.tick + 1 : null);
