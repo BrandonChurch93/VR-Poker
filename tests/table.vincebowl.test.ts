@@ -270,7 +270,7 @@ describe("Vince's own bowl at E4.08", () => {
     expect(b.rows.filter((r) => r.what === "landed" && r.id === "bowl.Vince").map((r) => r.on)).toEqual(["felt"]);
   });
 
-  it("his hand first, and the game's before the bowl's (B8247): it stands at origin 20 ticks before it starts up; a deal started while it is held out ends the offer and he takes it back the whole way, standing 20 ticks at origin before it is put away; a move of the game as his action has it back below the rim in 16 ticks; and it is not made on a tick a move of the game has his hand", () => {
+  it("his hand first, and the game's before the bowl's (B8247): it stands at origin 20 ticks before it starts up; a deal started while it is held out ends the offer and he takes it back the whole way, standing 20 ticks at origin before it is put away; a move of the game as his action has it back below the rim in 20 ticks; and it is not made on a tick a move of the game has his hand", () => {
     // 1. it stands, then rises
     const a = night();
     a.step(40);
@@ -317,15 +317,15 @@ describe("Vince's own bowl at E4.08", () => {
     man.action = "look at his cards";
     man.actionSince = 200;
     b.step(1);
-    expect(vinceBowlWay(b.world)).toMatchObject({ back: true, ended: "game", restTick: 200, backDownTick: 216, awayTick: 216, given: false });
-    b.step(15);
+    expect(vinceBowlWay(b.world)).toMatchObject({ back: true, ended: "game", restTick: 200, backDownTick: 220, awayTick: 220, given: false });
+    b.step(19);
     expect(bowl(b)!.where).toBe("air");
     b.step(1);
     expect(bowl(b)!.where).toBe("away");
     expect(far(bowl(b)!.p, vinceBowlOrigin())).toBeLessThan(1e-9);
     expect(bowl(b)!.owner).toBeNull();
-    console.log(`[vince bowl] back below the rim in 16 ticks from a move of the game: longest step ${(seenB.most * 1000).toFixed(1)} mm in a tick, least over what lies under it ${(seenB.leastOver * 1000).toFixed(1)} mm`);
-    expect(seenB.most).toBeLessThanOrEqual(0.07);
+    console.log(`[vince bowl] back below the rim in 20 ticks from a move of the game: longest step ${(seenB.most * 1000).toFixed(1)} mm in a tick, least over what lies under it ${(seenB.leastOver * 1000).toFixed(1)} mm`);
+    expect(seenB.most).toBeLessThanOrEqual(0.06);
     expect(seenB.leastOver).toBeGreaterThanOrEqual(0.02);
 
     // 4. the line starts while a move of the game has his hand: the bowl is made on the first tick it has not
