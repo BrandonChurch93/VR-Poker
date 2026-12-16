@@ -860,13 +860,28 @@ export interface DrawnOnMove extends Pose {
   lift?: number;
 }
 
+/** Whether the roll of the own break that stack `t` came out of (same seat, same `mvOwn`) is written with his action and not yet away. */
+const ownRollStillSeen = (list: readonly Thing[], t: Readonly<Thing>): boolean => {
+  const d = t.data;
+  if (t.kind !== "stack" || typeof d.mvOwn !== "number" || d.mvFromHand !== true) return false;
+  for (const r of list) {
+    if (!r || r.kind !== "roll" || r.data.mvOwn !== d.mvOwn || r.data.mvSeat !== d.mvSeat) continue;
+    return r.where !== "away" && r.data.mvKind === "roll_in" && r.data.mvAlone !== true && typeof r.data.mvSince === "number";
+  }
+  return false;
+};
 /**
  * Where a thing on a man's move is drawn on a tick, or null for a thing drawn where the world has it: one
  * with no stamp or no steps, one the player holds, and one that has landed and that the world has laid to
  * rest too.
  */
 export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
-  const drawn = onMoveOf(world, t, tick) ?? aloneOver(world, t, tick);
+  const first = onMoveOf(world, t, tick) ?? aloneOver(world, t, tick);
+  // NO DOUBLE DISPLAY OF A MAN'S OWN BREAK (the lead's B9038, B9047, Dec 16, 2026; money.ts, breakRoll): a stack out
+  // of his hand that is of his own break is not seen while that break's roll, written with his action, is not yet
+  // away. MEASURED (tests/table.ownbreak, a made-up giver): with the stacks' touch on the roll's let go tick the
+  // roll and the stacks were both seen for 1 tick. Seen or not only: no place, way or count is touched.
+  const drawn = first && !first.hidden && ownRollStillSeen(world.things.list, t) ? { ...first, hidden: true } : first;
   // A card put on a path from a man's hand (a fold, a discard, a gather): it is not at the path's start at
   // once. What is left of its way from the hand rides on the place (cards.ts, wayLeftOf).
   const ride = drawn ? wayLeftOf(t) : null;

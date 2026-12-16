@@ -13,7 +13,7 @@ import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing, stacksMeet } from "./things";
 import { holdPointOf, startPath } from "./cards";
-import { stampGroup, stampMove, stampTop, unstampMove, type MoveBy } from "./handsteps";
+import { ownBreakIsByHand, stampGroup, stampMove, stampTop, unstampMove, type MoveBy, type OwnBreakShape } from "./handsteps";
 import { hyp2 } from "./hyp";
 import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, NO_KEYS_PLACE, inHeapRoom, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
 
@@ -228,9 +228,10 @@ export const potPlace = (n: number): { at: Flat; yaw: number } => {
 };
 
 /** New stacks for a seat, brought into the world through its own hand (a man pulls out more money; Sal breaks a roll). */
-export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName, count: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
+export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName, count: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">, at?: Readonly<[number, number, number]>): Thing[] => {
   const out: Thing[] = [];
-  const hold = holdPointOf(from);
+  // (`at`: where his hand has them from instead of his hold point: the place of a roll he breaks himself; B9047.)
+  const hold = at ?? holdPointOf(from);
   for (let n = 0; n < count; n++) {
     const pile = nextPile(things, seat);
     const made = things.made[`stack.${seat}`] ?? 0;
@@ -244,8 +245,16 @@ export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName,
   return out;
 };
 
+/** Writes on a stamped piece that it is of a man's own break (handsteps.ts, HandMove `ownBreak`, `ownRoll`): the break's tick and where the roll lay. */
+const markOwn = (t: Thing, tick: number, lay: Readonly<[number, number, number]>): void => {
+  t.data.mvOwn = tick;
+  t.data.mvOwnX = lay[0];
+  t.data.mvOwnY = lay[1];
+  t.data.mvOwnZ = lay[2];
+};
+
 /** A roll is broken into stacks: the roll goes to the dealer's hand and out of the game, the stacks come from it. */
-export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers): Thing[] => {
+export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers, forPush?: Pick<MoveBy, "seat" | "kind"> & { shape: Omit<OwnBreakShape, "worth" | "rollAt"> }): Thing[] => {
   const rolls = moneyOf(things, seat).filter((t) => t.kind === "roll");
   // WHICH ROLL OF THE PLAYER'S (the game says only that one is broken): one that lies past his line (the one he
   // pushed) before one that lies at his place, and either before one in his hand or on a way (the lead's B8259:
@@ -257,6 +266,31 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
   roll.data.spot = "gone";
   const breaker: SeatName = seat === "You" ? (game.dealer as SeatName) : seat;
   const hold = holdPointOf(breaker);
+  // A MAN'S OWN ROLL, BROKEN FOR A PUSH OF HIS, IS HIS HAND'S MOVE WHERE A GIVER'S OWNER HAS REGISTERED IT (the lead's
+  // B9038 and B9047, Dec 16, 2026: "three hidden placeholders can't appear at his hand while spent roll still drawn
+  // nor jump 264 mm across a puppet step ... no double display / honest accounting, no clock or threshold
+  // relaxation"; "roll_in, 2 change_out, 3 mvFromHand from actual roll; one other stack stays live until touch").
+  // MEASURED before (the wrist's builder's trace, night.first seed 2, Vince's raise sent 32284; the same raise on
+  // tests/table.awardride SEED=2, sent 32283): nothing of his break is stamped. The roll goes to his hold point
+  // alone until +31; the five stacks are made at his hold point, 264 mm from where the roll lay, their ways from +1,
+  // +5, +9, +13, +17; the push stamps three of them from there, the other two fly to his piles alone from +13, +17.
+  // NOW, for a registered seat and kind (handsteps.ts, registerOwnBreak; with none registered all is as before): the
+  // roll is stamped "roll_in" as HIS OWN move from where it lies, its way waiting as the dealer's does, so it lies
+  // there until his hand's touch and is away after that hand's let go (rollways.ts); the stacks are made in his
+  // hand AT THE ROLL'S PLACE, stamped "change_out" as his own from there, not out until his hand's touch; all carry
+  // the break's tick (`mvOwn`). The push then takes its stacks of them as it did (pushToPot). No amount, owner,
+  // spot, id or tick of the game is touched.
+  if (seat !== "You" && forPush && forPush.seat === seat && roll.where === "table" && roll.heldBy === null && roll.data.path !== true && ownBreakIsByHand(seat, forPush.kind, { ...forPush.shape, worth, rollAt: [roll.p[0], roll.p[1], roll.p[2]] })) {
+    const lay: [number, number, number] = [roll.p[0], roll.p[1], roll.p[2]];
+    const self = seat as ManName;
+    startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", delayTicks: rollInWaitTicks(clock), by: { seat: self, kind: "roll_in", nth: 0, of: 1 } });
+    const own = bringStacks(things, seat, breaker, worth, tick, clock, { seat: self, kind: "change_out" }, lay);
+    for (const t of [roll, ...own]) {
+      markOwn(t, tick, lay);
+      t.data.brokeAt = tick;
+    }
+    return own;
+  }
   // THE PLAYER'S ROLL IS BROKEN BY THE DEALER'S HAND (the lead's B8694, Dec 16, 2026). The roll and its change are
   // the dealer's moves, written on them (handsteps.ts, "roll_in" and "change_out"): the roll lies where it lay
   // until his hand is at it and is out of the game when that hand lets it go (rollways.ts); the stacks are not
@@ -310,7 +344,14 @@ const changeByOf = (t: Readonly<Thing>): MoveBy | undefined =>
  */
 export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
   const loose = () => moneyOf(things, seat).filter((t) => t.kind === "stack");
-  while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) breakRoll(things, seat, tick, clock);
+  // (A man's own break for this push may be his hand's move: breakRoll, `forPush`; B9047. `ownLay`: where that roll lay.)
+  let ownLay: [number, number, number] | null = null;
+  while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) {
+    const has = loose();
+    const lying = has.filter((t) => !onItsWay(t));
+    const made = breakRoll(things, seat, tick, clock, by ? { ...by, shape: { stacks, lying: lying.length, loose: has.length, lyingAt: lying.map((t) => [t.p[0], t.p[1], t.p[2]]) } } : undefined);
+    if (made[0] && made[0].data.mvOwn === tick) ownLay = [Number(made[0].data.mvOwnX), Number(made[0].data.mvOwnY), Number(made[0].data.mvOwnZ)];
+  }
   // What he has too few of he pulls out, as before; the game's own top up of this step is in the world already.
   const pulled = loose().length < stacks ? bringStacks(things, seat, seat, stacks - loose().length, tick, clock) : [];
   // A PUSH TAKES WHAT LIES, AND AFTER A TOP UP WHAT THE TOP UP LAID (the lead's B8233 and B8244, Dec 15, 2026).
@@ -371,7 +412,8 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
       // first ... no pulling from underneath"). Before: the first made, the one that lands lowest.
       const an = changeByOf(a)?.nth;
       const bn = changeByOf(b)?.nth;
-      if (an !== undefined && bn !== undefined && an !== bn) return bn - an;
+      // (Of a man's OWN break, `mvOwn`: the first made first, the stacks the push took before this, by their ids; B9047: "IDs".)
+      if (an !== undefined && bn !== undefined && an !== bn) return typeof a.data.mvOwn === "number" && typeof b.data.mvOwn === "number" ? an - bn : bn - an;
       return b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1);
     })
     .slice(0, stacks);
@@ -397,7 +439,9 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   const change = by ? [] : take.filter((t) => changeByOf(t));
   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : changeByOf(t)));
   if (by) stampTop(take);
-  else if (change.length > 0) {
+  // Every stack of a push that broke a roll of his own by his hand says so: the ones of the roll, and the ones that lie.
+  if (by && ownLay) for (const t of take) markOwn(t, tick, ownLay);
+  if (!by && change.length > 0) {
     const first = change[0]!.data.mvFirst;
     stampTop(things.list.filter((t) => t && t.kind === "stack" && t.data.mvKind === "change_out" && t.data.mvFirst === first));
   }
