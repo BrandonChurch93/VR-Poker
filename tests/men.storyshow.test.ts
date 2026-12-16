@@ -109,6 +109,7 @@ describe("A9.13: Sal shows two pair", () => {
 });
 
 describe("A9.13: what is not read here", () => {
+  test.todo('his body plays the laydown: on this tree the rows "action show his cards" #0 to #2 are UNKNOWN in src/scenes/sal/built/PLAYED.md and no performance is drawn for the action (the file\'s one sal.action.show-his-cards lays the cards at its step 25 of 45; the action is 18 steps and the table lays them on its first ticks). The naming is the men\'s builder\'s, in work (his word of 11:55 PM MT, Dec 15)');
   test.todo("his hand on his bones against the five cards as they go down: tests/men.acts and the men's own files read his hands; where his fingers are against each card is not read here");
   test.todo("the same with the player's own hands at the table (this night is the made-up player's)");
 });
