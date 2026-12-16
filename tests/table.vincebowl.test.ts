@@ -360,6 +360,24 @@ describe("Vince's own bowl at E4.08", () => {
       expect(b.rows.filter((r) => r.cue === "shop.slide").length).toBe(room ? 1 : 0);
     }
   });
+  it("a missed offer stays Vince's even if the hand requests it just as it goes away", () => {
+    const n = night();
+    n.step(40);
+    say(n, line(40));
+    n.step(150);
+    const way = vinceBowlWay(n.world)!;
+    n.world.game.happenings = [{ kind: "deal_started" }] as never;
+    n.step(1);
+    n.world.game.happenings = [];
+    n.step(way.awayTick! - n.tick);
+    expect(bowl(n)!.where).toBe("air");
+    // A stale request: stepVinceBowl puts it away before hold can take it.
+    n.world.hands.left.holds = VINCE_BOWL.id;
+    n.step(1);
+    expect(bowl(n)).toMatchObject({ where: "away", heldBy: null, owner: null });
+    expect(way).toMatchObject({ back: true, ended: "deal", given: false, givenTick: null });
+  });
+
   it("with the hands' unit stepped, the offer extended (B8241): the right hand closes in the held-out bowl and has a peanut, the bowl still in Vince's hand; then the left hand closes on its rim from outside and has the bowl, the player's", () => {
     type Q = [number, number, number, number];
     const idq: Q = [0, 0, 0, 1];
@@ -408,7 +426,17 @@ describe("Vince's own bowl at E4.08", () => {
           nutHeldAt = tick;
           bowlAtNut = { heldBy: b!.heldBy, path: b!.data.path, owner: b!.owner, given: vinceBowlWay(world)!.given };
         }
-        if (bowlHeldAt < 0 && world.hands.left.holds === VINCE_BOWL.id) bowlHeldAt = tick;
+        if (tick === 214) {
+          expect(world.things.list.find((t) => t.id === heldR)?.kind).toBe("peanut");
+          expect(vinceBowlInHand(world, tick)).toBe(true);
+          expect(vinceBowlWay(world)).toMatchObject({ given: false, givenTick: null });
+        }
+        if (bowlHeldAt < 0 && world.hands.left.holds === VINCE_BOWL.id) {
+          bowlHeldAt = tick;
+          expect(b, mode + ": the first tick in the left hand").toMatchObject({ heldBy: "left", where: "hand", owner: "You", data: { path: false } });
+          expect(vinceBowlInHand(world, tick)).toBe(false);
+          expect(vinceBowlWay(world)).toMatchObject({ given: true, givenTick: tick });
+        }
       }
       const b = world.things.list.find((t) => t.id === VINCE_BOWL.id)!;
       console.log(`REAL HANDS, ${mode}: peanut made at tick ${madeAt}, in the right hand at ${nutHeldAt}, the bowl then ${JSON.stringify(bowlAtNut)}; the bowl in the left hand at ${bowlHeldAt}, owner ${b.owner}, peanuts made ${world.things.made.peanut ?? 0}`);
@@ -421,6 +449,7 @@ describe("Vince's own bowl at E4.08", () => {
       expect(b.heldBy).toBe("left");
       expect(b.owner).toBe("You");
       expect(vinceBowlWay(world)!.given).toBe(true);
+      expect(vinceBowlWay(world)!.givenTick).toBe(bowlHeldAt);
     }
   });
 });
