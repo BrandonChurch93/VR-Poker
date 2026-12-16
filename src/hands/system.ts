@@ -11,6 +11,7 @@ import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
+import { releaseHold } from "./release";
 import { emptyHandsMore, type HandMore, type HandsMore, type HeldBackBy, type ManPart } from "./state";
 import { touchedSpot } from "./watch";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
@@ -405,27 +406,6 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     let g = grips.get(key);
     if (!g) grips.set(key, (g = wrapped ? gripFor(side, shape) : genericGripFor(side, shape)));
     return g;
-  };
-
-  const releaseHold = (st: HandState, m: HandMore, tick: number) => {
-    m.lastHeld = st.holds;
-    m.letGoAt = tick;
-    // (a level hold is left over the blend's ticks, not in one: below, the fingers leave a level hold)
-    m.openFrom = m.levelHeld === true ? { curl: [...st.curl] as FiveFingers, pinch: st.pinch, at: tick } : undefined;
-    m.levelHeld = false;
-    st.holds = null;
-    st.grip = null;
-    st.gripBlend = 0;
-    // the thumb stays as it held until the hand next moves (below: the thumb gets ready)
-    m.wrapped = false;
-    m.stage = 0;
-    m.stageSince = tick;
-    m.thing = null;
-    m.thingInHand = null;
-    m.thingFrom = null;
-    m.twoStage = false;
-    if (m.byStroke !== undefined) delete m.byStroke;
-    if (m.curlFrom !== undefined) delete m.curlFrom;
   };
 
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */

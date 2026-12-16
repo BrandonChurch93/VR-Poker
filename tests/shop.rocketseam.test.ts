@@ -400,11 +400,14 @@ describe("the bottle rocket launched from the hand, held to the lit lighter in t
     expect(g.since, told(g)).toBeGreaterThan(0);
   });
 
-  // NOT MET, AND NOT THE SHOP'S TO MEND (carried red from the branch, the lead's B4216 (3); MEASURED on the joined
-  // top Dec 15, 2026: 2 of the flight's 180 ticks). The shop says `gone` and `usedUp` on the launch's step; the table
-  // reads them on the next step (it steps before the shop) and the hands let go on the one after. The assertion is as
-  // it was carried: the row turns red on the day the table and the hands let go on the launch's own step.
-  it.fails("NOT MET (B4216 (3)): from the launch on no hand holds the rocket's thing; the table and the hands still say it held on the launch's step and the one after (2 ticks)", () => {
+  // MET FROM THE LEAD'S B9158 AND B9184 (carried red as NOT MET under B4216 (3) until then; MEASURED on the joined
+  // top Dec 15, 2026: 2 of the flight's 180 ticks, and on lead/gameplay ad36203b Dec 16, 2026: 2 of 180). The shop
+  // says `gone` and `usedUp` on the launch's step as before; the table read them on the next step (it steps before
+  // the shop) and the hands let go on the one after. Now the shop calls the hands' own let-go and the table's own
+  // taking away on the launch's step (src/shop/engine.ts, syncWorld; src/hands/release.ts;
+  // src/scenes/table/bought.ts, takeAway). The assertion is as it was carried; only `it.fails` became `it` and the
+  // row's name says what it now reads. tests/shop.rocketrelease.test.ts reads the hand and its memory.
+  it("from the launch on no hand holds the rocket's thing: the hand and the table let go of it on the launch's own step (B4216 (3), met by B9158)", () => {
     const g = got();
     expect(g.flight, told(g)).toBeGreaterThan(0);
     expect(g.held, told(g)).toBe(0);
