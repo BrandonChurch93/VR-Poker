@@ -12,7 +12,7 @@ import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
 import { MOMENT } from "../talk/data";
-import type { PlayerWallet, ServeGate } from "./buying";
+import { nonPotDollars, type PlayerWallet, type ServeGate } from "./buying";
 import {
   itemsInCategory,
   SHOP_CATEGORIES,
@@ -35,6 +35,7 @@ import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import { cashSpendOf } from "../scenes/table/cashkept";
+import { priceRoomOf } from "../scenes/table/owed";
 import type { ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
@@ -174,10 +175,18 @@ const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<Play
   };
 };
 
+/**
+ * The ticks after a serve's end in which his take of a price waits for the next order of the same touch
+ * (B8551, B8714). 300: the length of one take of his, so waiting for a price to join never costs more than the
+ * take it saves. MEASURED on ten nights of tests/shop.takeoff-table (a press every 300 ticks): the longest wait
+ * of an order with 120: 7,730 ticks; with 300: 5,601; with 900: 6,323.
+ */
+export const BATCH_GRACE_TICKS = 300;
+
 /** The ticks after a step of the game's in which no serve begins: his body begins the step's action inside them. */
 const SAL_BODY_FOLLOWS_TICKS = 4;
 
-const computeServeGate = (world: Readonly<World>): ServeGate => {
+const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => {
   const salDealing =
     world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
   const level1TalkActive = world.talk.speaking.some(
@@ -192,13 +201,21 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
       gameSpendRefused = true;
     }
   }
-  // His body in an action of the game's (the men's busyUntil: his take of money owed is one), or money owed to
+  // His body in an action of the game's (the men's busyUntil: his take of money owed is one), or a fine owed to
   // his hand that lies free for it (src/scenes/table/owed.ts: a row with an aim). A debt with no stack lying free
   // holds nothing: he cannot take it, and the shop goes on.
   const sal = world.men.Sal;
+  const salOwed = (world.things.owed ?? []).filter((row) => row.hand === "Sal" && row.stacks > 0);
   const salTakesMoney =
     (sal.busyUntil !== null && world.tick < sal.busyUntil) ||
-    (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null);
+    salOwed.some((row) => row.kind === "fine" && row.aim !== null);
+  // THE BATCH (the lead's B8551, Dec 16, 2026). A house price owed his hand that lies free and untaken no longer
+  // holds every serve: one touch of his takes the house prices that stand one after the other, as far as the
+  // column under the stack he aims at goes (src/scenes/table/owed.ts). The room is the table's own answer: the
+  // stacks one more price may bring and still go in that touch; 0 behind a fine of any man, with his take on
+  // its way, or with the column all owed. No five is assumed here. With no price of his lying free there is no
+  // batch and nothing to wait for: a single purchase is served and taken as before.
+  const salPriceRoom = salOwed.length === 0 || salOwed[0]!.aim === null ? null : priceRoomOf(world.things, "Sal");
   // The table waits on him: a step of the game's is his, has come due by the game's own pace, and it is his own
   // mouth that holds it (a man does not move while he says a line: his reply to a thing bought, MEASURED on
   // night.later seed 93 from the end of his take on tick 624). The serve waits for his line and the step after
@@ -219,11 +236,16 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   const tableWaitsOnSal =
     (hisStepDue && (salSpeaks || world.tick - sal.actionSince < SAL_BODY_FOLLOWS_TICKS)) ||
     (next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS);
+  // An ante called and not yet put in by the player: the game's step in wait is an ante (the men ante first, the
+  // player last: src/game/game.ts nextAnte), never in a keys hand (its step is "match_keys").
+  const anteOwedDollars = next !== null && next.what === "ante" ? Math.min(c.game.anteStacks * c.game.stackValue, sanitizeSafeDollars(world.game.view?.seats?.You?.dollars, 0)) : 0;
   return {
     level1TalkActive,
     salDealing,
     salTakesMoney,
+    salPriceRoom,
     tableWaitsOnSal,
+    anteOwedDollars,
     // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view
     // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
     nightOver: world.game.over || world.game.view?.nightOver === true,
@@ -558,6 +580,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let peanutsEatenSeen = 0;
   // C6.10 counts separate, accepted throws, not bounces, warnings or misses.
   let vincePeanuts = 0;
+  /** The last tick a serve ran (its payment, reach or slide): the batch's grace is counted from it. */
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
   // `endsAt`: the last tick of the gag's own length (SHOP_GAGS[name].seconds from its first tick), the night's last
   // tick for the shop's loops (the lead's B3553 (1)); null until the gag's first tick.
@@ -726,7 +749,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Settle any pending `taking_payment` order against this tick's `game.happenings` BEFORE
       // processing new shop presses so `netAvailableDollars` never double-deducts an order
       // that `game` already took money for on this tick.
-      const gate = computeServeGate(world);
+      const gate = computeServeGate(world, engine.config);
       engine.settlePendingPayment(gate, world);
 
       // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).
@@ -907,6 +930,29 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Step serve queue and recovery aligned with engine tick.
       engine.step(gate);
+
+      // THE BATCH, THE SHOP'S WORD TO THE DEALER (the lead's B8551 and B8714). His take of a price begins on the
+      // tick his body comes free, and the men step after the shop: a serve held for a few ticks by a line or a step
+      // of the game's lost every such tick to his take, so a batch was one price (MEASURED, seeds 1 to 4 of
+      // tests/shop.takeoff-table.test.ts: 13 takes for 15 orders). The shop says when the next order goes with
+      // the prices that lie owed: it is next in line and not begun, not paid for, not held by the cap, its
+      // price is within the player's dollars and within the room of his one touch (the table's own answer, 0
+      // behind any fine), and the last serve ended no more than BATCH_GRACE_TICKS ago. Past that he takes what
+      // lies: no price waits on an order that does not come.
+      {
+        const line = engine.buying.queue;
+        const serving = line.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding");
+        // The last hand-over, read from the world (no memory of this system's: a night replayed from any tick says the same).
+        const lastHandOver = world.shop.bought.length > 0 ? world.shop.bought[world.shop.bought.length - 1]!.tick : null;
+        const nextUp = line.find((o) => o.phase === "queued" || o.phase === "waiting");
+        const joins =
+          !gate.nightOver && !gate.tableWaitsOnSal && !serving && nextUp !== undefined && nextUp.phase === "queued" && !nextUp.paid &&
+          typeof gate.salPriceRoom === "number" && gate.salPriceRoom > 0 && nextUp.paidStacks <= gate.salPriceRoom &&
+          nextUp.paidDollars <= nonPotDollars(engine.wallet, engine.config) &&
+          lastHandOver !== null && world.tick - lastHandOver <= BATCH_GRACE_TICKS;
+        if (joins) world.shop.priceJoins = true;
+        else if (world.shop.priceJoins !== undefined) delete world.shop.priceJoins;
+      }
 
       // NO LOOP OUTLIVES ITS NIGHT (the lead's B3553 (1)). The night is over for the shop from the tick its gate
       // reads it over (the game's view: a leave, a bust, the keys' hand; no press and no use of the hands is taken

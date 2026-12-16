@@ -920,6 +920,8 @@ export interface ShopSlice {
   peanutReplies?: { man: "Donnie" | "Vince"; thing: string | null; tick: number }[];
   /** The accepted impact, not a nearby peanut. Carried to the men's next tick with thing_done. */
   peanutHit?: { thing: string; tick: number; count: 1 | 2 | 3 };
+  /** The shop's word to the dealer (B8551, B8724): true on a tick the next order in line is about to be served and its price goes with the prices that lie owed him in his one touch. His take of a price waits while it is true; never a fine's. */
+  priceJoins?: boolean;
   /** One pulse per bang, absent the rest of the night. The table applies it on its next step. */
   jolt?: { p: Vec3; reachM: number; mps: number }[];
   /** The player's cigar, independent of Sal's: the table and the room read this same state. */

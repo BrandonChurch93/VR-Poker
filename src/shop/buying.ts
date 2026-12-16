@@ -120,6 +120,20 @@ export interface ServeGate {
    */
   readonly salTakesMoney?: boolean;
   /**
+   * The stacks one more house price may bring and still be taken by the same one touch of his hand as the prices
+   * that lie owed and untaken (the lead's B8551); null when no price of his lies free and untaken. An order
+   * not yet paid for whose price is more stacks than this does not begin: his take comes first.
+   */
+  readonly salPriceRoom?: number | null;
+  /**
+   * The dollars of an ante Sal has called and the player has not yet put in (the game's step in wait is an
+   * ante): the game's money already, though it still lies before him. 0 or absent: none. The take-off counts
+   * them out of the dollars that cover an order's price, so no thing is taken off for an order the ante then
+   * leaves short (MEASURED Dec 16, 2026, seed 9 of tests/shop.takeoff-table: 40 dollars, a camera at 40, the
+   * ante called 588 ticks before the naming; two things went by Sal's hand and the order left for want of dollars).
+   */
+  readonly anteOwedDollars?: number;
+  /**
    * True while the table waits on Sal himself: a step of the game's is his and has come due (his ante, the
    * shuffle, the deal, the round to open, his turn, the pot), or the game has stepped within the last few ticks and
    * his body has yet to begin what it ordered. No serve begins (B8470; kit/13-SHOP.md, section 4: "Sal serves at
@@ -524,11 +538,13 @@ export const stepServeQueue = (
   // Nor does it age on a tick Sal is kept from it (B1650, 4): a level-1 line is being said or he deals, the two
   // things on which no serve begins. The guard does not take an order off the player for ticks Sal could not come.
   const salKept = gate.level1TalkActive === true || gate.salDealing === true || gate.salTakesMoney === true || gate.tableWaitsOnSal === true;
+  // The batch (B8551): an order not paid for, whose price would not go with the prices owed him in his one touch.
+  const pastTheBatch = (o: PendingServe): boolean => !o.paid && typeof gate.salPriceRoom === "number" && o.paidStacks > gate.salPriceRoom;
   let earlier = false;
   for (const o of buying.queue) {
     if (o.phase === "delivered") continue;
     if (o.phase === "queued" || o.phase === "waiting") {
-      const behind = earlier || salKept || (gate.takeOffRuns === true && typeof gate.takeOffFor === "string" && gate.takeOffFor !== o.orderId);
+      const behind = earlier || salKept || pastTheBatch(o) || (gate.takeOffRuns === true && typeof gate.takeOffFor === "string" && gate.takeOffFor !== o.orderId);
       if (behind) o.behindTicks += Math.max(0, safeTick - o.clockTick);
       o.clockTick = Math.max(o.clockTick, safeTick);
     }
@@ -553,6 +569,8 @@ export const stepServeQueue = (
       const nextIdx = buying.queue.findIndex((o) => o.phase === "queued" || o.phase === "waiting");
       if (nextIdx < 0) break;
       const next = buying.queue[nextIdx];
+      // The batch (B8551): its price would not go with the prices owed him in one touch; his take comes first.
+      if (pastTheBatch(next)) break;
       // The cap (B813; B851, 1), asked before the money and before the reach: while no order may go to make
       // room, this order waits: unpaid, no serve, Sal in his rest. No later order passes it. What goes is named
       // on the tick the reach begins, not before: an order he cannot pay for when its wait ends is dropped as
