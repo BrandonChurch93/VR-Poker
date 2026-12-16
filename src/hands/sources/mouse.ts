@@ -55,6 +55,8 @@ interface Phase {
   then?: Mode;
   /** The hand closes here naming no thing (a peanut out of the bowl). */
   nut?: boolean;
+  /** Once this phase is over the hand throws what it holds: a stroke of this step a tick (THROW). */
+  throws?: Vec3;
 }
 type Mode = "free" | "reach" | "carry" | "latched" | "watch" | "press";
 /** The four turns of a held thing: face down, facing you, facing the men, face up. */
@@ -85,7 +87,7 @@ interface Hand extends HandPose {
   /** Ticks since a line gave the hand to the carry (CARRY_EASE_TICKS, below). */
   carried: number;
   /** The last stroke (ruling B1319, 2 c): the wrist's step each tick, and the ticks left with the thing in the hand. */
-  stroke: { step: Vec3; left: number } | null;
+  stroke: { step: Vec3; left: number; thrown?: boolean } | null;
   /** The pointer's place when the button came up over a place past the bound: the thing is sent there by the stroke. */
   sendTo: Vec3 | null;
   /** The place [x, z] the hand names for the thing it let go by the stroke THIS tick, on a table that takes a place (the lead's B1908, 2); null on every other tick. */
@@ -228,6 +230,14 @@ const BACK_INSIDE_M = 0.002;
 // (setSpeed: the stroke's one speed on a table whose let-go takes a named place, the lead's B1908, 2: 33.3 mm a tick, under the reach's largest step)
 export const STROKE = { ticks: 4, mostSpeed: 3.25, setSpeed: 2.0, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.2, 2.5, 2.75, 3, 3.25] };
 export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stack" || shape.kind === "card" || shape.kind === "keys";
+/**
+ * THE THINGS THROWN AT A MAN (the lead's B8530: "finish firecracker throw"): what the shop hears of them it hears
+ * when one that was thrown hits a man (src/shop/hears.ts, actOfThrownThing: use.firecrackers.single.<man>,
+ * use.darts.hit.<man>, use.ball.hit.<man>). The button let go with the pointer on a man, the hand throws one at
+ * him by a stroke inside the arm (THROW, below). The pointer on no man it is laid as it was.
+ */
+export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball"];
+export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
 // nearer hand (B1286, 1) and the way in to a standing thing (B1307, 4) are new. It goes on in the page when the
@@ -729,7 +739,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   /** Is the thing in this hand one Sal served (SERVED). */
   const servedHeld = (world: Readonly<World>, h: Hand): ThingShape | null => {
-    const shape = h.holds !== null && h.holds.startsWith(SERVED.id) ? held(world, h) : null;
+    const any = h.holds !== null ? held(world, h) : null;
+    // (and a thing that is thrown, THROWN_KINDS: a cracker pulled off the served string is the shop's "made.<n>", not "bought")
+    const shape = any && (h.holds!.startsWith(SERVED.id) || isThrown(any)) ? any : null;
     return shape && !pressReachesAsNow(port, world, shape) ? shape : null;
   };
   /** The place on the felt nearest the pointer's at which the hand that lays the held thing is on its arm; null where it is there at the pointer's own. */
@@ -1536,8 +1548,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /** One tick of the stroke: the wrist goes on by its step; on the tick after the last, the thing is let go. */
   const strokeOn = (h: Hand) => {
     const k = h.stroke!;
-    h.p = tidy3(add(h.p, k.step));
-    if (k.left > 0) {
+    // a throw's step that would take the wrist off the arm (he sat back in the middle of it) is not taken: it is let go here
+    const off = k.thrown === true && dist(add(h.p, k.step), shoulderNow(h === s.left ? "left" : "right", c)) > ARM_FULL_M;
+    if (!off) h.p = tidy3(add(h.p, k.step));
+    if (k.left > 0 && !off) {
       k.left--;
       return;
     }
@@ -1547,7 +1561,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.turn = 0;
     h.pinch = 0;
     h.curl = CURLS.open;
-    h.follow = ticks(FOLLOW_S);
+    // (a throw's hand stays on its arm: with the follow-through after the pointer, which is on the man, MEASURED 0.98 m from its shoulder)
+    h.follow = k.thrown === true ? 0 : ticks(FOLLOW_S);
     h.stroke = null;
     // the place the hand names for the thing it lets go this tick (takesPlace, above)
     h.named = takesPlace() && h.sendTo ? [h.sendTo[0], h.sendTo[2]] : null;
@@ -1646,12 +1661,94 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return pose;
   };
+  /**
+   * A THING TAKEN FROM THE FLOOR GOES BACK TO THE FLOOR (the boombox; the lead's B8530: "Bring boombox within reach
+   * and sight by the seat without teleporting ... Keep all actual reach bars"). The table serves what has no clear
+   * place on the felt by the floor, beside his chair (src/scenes/table/landing.ts): the look's own limits bring it
+   * into the picture, E leans him to it, a press takes it and T works it (grips.ts, WORKED_KINDS). MEASURED before
+   * this (night.later, seed 1987, the mouse alone): let go, the hand asked the table for a free place on the felt
+   * for it, was given the middle of the felt, and carried it there with its wrist 1.128 m from the leaned shoulder,
+   * where the arm is 0.56 m.
+   * Now a served thing that was taken from under the felt's height is put back where it was taken: the hand as it
+   * holds it, moved by the way from the thing's middle now to the place it lay, across first and then down; where
+   * the arm does not reach that (he has sat back), as far toward it as the arm goes, and the thing is let go there
+   * and falls the rest by the table's own fall. It is laid on the felt as any thing only where the pointer is over
+   * the felt and the place the table gives is within the arm.
+   */
+  const backToFloor = (world: Readonly<World>, side: HandSide, h: Hand, onFelt: HandPose): HandPose | null => {
+    if (!HOVER.onArm || h.holds === null || !h.holds.startsWith(SERVED.id) || h.tookAt === null) return null;
+    const layout = port.layout(world);
+    if (!(h.tookAt[1] < layout.feltY - FLOOR_UNDER_M)) return null;
+    const shape = held(world, h);
+    if (!shape) return null;
+    const a = aim();
+    if (Math.hypot(a[0], a[2]) <= (layout.feltRadius ?? layout.tableRadius) && dist(onFelt.p, shoulderNow(side, c)) <= ARM_FULL_M) return null;
+    return { ...onFelt, q: h.q, p: tidy3(onArm(side, add(h.p, sub(h.tookAt, shape.p)))) };
+  };
+  /** How far under the felt's top a thing lay to have been taken from the floor, metres. */
+  const FLOOR_UNDER_M = 0.1;
+  /**
+   * A THROW AT A MAN (the lead's B8530: "finish firecracker throw"; B8047: the mouse does the gags the script does).
+   * MEASURED before this (mouse and keys only): a cracker pulled off the string (T) and let go with the fastest
+   * flick the pointer gives went 0.9 m flat and stopped on the felt 0.45 m short of Sal; the ball and a dart
+   * were laid. The shop hears a thrown thing only when it hits a man. So: a thing that is thrown (THROWN_KINDS),
+   * carried, the button let go with the pointer on a man: the hand draws back to a place ahead of its shoulder
+   * and under it, then goes STROKE.ticks ticks and one at one speed along the way a thing let go there flies to
+   * his chest, and lets go on the tick after, as every stroke does (the table gives a thing let go the mean of the
+   * hand's last four ticks). The speed is the least that gets there and a little, never over STROKE.mostSpeed
+   * (54.17 mm a tick): a man too far for that is thrown at all the same and it falls short. Nothing is put at
+   * him: the thing flies by the table's own rule and hits him or does not. The stroke's whole line lies within
+   * the arm; the pointer on no man, or the thing not one of these, the button's up lays it as before.
+   */
+  const THROW = { aheadM: 0.34, underM: 0.05, chestM: 0.25, more: 1.08, g: 9.81 } as const;
+  const thrownAt = (world: Readonly<World>, side: HandSide, h: Hand): { back: HandPose; step: Vec3 } | null => {
+    if (h.mode !== "carry") return null;
+    const shape = held(world, h);
+    if (!shape || !isThrown(shape)) return null;
+    const man = manPointed(world);
+    if (man === null) return null;
+    // his chest: under his eyes of the layout, over his seat (his head as drawn leans out over the felt when he serves)
+    const eyes = port.layout(world).menEyes?.[man] ?? null;
+    if (!eyes) return null;
+    const at: Vec3 = [eyes[0], eyes[1] - THROW.chestM, eyes[2]];
+    const S = shoulderNow(side, c);
+    const flatFar = Math.hypot(at[0] - S[0], at[2] - S[2]);
+    if (!(flatFar > 1e-6)) return null;
+    const u: Vec3 = [(at[0] - S[0]) / flatFar, 0, (at[2] - S[2]) / flatFar];
+    const mid = add(S, [u[0] * THROW.aheadM, -THROW.underM, u[2] * THROW.aheadM]);
+    const held0 = sub(shape.p, h.p);
+    /** The way and the speed a thing let go at `from` leaves with to come to `at`. */
+    const wayFrom = (from: Vec3): { d: Vec3; v: number } => {
+      const D = Math.max(1e-6, Math.hypot(at[0] - from[0], at[2] - from[2]));
+      const H = at[1] - from[1];
+      const f: Vec3 = [(at[0] - from[0]) / D, 0, (at[2] - from[2]) / D];
+      const least = Math.sqrt(THROW.g * (H + Math.hypot(H, D)));
+      const v = Math.min(STROKE.mostSpeed, Math.max(STROKE.setSpeed, least * THROW.more));
+      const under = v ** 4 - THROW.g * (THROW.g * D * D + 2 * H * v * v);
+      const tan = under >= 0 ? (v * v - Math.sqrt(under)) / (THROW.g * D) : (H + Math.hypot(H, D)) / D;
+      const cos = 1 / Math.hypot(1, tan);
+      return { d: [f[0] * cos, tan * cos, f[2] * cos], v };
+    };
+    let way = wayFrom(add(mid, held0));
+    const half = (n: { d: Vec3; v: number }) => (((STROKE.ticks + 1) * n.v) / hz) / 2;
+    way = wayFrom(add(add(mid, held0), scale(way.d, half(way))));
+    const from = sub(mid, scale(way.d, half(way)));
+    const to = add(mid, scale(way.d, half(way)));
+    if (dist(from, S) > ARM_FULL_M - 1e-6 || dist(to, S) > ARM_FULL_M - 1e-6) return null;
+    return { back: { p: tidy3(from), q: h.q, pinch: h.pinch, curl: h.curl }, step: tidy3(scale(way.d, way.v / hz)) };
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
     if (h.stroke || h.sendTo) return;
     // the pose over the table's free place, where that is another than the pointer's (laidAtFree, above)
     askedNow = null;
+    const thrown = thrownAt(world, side, h);
+    if (thrown) {
+      h.mode = "reach";
+      play(h, [{ to: thrown.back, ticks: Math.max(ticks(0.2), reachTicks(h.p, thrown.back.p)), ease: "both" }, { ticks: ticks(0.05), throws: thrown.step }]);
+      return;
+    }
     // ON A TABLE WHOSE LET-GO TAKES THE PLACE THE HAND NAMES (the lead's B1950, 1: "the hand names the pointer's
     // place bare and makes no freePlace call; the table's let-go finds the free place"): a thing that goes by the
     // stroke, held where the pose at the pointer's own place is past the bound, is sent to the pointer's place as
@@ -1713,7 +1810,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // carries the fan as it holds it, so the laid pose is moved across the felt until the middle of the cards
     // (the port's rowOfFan) is over the row's own middle; the line below takes the hand there at its own speed
     // and lays the fan there.
-    const laid = (servedPast ? carry(world, side, h, true, servedPast) : null) ?? fanOverRow(world, side, h) ?? freed ?? carry(world, side, h, true) ?? open;
+    const laidOnFelt = (servedPast ? carry(world, side, h, true, servedPast) : null) ?? fanOverRow(world, side, h) ?? freed ?? carry(world, side, h, true) ?? open;
+    const back = backToFloor(world, side, h, laidOnFelt);
+    const laid = back ?? laidOnFelt;
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
     const down = HOVER.onArm && BOUND.on ? { ...laid, p: onArm(side, laid.p, BOUND_FULL_M) } : laid;
     h.mode = "reach";
@@ -1733,7 +1832,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // inside a standing thing"). MEASURED before this, the table of 5014ca3f, the keys held at (0.2, 0.3), 47 mm from
     // his glass's axis, the answer 51.00 mm off: on the straight way down to it the keys were under the glass's top
     // with their circle over the glass's on 3 ticks, 12.26 mm at the deepest.
-    const across: HandPose | null = freed && laid === freed && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: [down.p[0], h.p[1], down.p[2]] } : null;
+    const across: HandPose | null = back !== null && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: onArm(side, [down.p[0], h.p[1], down.p[2]]) } : freed && laid === freed && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: [down.p[0], h.p[1], down.p[2]] } : null;
     play(h, [
       ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(h.p, across.p)) }] : []),
       { to: down, ticks: Math.max(ticks(0.15), reachTicks(across ? across.p : h.p, down.p)) },
@@ -2065,6 +2164,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         h.lineTick = 0;
         h.from = null;
         if (ph.then) h.mode = ph.then;
+        if (ph.throws && h.holds !== null) h.stroke = { step: ph.throws, left: STROKE.ticks, thrown: true };
         if (ph.then === "carry") h.carried = 0;
         if (ph.then === "carry" && h.upWaiting) {
           h.upWaiting = false;
