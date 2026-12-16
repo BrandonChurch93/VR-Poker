@@ -1625,6 +1625,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       if (!mouseTakesKey(world, event.code, event.focused === true)) return;
+      // (an H that waits for the hand is his last word on the watch only until he presses another of its keys)
+      if (what === "watch" || what === "seat" || what === "leave") s.helpWaits = false;
       if (what === "switch") {
         if (s.watchUp) return; // the left hand is showing the watch
         if (h.holds !== null && h.line.length === 0) {
