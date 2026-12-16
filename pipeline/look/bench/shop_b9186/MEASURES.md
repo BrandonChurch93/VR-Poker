@@ -145,3 +145,25 @@ the sleeve's line is the drawn one; the sleeve's mean over the ticks before is n
 
 In the tree, not committed (no test has run on it yet): the empty hand's place asked clear of the boombox's box, and
 the press's ways tried against the body and the handle.
+
+## 3:22 PM MT, Dec 16: B9229 heartbeat, the change in the tree (not committed: its tests are not written or run yet)
+
+In src/hands/sources/mouse.ts only: an empty hand's place is asked clear of the boombox the other hand has (the hand
+read as balls about its joints and down the sleeve's line, against the kind's box), to its own side first, on the
+arm as drawn (0.56 m) and 0.2 m off the other wrist; it does not go through the boombox to a place (it keeps to the
+clear place nearest where it is until the straight way is clear); and the press takes a way whose joints are out of
+the body and the handle. Four other tries were measured and dropped (a step guard, the sleeve in the press's test,
+more ways onto the key, a way up beside the boombox first: the last gave two key sounds for one press).
+
+MEASURED with the probe on that tree (same night, the hands and the boombox as drawn), other hand's skin / all points:
+
+| carried by | at rest, plain T | Shift and T | after Tab (hand the mouse moves), pointer across it | taken again, T, Shift and T |
+|---|---|---|---|---|
+| right, leaned | 0 / 0 | 0 / 346 (sleeve, 49.9 mm, 42 ticks) | 0 / 0 | 0 / 0, 0 / 0, 0 / 346 |
+| right, sat back | 0 / 0 | 0 / 66 (15.0 mm, 44 ticks) | 0 / 0 | 0 / 0, 0 / 0, 1079 / 1339 (12.2 mm, 40 ticks; the boombox was 0.33 m to the right by then) |
+| left, leaned | 0 / 0 | 0 / 38 (2.3 mm, 34 ticks) | 0 / 0 | 0 / 2 on 1 tick, 0 / 0, 0 / 22 |
+| left, sat back | 0 / 0 | 0 / 124 (38.8 mm, 64 ticks) | 0 / 0 | 0 / 0, 0 / 0, 0 / 216 |
+
+Still open on that tree: after a press the pressing hand stayed up where it waits (1.205 m) in two cases, because the
+straight way down to its place was not clear; the boombox carried fast across the resting hand (380 points of skin,
+22 ticks); the sleeve of the pressing hand; the carrying hand's own sleeve (0 to 326 points).
