@@ -107,7 +107,8 @@ export const HAND_OFF_M = 0.03;
  *     it lay does; the held change is stamped from the same tick, so one action of his takes the roll and brings
  *     the one change. They wait for it whether or not it stands in his queue yet (`mvAgain`).
  *   - THE LIMITS, so that nothing waits for ever: the held change no later than `ROLL_WAIT_MOST_SECONDS` from the
- *     BREAK (`mvBound`), the roll that lies no later than that from its new stamp; past them the piece is written
+ *     BREAK (`mvBound`) while the roll is not stamped anew; the roll that lies, and from then its change with it
+ *     (B9197), no later than that from the new stamp; past them the piece is written
  *     alone and goes with no hand, as the queue rule's limit has it (`mvWaitOut`). A player who never lets the roll
  *     go keeps it in his hand: a roll that is no money and that no count reads.
  */
@@ -139,6 +140,14 @@ export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: Cl
       for (const c of list) {
         if (!c?.data || c.kind !== "stack" || c.data.mvHold !== broke || c.data.mvSeat !== by) continue;
         delete c.data.mvHold;
+        // ONE LIMIT FOR THE ROLL AND ITS CHANGE FROM HERE (the lead's B9197, Dec 16, 2026: "other-hand busy must not let
+        // the unpaid change depart alone before the fresh grip"). The break's own limit (`mvBound`) is taken off: the
+        // change now waits as the roll does, `ROLL_WAIT_MOST_SECONDS` from this stamp. Before, it kept the break's
+        // limit and was written alone there while the roll still waited for his hand (MEASURED by the men's builder,
+        // EVADE=150, seed 1987: break 6144, stamped anew 6600, the change alone on 6745, the dealer in "take the
+        // money" to 6848; tests/table.rollbreak 5g, made: alone +600, the roll's fresh touch +720). A re-stamp comes
+        // only before the break's limit, so nothing waits 1200 ticks from the break. A roll he never lets go: as before.
+        delete c.data.mvBound;
         c.data.mvFirst = tick;
         c.data.mvAgain = true;
         c.data.pathT0 = tick + wait + Number(c.data.mvNth) * CHANGE_APART_TICKS;
