@@ -259,6 +259,9 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   // The ranking card taken up or put down, and the dice shaken in the hand (stepTaken, the same file).
   "card.ranking",
   "dice.shake",
+  // The player's chair as he gets up from the table (stepLeft, the same file; the game's `player_left`): it waits on
+  // the player as a loose thing does, and is due at a night's end, so it does not go ahead of the lines.
+  "chair.scrape",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 

@@ -41,6 +41,38 @@ export const ROADS = [
 ];
 
 /**
+ * THE TABLE'S ACTIONS (the lead's B8051, Dec 15, 2026; src/core/CONTRACT.md, "An action with a thing"). A line of
+ * ACTIVITY_SOUNDS (`{ cue: "pour.own", ... id: "pour.glug" }`) plays its sound on the tick a unit writes a row
+ * `{ what: "activity", cue }` to world.things.happened. The sound listens only. So the line counts as a play only
+ * where a file of `src/` outside `src/sound/` SAYS that cue: a line of code that holds the word `cue` and the cue
+ * as a string (the lead's B8034: built is "the page reaches it", by script). A cue nobody says yet plays nothing
+ * today: its row stays planned and the line is listed under "The table's actions the sound listens for". A cue
+ * said through a name the tool cannot follow is missed and stays "listens": it under-claims, never over-claims.
+ */
+export const ACTIVITY_ROAD = { file: "src/sound/things.ts", from: "export const ACTIVITY_SOUNDS", to: "\n];", caller: "stepActivities" };
+
+/** The lines of ACTIVITY_SOUNDS and who says each cue: [{ cue, id, line, said: [{ file, line }] }]; `broken` when the caller is there and the list is not. Pure. */
+export const activityRoad = (code, ids) => {
+  const file = code.find(([p]) => p === ACTIVITY_ROAD.file);
+  if (!file) return { lines: [], broken: false };
+  const start = file[1].indexOf(ACTIVITY_ROAD.from);
+  const end = start < 0 ? -1 : file[1].indexOf(ACTIVITY_ROAD.to, start);
+  if (start < 0 || end < 0) return { lines: [], broken: new RegExp(`(?<![\\w$.])${ACTIVITY_ROAD.caller}\\(`).test(file[1]) };
+  const lines = [];
+  for (const m of file[1].slice(start, end).matchAll(/\{[^{}\n]*\bcue:\s*["'`]([^"'`\n]+)["'`][^{}\n]*\bid:\s*["'`]([^"'`\n]+)["'`][^{}\n]*\}/g)) {
+    if (!ids.has(m[2])) continue;
+    const quoted = new RegExp(`["'\`]${escape(m[1])}["'\`]`);
+    const said = [];
+    for (const [path, text] of code) {
+      if (path.startsWith("src/sound/")) continue;
+      text.split("\n").forEach((l, i) => /(?<![\w$])cue(?![\w$])/.test(l) && quoted.test(l) && said.push({ file: path, line: i + 1 }));
+    }
+    lines.push({ cue: m[1], id: m[2], line: lineAt(file[1], start + m.index), said });
+  }
+  return { lines, broken: false };
+};
+
+/**
  * WAITING FOR A CALLER. A file of `src/sound` whose one function writes a row for a unit that is not
  * built yet. While no other file of `src/` calls the function, its writer calls play nothing today,
  * and the tool does not count them: the rows stay planned, and the file's lines are listed under
@@ -139,6 +171,11 @@ export const playedTable = (rows, files, papers = null, plan = null, { shop = tr
     }
     for (const s of file[1].slice(start, end).matchAll(/["'`]([^"'`\n]+)["'`]/g)) if (ids.has(s[1])) add(s[1], { file: road.file, line: lineAt(file[1], start + s.index), how: road.why });
   }
+  // The table's actions (the lead's B8051): a line of ACTIVITY_SOUNDS plays where a unit says its cue.
+  const activity = activityRoad(code, ids);
+  if (activity.broken) missingRoads.push({ file: ACTIVITY_ROAD.file, from: ACTIVITY_ROAD.from });
+  for (const a of activity.lines)
+    if (a.said.length) add(a.id, { file: ACTIVITY_ROAD.file, line: a.line, how: `a line of ACTIVITY_SOUNDS; stepActivities hands it to \`sounding\` on the tick a unit says the action \`${a.cue}\` (${a.said.map((w) => `${w.file}:${w.line}`).join(", ")})` });
   // The shop's hooks (the lead's B8034 (b), Dec 15, 2026: "the page reaches it: a line of code ... names the id"). A
   // hook of the shop that names a row of the game's own plays it: ShopEngine hands every hook to `addSound`.
   // Where a hook names one and the road's end is not found, the tool stops as for any road it was taught.
@@ -163,7 +200,7 @@ export const playedTable = (rows, files, papers = null, plan = null, { shop = tr
   // The plan's faults: what is wrong in an entry, and (the lead's ruling B234) every entry that is not RULED.
   const faults = plan ? [...planFaults(out, plan, stated), ...notRuled(plan.entries), ...noteFaults(plan.notes ?? [])] : [];
   // `unknown`: the rows nothing plays today. `ruled`: those of them with a unit and a phase the lead ruled. `open`: those that still say UNKNOWN.
-  return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), ruled: out.filter((r) => !r.plays.length && r.will !== "UNKNOWN").map((r) => r.id), open: out.filter((r) => r.will === "UNKNOWN").map((r) => r.id), unread, missingRoads, waiting, notes: plan?.notes ?? [], files: files.length, planned: !!plan, faults };
+  return { listens: activity.lines, rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), ruled: out.filter((r) => !r.plays.length && r.will !== "UNKNOWN").map((r) => r.id), open: out.filter((r) => r.will === "UNKNOWN").map((r) => r.id), unread, missingRoads, waiting, notes: plan?.notes ?? [], files: files.length, planned: !!plan, faults };
 };
 
 /**
@@ -500,6 +537,13 @@ export const playedText = (t) => {
   o.push("", "## Functions that write a row and wait for a caller", "", "No file of `src/` calls these yet, so their rows are not played today and stay planned.", "");
   for (const w of t.waiting ?? []) o.push(`- ${w.file}, \`${w.name}\`: ${cell(w.why)}`);
   if (!(t.waiting ?? []).length) o.push("none");
+  // The table's actions (the lead's B8051): only where the tree has the list.
+  const listens = t.listens ?? [];
+  if (listens.length) {
+    const said = listens.filter((a) => a.said.length);
+    o.push("", "## The table's actions the sound listens for", "", `A unit writes a row \`{ what: "activity", cue }\` to \`world.things.happened\` at the instant of an action (the lead's B8051; src/core/CONTRACT.md). ACTIVITY_SOUNDS of ${ACTIVITY_ROAD.file} names the sound of a cue. The sound listens only: a line plays where a file of \`src/\` outside \`src/sound/\` says its cue (a line of code with the word \`cue\` and the cue as a string). Lines: ${listens.length}. Said by a unit in this tree: ${said.length}. Listening, said by nobody yet: ${listens.length - said.length}.`, "");
+    for (const a of listens) o.push(`- \`${a.cue}\` plays ${a.id} (${ACTIVITY_ROAD.file}:${a.line}): ${a.said.length ? `said at ${a.said.map((w) => `${w.file}:${w.line}`).join(", ")}` : "said by nobody in this tree; the line plays nothing today"}`);
+  }
   // The lines the lead ruled into the file (B2384 (3)): as they stand in the plan, and only where there are some.
   const notes = t.notes ?? [];
   if (notes.length) {
