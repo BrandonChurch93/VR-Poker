@@ -42,6 +42,7 @@ import {
 import { salSipGlassRow } from "../../table/glass";
 import { kindOf as thingKindOf } from "../../table/kinds";
 import { START_FILL } from "../../table/setup";
+import { sipStepFill } from "./sipfill";
 import { SAL } from "../character";
 import {
   headRead,
@@ -195,7 +196,7 @@ export type HeadDrawnWorld = Readonly<FaceWorld> & {
   };
 };
 /** Radians the sip tips the head back at this pose; 0 where the drawer's rig does nothing. */
-export const sipHeadBackOf = (world: HeadDrawnWorld, p: Now): number => {
+export const sipHeadBackOf = (world: HeadDrawnWorld, p: Now, c: ShowcaseConfig = config): number => {
   if (p.as !== "PLAYS") return 0;
   const w = sipLipsWeightOf(p.name, p.step);
   if (w <= 0) return 0;
@@ -203,11 +204,12 @@ export const sipHeadBackOf = (world: HeadDrawnWorld, p: Now): number => {
   if (!row || p.step <= row.grab || p.step >= row.back) return 0;
   const glass = world.things?.list?.find((t) => t && t.id === "glass.Sal");
   if (!glass || glass.where !== "table" || glass.data?.on !== "felt") return 0;
-  const rawFill = Number(glass.data?.fill);
+  const clock = clockNumbers(c);
+  const fill = sipStepFill(glass.data, world.men.Sal, p.step, clock.tickHz / clock.puppetStepHz);
   const back =
     Math.max(
       0,
-      (sipTiltOf(Number.isFinite(rawFill) ? rawFill : START_FILL.glass) - 0.7) *
+      (sipTiltOf(fill) - 0.7) *
         0.45,
     ) * w;
   return back > 1e-4 ? back : 0;
@@ -647,7 +649,7 @@ const laidAt = (
   const plan = o.plan ?? headPlanAt(s, tick, c);
   // Each pose is laid with the sip's own tilt of the head before the poses are mixed, as the drawer lays them.
   const rowOf = (p: Now): number[] =>
-    tilted(bareRowOf(p), sipHeadBackOf(world, p));
+    tilted(bareRowOf(p), sipHeadBackOf(world, p, c));
   let row = rowOf(plan.now);
   let look = lookOf(plan.now);
   let shoulderLook = shoulderLookOf(plan.now);

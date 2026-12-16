@@ -1105,7 +1105,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     wristGuard.apply();
     liftBlendClearance(undefined, 0, restRightWeightAt(name, step));
   };
-  const sipRig = makeSipRig(root, body, head, clips, pose);
+  const sipRig = makeSipRig(root, body, head, clips, pose, k);
   applySipGrip = (name, step) => sipRig.applySipGrip(name, step);
 
   // The deck in his left hand while he deals (./dealride.ts; the lead's B8572, B8585): his left arm of every step
