@@ -1,0 +1,239 @@
+// ACTION TRACES BY REAL HANDS (the lead's B8350, Dec 16, 2026: "Add a real action trace for Sal's answer when the
+// player reaches for his cards and for a grabbed glass: who owns the thing, how and when the rule is triggered,
+// which event and what the player can do next."). A whole night through every system (startNight, night.later,
+// seed 1987); the hands are the hands' own scripted source and its `take`; nothing here presses `shop.use:` or
+// `shop.hands:` and no gag is played. Each row PRINTS its trace tick by tick (the owner, the hand's closing, the
+// table's row, the shop's event, the man's temper, his act and his line) and holds the firm parts of it.
+//
+// THE ROWS. (1) Sal's glass: the left hand closes on it; then the same hand takes the player's own glass; then it
+// closes on Sal's glass a second time. (2) Sal's cards: the right hand reaches while the deal is still coming down
+// and closes on them where they lie; (3) the same reach asked when the whole deal lies at rest comes too late: Sal
+// has lifted his cards, the hand closes on bare felt and nothing is said (the cause of the row marked it.fails in
+// tests/shop.by-hands.test.ts). Asserted by ticks; no wall time. A headset: UNKNOWN.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { HandSide, Inputs, InputSource, Vec3, World } from "../src/core/world";
+import { shoulderOf } from "../src/hands/sleeve";
+import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { TOUCH_AGAIN_SECONDS } from "../src/shop/hears";
+
+type Man = "Sal" | "Vince" | "Donnie";
+const dist = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+const mm = (v: readonly number[]): string => v.map((x) => x.toFixed(3)).join(" ");
+
+/** A night whose inputs are the hands' own scripted source from the first tick. */
+const nightOf = () => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world as World;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at: (tick: number, w: Readonly<World>): Inputs => (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w),
+  } as unknown as InputSource);
+  return { night, world, hands };
+};
+
+interface Sent { event: string; man?: string | null; moment?: string | null }
+interface Trace {
+  lines: string[];
+  owner: string; where: string;
+  /** The world's tick after the step in which each was first seen; -1 when never. */
+  closed: number[]; tableRows: { tick: number; id: string; on: string }[]; events: { tick: number; event: string; moment: string | null }[];
+  temper: { tick: number; from: number; to: number }[]; acts: { tick: number; action: string; args: string }[]; said: { tick: number; speaker: string; line: string; moment: string | null }[];
+  held: number; heldOther: number; nearestM: number; left: number;
+}
+
+/** Plays `ticks` ticks and writes down, tick by tick, what the hand, the table, the shop and the man did about `id`. */
+const trace = (n: ReturnType<typeof nightOf>, ticks: number, id: string, hand: HandSide, man: Man): Trace => {
+  const { night, world } = n;
+  const thing = () => world.things.list.find((t) => t.id === id)!;
+  const sh = shoulderOf(hand);
+  const out: Trace = { lines: [], owner: String(thing().owner), where: String(thing().where), closed: [], tableRows: [], events: [], temper: [], acts: [], said: [], held: 0, heldOther: 0, nearestM: Infinity, left: -1 };
+  out.lines.push(`OWNER ${id}: owner ${out.owner}, kind ${thing().kind}, where "${out.where}", at ${mm(thing().p)}, ${dist(sh, thing().p).toFixed(3)} m from the ${hand} shoulder's place over the seat`);
+  let seen = night.set.shop.dispatchedEvents().length;
+  let temper = world.shop.temper[man], act = world.men[man].action, where = out.where;
+  const moreOf = (): { closedAt?: number } => (world.hands.more as unknown as Record<HandSide, { closedAt?: number }>)[hand] ?? {};
+  let closedAt = moreOf().closedAt ?? -1;
+  const from = world.tick;
+  for (let i = 0; i < ticks; i++) {
+    night.engine.step(1);
+    const t = world.tick, st = world.hands[hand], plus = `tick ${t} (+${t - from})`;
+    const d = dist(st.wrist.p, thing().p);
+    out.nearestM = Math.min(out.nearestM, d);
+    if (st.holds === id) out.held++;
+    else if (typeof st.holds === "string") out.heldOther++;
+    const c = moreOf().closedAt ?? -1;
+    if (c !== closedAt && c >= 0) {
+      out.closed.push(t);
+      out.lines.push(`${plus}: the ${hand} hand closes, its wrist ${d.toFixed(3)} m from ${id} (now where "${String(thing().where)}")`);
+    }
+    closedAt = c;
+    if (String(thing().where) !== where) {
+      where = String(thing().where);
+      if (where !== "table" && out.left < 0) out.left = t;
+      out.lines.push(`${plus}: ${id} is now where "${where}", at ${mm(thing().p)}`);
+    }
+    for (const h of world.things.happened) {
+      if (h.what !== "grabbed" && h.id !== id) continue;
+      if (h.what === "spill") continue;
+      out.tableRows.push({ tick: t, id: String(h.id), on: String(h.on) });
+      out.lines.push(`${plus}: the table says "${h.what}", id ${String(h.id)}, on ${String(h.on)}`);
+    }
+    const all = night.set.shop.dispatchedEvents() as unknown as Sent[];
+    for (; seen < all.length; seen++) {
+      const e = all[seen]!;
+      out.events.push({ tick: t, event: e.event, moment: e.moment ?? null });
+      out.lines.push(`${plus}: the shop sends ${e.event} (man ${String(e.man)}, moment ${String(e.moment)})`);
+    }
+    if (world.shop.temper[man] !== temper) {
+      out.temper.push({ tick: t, from: temper, to: world.shop.temper[man] });
+      out.lines.push(`${plus}: ${man}'s temper ${temper} -> ${world.shop.temper[man]}`);
+      temper = world.shop.temper[man];
+    }
+    if (world.men[man].action !== act) {
+      act = world.men[man].action;
+      out.acts.push({ tick: t, action: act, args: JSON.stringify(world.men[man].args) });
+      out.lines.push(`${plus}: ${man} does "${act}" ${JSON.stringify(world.men[man].args)}`);
+    }
+    for (const l of world.talk.started) {
+      out.said.push({ tick: t, speaker: l.speaker, line: l.lineId, moment: l.momentId });
+      out.lines.push(`${plus}: ${l.speaker} starts ${l.what} ${l.lineId} (moment ${String(l.momentId)})`);
+    }
+  }
+  out.lines.push(`END after ${ticks} ticks: the hand held ${id} ${out.held} ticks and something else ${out.heldOther}; its wrist came ${out.nearestM.toFixed(3)} m from it at the nearest; ${id} is where "${String(thing().where)}", at ${mm(thing().p)}; the hand now holds ${String(world.hands[hand].holds ?? null)}`);
+  return out;
+};
+
+const onAMan = (e: string) => e.startsWith("hands.") || e.startsWith("use.") || e.startsWith("temper.");
+const AGAIN = Math.round(TOUCH_AGAIN_SECONDS * config.clock.tickHz);
+
+describe("an action trace: the hand on Sal's glass (kit/13-SHOP.md, section 6: \"He holds on, pulls back or covers them. They cannot be taken.\")", () => {
+  it("(1) the glass is Sal's; the left hand closes on it: the table says grabbed on Sal, the shop sends hands.grab.glass.sal in that step, his temper goes 0 to 1, the glass stays; the hand is free and takes the player's own glass; a second closing on Sal's glass is heard again: temper.sal.2, he answers and says his line", () => {
+    const n = nightOf();
+    n.night.engine.step(30);
+    const home = [...n.world.things.list.find((t) => t.id === "glass.Sal")!.p];
+    n.hands.add([{ do: "take", hand: "left", thing: "glass.Sal" }, { do: "rest", hand: "left" }] as ScriptStep[]);
+    const first = trace(n, 420, "glass.Sal", "left", "Sal");
+    n.hands.add([{ do: "take", hand: "left", thing: "glass.You" }, { do: "rest", hand: "left" }] as ScriptStep[]);
+    const own = trace(n, 360, "glass.You", "left", "Sal");
+    n.hands.add([{ do: "take", hand: "left", thing: "glass.Sal" }, { do: "rest", hand: "left" }] as ScriptStep[]);
+    const second = trace(n, 420, "glass.Sal", "left", "Sal");
+    console.log(`ACTION TRACE, Sal's glass, the first closing\n${first.lines.join("\n")}\nACTION TRACE, the player's own glass after it\n${own.lines.join("\n")}\nACTION TRACE, Sal's glass, the second closing\n${second.lines.join("\n")}\nSTATED (src/shop/hears.ts): a closing on the same glass within ${AGAIN} ticks of the last is not said again.`);
+
+    // WHO OWNS IT.
+    expect([first.owner, first.where]).toEqual(["Sal", "table"]);
+    // HOW AND WHEN: one closing of the hand at the glass; the table's row in that step; the shop's event in that step.
+    expect(first.tableRows.filter((r) => r.id === "glass.Sal"), "the table's row").toHaveLength(1);
+    const at = first.tableRows[0]!.tick;
+    expect(first.tableRows[0]).toMatchObject({ id: "glass.Sal", on: "Sal" });
+    expect(first.closed.includes(at), `the hand closed in the step of the table's row (closings on ${first.closed.join(", ")})`).toBe(true);
+    // WHICH EVENT, AND SAL'S ANSWER TO THE FIRST: one event, no moment of the script (script/shop_events.json), temper 1.
+    expect(first.events.filter((e) => onAMan(e.event))).toEqual([{ tick: at, event: "hands.grab.glass.sal", moment: null }]);
+    expect(first.temper).toEqual([{ tick: at, from: 0, to: 1 }]);
+    // THEY CANNOT BE TAKEN: the hand never held it and it stands where it stood.
+    expect(first.held).toBe(0);
+    expect(dist(n.world.things.list.find((t) => t.id === "glass.Sal")!.p, home), "Sal's glass stands where it stood").toBeLessThan(0.05);
+    // WHAT THE PLAYER CAN DO NEXT, 1: the hand is free: it takes his own glass, and nothing is said on a man.
+    expect(own.owner).toBe("You");
+    expect(own.held, "the same hand holds the player's own glass").toBeGreaterThan(0);
+    expect(own.events.filter((e) => onAMan(e.event))).toEqual([]);
+    // WHAT THE PLAYER CAN DO NEXT, 2: close on Sal's glass again: heard again, and this time his temper's step answers.
+    const again = second.tableRows.find((r) => r.id === "glass.Sal")!;
+    expect(again, "the table's row of the second closing").toBeDefined();
+    expect(again.tick - at, "long after the first").toBeGreaterThan(AGAIN);
+    expect(second.events.filter((e) => onAMan(e.event))).toEqual([{ tick: again.tick, event: "hands.grab.glass.sal", moment: null }, { tick: again.tick, event: "temper.sal.2", moment: "H2.m01" }]);
+    expect(second.temper).toEqual([{ tick: again.tick, from: 1, to: 2 }]);
+    const answer = second.acts.find((a) => a.action === "answer");
+    expect(answer, `Sal answers (his acts: ${second.acts.map((a) => `${a.action}@${a.tick}`).join(", ")})`).toBeDefined();
+    expect(answer!.args).toBe(JSON.stringify(["hands.grab.glass.sal"]));
+    expect(answer!.tick - again.tick, "his answer begins within 12 ticks (a puppet step) of the event").toBeLessThanOrEqual(12);
+    const line = second.said.find((s) => s.speaker === "Sal" && s.moment === "H2.m01");
+    expect(line, "Sal says a line of H2.m01").toBeDefined();
+    expect(line!.tick - again.tick, "within 120 ticks of the event").toBeLessThanOrEqual(120);
+    expect(second.held).toBe(0);
+    console.log(`MEASURED Sal's glass: the first closing's step ends on tick ${at}: event and temper 1 in that step, no line of that moment and no act "answer" in 420 ticks (his acts: ${first.acts.map((a) => `${a.action}@${a.tick}`).join(", ") || "none"}); the second on tick ${again.tick}: temper.sal.2, "answer" +${answer!.tick - again.tick} ticks, ${line!.line} +${line!.tick - again.tick} ticks`);
+  }, 120000);
+});
+
+describe("an action trace: the hand on Sal's cards (script/shop_events.json, hands.grab.cards.sal: \"The player takes hold of Sal's cards\")", () => {
+  /** The night played by the made-up player until `ready` says so; then the made-up player stops. The tick it stopped on. */
+  const dealtUntil = (n: ReturnType<typeof nightOf>, ready: (sal: World["things"]["list"], all: World["things"]["list"]) => boolean): number => {
+    n.world.hands.autoplay = true;
+    let ok = false;
+    for (let i = 0; i < 3000 && !ok; i++) {
+      n.night.engine.step(1);
+      const all = n.world.things.list.filter((x) => x.kind === "card" && x.owner !== null && x.where !== "away");
+      ok = ready(all.filter((x) => x.owner === "Sal"), all);
+    }
+    expect(ok, "the deal did not come that far in 3,000 ticks").toBe(true);
+    n.world.hands.autoplay = false;
+    return n.world.tick;
+  };
+  const wholeAtRest = (_sal: World["things"]["list"], all: World["things"]["list"]) => all.length >= 20 && all.every((c) => c.where === "table" && c.asleep);
+  const fourOfSals = (sal: World["things"]["list"]) => sal.filter((c) => c.where === "table" && c.asleep).length >= 4;
+  /** With no hand at all: the tick the whole deal lies at rest, and the tick Sal's first card leaves the table. */
+  const untouched = (): { rest: number; lifted: number } => {
+    const n = nightOf();
+    const rest = dealtUntil(n, wholeAtRest);
+    let lifted = -1;
+    for (let i = 0; i < 600 && lifted < 0; i++) {
+      n.night.engine.step(1);
+      if (n.world.things.list.some((c) => c.kind === "card" && c.owner === "Sal" && c.where !== "table")) lifted = n.world.tick;
+    }
+    return { rest, lifted };
+  };
+
+  it("(2) the cards are Sal's; the right hand reaches while the deal still comes down and closes on them where they lie: the table says grabbed on Sal, the shop sends hands.grab.cards.sal once in that step, his temper goes 0 to 1; the hand holds nothing; Sal lifts his cards on his own tick all the same", () => {
+    const alone = untouched();
+    expect(alone.lifted, "with no hand Sal lifts his cards after the deal lies at rest").toBeGreaterThan(alone.rest);
+    const n = nightOf();
+    const asked = dealtUntil(n, fourOfSals);
+    expect(asked, "the reach is asked before the whole deal lies at rest").toBeLessThan(alone.rest);
+    const card = n.world.things.list.find((x) => x.kind === "card" && x.owner === "Sal" && x.where === "table" && x.asleep)!;
+    n.hands.add([{ do: "take", hand: "right", thing: card.id }, { do: "rest", hand: "right" }] as ScriptStep[]);
+    const got = trace(n, 420, card.id, "right", "Sal");
+    console.log(`ACTION TRACE, Sal's cards, the reach asked on tick ${asked} (${alone.rest - asked} ticks before the whole deal lies at rest on ${alone.rest}; with no hand Sal lifts his cards on ${alone.lifted})\n${got.lines.join("\n")}\nSTATED (src/shop/hears.ts): a closing on his cards within ${AGAIN} ticks of the last is not said again.`);
+    // WHO OWNS IT.
+    expect([got.owner, got.where]).toEqual(["Sal", "table"]);
+    // HOW AND WHEN: the hand closes at his cards while they lie on the table; the table names one of his cards.
+    expect(got.tableRows, "the table's row").toHaveLength(1);
+    const at = got.tableRows[0]!.tick;
+    const named = n.world.things.list.find((x) => x.id === got.tableRows[0]!.id)!;
+    expect([named.kind, named.owner, got.tableRows[0]!.on], "the table names a card of Sal's, on Sal").toEqual(["card", "Sal", "Sal"]);
+    expect(got.closed.includes(at), `the hand closed in the step of the table's row (closings on ${got.closed.join(", ")})`).toBe(true);
+    expect(at, "before Sal lifts his cards").toBeLessThan(alone.lifted);
+    // WHICH EVENT, AND SAL'S ANSWER: one event, no moment of the script, temper 1, in that step.
+    expect(got.events.filter((e) => onAMan(e.event))).toEqual([{ tick: at, event: "hands.grab.cards.sal", moment: null }]);
+    expect(got.temper).toEqual([{ tick: at, from: 0, to: 1 }]);
+    // THE HAND TAKES NOTHING OF HIS, AND THE GAME GOES ON: Sal lifts his cards on the tick he lifts them with no hand.
+    expect(got.held + got.heldOther, "the hand held nothing").toBe(0);
+    expect(got.left, "Sal lifts his cards on his own tick").toBe(alone.lifted);
+    expect(n.world.things.list.filter((x) => x.kind === "card" && x.owner === "Sal").every((c) => c.where === "man"), "his five cards are in his hand").toBe(true);
+    expect(n.world.hands.right.holds ?? null, "WHAT THE PLAYER CAN DO NEXT: the hand is free").toBeNull();
+    const line = got.said.find((s) => s.speaker === "Sal" && s.tick >= at && s.tick - at <= 120);
+    console.log(`MEASURED Sal's cards: the closing's step ends on tick ${at} (+${at - asked} after the ask): event and temper 1 in that step; a line of Sal's within 120 ticks: ${line ? line.line : "none"}; his acts after: ${got.acts.filter((a) => a.tick >= at).map((a) => `${a.action}@${a.tick}`).join(", ") || "none"}; he lifts his cards on ${got.left}`);
+  }, 120000);
+
+  it("(3) the same reach asked when the whole deal lies at rest comes too late: Sal has lifted his cards before the hand closes, the hand closes on bare felt, the table says nothing and the shop sends nothing; his temper stays 0", () => {
+    const n = nightOf();
+    const asked = dealtUntil(n, wholeAtRest);
+    const cards = n.world.things.list.filter((x) => x.kind === "card" && x.owner === "Sal" && x.where === "table");
+    const card = cards[Math.floor(cards.length / 2)]!;
+    const lay = [...card.p];
+    n.hands.add([{ do: "take", hand: "right", thing: card.id }, { do: "rest", hand: "right" }] as ScriptStep[]);
+    const got = trace(n, 420, card.id, "right", "Sal");
+    console.log(`ACTION TRACE, Sal's cards, the reach asked on tick ${asked}, the whole deal at rest\n${got.lines.join("\n")}`);
+    expect(got.left, "Sal lifts the card").toBeGreaterThan(asked);
+    expect(got.closed.length, "the hand closes").toBeGreaterThan(0);
+    expect(got.closed[0]!, "the hand closes after Sal has lifted his cards").toBeGreaterThan(got.left);
+    expect(dist(n.world.things.list.find((x) => x.id === card.id)!.p, lay), "the card is gone from where it lay, by more than a hand").toBeGreaterThan(0.2);
+    expect(got.tableRows).toEqual([]);
+    expect(got.events.filter((e) => onAMan(e.event))).toEqual([]);
+    expect(got.temper).toEqual([]);
+    expect(got.held + got.heldOther).toBe(0);
+    console.log(`MEASURED Sal's cards, asked at the deal's rest (tick ${asked}): Sal lifts on ${got.left} (+${got.left - asked}); the hand closes on ${got.closed[0]} (+${got.closed[0]! - asked}), ${got.closed[0]! - got.left} ticks too late; its wrist came ${got.nearestM.toFixed(3)} m from the card at the nearest`);
+  }, 120000);
+});
