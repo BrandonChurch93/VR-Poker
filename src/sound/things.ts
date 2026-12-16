@@ -490,6 +490,8 @@ interface HandMemory {
   dice: Map<string, { p: Vec3; way: Vec3 | null; turns: number[] }>;
   /** The tick the dice last sounded shaken. */
   shookAt: number;
+  /** The things a man holds to toss back, or has tossed and that have not come to rest yet (TOSSED_BACK). */
+  back: Set<string>;
 }
 const handMemory = new WeakMap<object, HandMemory>();
 
@@ -531,6 +533,22 @@ export const keysDownHeard = (world: Readonly<World>, tickHz: number): boolean =
   soundedWithin(world.sound.events, KEYS_HAND.down, world.tick, Math.round(KEYS_HAND.stakeSeconds * tickHz) + 1, true);
 /** THING_SOUNDS' own `once` of the four set-down sounds. */
 const SET_DOWN_ONCE_SECONDS = 0.5;
+/**
+ * A THING A MAN TOSSES BACK TO ITS PLACE (the lead's B8537 and B8544, Dec 16, 2026: "coverage of visible actions with
+ * available recordings"). The table puts a thing back by a man's hand (src/scenes/table/queries.ts, comeBack: the row
+ * "came_back", on the man; the thing waits in his hand, flies a computed path and is at its place within
+ * shop.returnSeconds): a glass or a bottle that broke comes back whole (acts.ts, stepBroken), the car keys and the
+ * ranking card come back off the floor (queries.ts, bringBackStrays). It ends that path with "landed" at speed 0,
+ * which is no landing to THING_SOUNDS (a card dealt and a bet pushed end the same way), so it came down silent
+ * (MEASURED, night.later seed 1987: the bottle the player broke on the floor is back on the felt from Donnie's hand
+ * 360 ticks later with no sound of it). Now: a thing of these kinds that came back sounds, on the first tick it is
+ * at rest on a top of the table, standing, as it does when the player's hand sets it there (SET_DOWN: a tumbler, a
+ * bottle "set down", the keys "landing on ... felt"), and the ranking card is "put down" (stepTaken's own card
+ * line). Plain force: its speed there is 0. One the player's hand takes out of the air, one that is gone, and one
+ * whose coming down the table says itself are left to their own lines. Every other kind that comes back (a card,
+ * money) has no fitting sound in the list: silent.
+ */
+export const TOSSED_BACK: Readonly<Record<string, Readonly<Record<string, string>>>> = SET_DOWN;
 /** Does the table say a coming down of this thing on this tick: a landing, a blow, a strike on the rail, a tip or a break. */
 const saidOf = (world: Readonly<World>, id: string): boolean => {
   const rows = world.things?.happened;
@@ -555,9 +573,14 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
   const written: SoundEvent[] = [];
   const log = world.sound.events;
   let mem = handMemory.get(log);
-  if (!mem) handMemory.set(log, (mem = { cards: new Set(), vessels: new Set(), dice: new Map(), shookAt: -Infinity }));
+  if (!mem) handMemory.set(log, (mem = { cards: new Set(), vessels: new Set(), dice: new Map(), shookAt: -Infinity, back: new Set() }));
   const list = world.things?.list;
   if (!Array.isArray(list)) return written;
+  const said = world.things?.happened;
+  if (Array.isArray(said)) for (let i = 0; i < said.length; i++) {
+    const h = said[i] as { what?: unknown; id?: unknown };
+    if (h.what === "came_back" && typeof h.id === "string") mem.back.add(h.id);
+  }
   const hz = ctx.clock.tickHz;
   const dice = new Set<string>();
   let shaken: Thing | null = null;
@@ -565,6 +588,8 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
     const t = list[i];
     if (!t || typeof t !== "object" || typeof t.id !== "string") continue;
     if (t.kind === "ranking_card") {
+      // One a man tosses back is up until it lies on the table again: "put down" there (TOSSED_BACK).
+      if (mem.back.delete(t.id) && t.where !== "away") mem.cards.add(t.id);
       const up = mem.cards.has(t.id);
       const inHand = t.heldBy === "left" || t.heldBy === "right";
       const down = !inHand && t.where === "table" && t.data?.path !== true;
@@ -576,6 +601,26 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
         if (row) written.push(row);
       }
       continue;
+    }
+    if (mem.back.has(t.id)) {
+      const tops = TOSSED_BACK[t.kind];
+      // No sound of this kind, taken out of the air by the player, or gone: left to its own lines below.
+      if (!tops || t.heldBy === "left" || t.heldBy === "right" || t.where === "away") mem.back.delete(t.id);
+      else if (t.where === "man" || t.where === "air" || t.data?.path === true) {
+        // In his hand or on its way. A coming down the table says of it meanwhile is that row's sound.
+        if (saidOf(world, t.id)) mem.back.delete(t.id);
+        continue;
+      } else {
+        mem.back.delete(t.id);
+        mem.vessels.delete(t.id);
+        const top = tops[String(t.data?.on)];
+        const fits = t.where === "table" && t.heldBy == null && t.data?.tip !== true && t.data?.broken !== true && top !== undefined;
+        if (fits && !saidOf(world, t.id) && !soundedWithin(log, top, world.tick, Math.round(SET_DOWN_ONCE_SECONDS * hz)) && Array.isArray(t.p) && Number.isFinite(t.p[0]) && Number.isFinite(t.p[1]) && Number.isFinite(t.p[2])) {
+          const row = sounding(world, ctx, { id: top, at: [t.p[0], t.p[1], t.p[2]] });
+          if (row) written.push(row);
+        }
+        continue;
+      }
     }
     const setDown = SET_DOWN[t.kind];
     if (setDown) {
