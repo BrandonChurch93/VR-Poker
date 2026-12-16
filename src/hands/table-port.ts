@@ -15,7 +15,7 @@ import { clockNumbers } from "../core/config";
 import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
-import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
+import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isBrokenRoll, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
 import { fanAimIn } from "../scenes/table/fanhold";
 import { carriedGlassOf } from "../scenes/table/glasshold";
@@ -280,6 +280,8 @@ export const realTablePort = (): TablePort => {
         if (spotOf(t) === "fan" && side(t) !== null && (other === null || side(t) === other)) out.push(shapeOf(t));
         continue;
       }
+      // A roll the game has broken is no hand's to take until it is away (the table's money.ts, isBrokenRoll; the lead's B8733, B8740).
+      if (isBrokenRoll(t)) continue;
       if (isFree(t) || (t.data.path && t.where === "air")) out.push(seenShapeOf(world, t));
     }
     return out;
