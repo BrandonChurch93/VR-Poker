@@ -55,7 +55,14 @@ export type RouteRow = {
  * A stack of the change: `bound` the break's limit (`mvBound`), `from`/`to` the first and the last tick the mark was
  * read; counted on every tick it was read: `out` not in the dealer's hand, `seen` drawn.
  */
-export type Held = { broke: number; ticks: number; missed?: number; missedMm?: number; owner?: string | null; unheld?: number; onWay?: number; bound?: number; from?: number; to?: number; out?: number; seen?: number };
+export type Held = { broke: number; ticks: number; missed?: number; missedMm?: number; owner?: string | null; unheld?: number; onWay?: number; bound?: number; from?: number; to?: number; out?: number; seen?: number; after?: HeldAfter };
+/**
+ * What a stack of the change did when the table's hold on it ended and no later sending took it (the lead's B8982:
+ * "report explicitly what a holder sees if he outwaits it"; his mail of 3:43 PM, Dec 16: "test late releases after
+ * 600 ticks"): the tick the hold ended, whether the table then wrote it with no hand at it, the ticks it was out of
+ * the dealer's hand and not lying, how far it went, and the tick it lay.
+ */
+export type HeldAfter = { tick: number; alone: boolean; air: number; mm: number; rest?: number };
 export type Route = "dealer" | "heldback" | "own" | "unclassified";
 
 export const routeOf = (r: RouteRow, dealer: string, men: readonly string[]): Route => {
@@ -133,6 +140,8 @@ export const heldBackLacks = <R extends RouteRow>(r: R, rows: readonly R[], deal
     if ((h.seen ?? 0) > 0) out.push(`drawn on ${h.seen} of ${h.ticks} ticks it was held back`);
     if (typeof h.bound !== "number" || h.bound - h.broke !== boundTicks) out.push(`its limit ${String(h.bound)} is not ${boundTicks} ticks from the break ${h.broke}`);
     else if (typeof h.to === "number" && h.to >= h.bound) out.push(`held back to tick ${h.to}, at or past its limit ${h.bound}`);
+    // THE HOLD ENDED WITH NO LATER SENDING (the holder outwaited it): what the stack did then is named. Never a pass.
+    if (h.after) out.push(`its hold ended on tick ${h.after.tick} (+${h.after.tick - h.broke} from the break) with the roll not handed over: ${h.after.alone ? "written with NO hand at it" : "written with a hand's action"}, out of the dealer's hand and not lying on ${h.after.air} ticks, ${h.after.mm.toFixed(0)} mm, ${h.after.rest === undefined ? "not read to its rest" : `lying +${h.after.rest - h.broke}`}`);
   }
   // 3. The whole sending was withdrawn together: the roll, and all of its change or (where some of it was out
   //    already, rollways.ts `missed`) none of it.

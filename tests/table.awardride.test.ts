@@ -91,7 +91,7 @@ const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "D
 const BONE_MOST_M = 0.06;
 /** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
 const LANDED = 240;
-type Row = { id: string; man: Man; kind: string; first: number; sent: number; giver?: boolean; stampAlone?: boolean; stampKnown?: number; stampSince?: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number; own?: { tick: number; owner: string | null; fromHand: boolean; lay: Vec3 }; ownTrace?: { tick: number; part: string; hidden: boolean; boneMm: number; boneAt: string; at: Vec3; yaw: number; act: string; inProp: string }[]; ownAct?: string; held?: Held; again?: { broke: number; unheld: boolean }; rollBroke?: number; life?: { ticks: number; unheld: number; onWay: number } };
+type Row = { afterAt?: Vec3; id: string; man: Man; kind: string; first: number; sent: number; giver?: boolean; stampAlone?: boolean; stampKnown?: number; stampSince?: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number; own?: { tick: number; owner: string | null; fromHand: boolean; lay: Vec3 }; ownTrace?: { tick: number; part: string; hidden: boolean; boneMm: number; boneAt: string; at: Vec3; yaw: number; act: string; inProp: string }[]; ownAct?: string; held?: Held; again?: { broke: number; unheld: boolean }; rollBroke?: number; life?: { ticks: number; unheld: number; onWay: number } };
 /** The stacked first deal of a tied hand: the seats of `tied` hold ace to ten in other suits, the others eight high; the rest in a fixed made order. */
 const tiedDeck = (tied: readonly string[]): Card[] => givenDeck(Object.fromEntries(tied.map((seat) => [seat, "top"])));
 /** The hands a made deal may give a seat (GIVE): ace to ten; a pair of sevens; eight high. */
@@ -657,10 +657,21 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             h.to = tick;
             if (t.where !== "man") h.out = (h.out ?? 0) + 1;
             if (dNow ? !dNow.hidden : t.where !== "man") h.seen = (h.seen ?? 0) + 1;
+          } else if (r.held && !r.held.after && Number(t.data.mvFirst) === r.first && typeof t.data.mvWaitOut === "number") {
+            // The hold ended at its limit and the stamp is still this row's (no later sending took it): read on to its rest.
+            r.held.after = { tick, alone: t.data.mvAlone === true, air: 0, mm: 0 };
+            r.afterAt = [t.p[0], t.p[1], t.p[2]];
+          }
+          if (r.held?.after && r.held.after.rest === undefined && Number(t.data.mvFirst) === r.first) {
+            const a = r.held.after;
+            if (t.where !== "man" && t.data.path === true) a.air++;
+            a.mm += dist(r.afterAt!, t.p) * 1000;
+            r.afterAt = [t.p[0], t.p[1], t.p[2]];
+            if (t.data.path !== true && t.where === "table") a.rest = tick;
           }
         }
         // (A stack held back is read for as long as the mark is on it, past the 400 ticks: more ticks, never fewer.)
-        const heldNow = BACK_MARKS && !!t && r.kind !== "roll_in" && !!r.held && typeof t.data.mvHold === "number";
+        const heldNow = BACK_MARKS && !!t && r.kind !== "roll_in" && !!r.held && (typeof t.data.mvHold === "number" || (!!r.held.after && r.held.after.rest === undefined && tick <= r.held.after.tick + 400));
         if (!t || Number(t.data.mvFirst) !== r.first || t.data.mvSeat !== r.man || (tick > readFrom(r) + 400 && !heldNow)) { r.rest = tick; continue; }
         // A roll the dealer breaks is out of the game when its world's way ends: it is not drawn from then.
         if (t.where === "away") { r.rest = shown; r.restOwner = String(t.owner); r.restSpot = String(moneySpotOf(t)); continue; }
