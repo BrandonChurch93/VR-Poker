@@ -18,6 +18,7 @@ import type { StuckDart } from "./stuck";
 import type { BallBack, BallHeld } from "./ballback";
 import type { VinceKept } from "./vincekeeps";
 import { stringJolt, type JoltRow } from "./jolt";
+import { RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
 import type { CigarState, CigarStep } from "./cigar";
 import type { ShowFeed, ShownThing } from "./showrows";
 import {
@@ -273,6 +274,9 @@ export class ShopEngine {
   /** What Vince keeps, where that list is other than it was (null: as it was); the things taken on this tick. */
   private keptNow: VinceKept[] | null = null;
   private readonly takenNow: string[] = [];
+  /** Donnie's hand on its way back to the player (src/shop/returns.ts); `at` null until the world is read for it. */
+  private readonly returns: (Omit<ShopReturn, "at"> & { at: Vec3 | null })[] = [];
+  private returnsChanged = false;
   /** The bangs of this tick that kick what lies near (src/shop/jolt.ts). */
   private readonly joltsNow: JoltRow[] = [];
   /** The player's cigar as the shop last heard it (src/shop/cigar.ts): undefined, as it was. */
@@ -528,6 +532,15 @@ export class ShopEngine {
     this.ensureValidWallet();
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
+    // Donnie's hand lands (src/shop/returns.ts): its sound on the tick of the landing; the row stands through it.
+    for (let i = this.returns.length - 1; i >= 0; i--) {
+      const r = this.returns[i]!;
+      if (this.tick === r.impactTick) this.sounds.push({ ...RETURN_SOUND[r.how], tick: this.tick });
+      else if (this.tick > r.impactTick) {
+        this.returns.splice(i, 1);
+        this.returnsChanged = true;
+      }
+    }
     // THE NIGHT WENT ON PAST A GAG'S LAST TICK (onGagEnd; the lead's B3586 (1)): the take is named longer than the
     // gag. The loops stopped there whose source still runs are asked for again, each under its key.
     if (this.heldOver.length > 0 && this.tick >= this.heldOverFrom) {
@@ -1081,6 +1094,8 @@ export class ShopEngine {
     this.vinceHas.clear();
     this.takenNow.length = 0;
     this.keptNow = [];
+    this.returns.length = 0;
+    this.returnsChanged = true;
     this.joltsNow.length = 0;
     this.cigarNow = null;
     this.activities.length = 0;
@@ -1183,6 +1198,8 @@ export class ShopEngine {
     this.vinceHas.clear();
     this.takenNow.length = 0;
     this.keptNow = [];
+    this.returns.length = 0;
+    this.returnsChanged = true;
     this.joltsNow.length = 0;
     this.cigarNow = null;
     this.activities.length = 0;
@@ -1358,6 +1375,13 @@ export class ShopEngine {
       if (this.keptNow.length > 0) withKept.kept = this.keptNow;
       else if (withKept.kept !== undefined) delete withKept.kept;
       this.keptNow = null;
+    }
+    if (this.returnsChanged) {
+      const withReturns = shop as typeof shop & { returns?: ShopReturn[] };
+      for (const r of this.returns) if (r.at === null) r.at = resolveSoundPlacement(RETURN_SOUND[r.how].source, world, this.config).at;
+      if (this.returns.length > 0) withReturns.returns = this.returns.map((r) => ({ man: r.man, how: r.how, at: [r.at![0], r.at![1], r.at![2]], since: r.since, impactTick: r.impactTick }));
+      else if (withReturns.returns !== undefined) delete withReturns.returns;
+      this.returnsChanged = false;
     }
     if (this.joltsNow.length > 0) shop.jolt = this.joltsNow.splice(0, this.joltsNow.length);
     else if (shop.jolt !== undefined) delete shop.jolt;
@@ -1598,7 +1622,14 @@ export class ShopEngine {
         continue;
       }
       if (!res.debounced) {
-        for (const s of res.sounds) this.sounds.push(s);
+        // Donnie gives a bare hand back (src/shop/returns.ts): a row from this tick, the sound when it lands.
+        const how = res.answerBack.kind === "donnie_return_slap" ? "slap" : res.answerBack.kind === "donnie_return_pat" ? "pat" : null;
+        if (how !== null) {
+          const since = this.ensureValidTick();
+          this.returns.push({ man: "Donnie", how, at: null, since, impactTick: since + RETURNS.impactTicks });
+          this.returnsChanged = true;
+        }
+        for (const s of res.sounds) if (how === null || s.id !== RETURN_SOUND[how].id || s.source !== RETURN_SOUND[how].source) this.sounds.push(s);
         for (const ev of res.raisedEvents) this.recordShopEvent(ev);
         if (res.spend) this.pendingSpends.push(res.spend);
         if (res.answerBack.kind === "vince_take_item") {
