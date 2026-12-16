@@ -81,6 +81,12 @@ export interface TablePort {
    * taken. Read only: the hands write nothing to these and name none of them as held. A port that does not say: none.
    */
   theirs?(world: Readonly<World>): ThingShape[];
+  /**
+   * What hangs in the room to be pulled (the lamp's chain): where its handle is now, how near a pinching wrist has
+   * hold of it, how hard the pinch and how far down one pull is (the room's own numbers; the room reads the hand).
+   * Read only. A port that does not say: none.
+   */
+  pulls?(world: Readonly<World>): { id: string; p: Vec3; grabM: number; pinchOn: number; pullM: number }[];
   /** Everything a hand can grab, for a mouse that aims at what it points to. */
   all(world: Readonly<World>): ThingShape[];
   pastTheLine(world: Readonly<World>): PastTheLine;
