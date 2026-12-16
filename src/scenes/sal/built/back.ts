@@ -43,8 +43,12 @@ export const BACK = {
   riseM: 0.125,
   /** The share of the way over the felt his hold stays that high; from there it comes down on the stack. */
   overShare: 0.55,
-  /** How far across the felt a stack of one return may lie from the highest of it and ride under his hand with it, metres: the same pile. */
-  pileM: 0.015,
+  /** A stack's height, metres: the stacks his hand has already lie on the next one it comes over. */
+  thickM: 0.006,
+  /** The most steps of his body from one stack of a return to the next (system.ts gives a return that many steps a further stack). */
+  hopSteps: 3,
+  /** The most stacks of one return under his hand (the lowest is 6 mm a stack further from his fingers). */
+  most: 5,
   /** The place over the stack's middle, metres (pay.ts, `PAY.cupM`). */
   cupM: PAY.cupM,
   /** What his arm keeps of its length, metres: the place asked is this much inside where it ends. */
@@ -94,8 +98,10 @@ export interface BackSteps extends HandSteps {
     since: number;
     /** Where the ends of his fingers are as he sits: the way in starts there (or where his hand let the stack before go). */
     home: Vec3;
-    /** Where this stack lies from the highest of its return, the one his hand is on: his hand's place is the stack's hold less this. */
-    under: Vec3;
+    /** The tick his hand is over the first stack of the return: his way in ends there (this stack's own touch is no earlier). */
+    first: number;
+    /** The tick his hand lets the last stack of the return go (this stack's own let go is no later): his hand's way back begins there. */
+    last: number;
     /** The ticks the pose takes his hand over in, after the let go (`backStepsOf`). */
     outTicks: number;
   };
@@ -143,17 +149,7 @@ export const backStepsOf = (move: Readonly<HandMove>, k: number, holds: readonly
   const a = move.actionSince;
   const until = move.actionUntil;
   if (!holds[0] || typeof until !== "number" || !(until > a) || !(k >= 1)) return null;
-  // THE WHOLE RETURN UNDER ONE HAND (the lead's B8528: "One hand must account for the whole return, not just the
-  // top stack... as one bundle if reachable"). The table writes the highest stack's place on every stack of one
-  // return (`top`). His hand is on that one, and a stack of the same pile under it rides with it: the same touch,
-  // the same let go, its own place as far under his hold as it lies under the top. A stack of that return in
-  // another pile has no hand's steps here (it is not under his hand: a carry of its own, not built here).
-  const top = move.top ?? move.from;
-  const under: Vec3 = [move.from[0] - top[0], move.from[1] - top[1], move.from[2] - top[2]];
-  if (!under.every(Number.isFinite) || Math.hypot(under[0], under[2]) > BACK.pileM) return null;
-  const at: Vec3 = [top[0], top[1] + BACK.cupM, top[2]];
-  if (!at.every(Number.isFinite)) return null;
-  // His body's last whole step inside the action, and the first on which the stack may be touched.
+  // His body's last whole step inside the action, and the first on which this stack may be touched.
   const lastStep = Math.floor((until - 1 - a) / k);
   const firstStep = Math.ceil(Math.max(0, move.first - a) / k);
   if (firstStep > lastStep) return null;
@@ -161,30 +157,73 @@ export const backStepsOf = (move: Readonly<HandMove>, k: number, holds: readonly
   const posed = reach && reach.tips.length > 0 ? reach.tips : holds;
   const holdOn = (n: number): Vec3 => posed[Math.min(posed.length - 1, Math.max(0, n))]!;
   const home = seated ?? holdOn(0);
-  const touchStep = Math.max(firstStep, Math.min(Math.max(1, Math.ceil(wayIn(home, at, home[1] + BACK.riseM).len / BACK.stepInM)), Math.max(firstStep, lastStep - 1)));
-  // A stack his fingers' ends cannot be on at the touch (the player's side of the felt) is not his arm's: it goes by the clip's keys.
-  if (reach && reach.mid.length > 0 && far(at, reach.mid[Math.min(reach.mid.length - 1, touchStep)]!) > reach.arm * REACH.stretchMost - BACK.insideM) return null;
-  const touch = a + touchStep * k;
-  const letGo = a + lastStep * k;
-  const dx = move.to[0] - at[0], dz = move.to[2] - at[2];
+  // Whether the ends of his fingers can be on a place on a step of the clip.
+  const inArm = (at: Vec3, step: number): boolean => !reach || reach.mid.length === 0 || far(at, reach.mid[Math.min(reach.mid.length - 1, Math.max(0, step))]!) <= reach.arm * REACH.stretchMost - BACK.insideM;
+  // THE WHOLE RETURN UNDER ONE HAND (`group`: the table's list of where every stack of the return lies, the same
+  // on each of them; a return of one has none). His hand's stops, in the order the stacks go: the step of his
+  // body it is over each, and its place there. A stack it cannot be over in time or at arm's length is left out.
+  const group = move.group && move.group.length > 0 ? move.group : [move.from];
+  const stops: { n: number; step: number; at: Vec3 }[] = [];
+  for (let n = 0; n < group.length; n++) {
+    const g = group[n]!;
+    const at: Vec3 = [g[0], g[1] + BACK.cupM + BACK.thickM * stops.length, g[2]];
+    if (!at.every(Number.isFinite)) continue;
+    const prev = stops[stops.length - 1];
+    if (!prev) {
+      const step = Math.max(1, Math.ceil(wayIn(home, at, home[1] + BACK.riseM).len / BACK.stepInM));
+      // A return of one in an action too short for the way: his hand is at the stack on the last step but one all the same, and the test reads its step.
+      const on = group.length === 1 ? Math.min(step, Math.max(1, lastStep - 1)) : step;
+      if (on <= lastStep - 1 && inArm(at, on)) stops.push({ n, step: on, at });
+      continue;
+    }
+    const hop = Math.max(1, Math.ceil(far(prev.at, at) / BACK.stepInM));
+    const step = prev.step + hop;
+    if (hop <= BACK.hopSteps && stops.length < BACK.most && step <= lastStep - 1 && inArm(at, step)) stops.push({ n, step, at });
+  }
+  // This stack among them: by its place in the list.
+  let mine = -1;
+  for (let n = 0; n < group.length && mine < 0; n++) if (far(group[n]!, move.from) < 1e-6) mine = n;
+  const own = stops.find((x) => x.n === mine);
+  if (!own || own.step < firstStep) return null;
+  const head = stops[0]!, tail = stops[stops.length - 1]!;
+  // From the last of them toward the pile the first lands on (`groupTo`; a return of one: its own), `stepM` a
+  // step, no further than his fingers' ends can be; the let go on the last whole step of the action.
+  const to = move.groupTo ?? [move.to[0], move.to[2]];
+  const dx = to[0] - tail.at[0], dz = to[1] - tail.at[2];
   const way = Math.hypot(dx, dz);
   const ux = way > 0 ? dx / way : 0, uz = way > 0 ? dz / way : 0;
-  // How far along the way to its pile the place may be on a step of the clip: no further than his fingers' ends can be.
+  // And no further than the edge of the place his own money stands in (`inHisPlace`): the clear of his standing
+  // money (man.ts) has the last word on his arm there, and takes his hand off the stack. (MEASURED seed 11, a made
+  // hand 4, two stacks to himself, sent 29828, rough: with his hold going on into his place the nearest bone
+  // 62.7 and 67.6 mm from the stacks on his last step, his fingers' ends 60 mm aside of his hold and 32 mm over it.)
   const most = (step: number, asked: number): number => {
-    if (!reach || reach.mid.length === 0) return asked;
-    const c = reach.mid[Math.min(reach.mid.length - 1, Math.max(0, step))]!;
-    const r = reach.arm * REACH.stretchMost - BACK.insideM;
     let s = asked;
-    for (let i = 0; i < 8 && s > 0 && far([at[0] + ux * s, at[1], at[2] + uz * s], c) > r; i++) s = Math.max(0, s - BACK.stepM / 4);
+    const ok = (d: number): boolean => { const p: Vec3 = [tail.at[0] + ux * d, tail.at[1], tail.at[2] + uz * d]; return inArm(p, step) && (!inHisPlace(p) || inHisPlace(tail.at)); };
+    for (let i = 0; i < 8 && s > 0 && !ok(s); i++) s = Math.max(0, s - BACK.stepM / 4);
     return s;
   };
-  // `stepM` a step from the touch; the place never goes back along the way.
   const on: number[] = [0];
-  for (let n = 1; n <= lastStep - touchStep; n++) on.push(Math.max(on[n - 1]!, most(touchStep + n, Math.min(way, on[n - 1]! + BACK.stepM))));
-  const holdAt = (tick: number): Vec3 => {
-    const s = on[Math.min(on.length - 1, Math.max(0, Math.floor((tick - touch) / k)))]!;
-    return [at[0] + ux * s + under[0], at[1] + under[1], at[2] + uz * s + under[2]];
+  for (let n = 1; n <= lastStep - tail.step; n++) on.push(Math.max(on[n - 1]!, most(tail.step + n, Math.min(way, on[n - 1]! + BACK.stepM))));
+  // His hand's place on a tick from its first touch: stop to stop in even steps, then the carry.
+  const handAt = (tick: number): Vec3 => {
+    const n = Math.max(head.step, Math.floor((tick - a) / k));
+    if (n >= tail.step) {
+      const s = on[Math.min(on.length - 1, n - tail.step)]!;
+      return [tail.at[0] + ux * s, tail.at[1], tail.at[2] + uz * s];
+    }
+    let i = 0;
+    while (i + 1 < stops.length && stops[i + 1]!.step <= n) i++;
+    const p = stops[i]!, q = stops[i + 1]!;
+    const f = (n - p.step) / (q.step - p.step);
+    return [p.at[0] + (q.at[0] - p.at[0]) * f, p.at[1] + (q.at[1] - p.at[1]) * f, p.at[2] + (q.at[2] - p.at[2]) * f];
   };
+  const touch = a + own.step * k;
+  // THE LET GO, THE FIRST TAKEN FIRST (the table's ask, Dec 16, 2026: on a pile the first of a return lands
+  // lowest, and under his hand it rides highest; let go on one tick, two that go to one pile pass through each
+  // other): the last taken on the action's last whole step, each one before it a step of his body earlier,
+  // never before the step after its own touch. His hand goes on toward the pile with what it still has.
+  const last = a + lastStep * k;
+  const letGo = Math.max(touch + k, last - (stops.length - 1 - stops.indexOf(own)) * k);
   // THE WAY BACK. His hold stays where it let go and the pose takes his hand over evenly, 1 / n a step of his
   // body. On a step the pose takes his hand `v` on its own and his hold is `d` from where the pose has it: his
   // hand's step is no more than d / n + (the share the pose has by then) v. The pose goes from the clip's last
@@ -193,11 +232,13 @@ export const backStepsOf = (move: Readonly<HandMove>, k: number, holds: readonly
   // n = (d + PLAN_BLEND_STEPS v) / stepM no step of his hand is over `stepM`. (MEASURED seed 11 with n = 15: 64 mm
   // on the pose's 8th step. Tried and not kept: his hold going home itself, where the lift over his standing
   // money and the clear of it turn his wrist 77 to 158 mm in a step.)
-  const sits = home;
-  const poseMost = (1.5 * far(holdOn(lastStep), sits)) / PLAN_BLEND_STEPS;
-  const outTicks = Math.max(PAY.outTicks, Math.ceil((far(holdAt(letGo), sits) + PLAN_BLEND_STEPS * poseMost) / BACK.stepM) * k);
-  return { touch, letGo, holdAt, back: { since: a, home: [home[0], home[1], home[2]], under, outTicks } };
+  const poseMost = (1.5 * far(holdOn(lastStep), home)) / PLAN_BLEND_STEPS;
+  const outTicks = Math.max(PAY.outTicks, Math.ceil((far(handAt(last), home) + PLAN_BLEND_STEPS * poseMost) / BACK.stepM) * k);
+  return { touch, letGo, holdAt: handAt, back: { since: a, first: a + head.step * k, last, home: [home[0], home[1], home[2]], outTicks } };
 };
+
+/** Whether a place on the felt is in the place his own money stands in (man.ts, `moneyTopInSalsPlace`: the same box). */
+const inHisPlace = (p: Readonly<Vec3>): boolean => p[0] >= -0.45 && p[0] <= -0.04 && p[2] >= -0.46 && p[2] <= -0.12;
 
 const isBack = (s: HandSteps): s is BackSteps => typeof (s as Partial<BackSteps>).back?.outTicks === "number";
 
@@ -205,7 +246,9 @@ interface Leg {
   t: Thing;
   move: HandMove;
   steps: BackSteps;
-  /** The last tick his hand is the stack's: the let go, or the cut before it, inside the action. */
+  /** The last tick his hand is this stack's: its let go, or the cut before it, inside the action. */
+  own: number;
+  /** The last tick his hand is on the return: the let go of the last stack of it, or the cut before it, inside the action. */
   end: number;
 }
 
@@ -216,8 +259,8 @@ const legOf = (list: readonly Thing[], t: Thing | undefined, tick: number): Leg 
   if (d.mvFromHand === true || t.heldBy !== null) return null;
   const sm = stepsOnMove(list, t);
   if (!sm || sm.alone || !isBack(sm.steps)) return null;
-  const off = sm.move.cutAt !== null && sm.move.cutAt < sm.steps.letGo ? sm.move.cutAt : sm.steps.letGo;
-  return { t, move: sm.move, steps: sm.steps, end: Math.min(off, (sm.move.actionUntil ?? off + 1) - 1) };
+  const offAt = (letGo: number): number => { const off = sm.move.cutAt !== null && sm.move.cutAt < letGo ? sm.move.cutAt : letGo; return Math.min(off, (sm.move.actionUntil ?? off + 1) - 1); };
+  return { t, move: sm.move, steps: sm.steps, own: offAt(sm.steps.letGo), end: offAt(sm.steps.back.last) };
 };
 
 /** The latest of his stacks that come back whose action began before `before` and on or before `tick`. */
@@ -240,16 +283,14 @@ const legAt = (leg: Leg, tick: number, k: number, from: Vec3, over: number): { s
   const t = Math.min(tick, leg.end);
   let share = 1;
   let hold: Vec3;
-  // His hand's place: the stack's own hold less what it lies under the highest of its return.
-  const u = steps.back.under;
-  const handAt = (on: number): Vec3 => { const h = steps.holdAt(on); return [h[0] - u[0], h[1] - u[1], h[2] - u[2]]; };
-  if (t >= steps.touch) hold = handAt(t);
+  const first = steps.back.first;
+  if (t >= first) hold = steps.holdAt(t);
   else {
-    const steps_ = Math.max(1, Math.round((steps.touch - a) / k));
+    const steps_ = Math.max(1, Math.round((first - a) / k));
     const ease = Math.min(BACK.easeSteps, steps_);
     const n = Math.max(0, Math.floor((t - a) / k));
     share = Math.min(1, n / ease);
-    hold = wayIn(from, handAt(steps.touch), over).on(Math.max(ease, n) / steps_);
+    hold = wayIn(from, steps.holdAt(first), over).on(Math.max(ease, n) / steps_);
   }
   if (tick > leg.end) share *= 1 - (tick - leg.end) / steps.back.outTicks;
   return share > 0 && hold.every(Number.isFinite) ? { share, hold } : null;
@@ -295,14 +336,14 @@ export const backHoldAt = (list: readonly Thing[] | undefined, tick: number, k: 
     if (t === leg.t || t.data?.mvSince === leg.move.actionSince) {
       const one = t === leg.t ? leg : legOf(list, t, tick);
       if (one && one.move.actionSince === leg.move.actionSince) {
-        if (tick <= one.end) ids.push(t.id);
+        if (tick <= one.own) ids.push(t.id);
         continue;
       }
     }
     // Not the money standing in his own place (the box of man.ts, `moneyTopInSalsPlace`): the clear of it is
     // man.ts's, after his arm, and swings his elbow by his body's steps. (MEASURED seed 11, film, with those
     // piles here: a pile ten stacks high under his forearm by his elbow lifted his wrist 153 mm in one step.)
-    if (t.p[0] >= -0.45 && t.p[0] <= -0.04 && t.p[2] >= -0.46 && t.p[2] <= -0.12) continue;
+    if (inHisPlace(t.p)) continue;
     if (t.where === "table" && Math.hypot(t.p[0] - hold[0], t.p[2] - hold[2]) < PAY.underM) under.push({ p: t.p, q: t.q });
   }
   return { hold, share, under, ids };

@@ -16,7 +16,12 @@
 // all in for less and the rest goes back; none is made by this test).
 // His wrist's step on the way in is asked too (the lead's B8509: "Assert approach as well").
 // And one line with no night: back.ts gives no hand's steps for the player's extra (args ["You", "extra"], B5.01).
-// Ticks are counted; nothing waits on wall time. Env: SEED (11), MOST_TICKS (35800).
+// A RETURN OF SEVERAL STACKS (the lead's B8528: "One hand must account for the whole return, not just the top
+// stack"): every stack of it is a row here, each from ITS OWN touch, and a stack of a return that has no hand's
+// steps of his (it would go alone) is counted and asked to be none. The night's own deals seldom give one, so a
+// hand may be made as tests/table.awardride makes it: GIVE ("Sal=top,You=pair", the first deal of hand GIVE_HAND
+// by the game's own stackedDeck; no result, bet or order is written by this test).
+// Ticks are counted; nothing waits on wall time. Env: SEED (11), MOST_TICKS (35800), GIVE, GIVE_HAND (4).
 // MEASURED before the arm (the same stack, seed 11, sent on tick 35561): touch +47 by the clip's key, the let go
 // after his action's end, the hold 246.8 mm and the nearest bone 123.3 mm from the stack at the touch.
 // NOT READ HERE: whether a point of his hand stands in a stack. A headset: UNKNOWN.
@@ -24,6 +29,10 @@ import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import { freshDeck } from "../src/game/cards";
+import type { Card } from "../src/game/events";
 import type { Thing, Vec3, World } from "../src/core/world";
 import { BAR_MM, seatThree } from "../src/scenes/men/nightwrists.tool";
 import { REACH } from "../src/scenes/men/reach";
@@ -39,6 +48,18 @@ const TIERS = ["rough", "film"] as const;
 type TierName = (typeof TIERS)[number];
 const RETURNS = new Set(["slide stacks back", "take stacks back"]);
 const dist = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+/** A made first deal (tests/table.awardride, `givenDeck`): each seat holds what `give` names, eight high where it names none. */
+const GIVEN: Record<string, readonly number[]> = { top: [14, 13, 12, 11, 10], pair: [7, 7, 9, 5, 2], low: [8, 6, 4, 3, 2] };
+const givenDeck = (give: Readonly<Record<string, string>>): Card[] => {
+  const suits = ["s", "h", "d", "c"] as const;
+  const hands = (config.game.order as readonly string[]).map((seat, k) => (GIVEN[give[seat] ?? "low"] ?? GIVEN.low!).map((rank, i): Card => ({ rank, suit: suits[(i + k) % 4]! })));
+  const rest = freshDeck().filter((c) => !hands.flat().some((u) => u.rank === c.rank && u.suit === c.suit));
+  let x = 12345;
+  for (let i = rest.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) % 2147483648; const j = x % (i + 1); [rest[i], rest[j]] = [rest[j]!, rest[i]!]; }
+  const deck: Card[] = [];
+  for (let r = 0; r < 5; r++) for (const h of hands) deck.push(h[r]!);
+  return [...deck, ...rest];
+};
 const mmOf = (a: readonly number[]) => a.map((x) => Math.round(x * 1000)).join(",");
 type Row = {
   id: string; action: string; args: string; sent: number; since: number; until: number; touch: number; letGo: number; end: number; back: number;
@@ -66,8 +87,15 @@ describe("Sal sends money back with his hand on the stack", () => {
       const [upper, fore, hand] = ["upper_arm_R", "forearm_R", "hand_R"].map((n) => sal.root.getObjectByName(n)!) as [THREE.Object3D, THREE.Object3D, THREE.Object3D];
       return { tier, sal, bones, upper, fore, hand, wristWas: new THREE.Vector3(), l1: [Infinity, -Infinity], l2: [Infinity, -Infinity], reach: 0, step: { in: [0, ""], carry: [0, ""], back: [0, ""] } as Record<"in" | "carry" | "back", [number, string]> };
     });
-    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true } as never);
+    const GIVE = Object.fromEntries((process.env.GIVE ?? "").split(",").filter(Boolean).map((x) => x.split("=") as [string, string]));
+    const GIVE_HAND = Number(process.env.GIVE_HAND ?? 4);
+    const deck = Object.keys(GIVE).length ? givenDeck(GIVE) : null;
+    const engine = deck
+      ? createEngine({ seed, mode: "capture", preset: "night.first", config, systems: makeSystems({ stackedDeck: (hand, deal) => (hand === GIVE_HAND && deal === 1 ? deck : null), config }).systems, autoplay: true })
+      : startNight({ preset: "night.first", seed, mode: "capture", autoplay: true } as never).engine;
+    const night = { engine };
     const world = night.engine.world as World;
+    const alone = new Set<string>();
     const rows = new Map<string, Row>();
     const v = new THREE.Vector3(), pS = new THREE.Vector3(), pE = new THREE.Vector3(), pW = new THREE.Vector3();
     let wasDrawn = -2, drawUntil = -1, drawnTicks = 0;
@@ -85,7 +113,8 @@ describe("Sal sends money back with his hand on the stack", () => {
         if (rows.has(key)) continue;
         his = true;
         const sm = stepsOnMove(list, t);
-        if (!sm || sm.alone) continue;
+        if (!sm || sm.alone) { if (Number(t.data.mvOf ?? 1) > 1) alone.add(`${key} nth ${String(t.data.mvNth)} of ${String(t.data.mvOf)}`); continue; }
+        alone.delete(`${key} nth ${String(t.data.mvNth)} of ${String(t.data.mvOf)}`);
         const back = (sm.steps as Partial<BackSteps>).back;
         const none = { mm: 0, name: "", at: -1 };
         rows.set(key, {
@@ -147,7 +176,9 @@ describe("Sal sends money back with his hand on the stack", () => {
     for (const b of body) {
       console.log(`MEASURED ${b.tier}, his right wrist's longest step: on the way in ${b.step.in[0].toFixed(1)} mm (${b.step.in[1]}), in the carry ${b.step.carry[0].toFixed(1)} mm (${b.step.carry[1]}), on the way back ${b.step.back[0].toFixed(1)} mm (${b.step.back[1]}); bar ${BAR_MM}. Upper arm ${b.l1[0]!.toFixed(3)} to ${b.l1[1]!.toFixed(3)} mm, forearm ${b.l2[0]!.toFixed(3)} to ${b.l2[1]!.toFixed(3)} mm, the wrist from the shoulder at most ${(b.reach * 100).toFixed(2)} % of the two`);
     }
+    console.log(`MEASURED stacks of a return of several with no hand's steps of his (they go alone): ${[...alone].join("; ") || "none"}`);
     expect(all.length, "returned stacks with a hand's steps of Sal's").toBeGreaterThan(0);
+    expect([...alone], "stacks of a return of several that his hand does not take").toEqual([]);
     expect(all.filter((r) => !(r.touch >= r.sent && r.letGo > r.touch && r.letGo < r.until)).map((r) => `${r.id} sent ${r.sent} touch ${r.touch} let go ${r.letGo} action to ${r.until}`), "the touch after the stack is sent, the let go after the touch and inside his action").toEqual([]);
     expect(all.filter((r) => !(r.holdMm <= STEPS.touchMostM * 1000)).map((r) => `${r.id} ${r.holdMm.toFixed(1)}`), "holds over the bar at the touch").toEqual([]);
     expect(all.filter((r) => !(r.gripTicks > 1)).map((r) => `${r.id} ${r.gripTicks}`), "stacks not in his hand over a tick").toEqual([]);
