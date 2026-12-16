@@ -4,6 +4,7 @@
 // the engine. It plays the performance file and the tick, and reads no letter time.
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { copy } from "../copy";
 import { shapeNames } from "../core/config";
 import type { ShowcaseConfig, Tier } from "../core/config";
 import { emptyWorld } from "../core/world";
@@ -111,8 +112,10 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
   let playingSince: number | null = null;
   let heldAt: number | null = null;
   const voice = viewerSound(base);
-  let loading = 0;
+  let lineRequest = 0;
   let headRequest = 0;
+  let linePending = false;
+  let headPending = false;
   let soundNote = "";
   const clockTick = () => Math.floor(((performance.now() - began) / 1000) * tickHz);
   // A row with no file still plays (a resting mouth, the state "no-file") for the length the index
@@ -217,8 +220,23 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
   };
 
   // ---- loading ----
+  // Fetch the three independent resources together. Only the live selection can
+  // unlock its transport; an older response may arrive after a change of man.
+  const syncTransport = () => {
+    if (disposed) return;
+    const busy = linePending || headPending;
+    playButton.disabled = busy || !lineId;
+    scrub.disabled = busy || !lineId;
+    playRow.setAttribute("aria-busy", String(busy));
+  };
+  const showRows = () => {
+    lineList.textContent = "";
+    if (index) for (const id of Object.keys(index.rows)) if (index.rows[id]!.man === man) el("option", lineList).value = id;
+  };
   const loadMan = async () => {
     const request = ++headRequest;
+    headPending = true;
+    syncTransport();
     holder.clear();
     head = null;
     loadNote = `loading the head of ${man}`;
@@ -233,20 +251,26 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
       loadNote = `no head file for ${man} at ${headFile(headUrl(man), tier)} (${String((error as Error)?.message ?? error)})`;
     }
     buildSliders();
-    lineList.textContent = "";
-    if (index) for (const id of Object.keys(index.rows)) if (index.rows[id]!.man === man) el("option", lineList).value = id;
+    headPending = false;
+    syncTransport();
   };
   const loadLine = async () => {
-    const request = ++loading;
+    const request = ++lineRequest;
+    linePending = !!lineId;
+    syncTransport();
     file = null;
+    scrub.value = "0";
+    scrub.max = "1";
     heldAt = null;
     soundNote = "";
     const next = lineId ? await loadPerformance(facesUrl, lineId) : null;
-    if (disposed || request !== loading) return;
+    if (disposed || request !== lineRequest) return;
     file = next;
     scrub.max = String(file ? (file.frames - 1) / file.hz : 1);
     playingSince = null;
     heldAt = null;
+    linePending = false;
+    syncTransport();
   };
 
   const api: FaceViewer = {
@@ -254,17 +278,14 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
     async setMan(next) {
       api.stop();
       if (next !== man && lineId && index?.rows[lineId]?.man !== next) {
-        loading++;
         lineId = null;
-        file = null;
-        heldAt = null;
-        soundNote = "";
         lineInput.value = "";
-        scrub.max = "1";
+        void loadLine();
       }
       man = next;
       manSelect.value = next;
       held.clear();
+      showRows();
       await loadMan();
     },
     async setLine(id) {
@@ -282,13 +303,14 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
       else held.set(name, Math.max(0, Math.min(c.faces.checks.maxShapeValue, value)));
     },
     at(second) {
+      if (disposed || linePending || headPending) return;
       api.stop();
       heldAt = Math.max(0, Math.round(second * tickHz));
     },
     async play() {
+      if (!lineId || disposed || linePending || headPending) return;
       api.stop();
       heldAt = null;
-      if (!lineId || disposed) return;
       // The sound is the row's shipped file, as public/audio/manifest.json names it: the first set,
       // and the second if the first does not play.
       if (file && !file.silent) {
@@ -346,7 +368,7 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
         loadNote,
         soundNote,
         `tick ${tick}  step ${face.step}  ${stepped ? "stepped" : "smooth"}`,
-        `row ${lineId ?? "none"}: ${lineId && !file ? "NO FILE (resting mouth)" : face.line.state}${file ? `, frame ${Math.round(face.line.frame)} of ${file.frames - 1}` : ""}`,
+        `row ${lineId ?? "none"}: ${linePending ? copy.loadingPerformance : lineId && !file ? "NO FILE (resting mouth)" : face.line.state}${file ? `, frame ${Math.round(face.line.frame)} of ${file.frames - 1}` : ""}`,
         file ? `silent ${file.silent}, timing from ${file.timing.from}, checked ${file.timing.checked}, mood ${face.line.mood ?? "none"}${face.line.closed ? ", LIPS CLOSED" : ""}` : "",
         `mouth: ${face.layers.mouth}, lids: ${face.layers.lids}, blink ${face.blink.toFixed(2)}`,
         head ? `head: ${head.set}, ${head.names.length} shapes by name, eye numbers ${head.numbersFrom}${head.missing.length ? `, lacks ${head.missing.join(", ")}` : ""}` : "",
@@ -379,13 +401,19 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
   scrub.addEventListener("input", () => api.at(Number(scrub.value)));
   letGo.addEventListener("click", () => held.clear());
 
-  api.ready = (async () => {
-    index = await loadFaceIndex(facesUrl);
-    if (disposed) return;
-    const before = loading;
-    await loadMan();
-    if (!disposed && before === loading) await loadLine();
-  })();
+  api.ready = Promise.all([
+    loadMan(),
+    loadLine(),
+    loadFaceIndex(facesUrl).then(rows => {
+      if (disposed) return;
+      index = rows;
+      showRows();
+    }),
+  ]).then(() => {
+    // The ready promise must not leave a previous frame's "loading" readout
+    // on screen while the first requestAnimationFrame is still queued.
+    if (ownRenderer && !disposed) api.draw();
+  });
   if (ownRenderer) {
     const loop = () => {
       if (disposed) return;

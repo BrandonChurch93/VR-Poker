@@ -13,14 +13,16 @@ import { STAMP_NAME, clearDistStamp, treeMark, writeDistStamp } from "./lib/dist
 import { captureLobbyStill } from "./lobby-still.mjs";
 import { packDistAssets } from "./pack-assets.mjs";
 import { embeddedMembers } from "./lib/embedded-packs.mjs";
+import { playerAssets, playerOpening } from "./lib/play-site.mjs";
 
 const cfg = config();
 // This host accepts no browser storage API, including the test emulator's
 // persistent anchors. Do not ship the emulator there. Native WebXR stays in.
 // Keep BOTH the folder and its stamp separate: a visitor or emulator check of
 // the standalone game must never reuse an embedded build at the same commit.
-const embedded = process.argv.includes("--embedded");
-const reportDir = workDir(embedded ? "embedded" : "build");
+const play = process.argv.includes("--play");
+const embedded = play || process.argv.includes("--embedded");
+const reportDir = workDir(play ? "play" : embedded ? "embedded" : "build");
 const dist = embedded ? join(reportDir, "site") : at("dist");
 const site = relative(root, dist);
 // B4837: the tree as it lies when the build begins. The stamp of an earlier build goes at once, so that a build
@@ -33,9 +35,16 @@ const secs = () => Number(process.hrtime.bigint() - t0) / 1e9;
 
 const loader = await createServer({ root, logLevel: "error", appType: "custom", server: { middlewareMode: true, hmr: false, ws: false } });
 let problems = "";
+let player;
 try {
   const { assertConfig } = await loader.ssrLoadModule("/src/core/validate.ts");
   assertConfig(cfg, diskFacts(cfg));
+  if (play) {
+    const { tierGlbPaths } = await loader.ssrLoadModule("/src/core/prefetch.ts");
+    const { look } = await loader.ssrLoadModule("/src/core/config.ts");
+    const { copy } = await loader.ssrLoadModule("/src/copy.ts");
+    player = { glbs: tierGlbPaths("rough", ""), pixels: look.materials.pixels.rough, copy };
+  }
 } catch (e) {
   problems = e instanceof Error ? e.message : String(e);
 }
@@ -49,16 +58,17 @@ console.log("Config: valid with what is on disk.");
 // B4502 (2): the config check's createServer above leaves NODE_ENV at "development" in this process; left so,
 // vite builds the page as a development one (its env tables read DEV true, PROD false). This is the players' page.
 process.env.NODE_ENV = "production";
+process.env.VRPOKER_PLAY_BUILD = play ? "1" : "0";
 if (embedded) process.env.VITE_XR_EMULATOR = "off";
 await build({
   root, logLevel: "warn",
   build: { outDir: dist },
-  define: { __VR_POKER_EMBEDDED__: JSON.stringify(embedded) },
+  define: { __VR_POKER_EMBEDDED__: JSON.stringify(embedded), __VR_POKER_PLAY_ONLY__: JSON.stringify(play) },
 });
 
 const buildCommit = commit();
 // B2821 (3): Pack faces/*.json + laugh-sound sidecars + audio/opus/*.ogg into content-hashed packs and write dist/sw.js.
-const packed = packDistAssets({ distDir: dist, commitSha: buildCommit, compact: embedded });
+const packed = packDistAssets({ distDir: dist, commitSha: buildCommit, compact: embedded, holdForWorker: !play });
 if (embedded) {
   // Vite has just made this copy, separate from public/ and standalone dist/.
   // Check the complete release before removing a single duplicate member.
@@ -73,6 +83,12 @@ if (embedded) {
 console.log(
   `Packs: ${packed.packedFaceCount} faces + ${packed.packedSidecarCount} sidecars -> ${packed.facesRel}; ${packed.packedOggCount} Opus, ${packed.packedMp3Count} MP3 and ${packed.packedTimingCount} timing files -> ${packed.audioPackCount} packs; sw cache ${packed.cacheName}.`,
 );
+if (play) {
+  const count = playerAssets(dist, player);
+  const index = join(dist, "index.html");
+  writeFileSync(index, playerOpening(readFileSync(index, "utf8"), player.copy));
+  console.log("Player: retained the live tier and both sound sets; omitted " + count + " recording-only files.");
+}
 // B2821 (1): Capture the lobby still from this exact built folder so its commit matches the page's.
 if (process.env.VRP_SKIP_LOBBY_STILL !== "1") {
   const still = await captureLobbyStill({ distDir: dist, commitSha: buildCommit });
@@ -127,7 +143,7 @@ console.log(`Site: ${site}/, ${files.length} files, ${mb(total)} of ${b.totalMb}
 console.log(`Largest file: ${files[0].file}, ${mb(files[0].bytes)} of ${b.largestFileMb} MB.`);
 console.log(`The page and the code it asks for at once: ${mb(codeBytes)} of ${b.firstLoadMb} MB (what the game then loads is measured by hostcheck).`);
 for (const f of files.slice(0, 6)) console.log(`  ${mb(f.bytes).padStart(9)}  ${f.file}`);
-writeFileSync(join(reportDir, "build.json"), JSON.stringify({ made: mountainTime(), commit: commit(), embedded, files: files.length, totalBytes: total, largest: files[0], firstCodeBytes: codeBytes, seconds: secs(), fails, list: files }, null, 2) + "\n");
+writeFileSync(join(reportDir, "build.json"), JSON.stringify({ made: mountainTime(), commit: commit(), embedded, play, files: files.length, totalBytes: total, largest: files[0], firstCodeBytes: codeBytes, seconds: secs(), fails, list: files }, null, 2) + "\n");
 if (fails.length) {
   for (const f of fails) console.error(`Build failed: ${f}.`);
   process.exit(1);

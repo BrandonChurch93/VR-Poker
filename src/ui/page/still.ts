@@ -39,9 +39,10 @@ export const checkLobbyStillCommit = (
 
 /** Builds the lobby's <img> element pointing at the real built still (no stand-in SVG men). */
 export const lobbyStillImg = (alt: string): HTMLImageElement => {
-  const img = document.createElement("img");
+  const opening = document.getElementById("opening-img");
+  const img = opening instanceof HTMLImageElement ? opening : document.createElement("img");
   img.id = "still-img";
-  img.src = LOBBY_STILL_FILE;
+  if (!img.getAttribute("src")) img.src = LOBBY_STILL_FILE;
   img.alt = alt;
   img.decoding = "async";
   return img;

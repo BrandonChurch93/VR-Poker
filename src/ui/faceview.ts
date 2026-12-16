@@ -7,6 +7,7 @@
 // page keeps what it did before (the live game with one sentence saying the mode is not built), and it
 // switches on by itself in the first build that has the file.
 import type { ShowcaseConfig } from "../core/config";
+import { playOnly } from "../core/release";
 import type { ManName } from "../game/events";
 
 /** What the page hands the viewer: the signature of `mountFaceViewer` (src/faces/CONTRACT.md, section 9). */
@@ -22,6 +23,7 @@ export interface FaceViewerAsk {
   url: string;
   /** Where a man's head file is, without ".film.glb". The page gives `headPlace(url)`. */
   headUrl?: (man: ManName) => string;
+  tier?: "rough" | "film";
 }
 
 /**
@@ -86,7 +88,11 @@ export const readFaceAsk = (search: string, lineId: string | null, speakerOf: (l
 /** Mounts the viewer. The answer takes it down again (`dispose()`), on leaving the page. */
 export const mountFace = async (load: FaceViewerLoader, ask: FaceViewerAsk): Promise<MountedFaceViewer> => {
   const { mountFaceViewer } = await load();
-  const viewer = mountFaceViewer({ container: ask.container, config: ask.config, man: ask.man, lineId: ask.lineId, stepped: ask.stepped, url: ask.url, headUrl: ask.headUrl ?? headPlace(ask.url) });
+  const viewer = mountFaceViewer({
+    container: ask.container, config: ask.config, man: ask.man, lineId: ask.lineId,
+    stepped: ask.stepped, url: ask.url, headUrl: ask.headUrl ?? headPlace(ask.url),
+    ...(playOnly() ? { tier: "rough" as const } : {}),
+  });
   if (viewer.ready) await viewer.ready;
   return viewer;
 };

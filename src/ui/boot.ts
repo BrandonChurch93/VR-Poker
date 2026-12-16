@@ -1,6 +1,7 @@
 // index.html loads this before src/main.ts, so the page stands (the picture, the button, the words)
 // before the game's code has run, and still stands if that code fails to start.
 import facts from "virtual:vr-poker-facts";
+import { siteWorker } from "../core/release";
 import { buildPage } from "./page/page";
 
 // B2821 (3): On the first (cold) load, the Service Worker is not yet controlling the page when
@@ -13,14 +14,18 @@ import { buildPage } from "./page/page";
   const mode = params.get("mode") ?? "live";
   if (mode !== "live" || params.get("sw") === "0") return;
   if (import.meta.hot) return;
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  const worker = siteWorker();
+  if (!worker) return;
+  try {
+    worker.register("./sw.js").catch(() => {});
+    if (worker.controller || !window.caches) return;
+  } catch {
+    return;
   }
-  if (!("caches" in window) || navigator.serviceWorker?.controller) return;
   const cacheName = `vr-poker-${String((facts as { commit?: string }).commit || "dev").slice(0, 12)}`;
   const origFetch = window.fetch.bind(window);
   let cachePromise: Promise<Cache> | null = null;
-  const openCache = () => (cachePromise ??= caches.open(cacheName));
+  const openCache = async () => (cachePromise ??= caches.open(cacheName));
   window.fetch = (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const p = origFetch(input, init);
     const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();

@@ -216,6 +216,17 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       const endsFar: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
       let faceLeast = 180;
       let faceAt = "";
+      // CHANGED CLAIM (the lead's B8503, Dec 16, 2026). A card not face up in the world was held never to show
+      // its face to a seat. Sal's fan now turns with his hand while he shows it (cards.ts, `salShowFanHoldAt`):
+      // from the game's hand_shown until his hand lays them his five are in his fan, not yet face up in the
+      // world (`showFrom`), and their faces are turned to the table, which is the show. So a card that carries
+      // `showFrom` is no hidden card, and what keeps that from hiding a private face is held here instead: only a
+      // card of Sal's carries it, and it is first seen on one within a tick of the game's hand_shown for Sal.
+      let shownTicks = 0;
+      let shownNotSal = 0;
+      let shownUnsaid = 0;
+      let salShownAt = -Infinity;
+      let shownBefore = new Set<string>();
       let turns = new Map<string, THREE.Quaternion>();
       let turnMost = 0;
       let waysWas = new Set<string>();
@@ -260,14 +271,24 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         const his = new Map<string, { man: Man; hid: boolean; way: boolean; show: boolean }>();
         // The cards a path moves with some of their way from a man's hand still on them (a fold, a discard, a gather).
         const riders = new Map<string, Man>();
+        if ((world.game.happenings as { kind: string; seat?: string }[]).some((h) => h.kind === "hand_shown" && h.seat === "Sal")) salShownAt = world.tick;
+        const shownNow = new Set<string>();
         for (const t of world.things.list) {
           if (t.kind === "card" && t.data.path && t.where !== "away") {
             const from = wayFromOf(t);
             if (from && (MEN as readonly string[]).includes(from.seat)) riders.set(t.id, from.seat as Man);
           }
           if (t.kind !== "card" || (t.data.spot !== "fan" && t.data.spot !== "row") || t.data.path || t.where === "away" || !(MEN as readonly string[]).includes(String(t.data.seat))) continue;
-          his.set(t.id, { man: t.data.seat as Man, hid: t.data.faceUp !== true, way: typeof t.data.fanUp === "number", show: typeof t.data.showUp === "number" });
+          const shown = typeof t.data.showFrom === "number";
+          if (shown) {
+            shownNow.add(t.id);
+            shownTicks += 1;
+            if (t.data.seat !== "Sal") shownNotSal += 1;
+            if (!shownBefore.has(t.id) && world.tick - salShownAt > 1) shownUnsaid += 1;
+          }
+          his.set(t.id, { man: t.data.seat as Man, hid: t.data.faceUp !== true && !shown, way: typeof t.data.fanUp === "number", show: typeof t.data.showUp === "number" });
         }
+        shownBefore = shownNow;
         const upNow = new Map<string, number>();
         for (const [id, card] of his) {
           const up = world.things.list.find((t) => t.id === id)!.data.fanUp;
@@ -441,6 +462,9 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       console.log(`MEASURED the same night, the world's own place of the same cards (t.p): steps over ${STEP_MOST_M * 1000} mm ${worldOver}; the largest ${(worldLargest * 1000).toFixed(1)} mm at ${worldLargestAt}`);
       expect(worldOver, `the world's own steps over 60 mm; the largest at ${worldLargestAt}`).toBe(0);
       expect(faceLeast, `the least face angle, at ${faceAt}`).toBeGreaterThanOrEqual(FACE_AWAY_DEGREES);
+      console.log(`MEASURED the same night, cards his hand shows before they are laid (showFrom): ${shownTicks} card ticks, ${shownNotSal} on a card that is not Sal's, ${shownUnsaid} first seen more than a tick after the game's hand_shown for Sal`);
+      expect(shownNotSal, "card ticks with showFrom on a card that is not Sal's").toBe(0);
+      expect(shownUnsaid, "cards first seen with showFrom with no hand_shown for Sal on that tick or the one before").toBe(0);
       console.log(
         `MEASURED the same night, a card not turned face up against the ten places of the seat's box, by man: ${MEN.map((m) => `${m}: under ${FACE_BACK_DEGREES} degrees at ${faces[m].under} steps, the least ${faces[m].least.toFixed(1)} (${faces[m].at}); on a way between row and hand ${faces[m].onWay} steps, the least there ${faces[m].wayLeast.toFixed(1)}`).join("; ")}`,
       );

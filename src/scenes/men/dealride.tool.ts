@@ -2,7 +2,7 @@
 // the tick actually drawn"; "isolate any change to a carrying tick from the empty reach in its own test").
 // The reader of tests/men.dealride (the carrying ticks) and tests/men.dealreach (the empty reach before them).
 //
-// The preset hand.deal is played by the engine alone with the list read, once to find the tick his deal begins on
+// The preset hand.deal (or a named night, from a named tick) is played by the engine alone with the list read, once to find the tick his deal begins on
 // and once more to draw it: the men seated as on the page from the shipped body files of BOTH tiers (seatThree:
 // rough with the givers registered, film beside it), Sal of each drawn at the world's own tick, as the game draws
 // him (src/capture/api.ts: `tick: world.tick`), from two body steps before his deal (or the preset's own first tick, which is one
@@ -54,10 +54,13 @@ export interface DealNight {
   leaves: number[];
 }
 
-/** The first deal of the preset hand.deal of a seed, drawn on every tick; null if he deals in none of `mostTicks`. */
-export const dealNight = async (seed: number, mostTicks = 6000): Promise<DealNight | null> => {
+/**
+ * The first deal of a seed's night that begins on tick `from` or later, drawn on every tick; null if he deals in
+ * none of `mostTicks`. `preset`: the night played (the preset hand.deal unless another is named).
+ */
+export const dealNight = async (seed: number, mostTicks = 6000, preset = "hand.deal", from = 0): Promise<DealNight | null> => {
   await readTheList();
-  const begin = () => startNight({ preset: "hand.deal", seed, mode: "capture", autoplay: true } as never).engine;
+  const begin = () => startNight({ preset, seed, mode: "capture", autoplay: true } as never).engine;
   // Once without a draw: the tick his deal begins on.
   let since = -1;
   {
@@ -65,7 +68,7 @@ export const dealNight = async (seed: number, mostTicks = 6000): Promise<DealNig
     const world = engine.world as World;
     for (let n = 0; n < mostTicks && since < 0; n++) {
       engine.step(1);
-      if (world.men.Sal.action === "deal") since = world.men.Sal.actionSince;
+      if (world.men.Sal.action === "deal" && world.men.Sal.actionSince >= from) since = world.men.Sal.actionSince;
     }
   }
   if (since < 0) return null;

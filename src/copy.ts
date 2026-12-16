@@ -10,6 +10,7 @@ export const copy = {
   title: "VR Poker",
   phase0Note: "VR Poker: Phase 0 test page. Plain stand-in shapes and test heads, not the game.",
   loadFailed: "The test page could not load:",
+  loadingPerformance: "Loading performance",
   noWebgl2: "This browser cannot draw the game: WebGL2 is not available.",
 
   page: {
@@ -17,6 +18,9 @@ export const copy = {
     pictureName: "The back room of a bar, seen from the fourth seat at a card table. Three clay puppet men, Sal, Vince and Donnie, look at you.",
     sitDown: "Sit down",
     sitDownName: "Sit down at the table and start the night",
+    opening: "Loading the room",
+    interrupted: "The game could not finish loading.",
+    retry: "Try again",
     sitting: "Pulling up a chair",
     howToPlay: "How to play",
     credits: "Credits",

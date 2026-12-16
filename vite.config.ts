@@ -117,8 +117,11 @@ const pageConfig = (): Plugin => ({
 //   npx vitest run --project browser tests/world.    runs the four and tests/world.sal.bodymask, one at a time
 const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
+  "tests/engine.headset.b8649.test.ts",
+  "tests/engine.headset.b8662.test.ts",
   "tests/engine.headsetgrade.test.ts",
   "tests/faces.downward-head-cap.test.ts",
+  "tests/faces.viewer-loading.browser.test.ts",
   // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
   "tests/faces.eye-disc-drawn.test.ts",
   "tests/faces.sal-laugh-eye-arch.test.ts",
@@ -322,7 +325,15 @@ export default defineConfig({
     target: "es2022",
     sourcemap: false,
     chunkSizeWarningLimit: 4000,
-    rollupOptions: { output: { inlineDynamicImports: true } },
+    // Keep the recording bundle and its single-script cache policy unchanged.
+    // In the framed player, let the browser fetch code, models' motion data and
+    // the drawing library in parallel, without a service worker or a held tag.
+    rollupOptions: { output: process.env.VRPOKER_PLAY_BUILD === "1" ? {
+      codeSplitting: { groups: [
+        { name: "drawing", test: /node_modules\/three\// },
+        { name: "performances", test: /\.json(?:\?|$)/, includeDependenciesRecursively: false },
+      ] },
+    } : { inlineDynamicImports: true } },
   },
   server: { host: "127.0.0.1" },
   // The tests of the build live in tests/ and beside the pipelines; a scratch file under out/ never counts.

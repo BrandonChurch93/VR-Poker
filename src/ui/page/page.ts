@@ -8,6 +8,7 @@
 // decision, and nothing here makes a sound.
 import { copy } from "../../copy";
 import { onPackProgress } from "../../core/packs";
+import { siteWorker } from "../../core/release";
 import type { Page } from "../../core/world";
 import { ui } from "../tuning";
 import { createWindow, probeText, statsLine, summarise, type FrameSummary } from "./meter";
@@ -114,7 +115,9 @@ export const buildPage = (): PageHandle => {
   ownAddress.addEventListener("focus", () => ownAddress.select());
   if (own.kind !== "none") document.body.dataset.ownPage = own.kind;
   const controls = el("div", { id: "controls" }, sit, el("div", { id: "small" }, howOpen, creditsOpen, ...(own.kind === "link" ? [ownOpen] : [])));
-  const panel = el("div", { id: "panel" }, loadBar, el("h1", { id: "title" }, copy.title), say, controls, loadLabel, ...(own.kind === "link" ? [ownHelp] : []));
+  const retry = el("button", { id: "retry", type: "button", class: "small", hidden: "" }, copy.page.retry);
+  retry.addEventListener("click", () => location.reload());
+  const panel = el("div", { id: "panel" }, loadBar, el("h1", { id: "title" }, copy.title), say, controls, retry, loadLabel, ...(own.kind === "link" ? [ownHelp] : []));
   const hideLoading = () => {
     loadLabel.hidden = true;
     loadBar.hidden = true;
@@ -187,6 +190,7 @@ export const buildPage = (): PageHandle => {
     say.textContent = sentence;
     const playable = next === "first" || next === "sitting";
     controls.hidden = !playable;
+    retry.hidden = next !== "failedStart";
     if (next !== "first") ownHelp.hidden = true;
     sit.textContent = next === "sitting" ? copy.page.sitting : copy.page.sitDown;
     // A narrow window can hide and then restore the lobby during the same
@@ -233,6 +237,7 @@ export const buildPage = (): PageHandle => {
   document.body.dataset.picture = "still";
   if (!card.webgl2) set("noWebgl");
   else fit();
+  window.dispatchEvent(new Event("vr-poker-lobby"));
   // A start that throws before the Page is handed over (src/main.ts marks it on window.vrPoker.failed).
   window.addEventListener("error", () => {
     const api = (window as unknown as { vrPoker?: { failed?: string } }).vrPoker;
@@ -370,7 +375,7 @@ export const buildPage = (): PageHandle => {
         loadingSeat = true;
         sit.disabled = true;
         sit.setAttribute("aria-busy", String(state === "first"));
-        const warm = typeof navigator !== "undefined" && Boolean(navigator.serviceWorker?.controller);
+        const warm = Boolean(siteWorker()?.controller);
         let shownPct = 0;
         let latestPct = 0;
         const setLoadPct = (raw: number) => {

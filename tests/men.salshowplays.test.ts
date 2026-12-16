@@ -29,7 +29,7 @@ import { NOT_YET, SHOW_FILE_LAY_STEP, SHOW_LAY_STEP, SKIPPED_STEPS, drawnStepOf,
 import { joinFromDisk as joinSalFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
-import { FAN_WAY_TICKS, SAL_SHOW, fanCardPose, rowCardPose, salFanHoldAt, system as tableSystem } from "../src/scenes/table";
+import { FAN_WAY_TICKS, SAL_SHOW, rowCardPose, system as tableSystem } from "../src/scenes/table";
 import { TABLE } from "../src/scenes/table/layout";
 
 const clock = clockNumbers(config);
@@ -53,6 +53,8 @@ interface Row {
   spots: string[]; faceUp: boolean[];
   /** The furthest a card is drawn from its card of the fan at his left hold, metres. */
   offFan: number;
+  /** Ticks his left hold has stood: 0 on a tick it steps or turns. */
+  stood: number;
   /** The furthest a card is drawn from its place of his row, metres; the least |y| of a card's face. */
   offRow: number; faceY: number;
   /** His left hold over the felt, the highest drawn card's middle over the felt, metres. */
@@ -110,6 +112,17 @@ beforeAll(async () => {
     }
     const was = { L: new THREE.Vector3(), R: new THREE.Vector3(), has: false };
     const at = new THREE.Vector3(), l = new THREE.Vector3(), r = new THREE.Vector3();
+    // CHANGED CLAIM (the lead's B8503, Dec 16, 2026; the first todo below as it was). The fan was held to be the
+    // upright fan at the place of his left hold on every tick (`salFanHoldAt`: the hold's place, not its turn),
+    // and the todo said what that left out: the turn of his wrist was drawn on his hand and not on his cards. Now
+    // the fan goes with his hand's turn from the tick his hand is shown (cards.ts, `salShowFanHoldAt`), so what is
+    // held is that: each card where the turn his hold has made since the showing carries it, worked here from
+    // his hold and the cards as they were drawn on that tick, on every tick his hold has stood K - 1 ticks or
+    // more (the turn of one of his steps is taken over the K ticks of the step; the ticks between, the steps, the
+    // faces and his fingers are held in tests/table.salshowturn.test.ts).
+    let shownAs: { p: THREE.Vector3; q: THREE.Quaternion; cards: THREE.Vector3[] } | null = null;
+    const heldAt = { p: new THREE.Vector3(), q: new THREE.Quaternion(), has: false };
+    let stood = 0;
     for (let i = 0; i < HUNT + AFTER; i++) {
       engine.step(1);
       const happenings = world.game.happenings as GameEvent[];
@@ -124,13 +137,21 @@ beforeAll(async () => {
       tableSystem.draw!(world, f);
       root.updateMatrixWorld(true);
       holdL.getWorldPosition(at); bones.L.getWorldPosition(l); bones.R.getWorldPosition(r);
-      const hold = salFanHoldAt([at.x, at.y, at.z]);
+      const turned = holdL.getWorldQuaternion(new THREE.Quaternion());
       const cards = hisCards(world);
+      if (!shownAs) shownAs = { p: at.clone(), q: turned.clone(), cards: cards.map((t) => new THREE.Vector3(...drawn(t.id).p)) };
+      const shown = shownAs;
+      const since = turned.clone().multiply(shown.q.clone().invert());
+      // The turn between the two, not THREE's `angleTo`: a turn read off his body is not quite of length 1, and the
+      // arc cosine reads 0.03 to 0.05 degrees between a hold and itself (MEASURED on the lead's 26956e550b36).
+      const gone = heldAt.q.clone().normalize().invert().multiply(turned.clone().normalize());
+      stood = heldAt.has && at.distanceTo(heldAt.p) < 5e-5 && 2 * Math.atan2(Math.hypot(gone.x, gone.y, gone.z), Math.abs(gone.w)) < 2e-4 ? stood + 1 : 0;
+      heldAt.p.copy(at); heldAt.q.copy(turned); heldAt.has = true;
       let offFan = 0, offRow = 0, faceY = 1, cardHigh = 0, holdNear = Infinity;
       cards.forEach((t, n) => {
         const d = drawn(t.id);
-        const want = fanCardPose(hold, n, cards.length).p;
-        offFan = Math.max(offFan, Math.hypot(d.p[0] - want[0], d.p[1] - want[1], d.p[2] - want[2]));
+        const want = shown.cards[n] ? shown.cards[n]!.clone().sub(shown.p).applyQuaternion(since).add(at) : null;
+        if (want) offFan = Math.max(offFan, Math.hypot(d.p[0] - want.x, d.p[1] - want.y, d.p[2] - want.z));
         const lies = rowCardPose("Sal", Number(t.data.slot), true).p;
         offRow = Math.max(offRow, Math.hypot(d.p[0] - lies[0], d.p[1] - lies[1], d.p[2] - lies[2]));
         faceY = Math.min(faceY, Math.abs(d.face[1]));
@@ -142,7 +163,7 @@ beforeAll(async () => {
       for (const line of world.talk.started) if (line.lineId === "A9.13" && line.speaker === "Sal") read.line = { tick: world.tick, end: line.endTick };
       read.rows.push({
         after: world.tick - read.tick, action: s.action, since: s.actionSince, until: s.actionUntil, name: now.name, step: now.step, as: now.as,
-        spots: cards.map((t) => String(t.data.spot)), faceUp: cards.map((t) => t.data.faceUp === true), offFan, offRow, faceY,
+        spots: cards.map((t) => String(t.data.spot)), faceUp: cards.map((t) => t.data.faceUp === true), offFan, stood, offRow, faceY,
         holdHigh: at.y - TABLE.feltY, cardHigh, holdNear,
         stepL: was.has ? l.distanceTo(was.L) * 1000 : 0, stepR: was.has ? r.distanceTo(was.R) * 1000 : 0,
         events: happenings.map((h) => h.kind), lines: world.talk.started.map((x) => `${x.lineId} ${x.speaker}`),
@@ -210,9 +231,11 @@ describe("A9.13: Sal's body plays the laydown", () => {
     const lay = stepAt(SHOW_LAY_STEP);
     const wait = read.rows.filter((x) => x.after >= 1 && x.after <= lay - FAN_WAY_TICKS);
     const top = wait.reduce((m, x) => (x.holdHigh > m.holdHigh ? x : m));
-    const notInHold = wait.filter((x) => !(x.offFan < 1e-5) || !all(x.spots, "fan") || !all(x.faceUp, false)).map((x) => x.after);
-    console.log(`MEASURED A9.13 lift: his left hold ${(read.homeHigh * 1000).toFixed(0)} mm over the felt at home, ${(top.holdHigh * 1000).toFixed(0)} mm at its highest (+${top.after}, the file's step ${top.step}); the highest card's middle then ${(top.cardHigh * 1000).toFixed(0)} mm over the felt; while they wait (+1 to +${lay - FAN_WAY_TICKS}) each card is drawn within ${(Math.max(...wait.map((x) => x.offFan)) * 1000).toFixed(4)} mm of its card of the fan at his hold, the nearest card's middle at most ${(Math.max(...wait.map((x) => x.holdNear)) * 1000).toFixed(0)} mm from the hold`);
-    expect(notInHold, "ticks of the wait on which a card is not in his fan, face down, drawn at his left hold").toEqual([]);
+    const stands = wait.filter((x) => x.stood >= K - 1);
+    const notInHold = wait.filter((x) => (x.stood >= K - 1 && !(x.offFan < 1e-5)) || !all(x.spots, "fan") || !all(x.faceUp, false)).map((x) => x.after);
+    console.log(`MEASURED A9.13 lift: his left hold ${(read.homeHigh * 1000).toFixed(0)} mm over the felt at home, ${(top.holdHigh * 1000).toFixed(0)} mm at its highest (+${top.after}, the file's step ${top.step}); the highest card's middle then ${(top.cardHigh * 1000).toFixed(0)} mm over the felt; while they wait (+1 to +${lay - FAN_WAY_TICKS}) on the ${stands.length} ticks his hold has stood ${K - 1} ticks or more each card is drawn within ${(Math.max(...stands.map((x) => x.offFan)) * 1000).toFixed(4)} mm of where the turn of his hold since the showing carries it (on the ticks between at the most ${(Math.max(...wait.map((x) => x.offFan)) * 1000).toFixed(1)} mm behind), the nearest card's middle at most ${(Math.max(...wait.map((x) => x.holdNear)) * 1000).toFixed(0)} mm from the hold`);
+    expect(notInHold, "ticks of the wait on which a card is not in his fan, face down in the world, drawn where his left hold's turn carries it").toEqual([]);
+    expect(stands.length, "ticks of the wait on which his hold has stood").toBeGreaterThanOrEqual(12);
     expect(top.holdHigh - read.homeHigh, "his hold rises, metres").toBeGreaterThanOrEqual(0.1);
     expect(top.cardHigh - row(0).cardHigh, "the cards rise with it, metres").toBeGreaterThanOrEqual(0.1);
     expect(Math.max(...wait.map((x) => x.holdNear)), "a card's middle from his hold while they wait, metres").toBeLessThan(0.15);
@@ -256,7 +279,9 @@ describe("A9.13: Sal's body plays the laydown", () => {
 });
 
 describe("A9.13: what is not held here", () => {
-  test.todo("the fan's faces turn with his hand: the fan is drawn upright at his left hold on every step (salFanHoldAt takes the hold's place, not its turn), so the file's turn of the wrist (steps 8 to 12) is drawn on his hand and not on the cards");
+  // The fan's faces turn with his hand: held now, here (the lift, above) and in tests/table.salshowturn.test.ts
+  // (the lead's B8503 and B8654). His fingers stay open (the lead's B8532): no bone of a finger goes through a card
+  // (held there), and none touches one: MEASURED there, the nearest 27 mm while his hold stands.
   test.todo("his fingers against each of the five as they go down: the hold is one point of his hand");
   test.todo("the same on film, and with the player's own hands at the table");
 });

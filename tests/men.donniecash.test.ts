@@ -19,6 +19,7 @@ import type { GameEvent } from "../src/game/events";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { CASH_EVENT, donnieCashPoseAt } from "../src/scenes/donnie/built/cashhold";
+import { leftCashPoseAt } from "../src/scenes/men/cashhold";
 import { CASH_ARM, cashPoseAt, cashPoseId } from "../src/scenes/men/cashplay";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { cashWhatOf } from "../src/scenes/table/cashkept";
@@ -52,7 +53,7 @@ interface Run {
   events: string[];
   lines: { at: number; id: string; speaker: string }[];
   /** The stack on every tick: owner, where, its id's number on the table. */
-  way: { at: number; owner: string | null; where: string; copies: number }[];
+  way: { at: number; owner: string | null; where: string; copies: number; inPot: boolean; hisAnte: boolean }[];
   kept: { from: number; leaves: number; lands: number } | null;
   /** His actions' starts, by tick after the ask. */
   starts: { at: number; action: string; args: string }[];
@@ -62,7 +63,8 @@ interface Run {
   worlds: World[];
 }
 
-const play = (lead: number): Run => {
+type Receiver = "Vince" | "Donnie";
+const play = (lead: number, man: Receiver = "Donnie"): Run => {
   const n = startNight({ preset: "night.later", seed: 1987 });
   const world = n.engine.world as World;
   const hands = scriptedHands(config, tablePort, n.engine.ctx.random, []);
@@ -71,7 +73,7 @@ const play = (lead: number): Run => {
   const gameOf = () => [...SEATS.map((s) => world.game.view!.seats[s].stacks), world.game.view!.potStacks];
   const tableOf = () => [...SEATS.map((s) => sum(moneyOf(world.things, s))), sum(potOf(world.things))];
   const moneyThings = () => world.things.list.filter((t) => t.kind === "stack" || t.kind === "roll");
-  const eyes = tablePort.layout(world).menEyes.Donnie;
+  const eyes = tablePort.layout(world).menEyes[man];
   hands.add([{ do: "take", hand: "left", thing: STACK }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }]);
   const from = world.tick;
   const ev0 = n.set.shop.dispatchedEvents().length;
@@ -87,22 +89,23 @@ const play = (lead: number): Run => {
     for (const e of said) {
       if (e.kind === "money_spent") run.spends.push({ at, e, with: said.filter((x) => x !== e).map((x) => x.kind) });
       if (e.kind === "move_refused") run.refused++;
-      if (e.kind === "ante_paid" && e.seat === "Donnie" && run.antePaid < 0) run.antePaid = at;
+      if (e.kind === "ante_paid" && e.seat === man && run.antePaid < 0) run.antePaid = at;
     }
-    for (const h of world.things.happened) if (h.id === STACK && h.what === "hit" && h.on === "Donnie" && run.hit < 0) run.hit = at;
+    for (const h of world.things.happened) if (h.id === STACK && h.what === "hit" && h.on === man && run.hit < 0) run.hit = at;
     for (const l of world.talk.started) run.lines.push({ at, id: l.lineId, speaker: l.speaker });
     run.game.push(gameOf());
     run.table.push(tableOf());
     run.money.push(sum(moneyThings()));
     run.things.push(moneyThings().length);
     const t = world.things.list.find((x) => x.id === STACK)!;
-    run.way.push({ at, owner: t.owner, where: String(t.where), copies: world.things.list.filter((x) => x.id === STACK).length });
-    if (t.data.keptBy === "Donnie" && !run.kept) run.kept = { from: at, leaves: Number(t.data.keptLeaves) - from, lands: -1 };
+    run.way.push({ at, owner: t.owner, where: String(t.where), copies: world.things.list.filter((x) => x.id === STACK).length,
+      inPot: potOf(world.things).includes(t), hisAnte: t.data.mvSeat === man && t.data.mvKind === "ante" });
+    if (t.data.keptBy === man && !run.kept) run.kept = { from: at, leaves: Number(t.data.keptLeaves) - from, lands: -1 };
     if (run.kept && run.kept.lands < 0 && at > run.kept.leaves && t.data.path !== true) run.kept.lands = at;
-    const s = world.men.Donnie;
+    const s = world.men[man];
     const key = `${s.action}@${s.actionSince}`;
     if (key !== was) { run.starts.push({ at: s.actionSince - from, action: s.action, args: (s.args ?? []).join(",") }); was = key; }
-    const mine = donnieCashPoseAt(world, world.tick, K);
+    const mine = leftCashPoseAt(world, man, world.tick, K);
     if (mine) {
       if (!run.pose) run.pose = { from: at, to: at, whole: 0 };
       run.pose.to = at;
@@ -211,24 +214,72 @@ describe("money the player threw reaches Donnie: the real event, whose it is, an
     expect(donnieCashPoseAt(w, w.tick, 0)).toBeNull();
   });
 
+});
+
+// Both receivers can be midway through paying the ante with the right hand
+// when the player's money arrives. Test both rigs against the very same throw.
+for (const man of ["Donnie", "Vince"] as const) {
+  const runs = man === "Donnie" ? played : CASES.map(c => ({ ...c, run: play(c.lead, man) }));
+  if (man === "Vince") for (const { name, run: r } of runs) {
+    test(`${name}: Vince takes one stack once; the C10.05 line does not move it again or claim his occupied hand`, () => {
+      expect(r.hit).toBeGreaterThan(0);
+      expect(r.refused).toBe(0);
+      expect(r.spends).toHaveLength(1);
+      const { at, e } = r.spends[0]!;
+      expect(e).toMatchObject({ to: man, stacks: 1, dollars: config.game.stackValue, what: cashWhatOf(STACK) });
+      expect(r.events.filter(x => x.startsWith("hands.cash."))).toEqual(["hands.cash.vince"]);
+      expect(r.lines.filter(x => x.id === "C10.05").map(x => x.speaker)).toEqual([man]);
+      expect(r.kept?.from).toBe(at + 1);
+      expect(r.kept!.lands).toBeGreaterThan(r.kept!.leaves);
+      // With the early throw he pays his ante from the top of the pile on
+      // which the stack has just landed. The later throw is his to keep.
+      const ante = name === "RUNNING" ? r.antePaid : Infinity;
+      if (name === "RUNNING") {
+        expect(ante).toBeGreaterThan(r.kept!.lands);
+        expect(r.way[r.kept!.lands - 1]).toMatchObject({ owner: man, where: "table", inPot: false });
+        expect(r.way[ante - 1]).toMatchObject({ owner: null, inPot: true, hisAnte: true });
+        const before = r.game[ante - 2]!;
+        expect(r.game[ante - 1]).toEqual([before[0], before[1], before[2]! - 1, before[3], before[4]! + 1]);
+      } else expect(r.antePaid).toBe(-1);
+      for (const x of r.way) {
+        expect([x.copies, x.owner, x.inPot, x.where === "floor"], `+${x.at}`).toEqual([
+          1, x.at <= at ? "You" : x.at < ante ? man : null, x.at >= ante, false,
+        ]);
+      }
+      console.log("MEASURED", name, "Vince: spend", at, "lands", r.kept!.lands, "ante", r.antePaid,
+        "final table and game", r.table.at(-1), r.game.at(-1));
+      expect(r.way.at(-1)?.where).toBe("table");
+      expect(r.game.every(g => all(g) === all(r.before.game))).toBe(true);
+      expect(r.money.every(v => v === r.before.money)).toBe(true);
+      expect(r.things.every(n => n === r.before.things)).toBe(true);
+      expect(r.table.at(-1)).toEqual(r.game.at(-1));
+      const contact = r.worlds.find(w => leftCashPoseAt(w, man, w.tick, K)?.R.share === 1)!;
+      const busy = structuredClone(contact);
+      busy.men[man].cards = "held";
+      expect(leftCashPoseAt(busy, man, busy.tick, K)).toBeNull();
+      const carrying = structuredClone(contact);
+      Object.assign(carrying.men[man], { carried: [{ hand: "L" }] });
+      expect(leftCashPoseAt(carrying, man, carrying.tick, K)).toBeNull();
+    });
+  }
   for (const tier of ["rough", "film"] as const) {
-    test(`DRAWN, ${tier}: his left index is on the stack's top while the stack waits in his hand; no wrist goes further than the bar on a body step, in or out; no bone of the left arm is longer; the line play is not also drawn; drawing writes nothing; a step drawn again from another is the same`, async () => {
+    test(`DRAWN, ${man}, ${tier}: left index on the stack, smooth wrists, rigid bones, no duplicate catch, no draw writes, identical seek`, async () => {
       const seated = await seatThree(tier, true);
       try {
-        const m = seated.men.Donnie;
+        const m = seated.men[man];
         const at = (name: string) => { m.root.updateMatrixWorld(true); return m.root.getObjectByName(name)!.getWorldPosition(new Vector3()); };
         const bones = () => [at("upper_arm_L").distanceTo(at("forearm_L")), at("forearm_L").distanceTo(at("hand_L"))];
-        for (const c of played) {
+        for (const c of runs) {
           const k = c.run.kept!;
           let miss = 0, hits = 0, peakL = 0, peakLAt = 0, peakR = 0, peakRAt = 0, cash = 0, longer = 0, rightNearest = Infinity;
           let prevL: Vector3 | undefined, prevR: Vector3 | undefined, rest: number[] | undefined;
           let again: { w: World; tip: Vector3 } | undefined;
           for (const w of c.run.worlds) {
             const tickAt = w.tick - c.run.from;
-            const p = donnieCashPoseAt(w, w.tick, K);
-            const was = JSON.stringify([w.men.Donnie, w.things.list.find((x) => x.id === STACK), w.game.view]);
+            const p = leftCashPoseAt(w, man, w.tick, K);
+            const was = JSON.stringify([w.men[man], w.things.list.find((x) => x.id === STACK), w.game.view]);
             const { order } = m.drawAt(w, w.tick) as { order: string[] };
-            expect(JSON.stringify([w.men.Donnie, w.things.list.find((x) => x.id === STACK), w.game.view]), `+${tickAt}`).toBe(was);
+            expect(JSON.stringify([w.men[man], w.things.list.find((x) => x.id === STACK), w.game.view]), `+${tickAt}`).toBe(was);
             if (p) { expect(order, `+${tickAt}`).toContain("cash"); expect(order, `+${tickAt}`).not.toContain("line"); cash++; }
             else expect(order, `+${tickAt}`).not.toContain("cash");
             const L = at("hand_L"), R = at("hand_R");
@@ -252,7 +303,9 @@ describe("money the player threw reaches Donnie: the real event, whose it is, an
           console.log(`MEASURED ${c.name} ${tier}: ${c.run.worlds.length} body steps drawn, the left hand's pose on ${cash}; left index on the stack's top on ${hits} steps, ${(miss * 1000).toFixed(2)} mm off at the most; left wrist's longest step ${(peakL * 1000).toFixed(1)} mm (+${peakLAt}), right wrist's ${(peakR * 1000).toFixed(1)} mm (+${peakRAt}); the left upper arm and forearm at the most ${(longer * 1000).toFixed(3)} mm longer than on the first step; the right index ${(rightNearest * 1000).toFixed(0)} mm from the stack at the nearest in that time`);
           // The whole wait but the way on: every body step from the ninth to the last before it leaves.
           expect(hits).toBeGreaterThanOrEqual(Math.floor((k.leaves - (k.from + CASH_ARM.inSteps * K)) / K));
+          expect(hits).toBeGreaterThan(0);
           expect(miss).toBeLessThan(0.001);
+          expect(rightNearest).toBeGreaterThan(0.03);
           expect(peakL).toBeLessThanOrEqual(STEP_BAR_M);
           expect(peakR).toBeLessThanOrEqual(STEP_BAR_M);
           expect(longer).toBeLessThan(0.0001);
@@ -266,4 +319,4 @@ describe("money the player threw reaches Donnie: the real event, whose it is, an
       }
     }, 180000);
   }
-});
+}
