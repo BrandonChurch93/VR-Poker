@@ -94,6 +94,31 @@ export const dealReachShare = (step: number, still: number): number => (Number.i
  */
 export const DEAL_REACH_STEP_MOST_M = 0.06;
 
+/**
+ * TUNING. The furthest his left collar bone turns toward the deck for his arm to reach it, radians (15 degrees).
+ * His chest turns to the man he looks at on any tick (man.ts, `yawOnTop`); turned from his left it takes his
+ * left shoulder back (MEASURED, night.first seed 2, the deal since tick 10128: 56 mm) and the pick's place out of
+ * his arm's reach (38.7 mm short on the lift's first tick, the cards leaving his hand). His collar bone brings
+ * the shoulder forward by what is short and no more; no bone is longer for it.
+ */
+export const DEAL_COLLAR_MOST_RAD = (15 * Math.PI) / 180;
+
+/**
+ * The turn of his collar bone toward a place for his arm to reach it, radians: 0 where the arm reaches it as he
+ * stands, else the least turn that brings the shoulder to `reachM` of it, `mostRad` at the most.
+ * `collarM`: collar joint to shoulder joint; `farM`: collar joint to the place; `betweenRad`: the angle at the
+ * collar joint between the shoulder and the place; `reachM`: the furthest his arm reaches from the shoulder.
+ */
+export const dealCollarTurn = (collarM: number, farM: number, betweenRad: number, reachM: number, mostRad = DEAL_COLLAR_MOST_RAD): number => {
+  if (!(collarM > 1e-6) || !(farM > 1e-6) || !(reachM > 0) || !Number.isFinite(betweenRad)) return 0;
+  const now = Math.sqrt(Math.max(0, collarM * collarM + farM * farM - 2 * collarM * farM * Math.cos(betweenRad)));
+  if (now <= reachM) return 0;
+  const c = (collarM * collarM + farM * farM - reachM * reachM) / (2 * collarM * farM);
+  // Out of reach wherever the shoulder stands on its round: the turn that brings it nearest.
+  const want = c >= 1 ? betweenRad : betweenRad - Math.acos(Math.max(-1, c));
+  return Math.max(0, Math.min(mostRad, want));
+};
+
 /** The steps the deck rides his left hold in this clip, or null for a clip it rides in none of. */
 export const dealRideWindow = (name: string): DealRideWindow | null => windows.get(name) ?? null;
 
