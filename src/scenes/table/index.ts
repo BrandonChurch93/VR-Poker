@@ -41,7 +41,7 @@ import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { endTopUpWaysWithAction } from "./topupways";
-import { endChangeWaysWithHand, endRollWaysWithHand, holdRollWaysWhileQueued } from "./rollways";
+import { endChangeWaysWithHand, endRollWaysWithHand, handOffHeldRolls, holdRollWaysWhileQueued } from "./rollways";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -426,6 +426,7 @@ export const system: System = {
     holdRollWaysWhileQueued(things.list, safeTick);
     endRollWaysWithHand(things.list, safeTick);
     endChangeWaysWithHand(things.list, safeTick);
+    handOffHeldRolls(things.list, safeTick, clock);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {
