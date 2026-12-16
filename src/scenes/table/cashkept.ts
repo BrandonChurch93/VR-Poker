@@ -70,8 +70,15 @@ export const keepThrownCash = (things: ThingsSlice, e: { readonly to: unknown; r
   if (t && t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile") {
     t.owner = man;
     if (comeBack(things, t, tick, clock, man)) {
+      // This isn't a lost prop. Take the stack, show it for a beat, then
+      // put it in the pile. Waiting out the entire return allowance lets
+      // the next ante take a stack straight out of his raised hand.
+      const k = Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz));
+      t.data.pathT0 = Math.min(Number(t.data.pathT0), tick + 22 * k);
       t.data.keptBy = man;
       t.data.keptTick = tick;
+      // The tick it leaves his hand for his pile (comeBack's): kept, so the men's arm knows it after the way is over.
+      t.data.keptLeaves = Number(t.data.pathT0);
       out.caught = t.id;
       left -= 1;
     } else t.owner = "You";

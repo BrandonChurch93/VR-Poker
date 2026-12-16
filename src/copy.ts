@@ -48,7 +48,7 @@ export const copy = {
     helpTitle: "Help at the table",
     help: "Press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.",
     headsetTitle: "In a headset",
-    headset: "Sit down, then use your own hands or the controllers. The table comes to your reach.",
+    headset: "Sit down, then use your hands or the controllers. To buy something, hold the house card in one hand and touch the price with the other.",
     mouseTitle: "At a desktop: mouse hands",
     mouseIntro: "The mouse aims a hand at what it points to.",
     /**
