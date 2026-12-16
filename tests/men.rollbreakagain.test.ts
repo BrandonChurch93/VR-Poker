@@ -15,7 +15,7 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { FINE, fineAskOf } from "../src/scenes/sal/built/fine";
-import { ROLL_BREAK_ACTION, ROLL_IN, rollBreakAgainWaits } from "../src/scenes/sal/built/rollbreak";
+import { ROLL_BREAK_ACTION, ROLL_IN, rollBreakAgainWaits, rollBreakReachAt } from "../src/scenes/sal/built/rollbreak";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -91,6 +91,10 @@ describe("men.rollbreakagain: a roll stamped anew for his hand (night.later, see
       Object.assign(roll.data, { handOffAgain: w.tick, handOffBy: "Sal", mvSeat: "Sal", mvKind: ROLL_IN, mvFirst: w.tick, mvNth: 0, mvOf: 1, mvFx: at[0], mvFy: at[1], mvFz: at[2], mvAgain: true });
       return w.tick;
     };
+    // The reading by place the table asks before it stamps (`rollBreakReachAt`): the same answers, nothing stamped.
+    expect(rollBreakReachAt(w.things, far, seat), "by place, out of reach").toBe(false);
+    expect(rollBreakReachAt(w.things, home, seat), "by place, at the player's place").toBe(true);
+    expect(rollBreakReachAt(w.things, [-0.2, roll.p[1], -0.2], seat), "by place, in his seated reach").toBe(true);
     const R = stamp(far);
     expect(rollBreakAgainWaits(w.things), "the roll waits, stamped").toBe(true);
     expect(rollBreakAgainWaits(w.things, seat), "his hand reaches it where it lies").toBe(false);

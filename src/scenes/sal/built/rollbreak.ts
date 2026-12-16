@@ -485,6 +485,24 @@ export const rollBreakAgainWaits = (things: ThingsSlice | undefined, seat?: { at
   return waits.some((t) => rollBreakReaches(layOf(t))) || rollBreakHomeArgs(things, seat) !== null;
 };
 
+/**
+ * THE SAME READING BY PLACE, for the table to ask before it stamps a roll anew (asked for by the table's builder,
+ * Dec 16, 2026, 4:52 PM MT, on the lead's B9355: "ensure the two sides agree on the reachable target"): whether his
+ * fresh "break a roll" would take a roll that lies at rest with its middle at `lay` (room metres): within his
+ * seated reach, or where he stands for it (his hold on the roll there, and, while the change is still his hand's,
+ * his hold at its let go over the player's piles). As `rollBreakAgainWaits` with `seat` answers for a roll stamped
+ * there. Nothing is written.
+ */
+export const rollBreakReachAt = (things: ThingsSlice | undefined, lay: Readonly<Vec3>, seat: { at: Vec3; forward: Vec3 }): boolean => {
+  if (!things || !Array.isArray(things.list) || !lay.every((v) => Number.isFinite(v))) return false;
+  const at: Vec3 = [lay[0], lay[1], lay[2]];
+  if (rollBreakReaches(at)) return true;
+  if (fineBendFor(fineOwn(rollBreakHoldOnRoll(at), seat.at, seat.forward), 1, 1) === null) return false;
+  if (!rollBreakChangeIsHis(things, NaN)) return true;
+  const out = rollHomeHoldOut(things, 1, true);
+  return !!out && fineBendFor(fineOwn(out, seat.at, seat.forward), 1, 1) !== null;
+};
+
 /** Whether the table has given his hand any stack of a broken roll's change that no action is written on yet, or that his action of `since` is written on. */
 export const rollBreakChangeIsHis = (things: ThingsSlice | undefined, since: number): boolean =>
   !!things &&
