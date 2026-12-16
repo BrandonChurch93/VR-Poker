@@ -31,6 +31,17 @@ export const moneyOf = (things: ThingsSlice, seat: SeatName): Thing[] => things.
 export const potOf = (things: ThingsSlice): Thing[] => things.list.filter((t) => isMoney(t) && moneySpotOf(t) === "pot");
 export const worthOf = (list: readonly Thing[]): number => list.reduce((sum, t) => sum + stacksWorth(t), 0);
 
+/**
+ * The order a heap is taken apart in: a piece comes before every piece it lies on. One on its way lies on all
+ * that lie, a later one on an earlier; of those that lie, the higher first. Fewer than all the pot's pieces
+ * chosen in this order leave none over a gap. MEASURED before it, night.first seed 5: the one stack slid back
+ * at tick 48064 was the floor's, chosen by its id, and three lay on over its place, the lowest 6 mm up.
+ */
+export const fromTheTop = (a: Thing, b: Thing): number => {
+  const lands = (t: Thing): number => (t.data.path === true ? Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide) : -1);
+  return lands(b) - lands(a) || b.p[1] - a.p[1];
+};
+
 /** True when a place is past the line: nearer the table's centre than the stitched ring. The same rule for every seat. */
 export const isPastTheLine = (at: Flat): boolean => hyp2(at[0], at[1]) < LINE.radius;
 
@@ -483,8 +494,8 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   const went: Thing[] = [];
   // Where each chosen piece goes; they are sent after the loop, the highest first (see there).
   const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
-  // Rolls first while they fit, then stacks: the nearest to the seat first, so the heap is pulled apart from his side.
-  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || (a.id < b.id ? -1 : 1));
+  // Rolls first while they fit, then stacks from the heap's top down (`fromTheTop`): none is taken from under one that stays.
+  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || fromTheTop(a, b) || (a.id < b.id ? -1 : 1));
   for (const t of pot) {
     const worth = stacksWorth(t);
     if (worth > left) continue;

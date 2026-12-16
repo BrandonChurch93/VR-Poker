@@ -28,6 +28,8 @@ const CARRIED_SHARE = 0.5;
 const NIGHTS: readonly { preset: string; seed: number }[] = [
   { preset: "night.first", seed: 2 },
   { preset: "night.later", seed: 1987 },
+  // A stack slid back from under three (potTo chose it by its id): they lay on over the gap, tick 48064 on.
+  { preset: "night.first", seed: 5 },
 ];
 
 /** The area two convex outlines share, m2 (the first cut by each edge of the second). */
