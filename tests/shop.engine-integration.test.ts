@@ -141,6 +141,11 @@ const runTwoNightFullEnginePlaythrough = (
 
     const maxTicks = 70_000;
     let totalTicks = 0;
+    // The one tick a fine is the shop's and not yet the game's (see the invariant below).
+    const FINE_DOLLARS = config.shop.fineStacks * config.game.stackValue;
+    let fineBegunOnTick: number | null = null;
+    let finesBegun = 0;
+    let finesInGame = 0;
 
     for (let t = 0; t < maxTicks && !engine.world.game.over; t++) {
       const viewBefore = engine.world.game.view;
@@ -305,16 +310,39 @@ const runTwoNightFullEnginePlaythrough = (
       }
 
       // Non-pot bankroll gating invariant on every tick
+      // RESTATED Dec 16, 2026 (the lead's B8328; was: the wallet is the game's count on every tick). Since the lead's
+      // 505ad5ed a fine is begun inside the shop's own step (src/shop/laststep.ts) and the game is given that spend
+      // on the next step. On that ONE tick the wallet may stand under the game's count by exactly one fine, never
+      // over it; on the very next tick the game's money_spent to Sal ("fine", the same dollars) must be there and
+      // the two equal again. Any other difference, a second tick of it, or a spend that does not arrive, fails.
+      const finesGiven = engine.world.game.happenings.filter((h) => h.kind === "money_spent" && h.to === "Sal" && h.what === "fine");
+      finesInGame += finesGiven.length;
       if (viewAfter) {
         const expectedNonPot =
           viewAfter.player.looseStacks * config.game.stackValue +
           viewAfter.player.rolls * config.game.rollValue;
-        expect(nonPotDollars(shopEngine.wallet, config)).toBe(expectedNonPot);
+        const wallet = nonPotDollars(shopEngine.wallet, config);
+        if (fineBegunOnTick !== null) {
+          expect(finesGiven.map((h) => (h.kind === "money_spent" ? h.dollars : -1)), `Night ${nightIdx + 1}: the fine begun on tick ${fineBegunOnTick} is the game's on tick ${engine.world.tick}`).toEqual([FINE_DOLLARS]);
+          expect(wallet, `Night ${nightIdx + 1} tick ${engine.world.tick}: equal again on the tick after the fine was begun`).toBe(expectedNonPot);
+          fineBegunOnTick = null;
+        } else if (wallet !== expectedNonPot) {
+          expect(expectedNonPot - wallet, `Night ${nightIdx + 1} tick ${engine.world.tick}: the wallet may be under the game by one fine only`).toBe(FINE_DOLLARS);
+          expect(finesGiven.length, "and the game has not been given it yet").toBe(0);
+          fineBegunOnTick = engine.world.tick;
+          finesBegun += 1;
+        } else {
+          expect(wallet).toBe(expectedNonPot);
+        }
         expect(shopEngine.availableDollars).toBeLessThanOrEqual(expectedNonPot);
       }
     }
 
     expect(engine.world.game.over, `Night ${nightIdx + 1} should finish cleanly`).toBe(true);
+    // No fine is left between the shop and the game at the night's end, and each was the game's once.
+    expect(fineBegunOnTick, `Night ${nightIdx + 1}: a fine begun and never given to the game`).toBeNull();
+    expect(finesInGame, `Night ${nightIdx + 1}: fines the game was given against fines the shop began`).toBe(finesBegun);
+    console.log(`MEASURED night ${nightIdx + 1}: ${finesBegun} fine(s) begun by the shop, ${finesInGame} given to the game, each one tick later; the wallet equal to the game's count on every other tick of ${totalTicks}`);
     expect(handsCompleted).toBeGreaterThanOrEqual(3);
     expect(firedPlan.size).toBe(plan.length);
     expect(betweenHandBuys).toBeGreaterThanOrEqual(2);
