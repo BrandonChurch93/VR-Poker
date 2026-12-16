@@ -176,6 +176,46 @@ describe("the dice are rolled out on the felt by T, the mouse alone (B8726; kit/
     expect(n.read.stepMost).toBeLessThanOrEqual(STEP_MOST_M);
   }, 300_000);
 
+  it("the button still down after the roll, the pointer brought onto a die that lies: no hand takes it and it is not pushed; the button's up and a new press takes it (B8743)", () => {
+    // the button has been down since the take (withDice): it is not let go before, in or after the roll
+    const n = withDice();
+    expect(n.point(FELT, 30)).toBe(true);
+    n.step(30);
+    n.key("tip", true);
+    n.step(20);
+    n.key("tip", false);
+    n.step(340);
+    expect(n.dice().every((t) => t.where === "table" && t.asleep), "both dice lie").toBe(true);
+    const S = shoulderOf(n.hand, config);
+    const die = n.dice().sort((a, b) => dist(a.p, S) - dist(b.p, S))[0]!;
+    const lay: Vec3 = [die.p[0], die.p[1], die.p[2]];
+    expect(n.point(lay, 24), "the die that lies is in the seat's picture").toBe(true);
+    let held = 0;
+    let moved = 0;
+    for (let i = 0; i < 180; i++) {
+      n.step(1);
+      if (n.world.hands.left.holds !== null || n.world.hands.right.holds !== null) held++;
+      moved = Math.max(moved, dist(die.p, lay));
+    }
+    n.up();
+    n.step(20);
+    n.key("lean", true);
+    n.step(60);
+    n.point(die.p, 12);
+    n.step(10);
+    n.down();
+    let took = -1;
+    for (let i = 1; i <= 240 && took < 0; i++) {
+      n.step(1);
+      if (n.holder(die.id) !== null) took = i;
+    }
+    n.key("lean", false);
+    console.log(`MEASURED the button still down after the roll, the pointer on ${die.id} at (${f(lay)}) for 180 ticks: a hand held a thing on ${held} of them; the die moved ${(moved * 1000).toFixed(1)} mm at most; after the button's up and a new press (E held) the ${n.holder(die.id)} hand took it in ${took} ticks`);
+    expect(held, "ticks a hand held a thing, the button never let go").toBe(0);
+    expect(moved, "the die that lies is not pushed, metres").toBeLessThanOrEqual(0.005);
+    expect(took, "a new press takes it").toBeGreaterThan(0);
+  }, 300_000);
+
   it("the pointer on Vince, T: not rolled out; the dice are still in the hand", () => {
     const n = withDice();
     expect(n.point(n.headOf("Vince"), 30)).toBe(true);
