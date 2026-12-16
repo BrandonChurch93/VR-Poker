@@ -34,7 +34,7 @@ import { moneyOf, nextPilePlace } from "../../table/money";
 import { serveWayOf } from "../../table/bought";
 import { serveAfterOf, servedThingOf } from "../built/serve";
 import { FINE, TAKE_ACTION, fineArgs, fineAskOf, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
-import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
+import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds, rollBreakSeatedTicks } from "../built/rollbreak";
 
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
@@ -490,7 +490,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026: "Fix the actual top-up timing; do not register a cut"):
     // the next order of the game waits in his queue until the money is on the table. MEASURED before on
     // night.first seed 1987: Vince's top up of tick 68,892 was ended by his ante 24 ticks into its 104.
-    s.action === "top up" || standsOver(s) || carriesBack(s.action, s.args) ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+    s.action === "top up" || s.action === ROLL_BREAK_ACTION || standsOver(s) || carriesBack(s.action, s.args) ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
 
   /** The most ticks past his top up's end a queued order waits for the table to send its stacks. */
   const PUSH_WAIT_MOST_TICKS = 32;
@@ -762,6 +762,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
    */
   const standForRoll = (s: ManState, me: string, T: number, world: World, ctx: Ctx, k: number): void => {
     if (me !== "Sal" || s.action !== ROLL_BREAK_ACTION || s.actionSince !== T) return;
+    // THE SEATED BREAK'S OWN LENGTH (the lead's B8877 and B8879, Dec 16, 2026: "64 ticks for the seated break only";
+    // "Last go must be strictly before the exclusive actionUntil"): his hand goes by his body's whole steps, the
+    // change let go on +64, the action's end a step after it (../built/rollbreak.ts). What the game waits for
+    // (`busyUntil`) is not moved; an order of the game's waits in his queue to the action's end, as for a top up.
+    s.actionUntil = Math.max(s.actionUntil, T + rollBreakSeatedTicks(k));
     const owed = (world.things.owed ?? []).some((r) => r.hand === me && r.stacks > 0) || (world.game.happenings as readonly { kind: string }[]).some((e) => e.kind === "money_spent");
     if (!owed) return;
     const fr = frameOf(me, ctx.config);
@@ -1150,7 +1155,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // foresaw it on the game's tick): he does not stand for nothing. The break is the seated one, its own ticks.
       // A table that gives his hand nothing of the break at all (no stamp on the roll or on its change): the
       // action ends here, as it did before he stood for any (the serve then begins as it always has).
-      const own = rollBreakChangeIsHis(world.things, s.actionSince) ? Math.max(k, Math.floor(ticksOf(safeActionOf(ROLL_BREAK_ACTION).seconds([]), ctx) / k) * k) : k;
+      const own = rollBreakChangeIsHis(world.things, s.actionSince) ? rollBreakSeatedTicks(k) : k;
       s.args = [];
       s.actionUntil = s.actionSince + own;
       s.busyUntil = s.actionUntil;
