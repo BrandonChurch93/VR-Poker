@@ -492,3 +492,8 @@ scratch/whole-game-salcash-on-e d6044c484c + f15ac0320c on E 6d1c26d881. men.sal
 
 ## 6:55 AM Dec 16: Donnie cash written, B8627 fallback taken
 Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in donnie man.ts (men yes), tests/men.donniecash 12 pass, tsc 0; uncommitted while related tests finish. B8627: build agent/b8627-game from 26956e550b: 189484934a16 (holds 1dcce256a; that one alone conflicts in 5 files, predates E), Sal cash f15ac0320c, Donnie cash, 0118876ec, 57e17b96b47a. B8623: endsbyhands is mine for the price cases, separate commit.
+
+## 7:03 AM Dec 16: B8632 joined tree
+- agent/b8627-game = ca8ab076cd over 26956e550b: reader fc8bd94a2a, shop 1137c9c786, table ec94d333d0 and 94d56df32f, sound 3814080f25, wet glass 2ae4609a2c, rollover 6ab9f6bc4c, three proof tests as files (4aaca1624), three played tables remade. 0 conflicts. MEASURED.
+- tsc exit 1: 2 errors in tests/men.fist-grabcard.test.ts (asked the light builder). Area tests running in /dev/shm/b8022/int2.
+- Donnie cash sha fa1a20c2c2 sent to men. Men 8de6f3042e and sound 4c97393a7 NOT joined.
