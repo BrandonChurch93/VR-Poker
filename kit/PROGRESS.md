@@ -45,6 +45,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 575, Dec 16, 2026, 11:56:15 AM MT. Decision needed: none. Routine notice suppressed; quiet-hours carry: none. Working Look 1460 At the end of the keys hand, 1461 The next night at the table (returned keys tester frames); 1462 Wrist guide after showdown and 1463 Sitting down without a reload (H, mouse visitor 791). Four attached 1280x720 screenshots, inspected as a contact sheet. Table Test 06 A hand with house rules attached again: earlier rough preview, NOT a preview of the keys or of H. H.264 1280x720, 4,860 frames, 162 s with stereo AAC, measured. Public game remains G. Status delivered here directly to Brandon.
+
 - Status 574, Dec 16, 2026, 11:30:38 AM MT. Decision needed: none. Delivered here to Brandon directly. Notification suppressed; none held. Working Look 1456 Showing for the keys, 1457 Winning the keys back, 1458 Losing the keys and 1459 Sitting down after a loss (1280x720 copies from the browser tester, not proof of a physical wager). Attached Table Test 06 A hand with house rules again: earlier rough preview, H.264 1280x720, 4860 frames, 162.000 seconds, AAC stereo, not a recording of these tests. G stays public. No review or phase change.
 
 - Status 573, Dec 16, 2026, stamp 11:06 AM MT, delivered in chat directly to Brandon. Decision needed: none. Routine notification suppressed, none held. Attached Working Look 1452 (The second hand on the public table), 1453 (The third hand after the exchange), 1454 (Back to Sit down), 1455 (Donnie introduces the player). First three 1280x720, last a 1280x579 copy from the signed-out tester. Table Test 06 (A hand with house rules) reattached, not a new render: 1280x720, 4860 pictures, 162.0 s stereo, earlier rough c82a48522. Measurements from 764 and 772 distinct from returned tests on G and e96f14ac6. No review or phase closure.
@@ -642,13 +644,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 11:31 AM MT
+- Tick: Dec 16, 2026, 11:57 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 239 h 01 min (open); phase 4 239 h 01 min (open); phase 5 239 h 01 min (open); phase 6 14 h 17 min (open); phase 7 14 h 17 min (open).
-- Last status: Dec 16, 2026, 11:30 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 239 h 27 min (open); phase 4 239 h 27 min (open); phase 5 239 h 27 min (open); phase 6 14 h 43 min (open); phase 7 14 h 43 min (open).
+- Last status: Dec 16, 2026, 11:56 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2744,6 +2746,10 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - Dec 16, 11:27 to 11:31 AM MT, B8966 to B8975. A button released BEFORE the offer must not commit AFTER the offer opens. A hand still holding the keys can choose to let them go during it; keep the normal 72 ticks to settle. No key pickup without ownership after a stake, including through a tie. Test restored ownership on recovery. Do not deploy H. Gate both headset input modes in the emulator, independent of the desktop. Handle held rolls by handoff, not sudden removal. Keep the split trial and 52/68 comparison on an isolated branch: 543deeaf6 is not a release. Do not admit the refund or the long seated break here. Limit the native stereo run; smaller viewport evidence is not evidence of native size or a real device.
 - Dec 16, 11:30 to 11:32 AM MT, B8976 to B8979. Do not cover a live double grip with a better wrist path: on a real overlap let Vince finish with his glass before physically offering the bowl, without delaying E4.08 or the game. Keep his jacket trial separate. Compare the stale siren fixtures with equivalent public events under controlled inputs and record every old discrepancy without silently repinning. Test evasion of the dealer's hand after a real break. No call for another look or any purchase.
 
+- Dec 16, 11:32 to 11:45 AM MT, B8980 to B9004 grouped. Take only a fresh release during Sal's offer or explicit Y, relinquish both hand and world custody on acceptance and permit recovery only on a win. Retain held, cancelled and unheld controls. Bring Vince's offer forward when his glass is free only if the original line is still live. Do not use a new speaking slot. Separate Donnie's late return from the reserve grip. Local H for testing only. Use bounded waiting between browser draws for the stereo farewell. Validate the compact emulator separately from a physical Quest. Drop only a stale warning and delay ante nudges until there is an ante the player can pay.
+- Dec 16, 11:45 to 11:54 AM MT, B9005 to B9020 grouped. A refunded but uncollected price cannot be picked up during farewell. Check what was already taken separately. Keep split change at 52, not 68, as the experiment; the later stack regression rules it out for release as is. No replay hash shortcuts beyond testing the explicit new fields in addition to the frozen prior projection. Do not move a payment a second time on a retry. Reserve the dealer only when actually busy. Keep the real glass and the carried fan apart. Separate the bowl handoff from its returning arm. A real public raise, free fold, showdown or lull may get a silent face reaction, never a new sound or a read of private state. Remember the accepted idle aside for the hand to prevent the six repeats seen in 800. Do not credit placeholder sound or performance rows.
+- Dec 16, 11:54 to 11:56 AM MT, B9021 to B9024. Seed 5, eight hairsprays then an extinguisher, exposed early physical collection of one stack and then all four before the ninth item could be delivered. Prefer preventing those pickups on matching undelivered holds to inventing a stack return on exit. Preserve delivered receipts, fines, order identity, FIFO, batch and touch checks. Make the player's bowl the player's at actual pickup, not one tick later. Return Vince's hand from the point at which he released, not the subsequent player pose. Test for unintended spill on pickup separately from intentional tipping. Do not reopen the look work.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2871,6 +2877,8 @@ none
 none
 
 ## Open items
+
+- Dec 16, 11:56 AM MT. The keys no longer commit on early release in the browser gate. New open defect: B9021/B9023. Logs from the exit builder show a $40 refund and $30 in physical stacks after Sal takes $10 before delivery; at delay 340 the felt is empty after he takes the remaining $30 as well. Check corrected partial, full and delivered cases in joined code. Also open: split funding at 27090/64140, standing change and hand contact, pending purchase confirmation, the clippers priority assertion, siren fixtures and replay compatibility, incomplete performances and sound. Physical headset and wrapper limitations unchanged. No new deployment until joined checks.
 
 - Dec 16, 11:31 AM MT. H held. STATED before B8966: mouse up at 16042, release 16070, resting 16088, offer 16113, stake 16147 without new input. STATED B8974: unowned keys retrieved after release. 699bae10b6 for the former received, not yet tested by lead. Keep custody separate. Remaining: real split handoff and award, service ordering and feedback, late talk, four siren fixture failures, held fans and interruptions, shop and grip suites, fixed comparison views, register 45 open, 23 of them audio. No immersive permission on the public wrapper; device UNKNOWN. No second address or paid call.
 
@@ -3013,6 +3021,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 11:56 AM MT. MEASURED lead logs 789 H host 14/14, 790 seated tick 5, 791 mouse visitor seed 1987: ante/check/keep five/call/show, Vince won, $800 conserved, hand two at 9814; guide and farewell, same page night two E3.04, denied storage reload night one E1.02. No page errors. 794/795/796/797 passed 91/24/80/27 (overlap). 798 passed 8/8 in 537.08 s including six keys paths; rough shaders compiled 128 linked 64, film 208/104, no errors. 799 passed 157, 800 exposed repeated lulls. 802 passed 26 with one stale rest-fixture mismatch; keep the stamp and assert exact value only on an accepted lull. 804 now 27/27 including a 9,000 tick wait, raise, fresh hand, two builds and replay. 801/803/805 typechecks passed. 806 Donnie return + adjacent reach and swap tests running. Last parts result 751 FAIL 1793/1838. CSV read 842 rows, charged 25,407, no purchases.
+
 - Dec 16, 11:31 AM MT. MEASURED: 772 reactions 110 pass, 773 table 33 pass/1 fail awardride/1 todo; 776 page 27 pass, 777 help one selected pass; 778 drum 11 pass/2 todo. 783 ember 6 pass (night 1987, 121456 ticks, 64 puffs, 11 begun showing the tell); 784 joined 13 pass, including two complete nights and seed 93 order pressed at 6538 during change, price at 6581, exit queue 6809. 785 typecheck. 786 bust 2 pass (wait, win). 787 WebGL2 both tiers, rough 128 shaders/64 programs, film 208/104; no shader errors. H, 788 build at clean d2fb45fba; 789 hostcheck strict 14/14, 6.85 MB first, 67.49 MB ready, top page only. 790 supplied client seated Donnie E1.01 tick 5, still inspected. 792 keyboard real browser seed 5 on H, lost_keys_hand 20085, farewell ended 20449, night 2 first ante 200 dollars and keys back, held nothing, 190 after ante with five cards, no errors or missing files. 793 unattended offer kept_keys to lobby at 17357; resat night 2 tick 8 then 12, no errors or missing files. 791 started 11:31:10, one hand with mouse hands on frozen H, refused storage, leave and return, about 10 min expected, limited 21 min.
 
 - Dec 16, 11:06 AM MT. 755/757 stamped G and hostcheck PASS 14/14, 758 client seated, 759 failed, 760 packed voice C6.21 PASS, 764 replay PASS (seed 1987, no storage; $800 before and after; physical ante, check, keep five, two-stack call, show, Vince wins, new ante, watch help, leave, night 2 then on reload night 1, no page errors). 765 19 pass, 766 7 selected pass, 768 15 pass and one todo; 769 incomplete after first seated pump at tick 0, not a pass; recovered at 10:59 AM MT after memory pressure; 770 44 pass. 771 typecheck, 772 110/110 in seven files, 237.14 s at 233f17dd3. 773 e96f14ac6 six hand/card suites (expect up to 285 s, 570 s bound), 774 typecheck (85/170 s) and 775 one page check (90/180 s) queued serially. No concurrent heavy clients on the lead's 8 GB machine.
@@ -3068,6 +3078,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 11:56 AM MT. Ten ongoing gameplay assignments. whole_game_joiner: split cash and late regression; night_exit_builder: held prices before take and farewell; men_builder: fresh reach after a roll; table_builder_twenty: single release and abort; table_builder_twentyone: held fan glass guard; wrist_guide_builder: Donnie reserve then Vince; tabletest_six_fourth_renderer: ownership and release snapshot then test normal bowl pickup; shop_builder: ordered feedback and dealer reservation; talk_builder: timing and replay compatibility; gates_builder: bounded two input emulation and alternate desktop seeds. No art round, paid calls, critics, second site or physical device claims.
 
 - Dec 16, 11:31 AM MT. Ten ongoing build and test assignments, no critics. whole_game_joiner: split integration sandbox; night_exit_builder: explicit release 699bae10b6 then custody; men_builder and table_builder_twenty: dealer and real handoff; table_builder_twentyone: Sal's carried fan; wrist_guide_builder: Donnie approach 58446a665 then Vince bowl; tabletest_six_fourth_renderer: Vince's jacket, cuffs and peanut, no new film; talk_builder: 4b5cf4d8c and 397e6eef5, isolate siren pins; gates_builder: 8c781db42 and both emulated input modes; shop_builder: physical order feedback and service. 20 min check-ins and 120 min briefs. All agent counts STATED pending joined checks.
 
@@ -4997,6 +5009,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 16, 11:56 AM MT. Main journal follows b45f6f629. MEASURED origin/lead/gameplay d2fb45fba..116fe40c5, 24 commits. 328468509 local for gestures; validating the Donnie pair on top of it. G unchanged.
+
 - Dec 16, 11:31 AM MT. Main journal follows 960bfcd83. Gameplay pushed 55793101d..d2fb45fba, 41 commits, verified level with fetched remote. Staged H NOT public. No forced updates.
 
 - Dec 16, 11:06 AM MT. main journal follows 083e037aa. Gameplay remote 55793101d, staged e96f14ac6 checked as direct extension, 30 commits/49 files (30 co-author trailers). Do not push gameplay to main before Look lock. No branch rewritten.
@@ -5078,6 +5092,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 16, 11:56:15 AM MT. Status 575, 25 min 37 s after 574, directly to Brandon. Four attached frames and the earlier hand, clock stamped at delivery, notification suppressed, none held. Do not count the new gesture work as audio. Continue integrating gameplay under the Dec 15 direction.
 
 - Dec 16, 11:30:38 AM MT. Status 574, 23 min 51 s after 573. Measured natural bust paths and fresh deal; the gesture problem is distinct. Lead read the returned tester's contact sheet and ffprobe on the earlier cut. Copied manifest matched the remote blob; 15 hashes passed again on the copy. The build continues directly with Brandon, no look or quality pass.
 
