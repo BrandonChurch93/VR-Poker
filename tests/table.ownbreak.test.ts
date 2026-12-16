@@ -114,6 +114,9 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
   const after = counts();
   const five5 = world.things.list.filter((t) => t && t.kind === "stack" && t.id.startsWith(`stack.${MAN}.`)).slice(madeBefore);
   const atBreak = { roll: { where: roll.where, seat: roll.data.mvSeat, kind: roll.data.mvKind, own: roll.data.mvOwn, path: roll.data.path === true, t0: Number(roll.data.pathT0) - F }, five: five5.map((t) => ({ id: t.id, where: t.where, p: [t.p[0], t.p[1], t.p[2]] as Vec3, kind: t.data.mvKind, seat: t.data.mvSeat, own: t.data.mvOwn, fromHand: t.data.mvFromHand === true, spot: moneySpotOf(t) })), lies: { where: lies.where, kind: lies.data.mvKind, own: lies.data.mvOwn, fromHand: lies.data.mvFromHand === true, spot: moneySpotOf(lies) } };
+  // (B9172: how many of his stacks lay at the break, and each piece's place in its own move, as written on the break's tick.)
+  const ownAtBreak = [roll, lies, ...five5].map((t) => ({ id: t.id, kind: t.data.mvKind, nth: t.data.mvNth, of: t.data.mvOf, lying: t.data.mvOwnLying }));
+  let ownLyingLeftAtStamp = -1;
   let off = 0, both = 0, rollMovedLying = 0, rollAwayAt = -1, rollLastSeen = -1, liesMovedBeforeTouch = 0, liesHiddenBeforeTouch = 0;
   const firstSeen = new Map<string, { tick: number; p: Vec3; part: string }>();
   const worldLies = new Map<string, number>();
@@ -134,6 +137,7 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
       stampAt = now() - 1;
       atStamp = { roll: { where: roll.where, seat: roll.data.mvSeat, kind: roll.data.mvKind, own: roll.data.mvOwn, path: roll.data.path === true }, five: five5.map((t) => ({ id: t.id, where: t.where, p: [t.p[0], t.p[1], t.p[2]] as Vec3, kind: t.data.mvKind, own: t.data.mvOwn, fromHand: t.data.mvFromHand === true, spot: moneySpotOf(t), t0: Number(t.data.pathT0) - F })), lies: { where: lies.where, kind: lies.data.mvKind, own: lies.data.mvOwn, spot: moneySpotOf(lies) }, ownLeft: world.things.list.filter((t) => t && typeof t.data.mvOwn === "number").length };
     }
+    if (stampAt === now() - 1) ownLyingLeftAtStamp = [roll, lies, ...five5].filter((t) => t.data.mvOwnLying !== undefined).length;
     const tick = now();
     const c = counts();
     if (c.his !== after.his || c.pot !== after.pot) off++;
@@ -168,7 +172,7 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
       if (far(d.p, liesAt) > 1e-6) liesMovedBeforeTouch++;
     }
   }
-  return { world, roll, lies, took, five5, before, after, atBreak, off, both, rollMovedLying, rollAwayAt, rollLastSeen, liesMovedBeforeTouch, liesHiddenBeforeTouch, firstSeen, worldLies, drawnLies, worldOut, longest, lay, liesAt, F, seen, shapes, stampAt, atStamp, inOne, liesLongest, end: counts() };
+  return { world, roll, lies, took, five5, before, after, atBreak, off, both, rollMovedLying, rollAwayAt, rollLastSeen, liesMovedBeforeTouch, liesHiddenBeforeTouch, firstSeen, worldLies, drawnLies, worldOut, longest, lay, liesAt, F, seen, shapes, stampAt, atStamp, inOne, liesLongest, ownAtBreak, ownLyingLeftAtStamp, end: counts() };
 };
 
 describe("a man's own roll, broken for a raise of his, is his hand's move where a giver's owner has registered it (B9038, B9047)", () => {
@@ -280,4 +284,33 @@ describe("a man's own roll, broken for a raise of his, is his hand's move where 
       expect(r.five5.filter((t) => t.where === "table" && t.data.path !== true).length).toBe(WORTH);
     });
   }
+
+  it("HOW MANY OF HIS STACKS LAY AT THE BREAK IS WRITTEN ON EVERY PIECE (B9172, the wrist's builder: \"identical roll input cannot distinguish 1 vs 3\"): registered, the roll, the lying stack the push takes, the push's three out of the roll and the two of the change each carry it, and the giver reads it on every move (`ownLying`); nothing registered, or put back at the stamp with no steps, none carries it; ids, counts and the push's stacks' places in the push are the same with and without it", () => {
+    const c = run(24, "no");
+    const r = run(24, "yes");
+    console.log(`OWNBREAK own lying: registered: ${r.ownAtBreak.map((x) => `${x.id} ${String(x.kind)} nth ${String(x.nth)} of ${String(x.of)} lying ${String(x.lying)}`).join("; ")}; the giver's moves: ${r.seen.map((m) => `${m.thing} ${m.kind} ${m.nth}/${m.of} ownLying ${String(m.ownLying)}`).join("; ")}; nothing registered: ${c.ownAtBreak.map((x) => `${x.id} ${String(x.kind)} nth ${String(x.nth)} of ${String(x.of)} lying ${String(x.lying)}`).join("; ")}`);
+    expect(r.ownAtBreak.map((x) => x.lying)).toEqual(r.ownAtBreak.map(() => 1));
+    expect(r.ownAtBreak.length).toBe(2 + WORTH);
+    expect(r.seen.length).toBe(2 + WORTH);
+    expect(r.seen.map((m) => m.ownLying)).toEqual(r.seen.map(() => 1));
+    expect(r.shapes[0]!.lying).toBe(1);
+    // Nothing registered: no piece carries it.
+    expect(c.ownAtBreak.map((x) => x.lying)).toEqual(c.ownAtBreak.map(() => undefined));
+    expect(c.seen.map((m) => m.ownLying)).toEqual(c.seen.map(() => undefined));
+    // The stacks' ids are the same in both, and so is the place in the push of each stack the push takes (the lying one
+    // the lowest, then the first made of the roll); the two of the change keep the place they were made with, of the
+    // roll's five (unstamped where nothing is registered, as before). The counts are the game's.
+    expect(r.ownAtBreak.slice(1).map((x) => x.id)).toEqual(c.ownAtBreak.slice(1).map((x) => x.id));
+    expect(r.ownAtBreak.slice(1, 1 + RAISE).map((x) => [x.kind, x.nth, x.of])).toEqual(c.ownAtBreak.slice(1, 1 + RAISE).map((x) => [x.kind, x.nth, x.of]));
+    expect(r.ownAtBreak.slice(1, 1 + RAISE).map((x) => [x.kind, x.nth, x.of])).toEqual(Array.from({ length: RAISE }, (_, n) => ["raise", n, RAISE]));
+    expect(r.ownAtBreak.slice(1 + RAISE).map((x) => [x.kind, x.nth, x.of])).toEqual(Array.from({ length: WORTH + 1 - RAISE }, (_, n) => ["change_out", RAISE - 1 + n, WORTH]));
+    expect(c.ownAtBreak.slice(1 + RAISE).map((x) => [x.kind, x.nth, x.of])).toEqual(c.ownAtBreak.slice(1 + RAISE).map(() => [undefined, undefined, undefined]));
+    expect([r.after.his, r.after.pot, r.end.his, r.end.pot, r.off]).toEqual([c.after.his, c.after.pot, c.end.his, c.end.pot, 0]);
+    // Put back at the stamp (registered, the giver has no steps): it is taken off with the break's tick.
+    forgetNoSteps();
+    const f = run(24, "yes", true);
+    expect(f.ownAtBreak.map((x) => x.lying)).toEqual(f.ownAtBreak.map(() => 1));
+    expect(f.stampAt).toBeGreaterThan(0);
+    expect(f.ownLyingLeftAtStamp).toBe(0);
+  });
 });
