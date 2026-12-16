@@ -16,9 +16,12 @@ import { describe, expect, test } from "vitest";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
 import { FINE, FINE_PIVOTS, ROLL_ACTION, fineAskOf, fineBendFor, fineHoldAt, fineOn, fineOwn, fineRollArgs, fineRollStepsOf, fineRoom, fineStepAt } from "../src/scenes/sal/built/fine";
-import { CHANGE_OUT, ROLL_BREAK, ROLL_HOME, ROLL_IN, makeSalRollHomeGiver, rollBreakHoldIn, rollBreakHoldOnRoll, rollBreakReaches, rollBreakStepsOf } from "../src/scenes/sal/built/rollbreak";
+import type { Thing, ThingsSlice } from "../src/core/world";
+import { CHANGE_OUT, ROLL_BREAK, ROLL_HOME, ROLL_IN, makeSalRollHomeGiver, rollBreakHoldIn, rollBreakHoldOnRoll, rollBreakHomeArgs, rollBreakPotShare, rollBreakReaches, rollBreakStepsOf } from "../src/scenes/sal/built/rollbreak";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { STEPS, type HandMove } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE, pileSpots } from "../src/scenes/table/layout";
 
 const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const K = 4;
@@ -135,5 +138,51 @@ describe("Sal stands for a roll broken at the player's place: the closed forms",
     }
     // The seated plan's reach is not asked more of: its bound stands.
     expect(ROLL_BREAK.reachMostM).toBe(0.95);
+  });
+
+  // THE PART OF THE CHANGE THAT GOES ON TO THE POT IS NOT UNDER HIS HOLD AT THE LET GO (the lead's B9226 and B9237,
+  // Dec 16, 2026: the dealer's exchanges first). MEASURED before, night seed 8, the break sent 22284 on the game's
+  // own tick (the game: roll_broken with looseStacks 8, the player's call of 4): his hold stood over all five as
+  // if they lay on the piles, 12 mm off the four that did, stack.You.17 60.4 mm from his nearest bone on 109 ticks.
+  test("on the game's own tick his hold at the let go stands over the stacks that land on the player's piles, the pot's part left out", () => {
+    expect(rollBreakPotShare([], 5)).toBe(0);
+    expect(rollBreakPotShare(undefined, 5)).toBe(0);
+    const SEED8 = [{ kind: "roll_broken", rollsLeft: 0, looseStacks: 8 }, { kind: "move", seat: "You", move: "call", stacks: 4 }, { kind: "turn_started", seat: "Vince" }];
+    expect(rollBreakPotShare(SEED8, 5)).toBe(1);
+    // A bet of 3 with no loose stack before the roll: three of the five (MEASURED night.first seed 2, tick 63841).
+    expect(rollBreakPotShare([{ kind: "roll_broken", rollsLeft: 0, looseStacks: 5 }, { kind: "move", seat: "You", move: "bet", stacks: 3 }], 5)).toBe(3);
+    expect(rollBreakPotShare([{ kind: "roll_broken", rollsLeft: 1, looseStacks: 5 }, { kind: "ante_paid", seat: "You", stacks: 1 }], 5)).toBe(1);
+    // Another seat's payment, a price (no payment of the player's on the tick), no roll broken: none. Never more than the roll's.
+    expect(rollBreakPotShare([{ kind: "roll_broken", rollsLeft: 0, looseStacks: 5 }, { kind: "move", seat: "Vince", move: "bet", stacks: 3 }], 5)).toBe(0);
+    expect(rollBreakPotShare([{ kind: "roll_broken", rollsLeft: 0, looseStacks: 7 }], 5)).toBe(0);
+    expect(rollBreakPotShare([{ kind: "move", seat: "You", move: "bet", stacks: 3 }], 5)).toBe(0);
+    expect(rollBreakPotShare([{ kind: "roll_broken", rollsLeft: 0, looseStacks: 5 }, { kind: "move", seat: "You", move: "bet", stacks: 9 }], 5)).toBe(5);
+
+    const high = kindOf("stack").size[1];
+    const spots = pileSpots("You").slice(0, 2);
+    const thing = (id: string, kind: string, p: Vec3): Thing =>
+      ({ id, kind, p, q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, where: "table", owner: "You", data: { spot: "pile" } }) as unknown as Thing;
+    // The player's place as the game's tick finds it: the roll, one loose stack on his first pile and two on his second.
+    const lies: Thing[] = [
+      thing("roll.You.0", "roll", HOME),
+      thing("stack.You.3", "stack", [spots[0]!.at[0], TABLE.feltY + 0.5 * high, spots[0]!.at[1]]),
+      thing("stack.You.4", "stack", [spots[1]!.at[0], TABLE.feltY + 0.5 * high, spots[1]!.at[1]]),
+      thing("stack.You.5", "stack", [spots[1]!.at[0], TABLE.feltY + 1.5 * high, spots[1]!.at[1]]),
+    ];
+    const things = { list: lies } as unknown as ThingsSlice;
+    const outOf = (happenings?: readonly unknown[]): Vec3 => fineAskOf(rollBreakHomeArgs(things, SEAT, happenings)!)!.out!;
+    // The table's rule lays the five on the first, first, second, first and second pile; the last goes on to the pot
+    // and the three that lay there before it: the four land three on the first pile and one on the second, from the felt.
+    const one = outOf(SEED8);
+    expect(one[0]).toBeCloseTo((3 * spots[0]!.at[0] + spots[1]!.at[0]) / 4 - ROLL_HOME.knuckles[0], 9);
+    expect(one[2]).toBeCloseTo((3 * spots[0]!.at[1] + spots[1]!.at[1]) / 4 - ROLL_HOME.knuckles[1], 9);
+    expect(one[1]).toBeCloseTo(TABLE.feltY + 3 * high + ROLL_HOME.overM, 9);
+    // With no payment (a price) all five land there, on what lies: as before.
+    const none = outOf(undefined);
+    expect(none[0]).toBeCloseTo((3 * spots[0]!.at[0] + 2 * spots[1]!.at[0]) / 5 - ROLL_HOME.knuckles[0], 9);
+    expect(none[2]).toBeCloseTo((3 * spots[0]!.at[1] + 2 * spots[1]!.at[1]) / 5 - ROLL_HOME.knuckles[1], 9);
+    expect(none[1]).toBeCloseTo(TABLE.feltY + 4 * high + ROLL_HOME.overM, 9);
+    expect(outOf([])).toEqual(none);
+    console.log(`MEN ROLLBREAKHOME POT SHARE: his hold at the let go with 1 of 5 for the pot (${one.map((v) => (v * 1000).toFixed(1)).join(", ")}) mm; with none (${none.map((v) => (v * 1000).toFixed(1)).join(", ")}) mm; ${(Math.hypot(one[0] - none[0], one[2] - none[2]) * 1000).toFixed(1)} mm apart, flat`);
   });
 });

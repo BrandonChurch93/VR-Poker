@@ -773,7 +773,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const fresh = s.busyUntil === null;
     const fr = frameOf(me, ctx.config);
     const seat = { at: fr.seat as Vec3, forward: fr.f as Vec3 };
-    const args = rollBreakHomeArgs(world.things, seat);
+    const args = rollBreakHomeArgs(world.things, seat, world.game.happenings);
     if (!args) return;
     s.args = args;
     s.actionUntil = T + Math.max(k, Math.floor(FINE.rollTicks / k) * k);

@@ -359,28 +359,62 @@ export const ROLL_HOME = {
 };
 
 /**
- * Where his hold stands at the let go of a home break's change of `n` stacks, or null when it cannot be told.
- * `sent`: the table has sent the change (the end of each stack's way, table/cards.ts). Not yet (the
- * game's own tick): by the table's rule (table/money.ts `nextPile`: the lower of the player's two piles, the
- * first when they are level), counted on the stacks that lie at his two spots.
+ * How many stacks of a broken roll's change of `n` go on to the pot, by the game's own happenings of the tick it
+ * broke the roll on: what the player paid then (his ante or his move) less the loose stacks he had before the
+ * roll was broken (`roll_broken.looseStacks` counts the change in). 0 with no payment (a price: the roll is
+ * broken for money owed to the dealer's hand). MEASURED, night seed 8, tick 22284: looseStacks 8, a call of 4:
+ * 1 of the 5 went to the pot, the last of them.
  */
-const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean): Vec3 | null => {
-  const lands: Vec3[] = [];
+export const rollBreakPotShare = (happenings: readonly unknown[] | undefined, n: number): number => {
+  if (!Array.isArray(happenings) || !(n > 0)) return 0;
+  let loose = NaN;
+  let paid = 0;
+  for (const h of happenings as readonly { kind?: unknown; seat?: unknown; stacks?: unknown; looseStacks?: unknown }[]) {
+    if (!h) continue;
+    if (h.kind === "roll_broken" && Number.isNaN(loose)) loose = Number(h.looseStacks);
+    else if ((h.kind === "ante_paid" || h.kind === "move") && h.seat === "You" && Number.isFinite(Number(h.stacks))) paid += Number(h.stacks);
+  }
+  if (!Number.isFinite(loose)) return 0;
+  return clamp(Math.round(paid - (loose - n)), 0, n);
+};
+
+/**
+ * Where his hold stands at the let go of a home break's change of `n` stacks, or null when it cannot be told:
+ * over the middle of the stacks that land on the player's piles. One that goes on to the pot (the part of a bet
+ * the roll was broken for) is let go on the way and is not counted: MEASURED with them counted, night seed 8,
+ * tick 22284, the hold stood 12 mm off the four that land there (stack.You.17 60.4 mm from his nearest bone on
+ * every tick); seed 2, tick 63841, over the pot, the two for the piles going alone.
+ * `sent`: the table has sent the change (the end of each stack's way, table/cards.ts), in his hand already or
+ * still on its own first ticks. Not yet (the game's own tick): by the table's rule (table/money.ts `nextPile`:
+ * the lower of the player's two piles, the first when they are level), counted on the stacks that lie at his two
+ * spots; the last `toPot` of them go to the pot, and then every stack that lay there has gone before them.
+ */
+const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean, toPot: number): Vec3 | null => {
+  let lands: Vec3[] = [];
   if (sent) {
+    const pot = placeOf("pot").at;
+    const all: Vec3[] = [];
     for (const t of things.list) {
-      if (!t || t.kind !== "stack" || t.where !== "man" || !t.data || t.data.mvSeat !== "Sal" || t.data.mvKind !== CHANGE_OUT || t.data.mvAlone === true || typeof t.data.mvSince === "number") continue;
+      if (!t || t.kind !== "stack" || !t.data || t.data.mvSeat !== "Sal" || t.data.mvKind !== CHANGE_OUT || t.data.mvAlone === true || typeof t.data.mvSince === "number") continue;
       if (t.data.path !== true) continue;
       const to = pathAt(things.list, t, pathEnd(t)).p;
-      if (to.every((v) => Number.isFinite(v))) lands.push([to[0], to[1], to[2]]);
+      if (!to.every((v) => Number.isFinite(v))) continue;
+      all.push([to[0], to[1], to[2]]);
+      if (Math.hypot(to[0] - pot[0], to[2] - pot[1]) > LINE.potDiscRadius) lands.push([to[0], to[1], to[2]]);
     }
+    if (lands.length === 0) lands = all;
   } else {
     const spots = pileSpots("You").slice(0, 2);
     if (spots.length < 2) return null;
     const counts = spots.map((sp) => things.list.filter((t) => t && t.kind === "stack" && t.where === "table" && Math.hypot(t.p[0] - sp.at[0], t.p[2] - sp.at[1]) <= 0.03).length);
-    for (let i = 0; i < n; i++) {
+    const gone = clamp(Math.round(Number.isFinite(toPot) ? toPot : 0), 0, n - 1);
+    const laid = [0, 0];
+    for (let i = 0; i < n - gone; i++) {
       const pile = counts[1]! < counts[0]! ? 1 : 0;
-      lands.push([spots[pile]!.at[0], TABLE.feltY + (counts[pile]! + 0.5) * STACK_HIGH, spots[pile]!.at[1]]);
+      const under = gone > 0 ? laid[pile]! : counts[pile]!;
+      lands.push([spots[pile]!.at[0], TABLE.feltY + (under + 0.5) * STACK_HIGH, spots[pile]!.at[1]]);
       counts[pile] = counts[pile]! + 1;
+      laid[pile] = laid[pile]! + 1;
     }
   }
   if (lands.length === 0) return null;
@@ -402,8 +436,10 @@ const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean): Vec3 | 
  * before one that lies at his place; one in his hand is not the dealer's hand's). Null where the roll lies
  * within his seated reach (this file's seated plan) or out of his standing one. `seat` is his root's place and
  * the way it faces. The giver below answers only for a roll that lies where these arguments have his hold.
+ * `happenings`: the game's of this tick; on its own tick they tell how many of the change go on to the pot
+ * (`rollBreakPotShare`).
  */
-export const rollBreakHomeArgs = (things: ThingsSlice | undefined, seat: { at: Vec3; forward: Vec3 }): (string | number)[] | null => {
+export const rollBreakHomeArgs = (things: ThingsSlice | undefined, seat: { at: Vec3; forward: Vec3 }, happenings?: readonly unknown[]): (string | number)[] | null => {
   if (!things || !Array.isArray(things.list)) return null;
   let roll: Thing | null = null;
   for (const t of things.list) {
@@ -437,7 +473,7 @@ export const rollBreakHomeArgs = (things: ThingsSlice | undefined, seat: { at: V
     const at = rollBreakHoldIn();
     return fineRollArgs(n, on, at, at, at) as (string | number)[];
   }
-  const out = rollHomeHoldOut(things, n, roll !== null);
+  const out = rollHomeHoldOut(things, n, roll !== null, rollBreakPotShare(happenings, n));
   if (!out || fineBendFor(fineOwn(out, seat.at, seat.forward), 1, 1) === null) return null;
   const out0: Vec3 = [out[0], out[1] + ROLL_HOME.downM, out[2]];
   return fineRollArgs(n, on, rollBreakHoldIn(), out0, out) as (string | number)[];
