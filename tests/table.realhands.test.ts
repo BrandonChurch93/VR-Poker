@@ -4,13 +4,19 @@
 // wrist and a pinch each tick and decides the grab itself, then the table's unit steps. Asserted by ticks,
 // faces and rows. A headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
+import { setPictureTOnce } from "./hands.helpers";
 import { clockNumbers, config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
 import { createRandom } from "../src/core/random";
-import { emptyWorld, stillInputs, type Ctx, type Vec3, type World } from "../src/core/world";
+import { emptyWorld, stillInputs, type Ctx, type HandInput, type Inputs, type InputSource, type Vec3, type World } from "../src/core/world";
+import { rot } from "../src/hands/math";
+import { CURLS, closedFor, graspPose, restPose, type HandPose } from "../src/hands/poses";
+import { gripFor } from "../src/hands/grips";
 import { handsSystem } from "../src/hands";
 import { pinchPointLocal } from "../src/hands/skeleton";
 import { tablePort } from "../src/hands/table-port";
-import { BEER, TABLE, beersLeft, dieFaceOf, gripPointOf, kindOf, system, thingById } from "../src/scenes/table";
+import { BEER, FAN_ID, TABLE, beersLeft, dieFaceOf, gripPointOf, kindOf, system, thingById } from "../src/scenes/table";
+import { VINCE_BOWL, vinceBowlWay } from "../src/scenes/table/vincebowl";
 
 type Q = [number, number, number, number];
 const idq: Q = [0, 0, 0, 1];
@@ -162,5 +168,97 @@ describe("the pair of dice and the beer case with the hands' unit stepped", () =
     expect(n.rows.filter((r) => r.cue === "beer.take").length).toBe(1);
     expect(n.world.hands.left.holds, "still in the hand, lifted").toBe(id);
     expect(n.things.list.filter((t) => t.kind === "beer_bottle" && t.data.from === c.id).length, "one beer made").toBe(1);
+  });
+  it("with his five cards already held in the left hand (the lead's 11:55 PM): Vince holds his bowl out; the right hand pinches in it and has a peanut, lets it go, then closes on the bowl with its palm to it and has the bowl, the player's; the left hand holds the fan of five on every tick of it", () => {
+    const toIn = (hp: HandPose): HandInput => ({ tracked: true, wrist: { p: [hp.p[0], hp.p[1], hp.p[2]], q: [hp.q[0], hp.q[1], hp.q[2], hp.q[3]] }, pinch: hp.pinch, curl: [hp.curl[0], hp.curl[1], hp.curl[2], hp.curl[3], hp.curl[4]], joints: null });
+    let leftIn: HandInput = toIn(restPose("left", config));
+    let rightIn: HandInput = toIn(restPose("right", config));
+    const base = stillInputs(0, config);
+    const source: InputSource = { name: "scripted", at: (tick: number): Inputs => ({ ...base, tick, hands: { left: leftIn, right: rightIn }, presses: [] }) };
+    const engine = createEngine({ seed: 14, config, systems: [handsSystem(tablePort), system], source });
+    const world = engine.world;
+    setPictureTOnce(world);
+    let fanLost = -1;
+    const step = (n: number) => {
+      for (let i = 0; i < n; i++) {
+        engine.step(1);
+        if (fanHeld && fanLost < 0 && (world.hands.left.holds !== FAN_ID || tablePort.shape(world, FAN_ID)?.count !== 5 || tablePort.shape(world, FAN_ID)?.where !== "hand")) fanLost = world.tick;
+      }
+    };
+    let fanHeld = false;
+    // The left hand takes the fan of five and holds it up (as tests/hands.twohand does).
+    const fan = tablePort.shape(world, FAN_ID)!;
+    const fanGrasp = graspPose("left", config, fan);
+    leftIn = toIn({ ...fanGrasp, p: [fanGrasp.p[0], fanGrasp.p[1] + 0.14, fanGrasp.p[2]], pinch: 0, curl: CURLS.open });
+    step(8);
+    leftIn = toIn(fanGrasp);
+    step(6);
+    leftIn = toIn({ ...fanGrasp, pinch: 1, curl: CURLS.pinchRest });
+    step(12);
+    expect(world.hands.left.holds).toBe(FAN_ID);
+    leftIn = toIn({ ...fanGrasp, p: [-0.14, TABLE.feltY + 0.18, 0.44], pinch: 1, curl: CURLS.pinchRest });
+    step(10);
+    expect(world.hands.left.holds).toBe(FAN_ID);
+    fanHeld = true;
+    // Vince's line, laid as the talk's unit lays it; the bowl comes up and is held out.
+    const said = world.tick;
+    world.talk.speaking = [{ lineId: "E4.08", speaker: "Vince", what: "line", startTick: said, endTick: said + 240, cutTick: null, momentId: "E4.m02" }];
+    step(110);
+    const way = vinceBowlWay(world)!;
+    const bowl = thingById(world.things, VINCE_BOWL.id)!;
+    expect(way.held, "no place clear: held out").toBe(true);
+    expect(world.tick).toBeGreaterThan(way.downTick);
+    // The right hand, level, its pinch point down the bowl's axis to 30 mm over its middle, and a pinch.
+    const move = (to: Vec3, q: [number, number, number, number], pinch: number, curl: HandInput["curl"], ticks: number) => {
+      for (let i = 0; i < ticks; i++) {
+        const p = rightIn.wrist.p;
+        const d: Vec3 = [to[0] - p[0], to[1] - p[1], to[2] - p[2]];
+        const k = Math.min(1, 0.02 / Math.max(Math.hypot(d[0], d[1], d[2]), 1e-9));
+        rightIn = { tracked: true, wrist: { p: [p[0] + d[0] * k, p[1] + d[1] * k, p[2] + d[2] * k], q }, pinch, curl, joints: null };
+        step(1);
+      }
+    };
+    const lp = pinchPointLocal("right");
+    const over: Vec3 = [bowl.p[0] - lp[0], bowl.p[1] + 0.03 - lp[1], bowl.p[2] - lp[2]];
+    move([over[0], over[1] + 0.2, over[2]], idq, 0, CURLS.open, 40);
+    move(over, idq, 0, CURLS.open, 20);
+    step(4);
+    const nutPinch = world.tick;
+    move(over, idq, 1, CURLS.pinchRest, 3);
+    const nut = world.hands.right.holds;
+    const nutIs = nut ? thingById(world.things, nut)?.kind : null;
+    expect(nutIs, "the right hand has a peanut").toBe("peanut");
+    expect(bowl.heldBy).toBeNull();
+    expect(way.given).toBe(false);
+    // It lets the peanut go beside the bowl, toward the player.
+    move([over[0], over[1] + 0.15, over[2] + 0.2], idq, 1, CURLS.pinchRest, 25);
+    move([over[0], over[1] + 0.15, over[2] + 0.2], idq, 0, CURLS.open, 6);
+    expect(world.hands.right.holds).toBeNull();
+    // The whole hand on the bowl, from the player's side: the wrist turned x +90 (its palm to the bowl; MEASURED in
+    // tests/table.vincebowl: a level palm beside it takes nothing, and the hands' own graspPose for a bowl puts the
+    // hand over its opening, where a closing hand is given a peanut), the table's grip point 4 mm outside the rim.
+    const shape = tablePort.shape(world, VINCE_BOWL.id)!;
+    const q: [number, number, number, number] = [Math.SQRT1_2, 0, 0, Math.SQRT1_2];
+    const g0 = gripPointOf({ p: [0, 0, 0], q });
+    const grasp = { p: [bowl.p[0] - g0[0], bowl.p[1] - g0[1], bowl.p[2] + kindOf("peanut_bowl").size[0] / 2 + 0.004 - g0[2]] as Vec3 };
+    move([grasp.p[0], grasp.p[1], grasp.p[2] + 0.15], q, 0, CURLS.open, 40);
+    move(grasp.p, q, 0, CURLS.open, 20);
+    step(4);
+    const off = Math.hypot(rightIn.wrist.p[0] - grasp.p[0], rightIn.wrist.p[1] - grasp.p[1], rightIn.wrist.p[2] - grasp.p[2]);
+    const closed = closedFor(gripFor("right", shape));
+    const bowlClose = world.tick;
+    let bowlAt = -1;
+    for (let i = 0; i < 8 && bowlAt < 0; i++) {
+      move(grasp.p, q, closed.pinch, closed.curl, 1);
+      if (world.hands.right.holds === VINCE_BOWL.id) bowlAt = world.tick;
+    }
+    step(3);
+    console.log(`REAL HANDS, cards held: the fan in the left hand from tick ${said - 10}; E4.08 laid at ${said}, the bowl held out from ${way.downTick}; the right hand pinched on tick ${nutPinch} and had ${nut} (${nutIs}); the wrist at the bowl: ${grasp.p.map((x) => x.toFixed(3))}, turn ${q.map((x) => x.toFixed(3))} (${(off * 1000).toFixed(1)} mm off it at the close, grip ${gripFor("right", shape).name}); closed on tick ${bowlClose}, the bowl in the right hand at ${bowlAt}, owner ${bowl.owner}, given ${way.given} at ${way.givenTick}; the left hand lost the fan at ${fanLost} (-1: never); the fan ${JSON.stringify((({ where, count }) => ({ where, count }))(tablePort.shape(world, FAN_ID)!))}`);
+    expect(bowlAt, "the tick the right hand had the bowl").toBeGreaterThanOrEqual(bowlClose);
+    expect(bowl.heldBy).toBe("right");
+    expect(bowl.owner).toBe("You");
+    expect(way.given).toBe(true);
+    expect(fanLost, "the left hand kept the fan of five on every tick").toBe(-1);
+    expect(world.hands.left.holds).toBe(FAN_ID);
   });
 });
