@@ -338,3 +338,7 @@
 - MEASURED: stage 0d615922cb38 = 2a63d7962fdb + tests/men.storylamp (3 pass, 3 todo): lamp.out at 31, lamp.reach at 1501, E5.04 said by Sal at 1501; reach alone: not said; money the game's through the line.
 - MEASURED: naming the act (patch kept, not on the stage) starts "act E5.04" 1504 to 1624 and turns tests/scene.sal.all-clips red: the fan 80 to 86 mm from his glass (floor 130) at steps 0, 21 to 27; 97 mm over the felt at step 3 (floor 100). The clip is his body builder's.
 - MEASURED: tests/men.rowswhole red the same on 2a63d7962fdb without it (seed 2 ends 67201, pin 67059): a whole-night pin, the lead's.
+
+## 12:13 AM Dec 16: A9.13, the last stack, the roll
+- MEASURED: stage tests/men.storyshow 3 pass 2 todo (21180b382f70); tests/men.storylast 9 pass 1 todo: 18 throws at Vince, 17 spends, the 18th thrown stack was the pot's (his ante past the line), all in by spending at tick 6758, the whole on the table 80 on every tick.
+- MEASURED: a roll tossed at each man goes home on a way of the table (letgo.ts, B1295 (3)); no hit, no spend.
