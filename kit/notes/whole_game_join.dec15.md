@@ -222,3 +222,6 @@
 ## 4:44 PM Dec 15: n36 run; n39 cut behind n38
 - MEASURED: n36 08d54891b2cb: files 286, exit 0 283; tests passed 2702, failed 4, skipped 0, todo 0, expected fail 8; red files so far: shop.flareglow.browser men.pacestep scene.donnie.mouth-inside (each red on the top 99d370ca).
 - MEASURED: n39 ea0472a29c0d = n38 + the men offer 2 85d00dbae437; no conflict. UNTESTED.
+
+## 5:02 PM Dec 15: n36 run
+- MEASURED: n36 08d54891b2cb: files 349, exit 0 343; tests passed 3437, failed 8, skipped 0, todo 0, expected fail 9; red files so far: shop.flareglow.browser men.pacestep scene.donnie.mouth-inside tools.media world.donnie.eyewhite world.donnie.forehead-r240.browser (each red on the top 99d370ca; forehead-r240.browser beside a worker, to run alone).
