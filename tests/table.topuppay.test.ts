@@ -182,5 +182,9 @@ describe("every payment of a man's is touched by his hand where it lies", () => 
     expect(all.filter((r) => !stood(r)).map(say), "stacks that did not stand until a hand's touch").toEqual([]);
     // THE PAYMENT AFTER A TOP UP: besides, Vince's and Donnie's hand is at each of its stacks on the touch tick.
     expect(badOf(waited).map(say), "stacks of a payment that waited for a top up").toEqual([]);
+    // EVERY STACK VINCE AND DONNIE PAY (the lead's B8338): the same, the stacks of one push that go on one tick too.
+    // (Before the push took from where one hand is, money.ts pushToPot, and a man's first reserve pile was on his
+    // right, layout.ts: Vince 11 of 55 and Donnie 10 of 70 had no bone within 60 mm, the farthest 222.8 mm.)
+    expect(badOf(all.filter((r) => r.man !== "Sal")).map(say), "stacks Vince and Donnie pay with no hand at them on the touch tick").toEqual([]);
   });
 });

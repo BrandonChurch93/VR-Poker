@@ -274,14 +274,34 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   //   - A stack that is his by count and not on his pile yet (`potThen`: his share of a pot pushed while it still
   //     waited on another seat's top up, `potTo`) is taken last of all, when nothing else of his is left, and
   //     is then the pot's again where it is: it goes on waiting as the payment it was (`sendBackToItsPush`).
+  //   - A MAN'S PUSH IS FROM WHERE ONE HAND IS (the lead's B8338, Dec 16, 2026: "real bone contact at the stacks,
+  //     including simultaneous stacks"). His stacks lie in three places a hand's breadth or more apart: T's two
+  //     piles on the felt (his thumb and his middle finger are on the two at once), the reserve pile on the rail
+  //     on his right, and the one on his left (layout.ts, RESERVE). Of the stacks that lie, the push takes from
+  //     the first of those three, in that order, that holds all it needs of them, the highest first; with none
+  //     that does, from the three in that order. Every stack taken is still the top of its pile when it goes.
+  //     Until this the highest of all his lying stacks went, wherever it lay. MEASURED before, tests/table.topuppay,
+  //     night.first seed 1987, the three bodies drawn, on the touch tick: Vince's 3 stacks taken from the rail in
+  //     one push with stacks of his felt piles had no bone of a hand nearer than 203.3 to 206.4 mm (his hand was
+  //     on the felt piles, 300 mm off); the 20 stacks he and Donnie paid from the rail on their left, 70.3 to
+  //     222.8 mm. The player's own push is as before. No count, no owner and no tick is changed by this.
   const waits = toppingUp(things, seat, tick);
   const rank = (t: Thing): number => (owedOn(t) ? 4 : pulled.includes(t) ? 2 : onItsWay(t) ? (waits ? 0 : 3) : 1);
-  const chosen = loose()
+  const all = loose();
+  const placeOf = (t: Thing): number => (seat === "You" ? 0 : Math.max(0, Number(t.data.pile ?? 0) - 1));
+  const lying = all.filter((t) => rank(t) === 1);
+  const before = all.filter((t) => rank(t) < 1).length;
+  const need = Math.min(lying.length, Math.max(0, stacks - before));
+  let whole = -1;
+  for (let g = 0; g < 3 && whole < 0; g++) if (lying.filter((t) => placeOf(t) === g).length >= need) whole = g;
+  const hand = (t: Thing): number => (placeOf(t) === whole ? -1 : placeOf(t));
+  const chosen = all
     .sort((a, b) => {
       const ar = rank(a);
       const br = rank(b);
       if (ar !== br) return ar - br;
       if (ar === 0) return Number(b.data.pathT0) - Number(a.data.pathT0) || (a.id < b.id ? 1 : -1);
+      if (ar === 1 && hand(a) !== hand(b)) return hand(a) - hand(b);
       return b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1);
     })
     .slice(0, stacks);
