@@ -10,7 +10,7 @@ import { hairShown } from "../src/faces/hair";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { ShopEngine } from "../src/shop/engine";
 import { startNight } from "../src/capture/worldtake";
-import { PRESS, stepRoom, type RoomWithSmoke } from "../src/scenes/room/room";
+import { PRESS, smokeStateOf, stepRoom } from "../src/scenes/room/room";
 
 describe("B8275: sal.material.hair on disk (rough and film) + clippers, tonic, marks and reset", () => {
   for (const tier of ["rough", "film"] as const) {
@@ -24,10 +24,14 @@ describe("B8275: sal.material.hair on disk (rough and film) + clippers, tonic, m
         expect(headMat.vertexColors, `${tier}: vertexColors enabled for painted hair`).toBe(true);
         const baseRoughness = headMat.roughness;
 
-        const shop = new ShopEngine(config, { seed: 1987 });
+        const shop = new ShopEngine({ config, startTick: 600 });
         const world = emptyWorld(config, 1987);
+        const to = (tick: number) => {
+          shop.advanceTicks(tick - shop.tick);
+          expect(shop.tick).toBe(tick);
+        };
         const syncAndDraw = (tick: number) => {
-          shop.step(tick);
+          to(tick);
           shop.syncWorld(world);
           world.tick = tick;
           man.drawAt(world, tick);
@@ -40,7 +44,7 @@ describe("B8275: sal.material.hair on disk (rough and film) + clippers, tonic, m
         expect(rest.grown).toBeNull();
 
         // 1. Clippers on Sal's painted side hair
-        shop.step(602);
+        to(602);
         const cutSides = shop.useItem({ item: "clippers", kind: "cut", man: "Sal", zone: "sides" });
         expect(cutSides.effect.events.map((e) => e.event)).toContain("use.clippers.sides.sal");
         const sides = syncAndDraw(604);
@@ -48,12 +52,12 @@ describe("B8275: sal.material.hair on disk (rough and film) + clippers, tonic, m
         expect(sides.grown).toBeNull();
 
         // 2. Clippers on bald top
-        shop.step(606);
+        to(606);
         const cutBald = shop.useItem({ item: "clippers", kind: "cut", man: "Sal", zone: "bald" });
         expect(cutBald.effect.events.map((e) => e.event)).toContain("use.clippers.bald.sal");
 
         // 3. Tonic grows Sal's full procedural hair_grown mesh sharing head material
-        shop.step(608);
+        to(608);
         const grow = shop.useItem({ item: "tonic", kind: "shake_on_man", man: "Sal" });
         expect(grow.effect.events.map((e) => e.event)).toContain("use.tonic.grow.sal");
         const grown = syncAndDraw(610);
@@ -70,7 +74,7 @@ describe("B8275: sal.material.hair on disk (rough and film) + clippers, tonic, m
         world.shop.marks.Sal.frostUntil = null;
 
         // 5. Clippers cut a strip through Sal's newly grown hair
-        shop.step(614);
+        to(614);
         const cutNew = shop.useItem({ item: "clippers", kind: "cut", man: "Sal", zone: "newhair" });
         expect(cutNew.effect.events.map((e) => e.event)).toContain("use.clippers.newhair.sal");
         const strip = syncAndDraw(616);
@@ -78,13 +82,13 @@ describe("B8275: sal.material.hair on disk (rough and film) + clippers, tonic, m
         expect(strip.grown).toBeTruthy();
 
         // 6. Tonic regrows full hair; second tonic on full hair raises nothing
-        shop.step(618);
+        to(618);
         const regrow = shop.useItem({ item: "tonic", kind: "shake_on_man", man: "Sal" });
         expect(regrow.effect.events.map((e) => e.event)).toContain("use.tonic.grow.sal");
         const regrown = syncAndDraw(620);
         expect(regrown.key).toBe("sal.grown");
 
-        shop.step(622);
+        to(622);
         const nothing = shop.useItem({ item: "tonic", kind: "shake_on_man", man: "Sal" });
         expect(nothing.effect.events.map((e) => e.event)).toContain("use.tonic.nothing.sal");
 
@@ -111,7 +115,7 @@ describe("B8275: table and room reset after restart (lamp, clock, radio, smoke/m
       radio: { ...n.engine.world.room.radio },
       radioQueue: { ...n.engine.world.room.radioQueue, order: [...n.engine.world.room.radioQueue.order] },
       roomMarks: [...n.engine.world.room.marks],
-      smoke: structuredClone((n.engine.world.room as RoomWithSmoke).smoke),
+      smoke: structuredClone(smokeStateOf(n.engine.world.room)),
       shopMarks: structuredClone(n.engine.world.shop.marks),
       shopHair: { ...n.engine.world.shop.hair },
       thingsCount: n.engine.world.things.list.length,
@@ -121,7 +125,7 @@ describe("B8275: table and room reset after restart (lamp, clock, radio, smoke/m
 
     // Advance past tick 0 (night_started), then dirty Night 1 across lamp, clock, radio, smoke, room marks, and table glass
     n1.engine.setSource({
-      name: "b8275-dirty",
+      name: "scripted",
       at: (tick) => {
         const inp = stillInputs(tick, config);
         if (tick === 5) inp.presses.push(PRESS.chain);
@@ -129,16 +133,16 @@ describe("B8275: table and room reset after restart (lamp, clock, radio, smoke/m
       },
     });
     n1.engine.step(2);
-    n1.engine.world.room.marks.push({ id: "soot-1", kind: "soot", at: [0, 1, 0], since: 2 } as never);
-    (n1.engine.world.room as RoomWithSmoke).smoke = {
+    n1.engine.world.room.marks.push({ kind: "soot", at: [0, 1, 0], size: 0.05, tick: 2 });
+    Object.assign(smokeStateOf(n1.engine.world.room), {
       swirls: [{ at: [0, 1.5, 0], dir: [1, 0, 0], strength: 0.9, radius: 0.2, tick: 2 }],
       nightThick: 0.7,
-    };
+    });
+    expect(smokeStateOf(n1.engine.world.room).swirls).toHaveLength(1);
     const glass = n1.engine.world.things.list.find((t) => t.kind === "glass");
-    if (glass) {
-      glass.data.broken = true;
-      glass.p = [0.4, 0.9, 0.4];
-    }
+    expect(glass).toBeDefined();
+    glass!.data.broken = true;
+    glass!.p = [0.4, 0.9, 0.4];
     n1.engine.step(58);
     expect(n1.engine.world.tick).toBe(60);
     expect(n1.engine.clock.tick).toBe(60);
@@ -161,13 +165,14 @@ describe("B8275: table and room reset after restart (lamp, clock, radio, smoke/m
     stepRoom(world, { ...stillInputs(offTick, config), presses: [PRESS.chain] }, offTick, ctx, "seen");
     expect(world.room.lamp.on).toBe(false);
     expect(world.room.lamp.darkSince).toBe(offTick);
-    world.room.marks.push({ id: "frost-1", kind: "frost", at: [0, 1, 0], since: offTick } as never);
-    (world.room as RoomWithSmoke).smoke = {
+    world.room.marks.push({ kind: "frost", at: [0, 1, 0], size: 0.05, tick: offTick });
+    Object.assign(smokeStateOf(world.room), {
       swirls: [{ at: [0, 1.5, 0], dir: [0, 1, 0], strength: 0.8, radius: 0.2, tick: offTick }],
       nightThick: 0.5,
-    };
+    });
+    expect(smokeStateOf(world.room).swirls).toHaveLength(1);
 
-    world.game.happenings = [{ kind: "night_ended", tick: offTick + 1, hand: 1, reason: "left" } as never];
+    world.game.happenings = [{ kind: "night_ended", tick: offTick + 1, hand: 1, reason: "left", handsPlayed: 1, playerDollars: config.game.startMoney }];
     stepRoom(world, stillInputs(offTick + 1, config), offTick + 1, ctx, "seen");
 
     world.game.happenings = [
@@ -179,6 +184,6 @@ describe("B8275: table and room reset after restart (lamp, clock, radio, smoke/m
     expect(world.room.lamp.level).toBe(1);
     expect(world.room.lamp.darkSince).toBeUndefined();
     expect(world.room.marks).toEqual([]);
-    expect((world.room as RoomWithSmoke).smoke?.swirls).toEqual([]);
+    expect(smokeStateOf(world.room).swirls).toEqual([]);
   });
 });
