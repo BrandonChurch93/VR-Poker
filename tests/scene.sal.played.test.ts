@@ -7,7 +7,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
-import { ACT_OF_LINE, HOME_PERFORMANCE, PART_OF, performanceAt, playedFor } from "../src/scenes/sal/built/played";
+import { ACT_OF_LINE, HOME_PERFORMANCE, PART_OF, SIDE_PARTS, performanceAt, playedFor } from "../src/scenes/sal/built/played";
 import { readInput } from "../src/scenes/sal/built/played.tool";
 import { fileRows, gameRows, tableText } from "../src/scenes/sal/built/table";
 import { FINE, TAKE_ACTION } from "../src/scenes/sal/built/fine";
@@ -59,6 +59,18 @@ describe("the table from the game to Sal's body file", () => {
     // and no row twice
     expect(new Set(rows).size).toBe(rows.length);
     console.log(`MEASURED ${rows.length} rows of the game in ${TABLE}: ${want.length} action rows, ${rows.filter((r) => r.startsWith("look ")).length} looks, 1 tell, ${rows.filter((r) => r.startsWith("act ")).length} acts, ${rows.filter((r) => r.startsWith("answer ")).length} answers`);
+  });
+
+  it.skipIf(!built)("the overbet and dealer's own draw are live moves, not extra clips or a request for cards", () => {
+    const { input } = readInput(BODY, RECORD);
+    const extra = gameRows(input).find((r) => r.id === "act B5.01");
+    expect(extra).toMatchObject({ kind: "PLAYS", name: null, why: expect.stringContaining('"slide stacks back"') });
+    const files = fileRows(input);
+    expect(files.find((f) => f.name === "sal.act.B5.01.1")).toMatchObject({ state: "NEVER", playedBy: [] });
+    expect(files.find((f) => f.name === "sal.action.swap-cards.1")?.playedBy).toEqual([]);
+    const swap = SIDE_PARTS["sal.action.swap-cards"];
+    expect(swap).toContain('"dealer draws"');
+    expect(swap).not.toContain("ask for cards");
   });
 
   it.skipIf(!built)("the two fine lines and the event describe the same live reach, not three plays of obsolete clips", () => {

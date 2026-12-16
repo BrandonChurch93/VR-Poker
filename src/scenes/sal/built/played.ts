@@ -63,7 +63,7 @@ export const PART_OF: Readonly<Record<string, string>> = {
 };
 /** Parts parts.ts flags beside an action's own, or for a look or a tell: no puppet action is theirs alone. */
 export const SIDE_PARTS: Readonly<Record<string, string>> = {
-  "sal.action.swap-cards": "flagged with \"ask for cards\" (parts.ts): the puppet has one action for the ask and the swap",
+  "sal.action.swap-cards": "the dealer's own draw (\"dealer draws\", swap.ts, table/salswap.ts) carries and releases the cards he gives up with his left hand. Not the request for cards; the separate swap clip is not started",
   "sal.action.look-at-the-player": "flagged by a look at the player (parts.ts, look), by \"lean in\" and by \"turn to the player\"",
   "sal.action.look-at-another-man": "flagged by a look at another man (parts.ts, look) and by \"turn to a man\"",
   "sal.action.his-tell": "flagged when a tell shows (parts.ts, tell)",
