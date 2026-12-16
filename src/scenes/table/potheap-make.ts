@@ -7,7 +7,10 @@
  * So the row is A FLOOR AND A HEAP ON IT. THE FLOOR is four stacks on the felt about the heap's middle, each a
  * quarter turn on from the last, each at its own distance and its own small turn (`floor`); they are laid
  * opposite quarters first, so the first three of the pot (the men's antes) leave the fourth quarter free for the
- * player's. THE HEAP is made LAYER by layer over it: a layer is up to `perLayer` pieces that meet none of their
+ * player's. The floor is MIRRORED (`mirrored`): the free quarter lies on the player's LEFT. MEASURED on the
+ * money line's hands (seed 1987, tick 1700) with it on his right: his bet lay at (105, 5) mm and his left hand
+ * crossed his body to it, tests/hands.upper-arm red on 12 ticks (1684 to 1687); mirrored it lies at (-115, 40)
+ * and the file is green, tests/hands.betpile-men 0 pairs. THE HEAP is made LAYER by layer over it: a layer is up to `perLayer` pieces that meet none of their
  * own layer, each at a place and a turn of its own, each resting well on the layer under it. Of `tries` such
  * layers from the row's seed the one with the most pieces is kept and, of those, the one best carried.
  * Run: npx tsx pipeline/table/make_pot_heap.ts
@@ -24,10 +27,11 @@ export const HEAP_MAKE = {
   count: 48,
   /**
    * The floor: a stack lies `alongM` along its own length and `acrossM` across it from the heap's middle (each from,
-   * to), turned at the most `turn` from its quarter; the quarters in the order they are laid; the four lie at
+   * to), turned at the most `turn` from its quarter; the quarters in the order they are laid, the floor mirrored
+   * left for right where `mirrored`; the four lie at
    * distances from the table's middle that differ by `stepM` at the least; tries for the four.
    */
-  floor: { alongM: [0.033, 0.04] as readonly [number, number], acrossM: [0.061, 0.071] as readonly [number, number], turn: 0.05, order: [0, 2, 1, 3] as readonly number[], stepM: 0.003, tries: 200000 },
+  floor: { alongM: [0.033, 0.04] as readonly [number, number], acrossM: [0.061, 0.071] as readonly [number, number], turn: 0.05, order: [0, 2, 1, 3] as readonly number[], mirrored: true, stepM: 0.003, tries: 200000 },
   /** The most pieces of one layer of the heap. */
   perLayer: 4,
   /** Layers tried for each layer of the heap, and places tried for each piece of a layer tried. */
@@ -72,8 +76,9 @@ export const makeHeapPlaces = (): [number, number, number][] => {
       const across = f.acrossM[0] + valueAt(HEAP_MAKE.seed, n * 4 + k, 22) * (f.acrossM[1] - f.acrossM[0]);
       const c = Math.cos(quarter);
       const s = Math.sin(quarter);
-      const at: Flat = [round(HEAP.mid[0] + along * c - across * s), round(HEAP.mid[1] - along * s - across * c)];
-      const yaw = round((((quarter + (valueAt(HEAP_MAKE.seed, n * 4 + k, 23) * 2 - 1) * f.turn) % Math.PI) + Math.PI) % Math.PI);
+      const side = f.mirrored ? -1 : 1;
+      const at: Flat = [round(HEAP.mid[0] + side * (along * c - across * s)), round(HEAP.mid[1] - along * s - across * c)];
+      const yaw = round((((side * (quarter + (valueAt(HEAP_MAKE.seed, n * 4 + k, 23) * 2 - 1) * f.turn)) % Math.PI) + Math.PI) % Math.PI);
       const poly = stackOutline(at, yaw);
       if (!inHeapRoom(poly, at, card, keys)) break;
       if (got.some((g) => apartBy(poly, g.poly) < HEAP.gapM)) break;
