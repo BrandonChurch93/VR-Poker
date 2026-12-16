@@ -1,0 +1,7 @@
+hand: seated 1, eyes 0.46000 m above the felt, 40 ticks played, stopped at ""
+controller: seated 1, eyes 0.46000 m above the felt, 40 ticks played, stopped at ""
+PASS  "Sit down" starts an immersive session (tracked-hand input): a real click on "Sit down"; the page asked for "immersive-vr" (local-floor) and presents it; the page shows "seated"
+PASS  the table sits `seat.eyeAboveTableM` below the eyes (tracked-hand input): the felt is 0.46000 m below the emulated eyes (set 1.55 m up, turned 30 degrees); seat.eyeAboveTableM is 0.46; off by 0.0000 mm
+PASS  "Sit down" starts an immersive session (controllers): a real click on "Sit down"; the page asked for "immersive-vr" (local-floor) and presents it; the page shows "seated"
+PASS  the table sits `seat.eyeAboveTableM` below the eyes (controllers): the felt is 0.46000 m below the emulated eyes (set 1.55 m up, turned 30 degrees); seat.eyeAboveTableM is 0.46; off by 0.0000 mm
+Emulator seat: PASS, 4 lines (an emulator, not a headset).

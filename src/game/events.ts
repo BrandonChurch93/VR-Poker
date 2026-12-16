@@ -422,8 +422,15 @@ export interface ThingDone extends Base {
   readonly kind: "thing_done";
   readonly name: string;
   readonly man: ManName | null;
+  /** A delayed answer belongs to the use, not necessarily to the last thing done to this man. */
+  readonly answerTo?: ThingCause;
   /** The tick the thing happened on, where the game was given it later than that (see PlayerInput, `thing`). Left out where it is this event's own tick. */
   readonly happenedTick?: number;
+}
+
+export interface ThingCause {
+  readonly event: string;
+  readonly tick: number;
 }
 
 /** Money that leaves the player's pile outside a hand: a thing bought from Sal, or money thrown at a man. */

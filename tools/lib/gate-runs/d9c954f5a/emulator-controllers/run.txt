@@ -1,0 +1,3 @@
+seed 2: hand ended at tick 5035; 5 happenings; 5042 XR frames
+1 of 1 hands reached their end by emulated controllers (an emulator, not a headset).
+Written tools/emulator/records/emulator_controllers.json

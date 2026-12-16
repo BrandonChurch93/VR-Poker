@@ -35,7 +35,7 @@ import { main, parse, whole, shown, oneLine } from "./lib/cli.mjs";
 import { root, config as readConfig, commit, dirty, mountainTime } from "./lib/paths.mjs";
 import { fromSrc } from "./lib/src.mjs";
 import { readFileSync } from "node:fs";
-import { planOf, takenOf, cuesOf, cueLines, pixelOf, moneyHeld, MOVES, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "./lib/visitor-plan.mjs";
+import { planOf, takenOf, cuesOf, cueLines, pixelOf, insideBox, moneyHeld, MOVES, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "./lib/visitor-plan.mjs";
 
 const USAGE = "node tools/visitor.mjs [--address <url>] [--seed <n>] [--hand <n>] [--every <ticks>] [--moves <move,move>] [--out <dir>]";
 const config = readConfig();
@@ -156,7 +156,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
         view: g.view,
         over: g.over,
         holds: [w.hands.left.holds, w.hands.right.holds],
-        things: list.map((t) => ({ id: t.id, p: t.p })),
+        things: list.map((t) => ({ id: t.id, p: t.p, owner: t.owner })),
         cards: mine.map((x) => x.id),
         drawn: v.drawn ? v.drawn() : null,
         say: (document.getElementById("say") || {}).textContent || "",
@@ -209,7 +209,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
         if (!got) throw new Error(`${typeof target === "string" ? target : JSON.stringify(target)} is not in the picture`);
         const px = pixelOf(got.s, got.box);
         // a visitor's pointer works on the picture only (src/main.ts listens on the canvas): a point under or beside it is no input
-        if (px[0] < got.box.x + 2 || px[0] > got.box.x + got.box.width - 2 || px[1] < got.box.y + 2 || px[1] > got.box.y + got.box.height - 2) throw new Error(`${typeof target === "string" ? target : JSON.stringify(target)} is at ${px.map((v) => Math.round(v)).join(", ")} of the page, outside the picture's box (${[got.box.x, got.box.y, got.box.width, got.box.height].map((v) => Math.round(v)).join(", ")}): a visitor cannot point there`);
+        if (!insideBox(px, got.box)) throw new Error(`${typeof target === "string" ? target : JSON.stringify(target)} is at ${px.map((v) => Math.round(v)).join(", ")} of the page, outside the picture's box (${[got.box.left, got.box.top, got.box.width, got.box.height].map((v) => Math.round(v)).join(", ")}): a visitor cannot point there`);
         const u = i / n;
         const e = u * u * (3 - 2 * u);
         at = [from[0] + (px[0] - from[0]) * e, from[1] + (px[1] - from[1]) * e];

@@ -164,11 +164,14 @@ export const buildHands = (stage: Stage): HandsDrawer => {
     for (const side of HAND_SIDES) {
       const hand = world.hands[side];
       const d = drawn[side];
-      const safeP: Vec3 = finiteBounded3(hand?.wrist?.p) ? [hand.wrist.p[0], hand.wrist.p[1], hand.wrist.p[2]] : lastGood[side].p;
-      const safeQ = hand?.wrist?.q ? qSafe(hand.wrist.q) : lastGood[side].q;
+      // (a wrist on its way to the lamp's handle, or back from it, is drawn where system.ts says: the drawn wrist)
+      const at = world.hands.more?.[side]?.shown ?? hand?.wrist;
+      const safeP: Vec3 = finiteBounded3(at?.p) ? [at.p[0], at.p[1], at.p[2]] : lastGood[side].p;
+      const safeQ = at?.q ? qSafe(at.q) : lastGood[side].q;
       lastGood[side] = { p: safeP, q: safeQ };
       const safeWrist: Pose = { p: safeP, q: safeQ };
-      const safePinch = clamp01(hand?.pinch ?? 0);
+      // (a hand that has the lamp's chain is drawn at its curls on the handle, not at its pinch: system.ts, the chain in the hand)
+      const safePinch = world.hands.more?.[side]?.chain ? 0 : clamp01(hand?.pinch ?? 0);
       const safeCurl: FiveFingers = [
         clamp01(hand?.curl?.[0] ?? 0),
         clamp01(hand?.curl?.[1] ?? 0),

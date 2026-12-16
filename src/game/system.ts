@@ -38,6 +38,7 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
     world.game.happenings = n.events.slice(shown);
     world.game.happeningsBefore = shown;
     shown = n.events.length;
+    world.game.nextStepTick = n.nextStepTick;
     // The view is made again only when something happened or the wait changed: on a quiet tick it is the same table.
     if (world.game.happenings.length > 0 || n.stepNumber !== seenStep || world.game.view === null) {
       seenStep = n.stepNumber;
@@ -111,6 +112,7 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
       world.game.view = night.game.view();
       world.game.pending = night.pending();
       world.game.waitingSince = night.waitingSince;
+      world.game.nextStepTick = night.nextStepTick;
       world.game.stepNumber = night.stepNumber;
       seenStep = night.stepNumber;
     },
@@ -126,6 +128,8 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
           stacks: s.stacks,
           to: s.to,
           what: s.what,
+          // Let the game reject invalid counts rather than silently paying in loose stacks.
+          ...(s.rolls !== undefined ? { rolls: s.rolls } : {}),
         }));
         const inputs = spends.length > 0 ? [...world.hands.moves, ...spends] : world.hands.moves;
         night.step(inputs);

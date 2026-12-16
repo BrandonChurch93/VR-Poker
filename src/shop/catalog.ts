@@ -1,7 +1,7 @@
 // Config-driven catalog and event table for the buy menu and hands-on-the-men (kit/13-SHOP.md,
 // kit/addenda/001-shop-lines.md). Reads config/showcase.json and script/shop_events.json once.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ManName } from "../game/events";
+import type { ManName, ThingCause } from "../game/events";
 import { SHOP_EVENTS, type ShopEvent } from "../talk/data";
 
 export type ShopCategory = "Buy it again" | "Fun and games" | "Bad ideas";
@@ -53,6 +53,7 @@ export interface ShopSoundHook {
 }
 
 export interface RaisedShopEvent {
+  readonly answerTo?: ThingCause;
   readonly event: string;
   readonly tick: number;
   readonly man: ManName | null;

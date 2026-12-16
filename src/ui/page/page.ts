@@ -12,6 +12,7 @@ import type { Page } from "../../core/world";
 import { ui } from "../tuning";
 import { createWindow, probeText, statsLine, summarise, type FrameSummary } from "./meter";
 import { LOBBY_STILL_META, lobbyStillImg, type LobbyStillMeta } from "./still";
+import { openOwnPage, ownPageOf, readFrame } from "./ownpage";
 
 export type PageState = "first" | "phone" | "noWebgl" | "failedStart" | "noSound" | "sitting" | "seated";
 export type Failure = "noWebgl" | "failedStart" | "noSound";
@@ -90,8 +91,28 @@ export const buildPage = (): PageHandle => {
   const sit = el("button", { id: "sit", type: "button", "aria-label": copy.page.sitDownName }, copy.page.sitDown);
   const howOpen = el("button", { id: "how-open", type: "button", class: "small", "aria-haspopup": "dialog" }, copy.page.howToPlay);
   const creditsOpen = el("button", { id: "credits-open", type: "button", class: "small", "aria-haspopup": "dialog" }, copy.page.credits);
-  const controls = el("div", { id: "controls" }, sit, el("div", { id: "small" }, howOpen, creditsOpen));
-  const panel = el("div", { id: "panel" }, loadBar, el("h1", { id: "title" }, copy.title), say, controls, loadLabel);
+  // The game as its own page (src/ui/page/ownpage.ts): only inside a frame that is not allowed the headset's
+  // feature. On a host that serves nothing as a top page, a sentence and no link. Elsewhere a real link to this
+  // document's own address (nothing after its path), opened by the visitor's press; the words and the address
+  // under it come up only after that press, and go when the visitor sits down.
+  const own = ownPageOf(readFrame(window), location.href);
+  const ownAddressText = own.kind === "link" ? own.address : "";
+  const ownOpen = el("a", { id: "own-page", class: "small", href: ownAddressText, target: "_blank", rel: "noopener" }, copy.page.ownPage);
+  const ownSay = el("p", { id: "own-say" });
+  const ownAddress = el("input", { id: "own-address", type: "text", readonly: "", value: ownAddressText, "aria-label": copy.page.ownPageAddressName });
+  const ownHelp = el("div", { id: "own-help", role: "status", hidden: "" }, ownSay, ownAddress);
+  ownOpen.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (own.kind !== "link") return;
+    const opened = openOwnPage(window, own.address);
+    ownSay.textContent = opened ? copy.page.ownPageOpened : copy.page.ownPageFailed;
+    ownHelp.hidden = false;
+    document.body.dataset.ownPage = opened ? "opened" : "failed";
+  });
+  ownAddress.addEventListener("focus", () => ownAddress.select());
+  if (own.kind !== "none") document.body.dataset.ownPage = own.kind;
+  const controls = el("div", { id: "controls" }, sit, el("div", { id: "small" }, howOpen, creditsOpen, ...(own.kind === "link" ? [ownOpen] : [])));
+  const panel = el("div", { id: "panel" }, loadBar, el("h1", { id: "title" }, copy.title), say, controls, loadLabel, ...(own.kind === "link" ? [ownHelp] : []));
   const hideLoading = () => {
     loadLabel.hidden = true;
     loadBar.hidden = true;
@@ -127,6 +148,7 @@ export const buildPage = (): PageHandle => {
     el("p", {}, h.help),
     el("h3", {}, h.headsetTitle),
     el("p", {}, h.headset),
+    ...(own.kind === "none" ? [] : [el("p", { id: "how-own-page" }, own.kind === "link" ? h.headsetFramed : h.headsetNotHere)]),
     el("h3", {}, h.mouseTitle),
     el("p", {}, h.mouseIntro),
     Object.assign(rows(h.mouseKeys), { id: "mouse-keys" }),
@@ -163,6 +185,7 @@ export const buildPage = (): PageHandle => {
     say.textContent = sentence;
     const playable = next === "first" || next === "sitting";
     controls.hidden = !playable;
+    if (next !== "first") ownHelp.hidden = true;
     sit.textContent = next === "sitting" ? copy.page.sitting : copy.page.sitDown;
     sit.setAttribute("aria-busy", String(next === "sitting"));
     if (!playable) {
@@ -192,6 +215,9 @@ export const buildPage = (): PageHandle => {
   // A headset's browser is never a phone's, at any width (the lead's B8044 (7)): its windows can be made narrow,
   // and the game is played there. What a real headset's browser sends is UNKNOWN; the names are the tuning's.
   const isPhone = () => !headsetBrowser && (narrow.matches || touchOnly.matches);
+  // A headset's browser inside such a frame is told at once, in the page's one sentence; a desk has the small link,
+  // or on a host that serves nothing as a top page nothing new but a line in How to play.
+  if (own.kind !== "none" && headsetBrowser) sentences.first = own.kind === "link" ? copy.page.ownPageHeadset : copy.page.headsetNotHere;
   const fit = () => {
     if (state === "first" && isPhone()) set("phone");
     else if (state === "phone" && !isPhone()) set("first");

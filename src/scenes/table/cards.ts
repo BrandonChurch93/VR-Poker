@@ -1759,6 +1759,53 @@ export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: bool
 };
 
 /**
+ * A MAN TURNS HIS HELD CARDS FACE DOWN ON HIS OWN LINE (the lead's ask of Dec 15, 2026, 11:56 PM MT; script/moments.json,
+ * moment B8.m01: the player leans toward Vince's cards or closes a hand on them, Vince says B8.01, "Private.", and
+ * the line's act is "turns them face down"). The line's id and the seat that says it; tests/table.private.test.ts
+ * holds each row against the script's file.
+ */
+export const FACE_DOWN_LINES: Readonly<Record<string, SeatName>> = { "B8.01": "Vince" };
+/** A line as the talk has it in `world.talk.speaking`: what `stepFaceDownLines` reads of it. */
+export interface LineSaid {
+  lineId: string;
+  speaker: string;
+  startTick: number;
+  endTick: number;
+  cutTick?: number | null;
+}
+/**
+ * One tick of those lines. While the man says such a line (from its first tick to its end or its cut) the cards
+ * of his fan that no hand holds go face down into his row by `layFanOnItsWay`: over the way's own ticks from
+ * where each stands (a fan in the middle of its way up goes down from where it had got to), each in its own slot,
+ * the same five things, still his (`owner`, `data.seat`). MEASURED before this (seed 1987, preset hand.deal, a
+ * hand closing on his held fan): the closing told, the hand holding nothing, B8.01 said, and his five standing in
+ * his fan to the end. A turn of his that starts while he says it takes his row up in the game's step and it is
+ * laid again here in the same step, before any tick of the way: his cards stay down. After the line they come up
+ * as his row does: at his next turn (index.ts, turn_started). Nothing is made on a tick no such line is said.
+ */
+export const stepFaceDownLines = (things: ThingsSlice, speaking: readonly Readonly<LineSaid>[] | null | undefined, tick: number): void => {
+  if (!speaking || speaking.length === 0 || !Number.isFinite(tick)) return;
+  for (let i = 0; i < speaking.length; i++) {
+    const line = speaking[i];
+    if (!line) continue;
+    const seat = FACE_DOWN_LINES[line.lineId];
+    if (seat === undefined || line.speaker !== seat || !(line.startTick <= tick) || !(tick < line.endTick)) continue;
+    if (typeof line.cutTick === "number" && tick >= line.cutTick) continue;
+    let inFan = false;
+    for (const t of things.list) {
+      if (!t || t.kind !== "card" || t.data?.seat !== seat || spotOf(t) !== "fan") continue;
+      // A card of his a hand holds, or one a path moves, is left where it is: the whole fan waits for it.
+      if (t.heldBy !== null || t.data.path || t.where === "away") {
+        inFan = false;
+        break;
+      }
+      inFan = true;
+    }
+    if (inFan) layFanOnItsWay(things, seat, false, tick);
+  }
+};
+
+/**
  * SAL'S SHOW WAITS FOR HIS HAND (the men's ask, Dec 15, 2026: his performance "sal.action.show-his-cards.1" lays
  * his cards at its step 25 of 45, and the table laid them on the game's hand_shown, so played he would lift and
  * turn an empty hand). `layStep` is the puppet step of "show his cards" at which his cards lie face up in his

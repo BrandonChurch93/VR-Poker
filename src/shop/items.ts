@@ -246,6 +246,11 @@ export const applyItemUseAction = (
   switch (action.item) {
     case "lighter":
       if (action.kind === "flick") {
+        // IN THE BLAST IT DOES NOT LIGHT (kit/13-SHOP.md, section 5, the extinguisher: "A white blast that puts out
+        // the flare, the lighter, the cigar"; the sound's builder's ask of Dec 16, 2026 on the lead's B8267): a
+        // flick while the extinguisher is squeezed leaves it unlit, as the cigar is not lit while doused
+        // (src/shop/cigar.ts). No chance in it: a flick with no blast always lights (B8126).
+        if (recovery.room.extinguisherBlasting === true) return { events: [], sounds, notes: ["lighter_missed"] };
         recovery.room.lighterLit = true;
         return { events: [], sounds, notes: ["lighter_lit"] };
       }

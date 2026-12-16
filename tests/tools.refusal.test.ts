@@ -48,6 +48,19 @@ describe("a refused headset session", () => {
   });
   it("the game's sentence offers no address and no link of its own", () => {
     expect(copy.seated.noSession).not.toMatch(/https?:|www\.|<a\b/);
-    expect(readFileSync(new URL("../src/ui/page/page.ts", import.meta.url), "utf8")).not.toMatch(/window\.open|target: *"_blank"|target="_blank"/);
+    // The page has one way out, and it is not the refusal's: the link of the first view inside a frame
+    // that lets no headset in (src/ui/page/ownpage.ts, asked for on Dec 16). It is made once, it is in
+    // the panel, and the panel is not drawn for a seated visitor (tools/refusal.mjs reads no link there;
+    // tools/framed.mjs reads the link gone after Sit down).
+    const page = readFileSync(new URL("../src/ui/page/page.ts", import.meta.url), "utf8");
+    expect(page).not.toMatch(/window\.open|location\.(assign|replace)|location\.href *=/);
+    const out = page.match(/target: *"_blank"|target="_blank"/g) ?? [];
+    expect(out).toHaveLength(1);
+    expect(page).toMatch(/id: "own-page"[^\n]*target: "_blank"/);
+    expect(page).toMatch(/own\.kind === "link" \? \[ownOpen\] : \[\]/);
+    expect(page).toMatch(/if \(next !== "first"\) ownHelp\.hidden = true/);
+    const own = readFileSync(new URL("../src/ui/page/ownpage.ts", import.meta.url), "utf8");
+    expect(own.match(/\.open\(/g) ?? []).toHaveLength(1);
+    expect(own).not.toMatch(/location\.(assign|replace)|location\.href *=/);
   });
 });

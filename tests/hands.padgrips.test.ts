@@ -142,6 +142,7 @@ const CASES: [kind: string, core: string][] = [
   ["peanut", "peanut"],
   ["die", "dice"],
   ["cigar_cutter", "cigar cutter"],
+  ["cigar", "cigar"],
   ["bottle_opener", "bottle opener"],
   ["lighter", "lighter"],
 ];

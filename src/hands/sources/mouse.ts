@@ -10,7 +10,7 @@
 import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { carriedAt, gripFor, isFlatCore } from "../grips";
+import { carriedAt, chainGripFor, gripFor, isFlatCore } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -567,6 +567,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const ready = over && Math.hypot(shape.p[0] - rim[0], shape.p[2] - rim[2]) <= POUR_NEAR_M;
     return { at: [rim[0], rim[1], rim[2]], midY, over, ready };
   };
+  /**
+   * THE WAY BACK FROM A POUR (the lead's B8258: "stop afterflow on release without teleporting the bottle"). The key
+   * let go and the vessel stood up again, it is still over the glass it poured into: it goes back the way it came,
+   * across at the pour's height until its circle is off that glass's (seen from above), and only then is the glass
+   * forgotten and the hand comes down to the pointer's place. MEASURED before this (tests/table.mousepourback.test.ts
+   * names the rows): the glass was forgotten on the tick the lean came to 0, the place asked fell to the carry's
+   * height at once, and the whiskey bottle stood up to 28.1 mm inside his glass's solid for 13 ticks and clinked.
+   * True when nothing is left to come away from.
+   */
+  const pouredAway = (world: Readonly<World>, h: Hand): boolean => {
+    const shape = pourOver(world, h) ? held(world, h) : null;
+    const glass = shape && h.pourInto !== null ? port.shape(world, h.pourInto) : null;
+    if (!shape || !glass) return true;
+    return Math.hypot(shape.p[0] - glass.p[0], shape.p[2] - glass.p[2]) >= glass.radius + shape.radius;
+  };
   const carry = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
@@ -584,7 +599,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the middle of that glass's rim, however far the pointer has gone since
     const into = !onFelt && over === null && h.sendTo == null && !shape.flat ? pourOver(world, h) : null;
     if (into) {
-      if (!into.over) return carryPose(side, c, shape, [a[0], into.midY, a[2]], turn);
+      // (and back the same way: stood up again after the key was let go, across at that height until it is off the glass)
+      if (!into.over || (!h.tipping && h.tip <= 1e-6)) return carryPose(side, c, shape, [a[0], into.midY, a[2]], turn);
       return pourPose(side, c, shape, into.at, into.midY + shape.halfHeight, h.tip);
     }
     // tipped over the place the pointer is on (the key, poses.ts USE): what it leans past falls there
@@ -842,6 +858,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /** A vessel poured into a glass is carried with its foot this far over that glass's rim, and leans once its middle is within POUR_NEAR_M of the rim's across the felt. */
   const POUR_OVER_M = 0.03;
   const POUR_NEAR_M = 0.012;
+  /**
+   * A vessel tipped to pour stands up again this fast, radians a second, when its key is let go (the lead's B8258;
+   * the hands owner asked for about 270). It leans at USE.radPerSecond, 90 degrees a second, as before, and a thing
+   * tipped at his mouth comes back at that too. The table's flow follows the lean (pour.ts, POUR.riseRad), so what
+   * goes on leaving after the key is what the turn back to the lean that holds takes. MEASURED, real night, seed 2,
+   * the full whiskey bottle let go at 115 degrees over a glass: at 90 a second 24.7 ml more over 27 ticks, upright
+   * 84 ticks after; at 270, 10.2 ml over 11, upright after 37; at 360, 8.2 ml over 9, upright after 32, the largest
+   * turn 5.9 degrees a tick; at 480, 6.6 ml over 7, 7.8 degrees a tick. STATED: 360, the last step that buys 2 ml.
+   */
+  const POUR_BACK_RAD_PER_SECOND = (360 * Math.PI) / 180;
   /** A thing on the table that is not flat and whose half height is this or more is come down on from over it, metres. */
   const FROM_OVER_M = 0.02;
   /** A flat thing whose underside is this far or more over the felt lies on another thing; the least the hand comes over its grasp for it, metres. */
@@ -1077,11 +1103,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: off, ticks: ticks(TAP.backS), then: "free" as Mode },
     ]);
   };
-  /** The wrist that puts the pinch on a hanging handle: the hand comes up to it from below, its fingers up and ahead. */
+  /**
+   * The wrist that has a hanging handle in the hands' own grip of it (grips.ts, chainGripFor: the handle upright
+   * between the pads of the thumb and the forefinger), the fingers lying away from the shoulder as nearly as that
+   * grip lets them. It is the place the hands' system shows a hand that has the chain at (system.ts, the chain in
+   * the hand), so the clay hand does not leave the mouse's as it takes it. Before this the pinch point was put on
+   * the handle's axis, the fingers 60 degrees up: MEASURED, both pads inside the handle.
+   */
   const pullPose = (side: HandSide, one: Pull, downM = 0): HandPose => {
     const S = shoulderNow(side, c);
-    const q = qMul(qAxis([0, 1, 0], Math.atan2(-(one.p[0] - S[0]), -(one.p[2] - S[2]))), qAxis([1, 0, 0], PULL.upRad));
-    return { p: wristFor(q, pinchPointLocal(side), [one.p[0], one.p[1] - downM, one.p[2]]), q, pinch: 0, curl: CURLS.open };
+    const grip = chainGripFor(side);
+    const back = qConj(grip.thingInHand.q);
+    // (the way the fingers lie in the handle's own frame, and the turn about the cord that lays them away from the shoulder)
+    const lie = rot(back, [0, 0, -1]);
+    const q = qMul(qAxis([0, 1, 0], Math.atan2(one.p[0] - S[0], one.p[2] - S[2]) - Math.atan2(lie[0], lie[2])), back);
+    return { p: wristFor(q, grip.thingInHand.p, [one.p[0], one.p[1] - downM, one.p[2]]), q, pinch: 0, curl: CURLS.open };
   };
   /** One pull of a chain: to the handle, pinched, drawn down past the room's pull, let go; nothing is held. */
   const pull = (side: HandSide, one: Pull) => {
@@ -2159,10 +2195,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // the tip of the held thing follows its key: up while it is down and the hand carries, back when it is not
         const h = s[side];
         if (h.holds === null) h.tipping = false;
-        if (!h.tipping && h.tip <= 1e-6) h.pourInto = null;
+        // (the glass poured into is forgotten once the vessel is upright and off it: pouredAway)
+        if (!h.tipping && h.tip <= 1e-6 && h.pourInto !== null && pouredAway(world, h)) h.pourInto = null;
         // (poured into a glass, the vessel does not begin to lean before its mouth is over that glass)
         const to = h.tipping && h.mode === "carry" && (h.tip > 1e-6 || pourOver(world, h)?.ready !== false) ? USE.mostRad : 0;
-        h.tip = tidy(h.tip + clamp(to - h.tip, -USE.radPerSecond / hz, USE.radPerSecond / hz));
+        // (a vessel that pours stands up faster than it leans, POUR_BACK_RAD_PER_SECOND; one at his mouth comes back as it went)
+        const back = TURNS[h.turn] === "you" ? USE.radPerSecond : POUR_BACK_RAD_PER_SECOND;
+        h.tip = tidy(h.tip + clamp(to - h.tip, -back / hz, USE.radPerSecond / hz));
       }
       // a help press that waited for the hand: made now that the watch is up and the hand is free
       if (!s.watchUp) s.helpWaits = false;

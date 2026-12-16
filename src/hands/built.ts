@@ -41,7 +41,10 @@ export const builtHandPose = (world: Readonly<World>, side: HandSide): { wrist: 
   const hand = world.hands[side];
   const curl: FiveFingers = [clamp01(hand?.curl?.[0] ?? 0), clamp01(hand?.curl?.[1] ?? 0), clamp01(hand?.curl?.[2] ?? 0), clamp01(hand?.curl?.[3] ?? 0), clamp01(hand?.curl?.[4] ?? 0)];
   const around = world.hands.more?.[side]?.around;
-  return { wrist: hand?.wrist, pinch: clamp01(hand?.pinch ?? 0), curl, around: typeof around === "number" && Number.isFinite(around) ? clamp01(around) : 0 };
+  // (a hand that has the lamp's chain is drawn at its curls on the handle: its pinch, which the room reads, would close the two pads on each other through it; system.ts, the chain in the hand)
+  // (and a wrist on its way to the handle, or back from it, is drawn where system.ts says: the drawn wrist)
+  const shown = world.hands.more?.[side]?.shown;
+  return { wrist: shown && hand?.wrist ? { p: shown.p, q: shown.q } : hand?.wrist, pinch: world.hands.more?.[side]?.chain ? 0 : clamp01(hand?.pinch ?? 0), curl, around: typeof around === "number" && Number.isFinite(around) ? clamp01(around) : 0 };
 };
 
 /**

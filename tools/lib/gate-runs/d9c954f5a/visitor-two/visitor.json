@@ -1,0 +1,403 @@
+{
+ "what": "visitor",
+ "when": "Dec 15, 2026, 11:32 PM MT",
+ "commit": "d9c954f5a+changes",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "asked": "http://127.0.0.1:46305/?seed=1987",
+ "builtFrom": "this tree at d9c954f5a with changes not committed, built by `npm run -s build` in 24.2 s and served from this machine: not the live address",
+ "hand": 2,
+ "lineRadius": 0.16,
+ "commitSeconds": 1.2,
+ "httpStatus": 200,
+ "firstViewSeconds": 9.6,
+ "sitButton": {
+  "words": "Sit down",
+  "shown": true,
+  "disabled": false
+ },
+ "seatedSeconds": 22.9,
+ "downs": [
+  {
+   "clientXY": [
+    389,
+    588
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 3612
+  },
+  {
+   "clientXY": [
+    640,
+    701
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 5723
+  },
+  {
+   "clientXY": [
+    391,
+    591
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 6958
+  },
+  {
+   "clientXY": [
+    416,
+    623
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 7179
+  },
+  {
+   "clientXY": [
+    640,
+    701
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 8022
+  },
+  {
+   "clientXY": [
+    391,
+    596
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 10115
+  },
+  {
+   "clientXY": [
+    416,
+    628
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 11178
+  },
+  {
+   "clientXY": [
+    640,
+    701
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 12331
+  },
+  {
+   "clientXY": [
+    393,
+    600
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 12986
+  },
+  {
+   "clientXY": [
+    418,
+    631
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 13187
+  },
+  {
+   "clientXY": [
+    640,
+    701
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 13760
+  }
+ ],
+ "seed": 1987,
+ "standInsDrawn": {
+  "built": [
+   "sal",
+   "vince",
+   "donnie"
+  ],
+  "fellBack": [],
+  "flagged": 0,
+  "standIns": 212,
+  "registerKnown": true,
+  "continuing": true
+ },
+ "help": {
+  "opened": true,
+  "tick": 15626
+ },
+ "left": {
+  "nightOver": true,
+  "reason": "left",
+  "tick": 15848,
+  "sitDownShownAgain": true
+ },
+ "ticks": {
+  "from": 13,
+  "to": 15444
+ },
+ "money": {
+  "before": 800,
+  "after": 800,
+  "held": true
+ },
+ "showdown": {
+  "endedBy": "showdown",
+  "winners": [
+   "Donnie"
+  ],
+  "potStacks": 13,
+  "tie": null,
+  "shown": [
+   {
+    "seat": "Donnie",
+    "handKind": "two_pair",
+    "name": "two pair, sevens and threes"
+   },
+   {
+    "seat": "You",
+    "handKind": "high_card",
+    "name": "jack high"
+   },
+   {
+    "seat": "Sal",
+    "handKind": "pair",
+    "name": "pair of sixes"
+   }
+  ]
+ },
+ "keysPressed": [
+  "Space",
+  "Space",
+  "KeyF",
+  "KeyF",
+  "KeyF",
+  "Space",
+  "KeyF",
+  "KeyF",
+  "KeyF",
+  "KeyW",
+  "KeyH",
+  "KeyL"
+ ],
+ "moveKeysPressed": [],
+ "pageErrors": [],
+ "standInsDrawnAtEnd": {
+  "built": [
+   "sal",
+   "vince",
+   "donnie"
+  ],
+  "fellBack": [],
+  "flagged": 1,
+  "standIns": 212,
+  "registerKnown": true,
+  "continuing": true
+ },
+ "played": [
+  "ante",
+  "check",
+  "keep all five",
+  "call",
+  "show",
+  "ante",
+  "call",
+  "keep all five",
+  "call",
+  "show"
+ ],
+ "clip": {
+  "file": "out/work/visitor-two/hand.mp4",
+  "pictures": 69,
+  "everyTicks": 120,
+  "picturesASecond": 0.5
+ },
+ "passed": true,
+ "whole": true,
+ "steps": [
+  {
+   "tick": 3926,
+   "stage": "ante",
+   "did": "ante: 1 stack carried past the line (stack.You.14)",
+   "plan": "ante"
+  },
+  {
+   "tick": 4824,
+   "stage": "before_draw",
+   "did": "check: Space knocks on the felt",
+   "plan": "check"
+  },
+  {
+   "tick": 5929,
+   "stage": "draw",
+   "did": "keep all five: Space knocks with the free hand while the other holds the cards",
+   "plan": "keep all five"
+  },
+  {
+   "tick": 7473,
+   "stage": "after_draw",
+   "did": "call: 2 stacks carried past the line (stack.You.12, stack.You.13)",
+   "plan": "call"
+  },
+  {
+   "tick": 8416,
+   "stage": "showdown",
+   "did": "show: the cards turned face up with F and laid on the felt",
+   "plan": "show"
+  },
+  {
+   "tick": 10409,
+   "stage": "ante",
+   "did": "ante: 1 stack carried past the line (stack.You.10)",
+   "plan": "ante"
+  },
+  {
+   "tick": 11472,
+   "stage": "before_draw",
+   "did": "call: 1 stack carried past the line (stack.You.11)",
+   "plan": "call"
+  },
+  {
+   "tick": 12537,
+   "stage": "draw",
+   "did": "keep all five: Space knocks with the free hand while the other holds the cards",
+   "plan": "keep all five"
+  },
+  {
+   "tick": 13481,
+   "stage": "after_draw",
+   "did": "call: 2 stacks carried past the line (stack.You.8, stack.You.9)",
+   "plan": "call"
+  },
+  {
+   "tick": 14154,
+   "stage": "showdown",
+   "did": "show: the cards turned face up with F and laid on the felt",
+   "plan": "show"
+  },
+  {
+   "tick": 15444,
+   "stage": "ante",
+   "did": "the hand is over: hand 3 has started"
+  }
+ ],
+ "console": []
+}

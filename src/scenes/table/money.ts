@@ -174,6 +174,16 @@ const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: numbe
   return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: pileTurnOf(seat, pile) + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
 };
 
+/**
+ * Where the next stack that comes to a seat's piles goes, and in which pile: the `n`-th of one move (as `potTo`
+ * counts them). For money that changes seats outside the pot (owed.ts).
+ */
+export const nextPilePlace = (things: ThingsSlice, seat: SeatName, n: number): { pile: number; at: Flat; yaw: number } => {
+  const pile = nextPile(things, seat);
+  const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
+  return { pile, at: spot.at, yaw: spot.yaw };
+};
+
 /** Sets a seat's money down at T's places: the stacks in two piles, the rolls standing beside them. */
 export const makeMoney = (things: ThingsSlice, seat: SeatName, stacks: number, rolls: number) => {
   for (let n = 0; n < stacks; n++) {
@@ -247,12 +257,107 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
 export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
   const loose = () => moneyOf(things, seat).filter((t) => t.kind === "stack");
   while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) breakRoll(things, seat, tick, clock);
-  if (loose().length < stacks) bringStacks(things, seat, seat, stacks - loose().length, tick, clock);
-  // From the top of the piles down: the highest first.
-  const take = loose().sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
+  // What he has too few of he pulls out, as before; the game's own top up of this step is in the world already.
+  const pulled = loose().length < stacks ? bringStacks(things, seat, seat, stacks - loose().length, tick, clock) : [];
+  // A PUSH TAKES WHAT LIES, AND AFTER A TOP UP WHAT THE TOP UP LAID (the lead's B8233 and B8244, Dec 15, 2026).
+  // Until this it took the highest of all his stacks, and one not yet on his pile is the highest: at his hold
+  // point. MEASURED before, a made world, 15 stacks lying and a top up of 20 with an ante of 4 on one step: the
+  // ante took the top up's first four where they were made, so they went from the top up's hand to the pot and
+  // the ante's own clip pushed nothing; and (the joiner's 71881adb205b, night.later of seed 1987) a stack
+  // thrown at Vince and going down to his pile was taken by his ante 35 ticks before it lay there.
+  //   - With no top up of his under way: from the top of the stacks that LIE, the highest first; one on its
+  //     way (`onItsWay`) only when too few lie, and those at once from where they are, as before.
+  //   - With a top up of his under way (`toppingUp`): the top of his piles as they WILL lie, which is the top
+  //     up's last stacks first and then what lies, the highest first. Each is the pot's from this tick (its
+  //     spot, its owner, the counts) and goes to the pot when the top up is over (`stepPotWaits`): it is laid
+  //     on his pile with the top up and pushed from there by the push's own hand.
+  const waits = toppingUp(things, seat, tick);
+  const take = loose()
+    .sort((a, b) => {
+      const ar = pulled.includes(a) ? 2 : onItsWay(a) ? (waits ? 0 : 3) : 1;
+      const br = pulled.includes(b) ? 2 : onItsWay(b) ? (waits ? 0 : 3) : 1;
+      if (ar !== br) return ar - br;
+      if (ar === 0) return Number(b.data.pathT0) - Number(a.data.pathT0) || (a.id < b.id ? 1 : -1);
+      return b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1);
+    })
+    .slice(0, stacks);
+  if (waits) {
+    take.forEach((t, n) => {
+      t.data.spot = "pot";
+      t.data.pile = -1;
+      t.owner = null;
+      t.data.potWait = by ? by.kind : "";
+      t.data.potSeat = by ? by.seat : seat;
+      t.data.potNth = n;
+      t.data.potOf = take.length;
+    });
+    return take;
+  }
   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
   if (by) stampTop(take);
   return take;
+};
+
+/** Is a stack of his not lying yet: on a way (out of his hand, going down to his pile) or in a hand. */
+const onItsWay = (t: Readonly<Thing>): boolean => t.data.path === true || t.where !== "table" || t.heldBy !== null;
+
+/**
+ * Is a top up of this seat's under way: a stack of it is on its way in the world, or its man is still in the
+ * action he pulled it out with (the stamp has no cut and the action's end, `mvUntil`, is not reached). Things
+ * alone are read; with no man built the stamp has no action and the way alone says it.
+ */
+export const toppingUp = (things: ThingsSlice, seat: SeatName, tick: number): boolean => {
+  for (const t of things.list) {
+    if (!t || t.kind !== "stack" || !t.data || t.data.mvKind !== "top_up" || t.data.mvSeat !== seat || t.where === "away") continue;
+    if (t.data.path === true) return true;
+    if (typeof t.data.mvSince === "number" && t.data.mvCut === null && typeof t.data.mvUntil === "number" && tick < t.data.mvUntil) return true;
+  }
+  return false;
+};
+
+const forgetPotWait = (t: Thing) => {
+  delete t.data.potWait;
+  delete t.data.potSeat;
+  delete t.data.potNth;
+  delete t.data.potOf;
+};
+
+/**
+ * Each tick, before the tick's stamps are read (`stampMen`): the stacks a push took while its seat's top up was
+ * under way (`data.potWait`, the push's kind; `potSeat`, `potNth`, `potOf`) go to the pot on the first tick the
+ * top up is over, all of one seat's on one tick, in the push's order, with the push's stamp written on that
+ * tick: a push like any other of stacks that lie. One that is no longer the pot's (the pot went to its winner
+ * meanwhile), is in a hand or is away waits for nothing more. A tick with none waiting writes nothing.
+ */
+export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {
+  let go: Thing[] | null = null;
+  let held: unknown = null;
+  for (const t of things.list) {
+    if (!t || !t.data || typeof t.data.potWait !== "string") continue;
+    if (t.data.spot !== "pot" || t.where === "away" || t.heldBy !== null) {
+      forgetPotWait(t);
+      continue;
+    }
+    const seat = t.data.potSeat;
+    if (seat === held) continue;
+    if (go && go[0]!.data.potSeat !== seat) continue;
+    if (!go && toppingUp(things, seat as SeatName, tick)) {
+      held = seat;
+      continue;
+    }
+    (go ??= []).push(t);
+  }
+  if (!go) return;
+  go.sort((a, b) => Number(a.data.potNth) - Number(b.data.potNth));
+  const kind = String(go[0]!.data.potWait);
+  const seat = go[0]!.data.potSeat as MoveBy["seat"];
+  go.forEach((t, n) => {
+    forgetPotWait(t);
+    // It is counted as the pot's already: its heap place is the next after those sent, itself not among them.
+    t.data.spot = "pile";
+    toPot(things, t, tick, clock, n * 3, kind ? { seat, kind: kind as MoveBy["kind"], nth: n, of: go!.length } : undefined);
+  });
+  if (kind) stampTop(go);
 };
 
 /** A piece of the pot lies at a heap place, or is on its way to one, when it is this near the place across the felt. */

@@ -19,10 +19,10 @@
 // and with its own spin; set down or sent to a place, the second beside it. A die of another pair is never taken along.
 import type { HandSide, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { hyp2, hyp3 } from "./hyp";
-import { qAxis, qMul, qTurn, qUnit } from "./kinds";
+import { qAxis, qMul, qTurn, qUnit, yawOf } from "./kinds";
 import { dieFaceOf, dieSnap } from "./dieface";
-import { letFly, sanitizeSpin, wake } from "./things";
-import { releaseTo } from "./queries";
+import { groundAt, letFly, sanitizeSpin, wake } from "./things";
+import { freePlaceNear, releaseTo } from "./queries";
 
 export const DICE = {
   /** The pair's other die is taken along when its middle is this near the taken die's (level), metres. */
@@ -152,9 +152,34 @@ export const dieLetGo = (things: ThingsSlice, id: string, mate: Thing | null, se
     mate.data.throwTick = tick;
     return;
   }
-  // Set down or sent: the second goes to the place beside the first's, or falls where the hand has it.
-  const at: [number, number] = sent ? [sent[0] + DICE.besideM + 0.005, sent[1]] : [mate.p[0], mate.p[2]];
-  if (sent && releaseTo(things, mate.id, at)) return;
+  // Set down or sent: the second goes to a free place beside the first's, or falls where the hand has it.
+  // A PLACE OF ITS OWN (Dec 16, 2026). The place a hand is told for a die (freePlaceNear) is free for that die:
+  // the one held beside it came down 17 mm on, in whatever stood there, and was pushed out of it onto the first.
+  // MEASURED (tests/table.answertaken on stage 2a63d7962f, each of four seeds): 3 of 61 answered places, the
+  // first die moved up to 8.8 mm and lay over the second's outline, 7.3 mm between their middles. Now the
+  // second is asked its own place: where the hand has it (or beside the place sent to) when that is free,
+  // else the nearest free one of the eight about the first's place; with none free, as before.
+  const home: [number, number] = sent ? (freePlaceNear(things, id, sent) ?? [sent[0], sent[1]]) : [t.p[0], t.p[2]];
+  const first: [number, number] = sent ? [home[0] + DICE.besideM + 0.005, home[1]] : [mate.p[0], mate.p[2]];
+  const freeAt = (at: readonly [number, number]): boolean => {
+    const a = freePlaceNear(things, mate.id, at);
+    return a !== null && hyp2(a[0] - at[0], a[1] - at[1]) < 0.0005;
+  };
+  let place: [number, number] | null = freeAt(first) ? first : null;
+  if (!place && groundAt(home[0], home[1]).name === "felt") {
+    const yaw = sent ? 0 : yawOf(t.q);
+    const c = Math.cos(yaw);
+    const sn = Math.sin(yaw);
+    const d = DICE.besideM + 0.005;
+    for (const [ax, az] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]] as const) {
+      const at: [number, number] = [home[0] + (ax * c + az * sn) * d, home[1] + (-ax * sn + az * c) * d];
+      if (!freeAt(at)) continue;
+      place = at;
+      break;
+    }
+  }
+  if (place && (sent || place !== first) && releaseTo(things, mate.id, place)) return;
+  if (sent && !place && releaseTo(things, mate.id, first)) return;
   letFly(mate, [v[0], v[1], v[2]]);
 };
 

@@ -2,7 +2,7 @@
 // page's own state. kit/09-QA-GAUNTLET.md, row 3: "One whole hand by mouse hands".
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper of the tools
-import { planOf, takenOf, cuesOf, cueLines, cueThingOf, CUE_THINGS, looseStacks, pixelOf, moneyHeld, MOVES, SWAP_SLOTS, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "../tools/lib/visitor-plan.mjs";
+import { planOf, takenOf, cuesOf, cueLines, cueThingOf, CUE_THINGS, looseStacks, insideBox, pixelOf, moneyHeld, MOVES, SWAP_SLOTS, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "../tools/lib/visitor-plan.mjs";
 import { LINE } from "../src/scenes/table/layout";
 
 const R = LINE.radius;
@@ -27,6 +27,20 @@ describe("the visitor's plan", () => {
   });
   it("a stack already past the line is not loose", () => {
     expect(looseStacks([...mine, thing("stack.You.4", 0.03, 0.08)], R)).not.toContain("stack.You.4");
+  });
+  it("his stacks are the ones the state says he owns: one named after him in a man's pile is not his, one won from a man is", () => {
+    const lost = { id: "stack.You.9", p: [0.33, 0.75, 0.08], owner: "Donnie" };
+    const won = { id: "stack.Donnie.3", p: [-0.3, 0.75, 0.3], owner: "You" };
+    const own = { id: "stack.You.1", p: [-0.27, 0.743, 0.346], owner: "You" };
+    expect(looseStacks([lost, won, own], R)).toEqual(["stack.Donnie.3", "stack.You.1"]);
+  });
+  it("a pixel is inside the picture's box only within its edges: a place under a 720 high picture is no place to press", () => {
+    const box = { left: 0, top: 0, width: 1280, height: 720 };
+    expect(insideBox([712, 688], box)).toBe(true);
+    expect(insideBox([718, 725], box)).toBe(false);
+    expect(insideBox([395, 727], box)).toBe(false);
+    expect(insideBox([-1, 300], box)).toBe(false);
+    expect(insideBox([640, 719], box)).toBe(false);
   });
   it("checks with a knock where nothing is bet, calls with the stacks it costs where something is", () => {
     expect(ask("turn", { stage: "bet", toCallStacks: 0 })).toEqual({ do: "knock", why: "check" });

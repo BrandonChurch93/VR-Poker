@@ -264,7 +264,7 @@ export const realTablePort = (): TablePort => {
       const room = (world as { room?: World["room"] }).room;
       if (!room?.lamp) return [];
       const T = roomTiming.lamp;
-      return [{ id: CHAIN_THING, p: lampPlaces(room).handle, grabM: T.grabM, pinchOn: T.pinchOn, pullM: T.pullM }];
+      return [{ id: CHAIN_THING, p: lampPlaces(room).handle, grabM: T.grabM, pinchOn: T.pinchOn, pullM: T.pullM, pinchOff: T.pinchOff, maxPullM: T.maxPullM, heldBy: room.lamp.chainHeldBy ?? null }];
     },
     pastTheLine: (world): PastTheLine => {
       const money: PastTheLine["money"] = [];

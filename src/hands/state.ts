@@ -1,6 +1,6 @@
 // What the hands keep in their own slice of the world besides the contract's fields (src/core/world.ts,
 // HandsSlice.more). Plain data only: a take writes it down and state() returns it.
-import type { HandSide, Pose, Vec3, FiveFingers } from "../core/world";
+import type { HandSide, Pose, Quat, Vec3, FiveFingers } from "../core/world";
 
 /** One hand's own working state. */
 /** The parts of a man a hand can be held back by. `hair` is the crown of his head, whether or not hair grows on it. */
@@ -110,6 +110,17 @@ export interface HandMore {
   cardsTap: { tick: number; surfaceY: number; cards: { id: string; x: number; z: number }[] } | null;
   /** What the last whole step of this hand was given (the wrist is `real`): and whether that step left the hand exactly as it found it (`settled`). A tick that gives a settled, empty hand the same again changes nothing and is skipped. */
   seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean };
+  /**
+   * THE LAMP'S CHAIN IN THIS HAND (system.ts): the pull it has (TablePort.pulls, by id), the hand's turn as it holds
+   * the handle upright in the grip, the real wrist's height and the handle's as it took it, the tick it took it and
+   * the curls it then showed. Left out: it has none.
+   */
+  chain?: { id: string; q: Quat; realY: number; restY: number; since: number; from: FiveFingers };
+  /**
+   * THE WRIST AS IT IS DRAWN while it is on its way to the wrist of the hand's own row (system.ts, the drawn wrist):
+   * where it is drawn on this tick, and the tick it set out. Left out: the hand is drawn at its own wrist.
+   */
+  shown?: { p: Vec3; q: Quat; since: number };
 }
 /** The watch on the left wrist and its help. */
 export interface WatchMore {
