@@ -23,7 +23,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type ThingHappening, type Vec3, type World } from "../src/core/world";
 import { handsTuning } from "../src/hands/tuning";
 import { HAND, KNOCK, TABLE, system as tableSystem } from "../src/scenes/table";
-import { createSoundSystem } from "../src/sound/system";
+import { createSoundSystem, landingStepOf } from "../src/sound/system";
 import { HAND_KNOCK } from "../src/sound/things";
 
 const clock = clockNumbers();
@@ -141,23 +141,35 @@ describe("the player's knuckles on the table", () => {
       strike(n, 1.5);
       const struck = n.knocks[0]!.tick;
       lift(n);
-      // A man's knock in the same ticks sounds at his seat.
+      // A man's knock in the same ticks sounds at his seat. His CHECK is heard where the hand drawn of him lands
+      // (the lead's B9146, Dec 16, 2026; stepKnock of src/sound/system.ts, tests/sound.checkknock.test.ts): his
+      // `knock` is set here as the men's engine takes it up, the tick after, and the row is on its landing step.
+      // His keeping all five (no card asked) is not held and sounds on its tick, as before.
       const sal = n.tick;
       n.says = [said("Sal")];
       n.step(1);
+      const STEP = Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz));
+      if (said === check) Object.assign(n.world.men.Sal, { action: "knock", variant: 0, actionSince: n.tick, actionUntil: n.tick + 10 * STEP });
+      const salHeard = said === check ? sal + 1 + landingStepOf("sal.action.check.1")! * STEP : sal;
+      /** The rows asked for that are due by the last tick stepped, in the order they are written. */
+      const due = (...rows: [number, string][]) => rows.filter(([tick]) => tick < n.tick).sort((a, b) => a[0] - b[0]).map(([tick, source]) => `${tick} ${source}`);
       // The player's move goes out when his hand has come up: at the far end of the window, still the same knock.
       while (n.tick < struck + MOVE) n.step(1);
       expect(n.tick).toBe(struck + MOVE);
       n.says = [said("You")];
       n.step(1);
-      expect(n.plays().map((p) => `${p.tick} ${p.source}`)).toEqual([`${struck} null`, `${sal} seat:Sal`]);
+      expect(n.plays().map((p) => `${p.tick} ${p.source}`)).toEqual(due([struck, "null"], [salHeard, "seat:Sal"]));
       // Later than the window it is a knock of its own (a key, a script): at his seat.
       n.step(1);
       const later = n.tick;
       expect(later).toBe(struck + MOVE + 2);
       n.says = [said("You")];
       n.step(1);
-      expect(n.plays().map((p) => `${p.tick} ${p.source}`)).toEqual([`${struck} null`, `${sal} seat:Sal`, `${later} seat:You`]);
+      expect(n.plays().map((p) => `${p.tick} ${p.source}`)).toEqual(due([struck, "null"], [salHeard, "seat:Sal"], [later, "seat:You"]));
+      // To the end of his knock: the three rows, his one at his seat among them, and no more.
+      n.step(12 * STEP);
+      expect(n.tick).toBeGreaterThan(salHeard);
+      expect(n.plays().map((p) => `${p.tick} ${p.source}`)).toEqual([[struck, "null"], [salHeard, "seat:Sal"], [later, "seat:You"]].sort((a, b) => Number(a[0]) - Number(b[0])).map(([tick, source]) => `${tick} ${source}`));
     }
     // With no hand in it at all: at his seat, on the game's tick.
     const n = night(true);

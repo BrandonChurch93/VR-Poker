@@ -31,6 +31,10 @@ import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { hasGiver } from "../scenes/table/handsteps";
 import { beatOfFileMark, performanceAt, TELL_ACTION, TELL_PERFORMANCE, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
 import puffSteps from "../scenes/sal/built/puff.json";
+import salSteps from "../scenes/sal/built/seconds.json";
+import { FILE_NAMES as DONNIE_NAMES, performanceAt as donnieDrawnAt } from "../scenes/donnie/built/played";
+import { FILE_NAMES as VINCE_NAMES, performanceAt as vinceDrawnAt } from "../scenes/vince/built/played";
+import { TABLE_NEAR_ROWS } from "../scenes/men/tableguard.near";
 import { config as showcase } from "../core/config";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
@@ -392,8 +396,95 @@ export const stepRake = (world: World, ctx: Ctx): SoundEvent | null => {
   return s ? (sounding(world, ctx, s) ?? out) : out;
 };
 
+// ---- a man's check, heard where the hand that is drawn lands (Dec 16, 2026; the lead's B9125, B9142, B9146) ----
+// The game says a man's check (`move`, "check") on one tick; his action `knock` starts within a puppet step of it and
+// the body drawn for it brings the knuckles down some steps on. MEASURED, night.first of seed 2: the row written on
+// the `move` came before the hand was down, every check. The puppet's `knock` mark is not the drawn hand's either
+// (Donnie's check.2 is down on step 6, the mark is at 11.5): it is not read here. The row waits, as the shuffle's and
+// the pot's do, for THE BODY THAT IS DRAWN: the performance his own `performanceAt` gives on the tick, and the first
+// step of it on which the men's table guard has the hand within its 12 mm of the top after a step further off
+// (src/scenes/men/tableguard.near.ts, made by the men's tool from the body's file). Written once:
+//   his check's performance drawn, on or past that step   that tick (the piece holds both raps)
+//   his `knock` cut or ended before it, or never begun    NO ROW: a hand that never reached the table is not heard
+// Sal's check has no row of the guard (he is the built man): his body's own record names the pose, `rap_down`, first
+// held on step 7 of sal.action.check.1 (src/scenes/sal/built/record.seated.film.json, actions.performances; STATED by
+// the men's builder, Dec 16, 1:33 PM MT). The number stands below and tests/sound.checkknock.test.ts holds it equal
+// to the record. Held so: the three men, in a night with a clock. The player's check and a made seat's sound on the
+// move, as they did (HAND_KNOCK).
+
+/** Sal's performances that rap the table as a check, each with the first step his record holds the pose `rap_down` on. */
+export const SAL_RAP_DOWN: Readonly<Record<string, number>> = { "sal.action.check.1": 7 };
+
+/** The first step of a performance on which a hand comes down on the table's top (within the guard's 12 mm after a step further off); null: none known. */
+export const landingStepOf = (name: string): number | null => {
+  if (Object.hasOwn(SAL_RAP_DOWN, name)) return SAL_RAP_DOWN[name]!;
+  const rows = Object.hasOwn(TABLE_NEAR_ROWS, name) ? (TABLE_NEAR_ROWS as Readonly<Record<string, Readonly<Record<string, readonly (readonly number[] | null)[]>>>>)[name]! : null;
+  if (!rows) return null;
+  let first: number | null = null;
+  for (const steps of Object.values(rows)) {
+    const at = steps.findIndex((near, step) => step > 0 && !!near && !steps[step - 1]);
+    if (at > 0 && (first === null || at < first)) first = at;
+  }
+  return first;
+};
+/** The men whose check waits for the drawn hand: each man's own reader of what is drawn of him, and his check's performances. */
+export const CHECK_DRAWN: Readonly<Record<string, { at: (s: Readonly<World["men"]["Sal"]>, tick: number, k: number, names: ReadonlySet<string>) => { name: string; step: number }; names: ReadonlySet<string>; clip: RegExp }>> = {
+  Sal: { at: performanceAt, names: new Set(Object.keys(salSteps.steps)), clip: /^sal\.action\.check\.\d+$/ },
+  Vince: { at: vinceDrawnAt, names: VINCE_NAMES, clip: /^vince\.action\.check\.\d+$/ },
+  Donnie: { at: donnieDrawnAt, names: DONNIE_NAMES, clip: /^donnie\.action\.check\.\d+$/ },
+};
+/** The puppet step in ticks of this night's clock; 0 where the night has none (a made world: nothing is drawn). */
+const stepTicksOf = (ctx: Ctx): number => (ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : 0);
+
+/** The checks of men that were said and are not yet sounded, by seat, and the tick each was said; by the log. */
+const knockSaid = new WeakMap<object, Map<string, { tick: number; e: GameEvent }>>();
+
+/** Called once a tick, after the men have stepped. Returns the rows it wrote. */
+export const stepKnock = (world: World, ctx: Ctx): SoundEvent[] => {
+  const out: SoundEvent[] = [];
+  const waits = knockSaid.get(world.sound.events);
+  if (!waits?.size) return out;
+  const k = stepTicksOf(ctx);
+  for (const [seat, said] of [...waits]) {
+    const man = world.men?.[seat as (typeof MEN)[number]];
+    const drawn = CHECK_DRAWN[seat];
+    // A clock gone back under a waiting check (the log of another night), or no man there now: dropped.
+    if (world.tick < said.tick || !man || !drawn || k <= 0) {
+      waits.delete(seat);
+      continue;
+    }
+    if (man.action !== "knock" || man.actionSince < said.tick - k || world.tick >= man.actionUntil) {
+      // One puppet step for his `knock` to begin; after it, or cut, his hand never came down: no row.
+      if (world.tick > said.tick + k) waits.delete(seat);
+      continue;
+    }
+    const now = drawn.at(man, world.tick, k, drawn.names);
+    if (!drawn.clip.test(now.name)) continue;
+    const lands = landingStepOf(now.name);
+    if (lands === null) {
+      waits.delete(seat);
+      continue;
+    }
+    if (now.step < lands) continue;
+    waits.delete(seat);
+    const s = soundOfHappening(said.e);
+    const row = s ? sounding(world, ctx, s) : null;
+    if (row) out.push(row);
+  }
+  return out;
+};
+
 const stepGame = (world: World, ctx: Ctx) => {
   for (const e of world.game.happenings) {
+    // A man's check waits for the hand that is drawn (stepKnock, above). One wait a seat: a second check of his
+    // before the first hand came down takes its place (the first never landed).
+    if (e.kind === "move" && e.move === "check" && Object.hasOwn(CHECK_DRAWN, e.seat) && world.men?.[e.seat as (typeof MEN)[number]] && stepTicksOf(ctx) > 0) {
+      const log = world.sound.events;
+      const waits = knockSaid.get(log) ?? new Map<string, { tick: number; e: GameEvent }>();
+      waits.set(e.seat, { tick: world.tick, e });
+      knockSaid.set(log, waits);
+      continue;
+    }
     // The shuffle's sound waits for Sal's hands (stepShuffle, above).
     if (e.kind === "shuffle_started") continue;
     // The pot's sound waits for the hand that moves it (stepRake, above).
@@ -408,6 +499,7 @@ const stepGame = (world: World, ctx: Ctx) => {
   }
   stepShuffle(world, ctx);
   stepRake(world, ctx);
+  stepKnock(world, ctx);
 };
 
 // ---- a business's mark (the lead's mail B4173 (7), Dec 8, 2026) ----
