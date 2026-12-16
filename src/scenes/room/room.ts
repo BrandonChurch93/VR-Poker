@@ -649,9 +649,50 @@ const stepSmoke = (world: World, tick: number, ctx: Ctx): void => {
   s.nightThick = clamp(Math.max(byTime, byHand), 0, 1, 0);
 };
 
+export interface PlayerCigarState {
+  readonly thing: string;
+  readonly cut: boolean;
+  readonly lit: boolean;
+  readonly litTick: number | null;
+  readonly drawTick: number | null;
+}
+
+/**
+ * World-space ember tip of the player's own cigar, or null when no player cigar is lit.
+ * Reads optional world.shop.cigar ({ thing, cut, lit, litTick, drawTick } | null, B8064)
+ * and follows that exact thing in world.things.list.
+ */
+export const playerLitCigarTip = (world: Readonly<World>): Vec3 | null => {
+  const cigar = (world.shop as { readonly cigar?: PlayerCigarState | null } | undefined)?.cigar;
+  if (!cigar || !cigar.lit || !cigar.thing) return null;
+  const list = world.things?.list;
+  if (!list) return null;
+  const thing = list.find((t) => t.id === cigar.thing);
+  if (!thing || thing.where === "away") return null;
+  const p = thing.p;
+  if (!isFiniteVec3(p)) return null;
+  const q = thing.q;
+  if (q && Number.isFinite(q[0]) && Number.isFinite(q[1]) && Number.isFinite(q[2]) && Number.isFinite(q[3])) {
+    const [qx, qy, qz, qw] = q;
+    const oz = 0.065;
+    const dx = 2 * (qx * qz + qw * qy) * oz;
+    const dy = 2 * (qy * qz - qw * qx) * oz;
+    const dz = (1 - 2 * (qx * qx + qy * qy)) * oz;
+    return [p[0] + dx, p[1] + dy, p[2] + dz];
+  }
+  return [p[0], p[1], p[2] + 0.065];
+};
+
+const dimmedAtNightEnd = new WeakSet<World>();
+
 const resetTransientOnNightStart = (world: World): void => {
   const r = world.room;
   const l = r.lamp;
+  if (dimmedAtNightEnd.delete(world)) {
+    l.on = true;
+    l.level = 1;
+    l.changedAt = -1;
+  }
   l.swing = 0;
   l.swingSpeed = 0;
   l.swingZ = 0;
@@ -671,8 +712,17 @@ const resetTransientOnNightStart = (world: World): void => {
 /** Steps world.room from the state at `tick` to the state at `tick + 1`. */
 export const stepRoom = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: RoomRows = "seen"): void => {
   const safeTick = safeTickOf(tick);
-  if (world.game?.happenings?.some((e) => e.kind === "night_started")) {
+  const happenings = world.game?.happenings;
+  if (happenings?.some((e) => e.kind === "night_started")) {
     resetTransientOnNightStart(world);
+  }
+  // End of night (kit/02-SUBJECT.md): the lamp goes down smoothly without a fake chain pull.
+  if (happenings?.some((e) => e.kind === "night_ended")) {
+    dimmedAtNightEnd.add(world);
+    if (world.room.lamp.on) {
+      world.room.lamp.on = false;
+      world.room.lamp.changedAt = safeTick;
+    }
   }
   stepFan(world, ctx, rows);
   stepLamp(world, inputs, safeTick, ctx, rows);
