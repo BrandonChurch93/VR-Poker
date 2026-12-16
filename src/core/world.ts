@@ -102,6 +102,8 @@ export interface GameSlice {
   happeningsBefore: number;
   /** The tick the present wait began on (for nudges and the keys hold). */
   waitingSince: number;
+  /** Earliest scheduled move. Null when waiting for an unscheduled input, absent on older takes. */
+  nextStepTick?: number | null;
   /** Goes up by one each time the thing waited for changes: tells a new wait from the same one. */
   stepNumber: number;
   /** True once the night is over and its last line has been said: nothing more will happen. */

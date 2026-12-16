@@ -75,6 +75,9 @@ export interface Night {
   /** What the table waits for now and from whom, and the tick that wait began on. */
   pending(): Step | null;
   readonly waitingSince: number;
+  /** Earliest scheduled attempt at the pending move. A gate may defer it.
+   * A human turn has no scheduled move; never expose the previous actor's time. */
+  readonly nextStepTick: number | null;
   /** A number that goes up each time the thing waited for changes. */
   readonly stepNumber: number;
   /** Steps one tick. `given` are the player's moves that commit on this tick (only read when the night has no player of its own). */
@@ -421,6 +424,11 @@ export const createNight = (options: NightOptions = {}): Night => {
     pending: () => step,
     get waitingSince() {
       return stepCameTick;
+    },
+    get nextStepTick() {
+      if (game.over || !step) return null;
+      if (step.actor !== "You" || player) return dueTick;
+      return step.what === "stake_keys" ? stepCameTick + ticksOf(n, n.keysHoldSeconds) : null;
     },
     get stepNumber() {
       return stepNumber;
