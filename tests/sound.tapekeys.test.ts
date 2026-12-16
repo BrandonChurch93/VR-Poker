@@ -11,11 +11,15 @@
 //                the radio's piece stops and none begins while the tape plays;
 //   stop, eject  the tape and the hiss stop by their keys (B3535 (3): a loop is one voice with a key and a stop
 //                row); a piece of the radio begins again;
-//   tape.load    "a cassette goes in": NEVER on the first play, on stop or on eject. On the play that follows an
-//                eject it may be asked once (the reseat the shop is building); it is not asked twice.
+//   tape.load    "a cassette goes in": NEVER on the first play, on a play after stop, on stop or on eject. On the
+//                play that follows an eject (the door stands open, the tape still in it; src/shop/items.ts, the
+//                shop's c4f236f8) it is asked ONCE, at the boombox, on the key's own tick. In a tree whose shop
+//                does not name tape.load yet the count is 0: the test reads which tree it is in and holds the
+//                exact count of each.
 // tape.load ships NO FILE (audio/records/tape.load.md: two takes, both failed "one sound, no hole"; no third, no
 // rejected take restored): a row of it is written and the player starts nothing (tests/livesound.held.test.ts).
 // Asserted by ticks; no wall time. A real headset is UNKNOWN.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -25,7 +29,10 @@ import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { BOOM_KEYS, keyUnder, type BoomKey } from "../src/shop/boomkeys";
 import { indexTipOf } from "../src/shop/touch";
+import { createSound, SOUND } from "../src/sound/index";
 import { RADIO_KEY } from "../src/sound/system";
+import { FakeAudio, FakeSource, settle } from "../src/sound/testing/fake-audio";
+import { madeUpSite } from "../src/sound/testing/night";
 
 const turn = (q: Quat, v: Vec3): Vec3 => {
   const [x, y, z, w] = q;
@@ -45,6 +52,9 @@ const between = (a: Vec3, b: Vec3): Quat => {
 };
 /** A fingertip's middle resting on a key's top, in the boombox's own space. */
 const tipOn = (key: BoomKey): Vec3 => [BOOM_KEYS.x[key], BOOM_KEYS.topY + BOOM_KEYS.upM + HAND.tipRadius, BOOM_KEYS.z];
+
+/** The rows of the play after eject, as the night wrote them: the key's sound and the cassette's. */
+let reseated: { clunk: SoundEvent; load: SoundEvent | null } | null = null;
 
 describe("the tape player's keys under a fingertip, in the night's sound log", () => {
   it("play, stop, play, eject, play: one tape.buttons a press at the boombox; the tape and its hiss begin and stop by their keys; the radio is down while the tape plays and back after; tape.load never on the first play, stop or eject", () => {
@@ -161,14 +171,57 @@ describe("the tape player's keys under a fingertip, in the night's sound log", (
     expect(presses[0].rows.filter((e) => e.id === "tape.load"), "the first play: no tape.load").toEqual([]);
     expect(presses[2].rows.filter((e) => e.id === "tape.load"), "play after stop (the door was never opened): no tape.load").toEqual([]);
     const reseat = presses[4].rows.filter((e) => e.id === "tape.load");
-    expect(reseat.length, "play after eject: tape.load once at the most").toBeLessThanOrEqual(1);
+    // The shop's reseat is in this tree when its boombox row names the sound (src/shop/items.ts): then once, else never.
+    const built = /id: "tape\.load"/.test(readFileSync("src/shop/items.ts", "utf8"));
+    expect(reseat.length, `play after eject: tape.load ${built ? "once (the reseat)" : "never (no reseat in this tree's shop)"}`).toBe(built ? 1 : 0);
     for (const e of reseat) {
       expect(e.action).toBe("play");
+      expect(e.tick, "on the play key's own tick").toBe(presses[4].rows.find((r) => r.id === "tape.buttons")!.tick);
       expect(len(sub(e.at as Vec3, place)), "the cassette sounds at the boombox").toBeLessThan(0.3);
+    }
+    if (built) {
+      // The mix log's own words for the row: a sound of the boombox, as the key's row beside it, played once, no loop, no key.
+      const clunk = presses[4].rows.find((r) => r.id === "tape.buttons")!;
+      expect({ kind: reseat[0].kind, source: reseat[0].source, at: reseat[0].at, loop: reseat[0].loop, key: reseat[0].key }).toEqual({ kind: "sound", source: clunk.source, at: clunk.at, loop: false, key: null });
+      reseated = { clunk, load: reseat[0] };
     }
     const all = log.slice(before);
     expect(all.filter((e) => e.id === "tape.buttons").length, "five presses, five key sounds in the whole stretch").toBe(5);
     expect(all.filter((e) => e.id === "tape.load").length, "tape.load in the whole stretch").toBe(reseat.length);
-    console.log(`MEASURED the tape player's keys by a fingertip (night.later, seed 1987; the boombox at ${place.map((x) => x.toFixed(2)).join(" ")}): ${told.join(" | ")}. tape.load asked on the play after eject: ${reseat.length} (0 until the shop's reseat is built; the sound ships no file and stays silent either way).`);
+    console.log(`MEASURED the tape player's keys by a fingertip (night.later, seed 1987; the boombox at ${place.map((x) => x.toFixed(2)).join(" ")}): ${told.join(" | ")}. tape.load asked on the play after eject: ${reseat.length} (the shop's reseat in this tree: ${built}); it ships no file, so the row is written and nothing is started for it.`);
   }, 180000);
+
+  it("SILENT, WITH ITS REASON: the page's list ships no tape.load (both takes failed \"one sound, no hole\"), so the live player starts nothing for the night's own row and counts it; the key's sound beside it plays", async () => {
+    const manifest = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { items: Record<string, unknown>; notShipped: { row: string; why: string }[] };
+    expect(Object.keys(manifest.items), "no item tape.load in the list the page loads").not.toContain("tape.load");
+    const why = manifest.notShipped.filter((n) => n.row === "tape.load");
+    expect(why.length, "the list says once why it ships none").toBe(1);
+    expect(why[0].why).toMatch(/did not pass the machine checks/);
+    const record = readFileSync("audio/records/tape.load.md", "utf8");
+    expect(record.match(/FAIL: one sound, no hole: \d+ sounding parts; the longest silence between two is [\d.]+ s \(allowed 0\.75 s\)/g), "both takes failed the no-hole check (audio/records/tape.load.md)").toHaveLength(2);
+    if (!reseated?.load) return console.log("MEASURED no reseat in this tree's shop: no row of tape.load to play.");
+    // A site that ships what the page ships: every sound of the list that is an item of the shipped list.
+    const site = madeUpSite({ sounds: [...SOUND.keys()].filter((id) => id in manifest.items) });
+    const audio = new FakeAudio();
+    const sound = createSound({ makeAudio: () => audio, fetchBytes: site.fetchBytes, log: () => {} }, { shipped: true });
+    await sound.prepare();
+    await sound.parts().loader?.idle();
+    sound.sitDown();
+    await settle();
+    const player = sound.parts().player;
+    const before = player?.stats();
+    const sources = () => audio.made.filter((n) => n instanceof FakeSource).length;
+    const madeBefore = sources();
+    const tick = reseated.load.tick;
+    const world = { tick: tick + 1, hands: { head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } }, things: { list: [] }, sound: { events: [reseated.clunk, reseated.load] } } as unknown as World;
+    expect(() => player?.sync(world)).not.toThrow();
+    await settle();
+    const after = player?.stats();
+    expect((after?.unknown ?? 0) - (before?.unknown ?? 0), "tape.load is counted as a row with no file").toBe(1);
+    expect((after?.started ?? 0) - (before?.started ?? 0), "tape.buttons alone is started").toBe(1);
+    expect(sources() - madeBefore, "one source made: nothing for tape.load").toBe(1);
+    expect(sound.parts().loader?.fileState("tape.load", 0)).toBe("absent");
+    expect(after?.waitingForFile, "and it is not waited for").toBe(before?.waitingForFile);
+    console.log(`MEASURED the night's own rows of tick ${tick} through the live player: started ${(after?.started ?? 0) - (before?.started ?? 0)} (tape.buttons), counted with no file ${(after?.unknown ?? 0) - (before?.unknown ?? 0)} (tape.load), file state absent. Why none ships (public/audio/manifest.json, notShipped): ${why[0].why}`);
+  });
 });
