@@ -17,13 +17,13 @@
 // the let go: the roll was in the world 4 ticks after it); a way that has begun is not touched; with no steps (no man built, he does not begin the action, his giver has
 // none) nothing is touched and the roll goes alone as it did, that wait later. No count reads the roll after the
 // game's tick (its spot is "gone" from then), so no count and no owner changes by this.
-import type { Thing } from "../../core/world";
+import type { Thing, ThingsSlice } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import type { ManName, SeatName } from "../../game/events";
 import { holdPointOf, pathEnd, startPath } from "./cards";
 import { config } from "../../core/config";
 import { ROLL_WAIT_MOST_SECONDS, handStepsOf, landingTickOf, moveOf, unstampMove } from "./handsteps";
-import { rollInWaitTicks } from "./money";
+import { breakRoll, rollInWaitTicks, stacksWorth, useDueBreak } from "./money";
 import { qLying } from "./kinds";
 import { stepsOnMove } from "./onmove";
 
@@ -170,6 +170,87 @@ export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: Cl
     endAtLetGo(t, tick, on && on.alone !== true ? on.steps.letGo : steps.letGo, pathEnd(t) - Number(t.data.pathT0));
   }
 };
+
+/**
+ * A GUARDED TRIAL (the lead's B9015, Dec 16, 2026: "only as a separate guarded trial for the +600
+ * player-still-holding case. One unspent roll in hand exactly equals five unspent, unseen pieces, NEVER real
+ * additional value. Reuse or cancel exactly one deferred presentation per subsequent break including a bet making
+ * change itself ... any already-used/allocated piece (including in-flight/owed aim and pot) forbids reversal ...
+ * fail openly if a lone delivery remains ... never wait gameplay on a grip").
+ *
+ * MEASURED before (0f94b89168, tests/table.rollbreak 5d, a made world): the player holds the roll past the break's
+ * limit: the change is written alone on the break's tick + 600 and lies in his piles from +646, with the spent
+ * roll still in his hand: change with no hand at it, and a roll that is no money shown as one.
+ *
+ * THE BREAK IS TAKEN BACK, on the last tick before that limit (`handOff` + 600 ticks - 1: handsteps.ts, stampMen,
+ * writes the change alone on the next), where
+ *   - the player still HOLDS the roll, not handed over (`handOff`), and
+ *   - EVERY stack of that break's change (as many as the roll is worth) is his, of his piles by count, still in
+ *     the dealer's hand in the world, its way not begun, not written with any action, and carries no mark of a
+ *     pot, a debt or a take (`pot...`, `owed...`, `take...`).
+ * Then the stacks are out of the world (nobody ever saw them: no owner, `where` "away", spot "gone"), the roll is
+ * his money again where he holds it (spot "pile", every mark of the break off it, `handOffUndone` the tick), and it
+ * carries the ONE mark `breakDue` (the break's tick; money.ts, useDueBreak). The count of his money is the same on
+ * that tick: the roll's worth for that many stacks. The game is not asked and not told: it has counted the break.
+ * Where ONE piece is used or out (a bet took it for the pot, a debt is aimed at it, it is written) NOTHING is
+ * taken back (`handOffVeto`, the tick): the change goes alone on the limit as before. That is a lone delivery and
+ * is not called anything else.
+ *
+ * THE BREAK IS SHOWN LATER, once: each tick, a marked roll of his that LIES (at rest on the table, nobody holding
+ * it, on no way) is broken there as a roll broken where it lay is (money.ts, breakRoll: stamped for the dealer's
+ * hand, the change in his hand until he brings it), written for a fresh reach (`handOffAgain`), and one mark is
+ * used. A bet that needs the stacks before that breaks a roll itself and uses the mark (money.ts, pushToPot).
+ * Nothing of the game waits for either.
+ */
+export const returnUnbrokenRolls = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {
+  const list = things.list;
+  const most = Math.round(ROLL_WAIT_MOST_SECONDS * clock.tickHz);
+  for (const t of list) {
+    const d = t?.data;
+    if (!d || t.kind !== "roll" || typeof d.handOff !== "number" || t.heldBy === null || t.where === "away") continue;
+    if (typeof d.handOffBy !== "string" || typeof d.handOffVeto === "number") continue;
+    const broke = d.handOff;
+    if (tick < broke + most - 1) continue;
+    const change = list.filter((c) => c?.data && c.kind === "stack" && c.data.brokeAt === broke);
+    const plain = (c: Thing): boolean =>
+      c.owner === t.owner &&
+      c.data.spot === "pile" &&
+      c.where === "man" &&
+      c.heldBy === null &&
+      c.data.path === true &&
+      Number(c.data.pathT0) > tick &&
+      c.data.mvKind === "change_out" &&
+      c.data.mvSeat === d.handOffBy &&
+      typeof c.data.mvSince !== "number" &&
+      !Object.keys(c.data).some((key) => USED_KEYS.test(key));
+    if (change.length !== stacksWorth(t) || !change.every(plain)) {
+      d.handOffVeto = tick;
+      continue;
+    }
+    for (const c of change) {
+      unstampMove(c);
+      for (const key of ["mvHold", "mvBound", "mvAgain", "mvQueued", "brokeAt"]) delete c.data[key];
+      c.data.path = false;
+      c.data.spot = "gone";
+      c.data.undone = tick;
+      c.owner = null;
+      c.where = "away";
+    }
+    unstampMove(t);
+    for (const key of ["handOff", "handOffBy", "handOffMissed", "handOffMissedM", "handOffLetGo", "handOffAgain", "brokeAt", "mvHold", "mvBound", "mvAgain", "mvQueued"]) delete d[key];
+    d.spot = "pile";
+    d.handOffUndone = tick;
+    d.breakDue = broke;
+  }
+  for (const t of list) {
+    const d = t?.data;
+    if (!d || t.kind !== "roll" || typeof d.breakDue !== "number" || d.spot !== "pile" || t.owner !== "You") continue;
+    if (t.heldBy !== null || t.where !== "table" || d.path === true || t.asleep !== true) continue;
+    useDueBreak(things, "You", tick, breakRoll(things, "You", tick, clock));
+  }
+};
+/** The marks of a stack that is used: the pot's, a debt's, a take's (money.ts, owed.ts, takeoff.ts). */
+const USED_KEYS = /^(pot|owed|take)/;
 
 /** How many ticks apart the world's ways of a change's stacks begin (money.ts, bringStacks: 1 + n * 4). */
 const CHANGE_APART_TICKS = 4;

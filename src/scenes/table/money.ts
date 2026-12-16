@@ -311,6 +311,35 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
 };
 
 /**
+ * A BREAK THAT WAS TAKEN BACK IS SHOWN ONCE, BY THE NEXT BREAK THE TABLE MAKES ITSELF (the lead's B9015, Dec 16, 2026,
+ * a guarded trial: "One unspent roll in hand exactly equals five unspent, unseen pieces, NEVER real additional
+ * value. Reuse or cancel exactly one deferred presentation per subsequent break including a bet making change
+ * itself"). rollways.ts (returnUnbrokenRolls) takes a break back where the player still holds the roll at the
+ * break's limit and none of its change is out or used: the roll is his money again, the unseen stacks are out of
+ * the world, and the roll carries ONE mark (`breakDue`, the break's tick): the game has counted that break, the
+ * table has not shown it. So the world has one roll more and that roll's worth in stacks fewer than the game.
+ * A break the table then makes with no word of the game's (the push above, too few stacks of his; the roll that
+ * lies again, rollways.ts) IS that break shown: this takes exactly one mark off (the broken roll's own if it has
+ * one, else another roll's of his) and writes the broken roll for a fresh reach of the dealer's (`handOffAgain`,
+ * this tick; `mvAgain` on it and on its change). A break the game announces is a break of its own: no mark is
+ * touched by it. Returns whether a mark was used. No amount, owner or tick of the game is touched.
+ */
+export const useDueBreak = (things: ThingsSlice, seat: SeatName, tick: number, made: readonly Thing[]): boolean => {
+  const rollsOf = things.list.filter((t) => t && t.kind === "roll" && t.owner === seat && t.data);
+  const marked = rollsOf.filter((t) => typeof t.data.breakDue === "number");
+  if (marked.length === 0 || made.length === 0) return false;
+  const broken = rollsOf.find((t) => t.data.spot === "gone" && t.where !== "away" && (t.data.brokeAt === tick || t.data.handOff === tick) && t.data.handOffAgain !== tick);
+  if (!broken) return false;
+  const due = marked.includes(broken) ? broken : marked[0]!;
+  delete due.data.breakDue;
+  broken.data.breakShown = tick;
+  broken.data.handOffAgain = tick;
+  if (typeof broken.data.mvSeat === "string") broken.data.mvAgain = true;
+  for (const c of made) if (c.data.mvKind === "change_out") c.data.mvAgain = true;
+  return true;
+};
+
+/**
  * How long the world's way of a roll the dealer breaks waits before it begins, in ticks: one tick more than the
  * stamp waits for his action (index.ts gives `stampMen` a puppet step), so the way has not begun when the stamp is
  * written and rollways.ts can set it by his hand.
@@ -330,7 +359,8 @@ const changeByOf = (t: Readonly<Thing>): MoveBy | undefined =>
  */
 export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
   const loose = () => moneyOf(things, seat).filter((t) => t.kind === "stack");
-  while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) breakRoll(things, seat, tick, clock);
+  // (A break the push makes itself shows ONE break that was taken back, if one is: `useDueBreak`, below; B9015.)
+  while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) useDueBreak(things, seat, tick, breakRoll(things, seat, tick, clock));
   // What he has too few of he pulls out, as before; the game's own top up of this step is in the world already.
   const pulled = loose().length < stacks ? bringStacks(things, seat, seat, stacks - loose().length, tick, clock) : [];
   // A PUSH TAKES WHAT LIES, AND AFTER A TOP UP WHAT THE TOP UP LAID (the lead's B8233 and B8244, Dec 15, 2026).

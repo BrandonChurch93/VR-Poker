@@ -26,7 +26,7 @@ import type { ManName } from "../src/game/events";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Thing, type Vec3, type World } from "../src/core/world";
 import { HAND as PLAYER_HAND, grabbable } from "../src/scenes/table/queries";
 import { system } from "../src/scenes/table";
-import { breakRoll, moneyOf, moneySpotOf, potOf, pushToPot, rollInWaitTicks, worthOf } from "../src/scenes/table/money";
+import { breakRoll, moneyOf, moneySpotOf, potOf, potTo, pushToPot, rollInWaitTicks, worthOf } from "../src/scenes/table/money";
 import { ROLL_ACTION, ROLL_WAIT_MOST_SECONDS, forgetNoSteps, noSteps, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
 import { drawnOnMove } from "../src/scenes/table/onmove";
 import { kindOf } from "../src/scenes/table/kinds";
@@ -336,7 +336,7 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
    * says it holds the roll; `each` is called before each step. LONE = a tick the roll moves with nobody holding it,
    * not riding the dealer's hand and not falling from his own let go to where it comes to lie.
    */
-  const follow = (h: ReturnType<typeof heldBreak>, ticks: number, hand: (stepped: number) => { at: readonly number[]; holds: boolean }, each?: (stepped: number) => void) => {
+  const follow = (h: ReturnType<typeof heldBreak>, ticks: number, hand: (stepped: number) => { at: readonly number[]; holds: boolean; again?: boolean }, each?: (stepped: number) => void) => {
     const { world, step, roll, counts, now, stack, up, s0, F } = h;
     const change = world.things.list.filter((t) => t && t.kind === "stack" && t.data.brokeAt === F);
     const want = counts();
@@ -347,7 +347,7 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
       const stepped = now();
       each?.(stepped);
       const said = hand(stepped);
-      setHand(world, "right", said.at, said.holds && roll.heldBy !== null ? roll.id : null);
+      setHand(world, "right", said.at, said.holds && (roll.heldBy !== null || said.again === true) ? roll.id : null);
       setHand(world, "left", up(s0, 15 + Math.min(k + 1, 10)), stack.id);
       step();
       const tick = stepped + 1;
@@ -453,7 +453,8 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
 
   // 5c, in four: he lets go after the miss (+150) or before the dealer's touch (+10); the dealer begins his fresh
   // "break a roll" 6 ticks after the roll lies, or 300 (a delayed pickup, nothing of it in his queue meanwhile).
-  for (const [LETS_GO, DELAY] of [[150, 6], [10, 6], [150, 300], [10, 300]] as const) {
+  // (B9015, the trial: +500 is a let go before the break's limit, the fresh action later: nothing is taken back.)
+  for (const [LETS_GO, DELAY] of [[150, 6], [10, 6], [150, 300], [10, 300], [500, 6]] as const) {
     it(`5c. the same, and the player carries the roll 100 mm away before the dealer's touch, lets go +${LETS_GO}; the dealer's fresh action ${DELAY} ticks after it lies (B8982): no handoff, the stamp is taken off, it stays in his hand until he lets go; the change is held back in the dealer's hand; the roll falls, lies, is stamped anew and does not move until the fresh action's touch, rides that hand and is away after its let go; the change comes with that action, after the roll, and lies in his piles; no lone flight; the counts are the game's`, () => {
       const h = heldBreak();
       const { world, man, roll, heldAt, F } = h;
@@ -503,6 +504,7 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
       expect(inPiles(got.change)).toBe(WORTH);
       expect(noSteps.size).toBe(0);
       expect(rollsLeft(world)).toEqual([1, 0]);
+      expect([roll.data.handOffUndone, roll.data.handOffVeto, roll.data.breakDue, roll.data.breakShown]).toEqual([undefined, undefined, undefined, undefined]);
     });
   }
 
@@ -541,30 +543,202 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     expect(rollsLeft(world)).toEqual([1, 0]);
   });
 
-  it("5d. the wait's limit with the roll still in his hand (B8982: 'report explicitly what a holder sees if he outwaits it'): after the miss he holds it for 700 ticks; the change is held back until 600 ticks after the break, then written alone and comes with no hand (printed as OPEN, not a pass); he still holds the roll, no money and no count's; the counts are the game's", () => {
+  // ---- THE TRIAL OF THE LEAD'S B9015 (Dec 16, 2026), on this branch only: "only as a separate guarded trial for the
+  // +600 player-still-holding case. One unspent roll in hand exactly equals five unspent, unseen pieces, NEVER real
+  // additional value. Reuse or cancel exactly one deferred presentation per subsequent break including a bet making
+  // change itself ... fail openly if a lone delivery remains". 5d AS IT STOOD ON 0f94b89168 asserted the change
+  // written ALONE at the limit and lying in his piles with the spent roll in his hand, printed as OPEN. That
+  // assertion is CHANGED HERE BY THAT ORDER: 5d now asserts the break taken back. 5i and 5l keep the lone delivery
+  // where it remains, as an assertion that FAILS.
+  /** His money that is in the world to be seen: not in the dealer's hand, not away. */
+  const seenWorth = (world: World) => worthOf(moneyOf(world.things, "You").filter((t) => t.where !== "man" && t.where !== "away"));
+  const stacksOfHis = (world: World) => world.things.list.filter((t) => t && t.kind === "stack" && t.id.startsWith("stack.You."));
+  const carried = (heldAt: Vec3, F: number, stepped: number): Vec3 => [heldAt[0] + 0.1 * Math.min(1, Math.max(0, (stepped - F - 7) / 5)), heldAt[1], heldAt[2]];
+
+  it("5d. TRIAL B9015: he holds the roll past the limit (700 ticks), nothing of the change used: on the last tick before the limit the break is taken back: the five unseen stacks are out of the world, the roll is his money again in his hand with one mark; no change is ever out; the counts are the same on every tick; what is seen of his money is what is counted from that tick", () => {
     const h = heldBreak();
     const { world, man, roll, heldAt, F } = h;
     takeAway.push(registerHandSteps(DEALER, inTheBreak));
     const since = F + 3;
+    const madeBefore = stacksOfHis(world).length;
+    let spentInHand = 0, after = 0, seenOff = 0;
     const got = follow(
       h,
       700,
-      (stepped) => ({ at: [heldAt[0] + 0.1 * Math.min(1, Math.max(0, (stepped - F - 7) / 5)), heldAt[1], heldAt[2]], holds: true }),
+      (stepped) => ({ at: carried(heldAt, F, stepped), holds: true }),
       (stepped) => {
         if (stepped === since) man(ROLL_ACTION, since, since + LEN);
         if (stepped === since + LEN) man("idle", since + LEN, since + LEN + 6000);
+        if (moneySpotOf(roll) === "gone" && roll.heldBy !== null) spentInHand++;
+        if (typeof roll.data.handOffUndone === "number") { after++; if (seenWorth(world) !== worthOf(moneyOf(world.things, "You"))) seenOff++; }
       },
     );
-    const outs = got.change.map((t) => Number(t.data.mvWaitOut) - F);
-    console.log(`ROLLBREAK 5d (he never lets go; OPEN, not a pass): miss written +${Number(roll.data.handOffMissed) - F}; the change held back ${got.changeHeldTicks} ticks, written alone +${[...new Set(outs)].join(", +")}, first lying +${got.changeOutFirst - F} with no hand's steps, in his piles at +700 ${inPiles(got.change)} of ${got.change.length}; WHAT THE HOLDER SEES from then: the change in his piles and the roll it is the change of still in his hand (held by ${String(roll.heldBy)}, spot ${moneySpotOf(roll)}, stamp ${String(roll.data.mvKind)}); ticks with the counts off ${got.off}`);
+    console.log(`ROLLBREAK 5d TRIAL (he never lets go): miss written, the change held back ${got.changeHeldTicks} ticks; the break taken back +${Number(roll.data.handOffUndone) - F} (the limit +${MOST}); ticks before it with the spent roll in his hand ${spentInHand}; the change ever out of the dealer's hand ${got.changeOutFirst < 0 ? "never" : `+${got.changeOutFirst - F}`}; of the change away with no owner ${got.change.filter((t) => t.where === "away" && t.owner === null && moneySpotOf(t) === "gone").length} of ${got.change.length}; the roll held by ${String(roll.heldBy)}, spot ${moneySpotOf(roll)}, mark breakDue +${Number(roll.data.breakDue) - F}; ticks after it ${after}, of them with his money seen not what is counted ${seenOff}; ticks with the counts off ${got.off}; stacks of his made ${stacksOfHis(world).length - madeBefore}`);
     expect(got.off).toBe(0);
-    expect(outs).toEqual(got.change.map(() => MOST));
-    expect(got.changeOutFirst).toBeGreaterThan(F + MOST);
-    expect(inPiles(got.change)).toBe(WORTH);
-    expect([roll.heldBy, roll.where, moneySpotOf(roll), roll.data.mvKind]).toEqual(["right", "hand", "gone", undefined]);
+    expect(Number(roll.data.handOffUndone)).toBe(F + MOST - 1);
+    expect(roll.data.breakDue).toBe(F);
+    expect([roll.heldBy, roll.where, moneySpotOf(roll), roll.data.mvKind, roll.data.handOff, roll.data.brokeAt, roll.data.handOffVeto]).toEqual(["right", "hand", "pile", undefined, undefined, undefined, undefined]);
+    expect(got.changeOutFirst).toBe(-1);
+    expect(got.change.map((t) => [t.where, t.owner, moneySpotOf(t), t.data.mvKind, t.data.mvWaitOut, t.data.path === true])).toEqual(got.change.map(() => ["away", null, "gone", undefined, undefined, false]));
+    expect(after).toBeGreaterThan(90);
+    expect(seenOff).toBe(0);
     expect(worthOf(moneyOf(world.things, "You"))).toBe(got.want.you);
+    expect(stacksOfHis(world).length).toBe(madeBefore);
     expect(rollsLeft(world)).toEqual([1, 1]);
   });
+
+  for (const REGRIP of [false, true]) {
+    it(`5g. TRIAL B9015: after the break is taken back he lets the roll go on +650${REGRIP ? ", takes it anew 3 ticks later while it falls and lets it go on +700" : ""}: it is his money and a hand may take it until it lies; when it lies the break is shown ONCE: broken there, stamped for a fresh reach, five new stacks in the dealer's hand; from then no hand is offered it; the fresh action takes it and brings the change; the counts are the same on every tick; five stacks once`, () => {
+      const h = heldBreak();
+      const { world, man, roll, heldAt, F } = h;
+      takeAway.push(registerHandSteps(DEALER, inTheBreak));
+      const since = F + 3;
+      const madeBefore = stacksOfHis(world).length;
+      let since2 = -1, shownWhileHeld = 0, offeredAfterShown = 0, marksAfterShown = 0, seenOffBetween = 0, heldAnewTicks = 0;
+      let grip: Vec3 | null = null;
+      const got = follow(
+        h,
+        700 + 60 + LEN + 120,
+        (stepped) => {
+          const k = stepped - F;
+          if (k < 650) return { at: carried(heldAt, F, stepped), holds: true };
+          if (REGRIP && k >= 653 && k < 700) {
+            grip ??= [roll.p[0], roll.p[1], roll.p[2]];
+            return { at: grip, holds: true, again: true };
+          }
+          return { at: carried(heldAt, F, stepped), holds: false };
+        },
+        (stepped) => {
+          if (stepped === since) man(ROLL_ACTION, since, since + LEN);
+          if (stepped === since + LEN) man("idle", since + LEN, since + LEN + 6000);
+          const shown = typeof roll.data.breakShown === "number";
+          if (shown && roll.heldBy !== null) shownWhileHeld++;
+          if (shown && roll.where !== "away" && grabbable(world.things, roll.p, 0.2).some((g) => g.id === roll.id)) offeredAfterShown++;
+          if (shown && typeof roll.data.breakDue === "number") marksAfterShown++;
+          if (!shown && typeof roll.data.handOffUndone === "number" && seenWorth(world) !== worthOf(moneyOf(world.things, "You"))) seenOffBetween++;
+          if (stepped - F > 652 && roll.heldBy !== null) heldAnewTicks++;
+          if (since2 < 0 && typeof roll.data.handOffAgain === "number") since2 = stepped + 6;
+          if (stepped === since2) man(ROLL_ACTION, since2, since2 + LEN);
+          if (stepped === since2 + LEN) man("idle", since2 + LEN, since2 + LEN + 6000);
+        },
+      );
+      const R = Number(roll.data.breakShown);
+      const fresh = stacksOfHis(world).filter((t) => t.data.brokeAt === R);
+      console.log(`ROLLBREAK 5g TRIAL (let go +650${REGRIP ? ", taken anew +653 to +700" : ""}): the break taken back +${Number(roll.data.handOffUndone) - F}; ticks he holds it anew ${heldAnewTicks}; it lies and the break is shown +${R - F} (handOffAgain +${Number(roll.data.handOffAgain) - F}), the fresh action +${since2 - F}; shown while a hand held it ${shownWhileHeld}; ticks after that a hand is offered it ${offeredAfterShown}; ticks after that with a mark left ${marksAfterShown}; between the two, ticks his money seen is not what is counted ${seenOffBetween}; the roll away from +${got.awayFrom - F}, ticks it moves alone ${got.lone.length}; the first five stacks away ${got.change.filter((t) => t.where === "away" && t.owner === null).length} of ${got.change.length}; new stacks ${fresh.length}, in his piles ${inPiles(fresh)}, written alone ${fresh.filter((t) => t.data.mvAlone === true).length}; stacks of his made in all ${stacksOfHis(world).length - madeBefore}; ticks with the counts off ${got.off}; seen ${seenWorth(world)} counted ${worthOf(moneyOf(world.things, "You"))}`);
+      expect(got.off).toBe(0);
+      expect(Number(roll.data.handOffUndone)).toBe(F + MOST - 1);
+      expect(R).toBeGreaterThan(F + (REGRIP ? 700 : 650));
+      expect(Number(roll.data.handOffAgain)).toBe(R);
+      expect([shownWhileHeld, offeredAfterShown, marksAfterShown, seenOffBetween]).toEqual([0, 0, 0, 0]);
+      if (REGRIP) expect(heldAnewTicks).toBeGreaterThan(40);
+      else expect(heldAnewTicks).toBe(0);
+      expect(got.lone).toEqual([]);
+      expect(got.change.filter((t) => t.where === "away" && t.owner === null && moneySpotOf(t) === "gone").length).toBe(WORTH);
+      expect(fresh.length).toBe(WORTH);
+      expect(fresh.filter((t) => got.change.includes(t)).length).toBe(0);
+      expect(inPiles(fresh)).toBe(WORTH);
+      expect(fresh.filter((t) => t.data.mvAlone === true || t.data.mvWaitOut !== undefined).length).toBe(0);
+      expect(stacksOfHis(world).length - madeBefore).toBe(WORTH);
+      expect(seenWorth(world)).toBe(worthOf(moneyOf(world.things, "You")));
+      expect(worthOf(moneyOf(world.things, "You"))).toBe(got.want.you);
+      expect(roll.data.mvWaitOut).toBeUndefined();
+      expect(rollsLeft(world)).toEqual([1, 0]);
+    });
+  }
+
+  for (const HANDS of [false, true]) {
+    for (const REFUND of [false, true]) {
+      it(`5h. TRIAL B9015: after the break is taken back, still holding, a bet of 2 on +620 (a bet that makes change itself)${REFUND ? ", and the 2 come back to him on +640" : ""}: the push breaks the roll in his hand and uses the ONE mark: pot +2, his -2, once; ${HANDS ? "the dealer's fresh action 6 ticks later takes the roll from his hand" : "he lets go +660, it lies, the fresh action takes it"}; the change comes with that action; five stacks once`, () => {
+        const h = heldBreak();
+        const { world, man, roll, heldAt, F, counts } = h;
+        takeAway.push(registerHandSteps(DEALER, inTheBreak));
+        const since = F + 3;
+        const BET_AT = F + 620;
+        const BACK_AT = F + 640;
+        const BET = 2;
+        const madeBefore = stacksOfHis(world).length;
+        const before = counts();
+        let after = before, off = 0, since2 = -1, markAfterBet: unknown = "not read", back = -1;
+        follow(
+          h,
+          620 + 60 + 40 + LEN + 140,
+          (stepped) => ({ at: carried(heldAt, F, stepped), holds: HANDS || stepped - F < 660 }),
+          (stepped) => {
+            if (stepped === since) man(ROLL_ACTION, since, since + LEN);
+            if (stepped === since + LEN) man("idle", since + LEN, since + LEN + 6000);
+            if (stepped === BET_AT) {
+              pushToPot(world.things, "You", BET, stepped, clock);
+              after = counts();
+              markAfterBet = roll.data.breakDue;
+              if (HANDS) since2 = stepped + 6;
+            }
+            if (REFUND && stepped === BACK_AT) {
+              back = potTo(world.things, "You", BET, stepped, clock, { seat: DEALER, kind: "take_back", to: "You" });
+              after = counts();
+            }
+            if (stepped > BET_AT && !(REFUND && stepped === BACK_AT)) { const c = counts(); if (c.you !== after.you || c.pot !== after.pot) off++; }
+            if (!HANDS && since2 < 0 && stepped > BET_AT && roll.heldBy === null && typeof roll.data.handOffAgain === "number" && Number(roll.data.handOffAgain) > BET_AT) since2 = stepped + 6;
+            if (stepped === since2) man(ROLL_ACTION, since2, since2 + LEN);
+            if (stepped === since2 + LEN) man("idle", since2 + LEN, since2 + LEN + 6000);
+          },
+        );
+        const fresh = stacksOfHis(world).filter((t) => t.data.brokeAt === BET_AT);
+        const lying = fresh.filter((t) => t.where === "table" && t.data.path !== true);
+        console.log(`ROLLBREAK 5h TRIAL (bet of ${BET} on +620${REFUND ? `, ${back} back on +640` : ""}; ${HANDS ? "handed over in his hand" : "let go +660"}): the break taken back +${Number(roll.data.handOffUndone) - F}; the mark after the bet ${String(markAfterBet)}, shown +${Number(roll.data.breakShown) - F}; counts you ${before.you} to ${after.you}, pot ${before.pot} to ${after.pot}; ticks after with the counts off ${off}; the fresh action +${since2 - F}; handed over +${typeof roll.data.handOffAt === "number" ? Number(roll.data.handOffAt) - F : "never"}, missed +${typeof roll.data.handOffMissed === "number" ? Number(roll.data.handOffMissed) - F : "never"}; the roll ${roll.where}; new stacks ${fresh.length}, lying ${lying.length}, the pot's ${fresh.filter((t) => moneySpotOf(t) === "pot").length} of the pot's ${potOf(world.things).length} (${potOf(world.things).map((t) => `${t.id} ${t.where}${t.heldBy !== null ? ` held by ${t.heldBy}` : ""}`).join(", ")}), in his piles ${inPiles(fresh)}, written alone ${fresh.filter((t) => t.data.mvAlone === true).length}; stacks of his made in all ${stacksOfHis(world).length - madeBefore}; seen ${seenWorth(world)} counted ${worthOf(moneyOf(world.things, "You"))}`);
+        expect(Number(roll.data.handOffUndone)).toBe(F + MOST - 1);
+        expect(markAfterBet).toBeUndefined();
+        expect(roll.data.breakDue).toBeUndefined();
+        expect(roll.data.breakShown).toBe(BET_AT);
+        expect([after.you, after.pot]).toEqual(REFUND ? [before.you, before.pot] : [before.you - BET, before.pot + BET]);
+        expect(off).toBe(0);
+        expect(fresh.length).toBe(WORTH);
+        expect(stacksOfHis(world).length - madeBefore).toBe(WORTH);
+        expect(lying.length).toBe(WORTH);
+        // (Which of his stacks the push takes is the push's own rule, not read here: MEASURED, one of the new and the one in his left hand.)
+        expect(potOf(world.things).length).toBe(REFUND ? 0 : BET);
+        expect(fresh.filter((t) => t.data.mvAlone === true && t.data.mvKind === "change_out").length).toBe(0);
+        expect(roll.where).toBe("away");
+        expect(seenWorth(world)).toBe(worthOf(moneyOf(world.things, "You")));
+      });
+    }
+  }
+
+  // THE VETO AND WHAT REMAINS OPEN (B9015: "any already-used/allocated piece ... forbids reversal; prove no duplicate
+  // and fail openly if a lone delivery remains"). In each the LAST assertion is that no stack of the change is
+  // written alone: it FAILS where a lone delivery remains. Everything before it is asserted softly so it is read too.
+  for (const [NAME, BET_K, LETS_GO] of [["5i. a bet of 2 on +60 took two of the held pieces, he holds 700 ticks: the break is NOT taken back", 60, 9999], ["5l. nothing used, he lets go on +590 and the roll is still falling on the last tick before the limit: not in his hand, so nothing is taken back", -1, 590]] as const) {
+    it(`${NAME} (TRIAL B9015, OPEN: RED WHERE A LONE DELIVERY REMAINS)`, () => {
+      const h = heldBreak();
+      const { world, man, roll, heldAt, F, counts } = h;
+      takeAway.push(registerHandSteps(DEALER, inTheBreak));
+      const since = F + 3;
+      const madeBefore = stacksOfHis(world).length;
+      const before = counts();
+      let after = before, off = 0;
+      const change = world.things.list.filter((t) => t && t.kind === "stack" && t.data.brokeAt === F);
+      follow(
+        h,
+        700,
+        (stepped) => ({ at: carried(heldAt, F, stepped), holds: stepped - F < LETS_GO }),
+        (stepped) => {
+          if (stepped === since) man(ROLL_ACTION, since, since + LEN);
+          if (stepped === since + LEN) man("idle", since + LEN, since + LEN + 6000);
+          if (BET_K >= 0 && stepped === F + BET_K) { pushToPot(world.things, "You", 2, stepped, clock); after = counts(); }
+          if (stepped > F + Math.max(0, BET_K)) { const c = counts(); if (c.you !== after.you || c.pot !== after.pot) off++; }
+        },
+      );
+      const alone = change.filter((t) => t.data.mvAlone === true);
+      console.log(`ROLLBREAK ${NAME.slice(0, 2)} TRIAL OPEN: veto written ${typeof roll.data.handOffVeto === "number" ? `+${Number(roll.data.handOffVeto) - F}` : "never"}, taken back ${typeof roll.data.handOffUndone === "number" ? `+${Number(roll.data.handOffUndone) - F}` : "never"}, mark ${String(roll.data.breakDue)}; counts you ${before.you} to ${after.you}, pot ${before.pot} to ${after.pot}, ticks after with the counts off ${off}; stacks of his made after the break ${stacksOfHis(world).length - madeBefore}; of the change the pot's ${change.filter((t) => moneySpotOf(t) === "pot").length}, lying ${change.filter((t) => t.where === "table" && t.data.path !== true).length}, WRITTEN ALONE ${alone.length} (+${[...new Set(alone.map((t) => Number(t.data.mvWaitOut) - F))].join(", +")}); the roll held by ${String(roll.heldBy)}, where ${roll.where}, spot ${moneySpotOf(roll)}, stamped anew ${typeof roll.data.handOffAgain === "number" ? `+${Number(roll.data.handOffAgain) - F}` : "never"}`);
+      expect.soft([roll.data.handOffUndone, roll.data.breakDue]).toEqual([undefined, undefined]);
+      if (BET_K >= 0) expect.soft(Number(roll.data.handOffVeto)).toBe(F + MOST - 1);
+      expect.soft([after.you, after.pot]).toEqual(BET_K >= 0 ? [before.you - 2, before.pot + 2] : [before.you, before.pot]);
+      expect.soft(off).toBe(0);
+      expect.soft(stacksOfHis(world).length).toBe(madeBefore);
+      expect.soft(change.length).toBe(WORTH);
+      expect.soft(moneySpotOf(roll)).toBe("gone");
+      expect(alone.length, "OPEN: stacks of the change written alone, a lone delivery").toBe(0);
+    });
+  }
 
   it("5e. a bet of the player's while the change is held back (B8982: 'never delay the game itself, debit twice'): the bet's stacks are the pot's on the bet's tick, counted once, and stay held back with the others; they come with the fresh action, to the pot and to his piles", () => {
     const h = heldBreak();

@@ -41,7 +41,7 @@ import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { endTopUpWaysWithAction } from "./topupways";
-import { endChangeWaysWithHand, endRollWaysWithHand, handOffHeldRolls, holdRollWaysWhileQueued } from "./rollways";
+import { endChangeWaysWithHand, endRollWaysWithHand, handOffHeldRolls, holdRollWaysWhileQueued, returnUnbrokenRolls } from "./rollways";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -427,6 +427,8 @@ export const system: System = {
     endRollWaysWithHand(things.list, safeTick);
     endChangeWaysWithHand(things.list, safeTick);
     handOffHeldRolls(things.list, safeTick, clock);
+    // A break the player outwaits with the roll in his hand is taken back and shown later (rollways.ts; B9015, a trial).
+    returnUnbrokenRolls(things, safeTick, clock);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {
