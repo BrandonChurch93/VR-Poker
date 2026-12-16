@@ -707,7 +707,12 @@ const pacedLay = (book: Book, from: Readonly<Drawn>, first: Readonly<Plain>, pla
     // A clip whose hand the reach takes to his money is never held: its touch is keyed to the clip's own step (`Book.ownStepOf`).
     const begun = plainOf(lag);
     const own = begun.as === "PLAYS" ? (book.ownStepOf?.(begun.name, begun.step) ?? null) : null;
-    laid = layOf(arms, was, nows, 1 / (BLEND_STEPS + 1), first.as === "PLAYS" && !book.sipOf?.(first.name) && own === null, side, lag);
+    // B9253. A first feasible gap after the swap leaves too little room for the
+    // live shoulder turn (seed 3, 94388: 62.94 mm L). Minimize the longest
+    // step instead, still blending the original gap, with no clip step held.
+    const lean = !side && !lag && from.name === DONNIE_SWAP && first.name.startsWith("donnie.action.lean-back.");
+    const mayHold = !lean && first.as === "PLAYS" && !book.sipOf?.(first.name) && own === null;
+    laid = layOf(arms, was, nows, 1 / (BLEND_STEPS + 1), mayHold, side, lag, lean ? "leastGap" : "gap");
     // B8963. Out of Donnie's swap the gap to the first sip pose can add to the
     // glass arm's own swing on every available path. Only if that search failed,
     // try the same ladder straight to each moving pose. No step may be held,
@@ -715,7 +720,7 @@ const pacedLay = (book: Book, from: Readonly<Drawn>, first: Readonly<Plain>, pla
     if (!laid.kept && !side && !lag && from.name === DONNIE_SWAP && first.as === "PLAYS") {
       const sip = book.sipOf?.(first.name);
       if (sip && first.step === 0) {
-        const direct = layOf(arms, was, nows.slice(0, sip.grab + 1), 1 / (BLEND_STEPS + 1), false, undefined, 0, true);
+        const direct = layOf(arms, was, nows.slice(0, sip.grab + 1), 1 / (BLEND_STEPS + 1), false, undefined, 0, "direct");
         if (direct.kept && direct.mix[sip.grab] === 1) laid = { ...direct, direct: true };
       }
     }
@@ -749,7 +754,8 @@ const keyOf = (d: Readonly<Drawn>): string =>
  * goes. A drawn step that takes one step of the clip and is no longer than the clip's own step there is the
  * clip's (B1472 (3): "where a clip's own step is itself over 60 mm, the bar there is that clip's own step").
  */
-const layOf = (arms: Readonly<Arms>, was: readonly number[], nows: readonly (readonly number[])[], fifth: number, held: boolean, only?: "L" | "R", lag = 0, direct = false): Lay => {
+const layOf = (arms: Readonly<Arms>, was: readonly number[], nows: readonly (readonly number[])[], fifth: number, held: boolean, only?: "L" | "R", lag = 0, path: "gap" | "leastGap" | "direct" = "gap"): Lay => {
+  const direct = path === "direct";
   // E drawn steps; the clip's steps 0 to C - 1, the first `lag` of them behind its own on the first drawn step.
   const C = nows.length, E = C - lag, L = MIX_RUNGS, W = L + 1;
   const farL = (a: readonly number[], b2: readonly number[]): number => Math.hypot(a[0]! - b2[0]!, a[1]! - b2[1]!, a[2]! - b2[2]!);
@@ -839,9 +845,9 @@ const layOf = (arms: Readonly<Arms>, was: readonly number[], nows: readonly (rea
   const gapL = farL(w0, at(0, L)), gapR = farR(w0, at(0, L));
   const all = stood;
   // First with a fifth of the gap on the first step, as a going-over always began; then with any share on it.
-  // On the direct sip approach use the least longest path below, not the
-  // first feasible one: leave room for his shoulders' turn into the grab.
-  for (const rungs of direct ? [] : [rungsAFifth, L]) {
+  // Reserve room for the shoulders on the direct sip and the lean after a swap.
+  if (path === "leastGap") first = rungsAFifth;
+  for (const rungs of path === "gap" ? [rungsAFifth, L] : []) {
     first = rungs;
     for (const re of only ? [] : held ? [false, true] : [false]) {
       const w = tried(re);

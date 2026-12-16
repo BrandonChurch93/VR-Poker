@@ -17,6 +17,7 @@ import { describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import type { Before, ManState, World } from "../src/core/world";
+import type { BuiltDonnie } from "../src/scenes/donnie/built/man";
 import { BOOK, SWAP, SWAP_HALVES, ownDrawnAt, performanceAt } from "../src/scenes/donnie/built/played";
 import { drawnStepsOf, type Drawn } from "../src/scenes/men/drawn";
 import { fanHoldOf, fanUpAt } from "../src/scenes/men/holds";
@@ -146,10 +147,56 @@ describe("Donnie's swap of cards after his ask for them", () => {
     for (let step = 0; step < FILE_STEPS; step += 1) expect(fanUpAt("Donnie", { name: SWAP, step, as: "PLAYS" })).toBe(false);
   });
 
-  // OPEN, MEASURED Dec 16, 2026 (rough, nights as played, 110,000 ticks of seeds 1987, 2, 3 and 7), not held by a
-  // row above: a start of his that cuts the swap goes over from where he is, and its going-over is the drawer's.
-  it.todo("a sip that cuts the swap keeps his right wrist inside 60 mm (seed 2, ticks 12352 to 12368: 61.4 to 72.9 mm on five steps, the sip begun after the swap's file step 13; a sip's going-over is never held, src/scenes/men/drawn.ts; the men's builder's, his word of 4:16 AM MT)");
-  it.todo("a lean back that cuts the swap keeps his left wrist inside 60 mm in a night as played (seed 3, tick 94388: 62.9 mm on lean-back.1 step 3, begun after the swap's file step 6; with his slice made by hand the same cut is 59.0 mm at the most; the men's builder's)");
+  // B8963: tests/men.donnie-swap-sip.test.ts holds seed 2 ticks 12352–12368 on both bodies,
+  // plus all three sips from swap steps 12–16, their grab and lift, and cuts before the grab.
+  // A hand-made slice misses the turn of his shoulders. Keep the actual ask, look and Sal's line.
+  it("seed 3: a lean back that cuts the swap keeps both wrists inside 60 mm during Sal's line", async () => {
+    await readTheList();
+    const frames: World[] = [];
+    const peaks: number[] = [];
+    for (const tier of ["rough", "film"] as const) {
+      const seated = await seatThree(tier, true);
+      try {
+        if (!frames.length) {
+          const night = startNight({ preset: "night.first", seed: 3, mode: "capture", autoplay: true });
+          const w = night.engine.world as World;
+          while (w.tick < 94428 && !w.game.over) {
+            night.engine.step(1);
+            if (w.tick >= 94348) frames.push(structuredClone(w));
+          }
+          expect(frames.at(-1)?.tick).toBe(94428);
+        }
+        const man = seated.men.Donnie as BuiltDonnie;
+        const read = (w: World) => {
+          const { drawn } = man.drawAt(w, w.tick);
+          man.root.updateMatrixWorld(true);
+          if (w.tick === 94375) expect(drawn).toMatchObject({ name: SWAP, step: 6 });
+          if (w.tick >= 94376) {
+            expect(w.men.Donnie).toMatchObject({ action: "lean back", actionSince: 94376 });
+            expect(w.talk.speaking).toContainEqual(expect.objectContaining({
+              speaker: "Sal", lineId: "A5.05", startTick: 94363, endTick: 94452, cutTick: null,
+            }));
+            expect(drawn).toMatchObject({ name: "donnie.action.lean-back.1", step: Math.floor((w.tick - 94376) / k) });
+          }
+          return (["L", "R"] as const).map(side => seated.bones.Donnie[side].getWorldPosition(new THREE.Vector3()));
+        };
+        const positions = frames.map(read);
+        let peak = 0, where = "";
+        for (let i = frames.length - 1; i > 0; i--) {
+          expect(read(frames[i]!)).toEqual(positions[i]);
+          positions[i]!.forEach((p, j) => {
+            const mm = p.distanceTo(positions[i - 1]![j]!) * 1000;
+            if (mm > peak) { peak = mm; where = frames[i]!.tick + (j ? " R" : " L"); }
+          });
+        }
+        console.log(`MEASURED ${tier} seed 3 swap into lean: ${peak} mm at ${where}`);
+        peaks.push(peak);
+      } finally {
+        seated.leave();
+      }
+    }
+    expect(Math.max(...peaks)).toBeLessThanOrEqual(BAR_MM);
+  });
 
   for (const tier of ["rough", "film"] as const) {
     it(`${tier}: both wrists inside 60 mm a step through the ask, the swap and his rest, and where a start cuts in on any drawn step of the swap; the same poses when a tick is entered alone`, async () => {
