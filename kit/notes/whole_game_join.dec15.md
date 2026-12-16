@@ -559,3 +559,10 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - MEASURED: men.owedfirst fails the same way on be423655d70f and 6bca481fb7a4: use.clippers.newhair.sal, 17 starts with the rule on against 16 off; off has lean back@1460, take the money@1548, answer@1848; on has idle@1460, take the money@1464, answer@1764, idle@1892.
 - MEASURED: shop.takeoff-table 9 failed of 18 on 133ac2ada, 6 on 8e122c358043 and 3e99119bf6a1; e98237dff shortens row (6) from 15 entries to 9. The lead holds e98237dff; agent/whole-game-join-on-133ac2ada stays at 3e99119bf6a1.
 - STATED by the lead (B8847): F is 56e29789c, G is ca7079bd7195, my branch aims at H; hold further joins.
+
+## 10:41 AM Dec 16: candidates on d4f7eeb4c0b9 (B8859, B8866, B8869, B8878, B8897); none pushed
+- MEASURED: d4f7eeb4c0b9 subset 0 failed in 24 files; red there and the same on ca7079bd7195: scene.sal.b720-hand-rule 1 of 5, scene.sal.headsteps 2 of 2, men.owedfirst 1, shop.takeoff-table 6 of 18 (same names and assertion lines).
+- MEASURED: owedfirst probe on ca7079bd7195, use.clippers.newhair.sal: off lean back@1460 then take@1548; on idle@1460, take@1464; one take of row n2 in both; the 17th start is idle@1892. Sent to men.
+- MEASURED: c2381a5dd6e5 = d4f7eeb4c0b9 + Donnie 4c6e91b6fe96: donnie-loss 6, clearance 1 pass; men.headturn 1 failed on 4 pins, baseline queued.
+- MEASURED: with twenty 4b83a4b3ac + men b2a4028e8b: 018173f90c alone gives 2 red B8839 cases; branch whole 5bf69c85bd with guard 66c2eb2639c9 (8e9968cfab97) 10 passed 3 failed of 13; without splitrel (b7463dcecb2c) f310f4645's 12 of 12. Owners told.
+- MEASURED: lead/gameplay 55793101dac6 holds d4f7eeb4c0b9, not e98237dff; my candidates merge onto it with 0 conflicts.
