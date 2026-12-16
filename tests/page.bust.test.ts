@@ -65,13 +65,15 @@ const watchKeys = (page: Page, ticks: number) => page.evaluate((ticks) => {
   const api = (window as unknown as Live).vrPoker;
   let w = api.state();
   let stakes = 0;
+  let tookKeys = false;
   for (let i = 0; i < ticks; i++) {
     w = api.step(1);
     if (w.hands.autoplay || !api.seated()) throw Error("Lost human control");
     if (w.hands.moves.some(m => m.do === "stake_keys")) stakes++;
+    if (w.hands.left.holds === "keys" || w.hands.right.holds === "keys") tookKeys = true;
   }
   const k = w.things.list.find(t => t.kind === "keys")!;
-  return { tick: w.tick, held: k.heldBy, asleep: k.asleep, radius: Math.hypot(k.p[0], k.p[2]), stakes,
+  return { tick: w.tick, held: k.heldBy, tookKeys, asleep: k.asleep, radius: Math.hypot(k.p[0], k.p[2]), stakes,
     stage: w.game.view!.stage, keys: w.game.view!.player.hasKeys, pending: w.hands.reading.some(m => m.input.do === "stake_keys") };
 }, ticks);
 
@@ -82,6 +84,21 @@ const carryKeys = async (page: Page) => {
   expect(await watchKeys(page, 92)).toMatchObject({ held: "left", stakes: 0 });
   await aim(page, [0, 0.1]);
   expect(await watchKeys(page, 135)).toMatchObject({ held: "left", stakes: 0 });
+};
+
+// B8974: same pointer press on the keys in the middle, first staked and then won back.
+const pressKeys = async (page: Page) => {
+  await aim(page, "keys");
+  await watchKeys(page, 20);
+  await page.mouse.down();
+  const grip = await watchKeys(page, 120);
+  if (grip.held) {
+    await aim(page, [-0.29, 0.33]);
+    await watchKeys(page, 60);
+  }
+  await page.mouse.up();
+  expect(await watchKeys(page, 160)).toMatchObject({ held: null, stakes: 0 });
+  return grip;
 };
 
 const play = async (seed: number, choice: (page: Page, offerTick: number) => Promise<void>, secondShow?: (page: Page) => Promise<void>) => {
@@ -158,10 +175,12 @@ describe("a natural bust at the desktop table", () => {
     await play(96, async (page) => {
       await page.keyboard.press("y");
       expect(await next(page)).toMatchObject({ hand: 3, what: "draw", keysHand: true, keys: false, bank: 0 });
+      expect(await pressKeys(page)).toMatchObject({ held: null, tookKeys: false, keys: false, stakes: 0 });
       await page.keyboard.press("d");
       expect(await next(page)).toMatchObject({ hand: 3, what: "show", keysHand: true, keys: false });
       await page.keyboard.press("s");
       expect(await next(page)).toMatchObject({ hand: 4, what: "ante", bank: 150, keys: true, keysHand: false, nights: 0, over: false });
+      expect(await pressKeys(page)).toMatchObject({ held: "left", tookKeys: true, keys: true, stakes: 0 });
       await page.keyboard.press("a");
       expect(await next(page)).toMatchObject({ hand: 4, what: "turn", bank: 140, keys: true, nights: 0, over: false });
     });
