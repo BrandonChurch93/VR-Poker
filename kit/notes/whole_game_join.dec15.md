@@ -309,3 +309,7 @@
 ## 10:30 PM Dec 15: stage5 run
 - MEASURED: stage5 a42bea6c10: files 20, exit 0 18; tests passed 148, failed 9, skipped 0, todo 3, expected fail 0; red files so far: shop.nomoney shop.takeoff-night 
 - joined 9a59ad7d20, 6ce024c405b3, ba5afacba41d (local, not yet pushed); table.pour 5 red after the first table (4 counts, 1 broken glass fill)
+
+## 10:54 PM Dec 15: stage5 run
+- MEASURED: stage5 f2981e9132: files 21, exit 0 19; tests passed 154, failed 9, skipped 0, todo 3, expected fail 0; red files so far: shop.nomoney shop.takeoff-night 
+- stage f2981e91: B5.01 000db4a6, men 7b803a49, hands 8f676917, sound 37d863d5, room 59e950b7; tsc 0, build 0; shop.drawnhead 8 of 18 red after the ante
