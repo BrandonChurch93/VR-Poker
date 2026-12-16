@@ -13,9 +13,9 @@
 //   ONE   every stack let go on one tick, at the end (as his hand answers today);
 //   SPLIT a stack of the pot's let go on the last tick the hold is still closing on that stack's own landing, the top
 //         first; the player's at the end as before.
-// RED AS MEASURED ON 1a6ed23a4 (this commit is the test only): with the SPLIT hand the top stack of the pot's,
-// let go right over the pillar still in the hand, is drawn kept over that pillar for its 4 ticks across and then
-// drops to where it lies in ONE tick: longest drawn step 93.9 mm (bar 60), at 3 pot and at 5 pot. 0 pot passes.
+// MEASURED BEFORE the table's change (ac7793b509, the test alone on 1a6ed23a4): with the SPLIT hand the top stack of
+// the pot's, let go right over the pillar still in the hand, was drawn kept over that pillar for its 4 ticks
+// across and then dropped to where it lies in ONE tick: longest drawn step 93.9 mm (bar 60), at 3 pot and at 5 pot.
 // Read on every drawn tick: the last held step of each stack closes on where it comes to lie (wrist's reading), no
 // drawn step over 60 mm, no two of the change one in another, the counts, and the landings.
 import { afterEach, describe, expect, it } from "vitest";
@@ -40,6 +40,7 @@ const takeAway: (() => void)[] = [];
 afterEach(() => {
   while (takeAway.length) takeAway.pop()!();
   forgetNoSteps();
+  ownLast.clear();
 });
 
 const LEN = 52;
@@ -75,9 +76,14 @@ const SPLIT: StepsGiver = (move) => {
   if (inThePot(move.to)) {
     // The last tick on which the hold has come nearer to this stack's own landing than the tick before.
     while (letGo > touch + 1 && !(flat(holdOn(move, letGo), move.to) < flat(holdOn(move, letGo - 1), move.to))) letGo--;
+    // Top first, none pulled from under another: no later than any of the pot's stacks under it (a lower nth) goes.
+    ownLast.set(`${move.first}:${move.nth}`, letGo);
+    for (let n = 0; n < move.nth; n++) letGo = Math.min(letGo, ownLast.get(`${move.first}:${n}`) ?? letGo);
   }
   return { touch, letGo, holdAt: (t) => holdOn(move, t) };
 };
+/** The made-up SPLIT hand's own last closing tick of each of the pot's stacks, by the move's first tick and its place in the pillar. */
+const ownLast = new Map<string, number>();
 
 const night = () => {
   const world: World = emptyWorld(config, config.seed);

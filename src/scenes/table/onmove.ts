@@ -924,7 +924,9 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
   const tickHz = config.clock.tickHz;
   const lands = landingTickOf(move, steps, tickHz);
   const worldDone = !t.data.path;
-  if (tick >= lands && worldDone) return null;
+  // One stack of a change that is still coming down from over its mates after its way across (`comesDownLate`).
+  const late = !bare && tick >= lands && comesDownLate(t, move, tick, lands);
+  if (tick >= lands && worldDone && !late) return null;
   const at = placeOnMove(move, steps, tick, tickHz);
   const isCard = t.kind === "card";
   const fromYaw = fin(t.data.fromYaw, 0);
@@ -1041,7 +1043,16 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
   // tests/table.rollbreak case 2, stack.You.19 at +55: 82.0 mm from the tick before (the bar is 60). So what it
   // was held up by is given back over the ticks after, no more in a tick than leaves its whole step under
   // `OVER.stepM` (`CHANGE_FALL`). Read tick by tick from its let go: a way of some 16 ticks, once a roll.
-  if (at.part === "goes" && t.kind === "stack" && move.kind === "change_out" && !bare) {
+  // LET GO BY ITSELF OVER THE PILLAR STILL IN HIS HAND, CLOSE TO WHERE IT LANDS (the lead's B8845, Dec 16, 2026: "the
+  // table side of split release aiming"; the men's hand is to let each of the pot's stacks go on its own tick,
+  // top first). Its way across is then a few ticks, and the pillar is still under it when that way ends: held
+  // up only while it "goes", it fell from over the pillar to where it lies in one tick. MEASURED before on
+  // 1a6ed23a4 (tests/table.rollsplit, made-up hand, 3 and 5 of the pot): stack.You.19 let go on +39, 42 mm from
+  // its landing, across in 4 ticks, 89.4 mm over its own way on +43 with the pillar under it, lying on +44:
+  // 93.9 mm in that tick (the bar is 60). Now what it was held up by is given back after its way across too, by
+  // the same rule (`CHANGE_FALL`), over where it lands: it lies when it has come down (`comesDownLate`, a second
+  // at the most after its way across).
+  if ((at.part === "goes" || late) && t.kind === "stack" && move.kind === "change_out" && !bare) {
     const mates = changeMatesUnder(list, t);
     if (mates.length > 0) {
       const seen = memo ?? new Map<string, DrawnOnMove | null>();
@@ -1051,33 +1062,52 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
         for (const under of mates) {
           const was = drawnSeen(world, under, k, seen);
           if (was && was.hidden) continue;
+          // After its way across only what is still in his hand, or goes on over it to the player's piles, holds
+          // it up: one that lies, or goes to the pot as it did, has its place there from the world (which may
+          // be over it: MEASURED, 5 of the pot, the lower ones of the pillar came to lie on the top one).
+          if (k >= lands && !(was && (was.part === "rides" || (was.part === "goes" && under.data.spot === "pile")))) continue;
           const g: Readonly<Thing> = was ? { ...under, p: was.p, q: was.q } : under;
           if (meets(p[0], p[2], yaw, g, 0, size)) up = Math.max(up, g.p[1] + halfOf(under) + halfOf(t) - p[1]);
         }
         return up;
       };
+      if (late) yawOnWay = toYaw;
       let up = upBy(at.p, yawOnWay, tick);
       if (t.data.spot !== "pile") {
         // What it was held up by on the ticks before, less what it may have come down since.
         let held = 0;
+        let lay = false;
         let before: Vec3 | null = null;
         for (let k = hadIt + 1; k <= tick; k++) {
-          const own = k === tick ? { p: at.p, yaw: yawOnWay } : bareAt(world, t, k, seen);
+          const own = k === tick ? { p: at.p, yaw: yawOnWay } : (bareAt(world, t, k, seen) ?? (k >= lands ? { p: move.to, yaw: toYaw } : null));
           if (!own) { held = 0; before = null; continue; }
           const across = before ? hyp2(own.p[0] - before[0], own.p[2] - before[2]) : 0;
           const down = before ? Math.max(0, before[1] - own.p[1]) : 0;
           const give = across < CHANGE_FALL.stepM ? Math.max(0, Math.sqrt(CHANGE_FALL.stepM * CHANGE_FALL.stepM - across * across) - down) : 0;
           held = Math.max(k === tick ? up : upBy(own.p, own.yaw, k), held - give);
           before = [own.p[0], own.p[1], own.p[2]];
+          // Down on a tick before this one, after its way across: it lies from then on, whatever goes over it later.
+          if (late && k >= lands && k < tick && held <= CHANGE_DOWN_M) { lay = true; break; }
         }
-        up = Math.max(up, held);
+        up = lay ? 0 : Math.max(up, held);
+      }
+      if (late) {
+        // Down and the world has laid it: it lies, and is drawn as the world has it.
+        if (up <= CHANGE_DOWN_M && worldDone) return null;
       }
       if (up > 0) at.p[1] += up;
-    }
+      if (late && up > 0) return { p: at.p, q, part: at.part, hidden: false, lift: up };
+    } else if (late && worldDone) return null;
   }
   if (onWay && at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
+/** TUNING. How long after its way across a stack of a change may still be coming down from over its mates, seconds; and under what height it is down, metres. */
+export const CHANGE_DOWN_LATE_SECONDS = 1;
+const CHANGE_DOWN_M = 1e-6;
+/** A stack of a change that left the pillar for the pot, on a tick from the end of its way across to `CHANGE_DOWN_LATE_SECONDS` after. */
+const comesDownLate = (t: Readonly<Thing>, move: Readonly<HandMove>, tick: number, lands: number): boolean =>
+  t.kind === "stack" && move.kind === "change_out" && t.data.spot !== "pile" && tick - lands <= Math.ceil(CHANGE_DOWN_LATE_SECONDS * config.clock.tickHz);
 /** The longest whole step of a stack of a change that comes down from over its mates: under `OVER.stepM`. */
 export const CHANGE_FALL = { stepM: 0.05 } as const;
 /** A thing as it is drawn on a tick, read once in one reading (`seen`). */
