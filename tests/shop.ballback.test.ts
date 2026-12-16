@@ -262,7 +262,7 @@ const thrownAt = (man: Man, ticks = 900) => {
     if (awayAt >= 0 && airAt < 0 && t.where !== "away") airAt = now;
     if (shopOf(world).usedUp?.includes(id!)) named.push(now);
     const list = drawnThings(world.things.list);
-    placeHeldBallsInList(list, heldBallsOf(world), world.things.list, MAX_DRAWN_THINGS);
+    placeHeldBallsInList(list, heldBallsOf(world), world.things.list, MAX_DRAWN_THINGS, now);
     const shown = list.find((x) => x.id === id);
     if (shown && t.where === "away") drawn.push({ tick: now, p: [...shown.p] as Vec3 });
     if (airAt >= 0 || backs.length > 0) way.push({ tick: now, p: [...t.p] as Vec3, where: t.where });
@@ -549,9 +549,20 @@ describe("the catch in the real night: the player's own hand throws the bought b
     expect(-vinces.inM, "on the back, not past its ends").toBeGreaterThanOrEqual(-0.019);
     expect(-vinces.inM, "on the back, not past its ends").toBeLessThanOrEqual(0.09);
     expect(ballInHandAt("Sal", VINCE.handR)).toEqual([VINCE.handR[0], VINCE.handR[1] + BALL_CATCH.inHandUpM, VINCE.handR[2]]);
-    // In his hand on every tick before he gives it back; ON THE TICK HE GIVES IT BACK it is drawn where it leaves him
-    // (the lead's B8190: "his held ball on backTick drawn at back.p"), which is the place the table sets it in the air.
-    for (const d of got.drawn) expect(d.p, `drawn on tick ${d.tick}`).toEqual(d.tick < back.tick ? shownAt : back.row.p);
+    // Start on his hand, rise once to the throw, and stay there until the
+    // table really takes it. A teleport on release must fail this check.
+    let moves = 0;
+    let last = shownAt;
+    for (const d of got.drawn) {
+      if (d.tick <= caughtAt + LEAST / 2) expect(d.p).toEqual(shownAt);
+      if (d.tick >= caughtAt + LEAST) expect(d.p).toEqual(back.row.p);
+      const travel = Math.hypot(...d.p.map((v, i) => v - last[i]!));
+      expect(travel, "carry at " + d.tick).toBeLessThan(0.012);
+      expect(d.p[1]).toBeGreaterThanOrEqual(last[1]);
+      if (travel > 0) moves++;
+      last = d.p;
+    }
+    expect(moves).toBe(LEAST - Math.round(LEAST / 2));
     expect(got.drawn.filter((d) => d.tick >= back.tick).length, told).toBe(1);
     // When he has said it: no sooner than the least hold; where his line of the catch is said, on the tick after its end.
     expect(back.tick - caughtAt, told).toBeGreaterThanOrEqual(LEAST);

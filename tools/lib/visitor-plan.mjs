@@ -159,3 +159,37 @@ export const cueLines = (cues) =>
       ? `${c.thing}: NOT MEASURED, the game did not ask for it in this visit`
       : `${c.thing} (hand ${c.hand}, tick ${c.tick}; the visitor then did: ${c.did}): ${c.teaching.length ? `taught by ${c.teaching.join(", ")}` : "no line of block E2 began before it"}; lines: ${c.lines.map((l) => `${l.lineId} ${l.speaker} "${l.text ?? "?"}"`).join(" / ") || "none"}; the page said "${c.say}"`,
   );
+
+/** The count of nights in a text the page kept (src/core/storage.ts); null where it holds none. Pure. */
+export const nightsKept = (text) => {
+  try {
+    const m = text ? JSON.parse(text) : null;
+    return m && Number.isInteger(m.nightsPlayed) ? m.nightsPlayed : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * What is wrong with a visitor's coming back (tools/visitor.mjs --again). `kept`: the text the page kept when the
+ * night ended by leaving; `sat`: "Sit down" pressed again in the same page; `keptAtReload`: the text kept when the
+ * page was loaded anew in the same browser; `reloaded`: sat at there. Each read: { sitShown, seated, night,
+ * firstLine }. The night sat at is the one after the nights kept at that time, and no kept night is lost. Pure.
+ */
+export const againFaults = ({ kept, sat, keptAtReload, reloaded }) => {
+  const faults = [];
+  const nights = nightsKept(kept);
+  const nightsThen = nightsKept(keptAtReload);
+  if (nights === null) faults.push(`the page kept no count of nights when the night ended (kept: ${kept ?? "nothing"})`);
+  else if (nights < 1) faults.push(`the night that ended was not counted: the page kept ${nights} nights`);
+  if (nights !== null && (nightsThen === null || nightsThen < nights)) faults.push(`loaded anew, the page held ${nightsThen ?? "no"} nights where ${nights} were kept`);
+  for (const [name, r, n] of [["in the same page", sat, nights], ["on the page loaded anew", reloaded, nightsThen]]) {
+    if (!r || !r.sitShown) faults.push(`${name}: no "Sit down" to press`);
+    else if (!r.seated) faults.push(`${name}: "Sit down" was pressed and nobody was seated`);
+    else {
+      if (!r.firstLine) faults.push(`${name}: seated, and no line began`);
+      if (n !== null && r.night !== n + 1) faults.push(`${name}: night ${r.night}, where ${n} nights were kept and the next is ${n + 1}`);
+    }
+  }
+  return faults;
+};

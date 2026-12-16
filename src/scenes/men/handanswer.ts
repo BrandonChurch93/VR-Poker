@@ -134,6 +134,7 @@ export interface HandAnswered {
 interface StateLike {
   action: string;
   actionSince: number;
+  catchMotion?: { kind: string };
   args?: readonly (string | number)[];
   own?: Partial<Record<"toothpick" | "chain" | "jacket", readonly number[]>>;
 }
@@ -175,6 +176,9 @@ export const makeHandAnswer = (root: THREE.Object3D, who: ManName, c: ShowcaseCo
     if (s.action !== "lean back" && s.action !== "lean in") return null;
     const a = handAnswerOf(s.args?.[0]);
     if (!a || !upper || !fore || !hand || !finger || !head || !neck || !chest) return null;
+    // Only a fallback when the event has no physical ball. A real catch
+    // follows the object, not the clock of the accompanying lean.
+    if (a.move === "catch" && s.catchMotion && s.catchMotion.kind !== "dart") return null;
     const step = Math.floor((tick - s.actionSince) / k);
     const { to, on } = handSharesAt(a, step);
     if (!(to > 0)) return null;

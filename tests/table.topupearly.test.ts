@@ -1,0 +1,168 @@
+// THE POT IS PUSHED, MONEY COMES BACK OR HE PAYS AGAIN WHILE A PAYMENT STILL WAITS FOR HIS TOP UP (the lead's B8304
+// and B8313, Dec 16, 2026: "no missing or doubled payment on early pot push/new deal or interruption"; "allow the
+// visible payment to arrive later, never change betting timing, accounting or ownership").
+//
+// A made case on a real night: night.first, seed 1987, every system, autoplay, no man's body built (the table's
+// own ways are what moves). Donnie tops up on game tick 36367 and calls 4 on the same tick; the four stacks of
+// the call wait for the top up (money.ts, `potWait`). Then, `AFTER` ticks into the wait, the table is told what
+// the game would tell it, by the table's own calls and no game event (the night as played never does it: the
+// least from a payment to the pot's push is 673 ticks, a wait is 109 to 162):
+//   pot to Vince      potTo(things, "Vince", the whole pot, "pot" by the dealer)
+//   back to Donnie    potTo(things, "Donnie", 2, "take_back")
+//   pays again        pushToPot(things, "Donnie", 2, "raise")
+//   Vince pays with it  the pot to Vince, then Vince pays all he has and one more
+// Held, each case, on every tick to 400 ticks on:
+//   - the stacks on the felt are as many as before, each id once (none lost, none made twice);
+//   - on the tick of the call the money of each seat and of the pot is what the call says, and stays so;
+//   - no stack that waited gets a stamp other than the top up's before it LAY (on the table, on no way): none is
+//     sent from the place in the air it was made in;
+//   - in the end every stack that waited lies, on its owner's pile place or in the pot, and none waits.
+import { describe, expect, it, vi } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import type { Thing, World } from "../src/core/world";
+import type { SeatName } from "../src/game/events";
+import { TABLE } from "../src/scenes/table";
+import { moneyOf, potOf, potTo, pushToPot, worthOf } from "../src/scenes/table/money";
+
+vi.setConfig({ testTimeout: 900_000 });
+const SEATS4: readonly SeatName[] = ["You", "Sal", "Vince", "Donnie"];
+const stacks = (w: World): Thing[] => (w.things.list as Thing[]).filter((t) => t && t.kind === "stack" && t.where !== "away");
+const lies = (t: Thing): boolean => t.where === "table" && t.data.path !== true && t.heldBy === null;
+type Counts = Record<SeatName | "pot", number>;
+const countsOf = (w: World): Counts => ({ You: worthOf(moneyOf(w.things, "You")), Sal: worthOf(moneyOf(w.things, "Sal")), Vince: worthOf(moneyOf(w.things, "Vince")), Donnie: worthOf(moneyOf(w.things, "Donnie")), pot: worthOf(potOf(w.things)) });
+
+/** Plays to Donnie's top up, `after` ticks into the wait does `what`, and reads 400 ticks. */
+const run = (after: number, what: (w: World, tick: number, waited: readonly string[]) => Partial<Counts>) => {
+  const set = makeSystems();
+  const engine = createEngine({ seed: 1987, mode: "capture", preset: "night.first", config, systems: set.systems, autoplay: true });
+  const w = engine.world;
+  let top = -1;
+  for (let i = 0; i < 60000 && top < 0; i++) {
+    engine.step(1);
+    if (w.game.happenings.some((h) => h.kind === "man_tops_up" && h.man === "Donnie")) top = w.tick;
+  }
+  expect(top, "Donnie's top up").toBeGreaterThan(0);
+  engine.step(1);
+  const waited = stacks(w).filter((t) => typeof t.data.potWait === "string").map((t) => t.id);
+  engine.step(after - 1);
+  const ids0 = stacks(w).map((t) => t.id).sort();
+  const before = countsOf(w);
+  const where0 = waited.map((id) => { const t = stacks(w).find((x) => x.id === id)!; return `${t.where}${t.data.path === true ? " on its way" : ""} y ${t.p[1].toFixed(3)}`; });
+  const change = what(w, w.tick, waited);
+  const want: Counts = { ...before };
+  for (const k of Object.keys(change) as (keyof Counts)[]) want[k] += change[k]!;
+  expect(countsOf(w), "the counts on the tick of the call").toEqual(want);
+  const bad: string[] = [];
+  const said: string[] = [];
+  const lay = new Map<string, boolean>(waited.map((id) => [id, where0[waited.indexOf(id)]!.startsWith("table y")]));
+  const lastStamp = new Map<string, string>();
+  // The game goes on (other seats pay and are paid): only what the call changed is held, by the stacks that waited and the ids.
+  let lastTick = 0;
+  for (let n = 0; n < 400; n++) {
+    engine.step(1);
+    const tick = w.tick - 1;
+    lastTick = tick;
+    const now = stacks(w);
+    const ids = now.map((t) => t.id);
+    if (new Set(ids).size !== ids.length) bad.push(`tick ${tick}: an id twice`);
+    for (const id of ids0) if (!ids.includes(id)) bad.push(`tick ${tick}: ${id} is gone`);
+    for (const id of waited) {
+      const t = now.find((x) => x.id === id)!;
+      const stamp = `${String(t.data.mvKind)}@${String(t.data.mvFirst)}`;
+      if (lastStamp.get(id) !== stamp) {
+        if (lastStamp.has(id) || t.data.mvKind !== "top_up") {
+          const fromY = Number(t.data.mvFy);
+          said.push(`${id.replace("stack.", "")} ${String(t.data.mvKind)} by ${String(t.data.mvSeat)} +${tick - top} from y ${fromY.toFixed(3)}${lay.get(id) ? "" : " NOT LAIN"}`);
+          if (t.data.mvKind !== "top_up" && !lay.get(id)) bad.push(`tick ${tick}: ${id} stamped ${String(t.data.mvKind)} from y ${fromY.toFixed(3)} (${((fromY - TABLE.feltY) * 1000).toFixed(0)} mm over the felt) before it lay`);
+        }
+        lastStamp.set(id, stamp);
+      }
+      if (lies(t)) lay.set(id, true);
+    }
+  }
+  const end = waited.map((id) => stacks(w).find((x) => x.id === id)!);
+  return { w, top, waited, where0, before, bad, said, end, lastTick };
+};
+
+describe("a payment that waits for a top up, and what comes before the top up is over", () => {
+  const AFTERS = (process.env.AFTERS ?? "40,104").split(",").map(Number);
+  for (const after of AFTERS) {
+    it(`+${after}: the pot is pushed to Vince: his by count on the tick, none sent from the air, all lie on his piles in the end`, () => {
+      let pot = 0;
+      const r = run(after, (w, tick) => {
+        pot = worthOf(potOf(w.things));
+        expect(potTo(w.things, "Vince", pot, tick, clockNumbers(), { seat: "Sal", kind: "pot" }), "stacks of the pot sent").toBe(pot);
+        return { Vince: pot, pot: -pot };
+      });
+      console.log(`EARLY +${after} pot to Vince (${pot}): waited ${r.waited.join(",")} then ${r.where0.join(" | ")}; stamps: ${r.said.join("; ") || "none"}; misses ${r.bad.length}`);
+      expect(r.waited.length, "stacks that waited").toBe(4);
+      expect(r.bad).toEqual([]);
+      for (const t of r.end) {
+        expect(lies(t), `${t.id} lies in the end`).toBe(true);
+        expect(t.owner, `${t.id}: its owner`).toBe("Vince");
+        expect(typeof t.data.potWait, `${t.id} waits no more`).toBe("undefined");
+        expect(Math.hypot(t.p[0] - -0.859, t.p[2]), `${t.id} lies at Vince's side of the felt`).toBeLessThan(0.6);
+      }
+    });
+  }
+  it("+40: two of the pot come back to Donnie: his by count on the tick, they lie on his pile with the top up and go nowhere", () => {
+    const r = run(40, (w, tick) => {
+      expect(potTo(w.things, "Donnie", 2, tick, clockNumbers(), { seat: "Donnie", kind: "take_back" })).toBe(2);
+      return { Donnie: 2, pot: -2 };
+    });
+    console.log(`EARLY +40 two back to Donnie: stamps: ${r.said.join("; ") || "none"}; in the end ${r.end.map((t) => `${t.id.replace("stack.", "")} ${t.owner ?? "pot"} ${lies(t) ? "lies" : "NOT lying"}`).join(", ")}; misses ${r.bad.length}`);
+    expect(r.bad).toEqual([]);
+    for (const t of r.end) expect(lies(t), `${t.id} lies in the end`).toBe(true);
+  });
+  it("+40: the whole pot comes to Donnie himself: the four are his again, lie on his piles with the top up and get no other stamp", () => {
+    let pot = 0;
+    const r = run(40, (w, tick) => {
+      pot = worthOf(potOf(w.things));
+      expect(potTo(w.things, "Donnie", pot, tick, clockNumbers(), { seat: "Sal", kind: "pot" })).toBe(pot);
+      return { Donnie: pot, pot: -pot };
+    });
+    console.log(`EARLY +40 the whole pot (${pot}) to Donnie: stamps: ${r.said.join("; ") || "none"}; in the end ${r.end.map((t) => `${t.id.replace("stack.", "")} ${t.owner ?? "pot"} pile ${String(t.data.pile)} ${lies(t) ? "lies" : "NOT lying"} y ${t.p[1].toFixed(3)}`).join(", ")}; misses ${r.bad.length}`);
+    expect(r.bad).toEqual([]);
+    expect(r.said, "stamps other than the top up's on the four").toEqual([]);
+    for (const t of r.end) {
+      expect(lies(t), `${t.id} lies in the end`).toBe(true);
+      expect(t.owner, `${t.id}: its owner`).toBe("Donnie");
+      expect(Number(t.data.pile), `${t.id}: a pile of his`).toBeGreaterThanOrEqual(0);
+      expect(typeof t.data.potWait, `${t.id} waits no more`).toBe("undefined");
+    }
+  });
+  it("+40: Donnie pays two more: counted once each, the six go to the pot after the top up, none from the air", () => {
+    const r = run(40, (w, tick, waited) => {
+      const took = pushToPot(w.things, "Donnie", 2, tick, clockNumbers(), { seat: "Donnie", kind: "raise" });
+      expect(took.length).toBe(2);
+      for (const t of took) expect(waited.includes(t.id), `${t.id} was not one that waited already`).toBe(false);
+      return { Donnie: -2, pot: 2 };
+    });
+    console.log(`EARLY +40 Donnie pays two more: stamps: ${r.said.join("; ") || "none"}; misses ${r.bad.length}`);
+    expect(r.bad).toEqual([]);
+    for (const t of r.end) {
+      expect(lies(t), `${t.id} lies in the end`).toBe(true);
+      expect(typeof t.data.potWait, `${t.id} waits no more`).toBe("undefined");
+    }
+  });
+  it("+40: the pot to Vince, and Vince pays all he has and one more at once: the one not yet his on the felt is the pot's again, none made", () => {
+    let all = 0, n0 = 0;
+    const r = run(40, (w, tick) => {
+      const pot = worthOf(potOf(w.things));
+      potTo(w.things, "Vince", pot, tick, clockNumbers(), { seat: "Sal", kind: "pot" });
+      n0 = stacks(w).length;
+      const his = moneyOf(w.things, "Vince").filter((t) => t.kind === "stack");
+      const here = his.filter((t) => typeof t.data.potWait !== "string").length;
+      all = here + 1;
+      const took = pushToPot(w.things, "Vince", all, tick, clockNumbers(), { seat: "Vince", kind: "bet" });
+      expect(took.length + 1, "stacks his payment took, and the one that waits").toBe(all);
+      expect(stacks(w).length, "no stack is made for it").toBe(n0);
+      return { Vince: pot - all, pot: -pot + all };
+    });
+    console.log(`EARLY +40 pot to Vince and he pays ${all}: stamps: ${r.said.join("; ") || "none"}; in the end ${r.end.map((t) => `${t.id.replace("stack.", "")} ${t.owner ?? "pot"} ${lies(t) ? "lies" : "NOT lying"}`).join(", ")}; misses ${r.bad.length}`);
+    expect(r.bad).toEqual([]);
+    for (const t of r.end) expect(lies(t), `${t.id} lies in the end`).toBe(true);
+  });
+});

@@ -81,6 +81,7 @@ export const TABLE_KINDS = [
   "stare.end", // man
   "lean.back",
   "look.pink_light",
+  "look.pink_light.end",
   "cigar.light",
   "teller.out_of_view", // man: the player has turned so that this man is out of his view
   "teller.in_view", // man

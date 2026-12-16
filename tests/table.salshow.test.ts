@@ -5,7 +5,7 @@
 //
 // WHAT IS ASKED (src/scenes/table/cards.ts: SAL_SHOW, holdSalShow, stepSalShow), in night.first, seed 2, the
 // player played by the game, the sound's list read, stepped to Sal's first show (hand_shown on tick 8,308):
-//   1. with no step named (SAL_SHOW.layStep null, as it is until the men play the performance) his cards are
+//   1. with no step named (SAL_SHOW.layStep null, as it was until the performance was played) his cards are
 //      laid on the tick after hand_shown, face up, as before: nothing is changed;
 //   2. with step 25 named and his action as long as the performance (45 steps): his five cards stay in his fan,
 //      face down, through the tick 13 before the step's; they are laid face up 12 ticks before it; on the tick
@@ -47,11 +47,14 @@ import { createRandom } from "../src/core/random";
 import type { Ctx, FrameInfo, Stage, Thing, Vec3, World } from "../src/core/world";
 import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
 import { joinFromDisk as joinSalFromDisk } from "../src/scenes/sal/built/testing";
+import { SHOW_LAY_STEP } from "../src/scenes/sal/built/played";
 import { SAL } from "../src/scenes/sal/character";
 import { FAN_WAY_TICKS, SAL_SHOW, fanCardPose, rowCardPose, salFanHoldAt, system as tableSystem } from "../src/scenes/table";
 import { readTheList } from "../src/sound/testing/listread";
 
 const SEED = 2;
+/** The step the tree names, read before any row writes its own. */
+const NAMED = SAL_SHOW.layStep;
 const PER_STEP = clockNumbers().tickHz / clockNumbers().puppetStepHz;
 /** The step of "sal.action.show-his-cards.1" that lays his cards, and the performance's steps (the men's numbers). */
 const LAY_STEP = 25;
@@ -106,12 +109,17 @@ const firstLaid = (s: Show): number => [...s.ticks.values()].find((t) => all(t.s
 const firstLying = (s: Show): number => [...s.ticks.values()].find((t) => all(t.spots, "row") && all(t.faceUp, true) && all(t.where, "table") && t.off <= LIES_M)?.tick ?? -1;
 
 describe("Sal's fan and the step of his show that lays it", () => {
+  // RESTATED Dec 16, 2026 (the lead's B8305): the performance is played now and the commit that plays it named
+  // the step (16: the puppet step on which his body draws the file's step 25, played.ts SHOW_LAY_STEP;
+  // tests/men.salshowplays.test.ts reads that night). Each row here names its own step, as before, and the
+  // number the tree names is put back after each.
   afterEach(() => {
-    SAL_SHOW.layStep = null;
+    SAL_SHOW.layStep = NAMED;
   });
 
   it("no step named: his cards are laid on the tick after hand_shown, face up, as before", async () => {
-    expect(SAL_SHOW.layStep, "no step is named until the men play the performance").toBeNull();
+    expect(NAMED, "the step the tree names").toBe(SHOW_LAY_STEP);
+    SAL_SHOW.layStep = null;
     const s = await readShow(null);
     expect(s.shownAt, "Sal's first show of the night").toBe(8308);
     expect(all(s.ticks.get(s.shownAt)!.spots, "fan"), "in his fan on the tick of hand_shown").toBe(true);

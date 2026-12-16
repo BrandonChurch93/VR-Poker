@@ -299,7 +299,12 @@ export interface MarkSound {
   /** How hard each mark of one run of the action sounds, 0 to 1, in the order of its marks. A mark the list
    *  does not reach, or no list: the plain force. */
   forces?: readonly number[];
+  /** Not where the table keeps the money owed (`world.things.owed` is there): the table then says the take itself,
+   *  on the tick a stack leaves the player's pile (the cues `money.fine` and `money.price`, src/sound/things.ts). */
+  unlessOwedKept?: true;
 }
+/** True where the table keeps what the player owes a man (its `owed` rows, read by name: an older table has none). */
+export const owedKept = (world: Readonly<World>): boolean => Array.isArray((world.things as { owed?: unknown } | undefined)?.owed);
 /**
  * F1.44, Donnie "drumming on the table with two fingers": the business `drum the rail`, six keys marked "knock".
  * The row `table.fingertap` is one tap of 0.5 s (sound/sounds.json, written on the lead's word B4285 (3), Dec 8, 2026).
@@ -316,7 +321,11 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // "take the keys": the dealer's hand closes on the staked keys in the pot (`grab`). The list: "keys picked up, shaken or dropped".
   { action: "take the keys", mark: "grab", id: "keys.handle" },
   // "take the money": the man the money goes to picks the stack up (`grab`). The list: "a stack picked up, counted or riffled with a thumb".
-  { action: "take the money", mark: "grab", id: "money.handle" },
+  // Dec 16, 2026 (the lead's B8272 and B8274): the mark is the hand's own time, not the stack's. Where the table keeps
+  // the money owed it says the take on the one tick a stack leaves the player's pile, and that is heard in its place
+  // (ACTIVITY_SOUNDS, src/sound/things.ts): once a take, and not at all when no stack moved. This row sounds only on a
+  // table that says no such thing, and goes when no such table is left.
+  { action: "take the money", mark: "grab", id: "money.handle", unlessOwedKept: true },
   // "puff his cigar", its second variant alone has a `knock`: "taken out and the ash knocked off to the side". The list: "ash tapped".
   { action: "puff his cigar", mark: "knock", id: "cigar.ash" },
   // TWO AT A POINT OF THE ACTION, Dec 15, 2026 (the same call): these two actions carry no mark where the list's
@@ -363,19 +372,20 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
 export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[] = MARK_SOUNDS): { id: string; source: string; force: number }[] => {
   const out: { id: string; source: string; force: number }[] = [];
   if (!table.length) return out;
+  const kept = owedKept(world);
   for (const man of MEN) {
     // A row at a point of the action: the tick is counted as the men's engine counts a key's (marksOf of the men's api).
     const now = world.men[man];
     if (now.action !== "idle") {
       for (const row of table) {
-        if (row.at === undefined || row.action !== now.action || (row.man && row.man !== man)) continue;
+        if (row.at === undefined || row.action !== now.action || (row.man && row.man !== man) || (row.unlessOwedKept && kept)) continue;
         if (world.tick === now.actionSince + Math.round(row.at * (now.actionUntil - now.actionSince))) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[0] ?? TUNING.plainForce });
       }
     }
     const marks = actionMarks(world, man);
     if (!marks.length) continue;
     for (const row of table) {
-      if (row.mark === undefined || (row.man && row.man !== man)) continue;
+      if (row.mark === undefined || (row.man && row.man !== man) || (row.unlessOwedKept && kept)) continue;
       // The n-th mark of this name in the action takes the n-th level of the list.
       const same = marks.filter((m) => m.action === row.action && m.mark === row.mark);
       same.forEach((m, n) => {

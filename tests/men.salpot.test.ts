@@ -6,7 +6,7 @@
 // left, his right hand sweeps; to the man on his right, his left hand sweeps) and the puppet had one variant, so
 // number 1 played for every pot and numbers 2 and 3 were started by no code. His knock held the home pose (three
 // in the puppet, one in the file, no rule). Now: the push's performance is its argument's (whom the pot goes
-// to), drawn from no stream, and the knock plays the file's one. "show his cards" waits and says why.
+// to), drawn from no stream, and the knock and show each play the file's one.
 //
 // The push stays ONE variant of the puppet's (`variants: 1`, `byArgs: 3`): the three are not ways he draws among.
 // The same man winning two pots running gets the same sweep twice: the file holds one for each direction.
@@ -46,18 +46,16 @@ describe("Sal's push of the pot by who won it", () => {
     for (let v = 0; v < 3; v += 1) expect(def.seconds(["Donnie"], { unit: "sal", variant: v })).toBe(def.seconds(["Donnie"]));
   });
 
-  it("plays the file's performance of that number, and the knock plays the file's one; the show of his cards waits and says why", async () => {
+  it("plays the file's performance of that number, and the knock plays the file's one, and the show of his cards plays the file's one", async () => {
     const seated = await seatThree("rough", false);
     try {
       const names = new Set((seated.men.Sal as unknown as { clips: ReadonlyMap<string, unknown> }).clips.keys());
       for (let v = 0; v < 3; v += 1) expect(playedFor(PUSH, v, names)).toMatchObject({ kind: "PLAYS", name: clipOf(v) });
       for (let v = 0; v < ACTIONS["knock"]!.variants; v += 1) expect(playedFor("knock", v, names)).toMatchObject({ kind: "PLAYS", name: "sal.action.check.1" });
-      for (let v = 0; v < ACTIONS["show his cards"]!.variants; v += 1) {
-        const p = playedFor("show his cards", v, names);
-        expect(p.kind).toBe("UNKNOWN");
-        expect(p.name).toBeNull();
-        expect(p.why).toContain(NOT_YET["show his cards"]!);
-      }
+      // RESTATED Dec 16, 2026 (the lead's B8305): the show waited here (UNKNOWN, with NOT_YET's word). It plays the
+      // file's one now, by rule 4b, as the knock does; tests/men.salshowplays.test.ts reads it in a night.
+      expect(Object.keys(NOT_YET)).toEqual([]);
+      for (let v = 0; v < ACTIONS["show his cards"]!.variants; v += 1) expect(playedFor("show his cards", v, names)).toMatchObject({ kind: "PLAYS", name: "sal.action.show-his-cards.1" });
       const drawn = (seconds as unknown as { drawn: Record<string, Record<string, (number | null)[]>> }).drawn["sal"]!;
       expect(drawn[PUSH]).toHaveLength(1);
       const picked = (seconds as unknown as { drawnByArgs: Record<string, Record<string, (number | null)[]>> }).drawnByArgs["sal"]!;
@@ -65,7 +63,10 @@ describe("Sal's push of the pot by who won it", () => {
       const file = seconds as unknown as { steps: Record<string, number>; stepHz: number };
       for (let v = 0; v < 3; v += 1) expect(picked[PUSH]![v]).toBeCloseTo(file.steps[clipOf(v)]! / file.stepHz, 5);
       expect(drawn["knock"]!.every((x) => typeof x === "number" && x > 0)).toBe(true);
-      expect(drawn["show his cards"]).toEqual([null, null, null]);
+      // RESTATED Dec 16, 2026 (B8305): null, null, null while the show waited. The tool writes the file's whole length
+      // for a performance that plays (45 steps over 15); the game's 18 steps cut what is drawn (played.ts, SKIPPED_STEPS).
+      for (const x of drawn["show his cards"]!) expect(x).toBeCloseTo(file.steps["sal.action.show-his-cards.1"]! / file.stepHz, 5);
+      expect(drawn["show his cards"]).toHaveLength(ACTIONS["show his cards"]!.variants);
     } finally {
       seated.leave();
     }
@@ -131,12 +132,13 @@ describe("Sal's push of the pot by who won it", () => {
   // hands to be done, so the money moved with no hand on it; this row then held the pushes and his shows of cards
   // on the ticks of 68b03b990. The night's ticks after its first pot are other ticks now (the push no longer
   // stands between pot_ended and pot_pushed), so the row holds what the ruling asks instead, on every pot.
-  it("in a night, every push is the one for its winner and begins within a puppet step of pot_pushed, never on pot_ended; the hand does not end under it (seed 1987, to tick 25,000)", async () => {
+  it("in a night, every push or pull is the one for its winner and begins within a puppet step of pot_pushed, never on pot_ended; the hand does not end under it (seed 1987, to tick 25,000)", { timeout: 180_000 }, async () => {
     await readTheList();
     const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
     const w = night.engine.world as World;
     let last = -1;
     const pushes: { tick: number; to: string; variant: number; ticks: number; busy: number }[] = [];
+    const pulls: { tick: number; busy: number }[] = [];
     const shows: [number, number][] = [];
     const pots: { ended: number; pushed: number; to: readonly string[]; handEnded: number }[] = [];
     for (let i = 0; i < 25_000 && !w.game.over; i += 1) {
@@ -150,6 +152,7 @@ describe("Sal's push of the pot by who won it", () => {
       const s = w.men.Sal;
       if (s.actionSince === last) continue;
       last = s.actionSince;
+      if (s.action === "pull in the pot") pulls.push({ tick: last, busy: s.busyUntil ?? -1 });
       if (s.action === PUSH) {
         pushes.push({ tick: s.actionSince, to: String(s.args[0] ?? ""), variant: s.variant, ticks: s.actionUntil - s.actionSince, busy: s.busyUntil ?? -1 });
         expect(s.variant, `the push of tick ${s.actionSince} to ${JSON.stringify(s.args)}`).toBe(want(s.args));
@@ -164,13 +167,21 @@ describe("Sal's push of the pot by who won it", () => {
     expect(shows[0]).toEqual([8104, 2]);
     const whole = pots.filter((x) => x.pushed >= 0 && x.handEnded >= 0);
     expect(whole.length).toBeGreaterThanOrEqual(3);
+    expect(whole.some(pot => pot.to.includes("Sal"))).toBe(true);
+    expect(pulls.filter(p => !pots.some(pot => pot.to.includes("Sal") && p.tick >= pot.pushed && p.tick - pot.pushed < k))).toEqual([]);
     for (const pot of whole) {
       const his = pushes.filter((x) => x.tick >= pot.ended && x.tick < pot.handEnded);
+      const pulled = pulls.filter((x) => x.tick >= pot.ended && x.tick < pot.handEnded);
       if (pot.to.includes("Sal")) {
         // His own pot: he pulls it in, and pushes nothing.
         expect(his, `the pot pushed at ${pot.pushed}`).toEqual([]);
+        expect(pulled).toHaveLength(1);
+        expect(pulled[0]!.tick).toBeGreaterThanOrEqual(pot.pushed);
+        expect(pulled[0]!.tick - pot.pushed).toBeLessThan(k);
+        expect(pot.handEnded).toBeGreaterThanOrEqual(pulled[0]!.busy);
         continue;
       }
+      expect(pulled).toEqual([]);
       // One push a pot, to the winner, begun on pot_pushed's tick or within a puppet step of it; none before it.
       expect(his.length, `the pot pushed at ${pot.pushed}`).toBe(1);
       expect(his[0]!.tick).toBeGreaterThanOrEqual(pot.pushed);

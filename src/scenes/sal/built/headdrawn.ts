@@ -63,6 +63,7 @@ import {
 } from "./plan";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
 import { MAX_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
+import { FINE_PIVOTS, fineOn, fineOnHead, fineRoom, fineStepAt } from "./fine";
 import {
   TAKE_OFF_TICKS,
   takeOffLeanAt,
@@ -678,6 +679,20 @@ const laidAt = (
     N = leaned(N);
     H = leaned(H);
     Qh = qMul(about, Qh);
+  }
+  // His take of money owed, as the drawer lays it (./man.ts 1c, ./fine.ts): he stands and bends over the felt.
+  {
+    const fine = fineOn(s as unknown as { action: string; actionSince: number; actionUntil: number; args?: readonly unknown[] }, tick, clockNumbers(c).tickHz / clockNumbers(c).puppetStepHz);
+    if (fine) {
+      const at: Vec3 = [fr.seat[0], fr.seat[1], fr.seat[2]];
+      const fwd: Vec3 = [fr.f[0], 0, fr.f[2]];
+      const step = fineStepAt(fine.j, fine.ticks, clockNumbers(c).tickHz / clockNumbers(c).puppetStepHz, fine.ask, fineRoom(FINE_PIVOTS.holdRest, at, fwd), { at, forward: fwd });
+      const on = fineOnHead(C, N, H, Qh as [number, number, number, number], step.up, step.forward, step.bend);
+      C = on.C;
+      N = on.N;
+      H = on.H;
+      Qh = on.Qh as Q;
+    }
   }
   const bare = qMul(Qh, HEAD_REST_BACK);
   const seat: Seat = {

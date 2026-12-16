@@ -17,6 +17,9 @@
 //                  (tools/lib/visitor-plan.mjs). With it the game is stepped a tick at a time and every row of
 //                  its happenings is kept: each move is printed with what the game heard of it and the lines
 //                  that began after it. That run is a record of those moves, never the pass of the whole hand.
+//   --again        after the leaving, "Sit down" is pressed again in the same page, and then the page is loaded
+//                  anew in the same browser and sat at once more: what the page kept, the night's number and the
+//                  first line said are read each time. A fault there makes the exit code 1.
 //
 // The game's ticks are stepped by the tool (vrPoker.step); every wait is a count of ticks and a state read,
 // never wall seconds. Seconds are printed as measures. This machine draws in software: no measure here says
@@ -35,14 +38,14 @@ import { main, parse, whole, shown, oneLine } from "./lib/cli.mjs";
 import { root, config as readConfig, commit, dirty, mountainTime } from "./lib/paths.mjs";
 import { fromSrc } from "./lib/src.mjs";
 import { readFileSync } from "node:fs";
-import { planOf, takenOf, cuesOf, cueLines, pixelOf, insideBox, moneyHeld, MOVES, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "./lib/visitor-plan.mjs";
+import { planOf, takenOf, cuesOf, cueLines, pixelOf, insideBox, moneyHeld, againFaults, MOVES, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "./lib/visitor-plan.mjs";
 
-const USAGE = "node tools/visitor.mjs [--address <url>] [--seed <n>] [--hand <n>] [--every <ticks>] [--moves <move,move>] [--out <dir>]";
+const USAGE = "node tools/visitor.mjs [--address <url>] [--seed <n>] [--hand <n>] [--every <ticks>] [--moves <move,move>] [--again] [--out <dir>]";
 const config = readConfig();
 const MOVE_KEYS = ["a", "b", "d", "s", "y", "1", "2", "3", "4", "5"];
 
 await main(import.meta.url, "visitor", USAGE, async (argv) => {
-  const o = parse(argv, { valued: ["address", "seed", "hand", "every", "out", "moves"] });
+  const o = parse(argv, { valued: ["address", "seed", "hand", "every", "out", "moves"], switches: ["again"] });
   const movesAsked = o.moves ? String(o.moves).split(",").map((m) => m.trim()).filter(Boolean) : [];
   for (const m of movesAsked) if (!MOVES.includes(m)) throw new Error(`--moves knows ${MOVES.join(", ")}; not "${m}"`);
   const hand = o.hand === undefined ? 1 : whole(o.hand, "hand", 0, 60);
@@ -496,6 +499,58 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     record.help = { opened: helped.helpOpen, tick: helped.tick };
     record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown };
     console.log(`  tick ${String(left.tick).padStart(6)}  leaving: L held for 2.2 s with the help open: ${left.nightOver ? `the night is over (${left.reason})` : "the night did NOT end"}; the page ${left.sitShown ? 'shows "Sit down" again' : 'does not show "Sit down"'}`);
+    // ---- --again (the lead's B8314): the visitor who left presses "Sit down" again in the same page, and then
+    // loads the page anew in the same browser and sits once more. What was kept, the night's number and the first
+    // line said are read each time; againFaults (tools/lib/visitor-plan.mjs) says what is wrong with them. ----
+    if (o.again) {
+      const { STORAGE_KEY } = await fromSrc("core", "storage.ts");
+      const keptText = () => page.evaluate((k) => { try { return localStorage.getItem(k); } catch { return null; } }, STORAGE_KEY);
+      const sitAndHear = async (name) => {
+        const read = { sitShown: (await ui()).sitShown, seated: false, night: null, firstLine: null, ticks: 0, nightOver: null };
+        if (read.sitShown) {
+          await page.click("#sit");
+          read.seated = await page.waitForFunction(() => window.vrPoker.seated(), null, { timeout: 180000 }).then(() => true, () => false);
+        }
+        if (read.seated) {
+          for (let done2 = 0; done2 < 1500 && !read.firstLine; ) {
+            const got = await page.evaluate((most) => {
+              const v = window.vrPoker;
+              let line = null;
+              let n = 0;
+              for (; n < most && !line; n++) {
+                v.step(1);
+                const l = v.state().talk.started.find((x) => x.what === "line");
+                if (l) line = { lineId: l.lineId, moment: l.momentId, speaker: l.speaker };
+              }
+              const w = v.state();
+              return { line, n, tick: w.tick, night: (w.talk?.memory?.nightsPlayed ?? 0) + 1, nightOver: Boolean(w.game.view && w.game.view.nightOver) };
+            }, 120);
+            done2 += got.n;
+            Object.assign(read, { ticks: done2, night: got.night, nightOver: got.nightOver, firstLine: got.line ? { ...got.line, tick: got.tick } : null });
+          }
+          await page.evaluate(() => window.vrPoker.step(0));
+          await frame();
+        }
+        await page.screenshot({ path: join(outDir, `${name}.png`) });
+        return read;
+      };
+      const kept = await keptText();
+      const sat = await sitAndHear("again");
+      await page.reload({ waitUntil: "load", timeout: 120000 });
+      await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 180000 });
+      await page.evaluate(() => window.vrPoker.ready);
+      await frame();
+      const keptAtReload = await keptText();
+      const reloaded = await sitAndHear("reloaded");
+      const faults = againFaults({ kept, sat, keptAtReload, reloaded });
+      record.again = { kept, sat, keptAtReload, reloaded, faults };
+      const say = (r) => `${r.sitShown ? "" : 'no "Sit down" to press; '}${r.seated ? `seated, night ${r.night}, first line ${r.firstLine ? `${r.firstLine.lineId} (${r.firstLine.moment}, ${r.firstLine.speaker}) after ${r.ticks} ticks` : `none in ${r.ticks} ticks`}` : "NOT seated"}`;
+      console.log(`  again: the page kept ${kept ?? "nothing"} when the night ended`);
+      console.log(`  again: "Sit down" pressed in the same page: ${say(sat)}`);
+      console.log(`  again: the page loaded anew in the same browser (kept there: ${keptAtReload ?? "nothing"}), "Sit down" pressed: ${say(reloaded)}`);
+      for (const f of faults) console.log(`      FAULT ${f}`);
+      console.log(`  again: ${faults.length ? `${faults.length} fault${faults.length === 1 ? "" : "s"}` : "no fault"}; stills ${shown(join(outDir, "again.png"))}, ${shown(join(outDir, "reloaded.png"))}`);
+    }
     const totalAfter = done.view.totalDollars;
     const moved = MOVE_KEYS.filter((k) => keysPressed.map((c) => c.toLowerCase()).includes(k) || keysPressed.includes(`Key${k.toUpperCase()}`) || keysPressed.includes(`Digit${k}`));
     record.ticks = { from: before.tick, to: done.tick };
@@ -543,6 +598,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       console.log(`visitor: ${good ? "PASS" : "FAIL"}, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, ${good ? "was played" : "was not played clean"} at ${o.address ? url.href : "a build served from this machine (not the live address)"}.`);
       code = good ? 0 : 1;
     }
+    if (record.again && record.again.faults.length) code = 1;
   } catch (e) {
     record.failed = oneLine(e);
     record.pageErrors = errors;

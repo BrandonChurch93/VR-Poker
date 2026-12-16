@@ -12,7 +12,9 @@ describe("the acts done by real controls", () => {
     expect(new Set(ACTS.map((a: { name: string }) => a.name)).size).toBe(ACTS.length);
     for (const a of ACTS) {
       expect(a.control.length).toBeGreaterThan(10);
-      expect(a.wanted.length).toBeGreaterThan(0);
+      // an act with no row of the script waiting on it is one kept for its picture of the grip, and says so
+      if (a.wanted.length === 0) expect(a.name).toMatch(/^house-read/);
+      else expect(a.wanted.length).toBeGreaterThan(0);
       expect(typeof a.run).toBe("function");
     }
   });
@@ -50,6 +52,7 @@ describe("the acts done by real controls", () => {
   });
 
   it("an act after which nothing was heard says so, and a press that took nothing says so", () => {
+    expect(linesOf({ name: "house-read", control: "press on the house card", wanted: [], fromTick: 1, toTick: 2, thing: "house_card", took: true, by: "left", roseM: 0.3 }).join("\n")).toMatch(/the left hand took house_card[\s\S]*the script waits on: no row/);
     const quiet = linesOf({ name: "dice", control: "press on a die", wanted: ["dice.roll"], fromTick: 1, toTick: 2, thing: "dice.0", took: false, heard: { things: [], game: [], lines: [], moves: [], presses: [] } });
     expect(quiet[0]).toContain("MEASURED: a press on dice.0 did not take it.");
     expect(quiet.slice(1, 5)).toEqual(["  the table said: nothing", "  the game heard of the player: nothing", "  the hands' reader: nothing", "  lines that began: none"]);
