@@ -11,8 +11,8 @@ import { startNight } from "../../capture/worldtake";
 import type { World } from "../../core/world";
 import { readTheList } from "../../sound/testing/listread";
 import { seatThree } from "./nightwrists.tool";
+import { checkStart, MEN, mergeNights } from "./nightproof.tool";
 
-const MEN = ["Sal", "Vince", "Donnie"] as const;
 const ROWS = "src/scenes/men/drawnnight.rows.json";
 const arg = (name: string): string | undefined => {
   const i = process.argv.indexOf(`--${name}`);
@@ -24,6 +24,7 @@ const play = async (): Promise<void> => {
   const seed = Number(arg("seed") ?? 1987);
   const most = Number(arg("most") ?? 400000);
   const preset = arg("preset") ?? "night.first";
+  checkStart(preset, seed, most);
   const seated = await seatThree("rough");
   const night = startNight({ preset, seed, mode: "capture", autoplay: true });
   const world = night.engine.world as World;
@@ -47,36 +48,11 @@ const play = async (): Promise<void> => {
 };
 
 const merge = (files: string[]): void => {
-  const nights: { preset: string; seed: number; ticks: number; over: boolean }[] = [];
-  const drawn: Record<string, Record<string, number[]>> = { Sal: {}, Vince: {}, Donnie: {} };
-  const actions: Record<string, Record<string, number[]>> = { Sal: {}, Vince: {}, Donnie: {} };
-  for (const file of files) {
-    const at = nights.length;
-    for (const line of readFileSync(file, "utf8").split("\n")) {
-      const c = line.split("\t");
-      if (c[0] === "NIGHT") nights.push({ preset: c[1], seed: Number(c[2]), ticks: Number(c[3]), over: c[4] === "true" });
-      else if (c[0] === "DRAWN" || c[0] === "ACTION") {
-        if (nights.length !== at + 1) throw new Error(`${file}: a row before its NIGHT line`);
-        const into = (c[0] === "DRAWN" ? drawn : actions)[c[1]];
-        (into[c[2]] ??= [])[at] = Number(c[3]);
-      }
-    }
-    if (nights.length !== at + 1) throw new Error(`${file}: no NIGHT line, or more than one`);
-  }
-  const whole = (rows: Record<string, Record<string, number[]>>) =>
-    Object.fromEntries(Object.entries(rows).map(([man, of]) => [man, Object.fromEntries(Object.keys(of).sort().map((name) => [name, nights.map((_, i) => of[name][i] ?? 0)]))]));
-  const out = {
-    note: "MEASURED by src/scenes/men/drawnnight.tool.ts: for each whole night, the ticks on which each man's own drawAt drew each performance of his body's file (the three built men seated, rough files, the page's clock with the list read). Each list is in the order of `nights`. Made by the tool, not by hand.",
-    commit: arg("commit") ?? "UNKNOWN",
-    at: arg("at") ?? "UNKNOWN",
-    nights,
-    drawn: whole(drawn),
-    actions: whole(actions),
-  };
+  const out = mergeNights(files.map(file => ({ file, text: readFileSync(file, "utf8") })), arg("commit") ?? "", arg("at") ?? "");
   writeFileSync(ROWS, `${JSON.stringify(out, null, 1)}\n`);
-  console.log(`${ROWS}: ${nights.length} nights, ${Object.values(out.drawn).reduce((n, of) => n + Object.keys(of).length, 0)} performances drawn`);
+  console.log(`${ROWS}: ${out.nights.length} nights, ${Object.values(out.drawn).reduce((n, of) => n + Object.keys(of).length, 0)} performances drawn`);
 };
 
 const files = arg("merge");
-if (files) merge(files.split(","));
+if (process.argv.includes("--merge")) merge(files ? files.split(",") : []);
 else void play();

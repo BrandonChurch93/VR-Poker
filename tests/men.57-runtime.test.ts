@@ -23,6 +23,7 @@ import { PEANUT_REPLY, peanutsOf } from "../src/scenes/table/peanut";
 import { halfOf } from "../src/scenes/table/things";
 import { vinceHeldStill } from "../src/scenes/vince/still";
 import { readTheList } from "../src/sound/testing/listread";
+import { routes } from "../src/scenes/men/responsecases.tool";
 
 const k = clockNumbers().tickHz / clockNumbers().puppetStepHz;
 const NIGHT = { preset: "night.later", seed: 1987, autoplay: false } as const;
@@ -35,66 +36,6 @@ function draw(w: World, man: Man) {
   expect(shown.order).toContain("applyFace");
   return shown;
 }
-// Independent expected identifiers, not a lookup in the implementation.
-const routes: Record<string, string> = {
-  "vince.act.A12.04": "A12.04",
-  "vince.act.H1.14": "H1.14",
-  "vince.answer.use.lighter.flame.vince": "C9.04",
-  "donnie.answer.use.lighter.flame.donnie": "heat.donnie",
-  "vince.answer.use.ball.hit.vince": "bounce.vince",
-  "donnie.answer.use.ball.hit.donnie": "bounce.donnie",
-  "vince.answer.use.quarters.hit.vince": "change.vince",
-  "vince.answer.use.camera.shot.vince": "G3.15",
-  "donnie.answer.use.camera.shot.donnie": "G3.16",
-  "vince.answer.use.hairspray.spray.vince": "spray.vince",
-  "donnie.answer.use.hairspray.spray.donnie": "G4.03",
-  "vince.answer.use.hairspray.fire.vince": "G4.09",
-  "donnie.answer.use.hairspray.fire.donnie": "G4.10",
-  "vince.answer.use.firecrackers.single.vince": "pop.vince",
-  "donnie.answer.use.firecrackers.single.donnie": "pop.donnie",
-  "vince.answer.use.extinguisher.blast.vince": "G4.23",
-  "donnie.answer.use.extinguisher.blast.donnie": "G4.24",
-  "donnie.answer.use.clippers.mullet.donnie": "G5.03",
-  "donnie.answer.use.clippers.mustache.donnie": "G5.05",
-  "vince.answer.use.clippers.hair.vince": "G5.06",
-  "vince.answer.use.clippers.skin.vince": "cheek.vince",
-  "donnie.answer.use.clippers.skin.donnie": "cheek.donnie",
-  "donnie.answer.use.tonic.grow.donnie": "G5.11",
-  "vince.answer.use.tonic.grow.vince": "G5.12",
-  "donnie.answer.use.tonic.nothing.donnie": "G5.16",
-  "vince.answer.use.tonic.nothing.vince": "G5.17",
-  "vince.answer.hands.slap.vince": "H1.02",
-  "donnie.answer.hands.slap.donnie": "H1.03",
-  "vince.answer.hands.fist.vince": "H1.05",
-  "donnie.answer.hands.fist.donnie": "H1.06",
-  "vince.answer.hands.pat.vince": "H1.08",
-  "donnie.answer.hands.pat.donnie": "H1.09",
-  "vince.answer.hands.drink.vince": "H1.11",
-  "donnie.answer.hands.drink.donnie": "H1.12",
-  "donnie.answer.hands.hair.donnie": "H1.13",
-  "vince.answer.hands.hair.vince": "H1.14",
-  "vince.answer.hands.jacket.vince": "C14.07",
-  "vince.answer.hands.peanut.vince": "C6.10",
-  "donnie.answer.hands.peanut.donnie": "C6.11",
-  "vince.answer.hands.cards.vince": "cards.vince",
-  "donnie.answer.hands.cards.donnie": "cards.donnie",
-  "vince.answer.hands.cash.vince": "C10.05",
-  "donnie.answer.hands.cash.donnie": "hands.cash.donnie",
-  "vince.answer.hands.throw.vince": "brush.vince",
-  "donnie.answer.hands.throw.donnie": "brush.donnie",
-  "vince.answer.hands.cutter.vince": "away.vince",
-  "donnie.answer.hands.cutter.donnie": "away.donnie",
-  "vince.answer.hands.grab.toothpick.vince": "toothpick.vince",
-  "donnie.answer.hands.grab.chain.donnie": "H1.17",
-  "vince.answer.hands.grab.glass.vince": "glass.vince",
-  "donnie.answer.hands.grab.glass.donnie": "glass.donnie",
-  "vince.answer.hands.grab.cards.vince": "B8.01",
-  "donnie.answer.hands.grab.cards.donnie": "B8.06",
-  "vince.answer.hands.grab.money.vince": "B9.07",
-  "donnie.answer.hands.grab.money.donnie": "B9.11",
-  "vince.answer.temper.vince.2": "H2.04",
-  "donnie.answer.temper.donnie.2": "H2.06",
-};
 
 function atTable(man: Man, event: string, lead = 30) {
   const grab = /^hands\.grab\.(cards|money|glass)\./.exec(event)?.[1];
@@ -264,12 +205,12 @@ function answer(man: Man, event: string, id: string, lead = 30) {
   console.log("MEASURED response", ticks);
 }
 
-describe("Two acts and 55 answers at the table", () => {
+describe.each(["rough", "film"] as const)("Two acts and 55 answers at the table (%s)", tier => {
   beforeAll(async () => {
     await readTheList();
     // Registers the same hand givers as the page. Without them a test sees
     // the world flight only and can never prove the stack rides his palm.
-    seated = await seatThree("rough");
+    seated = await seatThree(tier);
   }, 90_000);
   afterAll(() => seated?.leave());
   it("keeps all 57 IDs even after the parts register changes", () => {

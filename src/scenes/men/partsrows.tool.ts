@@ -1,223 +1,179 @@
-// THE MEN'S ROWS OF parts/PARTS.json BROUGHT TRUE (the lead's B8028 rule i and B8030, Dec 15, 2026), as one change.
-//   npx tsx src/scenes/men/partsrows.tool.ts --at "Dec 15, 2026, 2:40 AM MT" --commit <hash> [--write]
-// Without --write it prints what it would write and changes nothing. Run from the repo root.
-//
-// Which rows: the model and action rows of the units sal, vince and donnie. The face-and-mouth rows (group
-// performance) are the third reader's, the lights and the shared materials are the world's: none is touched.
-//
-// The rule, the one the third reader's re-cut stands on (the lead's B8034): a row is written built only with both
-// proofs: (a) the files are real: every file named is on the disk and, for an action, the body's file of both tiers
-// holds its performances `<id>.<n>`, at least as many as the row's own words ask for ("at least N performances");
-// (b) the game reaches them: the scene's own played.ts starts them from an action of the puppet's table or from a
-// line's act (READ in code), with the ticks each was drawn on in whole nights where it was (MEASURED,
-// src/scenes/men/drawnnight.rows.json). A row with performances in the file that fails (a) by its count or (b)
-// stays a stand-in, with its files named and one entry saying which and what it would take. A row with nothing
-// in the file is not touched. A row's flag: a built row must have no standIn call with its id left under src/, a
-// row that stays a stand-in keeps its call if it had one; the tool fails where the code says otherwise.
-// standInHash is never touched. Every other line of the register is written back byte for byte; the two numbers
-// of counts.byState are then made again by `node parts/make-parts.mjs`.
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+// Incremental reader for the men's register. A file or a possible route alone
+// never changes a row. Run the named tests with Vitest's JSON reporter, and
+// merge the whole-night logs with drawnnight.tool.ts on the same revision.
+//   npx tsx src/scenes/men/partsrows.tool.ts --commit <full hash> --at <MT> \
+//     --reports sal.json,words.json,actors.json [--write]
+// Follow --write with node parts/make-parts.mjs, npm run parts:made and npm run parts.
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ACTIONS } from "../sal/puppet/actions";
-import * as salPlayed from "../sal/built/played";
-import * as vincePlayed from "../vince/built/played";
-import * as donniePlayed from "../donnie/built/played";
+import { pathToFileURL } from "node:url";
+// @ts-expect-error The register's checks are JavaScript shared with the command-line gate.
+import { checkPart, flagsIn, unreadFlagsIn } from "../../../tools/parts.mjs";
+import { checkReading, MEN, readNightProof } from "./nightproof.tool";
+import { passedCases, responseProofs, salProofs, tiers, vinceVoices, voiceProof, type Evidence } from "./actionproof.tool";
 
+type Read = (file: string) => Buffer;
+type Flag = { id: string; file: string; line: number };
+type Actor = { names: Set<string>; files: string[] };
 interface Row {
-  id: string;
-  unit: string;
-  group: string;
-  what: string;
-  from: string;
-  state: string;
-  files: string[];
-  standInHash: string;
+  id: string; unit: string; group: string; what: string; state: string; files: string[]; standInHash: string;
   history: { state: string; at: string; by: string; commit?: string; note?: string }[];
 }
-interface Played {
-  PART_OF: Readonly<Record<string, string>>;
-  ACT_OF_LINE: Readonly<Record<string, string>>;
-  playedFor(action: string, variant: number, names: ReadonlySet<string>): { kind: string; name: string | null };
+function requireProof(ok: unknown, why: string): asserts ok {
+  if (!ok) throw new Error("Register: " + why);
 }
-const UNITS: Record<string, { man: "Sal" | "Vince" | "Donnie"; played: Played; own: string | null }> = {
-  sal: { man: "Sal", played: salPlayed, own: "cigar" },
-  vince: { man: "Vince", played: vincePlayed, own: "toothpick" },
-  donnie: { man: "Donnie", played: donniePlayed, own: null },
-};
-const TIERS = ["film", "rough"] as const;
-const BY = "men_builder on the lead's rulings B8028 (rule i) and B8030, by src/scenes/men/partsrows.tool.ts: proof (a) from the files on the disk, proof (b) from each scene's built/played.ts and src/scenes/men/drawnnight.rows.json";
+const read: Read = file => readFileSync(file);
+const source = (text: string) => text.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, " ");
 
-const arg = (name: string): string | undefined => {
-  const i = process.argv.indexOf(`--${name}`);
-  return i < 0 ? undefined : process.argv[i + 1];
-};
-const at = arg("at") ?? "";
-const commit = arg("commit") ?? "";
-if (!/^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT$/.test(at)) throw new Error('give the time read from the clock, as: --at "Dec 15, 2026, 2:40 AM MT"');
-if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error("give the commit the proofs were read on, whole: --commit <40 hex>");
-
-/** The JSON of a .glb. */
-const glb = (file: string): { nodes: { name?: string; mesh?: number }[]; meshes: { primitives: { targets?: unknown[] }[] }[]; skins?: { joints: number[] }[]; animations?: { name: string }[] } => {
-  const bytes = readFileSync(file);
-  return JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString("utf8"));
-};
-const meshNames = (file: string): string[] => glb(file).nodes.filter((n) => n.mesh !== undefined).map((n) => n.name ?? "");
-
-/** Every standIn("id") or .standIn("id", ...) call under src/, comments blanked, as tools/parts.mjs reads them. */
-const flagged = new Set<string>();
-const walk = (dir: string): void => {
-  for (const name of readdirSync(dir).sort()) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) walk(p);
-    else if (/\.(ts|tsx|js|mjs)$/.test(name) && !/\.d\.ts$/.test(name)) {
-      const text = readFileSync(p, "utf8")
-        .replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "))
-        .replace(/(^|[^:"'`\\])\/\/[^\n]*/gm, (c, lead: string) => lead + " ".repeat(c.length - lead.length));
-      for (const m of text.matchAll(/(?<![A-Za-z0-9_$])standIn\(\s*(["'`])([^"'`]+)\1/g)) flagged.add(m[2]);
+export function allFlags(dir = "src"): Flag[] {
+  const flags: Flag[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const file = join(dir, entry.name);
+    if (entry.isDirectory()) flags.push(...allFlags(file));
+    else if (/\.(ts|tsx|js|mjs)$/.test(file) && !file.endsWith(".d.ts")) {
+      const text = read(file).toString();
+      requireProof(!unreadFlagsIn(text, file).length, "unreadable flag in " + file);
+      flags.push(...flagsIn(text, file));
     }
   }
-};
-walk("src");
-
-const measured = JSON.parse(readFileSync("src/scenes/men/drawnnight.rows.json", "utf8")) as {
-  nights: { preset: string; seed: number; ticks: number }[];
-  drawn: Record<string, Record<string, number[]>>;
-};
-const nightsWord = `${measured.nights.length} whole nights (${measured.nights.map((n) => `${n.preset} seed ${n.seed}, ${n.ticks} ticks`).join("; ")})`;
-
-type Answer = { state: "built" | "stand-in"; kind: string; files: string[]; note: string };
-const answers = new Map<string, Answer>();
-/** Rows a test of record holds as they are: tests/scene.men.heads.test.ts, "the parts list keeps the two heads' rows at stand-in". */
-const HELD_BY_A_TEST: ReadonlySet<string> = new Set(["vince.head", "donnie.head"]);
-/** The three head rows are the head builder's by the lead's word (B8028 rule i, B8030; his mail of 2:44 AM MT, Dec 15, 2026). */
-const THE_HEAD_BUILDERS: ReadonlySet<string> = new Set(["sal.head", "vince.head", "donnie.head"]);
-const untouched: { id: string; why: string }[] = [];
-
-const registerText = readFileSync("parts/PARTS.json", "utf8");
-const lines = registerText.split("\n");
-const rows: Row[] = lines.filter((l) => l.startsWith('  {"id":')).map((l) => JSON.parse(l.endsWith(",") ? l.slice(2, -1) : l.slice(2)) as Row);
-
-for (const [unit, { man, played, own }] of Object.entries(UNITS)) {
-  const body = TIERS.map((t) => `public/assets/men/${unit}-body.${t}.glb`);
-  const head = TIERS.map((t) => `public/assets/men/${unit}-head.${t}.glb`);
-  const built = `src/scenes/${unit}/built`;
-  const bodies = body.map(glb);
-  const heads = head.map(glb);
-  const names = new Set((bodies[0].animations ?? []).map((a) => a.name));
-  const roughNames = new Set((bodies[1].animations ?? []).map((a) => a.name));
-  if (names.size !== roughNames.size || [...names].some((n) => !roughNames.has(n))) throw new Error(`${unit}: the film and the rough body do not hold the same performances`);
-  const shipped = readFileSync(`${built}/shipped.ts`, "utf8");
-  // The switch of each scene's shipped.ts: no `..._ON_MAIN = false` in it, and the scene's index gives the system the built drawer.
-  const loads = /_ON_MAIN = true;/.test(shipped) && !/_ON_MAIN = false;/.test(shipped) && readFileSync(`src/scenes/${unit}/index.ts`, "utf8").includes(`drawer: built${man}()`);
-  if (!loads) throw new Error(`${unit}: the scene does not load the built man`);
-  const loaded = `the game loads them: src/scenes/${unit}/index.ts gives the man's system the drawer built${man}() of ${built}/index.ts`;
-
-  // What the game can start: every variant of every action of the puppet's table that played.ts names a part for, and each line's act.
-  const reached = new Set<string>();
-  const startedBy = new Map<string, string[]>();
-  for (const action of Object.keys(played.PART_OF)) {
-    const def = (ACTIONS as Record<string, { variants: number; byArgs?: number }>)[action];
-    if (!def) continue;
-    for (let v = 0; v < (def.byArgs ?? def.variants); v++) {
-      const name = played.playedFor(action, v, names).name;
-      if (name === null || !names.has(name)) continue;
-      reached.add(name);
-      const by = startedBy.get(name) ?? [];
-      if (!by.includes(action)) by.push(action);
-      startedBy.set(name, by);
-    }
-  }
-  for (const [line, action] of Object.entries(played.ACT_OF_LINE)) {
-    const name = `${unit}.act.${line}.1`;
-    if (!names.has(name)) continue;
-    reached.add(name);
-    startedBy.set(name, [`${action}, begun with the line ${line} (actFor)`]);
-  }
-  const ticksOf = (name: string): number[] => measured.drawn[man]?.[name] ?? measured.nights.map(() => 0);
-  for (const name of Object.keys(measured.drawn[man] ?? {})) if (names.has(name) && ticksOf(name).some((t) => t > 0)) reached.add(name);
-
-  for (const row of rows.filter((r) => r.unit === unit)) {
-    if (row.group === "performance") continue;
-    if (row.group !== "model" && row.group !== "action") {
-      untouched.push({ id: row.id, why: `group ${row.group}: the world's (src/world), not the men's builder's` });
-      continue;
-    }
-    if (THE_HEAD_BUILDERS.has(row.id) && !HELD_BY_A_TEST.has(row.id)) {
-      untouched.push({ id: row.id, why: "the head builder's row (the lead gave him the three head rows): not the men's builder's to write" });
-      continue;
-    }
-    if (HELD_BY_A_TEST.has(row.id)) {
-      untouched.push({ id: row.id, why: "the head builder's row; the real head is what the game loads and no call flags it, but tests/scene.men.heads.test.ts (a test of record, B480 (5), not the men's builder's file) holds this row at stand-in with no file until the joiner's check has passed: the joiner's to move, with that test" });
-      continue;
-    }
-    if (row.state !== "stand-in" || row.files.length) throw new Error(`${row.id} is not an untouched stand-in: this tool writes a row once`);
-    const part = row.id.slice(unit.length + 1);
-    let a: Answer | null = null;
-    if (row.group === "model") {
-      const skins = bodies.map((b) => b.skins?.[0]?.joints.length ?? 0);
-      const targets = heads.map((h) => Math.max(0, ...h.meshes.map((m) => m.primitives[0]?.targets?.length ?? 0)));
-      if (part === "body") a = { state: "built", kind: "built", files: [...body, `${built}/index.ts`, `${built}/load.ts`, `${built}/man.ts`], note: `Built by two proofs. (a) The files are real: ${body.join(" and ")} hold his body as skinned meshes (film: ${meshNames(body[0]).length} mesh nodes, rough: ${meshNames(body[1]).length}). (b) ${loaded}; the stand-in puppet is drawn only where a file is missing or does not join. READ in code and from the files.` };
-      else if (part === "skeleton") a = { state: "built", kind: "built", files: [...body, `${built}/man.ts`], note: `Built by two proofs. (a) The files are real: the body's files hold one skin of ${skins[0]} joints (film) and ${skins[1]} (rough) and ${names.size} performances that move it. (b) ${loaded}, and ${built}/man.ts poses the joints from the performances on every drawn step. READ in code and from the files.` };
-      else if (part === "clothes") a = { state: "built", kind: "built", files: [...body, `${built}/wear.ts`], note: `Built by two proofs. (a) The files are real: the body's film file holds his clothes as their own meshes (${meshNames(body[0]).filter((n) => !/standin_head|_body$|_skin$/.test(n)).join(", ")}); the rough file holds ${meshNames(body[1]).filter((n) => !/standin_head/.test(n)).join(", ")}, the clothes painted on. (b) ${loaded}, and ${built}/wear.ts changes their materials for the world's by name. READ in code and from the files.` };
-      else if (part === "head") a = { state: "built", kind: "built", files: [...head, "src/faces/head.ts", `${built}/man.ts`], note: `Built by two proofs. (a) The files are real: ${head.join(" and ")}, the head builder's files (mesh nodes ${meshNames(head[0]).join(", ")}). (b) ${loaded}, which asks for the head's file with the body's and hangs it on the body's head mount in place of the body file's plain head (the lead's B480; tests/scene.men.heads.test.ts). The files are the head's builder's; the row is named here because its flag call stood in the men's folder (B8030). READ in code and from the files.` };
-      else if (part === "face-shapes") a = { state: "built", kind: "built", files: [...head, "src/faces/face.ts", "src/faces/head.ts"], note: `Built by two proofs. (a) The files are real: the head's mesh holds ${targets[0]} shapes (film) and ${targets[1]} (rough). (b) ${loaded}; src/faces/head.ts drives the shapes from the face's rows on every frame. The files are the head's builder's and the faces' owner's; the row is named here because its flag call stood in the men's folder (B8030). READ in code and from the files.` };
-      else if (part === "live-face-layer") a = { state: "built", kind: "built", files: ["src/faces/body.ts", "src/faces/face.ts", "src/faces/head.ts", "src/faces/live.ts", `${built}/man.ts`], note: `Built by two proofs. (a) The files are real: src/faces/live.ts (blinks, eye darts, where he looks, listening, breathing, his tell and his temper: kit/14-FACES.md, section 6) and src/faces/face.ts, which gives the face of a tick. (b) The built man lays it on each drawn frame: ${built}/man.ts calls faceAt and lays it with applyFace (the shapes and the eyes, src/faces/head.ts) and applyBody (neck and head, src/faces/body.ts). The code is the faces' owner's; no call flagged this row. READ in code, not judged by eye here.` };
-      else if (own !== null && part === own) {
-        const has = heads.map((h, i) => meshNames(head[i]).some((n) => n === own || n.startsWith(`${own}_`)));
-        if (has.every(Boolean)) a = { state: "built", kind: "built", files: [...head, "src/faces/head.ts"], note: `Built by two proofs. (a) The files are real: the head's file of both tiers holds the mesh ${own}. (b) ${loaded}; the ${own} comes with his head (src/faces/names.ts, OWN_THING). The files are the head's builder's; the row is named here because the men's builder was given it (B8030). READ in code and from the files.` };
-      }
-      if (!a) {
-        untouched.push({ id: row.id, why: "a model row this tool has no reading for" });
-        continue;
-      }
-    } else {
-      let count = 0;
-      while (names.has(`${row.id}.${count + 1}`)) count += 1;
-      if (count === 0) {
-        untouched.push({ id: row.id, why: "the body's file holds no performance of it, and no code starts one" });
-        continue;
-      }
-      const asked = Number(/at least (\d+) performances/.exec(row.what)?.[1] ?? 1);
-      const all = Array.from({ length: count }, (_, i) => `${row.id}.${i + 1}`);
-      const got = all.filter((n) => reached.has(n));
-      const files = [...body, `${built}/played.ts`, `${built}/seconds.json`];
-      const fileWord = `the body's file of both tiers holds ${count} performance${count === 1 ? "" : "s"} of it (${all.map((n) => n.slice(row.id.length + 1)).join(", ")}); its row asks for ${asked === 1 ? "one" : `at least ${asked}`}`;
-      const drawnWord = (list: string[]): string => {
-        const seen = list.filter((n) => ticksOf(n).some((t) => t > 0));
-        return seen.length ? `MEASURED in ${nightsWord}, the ticks each was drawn on: ${seen.map((n) => `${n.slice(row.id.length + 1)}: ${ticksOf(n).join(", ")}`).join("; ")}` : `drawn on no tick of ${nightsWord}: READ in code, not seen in a night`;
-      };
-      const starts = [...new Set(got.flatMap((n) => startedBy.get(n) ?? []))];
-      const startWord = starts.length ? `${built}/played.ts starts ${got.length === count ? "them" : `${got.length} of them (${got.map((n) => n.slice(row.id.length + 1)).join(", ")})`} for the puppet's ${starts.map((s) => `"${s}"`).join(", ")}` : "no action of the puppet's table and no line's act starts one of them";
-      if (count < asked) a = { state: "stand-in", kind: "made short", files, note: `Made short; stays a stand-in. (a) ${fileWord}: ${asked - count} short. (b) ${startWord}; ${drawnWord(all)}. What it would take: ${asked - count} more performance${asked - count === 1 ? "" : "s"} of it in the body's file (pipeline/blender/${unit}), each in his own character, and the files made again.` };
-      else if (got.length >= asked) a = { state: "built", kind: "built", files, note: `Built by two proofs. (a) The files are real: ${fileWord}. (b) The game reaches ${got.length === count ? "each" : `${got.length} of them`}: ${startWord}; ${drawnWord(all)}.` };
-      else if (got.length === 0) a = { state: "stand-in", kind: "made, not played", files, note: `Made, not played; stays a stand-in. (a) The files are real: ${fileWord}. (b) The game does not reach it: ${startWord}; ${drawnWord(all)}. What it would take: a start for it in the puppet's table and in ${built}/played.ts, or a ruling that the part is done another way (a look is the live layer's, kit/14-FACES.md section 3).` };
-      else a = { state: "stand-in", kind: "made, part played", files, note: `Made, ${got.length} of ${asked} played; stays a stand-in. (a) The files are real: ${fileWord}. (b) ${startWord}: the puppet has fewer variants of the action than the row asks performances; ${drawnWord(all)}. What it would take: the puppet's action given ${asked} variants, or a rule in ${built}/played.ts that picks among the file's ${count}.` };
-    }
-    for (const f of a.files) if (!existsSync(f)) throw new Error(`${row.id}: ${f} is not on the disk`);
-    if (a.state === "built" && flagged.has(row.id)) throw new Error(`${row.id}: built by the proofs, and a standIn call with its id is left under src/`);
-    answers.set(row.id, a);
-  }
+  return flags;
 }
 
-const count: Record<string, Record<string, number>> = {};
-let written = 0;
-for (const [i, line] of lines.entries()) {
-  if (!line.startsWith('  {"id":')) continue;
-  const comma = line.endsWith(",") ? "," : "";
-  const text = line.slice(2, line.length - comma.length);
-  const row = JSON.parse(text) as Row;
-  const a = answers.get(row.id);
-  if (!a) continue;
-  if (JSON.stringify(row) !== text) throw new Error(`row ${row.id} is not in the register's own form`);
-  row.state = a.state;
-  row.files = [...a.files].sort();
-  row.history.push({ state: a.state, at, by: BY, commit, note: a.note });
-  lines[i] = `  ${JSON.stringify(row)}${comma}`;
-  written += 1;
-  ((count[row.unit] ??= {})[a.kind] ??= 0), (count[row.unit][a.kind] += 1);
-  console.log([row.id, a.kind, flagged.has(row.id) ? "flag left" : "no flag"].join("\t"));
+interface Model {
+  nodes: { mesh?: number; skin?: number }[];
+  meshes: { primitives: { attributes: Record<string, number> }[] }[];
+  skins: { joints: number[] }[];
+  accessors: { count: number }[];
+  animations: { name: string; channels: { sampler: number; target: { node: number } }[]; samplers: { input: number; output: number }[] }[];
 }
-for (const u of untouched) console.log([u.id, "NOT TOUCHED", u.why].join("\t"));
-console.log(JSON.stringify({ written, count, untouched: untouched.length }));
-if (process.argv.includes("--write")) writeFileSync("parts/PARTS.json", lines.join("\n"));
-else console.log("nothing written: give --write");
+export function readBody(b: Buffer, file: string): Set<string> {
+  requireProof(b.length > 28 && b.toString("ascii", 0, 4) === "glTF" && b.readUInt32LE(4) === 2 &&
+    b.readUInt32LE(8) === b.length && b.toString("ascii", 16, 20) === "JSON", file + " is not a GLB");
+  const end = 20 + b.readUInt32LE(12);
+  requireProof(end + 8 < b.length && b.readUInt32LE(end + 4) === 0x004e4942 && end + 8 + b.readUInt32LE(end) === b.length,
+    file + " missing geometry");
+  const m: Model = JSON.parse(b.toString("utf8", 20, end));
+  const joints = new Set<number>();
+  for (const node of m.nodes) {
+    if (node.skin === undefined) continue;
+    const skin = m.skins?.[node.skin], mesh = node.mesh === undefined ? null : m.meshes?.[node.mesh];
+    requireProof(skin?.joints?.length && skin.joints.every(j => !!m.nodes[j]) && mesh?.primitives?.length &&
+      mesh.primitives.every(({ attributes: p }) => {
+        const vertices = m.accessors[p.POSITION]?.count;
+        return vertices > 0 && m.accessors[p.JOINTS_0]?.count === vertices && m.accessors[p.WEIGHTS_0]?.count === vertices;
+      }), file + " missing bound skin");
+    for (const j of skin.joints) joints.add(j);
+  }
+  requireProof(joints.size, file + " has no bound skin");
+  const names = new Set<string>();
+  for (const a of m.animations) {
+    requireProof(a.name && !names.has(a.name) && a.channels?.length && a.channels.every(c => {
+      const s = a.samplers[c.sampler];
+      return joints.has(c.target.node) && s && m.accessors[s.input]?.count > 1 &&
+        m.accessors[s.output]?.count === m.accessors[s.input].count;
+    }), file + " duplicate or empty clip " + a.name);
+    names.add(a.name);
+  }
+  requireProof(names.size, file + " no motion");
+  return names;
+}
+
+export function loadActor(man: typeof MEN[number], from: Read = read): Actor {
+  const unit = man.toLowerCase(), dir = "src/scenes/" + unit + "/";
+  const index = dir + "index.ts", ship = dir + "built/shipped.ts";
+  const shipped = source(from(ship).toString());
+  const paths = tiers.map(tier => "public/assets/men/" + unit + "-body." + tier + ".glb");
+  requireProof(/(?:BODY|BUILT)_FILES_ON_MAIN\s*=\s*true;/.test(shipped) && !/_ON_MAIN\s*=\s*false/.test(shipped) &&
+    paths.every(p => shipped.includes('"' + p + '"')) && source(from(index).toString()).includes("drawer: built" + man + "()"),
+    unit + " does not load the built drawer");
+  const [names, film] = paths.map(f => readBody(from(f), f));
+  requireProof(names.size === film.size && [...names].every(n => film.has(n)), unit + " differs between tiers");
+  return { names, files: [...paths, index, ship, dir + "built/index.ts"] };
+}
+
+// Pin every production file used as evidence to its git blob. The reports,
+// tests and this reader are allowed to be newer than the tested runtime.
+export function atRevision(commit: string): Read {
+  const list = execFileSync("git", ["ls-tree", "-r", "-z", commit, "--", "src", "public"], { encoding: "utf8", maxBuffer: 16 << 20 });
+  const blobs = new Map<string, string>();
+  for (const row of list.split("\0")) {
+    const m = /^100\d+ blob ([0-9a-f]{40})\t(.+)$/.exec(row);
+    if (m) blobs.set(m[2], m[1]);
+  }
+  const checked = new Set<string>();
+  return file => {
+    requireProof(blobs.has(file), "file not in tested revision: " + file);
+    const b = read(file);
+    if (!checked.has(file)) {
+      const sha = createHash("sha1").update("blob " + b.length + "\0").update(b).digest("hex");
+      requireProof(sha === blobs.get(file), "changed since the reading: " + file);
+      checked.add(file);
+    }
+    return b;
+  };
+}
+
+export function advance(text: string, evidence: ReadonlyMap<string, Evidence>, at: string, commit: string,
+  actors: Record<string, Actor>, flags: Flag[], from: Read = read) {
+  checkReading(commit, at);
+  const seen = new Set<string>(), added: string[] = [], checked = new Set<string>();
+  const lines = text.split("\n");
+  for (const [i, line] of lines.entries()) {
+    if (!line.startsWith('  {"id":')) continue;
+    const comma = line.endsWith(",") ? "," : "";
+    const raw = line.slice(2, line.length - comma.length);
+    const row: Row = JSON.parse(raw);
+    const e = evidence.get(row.id);
+    if (!e) continue;
+    requireProof(!seen.has(row.id), "duplicate " + row.id);
+    seen.add(row.id);
+    requireProof(e.part === row.id, "measurement for a different action: " + row.id);
+    if (row.state === "built") continue;
+    const actor = actors[row.unit];
+    requireProof(actor && row.id.startsWith(row.unit + ".") && row.state === "stand-in" &&
+      row.history.at(-1)?.state === row.state && JSON.stringify(row) === raw && e.note.startsWith("MEASURED ") && e.files.length,
+      "unrecognized row or no measurement: " + row.id);
+    const face = row.id.startsWith("vince.performance.") && vinceVoices.some(id => row.id === "vince.performance." + id);
+    requireProof(row.group === (face ? "performance" : "action"), "wrong group: " + row.id);
+    const count = /at least (\d+) performances/.exec(row.what);
+    if (count) requireProof(new Set(e.clips).size >= Number(count[1]), row.id + " missing variants");
+    for (const clip of e.clips) requireProof(clip.startsWith(row.unit + ".") && actor.names.has(clip), row.id + " missing " + clip);
+    const additions = face ? tiers.map(t => "public/assets/men/vince-head." + t + ".glb") : actor.files;
+    row.files = [...new Set([...row.files, ...additions, ...e.files])].sort();
+    for (const f of row.files) if (!checked.has(f)) {
+      requireProof(from(f).length, "empty file " + f);
+      checked.add(f);
+    }
+    row.state = "built";
+    row.history.push({ state: row.state, at, by: "lead, src/scenes/men/partsrows.tool.ts; files at the runtime revision and an exercised path", commit, note: e.note });
+    const result = checkPart(row, flags);
+    requireProof(result.pass, row.id + ": " + result.why.join(", "));
+    lines[i] = "  " + JSON.stringify(row) + comma;
+    added.push(row.id);
+  }
+  for (const id of evidence.keys()) requireProof(seen.has(id), "missing row: " + id);
+  return { text: lines.join("\n"), added };
+}
+
+function main() {
+  const arg = (name: string) => {
+    const i = process.argv.indexOf("--" + name);
+    return i < 0 ? "" : process.argv[i + 1] ?? "";
+  };
+  const at = arg("at"), commit = arg("commit"), register = "parts/PARTS.json";
+  checkReading(commit, at);
+  const from = atRevision(commit);
+  const reports = arg("reports").split(",").filter(Boolean).map(file => JSON.parse(read(file).toString()));
+  const passed = passedCases(reports);
+  const nights = readNightProof(JSON.parse(read("src/scenes/men/drawnnight.rows.json").toString()), commit);
+  const evidence = new Map([...responseProofs(passed), ...salProofs(passed, nights)]);
+  for (const id of vinceVoices) evidence.set("vince.performance." + id, voiceProof(id, passed, from));
+  const actors = Object.fromEntries(MEN.map(man => [man.toLowerCase(), loadActor(man, from)]));
+  const result = advance(read(register).toString(), evidence, at, commit, actors, allFlags(), from);
+  console.log(JSON.stringify({ checked: evidence.size, added: result.added.length, ids: result.added }));
+  if (process.argv.includes("--write") && result.added.length) writeFileSync(register, result.text);
+  else console.log("Nothing written.");
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
