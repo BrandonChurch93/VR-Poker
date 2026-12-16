@@ -126,6 +126,8 @@ pour.short, beer.cap, bottle.smash, glass.smash, beer.smash, lighter.open, light
 
 Each is a call whose id is not a string or a name the tool can follow (a variable, a row of another list). They are listed so that a sound played by such a call is not taken as unplayed without a look.
 
+- src/faces/wordless.ts:183 `addSound(world, { id: mine.live.id, kind: "line", action: "stop", key: keyOf(me), gain: 0,`
+- src/faces/wordless.ts:229 `addSound(world, { id: row.id, kind: "line", source, at: placeOf(source, world, ctx.config)`
 - src/scenes/room/room.ts:553 `addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...ra`
 - src/scenes/room/room.ts:561 `addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...ra`
 - src/scenes/room/room.ts:577 `addSound(world, { id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3,`

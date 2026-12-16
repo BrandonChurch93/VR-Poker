@@ -162,6 +162,14 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // in tick 67,201 with 2,186, not 67,059 with 2,172. MEASURED the same on the bare stage and with the sound's
   // commits on it (the sound listens; it moves no tick). STATED by the joiner: the dealer now pushes the pot on
   // `pot_pushed` (the men's 72e6afaa). table.slap is 2 in the list read (Vince, tick 33,571; Sal, tick 43,918).
+  //
+  // THE WORDLESS SOUNDS OF F1 (the head's second builder, Dec 15, 2026, the lead's B8052 and B8067; src/faces/wordless.ts,
+  // a play row from a man's mouth in a real gap of the talk): 2,257, not 2,254; the same end tick, the same lines.
+  // MEASURED by this row's own tool: 3 rows of key wordless:Vince for 0 (F1.23 at tick 11,569, F1.29 at 32,227, F1.23
+  // at 45,503); the 2,254 other rows are as they were (tests/faces.wordless holds the night with and without them
+  // row for row). Silent lengths: 2,172 as before (no row there has a file, so none sounds).
+  // ON THE JOIN (the joiner, Dec 15, 2026): the numbers of the row below are the stage's from before this join and the street; the
+  // sound reads them again on the joined tree. Not set by hand here.
   it("seed 2: the list read ends in tick 71,793 with 2,259 sound rows; silent lengths in tick 67,201 with 2,186; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
