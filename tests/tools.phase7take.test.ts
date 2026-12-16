@@ -51,7 +51,7 @@ const goodMeasures = (over: Record<string, unknown> = {}) => ({
     lowestByShapeTick: 8055,
     ledMostM: 0.54,
     aimedNozzle: true,
-    closings: [{ tick: 8161, thingToHeadM: 0.98, leanM: 0, wristFromShoulderM: 0.46, nozzle: { alongM: 0.95, offDeg: 0.1, inside: true }, named: "Sal" }],
+    closings: [{ tick: 8161, thingToHeadM: 0.98, leanM: 0, wristFromShoulderM: 0.46, eyesOffDeg: 0.7, nozzle: { alongM: 0.95, offDeg: 0.1, inside: true }, named: "Sal" }],
   },
   reach: {
     armM: 0.56,
@@ -91,6 +91,8 @@ describe("Phase 7 real-player-hand whole-hand take (tools/phase7take.mjs)", () =
     expect(phase7FaultsOf(goodMeasures({ item: { ...good.item, turnDeg: 174 } })).join()).toMatch(/174 degrees/);
     expect(phase7FaultsOf(goodMeasures({ item: { ...good.item, lowestByShapeMm: -14, lowestByShapeTick: 927 } })).join()).toMatch(/14 mm into the felt at tick 927/);
     expect(phase7FaultsOf(goodMeasures({ item: { ...good.item, ledMostM: 0.61 } })).join()).toMatch(/led wrist stood 0.61 m/);
+    // the eyes are on the man the thing is aimed at as the finger closes: he is in the picture
+    expect(phase7FaultsOf(goodMeasures({ item: { ...good.item, closings: [{ ...good.item.closings[0], eyesOffDeg: 48.2 }] } })).join()).toMatch(/eyes 48.2 degrees off Sal's head/);
     expect(phase7FaultsOf(goodMeasures({ events: good.events.filter((e: string) => e !== "peanut.eat") })).join()).toMatch(/peanut.eat was not raised/);
   });
 
@@ -145,6 +147,7 @@ describe("Phase 7 real-player-hand whole-hand take (tools/phase7take.mjs)", () =
     if (hasStream) {
       expect(measures.item.closings.at(-1).named).toBe("Sal");
       expect(measures.item.closings.at(-1).nozzle.inside).toBe(true);
+      for (const c of measures.item.closings) expect(c.eyesOffDeg).toBeLessThanOrEqual(15);
     }
     if (hasStream) expect(measures.salFrostUntil).not.toBeNull();
     else expect(measures.salFrostUntil).toBeNull();

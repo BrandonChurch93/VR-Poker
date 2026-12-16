@@ -108,7 +108,7 @@ const makeHandsController = ({ config, tablePort, random, scriptedHands, cardHan
     name: "phase7.real-hands",
     gripBlend: 1,
     at: (tick, world) => {
-      if (activeMode === "card" && cardSrc) return hw.leaned(cardSrc.at(tick, world));
+      if (activeMode === "card" && cardSrc) return hw.leaned(cardSrc.at(tick, world), world);
       const inputs = scripted.at(tick, world);
       lastIn = { left: { p: [...inputs.hands.left.wrist.p], q: [...inputs.hands.left.wrist.q] }, right: { p: [...inputs.hands.right.wrist.p], q: [...inputs.hands.right.wrist.q] } };
       if (lead && tick >= lead.from && tick < lead.from + lead.hold) {
@@ -126,7 +126,7 @@ const makeHandsController = ({ config, tablePort, random, scriptedHands, cardHan
         if (own.namesNothing) delete hand.holds;
       }
       n += 1;
-      return hw.leaned(inputs);
+      return hw.leaned(inputs, world);
     },
   };
 
@@ -199,6 +199,7 @@ export const phase7FaultsOf = (m) => {
     if (w.heldFromTick === null) out.push(`the ${w.hand} hand never held the extinguisher settled in its grip`);
     if (w.notHeldTicks > 0) out.push(`the extinguisher left the ${w.hand} hand for ${w.notHeldTicks} ticks after the grip was settled`);
     if (m.reach && w.ledMostM > m.reach.armM) out.push(`the led wrist stood ${w.ledMostM} m from its shoulder: the arm is ${m.reach.armM} m`);
+    for (const c of w.closings) if (c.eyesOffDeg != null && c.eyesOffDeg > HANDWORK.eyesOffMostDeg) out.push(`the finger closed at tick ${c.tick} with the eyes ${c.eyesOffDeg} degrees off ${w.man}'s head: over ${HANDWORK.eyesOffMostDeg}, he is not in the middle of the picture`);
     for (const c of w.closings) if (c.leanM > 0.005) out.push(`the finger closed at tick ${c.tick} with the head ${c.leanM} m off its place over the seat`);
     if (w.turnDeg !== null && w.turnDeg > HANDWORK.turnMostDeg) out.push(`the aim turns the wrist ${w.turnDeg} degrees from the pose of its take: over ${HANDWORK.turnMostDeg}`);
     if (w.lowestByShapeMm != null && w.lowestByShapeMm < 0) out.push(`the held extinguisher stood ${-w.lowestByShapeMm} mm into the felt at tick ${w.lowestByShapeTick} (its round body at the turn it had)`);
@@ -255,7 +256,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   // --no-lean leaves him as the game hands him out (the negative case: his ante and his fan lie past the arm).
   if (lean && night.handsSource) {
     const game = night.handsSource;
-    engine.setSource({ name: game.name, at: (tick, w) => (w.hands.autoplay ? hw.leaned(game.at(tick, w)) : game.at(tick, w)) });
+    engine.setSource({ name: game.name, at: (tick, w) => (w.hands.autoplay ? hw.leaned(game.at(tick, w), w) : game.at(tick, w)) });
   }
 
   const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, []]));
@@ -471,6 +472,8 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
       item.turnDeg = plan.turnDeg;
       item.closings = [];
       ctrl.leadWrist(side, (w, k) => hw.poseOf(w, plan, k));
+      // the eyes go to the man the thing is aimed at, and stay on him to the take's end
+      hw.lookAt(item.man);
       const closeAt = new Set(plan.closeAt);
       for (let i = 0; i < plan.ticks; i++) {
         ledCounts = ctrl.ledTicks() > HANDWORK.carryTicks;

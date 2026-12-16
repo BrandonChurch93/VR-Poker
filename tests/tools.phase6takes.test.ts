@@ -77,6 +77,8 @@ describe("Phase 6 real player-hand take routes (tools/phase6takes.mjs)", () => {
         if (use.expectMark) expect(measures.maxMarkUntil).not.toBeNull();
         expect(measures.recoveredTick).toBeGreaterThan(measures.useTriggeredTick);
         if (use.targetMan) expect(measures.work.closings.at(-1).named).toBe(use.targetMan);
+        // the eyes are on the man the thing is aimed at as the finger closes (degrees off the middle of his head as drawn)
+        if (use.targetMan) for (const c of measures.work.closings) expect(c.eyesOffDeg).toBeLessThanOrEqual(15);
       } else {
         // A tree with no aimed nozzle hears a man within 0.4 m of his head only: out of the arm's reach from the
         // seat. The take is then a FAIL that names the measured distance; no hit is made up.

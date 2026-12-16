@@ -197,7 +197,7 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
       const inputs = mode === "card" ? cardSrc.at(tick, w) : scriptSrc.at(tick, w);
       if (mode === "card") {
         n += 1;
-        return leaned(inputs);
+        return leaned(inputs, w);
       }
       lastIn = { left: { p: [...inputs.hands.left.wrist.p], q: [...inputs.hands.left.wrist.q] }, right: { p: [...inputs.hands.right.wrist.p], q: [...inputs.hands.right.wrist.q] } };
       if (own) {
@@ -207,7 +207,7 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
         hand.pinch = pose.pinch;
       }
       n += 1;
-      return leaned(inputs);
+      return leaned(inputs, w);
     },
   };
   night.setSource(compositeSource);
@@ -309,6 +309,8 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
       work.kept = plan.kept;
       work.turnDeg = plan.turnDeg;
       own = { ...plan, from: n };
+      // the eyes go to the man the thing is aimed at, and stay on him to the take's end (his mark and its going)
+      if (man) hw.lookAt(man);
       const closeAt = new Set(plan.closeAt.map((k) => own.from + k));
       for (let i = 0; i < plan.ticks; i++) {
         // what the nozzle is on, read on the tick before the index finger closes (the engine reads the same pose)
@@ -401,6 +403,7 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
     if (useTriggeredTick !== null && recoveredTick === null) faults.push(`the work of ${spec.item} had not gone by ${REACH.recoveryMostSeconds} s after it`);
     // IN REACH: the wrist the tool leads stays within the arm's two bones of its shoulder, and the eyes stay over the seat.
     if (reach.ownMostM > armM) faults.push(`the led wrist stood ${reach.ownMostM.toFixed(3)} m from its shoulder at tick ${reach.ownTick}: the arm is ${armM} m`);
+    for (const c of work.closings) if (c.eyesOffDeg != null && c.eyesOffDeg > HANDWORK.eyesOffMostDeg) faults.push(`the finger closed at tick ${c.tick} with the eyes ${c.eyesOffDeg} degrees off ${man}'s head: over ${HANDWORK.eyesOffMostDeg}, he is not in the middle of the picture`);
     for (const c of work.closings) if (c.leanM > 0.005) faults.push(`the finger closed at tick ${c.tick} with the head ${c.leanM} m off its place over the seat`);
     if (work.turnDeg !== null && work.turnDeg > REACH.turnMostDeg) faults.push(`the aim turns the wrist ${work.turnDeg} degrees from the pose of its take: over ${REACH.turnMostDeg}`);
     // by its own round body at the turn it has on that tick (the ball of its largest half size is kept beside it as a measure: a body's rim reaches past that ball)

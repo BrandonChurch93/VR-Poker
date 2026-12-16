@@ -23,6 +23,10 @@ export const HANDWORK = {
   carryTicks: 50,
   settleTicks: 24,
   backTicks: 60,
+  /** The share of the way the eyes go each tick to the man the thing is aimed at: the script's own gaze goes by the same share (src/hands/sources/scripted.ts). */
+  gazeFollow: 0.16,
+  /** The farthest the eyes may be off the man's head as the finger closes, degrees: past it he is not in the middle of the picture. */
+  eyesOffMostDeg: 15,
 };
 
 const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -52,6 +56,7 @@ export const handwork = async ({ lean = true } = {}) => {
   const { tablePort } = await fromSrc("hands", "table-port.ts");
   const { qMul, qNorm, qSlerp, qAngle, rot, lerp3 } = await fromSrc("hands", "math.ts");
   const { shoulderOf, SLEEVE } = await fromSrc("hands", "sleeve.ts");
+  const { qFacing } = await fromSrc("hands", "skeleton.ts");
   // The shop's aimed nozzle (src/shop/stream.ts, its B8380): a tree that has none hears a man by nearness alone.
   const stream = await fromSrc("shop", "stream.ts").catch(() => null);
   const reachRule = await fromSrc("hands", "reach.ts");
@@ -70,9 +75,52 @@ export const handwork = async ({ lean = true } = {}) => {
     return [S[0] + h[0] - seatHead[0], S[1] + h[1] - seatHead[1], S[2] + h[2] - seatHead[2]];
   };
 
-  /** The head of this tick: over the seat, and with the lean gone after the wrist that is farther out, as the wrists are given. */
-  const leaned = (inputs) => {
-    if (!lean) return inputs;
+  /**
+   * The man the eyes are on (null: where the script looks). A player looks at the man he aims a thing at: the head
+   * turns to the middle of that man's head as drawn, by HANDWORK.gazeFollow of the way each tick, from where the
+   * script had it looking; its place stays the lean's. Only inputs.head.q is written, the field the script's own
+   * gaze writes.
+   */
+  let lookMan = null;
+  let gazeNow = null;
+  const lookAt = (man) => {
+    lookMan = man ?? null;
+  };
+  const norm3 = (v) => {
+    const l = Math.hypot(...v) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
+  };
+  const gazed = (inputs, world) => {
+    if (!world || (lookMan === null && gazeNow === null)) return inputs;
+    const h = inputs.head;
+    const fwd = rot(h.q, [0, 0, -1]);
+    const own = [h.p[0] + fwd[0], h.p[1] + fwd[1], h.p[2] + fwd[2]];
+    const man = lookMan ? world.men?.[lookMan]?.headDrawn?.p ?? null : null;
+    if (gazeNow === null) gazeNow = own;
+    gazeNow = lerp3(gazeNow, man ?? own, HANDWORK.gazeFollow);
+    if (!man && d3(gazeNow, own) < 0.002) {
+      gazeNow = null;
+      return inputs;
+    }
+    inputs.head = { ...h, q: qNorm(qFacing(norm3([gazeNow[0] - h.p[0], gazeNow[1] - h.p[1], gazeNow[2] - h.p[2]]), [0, -1, 0.0001])) };
+    return inputs;
+  };
+  /** How far the eyes are off the middle of a man's head as drawn, degrees. */
+  const eyesOffDeg = (world, man) => {
+    const head = man ? world.men?.[man]?.headDrawn?.p ?? null : null;
+    if (!head) return null;
+    const e = world.hands.head;
+    const fwd = rot(e.q, [0, 0, -1]);
+    const to = norm3([head[0] - e.p[0], head[1] - e.p[1], head[2] - e.p[2]]);
+    return +deg(Math.acos(Math.max(-1, Math.min(1, fwd[0] * to[0] + fwd[1] * to[1] + fwd[2] * to[2])))).toFixed(1);
+  };
+
+  /** The head of this tick: over the seat, and with the lean gone after the wrist that is farther out, as the wrists are given; turned to the man looked at (lookAt), where `world` is given. */
+  const leaned = (inputs, world = null) => {
+    if (lean) leanIn(inputs);
+    return gazed(inputs, world);
+  };
+  const leanIn = (inputs) => {
     const needs = ["left", "right"].map((sd) => reachRule.leanFor(shoulderOf(sd, config), inputs.hands[sd].wrist.p));
     let to = Math.hypot(...needs[0]) >= Math.hypot(...needs[1]) ? needs[0] : needs[1];
     const f = Math.hypot(...to);
@@ -266,6 +314,7 @@ export const handwork = async ({ lean = true } = {}) => {
       tick: t,
       thingToHeadM: th && head ? +d3(th.p, head).toFixed(4) : null,
       leanM: +d3(world.hands.head.p, seatHead).toFixed(4),
+      eyesOffDeg: eyesOffDeg(world, man),
       wristFromShoulderM: +d3(world.hands[side].wrist.p, shoulderNow(world, side)).toFixed(4),
       nozzle: mine ? { alongM: +mine.alongM.toFixed(4), offDeg: +mine.offDeg.toFixed(2), inside: mine.inside } : null,
       named: stream && th ? stream.manInStream(world, { kind: item, p: th.p, q: th.q }) : null,
@@ -302,6 +351,8 @@ export const handwork = async ({ lean = true } = {}) => {
     workPlan,
     poseOf,
     closingRead,
+    lookAt,
+    eyesOffDeg,
     overFelt,
     overFeltMm,
     restore: () => {
