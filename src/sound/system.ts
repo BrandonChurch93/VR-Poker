@@ -35,6 +35,8 @@ import salSteps from "../scenes/sal/built/seconds.json";
 import { FILE_NAMES as DONNIE_NAMES, performanceAt as donnieDrawnAt } from "../scenes/donnie/built/played";
 import { FILE_NAMES as VINCE_NAMES, performanceAt as vinceDrawnAt } from "../scenes/vince/built/played";
 import { TABLE_NEAR_ROWS } from "../scenes/men/tableguard.near";
+import { tiltOf } from "../scenes/table/glass";
+import { carriedGlassAt, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
 import { config as showcase } from "../core/config";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
@@ -697,8 +699,76 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
   return out;
 };
 
+// ---- a man's glass set down where it is drawn set down (the lead's B9191 and B9192, Dec 16, 2026) ----
+// The row of MARK_SOUNDS above says THAT a man's glass set down after his sip is heard (glass.down_felt, at his seat).
+// WHEN: the puppet's `release` mark is not the glass that is drawn. MEASURED, night.first of seed 2, the drawn step on
+// the mark's tick against the step his body's file has the glass back on (built/glass.json, `back`): Donnie's sip.3
+// heard on step 23, back on 31; Vince's sip.3 on 31, back on 39; Vince's sip.1 on 43, back on 39. And a sip CUT with
+// the glass in the hand has no mark at all: he walks it home (B708, 3) and it was set down in silence.
+// The table already answers, tick by tick and with nothing drawn, whether a man has his glass in his hand
+// (src/scenes/table/glasshold.ts, `carriedGlassAt`: what is drawn of him, between `grab` and `back` of the sip he
+// plays or walks home). The sound asks that once a tick after the men and the table have stepped, and writes
+//   his glass in his hand on the tick before, at its rest on this one   glass.down_felt at his seat, that tick
+//   a sip cut before its `grab`: the glass never left the felt           NO ROW
+//   the glass taken, tipped or knocked off while he carried it           NO ROW: it was not set down
+// One row a carry, whole sip or cut. Held so for a man whose own glass stands among the table's things in a night
+// with a clock; a made world (no clock, no glass of his) hears the mark as it did.
+
+/** The id of the glass set down, the one row of the marks' table that names it. */
+const GLASS_DOWN = "glass.down_felt";
+/** The tick each man's glass was first in his hand and is not yet down again, by the log. */
+const glassUp = new WeakMap<object, Map<string, number>>();
+const standsOnFelt = (g: World["things"]["list"][number] | undefined): g is World["things"]["list"][number] =>
+  !!g && g.where === "table" && g.heldBy === null && g.data?.on === "felt" && tiltOf(g) < 0.25;
+/** Whether `man`'s glass set down is heard by what is drawn of him (below) and not by his mark: a clock, his row, his glass. */
+export const glassDrawnFor = (world: World, ctx: Ctx, man: string): boolean =>
+  stepTicksOf(ctx) > 0 && Object.hasOwn(GLASS_ID, man) && !!world.men?.[man as ManName] && !!world.things?.list?.some((t) => t.id === GLASS_ID[man as ManName]);
+
+/** Called once a tick, after the men and the table have stepped. Returns the rows it wrote. */
+export const stepGlassDown = (world: World, ctx: Ctx): SoundEvent[] => {
+  const out: SoundEvent[] = [];
+  const k = stepTicksOf(ctx);
+  if (k <= 0 || !world.men || !world.things?.list) return out;
+  const ups = glassUp.get(world.sound.events);
+  for (const man of MEN) {
+    const up = ups?.get(man);
+    // Asked only while he may have it in his hand (the table's own gate), or while it is up.
+    if (up === undefined && !mayCarryOn(world, man, world.tick)) continue;
+    const state = world.men[man];
+    // A clock gone back under a glass that is up (the log of another night), or no man there now: forgotten.
+    if (!state || (up !== undefined && world.tick < up)) {
+      ups?.delete(man);
+      continue;
+    }
+    // A start the men name for the next tick (a cut on this one) is not yet what is drawn: this tick stands as the last.
+    if (state.actionSince > world.tick) continue;
+    const glass = world.things.list.find((t) => t.id === GLASS_ID[man]);
+    if (carriedGlassAt(man, world, glass, world.tick, k) !== null) {
+      if (up === undefined) {
+        const map = ups ?? new Map<string, number>();
+        map.set(man, world.tick);
+        if (!ups) glassUp.set(world.sound.events, map);
+      }
+      continue;
+    }
+    if (up === undefined) continue;
+    ups!.delete(man);
+    // Not in his hand now because it is no longer a glass standing at its place: nothing was set down.
+    if (!standsOnFelt(glass)) continue;
+    const row = sounding(world, ctx, { id: GLASS_DOWN, source: `seat:${man}`, force: TUNING.plainForce });
+    if (row) out.push(row);
+  }
+  return out;
+};
+
 const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
-  for (const s of soundsOfMarks(world, table, ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : STEP_TICKS)) sounding(world, ctx, s);
+  // The glass set down is the drawn glass's where there is one (stepGlassDown, above): his mark's row is not written too.
+  const drawn = table.some((row) => row.id === GLASS_DOWN && row.action === "sip");
+  for (const s of soundsOfMarks(world, table, ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : STEP_TICKS)) {
+    if (drawn && s.id === GLASS_DOWN && typeof s.source === "string" && s.source.startsWith("seat:") && glassDrawnFor(world, ctx, s.source.slice(5))) continue;
+    sounding(world, ctx, s);
+  }
+  if (drawn) stepGlassDown(world, ctx);
 };
 
 export interface SoundSystemOptions {
