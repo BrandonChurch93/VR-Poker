@@ -1247,6 +1247,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         // A story that goes on from the hand before is this hand's one; so is an exchange still being said.
         talkStartedThisHand = !!story() || queue.some((p) => p.kind === "exchange" && p.started);
         antePaid = !!h.keysHand; // the hand for the keys has no ante
+        dropWaiting(["B10.m01"], "the hand it was for is over"); // B8932: see pot.end
         // The nudges are counted from the end of the ante call, when it has been said (see start()).
         cancel("ante.");
         break;
@@ -1286,6 +1287,12 @@ export const createTalk = (options: TalkOptions): Talk => {
           betOnPlayerFirst = !!h.firstFacingBet;
           tryWindow = "turn";
           G.turnNudgeSeconds.forEach((seconds, i) => timer(`turn.${i}`, seconds, "talk.turn_nudge", { count: i + 1 }));
+          // B8890 (the lead, Dec 16, 2026): the answer to a move out of turn (B10.m01, "Not your turn") is wrong by
+          // its own words once the turn is his. It is of level 2 and waits for the calls of level 1, and the men
+          // move as soon as those are said, so it can still be waiting when his turn comes round. Then it is not
+          // said, as a nudge is not once he has moved (below). A line of it that has begun is not cut. Not said,
+          // it is not counted as said tonight: his next move out of turn is answered as before.
+          dropWaiting(["B10.m01"], "it is the player's turn now");
         }
         break;
       case "move":
@@ -1317,6 +1324,9 @@ export const createTalk = (options: TalkOptions): Talk => {
         break;
       case "pot.end": {
         cancel("turn.");
+        // B8932: a "Not your turn" that is still waiting when the pot ends belongs to a hand that is over. It is
+        // not said after it, and so never in the next hand (it was: behind the showdown's calls and the ante call).
+        dropWaiting(["B10.m01"], "the hand it was for is over");
         playersTurn = false;
         betOnPlayerFirst = false;
         tryWindow = null;
