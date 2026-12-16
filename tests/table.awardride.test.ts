@@ -216,6 +216,30 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           push({ type: "down" });
           for (let i = 0; i < 300 && w.hands.left.holds !== roll.id && w.hands.right.holds !== roll.id; i++) yield;
           console.log(`AWARDRIDE HOLDROLL: tick ${w.tick}, the button down on his roll: hands hold left ${String(w.hands.left.holds)}, right ${String(w.hands.right.holds)}; the roll held by ${String(roll.heldBy)}, where ${roll.where}, at (${roll.p.map((q) => (q * 1000).toFixed(0)).join(", ")}) mm`);
+          // EVADE=<mm> (the lead's B8978, Dec 16, 2026: "try real mouse evasion after the break before Sal's touch"): once
+          // the game has broken the roll he holds, EVADE_AFTER ticks later (30) the pointer carries it that many mm
+          // across in 20 ticks, with the button still down; the button goes up EVADE_UP ticks after the break (420).
+          if (process.env.EVADE) {
+            for (let i = 0; i < 3000 && roll.data.spot !== "gone"; i++) yield;
+            const F = w.tick;
+            const say = (what: string) => console.log(`AWARDRIDE EVADE ${what}: tick ${w.tick} (+${w.tick - F}); the roll held by ${String(roll.heldBy)}, where ${roll.where}, at (${roll.p.map((q) => (q * 1000).toFixed(0)).join(", ")}) mm; stamp ${String(roll.data.mvSeat)}/${String(roll.data.mvKind)}, action written ${typeof roll.data.mvSince === "number" ? `+${Number(roll.data.mvSince) - F}` : "no"}; handed +${Number(roll.data.handOffAt) - F}, missed +${Number(roll.data.handOffMissed) - F} at ${(Number(roll.data.handOffMissedM) * 1000).toFixed(1)} mm, his own let go seen +${Number(roll.data.handOffLetGo) - F}; hands hold left ${String(w.hands.left.holds)}, right ${String(w.hands.right.holds)}`);
+            say("the break");
+            yield* wait(Number(process.env.EVADE_AFTER ?? 30));
+            const at: Vec3 = [roll.p[0], roll.p[1], roll.p[2]];
+            say("before he carries it");
+            yield* move([at[0] + Number(process.env.EVADE) / 1000, at[1], at[2]], 20);
+            say(`carried, ${(Math.hypot(roll.p[0] - at[0], roll.p[1] - at[1], roll.p[2] - at[2]) * 1000).toFixed(1)} mm from where it was`);
+            const up = Number(process.env.EVADE_UP ?? 420);
+            while (w.tick < F + 200) yield;
+            say("+200");
+            while (w.tick < F + up) yield;
+            say("before the button goes up");
+            push({ type: "up" });
+            yield* wait(5);
+            say("5 ticks after the button went up");
+            yield* wait(120);
+            say("125 ticks after the button went up");
+          }
         }
       })();
       return e;
