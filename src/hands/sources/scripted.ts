@@ -11,7 +11,7 @@ import { carriedAt, gripFor } from "../grips";
 import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
-import { BOUND, REACH, leanFor, rideShare } from "../reach";
+import { BOUND, REACH, leanFor, rideShare, shoulderPull } from "../reach";
 import { HAND, handPoints, jointsOf, qFacing } from "../skeleton";
 import { elbowFor, shoulderOf } from "../sleeve";
 
@@ -654,7 +654,20 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       const needs = (["left", "right"] as const).map((side) => leanFor(shoulderOf(side, c), s[side].p));
       let to = far(needs[0]!) >= far(needs[1]!) ? needs[0]! : needs[1]!;
       if (far(to) > REACH.leanMostM) to = scale(to, REACH.leanMostM / far(to));
-      s.lean = tidy3(lerp3(s.lean ?? [0, 0, 0], to, REACH.headFollow));
+      let lean = lerp3(s.lean ?? [0, 0, 0], to, REACH.headFollow);
+      // THE BODY GOES WITH THE ARM (the lead's B8425; MEASURED before this, hand.whole seed 1987: the head, a share
+      // of the way each tick, was behind a quick hand, and the wrist stood 0.6526 and 0.6565 m from the shoulder
+      // under the head, 74 ticks past the arm's 0.56): a wrist farther than REACH.stretchM from the shoulder under
+      // the head draws the body with it on that tick (../reach.ts, shoulderPull: the drawing's own rule, here in
+      // the head the script gives, as a body in a headset gives it), REACH.leanMostM at the most.
+      for (let pass = 0; pass < 2; pass++) {
+        const pulls = (["left", "right"] as const).map((side) => shoulderPull(add(shoulderOf(side, c), lean), s[side].p));
+        const pull = far(pulls[0]!) >= far(pulls[1]!) ? pulls[0]! : pulls[1]!;
+        if (!(far(pull) > 0)) break;
+        lean = add(lean, pull);
+      }
+      if (far(lean) > REACH.leanMostM) lean = scale(lean, REACH.leanMostM / far(lean));
+      s.lean = tidy3(lean);
     }
     s.stream = stream.save();
   };
