@@ -959,12 +959,12 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     mem.speedWas[side] = speed;
     let man: ManName | null = null;
     const threw = more !== undefined && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 && tick - more.letGoAt < FOLLOW_THROUGH_SECONDS * tickHz;
+    // (a hand at the glass he drinks from is on his head only inside the head itself: `atCarriedGlass`, below)
+    const atGlass = st && more && st.holds === null && !threw && isPlace(real) ? atCarriedGlass(world, real, tick) : null;
     if (st && more && st.holds === null && !threw && isPlace(real)) {
       // On his head by the shop's own measure, held back or not: the real wrist inside the ellipsoid of his head as
       // drawn, grown by HEAD_MARGIN_M. A man whose head is not given as drawn has none by this measure.
       let least = 1;
-      // (a hand at the glass he drinks from is on his head only inside the head itself: `atCarriedGlass`, below)
-      const atGlass = atCarriedGlass(world, real, tick);
       for (const name of MEN) {
         const drawn = drawnHeadOf(world, name, real, false);
         const out = drawn === FAR || drawn === null ? Infinity : atGlass?.man === name ? (outOfHead(drawn, real, 0) <= 1 ? outOfHead(drawn, real, HEAD_MARGIN_M) : Infinity) : outOfHead(drawn, real, HEAD_MARGIN_M);
@@ -1006,7 +1006,12 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     }
     mem.fistWas[side] = closed;
     const waits = mem.slowOn[side];
-    if (waits !== null && isPlace(real) && (man === null || speed <= REST_HAND_MPS)) {
+    // A HAND HELD BACK AT HIS FACE ON ITS WAY TO THE GLASS HE DRINKS FROM (the lead's B8420: the hands' head gate
+    // stops the hand a hand's length from the glass at his mouth, and a pat was said two ticks before the hold).
+    // A slow landing with the wrist at that glass waits: a closing there is the hold and no pat is said of it; a
+    // hand that leaves without closing, or stays after the glass has gone, has patted him and is said then.
+    const atHisGlass = waits !== null && atGlass?.man === waits && mem.heldOn[side] !== waits;
+    if (waits !== null && isPlace(real) && (man === null || (speed <= REST_HAND_MPS && !atHisGlass))) {
       // VINCE'S JACKET, "or rests on it" (script/shop_events.json, hands.jacket.vince: "a pat that lands and leaves
       // is hands.pat.vince"): an open hand that comes to REST on him within OWN_REST_M of his jacket's place as his
       // own system gives it (world.men.Vince.own.jacket). By the shop's own sum of the place it is not heard: the

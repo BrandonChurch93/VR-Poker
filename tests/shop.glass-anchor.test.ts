@@ -26,6 +26,12 @@
 //      hold and moves nothing; when he has put it down a closing at its place on the felt is heard.
 //   3. Seek: a second night stepped to the same tick, and a copy of the world made through JSON (no picture, no
 //      memory of a tick before), give the same place to the last digit.
+//   4. A hand held back at his face on its way to that glass (the lead's B8420: joined with the hands' head gate
+//      row 2 heard hands.pat.<man> two ticks before the hold, at Sal and at Vince). The shop's own hearing,
+//      asked on each tick of a real night with the hands' word (more.blockedBy) written in: the landing that
+//      ends in the closing says no pat, before or after, while the hand stays; a hand there on a tick he does
+//      not drink, one that comes back after it left, one that leaves without closing and one that stays after
+//      the glass has gone are each a pat, said once.
 //
 // Asserted by ticks and places; no wall time. MEASURED in Node; a headset: UNKNOWN.
 import { dirname, join } from "node:path";
@@ -49,6 +55,7 @@ import { SAL } from "../src/scenes/sal/character";
 import { HAND, system as tableSystem } from "../src/scenes/table";
 import { carriedGlassOf, glassAimOf } from "../src/scenes/table/glasshold";
 import { sayGrabbed } from "../src/scenes/table/queries";
+import { HAND_LENGTH_M, HEAD_MARGIN_M, REST_HAND_MPS, newWorkMemory, touchesHeard } from "../src/shop/hears";
 import { builtVince } from "../src/scenes/vince/built";
 import { joinVince } from "../src/scenes/vince/built/man";
 import { VINCE } from "../src/scenes/vince/character";
@@ -402,5 +409,94 @@ describe("the glass a man drinks from stands, for a hand, where he has it (B8355
       expect(far(pc!.p, pa!.p), `${man}: the copy's place`).toBeLessThan(1e-9);
     }
     console.log(`MEASURED:\n  ${lines.join("\n  ")}`);
+  }, 240000);
+
+  it("4. the hands hold the hand back at his face on its way to the glass: the landing that ends in the closing says no pat; a hand there with no glass, one that comes back, one that leaves unclosed and one that outstays the glass are each one pat", () => {
+    const s = spans();
+    const lines: string[] = [];
+    const ABSENT: Vec3 = [0, 1.1, 0.9];
+    for (const man of MEN) {
+      const n = nightOf();
+      const hz = config.clock.tickHz;
+      const sp = s[man];
+      const first = sp.from - 120;
+      n.night.engine.step(first - n.world.tick);
+      let W: Vec3 | null = null;
+      /** What the hand does on a tick: at him or away, how fast, held back by him (the hands' word) or not, closed or not. */
+      interface Pose { at: boolean; speed: number; held: boolean; closed: boolean }
+      const away: Pose = { at: false, speed: 0, held: false, closed: false };
+      /** Comes to him at `from` (0.5 m/s for six ticks, then still) and stays to `to`. */
+      const comes = (tick: number, from: number, to: number): Pose | null => (tick >= from && tick < to ? { at: true, speed: tick < from + 6 ? 0.5 : 0, held: true, closed: false } : null);
+      const T0 = sp.farTick;
+      const cases: Record<string, (tick: number) => Pose> = {
+        // The hold: lands 10 ticks before the glass is farthest, closes on it from T0 + 1 for 28 ticks, stays past his putting it down, leaves, comes back.
+        hold: (tick) => {
+          const a = comes(tick, T0 - 10, sp.to + 60);
+          return a ? { ...a, closed: tick > T0 && tick <= T0 + 28 } : (comes(tick, sp.to + 130, sp.to + 170) ?? away);
+        },
+        // A hand at the same place 100 ticks before he lifts the glass.
+        before: (tick) => comes(tick, sp.from - 100, sp.from - 80) ?? away,
+        // Lands at the glass, never closes, leaves while he still drinks.
+        leaves: (tick) => comes(tick, T0 - 10, T0 + 3) ?? away,
+        // Lands at the glass, never closes, stays after the glass has gone.
+        stays: (tick) => comes(tick, T0 - 10, sp.to + 60) ?? away,
+        // The same place and no word of the hands.
+        unheld: (tick) => {
+          const a = comes(tick, T0 - 10, sp.to + 60);
+          return a ? { ...a, held: false } : away;
+        },
+      };
+      // (a slow hand on him is a pat, or by its height over his eyes Sal's head patted or the man's hair ruffled: one word here)
+      const SLOW: readonly string[] = ["pat", "head_pat", "hair_ruffle"];
+      const mems = Object.fromEntries(Object.keys(cases).map((k) => [k, newWorkMemory()]));
+      const heard: Record<string, string[]> = Object.fromEntries(Object.keys(cases).map((k) => [k, [] as string[]]));
+      let glassGone = -1, restAt = -1, nearest = Infinity;
+      for (let tick = first; tick < sp.to + 180; tick++) {
+        n.night.engine.step(1);
+        const world = n.world;
+        if (W === null && world.tick >= sp.from - 110) {
+          // The wrist's place for the whole row: 100 mm from the glass where it will be farthest, on the side away from his head.
+          const head = (world.men[man] as unknown as { headDrawn: { p: number[] } }).headDrawn.p;
+          const d = far(sp.farAt, head);
+          W = [0, 1, 2].map((k) => sp.farAt[k]! + ((sp.farAt[k]! - head[k]!) / d) * 0.1) as unknown as Vec3;
+        }
+        if (W === null) continue;
+        const carried = carriedGlassOf(world, glassOf(world, man), world.tick)?.p ?? null;
+        if (carried && world.tick >= T0 - 10 && world.tick <= T0 + 1) nearest = Math.min(nearest, far(W, carried));
+        if (glassGone < 0 && world.tick > T0 && (carried === null || far(W, carried) > HAND_LENGTH_M)) glassGone = world.tick;
+        for (const [name, poseAt] of Object.entries(cases)) {
+          const pose = poseAt(world.tick);
+          if (name === "stays" && restAt < 0 && pose.at && pose.speed <= REST_HAND_MPS) restAt = world.tick;
+          const more = world.hands.more as unknown as Record<HandSide, Record<string, unknown>>;
+          const view = {
+            ...world,
+            hands: {
+              ...world.hands,
+              left: { ...world.hands.left, holds: null },
+              more: { ...more, left: { ...more.left, real: { p: pose.at ? W : ABSENT, q: [0, 0, 0, 1] }, v: [0, 0, pose.speed], letGoAt: -1, blockedBy: pose.at && pose.held ? { man, part: "face", speed: pose.speed, hand: pose.closed ? "fist" : "open" } : null } },
+            },
+          } as unknown as World;
+          const inputs = { hands: { left: { pinch: pose.closed ? 1 : 0, curl: pose.closed ? [1, 1, 1, 1, 1] : [0, 0, 0, 0, 0] } } } as unknown as Inputs;
+          for (const act of touchesHeard(view, inputs, world.tick, hz, mems[name]!)) heard[name]!.push(`${SLOW.includes(act.kind) ? "pat" : act.kind}${"thing" in act ? `.${String(act.thing)}` : ""}.${act.man}@${world.tick}`);
+        }
+      }
+      lines.push(`${man} (he carries it from tick ${sp.from} to ${sp.to}, farthest on ${T0}; the wrist ${mm(nearest)} mm from the glass at the nearest, further than ${mm(HAND_LENGTH_M)} mm from it or not carried from tick ${glassGone}; the head's margin ${mm(HEAD_MARGIN_M)} mm): ${Object.entries(heard).map(([k, v]) => `${k}: ${v.join(", ") || "nothing"}`).join("; ")}`);
+      expect(nearest, `${man}: the wrist is at his glass, within a hand's length`).toBeLessThan(HAND_LENGTH_M);
+      expect(glassGone, `${man}: the glass goes from the hand while it stays`).toBeGreaterThan(T0);
+      expect(glassGone, `${man}: and before the hand leaves`).toBeLessThan(sp.to + 60);
+      // THE HOLD: nothing while the hand stays; a pat when it has left and comes to him again.
+      expect(heard.hold, `${man}: the landing that ends in the closing, and the hand's coming back`).toEqual([`pat.${man}@${sp.to + 130 + 6}`]);
+      // BEFORE: a pat on the tick the hand comes to rest.
+      expect(heard.before, `${man}: a hand held back at his face while he does not drink`).toEqual([`pat.${man}@${sp.from - 100 + 6}`]);
+      // LEAVES UNCLOSED: a pat on the tick it leaves.
+      expect(heard.leaves, `${man}: a hand that lands at the glass and leaves without closing`).toEqual([`pat.${man}@${T0 + 3}`]);
+      // OUTSTAYS THE GLASS: a pat on the first tick the glass is no longer at the wrist.
+      expect(restAt, `${man}: the hand rests while the glass is still at it`).toBeLessThan(glassGone);
+      expect(heard.stays, `${man}: a hand that lands at the glass, never closes and stays after it has gone`).toEqual([`pat.${man}@${glassGone}`]);
+      // NO WORD OF THE HANDS: nothing while the glass is at the wrist (the shop's own measure of his head as drawn
+      // may have the wrist once the glass has gone: Sal's does, printed).
+      expect(heard.unheld.filter((e) => Number(e.split("@")[1]) < glassGone), `${man}: the same place with no word of the hands, while the glass is there`).toEqual([]);
+    }
+    console.log(`MEASURED, night.later seed ${SEED}, the shop's hearing asked on each tick with the hands' word written in:\n  ${lines.join("\n  ")}`);
   }, 240000);
 });
