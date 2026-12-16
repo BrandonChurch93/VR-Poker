@@ -2,7 +2,6 @@
 // are authored when their things are built). A grip says: where the thing sits in the hand's frame,
 // how far each finger closes on it, and where the thumb's seat is. The fingers are closed onto the
 // stand-in shape by search, so no finger passes into the thing it holds.
-import { standIn } from "../core/parts";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { add, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, smooth, sub } from "./math";
 import type { ThingShape } from "./port";
@@ -686,13 +685,12 @@ export const CARD_LOOSE: Record<HandSide, { coming: number; held: number }> = {
  * from below onto the face and the two fingers from above onto the back, on both tiers. MEASURED with them and the
  * ring and little finger at CARD_LOOSE.held: 0 points between the faces, none through, both tiers, both hands; the
  * thumb's pad 0.18 to 0.39 mm off the face, the index 0.31 to 0.37 and the middle 0.29 to 0.43 mm off the back.
- * NOT YET IN THE RIGHT HAND: its middle finger is still at CARD_LOOSE.held (0.9), and there it crosses the card's
- * near end (MEASURED: 1 point between the faces on the rough tier, 27 on the film tier; before this the index and
- * the middle finger were through, 55 to 60 points). It cannot simply go to the back as the left hand's does: the
- * right hand comes in on the fan's stacked side (CARD_LOOSE), where a middle finger curled under 0.5 stands in the
- * fan's other cards, and on the way from 0.9 to 0.234 it would pass through them as the card is drawn out
- * (tests/hands.pull.test.ts, MEASURED: up to 8.3 mm inside the next card). What it would take: a right hand's
- * pullPose that comes in with the middle finger behind the pulled card. tests/hands.single-card.test.ts reads both.
+ * With the middle finger left at the right hand's CARD_LOOSE.held (0.9) it crosses the card's near end (MEASURED: 1
+ * point between the faces on the rough tier, 27 on the film tier), so it is on the back in both hands. The right
+ * hand's middle finger therefore comes in for a card of the fan already at this curl (poses.ts, pullPose and
+ * PULL.awayDeg): from 0.9 to 0.234 it would pass through the fan's other cards as the card is drawn out (MEASURED:
+ * up to 8.3 mm inside the next card). tests/hands.single-card.test.ts holds the grip, tests/hands.pull.test.ts the
+ * fingers' way clear of the fan.
  */
 export const SINGLE_CARD_PINCH: { at: Vec3; curl: [number, number, number] } = { at: [0.036, -0.0415, -0.103], curl: [0.5625, 0.289, 0.234] };
 
@@ -758,6 +756,10 @@ export const PAD_GRIPS: Readonly<Record<string, { core?: string; body: "disc" | 
   // The cutter (the model is the same at both ends and both edges; MEASURED in table_props.rough.glb): by its middle, or
   // a third or two thirds of the way out to a long edge (the pads keep 5 mm of the 30 mm under them).
   cigar_cutter: { core: "cigar cutter", body: "plate", holds: [[0, 0], [0, 1 / 3], [0, 2 / 3]] },
+  // The cigar (the lead's B8045 and his mail of Dec 15, 2026, 11:57 PM MT): between the pad of the thumb and the pad
+  // of the forefinger by two opposite sides of its 18 mm, on its own long line, at its middle or 0.3 of its half
+  // length to either end (the table's box of 18 x 18 x 130 mm).
+  cigar: { core: "cigar", body: "plate", holds: [[0, 0], [0, 0.3], [0, -0.3]] },
   // The opener is held by its handle, and the handle is the model's, not the table's box of 90 x 4 x 30 mm: `boxes` are
   // the model's own outline in the thing's frame (middle and half sizes, metres; MEASURED in table_props.rough.glb and
   // .film.glb, node table.thing.bottle-opener, and held to both by tests/hands.padgrips.test.ts): the handle, 58.2 mm
@@ -813,7 +815,7 @@ export const isPadded = (shape: PadShape): boolean => !shape.flat && (shape.kind
 // nothing on the side across from either.
 // A thing thicker than PAD_PINCH_THICK_M is not held this way: MEASURED by the search, the thumb's skin 9.78 mm in a
 // flare (38 mm thick) and 11.06 mm in a bottle rocket (40 mm) on its way closed; pinchOn holds those.
-// The cigar has a row of its own in the register and is not held this way (its flag is raised by the generic grip).
+// The cigar has a row of its own in the register and a core grip of its own (PAD_GRIPS.cigar): it is not held this way.
 const PAD_PINCH_THICK_M = 0.025;
 const PAD_PINCH_NOT = new Set(["cigar"]);
 /** Is this a thing the generic pinch holds between the pads: not flat, no grip of its own, no thicker than the pads stand apart. */
@@ -1033,6 +1035,7 @@ export const PAD_FOUND: Readonly<Record<string, { half: Vec3; right: PadHold; le
   die: { half: [0.008, 0.008, 0.008], right: [0.6, 0.64, 0, 0, 0], left: [0.6, 0.64, 0, 0, 0] },
   dice: { half: [0.008, 0.008, 0.008], right: [0.6, 0.64, 0, 0, 0], left: [0.6, 0.64, 0, 0, 0] },
   cigar_cutter: { half: [0.03, 0.003, 0.015], right: [0.6, 0.775, 155, 0, 2 / 3], left: [0.6, 0.775, 205, 0, 2 / 3] },
+  cigar: { half: [0.009, 0.009, 0.065], right: [0.6, 0.62, 80, 0, 0], left: [0.6, 0.62, 85, 0, 0] },
   bottle_opener: { half: [0.0291, 0.0043, 0.0082], right: [0.6, 0.73, 180, -0.7, 0], left: [0.6, 0.73, 0, -0.7, 0] },
   lighter: { half: [0.0181, 0.0065, 0.01955], right: [0.6, 0.67, 230, -0.7, 0.5], left: [0.6, 0.67, 130, 0.7, 0.5] },
 };
@@ -1423,17 +1426,8 @@ const generic = new Map<string, Grip>();
  * stack with flatGripOf, above). The lamp's chain is no thing of the table and no grip here holds it: the room
  * reads a pinch near its handle (src/scenes/room/room.ts), so its row has no call here and stays a stand-in.
  */
-const flagCoreGripNotAuthored = (kind: string): void => {
-  switch (kind) {
-    case "card":
-      standIn("hands.grip.single-card");
-      break;
-    case "cigar":
-      standIn("hands.grip.cigar");
-      break;
-    default:
-      break;
-  }
+const flagCoreGripNotAuthored = (_kind: string): void => {
+  // (none is left: the single card and the cigar have their own grips since Dec 16, 2026: SINGLE_CARD_PINCH and PAD_GRIPS.cigar)
 };
 export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
   const name = gripNameFor(shape);
@@ -1477,18 +1471,17 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
     }
     if (shape.kind === "card") {
       // THE SINGLE CARD BETWEEN THE PADS (the lead's B8045: "individual playing card ... must have real pick/use/release
-      // gestures"). The card's near end between the thumb's pad, on its face, and the index's pad, on its back; kept
-      // within 20 mm of pinchPointLocal so the pull from the fan reaches within grabReachM. The place is the one it
-      // had; the curls are SINGLE_CARD_PINCH's, fit on the clay. In the left hand the middle finger lies on the back
-      // beside the index; in the right hand it is still one of CARD_LOOSE's three (see SINGLE_CARD_PINCH: that is why
-      // the row hands.grip.single-card is still a stand-in and `core` is not set).
+      // gestures"). The card's near end between the thumb's pad, on its face, and the pads of the index and the
+      // middle finger, on its back; kept within 20 mm of pinchPointLocal so the pull from the fan reaches within
+      // grabReachM. The place is the one it had; the curls are SINGLE_CARD_PINCH's, fit on the clay. The ring and
+      // the little finger take no part in it: CARD_LOOSE.
       const held: Vec3 = [t * SINGLE_CARD_PINCH.at[0], SINGLE_CARD_PINCH.at[1], SINGLE_CARD_PINCH.at[2]];
-      const [thumb, index] = SINGLE_CARD_PINCH.curl;
-      const middle = side === "left" ? SINGLE_CARD_PINCH.curl[2] : CARD_LOOSE[side].held;
+      const [thumb, index, middle] = SINGLE_CARD_PINCH.curl;
       const tip = thumbChain(side, thumb)[3];
       return {
         name,
         twoStage: true,
+        core: "single card",
         thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
         curl: [thumb, index, middle, CARD_LOOSE[side].held, CARD_LOOSE[side].held],
         pinch: 0,
