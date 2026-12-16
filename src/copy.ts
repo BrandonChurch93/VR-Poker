@@ -55,7 +55,7 @@ export const copy = {
       ["Ante", "Push one stack past the line."],
       ["Look", "Pick up your five cards. They come up as a fan."],
       ["Check", "Knock on the table."],
-      ["Bet, call or raise", "Push stacks past the line."],
+      ["Bet, call or raise", "Push stacks past the line. To call, match what you owe. Short? Add more. To raise, add one more bet before the call settles."],
       ["Fold", "Toss your cards past the line, or lay them face down there."],
       ["Draw", "Slide the cards you do not want, face down, toward Sal. To keep all five, knock."],
       ["Show", "Lay your cards face up, or turn the fan to the men."],
@@ -63,7 +63,7 @@ export const copy = {
     helpTitle: "Help at the table",
     help: "Press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.",
     headsetTitle: "In a headset",
-    headset: "Sit down, then use your hands or the controllers. To buy something, hold the house card in one hand and touch the price with the other.",
+    headset: "Sit down, then use your hands or controllers. To buy, hold the house card and touch the price with your other hand. If the browser refuses the session, play on the page with a mouse.",
     /** One of these two is added under it, only where the page sits inside a frame that is not allowed the headset's feature. */
     headsetNotHere: "This page is shown inside another site, which does not let a headset in: immersive mode is not available inside this page.",
     headsetFramed: "This page is shown inside another site, which does not let a headset in. Press Open as its own page under Sit down, and sit down in the tab that opens. If nothing opens, press and hold that link and choose to open it in a new tab, or copy the address shown under it. If the game does not come up there either, this address serves the game only inside the other site, and a headset cannot enter from it.",

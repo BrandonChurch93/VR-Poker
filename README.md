@@ -22,7 +22,7 @@ The page opens on the first view and waits for "Sit down". The mouse hands play 
 
 ## Play
 
-STATED by the files the page itself reads: `src/copy.ts` (`howTo`, the page's "How to play"), `src/hands/mouse-keys.json` (the mouse hands and their keys) and `src/main.ts` (`moveOf`, the keys beside the hands). Press "Sit down" first; no key does anything before that.
+Open How to play for the controls, then press Sit down to start. The game keys work once you are seated.
 
 The moves, by your two hands:
 
@@ -31,7 +31,7 @@ The moves, by your two hands:
 | Ante | Push one stack past the line. |
 | Look | Pick up your five cards. They come up as a fan. |
 | Check | Knock on the table. |
-| Bet, call or raise | Push stacks past the line. |
+| Bet, call or raise | Push stacks past the line. To call, match what you owe. Short? Add more. To raise, add one more bet before the call settles. |
 | Fold | Toss your cards past the line, or lay them face down there. |
 | Draw | Slide the cards you do not want, face down, toward Sal. To keep all five, knock. |
 | Show | Lay your cards face up, or turn the fan to the men. |
@@ -41,7 +41,7 @@ At a desktop, the mouse hands:
 <!-- keys:begin (made by node tools/lib/keys-table.mjs --write from src/hands/mouse-keys.json; do not edit by hand) -->
 | Mouse or key | What it does |
 | --- | --- |
-| Move the mouse | The hand goes to what the mouse points to. |
+| Move the mouse | You start with the right hand. The left can pick up stacks or the roll if it is free and closer. Switching browser tabs stops a drag but keeps your grip. Press and hold again to carry the item. |
 | Press on a thing | The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). A press on the peanuts in the bowl takes one peanut, F eats it; a press on the bowl's rim takes the bowl. |
 | Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. With the pointer on a man, a firecracker, a dart, a ball, a die, a peanut or a loose quarter is thrown at him when you let go; so is a glass at Sal. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold. |
 | Wheel | Lifts and lowers what the hand holds. |
@@ -53,9 +53,9 @@ At a desktop, the mouse hands:
 | Light a cigar | Press on the open box and set a cigar on the felt. Point the cutter at it and press T. Put the cutter down, take the lighter, press T and hold the flame to the cigar. Pick it up and press F to take a puff. |
 | Crack the roll of quarters | Pick up the roll. Hold it over the padded rail on your right and press T to break it open. Over the felt it stays in one piece. |
 | Drop a quarter or peanut into a glass | Pick up a loose quarter or a peanut. Point at the opening of an upright glass within reach and release the mouse button. No T needed. |
-| Tab or Q | Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. To buy: take the house card, press F so it faces you, press Tab and let go; then click a price with the other hand. With a thing in each hand, Tab changes the hand the mouse works: let the button go and press again, and that hand follows the mouse with what it holds. |
+| Tab or Q | Switch hands without passing the item. At the draw, hold the fan, press Tab and release the button. Drag up to three cards, one at a time, past the line. Tab back, press and release on your side to put down the fan. To buy, hold the house card, press F, then Tab, release and click a price. With both hands full, switch hands, release the button and press again to carry what that hand holds. |
 | Space or K | Knocks on the felt with a free hand: check, or keep all five. |
-| F | Turns what the hand holds, as Shift and wheel does. To show your hand at the end: take your cards and press F twice, so they face the men. |
+| F | Turns what you hold. With a newly picked-up fan, press F once to see your cards. Press F again to show them to the men. |
 | Up arrow | Lifts what the hand holds, as the wheel does. |
 | Down arrow | Lowers what the hand holds. |
 | Hold T | Tips a bottle to pour where the mouse points. Turn a glass, bottle or peanut toward you (F), then press T to drink or eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next one sprays. T works the clippers, camera and flare, and opens the tonic on its first press. |
@@ -66,26 +66,27 @@ At a desktop, the mouse hands:
 | Hold L | With the help open: Leave the table. Hold for a second. |
 <!-- keys:end -->
 
-A first hand at a desktop, by the mouse hands alone. None of the keys beside the hands is used. Each step names what tells a new player to do it: Sal's own lines of the first night (`E2.01` to `E2.04` in `script/lines.json`), the help card on the watch and the table above.
+### Your first hand at a desktop
 
-1. Sit down. Sal asks for the ante (`E2.01`: "See the line on the felt? Push one stack past it."): press on one of your stacks, keep the button down, carry it past the line of stitches, let go.
-2. Press on your five cards: they come up as a fan. `F` turns the faces to you.
-3. Your turn before the draw (`E2.02`: "Knock on the table to check. Push a stack past the line to bet."): `Space` knocks, which checks. A stack carried past the line bets. Later (`E2.03`: "One stack to call, two to raise. Or toss your cards in to fold."): stacks past the line call or raise; the cards let go past the line fold.
-4. The draw (`E2.04`: "Pinch the cards you don't want and slide 'em to me, up to three. Love 'em all, keep 'em all."): `Space` keeps all five. To give cards up: take the fan, press `Tab`, and with the other hand press on a card of the fan, carry it past the line and let go; once for each card, three at most. Then `Tab` back, a press, and let go over your side of the felt to lay the fan down.
-5. The show (Sal: "Show 'em."; the help card: "Show: lay cards up"): `F` until the faces are up, then let the cards go on the felt.
-6. To leave (the help card: "Leave the table", "Hold for a second"): `W` brings the watch up, `H` opens the help, hold `L` for a second.
+1. **Ante.** Hold the mouse button on a stack, carry it past the stitched line and let go. If the lower edge of the table is out of view, drag on empty space to look down.
+2. **Look.** Hold your five cards and press `F` once to see the fan. Press `Tab` or `Q`, then release the mouse button to keep the fan in one hand and use the other.
+3. **Bet.** If you owe nothing, knock with `Space` to check or push a bet past the line. A bet is one $10 stack before the draw and two after.
+4. **Call or raise.** Against an opening bet after the draw, carry two stacks past the line to call. If you put down just one, it stays there. Add the second. To raise instead, put four across in all, before the call settles. The game counts the stacks after 1.2 seconds at rest. Instead of dragging, use `A` to call or `B` to raise. Releasing your whole fan past the line during betting folds.
+5. **Draw.** With the free hand, drag up to three unwanted cards out of the fan, one at a time, past the line toward Sal. Knock to keep all five. Switch back to the fan, press and release over your side of the felt to put it down.
+6. **Show.** Pick up the fan and press `F` twice to face the men. To leave, press `W`, then `H`, then hold `L` for a second.
 
-What no man and no card at the table says, so a new player has it only from the page's "How to play": that a knock keeps all five at the draw (the help card says "Draw: up to 3 to Sal"), how a mouse hand takes one card out of the fan (`Tab`), and the keys of the watch (`W`, `H`, hold `L`).
-
-At 1280 x 720 the felt nearest you (nearer than about 0.42 m from the table's middle, your own row at the picture's lower edge) is under the picture: drag on empty space to look down before you point there. A press outside the picture is no input.
+Switching browser tabs is different from pressing the game's `Tab` key. If you return still holding something, press and hold again to move it. Release slowly on your own side of the felt to set it down.
 
 Keys beside the hands, for now (the page's own note says "For now"): `A` ante or call, `B` bet or raise, `1` to `5` mark cards, `D` draw the marked cards (with none marked: knock), `S` show, `Y` stake the keys. The backquote key shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
 
 Help at the table: press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.
 
-In a headset: sit down, then use your own hands or the controllers; the table comes to your reach. That is what the page says. Where the browser refuses the headset session, the seated page says "The headset session did not start; the game plays on the page." and the night is played there with mouse hands; the page offers no link out of that. Nobody in the build has played it in a real headset: UNKNOWN (the last section). The controllers are a stand-in in the register (`hands.controllers`).
+### In a headset
 
-Inside another site's frame: a frame that does not grant `xr-spatial-tracking` lets no headset in. The page reads that of its own document and, on its first view only, offers a small link under Sit down, "Open as its own page". A press opens the page's own address (scheme, host and path; nothing after the path is passed along) in a new tab; if nothing opens, the page says so and shows the address to copy. On a private preview's host (`*.pplx.app`) there is no link and no address: a headset browser is told "Immersive mode is not available inside this page. The game plays here with a mouse and keyboard." A top page, and a frame that grants the feature, show neither. The page never leaves by itself.
+Open the game in the headset browser and press Sit down. The game uses tracked hands or controllers when available. A physical Quest 3 has not been verified.
+
+- **Blocked inside another site:** If you see Open as its own page, use it and press Sit down in the new tab. If no tab opens, copy the address shown. A private preview may offer no link; use a standalone HTTPS page that allows spatial tracking, or play on a desktop.
+- **Session refused:** If the game says the headset session did not start, you are already seated on the page. Play there with a mouse and keyboard. A refusal does not open a new tab.
 
 ## Build
 
