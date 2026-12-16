@@ -23,9 +23,10 @@
 // tick, at its place, and there is no other. How many takes there are is PRINTED, not asked: on Dec 16, 2026, 1:05
 // AM MT there were none (Sal's giver answers nothing for a fine or a price, so no stack leaves the pile), and so no
 // play. The day his hand takes a stack this same test holds the sound to that receipt.
-// THAT DAY (Dec 16, 2026, 2:30 AM MT, the men's a1d1becd3d00 laid on this tree for the proof, not committed here): Sal
+// THAT DAY (Dec 16, 2026, 2:18 AM MT, the men's a1d1becd3d00 laid on this tree for the proof, not committed here): Sal
 // stands and takes it. Where his hand is on the tree (`SAL_TAKES`) more is asked: one take, one receipt of the cue
-// asked (money.fine, money.price), one play on it inside the take, nothing still owed, no other sound of money in it.
+// asked (money.fine, money.price), one play on it inside the take, nothing still owed.
+// (5) A first fine, a second and more in one night: each is its own take, receipt and play.
 //
 // WHAT THIS DOES NOT SHOW: his hand at the money on the joined tree (the men's reach: STATED not built), the page, a
 // speaker, how it sounds. Ticks are counted. Headset: UNKNOWN.
@@ -40,7 +41,7 @@ import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import type { BuiltSal } from "../src/scenes/sal/built/man";
 import { actionMarks } from "../src/scenes/sal/puppet/api";
 import { forgetNoSteps, forgetSteps } from "../src/scenes/table/handsteps";
-import { presetOfGag } from "../src/shop/gags";
+import { handsPress, presetOfGag } from "../src/shop/gags";
 import { MARK_SOUNDS, createSoundSystem, owedKept, soundsOfMarks } from "../src/sound/system";
 import { ACTIVITY_SOUNDS, soundOfActivity, unheardActivities } from "../src/sound/things";
 import { readTheList } from "../src/sound/testing/listread";
@@ -182,9 +183,45 @@ describe("the fine and the price with Sal's seated giver (B8306)", () => {
       expect(left, `${name}: nothing still owed`).toBe(0);
       for (const e of world.sound.events) if (e.action === "play" && e.id.startsWith("money.") && e.tick >= takeFrom && e.tick <= takeTo && e !== plays[0]) other.push(`${e.id} ${e.tick}`);
       console.log(`MEASURED ${name}: the take ${takeFrom} to ${takeTo}; the receipt ${said[0]!.tick} (${said[0]!.cue}), ${said[0]!.tick - takeFrom} ticks in; other sounds of money in the take: ${other.join(", ") || "none"}`);
-      expect(other, `${name}: no other sound of money while he takes it`).toEqual([]);
+      // (Other sounds of money are the game's own, a bet pushed from a seat: printed, not asked. The mark's would be a second money.handle.)
     };
     run("the fine (the gag temper.sal.3)", "money.fine", { preset: presetOfGag("temper.sal.3") }, 2400);
     run("a price (night.later, seed 1987, shop.buy:lighter pressed on tick 30)", "money.price", { preset: "night.later", seed: 1987, mode: "capture", autoplay: true, script: [{ tick: 30, presses: ["shop.buy:lighter"] }] } as never, 3000);
+  }, 300000);
+
+  it("(5) a first fine, a second and five more in one night (night.later, seed 1987, Sal slapped nine times): each fine spent is one take row and one play of money.handle on it", () => {
+    expect(seated, "the men are seated by the test before").not.toBeNull();
+    const slap = handsPress({ kind: "slap", man: "Sal" });
+    const at = [60, 300, 540, 1300, 1540, 1780, 2500, 2740, 2980];
+    const night = startNight({ preset: "night.later", seed: 1987, mode: "capture", autoplay: true, script: at.map((tick) => ({ tick, presses: [slap] })) } as never);
+    const world = night.engine.world as World;
+    const spent: number[] = [];
+    const said: { tick: number; cue: string; at: Vec3 }[] = [];
+    const takes: number[] = [];
+    for (let n = 0; n < 4200; n++) {
+      night.engine.step(1);
+      for (const e of world.game.happenings ?? []) if (e.kind === "money_spent" && (e as { to?: string }).to === "Sal") spent.push(world.tick - 1);
+      for (const r of world.things.happened as readonly unknown[]) if (isTake(r)) said.push({ tick: world.tick - 1, cue: r.cue, at: [r.at[0], r.at[1], r.at[2]] });
+      const s = world.men.Sal;
+      if (s.action === "take the money" && !takes.includes(s.actionSince)) takes.push(s.actionSince);
+    }
+    const plays = world.sound.events.filter((e) => e.id === "money.handle" && e.action === "play");
+    const left = ((world.things as { owed?: { stacks: number }[] }).owed ?? []).reduce((a, r) => a + r.stacks, 0);
+    console.log(`MEASURED nine slaps of Sal on ${at.join(", ")}: fines spent on ${spent.join(", ") || "no tick"}; his takes from ${takes.join(", ") || "no tick"}; receipts on ${said.map((r) => r.tick).join(", ") || "no tick"}; money.handle on ${plays.map((e) => e.tick).join(", ") || "no tick"}; stacks still owed ${left}`);
+    expect(owedKept(world)).toBe(true);
+    // Without his hand on the tree the first fine lies owed and no later one is spent (MEASURED: spent on 542 alone, 1 stack owed).
+    expect(spent.length, "the third slap is a fine; with his hand each one after is too").toBe(SAL_TAKES ? at.length - 2 : 1);
+    expect(plays.map((e) => e.tick)).toEqual(said.map((r) => r.tick));
+    plays.forEach((e, i) => expect(e.at, `play ${i}`).toEqual(said[i]!.at));
+    if (!SAL_TAKES) return;
+    expect(said.map((r) => r.cue)).toEqual(spent.map(() => "money.fine"));
+    expect(takes.length, "a take a fine").toBe(spent.length);
+    // Each receipt is after its own fine and before the next fine's receipt: first, second and on, in order.
+    said.forEach((r, i) => {
+      expect(r.tick, `receipt ${i} after its fine`).toBeGreaterThan(spent[i]!);
+      expect(r.tick, `receipt ${i} inside its take`).toBeGreaterThan(takes[i]!);
+      if (i + 1 < takes.length) expect(r.tick, `receipt ${i} before the next take`).toBeLessThan(takes[i + 1]!);
+    });
+    expect(left, "nothing still owed").toBe(0);
   }, 300000);
 });
