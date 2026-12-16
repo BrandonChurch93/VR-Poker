@@ -313,3 +313,7 @@
 ## 10:54 PM Dec 15: stage5 run
 - MEASURED: stage5 f2981e9132: files 21, exit 0 19; tests passed 154, failed 9, skipped 0, todo 3, expected fail 0; red files so far: shop.nomoney shop.takeoff-night 
 - stage f2981e91: B5.01 000db4a6, men 7b803a49, hands 8f676917, sound 37d863d5, room 59e950b7; tsc 0, build 0; shop.drawnhead 8 of 18 red after the ante
+
+## 11:10 PM Dec 15: stage6 run
+- MEASURED: stage6 ea9036119bb01b5c84f575692177873b676039e2: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
+- stage ea9036119bb0 pushed: shop 3f2f5046, sound a493a9c4, second table 16dc3da4, room 79e03386 + a1eea29f, hands 6e9cb12a, men 7036043c; tsc 0 build 0; played.mjs exit 2 (cigar.cut, cigar.light: sound plan)
