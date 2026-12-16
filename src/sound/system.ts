@@ -29,7 +29,7 @@ import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type Wor
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { hasGiver } from "../scenes/table/handsteps";
-import { TELL_ACTION, TELL_PERFORMANCE, tellShowedAt, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
+import { beatOfFileMark, performanceAt, TELL_ACTION, TELL_PERFORMANCE, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
 import puffSteps from "../scenes/sal/built/puff.json";
 import { config as showcase } from "../core/config";
 import { SOUND } from "./book";
@@ -434,8 +434,8 @@ export interface MarkSound {
   /** Or a step of the body's own performance: this many puppet steps after the action's first tick (the built body
    *  plays one step of its file each puppet step, src/scenes/sal/built/played.ts, `performanceAt`). */
   step?: number;
-  /** Of a row at a point or a step. true: only a run begun with Sal's tell showing (his body then plays the tell's performance, not the variant's:
-   *  `tellShowedAt` of the same file, read and not copied). false: only a run begun without it. Left out: either. */
+  /** true: the tell's performance. false: the plain variant. A line's own act is neither.
+   *  Left out: any performance. Use the body's selection, including the tell at the start of the action. */
   tell?: boolean;
   /** The row of sound/sounds.json played once on each such mark. Not on the list: asked for, and silent. */
   id: string;
@@ -449,14 +449,21 @@ export interface MarkSound {
 /** Ticks of one puppet step by the config (the men's state and the body's pose change on a puppet step alone). */
 export const STEP_TICKS = Math.max(1, Math.round(showcase.clock.tickHz / showcase.clock.puppetStepHz));
 const PUFFS = (puffSteps as { performances: Record<string, { steps: number; knots: number[][] }> }).performances;
+const PUFF_NAMES = new Set(Object.keys(PUFFS));
 /**
  * The steps of a performance of Sal's on which he draws on the cigar AGAIN: a knot of its puff under 1 whose next
  * knot is 1, the first knot left out (the first draw is the row at 0.05 below). Read from src/scenes/sal/built/puff.json,
  * which `npm run sal:built` makes from the body's record: the ember and the cheeks are drawn from the same knots, so
- * the tobacco is heard where it is seen to burn. A performance the file does not hold: none.
+ * the tobacco is heard where it is seen to burn. Return played steps, not the skipped file marks.
+ * A performance the file does not hold: none.
  */
-export const laterDrawsOf = (name: string): number[] =>
-  (Object.prototype.hasOwnProperty.call(PUFFS, name) ? PUFFS[name]!.knots : []).filter((kn, i, all) => i > 0 && kn[1]! < 1 && all[i + 1]?.[1] === 1).map((kn) => kn[0]!);
+export const laterDrawsOf = (name: string): number[] => {
+  if (!PUFF_NAMES.has(name)) return [];
+  return PUFFS[name]!.knots
+    .filter((kn, i, all) => i > 0 && kn[1]! < 1 && all[i + 1]?.[1] === 1)
+    .map((kn) => beatOfFileMark(name, kn[0]!))
+    .filter((step): step is number => step !== null);
+};
 /** True where the table keeps what the player owes a man (its `owed` rows, read by name: an older table has none). */
 export const owedKept = (world: Readonly<World>): boolean => Array.isArray((world.things as { owed?: unknown } | undefined)?.owed);
 /**
@@ -543,9 +550,8 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // THE CIGAR DRAWN ON AGAIN, Dec 16, 2026 (the lead's B8433: the F1 rows with no recording, where a shipped sound
   // of a thing is the thing). Script F1.13, Sal: "three quick puffs", "his tell when he bluffs"; F1.12: "one slow puff
   // and a long breath out". The breath is his voice and has no file; the tobacco is cigar.draw ("the breath is his
-  // voice; this is the tobacco"). Until now one draw sounded in every puff, the tell's four quick ones too, so the
-  // tell was seen and not heard. Each later draw of the performance his body plays now starts the row again:
-  // his third way (two slow puffs) once more, his tell three times more. Each piece plays whole; they overlap.
+  // voice; this is the tobacco"). Each later draw of the performance his body plays starts the row again:
+  // his third way (two slow puffs) once more, his tell twice more. Each piece plays whole; they overlap.
   ...(VARIANT_PERFORMANCES[TELL_ACTION] ?? []).flatMap((name, variant) => laterDrawsOf(name).map((step): MarkSound => ({ action: TELL_ACTION, step, variant, tell: false, id: "cigar.draw", man: "Sal" }))),
   ...laterDrawsOf(TELL_PERFORMANCE).map((step): MarkSound => ({ action: TELL_ACTION, step, tell: true, id: "cigar.draw", man: "Sal" })),
   // A MAN'S CLOTH WHERE HIS DRAWN BODY MOVES, Dec 16, 2026 (the lead's B8489: "existing recorded effects that can cover
@@ -573,16 +579,16 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
     // A row at a point of the action: the tick is counted as the men's engine counts a key's (marksOf of the men's api).
     const now = world.men[man];
     if (now.action !== "idle") {
-      // Whether this run began with the tell showing and the body holds the tell's performance: asked once, of a row that asks.
-      let told: boolean | undefined;
       for (const row of table) {
         if ((row.at === undefined && row.step === undefined) || row.action !== now.action || (row.man && row.man !== man) || (row.unlessOwedKept && kept) || (row.variant !== undefined && row.variant !== now.variant)) continue;
-        if (row.tell !== undefined) {
-          told ??= man === "Sal" && now.action === TELL_ACTION && laterDrawsOf(TELL_PERFORMANCE).length > 0 && tellShowedAt(now, now.actionSince);
-          if (row.tell !== told) continue;
-        }
         const due = row.step !== undefined ? now.actionSince + row.step * k : now.actionSince + Math.round(row.at! * (now.actionUntil - now.actionSince));
-        if (world.tick === due && (row.step === undefined || due < now.actionUntil)) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[0] ?? TUNING.plainForce });
+        if (world.tick !== due || (row.step !== undefined && due >= now.actionUntil)) continue;
+        if (row.tell !== undefined) {
+          if (man !== "Sal" || now.action !== TELL_ACTION) continue;
+          const clip = row.tell ? TELL_PERFORMANCE : VARIANT_PERFORMANCES[TELL_ACTION]?.[now.variant];
+          if (performanceAt(now, due, k, PUFF_NAMES).name !== clip) continue;
+        }
+        out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[0] ?? TUNING.plainForce });
       }
     }
     const marks = actionMarks(world, man);

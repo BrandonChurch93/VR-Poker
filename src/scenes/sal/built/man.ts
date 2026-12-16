@@ -106,7 +106,7 @@ const homeShare01 = (t: number): number => {
 const PUFF_WINDOWS = puffSteps.performances as Readonly<Record<string, { steps: number; knots: readonly (readonly number[])[] }>>;
 /**
  * The puff his face is told: the stand-in's word or the built performance's, whichever is more. While the
- * tell's performance plays it is the performance's own four quick beats alone: the stand-in's one long draw
+ * tell's performance plays it is the performance's three played beats alone: the stand-in's one long draw
  * laid over them would fill the gaps between the quick ones.
  */
 export const puffTold = (told: number, now: Readonly<Now>): number =>

@@ -156,9 +156,19 @@ export const NOT_YET: Readonly<Record<string, string>> = {};
  * 18 puppet steps. Nine of the ten still steps are left out: he plays steps 0 to 13 and then 23 to 26, each
  * drawn step the file's own next move, and the step that lays the cards is his puppet step 16, inside the
  * action. tests/men.salshowplays.test.ts holds it.
+ * F1.13 calls for three quick puffs. The tell file has four. Its keys 15 and 22 are the same low pose
+ * on every bone. Leave out [15,22), keeping the last inhale, exhale and settle intact. No change to the
+ * action's duration, the raw clip, the normal puffs or the act of E8.06.
  */
 export const SKIPPED_STEPS: Readonly<Record<string, Readonly<{ from: number; count: number }>>> = {
   "sal.action.show-his-cards.1": { from: 14, count: 9 },
+  "sal.action.his-tell.1": { from: 15, count: 7 },
+};
+/** Inverse of a fixed skip for a mark in the source clip. An omitted mark must not sound. */
+export const beatOfFileMark = (name: string, step: number): number | null => {
+  const skip = ownProp(SKIPPED_STEPS, name);
+  if (!skip || step < skip.from) return step;
+  return step < skip.from + skip.count ? null : step - skip.count;
 };
 /** The step of the file drawn for the puppet step `step` of the performance `name`. */
 export const drawnStepOf = (name: string, step: number, action?: string, variant?: number): number => {
@@ -261,7 +271,7 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
 
 /**
  * Rule 3b, HIS TELL (kit/02-SUBJECT.md: "He puffs faster when he is bluffing"). A puff he begins while the word
- * `sal_puffs_faster` shows on his slice is the tell's own performance: four quick puffs, his shoulders up with
+ * `sal_puffs_faster` shows on his slice is the tell's own performance: three quick puffs, his shoulders up with
  * each, in the two seconds a puff of his takes. The game puts the word on and takes it off (world.men.Sal.tells);
  * the puppet makes his puffs come sooner and oftener while it shows (puppet/system.ts, character.ts); here the
  * puff itself becomes the quick one. Whether the word showed on the action's first tick is read from the slice's

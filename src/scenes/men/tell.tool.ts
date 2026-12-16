@@ -1,7 +1,7 @@
 // SAL'S TELL, AS DRAWN (Dec 15, 2026). A reading, no bar.
 //
 // The kit (kit/02-SUBJECT.md): "He puffs faster when he is bluffing". The game puts the word sal_puffs_faster
-// on his slice while he bluffs; a puff he begins while it shows plays the tell's own performance (four quick
+// on his slice while he bluffs; a puff he begins while it shows plays the tell's own performance (three quick
 // puffs: src/scenes/sal/built/played.ts, rule 3b). This tool plays a whole autoplayed night and, for every puff
 // of his begun while the word showed, draws the built man of the rough tier on every tick of it, twice: with
 // the rule, and with the word's ticks taken off the slice he is drawn from (the puff's own performance, as it
@@ -14,6 +14,7 @@ import { startNight } from "../../capture/worldtake";
 import type { World } from "../../core/world";
 import { readTheList } from "../../sound/testing/listread";
 import { TELL_ACTION, TELL_PERFORMANCE, TELL_WORD, tellShowedAt } from "../sal/built/played";
+import { plainName } from "../sal/built/wear";
 import { handPointsOf, handsOverTop, type HandPoint } from "./answers.tool";
 import { UNDER_MM } from "./handsunder.tool";
 import { seatThree, type SeatedMen } from "./nightwrists.tool";
@@ -28,6 +29,8 @@ export interface PuffDrawn {
   ticks: number; tell: number;
   /** Times his shoulders went up and came down again by 2 mm or more (the mean height of his two upper arms' roots). */
   rises: number;
+  /** Ticks on which each rise came down. Ordinary breathing can continue after the last puff. */
+  riseTicks: number[];
   /** The most that height went over where it stood on the puff's first tick, mm. */
   riseMm: number;
   /** The longest way a wrist went in one tick, mm, and the tick. */
@@ -35,11 +38,11 @@ export interface PuffDrawn {
   /** Ticks with a hand under the table's top, and the lowest point of a hand over it, mm. */
   under: number; lowestMm: number;
 }
-export interface TellPuff { since: number; until: number; variant: number; cutAt: number | null; cutBy: string | null; rule: PuffDrawn; bare: PuffDrawn }
+export interface TellPuff { since: number; until: number; variant: number; cutAt: number | null; cutBy: string | null; rule: PuffDrawn; bare: PuffDrawn; ember: number[] }
 export interface TellRead { preset: string; seed: number; ticks: number; shows: number; onTicks: number; puffs: number; puffsTold: TellPuff[] }
 
 const RISE_MM = 2;
-const fresh = (): PuffDrawn => ({ ticks: 0, tell: 0, rises: 0, riseMm: 0, wristMm: 0, wristAt: -1, under: 0, lowestMm: Infinity });
+const fresh = (): PuffDrawn => ({ ticks: 0, tell: 0, rises: 0, riseTicks: [], riseMm: 0, wristMm: 0, wristAt: -1, under: 0, lowestMm: Infinity });
 
 /** One draw of him into `into`; `state` carries what the tick before left. */
 interface Carry { y0: number | null; up: boolean; low: number; wrist: Record<"L" | "R", THREE.Vector3 | null> }
@@ -65,7 +68,7 @@ const drawInto = (seated: SeatedMen, points: readonly HandPoint[], shoulders: re
   into.riseMm = Math.max(into.riseMm, y - c.y0);
   // A rise: up by RISE_MM over the lowest since the last one, then down again by RISE_MM under its top.
   if (!c.up) { c.low = Math.min(c.low, y); if (y - c.low >= RISE_MM) { c.up = true; c.low = y; } }
-  else { c.low = Math.max(c.low, y); if (c.low - y >= RISE_MM) { c.up = false; c.low = y; into.rises++; } }
+  else { c.low = Math.max(c.low, y); if (c.low - y >= RISE_MM) { c.up = false; c.low = y; into.rises++; into.riseTicks.push(tick); } }
   const over = handsOverTop(sal.root, points);
   if (over.L < -UNDER_MM || over.R < -UNDER_MM) into.under++;
   into.lowestMm = Math.min(into.lowestMm, over.L, over.R);
@@ -78,7 +81,16 @@ export const readTell = (seated: SeatedMen, preset: string, seed: number, mostTi
   const sal = seated.men.Sal;
   const points = handPointsOf(sal.root);
   const shoulders: THREE.Object3D[] = [];
-  sal.root.traverse((o) => { if ((o as THREE.Bone).isBone && (o.name === "upper_arm_L" || o.name === "upper_arm_R")) shoulders.push(o); });
+  const embers = new Set<THREE.MeshStandardMaterial>();
+  sal.root.traverse((o) => {
+    if ((o as THREE.Bone).isBone && (o.name === "upper_arm_L" || o.name === "upper_arm_R")) shoulders.push(o);
+    const mesh = o as THREE.Mesh;
+    if (mesh.isMesh) for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      if (plainName(m.name) === "clay_ember") embers.add(m as THREE.MeshStandardMaterial);
+    }
+  });
+  const ember = Array.from(embers)[0];
+  if (!ember) throw new Error("Sal: no cigar ember");
   if (shoulders.length !== 2) throw new Error("Sal: no bones upper_arm_L and upper_arm_R");
   const out: TellRead = { preset, seed, ticks: 0, shows: 0, onTicks: 0, puffs: 0, puffsTold: [] };
   // The slice he is drawn from with the word's ticks taken off: the puff's own performance, as before the rule.
@@ -103,13 +115,15 @@ export const readTell = (seated: SeatedMen, preset: string, seed: number, mostTi
       last = s.actionSince;
       out.puffs++;
       if (tellShowedAt(s, s.actionSince)) {
-        cur = { since: s.actionSince, until: s.actionUntil, variant: s.variant, cutAt: null, cutBy: null, rule: fresh(), bare: fresh() };
+        cur = { since: s.actionSince, until: s.actionUntil, variant: s.variant, cutAt: null, cutBy: null, rule: fresh(), bare: fresh(), ember: [] };
         cr = carry(); cb = carry();
         out.puffsTold.push(cur);
       }
     }
     if (cur) {
       drawInto(seated, points, shoulders, world, world.tick, cur.rule, cr, true);
+      // Sample the material before the comparison draw replaces it, including the tail under speech.
+      cur.ember.push(ember.emissiveIntensity);
       drawInto(seated, points, shoulders, bareOf(world), world.tick, cur.bare, cb, true);
     }
   }

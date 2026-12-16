@@ -88,7 +88,7 @@ const mm = (m: number) => Math.round(m * 1000);
 
 describe("a man's cloth where his drawn body moves (B8489, B8494)", () => {
   it("the four rows stand last; each sound is on the list", () => {
-    expect(MARK_SOUNDS.slice(26)).toEqual(FOUR);
+    expect(MARK_SOUNDS.slice(25)).toEqual(FOUR);
     expect(SOUND.has("cloth.satin") && SOUND.has("cloth.wool")).toBe(true);
     expect(STEP_TICKS).toBe(4);
   });

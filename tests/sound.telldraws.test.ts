@@ -16,21 +16,20 @@
 // by the rule alone, on made-up ticks; and in two played nights (night.first, seeds 2 and 5, to their ends) every
 // play of cigar.draw is one of these and every one of these is a play, at Sal's seat, on its tick.
 //
-// WHAT THIS DOES NOT SHOW: the page, a speaker, how four overlapping draws sound (each piece plays whole, 1.1 to
+// WHAT THIS DOES NOT SHOW: the page, a speaker, how three overlapping draws sound (each piece plays whole, 1.1 to
 // 1.5 s; the quick puffs are 28 to 32 ticks apart). MEASURED in Node; a real headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import type { World } from "../src/core/world";
-import { TELL_ACTION, TELL_PERFORMANCE, TELL_WORD, tellFor, VARIANT_PERFORMANCES } from "../src/scenes/sal/built/played";
+import { TELL_ACTION, TELL_PERFORMANCE, TELL_WORD, tellShowedAt, VARIANT_PERFORMANCES } from "../src/scenes/sal/built/played";
 import puffSteps from "../src/scenes/sal/built/puff.json";
 import { laterDrawsOf, MARK_SOUNDS, soundsOfMarks, STEP_TICKS, type MarkSound } from "../src/sound/system";
 import { SOUND } from "../src/sound/book";
 
-const FOUR: MarkSound[] = [
+const THREE: MarkSound[] = [
   { action: "puff his cigar", step: 20, variant: 2, tell: false, id: "cigar.draw", man: "Sal" },
   { action: "puff his cigar", step: 8, tell: true, id: "cigar.draw", man: "Sal" },
   { action: "puff his cigar", step: 15, tell: true, id: "cigar.draw", man: "Sal" },
-  { action: "puff his cigar", step: 22, tell: true, id: "cigar.draw", man: "Sal" },
 ];
 const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
 const world = (who: "Sal" | "Vince" | "Donnie", doing: object, tick: number) => ({ tick, men: { Sal: still, Vince: still, Donnie: still, [who]: doing } }) as unknown as World;
@@ -41,18 +40,18 @@ const drawsIn = (who: "Sal" | "Vince" | "Donnie", doing: { actionSince: number; 
 };
 
 describe("Sal's cigar drawn on again (B8433)", () => {
-  it("the rows are the body's own later draws: none in his first two ways, one in his third, three in his tell; each plays on its step of the performance and on no other tick", () => {
+  it("the rows are the body's own later draws: none in his first two ways, one in his third, two in his tell; each plays on its step of the performance and on no other tick", () => {
     expect(TELL_ACTION).toBe("puff his cigar");
     expect(STEP_TICKS).toBe(4);
     expect(SOUND.has("cigar.draw")).toBe(true);
     // The file of the body's puffs: a later draw is a knot under 1 whose next knot is 1.
     const knots = (puffSteps.performances as Record<string, { knots: number[][] }>)[TELL_PERFORMANCE]!.knots;
     expect(knots).toEqual([[0, 0], [4, 1], [8, 0], [11, 1], [15, 0], [18, 1], [22, 0], [25, 1], [29, 0]]);
-    expect(laterDrawsOf(TELL_PERFORMANCE)).toEqual([8, 15, 22]);
+    expect(laterDrawsOf(TELL_PERFORMANCE)).toEqual([8, 15]);
     expect(VARIANT_PERFORMANCES[TELL_ACTION]!.map(laterDrawsOf)).toEqual([[], [], [20]]);
     expect(laterDrawsOf("no such performance")).toEqual([]);
     expect(laterDrawsOf("toString")).toEqual([]);
-    expect(MARK_SOUNDS.slice(22, 26)).toEqual(FOUR); // four cloths stand after them since Dec 16, 2026 (tests/sound.clothseen.test.ts)
+    expect(MARK_SOUNDS.slice(22, 25)).toEqual(THREE); // four cloths stand after them since Dec 16, 2026 (tests/sound.clothseen.test.ts)
     // Made-up ticks. A puff from tick 1,000; the first draw is the old row's, 1,000 + round(0.05 * length).
     const puff = (variant: number, until: number, more: object = {}) => ({ action: "puff his cigar", variant, args: [], actionSince: 1000, actionUntil: until, ...more });
     const told = { tellSince: { [TELL_WORD]: 900 }, tellUntil: {} };
@@ -60,26 +59,34 @@ describe("Sal's cigar drawn on again (B8433)", () => {
     expect(drawsIn("Sal", puff(0, 1176))).toEqual([1009]);
     expect(drawsIn("Sal", puff(1, 1216))).toEqual([1011]);
     expect(drawsIn("Sal", puff(2, 1184))).toEqual([1009, 1080]);
-    // The tell showing as the puff begins: four draws whatever the way (steps 8, 15, 22: 1,032, 1,060, 1,088), and the third way's own second draw is not made (his body plays the tell, not the way).
-    expect(drawsIn("Sal", puff(0, 1176, told))).toEqual([1009, 1032, 1060, 1088]);
-    expect(drawsIn("Sal", puff(1, 1216, told))).toEqual([1011, 1032, 1060, 1088]);
-    expect(drawsIn("Sal", puff(2, 1184, told))).toEqual([1009, 1032, 1060, 1088]);
+    // The tell showing as the puff begins: three draws whatever the way (steps 8, 15: 1,032, 1,060), and the third way's own second draw is not made (his body plays the tell, not the way).
+    expect(drawsIn("Sal", puff(0, 1176, told))).toEqual([1009, 1032, 1060]);
+    expect(drawsIn("Sal", puff(1, 1216, told))).toEqual([1011, 1032, 1060]);
+    expect(drawsIn("Sal", puff(2, 1184, told))).toEqual([1009, 1032, 1060]);
+    // Rule 3 precedes 3b: the act of E8.06 has a single plateau. A variant-2 puff must not
+    // sneak in a second slow draw, or a tell's two later ones, while that act is playing.
+    const line = { lineId: "E8.06", lastLineId: "E8.06", lineSince: 996 };
+    expect(laterDrawsOf("sal.act.E8.06.1")).toEqual([]);
+    expect(drawsIn("Sal", puff(2, 1184, line))).toEqual([1009]);
+    expect(drawsIn("Sal", puff(2, 1184, { ...told, ...line, lineId: null }))).toEqual([1009]);
+    expect(drawsIn("Sal", puff(0, 1176, { ...told, ...line }))).toEqual([1009]);
+    expect(drawsIn("Sal", puff(2, 1184, { ...told, ...line, lineSince: 992 }))).toEqual([1009, 1032, 1060]);
     // The word put on after the puff began, or taken off before it: the puff is the plain one.
     expect(drawsIn("Sal", puff(2, 1184, { tellSince: { [TELL_WORD]: 1001 }, tellUntil: {} }))).toEqual([1009, 1080]);
     expect(drawsIn("Sal", puff(0, 1176, { tellSince: {}, tellUntil: { [TELL_WORD]: { since: 900, until: 1000 } } }))).toEqual([1009]);
     // Taken off part way: the performance he is in stays the tell's (the body's own rule), and so do its draws.
-    expect(drawsIn("Sal", puff(0, 1176, { tellSince: {}, tellUntil: { [TELL_WORD]: { since: 900, until: 1040 } } }))).toEqual([1009, 1032, 1060, 1088]);
+    expect(drawsIn("Sal", puff(0, 1176, { tellSince: {}, tellUntil: { [TELL_WORD]: { since: 900, until: 1040 } } }))).toEqual([1009, 1032, 1060]);
     // Another word of the game is not his tell.
     expect(drawsIn("Sal", puff(0, 1176, { tellSince: { donnie_grins: 900 }, tellUntil: {} }))).toEqual([1009]);
     // A puff cut before a step is due makes no draw on it: the action is over at 1,060.
     expect(drawsIn("Sal", puff(0, 1060, told))).toEqual([1003, 1032]);
     // The new rows are Sal's alone; by themselves they make the later draws and not the first.
-    expect(drawsIn("Vince", puff(2, 1184, told), FOUR)).toEqual([]);
-    expect(drawsIn("Sal", puff(2, 1184, told), FOUR)).toEqual([1032, 1060, 1088]);
-    expect(drawsIn("Sal", puff(2, 1184), FOUR)).toEqual([1080]);
+    expect(drawsIn("Vince", puff(2, 1184, told), THREE)).toEqual([]);
+    expect(drawsIn("Sal", puff(2, 1184, told), THREE)).toEqual([1032, 1060]);
+    expect(drawsIn("Sal", puff(2, 1184), THREE)).toEqual([1080]);
     // Another length of a puppet step moves the steps and nothing else.
-    expect(soundsOfMarks(world("Sal", puff(0, 1176, told), 1024), FOUR, 3).length).toBe(1);
-    expect(soundsOfMarks(world("Sal", puff(0, 1176, told), 1032), FOUR, 3).length).toBe(0);
+    expect(soundsOfMarks(world("Sal", puff(0, 1176, told), 1024), THREE, 3).length).toBe(1);
+    expect(soundsOfMarks(world("Sal", puff(0, 1176, told), 1032), THREE, 3).length).toBe(0);
     // No other action of his takes the rows.
     expect(drawsIn("Sal", { ...puff(2, 1184, told), action: "lean back" })).toEqual([]);
   });
@@ -98,18 +105,22 @@ describe("Sal's cigar drawn on again (B8433)", () => {
         night.engine.step(1);
         const s = w.men.Sal;
         if (s.action !== TELL_ACTION) continue;
-        // The body's own rule says which performance this run plays (the file holds the tell's).
-        const tellNow = tellFor(s, s.action, s.actionSince, new Set([TELL_PERFORMANCE])) === TELL_PERFORMANCE;
+        // The puppet can have scheduled a start on the NEXT tick. Select by the start, not by the
+        // pre-step clock. Derive the expected count without calling performanceAt or laterDrawsOf.
+        const late = s.actionSince - s.lineSince;
+        const acting = (s.lineId ?? s.lastLineId) === "E8.06" && late >= 0 && late < 8;
+        const tellNow = !acting && tellShowedAt(s, s.actionSince);
+        const twice = !acting && !tellNow && s.variant === 2;
         if (s.actionSince !== run) {
           run = s.actionSince;
           told = tellNow;
           here.puffs++;
           if (told) here.told++;
-          else if (s.variant === 2) here.twice++;
+          else if (twice) here.twice++;
         }
         // The performance does not change inside a run.
         expect(tellNow, `seed ${seed}, the run of tick ${run}, tick ${tick}`).toBe(told);
-        const due = [run + Math.round(0.05 * (s.actionUntil - run)), ...(told ? [8, 15, 22] : s.variant === 2 ? [20] : []).map((step) => run + step * 4)];
+        const due = [run + Math.round(0.05 * (s.actionUntil - run)), ...(told ? [8, 15] : twice ? [20] : []).map((step) => run + step * 4)];
         if (due.includes(tick)) {
           want.push(tick);
           if (tick !== due[0]) here.later++;

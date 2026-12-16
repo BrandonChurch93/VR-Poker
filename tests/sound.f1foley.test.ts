@@ -19,13 +19,15 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import type { SoundEvent, World } from "../src/core/world";
-import { TELL_ACTION, TELL_PERFORMANCE, tellFor } from "../src/scenes/sal/built/played";
+import { TELL_ACTION, TELL_PERFORMANCE, performanceAt } from "../src/scenes/sal/built/played";
+import seconds from "../src/scenes/sal/built/seconds.json";
 import { actionMarks } from "../src/scenes/sal/puppet/api";
 import { sound } from "../src/sound";
 import { readTheList } from "../src/sound/testing/listread";
 
-/** The later draws of his body's performances, in its steps of 4 ticks, as tests/sound.telldraws.test.ts holds them from the body's own file of puffs: the tell's four quick puffs, his third way's two slow ones. */
-const LATER = { tell: [8, 15, 22], third: [20] } as const;
+/** Later draws in played steps: the tell's three quick puffs, his third way's two slow ones. */
+const LATER = { tell: [8, 15], third: [20] } as const;
+const NAMES = new Set(Object.keys(seconds.steps));
 const STEP = 4;
 
 const SEED = 2;
@@ -50,14 +52,17 @@ const night = () => {
       taps.push(...actionMarks(w, "Donnie").filter((m) => m.mark === "knock").map((m) => m.tick));
     }
     const s = w.men.Sal;
-    if (s.action !== TELL_ACTION) continue;
+    // step(1) can have written a puff due on the next tick. Before it starts the drawer correctly
+    // rests; sample the performance only in the interval where it plays.
+    if (s.action !== TELL_ACTION || tick < s.actionSince || tick >= s.actionUntil) continue;
+    const name = performanceAt(s, tick, STEP, NAMES).name;
     if (s.actionSince !== run) {
       run = s.actionSince;
-      told = tellFor(s, s.action, s.actionSince, new Set([TELL_PERFORMANCE])) === TELL_PERFORMANCE;
+      told = name === TELL_PERFORMANCE;
       count.puffs++;
       if (told) count.told++;
     }
-    const later = told ? LATER.tell : s.variant === 2 ? LATER.third : [];
+    const later = told ? LATER.tell : name === "sal.action.idle-at-the-table.5" ? LATER.third : [];
     const due = [run + Math.round(0.05 * (s.actionUntil - run)), ...later.map((step) => run + step * STEP)];
     if (due.includes(tick)) {
       draws.push(tick);
