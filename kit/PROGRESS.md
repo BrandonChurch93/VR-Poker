@@ -13,6 +13,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
 - Held notifications (quiet hours): (1) Status 535, stamped 1:16 AM MT, Dec 15, 2026: delivered in the chat at once; its notice held by the lead's call at about 1:17 AM MT, answered suppressed, Brandon's last word in the chat being 12:04 AM MT, more than an hour before. (2) Status 536, stamped 1:30 AM MT, Dec 15, 2026: delivered in the chat in the same turn; its notice held by the lead's call at about 1:31 AM MT, answered suppressed, on the same ground. The first status after 7:00 AM MT notifies once for everything on this line; the lead then clears it. Line last written after the lead's clock read of 1:31:11 AM MST.
+- Quiet-hours carry, Dec 16, 12:16 AM MT: Status 544 is in chat. Routine phone/web notice held, suppression confirmed for the 12:06 wake; 543 was also delivered in chat only. Bundle held notices once at the first status after 7 AM MT.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
@@ -41,6 +42,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 544, Dec 16, 2026, 12:16 AM MT. In chat with the unchanged Dec 14 address. Attached Working Looks 1367 Pressing the price, 1368 After the purchase, 1369 Finger on the price and 1370 Taking a peanut, all 1280x720, and the last finished Phase 2 Preview 01 One Hand With Stand-Ins (114 s). MEASURED on the gameplay working tree: the parts audit passes 1,675/1,838 (91.1% of entries, NOT overall completion); 163 remain, Sal 29, Vince 54, Donnie 48, hands 1, sound 31. Seed 2 night ended at 70,585 with list lengths, 67,217 with silent lengths. The new 132 s whole hand is recorded data, not a video: 39 lines, 104/104 shipped sound rows, 4 antes, 2 rounds, 4 swaps, 2 players showing and one pot award. Role and speech scheduling checks 23/23, contacts 46/46. The joined type check process was killed; no pass claimed. Open: cash physically crossing on a fine, Vince's two gestures at once, a fan whose drawn location differs from its grab location, mouse pour withdrawal, remaining performances and review evidence. Two copied manifests verified, 15/15 each. Quality paused 0/36 h, 18 reserved; project and lowest unjudged. Physical Quest UNKNOWN. Offline ledger 25,407 against the STATED 25,000; includes 4,162 for discarded takes. No paid calls. Next keep building and exercise the complete game before updating its existing preview.
 
 - Status 543, Dec 15, 2026, 11:50 PM MT. Chat only, quiet hours. Attached Working Looks 1365 and 1366, Holding the house card before and after, and the prior finished Phase 2 Preview 01 One Hand With Stand-Ins, 114 seconds. Dec 14 public link unchanged. MEASURED in the gameplay tree: 1,670/1,838 entries pass the register, 90.9% of entries, not the whole project. Sal 29, Vince 56, Donnie 48, hands 4 and sound 31 outstanding. The five shop takes recorded successfully. Four timed tests and the slower graphics-tier check still need an isolated pass. No physical Quest evidence. Project and low score unjudged; quality paused, 0/36, 18 reserved. MEASURED offline plan: 25,407 of the STATED 25,000 credits, 4,162 on 117 ledger rows without a shipped cut. No paid calls. Next the last-step replies, the whole hand, checks and updating the existing preview.
 
@@ -588,13 +591,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 15, 2026, 11:50 PM MT
+- Tick: Dec 16, 2026, 12:16 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 227 h 21 min (open); phase 4 227 h 21 min (open); phase 5 227 h 21 min (open); phase 6 2 h 36 min (open); phase 7 2 h 36 min (open).
-- Last status: Dec 15, 2026, 11:50 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 227 h 47 min (open); phase 4 227 h 47 min (open); phase 5 227 h 47 min (open); phase 6 3 h 02 min (open); phase 7 3 h 02 min (open).
+- Last status: Dec 16, 2026, 12:16 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2541,6 +2544,18 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8248 (same interval). The dealing clearance is on the joined gameplay branch. Distinguish the 30-second timeouts from the observed money path gaps. Next run the long tests in isolation, and pair the late top-ups, returns, order and settlement across hands.
 - B8249 (Dec 15, 11:50 PM MT). Take the bowl and miss-pour probes, not the old playback tables, and keep silence distinct from an existing sound. The offline plan's 4,162 credits on takes not kept are measured against the shipped list, all 635 voice timing records present. Next check the full 17 nights and the grip or contact gaps without purchases.
 - B8250 and B8251 (Dec 15, 11:50 PM MT). Share the arm target type with the money join. Keep the shop's own action first, the physical answer next and the last-step line last. Never move the viewer, cancel a wager or stretch a limb to fake a contact. Next lead joins those replies, the men owner finishes the open poker actions and checks each response, the whole-game joiner measures the cash hand.
+
+- B8252 (Dec 15 after Status 543). Retain a price press on the held house card with the other hand, not a direct buy shortcut. The hands owner checks one charge per press on both input routes and the remaining core grips next.
+- B8253 (same interval). Record the whole hand with actual hand movements and the existing sound files first. Next check CPU capture cost without removing a frame, sample, spoken word or contact.
+- B8254 (same interval). Nine money-hand failures stay open. The men owner follows hand, stack and release through the top-up, and checks the interrupted sip next. Join the timing and its movement together.
+- B8255 (same interval). Land the read-only step and line queries. No advancement, random selection or cut to a game line on behalf of an idle sound. Next measure conflicts over whole nights.
+- B8256 (same interval). Land actual held glass, bottle, knock and standing pat sounds once each. Next the sound owner accounts for each unused file and the drink landing, offline, without buying anything.
+- B8257 (same interval). Bring in both-handed single-card and cigar grips without changing the penetration tests. Next verify the chain and bowl rim. Check real mouse and controller presses independently of the scripted finger.
+- B8258 (same interval). The second table owner may edit the mouse pour withdrawal with the hands owner after the held fan. Next measure afterflow, bottle clearance and the same glass's volume with no fake input.
+- B8259 and B8260 (Dec 16 about 12:11 AM MT). Table tracks a fine owed and a purchase separately, no duplicate debit or cash sliding by itself. The men owner keeps the take through an interruption. Next both follow the nearest available loose stack at actual hand contact, without taking a held stack or disturbing a wager. The shop keeps the event's own words first.
+- B8261 (same interval). Keep the opt-in capture-workers experiment separate, not on gameplay: no measurable gain on the available CPU. Next compare only viable recording routes without spending or changing the room.
+- B8262 (12:15 AM MT). Read the human nudge deadline separately if necessary. Next the wordless owner checks boundaries and six nights, shares missing actions with men and supplies actual face-only actions, not invented voice recordings.
+- B8263 and B8264 (12:16 AM MT). Section 6 of the shop brief covers all thrown money. The joiner next tests a deliberate roll thrown to a man as a specific exception to B1295, preserving normal release and return, stakes and the pot. The second table owner next joins the real mouse withdrawal then tests the visible fan's grab point, not the old static hold. No stealing cards.
 
 ## Calls by the manager
 
