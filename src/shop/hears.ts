@@ -244,6 +244,21 @@ export const peanutsEatenCount = (world: Readonly<World>): number => {
 
 /** How near the middle of a man's head as drawn (or his eyes of the layout, see manAt) a held thing is "at him", metres. */
 export const HEAD_REACH_M = 0.4;
+/**
+ * THE RELEASE SEAM (the lead's B8374, B8400, Dec 16, 2026). A held thing that has come to a man has LEFT him when it
+ * stands further than HEAD_REACH_M plus this from the middle of his head (or is nearer another man); until then it
+ * is the same coming, and "came" is not said of it again. The way IN is as it was: within HEAD_REACH_M and no
+ * further. WHY: "came" was read tick by tick at the one radius, so a thing held at that radius came again each
+ * time it stepped over it. MEASURED by the hands' builder on the join's 3f8f95a73 (2:10 AM MT): the opened tonic
+ * led to the top of Sal's head is held out by his hair as drawn, the finger opens on tick 631, the bottle stands
+ * 405.9 mm from the middle of his head for that one tick and 396.1 mm on the next, and the shop heard
+ * use.tonic.grow.sal (617) and then use.tonic.nothing.sal (633): a second use nobody made.
+ * This is a distance and not a time: a thing taken away past the seam and brought back has come again, on the
+ * tick it is back within HEAD_REACH_M, however soon; and a closing of the finger at him works it again as before.
+ * 0.05 m: over eight times the 5.9 mm it stood past the reach. Both things heard by a coming have it: the opened
+ * tonic (shake_on_man) and the lit lighter (flame_at_man).
+ */
+export const LEAVE_SEAM_M = 0.05;
 /** How near the lit lighter in the other hand a held thing is in its flame, metres. */
 export const FLAME_REACH_M = 0.15;
 
@@ -385,6 +400,12 @@ export const manAt = (world: Readonly<World>, p: Vec3): ManName | null => {
   return best;
 };
 
+/** Whether a held thing at `p`, which came to `man`, is still his: within HEAD_REACH_M + LEAVE_SEAM_M of his head as manAt reads it. */
+const stillAt = (world: Readonly<World>, man: ManName, p: Vec3): boolean => {
+  const drawn = drawnHeadOf(world, man, p);
+  return drawn !== FAR && dist(p, drawn?.p ?? eyesOf(man)) <= HEAD_REACH_M + LEAVE_SEAM_M;
+};
+
 /** What the shop keeps of the hands between ticks, to hear a finger close anew and a thing come to a man. */
 export interface WorkMemory {
   /** The thing a hand held with its index finger open: the next closing works it. */
@@ -399,7 +420,7 @@ export interface WorkMemory {
   litHeld: string | null;
   /** The clippers whose cut was heard and that have not left his hair since, by id: when they leave it the cut's voice ends (the use `left_hair`; the lead's B3537 (3)). */
   cutting: Set<string>;
-  /** The man a thing was at on the last tick, by thing id. */
+  /** The man a held thing came to and has not left, by thing id (LEAVE_SEAM_M); null once it left him. */
   at: Map<string, ManName | null>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
   zoneAt: Map<string, ClippersZone>;
@@ -624,7 +645,9 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
     const here = placeOf(side, thing);
     const man = manAt(world, here);
-    const came = man !== null && mem.at.get(id) !== man;
+    // The man it came to and has not left (LEAVE_SEAM_M): null once it stood past the seam from him.
+    const cameTo = mem.at.get(id) ?? null;
+    const came = man !== null && cameTo !== man;
     const far = heldBy(other(side));
     const inFlame = far !== null && far.kind === "lighter" && world.shop?.lighterLit === true && dist(here, placeOf(other(side), far)) <= FLAME_REACH_M;
     const before = out.length;
@@ -725,7 +748,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     if (orders && typeof thing.data?.bought === "string") {
       for (let n = before; n < out.length; n++) orders.set(out[n]!, thing.data.bought);
     }
-    mem.at.set(id, man);
+    mem.at.set(id, man ?? (cameTo !== null && stillAt(world, cameTo, here) ? cameTo : null));
   }
   // The boombox's keys under a fingertip (kit/13-SHOP.md, section 5: "Press play, stop, eject").
   const pressed = keysPressed(world, mem.keyOn);
