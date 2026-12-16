@@ -81,8 +81,12 @@ export function stepWitness(world: World, man: ManName, tick: number, c: Showcas
     (id === "F1.40" && (!world.room.radio.pieceId || world.room.radio.since >= (a?.since ?? tick))) ||
     (id === "F1.39" && world.room.radio.pieceId !== null) ||
     g.happenings.some(e => e.kind === "move" || e.kind === "hand_started" || e.kind === "ante_paid" || e.kind === "hand_ended"));
+  // Sal's turn to the player (src/scenes/sal/puppet/actions.ts, TURN_TO_PLAYER) is his body going with his
+  // eyes as the player's turn begins; it has no face of its own. His frown at the raise (F1.07) may run
+  // above it. Nothing is asked of the turn and nothing waits for the frown; every other action ends it.
+  const turning = id === "F1.07" && s.action === "turn to the player";
   const busy = g.over || g.view?.nightOver || siren || still || broken ||
-    s.action !== "idle" || (s.busyUntil != null && tick < s.busyUntil) ||
+    (s.action !== "idle" && !turning) || (s.busyUntil != null && tick < s.busyUntil) ||
     s.dip || s.counter || s.catchMotion || s.homing || (s.gesture && !s.gesture.done) ||
     s.replies?.waiting.length || s.carried.length || (!bet && s.cards === "held") || s.queue.length || s.awaits.length ||
     s.lineId || s.faceLineId || world.talk.speaking.some(l => (lull || l.speaker === man) && l.cutTick === null && l.endTick > tick) ||
