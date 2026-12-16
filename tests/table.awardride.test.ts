@@ -150,6 +150,85 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       );
       return e;
     };
+    // HOLDHAND=<item id> with BYHANDS=1 (the lead's B9326, 5c, and B9337, "the two-handed case", Dec 16, 2026): A PLAYED
+    // HAND ENDS WHILE THE PLAYER STILL HOLDS A SPENT ROLL. The player's own scripted hands play the night. On his
+    // first turn of a hand from HOLD_HAND (2) on he folds (the right hand puts the fan past the line); with both
+    // hands free the LEFT takes his roll from where it lies; then `shop.buy:<item>` is pressed, one order at a time (the
+    // next HOLD_BUY_EVERY, 40, ticks after the game says the last one's price spent), until the game says roll_broken
+    // (HOLD_BUYS at the most, 8); HOLD_AFTER (30) ticks after the break
+    // the left hand raises the roll to look at it (the script's "look": a move of the hand, the roll in it) and
+    // keeps it; the men play the hand out; HOLD_PAST (60) ticks after the game's next ante (hand_started,
+    // ante_called or ante_paid of his) the left hand lays the roll back where it took it from and rests. Nothing of
+    // the game, the shop or the table is written: the fold is a move of his, the orders are presses, the rest are
+    // his hands. No tick and no seed is written here.
+    const HOLDHAND = process.env.HOLDHAND ?? "";
+    const holdHand = { phase: "before" as "before" | "folded" | "taking" | "buying" | "broken" | "held" | "ended" | "ante" | "laying" | "laid", foldTick: -1, tookTick: -1, presses: [] as number[], spentSeen: 0, nextPress: -1, broke: -1, lookAt: -1, lookTick: -1, handEnded: -1, nextAnte: -1, nextAnteKind: "", layTick: -1, laidTick: -1, from: null as [number, number] | null, roll: "", heldAtEnd: "", heldAtAnte: "", lines: [] as string[] };
+    const byHandsHold = (): ReturnType<typeof createEngine> => {
+      const e = createEngine({ seed, systems: makeSystems({ playerByHands: true }).systems });
+      const w = e.world as World;
+      const H = holdHand;
+      const FROM = Number(process.env.HOLD_HAND ?? 2);
+      const ph = playerHands(config, tablePort, e.ctx.random, {
+        override: (step, view) => {
+          if (H.phase !== "before" || step.what !== "turn" || view.handNumber < FROM) return undefined;
+          if (H.foldTick < 0) H.foldTick = w.tick;
+          return { do: "cards_past_line", cards: [] };
+        },
+      });
+      const say = (what: string) => {
+        const r = w.things.list.find((t) => t && t.id === H.roll);
+        const line = `AWARDRIDE HOLDHAND ${what}: tick ${w.tick}${H.broke >= 0 ? ` (+${w.tick - H.broke})` : ""}, hand ${String(w.game.view?.handNumber)}, round ${String(w.game.view?.round)}; hands hold left ${String(w.hands.left.holds)}, right ${String(w.hands.right.holds)}${r ? `; the roll held by ${String(r.heldBy)}, where ${r.where}, spot ${String(r.data.spot)}, at (${r.p.map((q) => (q * 1000).toFixed(0)).join(", ")}) mm` : ""}`;
+        H.lines.push(line);
+        console.log(line);
+      };
+      e.setSource({
+        name: "scripted",
+        at: (tick, world2) => {
+          const hs = (w.game.happenings ?? []) as { kind: string; seat?: string; move?: string; to?: string }[];
+          // One order at a time: the next press only after the game has said the last one's price spent.
+          if (H.phase === "buying" && H.spentSeen < H.presses.length && hs.some((h) => h.kind === "money_spent" && h.to === "house")) { H.spentSeen = H.presses.length; H.nextPress = tick + Number(process.env.HOLD_BUY_EVERY ?? 40); }
+          const pendingHis = w.game.pending?.actor === "You";
+          if (H.phase === "before" && H.foldTick >= 0 && hs.some((h) => h.kind === "move" && h.move === "fold" && h.seat === "You")) { H.phase = "folded"; say("he folded"); }
+          if (H.phase === "folded" && ph.idle() && !pendingHis) {
+            const r = w.things.list.find((t) => t && t.kind === "roll" && String(t.id).startsWith("roll.You") && t.where === "table" && t.data.spot !== "gone");
+            if (r) {
+              H.roll = r.id;
+              H.from = [r.p[0], r.p[2]];
+              ph.add([{ do: "take", hand: "left", thing: r.id }]);
+              H.phase = "taking";
+              say("the left hand goes for his roll");
+            }
+          }
+          if (H.phase === "taking" && ph.idle()) {
+            if (w.hands.left.holds === H.roll) { H.tookTick = tick; H.phase = "buying"; H.nextPress = tick + 20; say("the left hand holds his roll"); }
+            else { H.phase = "folded"; say("THE TAKE DID NOT HOLD, again"); }
+          }
+          if ((H.phase === "buying") && hs.some((h) => h.kind === "roll_broken")) { H.broke = w.tick - 1; H.lookAt = tick + Number(process.env.HOLD_AFTER ?? 30); H.phase = "broken"; say("the game said roll_broken"); }
+          if (H.phase === "broken" && tick >= H.lookAt && ph.idle()) { ph.add([{ do: "look", hand: "left" }]); H.lookTick = tick; H.phase = "held"; say("the left hand raises the roll"); }
+          if ((H.phase === "held" || H.phase === "broken") && hs.some((h) => h.kind === "hand_ended")) { H.handEnded = w.tick - 1; H.heldAtEnd = `left holds ${String(w.hands.left.holds)}`; H.phase = "ended"; say("the game said hand_ended"); }
+          if (H.phase === "ended" && hs.some((h) => h.kind === "hand_started" || h.kind === "ante_called" || (h.kind === "ante_paid" && h.seat === "You"))) {
+            H.nextAnte = w.tick - 1;
+            H.nextAnteKind = hs.find((h) => h.kind === "hand_started" || h.kind === "ante_called" || h.kind === "ante_paid")!.kind;
+            H.heldAtAnte = `left holds ${String(w.hands.left.holds)}`;
+            H.layTick = tick + Number(process.env.HOLD_PAST ?? 60);
+            H.phase = "ante";
+            say(`the game said ${H.nextAnteKind}`);
+          }
+          if (H.phase === "ante" && tick >= H.layTick && ph.idle() && process.env.HOLD_NEVER !== "1") {
+            if (w.hands.left.holds === H.roll) { ph.add([{ do: "put", hand: "left", at: H.from! }, { do: "rest", hand: "left" }]); H.phase = "laying"; say("the left hand lays the roll back"); }
+            else { H.phase = "laid"; say("THE LEFT HAND NO LONGER HOLDS THE ROLL"); }
+          }
+          if (H.phase === "laying" && w.hands.left.holds !== H.roll) { H.laidTick = tick; H.phase = "laid"; say("the left hand let the roll go"); }
+          const inputs = ph.at(tick, world2);
+          if (H.phase === "buying" && tick >= H.nextPress && H.spentSeen === H.presses.length && H.presses.length < Number(process.env.HOLD_BUYS ?? 8)) {
+            inputs.presses.push(`shop.buy:${HOLDHAND}`);
+            H.presses.push(tick);
+          }
+          return inputs;
+        },
+      });
+      return e;
+    };
     // MOUSEBUY="Fun and games/boombox*4" (the lead's B8758, Dec 16: "produce an actual ordinary shop or fine home-break
     // reproduction by hands"): the mouse's own events and nothing else, as tests/hands.mouse-price: on his first
     // turn a press on the house card takes it, F turns its print to him, and presses of the pointer on the print
@@ -290,6 +369,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     };
     const engine = MOUSEBUY
       ? byMouse()
+      : process.env.BYHANDS === "1" && HOLDHAND
+      ? byHandsHold()
       : process.env.BYHANDS === "1"
       ? byHands()
       : deck
@@ -933,6 +1014,24 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const nightOver = (world.game as { over?: boolean }).over === true;
     const owedAtEnd = owedAtNightEnd(nightOver, (world.things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent })), owedStacksOf(world.things));
     console.log(`AWARDRIDE OWED AT THE END: hands the game said ended ${owedEnd.settlements}; ticks the game said a hand started, the ante called or the player's ante paid ${owedEnd.antes}; of them with a row owed that was spent on or before the settlement of the hand before: ${owedEnd.intoAnte.length}${owedEnd.intoAnte.length ? `: ${owedEnd.intoAnte.slice(0, SAY).join(" | ")}` : ""}; the run ends on tick ${world.tick} with the game ${nightOver ? "over" : "NOT over (the ended night is not read on this run)"}; still owed then, of a night that is over: ${owedAtEnd.length}${owedAtEnd.length ? `: ${owedAtEnd.join("; ")}` : ""}; stacks owed on the felt then ${owedStacksOf(world.things)}`);
+    if (HOLDHAND && process.env.BYHANDS === "1") {
+      // THE TWO-HANDED CASE WAS PLAYED (not a pass by a night in which it never came): he folded, the left hand held
+      // his roll when the game broke it, still held it when the game said the hand ended and when it said the next
+      // one began, and (unless HOLD_NEVER=1) let it go after that.
+      const H = holdHand;
+      const again = salDid.filter((d) => d.action === "break a roll" && d.since > Math.max(H.laidTick, H.broke));
+      console.log(`AWARDRIDE HOLDHAND "${HOLDHAND}": folded on his turn of tick ${H.foldTick}; the left hand held his roll from tick ${H.tookTick}; presses of shop.buy on ticks ${H.presses.join(", ") || "NONE"}; the game broke the roll on tick ${H.broke}; the hand raised it from +${H.lookTick - H.broke}; the hand ended +${H.handEnded - H.broke} (${H.heldAtEnd}); the next ${H.nextAnteKind || "ante NOT REACHED"} +${H.nextAnte - H.broke} (${H.heldAtAnte}); the left hand let it go ${H.laidTick < 0 ? "NEVER in the read" : `+${H.laidTick - H.broke}`}; the dealer's "break a roll" after that: ${again.map((d) => `since +${d.since - H.broke} until +${d.until - H.broke}`).join("; ") || "NONE"}; the read ends on tick ${world.tick} in the phase "${H.phase}"`);
+      expect(H.broke, "HOLDHAND: the game broke his roll while his left hand held it").toBeGreaterThan(0);
+      expect([H.handEnded > H.broke, H.heldAtEnd], "HOLDHAND: the hand ended after the break with the roll still in his left hand").toEqual([true, `left holds ${H.roll}`]);
+      expect([H.nextAnte > H.handEnded, H.heldAtAnte], "HOLDHAND: the next hand began with the roll still in his left hand").toEqual([true, `left holds ${H.roll}`]);
+      if (process.env.HOLD_NEVER !== "1") {
+        expect(H.phase, "HOLDHAND: he let the roll go after the next hand began").toBe("laid");
+        expect(H.laidTick).toBeGreaterThan(H.nextAnte);
+        expect(again.length, "HOLDHAND: a fresh \"break a roll\" of the dealer's after he let it go").toBeGreaterThan(0);
+        const roll = world.things.list.find((t) => t && t.id === H.roll)!;
+        expect([roll.where, moneySpotOf(roll)], "HOLDHAND: the spent roll is away at the end of the read").toEqual(["away", "gone"]);
+      }
+    }
     if (LATEBUY) {
       const shop = (world as unknown as { shop: { orders: unknown[]; bought: unknown[]; held: unknown[]; serve?: unknown } }).shop;
       const rows = [...late.rows.values()];
