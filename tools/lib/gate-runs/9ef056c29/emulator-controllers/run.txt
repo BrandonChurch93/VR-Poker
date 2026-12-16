@@ -1,0 +1,8 @@
+seed 2: hand ended at tick 5035; 5 happenings; 5042 XR frames
+seed 4: hand ended at tick 4747; 4 happenings; 4754 XR frames
+seed 5: hand ended at tick 6199; 6 happenings; 6206 XR frames
+seed 7: hand ended at tick 7657; 7 happenings; 7664 XR frames
+seed 3: hand ended at tick 8133; 8 happenings; 8140 XR frames
+seed 8: hand ended at tick 4394; 4 happenings; 4401 XR frames
+6 of 6 hands reached their end by emulated controllers (an emulator, not a headset).
+Written tools/emulator/records/emulator_controllers.json

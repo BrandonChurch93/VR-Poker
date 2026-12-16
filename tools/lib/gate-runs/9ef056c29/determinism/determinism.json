@@ -1,0 +1,64 @@
+{
+  "made": "Dec 16, 2026, 12:44 AM MT",
+  "agent": "lead",
+  "commit": "9ef056c297+changes",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "determinism",
+  "preset": "hand.whole",
+  "seed": 1987,
+  "format": {
+    "width": 640,
+    "height": 360,
+    "name": "640x360"
+  },
+  "tiers": [
+    "rough"
+  ],
+  "frameA": 20,
+  "frameB": 33,
+  "ticks": 97,
+  "seconds": 68.953873756,
+  "pass": true,
+  "checks": [
+    {
+      "name": "ticks one at a time and in one group",
+      "pass": true,
+      "detail": "97 ticks, state fc538e10726e and fc538e10726e (60,092 characters)"
+    },
+    {
+      "name": "a take made twice on two fresh loads",
+      "pass": true,
+      "detail": "6840 ticks, 108,884,775 characters, sha256 831d9549771e70481ce07dc3bc633761304969ea00bf84f5251f7934c2f1af0b and 831d9549771e70481ce07dc3bc633761304969ea00bf84f5251f7934c2f1af0b"
+    },
+    {
+      "name": "frame 33 after frame 20 equals frame 33 on a fresh load",
+      "pass": true,
+      "detail": "tier rough, 640x360, PNG 4d3d190da345 and 4d3d190da345"
+    },
+    {
+      "name": "frame 33 at the end of a run equals the frame drawn alone",
+      "pass": true,
+      "detail": "tier rough, 640x360, run 30 to 33, PNG 4d3d190da345 and 4d3d190da345"
+    },
+    {
+      "name": "frame 33 drawn twice in a row",
+      "pass": true,
+      "detail": "tier rough, 640x360, PNG 4d3d190da345 and 4d3d190da345"
+    },
+    {
+      "name": "frames 20 and 33 are different pictures",
+      "pass": true,
+      "detail": "tier rough, 640x360, so the comparison is not of two blank frames"
+    }
+  ]
+}
