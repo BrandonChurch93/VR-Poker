@@ -38,7 +38,7 @@ import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
-import { rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt, rollBreakSquareAt } from "./rollbreak";
+import { rollBreakBegun, rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt, rollBreakSquareAt } from "./rollbreak";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
@@ -558,6 +558,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const _slideCollarQ = new THREE.Quaternion();
   const _slideCollarQ2 = new THREE.Quaternion();
   const _slideOtherP = new THREE.Vector3();
+  /** The roll break (./rollbreak.ts): his hold and his chest as his performance has them, before any lean or look. */
+  const _rollFrom = new THREE.Vector3();
+  const _rollChest = new THREE.Vector3();
+  const _rollTurn = new THREE.Quaternion();
+  const _rollMan = new THREE.Quaternion();
+  const _rollBack = new THREE.Quaternion();
+  const _rollUp = new THREE.Vector3();
   const _slideOtherQ = new THREE.Quaternion();
   const restHoldV = new THREE.Vector3();
   root.updateMatrixWorld(true);
@@ -2445,6 +2452,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let slideMend = 0;
     // The roll break (./rollbreak.ts): how much of a turn of his chest away from the arm that is out is taken off.
     let rollSquare = 0;
+    let rollBroke: ReturnType<typeof rollBreakIn> = null;
+    let rollPlanTick = 0;
+    let rollYaw = 0;
     let slideOtherKept = false;
     // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
     let takeYaw = 0;
@@ -2487,8 +2497,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       if (!servePlan && leanRad <= 0) {
         const slid = slideBackIn(worldThings, safeTick);
         // A roll of the player's he breaks (./rollbreak.ts): the same rig and the same rules, another way of the hold.
-        const broke = slid ? null : rollBreakIn(worldThings, safeTick);
+        const broke = slid ? null : (rollBreakIn(worldThings, safeTick, k) ?? rollBreakBegun(worldThings, s, safeTick, k));
         const back = slid ?? broke;
+        // A roll break's plan is read at his body's last whole step (the lead's B8825: "holds, elbows and driven
+        // hands stepping together"): between two steps of his body nothing of it moves.
+        const planTick = broke ? safeTick - sinceBodyStep(safeTick, s.actionSince, k) : safeTick;
         if (back) {
           body.holds.L.getWorldPosition(restHoldV);
           const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
@@ -2501,11 +2514,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           const restShoulders = serveRig.measureRestShoulders();
           if (cL) cL.quaternion.copy(_slideCollarQ);
           if (cR) cR.quaternion.copy(_slideCollarQ2);
-          leanRad = broke ? rollBreakLeanAt(broke, safeTick, restShoulders, serveRig.palmReachM, s) : slideBackLeanAt(back, safeTick, restShoulders, serveRig.palmReachM, s);
-          servePlan = broke ? rollBreakPlanAt(broke, safeTick, { L: holdL, R: holdR }, leanRad, s) : slideBackPlanAt(back, safeTick, { L: holdL, R: holdR }, leanRad, s);
+          leanRad = broke ? rollBreakLeanAt(broke, planTick, restShoulders, serveRig.palmReachM, s) : slideBackLeanAt(back, safeTick, restShoulders, serveRig.palmReachM, s);
+          servePlan = broke ? rollBreakPlanAt(broke, planTick, { L: holdL, R: holdR }, leanRad, s) : slideBackPlanAt(back, safeTick, { L: holdL, R: holdR }, leanRad, s);
           isSlidePlan = servePlan !== null;
-          slideMend = !isSlidePlan ? 0 : broke ? rollBreakMendAt(broke, safeTick, s) : slideBackMendAt(back, safeTick, s);
-          rollSquare = broke && servePlan ? rollBreakSquareAt(broke, safeTick, s) : 0;
+          slideMend = !isSlidePlan ? 0 : broke ? rollBreakMendAt(broke, planTick, s) : slideBackMendAt(back, safeTick, s);
+          rollSquare = broke && servePlan ? rollBreakSquareAt(broke, planTick, s) : 0;
+          if (broke && servePlan) {
+            rollBroke = broke;
+            rollPlanTick = planTick;
+            _rollFrom.set(...(servePlan.side === "L" ? holdL : holdR));
+            chest.getWorldPosition(_rollChest);
+          }
           // His other arm: toward its rest in his idle by the plan's own weight, so it plays no part of the
           // stand-in performance beside the hand on the stacks (the lead's B8391).
           // Where that wrist then stands in the room, before any lean of the plan's, is kept: it is laid there
@@ -2514,14 +2533,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           if (servePlan) {
             const otherSide = servePlan.side === "L" ? "R" : "L";
             const other = slideRest[otherSide];
-            for (let i = 0; i < other.bones.length; i++) other.bones[i]!.quaternion.slerp(other.q[i]!, servePlan.armWeight);
+            // IN A ROLL BREAK his other hand is the one with his cards: it stays as his performance has it (no way
+            // to a rest, no arc over the glass). MEASURED with them (table_builder_twentyone, night.first seed 1987,
+            // ticks 27092 to 27099): sal_hold_L 844, 831, 839, 863, 889, 868, 831, 830 mm high, his fan with it,
+            // then 13.3 mm under his idle's place to the action's end.
+            if (!broke) for (let i = 0; i < other.bones.length; i++) other.bones[i]!.quaternion.slerp(other.q[i]!, servePlan.armWeight);
             const hand = reachArms[otherSide === "L" ? 0 : 1]!.hand;
             if (hand) {
               root.updateMatrixWorld(true);
               hand.getWorldPosition(_slideOtherP);
               // On the way to its rest it goes over an arc, none at either end (MEASURED without, seed 1: a
               // bone of a finger 14.5 mm inside the glass's wall under its rim on 5 ticks of the way).
-              if (safeTick < back.touch) _slideOtherP.y += SLIDE_BACK.otherLiftM * Math.sin(Math.PI * servePlan.armWeight);
+              if (!broke && safeTick < back.touch) _slideOtherP.y += SLIDE_BACK.otherLiftM * Math.sin(Math.PI * servePlan.armWeight);
               hand.getWorldQuaternion(_slideOtherQ);
               slideOtherKept = true;
             }
@@ -2841,6 +2864,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // roll (MEASURED seed 5, his look at Vince: 9 to 17 degrees, his right shoulder about 100 mm back, the roll
     // not reached) is eased out over the reach and in again on the way home; his eyes carry what the chest does
     // not turn, as under his sip's hold. A turn toward that arm stands. No tick and no look of his is changed.
+    if (rollBroke) rollYaw = face.shoulders.yaw;
     if (rollSquare > 0 && servePlan) {
       const yaw = face.shoulders.yaw;
       if (servePlan.side === "R" ? yaw < 0 : yaw > 0) face = withShouldersHeld(face, yaw * (1 - rollSquare), head.numbers, c);
@@ -2920,6 +2944,27 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (servePlan) {
       // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
       // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
+      // The roll break: the way of his hand starts and ends where his body DRAWS the hold with no plan, which is
+      // his performance's hold turned about his chest by the whole of his look's turn of his shoulders and risen
+      // by his breath (as `yawOnTop` and `riseOnTop` lay them), with none of the plan's lean and none of its
+      // squaring. MEASURED from the hold before the turn (seed 5 by hands): the plan's first step 112.8 mm, the
+      // hold drawn 69.6 mm from the way's start on the tick before.
+      if (rollBroke) {
+        root.getWorldQuaternion(_rollMan);
+        _rollBack.copy(_rollMan).invert();
+        _rollTurn.setFromAxisAngle(UP, rollYaw + takeYaw).premultiply(_rollMan).multiply(_rollBack);
+        _rollFrom.sub(_rollChest).applyQuaternion(_rollTurn).add(_rollChest).addScaledVector(_rollUp.copy(UP).applyQuaternion(_rollMan), chestRiseOn);
+        const from: [number, number, number] = [_rollFrom.x, _rollFrom.y, _rollFrom.z];
+        const again = rollBreakPlanAt(rollBroke, rollPlanTick, { L: from, R: from }, servePlan.leanRad, s);
+        if (again) servePlan = again;
+        // His other hand, the one with his cards: laid where his body draws it with no plan, by the same turn and
+        // rise (kept above before the lean and the look). MEASURED laid where it stood before the look
+        // (table_builder_twentyone, night.first seed 1987): 14 mm under his idle's place from the action's first tick.
+        if (slideOtherKept) {
+          _slideOtherP.sub(_rollChest).applyQuaternion(_rollTurn).add(_rollChest).addScaledVector(_rollUp, chestRiseOn);
+          _slideOtherQ.premultiply(_rollTurn);
+        }
+      }
       const otherCollar = isSlidePlan ? slideCollar[servePlan.side === "L" ? "R" : "L"] : null;
       if (otherCollar) _slideCollarQ.copy(otherCollar.quaternion);
       serveRig.applyArm(servePlan, () => wristGuard.apply());

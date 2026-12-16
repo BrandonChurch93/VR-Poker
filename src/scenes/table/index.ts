@@ -37,12 +37,12 @@ import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong 
 import { stepTakenOff } from "./takeoff";
 import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { keepThrownCash } from "./cashkept";
-import { oweOf, stepOwed } from "./owed";
+import { givenBackOf, oweOf, stepOwed, stepOwedBack } from "./owed";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { endTopUpWaysWithAction } from "./topupways";
-import { endChangeWaysWithHand, endRollWaysWithHand, holdRollWaysWhileQueued } from "./rollways";
+import { endChangeWaysWithHand, endRollWaysWithHand, handOffHeldRolls, holdRollWaysWhileQueued } from "./rollways";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -226,6 +226,11 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       // Money thrown at a man that the game took as his (the lead's B8217; cashkept.ts): any other spend is not shown here.
       keepThrownCash(things, e, tick, clock);
       oweOf(things, e, tick);
+      break;
+    case "player_left":
+    case "night_ended":
+      // A price the game gave back is no longer taken off the felt by a hand (owed.ts, givenBackOf).
+      givenBackOf(things, e, config.game.stackValue);
       break;
     case "move_refused":
       // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
@@ -420,6 +425,7 @@ export const system: System = {
     // A booked amount moves only on the collector's verified contact. Stacks
     // already on the way to the pot cannot also pay for an order or fine.
     stepOwed(world, safeTick, clock);
+    stepOwedBack(things, safeTick, clock);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
     // The stacks of a top up lie by the end of the action he brings them with (topupways.ts).
@@ -428,6 +434,7 @@ export const system: System = {
     holdRollWaysWhileQueued(things.list, safeTick);
     endRollWaysWithHand(things.list, safeTick);
     endChangeWaysWithHand(things.list, safeTick);
+    handOffHeldRolls(things.list, safeTick, clock);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {

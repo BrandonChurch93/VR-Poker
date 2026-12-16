@@ -13,7 +13,7 @@ import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing, stacksMeet } from "./things";
 import { holdPointOf, startPath } from "./cards";
-import { stampGroup, stampTop, type MoveBy } from "./handsteps";
+import { stampGroup, stampMove, stampTop, unstampMove, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
 import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, NO_KEYS_PLACE, inHeapRoom, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
 
@@ -244,6 +244,26 @@ export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName,
   return out;
 };
 
+/**
+ * Stacks a man's hand took out of the game come back to a seat's piles out of that hand (owed.ts: a price the game
+ * gave back): THE SAME THINGS, none made, each to the next place of the seat's piles as a new stack would go
+ * (bringStacks), in his hand (`where` "man") until its way begins.
+ */
+export const bringBackStacks = (things: ThingsSlice, seat: SeatName, from: SeatName, back: readonly Thing[], tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): void => {
+  const hold = holdPointOf(from);
+  back.forEach((t, n) => {
+    const pile = nextPile(things, seat);
+    const spot = pileAt(seat, pile, Number(t.id.slice(t.id.lastIndexOf(".") + 1)) || 0);
+    t.p = [hold[0], hold[1], hold[2]];
+    t.owner = seat;
+    t.where = "man";
+    t.data.spot = "pile";
+    t.data.pile = pile;
+    startPath(t, spot.at, qLying(spot.yaw), tick, clock, { delayTicks: 1 + n * 4, waitsWith: "man", ...(by ? { by: { ...by, nth: n, of: back.length } } : {}) });
+  });
+  if (by) stampTop(back as Thing[]);
+};
+
 /** A roll is broken into stacks: the roll goes to the dealer's hand and out of the game, the stacks come from it. */
 export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers): Thing[] => {
   const rolls = moneyOf(things, seat).filter((t) => t.kind === "roll");
@@ -269,10 +289,19 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
   // he held it and goes to the dealer's hold alone: it is not written as the dealer's hand's move, since no hand of
   // his is at it there, and it does not wait for one. Its change is the dealer's as ever. MEASURED before,
   // tests/table.rollbreak case 5: its way began 5 ticks later, the roll standing in the air where his hand had been.
+  // SINCE THE LEAD'S B8953 AND B8958 (Dec 16, 2026: "genuine handoff to Sal or require release before he takes it",
+  // "no detaching cash from someone still holding it") THAT IS NO LONGER SO. The roll he holds STAYS in his hand on
+  // this tick, held and carried as before, no way begun: it is written as the dealer's hand's move from where he
+  // holds it (`handOff`, this tick), and rollways.ts (handOffHeldRolls) gives it to the dealer's hand on that
+  // hand's touch tick if it is still there, or sends it alone once the player has let it go himself. It is no
+  // money of his from this tick and no hand can take it anew (isBrokenRoll), as before; the counts are the game's.
   const inHisHand = roll.heldBy !== null || roll.where === "hand";
   const by = seat === "You" && breaker !== "You" ? (breaker as ManName) : null;
-  const rollBy = inHisHand ? null : by;
-  startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(rollBy ? { delayTicks: rollInWaitTicks(clock), by: { seat: rollBy, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
+  if (inHisHand && seat === "You") {
+    if (by) stampMove(roll, { seat: by, kind: "roll_in", nth: 0, of: 1 }, tick);
+    else unstampMove(roll);
+    roll.data.handOff = tick;
+  } else startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(by ? { delayTicks: rollInWaitTicks(clock), by: { seat: by, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
   const change = bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
   // Which break each piece is of (handsteps.ts, breakOf: one "break a roll" of his is one roll's; B8788).
   if (by) for (const t of [roll, ...change]) t.data.brokeAt = tick;

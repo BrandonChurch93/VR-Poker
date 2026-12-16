@@ -79,9 +79,25 @@ export const ROLL_BREAK = {
   /** With the roll in his hand the hold goes this far toward his own money, and this high over the felt. */
   inTowardMoneyM: 0.15,
   carryOverFeltM: 0.08,
-  /** The last ticks before the release the hold pushes this far along the road, by the square of the time (the slide back's push). */
-  pushTicks: 8,
-  pushM: SLIDE_BACK.pushM,
+  /**
+   * HIS HAND GOES BY HIS BODY'S WHOLE STEPS (the lead's B8825, B8829, B8877 and B8879, Dec 16, 2026: "Target holds,
+   * elbows and driven hands stepping together with release"; "64 ticks for the seated break only ... Aim +40/+52/+64
+   * with the carry toward the player and the hold at every whole 4-tick step"; "Last go must be strictly before
+   * the exclusive actionUntil"). The plan is read at his body's last whole step and the things in his hand stand
+   * with it. MEASURED before (the plan moved on every tick; wrist_guide_builder, tests/scene.sal.body-wholestep,
+   * seeds 2, 1987, 3): his holds 1.45 to 13.39 mm and his elbow 3.10 to 3.70 mm on the first off-step tick.
+   * No step of the hold is over 60 mm: MEASURED, the way from his rest to a roll pushed to -115, 40 mm is 538 mm
+   * (the 16 ticks it had are 4 steps of 134 mm), so the reach is `grabStep` steps; the roll is in his hand to
+   * `moneyStep`, the change to `releaseStep`; the action is `seatedSteps` steps, the release a step before its
+   * end. An action shorter than that (one stamped by hand) has his script's shares, each at a whole step.
+   */
+  stepTicks: 4,
+  seatedSteps: 17,
+  grabStep: 10,
+  moneyStep: 13,
+  releaseStep: 16,
+  /** The last step before the release the hold pushes this far along the road. */
+  pushM: 0.055,
   /** After the let go the hold follows the change this far along the road (the slide back's ticks). */
   followM: 0.02,
   /**
@@ -127,6 +143,13 @@ export interface RollBreak extends SlideBack {
   lay: Vec3 | null;
   /** How many stacks its change is. */
   of: number;
+  /** The ticks of one whole step of his body (the plan stands between them). */
+  k?: number;
+  /**
+   * True where the roll was sent before his action began: his hand's first step is on the action's own first tick
+   * (the lead's B8905), one step more to the grab. The stamps say it on every tick of the plan alike.
+   */
+  begun?: boolean;
 }
 
 const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
@@ -137,13 +160,18 @@ const smooth = (t: number): number => {
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : NaN);
 
 /** The grab, the tick at his money and the release of an action from `since` to `until`: his script's shares of it, whole ticks, in order. */
-export const rollBreakTicks = (since: number, until: number): { grab: number; money: number; release: number } => {
-  const d = Math.max(0, until - since);
-  const grab = since + Math.round(ROLL_BREAK.grabAt * d);
-  const money = Math.max(grab + 1, since + Math.round(ROLL_BREAK.moneyAt * d));
-  const release = Math.max(money + 1, since + Math.round(ROLL_BREAK.releaseAt * d));
-  return { grab, money, release };
+export const rollBreakTicks = (since: number, until: number, k: number = ROLL_BREAK.stepTicks): { grab: number; money: number; release: number } => {
+  const kk = Math.max(1, Math.trunc(Number.isFinite(k) ? k : ROLL_BREAK.stepTicks));
+  const n = Math.floor(Math.max(0, until - since) / kk);
+  if (n >= ROLL_BREAK.seatedSteps) return { grab: since + ROLL_BREAK.grabStep * kk, money: since + ROLL_BREAK.moneyStep * kk, release: since + ROLL_BREAK.releaseStep * kk };
+  const grab = Math.max(1, Math.round(ROLL_BREAK.grabAt * n));
+  const money = Math.max(grab + 1, Math.round(ROLL_BREAK.moneyAt * n));
+  const release = Math.max(money + 1, Math.round(ROLL_BREAK.releaseAt * n));
+  return { grab: since + grab * kk, money: since + money * kk, release: since + release * kk };
 };
+
+/** How many ticks his seated break lasts: `seatedSteps` of his body's steps (./puppet/system.ts gives the action this length). */
+export const rollBreakSeatedTicks = (k: number = ROLL_BREAK.stepTicks): number => ROLL_BREAK.seatedSteps * Math.max(1, Math.trunc(Number.isFinite(k) ? k : ROLL_BREAK.stepTicks));
 
 /** The road the change is let go on, flat, a unit: from the out place toward the money of the seat it is for (the player's when none is named). */
 export const rollBreakRoad = (seat?: string | null): [number, number] => {
@@ -205,17 +233,22 @@ export const rollBreakInHand = (nth: number, of: number): Vec3 => {
   return [OUT_LINE[0] * ROLL_BREAK.pillarBeforeM, -ROLL_BREAK.pillarTopUnderM - STACK_HIGH * 0.5 - (n - 1 - i) * STACK_HIGH, OUT_LINE[1] * ROLL_BREAK.pillarBeforeM];
 };
 
-type Way = Pick<RollBreak, "touch" | "money" | "letGo" | "lay" | "of" | "road">;
+type Way = Pick<RollBreak, "touch" | "money" | "letGo" | "lay" | "of" | "road" | "k">;
 
-/** The first tick of the push before the release. */
-const pushFrom = (b: Readonly<Way>): number => Math.max(b.money + 1, b.letGo - ROLL_BREAK.pushTicks);
+const stepOf = (b: Readonly<Way>): number => Math.max(1, Math.trunc(typeof b.k === "number" && Number.isFinite(b.k) ? b.k : ROLL_BREAK.stepTicks));
+
+/** The tick of the push's start: the last whole step before the release. */
+const pushFrom = (b: Readonly<Way>): number => Math.max(b.money, b.letGo - stepOf(b));
 
 /**
  * Where the hold is on a tick from the grab on: on the roll; with it to the in place; with the change back to
- * `pushM` short of the out place; along the road to it by the square of the time; then a short way on, eased out.
- * A closed form of the tick.
+ * `pushM` short of the out place; along the road to it in the last step; then a short way on, eased out.
+ * A closed form of the tick, read at the last whole step of his body (the grab is one): it does not move between.
+ * Each leg at an even pace, so its steps are as long as each other.
  */
-export const rollBreakHoldAt = (b: Readonly<Way>, tick: number): Vec3 => {
+export const rollBreakHoldAt = (b: Readonly<Way>, at: number): Vec3 => {
+  const kk = stepOf(b);
+  const tick = Number.isFinite(at) ? at - ((((at - b.touch) % kk) + kk) % kk) : at;
   const road = b.road ?? rollBreakRoad(null);
   const out = rollBreakHoldOut(b.of);
   const inAt = rollBreakHoldIn();
@@ -224,18 +257,18 @@ export const rollBreakHoldAt = (b: Readonly<Way>, tick: number): Vec3 => {
     if (!b.lay) return inAt;
     const on = rollBreakHoldOnRoll(b.lay);
     if (!(tick > b.touch)) return on;
-    const u = smooth((tick - b.touch) / Math.max(1, b.money - b.touch));
+    const u = clamp((tick - b.touch) / Math.max(1, b.money - b.touch), 0, 1);
     return [on[0] + (inAt[0] - on[0]) * u, on[1] + (inAt[1] - on[1]) * u, on[2] + (inAt[2] - on[2]) * u];
   }
   const from = pushFrom(b);
   const start: Vec3 = [out[0] - road[0] * ROLL_BREAK.pushM, out[1], out[2] - road[1] * ROLL_BREAK.pushM];
   if (tick <= from) {
-    const u = smooth((tick - b.money) / Math.max(1, from - b.money));
+    const u = clamp((tick - b.money) / Math.max(1, from - b.money), 0, 1);
     return [inAt[0] + (start[0] - inAt[0]) * u, inAt[1] + (start[1] - inAt[1]) * u, inAt[2] + (start[2] - inAt[2]) * u];
   }
   if (tick <= b.letGo) {
     const w = (tick - from) / Math.max(1, b.letGo - from);
-    const way = ROLL_BREAK.pushM * w * w;
+    const way = ROLL_BREAK.pushM * w;
     return [start[0] + road[0] * way, start[1], start[2] + road[1] * way];
   }
   const f = clamp((tick - b.letGo) / SLIDE_BACK.followTicks, 0, 1);
@@ -250,34 +283,75 @@ export const rollBreakHoldAt = (b: Readonly<Way>, tick: number): Vec3 => {
  * place in his hand's pillar (the move says it is out of his hand: the table has it ride AT the place given).
  * Null: another move, or one with no action's end.
  */
-export const rollBreakStepsOf = (move: Readonly<HandMove>): HandSteps | null => {
+export const rollBreakStepsOf = (move: Readonly<HandMove>, k: number = ROLL_BREAK.stepTicks): HandSteps | null => {
   const kind = move.kind as string;
   if ((kind !== ROLL_IN && kind !== CHANGE_OUT) || move.action !== ROLL_BREAK_ACTION) return null;
   const since = move.actionSince;
   const until = move.actionUntil;
   if (typeof until !== "number" || !Number.isFinite(since) || !(until > since)) return null;
-  const { grab, money, release } = rollBreakTicks(since, until);
+  const { grab, money, release } = rollBreakTicks(since, until, k);
   const road = rollBreakRoad(null);
   if (kind === ROLL_IN) {
     if (move.thingKind !== "roll" || !rollBreakReaches(move.from)) return null;
     const touch = Math.max(move.first, grab);
     if (touch >= money) return null;
-    const b: Way = { touch: grab, money, letGo: release, lay: [move.from[0], move.from[1], move.from[2]], of: 1, road };
+    const b: Way = { touch: grab, money, letGo: release, lay: [move.from[0], move.from[1], move.from[2]], of: 1, road, k };
     return { touch, letGo: money, holdAt: (tick: number) => rollBreakHoldAt(b, clamp(tick, touch, money)) };
   }
   if (move.thingKind !== "stack") return null;
   const touch = Math.max(move.first, money);
   if (touch >= release) return null;
-  const b: Way = { touch: grab, money, letGo: release, lay: null, of: move.of, road };
+  const b: Way = { touch: grab, money, letGo: release, lay: null, of: move.of, road, k };
   const inHand = rollBreakInHand(move.nth, move.of);
-  return {
-    touch,
-    letGo: release,
-    holdAt: (tick: number) => {
-      const h = rollBreakHoldAt(b, clamp(tick, touch, release));
-      return [h[0] + inHand[0], h[1] + inHand[1], h[2] + inHand[2]];
-    },
+  const at = (tick: number): Vec3 => {
+    const h = rollBreakHoldAt(b, clamp(tick, touch, release));
+    return [h[0] + inHand[0], h[1] + inHand[1], h[2] + inHand[2]];
   };
+  const letGo = rollBreakLetGoOf(at, touch, release, move.to);
+  return { touch, letGo, holdAt: (tick: number) => at(Math.min(tick, letGo)) };
+};
+
+/**
+ * THE LET GO OF ONE STACK OF THE CHANGE (the lead's B8845, Dec 16, 2026: "the paid piles move directly toward the
+ * pot, the refund directly to You from actual release, all supported until actual let-go"). A stack whose own
+ * landing his hand is closing on at the release is let go there, with the push, as ever (the player's). One it
+ * is then going away from (the part of the price the pot gets: its landing lies behind the push) is let go on
+ * the tick of its ride on which his hand closes on that landing the most, flat: it leaves his hand going toward
+ * where it lands. MEASURED before (wrist_guide_builder's cases on 1a6ed23a4, f310f46457): all five were let go on
+ * the one tick of the push toward the player, the pot's 117.7 to 192.9 mm from their landings and going away
+ * (to 130.1 and 202.9 mm). A stack his hand closes on at no tick of its ride: the release, as before.
+ */
+export const rollBreakLetGoOf = (at: (tick: number) => Vec3, touch: number, release: number, to: Readonly<Vec3> | null | undefined): number => {
+  if (!to || !to.every((v) => Number.isFinite(v))) return release;
+  const far = (tick: number): number => {
+    const p = at(tick);
+    return Math.hypot(p[0] - to[0], p[2] - to[2]);
+  };
+  if (far(release) < far(release - 1)) return release;
+  // The stacks of one price go together, the top with what is under it: the tick of his hand's longest step, where
+  // it closes on this landing then (one tick for every stack, whatever its own landing).
+  let fast = release;
+  let long = 0;
+  for (let t = touch + 1; t < release; t++) {
+    const a = at(t);
+    const b = at(t - 1);
+    const d = Math.hypot(a[0] - b[0], a[2] - b[2]);
+    if (d > long) {
+      long = d;
+      fast = t;
+    }
+  }
+  if (fast < release && far(fast) < far(fast - 1)) return fast;
+  let best = release;
+  let most = 0;
+  for (let t = touch + 1; t < release; t++) {
+    const closes = far(t - 1) - far(t);
+    if (closes > most) {
+      most = closes;
+      best = t;
+    }
+  }
+  return best;
 };
 
 /** Whether a stamp's action is the one laid by his standing body (./fine.ts, a roll at the player's place): then this file's seated plan is not its. */
@@ -474,7 +548,7 @@ const isPiece = (t: Readonly<Thing>): boolean => {
  * The roll break that is on at `tick`, read from the things alone: the latest whose plan has not run out. Null
  * when there is none. After the roll has gone out of the game the stacks of its change still say it.
  */
-export const rollBreakIn = (things: readonly Thing[] | undefined, tick: number): RollBreak | null => {
+export const rollBreakIn = (things: readonly Thing[] | undefined, tick: number, k: number = ROLL_BREAK.stepTicks): RollBreak | null => {
   if (!things || !Number.isFinite(tick)) return null;
   let since = -Infinity;
   for (const t of things) if (t && isPiece(t) && num(t.data.mvSince) <= tick && num(t.data.mvSince) > since) since = num(t.data.mvSince);
@@ -484,6 +558,7 @@ export const rollBreakIn = (things: readonly Thing[] | undefined, tick: number):
   let lay: Vec3 | null = null;
   let of = 0;
   let stacks = 0;
+  let begun = false;
   for (const t of things) {
     if (!t || !isPiece(t) || num(t.data.mvSince) !== since) continue;
     const d = t.data;
@@ -491,6 +566,7 @@ export const rollBreakIn = (things: readonly Thing[] | undefined, tick: number):
     if (typeof d.mvCut === "number" && Number.isFinite(d.mvCut)) cut = Math.min(cut, d.mvCut);
     if (d.mvKind === ROLL_IN) {
       const from: Vec3 = [num(d.mvFx), num(d.mvFy), num(d.mvFz)];
+      if (num(d.mvFirst) <= since) begun = true;
       if (rollBreakReaches(from)) lay = from;
     } else {
       stacks++;
@@ -498,14 +574,38 @@ export const rollBreakIn = (things: readonly Thing[] | undefined, tick: number):
     }
   }
   if (!Number.isFinite(until)) return null;
-  const { grab, money, release } = rollBreakTicks(since, until);
+  const { grab, money, release } = rollBreakTicks(since, until, k);
   const road = rollBreakRoad(null);
   const count = Math.max(1, of, stacks);
   const out = rollBreakHoldOut(count);
   // An action cut before the release: his hand lets go there (the table has the pieces go alone from the cut).
   const letGo = Math.max(grab, Math.min(release, cut));
-  const b: RollBreak = { since, until, touch: grab, money: Math.min(money, letGo), letGo, top: lay ?? out, to: out, road, side: ROLL_BREAK.outAt[0] < 0 ? "R" : "L", count, lay, of: count };
+  const b: RollBreak = { since, until, touch: grab, money: Math.min(money, letGo), letGo, top: lay ?? out, to: out, road, side: ROLL_BREAK.outAt[0] < 0 ? "R" : "L", count, lay, of: count, k, begun };
   return tick < slideBackEnd(b) ? b : null;
+};
+
+/**
+ * The plan on the FIRST tick of his action, before the table has stamped it on the roll (the table runs before
+ * him in a tick): from his own state and the roll as the table sent it for his hand. The same roll, the same
+ * place and the same ticks as the stamps say from the next tick on (`begun` there). Null on every other tick,
+ * for a break he stands for, and where no roll was sent for his hand.
+ */
+export const rollBreakBegun = (things: readonly Thing[] | undefined, man: Readonly<{ action: string; actionSince: number; actionUntil: number; args?: readonly unknown[] }> | null | undefined, tick: number, k: number = ROLL_BREAK.stepTicks): RollBreak | null => {
+  if (!things || !man || man.action !== ROLL_BREAK_ACTION || man.actionSince !== tick || !(man.actionUntil > tick) || standsFor(man.args)) return null;
+  let roll: Thing | null = null;
+  for (const t of things) {
+    const d = t?.data;
+    if (!t || !d || t.kind !== "roll" || d.mvSeat !== "Sal" || d.mvKind !== ROLL_IN || d.mvAlone === true || !(num(d.mvFirst) <= tick)) continue;
+    // Not a roll of a break before this one: one whose stamps say an action already over.
+    if (Number.isFinite(num(d.mvUntil)) && num(d.mvUntil) <= tick) continue;
+    if (!roll || num(d.mvFirst) > num(roll.data.mvFirst)) roll = t;
+  }
+  if (!roll) return null;
+  const from: Vec3 = [num(roll.data.mvFx), num(roll.data.mvFy), num(roll.data.mvFz)];
+  const lay = rollBreakReaches(from) ? from : null;
+  const { grab, money, release } = rollBreakTicks(tick, man.actionUntil, k);
+  const out = rollBreakHoldOut(1);
+  return { since: tick, until: man.actionUntil, touch: grab, money, letGo: release, top: lay ?? out, to: out, road: rollBreakRoad(null), side: ROLL_BREAK.outAt[0] < 0 ? "R" : "L", count: 1, lay, of: 1, k, begun: true };
 };
 
 /** How far the hold at `at` is from his shoulder `sh` (at rest, side `side`) with his trunk leaned `rad` and his arm out. */
@@ -533,10 +633,62 @@ export const rollBreakLeanFor = (sh: Readonly<Vec3>, side: "L" | "R", at: Readon
   return hi;
 };
 
+/**
+ * The plan's share on a tick, 0 to 1: the slide back's, but on his hand's way home the even pace of the reach
+ * (`rollBreakReachWay`) and not an ease in and out, whose middle step is 1.5 of the mean (MEASURED by the plan:
+ * 452 mm home in 11 steps, 61.5 mm at the most with the ease, 51.4 mm with the even pace).
+ */
+export const rollBreakShare = (b: Readonly<RollBreak>, tick: number, man?: Readonly<SlidingMan> | null): number => {
+  if (b.begun && tick === b.since) return rollBreakReachShare(b, tick);
+  const share = slideBackShare(b, tick, man);
+  const homeFrom = b.letGo + SLIDE_BACK.followTicks;
+  if (share <= 0) return share;
+  // The reach: the even share of its steps, so his trunk's lean is never behind the place of his hand (MEASURED
+  // with the slide back's ease, 10 steps: the place 20 % of the way out of his arm's reach, a step of 105.4 mm).
+  if (tick < b.touch) return rollBreakReachShare(b, tick);
+  if (tick < homeFrom) return share;
+  return Math.min(share, clamp(1 - rollBreakReachWay((tick - homeFrom) / SLIDE_BACK.homeTicks), 0, 1));
+};
+
+/**
+ * How much of the reach is done on a tick before the grab, 0 to 1: the even share of its whole steps. Where his
+ * hand began on the action's first tick (`begun`) that tick is a step of the reach, so one step more.
+ */
+export const rollBreakReachShare = (b: Readonly<RollBreak>, tick: number): number => {
+  const first = b.begun ? Math.max(1, Math.trunc(typeof b.k === "number" && Number.isFinite(b.k) ? b.k : ROLL_BREAK.stepTicks)) : 0;
+  return clamp((tick - b.since + first) / Math.max(1, b.touch - b.since + first), 0, 1);
+};
+
+/**
+ * The hold's place at `u` of the reach from `from` to `at`, over the low arc (`reachArcM`), at an even pace ALONG
+ * THE WAY: each step of the reach as long as the others (MEASURED at an even pace of the straight line, 10 steps:
+ * 52.8 mm at the first, 61.3 mm at the ninth, the arc's fall in the late ones). A closed form: the way's length
+ * summed over 64 pieces.
+ */
+export const rollBreakReachPlace = (from: Readonly<Vec3>, at: Readonly<Vec3>, u: number): Vec3 => {
+  const place = (w: number): Vec3 => [from[0] + (at[0] - from[0]) * w, from[1] + (at[1] - from[1]) * w + ROLL_BREAK.reachArcM * Math.sin(Math.PI * w), from[2] + (at[2] - from[2]) * w];
+  const x = clamp(u, 0, 1);
+  if (x <= 0) return place(0);
+  if (x >= 1) return place(1);
+  const N = 64;
+  const sums: number[] = [0];
+  let was = place(0);
+  for (let i = 1; i <= N; i++) {
+    const p = place(i / N);
+    sums.push(sums[i - 1]! + Math.hypot(p[0] - was[0], p[1] - was[1], p[2] - was[2]));
+    was = p;
+  }
+  const want = sums[N]! * x;
+  let i = 1;
+  while (i < N && sums[i]! < want) i++;
+  const span = sums[i]! - sums[i - 1]!;
+  return place((i - 1 + (span > 0 ? (want - sums[i - 1]!) / span : 0)) / N);
+};
+
 /** The lean of his trunk for the roll break, radians: what the hold's place of the tick asks of his shoulder (the roll's until the grab, the let go's after it), by the plan's share. */
 export const rollBreakLeanAt = (b: Readonly<RollBreak> | null, tick: number, shoulder: Record<"L" | "R", Vec3>, _palmReachM: number, man?: Readonly<SlidingMan> | null): number => {
   if (!b) return 0;
-  const share = slideBackShare(b, tick, man);
+  const share = rollBreakShare(b, tick, man);
   if (share <= 0) return 0;
   return rollBreakLeanFor(shoulder[b.side], b.side, rollBreakHoldAt(b, clamp(tick, b.touch, b.letGo))) * share;
 };
@@ -546,7 +698,7 @@ export const rollBreakLeanAt = (b: Readonly<RollBreak> | null, tick: number, sho
  * The look's turn of his shoulders is the faces'; one that takes the reaching shoulder back from the roll is
  * eased out over the reach and in again on the way home (./man.ts lays it on his eyes, as his sip's hold does).
  */
-export const rollBreakSquareAt = (b: Readonly<RollBreak> | null, tick: number, man?: Readonly<SlidingMan> | null): number => (b ? slideBackShare(b, tick, man) : 0);
+export const rollBreakSquareAt = (b: Readonly<RollBreak> | null, tick: number, man?: Readonly<SlidingMan> | null): number => (b ? rollBreakShare(b, tick, man) : 0);
 
 /** How much of the way to the roll the hold has gone at `u` of the reach, 0 to 1: an even pace, gathered and lost over `reachRampShare` at each end. */
 export const rollBreakReachWay = (u: number): number => {
@@ -563,7 +715,7 @@ export const rollBreakReachWay = (u: number): number => {
  * moved by the miss): none until the arm's weight is whole (a third of the plan's share), all at the grab.
  * The slide back's comes in over a third of the share; MEASURED so here: 10 mm more in a tick at +8.
  */
-export const rollBreakMendAt = (b: Readonly<RollBreak> | null, tick: number, man?: Readonly<SlidingMan> | null): number => (b ? smooth((slideBackShare(b, tick, man) - 1 / 3) * 1.5) : 0);
+export const rollBreakMendAt = (b: Readonly<RollBreak> | null, tick: number, man?: Readonly<SlidingMan> | null): number => (b && rollBreakShare(b, tick, man) > 0 ? 1 : 0);
 
 /**
  * The plan for his arm on a tick (his serve's rig lays it, as the slide back's). `holdNow` is where his body has
@@ -572,23 +724,23 @@ export const rollBreakMendAt = (b: Readonly<RollBreak> | null, tick: number, man
  */
 export const rollBreakPlanAt = (b: Readonly<RollBreak> | null, tick: number, holdNow: Record<"L" | "R", Vec3>, leanRad: number, man?: Readonly<SlidingMan> | null): ServePlan | null => {
   if (!b) return null;
-  const share = slideBackShare(b, tick, man);
+  const share = rollBreakShare(b, tick, man);
   if (share <= 0) return null;
   const at = rollBreakHoldAt(b, tick);
   const from = holdNow[b.side];
-  const armWeight = smooth(clamp(share * 3, 0, 1));
+  // The arm is the plan's alone on every step of it and the miss of the hold is mended whole: a part weight
+  // and a part mend each lay a step of their own on the hold's (MEASURED with them, 10 steps of 53.8 mm by the
+  // plan: 14.2, 105.4, 70.4, 50.2, 61.4, 66.3 mm drawn).
+  const armWeight = 1;
   let target: Vec3;
   if (tick < b.touch) {
-    // THE REACH: the hold is at `rollBreakReachWay` of the way, over a low arc. The rig lays the hold at
-    // `armWeight` of the way from where his body has it to the target it is given, so the target is asked that
-    // much further: the hold comes out on the way itself.
-    const u = (tick - b.since) / Math.max(1, b.touch - b.since);
-    const way = rollBreakReachWay(u);
-    const arc = ROLL_BREAK.reachArcM * Math.sin(Math.PI * clamp(u, 0, 1));
-    const k = armWeight > 1e-4 ? 1 / armWeight : 0;
-    target = [from[0] + (at[0] - from[0]) * way * k, from[1] + ((at[1] - from[1]) * way + arc) * k, from[2] + (at[2] - from[2]) * way * k];
+    // THE REACH: the hold is at the reach's share of the way from where his body has it to the roll, over a
+    // low arc, each step as long as the others. The arm's weight is whole, so the hold is laid on the place.
+    target = rollBreakReachPlace(from, at, rollBreakReachShare(b, tick));
   } else {
-    target = [from[0] + (at[0] - from[0]) * share, from[1] + (at[1] - from[1]) * share, from[2] + (at[2] - from[2]) * share];
+    // On the way home the arm's weight goes out over the last third: the target is asked that much further, as on the reach.
+    const k = share < 1 && armWeight > 1e-4 ? 1 / armWeight : 1;
+    target = [from[0] + (at[0] - from[0]) * share * k, from[1] + (at[1] - from[1]) * share * k, from[2] + (at[2] - from[2]) * share * k];
   }
   return { phase: "sliding", side: b.side, target, armWeight, leanRad, carrying: false, underTable: false };
 };

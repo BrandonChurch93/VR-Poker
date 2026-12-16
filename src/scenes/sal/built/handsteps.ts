@@ -215,7 +215,7 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
 
     // 0b. A roll of the player's he breaks and the stacks of its change (./rollbreak.ts): his body has no clip
     // for it, his arm is laid by that plan, and the steps are the plan's.
-    if ((move.kind as string) === ROLL_IN || (move.kind as string) === CHANGE_OUT) return rollHomeGiver?.(move) ?? rollBreakStepsOf(move);
+    if ((move.kind as string) === ROLL_IN || (move.kind as string) === CHANGE_OUT) return rollHomeGiver?.(move) ?? rollBreakStepsOf(move, k);
 
     // Resolve the clip that Sal's body actually plays for `move.action` / `move.variant`.
     const played = playedFor(move.action, move.variant, clipNames);

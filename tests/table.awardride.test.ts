@@ -216,6 +216,30 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           push({ type: "down" });
           for (let i = 0; i < 300 && w.hands.left.holds !== roll.id && w.hands.right.holds !== roll.id; i++) yield;
           console.log(`AWARDRIDE HOLDROLL: tick ${w.tick}, the button down on his roll: hands hold left ${String(w.hands.left.holds)}, right ${String(w.hands.right.holds)}; the roll held by ${String(roll.heldBy)}, where ${roll.where}, at (${roll.p.map((q) => (q * 1000).toFixed(0)).join(", ")}) mm`);
+          // EVADE=<mm> (the lead's B8978, Dec 16, 2026: "try real mouse evasion after the break before Sal's touch"): once
+          // the game has broken the roll he holds, EVADE_AFTER ticks later (30) the pointer carries it that many mm
+          // across in 20 ticks, with the button still down; the button goes up EVADE_UP ticks after the break (420).
+          if (process.env.EVADE) {
+            for (let i = 0; i < 3000 && roll.data.spot !== "gone"; i++) yield;
+            const F = w.tick;
+            const say = (what: string) => console.log(`AWARDRIDE EVADE ${what}: tick ${w.tick} (+${w.tick - F}); the roll held by ${String(roll.heldBy)}, where ${roll.where}, at (${roll.p.map((q) => (q * 1000).toFixed(0)).join(", ")}) mm; stamp ${String(roll.data.mvSeat)}/${String(roll.data.mvKind)}, action written ${typeof roll.data.mvSince === "number" ? `+${Number(roll.data.mvSince) - F}` : "no"}; handed +${Number(roll.data.handOffAt) - F}, missed +${Number(roll.data.handOffMissed) - F} at ${(Number(roll.data.handOffMissedM) * 1000).toFixed(1)} mm, his own let go seen +${Number(roll.data.handOffLetGo) - F}; hands hold left ${String(w.hands.left.holds)}, right ${String(w.hands.right.holds)}`);
+            say("the break");
+            yield* wait(Number(process.env.EVADE_AFTER ?? 30));
+            const at: Vec3 = [roll.p[0], roll.p[1], roll.p[2]];
+            say("before he carries it");
+            yield* move([at[0] + Number(process.env.EVADE) / 1000, at[1], at[2]], 20);
+            say(`carried, ${(Math.hypot(roll.p[0] - at[0], roll.p[1] - at[1], roll.p[2] - at[2]) * 1000).toFixed(1)} mm from where it was`);
+            const up = Number(process.env.EVADE_UP ?? 420);
+            while (w.tick < F + 200) yield;
+            say("+200");
+            while (w.tick < F + up) yield;
+            say("before the button goes up");
+            push({ type: "up" });
+            yield* wait(5);
+            say("5 ticks after the button went up");
+            yield* wait(120);
+            say("125 ticks after the button went up");
+          }
         }
       })();
       return e;
@@ -231,6 +255,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const rows = new Map<string, Row>();
     const landsOn = new Map<string, { has: boolean; own: boolean }>();
     let pileOrder: { ticks: number; through: string[]; turned: string[] } = { ticks: 0, through: [], turned: [] };
+    let pastOne: string[] = [];
     // A ROLL BROKEN (the lead's B8678: "stacks ... returning to their ... piles"): the player's roll goes to the
     // dealer and its worth comes from him in stacks, to the pot and to the player's piles (money.ts `breakRoll`,
     // `bringStacks`), with no stamp of a hand. Each piece: the dealer's nearest hand bone to it on the first tick
@@ -238,7 +263,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const dealerMan = config.game.dealer as Man;
     const broke: { tick: number; pieces: Map<string, { kind: string; spot: string; firstAir: number; firstMm: number; leastMm: number; rest: number; action: string }> }[] = [];
     const knownIds = new Set<string>();
-    const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3; to: Vec3; from: Vec3 }[]>();
+    const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3; to: Vec3; from: Vec3; yaw?: number }[]>();
+    const laidAt = new Map<number, { id: string; sent: number; part: string; at: Vec3; to: Vec3; from: Vec3; yaw?: number }[]>();
     const v = new THREE.Vector3();
     const drew: Partial<Record<Man, number>> = {};
     const nearBone = (man: Man, at: readonly number[], tick: number): { mm: number; name: string } => {
@@ -452,7 +478,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           if ((r.kind === "take_back" || r.kind === "change_out") && d && d.part !== "stands") {
             let row = backAt.get(shown);
             if (!row) backAt.set(shown, (row = []));
-            row.push({ id: r.id, sent: r.sent, part: d.part, at, to: [t.p[0], t.p[1], t.p[2]], from: r.from });
+            row.push({ id: r.id, sent: r.sent, part: d.part, at, to: [t.p[0], t.p[1], t.p[2]], from: r.from, yaw: yawOf(d.q) });
             // Its group's landings on its move (`groupLands`): there, and its own among them where it lies in the end.
             const g = sm?.move.group;
             if (g && !landsOn.has(r.id)) {
@@ -487,6 +513,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         // return's stack waits 55 ticks for its own gesture; the world has it in his pile at +36; this reading took
         // that for its rest and judged it with no hand's steps. The reading's miss, mended here.)
         const lies = t.where === "table" && t.data.path !== true && tick > r.sent + 1 && waitingForHisAction(t) === null;
+        // The tick it is first drawn lying as the world has it (no drawing of its own): kept for PAST ONE ANOTHER.
+        if (lies && !d && (r.kind === "take_back" || r.kind === "change_out")) { const row = laidAt.get(shown) ?? []; laidAt.set(shown, row); row.push({ id: r.id, sent: r.sent, part: "lies", at, to: [t.p[0], t.p[1], t.p[2]], from: r.from, yaw: yawOf(t.q) }); }
         if (lies && (!sm || sm.alone || (shown > sm.steps.touch && (!d || d.part === "landed")))) { r.rest = shown; r.restOwner = String(t.owner); r.restSpot = String(moneySpotOf(t)); if (r.kind === "take_back") { r.after = countsNow; r.wholeOk = (r.wholeOk ?? true) && wholeNow; } }
       }
       // On the tick a stack is first drawn off the place it lay: what is drawn lying right over that place.
@@ -576,6 +604,42 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           if (near && Math.abs(d1) > 0.0005 && Math.abs(d2) > 0.0005 && d1 * d2 < 0) through.push(`${key} +${tick - A.sent} to +${tick + 1 - A.sent}: ${(d1 * 1000).toFixed(1)} to ${(d2 * 1000).toFixed(1)} mm`);
         }
       }
+      // PAST ONE ANOTHER (the lead's B8908, Dec 16, 2026: "the actual pass-through under 50mm"): two stacks of one
+      // return on two ticks running, the one that was higher the lower after, and somewhere on the straight ways
+      // between the two ticks they are more than 3 mm in one another, in height and in the flat. THROUGH above
+      // asks them over one another on BOTH ticks; a stack let go from the top of the pillar still in his hand
+      // that lies under it a tick later, a little aside, is this.
+      const past: string[] = [];
+      for (const tick of ticksOf) {
+        const row = backAt.get(tick)!;
+        const next = [...(backAt.get(tick + 1) ?? []), ...(laidAt.get(tick + 1) ?? [])];
+        for (let a = 0; a < row.length; a++) for (let b = a + 1; b < row.length; b++) {
+          const A = row[a]!, B = row[b]!;
+          if (A.sent !== B.sent) continue;
+          const A2 = next.find((x) => x.id === A.id && x.sent === A.sent), B2 = next.find((x) => x.id === B.id && x.sent === B.sent);
+          if (!A2 || !B2) continue;
+          const r1 = [A.at[0] - B.at[0], A.at[1] - B.at[1], A.at[2] - B.at[2]], r2 = [A2.at[0] - B2.at[0], A2.at[1] - B2.at[1], A2.at[2] - B2.at[2]];
+          if (!(r1[1]! * r2[1]! < 0) || Math.abs(r1[1]!) < 0.0005 || Math.abs(r2[1]!) < 0.0005) continue;
+          // On the straight ways between the two ticks (the turns the shorter way round): the first place where
+          // they are more than 3 mm in one another, in height and in the flat (a stack is 134 by 63 mm, turned as
+          // it is drawn).
+          const turn = (p: number, q: number, u: number) => p + Math.atan2(Math.sin(q - p), Math.cos(q - p)) * u;
+          const half = [0.134 / 2, 0.063 / 2];
+          const reach = (yaw: number, n: readonly number[]) => half[0]! * Math.abs(Math.cos(yaw) * n[0]! - Math.sin(yaw) * n[1]!) + half[1]! * Math.abs(Math.sin(yaw) * n[0]! + Math.cos(yaw) * n[1]!);
+          let from = -1;
+          for (let i = 0; i <= 100 && from < 0; i++) {
+            const u = i / 100;
+            if (0.006 - Math.abs(r1[1]! + (r2[1]! - r1[1]!) * u) <= 0.003) continue;
+            const ya = turn(A.yaw ?? 0, A2.yaw ?? 0, u), yb = turn(B.yaw ?? 0, B2.yaw ?? 0, u);
+            const dx = r1[0]! + (r2[0]! - r1[0]!) * u, dz = r1[2]! + (r2[2]! - r1[2]!) * u;
+            if ([ya, ya + Math.PI / 2, yb, yb + Math.PI / 2].map((y) => [Math.cos(y), -Math.sin(y)]).every((n) => Math.abs(dx * n[0]! + dz * n[1]!) < reach(ya, n) + reach(yb, n) - 0.003)) from = u;
+          }
+          if (from >= 0) past.push(`sent ${A.sent} ${A.id.replace("stack.", "")}/${B.id.replace("stack.", "")} +${tick - A.sent} to +${tick + 1 - A.sent}: ${A.part}/${B.part} to ${A2.part}/${B2.part}, ${(r1[1]! * 1000).toFixed(1)} to ${(r2[1]! * 1000).toFixed(1)} mm in height, in one another from ${from.toFixed(2)} of the tick, steps ${(Math.hypot(A2.at[0] - A.at[0], A2.at[1] - A.at[1], A2.at[2] - A.at[2]) * 1000).toFixed(1)} / ${(Math.hypot(B2.at[0] - B.at[0], B2.at[1] - B.at[1], B2.at[2] - B.at[2]) * 1000).toFixed(1)} mm`);
+        }
+      }
+      console.log(`AWARDRIDE PAST ONE ANOTHER: stacks of one return drawn past one another between two ticks ${past.length}`);
+      for (const x of past.slice(0, SAY)) console.log(`AWARDRIDE PAST ONE ANOTHER ${x}`);
+      pastOne = past;
       console.log(`AWARDRIDE PILE ORDER: pairs of one return that lay in one pile ${mates}; drawn through one another ${through.length}; turned over where they come to lie ${turned.size}`);
       for (const x of through.slice(0, SAY)) console.log(`AWARDRIDE PILE ORDER THROUGH ${x}`);
       for (const x of [...turned].slice(0, SAY)) console.log(`AWARDRIDE PILE ORDER TURNED OVER ${x}`);
@@ -733,6 +797,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     expect.soft(pileOrder.through, "stacks of one pile that come back drawn through one another").toEqual([]);
     expect.soft(pileOrder.turned, "stacks of one pile that come back turned over where they come to lie").toEqual([]);
     expect.soft(pileOrder.ticks, "ticks a stack that comes back is drawn in another of its return").toBe(0);
+    expect.soft(pastOne, "stacks of one return drawn past one another between two ticks").toEqual([]);
     expect.soft(notWhole.map((x) => `${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`), "stacks that come back with no real grip and release").toEqual([]);
     // THE NEXT ORDER after the stacks of one tick have come back: the dealer's gestures for them one after another,
     // none begun before the one before it has ended; what he was doing when they came; the game's next word and the

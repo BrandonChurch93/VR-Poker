@@ -295,9 +295,12 @@ export const realTablePort = (): TablePort => {
     shape: (world, id) => {
       if (id === FAN_ID) return fanShape(world);
       const t = world.things.list.find((x) => x.id === id);
-      // A roll the game has broken is no hand's to keep either: a hand that held it at the break lets it go on its
-      // next step, no ghost in the hand while the roll goes to the dealer (isBrokenRoll; the lead's B8733, B8758).
-      return t && t.where !== "away" && t.where !== "man" && !isBrokenRoll(t) ? seenShapeOf(world, t) : null;
+      // A roll the game has broken is no hand's to keep once the table has taken its hold: a hand that still says
+      // it holds it then lets it go on its next step, no ghost in the hand while the roll goes to the dealer
+      // (isBrokenRoll; the lead's B8733, B8758). While the table still has it held by the player (the lead's B8953
+      // and B8958, Dec 16, 2026: "no detaching cash from someone still holding it"; rollways.ts, handOffHeldRolls)
+      // the hand keeps it: it leaves that hand by the dealer's hand at it or by the player's own let go.
+      return t && t.where !== "away" && t.where !== "man" && (!isBrokenRoll(t) || t.heldBy !== null) ? seenShapeOf(world, t) : null;
     },
     near: (world, point, reach, hand) =>
       grabbableBy(world, hand)
