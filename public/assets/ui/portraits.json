@@ -10,11 +10,11 @@
         },
         {
           "file": "public/assets/men/vince-body.film.glb",
-          "sha256": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861"
+          "sha256": "61eb41df97b45f790b5b9bff88ea70a9288e5a5c07bcb204dbf1a563de1bd5b7"
         }
       ],
       "commit": "a291090d",
-      "renderedAt": "2026-12-10T13:53:46.962Z"
+      "renderedAt": "2026-12-16T08:01:54.964Z"
     },
     "donnie": {
       "file": "portrait-donnie.png",
