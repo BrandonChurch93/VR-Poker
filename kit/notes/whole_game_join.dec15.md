@@ -422,3 +422,7 @@
 ## 3:54 AM Dec 16: Donnie exchange under test
 - MEASURED on b36a6909d (uncommitted, full tree): tests/men.donnieswap 4 of 6 rows pass on the first two runs; the two reds were my own draft bar on the table port frame (81.5 mm at file step 13 against 70 mm), not a wrist; wrists 59.0 mm at the most, bar 60.
 - B8467: deals by seat are the lead's; seat notes sent (2032).
+
+## 4:01 AM Dec 16: Donnie exchange patch
+- MEASURED on b36a6909d: kit/notes/patches/donnieswap-on-lead-b36a6909.patch (5 files); 9 files, 75 tests pass with it (men.donnieswap 6, men.swap, men.wriststeps, scene.men.holds, table.fansteps, men.rowseconds, men, scene.donnie.actions, table.carryfan); table.fanaim 3 of 3.
+- MEASURED night.first seed 1987, 30,000 ticks, both tiers: asks 4, swaps drawn whole 3, 1 ask has "drum the rail" on its clock end and no swap; wrists 56.0 mm; the world the same on every tick with the swap off.
