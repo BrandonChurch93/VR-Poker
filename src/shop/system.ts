@@ -177,7 +177,7 @@ const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<Play
 /** The ticks after a step of the game's in which no serve begins: his body begins the step's action inside them. */
 const SAL_BODY_FOLLOWS_TICKS = 4;
 
-const computeServeGate = (world: Readonly<World>): ServeGate => {
+const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => {
   const salDealing =
     world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
   const level1TalkActive = world.talk.speaking.some(
@@ -219,11 +219,15 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   const tableWaitsOnSal =
     (hisStepDue && (salSpeaks || world.tick - sal.actionSince < SAL_BODY_FOLLOWS_TICKS)) ||
     (next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS);
+  // An ante called and not yet put in by the player: the game's step in wait is an ante (the men ante first, the
+  // player last: src/game/game.ts nextAnte), never in a keys hand (its step is "match_keys").
+  const anteOwedDollars = next !== null && next.what === "ante" ? Math.min(c.game.anteStacks * c.game.stackValue, sanitizeSafeDollars(world.game.view?.seats?.You?.dollars, 0)) : 0;
   return {
     level1TalkActive,
     salDealing,
     salTakesMoney,
     tableWaitsOnSal,
+    anteOwedDollars,
     // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view
     // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
     nightOver: world.game.over || world.game.view?.nightOver === true,
@@ -726,7 +730,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Settle any pending `taking_payment` order against this tick's `game.happenings` BEFORE
       // processing new shop presses so `netAvailableDollars` never double-deducts an order
       // that `game` already took money for on this tick.
-      const gate = computeServeGate(world);
+      const gate = computeServeGate(world, engine.config);
       engine.settlePendingPayment(gate, world);
 
       // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).

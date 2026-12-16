@@ -62,6 +62,8 @@ export interface PendingServe {
   behindTicks: number;
   /** The last tick counted into `behindTicks` or passed over as first in line. */
   clockTick: number;
+  /** Set when the price was asked before the room was made (ServeGate.priceBeforeRoomFor): the tick it first waited for room. */
+  roomWaitSinceTick?: number;
 }
 
 /** The guard's clock of an order on a tick (B993, 3; B1650, 4): the ticks since its press, less those it stood behind or Sal was kept from it. */
@@ -119,6 +121,21 @@ export interface ServeGate {
    * own ante, due from tick 427, never came: no card dealt, 200 dollars gone in the shop by tick 2732.
    */
   readonly salTakesMoney?: boolean;
+  /**
+   * The dollars of an ante Sal has called and the player has not yet put in (the game's step in wait is an
+   * ante): the game's money already, though it still lies before him. 0 or absent: none. The take-off counts
+   * them out of the dollars that cover an order's price, so no thing is taken off for an order the ante then
+   * leaves short (MEASURED Dec 16, 2026, seed 9 of tests/shop.takeoff-table: 40 dollars, a camera at 40, the
+   * ante called 588 ticks before the naming; two things went by Sal's hand and the order left for want of dollars).
+   */
+  readonly anteOwedDollars?: number;
+  /**
+   * The order whose price is asked on this tick though the cap has no room for it yet (src/shop/takeoff.ts,
+   * "price"; the lead's B8838): a thing would be taken off the table for it now, and a called ante may yet take
+   * its dollars. Paid, it waits for room as a paid order does and the take-off runs for it; not paid (too few
+   * dollars, or the game refuses), it leaves with `buy.short` and nothing has gone from the table.
+   */
+  readonly priceBeforeRoomFor?: string | null;
   /**
    * True while the table waits on Sal himself: a step of the game's is his and has come due (his ante, the
    * shuffle, the deal, the round to open, his turn, the pot), or the game has stepped within the last few ticks and
@@ -431,6 +448,8 @@ export const settleTakingPayment = (
       taking.phaseSinceTick = safeTick;
       if (call.waits) {
         taking.phase = "waiting";
+        // Its price asked before its room (ServeGate.priceBeforeRoomFor): it has waited since it first did.
+        if (typeof taking.roomWaitSinceTick === "number") taking.phaseSinceTick = taking.roomWaitSinceTick;
         waits = true;
       } else {
         makeRoomFor(buying, call.go, evictedUids);
@@ -565,6 +584,32 @@ export const stepServeQueue = (
           buying.queue.splice(nextIdx, 1);
           full.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
           continue;
+        }
+        if (!next.paid && typeof gate.priceBeforeRoomFor === "string" && gate.priceBeforeRoomFor === next.orderId) {
+          // The price before the room (B8838): asked now, once; the room is made after, for an order paid for.
+          if (wallet && nonPotDollars(wallet, c) < next.paidDollars) {
+            buying.queue.splice(nextIdx, 1);
+            events.push("buy.short");
+            short.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
+            continue;
+          }
+          if (gate.deferSpendToGame) {
+            spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
+            // It has waited for room since `phaseSinceTick`: kept, so that paid it is not made to wait anew.
+            next.roomWaitSinceTick = next.phaseSinceTick;
+            next.phase = "taking_payment";
+            next.phaseSinceTick = safeTick;
+            active = next;
+            break;
+          }
+          if (wallet && !takePayment(wallet, next.paidDollars, c).ok) {
+            buying.queue.splice(nextIdx, 1);
+            events.push("buy.short");
+            short.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
+            continue;
+          }
+          next.paid = true;
+          spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
         }
         waits = true;
         if (next.phase !== "waiting") {
