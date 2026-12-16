@@ -711,6 +711,10 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     const said: { event: string; tick: number }[] = [];
     /** The lead's ticks on which the clippers, by the row's own measure, went from at his mustache to not at it or back. */
     const crossings: number[] = [];
+    /** Of those, the ones on which the clippers' height in his head's own file went from one side of the edge to the other; and the two heights of each crossing. */
+    const acrossEdge: number[] = [];
+    const heights: string[] = [];
+    let wasY = NaN;
     let was: boolean | null = null;
     let lowY = Infinity;
     let highY = -Infinity;
@@ -723,7 +727,12 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
         const y = inDonniesNode(world, p)[1];
         lowY = Math.min(lowY, y);
         highY = Math.max(highY, y);
-        if (was !== null && at !== was) crossings.push(k + 1);
+        if (was !== null && at !== was) {
+          crossings.push(k + 1);
+          if ((wasY - edgeY) * (y - edgeY) < 0) acrossEdge.push(k + 1);
+          heights.push(`tick ${k + 1}: y ${mm(wasY)} to ${mm(y)} mm, ${(wasY - edgeY) * (y - edgeY) < 0 ? "across the edge" : "not across the edge (out of the mustache's box by another face)"}`);
+        }
+        wasY = y;
         was = at;
       }
       const all = night.set.shop.dispatchedEvents();
@@ -736,15 +745,18 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     const asked = world.sound.events.slice(logBefore).filter((e) => e.id === "clip.buzz").map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key, source: e.source }));
     const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in ${COME} ticks to ${mm(SHAKE_M)} mm under the edge (the top of his mustache's box and ${CUT_AT_MUSTACHE_BAR_M} m), shaken to ${mm(SHAKE_M)} mm over it and back three times, ${LEG_TICKS} ticks each way, and led back; the clippers went from y ${mm(lowY)} to ${mm(highY)} mm of his head's own file (the edge at ${mm(edgeY)}); by the row's own measure they crossed the edge on the lead's ticks ${crossings.join(", ") || "none"}; the shop said: ${said.map((x) => `${x.event} on tick ${x.tick}`).join(", ") || "nothing"}; the sounds it asked for: ${rang.map((x) => `${x.id} from ${x.source} on tick ${x.tick}`).join(", ") || "none"}; BUZZES from Donnie: ${buzzes.length}${spacing.length ? `, the gaps between them ${spacing.join(", ")} ticks` : ""}; in the sound's log (world.sound.events) since before the switch-on: ${asked.map((x) => `clip.buzz ${x.action} on tick ${x.tick}, loop ${x.loop}, key ${x.key}, from ${x.source}`).join("; ") || "no clip.buzz row"}`;
     console.log(`MEASURED ${told}`);
-    return { on, crossings, said, asked, told };
+    console.log(`MEASURED the heights of the clippers at each crossing, the edge at ${mm(edgeY)} mm: ${heights.join("; ")}`);
+    return { on, crossings, acrossEdge, said, asked, told };
   };
   it("running clippers shaken across the edge between Donnie's mustache and his mullet six times in 30 ticks cut each part once", () => {
-    const { on, crossings: seenCrossings, said, told } = shaken();
+    const { on, acrossEdge, said, told } = shaken();
     expect(on.heard.filter(onAMan), told).toEqual([]);
-    // THE SHAKE'S OWN CROSSINGS: the six legs end on the lead's tick 90 and the held thing follows the wrist within
-    // 2 ticks. A crossing after that is the hand led away from his face (MEASURED Dec 15, 2026: one on tick 95,
-    // five ticks into the way back, since his head as drawn stands 18 mm lower by then; it cut nothing more).
-    const crossings = seenCrossings.filter((t) => t <= 60 + 6 * 5 + 2);
+    // THE SHAKE'S OWN CROSSINGS: the ticks on which the clippers' height went from one side of the edge to the other.
+    // Until Dec 16, 2026 the row took every change of "at his mustache" up to the lead's tick 92 for one. The hand led
+    // away leaves the mustache's box by another face, well under the edge (MEASURED Dec 16, 2026: tick 95, y -42.9 to
+    // -48.4 mm, the edge at -1.2); with the hands' drawn head port that comes on tick 92 (the hands' reader, STATED)
+    // and was counted as a seventh. It is no crossing of the edge, on whichever tick it falls.
+    const crossings = acrossEdge;
     expect(crossings.length, told).toBe(6);
     expect(crossings[5]! - crossings[0]!, told).toBeLessThanOrEqual(30);
     const events = said.map((x) => x.event);
