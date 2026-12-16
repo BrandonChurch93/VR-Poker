@@ -233,6 +233,23 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
         const changes = frames.slice(1).map((f, i) => dist3(f.p, frames[i]!.p));
         const longest = Math.max(0, ...changes);
         const mm = (v: number) => (v * 1000).toFixed(2);
+        // B8896. Keep the original live-target check in faults. Check every
+        // landed draw independently against the actual resting object as well:
+        // two touching stacks can trade heights after their first landing.
+        const rest = last?.restingAt;
+        const landedErrors: string[] = [];
+        for (const f of frames) if (f.part === "landed") {
+          const stampGap = Math.max(flat(f.p, mv.to), flat(f.p, f.target));
+          const restGap = rest ? dist3(f.p, rest) : Infinity;
+          if (!(stampGap <= 1e-6 && restGap <= 1e-6)) {
+            landedErrors.push(`${f.tick} stamp xz ${mm(stampGap)} mm, world xyz ${mm(restGap)} mm`);
+          }
+          const dy = f.p[1] - f.target[1];
+          if (!(Math.abs(dy) <= 1e-6)) {
+            console.log(`B8896 ${label} ${mv.thing} tick ${f.tick} drawn minus live stamp y ${mm(dy)} mm, world xyz gap ${mm(restGap)} mm`);
+          }
+        }
+        expect.soft(landedErrors, `B8896 ${label} ${mv.thing}: landed draw vs stamp xz and final world xyz`).toEqual([]);
         const to = (f?: Frame) => f && last ? mm(dist3(f.p, last.p)) : "-";
         const xz = (f?: Frame) => f ? "(" + mm(f.p[0]) + "," + mm(f.p[2]) + ")" : "-";
         const firstFree = frames.find(f => f.part === "goes");
