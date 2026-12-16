@@ -6,6 +6,9 @@
 //   NONE   no file is held.
 // An id is FILE-BACKED only if all of these hold, by ticks:
 //   held      the page's loader gave its file to the registry (src/faces/acts.ts giveActFile, actFileOf);
+//   button    it is held when the button's share is in (facesButtonReady), with the later share HELD BACK by
+//             this script and again with the later share REFUSED: a row with no voice can be cued on the first
+//             deal, and nothing waits for the later share; packed, its row is in the button's pack;
 //   on        on some tick its selector names it and ALL differs from OFF where the file moves;
 //   off       with its file OFF its selector adds nothing for it on any tick: a motion that plays on with no
 //             file is code, not the file, and does not count;
@@ -75,6 +78,7 @@ const main = async () => {
   const { startNight } = await at("src/capture/worldtake.ts");
   const { readTheList } = await at("src/sound/testing/listread.ts");
   const { scriptedHands } = await at("src/hands/sources/scripted.ts");
+  const { loadRank } = await at("src/sound/loader.ts");
   const { tablePort } = await at("src/hands/table-port.ts");
   const { packDistAssets } = await at("tools/pack-assets.mjs");
   let bodyActAt: ((world: any, man: Man, tick: number, c: any) => Out | Out[]) | null = null;
@@ -111,17 +115,24 @@ const main = async () => {
     packManifest = JSON.parse(readFileSync(join(dist, "packs/manifest.json"), "utf8"));
   }
   const laterPath: string | null = packed ? packManifest.facesLater : null;
-  const isLater = (path: string) => (packed ? path === laterPath : /^faces\/F1\.\d+\.json$/.test(path));
+  // Loose, there is no later pack: the later share is every single file src/faces/store.ts does not rank with
+  // the button (its own rule at this commit, read again here: a silent row, or loadRank's stage "button").
+  const looseRows: Record<string, { silent?: boolean }> = JSON.parse(text("public/faces/index.json")).rows;
+  const looseLater = (path: string): boolean => {
+    const id = /^faces\/(.+)\.json$/.exec(path)?.[1];
+    return !!id && id !== "index" && looseRows[id]?.silent !== true && loadRank(id, "line").stage !== "button";
+  };
+  const isLater = (path: string) => (packed ? path === laterPath : looseLater(path));
   const asked: string[] = [];
-  let gate: Promise<void> | null = null, refuseLater = 0;
+  let gate: Promise<void> | null = null, refuseLater = 0, laterWaiting = 0, laterRefused = 0;
   const realFetch = globalThis.fetch;
   globalThis.fetch = (async (input: any) => {
     const url = String(typeof input === "string" ? input : (input?.url ?? input));
     const path = url.startsWith(BASE) ? url.slice(BASE.length).replace(/[?#].*$/, "") : "";
     asked.push(path || url);
     if (isLater(path)) {
-      if (gate) await gate;
-      if (refuseLater > 0) { refuseLater--; return new Response("not found", { status: 404, headers: { "content-type": "text/plain" } }); }
+      if (gate) { laterWaiting++; await gate; }
+      if (refuseLater > 0) { refuseLater--; laterRefused++; return new Response("not found", { status: 404, headers: { "content-type": "text/plain" } }); }
     }
     let file: string | null = null;
     if (path.startsWith("packs/")) file = packed ? join(dist, path) : null;
@@ -156,7 +167,7 @@ const main = async () => {
     await store.facesButtonReady();
     await run;
     await wait(20);
-    route.refused = { held: heldNow(), ready: ALL22.filter((id) => store.isFaceLineReady(id)) }; // the ask itself starts the next try
+    route.refused = { laterRefused, held: heldNow(), ready: ALL22.filter((id) => store.isFaceLineReady(id)) }; // the ask itself starts the next try
     refuseLater = 0;
     let n = 0;
     while (heldNow().length === 0 && n++ < 100) { await wait(10); ALL22.forEach((id) => store.isFaceLineReady(id)); }
@@ -170,7 +181,7 @@ const main = async () => {
     const { run } = await boot();
     await store.facesButtonReady();
     await wait(20);
-    route.button = { held: heldNow(), ready: ALL22.filter((id) => store.isFaceLineReady(id)), asked: asked.length, packsAsked: [...new Set(asked.filter((x) => x.startsWith("packs/")))] };
+    route.button = { laterHeldBack: laterWaiting, held: heldNow(), ready: ALL22.filter((id) => store.isFaceLineReady(id)), asked: asked.length, packsAsked: [...new Set(asked.filter((x) => x.startsWith("packs/")))] };
     open();
     gate = null;
     await run;
@@ -389,6 +400,11 @@ const main = async () => {
     if (!held[id]) why.push("the loader's file is not held by the registry");
     else if (!drawn[id]) why.push("the registry's file is not the object the man's own list holds");
     if (held[id] && whereOf(id) === "in no pack") why.push("it is in no pack");
+    if (held[id] && packed && !(id in firstRows)) why.push("its row is not in the button's pack");
+    if (held[id] && !route.button.held.includes(id)) why.push("it is not held at the button while the later share is held back");
+    if (held[id] && !route.refused.held.includes(id)) why.push("it is not held at the button when the later share is refused");
+    if (route.button.laterHeldBack === 0) why.push("the read at the button did not have the later share held back");
+    if (route.refused.laterRefused === 0) why.push("the later share was not asked for, so it was not refused");
     if (tableWrong.includes(id)) why.push("ALL_ACTS does not name it with its man");
     if (!st || st.ticks === 0) why.push(kindOf(id) === "body" && !bodyActAt ? "no selector in the tree names it (no bodyActAt found)" : "its selector named it on no tick of any world");
     if (st && st.ticks > 0) {
@@ -424,7 +440,7 @@ const main = async () => {
   if (IS_CLI) console.log(rows.join("\n"));
   console.log(`[backed22] worlds ${JSON.stringify(runs)}`);
   console.log(`[backed22] ALL_ACTS: ${table ? `${table.length} rows, wrong ${tableWrong.length}` : "not in the tree"}; bodyActAt: ${bodyFrom || "not in the tree"}; files held ${Object.keys(held).length}: ${Object.keys(held).join(" ")}; alone checks ${aloneChecks}; read only with a marker set by hand (seed 2, ticks ${JSON.stringify(byHandAt)}): ${byHand.join(" ") || "none"}`);
-  console.log(`[backed22] route ${ROUTE}: packer's mark ${route.packersMark}, needsPacks ${route.needsPacks}; at the button held ${route.button.held.length} of 22, packs asked ${route.button.packsAsked.length}; later share refused once: held ${route.refused.held.length}, after the next ask ${route.refused.heldAfterTheNextAsk.length}; whole: held ${route.whole.held.length}, requests ${route.whole.asked}, single face files ${route.whole.singleFaceFilesAsked}, packs ${route.whole.packsAsked.length}`);
+  console.log(`[backed22] route ${ROUTE}: packer's mark ${route.packersMark}, needsPacks ${route.needsPacks}; at the button, the later share held back (${route.button.laterHeldBack} asks waiting): held ${route.button.held.length} of 22, packs asked ${route.button.packsAsked.length}; later share refused (${route.refused.laterRefused} asks): held ${route.refused.held.length}, after the next ask ${route.refused.heldAfterTheNextAsk.length}; whole: held ${route.whole.held.length}, requests ${route.whole.asked}, single face files ${route.whole.singleFaceFilesAsked}, packs ${route.whole.packsAsked.length}`);
   for (const c in cues) console.log(`[backed22] cue ${c}: ${cues[c].join(" ") || "none"}`);
   console.log(`[backed22] file-backed ${ALL22.filter((id) => answer[id].fileBacked).join(" ") || "none"}`);
   console.log(`[backed22] asked ${ASKED.length}; not file-backed of those asked ${notBacked.length}: ${notBacked.join(" ")}`);
