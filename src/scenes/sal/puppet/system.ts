@@ -1059,7 +1059,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const inTake = me === "Sal" && standsOver(s) && T < s.actionUntil;
       // THE RETURN WHOLE (`carriesBack`): and behind a return of money that is going.
       const inBack = me === "Sal" && carriesBack(s.action, s.args) && T < s.actionUntil;
-      if (inRow || inTopUp || inTake || inBack) {
+      // THE ROLL BREAK WHOLE (the lead's B8879, B8927 and B8953, Dec 16, 2026: "Last go must be strictly before the
+      // exclusive actionUntil"; "let the next order draw at earliest hands-free step without dropping it"): and
+      // behind a seated break, whose change is in his hand to +64 of its 68 ticks while the game waits 52. MEASURED
+      // without by the shop's builder, night.later seed 93: break since 6528, "shuffle" began on 6588, +60.
+      const inBreak = me === "Sal" && s.action === ROLL_BREAK_ACTION && T < s.actionUntil;
+      if (inRow || inTopUp || inTake || inBack || inBreak) {
         // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
         s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
