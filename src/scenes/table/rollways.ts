@@ -21,7 +21,8 @@ import type { Thing } from "../../core/world";
 import { pathEnd } from "./cards";
 import { config } from "../../core/config";
 import { landingTickOf } from "./handsteps";
-import { stepsOnMove } from "./onmove";
+import { changeLandsAt, stepsOnMove } from "./onmove";
+import type { World } from "../../core/world";
 
 export const endRollWaysWithHand = (list: readonly Thing[], tick: number): void => {
   for (const t of list) {
@@ -89,7 +90,7 @@ export const holdRollWaysWhileQueued = (list: readonly Thing[], tick: number): v
  * that the world and the drawing have ONE landing tick. One whose way began before the stamp was written (the first leaves a tick after the
  * break) is put back in his hand on the stamp's tick. With no steps, or alone, nothing is touched.
  */
-export const endChangeWaysWithHand = (list: readonly Thing[], tick: number): void => {
+export const endChangeWaysWithHand = (list: readonly Thing[], tick: number, world?: Readonly<World>): void => {
   // ONE LANDING FOR THE WORLD AND THE DRAWING (the lead's B8908, Dec 16, 2026: "one deterministic landing plan for
   // world and drawing"). Where a stack lands depends on which of its mates lie there first, and that on when each
   // way ends, which this rule sets: BEFORE, a way's begin was only ever put later, one stack after another in the
@@ -112,6 +113,13 @@ export const endChangeWaysWithHand = (list: readonly Thing[], tick: number): voi
       if (typeof d.mvSince !== "number" || d.mvAlone === true) continue;
       const begun = !(Number(d.pathT0) > tick);
       if (begun && d.mvKnown !== tick) continue;
+      // A pot's stack the pillar in his hand is still over when its way across ends lies when the drawing has it
+      // down (the lead's B9076; onmove.ts, `changeLandsAt`): read on the stamp's tick, kept from then.
+      if (world && d.mvKnown === tick && d.spot !== "pile") {
+        const later = changeLandsAt(world, t);
+        if (later === null) delete d.mvLandsAt;
+        else d.mvLandsAt = later;
+      }
       const on = stepsOnMove(list, t);
       if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER)) continue;
       const long = pathEnd(t) - Number(d.pathT0);
