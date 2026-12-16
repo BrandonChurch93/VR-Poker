@@ -199,6 +199,11 @@ describe("a sending the table withdrew is no break the dealer carried, by the ta
     expect(of(late({ past: 100, pastHeld: 100, pastFall: 0, pastFree: 0 }))).toEqual(["held back to tick 1234, at or past its limit 1100: its roll was read on 100 of those 135 ticks (counted 100)"]);
     expect(of(late({ past: 135, pastHeld: 120, pastFall: 6, pastFree: 0 }))).toEqual(["held back to tick 1234, at or past its limit 1100: its roll was read on 126 of those 135 ticks (counted 135)"]);
     expect(of(late({ past: 135, pastHeld: 126, pastFall: 6, pastFree: 3 }))).toEqual(["held back to tick 1234, past its limit 1100, on 3 of 135 ticks with its roll in no hand of the player's and not falling"]);
+    // One tick with the roll at rest is the rule's own only as the hold's last tick, stamped anew on the next one.
+    expect(lacksIn(late({ past: 135, pastHeld: 128, pastFall: 6, pastFree: 1, pastFreeAt: 1234 }))).toEqual(["roll.You.0: whole", ...IDS.map((id) => `${id}: whole`)]);
+    expect(of(late({ past: 135, pastHeld: 128, pastFall: 6, pastFree: 1, pastFreeAt: 1200 }))).toEqual(["held back to tick 1234, past its limit 1100, on 1 of 135 ticks with its roll in no hand of the player's and not falling"]);
+    expect(of(late({ past: 135, pastHeld: 127, pastFall: 6, pastFree: 2, pastFreeAt: 1234 }))).toEqual(["held back to tick 1234, past its limit 1100, on 2 of 135 ticks with its roll in no hand of the player's and not falling"]);
+    expect(of(late({ past: 135, pastHeld: 128, pastFall: 6, pastFree: 1, pastFreeAt: 1234 }).map((r) => (r.sent === 1235 ? { ...r, sent: 1240 } : r)))).toEqual(["held back to tick 1234, past its limit 1100, on 1 of 135 ticks with its roll in no hand of the player's and not falling"]);
     // And with no later sending it is never whole, however long the roll is held (OPEN, not a pass).
     expect(of(late({ past: 135, pastHeld: 135, pastFall: 0, pastFree: 0 }).filter((r) => !r.again))).toEqual(["no later sending of it (it is still withdrawn at the end of the read: OPEN, not a pass)"]);
   });
