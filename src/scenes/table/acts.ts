@@ -55,6 +55,8 @@ export const BROKEN = {
 export const stepBroken = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {
   for (const t of things.list) {
     if (!t || !t.data || t.data.broken !== true) continue;
+    // A broken one holds nothing (the pours pass it over, glass.ts stepLiquids): whatever was written there is 0.
+    if ("fill" in t.data && t.data.fill !== 0 && t.data.path !== true) t.data.fill = 0;
     // On its way back from a man's hand it is a whole one.
     if (t.data.path === true) {
       delete t.data.broken;

@@ -1230,7 +1230,22 @@ const sayImpact = (
     t.data[onKey] = on;
   }
   say(things, { what, id: t.id, at, speed, on });
+  splashOn(things, t, at, speed, on);
   breakOn(things, t, at, speed, on, tick);
+};
+/**
+ * A DRINK THROWN AT A MAN (the lead's B8064, Dec 15, 2026: "a thrown drink can hit a man, splash"). A glass
+ * with drink in it that is said to hit a man at SPLASH.mps or faster loses all of it on him: one "spill" row
+ * on that tick, as a glass that goes over says it (`speed` the share it held, 0 to 1), `at` the hit's place,
+ * `on` the man's name; `data.fill` 0. An empty glass says none. What a glass loses by leaning is the pours'.
+ */
+export const SPLASH = { mps: 1 } as const;
+const splashOn = (things: ThingsSlice, t: Thing, at: Vec3, speed: number, on: string) => {
+  if (t.kind !== "glass" || !BREAK_NOT.has(on) || on === "You" || !(speed >= SPLASH.mps)) return;
+  const fill = t.data.fill;
+  if (typeof fill !== "number" || !Number.isFinite(fill) || !(fill > 0)) return;
+  say(things, { what: "spill", id: t.id, at: [at[0], at[1], at[2]], speed: Math.min(1, fill), on });
+  t.data.fill = 0;
 };
 /**
  * WHAT BREAKS (the lead's B8053, batch 5, Dec 15, 2026: "glass.smash and bottle.smash on sufficiently hard

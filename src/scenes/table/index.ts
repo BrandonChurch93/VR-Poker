@@ -396,8 +396,11 @@ export const system: System = {
           // (The die held beside a die is asked before the let-go and let go with it: dice.ts; B8056.)
           const mate = mateToLetGo(things, was.holds, side);
           const went = Boolean(sent && releaseTo(things, was.holds, sent, heads));
-          if (!went) release(things, was.holds, putAtSeat(things, was.holds, v, thrown.record), w, heads);
-          dieLetGo(things, was.holds, mate, went ? sent : null, v, w, safeTick);
+          // (A hand the source has lost throws nothing: what it held is let go with no speed. B8064: "guard
+          // against accidental tracking loss". The hands unit says so by `tracked`; a hand nobody steps is not read.)
+          const lost = more !== undefined && more !== null && hand.tracked === false;
+          if (!went) release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads);
+          dieLetGo(things, was.holds, mate, went ? sent : null, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, safeTick);
         }
         if (hand.holds !== null) {
           // (A die's pair's other die lying beside it comes up with it: dice.ts; B8056.)

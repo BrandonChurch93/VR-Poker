@@ -15,8 +15,8 @@
 // THE PAIR IN ONE HAND. A hand holds one thing (world.hands.<side>.holds). The hand that takes a die takes its
 // pair's other die with it when that one lies in no hand within DICE.pairNearM of it: the second is held
 // beside the first (`data.with` = the first's id, `heldBy` the same hand), goes where the first goes, and is
-// let go on the tick the first is: thrown, both with the hand's speed, the second a little aside and with its
-// own spin; set down or sent to a place, the second beside it. A die of another pair is never taken along.
+// let go on the tick the first is: thrown, both with the hand's speed, the second a little away from the first
+// and with its own spin; set down or sent to a place, the second beside it. A die of another pair is never taken along.
 import type { HandSide, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { hyp2, hyp3 } from "./hyp";
 import { qAxis, qMul, qTurn, qUnit } from "./kinds";
@@ -33,9 +33,8 @@ export const DICE = {
   besideM: 0.017,
   /** A thrown die is given this much spin for each metre a second of its speed where the hand gave less, radians a second. */
   spinPerMps: 45,
-  /** The second die leaves turned this far aside of the first, radians, and this much slower. */
-  asideRad: 0.07,
-  asideSlower: 0.93,
+  /** The second die leaves with the first's speed and this share of it more, away from the first. */
+  apartOfSpeed: 0.08,
 } as const;
 
 const isDie = (t: Thing | undefined): t is Thing => Boolean(t && t.kind === "die" && t.data);
@@ -141,9 +140,13 @@ export const dieLetGo = (things: ThingsSlice, id: string, mate: Thing | null, se
   if (!mate || mate.heldBy === null) return;
   delete mate.data.with;
   if (thrown) {
-    const c = Math.cos(DICE.asideRad);
-    const s = Math.sin(DICE.asideRad);
-    const mv: Vec3 = [(t.v[0] * c + t.v[2] * s) * DICE.asideSlower, t.v[1], (-t.v[0] * s + t.v[2] * c) * DICE.asideSlower];
+    // The second leaves with the first's speed and a little more away from the first, so the two part in the air.
+    const ux = mate.p[0] - t.p[0];
+    const uy = mate.p[1] - t.p[1];
+    const uz = mate.p[2] - t.p[2];
+    const un = hyp3(ux, uy, uz) || 1;
+    const apart = DICE.apartOfSpeed * hyp3(t.v[0], t.v[1], t.v[2]);
+    const mv: Vec3 = [t.v[0] + (ux / un) * apart, t.v[1] + (uy / un) * apart, t.v[2] + (uz / un) * apart];
     letFly(mate, mv, spinFor(mv, w, 1.1));
     mate.data.thrown = true;
     mate.data.throwTick = tick;
