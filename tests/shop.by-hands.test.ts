@@ -1318,6 +1318,69 @@ describe("a held thing at Sal is at his head as drawn (src/shop/hears.ts, manAt;
   });
 });
 
+describe("the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: \"test through the held can on Donnie and blast on Donnie\"; script G4.m02, G4.m16)", () => {
+  /**
+   * The thing bought, taken by the left hand, led to a forearm short of Donnie's face on the line from the player's
+   * own head (the place of the rows at Vince above, at his layout eyes) and worked there: the index finger closed
+   * twice, the hand turned over. Read: every event of the shop's, and how near the thing came to his head as drawn.
+   */
+  const workedAtDonnie = (item: string) => {
+    const n = nightByHands(`shop.buy:${item}`);
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, `the ${item} was not served in 2,400 ticks`).not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    const taken = play(n, 150, id, "left");
+    const eyes = eyesOf(world, "Donnie");
+    const head = world.hands.head.p;
+    const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
+    const short: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+    n.leadAndWork("left", short, 40, 90);
+    const heard: string[] = [...taken.heard];
+    let held = 0;
+    let nearDrawn = Infinity;
+    for (let i = 0; i < 300; i++) {
+      const got = play(n, 1, id, "left");
+      held += got.held;
+      heard.push(...got.heard);
+      const at = (world.hands as unknown as { more?: { left?: { thing?: { p?: Vec3 } } } }).more?.left?.thing?.p ?? world.things.list.find((t) => t.id === id)!.p;
+      const mid = world.men.Donnie.headDrawn!.p;
+      if (world.hands.left.holds === id) nearDrawn = Math.min(nearDrawn, Math.hypot(at[0] - mid[0], at[1] - mid[1], at[2] - mid[2]));
+    }
+    const marks = (world.shop as unknown as { marks?: Record<string, Record<string, unknown>> }).marks?.Donnie ?? {};
+    const says = `the hand held the ${item} ${taken.held} ticks at the take and ${held} of 300 while it was led and worked; nearest the middle of Donnie's head as drawn it stood ${(nearDrawn * 1000).toFixed(0)} mm; the shop heard: ${heard.join(", ") || "nothing"}; world.shop.marks.Donnie ${JSON.stringify(marks)}`;
+    return { heard, nearDrawn, marks, world, says };
+  };
+
+  it("the hairspray, bought, taken and worked a forearm short of Donnie's face: the shop hears it sprayed at Donnie (use.hairspray.spray.donnie), at no other man, nothing else on a man, and he is wet with it (world.shop.marks.Donnie.wetUntil)", () => {
+    const got = workedAtDonnie("hairspray");
+    console.log(`MEASURED the held can on Donnie: ${got.says}`);
+    expect(got.nearDrawn, got.says).toBeLessThan(0.4);
+    expect(got.heard.filter((e) => e === "use.hairspray.spray.donnie").length, got.says).toBeGreaterThan(0);
+    expect(got.heard.filter(onAMan).filter((e) => e !== "use.hairspray.spray.donnie"), got.says).toEqual([]);
+    // Wet with it (the shop's mark of a spray), and neither sooty nor frosted.
+    expect(typeof got.marks.wetUntil, got.says).toBe("number");
+    expect({ soot: got.marks.sootUntil, frost: got.marks.frostUntil }, got.says).toEqual({ soot: null, frost: null });
+  });
+
+  it("the extinguisher, bought, taken, its pin pulled and squeezed a forearm short of Donnie's face: the blast is heard on Donnie (use.extinguisher.blast.donnie), at no other man, and he is frosted (world.shop.marks.Donnie.frostUntil)", () => {
+    const got = workedAtDonnie("extinguisher");
+    console.log(`MEASURED the blast on Donnie: ${got.says}`);
+    expect(got.heard.filter((e) => e === "use.extinguisher.blast.donnie").length, got.says).toBeGreaterThan(0);
+    expect(got.heard.filter(onAMan).filter((e) => e !== "use.extinguisher.blast.donnie"), got.says).toEqual([]);
+    // Frosted: the mark has its end, a tick, and no other mark is put on him.
+    expect(typeof got.marks.frostUntil, got.says).toBe("number");
+    expect({ soot: got.marks.sootUntil, wet: got.marks.wetUntil }, got.says).toEqual({ soot: null, wet: null });
+  });
+});
+
 describe("a night the made-up player plays (autoplay): the shop hears nothing of his hands (the lead's B2828, 1)", () => {
   const nights: readonly [string, number][] = [
     ["night.first", 2],
