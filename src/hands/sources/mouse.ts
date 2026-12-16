@@ -19,6 +19,7 @@ import type { TablePort, ThingShape } from "../port";
 import { BODY, BOUND, STROKE_BACK } from "../reach";
 import { HAND, handPoints, jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
+import { BOOM_KEYS } from "../../shop/boomkeys";
 import { handsTuning as T } from "../tuning";
 
 export const mouseKeys = keys;
@@ -419,6 +420,15 @@ export const PULL = { pointM: 0.05, upRad: (60 * Math.PI) / 180, pastM: 0.015 };
  * sources import no shop file.
  */
 export const TAP = { offM: 0.05, inM: 0.002, toS: 0.3, pressS: 0.14, holdS: 0.1, backS: 0.25 };
+/**
+ * The Eject press of the boombox in the other hand (the lead's B9186; `eject`, below): how far over the key the
+ * fingertip waits and how far into it it goes, how far toward the bar's end from the key's middle it comes down,
+ * metres; the times of the press, seconds; the finger's ways onto the key, degrees (under the key's level, and
+ * about its way up from straight across); how far the joints of the two hands stay apart, metres; where the hand
+ * is before it goes across to the key and after it has come off it (out past the bar's end on the hand's own
+ * side, and up from the bar), metres.
+ */
+export const EJECT = { offM: 0.03, inM: 0.002, outM: 0.01, toS: 0.3, pressS: 0.14, holdS: 0.1, backS: 0.25, downDeg: [35, 45, 55], turnDeg: [0, -30, 30], clearM: 0.03, readyOutM: 0.2, readyUpM: 0.06 };
 /**
  * A CIGAR OUT OF THE BOX BY THE MOUSE (the lead's B8645 and B8665, Dec 16, 2026: "fix missing playable desktop
  * interactions"). MEASURED before this, night.later, seed 1987: a press on the cigar box took the BOX in the whole
@@ -1713,6 +1723,89 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: off, ticks: ticks(TAP.backS), then: "free" as Mode, tap: true },
     ]);
   };
+  // ---- the Eject key of the boombox the other hand carries (the lead's B9186) ----
+  /**
+   * The boombox `side` carries, where the hand has it now, and that hand's joints; null where the hand carries no
+   * boombox in a settled grip or the other hand is not empty and at rest. The thing is placed from this source's
+   * own wrist of this tick by the grip the world shows (the thing in the hand against the hand's wrist), so a hand
+   * still on its way is read where it stops.
+   */
+  const ejectBox = (world: Readonly<World>, side: HandSide): { p: Vec3; q: Quat; joints: number[] } | null => {
+    const h = s[side];
+    const o = s[other(side)];
+    if (h.mode !== "carry" || h.line.length > 0 || h.stroke !== null || h.sendTo !== null || held(world, h)?.kind !== "boombox") return null;
+    if (s.watchUp || o.holds !== null || o.mode !== "free" || o.line.length > 0 || o.stroke !== null) return null;
+    const hand = world.hands[side];
+    const inHand = world.hands.more?.[side]?.thing;
+    if (hand.holds !== h.holds || !(Number(hand.gripBlend) >= 1) || !inHand) return null;
+    const back = qConj(hand.wrist.q);
+    return { p: add(h.p, rot(h.q, rot(back, sub(inHand.p as Vec3, hand.wrist.p)))), q: qMul(h.q, qMul(back, inHand.q as Quat)), joints: jointsOf(side, { p: h.p, q: h.q }, hand.pinch, hand.curl) };
+  };
+  /** The wrist that has the index fingertip `off` metres over a point of a key: the finger comes across from the hand's own side, turned `turn` about the key's way up, `down` under the key's level. Radians. */
+  const ejectPose = (side: HandSide, point: Vec3, normal: Vec3, off: number, down: number, turn: number): HandPose => {
+    const own = side === "right" ? -1 : 1;
+    const across: Vec3 = [own * Math.cos(turn), 0, -own * Math.sin(turn)];
+    const level = norm(sub(across, scale(normal, dot(across, normal))));
+    const fingers = norm(sub(scale(level, Math.cos(down)), scale(normal, Math.sin(down))));
+    const beside = cross(normal, fingers);
+    const palm = norm(cross(fingers, side === "right" ? beside : scale(beside, -1)));
+    const q = qFacing(fingers, palm[1] > 0 ? scale(palm, -1) : palm);
+    const tip = handPoints(side, { p: [0, 0, 0], q }, 0, CURLS.point).tips[1];
+    return { p: sub(add(point, scale(normal, HAND.tipRadius + off)), tip), q, pinch: 0, curl: CURLS.point };
+  };
+  /** The least way between the middles of the joints of two hands (jointsOf: seven numbers a joint), metres. */
+  const jointsApart = (a: readonly number[], b: readonly number[]): number => {
+    let least = Infinity;
+    for (let i = 0; i + 6 < a.length; i += 7) for (let k = 0; k + 6 < b.length; k += 7) least = Math.min(least, Math.hypot(a[i] - b[k], a[i + 1] - b[k + 1], a[i + 2] - b[k + 2]));
+    return least;
+  };
+  /**
+   * SHIFT AND T WITH THE BOOMBOX IN THE HAND: EJECT. The other hand's index fingertip comes down on the boombox's
+   * own Eject key and the shop hears that key as it hears a fingertip of the headset's hands (src/shop/boomkeys.ts:
+   * once for each coming-on). The key's place on the thing is the shop's (BOOM_KEYS), EJECT.outM toward the bar's
+   * end from the key's middle. Of EJECT's ways onto the key the finger takes the one that leaves the pressing
+   * wrist nearest its shoulder among those whose joints stay EJECT.clearM from the carrying hand's and whose wrist
+   * stays APART_M from the carrying wrist; with none such, the one farthest from the carrying hand. No way inside
+   * the reach's bound (BOUND_FULL_M): no press.
+   * The carrying hand holds the boombox where it is until the finger is off again. MEASURED without that (the card's
+   * tap as it was, the left hand carrying): the carrying wrist went round the pressing one (APART_M), the boombox
+   * rose and fell 65 mm under the finger and the key was heard twice.
+   */
+  const eject = (world: Readonly<World>, side: HandSide): void => {
+    const box = ejectBox(world, side);
+    if (!box) return;
+    const by = other(side);
+    const normal = rot(box.q, [0, 1, 0]);
+    const point = add(box.p, rot(box.q, [BOOM_KEYS.x.eject + EJECT.outM, BOOM_KEYS.topY + BOOM_KEYS.upM, BOOM_KEYS.z]));
+    let best: { ready: HandPose; over: HandPose; on: HandPose; clear: boolean; apart: number; far: number } | null = null;
+    for (const down of EJECT.downDeg) {
+      for (const turn of EJECT.turnDeg) {
+        const over = ejectPose(by, point, normal, EJECT.offM, (down * Math.PI) / 180, (turn * Math.PI) / 180);
+        const on = ejectPose(by, point, normal, -EJECT.inM, (down * Math.PI) / 180, (turn * Math.PI) / 180);
+        // (beside the bar's end and over it first, then across to the key: the hand comes over the boombox, not through it)
+        const out = norm(sub(over.p, add(point, scale(normal, dot(sub(over.p, point), normal)))));
+        const ready: HandPose = { ...over, p: add(over.p, add(scale(out, EJECT.readyOutM), scale(normal, EJECT.readyUpM))) };
+        const S = shoulderNow(by, c);
+        const far = Math.max(dist(ready.p, S), dist(over.p, S), dist(on.p, S));
+        if (far > BOUND_FULL_M - 0.002) continue;
+        const apart = Math.min(jointsApart(jointsOf(by, over, 0, CURLS.point), box.joints), jointsApart(jointsOf(by, on, 0, CURLS.point), box.joints));
+        const clear = apart >= EJECT.clearM && Math.min(dist(over.p, s[side].p), dist(on.p, s[side].p)) >= APART_M + 0.002;
+        if (best === null || (clear && !best.clear) || (clear === best.clear && (clear ? far < best.far - 1e-9 : apart > best.apart + 1e-9))) best = { ready, over, on, clear, apart, far };
+      }
+    }
+    if (best === null) return;
+    const h = s[by];
+    h.mode = "reach";
+    play(h, [
+      { to: best.ready, ticks: Math.max(ticks(EJECT.toS), reachTicks(h.p, best.ready.p)), lift: 0.02 },
+      { to: best.over, ticks: reachTicks(best.ready.p, best.over.p) },
+      { to: best.on, ticks: ticks(EJECT.pressS) },
+      { ticks: ticks(EJECT.holdS) },
+      { to: best.over, ticks: ticks(EJECT.backS) },
+      { to: best.ready, ticks: reachTicks(best.over.p, best.ready.p), then: "free" as Mode, tap: true },
+    ]);
+    play(s[side], [{ ticks: h.line.reduce((n, ph) => n + ph.ticks, 0) }]);
+  };
   /**
    * The wrist that has a hanging handle in the hands' own grip of it (grips.ts, chainGripFor: the handle upright
    * between the pads of the thumb and the forefinger), the fingers lying away from the shoulder as nearly as that
@@ -2673,7 +2766,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
       else if (what === "tip") {
         const aimedHeld = h.holds !== null ? held(world, h) : null;
-        if (aimedHeld && isAimed(aimedHeld)) {
+        if (event.shift && aimedHeld?.kind === "boombox") {
+          // Shift and T with the boombox in the hand is Eject (the lead's B9186; `eject`, above). The carrying
+          // finger does not close: this press is no play and no stop.
+          eject(world, side);
+        } else if (aimedHeld && isAimed(aimedHeld)) {
           // a thing that is aimed is squeezed, not tipped (AIM): in the hand that carries it, turned neither to him nor to the men
           if (h.mode === "carry" && TURNS[h.turn] === "down") h.squeeze = true;
         } else if (h.holds !== null && struckOnRail(world, side, h)) {

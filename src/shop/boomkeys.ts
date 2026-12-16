@@ -7,8 +7,11 @@
 // heard ONCE; the fingertip has to leave the keys before it presses again.
 //   play   the tape plays (src/shop/items.ts, the boombox's row). Pressed while it plays: nothing, the key is down.
 //   stop   the tape stops.
-//   eject  the tape stops (the rule's own word: `tape_ejected`). THE TAPE DOES NOT COME OUT: nothing in the world
-//          says a tape is out, so play after eject plays again.
+//   eject  the tape stops (the rule's own word: `tape_ejected`) and the tape's door opens with the tape standing
+//          in it (the lead's B8306; src/shop/boomdoor.ts, `world.shop.tapeDoorOpen`). Pressed with the door open:
+//          the key's click, nothing else. The next play seats the tape, shuts the door and plays.
+// The mouse's hands press Eject as the headset's do: Shift and T with the boombox in the hand brings the other
+// hand's fingertip down on the key (the lead's B9186; src/hands/sources/mouse.ts, `eject`). Nothing here knows of it.
 // What is here needs no page: where the keys are, which key a fingertip is on, and what a press is. The keys as
 // drawn are in src/shop/boomkeys3d.ts, laid by the same numbers.
 import type { HandSide, Quat, Thing, Vec3, World } from "../core/world";
