@@ -342,6 +342,15 @@ export class Game {
     return counted;
   }
 
+  /** The hands withdrew this much of a short offer before it was paid.
+   * Not a move or a refund: no money, turn, event or clock changes. */
+  withdrawShortOffer(stacks: number): boolean {
+    if (this.next?.actor !== "You" || !Number.isInteger(stacks) || stacks <= 0 || stacks > this.pastLine) return false;
+    this.pastLine -= stacks;
+    this.version++; // invalidate the cached public count even on a quiet tick
+    return true;
+  }
+
   /**
    * B1379 (1). What the shop holds: the prices taken for things not yet handed over, in stacks (world.shop.held,
    * told by src/game/system.ts before every step). When the night ends, by a leave or any other way, the game
