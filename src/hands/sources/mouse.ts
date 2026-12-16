@@ -55,6 +55,8 @@ interface Phase {
   then?: Mode;
   /** The hand closes here naming no thing (a peanut out of the bowl). */
   nut?: boolean;
+  /** Once this phase is over the hand takes the cigar the table made beside the box (CIGAR_OUT). */
+  cigar?: boolean;
   /** Once this phase is over the hand throws what it holds: a stroke of this step a tick (THROW). */
   throws?: Vec3;
 }
@@ -368,6 +370,31 @@ export const PULL = { pointM: 0.05, upRad: (60 * Math.PI) / 180, pastM: 0.015 };
  * sources import no shop file.
  */
 export const TAP = { offM: 0.05, inM: 0.002, toS: 0.3, pressS: 0.14, holdS: 0.1, backS: 0.25 };
+/**
+ * A CIGAR OUT OF THE BOX BY THE MOUSE (the lead's B8645 and B8665, Dec 16, 2026: "fix missing playable desktop
+ * interactions"). MEASURED before this, night.later, seed 1987: a press on the cigar box took the BOX in the whole
+ * hand and no cigar was made, on any press; the shop makes one for an EMPTY hand that closes within 0.25 m of the
+ * box's middle (src/shop/cigar.ts, TAKE) and a hand of the mouse closed on nothing only in the bowl of peanuts.
+ * A press whose ray meets the TOP of the box that stands on the table, while he has no cigar, is on what is in it:
+ * the hand comes `overM` + `fromM` over the top, down to `overM` over it, closes there holding nothing (the hands'
+ * system gives a hand that names no thing nothing), stays `waitS`, opens going up again and waits `restS`; the
+ * cigar the table has laid beside the box by then is taken as any thing is, by its own grip, where the press of
+ * that thing would be let (the same bound). A press on a side of the box, or with a cigar already his, takes the
+ * box as before. Past the arm of the leaned shoulder nothing is done, as with the peanut.
+ */
+/**
+ * A TOOL BROUGHT TO THE CIGAR IN HIS OTHER HAND (the lead's B8645: "fix missing playable desktop interactions").
+ * The shop cuts the cigar when the cutter's middle is within 0.05 m of its mouth end and that hand's finger closes
+ * anew, and lights it when its foot is within 0.1 m of a lit lighter in a hand (src/shop/cigar.ts). The cigar held
+ * and its hand left where it is (Tab, the button up), the other hand takes the cutter or the lighter; with the
+ * pointer within `pointM` of the cigar the tool's middle is held `cutM` off the mouth end (the cutter) or `flameM`
+ * off the foot (the lit lighter): out along the cigar first, then under and beside it; a place is taken only where
+ * the wrist is on the arm and APART_M and `clearM` more from the other wrist. With none the tool is carried as it
+ * was. A cigar that lies on the table is met the same way. `endM`: an end from the cigar's middle (the shop's
+ * CIGAR.foot and CIGAR.mouth). T closes the finger on the cutter (it is worked by the finger as the lighter is).
+ */
+export const MEET = { pointM: 0.08, cutM: 0.025, flameM: 0.06, clearM: 0.01, endM: 0.065 };
+export const CIGAR_OUT = { overM: 0.05, fromM: 0.05, waitS: 0.2, restS: 0.6 };
 export const NUT = { inM: 0.045, overM: 0.07, inRimM: 0.005, downRad: (65 * Math.PI) / 180, waitS: 0.15 };
 
 export const HOVER: { onArm: boolean } = {
@@ -850,6 +877,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!onFelt && over === null && h.sendTo == null && turn === "down" && isAimed(shape)) {
       const aimed = aimedPose(world, side, h, shape);
       if (aimed) return { ...aimed, ...closedFor(grip) };
+    }
+    // the cutter or the lit lighter brought to the cigar in his other hand (MEET)
+    if (!onFelt && over === null && h.sendTo == null && turn === "down" && h.tip <= 1e-6) {
+      const met = meetPose(world, side, shape);
+      if (met) return met;
     }
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : 0.03 + h.lift + (turn === "up" ? 0.03 : 0));
     const asked = over ?? h.sendTo ?? aim();
@@ -1340,6 +1372,81 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: { ...into, ...pinched }, ticks: ticks(0.1), nut: true },
       { ticks: ticks(NUT.waitS) },
       { to: { ...over, ...pinched }, ticks: ticks(0.2), then: "carry" as Mode },
+    ]);
+  };
+  // ---- a tool brought to the cigar in his other hand (MEET) ----
+  /** The kinds the finger works: the shop's own (grips.ts, WORKED_KINDS) and the cigar cutter (src/shop/cigar.ts, CUT). */
+  const worked = (shape: Pick<ThingShape, "kind"> | null | undefined): { readonly tips: boolean } | undefined => workedBy(shape) ?? (shape?.kind === "cigar_cutter" ? { tips: false } : undefined);
+  const meetPose = (world: Readonly<World>, side: HandSide, shape: ThingShape): HandPose | null => {
+    const cuts = shape.kind === "cigar_cutter";
+    const lights = shape.kind === "lighter" && (world as { shop?: { lighterLit?: boolean } }).shop?.lighterLit === true;
+    if (!cuts && !lights) return null;
+    // the cigar the pointer is on: the one his other hand holds where it was left, else one that lies on the table
+    const o = s[other(side)];
+    const d = ray();
+    const pointed = (it: ThingShape): boolean => {
+      const to = sub(it.p, headAt);
+      const t = dot(to, d);
+      return t > 0 && len(sub(to, scale(d, t))) <= MEET.pointM;
+    };
+    const inOther = o.mode === "latched" && o.holds !== null ? held(world, o) : null;
+    const there = inOther?.kind === "cigar" ? inOther : (everything(world).find((it) => it.kind === "cigar" && it.where === "table" && pointed(it)) ?? null);
+    if (!there || !pointed(there)) return null;
+    const axis = rot(there.q, [0, 0, cuts ? -1 : 1]);
+    const end = add(there.p, scale(axis, MEET.endM));
+    const flat = len([axis[2], 0, -axis[0]]) > 1e-6 ? norm([axis[2], 0, -axis[0]]) : ([1, 0, 0] as Vec3);
+    const under: Vec3 = [0, -1, 0];
+    const over: Vec3 = [0, 1, 0];
+    const ways: Vec3[] = cuts
+      ? [axis, norm(add(axis, over)), norm(add(axis, flat)), norm(sub(axis, flat)), over, flat, scale(flat, -1), norm(add(axis, under)), under]
+      : [under, norm(add(axis, under)), axis, norm(add(under, flat)), norm(sub(under, flat)), norm(add(axis, over)), flat, scale(flat, -1)];
+    const S = shoulderNow(side, c);
+    for (const w of ways) {
+      const mid = add(end, scale(w, cuts ? MEET.cutM : MEET.flameM));
+      if (mid[1] < feltY + shape.halfHeight + 0.005) continue;
+      const pose = carryPose(side, c, shape, mid, "down");
+      if (dist(pose.p, S) > ARM_FULL_M - 1e-6 || dist(pose.p, o.p) < APART_M + MEET.clearM) continue;
+      return { ...pose, p: tidy3(pose.p) };
+    }
+    return null;
+  };
+  // ---- a cigar out of the box (CIGAR_OUT) ----
+  /** The player's cigar that is not away, as the table has it; null when he has none. */
+  const cigarOf = (world: Readonly<World>): ThingShape | null => everything(world).find((k) => k.kind === "cigar" && k.owner === "You" && k.where !== "away") ?? null;
+  /** Whether the pointer is on what is IN the cigar box: its ray meets the top of the box that stands on the table, and he has no cigar. */
+  const cigarPointed = (world: Readonly<World>, shape: ThingShape): boolean => {
+    if (shape.kind !== "cigar_box" || shape.where !== "table" || !shape.boxHalf || cigarOf(world) !== null) return false;
+    const d = ray();
+    if (Math.abs(d[1]) < 1e-6) return false;
+    const t = (shape.p[1] + shape.halfHeight - headAt[1]) / d[1];
+    if (t <= 0) return false;
+    const on = rot(qConj(shape.q), sub(add(headAt, scale(d, t)), shape.p));
+    return Math.abs(on[0]) <= shape.boxHalf[0] && Math.abs(on[2]) <= shape.boxHalf[2];
+  };
+  /** The wrist that puts the table's grip point over the middle of the box's top, `overM` over it: the fingers down and away from the shoulder. */
+  const boxPose = (side: HandSide, box: ThingShape, overM: number): HandPose => {
+    const S = shoulderNow(side, c);
+    const q = qMul(qAxis([0, 1, 0], Math.atan2(-(box.p[0] - S[0]), -(box.p[2] - S[2]))), qAxis([1, 0, 0], -NUT.downRad));
+    return { p: wristFor(q, PUSH.grip, [box.p[0], box.p[1] + box.halfHeight + overM, box.p[2]]), q, pinch: 0, curl: CURLS.open };
+  };
+  /** One cigar: over the box, down, closed on nothing (the shop makes the cigar and the table lays it beside the box), up and open, then the take of it. */
+  const cigarOut = (side: HandSide, box: ThingShape) => {
+    const h = s[side];
+    const over = boxPose(side, box, CIGAR_OUT.overM + CIGAR_OUT.fromM);
+    const into = boxPose(side, box, CIGAR_OUT.overM);
+    const pinched = { pinch: 1, curl: CURLS.pinchRest };
+    h.lift = 0;
+    h.turn = 0;
+    h.upWaiting = false;
+    h.tookAt = null;
+    h.mode = "reach";
+    play(h, [
+      { to: over, ticks: reachTicks(h.p, over.p), lift: 0.03 },
+      { to: into, ticks: ticks(0.15) },
+      { to: { ...into, ...pinched }, ticks: ticks(0.1) },
+      { ticks: ticks(CIGAR_OUT.waitS) },
+      { to: over, ticks: ticks(0.2) },
+      { ticks: ticks(CIGAR_OUT.restS), cigar: true },
     ]);
   };
   // ---- a price on the card the other hand holds (the lead's B8224) ----
@@ -2106,6 +2213,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // what is in the bowl, not the bowl: one peanut, where the arm of the leaned shoulder reaches into it; past it nothing is done
         if (atEase(side) && dist(nutPose(side, shape, -NUT.inRimM).p, shoulderNow(side, c)) <= ARM_FULL_M && port.openingAt!(world, nutPose(side, shape, -NUT.inRimM), side) === shape.id) nut(side, shape);
       }
+      else if (cigarPointed(world, shape)) {
+        // what is in the box, not the box: one cigar, where the arm of the leaned shoulder reaches over it; past it nothing is done
+        if (atEase(side) && dist(boxPose(side, shape, CIGAR_OUT.overM).p, shoulderNow(side, c)) <= ARM_FULL_M) cigarOut(side, shape);
+      }
       // past the bound the hand is not sent (B1275, 1; B1286, 2): it stays on its arm, toward the pointer
       else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, by) || from(by, shape) <= (BOUND.on ? BOUND_FULL_M : ARM_FULL_M)) {
         if (by !== side && s.lent === null) s.lent = side;
@@ -2192,12 +2303,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           if (h.mode === "carry" && TURNS[h.turn] === "down") h.squeeze = true;
         } else if (h.holds !== null && struckOnRail(world, side, h)) {
           // the roll of quarters over the rail: brought down on it (STRIKE), not tipped
-        } else if (h.holds !== null && workedBy(aimedHeld)?.tips === false) {
+        } else if (h.holds !== null && worked(aimedHeld)?.tips === false) {
           // a thing the shop works by the finger (WORKED_KINDS): the finger closes on it and it is not tipped
           if (h.mode === "carry") h.squeeze = true;
         } else if (h.holds !== null) {
           // (the tonic: tipped, and the finger with it)
-          if (workedBy(aimedHeld) && h.mode === "carry") h.squeeze = true;
+          if (worked(aimedHeld) && h.mode === "carry") h.squeeze = true;
           h.tipping = true;
           // on a glass (not the one in the hand): the vessel's mouth goes over that glass's rim (carry, pourOver)
           const under = pointed(world, side);
@@ -2273,6 +2384,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (ph.then === "carry" && h.upWaiting) {
           h.upWaiting = false;
           release(world, side);
+        }
+        if (ph.cigar && h.holds === null) {
+          // the cigar the table laid beside the box: taken as a press on it would be, within the same bound
+          const made = cigarOf(world);
+          const up = h.upWaiting;
+          if (made && made.where === "table" && (!HOVER.onArm || pressReachesAsNow(port, world, made, side) || dist(graspPose(side, c, made).p, shoulderNow(side, c)) <= (BOUND.on ? BOUND_FULL_M : ARM_FULL_M))) {
+            grab(world, side, made);
+            h.upWaiting = up;
+          }
         }
       }
       return;
@@ -2632,7 +2752,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // the tip of the held thing follows its key: up while it is down and the hand carries, back when it is not
         const h = s[side];
         if (h.holds === null) h.tipping = false;
-        if (h.holds === null || h.mode !== "carry" || (TURNS[h.turn] !== "down" && !workedBy(held(world, h)))) h.squeeze = false;
+        if (h.holds === null || h.mode !== "carry" || (TURNS[h.turn] !== "down" && !worked(held(world, h)))) h.squeeze = false;
         // (the glass poured into is forgotten once the vessel is upright and off it: pouredAway)
         if (!h.tipping && h.tip <= 1e-6 && h.pourInto !== null && pouredAway(world, h)) h.pourInto = null;
         // (poured into a glass, the vessel does not begin to lean before its mouth is over that glass)
@@ -2690,7 +2810,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // (a thing worked by the finger, its hold settled: the finger is off it until the key, so the shop hears the key)
       for (const side of ["left", "right"] as const) {
         const h = s[side];
-        fingerOff[side] = h.holds !== null && !h.squeeze && world.hands[side].holds === h.holds && Number(world.hands[side].gripBlend) >= 1 && workedBy(held(world, h)) !== undefined;
+        fingerOff[side] = h.holds !== null && !h.squeeze && world.hands[side].holds === h.holds && Number(world.hands[side].gripBlend) >= 1 && worked(held(world, h)) !== undefined;
       }
       return { tick: Math.max(0, s.tick), head: { p: [headAt[0], headAt[1], headAt[2]], q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: [] };
     },
