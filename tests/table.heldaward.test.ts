@@ -13,7 +13,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Thing, type Vec3, type World } from "../src/core/world";
 import { HAND as PLAYER_HAND } from "../src/scenes/table/queries";
 import { system } from "../src/scenes/table";
-import { moneyOf, moneySpotOf, potOf, potTo, pushToPot, worthOf } from "../src/scenes/table/money";
+import { bringStacks, moneyOf, moneySpotOf, potOf, potTo, pushToPot, toppingUp, worthOf } from "../src/scenes/table/money";
 
 const clock = clockNumbers(config);
 const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
@@ -138,5 +138,49 @@ describe("a piece of the pot in the player's hand when the pot is paid (B9092)",
     // OPEN: what is right. A stack that is Vince's by count lies with Vince's.
     expect.soft(end.lying, "it lies at the end").toBe(true);
     expect.soft(fromHome * 1000, "mm in the flat from the nearest lying stack of its owner's (a pile's pitch is under 120)").toBeLessThanOrEqual(120);
+  });
+
+  it("D. MEASURED: a stack of Vince's call that waits for his top up (potWait), caught by the player's hand in the air: it is the pot's by count in his hand and after; the next push of the pot takes it from where he let it go", () => {
+    const n = night();
+    const brought = bringStacks(n.world.things, WINNER, WINNER, 5, n.now(), clock, { seat: WINNER, kind: "top_up" });
+    n.step();
+    const before = n.counts();
+    const up = toppingUp(n.world.things, WINNER, n.now());
+    const took = pushToPot(n.world.things, WINNER, 2, n.now(), clock, { seat: WINNER, kind: "call" });
+    const on = n.counts();
+    const waits = took.filter((t) => typeof t.data.potWait === "string");
+    let fly: Thing | undefined;
+    let waited = 0;
+    for (; waited < 400 && !fly; waited++) { n.step(); fly = waits.find((t) => t.data.path === true && t.where === "air"); }
+    expect(fly, "one that waits, in the air").toBeTruthy();
+    const t = fly!;
+    const at: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    n.hand(at, t.id);
+    n.step();
+    n.step();
+    const caught = { heldBy: t.heldBy, where: t.where, wait: typeof t.data.potWait === "string", owner: t.owner, spot: moneySpotOf(t) };
+    const r = run(n, t, 120, on);
+    const inHand = { wait: typeof t.data.potWait === "string", owner: t.owner, spot: moneySpotOf(t) };
+    // He carries it over the felt before his own seat and lets it go.
+    n.hand([0, at[1], 0.3], t.id);
+    n.step();
+    n.hand(null, null);
+    for (let k = 0; k < 400; k++) n.step();
+    const let1 = { owner: t.owner, spot: moneySpotOf(t), lying: lying(t), p: [...t.p], wait: typeof t.data.potWait === "string" };
+    const mid = n.counts();
+    const others = waits.filter((g) => g !== t).map((g) => `${g.id} ${moneySpotOf(g)} lying ${lying(g)} at ${mm(g.p)}`);
+    // The pot is pushed to Vince.
+    const sent = potTo(n.world.things, WINNER, mid.pot, n.now(), clock);
+    const paid = n.counts();
+    for (let k = 0; k < 400; k++) n.step();
+    const end = { owner: t.owner, spot: moneySpotOf(t), lying: lying(t), p: [...t.p] };
+    console.log(`HELDAWARD D: top up of 5 brought (${brought.length}), topping up ${up}; a call of 2 took ${took.map((g) => g.id).join(", ")}, waiting ${waits.length}; counts Vince ${before.win} to ${on.win}, pot ${before.pot} to ${on.pot}; in the air +${waited}: ${t.id}; caught: held by ${String(caught.heldBy)}, where ${caught.where}, waits ${caught.wait}, owner ${String(caught.owner)}, spot ${caught.spot}; held 120 ticks: not in his hand ${r.notHeld}, counts off ${r.off}, then waits ${inHand.wait}, owner ${String(inHand.owner)}, spot ${inHand.spot}; 400 ticks after his let go: owner ${String(let1.owner)}, spot ${let1.spot}, lying ${let1.lying} at ${mm(let1.p)}, waits ${let1.wait}; counts ${JSON.stringify(mid)}; the other of the call: ${others.join("; ")}; the pot pushed to Vince sent ${sent}: counts ${JSON.stringify(paid)}; at the end owner ${String(end.owner)}, spot ${end.spot}, lying ${end.lying} at ${mm(end.p)}`);
+    expect([on.win, on.pot]).toEqual([before.win - 2, before.pot + 2]);
+    expect(r.off).toBe(0);
+    expect(mid).toEqual(on);
+    expect(r.notHeld).toBe(0);
+    expect([paid.pot, paid.win]).toEqual([0, on.win + on.pot]);
+    expect(n.counts()).toEqual(paid);
+    expect([end.owner, end.spot, end.lying]).toEqual([WINNER, "pile", true]);
   });
 });
