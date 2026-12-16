@@ -525,3 +525,10 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - MEASURED on c15: tsc 0 errors; hands.mouse-beer 2, mouse-cigar 2, mouse 18, table.beer 4, beercap 4, men.salslideback 5, salback 4, table.slideback 12, scene.sal.handsteps 10, table.handsteps 16. Others still running.
 - MEASURED on c17: ui.placer-budget 1 of 2 (seed 1987 ui.step 2.099 ms against 2.0, run beside another test); to be rerun alone on c15 and c16.
 - MEASURED scratch trial, seed 2: Sal's given-up cards stay 81 mm from his left hold until let go on steps 2, 3, 4, then go alone to the pile. Not committed. A headset is UNKNOWN.
+
+## 8:41 AM Dec 16: candidate pushed with the wrist guide; swap trial on a scratch branch
+- STATED: agent/b8661-game = d68f26903a09 = 28868d5c7f (cigar, men B5.01, beer) + wrist guide e59be352fe + men 457ce19b72 + sound 696981e87. shop.cap left to shop (B8734). Register NOT included.
+- MEASURED on d68f26903a: tsc 0; men.storyphysical 11, sound.breaksays 6, tossedback 3, ui.wrist-guide 1, endsbyhands 14, mouse-beer 2, ui.system 13, steady-alloc 1, salslideback 5; keys table, sound:played, sal:played checks hold; approved 15 OK.
+- MEASURED placer budget alone: without the guide seed 2 2.253 and 2.315 ms (red, bar 2.0), with the guide 1.858 and 1.455. Bar not touched.
+- MEASURED swap trial scratch/whole-game-salswap3 2564350c02: 3 of 5; red is the card's turn over 30 degrees a tick on its way from his hand (to 57.0 once). With the second table now. A headset is UNKNOWN.
+- MEASURED roll, CALL seed 1987: laid tick 14854, moved 48 mm with no hand on it as the wrist drew back (14867 to 14877). Probe scratch/whole-game-rolltrace 34f387d84e.
