@@ -10,6 +10,7 @@
 // (the face on its own step), so frames may be drawn in any order and twice.
 import { markPainter } from "../../men/marks";
 import { makeLinePlay } from "../../men/lineplay";
+import { makeCashReach } from "./cashreach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { ShopServe, Thing, World } from "../../../core/world";
@@ -32,6 +33,7 @@ import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
 import { backHoldAt } from "./back";
+import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
 import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
@@ -145,6 +147,28 @@ export const BREATH_M = SAL.idle.breathM;
  */
 export const STEP_BREATH_RIDE_M = 0.001;
 const NO_WAY: readonly MoneyOnWay[] = [];
+
+/** Past this tick his face is asked for a tick counted from the last whole multiple of it (`drawAt`), and his ticks with it. */
+export const MAX_FACE_TICK = 360_000;
+/**
+ * His state with every tick the face reads moved back by `shift` (the rollover of `drawAt`): his action, his look,
+ * his line, his last hit and the earlier hits kept with it (`startledBefore`, the lead's B8611 and B8618). With
+ * no shift it is the same object; a state with no list gets none.
+ */
+export const shiftManTicks = (m: FaceWorld["men"]["Sal"], shift: number): FaceWorld["men"]["Sal"] =>
+  shift === 0
+    ? m
+    : {
+        ...m,
+        actionSince: m.actionSince - shift,
+        actionUntil: m.actionUntil - shift,
+        lookSince: m.lookSince - shift,
+        lookUntil: m.lookUntil - shift,
+        lineSince: m.lineSince - shift,
+        lineUntil: m.lineUntil - shift,
+        startledAt: m.startledAt == null ? m.startledAt : m.startledAt - shift,
+        ...(m.startledBefore ? { startledBefore: m.startledBefore.map((t) => t - shift) } : {}),
+      };
 
 /**
  * The top of the money standing in his stacks' place on the table (stacks, the roll, bills), metres up in the
@@ -1083,6 +1107,119 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const sipRig = makeSipRig(root, body, head, clips, pose);
   applySipGrip = (name, step) => sipRig.applySipGrip(name, step);
 
+  // The deck in his left hand while he deals (./dealride.ts; the lead's B8572, B8585): his left arm of every step
+  // of a deal's clip as `pose` has it, the very posing the table bakes its track from, in his own frame. Read
+  // once a clip, before a draw poses anything; his seated pose is laid back after it as the table's bake does.
+  interface DealRideKeys { hold: THREE.Vector3[]; turn: THREE.Quaternion[]; upper: THREE.Quaternion[]; fore: THREE.Quaternion[]; still: number }
+  const dealRideKeys = new Map<string, DealRideKeys | null>();
+  const dealRideOf = (name: string): DealRideKeys | null => {
+    const had = dealRideKeys.get(name);
+    if (had !== undefined) return had;
+    const arm = reachArms[0]!;
+    const clip = clips.get(name);
+    const win = dealRideWindow(name);
+    if (!clip || !win || !arm.upper || !arm.fore || !arm.hand || win.to > clip.steps - 1) {
+      dealRideKeys.set(name, null);
+      return null;
+    }
+    const keys: DealRideKeys = { hold: [], turn: [], upper: [], fore: [], still: win.from };
+    for (let st = 0; st <= Math.min(clip.steps - 1, win.to + DEAL_RIDE_OUT_STEPS); st++) {
+      pose(name, st);
+      root.updateMatrixWorld(true);
+      keys.hold.push(root.worldToLocal(body.holds.L.getWorldPosition(new THREE.Vector3())));
+      keys.turn.push(root.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(arm.hand.getWorldQuaternion(new THREE.Quaternion())));
+      keys.upper.push(arm.upper.quaternion.clone());
+      keys.fore.push(arm.fore.quaternion.clone());
+    }
+    // The last step his hold waits at the pick's place: the deck lies still under his hand to it.
+    while (keys.still + 1 < win.to && keys.hold[keys.still + 1]!.distanceTo(keys.hold[win.from]!) < 0.0005) keys.still++;
+    if (clips.has(HOME_PERFORMANCE)) pose(HOME_PERFORMANCE, 0);
+    root.updateMatrixWorld(true);
+    dealRideKeys.set(name, keys);
+    return keys;
+  };
+  const _drHold = new THREE.Vector3(), _drWrist = new THREE.Vector3(), _drA = new THREE.Vector3(), _drB = new THREE.Vector3();
+  const _drWas = new THREE.Quaternion(), _drWant = new THREE.Quaternion(), _drStep = new THREE.Quaternion(), _drPart = new THREE.Quaternion();
+  /** Where his left hold and hand stood before the deal, in his own frame: read in a draw's mix, used by the same draw. */
+  const dealFromHold = new THREE.Vector3(), dealFromTurn = new THREE.Quaternion();
+  const _drQU = new THREE.Quaternion(), _drQF = new THREE.Quaternion(), _drQH = new THREE.Quaternion();
+  const _drNU = new THREE.Quaternion(), _drNF = new THREE.Quaternion(), _drNH = new THREE.Quaternion();
+  /** His left arm's own turns where it stood before the deal (`readDealFrom`). */
+  const dealFromQU = new THREE.Quaternion(), dealFromQF = new THREE.Quaternion(), dealFromQH = new THREE.Quaternion();
+  const _drC = new THREE.Vector3(), _drTryHold = new THREE.Vector3(), _drTryWrist = new THREE.Vector3();
+  /** Reads his left hold and his left hand's turn as he is posed now, in his own frame. */
+  const readDealFrom = (): void => {
+    const hand = reachArms[0]!.hand;
+    if (!hand) return;
+    root.updateMatrixWorld(true);
+    root.worldToLocal(body.holds.L.getWorldPosition(dealFromHold));
+    root.getWorldQuaternion(dealFromTurn).invert().multiply(hand.getWorldQuaternion(_drWas));
+    const arm = reachArms[0]!;
+    if (arm.upper) dealFromQU.copy(arm.upper.quaternion);
+    if (arm.fore) dealFromQF.copy(arm.fore.quaternion);
+    dealFromQH.copy(hand.quaternion);
+  };
+  /**
+   * His left arm on the deal's EMPTY reach, before the lift (./dealride.ts, `dealReachShare`): his hold goes
+   * `gone` of the one straight way from where it stood before the deal (`dealFromHold`) to the pick's place,
+   * his hand's turn the same. No card is in his hand on these steps and the deck lies still.
+   */
+  const reachDealHand = (keys: DealRideKeys, gone: number): void => {
+    const arm = reachArms[0]!;
+    const hand = arm.hand;
+    if (!arm.upper || !arm.fore || !hand || !hand.parent) return;
+    root.updateMatrixWorld(true);
+    body.holds.L.getWorldPosition(_drHold);
+    hand.getWorldPosition(_drWrist);
+    hand.getWorldQuaternion(_drWas);
+    _drA.subVectors(_drHold, _drWrist).applyQuaternion(_drWant.copy(_drWas).invert());
+    _drHold.copy(dealFromHold).lerp(keys.hold[keys.still]!, gone);
+    root.localToWorld(_drHold);
+    root.getWorldQuaternion(_drWant).multiply(_drStep.copy(dealFromTurn).slerp(keys.turn[keys.still]!, gone));
+    _drWrist.copy(_drHold).sub(_drA.applyQuaternion(_drWant));
+    reachWrist(arm, _drWrist);
+    hand.quaternion.copy(hand.parent.getWorldQuaternion(_drStep).invert()).multiply(_drWant);
+    root.updateMatrixWorld(true);
+  };
+  /** `share` of the turn from `a` to `b`, as a turn to lay on a bone that stands at `a`. */
+  const partTurn = (a: THREE.Quaternion, b: THREE.Quaternion, share: number): THREE.Quaternion => {
+    _drStep.copy(a).invert().multiply(b);
+    return _drPart.identity().slerp(_drStep, share);
+  };
+  /**
+   * His left arm while the deck rides his hold (./dealride.ts): his hold is brought `held` of the way from where
+   * this draw has it to the track's line, which is `share` of the straight way from this step's place to the next
+   * step's (the table's line for the cards); his hand's turn the same; his arm's two turns go `share` of the way
+   * to the next step's first, so his elbow goes with his hand. Nothing else of him is turned.
+   */
+  const rideDealHand = (keys: DealRideKeys, step: number, share: number, held: number): void => {
+    const arm = reachArms[0]!;
+    const { upper, fore, hand } = arm;
+    if (!upper || !fore || !hand || !hand.parent || step < 0 || step >= keys.hold.length) return;
+    const next = Math.min(keys.hold.length - 1, step + 1);
+    root.updateMatrixWorld(true);
+    body.holds.L.getWorldPosition(_drHold);
+    hand.getWorldPosition(_drWrist);
+    hand.getWorldQuaternion(_drWas);
+    // His hold in his hand, in the hand's own frame: it turns with the hand.
+    _drA.subVectors(_drHold, _drWrist).applyQuaternion(_drWant.copy(_drWas).invert());
+    // The hold's place on the line and his hand's turn on its way, in the room.
+    _drB.copy(keys.hold[step]!).lerp(keys.hold[next]!, share);
+    root.localToWorld(_drB);
+    _drHold.lerp(_drB, held);
+    root.getWorldQuaternion(_drWant).multiply(_drStep.copy(keys.turn[step]!).slerp(keys.turn[next]!, share));
+    _drWant.copy(_drPart.copy(_drWas).slerp(_drWant, held));
+    // His wrist where the hold in the turned hand is on the line.
+    _drWrist.copy(_drHold).sub(_drA.applyQuaternion(_drWant));
+    if (share > 0) {
+      upper.quaternion.multiply(partTurn(keys.upper[step]!, keys.upper[next]!, share));
+      fore.quaternion.multiply(partTurn(keys.fore[step]!, keys.fore[next]!, share));
+    }
+    reachWrist(arm, _drWrist);
+    hand.quaternion.copy(hand.parent.getWorldQuaternion(_drStep).invert()).multiply(_drWant);
+    root.updateMatrixWorld(true);
+  };
+
   // The file deals to several seats in one round. The game calls one seat at
   // a time. Keep the file's fingers, elbow planes and actual release for that
   // seat, not the long detour to the seat the file happened to deal to first.
@@ -1426,20 +1563,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     };
   };
 
-  const MAX_FACE_TICK = 360_000;
-  const shiftManTicks = (m: FaceWorld["men"]["Sal"], shift: number): FaceWorld["men"]["Sal"] =>
-    shift === 0
-      ? m
-      : {
-          ...m,
-          actionSince: m.actionSince - shift,
-          actionUntil: m.actionUntil - shift,
-          lookSince: m.lookSince - shift,
-          lookUntil: m.lookUntil - shift,
-          lineSince: m.lineSince - shift,
-          lineUntil: m.lineUntil - shift,
-          startledAt: m.startledAt == null ? m.startledAt : m.startledAt - shift,
-        };
   // The clips a laugh of his plays: the puppet's laughs and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
   const LAUGH_CLIPS = "sal.action.laugh.";
   const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `sal.act.${line}.1`));
@@ -1447,6 +1570,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   let laughOverBody: LaughOverBody | null | undefined = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
   const marks = markPainter(root, "Sal");
   const linePlay = makeLinePlay(root, "Sal", k);
+  /** His right hand on the money thrown at him, inside his own answer to it (./cashreach.ts; the lead's B8596). */
+  const cashReach = makeCashReach(root, k);
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     if (disposed) return DISPOSED_SHOWN;
     const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000_000, tick)) : 0;
@@ -1472,6 +1597,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const order: string[] = [];
     const play = o.play;
     const rawNow: Now = play ? { name: play.name, step: Number.isFinite(play.step) ? play.step : 0, as: "PLAYS" } : performanceAt(s, safeTick, k, names);
+    // The deck's ride in his left hand (./dealride.ts): the clip's keys are read here, before this draw poses him.
+    const dealKeys = !play && rawNow.as === "PLAYS" && !rawNow.stroke && isDealRideClip(rawNow.name) ? dealRideOf(rawNow.name) : null;
+    /** Whether this draw read where his left hand stood before the deal (`dealFromHold`). */
+    let dealFromRead = false;
     // B707 (2): if a sip was cut while the glass was off the table (`grab < cutStep < back`), keep playing
     // the sip's own steps home to `back` (so `carryGlass` carries the glass in hand at <= whole-sip speed and
     // sets it down at 0.00 mm / 0.00 deg of `grab`), then ease into `rawNow` over TRANSITION_BLEND_STEPS.
@@ -2078,6 +2207,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // left. Read from the state and the tick alone; kept by no draw. Inside a sip's walk home the newest pose
       // of the chain is read the same way, so that an action ending into the idle there is drawn as it is
       // without the cut sip (row 6's pin); the glass's part stays out of it, his hand being at its glass.
+      // The deal's empty reach (./dealride.ts): where his left hand stands in this mix without the deal's pose,
+      // which is where it stood before the deal began. Read from the state and the tick alone; kept by no draw.
+      if (dealKeys && !cutSipEase && blendChain[0]!.pose.name === rawNow.name && blendChain[0]!.pose.step === rawNow.step && dealReachShare(rawNow.step, dealKeys.still) > 0 && rawNow.step < dealKeys.still) {
+        mixPoses(0);
+        // As he was drawn there: his fingers over the felt and his hand out of his standing glass.
+        liftBlendClearance("L");
+        outOfGlass(now);
+        readDealFrom();
+        dealFromRead = true;
+      }
       mixPoses(0.5);
       root.updateMatrixWorld(true);
       for (const arm of reachArms) arm.hand?.getWorldPosition(arm.shed);
@@ -2709,6 +2848,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     const mayPlayLine = !play && !servePlan && !carryingCutSip && !cutSipEase && !inHandNow;
     if (!fineStep && mayPlayLine && linePlay(world, tick)) order.push("line");
+    else if (!fineStep && mayPlayLine && cashReach(world, tick)) order.push("cash");
     if (servePlan) {
       // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
       // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
@@ -3140,6 +3280,58 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       for (let i = 0; i < collarYieldMeshes.length; i++) {
         const entry = collarYieldMeshes[i]!;
         entry.mesh.morphTargetInfluences![entry.index] = yieldW;
+      }
+    }
+    // The deck rides his left hold while he deals (./dealride.ts; the lead's B8585): his left arm alone is held
+    // to the table's own line for the cards, on every tick from the pick to the last let go. Last, so that his
+    // hold is on it.
+    if (dealKeys && !servePlan && !fineStep && !carryingCutSip && !cutSipEase && now.as === "PLAYS" && !now.stroke && now.name === rawNow.name) {
+      const gone = dealReachShare(now.step, dealKeys.still);
+      const arm = reachArms[0]!;
+      // THE EMPTY REACH, before the lift. The straight way is walked whole here on every draw of the reach,
+      // from the state and the tick alone: from his arm as it stood before the deal (`dealFromQU` and its two),
+      // step after step to the pick's place, the guards of his standing glass and of the felt run on every
+      // step, each step from the arm the step before left. This step's arm of that walk is the one drawn, so
+      // every draw of one step draws the same arm. The straight way is his where no step of the walk moves
+      // his hold or his wrist further than `DEAL_REACH_STEP_MOST_M`; where one would (after a sip cut at its
+      // reach his hand stands at the glass and the guard pushes it off the way) the way stays the mix's own,
+      // which carries his arm over the rim, held to the pick's place by `dealRideHeld`.
+      let straightWay = false;
+      if (gone > 0 && now.step < dealKeys.still && arm.upper && arm.fore && arm.hand && dealFromRead) {
+        _drQU.copy(arm.upper.quaternion);
+        _drQF.copy(arm.fore.quaternion);
+        _drQH.copy(arm.hand.quaternion);
+        arm.upper.quaternion.copy(dealFromQU);
+        arm.fore.quaternion.copy(dealFromQF);
+        arm.hand.quaternion.copy(dealFromQH);
+        straightWay = true;
+        for (let st = 0; st <= dealKeys.still && straightWay; st++) {
+          reachDealHand(dealKeys, dealReachShare(st, dealKeys.still));
+          // The guards of a mix, on the reach as well: his arm out of his standing glass, his fingers over the
+          // felt and the rail.
+          sipRig.clearStandingGlass(safeWorld, false);
+          liftBlendClearance("L");
+          root.updateMatrixWorld(true);
+          body.holds.L.getWorldPosition(_drB);
+          arm.hand.getWorldPosition(_drC);
+          if (st > 0 && (_drB.distanceTo(_drTryHold) > DEAL_REACH_STEP_MOST_M || _drC.distanceTo(_drTryWrist) > DEAL_REACH_STEP_MOST_M)) straightWay = false;
+          _drTryHold.copy(_drB);
+          _drTryWrist.copy(_drC);
+          if (st === now.step) {
+            _drNU.copy(arm.upper.quaternion);
+            _drNF.copy(arm.fore.quaternion);
+            _drNH.copy(arm.hand.quaternion);
+          }
+        }
+        // This step's own arm of the way, or the arm this draw had.
+        arm.upper.quaternion.copy(straightWay ? _drNU : _drQU);
+        arm.fore.quaternion.copy(straightWay ? _drNF : _drQF);
+        arm.hand.quaternion.copy(straightWay ? _drNH : _drQH);
+        root.updateMatrixWorld(true);
+      }
+      if (!straightWay) {
+        const held = dealRideHeld(now.name, now.step, dealKeys.still);
+        if (held > 0) rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), held);
       }
     }
     // First plant both arms on the moving body. A physical catch on the

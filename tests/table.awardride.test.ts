@@ -60,6 +60,8 @@ import { yawOf } from "../src/scenes/table/kinds";
 import { stacksMeet } from "../src/scenes/table/things";
 import type { Thing, Vec3, World } from "../src/core/world";
 import { config } from "../src/core/config";
+import { playerHands } from "../src/hands/player-script";
+import { tablePort } from "../src/hands/table-port";
 import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { STEPS, waitingForHisAction } from "../src/scenes/table/handsteps";
@@ -116,12 +118,33 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // GIVE: a made first deal of hand TIE_HAND with no tie asked, "Sal=top,You=pair" (a hand in which stacks come back to Sal).
     const GIVE = Object.fromEntries((process.env.GIVE ?? "").split(",").filter(Boolean).map((x) => x.split("=") as [string, string]));
     const deck = TIE.length ? tiedDeck(TIE) : Object.keys(GIVE).length ? givenDeck(GIVE) : null;
-    const engine = deck
+    // BYHANDS=1 (the lead's B8608, "the real controller"): the player's own hands play the night (the systems
+    // of tests/table.extraonce) and on his first turn of hand 2 or later with nothing to call he pushes three
+    // stacks more than the round asks; the dealer slides them back.
+    const byHands = (): ReturnType<typeof createEngine> => {
+      const e = createEngine({ seed, systems: makeSystems({ playerByHands: true }).systems });
+      let pushed = false;
+      e.setSource(
+        playerHands(config, tablePort, e.ctx.random, {
+          override: (step, view, tries) => {
+            if (pushed || tries > 0 || step.what !== "turn" || view.round !== "before_draw" || view.handNumber < 2 || view.toCallStacks !== 0) return undefined;
+            pushed = true;
+            return { do: "push_stacks", stacks: view.betStacks + 3 };
+          },
+        }),
+      );
+      return e;
+    };
+    const engine = process.env.BYHANDS === "1"
+      ? byHands()
+      : deck
       ? createEngine({ seed, mode: "capture", preset: process.env.PRESET ?? "night.first", config, systems: makeSystems({ stackedDeck: (hand, deal) => (hand === TIE_HAND && deal === 1 ? deck : null), config }).systems, autoplay: true })
       : startNight({ preset: process.env.PRESET ?? "night.first", seed, mode: "capture", autoplay: true } as never).engine;
     const world = engine.world as World;
     const rows = new Map<string, Row>();
-    const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3 }[]>();
+    const landsOn = new Map<string, { has: boolean; own: boolean }>();
+    let pileOrder: { ticks: number; through: string[]; turned: string[] } = { ticks: 0, through: [], turned: [] };
+    const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3; to: Vec3; from: Vec3 }[]>();
     const v = new THREE.Vector3();
     const drew: Partial<Record<Man, number>> = {};
     const nearBone = (man: Man, at: readonly number[], tick: number): { mm: number; name: string } => {
@@ -260,7 +283,14 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           if (r.kind === "take_back" && d && d.part !== "stands") {
             let row = backAt.get(shown);
             if (!row) backAt.set(shown, (row = []));
-            row.push({ id: r.id, sent: r.sent, part: d.part, at });
+            row.push({ id: r.id, sent: r.sent, part: d.part, at, to: [t.p[0], t.p[1], t.p[2]], from: r.from });
+            // Its group's landings on its move (`groupLands`): there, and its own among them where it lies in the end.
+            const g = sm?.move.group;
+            if (g && !landsOn.has(r.id)) {
+              const n = g.findIndex((p) => dist(p, sm!.move.from) < 1e-6);
+              const l = sm!.move.groupLands;
+              landsOn.set(r.id, { has: l !== undefined && l.length === g.length, own: l !== undefined && n >= 0 && Math.hypot(l[n]![0] - t.p[0], l[n]![1] - t.p[2]) < 1e-6 });
+            }
           }
           r.last = at;
           drawnNow.set(r.id, at);
@@ -352,6 +382,51 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       }
       console.log(`AWARDRIDE IN ANOTHER: ticks a stack that comes back is drawn in another of its return ${ticks}; deepest ${(deepest * 1000).toFixed(1)} mm; the nearest two middles more than 3 mm deep ${Number.isFinite(nearest) ? `${(nearest * 1000).toFixed(0)} mm` : "-"}`);
       for (const [k, v] of pairs) console.log(`AWARDRIDE IN ANOTHER ${k}: ${v.join("; ")}`);
+      // PILE ORDER (the lead's B8625: "keep ... pile-order assertions active"): two stacks of one return that lay
+      // in one pile (the same place on the felt). THROUGH: on two ticks running both are drawn over one another
+      // (nearer than 63 mm in the flat) and the one that was higher is the lower. TURNED OVER: they come to lie
+      // in one pile and the one that lay lower lies higher. Both asserted, and no tick in another.
+      const through: string[] = [];
+      const turned = new Set<string>();
+      let mates = 0;
+      const seen = new Set<string>();
+      const ticksOf = [...backAt.keys()].sort((a, b) => a - b);
+      for (const tick of ticksOf) {
+        const row = backAt.get(tick)!;
+        const next = backAt.get(tick + 1) ?? [];
+        for (let a = 0; a < row.length; a++) for (let b = a + 1; b < row.length; b++) {
+          const A = row[a]!, B = row[b]!;
+          if (A.sent !== B.sent || Math.hypot(A.from[0] - B.from[0], A.from[2] - B.from[2]) > 0.001) continue;
+          const key = `sent ${A.sent} ${A.id.replace("stack.", "")}/${B.id.replace("stack.", "")}`;
+          if (!seen.has(key)) { seen.add(key); mates++; }
+          if (Math.hypot(A.to[0] - B.to[0], A.to[2] - B.to[2]) < 0.063 && (A.to[1] - B.to[1]) * (A.from[1] - B.from[1]) < 0) turned.add(`${key}: lay at ${(A.from[1] * 1000).toFixed(0)} / ${(B.from[1] * 1000).toFixed(0)} mm, lie at ${(A.to[1] * 1000).toFixed(0)} / ${(B.to[1] * 1000).toFixed(0)} mm`);
+          const A2 = next.find((x) => x.id === A.id && x.sent === A.sent), B2 = next.find((x) => x.id === B.id && x.sent === B.sent);
+          if (!A2 || !B2) continue;
+          const near = Math.hypot(A.at[0] - B.at[0], A.at[2] - B.at[2]) < 0.063 && Math.hypot(A2.at[0] - B2.at[0], A2.at[2] - B2.at[2]) < 0.063;
+          const d1 = A.at[1] - B.at[1], d2 = A2.at[1] - B2.at[1];
+          if (near && Math.abs(d1) > 0.0005 && Math.abs(d2) > 0.0005 && d1 * d2 < 0) through.push(`${key} +${tick - A.sent} to +${tick + 1 - A.sent}: ${(d1 * 1000).toFixed(1)} to ${(d2 * 1000).toFixed(1)} mm`);
+        }
+      }
+      console.log(`AWARDRIDE PILE ORDER: pairs of one return that lay in one pile ${mates}; drawn through one another ${through.length}; turned over where they come to lie ${turned.size}`);
+      for (const x of through.slice(0, SAY)) console.log(`AWARDRIDE PILE ORDER THROUGH ${x}`);
+      for (const x of [...turned].slice(0, SAY)) console.log(`AWARDRIDE PILE ORDER TURNED OVER ${x}`);
+      pileOrder = { ticks, through, turned: [...turned] };
+      // NEAR A LANDING (the lead's B8594): how near in the flat a stack still under his hand comes to a place where
+      // a stack of its own return lands. READ, not asserted.
+      const lands = new Map<number, Map<string, readonly number[]>>();
+      for (const row of backAt.values()) for (const x of row) { let m = lands.get(x.sent); if (!m) lands.set(x.sent, (m = new Map())); m.set(x.id, x.to); }
+      const least = new Map<number, { mm: number; what: string }>();
+      for (const [tick, row] of backAt) for (const x of row) {
+        if (x.part !== "rides") continue;
+        for (const [id, at] of lands.get(x.sent) ?? []) {
+          const mm = Math.hypot(x.at[0] - at[0]!, x.at[2] - at[2]!) * 1000;
+          if (mm < (least.get(x.sent)?.mm ?? Infinity)) least.set(x.sent, { mm, what: `${x.id.replace("stack.", "")} +${tick - x.sent} from where ${id.replace("stack.", "")} lands` });
+        }
+      }
+      const ls = [...landsOn.values()];
+      console.log(`AWARDRIDE LANDS: stacks that come back with others under one hand ${ls.length}; with every landing of the group on the move ${ls.filter((x) => x.has).length}; its own landing the one it lies on in the end ${ls.filter((x) => x.own).length}`);
+      expect(ls.filter((x) => !x.has || !x.own).length, "a stack of a group without its group's landings, or with another's as its own").toBe(0);
+      for (const [sent, l] of least) console.log(`AWARDRIDE NEAR A LANDING sent ${sent}: a stack under his hand is ${l.mm.toFixed(0)} mm in the flat at the least from a landing place of its return (${l.what})`);
     }
     const fin = (xs: number[]) => xs.filter((x) => Number.isFinite(x));
     const most = (xs: number[]) => (fin(xs).length ? Math.max(...fin(xs)).toFixed(1) : "-");
@@ -446,6 +521,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const notWhole = returned.map((r) => ({ r, lacks: lacks(r) })).filter((x) => x.lacks.length > 0);
     console.log(`AWARDRIDE WHOLE: stacks that came back ${returned.length}; with a real grip and release ${returned.length - notWhole.length}; not whole ${notWhole.length}`);
     for (const x of notWhole.slice(0, SAY)) console.log(`AWARDRIDE NOT WHOLE ${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`);
+    expect.soft(pileOrder.through, "stacks of one pile that come back drawn through one another").toEqual([]);
+    expect.soft(pileOrder.turned, "stacks of one pile that come back turned over where they come to lie").toEqual([]);
+    expect.soft(pileOrder.ticks, "ticks a stack that comes back is drawn in another of its return").toBe(0);
     expect.soft(notWhole.map((x) => `${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`), "stacks that come back with no real grip and release").toEqual([]);
     // THE NEXT ORDER after the stacks of one tick have come back: the dealer's gestures for them one after another,
     // none begun before the one before it has ended; what he was doing when they came; the game's next word and the

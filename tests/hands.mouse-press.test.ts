@@ -132,7 +132,19 @@ const bench = (side: HandSide) => {
       holdsAfter: world.hands.left.holds ?? world.hands.right.holds,
     };
   };
-  return { engine, world, mouse, press, aim, S };
+  /**
+   * A thing a man has lifted is waited for (the men's sips, D and E): MEASURED on E, seed 2, the right hand's turn
+   * came to Vince's glass at tick 5158 with the glass at his mouth, (-0.592, 1.233, 0.011), over the top of the
+   * seat's picture; it was passed over as not in the frame and 20 things were pressed where the bar is over 20.
+   * The player waits until it stands where it stood, 20 s at the most, as a player would; then the press is the same.
+   */
+  const stands = (id: string, lay: Readonly<Vec3>) => {
+    const up = () => (tablePort.shape(world, id)?.p[1] ?? lay[1]) - lay[1] > 0.005;
+    if (!up()) return;
+    for (let i = 0; i < hz * 20 && up(); i++) engine.step(1);
+    engine.step(12);
+  };
+  return { engine, world, mouse, press, aim, stands, S };
 };
 
 /** One of each kind of thing at each place: the 52 cards of the deck lie on one spot, a pile's stacks on two. */
@@ -205,6 +217,7 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
           // his own glass goes to the hand nearer it (ruling B1286, 1): tests/hands.mouse-reach.test.ts holds that
           if (playersOwn(tablePort, b.world, shape)) continue;
           if (dist(graspPose(side, config, shape).p, b.S) <= ARM_M) continue;
+          b.stands(shape.id, shape.p);
           const r = b.press(shape.id);
           if (!r.aimed) continue; // not in the frame from the seat: the pointer cannot be put on it
           pressed++;

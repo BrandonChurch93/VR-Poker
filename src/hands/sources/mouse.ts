@@ -236,8 +236,14 @@ export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stac
  * flame_at_man). MEASURED before this, mouse and keys only: leaned (E) with the pointer on Vince or Donnie the
  * lighter stayed 0.657 to 0.665 m from the middle of his head and the shop heard nothing. (Kept here and not in
  * ../grips.ts while the lead holds that file for the fan, B8547.)
+ *
+ * The two bottles too (the lead's B8591, "pour on a man"): the shop hears a drink on a man where the bottle spills
+ * within reach of his head (src/shop/hears.ts, poursHeard). MEASURED before: leaned with the pointer on Donnie the
+ * bottle stayed 0.589 m from his head and T poured on the felt. A bottle is brought STANDING (BROUGHT_STANDING): it
+ * is not turned to lead the hand, so nothing leaves it until T tips it.
  */
-export const BROUGHT_ALSO: readonly string[] = ["lighter"];
+export const BROUGHT_ALSO: readonly string[] = ["lighter", "beer_bottle", "whiskey_bottle"];
+export const BROUGHT_STANDING: readonly string[] = ["beer_bottle", "whiskey_bottle"];
 const broughtToHead = (shape: Pick<ThingShape, "kind">): boolean => isBrought(shape) || BROUGHT_ALSO.includes(shape.kind);
 /**
  * THE THINGS THROWN AT A MAN (the lead's B8530: "finish firecracker throw"): what the shop hears of them it hears
@@ -246,9 +252,17 @@ const broughtToHead = (shape: Pick<ThingShape, "kind">): boolean => isBrought(sh
  * pointer on a man, the hand throws one at him by a stroke inside the arm (THROW, below). The pointer on no man it
  * is laid as it was. A PEANUT TOO (the lead's B8591): its bowl is out of the seat's picture until he looks (a drag
  * on empty space); taken out of it and thrown, the shop hears hands.peanut.<man> (tests/hands.mouse-peanut.test.ts).
- * NOT HERE, not measured by the mouse: a loose quarter (the roll is not cracked by the mouse yet).
+ * A LOOSE QUARTER TOO, out of the roll cracked on the rail (STRIKE, below; tests/hands.mouse-roll.test.ts).
+ * AND A GLASS (the lead's B8612, "Sal's pour"; B8064, "a thrown drink can hit a man, splash"): Sal is not poured on
+ * within the arm and the lean (the bottle 0.458 m from his head at the nearest, the shop's bar 0.4). Thrown at
+ * him the table says the hit and the drink on him; at Vince and Donnie the table does not let a glass fly
+ * (src/scenes/table/letgo.ts) and it is stood on the felt with its drink (tests/hands.mouse-drink.test.ts).
  */
-export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut"];
+/** The blow of a held roll on the rail (struckOnRail, below): lifted `upM` in `upS`, down in `downTicks` gaining speed, its underside `overM` over the rail's top, back in `backS`; the roll at least `inM` inside the leather's two edges. */
+export const STRIKE = { upM: 0.09, upS: 0.15, downTicks: 8, overM: 0.001, backS: 0.15, inM: 0.012 } as const;
+/** The things that are struck on the rail by T. */
+export const STRUCK_KINDS: readonly string[] = ["quarters"];
+export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter", "glass"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
@@ -723,7 +737,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the thing in the hand as the hands' system has it now, in the wrist's own frame; it leads the hand to him
     const inHand = rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p));
     if (!(len(inHand) > 1e-6)) return null;
-    const q = tidyQ(qMul(qArc(norm(rot(base.q, inHand)), u), base.q));
+    // (a bottle keeps the turn it is carried or tipped with: BROUGHT_STANDING)
+    const q = BROUGHT_STANDING.includes(shape.kind) ? base.q : tidyQ(qMul(qArc(norm(rot(base.q, inHand)), u), base.q));
     return { ...base, q, p: tidy3(onArm(side, sub(middle, rot(q, inHand)))) };
   };
   /** The wrist that holds an aimed thing on the arm with its nozzle at the pointer's place (AIM); null where the hand does not have it yet. */
@@ -754,7 +769,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const any = h.holds !== null ? held(world, h) : null;
     // (and a thing that is thrown, THROWN_KINDS: a cracker pulled off the served string is the shop's "made.<n>", not "bought")
     const shape = any && (h.holds!.startsWith(SERVED.id) || isThrown(any)) ? any : null;
-    return shape && !pressReachesAsNow(port, world, shape) ? shape : null;
+    // (HIS OWN GLASS TOO, the lead's B8622: "a throw must not bypass the arm bound and a glass must not teleport".
+    // MEASURED before this: carried with the pointer on Sal its wrist stood 1.426 m from the shoulder. A glass is
+    // carried and thrown on the arm whoever's it is; the press that takes his own reaches as it did.)
+    return shape && (shape.kind === "glass" || !pressReachesAsNow(port, world, shape)) ? shape : null;
   };
   /** The place on the felt nearest the pointer's at which the hand that lays the held thing is on its arm; null where it is there at the pointer's own. */
   const laidOnArm = (world: Readonly<World>, side: HandSide, h: Hand): Vec3 | null => {
@@ -1749,6 +1767,39 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (dist(from, S) > ARM_FULL_M - 1e-6 || dist(to, S) > ARM_FULL_M - 1e-6) return null;
     return { back: { p: tidy3(from), q: h.q, pinch: h.pinch, curl: h.curl }, step: tidy3(scale(way.d, way.v / hz)) };
   };
+  /**
+   * THE ROLL OF QUARTERS CRACKED ON THE RAIL (kit/13-SHOP.md, section 5: "Crack the paper roll on the table edge";
+   * the lead's B8591: "split the roll"). The shop hears a roll cracked when the table says a thing in the player's
+   * hand was struck on the rail (src/shop/hears.ts, strikesHeard; src/scenes/table/queries.ts, readStruck: its
+   * lowest point comes down to the rail's top no slower than 0.5 m/s). MEASURED before this, mouse and keys only:
+   * carried over the rail and lowered by the Down arrow from four notches up, the roll met the rail at 0.2 m/s
+   * (the carry eases in) and no row was written; T tipped it. So: the roll carried, held over the leather, T: the
+   * hand lifts it `upM`, brings it straight down until its underside is on the rail's top, gaining speed all the
+   * way, and lifts it back to where it was carried. Nothing is said to the table: the roll meets the rail by the
+   * table's own rule or does not. Both ends of the blow lie within the arm; past it, or over the felt, T tips as before.
+   */
+  const struckOnRail = (world: Readonly<World>, side: HandSide, h: Hand): boolean => {
+    if (h.mode !== "carry" || h.line.length > 0 || h.stroke || h.sendTo) return false;
+    const shape = held(world, h);
+    if (!shape || !STRUCK_KINDS.includes(shape.kind)) return false;
+    const layout = port.layout(world);
+    const from = Math.hypot(shape.p[0], shape.p[2]);
+    if (!(from > (layout.feltRadius ?? layout.tableRadius) + STRIKE.inM) || !(from < layout.tableRadius - STRIKE.inM)) return false;
+    const over = shape.p[1] - shape.halfHeight - (layout.feltY + (layout.railRise ?? 0)) - STRIKE.overM;
+    if (!(over >= 0) || over > STRIKE.upM) return false;
+    const now: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+    const up: HandPose = { ...now, p: tidy3([h.p[0], h.p[1] + STRIKE.upM, h.p[2]]) };
+    const down: HandPose = { ...now, p: tidy3([h.p[0], h.p[1] - over, h.p[2]]) };
+    const S = shoulderNow(side, c);
+    if (dist(up.p, S) > ARM_FULL_M - 1e-6 || dist(down.p, S) > ARM_FULL_M - 1e-6) return false;
+    h.mode = "reach";
+    play(h, [
+      { to: up, ticks: ticks(STRIKE.upS), ease: "both" },
+      { to: down, ticks: STRIKE.downTicks, ease: "in" },
+      { to: now, ticks: ticks(STRIKE.backS), ease: "out", then: "carry" as Mode },
+    ]);
+    return true;
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
@@ -2100,6 +2151,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (aimedHeld && isAimed(aimedHeld)) {
           // a thing that is aimed is squeezed, not tipped (AIM): in the hand that carries it, turned neither to him nor to the men
           if (h.mode === "carry" && TURNS[h.turn] === "down") h.squeeze = true;
+        } else if (h.holds !== null && struckOnRail(world, side, h)) {
+          // the roll of quarters over the rail: brought down on it (STRIKE), not tipped
         } else if (h.holds !== null && workedBy(aimedHeld)?.tips === false) {
           // a thing the shop works by the finger (WORKED_KINDS): the finger closes on it and it is not tipped
           if (h.mode === "carry") h.squeeze = true;
@@ -2328,6 +2381,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // hand at rest, the left passing 67 mm over it, stepped 169.0 mm up in one tick. So a place over it that is
       // farther than a tick's top step is gone toward round the 0.2 m, a top step at a time.
       next = dist(over, h.p) <= top + 1e-9 ? over : roundTo(h.p, over, o.p, apart, top);
+    }
+    // A BOTTLE BROUGHT TO A HEAD COMES BACK ON THE ARM (BROUGHT_STANDING). MEASURED before this: the whiskey bottle at
+    // Donnie's head at the arm's end, E let go: 3 ticks on, the shoulder gone back under it, the wrist was 73
+    // micrometres past the arm for one tick (the lag above goes from where the wrist was). The wrist goes with the arm.
+    if (h.mode === "carry" && h.sendTo == null && len(s.lean) > 0) {
+      const bottle = held(world, h);
+      if (bottle && BROUGHT_STANDING.includes(bottle.kind)) next = onArm(side, next);
     }
     // THE BOUND (rulings B1286, 2 and 3; B1295, 3 (i)): a hand that carries, or goes on after a throw, is asked no
     // farther from its shoulder than the arm and the lean. A carried thing with a way of its own is let go as the

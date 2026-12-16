@@ -804,9 +804,48 @@ export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
     if (left <= 0) break;
     if (!went.includes(t)) send(t);
   }
+  // THE STACKS OF ONE PILE GO BACK IN THE ORDER THEY LAY (the lead's B8625, Dec 16, 2026: "keep ... pile-order").
+  // Which stacks go is chosen from the top down, above, and each was given the lowest open place as it was
+  // chosen: the top stack of a pile got the lowest place and landed first, UNDER the one it had lain on.
+  // MEASURED before (tests/table.awardride, BYHANDS=1, seed 1, the extra of three sent on tick 11219 from one
+  // pile at (-115, 40) mm, heights 749 / 755 / 761 mm): stack.You.11, the top, landed at 767 mm and
+  // stack.You.10, from under it, on it at 773 mm; under the dealer's hand the three leave together, and
+  // stack.You.11 was drawn at 783 mm over stack.You.10 on one tick and at 767 mm under it on the next.
+  // Now the places the stacks of one pile were given are dealt among them from the lowest that lay up: one
+  // that lay lower gets the earlier place, so two of them that come to one pile lie there as they lay. The
+  // places, the piles' counts and the worth sent are the same; no other piece's place is changed.
+  const pileOf = (t: Thing): string => `${Math.round(t.p[0] * 1000)},${Math.round(t.p[2] * 1000)}`;
+  const piles = new Map<string, typeof sends>();
+  for (const s of sends) {
+    if (s.t.kind !== "stack") continue;
+    const k = pileOf(s.t);
+    piles.set(k, [...(piles.get(k) ?? []), s]);
+  }
+  const several = [...piles.values()].filter((g) => g.length > 1).map((g) => [...g].sort((x, y) => x.t.p[1] - y.t.p[1]));
+  for (const up of several) {
+    const places = piles.get(pileOf(up[0]!.t))!.map((s) => ({ to: s.to, q: s.q, pile: s.t.data.pile }));
+    up.forEach((s, i) => {
+      s.to = places[i]!.to;
+      s.q = places[i]!.q;
+      s.t.data.pile = places[i]!.pile;
+    });
+  }
   // The highest goes first, as the pot's pieces do (`potTo`).
   const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
   byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
+  // And of two of one pile that come to one pile the one that lay lower lands first (a stack is laid on what
+  // lies at its place on the tick it arrives, things.ts `layAt`): the upper one's way begins as many ticks
+  // later as that asks. The world's own way only: under a hand they are drawn on its steps.
+  const endOf = (t: Thing): number => Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide);
+  for (const up of several) {
+    const last = new Map<number, number>();
+    for (const s of up) {
+      const pile = Number(s.t.data.pile);
+      const before = last.get(pile);
+      if (before !== undefined && endOf(s.t) <= before) s.t.data.pathT0 = Number(s.t.data.pathT0) + before + 1 - endOf(s.t);
+      last.set(pile, endOf(s.t));
+    }
+  }
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
   return stacks - left;

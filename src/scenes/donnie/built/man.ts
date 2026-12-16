@@ -4,6 +4,7 @@
 import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
 import { arm, coinPlace, makeLinePlay } from "../../men/lineplay";
+import { makeCashHold } from "./cashhold";
 import { makeDip } from "./dip";
 import { makeCounter } from "../../men/counterdraw";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
@@ -270,6 +271,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
   const marks = markPainter(root, "Donnie");
   const linePlay = makeLinePlay(root, "Donnie", k);
+  const cashHold = makeCashHold(root, k);
   const coinArm = arm(root, "R");
   const dip = makeDip(root, k);
   const counter = makeCounter(root, k);
@@ -687,7 +689,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // whole steps (src/scenes/men/handanswer.ts). Not on a bench's own play of a clip.
     const answered: HandAnswered | null = o.play ? null : handAnswer.apply(s as never, tick);
     if (answered) order.push("answer");
-    if (!o.play && !reached && !off && !sips.has(drawn.name) && linePlay(world, tick, !!answered)) order.push("line");
+    // Money thrown to him is his left hand's (./cashhold.ts): the line play does not also send his right hand to it.
+    const cashHeld = !o.play && !off && !sips.has(drawn.name) && cashHold(world, tick);
+    if (cashHeld) order.push("cash");
+    if (!o.play && !reached && !off && !sips.has(drawn.name) && !cashHeld && linePlay(world, tick, !!answered)) order.push("line");
 
     // The laugh laid over the action he is in (the lead's B1581 (2), (3); src/scenes/men/laughover.ts): the trunk
     // takes the laugh's turns and both arms are solved back to where this drawing has the hands.

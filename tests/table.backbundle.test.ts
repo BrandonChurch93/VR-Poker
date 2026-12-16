@@ -41,7 +41,7 @@ const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b
 const flat = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[2]! - b[2]!);
 
 /** The made hand: where H is on each body step from the first touch on, and the steps of the touches. */
-const hand = (c: Case = THREE) => {
+const hand = (c: Case = THREE, SHORT = true) => {
   const over = c.group.map((g, k): Vec3 => [g[0], g[1] + CUP + HIGH * k, g[2]]);
   const on: Vec3[] = [over[0]!];
   const touchStep = [0];
@@ -53,15 +53,21 @@ const hand = (c: Case = THREE) => {
   const last = over[over.length - 1]!;
   const way = Math.hypot(GROUP_TO[0] - last[0], GROUP_TO[1] - last[2]);
   // The steps he carries them on after the last touch: as many as there are stacks (three: 3, as before).
-  for (let n = 1; n <= c.group.length; n++) on.push([last[0] + ((GROUP_TO[0] - last[0]) / way) * STEP_M * n, last[1], last[2] + ((GROUP_TO[1] - last[2]) / way) * STEP_M * n]);
+  // And no nearer than STEPS.groupApartM in the flat to a place where a stack of the return lands (the lead's
+  // B8594: a stack still under the hand is not carried into one that was let go and lies): it stops there.
+  const atWay = (s: number): Vec3 => [last[0] + ((GROUP_TO[0] - last[0]) / way) * s, last[1], last[2] + ((GROUP_TO[1] - last[2]) / way) * s];
+  const clear = (s: number): boolean => c.to.every((t) => flat(atWay(s), t) >= STEPS.groupApartM);
+  let stop = 0;
+  while (stop + 0.001 <= way && clear(stop + 0.001)) stop += 0.001;
+  for (let n = 1; n <= c.group.length; n++) on.push(atWay(SHORT ? Math.min(STEP_M * n, stop) : STEP_M * n));
   const holdAt = (tick: number): Vec3 => on[Math.min(on.length - 1, Math.max(0, Math.floor((tick - TOUCH0) / K)))]!;
   return { on, touchStep, holdAt, lastStep: on.length - 1 };
 };
 
-const read = (letGoOf: (k: number, lastStep: number) => number, c: Case = THREE) => {
+const read = (letGoOf: (k: number, lastStep: number) => number, c: Case = THREE, short = true) => {
   const { group: GROUP, to: TO, ids: IDS } = c;
   const N = GROUP.length;
-  const h = hand(c);
+  const h = hand(c, short);
   const until = TOUCH0 + (h.lastStep + 1) * K;
   const frozen = Object.freeze(GROUP.map((g) => Object.freeze([...g]) as unknown as Vec3));
   const moves = GROUP.map((from, k): HandMove => ({ seat: "Sal", kind: "take_back", thing: IDS[k]!, thingKind: "stack", first: 26670 + 3 * k, nth: k, of: N, from, to: TO[k]!, top: GROUP[0]!, group: frozen, groupTo: GROUP_TO, action: "slide stacks back", variant: 1, actionSince: SINCE, actionUntil: until, args: ["Donnie", N], cutAt: null }));
@@ -117,14 +123,13 @@ describe("a return of three under one hand, a made hand: what the table draws", 
     expect(r.stoodOff, "no stack leaves its place before its own touch").toBe(0);
     expect(r.columnOff, "while two ride they are a column, 6 mm apart, the first gathered on top").toBeLessThan(1e-9);
     expect(r.stepMost, "no step over 60 mm").toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
-    // HELD: the two that land on one pile do not change heights through one another (one let go: 5.5 mm, below).
-    // What is left is the third coming up onto the first where it lies, the reader's own straight way onto a pile.
-    expect(r.samePile, "the first and the third, one pile: in one another at the most, mm").toBeLessThan(2);
-    // READ, NOT HELD (a miss, said in the print above): a stack that goes on from the hand goes straight to its
-    // place, so on its first tick it dips into the one still under the hand (1.3 to 1.7 mm, one tick each), and the
-    // third crosses the second's pile on its way to its own (to 4.5 mm). That is the reader's way for every thing
-    // that goes on from a hand, not this return's; it is not changed here.
-    expect(r.through, "ticks a stack is in another after the hand, as measured (a miss, not a pass)").toBeLessThanOrEqual(11);
+    // HELD NOW (the lead's B8590, B8594; handsteps.ts, `groupGoHeight`). BEFORE, MEASURED on 594311036a: 11 ticks a
+    // stack was in another after the hand, to 4.5 mm: let go from the top of the column it dipped into the one
+    // still under the hand on its first tick (1.3 to 1.7 mm), and the third came up into the first's pile from
+    // its side and crossed the second's. NOW a stack that lands lower keeps its height until it is clear of the
+    // hold and one that lands higher comes up at once: none is in another on any tick.
+    expect(r.samePile, "the first and the third, one pile: in one another at the most, mm").toBe(0);
+    expect(r.through, "ticks a stack is in another after the hand").toBe(0);
     for (const d of r.end) expect(d, "each lies on its own place in the end").toBeLessThan(1e-9);
     expect(r.rest.every((x) => x > 0), "each comes to rest").toBe(true);
   });
@@ -134,7 +139,11 @@ describe("a return of three under one hand, a made hand: what the table draws", 
     for (const [k, v] of r.pairs) console.log(`BACKBUNDLE one let go, in another: ${k}: ${v.join("; ")}`);
     expect(r.stoodOff).toBe(0);
     for (const d of r.end) expect(d).toBeLessThan(1e-9);
-    expect(r.samePile, "one let go: the first and the third are in one another, mm").toBeGreaterThan(5);
+    // CHANGED Dec 16, 2026 with `groupGoHeight` (told to the lead): it read the first and the third alone (5.5 mm
+    // on a straight way). With the heights told apart from the flat way those two no longer meet; let go on one
+    // tick the second and the third, and the first and the second, still do (6.0 mm, 7 ticks). The same thing is
+    // held: let go on one tick, stacks of one return are in one another by more than 5 mm.
+    expect(r.deepest * 1000, "one let go: two of the return are in one another, mm").toBeGreaterThan(5);
   });
   it("five under one hand, the most of one carry (two places made up): the gesture is 116 ticks, the first touch on its step 11 and the rest 12 ticks apart, the fifth touch at the 30 mm bar; each stands until its own touch, they ride as a column, no step over 60 mm, each lands on its own place", () => {
     const r = read((k, last) => last - (4 - k), FIVE);
@@ -143,9 +152,22 @@ describe("a return of three under one hand, a made hand: what the table draws", 
     expect(r.until - SINCE, "the gesture's length").toBe(LENGTH(5));
     expect(r.steps.map((s) => s.touch - SINCE), "the touches").toEqual([44, 56, 68, 80, 92]);
     expect(r.steps.map((s) => s.letGo - SINCE), "the let goes, top first, a body step apart").toEqual([96, 100, 104, 108, 112]);
-    // READ, NOT HELD (a miss, in the print above): 10 ticks a stack is in another after its let go, to 6.0 mm: the
-    // lowest of the column, still under the made hand, goes at the felt's height over a place where one lies
-    // already. The hand here is made and two places are made up; what his arm does there is not read by this.
+    // HELD NOW (the lead's B8590, B8594). BEFORE, MEASURED on 594311036a: 10 ticks a stack was in another, to 6.0 mm:
+    // the lowest of the column, still under the made hand, went at the felt's height through two that lay (6 ticks,
+    // the whole 6.0 mm), 3 ticks a stack let go dipped into the next, 1 tick the last came up into the pile's side.
+    // NOW the made hand stops a stack's corner to corner (STEPS.groupApartM) short of every place a stack of the
+    // return lands, and the heights are told by `groupGoHeight`: none is in another on any tick. The let goes are
+    // on the same ticks; the stacks land +107, +107, +113, +115, +121 (were +107, +106, +111, +110, +114), their
+    // ways from a hand that stopped being longer. The hand here is made and two places are made up; no night with
+    // five under his arm is known, and in the nights read his arm lets go 195 mm or more from every landing place.
+    expect(r.through, "ticks a stack is in another after the hand").toBe(0);
+    const lastLetGo = Math.max(...r.steps.map((s) => s.letGo));
+    for (let tick = r.steps[0]!.touch; tick <= lastLetGo; tick++) for (const t of FIVE.to) expect(flat(r.h.holdAt(tick), t), "the hold with a stack in it, from a landing place of the return").toBeGreaterThanOrEqual(STEPS.groupApartM - 1e-9);
+    // And the made hand that goes on to the pile (as it was): a stack still under it is drawn in ones that lie.
+    const on = read((k, last) => last - (4 - k), FIVE, false);
+    console.log(`BACKBUNDLE five, the hand going on to the pile (not done): ticks one in another ${on.through} (deepest ${(on.deepest * 1000).toFixed(1)} mm, ${on.throughAt})`);
+    for (const [k, v] of on.pairs) console.log(`BACKBUNDLE five, the hand going on, in another: ${k}: ${v.join("; ")}`);
+    expect(on.deepest * 1000, "the hand going on to the pile: a held stack in one that lies, mm").toBeGreaterThan(5);
     for (const d of r.touchFar) expect(d, "his hold from the stack at its touch").toBeLessThanOrEqual(STEPS.touchMostM + 1e-9);
     expect(r.touchFar[4]!, "the fifth touch is at the bar").toBeGreaterThan(STEPS.touchMostM - 1e-9);
     expect(r.stoodOff, "no stack leaves its place before its own touch").toBe(0);
