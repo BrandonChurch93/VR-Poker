@@ -21,10 +21,10 @@ import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import type { HandSide, Quat, Thing, Vec3 } from "../src/core/world";
-import { isAimed } from "../src/hands/grips";
-import { dist, rot } from "../src/hands/math";
+import { BROUGHT_KINDS, isAimed } from "../src/hands/grips";
+import { dist, qConj, rot } from "../src/hands/math";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
-import { AIM, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { AIM, BROUGHT, MOUSE_LEAN, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { workingEnd } from "../src/shop/things";
@@ -41,7 +41,7 @@ const off = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] - b[0], a[1] -
 const turnDeg = (a: Quat, b: Quat) => (2 * Math.acos(Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]))) * 180) / Math.PI;
 
 /** A night in which the mouse buys `item` by a press, leans (E) to take what Sal served, and sits back with it. */
-const served = (item: string) => {
+const served = (item: string, hand: HandSide = "right") => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world = night.engine.world;
   const v1 = gameViews["room.v1"];
@@ -49,12 +49,16 @@ const served = (item: string) => {
   // the page's own picture (src/capture/api.ts, startGame)
   const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead });
   let n = 0;
+  /** A second thing bought on the next tick (the same press the first is bought by). */
+  let buyNext: string | null = null;
   const pinch = { left: 0, right: 0 };
   night.setSource({
     name: mouse.name,
     at(tick, w) {
       const i = mouse.at(tick, w);
       if (n === 30) i.presses.push(`shop.buy:${item}`);
+      if (buyNext !== null) i.presses.push(`shop.buy:${buyNext}`);
+      buyNext = null;
       n++;
       pinch.left = i.hands.left?.pinch ?? 0;
       pinch.right = i.hands.right?.pinch ?? 0;
@@ -108,6 +112,13 @@ const served = (item: string) => {
   };
   const key = (what: MouseDo, down: boolean) => mouse.push(world.tick, { type: "key", code: code(what), down });
   step(120);
+  if (hand === "left") {
+    // the other hand is taken by its key (Tab), as a player takes it
+    key("switch", true);
+    step(2);
+    key("switch", false);
+    step(10);
+  }
   expect(point(thing().p, 24)).toBe(true);
   step(10);
   key("lean", true);
@@ -137,7 +148,7 @@ const served = (item: string) => {
   };
   /** The events of use the shop has sent out so far in this night ("use...."). */
   const uses = (): string[] => night.set.shop.dispatchedEvents().map((d) => d.event).filter((e) => e.startsWith("use."));
-  return { world, mouse, side: s, id: id!, thing, inHand, step, point, key, read, pinch, headOf, uses, up: () => mouse.push(world.tick, { type: "up" }) };
+  return { world, mouse, side: s, id: id!, thing, inHand, step, point, key, read, pinch, headOf, uses, up: () => mouse.push(world.tick, { type: "up" }), buy: (what: string) => void (buyNext = what) };
 };
 
 /** The button let go with the pointer on Sal's head: what became of the thing over the next `ticks`. */
@@ -348,4 +359,111 @@ describe("the lighter of the table, held by the mouse (B8047)", () => {
     expect(world.hands[side!].holds).toBeNull();
     expect(world.shop?.lighterLit).not.toBe(true);
   }, 120_000);
+});
+
+describe("a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499)", () => {
+  /** How far out of his head as drawn a place is: 1 on the skin, over 1 outside. */
+  const outOf = (n: ReturnType<typeof served>, man: (typeof MEN)[number], at: Readonly<Vec3>): number => {
+    const egg = tablePort.headEggOf!(n.world, man)!;
+    const d = rot(qConj(egg.q), off(at, egg.p));
+    return Math.hypot(d[0] / egg.half[0], d[1] / egg.half[1], d[2] / egg.half[2]);
+  };
+  /** E goes down with the pointer on the man, the pointer stays on his head as it is drawn, T twice; then E up. */
+  const bring = (n: ReturnType<typeof served>, man: (typeof MEN)[number]) => {
+    const { world, side } = n;
+    expect(n.point(n.headOf(man), 20), `${man}'s head is in the picture`).toBe(true);
+    n.step(10);
+    const before = dist(n.inHand().p, n.headOf(man));
+    const usesBefore = n.uses().length;
+    const soundsBefore = world.sound.events.length;
+    n.key("lean", true);
+    let skin = Infinity;
+    const track = (ticks: number) => {
+      for (let i = 0; i < ticks; i += 5) {
+        n.point(n.headOf(man), 5);
+        skin = Math.min(skin, outOf(n, man, n.inHand().p));
+      }
+    };
+    track(120);
+    const leaned = dist(world.hands.head.p, seatHead);
+    const near = dist(n.inHand().p, n.headOf(man));
+    const way = off(world.hands.head.p, seatHead);
+    for (let k = 0; k < 2; k++) {
+      n.key("tip", true);
+      track(20);
+      n.key("tip", false);
+      track(40);
+    }
+    const holds = world.hands[side].holds === n.id;
+    n.key("lean", false);
+    n.step(90);
+    const heard = [...n.uses().slice(usesBefore), ...world.sound.events.slice(soundsBefore).filter((e) => e.action === "play").map((e) => e.id)];
+    console.log(`${n.thing().kind} in the ${side} hand at ${man} (tick ${world.tick}): the thing ${before.toFixed(3)} m from the middle of his head before E, ${near.toFixed(3)} m leaned ${leaned.toFixed(3)} m; least ${skin.toFixed(2)} of his head's half sizes (1 is the skin); heard ${heard.join(", ") || "nothing"}`);
+    return { before, near, leaned, way, skin, heard, holds, back: dist(world.hands.head.p, seatHead) };
+  };
+  const bounds = (n: ReturnType<typeof served>) => {
+    console.log(`  wrist at most ${n.read.wristMost.toFixed(3)} m from the leaned shoulder (arm ${ARM_M} m), eyes at most ${n.read.headMost.toFixed(3)} m from the seat (most ${MOUSE_LEAN.mostM} m)`);
+    expect(n.read.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
+    expect(n.read.headMost).toBeLessThanOrEqual(MOUSE_LEAN.mostM + 0.001);
+  };
+
+  it("the two tools of the shop that are worked at a head are the ones brought", () => {
+    expect([...BROUGHT_KINDS].sort()).toEqual(["clippers", "tonic"]);
+    expect(BROUGHT.skinM).toBeGreaterThan(0);
+  });
+
+  it("the clippers in the left hand (Tab) at Vince: the lean follows the pointer to his head, T cuts his hair, the thing never in his head, he sits back with them", () => {
+    const n = served("clippers", "left");
+    expect(n.side).toBe("left");
+    const got = bring(n, "Vince");
+    expect(got.near).toBeLessThan(got.before - 0.3);
+    expect(got.way[0], "he leans toward Vince").toBeLessThan(-0.1);
+    expect(got.skin, "the thing's middle stays out of his head").toBeGreaterThan(1);
+    expect(got.heard).toContain("clip.on");
+    expect(got.heard).toContain("clip.cut");
+    expect(got.heard).toContain("use.clippers.hair.vince");
+    expect(got.holds).toBe(true);
+    expect(got.back, "E up: he sits back").toBeLessThan(0.001);
+    expect(n.world.hands[n.side].holds).toBe(n.id);
+    bounds(n);
+  }, 300_000);
+
+  it("the clippers in the right hand at Donnie, then the pointer goes to Sal with E held: T cuts at Donnie, the lean goes over with the pointer", () => {
+    const n = served("clippers");
+    expect(n.side).toBe("right");
+    const got = bring(n, "Donnie");
+    expect(got.way[0], "he leans toward Donnie").toBeGreaterThan(0.1);
+    expect(got.skin).toBeGreaterThan(1);
+    expect(got.heard.some((h) => h === "use.clippers.mullet.donnie" || h === "use.clippers.mustache.donnie"), got.heard.join(",")).toBe(true);
+    // E held, the pointer from one man to the other: the lean follows it
+    const { world } = n;
+    n.point(n.headOf("Donnie"), 20);
+    n.key("lean", true);
+    for (let i = 0; i < 12; i++) n.point(n.headOf("Donnie"), 5);
+    const toDonnie = world.hands.head.p[0] - seatHead[0];
+    // (leaned to Donnie's side Vince is out of the picture; Sal is in it)
+    let seen = true;
+    for (let i = 0; i < 36; i++) seen = n.point(n.headOf("Sal"), 5) && seen;
+    const toSal = world.hands.head.p[0] - seatHead[0];
+    n.key("lean", false);
+    n.step(90);
+    console.log(`  E held: eyes ${toDonnie.toFixed(3)} m aside with the pointer on Donnie, ${toSal.toFixed(3)} m with it on Sal (his head in the picture: ${seen})`);
+    expect(seen).toBe(true);
+    expect(toDonnie).toBeGreaterThan(0.1);
+    expect(Math.abs(toSal)).toBeLessThan(0.1);
+    expect(world.hands[n.side].holds).toBe(n.id);
+    bounds(n);
+  }, 300_000);
+
+  it("the tonic in the left hand (Tab) at Vince: T opens it and it is shaken on him", () => {
+    const n = served("tonic", "left");
+    const got = bring(n, "Vince");
+    expect(got.near).toBeLessThan(0.4);
+    expect(got.skin).toBeGreaterThan(1);
+    expect(got.heard).toContain("tonic.open");
+    expect(got.heard).toContain("tonic.splash");
+    expect(got.heard.some((h) => h.startsWith("use.tonic.") && h.endsWith(".vince")), got.heard.join(",")).toBe(true);
+    expect(got.holds).toBe(true);
+    bounds(n);
+  }, 300_000);
 });

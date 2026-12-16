@@ -594,6 +594,13 @@ export const WORKED_KINDS: Readonly<Record<string, { readonly tips: boolean } | 
   clippers: { tips: false },
   tonic: { tips: true },
 };
+/**
+ * THE TOOLS BROUGHT TO A MAN'S HEAD (the lead's B8499): what the shop hears of them it hears by where the thing is
+ * (src/shop/hears.ts: clippers at his hair, the tonic within reach of his head). By the mouse, leaned (E) with the
+ * pointer on a man, the hand takes one to his head: src/hands/sources/mouse.ts, BROUGHT.
+ */
+export const BROUGHT_KINDS: readonly string[] = ["clippers", "tonic"];
+export const isBrought = (shape: Pick<ThingShape, "kind">): boolean => BROUGHT_KINDS.includes(shape.kind);
 export const workedBy = (shape: Pick<ThingShape, "kind"> | null | undefined): { readonly tips: boolean } | undefined => (shape ? WORKED_KINDS[shape.kind] : undefined);
 /** The turn, in the hand's frame, an aimed thing taken at the turn `q` comes to: turned about its own up until its +z is nearest the hand's -z. */
 export const aimedTurn = (q: Quat): Quat => {

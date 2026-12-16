@@ -10,7 +10,7 @@
 import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { READ_CARD_HOLDS, carriedAt, chainGripFor, gripFor, isAimed, isFlatCore, workedBy } from "../grips";
+import { READ_CARD_HOLDS, carriedAt, chainGripFor, gripFor, isAimed, isBrought, isFlatCore, workedBy } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -267,6 +267,24 @@ export const pressReachesAsNow = (port: TablePort, world: Readonly<World>, shape
  * key's going up lets nothing go.
  */
 export const AIM = { outM: 0.38, asideOf: 0.6, overM: 0.06, nearM: 0.45, farM: 3 };
+/**
+ * A TOOL IS BROUGHT TO A MAN'S HEAD (the lead's B8499: "the held-tool reach ... with E and aimed pointer tracking to
+ * a target within the game's allowed lean. Preserve physical bounds and grip, no bypass of actual item contact").
+ * MEASURED before this (night.later, seed 1987, the mouse alone, E held, the pointer on each head): the clippers came
+ * no nearer the middle of a head than 0.691 m (Sal), 0.740 (Vince), 0.747 (Donnie) and the tonic 0.614, 0.691, 0.622:
+ * the lean was to the place on the felt the pointer's line met when E went down, and the carried thing stayed over
+ * the felt. The shop hears a cut where the clippers' middle is within its blade of his head as drawn and the tonic
+ * within 0.4 m of its middle (src/shop/hears.ts).
+ * Now, while he leans (E) with the pointer on a man (AIM.nearM, as a thing that is aimed) and the hand carries
+ * clippers or the tonic (grips.ts, BROUGHT_KINDS): the lean is toward that man's head as drawn and follows the
+ * pointer from man to man, by the same MOUSE_LEAN (no farther, no faster, the eyes in nothing); and the thing's
+ * middle is asked on the way from the leaned shoulder to the point of the pointer's line at his head, `skinM` out
+ * of the skin of his head as drawn (`middleM` from the point where the table reads no whole head). The hand is
+ * turned so that the thing leads it (the way from the wrist to the thing lies along the way to him). The wrist stays
+ * on the arm (onArm): a head the arm does not reach is not reached. The grip is the hold's own, the hand and the
+ * thing are kept out of his head by the hands' own solid of it, and the shop reads the thing where the hand has it.
+ */
+export const BROUGHT = { skinM: 0.03, middleM: 0.2, stepM: 0.005 };
 /**
  * A THING SAL SERVED STAYS ON THE ARM (the lead's B8385: "general overreach while holding other things, especially
  * clippers and tonic. No extended arms"). A carried thing the shop made (its id begins `bought`) takes the wrist no
@@ -613,7 +631,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!shape || !glass) return true;
     return Math.hypot(shape.p[0] - glass.p[0], shape.p[2] - glass.p[2]) >= glass.radius + shape.radius;
   };
-  const aimSeen: { world: WeakRef<object> | null; tick: number; x: number; y: number; to: Vec3 | null } = { world: null, tick: -1, x: NaN, y: NaN, to: null };
+  const aimSeen: { world: WeakRef<object> | null; tick: number; x: number; y: number; to: Vec3 | null; man: "Donnie" | "Vince" | "Sal" | null } = { world: null, tick: -1, x: NaN, y: NaN, to: null, man: null };
   /** The place the pointer is on for a thing that is aimed (AIM): on a man, the point of the pointer's line nearest him; else where it meets the felt, or AIM.farM along it. */
   const aimedAt = (world: Readonly<World>): Vec3 => {
     if (aimSeen.world?.deref() === world && aimSeen.tick === world.tick && aimSeen.x === s.x && aimSeen.y === s.y && aimSeen.to) return aimSeen.to;
@@ -640,7 +658,51 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     aimSeen.x = s.x;
     aimSeen.y = s.y;
     aimSeen.to = to;
+    aimSeen.man = best ? best.man : null;
     return to;
+  };
+  /** The man the pointer is on (as aimedAt reads it), or null. */
+  const manPointed = (world: Readonly<World>): "Donnie" | "Vince" | "Sal" | null => {
+    aimedAt(world);
+    return aimSeen.man;
+  };
+  /** The shortest turn that takes the unit way `a` to the unit way `b`. */
+  const qArc = (a: Vec3, b: Vec3): Quat => {
+    const axis = cross(a, b);
+    const sin = len(axis);
+    const cos = clamp(dot(a, b), -1, 1);
+    if (sin < 1e-9) return cos > 0 ? [0, 0, 0, 1] : qAxis(norm(Math.abs(a[1]) < 0.9 ? cross(a, [0, 1, 0]) : cross(a, [1, 0, 0])), Math.PI);
+    return qAxis(scale(axis, 1 / sin), Math.atan2(sin, cos));
+  };
+  /** The hand that carries a tool brought to a head (BROUGHT), leaned, the pointer on a man: where its wrist is asked, from the plain carry's pose; null where none of that holds. */
+  const broughtPose = (world: Readonly<World>, side: HandSide, shape: ThingShape, base: HandPose): HandPose | null => {
+    const now = world.hands[side];
+    if (now.holds !== shape.id) return null;
+    const man = manPointed(world);
+    if (man === null) return null;
+    const to = aimedAt(world);
+    const S = shoulderNow(side, c);
+    const far = dist(to, S);
+    if (!(far > 1e-6)) return null;
+    const u = scale(sub(to, S), 1 / far);
+    // back from the point on his head along the way to the shoulder, until the thing's middle is out of the skin
+    const egg = port.headEggOf?.(world, man) ?? null;
+    let t = far - BROUGHT.middleM;
+    if (egg) {
+      const inv = qConj(egg.q);
+      const out = (at: Vec3): boolean => {
+        const d = rot(inv, sub(at, egg.p));
+        return Math.hypot(d[0] / (egg.half[0] + BROUGHT.skinM), d[1] / (egg.half[1] + BROUGHT.skinM), d[2] / (egg.half[2] + BROUGHT.skinM)) > 1;
+      };
+      t = far;
+      while (t > 0 && !out(add(S, scale(u, t)))) t -= BROUGHT.stepM;
+    }
+    const middle = add(S, scale(u, Math.max(0, t)));
+    // the thing in the hand as the hands' system has it now, in the wrist's own frame; it leads the hand to him
+    const inHand = rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p));
+    if (!(len(inHand) > 1e-6)) return null;
+    const q = tidyQ(qMul(qArc(norm(rot(base.q, inHand)), u), base.q));
+    return { ...base, q, p: tidy3(onArm(side, sub(middle, rot(q, inHand)))) };
   };
   /** The wrist that holds an aimed thing on the arm with its nozzle at the pointer's place (AIM); null where the hand does not have it yet. */
   const aimedPose = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape): { p: Vec3; q: Quat } | null => {
@@ -688,6 +750,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return at;
   };
   const carry = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
+    const base = carryPlain(world, side, h, onFelt, over);
+    // a tool brought to a head, while he leans with the pointer on a man (BROUGHT)
+    if (base === null || onFelt || over !== null || h.sendTo != null || s.leanTo === null || TURNS[h.turn] !== "down") return base;
+    const shape = held(world, h);
+    return shape && isBrought(shape) ? (broughtPose(world, side, shape, base) ?? base) : base;
+  };
+  const carryPlain = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
     const grip = gripFor(side, shape);
@@ -2330,6 +2399,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // the lean follows its keys, no faster than LEAN.mPerSecond; the eyes and the shoulders go with it
         const seated = world.ui.screen === "seated";
         if (!seated) s.leanTo = null;
+        // (a tool brought to a head: the lean is toward the head of the man the pointer is on, and follows it: BROUGHT)
+        if (s.leanTo !== null) {
+          const hb = s[s.active];
+          const tool = hb.holds !== null && hb.mode === "carry" ? held(world, hb) : null;
+          const man = tool && isBrought(tool) ? manPointed(world) : null;
+          const head = man ? (port.headOf?.(world, man) ?? null) : null;
+          if (head) s.leanTo = [head[0], head[1], head[2]];
+        }
         const to: Vec3 = s.leanTo ? leanFor(s.active, s.leanTo) : [0, 0, 0];
         const d = sub(to, s.lean);
         const most = LEAN.mPerSecond / hz;
