@@ -242,7 +242,88 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
     );
   }, 240_000);
 
-  // M45's point 5 for the case the two tests above do not run: the loss falls in the middle of a hand, with
+  it("keyup and blur during the hold cancel partial wrist actions without playing an unseen move", async () => {
+    // Let the player wait at his first decision. After step(), only this test advances ticks.
+    const start = await page.evaluate(() => {
+      const v = (window as any).vrPoker;
+      let w = v.step(1);
+      for (let i = 0; i < 7200 && w.game.pending?.actor !== "You"; i++) w = v.step(1);
+      return { actor: w.game.pending?.actor, money: w.game.view.totalDollars, saved: localStorage.getItem("vr-poker.memory") };
+    });
+    expect(start.actor).toBe("You");
+    const step = (ticks: number) => page.evaluate(n => {
+      const v = (window as any).vrPoker;
+      const presses: string[] = [];
+      let purchases = 0;
+      let w = v.state();
+      for (let i = 0; i < n; i++) {
+        w = v.step(1);
+        presses.push(...w.hands.presses);
+        purchases += w.shop.spends.length + w.shop.orders.length + w.shop.bought.length;
+      }
+      return { presses, purchases, help: w.ui.helpOpen, hold: w.ui.hold?.item ?? null, over: w.game.view.nightOver,
+        money: w.game.view.totalDollars, saved: localStorage.getItem("vr-poker.memory"), head: w.hands.head.p, grip: w.hands.right.holds };
+    }, ticks);
+    const unchanged = { presses: [], purchases: 0, over: false, money: start.money, saved: start.saved };
+    await page.keyboard.press("w");
+    await step(100);
+    await page.keyboard.press("h");
+    expect((await step(120)).help).toBe(true);
+    for (const [key, item] of [["l", "leave"], ["r", "setSeat"]] as const) {
+      await page.keyboard.down(key);
+      const partial = await page.evaluate(() => {
+        const v = (window as any).vrPoker;
+        for (let i = 0; i < 150 && !v.state().ui.hold; i++) v.step(1);
+        return v.step(10).ui.hold?.item;
+      });
+      expect(partial).toBe(item);
+      expect(await context("lose")).toBe(true);
+      const frozen = await read();
+      if (key === "r") await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+      await page.keyboard.up(key);
+      expect(await page.evaluate(() => {
+        const v = (window as any).vrPoker;
+        return [{ type: "key", code: "KeyL", down: true }, { type: "down" }, { type: "up" }, { type: "move", x: 0, y: 0 }].map(e => v.mouse(e));
+      })).toEqual([false, false, false, false]);
+      expect(await read()).toMatchObject({ tick: frozen.tick, stacks: frozen.stacks, pot: frozen.pot });
+      expect(await context("restore")).toBe(false);
+      const after = await step(150);
+      console.log("MEASURED interrupted " + item, frozen.tick, after);
+      expect(after).toMatchObject({ ...unchanged, hold: null, help: true });
+    }
+    // A blur while leaning with a bottle in hand releases the lean, not the bottle.
+    await page.keyboard.press("w");
+    const home = await step(100);
+    const point = () => page.evaluate(() => {
+      const v = (window as any).vrPoker;
+      const bottle = v.state().things.list.find((t: { id: string }) => t.id === "whiskey_bottle");
+      const [x, y] = v.mouseAt(bottle.p);
+      v.mouse({ type: "move", x, y });
+    });
+    await point();
+    await step(30);
+    await page.keyboard.down("e");
+    await step(60);
+    await point();
+    await step(30);
+    await page.evaluate(() => (window as any).vrPoker.mouse({ type: "down" }));
+    const leaning = await step(100);
+    expect(leaning.head).not.toEqual(home.head);
+    expect(leaning.grip).toBe("whiskey_bottle");
+    expect(await context("lose")).toBe(true);
+    await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+    await page.keyboard.up("e");
+    expect(await page.evaluate(() => {
+      const v = (window as any).vrPoker;
+      const queued = v.press("shop.buy:peanuts");
+      return { up: v.mouse({ type: "up" }), dropped: v.press("shop.buy:peanuts") === queued };
+    })).toEqual({ up: false, dropped: true });
+    expect(await context("restore")).toBe(false);
+    expect(await step(120)).toMatchObject({ ...unchanged, head: home.head, grip: leaning.grip });
+    expect(errors).toEqual([]);
+  }, 120_000);
+
+  // M45's point 5 for the case the tests above do not run: the loss falls in the middle of a hand, with
   // money in the pot. The page is opened again on the preset `hand.before-draw`: the made-up player plays the
   // night from tick 0, without drawing, to the tick the betting before the draw opens in the first hand; from
   // there the hands are the visitor's and the men play on by themselves. No test waits some thousands of live
