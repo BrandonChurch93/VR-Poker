@@ -10,7 +10,7 @@
 import { config } from "../../core/config";
 import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
-import { hyp2 } from "./hyp";
+import { hyp2, hyp3 } from "./hyp";
 import { kindOf, qLying } from "./kinds";
 import { groundAt, halfOf, tipped } from "./things";
 import type { ManName } from "../../game/events";
@@ -488,7 +488,7 @@ const meets = (px: number, pz: number, yaw: number, g: Readonly<Thing>, byM: num
 };
 const notAtHold = (move: Readonly<HandMove>, steps: HandSteps): boolean => {
   const h = steps.holdAt(steps.touch);
-  return Math.hypot(h[0] - move.from[0], h[1] - move.from[1], h[2] - move.from[2]) > STEPS.touchMostM;
+  return hyp3(h[0] - move.from[0], h[1] - move.from[1], h[2] - move.from[2]) > STEPS.touchMostM;
 };
 /** The height such a card is drawn at on `tick` of its ride (`lands`: the tick it lands on). */
 const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>, steps: HandSteps, tick: number, lands: number, tickHz: number): number => {
