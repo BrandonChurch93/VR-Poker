@@ -43,7 +43,7 @@ export const PART_OF: Readonly<Record<string, string>> = {
 export const SIDE_PARTS: Readonly<Record<string, string>> = {
   "vince.action.look-at-the-player": 'flagged by a look at the player (parts.ts, look) and by "lean in"',
   "vince.action.look-at-another-man": "flagged by a look at another man (parts.ts, look)",
-  "vince.action.his-tell": "flagged when a tell shows (parts.ts, tell)",
+  "vince.action.his-tell": "drawn inside his rest when his tell's word shows (BOOK.tell below); no puppet action is its own",
 };
 
 /** The line of his -> the puppet action that is its act (parts.ts, ACTS). */
