@@ -14,7 +14,9 @@ import { clockNumbers, config } from "../src/core/config";
 import { emptyWorld, stillInputs, type Vec3, type World, type Thing } from "../src/core/world";
 import { createRandom } from "../src/core/random";
 import { system } from "../src/scenes/table";
-import { HAND } from "../src/scenes/table/queries";
+import { HAND, gripPointOf, hold } from "../src/scenes/table/queries";
+import { tablePort } from "../src/hands/table-port";
+import { holdPointOf } from "../src/scenes/table/cards";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { rollBreakInHand, rollBreakStepsOf } from "../src/scenes/sal/built/rollbreak";
 import { breakRoll, moneyOf, moneySpotOf, potOf, pushToPot, worthOf } from "../src/scenes/table/money";
@@ -384,21 +386,82 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     const start: Vec3 = [...roll.p];
     const stacks = breakRoll(w.things, "You", first, clock);
     expect(stacks).toHaveLength(worth);
-    expect(roll.heldBy).toBeNull();
     expect(moneySpotOf(roll)).toBe("gone");
-    if (held) expect([roll.data.mvKind, roll.data.pathT0, roll.p]).toEqual([undefined, first, start]);
-    else expect(roll.data.mvKind).toBe("roll_in");
+    if (held) {
+      // B8958/B8984: the payment spends the roll now, not the player's grip.
+      expect([roll.heldBy, roll.where, roll.p]).toEqual(["right", "hand", start]);
+      expect(roll.data.path).not.toBe(true);
+      expect(roll.data).toMatchObject({ handOff: first, mvSeat: "Sal", mvKind: "roll_in", mvNth: 0, mvOf: 1 });
+      expect(breakRoll({ ...w.things, list: [structuredClone(roll)] }, "You", first, clock)).toEqual([]);
+      expect(new Set(stacks.map(t => t.id)).size).toBe(worth);
+    } else {
+      expect(roll.heldBy).toBeNull();
+      expect(roll.data.mvKind).toBe("roll_in");
+    }
     if (paid) expect(pushToPot(w.things, "You", paid, first, clock)).toHaveLength(paid);
     const seen = new Map<string, MoveRead>();
+    let incoming: HandSteps | null = null;
+    let last: Vec3 = start, rides = 0;
+    const checkHandoff = (tick: number) => {
+      expect(w.things.list.filter(t => t.id === roll.id)).toHaveLength(1);
+      expect(moneySpotOf(roll)).toBe("gone");
+      expect(tablePort.near(w, roll.p, HAND.grabRadiusM, "left").some(t => t.id === roll.id)).toBe(false);
+      expect(hold(w.things, roll.id, "left", { p: roll.p, q: roll.q })).toBe(false);
+      expect(roll.data.handOffMissed).toBeUndefined();
+      expect(roll.data.handOffLetGo).toBeUndefined();
+      const mv = moveOf(roll, holdPointOf("Sal"));
+      if (!incoming && mv) {
+        expect(mv).toMatchObject({ kind: "roll_in", thing: roll.id, seat: "Sal", action: "break a roll", actionSince: since, from: start });
+        incoming = handStepsOf(mv);
+        expect(incoming?.touch).toBeGreaterThan(tick);
+        expect(incoming!.letGo).toBeGreaterThan(incoming!.touch);
+      }
+      if (!incoming || tick < incoming.touch) {
+        expect([roll.heldBy, roll.where, roll.data.handOff, roll.p]).toEqual(["right", "hand", first, start]);
+        expect(roll.p).toEqual(gripPointOf(w.hands.right.wrist));
+        expect(roll.data.path).not.toBe(true);
+        expect(tablePort.shape(w, roll.id)?.id).toBe(roll.id);
+        expect(drawnOnMove(w, roll, tick)).toBeNull();
+        return;
+      }
+      // This fixture deliberately keeps asking to hold it. After contact the
+      // port must no longer report a shape for that stale player grip.
+      expect(roll.heldBy).toBeNull();
+      expect(tablePort.shape(w, roll.id)).toBeNull();
+      expect(roll.data.handOff).toBeUndefined();
+      expect(roll.data.handOffAt).toBe(incoming.touch);
+      expect(hold(w.things, roll.id, "right", { p: roll.p, q: roll.q })).toBe(false);
+      if (tick >= incoming.letGo) {
+        expect(roll.where).toBe("away");
+        return; // no invisible frame counts as a carry
+      }
+      expect(roll.where).toBe("air");
+      const d = drawnOnMove(w, roll, tick);
+      expect(d).toMatchObject({ part: "rides", hidden: false });
+      expect(sal.drawAt(w, tick).order).toContain("slide");
+      const p = d!.p;
+      if (tick === incoming.touch) expect(dist3(p, start)).toBeLessThanOrEqual(STEPS.touchMostM);
+      expect(dist3(p, position(sal.body.holds.R as THREE.Object3D))).toBeLessThanOrEqual(STEPS.touchMostM);
+      expect(Math.min(...bones.map(b => dist3(p, position(b))))).toBeLessThanOrEqual(0.06);
+      expect(dist3(p, last)).toBeLessThanOrEqual(STEPS.stepMostM + 1e-6);
+      last = [...p];
+      rides++;
+    };
     while (w.tick < first + 180) {
       if (w.tick === since || w.tick === until) Object.assign(w.men.Sal, {
         action: w.tick === since ? "break a roll" : "idle", variant: 0, actionSince: w.tick,
         actionUntil: w.tick === since ? until : until + 600, args: [], queue: [],
       });
       step();
-      expect(roll.heldBy).toBeNull();
+      if (held) checkHandoff(w.tick - 1); // the tick just stepped by the table
+      else expect(roll.heldBy).toBeNull();
       expect(total()).toEqual([you - paid, pot + paid]);
       for (const t of stacks) if (typeof t.data.mvSince === "number") recordChange(w, t, seen);
+    }
+    if (held) {
+      expect(rides).toBeGreaterThan(0);
+      expect(rides).toBe(incoming!.letGo - incoming!.touch);
+      expect(dist3(last, start)).toBeGreaterThan(0.003);
     }
     expect(seen.size).toBe(worth);
     expect(stacks.map(destinationOf)).toEqual(stacks.map((_, i) => i < worth-paid ? "pile" : "pot"));
