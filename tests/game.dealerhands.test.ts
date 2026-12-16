@@ -12,18 +12,21 @@
 //   (5) the player's own exchange on a tick his hands were held (his step is never held by the game): it is
 //       taken on his tick, and his new cards wait at the table and are dealt with the dealer's "deal the draw"
 //       for him, all five then the game's five.
+// A FOLD OR AN END WHILE HIS NEW CARDS WAIT (the lead's B9315), on made worlds: the waiting exchange is forgotten
+// and nothing is dealt; still in the hand, it is kept until its tick.
 // THE CONTROL: each night again with the wait off (dealerHandsWaitForTest): a step done with his hands, or the
 // player's exchange with nothing waiting, falls under his take or his slide.
 // PRINTED, NOT ASSERTED: how many ticks a step waited, by what and by whose step (seed 2 has none of a man's).
 // NOT READ HERE: his drawn hand, the stamps (tests/talk.dealintake.test.ts reads them), sound. A headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
-import { config } from "../src/core/config";
+import { clockNumbers, config } from "../src/core/config";
 import { emptyWorld, type World } from "../src/core/world";
 import { indexOf } from "../src/game/cards";
 import { DEALER_HANDS_WAIT_MOST_TICKS, DEALER_TAKE_ACTION, dealerHandsBusy, dealerHandsHeld, dealerHandsWaitForTest, needsDealerHands } from "../src/game/dealerhands";
 import { cardId, handOf } from "../src/scenes/table/cards";
 import { TAKE_ACTIONS } from "../src/scenes/table/handsteps";
+import { swapWaiting } from "../src/scenes/table/index";
 import { readTheList } from "../src/sound/testing/listread";
 
 const DEALER = config.game.dealer as "Sal";
@@ -51,7 +54,7 @@ describe("the reader of the dealer's hands", () => {
     w.shop.serve = null;
     expect(dealerHandsHeld(w, DEALER, 630)).toBeNull();
     // the player's exchange waiting at the table holds them, after the take and the slide
-    w.things.waitingSwap = { seat: "You", since: 600, freeAt: null, dealt: null };
+    w.things.waitingSwap = { seat: "You", since: 600, hand: 1, freeAt: null, dealt: null };
     expect(dealerHandsBusy(w, DEALER, 640)).toBeNull();
     expect(dealerHandsHeld(w, DEALER, 640)).toEqual({ by: "swap", since: 600 });
     w.things.waitingSwap = null;
@@ -66,6 +69,42 @@ describe("the reader of the dealer's hands", () => {
     expect(needsDealerHands("Donnie", "draw", DEALER)).toBe(true);
     expect(needsDealerHands("Vince", "draw", DEALER)).toBe(true);
     for (const what of ["ante", "match_keys", "turn", "show"] as const) expect(needsDealerHands("Donnie", what, DEALER)).toBe(false);
+  });
+});
+
+describe("the player's waiting exchange is forgotten when he is no longer in that hand (B9315)", () => {
+  const clock = clockNumbers(config);
+  const seatOf = (o: object) => ({ name: "You", isMan: false, inHand: true, folded: false, cards: [], ...o });
+  const made = (view: object | null) => {
+    const w = emptyWorld(config, 1) as World;
+    w.game.view = view as never;
+    // his hands free and no puppet's "deal the draw": what would deal the new cards two puppet steps on
+    w.things.waitingSwap = { seat: "You", since: 100, hand: 4, freeAt: 100, dealt: null };
+    const cards = w.things.list.length;
+    swapWaiting(w, 100 + 2 * (clock.tickHz / clock.puppetStepHz), clock);
+    return { w, moved: w.things.list.length - cards + w.things.list.filter((t) => t.data.path === true).length };
+  };
+  for (const [name, view] of [
+    ["he folded", { handNumber: 4, nightOver: false, seats: { You: seatOf({ inHand: false, folded: true }) } }],
+    ["another hand is on", { handNumber: 5, nightOver: false, seats: { You: seatOf({}) } }],
+    ["the night is over", { handNumber: 4, nightOver: true, seats: { You: seatOf({}) } }],
+    ["no view", null],
+  ] as const) {
+    it(`${name}: forgotten, nothing dealt`, () => {
+      const m = made(view);
+      expect(m.w.things.waitingSwap).toBeNull();
+      expect(m.moved).toBe(0);
+    });
+  }
+  it("THE CONTROL: still in that hand, the same tick deals (the wait is over) and it is forgotten as dealt", () => {
+    const m = made({ handNumber: 4, nightOver: false, seats: { You: seatOf({}) } });
+    // no card of the game's to deal in this made world: the deal was reached (nothing left waiting), with nothing to move
+    expect(m.w.things.waitingSwap).toBeNull();
+    const still = emptyWorld(config, 1) as World;
+    still.game.view = { handNumber: 4, nightOver: false, seats: { You: seatOf({}) } } as never;
+    still.things.waitingSwap = { seat: "You", since: 100, hand: 4, freeAt: 100, dealt: null };
+    swapWaiting(still, 101, clock);
+    expect(still.things.waitingSwap).toEqual({ seat: "You", since: 100, hand: 4, freeAt: 100, dealt: null });
   });
 });
 
@@ -160,4 +199,59 @@ describe("the game waits for the dealer's hands: night.later, autoplay, five thi
       expect(c.under.length + c.players.length).toBeGreaterThan(0);
     }, 240_000);
   }
+});
+
+// THE PLAYED LEAVE WHILE HIS NEW CARDS WAIT (the lead's B9315). The night is found, not pinned: seed 2 with its
+// five buys is played once; where the player's own exchange waited at the table (told since S, his new cards
+// dealt at D), the same night is played again with the leave pressed at S + 10. Read every tick from the press
+// on: 52 cards, the waiting exchange forgotten from the tick the game has him out of the hand, and no card
+// comes into his hand that was not in it at the press. THE CONTROL is the first play: without the leave the
+// same reader sees his new cards come (so it can see a deal). On a base where no exchange of his waits in this
+// night (no pay-first: the take is over before his draw), the row says so and asserts only that.
+describe("a leave while the player's new cards wait: nothing is dealt to him after it (B9315)", () => {
+  const LEAVE = 'move:{"do":"leave"}';
+  const N = NIGHTS[0];
+  const run = (leaveAt: number | null, from: number, to: number) => {
+    const script = leaveAt === null ? N.script : [...N.script, { tick: leaveAt, presses: [LEAVE] }];
+    const night = startNight({ preset: "night.later", seed: N.seed, mode: "capture", autoplay: true, script } as never);
+    const w = night.engine.world as World;
+    night.engine.step(from - w.tick);
+    const had = new Set(handOf(w.things, "You").map((t) => t.id));
+    const came: string[] = [];
+    const faults: string[] = [];
+    const seen: string[] = [];
+    let out: number | null = null;
+    let waitingAfterOut = 0;
+    while (w.tick < to) {
+      night.engine.step(1);
+      for (const h of w.game.happenings as readonly { kind: string; tick: number }[]) if (h.kind === "player_left" || h.kind === "night_ended" || h.kind === "hand_ended") seen.push(`${h.tick} ${h.kind}`);
+      const seat = w.game.view!.seats.You;
+      if (out === null && (!seat.inHand || seat.folded || w.game.view!.nightOver)) out = w.tick - 1;
+      else if (out !== null && w.things.waitingSwap) waitingAfterOut++;
+      for (const t of handOf(w.things, "You")) if (!had.has(t.id)) { had.add(t.id); came.push(`${w.tick - 1} ${t.id}`); }
+      const cards = w.things.list.filter((t) => t.kind === "card");
+      if (cards.length !== 52 || new Set(cards.map((t) => t.id)).size !== 52) faults.push(`tick ${w.tick}: ${cards.length}`);
+    }
+    return { came, faults, seen, out, waitingAfterOut, waitingAtEnd: w.things.waitingSwap ?? null };
+  };
+  it("seed 2: the leave pressed 10 ticks after his exchange is told", async () => {
+    await readTheList();
+    const p = play(N.seed, N.script, N.to);
+    if (p.swaps.length === 0) {
+      console.log("MEASURED the leave row: no exchange of the player's waited at the table in seed 2 on this base; the row has no night here");
+      expect(p.players).toEqual([]);
+      return;
+    }
+    const { since, dealt } = p.swaps[0];
+    expect(dealt - since).toBeGreaterThan(20);
+    const control = run(null, since + 10, since + 710);
+    const left = run(since + 10, since + 10, since + 710);
+    console.log(`MEASURED the leave row, seed 2: his exchange told ${since}, dealt ${dealt} without a leave; THE CONTROL (no leave) from ${since + 10}: cards come into his hand ${control.came.length} (${control.came.join(", ")}); THE LEAVE pressed ${since + 10}: ${left.seen.join("; ")}; out of the hand at ${left.out}; cards come into his hand ${left.came.length}${left.came.length ? ` (${left.came.join(", ")})` : ""}; ticks a waiting exchange was still kept after it ${left.waitingAfterOut}; card faults ${left.faults.length}`);
+    expect(control.came.length).toBeGreaterThan(0);
+    expect(left.out).not.toBeNull();
+    expect(left.came).toEqual([]);
+    expect(left.waitingAfterOut).toBeLessThanOrEqual(1);
+    expect(left.waitingAtEnd).toBeNull();
+    expect(left.faults).toEqual([]);
+  });
 });
