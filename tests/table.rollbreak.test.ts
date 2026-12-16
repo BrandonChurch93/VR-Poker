@@ -377,7 +377,7 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
   const rollsLeft = (world: World) => { const rolls = world.things.list.filter((t) => t && t.kind === "roll" && t.id.startsWith("roll.You.")); return [rolls.length, rolls.filter((t) => t.where !== "away").length]; };
   const inPiles = (change: readonly Thing[]) => change.filter((t) => t.where === "table" && t.data.path !== true && moneySpotOf(t) === "pile" && t.owner === "You").length;
 
-  it("5. the roll in the player's hand when a payment breaks it, the dealer never in the action (B8953, B8958, B8982): it stays in his hand, held and carried, with the dealer's stamp; when he lets it go himself it falls and lies, is stamped anew and waits where it lies, no hand takes it anew, no lone flight; at the limit of 600 ticks from that stamp it goes alone (printed as the dealer's hand not coming) and is away; the thing in his other hand stays held; the counts are the game's", () => {
+  it("5. the roll in the player's hand when a payment breaks it, the dealer never in the action (B8953, B8958, B8982): it stays in his hand, held and carried, with the dealer's stamp; when he lets it go himself it falls and lies, is stamped anew and waits where it lies, no hand takes it anew, no lone flight; past the limit of 600 ticks from that stamp it still lies and waits, not written alone (B9326: a missing gesture is a fault, red in the played runs, not a pass); the thing in his other hand stays held; the counts are the game's", () => {
     const h = heldBreak();
     const { world, roll, r0, stackAt, stack, F } = h;
     const HIS = 40;
@@ -398,11 +398,16 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     expect(Number(roll.data.handOffLetGo) - F).toBe(HIS + 1);
     expect(Number(roll.data.handOffMissed)).toBe(Number(roll.data.handOffLetGo));
     expect(R).toBeGreaterThan(F + HIS + 1);
-    expect(waitOut - R).toBe(MOST);
-    expect(got.lone.filter((t) => t <= waitOut)).toEqual([]);
-    expect(got.awayFrom).toBeGreaterThan(waitOut);
+    // BEFORE B9326: written alone 600 ticks from the new stamp and away. NOW it waits, to the end of the read
+    // (120 ticks past that limit): the roll not written alone, lying stamped.
+    expect(F + HIS + 90 + MOST + 120).toBeGreaterThan(R + MOST);
+    expect(waitOut).toBeNaN();
+    expect([roll.where, roll.heldBy, roll.data.mvKind, roll.data.mvAgain, roll.data.mvAlone, roll.data.mvSince]).toEqual(["table", null, "roll_in", true, undefined, undefined]);
+    expect(got.lone).toEqual([]);
+    expect(got.awayFrom).toBe(-1);
+    // (Its change was out before his let go, written with no action of the dealer's to come, as before: not held.)
     expect(inPiles(got.change)).toBe(WORTH);
-    expect(rollsLeft(world)).toEqual([1, 0]);
+    expect(rollsLeft(world)).toEqual([1, 1]);
   });
 
   it("5b. the same with the dealer in the action and a giver (B8953: a genuine handoff): the roll is in the player's hand until the dealer's hand's touch tick, then rides that hand and is away after its let go; it moves at most 30 mm on the handoff's tick; no tick has it in no hand; the counts are the game's", () => {
@@ -515,7 +520,7 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
   // his fresh "break a roll" on +704 or never does. The dealer's actions and their ticks are the test's own (the
   // order of his payments is not the table's to change, and is not changed).
   for (const COMES of [true, false] as const) {
-    it(`5g. he lets go +448, the dealer is in another action from +404 to +704 (across the break's 600), ${COMES ? "then begins his fresh action: the change is not written alone, it waits with the roll and comes with that action, after the roll; no lone flight" : "and never begins a fresh one: the roll and its change share ONE limit, 600 ticks from the new stamp, and are written alone on that tick (printed as OPEN, not a pass); nothing waits for ever"}; the counts are the game's`, () => {
+    it(`5g. he lets go +448, the dealer is in another action from +404 to +704 (across the break's 600), ${COMES ? "then begins his fresh action: the change is not written alone, it waits with the roll and comes with that action, after the roll; no lone flight" : "and never begins a fresh one (B9326: 'insist on fresh bounded dealer gesture after a delayed release ... missing action remains RED'): to 1,620 ticks after the let go, past 600 and past 20 s from the new stamp, nothing is written alone; the roll lies where it lay, the change stays in his hand (a missing gesture: a fault, red in the played runs, not a pass; nothing waits for ever"}; the counts are the game's`, () => {
       const h = heldBreak();
       const { world, man, roll, heldAt, F } = h;
       takeAway.push(registerHandSteps(DEALER, inTheBreak));
@@ -527,7 +532,7 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
       let boundsLeft = -1;
       const got = follow(
         h,
-        COMES ? 704 + LEN + 160 : LETS_GO + 120 + MOST + 240,
+        COMES ? 704 + LEN + 160 : LETS_GO + 120 + MOST + 900,
         (stepped) => {
           const u = Math.min(1, Math.max(0, (stepped - F - 7) / 5));
           return { at: [heldAt[0] + 0.1 * u, heldAt[1], heldAt[2]], holds: stepped - F < LETS_GO };
@@ -551,7 +556,7 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
       const letGo2 = BUSY_TO + SWAP;
       const outs = got.change.map((t) => (t.data.mvWaitOut === undefined ? null : Number(t.data.mvWaitOut) - F));
       const rollOut = roll.data.mvWaitOut === undefined ? null : Number(roll.data.mvWaitOut) - F;
-      console.log(`ROLLBREAK 5g (${COMES ? "the fresh action comes +704" : "no fresh action; OPEN, not a pass"}): miss written +${Number(roll.data.handOffMissed) - F}; his let go seen +${Number(roll.data.handOffLetGo) - F}; lies and stamped anew +${R - F}; the break's old limit +${MOST}: two ticks past it ${inHandPastOld} of ${got.change.length} stacks of the change still in the dealer's hand and not written alone, ${boundsLeft} still carry the break's limit; the change written alone: ${outs.map((x) => (x === null ? "no" : `+${x}`)).join(", ")}; the roll written alone: ${rollOut === null ? "no" : `+${rollOut} (${rollOut - (R - F)} ticks after the new stamp)`}; ${COMES ? `the fresh action's touch +${touch2 - F}, let go +${letGo2 - F}; the roll drawn riding from +${got.ridesFrom - F}, away from +${got.awayFrom - F}; ` : `the roll away from +${got.awayFrom - F}; `}the change first lying +${got.changeOutFirst - F}, in his piles ${inPiles(got.change)} of ${got.change.length}; ticks the roll moves with no hand at it ${got.lone.length}; ticks with the counts off ${got.off}`);
+      console.log(`ROLLBREAK 5g (${COMES ? "the fresh action comes +704" : "no fresh action; a missing gesture, NOT a pass"}): miss written +${Number(roll.data.handOffMissed) - F}; his let go seen +${Number(roll.data.handOffLetGo) - F}; lies and stamped anew +${R - F}; the break's old limit +${MOST}: two ticks past it ${inHandPastOld} of ${got.change.length} stacks of the change still in the dealer's hand and not written alone, ${boundsLeft} still carry the break's limit; the change written alone: ${outs.map((x) => (x === null ? "no" : `+${x}`)).join(", ")}; the roll written alone: ${rollOut === null ? "no" : `+${rollOut} (${rollOut - (R - F)} ticks after the new stamp)`}; ${COMES ? `the fresh action's touch +${touch2 - F}, let go +${letGo2 - F}; the roll drawn riding from +${got.ridesFrom - F}, away from +${got.awayFrom - F}; ` : `the roll away from +${got.awayFrom - F}; `}the change first lying +${got.changeOutFirst - F}, in his piles ${inPiles(got.change)} of ${got.change.length}; ticks the roll moves with no hand at it ${got.lone.length}; ticks with the counts off ${got.off}`);
       expect(got.off).toBe(0);
       expect(Number(roll.data.handOffLetGo) - F).toBe(LETS_GO + 1);
       expect(R).toBeGreaterThan(F + LETS_GO + 1);
@@ -569,16 +574,20 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
         expect(got.changeOutFirst).toBeGreaterThan(letGo2);
         expect(noSteps.size).toBe(0);
       } else {
-        // ONE limit for both, 600 ticks from the new stamp: under 1200 from the break.
-        expect(rollOut).toBe(R - F + MOST);
-        expect(outs).toEqual(got.change.map(() => R - F + MOST));
-        expect(R - F + MOST).toBeLessThan(2 * MOST);
-        expect(got.lone.filter((t) => t <= R + MOST)).toEqual([]);
-        expect(got.awayFrom).toBeGreaterThan(R + MOST);
+        // BEFORE B9326: both written alone 600 ticks from the new stamp (+1066), the roll moving 22 ticks with no hand.
+        // NOW neither is written, to the end of the read: past the new stamp's 600 and past its 20 s.
+        expect(F + LETS_GO + 120 + MOST + 900).toBeGreaterThan(R + 1200 + 60);
+        expect(rollOut).toBeNull();
+        expect(outs).toEqual(got.change.map(() => null));
+        expect(got.change.map((t) => [t.where, t.data.mvKind, t.data.mvAgain, t.data.mvFirst, t.data.mvAlone, t.data.mvSince])).toEqual(got.change.map(() => ["man", "change_out", true, R, undefined, undefined]));
+        expect([roll.where, roll.heldBy, roll.data.mvKind, roll.data.mvAgain, roll.data.brokeAt, roll.data.mvAlone, roll.data.mvSince]).toEqual(["table", null, "roll_in", true, F, undefined, undefined]);
+        expect(got.lone).toEqual([]);
+        expect(got.awayFrom).toBe(-1);
+        expect(got.changeOutFirst).toBe(-1);
       }
-      expect(inPiles(got.change)).toBe(WORTH);
+      expect(inPiles(got.change)).toBe(COMES ? WORTH : 0);
       expect(worthOf(moneyOf(world.things, "You"))).toBe(got.want.you);
-      expect(rollsLeft(world)).toEqual([1, 0]);
+      expect(rollsLeft(world)).toEqual(COMES ? [1, 0] : [1, 1]);
     });
   }
 
