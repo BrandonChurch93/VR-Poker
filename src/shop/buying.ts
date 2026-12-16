@@ -72,6 +72,8 @@ export interface PendingServe {
   priceDueSince?: number;
   /** A roll was broken for this price: the change has yet to lie free for his hand (B9264). */
   changeDue?: boolean;
+  /** The ticks its slide was held at the reach's end for a dated step of the game's (`SERVE_STEP_HOLD_MOST_TICKS`); absent when none. */
+  stepHeldTicks?: number;
 }
 
 /** The guard's clock of an order on a tick (B993, 3; B1650, 4): the ticks since its press, less those it stood behind or Sal was kept from it. */
@@ -165,7 +167,7 @@ export interface ServeGate {
    *   busy        his body is in an action the game waits for, or in his break of a roll, to its own end.
    *   rollBroken  the game broke a roll on this tick: change is on its way to the player's pile.
    */
-  readonly handTakes?: { readonly owed: boolean; readonly room: boolean; readonly busy: boolean; readonly rollBroken: boolean };
+  readonly handTakes?: { readonly owed: boolean; readonly room: boolean; readonly busy: boolean; readonly rollBroken: boolean; /** A price owed the dealer has stacks not yet taken, lying or not (B9348). */ readonly priceOwed?: boolean };
   /**
    * HIS HAND AND THIS ORDER (the lead's B9290, Dec 16, 2026: "pair real serve action to order, refuse to make
    * progress without the matching hand"). The uid of the order his body's "serve" is for (the men's own action
@@ -180,7 +182,9 @@ export interface ServeGate {
    * ticks and his body has yet to begin what it ordered); null or absent: none is dated. The slide does not begin
    * in front of a step it cannot end before (the men's puppet lets a step of the game's cut "serve" on any tick):
    * the thing stays under the table, his hand on it, and comes out after the step. A step with no tick yet (the
-   * player's own) holds nothing.
+   * player's own) holds nothing, nor does one that stands past its tick (held by the talk: it has no date), and
+   * all the holds of one order are `SERVE_STEP_HOLD_MOST_TICKS` at the most: then it slides and the game waits
+   * for the slide (src/game/dealerhands.ts), so no order stands under the table for good.
    */
   readonly gameStepDueInTicks?: number | null;
 }
@@ -189,6 +193,8 @@ export interface ServeGate {
 export const SERVE_HAND_COMES_TICKS = 4;
 /** What is left of the reach when his hand comes back to it: the men's own ease into a serve (src/scenes/sal/built/serve.ts, SERVE_LEAN_EASE_TICKS). */
 export const SERVE_REGRIP_TICKS = 16;
+/** The most ticks one order's slide is held at the reach's end for dated steps of the game's: 4 s of ticks. */
+export const SERVE_STEP_HOLD_MOST_TICKS = 240;
 
 export interface ServeStepOutput {
   readonly sounds: ShopSoundHook[];
@@ -494,14 +500,16 @@ export const settleTakingPayment = (
     if (taking.paid) {
       // THE PRICE BEFORE THE REACH (B9264). Paid, and his hand has yet to take the stacks: no reach. It waits by the
       // table's state, never by a count alone: while his body is in a take or a break (no serve in either, B8526,
-      // B9278: an empty row is not a free dealer), while a stack lies free for money owed him or change is still
-      // coming (each for SHOP_WAIT_LIMIT_SECONDS at the most: a price his hand never comes to holds no thing back
-      // for good, it is taken after the slide as before), and then as any order begins: at a gap, the table's
-      // step first. Nothing is asked twice; a night that ends here gives the price back below (it is `paid`).
+      // B9278: an empty row is not a free dealer), while any stack of a price is not yet his (B9348: lying, on its
+      // way as change, or kept from him in the player's hand with a spent roll; no count ends this wait, and no
+      // thing is served with its price not collected), while other money owed him lies free for his hand (for
+      // SHOP_WAIT_LIMIT_SECONDS at the most), and then as any order begins: at a gap, the table's step first.
+      // Nothing is asked twice; a night that ends here gives the price back below (it is `paid`), once.
       const h = gate.handTakes;
       const since = taking.priceDueSince ?? safeTick;
-      if (taking.changeDue && h?.owed) taking.changeDue = false;
-      const comes = h !== undefined && safeTick - since < secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, c) && (h.owed || taking.changeDue === true);
+      const priceLeft = h?.priceOwed === true;
+      if (taking.changeDue && (h?.owed || priceLeft)) taking.changeDue = false;
+      const comes = h !== undefined && (priceLeft || taking.changeDue === true || (h.owed && safeTick - since < secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, c)));
       const kept = h?.busy === true || comes || gate.tableWaitsOnSal === true || gate.level1TalkActive === true || gate.salDealing === true;
       if (!gate.nightOver && safeTick > since && !kept) beginReach();
     } else if (confirmed && gate.nightOver) {
@@ -746,10 +754,11 @@ export const stepServeQueue = (
       // re-grip from its end, so that the slide begins with his hand back under the table. The order is paid and
       // stays the one in hand; the night's end gives its price back as it does for any reach.
       active.phaseSinceTick = safeTick - Math.max(0, Math.min(reached - 1, reachTicks - SERVE_REGRIP_TICKS - 1));
-    } else if (active.phase === "reaching_under" && reached >= reachTicks && typeof gate.gameStepDueInTicks === "number" && gate.gameStepDueInTicks <= slideTicks) {
+    } else if (active.phase === "reaching_under" && reached >= reachTicks && typeof gate.gameStepDueInTicks === "number" && gate.gameStepDueInTicks <= slideTicks && (active.stepHeldTicks ?? 0) < SERVE_STEP_HOLD_MOST_TICKS) {
       // A step of the game's is dated before the slide could end: the thing waits under the table, one tick from
-      // the reach's end, his hand on it.
+      // the reach's end, his hand on it. Counted, so that step after step holds no order for good.
       active.phaseSinceTick = safeTick - (reachTicks - 1);
+      active.stepHeldTicks = (active.stepHeldTicks ?? 0) + 1;
     } else if (active.phase === "reaching_under" && reached >= reachTicks) {
       // The reach runs its own length: the cap was asked before it began (B851, 1).
       active.phase = "sliding";

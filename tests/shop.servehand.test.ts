@@ -27,7 +27,7 @@ import { config } from "../src/core/config";
 import { scriptedSource } from "../src/core/inputs";
 import { emptyWorld, type World } from "../src/core/world";
 import { createShopEngine } from "../src/shop";
-import { SERVE_HAND_COMES_TICKS, SERVE_REGRIP_TICKS, type ServeGate } from "../src/shop/buying";
+import { SERVE_HAND_COMES_TICKS, SERVE_REGRIP_TICKS, SERVE_STEP_HOLD_MOST_TICKS, type ServeGate } from "../src/shop/buying";
 import { computeServeGate } from "../src/shop/system";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -79,6 +79,37 @@ describe("shop.servehand: a night of five things (night.later, seed 2, autoplay;
     expect((w.shop.held ?? []).length + (w.shop.orders ?? []).length, "nothing is left held or in line").toBe(0);
     expect((w.things.owed ?? []).filter((x) => x.kind === "purchase").reduce((n, x) => n + x.stacks, 0), "no price is left owed").toBe(0);
   }, 900000);
+});
+
+describe("shop.servehand: the first night's opening talk, a step of his due behind it (night.first, seed 1987, autoplay)", () => {
+  beforeAll(async () => { await readTheList(); });
+
+  it("two beers pressed on 200 and 230 both lie inside the bound: no thing stands under the table behind a step the talk holds", () => {
+    const PRESSED = [200, 230];
+    /** A bound of state: until both lie, at most 1,800 ticks an order after the last press. */
+    const BOUND = PRESSED[1]! + 2 * 1800;
+    const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true } as Parameters<typeof startNight>[0]);
+    night.setSource(scriptedSource(PRESSED.map((tick) => ({ tick, presses: ["shop.buy:beer"] })) as Parameters<typeof scriptedSource>[0], config));
+    const w = night.engine.world as World;
+    const rows = new Map<string, { reach: number; slide: number | null; lies: number | null; atEnd: number }>();
+    while (w.tick < BOUND && !w.game.over && (w.shop.bought ?? []).length < PRESSED.length) {
+      night.engine.step(1);
+      const serve = w.shop.serve;
+      if (serve) {
+        const row = rows.get(serve.uid) ?? { reach: w.tick, slide: null, lies: null, atEnd: 0 };
+        rows.set(serve.uid, row);
+        if (serve.phase === "reaching_under" && w.tick - serve.since >= REACH - 1) row.atEnd++;
+        if (serve.phase === "sliding" && row.slide === null) row.slide = w.tick;
+      }
+      for (const b of w.shop.bought ?? []) { const row = rows.get(b.uid); if (row && row.lies === null) row.lies = w.tick; }
+    }
+    console.log(`[servehand] night.first seed 1987: ${[...rows].map(([uid, r]) => `${uid} reach ${r.reach}, ${r.atEnd} ticks at the reach's end, slide ${r.slide}, lies ${r.lies}`).join("; ")}; run to ${w.tick}`);
+    expect((w.shop.bought ?? []).map((b) => b.item)).toEqual(["beer", "beer"]);
+    for (const [uid, r] of rows) {
+      expect(r.atEnd, `${uid}: ticks held at the reach's end`).toBeLessThanOrEqual(SERVE_STEP_HOLD_MOST_TICKS + 1);
+      expect(r.lies! - r.reach, `${uid}: from the reach to the thing lying`).toBeLessThanOrEqual(REACH + SLIDE + SERVE_STEP_HOLD_MOST_TICKS + 1);
+    }
+  }, 240_000);
 });
 
 describe("shop.servehand: the shop alone (controls)", () => {
@@ -163,6 +194,35 @@ describe("shop.servehand: the shop alone (controls)", () => {
     for (let due = SLIDE; due >= 0; due--, t++) { step(t, { salServes: order.uid, gameStepDueInTicks: due }); expect(order.phase, `a step due in ${due}`).toBe("reaching_under"); }
     step(t, { salServes: order.uid, gameStepDueInTicks: SLIDE + 1 });
     expect([order.phase, order.phaseSinceTick], "a step farther off than the slide is long holds nothing").toEqual(["sliding", t]);
+  });
+
+  it("step after step dated inside the slide holds one order no longer than the shop's own most: then it slides, and the game waits for the slide", () => {
+    const { order, spends, step } = reaching();
+    let t = 3;
+    for (; t < 2 + REACH; t++) step(t, { salServes: order.uid });
+    const from = t;
+    for (; t < from + SERVE_STEP_HOLD_MOST_TICKS; t++) { step(t, { salServes: order.uid, gameStepDueInTicks: 1 }); expect(order.phase, `held, tick ${t}`).toBe("reaching_under"); }
+    step(t, { salServes: order.uid, gameStepDueInTicks: 1 });
+    expect([order.phase, order.phaseSinceTick, order.stepHeldTicks], "the hold's last tick is its 240th").toEqual(["sliding", from + SERVE_STEP_HOLD_MOST_TICKS, SERVE_STEP_HOLD_MOST_TICKS]);
+    expect(spends).toEqual(["glass"]);
+  });
+
+  it("a step that stands past its tick has no date: the gate names none, and one just come due or just taken is due now", () => {
+    const at = (tick: number, dueTick: number | null, waitingSince: number): ServeGate => {
+      const world: World = emptyWorld(config, config.seed, "capture", "hand.before-draw");
+      world.tick = tick;
+      (world.game as { pending: unknown }).pending = { actor: "Sal", what: "start_hand" };
+      (world.game as { nextStepTick: number | null }).nextStepTick = dueTick;
+      (world.game as { waitingSince: number }).waitingSince = waitingSince;
+      return computeServeGate(world, config);
+    };
+    expect(at(1000, 1050, 0).gameStepDueInTicks, "dated 50 ticks on").toBe(50);
+    expect(at(1000, 1000, 0).gameStepDueInTicks, "due on this tick").toBe(0);
+    expect(at(1000, 997, 0).gameStepDueInTicks, "due 3 ticks ago: his body has yet to follow").toBe(0);
+    expect(at(1000, 996, 0).gameStepDueInTicks, "4 ticks past its tick: held by what has no tick").toBeNull();
+    expect(at(1000, 100, 0).gameStepDueInTicks, "900 ticks past its tick (the opening talk)").toBeNull();
+    expect(at(1000, 100, 998).gameStepDueInTicks, "a step taken 2 ticks ago").toBe(0);
+    expect(at(1000, null, 0).gameStepDueInTicks, "the player's own step, no tick").toBeNull();
   });
 
   it("a slide once begun is never held: his hand away and a step due, it lies on its own tick", () => {
