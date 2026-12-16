@@ -590,6 +590,10 @@ export const makeReach = (
   const tAB = new THREE.Quaternion();
   const release = new THREE.Vector3();
   const shove = new THREE.Vector3();
+  // The wrist also travels as the fingers turn. Keep the width of the
+  // clearance-to-step speed band for rolling the contact under the pad.
+  const padRollM = REACH.stepMostM - OVER.stepM;
+  const finalGripM = (OVER.stepM + REACH.stepMostM) / 2 - padRollM;
   const pot = placeOf("pot").at;
   const reserves = pileSpots(seat).slice(spots.length);
   // Vince needs the extra way round from his far reserve, or on a
@@ -667,6 +671,11 @@ export const makeReach = (
       return;
     }
     gA.lerp(gB, letGo - 1 > touch ? (s - touch) / (letGo - 1 - touch) : 1);
+    // Allow for a free step climbing over a standing stack. Lengthen only
+    // Donnie's final shove from behind, keeping the authored release fixed.
+    if (seat === "Donnie" && s === letGo - 1) {
+      gA.addScaledVector(shove, 1 - finalGripM / REACH.shoveM);
+    }
     // The turn of this step, and the felt under it.
     reachAt(track, s, q, sh.to, tops[q]!, wheres[q] ?? null, grip_, turn);
     grip_.copy(gA);
@@ -1824,6 +1833,11 @@ export const makeReach = (
       out.copy(track.pad.get(grab.fingers[where ? 1 : pile]!)![s]!).sub(grab.grip).multiply(_scale).applyQuaternion(t1).add(g1);
       // The hold is the pad's foot, where it meets the pile: as far under the pad's middle as the pads' lowest point at the touch.
       out.y -= grab.underM;
+      // On the wind-up the stack trails the pad centre by the roll;
+      // the release is still directly under the pad at its original spot.
+      if (seat === "Donnie" && s === letGoStep - 1 && s > touchStep) {
+        out.addScaledVector(shove, -padRollM / REACH.shoveM);
+      }
       return out;
     };
     const pa = new THREE.Vector3();
