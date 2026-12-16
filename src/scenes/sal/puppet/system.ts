@@ -786,15 +786,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
    */
   const standForRoll = (s: ManState, me: string, T: number, world: World, ctx: Ctx, k: number): void => {
     if (me !== "Sal" || s.action !== ROLL_BREAK_ACTION || s.actionSince !== T) return;
+    // IN PLAY TOO (the lead's B8953, Dec 16, 2026: "authorized to stand specifically for an unheld home roll out of
+    // seated reach in play as well, not just when owed; actual grab at the roll, not an automatic flight. Keep
+    // game busyUntil +52 in play"): the game waits the whole break only where money is owed to his hand, as before;
+    // in play it waits its 52 ticks and an order of its waits in his queue to the break's end (`inTake`).
     const owed = (world.things.owed ?? []).some((r) => r.hand === me && r.stacks > 0) || (world.game.happenings as readonly { kind: string }[]).some((e) => e.kind === "money_spent");
-    if (!owed) return;
     const fr = frameOf(me, ctx.config);
     const seat = { at: fr.seat as Vec3, forward: fr.f as Vec3 };
     const args = rollBreakHomeArgs(world.things, seat);
     if (!args) return;
     s.args = args;
     s.actionUntil = T + Math.max(k, Math.floor(FINE.rollTicks / k) * k);
-    s.busyUntil = s.actionUntil;
+    if (owed) s.busyUntil = s.actionUntil;
     if (!hasGiver(me)) bodilessTake = registerHandSteps(me, makeSalRollHomeGiver(ctx.config, seat));
     look(s, "You", T, s.actionUntil - T, world, ctx, k);
   };
