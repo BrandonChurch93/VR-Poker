@@ -25,8 +25,14 @@ const SEED = 1987;
 const HOLD = 40;
 /** The grip point outside the opening: this far from the bowl's axis, metres (the opening is 0.06, the wall 0.064). */
 const OUT_M = 0.08;
-/** Of the twelve closings from outside, the two that took the bowl before this change (MEASURED: the turn that brings the palm to face the wall; at the other five the palm does not face it and nothing is taken): they still do. */
-const OUTSIDE_TOOK: string[] = ["pinch, x +90", "fist, x +90"];
+/**
+ * Of the twelve closings from outside, those that take the bowl. While the bowl was the whole hand's (the generic
+ * fist) they were the two whose palm faces the wall, "pinch, x +90" and "fist, x +90". The bowl is held by its rim
+ * between the pads now (the lead's B8045; tests/hands.bowl-rim.test.ts), so it is taken, as every thing of the pads
+ * is, where the pinch point is within the hands' reach of it: MEASURED Dec 16, 2026, ten of the twelve, the two
+ * of before among them; at x -90 the pinch point is past that reach and nothing is taken.
+ */
+const OUTSIDE_TOOK: string[] = ["pinch, no turn", "pinch, z 180", "pinch, z +90", "pinch, z -90", "pinch, x +90", "fist, no turn", "fist, z 180", "fist, z +90", "fist, z -90", "fist, x +90"];
 
 const s2 = Math.SQRT1_2;
 const TURNS: [string, Quat][] = [["no turn", [0, 0, 0, 1]], ["z 180", [0, 0, 1, 0]], ["z +90", [0, 0, s2, s2]], ["z -90", [0, 0, -s2, s2]], ["x +90", [s2, 0, 0, s2]], ["x -90", [-s2, 0, 0, s2]]];

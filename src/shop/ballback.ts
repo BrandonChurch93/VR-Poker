@@ -47,8 +47,8 @@ export const BALL_CATCH = {
    * inHandUpM the ball was wholly inside the cuff and not seen. His handR lies flat, its top 0.82 m: at handL's
    * numbers the ball hung 30 mm over it. Vince's handR lies flat on the rail, its back 0.846 m over the floor from
    * 90 mm outside the hand's place to 19 mm inside it: at inHandUpM two thirds of the ball were inside his wrist.
-   * The ball lies on the back of the hand now. No arm of theirs moves for it (the men's): world.men's hand places
-   * are the places at rest, and the numbers hold for the men as they sit idle.
+   * These are the catch positions at rest. During the give, the drawing of the
+   * ball and the solve for that hand both use heldBallAt, including on a seek.
    */
   inHandOf: {
     Donnie: { handL: { upM: 0.09, inM: 0.04 }, handR: { upM: 0.06, inM: 0.025 } },
@@ -143,13 +143,15 @@ export interface BallCatch {
   man: string;
   hand: Vec3;
 }
-/** A ball a man has: drawn at `p` from `since` until the table has it in the air again; `hand`: the place of the hand that has it (he gives it back from there). `backTick`: the tick it is given back on, once known. */
+/** A ball caught at `p`. The carry is visual only: it never puts a second ball on
+ * the table, nor does it predict when Donnie will be allowed to let go. */
 export interface BallHeld {
   id: string;
   man: string;
   p: Vec3;
   hand: Vec3;
   since: number;
+  carry?: { from: number; to: number; p: Vec3; how: "roll" | "throw"; side: HandSide };
   backTick?: number;
   /**
    * From `backTick` on: where it leaves him and how fast (the row of world.shop.back, kept here for the drawer and
@@ -180,17 +182,19 @@ export const newBallMemory = (): BallMemory => ({ toCatch: [], catching: [], hel
  */
 export const ballCatchHand = (world: Readonly<World>, man: string, at: unknown): Vec3 | null => {
   if (!BALL_CATCH.men.includes(man) || !finite3(at)) return null;
-  const row = (world.men as unknown as Record<string, { action?: unknown; handL?: unknown; handR?: unknown } | undefined> | undefined)?.[man];
+  const row = (world.men as unknown as Record<string, { action?: unknown; handL?: unknown; handR?: unknown; cards?: string; carried?: { hand: string }[] } | undefined> | undefined)?.[man];
   if (!row || row.action !== "idle") return null;
   let best: Vec3 | null = null;
   let far: number = BALL_CATCH.reachM;
-  for (const hand of [row.handL, row.handR]) {
+  const left = row.cards === "held" || row.carried?.some(c => c.hand === "L") ? null : row.handL;
+  const right = row.carried?.some(c => c.hand === "R") ? null : row.handR;
+  for (const hand of [left, right]) {
     if (!finite3(hand)) continue;
     const d = Math.hypot(hand[0] - at[0], hand[1] - at[1], hand[2] - at[2]);
     if (d <= far) (far = d), (best = [hand[0], hand[1], hand[2]]);
   }
   const own = BALL_CATCH.handOf[man];
-  const his = own === undefined ? undefined : row[own];
+  const his = own === "handR" ? right : own === "handL" ? left : undefined;
   if (best !== null && finite3(his)) return [his[0], his[1], his[2]];
   return best;
 };
@@ -440,6 +444,31 @@ export const ballInHandAt = (man: string, hand: Readonly<Vec3>, side: HandSide =
   return [hand[0] - hand[0] * k, hand[1] + own.upM, hand[2] - hand[2] * k];
 };
 
+/** The same point on the last shop tick in the two drawings. A short lead-in
+ * lets the fingers turn first. A shallow arc clears the piles on the way to
+ * a roll. A throw is held cocked while the speaker finishes. */
+export const carryShare = (h: Readonly<BallHeld>, tick: number): number => {
+  if (h.back) return 1;
+  const c = h.carry;
+  if (!c || tick <= c.from) return 0;
+  if (tick >= c.to) return 1;
+  const t = (tick - c.from) / (c.to - c.from);
+  return t < 0.06 ? t * t / 0.1128 : t > 0.94 ? 1 - (1 - t) ** 2 / 0.1128 : (t - 0.03) / 0.94;
+};
+
+export const heldBallAt = (h: Readonly<BallHeld>, tick: number): Vec3 => {
+  if (h.back && finite3(h.back.p)) return h.back.p;
+  const c = h.carry;
+  if (!c || tick <= c.from) return h.p;
+  if (tick >= c.to) return c.p;
+  const u = carryShare(h, tick);
+  return [
+    h.p[0] + (c.p[0] - h.p[0]) * u,
+    h.p[1] + (c.p[1] - h.p[1]) * u + (c.how === "roll" ? 0.19 : 0.048) * u * (1 - u),
+    h.p[2] + (c.p[2] - h.p[2]) * u,
+  ];
+};
+
 /**
  * One tick of the balls. Reads the world and `mem`; writes only `mem` (mem.held is the list for world.shop.ballHeld).
  * `feltY`, `feltRadius`: the table's own (src/scenes/table/layout.ts, TABLE), handed in by the caller.
@@ -505,6 +534,16 @@ export const ballStep = (
     }
     if (h.backTick !== undefined) continue;
     const held = tick - h.since;
+    if (held > 0 && !h.carry) {
+      // Plan once, not once per drawing. Recheck the real felt at release:
+      // the player may have put something in the way during the wind-up.
+      const roll = h.man === "Vince" && kinds;
+      const { p, how } = ballBackOf(h.man, h.hand, feltY, feltRadius,
+        roll ? feltThingsOf(world, h.id, feltY, feltRadius, roll) : NO_FELT, roll ? roll.inReach : undefined);
+      h.carry = { p, how, side: ballHandSide(world, h.man, h.hand),
+        from: h.since + Math.round(least * (how === "roll" ? 1 / 6 : 1 / 2)), to: h.since + least };
+      changed = true;
+    }
     if (held < least) continue;
     if (h.man === "Donnie" && held < most) {
       if (saysCatchLine(world, h.man, h.since)) {
@@ -539,7 +578,7 @@ const NO_HELD: readonly BallHeld[] = [];
  * this draw (it is written into; the thing in world.things is not); `all` is world.things.list. Returns how many
  * were put in. `most`: the most things the drawer shows.
  */
-export const placeHeldBallsInList = (list: Thing[], held: readonly BallHeld[], all: readonly Thing[] | null | undefined, most: number): number => {
+export const placeHeldBallsInList = (list: Thing[], held: readonly BallHeld[], all: readonly Thing[] | null | undefined, most: number, tick = -Infinity): number => {
   if (held.length === 0 || !Array.isArray(all)) return 0;
   let put = 0;
   for (const row of held) {
@@ -547,7 +586,7 @@ export const placeHeldBallsInList = (list: Thing[], held: readonly BallHeld[], a
     const t = all.find((x) => x && x.id === row.id);
     if (!t || t.where !== "away" || t.kind !== "ball") continue;
     // Given back and not yet the table's: where it leaves him (`back.p`), not where his hand had it.
-    list.push({ ...t, p: row.back && finite3(row.back.p) ? row.back.p : row.p, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
+    list.push({ ...t, p: heldBallAt(row, tick), v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
     put += 1;
   }
   return put;

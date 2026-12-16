@@ -153,8 +153,8 @@ const aimOf = (things: ThingsSlice, row: OwedRow): OwedRow["aim"] => {
   return { thing: top.id, at: [top.p[0], top.p[1], top.p[2]], of: columnFrom(things, top, most(row)).length };
 };
 
-/** Where a taken stack goes, as the move says it: the next place of his pile (a fine), his hold (a price: out of the game there). */
-const landingOf = (things: ThingsSlice, row: OwedRow, n: number): { pile: number; at: [number, number]; yaw: number; y: number } => {
+/** Where a taken stack goes, as the move says it: the next place of his pile (a fine), his hold (a price: out of the game there). Exported for the men (their action's `to`, the same sum as the table's). */
+export const landingOf = (things: ThingsSlice, row: Pick<OwedRow, "to" | "hand">, n: number): { pile: number; at: [number, number]; yaw: number; y: number } => {
   if (row.to === "house") {
     const hold = holdPointOf(row.hand);
     return { pile: -1, at: [hold[0], hold[2]], yaw: 0, y: hold[1] };

@@ -1,0 +1,88 @@
+// MAKES src/scenes/table/fanhold.vince.json, fanhold.donnie.json AND fanhold.sal.json (fanhold.ts): where a man's left hold
+// (`body.holds.L`, the node his fan of cards is drawn from) stands on every step of every performance of his
+// body's file, in the room. The way src/scenes/men/own.tool.ts makes his own things' places.
+//
+//   npx tsx src/scenes/table/fanhold.tool.ts            writes the three files
+//   npx tsx src/scenes/table/fanhold.tool.ts --check    holds the three files against what it makes; exit 1 where one differs
+//
+// The rough tier's body is read: it has the same bones and the same performances as the film's.
+import { readFileSync, writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { seatThree } from "../men/nightwrists.tool";
+import { HOME_PERFORMANCE as SAL_HOME } from "../sal/built/played";
+import { repoPath } from "../sal/built/testing";
+import { readTheList } from "../../sound/testing/listread";
+
+type Man = "Vince" | "Donnie" | "Sal";
+const MEN: readonly Man[] = ["Vince", "Donnie", "Sal"];
+const FILES: Record<Man, string> = { Vince: repoPath("src", "scenes", "table", "fanhold.vince.json"), Donnie: repoPath("src", "scenes", "table", "fanhold.donnie.json"), Sal: repoPath("src", "scenes", "table", "fanhold.sal.json") };
+
+const make = async (): Promise<Record<Man, string>> => {
+  await readTheList();
+  const rough = await seatThree("rough", false);
+  const out = {} as Record<Man, string>;
+  try {
+    for (const man of MEN) {
+      const r = rough.men[man] as unknown as { root: THREE.Object3D; body: { holds: { L: THREE.Object3D } }; pose(name: string, step: number): void; clips: ReadonlyMap<string, { steps: number }> };
+      const hold = r.body.holds.L;
+      const p = new THREE.Vector3();
+      const q = new THREE.Quaternion();
+      let was: THREE.Quaternion | null = null;
+      const row = (): number[] => {
+        r.root.updateMatrixWorld(true);
+        hold.getWorldPosition(p);
+        hold.getWorldQuaternion(q);
+        // (one side of the turn's two numberings all through, so that rows can be laid on each other)
+        if (was && was.dot(q) < 0) q.set(-q.x, -q.y, -q.z, -q.w);
+        was = q.clone();
+        const r5 = (v: number): number => Math.round(v * 100000) / 100000;
+        const place = [Math.round(p.x * 10000) / 10, Math.round(p.y * 10000) / 10, Math.round(p.z * 10000) / 10];
+        // (Sal's fan is laid from his hold's place alone: cards.ts, `salFanHoldAt`)
+        return man === "Sal" ? place : [...place, r5(q.x), r5(q.y), r5(q.z), r5(q.w)];
+      };
+      // His home: the first step of his idle at the table, the pose he is drawn in where nothing of his plays
+      // (drawn.ts, `book.home`; Sal's HOME_PERFORMANCE).
+      const homeName = man === "Sal" ? SAL_HOME : `${man.toLowerCase()}.action.idle-at-the-table.1`;
+      if (!r.clips.has(homeName)) throw new Error(`${man}: no performance ${homeName}`);
+      r.pose(homeName, 0);
+      const home = row();
+      const clips: Record<string, number[][]> = {};
+      for (const name of [...r.clips.keys()].sort()) {
+        const steps = (r.clips.get(name) as { steps: number }).steps;
+        if (!(steps > 0)) throw new Error(`${name}: no count of steps`);
+        clips[name] = [];
+        for (let s = 0; s < steps; s += 1) {
+          r.pose(name, s);
+          clips[name]!.push(row());
+        }
+      }
+      r.pose(homeName, 0);
+      const head = `{\n  "//": "Made by src/scenes/table/fanhold.tool.ts; not typed by hand. ${man}'s left hold (the node his fan of cards is drawn from) on every step of every performance: x y z in millimetres of the room${man === "Sal" ? "" : ", then its turn x y z w"} (src/scenes/table/fanhold.ts).",\n  "home": ${JSON.stringify(home)},\n  "clips": {\n`;
+      out[man] = head + Object.entries(clips).map(([name, rows]) => `    ${JSON.stringify(name)}: ${JSON.stringify(rows)}`).join(",\n") + "\n  }\n}\n";
+    }
+  } finally {
+    rough.leave();
+  }
+  return out;
+};
+
+const main = async (): Promise<void> => {
+  const made = await make();
+  const check = process.argv.includes("--check");
+  let differs = 0;
+  for (const man of MEN) {
+    if (check) {
+      let now = "";
+      try { now = readFileSync(FILES[man], "utf8"); } catch { now = ""; }
+      const same = now === made[man];
+      if (!same) differs += 1;
+      console.log(`${man}: ${FILES[man]} ${same ? "is what the tool makes" : "DIFFERS from what the tool makes"}`);
+    } else {
+      writeFileSync(FILES[man], made[man]);
+      const t = JSON.parse(made[man]) as { home: number[]; clips: Record<string, number[][]> };
+      console.log(`${man}: wrote ${FILES[man]}, ${made[man].length} bytes, ${Object.keys(t.clips).length} performances; home ${JSON.stringify(t.home)}`);
+    }
+  }
+  if (differs > 0) process.exit(1);
+};
+void main();

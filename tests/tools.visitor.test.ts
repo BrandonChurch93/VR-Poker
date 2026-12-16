@@ -2,7 +2,7 @@
 // page's own state. kit/09-QA-GAUNTLET.md, row 3: "One whole hand by mouse hands".
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper of the tools
-import { planOf, takenOf, cuesOf, cueLines, cueThingOf, CUE_THINGS, looseStacks, insideBox, pixelOf, moneyHeld, MOVES, SWAP_SLOTS, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "../tools/lib/visitor-plan.mjs";
+import { planOf, takenOf, cuesOf, cueLines, cueThingOf, CUE_THINGS, looseStacks, insideBox, pixelOf, moneyHeld, againFaults, nightsKept, MOVES, SWAP_SLOTS, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "../tools/lib/visitor-plan.mjs";
 import { LINE } from "../src/scenes/table/layout";
 
 const R = LINE.radius;
@@ -171,5 +171,30 @@ describe("the cues a visitor was given", () => {
     expect(lines[0]).toContain("no line of block E2 began before it");
     expect(lines[0]).toContain('A1.02 Sal "Ante up."');
     expect(lines[3]).toBe("draw: NOT MEASURED, the game did not ask for it in this visit");
+  });
+});
+
+describe("a visitor who comes back (tools/visitor.mjs --again)", () => {
+  const kept = JSON.stringify({ version: 1, nightsPlayed: 1, lastNightBust: false, heard: [] });
+  const line = { lineId: "E3.01", moment: "E3.m01", speaker: "Sal", tick: 40 };
+  const good = { sitShown: true, seated: true, night: 2, firstLine: line };
+
+  it("reads the count of nights from what the page kept", () => {
+    expect(nightsKept(kept)).toBe(1);
+    expect(nightsKept("{not a memory")).toBeNull();
+    expect(nightsKept(null)).toBeNull();
+  });
+
+  it("has no fault when the night sat at is the one after the nights kept, in the same page and on the page loaded anew", () => {
+    expect(againFaults({ kept, sat: good, keptAtReload: kept, reloaded: good })).toEqual([]);
+  });
+
+  it("names each thing that is wrong", () => {
+    expect(againFaults({ kept: null, sat: good, keptAtReload: null, reloaded: good })[0]).toContain("kept no count of nights");
+    expect(againFaults({ kept, sat: { ...good, night: 1 }, keptAtReload: kept, reloaded: good })).toEqual(["in the same page: night 1, where 1 nights were kept and the next is 2"]);
+    expect(againFaults({ kept, sat: { ...good, sitShown: false }, keptAtReload: kept, reloaded: good })).toEqual(['in the same page: no "Sit down" to press']);
+    expect(againFaults({ kept, sat: good, keptAtReload: kept, reloaded: { ...good, seated: false } })).toEqual(['on the page loaded anew: "Sit down" was pressed and nobody was seated']);
+    expect(againFaults({ kept, sat: { ...good, firstLine: null }, keptAtReload: kept, reloaded: good })).toEqual(["in the same page: seated, and no line began"]);
+    expect(againFaults({ kept, sat: good, keptAtReload: null, reloaded: { ...good, night: 1 } })).toEqual(["loaded anew, the page held no nights where 1 were kept"]);
   });
 });

@@ -60,6 +60,7 @@ const KIND_WORDS: Record<string, string> = {
   "cards.floor": "a card of the player's lands on the floor",
   "lean.back": "the player leans back",
   "look.pink_light": "the player looks at the pink light",
+  "look.pink_light.end": "the player looks away from the pink light",
   "cigar.light": "the player lights a cigar",
 };
 

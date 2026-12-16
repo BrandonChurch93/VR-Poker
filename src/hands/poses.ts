@@ -48,8 +48,15 @@ export const sideTurn = (side: HandSide, c: ShowcaseConfig, target: Vec3): Quat 
   return qFacing(h, palm);
 };
 /** The turn a grip reaches and carries with. */
-const turnFor = (grip: Grip, side: HandSide, c: ShowcaseConfig, target: Vec3, palm: "down" | "up" = "down"): Quat =>
-  grip.reach === "side" ? sideTurn(side, c, target) : reachTurn(side, c, target, palm);
+const turnFor = (grip: Grip, side: HandSide, c: ShowcaseConfig, target: Vec3, palm: "down" | "up" = "down"): Quat => {
+  const q = grip.reach === "side" ? sideTurn(side, c, target) : reachTurn(side, c, target, palm);
+  if (!grip.upright) return q;
+  // a thing that stands in its grip (the bowl by its rim): the wrist is turned by the shortest way that brings the
+  // thing's own up to the room's, so the hand comes to it as it stands and carries it standing
+  const up = norm(rot(q, rot(grip.thingInHand.q, [0, 1, 0])));
+  const axis = cross(up, [0, 1, 0]);
+  return len(axis) < 1e-9 ? q : qMul(qAxis(norm(axis), Math.acos(Math.max(-1, Math.min(1, up[1])))), q);
+};
 /** The wrist place that puts a point of the hand's frame on a point of the room. */
 export const wristFor = (q: Quat, local: Vec3, room: Vec3): Vec3 => sub(room, rot(q, local));
 

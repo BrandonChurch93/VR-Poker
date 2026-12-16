@@ -280,6 +280,9 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   "cigar.cut",
   "cigar.light",
   "lighter.open",
+  // The lighter flicked in the extinguisher's blast (Dec 16, 2026; src/shop/items.ts and the lead's line of
+  // src/shop/engine.ts; tests/sound.lightermiss.test.ts).
+  "lighter.miss",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 

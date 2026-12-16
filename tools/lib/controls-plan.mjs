@@ -1,21 +1,25 @@
 // The acts of tools/controls.mjs (the lead's B8057): what a visitor does to a thing with the mouse hands alone,
 // and the words of its record. Each act has a name, the control it uses in plain words, the rows of the script
 // that wait on such an act (`wanted`: the talk's event names of kit rows B8 to C15 and E5, as read from
-// script/lines.json's moments), and `run(hand)`, which uses only the real pointer and the keys of
+// script/lines.json's moments; none for an act kept for its picture of the grip, which then has a `shot`), and `run(hand)`, which uses only the real pointer and the keys of
 // src/hands/mouse-keys.json through the helper `hand` of tools/controls.mjs. `run` gives what it measured.
 // Pure but for `run`: `linesOf` is tested in tests/tools.controls.test.ts.
 
 const rise = (from, to) => (from && to ? Math.round((to.p[1] - from.p[1]) * 1000) / 1000 : null);
 
 /** Takes a thing, lifts it by the wheel, turns it once with F, waits, and puts it back where it was. */
-const liftAndBack = (id, { notches = 6, turns = 0, waitSeconds = 1.5, shot = "" } = {}) => async (hand) => {
+const liftAndBack = (id, { notches = 6, turns = 0, waitSeconds = 1.5, shot = "", other = false } = {}) => async (hand) => {
   const was = await hand.thing(id);
   if (!was) return { thing: id, took: false, why: "the thing is not on the table" };
+  // `other`: Tab gives the mouse to the other hand first, and back when the thing lies again
+  if (other) await hand.key("Tab");
   const g = await hand.grab(id);
   if (!g.took) {
     await hand.letGo();
+    if (other) await hand.key("Tab");
     return { thing: id, took: false, holds: g.holds };
   }
+  const by = g.holds[0] === id ? "left" : g.holds[1] === id ? "right" : null;
   await hand.wheel(notches);
   for (let i = 0; i < turns; i++) await hand.key("KeyF");
   await hand.step(hand.ticksOf(waitSeconds));
@@ -25,7 +29,8 @@ const liftAndBack = (id, { notches = 6, turns = 0, waitSeconds = 1.5, shot = "" 
   for (let i = 0; i < turns; i++) await hand.key("KeyF");
   await hand.wheel(-notches);
   await hand.putAt(was.p[0], was.p[2]);
-  return { thing: id, took: true, roseM: rise(was, high), turns };
+  if (other) await hand.key("Tab");
+  return { thing: id, took: true, by, roseM: rise(was, high), turns };
 };
 
 export const ACTS = [
@@ -166,6 +171,24 @@ export const ACTS = [
     run: liftAndBack("ranking_card", { notches: 0, turns: 1, waitSeconds: 2, shot: "ranking-read.held" }),
   },
   {
+    name: "ranking-read-other",
+    control: "Tab to the other hand, press on the worn card of hands, F turns its face to the eyes, hold (a picture), F, put it back, Tab",
+    wanted: ["ranking_card.pickup"],
+    run: liftAndBack("ranking_card", { notches: 0, turns: 1, waitSeconds: 2, shot: "ranking-read-other.held", other: true }),
+  },
+  {
+    name: "house-read",
+    control: "press on the house card, F turns its face to the eyes, hold (a picture of it held), F, put it back",
+    wanted: [],
+    run: liftAndBack("house_card", { notches: 0, turns: 1, waitSeconds: 2, shot: "house-read.held" }),
+  },
+  {
+    name: "house-read-other",
+    control: "Tab to the other hand, press on the house card, F turns its face to the eyes, hold (a picture), F, put it back, Tab",
+    wanted: [],
+    run: liftAndBack("house_card", { notches: 0, turns: 1, waitSeconds: 2, shot: "house-read-other.held", other: true }),
+  },
+  {
     name: "mans-glass",
     control: "press on Vince's glass, wheel up, hold, put it back",
     wanted: ["hands.grab.glass.vince"],
@@ -245,7 +268,7 @@ export const linesOf = (row) => {
     : row.thing === undefined
       ? Object.entries(row).filter(([k]) => ["helpOpened", "helpClosed", "helpClosedByAnHFiveSecondsLater", "watchUpAtTheEnd", "turned"].includes(k)).map(([k, v]) => `${k} ${v}`).join(", ")
       : row.took
-        ? `the hand took ${row.thing}${typeof row.roseM === "number" ? `, it rose ${row.roseM.toFixed(3)} m` : ""}`
+        ? `the ${row.by ? `${row.by} ` : ""}hand took ${row.thing}${typeof row.roseM === "number" ? `, it rose ${row.roseM.toFixed(3)} m` : ""}`
         : `a press on ${row.thing} did not take it${row.why ? ` (${row.why})` : ""}`;
   return [
     `${row.name}: ${row.control}. Ticks ${row.fromTick} to ${row.toTick}. MEASURED: ${took}.`,
@@ -254,6 +277,6 @@ export const linesOf = (row) => {
     `  the game heard of the player: ${names(h.game.filter((r) => !NOT_THE_PLAYERS.includes(r.kind)), (r) => [r.kind, r.name, r.man].filter(Boolean).join(" ")) || "nothing"}`,
     `  the hands' reader: ${names([...h.moves.map((m) => `move ${m.do ?? m.kind ?? JSON.stringify(m)}`), ...h.presses.map((p) => `press ${p.press}`)], (x) => x) || "nothing"}`,
     `  lines that began: ${names(h.lines, (r) => `${r.lineId}${r.momentId ? ` (${r.momentId})` : ""}`) || "none"}`,
-    `  the script waits on: ${row.wanted.join(", ")}`,
+    `  the script waits on: ${row.wanted.length ? row.wanted.join(", ") : "no row (a picture of the grip only)"}`,
   ];
 };

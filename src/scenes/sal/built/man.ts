@@ -27,7 +27,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
-import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
+import { actFor, drawnStepOf, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -746,6 +746,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     const clip = clips.get(name);
     if (!clip) return;
+    // The two short arm strokes in the ball recoil use most of their
+    // distance in their first key. Borrow from the still keys either side,
+    // without changing the action clock, its endpoints or the hold.
+    if (name === "sal.answer.use.ball.hit.sal.1") {
+      if (step === 6) step = 6.31;
+      else if (step === 7) step = 6.95;
+      else if (step === 8) step = 7.8;
+      else if (step === 15) step = 15.46;
+      else if (step === 16) step = 15.92;
+      else if (step === 17) step = 16.76;
+    }
     const safeStep = Number.isFinite(step) ? Math.min(Math.max(step, 0), clip.steps - 1) : 0;
     const lo = Math.floor(safeStep);
     const frac = safeStep - lo;
@@ -1100,7 +1111,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // (a slice made by hand, an old take) is read by the rule above.
     const given = b.span !== undefined && Number.isFinite(b.span) && b.span > 0 ? b.span : Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2);
     const kEff = stepTicksOf(prevName, given, k);
-    const rawStep = Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff);
+    const rawStep = drawnStepOf(prevName, Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff));
     const step = Number.isFinite(rawStep) ? Math.max(0, Math.min(maxStep, rawStep)) : 0;
     return { name: prevName, step, as: "PLAYS" };
   };

@@ -56,9 +56,15 @@ describe("the line ids (for the address's `line` and the review menu)", () => {
 });
 
 describe("the talk's own system (src/talk/system.ts)", () => {
-  test("a night in the engine with this system is the night on paper, line for line, and world.talk holds it tick by tick", () => {
+  test("without men, a night in the engine with this system is the night on paper, line for line, and world.talk holds it tick by tick", () => {
     const seed = 2;
-    const { engine, world, game, join } = night(seed);
+    const join = talkJoin({});
+    const game = gameSystem({ hook: join.hook });
+    const systems = makeSystems()
+      .systems.filter((s) => s.slot !== "men")
+      .map((s) => (s.name === "game" ? game : s.slot === "talk" ? join.system : s));
+    const engine = createEngine({ seed, mode: "capture", preset: "night.first", config, systems, autoplay: true });
+    const world = engine.world;
     const started: SpokenLine[] = [];
     let ticks = 0;
     while (!world.game.over && ticks++ < 400000) {
@@ -66,11 +72,9 @@ describe("the talk's own system (src/talk/system.ts)", () => {
       const tick = world.tick - 1;
       for (const line of world.talk.started) {
         started.push(line);
-        // A line starts on its own tick and is being said from then on.
         expect(line.startTick).toBeLessThanOrEqual(tick);
         expect(world.talk.speaking).toContain(line);
       }
-      // Nothing that is over or cut off is still listed as being said, and nothing listed as coming has begun.
       for (const line of world.talk.speaking) expect(line.endTick).toBeGreaterThan(tick);
       for (const line of world.talk.coming) expect(line.startTick).toBeGreaterThan(tick);
     }
@@ -80,12 +84,81 @@ describe("the talk's own system (src/talk/system.ts)", () => {
     expect(inEngine).toEqual(paper.map((e) => [e.line.lineId, e.line.speaker, e.line.startTick]));
     expect(world.talk.said).toBe(paper.length);
     expect(started.length).toBe(paper.length);
-    // The same lines, as a set of (id, speaker, start tick): world.talk holds what the talk answered with.
     const key = (id: string, who: string, at: number | undefined) => `${id}|${who}|${at}`;
     expect(started.map((l) => key(l.lineId, l.speaker, l.startTick)).sort()).toEqual(paper.map((e) => key(e.line.lineId, e.line.speaker, e.line.startTick)).sort());
-    // Every length is the silent length: no `lineSeconds` was given.
     for (const l of started) expect(l.endTick - l.startTick).toBe(silentTicks(l.lineId));
-    // The memory for the next night is written when the night is over.
+    expect(world.talk.memory.nightsPlayed).toBe(1);
+    expect(world.talk.memory).toEqual(join.talk()!.memory());
+  });
+
+  test("with men in the full engine, every extra wait has a physical cause, ready steps are not held extra, order and speakers match paper, and world.talk holds tick by tick", () => {
+    const seed = 2;
+    const join = talkJoin({});
+    let talkBlockedOnTick = -1;
+    const game = gameSystem({
+      hook: (w, ctx) => {
+        const inner = join.hook(w, ctx);
+        if (!inner || typeof inner === "function") return inner;
+        return {
+          ...inner,
+          mayMove: (seat, tick, v) => {
+            const ok = inner.mayMove ? inner.mayMove(seat, tick, v) : true;
+            if (!ok) talkBlockedOnTick = tick;
+            return ok;
+          },
+        };
+      },
+    });
+    const systems = makeSystems().systems.map((s) => (s.name === "game" ? game : s.slot === "talk" ? join.system : s));
+    const engine = createEngine({ seed, mode: "capture", preset: "night.first", config, systems, autoplay: true });
+    const world = engine.world;
+    const started: SpokenLine[] = [];
+    let heldByPhysicalPush = 0;
+    let lastPushBusy: number | null = null;
+    const potReadyChecks: Array<{ tick: number; busyUntil: number }> = [];
+    let ticks = 0;
+    while (!world.game.over && ticks++ < 400000) {
+      const preTick = world.tick;
+      const due = world.game.nextStepTick;
+      const salAct = world.men.Sal.action;
+      const salBusy = world.men.Sal.busyUntil;
+      if (salAct === "push the pot" && salBusy !== null) lastPushBusy = salBusy;
+      engine.step(1);
+      const tick = world.tick - 1;
+      if (world.game.happenings.some((e) => e.kind === "hand_ended")) {
+        if (lastPushBusy !== null && due != null && lastPushBusy > due) {
+          potReadyChecks.push({ tick, busyUntil: lastPushBusy });
+          expect(tick).toBe(lastPushBusy);
+        }
+        lastPushBusy = null;
+      }
+      if (due != null && preTick >= due && world.game.nextStepTick === due && world.game.happenings.length === 0) {
+        if (talkBlockedOnTick !== preTick) {
+          expect(salAct).toBe("push the pot");
+          expect(salBusy).not.toBeNull();
+          expect(preTick).toBeLessThan(salBusy!);
+          heldByPhysicalPush++;
+        }
+      }
+      for (const line of world.talk.started) {
+        started.push(line);
+        expect(line.startTick).toBeLessThanOrEqual(tick);
+        expect(world.talk.speaking).toContain(line);
+      }
+      for (const line of world.talk.speaking) expect(line.endTick).toBeGreaterThan(tick);
+      for (const line of world.talk.coming) expect(line.startTick).toBeGreaterThan(tick);
+    }
+    expect(world.game.over).toBe(true);
+    expect(heldByPhysicalPush).toBeGreaterThan(0);
+    expect(potReadyChecks.length).toBeGreaterThan(0);
+    const paper = runNight({ seed, hook: nightHook(seed) }).events.filter((e) => e.kind === "line_said") as unknown as { line: { lineId: string; speaker: string; startTick?: number } }[];
+    const engineLines = game.night()!.events.filter((e) => e.kind === "line_said") as unknown as typeof paper;
+    expect(engineLines.map((e) => [e.line.lineId, e.line.speaker])).toEqual(paper.map((e) => [e.line.lineId, e.line.speaker]));
+    expect(world.talk.said).toBe(paper.length);
+    expect(started.length).toBe(paper.length);
+    const key = (id: string, who: string, at: number | undefined) => `${id}|${who}|${at}`;
+    expect(started.map((l) => key(l.lineId, l.speaker, l.startTick)).sort()).toEqual(engineLines.map((e) => key(e.line.lineId, e.line.speaker, e.line.startTick)).sort());
+    for (const l of started) expect(l.endTick - l.startTick).toBe(silentTicks(l.lineId));
     expect(world.talk.memory.nightsPlayed).toBe(1);
     expect(world.talk.memory).toEqual(join.talk()!.memory());
   });

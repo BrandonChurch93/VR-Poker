@@ -28,6 +28,7 @@ import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { buildPrintPictures } from "./printpicture3d";
+import { buildBoomDoor } from "./boomdoor3d";
 import { buildBoomKeys } from "./boomkeys3d";
 import { buildUsesFx } from "./uses3d";
 import { placeRocketInList, shopRocketOf } from "./rocket";
@@ -2332,6 +2333,8 @@ export const buildShopScene = (
     printPicture: (row: string) => printPictures.px(row),
     /** The boombox's keys as drawn in the frame last drawn: each boombox shown and its keys down (src/shop/boomkeys3d.ts). */
     boomKeys: () => boomKeys.last(),
+    /** The boombox's tape door as drawn in the frame last drawn: each boombox shown and how far open (src/shop/boomdoor3d.ts). */
+    boomDoor: () => boomDoor.last(),
     /** What the other used things showed in the frame last drawn (src/shop/uses.ts): what was counted, and every piece by its name. */
     uses: () => ({ shown: { ...usesFx.last() }, pieces: usesFx.pieces().map((p) => ({ name: p.name, at: [p.at[0], p.at[1], p.at[2]], size: p.size, alpha: p.alpha })) }),
     /** The thing of the serve that is sliding in the frame last drawn, as the table has it in world.things. Null when none slides or the table has made none. */
@@ -2542,7 +2545,7 @@ export const buildShopScene = (
     // A dart a man caught is drawn where he caught it while he holds it (src/shop/stuck.ts, DartHeld).
     placeDartsHeldInList(list, dartsHeldOf(world), lastThings);
     // A ball a man caught is drawn in his hand until he gives it back (src/shop/ballback.ts).
-    placeHeldBallsInList(list, heldBallsOf(world), lastThings, MAX_DRAWN_THINGS);
+    placeHeldBallsInList(list, heldBallsOf(world), lastThings, MAX_DRAWN_THINGS, world.tick - 1);
     // A thing Vince took is drawn on its way to his hand and at its rest by him until he gives it back (src/shop/kept.ts).
     placeKeptInList(list, vinceKeptOf(world), lastThings, world.tick - 1, MAX_DRAWN_THINGS);
     // A print slides out of the camera before it lies where the table has it (src/shop/printout.ts).
@@ -2606,6 +2609,8 @@ export const buildShopScene = (
   const usesFx = buildUsesFx(group, flareFx.pictures, cfg);
   // The boombox's three keys on its top bar (src/shop/boomkeys.ts): one shape for each boombox in the room.
   const boomKeys = buildBoomKeys(group);
+  // Its tape door, shut or open with the tape in it (src/shop/boomdoor.ts): one shape for each boombox in the room.
+  const boomDoor = buildBoomDoor(group);
 
   return {
     group,
@@ -2662,6 +2667,7 @@ export const buildShopScene = (
         usesFx.draw(world, _frame);
       }
       boomKeys.draw(world);
+      boomDoor.draw(world);
 
       const hc = benchOverride?.cardPose
         ? null
@@ -2812,6 +2818,7 @@ export const buildShopScene = (
       printPictures.dispose();
       usesFx.dispose();
       boomKeys.dispose();
+      boomDoor.dispose();
       roughTable.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);

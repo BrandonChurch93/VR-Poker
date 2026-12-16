@@ -122,15 +122,19 @@ const play = (n: ReturnType<typeof nightByHands>, ticks: number, thing: string |
   const tableRows: string[] = [];
   let held = 0;
   let heldBack = 0;
+  const when: string[] = [];
+  let seen = eventsBefore;
   for (let i = 0; i < ticks; i++) {
     night.engine.step(1);
+    const all = night.set.shop.dispatchedEvents();
+    for (; seen < all.length; seen++) when.push(`${all[seen]!.event} on tick ${world.tick}`);
     if (thing !== null && world.hands[hand].holds === thing) held++;
     if ((world.hands as unknown as { more?: Record<HandSide, { blocked?: boolean }> }).more?.[hand]?.blocked) heldBack++;
     for (const h of world.things.happened) if (h.id === thing && h.what !== "spill") tableRows.push(`${h.what} on ${h.on}`);
     for (const p of world.hands.presses) if (p.startsWith("shop.use:") || p.startsWith("shop.hands:")) presses.push(p);
   }
   const events = night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => e.event);
-  return { heard: [...presses, ...events], held, heldBack, tableRows: [...new Set(tableRows)] };
+  return { heard: [...presses, ...events], held, heldBack, tableRows: [...new Set(tableRows)], when };
 };
 
 /**
@@ -217,7 +221,7 @@ const pastDonniesMustache = (world: World, p: readonly number[]): number => {
 };
 
 /** Buys the thing by the card's own press, waits until it lies still, and has the left hand take it and toss it at Vince. */
-const boughtThrownAtVince = (item: string) => {
+const boughtThrownAt = (item: string, man: Man) => {
   const n = nightByHands(`shop.buy:${item}`);
   const { night, world, hands } = n;
   const before = new Set(world.things.list.map((t) => t.id));
@@ -228,13 +232,15 @@ const boughtThrownAtVince = (item: string) => {
     if (t && t.asleep) id = t.id;
   }
   expect(id, `the ${item} was not served in 2,400 ticks`).not.toBeNull();
+  const still = world.tick;
   night.engine.step(120);
-  const eyes = eyesOf(world, "Vince");
+  const eyes = eyesOf(world, man);
   const steps: ScriptStep[] = [{ do: "take", hand: "left", thing: id! }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }];
   hands.add(steps);
   const got = play(n, 480, id, "left");
-  return { ...got, shop: world.shop, ended: endedOf(world, id!) };
+  return { ...got, shop: world.shop, ended: endedOf(world, id!), route: `ROUTE ${item} thrown at ${man}: Buy pressed on tick 31, it lay still on ${still}, the take asked on ${still + 120}, ${got.when.filter((w) => onAMan(w)).join(", ") || "nothing heard"}` };
 };
+const boughtThrownAtVince = (item: string) => boughtThrownAt(item, "Vince");
 /** The room's own thing, taken by the left hand and tossed at the man. */
 const roomsThrownAt = (thing: string, man: Man) => {
   const n = nightByHands(null);
@@ -279,6 +285,7 @@ describe("each of the eighteen things, bought, taken in the hand and thrown at V
   ];
   it.each(heard)("%s: the shop raises %s once", (item, event) => {
     const got = boughtThrownAtVince(item);
+    console.log(got.route);
     expect(got.tableRows, `the table wrote no hit on Vince for the ${item}; the hand held it ${got.held} ticks`).toContain("hit on Vince");
     // One throw is one act: the hand that follows the thing through to him raises nothing more.
     expect(got.heard.filter(onAMan), `the shop heard of the ${item} thrown at Vince: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
@@ -288,6 +295,7 @@ describe("each of the eighteen things, bought, taken in the hand and thrown at V
 
   const isHeard = (item: string, event: string) => {
     const got = boughtThrownAtVince(item);
+    console.log(got.route);
     expect(got.heard, `the shop did not hear the ${item} thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}; the shop heard: ${got.heard.join(", ") || "nothing"}`).toContain(event);
   };
   // Met with the hands' 64e26756 (a scripted take of a thing that stands), on the join 0d0d8acf: the two rows passed
@@ -1318,6 +1326,101 @@ describe("a held thing at Sal is at his head as drawn (src/shop/hears.ts, manAt;
   });
 });
 
+describe("the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: \"test through the held can on Donnie and blast on Donnie\"; script G4.m02, G4.m16)", () => {
+  /**
+   * The thing bought, taken by the left hand, led to a forearm short of Donnie's face on the line from the player's
+   * own head (the place of the rows at Vince above, at his layout eyes) and worked there: the index finger closed
+   * twice, the hand turned over. Read: every event of the shop's, and how near the thing came to his head as drawn.
+   */
+  const workedAt = (item: string, man: Man) => {
+    const n = nightByHands(`shop.buy:${item}`);
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, `the ${item} was not served in 2,400 ticks`).not.toBeNull();
+    const still = world.tick;
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    const taken = play(n, 150, id, "left");
+    const when: string[] = [...taken.when];
+    // The aim is read when he sits at rest (the rows at Sal below say why), and the hand stays where it was led.
+    let waited = 0;
+    while (world.men[man].action !== "idle" && waited < 600) {
+      play(n, 1, id, "left");
+      waited++;
+    }
+    const eyes = eyesOf(world, man);
+    const head = world.hands.head.p;
+    const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
+    const short: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+    // The clippers and the tonic are worked on his head: at the top of his head as drawn (the rows at Vince above).
+    const led = world.tick;
+    n.leadAndWork("left", item === "clippers" || item === "tonic" ? onDrawnHead(world, man, [0, 0, 0], "top", 0) : short, 40, 90);
+    const heard: string[] = [...taken.heard];
+    let held = 0;
+    let nearDrawn = Infinity;
+    for (let i = 0; i < 300; i++) {
+      const got = play(n, 1, id, "left");
+      held += got.held;
+      heard.push(...got.heard);
+      when.push(...got.when);
+      const at = world.things.list.find((t) => t.id === id)!.p;
+      const mid = world.men[man].headDrawn!.p;
+      if (world.hands.left.holds === id) nearDrawn = Math.min(nearDrawn, Math.hypot(at[0] - mid[0], at[1] - mid[1], at[2] - mid[2]));
+    }
+    const marks = (world.shop as unknown as { marks?: Record<string, Record<string, unknown>> }).marks?.[man] ?? {};
+    const says = `the hand held the ${item} ${taken.held} ticks at the take and ${held} of 300 while it was led and worked at ${man}; nearest the middle of his head as drawn it stood ${(nearDrawn * 1000).toFixed(0)} mm; the shop heard: ${heard.join(", ") || "nothing"}; world.shop.marks.${man} ${JSON.stringify(marks)}; flashTick ${String((world.shop as unknown as { flashTick?: number | null }).flashTick ?? null)}`;
+    const route = `ROUTE ${item} worked at ${man}: Buy pressed on tick 31, it lay still on ${still}, the take asked on ${still + 120}, he sat at rest and the hand was led from ${led} (${waited} ticks waited for him), ${when.join(", ") || "nothing heard"}`;
+    return { heard, nearDrawn, marks, world, says, route };
+  };
+  const workedAtDonnie = (item: string) => workedAt(item, "Donnie");
+
+  // EIGHT THINGS WORKED BY THE HAND AT EACH OF THE THREE MEN (the lead's B8269 and B8295, Dec 16, 2026): bought,
+  // taken by the left hand, led to him and worked, each is heard at that man and at no other, once. MEASURED on
+  // 8a4a639d + this row, 12:50 AM MT: 24 of 24; the thing stood 155 to 336 mm from the middle of his drawn head.
+  const cells: readonly [string, Man, string][] = [
+    ["whiskey_bottle", "Sal", "hands.drink.sal"], ["whiskey_bottle", "Donnie", "hands.drink.donnie"], ["whiskey_bottle", "Vince", "hands.drink.vince"],
+    ["beer", "Sal", "hands.drink.sal"], ["beer", "Donnie", "hands.drink.donnie"], ["beer", "Vince", "hands.drink.vince"],
+    ["glass", "Sal", "hands.drink.sal"], ["glass", "Donnie", "hands.drink.donnie"], ["glass", "Vince", "hands.drink.vince"],
+    ["tonic", "Sal", "use.tonic.grow.sal"], ["tonic", "Donnie", "use.tonic.nothing.donnie"], ["tonic", "Vince", "use.tonic.nothing.vince"],
+    ["camera", "Sal", "use.camera.shot.sal"], ["camera", "Donnie", "use.camera.shot.donnie"], ["camera", "Vince", "use.camera.shot.vince"],
+    ["extinguisher", "Sal", "use.extinguisher.blast.sal"], ["extinguisher", "Donnie", "use.extinguisher.blast.donnie"], ["extinguisher", "Vince", "use.extinguisher.blast.vince"],
+    ["hairspray", "Sal", "use.hairspray.spray.sal"], ["hairspray", "Donnie", "use.hairspray.spray.donnie"], ["hairspray", "Vince", "use.hairspray.spray.vince"],
+    ["clippers", "Sal", "use.clippers.sides.sal"], ["clippers", "Donnie", "use.clippers.mullet.donnie"], ["clippers", "Vince", "use.clippers.hair.vince"],
+  ];
+  it.each(cells)("the %s worked by the hand at %s: the shop hears %s, once, and nothing on another man", (item, man, event) => {
+    const got = workedAt(item, man);
+    console.log(got.route);
+    expect(got.heard.filter(onAMan), got.says).toEqual([event]);
+  });
+
+  it("the hairspray, bought, taken and worked a forearm short of Donnie's face: the shop hears it sprayed at Donnie (use.hairspray.spray.donnie), at no other man, nothing else on a man, and he is wet with it (world.shop.marks.Donnie.wetUntil)", () => {
+    const got = workedAtDonnie("hairspray");
+    console.log(`MEASURED the held can on Donnie: ${got.says}`);
+    expect(got.nearDrawn, got.says).toBeLessThan(0.4);
+    expect(got.heard.filter((e) => e === "use.hairspray.spray.donnie").length, got.says).toBeGreaterThan(0);
+    expect(got.heard.filter(onAMan).filter((e) => e !== "use.hairspray.spray.donnie"), got.says).toEqual([]);
+    // Wet with it (the shop's mark of a spray), and neither sooty nor frosted.
+    expect(typeof got.marks.wetUntil, got.says).toBe("number");
+    expect({ soot: got.marks.sootUntil, frost: got.marks.frostUntil }, got.says).toEqual({ soot: null, frost: null });
+  });
+
+  it("the extinguisher, bought, taken, its pin pulled and squeezed a forearm short of Donnie's face: the blast is heard on Donnie (use.extinguisher.blast.donnie), at no other man, and he is frosted (world.shop.marks.Donnie.frostUntil)", () => {
+    const got = workedAtDonnie("extinguisher");
+    console.log(`MEASURED the blast on Donnie: ${got.says}`);
+    expect(got.heard.filter((e) => e === "use.extinguisher.blast.donnie").length, got.says).toBeGreaterThan(0);
+    expect(got.heard.filter(onAMan).filter((e) => e !== "use.extinguisher.blast.donnie"), got.says).toEqual([]);
+    // Frosted: the mark has its end, a tick, and no other mark is put on him.
+    expect(typeof got.marks.frostUntil, got.says).toBe("number");
+    expect({ soot: got.marks.sootUntil, wet: got.marks.wetUntil }, got.says).toEqual({ soot: null, wet: null });
+  });
+});
+
 describe("a night the made-up player plays (autoplay): the shop hears nothing of his hands (the lead's B2828, 1)", () => {
   const nights: readonly [string, number][] = [
     ["night.first", 2],
@@ -1408,6 +1511,54 @@ describe("a bare hand on a man: the right wrist led to him (kit/13-SHOP.md, sect
       got.heard.filter((e) => e.startsWith("hands.")),
       `the hand on ${man}, led to (${to.map((v) => v.toFixed(3)).join(", ")}), is to raise ${event} once. The hands held the clay hand back (world.hands.more.right.blocked) on ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`,
     ).toEqual([event]);
+  });
+});
+
+describe("thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026)", () => {
+  // The rows above throw at Vince and lay one hand on one man by its own row. These throw the bought thing at the
+  // two other men and lay the same four hands on all three. MEASURED on 3c677496 + these rows, 12:53 AM MT: 26 of
+  // 26. Each prints its route with the game's own ticks (ROUTE ...), for the men's answers.
+  const thrown: readonly [string, Man, string][] = [
+    ["ball", "Sal", "use.ball.hit.sal"], ["ball", "Donnie", "use.ball.catch.donnie"],
+    ["darts", "Sal", "use.darts.hit.sal"], ["darts", "Donnie", "use.darts.hit.donnie"],
+    ["dice", "Sal", "hands.throw.sal"], ["dice", "Donnie", "hands.throw.donnie"],
+    ["quarters", "Sal", "hands.throw.sal"], ["quarters", "Donnie", "hands.throw.donnie"],
+    ["peanuts", "Sal", "hands.throw.sal"], ["peanuts", "Donnie", "hands.throw.donnie"],
+    ["whiskey_bottle", "Sal", "hands.throw.sal"], ["whiskey_bottle", "Donnie", "hands.throw.donnie"],
+    ["camera", "Sal", "hands.throw.sal"], ["camera", "Donnie", "hands.throw.donnie"],
+  ];
+  it.each(thrown)("the %s, bought, taken and tossed at %s: the table writes its hit on him and the shop hears %s, once, and nothing on another man", (item, man, event) => {
+    const got = boughtThrownAt(item, man);
+    console.log(got.route);
+    expect(got.tableRows, `the table wrote no hit on ${man} for the ${item}; the hand held it ${got.held} ticks`).toContain(`hit on ${man}`);
+    expect(got.heard.filter(onAMan), `the shop heard of the ${item} thrown at ${man}: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
+  });
+
+  // The same four hands on each man, led to his head as drawn: 20 mm before his cheek (fast and open, fast and
+  // closed, slow and resting) and 20 mm over the top of his head (slow and resting).
+  const laid: readonly [Man, string, number, number, boolean, "face" | "top", string][] = [
+    ["Sal", "an open hand fast to the cheek", 8, 2, false, "face", "hands.slap.sal"],
+    ["Sal", "a closed fist fast to the face", 8, 2, true, "face", "hands.fist.sal"],
+    ["Sal", "a hand that comes slowly and rests on the cheek", 40, 30, false, "face", "hands.pat.sal"],
+    ["Sal", "a hand that comes slowly and rests on the crown", 50, 40, false, "top", "hands.head.sal"],
+    ["Donnie", "an open hand fast to the cheek", 8, 2, false, "face", "hands.slap.donnie"],
+    ["Donnie", "a closed fist fast to the face", 8, 2, true, "face", "hands.fist.donnie"],
+    ["Donnie", "a hand that comes slowly and rests on the cheek", 40, 30, false, "face", "hands.pat.donnie"],
+    ["Donnie", "a hand that comes slowly and rests on the crown", 50, 40, false, "top", "hands.hair.donnie"],
+    ["Vince", "an open hand fast to the cheek", 8, 2, false, "face", "hands.slap.vince"],
+    ["Vince", "a closed fist fast to the face", 8, 2, true, "face", "hands.fist.vince"],
+    ["Vince", "a hand that comes slowly and rests on the cheek", 40, 30, false, "face", "hands.pat.vince"],
+    ["Vince", "a hand that comes slowly and rests on the crown", 50, 40, false, "top", "hands.hair.vince"],
+  ];
+  it.each(laid)("on %s, %s: the shop hears its one event", (man, what, ticks, hold, fist, where, event) => {
+    const n = nightByHands(null);
+    n.night.engine.step(30);
+    const from = n.world.tick;
+    const to = where === "top" ? onDrawnHead(n.world, man, [0, 0, 0], "top", 0.02) : onDrawnHead(n.world, man, [0, -0.04, 0], "face", 0.02);
+    n.leadRight(to, ticks, hold, fist);
+    const got = play(n, 2 * ticks + hold + 120, null, "right");
+    console.log(`ROUTE bare hand on ${man}, ${what}: led from tick ${from}, ${got.when.join(", ") || "nothing heard"}; held back by the hands on ${got.heldBack} ticks`);
+    expect(got.heard.filter((e) => e.startsWith("hands.")), `${what}, on ${man}: the shop heard ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
   });
 });
 
