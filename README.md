@@ -19,6 +19,45 @@ npx vite          # the page, served from the source; open the address it prints
 
 The page opens on the first view and waits for "Sit down". The mouse hands play in a desktop browser; a headset is asked for from the same press where the browser has one.
 
+## Play
+
+STATED by the files the page itself reads: `src/copy.ts` (`howTo`, the page's "How to play"), `src/hands/mouse-keys.json` (the mouse hands and their keys) and `src/main.ts` (`moveOf`, the keys beside the hands). Press "Sit down" first; no key does anything before that.
+
+The moves, by your two hands:
+
+| Move | How |
+| --- | --- |
+| Ante | Push one stack past the line. |
+| Look | Pick up your five cards. They come up as a fan. |
+| Check | Knock on the table. |
+| Bet, call or raise | Push stacks past the line. |
+| Fold | Toss your cards past the line, or lay them face down there. |
+| Draw | Slide the cards you do not want, face down, toward Sal. To keep all five, knock. |
+| Show | Lay your cards face up, or turn the fan to the men. |
+
+At a desktop, the mouse hands:
+
+| Mouse or key | What it does |
+| --- | --- |
+| Move the mouse | The hand goes to what the mouse points to. |
+| Press on a thing | The hand takes it. Keep the button down to carry it over the table. |
+| Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. |
+| Wheel, or Up and Down arrow | Lifts and lowers what the hand holds. |
+| Shift and wheel, or F | Turns what the hand holds: face down, facing you, facing the men, face up. |
+| Drag on empty space | Looks around from the seat (60 degrees to a side, 30 up and down). |
+| Tab or Q | Switches hands. A hand that holds something keeps holding it. |
+| Space or K | Knocks on the felt with a free hand: check, or keep all five. |
+| W | Brings the watch up, and down again. |
+| H | With the watch up: presses it. The help opens or closes. |
+| Hold R | With the help open: "Set my seat again". Hold for a second. |
+| Hold L | With the help open: "Leave the table". Hold for a second. |
+
+Keys beside the hands, for now (the page's own note says "For now"): `A` ante or call, `B` bet or raise, `1` to `5` mark cards, `D` draw the marked cards (with none marked: knock), `S` show, `Y` stake the keys. The backquote key shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
+
+Help at the table: press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.
+
+In a headset: sit down, then use your own hands or the controllers; the table comes to your reach. That is what the page says. Nobody in the build has played it in a real headset: UNKNOWN (the last section). The controllers are a stand-in in the register (`hands.controllers`).
+
 ## Build
 
 ```bash

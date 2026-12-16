@@ -252,6 +252,13 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   // A peanut on a man's head or jacket (stepPeanutsOnMen of src/sound/peanutman.ts): the table's hit row.
   "peanut.head",
   "peanut.leather",
+  // The bottle poured from the player's hand (stepPour of src/sound/things.ts): the stream while the table says it
+  // loses drink, and the pour's end.
+  "pour.stream",
+  "pour.end",
+  // The ranking card taken up or put down, and the dice shaken in the hand (stepTaken, the same file).
+  "card.ranking",
+  "dice.shake",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 

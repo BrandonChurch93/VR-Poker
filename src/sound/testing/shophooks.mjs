@@ -21,6 +21,41 @@ export const STRING = /["'`]([^"'`\n]+)["'`]/g;
 const TAPE_ID = /\b(?:\w+\.)*music\.tape\.id\b/;
 
 /**
+ * A hook `{ id, ... }` pushed inside a method `NAME(id, ...)`: the id is whatever a caller hands the method. Read:
+ * the method that holds the hook; each `for (const X of FN(...)) <...>.NAME(X.id` of the shop's files; the body of
+ * `export const FN = ` to its closing `};`; the ids of the list that body holds as strings. Null when the hook
+ * stands in no such method; `found` empty when no caller or no id is read (the hook is then told as unread).
+ * `shop`: [[path, text without comments]] of the shop's files. Pure.
+ */
+const handedRoad = (shop, path, text, hookIndex, ids) => {
+  const head = [...text.slice(0, hookIndex).matchAll(/\n[ \t]+(?:(?:public|private|protected)\s+)?([A-Za-z_$][\w$]*)\(id\b[^)]*\)[^{;\n]*\{/g)].pop();
+  if (!head) return null;
+  let depth = 0;
+  for (const c of text.slice(head.index + head[0].length, hookIndex)) {
+    if (c === "{") depth++;
+    else if (c === "}" && --depth < 0) return null;
+  }
+  const method = head[1];
+  const found = [];
+  let how = "";
+  for (const [callerPath, callerText] of shop)
+    for (const m of callerText.matchAll(/\bfor\s*\(\s*const\s+([A-Za-z_$][\w$]*)\s+of\s+([A-Za-z_$][\w$]*)\(/g)) {
+      const open = m.index + m[0].indexOf("(");
+      const after = callerText.slice(open + span(callerText, open, "(", ")").length, open + span(callerText, open, "(", ")").length + 200);
+      if (!new RegExp(`^\\s*\\{?\\s*(?:[\\w$]+\\.)*${method}\\(\\s*${m[1]}\\.id\\b`).test(after)) continue;
+      for (const [fnPath, fnText] of shop) {
+        const at = fnText.search(new RegExp(`\\bexport\\s+const\\s+${m[2]}\\s*=`));
+        if (at < 0) continue;
+        const end = fnText.indexOf("\n};", at);
+        const body = fnText.slice(at, end < 0 ? fnText.length : end);
+        how = `returned by \`${m[2]}\`; ${callerPath}:${lineAt(callerText, m.index)} hands each to \`${method}\`, a hook pushed to the shop's \`sounds\` (${path}:${lineAt(text, hookIndex)})`;
+        for (const s of body.matchAll(STRING)) if (ids.has(s[1])) found.push({ id: s[1], file: fnPath, line: lineAt(fnText, at + s.index) });
+      }
+    }
+  return { found, how };
+};
+
+/**
  * The hooks of the shop's code. Pure. `files`: [[path, text]]; `ids`: a Set of the ids looked for; `tapeId`:
  * the id `music.tape.id` stands for. Returns { plays: Map id -> [{ file, line, how }], stops: the same,
  * relays: [{ file, line, text }] }.
@@ -34,9 +69,8 @@ export const shopHooks = (files, ids, tapeId = null) => {
     if (!list.some((p) => p.file === at.file && p.line === at.line)) list.push(at);
     map.set(id, list);
   };
-  for (const [path, raw] of files) {
-    if (!path.startsWith(SHOP_DIR)) continue;
-    const text = noComments(raw);
+  const shop = files.filter(([path]) => path.startsWith(SHOP_DIR)).map(([path, raw]) => [path, noComments(raw)]);
+  for (const [path, text] of shop) {
     const hooks = [];
     for (const m of text.matchAll(/(?<![\w$])(?:this\.)?sounds\.push\(/g)) hooks.push({ index: m.index, at: m.index + m[0].length - 1, body: span(text, m.index + m[0].length - 1, "(", ")"), how: "a hook pushed to the shop's `sounds`" });
     for (const m of text.matchAll(/(?<![\w$.])sounds(?::\s*[\w$.<>[\]]+)?\s*[:=]\s*\[/g)) hooks.push({ index: m.index, at: m.index + m[0].length - 1, body: span(text, m.index + m[0].length - 1, "[", "]"), how: "a hook in a list `sounds` of the shop" });
@@ -54,6 +88,17 @@ export const shopHooks = (files, ids, tapeId = null) => {
           const from = Math.max(0, h.index - 400) + at;
           const stmt = text.slice(from, text.indexOf(";", from) + 1);
           for (const s of stmt.matchAll(STRING)) if (ids.has(s[1])) found.push([s[1], from + s.index]);
+        }
+      }
+      // `{ id, ...}` where `id` is what the hook's own method is handed (the shop's `heardNoise`, Dec 15, 2026): the
+      // callers that hand it `X.id` for each X a function of the shop returns, and the ids that function holds.
+      let how = h.how;
+      if (name === "id" && !found.length) {
+        const road = handedRoad(shop, path, text, h.index, ids);
+        if (road) {
+          how = road.how;
+          for (const f of road.found) put(stop ? stops : plays, f.id, { file: f.file, line: f.line, how });
+          if (road.found.length) continue;
         }
       }
       if (!found.length) {

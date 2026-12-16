@@ -37,7 +37,7 @@ import { rocketLiesOnTheFelt } from "./rocket";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
 import { SHOW_PRESS, showFeedOf, shownThings } from "./showrows";
-import { TABLE } from "../scenes/table/layout";
+import { TABLE, insideReach } from "../scenes/table/layout";
 import { KINDS, yawOf } from "../scenes/table/kinds";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
@@ -487,7 +487,7 @@ const withTheTablesAnswer = (engine: ShopEngine): ShopEngine => {
 };
 
 /** The table's kinds as the ball's roll asks them (src/shop/ballback.ts): a kind's shape and full size, a rotation's turn about the upright. */
-const FELT_KINDS: FeltKinds = { kindOf: (kind) => KINDS[kind], yawOf };
+const FELT_KINDS: FeltKinds = { kindOf: (kind) => KINDS[kind], yawOf, inReach: (x, z) => insideReach([x, z]) };
 
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const baseConfig = options.config ?? defaultConfig;
@@ -716,7 +716,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
           const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
           note("work", use);
-          if (usableNow(engine, use.item)) giveUse(engine, use, named);
+          if (usableNow(engine, use.item)) {
+            giveUse(engine, use, named);
+            // ONE ACTUAL FLICK (the lead's B8051): the hand that holds a lighter lit it on this tick. The talk's own
+            // name `lighter.flick` (C9.m01) is raised once, as `peanut.eat` is, and goes to the game by the giver.
+            if (use.item === "lighter" && use.kind === "flick" && engine.raiseTableName("lighter.flick")) byHands.push({ tick: safeTick, by: "work", what: "lighter.flick" });
+          }
         }
         // A roll of quarters the hand brought down on the table's rail: the table's own row "struck" on "rail".
         // The roll that was struck is the one cracked (its order's id), where it is loose and Vince has not taken it.

@@ -208,9 +208,10 @@ export const PLACES: Place[] = [
     read: "two banded stacks, middles at pixels (608, 977.5) and (633, 1012.5), the second turned 15 degrees; one roll at pixel (675, 968); each stack 0.134 by 0.063 m as drawn (Pass 10: nudged inward within layoutToleranceM so neither stack pile clips the padded leather rail and the roll stays clear of ashtray and stacks)",
     parts: [
       // PILES_APART (see there): as read from T, [-0.32, 0.298], [-0.27, 0.344] and the roll [-0.172, 0.292].
-      { kind: "stack", at: [-0.3313, 0.2845], yaw: 0 },
-      { kind: "stack", at: [-0.2555, 0.3535], yaw: deg(15) },
-      { kind: "roll", at: [-0.1558, 0.292], yaw: 0 },
+      // THE SECOND AT T'S OWN SPOT AND TURN, THE FIRST ALONGSIDE IT (see PILES_APART, the player's row).
+      { kind: "stack", at: [-0.3276, 0.2859], yaw: deg(15) },
+      { kind: "stack", at: [-0.27, 0.344], yaw: deg(15) },
+      { kind: "roll", at: [-0.165, 0.292], yaw: 0 },
     ],
   },
   {
@@ -422,6 +423,16 @@ export const rowPlace = (name: SeatName, slot: number): Flat => {
  * Sal's 9.0 clear). So the three rolls lie 5 to 7 mm on: the player's at x -0.1558, Vince's at x -0.2655,
  * Donnie's at z -0.019; each then 2 mm or more clear of its seat's piles at the worst of their scatter
  * (tests/table.pilesapart, the roll's row).
+ * THE PLAYER'S ROW AGAIN (Dec 15, 2026). The spots of that search, [-0.3313, 0.2845] and [-0.2555, 0.3535]
+ * turned 15 degrees, left the first pile 8.0 mm from the keys (T: 21.6) and the second 7.5 mm from his first
+ * card and 42.1 mm from the deal's straight way to it (T: 23.9 and 57.8). MEASURED: keys let go by the hand 6 mm
+ * off their home were laid 9 mm away, a wrist 0.7106 m from its shoulder against 0.71 (tests/hands.mouse-reach,
+ * red); a card dealt or gathered beside that pile rose 104 to 106 mm over it (the second builder's measure,
+ * night.first seed 2). With the first pile at T's turn of 0 no two spots keep T's room at the keys, the card,
+ * the way and the felt's edge and stand 7 mm apart (searched by spot and turn: no place). So the second pile is
+ * at T's own spot and turn, and the first lies alongside it at the same turn, 8.0 mm off, 14.3 mm from T's
+ * spot: keys 22.6 mm, card 23.9, the way 57.8, the edge 7.0, the roll 9.0 at 7 mm from T's (was 16.2).
+ * What is given up: the first pile's turn (T: 0, here 15). Headset: UNKNOWN.
  */
 /** Where a seat's money lies: the two stack spots and the roll spot of its place in T. */
 export const moneySpots = (name: SeatName): { stacks: PartSpot[]; roll: PartSpot } => {

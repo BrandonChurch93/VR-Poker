@@ -1,0 +1,26 @@
+THE POUR, THE RANKING CARD, THE DICE SHAKEN: before and after (Dec 15, 2026, 9:23 PM MT; MEASURED in Node, no browser; a headset UNKNOWN)
+
+BEFORE (the top 08d54891): the whiskey bottle, 0.4 full, held in the right hand and leant over to 2.4 rad in 4 s:
+  the table says 27 "spill" rows on 27 ticks running (0.45 s); the sound log holds no row for them.
+  The ranking card taken up and let go: no row. A die shaken in the hand: no row.
+  src/sound/PLAYED.md: 89 rows, 69 played, 20 planned.
+
+AFTER:
+  tick 492  play pour.stream  loop, key pour.stream, source thing:whiskey_bottle, gain 1.000
+  tick 533  stop pour.stream  (15 ticks, POUR.holdSeconds 0.25 s, after the last "spill" row of tick 518)
+  tick 533  play pour.end     source thing:whiskey_bottle, gain 0.377
+  The beer bottle, made half full: the same ticks.
+  The ranking card: card.ranking on tick 300 (a hand takes it) and tick 395 (at rest on the table again, let go on 390;
+  the table says 0 "landed" rows for it, it goes home along a path).
+  A die back and forth at 1.2 m/s, a turn every 3 ticks, for 240 ticks from tick 300: dice.shake on ticks 310, 382, 454, 526.
+  src/sound/PLAYED.md: 89 rows, 73 played, 16 planned. src/sound/PLAYED-SHOP-MUSIC.md: PLAYED 48 of 49 (was 45).
+
+THE NIGHTS: three page nights (seeds 1987, 2, 3; the list read; stand-up): each take byte for byte the take of before
+  (3,945, 2,254 and 3,321 sound rows): the made-up player pours nothing, takes no ranking card, shakes no die.
+
+STILL PLANNED, and why (no row of the table to sound on):
+  pour.short, pour.glug, pour.overflow: the table fills no glass, runs none over, and lets no air back into the bottle.
+  beer.cap: no bottle is capped. peanut.crack: no shell. chair.scrape: no chair moves. glass.smash, bottle.smash,
+  beer.smash: the table breaks nothing. cigar.cut, cigar.light: the player's cigar has no cut or lit state.
+  lighter.open, lighter.miss: the shop says one row for the flame; no lid ahead of it, no miss.
+  street.car_pass, street.horn_far, street.siren_pass: the street's schedule (agent/core-street) is not in the top.

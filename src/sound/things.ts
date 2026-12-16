@@ -293,3 +293,141 @@ export const stepLighter = (world: World, ctx: Ctx): SoundEvent | null => {
   }
   return struck;
 };
+
+// ---- the pour ----
+
+/** The key of the stream's loop: one looped voice, stopped by a stop row under this key. */
+export const POUR_KEY = "pour.stream";
+/** The bottles that pour ("the bottle mouth"; a beer's drink is counted, poured and spilt as the whiskey's is: src/scenes/table/glass.ts). */
+export const POURING_KINDS: readonly string[] = ["whiskey_bottle", "beer_bottle"];
+/**
+ * Starting numbers of the sound builder's (Dec 15, 2026), the lead's to move. `holdSeconds`: the stream runs on for
+ * so long after the table's last "spill" row of the held bottle, so that a wrist that stops for a few ticks is one
+ * pour (MEASURED: a bottle 0.4 full tipped over 4 s loses it in 27 rows on 27 ticks running). `fadeSeconds`: the
+ * loop comes up and goes down over so long.
+ */
+export const POUR = { holdSeconds: 0.25, fadeSeconds: 0.05 } as const;
+
+/** The tick and the source of the last "spill" row of a bottle in a hand, by the log the stream is written in. */
+const pouredLast = new WeakMap<object, { tick: number; source: string }>();
+
+/** The bottle in a hand of the player that lost drink on this tick (the table's "spill" row), or null. Pure. */
+export const pouringNow = (world: Readonly<World>): Thing | null => {
+  const rows = world.things?.happened;
+  const list = world.things?.list;
+  if (!Array.isArray(rows) || !Array.isArray(list)) return null;
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row || row.what !== "spill" || typeof row.id !== "string") continue;
+    const t = thingOf(list, row.id);
+    if (t && POURING_KINDS.includes(t.kind) && held(t)) return t;
+  }
+  return null;
+};
+
+/**
+ * Called once a tick by the sound system, after the things have stepped. "While the player holds the bottle
+ * tipped": the stream's loop from the first tick the table says a bottle in his hand lost drink until
+ * POUR.holdSeconds after the last such tick; then the stop row, and "the pour stops" (pour.end) from the same
+ * bottle. The table fills no glass and runs none over: pour.short, pour.glug and pour.overflow have no row of the
+ * table to sound on and stay in the plan.
+ */
+export const stepPour = (world: World, ctx: Ctx): void => {
+  const log = world.sound.events;
+  const bottle = pouringNow(world);
+  if (bottle) {
+    const source = `thing:${bottle.id}`;
+    pouredLast.set(log, { tick: world.tick, source });
+    if (!isSounding(world, POUR_KEY)) sounding(world, ctx, { id: "pour.stream", key: POUR_KEY, source, force: 1, fadeTicks: Math.max(1, Math.round(POUR.fadeSeconds * ctx.clock.tickHz)) });
+    return;
+  }
+  if (!isSounding(world, POUR_KEY)) return;
+  const last = pouredLast.get(log);
+  if (last && world.tick - last.tick < Math.round(POUR.holdSeconds * ctx.clock.tickHz)) return;
+  quiet(world, ctx, POUR_KEY, POUR.fadeSeconds);
+  sounding(world, ctx, { id: "pour.end", source: last?.source ?? "seat:You" });
+};
+
+// ---- a thing taken up, and the dice shaken in the hand ----
+
+/**
+ * Starting numbers of the sound builder's (Dec 15, 2026), the lead's to move; the first three are the shop's for
+ * its can (NOISE of src/shop/hears.ts). "Dice shaken in the hand": a die in a hand of the player turns back
+ * `turns` times, each at `speedMps` or faster, within `windowSeconds`; not again for `restSeconds` (a piece is 1.2 s
+ * of dice in a closed hand).
+ */
+export const DICE_SHAKE = { speedMps: 0.9, turns: 3, windowSeconds: 0.7, restSeconds: 1.2 } as const;
+
+interface HandMemory {
+  /** The ranking cards that are up: a hand took each and it has not come to rest on the table since. */
+  cards: Set<string>;
+  /** Each die in a hand: where it was, the way it last went fast, the ticks of its turns. */
+  dice: Map<string, { p: Vec3; way: Vec3 | null; turns: number[] }>;
+  /** The tick the dice last sounded shaken. */
+  shookAt: number;
+}
+const handMemory = new WeakMap<object, HandMemory>();
+
+/**
+ * Called once a tick by the sound system, after the things have stepped. Writes "the worn ranking card picked up or
+ * put down" (card.ranking) on the tick a hand of the player takes it and on the tick it is at rest on the table
+ * again (the table says no "landed" for it: let go, it goes home along a path, MEASURED Dec 15, 2026; on the floor
+ * it is not put down), and "dice shaken in the hand" (dice.shake) by DICE_SHAKE. Returns the rows it wrote.
+ */
+export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
+  const written: SoundEvent[] = [];
+  const log = world.sound.events;
+  let mem = handMemory.get(log);
+  if (!mem) handMemory.set(log, (mem = { cards: new Set(), dice: new Map(), shookAt: -Infinity }));
+  const list = world.things?.list;
+  if (!Array.isArray(list)) return written;
+  const hz = ctx.clock.tickHz;
+  const dice = new Set<string>();
+  let shaken: Thing | null = null;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || typeof t !== "object" || typeof t.id !== "string") continue;
+    if (t.kind === "ranking_card") {
+      const up = mem.cards.has(t.id);
+      const inHand = t.heldBy === "left" || t.heldBy === "right";
+      const down = !inHand && t.where === "table" && t.data?.path !== true;
+      if (t.where === "away") mem.cards.delete(t.id);
+      else if ((inHand && !up) || (down && up)) {
+        if (down) mem.cards.delete(t.id);
+        else mem.cards.add(t.id);
+        const row = sounding(world, ctx, { id: "card.ranking", source: `thing:${t.id}` });
+        if (row) written.push(row);
+      }
+      continue;
+    }
+    if (t.where === "away" || !held(t)) continue;
+    if (!Array.isArray(t.p) || t.p.length < 3 || !Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) continue;
+    if (t.kind === "die") {
+      dice.add(t.id);
+      const was = mem.dice.get(t.id);
+      if (!was) {
+        mem.dice.set(t.id, { p: [t.p[0], t.p[1], t.p[2]], way: null, turns: [] });
+        continue;
+      }
+      const v: Vec3 = [(t.p[0] - was.p[0]) * hz, (t.p[1] - was.p[1]) * hz, (t.p[2] - was.p[2]) * hz];
+      was.p = [t.p[0], t.p[1], t.p[2]];
+      if (Math.hypot(v[0], v[1], v[2]) < DICE_SHAKE.speedMps) continue;
+      if (was.way && v[0] * was.way[0] + v[1] * was.way[1] + v[2] * was.way[2] < 0) {
+        was.turns.push(world.tick);
+        while (was.turns.length > 0 && world.tick - was.turns[0]! > DICE_SHAKE.windowSeconds * hz) was.turns.shift();
+        if (was.turns.length >= DICE_SHAKE.turns) {
+          was.turns.length = 0;
+          shaken ??= t;
+        }
+      }
+      was.way = v;
+    }
+  }
+  for (const id of mem.dice.keys()) if (!dice.has(id)) mem.dice.delete(id);
+  if (shaken && world.tick - mem.shookAt >= DICE_SHAKE.restSeconds * hz) {
+    mem.shookAt = world.tick;
+    const row = sounding(world, ctx, { id: "dice.shake", source: `thing:${shaken.id}` });
+    if (row) written.push(row);
+  }
+  return written;
+};

@@ -80,11 +80,13 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // ---- the showdown and the pot ----
   showdown_started: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "call for the cards", must: true }] : lookAt(dealer(c))),
   hand_shown: (e, me, _t, c) => (e.seat === me ? [{ action: "show his cards", must: true, cards: "shown" }] : me === dealer(c) ? [{ action: "read a hand", args: [e.seat], must: true }] : lookAt(e.seat)),
-  pot_ended: (e, me, _t, c) => {
-    if (me === dealer(c)) {
-      const push: Response = { action: "push the pot", args: [...e.winners], must: true };
-      return e.winners.includes(me) ? [push, { action: "laugh" }] : [push];
-    }
+  // THE POT IS PUSHED WHEN THE GAME PUSHES IT (the lead's B8045, Dec 15, 2026: "dealer pushes to player and
+  // others on pot_pushed not pot_ended"). Before, the dealer pushed on pot_ended; the game held its own push
+  // while he was busy, so pot_pushed came when his hands were done and the table moved the money with no hand
+  // on it. Now pot_ended is the news of who won for every man alike, the dealer too, and on pot_pushed, the tick
+  // the table starts the money, the dealer pushes it to whoever won (to himself: he pulls it in, as any winner
+  // does). The game's end of the hand waits while he is busy, as it waits on any step of his.
+  pot_ended: (e, me) => {
     if (e.winners.includes(me)) return [{ action: "laugh" }];
     return e.lostAtTheEnd.includes(me) ? [{ action: "lean back", look: e.winners[0] ?? "pot" }] : lookAt(e.winners[0] ?? "pot");
   },
@@ -93,7 +95,13 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // "gather the cards" on pot_pushed either finished 10..12 ticks before hand_ended or blocked hand_ended via
   // mayMove(Sal) until actionUntil + 1. Starting it on hand_ended aligns Sal's clip with the table's gather
   // (actionSince = hand_ended + 0..3, step 6 touch at +24..27 ticks, letGo at +60..63, ends at +108..111 before ante_called at +120).
-  pot_pushed: (e, me) => (e.to.includes(me) ? [{ action: "pull in the pot", must: true }] : lookAt(e.to[0] ?? "pot")),
+  pot_pushed: (e, me, _t, c) => {
+    if (e.to.includes(me)) return [{ action: "pull in the pot", must: true }];
+    // The player's share first: of several winners the performance goes to the first, and his share is the one
+    // the dealer's hands move (the table stamps a man's own share to that man's pull).
+    const to = [...e.to].sort((a, b) => Number(b === "You") - Number(a === "You"));
+    return me === dealer(c) ? [{ action: "push the pot", args: to, must: true }] : lookAt(e.to[0] ?? "pot");
+  },
   hand_ended: (_e, me, t, c) => (me === dealer(c) ? [{ action: "gather the cards", args: [...t.seatsIn], must: true, cards: "none" }] : [{ cards: "none" }]),
   // ---- the keys ----
   out_of_money: () => lookAt("You"),

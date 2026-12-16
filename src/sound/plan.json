@@ -38,29 +38,7 @@
    "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
   },
   {
-   "id": "card.ranking",
-   "thing": "the hand-ranking card",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the hand-ranking card",
-   "holds": "the ranking card",
-   "why": "the row says \"the hand-ranking card\"; the kit's table gives \"the ranking card\" to the table"
-  },
-  {
    "id": "pour.short",
-   "thing": "the bottle mouth and the glass",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the bottle mouth and the glass",
-   "holds": "bottle",
-   "why": "the row says \"the bottle mouth and the glass\""
-  },
-  {
-   "id": "pour.stream",
    "thing": "the bottle mouth and the glass",
    "mark": "RULED",
    "ruling": "B234",
@@ -80,17 +58,6 @@
    "says": "the bottle neck",
    "holds": "bottle",
    "why": "the row says \"the bottle neck\""
-  },
-  {
-   "id": "pour.end",
-   "thing": "the bottle mouth",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the bottle mouth",
-   "holds": "bottle",
-   "why": "the row says \"the bottle mouth\""
   },
   {
    "id": "pour.overflow",
@@ -203,17 +170,6 @@
    "says": "the peanut in the fingers",
    "holds": "peanuts",
    "why": "the row says \"the peanut in the fingers\"; the kit's table gives \"peanuts\" to the table; the shop sells `peanuts` again"
-  },
-  {
-   "id": "dice.shake",
-   "thing": "the player's closed hand",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "dice shaken in the hand",
-   "holds": "dice",
-   "why": "the row says \"dice shaken in the hand\"; the dice are the table's; the closed hand is the player's"
   },
   {
    "id": "chair.scrape",

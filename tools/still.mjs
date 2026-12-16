@@ -7,7 +7,7 @@ import { writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "./lib/page.mjs";
 import { root, config, workDir } from "./lib/paths.mjs";
-import { costWords, shapesWords } from "./lib/words.mjs";
+import { costWords, drawnWords, shapesWords } from "./lib/words.mjs";
 import { viewRefusal } from "./lib/stillview.mjs";
 
 const a = args();
@@ -40,11 +40,18 @@ try {
   const drawSeconds = seconds(started);
   const stats = await page.evaluate(() => window.vrPoker.stats());
   writeFileSync(out, pngOf(dataUrl));
-  writeRecord(out, { what: "still", view, frame, preset, seed, tier, samples: info.samples, format, diagnostic, takeSha256: made.sha256, loadSeconds, drawSeconds, stats, renderer: info.renderer, standIns: info.standIns });
+  // What the page says is drawn, read after the frame (B8065): each man (built, or the stand-in his files fell
+  // back to, and why) and what is still a stand-in by the register and the page's flags.
+  const said = await page.evaluate(() => {
+    const i = window.vrPoker.info();
+    return { men: i.men ?? null, standInStatus: i.standInStatus ?? null, standIns: i.standIns };
+  });
+  writeRecord(out, { what: "still", view, frame, preset, seed, tier, samples: info.samples, format, diagnostic, takeSha256: made.sha256, loadSeconds, drawSeconds, stats, renderer: info.renderer, standIns: said.standIns, men: said.men, standInStatus: said.standInStatus });
   console.log(`Still: ${relative(root, out)}`);
   console.log(`View ${view}, frame ${frame} of take ${preset} (seed ${seed}, take ${made.sha256.slice(0, 12)}), tier ${tier} (${info.samples} samples), ${format.width}x${format.height}.`);
   console.log(`Loaded in ${loadSeconds.toFixed(1)} s, drawn in ${drawSeconds.toFixed(2)} s. ${costWords(stats)}`);
   console.log(shapesWords(info.shapes));
+  console.log(drawnWords(said.men, said.standInStatus));
   for (const l of consoleLines.filter((l) => /^(warning|error|pageerror)/.test(l)).slice(-8)) console.log("  page " + l);
 } catch (e) {
   code = 1;

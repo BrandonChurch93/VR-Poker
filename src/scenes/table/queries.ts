@@ -7,7 +7,7 @@ import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlic
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
-import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
+import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, pileAt, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
@@ -478,6 +478,29 @@ const laidOne = (t: Thing, x: number, z: number, q: Thing["q"], data: Thing["dat
   return laid;
 };
 
+/**
+ * HIS CARD ASKED PAST THE LINE IS ANSWERED A PLACE PAST THE LINE (Dec 15, 2026; the lead's B1461, 3:
+ * "what stands past the line is the game's own count", there of the ranking card: the table's placing must
+ * not change it). A card is barred from the pot's money (B1972, 3), and since the pot's pieces lie out of one
+ * another (B8025, 4 i) they take most of the ring. MEASURED (tests/hands.playthrough, hand 3, the draw): his
+ * three cards asked at (-0.07, 0.085), (-0.025, 0.085) and (0.02, 0.085), past the line, were answered
+ * (-0.153, 0.061), (-0.153, 0.059) and (0.142, 0.085), 165 mm out and so not past it; the draw was never
+ * read ("was not accepted after 6 tries"). So for a card asked past the line a place short of it is barred,
+ * and the bar says how far about it every place is short of the line too. The line as the game counts it
+ * (money.ts, isPastLineOf, the player's): inside the ring, or on the far half of the felt.
+ * NOT MADE: the other way. A card asked short of the line may still be answered a place past it (MEASURED,
+ * tests/table.namedplace: named (0, 0.161), the nearest free place is (0, 0.055), in the ring); barring
+ * that sent the card 144 mm off against the file's bar of 10 mm over the nearest, so it is left as it was.
+ */
+const keepsPastOf = (at: readonly [number, number]): ((laid: Thing) => number) | undefined => {
+  if (!isPastLineOf("You", [at[0], at[1]])) return undefined;
+  const f = SEATS.You.facing;
+  return (laid) => {
+    const out = hyp2(laid.p[0], laid.p[2]) - LINE.radius;
+    const near = -f[0] * laid.p[0] - f[1] * laid.p[2];
+    return out >= 0 && near >= 0 ? Math.max(SHORT_UNREAD, Math.min(out, near)) : 0;
+  };
+};
 const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM: number, tally: { rings: number; read: number } | undefined): [number, number] | null => {
   const room = Number.isFinite(roomM) && roomM > 0 ? roomM : 0;
   if (id === FAN_ID) {
@@ -542,7 +565,7 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
       const atHome = ownHome();
       if (atHome) return atHome;
     }
-    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true, ready });
+    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true, ready, short: t.kind === "card" && own === "You" ? keepsPastOf(at) : undefined });
   }
   // One of the five let-go things (B1658, 1): only a place where the let-go leaves it. Asked within 1 mm of
   // its home, its home. Else the asked place where it stays; else the nearer of its home (where a thing let

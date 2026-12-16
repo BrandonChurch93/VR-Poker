@@ -25,3 +25,23 @@ export const shapesWords = (shapes) => {
   const missing = all.filter(([, s]) => s.found !== s.wanted);
   return missing.length ? `Face shapes missing: ${missing.map(([n, s]) => `${n} ${(s.missing ?? []).join(" ")}`).join("; ")}` : `Face shapes: every name found on every head (${all.map(([, s]) => s.found).join(", ")}).`;
 };
+
+/**
+ * The line about what the page says is drawn (B8065): each man of `info().men` (built and from which set, or
+ * the stand-in his files fell back to, and why) and `info().standInStatus` (the register's stand-in rows and the
+ * page's flags). Never throws on a part the page did not give; says so instead.
+ */
+export const drawnWords = (men, status) => {
+  const all = men && typeof men === "object" ? Object.entries(men) : [];
+  const menSaid = all.length
+    ? `Men: ${all.map(([name, m]) => (m?.drawn === "built" ? `${name} built (${m.set ?? "set not named"})` : `${name} ${m?.drawn ?? "not said"}${m?.why ? ` (${m.why})` : ""}`)).join(", ")}.`
+    : "Men: the page named none for this scene.";
+  if (!status || typeof status !== "object") return `${menSaid} Stand-ins: the page gave no status for this scene.`;
+  const flagged = Array.isArray(status.flagged) ? status.flagged.length : 0;
+  const apart = Array.isArray(status.flaggedNotInRegister) ? status.flaggedNotInRegister : [];
+  const register = status.registerKnown
+    ? `${count(status.registerStandIns)} of ${count(status.registerRows)} rows of the register are stand-ins (${Object.entries(status.byUnit ?? {}).map(([u, n]) => `${u} ${count(n)}`).join(", ") || "none"})`
+    : "the build had no register, so the count is the page's flags alone";
+  const disagree = apart.length ? ` ${count(apart.length)} flagged on the page and not a stand-in in the register: ${apart.join(", ")}.` : "";
+  return `${menSaid} Stand-ins: ${register}; ${count(flagged)} flagged on this page; ${count(status.total)} in all.${disagree}`;
+};
