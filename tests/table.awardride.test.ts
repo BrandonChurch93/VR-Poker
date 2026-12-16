@@ -44,7 +44,7 @@ const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "D
 const BONE_MOST_M = 0.06;
 /** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
 const LANDED = 240;
-type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null };
+type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string };
 const dist = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 
 describe("the pot's award, the ride of every stack a hand moves, and the counts on every tick", () => {
@@ -115,9 +115,17 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         const key = `${t.id}@${String(t.data.mvFirst)}`;
         if (isMan(man) && KINDS.has(String(t.data.mvKind)) && typeof t.data.mvFirst === "number" && !rows.has(key)) {
           rows.set(key, { id: t.id, man, kind: String(t.data.mvKind), first: Number(t.data.mvFirst), sent: tick, steps: "none", touch: -1, letGo: -1, holdMm: NaN, boneMm: NaN, boneAt: "", rideTicks: 0, rideBoneMm: 0, rideBoneTick: -1, stepMm: 0, stepTick: -1, rest: -1, last: null });
+          // A stack that comes back to a man: from where to where, when its way begins and ends, and what he does on that tick.
+          if (t.data.mvKind === "take_back") {
+            const me = world.men[man];
+            const mm = (a: readonly number[]) => `(${a.map((x) => (x * 1000).toFixed(0)).join(", ")})`;
+            rows.get(key)!.back = `from ${mm(t.p)} to (${(Number(t.data.toX) * 1000).toFixed(0)}, ${(Number(t.data.toZ) * 1000).toFixed(0)}), way begins +${Number(t.data.pathT0) - tick}; his action "${String(me.action)}" since ${String(me.actionSince)} until ${String(me.actionUntil)}; stamp since ${String(t.data.mvSince)} until ${String(t.data.mvUntil)}, alone ${String(t.data.mvAlone)}`;
+          }
           const pot = pots.at(-1);
           if (t.data.mvKind === "pot" && pot && tick <= pot.tick + 1) { pot.stamped += stacksWorth(t); pot.ids.push(t.id); }
         }
+        const made = rows.get(key);
+        if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") made.back += `; STAMPED +${Number(t.data.mvKnown) - made.sent}: action "${String(t.data.mvAction)}" variant ${String(t.data.mvVariant)} since ${String(t.data.mvSince)} until ${String(t.data.mvUntil)}, alone ${String(t.data.mvAlone)}, cut ${String(t.data.mvCut)}`;
       }
       for (const r of rows.values()) {
         if (r.rest >= 0) continue;
@@ -185,6 +193,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const rideFar = all.filter((r) => r.steps === "hand" && (r.rideBoneMm > BONE_MOST_M * 1000 || !(r.boneMm <= BONE_MOST_M * 1000)));
     for (const r of rideFar.filter((x) => x.man !== "Sal").slice(0, SAY)) console.log(`AWARDRIDE FAR ${say(r)}`);
     for (const r of rideFar.filter((x) => x.man === "Sal" && x.kind === "pot").slice(0, Math.min(SAY, 6))) console.log(`AWARDRIDE FAR ${say(r)}`);
+    for (const r of all.filter((x) => x.kind === "take_back").slice(0, SAY)) console.log(`AWARDRIDE BACK ${say(r)}; ${r.back ?? ""}`);
     const longStep = all.filter((r) => r.stepMm > STEPS.stepMostM * 1000 + 0.05);
     for (const r of longStep.slice(0, SAY)) console.log(`AWARDRIDE LONG STEP ${say(r)}`);
     for (const p of pots) console.log(`AWARDRIDE POT pushed ${p.tick} to ${p.to.join(",")}: the game's pot ${p.game}, stamped "pot" ${p.stamped} (${p.ids.length} pieces); at the dealer's touch his nearest bone to a piece ${p.nearMm.toFixed(1)} mm, to the farthest piece ${p.farMm.toFixed(1)} mm; not at rest in a winner's pile +${LANDED}: ${p.bad.length}${p.bad.length ? " " + p.bad.slice(0, 4).join(" | ") : ""}`);
