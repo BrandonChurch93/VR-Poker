@@ -52,8 +52,13 @@ export * from "./takeoff";
 
 type Clock = Ctx["clock"];
 
-/** Whose hand makes a move of the game's (B528): the man himself; a move for the player's seat is the dealer's hand. */
-const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" ? (config.game.dealer as ManName) : seat, kind });
+/**
+ * Whose hand makes a move of the game's (B528): the man himself; a move for the player's seat is the dealer's
+ * hand. A pot is the dealer's to give whoever wins it (the lead's B8053, Dec 15, 2026: the dealer answers
+ * pot_pushed with his push for every winner, src/scenes/sal/puppet/respond.ts, and a man's own giver has no
+ * steps for a pot, so pieces stamped to the winner went alone).
+ */
+const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" || kind === "pot" ? (config.game.dealer as ManName) : seat, kind });
 
 /** The seat's cards as the table has them against the cards the game says he holds: give up what he no longer holds, deal what is new. */
 const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => {

@@ -19,8 +19,8 @@
 //   7. every piece is at rest on the felt where the world has it LANDED_BY ticks after pot_pushed;
 //   8. hand_ended is not before his action's end (the game waits on him: the push is not cut by the gather).
 // WHAT THIS DOES NOT SHOW: how the push looks (nothing here is a picture); a pot split between the player and a
-// man; the pot a man wins (it is stamped to the winner, whose giver gives no steps for a pot, MEASURED on the
-// same trial: those pieces go alone); any seed but 2; the film tier. Ticks are asserted; nothing is timed.
+// man; the pot the dealer wins himself; any seed but 2; the film tier. (The pot a man wins: the second
+// describe, B8053.) Ticks are asserted; nothing is timed.
 // MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
 import type { Thing } from "../src/core/world";
 import { dirname, join } from "node:path";
@@ -108,8 +108,8 @@ const WAIT_TICKS = Math.round((clockNumbers().tickHz / clockNumbers().puppetStep
 const RIDE_WITH_M = 0.001;
 /** Every piece is at rest this many ticks after pot_pushed. */
 const LANDED_BY = 240;
-/** The night is read no further than this many ticks. */
-const TICKS_MOST = 30000;
+/** The night is read no further than this many ticks (seed 2: the first pot Vince wins alone is pushed on tick 33,796). */
+const TICKS_MOST = 36000;
 
 interface Pot {
   endedAt: number; pushedAt: number; to: readonly string[]; handEndedAt: number;
@@ -192,10 +192,10 @@ const readPot = async (to: string): Promise<Pot | null> => {
   }
 };
 
-describe("the pot the player wins is pushed to him by the dealer's hands (B8045)", () => {
-  it(`night.first, seed ${SEED}, the three men built, the first pot the player wins alone: the dealer begins "push the pot" as the pot is pushed and not before, every piece is stamped with it, rides his hand and moves only while he plays it, none steps over 60 mm, each lands, and the hand does not end before his push does`, async () => {
-    const pot = await readPot("You");
-    expect(pot, "a pot the player wins alone").not.toBeNull();
+/** Reads the first pot `to` wins alone and holds it to the eight points of the header. */
+const pushedTo = async (to: string): Promise<void> => {
+    const pot = await readPot(to);
+    expect(pot, `a pot ${to} wins alone`).not.toBeNull();
     const p = pot!;
     const rides = [...p.pieces].map((id) => p.rides.get(id) ?? 0);
     console.log(
@@ -205,7 +205,7 @@ describe("the pot the player wins is pushed to him by the dealer's hands (B8045)
     expect(p.early, `ticks ${DEALER} began "push the pot" between pot_ended and pot_pushed`).toEqual([]);
     expect(p.start, `the tick ${DEALER} began "push the pot"`).toBeGreaterThanOrEqual(p.pushedAt);
     expect(p.start - p.pushedAt, "ticks from pot_pushed to his start").toBeLessThanOrEqual(WAIT_TICKS);
-    expect(p.args, "his push's args").toContain("You");
+    expect(p.args, "his push's args").toContain(to);
     // 3.
     expect(p.pieces.size, "pieces of the pot").toBeGreaterThan(3);
     expect([...p.stamps], "the pieces' stamps").toEqual([`${DEALER} "push the pot" since ${p.start}`]);
@@ -225,5 +225,23 @@ describe("the pot the player wins is pushed to him by the dealer's hands (B8045)
     expect(p.notLanded.slice(0, 8), `pieces not at rest ${LANDED_BY} ticks after pot_pushed`).toEqual([]);
     // 8.
     expect(p.handEndedAt, "hand_ended").toBeGreaterThanOrEqual(p.until);
+};
+
+describe("the pot the player wins is pushed to him by the dealer's hands (B8045)", () => {
+  it(`night.first, seed ${SEED}, the three men built, the first pot the player wins alone: the dealer begins "push the pot" as the pot is pushed and not before, every piece is stamped with it, rides his hand and moves only while he plays it, none steps over 60 mm, each lands, and the hand does not end before his push does`, async () => {
+    await pushedTo("You");
   }, 600000);
+});
+
+// EVERY POT IS THE DEALER'S TO PUSH (the lead's B8053, Dec 15, 2026: "stage all pot pushes by Sal with a
+// separate regression"). WHAT WAS SO: a pot a man won was stamped to the winner, whose giver gives no steps for
+// a pot: its pieces went alone while the dealer played his push beside them. NOW the table stamps every pot to
+// the dealer (index.ts, byOf). The same eight points, for the first pot Vince wins alone and the first Donnie
+// wins alone. NOT SHOWN: the pot the dealer wins himself (his "pull in the pot"), a split pot.
+describe("a pot a man wins is pushed to him by the dealer's hands (B8053)", () => {
+  for (const man of ["Vince", "Donnie"] as const) {
+    it(`night.first, seed ${SEED}, the three men built, the first pot ${man} wins alone: the same eight points`, async () => {
+      await pushedTo(man);
+    }, 600000);
+  }
 });

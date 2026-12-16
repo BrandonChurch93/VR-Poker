@@ -1,0 +1,912 @@
+{
+ "what": "controls",
+ "when": "Dec 15, 2026, 9:43 PM MT",
+ "commit": "ee91b2026+changes",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "builtFrom": "this tree at ee91b2026, built by `npm run -s build` in 27.7 s and served from this machine: not the live address",
+ "seed": 1987,
+ "acts": [
+  {
+   "name": "peanut",
+   "control": "press on the peanut bowl, wheel up to the mouth, let go",
+   "wanted": [
+    "peanut.eat (a producer exists: this act checks the tool hears one)"
+   ],
+   "fromTick": 3613,
+   "thing": "a peanut",
+   "took": false,
+   "holds": [
+    null,
+    null
+   ],
+   "toTick": 4224,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [
+     {
+      "tick": 3708,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Vince",
+       "lineId": "D4.03",
+       "words": "He didn't get a vote.",
+       "why": "D4.m01 (Lou: Lou comes up), set off by talk.calm",
+       "momentId": "D4.m01",
+       "startTick": 3708
+      }
+     },
+     {
+      "tick": 3868,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Sal",
+       "lineId": "A1.10",
+       "words": "One stack past the line, new guy.",
+       "why": "A1.m02 (Ante: You have not paid after 6 seconds), set off by talk.ante_nudge",
+       "momentId": "A1.m02",
+       "startTick": 3868
+      }
+     },
+     {
+      "tick": 3928,
+      "kind": "nudge_due",
+      "hand": 1,
+      "about": "ante",
+      "which": 1,
+      "seconds": 6
+     }
+    ],
+    "lines": [
+     {
+      "tick": 3709,
+      "lineId": "D4.03",
+      "speaker": "Vince",
+      "momentId": "D4.m01"
+     },
+     {
+      "tick": 3869,
+      "lineId": "A1.10",
+      "speaker": "Sal",
+      "momentId": "A1.m02"
+     }
+    ],
+    "moves": [],
+    "presses": []
+   }
+  },
+  {
+   "name": "glass",
+   "control": "press on the player's own glass, wheel up, hold, wheel down, put it back",
+   "wanted": [
+    "sip",
+    "glass.up"
+   ],
+   "fromTick": 4224,
+   "thing": "glass.You",
+   "took": true,
+   "roseM": 0.379,
+   "turns": 0,
+   "toTick": 4879,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [
+     {
+      "tick": 4408,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Sal",
+       "lineId": "A1.11",
+       "words": "We're all waiting on your ten, new guy.",
+       "why": "A1.m03 (Ante: Still not paid after 15 seconds), set off by talk.ante_nudge",
+       "momentId": "A1.m03",
+       "startTick": 4408
+      }
+     },
+     {
+      "tick": 4468,
+      "kind": "nudge_due",
+      "hand": 1,
+      "about": "ante",
+      "which": 2,
+      "seconds": 15
+     }
+    ],
+    "lines": [
+     {
+      "tick": 4409,
+      "lineId": "A1.11",
+      "speaker": "Sal",
+      "momentId": "A1.m03"
+     }
+    ],
+    "moves": [],
+    "presses": []
+   }
+  },
+  {
+   "name": "glass-over",
+   "control": "press on the player's own glass, wheel up, F turns it over, hold, turn back, put it back",
+   "wanted": [
+    "glass.over"
+   ],
+   "fromTick": 4879,
+   "thing": "glass.You",
+   "took": true,
+   "roseM": 0.221,
+   "turns": 2,
+   "toTick": 5506,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [
+     {
+      "tick": 4997,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 4998,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 4999,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5001,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5002,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5003,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5004,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5005,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5006,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5007,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5008,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5009,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5010,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5011,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5012,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5013,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5014,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5015,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5016,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5017,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5018,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5019,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5020,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5021,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5022,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5023,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5024,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5025,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5026,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5027,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5028,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5029,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5030,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5031,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5032,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5033,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5034,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5035,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5036,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5037,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5038,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5039,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5040,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5041,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5042,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5043,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5044,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5045,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5046,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5047,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5048,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5049,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5050,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5051,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5052,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5053,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5054,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5055,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5057,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5058,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5059,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     },
+     {
+      "tick": 5060,
+      "what": "spill",
+      "id": "glass.You",
+      "on": "felt"
+     }
+    ],
+    "game": [],
+    "lines": [],
+    "moves": [],
+    "presses": []
+   }
+  },
+  {
+   "name": "bottle",
+   "control": "press on the whiskey bottle, carry it over the player's glass, wheel up, F tips it, hold, then the same over Sal's glass, put it back",
+   "wanted": [
+    "bottle.pickup",
+    "pour.own",
+    "pour.overfill",
+    "pour.for",
+    "drink.bottle"
+   ],
+   "fromTick": 5506,
+   "thing": "whiskey_bottle",
+   "took": false,
+   "holds": [
+    null,
+    null
+   ],
+   "toTick": 6117,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [
+     {
+      "tick": 5746,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Vince",
+       "lineId": "D5.08",
+       "words": "Kid, you're humming.",
+       "why": "D5.m01 (Filling a quiet moment: Nothing is happening), set off by talk.quiet",
+       "momentId": "D5.m01",
+       "startTick": 5746
+      }
+     }
+    ],
+    "lines": [
+     {
+      "tick": 5747,
+      "lineId": "D5.08",
+      "speaker": "Vince",
+      "momentId": "D5.m01"
+     }
+    ],
+    "moves": [],
+    "presses": []
+   }
+  },
+  {
+   "name": "dice",
+   "control": "press on a die, move fast toward the middle of the table and let go while moving",
+   "wanted": [
+    "dice.roll",
+    "dice.*"
+   ],
+   "fromTick": 6117,
+   "thing": "dice.0",
+   "took": false,
+   "holds": [
+    null,
+    null
+   ],
+   "toTick": 6728,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [],
+    "lines": [],
+    "moves": [],
+    "presses": []
+   }
+  },
+  {
+   "name": "lighter",
+   "control": "press on the lighter, wheel up, F turns it, hold, put it back",
+   "wanted": [
+    "lighter.flick",
+    "cigar.light"
+   ],
+   "fromTick": 6728,
+   "thing": "lighter",
+   "took": false,
+   "holds": [
+    null,
+    null
+   ],
+   "toTick": 7339,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [
+     {
+      "tick": 7093,
+      "kind": "line_said",
+      "hand": 1,
+      "line": {
+       "speaker": "Sal",
+       "lineId": "D5.01",
+       "words": "I love this game.",
+       "why": "D5.m01 (Filling a quiet moment: Nothing is happening), set off by talk.quiet",
+       "momentId": "D5.m01",
+       "startTick": 7093
+      }
+     }
+    ],
+    "lines": [
+     {
+      "tick": 7094,
+      "lineId": "D5.01",
+      "speaker": "Sal",
+      "momentId": "D5.m01"
+     }
+    ],
+    "moves": [],
+    "presses": []
+   }
+  },
+  {
+   "name": "ranking-card",
+   "control": "press on the worn card of hands, wheel up, hold, put it back",
+   "wanted": [
+    "ranking_card.pickup"
+   ],
+   "fromTick": 7339,
+   "thing": "ranking_card",
+   "took": true,
+   "roseM": 0.23,
+   "turns": 0,
+   "toTick": 7962,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [
+     {
+      "tick": 7692,
+      "what": "knock",
+      "id": "hand:right",
+      "on": "felt"
+     }
+    ],
+    "game": [],
+    "lines": [],
+    "moves": [],
+    "presses": []
+   }
+  },
+  {
+   "name": "mans-glass",
+   "control": "press on Vince's glass, wheel up, hold, put it back",
+   "wanted": [
+    "hands.grab.glass.vince"
+   ],
+   "fromTick": 7962,
+   "thing": "glass.Vince",
+   "took": false,
+   "holds": [
+    null,
+    null
+   ],
+   "toTick": 8573,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [],
+    "lines": [],
+    "moves": [],
+    "presses": []
+   }
+  },
+  {
+   "name": "mans-money",
+   "control": "press on Sal's roll of money and carry it to the player's side",
+   "wanted": [
+    "hands.grab.money.sal",
+    "money.take.pot"
+   ],
+   "fromTick": 8573,
+   "thing": "roll.Sal.0",
+   "took": false,
+   "holds": [
+    null,
+    null
+   ],
+   "toTick": 9184,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [],
+    "lines": [],
+    "moves": [],
+    "presses": []
+   }
+  },
+  {
+   "name": "watch",
+   "control": "W brings the watch up, H presses it, H again, W down",
+   "wanted": [
+    "watch.help"
+   ],
+   "fromTick": 9184,
+   "helpOpened": true,
+   "helpClosed": false,
+   "toTick": 9612,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [],
+    "lines": [],
+    "moves": [],
+    "presses": [
+     {
+      "tick": 9288,
+      "press": "watch.help"
+     }
+    ]
+   }
+  },
+  {
+   "name": "look-away",
+   "control": "drag on empty space to turn the head to the right as far as it goes, hold four seconds, drag back",
+   "wanted": [
+    "stare.start",
+    "stare.end",
+    "look.pink_light",
+    "teller.out_of_view",
+    "lean.back"
+   ],
+   "fromTick": 9612,
+   "headBefore": [
+    -0.088,
+    0,
+    0,
+    0.996
+   ],
+   "headDuring": [
+    -0.076,
+    0.498,
+    0.044,
+    0.863
+   ],
+   "headAfter": [
+    -0.086,
+    -0.194,
+    -0.017,
+    0.977
+   ],
+   "turned": true,
+   "toTick": 10226,
+   "holdsAfter": [
+    null,
+    null
+   ],
+   "heard": {
+    "things": [],
+    "game": [],
+    "lines": [],
+    "moves": [],
+    "presses": []
+   }
+  }
+ ],
+ "waitingAt": {
+  "tick": 3613,
+  "stage": "ante",
+  "pending": {
+   "actor": "You",
+   "what": "ante"
+  },
+  "linesBefore": 20
+ },
+ "things": [
+  "glass.You",
+  "whiskey_bottle",
+  "keys",
+  "ashtray",
+  "lighter",
+  "dice.0",
+  "dice.1",
+  "glass.Sal",
+  "glass.Vince",
+  "glass.Donnie",
+  "cigar_box",
+  "cigar_cutter",
+  "matchbook",
+  "peanut_bowl",
+  "beer_case",
+  "bottle_opener",
+  "caps.0",
+  "caps.1",
+  "caps.2",
+  "house_card",
+  "ranking_card",
+  "stack.Donnie.0",
+  "stack.Donnie.1",
+  "stack.Donnie.2",
+  "stack.Donnie.3",
+  "stack.Donnie.4",
+  "stack.Donnie.5",
+  "stack.Donnie.6",
+  "stack.Donnie.7",
+  "stack.Donnie.8",
+  "stack.Donnie.9",
+  "stack.Donnie.10",
+  "stack.Donnie.11",
+  "stack.Donnie.12",
+  "stack.Donnie.13",
+  "stack.Donnie.14",
+  "roll.Donnie.0",
+  "stack.You.0",
+  "stack.You.1",
+  "stack.You.2",
+  "stack.You.3",
+  "stack.You.4",
+  "stack.You.5",
+  "stack.You.6",
+  "stack.You.7",
+  "stack.You.8",
+  "stack.You.9",
+  "stack.You.10",
+  "stack.You.11",
+  "stack.You.12",
+  "stack.You.13",
+  "stack.You.14",
+  "roll.You.0",
+  "stack.Vince.0",
+  "stack.Vince.1",
+  "stack.Vince.2",
+  "stack.Vince.3",
+  "stack.Vince.4",
+  "stack.Vince.5",
+  "stack.Vince.6",
+  "stack.Vince.7",
+  "stack.Vince.8",
+  "stack.Vince.9",
+  "stack.Vince.10",
+  "stack.Vince.11",
+  "stack.Vince.12",
+  "stack.Vince.13",
+  "stack.Vince.14",
+  "roll.Vince.0",
+  "stack.Sal.0",
+  "stack.Sal.1",
+  "stack.Sal.2",
+  "stack.Sal.3",
+  "stack.Sal.4",
+  "stack.Sal.5",
+  "stack.Sal.6",
+  "stack.Sal.7",
+  "stack.Sal.8",
+  "stack.Sal.9",
+  "stack.Sal.10",
+  "stack.Sal.11",
+  "stack.Sal.12",
+  "stack.Sal.13",
+  "stack.Sal.14",
+  "roll.Sal.0"
+ ],
+ "pageErrors": []
+}

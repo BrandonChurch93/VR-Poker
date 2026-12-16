@@ -325,11 +325,15 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     console.log(`MEASURED, night.first seed ${SEED}, ${TICKS} ticks: table.slap ${gained.length}`);
   }, 60000);
 
-  it("the palm on the table in a played night (seed 2): Donnie laughs forward at tick 55,549 and table.slap starts once, at his seat, on the knock 34 ticks in", () => {
-    const world = createEngine({ seed: 2, mode: "capture", preset: "night.first", config, systems: makeSystems().systems, autoplay: true }).step(56000);
+  // Until the joiner's stage 72b62091351e (Dec 15, 2026) this was seed 2: Donnie laughed forward at tick 55,549 and
+  // table.slap started on tick 55,583. The night moved (STATED by the joiner: the dealer pushes the pot on
+  // `pot_pushed`): MEASURED on the stage, seed 2 has no laugh forward in 72,000 ticks, nor seeds 3, 1987 and 1 in
+  // 60,000; seed 4 has one, Sal's. The same on the bare stage: the sound listens and moves no tick.
+  it("the palm on the table in a played night (seed 4): Sal laughs forward and table.slap starts once in 33,000 ticks, at his seat, on tick 32,586", () => {
+    const world = createEngine({ seed: 4, mode: "capture", preset: "night.first", config, systems: makeSystems().systems, autoplay: true }).step(33000);
     const slaps = (world.sound.events as SoundEvent[]).filter((e) => e.id === "table.slap");
-    expect(slaps.map((e) => `${e.tick} ${e.source} ${e.action} ${e.kind}`)).toEqual(["55583 seat:Donnie play sound"]);
-    console.log(`MEASURED, night.first seed 2, 56,000 ticks: table.slap ${slaps.length}, gain ${slaps[0].gain.toFixed(3)} (${dbOf(slaps[0].gain).toFixed(1)} dB), take ${slaps[0].take}`);
+    expect(slaps.map((e) => `${e.tick} ${e.source} ${e.action} ${e.kind}`)).toEqual(["32586 seat:Sal play sound"]);
+    console.log(`MEASURED, night.first seed 4, 33,000 ticks: table.slap ${slaps.length}, gain ${slaps[0].gain.toFixed(3)} (${dbOf(slaps[0].gain).toFixed(1)} dB), take ${slaps[0].take}`);
   }, 120000);
 
   it("the reading alone: a man in the business on the tick of its third knock gives one sound; a tick off, an idle man, another action's knock, a list too short: by rule", () => {

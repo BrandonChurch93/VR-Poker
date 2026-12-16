@@ -1,0 +1,66 @@
+peanut: press on the peanut bowl, wheel up to the mouth, let go. Ticks 3613 to 4224. MEASURED: a press on a peanut did not take it.
+  the table said: nothing
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: D4.03 (D4.m01), A1.10 (A1.m02)
+  the script waits on: peanut.eat (a producer exists: this act checks the tool hears one)
+glass: press on the player's own glass, wheel up, hold, wheel down, put it back. Ticks 4224 to 4879. MEASURED: the hand took glass.You, it rose 0.379 m.
+  the table said: nothing
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: A1.11 (A1.m03)
+  the script waits on: sip, glass.up
+glass-over: press on the player's own glass, wheel up, F turns it over, hold, turn back, put it back. Ticks 4879 to 5506. MEASURED: the hand took glass.You, it rose 0.221 m.
+  the table said: spill glass.You on felt x62
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: none
+  the script waits on: glass.over
+bottle: press on the whiskey bottle, carry it over the player's glass, wheel up, F tips it, hold, then the same over Sal's glass, put it back. Ticks 5506 to 6117. MEASURED: a press on whiskey_bottle did not take it.
+  the table said: nothing
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: D5.08 (D5.m01)
+  the script waits on: bottle.pickup, pour.own, pour.overfill, pour.for, drink.bottle
+dice: press on a die, move fast toward the middle of the table and let go while moving. Ticks 6117 to 6728. MEASURED: a press on dice.0 did not take it.
+  the table said: nothing
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: none
+  the script waits on: dice.roll, dice.*
+lighter: press on the lighter, wheel up, F turns it, hold, put it back. Ticks 6728 to 7339. MEASURED: a press on lighter did not take it.
+  the table said: nothing
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: D5.01 (D5.m01)
+  the script waits on: lighter.flick, cigar.light
+ranking-card: press on the worn card of hands, wheel up, hold, put it back. Ticks 7339 to 7962. MEASURED: the hand took ranking_card, it rose 0.230 m.
+  the table said: knock hand:right on felt
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: none
+  the script waits on: ranking_card.pickup
+mans-glass: press on Vince's glass, wheel up, hold, put it back. Ticks 7962 to 8573. MEASURED: a press on glass.Vince did not take it.
+  the table said: nothing
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: none
+  the script waits on: hands.grab.glass.vince
+mans-money: press on Sal's roll of money and carry it to the player's side. Ticks 8573 to 9184. MEASURED: a press on roll.Sal.0 did not take it.
+  the table said: nothing
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: none
+  the script waits on: hands.grab.money.sal, money.take.pot
+watch: W brings the watch up, H presses it, H again, W down. Ticks 9184 to 9612. MEASURED: helpOpened true, helpClosed false.
+  the table said: nothing
+  the game heard of the player: nothing
+  the hands' reader: press watch.help
+  lines that began: none
+  the script waits on: watch.help
+look-away: drag on empty space to turn the head to the right as far as it goes, hold four seconds, drag back. Ticks 9612 to 10226. MEASURED: turned true.
+  the table said: nothing
+  the game heard of the player: nothing
+  the hands' reader: nothing
+  lines that began: none
+  the script waits on: stare.start, stare.end, look.pink_light, teller.out_of_view, lean.back
