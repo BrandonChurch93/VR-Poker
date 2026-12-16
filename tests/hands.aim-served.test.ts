@@ -8,7 +8,11 @@
 //     the man the pointer is on, and neither the hand nor the thing is between the eyes and him;
 //   - T closes the source's own pinch (the finger the shop reads) and tips nothing; T up lets nothing go;
 //   - the button's up with the pointer past the arm throws nothing: the thing is laid within the arm, upright;
-//   - clippers and the tonic are carried on the arm the same way, and T squeezes neither.
+//   - clippers, the tonic, the flare and the camera are carried on the arm the same way; T closes the finger on each
+//     (the source's pinch 0 on the settled hold, 1 with the key down, 0 again) and the shop hears it: the clippers
+//     switch on and off, the tonic opens, the flare is struck, the camera takes a picture. MEASURED before (Dec 16,
+//     2026, 4:15 AM MT, the mouse alone): pinch 0 at every tick on the clippers, the tonic and the camera and 1 on the
+//     flare, and the shop heard no use of any of them by any key.
 // By ticks, never by seconds. Numbers are printed as measures.
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -241,8 +245,16 @@ describe("a served thing held by the mouse from the seat (B8382, B8385)", () => 
     }, 300_000);
   }
 
-  for (const item of ["clippers", "tonic"] as const) {
-    it(`the ${item}: carried with the pointer on each man the wrist stays on the arm, T squeezes nothing, the button's up throws nothing`, () => {
+  /** What the shop is to have heard after T at each of the three men, by the sound's id or the event's name, and how often. */
+  const HEARD: Record<string, Record<string, number>> = {
+    clippers: { "clip.on": 2, "clip.off": 1 },
+    tonic: { "tonic.open": 1 },
+    flare: { "use.flare.strike": 1 },
+    // (three keys 132 ticks apart; the shop's own rule lets one picture in config.shop.cameraRechargeSeconds: the second key is inside it)
+    camera: { "camera.shot": 2 },
+  };
+  for (const item of ["clippers", "tonic", "flare", "camera"] as const) {
+    it(`the ${item}: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing`, () => {
       const n = served(item);
       const { world, side } = n;
       expect(isAimed({ kind: n.thing().kind })).toBe(false);
@@ -255,9 +267,17 @@ describe("a served thing held by the mouse from the seat (B8382, B8385)", () => 
         const held = n.pinch[side];
         n.key("tip", false);
         n.step(30);
-        console.log(`${item} at ${man} (tick ${world.tick}): the thing ${dist(n.inHand().p, n.headOf(man)).toFixed(3)} m from the middle of his head; pinch ${open.toFixed(2)} before T, ${held.toFixed(2)} with T held`);
-        expect(held).toBe(open);
+        console.log(`${item} at ${man} (tick ${world.tick}): the thing ${dist(n.inHand().p, n.headOf(man)).toFixed(3)} m from the middle of his head; pinch ${open.toFixed(2)} before T, ${held.toFixed(2)} with T held, ${n.pinch[side].toFixed(2)} after`);
+        expect(open, "the finger is off it before the key").toBe(0);
+        expect(held, "the finger is closed with the key down").toBe(1);
+        expect(n.pinch[side], "the finger is off it again").toBe(0);
         expect(world.hands[side].holds).toBe(n.id);
+      }
+      const heard = [...n.uses(), ...world.sound.events.filter((e) => e.action === "play").map((e) => e.id)];
+      for (const [name, times] of Object.entries(HEARD[item]!)) {
+        const got = heard.filter((h) => h === name).length;
+        console.log(`${item}: the shop heard ${name} ${got} times by T at the three men`);
+        expect(got, name).toBe(times);
       }
       const end = laid(n, 120);
       console.log(`${item}: wrist at most ${n.read.wristMost.toFixed(3)} m from the shoulder (arm ${ARM_M} m), eyes at most ${n.read.headMost.toFixed(3)} m from the seat; button up on Sal: laid ${end.fromShoulder.toFixed(3)} m from the shoulder, ${end.went.toFixed(3)} m from the hand, fastest ${end.fastest.toFixed(2)} m/s, up.y ${end.upY.toFixed(3)}`);
@@ -269,4 +289,63 @@ describe("a served thing held by the mouse from the seat (B8382, B8385)", () => 
       expect(end.fromShoulder).toBeLessThan(ARM_M + 0.12);
     }, 300_000);
   }
+});
+
+describe("the lighter of the table, held by the mouse (B8047)", () => {
+  it("taken with E and a press, T flicks it: the finger 0, 1 with the key down, 0 again, the flame up once, and the lid shuts when the button lets it go", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    const v1 = gameViews["room.v1"];
+    const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead: [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]] });
+    const pinch = { left: 0, right: 0 };
+    night.setSource({
+      name: mouse.name,
+      at(tick, w) {
+        const i = mouse.at(tick, w);
+        pinch.left = i.hands.left?.pinch ?? 0;
+        pinch.right = i.hands.right?.pinch ?? 0;
+        return i;
+      },
+    });
+    const step = (k: number) => night.engine.step(k);
+    const lighter = world.things.list.find((t) => t.kind === "lighter")!;
+    const point = () => {
+      const at = mouse.screenOf([lighter.p[0], lighter.p[1], lighter.p[2]])!;
+      mouse.push(world.tick, { type: "move", x: at[0], y: at[1] });
+    };
+    const key = (what: MouseDo, down: boolean) => mouse.push(world.tick, { type: "key", code: code(what), down });
+    step(120);
+    point();
+    step(20);
+    key("lean", true);
+    step(60);
+    point();
+    step(20);
+    mouse.push(world.tick, { type: "down" });
+    step(120);
+    key("lean", false);
+    step(60);
+    const side: HandSide | null = world.hands.right.holds === lighter.id ? "right" : world.hands.left.holds === lighter.id ? "left" : null;
+    expect(side).not.toBeNull();
+    const flames = () => world.sound.events.filter((e) => e.id === "lighter.flame" && e.action === "play").length;
+    const open = pinch[side!];
+    expect(world.shop?.lighterLit).not.toBe(true);
+    key("tip", true);
+    step(20);
+    const held = pinch[side!];
+    const lit = world.shop?.lighterLit;
+    key("tip", false);
+    step(30);
+    console.log(`the lighter in the ${side} hand (tick ${world.tick}): pinch ${open.toFixed(2)} before T, ${held.toFixed(2)} with T held, ${pinch[side!].toFixed(2)} after; lit ${lit}; lighter.flame played ${flames()} times`);
+    expect(open).toBe(0);
+    expect(held).toBe(1);
+    expect(pinch[side!]).toBe(0);
+    expect(lit).toBe(true);
+    expect(flames()).toBe(1);
+    expect(world.hands[side!].holds).toBe(lighter.id);
+    mouse.push(world.tick, { type: "up" });
+    step(120);
+    expect(world.hands[side!].holds).toBeNull();
+    expect(world.shop?.lighterLit).not.toBe(true);
+  }, 120_000);
 });

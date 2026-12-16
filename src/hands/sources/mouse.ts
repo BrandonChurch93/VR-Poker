@@ -10,7 +10,7 @@
 import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { READ_CARD_HOLDS, carriedAt, chainGripFor, gripFor, isAimed, isFlatCore } from "../grips";
+import { READ_CARD_HOLDS, carriedAt, chainGripFor, gripFor, isAimed, isFlatCore, workedBy } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -1920,7 +1920,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (aimedHeld && isAimed(aimedHeld)) {
           // a thing that is aimed is squeezed, not tipped (AIM): in the hand that carries it, turned neither to him nor to the men
           if (h.mode === "carry" && TURNS[h.turn] === "down") h.squeeze = true;
+        } else if (h.holds !== null && workedBy(aimedHeld)?.tips === false) {
+          // a thing the shop works by the finger (WORKED_KINDS): the finger closes on it and it is not tipped
+          if (h.mode === "carry") h.squeeze = true;
         } else if (h.holds !== null) {
+          // (the tonic: tipped, and the finger with it)
+          if (workedBy(aimedHeld) && h.mode === "carry") h.squeeze = true;
           h.tipping = true;
           // on a glass (not the one in the hand): the vessel's mouth goes over that glass's rim (carry, pourOver)
           const under = pointed(world, side);
@@ -2339,7 +2344,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // the tip of the held thing follows its key: up while it is down and the hand carries, back when it is not
         const h = s[side];
         if (h.holds === null) h.tipping = false;
-        if (h.holds === null || h.mode !== "carry" || TURNS[h.turn] !== "down") h.squeeze = false;
+        if (h.holds === null || h.mode !== "carry" || (TURNS[h.turn] !== "down" && !workedBy(held(world, h)))) h.squeeze = false;
         // (the glass poured into is forgotten once the vessel is upright and off it: pouredAway)
         if (!h.tipping && h.tip <= 1e-6 && h.pourInto !== null && pouredAway(world, h)) h.pourInto = null;
         // (poured into a glass, the vessel does not begin to lean before its mouth is over that glass)
@@ -2361,12 +2366,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       shapesNow = null;
     }
   };
+  /** The hand holds, settled, a thing the shop works by the finger and the key is up: read on each tick from the world, not kept. */
+  const fingerOff: Record<HandSide, boolean> = { left: false, right: false };
   const input = (side: HandSide): HandInput => {
     const h = s[side];
     const wrist: Pose = { p: h.p, q: h.q };
     // (sentTo: the place named for the thing let go this tick, on a table that takes a place; the lead's B1909)
     // (the key that tips, held on a thing that is aimed: the finger is closed on it, AIM)
-    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}) };
+    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}) };
   };
   const headTurn = (): Quat => {
     const cam = camera();
@@ -2391,6 +2398,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s.tick++;
           stepOnce(world);
         }
+      }
+      // (a thing worked by the finger, its hold settled: the finger is off it until the key, so the shop hears the key)
+      for (const side of ["left", "right"] as const) {
+        const h = s[side];
+        fingerOff[side] = h.holds !== null && !h.squeeze && world.hands[side].holds === h.holds && Number(world.hands[side].gripBlend) >= 1 && workedBy(held(world, h)) !== undefined;
       }
       return { tick: Math.max(0, s.tick), head: { p: [headAt[0], headAt[1], headAt[2]], q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: [] };
     },
