@@ -113,7 +113,9 @@ describe("Vince's own bowl at E4.08", () => {
     expect(t.owner).toBeNull();
     const way = vinceBowlWay(n.world)!;
     expect(way).toMatchObject({ id: "bowl.Vince", lineStart: 40, madeTick: 40, hand: "right", back: false, slid: false, given: false });
-    expect(way.fromTick - way.madeTick).toBe(Math.round(VINCE_BOWL.riseSeconds * HZ));
+    // (restated Dec 15, 2026, the lead's B8247: it stands at `origin` for handTicks, 20, before it starts up; this was fromTick - madeTick)
+    expect(way.riseTick - way.madeTick).toBe(VINCE_BOWL.handTicks);
+    expect(way.fromTick - way.riseTick).toBe(Math.round(VINCE_BOWL.riseSeconds * HZ));
     expect(way.downTick - way.fromTick).toBe(Math.round(VINCE_BOWL.carrySeconds * HZ));
     expect(way.origin).toEqual(vinceBowlOrigin());
     expect(way.from).toEqual(vinceBowlFrom());
@@ -266,6 +268,77 @@ describe("Vince's own bowl at E4.08", () => {
     expect(seenB.most).toBeLessThanOrEqual(0.06);
     expect(b.rows.filter((r) => r.cue === "shop.slide").length).toBe(1);
     expect(b.rows.filter((r) => r.what === "landed" && r.id === "bowl.Vince").map((r) => r.on)).toEqual(["felt"]);
+  });
+
+  it("his hand first, and the game's before the bowl's (B8247): it stands at origin 20 ticks before it starts up; a deal started while it is held out ends the offer and he takes it back the whole way, standing 20 ticks at origin before it is put away; a move of the game as his action has it back below the rim in 16 ticks; and it is not made on a tick a move of the game has his hand", () => {
+    // 1. it stands, then rises
+    const a = night();
+    a.step(40);
+    say(a, line(40));
+    const seenA = follow(a);
+    const at: Vec3[] = [];
+    a.each = ((was) => (tick: number) => { was?.(tick); at[tick] = [...bowl(a)!.p] as Vec3; })(a.each);
+    a.step(1);
+    const wayA = vinceBowlWay(a.world)!;
+    a.step(149);
+    for (let k = 40; k <= wayA.riseTick; k++) expect(far(at[k]!, wayA.origin), `at origin on tick ${k}`).toBeLessThan(1e-9);
+    expect(at[wayA.riseTick + 1]![1]).toBeGreaterThan(wayA.origin[1]);
+    expect(far(at[wayA.fromTick]!, wayA.from)).toBeLessThan(1e-9);
+    expect(far(at[wayA.downTick]!, vinceBowlHold())).toBeLessThan(1e-9);
+    // 2. the deal starts on tick 190, while it is held out
+    expect(a.tick).toBe(190);
+    a.world.game.happenings = [{ kind: "deal_started" }] as never;
+    a.step(1);
+    a.world.game.happenings = [];
+    expect(vinceBowlWay(a.world)).toMatchObject({ back: true, ended: "deal", restTick: 190, backOverTick: 190 + 36, backDownTick: 190 + 66, awayTick: 190 + 86, given: false });
+    expect(vinceBowlInHand(a.world, 191)).toBe(true);
+    a.step(66);
+    for (let k = 190 + 66; k < 190 + 86; k++) {
+      if (k >= a.tick) a.step(1);
+      expect(far(at[k]!, wayA.origin), `back at origin on tick ${k}`).toBeLessThan(1e-9);
+      expect(bowl(a)!.where, `tick ${k}`).toBe("air");
+    }
+    a.step(2);
+    expect(bowl(a)!.where).toBe("away");
+    expect(bowl(a)!.owner).toBeNull();
+    expect(vinceBowlInHand(a.world, a.tick)).toBe(false);
+    expect(seenA.most).toBeLessThanOrEqual(0.06);
+    expect(seenA.leastOver).toBeGreaterThanOrEqual(0.02);
+    expect(a.rows.filter((r) => r.id === "bowl.Vince")).toEqual([]);
+
+    // 3. a move of the game is his action from tick 200, the bowl held out
+    const b = night();
+    b.step(40);
+    say(b, line(40));
+    const seenB = follow(b);
+    b.step(160);
+    const man = b.world.men.Vince as { action: string; actionSince: number };
+    const idle = man.action;
+    man.action = "look at his cards";
+    man.actionSince = 200;
+    b.step(1);
+    expect(vinceBowlWay(b.world)).toMatchObject({ back: true, ended: "game", restTick: 200, backDownTick: 216, awayTick: 216, given: false });
+    b.step(15);
+    expect(bowl(b)!.where).toBe("air");
+    b.step(1);
+    expect(bowl(b)!.where).toBe("away");
+    expect(far(bowl(b)!.p, vinceBowlOrigin())).toBeLessThan(1e-9);
+    expect(bowl(b)!.owner).toBeNull();
+    console.log(`[vince bowl] back below the rim in 16 ticks from a move of the game: longest step ${(seenB.most * 1000).toFixed(1)} mm in a tick, least over what lies under it ${(seenB.leastOver * 1000).toFixed(1)} mm`);
+    expect(seenB.most).toBeLessThanOrEqual(0.07);
+    expect(seenB.leastOver).toBeGreaterThanOrEqual(0.02);
+
+    // 4. the line starts while a move of the game has his hand: the bowl is made on the first tick it has not
+    const c = night();
+    c.step(40);
+    const manC = c.world.men.Vince as { action: string; actionSince: number };
+    manC.action = "look at his cards";
+    say(c, line(40));
+    c.step(30);
+    expect(bowl(c)).toBeUndefined();
+    manC.action = idle;
+    c.step(1);
+    expect(vinceBowlWay(c.world)).toMatchObject({ lineStart: 40, madeTick: 70, riseTick: 90 });
   });
 
   it("a night cut in the middle of the way and played on ends the same, slid or held out", () => {
