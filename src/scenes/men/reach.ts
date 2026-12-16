@@ -841,6 +841,63 @@ export const makeReach = (
   const [rollWidth, rollHeight] = kindOf("roll").size;
   const radius = rollHeight / 2;
   const rollSpot = moneySpots(seat).roll.at;
+  // B9172: one of five pays. Piece 3 is that stack, 4..7 the change.
+  // The top of the right pile is 1, its base 0; 2 crosses from the
+  // other pile under both, after they have lifted off the felt.
+  const bet = seat === "Donnie";
+  const meet = bet ? 6 : 9;
+  const ownClip = bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
+  const onePaid = (step: number, piece: number): THREE.Vector3 => {
+    const pos = (x: number, layer: number, z: number) =>
+      new THREE.Vector3(x / 1000, TABLE.feltY + (layer + 0.5) * REACH.stackM, z / 1000);
+    if (piece < 0) return new THREE.Vector3(rollSpot[0], TABLE.feltY + radius, rollSpot[1]);
+    const j = step - meet, h = (bet ? 1 : 2) + piece - 3;
+    if (j === -3) return pos(rollSpot[0] * 1000, h, rollSpot[1] * 1000);
+    if (j === -2) return bet ? pos(435, h, 14) : pos(-323, h, 12);
+    if (piece >= 4) {
+      if (bet) return j === -1 ? pos(381, h, 2) : j === 0 ? pos(386, h, 11) :
+        j === 1 ? pos(380, h, 4) : pos(379, piece - 4, 39);
+      return j === -1 ? pos(-381, h, 5) : j === 0 ? pos(-438, piece - 3, 17) :
+        j === 1 ? pos(-411, piece - 3, -26) : pos(-392, piece - 4, 15);
+    }
+    if (j === -1) return bet ? pos(444, h, 66) : pos(-318, h, 63);
+    if (bet) {
+      const y = piece === 3 ? 1 : 0;
+      if (j === 0) return pos(407, y, 84);
+      if (j === 1) return pos(357, y, 88);
+      if (j === 2) return pos(310, y + 4, 90);
+      if (j === 7) return pos(226, y, 45);
+      return pos(293 - (j - 3) * 4, y + 2, 72 - (j - 3) * 6);
+    }
+    if (j === 0) return piece === 2 ? pos(-411.5, 0, 30.5) : pos(-325, piece === 3 ? 2 : piece, 88);
+    const layer = piece === 2 ? 0 : piece === 3 ? 3 : piece + 1;
+    if (j === 1) return piece === 2 ? pos(-362, 0, 57) : pos(-304, layer, 86);
+    if (j === 2) return piece === 2 ? pos(-316, 4, 78) : pos(-292, layer + 4, 90);
+    if (j === 7) return pos(-222, layer, 46);
+    return pos(-293 + (j - 3) * 5, layer + 2, 80 - (j - 3) * 9.33);
+  };
+  // Start the skin solve with a spread grip on the two columns. Wrist
+  // offsets from the active face in mm, then rotation vector relative
+  // to the clip's hand in hundredths of a radian. Shared across skins.
+  const spreadGrip: Record<number, [number, number, number, number, number, number]> = bet ? {
+    3: [46.18, 86.63, -90, 22.8, 11.11, -32.21],
+    4: [38.99, 71.91, -96.59, -8.41, -4.27, -6.9],
+    5: [46.55, 86.63, -93.2, 15.82, 2.56, -28.75],
+    6: [57.39, 97.34, -113.39, 17.49, 50.74, -17.14],
+    7: [110.49, 84.81, -119.24, 18.77, 43.49, -28.86],
+    8: [100.14, 65.46, -127.49, 7.45, 30.26, -20.08],
+    9: [105, 83.52, -97, -0.89, 0, -1.3],
+    10: [108, 80.53, -93, -1.41, 0, -2.04],
+    11: [112, 77.54, -93, -2, 0, -2.86],
+    12: [113, 74.55, -92, -2.74, 0, -3.82],
+    13: [151.08, 81.25, -83.91, 3.87, -10.02, -2.23],
+  } : {
+    8: [-138.53, 116.27, 37.2, 13.23, -39.05, -7.42],
+    9: [-146.14, 121.68, 30.38, -15.35, -5.11, 18.76],
+    10: [-122.52, 94.7, 7.07, 15.97, 25.67, 1.37],
+    11: [-127.17, 81.15, 37.3, -3.7, 27.55, 22.16],
+    14: [-182, 85, 45, 0, 0, 0],
+  };
   const atRoll = (x: unknown, y: unknown, z: unknown) =>
     typeof x === "number" && typeof y === "number" && typeof z === "number" &&
     Math.hypot(x - rollSpot[0], y - TABLE.feltY - radius, z - rollSpot[1]) < 1e-5;
@@ -926,12 +983,12 @@ export const makeReach = (
     return late <= 0 ? step : step <= first + late ? Math.round((step * first) / (first + late)) : step - late;
   };
   /** His stacks on the move of the action he is doing: the top one of each grab, and the place of the highest of the move as the stamps have it. Null: none. */
-  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; separated: boolean } | null => {
+  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean } | null => {
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
     let top: Vec3 | null = null;
     let any = false, separated = false;
-    let own = false;
+    let own = false, single = false;
     // The last grab of the move that takes a stack, as the stamps count the move's stacks (-1: none read).
     let last = -1;
     const firstTick = world.tick === s.actionSince;
@@ -945,8 +1002,11 @@ export const makeReach = (
       // that carry a stamp and no `mvSince` are this action's, and the way's first share is drawn on that tick.
       if (d.mvSince !== s.actionSince && !(firstTick && typeof d.mvSince !== "number" && typeof d.mvFirst === "number")) continue;
       any = true;
-      if (d.mvKind === "raise" && d.mvOf === 4 && typeof d.mvOwn === "number" && d.mvOwn === d.mvFirst &&
-          atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) own = true;
+      if (d.mvKind === (bet ? "bet" : "raise") && d.mvOf === (bet ? 2 : 4) && typeof d.mvOwn === "number" &&
+          d.mvOwn === d.mvFirst && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) {
+        single = d.mvOwnLying === (bet ? 1 : 3);
+        own = single || !bet && d.mvOwnLying === 1;
+      }
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       if (d.mvNth === 0) separated = splitRail(track, String(d.mvKind), Number(d.mvOf), top);
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
@@ -955,7 +1015,7 @@ export const makeReach = (
       tops[pair] = Number(d.mvFy);
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
-    return any ? { tops, wheres, top, last, own, separated } : null;
+    return any ? { tops, wheres, top, last, own, single, separated } : null;
   };
   /**
    * THE SLICE OF THE START WHOSE CLIP IS DRAWN (the lead's B2813 (2), Dec 7, 2026). A push that cut a sip is drawn
@@ -1757,31 +1817,41 @@ export const makeReach = (
     // (`came.before`) and from the clip's step 0; `came.step` is there the walk's length on the action's clock.
     const came = came0 && joinedLate(s) ? { ...came0, step: 0 } : came0;
     const paced = came !== null && now.step >= came.step && first > came.step;
-    if (seat === "Vince" && now.name === "vince.action.raise.3" && on.own && step <= 16) {
-      const key = Math.max(5, step);
-      const roll = key === 5;
-      const target = fromBreak(key, roll ? -1 : key < 8 ? 5 : 3);
+    if ((bet || seat === "Vince") && now.name === ownClip && on.own && step <= meet + 7) {
+      const touch = meet - 4, change = on.single ? 7 : 5;
+      const path = on.single ? onePaid : fromBreak;
+      const key = Math.max(touch, step);
+      const roll = key === touch;
+      const target = path(key, roll ? -1 : key < meet - 1 ? change : 3);
       target.y += (roll ? radius : REACH.stackM / 2) + REACH.clearM;
       const finger = track.grabs[0]!.fingers[1];
       if (paced && came) cameAt(came, poseBefore!);
-      reachAt(track, Math.max(9, key), 0, key <= 9 ? 1 : shares.to, target.y, spots[1]!, g0, t0);
+      reachAt(track, Math.max(meet, key), 0, key <= meet ? 1 : shares.to, target.y, spots[1]!, g0, t0);
       wrist.copy(target).sub(_a.copy(track.pad.get(finger)![key]!).multiply(_scale).applyQuaternion(t0));
       if (key === 8) wrist.x += 0.008;
       wrist.y += 0.01;
-      const part = Math.min(1, (step + 1) / 6);
-      if (step < 5 && came) {
+      const offset = on.single && spreadGrip[key];
+      if (offset) {
+        const [x, y, z, a, b, c] = offset;
+        wrist.set(x, y, z).multiplyScalar(0.001).add(target);
+        const axis = new THREE.Vector3(a, b, c);
+        const angle = axis.length() / 100;
+        t0.premultiply(new THREE.Quaternion().setFromAxisAngle(axis.normalize(), angle));
+      }
+      const part = Math.min(1, (step + 1) / (touch + 1));
+      if (step < touch && came) {
         wrist.lerpVectors(cameWrist, wrist, part);
         t0.copy(qNow.copy(cameTurn).slerp(t0, part));
       }
       brace(wrist, 1);
       let shortM = solveArm(upper, fore, hand, wrist, t0);
-      const split = key >= 8 && key <= 10;
-      const second = fromBreak(key, 5);
+      const split = key >= meet - 1 && key <= meet + (on.single ? 2 : 1);
+      const second = path(key, change);
       second.y += REACH.stackM / 2 + REACH.clearM;
       // Read the actual posed skin. On the split steps, move vertically
       // onto the first face and tip around that contact onto the second.
       // The roll is a horizontal cylinder, not a flat rectangular face.
-      if (step >= 5) for (let pass = 0; pass < 6; pass++) {
+      if (step >= touch) for (let pass = 0; pass < 6; pass++) {
         const seen = new Set<THREE.Skeleton>();
         let y = Infinity, y2 = Infinity;
         const main = new THREE.Vector3(), other = new THREE.Vector3();
@@ -1981,7 +2051,33 @@ export const makeReach = (
   };
 
   const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
-    if (seat === "Vince" && move.seat === seat && move.action === "raise" && clipOf(move.action, move.variant) === "vince.action.raise.3" &&
+    if ((bet || seat === "Vince") && move.seat === seat && move.action === (bet ? "push a bet" : "raise") &&
+        clipOf(move.action, move.variant) === ownClip && move.ownLying === (bet ? 1 : 3) &&
+        move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll)) {
+      const n = move.nth, count = bet ? 2 : 4;
+      const paying = move.kind === (bet ? "bet" : "raise");
+      if (!Number.isInteger(n) || (!(paying && n < count - 1) && !atRoll(...move.from))) return null;
+      let piece: number;
+      if (move.kind === "roll_in" && move.thingKind === "roll" && !move.fromHand && n === 0 && move.of === 1) piece = -1;
+      else if (move.thingKind !== "stack") return null;
+      else if (move.kind === "change_out" && move.of === 5 && n >= 1 && n <= 4 && move.fromHand) piece = n + 3;
+      else if (paying && move.of === count && n >= 0 && n < count && !!move.fromHand === (n === count - 1)) {
+        const [x, y, z] = move.from;
+        const near = (pile: number, layer: number) => Math.hypot(x - spots[pile]![0], z - spots[pile]![1]) <= 0.005 &&
+          Math.abs(y - TABLE.feltY - (layer + 0.5) * REACH.stackM) < 1e-5;
+        if (move.fromHand) piece = 3;
+        else if (!bet && n === 0 && near(1, 1)) piece = 1;
+        else if (!bet && n > 0 && near(0, 0)) piece = 2;
+        else if ((bet || n > 0) && near(1, 0)) piece = 0;
+        else return null;
+      } else return null;
+      return {
+        touch: move.actionSince + (piece < 0 ? meet - 4 : piece < 3 ? meet : meet - 3) * k,
+        letGo: move.actionSince + (piece < 0 ? (meet - 3) * k - 1 : (piece >= 4 ? meet + 2 : meet + 7) * k),
+        holdAt: tick => onePaid(Math.floor((tick - move.actionSince) / k), piece).toArray(),
+      };
+    }
+    if (seat === "Vince" && move.seat === seat && move.ownLying === 1 && move.action === "raise" && clipOf(move.action, move.variant) === "vince.action.raise.3" &&
         move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll) &&
         (move.kind === "raise" && move.nth === 0 || atRoll(...move.from)) && (
           move.kind === "roll_in" && move.thingKind === "roll" && move.nth === 0 && move.of === 1 ||
@@ -2155,13 +2251,18 @@ export const registerReach = (reach: Reach): (() => void) => {
   const offSteps = registerHandSteps(reach.seat, (move) => reach.giver(move) ?? reach.bringer(move));
   const offTouch = registerTouchTick(reach.seat, reach.namer);
   const places = moneySpots(reach.seat);
-  const offOwn = reach.seat === "Vince" ? registerOwnBreak(reach.seat, "raise",
+  const bet = reach.seat === "Donnie";
+  const offOwn = bet || reach.seat === "Vince" ? registerOwnBreak(reach.seat, bet ? "bet" : "raise",
     ({ stacks, worth, lying, loose, lyingAt, rollAt }) => {
-      if (stacks !== 4 || worth !== 5 || lying !== 1 || loose !== 1 || lyingAt.length !== 1) return false;
-      const [x, y, z] = lyingAt[0]!;
-      const [a, b] = places.stacks[1]!.at;
+      if (stacks !== (bet ? 2 : 4) || worth !== 5 || (lying !== 1 && (bet || lying !== 3)) ||
+          loose !== lying || lyingAt.length !== lying) return false;
+      const at = (pile: number, layer: number) => {
+        const [a, b] = places.stacks[pile]!.at;
+        return lyingAt.some(([x, y, z]) => Math.hypot(x - a, z - b) <= 0.005 &&
+          Math.abs(y - TABLE.feltY - REACH.stackM * (layer + 0.5)) < 1e-5);
+      };
       const [u, v] = places.roll.at;
-      return Math.hypot(x - a, z - b) <= 0.005 && Math.abs(y - TABLE.feltY - REACH.stackM / 2) < 1e-5 &&
+      return at(1, 0) && (lying === 1 || at(0, 0) && at(1, 1)) &&
         Math.hypot(rollAt[0] - u, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - v) < 1e-5;
     }) : null;
   return () => {
