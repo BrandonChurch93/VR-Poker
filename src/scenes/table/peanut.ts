@@ -56,6 +56,18 @@ const closed = (h: Readonly<HandState>): boolean => h.pinch >= handsTuning.grabP
 const standsOpen = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data.path && typeof g.data.takeSince !== "number" && !tipped(g) && qTurn(g.q, [0, 1, 0])[1] >= 0.99;
 
 /**
+ * VINCE'S BOWL WHILE HE HOLDS IT OUT (vincebowl.ts; the lead's B8241, Dec 15, 2026: "confirm player can take a
+ * nut while the offer is extended"): upright in his hand over the felt, in no hand of the player's. A hand that
+ * closes in its opening has a peanut out of it, as out of a bowl that stands; the bowl stays in Vince's hand.
+ */
+const offered = (b: Thing): boolean => b.data.vinceBowl === true && b.data.path === true && b.where === "air" && b.heldBy === null && qTurn(b.q, [0, 1, 0])[1] >= 0.99;
+/** Vince's held-out bowl whose opening the point is in, or null: for the hands' port, which gives a hand that closes there no bowl. */
+export const offeredBowlAt = (things: ThingsSlice, at: Vec3): Thing | null => {
+  const b = peanutBowlAt(things, at);
+  return b && offered(b) ? b : null;
+};
+
+/**
  * The bowl whose opening the point is in, or null: a bowl that stands free, or one the player's OTHER hand
  * holds (`side` is the hand that reaches in). A held bowl is read in its own frame, so it may be held leaning.
  */
@@ -63,7 +75,7 @@ export const peanutBowlAt = (things: ThingsSlice, at: Vec3, side: string | null 
   for (const b of things.list) {
     if (!b || b.kind !== "peanut_bowl" || b.where === "away") continue;
     const held = b.heldBy !== null && b.heldBy !== side;
-    if (!held && !standsOpen(b)) continue;
+    if (!held && !standsOpen(b) && !offered(b)) continue;
     const half = halfOf(b);
     const [x, y, z, w] = b.q;
     // the point in the bowl's own frame (q's inverse turn)

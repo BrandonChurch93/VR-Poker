@@ -54,6 +54,8 @@ export * from "./landing";
 export * from "./bought";
 export * from "./letgo";
 export * from "./beer";
+export { offeredBowlAt } from "./peanut";
+export * from "./vincebowl";
 export * from "./ahead";
 export * from "./takeoff";
 export * from "./dice";

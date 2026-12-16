@@ -4,13 +4,16 @@
 // emerging below Vince's rim and sliding to your left ... Preserve the side and bought bowls.").
 //
 // The table's own step in Node. The talk's unit is not stepped: the entry of world.talk.speaking is written
-// as the talk writes it (core/world.ts, SpokenLine). The hand is set as a test sets it. No man's hand is
-// here: his reach on the bowl is the men's builder's. MEASURED in Node; Headset: UNKNOWN.
+// as the talk writes it (core/world.ts, SpokenLine). The hand is set as a test sets it, but in the last row,
+// which steps the hands' unit (src/hands) before the table each tick with wrists steered by this file. No
+// man's hand is here: his reach on the bowl is the men's builder's. MEASURED in Node; Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type SpokenLine, type Thing, type Vec3, type World } from "../src/core/world";
-import { HAND, system } from "../src/scenes/table";
+import { handsSystem } from "../src/hands";
+import { tablePort } from "../src/hands/table-port";
+import { HAND, gripPointOf, system } from "../src/scenes/table";
 import { TABLE } from "../src/scenes/table/layout";
 import { footprintOf, gapBetween, LANDING } from "../src/scenes/table/landing";
 import { VINCE_BOWL, vinceBowlFrom, vinceBowlHold, vinceBowlInHand, vinceBowlOrigin, vinceBowlPalmAt, vinceBowlPlaces, vinceBowlPoseAt, vinceBowlWay } from "../src/scenes/table/vincebowl";
@@ -282,6 +285,69 @@ describe("Vince's own bowl at E4.08", () => {
       expect(bowl(b)!.where).toBe(bowl(a)!.where);
       expect(vinceBowlWay(b.world)).toEqual(vinceBowlWay(a.world));
       expect(b.rows.filter((r) => r.cue === "shop.slide").length).toBe(room ? 1 : 0);
+    }
+  });
+  it("with the hands' unit stepped, the offer extended (B8241): the right hand closes in the held-out bowl and has a peanut, the bowl still in Vince's hand; then the left hand closes on its rim from outside and has the bowl, the player's", () => {
+    type Q = [number, number, number, number];
+    const idq: Q = [0, 0, 0, 1];
+    // The bowl is the whole hand's (kinds.ts, grip "fist"): the hands' unit gives it to a hand whose palm faces it.
+    // MEASURED Dec 15, 2026 on the held-out bowl, a pinch and a fist alike, the grip point 4 mm outside its rim or
+    // 30 mm under its middle, eight turns of the wrist: from the player's side the wrist turned x +90 takes it (1
+    // of 8 turns), from either side across the table 2 of 8 each, from under it 7 of 8; a level palm beside it
+    // takes nothing. This row's left hand comes from the player's side with the wrist turned x +90.
+    const palmToBowl: Q = [Math.SQRT1_2, 0, 0, Math.SQRT1_2];
+    for (const mode of ["pinch", "fist"] as const) {
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      const hands = handsSystem(tablePort);
+      hands.init?.(world, ctx);
+      system.init?.(world, ctx);
+      let wristR: Vec3 = [0.3, 1.1, 0.75];
+      let wristL: Vec3 = [-0.3, 1.1, 0.75];
+      let madeAt = -1;
+      let nutHeldAt = -1;
+      let bowlHeldAt = -1;
+      let bowlAtNut: { heldBy: string | null; path: unknown; owner: string | null; given: boolean } | null = null;
+      const steer = (wrist: Vec3, want: Vec3, q: Q = idq): Vec3 => {
+        const gp = gripPointOf({ p: wrist, q });
+        const d: Vec3 = [want[0] - gp[0], want[1] - gp[1], want[2] - gp[2]];
+        const k = Math.min(1, 0.03 / Math.max(Math.hypot(d[0], d[1], d[2]), 1e-9));
+        return [wrist[0] + d[0] * k, wrist[1] + d[1] * k, wrist[2] + d[2] * k];
+      };
+      for (let tick = 0; tick < 330; tick++) {
+        world.tick = tick;
+        if (tick === 40) world.talk.speaking = [line(40)];
+        const inputs = stillInputs(tick, config);
+        const b = world.things.list.find((t) => t.id === VINCE_BOWL.id);
+        // The right hand comes down the bowl's axis to 0.03 m over its middle and closes at tick 200.
+        if (b && tick >= 130 && tick < 195) wristR = steer(wristR, [b.p[0], b.p[1] + 0.03 + 0.2 * Math.max(0, 1 - (tick - 130) / 40), b.p[2]]);
+        // It opens and goes away; the left hand comes to the rim on the player's side, from outside, and closes at tick 300.
+        if (tick >= 230 && tick < 260) wristR = steer(wristR, [0.3, 1.1, 0.75 - 0.08]);
+        if (b && tick >= 240 && tick < 295) wristL = steer(wristL, [b.p[0], b.p[1], b.p[2] + R + 0.004 + 0.2 * Math.max(0, 1 - (tick - 240) / 40)], palmToBowl);
+        const closedR = tick >= 200 && tick < 225;
+        inputs.hands.right = { tracked: true, wrist: { p: wristR, q: idq }, pinch: mode === "pinch" && closedR ? 1 : 0, curl: mode === "fist" && closedR ? [0.9, 0.9, 0.9, 0.9, 0.9] : [0, 0, 0, 0, 0], joints: null };
+        inputs.hands.left = { tracked: true, wrist: { p: wristL, q: palmToBowl }, pinch: mode === "pinch" && tick >= 300 ? 1 : 0, curl: mode === "fist" && tick >= 300 ? [0.9, 0.9, 0.9, 0.9, 0.9] : [0, 0, 0, 0, 0], joints: null };
+        hands.step(world, inputs, tick, ctx);
+        system.step(world, inputs, tick, ctx);
+        if (madeAt < 0 && (world.things.made.peanut ?? 0) > 0) madeAt = tick;
+        const heldR = world.hands.right.holds;
+        if (nutHeldAt < 0 && heldR !== null && world.things.list.find((t) => t.id === heldR)?.kind === "peanut") {
+          nutHeldAt = tick;
+          bowlAtNut = { heldBy: b!.heldBy, path: b!.data.path, owner: b!.owner, given: vinceBowlWay(world)!.given };
+        }
+        if (bowlHeldAt < 0 && world.hands.left.holds === VINCE_BOWL.id) bowlHeldAt = tick;
+      }
+      const b = world.things.list.find((t) => t.id === VINCE_BOWL.id)!;
+      console.log(`REAL HANDS, ${mode}: peanut made at tick ${madeAt}, in the right hand at ${nutHeldAt}, the bowl then ${JSON.stringify(bowlAtNut)}; the bowl in the left hand at ${bowlHeldAt}, owner ${b.owner}, peanuts made ${world.things.made.peanut ?? 0}`);
+      expect(madeAt, `${mode}: the tick the peanut was made`).toBe(200);
+      expect(nutHeldAt, `${mode}: the tick the right hand had it`).toBe(201);
+      expect(bowlAtNut, `${mode}: the bowl as the peanut was taken`).toEqual({ heldBy: null, path: true, owner: null, given: false });
+      expect(world.things.made.peanut ?? 0, `${mode}: peanuts made`).toBe(1);
+      expect(bowlHeldAt, `${mode}: the tick the left hand had the bowl`).toBeGreaterThanOrEqual(300);
+      expect(bowlHeldAt, `${mode}: the tick the left hand had the bowl`).toBeLessThanOrEqual(302);
+      expect(b.heldBy).toBe("left");
+      expect(b.owner).toBe("You");
+      expect(vinceBowlWay(world)!.given).toBe(true);
     }
   });
 });
