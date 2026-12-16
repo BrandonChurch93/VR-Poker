@@ -7,6 +7,7 @@ import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { REACH } from "../src/scenes/men/reach";
 import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
 import { seatMen } from "./men.reach.helpers";
@@ -20,6 +21,11 @@ const donnie = [
   [74908, 74932, 74960, 1], [76936, 76964, 76992, 2], [77712, 77740, 77764, 1],
   [79140, 79168, 79192, 2], [81804, 81832, 81856, 1], [83036, 83064, 83092, 1],
   [83768, 83796, 83820, 1],
+] as const;
+const vince = [
+  [78636, 78652, 78676, 1], [91812, 91828, 91852, 1], [100772, 100804, 100852, 1],
+  [103240, 103272, 103320, 1], [105356, 105388, 105416, 2], [106612, 106644, 106672, 1],
+  [109944, 109976, 110008, 1], [111436, 111468, 111516, 2],
 ] as const;
 const skinOf = (root: THREE.Object3D) => {
   const pads: { mesh: THREE.SkinnedMesh; i: number }[] = [];
@@ -136,6 +142,7 @@ const checkPayments = async (who: "Donnie" | "Vince", seed: number, rows: readon
         }
         if (held) {
           surfaces.sort((a, b) => b.center.y - a.center.y);
+          if (who === "Vince" && t === release) expect(surfaces.at(-1)!.center.y - height / 2, at).toBeCloseTo(TABLE.feltY, 6);
           for (let i = 1; i < surfaces.length; i++) {
             expect(surfaces[i - 1]!.center.y - surfaces[i]!.center.y, at).toBeCloseTo(height, 7);
           }
@@ -158,3 +165,4 @@ const checkPayments = async (who: "Donnie" | "Vince", seed: number, rows: readon
 };
 
 it("Donnie: both reserve piles, wrist and physical grip through release", () => checkPayments("Donnie", 3, donnie), 300_000);
+it("Vince: both reserve piles, wrist and physical grip through release", () => checkPayments("Vince", 93, vince), 300_000);
