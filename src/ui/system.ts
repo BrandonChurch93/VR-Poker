@@ -17,7 +17,7 @@ import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize, handNameSize } from "./cards";
-import { boxOfPlacement, eyesView, eyesViewInto, overlaps, placeCaption, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, warmupPlacer, type Box, type Placement, type PlacerInput, type SeatView } from "./placer";
+import { boxOfPlacement, eyesView, eyesViewInto, inside, overlaps, placeCaption, plateHiddenByTableOrRail, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, viewRect, warmupPlacer, type Box, type Placement, type PlacerInput, type Rect, type SeatView } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -198,6 +198,118 @@ export const heldMenuBox = (world: Readonly<World>, kind = "house_card"): Box | 
 };
 /** A plate that hangs is not moved off the held house card before it has hung this many ticks (B1418 (3): a plate stays put 30 ticks). */
 export const MENU_REHANG_MIN_TICKS = 30;
+/**
+ * B8442: a plate that hangs is not moved off a face it has come to lie on (the player turned his head, or a man moved as
+ * the read ahead at its hanging did not know) before it has hung this many ticks: the same 30, so no plate moves twice in them.
+ */
+export const FACE_REHANG_MIN_TICKS = 30;
+/**
+ * B8442: a plate that lies on a face is first moved the least way off it, up, down or to a side, to stand this many degrees
+ * clear of the face, when that is no more than FACE_NUDGE_MAX_DEGREES and the place is free and wholly in view: it stays where it is read.
+ * Only when no such place is free is it hung anew by the placer (which may hang it far off: MEASURED, hand.pot seed 1987,
+ * 60 degrees). Hung just clear, with no room, the turn of the head that brought it on brings it on again (MEASURED,
+ * hand.showdown seed 9, a head turned 20 degrees: 5 moves of 0.4 degrees and 162 ticks on a face).
+ */
+export const FACE_NUDGE_CLEAR_DEGREES = 1;
+export const FACE_NUDGE_MAX_DEGREES = 4;
+/**
+ * B8442: the head stays when it has turned less than 0.05 degrees a tick (3 degrees a second) for this many ticks. A plate
+ * that lies on a face within FACE_NUDGE_MAX_DEGREES of the view's edge is not moved off it until then.
+ */
+export const FACE_EDGE_STILL_TICKS = 10;
+const HEAD_STILL_DOT = Math.cos((0.025 * Math.PI) / 180);
+const FACE_NEAR_M = 0.02;
+const _plateRect = [0, 0, 0, 0];
+const _faceRect = [0, 0, 0, 0];
+/** rectOfBox (src/ui/placer.ts) for a box given as six numbers, into `out` (x0, y0, x1, y1), with no object made: false when it is behind the eyes. */
+const rectOfNumbersInto = (
+  view: { eye: Vec3; q: Quat },
+  minX: number, minY: number, minZ: number, maxX: number, maxY: number, maxZ: number,
+  out: number[],
+): boolean => {
+  const qx = -view.q[0], qy = -view.q[1], qz = -view.q[2], qw = view.q[3];
+  const xx = qx * qx, yy = qy * qy, zz = qz * qz;
+  const xy = qx * qy, xz = qx * qz, yz = qy * qz;
+  const wx = qw * qx, wy = qw * qy, wz = qw * qz;
+  const r00 = 1 - 2 * (yy + zz), r01 = 2 * (xy - wz), r02 = 2 * (xz + wy);
+  const r10 = 2 * (xy + wz), r11 = 1 - 2 * (xx + zz), r12 = 2 * (yz - wx);
+  const r20 = 2 * (xz - wy), r21 = 2 * (yz + wx), r22 = 1 - 2 * (xx + yy);
+  const ex = view.eye[0], ey = view.eye[1], ez = view.eye[2];
+  let any = false;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let i = 0; i < 8; i++) {
+    const dx = ((i & 1) === 0 ? minX : maxX) - ex;
+    const dy = ((i & 2) === 0 ? minY : maxY) - ey;
+    const dz = ((i & 4) === 0 ? minZ : maxZ) - ez;
+    const sx = r00 * dx + r01 * dy + r02 * dz;
+    const sy = r10 * dx + r11 * dy + r12 * dz;
+    const sz = -(r20 * dx + r21 * dy + r22 * dz);
+    if (sz > FACE_NEAR_M) any = true;
+    const z = sz > FACE_NEAR_M ? sz : FACE_NEAR_M;
+    const px = sx / z;
+    const py = sy / z;
+    if (px < x0) x0 = px;
+    if (px > x1) x1 = px;
+    if (py < y0) y0 = py;
+    if (py > y1) y1 = py;
+  }
+  out[0] = x0;
+  out[1] = y0;
+  out[2] = x1;
+  out[3] = y1;
+  return any;
+};
+/**
+ * Does the plate hung at `place` share any of the view with one of the boxes in `boxes` (six numbers each: min x y z, max x y z)?
+ * The plate's rectangle is rectOfPlacement(view, place), its four corners as they are seen, and a box's is rectOfBox(view, box)
+ * (src/ui/placer.ts), to the number, with no object made (B1997 (2): a tick on which the plates stay makes none). False when a
+ * corner of the plate is behind the eyes.
+ */
+export const plateOnBoxNumbers = (
+  view: { eye: Vec3; q: Quat },
+  place: { p: Vec3; q: Quat; widthM: number; heightM: number },
+  boxes: readonly number[],
+): boolean => {
+  const pqx = place.q[0], pqy = place.q[1], pqz = place.q[2], pqw = place.q[3];
+  const hw = place.widthM * 0.5;
+  const hh = place.heightM * 0.5;
+  // the plate's right and up, turned by its q, by half its width and height
+  const hwx = (1 - 2 * (pqy * pqy + pqz * pqz)) * hw, hwy = 2 * (pqx * pqy + pqw * pqz) * hw, hwz = 2 * (pqx * pqz - pqw * pqy) * hw;
+  const hhx = 2 * (pqx * pqy - pqw * pqz) * hh, hhy = (1 - 2 * (pqx * pqx + pqz * pqz)) * hh, hhz = 2 * (pqy * pqz + pqw * pqx) * hh;
+  const qx = -view.q[0], qy = -view.q[1], qz = -view.q[2], qw = view.q[3];
+  const xx = qx * qx, yy = qy * qy, zz = qz * qz;
+  const xy = qx * qy, xz = qx * qz, yz = qy * qz;
+  const wx = qw * qx, wy = qw * qy, wz = qw * qz;
+  const r00 = 1 - 2 * (yy + zz), r01 = 2 * (xy - wz), r02 = 2 * (xz + wy);
+  const r10 = 2 * (xy + wz), r11 = 1 - 2 * (xx + zz), r12 = 2 * (yz - wx);
+  const r20 = 2 * (xz - wy), r21 = 2 * (yz + wx), r22 = 1 - 2 * (xx + yy);
+  const cx = place.p[0] - view.eye[0], cy = place.p[1] - view.eye[1], cz = place.p[2] - view.eye[2];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let i = 0; i < 4; i++) {
+    const sw = (i & 1) === 0 ? 1 : -1;
+    const sh = (i & 2) === 0 ? 1 : -1;
+    const dx = cx + sw * hwx + sh * hhx;
+    const dy = cy + sw * hwy + sh * hhy;
+    const dz = cz + sw * hwz + sh * hhz;
+    const sz = -(r20 * dx + r21 * dy + r22 * dz);
+    if (sz <= FACE_NEAR_M) return false;
+    const px = (r00 * dx + r01 * dy + r02 * dz) / sz;
+    const py = (r10 * dx + r11 * dy + r12 * dz) / sz;
+    if (px < x0) x0 = px;
+    if (px > x1) x1 = px;
+    if (py < y0) y0 = py;
+    if (py > y1) y1 = py;
+  }
+  _plateRect[0] = x0;
+  _plateRect[1] = y0;
+  _plateRect[2] = x1;
+  _plateRect[3] = y1;
+  for (let o = 0; o + 5 < boxes.length; o += 6) {
+    if (!rectOfNumbersInto(view, boxes[o], boxes[o + 1], boxes[o + 2], boxes[o + 3], boxes[o + 4], boxes[o + 5], _faceRect)) continue;
+    if (_plateRect[0] < _faceRect[2] && _plateRect[2] > _faceRect[0] && _plateRect[1] < _faceRect[3] && _plateRect[3] > _faceRect[1]) return true;
+  }
+  return false;
+};
 
 /**
  * B1659 (3)(b)-(c) Trial E: partition player hands/watch/reached things into exact priority tiers
@@ -873,6 +985,13 @@ interface WorldUiCache {
   linesKey: string;
   cardsSig: string;
   lastMinFaceGap: number;
+  /** B8442: the three faces as they are drawn (six numbers each), kept from one puppet step to the next: the men's poses change by the step. */
+  faceWatch: number[];
+  faceWatchStep: number;
+  faceWatchActs: string[];
+  /** B8442: the head's turn at the last tick a caption showed, and for how many ticks it has stayed (FACE_EDGE_STILL_TICKS). */
+  headWatchQ: number[];
+  headStillTicks: number;
   rankingOpenLinear: number;
   refusalTurnInit: boolean;
   refusalTurnHand: number;
@@ -904,6 +1023,11 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
       linesKey: "",
       cardsSig: "",
       lastMinFaceGap: 0,
+      faceWatch: new Array<number>(18).fill(0),
+      faceWatchStep: -1,
+      faceWatchActs: ["", "", ""],
+      headWatchQ: [0, 0, 0, 0],
+      headStillTicks: 0,
       rankingOpenLinear: 0,
       refusalTurnInit: false,
       refusalTurnHand: 0,
@@ -945,6 +1069,11 @@ const init = (world: World, ctx: Ctx): void => {
       linesKey: "",
       cardsSig: "",
       lastMinFaceGap: 0,
+      faceWatch: new Array<number>(18).fill(0),
+      faceWatchStep: -1,
+      faceWatchActs: ["", "", ""],
+      headWatchQ: [0, 0, 0, 0],
+      headStillTicks: 0,
       rankingOpenLinear: 0,
       refusalTurnInit: false,
       refusalTurnHand: 0,
@@ -1219,6 +1348,16 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     }
     if (active.length > 0) {
       const eyes = eyesViewInto(inputs.head, c);
+      {
+        const hw = cache.headWatchQ;
+        const hq0 = inputs.head.q;
+        const dot = Math.abs(hw[0] * hq0[0] + hw[1] * hq0[1] + hw[2] * hq0[2] + hw[3] * hq0[3]);
+        cache.headStillTicks = dot >= HEAD_STILL_DOT ? cache.headStillTicks + 1 : 0;
+        hw[0] = hq0[0];
+        hw[1] = hq0[1];
+        hw[2] = hq0[2];
+        hw[3] = hq0[3];
+      }
       // B8370: a plate that hangs where the house card in his hand now stands is hung again clear of it (its prices
       // and its detail are read through that place). Not before it has hung MENU_REHANG_MIN_TICKS.
       // B8405: the same for the worn card of hands in his hand (its box was its lying size too).
@@ -1231,9 +1370,45 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const pr = rectOfBox(eyes, boxOfPlacement(place));
         return pr !== null && ((menuRect !== null && overlaps(pr, menuRect)) || (rankRect !== null && overlaps(pr, rankRect)));
       };
+      // B8442: a plate that has come to lie on a face is hung again clear of it, near where it hung. A plate is hung clear of
+      // each face for the whole of its line as the men will move (the read ahead below), but the player's own head is
+      // not known ahead: a plate hung while he turns it rides onto a face beside it, and stayed there until it left the
+      // view (MEASURED, phase6.menu-in-hand's hands, seed 1987: 65 ticks on Donnie's). Not before it has hung
+      // FACE_REHANG_MIN_TICKS. The faces are read once a puppet step (the men's poses change by the step), as drawn.
+      const onAFace = (place: NonNullable<Caption["place"]>): boolean => {
+        if (tick - place.sinceTick < FACE_REHANG_MIN_TICKS || !world.men) return false;
+        const perStep = Math.max(1, Math.round(c.clock.tickHz / c.clock.puppetStepHz));
+        const step = Math.floor((tick + 1) / perStep);
+        let fresh = cache.faceWatchStep === step;
+        for (let mi = 0; fresh && mi < MEN.length; mi++) if (cache.faceWatchActs[mi] !== world.men[MEN[mi]].action) fresh = false;
+        if (!fresh) {
+          const drawnMen = { ...world, tick: tick + 1 };
+          for (let mi = 0; mi < MEN.length; mi++) {
+            const hb = headBox(drawnMen, MEN[mi], c);
+            const o = mi * 6;
+            cache.faceWatch[o] = hb.min[0];
+            cache.faceWatch[o + 1] = hb.min[1];
+            cache.faceWatch[o + 2] = hb.min[2];
+            cache.faceWatch[o + 3] = hb.max[0];
+            cache.faceWatch[o + 4] = hb.max[1];
+            cache.faceWatch[o + 5] = hb.max[2];
+            cache.faceWatchActs[mi] = world.men[MEN[mi]].action;
+          }
+          cache.faceWatchStep = step;
+        }
+        if (!plateOnBoxNumbers(eyes, place, cache.faceWatch)) return false;
+        // A plate near the view's edge while the head turns is on its way out, and is hung anew when it has left: moved
+        // off the face now, it would move twice (MEASURED, phase6.menu-in-hand's hands: at tick 87 and again at 89).
+        // It waits for the head to stay.
+        if (cache.headStillTicks >= FACE_EDGE_STILL_TICKS) return true;
+        const edge = Math.tan((FACE_NUDGE_MAX_DEGREES * Math.PI) / 180);
+        const tx = Math.tan((eyes.fovXDegrees * Math.PI) / 360) - edge;
+        const ty = Math.tan((eyes.fovYDegrees * Math.PI) / 360) - edge;
+        return _plateRect[0] >= -tx && _plateRect[2] <= tx && _plateRect[1] >= -ty && _plateRect[3] <= ty;
+      };
       let anyNeedsPlace = false;
       for (const a of active) {
-        if (!a.caption.place || !stillInView(eyes, a.caption.place) || onHeldMenu(a.caption.place)) {
+        if (!a.caption.place || !stillInView(eyes, a.caption.place) || onHeldMenu(a.caption.place) || onAFace(a.caption.place)) {
           anyNeedsPlace = true;
           break;
         }
@@ -1369,10 +1544,70 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           }
           return true;
         };
+        // B8442: the plate at `old`, which lies on a face, moved the least way that clears that face by
+        // FACE_NUDGE_CLEAR_DEGREES, when the place is in view and free of every face (now and as the men move for the
+        // rest of the line), the men's hands, the player's hands, what he holds and reaches for, his cards, the other
+        // plates, and is not behind the table or the rail. Null when no such move of FACE_NUDGE_MAX_DEGREES or less is free.
+        const nudgedOffFaces = (old: NonNullable<Caption["place"]>, d: { effEndTick: number; input: PlacerInput }): Placement | null => {
+          const right = turn([1, 0, 0], eyes.q);
+          const up = turn([0, 1, 0], eyes.q);
+          const fwd = turn([0, 0, -1], eyes.q);
+          const depth = (old.p[0] - eyes.eye[0]) * fwd[0] + (old.p[1] - eyes.eye[1]) * fwd[1] + (old.p[2] - eyes.eye[2]) * fwd[2];
+          if (depth <= FACE_NEAR_M) return null;
+          const clear = Math.tan((FACE_NUDGE_CLEAR_DEGREES * Math.PI) / 180);
+          const most = Math.tan((FACE_NUDGE_MAX_DEGREES * Math.PI) / 180);
+          // the least moves off each face it lies on: up, down, left, right, in the view's own measure (the tangent)
+          const moves: [number, number][] = [];
+          for (let o = 0; o + 5 < cache.faceWatch.length; o += 6) {
+            if (!plateOnBoxNumbers(eyes, old, cache.faceWatch.slice(o, o + 6))) continue;
+            // plateOnBoxNumbers left the two rectangles in _plateRect and _faceRect
+            moves.push([0, _faceRect[3] - _plateRect[1] + clear], [0, -(_plateRect[3] - _faceRect[1] + clear)], [-(_plateRect[2] - _faceRect[0] + clear), 0], [_faceRect[2] - _plateRect[0] + clear, 0]);
+          }
+          moves.sort((a, b) => Math.abs(a[0]) + Math.abs(a[1]) - (Math.abs(b[0]) + Math.abs(b[1])));
+          const viewEdges = viewRect(eyes);
+          let ahead: { faces: Box[]; menHands: Box[]; cardsHand: Box[] } | null = null;
+          const hits = (cr: Rect, boxes: readonly Box[] | undefined): boolean => {
+            if (!boxes) return false;
+            for (let i = 0; i < boxes.length; i++) {
+              const br = rectOfBox(eyes, boxes[i]);
+              if (br && overlaps(cr, br)) return true;
+            }
+            return false;
+          };
+          for (const [mx, my] of moves) {
+            if (Math.abs(mx) + Math.abs(my) > most) break;
+            const cand = {
+              p: [old.p[0] + (right[0] * mx + up[0] * my) * depth, old.p[1] + (right[1] * mx + up[1] * my) * depth, old.p[2] + (right[2] * mx + up[2] * my) * depth] as Vec3,
+              q: old.q,
+              widthM: old.widthM,
+              heightM: old.heightM,
+            };
+            if (!stillInView(eyes, cand) || plateHiddenByTableOrRail(eyes.eye, cand)) continue;
+            const cr = rectOfPlacement(eyes, cand);
+            // wholly in the view with the same room to its edges: a place at the edge is left by the next turn of the head,
+            // and the plate would move twice (MEASURED, phase6.menu-in-hand's hands: moved at tick 88 and again at 89)
+            if (!cr || !inside(cr, viewEdges, clear)) continue;
+            if (hits(cr, d.input.faces) || hits(cr, menHands) || hits(cr, taken) || hits(cr, d.input.cardsHandObstacles) || hits(cr, d.input.reachObstacles) || hits(cr, d.input.softObstacles)) continue;
+            if (cards && hits(cr, [cards])) continue;
+            if (!ahead) {
+              ahead = { faces: [], menHands: [], cardsHand: [] };
+              const span = Math.min(240, Math.max(1, d.effEndTick - tick));
+              if (span > 4) appendLineLookaheadRange(world, tick + 1, tick + span, c, ahead.faces, [], ahead.cardsHand, 4, ahead.menHands, cache, poseMemo);
+            }
+            if (hits(cr, ahead.faces) || hits(cr, ahead.menHands) || hits(cr, ahead.cardsHand)) continue;
+            const distanceM = Math.hypot(cand.p[0] - eyes.eye[0], cand.p[1] - eyes.eye[1], cand.p[2] - eyes.eye[2]);
+            const capM = old.heightM / Math.max(1e-6, d.input.heightCaps);
+            return { ...cand, capM, capDegrees: (2 * Math.atan(capM / 2 / distanceM) * 180) / Math.PI, distanceM, atEdge: old.atEdge, forced: false, rect: cr };
+          }
+          return null;
+        };
         // Keep one place across all parts unless it leaves the view.
+        const offAFace = new Set<Caption>();
         for (const d of due) {
           const old = d.caption.place;
-          if (old && stillInView(eyes, old) && !onHeldMenu(old)) {
+          const faceMoves = old !== null && old !== undefined && onAFace(old);
+          if (faceMoves) offAFace.add(d.caption);
+          if (old && stillInView(eyes, old) && !onHeldMenu(old) && !faceMoves) {
             const box = boxOfPlacement(old);
             taken.push(box);
             takenMeta.push({ box, effEndTick: d.effEndTick });
@@ -1476,6 +1711,14 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                 }
               }
             }
+            if (!found && old && offAFace.has(d.caption)) {
+              // B8442: the least move off the face, when one is free (see FACE_NUDGE_CLEAR_DEGREES).
+              const nudged = nudgedOffFaces(old, d);
+              if (nudged) {
+                placedCaptionThisTick = true;
+                found = nudged;
+              }
+            }
             if (!found) {
               placedCaptionThisTick = true;
               // B1710 (4) & B1755 (3): Single read-ahead placement across the line's length (faces, men's hands/fans at every 4-tick puppet step, flying cards).
@@ -1488,7 +1731,10 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
               if (span > 4) {
                 appendLineLookaheadRange(world, tick + 1, tick + span, c, laFaces, laObs, laCardsHand, 4, laMenHands, cache, poseMemo);
               }
-              const lastPlace = old ?? cache.lastSpeakerPlace.get(d.caption.speaker) ?? null;
+              // B8442: a plate that lies on a face and has no free least move off it (nudgedOffFaces) is hung where the placer
+              // would hang it afresh, not in the ring about its old place: that ring's places stand as near the face or the
+              // view's edge as the old one (MEASURED, phase6.menu-in-hand's hands: 1.9 degrees at tick 88, out of view at 90).
+              const lastPlace = offAFace.has(d.caption) ? null : (old ?? cache.lastSpeakerPlace.get(d.caption.speaker) ?? null);
               found = placeCaption(
                 {
                   ...d.input,

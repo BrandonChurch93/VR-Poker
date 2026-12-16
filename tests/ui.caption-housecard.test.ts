@@ -413,8 +413,9 @@ describe("B8405: no caption over the worn card of hands in his hand, the opened 
     expect(sums.heldTicks).toBeGreaterThan(500);
     expect(sums.plateTicks).toBeGreaterThan(400);
     expect(opened.plateTicks).toBeGreaterThan(100);
-    // MEASURED with and without this change: Donnie's E3.04 ("Pal! Saved your seat."), hung at tick 16 of the take, lies
-    // on his own face from tick 24 to 88, 16 of them with the card in the hand (from 73). Not hung by what is tested
+    // MEASURED on 17397da40, with and without B8405's change: Donnie's E3.04 ("Pal! Saved your seat."), hung at tick 16 of
+    // the take, lies on his own face from tick 24 to 88, 16 of them with the card in the hand (from 73). With B8442's move
+    // off a face (tests/ui.caption-face-turn.test.ts) 2 of them are left (ticks 87 and 88). Not hung by what is tested
     // here, and not this test's to pass or fail: counted apart and said.
     console.log(`the take phase6.menu-in-hand's own hands, MEASURED: ${sums.onAFace} ticks with a plate on a face, ${sums.onAFaceHungBefore} of them a plate that hung before the card was taken`);
     for (const s of [sums, opened]) {
