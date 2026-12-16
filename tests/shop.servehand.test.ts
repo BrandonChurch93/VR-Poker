@@ -129,7 +129,8 @@ describe("shop.servehand: the shop alone (controls)", () => {
       return out;
     };
     step(1, {});
-    step(2, { gameMoneySpent: [{ to: "house", stacks: 1, what: "glass" }] });
+    // No table on this bench (`handTakes` taken out of the gate): with one, no reach begins on the debit's tick (B9353).
+    step(2, { gameMoneySpent: [{ to: "house", stacks: 1, what: "glass" }], handTakes: undefined });
     const order = shop.buying.queue[0]!;
     expect([order.phase, order.phaseSinceTick, order.paid]).toEqual(["reaching_under", 2, true]);
     return { shop, order, spends, step };
