@@ -362,6 +362,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       m.tapAt = -1;
       m.cardsTap = null;
       m.blockedBy = null;
+      m.chain = undefined;
+      m.shown = undefined;
       if (st.holds !== null) releaseHold(st, m, tick);
       const layout = port.layout(world);
       const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
@@ -777,7 +779,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const pullsNow = port.pulls ? port.pulls(world) : [];
     if (m.chain) {
       const one = pullsNow.find((x) => x.id === m.chain!.id);
-      if (!one || st.holds !== null || inPinch < one.pinchOff || (one.heldBy !== null && one.heldBy !== side)) m.chain = undefined;
+      if (!one || st.holds !== null || inPinch < one.pinchOff || (one.heldBy !== null && one.heldBy !== side)) {
+        m.chain = undefined;
+        // (the drawn wrist leaves the handle from where it was drawn on it)
+        m.shown = { p: m.shown?.p ?? was.wrist.p, q: m.shown?.q ?? was.wrist.q, since: tick };
+      }
     }
     if (!m.chain && st.holds === null)
       for (const one of pullsNow) {
@@ -787,6 +793,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         const sin = len(axis);
         const q = sin > 1e-9 ? qMul(qAxis(norm(axis), Math.atan2(sin, up[1])), m.real.q) : up[1] > 0 ? m.real.q : qMul(qAxis([1, 0, 0], Math.PI), m.real.q);
         m.chain = { id: one.id, q: tidyQ(q), realY: m.real.p[1], restY: one.p[1], since: tick, from: [...st.curl] as FiveFingers };
+        // (the drawn wrist goes to the handle from where it is)
+        m.shown = { p: m.shown?.p ?? st.wrist.p, q: m.shown?.q ?? st.wrist.q, since: tick };
         break;
       }
     if (m.chain) {
@@ -799,6 +807,18 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const from = m.chain.from;
       st.curl = grip.curl.map((c, f) => tidy(lerp(Math.min(from[f]!, c), c, k))) as FiveFingers;
       m.lag = tidy(dist(st.wrist.p, m.real.p));
+    }
+    // THE DRAWN WRIST (the lead's B8276, Dec 16, 2026, 12:30 AM MT: "resolve wrist snap, retain player agency and all
+    // timing"). The room reads this hand's own wrist and takes the chain's pull from its height, so that wrist is on
+    // the handle on the very tick the room gives the chain: MEASURED before this, it went 111.68 mm in that one tick
+    // (controller frames; tests/hands.lamp-chain.test.ts), and its turn came back to the source's in one tick as it
+    // let go. The row is left as it was, every tick of it; the hand is DRAWN on its way there: from where it was
+    // drawn it goes to the row's wrist over the blend's ticks, and no further in a tick than the clay hand may catch
+    // the real one up (catchUpMetresPerSecond), its turn with it; then it is drawn at the row's wrist again
+    // (built.ts, draw.ts read `shown`).
+    if (m.shown) {
+      const left = Math.max(Math.ceil(dist(m.shown.p, st.wrist.p) / most - 1e-9), blendTicks - (tick - m.shown.since));
+      m.shown = teleported || left <= 1 ? undefined : { p: tidy3(lerp3(m.shown.p, st.wrist.p, 1 / left)), q: tidyQ(qSlerp(m.shown.q, st.wrist.q, 1 / left)), since: m.shown.since };
     }
     m.blocked = kept.moved;
     // by whom, on a tick a man holds it back (B2816, 2): the source's wrist's speed over this tick, and its fingers
@@ -896,6 +916,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       was.curl.every((c, i) => c === st.curl[i]) &&
       was.lag === m.lag &&
       !m.chain &&
+      !m.shown &&
       was.blocked === m.blocked &&
       was.height === m.heightBefore &&
       was.knockAt === m.knockAt &&

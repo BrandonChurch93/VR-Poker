@@ -116,6 +116,11 @@ export interface HandMore {
    * the curls it then showed. Left out: it has none.
    */
   chain?: { id: string; q: Quat; realY: number; restY: number; since: number; from: FiveFingers };
+  /**
+   * THE WRIST AS IT IS DRAWN while it is on its way to the wrist of the hand's own row (system.ts, the drawn wrist):
+   * where it is drawn on this tick, and the tick it set out. Left out: the hand is drawn at its own wrist.
+   */
+  shown?: { p: Vec3; q: Quat; since: number };
 }
 /** The watch on the left wrist and its help. */
 export interface WatchMore {
