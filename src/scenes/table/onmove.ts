@@ -1334,11 +1334,21 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
           // tick's. MEASURED on the second cut (the order by where it left, no such limit), Donnie's bet sent on
           // 18381, two stacks one in another in his grip: stack.Donnie.14 60.6 mm on the tick after its let go.
           // (Tried and taken out again: not lifting one that is clear under a mate. 76 stack-pair ticks in 8 pushes.)
+          // THE BAR ON A STEP OF A SLIDE IS `STEPS.goFirstStepM`, NOT `STEPS.stepMostM` (the lead's B9257, Dec 16, 2026:
+          // "Prioritize the 50 mm post-release slide fix now, verify against touchlate"). MEASURED on c205d62903, the
+          // limit then 59.5 mm, tests/table.touchlate, the three nights with every stack let go late: 1 failed of 6,
+          // "seed 2: the longest step of a slide: expected 0.05004389240753624 to be less than or equal to
+          // 0.050000001": a late slide's first step is `goFirstStepM` whole across the felt, and the rise over a mate
+          // came on top of it. Now the rise leaves the whole step no longer than `PUSH_RISE` (`goFirstStepM`), or
+          // than the step it has with no mate under it where that one is longer: what the rule adds never makes a
+          // step of a slide longer than the slide's own bar. (Its coming down is by `CHANGE_FALL`, the same length.)
           if (anyPush) {
-            const from = before ? { p: before, y: before[1] + heldBefore } : (() => { const r = ownAt(hadIt); return r ? { p: r.p, y: r.p[1] } : null; })();
+            const r0 = before ? null : ownAt(hadIt);
+            const from = before ? { p: before, y: before[1] + heldBefore, bareY: before[1] } : r0 ? { p: r0.p, y: r0.p[1], bareY: r0.p[1] } : null;
             if (from) {
               const flatStep = hyp2(own.p[0] - from.p[0], own.p[2] - from.p[2]);
-              const most = from.y + (flatStep < PUSH_RISE.stepM ? Math.sqrt(PUSH_RISE.stepM * PUSH_RISE.stepM - flatStep * flatStep) : 0) - own.p[1];
+              const bar = Math.max(PUSH_RISE.stepM, Math.hypot(flatStep, own.p[1] - from.bareY));
+              const most = from.y + (flatStep < bar ? Math.sqrt(bar * bar - flatStep * flatStep) : 0) - own.p[1];
               if (held > most) held = Math.max(0, most);
             }
           }
@@ -1396,8 +1406,8 @@ const changeMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =
         Number(g.data.mvNth) < Number(t.data.mvNth),
     )
     .sort((a2, b2) => Number(a2.data.mvNth) - Number(b2.data.mvNth));
-/** The longest whole step of a stack of an ordinary push on a tick it rises over a mate: under STEPS.stepMostM. */
-export const PUSH_RISE = { stepM: STEPS.stepMostM - 0.0005 } as const;
+/** The longest whole step of a stack of an ordinary push on a tick it rises over a mate: the slide's own longest step, STEPS.goFirstStepM (or the step it has with no mate under it, where that one is longer). */
+export const PUSH_RISE = { stepM: STEPS.goFirstStepM } as const;
 /** The kinds of move that push stacks to the pot. */
 const PUSH_KINDS: ReadonlySet<string> = new Set(["ante", "call", "bet", "raise"]);
 /** How high a thing on a move was when it left: where the hand held it on its let go (or its cut), or where it lay when no hand had it; null with no move to read. */
