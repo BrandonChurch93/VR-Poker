@@ -824,16 +824,33 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
  * (MEASURED before, seed 1, after the draw: the roll lay past his line 300 ticks on and for the rest of the hand).
  */
 export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind" | "to">): number => {
-  let left = stacks;
-  let n = 0;
-  const went: Thing[] = [];
-  const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
   const lying = moneyOf(things, seat)
     // Not one that is going back already (as `takeWhereItLies`): it keeps its stamp and its dealer's gesture.
     // MEASURED before, tests/table.extraspend, a made step: one more stack laid there and one sent back: a stack of
     // the first extra was stamped again and the stack laid stayed past the line.
     .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]) && !(t.data.path === true && t.data.mvKind === "take_back"))
     .sort((a, b) => stacksWorth(b) - stacksWorth(a) || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
+  return sendBack(things, seat, lying, stacks, tick, clock, by);
+};
+
+// A refusal is not an accepted bet with change. Match the hands' whole crossing
+// area, including the far half. Leave rolls to letgo.ts and never borrow the
+// dealer's gesture or start a second path for money already on its way.
+export const returnRefusedStacks = (things: ThingsSlice, tick: number, clock: ClockNumbers): number => {
+  const refused = moneyOf(things, "You").filter(t =>
+    t.kind === "stack" && t.where === "table" && t.asleep && t.heldBy === null &&
+    !t.data.path && !("goN" in t.data) && !("homeN" in t.data) && typeof t.data.takeSince !== "number" &&
+    isPastLineOf("You", [t.p[0], t.p[2]])
+  ).sort(fromTheTop);
+  return sendBack(things, "You", refused, refused.length, tick, clock);
+};
+
+/** Only the selected pieces can go back. Share pile choice and landing order, not eligibility. */
+const sendBack = (things: ThingsSlice, seat: SeatName, lying: readonly Thing[], stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind" | "to">): number => {
+  let left = stacks;
+  let n = 0;
+  const went: Thing[] = [];
+  const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
   const send = (t: Thing): void => {
     const worth = stacksWorth(t);
     if (t.kind === "roll") {

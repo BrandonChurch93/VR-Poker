@@ -15,7 +15,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, GameEvent, SeatName } from "../src/game/events";
 import {
-  HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, footprintOf, gapBetween, halfOf, hasKind, homeOf, isFlat, isPastLineOf, kindOf, layAt, moneyOf, qLying, system,
+  HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, footprintOf, gapBetween, halfOf, hasKind, homeOf, isFlat, isPastLineOf, kindOf, layAt, moneyOf, qLying, returnRefusedStacks, system,
 } from "../src/scenes/table";
 
 const clock = clockNumbers();
@@ -220,7 +220,7 @@ describe("the roll and the keys the game refused go home by the slide (letgo.ts,
     }
   });
 
-  it("leaves what is not his move: keys the game holds, a roll that is the pot's, a roll on his own side, stacks past the line", () => {
+  it("leaves the game's keys and pot money alone, and sends only the player's refused stacks home", () => {
     const n = night();
     const things = n.world.things;
     const keys = things.list.find((g) => g.id === "keys")!;
@@ -234,15 +234,26 @@ describe("the roll and the keys the game refused go home by the slide (letgo.ts,
     layAt(things, roll, -0.05, 0.1, qLying(0));
     roll.data.spot = "pot";
     roll.owner = null;
-    // Two of his stacks past the line: as before this ruling, refused stacks are not moved by the table.
-    const stacks = moneyOf(things, "You").filter((g) => g.kind === "stack").slice(0, 2);
+    // The move reader counts both the ring and the far half, even outside the ring.
+    const stacks = moneyOf(things, "You").filter((g) => g.kind === "stack").sort((a, b) => b.p[1] - a.p[1]).slice(0, 2);
     layAt(things, stacks[0], -0.08, -0.12, qLying(0));
-    layAt(things, stacks[1], 0.06, -0.14, qLying(0));
-    n.step(4);
-    const before = [keys, roll, ...stacks].map(placeOf);
+    layAt(things, stacks[1], 0.06, -0.21, qLying(0));
+    n.step(COMMIT_TICKS);
+    for (const t of stacks) expect([t.asleep, isPastLineOf("You", flatOf(t))]).toEqual([true, true]);
+    const before = [keys, roll].map(placeOf);
+    const ids = moneyOf(things, "You").map(t => t.id);
     refuse(n, "push_stacks", "out_of_turn");
+    for (const t of stacks) {
+      expect(t.data.path, t.id).toBe(true);
+      expect(t.data.mvKind, "no extra bet or dealer take-back").toBeUndefined();
+    }
     n.step(4 * COMMIT_TICKS);
-    expect([keys, roll, ...stacks].map(placeOf)).toEqual(before);
+    expect([keys, roll].map(placeOf)).toEqual(before);
+    expect(moneyOf(things, "You").map(t => t.id)).toEqual(ids);
+    for (const t of stacks) {
+      expect([t.asleep, t.where, t.heldBy, isPastLineOf("You", flatOf(t))], t.id).toEqual([true, "table", null, false]);
+      expect(Number(t.data.pile)).toBeGreaterThanOrEqual(0);
+    }
     for (const t of [keys, roll, ...stacks]) expect("letGoRefused" in t.data, t.id).toBe(false);
     // A roll on his own side of the line when the refusal comes is not touched.
     const m = night();
@@ -253,5 +264,56 @@ describe("the roll and the keys the game refused go home by the slide (letgo.ts,
     expect(placeOf(mine)).toBe(at);
     expect("letGo" in mine.data).toBe(false);
     expect(kindOf("roll").size[0]).toBeGreaterThan(0);
+  });
+
+  it("leaves a short bet to top up and does not treat a refused knock or stake as a refused bet", () => {
+    const n = night();
+    const things = n.world.things;
+    const t = moneyOf(things, "You").filter(g => g.kind === "stack").sort((a, b) => b.p[1] - a.p[1])[0]!;
+    letGoOver(n, t, PAST[0].at);
+    const at = placeOf(t);
+    refuse(n, "push_stacks", "too_few");
+    refuse(n, "knock", "not_now");
+    refuse(n, "stake_keys", "not_now");
+    n.step(2 * COMMIT_TICKS);
+    expect(placeOf(t)).toBe(at);
+    expect(isPastLineOf("You", flatOf(t))).toBe(true);
+    refuse(n, "push_stacks", "not_now");
+    const start = t.data.pathT0;
+    expect(t.data.path).toBe(true);
+    refuse(n, "push_stacks", "not_now");
+    expect(t.data.pathT0).toBe(start);
+    n.step(2 * COMMIT_TICKS);
+    expect(isPastLineOf("You", flatOf(t))).toBe(false);
+    expect(t.owner).toBe("You");
+    expect(t.data.spot).toBe("pile");
+  });
+
+  it("does not take a held, moving, reserved, returning, near-side, pot or other seat's stack", () => {
+    const n = night();
+    const things = n.world.things;
+    const mine = moneyOf(things, "You").find(t => t.kind === "stack")!;
+    layAt(things, mine, -0.09, -0.08, qLying(0));
+    n.step(COMMIT_TICKS);
+    expect(mine.asleep).toBe(true);
+    // Check selection in isolation. In a full step the table would necessarily
+    // update e.g. the airborne and held controls, regardless of the refusal.
+    const controls = [
+      { heldBy: "left" }, { where: "hand" }, { where: "air" }, { asleep: false },
+      { data: { path: true, pathT0: n.tick() - 1 } }, { data: { goN: 0 } },
+      { data: { homeN: 0 } }, { data: { takeSince: 0 } },
+      { p: [0, TABLE.feltY + halfOf(mine), 0.38] }, { data: { spot: "pot" } }, { owner: "Donnie" },
+    ].map((change, i) => {
+      const t = structuredClone(mine);
+      const data = { ...t.data, ...change.data };
+      Object.assign(t, change, { id: "control." + i, data });
+      return t;
+    });
+    things.list.push(...controls);
+    const before = structuredClone(controls);
+    expect(returnRefusedStacks(things, n.tick(), clock)).toBe(1);
+    expect(mine.data.path).toBe(true);
+    expect(returnRefusedStacks(things, n.tick() + 1, clock)).toBe(0);
+    expect(controls).toEqual(before);
   });
 });

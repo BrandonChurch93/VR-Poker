@@ -19,7 +19,7 @@ import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap"
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
-import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, stepPotWaits, takeWhereItLies, toPot } from "./money";
+import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, returnRefusedStacks, stacksWorth, stepPotWaits, takeWhereItLies, toPot } from "./money";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -234,7 +234,10 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       // (letgo.ts). Too few stacks for the move is not that: they stay there and it is still his turn.
       // Keys that are the middle's (staked and taken, or lost) are not his to take home.
       if (e.tried === "stake_keys" && view?.player.hasKeys !== false) sendRefusedHome(things, "keys");
-      if (e.tried === "push_stacks" && e.reason !== "too_few") sendRefusedHome(things, "roll");
+      if (e.tried === "push_stacks" && e.reason !== "too_few") {
+        sendRefusedHome(things, "roll");
+        returnRefusedStacks(things, tick, clock);
+      }
       break;
     default:
       break;
