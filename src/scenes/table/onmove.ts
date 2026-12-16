@@ -12,7 +12,7 @@ import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { hyp2, hyp3 } from "./hyp";
 import { kindOf, qLying } from "./kinds";
-import { groundAt, halfOf, tipped } from "./things";
+import { groundAt, halfOf, stacksMeet, tipped } from "./things";
 import type { ManName } from "../../game/events";
 import { STEPS, aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
@@ -1009,10 +1009,14 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
   // three were drawn at 777.0 mm, stack.You.10 and stack.You.11 0 to 1 mm apart for 4 ticks, one whole in the
   // other (6.0 mm deep), stack.You.13 12 and 23 mm from each for 2. Now, while its outline is over the stack
   // it lay on (`pileMateUnder`, as that one is drawn on the tick), it is no lower than on its top.
+  // AND OVER A LOWER ONE OF ITS PILE THAT IT COMES TO LIE ON (the men's builder's run of 8:04 AM MT Dec 16, his
+  // 44302cbb2d joined; mine on the join, BYHANDS=1 SEED=2, the extra sent 11619): the pile was You.10, You.11, a
+  // stack the pot took, You.9; You.9 lay on none of the two below it that came back, so only You.11 was asked;
+  // it lands on You.10, 4 mm from it, and was drawn 0.6 mm in it for 1 tick while both went (+62). Now every
+  // lower stack of its pile whose landing its own landing lies over is asked as the one it lay on is.
   if (onWay && t.kind === "stack" && move.kind === "take_back") {
-    const under = pileMateUnder(list, t);
-    const was = under ? drawnOnMove(world, under, tick) : null;
-    if (under) {
+    for (const under of pileMatesUnder(list, t)) {
+      const was = drawnOnMove(world, under, tick);
       const g: Readonly<Thing> = was ? { ...under, p: was.p, q: was.q } : under;
       if (meets(at.p[0], at.p[2], yawOnWay, g, 0, kindOf(t.kind).size)) at.p[1] = Math.max(at.p[1], g.p[1] + halfOf(under) + halfOf(t));
     }
@@ -1030,6 +1034,23 @@ const pileMates = (t: Readonly<Thing>, g: Readonly<Thing>): boolean =>
   g.data.mvFirst === t.data.mvFirst &&
   Math.abs(Number(g.data.mvFx) - Number(t.data.mvFx)) < 1e-3 &&
   Math.abs(Number(g.data.mvFz) - Number(t.data.mvFz)) < 1e-3;
+/**
+ * The stacks of its pile that `t` is drawn over on its way back: the one it lay on (`pileMateUnder`), and every
+ * other that lay lower in that pile and that it comes to lie over where they land (their landings' outlines meet).
+ */
+const pileMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] => {
+  const direct = pileMateUnder(list, t);
+  if (!direct) return [];
+  const out: Thing[] = [direct];
+  const tx = fin(t.data.toX, t.p[0]);
+  const tz = fin(t.data.toZ, t.p[2]);
+  const tyaw = fin(t.data.toYaw, 0);
+  for (const g of list) {
+    if (!g || g === direct || !pileMates(t, g) || !(Number(g.data.mvFy) < Number(t.data.mvFy) - 1e-6)) continue;
+    if (stacksMeet(tx, tz, tyaw, fin(g.data.toX, g.p[0]), fin(g.data.toZ, g.p[2]), fin(g.data.toYaw, 0))) out.push(g);
+  }
+  return out;
+};
 /** The stack `t` lay on in the pile it goes back from: the highest of its pile mates that lay lower. */
 const pileMateUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing | null => {
   let best: Thing | null = null;
