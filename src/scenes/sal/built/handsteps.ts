@@ -14,6 +14,7 @@ import { HOME_PERFORMANCE, playedFor, stepTicksOf } from "./played";
 import { makeSalFineGiver } from "./fine";
 import { payStepsOf } from "./pay";
 import { DRAW_PICK, DRAW_UP, DRAW_SELF, DRAW_TO, drawOf, drawPacket, drawVariant } from "../draw";
+import { capDrawHold } from "./drawheight";
 
 export { makeSalFineGiver };
 import { backStepsOf, bakeBackReach, type BackReach } from "./back";
@@ -246,11 +247,14 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
         const lift = [pick, offset(drawPacket(pick, right))];
         const toss = [lift[1]!, offset(right)];
         const start = letGo - 2 * k;
+        // The place the card is carried at is the hold with the start put back (as `offset` took it out).
+        const carriedUp = move.fromHand ? 0 : move.from[1] - pick[1];
         return {
           touch, letGo,
-          holdAt: (tick) => tick <= start
+          // No higher over the felt than the draw's cap (./drawheight.ts).
+          holdAt: (tick) => capDrawHold(tick <= start
             ? sampleTrack(lift, move.actionSince + DRAW_PICK * k, (DRAW_UP - DRAW_PICK) * k, tick)
-            : sampleTrack(toss, start, 2 * k, tick),
+            : sampleTrack(toss, start, 2 * k, tick), cfg.seat.tableHeightM, carriedUp),
         };
       }
       if (!clipName.startsWith("sal.action.deal.")) return null;

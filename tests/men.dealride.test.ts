@@ -33,9 +33,17 @@ const IN_HAND_MOST_MM = 0.1;
 /** Off his body's step nothing but his left arm goes: his right hold and his head stand this still, mm. */
 const STILL_MOST_MM = 0.01;
 
+const NIGHT_SEED = Number(process.env.NIGHT_SEED ?? 2);
+const NIGHT_FROM = Number(process.env.NIGHT_FROM ?? 10000);
+
 const night = (() => {
   let got: Promise<DealNight | null> | null = null;
   return () => (got ??= dealNight(SEED, MOST_TICKS));
+})();
+/** A deal begun with his chest turned from his left (tests/men.dealreach has what was measured before). */
+const turned = (() => {
+  let got: Promise<DealNight | null> | null = null;
+  return () => (got ??= dealNight(NIGHT_SEED, NIGHT_FROM + 3000, "night.first", NIGHT_FROM));
 })();
 
 describe("the deck in Sal's left hand while he deals: the carrying ticks (B8572, B8585, B8600)", () => {
@@ -100,6 +108,28 @@ describe("the deck in Sal's left hand while he deals: the carrying ticks (B8572,
       expect(Math.max(...offStep.map((r) => r.rightMm)), "his right hold off his body's step, mm").toBeLessThanOrEqual(STILL_MOST_MM);
       expect(Math.max(...offStep.map((r) => r.headMm)), "his head off his body's step, mm").toBeLessThanOrEqual(STILL_MOST_MM);
       expect(inside.filter((r) => r.holdMm > STILL_MOST_MM).length, "off-step ticks of the carry his left hold went on").toBeGreaterThan(20);
+    });
+  }
+
+  for (const tier of DEAL_TIERS) {
+    it(`${tier}, night.first seed ${NIGHT_SEED}, the first deal from tick ${NIGHT_FROM} (his chest turned from his left): his arm reaches the deck at the lift and every riding card keeps its place in his drawn left hold`, async () => {
+      const n = (await turned())!;
+      expect(n, "he deals in this night").not.toBeNull();
+      const rows = n.rows[tier];
+      const win = dealRideWindow(n.clip)!;
+      const liftRel = rows.find((r) => r.lifted)!.rel - 1;
+      const carried = rows.filter((r) => r.rel > liftRel && r.rel <= win.to * K);
+      const drift = mostOf(carried.filter((r) => r.riding > 0), (r) => r.driftMm)!;
+      const hold = mostOf(carried, (r) => r.holdMm)!;
+      const wrist = mostOf(carried, (r) => r.wristMm)!;
+      console.log(
+        `MEASURED deal carry, ${tier}, night.first seed ${NIGHT_SEED}, ${n.clip} since tick ${n.since}, drawn at the world's tick: ${carried.length} carrying ticks from +${liftRel + 1}; a riding card against his drawn hold at the most ${drift.driftMm.toFixed(4)} mm (+${drift.rel}); his left hold the most ${hold.holdMm.toFixed(1)} mm (+${hold.rel}), his left wrist ${wrist.wristMm.toFixed(1)} mm (+${wrist.rel}); ${n.leaves.length} cards let go`,
+      );
+      expect(carried.length, "carrying ticks").toBeGreaterThan(40);
+      expect(drift.driftMm, `a riding card left its place in his drawn hold: +${drift.rel}, step ${drift.step}`).toBeLessThanOrEqual(IN_HAND_MOST_MM);
+      expect(hold.holdMm, `his left hold's way in a tick: +${hold.rel}, step ${hold.step}`).toBeLessThanOrEqual(BAR_MM);
+      expect(wrist.wristMm, `his left wrist's way in a tick: +${wrist.rel}, step ${wrist.step}`).toBeLessThanOrEqual(BAR_MM);
+      expect(n.leaves.length, "cards let go: the count the deal gives").toBe(20);
     });
   }
 });
