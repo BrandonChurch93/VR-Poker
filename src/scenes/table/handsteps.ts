@@ -148,6 +148,18 @@ export const STEPS = {
    * half, 1.3 to 3.1 mm at the whole).
    */
   lateLeastShare: 0.75,
+  /**
+   * TUNING. A stack of a return of several, let go while the hand still has others, comes down once it is this
+   * far in the flat from where it sat in his hold (`groupGoHeight`), metres. Nearer than a stack is wide (63 mm)
+   * two are one over the other however they are turned; further than a stack's corner to corner (`groupApartM`)
+   * none are. This is between the two: two stacks that lie the same way, their short sides along the go, each
+   * turned up to 16 degrees, are clear of one another at it. Other turns: not read.
+   */
+  groupClearM: 0.1,
+  /** Two stacks whose middles are this far apart in the flat have no part of one over the other however they are turned: a stack's corner to corner (134 by 63 mm), metres. */
+  groupApartM: Math.hypot(0.134, 0.063),
+  /** And it changes its height by no more than this in a tick, metres (four stacks' heights; with the go's first step still under `stepMostM`). */
+  groupHeightStepM: 0.024,
 } as const;
 
 const givers = new Map<ManName, StepsGiver>();
@@ -313,6 +325,32 @@ const goPower = (a: Vec3, b: Vec3, ticks: number, firstStepM: number): number =>
   return Math.min(2, Math.max(1, Math.log(1 - firstStepM / way) / Math.log(1 - 1 / ticks)));
 };
 
+/**
+ * THE HEIGHT OF A STACK OF A RETURN OF SEVERAL WHILE IT GOES ON FROM THE HAND (the lead's B8590 and B8594, Dec 16,
+ * 2026: "whether ... one stack vanishes into another after release"; MEASURED before, tests/table.backbundle: on
+ * a straight way a stack let go from the top of his column dips into the one still under his hand on its first
+ * tick, 1.3 to 5.5 mm, and the lowest comes up into the pile from its side, to 4.5 mm).
+ * The flat way and the ticks are the go's own (`goAt`): only the height is told here.
+ *   It lands HIGHER than it left (it was low in his column, with nothing over it by then: the top goes first): it
+ *   comes up at once, `groupHeightStepM` a tick, and is at its landing's height before it is over the pile.
+ *   It lands LOWER than it left (it was high in his column, the others still under his hand below it): it keeps
+ *   its height until it is `groupClearM` in the flat from where it sat in his hold, on that tick and every tick
+ *   after it, and comes down then; where it is never that far it comes down on the tick it lands.
+ */
+const groupGoHeight = (move: Readonly<HandMove>, steps: HandSteps, at: Vec3, n: number, ticks: number, power: number): number => {
+  const dy = move.to[1] - at[1];
+  if (dy >= 0) return at[1] + Math.min(dy, STEPS.groupHeightStepM * n);
+  const off = inHold(move, steps);
+  let clearFrom = ticks;
+  for (let i = ticks - 1; i >= 1; i--) {
+    const p = goAt(at, move.to, i, ticks, power);
+    const h = steps.holdAt(steps.letGo + i);
+    if (hyp3(p[0] - h[0] - off[0], 0, p[2] - h[2] - off[2]) < STEPS.groupClearM) break;
+    clearFrom = i;
+  }
+  return Math.max(move.to[1], at[1] - STEPS.groupHeightStepM * Math.max(0, n - clearFrom + 1));
+};
+
 /** What a thing on a move is doing on a tick. */
 export type MovePart = "stands" | "rides" | "goes" | "landed";
 
@@ -344,7 +382,11 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
   const ticks = goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepM, leaves, cut === null ? steps.arriveBy : undefined);
   const n = tick - leaves;
   if (n >= ticks) return { p: [move.to[0], move.to[1], move.to[2]], part: "landed" };
-  return { p: goAt(at, move.to, n, ticks, cut === null && steps.arriveBy !== undefined ? goPower(at, move.to, ticks, firstStepM) : 2), part: "goes" };
+  const power = cut === null && steps.arriveBy !== undefined ? goPower(at, move.to, ticks, firstStepM) : 2;
+  const p = goAt(at, move.to, n, ticks, power);
+  // A stack of a return of several that his hand let go: its height is told apart from its flat way.
+  if (cut === null && move.kind === "take_back" && move.group !== undefined && move.group.length > 1 && leaves >= steps.touch) p[1] = groupGoHeight(move, steps, at, n, ticks, power);
+  return { p, part: "goes" };
 };
 
 /** The tick on which the thing lands (for the sound; the lead's B528, 4). */
