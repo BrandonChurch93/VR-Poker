@@ -53,6 +53,7 @@ sound is not used.
 | `gagwhy.ts` | Why a gag's presses are not taken or its event not raised, tick by tick (`OWN=1`: the gag's own preset) | `npx tsx tools/probes/p7join/gagwhy.ts buy.short` |
 | `four.md` | The four addresses that did not play on C, for `npx tsx tools/lib/gate-plays.ts --file tools/probes/p7join/four.md` (18 s) | |
 | `static.mjs` | The kept-file, FILMING and README lines of gate 3, read alone | `node tools/probes/p7join/static.mjs` |
+| `takecheck.py` | Reads one take: lines against their files' lengths, lines one over another, lines cut by the take's ends, gag ticks, the card's redraw ticks, what crosses each cut; exit 1 on a line off its file, over another, or cut by the end | `python3 tools/probes/p7join/takecheck.py TAKE.json public/audio/manifest.json 1320,2640,3960` |
 | `cleanseam.py` | The joined file's frames on both sides of every cut against PNGs of the same frames drawn from a clean tree (decoded RGB, PSNR) | `python3 tools/probes/p7join/cleanseam.py JOINED.mp4 CLEANDIR 1050 2100 3150` |
 | `redraw.mjs` | Draws the named frames of a take in one page, in the order given, and hashes each PNG; exit 1 when a frame drawn again gives another picture (`CARD=each` reads the house card after every draw) | `node tools/probes/p7join/redraw.mjs SITE TAKE.json OUTDIR rough 2100,1050,2100,1050` |
 | `ctxstate.mjs` | The house card's 2D context after each draw; `OPS=1` records every canvas call and compares the draws item for item | `node tools/probes/p7join/ctxstate.mjs SITE TAKE.json rough 2100,1050,2100` |
@@ -92,3 +93,11 @@ asked for with `willReadFrequently` every time); with it both orders pass.
 `tools/phase7take.mjs` on C made the night with no list read (`src/sound/testing/listread.ts`): 0 of the 40
 lines last their file's ticks, all last the silent length. The mix lays the real files at the take's ticks, so
 E2.05 (world 236 ticks, file 315) ran over A6.23. The sound's builder owns the cure.
+
+## The re-timed take (sound's 340b5e621), read with `takecheck.py`
+
+Seed 1987, 9,360 ticks, sha256 `ffaaa6aaf325c32be548fc0436ed1a81abf34d721c5c8b1bf306bcd5fcf1de59`, the same on two
+machines. 40 of 40 lines last their files' ticks, 0 one over another, 1 cut by the take's end (G4.22 needs 1.20 s
+more: the take tool does not wait for the talk). The old take 7459c589 fails the same reading (39 lines off their
+files, A6.23 wholly under E2.05): the check can fail. Rough 1280x720 draws at 3.9 s a frame alone (5 warm
+frames); two processes on 4 cores draw 6.8 s a frame each.
