@@ -177,6 +177,19 @@ export interface TablePort {
    */
   freePlace?(world: Readonly<World>, id: string, at: [number, number]): [number, number] | null;
   /**
+   * THE MIDDLE OF A MAN'S HEAD AS IT IS DRAWN (the lead's B8382, B8385): asked only by a hand that holds a thing
+   * that is aimed (a spray can, the extinguisher), for the place its nozzle is turned to. A READ: Sal's is a sum
+   * made when it is asked, so nothing asks it on plain play. Null where his row writes none; a table that has no
+   * such reading leaves this out, and the hand aims by his eyes of the layout.
+   */
+  headOf?(world: Readonly<World>, man: "Donnie" | "Vince" | "Sal"): Vec3 | null;
+  /**
+   * WHERE A THING THAT IS AIMED SENDS WHAT IT SENDS (the shop's WORKING_END, src/shop/things.ts), in the thing's own
+   * frame: `from` metres from its middle, `along` a unit way. Null for a thing with no such end; a table that has
+   * no such reading leaves this out, and the hand aims the thing's middle along its own +z.
+   */
+  aimOf?(world: Readonly<World>, id: string): { from: Vec3; along: Vec3 } | null;
+  /**
    * THE TABLE'S LET-GO TAKES A NAMED PLACE (the lead's B1908, 2; the table's LET_GO_TAKES_PLACE): true where the
    * table reads world.hands.more[side].sentTo (state.ts) on the tick a hand lets a thing go and brings the thing to
    * that place on a way of its own. The last stroke is then made at one set speed and asks the table's play

@@ -19,6 +19,7 @@ import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND
 import * as table from "../scenes/table";
 import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
 import { fanAimOf } from "../scenes/table/fanhold";
+import { workingEnd } from "../shop/things";
 import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../shop/touch";
 import { timing as roomTiming } from "../scenes/room/layout";
 import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
@@ -452,6 +453,15 @@ export const realTablePort = (): TablePort => {
       // closes in its opening is given a peanut by the table (peanut.ts, offeredBowlAt, the one reading), not the
       // bowl; a closing on its wall or rim from outside takes the bowl out of his hand as any closing does.
       return table.beerCaseAt(world.things, at)?.id ?? table.offeredBowlAt(world.things, at)?.id ?? null;
+    },
+    aimOf: (world, id) => {
+      const t = world.things.list.find((x) => x.id === id);
+      const end = t ? workingEnd({ ...t, p: [0, 0, 0], q: [0, 0, 0, 1] }) : null;
+      return end ? { from: end.at, along: end.toward } : null;
+    },
+    headOf: (world, man): Vec3 | null => {
+      const drawn = readHeadDrawn(world?.men?.[man], read);
+      return drawn.p ? [drawn.p[0], drawn.p[1], drawn.p[2]] : null;
     },
     solids: (world): Solid[] => {
       // THE HEAD'S SOLID STANDS AT THE MAN'S HEAD AS IT IS DRAWN (the lead's B2867, B2928, B2942, B2948): it reads
