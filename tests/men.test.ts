@@ -26,6 +26,7 @@ import { EVENT_KINDS, respond, RESPONSES } from "../src/scenes/sal/puppet/respon
 import { system as donnie } from "../src/scenes/donnie";
 import { DONNIE_FLAGGED } from "../src/scenes/donnie/parts";
 import { shippedFiles } from "../src/scenes/sal/built/index";
+import salSeconds from "../src/scenes/sal/built/seconds.json";
 import { SAL_FLAGGED } from "../src/scenes/sal/parts";
 import { VINCE_FLAGGED } from "../src/scenes/vince/parts";
 import { system as sal } from "../src/scenes/sal";
@@ -427,7 +428,16 @@ describe("the men: every happening of the game has its action, inside the game's
       for (const s of night.started) starts.set(`${s.man}|${s.action}`, [...(starts.get(`${s.man}|${s.action}`) ?? []), s.since]);
       const missing = night.expected.filter((e) => {
         const group = sameStep(e);
-        const mostLate = group.slice(0, group.indexOf(e)).reduce((sum, o) => sum + Math.round(actionOf(o.action).seconds([]) * clock.tickHz), 0);
+        const before = group.slice(0, group.indexOf(e));
+        // The paper night has no stacks waiting to settle. Sal's payment must
+        // start *at* the end of his complete top up. Independently time it
+        // from the file, not from how late the observed action happened to be.
+        if (e.man === "Sal" && before.length === 1 && before[0].action === "top up") {
+          const until = e.at + salSeconds.steps["sal.action.top-up-his-money.1"] * K;
+          const top = night.started.find(s => s.man === e.man && s.action === "top up" && s.since === e.at);
+          return top?.until !== until || !(starts.get(`${e.man}|${e.action}`) ?? []).includes(until);
+        }
+        const mostLate = before.reduce((sum, o) => sum + Math.round(actionOf(o.action).seconds([]) * clock.tickHz), 0);
         return !(starts.get(`${e.man}|${e.action}`) ?? []).some((since) => since >= e.at && since <= e.at + mostLate);
       });
       expect(missing.slice(0, 5), `night ${night.seed}: ${missing.length} of ${night.expected.length}`).toEqual([]);

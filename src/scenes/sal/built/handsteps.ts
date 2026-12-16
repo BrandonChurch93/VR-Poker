@@ -11,6 +11,9 @@ import type { Vec3 } from "../../../core/world";
 import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
 import type { BuiltSal } from "./man";
 import { HOME_PERFORMANCE, playedFor, stepTicksOf } from "./played";
+import { makeSalFineGiver } from "./fine";
+
+export { makeSalFineGiver };
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -156,11 +159,20 @@ const closerHand = (track: BakedTrack, step: number, target: Vec3, sides: readon
  */
 export const WAD = { stepMostM: 0.055 } as const;
 
+/** Registers his take's giver with the table (the game: ./index.ts). Returns what takes it away again. */
+export const registerSalFine = (root: THREE.Object3D, cfg: ShowcaseConfig): (() => void) => {
+  root.updateMatrixWorld(true);
+  const at = root.getWorldPosition(new THREE.Vector3());
+  const z = new THREE.Vector3().setFromMatrixColumn(root.matrixWorld, 2);
+  return registerHandSteps("Sal", makeSalFineGiver(cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }));
+};
+
 /** Builds Sal's StepsGiver from pre-baked world-space hold tracks and clip keys. */
-export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, cfg: ShowcaseConfig): StepsGiver => {
+export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, cfg: ShowcaseConfig, seat?: { at: Vec3; forward: Vec3 }): StepsGiver => {
   const clk = clockNumbers(cfg);
   const k = Math.max(1, Math.round(clk.tickHz / clk.puppetStepHz));
   const clipNames = new Set(tracks.keys());
+  const fineGiver = seat ? makeSalFineGiver(cfg, seat) : null;
 
   const makeSteps = (
     track: BakedTrack,
@@ -190,6 +202,9 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
 
   return (move: Readonly<HandMove>): HandSteps | null => {
     if (move.seat !== "Sal") return null;
+
+    // 0. The take of money owed (`makeSalFineGiver`, below).
+    if (move.kind === "fine" || move.kind === "purchase") return fineGiver ? fineGiver(move) : null;
 
     // Resolve the clip that Sal's body actually plays for `move.action` / `move.variant`.
     const played = playedFor(move.action, move.variant, clipNames);
@@ -381,5 +396,9 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
 /** Bakes Sal's hold tracks from the seated built body and registers Sal's StepsGiver. Returns the unregister function. */
 export const registerSalHandSteps = (man: BuiltSal, cfg: ShowcaseConfig): (() => void) => {
   const tracks = bakeSalHoldTracks(man);
-  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg));
+  // Where he sits, for his take of money owed: his root's place and the way it faces.
+  man.root.updateMatrixWorld(true);
+  const at = man.root.getWorldPosition(new THREE.Vector3());
+  const z = new THREE.Vector3().setFromMatrixColumn(man.root.matrixWorld, 2);
+  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }));
 };
