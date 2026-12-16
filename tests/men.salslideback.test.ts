@@ -115,14 +115,18 @@ describe("the plan of Sal's hand for the extra, from the stamps alone (B5.01)", 
 /** The felt's top (config/places: 0.74 m). */
 const FELT_MM = 740;
 
-describe("Sal's right hand is on the extra the player pushed too many, as drawn (B5.01, seed 1, rough)", () => {
-  test("the hold reaches the stacks by the table's touch, stays on them to its let go, and the ticks of the game and of the table's move are as they were", async () => {
+/** glass.Sal as the table has its kind: a disc 78 mm across and 85 mm tall, its place the middle. */
+const GLASS_R_MM = 39;
+const GLASS_HALF_MM = 42.5;
+
+describe("Sal's right hand is on the extra the player pushed too many, as drawn (B5.01, seed 1, by the hands' own push)", () => {
+  test.each(["rough", "film"] as const)("%s: the hold reaches the stacks by the table's touch, stays on them to its let go, his other arm rests, and the ticks of the game and of the table's move are as they were", async (tier) => {
     const clock = clockNumbers(config);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
     const root = new THREE.Group();
-    const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+    const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier, standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
     stage.scene.add(root);
-    const sal = await builtSal({ standIn: (): never => { throw new Error("a stand-in was asked for"); }, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+    const sal = await builtSal({ standIn: (): never => { throw new Error("a stand-in was asked for"); }, load: () => joinSalFromDisk(tier) })(SAL, stage, ctx);
     await tableSystem.build!(stage, ctx);
     const man = builtSalState().man! as unknown as { root: THREE.Object3D; body: { holds: { L: THREE.Object3D; R: THREE.Object3D } }; drawAt: (w: World, t: number, o?: unknown) => unknown };
     // The middle of his head's drawn skin, in his head's own space (as tests/scene.sal.head-takeoff.test.ts reads it).
@@ -178,6 +182,13 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
     let glassMoved = 0;
     let glassNotOnTable = 0;
     let glassNearL = { mm: Infinity, at: 0 };
+    // His left wrist itself (the bone), and every bone of that hand against the glass's wall.
+    const W = new THREE.Vector3();
+    let wasW: THREE.Vector3 | null = null;
+    let longestW = { mm: 0, at: 0 };
+    let wallLeast = { mm: Infinity, at: 0 };
+    let wristFromRest = { mm: 0, at: 0 };
+    let wristHome: THREE.Vector3 | null = null;
     for (let i = 0; i < 60_000 && !world.game.over; i++) {
       engine.step(1);
       const tick = world.tick;
@@ -188,7 +199,7 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
         extra = e.stacksSlidBack;
       }
       const at = tick - T;
-      const f: FrameInfo = { tick, shutter: 0, next: null, frame: 0, seed: 1, tier: "rough", diagnostic: "none", captions: false };
+      const f: FrameInfo = { tick, shutter: 0, next: null, frame: 0, seed: 1, tier, diagnostic: "none", captions: false };
       sal.draw(world, f);
       tableSystem.draw!(world, f);
       root.updateMatrixWorld(true);
@@ -254,7 +265,26 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
           if (y < lowestL.mm) lowestL = { mm: y, at };
         });
       }
+      handL.getWorldPosition(W);
+      if (wasW && at >= 1) {
+        const step = W.distanceTo(wasW) * 1000;
+        if (step > longestW.mm) longestW = { mm: step, at };
+      }
+      wasW = W.clone();
       const glass = list.find((t) => t.id === "glass.Sal");
+      if (glass && now) {
+        handL.traverse((o) => {
+          o.getWorldPosition(B);
+          if ((B.y - glass.p[1]) * 1000 > GLASS_HALF_MM) return;
+          const out = Math.hypot(B.x - glass.p[0], B.z - glass.p[2]) * 1000 - GLASS_R_MM;
+          if (out < wallLeast.mm) wallLeast = { mm: out, at };
+        });
+      }
+      if (plan && tick >= plan.touch && tick <= plan.letGo) {
+        if (!wristHome) wristHome = W.clone();
+        const far = W.distanceTo(wristHome) * 1000;
+        if (far > wristFromRest.mm) wristFromRest = { mm: far, at };
+      }
       if (glass) {
         if (!glassAt) glassAt = [...glass.p];
         glassMoved = Math.max(glassMoved, Math.hypot(glass.p[0] - glassAt[0]!, glass.p[1] - glassAt[1]!, glass.p[2] - glassAt[2]!) * 1000);
@@ -276,13 +306,15 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
     expect(plan, "a plan read from the stamps").not.toBeNull();
     const b = plan!;
     console.log(
-      `MEASURED seed 1, rough, by hands: the move on tick ${T} with ${extra} stacks too many; Sal's "slide stacks back" [+${action?.since}, +${action?.until}) args ${JSON.stringify(action?.args)}; ` +
+      `MEASURED seed 1, ${tier}, by hands: the move on tick ${T} with ${extra} stacks too many; Sal's "slide stacks back" [+${action?.since}, +${action?.until}) args ${JSON.stringify(action?.args)}; ` +
         `plan: ${b.count} things, side ${b.side}, touch +${b.touch - T}, let go +${b.letGo - T}, last tick +${lastPlanTick}; the top stack rides from +${firstRide}, goes from +${firstGo}, is down +${landed}; ` +
         `his right hold: nearest the top stack before it goes ${nearest.mm.toFixed(1)} mm (+${nearest.at}; before this change 236 mm), off its place on the stacks at most ${offMost.mm.toFixed(1)} mm (+${offMost.at}) over ${offOn} ticks, ` +
         `longest step in a tick ${longest.mm.toFixed(1)} mm (+${longest.at}); his head ${leanForward.toFixed(0)} mm forward at the most; the same tick drawn twice ${twice.toFixed(6)} mm apart; ` +
         `world.men.Sal.headDrawn.p from the middle of his head's drawn skin: at most ${sumIn.mm.toFixed(1)} mm (+${sumIn.at}) over the plan's ${sumIn.ticks} ticks, ${sumBefore.mm.toFixed(1)} mm over the ${sumBefore.ticks} ticks before it; read to +${homeAt}; ` +
         `his left hold: longest step in a tick ${longestL.mm.toFixed(1)} mm (+${longestL.at}), the lowest bone of that hand ${(lowestL.mm - FELT_MM).toFixed(1)} mm over the felt (+${lowestL.at}) in the plan; ` +
-        `glass.Sal: moved ${glassMoved.toFixed(3)} mm, off the table on ${glassNotOnTable} ticks, its place from his left hold at least ${glassNearL.mm.toFixed(0)} mm (+${glassNearL.at})`,
+        `glass.Sal: moved ${glassMoved.toFixed(3)} mm, off the table on ${glassNotOnTable} ticks, its place from his left hold at least ${glassNearL.mm.toFixed(0)} mm (+${glassNearL.at}); ` +
+        `his left wrist (the bone): longest step in a tick ${longestW.mm.toFixed(1)} mm (+${longestW.at}), from the touch to the let go it moves ${wristFromRest.mm.toFixed(1)} mm at the most (+${wristFromRest.at}); ` +
+        `the bone of his left hand nearest the glass's wall under its rim: ${wallLeast.mm.toFixed(1)} mm outside it (+${wallLeast.at}; bones, not skin)`,
     );
     // The game and the table, by ticks, as MEASURED before the change (the same seed and push): his action
     // starts 3 ticks after the move and is 52 ticks long; the top stack rides his hand from +47, goes from +56.
@@ -303,8 +335,10 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
     expect(longest.mm).toBeLessThan(60);
     // His other hand steps no further than it did and stays over the felt; his glass stands where it stood.
     // (The parent's left hold, same seed and ticks, MEASURED: steps of 80 mm at +75 and 92 mm at +79, his
-    // performance's own way home after the cut; with the plan the longest is 71.8 mm.)
-    expect(longestL.mm).toBeLessThan(92);
+    // stand-in performance's own way home; under the plan that arm rests as his idle has it.)
+    expect(longestL.mm).toBeLessThan(60);
+    expect(longestW.mm).toBeLessThan(60);
+    expect(wallLeast.mm).toBeGreaterThan(0);
     expect(lowestL.mm).toBeGreaterThan(FELT_MM);
     expect(glassAt).not.toBeNull();
     expect(glassMoved).toBe(0);

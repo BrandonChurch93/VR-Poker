@@ -54,6 +54,8 @@ export const SLIDE_BACK = {
   /** How far forward the serve's rig brings his shoulder by itself on a far reach, counted off the way (MEASURED 139 mm at the touch, no lean). */
   shoulderForwardM: 0.11,
   leanMostRad: (25 * Math.PI) / 180,
+  /** His other wrist on its way to rest goes over an arc this high at the most, metres: over his glass's rim, not through it. */
+  otherLiftM: 0.06,
 } as const;
 
 /** One slide back of the extra, as the stamps on its things say it. */

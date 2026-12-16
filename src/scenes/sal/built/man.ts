@@ -29,7 +29,7 @@ import puffSteps from "./puff.json";
 import { actFor, drawnStepOf, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
-import { slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
+import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
@@ -52,6 +52,8 @@ export const TRANSITION_BLEND_STEPS = 9;
  * before, so that the guard lets go over steps and not in one (B2220 (4), B2517 (3)).
  */
 const GLASS_CARRY: readonly number[] = [0.64, 0.4, 0.16];
+/** The performance whose first step is his arm's rest beside a slide back (./slideback.ts). */
+const SLIDE_REST_CLIP = "sal.action.idle-at-the-table.1";
 /** The puppet steps after the one that cut a reaching sip on which the glass's guard keeps the grip's weight. */
 const CUT_HELD_STEPS = 2;
 /**
@@ -519,6 +521,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const slideCollar = { L: root.getObjectByName("shoulder_L") ?? null, R: root.getObjectByName("shoulder_R") ?? null };
   const _slideCollarQ = new THREE.Quaternion();
   const _slideCollarQ2 = new THREE.Quaternion();
+  const _slideOtherP = new THREE.Vector3();
+  const _slideOtherQ = new THREE.Quaternion();
   const restHoldV = new THREE.Vector3();
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
@@ -783,6 +787,26 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
     }
   };
+
+  // The slide back (./slideback.ts): his arm that does not slide rests as his idle has it, from the collarbone
+  // down. Read once here from the idle's first step, and every bone set back to its rest; each draw lays them all again.
+  const slideRest: Record<"L" | "R", { bones: THREE.Object3D[]; q: THREE.Quaternion[] }> = { L: { bones: [], q: [] }, R: { bones: [], q: [] } };
+  if (clips.has(SLIDE_REST_CLIP)) {
+    poseRaw(SLIDE_REST_CLIP, 0);
+    for (const side of ["L", "R"] as const) {
+      slideCollar[side]?.traverse((o) => {
+        slideRest[side].bones.push(o);
+        slideRest[side].q.push(o.quaternion.clone());
+      });
+    }
+    for (let i = 0; i < bones.length; i++) {
+      const o = bones[i]!;
+      const r = rest[i]!;
+      o.position.copy(r.p);
+      o.quaternion.copy(r.q);
+      o.scale.copy(r.s);
+    }
+  }
 
   let disposed = false;
 
@@ -2124,6 +2148,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // True where the plan is his hand's for the extra he slides back (./slideback.ts): laid by the serve's rig as a take-off's is.
     let isSlidePlan = false;
     let slideMend = 0;
+    let slideOtherKept = false;
     // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
     let takeYaw = 0;
     if (!play) {
@@ -2180,6 +2205,26 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           servePlan = slideBackPlanAt(back, safeTick, { L: holdL, R: holdR }, leanRad, s);
           isSlidePlan = servePlan !== null;
           slideMend = isSlidePlan ? slideBackMendAt(back, safeTick, s) : 0;
+          // His other arm: toward its rest in his idle by the plan's own weight, so it plays no part of the
+          // stand-in performance beside the hand on the stacks (the lead's B8391).
+          // Where that wrist then stands in the room, before any lean of the plan's, is kept: it is laid there
+          // again after the lean (below), so his trunk leans and the resting hand does not ride it into his glass
+          // (MEASURED riding it, seed 1: a bone of that hand 36.9 mm inside the glass's wall).
+          if (servePlan) {
+            const otherSide = servePlan.side === "L" ? "R" : "L";
+            const other = slideRest[otherSide];
+            for (let i = 0; i < other.bones.length; i++) other.bones[i]!.quaternion.slerp(other.q[i]!, servePlan.armWeight);
+            const hand = reachArms[otherSide === "L" ? 0 : 1]!.hand;
+            if (hand) {
+              root.updateMatrixWorld(true);
+              hand.getWorldPosition(_slideOtherP);
+              // On the way to its rest it goes over an arc, none at either end (MEASURED without, seed 1: a
+              // bone of a finger 14.5 mm inside the glass's wall under its rim on 5 ticks of the way).
+              if (safeTick < back.touch) _slideOtherP.y += SLIDE_BACK.otherLiftM * Math.sin(Math.PI * servePlan.armWeight);
+              hand.getWorldQuaternion(_slideOtherQ);
+              slideOtherKept = true;
+            }
+          }
         }
       }
       if (leanRad > 0) serveRig.applyLean(leanRad);
@@ -2563,6 +2608,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
       }
       if (otherCollar) otherCollar.quaternion.copy(_slideCollarQ);
+      // The slide back's other wrist: laid where it stood in the room before the lean, turned as it was.
+      if (isSlidePlan && slideOtherKept) {
+        const arm = reachArms[servePlan.side === "L" ? 1 : 0]!;
+        if (arm.hand?.parent) {
+          root.updateMatrixWorld(true);
+          reachWrist(arm, _slideOtherP);
+          arm.hand.parent.getWorldQuaternion(_riseP);
+          arm.hand.quaternion.copy(_riseP.invert()).multiply(_slideOtherQ);
+          arm.hand.updateMatrixWorld(true);
+        }
+      }
       // Keep the resting non-serving hand above the felt/rail as the spine leans forward,
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
