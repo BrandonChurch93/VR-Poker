@@ -96,10 +96,13 @@ export const ANSWER_EVENTS: readonly string[] = [
   "temper.sal.2",
   "use.lighter.flame.sal",
   "hands.fist.sal",
+  // Money the player threw that reached him (the lead's B8596, Dec 16, 2026: "ensure Sal's cash hit gives a
+  // specific directed reaction and changes no ownership"). The stack is his by the game's spend and the table's
+  // own catch (table/cashkept.ts) as before; this starts his body's own answer to it and moves no thing.
+  "hands.cash.sal",
 ];
 /** The answers the body holds that are not started, each with what it waits for. */
 export const ANSWER_WAITS: Readonly<Record<string, string>> = {
-  "hands.cash.sal": "money_spent starts \"take the money\" on the same tick, and the sound of the stack picked up is on that action's mark (src/sound/system.ts); it takes one action that carries both, agreed with the sound's builder",
   "temper.sal.3": "the performance is a stand-in by the lead's B108 (the reach stops at the edge of what he can reach from his chair); it takes the fine drawn in his hand",
 };
 /** The variant of "answer" for a thing done, or -1 where no answer is started for it. */

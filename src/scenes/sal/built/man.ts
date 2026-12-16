@@ -10,6 +10,7 @@
 // (the face on its own step), so frames may be drawn in any order and twice.
 import { markPainter } from "../../men/marks";
 import { makeLinePlay } from "../../men/lineplay";
+import { makeCashReach } from "./cashreach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { ShopServe, Thing, World } from "../../../core/world";
@@ -1447,6 +1448,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   let laughOverBody: LaughOverBody | null | undefined = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
   const marks = markPainter(root, "Sal");
   const linePlay = makeLinePlay(root, "Sal", k);
+  /** His right hand on the money thrown at him, inside his own answer to it (./cashreach.ts; the lead's B8596). */
+  const cashReach = makeCashReach(root, k);
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     if (disposed) return DISPOSED_SHOWN;
     const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000_000, tick)) : 0;
@@ -2709,6 +2712,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     const mayPlayLine = !play && !servePlan && !carryingCutSip && !cutSipEase && !inHandNow;
     if (!fineStep && mayPlayLine && linePlay(world, tick)) order.push("line");
+    else if (!fineStep && mayPlayLine && cashReach(world, tick)) order.push("cash");
     if (servePlan) {
       // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
       // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
