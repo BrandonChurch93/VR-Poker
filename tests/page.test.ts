@@ -23,13 +23,13 @@ const open: Browser[] = [];
 const fakeMain = (ready = "Promise.resolve()", answer = "{ seed: 1, nightNumber: 1 }", canHeadset = "false") => `
 import { mountPage, showNoSound, showFailedStart, showGameFrame, noteFrame } from "/src/ui/index.ts";
 const calls = [];
-const world = { ui: { screen: "page" } };
+const world = { ui: { screen: "page" }, game: { over: false } };
 window.fake = { calls, world, showNoSound, showFailedStart, showGameFrame, noteFrame };
 mountPage({
   mode: "live",
   ready: ${ready},
   canHeadset: async () => ${canHeadset},
-  sitDown: async (options) => { calls.push(["sitDown", options]); world.ui.screen = "seated"; return ${answer}; },
+  sitDown: async (options) => { calls.push(["sitDown", options]); world.ui.screen = "seated"; world.game.over = false; return ${answer}; },
   standUp: () => { calls.push(["standUp"]); world.ui.screen = "page"; },
   onSessionEnd: (listener) => { window.fake.sessionEnd = listener; },
   world: () => world,
@@ -277,9 +277,19 @@ describe("the page, by keyboard only", () => {
     // The page itself made no sound: sound is the sound engine's, after the press.
     expect(p.sounds).toBe(0);
 
-    // The night ends: back to the page, the chair is offered again, focus on the main button.
+    // B8405: the player left the table (ui.screen "over") and the farewell is still being said (game.over false):
+    // the page stays seated, so the ticks run on to the night's end.
     await page.evaluate(() => {
       (window as unknown as { fake: { world: { ui: { screen: string } } } }).fake.world.ui.screen = "over";
+      (window as unknown as { pump(n: number, ms: number): void }).pump(3, 16);
+    });
+    p = await read(page);
+    expect(p.calls).toEqual([["sitDown", { headset: false }]]);
+    expect(p.state).toBe("seated");
+
+    // The night ends (game.over): back to the page, the chair is offered again, focus on the main button.
+    await page.evaluate(() => {
+      (window as unknown as { fake: { world: { game: { over: boolean } } } }).fake.world.game.over = true;
       (window as unknown as { pump(n: number, ms: number): void }).pump(1, 16);
     });
     p = await read(page);

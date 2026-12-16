@@ -13,7 +13,7 @@ import { TickClock, tickOfFrame, ticksPerFrame } from "../core/tick";
 import { buildPhase0Scene, type AssetSet, type Phase0Scene } from "../scenes/phase0/scene";
 import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
 import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
-import { browserStore, loadMemory, saveMemory } from "../core/storage";
+import { browserStore } from "../core/storage";
 import { stillInputs, type InputSource, type Inputs, type Mode, type World, type WristsAt } from "../core/world";
 import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
@@ -34,6 +34,7 @@ import { gradeNumbers } from "../world";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
+import { nightKeeper, startsAgain } from "./remember";
 import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, wristsBeforeAt, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
 import { captionsForView } from "../ui/system";
 import type { SeatView } from "../ui/placer";
@@ -200,7 +201,6 @@ export const createStage = (o: StageOptions) => {
   // preset runs the test scene's own small sim and is drawn in the Phase 0 test scene, as before.
   let night: StartedNight | null = null;
   let worldTake: WorldTake | null = null;
-  let remembered = false;
   let gameScene: GameScene | null = null;
   /** `info().plates`: set by every capture frame's draw; null before the first. */
   let platesDrawn: number | null = null;
@@ -235,6 +235,9 @@ export const createStage = (o: StageOptions) => {
   // its list. Its inputs are the headset's (tracked hands or controllers) while a session runs, and the mouse
   // hands on a flat screen. The presses by name (press(), the watch's, a move a key names) ride on either.
   const liveByHands = engineMode === "live";
+  // B8399: the night's end is kept once (src/capture/remember.ts), after a followed frame, after stepped ticks and on standing up.
+  const keeper = nightKeeper(engineMode, browserStore);
+  const rememberNight = () => void (night && keeper.keep(night.engine.world));
   let mouse: MouseHands | null = null;
   let headset: HeadsetSession | null = null;
   let headsetHands: HeadsetSource | null = null;
@@ -254,7 +257,8 @@ export const createStage = (o: StageOptions) => {
   };
   const startGame = (name: string, useSeed: number | null) => {
     // In live play with no preset named, what is remembered comes from the browser's storage; never in capture.
-    const memory = engineMode === "capture" || o.presetNamed ? undefined : loadMemory(engineMode, browserStore());
+    const kept = keeper.start();
+    const memory = engineMode === "capture" || o.presetNamed ? undefined : kept;
     night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, gag: o.gag ?? null, captions, memory, byHands: liveByHands ? true : undefined });
     for (const line of night.notes) console.warn(line);
     // The mouse hands see the picture the eyes' camera draws: the same angle, the same shape of frame.
@@ -269,7 +273,6 @@ export const createStage = (o: StageOptions) => {
     preset = night.preset;
     seed = night.seed;
     worldTake = null;
-    remembered = false;
     pressed.length = 0;
   };
   if (isGamePreset(preset)) startGame(preset, o.seedNamed === false && o.mode === "capture" ? null : seed);
@@ -542,10 +545,7 @@ export const createStage = (o: StageOptions) => {
         if (night) {
           if (!stepped && seated && before !== null) night.engine.follow(ms - before);
           // The night's end is remembered once, in the browser's storage (never in capture).
-          if (night.engine.world.game.over && !remembered) {
-            remembered = true;
-            saveMemory(engineMode, browserStore(), night.engine.world.talk.memory);
-          }
+          rememberNight();
         } else if (!stepped) {
           const owed = before === null ? 0 : liveClock.owed(ms - before);
           for (let i = 0; i < owed; i++) sim.step();
@@ -563,8 +563,8 @@ export const createStage = (o: StageOptions) => {
             wantStill(o.canvas.toDataURL("image/png"));
             wantStill = null;
           }
-          // The night is over, or the player left the table: the session ends, and with it the player stands up.
-          if (night.engine.world.ui.screen === "over") void session.end();
+          // The night is over and its farewell is said (B8405: game.over, not the leaving itself): the session ends, and with it the player stands up.
+          if (night.engine.world.game.over) void session.end();
         } else {
           if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
             if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
@@ -854,7 +854,11 @@ export const createStage = (o: StageOptions) => {
       take = null;
       worldTake = null;
       const n = Math.max(0, Math.floor(ticks));
-      if (night) return night.engine.step(n);
+      if (night) {
+        const world = night.engine.step(n);
+        rememberNight();
+        return world;
+      }
       for (let i = 0; i < n; i++) sim.step();
       return sim.state();
     },
@@ -972,8 +976,19 @@ export const createStage = (o: StageOptions) => {
       contextHold.again();
       return night ? night.engine.world.tick : 0;
     },
+    /**
+     * B8399: "Sit down" pressed after a night that is over: a fresh night at tick 0, on `newSeed` if given (else the
+     * same seed), from what the ended night left. True when it started one. A night in progress is never started again.
+     */
+    again: (newSeed?: number) => {
+      if (o.mode !== "live" || !startsAgain(night ? night.engine.world : null)) return false;
+      rememberNight();
+      api.reset(Number.isInteger(newSeed) ? newSeed : seed);
+      return true;
+    },
     /** The night is over or the player left the table: the ticks stop. */
     stand: () => {
+      rememberNight();
       seated = o.mode !== "live";
       if (o.mode === "live") stepped = false;
       markIdleDirty();

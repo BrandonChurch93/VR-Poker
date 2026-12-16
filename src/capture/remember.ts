@@ -1,0 +1,47 @@
+// B8396, B8399: what one page keeps from night to night (kit/11-TALK.md, section 5). A night that is over
+// (world.game.over: the farewell is said) is kept once, whichever way its last tick was stepped: followed
+// in real time, stepped by a tool, or found over on standing up. It goes to the browser's storage; where
+// the storage refuses (an embedded preview, a private window, a full store) the page keeps it itself, so
+// "Sit down" pressed again in that page is still the next night. Storage is never needed to play.
+import { loadMemory, saveMemory, type Store } from "../core/storage";
+import type { Mode, World } from "../core/world";
+import { readMemory, writeMemory, type TalkMemory } from "../talk";
+
+export interface NightKeeper {
+  /** A night starts: the memory it starts with (the page's own where the storage refused the last save, else the storage's). */
+  start(): TalkMemory;
+  /** Asked after any tick and on standing up. Keeps the night's memory on the first ask after it is over; true on that ask alone. */
+  keep(world: Readonly<World>): boolean;
+  /** Where the last night that ended was kept: the browser's storage, this page alone, or null when none has ended (or in capture). */
+  kept(): "storage" | "page" | null;
+}
+
+export const nightKeeper = (mode: Mode, store: () => Store | null): NightKeeper => {
+  let done = false;
+  let carried: TalkMemory | null = null;
+  let where: "storage" | "page" | null = null;
+  return {
+    start: () => {
+      done = false;
+      return carried ?? loadMemory(mode, store());
+    },
+    keep: (world) => {
+      if (done || !world.game.over) return false;
+      done = true;
+      if (mode === "capture") return true;
+      const memory = world.talk.memory;
+      const stored = saveMemory(mode, store(), memory);
+      // Kept as the storage would have given it back: the same text, read the same way.
+      carried = stored ? null : readMemory(writeMemory(memory));
+      where = stored ? "storage" : "page";
+      return true;
+    },
+    kept: () => where,
+  };
+};
+
+/**
+ * "Sit down" starts a fresh night only after one that is over. A night in progress is never started again:
+ * a headset session or the WebGL context lost and found again goes on at the tick it stopped on.
+ */
+export const startsAgain = (world: Readonly<World> | null): boolean => !!world && world.game.over;

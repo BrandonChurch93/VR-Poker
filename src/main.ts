@@ -447,6 +447,10 @@ const page: Page = {
       : null;
     if (requestedSession) requestedSession.catch(() => {});
     const api = await started;
+    // B8399: the night before is over (its farewell said): this press starts a fresh one, before its opening lines are
+    // decoded and before the session starts. A seed named in the address is played again; else a new one is drawn, as a
+    // reload draws one. A night in progress (a session lost and asked for again) goes on where it stopped.
+    if (api.again(address.seed ?? drawnSeed())) world = api.state() as World;
     // The press came before the sound's start had answered: asked again, still inside the browser's allowance for that press.
     if (!sounds) sounds = sound.sitDown();
     // With no sound files on main nothing was asked of the sound, and the game runs silent.
