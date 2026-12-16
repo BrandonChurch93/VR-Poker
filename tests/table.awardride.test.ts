@@ -300,6 +300,38 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // Stacks drawn leaving from under one still drawn lying on it, by the kind of the move.
     const under: { kind: string; line: string }[] = [];
     const drawnNow = new Map<string, Vec3>();
+    // THE STACKS OF ONE PUSH, ONE IN ANOTHER (a DIAGNOSTIC, printed only; asked by the wrist's builder, 1:54 PM MT Dec
+    // 16, 2026, for the pushes that take stacks off the rail: "108 pair ticks after 61256"). Every stack of a push
+    // (ante, call, bet, raise) is read on every tick it is stamped and shown, against the others of the same man's
+    // same sending: two whose outlines meet (true yaws) less than a stack's height apart. Told apart: before either
+    // is touched, both riding in his grip, and from the first let go on (the table's own way to the pot).
+    const PUSH_KINDS = new Set(["ante", "call", "bet", "raise"]);
+    const pushNow: { r: Row; at: Vec3; yaw: number; part: string }[] = [];
+    let pushTick = -1;
+    const readPushPairs = () => {
+      const H = kindOf("stack").size[1];
+      for (let a = 0; a < pushNow.length; a++) {
+        const A = pushNow[a]!;
+        const key = `${A.r.man}@${A.r.sent}`;
+        const g = pushPairs.get(key) ?? { man: A.r.man, kind: A.r.kind, sent: A.r.sent, ids: new Set<string>(), rail: new Set<string>(), read: 0, before: 0, grip: 0, after: 0, afterFirst: -1, afterLast: -1, deepMm: 0, say: [], letGo: -1 };
+        pushPairs.set(key, g);
+        g.ids.add(A.r.id);
+        if (Math.hypot(A.r.from[0], A.r.from[2]) > 0.5) g.rail.add(A.r.id);
+        if (A.r.letGo >= 0 && (g.letGo < 0 || A.r.letGo < g.letGo)) g.letGo = A.r.letGo;
+        for (let b = a + 1; b < pushNow.length; b++) {
+          const B = pushNow[b]!;
+          if (B.r.man !== A.r.man || B.r.sent !== A.r.sent) continue;
+          g.read++;
+          const deep = H - Math.abs(A.at[1] - B.at[1]);
+          if (deep <= 1e-6 || !stacksMeet(A.at[0], A.at[2], A.yaw, B.at[0], B.at[2], B.yaw)) continue;
+          const after = (A.r.letGo >= 0 && pushTick > A.r.letGo) || (B.r.letGo >= 0 && pushTick > B.r.letGo);
+          if (after) { g.after++; if (g.afterFirst < 0) g.afterFirst = pushTick; g.afterLast = pushTick; g.deepMm = Math.max(g.deepMm, deep * 1000); if (g.say.length < 6) g.say.push(`${A.r.id.replace("stack.", "")}/${B.r.id.replace("stack.", "")} +${pushTick - A.r.sent} ${A.part}/${B.part} ${(deep * 1000).toFixed(1)} mm deep, middles ${(Math.hypot(A.at[0] - B.at[0], A.at[2] - B.at[2]) * 1000).toFixed(0)} mm apart in the flat`); }
+          else if (A.part === "rides" && B.part === "rides") g.grip++;
+          else g.before++;
+        }
+      }
+    };
+    const pushPairs = new Map<string, { man: string; kind: string; sent: number; ids: Set<string>; rail: Set<string>; read: number; before: number; grip: number; after: number; afterFirst: number; afterLast: number; deepMm: number; say: string[]; letGo: number }>();
     // A MAN'S OWN BREAK, READ BY THE TABLE'S OWN STATE ON EVERY TICK (the lead's B9160, B9172 and B9197, Dec 16, 2026).
     //   - `ownPieces`: every roll and stack that carried the table's mark of an own break (`mvOwn`) on some tick, with
     //     that break's tick and seat, and where it is drawn on each of OWN_TICKS ticks from the break (shown or not).
@@ -499,7 +531,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") { made.act = String(t.data.mvAction); made.actArgs = typeof t.data.mvArgs === "string" ? t.data.mvArgs : "[]"; made.actSince = Number(t.data.mvSince); made.actUntil = Number(t.data.mvUntil); }
         if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") made.back += `; STAMPED +${Number(t.data.mvKnown) - made.sent}: action "${String(t.data.mvAction)}" variant ${String(t.data.mvVariant)} since ${String(t.data.mvSince)} until ${String(t.data.mvUntil)}, alone ${String(t.data.mvAlone)}, cut ${String(t.data.mvCut)}`;
       }
+      readPushPairs();
       drawnNow.clear();
+      pushNow.length = 0;
       // A piece is read for 400 ticks. For a piece of a roll kind they are counted from the first tick of the action
       // written on it when that is later than its sending (the men's builder, 2:26 PM MT Dec 16, 2026: a held roll
       // stamped anew is sent 6600, his fresh break begins +248, and the read stopped at +400 with "in the grip 0
@@ -513,7 +547,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (t.where === "away") { r.rest = shown; r.restOwner = String(t.owner); r.restSpot = String(moneySpotOf(t)); continue; }
         const sm = stepsOnMove(list, t);
         const d = drawnOnMove(world, t, shown);
+        pushTick = shown;
         const at: Vec3 = d ? [d.p[0], d.p[1], d.p[2]] : [t.p[0], t.p[1], t.p[2]];
+        if (t.kind === "stack" && PUSH_KINDS.has(r.kind) && !(d && d.hidden)) pushNow.push({ r, at, yaw: yawOf(d ? d.q : t.q), part: d ? String(d.part) : "world" });
         // An own break, printed only (B9139): every tick of its first 60, shown or not, with his nearest bone to it.
         // (A THIRD PROP it is drawn in, B9144 "no pop through a third prop": any other thing on the table, not of this
         // break, whose middle is nearer in the flat than the two narrow half-widths together and nearer in height than
@@ -806,6 +842,15 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // seed 1 ARE roll breaks despite no mvOwn ... Need to count rolls switching spot pile->gone + fresh change even when
     // unsupported"). Printed; one with no mark is the table's old way (the roll alone to his hold point, the stacks
     // made there): OPEN, never a pass, and judged by the men's "no bone" assertion below as it was.
+    {
+      readPushPairs();
+      pushNow.length = 0;
+      const gs = [...pushPairs.values()];
+      const bad = gs.filter((g) => g.after > 0 || g.grip > 0 || g.before > 0);
+      for (const g of bad.slice(0, SAY)) console.log(`AWARDRIDE PUSH PAIRS ${g.man} ${g.kind} sent ${g.sent}: stacks ${g.ids.size}, off the rail ${g.rail.size}; first let go ${g.letGo < 0 ? "-" : `+${g.letGo - g.sent}`}; stack-pair ticks one in another: before a touch ${g.before}, both in his grip ${g.grip}, FROM THE LET GO ON ${g.after}${g.after ? ` (+${g.afterFirst - g.sent} to +${g.afterLast - g.sent}, most ${g.deepMm.toFixed(1)} mm deep): ${g.say.join("; ")}` : ""}`);
+      const sum = (f: (g: (typeof gs)[number]) => number) => gs.reduce((n, g) => n + f(g), 0);
+      console.log(`AWARDRIDE PUSH PAIRS (DIAGNOSTIC, printed only, not asked): pushes read ${gs.length}, with stacks off the rail ${gs.filter((g) => g.rail.size > 0).length}; stack-pair ticks read ${sum((g) => g.read)}; one in another: before a touch ${sum((g) => g.before)}, both in his grip ${sum((g) => g.grip)}, from the let go on ${sum((g) => g.after)} in ${gs.filter((g) => g.after > 0).length} pushes (of them with stacks off the rail ${gs.filter((g) => g.after > 0 && g.rail.size > 0).length})`);
+    }
     for (const g of ownGone) console.log(`AWARDRIDE OWN BREAK ${g.marked ? "REGISTERED" : "UNREGISTERED (no hand's move for it: OPEN, not a pass)"} ${g.id} out of ${g.seat}'s money on tick ${g.tick}${g.marked ? `, his stacks lying then ${String(g.lying)}` : ""}; made on that tick ${g.made.length}: ${g.made.join("; ") || "-"}; his stacks that lay, stamped on that tick ${g.stamped.length}: ${g.stamped.join("; ") || "-"}`);
     console.log(`AWARDRIDE OWN BREAKS OF THE MEN: rolls taken out of a man's money ${ownGone.length}; with the table's mark ${ownGone.filter((g) => g.marked).length}; with none ${ownGone.filter((g) => !g.marked).length}${ownGone.some((g) => !g.marked) ? `: ${ownGone.filter((g) => !g.marked).map((g) => `${g.id} tick ${g.tick}`).join(", ")}` : ""}`);
     // THE STATIONARY EXCHANGE, ASKED ON ITS OWN ROUTE (the lead's B9160, Dec 16, 2026: "write the distinct positive
