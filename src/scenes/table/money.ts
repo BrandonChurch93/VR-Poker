@@ -792,17 +792,7 @@ export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
   }
   // The highest goes first, as the pot's pieces do (`potTo`).
   const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
-  // A POT SHARED IS TAKEN FROM ITS TOP DOWN ACROSS ITS WINNERS (the lead's B8406, Dec 16, 2026: "all-pot splitting
-  // faults"; B8313: "no pulling from underneath"). The table is told a shared pot one winner after another on one
-  // tick (index.ts, pot_pushed); each winner's pieces went from that tick on, three ticks apart, so the second
-  // winner's, which lie under the first's, left with them. MEASURED before (tests/table.potsplit, night.first seed
-  // 1987, the third pot of 33 said as shared by two, no man's body): stack.You.6 left y 0.773 on +3 from under
-  // stack.You.7, the first winner's, whose way began 39 ticks later; two such in a share of two, four of three.
-  // Now a winner's pieces follow the last piece the same hand sent by the same kind of move on this tick. Whose each
-  // piece is, the count and the tick it is his are as before; one winner alone is as before to the tick.
-  let after = 0;
-  if (by) for (const t of things.list) if (t && (t.kind === "stack" || t.kind === "roll") && t.data.path === true && t.data.mvSeat === by.seat && t.data.mvKind === by.kind && Number(t.data.mvFirst) === tick) after = Math.max(after, Number(t.data.pathT0) - tick + 3);
-  byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: after + k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
+  byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
   return stacks - left;
