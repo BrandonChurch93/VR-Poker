@@ -574,7 +574,51 @@ describe("Phase 6 live System + Talk wiring", () => {
     engine.step(3);
     expect(engine.world.shop.temper.Sal).toBe(3);
     expect(engine.world.men.Sal.temper).toBe(3);
-    expect(engine.world.game.view!.seats.Sal.stacks).toBe(salStacksBefore + config.shop.fineStacks);
+    // THE FINE IS ASKED WHEN SAL CAN ANSWER (src/shop/laststep.ts, the lead's; RED Dec 16, 2026 on lead/gameplay
+    // b36a6909d: "expected 19 to be 20" three ticks after the slap). The effect is not missing: it comes later, after
+    // he has taken the boombox's price off the felt and said his line. By the lead's B8328 this row steps to the
+    // game's own money_spent of the fine under an explicit limit, and holds the receipts on every tick of the way:
+    // before it not a stack of Sal's and no fine; on its tick the fine out of the player's pile and into Sal's
+    // together, once; then the stack taken off the felt for that very spend, all of it; and no second fine after.
+    // MEASURED Dec 16, 2026 on that tree: the spend 607 ticks after the slap, its stack taken 126 ticks after the spend.
+    const FINE_BY_TICKS = 3000;
+    const FINE_TAKEN_BY_TICKS = 600;
+    const NO_SECOND_FINE_TICKS = 600;
+    const fineDollars = config.shop.fineStacks * config.game.stackValue;
+    const slapTick = engine.world.tick - 3;
+    const finesOf = (): { tick: number; stacks: number }[] =>
+      engine.world.game.happenings.flatMap((h) => (h.kind === "money_spent" && h.to === "Sal" && h.what === "fine" ? [{ tick: h.tick, stacks: h.stacks }] : []));
+    let fine: { tick: number; stacks: number } | null = null;
+    let youBefore = engine.world.game.view!.seats.You.dollars;
+    const early: string[] = [];
+    for (let i = 0; i < FINE_BY_TICKS && fine === null; i++) {
+      engine.step(1);
+      const view = engine.world.game.view!;
+      const now = finesOf();
+      if (now.length === 0) {
+        if (view.seats.Sal.stacks > salStacksBefore) early.push(`Sal has ${view.seats.Sal.stacks} stacks on tick ${engine.world.tick} with no fine spent`);
+        youBefore = view.seats.You.dollars;
+        continue;
+      }
+      expect(now, "one fine on the tick it is spent").toHaveLength(1);
+      fine = now[0]!;
+      // the same tick: out of the player's pile, into Sal's
+      expect({ stacks: fine.stacks, you: view.seats.You.dollars, sal: view.seats.Sal.stacks }, `the fine's tick ${engine.world.tick}`).toEqual({ stacks: config.shop.fineStacks, you: youBefore - fineDollars, sal: salStacksBefore + config.shop.fineStacks });
+    }
+    expect(early, "Sal's pile before the fine is spent").toEqual([]);
+    expect(fine, `no money_spent of the fine in ${FINE_BY_TICKS} ticks after the slap on tick ${slapTick}`).not.toBeNull();
+    // the stack is taken off the felt for that very spend, and no fine is spent twice
+    let taken: number | null = null;
+    const again: number[] = [];
+    for (let i = 0; i < Math.max(FINE_TAKEN_BY_TICKS, NO_SECOND_FINE_TICKS); i++) {
+      engine.step(1);
+      for (const f of finesOf()) again.push(f.tick);
+      const take = engine.world.things.owedTaken;
+      if (taken === null && i < FINE_TAKEN_BY_TICKS && take && take.kind === "fine" && take.to === "Sal" && take.what === "fine" && take.spent === fine!.tick && take.left === 0 && take.things.length === config.shop.fineStacks) taken = engine.world.tick;
+    }
+    console.log(`MEASURED the fine: slapped on tick ${slapTick}, spent on ${fine!.tick} (+${fine!.tick - slapTick}; the limit ${FINE_BY_TICKS}), its stack taken off the felt on ${taken} (+${taken === null ? "never" : taken - fine!.tick} after the spend; the limit ${FINE_TAKEN_BY_TICKS}); spent again in the ${NO_SECOND_FINE_TICKS} ticks after: [${again.join(", ")}]`);
+    expect(taken, `the fine's stack taken off the felt within ${FINE_TAKEN_BY_TICKS} ticks of the spend`).not.toBeNull();
+    expect(again, "a second fine for the one slap").toEqual([]);
 
     // 3. Boombox play emits tape.donnie (kind: "music") into world.sound.events; eject stops it.
     shop.useItem({ item: "boombox", kind: "play" });

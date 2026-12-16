@@ -18,9 +18,8 @@
 // tuned: no sum of Vince's asks the whole face; no sum of Donnie's asks it more than once (the breath's one read).
 // Every other ask is for the turn alone (the faces' `turnAt`, B3302). (Said as it is: a trial of the mend had read
 // 0 and 1.00 a sum at 4:51 AM MT, before this row was written.)
-// NOT MET, by name: the mend WAITS ON the faces' reader of the turn alone, which comes to this line by the joiner
-// when the faces' owner names it (the lead's B3576 (3)). The rows are marked expected-fail with their counts in
-// their titles; a plain row beside each holds the counts to what the titles say (MEASURED 5:10 AM MT on the merge
+// B8487: turnAt is on the joined line. Assert the bar on each sum instead of pinning the frequency of gameplay
+// events to two pre-fix samples. The following are the historical counts (MEASURED 5:10 AM MT on the merge
 // with the table's 1c03c4dd: seed 2, 999 sums a man, the whole face 4.78 a sum for Vince, 10 at the most in one
 // sum, 5.89 and 20 for Donnie; seed 1987, 969 sums, 4.96 and 12, 5.82 and 20).
 // SEED 2'S STRING WRITTEN ANEW (the lead's B4902 (1), Dec 9, 2026): "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a
@@ -52,11 +51,10 @@ const n = vi.hoisted(() => ({
 }));
 vi.mock("../src/faces/face", async (original) => {
   const real = await original<typeof import("../src/faces/face")>();
-  const turnAt = (real as unknown as { turnAt?: (input: { man: string }) => unknown }).turnAt;
   return {
     ...real,
     faceAt: (input: Parameters<typeof real.faceAt>[0]) => { n.whole[input.man] = (n.whole[input.man] ?? 0) + 1; return real.faceAt(input); },
-    ...(turnAt ? { turnAt: (input: { man: string }) => { n.turn[input.man] = (n.turn[input.man] ?? 0) + 1; return turnAt(input); } } : {}),
+    turnAt: (input: Parameters<typeof real.turnAt>[0]) => { n.turn[input.man] = (n.turn[input.man] ?? 0) + 1; return real.turnAt(input); },
   };
 });
 /** The whole asks one sum may make: Vince's none, Donnie's the breath's one. */
@@ -120,17 +118,8 @@ const readOf = (seed: number): Promise<Read> => {
   return r;
 };
 
-/** What the line reads before the mend, by seed: the whole asks a sum and the most in one sum (the row's title carries them). */
-const WAS: Record<number, string> = {
-  // BOTH STRINGS WRITTEN ANEW (the lead's B8045, Dec 15, 2026): "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum,
-  // 20 at the most" stood for seed 2 and "Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most" for
-  // 1987. THE MOVER: the dealer's push begins on `pot_pushed` and no longer on `pot_ended` (respond.ts), so the hand
-  // ends when his push ends and every later tick of the night moves. MEASURED 9:46 PM MT: seed 2, 992 sums a man,
-  // the whole face asked 4,694 times for Vince and 5,908 for Donnie; seed 1987, 943 sums, 4,428 and 5,484.
-  2: "Vince 4.73 a sum, 8 at the most; Donnie 5.96 a sum, 20 at the most",
-  1987: "Vince 4.70 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most",
-};
-const said = (x: Read): string => MEN.map((who) => `${who} ${(x.whole[who]! / Math.max(1, x.sums[who]!)).toFixed(2)} a sum, ${x.most[who]} at the most`).join("; ");
+// Last pre-fix readings (B8045): mean / max whole reads per sum, Vince then Donnie:
+// seed 2: 4.73 / 8 and 5.96 / 20; seed 1987: 4.70 / 12 and 5.82 / 20.
 
 describe("B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head asks of the face player, the game's own readers alone", () => {
   for (const seed of SEEDS) {
@@ -140,13 +129,17 @@ describe("B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head
       expect(x.sums.Donnie).toBeGreaterThan(100);
       expect(x.twice).toBe(0);
     }, 300000);
-    it(`night.first seed ${seed}, ${TICKS} ticks: the read is made, and its counts are the ones the row below says (${WAS[seed]})`, async () => {
+    it(`night.first seed ${seed}: both eye origins are evaluated by the turn reader on every sum`, async () => {
       const x = await readOf(seed);
-      expect(said(x)).toBe(WAS[seed]);
+      expect(x.ticks).toBe(TICKS);
+      for (const who of MEN) expect(x.turn[who]!).toBeGreaterThanOrEqual(2 * x.sums[who]!);
     }, 300000);
-    it.fails(`NOT MET (B3525 (1), B3539 (1)): night.first seed ${seed}: no sum of Vince's head asks the whole face and no sum of Donnie's asks it more than once (read on the line: ${WAS[seed]})`, async () => {
+    it(`night.first seed ${seed}: no whole face for Vince, at most one for Donnie, including interrupted turns`, async () => {
       const x = await readOf(seed);
-      expect(`Vince over in ${x.over.Vince} of ${x.sums.Vince} sums, Donnie in ${x.over.Donnie} of ${x.sums.Donnie}`).toBe(`Vince over in 0 of ${x.sums.Vince} sums, Donnie in 0 of ${x.sums.Donnie}`);
+      for (const who of MEN) {
+        expect(x.most[who]!, who).toBeLessThanOrEqual(BAR[who]!);
+        expect(x.over[who], who).toBe(0);
+      }
     }, 300000);
   }
 });

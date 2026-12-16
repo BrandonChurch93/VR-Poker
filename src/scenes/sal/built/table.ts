@@ -2,6 +2,7 @@
 // (played.tool.ts) and never by hand; tests/scene.sal.played.test.ts holds that every row is in it once.
 // No file is read here: the tool and the test hand in what they read.
 import { ACTIONS, ANSWER_WAITS, answerVariant } from "../puppet/actions";
+import { DRAW_SELF, DRAW_TO } from "../draw";
 import { ACT_OF_LINE, ANTE_HOW, countOf, LOOKS, PART_OF, playedFor, POT_TO, SIDE_PARTS, TELL_ACTION, TELL_PERFORMANCE, TURN_MAN_HOW, TURN_PLAYER_HOW, type CigarStepsRow } from "./played";
 
 export interface TableInput {
@@ -67,6 +68,13 @@ export const gameRows = (input: TableInput): GameRow[] => {
   }
   // The pot's other two (actions.ts, byArgs): no variant of the puppet's, picked by whom the pot goes to.
   for (let v = 1; v < POT_TO.length; v++) rows.push({ id: `pot to ${POT_TO[v]}`, ...playedFor("push the pot", v, names) });
+  for (const [action, draws] of [["deal the draw", DRAW_TO], ["dealer draws", DRAW_SELF]] as const) {
+    for (const [v, d] of draws.entries()) {
+      if (v === 0) continue; // the action row itself
+      const what = d.count ? `${d.count} to ${d.seat} at steps ${d.releases.join(", ")}` : "stand pat";
+      rows.push({ id: `${action}: ${what}`, ...playedFor(action, v, names) });
+    }
+  }
   // The ante's other two (actions.ts, byArgs): no variant of the puppet's, picked by the hand's number.
   for (let v = 1; v < ANTE_HOW.length; v++) rows.push({ id: `ante of hand ${v + 1}, ${v + 4}, ... (${ANTE_HOW[v]})`, ...playedFor("call the ante", v, names) });
   // The other two of each of his body's turns (actions.ts, byArgs): no variant of the puppet's, picked by the seat, the hand and the round.

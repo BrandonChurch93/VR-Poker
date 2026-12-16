@@ -338,7 +338,15 @@ export interface ManState {
   own?: { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
   /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
    * cue identifies the performance, since its first free step. A finished row cannot start twice. */
-  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean };
+  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string };
+  /** At most one pending touch per direction. Keep the receipt past recovery:
+   * a queued line cannot call the hand back up. Saved along with the pose. */
+  replies?: {
+    seen: Record<string, number>;
+    /** Previous stamps of the same reply, while its first words can still be queued. */
+    previous?: { id: string; cue: number }[];
+    waiting: { event: string; id: string; cue: number; until: number }[];
+  };
   /** The last step of his temper, including the trip back to rest after contact.
    * Lives on the man so a seek never needs the drawer's previous frame. */
   counter?: (ShopReturn & { side: "L" | "R" }) | VinceKept;
@@ -661,6 +669,8 @@ export interface RoomSlice {
 export interface SpokenLine {
   lineId: string;
   speaker: ManName;
+  /** The event's time, not the delayed first word. Absent on older recordings. */
+  setOffTick?: number;
   /** "line" has a caption; "sound" and "cue" have none. */
   what: "line" | "sound" | "cue";
   startTick: number;

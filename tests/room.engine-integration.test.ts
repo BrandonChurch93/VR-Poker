@@ -1191,4 +1191,67 @@ describe("pink light C12.m02 gaze expiry", () => {
     expect(openStates).toEqual([false, true, false, true]);
     expect(b11).toEqual(["B11.05"]);
   });
+
+  it("B8365: late departure plays E9 with E9.01, saves memory, and returns cleanly on night.later", () => {
+    const base = stillSource(config);
+    let leaveAt = -1;
+    let handsStarted = 0;
+    const eng1 = createEngine({
+      seed: 2,
+      mode: "capture",
+      preset: "night.first",
+      config,
+      systems: makeSystems().systems,
+      autoplay: true,
+      source: {
+        name: "scripted",
+        at(t, w) {
+          const inp = base.at(t, w);
+          const presses = [...inp.presses];
+          if (leaveAt < 0 && handsStarted >= 9) {
+            leaveAt = t;
+            presses.push("watch.leave");
+          }
+          return { ...inp, presses };
+        },
+      },
+    });
+    const e9Night1: string[] = [];
+    for (let t = 0; t < 70000; t++) {
+      eng1.step(1);
+      for (const e of eng1.world.game.happenings) if (e.kind === "hand_started") handsStarted++;
+      for (const s of eng1.world.talk.started) if (s.lineId.startsWith("E9.")) e9Night1.push(s.lineId);
+      if (eng1.world.game.over) break;
+    }
+    expect(leaveAt).toBeGreaterThan(0);
+    expect(eng1.world.game.over).toBe(true);
+    expect(e9Night1).toEqual(["E9.01", "E9.03", "E9.04", "E9.05"]);
+    expect(eng1.world.talk.speaking.length).toBe(0);
+    expect(eng1.world.talk.memory.nightsPlayed).toBe(1);
+
+    const savedMem = structuredClone(eng1.world.talk.memory);
+    const eng2 = createEngine({
+      seed: 3,
+      mode: "capture",
+      preset: "night.later",
+      config,
+      systems: makeSystems().systems,
+      autoplay: true,
+      before: (w) => {
+        w.talk.memory = savedMem;
+      },
+    });
+    eng2.step(1);
+    expect(eng2.world.room.lamp.on).toBe(true);
+    expect(eng2.world.room.lamp.level).toBe(1);
+    let handsEnded2 = 0;
+    const stale2: string[] = [];
+    for (let t = 0; t < 15000 && handsEnded2 < 1; t++) {
+      eng2.step(1);
+      for (const e of eng2.world.game.happenings) if (e.kind === "hand_ended") handsEnded2++;
+      for (const s of eng2.world.talk.started) if (s.lineId.startsWith("E9.")) stale2.push(s.lineId);
+    }
+    expect(handsEnded2).toBe(1);
+    expect(stale2).toEqual([]);
+  });
 });

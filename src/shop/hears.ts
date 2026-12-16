@@ -9,14 +9,17 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
+import { HEAD_GATE_LEAN } from "../hands/head-ball";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
+import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
 import { eyesOf } from "../scenes/table/layout";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { isManName, secondsToTicks } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 import { lensOf, manInLens } from "./printpicture";
 import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
+import { manInStream } from "./stream";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -239,11 +242,28 @@ export const peanutsEatenCount = (world: Readonly<World>): number => {
 //   2. A thing is AT A MAN while it is within HEAD_REACH_M of the middle of his head as drawn (world.men.<man>
 //      .headDrawn.p; all three since Dec 8, 2026), or of his eyes of the layout where his system writes none
 //      (src/scenes/table/layout.ts, eyesOf).
+//      NOT the hairspray and NOT the extinguisher (the lead's B8380, Dec 16, 2026): those two are AIMED. Their man
+//      is the one the stream from the nozzle is on (src/shop/stream.ts, manInStream), however near the thing is.
 //   3. A fuse is lit, and a spray is through the flame, when the other hand holds the lit lighter within
 //      FLAME_REACH_M of the thing.
 
 /** How near the middle of a man's head as drawn (or his eyes of the layout, see manAt) a held thing is "at him", metres. */
 export const HEAD_REACH_M = 0.4;
+/**
+ * THE RELEASE SEAM (the lead's B8374, B8400, Dec 16, 2026). A held thing that has come to a man has LEFT him when it
+ * stands further than HEAD_REACH_M plus this from the middle of his head (or is nearer another man); until then it
+ * is the same coming, and "came" is not said of it again. The way IN is as it was: within HEAD_REACH_M and no
+ * further. WHY: "came" was read tick by tick at the one radius, so a thing held at that radius came again each
+ * time it stepped over it. MEASURED by the hands' builder on the join's 3f8f95a73 (2:10 AM MT): the opened tonic
+ * led to the top of Sal's head is held out by his hair as drawn, the finger opens on tick 631, the bottle stands
+ * 405.9 mm from the middle of his head for that one tick and 396.1 mm on the next, and the shop heard
+ * use.tonic.grow.sal (617) and then use.tonic.nothing.sal (633): a second use nobody made.
+ * This is a distance and not a time: a thing taken away past the seam and brought back has come again, on the
+ * tick it is back within HEAD_REACH_M, however soon; and a closing of the finger at him works it again as before.
+ * 0.05 m: over eight times the 5.9 mm it stood past the reach. Both things heard by a coming have it: the opened
+ * tonic (shake_on_man) and the lit lighter (flame_at_man).
+ */
+export const LEAVE_SEAM_M = 0.05;
 /** How near the lit lighter in the other hand a held thing is in its flame, metres. */
 export const FLAME_REACH_M = 0.15;
 
@@ -317,12 +337,40 @@ export const DRAWN_HEAD_LEAN_M = 0.45;
 export const DRAWN_HEAD_ASK_M = HEAD_REACH_M + DRAWN_HEAD_LEAN_M;
 /** A man whose head is given as drawn, and the place asked about too far from him for it to matter: nothing was asked. */
 const FAR = "far" as const;
+/**
+ * A MAN OUT OF HIS CHAIR (the lead's B8461, Dec 16, 2026: "do not raise the bound on the broad filter. Identify a
+ * conservative take-specific location for the real head"). Sal's "take the money" stands him up and bends him over
+ * the felt: the middle of his head as drawn goes 640.8 mm from his eyes of the layout (MEASURED, night.later seed
+ * 1987, his take of a price, tick 444), past DRAWN_HEAD_LEAN_M, and a thing 0.39 m from that middle was at no man
+ * on 40 ticks. The bound is not raised. While his row names that action the look has a second middle, the one the
+ * hands' gate has for it (src/hands/head-ball.ts, HEAD_GATE_LEAN, the hands' B8392: `fromEyes` off his eyes of the
+ * layout and over the felt), with the same reach. Asked by arithmetic first, then the row's action (a string, no
+ * sum); headDrawn is read only then. On every other tick the look is as it was.
+ * tests/shop.drawnhead-asks.test.ts holds the middle of his head as drawn within DRAWN_HEAD_LEAN_M of the nearer
+ * of the two on every tick of the staged serve, take of the price and take-off.
+ */
+const OUT_OF_CHAIR: Readonly<Partial<Record<ManName, { action: string; at: Vec3 }>>> = Object.fromEntries(
+  MEN.flatMap((man) => {
+    const lean = HEAD_GATE_LEAN[man];
+    const e = eyesOf(man);
+    return lean ? [[man, { action: lean.action, at: [e[0] + lean.fromEyes[0], e[1] + lean.fromEyes[1], e[2] + lean.fromEyes[2]] as Vec3 }]] : [];
+  }),
+);
+/** The second middle of a man's look (OUT_OF_CHAIR) while his row names its action, or null. */
+export const outOfChairMiddle = (world: Readonly<World>, man: ManName): Vec3 | null => {
+  const lean = OUT_OF_CHAIR[man];
+  return lean && world.men?.[man]?.action === lean.action ? lean.at : null;
+};
+const nearOutOfChair = (world: Readonly<World>, man: ManName, near: Vec3): boolean => {
+  const lean = OUT_OF_CHAIR[man];
+  return lean !== undefined && dist(near, lean.at) <= DRAWN_HEAD_ASK_M && world.men?.[man]?.action === lean.action;
+};
 /** `byStandIn` (left out: it does): whether his stand-in head opens the look too; a bare wrist's look is from his eyes alone. */
 const drawnHeadOf = (world: Readonly<World>, man: ManName, near: Vec3, byStandIn = true): DrawnHead | typeof FAR | null => {
   const h = world.men?.[man]?.headDrawn;
   if (!h || !isPlace(h.halfM) || !h.halfM.every((n) => n > 0)) return null;
   const standIn = world.men?.[man]?.head;
-  if (dist(near, eyesOf(man)) > DRAWN_HEAD_ASK_M && !(byStandIn && isPlace(standIn) && dist(near, standIn) <= DRAWN_HEAD_ASK_M)) return FAR;
+  if (dist(near, eyesOf(man)) > DRAWN_HEAD_ASK_M && !(byStandIn && isPlace(standIn) && dist(near, standIn) <= DRAWN_HEAD_ASK_M) && !nearOutOfChair(world, man, near)) return FAR;
   if (!isPlace(h.p) || !Array.isArray(h.q) || h.q.length !== 4) return null;
   if (!h.q.every((n) => typeof n === "number" && Number.isFinite(n))) return null;
   return h;
@@ -385,6 +433,12 @@ export const manAt = (world: Readonly<World>, p: Vec3): ManName | null => {
   return best;
 };
 
+/** Whether a held thing at `p`, which came to `man`, is still his: within HEAD_REACH_M + LEAVE_SEAM_M of his head as manAt reads it. */
+const stillAt = (world: Readonly<World>, man: ManName, p: Vec3): boolean => {
+  const drawn = drawnHeadOf(world, man, p);
+  return drawn !== FAR && dist(p, drawn?.p ?? eyesOf(man)) <= HEAD_REACH_M + LEAVE_SEAM_M;
+};
+
 /** What the shop keeps of the hands between ticks, to hear a finger close anew and a thing come to a man. */
 export interface WorkMemory {
   /** The thing a hand held with its index finger open: the next closing works it. */
@@ -399,7 +453,7 @@ export interface WorkMemory {
   litHeld: string | null;
   /** The clippers whose cut was heard and that have not left his hair since, by id: when they leave it the cut's voice ends (the use `left_hair`; the lead's B3537 (3)). */
   cutting: Set<string>;
-  /** The man a thing was at on the last tick, by thing id. */
+  /** The man a held thing came to and has not left, by thing id (LEAVE_SEAM_M); null once it left him. */
   at: Map<string, ManName | null>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
   zoneAt: Map<string, ClippersZone>;
@@ -624,10 +678,19 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
     const here = placeOf(side, thing);
     const man = manAt(world, here);
-    const came = man !== null && mem.at.get(id) !== man;
+    // The man it came to and has not left (LEAVE_SEAM_M): null once it stood past the seam from him.
+    const cameTo = mem.at.get(id) ?? null;
+    const came = man !== null && cameTo !== man;
     const far = heldBy(other(side));
     const inFlame = far !== null && far.kind === "lighter" && world.shop?.lighterLit === true && dist(here, placeOf(other(side), far)) <= FLAME_REACH_M;
     const before = out.length;
+    // THE HAIRSPRAY AND THE EXTINGUISHER ARE AIMED (the lead's B8380; src/shop/stream.ts): the man is the one the
+    // stream from the nozzle is on, as the hand holds the thing on this tick, and not the one the thing is near.
+    // Asked on the closing tick alone.
+    const aimedAt = (): ManName | null => {
+      const held = heldPose(side, thing);
+      return manInStream(world, { kind: thing.kind, p: held.p, q: held.q });
+    };
     switch (thing.kind) {
       case "lighter":
         if (world.shop?.lighterLit === true) mem.litHeld = id;
@@ -643,7 +706,10 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         if (worked) out.push({ item: "boombox", kind: world.shop?.boomboxPlaying === true ? "stop" : "play" });
         break;
       case "hairspray":
-        if (worked) out.push(inFlame ? { item: "hairspray", kind: "spray_through_flame", men: man ? [man] : [] } : { item: "hairspray", kind: "spray", men: man ? [man] : [] });
+        if (worked) {
+          const on = aimedAt();
+          out.push(inFlame ? { item: "hairspray", kind: "spray_through_flame", men: on ? [on] : [] } : { item: "hairspray", kind: "spray", men: on ? [on] : [] });
+        }
         break;
       case "flare":
         if (worked && !world.shop?.flare) out.push({ item: "flare", kind: "strike" });
@@ -675,7 +741,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           out.push({ item: "extinguisher", kind: "pull_pin" });
         } else if (worked) {
           mem.squeezing[side] = id;
-          out.push({ item: "extinguisher", kind: "squeeze", men: man ? [man] : [] });
+          const on = aimedAt();
+          out.push({ item: "extinguisher", kind: "squeeze", men: on ? [on] : [] });
         }
         break;
       case "clippers":
@@ -725,7 +792,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     if (orders && typeof thing.data?.bought === "string") {
       for (let n = before; n < out.length; n++) orders.set(out[n]!, thing.data.bought);
     }
-    mem.at.set(id, man);
+    mem.at.set(id, man ?? (cameTo !== null && stillAt(world, cameTo, here) ? cameTo : null));
   }
   // The boombox's keys under a fingertip (kit/13-SHOP.md, section 5: "Press play, stop, eject").
   const pressed = keysPressed(world, mem.keyOn);
@@ -958,20 +1025,34 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     mem.speedWas[side] = speed;
     let man: ManName | null = null;
     const threw = more !== undefined && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 && tick - more.letGoAt < FOLLOW_THROUGH_SECONDS * tickHz;
+    // (a hand at the glass he drinks from is on his head only inside the head itself: `atCarriedGlass`, below)
+    const atGlass = st && more && st.holds === null && !threw && isPlace(real) ? atCarriedGlass(world, real, tick) : null;
     if (st && more && st.holds === null && !threw && isPlace(real)) {
       // On his head by the shop's own measure, held back or not: the real wrist inside the ellipsoid of his head as
       // drawn, grown by HEAD_MARGIN_M. A man whose head is not given as drawn has none by this measure.
       let least = 1;
       for (const name of MEN) {
         const drawn = drawnHeadOf(world, name, real, false);
-        const out = drawn === FAR || drawn === null ? Infinity : outOfHead(drawn, real, HEAD_MARGIN_M);
+        const out = drawn === FAR || drawn === null ? Infinity : atGlass?.man === name ? (outOfHead(drawn, real, 0) <= 1 ? outOfHead(drawn, real, HEAD_MARGIN_M) : Infinity) : outOfHead(drawn, real, HEAD_MARGIN_M);
         if (out <= least) {
           least = out;
           man = name;
         }
       }
-      // On the rest of him: the hands' own word that a man holds the clay hand back (more.blockedBy), the witness.
-      if (man === null && more.blockedBy && isManName(more.blockedBy.man)) man = more.blockedBy.man;
+      // The clay fingers can be stopped on the outside of his face or
+      // his drinking hand before the wrist reaches the glass. Do not
+      // turn that clearance into a pat. A wrist inside his actual head
+      // already counted above, as does contact with a different man.
+      const block = more.blockedBy;
+      if (man === null && block && isManName(block.man) && atGlass?.man !== block.man) man = block.man;
+    }
+    // WHETHER THE HAND HAS LEFT HIM (the lead's B8441) is not asked of the glass: a hand at the glass he drinks
+    // from is on no man above, but while his face holds it back there, or it is within the margin of his head as
+    // drawn, it has not left him. The hold's memory and a waiting landing end when it leaves, by this.
+    let withHim: ManName | null = man;
+    if (withHim === null && atGlass && st && more && isPlace(real)) {
+      const drawn = drawnHeadOf(world, atGlass.man, real, false);
+      if (more.blockedBy?.man === atGlass.man || (drawn !== FAR && drawn !== null && outOfHead(drawn, real, HEAD_MARGIN_M) <= 1)) withHim = atGlass.man;
     }
     const slow = (on: ManName, at: Vec3): HandOnManAction => (overMiddle(world, on, at) >= CROWN_OVER_EYES_M ? (on === "Sal" ? { kind: "head_pat", man: on } : { kind: "hair_ruffle", man: on }) : { kind: "pat", man: on });
     if (man !== null && mem.touching[side] === null && tick - mem.touchEndedAt[side] >= TOUCH_AGAIN_SECONDS * tickHz && isPlace(real)) {
@@ -988,7 +1069,12 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     const closed = st !== undefined && st.holds === null && !threw && (Number(inputs?.hands?.[side]?.pinch) >= handsTuning.grabPinch || (Array.isArray(curl) && (Number(curl[2]) + Number(curl[3]) + Number(curl[4])) / 3 >= handsTuning.grabFist));
     if (closed && !mem.fistWas[side] && isPlace(real)) {
       const own = ownThingAt(world, real, HAND_LENGTH_M);
-      if (own !== null) {
+      // ONE CLOSING IS ONE HOLD: the glass he drinks from is at his mouth, a hand's length from his toothpick or
+      // his cigar. A closing that is the glass's (`closedOnCarriedGlass`) is no hold of his own thing, and the
+      // landing that brought the hand there is that hold: no pat is said of it (grabsHeard says the glass).
+      const glass = closedOnCarriedGlass(world, real, own === null ? Infinity : dist(real, own.p), tick);
+      if (glass !== null) mem.heldOn[side] = glass.man;
+      else if (own !== null) {
         const key = `${own.thing}.${own.man}`;
         const last = mem.grabbedAt.get(key);
         mem.grabbedAt.set(key, tick);
@@ -998,7 +1084,12 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     }
     mem.fistWas[side] = closed;
     const waits = mem.slowOn[side];
-    if (waits !== null && isPlace(real) && (man === null || speed <= REST_HAND_MPS)) {
+    // A HAND HELD BACK AT HIS FACE ON ITS WAY TO THE GLASS HE DRINKS FROM (the lead's B8420: the hands' head gate
+    // stops the hand a hand's length from the glass at his mouth, and a pat was said two ticks before the hold).
+    // A slow landing with the wrist at that glass waits: a closing there is the hold and no pat is said of it; a
+    // hand that leaves without closing, or stays after the glass has gone, has patted him and is said then.
+    const atHisGlass = waits !== null && atGlass?.man === waits && mem.heldOn[side] !== waits;
+    if (waits !== null && isPlace(real) && (withHim === null || (speed <= REST_HAND_MPS && !atHisGlass))) {
       // VINCE'S JACKET, "or rests on it" (script/shop_events.json, hands.jacket.vince: "a pat that lands and leaves
       // is hands.pat.vince"): an open hand that comes to REST on him within OWN_REST_M of his jacket's place as his
       // own system gives it (world.men.Vince.own.jacket). By the shop's own sum of the place it is not heard: the
@@ -1011,7 +1102,7 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       mem.slowOn[side] = null;
     }
     if (man === null && mem.touching[side] !== null) mem.touchEndedAt[side] = tick;
-    if (man === null && !closed) mem.heldOn[side] = null;
+    if (withHim === null && !closed) mem.heldOn[side] = null;
     mem.touching[side] = man;
   }
   return out;
@@ -1021,6 +1112,42 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
 
 /** A man's own glass in world.things: his name is its owner. */
 const mansGlass = (t: Thing): ManName | null => (t.kind === "glass" && isManName(t.owner) ? t.owner : null);
+/**
+ * A MAN'S GLASS WHILE HE DRINKS FROM IT (the lead's B8355 and B8358, Dec 16, 2026). The world keeps his glass at
+ * its rest on the felt all night; while he plays a sip his body is drawn with it in his hand, up to half a metre
+ * away (MEASURED: Vince 508 mm, Donnie 503 mm). src/scenes/table/glasshold.ts says where it is drawn on a tick
+ * from his row of world.men alone (no picture): that place is the glass's for a hand, and its rest counts for
+ * nothing until he has put it down.
+ */
+const glassPlaceOf = (world: Readonly<World>, t: Thing, tick: number): Vec3 => carriedGlassOf(world, t, tick)?.p ?? t.p;
+/** The glass a man has in his hand on this tick that is nearest `at`, no further than HAND_LENGTH_M, or null. */
+const atCarriedGlass = (world: Readonly<World>, at: Vec3, tick: number): { glass: Thing; man: ManName; p: Vec3; d: number } | null => {
+  let best: { glass: Thing; man: ManName; p: Vec3; d: number } | null = null;
+  for (const man of MEN) {
+    // (asked of his row alone on every tick; his glass is looked for only while he may have it in his hand)
+    if (!mayCarryOn(world, man, tick)) continue;
+    const t = Array.isArray(world.things?.list) ? world.things.list.find((x) => x && x.id === GLASS_ID[man]) : undefined;
+    if (!t || mansGlass(t) !== man || t.where === "away") continue;
+    const p = carriedGlassOf(world, t, tick)?.p;
+    if (!p || !isPlace(p)) continue;
+    const d = dist(at, p);
+    if (d <= HAND_LENGTH_M && (best === null || d < best.d)) best = { glass: t, man, p, d };
+  }
+  return best;
+};
+/**
+ * The glass in a man's hand that a closing with the wrist at `at` is on, or null. It is the glass's hold where
+ * the table names that glass in a row "grabbed" of this tick (queries.ts, sayGrabbed: the grip point within the
+ * grab's radius of the glass as drawn), or where no own thing of a man's is nearer the wrist (`ownFar`, metres).
+ */
+const closedOnCarriedGlass = (world: Readonly<World>, at: Vec3, ownFar: number, tick: number): { glass: Thing; man: ManName } | null => {
+  const near = atCarriedGlass(world, at, tick);
+  if (near === null) return null;
+  if (near.d <= ownFar) return near;
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  return rows.some((row) => row && row.what === "grabbed" && row.id === near.glass.id) ? near : null;
+};
+
 /**
  * A man's cards or money in world.things (the lead's B8059, Dec 15, 2026: the shop says hands.grab.cards.<man> and
  * hands.grab.money.<man>, the core does not): a card dealt to him, or a banded stack, a roll or a bill of his pile.
@@ -1075,16 +1202,24 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
       // The hands gave the hold of a card or of money that is a man's: heard, whether the table wrote a row or not.
       else if (paper) hearPaper(paper);
     } else if (holds === null && !tableSaysPaper && st && isPlace(st.wrist?.p) && world.hands?.more?.[side]?.closedAt === tick) {
-      // ONE CLOSING IS ONE HOLD: of the glasses within HAND_LENGTH_M of the wrist, the nearest.
+      // ONE CLOSING IS ONE HOLD: of the glasses within HAND_LENGTH_M of the wrist, the nearest. A glass he drinks
+      // from is measured in his hand (`glassPlaceOf`), not at its rest on the felt.
       let best: Thing | null = null;
       let least = HAND_LENGTH_M;
       for (const t of list) {
         if (mansGlass(t) === null || t.where === "away" || !isPlace(t.p)) continue;
-        const d = dist(st.wrist.p, t.p);
+        const d = dist(st.wrist.p, glassPlaceOf(world, t, tick));
         if (d <= least) {
           least = d;
           best = t;
         }
+      }
+      // (in his hand at his mouth it is a hand's length from his toothpick or his cigar: touchesHeard's closing
+      // is asked the same question, and the closing is heard of one of the two)
+      const real = world.hands?.more?.[side]?.real?.p;
+      if (best && carriedGlassOf(world, best, tick) !== null && isPlace(real)) {
+        const own = ownThingAt(world, real, HAND_LENGTH_M);
+        if (closedOnCarriedGlass(world, real, own === null ? Infinity : dist(real, own.p), tick)?.glass !== best) best = null;
       }
       if (best) hear(best, mansGlass(best)!);
     }

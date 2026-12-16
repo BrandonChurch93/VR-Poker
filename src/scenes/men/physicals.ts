@@ -1,0 +1,86 @@
+// A shop direction belongs to the thing, even if the talk is occupied.
+// An old take or a pure performance with no shop stamp keeps its line cue.
+import type { ManState } from "../../core/world";
+import type { ManName, ThingDone } from "../../game/events";
+
+const physical: Readonly<Record<string, string>> = {
+  "use.camera.shot.vince": "G3.15",
+  "use.camera.shot.donnie": "G3.16",
+  "use.hairspray.spray.donnie": "G4.03",
+  "use.hairspray.fire.donnie": "G4.10",
+  "use.extinguisher.blast.donnie": "G4.24",
+  "use.clippers.mullet.donnie": "G5.03",
+  "use.clippers.mustache.donnie": "G5.05",
+  "use.clippers.hair.vince": "G5.06",
+  // Cheeks have no script row or line. Do not invent one for either man.
+  "use.clippers.skin.donnie": "cheek.donnie",
+  "use.clippers.skin.vince": "cheek.vince",
+  "use.tonic.grow.donnie": "G5.11",
+  "use.tonic.grow.vince": "G5.12",
+  "use.tonic.nothing.donnie": "G5.16",
+  "use.tonic.nothing.vince": "G5.17",
+  "hands.pat.vince": "H1.08",
+  "hands.hair.donnie": "H1.13",
+  "hands.hair.vince": "H1.14",
+  "hands.grab.chain.donnie": "H1.17",
+  "hands.grab.cards.vince": "B8.01",
+  "hands.grab.cards.donnie": "B8.06",
+  "hands.grab.money.vince": "B9.07",
+  "hands.grab.money.donnie": "B9.11",
+  "hands.grab.glass.vince": "glass.vince",
+  "hands.grab.glass.donnie": "glass.donnie",
+  "hands.jacket.vince": "C14.07",
+  "hands.grab.toothpick.vince": "toothpick.vince",
+};
+
+export function directionFor(event: unknown): string | undefined {
+  return typeof event === "string" && Object.hasOwn(physical, event) ? physical[event] : undefined;
+}
+
+// These are head turns, not hands over the face. Vince also keeps his
+// eyes off the player throughout the hair stroke, including its approach.
+export const eyesOnly = (id: string) => id === "G4.03" || id === "G5.06" || id === "H1.08";
+export const directsEyes = (id: string) => eyesOnly(id) || id === "H1.14";
+
+/** A different lean towards his cards may play the same line much later.
+ * Only swallow the matching cue, including a newer touch before the line. */
+export function alreadyAnswered(s: Readonly<ManState>, id: string, cue?: number) {
+  const r = s.replies;
+  return cue != null && !!r && (r.seen[id] === cue ||
+    !!r.previous?.some(a => a.id === id && a.cue === cue));
+}
+
+export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: number, k: number) {
+  if (e.man !== man || e.happenedTick == null || !Number.isFinite(e.happenedTick)) return;
+  const id = directionFor(e.name);
+  if (!id || !e.name.endsWith("." + man.toLowerCase())) return;
+  const r: NonNullable<ManState["replies"]> = s.replies ??= { seen: {}, waiting: [] };
+  const cue = e.happenedTick;
+  if ((r.seen[id] ?? -1) >= cue) return;
+  if (r.seen[id] != null) {
+    const previous = r.previous ??= [];
+    previous.push({ id, cue: r.seen[id]! });
+    if (previous.length > 32) previous.shift();
+  }
+  r.seen[id] = cue;
+  // Repeated passes of the same tool during one stroke extend neither
+  // its hold nor its recovery. A different touch waits its own turn.
+  if (s.gesture?.event === e.name && !s.gesture.done) {
+    if (s.gesture.since == null) s.gesture.until = tick + 96 * k;
+    return;
+  }
+  const already = r.waiting.find(row => row.event === e.name);
+  if (already) { already.cue = cue; already.until = tick + 96 * k; }
+  else r.waiting.push({ id, event: e.name, cue, until: tick + 96 * k });
+}
+
+// No random idle business halfway through a known reaction. Poker and
+// actions that transfer a real object still have priority over this.
+export const hasPhysical = (s: ManState) =>
+  !!(s.gesture?.event && !s.gesture.done) || !!s.replies?.waiting.length;
+
+/** The shop runs after the men. An event can already have claimed a hand
+ * but still be waiting for a pose, or for the end of a poker move. */
+export const handReplyPending = (s: Readonly<ManState>) =>
+  !!(s.gesture?.event && !s.gesture.done && !eyesOnly(s.gesture.id)) ||
+  !!s.replies?.waiting.some(g => !eyesOnly(g.id));

@@ -16,8 +16,9 @@ import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
-import { answeringLook, lineLookOf, linePointOf, reactionLook } from "../../men/lineacts";
+import { answeringLook, spokenLook, linePointOf, reactionLook } from "../../men/lineacts";
 import { coinStepAt, stepGesture } from "../../men/gesture";
+import { directionFor, directsEyes, hasPhysical, notePhysical } from "../../men/physicals";
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
@@ -163,6 +164,10 @@ export const hasHisCards = (world: Readonly<World>, me: ManName): boolean => {
 const isFiniteV3 = (p: readonly number[] | null | undefined): p is Vec3 =>
   !!p && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
 const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.call(ACTIONS, name);
+/** His answer to a thing done to him (./respond.ts, `thing_done`): one of the three moves, with the event's name. */
+const waitsAsAnswer = (action: string, args: readonly (string | number)[]): boolean =>
+  (action === "answer" || action === "lean back" || action === "lean in") && typeof args[0] === "string" && args[0].includes(".");
+
 const ticksOf = (seconds: number, ctx: Ctx): number => {
   if (!Number.isFinite(seconds) || seconds <= 0) return 1;
   return Math.max(1, Math.min(1e9, Math.round(seconds * ctx.clock.tickHz)));
@@ -714,6 +719,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     delete s.watched;
     delete s.gesture;
+    delete s.replies;
     delete s.catchMotion;
     delete s.coinFrom;
     delete s.dip;
@@ -762,6 +768,21 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        if (e.kind === "thing_done") {
+          notePhysical(s, me, e, T, k);
+          // The scripted turn replaces the generic recoil and stare.
+          // In particular H1.14 must never start a turn toward the player.
+          const direction = e.man === me && directionFor(e.name);
+          if (direction && s.replies?.seen[direction] === e.happenedTick && e.happenedTick != null) {
+            if (directsEyes(direction)) continue;
+            // His hand is guarding the thing itself. A second, generic
+            // lean would move the shoulder while he reaches for it.
+            if (/^hands\.grab\.(cards|money|glass)\./.test(e.name)) {
+              s.inbox.push({ look: "You" });
+              continue;
+            }
+          }
+        }
         if (e.kind === "thing_done" && me === "Vince" && e.name === "hands.fist.vince") {
           s.gesture = { id: "H1.05", cue: T, until: T + 28 * k };
         }
@@ -833,6 +854,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     let asked: Response | null = null;
     let cards: string | null = null;
     for (const r of inbox) {
+      // A dart already caught by the free arm is not an answer to queue
+      // for when he sits down. Keep the look, never replay the catch.
+      if (me === "Sal" && s.action === TAKE_ACTION && r.action === "answer" &&
+          r.args?.[0] === "use.darts.hit.sal" && s.catchMotion?.kind === "dart" && s.catchMotion.side === "L") {
+        if (r.look !== undefined) lookTo = r.look;
+        continue;
+      }
       // An action that waits for his cards (ruling B159) is kept, with what it does to his cards, until they have landed.
       if (r.action && r.when === "cards") {
         s.awaits = [...s.awaits, { action: r.action, args: r.args ?? [], ...(r.cards ? { cards: r.cards } : {}), since: T }];
@@ -918,7 +946,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // THE TAKE WHOLE (B8265): and behind his take of money owed.
       const inTake = me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil;
       if (inRow || inTopUp || inTake) {
-        s.queue = [...s.queue, ...run];
+        // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
+        s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
         const all = keeps ? [...s.queue, ...run] : run;
         s.queue = all.slice(1);
@@ -966,6 +995,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       }
       if (cards) s.cards = cards;
       if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
+    } else if (me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil && s.queue.length === 0 && may?.action && waitsAsAnswer(may.action, may.args ?? [])) {
+      // A THING DONE TO HIM WHILE HE TAKES MONEY OWED (the lead's B8342: "carry the action queue through a real
+      // thrown ball while taking a price"): the take is whole, the stack stays in his hand, and his answer is
+      // not lost: it waits in his queue as an order does and begins on the step the take is over. One waits,
+      // the first; an order of the game that comes meanwhile takes its place (above).
+      s.queue = [{ action: may.action, args: may.args ?? [], ticks: ticksOf(safeActionOf(may.action).seconds(may.args ?? []), ctx) }];
     } else if (cards && cards !== s.cards) {
       // His cards came or went with no action of his own: his hands find their new rest.
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
@@ -984,7 +1019,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       bodilessTake();
       bodilessTake = null;
     }
-    if (me === "Sal" && !taking && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0 && !world.shop?.serve && s.action !== "serve" && (s.action === "idle" || T >= s.actionUntil)) {
+    if (me === "Sal" && !taking && !s.catchMotion && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0 && !world.shop?.serve && s.action !== "serve" && (s.action === "idle" || T >= s.actionUntil)) {
       const row = (world.things.owed ?? []).find((r) => r.hand === me && r.stacks > 0);
       if (row && row.aim && row.take === null && T > row.usedAct) {
         const fr = frameOf(me, ctx.config);
@@ -1143,9 +1178,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // A line's explicit stage direction takes priority over a default reaction's stare at
     // the player. Never take the dealer's glance or a game action's own target away from it.
     const contest = staringBack(me, s, T, ctx.config);
-    const directed = contest ? "You" : reactionLook(world, me, T) ?? (
-      s.lineId !== null ? lineLookOf(s.lineId, T - s.lineSince, s.lineUntil - s.lineSince)
-      : coming && comingTo !== null ? lineLookOf(coming.lineId, T - coming.startTick, coming.endTick - coming.startTick)
+    const physical = hasPhysical(s);
+    if (physical) stepGesture(world, me, T, k, ctx.clock.tickHz);
+    const directed = contest ? "You" : reactionLook(world, me, T, k) ?? (
+      s.lineId !== null ? spokenLook(s, s.lineId, T - s.lineSince, s.lineUntil - s.lineSince, mine?.setOffTick)
+      : coming && comingTo !== null ? spokenLook(s, coming.lineId, T - coming.startTick, coming.endTick - coming.startTick, coming.setOffTick)
       : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null);
     const current = safeActionOf(s.action);
     if (directed && !(acting && (HANDS_ACTIONS.includes(s.action) || (current.kind === "game" && current.look)))) {
@@ -1215,7 +1252,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // ---- his idle business, when nothing of the game is his to do ----
     if (s.dip) stepDip(s, T, k);
     stepCounter(world, me, T, k);
-    if (s.action === "idle" && !contest && !s.dip && !s.counter && T >= s.nextBusinessAt) {
+    if (s.action === "idle" && !contest && !s.dip && !s.counter && !hasPhysical(s) && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
       const hisTurn = view?.turn === me;
       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
@@ -1254,7 +1291,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (engine !== undefined) (s as { engineUntil?: number }).engineUntil = engine;
       if (safeActionOf(s.action).inRest && s.actionSince === T) keepRest(s, rest, s.action, T);
     }
-    stepGesture(world, me, T, k);
+    if (!physical) stepGesture(world, me, T, k, ctx.clock.tickHz);
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.

@@ -1,22 +1,31 @@
 // Script directions on the body clock. The player's action, the first spoken
 // word, and the first time a hand is free can all have different ticks.
 import type { ManState, World } from "../../core/world";
+import { config } from "../../core/config";
 import type { ManName } from "../../game/events";
 import { COINS } from "../../shop/coins";
 import { LINE } from "../table/layout";
 import { potOf } from "../table/money";
 import { halfOf } from "../table/things";
+import { alreadyAnswered, eyesOnly, hasPhysical } from "./physicals";
+import { knownNextTick } from "./known";
 
 // Rise, time at the target, recovery in whole puppet steps. Allow enough
 // room to come down after a short line, in particular Vince's "We're even."
 const spans: Record<string, readonly [number, number, number]> = {
-  "B8.01": [11, 3, 11], "B9.07": [9, 6, 9],
+  "B8.01": [10, 3, 11], "B8.06": [14, 7, 14],
+  // The pile is beside his resting hand. A short cover and release
+  // fits before even the first ante, without looking ahead to his words.
+  "B9.07": [7, 3, 7], "B9.11": [6, 3, 6],
+  "glass.vince": [12, 7, 12], "glass.donnie": [12, 7, 12],
+  "C14.07": [12, 8, 12], "toothpick.vince": [16, 8, 16],
   "E5.04": [13, 4, 13],
-  "G3.07": [12, 18, 12], "G3.15": [10, 12, 10], "G3.16": [11, 12, 11],
-  "G4.10": [17, 16, 17], "G4.24": [11, 16, 11],
-  "G5.03": [17, 12, 17], "G5.05": [12, 19, 12], "G5.07": [12, 12, 12],
-  "G5.11": [18, 20, 18], "G5.12": [16, 9, 16],
-  "H1.05": [10, 6, 10], "H1.13": [16, 10, 16], "H1.17": [8, 17, 8],
+  "G3.07": [12, 18, 12], "G3.15": [24, 12, 14], "G3.16": [11, 12, 11],
+  "G4.03": [8, 22, 8], "G4.10": [17, 16, 17], "G4.24": [11, 16, 11],
+  "G5.03": [17, 12, 17], "G5.05": [13, 19, 13], "G5.06": [8, 26, 8], "G5.07": [12, 12, 12],
+  "cheek.vince": [13, 9, 13], "cheek.donnie": [13, 10, 13],
+  "G5.11": [18, 20, 18], "G5.12": [24, 8, 18], "G5.16": [17, 17, 17], "G5.17": [16, 9, 16],
+  "H1.05": [10, 6, 10], "H1.08": [6, 10, 6], "H1.13": [16, 10, 16], "H1.14": [17, 12, 17], "H1.17": [9, 17, 9],
 };
 const freeActions = new Set([
   "idle", "lean in", "lean back", "turn to the player", "turn to a man", "nod", "laugh",
@@ -46,10 +55,9 @@ export function coverOf(things: World["things"]) {
 
 // Short shoulders on each end of a near-linear stroke. A conventional
 // smoothstep covers half the distance in its middle third, too abrupt at 15 Hz.
-export function stroke(t: number): number {
-  const edge = 0.1;
+export function stroke(t: number, edge = 0.1): number {
   if (t <= 0 || t >= 1) return t <= 0 ? 0 : 1;
-  if (t > 1 - edge) return 1 - stroke(1 - t);
+  if (t > 1 - edge) return 1 - stroke(1 - t, edge);
   return (t < edge ? t * t / (2 * edge) : t - edge / 2) / (1 - edge);
 }
 
@@ -70,16 +78,29 @@ export function gestureAt(s: ManState, tick: number, k: number) {
   if (!g || g.done || g.since == null || tick < g.since || !spans[g.id]) return null;
   const [rise, hold, fall] = spans[g.id]!;
   const step = Math.floor((tick - g.since) / k);
-  const share = stroke(Math.min(step / rise, (rise + hold + fall - step) / fall));
+  // Reserve a full step at either end for the short money covers to
+  // accelerate and settle. The hand must still be back before his ante.
+  const edge = g.id === "B9.11" ? 0.18 : g.id === "B9.07" ? 0.15 : 0.1;
+  const share = stroke(Math.min(step / rise, (rise + hold + fall - step) / fall), edge);
   return { id: g.id, step, rise, hold, fall, share };
 }
 
-export function stepGesture(world: Readonly<World>, man: ManName, tick: number, k: number): void {
+export function stepGesture(world: Readonly<World>, man: ManName, tick: number, k: number, hz = config.clock.tickHz): void {
   const s = world.men[man];
   const id = s.lineId;
+  const waiting = s.replies?.waiting;
+  if (waiting?.length) {
+    for (let i = waiting.length - 1; i >= 0; --i) if (tick >= waiting[i]!.until) waiting.splice(i, 1);
+    if (waiting.length && (!s.gesture || s.gesture.done ||
+        (!s.gesture.event && s.gesture.id !== "H1.05" && s.gesture.since == null))) {
+      s.gesture = waiting.shift()!;
+    }
+  }
   // "Slow" is his verdict, never a second block during the ante.
-  if (id && id !== "H1.05" && spans[id] && s.lineSince <= tick &&
+  if (id && id !== "H1.05" && spans[id] && !hasPhysical(s) && s.lineSince <= tick &&
       (s.gesture?.id !== id || s.gesture.cue !== s.lineSince) &&
+      !alreadyAnswered(s, id, world.talk.speaking.find(l => l.speaker === man &&
+        l.lineId === id && l.startTick === s.lineSince)?.setOffTick) &&
       !(s.gesture?.id === "H1.05" && tick < s.gesture.until)) {
     s.gesture = { id, cue: s.lineSince, until: s.lineUntil };
   }
@@ -88,13 +109,23 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
   const posing = gestureAt(s, tick, k);
   if (posing && posing.step >= posing.rise + posing.hold + posing.fall) g.done = true;
   // A cut is not an invitation to play the rest of the line later.
-  if (g.id !== "H1.05" && tick < g.until && (s.lineId !== g.id || s.lineSince !== g.cue)) g.done = true;
+  if (!g.event && g.id !== "H1.05" && tick < g.until && (s.lineId !== g.id || s.lineSince !== g.cue)) g.done = true;
   if (!g.done) {
     const free = gestureFree(s, tick) && !world.things.peanutActs?.some(a => a.man === man) &&
+      (!g.event || (!s.counter && !s.catchMotion && !s.dip && !s.homing &&
+        !(man === "Donnie" && (world.shop.coinReach || coinStepAt(world.shop, tick, k))) &&
+        !world.shop.dartHeld?.some(d => d.man === man))) &&
       (g.id !== "E5.04" || (man === "Sal" && !s.carried?.length && !!coverOf(world.things)));
     if (g.since == null) {
-      if (free && tick < g.until) g.since = tick;
+      if (free && tick < g.until) {
+        // A player can touch his hair between the call and his own ante.
+        // Don't start a two-handed trip that the next wager will cut in half.
+        // A glance by itself doesn't borrow a wrist or postpone the game.
+        const [up, on, down] = spans[g.id]!;
+        if (!g.event || eyesOnly(g.id) ||
+            tick + k * (up + on + down) <= knownNextTick(world, man, s, tick, hz, false, true)) g.since = tick;
+      }
     } else if (!free) g.done = true;
   }
-  if (tick >= g.until && (g.done || g.since == null)) delete s.gesture;
+  if ((g.event && g.done) || (tick >= g.until && (g.done || g.since == null))) delete s.gesture;
 }

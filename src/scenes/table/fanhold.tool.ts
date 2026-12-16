@@ -25,6 +25,10 @@ const make = async (): Promise<Record<Man, string>> => {
     for (const man of MEN) {
       const r = rough.men[man] as unknown as { root: THREE.Object3D; body: { holds: { L: THREE.Object3D } }; pose(name: string, step: number): void; clips: ReadonlyMap<string, { steps: number }> };
       const hold = r.body.holds.L;
+      // (Sal's left wrist, the bone his drawer asks for the hand's rise over the rail: man.ts, `restRiseShare`)
+      const wrist = man === "Sal" ? r.root.getObjectByName("hand_L") : null;
+      if (man === "Sal" && !wrist) throw new Error("Sal: no bone hand_L");
+      const w = new THREE.Vector3();
       const p = new THREE.Vector3();
       const q = new THREE.Quaternion();
       let was: THREE.Quaternion | null = null;
@@ -38,7 +42,11 @@ const make = async (): Promise<Record<Man, string>> => {
         const r5 = (v: number): number => Math.round(v * 100000) / 100000;
         const place = [Math.round(p.x * 10000) / 10, Math.round(p.y * 10000) / 10, Math.round(p.z * 10000) / 10];
         // (Sal's fan is laid from his hold's place alone: cards.ts, `salFanHoldAt`)
-        return man === "Sal" ? place : [...place, r5(q.x), r5(q.y), r5(q.z), r5(q.w)];
+        if (wrist) {
+          wrist.getWorldPosition(w);
+          return [...place, Math.round(w.x * 10000) / 10, Math.round(w.y * 10000) / 10, Math.round(w.z * 10000) / 10];
+        }
+        return [...place, r5(q.x), r5(q.y), r5(q.z), r5(q.w)];
       };
       // His home: the first step of his idle at the table, the pose he is drawn in where nothing of his plays
       // (drawn.ts, `book.home`; Sal's HOME_PERFORMANCE).
@@ -57,7 +65,7 @@ const make = async (): Promise<Record<Man, string>> => {
         }
       }
       r.pose(homeName, 0);
-      const head = `{\n  "//": "Made by src/scenes/table/fanhold.tool.ts; not typed by hand. ${man}'s left hold (the node his fan of cards is drawn from) on every step of every performance: x y z in millimetres of the room${man === "Sal" ? "" : ", then its turn x y z w"} (src/scenes/table/fanhold.ts).",\n  "home": ${JSON.stringify(home)},\n  "clips": {\n`;
+      const head = `{\n  "//": "Made by src/scenes/table/fanhold.tool.ts; not typed by hand. ${man}'s left hold (the node his fan of cards is drawn from) on every step of every performance: x y z in millimetres of the room${man === "Sal" ? ", then his left wrist's place (the bone hand_L) x y z in millimetres" : ", then its turn x y z w"} (src/scenes/table/fanhold.ts).",\n  "home": ${JSON.stringify(home)},\n  "clips": {\n`;
       out[man] = head + Object.entries(clips).map(([name, rows]) => `    ${JSON.stringify(name)}: ${JSON.stringify(rows)}`).join(",\n") + "\n  }\n}\n";
     }
   } finally {

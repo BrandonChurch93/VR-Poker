@@ -33,7 +33,12 @@ export interface ThingShape {
   owner?: string | null;
 }
 /** A solid the clay hand cannot enter: a ball (a man's head, his body) or the inside of a box (the room). */
-export type Solid = { kind: "ball"; name: string; c: Vec3; r: number } | { kind: "room"; name: string; min: Vec3; max: Vec3 };
+/**
+ * A solid the clay hand cannot enter: a ball (a man's head, his body) or the inside of a box (the room).
+ * A ball that carries `q` and `half` is an ellipsoid (a man's head as drawn, the lead's B2948): its middle c, its
+ * turn q and its half sizes along its own axes, metres; `r` is then the least of the three (src/hands/egg.ts).
+ */
+export type Solid = { kind: "ball"; name: string; c: Vec3; r: number; q?: Quat; half?: Vec3 } | { kind: "room"; name: string; min: Vec3; max: Vec3 };
 
 export interface TableLayout {
   /** The top of the felt, the table's radius, and the radius of the line on the felt around the centre. */
@@ -171,6 +176,19 @@ export interface TablePort {
    * thing where the pointer stands, as before.
    */
   freePlace?(world: Readonly<World>, id: string, at: [number, number]): [number, number] | null;
+  /**
+   * THE MIDDLE OF A MAN'S HEAD AS IT IS DRAWN (the lead's B8382, B8385): asked only by a hand that holds a thing
+   * that is aimed (a spray can, the extinguisher), for the place its nozzle is turned to. A READ: Sal's is a sum
+   * made when it is asked, so nothing asks it on plain play. Null where his row writes none; a table that has no
+   * such reading leaves this out, and the hand aims by his eyes of the layout.
+   */
+  headOf?(world: Readonly<World>, man: "Donnie" | "Vince" | "Sal"): Vec3 | null;
+  /**
+   * WHERE A THING THAT IS AIMED SENDS WHAT IT SENDS (the shop's WORKING_END, src/shop/things.ts), in the thing's own
+   * frame: `from` metres from its middle, `along` a unit way. Null for a thing with no such end; a table that has
+   * no such reading leaves this out, and the hand aims the thing's middle along its own +z.
+   */
+  aimOf?(world: Readonly<World>, id: string): { from: Vec3; along: Vec3 } | null;
   /**
    * THE TABLE'S LET-GO TAKES A NAMED PLACE (the lead's B1908, 2; the table's LET_GO_TAKES_PLACE): true where the
    * table reads world.hands.more[side].sentTo (state.ts) on the tick a hand lets a thing go and brings the thing to

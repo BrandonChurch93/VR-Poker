@@ -67,8 +67,11 @@ const OWN: ReadonlySet<StepKind> = new Set<StepKind>(["ante", "turn", "draw", "s
 /**
  * The earliest tick his next known action can begin, seen on puppet step T; Infinity where none is known.
  * `cutByLine`: the business asked about is one a line of his own cuts.
+ * A requested movement can use the clock of the already scheduled move.
+ * Leave optional idle business on its old lower bound: extending those
+ * gaps would change what he does and what his random stream draws.
  */
-export const knownNextTick = (world: Readonly<World>, me: ManName, s: Readonly<ManState>, T: number, tickHz: number, cutByLine = false): number => {
+export const knownNextTick = (world: Readonly<World>, me: ManName, s: Readonly<ManState>, T: number, tickHz: number, cutByLine = false, scheduled = false): number => {
   if (s.queue.length > 0 || s.awaits.length > 0) return T;
   const ticks = (seconds: number): number => Math.round(seconds * tickHz);
   let known = Infinity;
@@ -78,7 +81,8 @@ export const knownNextTick = (world: Readonly<World>, me: ManName, s: Readonly<M
   if (!view || !step || world.game.over) return known;
   const since = world.game.waitingSince;
   // The tick the pending step can come at the earliest. The player's own step has no wait of the table's: now.
-  const due = step.actor === "You" ? T : Math.max(T, since + ticks(lowestWaitSeconds(step.what)));
+  const clock = scheduled ? world.game.nextStepTick : null;
+  const due = step.actor === "You" ? T : Math.max(T, clock ?? (since + ticks(lowestWaitSeconds(step.what))));
   const mine = view.seats[me];
   const stillIn = view.stillIn as readonly SeatName[];
   if (OWN.has(step.what) && step.actor === me) return Math.min(known, due);

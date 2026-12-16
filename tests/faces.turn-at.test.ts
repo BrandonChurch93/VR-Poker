@@ -9,6 +9,37 @@ import { faceAt, readPerformance, turnAt, type FaceInput } from "../src/faces/in
 const loadLine = (id: string) => readPerformance(JSON.parse(readFileSync(resolve("public/faces", `${id}.json`), "utf8")));
 
 describe("B3302: turnAt post-bound head & shoulders helper", () => {
+  for (const stepped of [true, false]) it(`short takes keep only nods and lifts already under way, stepped=${stepped}`, () => {
+    const { world } = startNight({ preset: "night.later", seed: 1987 }).engine;
+    const m = world.men.Donnie;
+    const row = loadLine("B8.06")!;
+    const nod = row.accents.find(a => a.kind === "nod" && a.frame === 119)!;
+    expect(nod.rise).toBe(5);
+    // In the grab the row runs [1084,1192). The next rise would begin
+    // at 1198, six ticks too late. Its first stepped sample is at 1200.
+    const read = (end: number, tick: number, performance: typeof row) => {
+      Object.assign(m, { lineId: tick < end ? row.id : null, lastLineId: row.id, lineSince: 1084, lineUntil: end });
+      const input: FaceInput = { man: "Donnie", world, tick, config, stepped, performance, lastPerformance: performance };
+      const face = faceAt(input);
+      const turn = turnAt(input);
+      expect(turn.head).toEqual(face.head);
+      expect(turn.shoulders).toEqual(face.shoulders);
+      return face.head.pitch;
+    };
+    const plain = { ...row, accents: [] };
+    for (const tick of [1200, 1201, 1202, 1203]) {
+      expect(read(1192, tick, row)).toBe(read(1192, tick, plain));
+    }
+    for (const kind of ["nod", "lift"] as const) {
+      const accent = { ...row, accents: [{ ...nod, kind }] };
+      // The rise begins at 1198. Ending right there must not trigger it.
+      expect(read(1198, 1200, accent)).toBe(read(1198, 1200, plain));
+      const live = read(1230, 1204, accent) - read(1230, 1204, plain);
+      expect(kind === "nod" ? live : -live).toBeGreaterThan(0);
+      expect(read(1202, 1204, accent) - read(1202, 1204, plain)).toBeCloseTo(live, 12);
+    }
+  });
+
   it("matches faceAt head and shoulders to 1e-12 rad across all three men, seats, spoken lines, and laughs", () => {
     const night = startNight({ preset: "night.first", seed: 1988, mode: "capture", autoplay: true });
     const salLine = loadLine("D2.10");

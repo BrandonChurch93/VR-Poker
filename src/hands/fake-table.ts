@@ -18,7 +18,6 @@ const SIZES: Record<string, { radius: number; halfHeight: number; flat: boolean 
   card: { radius: 0.032, halfHeight: 0.0004, flat: true },
   fan: { radius: 0.06, halfHeight: 0.002, flat: true },
   dice: { radius: 0.008, halfHeight: 0.008, flat: false },
-  ranking_card: { radius: 0.05, halfHeight: 0.0005, flat: true },
 };
 /**
  * A kind this bench has no size of its own for stands at the table's own size (src/scenes/table/kinds.ts), read as

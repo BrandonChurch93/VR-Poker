@@ -57,8 +57,11 @@ describe("Vince's and Donnie's own things", () => {
   it("a night: both men's points are in their slices from the first tick, change only on a puppet step, move with the body, and Sal has none", async () => {
     await readTheList();
     const AT = 60;
+    // A ball that bounces off Vince calls for recoil. The dart now has
+    // its own catch, checked both by men.catches and in the drawn test below.
+    const recoil = "use.ball.hit.vince";
     const play = (withThing: boolean) => {
-      const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: false, script: withThing ? [{ tick: AT, moves: [{ do: "thing", name: "use.darts.hit.vince", man: "Vince" }] }] : [] } as never);
+      const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: false, script: withThing ? [{ tick: AT, moves: [{ do: "thing", name: recoil, man: "Vince" }] }] : [] } as never);
       const world = night.engine.world as World;
       const start = world.tick;
       const travel = { Vince: 0, Donnie: 0 }, far = { Vince: 0, Donnie: 0 };
@@ -81,7 +84,11 @@ describe("Vince's and Donnie's own things", () => {
           last[man] = sig;
           first[man] ??= JSON.parse(sig) as Own;
           far[man] = Math.max(far[man], dist(own.jacket!, first[man]!.jacket!));
-          if (man === "Vince" && s.action === "lean back" && world.tick - start < AT + 120) leanFar = Math.max(leanFar, dist(own.jacket!, first[man]!.jacket!));
+          if (man === "Vince" && s.action === "lean back" && world.tick - start < AT + 120) {
+            expect(s.args[0]).toBe(recoil);
+            expect(s.actionSince - start).toBeGreaterThanOrEqual(AT);
+            leanFar = Math.max(leanFar, dist(own.jacket!, first[man]!.jacket!));
+          }
         }
       }
       return { travel, far, offStep, leanFar };
@@ -94,10 +101,10 @@ describe("Vince's and Donnie's own things", () => {
       expect(none.travel[man], man).toBeGreaterThan(20);
       expect(none.far[man], man).toBeGreaterThan(0.02);
     }
-    // The dart: his lean back carries his jacket's front away, in the first two seconds, where the night without it has no lean.
+    // His lean carries his jacket's front away in the first two seconds, where the night without the hit has no lean.
     expect(none.leanFar).toBe(0);
     expect(hit.leanFar).toBeGreaterThan(0.03);
-    console.log(`MEASURED (night.first, seed 1987, 4000 ticks): steps on which own changed Vince ${none.travel.Vince}, Donnie ${none.travel.Donnie}; jacket's furthest from its first place Vince ${(none.far.Vince * 1000).toFixed(0)} mm, Donnie ${(none.far.Donnie * 1000).toFixed(0)} mm; in the lean back after a dart Vince's jacket ${(hit.leanFar * 1000).toFixed(0)} mm`);
+    console.log(`MEASURED (night.first, seed 1987, 4000 ticks): steps on which own changed Vince ${none.travel.Vince}, Donnie ${none.travel.Donnie}; jacket's furthest from its first place Vince ${(none.far.Vince * 1000).toFixed(0)} mm, Donnie ${(none.far.Donnie * 1000).toFixed(0)} mm; in the lean back after ${recoil} Vince's jacket ${(hit.leanFar * 1000).toFixed(0)} mm`);
   }, 120_000);
 
   for (const tier of ["rough", "film"] as const) {

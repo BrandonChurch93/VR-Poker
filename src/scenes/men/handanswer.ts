@@ -20,6 +20,7 @@
 // the share of the step. The poker state is not read and not written. The left hand (his cards) is not moved.
 // A row `<man>.answer.*` of the register is NOT made built by this: it is a made move, a fallback for a clip.
 import * as THREE from "three";
+import { directionFor } from "./physicals";
 import type { ShowcaseConfig } from "../../core/config";
 import type { ManName } from "../../game/events";
 import { frameOf } from "../sal/puppet/pose";
@@ -135,6 +136,7 @@ interface StateLike {
   action: string;
   actionSince: number;
   catchMotion?: { kind: string };
+  replies?: { seen: Record<string, number> };
   args?: readonly (string | number)[];
   own?: Partial<Record<"toothpick" | "chain" | "jacket", readonly number[]>>;
 }
@@ -174,6 +176,10 @@ export const makeHandAnswer = (root: THREE.Object3D, who: ManName, c: ShowcaseCo
   };
   const apply = (s: StateLike, tick: number): HandAnswered | null => {
     if (s.action !== "lean back" && s.action !== "lean in") return null;
+    // His body may still recoil, but the marked event owns its arm from
+    // approach through release. No second arm over it, even while queued.
+    const direction = directionFor(s.args?.[0]);
+    if (direction && s.replies?.seen[direction] != null) return null;
     const a = handAnswerOf(s.args?.[0]);
     if (!a || !upper || !fore || !hand || !finger || !head || !neck || !chest) return null;
     // Only a fallback when the event has no physical ball. A real catch

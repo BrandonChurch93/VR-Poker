@@ -49,6 +49,7 @@ import { registerHandSteps, registerTouchTick, STEPS, type HandMove, type HandMo
 import { pathEnd } from "../table/cards";
 import { moneySpots, placeOf, TABLE } from "../table/layout";
 import type { Drawn } from "./drawn";
+import { jacketReachAt } from "./jacketreach";
 import type { LateClip, LateTable } from "./latestep";
 import { PUSH_STEPS } from "./pushsteps";
 
@@ -1350,6 +1351,9 @@ export const makeReach = (
       const at = { p: hand.getWorldPosition(new THREE.Vector3()), q: hand.getWorldQuaternion(new THREE.Quaternion()) };
       const by = row && row.side === "R" ? row.steps[st] : undefined;
       if (by) at.p.add(new THREE.Vector3(by[0], by[1], by[2]).applyQuaternion(rootTurn));
+      // His hand into his jacket at his top up (A12.04; ./jacketreach.ts): the road and the money's hold go with it.
+      const into = jacketReachAt(name, st);
+      if (into) at.p.add(new THREE.Vector3(into[0], into[1], into[2]).applyQuaternion(rootTurn));
       list.push(at);
     }
     for (let i = 0; i < man.bones.length; i++) {

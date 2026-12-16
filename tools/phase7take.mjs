@@ -1,19 +1,29 @@
 #!/usr/bin/env node
-// node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check]
+// node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean]
 //
 // B8245: Separate reproducible Phase 7 whole-hand take using existing tools, shipped sound and banter,
 // real player hands, and several gags from a single seated night — with ZERO manufactured events
 // (zero playGag, zero injected presses).
 //
+// IN REACH (the lead's B8376, B8381, B8393, Dec 16, 2026: "replace the impossible empty reach only with a
+// genuinely played in-reach gag ... then work the purchased item with the new aim rule ... measure BOTH arms
+// throughout"; "use the game's own lean ... within reach every tick"). MEASURED before, on the take of e14a086ff:
+// the pat of Sal's crown stood the right wrist 1.716 m from its shoulder and the extinguisher's work the left
+// 1.508 m; the arm is 0.56 m. Now the body leans by the game's own rule (tools/lib/handwork.mjs), both wrists are
+// measured against their shoulders on every tick of the take, and a tick past the arm is a fault. --no-lean is
+// the negative case kept on purpose: the head stays over the seat.
+//
 // Sequence inside one seated night (hand.whole):
-//   1. Pre-ante real-hand Gag 1: left hand takes the room's lighter, flicks it (lighter.flick), puts it down.
-//   2. Pre-ante real-hand Gag 2: right hand pats Sal's bald crown (hands.head.sal) and returns to rest.
+//   1. Pre-ante real-hand Gag 1: a hand takes the room's lighter, flicks it (lighter.flick), puts it down.
+//   2. Pre-ante real-hand Gag 2: the right hand closes in the bowl of peanuts, has one out of it and eats it
+//      (peanut.eat: the table's own count of a peanut that came to the player's mouth).
 //   3. Full poker hand played by real player hands (autoplay=true, byHands=true):
 //      entering the hand (ante_paid, deal_done) -> Round 1 betting (move) -> draw/replacements (cards_swapped)
 //      -> Round 2 betting (move) -> show (showdown_started, hand_shown) -> settlement (pot_ended, pot_pushed, hand_ended).
 //   4. Post-settlement real-hand Gag 3: fingertip-tap house card to buy extinguisher (buy.card, buy.extinguisher),
-//      wait for Sal to slide it onto the felt, left hand grabs it, aims at Sal, and blasts him
-//      (use.extinguisher.blast.sal + Sal.frostUntil).
+//      wait for Sal to slide it onto the felt, the right hand takes it, brings it to a working place within the
+//      arm, turns the wrist until the shop's own nozzle line (src/shop/stream.ts) is on Sal's head, closes the
+//      index finger (use.extinguisher.blast.sal + Sal.frostUntil) and keeps it in the hand to the take's end.
 //
 // Standard vr-poker-world-take output can be passed directly to unmodified:
 //   node tools/clip.mjs --take <FILE.take.json> --view eyes --tier preview --format preview --captions --shipped
@@ -22,10 +32,11 @@ import { dirname, join } from "node:path";
 import { UsageError, main, parse, whole, sha256, shown, recordOf, writeJson } from "./lib/cli.mjs";
 import { workDir } from "./lib/paths.mjs";
 import { fromSrc } from "./lib/src.mjs";
+import { HANDWORK, handwork, reachFaultsOf } from "./lib/handwork.mjs";
 import { mixTake, roadsOf } from "./mix.mjs";
 
 export const USAGE =
-  "Usage: node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check]";
+  "Usage: node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean]";
 
 const PRESET = "hand.whole";
 const DISTURBING = [
@@ -42,7 +53,9 @@ const DISTURBING = [
 
 export const PHASE7_MIN_SECONDS = 120;
 export const PHASE7_MAX_SECONDS = 240;
-export const PHASE7_REQUIRED_GAGS = ["lighter.flick", "hands.head.sal", "use.extinguisher.blast.sal"];
+export const PHASE7_REQUIRED_GAGS = ["lighter.flick", "peanut.eat", "use.extinguisher.blast.sal"];
+/** The extinguisher's work: the hand, the man, and the index finger's closings as [ticks after the settle, ticks closed] (as tools/phase6takes.mjs, extinguisher-sal). */
+export const PHASE7_ITEM_WORK = { hand: "right", man: "Sal", closings: [[0, 12], [32, 75]] };
 
 const rot = (q, v) => {
   const [qx, qy, qz, qw] = q;
@@ -57,21 +70,9 @@ const rot = (q, v) => {
   ];
 };
 
-const onDrawnHead = (world, man, own, past = null, out = 0) => {
-  const h = world.men[man].headDrawn;
-  if (!h) throw new Error(`world.men.${man}.headDrawn is missing`);
-  const at = [
-    own[0],
-    own[1] + (past === "top" ? h.halfM[1] + out : 0),
-    own[2] + (past === "face" ? h.halfM[2] + out : 0),
-  ];
-  const r = rot(h.q, at);
-  return [h.p[0] + r[0], h.p[1] + r[1], h.p[2] + r[2]];
-};
-
 const lerp3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
-const handPose = (p, grip = 0, pinch = 0) => ({ p, q: [0, 0, 0, 1], grip, pinch, index: pinch });
-const headFrom = (config) => ({ p: [...config.seat.eye], q: [0, 0, 0, 1] });
+const smooth = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 const EXTINGUISHER_BUY_STEPS = [
   { do: "wait", seconds: 0.4 },
@@ -87,46 +88,45 @@ const EXTINGUISHER_BUY_STEPS = [
   { do: "rest", hand: "right" },
 ];
 
-const makeHandsController = ({ config, tablePort, random, scriptedHands, cardHands }) => {
+/**
+ * The player's two hands for the take: the made-up player's own script (src/hands/sources/scripted.ts), the
+ * fingertip taps on the house card (src/shop/cardhands.ts), and a wrist the tool leads itself. Every tick's
+ * inputs go through the lean (tools/lib/handwork.mjs, `leaned`): the head goes after the hand that is farther out.
+ */
+const makeHandsController = ({ config, tablePort, random, scriptedHands, cardHands, hw }) => {
   const scripted = scriptedHands(config, tablePort, random, []);
   let activeMode = "script"; // "script" | "card"
   let cardSrc = null;
+  /** The finger worked where the hand is (the lighter's flick). */
   let lead = null;
+  /** A wrist the tool leads: { side, from, pose(world, k) -> { p, q, pinch } }, k in ticks of the script from `from`. */
+  let own = null;
+  let n = 0;
+  let lastIn = null;
 
   const source = {
     name: "phase7.real-hands",
     gripBlend: 1,
     at: (tick, world) => {
-      if (activeMode === "card" && cardSrc) return cardSrc.at(tick, world);
+      if (activeMode === "card" && cardSrc) return hw.leaned(cardSrc.at(tick, world), world);
       const inputs = scripted.at(tick, world);
-      if (lead && tick >= lead.from && tick < lead.from + 2 * lead.move + lead.hold) {
-        const dt = tick - lead.from;
-        const u =
-          dt < lead.move
-            ? (dt + 1) / lead.move
-            : dt < lead.move + lead.hold
-              ? 1
-              : 1 - (dt - lead.move - lead.hold + 1) / lead.move;
+      lastIn = { left: { p: [...inputs.hands.left.wrist.p], q: [...inputs.hands.left.wrist.q] }, right: { p: [...inputs.hands.right.wrist.p], q: [...inputs.hands.right.wrist.q] } };
+      if (lead && tick >= lead.from && tick < lead.from + lead.hold) {
+        const frac = (tick - lead.from) / lead.hold;
         const h = inputs.hands[lead.hand];
-        const base = h.wrist.p;
-        const p = lerp3(base, lead.target, u);
-        let pinch = h.pinch;
-        let grip = h.grip;
-        if (lead.open) {
-          pinch = 0;
-          grip = 0;
-        } else if (lead.work && dt >= lead.move && dt < lead.move + lead.hold) {
-          const frac = (dt - lead.move) / lead.hold;
-          pinch = Math.floor(frac * 6) % 2 === 1 ? 1 : 0;
-        }
-        inputs.hands[lead.hand] = {
-          ...h,
-          grip,
-          pinch,
-          wrist: { ...h.wrist, p },
-        };
+        inputs.hands[lead.hand] = { ...h, pinch: Math.floor(frac * 6) % 2 === 1 ? 1 : 0 };
       }
-      return inputs;
+      if (own) {
+        const pose = own.pose(world, n - own.from);
+        const hand = inputs.hands[own.side];
+        hand.wrist = { p: pose.p, q: pose.q };
+        hand.pinch = pose.pinch;
+        // a hand that names no thing closes on what is at its grip point, as a mouse's or a headset's does
+        // (src/hands/system.ts: the script's own hand names what it holds, and a hand that names nothing takes none)
+        if (own.namesNothing) delete hand.holds;
+      }
+      n += 1;
+      return hw.leaned(inputs, world);
     },
   };
 
@@ -142,17 +142,22 @@ const makeHandsController = ({ config, tablePort, random, scriptedHands, cardHan
     return cardSrc;
   };
 
-  const leadAndWork = (world, hand, target, moveTicks, workTicks) => {
+  /** The index finger of `hand` closed and opened three times over `workTicks`, the wrist where the script has it. */
+  const workFinger = (world, hand, workTicks) => {
     activeMode = "script";
-    lead = { hand, from: world.tick, target, move: moveTicks, hold: workTicks, work: true, open: false };
+    lead = { hand, from: world.tick, hold: workTicks };
   };
 
-  const leadOpenTouch = (world, hand, target, moveTicks, holdTicks) => {
+  /** The tool leads the wrist of `side` from now on by `pose(world, k)`; `letGo()` hands it back to the script. */
+  const leadWrist = (side, pose, namesNothing = false) => {
     activeMode = "script";
-    lead = { hand, from: world.tick, target, move: moveTicks, hold: holdTicks, work: false, open: true };
+    own = { side, from: n, pose, namesNothing };
+  };
+  const letGo = () => {
+    own = null;
   };
 
-  return { source, scripted, useScript, useCardBuy, leadAndWork, leadOpenTouch };
+  return { source, scripted, useScript, useCardBuy, workFinger, leadWrist, letGo, led: () => (own ? own.side : null), ledTicks: () => (own ? n - own.from : 0), lastIn: () => lastIn };
 };
 
 /** Pure validator for Phase 7 real-player-hand whole-hand take measures. */
@@ -186,6 +191,23 @@ export const phase7FaultsOf = (m) => {
   for (const g of PHASE7_REQUIRED_GAGS) {
     if (!m.events.includes(g)) out.push(`required real-hand gag ${g} was not raised organically`);
   }
+  // IN REACH, BOTH ARMS, EVERY TICK (tools/lib/handwork.mjs): the gags, the cards, the money and the bought thing alike.
+  if (!m.reach) out.push("the reach of the two arms was not measured");
+  else out.push(...reachFaultsOf(m.reach));
+  if (m.item) {
+    const w = m.item;
+    if (w.heldFromTick === null) out.push(`the ${w.hand} hand never held the extinguisher settled in its grip`);
+    if (w.notHeldTicks > 0) out.push(`the extinguisher left the ${w.hand} hand for ${w.notHeldTicks} ticks after the grip was settled`);
+    if (m.reach && w.ledMostM > m.reach.armM) out.push(`the led wrist stood ${w.ledMostM} m from its shoulder: the arm is ${m.reach.armM} m`);
+    for (const c of w.closings) if (c.eyesOffDeg != null && c.eyesOffDeg > HANDWORK.eyesOffMostDeg) out.push(`the finger closed at tick ${c.tick} with the eyes ${c.eyesOffDeg} degrees off ${w.man}'s head: over ${HANDWORK.eyesOffMostDeg}, he is not in the middle of the picture`);
+    for (const c of w.closings) if (c.leanM > 0.005) out.push(`the finger closed at tick ${c.tick} with the head ${c.leanM} m off its place over the seat`);
+    if (w.turnDeg !== null && w.turnDeg > HANDWORK.turnMostDeg) out.push(`the aim turns the wrist ${w.turnDeg} degrees from the pose of its take: over ${HANDWORK.turnMostDeg}`);
+    if (w.lowestByShapeMm != null && w.lowestByShapeMm < 0) out.push(`the held extinguisher stood ${-w.lowestByShapeMm} mm into the felt at tick ${w.lowestByShapeTick} (its round body at the turn it had)`);
+    if (!m.events.includes("use.extinguisher.blast.sal") && w.closings.length) {
+      const c = w.closings[w.closings.length - 1];
+      out.push(w.aimedNozzle ? `at the last closing the shop's nozzle line named ${c.named ?? "nobody"}; on ${w.man} it was ${c.nozzle ? `${c.nozzle.offDeg} degrees off at ${c.nozzle.alongM} m, inside: ${c.nozzle.inside}` : "not read"}` : `this tree has no src/shop/stream.ts: the game hears ${w.man} by nearness alone, and from the arm's reach the thing came to ${c.thingToHeadM ?? "?"} m of his head`);
+    }
+  }
   if (!m.bought.includes("extinguisher")) out.push("extinguisher was not bought via real fingertip tap");
   if (m.salFrostUntil === null) out.push("Sal.frostUntil was not set by extinguisher blast");
   if (m.lines < 20) out.push(`only ${m.lines} banter lines said (expected >= 20)`);
@@ -203,13 +225,22 @@ export const phase7FaultsOf = (m) => {
   return out;
 };
 
-export const buildPhase7Take = async ({ seed = null, checkSound = true } = {}) => {
+/**
+ * Builds the take. `lean` false is the negative case (the head stays over the seat). `stopBeforeHand` ends the
+ * build after the two gags before the ante (for a quick row of the gags alone: such a take is no whole hand).
+ */
+export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = true, stopBeforeHand = false } = {}) => {
   const t0 = Date.now();
   const { startNight, TAKE_SLICES } = await fromSrc("capture", "worldtake.ts");
   const { clockNumbers, config } = await fromSrc("core", "config.ts");
   const { tablePort } = await fromSrc("hands", "table-port.ts");
   const { scriptedHands } = await fromSrc("hands/sources", "scripted.ts");
   const { cardHands } = await fromSrc("shop", "cardhands.ts");
+  const { gripPointOf } = await fromSrc("scenes/table", "queries.ts");
+  const { halfOf } = await fromSrc("scenes/table", "things.ts");
+  const { mouthOf } = await fromSrc("scenes/table", "peanut.ts");
+  const hw = await handwork({ lean });
+  const meter = hw.meter();
 
   const useSeed = seed ?? config.seed;
   const clock = clockNumbers(config);
@@ -218,8 +249,18 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true } = {}) =
   const night = startNight({ preset: PRESET, seed: useSeed, mode: "capture" });
   const { engine, set } = night;
   const world = engine.world;
-  const ctrl = makeHandsController({ config, tablePort, random: engine.ctx.random, scriptedHands, cardHands });
+  const ctrl = makeHandsController({ config, tablePort, random: engine.ctx.random, scriptedHands, cardHands, hw });
   night.setSource(ctrl.source);
+  // B8393: the made-up player's own hands (the poker hand, autoplay on) stay within the arm as the tool's do.
+  // On a tree whose script leans by itself (hw.scriptLeans: scripted.ts draws the body with the arm on the tick)
+  // his head is left exactly as the game gives it and the take only measures him: a clip then shows what the
+  // game plays, with nothing of the tool's in it (B8395). On an older tree only the head of each tick is given
+  // by reach.ts over the wrists he asks. --no-lean leaves him as the game hands him out with the reach flag off
+  // (the negative case: his ante and his fan lie past the arm).
+  if (lean && night.handsSource) {
+    const game = night.handsSource;
+    engine.setSource({ name: game.name, at: (tick, w) => (w.hands.autoplay ? hw.leaned(game.at(tick, w), w, hw.scriptLeans) : game.at(tick, w)) });
+  }
 
   const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, []]));
   const last = {};
@@ -246,7 +287,10 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true } = {}) =
   let salFrostUntil = null;
   let t = 0;
 
+  /** The wrist the tool leads counts as led from the tick it has come in from where the script had it (as tools/phase6takes.mjs). */
+  let ledCounts = false;
   const write = (tick) => {
+    meter.read(world, tick, ledCounts ? ctrl.led() : null);
     for (const s of TAKE_SLICES) {
       const text = JSON.stringify(world[s]);
       if (text !== last[s]) {
@@ -290,78 +334,167 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true } = {}) =
 
   write(0);
 
+  const shopEvents = () => set.shop.dispatchedEvents().slice(eventsBefore).map((d) => d.event);
+  const gags = { lighter: null, peanut: null, item: null };
+
   // --- GAG 1 (Pre-ante, real hands): pick up room lighter, flick it (lighter.flick), put it down ---
   world.hands.autoplay = false;
   ctrl.useScript();
   stepN(60); // 1s settle
-  ctrl.scripted.add([{ do: "take", hand: "left", thing: "lighter" }]);
-  stepN(150);
-  ctrl.leadAndWork(world, "left", [...world.hands.left.wrist.p], 2, 60);
-  stepN(90);
-  ctrl.useScript();
-  ctrl.scripted.add([{ do: "drop", hand: "left" }, { do: "rest", hand: "left" }]);
-  stepN(120);
+  {
+    const lighter = world.things.list.find((x) => x.id === "lighter");
+    // the hand of the side it lies on: the nearer shoulder
+    const side = lighter && d3(lighter.p, hw.shoulderNow(world, "left")) < d3(lighter.p, hw.shoulderNow(world, "right")) ? "left" : "right";
+    ctrl.scripted.add([{ do: "take", hand: side, thing: "lighter" }]);
+    stepN(150);
+    ctrl.workFinger(world, side, 60);
+    stepN(90);
+    ctrl.useScript();
+    ctrl.scripted.add([{ do: "drop", hand: side }, { do: "rest", hand: side }]);
+    stepN(120);
+    gags.lighter = { hand: side, raised: shopEvents().includes("lighter.flick") };
+  }
 
-  // --- GAG 2 (Pre-ante, real hands): pat Sal's bald crown (hands.head.sal) ---
-  const salCrown = onDrawnHead(world, "Sal", [0, 0, 0], "top", 0.02);
-  ctrl.leadOpenTouch(world, "right", salCrown, 50, 40);
-  stepN(160);
-  ctrl.useScript();
-  ctrl.scripted.add([{ do: "rest", hand: "right" }]);
-  stepN(60);
+  // --- GAG 2 (Pre-ante, real hands): a peanut out of the bowl, eaten (peanut.eat) ---
+  // The right hand goes over the bowl of peanuts that stands on the table, its grip point comes down into the
+  // bowl's opening, the index finger closes there (the table makes one peanut in a hand that closes in a bowl:
+  // src/scenes/table/peanut.ts), and the hand brings it to the mouth (under the eyes, where the head is on that
+  // tick). The body leans after the hand by the game's own rule; nothing else moves it.
+  {
+    const side = "right";
+    const bowl = world.things.list.find((x) => x.kind === "peanut_bowl" && x.where === "table" && x.heldBy === null);
+    const from = ctrl.lastIn()[side];
+    const eatenBefore = world.things.made?.["peanut.eaten"] ?? 0;
+    const g0 = gripPointOf({ p: [0, 0, 0], q: from.q }); // the grip point from the wrist, at the turn the hand rests in
+    const wristFor = (g) => [g[0] - g0[0], g[1] - g0[1], g[2] - g0[2]];
+    const gag = { hand: side, bowl: bowl ? bowl.id : null, bowlFromShoulderM: bowl ? +d3(bowl.p, hw.shoulderNow(world, side)).toFixed(4) : null, closedTick: null, madeTick: null, eatenTick: null, raised: false, mostLeanM: 0 };
+    if (bowl) {
+      const top = bowl.p[1] + halfOf(bowl);
+      const over = () => wristFor([bowl.p[0], top + 0.1, bowl.p[2]]);
+      const inBowl = () => wristFor([bowl.p[0], top + 0.005, bowl.p[2]]);
+      const atMouth = (w) => wristFor(mouthOf(w));
+      const rows = [
+        { k: 0, p: () => from.p },
+        { k: 55, p: over },
+        { k: 75, p: inBowl },
+        { k: 100, p: inBowl },
+        { k: 120, p: over },
+        { k: 185, p: atMouth },
+        { k: 215, p: atMouth },
+        { k: 275, p: () => from.p },
+      ];
+      const pinchRows = [[0, 0], [84, 1], [215, 0]];
+      ctrl.leadWrist(side, (w, k) => {
+        let pinch = 0;
+        for (const [at, v] of pinchRows) if (at <= k) pinch = v;
+        let a = rows[0];
+        for (const b of rows) {
+          if (b.k > k) return { p: lerp3(a.p(w), b.p(w), smooth((k - a.k) / (b.k - a.k))), q: from.q, pinch };
+          a = b;
+        }
+        return { p: a.p(w), q: from.q, pinch };
+      }, true);
+      ledCounts = true;
+      for (let i = 0; i < 285; i++) {
+        stepN(1);
+        gag.mostLeanM = Math.max(gag.mostLeanM, +d3(world.hands.head.p, hw.seatHead).toFixed(4));
+        if (gag.closedTick === null && ctrl.ledTicks() > 84) gag.closedTick = t;
+        if (gag.madeTick === null && world.things.list.some((x) => x.kind === "peanut" && x.where !== "away")) gag.madeTick = t;
+        if (gag.eatenTick === null && (world.things.made?.["peanut.eaten"] ?? 0) > eatenBefore) gag.eatenTick = t;
+      }
+      ledCounts = false;
+      ctrl.letGo();
+      ctrl.useScript();
+      ctrl.scripted.add([{ do: "rest", hand: side }]);
+      stepN(60);
+    }
+    gag.raised = shopEvents().includes("peanut.eat");
+    gags.peanut = gag;
+  }
 
   // --- POKER HAND (real player hands via autoplay=true, byHands=true) ---
   world.hands.autoplay = true;
-  const maxPokerTicks = 160 * hz;
+  const maxPokerTicks = stopBeforeHand ? 0 : 160 * hz;
   for (let i = 0; i < maxPokerTicks; i++) {
     stepN(1);
     if (handEndedAt !== null) break;
   }
 
-  // --- GAG 3 (Post-settlement, real hands): fingertip-buy extinguisher, grab, aim at Sal, blast ---
+  // --- GAG 3 (Post-settlement, real hands): fingertip-buy extinguisher, take it, aim the nozzle at Sal, blast ---
+  // The work is the same as tools/phase6takes.mjs (extinguisher-sal): from the settled grip the tool leads the
+  // wrist to a working place within the arm, turns it by the least turn that puts the shop's own nozzle line on
+  // the middle of Sal's head as drawn, closes the index finger, and keeps the thing in the hand to the take's end.
   world.hands.autoplay = false;
   const beforeThings = new Set(world.things.list.map((x) => x.id));
-  ctrl.useCardBuy(EXTINGUISHER_BUY_STEPS, world.tick);
   let boughtThingId = null;
   let servedTick = null;
-  for (let i = 0; i < 20 * hz; i++) {
-    stepN(1);
-    if (boughtThingId === null) {
-      const thing = world.things.list.find((x) => !beforeThings.has(x.id) && x.id.startsWith("bought") && x.asleep);
-      if (thing) {
-        boughtThingId = thing.id;
-        servedTick = t;
+  const item = { ...PHASE7_ITEM_WORK, thing: null, heldFromTick: null, heldTicks: 0, notHeldTicks: 0, place: null, kept: null, turnDeg: null, closings: [], lowestOverFeltMm: null, lowestByShapeMm: null, lowestByShapeTick: null, ledMostM: null, aimedNozzle: hw.stream !== null };
+  if (!stopBeforeHand) {
+    ctrl.useCardBuy(EXTINGUISHER_BUY_STEPS, world.tick);
+    for (let i = 0; i < 20 * hz; i++) {
+      stepN(1);
+      if (boughtThingId === null) {
+        const thing = world.things.list.find((x) => !beforeThings.has(x.id) && x.id.startsWith("bought") && x.asleep);
+        if (thing) {
+          boughtThingId = thing.id;
+          servedTick = t;
+        }
+      }
+      if (boughtThingId !== null && t >= servedTick + Math.round(2.5 * hz)) break;
+    }
+  }
+  const side = item.hand;
+  const heldNow = () => boughtThingId !== null && world.hands[side].holds === boughtThingId;
+  /** One tick with the thing counted: in the hand or not, and how far over the felt it stands. */
+  const stepHeld = (ticks) => {
+    for (let i = 0; i < ticks; i++) {
+      stepN(1);
+      if (item.heldFromTick === null) continue;
+      if (heldNow()) item.heldTicks += 1;
+      else item.notHeldTicks += 1;
+      const over = hw.overFelt(world, side, boughtThingId);
+      if (over !== null && (item.lowestOverFeltMm === null || over.ball < item.lowestOverFeltMm)) item.lowestOverFeltMm = over.ball;
+      if (over !== null && (item.lowestByShapeMm === null || over.shape < item.lowestByShapeMm)) {
+        item.lowestByShapeMm = over.shape;
+        item.lowestByShapeTick = t;
       }
     }
-    if (boughtThingId !== null && t >= servedTick + Math.round(2.5 * hz)) break;
-  }
+  };
 
   if (boughtThingId !== null) {
+    item.thing = boughtThingId;
     ctrl.useScript();
     stepN(30);
-    ctrl.scripted.add([{ do: "take", hand: "left", thing: boughtThingId }]);
-    stepN(150);
-    const eyes = tablePort.layout(world).menEyes.Sal;
-    const head = world.hands.head.p;
-    const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]) || 1;
-    const aim = [
-      eyes[0] + ((head[0] - eyes[0]) * 0.25) / d,
-      eyes[1] + 0.05,
-      eyes[2] + ((head[2] - eyes[2]) * 0.25) / d,
-    ];
-    ctrl.leadAndWork(world, "left", aim, 40, 90);
-    stepN(240);
-    ctrl.useScript();
-    ctrl.scripted.add([{ do: "drop", hand: "left" }, { do: "rest", hand: "left" }]);
-    stepN(120);
+    ctrl.scripted.add([{ do: "take", hand: side, thing: boughtThingId }]);
+    for (let i = 0; i < 300 && !(heldNow() && world.hands[side].gripBlend >= 1); i++) stepN(1);
+    if (heldNow()) {
+      item.heldFromTick = t;
+      const plan = hw.workPlan(world, { side, man: item.man, thingId: boughtThingId, from: ctrl.lastIn()[side], closings: item.closings.length ? item.closings : PHASE7_ITEM_WORK.closings });
+      item.place = plan.place;
+      item.kept = plan.kept;
+      item.turnDeg = plan.turnDeg;
+      item.closings = [];
+      ctrl.leadWrist(side, (w, k) => hw.poseOf(w, plan, k));
+      // the eyes go to the man the thing is aimed at, and stay on him to the take's end
+      hw.lookAt(item.man);
+      const closeAt = new Set(plan.closeAt);
+      for (let i = 0; i < plan.ticks; i++) {
+        ledCounts = ctrl.ledTicks() > HANDWORK.carryTicks;
+        // what the nozzle is on, read on the tick before the index finger closes (the engine reads the same pose)
+        if (closeAt.has(ctrl.ledTicks())) item.closings.push(hw.closingRead(world, { side, man: item.man, item: "extinguisher", t: t + 1 }));
+        stepHeld(1);
+      }
+    }
   }
 
   // Ensure take reaches at least PHASE7_MIN_SECONDS (120s) cleanly with a tail for reactions/audio decay.
   const minTicks = PHASE7_MIN_SECONDS * hz;
-  if (t < minTicks) stepN(minTicks - t);
+  if (!stopBeforeHand && t < minTicks) stepHeld(minTicks - t);
   // Round up to whole seconds so clip.mjs frame division is always clean.
   const rem = t % hz;
-  if (rem !== 0) stepN(hz - rem);
+  if (rem !== 0) stepHeld(hz - rem);
+  hw.restore();
+  item.ledMostM = +meter.reach.ownMostM.toFixed(4);
 
   const events = set.shop.dispatchedEvents().slice(eventsBefore).map((d) => d.event);
   const take = {
@@ -411,6 +544,9 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true } = {}) =
     bought: world.shop.bought.map((b) => b.item),
     events,
     salFrostUntil,
+    gags,
+    item,
+    reach: { ...meter.measures(), pokerLeanBy: !lean ? "nobody" : hw.scriptLeans ? "the game's own script" : "the tool, by the game's rule" },
     lines: world.talk.said - saidBefore,
     pressesGiven: 0,
     playGagCalls: 0,
@@ -426,14 +562,14 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true } = {}) =
 };
 
 export const run = async (argv) => {
-  const o = parse(argv, { valued: ["seed", "out"], switches: ["no-write", "no-sound-check"] });
+  const o = parse(argv, { valued: ["seed", "out"], switches: ["no-write", "no-sound-check", "no-lean"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
   const { config } = await fromSrc("core", "config.ts");
   const seed = o.seed === undefined ? config.seed : whole(o.seed, "seed");
   const checkSound = !o["no-sound-check"];
   const writeOut = !o["no-write"];
 
-  const { take, measures: m } = await buildPhase7Take({ seed, checkSound });
+  const { take, measures: m } = await buildPhase7Take({ seed, checkSound, lean: !o["no-lean"] });
   let outPath = null;
   let takeSha256 = null;
   let bytes = null;
@@ -464,12 +600,15 @@ export const run = async (argv) => {
     `${status} phase7.wholehand (s${seed}): ${m.seconds}s (${m.ticks} ticks), handEnd=${(m.handEndedAt / m.tickHz).toFixed(1)}s, ` +
       `poker[ante=${m.poker.antePaid},deal=${m.poker.dealDone},rounds=${m.poker.bettingRounds},moves=${m.poker.moves},swap=${m.poker.cardsSwapped},show=${m.poker.handShown},pot=${m.poker.potPushed}], ` +
       `handMoves=${m.handSliceChanges}, lines=${m.lines}, presses=0, gags=[${m.events.join(", ")}], Sal.frostUntil=${m.salFrostUntil}, ${sc}, ` +
+      `reach of the arm ${m.reach.armM} m: left ${m.reach.left.mostM} m (tick ${m.reach.left.tick}), right ${m.reach.right.mostM} m (tick ${m.reach.right.tick}), ticks past it ${m.reach.left.ticksPastArm} and ${m.reach.right.ticksPastArm}, lean ${m.reach.lean ? `${m.reach.eyesMovedM} m at the most` : "off"}, the poker hand's lean by ${m.reach.pokerLeanBy}, ` +
+      `peanut eaten at tick ${m.gags.peanut?.eatenTick ?? "never"}, extinguisher: wrist turn ${m.item.turnDeg ?? "?"} degrees, ${m.item.lowestByShapeMm ?? "?"} mm over the felt at its lowest, ${m.item.notHeldTicks} ticks not held, ` +
       `elapsed=${m.elapsedSec}s, rss=${m.rssMb}MB` +
       (outPath ? ` -> ${shown(outPath)} (${takeSha256.slice(0, 12)}, ${(bytes / 1e6).toFixed(1)} MB)` : " (no-write)"),
   );
   if (m.faults.length) {
     for (const f of m.faults) console.log(`  FAULT: ${f}`);
-    process.exitCode = 1;
+    // thrown, as tools/phase6takes.mjs does: the command's own end sets the exit code, and a fault is exit 1
+    throw new Error(`the Phase 7 whole-hand take has ${m.faults.length} fault${m.faults.length === 1 ? "" : "s"}.`);
   }
 };
 

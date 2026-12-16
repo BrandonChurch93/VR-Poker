@@ -47,10 +47,13 @@ const LONG = 600_000;
 // room-to-talk clock connection (a8c39fc8e). The street-off control moves too: not all
 // timing differences are from sirens. Seeds 2/3/1987 previously ended at 67059/96413/113921
 // with fb006ade283c9afd/0ff70a0a381a3c5d/2d18a5ba95b4984a. Keep both independent chains.
+// Dec 16, 2026 (B8421). MEASURED after world.game.nightLeaving was added (13a990805, B8354/B8356).
+// JSON.stringify(world.game) now includes nightLeaving: false, moving the chained sha256 hashes only;
+// every lastTick (67201 / 96626 / 114227), line count, and siren schedule is unchanged.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "8f348f20d0f36b23", lastTick: 67201 },
-  1987: { chain: "05ce095726facfe7", lastTick: 114227 },
-  3: { chain: "88ee3884e1e64200", lastTick: 96626 },
+  2: { chain: "f9c60e916d371b9e", lastTick: 67201 },
+  1987: { chain: "408dc65ceefaf0f4", lastTick: 114227 },
+  3: { chain: "76afdc8c1c6a29c2", lastTick: 96626 },
 };
 /**
  * The chained sha256 of world.game ALONE of the same nights (the lead's mail B3923 (1), Dec 8, 2026: "so a moved
@@ -68,7 +71,8 @@ const STANDING: Record<number, { chain: string; lastTick: number }> = {
 // MEASURED by the same print, twice and the same, and on 7452a51e the values before:
 //   seed 2 ea2edb93d2ecbb64 -> 7f2f6f0a00ebe14e; seed 3 a2783a54a580149d -> b51e370054721356;
 //   seed 1987 d1abd424e7e25f96 -> 485c7d31e9fa5d6e. No last tick moved. What in world.game moved is not read here.
-const GAME_ALONE: Record<number, string> = { 2: "c0982bfcb9c82fe4", 3: "a9376f6a54e2a3a2", 1987: "569c3487a76db0eb" };
+// Dec 16, 2026 (B8421): moved by world.game.nightLeaving (13a990805); last ticks unchanged.
+const GAME_ALONE: Record<number, string> = { 2: "5d57a099d7e8c0cc", 3: "87ec6a7ef9bf6310", 1987: "c1533a19a5aa9813" };
 // THE LAST TICKS OF THE THREE SIREN NIGHTS, PINNED (Dec 6, 2026, 7:24 PM MT; the lead's B2002, point 4). The nights
 // of two sirens a night (minutes 7 and 14) for seeds 2, 3 and 1987. They are read here so that a move is seen and
 // said. THEY MOVE WITH ANY ENGINE MEND: any change in src/talk/ or in the game that moves a line, a wait or a draw
@@ -95,10 +99,11 @@ const HARD_LAST_TICK: Record<number, number> = { 2: 65493, 3: 95662, 1987: 11324
 // MEASURED on the merge of agent/talk f7d0e6695 with the street's tip c4161835a (agent/room-street-on-next21).
 // Dec 15 gameplay join. Same hands and answers, same line counts as above. The ticks
 // below use the room's actual street, including a wait for a clear gap at the table.
+// Dec 16, 2026 (B8421): chain moved by world.game.nightLeaving (13a990805); lastTick, lines, and sirens unchanged.
 const STREET_ON: Record<number, { chain: string; lastTick: number; lines: number; sirens: [number, number, number, boolean][] }> = {
-  2: { chain: "5d3060eecb2573e6", lastTick: 67217, lines: 387, sirens: [[26508, 31364, 6, true], [65776, 66590, 13, false]] },
-  3: { chain: "9ad626b146ca16fb", lastTick: 96648, lines: 527, sirens: [[21912, 21984, 5, true], [65021, 65093, 13, false]] },
-  1987: { chain: "81627c00e31e985b", lastTick: 114227, lines: 661, sirens: [[28384, 38176, 8, true], [75072, 75144, 15, false]] },
+  2: { chain: "5632beab3cf09ecb", lastTick: 67217, lines: 387, sirens: [[26508, 31364, 6, true], [65776, 66590, 13, false]] },
+  3: { chain: "3b27494b51c83f8d", lastTick: 96648, lines: 527, sirens: [[21912, 21984, 5, true], [65021, 65093, 13, false]] },
+  1987: { chain: "9bdd82985f25be98", lastTick: 114227, lines: 661, sirens: [[28384, 38176, 8, true], [75072, 75144, 15, false]] },
 };
 const TWO_A_NIGHT = "two a night (minutes 7 and 14)";
 const HARD = "one every 24 s from second 30";

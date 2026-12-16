@@ -6,7 +6,7 @@ import type { World } from "../../src/core/world";
 import { linePoseAt, type LinePose } from "../../src/scenes/men/lineplay";
 import { seatThree } from "../../src/scenes/men/nightwrists.tool";
 
-export function guardBones(id: string, k: number) {
+export function guardBones(id: string, k: number, man: "Vince" | "Donnie" = "Vince") {
   const sample: World[] = [];
   let last = -Infinity;
   let before: World | undefined;
@@ -23,19 +23,19 @@ export function guardBones(id: string, k: number) {
       for (const tier of ["rough", "film"] as const) test(id + " lands on the table target and can be sought, " + tier, async () => {
         const seated = await seatThree(tier, true);
         try {
-          const m = seated.men.Vince;
+          const m = seated.men[man];
           const at = (name: string) => m.root.getObjectByName(name)!.getWorldPosition(new Vector3());
           let peak = 0, miss = 0, hits = 0, peakTick = 0;
           let prev: Vector3 | undefined, hit: { w: World; tip: Vector3 } | undefined;
           const moves = new Set<string>();
           for (const w of sample) {
-            const p = linePoseAt(w, "Vince", w.tick, k);
+            const p = linePoseAt(w, man, w.tick, k);
             const { order } = m.drawAt(w, w.tick) as { order: string[] };
             const wrist = at("hand_R");
             const delta = prev ? wrist.distanceTo(prev) : 0;
             if (delta > peak) { peak = delta; peakTick = w.tick; }
             prev = wrist;
-            moves.add([w.men.Vince.action, p?.id ?? "-", order.includes("line") ? "line" : "-"].join(":"));
+            moves.add([w.men[man].action, p?.id ?? "-", order.includes("line") ? "line" : "-"].join(":"));
             if (p?.id !== id || p.R.share !== 1) continue;
             expect(order).toContain("line");
             const tip = at("index_3_R");
@@ -52,10 +52,10 @@ export function guardBones(id: string, k: number) {
           expect(at("index_3_R").distanceTo(tip)).toBeLessThan(0.00001);
           // A poker job or another man's unrelated alarm owns the arm.
           const interrupted = structuredClone(w);
-          interrupted.men.Vince.args = ["use.camera.shot.vince"];
-          expect(linePoseAt(interrupted, "Vince", w.tick, k, true)).toBeNull();
-          interrupted.men.Vince.action = "call";
-          expect(linePoseAt(interrupted, "Vince", w.tick, k)).toBeNull();
+          interrupted.men[man].args = ["use.camera.shot." + man.toLowerCase()];
+          expect(linePoseAt(interrupted, man, w.tick, k, true)).toBeNull();
+          interrupted.men[man].action = "call";
+          expect(linePoseAt(interrupted, man, w.tick, k)).toBeNull();
         } finally { seated.leave(); }
       }, 180000);
     },

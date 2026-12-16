@@ -25,8 +25,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { HandSide, Inputs, InputSource, Vec3, World } from "../src/core/world";
-import { qAxis, qMul, rot } from "../src/hands/math";
+import type { HandSide, Inputs, InputSource, Quat, Vec3, World } from "../src/core/world";
+import { qAxis, qConj, qMul, rot } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { BOUND, REACH } from "../src/hands/reach";
 import { shoulderOf } from "../src/hands/sleeve";
@@ -36,13 +36,64 @@ import { mouthOf } from "../src/scenes/table/peanut";
 import { gripPointOf } from "../src/scenes/table/queries";
 import donnieHead from "../src/scenes/donnie/built/head.json";
 import { SHOP_ITEMS } from "../src/shop/catalog";
+import { nozzleOf } from "../src/shop/stream";
 import { actOfThrownThing, DONNIE_HEAD_NODE_Z_M, DONNIE_MULLET_BOX_M, DONNIE_MUSTACHE_BOX_M, FLIGHT_SECONDS, ownPlacesOf, throwsHeard } from "../src/shop/hears";
 
 type Man = "Sal" | "Vince" | "Donnie";
 /** A wrist led to a place and back. `work`: while it stays there the index finger closes and opens twice and the hand then turns over (120 degrees about the way it points) for the last third. */
 /** `via`: the wrist goes by this place on the way there and on the way back, half of `ticks` on each leg. */
 /** `shake`: while it stays, the wrist goes from `to` to `shake.to` and back, `shake.ticks` ticks each way, at one speed. */
-interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean; fist?: boolean; close?: boolean; once?: boolean; via?: Vec3; shake?: { to: Vec3; ticks: number } }
+/** `aim`: from half the way there until the hand turns over, the wrist is turned so that the held thing's nozzle points at the middle of this man's head as drawn (THE AIM below). */
+interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean; fist?: boolean; close?: boolean; once?: boolean; via?: Vec3; shake?: { to: Vec3; ticks: number }; aim?: Man }
+
+// THE AIM (the lead's B8380, B8388, Dec 16, 2026). The hairspray and the extinguisher are heard at the man their
+// stream is on (src/shop/stream.ts) and no longer at the man they stand near: SEEN FAILING on that rule, 2:37 AM
+// MT, were the ten rows of this file that worked one of the two near a man with the hand as the take left it (the
+// nozzle then points where the grip happens to leave it). Those rows now AIM: the wrist is turned, at the place the
+// row always led it to, by the least turn that puts the held thing's own nozzle line (stream.ts, nozzleOf, of the
+// thing as the hand holds it, world.hands.more[side].thing) on the middle of the man's head as drawn. Nothing of
+// the thing, the man or the rule is set; what the rows ask of the shop is what it was.
+const aimedTurn = (w: Readonly<World>, side: HandSide, at: Vec3, man: Man): Quat | null => {
+  const hand = w.hands[side];
+  const thing = hand.holds === null ? undefined : w.things.list.find((t) => t.id === hand.holds);
+  const head = w.men[man].headDrawn?.p;
+  if (!thing || !head) return null;
+  const pose = (w.hands as unknown as { more?: Record<HandSide, { thing?: { p: Vec3; q: Quat } }> }).more?.[side]?.thing ?? thing;
+  const nozzle = nozzleOf({ kind: thing.kind, p: pose.p as Vec3, q: pose.q as Quat });
+  if (nozzle === null) return null;
+  const sub3 = (a: readonly number[], b: readonly number[]): Vec3 => [a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!];
+  const unit3 = (a: readonly number[]): Vec3 => {
+    const l = Math.hypot(a[0]!, a[1]!, a[2]!);
+    return [a[0]! / l, a[1]! / l, a[2]! / l];
+  };
+  const inv = qConj(hand.wrist.q as Quat);
+  const fromOwn = rot(inv, sub3(nozzle.from, hand.wrist.p)), alongOwn = rot(inv, nozzle.along);
+  let q = [...hand.wrist.q] as Quat;
+  for (let i = 0; i < 12; i++) {
+    const o = rot(q, fromOwn);
+    const a = rot(q, alongOwn), b = unit3(sub3(head, [at[0] + o[0], at[1] + o[1], at[2] + o[2]]));
+    const c = Math.min(1, Math.max(-1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
+    if (c > 1 - 1e-12) break;
+    let axis: Vec3 = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    if (Math.hypot(axis[0], axis[1], axis[2]) < 1e-9) axis = Math.abs(a[1]) < 0.9 ? [a[2], 0, -a[0]] : [0, -a[2], a[1]];
+    q = qMul(qAxis(unit3(axis), Math.acos(c)), q);
+  }
+  return q;
+};
+/** The two things the shop hears at the man their stream is on. */
+const AIMED = new Set(["hairspray", "extinguisher"]);
+// WHERE THE TWO ARE HELD TO BE AIMED: the wrist this far from the middle of his head as drawn, on the line to the
+// player's own head. The other things are led to 0.25 m short of his eyes; a can whose nozzle is turned at him
+// there stands in his head where the hands keep a hand out of a drawn head (agent/player-hands 550921fe: MEASURED
+// on the join, 2:55 AM MT, the hand held back on every tick, the aim never still, nothing heard). The can still
+// stands under 0.4 m from his head, the old rows' own bar, kept, by either grip: MEASURED at Donnie 386 mm by
+// the grip of 267d15ba; on the join 348 mm at 0.42 and 407 mm at 0.48.
+const STAND_OFF_M = 0.4;
+const standOff = (world: World, man: Man): Vec3 => {
+  const mid = world.men[man].headDrawn!.p, head = world.hands.head.p;
+  const d = Math.hypot(head[0] - mid[0], head[1] - mid[1], head[2] - mid[2]);
+  return [mid[0] + ((head[0] - mid[0]) * STAND_OFF_M) / d, mid[1] + ((head[1] - mid[1]) * STAND_OFF_M) / d, mid[2] + ((head[2] - mid[2]) * STAND_OFF_M) / d];
+};
 
 /** A night whose inputs are the hands' own scripted source from the first tick; `press` is pressed once, on tick 30. */
 const nightByHands = (press: string | null) => {
@@ -54,8 +105,8 @@ const nightByHands = (press: string | null) => {
   const source = {
     name: "scripted",
     gripBlend: 1,
-    at(tick: number, w: Readonly<World>): Inputs {
-      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+    at(tick: number, w_: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w_);
       if (press !== null && n === 30) inputs.presses.push(press);
       if (lead && n >= lead.from && n < lead.from + 2 * lead.ticks + lead.hold) {
         // The right wrist goes to the place and comes back, at one speed each way, and stays `hold` ticks between.
@@ -81,6 +132,8 @@ const nightByHands = (press: string | null) => {
         const a: readonly number[] = via && u > 0.5 ? via : p;
         const b: readonly number[] = via && u <= 0.5 ? via : lead.to;
         const w = via ? (u <= 0.5 ? u * 2 : (u - 0.5) * 2) : u;
+        const turnedOver = lead.work && !lead.once && k >= lead.ticks + (lead.hold * 2) / 3 && k < lead.ticks + lead.hold;
+        if (lead.aim && u >= 0.5 && !turnedOver) q = aimedTurn(w_, lead.side, lead.to, lead.aim) ?? q;
         hand.wrist = { p: [a[0]! + (b[0]! - a[0]!) * w, a[1]! + (b[1]! - a[1]!) * w, a[2]! + (b[2]! - a[2]!) * w], q };
         if (lead.shake && k >= lead.ticks && k < lead.ticks + lead.hold) {
           const j = k - lead.ticks;
@@ -108,7 +161,7 @@ const nightByHands = (press: string | null) => {
     /** A wrist led slowly to a place, the hand closed while it stays there, opened, and led back. */
     leadAndClose: (side: HandSide, to: Vec3, ticks: number, hold: number, via?: Vec3) => (lead = { side, from: n, ticks, hold, to, work: false, close: true, via }),
     /** The hand that holds a thing is led to the place and works the thing there. */
-    leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: true }),
+    leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number, aim?: Man) => (lead = { side, from: n, ticks, hold, to, work: true, aim }),
     /** The hand that holds a thing is led to the place and closes its index finger on the thing ONCE there (a switch thrown once). */
     leadAndWorkOnce: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: true, once: true }),
   };
@@ -453,13 +506,13 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
     // A forearm short of his face, on the line from the player's own head.
     const head = world.hands.head.p;
     const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
-    const short: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+    const short: Vec3 = AIMED.has(item) ? standOff(world, "Vince") : [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
     // The clippers alone are run where the row says, "through his hair": at the top of his head as drawn (until
     // Dec 8, 2026, 0.15 m over world.men.Vince.head, the stand-in: B3339). A forearm short of his face they are
     // only near him, and since the lead's B3301 (4) clippers that are only near a man cut nothing: SEEN FAILING
     // there Dec 8, 12:44 AM MT with the mend in, "the clippers did nothing at the table … the shop heard: nothing".
     const at: Vec3 = item === "clippers" ? onDrawnHead(world, "Vince", [0, 0, 0], "top", 0) : short;
-    n.leadAndWork("left", at, 40, 90);
+    n.leadAndWork("left", at, 40, 90, AIMED.has(item) ? "Vince" : undefined);
     const got = play(n, 300, id, "left");
     const quartersMade = (night.set.shop.engine() as unknown as { looseQuartersMade?: number }).looseQuartersMade ?? 0;
     expect(
@@ -711,6 +764,10 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     const said: { event: string; tick: number }[] = [];
     /** The lead's ticks on which the clippers, by the row's own measure, went from at his mustache to not at it or back. */
     const crossings: number[] = [];
+    /** Of those, the ones on which the clippers' height in his head's own file went from one side of the edge to the other; and the two heights of each crossing. */
+    const acrossEdge: number[] = [];
+    const heights: string[] = [];
+    let wasY = NaN;
     let was: boolean | null = null;
     let lowY = Infinity;
     let highY = -Infinity;
@@ -723,7 +780,12 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
         const y = inDonniesNode(world, p)[1];
         lowY = Math.min(lowY, y);
         highY = Math.max(highY, y);
-        if (was !== null && at !== was) crossings.push(k + 1);
+        if (was !== null && at !== was) {
+          crossings.push(k + 1);
+          if ((wasY - edgeY) * (y - edgeY) < 0) acrossEdge.push(k + 1);
+          heights.push(`tick ${k + 1}: y ${mm(wasY)} to ${mm(y)} mm, ${(wasY - edgeY) * (y - edgeY) < 0 ? "across the edge" : "not across the edge (out of the mustache's box by another face)"}`);
+        }
+        wasY = y;
         was = at;
       }
       const all = night.set.shop.dispatchedEvents();
@@ -736,15 +798,18 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     const asked = world.sound.events.slice(logBefore).filter((e) => e.id === "clip.buzz").map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key, source: e.source }));
     const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in ${COME} ticks to ${mm(SHAKE_M)} mm under the edge (the top of his mustache's box and ${CUT_AT_MUSTACHE_BAR_M} m), shaken to ${mm(SHAKE_M)} mm over it and back three times, ${LEG_TICKS} ticks each way, and led back; the clippers went from y ${mm(lowY)} to ${mm(highY)} mm of his head's own file (the edge at ${mm(edgeY)}); by the row's own measure they crossed the edge on the lead's ticks ${crossings.join(", ") || "none"}; the shop said: ${said.map((x) => `${x.event} on tick ${x.tick}`).join(", ") || "nothing"}; the sounds it asked for: ${rang.map((x) => `${x.id} from ${x.source} on tick ${x.tick}`).join(", ") || "none"}; BUZZES from Donnie: ${buzzes.length}${spacing.length ? `, the gaps between them ${spacing.join(", ")} ticks` : ""}; in the sound's log (world.sound.events) since before the switch-on: ${asked.map((x) => `clip.buzz ${x.action} on tick ${x.tick}, loop ${x.loop}, key ${x.key}, from ${x.source}`).join("; ") || "no clip.buzz row"}`;
     console.log(`MEASURED ${told}`);
-    return { on, crossings, said, asked, told };
+    console.log(`MEASURED the heights of the clippers at each crossing, the edge at ${mm(edgeY)} mm: ${heights.join("; ")}`);
+    return { on, crossings, acrossEdge, said, asked, told };
   };
   it("running clippers shaken across the edge between Donnie's mustache and his mullet six times in 30 ticks cut each part once", () => {
-    const { on, crossings: seenCrossings, said, told } = shaken();
+    const { on, acrossEdge, said, told } = shaken();
     expect(on.heard.filter(onAMan), told).toEqual([]);
-    // THE SHAKE'S OWN CROSSINGS: the six legs end on the lead's tick 90 and the held thing follows the wrist within
-    // 2 ticks. A crossing after that is the hand led away from his face (MEASURED Dec 15, 2026: one on tick 95,
-    // five ticks into the way back, since his head as drawn stands 18 mm lower by then; it cut nothing more).
-    const crossings = seenCrossings.filter((t) => t <= 60 + 6 * 5 + 2);
+    // THE SHAKE'S OWN CROSSINGS: the ticks on which the clippers' height went from one side of the edge to the other.
+    // Until Dec 16, 2026 the row took every change of "at his mustache" up to the lead's tick 92 for one. The hand led
+    // away leaves the mustache's box by another face, well under the edge (MEASURED Dec 16, 2026: tick 95, y -42.9 to
+    // -48.4 mm, the edge at -1.2); with the hands' drawn head port that comes on tick 92 (the hands' reader, STATED)
+    // and was counted as a seventh. It is no crossing of the edge, on whichever tick it falls.
+    const crossings = acrossEdge;
     expect(crossings.length, told).toBe(6);
     expect(crossings[5]! - crossings[0]!, told).toBeLessThanOrEqual(30);
     const events = said.map((x) => x.event);
@@ -1270,7 +1335,7 @@ describe("a held thing at Sal is at his head as drawn (src/shop/hears.ts, manAt;
       waited++;
     }
     expect(world.men.Sal.action, `Sal was not at rest within 600 ticks of the take`).toBe("idle");
-    n.leadAndWork("left", to(world), 40, 90);
+    n.leadAndWork("left", to(world), 40, 90, AIMED.has(item) ? "Sal" : undefined);
     // Where the held thing stood, tick by tick, against the middle of his head as drawn and against the table's
     // stand-in eyes (src/scenes/table/layout.ts, eyesOf): the least of each over the ticks it was led and worked.
     const eyes = eyesOf(world, "Sal");
@@ -1357,10 +1422,10 @@ describe("the held can and the blast on Donnie, by the hands (the lead's B8269, 
     const eyes = eyesOf(world, man);
     const head = world.hands.head.p;
     const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
-    const short: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+    const short: Vec3 = AIMED.has(item) ? standOff(world, man) : [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
     // The clippers and the tonic are worked on his head: at the top of his head as drawn (the rows at Vince above).
     const led = world.tick;
-    n.leadAndWork("left", item === "clippers" || item === "tonic" ? onDrawnHead(world, man, [0, 0, 0], "top", 0) : short, 40, 90);
+    n.leadAndWork("left", item === "clippers" || item === "tonic" ? onDrawnHead(world, man, [0, 0, 0], "top", 0) : short, 40, 90, AIMED.has(item) ? man : undefined);
     const heard: string[] = [...taken.heard];
     let held = 0;
     let nearDrawn = Infinity;

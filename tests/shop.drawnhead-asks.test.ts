@@ -13,7 +13,7 @@ import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { startNight } from "../src/capture/worldtake";
 import { eyesOf } from "../src/scenes/table/layout";
-import { CLIPPERS_BLADE_M, DRAWN_HEAD_ASK_M, DRAWN_HEAD_LEAN_M, HEAD_REACH_M, manAt, newWorkMemory, touchesHeard, worksHeard } from "../src/shop/hears";
+import { CLIPPERS_BLADE_M, DRAWN_HEAD_ASK_M, DRAWN_HEAD_LEAN_M, HEAD_REACH_M, manAt, newWorkMemory, outOfChairMiddle, touchesHeard, worksHeard } from "../src/shop/hears";
 
 type Vec3 = [number, number, number];
 type Quat = [number, number, number, number];
@@ -275,7 +275,7 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     return [h.p[0] + up[0] * far, h.p[1] + up[1] * far, h.p[2] + up[2] * far];
   };
   /** The staged serve and take-off, read once for the rows under it. */
-  let stagedRead: { ticks: number; missed: number; firstMissed: number; lastMissed: number; farEyes: number; farEyesTick: number; farStandIn: number; thingFarEyes: number; cuts: string[]; offHair: number; firstOffHair: number; lastOffHair: number; clearCuts: string[]; clearAtHair: number; halfUp: number; since: number } | undefined;
+  let stagedRead: { ticks: number; missed: number; firstMissed: number; lastMissed: number; farEyes: number; farEyesTick: number; farNearer: number; farNearerTick: number; outTicks: number; outFirst: number; outLast: number; outActions: string[]; farStandIn: number; thingFarEyes: number; cuts: string[]; offHair: number; firstOffHair: number; lastOffHair: number; clearCuts: string[]; clearAtHair: number; halfUp: number; since: number } | undefined;
   const staged = () => {
     if (stagedRead) return stagedRead;
     const night = startNight({ preset: "night.later", seed: 1987 });
@@ -293,7 +293,7 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
       },
     } as unknown as InputSource);
     const eyes = eyesOf("Sal") as Vec3;
-    const read = { ticks: 0, missed: 0, firstMissed: -1, lastMissed: -1, farEyes: 0, farEyesTick: -1, farStandIn: 0, thingFarEyes: 0, cuts: [] as string[], offHair: 0, firstOffHair: -1, lastOffHair: -1, clearCuts: [] as string[], clearAtHair: 0, halfUp: 0 };
+    const read = { ticks: 0, missed: 0, firstMissed: -1, lastMissed: -1, farEyes: 0, farEyesTick: -1, farNearer: 0, farNearerTick: -1, outTicks: 0, outFirst: -1, outLast: -1, outActions: [] as string[], farStandIn: 0, thingFarEyes: 0, cuts: [] as string[], offHair: 0, firstOffHair: -1, lastOffHair: -1, clearCuts: [] as string[], clearAtHair: 0, halfUp: 0 };
     // Running clippers (switched on before) held on his crown as drawn on every tick; and others held clear of it.
     const hairMem = newWorkMemory();
     hairMem.on.add(CLIPPERS_ID);
@@ -305,6 +305,16 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
       read.ticks += 1;
       const fromEyes = dist(p, eyes);
       if (fromEyes > read.farEyes) { read.farEyes = fromEyes; read.farEyesTick = world.tick; }
+      // The nearer of the middles the shop's look has on this tick: his eyes of the layout, and, only while his row
+      // names the action that takes him out of his chair, that action's own middle (src/shop/hears.ts, OUT_OF_CHAIR).
+      const second = outOfChairMiddle(world, "Sal");
+      const nearer = second ? Math.min(fromEyes, dist(p, second)) : fromEyes;
+      if (nearer > read.farNearer) { read.farNearer = nearer; read.farNearerTick = world.tick; }
+      if (second) {
+        read.outTicks += 1; if (read.outFirst < 0) read.outFirst = world.tick; read.outLast = world.tick;
+        const action = String(world.men.Sal.action);
+        if (!read.outActions.includes(action)) read.outActions.push(action);
+      }
       read.farStandIn = Math.max(read.farStandIn, dist(p, world.men.Sal.head as Vec3));
       const away: Vec3 = fromEyes > 1e-6 ? [(p[0] - eyes[0]) / fromEyes, (p[1] - eyes[1]) / fromEyes, (p[2] - eyes[2]) / fromEyes] : [0, 1, 0];
       const thing: Vec3 = [p[0] + away[0] * 0.39, p[1] + away[1] * 0.39, p[2] + away[2] * 0.39];
@@ -330,7 +340,7 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     return stagedRead;
   };
   const stagedTold = (read: NonNullable<typeof stagedRead>): string =>
-    `${read.ticks} ticks read (the serve, then the take-off from tick ${read.since}): the middle of his head as drawn at most ${(read.farEyes * 1000).toFixed(1)} mm from his eyes of the layout (tick ${read.farEyesTick}) and ${(read.farStandIn * 1000).toFixed(1)} mm from world.men.Sal.head; the thing at most ${(read.thingFarEyes * 1000).toFixed(1)} mm from his eyes of the layout; not at Sal on ${read.missed} ticks${read.missed ? ` (${read.firstMissed} to ${read.lastMissed})` : ""}`;
+    `${read.ticks} ticks read (the serve, then the take-off from tick ${read.since}): the middle of his head as drawn at most ${(read.farEyes * 1000).toFixed(1)} mm from his eyes of the layout (tick ${read.farEyesTick}), ${(read.farNearer * 1000).toFixed(1)} mm from the nearer middle of the look (tick ${read.farNearerTick}; the second middle open on ${read.outTicks} ticks, ${read.outFirst} to ${read.outLast}, of ${JSON.stringify(read.outActions)}) and ${(read.farStandIn * 1000).toFixed(1)} mm from world.men.Sal.head; the thing at most ${(read.thingFarEyes * 1000).toFixed(1)} mm from his eyes of the layout; not at Sal on ${read.missed} ticks${read.missed ? ` (${read.firstMissed} to ${read.lastMissed})` : ""}`;
 
   it("through Sal's serve and his take-off of the clippers, a thing 0.39 m from the middle of his head as drawn on the side away from his eyes of the layout is at Sal on every tick", () => {
     const read = staged();
@@ -438,13 +448,23 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
   // RED Dec 16, 2026, 12:10 AM MT on lead/gameplay 581f0651: the lean 433.1 mm (tick 250, Sal's serve as he plays it
   // now) against 0.42. THE MEND IS THE ONE THIS ROW NAMES, a wider look: the bound and DRAWN_HEAD_LEAN_M are 0.45
   // (the shop asks from 0.85 m, was 0.82: it looks from further, never from nearer). A lean past 0.45 is red here.
+  // RED Dec 16, 2026, 3:20 AM MT on lead/gameplay b36a6909d: 640.8 mm (tick 444). Sal now takes the price himself
+  // ("take the money": he stands and bends over the felt), a move this row had never seen. THE BAR IS NOT RAISED (the
+  // lead's B8461: "do not raise the bound on the broad filter. Identify a conservative take-specific location for
+  // the real head"). WHAT IS RESTATED, plainly: the lean is measured from the NEARER MIDDLE OF THE LOOK. On every
+  // tick outside that one action the only middle is his eyes of the layout, as before, and the bar is the same 0.45;
+  // while his row names "take the money" the look has that action's own middle too (the hands' HEAD_GATE_LEAN), and
+  // the bar from the nearer of the two is the same 0.45. The second middle must be open on no tick of any other action.
   const LEAN_BOUND_BAR_M = 0.45;
-  it("THE LEAN'S BOUND: over the staged serve and take-off the middle of Sal's head as drawn is never further than 0.45 m from his eyes of the layout, and DRAWN_HEAD_ASK_M is the shop's reach (0.4 m) plus that bound", () => {
+  it("THE LEAN'S BOUND: over the staged serve and take-off the middle of Sal's head as drawn is never further than 0.45 m from the nearer middle of the shop's look (his eyes of the layout; and, only while he takes the money, that action's own middle), and DRAWN_HEAD_ASK_M is the shop's reach (0.4 m) plus that bound", () => {
     const read = staged();
     const told = `THE LEAN'S BOUND (B3240): ${stagedTold(read)}; the bound ${LEAN_BOUND_BAR_M} m; DRAWN_HEAD_ASK_M ${DRAWN_HEAD_ASK_M} m, HEAD_REACH_M ${HEAD_REACH_M} m, DRAWN_HEAD_LEAN_M ${DRAWN_HEAD_LEAN_M} m`;
     console.log(`MEASURED ${told}`);
     expect(read.ticks, told).toBe(888);
-    expect(read.farEyes, `${told}. A MOVE OF HIS LEANS HIS HEAD FURTHER THAN THE BOUND: the shop's look shuts before its own reach ends`).toBeLessThanOrEqual(LEAN_BOUND_BAR_M);
+    expect(read.farNearer, `${told}. A MOVE OF HIS LEANS HIS HEAD FURTHER THAN THE BOUND: the shop's look shuts before its own reach ends`).toBeLessThanOrEqual(LEAN_BOUND_BAR_M);
+    expect(read.outActions, `${told}. The second middle is one action's alone`).toEqual(["take the money"]);
+    expect(read.outTicks, told).toBeGreaterThan(0);
+    expect(read.outTicks, `${told}. The second middle is open through that take and no longer`).toBeLessThan(read.ticks / 2);
     expect(DRAWN_HEAD_LEAN_M, told).toBe(LEAN_BOUND_BAR_M);
     expect(DRAWN_HEAD_ASK_M, told).toBe(HEAD_REACH_M + DRAWN_HEAD_LEAN_M);
   });

@@ -143,8 +143,23 @@ const ARMS = (name: string, step: number): readonly number[] | null => {
  */
 export const TELL_WORD = "donnie_grins";
 export const TELL = "donnie.action.his-tell.1";
+/**
+ * HIS SWAP OF CARDS AFTER HIS ASK FOR THEM (the register's row donnie.action.swap-cards; the lead's B8356, Dec 16,
+ * 2026: "as actual played performance"; "the old 89.2 mm skip is not acceptable"; "keep the 60 mm bar"). The puppet
+ * has one action for the ask and the swap ("ask for cards"), as long as his ask's performance; where his rest
+ * follows it the file's one swap is drawn first and his rest begins on its last step, as Vince's is
+ * (src/scenes/men/drawn.ts, `Book.thenOf`). His left wrist goes 89.2 mm on the file's steps 9 and 10 (its way
+ * home from his cards; every other step of either wrist is 57 mm or less: tests/men.wriststeps.test.ts reads the
+ * file), so those two are drawn in two halves each (`Book.halvesOf`): 27 drawn steps for the file's 25. No tick
+ * of the game moves and the puppet writes nothing more. tests/men.donnieswap.test.ts holds it.
+ */
+const ASK = "donnie.action.ask-for-cards.";
+export const SWAP = "donnie.action.swap-cards.1";
+export const SWAP_HALVES: readonly number[] = [9, 10];
 export const BOOK: Book = {
   home: HOME_PERFORMANCE,
+  thenOf: (name) => (name.startsWith(ASK) && CLIP_STEPS[SWAP] !== undefined ? SWAP : null),
+  halvesOf: (name) => (name === SWAP ? SWAP_HALVES : null),
   // HIS TELL (the register's row donnie.action.his-tell; the lead's B8028): the puppet has no action for it. It is
   // drawn once a showing of the word, inside his rest (src/scenes/men/drawn.ts, `Book.tell`).
   ...(CLIP_STEPS[TELL] !== undefined ? { tell: { word: TELL_WORD, plays: TELL } } : {}),

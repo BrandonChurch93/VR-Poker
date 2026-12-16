@@ -11,12 +11,15 @@ import { STORAGE_KEY, loadMemory, saveMemory, type Store } from "../src/core/sto
 import { makeSystems } from "../src/core/systems";
 import { SYSTEM_ORDER } from "../src/core/world";
 import { runNight } from "../src/game/night";
+import { paceSeconds } from "../src/game/gaps";
 import { playerHands, tablePort } from "../src/hands";
 import { autoplayHands } from "../src/hands/player-script";
 import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
+import { soundingSpanOf } from "../src/sound/book";
+import { sirenHands } from "../src/scenes/room/street";
 import { firstNightMemory, writeMemory } from "../src/talk";
+import { talkForANight } from "../src/talk/adapter";
 import { LINE } from "../src/talk/data";
-import { nightHook } from "../src/talk/hook";
 
 const text = (v: unknown) => JSON.stringify(v);
 /** A test that steps a whole night, or to a late preset, only counts ticks and waits on nothing. With the real
@@ -158,18 +161,35 @@ describe("the engine", () => {
 
   it("plays the night on paper, happening for happening, with the real talk joined", () => {
     const manifestSeconds = lineSecondsFrom(readManifest(JSON.parse(readFileSync(resolve(__dirname, "../public/audio/manifest.json"), "utf8"))).manifest);
-    for (const seed of [2, 3]) {
-      const { engine, set } = night(seed);
-      let ticks = 0;
-      while (!engine.world.game.over && ticks++ < 400000) engine.step(1);
-      expect(engine.world.game.over).toBe(true);
-      const paper = runNight({ seed, hook: nightHook(seed) })
+    const paperWithSirens = (seed: number) => {
+      const due = sirenHands(seed, config.game.phases);
+      const inner = talkForANight({ seed, soundingSpan: soundingSpanOf });
+      return runNight({
+        seed,
+        hook: {
+          ...inner,
+          tell: (e, v) => {
+            const out = inner.tell(e, v);
+            if (e.kind === "hand_started" && due.includes(e.hand)) inner.sirenDue();
+            return out;
+          },
+        },
+      })
         .events.filter((e) => e.kind !== "reader_cards")
         .map((e) => {
           const { readerWhy: _why, ...rest } = e as typeof e & { readerWhy?: unknown };
           return rest;
         });
-      expect(text(set.game.night()!.events)).toBe(text(paper));
+    };
+    const stripTick = (e: Record<string, unknown>) => {
+      const c = structuredClone(e);
+      delete c.tick;
+      if (c.line && typeof c.line === "object") delete (c.line as Record<string, unknown>).startTick;
+      return c;
+    };
+
+    for (const seed of [2, 3]) {
+      const paper = paperWithSirens(seed);
       const paperSaid = paper.filter((e) => e.kind === "line_said");
       // B679 (2) / B922 (1): wordless cue/sound rows with neither play id nor sound_id in the shipped list are not said.
       const unshippedWordless = paperSaid.filter((e) => {
@@ -178,6 +198,90 @@ describe("the engine", () => {
         if (!row || (row.kind !== "cue" && row.kind !== "sound")) return false;
         return manifestSeconds(row.id) === undefined && (!row.sound_id || manifestSeconds(row.sound_id) === undefined);
       }).length;
+
+      // 1. Without men (abstract clock, with the room's street sirens): exact tick-for-tick, byte-for-byte parity.
+      const setNoMen = makeSystems();
+      const engNoMen = createEngine({
+        seed,
+        mode: "capture",
+        preset: "night.first",
+        config,
+        systems: setNoMen.systems.filter((s) => s.slot !== "men"),
+        autoplay: true,
+      });
+      let ticksNoMen = 0;
+      while (!engNoMen.world.game.over && ticksNoMen++ < 400000) engNoMen.step(1);
+      expect(engNoMen.world.game.over).toBe(true);
+      expect(text(setNoMen.game.night()!.events)).toBe(text(paper));
+      expect(engNoMen.world.talk.said).toBe(paperSaid.length - unshippedWordless);
+
+      // 2. With real men (Sal's physical potPush holds): identical happening order, poker outcomes, and spoken
+      //    lines, AND every single tick offset (including line.startTick) accounted for causally to the exact tick
+      //    by world.men.Sal.busyUntil observed between pot_pushed and hand_ended (zero unexplained drift).
+      const { engine, set } = night(seed);
+      const potHolds = new Map<number, { potTick: number; busyUntil: number }>();
+      let openHand = -1;
+      let ticks = 0;
+      while (!engine.world.game.over && ticks++ < 400000) {
+        engine.step(1);
+        for (const e of engine.world.game.happenings) {
+          if (e.kind === "pot_pushed") {
+            openHand = e.hand;
+            potHolds.set(e.hand, { potTick: e.tick, busyUntil: engine.world.men.Sal.busyUntil ?? -1 });
+          }
+          if (e.kind === "hand_ended" && e.hand === openHand) openHand = -1;
+        }
+        if (openHand >= 0) {
+          const rec = potHolds.get(openHand)!;
+          const bu = engine.world.men.Sal.busyUntil ?? -1;
+          if (bu > rec.busyUntil) rec.busyUntil = bu;
+        }
+      }
+      expect(engine.world.game.over).toBe(true);
+      const actual = set.game.night()!.events;
+      expect(actual.length).toBe(paper.length);
+      expect(text(actual.map((e) => stripTick(e as unknown as Record<string, unknown>)))).toBe(
+        text(paper.map((e) => stripTick(e as unknown as Record<string, unknown>))),
+      );
+      const gatherCardsTicks = Math.round(paceSeconds.gatherCards * config.clock.tickHz);
+      const expectedHoldHands = new Set<number>();
+      for (const [hand, h] of potHolds) {
+        if (h.busyUntil > h.potTick + gatherCardsTicks) expectedHoldHands.add(hand);
+      }
+      const matchedHoldHands = new Set<number>();
+      let prevDelta = 0;
+      let lastHandEndDelta = 0;
+      let lastLineDelta = 0;
+      for (let i = 0; i < actual.length; i++) {
+        const a = actual[i];
+        const p = paper[i];
+        if (a.kind === "line_said") {
+          expect((a as { line: { startTick: number } }).line.startTick).toBe(a.tick);
+        }
+        const delta = a.tick - p.tick;
+        if (delta !== prevDelta) {
+          const stepDelta = delta - prevDelta;
+          if (a.kind === "hand_ended" || a.kind === "tell_stops") {
+            const h = potHolds.get(a.hand);
+            const causalHold = h && h.busyUntil > h.potTick + gatherCardsTicks ? h.busyUntil - (h.potTick + gatherCardsTicks) : 0;
+            expect(stepDelta).toBe(causalHold);
+            if (causalHold > 0) matchedHoldHands.add(a.hand);
+          } else if (a.kind === "line_said") {
+            // Exact voice-overlap start tick: either the prior line's voice cadence (p.tick + lastLineDelta)
+            // or the triggering event's tick (actual[i - 1].tick), whichever is later.
+            expect(a.tick).toBe(Math.max(actual[i - 1].tick, p.tick + lastLineDelta));
+          } else if (a.kind === "hand_started" && actual[i - 1]?.kind === "line_said") {
+            // After an overlapping voice-timed line between hand_ended and hand_started, hand_started restores the exact hand_ended offset.
+            expect(delta).toBe(lastHandEndDelta);
+          } else {
+            expect.fail(`Unexplained tick drift at idx=${i} (${a.kind}, hand ${a.hand}): stepDelta=${stepDelta}`);
+          }
+          prevDelta = delta;
+        }
+        if (a.kind === "hand_ended") lastHandEndDelta = delta;
+        if (a.kind === "line_said") lastLineDelta = delta;
+      }
+      expect([...matchedHoldHands].sort((a, b) => a - b)).toEqual([...expectedHoldHands].sort((a, b) => a - b));
       expect(engine.world.talk.said).toBe(paperSaid.length - unshippedWordless);
     }
   }, LONG);

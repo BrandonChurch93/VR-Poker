@@ -369,12 +369,36 @@ export const closeLimitsHeld = (side: HandSide, held: Pose, shape: Pick<ThingSha
   const most = Math.max(0.3, ...found.slice(1).filter((c) => c >= 0));
   return [found[0]! >= 0 ? found[0]! : 0.6, ...found.slice(1).map((c) => (c >= 0 ? c : most))] as FiveFingers;
 };
+/** A card that is read, as the plate it is: its across, its thickness and its deep, as the table says them. */
+const readPlate = (shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flatHalf">): BodyShape => ({ kind: shape.kind, radius: shape.radius, halfHeight: shape.halfHeight, flat: true, boxHalf: [shape.flatHalf![0], shape.halfHeight, shape.flatHalf![1]] });
+/**
+ * How far each finger may close on a card that is read while it comes into its hold (system.ts): the curl nearest
+ * the hold's own at which its whole skin is no more than READ_CARD_SKIN_M in the card's own plate where the card is now.
+ */
+export const closeOnReadCard = (side: HandSide, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flatHalf">, upTo: FiveFingers): FiveFingers => {
+  const plate = readPlate(shape);
+  return upTo.map((most, f) => {
+    for (let n = READ_CARD_STEPS; n > 0; n--) {
+      const c = (most * n) / READ_CARD_STEPS;
+      if (fingerDepthInBody(side, f, c, held, plate) <= READ_CARD_SKIN_M) return c;
+    }
+    return 0;
+  }) as FiveFingers;
+};
+const READ_CARD_SKIN_M = 0.002;
+const READ_CARD_STEPS = 24;
 /** How deep, metres, the hand's skin is in a held thing where it is in the hand now (0 or less: clear): the fingers' whole length for an authored grip, the fingertips for a generic one. */
 export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat" | "boxHalf" | "flatHalf">, wrapped = true, around = 1): number => {
   if (flatCoreHolds(side, shape)) return Math.max(...curl.map((c, f) => fingerDepthInFlat(side, f, c, held, shape)));
   if (wrapped && isWrapped(shape)) return Math.max(...curl.map((c, f) => fingerDepthInRound(side, f, c, held, shape.radius, shape.halfHeight, around)));
   if (isPadded(shape)) return Math.max(...curl.map((c, f) => fingerDepthInPadded(side, f, c, held, shape)));
   if (isFistOutlined(shape) || isPinchOutlined(shape)) return Math.max(...curl.map((c, f) => fingerDepthInBody(side, f, c, held, shape)));
+  // A CARD THAT IS READ IN THE HAND IS MEASURED AS ITS OWN PLATE AT ITS OWN TURN (the lead's B8045; Dec 16, 2026).
+  // It stands by its near edge, tipped off the fingers (READ_CARD_HOLDS). The measure below reads the five tips
+  // against a round plate lying level in the hand at the card's middle, whatever its turn. Here: the whole skin of
+  // every finger against the card's own box (its across, thickness and deep as the table says them) at the turn it
+  // has in the hand.
+  if (shape.flat && shape.flatHalf !== undefined && shape.kind in READ_CARD_HOLDS) return Math.max(...curl.map((c, f) => fingerDepthInBody(side, f, c, held, readPlate(shape))));
   const tips = [thumbChain(side, curl[0])[3]!, ...[1, 2, 3, 4].map((f) => fingerChain(side, f, curl[f]!)[3]!)];
   return Math.max(...tips.map((tip) => depthInThing(tip, held.p, gripBody(shape))));
 };
@@ -540,6 +564,26 @@ export const fistOn = (side: HandSide, shape: BodyShape, q: Quat): { thingInHand
   const e = 1e-5;
   const g = norm([outsideBody([d[0] + e, d[1], d[2]], shape) - far, outsideBody([d[0], d[1] + e, d[2]], shape) - far, outsideBody([d[0], d[1], d[2] + e], shape) - far]);
   return { thingInHand: held, curl, thumbSeat: add(held.p, rot(q, sub(d, scale(g, far)))) };
+};
+
+// ---- a thing that is aimed: the hairspray, the extinguisher ----
+// THE NOZZLE IS AWAY FROM THE FOREARM (the lead's B8377, B8382, B8385; Dec 16, 2026). The shop's stream leaves these
+// two along the thing's own +z (src/shop/things.ts, WORKING_END; src/shop/stream.ts). The fist keeps the turn a
+// thing was taken at: MEASURED before this (night.later, seed 1987, the made-up player's left hand, the thing as Sal
+// serves it): the nozzle [0.48, 0.13, 0.87] in the hand's own axes, back along the forearm, so that no wrist could
+// aim it at a man. Now an aimed thing comes, about its own up and by the least turn, to where its nozzle is as near
+// the fingers' way (the hand's -z) as that turning brings it. Both are rounds about their own up (the port says no
+// box of them), so the turn moves nothing of their outline and the fist's curls are the same at every tick of it.
+// A TRUE GENERIC FALLBACK, recorded: neither is a core grip; the hand is on the thing's top as on any tall thing.
+/** The kinds whose nozzle the fist turns away from the forearm. */
+export const AIMED_KINDS: readonly string[] = ["hairspray", "extinguisher"];
+export const isAimed = (shape: Pick<ThingShape, "kind">): boolean => AIMED_KINDS.includes(shape.kind);
+/** The turn, in the hand's frame, an aimed thing taken at the turn `q` comes to: turned about its own up until its +z is nearest the hand's -z. */
+export const aimedTurn = (q: Quat): Quat => {
+  const ex = rot(q, [1, 0, 0]);
+  const ez = rot(q, [0, 0, 1]);
+  if (Math.hypot(ex[2], ez[2]) < 1e-9) return q;
+  return qMul(q, qAxis([0, 1, 0], Math.atan2(-ex[2], -ez[2])));
 };
 
 // ---- the generic pinch on the thing's own outline: a thing that is not flat ----

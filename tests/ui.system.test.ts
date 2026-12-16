@@ -70,6 +70,10 @@ describe("the ui system", () => {
     expect(world.ui.screen).toBe("seated");
     world.game.view = { nightOver: true, seats: { You: { cards: [] } } } as unknown as World["game"]["view"];
     step(world, 2);
+    // B8456: stays "seated" while farewell/bust lines drain before world.game.over.
+    expect(world.ui.screen).toBe("seated");
+    world.game.over = true;
+    step(world, 3);
     expect(world.ui.screen).toBe("over");
   });
 

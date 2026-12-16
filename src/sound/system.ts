@@ -28,9 +28,12 @@ import type { GameEvent } from "../game/events";
 import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
+import { TELL_ACTION, TELL_PERFORMANCE, tellShowedAt, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
+import puffSteps from "../scenes/sal/built/puff.json";
+import { config as showcase } from "../core/config";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
-import { HAND_KNOCK, handKnockHeard, stepActivities, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
+import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
@@ -224,6 +227,11 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
       return { id: "money.rake", source: "table", force: TUNING.plainForce };
     case "keys_staked":
       return { id: "keys.drop", source: "seat:You", force: TUNING.plainForce };
+    // A man puts his stacks in the middle against the keys: the table pushes them to the pot as a call
+    // (src/scenes/table/index.ts, `kind: "call"`). "A banded stack pushed over the line: bet, call or raise".
+    // Silent until Dec 16, 2026 (the lead's B8433).
+    case "keys_matched":
+      return { id: "money.push", source: `seat:${e.man}`, force: money(e.stacks) };
     default:
       return null;
   }
@@ -272,6 +280,8 @@ const stepGame = (world: World, ctx: Ctx) => {
     // The player's knock that the game takes as his move already sounded where his knuckles landed (HAND_KNOCK,
     // src/sound/things.ts): one knock, one sound. A move with no hand in it (a key, a script) sounds here as before.
     if (s && s.id === HAND_KNOCK.id && s.source === "seat:You" && handKnockHeard(world, ctx.clock.tickHz)) continue;
+    // The keys the player's own hand laid past the line already sounded where and when they came down (KEYS_HAND).
+    if (s && e.kind === "keys_staked" && s.id === KEYS_HAND.down && keysDownHeard(world, ctx.clock.tickHz)) continue;
     if (s) sounding(world, ctx, s);
   }
   stepShuffle(world, ctx);
@@ -294,6 +304,16 @@ export interface MarkSound {
   at?: number;
   /** The one man whose action it is, where the sound is of his own things (his cloth). Left out: any man. */
   man?: "Sal" | "Vince" | "Donnie";
+  /** Only this way of the action (the men's `variant` of the run). Left out: every way. */
+  variant?: number;
+  /** Only the n-th mark of this name in one run of the action, 0 the first (a piece that already holds both raps). Left out: every mark. */
+  nth?: number;
+  /** Or a step of the body's own performance: this many puppet steps after the action's first tick (the built body
+   *  plays one step of its file each puppet step, src/scenes/sal/built/played.ts, `performanceAt`). */
+  step?: number;
+  /** Of a row at a point or a step. true: only a run begun with Sal's tell showing (his body then plays the tell's performance, not the variant's:
+   *  `tellShowedAt` of the same file, read and not copied). false: only a run begun without it. Left out: either. */
+  tell?: boolean;
   /** The row of sound/sounds.json played once on each such mark. Not on the list: asked for, and silent. */
   id: string;
   /** How hard each mark of one run of the action sounds, 0 to 1, in the order of its marks. A mark the list
@@ -303,6 +323,17 @@ export interface MarkSound {
    *  on the tick a stack leaves the player's pile (the cues `money.fine` and `money.price`, src/sound/things.ts). */
   unlessOwedKept?: true;
 }
+/** Ticks of one puppet step by the config (the men's state and the body's pose change on a puppet step alone). */
+export const STEP_TICKS = Math.max(1, Math.round(showcase.clock.tickHz / showcase.clock.puppetStepHz));
+const PUFFS = (puffSteps as { performances: Record<string, { steps: number; knots: number[][] }> }).performances;
+/**
+ * The steps of a performance of Sal's on which he draws on the cigar AGAIN: a knot of its puff under 1 whose next
+ * knot is 1, the first knot left out (the first draw is the row at 0.05 below). Read from src/scenes/sal/built/puff.json,
+ * which `npm run sal:built` makes from the body's record: the ember and the cheeks are drawn from the same knots, so
+ * the tobacco is heard where it is seen to burn. A performance the file does not hold: none.
+ */
+export const laterDrawsOf = (name: string): number[] =>
+  (Object.prototype.hasOwnProperty.call(PUFFS, name) ? PUFFS[name]!.knots : []).filter((kn, i, all) => i > 0 && kn[1]! < 1 && all[i + 1]?.[1] === 1).map((kn) => kn[0]!);
 /** True where the table keeps what the player owes a man (its `owed` rows, read by name: an older table has none). */
 export const owedKept = (world: Readonly<World>): boolean => Array.isArray((world.things as { owed?: unknown } | undefined)?.owed);
 /**
@@ -366,10 +397,34 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // the right hand down by his cards: its key at 0.35 carries the mark `knock` ("forward, a slap on the felt"); the
   // other two variants carry no mark and stay silent. The list: table.slap, "a man laughs and hits the table".
   { action: "laugh", mark: "knock", id: "table.slap" },
+  // FIVE MORE, Dec 16, 2026 (the lead's B8428 and B8433: a shipped sound for a trigger nothing answers, where it truly
+  // fits; the sound builder's call on each). MEASURED silent in whole nights of seeds 2 and 5 before this.
+  // "take stacks back": a man takes back the stacks nobody called (`grab` at the line). "A stack picked up".
+  { action: "take stacks back", mark: "grab", id: "money.handle" },
+  // "break a roll": the dealer takes the player's roll (`grab`) and makes stacks of it. "A stack picked up, counted".
+  { action: "break a roll", mark: "grab", id: "money.handle" },
+  // "nudge": the dealer's hand comes down by the pot twice (two keys marked `knock`) when the player keeps him
+  // waiting. "The player's or a man's knuckles", "two knuckles rapping twice": the piece holds both raps, so the first
+  // mark alone starts it.
+  { action: "nudge", mark: "knock", nth: 0, id: "table.knock" },
+  // "call the ante", its second way alone (src/scenes/sal/built/played.ts, ANTE_HOW: "raps his knuckles twice and
+  // opens his palm"; the other two pat the felt or point round the table and stay silent). The same knuckles.
+  { action: "call the ante", mark: "knock", variant: 1, id: "table.knock" },
+  // "shoot his cuffs" (1.6 s; Vince's business alone): his right hand is at his left cuff at the key 0.25 and pulls
+  // it to 0.4. "Vince moves", "an old leather jacket creaking softly at the elbow".
+  { action: "shoot his cuffs", at: 0.25, id: "cloth.leather", man: "Vince" },
+  // THE CIGAR DRAWN ON AGAIN, Dec 16, 2026 (the lead's B8433: the F1 rows with no recording, where a shipped sound
+  // of a thing is the thing). Script F1.13, Sal: "three quick puffs", "his tell when he bluffs"; F1.12: "one slow puff
+  // and a long breath out". The breath is his voice and has no file; the tobacco is cigar.draw ("the breath is his
+  // voice; this is the tobacco"). Until now one draw sounded in every puff, the tell's four quick ones too, so the
+  // tell was seen and not heard. Each later draw of the performance his body plays now starts the row again:
+  // his third way (two slow puffs) once more, his tell three times more. Each piece plays whole; they overlap.
+  ...(VARIANT_PERFORMANCES[TELL_ACTION] ?? []).flatMap((name, variant) => laterDrawsOf(name).map((step): MarkSound => ({ action: TELL_ACTION, step, variant, tell: false, id: "cigar.draw", man: "Sal" }))),
+  ...laterDrawsOf(TELL_PERFORMANCE).map((step): MarkSound => ({ action: TELL_ACTION, step, tell: true, id: "cigar.draw", man: "Sal" })),
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
-export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[] = MARK_SOUNDS): { id: string; source: string; force: number }[] => {
+export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[] = MARK_SOUNDS, k: number = STEP_TICKS): { id: string; source: string; force: number }[] => {
   const out: { id: string; source: string; force: number }[] = [];
   if (!table.length) return out;
   const kept = owedKept(world);
@@ -377,19 +432,26 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
     // A row at a point of the action: the tick is counted as the men's engine counts a key's (marksOf of the men's api).
     const now = world.men[man];
     if (now.action !== "idle") {
+      // Whether this run began with the tell showing and the body holds the tell's performance: asked once, of a row that asks.
+      let told: boolean | undefined;
       for (const row of table) {
-        if (row.at === undefined || row.action !== now.action || (row.man && row.man !== man) || (row.unlessOwedKept && kept)) continue;
-        if (world.tick === now.actionSince + Math.round(row.at * (now.actionUntil - now.actionSince))) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[0] ?? TUNING.plainForce });
+        if ((row.at === undefined && row.step === undefined) || row.action !== now.action || (row.man && row.man !== man) || (row.unlessOwedKept && kept) || (row.variant !== undefined && row.variant !== now.variant)) continue;
+        if (row.tell !== undefined) {
+          told ??= man === "Sal" && now.action === TELL_ACTION && laterDrawsOf(TELL_PERFORMANCE).length > 0 && tellShowedAt(now, now.actionSince);
+          if (row.tell !== told) continue;
+        }
+        const due = row.step !== undefined ? now.actionSince + row.step * k : now.actionSince + Math.round(row.at! * (now.actionUntil - now.actionSince));
+        if (world.tick === due && (row.step === undefined || due < now.actionUntil)) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[0] ?? TUNING.plainForce });
       }
     }
     const marks = actionMarks(world, man);
     if (!marks.length) continue;
     for (const row of table) {
-      if (row.mark === undefined || (row.man && row.man !== man) || (row.unlessOwedKept && kept)) continue;
+      if (row.mark === undefined || (row.man && row.man !== man) || (row.unlessOwedKept && kept) || (row.variant !== undefined && row.variant !== now.variant)) continue;
       // The n-th mark of this name in the action takes the n-th level of the list.
       const same = marks.filter((m) => m.action === row.action && m.mark === row.mark);
       same.forEach((m, n) => {
-        if (m.tick === world.tick) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[n] ?? TUNING.plainForce });
+        if (m.tick === world.tick && (row.nth === undefined || row.nth === n)) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[n] ?? TUNING.plainForce });
       });
     }
   }
@@ -397,7 +459,7 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
 };
 
 const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
-  for (const s of soundsOfMarks(world, table)) sounding(world, ctx, s);
+  for (const s of soundsOfMarks(world, table, ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : STEP_TICKS)) sounding(world, ctx, s);
 };
 
 export interface SoundSystemOptions {

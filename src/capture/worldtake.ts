@@ -56,6 +56,8 @@ export interface StartedNight {
   notes: string[];
   /** Gives the night its inputs. In a night played by hands these are the inputs while autoplay is off. */
   setSource(source: InputSource): void;
+  /** A night played by hands: the source the engine reads (the made-up player's hands while autoplay is on, the given source while it is off), so a take's tool can pass each tick's inputs through the game's own lean. Null in a night played by name. Nothing in the game reads it. */
+  handsSource: InputSource | null;
   /** The two wrists of the ticks just before the world's own, the nearest first, kept as the night steps from the preset's start (FrameInfo.wristsBefore). */
   wristsBefore(): WristsAt[];
 }
@@ -138,7 +140,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
     }
     kept = keepWrists();
     kept.note(engine.world);
-    return { engine, set, reached, setSource, wristsBefore: () => kept.before(engine.world) };
+    return { engine, set, reached, setSource, handsSource: byHands, wristsBefore: () => kept.before(engine.world) };
   };
 
   let seed = forTake?.ownSeed && preset.seed !== undefined ? preset.seed : (o.seed ?? preset.seed ?? config.seed);
@@ -150,7 +152,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
     made = make(seed);
   }
   if (!made.reached) notes.push(`VR Poker: the night of seed ${seed} never comes to ${name}; it stands at the night's end.`);
-  const { engine, set, setSource, wristsBefore } = made;
+  const { engine, set, setSource, handsSource, wristsBefore } = made;
   engine.world.hands.autoplay = autoplay;
   const startTick = engine.world.tick;
   if (o.line && !set.talk.say(engine.world, engine.ctx, o.line)) notes.push(`VR Poker: line=${o.line} is no row of script/lines.json that a man says; no line is played.`);
@@ -173,7 +175,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
       },
     });
   } else setSource(scripted);
-  return { engine, set, preset: name, seed, startTick, autoplay, notes, setSource, wristsBefore };
+  return { engine, set, preset: name, seed, startTick, autoplay, notes, setSource, handsSource, wristsBefore };
 };
 
 // ---- the take ----

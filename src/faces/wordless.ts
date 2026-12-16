@@ -42,8 +42,17 @@
 // ticks: F1.18 17 of 30, F1.19 3 of 3, F1.08 5 of 10, F1.25 7 of 16, F1.22 11 of 48 (21 by 240); the drinks
 // at 117, 329, 415 and 791. So those windows are 2.2 s, Vince's sigh 3 s and a drink 6.5 s. NEVER QUIET IN
 // TIME, and left so: F1.16 (Sal says the award, A7, as he pushes: 0 of 78 by 150, and his push is 136 ticks
-// long), F1.06 (0 of 43 by 150, 4 by 180: the award and the laughs follow a showdown) and F1.24 (0 of 3 by
-// 500). These three stay keyed and are honestly not heard on those nights.
+// long) and F1.06 (0 of 43 by 150, 4 by 180: the award and the laughs follow a showdown). These two stay keyed
+// and are honestly not heard on those nights.
+// F1.24, THE FIRST ALL IN (the lead's B8351, Dec 16, 2026, 2:10 AM MT: "justified windows of silence on the
+// same incident"). The first all in of a night is answered at once by Sal's call of the move and by Donnie's
+// B5.07 (B5.m03, once a night), then the hand is played out: MEASURED night.first seed 5, all in on 31,695,
+// lines live from +12 to +588 with gaps of 60 ticks or less (97 are needed: the settle 51 and the sound 46).
+// So the want is kept for the hand it is about, 15 s at most, and goes when that hand's pot ends (`hand`): the
+// huh is made in the first quiet of that same hand, never in the next. On seed 5 a made-up player who plays
+// straight on gets none (the pot ends on +893 with no gap); the same night with his cards held 300 ticks at
+// the show, as a person looks at them, has it on 32,332 (+637, 10.6 s), whole, 46 ticks. Seed 4, a player who
+// raises every time: all in on 107,356, heard +644 to +690. Seeds 7, 8 and 11 played straight on: not heard.
 //
 // THE EXACT HOLDS (the lead's rulings of Dec 16, 2026, 12:00 AM and 12:15 AM MT, B8262; `dueBefore`, below).
 // What is already due is read, never run and never guessed: `nextLineTick` (src/talk/system.ts: a line of the
@@ -70,7 +79,19 @@
 // F1.26 ON A REAL PATH (night.first seed 4, hand 2: the player wins with ace high, everyone folded, and shows
 // at tick 13,085): Donnie's fold line is live to 13,272, then Sal's A7.14, then the script's own answer to a
 // shown bluff (B13.m01: Sal, Donnie) to 13,761, then B2.m01 from that same tick. No quiet for 960 ticks: the
-// row is keyed and is not heard. A pair shown (seed 6, hand 3) names no row.
+// row is keyed and is not heard. A pair shown (seed 6, hand 3) names no row. MEASURED AGAIN for the lead's
+// B8351 (Dec 16, 2026): shown 30, 250, 450, 520, 580 and 640 ticks after the pot, the answer is each time
+// B13.01 (Sal, 144 ticks) then B13.02 (Donnie, 182) then the next hand's deal; the longest quiet before that
+// booked step is 65 ticks and 86 are needed (the settle 51, the sound 35); a show 700 after is refused
+// (not_now). B13.m01 is said once a night, so a SECOND shown bluff may be met by quiet. HEARD SO (the lead's
+// B8379, MEASURED Dec 16, 2026, 2:40 AM MT, night.first seed 34, a scripted player of legal moves who bets
+// where every man in holds less than a pair; tests/faces.wordless.test.ts): he wins three pots so (30,764,
+// 49,972, 79,037), keeps the first face down, shows the second on 50,393 (the men's answer follows) and the
+// third on 79,458: the table is quiet and Vince scoffs whole, 79,509 to 79,544, the next hand on 79,613. All
+// three shown: the second (50,413) falls under a story (D2.80 live, D2.81 inside the settle) and is not
+// heard; the scoff comes after the third (79,301 to 79,336). Seeds 1 to 36: one such pot on 10 nights, two on
+// seed 20, three on seed 34. The window stays 1.5 s, unstretched: a scoff later than the men's own answer to
+// the cards would be about nothing.
 //
 // CUT SHORT FOR SPEECH NOBODY HAD BOOKED (the lead's B8331, Dec 16, 2026: "distinguish scheduled future lines vs
 // surprise input; cut short on speech as necessary"). The holds above keep a sound off everything that IS booked
@@ -146,7 +167,7 @@ export const ROWS: readonly WordlessRow[] = [
   { id: "F1.20", man: "Vince", text: "\"mm\", agreeing", seconds: 0.86, on: "drink_poured_for Vince", withinSeconds: 6.5, most: 2 },
   { id: "F1.22", man: "Vince", text: "a short sigh", seconds: 0.9, on: "move: Vince folds", withinSeconds: 6.5, most: 2, hand: true },
   { id: "F1.23", man: "Vince", text: "a quiet \"tsk\"", seconds: 0.61, on: "move_refused, not out of turn", withinSeconds: 1, most: 2 },
-  { id: "F1.24", man: "Vince", text: "a low \"huh\", surprised", seconds: 0.77, on: "player_all_in, the first of the night", withinSeconds: 2.2, most: 1 },
+  { id: "F1.24", man: "Vince", text: "a low \"huh\", surprised", seconds: 0.77, on: "player_all_in, the first of the night", withinSeconds: 15, most: 1, hand: true },
   { id: "F1.25", man: "Vince", text: "clearing his throat, once", seconds: 0.9, on: "move_refused: out of turn (a warning)", withinSeconds: 2.2, most: 1 },
   { id: "F1.26", man: "Vince", text: "a dry scoff", seconds: 0.59, on: "player_showed_after_win with less than a pair", withinSeconds: 1.5, most: 2 },
   { id: "F1.27", man: "Vince", text: "a long slow breath out", seconds: 0.86, on: "the first line of a longer story Donnie tells starts, its moment with no cue of this sound (D2.m02)", withinSeconds: 1, most: 1, under: true },
@@ -204,7 +225,7 @@ export const storyStartOf = (l: Readonly<SpokenLine>, me: ManName): string | nul
 interface Live { id: string; startTick: number; endTick: number }
 /** What kept a want from starting on a tick the table was quiet on: see THE EXACT HOLDS in the header. */
 export type HeldBy = "line" | "step" | "nudge" | "happening";
-interface Want { id: string; from: number; until: number; underUntil?: number; held?: HeldBy[] }
+interface Want { id: string; from: number; until: number; underUntil?: number; held?: HeldBy[]; /** The want about the hand that the story's want took the place of: his again when the breath is made or dropped. */ behind?: Want }
 interface Mans { live: Live | null; want: Want | null; lastStart: number | null }
 interface Night { men: Record<ManName, Mans>; made: Map<string, number>; out: boolean; log: { id: string; man: ManName; tick: number; endTick: number }[]; nightAt: number; voiceAt: number; held: { id: string; man: ManName; tick: number; by: HeldBy; dueTick: number }[]; cut: { id: string; man: ManName; tick: number; lineTick: number | null }[] }
 
@@ -312,9 +333,12 @@ export const hisRow = (world: World, me: ManName, T: number, ctx: Ctx, talks: Sp
   const mine = night.men[me];
   if (mine.live && T >= mine.live.endTick) mine.live = null;
   // What he wanted and its window has passed (he was talking, or the table was): dropped.
-  if (mine.want && T > mine.want.until) mine.want = null;
+  while (mine.want && T > mine.want.until) mine.want = mine.want.behind ?? null;
   // A want about the hand being played goes with that hand's pot.
-  if (mine.want && ROW.get(mine.want.id)?.hand && world.game.happenings.some((e) => e.kind === "pot_ended")) mine.want = null;
+  if (mine.want && world.game.happenings.some((e) => e.kind === "pot_ended")) {
+    if (mine.want.behind && ROW.get(mine.want.behind.id)?.hand) delete mine.want.behind;
+    if (ROW.get(mine.want.id)?.hand) mine.want = mine.want.behind ?? null;
+  }
   // A line of the talk takes his mouth: the sound he was making stops for it. What he wants is kept for its window.
   if (talks && mine.live) {
     addSound(world, { id: mine.live.id, kind: "line", action: "stop", key: keyOf(me), gain: 0, fadeTicks: ticksOf(CUT_FADE_SECONDS, ctx) });
@@ -343,16 +367,18 @@ export const hisRow = (world: World, me: ManName, T: number, ctx: Ctx, talks: Sp
   }
   // The kid has started a story (F1.27): the line the talk started on the step before this one. A want for a gap
   // whose window is over before that line ends can no longer start (the table is not quiet while the line is
-  // live), so the story's want takes its place: MEASURED on the lead's play tree, night.first seed 3, the player
+  // live), so the story's want takes its place; one that outlives the line (a want about the hand) waits behind
+  // it and is his again once the breath is made or its want has passed: MEASURED on the lead's play tree, night.first seed 3, the player
   // went all in on 87,843, Vince's want of F1.24 was open to 88,027, Donnie's D2.29 ran 87,975 to 88,251, and
   // the breath under it was never wanted.
   if (!mine.live && mine.want?.underUntil === undefined) {
     for (const l of world.talk.started) {
       const id = storyStartOf(l, me);
       if (!id) continue;
-      if (mine.want && mine.want.until > l.endTick) break;
+      // A want that outlives the story's first line (one about the hand: F1.24) waits behind the breath.
+      const behind = mine.want && mine.want.until > l.endTick ? mine.want : undefined;
       const from = T + ticksOf(UNDER_SECONDS, ctx);
-      mine.want = { id, from, until: from + ticksOf(ROW.get(id)!.withinSeconds, ctx), underUntil: l.endTick };
+      mine.want = { id, from, until: from + ticksOf(ROW.get(id)!.withinSeconds, ctx), underUntil: l.endTick, ...(behind ? { behind } : {}) };
       break;
     }
   }
@@ -402,7 +428,7 @@ export const hisRow = (world: World, me: ManName, T: number, ctx: Ctx, talks: Sp
     }
     const spaced = mine.lastStart === null || T - mine.lastStart >= ticksOf(SPACING_SECONDS, ctx);
     if (quiet && spaced && bodyFree(world, me, T, ticks, ctx) && (night.made.get(row.id) ?? 0) < row.most && hasLineFile(world, row.id)) {
-      mine.want = null;
+      mine.want = want.behind ?? null;
       mine.live = { id: row.id, startTick: T, endTick: T + ticks };
       mine.lastStart = T;
       night.made.set(row.id, (night.made.get(row.id) ?? 0) + 1);

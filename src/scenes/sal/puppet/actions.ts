@@ -4,6 +4,7 @@
 // STAND-INS, every one: only what a man does, to what, and how long it takes are real. The lengths are
 // shares of the game's own pace (src/game/gaps.ts), so each action ends inside the time the game gives it.
 import { madeUpPlayer, paceSeconds as P } from "../../../game/gaps";
+import { DRAW_SELF, DRAW_TO, drawVariant } from "../draw";
 import type { Character } from "./character";
 // The seconds of the performances of a man's built body, by action and variant: a committed table that
 // `npm run sal:played` writes from the body's record (never the built file at run time; the lead, B191).
@@ -368,6 +369,8 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
     // The last draw of a hand that Sal is out of is followed by the betting, not by another draw: the shorter of the two waits.
     seconds: fixed(Math.min(low(P.manDraw), low(P.beforeBetting)) * 0.9),
     variants: 1,
+    byArgs: DRAW_TO.length,
+    variantOf: (args) => drawVariant(DRAW_TO, args),
     look: "arg0",
     keys: (v, args, ch) => {
       const seat = seatsOf(args)[0] ?? "You";
@@ -386,6 +389,8 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
     kind: "game",
     seconds: fixed(P.beforeBetting * 0.9),
     variants: 1,
+    byArgs: DRAW_SELF.length,
+    variantOf: (args) => drawVariant(DRAW_SELF, args),
     look: "cards",
     keys: (v, args, ch) => {
       const n = countOf(args, 0);

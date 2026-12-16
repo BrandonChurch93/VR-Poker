@@ -152,6 +152,16 @@ export interface Book {
    */
   thenOf?(name: string): string | null;
   /**
+   * THE STEPS OF A PERFORMANCE DRAWN IN TWO HALVES (the lead's B8356, Dec 16, 2026: Donnie's swap of cards "as
+   * actual played performance"; "the old 89.2 mm skip is not acceptable"; "keep the 60 mm bar"): the file's steps,
+   * in rising order, whose way from the step before is longer than a wrist may go in one drawn step. Each is
+   * drawn twice: first half way from the step before it (the going-over's own mix, a half, `Drawn.from`), then
+   * whole. The performance is drawn that many steps longer (`drawnStepsOf`); the file and the game's ticks are
+   * as they were, and it is a function of the tick alone as every step is. Only for a performance nothing of
+   * the game is keyed to by its step (drawn after another's, `thenOf`); null or not there: none.
+   */
+  halvesOf?(name: string): readonly number[] | null;
+  /**
    * HIS TELL IN HIS REST (the register's rows vince.action.his-tell and donnie.action.his-tell; the lead's B8028,
    * Dec 15, 2026). The game puts `word` on his slice while his tell shows (`tells`, `tellSince`, `tellUntil`), and
    * the puppet has no action for it. The performance `plays` is drawn once a showing, as a start of its own inside
@@ -208,8 +218,25 @@ export const plainAt = (book: Book, start: Readonly<StartOf>, tick: number, k: n
   if (name === null) return hold;
   const step = Math.floor((tick - start.since) / k);
   const steps = book.stepsOf(name);
+  const halves = book.halvesOf?.(name) ?? null;
+  if (halves && halves.length > 0) {
+    // (`Book.halvesOf`: the half of the file's step halves[j] is drawn on the drawn step halves[j] + j, the step whole on the next)
+    if (steps !== null && step >= steps + halves.length) return hold;
+    let before = 0;
+    for (let j = 0; j < halves.length; j += 1) {
+      const h = halves[j]!;
+      if (h + j === step && h >= 1) return { name, step: h, as: "PLAYS", from: { name, step: h - 1, as: "PLAYS" }, mix: 0.5 } as Plain;
+      if (h + j < step) before += 1;
+    }
+    return { name, step: step - before, as: "PLAYS" };
+  }
   if (steps !== null && step >= steps) return hold;
   return { name, step, as: "PLAYS" };
+};
+/** The drawn steps of a performance: the file's, and one more for each of its steps drawn in two halves (`Book.halvesOf`). */
+export const drawnStepsOf = (book: Book, name: string): number | null => {
+  const steps = book.stepsOf(name);
+  return steps === null ? null : steps + (book.halvesOf?.(name)?.length ?? 0);
 };
 
 /**
@@ -292,7 +319,7 @@ const goingOver = (book: Book, s0: Readonly<ManState>, k: number, names: Readonl
     const steps = name === null ? null : book.stepsOf(name);
     if (name === null || steps === null || since - prev.since !== steps * k) return null;
     const plays = book.thenOf(name);
-    const more = plays === null ? null : book.stepsOf(plays);
+    const more = plays === null ? null : drawnStepsOf(book, plays);
     return plays === null || more === null || more < 1 ? null : { start: { ...prev, since: since + late, plays }, end: since + late + more * k };
   };
   /**

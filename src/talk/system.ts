@@ -261,7 +261,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
               }
             }
           }
-          const line: SpokenLine = { lineId: playId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, endTick, cutTick: null, momentId: said.moment || null, ...(said.notLoaded ? { notLoaded: true } : {}) };
+          const line: SpokenLine = { lineId: playId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, setOffTick: said.setOffTick, endTick, cutTick: null, momentId: said.moment || null, ...(said.notLoaded ? { notLoaded: true } : {}) };
           t.coming.push(line);
         }
         // Lines whose tick has come start; lines that are over or cut are no longer being said.

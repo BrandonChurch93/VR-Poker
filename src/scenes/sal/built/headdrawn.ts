@@ -64,6 +64,7 @@ import {
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
 import { MAX_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineOnHead, fineRoom, fineStepAt } from "./fine";
+import { slideBackIn, slideBackLeanAt, type SlidingMan } from "./slideback";
 import {
   TAKE_OFF_TICKS,
   takeOffLeanAt,
@@ -326,12 +327,18 @@ const leanAndYawOf = (
   const man: ServingMan = world.men.Sal;
   // B3291 (2): with no take-off named, the one his reach runs back from, as the drawer's tracker holds it.
   const takeOff = world.shop?.takeOff ?? takeOffRunBackOf(seen, tick);
-  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
-    return NO_LEAN;
   const safeTick = Number.isFinite(tick)
     ? Math.max(-1_000_000, Math.min(1_000_000_000, tick))
     : 0;
   const things = world.things?.list as readonly Thing[] | undefined;
+  // The extra he slides back (./slideback.ts, B5.01), as the drawer lays it: where no serve and no take-off
+  // leans him, the lean his hand's way to the stacks asks. From the things' stamps and the tick alone.
+  const slideLean = (): { lean: number; yaw: number } => {
+    const back = slideBackIn(things, safeTick);
+    if (!back) return NO_LEAN;
+    const lean = slideBackLeanAt(back, safeTick, shoulders(), headSteps.palmReachM, world.men.Sal as unknown as SlidingMan);
+    return lean > 0 ? { lean: Math.min(MAX_LEAN_RAD, lean), yaw: 0 } : NO_LEAN;
+  };
   let made: { L: Vec3; R: Vec3 } | undefined;
   const shoulders = (): { L: Vec3; R: Vec3 } => {
     if (made) return made;
@@ -350,6 +357,8 @@ const leanAndYawOf = (
     };
     return made;
   };
+  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
+    return slideLean();
   const served = serveLeanAt(
     man,
     world.shop?.serve ?? null,
@@ -379,6 +388,7 @@ const leanAndYawOf = (
       };
     }
   }
+  if (!served?.plan && !(leanRad > 0)) return slideLean();
   return { lean: Math.max(0, Math.min(MAX_LEAN_RAD, leanRad)), yaw: 0 };
 };
 
@@ -872,7 +882,34 @@ export const headDrawnAt = (
   tick: number,
   c: ShowcaseConfig,
   o: HeadDrawnOptions = {},
-): HeadDrawn => {
+): HeadDrawn => drawnSumAt(world, tick, c, o).head;
+
+/**
+ * THE TURN OF HIS TRUNK THE SUM LAYS (the lead's B8335, Dec 16, 2026, for the table's port of his held cards,
+ * src/scenes/table/fanhold.ts): what `headDrawnAt` turns and lifts his head by about his chest, given out, since
+ * the bone carries both his arms as well (man.ts `CHEST`). `chest`: the chest's place in the room, metres, after
+ * a serve's or a take-off's lean. `yaw`: radians about the room's up, the shoulders' yaw of his face as the
+ * drawer holds and eases it (the look's share, a sip's hold, the hold between two steps of his body) with a
+ * take-off's turn of his chest. `riseM`: metres up, his breath. `headDrawnAt` answers what it did.
+ */
+export interface TrunkTurn {
+  chest: Vec3;
+  yaw: number;
+  riseM: number;
+}
+export const trunkTurnAt = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions = {},
+): TrunkTurn => drawnSumAt(world, tick, c, o).trunk;
+
+const drawnSumAt = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions,
+): { head: HeadDrawn; trunk: TrunkTurn } => {
   const s = world.men.Sal;
   const laid = laidAt(world, tick, c, o);
   const { plan, C, N, H, Qh, seatTurn, toRoom, seat } = laid;
@@ -1017,10 +1054,8 @@ export const headDrawnAt = (
         );
   const headAt = add(N, qTurn(part, sub(H, N)));
   const middle = add(headAt, qTurn(qMul(turn, Qh), MIDDLE));
-  const yaw = qAbout(
-    UP,
-    face.shoulders.yaw * shoulderLook + laid.takeYaw,
-  );
+  const yawRad = face.shoulders.yaw * shoulderLook + laid.takeYaw;
+  const yaw = qAbout(UP, yawRad);
   const rise =
     SAL.idle.breathM *
     Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) *
@@ -1032,13 +1067,16 @@ export const headDrawnAt = (
   const qn: Q = [q[0] / qLen, q[1] / qLen, q[2] / qLen, q[3] / qLen];
   const mouth = mouthDrawnOf(p, qn);
   return {
-    p,
-    q: qn,
-    halfM: [HALF[0], HALF[1], HALF[2]],
-    radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
-    mouth,
-    cigar: cigarDrawnOf(plan, mouth, toRoom),
-    ...(turnUsed ? { turn: turnUsed } : {}),
+    head: {
+      p,
+      q: qn,
+      halfM: [HALF[0], HALF[1], HALF[2]],
+      radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
+      mouth,
+      cigar: cigarDrawnOf(plan, mouth, toRoom),
+      ...(turnUsed ? { turn: turnUsed } : {}),
+    },
+    trunk: { chest: toRoom(C), yaw: yawRad, riseM: rise },
   };
 };
 

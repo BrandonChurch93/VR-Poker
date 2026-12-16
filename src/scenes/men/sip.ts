@@ -15,7 +15,7 @@
 // may still glance at whoever he was looking at. Nothing in src/faces is changed; the reader is called as before.
 //
 // No three.js here: Node tools and tests read it.
-import type { Face } from "../../faces/types";
+import type { FaceTurn } from "../../faces/face";
 import type { Drawn } from "./drawn";
 
 /** One sip of a body's file: the glass is at its rest up to and at `grab`, in the hand until `back`. */
@@ -429,7 +429,7 @@ export const lookOffsAt = (
  * the minus side, reached the same way. With a `head` share the head and neck take that one and the shoulders the
  * other (a man whose head and neck give the look back by their own list: SIP_RELEASE's `headFall`).
  */
-export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face => {
+export const lookEased = <F extends FaceTurn>(face: F, share: number | Readonly<LookOff>): F => {
   const off =
     typeof share === "number"
       ? share
@@ -452,7 +452,7 @@ export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face =
  * of action: src/scenes/men/drawn.ts, `shouldersBandAt`), and the head's yaw with what the shoulders leave: the
  * sum of the two is the reader's. The same object where the shoulders stand inside the band.
  */
-export const lookPaced = (face: Face, before: number, band: number): Face => {
+export const lookPaced = <F extends FaceTurn>(face: F, before: number, band: number): F => {
   // Inside the band the face handed in is handed back, the same object (a caller tells by it that nothing was changed).
   if (Math.abs(face.shoulders.yaw - before) <= band) return face;
   const to = before + Math.max(-band, Math.min(band, face.shoulders.yaw - before));

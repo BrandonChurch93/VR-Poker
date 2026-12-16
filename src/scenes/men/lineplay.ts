@@ -8,6 +8,7 @@ import type { ManState, Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
 import type { FaceWorld } from "../../faces/types";
 import { catchPoseAt } from "./catch";
+import { TAKE_ACTION } from "../sal/built/fine";
 import type { DartHeld, StuckDart } from "../../shop/stuck";
 import { headDrawnAt as salAt } from "../sal/built/headdrawn";
 import { headDrawnAt as vinceAt } from "../vince/built/headdrawn";
@@ -18,7 +19,8 @@ import { PEANUT_REPLY, peanutMeet } from "../table/peanut";
 import { coinStepAt, coverOf, gestureAt, gestureFree, handFree, stroke } from "./gesture";
 import { FAN_WAY_TICKS, fanUpOf } from "../table/cards";
 import { cashPoseAt } from "./cashplay";
-import { guardPoseAt, GUARD_LINES } from "./guardplay";
+import { guardPoseAt } from "./guardplay";
+import { directionFor } from "./physicals";
 import { REACH, solveArm } from "./reach";
 
 type BodyWorld = FaceWorld & Partial<Pick<World, "things" | "hands" | "shop" | "room">>;
@@ -158,6 +160,22 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
     if (id !== "G5.07") return null;
     return pose(place([x - 0.135, y + 0.064, z + 0.025], [0.1, 0.91, -0.34], share, 0.063));
   }
+  // A moving target on his own face. +z is forward, -x his right. Use
+  // the same rotation for the pad and the approach so the wrist stays
+  // outside the cheek even if the speaker turns mid-stroke.
+  const onHead = (offset: Vec3, along: Vec3, lift: number) => {
+    const yaw = man === "Vince" ? Math.SQRT1_2 : -Math.SQRT1_2;
+    const q = new THREE.Quaternion().fromArray(head?.q ?? [0, yaw, 0, Math.SQRT1_2]);
+    const tip = new THREE.Vector3(...offset).applyQuaternion(q);
+    return place([x + tip.x, y + tip.y, z + tip.z],
+      new THREE.Vector3(...along).applyQuaternion(q).toArray(), share, lift);
+  };
+  if (id === "cheek.vince" || id === "cheek.donnie") {
+    // A pass on bare skin: feel the cheek, not a missing lock of hair.
+    const brush = ease(beat / act.hold);
+    return pose(onHead([man === "Vince" ? -0.099 : -0.094, -0.04 + 0.038 * brush,
+      0.081 + 0.01 * brush], [0.41, 0.88, -0.32], 0.042));
+  }
   if (man === "Vince") {
     if (id === "G3.15")
       return pose(place([x + 0.42, y - 0.2, z + 0.31], [0.54, 0.33, 0.88], share));
@@ -166,6 +184,15 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
     if (id === "G5.12") {
       const sweep = ease(beat / 8);
       return pose(place([x + 0.103 - 0.2 * sweep, y + 0.147, z + 0.045], [-0.84, 0.3, -0.36], share, 0.062));
+    }
+    if (id === "H1.14") {
+      const sweep = ease(beat / 11);
+      return pose(onHead([-0.057 + 0.014 * sweep, 0.155 + 0.019 * Math.sin(sweep * Math.PI),
+        0.086 - 0.17 * sweep], [0.43, 0.29, -0.85], 0.054));
+    }
+    if (id === "G5.17") {
+      // Already whole: point out the hair at his temple, no big sweep.
+      return pose(onHead([-0.112, 0.079, 0.035], [0.4, 0.88, -0.28], 0.041));
     }
     return null;
   }
@@ -185,17 +212,18 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
     case "G5.05": {
       // The cut was to his mustache, not his crown. Cover the two halves
       // of his upper lip in head space, including when he turns to speak.
-      const q = new THREE.Quaternion().fromArray(head?.q ?? [0, -Math.SQRT1_2, 0, Math.SQRT1_2]);
-      const side = (sign: number) => {
-        const tip = new THREE.Vector3(sign * 0.024, -0.038, 0.146).applyQuaternion(q);
-        const along = new THREE.Vector3(-sign * 0.84, 0.45, -0.22).applyQuaternion(q);
-        return place([x + tip.x, y + tip.y, z + tip.z], along.toArray(), share, 0.048);
-      };
+      const side = (sign: number) => onHead([sign * 0.024, -0.038, 0.146], [-sign * 0.84, 0.45, -0.22], 0.048);
       return pose(side(-1), side(1));
     }
     case "G5.11": {
       const rake = (1 - Math.cos(beat * Math.PI / 7)) / 2;
       return pair(-0.099 + 0.169 * rake, 0.169 + 0.019 * rake, 0.074, [0.87, 0.15, 0.42], share, 0.05);
+    }
+    case "G5.16": {
+      // No growth to celebrate. Check the hairline, pause, check again.
+      const feel = Math.sin(beat * Math.PI / 8) ** 2;
+      return pose(onHead([-0.053 + 0.034 * feel, 0.149 + 0.013 * feel,
+        0.084 - 0.026 * feel], [0.64, 0.46, -0.59], 0.055));
     }
     case "H1.13": {
       const sweep = ease(beat / 7);
@@ -207,6 +235,12 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
 
 export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number, answering = false): LinePose | null {
   const s = world.men[man];
+  // This is a physical catch, not a license for a spoken line to take a
+  // busy hand. Both the payment and its return keep exclusive use of R.
+  if (man === "Sal" && s.action === TAKE_ACTION) {
+    const caught = catchPoseAt(world, man, tick, k);
+    return caught?.id === "G3.04" && caught.L && caught.R.share === 0 ? caught : null;
+  }
   const ownCatch = man === "Sal" && s.action === "answer" && s.args?.[0] === "use.darts.hit.sal" &&
     !s.queue?.length && !s.awaits?.length && handFree(s, "R");
   if (!ownCatch && !gestureFree(s, tick)) return null;
@@ -221,9 +255,9 @@ export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: numbe
     const stack = cashPoseAt(world, man, tick, k);
     if (stack) return stack;
   }
-  if (!answering || event === "hands.grab.cards.vince" || event === "hands.grab.money.vince") {
+  if (!answering || directionFor(event)) {
     const guard = guardPoseAt(world, man, tick, k);
-    if (guard && (!answering || guard.id === (event === "hands.grab.cards.vince" ? GUARD_LINES.cards : GUARD_LINES.money))) return guard;
+    if (guard && (!answering || guard.id === directionFor(event))) return guard;
   }
   if (answering && event !== "use.ball.catch." + man.toLowerCase()) return null;
   const object = following(world, man, tick, k);

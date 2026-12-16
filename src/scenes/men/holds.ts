@@ -185,8 +185,8 @@ export const fanDownAt = (man: HeldMan, now: Readonly<HeldNow>, clips: ReadonlyM
  * 2026, 10:24 AM MT, to the men's ask: "his row taken up when your reader says his hand is at it"). By the
  * performance's name: the first step his left wrist stands at its lowest, down at his row (Vince's swap-cards.1:
  * steps 6 and 7, the wrist 190 mm from the row's middle on the flat; tests/men.swap.test.ts reads it from the
- * file). Donnie has no row: his swap is in the file and is drawn by nothing (his left wrist makes two steps of
- * 89.2 mm in it, tests/men.wriststeps.test.ts), so for him the table's own taking up stays.
+ * file). Donnie has no row here: his swap is drawn after his ask (the lead's B8356; tests/men.donnieswap.test.ts)
+ * and names no step, so for him the table's own taking up stays.
  */
 export const FAN_UP_STEP: Readonly<Record<HeldMan, Readonly<Record<string, number>>>> = { Vince: { "vince.action.swap-cards.1": 6 }, Donnie: {} };
 

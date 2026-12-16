@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { staringBack, watchingBrow } from "../core/stare";
 import { faceStep } from "../core/tick";
-import { lineAt, lineMood } from "./line";
+import { lineAt, lineMood, type LineOut } from "./line";
 import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { applyLidRule } from "./lids";
@@ -80,6 +80,27 @@ const laughCapAt = (
     if (ease > 0) return { active: true, ease };
   }
   return { active: false, ease: undefined };
+};
+
+// A shorter take may end before a later word in the performance file. During
+// the ease out, finish a nod that already started, never start the next one.
+// Use the same puppet tick for the face, the turn-only read and the card hand.
+const withHeadAccents = (pitch: number, input: FaceInput, tick: number, line: LineOut): number => {
+  const p = line.file;
+  if (!p || (line.state !== "playing" && line.state !== "over")) return pitch;
+  const m = input.world.men[input.man];
+  const since = m?.lineSince ?? 0;
+  const until = m?.lineUntil ?? 0;
+  const hz = input.config.clock.tickHz;
+  const at = input.stepped === false ? line.at : ((tick - since) * p.hz) / hz;
+  if (at < 0) return pitch;
+  for (const a of p.accents) {
+    if (a.kind !== "nod" && a.kind !== "lift") continue;
+    if (line.state === "over" && until > since && (a.frame - a.rise) * hz >= (until - since) * p.hz) continue;
+    const delta = a.amount * RAD * accentAt(a, at, input.config);
+    pitch += a.kind === "nod" ? delta : -delta;
+  }
+  return pitch;
 };
 
 export const faceAt = (input: FaceInput): Face => {
@@ -230,19 +251,9 @@ export const faceAt = (input: FaceInput): Face => {
     shapes[name] = v;
   }
   // The head: where the look aims it, the listening, the laugh shake, and the line's nods.
-  let pitch = look.head.pitch + headPitch;
   // Head-bone nods/lifts stay on the global puppet step grid (`tick`) so bones never step between puppet steps.
   const headLine = stepped && input.tick !== tick ? lineAt({ ...input, tick }, c) : line;
-  const accentsOf = headLine.file && (headLine.state === "playing" || headLine.state === "over") ? headLine.file : null;
-  if (accentsOf) {
-    const at = stepped ? tick - (world.men[man]?.lineSince ?? 0) : headLine.at;
-    if (at >= 0) {
-      for (const a of accentsOf.accents) {
-        if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
-        else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
-      }
-    }
-  }
+  let pitch = withHeadAccents(look.head.pitch + headPitch, input, tick, headLine);
   // B1771 (3) / B1811 (4) / B1815 (3) / B1959 (3): Cap whole downward head pitch (body pose + our head pitch) to <= 30.0 deg
   // normally, and ease smoothly to LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man] (-2.0 deg for Sal) over the laugh window so no
   // drawn step snaps > 0.30 rad while the laugh's peak pose remains untouched.
@@ -387,18 +398,8 @@ export const turnAt = (input: FaceInput): FaceTurn => {
   const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
   const { adds, headYaw, headPitch, laughSoundActive } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
 
-  let pitch = look.head.pitch + headPitch;
   const headLine = stepped && input.tick !== tick ? lineAt({ ...input, tick }, c) : line;
-  const accentsOf = headLine.file && (headLine.state === "playing" || headLine.state === "over") ? headLine.file : null;
-  if (accentsOf) {
-    const at = stepped ? tick - (world.men[man]?.lineSince ?? 0) : headLine.at;
-    if (at >= 0) {
-      for (const a of accentsOf.accents) {
-        if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
-        else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
-      }
-    }
-  }
+  let pitch = withHeadAccents(look.head.pitch + headPitch, input, tick, headLine);
 
   if (input.seat) {
     const sf = input.seat.forward;

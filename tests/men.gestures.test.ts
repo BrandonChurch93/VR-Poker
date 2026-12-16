@@ -20,10 +20,15 @@ const routes = [
   ["use.clippers.mullet.donnie", "Donnie", "G5.03", 2],
   ["use.clippers.mustache.donnie", "Donnie", "G5.05", 2],
   ["use.clippers.sides.sal", "Sal", "G5.07", 1],
+  ["use.clippers.skin.vince", "Vince", "cheek.vince", 1],
+  ["use.clippers.skin.donnie", "Donnie", "cheek.donnie", 1],
   ["use.tonic.grow.donnie", "Donnie", "G5.11", 2],
   ["use.tonic.grow.vince", "Vince", "G5.12", 1],
+  ["use.tonic.nothing.donnie", "Donnie", "G5.16", 1],
+  ["use.tonic.nothing.vince", "Vince", "G5.17", 1],
   ["hands.fist.vince", "Vince", "H1.05", 1],
   ["hands.hair.donnie", "Donnie", "H1.13", 2],
+  ["hands.hair.vince", "Vince", "H1.14", 1],
   ["hands.grab.chain.donnie", "Donnie", "H1.17", 1],
 ] as const;
 const point = (o: Object3D) => o.getWorldPosition(new Vector3());
@@ -39,13 +44,15 @@ for (const tier of ["rough", "film"] as const) {
         const w = e.world, s = w.men[man], m = seated.men[man];
         const sides = count === 2 ? ["R", "L"] as const : ["R"] as const;
         const tips = sides.map(side => m.root.getObjectByName("index_3_" + side)!);
+        const silent = id.startsWith("cheek.");
+        let firstZ: number | undefined, lastZ = Infinity, minY = Infinity, maxY = -Infinity;
         let started = -1, spoke = -1, contact = 0, maxError = 0, worst = 0, when = 0, finished = false;
         let prev: Vector3[] | undefined, seek: { w: World; p: Vector3[] } | undefined;
         for (let t = 0; t < 2100; ++t) {
           e.step(1);
           const said = w.talk.started.find(l => l.lineId === id);
           if (said) spoke = said.startTick;
-          if (finished && spoke >= 0) break;
+          if (finished && (silent || spoke >= 0)) break;
           const g = gestureAt(s, w.tick, k);
           if (!finished && (g?.id === id || started >= 0)) {
             if (started < 0) started = w.tick;
@@ -63,6 +70,7 @@ for (const tier of ["rough", "film"] as const) {
               continue;
             }
             if (!g.share) continue;
+            if (id === "H1.14" && (s.lookAt !== "cards" || pose?.L)) errors.push("Vince turned or used both hands");
             if (pose?.id !== id || !draw.order.includes("line") || (count === 2 && !pose.L)) {
               errors.push(id + " not drawn at " + w.tick + " (" + s.action + ")");
               break;
@@ -81,15 +89,30 @@ for (const tier of ["rough", "film"] as const) {
                 if (lip.y >= 0 || lip.y < -0.08 || lip.z < 0.1 || Math.abs(lip.x) > 0.055)
                   errors.push(id + " missed his mustache at " + w.tick);
               }
+              if (silent || id === "H1.14" || id === "G5.16" || id === "G5.17") {
+                const h = s.headDrawn!;
+                const local = tip.sub(new Vector3(...h.p)).applyQuaternion(new Quaternion(...h.q).invert());
+                firstZ ??= local.z;
+                lastZ = local.z;
+                minY = Math.min(minY, local.y);
+                maxY = Math.max(maxY, local.y);
+                if (silent && (local.x >= -0.07 || local.z < 0.06 || local.y > 0.02 || local.y < -0.06))
+                  errors.push(id + " missed his cheek at " + w.tick);
+                if (id === "G5.17" && (local.x > -0.09 || local.y < 0.06 || local.z < 0))
+                  errors.push(id + " missed his temple at " + w.tick);
+              }
             }
           }
         }
         const log = [id, started, spoke, contact, "miss mm", (maxError * 1000).toFixed(3),
           "wrist mm", (worst * 1000).toFixed(3), "at", when].join(" ");
         console.log("MEASURED", tier, log);
-        if (started < 0 || spoke < 0 || !finished || contact < 6 * k || maxError >= 0.012 || worst * 1000 > BAR_MM) errors.push(log);
+        if (started < 0 || (silent ? spoke >= 0 : spoke < 0) || !finished || contact < 6 * k || maxError >= 0.012 || worst * 1000 > BAR_MM) errors.push(log);
+        if (silent && maxY - minY < 0.025) errors.push(id + " never checked his cheek");
+        if (id === "H1.14" && (minY < 0.13 || (firstZ ?? 0) - lastZ < 0.14)) errors.push("Vince did not smooth his hair back");
+        if (id === "G5.16" && (minY < 0.13 || maxY - minY < 0.008)) errors.push("Donnie never checked his hairline");
         if (id === "H1.05" && started >= spoke) errors.push("Vince waited for the verdict");
-        if ((id === "H1.13" || id === "H1.17") && started <= spoke) errors.push(id + " did not exercise the ante");
+        if ((id === "H1.13" || id === "H1.14" || id === "H1.17") && started <= spoke) errors.push(id + " did not exercise the ante");
         if (seek) {
           expect(seek.w.men[man].headDrawn).toBeUndefined();
           const recorded = JSON.stringify(seek.w);

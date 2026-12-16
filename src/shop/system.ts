@@ -189,9 +189,24 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
       gameSpendRefused = true;
     }
   }
+  // His body in an action of the game's (the men's busyUntil: his take of money owed is one), or money owed to
+  // his hand that lies free for it (src/scenes/table/owed.ts: a row with an aim). A debt with no stack lying free
+  // holds nothing: he cannot take it, and the shop goes on.
+  const sal = world.men.Sal;
+  const salTakesMoney =
+    (sal.busyUntil !== null && world.tick < sal.busyUntil) ||
+    (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null);
+  // The table waits on him: a step of a hand is his, or his step between hands (the next hand, the night's end)
+  // has come due by the game's own pace.
+  const next = world.game.pending;
+  const dueTick = world.game.nextStepTick;
+  const tableWaitsOnSal = next !== null && next.actor === "Sal" &&
+    ((next.what !== "start_hand" && next.what !== "end_night") || (typeof dueTick === "number" && world.tick >= dueTick));
   return {
     level1TalkActive,
     salDealing,
+    salTakesMoney,
+    tableWaitsOnSal,
     // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view
     // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
     nightOver: world.game.over || world.game.view?.nightOver === true,

@@ -3,6 +3,7 @@
 // left out: the hands system decides what is held from the fingers, as for tracked hands.
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Vec3, World } from "../../core/world";
 import { clamp01, qSafe, toRoom } from "../math";
+import { bodied } from "../reach";
 
 const MAX_VALID_TICK = 1e9;
 const finiteBounded3 = (v: Vec3 | undefined): v is Vec3 =>
@@ -24,12 +25,12 @@ export interface ControllerState {
   squeeze: number;
 }
 export const controllerHand = (_side: HandSide, state: ControllerState, last: HandInput): HandInput => {
-  if (!state?.grip || !finiteBounded3(state.grip.p)) return { tracked: false, wrist: last.wrist, pinch: last.pinch, curl: last.curl, joints: null };
+  if (!state?.grip || !finiteBounded3(state.grip.p)) return bodied({ tracked: false, wrist: last.wrist, pinch: last.pinch, curl: last.curl, joints: null });
   const q = qSafe(state.grip.q);
   const trigger = clamp01(state.trigger);
   const squeeze = clamp01(state.squeeze);
   const curl: FiveFingers = [0.3 + 0.3 * Math.max(trigger, squeeze), 0.25 + 0.5 * squeeze, 0.3 + 0.65 * squeeze, 0.3 + 0.65 * squeeze, 0.3 + 0.65 * squeeze];
-  return { tracked: true, wrist: { p: toRoom({ p: state.grip.p, q }, GRIP_TO_WRIST), q }, pinch: trigger, curl, joints: null };
+  return bodied({ tracked: true, wrist: { p: toRoom({ p: state.grip.p, q }, GRIP_TO_WRIST), q }, pinch: trigger, curl, joints: null });
 };
 export interface ControllersFrame {
   head: Pose;

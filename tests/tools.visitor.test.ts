@@ -197,4 +197,19 @@ describe("a visitor who comes back (tools/visitor.mjs --again)", () => {
     expect(againFaults({ kept, sat: { ...good, firstLine: null }, keptAtReload: kept, reloaded: good })).toEqual(["in the same page: seated, and no line began"]);
     expect(againFaults({ kept, sat: good, keptAtReload: null, reloaded: { ...good, night: 1 } })).toEqual(["loaded anew, the page held no nights where 1 were kept"]);
   });
+
+  it("asks one write of the memory by the night's end, when the writes were counted", () => {
+    expect(againFaults({ kept, sat: good, keptAtReload: kept, reloaded: good, writes: 1 })).toEqual([]);
+    expect(againFaults({ kept, sat: good, keptAtReload: kept, reloaded: good, writes: 2 })).toEqual(["the page wrote its memory 2 times by the night's end, where once is asked"]);
+    expect(againFaults({ kept, sat: good, keptAtReload: kept, reloaded: good, writes: 0 })).toEqual(["the page wrote its memory 0 times by the night's end, where once is asked"]);
+  });
+
+  it("with storage refused: nothing kept, night 2 in the same page, night 1 on the page loaded anew", () => {
+    const first = { ...good, night: 1 };
+    expect(againFaults({ kept: null, sat: good, keptAtReload: null, reloaded: first, writes: 1, refused: true })).toEqual([]);
+    expect(againFaults({ kept: null, sat: first, keptAtReload: null, reloaded: first, refused: true })).toEqual(["in the same page, storage refused: night 1, where night 2 is asked"]);
+    expect(againFaults({ kept: null, sat: good, keptAtReload: null, reloaded: good, refused: true })).toEqual(["on the page loaded anew, storage refused: night 2, where night 1 is asked"]);
+    expect(againFaults({ kept, sat: good, keptAtReload: null, reloaded: first, refused: true })[0]).toContain("storage was refused and something was kept");
+    expect(againFaults({ kept: null, sat: { ...good, seated: false }, keptAtReload: null, reloaded: first, refused: true })).toEqual(['in the same page: "Sit down" was pressed and nobody was seated']);
+  });
 });

@@ -19,7 +19,11 @@
 //                  that began after it. That run is a record of those moves, never the pass of the whole hand.
 //   --again        after the leaving, "Sit down" is pressed again in the same page, and then the page is loaded
 //                  anew in the same browser and sat at once more: what the page kept, the night's number and the
-//                  first line said are read each time. A fault there makes the exit code 1.
+//                  first line said are read each time. A fault there makes the exit code 1. The writes of the
+//                  page's memory are counted from the load to the night's end (once is asked).
+//   --storage-refused  the browser refuses the page its storage (every read and write of localStorage throws,
+//                  as a browser with storage blocked does), from before the page's first script and after each
+//                  load. With --again: nothing is kept, the same page sits at night 2, a page loaded anew at 1.
 //
 // The game's ticks are stepped by the tool (vrPoker.step); every wait is a count of ticks and a state read,
 // never wall seconds. Seconds are printed as measures. This machine draws in software: no measure here says
@@ -40,12 +44,13 @@ import { fromSrc } from "./lib/src.mjs";
 import { readFileSync } from "node:fs";
 import { planOf, takenOf, cuesOf, cueLines, pixelOf, insideBox, moneyHeld, againFaults, MOVES, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "./lib/visitor-plan.mjs";
 
-const USAGE = "node tools/visitor.mjs [--address <url>] [--seed <n>] [--hand <n>] [--every <ticks>] [--moves <move,move>] [--again] [--out <dir>]";
+const USAGE = "node tools/visitor.mjs [--address <url>] [--seed <n>] [--hand <n>] [--every <ticks>] [--moves <move,move>] [--again] [--storage-refused] [--out <dir>]";
 const config = readConfig();
 const MOVE_KEYS = ["a", "b", "d", "s", "y", "1", "2", "3", "4", "5"];
 
 await main(import.meta.url, "visitor", USAGE, async (argv) => {
-  const o = parse(argv, { valued: ["address", "seed", "hand", "every", "out", "moves"], switches: ["again"] });
+  const o = parse(argv, { valued: ["address", "seed", "hand", "every", "out", "moves"], switches: ["again", "storage-refused"] });
+  const storageRefused = Boolean(o["storage-refused"]);
   const movesAsked = o.moves ? String(o.moves).split(",").map((m) => m.trim()).filter(Boolean) : [];
   for (const m of movesAsked) if (!MOVES.includes(m)) throw new Error(`--moves knows ${MOVES.join(", ")}; not "${m}"`);
   const hand = o.hand === undefined ? 1 : whole(o.hand, "hand", 0, 60);
@@ -88,6 +93,21 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
   const record = { what: "visitor", when: mountainTime(), commit: `${commit()}${dirty() ? "+changes" : ""}`, browser: browserVersion().version, asked: url.href, builtFrom, hand, lineRadius, commitSeconds: config.game.commitSeconds };
   let code = 1;
   try {
+    // Before the page's own first script, at every load: the writes of localStorage are counted by key (the
+    // write itself is not changed), and with --storage-refused every read and write throws as a blocked store does.
+    await page.addInitScript((refused) => {
+      const writes = (window.__visitorWrites = {});
+      const P = Storage.prototype;
+      const set = P.setItem;
+      const deny = () => { throw new DOMException("The operation is insecure.", "SecurityError"); };
+      P.setItem = function (k, v) {
+        writes[k] = (writes[k] ?? 0) + 1;
+        if (refused) deny();
+        return set.call(this, k, v);
+      };
+      if (refused) P.getItem = P.removeItem = deny;
+    }, storageRefused);
+    record.storageRefused = storageRefused;
     const response = await page.goto(url.href, { waitUntil: "load", timeout: 120000 });
     record.httpStatus = response ? response.status() : 0;
     record.firstViewSeconds = null;
@@ -494,10 +514,22 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       await step(60);
       left = await ui();
     }
+    // The farewell (donnie_head_second's restart, 5174536ab): a page that stays seated while the men say good
+    // night stands up only when the game itself says over. So the visitor waits, by ticks and never by a wall
+    // time, until the page is no longer seated or the game is over; a page that stood up at the leaving waits 0.
+    const leftAtTick = left.tick;
+    for (let i = 0; i < 120 && left.nightOver && left.seated && !left.over; i++) {
+      await step(30);
+      left = await ui();
+    }
+    const farewellTicks = left.tick - leftAtTick;
+    await frame();
+    left = await ui();
     await shutter(left.tick, true);
     await page.screenshot({ path: join(outDir, "left.png") });
     record.help = { opened: helped.helpOpen, tick: helped.tick };
-    record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown };
+    record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown, farewellTicks, gameOver: left.over, seated: left.seated };
+    console.log(`  tick ${String(left.tick).padStart(6)}  after the leaving: ${farewellTicks} ticks of farewell stepped; game.over ${left.over}, the page seated: ${left.seated}`);
     console.log(`  tick ${String(left.tick).padStart(6)}  leaving: L held for 2.2 s with the help open: ${left.nightOver ? `the night is over (${left.reason})` : "the night did NOT end"}; the page ${left.sitShown ? 'shows "Sit down" again' : 'does not show "Sit down"'}`);
     // ---- --again (the lead's B8314): the visitor who left presses "Sit down" again in the same page, and then
     // loads the page anew in the same browser and sits once more. What was kept, the night's number and the first
@@ -535,6 +567,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
         return read;
       };
       const kept = await keptText();
+      const writes = await page.evaluate((k) => (window.__visitorWrites ?? {})[k] ?? 0, STORAGE_KEY);
       const sat = await sitAndHear("again");
       await page.reload({ waitUntil: "load", timeout: 120000 });
       await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 180000 });
@@ -542,10 +575,10 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       await frame();
       const keptAtReload = await keptText();
       const reloaded = await sitAndHear("reloaded");
-      const faults = againFaults({ kept, sat, keptAtReload, reloaded });
-      record.again = { kept, sat, keptAtReload, reloaded, faults };
+      const faults = againFaults({ kept, sat, keptAtReload, reloaded, writes, refused: storageRefused });
+      record.again = { kept, writes, storageRefused, sat, keptAtReload, reloaded, faults };
       const say = (r) => `${r.sitShown ? "" : 'no "Sit down" to press; '}${r.seated ? `seated, night ${r.night}, first line ${r.firstLine ? `${r.firstLine.lineId} (${r.firstLine.moment}, ${r.firstLine.speaker}) after ${r.ticks} ticks` : `none in ${r.ticks} ticks`}` : "NOT seated"}`;
-      console.log(`  again: the page kept ${kept ?? "nothing"} when the night ended`);
+      console.log(`  again: the page kept ${kept ?? "nothing"} when the night ended; its memory was written ${writes} time${writes === 1 ? "" : "s"} from the load to then${storageRefused ? " (each write refused: --storage-refused)" : ""}`);
       console.log(`  again: "Sit down" pressed in the same page: ${say(sat)}`);
       console.log(`  again: the page loaded anew in the same browser (kept there: ${keptAtReload ?? "nothing"}), "Sit down" pressed: ${say(reloaded)}`);
       for (const f of faults) console.log(`      FAULT ${f}`);

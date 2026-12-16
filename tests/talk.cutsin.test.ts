@@ -63,6 +63,39 @@ const OUTSIDE = [
 ] as const;
 
 describe("a first line that lands \"cuts in\" (ruling B394, point 3)", () => {
+  test("a catch while Sal's warning is waiting keeps both lines in order (addendum 001 §4)", () => {
+    const b = createBench();
+    tell(b, "buy.dice");
+    const first = into(b, "G2.06");
+    tell(b, "buy.darts");
+    oneTick(b, 2);
+    tell(b, "use.darts.hit.sal");
+    toTheEnd(b);
+    const darts = voices(b.said).filter(s => s.lineId === "G3.01" || s.lineId === "G3.04");
+    expect(darts.map(s => s.lineId)).toEqual(["G3.01", "G3.04"]);
+    expect(darts[0]!.tick).toBe(asItEnds(first));
+    expect(darts[1]!.tick).toBe(asItEnds(darts[0]!));
+    noLevel12Stopped(b);
+    expect(brokenRules(b.said, b.happenings)).toEqual([]);
+  });
+
+  test("no warning: a catch is silent and does not spend Sal's answer", () => {
+    const b = createBench();
+    tell(b, "use.darts.hit.sal");
+    toTheEnd(b);
+    expect(lineOf(b, "G3.04")).toBeUndefined();
+    expect(b.said.filter(s => s.what === "act" && s.lineId === "G3.04")).toHaveLength(1);
+    // The table can greet the player during the first quiet minute. Count
+    // all the lines from this purchase, not the opening of the night.
+    const from = b.said.length;
+    tell(b, "buy.darts");
+    into(b, "G3.01");
+    tell(b, "use.darts.hit.sal");
+    toTheEnd(b);
+    expect(voices(b.said.slice(from)).map(s => s.lineId)).toEqual(["G3.01", "G3.04"]);
+    expect(brokenRules(b.said, b.happenings)).toEqual([]);
+  });
+
   for (const c of OUTSIDE)
     test(`${c.newer} during ${c.first}: ${c.line} starts as ${c.first} ends, before the exchange's next entry, and the rest of ${c.exchange} is not said that night`, () => {
       expect(MOMENT.get(c.moment)?.level).toBe(2);

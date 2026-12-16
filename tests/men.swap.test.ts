@@ -9,7 +9,8 @@
 // is. Any other start on the end of the ask's clock is drawn as before: no swap.
 //
 // The rows read ticks and steps only. The bar of a wrist's step is the men's 60 mm (tests/men.wriststeps.test.ts).
-// Donnie's swap is in his file and stays undrawn: his left wrist makes two steps of 89.2 mm in it (the same file).
+// Donnie's swap is drawn too since the lead's B8356 (tests/men.donnieswap.test.ts: the file's two steps of 89.2 mm
+// each in two halves); the table's own taking up of his row stays (no step of his says the row is his hand's).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -116,7 +117,7 @@ describe("Vince's swap of cards after his ask for them", () => {
     }
   });
 
-  it("says his new cards are his hand's from the step his left wrist is down at his row, and never for Donnie", async () => {
+  it("says his new cards are his hand's from the step his left wrist is down at his row, and on no step for Donnie", async () => {
     const seated = await seatThree("rough", false);
     try {
       const world = freshWorld(1987);
@@ -137,7 +138,7 @@ describe("Vince's swap of cards after his ask for them", () => {
       expect(fanUpAt("Vince", { name: SWAP, step: down, as: "HOLD" })).toBe(false);
       expect(fanUpAt("Vince", { name: "vince.action.ask-for-cards.1", step: 14, as: "PLAYS" })).toBe(false);
       expect(fanUpAt("Vince", { name: "vince.action.idle-at-the-table.1", step: 0, as: "HOLD" })).toBe(false);
-      // Donnie: his swap is drawn by nothing, so no step of it says so.
+      // Donnie: his swap is drawn after his ask (B8356; 27 drawn steps), and no step of it says the row is his hand's.
       const names = new Set(Object.keys(seated.steps));
       const donnieSwap = "donnie.action.swap-cards.1";
       expect(names.has(donnieSwap)).toBe(true);
@@ -148,7 +149,12 @@ describe("Vince's swap of cards after his ask for them", () => {
         Object.assign(o, { action: "ask for cards", variant, actionSince: SINCE, actionUntil: SINCE + 4000, cut: false, cutOf: null, before: longIdle, befores: [longIdle], homing: null });
         const restAt = SINCE + seated.steps[donnieAt(d, SINCE, k, names).name]! * k;
         Object.assign(o, { action: "idle", variant: 0, actionSince: restAt, actionUntil: restAt + 4000, before: ask(variant), befores: [ask(variant), longIdle] });
-        for (let step = 0; step < 30; step += 1) expect(donnieAt(d, restAt + step * k, k, names).name).not.toBe(donnieSwap);
+        for (let step = 0; step < 30; step += 1) {
+          const now = donnieAt(d, restAt + step * k, k, names);
+          if (step < seated.steps[donnieSwap]! + 2) expect(now.name, `Donnie, drawn step ${step} after his ask`).toBe(donnieSwap);
+          else expect(now.name, `Donnie, drawn step ${step} after his ask`).not.toBe(donnieSwap);
+          if (now.name === donnieSwap) expect(fanUpAt("Donnie", now)).toBe(false);
+        }
       }
     } finally {
       seated.leave();
