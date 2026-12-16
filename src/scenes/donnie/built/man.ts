@@ -3,7 +3,7 @@
 // Three.js with no browser-only drawing so both the app and Node tests run it directly.
 import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
-import { makeLinePlay } from "../../men/lineplay";
+import { arm, coinPlace, makeLinePlay } from "../../men/lineplay";
 import { makeDip } from "./dip";
 import { makeCounter } from "../../men/counterdraw";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
@@ -270,6 +270,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
   const marks = markPainter(root, "Donnie");
   const linePlay = makeLinePlay(root, "Donnie", k);
+  const coinArm = arm(root, "R");
   const dip = makeDip(root, k);
   const counter = makeCounter(root, k);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
@@ -673,6 +674,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
               yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);
               if (guard) guard.apply(d, -breathM);
+              // The reach solver samples this pose once as the start of
+              // the way to the first stack, then restores all the bones.
+              // Do not blend a second gesture over money already in hand.
+              if (cameOf.coinFrom && !walked) coinArm?.(coinPlace(cameOf.coinFrom));
             },
           )
         : null;

@@ -295,6 +295,32 @@ describe("physical outcomes reach the other seats once, on the game clock", () =
     expect(n.named("look.pink_light")).toHaveLength(1);
     expect(n.named("lean.back")).toHaveLength(1);
   });
+
+  it("tolerates a brief glance away from the pink light and emits look.pink_light.end after 0.5 s away", () => {
+    const n = scene();
+    const eye: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+    const look: Sample = (s) => {
+      s.room.neon.on = true;
+      s.hands.head = sight(eye, neonAt);
+    };
+    const away: Sample = (s) => {
+      s.room.neon.on = true;
+      s.hands.head = sight(eye, [0, 0.75, 0]);
+    };
+    n.step(2 * hz, look);
+    expect(n.named("look.pink_light")).toHaveLength(1);
+    expect(n.named("look.pink_light.end")).toEqual([]);
+    // Brief glance away (under 0.5 s) resets when gaze returns.
+    n.step(Math.round(hz / 2) - 5, away);
+    expect(n.named("look.pink_light.end")).toEqual([]);
+    n.step(5, look);
+    expect(n.named("look.pink_light.end")).toEqual([]);
+    // Sustained look away for 0.5 s emits look.pink_light.end once.
+    n.step(Math.round(hz / 2), away);
+    expect(n.named("look.pink_light.end")).toHaveLength(1);
+    n.step(hz, away);
+    expect(n.named("look.pink_light.end")).toHaveLength(1);
+  });
 });
 
 describe("the player's view, actual timers and the answering faces", () => {

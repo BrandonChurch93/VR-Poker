@@ -2,6 +2,7 @@
 // word, and the first time a hand is free can all have different ticks.
 import type { ManState, World } from "../../core/world";
 import type { ManName } from "../../game/events";
+import { COINS } from "../../shop/coins";
 import { LINE } from "../table/layout";
 import { potOf } from "../table/money";
 import { halfOf } from "../table/things";
@@ -50,6 +51,18 @@ export function stroke(t: number): number {
   if (t <= 0 || t >= 1) return t <= 0 ? 0 : 1;
   if (t > 1 - edge) return 1 - stroke(1 - t);
   return (t < edge ? t * t / (2 * edge) : t - edge / 2) / (1 - edge);
+}
+
+// Read the same stroke in the shop's live reach and in the pose the next
+// action starts from. The receipt begins the way back, not another reach.
+export function coinStepAt(shop: Readonly<World["shop"]>, tick: number, k: number) {
+  const r = shop.coinReach, took = shop.coinsTaken?.at(-1);
+  const at = r?.at ?? took?.at;
+  if (!at || !at.every(Number.isFinite)) return null;
+  const since = r?.since ?? (took!.tick - 1);
+  const step = Math.floor((tick - since) / k);
+  const share = r ? stroke(step * k / COINS.approachTicks) : 1 - stroke(step * k / COINS.recoverTicks);
+  return step >= 0 && share > 0 ? { at, step, share } : null;
 }
 
 export function gestureAt(s: ManState, tick: number, k: number) {

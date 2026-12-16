@@ -17,8 +17,9 @@ import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, lineLookOf, linePointOf, reactionLook } from "../../men/lineacts";
-import { stepGesture } from "../../men/gesture";
+import { coinStepAt, stepGesture } from "../../men/gesture";
 import { stepCounter } from "../../men/counter";
+import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
@@ -511,6 +512,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // with the laugh by beats, silent lengths, seed 1987 tick 13648: Sal's laugh of 13608 is ended with its row,
     // his rest begins, and a puff he picks on the same step wrote `cut` false over the cut of the laugh.
     const sameTick = s.before !== null && s.actionSince === T;
+    // The men step before shop. On this tick shop will withdraw an unmade
+    // claim. Remember only the last drawn step, never a second claim or
+    // a dependency on which frames the browser happened to display.
+    if (me === "Donnie") {
+      const coin = def.kind === "game" && world.shop && coinStepAt(world.shop, T - k, k);
+      if (coin) s.coinFrom = { at: [...coin.at], share: coin.share };
+      else if (s.coinFrom) delete s.coinFrom;
+    }
     const cut = sameTick ? s.cut : cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
     // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
     // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
@@ -696,6 +705,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     delete s.watched;
     delete s.gesture;
+    delete s.catchMotion;
+    delete s.coinFrom;
     delete s.dip;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
@@ -774,6 +785,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.faceLineSince = mine.startTick;
       s.faceLineUntil = mine.endTick;
     }
+    stepCatch(world, me, T, k);
     if (T % k !== 0) return;
 
     // ---- a puppet step ----

@@ -2,6 +2,7 @@
 // (kit/13-SHOP.md, sections 5 & 6; kit/addenda/001-shop-lines.md, section 4).
 import { config, type ShowcaseConfig } from "../core/config";
 import type { ManName } from "../game/events";
+import { doorShare } from "./boomdoor";
 import { isManName, manKey, secondsToTicks, type ShopSoundHook } from "./catalog";
 import { sanitizeTick } from "./memory";
 import {
@@ -433,6 +434,8 @@ export const applyItemUseAction = (
         // play, and a play after a stop, find the door shut: no note, no row.
         const reseated = recovery.room.tapeDoorOpen;
         if (reseated) {
+          // Where the door stands on this tick is where its closing begins (a play in the middle of the opening).
+          recovery.room.tapeDoorOpenAtMove = doorShare(true, recovery.room.tapeDoorMovedAtTick, recovery.room.tapeDoorOpenAtMove, tick);
           recovery.room.tapeDoorOpen = false;
           recovery.room.tapeDoorMovedAtTick = tick;
         }
@@ -459,6 +462,8 @@ export const applyItemUseAction = (
         const wasPlaying = recovery.room.boomboxPlaying;
         // The eject opens the door, once; the tape stays in the machine. A stop does not move it (B8306).
         if (action.kind === "eject" && !recovery.room.tapeDoorOpen) {
+          // Where the door stands on this tick is where its opening begins (an eject in the middle of the closing).
+          recovery.room.tapeDoorOpenAtMove = doorShare(false, recovery.room.tapeDoorMovedAtTick, recovery.room.tapeDoorOpenAtMove, tick);
           recovery.room.tapeDoorOpen = true;
           recovery.room.tapeDoorMovedAtTick = tick;
         }

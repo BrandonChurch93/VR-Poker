@@ -6,6 +6,7 @@ import type { ClockNumbers } from "../../core/tick";
 import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
+import type { FanAim } from "./fanhold";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
@@ -177,9 +178,14 @@ export const isMans = (t: Readonly<Thing> | undefined | null): boolean => !!t &&
  * Which thing: what the hand holds on that tick, if the hands gave it a man's thing; else, for a hand that
  * holds nothing, the man's thing nearest the grip point within `HAND.grabRadiusM` (of two as near, the
  * higher), unless something the hand could take that is no man's is nearer still.
+ * A CARD OF A MAN'S FAN (the lead's B8264, B8286, B8309, Dec 16, 2026) is measured where it is drawn, which
+ * `aim` says (fanhold.ts, `fanAimOf`: a pure reading of his row of world.men), and the row's `at` is that
+ * place: the point the hand closed at. Its own place in the world, the seat's fixed hold, then counts for
+ * nothing. Where `aim` has no place for it, its own place stands.
  */
-export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>): void => {
+export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: FanAim | null = null): void => {
   let his: Thing | null = null;
+  let hisAt: Vec3 | null = null;
   if (hand.holds !== null) {
     const held = thingById(things, hand.holds);
     if (held && isMans(held)) his = held;
@@ -189,8 +195,13 @@ export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>): void
     let best = Infinity;
     for (const t of things.list) {
       if (!t || t.where === "away" || t.heldBy !== null || !isMans(t)) continue;
-      const d = reachTo(t, at);
+      // A card of a man's fan is where his body holds it on this tick, or face down in his row (fanhold.ts), and
+      // not at its own place in the world, which no one sees. The card is not moved. With no place said for it
+      // (no `aim`, no man, no port of his): its own place, as before.
+      const drawn = aim ? aim(t) : null;
+      const d = reachTo(drawn ? { ...t, p: drawn } : t, at);
       if (d > HAND.grabRadiusM || d > best || (d === best && his !== null && t.p[1] <= his.p[1])) continue;
+      hisAt = drawn;
       best = d;
       his = t;
     }
@@ -202,7 +213,8 @@ export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>): void
     }
   }
   if (!his) return;
-  things.happened.push({ what: "grabbed", id: his.id, at: [his.p[0], his.p[1], his.p[2]], speed: 0, on: his.owner as string });
+  const touched = hisAt ?? his.p;
+  things.happened.push({ what: "grabbed", id: his.id, at: [touched[0], touched[1], touched[2]], speed: 0, on: his.owner as string });
 };
 
 // ---- hold, carry, let go ----

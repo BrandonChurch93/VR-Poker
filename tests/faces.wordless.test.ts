@@ -11,6 +11,11 @@
 //      play row from his mouth on the tick before, is on his face (faceLineId) and never in world.talk.
 //   4. BY HAND, on that night's world at a quiet tick: the wait, the sound's row, the stop for a line of the
 //      talk, the row's most a night, the spacing, a row with no file, the modes probe and face.
+//   5. THE EXACT HOLDS: no sound starts where a line of the talk already queued, timed or coming, the game's
+//      next scheduled step or the next nudge of a slow player is due before the sound's end, nor on a step the
+//      game has a happening on. By hand at the exact boundary (due on the last tick of the sound: held; due on
+//      the tick after: started), with nothing scheduled, with a step overdue, and on real nights: on seeds 5
+//      and 6 no line of another man starts inside a sound and none is stopped.
 // PRINTED, not barred: how many sounds the night had and which.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -19,7 +24,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type SpokenLine, type World } from "../src/core/world";
 import { gamePresets } from "../src/capture/presets";
-import { hisRow, leaveWordlessOut, PICKED_PIECES, rowOfHappening, ROWS, SETTLE_SECONDS, SPACING_SECONDS, storyStartOf, UNDER_SECONDS, wordlessOf } from "../src/faces/wordless";
+import { dueBefore, hisRow, leaveWordlessOut, PICKED_PIECES, rowOfHappening, ROWS, SETTLE_SECONDS, SPACING_SECONDS, storyStartOf, UNDER_SECONDS, wordlessHeldOf, wordlessOf } from "../src/faces/wordless";
 import type { GameEvent, ManName } from "../src/game/events";
 import { REACTIVE_LAUGH_ROWS } from "../src/scenes/sal/puppet/system";
 import { readTheList } from "../src/sound/testing/listread";
@@ -211,7 +216,7 @@ describe("a whole night with the wordless sounds and without", () => {
     console.log(`night.first seed 2: of ${made.length} wordless sounds, a line of the talk started inside ${inside.length} (${inside.map((m) => m.id).join(", ")}); ${cutShort.length} were stopped for the man's own line`);
   }, 600000);
 
-  it("seeds 5 and 6, the made-up player: ten rows are heard, each after its own physical trigger and inside its window", async () => {
+  it("seeds 5 and 6, the made-up player: nine rows are heard, each after its own physical trigger and inside its window, none with a line started inside it", async () => {
     const heard = new Set<string>();
     const table: string[] = [];
     for (const seed of [5, 6]) {
@@ -226,12 +231,21 @@ describe("a whole night with the wordless sounds and without", () => {
         heard.add(m.id);
         table.push(`seed ${seed} ${m.man} ${m.id} "${row.on}": trigger ${from!.tick}, sound ${m.tick} to ${m.endTick}`);
       }
+      // THE EXACT HOLDS on a real night: no line of the talk starts inside a sound made in a gap, and none is stopped short.
+      for (const m of wordlessOf(night.world)) {
+        const row = ROWS.find((r) => r.id === m.id)!;
+        expect(m.endTick - m.tick, `${m.id} at ${m.tick} of seed ${seed} was stopped`).toBe(ticksOf(row.seconds));
+        if (!row.under) expect(night.talk.filter((t) => startOf(t) >= m.tick - 1 && startOf(t) < m.endTick), `${m.id} at ${m.tick} of seed ${seed}`).toEqual([]);
+      }
+      const held = wordlessHeldOf(night.world);
+      table.push(`seed ${seed}: wants held (once a want and a cause): by a line due ${held.filter((h) => h.by === "line").length}, by a step due ${held.filter((h) => h.by === "step").length}, by a nudge due ${held.filter((h) => h.by === "nudge").length}, on a step with a happening ${held.filter((h) => h.by === "happening").length}`);
       // The rows keyed and not heard on this night, with how often each was keyed.
       const not = ROWS.filter((r) => !wordlessOf(night.world).some((m) => m.id === r.id)).map((r) => `${r.id} ${night.triggers.filter((t) => t.id === r.id).length}`);
       table.push(`seed ${seed}: keyed and not heard (row, times keyed): ${not.join(", ")}`);
     }
     console.log(`THE ROWS ON A REAL PATH (night.first, capture, the made-up player, the list read)\n${table.join("\n")}`);
-    expect([...heard].sort()).toEqual(["F1.06", "F1.08", "F1.18", "F1.19", "F1.20", "F1.22", "F1.23", "F1.25", "F1.27", "F1.29"]);
+    // F1.08 is not heard on these two nights (it is on seeds 1 and 3: MEASURED in the header of src/faces/wordless.ts).
+    expect([...heard].sort()).toEqual(["F1.06", "F1.18", "F1.19", "F1.20", "F1.22", "F1.23", "F1.25", "F1.27", "F1.29"]);
   }, 600000);
 
   it("F1.26 on a real path: the player wins with less than a pair, everyone folded, and shows; a pair shown names no row", async () => {
@@ -304,6 +318,9 @@ describe("one sound by hand, at a quiet tick of that night's world", () => {
     world.talk.started = [];
     world.talk.coming = [];
     world.game.happenings = [];
+    // The game is over: nothing of it is scheduled.
+    world.game.nextStepTick = null;
+    world.game.nextNudgeTick = null;
     // Nobody steps the men here: each sits idle with no idle business due (his puppet re-arms it on every step of a night).
     for (const m of MEN) Object.assign(world.men[m], { action: "idle", actionUntil: world.tick, nextBusinessAt: Number.MAX_SAFE_INTEGER });
     return { world, ctx: night.ctx, T0: world.tick + 10 * SPACING };
@@ -416,16 +433,107 @@ describe("one sound by hand, at a quiet tick of that night's world", () => {
     for (let T = T0 + 100; T < T0 + 99 + SETTLE; T++) expect(hisRow(world, "Vince", T, ctx, undefined), `tick ${T - T0}`).toBeUndefined();
     expect(hisRow(world, "Vince", T0 + 99 + SETTLE, ctx, undefined)).toEqual({ lineId: "F1.22", speaker: "Vince", what: "sound", startTick: T0 + 99 + SETTLE, endTick: T0 + 99 + SETTLE + ticksOf(0.9), cutTick: null, momentId: null });
     expect(wordlessOf(world).length).toBe(before + 1);
-    // The same fold where his line runs past the window (settle 51 + 180): no sigh.
+    // The same fold where his line runs past the window (settle 51 + 390): no sigh.
     const T1 = T0 + 2 * SPACING;
     world.game.happenings = [fold];
     expect(hisRow(world, "Vince", T1, ctx, undefined)).toBeUndefined();
     world.game.happenings = [];
     const long = line("Vince", T1 + 1);
-    long.endTick = T1 + 200;
-    for (let T = T1 + 1; T < T1 + 200; T++) expect(hisRow(world, "Vince", T, ctx, long)).toBe(long);
-    for (let T = T1 + 200; T < T1 + 600; T++) expect(hisRow(world, "Vince", T, ctx, undefined)).toBeUndefined();
+    long.endTick = T1 + 400;
+    for (let T = T1 + 1; T < T1 + 400; T++) expect(hisRow(world, "Vince", T, ctx, long)).toBe(long);
+    for (let T = T1 + 400; T < T1 + 900; T++) expect(hisRow(world, "Vince", T, ctx, undefined)).toBeUndefined();
     expect(wordlessOf(world).length).toBe(before + 1);
+    // The same fold, the table quiet, and the hand's pot ends before the settle is over: the sigh is about that hand and goes with it.
+    const T2 = T0 + 4 * SPACING;
+    world.game.happenings = [fold];
+    expect(hisRow(world, "Vince", T2, ctx, undefined)).toBeUndefined();
+    world.game.happenings = [ev({ kind: "pot_ended", endedBy: "everyone_folded", winners: ["Sal"], lostAtTheEnd: [] })];
+    expect(hisRow(world, "Vince", T2 + 10, ctx, undefined)).toBeUndefined();
+    world.game.happenings = [];
+    for (let T = T2 + 11; T < T2 + 600; T++) expect(hisRow(world, "Vince", T, ctx, undefined)).toBeUndefined();
+    expect(wordlessOf(world).length).toBe(before + 1);
+  }, 600000);
+
+  it("THE EXACT HOLDS by hand: a line, a step or a nudge due on the sound's last tick holds it, due on the tick after does not; nothing scheduled holds nothing; a step overdue and a happening on the step hold", async () => {
+    const { world, ctx } = await quietWorld();
+    const LEN = ticksOf(ROWS.find((r) => r.id === "F1.23")!.seconds);
+    const refused = ev({ kind: "move_refused", seat: "You", reason: "not_enough" });
+    let n = 60;
+    /** A new night, Vince's want of F1.23 at T, the table quiet: the first tick he may start on. */
+    const wantAt = (): number => {
+      const T = world.tick + n++ * SPACING;
+      world.game.happenings = [ev({ kind: "night_started" })];
+      expect(hisRow(world, "Vince", T - 5, ctx, undefined)).toBeUndefined();
+      world.game.happenings = [refused];
+      expect(hisRow(world, "Vince", T, ctx, undefined)).toBeUndefined();
+      world.game.happenings = [];
+      for (let t = T + 1; t < T + SETTLE; t++) expect(hisRow(world, "Vince", t, ctx, undefined)).toBeUndefined();
+      return T + SETTLE;
+    };
+    const clear = () => {
+      world.talk.coming = [];
+      world.game.nextStepTick = null;
+      world.game.nextNudgeTick = null;
+      world.game.happenings = [];
+    };
+    const set: Record<"line" | "step" | "nudge", (tick: number) => void> = {
+      line: (tick) => { world.talk.coming = [line("Sal", tick)]; },
+      step: (tick) => { world.game.nextStepTick = tick; },
+      nudge: (tick) => { world.game.nextNudgeTick = tick; },
+    };
+    for (const by of ["line", "step", "nudge"] as const) {
+      // Due on the last tick of the sound (start + LEN - 1): held, on that tick and on each tick it stays so.
+      const Tq = wantAt();
+      const heldBefore = wordlessHeldOf(world).length;
+      set[by](Tq + LEN - 1);
+      expect(dueBefore(world, Tq + LEN), by).toEqual({ by, dueTick: Tq + LEN - 1 });
+      expect(hisRow(world, "Vince", Tq, ctx, undefined), `${by} due on the sound's last tick`).toBeUndefined();
+      expect(wordlessHeldOf(world).slice(heldBefore)).toEqual([{ id: "F1.23", man: "Vince", tick: Tq, by, dueTick: Tq + LEN - 1 }]);
+      // Due on the tick after the sound's last (start + LEN): not held, the sound starts.
+      set[by](Tq + 1 + LEN);
+      expect(dueBefore(world, Tq + 1 + LEN), by).toBeNull();
+      expect(hisRow(world, "Vince", Tq + 1, ctx, undefined)?.lineId, `${by} due on the tick after the sound`).toBe("F1.23");
+      // Once a want and a cause: the hold is in the log once.
+      expect(wordlessHeldOf(world).length).toBe(heldBefore + 1);
+      clear();
+    }
+    // Nothing scheduled (null, and a world of an older take with neither field): no hold.
+    {
+      const Tq = wantAt();
+      delete (world.game as { nextStepTick?: unknown }).nextStepTick;
+      delete (world.game as { nextNudgeTick?: unknown }).nextNudgeTick;
+      expect(dueBefore(world, Tq + LEN)).toBeNull();
+      expect(hisRow(world, "Vince", Tq, ctx, undefined)?.lineId).toBe("F1.23");
+      clear();
+    }
+    // A short time left: a step due on the very next tick, and a step overdue (a gate may put it off, never forward), hold for as long as they stand.
+    {
+      const Tq = wantAt();
+      world.game.nextStepTick = Tq + 1;
+      expect(hisRow(world, "Vince", Tq, ctx, undefined)).toBeUndefined();
+      world.game.nextStepTick = Tq - 40;
+      for (let t = Tq + 1; t < Tq + 20; t++) expect(hisRow(world, "Vince", t, ctx, undefined), `overdue, tick ${t - Tq}`).toBeUndefined();
+      // The step is taken on this tick: its happening holds this step (the talk hears it after the men), and the tick after is free.
+      world.game.nextStepTick = null;
+      world.game.happenings = [ev({ kind: "move", seat: "Donnie", move: "call" })];
+      expect(dueBefore(world, Tq + 20 + LEN)).toEqual({ by: "happening", dueTick: world.tick });
+      expect(hisRow(world, "Vince", Tq + 20, ctx, undefined)).toBeUndefined();
+      world.game.happenings = [];
+      expect(hisRow(world, "Vince", Tq + 21, ctx, undefined)?.lineId).toBe("F1.23");
+      clear();
+    }
+    // A hold that outlasts the window: the want is dropped and nothing is said (a timer that never speaks costs the sound: STATED).
+    {
+      const Tq = wantAt();
+      const before = wordlessOf(world).length;
+      for (let t = Tq; t < Tq + 400; t++) {
+        world.game.nextNudgeTick = t + 5;
+        expect(hisRow(world, "Vince", t, ctx, undefined)).toBeUndefined();
+      }
+      clear();
+      for (let t = Tq + 400; t < Tq + 500; t++) expect(hisRow(world, "Vince", t, ctx, undefined)).toBeUndefined();
+      expect(wordlessOf(world).length).toBe(before);
+    }
   }, 600000);
 
   it("is held while his body is not free: a glass at his mouth, or his next idle business due before the sound ends", async () => {

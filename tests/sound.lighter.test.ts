@@ -39,8 +39,9 @@ describe("the lighter struck (stepLighter, src/sound/things.ts)", () => {
     expect(rankedOf("lighter.strike").length).toBe(3);
     const planned = (JSON.parse(readFileSync("src/sound/plan.json", "utf8")) as { entries: { id: string }[] }).entries.map((e) => e.id);
     // Four of the lighter's stayed in the plan until the shop shut the lighter (Dec 15, 2026); two until the shop said
-    // the lid opened (`lighter.open`, src/shop/engine.ts; tests/sound.cigarsays.test.ts); the miss alone since.
-    expect(planned.filter((id) => id.startsWith("lighter.")).sort()).toEqual(["lighter.miss"]);
+    // the lid opened (`lighter.open`, src/shop/engine.ts; tests/sound.cigarsays.test.ts); the miss alone until the
+    // shop said a flick in the extinguisher's blast (Dec 16, 2026; tests/sound.lightermiss.test.ts). None since.
+    expect(planned.filter((id) => id.startsWith("lighter.")).sort()).toEqual([]);
     expect(rankedOf("lighter.flame").length).toBe(1);
     expect(rankedOf("lighter.close").length).toBe(3);
     expect(SOUND.get("lighter.close")?.loop).toBe(false);
@@ -53,11 +54,15 @@ describe("the lighter struck (stepLighter, src/sound/things.ts)", () => {
     expect(readFileSync("src/sound/things.ts", "utf8").match(/id: "lighter\.flame"/g)?.length).toBe(1);
     expect(readFileSync("src/sound/things.ts", "utf8")).toMatch(/id: "lighter\.flame", key: FLAME_KEY/);
     expect(FLAME_KEY).toBe("lighter.flame");
-    // The shop gives the flame no sound of its own: no hook of src/shop names the wheel, the miss, the flame or the
-    // lid shut. The lid opening it does say, as an action for the sound to hear (the lead's B8127; engine.ts, one call).
-    for (const file of ["src/shop/items.ts", "src/shop/engine.ts", "src/shop/hears.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/["'`]lighter\.(strike|miss|flame|close)["'`]/);
-    expect(readFileSync("src/shop/engine.ts", "utf8").match(/activity\("lighter\.open"/g)?.length, "the shop's one lighter.open").toBe(1);
-    for (const file of ["src/shop/items.ts", "src/shop/hears.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/["'`]lighter\.open["'`]/);
+    // The shop gives the flame no sound of its own: no hook of src/shop names the wheel, the flame or the lid shut.
+    // The lid opening and the miss it does say, as actions for the sound to hear (the lead's B8127 and his line of
+    // Dec 16, 2026; engine.ts, one call that says the one or the other).
+    for (const file of ["src/shop/items.ts", "src/shop/engine.ts", "src/shop/hears.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/["'`]lighter\.(strike|flame|close)["'`]/);
+    // (one call with a choice of the two, or two calls: each cue is named once, in a call of `activity(`.)
+    const engineSays = readFileSync("src/shop/engine.ts", "utf8").split("\n").filter((l) => /"lighter\.(open|miss)"/.test(l));
+    for (const l of engineSays) expect(l, l).toMatch(/activity\(/);
+    for (const cue of ["lighter.open", "lighter.miss"]) expect(engineSays.join("\n").split(`"${cue}"`).length - 1, cue).toBe(1);
+    for (const file of ["src/shop/items.ts", "src/shop/hears.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/["'`]lighter\.(open|miss)["'`]/);
   });
 
   it("which lighter: the one the shop shows the flame on (the one a hand holds, else the first in the room; none while the flame is down or the lighter is away)", () => {
@@ -197,14 +202,16 @@ describe("the lighter struck (stepLighter, src/sound/things.ts)", () => {
     }
     expect(litAt).toBeGreaterThan(0);
     const rows = world.sound.events.filter((e) => e.id.startsWith("lighter."));
-    expect(told(rows)).toEqual([`${litAt} play lighter.strike key null loop false thing:lighter`, `${litAt} play lighter.flame key lighter.flame loop true thing:lighter`]);
+    // The lid first since Dec 16, 2026: the shop says `lighter.open` for the lighter a hand holds, bought or the room's own.
+    expect(told(rows)).toEqual([`${litAt} play lighter.open key null loop false null`, `${litAt} play lighter.strike key null loop false thing:lighter`, `${litAt} play lighter.flame key lighter.flame loop true thing:lighter`]);
     // On the very tick the shop's row turned true: the sound steps after the shop in a tick (SYSTEM_ORDER of src/core/world.ts).
-    expect(rows[0].tick).toBe(litAt);
-    const at = rows[0].at as number[];
+    const struck = rows.find((e) => e.id === "lighter.strike")!;
+    expect(struck.tick).toBe(litAt);
+    const at = struck.at as number[];
     const wrist = world.hands.left.wrist.p;
     expect(Math.hypot(at[0] - wrist[0], at[1] - wrist[1], at[2] - wrist[2])).toBeLessThan(0.3);
     expect(world.shop.lighterLit).toBe(true);
-    console.log(`MEASURED, night.later seed 1987: the shop's row true on tick ${litAt}; lighter.strike on tick ${rows[0].tick}, gain ${rows[0].gain.toFixed(3)}, piece ${rows[0].take}, at (${at.map((v) => v.toFixed(2)).join(", ")}), ${Math.hypot(at[0] - wrist[0], at[1] - wrist[1], at[2] - wrist[2]).toFixed(3)} m from the left wrist`);
+    console.log(`MEASURED, night.later seed 1987: the shop's row true on tick ${litAt}; lighter.strike on tick ${struck.tick}, gain ${struck.gain.toFixed(3)}, piece ${struck.take}, at (${at.map((v) => v.toFixed(2)).join(", ")}), ${Math.hypot(at[0] - wrist[0], at[1] - wrist[1], at[2] - wrist[2]).toFixed(3)} m from the left wrist`);
     // DROPPED WITH THE FLAME UP: the shop shuts the lid (its row turns false), the loop has its stop row, the lid sounds.
     hands.add([{ do: "drop", hand: "left" }]);
     let letGoAt = -1;
@@ -218,7 +225,7 @@ describe("the lighter struck (stepLighter, src/sound/things.ts)", () => {
     expect(letGoAt).toBeGreaterThan(litAt);
     expect(outAt).toBeGreaterThanOrEqual(letGoAt);
     night.engine.step(120);
-    const later = world.sound.events.filter((e) => e.id.startsWith("lighter.")).slice(2);
+    const later = world.sound.events.filter((e) => e.id.startsWith("lighter.")).slice(rows.length);
     expect(later.map((e) => `${e.action} ${e.id} key ${e.key} ${e.source}`)).toEqual(["stop lighter.flame key lighter.flame null", "play lighter.close key null thing:lighter"]);
     expect(later[0].tick).toBeGreaterThanOrEqual(letGoAt);
     expect(later[0].tick).toBeLessThanOrEqual(outAt);

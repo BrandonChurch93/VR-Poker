@@ -76,6 +76,11 @@ export interface RoomTransientState {
   tapeDoorOpen: boolean;
   /** The tick the door last moved (the eject that opened it, the play that reseated the tape and shut it); null while it has not moved this night. */
   tapeDoorMovedAtTick: number | null;
+  /**
+   * How far open the door stood (0 shut to 1 full open) on the tick it last began to move: the swing that follows
+   * starts there, so a key pressed in the middle of a swing turns the door round where it is (src/shop/boomdoor.ts).
+   */
+  tapeDoorOpenAtMove: number;
   radioDucked: boolean;
   extinguisherBlasting: boolean;
   /** The clippers' one voice (clip.buzz) is asked for and not yet stopped: src/shop/items.ts, the lead's B3517 (5). */
@@ -146,6 +151,7 @@ export const createRecoveryState = (): RecoveryState => ({
     tapeEndsAtTick: null,
     tapeDoorOpen: false,
     tapeDoorMovedAtTick: null,
+    tapeDoorOpenAtMove: 0,
     radioDucked: false,
     extinguisherBlasting: false,
     clippersRunning: false,
@@ -335,6 +341,7 @@ export const resetRecoveryForNewNight = (state: RecoveryState): void => {
     tapeEndsAtTick: null,
     tapeDoorOpen: false,
     tapeDoorMovedAtTick: null,
+    tapeDoorOpenAtMove: 0,
     radioDucked: false,
     extinguisherBlasting: false,
     clippersRunning: false,

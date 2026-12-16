@@ -282,6 +282,7 @@ export const createTalk = (options: TalkOptions): Talk => {
   let inNight = false;
   // A talk is made for one night. A second "night.start" is not a new night and changes nothing.
   let nightStarted = false;
+  let nightLeaving = false;
   let nightNumber = memoryIn.nightsPlayed + 1;
   let lastNightBust = memoryIn.lastNightBust;
   let saidTonight = new Set<string>();
@@ -1382,6 +1383,20 @@ export const createTalk = (options: TalkOptions): Talk => {
           }
         }
         break;
+      case "look.pink_light.end":
+        for (const p of [...queue]) {
+          if (p.moment.id === "C12.m02") {
+            drop(p, "the player looked away from the pink light before the reaction began");
+          }
+        }
+        break;
+      case "player.leaves":
+        nightLeaving = true;
+        for (const p of [...queue]) {
+          drop(p, "the player left the table before this began");
+        }
+        timers = [];
+        break;
       case "pour.overfill":
       case "glass.over":
         n.spilledAt = h.tick + 1;
@@ -1435,6 +1450,7 @@ export const createTalk = (options: TalkOptions): Talk => {
 
   const handle = (h: Happening) => {
     if (h.kind !== "night.start" && !inNight) return;
+    if (nightLeaving && h.kind !== "night.end") return;
     if (h.kind === "night.start") {
       if (nightStarted) {
         note("", "a second night.start was told to a talk that is made for one night, and nothing was done");
