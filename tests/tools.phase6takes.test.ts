@@ -1,5 +1,5 @@
 // B8236: Real player-hand routes for the Phase 6 shot list (menu in hand, quarters bought,
-// extinguisher blast on Sal, hairspray on Vince, and flare strike), verified without modifying
+// extinguisher blast on Sal, hairspray on Sal (B8511), and flare strike), verified without modifying
 // existing presets or their event times/guarantees.
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -21,6 +21,15 @@ describe("Phase 6 real player-hand take routes (tools/phase6takes.mjs)", () => {
   // exact event and mark count. Counted in ticks and metres; nothing here is a wall time.
   const ARM_M = 0.56;
   const hasStream = existsSync(new URL("../src/shop/stream.ts", import.meta.url));
+
+  it("B8511: the hairspray shot is aimed at Sal, who has a line and an answer of his own for it, 45 ticks after the working place", () => {
+    expect(Object.keys(PHASE6_SHOTS)).toEqual(["menu-in-hand", "quarters-bought", "extinguisher-sal", "hairspray-sal", "flare-strike"]);
+    const use = PHASE6_SHOTS["hairspray-sal"].use;
+    expect(use.targetMan).toBe("Sal");
+    expect(use.expectEvent).toBe("use.hairspray.spray.sal");
+    expect(use.closings).toEqual([[45, 30]]);
+    expect(use.expectLine).toBe("G4.04");
+  });
 
   for (const shot of Object.keys(PHASE6_SHOTS)) {
     it(`${shot}, the negative case (B8393): with no lean the card and the served thing lie past the arm, and the tool says so`, async () => {
@@ -79,6 +88,9 @@ describe("Phase 6 real player-hand take routes (tools/phase6takes.mjs)", () => {
         if (use.targetMan) expect(measures.work.closings.at(-1).named).toBe(use.targetMan);
         // the eyes are on the man the thing is aimed at as the finger closes (degrees off the middle of his head as drawn)
         if (use.targetMan) for (const c of measures.work.closings) expect(c.eyesOffDeg).toBeLessThanOrEqual(15);
+        // B8511: where the shot asks the man's own answer and line, both begin after the thing's work, in ticks
+        if (use.expectAnswer) expect(measures.answerTick).toBeGreaterThanOrEqual(measures.useTriggeredTick);
+        if (use.expectLine) expect(measures.lineTick).toBeGreaterThanOrEqual(measures.useTriggeredTick);
       } else {
         // A tree with no aimed nozzle hears a man within 0.4 m of his head only: out of the arm's reach from the
         // seat. The take is then a FAIL that names the measured distance; no hit is made up.

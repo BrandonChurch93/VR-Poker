@@ -18,7 +18,7 @@ import { HANDWORK, handwork } from "./lib/handwork.mjs";
 import { mixTake, roadsOf } from "./mix.mjs";
 
 export const USAGE =
-  "Usage: node tools/phase6takes.mjs [--shot menu-in-hand|quarters-bought|extinguisher-sal|hairspray-vince|flare-strike|all] [--seed N] [--out DIR] [--check-sound] [--no-lean]";
+  "Usage: node tools/phase6takes.mjs [--shot menu-in-hand|quarters-bought|extinguisher-sal|hairspray-sal|flare-strike|all] [--seed N] [--out DIR] [--check-sound] [--no-lean]";
 
 export const PHASE6_SHOTS = {
   "menu-in-hand": {
@@ -81,8 +81,11 @@ export const PHASE6_SHOTS = {
     use: { targetMan: "Sal", hand: "right", expectEvent: "use.extinguisher.blast.sal", expectMark: "frostUntil", closings: [[0, 12], [32, 75]] },
     tailSeconds: 9,
   },
-  "hairspray-vince": {
-    what: "Right index buys hairspray on the card; Sal slides it over; left hand grabs it, aims at Vince, and sprays him.",
+  // B8511: the hairspray goes on Sal, not on Vince. script/shop_events.json gives use.hairspray.spray.vince no
+  // moment (no line of his), and Vince's answer row is a stand-in; Sal has both: his line G4.04 (moment G4.m03)
+  // and his own answer (sal.answer.use.hairspray.spray.sal, built).
+  "hairspray-sal": {
+    what: "Right index buys hairspray on the card; Sal slides it over; left hand grabs it, aims at Sal, and sprays him; he says his line and plays his own answer.",
     buySteps: [
       { do: "wait", seconds: 0.4 },
       { do: "tap", press: "shop.card.pick", hand: "right" },
@@ -97,7 +100,10 @@ export const PHASE6_SHOTS = {
       { do: "rest", hand: "right" },
     ],
     item: "hairspray",
-    use: { targetMan: "Vince", hand: "left", expectEvent: "use.hairspray.spray.vince", expectMark: "wetUntil", closings: [[0, 30]] },
+    // The finger closes 45 ticks after the working place is reached: by then Sal has taken the money of the
+    // purchase (MEASURED on seed 1987: his "take the money" runs to tick 1064, the spray lands at 1078, his answer
+    // begins at 1080; with the finger closed at once the spray landed at 1033 and no answer was begun).
+    use: { targetMan: "Sal", hand: "left", expectEvent: "use.hairspray.spray.sal", expectMark: "wetUntil", closings: [[45, 30]], expectAnswer: true, expectLine: "G4.04" },
     tailSeconds: 9,
   },
   "flare-strike": {
@@ -347,6 +353,23 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
     }
   }
 
+  // THE MAN'S OWN ANSWER (where the shot asks it): the first tick his puppet is in "answer" for this very event
+  // (ManState.args[0] is the event's name), and the first tick the asked line of his is begun. Read from the
+  // take's own rows; nothing is started here.
+  let answerTick = null;
+  let lineTick = null;
+  if (spec.use?.expectAnswer && man) {
+    for (const [tick, s] of slices.men) {
+      const m = s?.[man];
+      if (m && m.action === "answer" && m.args?.[0] === spec.use.expectEvent) { answerTick = tick; break; }
+    }
+  }
+  if (spec.use?.expectLine) {
+    for (const [tick, s] of slices.talk) {
+      if ((s?.started ?? []).some((x) => x.lineId === spec.use.expectLine)) { lineTick = tick; break; }
+    }
+  }
+
   const take = {
     format: "vr-poker-world-take",
     version: 1,
@@ -400,6 +423,8 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
       faults.push(`the hand's work of ${spec.item} did not raise ${spec.use.expectEvent}${why}`);
     }
     if (spec.use.expectMark && maxMarkUntil === null) faults.push(`${man}.${spec.use.expectMark} was never set`);
+    if (spec.use.expectAnswer && answerTick === null) faults.push(`${man}'s puppet never began his answer to ${spec.use.expectEvent}`);
+    if (spec.use.expectLine && lineTick === null) faults.push(`the line ${spec.use.expectLine} was never begun`);
     if (useTriggeredTick !== null && recoveredTick === null) faults.push(`the work of ${spec.item} had not gone by ${REACH.recoveryMostSeconds} s after it`);
     // IN REACH: the wrist the tool leads stays within the arm's two bones of its shoulder, and the eyes stay over the seat.
     if (reach.ownMostM > armM) faults.push(`the led wrist stood ${reach.ownMostM.toFixed(3)} m from its shoulder at tick ${reach.ownTick}: the arm is ${armM} m`);
@@ -433,6 +458,8 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
     aimedNozzle: stream !== null,
     usedHand: side,
     targetMan: man,
+    answerTick,
+    lineTick,
     work,
     reach: meter.measures(),
     handSliceChanges: slices.hands.length,
