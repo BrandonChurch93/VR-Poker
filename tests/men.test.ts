@@ -450,7 +450,9 @@ describe("the men: every happening of the game has its action, inside the game's
       { action: "shuffle", from: "shuffle_started", to: ["deal_started"], seconds: paceSeconds.shuffle },
       // Rulings B112 and B133: his deal starts at `deal_done` (the cards have their names) and the round opens only after it.
       { action: "deal", from: "deal_done", to: ["betting_round_started"], seconds: paceSeconds.deal },
-      { action: "push the pot", from: "pot_ended", to: ["pot_pushed"], seconds: paceSeconds.potPush },
+      // The lead's B8045 (Dec 15, 2026): he pushes when the game pushes the pot (`pot_pushed`), with the money, and
+      // the hand does not end under his hands. (Before: from `pot_ended` to `pot_pushed`, ahead of the money.)
+      { action: "push the pot", from: "pot_pushed", to: ["hand_ended"], seconds: paceSeconds.potPush },
       // Ruling B931 (2): his gather starts at `hand_ended` (when the table gathers the cards) and finishes before the next hand's ante call.
       { action: "gather the cards", from: "hand_ended", to: ["ante_called", "night_ended"], seconds: paceSeconds.beforeAnteCall },
     ];
