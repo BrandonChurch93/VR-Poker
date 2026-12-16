@@ -45,6 +45,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 579, Dec 16, 2026, 1:43:01 PM MT, 27 min 30 s since 578. Decision needed: none. Direct chat, routine notification suppressed, none held. Attached VR Poker Working Looks 1475 Two stacks in, 1476 Returning change, 1478 Holding the pot, 1480 Stack in transit, and both finished clips. MEASURED: Table Test 10 Making change (359 pictures, 5.983 s, SHA-256 2c977e7bc830ce38a0f2857a9bdcdae1b6727746124addf278f880038d4edcea) and Table Test 11 Vince's pot (346 pictures, 5.767 s, SHA-256 da13fc01eb12862d24b54d201cc7990a8eef11f59493e60441e656731d751376), both H.264 at 640 by 360, 60 fps, silent. Local live first nights, seed 1987, no autoplay. The first capture's input log shows a two-stack shove paid $10 at 3873 and the extra stack back at 3904. On ad36203b5 the player folded, kept hold of stack.Sal.13 while ownership went to Vince on his $100 win at 7724, let it go at 7801 and the stack reached his pile by 7840. Not public or headset evidence. Build G remains the live player.
+
 - Status 578, Dec 16, 2026, 1:15:31 PM MT, 27 min 39 s since 577. Decision needed: none. Direct chat, routine notification suppressed, none held. VR Poker - Working Looks 1470 Dice in hand, 1471 Five and two, 1472 Crossing the line, 1473 Ante paid and Table Test 09 Dice and the opening ante, all five attached. MEASURED, local capture only: SHA-256 f46294598f15d6da50245762e046f291c03219406ed552e7c1cb45b9984ef57b, 452 H.264 pictures, 640 by 360 at 60 fps, 7.533 s, silent. Night.first, seed 1987, live, no autoplay: dice.0 rests on 5 at 3758, dice.1 on 2 at 3787, dice.seven, Sal C7.02 at 3799 and A1.10 at 3900, paid $10 at 4006. Not captured on the public address or on Quest. G is live; this work is not yet deployed.
 
 - Status 577, Dec 16, 2026, 12:47:52 PM MT, 27 min 33 s since Status 576. Decision needed: none. Direct chat. Routine notification suppressed, none held. Working Looks 1467 Ready with a peanut, 1468 In the glass and 1469 Donnie answers; Table Test 08 A peanut in Sal's glass. MEASURED 640 by 360, 417 H.264 pictures at 60 fps, 6.95 seconds, no audio, SHA-256 c95da0b9f6eb93f25b9f82daf6d5d78cf64341b1ac1dcb14082fdb826743d6fe. All four attachments persisted. Local clip from the renderer on 013a623d8 (STATED: the bowl bought by a shop.buy setup press, mouse thereafter). Not a public-site recording, not a real headset. Two failing local repeats kept open, not treated as passes. Public G unchanged.
@@ -650,13 +652,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 1:15 PM MT
+- Tick: Dec 16, 2026, 1:43 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 240 h 46 min (open); phase 4 240 h 46 min (open); phase 5 240 h 46 min (open); phase 6 16 h 01 min (open); phase 7 16 h 01 min (open).
-- Last status: Dec 16, 2026, 1:15 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 241 h 13 min (open); phase 4 241 h 13 min (open); phase 5 241 h 13 min (open); phase 6 16 h 29 min (open); phase 7 16 h 29 min (open).
+- Last status: Dec 16, 2026, 1:43 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2769,6 +2771,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - Dec 16, 12:48 to 1:04 PM MT, B9100 to B9119 grouped. B9102: prove separate landings as well as release, with Sal breaking a roll over 52 ticks and no change to who owes whom. B9112: a piece held when the game pays a pot must stay visible in the same hand, be counted once for its new owner and get to that pile after release. A four-stack plan is not four physical grips. Keep both tests. Donnie's last held stroke and his released reserve payment are separate fixes. Compare both the event and the spoken line in the street-siren runs, without altering playback.
 - Dec 16, 1:04 to 1:16 PM MT, B9120 to B9135 grouped. Carry the winner's claim through a wait already in progress, including the next ante; test a split separately. Test a real grab and release in the browser, not only constructed hands. Keep the original time limit on the far-place test and use the nearest free place predicted by the table as the comparison. Sal's reaction to a raise may finish during his turn to the player, but not over a competing action. A face without a recording must not move a mouth: prove actual non-mouth tracks and their use independently of sound. Keep the packed-page farewell fade separate from a stepped simulation. Joiner may use the future orientation on landing and bring the five isolated 52-tick links for review; no old refund chain.
+
+- Dec 16, 1:16 to 1:43 PM MT, B9136 to B9169 grouped. Keep the card's actual place through the descent, check touch there, and use Vince's posed hand for its claim. Let a deliberate peanut throw cross the table and allow a backward lean without dropping a grip. Keep the player seated through the lamp fade; make a second save an error. Track pot pushes, change, split and tossed awards as distinct cases. Separate stationary roll exchanges from the held case and test both against the wrist. Refuse a shop delivery with no room before charging. Use upper-face motion only for the 15 remaining silent choices: nine read events and six read the body clock. Require an independent replay with the real files and with each removed, no substituted speech and no part promoted on a test marker. Regenerate stale Sal head steps separately, since both existing tiers failed on the unchanged base. Keep the pack and lobby stamp checks intact; do not put an incomplete player at the live address. Continue the game, not the paused quality work.
 
 ## Calls by the manager
 
@@ -5136,6 +5140,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 16, 1:43:01 PM MT. Status 579 delivered directly with four local stills, two clips, live address and phase table. Routine notification suppressed, none held. Joined through ad36203b5; build I's first three attempts stopped at the reserve guard without a stamp. Silent witnesses/unvoiced 128/128, body and drum 19/19, original head steps red on both tiers, regenerated steps 2/2 and typecheck green. Separate checks of reach still required. Quality paused, 0/36 h used with 18 reserved; project and lowest scene unjudged. No paid calls.
 
 - Dec 16, 1:15:31 PM MT. Status 578, 27 min 39 s. Four local stills, one clip, public link and phase table delivered. Suppressed routine notification; none held. Quality paused, 0/36 h used and 18 reserved, project and lowest scene unjudged. No new paid calls. Continue with the joined browser run.
 
