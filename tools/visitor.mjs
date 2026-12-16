@@ -494,10 +494,22 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       await step(60);
       left = await ui();
     }
+    // The farewell (donnie_head_second's restart, 5174536ab): a page that stays seated while the men say good
+    // night stands up only when the game itself says over. So the visitor waits, by ticks and never by a wall
+    // time, until the page is no longer seated or the game is over; a page that stood up at the leaving waits 0.
+    const leftAtTick = left.tick;
+    for (let i = 0; i < 120 && left.nightOver && left.seated && !left.over; i++) {
+      await step(30);
+      left = await ui();
+    }
+    const farewellTicks = left.tick - leftAtTick;
+    await frame();
+    left = await ui();
     await shutter(left.tick, true);
     await page.screenshot({ path: join(outDir, "left.png") });
     record.help = { opened: helped.helpOpen, tick: helped.tick };
-    record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown };
+    record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown, farewellTicks, gameOver: left.over, seated: left.seated };
+    console.log(`  tick ${String(left.tick).padStart(6)}  after the leaving: ${farewellTicks} ticks of farewell stepped; game.over ${left.over}, the page seated: ${left.seated}`);
     console.log(`  tick ${String(left.tick).padStart(6)}  leaving: L held for 2.2 s with the help open: ${left.nightOver ? `the night is over (${left.reason})` : "the night did NOT end"}; the page ${left.sitShown ? 'shows "Sit down" again' : 'does not show "Sit down"'}`);
     // ---- --again (the lead's B8314): the visitor who left presses "Sit down" again in the same page, and then
     // loads the page anew in the same browser and sits once more. What was kept, the night's number and the first
