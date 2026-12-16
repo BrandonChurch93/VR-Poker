@@ -126,7 +126,7 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   },
   move_refused: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "wave it back", look: "You" }] : lookAt("You")),
   player_all_in: (_e, me) => (me === "Donnie" ? [{ action: "lean in", look: "You" }] : lookAt("You")),
-  stacks_returned: (e, me, _t, c) => (e.seat === me ? [{ action: "take stacks back", must: true }] : me === dealer(c) && e.seat === "You" ? [{ action: "slide stacks back", args: [e.seat], must: true }] : none()),
+  stacks_returned: (e, me, _t, c) => (me === dealer(c) && e.seat !== me ? [{ action: "slide stacks back", args: [e.seat], must: true }] : e.seat === me ? [{ action: "take stacks back", must: true }] : none()),
   // ---- the draw ----
   draw_started: (_e, _me, _t, c) => lookAt(dealer(c)),
   draw_turn_started: (e, me) => (e.seat === me ? lookAt("cards") : lookAt(e.seat)),
