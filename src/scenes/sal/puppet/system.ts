@@ -163,6 +163,10 @@ export const hasHisCards = (world: Readonly<World>, me: ManName): boolean => {
 const isFiniteV3 = (p: readonly number[] | null | undefined): p is Vec3 =>
   !!p && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
 const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.call(ACTIONS, name);
+/** His answer to a thing done to him (./respond.ts, `thing_done`): one of the three moves, with the event's name. */
+const waitsAsAnswer = (action: string, args: readonly (string | number)[]): boolean =>
+  (action === "answer" || action === "lean back" || action === "lean in") && typeof args[0] === "string" && args[0].includes(".");
+
 const ticksOf = (seconds: number, ctx: Ctx): number => {
   if (!Number.isFinite(seconds) || seconds <= 0) return 1;
   return Math.max(1, Math.min(1e9, Math.round(seconds * ctx.clock.tickHz)));
@@ -918,7 +922,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // THE TAKE WHOLE (B8265): and behind his take of money owed.
       const inTake = me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil;
       if (inRow || inTopUp || inTake) {
-        s.queue = [...s.queue, ...run];
+        // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
+        s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
         const all = keeps ? [...s.queue, ...run] : run;
         s.queue = all.slice(1);
@@ -966,6 +971,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       }
       if (cards) s.cards = cards;
       if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
+    } else if (me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil && s.queue.length === 0 && may?.action && waitsAsAnswer(may.action, may.args ?? [])) {
+      // A THING DONE TO HIM WHILE HE TAKES MONEY OWED (the lead's B8342: "carry the action queue through a real
+      // thrown ball while taking a price"): the take is whole, the stack stays in his hand, and his answer is
+      // not lost: it waits in his queue as an order does and begins on the step the take is over. One waits,
+      // the first; an order of the game that comes meanwhile takes its place (above).
+      s.queue = [{ action: may.action, args: may.args ?? [], ticks: ticksOf(safeActionOf(may.action).seconds(may.args ?? []), ctx) }];
     } else if (cards && cards !== s.cards) {
       // His cards came or went with no action of his own: his hands find their new rest.
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
