@@ -602,3 +602,8 @@ Focused runs started on J2 and on 32846850970d for the before row. B withdrawn b
 P1 4c1d7e8b2584 (scratch on trial-52 4095d25fe573, onmove.ts +12/-2): night 1987/27400 PAST 4 to 0; rollsplit still 4 red of 8 (2 moved to the one-landing bar), guard 4 red of 13 (was 3). Not a fix; sent to lead (2086) and twenty.
 J2 95afa8e846b0 focused rows sent (2084); owedbooks file and patch sent to lead (2085). men.salfine 2 red on J2, prior pending.
 Next: lead test men.reserve-payment crossings after release (B9065).
+
+## 12:40 PM Dec 16: B9076 one-landing scratch V2 0722fa49c6b4 (on P1 4c1d7e8b2584, not pushed)
+MEASURED: SEED=1987 MOST_TICKS=27400 PAST 4 to 0, PILE ORDER through 4 to 0; table.rollsplit 4 failed to 2 failed of 8 (4 pot, 5 pot left).
+MEASURED: guard 4 failed of 13: the 3 held cases and :426 (You.17/You.19 heights swapped: You.19 lies +46, a tick after You.17).
+MEASURED on prior lead/gameplay 32846850970d: men.salfine 2 failed of 3 (as on J2); game.endsbyhands 14 passed (J2: 1 failed of 14).
