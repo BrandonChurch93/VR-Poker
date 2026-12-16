@@ -9,7 +9,7 @@ import { loadGlb } from "../../core/prefetch";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, salShowFanHoldAt, showSinceOf, showTurnOf, showTurnShare, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
 import { drawsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -1850,9 +1850,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // on the list-read night of seed 2 with the holds' 08a649a8 and Sal's c77db17f merged: card.37, six ticks
     // out of Vince's fan, stepped 60.5 mm at tick 45264, 43.0 mm of it the world's and the rest 11/17 of his
     // left hold's step of 31.6 mm with what the built hand is away from the world's coming off.
-    const holdLThen = (name: "Sal" | "Vince" | "Donnie", man: HeldBody, tick: number): Pose => {
-      type Start = { action: string; variant: number; since: number; line?: unknown; lineSince?: unknown };
-      type Slice = { action: string; variant: number; actionSince: number; actionUntil?: number; before?: Start | null; befores?: Start[] };
+    type Start = { action: string; variant: number; since: number; line?: unknown; lineSince?: unknown };
+    type Slice = { action: string; variant: number; actionSince: number; actionUntil?: number; before?: Start | null; befores?: Start[] };
+    // His slice as it stood on a tick gone by: read back to the start he was in on that tick.
+    const sliceThen = (name: "Sal" | "Vince" | "Donnie", tick: number): Slice => {
       let slice = world.men[name] as unknown as Slice;
       for (let n = 0; n < 12 && tick < slice.actionSince; n++) {
         const before = slice.befores && slice.befores.length > 0 ? slice.befores[0] : slice.before;
@@ -1860,6 +1861,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const rest = (slice.befores ?? []).slice(1);
         slice = { ...slice, action: before.action, variant: before.variant, actionSince: before.since, actionUntil: slice.actionSince, before: rest[0] ?? null, befores: rest };
       }
+      return slice;
+    };
+    const holdLThen = (name: "Sal" | "Vince" | "Donnie", man: HeldBody, tick: number): Pose => {
+      const slice = sliceThen(name, tick);
       const starts = (slice.befores && slice.befores.length > 0 ? slice.befores : slice.before ? [slice.before] : []).map((b) => `${b.action}.${b.variant}.${b.since}`).join(",");
       const key = `${tick}|${slice.action}.${slice.variant}.${slice.actionSince}.${slice.actionUntil ?? ""}|${starts}`;
       let kept = thenHoldCache.get(man);
@@ -1873,7 +1878,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       kept.set(key, pose);
       return pose;
     };
-    const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, byPlay: (now: () => HeldNow) => number, fanAt: (holdL: Pose) => Pose): void => {
+    const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, byPlay: (now: () => HeldNow) => number, fanAt: (holdL: Pose, tick: number, t: Thing | null) => Pose): void => {
       if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
       const inFan = (t: Thing): boolean => spotOf(t) === "fan";
       // His fan, and the cards of his row that are still on their way down from his hand.
@@ -1893,7 +1898,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           if (onMove?.hidden) continue;
           const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
           const open = t.data.toFaceUp === true;
-          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open, list));
+          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then, from.at !== null && from.at < frame.tick ? from.at : frame.tick, t), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open, list));
         }
       }
       if (fan.length === 0) return;
@@ -1909,7 +1914,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       }
       now();
       const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
-      const hold = fanAt(holdL);
+      const hold = fanAt(holdL, frame.tick, fan[0] ?? null);
       const seatCode = CARD_HELD_SEAT_CODE[name];
       fan.forEach((t, i) => {
         // The light's held-card fill (B1244, 3) is for a card that is in his hand: one on its way between his
@@ -1925,11 +1930,24 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         // in "show his cards" on the tick his body steps (his hand turns over in one step of his clip with
         // the five cards on their way down from it).
         const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
-        const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid)), Number(t.data.fanI), Number(t.data.fanN)).q;
+        const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid), laid, t), Number(t.data.fanI), Number(t.data.fanN)).q;
         salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true, list));
       });
     };
-    carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
+    // HIS FAN TURNS WITH HIS HAND WHILE HE SHOWS IT (cards.ts, `salShowFanHoldAt`; the lead's B8503): for a card
+    // his hand shows, or one laid from the show and still on its way down, the fan is the upright fan of the tick
+    // the show began on carried by the turn his left hold has made since, a puppet step's turn over its ticks.
+    // Every other card of his is in the upright fan at his hold's place, as before, and so is every card with
+    // no body of his drawn. Nothing is kept here: his hold on the ticks gone by is read from his slice (`holdLThen`).
+    carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL, tick, t) => {
+      const since = showSinceOf(t);
+      if (since === null || !builtSal || !(tick > since)) return salFanHoldAt(holdL.p);
+      const sal = builtSal as HeldBody;
+      const from = holdLThen("Sal", sal, since);
+      const { ago, share } = showTurnShare(sliceThen("Sal", tick).actionSince, tick);
+      const before = share >= 1 ? null : tick - ago > since ? holdLThen("Sal", sal, tick - ago) : from;
+      return salShowFanHoldAt(holdL, from, before, share);
+    });
     for (const name of ["Vince", "Donnie"] as const) {
       const held = heldBy(name);
       // `fanFlipTicks` (src/scenes/men/holds.ts) is the ticks since he last laid his fan down or took it up in what he plays.

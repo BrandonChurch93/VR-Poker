@@ -965,6 +965,51 @@ const qBetween = (a: Quat, b: Quat, s: number): Quat => {
   return qUnit([a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb, a[3] * wa + b[3] * wb]);
 };
 
+/**
+ * SAL'S FAN TURNS WITH HIS HAND WHILE HE SHOWS IT (the lead's B8503, Dec 16, 2026: "take Sal's show fan through the
+ * turn and laydown"). His fan is drawn upright at the place of his left hold whatever the hold's turn
+ * (`salFanHoldAt`), so the wrist's turn of "sal.action.show-his-cards.1" was drawn on his hand and not on his cards.
+ * MEASURED Dec 16, 2026 on the lead's 60f96dceacf8, the rough body posed on the file's steps: his hold turns 0 to
+ * 50 degrees over the lift (steps 0 to 7), then 77, 108, 140, 176, 145 degrees from step 0 at steps 8 to 12, and is
+ * still on 13 to 22; the faces of an upright fan are turned away from the player's eyes on all of it (the cosine
+ * between the middle card's face and the line to the eyes -0.78 at step 0), and those of a fan carried by that
+ * turn are toward them from step 10 (0.12, then 0.54, and 0.71 on steps 12 to 22).
+ * From the tick the game shows his hand (`from`: his hold as it stood then) the fan is the upright fan of that
+ * tick carried by the turn his hold has made since: the same turn takes the fan's own turn and its place from
+ * the hold. On the tick of `from` that is the upright fan, so nothing steps where the show begins.
+ * His body steps one tick in `ticksPerStep`, and a puppet step of the turn is 31 to 45 degrees: carried whole on
+ * that tick the middle card went 84 to 101 mm in the tick (the place of the hold itself 43). So the turn is taken
+ * in equal shares over the ticks of the puppet step (`before`: his hold as it stood on the step before; `share`:
+ * how much of the step's turn is taken, `showTurnShare`): MEASURED the most a card's middle goes in a tick 55.8 mm
+ * and 11.3 degrees, and on the last tick before his next step the fan is where his hand has it.
+ */
+export const salShowFanHoldAt = (hold: Readonly<Pose>, from: Readonly<Pose>, before: Readonly<Pose> | null = null, share = 1): Pose => {
+  const up = salFanHoldAt(from.p);
+  const back: Quat = [-from.q[0], -from.q[1], -from.q[2], from.q[3]];
+  const whole = qUnit(qMul(hold.q, back));
+  const s = Number.isFinite(share) ? Math.min(1, Math.max(0, share)) : 1;
+  const turn = before && s < 1 ? qBetween(qUnit(qMul(before.q, back)), whole, s) : whole;
+  const off = qTurn(turn, [up.p[0] - from.p[0], up.p[1] - from.p[1], up.p[2] - from.p[2]]);
+  return { p: [hold.p[0] + off[0], hold.p[1] + off[1], hold.p[2] + off[2]], q: qUnit(qMul(turn, up.q)) };
+};
+/**
+ * Which hold his fan's turn is taken from on `tick`, and how much of the step since: his body stepped `ago - 1`
+ * ticks ago (his steps are whole puppet steps from his action's start), `ago` ticks ago his hold was as it stood
+ * through the step before, and `share` of the turn between the two is taken (1 on the last tick of the step).
+ */
+export const showTurnShare = (actionSince: number, tick: number, ticksPerStep = DEFAULT_TICKS_PER_STEP): { ago: number; share: number } => {
+  const k = Number.isFinite(ticksPerStep) && ticksPerStep >= 1 ? Math.round(ticksPerStep) : 1;
+  const gone = Number.isFinite(actionSince) && Number.isFinite(tick) ? (((Math.round(tick - actionSince) % k) + k) % k) + 1 : k;
+  return { ago: gone, share: gone / k };
+};
+/** The tick his show began on for a card of his that his hand shows or has laid from a show (`showFrom`, `fanShow`), or null. */
+export const showSinceOf = (t: Readonly<Thing> | null | undefined): number | null => {
+  const d = t?.data;
+  if (!d) return null;
+  const at = typeof d.showFrom === "number" ? d.showFrom : typeof d.fanShow === "number" ? d.fanShow : null;
+  return at !== null && Number.isFinite(at) ? at : null;
+};
+
 /** The turn about the normal is taken between this less a whole turn and this, radians (see `faceTurnOf`). */
 const TWIST_CUT = (270 * Math.PI) / 180;
 /**
@@ -1543,7 +1588,7 @@ export const showTurnOf = (t: Readonly<Thing>): Pose | null => {
   return showTurnPose(seat, Number(t.data.slot), t.data.showUp / SHOW_TURN_TICKS);
 };
 
-const WAY_KEYS = ["fanUp", "fanOf", "fanDx", "fanDy", "fanDz", "fanI", "fanN", "fanSeat", "fanAt"] as const;
+const WAY_KEYS = ["fanUp", "fanOf", "fanDx", "fanDy", "fanDz", "fanI", "fanN", "fanSeat", "fanAt", "fanShow"] as const;
 /** A card that rides on a path gives up this much of its way from the hand in a tick, at the most, metres. */
 const RIDE_STEP_M = 0.02;
 /** Takes a card's way off it: it is at the end its spot names, or where its path has it. */
@@ -1982,7 +2027,9 @@ export const stepSalShow = (things: ThingsSlice, sal: SalCardActionState | null 
   }
   if (!lay) return;
   for (const t of things.list) if (t && t.kind === "card" && typeof t.data?.showFrom === "number") delete t.data.showFrom;
-  layFanOnItsWay(things, "Sal", true, tick);
+  // Each card laid keeps the tick its show began on for as long as it is on its way down (`fanShow`, one of the
+  // way's keys: `dropWay`): the drawer turns it from the fan as his hand showed it (`salShowFanHoldAt`).
+  for (const t of layFanOnItsWay(things, "Sal", true, tick)) if (typeof t.data.fanUp === "number") t.data.fanShow = from;
 };
 
 /** Which men the faces of a held fan are turned to: the face looks toward his eyes. */
