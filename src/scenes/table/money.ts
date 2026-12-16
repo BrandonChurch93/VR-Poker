@@ -739,6 +739,12 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
   for (const t of moneyOf(things, seat)) {
     if (left <= 0) break;
     if (t.where !== "table" || t.heldBy !== null || !isPastTheLine([t.p[0], t.p[2]])) continue;
+    // A stack of his that is going back to him (the extra of an earlier move, a return: stamped take_back and not
+    // landed) does not lie there: it waits for the dealer's hand or rides under it, and is no part of a new push
+    // (the lead's B8550). MEASURED before, tests/table.extraspend, a made step on seed 1: his roll laid past the
+    // line beside an extra of three still on its way and the table told to take its worth, 5: it took two stacks
+    // of the extra (2 of 5) and left the roll his, past the line.
+    if (t.data.path === true && t.data.mvKind === "take_back") continue;
     if (stacksWorth(t) > left) continue;
     t.data.spot = "pot";
     t.data.pile = -1;
@@ -765,7 +771,10 @@ export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
   const went: Thing[] = [];
   const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
   const lying = moneyOf(things, seat)
-    .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]))
+    // Not one that is going back already (as `takeWhereItLies`): it keeps its stamp and its dealer's gesture.
+    // MEASURED before, tests/table.extraspend, a made step: one more stack laid there and one sent back: a stack of
+    // the first extra was stamped again and the stack laid stayed past the line.
+    .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]) && !(t.data.path === true && t.data.mvKind === "take_back"))
     .sort((a, b) => stacksWorth(b) - stacksWorth(a) || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
   const send = (t: Thing): void => {
     const worth = stacksWorth(t);
