@@ -31,6 +31,10 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
   let rowsWhole = false;
   let gate: GateWaits = { rows: {}, bySeat: {} };
   let seenStep = -1;
+  // The reader's toldStacks rises only on a physical commit and falls
+  // only after the player's money settles. Named pushes never change it.
+  let toldStacks = 0;
+  let physicalShort = 0;
   // How many of the night's happenings the world has been shown.
   let shown = 0;
   const show = (world: World) => {
@@ -104,6 +108,8 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
             },
       });
       seenStep = -1;
+      toldStacks = 0;
+      physicalShort = 0;
       // What happened as the night sat down (the night and the first wait) is shown with tick 0's happenings,
       // so that every system after the game sees it in a step.
       shown = 0;
@@ -121,6 +127,18 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
     step(world) {
       if (!night) return;
       if (!night.over) {
+        // On seed 5 after the draw, one stack short, picked up and
+        // re-offered, used to pay a two-stack call from the player's pile.
+        // Only the physical part of this prompt's unpaid offer can fall.
+        const prompt = night.stepNumber;
+        if (prompt !== seenStep) physicalShort = 0;
+        const now = world.hands.more.reader.toldStacks;
+        const added = now - toldStacks;
+        toldStacks = now;
+        if (physicalShort > now && night.game.withdrawShortOffer(physicalShort - now)) {
+          physicalShort = now;
+          seenStep = -1; // refresh even on a quiet tick, before the next input is read
+        }
         // B1379 (1): what the shop wrote that it holds on the tick before is told to the game before its step, so
         // that a night that ends in this step (a leave among the moves, or any other end) gives it back itself.
         const held = Array.isArray(world.shop.held) ? world.shop.held : [];
@@ -135,6 +153,11 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
         }));
         const inputs = spends.length > 0 ? [...world.hands.moves, ...spends] : world.hands.moves;
         night.step(inputs);
+        if (night.over || night.stepNumber !== prompt) physicalShort = 0;
+        else if (added > 0 && world.hands.moves.some(m => m.do === "push_stacks" && m.stacks === added) &&
+          night.events.slice(shown).some(e => e.kind === "move_refused" && e.tried === "push_stacks" && e.reason === "too_few")) {
+          physicalShort += added;
+        }
       }
       show(world);
       world.game.over = night.over;

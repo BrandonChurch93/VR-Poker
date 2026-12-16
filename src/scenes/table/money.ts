@@ -794,9 +794,17 @@ export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockN
 /** Money of the player's that lies past the line becomes the pot's where it lies (the game has taken the move). */
 export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number): number => {
   let left = stacks;
-  for (const t of moneyOf(things, seat)) {
+  // Keep the order of the ring. When it runs short, the hand reader also
+  // counted the player's settled money beyond centre, outside the ring.
+  // Take it where it lies before asking for another stack from his pile.
+  const offered = moneyOf(things, seat).filter(t => t.where === "table" && t.heldBy === null);
+  const ring = (t: Thing) => isPastTheLine([t.p[0], t.p[2]]);
+  const lying = offered.filter(ring);
+  if (seat === "You") for (const t of offered) {
+    if (!t.data.path && t.asleep && !ring(t) && isPastLineOf(seat, [t.p[0], t.p[2]])) lying.push(t);
+  }
+  for (const t of lying) {
     if (left <= 0) break;
-    if (t.where !== "table" || t.heldBy !== null || !isPastTheLine([t.p[0], t.p[2]])) continue;
     // A stack of his that is going back to him (the extra of an earlier move, a return: stamped take_back and not
     // landed) does not lie there: it waits for the dealer's hand or rides under it, and is no part of a new push
     // (the lead's B8550). MEASURED before, tests/table.extraspend, a made step on seed 1: his roll laid past the
