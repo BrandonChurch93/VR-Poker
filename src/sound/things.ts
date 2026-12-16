@@ -439,12 +439,48 @@ export const DICE_SHAKE = { speedMps: 0.9, turns: 3, windowSeconds: 0.7, restSec
 interface HandMemory {
   /** The ranking cards that are up: a hand took each and it has not come to rest on the table since. */
   cards: Set<string>;
+  /** The glasses and bottles that are up: a hand of the player took each and nothing has sounded its coming down since. */
+  vessels: Set<string>;
   /** Each die in a hand: where it was, the way it last went fast, the ticks of its turns. */
   dice: Map<string, { p: Vec3; way: Vec3 | null; turns: number[] }>;
   /** The tick the dice last sounded shaken. */
   shookAt: number;
 }
 const handMemory = new WeakMap<object, HandMemory>();
+
+/**
+ * A GLASS OR A BOTTLE THE PLAYER'S HAND SETS DOWN (the lead's B8418, Dec 16, 2026: "fix missing triggers at
+ * source"). The list's words are "a tumbler set down on the felt", "on the rail or the side table", "the bottle set
+ * down", "a beer bottle set down". The table says "landed" only for a thing that FALLS faster than its
+ * SIM.bounceMin (0.35 m/s): one a hand lets go at rest on a top (the scripted hand's "put", a real hand that lowers
+ * it) gets no row, and the player's own glass let go anywhere is carried home along a path (MEASURED in the joined
+ * game, night.later seed 1987: the bottle put at [0.1, 0.3] is on the table on the tick it is let go, no row; the
+ * glass rides 8 to 13 ticks and is at its place, no row). So the sound listens for it as it does for the ranking
+ * card: a glass or a bottle a hand of the player held, the first tick it is at rest on a top of the table, standing,
+ * with no coming down said by the table since it left the hand. Plain force: nobody gave a speed. By the top's name
+ * the table wrote on the thing (`data.on`). A thing that fell, was struck on the rail in the hand within `once`,
+ * tipped, broke, left the table or went to a man sounds by its own row or not at all: never twice.
+ */
+const SET_DOWN: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  glass: { felt: "glass.down_felt", rail: "glass.down_wood", "side table": "glass.down_wood", crate: "glass.down_wood" },
+  whiskey_bottle: { felt: "bottle.down", rail: "bottle.down", "side table": "bottle.down", crate: "bottle.down" },
+  beer_bottle: { felt: "beer.down", rail: "beer.down", "side table": "beer.down", crate: "beer.down" },
+};
+/** THING_SOUNDS' own `once` of the four set-down sounds. */
+const SET_DOWN_ONCE_SECONDS = 0.5;
+/** Does the table say a coming down of this thing on this tick: a landing, a blow, a strike on the rail, a tip or a break. */
+const saidOf = (world: Readonly<World>, id: string): boolean => {
+  const rows = world.things?.happened;
+  if (!Array.isArray(rows)) return false;
+  for (let i = 0; i < rows.length; i++) {
+    const h = rows[i] as { what?: unknown; id?: unknown; on?: unknown; speed?: unknown; cue?: unknown };
+    if (h.id !== id && h.on !== id) continue;
+    if ((h.what === "landed" || h.what === "hit" || h.what === "struck") && typeof h.speed === "number" && h.speed > 0) return true;
+    if (h.what === "tipped") return true;
+    if (h.what === "activity" && typeof h.cue === "string" && h.cue.endsWith(".smash")) return true;
+  }
+  return false;
+};
 
 /**
  * Called once a tick by the sound system, after the things have stepped. Writes "the worn ranking card picked up or
@@ -456,7 +492,7 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
   const written: SoundEvent[] = [];
   const log = world.sound.events;
   let mem = handMemory.get(log);
-  if (!mem) handMemory.set(log, (mem = { cards: new Set(), dice: new Map(), shookAt: -Infinity }));
+  if (!mem) handMemory.set(log, (mem = { cards: new Set(), vessels: new Set(), dice: new Map(), shookAt: -Infinity }));
   const list = world.things?.list;
   if (!Array.isArray(list)) return written;
   const hz = ctx.clock.tickHz;
@@ -475,6 +511,26 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
         else mem.cards.add(t.id);
         const row = sounding(world, ctx, { id: "card.ranking", source: `thing:${t.id}` });
         if (row) written.push(row);
+      }
+      continue;
+    }
+    const setDown = SET_DOWN[t.kind];
+    if (setDown) {
+      if (held(t) && t.where !== "away") mem.vessels.add(t.id);
+      else if (mem.vessels.has(t.id)) {
+        // Still on its way (falling, or carried home along a path): wait. Anywhere but at rest on the table it is
+        // not "set down" (the floor, a man's hand, gone, lying, broken), and a coming down the table SAID on this
+        // tick (landed, hit, struck, tipped, broke: soundsOfThings and stepActivities read it) is that row's sound.
+        const going = t.where === "air" || t.data?.path === true;
+        if (!going) {
+          mem.vessels.delete(t.id);
+          const top = setDown[String(t.data?.on)];
+          const fits = t.where === "table" && t.heldBy == null && t.data?.tip !== true && t.data?.broken !== true && top !== undefined;
+          if (fits && !saidOf(world, t.id) && !soundedWithin(log, top, world.tick, Math.round(SET_DOWN_ONCE_SECONDS * hz)) && Array.isArray(t.p) && Number.isFinite(t.p[0]) && Number.isFinite(t.p[1]) && Number.isFinite(t.p[2])) {
+            const row = sounding(world, ctx, { id: top, at: [t.p[0], t.p[1], t.p[2]] });
+            if (row) written.push(row);
+          }
+        } else if (saidOf(world, t.id)) mem.vessels.delete(t.id);
       }
       continue;
     }
