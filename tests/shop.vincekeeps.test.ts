@@ -16,6 +16,7 @@ import { tablePort } from "../src/hands/table-port";
 import { TABLE } from "../src/scenes/table/layout";
 import type { BallBack } from "../src/shop/ballback";
 import { KEEP, keepStep, newKeepMemory, vinceKeptOf, type VinceKept } from "../src/shop/vincekeeps";
+import { aimedTurn, standOff } from "./shop.spray-aim";
 
 interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3 }
 const nightByHands = (press: string) => {
@@ -41,7 +42,8 @@ const nightByHands = (press: string) => {
           const h = (k - lead.ticks) / lead.hold;
           hand.pinch = h >= 1 / 6 && h < 1 / 3 ? 1 : 0;
         }
-        hand.wrist = { p: [p[0] + (lead.to[0] - p[0]) * u, p[1] + (lead.to[1] - p[1]) * u, p[2] + (lead.to[2] - p[2]) * u], q: hand.wrist.q };
+        const q = u >= 0.5 ? aimedTurn(w, lead.side, lead.to, "Vince") ?? hand.wrist.q : hand.wrist.q;
+        hand.wrist = { p: [p[0] + (lead.to[0] - p[0]) * u, p[1] + (lead.to[1] - p[1]) * u, p[2] + (lead.to[2] - p[2]) * u], q };
       }
       n++;
       return inputs;
@@ -69,10 +71,7 @@ const route = () => {
   night.engine.step(120);
   hands.add([{ do: "take", hand: "left", thing: id }]);
   night.engine.step(150);
-  const eyes = tablePort.layout(world).menEyes.Vince;
-  const head = world.hands.head.p;
-  const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
-  const short: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+  const short = standOff(world, "Vince");
   const thing = (): Thing => world.things.list.find((x) => x.id === id)!;
   const loose = () => night.set.shop.engine().buying.looseItems.find((l) => l.uid === id)!;
   const events: string[] = [];
