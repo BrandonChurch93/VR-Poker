@@ -14,7 +14,7 @@ import type { HandSide, Vec3 } from "../src/core/world";
 import { dist } from "../src/hands/math";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
 import { STROKE, THROWN_KINDS, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
-import { SPLASH } from "../src/scenes/table/things";
+import { SIM, SPLASH } from "../src/scenes/table/things";
 import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -51,12 +51,24 @@ const served = (item: string) => {
   }
   expect(id, `the ${item} is served`).not.toBeNull();
   /** The wrist from its leaned shoulder at its most, the largest step of a wrist in a tick: both hands, every tick from here. */
-  const read = { wristMost: 0, stepMost: 0 };
+  const read = { wristMost: 0, stepMost: 0, thingStepMost: 0 };
+  /** A thing whose own way is read tick by tick from `follow(id)` on (read.thingStepMost): it is never somewhere it did not go to. */
+  const followed: { id: string | null; was: Vec3 | null } = { id: null, was: null };
+  const follow = (thing: string) => {
+    followed.id = thing;
+    followed.was = null;
+    read.thingStepMost = 0;
+  };
   const last: Record<HandSide, Vec3 | null> = { left: null, right: null };
   let watch = false;
   const step = (k: number) => {
     for (let i = 0; i < k; i++) {
       night.engine.step(1);
+      const f = followed.id === null ? undefined : world.things.list.find((t) => t.id === followed.id);
+      if (f) {
+        if (followed.was) read.thingStepMost = Math.max(read.thingStepMost, dist(f.p, followed.was));
+        followed.was = [f.p[0], f.p[1], f.p[2]];
+      }
       if (!watch) continue;
       const head = world.hands.head.p;
       for (const side of ["left", "right"] as const) {
@@ -147,7 +159,7 @@ const served = (item: string) => {
     }
     return out;
   };
-  return { world, id: id!, step, point, key, up, down, holder, at, headOf, uses, all, cracker, letGo, read };
+  return { world, id: id!, step, point, key, up, down, holder, at, headOf, uses, all, cracker, letGo, read, follow };
 };
 
 beforeAll(async () => {
@@ -160,6 +172,7 @@ const thrown = (own: boolean, man: Man) => {
   const n = served("glass");
   const w = n.world;
   let id = n.id;
+  let pressMost = 0;
   if (own) {
     n.point([0.2, 0.74, 0.4], 20);
     n.step(20);
@@ -171,7 +184,11 @@ const thrown = (own: boolean, man: Man) => {
     n.down();
     for (let i = 0; i < 120 && n.holder(id) === null; i++) n.step(1);
     n.step(60);
+    // (the press on his own glass where it stands at home reaches as it did, B1275 (3): printed; the bars below are on the carry and the throw)
+    pressMost = n.read.wristMost;
+    n.read.wristMost = 0;
   }
+  n.follow(id);
   const hand = n.holder(id);
   const fillOf = () => Number((n.at(id)?.data as { fill?: number } | undefined)?.fill);
   const fillBefore = fillOf();
@@ -202,7 +219,7 @@ const thrown = (own: boolean, man: Man) => {
     }
     last = [p[0], p[1], p[2]];
   }
-  return { n, id, hand, pointed, fillBefore, fillAfter: fillOf(), rows, out, strokeStep, events: n.all().slice(e0), at: n.at(id) };
+  return { n, id, hand, pointed, fillBefore, fillAfter: fillOf(), rows, out, strokeStep, glassStep: n.read.thingStepMost, pressMost, events: n.all().slice(e0), at: n.at(id) };
 };
 
 describe("a drink is thrown at Sal by the button's up, the mouse alone (B8612)", () => {
@@ -216,7 +233,7 @@ describe("a drink is thrown at Sal by the button's up, the mouse alone (B8612)",
       const hit = r.rows.find((x) => x.what === "hit" && x.on === "Sal");
       const spill = r.rows.find((x) => x.what === "spill" && x.on === "Sal");
       console.log(
-        `${r.id} at Sal, MEASURED: held by the ${r.hand} hand with ${r.fillBefore} of its drink; it left the hand ${r.out.left} ticks after the up at ${r.out.speed.toFixed(2)} m/s, the wrist ${r.out.wristAtLeft.toFixed(3)} m from its shoulder then, the stroke's last step ${(r.strokeStep * 1000).toFixed(1)} mm; hit ${hit ? `tick ${hit.tick} at ${hit.speed.toFixed(2)} m/s` : "none"}; drink on him ${spill ? spill.speed.toFixed(2) : "none"}; the shop said ${r.events.join(",") || "nothing"}; ${own ? "" : `the wrist ${r.n.read.wristMost.toFixed(3)} m at the most, `}the largest step ${(r.n.read.stepMost * 1000).toFixed(1)} mm`,
+        `${r.id} at Sal, MEASURED: held by the ${r.hand} hand with ${r.fillBefore} of its drink; it left the hand ${r.out.left} ticks after the up at ${r.out.speed.toFixed(2)} m/s, the wrist ${r.out.wristAtLeft.toFixed(3)} m from its shoulder then, the stroke's last step ${(r.strokeStep * 1000).toFixed(1)} mm; hit ${hit ? `tick ${hit.tick} at ${hit.speed.toFixed(2)} m/s` : "none"}; drink on him ${spill ? spill.speed.toFixed(2) : "none"}; the shop said ${r.events.join(",") || "nothing"}; the wrist ${r.n.read.wristMost.toFixed(3)} m at the most, its largest step ${(r.n.read.stepMost * 1000).toFixed(1)} mm, the glass's largest step ${(r.glassStep * 1000).toFixed(1)} mm${own ? `; the press that took it at its home, the wrist ${r.pressMost.toFixed(4)} m` : ""}`,
       );
       expect(r.pointed, "Sal is in the seat's picture").toBe(true);
       expect(r.fillBefore, "there is drink in it").toBeGreaterThan(0);
@@ -232,21 +249,63 @@ describe("a drink is thrown at Sal by the button's up, the mouse alone (B8612)",
       // the shop's word for it: a drink in his face, or (as E hears it, the glass emptied by the table first) a thing thrown at him
       expect(r.events.filter((e) => e === "hands.drink.sal" || e === "hands.throw.sal").length, "the shop heard it on Sal once").toBe(1);
       expect(r.n.read.stepMost, "no wrist step over 55 mm a tick").toBeLessThanOrEqual(STEP_MOST_M + 1e-9);
-      // (his own glass is carried as it was, the bound's flag off: no bar on the carry here)
-      if (!own) expect(r.n.read.wristMost, "no wrist past the arm").toBeLessThanOrEqual(ARM_M + 1e-6);
+      // HIS OWN GLASS TOO (the lead's B8622: "a throw must not bypass the arm bound and a glass must not teleport").
+      // MEASURED before the glass was kept on the arm: his own, the pointer on Sal, the wrist 1.426 m from the shoulder.
+      expect(r.n.read.wristMost, "no wrist past the arm").toBeLessThanOrEqual(ARM_M + 1e-6);
+      expect(r.glassStep, "the glass goes no farther in a tick than the table lets a let-go thing").toBeLessThanOrEqual(SIM.letGoSpeed / config.clock.tickHz + 1e-6);
     }, 240_000);
   }
+
+  it("his own glass carried with the pointer far over the felt stays on the arm, and let go there it stands within reach (B8622)", () => {
+    const n = served("glass");
+    const w = n.world;
+    n.point([0.2, 0.74, 0.4], 20);
+    n.step(20);
+    n.up();
+    n.step(120);
+    const id = "glass.You";
+    n.point(n.at(id)!.p, 24);
+    n.step(10);
+    n.down();
+    for (let i = 0; i < 120 && n.holder(id) === null; i++) n.step(1);
+    n.step(60);
+    const hand = n.holder(id)!;
+    const fill = Number((n.at(id)!.data as { fill?: number }).fill);
+    // (the press on his own glass where it stands at home reaches as it did, B1275 (3): printed; the bars are on the carry and the let-go)
+    const pressMost = n.read.wristMost;
+    n.read.wristMost = 0;
+    n.follow(id);
+    const pointed = n.point([0, 0.74, -0.35], 30);
+    n.step(90);
+    const far = dist(w.hands[hand].wrist.p, shoulderOf(hand, config));
+    n.up();
+    n.step(240);
+    const glassStep = n.read.thingStepMost;
+    const g = n.at(id)!;
+    const S = shoulderOf(hand, config);
+    console.log(
+      `his own glass, the pointer at (0, 0.74, -0.35), MEASURED: the wrist ${far.toFixed(3)} m from its shoulder there, ${n.read.wristMost.toFixed(3)} m at the most; let go it stands at (${g.p.map((v) => v.toFixed(3)).join(", ")}), ${Math.hypot(g.p[0] - S[0], g.p[2] - S[2]).toFixed(3)} m from the shoulder on the plan; the glass's largest step ${(glassStep * 1000).toFixed(1)} mm; drink ${fill} before, ${Number((g.data as { fill?: number }).fill)} after; the press that took it at its home, the wrist ${pressMost.toFixed(4)} m`,
+    );
+    expect(pointed).toBe(true);
+    expect(n.read.wristMost, "no wrist past the arm").toBeLessThanOrEqual(ARM_M + 1e-6);
+    expect(n.holder(id), "it is let go").toBeNull();
+    expect(Number((g.data as { fill?: number }).fill), "its drink is kept").toBe(fill);
+    expect(g.p[1], "it stands on the felt").toBeLessThan(0.8);
+    expect(glassStep, "the glass goes no farther in a tick than the table lets a let-go thing").toBeLessThanOrEqual(SIM.letGoSpeed / config.clock.tickHz + 1e-6);
+    expect(n.read.stepMost, "no wrist step over 55 mm a tick").toBeLessThanOrEqual(STEP_MOST_M + 1e-9);
+  }, 240_000);
 
   for (const man of ["Vince", "Donnie"] as const) {
     it(`a glass Sal served, the pointer on ${man}, the button's up: the table does not let it fly; it stands with its drink`, () => {
       const r = thrown(false, man);
       console.log(
-        `glass at ${man}, MEASURED: it left the hand ${r.out.left} ticks after the up at ${r.out.speed.toFixed(2)} m/s; rows on a man ${r.rows.filter((x) => x.on !== "felt").length}; drink ${r.fillBefore} before, ${r.fillAfter} after; it stands at (${r.at ? r.at.p.map((v) => v.toFixed(3)).join(", ") : "gone"}); the shop said ${r.events.join(",") || "nothing"}; the wrist ${r.n.read.wristMost.toFixed(3)} m at the most`,
+        `glass at ${man}, MEASURED: it left the hand ${r.out.left} ticks after the up at ${r.out.speed.toFixed(2)} m/s; rows on a man ${r.rows.filter((x) => x.on !== "felt").length}; drink ${r.fillBefore} before, ${r.fillAfter} after; it stands at (${r.at ? r.at.p.map((v) => v.toFixed(3)).join(", ") : "gone"}); the shop said ${r.events.join(",") || "nothing"}; the wrist ${r.n.read.wristMost.toFixed(3)} m at the most, the glass's largest step ${(r.glassStep * 1000).toFixed(1)} mm`,
       );
       expect(r.at, "the glass is still on the table").toBeDefined();
       expect(r.rows.filter((x) => x.what === "hit" && x.on === man)).toEqual([]);
       expect(r.fillAfter, "its drink is kept").toBe(r.fillBefore);
       expect(r.events.filter((e) => e.startsWith("hands."))).toEqual([]);
+      expect(r.glassStep, "the glass goes no farther in a tick than the table lets a let-go thing").toBeLessThanOrEqual(SIM.letGoSpeed / config.clock.tickHz + 1e-6);
       expect(r.n.read.wristMost, "no wrist past the arm").toBeLessThanOrEqual(ARM_M + 1e-6);
       expect(r.n.read.stepMost, "no wrist step over 55 mm a tick").toBeLessThanOrEqual(STEP_MOST_M + 1e-9);
     }, 240_000);

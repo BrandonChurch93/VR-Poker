@@ -769,7 +769,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const any = h.holds !== null ? held(world, h) : null;
     // (and a thing that is thrown, THROWN_KINDS: a cracker pulled off the served string is the shop's "made.<n>", not "bought")
     const shape = any && (h.holds!.startsWith(SERVED.id) || isThrown(any)) ? any : null;
-    return shape && !pressReachesAsNow(port, world, shape) ? shape : null;
+    // (HIS OWN GLASS TOO, the lead's B8622: "a throw must not bypass the arm bound and a glass must not teleport".
+    // MEASURED before this: carried with the pointer on Sal its wrist stood 1.426 m from the shoulder. A glass is
+    // carried and thrown on the arm whoever's it is; the press that takes his own reaches as it did.)
+    return shape && (shape.kind === "glass" || !pressReachesAsNow(port, world, shape)) ? shape : null;
   };
   /** The place on the felt nearest the pointer's at which the hand that lays the held thing is on its arm; null where it is there at the pointer's own. */
   const laidOnArm = (world: Readonly<World>, side: HandSide, h: Hand): Vec3 | null => {

@@ -176,7 +176,7 @@ describe("the roll of quarters is cracked on the rail by T, the mouse alone (B85
       for (const r of n.world.things.happened as { what: string; id?: string; on?: string; speed?: number }[]) if (r.what === "struck") rows.push({ id: String(r.id), on: String(r.on), speed: Number(r.speed) });
       const t = n.at(n.id);
       if (t && n.holder(n.id)) {
-        down = Math.max(down, (last - t.p[1]) * config.tickHz);
+        down = Math.max(down, (last - t.p[1]) * config.clock.tickHz);
         last = t.p[1];
       }
     }
