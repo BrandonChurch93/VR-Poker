@@ -17,6 +17,7 @@ import {
   SOUND,
   bedGain,
   fanTurnTicks,
+  lampPlaces,
   lampState,
   stepRoom,
   ticksOf,
@@ -188,6 +189,24 @@ const runSingleNight = (opts: {
   return { engine, set, gameEvents, handsEnded };
 };
 
+const pokerSequenceWithoutTicks = (events: readonly GameEvent[]) =>
+  events
+    .filter((e) => e.kind !== "thing_done" && e.kind !== "line_said")
+    .map(({ tick: _tick, ...rest }) => rest);
+
+const lampThingEvents = (events: readonly GameEvent[]) =>
+  events
+    .filter((e): e is Extract<GameEvent, { kind: "thing_done" }> => e.kind === "thing_done")
+    .map((e) => `${e.name}@${e.happenedTick}`);
+
+const lampTalkMoments = (events: readonly GameEvent[]) =>
+  [...new Set(
+    events
+      .filter((e): e is Extract<GameEvent, { kind: "line_said" }> =>
+        e.kind === "line_said" && typeof e.line.momentId === "string" && /^(C8|E5)\./.test(e.line.momentId))
+      .map((e) => e.line.momentId as string),
+  )];
+
 describe("room Pass 16: multi-night full-engine integration & determinism audit", () => {
   it("runs a 2-night playthrough through createEngine / makeSystems with finite bounded room state and healthy cross-system rollover", () => {
     const night1Schedule = new Map<number, readonly string[]>([
@@ -213,8 +232,21 @@ describe("room Pass 16: multi-night full-engine integration & determinism audit"
       expect(n1Start.nightNumber).toBe(1);
     }
     expect(n1.handsEnded).toBeGreaterThanOrEqual(2);
-    // Room interactions must never poison or alter poker game events
-    expect(JSON.stringify(n1.gameEvents), "Night 1 room interactions do not alter game events").toBe(JSON.stringify(n1Baseline.gameEvents));
+    // Lamp pulls intentionally emit lamp.out/lamp.on thing_done events and C8 talk lines
+    // (which shift subsequent talk-paced ticks), while leaving the entire poker event sequence identical.
+    // On Night 1 (lamp.out@60, lamp.on@300), the intro holds the floor past tick 300, so lamp.on
+    // expires pending dark-only C8.m01 cleanly and only C8.m02 plays once the floor opens.
+    expect(lampThingEvents(n1.gameEvents), "Night 1 emits lamp.out and lamp.on at the pull ticks").toEqual([
+      "lamp.out@60",
+      "lamp.on@300",
+    ]);
+    expect(lampTalkMoments(n1.gameEvents), "Night 1 expires pending C8.m01 on lamp.on and plays C8.m02").toEqual([
+      "C8.m02",
+    ]);
+    expect(
+      JSON.stringify(pokerSequenceWithoutTicks(n1.gameEvents)),
+      "Night 1 room interactions do not alter the poker event sequence",
+    ).toBe(JSON.stringify(pokerSequenceWithoutTicks(n1Baseline.gameEvents)));
     expect(n1.engine.world.things.list.filter((t) => t.kind === "card").length).toBeGreaterThanOrEqual(52);
     expect(n1.engine.world.talk.said).toBeGreaterThan(0);
     expect(n1.engine.world.room.lamp.pulls).toBe(2);
@@ -248,12 +280,258 @@ describe("room Pass 16: multi-night full-engine integration & determinism audit"
       expect(n2Start.nightNumber).toBe(carryoverMemory.nightsPlayed + 1);
     }
     expect(n2.handsEnded).toBeGreaterThanOrEqual(2);
-    expect(JSON.stringify(n2.gameEvents), "Night 2 room interactions do not alter game events").toBe(JSON.stringify(n2Baseline.gameEvents));
+    expect(lampThingEvents(n2.gameEvents), "Night 2 emits lamp.out and lamp.on at the pull ticks").toEqual([
+      "lamp.out@150",
+      "lamp.on@420",
+    ]);
+    expect(lampTalkMoments(n2.gameEvents), "Night 2 fires C8.m01 and C8.m02 lamp talk moments").toEqual([
+      "C8.m01",
+      "C8.m02",
+    ]);
+    expect(
+      JSON.stringify(pokerSequenceWithoutTicks(n2.gameEvents)),
+      "Night 2 room interactions do not alter the poker event sequence",
+    ).toBe(JSON.stringify(pokerSequenceWithoutTicks(n2Baseline.gameEvents)));
     expect(n2.engine.world.things.list.filter((t) => t.kind === "card").length).toBeGreaterThanOrEqual(52);
     expect(n2.engine.world.talk.said).toBeGreaterThan(0);
     expect(n2.engine.world.room.lamp.pulls).toBe(2);
     expect(n2.engine.world.room.lamp.on).toBe(true);
     expect(n2.engine.world.room.fan.turns).toBeGreaterThan(0);
+  });
+
+  it("drives chain approach (lamp.reach / E5.m02), blackout (C8.m01 / C8.m03), and relight (C8.m02) cleanly on a second night across restart", () => {
+    // Night 1: blackout + relight so carryoverMemory has already seen C8.m01/C8.m02
+    const n1 = runSingleNight({
+      seed: 2,
+      schedule: new Map<number, readonly string[]>([
+        [60, [PRESS.chain]],
+        [300, [PRESS.chain]],
+      ]),
+      minHands: 1,
+      maxTicks: 5_000,
+    });
+    const carryoverMemory = {
+      ...structuredClone(n1.engine.world.talk.memory),
+      nightsPlayed: Math.max(1, n1.engine.world.talk.memory.nightsPlayed),
+    };
+
+    // Night 2 across restart:
+    // - ticks 40..50: hand approaches chain BEFORE Night 2's first blackout -> lamp.reach, no premature E5.m02
+    // - tick 150: blackout #1 -> lamp.out, level decays to 0, C8.m01
+    // - tick 420: relight #1 -> lamp.on, level ramps to 1, C8.m02
+    // - ticks 1100..1120: hand approaches chain AFTER Night 2's blackout -> lamp.reach, E5.m02
+    // - tick 1500: blackout #2 -> lamp.out, level decays to 0, C8.m03
+    // - tick 1800: relight #2 -> lamp.on, level ramps to 1
+    const still = stillSource(config);
+    const set = makeSystems();
+    const n2 = createEngine({
+      seed: 3,
+      mode: "capture",
+      preset: "night.later",
+      config,
+      systems: set.systems,
+      autoplay: true,
+      before: (w) => {
+        w.talk.memory = structuredClone(carryoverMemory);
+      },
+      source: {
+        name: "scripted",
+        at(tick, world) {
+          const base = still.at(tick, world);
+          const handle = lampPlaces(world.room).handle;
+          if ((tick >= 40 && tick <= 50) || (tick >= 1100 && tick <= 1120)) {
+            return {
+              ...base,
+              hands: {
+                ...base.hands,
+                right: {
+                  ...base.hands.right,
+                  tracked: true,
+                  pinch: 0,
+                  wrist: { ...base.hands.right.wrist, p: [handle[0], handle[1], handle[2] + 0.04] },
+                },
+              },
+            };
+          }
+          if (tick === 150 || tick === 420 || tick === 1500 || tick === 1800) {
+            return { ...base, presses: [PRESS.chain] };
+          }
+          return base;
+        },
+      },
+    });
+
+    const events: GameEvent[] = [];
+    let levelAfterBlackout1 = -1;
+    let levelAfterRelight1 = -1;
+    let levelAfterBlackout2 = -1;
+    let levelAfterRelight2 = -1;
+    let e5BeforeFirstBlackout = false;
+
+    for (let t = 0; t < 2200; t++) {
+      n2.step(1);
+      for (const e of n2.world.game.happenings) {
+        events.push(e);
+        if (n2.world.tick < 150 && e.kind === "line_said" && e.line.momentId === "E5.m02") {
+          e5BeforeFirstBlackout = true;
+        }
+      }
+      if (n2.world.tick === 260) levelAfterBlackout1 = n2.world.room.lamp.level;
+      if (n2.world.tick === 520) levelAfterRelight1 = n2.world.room.lamp.level;
+      if (n2.world.tick === 1620) levelAfterBlackout2 = n2.world.room.lamp.level;
+      if (n2.world.tick === 1920) levelAfterRelight2 = n2.world.room.lamp.level;
+    }
+
+    expect(e5BeforeFirstBlackout, "Night 2 chain approach before first blackout does not prematurely fire E5.m02").toBe(false);
+    expect(levelAfterBlackout1, "Night 2 blackout #1 dims lamp to 0").toBe(0);
+    expect(levelAfterRelight1, "Night 2 relight #1 restores lamp to 1").toBe(1);
+    expect(levelAfterBlackout2, "Night 2 blackout #2 dims lamp to 0").toBe(0);
+    expect(levelAfterRelight2, "Night 2 relight #2 restores lamp to 1").toBe(1);
+    expect(n2.world.room.lamp.on).toBe(true);
+    expect(n2.world.room.lamp.pulls).toBe(4);
+    expect(n2.world.room.lamp.darkSince).toBe(1500);
+    expect(lampThingEvents(events)).toEqual([
+      "lamp.reach@50",
+      "lamp.out@150",
+      "lamp.on@420",
+      "lamp.reach@1110",
+      "lamp.out@1500",
+      "lamp.on@1800",
+    ]);
+    expect(lampTalkMoments(events)).toEqual(["C8.m01", "C8.m02", "E5.m02", "C8.m03"]);
+  });
+
+  it("expires pending dark-only lines on lamp.on and pending relight lines (including wordless cue C8.r01) on a second blackout without cutting active speech or altering poker outcomes", () => {
+    const n1 = runSingleNight({
+      seed: 2,
+      schedule: new Map<number, readonly string[]>([
+        [60, [PRESS.chain]],
+        [300, [PRESS.chain]],
+      ]),
+      minHands: 1,
+      maxTicks: 5_000,
+    });
+    const carryoverMemory = {
+      ...structuredClone(n1.engine.world.talk.memory),
+      nightsPlayed: Math.max(1, n1.engine.world.talk.memory.nightsPlayed),
+    };
+
+    const runLampProbe = (schedule: ReadonlyMap<number, readonly string[]>) => {
+      const set = makeSystems();
+      const engine = createEngine({
+        seed: 3,
+        mode: "capture",
+        preset: "night.later",
+        config,
+        systems: set.systems,
+        autoplay: true,
+        before: (w) => {
+          w.talk.memory = structuredClone(carryoverMemory);
+        },
+        source: scriptedPressSource(schedule),
+      });
+      const events: GameEvent[] = [];
+      const lampLines: Array<{ lineId: string; momentId: string; tick: number; lampOn: boolean }> = [];
+      const cutLineIds = new Set<string>();
+      const activeAtPull = new Map<number, string[]>();
+      let handsEnded = 0;
+      for (let t = 0; t < 18_000 && handsEnded < 2; t++) {
+        engine.step(1);
+        for (const spoken of engine.world.talk.speaking) {
+          if (spoken.cutTick !== null) cutLineIds.add(spoken.lineId);
+        }
+        if (schedule.has(engine.world.tick)) {
+          activeAtPull.set(engine.world.tick, engine.world.talk.speaking.map((s) => s.lineId));
+        }
+        for (const e of engine.world.game.happenings) {
+          events.push(e);
+          if (e.kind === "hand_ended") handsEnded++;
+          if (e.kind === "line_said" && typeof e.line.momentId === "string" && e.line.momentId.startsWith("C8.")) {
+            lampLines.push({
+              lineId: e.line.lineId,
+              momentId: e.line.momentId,
+              tick: engine.world.tick,
+              lampOn: engine.world.room.lamp.on,
+            });
+          }
+        }
+      }
+      return { events, lampLines, cutLineIds, activeAtPull, handsEnded };
+    };
+
+    const baseline = runLampProbe(new Map());
+
+    // 1. lamp.on at 420 while C8.02 is already speaking: C8.01 and C8.02 start in dark,
+    //    C8.03 is dropped before starting in light, and C8.m02 (C8.04, C8.05, wordless C8.r01) starts in light.
+    const darkExpiry = runLampProbe(
+      new Map<number, readonly string[]>([
+        [150, [PRESS.chain]],
+        [420, [PRESS.chain]],
+      ]),
+    );
+    expect(darkExpiry.lampLines.map((l) => l.lineId)).toEqual(["C8.01", "C8.02", "C8.04", "C8.05", "C8.r01"]);
+    expect(darkExpiry.activeAtPull.get(420), "C8.02 is still speaking on tick 420 when lamp.on fires").toContain("C8.02");
+    expect(darkExpiry.cutLineIds.has("C8.02"), "already-speaking C8.02 is not cut on lamp.on").toBe(false);
+    expect(
+      darkExpiry.lampLines.filter((l) => l.momentId === "C8.m01" || l.momentId === "C8.m03").every((l) => !l.lampOn),
+      "no dark-only line starts after lamp.on",
+    ).toBe(true);
+    expect(
+      darkExpiry.lampLines.filter((l) => l.momentId === "C8.m02").every((l) => l.lampOn),
+      "all relight lines start with lamp on",
+    ).toBe(true);
+    expect(
+      JSON.stringify(pokerSequenceWithoutTicks(darkExpiry.events)),
+      "dark-line expiry preserves exact poker outcomes",
+    ).toBe(JSON.stringify(pokerSequenceWithoutTicks(baseline.events)));
+
+    // 2. Reverse A: second blackout at 500 before queued C8.m02 begins (C8.02 still speaking).
+    //    C8.02 finishes uncut; queued C8.m02 (C8.04, C8.05, wordless C8.r01) is dropped; C8.07 fires in darkness.
+    const reverseBeforeRelight = runLampProbe(
+      new Map<number, readonly string[]>([
+        [150, [PRESS.chain]],
+        [420, [PRESS.chain]],
+        [500, [PRESS.chain]],
+      ]),
+    );
+    expect(reverseBeforeRelight.lampLines.map((l) => l.lineId)).toEqual(["C8.01", "C8.02", "C8.07"]);
+    expect(
+      reverseBeforeRelight.lampLines.some((l) => l.momentId === "C8.m02"),
+      "queued C8.m02 (including C8.r01) never starts in darkness",
+    ).toBe(false);
+    expect(
+      reverseBeforeRelight.lampLines.filter((l) => l.momentId === "C8.m01" || l.momentId === "C8.m03").every((l) => !l.lampOn),
+      "dark lines start only in darkness",
+    ).toBe(true);
+    expect(
+      JSON.stringify(pokerSequenceWithoutTicks(reverseBeforeRelight.events)),
+      "reverse A preserves exact poker outcomes",
+    ).toBe(JSON.stringify(pokerSequenceWithoutTicks(baseline.events)));
+
+    // 3. Reverse B: second blackout at 700 mid-C8.m02 (after C8.05 starts at 671, before wordless cue C8.r01 at 763).
+    //    C8.05 finishes uncut; pending wordless cue C8.r01 is dropped; C8.07 fires in darkness.
+    const reverseBeforeWordless = runLampProbe(
+      new Map<number, readonly string[]>([
+        [150, [PRESS.chain]],
+        [420, [PRESS.chain]],
+        [700, [PRESS.chain]],
+      ]),
+    );
+    expect(reverseBeforeWordless.lampLines.map((l) => l.lineId)).toEqual(["C8.01", "C8.02", "C8.04", "C8.05", "C8.07"]);
+    expect(reverseBeforeWordless.activeAtPull.get(700), "C8.05 is still speaking on tick 700 when lamp.out fires").toContain("C8.05");
+    expect(reverseBeforeWordless.cutLineIds.has("C8.05"), "already-speaking C8.05 is not cut on second blackout").toBe(false);
+    expect(
+      reverseBeforeWordless.lampLines.some((l) => l.lineId === "C8.r01"),
+      "wordless cue C8.r01 is dropped before starting in darkness",
+    ).toBe(false);
+    expect(
+      reverseBeforeWordless.lampLines.filter((l) => l.momentId === "C8.m02").every((l) => l.lampOn),
+      "started C8.m02 lines only began while lamp was on",
+    ).toBe(true);
+    expect(
+      JSON.stringify(pokerSequenceWithoutTicks(reverseBeforeWordless.events)),
+      "reverse B preserves exact poker outcomes",
+    ).toBe(JSON.stringify(pokerSequenceWithoutTicks(baseline.events)));
   });
 
   it("propagates lamp pull-chain, lamp knock, bead stir, fan toggle, and radio mute/unmute/track change cleanly into engine sound logs without poisoning other systems", () => {
