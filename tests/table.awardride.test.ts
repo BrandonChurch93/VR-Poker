@@ -68,7 +68,8 @@ import { getHouseCardLayout } from "../src/shop/card";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../src/shop/touch";
 import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
-import { STEPS, waitingForHisAction } from "../src/scenes/table/handsteps";
+import { STEPS, hasGiver, waitingForHisAction } from "../src/scenes/table/handsteps";
+import { ownLacks, routesOf } from "./table.rollroutes";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
@@ -87,7 +88,7 @@ const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "D
 const BONE_MOST_M = 0.06;
 /** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
 const LANDED = 240;
-type Row = { id: string; man: Man; kind: string; first: number; sent: number; stampAlone?: boolean; stampKnown?: number; stampSince?: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number; own?: { tick: number; owner: string | null; fromHand: boolean; lay: Vec3 }; ownTrace?: { tick: number; part: string; hidden: boolean; boneMm: number; boneAt: string; at: Vec3; yaw: number; act: string; inProp: string }[]; ownAct?: string };
+type Row = { id: string; man: Man; kind: string; first: number; sent: number; giver?: boolean; stampAlone?: boolean; stampKnown?: number; stampSince?: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number; own?: { tick: number; owner: string | null; fromHand: boolean; lay: Vec3 }; ownTrace?: { tick: number; part: string; hidden: boolean; boneMm: number; boneAt: string; at: Vec3; yaw: number; act: string; inProp: string }[]; ownAct?: string };
 /** The stacked first deal of a tied hand: the seats of `tied` hold ace to ten in other suits, the others eight high; the rest in a fixed made order. */
 const tiedDeck = (tied: readonly string[]): Card[] => givenDeck(Object.fromEntries(tied.map((seat) => [seat, "top"])));
 /** The hands a made deal may give a seat (GIVE): ace to ten; a pair of sevens; eight high. */
@@ -474,6 +475,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (isMan(man) && KINDS.has(String(t.data.mvKind)) && typeof t.data.mvFirst === "number" && !rows.has(key) && (scopeEnd < 0 || tick <= scopeEnd)) {
           rows.set(key, { id: t.id, man, kind: String(t.data.mvKind), first: Number(t.data.mvFirst), sent: tick, steps: "none", from: [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)], fromYaw: Number.isFinite(Number(t.data.fromYaw)) ? Number(t.data.fromYaw) : yawOf(t.q), left: -1, touch: -1, letGo: -1, holdMm: NaN, boneMm: NaN, boneAt: "", rideTicks: 0, rideBoneMm: 0, rideBoneTick: -1, stepMm: 0, stepTick: -1, rest: -1, last: null });
           // The table's own mark of a man's own break (money.ts, `mvOwn`: the break's tick and where his roll lay), read on the stamp's tick.
+          rows.get(key)!.giver = hasGiver(man);
           if (typeof t.data.mvOwn === "number") rows.get(key)!.own = { tick: t.data.mvOwn, owner: t.owner, fromHand: t.data.mvFromHand === true, lay: [Number(t.data.mvOwnX), Number(t.data.mvOwnY), Number(t.data.mvOwnZ)] };
           if (t.data.mvKind === "take_back") { const r0 = rows.get(key)!; r0.before = countsBefore2; r0.wholeOk = wholeBefore2 && wholeBefore; }
           // A stack that comes back to a man: from where to where, when its way begins and ends, and what he does on that tick.
@@ -959,7 +961,24 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       if (r.kind === "roll_in" && free.length > 0) out.push(`drawn going on ${free.length} ticks after the let go`);
       return out;
     };
-    const rollNotWhole = rollRows.map((r) => ({ r, lacks: rollLacks(r) })).filter((x) => x.lacks.length > 0);
+    // THE TWO ROUTES (the lead's B9212, Dec 16, 2026; tests/table.rollroutes.ts): every piece of a roll kind is the
+    // dealer's (Sal serving someone else: the stamp's man is the dealer, no mark of an own break) or a man's own
+    // (the stamp's man is that man, the table's mark is on it), by whose registered giver was asked, and nothing
+    // else. The dealer's route is asked EXACTLY what every piece was asked before (`rollLacks`, unchanged, and the
+    // count of each of the game's breaks below); the own route is asked `ownLacks`. A piece in neither is a fault.
+    const routes = routesOf(rollRows, String(config.game.dealer), MENS);
+    const sayIds = (rs: Row[]) => rs.map((r) => `${r.id.replace("stack.", "").replace("roll.", "roll ")} ${r.kind} ${r.man} sent ${r.sent}`).join("; ") || "-";
+    console.log(`AWARDRIDE ROLL ROUTES: pieces of a roll kind stamped in the run ${rollRows.length}: ${sayIds(rollRows)}`);
+    console.log(`AWARDRIDE ROLL ROUTES, THE DEALER'S ${routes.dealer.length}: ${sayIds(routes.dealer)}`);
+    console.log(`AWARDRIDE ROLL ROUTES, A MAN'S OWN ${routes.own.length}: ${sayIds(routes.own)}`);
+    console.log(`AWARDRIDE ROLL ROUTES, UNCLASSIFIED ${routes.unclassified.length}: ${sayIds(routes.unclassified)}; in no route ${routes.missing.length}${routes.missing.length ? `: ${routes.missing.join(", ")}` : ""}; twice ${routes.twice.length}${routes.twice.length ? `: ${routes.twice.join(", ")}` : ""}; the dealer's + a man's own + unclassified = ${routes.dealer.length + routes.own.length + routes.unclassified.length} of ${rollRows.length}`);
+    const ownNotWhole = routes.own.map((r) => ({ r, lacks: ownLacks(r, BONE_MOST_M * 1000) })).filter((x) => x.lacks.length > 0);
+    for (const r of routes.own) {
+      const held = (r.grip ?? []).filter((x) => x.part === "rides");
+      console.log(`AWARDRIDE OWN ROUTE PIECE ${r.id} ${r.kind} sent ${r.sent}: the stamp's man ${r.man}, a giver registered for him ${r.giver === true ? "yes" : "NO"}; steps ${r.steps}, touch ${r.touch < 0 ? "-" : `+${r.touch - r.sent}`}, let go ${r.letGo < 0 ? "-" : `+${r.letGo - r.sent}`}; in the grip ${held.length} ticks, his bone most ${held.length ? Math.max(...held.map((x) => x.boneMm)).toFixed(1) : "-"} mm, carried ${held.length >= 2 ? (dist(held[0]!.at, held.at(-1)!.at) * 1000).toFixed(1) : "-"} mm; rest owner ${String(r.restOwner)}, spot ${String(r.restSpot)}: ${ownLacks(r, BONE_MOST_M * 1000).join("; ") || "whole"}`);
+    }
+    console.log(`AWARDRIDE OWN ROUTE WHOLE: pieces of a roll a man breaks himself ${routes.own.length}; with his real grip and release ${routes.own.length - ownNotWhole.length}; not whole ${ownNotWhole.length}`);
+    const rollNotWhole = routes.dealer.map((r) => ({ r, lacks: rollLacks(r) })).filter((x) => x.lacks.length > 0);
     for (const r of rollRows) {
       const g = r.grip ?? [];
       const held = g.filter((x) => x.part === "rides");
@@ -967,7 +986,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       const mostOf = (xs: number[]) => (xs.length ? Math.max(...xs).toFixed(1) : "-");
       console.log(`AWARDRIDE ROLL PIECE ${r.id} ${r.kind} sent ${r.sent}: from (${(r.from[0]! * 1000).toFixed(0)}, ${(r.from[2]! * 1000).toFixed(0)}) mm, ${(Math.hypot(r.from[0]! - SEAT_SPOTS.Sal.at[0], r.from[2]! - SEAT_SPOTS.Sal.at[1]) * 1000).toFixed(0)} mm from the dealer's seat; stamp written ${r.stampKnown === undefined ? "-" : `+${r.stampKnown - r.sent}`}${r.stampAlone ? " ALONE (he did not begin the action)" : ` with his action since +${Number(r.stampSince) - r.sent}`}; steps ${r.steps}, touch ${r.touch < 0 ? "-" : `+${r.touch - r.sent}`}, let go ${r.letGo < 0 ? "-" : `+${r.letGo - r.sent}`}, cut ${r.cut === undefined ? "no" : `+${r.cut - r.sent}`}; in the grip ${held.length} ticks, bone most ${mostOf(held.map((x) => x.boneMm))} mm, hold most ${mostOf(held.map((x) => x.holdMm))} mm, carried ${held.length >= 2 ? (dist(held[0]!.at, held.at(-1)!.at) * 1000).toFixed(1) : "-"} mm, longest step in it ${mostOf(held.map((x) => x.stepMm))} mm; going on ${free.length} ticks, longest step ${mostOf(free.map((x) => x.stepMm))} mm; rest +${r.rest - r.sent} owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
     }
-    console.log(`AWARDRIDE ROLL WHOLE: pieces of a roll the dealer breaks ${rollRows.length}; with a real grip and release ${rollRows.length - rollNotWhole.length}; not whole ${rollNotWhole.length}`);
+    console.log(`AWARDRIDE ROLL WHOLE: pieces of a roll the dealer breaks ${routes.dealer.length}; with a real grip and release ${routes.dealer.length - rollNotWhole.length}; not whole ${rollNotWhole.length}`);
     for (const x of rollNotWhole.slice(0, SAY)) console.log(`AWARDRIDE ROLL NOT WHOLE ${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`);
     const noHand: string[] = [];
     for (const b of broke) {
@@ -978,8 +997,11 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     console.log(`AWARDRIDE ROLLS BROKEN: ${broke.length}; pieces that go with no bone of the dealer's hand within 60 mm of them on their way ${noHand.length}`);
     expect.soft(noHand, "pieces of a broken roll that go with no bone of the dealer's hand within 60 mm on their way").toEqual([]);
     expect.soft(rollNotWhole.map((x) => `${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`), "pieces of a roll the dealer breaks with no real grip and release").toEqual([]);
+    expect.soft(ownNotWhole.map((x) => `${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`), "pieces of a roll a man breaks himself with no real grip and release of his own hand, or not his in place (B9212)").toEqual([]);
+    expect.soft(routes.unclassified.map((r) => `${r.id} ${r.kind} sent ${r.sent}: the stamp's man ${r.man}, own mark ${r.own ? "yes" : "no"}`), "pieces of a roll kind that are neither the dealer's nor a man's own (B9212)").toEqual([]);
+    expect.soft([routes.missing, routes.twice, routes.dealer.length + routes.own.length + routes.unclassified.length], "pieces of a roll kind in no route, in two, and how many the routes hold of all (B9212)").toEqual([[], [], rollRows.length]);
     // Every piece the game's break made is one of those: the roll, and as many stacks as it was worth.
-    expect.soft(broke.map((b) => rollRows.filter((r) => Math.abs(r.sent - b.tick) <= 1).length), "pieces of each broken roll stamped as the dealer's (the roll and its worth in stacks)").toEqual(broke.map(() => 1 + Math.round(config.game.rollValue / config.game.stackValue)));
+    expect.soft(broke.map((b) => routes.dealer.filter((r) => Math.abs(r.sent - b.tick) <= 1).length), "pieces of each broken roll stamped as the dealer's (the roll and its worth in stacks)").toEqual(broke.map(() => 1 + Math.round(config.game.rollValue / config.game.stackValue)));
     expect.soft(pileOrder.through, "stacks of one pile that come back drawn through one another").toEqual([]);
     expect.soft(pileOrder.turned, "stacks of one pile that come back turned over where they come to lie").toEqual([]);
     expect.soft(pileOrder.ticks, "ticks a stack that comes back is drawn in another of its return").toBe(0);
