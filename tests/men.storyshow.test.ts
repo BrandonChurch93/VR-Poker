@@ -19,8 +19,14 @@ const SEED = 1;
 const HUNT = 40_000;
 /** Ticks read after the showing. MEASURED: his action ends 74 ticks after it, the line 86. */
 const AFTER = 160;
-/** Ticks after the showing by which all five lie at rest on the felt. MEASURED 12. */
-const DOWN_BY = 30;
+/** Ticks after the showing by which the line has begun. MEASURED 15. */
+const LINE_BY = 30;
+/**
+ * Ticks after the showing by which all five lie at rest on the felt: his action's end. MEASURED 65 since Dec 16,
+ * 2026 (the lead's B8305): his body plays the laydown and the table keeps his fan in his hand to the step that
+ * lays it (tests/men.salshowplays.test.ts). It was 12, with his hand standing at home, and the bar here 30.
+ */
+const DOWN_BY = 74;
 
 type Shown = Extract<GameEvent, { kind: "hand_shown" }>;
 interface At { tick: number; action: string; since: number; until: number; cards: string; up: number; n: number; high: number; ids: string[]; offRow: number }
@@ -53,7 +59,7 @@ beforeAll(() => {
       up: cards.filter((c) => (c.data as { faceUp?: boolean }).faceUp === true).length, n: cards.length,
       high: Math.max(0, ...cards.map((c) => c.p[1] - TABLE.feltY)), ids: cards.map((c) => c.id), offRow: offRow(cards),
     });
-    if (world.tick - read.tick === DOWN_BY) read.faces = cards.map(faceOf).sort();
+    if (world.tick - read.tick === LINE_BY) read.faces = cards.map(faceOf).sort();
     if (world.tick - read.tick >= AFTER) break;
   }
 }, 120_000);
@@ -68,7 +74,7 @@ describe("A9.13: Sal shows two pair", () => {
     console.log(`MEASURED A9.13, seed ${SEED}: hand_shown (${read.shown!.name}) read at world tick ${read.tick}; lines in the ${AFTER} ticks after: ${read.lines.map((l) => `+${l.tick - read.tick} ${l.id} ${l.speaker} (to +${l.end - read.tick})`).join(", ")}`);
     expect(said.map((l) => l.speaker)).toEqual(["Sal"]);
     expect(said[0].tick - read.tick).toBeGreaterThanOrEqual(0);
-    expect(said[0].tick - read.tick).toBeLessThanOrEqual(DOWN_BY);
+    expect(said[0].tick - read.tick).toBeLessThanOrEqual(LINE_BY);
   });
 
   test('his body starts "show his cards" within one step of his body after the showing and plays it uncut to its end', () => {
@@ -87,13 +93,17 @@ describe("A9.13: Sal shows two pair", () => {
     expect(line().tick).toBeLessThan(first.until);
   });
 
-  test("laying them down: his five cards are the game's five, face up, flat on the felt in his row before the line's first word, and they lie there to the line's end", () => {
+  test("laying them down: his five cards are the game's five, face up, flat on the felt in his row inside his action and inside the line, and they lie there to the line's end", () => {
     const l = line();
     const down = read.rows.find((r) => r.n === 5 && r.up === 5 && r.high <= 0.002 && r.offRow <= 0.001)!;
     expect(down, "they never lay face up in his row").toBeDefined();
     console.log(`MEASURED A9.13 cards: all five face up from +${read.rows.find((r) => r.up === 5)!.tick - read.tick}; flat in his row from +${down.tick - read.tick} (highest ${(down.high * 1000).toFixed(2)} mm over the felt's plane, farthest ${(down.offRow * 1000).toFixed(2)} mm from a place of his row); the line's first word +${l.tick - read.tick}; highest by tick: ${[0, 2, 4, 6, 8, 10, 12].map((a) => `+${a} ${(at(a).high * 1000).toFixed(0)}`).join(", ")} mm`);
     expect(down.tick - read.tick).toBeLessThanOrEqual(DOWN_BY);
-    expect(down.tick).toBeLessThanOrEqual(l.tick);
+    // RESTATED Dec 16, 2026: it was "before the line's first word" (MEASURED +12 against +15), when the table laid
+    // them from a hand that stood still. They go down from his hand now, as he says it.
+    expect(down.tick).toBeGreaterThan(l.tick);
+    expect(down.tick).toBeLessThan(l.end);
+    expect(down.tick).toBeLessThan(read.rows.find((r) => r.action === "show his cards")!.until);
     expect(read.faces).toEqual(read.shown!.cards.map((c) => `${c.rank}${c.suit}`).sort());
     for (const r of read.rows.filter((x) => x.tick >= down.tick && x.tick <= l.end)) {
       const where = `+${r.tick - read.tick}`;
@@ -109,7 +119,7 @@ describe("A9.13: Sal shows two pair", () => {
 });
 
 describe("A9.13: what is not read here", () => {
-  test.todo('his body plays the laydown: on this tree the rows "action show his cards" #0 to #2 are UNKNOWN in src/scenes/sal/built/PLAYED.md and no performance is drawn for the action (the file\'s one sal.action.show-his-cards lays the cards at its step 25 of 45; the action is 18 steps and the table lays them on its first ticks). The naming is the men\'s builder\'s, in work (his word of 11:55 PM MT, Dec 15)');
+  // (his body plays the laydown since Dec 16, 2026: tests/men.salshowplays.test.ts holds it; the row that waited here is gone)
   test.todo("his hand on his bones against the five cards as they go down: tests/men.acts and the men's own files read his hands; where his fingers are against each card is not read here");
   test.todo("the same with the player's own hands at the table (this night is the made-up player's)");
 });

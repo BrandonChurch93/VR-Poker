@@ -29,7 +29,7 @@ import { config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import type { InputSource, Inputs, Quat, Vec3, World } from "../src/core/world";
 import { handsBench, skinDepth, thumbFromSeat } from "../src/hands/bench";
-import { LEVEL_FOUND, LEVEL_PAD_M, LYING_ROUNDS, PINCH_FOUND, flatBox, gripFor, isLevelGeneric, isPadPinched, isPinchOutlined, levelSearch, padHalf, padSearch, skinPoints } from "../src/hands/grips";
+import { LEVEL_FOUND, LEVEL_PAD_M, LYING_ROUNDS, PINCH_FOUND, flatBox, gripFor, isLevelGeneric, isPadPinched, isPinchOutlined, levelSearch, padHalf, padSearch, skinPoints, PAD_GRIPS } from "../src/hands/grips";
 import { dist, qAxis, qConj, rot, sub } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { HAND, shownCurls, thumbChain } from "../src/hands/skeleton";
@@ -98,9 +98,9 @@ const thumbOff = (k: Kind, side: Side, curl: number, p: Vec3, q: Quat) => outsid
 
 /** The kinds of the table with a row of their own in the register, held in a pinch of their own or flagged by their own row: not the generic pinch's. */
 const OWN_ROWS = ["card", "cigar", "house_card", "ranking_card"];
-/** The kinds of the table the generic pinch holds: no grip of their own, taken between the thumb and the fingers. */
+/** The kinds of the table the generic pinch holds: no grip of their own, taken between the thumb and the fingers. (The peanut bowl has a hold of its own between the pads, by its rim, that is no core grip of the kit's: grips.ts, PAD_GRIPS; tests/hands.bowl-rim.test.ts.) */
 const PINCH = Object.keys(KINDS)
-  .filter((kind) => gripFor("right", shapeOf(kind)).core === undefined && gripFor("right", shapeOf(kind)).name === "pinch" && !OWN_ROWS.includes(kind))
+  .filter((kind) => gripFor("right", shapeOf(kind)).core === undefined && gripFor("right", shapeOf(kind)).name === "pinch" && !OWN_ROWS.includes(kind) && !(kind in PAD_GRIPS))
   .sort();
 const LEVEL = PINCH.filter((kind) => KINDS[kind]!.flat);
 /** Those of them held between the pads, and those too thick for the pads, which the hand lies on. */

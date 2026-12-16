@@ -2545,7 +2545,7 @@ export const buildShopScene = (
     // A dart a man caught is drawn where he caught it while he holds it (src/shop/stuck.ts, DartHeld).
     placeDartsHeldInList(list, dartsHeldOf(world), lastThings);
     // A ball a man caught is drawn in his hand until he gives it back (src/shop/ballback.ts).
-    placeHeldBallsInList(list, heldBallsOf(world), lastThings, MAX_DRAWN_THINGS);
+    placeHeldBallsInList(list, heldBallsOf(world), lastThings, MAX_DRAWN_THINGS, world.tick - 1);
     // A thing Vince took is drawn on its way to his hand and at its rest by him until he gives it back (src/shop/kept.ts).
     placeKeptInList(list, vinceKeptOf(world), lastThings, world.tick - 1, MAX_DRAWN_THINGS);
     // A print slides out of the camera before it lies where the table has it (src/shop/printout.ts).

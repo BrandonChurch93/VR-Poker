@@ -44,8 +44,9 @@
 //   lighter.close ("the lid snaps shut"): on the tick the shop's row turns false, at the lighter that burned,
 //     unless the extinguisher is blasting on that tick (world.shop.blast with no end yet): the blast puts the
 //     flame out and shuts no lid.
-// NOT HERE: lighter.open ("the lid flips open": the world has no tick for the lid ahead of the flame; the
-// lighter is drawn with its lid open) and lighter.miss (every working of it lights it).
+// NOT HERE, AND HEARD BELOW AS ACTIONS THE SHOP SAYS (ACTIVITY_SOUNDS): lighter.open ("the lid flips open", said on
+// the tick the flame comes up) and lighter.miss ("the wheel is struck and it does not catch": a flick while the
+// extinguisher blasts, the one working of it that does not light; no chance is in it; Dec 16, 2026).
 //
 // MEASURED in Node with the table's own step (tests/sound.things.test.ts). How any of it sounds, and a
 // headset: UNKNOWN.
@@ -571,6 +572,12 @@ export const ACTIVITY_SOUNDS: readonly ActivitySound[] = [
   { cue: "shop.slide", id: "shop.slide" },
   { cue: "lighter.open", id: "lighter.open" },
   { cue: "lighter.miss", id: "lighter.miss" },
+  // A man's hand takes what the player owes out of the player's pile (the table's src/scenes/table/owed.ts; the lead's
+  // B8272): one row a take, on the tick the stacks leave the pile, at where the top one lay; a fine to a man, or the
+  // house's price to the dealer. The list: "a stack picked up, counted or riffled with a thumb". No row, no sound: a
+  // take that comes to nothing is silent. The landing in his pile is the table's own money landing.
+  { cue: "money.fine", id: "money.handle" },
+  { cue: "money.price", id: "money.handle" },
 ];
 
 /**

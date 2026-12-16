@@ -23,6 +23,9 @@ import {
   ticksOf,
   timing,
 } from "../src/scenes/room";
+import { norm, qNorm, sub } from "../src/hands/math";
+import { neonAt } from "../src/scenes/room/room";
+import { createBench } from "../src/talk/bench";
 import { RADIO_KEY, STATIC_KEY } from "../src/sound/system";
 
 const LONG = 120_000;
@@ -786,5 +789,406 @@ describe("room Pass 16: multi-night full-engine integration & determinism audit"
     const runC = runTwoNights(1987, 1988);
     expect(runC.n1Room).not.toBe(runA.n1Room);
     expect(runC.n2Room).not.toBe(runA.n2Room);
+  });
+});
+
+describe("pink light C12.m02 gaze expiry", () => {
+  it("expires queued C12.m02 on sustained look-away while keeping active C12.m02 uncut and leaving a story in progress unchanged", () => {
+    // 1. Queued C12.m02 while C8.m01 (level 2) is speaking is dropped on look.pink_light.end.
+    const b1 = createBench({ seed: 2 });
+    b1.dealHand(1);
+    b1.run(0.2);
+    b1.tell("lamp.out");
+    b1.run(0.3);
+    b1.tell("look.pink_light");
+    b1.run(0.1);
+    b1.tell("look.pink_light.end");
+    b1.run(20);
+    expect(b1.said.filter((s) => s.moment === "C12.m02")).toEqual([]);
+
+    // 2. Active C12.m02 clip finishes uncut when look.pink_light.end arrives mid-clip.
+    const b2 = createBench({ seed: 2 });
+    b2.dealHand(1);
+    b2.run(3);
+    b2.tell("look.pink_light");
+    b2.run(0.5);
+    expect(b2.said.some((s) => s.moment === "C12.m02")).toBe(true);
+    b2.tell("look.pink_light.end");
+    b2.run(10);
+    const activeC12 = b2.said.filter((s) => s.moment === "C12.m02");
+    expect(activeC12.length).toBeGreaterThanOrEqual(1);
+    expect(activeC12.every((s) => s.what !== "stop")).toBe(true);
+
+    // 3. Story in progress (D2) is completely unchanged when queued C12.m02 expires on look.pink_light.end.
+    const runStory = (withExpiredPink: boolean) => {
+      const b = createBench({ seed: 2 });
+      let triggered = false;
+      for (let h = 1; h <= 10 && !triggered; h++) {
+        b.dealHand(h);
+        for (let s = 0; s < 20 && !triggered; s++) {
+          b.run(0.5);
+          if (b.said.some((x) => x.moment.startsWith("D2."))) {
+            triggered = true;
+            if (withExpiredPink) {
+              // Hold the floor with a level-2 line, queue C12.m02 behind it, then expire it on look-away.
+              b.tell("lamp.out");
+              b.run(0.2);
+              b.tell("look.pink_light");
+              b.run(0.1);
+              b.tell("look.pink_light.end");
+            } else {
+              b.tell("lamp.out");
+              b.run(0.3);
+            }
+          }
+        }
+        if (!triggered) b.endHand({ winners: ["Sal"] });
+      }
+      b.run(60);
+      return b;
+    };
+
+    const baseStory = runStory(false);
+    const withExpiredPink = runStory(true);
+    const storyLines = (b: ReturnType<typeof createBench>) =>
+      b.said.filter((s) => s.moment.startsWith("D2.")).map((s) => [s.lineId, s.what, s.tick, s.endTick]);
+    expect(storyLines(baseStory).length).toBeGreaterThan(0);
+    expect(withExpiredPink.said.filter((s) => s.moment === "C12.m02")).toEqual([]);
+    expect(storyLines(withExpiredPink)).toEqual(storyLines(baseStory));
+  });
+
+  it("full engine: brief glance away (< 0.5 s) preserves queued C12.m02 while sustained look away (>= 0.5 s) expires it", () => {
+    const hz = config.clock.tickHz;
+    const eye: [number, number, number] = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+    const sight = (p: [number, number, number], target: [number, number, number]) => {
+      const [x, y, z] = norm(sub(target, p));
+      return { p, q: z === 1 ? ([0, 1, 0, 0] as [number, number, number, number]) : qNorm([y, -x, 0, 1 - z]) };
+    };
+    const atNeon = sight(eye, neonAt);
+    const atTable = sight(eye, [0, 0.75, 0]);
+
+    const runGazeCase = (lookAwayTicks: number) => {
+      const base = stillSource(config);
+      const eng = createEngine({
+        seed: 2,
+        mode: "capture",
+        preset: "night.first",
+        config,
+        systems: makeSystems().systems,
+        autoplay: true,
+        source: {
+          name: "scripted",
+          at(tick, world) {
+            const inp = base.at(tick, world);
+            // Staring at pink light from tick 5..140 triggers look.pink_light at ~125 while intro speaks.
+            // Then glance away for lookAwayTicks, then look back (for brief glance) or stay away.
+            const looking =
+              (tick >= 5 && tick < 140) ||
+              (lookAwayTicks < Math.round(hz / 2) && tick >= 140 + lookAwayTicks);
+            return {
+              ...inp,
+              head: looking ? atNeon : atTable,
+            };
+          },
+        },
+      });
+      const c12: Array<{ id: string; tick: number }> = [];
+      for (let t = 0; t < 4500; t++) {
+        eng.step(1);
+        for (const l of eng.world.talk.started) {
+          if (l.lineId.startsWith("C12.")) c12.push({ id: l.lineId, tick: l.startTick });
+        }
+      }
+      return c12;
+    };
+
+    const briefGlance = runGazeCase(15);
+    const sustainedAway = runGazeCase(60);
+    expect(briefGlance.length).toBeGreaterThanOrEqual(1);
+    expect(sustainedAway).toEqual([]);
+  });
+
+  it("ends active stare on blackout, blocks stare in pitch darkness, drops queued table talk on watch.leave, and re-enters next night cleanly", () => {
+    const eye: [number, number, number] = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+    const sight = (p: [number, number, number], target: [number, number, number]) => {
+      const [x, y, z] = norm(sub(target, p));
+      return { p, q: z === 1 ? ([0, 1, 0, 0] as [number, number, number, number]) : qNorm([y, -x, 0, 1 - z]) };
+    };
+    const returningMem = () => ({ nightsPlayed: 1, lastNightBust: false, heard: [] as string[] });
+
+    // 1. Staring at Sal before blackout emits stare.end when lamp goes out and suppresses C11 in the dark.
+    {
+      const base = stillSource(config);
+      const eng = createEngine({
+        seed: 2,
+        mode: "capture",
+        preset: "night.later",
+        config,
+        systems: makeSystems().systems,
+        autoplay: true,
+        before: (w) => {
+          w.talk.memory = returningMem();
+        },
+        source: {
+          name: "scripted",
+          at(t, w) {
+            const inp = base.at(t, w);
+            const salHead = w.men.Sal.headDrawn?.p ?? w.men.Sal.head;
+            const head = t >= 100 && salHead ? sight(eye, salHead) : inp.head;
+            const presses = t === 200 ? [...inp.presses, PRESS.chain] : inp.presses;
+            return { ...inp, head, presses };
+          },
+        },
+      });
+      const stares: Array<[number, string]> = [];
+      const c11: Array<[number, string]> = [];
+      for (let t = 0; t < 1200; t++) {
+        eng.step(1);
+        for (const e of eng.world.game.happenings) {
+          if (e.kind === "thing_done" && (e.name === "stare.start" || e.name === "stare.end")) {
+            stares.push([t, `${e.name}:${e.man ?? ""}`]);
+          }
+        }
+        for (const s of eng.world.talk.started) {
+          if (s.lineId.startsWith("C11.")) c11.push([t, s.lineId]);
+        }
+      }
+      expect(stares).toContainEqual([expect.any(Number), "stare.start:Sal"]);
+      expect(stares).toContainEqual([expect.any(Number), "stare.end:Sal"]);
+      expect(c11).toEqual([]);
+    }
+
+    // 2. Mid-hand watch.leave during blackout drops queued table talk (no post-E9 A1/C8/C12 lines) and Night 2 re-enters cleanly.
+    {
+      const base = stillSource(config);
+      const set = makeSystems({ playerByHands: true });
+      let lampOffAt = -1;
+      let leaveSentAt = -1;
+      const eng = createEngine({
+        seed: 2,
+        mode: "capture",
+        preset: "night.later",
+        config,
+        systems: set.systems,
+        before: (w) => {
+          w.talk.memory = returningMem();
+        },
+        source: {
+          name: "scripted",
+          at(t, w) {
+            const inp = base.at(t, w);
+            const presses = [...inp.presses];
+            if (t > 400 && w.game.waitingSince !== null && lampOffAt < 0) {
+              lampOffAt = t;
+              presses.push(PRESS.chain);
+            }
+            if (lampOffAt >= 0 && t === lampOffAt + 30 && leaveSentAt < 0) {
+              leaveSentAt = t;
+              presses.push("watch.leave");
+            }
+            return { ...inp, presses };
+          },
+        },
+      });
+      const afterLeave: Array<{ tick: number; moment: string; lineId: string }> = [];
+      for (let t = 0; t < 4000; t++) {
+        eng.step(1);
+        if (leaveSentAt >= 0) {
+          for (const s of eng.world.talk.started) {
+            afterLeave.push({ tick: t, moment: s.momentId ?? "", lineId: s.lineId });
+          }
+        }
+        if (eng.world.game.over) break;
+      }
+      expect(eng.world.game.over).toBe(true);
+      expect(afterLeave.some((l) => l.moment.startsWith("E9."))).toBe(true);
+      const firstE9 = afterLeave.findIndex((l) => l.moment.startsWith("E9."));
+      const afterFirstE9 = afterLeave.slice(firstE9);
+      expect(afterFirstE9.every((l) => l.moment.startsWith("E9."))).toBe(true);
+
+      // Night 2 re-entry with saved memory starts with lamp ON and zero stale C8/C12/E9 talk.
+      const mem2 = structuredClone(eng.world.talk.memory);
+      const eng2 = createEngine({
+        seed: 3,
+        mode: "capture",
+        preset: "night.later",
+        config,
+        systems: makeSystems({ playerByHands: true }).systems,
+        before: (w) => {
+          w.talk.memory = mem2;
+        },
+      });
+      const night2Stale: string[] = [];
+      for (let t = 0; t < 600; t++) {
+        eng2.step(1);
+        for (const s of eng2.world.talk.started) {
+          const m = s.momentId ?? "";
+          if (m.startsWith("C8.") || m.startsWith("C12.") || m.startsWith("E9.")) {
+            night2Stale.push(s.lineId);
+          }
+        }
+      }
+      expect(eng2.world.room.lamp.on).toBe(true);
+      expect(eng2.world.room.lamp.level).toBe(1);
+      expect(night2Stale).toEqual([]);
+    }
+  });
+
+  it("B8347: player.leaves plays E9 once and in order, never clips an active line or goodbye, and delivers night.end", () => {
+    // 1. Direct talk proof: E9 with money > startMoney plays [E9.01, E9.03, E9.04, E9.05] once and in order,
+    //    and night.end is delivered (not swallowed by nightLeaving), closing inNight cleanly.
+    {
+      const b = createBench({ seed: 2 });
+      b.dealHand(1);
+      b.run(1);
+      b.tell("player.leaves", { money: config.game.startMoney + 100 });
+      b.tell("player.leaves", { money: config.game.startMoney + 100 }); // duplicate ignored
+      b.run(30);
+      const e9 = b.said.filter((s) => s.lineId?.startsWith("E9.")).map((s) => s.lineId);
+      expect(e9).toEqual(["E9.01", "E9.03", "E9.04", "E9.05"]);
+      b.tell("night.end", { money: config.game.startMoney + 100 });
+      const countAfterEnd = b.said.length;
+      b.tell("lamp.out");
+      b.run(5);
+      expect(b.said.length).toBe(countAfterEnd);
+    }
+
+    // 2. Full engine: rapid duplicate watch.leave plays E9 once and in order with timely return to lobby
+    {
+      const base = stillSource(config);
+      const eng = createEngine({
+        seed: 2,
+        mode: "capture",
+        preset: "night.later",
+        config,
+        systems: makeSystems({ playerByHands: true }).systems,
+        before: (w) => {
+          w.talk.memory.nightsPlayed = 2;
+        },
+        source: {
+          name: "scripted",
+          at(t, w) {
+            const inp = base.at(t, w);
+            const presses = [...inp.presses];
+            if (t === 450 || t === 460) presses.push("watch.leave");
+            return { ...inp, presses };
+          },
+        },
+      });
+      const e9: string[] = [];
+      let nonE9AfterLeave = 0;
+      let overTick = -1;
+      let lastE9EndTick = -1;
+      let nightEndedSeen = false;
+      for (let t = 0; t < 4000; t++) {
+        eng.step(1);
+        for (const s of eng.world.talk.started) {
+          if (s.lineId.startsWith("E9.")) {
+            e9.push(s.lineId);
+            lastE9EndTick = Math.max(lastE9EndTick, s.endTick);
+          } else if (t >= 450 && s.lineId !== "A1.06") {
+            nonE9AfterLeave++;
+          }
+        }
+        if (eng.world.game.happenings.some((e) => e.kind === "night_ended")) nightEndedSeen = true;
+        if (eng.world.game.over) {
+          overTick = t;
+          break;
+        }
+      }
+      expect(e9).toEqual(["E9.03", "E9.04", "E9.05"]);
+      expect(nonE9AfterLeave).toBe(0);
+      expect(nightEndedSeen).toBe(true);
+      expect(overTick).toBeGreaterThanOrEqual(lastE9EndTick);
+      expect(overTick - lastE9EndTick).toBeLessThanOrEqual(1);
+      expect(eng.world.talk.speaking.length).toBe(0);
+      expect(eng.world.talk.coming.length).toBe(0);
+    }
+
+    // 3. Abrupt watch.leave mid-line: active line finishes uncut, E9 plays uncut, timely return to lobby
+    {
+      const base = stillSource(config);
+      let leaveTick = -1;
+      let activeLineId = "";
+      let activeLineEnd = -1;
+      const eng = createEngine({
+        seed: 2,
+        mode: "capture",
+        preset: "night.later",
+        config,
+        systems: makeSystems({ playerByHands: true }).systems,
+        before: (w) => {
+          w.talk.memory.nightsPlayed = 2;
+        },
+        source: {
+          name: "scripted",
+          at(t, w) {
+            const inp = base.at(t, w);
+            const presses = [...inp.presses];
+            if (leaveTick < 0 && w.talk.speaking.length > 0) {
+              leaveTick = t;
+              activeLineId = w.talk.speaking[0].lineId;
+              activeLineEnd = w.talk.speaking[0].endTick;
+              presses.push("watch.leave");
+            }
+            return { ...inp, presses };
+          },
+        },
+      });
+      let activeFinishedAt = -1;
+      const e9: Array<{ id: string; start: number; end: number }> = [];
+      let overTick = -1;
+      for (let t = 0; t < 4000; t++) {
+        eng.step(1);
+        for (const s of eng.world.talk.started) {
+          if (s.lineId.startsWith("E9.")) e9.push({ id: s.lineId, start: t, end: s.endTick });
+        }
+        if (leaveTick >= 0 && activeFinishedAt < 0 && !eng.world.talk.speaking.some((s) => s.lineId === activeLineId)) {
+          activeFinishedAt = t;
+        }
+        if (eng.world.game.over) {
+          overTick = t;
+          break;
+        }
+      }
+      expect(leaveTick).toBeGreaterThan(0);
+      expect(activeFinishedAt).toBe(activeLineEnd);
+      expect(e9.map((x) => x.id)).toEqual(["E9.03", "E9.04", "E9.05"]);
+      expect(e9[0].start).toBeGreaterThanOrEqual(activeLineEnd);
+      expect(overTick).toBe(e9[e9.length - 1].end);
+      expect(eng.world.talk.speaking.length).toBe(0);
+    }
+  });
+
+  it("B8347: first-night watch.help toggles helpOpen cleanly and fires B11.05 once", () => {
+    const base = stillSource(config);
+    const eng = createEngine({
+      seed: 2,
+      mode: "capture",
+      preset: "night.first",
+      config,
+      systems: makeSystems().systems,
+      autoplay: true,
+      source: {
+        name: "scripted",
+        at(t, w) {
+          const inp = base.at(t, w);
+          const presses = [...inp.presses];
+          if (t === 200 || t === 500 || t === 4000) presses.push("watch.help");
+          return { ...inp, presses };
+        },
+      },
+    });
+    const b11: string[] = [];
+    const openStates: boolean[] = [];
+    for (let t = 0; t < 4500; t++) {
+      eng.step(1);
+      if (t === 199 || t === 200 || t === 500 || t === 4000) openStates.push(eng.world.ui.helpOpen);
+      for (const s of eng.world.talk.started) {
+        if (s.lineId === "B11.05") b11.push(s.lineId);
+      }
+    }
+    expect(openStates).toEqual([false, true, false, true]);
+    expect(b11).toEqual(["B11.05"]);
   });
 });

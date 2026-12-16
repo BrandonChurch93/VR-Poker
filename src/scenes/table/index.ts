@@ -40,6 +40,7 @@ import { oweOf, stepOwed } from "./owed";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
+import { endTopUpWaysWithAction } from "./topupways";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -403,6 +404,8 @@ export const system: System = {
     stepOwed(world, safeTick, clock);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
+    // The stacks of a top up lie by the end of the action he brings them with (topupways.ts).
+    endTopUpWaysWithAction(things.list, safeTick);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {

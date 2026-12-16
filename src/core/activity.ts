@@ -26,7 +26,7 @@ const atRest = (die: Thing, pair: string, thrown: number, face: number) =>
 export const activityReader = (activeTeller: () => ManName | null): System => {
   let pulls = 0, on = true, chain = false, ranking = false;
   let stare: ManName | null = null, away: ManName | null = null;
-  let behind = 0, pink = 0, leaning = 0, toward: ManName | null = null;
+  let behind = 0, pink = 0, pinkAway = 0, pinkArmed = false, leaning = 0, toward: ManName | null = null;
   // A bought pair and the house pair can both be in flight, even from one tick.
   // Retain only the latest throw per pair, never just the previous die to land.
   const rolls = new Map<string, { tick: number; id: string; face: number; done: boolean }>();
@@ -95,7 +95,8 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
       on = world.room.lamp.on;
       chain = ranking = false;
       stare = away = toward = null;
-      behind = pink = leaning = 0;
+      behind = pink = pinkAway = leaning = 0;
+      pinkArmed = false;
       rolls.clear();
       const { seat, formats } = ctx.config;
       behindZ = seat.tableDiameterM / 2 + 0.30 + 0.35;
@@ -140,7 +141,7 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
       let looking: ManName | null = null;
       const resting = eye[0] === 0 && eye[1] === ctx.config.seat.eyeHeightM &&
         Math.abs(eye[2] - (behindZ - 0.35)) < 1e-6 && aim[0] === 0 && aim[1] === 0 && aim[2] < 0;
-      if (!resting) {
+      if (lamp.on && !resting) {
         for (const man of MEN) {
           // Head geometry is evaluated lazily. Skip the expensive skin read
           // when the whole head is far outside the narrow gaze cone.
@@ -168,14 +169,29 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
         away = hidden;
       }
       behind = eye[2] > behindZ ? behind + 1 : 0;
-      pink = world.room.neon.on && faces(neonAt, AT_PINK) ? pink + 1 : 0;
+      const onPink = world.room.neon.on && faces(neonAt, AT_PINK);
+      pink = onPink ? pink + 1 : 0;
       if (behind === hz) give("lean.back");
-      if (pink === 2 * hz) give("look.pink_light");
+      if (pink === 2 * hz) {
+        pinkArmed = true;
+        pinkAway = 0;
+        give("look.pink_light");
+      } else if (pinkArmed) {
+        if (onPink) {
+          pinkAway = 0;
+        } else if (++pinkAway >= Math.round(hz / 2)) {
+          pinkArmed = false;
+          pinkAway = 0;
+          give("look.pink_light.end");
+        }
+      }
       let neighbour: ManName | null = null;
-      for (const t of world.things.list) {
-        if (t?.kind !== "card" || (t.owner !== "Vince" && t.owner !== "Donnie") ||
-            (t.where !== "table" && t.where !== "man") || t.data.path) continue;
-        if (dist(eye, t.p) <= 0.45 && faces(t.p, AT_CARDS)) { neighbour = t.owner; break; }
+      if (lamp.on) {
+        for (const t of world.things.list) {
+          if (t?.kind !== "card" || (t.owner !== "Vince" && t.owner !== "Donnie") ||
+              (t.where !== "table" && t.where !== "man") || t.data.path) continue;
+          if (dist(eye, t.p) <= 0.45 && faces(t.p, AT_CARDS)) { neighbour = t.owner; break; }
+        }
       }
       leaning = neighbour ? (neighbour === toward ? leaning + 1 : 1) : 0;
       toward = neighbour;

@@ -12,7 +12,8 @@
 //   4b. Where the puppet has several of an action and the file has ONE performance of its part, that one is
 //      the only one it can be and it plays for every variant ("knock": sal.action.check.1), as the lead's
 //      ruling B520 (Dec 5, 2026) has it for Vince: no action of his that the file holds is left at the home
-//      pose. One row waits (NOT_YET below): "show his cards", until his cards ride his hand through it.
+//      pose. No row waits (NOT_YET below is empty): "show his cards" plays the file's one since Dec 16, 2026,
+//      with the steps it stands still in left out (SKIPPED_STEPS below), and his cards ride his hand through it.
 //   5. Everything else is UNKNOWN (the code and the file do not say which) or NONE (no part): he then holds
 //      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
 import type { ManState } from "../../../core/world";
@@ -126,15 +127,36 @@ export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> =
 };
 
 /**
- * Rule 4b's rows that wait, each with what it waits for. MEASURED Dec 15, 2026 (night.first, seed 1987, the
- * show at tick 8,104, from the seat, rough): the table lays his cards down on the first ticks of "show his
- * cards" and the action lasts 18 puppet steps; the performance lays them at its step 25 of 45. Played so, he
- * lifts and turns an empty left hand before his mouth.
+ * Rule 4b's rows that wait, each with what it waits for. None waits now. "show his cards" waited here until Dec
+ * 16, 2026 (the lead's B8305): the table laid his cards down on the action's first ticks, the action lasts 18
+ * puppet steps and the performance lays them at its step 25 of 45, so played he lifted and turned an empty hand.
+ * It plays now by SKIPPED_STEPS below, and the table keeps his fan in his hold to the step that lays it
+ * (src/scenes/table/cards.ts, SAL_SHOW.layStep, the number SHOW_LAY_STEP below).
  */
-export const NOT_YET: Readonly<Record<string, string>> = {
-  "show his cards":
-    "It waits: the table lays his cards down on the action's first ticks and the action lasts 18 puppet steps, and the performance lays them at its step 25 of 45, so he would lift and turn an empty hand before his mouth (MEASURED Dec 15, 2026). It takes his fan riding his left hold to that step (the table's) and the action lasting the performance (the night's pace)",
+export const NOT_YET: Readonly<Record<string, string>> = {};
+
+/**
+ * STEPS OF A PERFORMANCE THAT ARE NOT DRAWN, so that what the hand does falls inside the ticks the game gives
+ * the action (the game's seconds are not changed and nothing is started sooner). By the performance's name:
+ * from the puppet step `from` on, the step drawn is `count` further on in the file.
+ * "sal.action.show-his-cards.1" (45 steps): he lifts the fan (steps 0 to 7), turns it (8 to 12), holds it still
+ * (13 to 22: MEASURED Dec 16, 2026, rough, both wrists and his left hold stand to 0.0 mm from step 12 to step
+ * 22), lays it down (23 to 28, the cards at 25) and stays over it (29 to 44). The game gives "show his cards"
+ * 18 puppet steps. Nine of the ten still steps are left out: he plays steps 0 to 13 and then 23 to 26, each
+ * drawn step the file's own next move, and the step that lays the cards is his puppet step 16, inside the
+ * action. tests/men.salshowplays.test.ts holds it.
+ */
+export const SKIPPED_STEPS: Readonly<Record<string, Readonly<{ from: number; count: number }>>> = {
+  "sal.action.show-his-cards.1": { from: 14, count: 9 },
 };
+/** The step of the file drawn for the puppet step `step` of the performance `name`. */
+export const drawnStepOf = (name: string, step: number): number => {
+  const skip = ownProp(SKIPPED_STEPS, name);
+  return skip && Number.isFinite(step) && step >= skip.from ? step + skip.count : step;
+};
+/** The step of "sal.action.show-his-cards.1" on which his cards lie in his row (the file's fold_lay), and the puppet step of "show his cards" it is drawn on. */
+export const SHOW_FILE_LAY_STEP = 25;
+export const SHOW_LAY_STEP = SHOW_FILE_LAY_STEP - SKIPPED_STEPS["sal.action.show-his-cards.1"]!.count;
 
 /**
  * THE ACTIONS OF THE GAME HE PLAYS WHOLE (the puppet's `rideSteps`, src/scenes/sal/puppet/system.ts): the action
@@ -301,7 +323,7 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
   if (name === null) return hold;
   const kEff = stepTicksOf(name, s.actionUntil - s.actionSince, k);
   const elapsed = Math.floor((tick - s.actionSince) / k) * k;
-  const step = Math.floor(elapsed / kEff);
+  const step = drawnStepOf(name, Math.floor(elapsed / kEff));
   return Number.isFinite(step) && step >= 0 ? { name, step, as: "PLAYS" } : hold;
 };
 

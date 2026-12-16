@@ -464,9 +464,11 @@ describe("the tool, on a made-up tree", () => {
     // and pour.short left the plan. What stays: the shop's three (lighter.open, cigar.cut, cigar.light) and lighter.miss.
     // 4 until the shop said the player's cigar cut and lit and the lighter's lid opened (src/shop/cigar.ts,
     // src/shop/engine.ts; the shop's 3f2f50467933, the lead's B8127), Dec 15, 2026: cigar.cut, cigar.light and
-    // lighter.open left the plan. What stays: lighter.miss, open by the lead's B8126 until a real failed strike is possible.
-    expect(plan.entries.map((e: { id: string }) => e.id)).toEqual(["lighter.miss"]);
-    for (const id of ["cigar.cut", "cigar.light", "lighter.open"]) {
+    // lighter.open left the plan. What stayed: lighter.miss, open by the lead's B8126 until a real failed strike was possible.
+    // 1 until the shop said a flick in the extinguisher's blast (src/shop/items.ts, src/shop/engine.ts; the lead's
+    // B8267), Dec 16, 2026: lighter.miss left the plan (tests/sound.lightermiss.test.ts). Nothing stays.
+    expect(plan.entries.map((e: { id: string }) => e.id)).toEqual([]);
+    for (const id of ["cigar.cut", "cigar.light", "lighter.open", "lighter.miss"]) {
       expect(plan.entries.some((e: { id: string }) => e.id === id), id).toBe(false);
       const row = t.rows.find((r: { id: string }) => r.id === id);
       expect([...new Set(row.plays.map((p: { file: string }) => p.file))], id).toEqual(["src/sound/things.ts"]);
@@ -535,7 +537,7 @@ describe("the tool, on a made-up tree", () => {
     expect(holdsWhere("walls", "room", plan)).toMatchObject({ from: "kit" });
     expect(at("peanut.head")).toBeUndefined(); // it was { units: ["sal", "vince", "donnie"], phase: { sal: 3, vince: 4, donnie: 4 } } until it was played
     for (const id of ["cigar.cut", "cigar.light"]) expect(at(id), id).toBeUndefined(); // each was { unit: "table", phase: 4 } until the shop said it
-    expect(at("lighter.miss")).toMatchObject({ unit: "table", phase: 4 });
+    expect(at("lighter.miss")).toBeUndefined(); // it was { unit: "table", phase: 4 } until the shop said it
     // felt.brush was here ({ unit: "hands", phase: 4 }, the lead's words of B234) until it was played, Dec 15, 2026.
     // The lead's own words stand in the entries he gave words for, and in each one's cell (ten until peanut.crunch
     // was played, Dec 15, 2026: his words for it were "`table`, phase 4, as proposed (the peanut is the table's; the kit's
@@ -546,10 +548,10 @@ describe("the tool, on a made-up tree", () => {
     for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain("The lead's words (B234): ");
     // The counts: every planned row is counted once by phase, and once for each unit it names.
     const c = planCounts(t);
-    expect(c).toMatchObject({ entries: 1, ruled: 1, proposed: 0, unknown: 0 });
-    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(1);
+    expect(c).toMatchObject({ entries: 0, ruled: 0, proposed: 0, unknown: 0 }); // 1 and 1 until lighter.miss was said (Dec 16, 2026)
+    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(0);
     expect(c.byUnit.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(plan.entries.reduce((a: number, e: unknown) => a + unitsOf(e).length, 0));
-    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 1.`);
+    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 0.`);
     expect(t.played.length + c.ruled).toBe(89);
     expect(file).toContain("PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.");
   });

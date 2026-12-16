@@ -464,12 +464,19 @@ export const moneySpots = (name: SeatName): { stacks: PartSpot[]; roll: PartSpot
  * over the rail no further than 26 degrees from their own lines; a reserve pile reaches from 29 to 44. Sal's
  * and the player's own arms: UNKNOWN. A reserve pile is laid on only when every pile before it holds
  * RESERVE.openAt stacks (money.ts, nextPile); what lies on it is the seat's money like any other stack.
+ * WHICH OF THE TWO IS LAID ON FIRST (the lead's B8338, Dec 16, 2026: "real bone contact at the stacks"): a
+ * man's is the one on the side of the hand he pays with, his right (T's two piles of his lie on that side too).
+ * Before, every seat's first was the one counter-clockwise from above, a man's left. MEASURED, tests/table.topuppay,
+ * night.first seed 1987, the three bodies drawn: the 11 stacks Vince paid from his left one had no bone of a hand
+ * of his nearer than 102.6 to 222.8 mm, Donnie's 9 from his left one 70.3 to 146.6; Donnie's 3 from his right
+ * one 33.7 to 39.9 (the table's most for a touch: 60). The player's order is as before (his own piles of T lie
+ * on his left).
  */
 export const RESERVE = { offDeg: 36.5, radius: 0.5565, openAt: 12 } as const;
 const reservePilesOf = (name: SeatName): PartSpot[] => {
   const s = SEATS[name];
   const line = Math.atan2(s.at[1], s.at[0]);
-  return [1, -1].map((side) => {
+  return (name === "You" ? [1, -1] : [-1, 1]).map((side) => {
     const a = line + (side * RESERVE.offDeg * Math.PI) / 180;
     // lengthways along the rail: the stack's own x runs along the tangent there
     return { kind: "stack", at: [Math.cos(a) * RESERVE.radius, Math.sin(a) * RESERVE.radius] as Flat, yaw: -a - Math.PI / 2 } as PartSpot;

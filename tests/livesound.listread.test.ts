@@ -171,7 +171,12 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // Dec 15, 2026. MEASURED with the live street clock (a8c39fc8e), the joined sound
   // triggers and 635 timed lines of 657. Before the join: 71793/2259 and 67201/2186.
   // Remeasured with nightguard --seeds 2 --take-only, with and without --silent-lengths.
-  it("seed 2: the list read ends in tick 70,585 with 2,879 sound rows; silent lengths in tick 67,217 with 2,761; each says which in its first line and in its kept take, under two names", async () => {
+  // Dec 16: compared the old and new takes by id, tick, key and action. All 396/387
+  // non-wordless line events and both end ticks match. With real lengths: one fewer set
+  // of six taps, one fewer creak, slide and jacket sound, one more knock, one new roll,
+  // and six gap sounds instead of five (F1.18 and F1.22 instead of F1.29). Silent:
+  // the only new event is money.roll at 44198. Check the dialogue separately, not just totals.
+  it("seed 2: the list read ends in tick 70,585 with 2,873 sound rows; silent lengths in tick 67,217 with 2,762; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -183,9 +188,14 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     expect(first(silent)).toContain("ends in tick 67217");
     expect(first(silent)).not.toMatch(/the list read/i);
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
-    const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
+    const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: { kind: string; key: string | null; id: string; tick: number }[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2879 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2761 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2873 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2762 });
+    const speech = (t: typeof a) => t.sound.filter(s => s.kind === "line" && !s.key?.startsWith("wordless:"));
+    expect([speech(a).length, speech(b).length]).toEqual([396, 387]);
+    expect(a.sound.filter(s => s.key?.startsWith("wordless:")).map(s => s.id)).toEqual(["F1.23", "F1.18", "F1.16", "F1.23", "F1.16", "F1.22"]);
+    expect(b.sound.some(s => s.key?.startsWith("wordless:"))).toBe(false);
+    expect(b.sound.some(s => s.id === "money.roll" && s.tick === 44198)).toBe(true);
   }, 240_000);
 });

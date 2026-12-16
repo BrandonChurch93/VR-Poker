@@ -187,7 +187,9 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
     if (e.man === null) return STARTLES.includes(e.name) ? [{ action: "lean back", look: "You" }] : lookAt("You");
     return none();
   },
-  money_spent: (e, me, _t, c) => ((e.to === "house" ? dealer(c) : e.to) === me ? [{ action: "take the money", look: "You" }] : none()),
+  // Sal's take is not begun here (B8259, B8272): ./system.ts begins it, after what he is doing, for the oldest row
+  // of world.things.owed that has a stack lying free. He looks. The other two take as before.
+  money_spent: (e, me, _t, c) => ((e.to === "house" ? dealer(c) : e.to) === me ? [me === "Sal" ? { look: "You" } : { action: "take the money", look: "You" }] : none()),
   // ---- not happenings at the table ----
   line_said: () => none(),
   reader_cards: () => none(),

@@ -17,13 +17,20 @@ import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, lineLookOf, linePointOf, reactionLook } from "../../men/lineacts";
-import { stepGesture } from "../../men/gesture";
+import { coinStepAt, stepGesture } from "../../men/gesture";
 import { stepCounter } from "../../men/counter";
+import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
-import { cardsOf, handOf } from "../../table/cards";
+import { cardsOf, handOf, holdPointOf } from "../../table/cards";
+import { hasGiver, registerHandSteps } from "../../table/handsteps";
+import { kindOf } from "../../table/kinds";
+import { TABLE } from "../../table/layout";
+import { moneyOf, nextPilePlace } from "../../table/money";
 import { serveWayOf } from "../../table/bought";
 import { serveAfterOf, servedThingOf } from "../built/serve";
+import { FINE, TAKE_ACTION, fineArgs, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
+
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import { HOMING_STEPS, type Character } from "./character";
@@ -33,6 +40,9 @@ import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
+
+/** What takes away the steps given for a take with no body drawn (below, "WITH NO BODY DRAWN"); null when none are given. */
+let bodilessTake: (() => void) | null = null;
 
 /** Reactive laugh rows a man may speak (one line per row so removing a row is a one-line change; B595). A row without a file on the join is never chosen. */
 export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
@@ -414,7 +424,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026: "Fix the actual top-up timing; do not register a cut"):
     // the next order of the game waits in his queue until the money is on the table. MEASURED before on
     // night.first seed 1987: Vince's top up of tick 68,892 was ended by his ante 24 ticks into its 104.
-    s.action === "top up" ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+    s.action === "top up" || s.action === TAKE_ACTION ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
 
   /** The most ticks past his top up's end a queued order waits for the table to send its stacks. */
   const PUSH_WAIT_MOST_TICKS = 32;
@@ -511,6 +521,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // with the laugh by beats, silent lengths, seed 1987 tick 13648: Sal's laugh of 13608 is ended with its row,
     // his rest begins, and a puff he picks on the same step wrote `cut` false over the cut of the laugh.
     const sameTick = s.before !== null && s.actionSince === T;
+    // The men step before shop. On this tick shop will withdraw an unmade
+    // claim. Remember only the last drawn step, never a second claim or
+    // a dependency on which frames the browser happened to display.
+    if (me === "Donnie") {
+      const coin = def.kind === "game" && world.shop && coinStepAt(world.shop, T - k, k);
+      if (coin) s.coinFrom = { at: [...coin.at], share: coin.share };
+      else if (s.coinFrom) delete s.coinFrom;
+    }
     const cut = sameTick ? s.cut : cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
     // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
     // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
@@ -696,6 +714,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     delete s.watched;
     delete s.gesture;
+    delete s.catchMotion;
+    delete s.coinFrom;
     delete s.dip;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
@@ -774,6 +794,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.faceLineSince = mine.startTick;
       s.faceLineUntil = mine.endTick;
     }
+    stepCatch(world, me, T, k);
     if (T % k !== 0) return;
 
     // ---- a puppet step ----
@@ -894,7 +915,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const inRow = keeps && T < s.actionUntil && safeActionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
       // THE TOP UP WHOLE (B8233): an order that comes while he tops up waits behind it too.
       const inTopUp = s.action === "top up" && T < s.actionUntil;
-      if (inRow || inTopUp) {
+      // THE TAKE WHOLE (B8265): and behind his take of money owed.
+      const inTake = me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil;
+      if (inRow || inTopUp || inTake) {
         s.queue = [...s.queue, ...run];
       } else {
         const all = keeps ? [...s.queue, ...run] : run;
@@ -907,7 +930,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.queue = s.queue.slice(1);
       start(s, next.action, next.args, T, world, ctx, k, next.ticks);
       if (cards) s.cards = cards;
-    } else if (free && may?.action && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, may.action, may.args ?? [])) && !(me === "Sal" && s.action === "serve")) {
+    } else if (free && may?.action && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, may.action, may.args ?? [])) && !(me === "Sal" && (s.action === "serve" || (s.action === TAKE_ACTION && T < s.actionUntil)))) {
       // (A reaction does not begin in a serve: it began, and the serve began again from its first step on the
       // same puppet step, below. MEASURED by the shop's builder on stage 5e8e190f, night.later seed 1987, clippers
       // bought on tick 31, hands.head.sal said on tick 226 in the serve: his drawn crown 140 mm in the one tick
@@ -948,6 +971,46 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
     }
+    // THE TAKE OF MONEY OWED (the lead's B8259, B8265, B8272 and B8285; src/scenes/table/owed.ts has the rows,
+    // ../built/fine.ts the move). The game's `money_spent` starts nothing of his body (./respond.ts: he looks).
+    // On a step on which nothing else of his is going or waiting, and no serve, he begins ONE take for the
+    // oldest row of his hand that has a stack lying free (`aim`) his reach comes to: he stands, leans, and his
+    // right hand takes it. One action is one take; a row with stacks left, or an action that came to nothing,
+    // is taken up again on his next free step (`usedAct`). While he takes, an order of the game waits in his
+    // queue behind it (as behind a top up: a man standing over the felt is not in his seat a tick later), no
+    // answer, laugh or serve begins, and the game waits for him as for any move of his (`busyUntil`).
+    const taking = me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil;
+    if (me === "Sal" && !taking && bodilessTake) {
+      bodilessTake();
+      bodilessTake = null;
+    }
+    if (me === "Sal" && !taking && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0 && !world.shop?.serve && s.action !== "serve" && (s.action === "idle" || T >= s.actionUntil)) {
+      const row = (world.things.owed ?? []).find((r) => r.hand === me && r.stacks > 0);
+      if (row && row.aim && row.take === null && T > row.usedAct) {
+        const fr = frameOf(me, ctx.config);
+        const top = row.aim.at;
+        if (fineBendOf(fineOwn(top, fr.seat as Vec3, fr.f as Vec3)) !== null) {
+          // Where the table lands it (owed.ts `landingOf`): the next place of his pile, or his hold for the house's.
+          let to: Vec3;
+          if (row.to === "house") to = holdPointOf(row.hand);
+          else {
+            const place = nextPilePlace(world.things, row.to, 0);
+            const there = moneyOf(world.things, row.to).filter((t) => t.kind === "stack" && t.data.pile === place.pile && t.data.path !== true).length;
+            to = [place.at[0], TABLE.feltY + kindOf("stack").size[1] * (there + 0.5), place.at[1]];
+          }
+          start(s, TAKE_ACTION, fineArgs(row.kind, row.n, top, to) as (string | number)[], T, world, ctx, k, FINE.ticks);
+          if (s.action === TAKE_ACTION) {
+            // WITH NO BODY DRAWN (a night stepped with no man built: the lead's B8329) the table has no steps of
+            // his hand, and it moves money owed on a hand's touch alone. The take's steps are his state's own
+            // (../built/fine.ts, nothing of three.js), so they are given here for the length of this take: the
+            // same touch, let go and hold the built man gives (../built/handsteps.ts) and is drawn with.
+            if (!hasGiver(me)) bodilessTake = registerHandSteps(me, makeSalFineGiver(ctx.config, { at: fr.seat as Vec3, forward: fr.f as Vec3 }));
+            s.busyUntil = s.actionUntil;
+            look(s, "You", T, s.actionUntil - T, world, ctx, k);
+          }
+        }
+      }
+    }
     // Sal's shop serve (B368): keyed on `world.shop.serve`. Game actions (`musts`) always take precedence
     // and can cut `"serve"` at any tick; when Sal is free and a serve is active, he runs `"serve"` until
     // `world.shop.serve` clears.
@@ -973,7 +1036,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
               }
             }
           }
-        } else if (musts.length === 0 && free) {
+        } else if (musts.length === 0 && free && !(s.action === TAKE_ACTION && T < s.actionUntil)) {
           start(s, "serve", [shopServe.uid, shopServe.phase], T, world, ctx, k);
         }
       } else if (s.action === "serve") {
@@ -1002,7 +1065,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // (While a look at his cards waits for them he is busy for the game, below: no action of his own begins
       // under that wait. On the join's tree a laugh kept for later is asked for there, MEASURED seed 2 tick 4068,
       // Donnie, D1.r02; the laugh is then laid over his rest, src/scenes/men/laughover.ts.)
-      const held = musts.length > 0 || s.queue.length > 0 || s.awaits.length > 0 || s.action === "serve" || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
+      const held = musts.length > 0 || s.queue.length > 0 || s.awaits.length > 0 || s.action === "serve" || (s.action === TAKE_ACTION && T < s.actionUntil) || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
       if (span !== null && !held) {
         const step = laughStepOf(span, T - s.lineSince, laughing);
         if (step === "start") {

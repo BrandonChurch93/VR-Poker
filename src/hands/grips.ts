@@ -31,6 +31,8 @@ export interface Grip {
   around?: number;
   /** A grip between the pads (padGrip): how deep the skin of each finger, thumb first, is in the thing at the grip's own hold, metres (0 for a finger clear of it). The fingers of a hand that holds a plate close that far in it as it comes into the grip, and no further. */
   padDeep?: FiveFingers;
+  /** A thing that stands (a bowl held by its rim): a hand that is not tracked takes and carries it turned so that the thing's own up is the room's (poses.ts, turnFor). */
+  upright?: true;
   /** A plate between the pads: the share of the blend by which the thing is in its place in the hand (system.ts); the fingers close on it over the rest. */
   thingInBy?: number;
   /**
@@ -748,7 +750,19 @@ export const READ_CARD_HOLDS: Readonly<Record<string, { hold: typeof HOUSE_CARD_
 // can be. The thing turns into the grip by the shortest way its own shape allows (turnInto), so a die keeps the face
 // it showed as nearly as it can.
 /** The core grips authored this way: the table's kind (and the bench's "dice"), the grip's name in config hands.coreGrips, and the thing's own shape (a plate: a box whose across and deep differ, held by its two wide faces). */
-export const PAD_GRIPS: Readonly<Record<string, { core?: string; body: "disc" | "box" | "plate"; holds?: readonly (readonly [number, number])[]; boxes?: readonly (readonly [at: Vec3, half: Vec3])[]; lathe?: readonly (readonly [r: number, y: number])[]; frame?: Quat; turns?: Readonly<Record<HandSide, readonly [from: number, to: number]>> }>> = {
+/**
+ * The wall of the peanut bowl under its rim, as the pads hold it: the wall leans `lean` out from the bowl's own up
+ * and is 7.8 mm through, its middle 58.4 mm from the axis at the bowl's mid height. `frame`: the pads' frame in the
+ * bowl's own, its y the wall's inward normal (the thumb's pad outside the bowl, the forefinger's inside), its x up
+ * the wall, its z along the rim. `at`: the middle of the pads' box from the bowl's middle, in that frame.
+ */
+const BOWL_RIM_LEAN = (10.4 * Math.PI) / 180;
+const BOWL_RIM = {
+  frame: qMul(qMul(qAxis([0, 0, 1], -BOWL_RIM_LEAN), [Math.SQRT1_2, Math.SQRT1_2, 0, 0]), qAxis([1, 0, 0], Math.PI)) as Quat,
+  at: [0.0584 * Math.sin(BOWL_RIM_LEAN) + 0.012 * Math.cos(BOWL_RIM_LEAN), -(0.0584 * Math.cos(BOWL_RIM_LEAN) - 0.012 * Math.sin(BOWL_RIM_LEAN)), 0] as Vec3,
+  half: [0.012, 0.0039, 0.011] as Vec3,
+};
+export const PAD_GRIPS: Readonly<Record<string, { core?: string; upright?: true; body: "disc" | "box" | "plate"; holds?: readonly (readonly [number, number])[]; boxes?: readonly (readonly [at: Vec3, half: Vec3])[]; lathe?: readonly (readonly [r: number, y: number])[]; frame?: Quat; turns?: Readonly<Record<HandSide, readonly [from: number, to: number]>> }>> = {
   peanut: { core: "peanut", body: "disc" },
   die: { core: "dice", body: "box" },
   dice: { core: "dice", body: "box" },
@@ -810,6 +824,25 @@ export const PAD_GRIPS: Readonly<Record<string, { core?: string; body: "disc" | 
   // own y (`frame`). `turns`: the one turn about the line from pad to pad at which the cord rises in the hand's own
   // plane, past its thumb's side, the same in both hands mirrored (MEASURED by the search: the skin 0.03 mm in the
   // outline from 85 to 105 degrees in the right hand, 1.42 mm at 80).
+  // THE PEANUT BOWL BY ITS RIM (the lead's B8045, Dec 15, 2026: "authored rim grip when a thing calls for holding by
+  // rim, not a fist"). No name of config hands.coreGrips is the bowl's, so none is claimed: an authored hold of the
+  // thing's own shape. `lathe`: the bowl's outline in its own frame, foot, wall, rim and the floor inside
+  // (public/models/table/table_props.*.glb, table.thing.peanut-bowl; tests/hands.bowl-rim.test.ts holds it to the
+  // model in both tiers); the skin is measured against it. The heap of peanuts is not in it: the forefinger
+  // stands in the peanuts, as a finger in a full bowl does. `boxes`: the pads' box on the wall under the rim
+  // (BOWL_RIM). `holds`: the pads at the rim's end of that box. `turns`: the turns about the line from pad to pad at
+  // which the bowl stands most nearly upright under a level hand (MEASURED by the search, the right hand: the skin
+  // clear of the outline from 65 to 80 degrees, the bowl's up 23 degrees off the hand's at 80; the left mirrored).
+  // `upright`: the mouse's hand takes and carries it turned so that the bowl stands (poses.ts, turnFor).
+  peanut_bowl: {
+    upright: true,
+    body: "plate",
+    frame: BOWL_RIM.frame,
+    boxes: [[BOWL_RIM.at, BOWL_RIM.half]],
+    lathe: [[0, -0.025], [0.0358, -0.025], [0.0461, -0.018], [0.0602, 0.001], [0.064, 0.02], [0.0614, 0.025], [0.0563, 0.023], [0.0512, -0.007], [0.0333, -0.013], [0, -0.013]],
+    holds: [[1, 0]],
+    turns: { right: [75, 80], left: [100, 105] },
+  },
   lamp_chain: {
     core: "lamp chain",
     body: "plate",
@@ -955,6 +988,16 @@ export const turnInto = (shape: PadShape, from: Quat, to: Quat, padsAt?: Vec3): 
     if (angle < 1e-6) return from;
     return qMul(qAxis(norm(cross(axis, want)), angle), from);
   }
+  // a thing turned about its own y (`lathe`) and held off its axis fills the grip's space at every turn about that
+  // axis and at no other: its own up is laid on the grip's by the shortest way, and never end for end
+  if (padSpec(shape)!.lathe && padSpec(shape)!.upright) {
+    const axis = norm(rot(from, [0, 1, 0]));
+    const goal = norm(rot(to, [0, 1, 0]));
+    const d = dot(axis, goal);
+    if (d > 1 - 1e-12) return from;
+    if (d < -1 + 1e-9) return to;
+    return qMul(qAxis(norm(cross(axis, goal)), Math.acos(Math.max(-1, Math.min(1, d)))), from);
+  }
   const half = padHalf(shape);
   const frame = padSpec(shape)!.frame;
   const square = Math.abs(half[0] - half[2]) < 1e-6;
@@ -1081,6 +1124,7 @@ export const PAD_FOUND: Readonly<Record<string, { half: Vec3; right: PadHold; le
   cigar: { half: [0.009, 0.009, 0.065], right: [0.6, 0.62, 80, 0, 0], left: [0.6, 0.62, 85, 0, 0] },
   bottle_opener: { half: [0.0291, 0.0043, 0.0082], right: [0.6, 0.73, 180, -0.7, 0], left: [0.6, 0.73, 0, -0.7, 0] },
   lighter: { half: [0.0181, 0.0065, 0.01955], right: [0.6, 0.67, 230, -0.7, 0.5], left: [0.6, 0.67, 130, 0.7, 0.5] },
+  peanut_bowl: { half: [0.012, 0.0039, 0.011], right: [0.6, 0.74, 75, 1, 0], left: [0.6, 0.74, 105, 1, 0] },
 };
 /**
  * THE HOLDS THE SEARCH FINDS for the things the generic pinch holds between the pads (isPadPinched), at the table's
@@ -1110,7 +1154,7 @@ const padGripOf = (side: HandSide, shape: PadShape): Grip | null => {
     return null;
   }
   // the thumb's seat: the middle of the thing's face under the thumb's pad
-  const grip: Grip = { name: "pinch", twoStage: false, thingInHand: best.thing, curl: best.curl, pinch: 0, thumbSeat: add(best.thumbAt, scale(best.axis, HAND.tipRadius)), reach: "over", ...(padSpec(shape)!.core !== undefined ? { core: padSpec(shape)!.core! } : {}), padsAt: best.padsAt, ...(padSpec(shape)!.body === "plate" ? { thingInBy: PLATE_IN_BY } : {}), padDeep: best.curl.map((c, f) => Math.max(0, fingerDepthInPadded(side, f, c, best.thing, shape))) as FiveFingers };
+  const grip: Grip = { name: "pinch", twoStage: false, thingInHand: best.thing, curl: best.curl, pinch: 0, thumbSeat: add(best.thumbAt, scale(best.axis, HAND.tipRadius)), reach: "over", ...(padSpec(shape)!.core !== undefined ? { core: padSpec(shape)!.core! } : {}), ...(padSpec(shape)!.upright ? { upright: true as const } : {}), padsAt: best.padsAt, ...(padSpec(shape)!.body === "plate" ? { thingInBy: PLATE_IN_BY } : {}), padDeep: best.curl.map((c, f) => Math.max(0, fingerDepthInPadded(side, f, c, best.thing, shape))) as FiveFingers };
   padded.set(key, grip);
   return grip;
 };
@@ -1470,8 +1514,9 @@ const generic = new Map<string, Grip>();
  * is not authored yet: the row of parts/PARTS.json it stands in for is flagged, by the thing's kind (the kinds of
  * src/scenes/table/kinds.ts and the hands' bench). A row leaves this list on the day its core grip is authored and
  * passes hands.checks at every tick (the peanut, the die and the cigar cutter left it with padGrip, above; the banded
- * stack with flatGripOf, above). The lamp's chain is no thing of the table and no grip here holds it: the room
- * reads a pinch near its handle (src/scenes/room/room.ts), so its row has no call here and stays a stand-in.
+ * stack with flatGripOf, above). The lamp's chain is no thing of the table: the room reads a pinch near its handle
+ * (src/scenes/room/room.ts) and the hands hold the handle between the pads while the room says a hand has it
+ * (chainGripFor, above; system.ts), so its row has no call here.
  */
 const flagCoreGripNotAuthored = (_kind: string): void => {
   // (none is left: the single card and the cigar have their own grips since Dec 16, 2026: SINGLE_CARD_PINCH and PAD_GRIPS.cigar)

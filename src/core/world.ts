@@ -342,6 +342,15 @@ export interface ManState {
   /** The last step of his temper, including the trip back to rest after contact.
    * Lives on the man so a seek never needs the drawer's previous frame. */
   counter?: (ShopReturn & { side: "L" | "R" }) | VinceKept;
+  /** Contact is a shop event, often shorter than a puppet step. Keep the
+   * release on the recorded man so his arm can finish without the prop. */
+  catchMotion?: {
+    id: string; kind: "dart" | "roll" | "throw"; side: "L" | "R"; since: number;
+    release?: { at: Vec3; tick: number };
+  };
+  /** Donnie's last drawn reach when a poker move took his hand away
+   * from the loose quarters. This is a pose, not a receipt. */
+  coinFrom?: { at: Vec3; share: number };
   /** Donnie's duck starts at a physical cue, even with a muted or queued line. */
   dip?: { id: "H1.06" | "G4.16" | "G4.18"; cue: number; since?: number };
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */

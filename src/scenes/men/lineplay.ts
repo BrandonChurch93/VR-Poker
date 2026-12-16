@@ -7,16 +7,15 @@ import { config } from "../../core/config";
 import type { ManState, Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
 import type { FaceWorld } from "../../faces/types";
-import type { BallBack, BallHeld } from "../../shop/ballback";
+import { catchPoseAt } from "./catch";
 import type { DartHeld, StuckDart } from "../../shop/stuck";
-import { COINS } from "../../shop/coins";
 import { headDrawnAt as salAt } from "../sal/built/headdrawn";
 import { headDrawnAt as vinceAt } from "../vince/built/headdrawn";
 import { headDrawnAt as donnieAt } from "../donnie/built/headdrawn";
 import { LINE, TABLE } from "../table/layout";
 import { potOf } from "../table/money";
 import { PEANUT_REPLY, peanutMeet } from "../table/peanut";
-import { coverOf, gestureAt, gestureFree, handFree, stroke } from "./gesture";
+import { coinStepAt, coverOf, gestureAt, gestureFree, handFree, stroke } from "./gesture";
 import { FAN_WAY_TICKS, fanUpOf } from "../table/cards";
 import { cashPoseAt } from "./cashplay";
 import { guardPoseAt, GUARD_LINES } from "./guardplay";
@@ -26,8 +25,6 @@ type BodyWorld = FaceWorld & Partial<Pick<World, "things" | "hands" | "shop" | "
 type Hand = "R" | "L";
 type ShopPlaces = {
   dartHeld?: readonly DartHeld[];
-  ballHeld?: readonly BallHeld[];
-  back?: readonly BallBack[];
   stuck?: readonly StuckDart[];
 };
 export type Place = { at: Vec3; along: Vec3; share: number; lift?: number };
@@ -42,6 +39,8 @@ const ease = (v: number) => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v);
 const roomPoint = (p?: readonly number[]): p is Vec3 => !!p && p.length === 3 && p.every(Number.isFinite);
 const up: Vec3 = [0, 1, 0];
 const place = (at: Vec3, along: Vec3, share: number, lift = 0): Place => ({ at, along, share, lift });
+export const coinPlace = ({ at, share }: NonNullable<ManState["coinFrom"]>): Place =>
+  place([at[0], at[1] + 0.003, at[2]], [-0.92, -0.35, 0.16], share, 0.05);
 
 // Donnie gets caught in the act, not after Sal points it out. Start on
 // the switch, not the sound (a muted game and a seek see the same pose).
@@ -94,33 +93,15 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
   }
   const shop: ShopPlaces | undefined = world.shop as ShopPlaces | undefined;
   if (!shop) return null;
-  const ball = shop.ballHeld?.find(b => b.man === man && b.since <= tick);
-  if (ball && roomPoint(ball.p)) {
-    const step = Math.floor((tick - ball.since) / k);
-    const release = shop.back?.find(b => b.id === ball.id);
-    const p = release?.p ?? ball.p;
-    const low = man === "Vince" && !!release;
-    const contact: Vec3 = [p[0], p[1] + (low ? 0.016 : -0.011), p[2]];
-    const along: Vec3 = low ? [0.82, -0.36, 0.35] : [0, 0.93, 0.38];
-    return { id: man === "Vince" ? "G3.10" : "G3.08", step, R: place(contact, along, ease((step + 1) / 3)) };
-  }
   if (man === "Donnie" && world.shop) {
-    const r = world.shop.coinReach;
-    const took = world.shop.coinsTaken?.at(-1);
-    const at = r?.at ?? took?.at;
-    if (at && roomPoint(at)) {
-      const since = r?.since ?? (took!.tick - 1);
-      const step = Math.floor((tick - since) / k);
-      const share = r ? stroke(step * k / COINS.approachTicks) : 1 - stroke(step * k / COINS.recoverTicks);
-      if (step >= 0 && share > 0)
-        return { id: "G3.12", step, R: place([at[0], at[1] + 0.003, at[2]], [-0.92, -0.35, 0.16], share, 0.05) };
-    }
+    const coin = coinStepAt(world.shop, tick, k);
+    if (coin) return { id: "G3.12", step: coin.step, R: coinPlace(coin) };
   }
   if (man === "Vince") {
     const held = shop.dartHeld?.find(h => h.man === "Vince" && h.since <= tick);
     if (held && roomPoint(held.from) && held.throwTick !== undefined && tick < held.throwTick) {
       const step = Math.floor((tick - held.since) / k);
-      return { id: "G3.05", step, R: place(held.from, [0.4, 0.8, -0.35],
+      return { id: "G3.05", step, R: place(held.from, [0.78, 0.15, -0.57],
         stroke((step + 1) * k / (held.throwTick - held.since)), 0.015) };
     }
   }
@@ -129,10 +110,10 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
       const d = shop.stuck[j]!;
       if (d.by !== man || d.fromTick === undefined || !roomPoint(d.from)) continue;
       const step = Math.floor((tick - d.fromTick) / k);
-      if (step < 0 || step >= 6) continue;
-      const follow = ease(step / 2);
+      if (step < 0 || step >= 14) continue;
+      const follow = stroke(step / 5);
       const p: Vec3 = [d.from[0] + 0.06 * follow, d.from[1] + 0.06 * follow, d.from[2] - 0.14 * follow];
-      return { id: "G3.05", step, R: place(p, [0.4, 0.8 - 0.55 * follow, -0.35 - follow], 1 - ease((step - 2) / 4)) };
+      return { id: "G3.05", step, R: place(p, [0.78 - 0.35 * follow, 0.15 + 0.12 * follow, -0.57 - 0.51 * follow], 1 - stroke((step - 5) / 9)) };
     }
   }
   return null;
@@ -226,7 +207,13 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
 
 export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number, answering = false): LinePose | null {
   const s = world.men[man];
-  if (!gestureFree(s, tick)) return null;
+  const ownCatch = man === "Sal" && s.action === "answer" && s.args?.[0] === "use.darts.hit.sal" &&
+    !s.queue?.length && !s.awaits?.length && handFree(s, "R");
+  if (!ownCatch && !gestureFree(s, tick)) return null;
+  if (!answering || s.args?.[0] === "use.ball.catch." + man.toLowerCase()) {
+    const caught = catchPoseAt(world, man, tick, k);
+    if (caught || ownCatch) return caught;
+  }
   // A held object is the target for this very same answer (not a second
   // gesture). An unrelated flinch, guard or duck always takes precedence.
   const event = answering ? String(s.args?.[0]) : "";
@@ -312,7 +299,7 @@ export function makeLinePlay(root: THREE.Object3D, man: ManName, k: number) {
   return (world: Readonly<BodyWorld>, tick: number, answering = false): LinePose | null => {
     const now = linePoseAt(world, man, tick, k, answering);
     if (!now || !R) return null;
-    R(now.R);
+    if (now.R.share > 0) R(now.R);
     if (now.L && L) L(now.L);
     return now;
   };
