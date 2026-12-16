@@ -1137,8 +1137,11 @@ export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readon
  * `turns`: at how many even places of the way the card's turn is read. `reads`: at how many places of a
  * thing's reach the card's outline is asked against the thing's. `liftMPerM`: a way too long for its ticks is
  * lifted this much at the most for each metre of length it has to spare (see where the way is drawn tight).
+ * `restM`, `restPasses`: the thing's reach read with the way as it is laid lies within the reach the way was
+ * laid for when it is no more than `restM` outside it; where it does not, the way is laid again for both, this
+ * many times at the most (see where the reach is asked of the way that is drawn).
  */
-export const FAN_OVER = { clearM: 0.004, nearM: 0.012, sideMPerM: 3, stepM: 0.056, mostM: 0.14, places: 24, gradeMPerM: 0.05, overEndMPerM: 1, turns: 32, reads: 12, liftMPerM: 3 } as const;
+export const FAN_OVER = { clearM: 0.004, nearM: 0.012, sideMPerM: 3, stepM: 0.056, mostM: 0.14, places: 24, gradeMPerM: 0.05, overEndMPerM: 1, turns: 32, reads: 12, liftMPerM: 3, restM: 0.001, restPasses: 6 } as const;
 const CARD_OUT_M = hyp2(kindOf("card").size[0], kindOf("card").size[2]) / 2;
 /** Half the height a card takes up in the room when it is turned by `q`: nothing lying flat, half its length on end. */
 const cardDip = (q: Quat): number => {
@@ -1146,8 +1149,8 @@ const cardDip = (q: Quat): number => {
   const z = qTurn(q, [0, 0, 1]);
   return (kindOf("card").size[0] / 2) * Math.abs(x[1]) + (kindOf("card").size[2] / 2) * Math.abs(z[1]);
 };
-/** A thing on the way, seen along it: from `a` to `b` metres from the row the card's outline can reach it; `top` is its top with `clearM`; `f` how much of it counts (0 to 1). */
-interface WayHump { a: number; b: number; top: number; f: number; ia: number; ib: number; most: number }
+/** A thing on the way, seen along it: from `a` to `b` metres from the row the card's outline can reach it; `top` is its top with `clearM`; `f` how much of it counts (0 to 1); `of` which of the things it is. */
+interface WayHump { a: number; b: number; top: number; f: number; ia: number; ib: number; most: number; of: number }
 /** A thing the card's reach could come to on the way: its middle, from where to where on the way, its top with `clearM`, its radius or half its box's two sides and its long side's line. */
 interface WayThing { x: number; z: number; a0: number; b0: number; top: number; r: number; ax: number; az: number; h1: number; h2: number }
 /** How far (px, pz) lies from the piece of line (ax, az) to (bx, bz). */
@@ -1297,7 +1300,8 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
   const reach = (): void => {
     humps.length = 0;
     const R = FAN_OVER.reads;
-    for (const c of cands) {
+    for (let ci = 0; ci < cands.length; ci++) {
+      const c = cands[ci]!;
       const stepD = (c.b0 - c.a0) / R;
       let least = Infinity;
       let first = -1;
@@ -1335,8 +1339,12 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
       }
       if (!(b > a)) continue;
       // Over a thing the way is as high as its higher end and `overEndMPerM` of how far the thing's reach is from that end.
-      humps.push({ a, b, top: c.top, f: Math.min(1, (m - least) / FAN_OVER.nearM) * Math.min(1, (b - a) / FAN_OVER.nearM), ia: 0, ib: 0, most: cap + FAN_OVER.overEndMPerM * (dy >= 0 ? across - b : a) });
+      humps.push({ a, b, top: c.top, f: Math.min(1, (m - least) / FAN_OVER.nearM) * Math.min(1, (b - a) / FAN_OVER.nearM), ia: 0, ib: 0, most: cap + FAN_OVER.overEndMPerM * (dy >= 0 ? across - b : a), of: ci });
     }
+    place();
+  };
+  /** The places that are read for the things in `humps`, and how far the card hangs at each, turned as `shadow` has it. */
+  const place = (): void => {
     at.length = 0;
     for (let i = 0; i <= FAN_OVER.places; i++) at.push((across * i) / FAN_OVER.places);
     for (const h of humps) at.push(h.a, h.b);
@@ -1438,7 +1446,8 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
   if (humps.length === 0) return null;
   const laidAt: number[] = [];
   const laidShare: number[] = [];
-  for (let pass = 0; pass < 2; pass++) {
+  /** Turns the card at each place as the way laid with the whole height has it there (`shadow`). */
+  const turnAsLaid = (): void => {
     const whole = lay(1);
     laidAt.length = 0;
     laidShare.length = 0;
@@ -1455,8 +1464,63 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
       }
       return 1;
     });
+  };
+  for (let pass = 0; pass < 2; pass++) {
+    turnAsLaid();
     reach();
     if (humps.length === 0) return null;
+  }
+  // THE REACH IS ASKED OF THE WAY THAT IS DRAWN, NOT ONLY OF THE ONE LAID BEFORE IT (the lead's B8664, Dec 16,
+  // 2026: "actual reachable Vince approaches through his glass around shows"). Where the way goes up decides
+  // how far the card has turned at each place, and how it is turned decides where its outline can reach the
+  // thing: the two passes above do not always come to rest. MEASURED on 51a193449b5a, the night of seed 5 with
+  // the three men built (rough), tick 25868, Vince's hand as drawn on the twelfth tick of "show his cards" #2,
+  // his slot 1 (card.9) laid face up, so turned over on its way: his glass's reach began 31.1 mm from the row
+  // on the straight way, 41.0 mm after the first pass and 88.3 mm after the second; the way laid for 88.3
+  // went up late, the card was turned on it as on the first, and a corner of it was 6.2 mm in the glass at
+  // 7 of 36 of the way (the card had landed a tick before: nothing was DRAWN in the glass in that night).
+  // So the reach is read once more with the way as it is laid.
+  //   - It lies within what the way was laid for (`restM`; a thing that is to be gone over whole was): the way
+  //     is as it was, to the last digit. What was read is put back.
+  //   - It does not: the way is laid for both together and read again, `restPasses` times at the most, until
+  //     what is read lies within what it was laid for. What it is laid for only grows, so it comes to rest.
+  {
+    const within = (was: readonly WayHump[]): boolean =>
+      humps.every((h) => was.some((w) => w.of === h.of && h.a >= w.a - FAN_OVER.restM && h.b <= w.b + FAN_OVER.restM && (h.f < 1 || w.f >= 1)));
+    const put = (these: readonly WayHump[]): void => {
+      humps.length = 0;
+      for (const h of these) humps.push({ ...h });
+      place();
+    };
+    let laidFor = humps.map((h) => ({ ...h }));
+    const shadowWas = shadow.slice();
+    turnAsLaid();
+    reach();
+    if (within(laidFor)) {
+      shadow.set(shadowWas);
+      put(laidFor);
+    } else {
+      for (let pass = 0; pass < FAN_OVER.restPasses; pass++) {
+        const both = laidFor.map((h) => ({ ...h }));
+        for (const h of humps) {
+          const w = both.find((o) => o.of === h.of);
+          if (!w) both.push({ ...h });
+          else {
+            w.a = Math.min(w.a, h.a);
+            w.b = Math.max(w.b, h.b);
+            w.f = Math.max(w.f, h.f);
+            w.most = cap + FAN_OVER.overEndMPerM * (dy >= 0 ? across - w.b : w.a);
+          }
+        }
+        laidFor = both;
+        put(laidFor);
+        turnAsLaid();
+        reach();
+        const rests = within(laidFor);
+        put(laidFor);
+        if (rests) break;
+      }
+    }
   }
   const straight = hyp2(across, dy);
   const room = Math.max(straight, FAN_OVER.stepM * WAY_TURN_STEPS);
