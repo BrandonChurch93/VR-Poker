@@ -76,6 +76,7 @@ const KINDS = new Set(["ante", "call", "bet", "raise", "pot", "take_back", "roll
 const ROLL_KINDS = new Set(["roll_in", "change_out"]);
 type Man = "Sal" | "Vince" | "Donnie";
 const MENS: readonly Man[] = ["Sal", "Vince", "Donnie"];
+import { SEATS as SEAT_SPOTS } from "../src/scenes/table/layout";
 const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
 const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "Donnie";
 /** The most a hand's nearest bone is from the middle of a stack it touches or carries (tests/table.topuppay). */
@@ -571,7 +572,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       const held = g.filter((x) => x.part === "rides");
       const free = g.filter((x) => x.part === "goes");
       const mostOf = (xs: number[]) => (xs.length ? Math.max(...xs).toFixed(1) : "-");
-      console.log(`AWARDRIDE ROLL PIECE ${r.id} ${r.kind} sent ${r.sent}: stamp written ${r.stampKnown === undefined ? "-" : `+${r.stampKnown - r.sent}`}${r.stampAlone ? " ALONE (he did not begin the action)" : ` with his action since +${Number(r.stampSince) - r.sent}`}; steps ${r.steps}, touch ${r.touch < 0 ? "-" : `+${r.touch - r.sent}`}, let go ${r.letGo < 0 ? "-" : `+${r.letGo - r.sent}`}, cut ${r.cut === undefined ? "no" : `+${r.cut - r.sent}`}; in the grip ${held.length} ticks, bone most ${mostOf(held.map((x) => x.boneMm))} mm, hold most ${mostOf(held.map((x) => x.holdMm))} mm, carried ${held.length >= 2 ? (dist(held[0]!.at, held.at(-1)!.at) * 1000).toFixed(1) : "-"} mm, longest step in it ${mostOf(held.map((x) => x.stepMm))} mm; going on ${free.length} ticks, longest step ${mostOf(free.map((x) => x.stepMm))} mm; rest +${r.rest - r.sent} owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
+      console.log(`AWARDRIDE ROLL PIECE ${r.id} ${r.kind} sent ${r.sent}: from (${(r.from[0]! * 1000).toFixed(0)}, ${(r.from[2]! * 1000).toFixed(0)}) mm, ${(Math.hypot(r.from[0]! - SEAT_SPOTS.Sal.at[0], r.from[2]! - SEAT_SPOTS.Sal.at[1]) * 1000).toFixed(0)} mm from the dealer's seat; stamp written ${r.stampKnown === undefined ? "-" : `+${r.stampKnown - r.sent}`}${r.stampAlone ? " ALONE (he did not begin the action)" : ` with his action since +${Number(r.stampSince) - r.sent}`}; steps ${r.steps}, touch ${r.touch < 0 ? "-" : `+${r.touch - r.sent}`}, let go ${r.letGo < 0 ? "-" : `+${r.letGo - r.sent}`}, cut ${r.cut === undefined ? "no" : `+${r.cut - r.sent}`}; in the grip ${held.length} ticks, bone most ${mostOf(held.map((x) => x.boneMm))} mm, hold most ${mostOf(held.map((x) => x.holdMm))} mm, carried ${held.length >= 2 ? (dist(held[0]!.at, held.at(-1)!.at) * 1000).toFixed(1) : "-"} mm, longest step in it ${mostOf(held.map((x) => x.stepMm))} mm; going on ${free.length} ticks, longest step ${mostOf(free.map((x) => x.stepMm))} mm; rest +${r.rest - r.sent} owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
     }
     console.log(`AWARDRIDE ROLL WHOLE: pieces of a roll the dealer breaks ${rollRows.length}; with a real grip and release ${rollRows.length - rollNotWhole.length}; not whole ${rollNotWhole.length}`);
     for (const x of rollNotWhole.slice(0, SAY)) console.log(`AWARDRIDE ROLL NOT WHOLE ${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`);
