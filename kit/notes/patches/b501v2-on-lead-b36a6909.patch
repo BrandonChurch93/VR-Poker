@@ -1,0 +1,842 @@
+diff --git a/src/scenes/sal/built/headdrawn.ts b/src/scenes/sal/built/headdrawn.ts
+index 2e464314e..93e753812 100644
+--- a/src/scenes/sal/built/headdrawn.ts
++++ b/src/scenes/sal/built/headdrawn.ts
+@@ -64,6 +64,7 @@ import {
+ import { performanceAt, type CigarStepsRow, type Now } from "./played";
+ import { MAX_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
+ import { FINE_PIVOTS, fineOn, fineOnHead, fineRoom, fineStepAt } from "./fine";
++import { slideBackIn, slideBackLeanAt, type SlidingMan } from "./slideback";
+ import {
+   TAKE_OFF_TICKS,
+   takeOffLeanAt,
+@@ -326,12 +327,18 @@ const leanAndYawOf = (
+   const man: ServingMan = world.men.Sal;
+   // B3291 (2): with no take-off named, the one his reach runs back from, as the drawer's tracker holds it.
+   const takeOff = world.shop?.takeOff ?? takeOffRunBackOf(seen, tick);
+-  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
+-    return NO_LEAN;
+   const safeTick = Number.isFinite(tick)
+     ? Math.max(-1_000_000, Math.min(1_000_000_000, tick))
+     : 0;
+   const things = world.things?.list as readonly Thing[] | undefined;
++  // The extra he slides back (./slideback.ts, B5.01), as the drawer lays it: where no serve and no take-off
++  // leans him, the lean his hand's way to the stacks asks. From the things' stamps and the tick alone.
++  const slideLean = (): { lean: number; yaw: number } => {
++    const back = slideBackIn(things, safeTick);
++    if (!back) return NO_LEAN;
++    const lean = slideBackLeanAt(back, safeTick, shoulders(), headSteps.palmReachM, world.men.Sal as unknown as SlidingMan);
++    return lean > 0 ? { lean: Math.min(MAX_LEAN_RAD, lean), yaw: 0 } : NO_LEAN;
++  };
+   let made: { L: Vec3; R: Vec3 } | undefined;
+   const shoulders = (): { L: Vec3; R: Vec3 } => {
+     if (made) return made;
+@@ -350,6 +357,8 @@ const leanAndYawOf = (
+     };
+     return made;
+   };
++  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
++    return slideLean();
+   const served = serveLeanAt(
+     man,
+     world.shop?.serve ?? null,
+@@ -379,6 +388,7 @@ const leanAndYawOf = (
+       };
+     }
+   }
++  if (!served?.plan && !(leanRad > 0)) return slideLean();
+   return { lean: Math.max(0, Math.min(MAX_LEAN_RAD, leanRad)), yaw: 0 };
+ };
+ 
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index f91bc4b74..5a95ecfea 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -32,6 +32,7 @@ import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve
+ import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
+ import { makeFineRig } from "./finerig";
+ import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
++import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
+ import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
+ import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
+ import { makeHeadFit } from "./headfit";
+@@ -54,6 +55,8 @@ export const TRANSITION_BLEND_STEPS = 9;
+  * before, so that the guard lets go over steps and not in one (B2220 (4), B2517 (3)).
+  */
+ const GLASS_CARRY: readonly number[] = [0.64, 0.4, 0.16];
++/** The performance whose first step is his arm's rest beside a slide back (./slideback.ts). */
++const SLIDE_REST_CLIP = "sal.action.idle-at-the-table.1";
+ /** The puppet steps after the one that cut a reaching sip on which the glass's guard keeps the grip's weight. */
+ const CUT_HELD_STEPS = 2;
+ /**
+@@ -520,6 +523,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+   const _fineSeat = new THREE.Vector3();
+   const _fineZ = new THREE.Vector3();
+   const takeOffTracker = makeTakeOffTracker();
++  // The collarbones, for the slide back's arm (./slideback.ts): the serve's rig sets both to rest when it is
++  // asked, and the hand that does not slide keeps what his performance gave it.
++  const slideCollar = { L: root.getObjectByName("shoulder_L") ?? null, R: root.getObjectByName("shoulder_R") ?? null };
++  const _slideCollarQ = new THREE.Quaternion();
++  const _slideCollarQ2 = new THREE.Quaternion();
++  const _slideOtherP = new THREE.Vector3();
++  const _slideOtherQ = new THREE.Quaternion();
+   const restHoldV = new THREE.Vector3();
+   root.updateMatrixWorld(true);
+   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
+@@ -796,6 +806,26 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     }
+   };
+ 
++  // The slide back (./slideback.ts): his arm that does not slide rests as his idle has it, from the collarbone
++  // down. Read once here from the idle's first step, and every bone set back to its rest; each draw lays them all again.
++  const slideRest: Record<"L" | "R", { bones: THREE.Object3D[]; q: THREE.Quaternion[] }> = { L: { bones: [], q: [] }, R: { bones: [], q: [] } };
++  if (clips.has(SLIDE_REST_CLIP)) {
++    poseRaw(SLIDE_REST_CLIP, 0);
++    for (const side of ["L", "R"] as const) {
++      slideCollar[side]?.traverse((o) => {
++        slideRest[side].bones.push(o);
++        slideRest[side].q.push(o.quaternion.clone());
++      });
++    }
++    for (let i = 0; i < bones.length; i++) {
++      const o = bones[i]!;
++      const r = rest[i]!;
++      o.position.copy(r.p);
++      o.quaternion.copy(r.q);
++      o.scale.copy(r.s);
++    }
++  }
++
+   let disposed = false;
+ 
+   const poseBase = (name: string, step: number): void => {
+@@ -2134,6 +2164,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     // before `faceAt` so his head/eyes track from the leaned torso.
+     let servePlan: ServePlan | null = null;
+     let isTakeOffPlan = false;
++    // True where the plan is his hand's for the extra he slides back (./slideback.ts): laid by the serve's rig as a take-off's is.
++    let isSlidePlan = false;
++    let slideMend = 0;
++    let slideOtherKept = false;
+     // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
+     let takeYaw = 0;
+     if (!play) {
+@@ -2170,6 +2204,48 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
+       }
+       if (isTakeOffPlan && servePlan) takeYaw = takeOffTrunkYawRad(Math.min(leanRad, MAX_LEAN_RAD), servePlan.side);
++      // 1b'. The extra he slides back (./slideback.ts, B5.01): where no serve and no take-off has him, his hand
++      // goes to the stacks the table sends back under his name. From the stamps and the tick alone.
++      if (!servePlan && leanRad <= 0) {
++        const back = slideBackIn(worldThings, safeTick);
++        if (back) {
++          body.holds.L.getWorldPosition(restHoldV);
++          const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
++          body.holds.R.getWorldPosition(restHoldV);
++          const holdR: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
++          // The rig sets both collarbones to rest to measure; they are given back as they stood.
++          const cL = slideCollar.L, cR = slideCollar.R;
++          if (cL) _slideCollarQ.copy(cL.quaternion);
++          if (cR) _slideCollarQ2.copy(cR.quaternion);
++          const restShoulders = serveRig.measureRestShoulders();
++          if (cL) cL.quaternion.copy(_slideCollarQ);
++          if (cR) cR.quaternion.copy(_slideCollarQ2);
++          leanRad = slideBackLeanAt(back, safeTick, restShoulders, serveRig.palmReachM, s);
++          servePlan = slideBackPlanAt(back, safeTick, { L: holdL, R: holdR }, leanRad, s);
++          isSlidePlan = servePlan !== null;
++          slideMend = isSlidePlan ? slideBackMendAt(back, safeTick, s) : 0;
++          // His other arm: toward its rest in his idle by the plan's own weight, so it plays no part of the
++          // stand-in performance beside the hand on the stacks (the lead's B8391).
++          // Where that wrist then stands in the room, before any lean of the plan's, is kept: it is laid there
++          // again after the lean (below), so his trunk leans and the resting hand does not ride it into his glass
++          // (MEASURED riding it, seed 1: a bone of that hand 36.9 mm inside the glass's wall).
++          if (servePlan) {
++            const otherSide = servePlan.side === "L" ? "R" : "L";
++            const other = slideRest[otherSide];
++            for (let i = 0; i < other.bones.length; i++) other.bones[i]!.quaternion.slerp(other.q[i]!, servePlan.armWeight);
++            const hand = reachArms[otherSide === "L" ? 0 : 1]!.hand;
++            if (hand) {
++              root.updateMatrixWorld(true);
++              hand.getWorldPosition(_slideOtherP);
++              // On the way to its rest it goes over an arc, none at either end (MEASURED without, seed 1: a
++              // bone of a finger 14.5 mm inside the glass's wall under its rim on 5 ticks of the way).
++              if (safeTick < back.touch) _slideOtherP.y += SLIDE_BACK.otherLiftM * Math.sin(Math.PI * servePlan.armWeight);
++              hand.getWorldQuaternion(_slideOtherQ);
++              slideOtherKept = true;
++            }
++          }
++        }
++      }
+       if (leanRad > 0) serveRig.applyLean(leanRad);
+     }
+     // 1c. His take of money owed (the lead's B8265): the pelvis up and to the rail, the spine's bend, the legs
+@@ -2547,15 +2623,47 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     }
+     if (!play && !servePlan && !carryingCutSip && !cutSipEase && !inHandNow && linePlay(world, tick)) order.push("line");
+     if (servePlan) {
++      // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
++      // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
++      const otherCollar = isSlidePlan ? slideCollar[servePlan.side === "L" ? "R" : "L"] : null;
++      if (otherCollar) _slideCollarQ.copy(otherCollar.quaternion);
+       serveRig.applyArm(servePlan, () => wristGuard.apply());
++      // The slide back has no grip, so the rig solves the hold once and the wrist's guard then turns the hand
++      // (MEASURED, seed 1: the hold stood 54 mm off its target). Asked again with the target moved by what
++      // the hold missed, twice: from the plan and the pose of this tick alone. Only while the arm's weight is
++      // whole (the rig asked twice at a part weight goes further each time), and by the plan's own share of
++      // the mend (`slideBackMendAt`), which is none where the weight becomes whole: no step of its own
++      // (MEASURED when it began whole: a step of 71 mm in a tick).
++      if (isSlidePlan && slideMend > 0 && servePlan.armWeight >= 1) {
++        const want = servePlan.target;
++        let aim: [number, number, number] = [want[0], want[1], want[2]];
++        for (let pass = 0; pass < 2; pass++) {
++          root.updateMatrixWorld(true);
++          body.holds[servePlan.side].getWorldPosition(restHoldV);
++          aim = [aim[0] + (want[0] - restHoldV.x) * slideMend, aim[1] + (want[1] - restHoldV.y) * slideMend, aim[2] + (want[2] - restHoldV.z) * slideMend];
++          serveRig.applyArm({ ...servePlan, target: aim }, () => wristGuard.apply());
++        }
++      }
++      if (otherCollar) otherCollar.quaternion.copy(_slideCollarQ);
++      // The slide back's other wrist: laid where it stood in the room before the lean, turned as it was.
++      if (isSlidePlan && slideOtherKept) {
++        const arm = reachArms[servePlan.side === "L" ? 1 : 0]!;
++        if (arm.hand?.parent) {
++          root.updateMatrixWorld(true);
++          reachWrist(arm, _slideOtherP);
++          arm.hand.parent.getWorldQuaternion(_riseP);
++          arm.hand.quaternion.copy(_riseP.invert()).multiply(_slideOtherQ);
++          arm.hand.updateMatrixWorld(true);
++        }
++      }
+       // Keep the resting non-serving hand above the felt/rail as the spine leans forward,
+       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
+       const offSide = servePlan.side === "L" ? "R" : "L";
+       liftBlendClearance(offSide, 0, 0, 1, true);
+-      if (!isTakeOffPlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
++      if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
+         liftBlendClearance(servePlan.side, 0, 0, 1, true);
+       }
+-      order.push("serve");
++      order.push(isSlidePlan ? "slide" : "serve");
+     }
+     root.updateMatrixWorld(true);
+     // Refine eye vergence to the post-applyBody eye-to-target 3D distance so Sal's two gaze lines
+diff --git a/src/scenes/sal/built/slideback.ts b/src/scenes/sal/built/slideback.ts
+new file mode 100644
+index 000000000..2a6e04a93
+--- /dev/null
++++ b/src/scenes/sal/built/slideback.ts
+@@ -0,0 +1,212 @@
++// SAL'S HAND ON THE EXTRA HE SLIDES BACK (script row B5.01, "he slides the extra back"; the lead's B8305).
++//
++// The player pushes more than the round allows. The game says so on his move (`stacksSlidBack`), the table sends
++// what still lies past the line back to his pile under the dealer's name (table/money.ts `backWhereItLies`), and
++// Sal answers with his action "slide stacks back" (puppet/respond.ts), whose args name it: [seat, "extra"].
++// MEASURED before this file, seed 1, rough: the stacks lay 620 mm from his right hold, his performance
++// (sal.action.push-the-pot.1) brought the hold no nearer than 236 mm, and the stacks went alone.
++//
++// What is here is a plan for his existing serve rig (./serve.ts `applyLean`, `applyArm`; as his take-off's is,
++// ./takeoff.ts), a pure function of the table's stamps on the things and the tick. Nothing is kept from draw
++// to draw: a seek to any tick finds the same plan. No tick of the game, of his action or of the table's move
++// is changed: the stacks stand, ride and go on the ticks they did.
++//
++//   since .. touch      the hold goes from where his performance has it to the top stack, and his trunk leans as far
++//                       as the place asks
++//   touch .. letGo      the hold stays on the stacks
++//   letGo .. + follow   the stacks go; the hold goes after them a short way along their road
++//   .. + home           the arm's weight and the lean go out; his performance has him again
++//
++// An action of the game that starts after the let go takes his arm at once (`yieldTicks`).
++import type { Thing, Vec3 } from "../../../core/world";
++import { kindOf } from "../../table/kinds";
++import { TABLE } from "../../table/layout";
++import { stepsOnMove } from "../../table/onmove";
++import type { ServePlan, ServeSide } from "./serve";
++
++/** The action and the mark in its args (puppet/respond.ts, the row of a move with `stacksSlidBack`). */
++export const SLIDE_BACK_ACTION = "slide stacks back";
++export const SLIDE_BACK_MARK = "extra";
++
++/** Ticks and metres of the plan. A design choice of this file, no ruling's number. */
++export const SLIDE_BACK = {
++  /** With no touch from the table's giver: the hold is on the stacks this many ticks before the action ends. */
++  touchBeforeEndTicks: 8,
++  /** The reach is never shorter than this. */
++  reachLeastTicks: 24,
++  /** After the let go the hold follows the stacks this long and this far. */
++  followTicks: 12,
++  followM: 0.09,
++  /** Then the arm goes home over this many ticks. */
++  homeTicks: 44,
++  /** An action of the game started after the let go has his arm within this many ticks. */
++  yieldTicks: 12,
++  /** The hold stands this far behind the top stack's middle (against its road) and this far over its top. */
++  behindM: 0.012,
++  overM: 0.012,
++  /**
++   * The lean: none while the place is within the palm's reach of his shoulder as his performance has it; all
++   * of `leanMostRad` at `leanSpanM` further. MEASURED on the rough body: the shoulder stands 0.50 m over the bone
++   * the lean turns (spine_1), so a degree brings it about 7 mm nearer a place before him: 25 degrees, 0.175 m.
++   * No more is leaned than the place asks: his performance leans him too (22 degrees at its step 11).
++   */
++  leanSpanM: 0.175,
++  /** How far forward the serve's rig brings his shoulder by itself on a far reach, counted off the way (MEASURED 139 mm at the touch, no lean). */
++  shoulderForwardM: 0.11,
++  leanMostRad: (25 * Math.PI) / 180,
++  /** His other wrist on its way to rest goes over an arc this high at the most, metres: over his glass's rim, not through it. */
++  otherLiftM: 0.06,
++} as const;
++
++/** One slide back of the extra, as the stamps on its things say it. */
++export interface SlideBack {
++  /** His action's first tick and the tick it ends (`mvSince`, `mvUntil`). */
++  since: number;
++  until: number;
++  /** The tick the hold is on the stacks, and the tick the stacks go. */
++  touch: number;
++  letGo: number;
++  /** The middle of the highest stack's top face as it lay, room metres. */
++  top: Vec3;
++  /** Where that stack lands. */
++  to: Vec3;
++  side: ServeSide;
++  /** How many things go. */
++  count: number;
++}
++
++const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
++const smooth = (t: number): number => {
++  const x = clamp(t, 0, 1);
++  return x * x * (3 - 2 * x);
++};
++const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : NaN);
++
++const isExtra = (t: Readonly<Thing>): boolean => {
++  const d = t.data;
++  if (!d || d.mvSeat !== "Sal" || d.mvKind !== "take_back" || d.mvAction !== SLIDE_BACK_ACTION) return false;
++  if (t.kind !== "stack" && t.kind !== "roll") return false;
++  if (typeof d.mvArgs !== "string" || !d.mvArgs.includes(`"${SLIDE_BACK_MARK}"`)) return false;
++  return Number.isFinite(num(d.mvSince)) && Number.isFinite(num(d.mvUntil)) && num(d.mvUntil) > num(d.mvSince);
++};
++
++/** The plan's last tick (exclusive) for a slide back. */
++export const slideBackEnd = (b: Readonly<SlideBack>): number => b.letGo + SLIDE_BACK.followTicks + SLIDE_BACK.homeTicks;
++
++/**
++ * The slide back that is on at `tick`, read from the things alone: the latest whose plan has not run out.
++ * Null when there is none.
++ */
++export const slideBackIn = (things: readonly Thing[] | undefined, tick: number): SlideBack | null => {
++  if (!things || !Number.isFinite(tick)) return null;
++  let since = -Infinity;
++  for (const t of things) if (t && isExtra(t) && num(t.data.mvSince) <= tick && num(t.data.mvSince) > since) since = num(t.data.mvSince);
++  if (!Number.isFinite(since)) return null;
++  let top: Thing | null = null;
++  let count = 0;
++  for (const t of things) {
++    if (!t || !isExtra(t) || num(t.data.mvSince) !== since) continue;
++    count++;
++    if (!top || num(t.data.mvFy) > num(top.data.mvFy) || (num(t.data.mvFy) === num(top.data.mvFy) && t.id < top.id)) top = t;
++  }
++  if (!top) return null;
++  const d = top.data;
++  const until = num(d.mvUntil);
++  const from: Vec3 = [num(d.mvFx), num(d.mvFy), num(d.mvFz)];
++  if (!from.every((v) => Number.isFinite(v))) return null;
++  // The table's own touch for this move (his giver's, from the performance his body plays), when it has one
++  // inside the action; else a fixed way before the action's end. The stacks go on the tick after the action
++  // ends or is cut: the table's rule (onmove.ts), not this file's.
++  const cut = typeof d.mvCut === "number" && Number.isFinite(d.mvCut) ? d.mvCut : until;
++  const letGo = Math.min(until, cut);
++  const asked = top.heldBy === null ? stepsOnMove(things, top) : null;
++  const given = asked && !asked.alone && Number.isFinite(asked.steps.touch) ? asked.steps.touch : NaN;
++  const least = since + SLIDE_BACK.reachLeastTicks;
++  const touch = given >= least && given <= letGo ? given : Math.max(least, letGo - SLIDE_BACK.touchBeforeEndTicks);
++  const to: Vec3 = asked ? [asked.move.to[0], asked.move.to[1], asked.move.to[2]] : [top.p[0], top.p[1], top.p[2]];
++  const half = kindOf(top.kind).size[1] * 0.5;
++  const b: SlideBack = { since, until, touch, letGo: Math.max(touch, letGo), top: [from[0], from[1] + half, from[2]], to, side: from[0] < 0 ? "R" : "L", count };
++  return tick < slideBackEnd(b) ? b : null;
++};
++
++/** The way the stacks go, flat, a unit; toward the player's seat when they go nowhere. */
++const roadOf = (b: Readonly<SlideBack>): [number, number] => {
++  const x = b.to[0] - b.top[0];
++  const z = b.to[2] - b.top[2];
++  const d = Math.hypot(x, z);
++  return d > 1e-6 ? [x / d, z / d] : [0, 1];
++};
++
++/** Where the hold stands on the stacks: behind the top stack's middle against its road, a little over its top. */
++export const slideBackHoldOn = (b: Readonly<SlideBack>): Vec3 => {
++  const [rx, rz] = roadOf(b);
++  return [b.top[0] - rx * SLIDE_BACK.behindM, Math.max(b.top[1] + SLIDE_BACK.overM, TABLE.feltY + 0.022), b.top[2] - rz * SLIDE_BACK.behindM];
++};
++
++/** The man's state as the plan reads it: an action of the game started after the let go takes his arm. */
++export interface SlidingMan {
++  action: string;
++  actionSince: number;
++  busyUntil: number | null;
++}
++
++/**
++ * How much of the plan there is on a tick, 0 to 1: in over the reach, whole on the stacks and after them, out
++ * on the way home; and out within `yieldTicks` of an action of the game that starts after the let go.
++ */
++export const slideBackShare = (b: Readonly<SlideBack>, tick: number, man?: Readonly<SlidingMan> | null): number => {
++  if (tick < b.since || tick >= slideBackEnd(b)) return 0;
++  const homeFrom = b.letGo + SLIDE_BACK.followTicks;
++  let share = tick < b.touch ? smooth((tick - b.since) / Math.max(1, b.touch - b.since)) : tick < homeFrom ? 1 : 1 - smooth((tick - homeFrom) / SLIDE_BACK.homeTicks);
++  if (man && man.busyUntil !== null && man.action !== SLIDE_BACK_ACTION && man.actionSince >= b.letGo) {
++    share = Math.min(share, 1 - smooth((tick - man.actionSince + 1) / SLIDE_BACK.yieldTicks));
++  }
++  return clamp(share, 0, 1);
++};
++
++/**
++ * How much of what the hold misses is mended on a tick, 0 to 1 (./man.ts asks the rig again with the target
++ * moved by the miss): none until the arm's weight is whole (a third of the plan's share), all from two thirds.
++ * So the mend starts and ends no step of its own.
++ */
++export const slideBackMendAt = (b: Readonly<SlideBack> | null, tick: number, man?: Readonly<SlidingMan> | null): number => (b ? smooth((slideBackShare(b, tick, man) - 1 / 3) * 3) : 0);
++
++/**
++ * The lean of his trunk for the slide back, radians: what the place asks of his shoulder as his performance
++ * has it on this tick (before any lean of the plan's), by the plan's share. The drawer gives the shoulders it
++ * measures and the sum of where his head is drawn (./headdrawn.ts) the ones it keeps: the same rule as his serve's.
++ */
++export const slideBackLeanAt = (b: Readonly<SlideBack> | null, tick: number, shoulder: Record<ServeSide, Vec3>, palmReachM: number, man?: Readonly<SlidingMan> | null): number => {
++  if (!b) return 0;
++  const share = slideBackShare(b, tick, man);
++  if (share <= 0) return 0;
++  const on = slideBackHoldOn(b);
++  const sh = shoulder[b.side];
++  const d = Math.hypot(on[0] - sh[0], on[1] - sh[1], on[2] - sh[2]);
++  return clamp((d - palmReachM - SLIDE_BACK.shoulderForwardM) / SLIDE_BACK.leanSpanM, 0, 1) * SLIDE_BACK.leanMostRad * share;
++};
++
++/**
++ * The plan for his arm on a tick. `holdNow` is where his performance has the hold of the plan's side on this
++ * tick, before the plan; the target goes from there to the stacks and back to there, so the hand never steps
++ * at either end.
++ */
++export const slideBackPlanAt = (b: Readonly<SlideBack> | null, tick: number, holdNow: Record<ServeSide, Vec3>, leanRad: number, man?: Readonly<SlidingMan> | null): ServePlan | null => {
++  if (!b) return null;
++  const share = slideBackShare(b, tick, man);
++  if (share <= 0) return null;
++  const on = slideBackHoldOn(b);
++  const [rx, rz] = roadOf(b);
++  // After the let go: a short way after the stacks, eased out.
++  const f = tick <= b.letGo ? 0 : clamp((tick - b.letGo) / SLIDE_BACK.followTicks, 0, 1);
++  const way = SLIDE_BACK.followM * (1 - (1 - f) * (1 - f));
++  const at: Vec3 = [on[0] + rx * way, on[1], on[2] + rz * way];
++  const from = holdNow[b.side];
++  // On the reach the hold comes over the stacks from above: a low arc, gone at the touch.
++  const arc = tick < b.touch ? 0.03 * Math.sin(Math.PI * share) : 0;
++  const target: Vec3 = [from[0] + (at[0] - from[0]) * share, from[1] + (at[1] - from[1]) * share + arc, from[2] + (at[2] - from[2]) * share];
++  // The arm's weight over his performance: in and out three times as fast as the target goes, so the hand is
++  // the plan's whole from a third of the way and the two ends are the performance's own.
++  const armWeight = smooth(clamp(share * 3, 0, 1));
++  return { phase: "sliding", side: b.side, target, armWeight, leanRad, carrying: false, underTable: false };
++};
+diff --git a/src/scenes/sal/puppet/respond.ts b/src/scenes/sal/puppet/respond.ts
+index ae7596bca..128584c8a 100644
+--- a/src/scenes/sal/puppet/respond.ts
++++ b/src/scenes/sal/puppet/respond.ts
+@@ -121,7 +121,9 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
+     // The player pushed more than the round allows (B5.m01, "he slides the extra back"): the game says it on his move
+     // (`stacksSlidBack`), never as `stacks_returned`, and the table sends the extra from the pot to his pile under the
+     // dealer's name on that tick. The dealer's hand goes with it, when no action of the game holds him (B8152).
+-    if (e.seat === "You" && e.stacksSlidBack > 0 && me === dealer(c)) return [{ action: "slide stacks back", args: [e.seat], look: "You" }];
++    // The second arg names it the extra (not the pot's return of `stacks_returned`): the table writes the args on
++    // the things' stamps, and his hand's plan for it reads them there (built/slideback.ts; the lead's B8305).
++    if (e.seat === "You" && e.stacksSlidBack > 0 && me === dealer(c)) return [{ action: "slide stacks back", args: [e.seat, "extra"], look: "You" }];
+     return lookAt(e.move === "check" || e.move === "fold" ? e.seat : "pot");
+   },
+   move_refused: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "wave it back", look: "You" }] : lookAt("You")),
+diff --git a/tests/men.salslideback.test.ts b/tests/men.salslideback.test.ts
+new file mode 100644
+index 000000000..2283aef48
+--- /dev/null
++++ b/tests/men.salslideback.test.ts
+@@ -0,0 +1,351 @@
++// SAL'S HAND ON THE EXTRA HE SLIDES BACK (script row B5.01; the lead's B8305, Dec 16, 2026).
++//
++// The player, by his hands, pushes three stacks more than the round allows. The game says it on his move, the
++// table sends the three back to his pile under the dealer's name, and Sal's action is "slide stacks back".
++// MEASURED BEFORE (lead c6cb36aeb53c with the show's change, seed 1, rough, a probe): the stacks lay 620 mm from
++// his right hold when the move came, his hold came no nearer than 236 mm, and the stacks went alone.
++// Rows here: the plan is read from the table's stamps alone and only for the extra; the hold is on the stacks
++// from the table's own touch to its let go; no tick of the game or of the table's move has moved; the same
++// tick drawn twice gives the same hand; an autoplay night has no such plan on any tick.
++// What is NOT here: a film body, a headset, any other seed, and a carry (the stacks leave his hand at the let
++// go and go on alone, three ticks apart, as the table sends them).
++import * as THREE from "three";
++import { describe, expect, test } from "vitest";
++import { clockNumbers, config } from "../src/core/config";
++import { createEngine } from "../src/core/engine";
++import { markStandIn } from "../src/core/parts";
++import { createRandom } from "../src/core/random";
++import { makeSystems } from "../src/core/systems";
++import type { Ctx, FrameInfo, Stage, Thing, World } from "../src/core/world";
++import type { GameEvent } from "../src/game/events";
++import { playerHands } from "../src/hands/player-script";
++import { tablePort } from "../src/hands/table-port";
++import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
++import { SLIDE_BACK, slideBackEnd, slideBackHoldOn, slideBackIn, slideBackPlanAt, slideBackShare, type SlideBack } from "../src/scenes/sal/built/slideback";
++import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
++import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
++import { joinFromDisk as joinSalFromDisk } from "../src/scenes/sal/built/testing";
++import { SAL } from "../src/scenes/sal/character";
++import { system as tableSystem } from "../src/scenes/table";
++import { drawnOnMove } from "../src/scenes/table/onmove";
++
++const mm = (x: number): number => Math.round(x * 1000);
++
++/** A stack as the table stamps it for a slide back, made by hand: no path, no giver's steps. */
++const stamped = (id: string, y: number, args: string, more: Record<string, unknown> = {}): Thing =>
++  ({ id, kind: "stack", p: [-0.115, y, 0.04], q: [0, 0, 0, 1], where: "table", heldBy: null, owner: "You", data: { mvSeat: "Sal", mvKind: "take_back", mvFirst: 100, mvNth: 0, mvOf: 2, mvFx: -0.115, mvFy: y, mvFz: 0.04, mvAction: "slide stacks back", mvVariant: 0, mvSince: 103, mvUntil: 155, mvKnown: 103, mvCut: null, mvArgs: args, ...more } }) as unknown as Thing;
++
++describe("the plan of Sal's hand for the extra, from the stamps alone (B5.01)", () => {
++  test("it is read only where the action's args name the extra, and it runs out", () => {
++    const extra = [stamped("stack.You.1", 0.743, '["You","extra"]'), stamped("stack.You.2", 0.749, '["You","extra"]')];
++    const b = slideBackIn(extra, 110)!;
++    expect(b, "two stamped stacks of the extra").not.toBeNull();
++    expect([b.since, b.until, b.count, b.side]).toEqual([103, 155, 2, "R"]);
++    // The highest stack's top face: its middle and half its height (6 mm).
++    expect(b.top[1]).toBeCloseTo(0.752, 6);
++    expect(b.touch).toBeGreaterThanOrEqual(b.since + SLIDE_BACK.reachLeastTicks);
++    expect(b.touch).toBeLessThanOrEqual(b.letGo);
++    expect(b.letGo).toBe(155);
++    // The pot's return (`stacks_returned`: args with the seat alone), another action, another man: no plan.
++    expect(slideBackIn([stamped("stack.You.1", 0.743, '["You"]')], 110), "the pot's return").toBeNull();
++    expect(slideBackIn([stamped("stack.You.1", 0.743, '["You","extra"]', { mvAction: "push the pot" })], 110), "another action").toBeNull();
++    expect(slideBackIn([stamped("stack.You.1", 0.743, '["You","extra"]', { mvSeat: "Vince" })], 110), "another man").toBeNull();
++    expect(slideBackIn(extra, 102), "before his action").toBeNull();
++    expect(slideBackIn(extra, slideBackEnd(b) - 1), "its last tick").not.toBeNull();
++    expect(slideBackIn(extra, slideBackEnd(b)), "run out").toBeNull();
++  });
++
++  test("the share goes in, stays whole from the touch to the end of the follow, and goes out; an action of the game after the let go takes the arm", () => {
++    const b: SlideBack = { since: 103, until: 155, touch: 147, letGo: 155, top: [-0.115, 0.764, 0.04], to: [-0.328, 0.767, 0.284], side: "R", count: 3 };
++    expect(slideBackShare(b, 102)).toBe(0);
++    expect(slideBackShare(b, 103)).toBe(0);
++    let was = 0;
++    for (let t = 104; t <= 147; t++) {
++      const now = slideBackShare(b, t);
++      expect(now, `tick ${t}`).toBeGreaterThan(was);
++      was = now;
++    }
++    for (let t = 147; t < 155 + SLIDE_BACK.followTicks; t++) expect(slideBackShare(b, t), `tick ${t}`).toBe(1);
++    was = 1;
++    for (let t = 155 + SLIDE_BACK.followTicks + 1; t < slideBackEnd(b); t++) {
++      const now = slideBackShare(b, t);
++      expect(now, `tick ${t}`).toBeLessThan(was);
++      was = now;
++    }
++    expect(slideBackShare(b, slideBackEnd(b))).toBe(0);
++    // An idle after the let go leaves the plan as it is; a deal started on tick 160 has his arm by 160 + yieldTicks.
++    expect(slideBackShare(b, 162, { action: "idle", actionSince: 155, busyUntil: null })).toBe(1);
++    const dealing = { action: "deal", actionSince: 160, busyUntil: 400 };
++    expect(slideBackShare(b, 162, dealing)).toBeLessThan(1);
++    expect(slideBackShare(b, 160 + SLIDE_BACK.yieldTicks - 1, dealing)).toBe(0);
++    // The target starts where his performance has the hold and stands on the stacks at the touch.
++    const hold = { L: [0.227, 0.88, -0.471] as [number, number, number], R: [-0.227, 0.88, -0.471] as [number, number, number] };
++    expect(slideBackPlanAt(b, 103, hold, 0), "no share on the action's first tick: no plan").toBeNull();
++    const first = slideBackPlanAt(b, 104, hold, 0)!;
++    expect(Math.hypot(first.target[0] - hold.R[0], first.target[1] - hold.R[1], first.target[2] - hold.R[2])).toBeLessThan(0.003);
++    const on = slideBackHoldOn(b);
++    const at = slideBackPlanAt(b, 147, hold, 0)!;
++    expect(at.armWeight).toBe(1);
++    expect(Math.hypot(at.target[0] - on[0], at.target[1] - on[1], at.target[2] - on[2])).toBeLessThan(1e-9);
++    // 12 mm over the top face, 12 mm behind its middle against the stacks' road.
++    expect(on[1] - b.top[1]).toBeCloseTo(SLIDE_BACK.overM, 9);
++    expect(Math.hypot(on[0] - b.top[0], on[2] - b.top[2])).toBeCloseTo(SLIDE_BACK.behindM, 9);
++  });
++
++  test("an autoplay night of seed 1 has no such plan on any tick", () => {
++    const engine = createEngine({ seed: 1, systems: makeSystems({}).systems, autoplay: true });
++    const world = engine.world as World;
++    let plans = 0;
++    let slides = 0;
++    let was = "";
++    for (let i = 0; i < 200_000 && !world.game.over; i++) {
++      engine.step(1);
++      if (slideBackIn(world.things.list as Thing[], world.tick)) plans++;
++      const s = world.men.Sal;
++      const key = `${s.action}@${s.actionSince}`;
++      if (s.action === "slide stacks back" && key !== was) slides++;
++      was = key;
++    }
++    console.log(`MEASURED autoplay night, seed 1, to tick ${world.tick}: ${slides} of Sal's "slide stacks back" (the pot's return), ${plans} ticks with a plan for the extra`);
++    expect(world.game.over).toBe(true);
++    expect(plans).toBe(0);
++  }, 600_000);
++});
++
++/** The felt's top (config/places: 0.74 m). */
++const FELT_MM = 740;
++
++/** glass.Sal as the table has its kind: a disc 78 mm across and 85 mm tall, its place the middle. */
++const GLASS_R_MM = 39;
++const GLASS_HALF_MM = 42.5;
++
++describe("Sal's right hand is on the extra the player pushed too many, as drawn (B5.01, seed 1, by the hands' own push)", () => {
++  test.each(["rough", "film"] as const)("%s: the hold reaches the stacks by the table's touch, stays on them to its let go, his other arm rests, and the ticks of the game and of the table's move are as they were", async (tier) => {
++    const clock = clockNumbers(config);
++    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
++    const root = new THREE.Group();
++    const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier, standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
++    stage.scene.add(root);
++    const sal = await builtSal({ standIn: (): never => { throw new Error("a stand-in was asked for"); }, load: () => joinSalFromDisk(tier) })(SAL, stage, ctx);
++    await tableSystem.build!(stage, ctx);
++    const man = builtSalState().man! as unknown as { root: THREE.Object3D; body: { holds: { L: THREE.Object3D; R: THREE.Object3D } }; drawAt: (w: World, t: number, o?: unknown) => unknown };
++    // The middle of his head's drawn skin, in his head's own space (as tests/scene.sal.head-takeoff.test.ts reads it).
++    const whole = builtSalState().man! as unknown as BuiltSal;
++    const box = headBoxOf(whole);
++    whole.root.updateMatrixWorld(true);
++    const own = whole.head.root.worldToLocal(new THREE.Vector3(box.middleOwn[0], box.middleOwn[1], box.middleOwn[2]).applyMatrix4(whole.body.head.matrixWorld));
++    seatSal(whole, config);
++    const skin = new THREE.Vector3();
++    const sumBefore = { mm: 0, ticks: 0 };
++    let sumIn = { mm: 0, ticks: 0, at: 0 };
++    const { systems } = makeSystems({ playerByHands: true });
++    const engine = createEngine({ seed: 1, systems });
++    const world = engine.world as World;
++    let pushed = false;
++    engine.setSource(
++      playerHands(config, tablePort, engine.ctx.random, {
++        override: (step, view, tries) => {
++          if (pushed || tries > 0 || step.what !== "turn" || view.round !== "before_draw" || view.handNumber < 2 || view.toCallStacks !== 0) return undefined;
++          pushed = true;
++          return { do: "push_stacks", stacks: view.betStacks + 3 };
++        },
++      }),
++    );
++    const R = new THREE.Vector3();
++    const H = new THREE.Vector3();
++    const head = man.root.getObjectByName("head")!;
++    let T = -1;
++    let extra = 0;
++    let plan: SlideBack | null = null;
++    let wasR: THREE.Vector3 | null = null;
++    let longest = { mm: 0, at: 0 };
++    let firstRide = -1;
++    let firstGo = -1;
++    let landed = -1;
++    let nearest = { mm: Infinity, at: 0 };
++    let offMost = { mm: 0, at: 0 };
++    let offOn = 0;
++    let leanForward = 0;
++    let headZ0 = 0;
++    let twice = -1;
++    let homeAt = -1;
++    let action: { since: number; until: number; args: unknown[] } | null = null;
++    let lastPlanTick = -1;
++    // His other hand and his glass over the same ticks.
++    const L = new THREE.Vector3();
++    const B = new THREE.Vector3();
++    const handL = root.getObjectByName("hand_L")!;
++    let wasL: THREE.Vector3 | null = null;
++    let longestL = { mm: 0, at: 0 };
++    let lowestL = { mm: Infinity, at: 0 };
++    let glassAt: number[] | null = null;
++    let glassMoved = 0;
++    let glassNotOnTable = 0;
++    let glassNearL = { mm: Infinity, at: 0 };
++    // His left wrist itself (the bone), and every bone of that hand against the glass's wall.
++    const W = new THREE.Vector3();
++    let wasW: THREE.Vector3 | null = null;
++    let longestW = { mm: 0, at: 0 };
++    let wallLeast = { mm: Infinity, at: 0 };
++    let wristFromRest = { mm: 0, at: 0 };
++    let wristHome: THREE.Vector3 | null = null;
++    for (let i = 0; i < 60_000 && !world.game.over; i++) {
++      engine.step(1);
++      const tick = world.tick;
++      if (T < 0) {
++        const e = (world.game.happenings as GameEvent[]).find((h) => h.kind === "move" && h.seat === "You" && (h as { stacksSlidBack: number }).stacksSlidBack > 0) as { stacksSlidBack: number } | undefined;
++        if (!e) continue;
++        T = tick;
++        extra = e.stacksSlidBack;
++      }
++      const at = tick - T;
++      const f: FrameInfo = { tick, shutter: 0, next: null, frame: 0, seed: 1, tier, diagnostic: "none", captions: false };
++      sal.draw(world, f);
++      tableSystem.draw!(world, f);
++      root.updateMatrixWorld(true);
++      man.body.holds.R.getWorldPosition(R);
++      head.getWorldPosition(H);
++      const s = world.men.Sal;
++      if (!action && s.action === "slide stacks back") action = { since: s.actionSince - T, until: s.actionUntil - T, args: [...s.args] };
++      const list = world.things.list as Thing[];
++      const now = slideBackIn(list, tick);
++      if (now) {
++        plan = now;
++        lastPlanTick = at;
++      }
++      const sum = (world.men.Sal as unknown as { headDrawn?: { p: number[] } }).headDrawn;
++      if (sum) {
++        skin.copy(own).applyMatrix4(whole.head.root.matrixWorld);
++        const off = Math.hypot(sum.p[0]! - skin.x, sum.p[1]! - skin.y, sum.p[2]! - skin.z) * 1000;
++        if (now) {
++          sumIn.ticks++;
++          if (off > sumIn.mm) sumIn = { ...sumIn, mm: off, at };
++        } else if (!plan) {
++          sumBefore.ticks++;
++          sumBefore.mm = Math.max(sumBefore.mm, off);
++        }
++      }
++      if (at === 0) headZ0 = H.z;
++      const back = list.filter((t) => (t.kind === "stack" || t.kind === "roll") && t.data.mvKind === "take_back" && Number(t.data.mvFirst) === T);
++      const top = back.slice().sort((a, b) => Number(b.data.mvFy) - Number(a.data.mvFy))[0];
++      if (top) {
++        const d = drawnOnMove(world, top, tick);
++        if (d && d.part === "rides" && firstRide < 0) firstRide = at;
++        if (d && d.part === "goes" && firstGo < 0) firstGo = at;
++        if (firstGo >= 0 && landed < 0 && (!d || (d.part !== "goes" && d.part !== "rides" && d.part !== "stands"))) landed = at;
++        const p = d ? d.p : top.p;
++        const far = Math.hypot(p[0] - R.x, p[1] - R.y, p[2] - R.z) * 1000;
++        if (firstGo < 0 && far < nearest.mm) nearest = { mm: far, at };
++      }
++      if (plan && tick >= plan.touch && tick <= plan.letGo) {
++        const on = slideBackHoldOn(plan);
++        const off = Math.hypot(on[0] - R.x, on[1] - R.y, on[2] - R.z) * 1000;
++        offOn++;
++        if (off > offMost.mm) offMost = { mm: off, at };
++        leanForward = Math.max(leanForward, (H.z - headZ0) * 1000);
++        if (tick === plan.touch + 2) {
++          // The same tick drawn again after another pose was laid on his body: nothing is kept from draw to draw.
++          const first = R.clone();
++          man.drawAt(world, 0, { play: { name: "sal.action.idle-at-the-table.1", step: 0 } });
++          sal.draw(world, f);
++          root.updateMatrixWorld(true);
++          man.body.holds.R.getWorldPosition(R);
++          twice = R.distanceTo(first) * 1000;
++        }
++      }
++      man.body.holds.L.getWorldPosition(L);
++      if (wasL && at >= 1) {
++        const step = L.distanceTo(wasL) * 1000;
++        if (step > longestL.mm) longestL = { mm: step, at };
++      }
++      wasL = L.clone();
++      if (now) {
++        handL.traverse((o) => {
++          const y = o.getWorldPosition(B).y * 1000;
++          if (y < lowestL.mm) lowestL = { mm: y, at };
++        });
++      }
++      handL.getWorldPosition(W);
++      if (wasW && at >= 1) {
++        const step = W.distanceTo(wasW) * 1000;
++        if (step > longestW.mm) longestW = { mm: step, at };
++      }
++      wasW = W.clone();
++      const glass = list.find((t) => t.id === "glass.Sal");
++      if (glass && now) {
++        handL.traverse((o) => {
++          o.getWorldPosition(B);
++          if ((B.y - glass.p[1]) * 1000 > GLASS_HALF_MM) return;
++          const out = Math.hypot(B.x - glass.p[0], B.z - glass.p[2]) * 1000 - GLASS_R_MM;
++          if (out < wallLeast.mm) wallLeast = { mm: out, at };
++        });
++      }
++      if (plan && tick >= plan.touch && tick <= plan.letGo) {
++        if (!wristHome) wristHome = W.clone();
++        const far = W.distanceTo(wristHome) * 1000;
++        if (far > wristFromRest.mm) wristFromRest = { mm: far, at };
++      }
++      if (glass) {
++        if (!glassAt) glassAt = [...glass.p];
++        glassMoved = Math.max(glassMoved, Math.hypot(glass.p[0] - glassAt[0]!, glass.p[1] - glassAt[1]!, glass.p[2] - glassAt[2]!) * 1000);
++        if (glass.where !== "table") glassNotOnTable++;
++        const far = Math.hypot(glass.p[0] - L.x, glass.p[1] - L.y, glass.p[2] - L.z) * 1000;
++        if (now && far < glassNearL.mm) glassNearL = { mm: far, at };
++      }
++      if (wasR && at >= 1) {
++        const step = R.distanceTo(wasR) * 1000;
++        if (step > longest.mm) longest = { mm: step, at };
++      }
++      wasR = R.clone();
++      if (plan && tick === slideBackEnd(plan) + 8) {
++        homeAt = at;
++        break;
++      }
++    }
++    expect(T, "the player's move with stacks beyond the round").toBeGreaterThan(0);
++    expect(plan, "a plan read from the stamps").not.toBeNull();
++    const b = plan!;
++    console.log(
++      `MEASURED seed 1, ${tier}, by hands: the move on tick ${T} with ${extra} stacks too many; Sal's "slide stacks back" [+${action?.since}, +${action?.until}) args ${JSON.stringify(action?.args)}; ` +
++        `plan: ${b.count} things, side ${b.side}, touch +${b.touch - T}, let go +${b.letGo - T}, last tick +${lastPlanTick}; the top stack rides from +${firstRide}, goes from +${firstGo}, is down +${landed}; ` +
++        `his right hold: nearest the top stack before it goes ${nearest.mm.toFixed(1)} mm (+${nearest.at}; before this change 236 mm), off its place on the stacks at most ${offMost.mm.toFixed(1)} mm (+${offMost.at}) over ${offOn} ticks, ` +
++        `longest step in a tick ${longest.mm.toFixed(1)} mm (+${longest.at}); his head ${leanForward.toFixed(0)} mm forward at the most; the same tick drawn twice ${twice.toFixed(6)} mm apart; ` +
++        `world.men.Sal.headDrawn.p from the middle of his head's drawn skin: at most ${sumIn.mm.toFixed(1)} mm (+${sumIn.at}) over the plan's ${sumIn.ticks} ticks, ${sumBefore.mm.toFixed(1)} mm over the ${sumBefore.ticks} ticks before it; read to +${homeAt}; ` +
++        `his left hold: longest step in a tick ${longestL.mm.toFixed(1)} mm (+${longestL.at}), the lowest bone of that hand ${(lowestL.mm - FELT_MM).toFixed(1)} mm over the felt (+${lowestL.at}) in the plan; ` +
++        `glass.Sal: moved ${glassMoved.toFixed(3)} mm, off the table on ${glassNotOnTable} ticks, its place from his left hold at least ${glassNearL.mm.toFixed(0)} mm (+${glassNearL.at}); ` +
++        `his left wrist (the bone): longest step in a tick ${longestW.mm.toFixed(1)} mm (+${longestW.at}), from the touch to the let go it moves ${wristFromRest.mm.toFixed(1)} mm at the most (+${wristFromRest.at}); ` +
++        `the bone of his left hand nearest the glass's wall under its rim: ${wallLeast.mm.toFixed(1)} mm outside it (+${wallLeast.at}; bones, not skin)`,
++    );
++    // The game and the table, by ticks, as MEASURED before the change (the same seed and push): his action
++    // starts 3 ticks after the move and is 52 ticks long; the top stack rides his hand from +47, goes from +56.
++    expect(extra).toBe(3);
++    expect(action).toEqual({ since: 3, until: 55, args: ["You", "extra"] });
++    expect(firstRide).toBe(47);
++    expect(firstGo).toBe(56);
++    expect(b.count).toBe(3);
++    expect(b.side).toBe("R");
++    // The plan's touch is the table's: the tick the stacks ride from.
++    expect(b.touch - T).toBe(47);
++    expect(b.letGo - T).toBe(55);
++    // On the stacks: the hold within 15 mm of its place over the top stack on every tick from the touch to the let go.
++    expect(offOn).toBe(9);
++    expect(offMost.mm).toBeLessThan(15);
++    expect(nearest.mm).toBeLessThan(40);
++    // The men's pace for a wrist: no step over 60 mm in a tick.
++    expect(longest.mm).toBeLessThan(60);
++    // His other hand steps no further than it did and stays over the felt; his glass stands where it stood.
++    // (The parent's left hold, same seed and ticks, MEASURED: steps of 80 mm at +75 and 92 mm at +79, his
++    // stand-in performance's own way home; under the plan that arm rests as his idle has it.)
++    expect(longestL.mm).toBeLessThan(60);
++    expect(longestW.mm).toBeLessThan(60);
++    expect(wallLeast.mm).toBeGreaterThan(0);
++    expect(lowestL.mm).toBeGreaterThan(FELT_MM);
++    expect(glassAt).not.toBeNull();
++    expect(glassMoved).toBe(0);
++    expect(glassNotOnTable).toBe(0);
++    // Nothing kept from draw to draw.
++    expect(twice).toBeGreaterThanOrEqual(0);
++    expect(twice).toBeLessThan(1e-3);
++    expect(homeAt).toBeGreaterThan(0);
++  }, 600_000);
++});
+diff --git a/tests/men.storyphysical.test.ts b/tests/men.storyphysical.test.ts
+index 6d72d08bb..55a440612 100644
+--- a/tests/men.storyphysical.test.ts
++++ b/tests/men.storyphysical.test.ts
+@@ -189,7 +189,7 @@ describe("B5.01 (Sal, B5.m01): the player pushes more than the round allows", ()
+       const slide = o.sal.find((s) => s.action === "slide stacks back");
+       console.log(`MEASURED stacks, seed ${seed}: Sal: ${o.sal.slice(0, 4).map((s) => `+${s.since - o.tick} ${s.action}${s.args.length ? ` [${s.args}]` : ""} (${s.until - s.since} ticks)`).join(", ")}`);
+       expect(slide, `seed ${seed}: the action`).toBeDefined();
+-      expect(slide!.args, `seed ${seed}`).toEqual(["You"]);
++      expect(slide!.args, `seed ${seed}`).toEqual(["You", "extra"]);
+       expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeGreaterThanOrEqual(0);
+       expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeLessThanOrEqual(K);
+     }
+@@ -222,7 +222,7 @@ describe("B5.01 (Sal, B5.m01): the player pushes more than the round allows", ()
+       for (const s of rest) expect(s.pastLine, `seed ${seed} ${s.id}: past the line ${REST_BY} ticks after`).toBe(false);
+       const slide = o.sal.find((s) => s.action === "slide stacks back");
+       expect(slide, `seed ${seed}: Sal's action`).toBeDefined();
+-      expect(slide!.args, `seed ${seed}`).toEqual(["You"]);
++      expect(slide!.args, `seed ${seed}`).toEqual(["You", "extra"]);
+       expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeGreaterThanOrEqual(0);
+       expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeLessThanOrEqual(K);
+       // After the draw the line is not B5.01 (its moment is before the draw).
+@@ -243,5 +243,6 @@ describe("B5.01 (Sal, B5.m01): the player pushes more than the round allows", ()
+     expect(read).toBeGreaterThan(0);
+   });
+ 
+-  test.todo("B5.01: Sal's own clip sal.act.B5.01.1 (28 steps, in his body file) is started by nothing; his hand goes by the made keys of \"slide stacks back\" (pot to the player's pile), not from where the extra lies");
++  // His right hand on the extra the player pushed too many is tests/men.salslideback.test.ts (./slideback.ts).
++  test.todo("B5.01: Sal's own clip sal.act.B5.01.1 (28 steps, in his body file) is started by nothing; on the extra his right hand is laid from where the stacks lie, his left still goes by the made keys of \"slide stacks back\"; the pot's return to the player's pile goes by those keys alone");
+ });

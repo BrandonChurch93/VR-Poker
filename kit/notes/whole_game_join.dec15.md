@@ -407,3 +407,9 @@
 ## 3:12 AM Dec 16: A12.04 built in the full tree on b36a6909d (not yet committed)
 - MEASURED seed 1987, rough and film alike, tests/men.storyjacket 18 of 18: new src/scenes/men/jacketreach.ts (row: 30 mm up, 30 mm back, let go over 3 steps) and one hook in the top up road of reach.ts; palm behind the jacket face from the eyes on steps 6 to 9 (18, 30, 39, 46 mm), 20 of 20 stacks behind it on the touch step (least 41 mm), none from step 10; right wrist longest tick 57.5 mm; against the same night without the row the left arm, the action ticks, the lines and the money counts are equal on 131 ticks.
 - MEASURED neighbours: topupwhole, topupmoney, topuphands, reach-aftertopup, wriststeps, topupways, topupride, vince.body, squeeze pass; table.topupearly 1 red and men.reach 8 red: baseline compare running (row taken out).
+
+## 3:23 AM Dec 16: A12.04 patch made on b36a6909d (kit/notes/patches/a1204-on-lead-b36a6909.patch), B8434 read
+- MEASURED: tests/men.storyjacket 20 of 20, rough and film, 152 s; entered mid-move (first drawing on step 8, then steps 9, 10, 13, 17 only) both wrists and 80 drawn stacks 0.0000 mm from the night drawn on every tick.
+- MEASURED baseline: table.topupearly 1 red and men.reach 8 red are the same with the row taken out (same numbers 273.578 and 274.991 mm, Donnie 1): reds of b36a6909d, not of this patch.
+- STATED: the stage tree has no top up road (no B8233), so this one is a patch on the lead tip only, not a stage commit. The jacket has no panel that opens: the hand passes through the cloth face (said in the test header).
+- STATED next (B8434): matrix for sal deal-the-draw, call-the-ante, show-his-cards, swap-cards and donnie swap-cards on game paths.
