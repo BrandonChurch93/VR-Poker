@@ -1084,6 +1084,11 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
           const across = before ? hyp2(own.p[0] - before[0], own.p[2] - before[2]) : 0;
           const down = before ? Math.max(0, before[1] - own.p[1]) : 0;
           const give = across < CHANGE_FALL.stepM ? Math.max(0, Math.sqrt(CHANGE_FALL.stepM * CHANGE_FALL.stepM - across * across) - down) : 0;
+          // The tick its way across ends: where one whole step of the rule's length brings it down, it lies on
+          // that tick as it always did (the real hand's split, MEASURED by the men's builder on his b2a4028e8b:
+          // 45.7 mm at the most, and wrist_guide_builder's proof asks it lying on that tick). Only a fall that
+          // one step cannot make goes on coming down.
+          if (late && k === lands && before && hyp2(own.p[0] - before[0], own.p[2] - before[2]) ** 2 + (before[1] + held - own.p[1]) ** 2 <= CHANGE_FALL.stepM * CHANGE_FALL.stepM + 1e-12) { lay = true; break; }
           held = Math.max(k === tick ? up : upBy(own.p, own.yaw, k), held - give);
           before = [own.p[0], own.p[1], own.p[2]];
           // Down on a tick before this one, after its way across: it lies from then on, whatever goes over it later.
