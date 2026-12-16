@@ -571,3 +571,9 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 MEASURED: agent/whole-game-join-on-55793101d = 233f17dd3ce1 (55793101d + 4eddd6ff643a, 32840296fb40, Donnie 4c6e91b6fe96, 4b83a4b3ac, ace3d4bbd2, 30fc1118bc7d, eff1dec67606, f213b865288f); tsc 0; approved 15 OK.
 MEASURED: men.headturn four pin misses are the same on d4f7eeb4c without Donnie. Split-release group held unpushed (tip 5326f5d86fcd), UNKNOWN until run.
 A headset: UNKNOWN. Nothing is called MET.
+
+## 11:07 AM Dec 16: e96f14ac6d76 pushed; split release still held
+MEASURED: agent/whole-game-join-on-55793101d = e96f14ac6d76 (233f17dd3ce1 + 86bf4947f99b, 276a71cce053, d7753c13991b); tsc 0; hands.table 13, hands.moves 36, hands.player 8, hands.pull 11 passed.
+MEASURED on the held split-release child 5326f5d86fcd: b720-hand-rule 13 of 13, headsteps 2 of 2, table.rollsplit 1 failed of 3 (47 vs 46).
+NOT VALID: men.storyphysical and table.fanaim on 233f17dd3ce1 (my lane overlapped a checkout; three lanes ran about a minute). Rerun owed.
+A headset: UNKNOWN. Nothing is called MET.
