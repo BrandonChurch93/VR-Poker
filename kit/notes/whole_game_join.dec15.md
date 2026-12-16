@@ -297,3 +297,7 @@
 ## 10:04 PM Dec 15: stage4 run
 - MEASURED: stage4 4d397d6c0afb: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
 - stage-next 4d397d6c0afb (room street out: sound:played exit 2 on the join with it); Trial E seed 2 first3Hit 84 -> 121 on the stage
+
+## 10:09 PM Dec 15: stage4 run
+- MEASURED: stage4 4d397d6c0afb: files 17, exit 0 16; tests passed 160, failed 1, skipped 0, todo 0, expected fail 0; red files so far: ui.trial-e 
+- stage4 run on 4d397d6c0afb going; B8101 storyfacts in hand
