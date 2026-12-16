@@ -27,6 +27,10 @@
 //      has no row for (a performance taken out of the three tables), it tells one at the card's own place and
 //      none at the port's. The pointer's place of the card (src/hands/table-port.ts, `theirs`) is the place the
 //      table measures from in every case: the port's where there is one, the card's own where there is none. The hand holds nothing on any tick; no card moves, turns or changes a datum (no poker move).
+//   2b. In the same night, as drawn, both tiers (the lead's B8383, B8408, B8444): no face of a man's card the
+//      game has not turned up is on the player's side, from his seat, leaned 0.3 m toward that man, or with his
+//      head anywhere within 0.3 m of his seated eyes; and no card of a man's fan has a corner under the top of
+//      the table it is over (`groundAt`, the table's own plane).
 //   3. The tables hold every performance of each man's file, step for step.
 //
 // WHAT IT DOES NOT SHOW: a page whose body file did not load (the world has the men, the picture a stand-in:
@@ -51,8 +55,8 @@ import { builtSal } from "../src/scenes/sal/built";
 import { headPlanAt, headTurnAt } from "../src/scenes/sal/built/headdrawn";
 import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
-import { HAND, SEAT_NAMES, system as tableSystem } from "../src/scenes/table";
-import { eyesOf } from "../src/scenes/table/layout";
+import { HAND, SEAT_NAMES, groundAt, system as tableSystem } from "../src/scenes/table";
+import { SEATS, eyesOf } from "../src/scenes/table/layout";
 import { cardOfThing, cardsAt, dealHands, holdPoseOf, pickUpRow, spotOf } from "../src/scenes/table/cards";
 import donnieTable from "../src/scenes/table/fanhold.donnie.json";
 import salTable from "../src/scenes/table/fanhold.sal.json";
@@ -112,6 +116,10 @@ const TICKS_OF: Record<Tier, number> = { rough: TICKS, film: TICKS };
 const YAW_DEG = [2, 4, 6, 8, 10, Infinity];
 const SEED_2 = 3;
 const SHOTS = ["first", "middle", "last", "outer corner of the first", "outer corner of the last"] as const;
+/** How far the player leans toward a man, level, when the faces of that man's cards are read again (tests/table.private's own). */
+const LEAN_M = 0.3;
+/** A corner of a drawn card farther under the table's top than this is through it (a card is 0.3 mm thick). */
+const UNDER_M = 0.0005;
 const CARD_SIZE = kindOf("card").size;
 /** A card tick the port stands farther than this from the picture is counted by what he does (the leftover). */
 const FAR_M = 0.02;
@@ -195,8 +203,20 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
       // the game has not turned it up (`faceUp`, `toFaceUp`, Sal's `showFrom`): the cosine between its face
       // (its own +y as drawn) and the line from its middle to the seated player's eyes. Over 0: its face is on
       // the player's side. By where the card is (its spot; on a path: the deal, the draw, a fold).
+      // B8444 ("prove all three fans stay private on both tiers"): read also with the player leaned LEAN_M toward
+      // the man, and as the least way of the head from the seated eyes that brings a face on to the eyes' side.
+      // What is NOT read: a head farther than that from the seat (standing, or round a man's shoulder), whether
+      // anything stands between the eyes and the face, and what a man does about a head that comes (the lead's).
+      const planes = Object.fromEntries(MEN.map((man) => [man, { n: 0, under: 0, most: -Infinity, at: "", by: new Map<string, { n: number; most: number }>() }])) as Record<Man, { n: number; under: number; most: number; at: string; by: Map<string, { n: number; most: number }> }>;
       const youEyes = eyesOf("You");
-      const faces = new Map<string, { n: number; toward: number; most: number; first: string }>();
+      const faces = new Map<string, { n: number; toward: number; most: number; first: string; leanToward: number; leanMost: number; leanFirst: string; least: number; leastLevel: number; leastAt: string }>();
+      // The same with the player leaned LEAN_M toward the man whose card it is (level, from his seated eyes).
+      const leanedTo = Object.fromEntries(MEN.map((man) => {
+        const dx = SEATS[man].at[0] - youEyes[0];
+        const dz = SEATS[man].at[1] - youEyes[2];
+        const l = Math.hypot(dx, dz) || 1;
+        return [man, [youEyes[0] + (dx / l) * LEAN_M, youEyes[1], youEyes[2] + (dz / l) * LEAN_M] as Vec3];
+      })) as Record<Man, Vec3>;
       // Vince, Donnie: the same by the yaw his head's sum gives, with the port's choice (TRUNK_YAW_LAID) and with
       // the other one (the port's place taken round his chest by the yaw, or back by it).
       const byYawOf = { Vince: YAW_DEG.map(() => ({ n: 0, sum: 0, other: 0 })), Donnie: YAW_DEG.map(() => ({ n: 0, sum: 0, other: 0 })) };
@@ -226,7 +246,24 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
           const to = unit3([youEyes[0] - e[12]!, youEyes[1] - e[13]!, youEyes[2] - e[14]!]);
           const cos = (e[4]! * to[0] + e[5]! * to[1] + e[6]! * to[2]) / up;
           const key = `${String(t.data.seat)}, ${t.heldBy !== null ? "in a hand of the player's" : `${String(t.data.spot)}${t.data.path ? " on a path" : ""}`}`;
-          const row = faces.get(key) ?? { n: 0, toward: 0, most: -1, first: "" };
+          const row = faces.get(key) ?? { n: 0, toward: 0, most: -1, first: "", leanToward: 0, leanMost: -1, leanFirst: "", least: Infinity, leastLevel: Infinity, leastAt: "" };
+          // How far the seated eyes are behind the card's own plane (the least way of the head, in any
+          // direction, that brings its face on to the eyes' side), and the least such way kept level.
+          const behind = -((youEyes[0] - e[12]!) * e[4]! + (youEyes[1] - e[13]!) * e[5]! + (youEyes[2] - e[14]!) * e[6]!) / up;
+          const flat = Math.hypot(e[4]!, e[6]!) / up;
+          if (behind < row.least) {
+            row.least = behind;
+            row.leastAt = `tick ${world.tick} ${t.id} (${world.men[t.data.seat as Man].action})`;
+          }
+          if (flat > 1e-6) row.leastLevel = Math.min(row.leastLevel, behind / flat);
+          const eyesL = leanedTo[t.data.seat as Man];
+          const toL = unit3([eyesL[0] - e[12]!, eyesL[1] - e[13]!, eyesL[2] - e[14]!]);
+          const cosL = (e[4]! * toL[0] + e[5]! * toL[1] + e[6]! * toL[2]) / up;
+          if (cosL > 0) {
+            row.leanToward += 1;
+            if (!row.leanFirst) row.leanFirst = `tick ${world.tick} ${t.id} (${world.men[t.data.seat as Man].action})`;
+          }
+          row.leanMost = Math.max(row.leanMost, cosL);
           row.n += 1;
           if (cos > 0) {
             row.toward += 1;
@@ -296,6 +333,30 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
             cornersAt[ci] = [corner(-1), corner(1)];
             // (the card as drawn: its middle and its own three axes, a unit long)
             sheetsAt[ci] = { c: drawn, x: [e[0]! / xs, e[1]! / xs, e[2]! / xs], y: unit3([e[4]!, e[5]!, e[6]!]), z: [e[8]! / zs, e[9]! / zs, e[10]! / zs] };
+            // THE TABLE'S OWN PLANE (the lead's B8408: "read actual table plane"): the card's four corners as
+            // drawn against the top under each (`groundAt`: the felt, the rail), where one is over the table.
+            const pl = planes[man];
+            pl.n += 1;
+            let deepest = -Infinity;
+            for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+              const cx = drawn[0] + (sx * (CARD_SIZE[0] / 2) * e[0]!) / xs + (sz * (CARD_SIZE[2] / 2) * e[8]!) / zs;
+              const cy = drawn[1] + (sx * (CARD_SIZE[0] / 2) * e[1]!) / xs + (sz * (CARD_SIZE[2] / 2) * e[9]!) / zs;
+              const cz = drawn[2] + (sx * (CARD_SIZE[0] / 2) * e[2]!) / xs + (sz * (CARD_SIZE[2] / 2) * e[10]!) / zs;
+              const ground = groundAt(cx, cz);
+              if (ground.name !== "floor") deepest = Math.max(deepest, ground.y - cy);
+            }
+            if (deepest > UNDER_M) {
+              pl.under += 1;
+              const key = `${world.men[man].action}, ${share >= 1 ? "in his hand" : share <= 0 ? "laid down" : "on the way"}`;
+              const row = pl.by.get(key) ?? { n: 0, most: 0 };
+              row.n += 1;
+              row.most = Math.max(row.most, deepest);
+              pl.by.set(key, row);
+            }
+            if (deepest > pl.most) {
+              pl.most = deepest;
+              pl.at = `tick ${world.tick} ${t.id} (${world.men[man].action})`;
+            }
             if (!sized) {
               cards.geometry.computeBoundingBox();
               const box = cards.geometry.boundingBox!;
@@ -380,9 +441,23 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
         );
       }
       lines.push(`THE FACES OF THE MEN'S CARDS AGAINST THE SEATED PLAYER'S EYES, as drawn, where the game has not turned the card up (card ticks; of them with the face on the player's side; the greatest cosine of the face to the line to his eyes, and the angle): ${[...faces.entries()].sort().map(([k, row]) => `${k}: ${row.n}, ${row.toward}, ${row.most.toFixed(3)} (${((Math.acos(Math.max(-1, Math.min(1, row.most))) * 180) / Math.PI).toFixed(1)} degrees)${row.first ? `, first ${row.first}` : ""}`).join("; ")}`);
+      lines.push(`THE SAME WITH THE PLAYER LEANED ${LEAN_M} m TOWARD THE MAN WHOSE CARD IT IS (card ticks with the face on the player's side; the greatest cosine and the angle): ${[...faces.entries()].sort().map(([k, row]) => `${k}: ${row.leanToward}, ${row.leanMost.toFixed(3)} (${((Math.acos(Math.max(-1, Math.min(1, row.leanMost))) * 180) / Math.PI).toFixed(1)} degrees)${row.leanFirst ? `, first ${row.leanFirst}` : ""}`).join("; ")}`);
+      lines.push(`HOW FAR THE SEATED EYES ARE BEHIND THE NEAREST CARD'S PLANE (the least way of the head, any direction, that brings a face on to the eyes' side; the least such way kept level; mm): ${[...faces.entries()].sort().map(([k, row]) => `${k}: ${mm(row.least)}, level ${Number.isFinite(row.leastLevel) ? mm(row.leastLevel) : "none"}, ${row.leastAt}`).join("; ")}`);
+      lines.push(`A MAN'S FAN AS DRAWN AGAINST THE TABLE'S OWN PLANE (card ticks read; of them with a corner more than ${mm(UNDER_M)} mm under the top it is over; the deepest corner, mm under, less than 0 is over it; by what he does): ${MEN.map((man) => `${man}: ${planes[man].n}, ${planes[man].under}, ${mm(planes[man].most)} at ${planes[man].at}${[...planes[man].by].sort((x, y) => y[1].n - x[1].n).slice(0, 5).map(([k, row]) => `; ${k}: ${row.n} (most ${mm(row.most)})`).join("")}`).join(" | ")}`);
       // No face of a man's card is on the seated player's side where the game has not turned it up.
       expect(faces.size, "cards of the men's drawn and read").toBeGreaterThanOrEqual(6);
       for (const [k, row] of faces) expect([k, row.toward, row.first], `${k}: card ticks with the face on the player's side`).toEqual([k, 0, ""]);
+      // Nor with him leaned LEAN_M toward that man; nor with his head anywhere within LEAN_M of his seated eyes
+      // (MEASURED, both tiers: the nearest plane is Sal's fan's, 301.2 mm, mostly upward: level 1,187 mm).
+      for (const [k, row] of faces) expect([k, row.leanToward, row.leanFirst], `${k}: card ticks with the face on the leaned player's side`).toEqual([k, 0, ""]);
+      for (const [k, row] of faces) expect(row.least, `${k}: the seated eyes behind the nearest card's plane, m (${row.leastAt})`).toBeGreaterThanOrEqual(LEAN_M);
+      // No card of a man's fan as drawn has a corner through the top it is over (MEASURED, both tiers: 0 of
+      // 115,985 and 130,100 card ticks; in his hand Sal's lowest corner is 18.6 mm over the rail, laid down
+      // each lies 0.1 mm over the felt).
+      for (const man of MEN) {
+        expect(planes[man].n, `${man}: card ticks read against the table's plane`).toBeGreaterThan(1000);
+        expect([man, planes[man].under, planes[man].under > 0 ? planes[man].at : ""], `${man}: card ticks with a corner under the table's top`).toEqual([man, 0, ""]);
+      }
       lines.push(`Sal, the port's distance from the picture by the turn of his shoulders the face player asks (in the port: trunkTurnAt): ${byYaw.map((row, i) => `${i === 0 ? 0 : YAW_DEG[i - 1]} to ${YAW_DEG[i] === Infinity ? "more" : YAW_DEG[i]} degrees: ${row.n} card ticks${row.n ? `, mean ${mm(row.sum / row.n)} mm` : ""}`).join("; ")}`);
       for (const man of ["Vince", "Donnie"] as const) lines.push(`${man}, his fan in his hand, by the yaw his head's sum gives for his shoulders (the port ${TRUNK_YAW_LAID[man] ? "lays it" : "leaves it and lays his breath alone"}), mean mm from the picture with the port's choice and with the other: ${byYawOf[man].map((row, i) => `${i === 0 ? 0 : YAW_DEG[i - 1]} to ${YAW_DEG[i] === Infinity ? "more" : YAW_DEG[i]} degrees: ${row.n} card ticks${row.n ? `, ${mm(row.sum / row.n)} and ${mm(row.other / row.n)}` : ""}`).join("; ")}`);
       console.log(`MEASURED, hand.deal seed ${seed}, ${TICKS_OF[tier]} ticks, ${tier} tier, every tick with a man's fan drawn:\n  ${lines.join("\n  ")}`);
