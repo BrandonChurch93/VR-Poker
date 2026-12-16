@@ -140,6 +140,7 @@ const BROWSER_TESTS = [
   "tests/page.b3131-idlewire.test.ts",
   "tests/page.b3198-portraits.test.ts",
   "tests/page.b3531-worker.test.ts",
+  "tests/page.worker-audio-reload.test.ts",
   "tests/page.b3635-reload.test.ts",
   "tests/page.b4045-reloadparts.test.ts",
   // B4797 (3), a trial: opens a seated page; read after the others, one at a time.

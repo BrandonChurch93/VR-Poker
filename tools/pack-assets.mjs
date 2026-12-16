@@ -139,10 +139,13 @@ self.addEventListener("fetch", (event) => {
     (async () => {
       if (!isCurrent()) return fetch(req);
       const cache = await bucket();
-      const hit = await cache.match(req);
+      // The pack reader rejected a short response or an invalid directory.
+      // Cache Storage, unlike the HTTP cache, does not honor reload by itself.
+      const refreshPack = req.cache === "reload" && url.pathname.includes("/packs/");
+      const hit = refreshPack ? undefined : await cache.match(req);
       if (hit) return hit;
       const res = await fetch(req);
-      if (res && res.ok && isCurrent()) {
+      if (res && res.ok && res.status !== 206 && isCurrent()) {
         event.waitUntil(cache.put(req, res.clone()));
       }
       return res;
