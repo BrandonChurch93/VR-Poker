@@ -176,7 +176,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // THE SPENT ROLL IS NEVER TAKEN UP AGAIN (the lead's B9302: "nor can a dead roll be picked up for a second charge ...
     // re-grabs"; B8733). `left`: the first tick after the break it was in no hand. `held`: ticks after that a hand
     // held it or said it did. REGRAB=1: the mouse goes to the roll where it lies, button down 40 ticks, carries.
-    const regrab = { left: -1, held: 0, tries: [] as string[], breaks: 0 };
+    const regrab = { left: -1, held: 0, tries: [] as string[], onTable: [] as boolean[], breaks: 0 };
     const heldRoll = { line: [] as string[], says: 0, held: 0, ghost: 0, away: -1, moved: -1, step: 0, last: null as Vec3 | null };
     let homeRollAt: Vec3 | null = null;
     let homeNear = { mm: Infinity, tick: -1, name: "", action: "" };
@@ -267,7 +267,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             yield* wait(120);
             say("125 ticks after the button went up");
             if (process.env.REGRAB === "1") {
-              for (let i = 0; i < 400 && !(roll.heldBy === null && roll.where === "table" && roll.asleep === true); i++) yield;
+              for (let i = 0; i < 400 && !(roll.heldBy === null && roll.where === "table"); i++) yield;
+              regrab.onTable.push(roll.heldBy === null && roll.where === "table");
               const was: Vec3 = [roll.p[0], roll.p[1], roll.p[2]];
               const lay = `${roll.where}, held by ${String(roll.heldBy)}, asleep ${String(roll.asleep)}`;
               yield* move(was);
@@ -692,7 +693,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
               h.past = (h.past ?? 0) + 1;
               if (rolls.some((x) => x.heldBy !== null)) h.pastHeld = (h.pastHeld ?? 0) + 1;
               else if (rolls.some((x) => !(x.where === "table" && x.data.path !== true && x.asleep === true))) h.pastFall = (h.pastFall ?? 0) + 1;
-              else h.pastFree = (h.pastFree ?? 0) + 1;
+              else { h.pastFree = (h.pastFree ?? 0) + 1; h.pastFreeAt = tick; }
               h.pastFree ??= 0;
             }
           } else if (r.held && !r.held.after && Number(t.data.mvFirst) === r.first && typeof t.data.mvWaitOut === "number") {
@@ -1228,7 +1229,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     for (const r of routes.heldback) {
       const h = r.held!;
       const next = rollRows.filter((x) => x.id === r.id && x.sent > r.sent).sort((a, b) => a.sent - b.sent)[0];
-      console.log(`AWARDRIDE WITHDRAWN ${r.id} ${r.kind} sent ${r.sent}, of the break ${h.broke}: ${r.kind === "roll_in" ? `the miss +${Number(h.missed) - r.sent}${h.missedMm === undefined ? " (no distance written: his own let go, or no hand came)" : ` at ${h.missedMm.toFixed(1)} mm`}; ticks before it ${h.ticks}, in no hand of the player's ${String(h.unheld)}, on a way ${String(h.onWay)}; whose ${String(h.owner)}` : `held back +${Number(h.from) - r.sent} to +${Number(h.to) - r.sent} (${h.ticks} ticks), its limit +${Number(h.bound) - r.sent} (${Number(h.bound) - h.broke} from the break); out of the dealer's hand ${String(h.out)}, drawn ${String(h.seen)}${typeof h.past === "number" ? `; at or past its limit ${h.past} ticks: its roll in a hand of the player's ${h.pastHeld ?? 0}, let go and not lying yet ${h.pastFall ?? 0}, neither ${h.pastFree ?? 0}` : ""}`}; in a grip or going ${(r.grip ?? []).filter((x) => x.part === "rides" || x.part === "goes").length} ticks; its later sending ${next ? `${next.sent}${next.again ? ` stamped anew for the break ${next.again.broke}${r.kind === "roll_in" ? `, ${next.again.unheld ? "lying in no hand" : "STILL HELD"}` : ""}` : " with NO mark of a new stamp"}` : "NONE"}`);
+      console.log(`AWARDRIDE WITHDRAWN ${r.id} ${r.kind} sent ${r.sent}, of the break ${h.broke}: ${r.kind === "roll_in" ? `the miss +${Number(h.missed) - r.sent}${h.missedMm === undefined ? " (no distance written: his own let go, or no hand came)" : ` at ${h.missedMm.toFixed(1)} mm`}; ticks before it ${h.ticks}, in no hand of the player's ${String(h.unheld)}, on a way ${String(h.onWay)}; whose ${String(h.owner)}` : `held back +${Number(h.from) - r.sent} to +${Number(h.to) - r.sent} (${h.ticks} ticks), its limit +${Number(h.bound) - r.sent} (${Number(h.bound) - h.broke} from the break); out of the dealer's hand ${String(h.out)}, drawn ${String(h.seen)}${typeof h.past === "number" ? `; at or past its limit ${h.past} ticks: its roll in a hand of the player's ${h.pastHeld ?? 0}, let go and not lying yet ${h.pastFall ?? 0}, neither ${h.pastFree ?? 0}${typeof h.pastFreeAt === "number" ? ` (last +${h.pastFreeAt - r.sent})` : ""}` : ""}`}; in a grip or going ${(r.grip ?? []).filter((x) => x.part === "rides" || x.part === "goes").length} ticks; its later sending ${next ? `${next.sent}${next.again ? ` stamped anew for the break ${next.again.broke}${r.kind === "roll_in" ? `, ${next.again.unheld ? "lying in no hand" : "STILL HELD"}` : ""}` : " with NO mark of a new stamp"}` : "NONE"}`);
     }
     for (const x of heldNotWhole.slice(0, SAY)) console.log(`AWARDRIDE WITHDRAWN NOT WHOLE ${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`);
     const sayIds = (rs: Row[]) => rs.map((r) => `${r.id.replace("stack.", "").replace("roll.", "roll ")} ${r.kind} ${r.man} sent ${r.sent}`).join("; ") || "-";
@@ -1266,7 +1267,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     if (process.env.HOLDROLL === "1") {
       console.log(`AWARDRIDE REGRAB: the spent roll first in no hand on tick ${regrab.left}; ticks after it a hand held it or said so ${regrab.held}; rolls the game broke in the run ${regrab.breaks}; tries ${regrab.tries.length}${regrab.tries.map((x) => `\n  ${x}`).join("")}`);
       expect.soft(regrab.held, "ticks a hand held the spent roll, or said it did, after it had left his hand (B8733, B9302)").toBe(0);
-      if (process.env.REGRAB === "1") expect.soft(regrab.tries.length, "tries of the mouse to take the lying spent roll up again (REGRAB=1)").toBe(1);
+      if (process.env.REGRAB === "1") expect.soft([regrab.tries.length, regrab.onTable], "tries of the mouse to take the spent roll up again, and whether it lay on the table in no hand when the pointer went for it (REGRAB=1)").toEqual([1, [true]]);
     }
     expect.soft(heldNotWhole.map((x) => `${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`), "pieces of a sending the table withdrew that were carried or sent, not kept as the rule has it, or have no one whole later sending of the dealer's for the same break (B9243, B9257)").toEqual([]);
     expect.soft([routes.missing, routes.twice, routes.dealer.length + routes.heldback.length + routes.own.length + routes.unclassified.length], "pieces of a roll kind in no route, in two, and how many the routes hold of all (B9212)").toEqual([[], [], rollRows.length]);

@@ -58,9 +58,12 @@ export type RouteRow = {
  * get to spend both"): a stack is held on past its limit only while the roll of its break is still the player's to
  * let go. Counted on every tick it was read held at or past `bound`: `past` those ticks; `pastHeld` its roll was in
  * a hand of the player's; `pastFall` its roll was let go and not lying yet; `pastFree` neither (its roll lay at rest
- * in no hand, was handed over, or is gone): the hold had no cause on that tick.
+ * in no hand, was handed over, or is gone): the hold had no cause on that tick; `pastFreeAt` the last such tick.
+ * ONE such tick is the rule's own: the tick the roll came to rest, read after the step; the table reads the roll
+ * lying on its next tick and stamps all six anew on it. So one is passed only as the hold's LAST tick with the
+ * later sending on the very next tick; any other, or a second, is a fault.
  */
-export type Held = { broke: number; ticks: number; missed?: number; missedMm?: number; owner?: string | null; unheld?: number; onWay?: number; bound?: number; from?: number; to?: number; out?: number; seen?: number; past?: number; pastHeld?: number; pastFall?: number; pastFree?: number; after?: HeldAfter };
+export type Held = { broke: number; ticks: number; missed?: number; missedMm?: number; owner?: string | null; unheld?: number; onWay?: number; bound?: number; from?: number; to?: number; out?: number; seen?: number; past?: number; pastHeld?: number; pastFall?: number; pastFree?: number; pastFreeAt?: number; after?: HeldAfter };
 /**
  * What a stack of the change did when the table's hold on it ended and no later sending took it (the lead's B8982:
  * "report explicitly what a holder sees if he outwaits it"; his mail of 3:43 PM, Dec 16: "test late releases after
@@ -149,6 +152,7 @@ export const heldBackLacks = <R extends RouteRow>(r: R, rows: readonly R[], deal
     else if (typeof h.to === "number" && h.to >= h.bound) {
       if (typeof h.past !== "number" || typeof h.pastFree !== "number") out.push(`held back to tick ${h.to}, at or past its limit ${h.bound}`);
       else if (h.past !== h.to - h.bound + 1 || (h.pastHeld ?? 0) + (h.pastFall ?? 0) + h.pastFree !== h.past) out.push(`held back to tick ${h.to}, at or past its limit ${h.bound}: its roll was read on ${(h.pastHeld ?? 0) + (h.pastFall ?? 0) + h.pastFree} of those ${h.to - h.bound + 1} ticks (counted ${h.past})`);
+      else if (h.pastFree === 1 && h.pastFreeAt === h.to && rows.some((x) => x.id === r.id && x.sent === h.to! + 1 && x.again?.broke === h.broke)) { /* the tick the roll came to rest: stamped anew on the next */ }
       else if (h.pastFree > 0) out.push(`held back to tick ${h.to}, past its limit ${h.bound}, on ${h.pastFree} of ${h.past} ticks with its roll in no hand of the player's and not falling`);
     }
     // THE HOLD ENDED WITH NO LATER SENDING (the holder outwaited it): what the stack did then is named. Never a pass.
