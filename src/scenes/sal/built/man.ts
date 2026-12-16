@@ -33,7 +33,7 @@ import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
 import { backHoldAt } from "./back";
-import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
+import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
 import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
@@ -1140,19 +1140,65 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
   const _drHold = new THREE.Vector3(), _drWrist = new THREE.Vector3(), _drA = new THREE.Vector3(), _drB = new THREE.Vector3();
   const _drWas = new THREE.Quaternion(), _drWant = new THREE.Quaternion(), _drStep = new THREE.Quaternion(), _drPart = new THREE.Quaternion();
-  /** Where his left hold and hand stood before the deal, in his own frame: read in a draw's mix, used by the same draw. */
-  const dealFromHold = new THREE.Vector3(), dealFromTurn = new THREE.Quaternion();
+  /**
+   * Where his left hold and hand stood before the deal, in his own frame: read in a draw's mix, used by the same
+   * draw. The hold is kept from his chest's place (`dealFromChest`), both before the turn and the rise laid on
+   * his chest on top; `chestYawOn` and `chestRiseOn` are what this draw laid on it.
+   */
+  const dealFromHold = new THREE.Vector3(), dealFromTurn = new THREE.Quaternion(), dealFromChest = new THREE.Vector3();
+  let chestYawOn = 0;
+  let chestRiseOn = 0;
   const _drQU = new THREE.Quaternion(), _drQF = new THREE.Quaternion(), _drQH = new THREE.Quaternion();
-  const _drNU = new THREE.Quaternion(), _drNF = new THREE.Quaternion(), _drNH = new THREE.Quaternion();
+  const _drNU = new THREE.Quaternion(), _drNF = new THREE.Quaternion(), _drNH = new THREE.Quaternion(), _drNC = new THREE.Quaternion();
   /** His left arm's own turns where it stood before the deal (`readDealFrom`). */
   const dealFromQU = new THREE.Quaternion(), dealFromQF = new THREE.Quaternion(), dealFromQH = new THREE.Quaternion();
   const _drC = new THREE.Vector3(), _drTryHold = new THREE.Vector3(), _drTryWrist = new THREE.Vector3();
+  const _dcS = new THREE.Vector3(), _dcC = new THREE.Vector3(), _dcE = new THREE.Vector3(), _dcW = new THREE.Vector3(), _dcT = new THREE.Vector3();
+  const _dcQ = new THREE.Quaternion(), _dcParent = new THREE.Quaternion(), _dcNow = new THREE.Quaternion();
+  /** His left collar bone as this draw posed it, before the deal's hand turned it (`dealCollar`). */
+  const dealCollarWas = new THREE.Quaternion();
+  /**
+   * His left collar bone for the deck (./dealride.ts, `dealCollarTurn`): from where this draw posed it
+   * (`dealCollarWas`) it turns toward `wrist`, the place his wrist is wanted at, by the least that brings it into
+   * his arm's reach. Where his arm reaches it as he stands, the collar bone stays as posed.
+   */
+  const dealCollar = (wrist: THREE.Vector3): void => {
+    const { upper, fore, hand } = reachArms[0]!;
+    const collar = upper?.parent;
+    if (!upper || !fore || !hand || !collar || !collar.parent) return;
+    collar.quaternion.copy(dealCollarWas);
+    collar.updateWorldMatrix(true, true);
+    upper.getWorldPosition(_dcS);
+    fore.getWorldPosition(_dcE);
+    hand.getWorldPosition(_dcW);
+    collar.getWorldPosition(_dcC);
+    // As `reachWrist` has it: his arm goes no straighter than 0.996 of its length.
+    const reach = (_dcS.distanceTo(_dcE) + _dcE.distanceTo(_dcW)) * 0.996 - 1e-5;
+    _dcS.sub(_dcC);
+    _dcT.subVectors(wrist, _dcC);
+    const collarM = _dcS.length();
+    const farM = _dcT.length();
+    if (collarM < 1e-6 || farM < 1e-6) return;
+    const between = Math.acos(Math.max(-1, Math.min(1, _dcS.dot(_dcT) / (collarM * farM))));
+    const turn = dealCollarTurn(collarM, farM, between, reach);
+    if (!(turn > 0)) return;
+    _dcE.crossVectors(_dcS, _dcT);
+    if (_dcE.lengthSq() < 1e-14) return;
+    _dcQ.setFromAxisAngle(_dcE.normalize(), turn);
+    collar.parent.getWorldQuaternion(_dcParent);
+    collar.getWorldQuaternion(_dcNow);
+    collar.quaternion.copy(_dcParent.invert()).multiply(_dcQ).multiply(_dcNow);
+    collar.updateWorldMatrix(false, true);
+  };
   /** Reads his left hold and his left hand's turn as he is posed now, in his own frame. */
   const readDealFrom = (): void => {
     const hand = reachArms[0]!.hand;
     if (!hand) return;
     root.updateMatrixWorld(true);
-    root.worldToLocal(body.holds.L.getWorldPosition(dealFromHold));
+    // His chest is turned and raised on top after this read (`yawOnTop`, `riseOnTop`) and his arm goes with it:
+    // his hold is kept from his chest's own place, so `dealFromAt` can lay the same turn and rise on it.
+    root.worldToLocal(chest.getWorldPosition(dealFromChest));
+    root.worldToLocal(body.holds.L.getWorldPosition(dealFromHold)).sub(dealFromChest);
     root.getWorldQuaternion(dealFromTurn).invert().multiply(hand.getWorldQuaternion(_drWas));
     const arm = reachArms[0]!;
     if (arm.upper) dealFromQU.copy(arm.upper.quaternion);
@@ -1173,10 +1219,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     hand.getWorldPosition(_drWrist);
     hand.getWorldQuaternion(_drWas);
     _drA.subVectors(_drHold, _drWrist).applyQuaternion(_drWant.copy(_drWas).invert());
-    _drHold.copy(dealFromHold).lerp(keys.hold[keys.still]!, gone);
+    // Where it stood as he was drawn: about his chest's place by the turn laid on his chest, up by its rise.
+    _drPart.setFromAxisAngle(UP, chestYawOn);
+    _drHold.copy(dealFromHold).applyQuaternion(_drPart).add(dealFromChest).addScaledVector(UP, chestRiseOn).lerp(keys.hold[keys.still]!, gone);
     root.localToWorld(_drHold);
-    root.getWorldQuaternion(_drWant).multiply(_drStep.copy(dealFromTurn).slerp(keys.turn[keys.still]!, gone));
+    root.getWorldQuaternion(_drWant).multiply(_drStep.copy(_drPart).multiply(dealFromTurn).slerp(keys.turn[keys.still]!, gone));
     _drWrist.copy(_drHold).sub(_drA.applyQuaternion(_drWant));
+    dealCollar(_drWrist);
     reachWrist(arm, _drWrist);
     hand.quaternion.copy(hand.parent.getWorldQuaternion(_drStep).invert()).multiply(_drWant);
     root.updateMatrixWorld(true);
@@ -1215,6 +1264,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       upper.quaternion.multiply(partTurn(keys.upper[step]!, keys.upper[next]!, share));
       fore.quaternion.multiply(partTurn(keys.fore[step]!, keys.fore[next]!, share));
     }
+    dealCollar(_drWrist);
     reachWrist(arm, _drWrist);
     hand.quaternion.copy(hand.parent.getWorldQuaternion(_drStep).invert()).multiply(_drWant);
     root.updateMatrixWorld(true);
@@ -2833,6 +2883,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     order.push("shoulders");
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look);
     order.push("breath");
+    chestYawOn = face.shoulders.yaw + takeYaw;
+    chestRiseOn = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look;
     if (stepRead && stepFace) {
       // The left hand's calls below read the face of his body's last step: its shapes on his head and its breath on
       // his chest. The yaw on his chest is the live one, so the clearings are solved where his chest turns to.
@@ -2844,6 +2896,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const riseLive = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look;
       const riseStep = BREATH_M * Math.max(-2, Math.min(2, stepFace.breath.chest * stepFace.breath.depth)) * look;
       riseOnTop(chest, Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive);
+      chestRiseOn = Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive;
       applyFace(head, stepFace);
     }
     const mayPlayLine = !play && !servePlan && !carryingCutSip && !cutSipEase && !inHandNow;
@@ -3288,6 +3341,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (dealKeys && !servePlan && !fineStep && !carryingCutSip && !cutSipEase && now.as === "PLAYS" && !now.stroke && now.name === rawNow.name) {
       const gone = dealReachShare(now.step, dealKeys.still);
       const arm = reachArms[0]!;
+      const collar = arm.upper?.parent ?? null;
+      if (collar) dealCollarWas.copy(collar.quaternion);
       // THE EMPTY REACH, before the lift. The straight way is walked whole here on every draw of the reach,
       // from the state and the tick alone: from his arm as it stood before the deal (`dealFromQU` and its two),
       // step after step to the pick's place, the guards of his standing glass and of the felt run on every
@@ -3321,12 +3376,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             _drNU.copy(arm.upper.quaternion);
             _drNF.copy(arm.fore.quaternion);
             _drNH.copy(arm.hand.quaternion);
+            if (collar) _drNC.copy(collar.quaternion);
           }
         }
         // This step's own arm of the way, or the arm this draw had.
         arm.upper.quaternion.copy(straightWay ? _drNU : _drQU);
         arm.fore.quaternion.copy(straightWay ? _drNF : _drQF);
         arm.hand.quaternion.copy(straightWay ? _drNH : _drQH);
+        if (collar) collar.quaternion.copy(straightWay ? _drNC : dealCollarWas);
         root.updateMatrixWorld(true);
       }
       if (!straightWay) {

@@ -30,11 +30,13 @@
 //      than is gone over) lifts nothing;
 //   9. on its way up to the hand no card comes down, and on its way down none goes up (the lead's B832 (1)):
 //      Vince's five and his glass, Donnie's five and the pile, and a glass that stands by the hand.
-//  13. Sal's five cards with his hand where the drawer had it on three ticks of the night of seed 2 on which
+//  13. Sal's five cards with his hand where the drawer had it on four ticks of the night of seed 2 on which
 //      a card of his was in his glass on its way (MEASURED on 91d7820b: 12 and 11 card-ticks in the night, to
 //      8.35 mm): no card is over 1 mm in his glass at any of 36 places; a tick's step is 58 mm at the most;
 //      on the way up none comes down.
 //   Row 6 reads the cards of row 7 too, as drawn, on to tick 27,000 (Vince's first fold with his glass standing).
+//   Row 6 asks Sal's and Donnie's cards on a way against their own glass too (the lead's B8598, Dec 16, 2026:
+//   until then they were printed and not asked, and one of Sal's was 1.7 mm in his glass at tick 26232).
 // Ticks and places are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset
 // (Headset: UNKNOWN).
 import { dirname, join } from "node:path";
@@ -53,7 +55,7 @@ import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
 import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
-import { fanWayPose, rideWayPose, rowCardPose, wayFromOf } from "../src/scenes/table/cards";
+import { FAN_OVER, fanWayPose, rideWayPose, rowCardPose, wayFromOf } from "../src/scenes/table/cards";
 import { kindOf, qAxis, qMul, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { TABLE, placeOf } from "../src/scenes/table/layout";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
@@ -146,6 +148,11 @@ const VINCE_HAND: Vec3 = [-0.608, 0.861, -0.117];
  * MEASURED on 91d7820b, the night of seed 2, rough, the three men built, on three ticks on which a card of
  * his was drawn in his glass on its way: 6086 (4.81 mm), 11984 (1.31 mm), 12264 (3.43 mm). The turns are the
  * same on the three.
+ * The fourth (the lead's B8598, Dec 16, 2026): MEASURED on 60f96dceacf8, the same night, tick 26232, his fan
+ * four ticks on its way down as his left hand sets off for his glass (sip), the tick his body steps (his hold
+ * 8 mm lower than the tick before). The way of his slot 4 (card.17) laid over his glass was longer than the
+ * 504 mm a hand's nine steps allow (the straight way 497.0 mm), 0.6871 of the height was taken and the card
+ * was drawn 1.70 mm in his glass. Same turns.
  */
 const SAL_TURNS: Quat[] = [
   [0.04812, 0.77197, -0.58091, -0.25356],
@@ -158,6 +165,7 @@ const SAL_HANDS: { tick: number; p: Vec3[] }[] = [
   { tick: 6086, p: [[0.3505, 0.90801, -0.56101], [0.33679, 0.91239, -0.55685], [0.32228, 0.914, -0.55347], [0.30754, 0.91278, -0.55103], [0.29316, 0.90878, -0.54963]] },
   { tick: 11984, p: [[0.31728, 0.90294, -0.49459], [0.30356, 0.90733, -0.49044], [0.28905, 0.90893, -0.48706], [0.27432, 0.90771, -0.48461], [0.25994, 0.90371, -0.48322]] },
   { tick: 12264, p: [[0.3426, 0.90131, -0.55177], [0.32889, 0.9057, -0.54761], [0.31437, 0.90731, -0.54423], [0.29964, 0.90608, -0.54179], [0.28526, 0.90208, -0.54039]] },
+  { tick: 26232, p: [[0.36471, 0.8986, -0.54242], [0.35099, 0.90299, -0.53826], [0.33648, 0.9046, -0.53489], [0.32174, 0.90337, -0.53244], [0.30737, 0.89937, -0.53104]] },
 ];
 const vinceGlass = (): Thing => {
   const at = placeOf("glass.Vince").at;
@@ -225,13 +233,22 @@ describe("a man's card between his row and his hand goes over what stands on its
     let most = 0;
     let mostAt = "";
     let lifted = 0;
+    // The places of the sweep whose straight way is as long as a hand's nine steps allow, or longer: nothing
+    // can be gone over there, and the way is the straight one.
+    let tooLong = 0;
+    const tooLongLifted: string[] = [];
     for (const share of [1 / 3, 2 / 3]) {
       let was: Vec3 | null = null;
       for (let mm = -400; mm <= 250; mm++) {
         const hand: Vec3 = [VINCE_HAND[0], VINCE_HAND[1], mm / 1000];
         const inHand = inHandOf(row, hand, 27);
         const p = fanWayPose(row, inHand, share, inHand.p, false, things).p;
-        if (p[1] - (row.p[1] + (inHand.p[1] - row.p[1]) * share) > 0.001) lifted += 1;
+        const lift = p[1] - (row.p[1] + (inHand.p[1] - row.p[1]) * share);
+        if (lift > 0.001) lifted += 1;
+        if (far(inHand.p, row.p) >= FAN_OVER.stepM * WAY_STEPS) {
+          tooLong += 1;
+          if (Math.abs(lift) > 1e-9) tooLongLifted.push(`the hand at z ${mm} mm, the card ${share.toFixed(2)} up: ${(lift * 1000).toFixed(3)} mm`);
+        }
         if (was) {
           const d = far(p, was);
           if (d > most) {
@@ -242,9 +259,19 @@ describe("a man's card between his row and his hand goes over what stands on its
         was = p;
       }
     }
-    console.log(`MEASURED the hand taken from z -400 to 250 mm, 1 mm at a time, the card a third and two thirds up: the most the card goes for 1 mm of the hand ${(most * 1000).toFixed(2)} mm (${mostAt}); places with the card lifted over 1 mm: ${lifted} of 1302`);
+    console.log(`MEASURED the hand taken from z -400 to 250 mm, 1 mm at a time, the card a third and two thirds up: the most the card goes for 1 mm of the hand ${(most * 1000).toFixed(2)} mm (${mostAt}); places with the card lifted over 1 mm: ${lifted} of 1302; places whose straight way is too long for the hand's nine steps: ${tooLong}, lifted ${tooLongLifted.length}`);
     expect(lifted, "the sweep takes the way on to the glass and off it").toBeGreaterThan(50);
-    expect(lifted).toBeLessThan(1250);
+    // Off it: the 34 places whose straight way is too long, each asked to be on the straight way exactly.
+    expect(tooLong, "places of the sweep whose straight way is too long to go over anything").toBe(34);
+    expect(tooLongLifted, "places whose straight way is too long, and the card is not on it").toEqual([]);
+    // The count is held at what was MEASURED after the way was drawn tight (the lead's B8657, Dec 16, 2026): 1259.
+    // Until then the line was "under 1250", and 1210 were lifted. The 49 more are the hand at z 182 to 231 mm
+    // with the card a third or two thirds up: Vince's glass stands on those ways, the straight way is 470 to
+    // 502 mm of the 504 a hand's nine steps allow, and the way laid over the glass was so much too long that
+    // under 1 mm of its lift was left at the place read. Drawn tight it keeps more of it. It does not clear the
+    // glass there yet: MEASURED on 43 of those 49 ways a card is over 1 mm in his glass at some place of the
+    // way, to 6.0 mm (before, the same 43, to 6.7 mm): a way that long has no room for a lift of 53 mm.
+    expect(lifted).toBeLessThanOrEqual(1259);
     expect(most, `the most a card goes for 1 mm of the hand, metres: ${mostAt}`).toBeLessThanOrEqual(0.004);
   });
 
@@ -485,7 +512,7 @@ describe("a man's card between his row and his hand goes over what stands on its
     expect(steps, "steps of a tick over 58 mm").toEqual([]);
   });
 
-  it("13. Sal's five cards and his glass, his hand where it was drawn on three ticks: none is in it on the way, a tick's step is 58 mm at the most, on the way up none comes down", () => {
+  it("13. Sal's five cards and his glass, his hand where it was drawn on four ticks: none is in it on the way, a tick's step is 58 mm at the most, on the way up none comes down", () => {
     const at = placeOf("glass.Sal").at;
     const glass = standing("glass.Sal", "glass", at[0], at[1]);
     const before: string[] = [];
@@ -594,6 +621,8 @@ describe("as drawn with the three men built: a card between row and hand is in n
       const inside: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
       const deepest: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
       const at: string[] = [];
+      // Sal's and Donnie's cards on a way between row and hand that are in their man's own glass (B8598: asked, not only printed).
+      const others: string[] = [];
       // The cards that left a man's hand on a path with some of their way from it still on them (cards.ts, wayFromOf).
       const rides: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
       const ridesIn: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
@@ -642,6 +671,7 @@ describe("as drawn with the three men built: a card between row and hand is in n
           if (deep > INSIDE_M) {
             inside[seat]! += 1;
             if (seat === "Vince" && at.length < 8) at.push(`${t.id} at tick ${world.tick}: ${(deep * 1000).toFixed(1)} mm`);
+            if (seat !== "Vince" && others.length < 8) others.push(`${seat}'s ${t.id} at tick ${world.tick}: ${(deep * 1000).toFixed(1)} mm`);
           }
           if (deep > deepest[seat]!) deepest[seat] = deep;
         }
@@ -658,6 +688,10 @@ describe("as drawn with the three men built: a card between row and hand is in n
       expect(ridesIn.Vince).toBe(0);
       expect(at, "Vince's cards in his glass on their way").toEqual([]);
       expect(inside.Vince).toBe(0);
+      expect(ways.Sal, "card-ticks of Sal's cards on a way that were read").toBeGreaterThan(1000);
+      expect(ways.Donnie, "card-ticks of Donnie's cards on a way that were read").toBeGreaterThan(400);
+      expect(others, "Sal's and Donnie's cards in their own glass on their way between row and hand").toEqual([]);
+      expect([inside.Sal, inside.Donnie]).toEqual([0, 0]);
     } finally {
       scene.dispose();
     }

@@ -118,6 +118,7 @@ const pageConfig = (): Plugin => ({
 const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headset.b8649.test.ts",
+  "tests/engine.headset.b8662.test.ts",
   "tests/engine.headsetgrade.test.ts",
   "tests/faces.downward-head-cap.test.ts",
   "tests/faces.viewer-loading.browser.test.ts",

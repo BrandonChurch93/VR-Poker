@@ -260,6 +260,17 @@ const broughtToHead = (shape: Pick<ThingShape, "kind">): boolean => isBrought(sh
  */
 /** The blow of a held roll on the rail (struckOnRail, below): lifted `upM` in `upS`, down in `downTicks` gaining speed, its underside `overM` over the rail's top, back in `backS`; the roll at least `inM` inside the leather's two edges. */
 export const STRIKE = { upM: 0.09, upS: 0.15, downTicks: 8, overM: 0.001, backS: 0.15, inM: 0.012 } as const;
+/**
+ * THE AIMED THING AND THE FLAME (the lead's B8591: "get the spray past the flame. Preserve wrist spacing and actual
+ * contact"). The shop hears a spray through the flame when the can's middle is within its FLAME_REACH_M (0.15 m,
+ * src/shop/hears.ts) of the lit lighter held in the other hand. MEASURED before this, mouse and keys only: the can
+ * on its arm 0.38 m out and the lighter brought before it by Tab, the two came to 0.198 m with the wrists 0.221 m
+ * apart, and no fire. Here the can is held `behindM` behind the lighter's middle on the line to the place pointed
+ * at, or round it by one of `roundDeg` to the side of the hand that holds it, lowered by one of `dropM`; a place
+ * is taken only where the two middles are within `mostM`, the wrist is on the arm and it stands APART_M and
+ * `clearM` more from the other wrist. With none the can is held as it was and nothing burns.
+ */
+export const FLAME = { behindM: 0.12, mostM: 0.14, clearM: 0.01, roundDeg: [0, 30, 60, 90, 120, -30, -60], dropM: [0, 0.04] } as const;
 /** The things that are struck on the rail by T. */
 export const STRUCK_KINDS: readonly string[] = ["quarters"];
 export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter", "glass"];
@@ -759,10 +770,38 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // port has none) through the place, its up as near the room's as that leaves it. Twice: the nozzle moves with the turn.
     const end = port.aimOf?.(world, shape.id) ?? null;
     const own = end ? qFacing(scale(norm(end.along), -1), [0, -1, 0]) : ([0, 0, 0, 1] as Quat);
-    let inRoom = qMul(qFacing(scale(norm(sub(to, at)), -1), [0, -1, 0]), qConj(own));
-    if (end) inRoom = qMul(qFacing(scale(norm(sub(to, add(at, rot(inRoom, end.from)))), -1), [0, -1, 0]), qConj(own));
-    const q = tidyQ(qMul(inRoom, qConj(turned)));
-    return { p: tidy3(onArm(side, sub(at, rot(q, inHand)))), q };
+    /** The wrist (not yet put on the arm) and its turn with the thing's middle at `mid`, its nozzle at the place. */
+    const heldAt = (mid: Vec3): { p: Vec3; q: Quat } => {
+      let inRoom = qMul(qFacing(scale(norm(sub(to, mid)), -1), [0, -1, 0]), qConj(own));
+      if (end) inRoom = qMul(qFacing(scale(norm(sub(to, add(mid, rot(inRoom, end.from)))), -1), [0, -1, 0]), qConj(own));
+      const q = tidyQ(qMul(inRoom, qConj(turned)));
+      return { p: sub(mid, rot(q, inHand)), q };
+    };
+    // BEHIND THE FLAME (FLAME): the lit lighter in his other hand, the spray can (and no other aimed thing: the
+    // lead's B8673) is held on the far side of it from
+    // the place, so that what leaves the nozzle passes the flame; only where its wrist is on the arm and
+    // APART_M and more from the other wrist. With no such place it is held as it was.
+    const o = s[other(side)];
+    const lit = o.holds !== null && (world as { shop?: { lighterLit?: boolean } }).shop?.lighterLit === true ? held(world, o) : null;
+    if (lit && lit.kind === "lighter" && shape.kind === "hairspray" && dist(to, lit.p) > FLAME.behindM) {
+      const u = norm(sub(to, lit.p));
+      // the ways tried: straight behind the flame first, then round it to the side of the hand that holds the thing, and under
+      const round = side === "left" ? 1 : -1;
+      for (const turn of FLAME.roundDeg) {
+        for (const drop of FLAME.dropM) {
+          const c = Math.cos((turn * round * Math.PI) / 180);
+          const z = Math.sin((turn * round * Math.PI) / 180);
+          const d = norm([u[0] * c - u[2] * z, u[1], u[0] * z + u[2] * c]);
+          const mid: Vec3 = [lit.p[0] - d[0] * FLAME.behindM, Math.max(feltY + shape.halfHeight + 0.01, lit.p[1] - d[1] * FLAME.behindM - drop), lit.p[2] - d[2] * FLAME.behindM];
+          if (dist(mid, lit.p) > FLAME.mostM) continue;
+          const pose = heldAt(mid);
+          if (dist(pose.p, S) > ARM_FULL_M - 1e-6 || dist(pose.p, o.p) < APART_M + FLAME.clearM) continue;
+          return { p: tidy3(pose.p), q: pose.q };
+        }
+      }
+    }
+    const pose = heldAt(at);
+    return { p: tidy3(onArm(side, pose.p)), q: pose.q };
   };
   /** Is the thing in this hand one Sal served (SERVED). */
   const servedHeld = (world: Readonly<World>, h: Hand): ThingShape | null => {

@@ -185,6 +185,9 @@ describe("Sal's fan and the step of his show that lays it", () => {
       const flat = new Map<number, number>();
       const holdL = builtSalState().man!.body.holds.L as THREE.Object3D;
       const at = new THREE.Vector3();
+      // His left hold and his cards as drawn, tick by tick: the fan goes with the turn of his hand (below).
+      const holdAt = new Map<number, { p: THREE.Vector3; q: THREE.Quaternion }>();
+      const cardsAt = new Map<number, THREE.Vector3[]>();
       const s = await readShow(
         (world) => {
           world.men.Sal.actionUntil = world.men.Sal.actionSince + SHOW_STEPS * PER_STEP;
@@ -214,23 +217,68 @@ describe("Sal's fan and the step of his show that lays it", () => {
           });
           off.set(world.tick, worst);
           fromHold.set(world.tick, far);
+          holdAt.set(world.tick, { p: at.clone(), q: holdL.getWorldQuaternion(new THREE.Quaternion()).normalize() });
+          cardsAt.set(world.tick, cards.map((t) => new THREE.Vector3(...drawn(t.id).p)));
           flat.set(world.tick, row <= LIES_M && least > 0.99 ? 1 : 0);
         },
       );
       const step = s.began + LAY_STEP * PER_STEP;
       let worst = 0;
       let far = 0;
-      const notInHold: number[] = [];
+      // CHANGED CLAIM (the lead's B8503 and B8654, Dec 16, 2026). While they wait each card was held to be its
+      // card of the UPRIGHT fan at the place of his left hold (`salFanHoldAt`: the hold's place, not its turn), so
+      // the turn of his wrist was drawn on his hand and not on his cards. The fan goes with his hand's turn now
+      // (cards.ts, `salShowFanHoldAt`). What is held: on the tick his hand is shown it is that upright fan, as
+      // before; from then each card is where the turn his hold has made since carries it, worked here from his
+      // hold and the cards as they were drawn on that tick: on every tick his hold has stood a step's ticks less
+      // one (the turn of one of his steps is taken over the ticks of the step) to the same 0.01 mm; on every
+      // other tick no further behind than the turn of that step alone took its place round his hold (the hold's
+      // own way is taken at once), and on each tick his hold stands no further behind than on the tick before.
+      const notUpright = off.get(s.shownAt)!;
+      expect(notUpright, "on the tick his hand is shown a card is its card of the upright fan at his left hold, metres").toBeLessThan(1e-5);
+      const shown = { hold: holdAt.get(s.shownAt)!, cards: cardsAt.get(s.shownAt)! };
+      const turnOf = (a: THREE.Quaternion, b: THREE.Quaternion): number => {
+        const d = a.clone().invert().multiply(b);
+        return 2 * Math.atan2(Math.hypot(d.x, d.y, d.z), Math.abs(d.w));
+      };
+      const notInHold: string[] = [];
+      const behind: string[] = [];
+      let stood = 0, stands = 0, turned = 0, upright = 0, lag = 0;
+      let turnWent = 0, fromWas = 0;
       for (let t = s.shownAt + 1; t <= step - FAN_WAY_TICKS; t++) {
-        worst = Math.max(worst, off.get(t)!);
+        const hold = holdAt.get(t)!;
+        const before = holdAt.get(t - 1)!;
+        stood = hold.p.distanceTo(before.p) < 5e-5 && turnOf(before.q, hold.q) < 2e-4 ? stood + 1 : 0;
+        const since = hold.q.clone().multiply(shown.hold.q.clone().invert());
+        const want = shown.cards.map((c) => c.clone().sub(shown.hold.p).applyQuaternion(since).add(hold.p));
+        const here = cardsAt.get(t)!;
+        const from = Math.max(...here.map((c, n) => c.distanceTo(want[n]!)));
+        if (stood === 0) {
+          // The turn of this step alone: each card's place by the turn his hold had made a tick ago, at his hold of now.
+          const sinceBefore = before.q.clone().multiply(shown.hold.q.clone().invert());
+          turnWent = Math.max(...shown.cards.map((c, n) => c.clone().sub(shown.hold.p).applyQuaternion(sinceBefore).add(hold.p).distanceTo(want[n]!)));
+        }
+        worst = stood >= PER_STEP - 1 ? Math.max(worst, from) : worst;
+        lag = Math.max(lag, from);
         far = Math.max(far, fromHold.get(t)!);
-        if (!(off.get(t)! < 1e-5)) notInHold.push(t);
+        upright = Math.max(upright, off.get(t)!);
+        turned = Math.max(turned, (turnOf(shown.hold.q, hold.q) * 180) / Math.PI);
+        if (stood >= PER_STEP - 1) {
+          stands += 1;
+          if (!(from < 1e-5)) notInHold.push(`${t}: ${(from * 1000).toFixed(3)} mm`);
+        }
+        if (!(from <= turnWent + 1e-6)) behind.push(`${t}: ${(from * 1000).toFixed(2)} mm behind, the turn of the step took the place ${(turnWent * 1000).toFixed(2)} mm`);
+        if (stood >= 1 && !(from <= fromWas + 1e-6)) behind.push(`${t}: ${(from * 1000).toFixed(2)} mm behind with his hold standing, ${(fromWas * 1000).toFixed(2)} mm the tick before`);
+        fromWas = from;
       }
-      expect(notInHold, "ticks of the wait on which a card is not drawn as its card of the fan at his left hold").toEqual([]);
+      expect(notInHold, "ticks of the wait his hold has stood on which a card is not drawn where his hold's turn carries it").toEqual([]);
+      expect(behind, "ticks of the wait on which a card is further behind than the turn of the step took its place, or falls further behind while his hold stands").toEqual([]);
+      expect(stands, "ticks of the wait on which his hold has stood").toBeGreaterThanOrEqual(12);
+      expect(turned, "the most his hold is turned from the showing while they wait, degrees: the turn of his wrist is in this").toBeGreaterThan(90);
       expect(far, "a card's middle from his left hold while they wait, metres").toBeLessThan(0.15);
       expect([flat.get(step - 1), flat.get(step)], "drawn flat in his row on the tick before the step's and on it").toEqual([1, 1]);
       expect(flat.get(step - 2), "and still on its way two ticks before").toBe(0);
-      console.log(`MEASURED Sal built (rough), drawn: ${step - FAN_WAY_TICKS - s.shownAt} ticks of the wait, each card within ${(worst * 1000).toFixed(4)} mm of its place in the fan at his left hold, at most ${(far * 1000).toFixed(1)} mm from the hold; drawn flat in his row from +${step - 1 - s.shownAt}`);
+      console.log(`MEASURED Sal built (rough), drawn: ${step - FAN_WAY_TICKS - s.shownAt} ticks of the wait; on the tick of the showing each card ${(notUpright * 1000).toFixed(4)} mm from its place in the upright fan at his left hold; on the ${stands} ticks his hold has stood ${PER_STEP - 1} ticks or more each card within ${(worst * 1000).toFixed(4)} mm of where the turn of his hold since the showing carries it (his hold turned ${turned.toFixed(1)} degrees at the most; a card ${(upright * 1000).toFixed(1)} mm at the most from where the upright fan had it); on the other ticks ${(lag * 1000).toFixed(1)} mm behind at the most; at most ${(far * 1000).toFixed(1)} mm from the hold; drawn flat in his row from +${step - 1 - s.shownAt}`);
     } finally {
       sal.dispose?.();
     }
