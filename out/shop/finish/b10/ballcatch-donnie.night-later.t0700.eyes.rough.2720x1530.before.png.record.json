@@ -1,0 +1,52 @@
+{
+  "made": "Dec 15, 2026, 4:37 PM MT",
+  "agent": "lead",
+  "commit": "9f2db12a+changes",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still by the free camera of capture (setCamera): from the seat's eye place 0,1.2,0.9 aimed at 0.6,0.9,0, the head turned down to the floor by the chair; NOT the player's head of the take ; BEFORE: drawn from the tree of agent/shop-offer-nine 9f2db12a (no catch: the ball bounces off him)",
+  "view": "eyes",
+  "frame": 350,
+  "tick": 700,
+  "preset": "night.later",
+  "script": {
+    "file": "out/shop/finish/b10/ballcatch-donnie.script.rows.json.gz",
+    "sha256OfTheUnpackedFile": "1ce7f13598b369ddf9f4b2b1c26b76d73c7c253540aeca879138c45376f11fd8",
+    "rows": 1141,
+    "what": "the recorded hand rows of one scripted night (startNight script, preset night.later, seed 1987; recorded in Node with silent lengths, replayed in the page with the list read): shop.buy:ball pressed at tick 30, the left hand takes the ball by the hands' own take and tosses it at Donnie by the hands' own toss (from tick 381); in the page's night the table says it hit Donnie on the step of tick 535, he has it from 536, says G3.08 from 736 to 990 and gives it back on 991 (world.shop.back)"
+  },
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "seatStill"
+  },
+  "diagnostic": "none",
+  "takeSha256": "0befa778bc91928d994596194dff032ebfec4f650b149aebefb15191b64950d3",
+  "framesDrawnBefore": [],
+  "stats": {
+    "calls": 75,
+    "triangles": 162076,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 69,
+    "textures": 118,
+    "programs": 54,
+    "perSample": {
+      "calls": 73,
+      "triangles": 162072
+    }
+  },
+  "standIns": []
+}

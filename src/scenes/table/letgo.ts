@@ -2216,11 +2216,22 @@ export const sendTo = (things: ThingsSlice, t: Thing, asked: Flat, q: Quat, head
       const top = g.p[1] + halfOf(g);
       if (top <= most) continue;
       const reach = radiusOf(g) + r + LET_GO.standClearM;
-      for (let i = 1; i < legs.length; i++) {
-        if (farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) >= reach) continue;
-        most = top;
-        break;
+      let near = false;
+      for (let i = 1; i < legs.length && !near; i++) near = farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) < reach;
+      // A LONG THING IS NOT ITS ROUND (Dec 15, 2026). `radiusOf` is half a thing's SHORTER side: a banded stack
+      // (134 by 63 mm) was read as a round of 31.5 mm, so a way that passed its long end was not lifted over it.
+      // MEASURED (tests/table.namedplace, a stack sent to (0.25, -0.02) with Donnie's piles off his resting
+      // hand): it went level 30 mm over the felt through the two top stacks of his pile of eight, 12 and 18 mm
+      // under their tops, on two ticks. So a thing longer than its round is read by its outline as it lies.
+      if (!near && kindOf(g.kind).shape !== "disc") {
+        const poly = keptOutlineOf(g).b.poly;
+        for (let i = 1; i < legs.length && !near; i++) {
+          const a = legs[i - 1]!;
+          const b = legs[i]!;
+          near = gapBetween(poly, [[a[0], a[1]], [b[0], b[1]], [b[0] + 1e-7, b[1] + 1e-7]]) - r < LET_GO.standClearM;
+        }
       }
+      if (near) most = top;
     }
     let high = Math.max(sy, most + half + LET_GO.liftClearM, endY);
     // A man's drawn head on the level stretch (the lead's B3087 (4)): it goes over the head's top, as over a

@@ -292,8 +292,11 @@ describe("each of the eighteen things, bought, taken in the hand and thrown at V
   };
   // Met with the hands' 64e26756 (a scripted take of a thing that stands), on the join 0d0d8acf: the two rows passed
   // under their marks there (MEASURED Dec 7, 2026, 3:06 PM MT) and the marks are struck, the rows as they were.
+  // THE BALL (Dec 15, 2026): this toss reaches Vince within reach of a free hand of his, so he catches it
+  // (src/shop/ballback.ts; kit/addenda/001-shop-lines.md) and the shop raises use.ball.catch.vince where it raised
+  // use.ball.hit.vince before; the ball that bounces off a man is read at Sal (tests/shop.ballback.test.ts, row 7).
   const metWithTheHands: readonly [string, string][] = [
-    ["ball", "use.ball.hit.vince"],
+    ["ball", "use.ball.catch.vince"],
     ["camera", "hands.throw.vince"],
   ];
   it.each(metWithTheHands)("%s: the shop raises %s", isHeard);

@@ -8,7 +8,7 @@
 //   1. A bought dart in the air, going STICK.speedMps or faster, whose middle on this tick has gone through the
 //      FACE OF THE ROOM AS THE ROOM IS DRAWN (the dartboard's face, the back wall's, the left wall's:
 //      src/scenes/room, `places` and `shell`), no flatter than STICK.slantDeg off straight; or that the table says
-//      HIT a crate or the rail so; is ASKED OF THE TABLE on that tick: its id is said in world.shop.usedUp (the word
+//      HIT a crate or the rail so, or LANDED on one (thrown down into it); is ASKED OF THE TABLE on that tick: its id is said in world.shop.usedUp (the word
 //      the table reads for the launched rocket, src/scenes/table/bought.ts).
 //      WHY THE ROOM'S FACES AND NOT THE TABLE'S ROW "hit ... on wall": MEASURED Dec 15, 2026 (night.later, seed 1987,
 //      a dart from over the felt at 9 m/s): the table turns a thing back at ITS OWN box (src/scenes/table/layout.ts,
@@ -25,9 +25,10 @@
 //      and it is not asked again until it has come down (the back wall is 30 mm behind the board's face: MEASURED
 //      Dec 15, 2026, a dart thrown by the hand was named on two ticks running before this).
 //
-// SO, TODAY: the table takes a thing named in `usedUp` away only when its ORDER is in `gone` too (MEASURED by
-// reading src/scenes/table/bought.ts, stepBought). No dart sticks in the game until the table takes away a thing
-// that `usedUp` names by itself. tests/shop.stuck.test.ts plays the table's half by the test's own hand and says so.
+// THE TABLE'S HALF (the table's first builder, 519fbec2f8, Dec 15, 2026: src/scenes/table/bought.ts, stepBought): a
+// bought thing named in `usedUp` by itself, in no hand, is set away on that tick. With it a dart sticks in the game
+// (tests/shop.stuck.test.ts row (2) and tests/shop.catch.test.ts row (4) hold the real table to it; the rows that
+// say "the table's half played by the test's hand" play it themselves and stand on any table).
 //
 // NOT HERE: a stuck dart cannot be pulled out (it is no thing of the table's any more); a slow or glancing dart
 // bounces as before. A DART AT A MAN: see CATCH below (Sal and Vince catch it, Vince throws it into the bull). Every number is this builder's (Dec 15, 2026), the lead's to move.
@@ -370,9 +371,10 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
     const pose = stuckInRoom(from, t.p);
     if (pose) asks(t, pose, pose.on);
   }
-  // On a crate or the rail, by the table's own row (those solids are the table's, where they are drawn).
+  // On a crate or the rail, by the table's own row (those solids are the table's, where they are drawn): into a
+  // side ("hit") or down into the top ("landed": the table's word for a thing coming down on the rail or a crate).
   for (const row of rows) {
-    if (!row || row.what !== "hit" || (row.on !== "crate" && row.on !== "rail")) continue;
+    if (!row || (row.what !== "hit" && row.what !== "landed") || (row.on !== "crate" && row.on !== "rail")) continue;
     if (!(Number.isFinite(row.speed) && row.speed >= STICK.speedMps) || !finite3(row.at)) continue;
     const t = list.find((x) => x && x.id === row.id);
     if (!loose(t) || ask.includes(t.id)) continue;

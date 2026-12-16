@@ -8,8 +8,9 @@
 // The rows: eleven orders that left so, each by its seed, the plate read on the tick the order leaves, on each
 // tick of the 180, and 180 ticks on: in four of the ten nights (the head looking round), in two of the thirteen
 // (the head still) and in two of forty further seeds (one with the head still, one with it looking round); and
-// the orders the guard takes off, whose word stays TABLE'S FULL: seed 24's darts, seed 168's darts and seed 146's
-// darts (seed 122's hairspray until the table's 7bdb9d98, its quarters until the sound's 99c489f2; the lead's
+// the orders the guard takes off, whose word stays TABLE'S FULL: seed 24's darts, seed 168's darts and seed 163's
+// darts (seed 146's until the table's 616588a928; seed 122's hairspray until the table's 7bdb9d98, its quarters
+// until the sound's 99c489f2; the lead's
 // B2106 (2) and B2146 (3), Dec 6, 2026, and B4339, Dec 8, 2026). Seed 93 has a row of its own, which pins what that
 // night gives.
 //
@@ -150,6 +151,25 @@
 //     is full and has room on other ticks. No fault was found, and no file of the shop's is in that lay.
 //   The pins were made by `npx tsx tests/shop.nomoney.pins.tool.ts --write --seed 122=146 --accept 41,146`
 //   (--seed OLD=NEW plays seed NEW in the place seed OLD has in the file).
+//
+// THE TABLE'S PILES APART AND ITS EIGHTH PLACE (its 519fbec2f8 and 616588a928, Dec 15, 2026: the lists of places
+// in src/scenes/table/serve-places.json made again, a place appended last to four lists) moved three nights.
+// MEASURED by the shop's builder on the shop's merge with 616588a928 (47c7818b), each night played whole by the
+// tool; seeds 18, 41, 166, 1, 22, 6, 7, 24, 168 and the made night are as pinned, to the tick.
+//   seed 9 (the ten): the darts pressed on 15,331 make no order now (buy.short at the press: 0 dollars against
+//     20) and the peanuts pressed on 20,431 are served on 22,688. Two other orders leave for want of dollars, on
+//     one tick: the ball pressed on 21,031 and the quarters pressed on 21,331, on 24,559, 0 against 10 each,
+//     2,817 ticks after the last G1.02 (21,742). The row's case holds (two orders, the head looking round,
+//     inside the lockout) on other things; pinned anew.
+//   seed 146 (the guard): no order of the three leaves unserved in that night now (over on 17,036). The row's
+//     case, an order the guard takes off, is LOST in this seed. Seed 163 stands in its place: the guard takes the
+//     darts pressed on 6,931 off on 11,067 (TABLE'S FULL), the night's one unserved order to that tick. What seed
+//     146 alone held on a seed, the guard's take and a want of dollars on one tick, has no night of a seed in
+//     this file now; the made night at the foot of this file holds it (B2381 (2b)).
+//   seed 93: the comment at its row (one order leaves for want of dollars again; the row pins it).
+//   Other seeds played to look for the guard's case on this merge: 23 (the guard takes the lighter pressed on
+//     25,531 off on 30,124), 17, 48, 71, 88 and 198 (none unserved).
+//   The pins were made by `npx tsx tests/shop.nomoney.pins.tool.ts --write --seed 146=163 --accept 9,93,163`.
 //
 // BY EAR (the lead's rulings B1549, 3 and 4, and B1602, 2, Dec 6, 2026). G1.02, Sal's line for a Buy without the
 // money, is "plain" in script/moments.json: it is said again once its lockout (config.talk.lockoutSeconds, 9,000
@@ -312,15 +332,30 @@ describe("the eleven orders that left for want of dollars, by their seeds: the p
   // from a banded stack of bills in the pot against the 2.0 mm kept, so the darts lost that place. MEASURED here,
   // on the merge with 6a92fe0b: this night's three darts' orders (pressed on 931, 11,731 and 22,531) are served,
   // on 1,165, 14,234 and 24,905. The row pins that.
-  const S93 = pinsRaw.seed93 as { served: number; byTheGuard: number; lastTick: number; over: boolean; darts: { item: ShopItemId; pressed: number; served: number }[]; pressedOn26131: { item: ShopItemId; pressed: number; served: number }[] };
+  //
+  // PINNED ANEW A FOURTH TIME, the cause: the table's piles apart and its eighth place (its 519fbec2f8 and
+  // 616588a928, Dec 15, 2026; the lists of places in src/scenes/table/serve-places.json made again). MEASURED on the
+  // shop's merge with 616588a928: the night is the one it was on 051005be alone. It is over on 19,000 with 16 orders
+  // served and none taken off by the guard; the darts pressed on 931 and 11,731 are served; ONE order leaves
+  // unserved, for want of dollars: the hairspray pressed on 13,231, and its plate says NO MONEY for 180 ticks. The
+  // row pins what the night gives, so it reads that order and its plate again (the pins' `unserved`, made by the
+  // tool with --accept 93, never by hand); an order taken off by the guard, or a night not over, the tool refuses.
+  const S93 = pinsRaw.seed93 as { served: number; byTheGuard: number; lastTick: number; over: boolean; darts: { item: ShopItemId; pressed: number; served: number }[]; pressedOn26131: { item: ShopItemId; pressed: number; served: number }[]; unserved?: { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; by: "short" }[] };
+  const U93 = S93.unserved ?? [];
   const n = (v: number): string => v.toLocaleString("en-US");
   const and = (list: number[]): string => (list.length < 2 ? list.map(n).join("") : `${list.slice(0, -1).map(n).join(", ")} and ${n(list[list.length - 1])}`);
-  it(`seed 93 of the thirteen nights: the night is over on ${n(S93.lastTick)} with ${S93.served} orders served, none left unserved and none taken off by the guard; the darts pressed on ${and(S93.darts.map((o) => o.pressed))} are served on ${and(S93.darts.map((o) => o.served))}; ${S93.pressedOn26131.length === 0 ? "the press on 26,131 makes no order" : S93.pressedOn26131.map((o) => `the ${o.item} pressed on 26,131 is served on ${n(o.served)}`).join("; ")}`, () => {
+  it(`seed 93 of the thirteen nights: the night is over on ${n(S93.lastTick)} with ${S93.served} orders served, ${U93.length === 0 ? "none left unserved" : `${U93.map((o) => `the ${o.item} pressed on ${n(o.pressed)} left on ${n(o.left)} with ${o.dollars} dollars against ${o.price} under NO MONEY`).join("; ")}, no other left unserved`} and none taken off by the guard; the darts pressed on ${and(S93.darts.map((o) => o.pressed))} are served on ${and(S93.darts.map((o) => o.served))}; ${S93.pressedOn26131.length === 0 ? "the press on 26,131 makes no order" : S93.pressedOn26131.map((o) => `the ${o.item} pressed on 26,131 is served on ${n(o.served)}`).join("; ")}`, () => {
     expect(said, "list read").toMatch(/THE LIST READ/);
     const tally: Tally = { served: [], byTheGuard: -1, lastTick: -1, over: false };
     const got = playNight(93, false, 31706 + PLATE_TICKS + 2, undefined, PLATE_TICKS, tally);
     console.log(`MEASURED seed 93 of the thirteen nights to tick ${tally.lastTick} (over ${tally.over}): served ${tally.served.length}, the darts ${tally.served.filter((o) => o.item === "darts").map((o) => `pressed ${o.pressed} served ${o.served}`).join(", ") || "none"}, the lighter ${tally.served.filter((o) => o.item === "lighter").map((o) => `pressed ${o.pressed} served ${o.served}`).join(", ") || "none"}; left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}`).join(" | ") || "none"}; by the guard ${tally.byTheGuard}`);
-    expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by })), "orders that left unserved").toEqual([]);
+    expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by })), "orders that left unserved").toEqual(U93);
+    for (const o of got) {
+      expect(o.by, `${o.item}: how it left`).toBe("short");
+      expect(o.dollars, `${o.item}: his dollars under the price`).toBeLessThan(o.price);
+      expect([o.word, o.ticksSaid, o.after], `${o.item}: the plate from the tick it left`).toEqual(["NO MONEY", PLATE_TICKS, "BUY"]);
+      expect(o.apart, `${o.item}: ticks the engine's plate and the world's differ`).toBe(0);
+    }
     expect(tally.served.filter((o) => o.item === "darts"), "the darts' orders").toEqual(S93.darts);
     expect(tally.served.filter((o) => o.pressed === 26131), "the order pressed on 26,131").toEqual(S93.pressedOn26131);
     expect({ served: tally.served.length, byTheGuard: tally.byTheGuard, lastTick: tally.lastTick, over: tally.over }).toEqual({ served: S93.served, byTheGuard: 0, lastTick: S93.lastTick, over: true });
@@ -349,6 +384,9 @@ describe("the eleven orders that left for want of dollars, by their seeds: the p
   // With the table's serve list (7bdb9d98; the comment at the head of this file) the guard takes no order off in
   // seed 122, and seed 146 stands in its place: the guard takes the darts off on 17,276, and the ball and the
   // quarters leave for want of dollars on that one tick, each thing with its own word.
+  //
+  // With the table's eighth place (616588a928; the comment at the head of this file) no order leaves unserved in
+  // seed 146, and seed 163 stands in its place: the guard takes the darts pressed on 6,931 off on 11,067.
   const GUARD = pinsRaw.guard as { seed: number; left: { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; by: "short" | "guard"; settled?: "before" }[] }[];
   for (const night of GUARD) {
     const last = night.left[night.left.length - 1];
@@ -378,7 +416,7 @@ describe("the eleven orders that left for want of dollars, by their seeds: the p
 });
 
 // THE GUARD'S TAKE AND A WANT OF DOLLARS ON ONE TICK, ON TWO THINGS: A MADE NIGHT (the lead's B2381 (2b), (2c) and
-// (3), Dec 7, 2026). The case had no row on a seed until Dec 8, 2026, when seed 146 took seed 122's place among the guard's nights (the darts, the ball and the quarters on one tick, 17,276; the comment at the head of this file); it is held here as well, on a night of the test's own, the shop's
+// (3), Dec 7, 2026). The case had no row on a seed until Dec 8, 2026, when seed 146 took seed 122's place among the guard's nights (the darts, the ball and the quarters on one tick, 17,276; the comment at the head of this file), and has none again since the table's 616588a928 (Dec 15, 2026: seed 163 in seed 146's place holds the guard's take alone); it is held here, on a night of the test's own, the shop's
 // engine and the table's serve with no game: seven single things are bought and stand in the room (the cap is
 // eight), the table lets none of them go, and then the darts (three things, no room) and the ball (one thing,
 // room) are pressed with the dollars there and the dollars are lost. The darts are first in line: the guard takes

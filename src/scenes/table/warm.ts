@@ -46,8 +46,23 @@ const WARM_ROOMS = [0, 0.01] as const;
  * tests/table.steady-alloc (MEASURED Dec 7, 2026, Node; Headset: UNKNOWN). The set-up's time is not told
  * apart: 329.6 to 396.6 ms without, 314.9 to 431.1 ms with, ten starts of a night each. Not mended by it: the
  * engine still throws away freeBesideStanding (3 times) and footprintOf (2 times) inside the set-up.
+ * BY A CARD TOO (Dec 15, 2026, after the piles were laid apart, the lead's B8025 item 4 (i)): the first place
+ * alone no longer led a thing by a low card before the engine was done, since the roll finds a free place by Donnie's
+ * money at once. `lack` then met only things lying ON a card (a gap of 0) before the engine made it fast, and
+ * its fast code was thrown away at the first thing lying BY one ("not a Smi", once in 4 of 4 traced runs;
+ * tests/table.steady-alloc, the twentieth row). A second meeting pass now asks the last place, which is on the
+ * ranking card: every thing asked there is led over the card's edge, on it and by it. Six calls more, after
+ * the first six as they were, and with the passes' other room (10 mm): asked with no room as the first six
+ * are, standingFor met no room but 0 in twelve calls and was thrown away at the first other ("not a Smi", 3
+ * of 16 traced runs; with the other room 0 of 16; the row before the mend 0 of 10 on 07307998).
+ * AND BY THE FELT'S EDGE: with that room the roll asked the first place is led out over the felt's edge by
+ * Donnie's money, which no warm call met before the piles moved; it met it first in its 22nd call, and the
+ * place's rule (the function letGoShortAt gives back) was thrown away there ("Insufficient type feedback for
+ * call", 4 of 6 traced runs; the eighteenth row's MB read 0.37 to 1.24 where its bar is 0.14, 3 of 5 reads).
+ * So the second meeting pass asks the first place too, with that room: 12 calls.
  */
 const WARM_MEET_AT = WARM_AT.slice(0, 1);
+const WARM_MEET_BY_CARD = [WARM_AT[0]!, WARM_AT[WARM_AT.length - 1]!];
 const WARM_MEET_ROOMS = WARM_ROOMS.slice(0, 1);
 const POT_STACKS_A_MAN = 3;
 let warmed = false;
@@ -119,6 +134,7 @@ export const warmFreePlace = (things: ThingsSlice, clock: ClockNumbers): void =>
   warmed = true;
   const own = tableInAHand(things, clock);
   warmPass(own, WARM_MEET_AT, WARM_MEET_ROOMS);
+  warmPass(own, WARM_MEET_BY_CARD, WARM_ROOMS.slice(1));
   for (let pass = 0; pass < WARM_PASSES; pass++) warmPass(own);
 };
 

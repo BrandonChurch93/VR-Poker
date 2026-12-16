@@ -697,28 +697,40 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
   // 14 were read again on the commit that lays the ashtray at (-0.152, 0.182) and the house card at (0.005, 0.286)
   // (the lead's B2219 and B2240, Dec 7, 2026): 12 asked (-0.09, 0.34) or (0, 0.17), by the two, and the house card's
   // own two. Before and after are in that commit's message.
+  // 22 were read again on the commit that lays each seat's two piles apart (the lead's B8025 item 4 (i), Dec 15,
+  // 2026: layout.ts, moneySpots): the answers by a man's money and by the player's move with the piles (9 of them
+  // by more than 100 mm: a pocket opened or closed). Before and after are in that commit's diff of this list.
+  // 17 were read again on the commit that lays Donnie's two piles side by side off his resting hand's pads and
+  // Vince's 4 mm off his (tests/men.resthands, Dec 15, 2026): 14 asked (0.44, 0), by Donnie's money, where the room
+  // his piles left at z -0.03 is now free; 3 asked (0.3, 0.2). Before and after are in that commit's diff of this list.
+  // 14 were read again on the commit that reads a seat's roll as the box it is from above (66 by 54 mm), lays
+  // Donnie's, Vince's and the player's rolls 5 to 7 mm on, clear of their piles so read, and lays Donnie's two piles
+  // 9.5 and 1 mm toward his seat (the peanut bowl's room, tests/table.landing; Dec 15, 2026): 9 asked (0.44, 0),
+  // by Donnie's money and roll, 1.2 to 9.6 mm; 2 asked (0.3, 0.2), 2.5 and 15.1 mm; the ashtray's 2 asked
+  // (-0.09, 0.34), 2.0 mm, and the stack asked there, laid on the player's second pile, 10.4 mm. Before and after
+  // are in that commit's diff of this list.
     const BEFORE: [string, Flat, number, Flat][] = [
-    ["keys", [0.44, 0], 0, [0.3111032802226158, -0.11388430809655269]],
-    ["keys", [0.44, 0], 0.01, [0.3005223227900363, -0.12305274300117505]],
+    ["keys", [0.44, 0], 0, [0.38186839895571667, -0.042481960407074956]],
+    ["keys", [0.44, 0], 0.01, [0.34735730628811534, -0.05743110047531686]],
     ["keys", [0.3, 0.2], 0, [0.22969946608974734, 0.22310486814360614]],
     ["keys", [0.3, 0.2], 0.01, [0.21968990938061567, 0.22462294346146064]],
-    ["keys", [-0.09, 0.34], 0, [-0.2749116220892351, 0.20491228029044245]],
+    ["keys", [-0.09, 0.34], 0, [0.1559217972623441, 0.28057383041741113]],
     ["keys", [-0.09, 0.34], 0.01, [0.1659364920893878, 0.24791030450164991]],
     ["keys", [0, 0.17], 0, [-0.011480158169167967, 0.05758467200416617]],
     ["keys", [0, 0.17], 0.01, [-0.011729591836217454, 0.04756055915124506]],
-    ["roll.You.0", [0.44, 0], 0, [0.4672489074422174, 0.06447865571803955]],
-    ["roll.You.0", [0.44, 0], 0.01, [0.3150179854718012, -0.11226529314295289]],
+    ["roll.You.0", [0.44, 0], 0, [0.39057119327009865, -0.024120386921814962]],
+    ["roll.You.0", [0.44, 0], 0.01, [0.38336732255669786, -0.03941750684154068]],
     ["roll.You.0", [0.3, 0.2], 0, [0.24151466757801987, 0.2205782868939688]],
     ["roll.You.0", [0.3, 0.2], 0.01, [0.23179099399810066, 0.2230549669319405]],
     ["roll.You.0", [-0.09, 0.34], 0, [-0.1337827486841698, 0.32960428368707434]],
-    ["roll.You.0", [-0.09, 0.34], 0.01, [-0.1440727743641218, 0.3190206036176735]],
+    ["roll.You.0", [-0.09, 0.34], 0.01, [0.1537557941046707, 0.28447421463498723]],
     ["roll.You.0", [0, 0.17], 0, [-0.01221236098588686, 0.06974104409505152]],
     ["roll.You.0", [0, 0.17], 0.01, [-0.013455868547401667, 0.059818605918988924]],
-    ["glass.You", [0.44, 0], 0, [0.4395003272864306, 0.18099931029476152]],
-    ["glass.You", [0.44, 0], 0.01, [0.245730624644187, 0.04313246803583457]],
+    ["glass.You", [0.44, 0], 0, [0.3824426985577829, -0.04157110836494209]],
+    ["glass.You", [0.44, 0], 0.01, [0.23755120207284047, 0.043168092589877]],
     ["glass.You", [0.3, 0.2], 0, [0.23551575140225323, 0.22158197587766237]],
     ["glass.You", [0.3, 0.2], 0.01, [0.22611608727568394, 0.22500334858665252]],
-    ["glass.You", [-0.09, 0.34], 0, [-0.2667036496553462, 0.21062913698022753]],
+    ["glass.You", [-0.09, 0.34], 0, [-0.2700810540038468, 0.1985368811708731]],
     ["glass.You", [-0.09, 0.34], 0.01, [0.1598441050662004, 0.307107399560547]],
     ["glass.You", [0, 0.17], 0, [0.14455465069042306, 0.20174827497313513]],
     ["glass.You", [0, 0.17], 0.01, [0.1575646831721853, 0.20764798290544792]],
@@ -727,11 +739,11 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     // 0.058995240617370076), 59.0 mm from the asked place and among his piles; the place the let-go took then is the
     // one below, 183.0 mm from the asked place. Asked (0.3, 0.2): was (0.29078421805071725, 0.11550106886437389),
     // 85.0 mm from the asked place; now 87.0 mm. The other 62 are as they were.
-    ["stack", [0.44, 0], 0, [0.2873912303900762, -0.10099288805725501]],
-    ["stack", [0.44, 0], 0.01, [0.27580401052689296, -0.11065115020164672]],
-    ["stack", [0.3, 0.2], 0, [0.27897434359127504, 0.11557890208850484]],
+    ["stack", [0.44, 0], 0, [0.35633483614684947, -0.033168363803864155]],
+    ["stack", [0.44, 0], 0.01, [0.3455688026188897, -0.04357463667283766]],
+    ["stack", [0.3, 0.2], 0, [0.20908782723033387, 0.2039971042391197]],
     ["stack", [0.3, 0.2], 0.01, [0.1990605614613767, 0.20349710558998563]],
-    ["stack", [-0.09, 0.34], 0, [-0.25186595350757957, 0.3663706862838671]],
+    ["stack", [-0.09, 0.34], 0, [-0.2517501251528011, 0.3489942766831591]],
     ["stack", [-0.09, 0.34], 0.01, [-0.11345898839263038, 0.06198799331037064]],
     ["stack", [0, 0.17], 0, [-1.8002307947466105e-17, 0.07199999999999994]],
     ["stack", [0, 0.17], 0.01, [-0.014702191231954582, 0.06199608538122772]],
@@ -743,27 +755,27 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["house_card", [-0.09, 0.34], 0.01, [0.16138480486479675, -0.2539955217702307]],
     ["house_card", [0, 0.17], 0, [0.005, 0.286]],
     ["house_card", [0, 0.17], 0.01, [0.16110330630871236, -0.2533848423082734]],
-    ["ranking_card", [0.44, 0], 0, [0.24285513604014622, 0.06631668428269627]],
-    ["ranking_card", [0.44, 0], 0.01, [0.23281562280794962, 0.07399076866435618]],
+    ["ranking_card", [0.44, 0], 0, [0.2342956294189473, 0.06589166809129222]],
+    ["ranking_card", [0.44, 0], 0.01, [0.22437930822101318, 0.07410612172250844]],
     ["ranking_card", [0.3, 0.2], 0, [0.21815193227495103, 0.20498936966718315]],
     ["ranking_card", [0.3, 0.2], 0.01, [0.21442419592698742, 0.09818751669241446]],
     ["ranking_card", [-0.09, 0.34], 0, [0.20380784302198376, 0.20342419182457866]],
     ["ranking_card", [-0.09, 0.34], 0.01, [0.21410618476528506, 0.09903645838529321]],
     ["ranking_card", [0, 0.17], 0, [0, 0.161]],
     ["ranking_card", [0, 0.17], 0.01, [0.2138948395346734, 0.10018597833933075]],
-    ["ashtray", [0.44, 0], 0, [0.28323472683457585, -0.13364373958165793]],
-    ["ashtray", [0.44, 0], 0.01, [0.222330063857557, 0.01199161789521568]],
+    ["ashtray", [0.44, 0], 0, [0.31011440206034147, -0.07094879454830358]],
+    ["ashtray", [0.44, 0], 0.01, [0.2916022800619109, -0.07875351876060213]],
     ["ashtray", [0.3, 0.2], 0, [0.2088298482199462, 0.2183576530199798]],
-    ["ashtray", [0.3, 0.2], 0.01, [0.2218659375309694, 0.12257217372232618]],
-    ["ashtray", [-0.09, 0.34], 0, [-0.1547151029375013, 0.18604885368472035]],
-    ["ashtray", [-0.09, 0.34], 0.01, [-0.15890421547841832, 0.17479343509017647]],
+    ["ashtray", [0.3, 0.2], 0.01, [0.21214421637129077, 0.097499457157606]],
+    ["ashtray", [-0.09, 0.34], 0, [-0.15293751328925007, 0.18315654485772923]],
+    ["ashtray", [-0.09, 0.34], 0.01, [-0.16145246378231462, 0.17370043469859262]],
     ["ashtray", [0, 0.17], 0, [-0.005746953411148756, 0.033120591298434865]],
     ["ashtray", [0, 0.17], 0.01, [-0.00599592215105305, 0.023122333496346237]],
-    ["whiskey_bottle", [0.44, 0], 0, [0.31055866238088903, -0.11477778580969131]],
-    ["whiskey_bottle", [0.44, 0], 0.01, [0.2983662206572363, -0.12362796022375107]],
+    ["whiskey_bottle", [0.44, 0], 0, [0.3807259190092655, -0.04430105329113353]],
+    ["whiskey_bottle", [0.44, 0], 0.01, [0.34419229929251804, -0.058007624370815095]],
     ["whiskey_bottle", [0.3, 0.2], 0, [0.3, 0.2]],
-    ["whiskey_bottle", [0.3, 0.2], 0.01, [0.3, 0.2]],
-    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.2705282030657068, 0.20908564670798313]],
+    ["whiskey_bottle", [0.3, 0.2], 0.01, [0.3024101725479178, 0.20549463995993036]],
+    ["whiskey_bottle", [-0.09, 0.34], 0, [0.15207722313967603, 0.2962436514665175]],
     ["whiskey_bottle", [-0.09, 0.34], 0.01, [0.1619746994616912, 0.2612297592285609]],
     ["whiskey_bottle", [0, 0.17], 0, [-0.010723374875132882, 0.05650546607308621]],
     ["whiskey_bottle", [0, 0.17], 0.01, [-0.01196772619339994, 0.04657887729501149]],
@@ -797,7 +809,7 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
  * piles and of the fan's row, the whole outline on the felt.
  */
 describe("the stack asked by a man's money is answered the nearest place it may lie (B2100, 2)", () => {
-  it("seed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 10 mm grid", () => {
+  it("seed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 5 mm grid", () => {
     const n = makeWorld(2, true);
     const stack = moneyOf(n.things, "You").filter((t) => t.kind === "stack")[0]!;
     takeUp(n, stack.id, [0.1, 0.25]);
@@ -811,21 +823,24 @@ describe("the stack asked by a man's money is answered the nearest place it may 
     const gap = gapAt(n.things, stack, answer, others);
     let grid = Infinity;
     let gridAt: Flat = [NaN, NaN];
-    for (let i = -52; i <= 52; i++)
-      for (let j = -52; j <= 52; j++) {
-        const p: Flat = [i / 100, j / 100];
+    // A 5 mm grid (Dec 15, 2026, B8025 4 i; before, 10 mm): with each man's two piles laid apart the nearest free
+    // place is a pocket by Donnie's second pile that a 10 mm grid steps over (its nearest read 188.7 mm against the
+    // answer's and the rays' 163.0). The finer grid reads four times the places and its bar is half as wide.
+    for (let i = -104; i <= 104; i++)
+      for (let j = -104; j <= 104; j++) {
+        const p: Flat = [i / 200, j / 200];
         const d = Math.hypot(p[0] - at[0], p[1] - at[1]);
         if (d >= grid) continue;
         const poly = footprintOf({ ...stack, p: [p[0], stack.p[1], p[1]], q: qLying(yawOf(stack.q)) });
         if (poly.some((c) => Math.hypot(c[0], c[1]) > TABLE.feltRadius)) continue;
         if (gapAt(n.things, stack, p, others) >= LAY_CLEAR_M * 1000) { grid = d; gridAt = p; }
       }
-    console.log(`MEASURED seed 2, after the deal, a stack asked (0.44, 0) by Donnie's money: answered (${answer[0].toFixed(4)}, ${answer[1].toFixed(4)}), ${far.toFixed(1)} mm from the asked place, ${gap.toFixed(2)} mm clear; the nearest free place by rays ${rays.toFixed(1)} mm; the nearest free place of a 10 mm grid (${gridAt[0]}, ${gridAt[1]}), ${(grid * 1000).toFixed(1)} mm`);
+    console.log(`MEASURED seed 2, after the deal, a stack asked (0.44, 0) by Donnie's money: answered (${answer[0].toFixed(4)}, ${answer[1].toFixed(4)}), ${far.toFixed(1)} mm from the asked place, ${gap.toFixed(2)} mm clear; the nearest free place by rays ${rays.toFixed(1)} mm; the nearest free place of a 5 mm grid (${gridAt[0]}, ${gridAt[1]}), ${(grid * 1000).toFixed(1)} mm`);
     expect(far, "the answer is not the asked place").toBeGreaterThan(0);
     expect(gap, "the answer is 5 mm clear of what stands, the two cards, the other men's piles and the fan's row").toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
     expect(far, "no farther than the nearest free place read by rays, to 1 mm").toBeLessThanOrEqual(rays + 1);
-    expect(far, "no farther than the nearest free place of the 10 mm grid").toBeLessThanOrEqual(grid * 1000);
-    expect(grid * 1000 - far, "and the grid's nearest is within one step of the grid's diagonal of the answer").toBeLessThanOrEqual(10 * Math.SQRT2);
+    expect(far, "no farther than the nearest free place of the 5 mm grid").toBeLessThanOrEqual(grid * 1000);
+    expect(grid * 1000 - far, "and the grid's nearest is within one step of the grid's diagonal of the answer").toBeLessThanOrEqual(5 * Math.SQRT2);
   });
 });
 

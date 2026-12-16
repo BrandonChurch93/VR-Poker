@@ -51,7 +51,8 @@ interface Pins {
   /** The thinnest margin by ear among the pinned orders, by name (the lead's B4365 (1), Dec 8, 2026): made by the tool on every write. */
   thinnest?: string;
   nights: { set: NightSet; seed: number; left: NightOrder[] }[];
-  seed93: { served: number; byTheGuard: number; lastTick: number; over: boolean; darts: Served[]; pressedOn26131: Served[] };
+  /** `unserved` (Dec 15, 2026): the orders that leave this night for want of dollars, each with its NO MONEY plate; absent where none does. */
+  seed93: { served: number; byTheGuard: number; lastTick: number; over: boolean; darts: Served[]; pressedOn26131: Served[]; unserved?: { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; by: "short" }[] };
   guard: { seed: number; left: GuardOrder[] }[];
   made: { lighterLeft: number; g102: number };
 }
@@ -174,16 +175,21 @@ const main = async (): Promise<void> => {
     const was = pins.seed93;
     const darts = tally.served.filter((o) => o.item === "darts");
     const at = tally.served.filter((o) => o.pressed === 26131);
-    const fresh: Pins["seed93"] = { served: tally.served.length, byTheGuard: tally.byTheGuard, lastTick: tally.lastTick, over: tally.over, darts, pressedOn26131: at };
-    const kind = (s: Pins["seed93"]): string => JSON.stringify([s.served, s.byTheGuard, s.over, s.darts.map((o) => o.pressed), s.pressedOn26131.map((o) => o.item)]);
-    const holds = got.length === 0 && tally.byTheGuard === 0 && tally.over;
+    // The row pins what the night gives (the head of tests/shop.nomoney.test.ts). An order that leaves it for want of
+    // dollars, with its NO MONEY plate for 180 ticks, is part of that (as on the table's 051005be, Dec 6, 2026) and is
+    // pinned with it; an order the guard takes off, or a night not over, is not: that case is lost.
+    const unserved = got.map(({ item, pressed, left, dollars, price }) => ({ item, pressed, left, dollars, price, by: "short" as const }));
+    const fresh: Pins["seed93"] = { served: tally.served.length, byTheGuard: tally.byTheGuard, lastTick: tally.lastTick, over: tally.over, darts, pressedOn26131: at, ...(unserved.length > 0 ? { unserved } : {}) };
+    const kind = (s: Pins["seed93"]): string => JSON.stringify([s.served, s.byTheGuard, s.over, s.darts.map((o) => o.pressed), s.pressedOn26131.map((o) => o.item), (s.unserved ?? []).map((o) => [o.item, o.pressed, o.dollars, o.price])]);
+    const broken = got.map((o) => (shortHolds(o, true) === null ? null : shortHolds(o, false))).find((w) => w !== null) ?? null;
+    const holds = broken === null && tally.byTheGuard === 0 && tally.over;
     if (holds && kind(fresh) === kind(was)) {
       const changed = JSON.stringify(fresh) !== JSON.stringify(was);
       if (changed) moved += 1;
       lines.push(`seed 93: ${changed ? "TICKS MOVED" : "as pinned"}: ${move("over on", was.lastTick, fresh.lastTick)}; the darts served on ${was.darts.map((o) => o.served).join(", ")} -> ${darts.map((o) => o.served).join(", ")}; ${was.pressedOn26131.map((o, k) => move(`the ${o.item} pressed on 26131 served on`, o.served, at[k].served)).join("; ") || "the press on 26131 makes no order, as pinned"}`);
       next.seed93 = fresh;
     } else {
-      const taken = differs("93", "seed 93", holds ? "the night's orders" : "an order leaves unserved, the guard takes one off, or the night is not over: the row's case is lost", JSON.stringify(was), `${JSON.stringify(fresh)}; unserved: ${got.map(shown).join(" | ") || "none"}`, []);
+      const taken = differs("93", "seed 93", holds ? "the night's orders" : `the guard takes one off, the night is not over, or an order leaves unserved by another way than a want of dollars under its NO MONEY plate${broken !== null ? ` (${broken})` : ""}: the row's case is lost`, JSON.stringify(was), `${JSON.stringify(fresh)}; unserved: ${got.map(shown).join(" | ") || "none"}`, []);
       if (taken && holds) next.seed93 = fresh;
       else if (taken) refused.push("93 (it holds no case to take)");
     }
