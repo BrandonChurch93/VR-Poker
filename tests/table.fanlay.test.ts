@@ -25,6 +25,8 @@
 //      (bar 1: NOT met); Donnie 1.6 and 0.7 mm, 323 of 323 and 341 of 341 (met). Every one of those closings
 //      names a card of his that is drawn within the grab radius of the point. The rows that report this at the
 //      original bars are a diagnostic kept apart from this file (the lead's B9121); no bar is changed for it.
+//      SINCE Vince's going-over is laid on his bones (tests/table.fangoing.test.ts): Vince 0.3 and 0.1 mm, 192 of
+//      192 and 194 of 194 (met). Sal alone is short of his bar: 672 of 936 and 836 of 1,068.
 //
 // WHAT IT DOES NOT SHOW: a card on its way UP (a card of his fan: tests/table.fanaim.test.ts and
 // tests/table.fancarry.test.ts); a page whose body file did not load (the port's place stands: UNKNOWN how far
