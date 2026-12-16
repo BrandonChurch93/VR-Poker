@@ -583,3 +583,8 @@ MEASURED: agent/whole-game-placer-on-e96f14ac6 = 9e79267e3d1a (e96f14ac6 + 2fffe
 MEASURED: ui.placer-budget seed 2 is red in 1 of 3 runs on e96f14ac6 and 2 of 3 on the join (wall time); no bar touched.
 MEASURED on e96f14ac6d76: men.storyphysical 11, table.fanaim 4 passed. Split release still held.
 A headset: UNKNOWN. Nothing is called MET.
+
+## 11:38 AM Dec 16: isolated split trials (B8967/B8973), not the supported line
+- PUSHED agent/whole-game-split-on-e96f14ac6 c5a6c7aa4051 (68-tick: table 14e0a3107a + byhands af0167f751, men c2f418f0fe, guard df708bb933). Unpushed: 52-tick 4095d25fe573, on lead d2fb45fba 2ff0e65ea80a, +men 2612feb1cf dde537f31891. tsc 0 on the first three (MEASURED).
+- MEASURED 52 and 68 alike: guard 10 of 13 (3 held cases, line 387, after 736d4320fa; 13 of 13 before), rollsplit 4 failed of 8, HOLDROLL night ROLL WHOLE 6 of 6, fails on COUNT OFF only (from tick 4182).
+- Nights m27400, BYHANDS 5/1987/1/2 running on both. A headset: UNKNOWN.
