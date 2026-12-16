@@ -1033,7 +1033,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // table stamps it for his hand again (table/rollways.ts, `handOffAgain`) and holds the change back. No
     // happening of the game says so, so he reads the stamp: on each step it waits with no action written on it
     // he would break it, as he does on the game's `roll_broken`, and begins on the first step he is free.
-    if (me === "Sal" && !may && musts.length === 0 && rollBreakAgainWaits(world.things)) may = { action: ROLL_BREAK_ACTION };
+    // ONLY WHERE HIS HAND REACHES IT AS IT LIES (the lead's B9348): a roll out of his seated and his standing reach
+    // is asked nothing; it lies, the change stays in his hand, and this read is made again on his next step.
+    if (me === "Sal" && !may && musts.length === 0 && rollBreakAgainWaits(world.things)) {
+      const fr = frameOf(me, ctx.config);
+      if (rollBreakAgainWaits(world.things, { at: fr.seat as Vec3, forward: fr.f as Vec3 })) may = { action: ROLL_BREAK_ACTION };
+    }
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
     // A laugh of his said in a moment counts among his laughs of the night and is the row he said last, under the
