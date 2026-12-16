@@ -151,6 +151,11 @@ export interface BallHeld {
   hand: Vec3;
   since: number;
   backTick?: number;
+  /**
+   * From `backTick` on: where it leaves him and how fast (the row of world.shop.back, kept here for the drawer and
+   * the men's hands; the lead's B8190). The ball is drawn at `back.p` from that tick until the table has it.
+   */
+  back?: { p: Vec3; v: Vec3; how: "throw" | "roll" };
   /** Donnie's: his line of the catch was seen coming or under way; the last tick a line of his was under way. */
   lineSeen?: boolean;
   spokeAt?: number;
@@ -514,7 +519,8 @@ export const ballStep = (
     h.backTick = tick;
     changed = true;
     if (back === NO_BACKS) back = [];
-    const { p, v } = ballBackOf(h.man, h.hand, feltY, feltRadius, h.man === "Vince" && kinds ? feltThingsOf(world, h.id, feltY, feltRadius, kinds) : NO_FELT, h.man === "Vince" && kinds ? kinds.inReach : undefined);
+    const { p, v, how } = ballBackOf(h.man, h.hand, feltY, feltRadius, h.man === "Vince" && kinds ? feltThingsOf(world, h.id, feltY, feltRadius, kinds) : NO_FELT, h.man === "Vince" && kinds ? kinds.inReach : undefined);
+    h.back = { p: [p[0], p[1], p[2]], v: [v[0], v[1], v[2]], how };
     back.push({ id: h.id, p, v });
   }
   return ask === NO_IDS && caught === NO_CATCHES && missed === NO_CATCHES && back === NO_BACKS && !changed ? NOTHING : { ask, caught, missed, back, changed };
@@ -540,7 +546,8 @@ export const placeHeldBallsInList = (list: Thing[], held: readonly BallHeld[], a
     if (!row || !finite3(row.p) || list.length >= most || list.some((t) => t.id === row.id)) continue;
     const t = all.find((x) => x && x.id === row.id);
     if (!t || t.where !== "away" || t.kind !== "ball") continue;
-    list.push({ ...t, p: row.p, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
+    // Given back and not yet the table's: where it leaves him (`back.p`), not where his hand had it.
+    list.push({ ...t, p: row.back && finite3(row.back.p) ? row.back.p : row.p, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
     put += 1;
   }
   return put;

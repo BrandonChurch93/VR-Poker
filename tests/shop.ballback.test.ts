@@ -99,6 +99,14 @@ describe("the catch and the giving back by their own steps (no night)", () => {
     expect(nearest).toBeGreaterThan(0.25);
     // Still in his hand until the table has it in the air; said once only.
     expect(mem.held.length).toBe(1);
+    // FROM THE TICK IT IS GIVEN BACK the row says where it leaves him and how, and the ball is drawn there (the
+    // lead's B8190: "his held ball on backTick drawn at back.p"), no longer where his hand had it.
+    expect(mem.held[0]!.backTick).toBe(101 + LEAST);
+    expect(mem.held[0]!.back).toEqual({ p: back!.p, v: back!.v, how: "roll" });
+    const drawnBack = drawnThings([]);
+    expect(placeHeldBallsInList(drawnBack, mem.held, [b], MAX_DRAWN_THINGS)).toBe(1);
+    expect(drawnBack[drawnBack.length - 1]!.p).toEqual(back!.p);
+    expect(drawnBack[drawnBack.length - 1]!.p).not.toEqual(mem.held[0]!.p);
     expect(step(roomOf([b]), 101 + LEAST + 4, mem).back).toEqual([]);
     b.where = "air";
     expect(step(roomOf([b]), 101 + LEAST + 5, mem).changed).toBe(true);
@@ -541,7 +549,10 @@ describe("the catch in the real night: the player's own hand throws the bought b
     expect(-vinces.inM, "on the back, not past its ends").toBeGreaterThanOrEqual(-0.019);
     expect(-vinces.inM, "on the back, not past its ends").toBeLessThanOrEqual(0.09);
     expect(ballInHandAt("Sal", VINCE.handR)).toEqual([VINCE.handR[0], VINCE.handR[1] + BALL_CATCH.inHandUpM, VINCE.handR[2]]);
-    for (const d of got.drawn) expect(d.p).toEqual(shownAt);
+    // In his hand on every tick before he gives it back; ON THE TICK HE GIVES IT BACK it is drawn where it leaves him
+    // (the lead's B8190: "his held ball on backTick drawn at back.p"), which is the place the table sets it in the air.
+    for (const d of got.drawn) expect(d.p, `drawn on tick ${d.tick}`).toEqual(d.tick < back.tick ? shownAt : back.row.p);
+    expect(got.drawn.filter((d) => d.tick >= back.tick).length, told).toBe(1);
     // When he has said it: no sooner than the least hold; where his line of the catch is said, on the tick after its end.
     expect(back.tick - caughtAt, told).toBeGreaterThanOrEqual(LEAST);
     const line = got.lines.find((l) => l.tick >= caughtAt && l.tick <= back.tick);
