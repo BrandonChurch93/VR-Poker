@@ -49,3 +49,42 @@ arm and inside the bound.
 
 UNKNOWN: the headset; anything by ear; the page in a browser; the pressing hand against the handle as drawn (only
 the middles of the joints of the two hands were measured).
+
+## 2:42 PM MT, Dec 16: committed at ad630be4349962ff352981db6b85f843e8c085f0 (parent ad36203b + two notes commits)
+
+Files of that commit: src/hands/sources/mouse.ts (the press), src/hands/mouse-keys.json (the "Hold T" row's words),
+README.md (the generated table, one row, by `node tools/lib/keys-table.mjs --write`), src/shop/boomkeys.ts (its
+header's note on the tape, comment only), tests/hands.mouse-boombox-eject.test.ts (new, 7 rows, unit project).
+No shop code is changed: the shop hears the mouse's fingertip on the key with the reader it had.
+
+MEASURED, tests (unit project, this sparse tree; the whole `npm test` was not run):
+- The 7 new rows pass; all 7 fail with the Shift branch of mouse.ts switched off.
+- 78 unit files that import the mouse's source, its keys' file, the boombox's keys or door, or the How to play
+  words: 500 rows, 496 passed, 4 failed in 3 files. The 4 fail the same, to the last digit, with ad36203b's
+  mouse.ts in this tree (expected failures: 4):
+  - tests/hands.aim-served.test.ts, the hairspray row: 4.0337 against a bar of under 2;
+  - tests/hands.aim-served.test.ts, the clippers on Sal: 0.9951 against a bar of over 1;
+  - tests/hands.roll-on-pile.test.ts, SCRIPTED: 0.1636 m against 0.005 m;
+  - tests/table.awardride.test.ts, night.first seed 1987: "pieces of a roll the dealer breaks with no real grip
+    and release" one where none is expected.
+  UNKNOWN whether those four fail on the lead's full tree or only in this sparse one.
+- Not run: tests/engine.headset.test.ts and tests/page.test.ts (browser list of vite.config.ts; this tree has no
+  built page), and every other browser test.
+- `npx tsc --noEmit`: no line names mouse.ts, the new test, boomkeys or mouse-keys (the lines it does print name
+  pipeline files this sparse tree does not hold).
+- origin lead/gameplay stood at 1e7038e8be038973506cc41ecc88153f1b23b274 at 2:40 PM MT (21 commits past
+  ad36203b); `git merge-tree --write-tree` of this commit with it wrote a tree with no conflict (its one change
+  to these files is another line of README.md). The rows were not run on that merge.
+
+MEASURED, found on the way and not changed:
+- A carried boombox stands through the other hand at rest before any press (middles of that hand's joints inside
+  the boombox's kind box under the bar's top: 2 right-held leaned, 0 right-held sat back, 21 left-held leaned,
+  4 left-held sat back). During the press the right-held leaned case has more of them inside than before for
+  19 to 21 ticks (5 to 6 at the most); the other three never have more than before.
+- The card's tap pose as it was (B8224) put the two hands' joints 10 mm apart on this key and, the left hand
+  carrying, the carrying wrist went round the pressing one: the boombox rose and fell 65 mm and the key was
+  heard twice. Hence the pose of its own and the carrying hand held still for the press.
+
+STATED (read in the code, not run): the watch up, or no way onto the key inside the reach's bound: no press.
+src/shop/AGAINST-KIT13.md:82 and src/shop/PARTS-LIST.md:73 still say no key of the boombox moves; they are dated
+readings (Dec 4) and were left as they are.
