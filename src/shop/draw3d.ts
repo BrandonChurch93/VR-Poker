@@ -34,6 +34,7 @@ import { placeRocketInList, shopRocketOf } from "./rocket";
 import { placeStuckInList, stuckDartsOf } from "./stuck";
 import { heldBallsOf, placeHeldBallsInList } from "./ballback";
 import { placeKeptInList } from "./kept";
+import { placePrintsOutInList, printsOutOf } from "./printout";
 import { vinceKeptOf } from "./vincekeeps";
 import { placeShownInList, shownOf } from "./showrows";
 import { boughtUidOf, drawnThings, MAX_DRAWN_THINGS, SHOP_MODEL_OF_KIND } from "./things";
@@ -2542,6 +2543,8 @@ export const buildShopScene = (
     placeHeldBallsInList(list, heldBallsOf(world), lastThings, MAX_DRAWN_THINGS);
     // A thing Vince took is drawn on its way to his hand and at its rest by him until he gives it back (src/shop/kept.ts).
     placeKeptInList(list, vinceKeptOf(world), lastThings, world.tick - 1, MAX_DRAWN_THINGS);
+    // A print slides out of the camera before it lies where the table has it (src/shop/printout.ts).
+    placePrintsOutInList(list, printsOutOf(world), lastThings, world.tick - 1);
     // The eighteen set out in rows that the table has not made: the shop's own models (src/shop/showrows.ts).
     placeShownInList(list, shownOf(world), lastThings);
     let changed = false;

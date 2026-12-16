@@ -19,6 +19,7 @@ import type { BallBack, BallHeld } from "./ballback";
 import type { VinceKept } from "./vincekeeps";
 import { stringJolt, type JoltRow } from "./jolt";
 import { RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
+import { PRINT_OUT, type PrintOut } from "./printout";
 import type { CigarState, CigarStep } from "./cigar";
 import type { ShowFeed, ShownThing } from "./showrows";
 import {
@@ -277,6 +278,9 @@ export class ShopEngine {
   /** Donnie's hand on its way back to the player (src/shop/returns.ts); `at` null until the world is read for it. */
   private readonly returns: (Omit<ShopReturn, "at"> & { at: Vec3 | null })[] = [];
   private returnsChanged = false;
+  /** The prints on their way out of the camera (src/shop/printout.ts). */
+  private readonly printsOut: PrintOut[] = [];
+  private printsOutChanged = false;
   /** The bangs of this tick that kick what lies near (src/shop/jolt.ts). */
   private readonly joltsNow: JoltRow[] = [];
   /** The player's cigar as the shop last heard it (src/shop/cigar.ts): undefined, as it was. */
@@ -532,6 +536,11 @@ export class ShopEngine {
     this.ensureValidWallet();
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
+    for (let i = this.printsOut.length - 1; i >= 0; i--) {
+      if (this.tick <= this.printsOut[i]!.outTick) continue;
+      this.printsOut.splice(i, 1);
+      this.printsOutChanged = true;
+    }
     // Donnie's hand lands (src/shop/returns.ts): its sound on the tick of the landing; the row stands through it.
     for (let i = this.returns.length - 1; i >= 0; i--) {
       const r = this.returns[i]!;
@@ -908,6 +917,10 @@ export class ShopEngine {
       const id = `made.${this.nextMadeSeq++}`;
       this.made.push({ id, kind: "print", count: 1, from });
       this.printThings.set(newest.id, id);
+      // It slides out of the camera (src/shop/printout.ts): a row from this tick until it is wholly out.
+      const since = this.ensureValidTick();
+      this.printsOut.push({ id, from, since, outTick: since + PRINT_OUT.ticks });
+      this.printsOutChanged = true;
       // At most shop.printsKept prints are kept: the thing of one that is dropped is sent away.
       for (const [printId, madeId] of [...this.printThings.entries()]) {
         if (prints.some((p) => p.id === printId)) continue;
@@ -1096,6 +1109,8 @@ export class ShopEngine {
     this.keptNow = [];
     this.returns.length = 0;
     this.returnsChanged = true;
+    this.printsOut.length = 0;
+    this.printsOutChanged = true;
     this.joltsNow.length = 0;
     this.cigarNow = null;
     this.activities.length = 0;
@@ -1200,6 +1215,8 @@ export class ShopEngine {
     this.keptNow = [];
     this.returns.length = 0;
     this.returnsChanged = true;
+    this.printsOut.length = 0;
+    this.printsOutChanged = true;
     this.joltsNow.length = 0;
     this.cigarNow = null;
     this.activities.length = 0;
@@ -1375,6 +1392,12 @@ export class ShopEngine {
       if (this.keptNow.length > 0) withKept.kept = this.keptNow;
       else if (withKept.kept !== undefined) delete withKept.kept;
       this.keptNow = null;
+    }
+    if (this.printsOutChanged) {
+      const withPrints = shop as typeof shop & { printOut?: PrintOut[] };
+      if (this.printsOut.length > 0) withPrints.printOut = this.printsOut.map((r) => ({ ...r }));
+      else if (withPrints.printOut !== undefined) delete withPrints.printOut;
+      this.printsOutChanged = false;
     }
     if (this.returnsChanged) {
       const withReturns = shop as typeof shop & { returns?: ShopReturn[] };
