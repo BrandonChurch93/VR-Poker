@@ -226,8 +226,16 @@ const nightWithSalDrawn = async (set: FileSet, press: string | null = null) => {
     }
     return { said, heldBack, nearestMm, mms, acts, onSal: said.filter((x) => x.event.endsWith(".sal")) };
   };
+  /** Steps the night `ticks` ticks with Sal drawn on each and nothing read of him (the way to a later tick of the night). */
+  const skip = (ticks: number) => {
+    for (let i = 0; i < ticks; i++) {
+      night.engine.step(1);
+      man.drawAt(world as never, world.tick);
+    }
+    latest = null;
+  };
   const leadByPath = (points: (() => Vec3)[], ticks: number[], hold: number) => { path = { from: n, points, ticks, hold }; return 2 * ticks.reduce((a, b) => a + b, 0) + hold; };
-  return { night, world, draw, head, play, leadByPath, mostStep: () => mostStep, leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { from: n, ticks, hold, to }) };
+  return { night, world, draw, head, play, skip, leadByPath, mostStep: () => mostStep, leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { from: n, ticks, hold, to }) };
 };
 
 const mm = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!) * 1000;
@@ -272,11 +280,28 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
   // that line to the place (50 ticks, 0.005 m a tick or less), rests 40 ticks, and goes back the same way. So the
   // hand comes to the nape and the temple from outside and never through him. The place is found again on every
   // tick from Sal as drawn on the tick before, so the resting hand keeps its distance from a head that moves.
+  //
+  // WHEN THE HAND SETS OUT (Dec 15, 2026; the lead's B8190: "keep the original assertions/limits for the rest runs by
+  // testing an actual rest; verify the moving ante case separately"). The rows set out on tick 30 and rested on ticks
+  // 201 to 240. On the stage f2981e9132 Sal calls the ante whole (the men's 7b803a49): MEASURED 10:59 PM MT (clock
+  // read), night.later seed 1987, the hands' own source, world.men.Sal.action by ticks: idle to 123, "call the ante"
+  // 124 to 255, "ante" to 307, "lean back" to 395, "idle" 396 to 615, "nudge" 616 to 663, "idle" 664 to 779, "lean
+  // back" to 867, "idle" 868 to 1155, "nudge" from 1156 (the player antes nothing: the game waits on him). So tick
+  // 201 is in the ante's performance, his hand coming back from the felt (the men's builder, 11:00 PM MT: STATED),
+  // and no rest.
+  //   AT REST: the hand sets out on tick AT_REST_FROM, 880, comes in on ticks 881 to 1050 and rests on ticks 1051 to
+  //     1090: the whole way in and the rest lie in the idle of 868 to 1155, and at the nudge of 1156 the hand is
+  //     0.25 m further out on its way back. Every bar is the bar it was. (Tried first, 11:04 PM MT: setting out on
+  //     tick 260, the way in through his "lean back": the nape's 150 mm rows read 117 and 119 mm at the nearest.)
+  //   IN THE ANTE: the hand sets out on tick 30 as before, the same bars; what differs is named in each row.
   const PLACES = ["crown", "temple", "nape"] as const;
   const REST_TICKS = 40;
-  const play = async (set: FileSet, place: (typeof PLACES)[number], mmOff: number) => {
+  const AT_REST_FROM = 880;
+  const IN_ANTE_FROM = 30;
+  const play = async (set: FileSet, place: (typeof PLACES)[number], mmOff: number, from: number = AT_REST_FROM) => {
     const n = await nightWithSalDrawn(set);
     n.night.engine.step(30);
+    if (from > 30) n.skip(from - 30);
     const head = n.draw();
     const at = head.places[place];
     const to = head.off(at, mmOff / 1000);
@@ -296,10 +321,10 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
     const whole = got.mms.slice(170, 170 + REST_TICKS);
     const answerAt = got.acts.findIndex((a, i) => i >= 170 && a.startsWith("answer"));
     const rest = answerAt >= 0 && answerAt < 170 + REST_TICKS ? got.mms.slice(170, Math.max(171, answerAt)) : whole;
-    const restMm = { least: Math.min(...rest), most: Math.max(...rest), wholeLeast: Math.min(...whole), wholeMost: Math.max(...whole), answerAt, idleToSaid: got.onSal[0] ? got.acts[got.onSal[0].tick - 31] ?? "" : "" };
+    const restMm = { least: Math.min(...rest), most: Math.max(...rest), wholeLeast: Math.min(...whole), wholeMost: Math.max(...whole), answerAt, idleToSaid: got.onSal[0] ? got.acts[got.onSal[0].tick - from - 1] ?? "" : "", restActs: [...new Set(got.acts.slice(170, answerAt >= 170 && answerAt < 170 + REST_TICKS ? answerAt : 170 + REST_TICKS))], inActs: [...new Set(got.acts.slice(0, got.onSal[0] ? got.onSal[0].tick - from : 170))], from };
     const told = `${set}, the ${place} of Sal's drawn head ${at3(at.toArray())}, the real wrist led to ${mmOff} mm off it ${at3(to)}: while it rested the drawn skin stood ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm from it; its nearest in the whole lead ${got.nearestMm.toFixed(0)} mm; the led wrist's largest step ${(n.mostStep() * 1000).toFixed(1)} mm a tick; held back by Sal (blockedBy.man) on ${got.heldBack} ticks; the shop said: ${got.said.map((s) => `${s.event} on tick ${s.tick}, the hand ${s.mm.toFixed(0)} mm from the drawn skin`).join("; ") || "nothing"}`;
     console.log(`MEASURED ${told}`);
-    console.log(`MEASURED ${set}, the ${place}, ${mmOff} mm: his answer begins ${answerAt < 0 ? "on no tick" : `on tick ${answerAt + 31}`}; the skin from the resting hand before it ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm (${rest.length} ticks), over the whole rest ${restMm.wholeLeast.toFixed(0)} to ${restMm.wholeMost.toFixed(0)} mm`);
+    console.log(`MEASURED ${set}, the ${place}, ${mmOff} mm: his answer begins ${answerAt < 0 ? "on no tick" : `on tick ${answerAt + from + 1}`}; the skin from the resting hand before it ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm (${rest.length} ticks), over the whole rest ${restMm.wholeLeast.toFixed(0)} to ${restMm.wholeMost.toFixed(0)} mm`);
     return { got, told, restMm };
   };
   const cells = (["rough", "film"] as const).flatMap((set) => PLACES.map((place) => [set, place] as const));
@@ -321,19 +346,53 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
       expect(restMm.most, `the drawn skin's furthest from the resting hand: ${told}`).toBeLessThanOrEqual(35);
       expect(got.onSal.length, told).toBe(1);
       // THE ANSWER FOLLOWS THE CONTACT (B8077): he sits idle on the tick the touch is said, and his body's answer begins after it, within 6 ticks.
-      const saidAt = got.onSal[0]!.tick - 31;
+      const saidAt = got.onSal[0]!.tick - restMm.from - 1;
       expect(restMm.idleToSaid, `his action on the tick the touch is said: ${told}`).toBe("idle");
-      expect(restMm.answerAt, `the tick his answer begins (the touch said on ${saidAt + 31}): ${told}`).toBeGreaterThan(saidAt);
-      expect(restMm.answerAt, `the tick his answer begins (the touch said on ${saidAt + 31}): ${told}`).toBeLessThanOrEqual(saidAt + 6);
+      // AN ACTUAL REST (B8190): idle on every tick of the hand's way in.
+      expect(restMm.inActs, `his actions on the hand's way in, to the tick the touch is said: ${told}`).toEqual(["idle"]);
+      expect(restMm.answerAt, `the tick his answer begins (the touch said on ${saidAt + restMm.from + 1}): ${told}`).toBeGreaterThan(saidAt);
+      expect(restMm.answerAt, `the tick his answer begins (the touch said on ${saidAt + restMm.from + 1}): ${told}`).toBeLessThanOrEqual(saidAt + 6);
       expect(got.said.length, told).toBe(1);
     });
   }
 
   for (const [set, place] of cells) {
     row(set, place, 150, `${set} files, the ${place}: the wrist led slowly to rest 150 mm off the drawn skin is not said`, async () => {
-      const { got, told } = await play(set, place, 150);
+      const { got, told, restMm } = await play(set, place, 150);
+      // AN ACTUAL REST (B8190): idle on every tick of the hand's way in and of its rest.
+      expect(restMm.inActs, `his actions on the hand's way in: ${told}`).toEqual(["idle"]);
+      expect(restMm.restActs, `his actions while the hand rested: ${told}`).toEqual(["idle"]);
       expect(got.nearestMm, `the hand's nearest to the drawn skin in the whole lead: ${told}`).toBeGreaterThanOrEqual(120);
       expect(got.said, told).toEqual([]);
+    });
+  }
+
+  // IN THE ANTE (B8190: "verify the moving ante case separately (no moving-the-goalpost)"): the hand sets out on tick
+  // 30 and comes to rest on tick 201, while he calls the ante (world.men.Sal.action "call the ante", 124 to 255). The
+  // bars are the bars of the rows at rest, each one; the one line that differs is his action on the tick the touch
+  // is said, which is the ante's own name here, not "idle".
+  for (const [set, place] of cells) {
+    row(set, place, 20, `${set} files, the ${place}, WHILE HE CALLS THE ANTE: the wrist led slowly to rest 20 mm off the drawn skin is said on Sal, once, and he answers it`, async () => {
+      const { got, told, restMm } = await play(set, place, 20, IN_ANTE_FROM);
+      expect(restMm.least, `the drawn skin's nearest to the resting hand: ${told}`).toBeGreaterThanOrEqual(5);
+      expect(restMm.most, `the drawn skin's furthest from the resting hand: ${told}`).toBeLessThanOrEqual(35);
+      expect(got.onSal.length, told).toBe(1);
+      const saidAt = got.onSal[0]!.tick - restMm.from - 1;
+      expect(restMm.idleToSaid, `his action on the tick the touch is said: ${told}`).toBe("call the ante");
+      expect(restMm.answerAt, `the tick his answer begins (the touch said on ${saidAt + restMm.from + 1}): ${told}`).toBeGreaterThan(saidAt);
+      expect(restMm.answerAt, `the tick his answer begins (the touch said on ${saidAt + restMm.from + 1}): ${told}`).toBeLessThanOrEqual(saidAt + 6);
+      expect(got.said.length, told).toBe(1);
+    });
+  }
+
+  for (const [set, place] of cells) {
+    row(set, place, 150, `${set} files, the ${place}, WHILE HE CALLS THE ANTE: the wrist led slowly to rest 150 mm off the drawn skin is not said`, async () => {
+      const { got, told, restMm } = await play(set, place, 150, IN_ANTE_FROM);
+      expect(restMm.restActs, `his actions while the hand rested: ${told}`).toEqual(["call the ante"]);
+      expect(got.said, told).toEqual([]);
+      // The same bar as at rest. His head goes where the ante's performance has it and the led hand, 20 mm a tick,
+      // follows it a tick behind: where this reads under 120 the row is red and says by how much.
+      expect(got.nearestMm, `the hand's nearest to the drawn skin in the whole lead: ${told}`).toBeGreaterThanOrEqual(120);
     });
   }
 });

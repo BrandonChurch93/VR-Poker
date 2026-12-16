@@ -9,24 +9,34 @@
 // beside it: the table's own words of today (src/scenes/table/bought.ts, stepBought: an order named gone goes, and a
 // thing of it in a hand goes too when usedUp names it: the hand is let go). The same ids stand for that tick in
 // world.shop.taken (the men's cue of the instant). While he has them a row each stands in world.shop.kept,
-// `{ id, man: "Vince", since, away }`, for the men (he pockets it: nothing draws it). On the tick the hand is over
+// `{ id, man: "Vince", since, away, source, p, slot }`: the shop's drawer shows the thing at keptAt(row, tick)
+// (src/shop/kept.ts: from where it was, by his hand, to its rest on the rail at his far side) and the men's solver
+// aims his hand at the same point. On the tick the hand is over
 // (the game's hand_ended; coolTempersOnHandEnd gives his things back) they are said in world.shop.back, one every
 // KEEP.betweenTicks ticks, each for ONE tick with the place and the speed it leaves him with: the ball's own road
 // (src/shop/ballback.ts, ballBackOf: his roll over the felt where a way is free, his throw where none is).
 // NOT HERE: no arm of his moves for the take or the return (the men's). A new night clears it (newKeepMemory).
 import type { Thing, Vec3, World } from "../core/world";
 import { ballBackOf, feltThingsOf, type BallBack, type FeltKinds } from "./ballback";
+import { keptRestOf } from "./kept";
 
 /** Ticks between two things given back: no two are set in the air in one another. */
 export const KEEP = { betweenTicks: 12, awayWithinTicks: 3 } as const;
 
-/** One thing he has: its id in world.things, since which tick; `away`: the table has set it away; `dueAt`: the tick it is given back on. */
+/**
+ * One thing he has: its id in world.things, since which tick; `away`: the table has set it away; `dueAt`: the tick it
+ * is given back on. `source`: where the thing was on the tick he took it; `p`: where it rests while he has it; `slot`:
+ * which place of rest (src/shop/kept.ts: keptAt(row, tick) is where it is drawn on a tick, from `source` to `p`).
+ */
 export interface VinceKept {
   id: string;
   man: "Vince";
   since: number;
   away: boolean;
   dueAt?: number;
+  source: Vec3;
+  p: Vec3;
+  slot: number;
 }
 export interface KeepMemory {
   kept: VinceKept[];
@@ -83,7 +93,11 @@ export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, 
     for (const t of list) {
       // Every thing of the order that is in the world: one away already (a stuck dart, a launched rocket) is not his to take.
       if (!t || t.data?.bought !== uid || t.where === "away" || mem.kept.some((k) => k.id === t.id)) continue;
-      mem.kept.push({ id: t.id, man: "Vince", since: tick, away: false });
+      // The first place of rest none of his things has.
+      let slot = 0;
+      while (mem.kept.some((k) => k.slot === slot)) slot++;
+      const rest = keptRestOf(slot, feltY);
+      mem.kept.push({ id: t.id, man: "Vince", since: tick, away: false, source: finite3(t.p) ? [t.p[0], t.p[1], t.p[2]] : rest, p: rest, slot });
       (taken ??= []).push(t.id);
       if (!(orders ??= []).includes(uid)) orders.push(uid);
       changed = true;
