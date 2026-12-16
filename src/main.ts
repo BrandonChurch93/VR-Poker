@@ -20,7 +20,8 @@ import { allPresetNames, isGamePreset } from "./capture/presets";
 import { gameViewNames } from "./capture/views";
 import { gagNames } from "./shop/gags";
 import { readAddress } from "./core/address";
-import { canHeadset, HEADSET_MODE, headsetSessionInit } from "./core/headset";
+import { canHeadset } from "./core/headset";
+import { reserveHeadset } from "./capture/headset";
 import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
 import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
@@ -435,52 +436,46 @@ const page: Page = {
       void beginDeferredFaces();
       void beginDeferredPortraits();
     }
-    // B2264 (4): ask for the headset session synchronously in the press, before awaiting started or the button shares,
-    // so transient user activation is never lost across async waits.
-    const xr = options?.headset
-      ? (navigator as unknown as { xr?: { requestSession(mode: string, init: unknown): Promise<unknown> } }).xr
-      : undefined;
-    const requestedSession = xr
-      ? xr.requestSession(HEADSET_MODE, {
-          requiredFeatures: [...headsetSessionInit.requiredFeatures],
-          optionalFeatures: [...headsetSessionInit.optionalFeatures],
-        })
-      : null;
-    if (requestedSession) requestedSession.catch(() => {});
-    const api = await started;
-    // B8399: the night before is over (its farewell said): this press starts a fresh one, before its opening lines are
-    // decoded and before the session starts. A seed named in the address is played again; else a new one is drawn, as a
-    // reload draws one. A night in progress (a session lost and asked for again) goes on where it stopped.
-    if (api.again(address.seed ?? drawnSeed())) world = api.state() as World;
-    // The press came before the sound's start had answered: asked again, still inside the browser's allowance for that press.
-    if (!sounds) sounds = sound.sitDown();
-    // With no sound files on main nothing was asked of the sound, and the game runs silent.
-    if (!sounds && mode !== "capture" && SOUND_IS_SHIPPED) {
-      if (requestedSession) void requestedSession.then((s) => (s as { end?: () => Promise<void> })?.end?.().catch(() => {}), () => {});
-      throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
-    }
-    // B2250 (3), B2309 (3)-(4): Sit down waits until the button's share of both sound and face files is in,
-    // and until started or coming opening lines finish decoding (inside the button's own bound).
-    if (mode === "live" && SOUND_IS_SHIPPED) {
-      await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
-      const wBeforeSit = api.state() as World | null;
-      if (wBeforeSit) await waitForButtonLines(wBeforeSit, sound);
-    }
-    let refused = false;
-    if (requestedSession) {
-      // The session was asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
-      try {
-        await api.headset.start({ requestSession: () => requestedSession });
-      } catch (e) {
-        console.warn(`VR Poker: ${copy.seated.noSession} ${e instanceof Error ? e.message : String(e)}`);
-        refused = true;
+    // Ask in the press, not after loading the room. Release even a late grant if anything
+    // fails before the renderer can take it (ready, the next night, or its opening lines).
+    const requestedSession = options?.headset ? reserveHeadset(() => navigator.xr) : null;
+    try {
+      const api = await started;
+      // B8399: the night before is over (its farewell said): this press starts a fresh one, before its opening lines are
+      // decoded and before the session starts. A seed named in the address is played again; else a new one is drawn, as a
+      // reload draws one. A night in progress (a session lost and asked for again) goes on where it stopped.
+      if (api.again(address.seed ?? drawnSeed())) world = api.state() as World;
+      // The press came before the sound's start had answered: asked again, still inside the browser's allowance for that press.
+      if (!sounds) sounds = sound.sitDown();
+      // With no sound files on main nothing was asked of the sound, and the game runs silent.
+      if (!sounds && mode !== "capture" && SOUND_IS_SHIPPED) {
+        throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
       }
+      // B2250 (3), B2309 (3)-(4): Sit down waits until the button's share of both sound and face files is in,
+      // and until started or coming opening lines finish decoding (inside the button's own bound).
+      if (mode === "live" && SOUND_IS_SHIPPED) {
+        await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
+        const wBeforeSit = api.state() as World | null;
+        if (wBeforeSit) await waitForButtonLines(wBeforeSit, sound);
+      }
+      let refused = false;
+      if (requestedSession) {
+        // The session was asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
+        try {
+          await api.headset.start(requestedSession);
+        } catch (e) {
+          console.warn(`VR Poker: ${copy.seated.noSession} ${e instanceof Error ? e.message : String(e)}`);
+          refused = true;
+        }
+      }
+      api.sit();
+      const w = api.state() as World;
+      // When resuming a farewell, talk.memory already counts this night.
+      const nightNumber = w.game.view?.nightNumber ?? (w.talk?.memory.nightsPlayed ?? 0) + 1;
+      return { seed: w.seed, nightNumber, sessionRefused: refused };
+    } finally {
+      requestedSession?.release();
     }
-    api.sit();
-    const w = api.state() as World;
-    // When resuming a farewell, talk.memory already counts this night.
-    const nightNumber = w.game.view?.nightNumber ?? (w.talk?.memory.nightsPlayed ?? 0) + 1;
-    return { seed: w.seed, nightNumber, sessionRefused: refused };
   },
   onSessionEnd(listener) {
     sessionEnded.push(listener);

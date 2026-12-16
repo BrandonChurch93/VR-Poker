@@ -98,7 +98,8 @@ export const buildPage = (): PageHandle => {
   // feature. On a host that serves nothing as a top page, a sentence and no link. Elsewhere a real link to this
   // document's own address (nothing after its path), opened by the visitor's press; the words and the address
   // under it come up only after that press, and go when the visitor sits down.
-  const own = ownPageOf(readFrame(window), location.href);
+  const framePolicy = readFrame(window);
+  const own = ownPageOf(framePolicy, location.href);
   const ownAddressText = own.kind === "link" ? own.address : "";
   const ownOpen = el("a", { id: "own-page", class: "small", href: ownAddressText, target: "_blank", rel: "noopener" }, copy.page.ownPage);
   const ownSay = el("p", { id: "own-say" });
@@ -246,6 +247,8 @@ export const buildPage = (): PageHandle => {
 
   // ---- Sit down ----
   const seated = (answer?: { sessionRefused?: boolean }) => {
+    // Do not let a late answer hide a failed-start screen or a return to the lobby.
+    if (state !== "sitting") return;
     // B8022 (b): a session that was asked for and not given is no headset session; the probe's text must not
     // name its frames a headset's.
     if (answer?.sessionRefused) inHeadset = false;
@@ -261,10 +264,9 @@ export const buildPage = (): PageHandle => {
   sit.addEventListener("click", () => {
     if (state !== "first" || loadingSeat) return;
     set("sitting");
-    // The press itself starts the night. The headset check was asked for when the Page came; if its
-    // answer is not in yet, the short wait for it still counts as this press for the browser.
-    if (!page || headset !== null) go(headset === true);
-    else page.canHeadset().then(go, () => go(false));
+    // Keep sound and requestSession on this click's stack. The one support check started at attach
+    // may still be pending (or never answer). Only a known headset browser tries VR in that case.
+    go(framePolicy.allowed !== false && (headset ?? headsetBrowser));
   });
 
   // ---- the page's own frame callback: the readout, the probe, and the end of the night ----

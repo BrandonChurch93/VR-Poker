@@ -37,24 +37,88 @@ interface XRLike {
   requestSession(mode: string, init: unknown): Promise<unknown>;
 }
 
+const ask = async (read: () => XRLike | undefined): Promise<XRSession> => {
+  // The getter as well as the call can throw. Run both BEFORE yielding the press; an async
+  // function turns a synchronous refusal into the same rejection as a dismissed prompt.
+  const xr = read();
+  if (!xr) throw new Error("WebXR is no longer available.");
+  return (await xr.requestSession(HEADSET_MODE, { requiredFeatures: [...headsetSessionInit.requiredFeatures], optionalFeatures: [...headsetSessionInit.optionalFeatures] })) as XRSession;
+};
+
+/** A failed start must not wait on another browser prompt or lose its own error to a failed end. */
+const giveBack = async (session: XRSession) => {
+  try {
+    await session.end();
+  } catch {
+    // The device may already have closed the session.
+  }
+};
+
+/** Ask in the press, before the game is ready. Until the renderer claims it, the press owns the
+ * session, including a grant that arrives AFTER a failed start and one closed while sound loads. */
+export const reserveHeadset = (read: () => XRLike | undefined) => {
+  let ended = false;
+  let released = false;
+  let claimed = false;
+  const closed = () => void (ended = true);
+  const grant = ask(read).then((session) => {
+    session.addEventListener("end", closed, { once: true });
+    return session;
+  });
+  // A refusal can arrive well before the renderer is ready to claim the session.
+  void grant.catch(() => {});
+  return {
+    async requestSession() {
+      const session = await grant;
+      if (ended || claimed || released) throw new Error("Headset session unavailable before the game started.");
+      claimed = true;
+      session.removeEventListener("end", closed);
+      return session;
+    },
+    release() {
+      if (claimed || released) return;
+      released = true;
+      void grant.then((session) => {
+        session.removeEventListener("end", closed);
+        if (!ended) void giveBack(session);
+      }, () => {});
+    },
+  };
+};
+
 /** Asks for the session and gives it to the renderer. Must be called from the press itself (a browser asks for that). */
 export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGLRenderer; config: ShowcaseConfig; onEnd: () => void }): Promise<HeadsetSession> => {
   const { renderer, config } = o;
-  const session = (await o.xr.requestSession(HEADSET_MODE, { requiredFeatures: [...headsetSessionInit.requiredFeatures], optionalFeatures: [...headsetSessionInit.optionalFeatures] })) as XRSession;
+  const session = await ask(() => o.xr);
+  const wasEnabled = renderer.xr.enabled;
+  let bound = false;
   let ended = false;
   let whenEnded: () => void = () => {};
   const hasEnded = new Promise<void>((resolve) => (whenEnded = resolve));
-  session.addEventListener("end", () => {
+  const closed = () => {
     if (ended) return;
     ended = true;
-    o.onEnd();
     whenEnded();
-  });
-  renderer.xr.enabled = true;
-  renderer.xr.setReferenceSpaceType(HEADSET_SPACE);
-  await renderer.xr.setSession(session);
-  // The headset's own floor space, as the renderer asked for it. The room's space is an offset of this one.
-  const base = renderer.xr.getReferenceSpace() as XRReferenceSpace;
+    // Only a session that actually started may stop the night and its sound.
+    if (bound) o.onEnd();
+  };
+  let base: XRReferenceSpace;
+  try {
+    session.addEventListener("end", closed, { once: true });
+    renderer.xr.enabled = true;
+    renderer.xr.setReferenceSpaceType(HEADSET_SPACE);
+    await Promise.race([renderer.xr.setSession(session), hasEnded]);
+    if (ended) throw new Error("Headset session ended during setup.");
+    // The room uses an offset of the headset's own floor space.
+    const space = renderer.xr.getReferenceSpace();
+    if (!space) throw new Error("The headset did not give a floor space.");
+    base = space;
+    bound = true;
+  } catch (error) {
+    renderer.xr.enabled = wasEnabled;
+    if (!ended) void giveBack(session);
+    throw error;
+  }
   let room: XRReferenceSpace | null = null;
   let seat: Pose | null = null;
   let latest: HeadsetFrame | null = null;
@@ -66,6 +130,7 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
 
   return {
     frame(given, again = false) {
+      if (ended) return false;
       const frame = given as XRHeadsetFrameLike;
       frames++;
       let fresh = false;

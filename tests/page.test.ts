@@ -323,6 +323,60 @@ describe("the page, by keyboard only", () => {
   }, 120000);
 
 
+  it.each([
+    ["desktop", false, false, false],
+    ["headset", true, false, true],
+    ["headset without permission", true, true, false],
+  ] as const)("an unanswered headset check never consumes the %s press or starts a second check", async (_where, inHeadset, denied, expected) => {
+    const init: (() => void)[] = [];
+    if (inHeadset) init.push(() => {
+      Object.defineProperty(navigator, "userAgent", { value: "OculusBrowser Quest" });
+    });
+    if (denied) init.push(() => {
+      Object.defineProperty(document, "featurePolicy", { value: { allowsFeature: () => false } });
+    });
+    const main = fakeMain(undefined, undefined, 'new Promise(resolve => { calls.push(["probe"]); window.fake.answer = resolve; })');
+    const { page } = await openPage({ main, init });
+    try {
+      // Read synchronously on the click stack, not after a microtask or a frame.
+      const calls = await page.evaluate(() => {
+        const button = document.querySelector<HTMLButtonElement>("#sit")!;
+        button.click();
+        button.click();
+        return (window as unknown as { fake: { calls: unknown[] } }).fake.calls.slice();
+      });
+      expect(calls).toEqual([["probe"], ["sitDown", { headset: expected }]]);
+      expect((await read(page)).state).toBe("seated");
+      // A late answer is for a future press. It cannot move this player to a different session.
+      await page.evaluate(() => (window as unknown as { fake: { answer(can: boolean): void } }).fake.answer(true));
+      expect((await read(page)).calls).toEqual(calls);
+      await page.evaluate(() => (window as unknown as { fake: { sessionEnd(): void } }).fake.sessionEnd());
+      await page.click("#sit");
+      expect((await read(page)).calls).toEqual([...calls, ["standUp"], ["sitDown", { headset: !denied }]]);
+    } finally {
+      await page.context().browser()!.close();
+    }
+  }, 120000);
+
+  it("a failed start stays failed if the press answers late", async () => {
+    const main = fakeMain(undefined, "new Promise(resolve => { window.fake.finish = resolve; })");
+    const { page } = await openPage({ main });
+    try {
+      await page.click("#sit");
+      expect((await read(page)).state).toBe("sitting");
+      await page.evaluate(() => {
+        const fake = (window as unknown as { fake: { showFailedStart(): void; finish(value: object): void } }).fake;
+        fake.showFailedStart();
+        fake.finish({ seed: 1, nightNumber: 1 });
+      });
+      const p = await read(page);
+      expect(p.state).toBe("failedStart");
+      expect(p.calls).toEqual([["sitDown", { headset: false }], ["standUp"]]);
+    } finally {
+      await page.context().browser()!.close();
+    }
+  }, 120000);
+
   // B8022 (b), Dec 15, 2026: a headset session that was asked for and not given. src/main.ts answers sitDown
   // with sessionRefused, and the seated page then keeps its one sentence (copy.seated.noSession) where it can
   // be read: inside the window, under the picture, nothing to press beside it. With no such field in the
