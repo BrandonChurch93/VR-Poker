@@ -504,3 +504,5 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - endsbyhands probe: /dev/shm/b8022/zz.ends.probe.ts, log ends.call.log.
 
 ## 7:27 AM Dec 16: fallback line e251d46d49; 35 area files, 33 exit 0; men.salpot 3 of 4 (lead), game.endsbyhands 8 of 14 (mine, causes traced, patch next). MEASURED.
+
+## 7:40 AM Dec 16: new cumulative branch agent/b8661-game 3b646cac18 (lead 92790f7ec, light 8be15baf53, endsbyhands 696d4f1d15 14 of 14, reader adad5f0cf2). Checks running: Vince ways on 5 seeds for efa3f5afb8, shop reds, FLAME kind. MEASURED.
