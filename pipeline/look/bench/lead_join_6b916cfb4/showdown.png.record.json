@@ -1,0 +1,109 @@
+{
+  "made": "Dec 15, 2026, 10:12 PM MT",
+  "agent": "lead",
+  "commit": "6b916cfb4",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Chromium 156.0.8078.48",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 2,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still",
+  "view": "eyes",
+  "frame": 104,
+  "preset": "hand.showdown",
+  "seed": 1987,
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+  },
+  "diagnostic": "none",
+  "takeSha256": "273da0919e2309dea2bcb2e5fa2443b73eac36303e84dfb341e71e3ae267a123",
+  "loadSeconds": 17.132087856,
+  "drawSeconds": 19.537751591,
+  "stats": {
+    "calls": 81,
+    "triangles": 179144,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 75,
+    "textures": 122,
+    "programs": 61,
+    "perSample": {
+      "calls": 79,
+      "triangles": 179140
+    }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "standIns": [
+    "donnie.action.look-at-another-man",
+    "donnie.action.look-at-the-player",
+    "donnie.action.swap-cards",
+    "vince.action.ask-for-cards",
+    "vince.action.fold",
+    "vince.action.look-at-another-man",
+    "vince.action.look-at-his-cards",
+    "vince.action.look-at-the-player",
+    "vince.action.sip"
+  ],
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "rough"
+    },
+    "Vince": {
+      "drawn": "built",
+      "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+      "set": "rough"
+    },
+    "Donnie": {
+      "drawn": "built",
+      "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+      "set": "rough"
+    }
+  },
+  "standInStatus": {
+    "registerKnown": true,
+    "registerRows": 1838,
+    "registerStandIns": 299,
+    "byUnit": {
+      "sal": 37,
+      "vince": 85,
+      "donnie": 72,
+      "hands": 4,
+      "sound": 101
+    },
+    "flagged": [
+      "donnie.action.look-at-another-man",
+      "donnie.action.look-at-the-player",
+      "donnie.action.swap-cards",
+      "vince.action.ask-for-cards",
+      "vince.action.fold",
+      "vince.action.look-at-another-man",
+      "vince.action.look-at-his-cards",
+      "vince.action.look-at-the-player",
+      "vince.action.sip"
+    ],
+    "flaggedNotInRegister": [],
+    "fellBack": [],
+    "units": [
+      "sal",
+      "hands",
+      "vince",
+      "donnie",
+      "sound"
+    ],
+    "total": 299,
+    "continuing": true
+  }
+}
