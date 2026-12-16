@@ -215,7 +215,13 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         // tick 6412 and was at (-0.113, 0.755, 0.349) five ticks later, 24.6 mm off, the hand not having moved; the
         // hand that came for it then stood with a finger's end 9.4 mm inside his roll's outline. The reach keeps
         // the time of the way to the pose on the felt (layDown), so no line of the night moves for it.
-        const top = shape.kind === "stack" ? Math.max(feltY, ...port.all(world).filter((o) => o.kind === "stack" && o.where === "table" && o.id !== shape.id && Math.hypot(o.p[0] - at[0], o.p[2] - at[2]) < o.radius).map((o) => o.p[1] + o.halfHeight)) : feltY;
+        // A ROLL LAID ON HIS PILE TOO (the lead's B8746). MEASURED before this, CALL night seed 1987, hand 3: the roll
+        // put `on` his bet's pile of three stacks was let go 12 mm into it, the table set it on the pile's top in
+        // that tick (y 0.773 to 0.785), and the hand that drew back 13 ticks later took it 47.6 mm toward him and
+        // off the pile. So a roll put on a thing that lies on the table goes by the same top; put at a place of its
+        // own it is laid on the felt as before.
+        const piled = shape.kind === "stack" || (shape.kind === "roll" && base !== null && base.where === "table");
+        const top = piled ? Math.max(feltY, ...port.all(world).filter((o) => o.kind === "stack" && o.where === "table" && o.id !== shape.id && Math.hypot(o.p[0] - at[0], o.p[2] - at[2]) < o.radius).map((o) => o.p[1] + o.halfHeight)) : feltY;
         if (top > feltY + 1e-6) {
           const on: Vec3 = [at[0], at[1] + top - feltY, at[2]];
           return layDown(world, step.hand, shape, on, carryPose(step.hand, c, shape, on, up ? "up" : "down"), pose);
