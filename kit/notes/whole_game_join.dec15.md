@@ -238,3 +238,7 @@
 ## 6:00 PM Dec 15: n40 run
 - MEASURED: n40 6f608b00b99e: files 43, exit 0 43; tests passed 328, failed 0, skipped 0, todo 0, expected fail 17; red files so far: none
 - HELD: the shop offer 10 40dd1041f45c (5:46 PM; holds the first table 99a91155bc and offer 9).
+
+## 6:17 PM Dec 15: n40 run
+- MEASURED: n40 6f608b00b99e: files 66, exit 0 65; tests passed 467, failed 2, skipped 0, todo 0, expected fail 24; red files so far: men.pacestep 
+- HELD: the second table offer 12 89fe9c0b557b (6:12 PM; on offers 5 to 11).
