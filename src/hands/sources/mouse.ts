@@ -236,8 +236,14 @@ export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stac
  * flame_at_man). MEASURED before this, mouse and keys only: leaned (E) with the pointer on Vince or Donnie the
  * lighter stayed 0.657 to 0.665 m from the middle of his head and the shop heard nothing. (Kept here and not in
  * ../grips.ts while the lead holds that file for the fan, B8547.)
+ *
+ * The two bottles too (the lead's B8591, "pour on a man"): the shop hears a drink on a man where the bottle spills
+ * within reach of his head (src/shop/hears.ts, poursHeard). MEASURED before: leaned with the pointer on Donnie the
+ * bottle stayed 0.589 m from his head and T poured on the felt. A bottle is brought STANDING (BROUGHT_STANDING): it
+ * is not turned to lead the hand, so nothing leaves it until T tips it.
  */
-export const BROUGHT_ALSO: readonly string[] = ["lighter"];
+export const BROUGHT_ALSO: readonly string[] = ["lighter", "beer_bottle", "whiskey_bottle"];
+export const BROUGHT_STANDING: readonly string[] = ["beer_bottle", "whiskey_bottle"];
 const broughtToHead = (shape: Pick<ThingShape, "kind">): boolean => isBrought(shape) || BROUGHT_ALSO.includes(shape.kind);
 /**
  * THE THINGS THROWN AT A MAN (the lead's B8530: "finish firecracker throw"): what the shop hears of them it hears
@@ -727,7 +733,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the thing in the hand as the hands' system has it now, in the wrist's own frame; it leads the hand to him
     const inHand = rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p));
     if (!(len(inHand) > 1e-6)) return null;
-    const q = tidyQ(qMul(qArc(norm(rot(base.q, inHand)), u), base.q));
+    // (a bottle keeps the turn it is carried or tipped with: BROUGHT_STANDING)
+    const q = BROUGHT_STANDING.includes(shape.kind) ? base.q : tidyQ(qMul(qArc(norm(rot(base.q, inHand)), u), base.q));
     return { ...base, q, p: tidy3(onArm(side, sub(middle, rot(q, inHand)))) };
   };
   /** The wrist that holds an aimed thing on the arm with its nozzle at the pointer's place (AIM); null where the hand does not have it yet. */
@@ -2367,6 +2374,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // hand at rest, the left passing 67 mm over it, stepped 169.0 mm up in one tick. So a place over it that is
       // farther than a tick's top step is gone toward round the 0.2 m, a top step at a time.
       next = dist(over, h.p) <= top + 1e-9 ? over : roundTo(h.p, over, o.p, apart, top);
+    }
+    // A BOTTLE BROUGHT TO A HEAD COMES BACK ON THE ARM (BROUGHT_STANDING). MEASURED before this: the whiskey bottle at
+    // Donnie's head at the arm's end, E let go: 3 ticks on, the shoulder gone back under it, the wrist was 73
+    // micrometres past the arm for one tick (the lag above goes from where the wrist was). The wrist goes with the arm.
+    if (h.mode === "carry" && h.sendTo == null && len(s.lean) > 0) {
+      const bottle = held(world, h);
+      if (bottle && BROUGHT_STANDING.includes(bottle.kind)) next = onArm(side, next);
     }
     // THE BOUND (rulings B1286, 2 and 3; B1295, 3 (i)): a hand that carries, or goes on after a throw, is asked no
     // farther from its shoulder than the arm and the lean. A carried thing with a way of its own is let go as the
