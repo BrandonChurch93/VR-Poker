@@ -1,8 +1,10 @@
-// THE BOOMBOX'S TAPE DOOR (the lead's B8306 and B8324, Dec 16, 2026). Eject opens the door with the tape still in
-// it; the first Play from open reseats the tape and shuts the door (src/shop/items.ts, the boombox's row, keeps
-// `tapeDoorOpen` and `tapeDoorMovedAtTick` in the room's state; the engine mirrors both onto world.shop).
+// THE BOOMBOX'S TAPE DOOR (the lead's B8306, B8324 and B8344, Dec 16, 2026). Eject opens the door with the tape
+// still in it; the first Play from open reseats the tape and shuts the door (src/shop/items.ts, the boombox's row,
+// keeps `tapeDoorOpen`, `tapeDoorMovedAtTick` and `tapeDoorOpenAtMove` in the room's state; the engine saves the
+// three and mirrors them onto world.shop).
 // What is here needs no page: where the door is on the thing, and how far open it stands on a tick, from those
-// two fields and the tick alone (no memory of a frame: the same tick is drawn the same whenever it is drawn).
+// three fields and the tick alone (no memory of a frame: the same tick is drawn the same whenever it is drawn,
+// after a save and in a replay too).
 // The door as drawn is in src/shop/boomdoor3d.ts, laid by the same numbers.
 import type { World } from "../core/world";
 
@@ -39,30 +41,27 @@ export const BOOM_DOOR = {
   shutTicks: 15,
 } as const;
 
-/** What the room says of the door (the lead lands the two fields on ShopSlice; read through this until then). */
-export interface TapeDoorSlice {
-  tapeDoorOpen?: boolean;
-  tapeDoorMovedAtTick?: number | null;
-}
-
 const smooth = (x: number): number => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+const share01 = (x: unknown): number => (typeof x === "number" && x >= 0 && x <= 1 ? x : 0);
 
 /**
- * How far open the door stands on a tick, 0 (shut) to 1 (full open). Open: it swings out over `openTicks` from
- * the tick it moved. Shut: it swings in over `shutTicks` from the tick it moved, ALWAYS FROM FULL OPEN, so the
- * closing is drawn whole even when the play comes a few ticks after the eject. With no tick of a move (a night
- * that begins, a state brought back without one) it stands where the flag says.
+ * How far open the door stands on a tick, 0 (shut) to 1 (full open). From the tick it last began to move it
+ * swings from where it stood then (`openAtMove`) to full open over `openTicks`, or to shut over `shutTicks`: a
+ * key pressed in the middle of a swing turns the door round where it is, with no jump, and the move is over the
+ * same count of ticks after the key whatever was left of it. With no tick of a move (a night that begins) it
+ * stands where the flag says. A tick before the move (an older tick drawn again) reads where it stood at the move.
  */
-export const doorShare = (open: boolean, movedAtTick: number | null | undefined, tick: number): number => {
+export const doorShare = (open: boolean, movedAtTick: number | null | undefined, openAtMove: number | null | undefined, tick: number): number => {
   if (typeof movedAtTick !== "number" || !Number.isFinite(movedAtTick) || !Number.isFinite(tick)) return open ? 1 : 0;
+  const from = share01(openAtMove);
   const since = tick - movedAtTick;
-  if (since < 0) return open ? 0 : 1;
-  return open ? smooth(since / BOOM_DOOR.openTicks) : 1 - smooth(since / BOOM_DOOR.shutTicks);
+  if (since <= 0) return from;
+  return open ? from + (1 - from) * smooth(since / BOOM_DOOR.openTicks) : from * (1 - smooth(since / BOOM_DOOR.shutTicks));
 };
 
 /** The door's share on the world's tick, from world.shop alone. */
 export const doorShareOf = (world: Readonly<World>): number => {
-  const shop = world.shop as (World["shop"] & TapeDoorSlice) | undefined;
+  const shop = world.shop;
   if (!shop) return 0;
-  return doorShare(shop.tapeDoorOpen === true, shop.tapeDoorMovedAtTick, world.tick);
+  return doorShare(shop.tapeDoorOpen === true, shop.tapeDoorMovedAtTick, shop.tapeDoorOpenAtMove, world.tick);
 };

@@ -918,6 +918,8 @@ export interface ShopSlice {
   tapeDoorOpen: boolean;
   /** Tick of the last actual hinge change, not the last key pressed. */
   tapeDoorMovedAtTick: number | null;
+  /** How far open the door stood (0 to 1) on that tick: the swing drawn since starts there (src/shop/boomdoor.ts). */
+  tapeDoorOpenAtMove: number;
   /** The one serve under way, or null. A bought thing is in `bought` from the tick its slide ends. */
   serve: ShopServe | null;
   /** The struck flare, kept until its smoke has cleared, or null. */
@@ -1184,6 +1186,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       boomboxPlaying: false,
       tapeDoorOpen: false,
       tapeDoorMovedAtTick: null,
+      tapeDoorOpenAtMove: 0,
       serve: null,
       flare: null,
       marks: {

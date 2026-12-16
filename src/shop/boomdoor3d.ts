@@ -3,7 +3,7 @@
 // edge, and the tape that rides in the door (its body, its window, its two hubs). Shut, the tape is seen through
 // the frame. Open (after an eject), the frame leans out on its hinge and the tape stands up out of it: the tape
 // is in the machine and in view. The first Play from open swings it shut (world.shop.tapeDoorOpen and
-// tapeDoorMovedAtTick; the share of a tick is doorShareOf). Laid on the thing where the table has it.
+// tapeDoorMovedAtTick and tapeDoorOpenAtMove; the share of a tick is doorShareOf). Laid on the thing where the table has it.
 import * as THREE from "three";
 import type { Thing, World } from "../core/world";
 import { BOOM_DOOR, doorShareOf } from "./boomdoor";
