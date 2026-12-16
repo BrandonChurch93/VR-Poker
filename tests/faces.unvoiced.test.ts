@@ -7,9 +7,10 @@
 //   2. PER ID, NO SOUND FABRICATED: on the whole night no sound row, no line of the talk and no row of any man's
 //      body or face carries the id.
 //   3. PER CLASS, what a man does for the row with no sound:
-//      "cue"   F1.17: played whole (its own voice and face) as the script's cue D2.r04 on Vince's face.
+//      (F1.17 was "cue" till the lead's B8576: the script's cue D2.r04 is the same breath WITH its voice and
+//      is the talk's row. The row with no recording is now a face-only act, on Vince's silent reaction.)
 //      "body"  the men's own business, counted on the night (an action begun, or a tell held).
-//      "face"  F1.10, F1.11, F1.12, F1.21, F1.41 and F1.42: src/faces/acts.ts adds the file's brows, lids and
+//      "face"  F1.10, F1.11, F1.12, F1.17, F1.21, F1.41 and F1.42: src/faces/acts.ts adds the file's brows, lids and
 //              nose to his live face. Barred on every tick of both nights: the first tick adds nothing, no
 //              shape of the mouth and no other part of the face (line, head, eyes, breath, blink) differs from
 //              the same face with no act, and what the act adds never steps in one tick by more than its own
@@ -19,6 +20,13 @@
 //              act to the act's end), on a second row in the same act, on a row he was saying when the act
 //              began, and on a tick asked for alone (a saved world, and a second night stepped there).
 //      "mouth" the file moves the jaw alone: with no recording there is nothing to act (nothing is played).
+//   4. F1.42 HIT AGAIN IN THE GASP (the lead's B8567 and B8588): by the table's own last hit of each thing the
+//      gasp he is in plays on and the new one comes in under it: on the men's own step with the table's rows
+//      written by hand, and on a night by the hands (two dice and a lighter thrown at him, three real hits).
+//      The miss that stays is barred as it is: one thing that hits him twice inside 72 ticks begins again.
+//   5. F1.17 (the lead's B8570 and B8576): Vince's nose on his silent reaction ("lean back", "pleased") and on
+//      nothing else; counted on the nights beside the story row D2.r04; cut by another action it is gone on
+//      that tick and the drop is printed (a cut made by hand at 16, 20 and 24 ticks, and every cut of the nights).
 // PRINTED, not barred: the counts and ticks. Nothing here says a row is finished for the eye.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -27,13 +35,16 @@ import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type ManState, type World } from "../src/core/world";
-import { ACT_SECONDS, BAD_BEAT_KINDS, FACE_ACTS, PUFF_ACTION, SLOW_PUFF_VARIANT, aboveTheMouth, actFileOf, faceActAt, faceActsAt, firstRowSince, forgetActFiles, giveActFile } from "../src/faces/acts";
+import { SILENT_REACTION } from "../src/faces/silent-reaction";
+import { ACT_SECONDS, BAD_BEAT_KINDS, FACE_ACTS, PUFF_ACTION, SLOW_PUFF_VARIANT, aboveTheMouth, actFileOf, faceActAt, faceActsAt, firstRowSince, forgetActFiles, giveActFile, hitsKnown } from "../src/faces/acts";
 import { faceAt } from "../src/faces/face";
 import { liveOf } from "../src/faces/live";
 import { isMouthShape } from "../src/faces/names";
 import { readPerformance } from "../src/faces/performance";
 import type { Face, FaceGame, FaceWorld, Performance } from "../src/faces/types";
 import type { ManName } from "../src/game/events";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
 import { faceRowWorld } from "../src/scenes/men/facerow";
 import { menSystems } from "../src/scenes/sal/puppet/night";
 import { readTheList } from "../src/sound/testing/listread";
@@ -49,7 +60,7 @@ const ROWS: Row[] = [
   { id: "F1.13", man: "Sal", cls: "body", action: PUFF_ACTION, tell: "sal_puffs_faster" },
   { id: "F1.14", man: "Sal", cls: "body", action: "sip" },
   { id: "F1.15", man: "Sal", cls: "body", action: "shuffle" },
-  { id: "F1.17", man: "Vince", cls: "cue", action: "laugh" },
+  { id: "F1.17", man: "Vince", cls: "face" },
   { id: "F1.21", man: "Vince", cls: "face" },
   { id: "F1.28", man: "Vince", cls: "body", tell: "vince_toothpick_stops" },
   { id: "F1.30", man: "Vince", cls: "body", action: "sip" },
@@ -187,6 +198,9 @@ interface Night {
   laughs: { since: number; rows: string[] }[];
   /** The cue D2.r04 on Vince's face: the tick it is first read, what his body does then, and whether its sound row was written on its first tick. */
   cues: { tick: number; since: number; action: string; sounded: boolean }[];
+  /** Vince's silent reaction: the ticks it began on, and each one another action took before its 72 ticks were out (what the nose held on the tick before). */
+  pleased: number[];
+  cut17: { since: number; at: number; by: string; held: number }[];
   acts: Record<string, ActStat>;
   /** A slow puff of Sal's with no row on his face, 36 ticks into F1.12. */
   f12snap: { men: Record<ManName, ManState>; since: number; until: number } | null;
@@ -200,7 +214,7 @@ let night: Night;
 const runNight = (seed: number): Night => {
   const n = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true } as never);
   const world = n.engine.world as World;
-  const out: Night = { seed, ticks: 0, heard: new Set(), begun: {}, tellTicks: {}, puffsUnderTell: 0, laughs: [], cues: [], acts: {}, f12snap: null, hits: 0, snaps: [] };
+  const out: Night = { seed, ticks: 0, heard: new Set(), begun: {}, tellTicks: {}, puffsUnderTell: 0, laughs: [], cues: [], pleased: [], cut17: [], acts: {}, f12snap: null, hits: 0, snaps: [] };
   const stat = (id: string): ActStat => (out.acts[id] ??= { begun: 0, firsts: [], due: 0, rows: 0, second: 0, busy: 0, busyThenRow: 0, maxStep: 0, why: "", lidStepOnBlink: 0, mouth: [], other: [], firstTick: [], afterHandoff: [], overBound: [], cutPeak: 0, cutWhy: "", handoffStep: 0 });
   const note = (ids: string[], step: number, why: string) => {
     const bound = boundOf(ids);
@@ -214,6 +228,7 @@ const runNight = (seed: number): Night => {
   const inst = new Map<string, { row: number | null; busy: boolean; second: boolean }>();
   let heard = 0;
   let lastHit: number | null = null;
+  let on17: { since: number; until: number; tick: number; held: number } | null = null;
   for (let i = 0; i < 400000 && !world.game.over; i++) {
     n.engine.step(1);
     const tick = world.tick;
@@ -230,6 +245,7 @@ const runNight = (seed: number): Night => {
         out.begun[`${m} ${s.action}`] = (out.begun[`${m} ${s.action}`] ?? 0) + 1;
         if (m === "Sal" && s.action === PUFF_ACTION && s.tells.includes("sal_puffs_faster")) out.puffsUnderTell++;
         if (m === "Vince" && s.action === "laugh") out.laughs.push({ since: tick, rows: [] });
+        if (m === "Vince" && s.action === SILENT_REACTION.action && s.args?.[0] === SILENT_REACTION.arg) out.pleased.push(tick);
       }
       for (const t of s.tells) out.tellTicks[t] = (out.tellTicks[t] ?? 0) + 1;
     }
@@ -242,6 +258,11 @@ const runNight = (seed: number): Night => {
     for (const m of MEN) {
       const acts = faceActsAt(world, m, tick, config);
       const p = prev[m];
+      if (m === "Vince") {
+        const a17 = acts.find((a) => a.id === "F1.17");
+        if (!a17 && on17 && on17.tick === tick - 1 && tick < on17.until) out.cut17.push({ since: on17.since, at: tick, by: world.men.Vince.action, held: on17.held });
+        on17 = a17 ? { since: a17.since, until: a17.until, tick, held: 0 } : null;
+      }
       if (acts.length === 0) {
         // The tick after an act's last: what it still added goes to nothing.
         if (p && p.tick === tick - 1) { const last = most(p.d); note(p.ids, last.v, `seed ${seed} tick ${tick} ${m} ${last.name} to nothing after the act`); }
@@ -254,6 +275,7 @@ const runNight = (seed: number): Night => {
       const none = faceWithNoAct(world, m, tick);
       const d = added(f, none);
       const ids = acts.map((a) => a.id);
+      if (m === "Vince" && on17) on17.held = Math.max(0, ...Object.values(d).map((x) => Math.abs(x)));
       const before = p && p.tick === tick - 1 ? p.d : {};
       const blinkMoved = p !== undefined && p.tick === tick - 1 && p.blink !== f.blink;
       let step = 0;
@@ -335,10 +357,10 @@ beforeAll(async () => {
 }, 900_000);
 
 describe("the 22 rows of F1 with no recording, one by one", () => {
-  it("are 22, and the six face-only acts are rows of them, in the order of their ids", () => {
+  it("are 22, and the seven face-only acts are rows of them, in the order of their ids", () => {
     expect(ROWS.length).toBe(22);
     expect(IDS.size).toBe(22);
-    expect(FACE_ACTS.map((r) => r.id)).toEqual(["F1.10", "F1.11", "F1.12", "F1.21", "F1.41", "F1.42"]);
+    expect(FACE_ACTS.map((r) => r.id)).toEqual(["F1.10", "F1.11", "F1.12", "F1.17", "F1.21", "F1.41", "F1.42"]);
     for (const r of FACE_ACTS) expect(ROWS.find((x) => x.id === r.id && x.man === r.man)?.cls, r.id).toBe("face");
     expect(ROWS.filter((r) => r.cls === "face").map((r) => r.id)).toEqual(FACE_ACTS.map((r) => r.id));
     // One frame of a file is one tick: the bound on a one-tick step is read off the file's frames.
@@ -382,16 +404,80 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
     if (r.tell) expect(night.tellTicks[r.tell] ?? 0, r.tell).toBeGreaterThan(0);
   });
 
-  it("F1.17: the script's cue D2.r04 is played on Vince's face with its own voice and face file; a laugh of his body, where there is one, plays that row", () => {
-    const cues = [...nights[2]!.cues, ...nights[1987]!.cues];
-    // MEASURED on C 60f96dcea: Vince's body begins no laugh on either night; the cue is played once, on seed 1987.
-    expect(cues.length).toBeGreaterThan(0);
-    for (const c of cues) expect(c.sounded, `the cue at ${c.since}`).toBe(true);
-    for (const seed of [2, 1987]) for (const l of nights[seed]!.laughs) expect(l.rows, `seed ${seed}: the laugh at ${l.since}`).toEqual(["D2.r04"]);
+  it("F1.17 on the two nights: every silent reaction of Vince's (lean back, pleased) begins it and nothing else does; the story row D2.r04, the same breath with its voice, is the talk's and is not the act; every cut by another action is printed", () => {
     const manifest = json("public/audio/manifest.json") as { items: Record<string, unknown> };
     expect(manifest.items["D2.r04"]).toBeDefined();
     expect(fileOf("D2.r04")?.silent ?? false).toBe(false);
-    console.log(`[unvoiced] MEASURED F1.17 by its cue D2.r04: on Vince's face ${nights[2]!.cues.length} times on seed 2 and ${nights[1987]!.cues.length} on seed 1987 (${JSON.stringify(nights[1987]!.cues)}); laughs of Vince's body ${nights[2]!.laughs.length} and ${nights[1987]!.laughs.length}`);
+    // The same nine values of the nose in the two files: the act shows what the story row shows, with no voice.
+    const nose = (id: string): number[] => {
+      const file = fileOf(id)!;
+      const out: number[] = [];
+      for (let f = 0; f < file.frames; f++) { const v = aboveTheMouth(file, f, "Vince", config).noseSneerLeft ?? 0; if (v > 0) out.push(Math.round(v * 255)); }
+      return out;
+    };
+    expect(nose("F1.17")).toEqual([7, 19, 26, 24, 20, 15, 10, 5, 1]);
+    expect(nose("D2.r04")).toEqual(nose("F1.17"));
+    const cuts: string[] = [];
+    for (const seed of [2, 1987]) {
+      const n = nights[seed]!;
+      expect(n.pleased.length, `seed ${seed}`).toBeGreaterThan(0);
+      expect(n.acts["F1.17"]!.firsts, `seed ${seed}`).toEqual(n.pleased);
+      // A laugh of his body, where there is one, plays the story row; the row sounds where it is on his face.
+      for (const l of n.laughs) expect(l.rows, `seed ${seed}: the laugh at ${l.since}`).toEqual(["D2.r04"]);
+      for (const c of n.cues) expect(c.sounded, `seed ${seed}: the cue at ${c.since}`).toBe(true);
+      // The story row never plays inside the act (the reaction is what he does when no laugh of his may sound).
+      for (const c of n.cues) for (const since of n.pleased) expect(c.since >= since && c.since < since + ACT_TICKS, `seed ${seed}: the cue at ${c.since} in the act of ${since}`).toBe(false);
+      for (const c of n.cut17) cuts.push(`seed ${seed} the act of ${c.since} cut at ${c.at} (${c.at - c.since} ticks in) by "${c.by}", the nose held ${c.held.toFixed(4)}`);
+    }
+    console.log(`[unvoiced] MEASURED F1.17 on Vince's silent reaction: begun ${nights[2]!.pleased.length} times on seed 2 (${nights[2]!.pleased.join(", ")}) and ${nights[1987]!.pleased.length} on seed 1987 (${nights[1987]!.pleased.join(", ")}); the story row D2.r04 on his face ${nights[2]!.cues.length} and ${nights[1987]!.cues.length} times (${JSON.stringify(nights[1987]!.cues)}); begun while he was saying a line ${nights[2]!.acts["F1.17"]!.busy} and ${nights[1987]!.acts["F1.17"]!.busy}; a row of his began in the act ${nights[2]!.acts["F1.17"]!.rows} and ${nights[1987]!.acts["F1.17"]!.rows}; cut by another action before its 72 ticks ${cuts.length} (${cuts.join("; ") || "none"}); largest one-tick step ${Math.max(nights[2]!.acts["F1.17"]!.maxStep, nights[1987]!.acts["F1.17"]!.maxStep).toFixed(4)} under ${fileNumbers("F1.17").bound.toFixed(4)}`);
+  });
+
+  it("F1.17 cut by hand: another action 16, 20 and 24 ticks into the reaction takes his face on that tick (the incoming action wins); a lean back that is not pleased and another man's pleased lean back show no nose", () => {
+    const worldOf = (man: ManName, over: Partial<ManState>): World => {
+      const w = emptyWorld(config, config.seed);
+      Object.assign(w.men[man], over);
+      return w;
+    };
+    const SINCE = 100;
+    const on = { action: SILENT_REACTION.action, args: [SILENT_REACTION.arg], actionSince: SINCE, actionUntil: SINCE + 90 } as unknown as Partial<ManState>;
+    const noseAt = (w: World, man: ManName, tick: number): number => (face(w, man, tick).shapes.noseSneerLeft ?? 0) - (faceWithNoAct(w, man, tick).shapes.noseSneerLeft ?? 0);
+    const whole = worldOf("Vince", on);
+    // Whole: nothing on its first tick, the file's nine values of the nose on nine ticks running, nothing after to its last, gone at 72.
+    expect(faceActsAt(whole, "Vince", SINCE - 1, config)).toEqual([]);
+    expect(faceActsAt(whole, "Vince", SINCE, config).map((a) => a.id)).toEqual(["F1.17"]);
+    expect(noseAt(whole, "Vince", SINCE)).toBe(0);
+    const pulse: number[] = [];
+    for (let t = SINCE; t < SINCE + ACT_TICKS; t++) if (noseAt(whole, "Vince", t) > 0) pulse.push(t - SINCE);
+    expect(pulse.length).toBe(9);
+    expect(pulse[8]! - pulse[0]!).toBe(8);
+    expect(pulse[0]!).toBeGreaterThanOrEqual(EASE);
+    expect(pulse.map((t) => Math.round(noseAt(whole, "Vince", SINCE + t) * 255))).toEqual([7, 19, 26, 24, 20, 15, 10, 5, 1]);
+    const PEAK = SINCE + pulse[2]!;
+    expect(faceActsAt(whole, "Vince", SINCE + ACT_TICKS - 1, config).map((a) => a.id)).toEqual(["F1.17"]);
+    expect(faceActsAt(whole, "Vince", SINCE + ACT_TICKS, config)).toEqual([]);
+    expect(mouthDiff(face(whole, "Vince", PEAK), faceWithNoAct(whole, "Vince", PEAK), "Vince")).toEqual([]);
+    expect(rest(face(whole, "Vince", PEAK))).toBe(rest(faceWithNoAct(whole, "Vince", PEAK)));
+    const drops: string[] = [];
+    for (const into of [16, 20, 24]) {
+      const cut = SINCE + into;
+      const held = noseAt(whole, "Vince", cut - 1);
+      // The action that comes in, as the men's step writes it: his own since, the reaction kept as `before`.
+      const after = worldOf("Vince", { action: "sip", args: [], actionSince: cut, actionUntil: cut + 240, before: { action: SILENT_REACTION.action, since: SINCE, span: 90, variant: 0 } } as unknown as Partial<ManState>);
+      for (let t = cut; t < SINCE + ACT_TICKS; t++) {
+        expect(faceActsAt(after, "Vince", t, config), `cut ${into}, tick ${t}`).toEqual([]);
+        expect(noseAt(after, "Vince", t), `cut ${into}, tick ${t}`).toBe(0);
+      }
+      drops.push(`${into} ticks in ${held.toFixed(4)} to 0.0000`);
+    }
+    // The worst a cut can drop is the file's most; a cut after the last tick of the nose drops nothing.
+    expect(noseAt(whole, "Vince", PEAK)).toBeCloseTo(fileNumbers("F1.17").peak, 6);
+    expect(noseAt(whole, "Vince", SINCE + pulse[8]! + 1)).toBe(0);
+    // Not the reaction: a lean back with no argument (a lost bet), the pleased one of another man, another action with the argument.
+    expect(faceActsAt(worldOf("Vince", { ...on, args: [] } as Partial<ManState>), "Vince", PEAK, config)).toEqual([]);
+    expect(faceActsAt(worldOf("Vince", { ...on, args: ["You"] } as unknown as Partial<ManState>), "Vince", PEAK, config)).toEqual([]);
+    expect(faceActsAt(worldOf("Vince", { ...on, action: "lean in" } as Partial<ManState>), "Vince", PEAK, config)).toEqual([]);
+    for (const m of ["Sal", "Donnie"] as const) expect(faceActsAt(worldOf(m, on), m, PEAK, config).filter((a) => a.id === "F1.17"), m).toEqual([]);
+    console.log(`[unvoiced] MEASURED F1.17 cut by hand (another action takes him): ${drops.join("; ")}; the nose on ticks ${pulse[0]} to ${pulse[8]} of the reaction; the file's most ${fileNumbers("F1.17").peak.toFixed(4)}, its bound ${fileNumbers("F1.17").bound.toFixed(4)}`);
   });
 
   it.each(ROWS.filter((r) => r.cls === "mouth"))("$id: nothing is played for it (no act of the face names it)", (r) => {
@@ -678,5 +764,210 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
       expect(seen[tick]!.sal, `Sal at ${tick}`).toBeUndefined();
     }
     console.log(`[unvoiced] F1.42 on the men's step: hit at ${HIT}, act on ticks ${HIT}..${HIT + ACT_TICKS - 1}, eyes wide from tick ${Object.keys(seen).map(Number).find((t) => seen[t]!.wide)}; on the nights (no thing is thrown by the made-up player) hits on Donnie ${nights[2]!.hits} and ${nights[1987]!.hits}`);
+  });
+
+  /** F1.42's eye wide: the least and the most of its file, and what the act adds to his face at a tick. */
+  const wideOfFile = (): { least: number; most: number } => {
+    const file = fileOf("F1.42")!;
+    let least = 1;
+    let mostV = 0;
+    for (let f = 0; f < file.frames; f++) { const v = aboveTheMouth(file, f, "Donnie", config).eyeWideLeft ?? 0; least = Math.min(least, v); mostV = Math.max(mostV, v); }
+    return { least, most: mostV };
+  };
+
+  it("F1.42 hit again in the gasp, on the men's own step with the table's rows by hand: the first gasp plays on, the next comes in under it, nothing adds up, it ends 72 ticks after the last hit; one thing that hits twice begins again (the miss that stays)", () => {
+    const H1 = 40;
+    const H2 = H1 + 24;
+    const H3 = H2 + 40;
+    const END = H3 + ACT_TICKS;
+    // The table's own writing (src/scenes/table/things.ts, sayImpact): one row of `happened` on the tick, and the thing keeps its last hit.
+    const run = (hits: { tick: number; id: string; on: ManName }[]) => {
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers(config) };
+      const world = emptyWorld(config, config.seed);
+      const systems = menSystems();
+      for (const s of systems) s.init(world, ctx);
+      const seen: Record<number, { acts: number[]; wide: number; mouth: string[]; same: boolean; frame: number | undefined }> = {};
+      for (let tick = 0; tick < END + 8; tick++) {
+        const now = hits.filter((h) => h.tick === tick);
+        world.things.happened = now.map((h) => ({ what: "hit" as const, id: h.id, at: [0, 1, 0] as [number, number, number], speed: 2, on: h.on }));
+        for (const h of now) {
+          let t = world.things.list.find((x) => x.id === h.id);
+          if (!t) world.things.list.push((t = { id: h.id, kind: "die", data: {} } as never));
+          t!.data.lastHitTick = tick;
+          t!.data.lastHitOn = h.on;
+        }
+        for (const s of systems) s.step(world, stillInputs(tick, config), tick, ctx);
+        world.tick = tick + 1;
+        const f = face(world, "Donnie", tick);
+        const none = faceWithNoAct(world, "Donnie", tick);
+        seen[tick] = { acts: faceActsAt(world, "Donnie", tick, config).map((x) => x.since), wide: (f.shapes.eyeWideLeft ?? 0) - (none.shapes.eyeWideLeft ?? 0), mouth: mouthDiff(f, none, "Donnie"), same: rest(f) === rest(none), frame: f.act?.frame };
+      }
+      return { seen, world };
+    };
+    const file = wideOfFile();
+    const bound = fileNumbers("F1.42").bound;
+    // Three things, one hit each: 40, 64 (24 ticks into the first gasp), 104 (the last).
+    const { seen, world } = run([{ tick: H1, id: "die:a", on: "Donnie" }, { tick: H2, id: "die:b", on: "Donnie" }, { tick: H2 + 2, id: "die:s", on: "Sal" }, { tick: H3, id: "die:c", on: "Donnie" }]);
+    expect(world.men.Donnie.startledAt).toBe(H3);
+    expect(seen[H1 - 1]!.acts).toEqual([]);
+    expect(seen[H2 - 1]!.acts).toEqual([H1]);
+    expect(seen[H2]!.acts).toEqual([H1, H2]);
+    expect(seen[H3]!.acts).toEqual([H1, H2, H3]);
+    expect(seen[H1 + ACT_TICKS - 1]!.acts).toEqual([H1, H2, H3]);
+    expect(seen[H1 + ACT_TICKS]!.acts).toEqual([H2, H3]);
+    expect(seen[H2 + ACT_TICKS]!.acts).toEqual([H3]);
+    expect(seen[END - 1]!.acts).toEqual([H3]);
+    expect(seen[END - 1]!.frame).toBe(ACT_TICKS - 1);
+    expect(seen[END]!.acts).toEqual([]);
+    expect(seen[END]!.wide).toBe(0);
+    // The stronger response is kept: on the tick of a hit and after it the gasp he is in is whole.
+    expect(seen[H2]!.wide).toBeGreaterThanOrEqual(file.least - 1e-9);
+    expect(seen[H3]!.wide).toBeGreaterThanOrEqual(file.least - 1e-9);
+    let least = 1;
+    let mostWide = 0;
+    let step = 0;
+    for (let tick = H1; tick <= END; tick++) {
+      const w = seen[tick]!.wide;
+      if (tick >= H1 + EASE && tick <= END - EASE) least = Math.min(least, w);
+      mostWide = Math.max(mostWide, w);
+      step = Math.max(step, Math.abs(w - seen[tick - 1]!.wide));
+      expect(seen[tick]!.mouth, `mouth at ${tick}`).toEqual([]);
+      expect(seen[tick]!.same, `the rest of his face at ${tick}`).toBe(true);
+    }
+    expect(least).toBeGreaterThanOrEqual(file.least - 1e-9);
+    expect(mostWide).toBeLessThanOrEqual(file.most + 1e-9);
+    expect(step).toBeLessThanOrEqual(bound + 1e-9);
+    // The handover: the next hit 56 ticks in, as the first gasp is about to go out. The face does not sink between
+    // them. And 66 ticks in, with the first half gone out: it holds there (half of the file, no less) and rises.
+    const over: string[] = [];
+    for (const [gap, floor] of [[56, 1], [60, 1], [66, 0.5]] as const) {
+      const two = run([{ tick: H1, id: "die:a", on: "Donnie" }, { tick: H1 + gap, id: "die:b", on: "Donnie" }]).seen;
+      let low = 1;
+      let lowAt = 0;
+      let high = 0;
+      let jump = 0;
+      for (let tick = H1; tick <= H1 + gap + ACT_TICKS; tick++) {
+        const w = two[tick]!.wide;
+        if (tick >= H1 + EASE && tick <= H1 + gap + ACT_TICKS - EASE && w < low) [low, lowAt] = [w, tick];
+        high = Math.max(high, w);
+        jump = Math.max(jump, Math.abs(w - two[tick - 1]!.wide));
+      }
+      expect(low, `gap ${gap}`).toBeGreaterThanOrEqual(file.least * floor - 1e-9);
+      expect(high, `gap ${gap}`).toBeLessThanOrEqual(file.most + 1e-9);
+      expect(jump, `gap ${gap}`).toBeLessThanOrEqual(bound + 1e-9);
+      expect(two[H1 + gap + ACT_TICKS]!.wide).toBe(0);
+      over.push(`${gap} ticks apart least ${low.toFixed(4)} at ${lowAt}, step ${jump.toFixed(4)}`);
+    }
+    console.log(`[unvoiced] MEASURED F1.42 handover (two things, the second as the first goes out): ${over.join("; ")}; the file's least ${file.least.toFixed(4)}`);
+    // A hit of Sal's, a hit later than the tick asked for and a hit 72 ticks old are no hit of his at that tick.
+    expect(hitsKnown(world, "Donnie", H3 - 1, ACT_TICKS)).toEqual([H1, H2]);
+    expect(hitsKnown(world, "Donnie", H1 + ACT_TICKS, ACT_TICKS)).toEqual([H2, H3]);
+    expect(hitsKnown(world, "Sal", H3, ACT_TICKS)).toEqual([H2 + 2]);
+    expect(hitsKnown(world, "Donnie", END, ACT_TICKS)).toEqual([]);
+    // THE MISS THAT STAYS: one and the same thing hits him at 40 and at 64. The table keeps its last hit alone.
+    const twice = run([{ tick: H1, id: "die:a", on: "Donnie" }, { tick: H2, id: "die:a", on: "Donnie" }]);
+    expect(twice.seen[H2 - 1]!.acts).toEqual([H1]);
+    expect(twice.seen[H2]!.acts).toEqual([H2]);
+    expect(twice.seen[H2 - 1]!.wide).toBeGreaterThan(file.least - 1e-9);
+    expect(twice.seen[H2]!.wide).toBe(0);
+    console.log(`[unvoiced] MEASURED F1.42 hit again (men's step, three things at ${H1}, ${H2}, ${H3}): eye wide added ${seen[H2 - 1]!.wide.toFixed(4)} at ${H2 - 1}, ${seen[H2]!.wide.toFixed(4)} at ${H2}, ${seen[H3 - 1]!.wide.toFixed(4)} at ${H3 - 1}, ${seen[H3]!.wide.toFixed(4)} at ${H3}; least ${least.toFixed(4)} on ${H1 + EASE}..${END - EASE} (the file's least ${file.least.toFixed(4)}), most ${mostWide.toFixed(4)} (the file's most ${file.most.toFixed(4)}), largest one-tick step ${step.toFixed(4)} under ${bound.toFixed(4)}; last act tick ${END - 1}, nothing at ${END}. MISS: one thing twice (${H1}, ${H2}): ${twice.seen[H2 - 1]!.wide.toFixed(4)} at ${H2 - 1} to ${twice.seen[H2]!.wide.toFixed(4)} at ${H2}`);
+  });
+
+  it("F1.42 on a night by the hands: two dice and a lighter thrown at Donnie hit him three times; the gasp is not begun again, ends 72 ticks after the last hit; his mouth, the talk and the captions are as with no act file", () => {
+    // The way of tests/shop.by-hands.test.ts (roomsThrownAt): real things of the room, taken and thrown by the scripted hands.
+    const thrown = (withFiles: boolean) => {
+      if (!withFiles) forgetActFiles();
+      const n = startNight({ preset: "night.later" as never, seed: 1987 } as never);
+      const world = n.engine.world as World;
+      const hands = scriptedHands(config, tablePort, n.engine.ctx.random, []);
+      n.setSource(hands as never);
+      n.engine.step(30);
+      const eyes = tablePort.layout(world).menEyes.Donnie;
+      hands.add([{ do: "take", hand: "left", thing: "dice.0" }, { do: "take", hand: "right", thing: "lighter" }]);
+      n.engine.step(200);
+      hands.add([{ do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "toss", hand: "right", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }, { do: "rest", hand: "right" }]);
+      const hits: { tick: number; id: string }[] = [];
+      const startled: number[] = [];
+      let row: number | null = null;
+      const captions: string[] = [];
+      const said: string[] = [];
+      const seen: Record<number, { acts: number[]; wide: number; mouth: string[]; same: boolean; frame: number | undefined }> = {};
+      for (let i = 0; i < 300; i++) {
+        n.engine.step(1);
+        const tick = world.tick - 1;
+        for (const h of world.things.happened) if (h.what === "hit" && h.on === "Donnie") hits.push({ tick, id: h.id });
+        const at = world.men.Donnie.startledAt;
+        if (typeof at === "number" && startled[startled.length - 1] !== at) startled.push(at);
+        captions.push(JSON.stringify(world.ui.captions));
+        for (const l of world.talk.started) said.push(`${l.lineId}@${l.startTick}`);
+        if (withFiles) {
+          const f = face(world, "Donnie", tick);
+          const none = faceWithNoAct(world, "Donnie", tick);
+          const on = faceActsAt(world, "Donnie", tick, config);
+          if (on.length > 0 && row === null) row = firstRowSince(world, "Donnie", on[0]!.since, tick);
+          seen[tick] = { acts: on.map((x) => x.since), wide: (f.shapes.eyeWideLeft ?? 0) - (none.shapes.eyeWideLeft ?? 0), mouth: mouthDiff(f, none, "Donnie"), same: rest(f) === rest(none), frame: f.act?.frame };
+        }
+      }
+      if (!withFiles) for (const r of FACE_ACTS) giveActFile(fileOf(r.id));
+      return { hits, startled, captions, said, seen, row, first: world.tick - 300 };
+    };
+    const a = thrown(true);
+    const file = wideOfFile();
+    const bound = fileNumbers("F1.42").bound;
+    // Three real hits: the two dice of the left hand (one tick or a few apart, or on one tick), then the lighter in the middle of the gasp.
+    expect(a.hits.map((h) => h.id).sort()).toEqual(["dice.0", "dice.1", "lighter"]);
+    expect(a.hits[2]!.id).toBe("lighter");
+    const ticksHit = [...new Set(a.hits.map((h) => h.tick))];
+    expect(a.startled).toEqual(ticksHit);
+    const h1 = ticksHit[0]!;
+    const h3 = ticksHit[ticksHit.length - 1]!;
+    const hPrev = ticksHit[ticksHit.length - 2]!;
+    expect(hPrev - h1).toBeLessThan(EASE);
+    expect(h3 - hPrev).toBeGreaterThan(EASE);
+    expect(h3 - h1).toBeLessThan(ACT_TICKS);
+    const END = h3 + ACT_TICKS;
+    expect(a.seen[h1 - 1]!.acts).toEqual([]);
+    expect(a.seen[hPrev]!.acts).toEqual(ticksHit.slice(0, -1));
+    // A die that hit him and then the table is the table's hit from then on: that hit of his is known while it
+    // is his last and no longer (said in src/faces/acts.ts). The first hit and the last are always there.
+    for (const t of [h3 - 1, h3]) for (const since of a.seen[t]!.acts) expect(ticksHit).toContain(since);
+    expect(a.seen[h3 - 1]!.acts[0]).toBe(h1);
+    expect(a.seen[h3 - 1]!.acts).not.toContain(h3);
+    expect(a.seen[h3]!.acts[0]).toBe(h1);
+    expect(a.seen[h3]!.acts[a.seen[h3]!.acts.length - 1]).toBe(h3);
+    expect(a.seen[END - 1]!.acts).toEqual([h3]);
+    expect(a.seen[END - 1]!.frame).toBe(ACT_TICKS - 1);
+    expect(a.seen[END]!.acts).toEqual([]);
+    expect(a.seen[END]!.wide).toBe(0);
+    // His own line (the night's, not asked for here) may begin in the gasp: it takes his face over the ease, for
+    // good, and the talk is not cut. A thing that hits him after that opens his eyes over the line, the mouth the line's.
+    const R = a.row;
+    const before = R === null ? h3 : ticksHit.filter((h) => h <= R).pop()!;
+    const whole = (tick: number): boolean => (R === null ? tick >= h1 + EASE && tick <= END - EASE : (tick >= h1 + EASE && tick <= Math.min(R, before + ACT_TICKS - EASE)) || (h3 > R && tick >= h3 + EASE && tick <= END - EASE));
+    if (R !== null && h3 >= R + EASE) for (let tick = R + EASE; tick < h3; tick++) expect(a.seen[tick]!.wide, `the line has his face at ${tick}`).toBe(0);
+    // Not begun again: on the tick of the second hit and the tick after it the gasp he is in goes on as it was.
+    expect(a.seen[hPrev]!.wide).toBeGreaterThanOrEqual(a.seen[hPrev - 1]!.wide - bound);
+    let least = 1;
+    let mostWide = 0;
+    let step = 0;
+    for (let tick = h1; tick <= END; tick++) {
+      const w = a.seen[tick]!.wide;
+      if (whole(tick)) least = Math.min(least, w);
+      mostWide = Math.max(mostWide, w);
+      step = Math.max(step, Math.abs(w - a.seen[tick - 1]!.wide));
+    }
+    expect(least).toBeGreaterThanOrEqual(file.least - 1e-9);
+    expect(mostWide).toBeLessThanOrEqual(file.most + 1e-9);
+    expect(step).toBeLessThanOrEqual(bound + 1e-9);
+    for (const t of Object.keys(a.seen).map(Number)) {
+      expect(a.seen[t]!.mouth, `mouth at ${t}`).toEqual([]);
+      expect(a.seen[t]!.same, `the rest of his face at ${t}`).toBe(true);
+    }
+    // The same night with no act file held: the same hits, the same rows said on the same ticks, the same captions on every tick.
+    const b = thrown(false);
+    expect(b.hits).toEqual(a.hits);
+    expect(b.said).toEqual(a.said);
+    expect(b.captions.filter((c, i) => c !== a.captions[i]).length).toBe(0);
+    console.log(`[unvoiced] MEASURED F1.42 by the hands (night.later seed 1987, ticks ${a.first}..${a.first + 299}): hits on Donnie ${a.hits.map((h) => `${h.id} ${h.tick}`).join(", ")}; eye wide added ${a.seen[h3 - 1]!.wide.toFixed(4)} at ${h3 - 1}, ${a.seen[h3]!.wide.toFixed(4)} at ${h3}, ${a.seen[h3 + 1]!.wide.toFixed(4)} at ${h3 + 1}; least ${least.toFixed(4)} where the gasp has his face (${R === null ? `${h1 + EASE}..${END - EASE}, no line of his begun in it` : `${h1 + EASE}..${Math.min(R, before + ACT_TICKS - EASE)} and ${h3 + EASE}..${END - EASE}; his own line begins at ${R} and has his face from ${R + EASE}, eye wide added ${a.seen[R + EASE]!.wide.toFixed(4)} there`}), most ${mostWide.toFixed(4)}, largest one-tick step ${step.toFixed(4)} under ${bound.toFixed(4)}; last act tick ${END - 1}; rows said in the 300 ticks ${a.said.length} (${a.said.join(" ")}), captions differing from the night with no act file on 0 of 300 ticks`);
   });
 });
