@@ -117,3 +117,31 @@ MEASURED, night.later seed 1987, the mouse alone, hand's clay only (skin), carri
   0.10 m toward the seat (left carrying, leaned), each on the arm.
 
 Not yet done: the fix; the watch and too-far stops as rows; latched and taken-again (regrip) cases.
+
+## 3:05 PM MT, Dec 16: B9229, plain T and Shift and T by state, either hand, at ad630be4 (no change yet)
+
+MEASURED, the same night, the hands now posed as src/hands/built.ts draws them (the wrist with the head's lean, so
+the sleeve's line is the drawn one; the sleeve's mean over the ticks before is not read). "skin" is the clay alone,
+"all" every point of the hand's mesh (cuff, nails, watch). Free disk 1,215 MB.
+
+| carried by | state | other hand: skin / all inside, deepest | carrying hand: skin / all | plain T | Shift and T |
+|---|---|---|---|---|---|
+| right, leaned | carry | 551 / 1257, 32.5 mm, every tick | 0 / 326 | play (buttons, hiss, song), then stop | one buttons, door open, no use; next T: buttons, load, hiss, song |
+| right, leaned | latched by the pointer leaving (cancel) | 551 / 1257 | 0 / 326 | nothing | nothing |
+| right, leaned | latched by Tab | 6329 / 8270, 66.1 mm (the hand the mouse moves stands in it) | 0 / 334 | nothing | nothing |
+| right, leaned | taken again (Tab back, button) | 1190 / 2194 on the way, 551 / 1257 at the end | 0 / 326 | stop | one buttons, door open |
+| right, sat back | carry | 0 / 0 | 0 / 62 | play, then stop | one buttons, door open; 169 / 268, 5.6 mm, 20 ticks |
+| right, sat back | latched (cancel) | 0 / 0 | 0 / 62 | nothing | nothing |
+| right, sat back | latched by Tab | 6288 / 7782, 66.1 mm | 0 / 62 | nothing | nothing |
+| right, sat back | taken again after Tab | 960 / 1096 on 6 ticks, then 0 | 0 / 0 | stop | one buttons, door open; 861 / 1073, 12.2 mm, 40 ticks |
+| left, leaned | carry, latched (cancel), taken again | 4853 / 6299, 66.1 mm, every tick | 0 / 294 | play / nothing / stop | one buttons, door open (carry and taken again); nothing latched |
+| left, leaned | latched by Tab | 6723 / 8511 (all of the skin) | 0 / 300 | nothing | nothing |
+
+- In every state where plain T is heard, it is heard once (one `tape.buttons`, one use); latched, neither key does
+  anything, and after the hand has it again both do what they did: no state was found where a key stays dead.
+- The lingering contact is the EMPTY hand, in three forms: at its rest under the carried boombox; following the
+  pointer into the boombox after Tab; and the pressing hand's thumb and middle finger on the key.
+- The carrying hand's skin is never inside; its sleeve (cuff) is, 62 to 334 points, in the grip as it is.
+
+In the tree, not committed (no test has run on it yet): the empty hand's place asked clear of the boombox's box, and
+the press's ways tried against the body and the handle.
