@@ -15,6 +15,7 @@ import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, sanitizeSpin, stepFreeThings } from "./things";
 import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
@@ -95,6 +96,8 @@ const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => 
   for (const t of mine) {
     if (wanted.has(t.id)) continue;
     free.push(Number(t.data.slot));
+    // Sal's own exchange: a card he gives up waits in his left hand for its let go (salswap.ts). It is counted here as it was.
+    if (salGivesUp(t)) { t.data.swapNth = n; n++; continue; }
     discard(things, t, tick, clock, n * 6, seat === "You" ? undefined : { seat, kind: "discard", nth: n, of: 0 });
     n++;
   }
@@ -174,7 +177,10 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     }
     case "cards_swapped":
       if (e.count > 0) {
+        // Sal's own exchange: the cards he gives up stay in his left hand until it lets them go (salswap.ts; the lead's B8546).
+        const held = e.seat === "Sal" && !!view && holdSalSwap(things, new Set(view.seats.Sal.cards.map((c) => cardId(indexOf(c)))), tick);
         if (e.seat !== "You" && cardsAt(things, "fan", e.seat).length > 0) layFanOnItsWay(things, e.seat, false, tick);
+        if (held) keepSalSwapFan(things);
         matchHand(world, e.seat, tick, clock);
       }
       break;
@@ -396,6 +402,8 @@ export const system: System = {
     for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
     stepSalShow(things, world.men?.Sal, safeTick, clock.tickHz / clock.puppetStepHz);
+    // Sal's own exchange: his left hand lets go of the cards he gives up, one a tick (salswap.ts).
+    stepSalSwap(things, world.men?.Sal, safeTick, clock, clock.tickHz / clock.puppetStepHz);
     syncSalFan(world, safeTick);
     // Answer a closing hand on the table clock, a lean on the line alone.
     stepFaceDownLines(things, world.talk?.speaking, safeTick, world.game.happenings, world.men?.Vince);
