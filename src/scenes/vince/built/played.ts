@@ -55,6 +55,13 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
 /** His asks for cards and the swap that is drawn after one (`BOOK.thenOf`). */
 const ASK = "vince.action.ask-for-cards.";
 export const SWAP = "vince.action.swap-cards.1";
+/**
+ * His tell (kit/02-SUBJECT.md: "The toothpick stops moving when his hand is good"): the word the game puts on his
+ * slice while it shows, and the file's one performance of it for his body (he settles, his right hand flat on the
+ * felt and still). Drawn inside his rest (`BOOK.tell`).
+ */
+export const TELL_WORD = "vince_toothpick_stops";
+export const TELL = "vince.action.his-tell.1";
 
 /** Home pose: first step of his table idle performance. */
 export const HOME_PERFORMANCE = "vince.action.idle-at-the-table.1";
@@ -160,6 +167,9 @@ export const BOOK: Book = {
   // puppet has one action for the two ("ask for cards"), as long as his ask's performance. Where his rest follows
   // it, the file's one swap is drawn first and his rest begins on its last step (src/scenes/men/drawn.ts, `Book.thenOf`).
   thenOf: (name) => (name.startsWith(ASK) && CLIP_STEPS[SWAP] !== undefined ? SWAP : null),
+  // HIS TELL (the register's row vince.action.his-tell; the lead's B8028): the puppet has no action for it. It is drawn
+  // once a showing of the word, inside his rest (src/scenes/men/drawn.ts, `Book.tell`).
+  ...(CLIP_STEPS[TELL] !== undefined ? { tell: { word: TELL_WORD, plays: TELL } } : {}),
   sipOf: (name) => SIPS[name] ?? null,
   arms: arms.chain,
   armsOf: (name, step) => ARMS(name, step),

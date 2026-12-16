@@ -121,7 +121,19 @@ export interface StartOf {
   lineSince: number;
   /** The performance's name outright: only on a start `walk` makes for the performance drawn after another's (`Book.thenOf`). The puppet writes none. */
   plays?: string;
+  /** The tick the puppet wrote for it, where `walk` draws it from a later one (his rest after a late clip or a swap). `walk` alone writes it. */
+  began?: number;
+  /** His rest after his tell (`Book.tell`): the tell is not looked for in it again. `walk` alone writes it. */
+  told?: boolean;
 }
+/** A start `walk` makes, and the start made before it that it is gone over to from (`via`), where that is not the list's. */
+type Link = Readonly<StartOf> & { readonly via?: Link };
+/** The steps of his rest that are drawn before his tell begins in it (`Book.tell`): a going-over's most, so he is at rest when it begins. */
+export const TELL_SETTLE_STEPS = 8;
+/** His tell is drawn in a rest that begins this many puppet steps after the word came on, at the most (`Book.tell`). */
+export const TELL_WITHIN_STEPS = 40;
+/** The action a start made for his tell is written with: any name but his rest's (the puppet has no such action). */
+export const TELL_START = "his tell";
 /** What a man's scene knows of his file. */
 export interface Book {
   /** The performance held at step 0 as his home pose. */
@@ -139,6 +151,16 @@ export interface Book {
    * swap. One link: nothing is drawn after the performance so drawn but his rest.
    */
   thenOf?(name: string): string | null;
+  /**
+   * HIS TELL IN HIS REST (the register's rows vince.action.his-tell and donnie.action.his-tell; the lead's B8028,
+   * Dec 15, 2026). The game puts `word` on his slice while his tell shows (`tells`, `tellSince`, `tellUntil`), and
+   * the puppet has no action for it. The performance `plays` is drawn once a showing, as a start of its own inside
+   * his rest: in the rest the word came on in, or in the rest that began TELL_WITHIN_STEPS steps after it at the
+   * most; from the rest's step TELL_SETTLE_STEPS at the earliest, and only where the word still shows on that
+   * tick. His rest goes on from its last step. No tick of the night moves, and a start that comes meanwhile goes
+   * over from where he is. Not there: no tell is drawn in his body.
+   */
+  tell?: { word: string; plays: string };
   /** A sip's row (the step the hand is at the glass, the step the glass is back, the steps at the lips), from the file's table; null for a performance that is no sip. */
   sipOf?(name: string): SipRow | null;
   /** The arms of his file: the bones from the hips to the forearms (each one's parent in the list, -1 for the first, and its place under it, metres) and the two hands' places under theirs. */
@@ -273,6 +295,26 @@ const goingOver = (book: Book, s0: Readonly<ManState>, k: number, names: Readonl
     const more = plays === null ? null : book.stepsOf(plays);
     return plays === null || more === null || more < 1 ? null : { start: { ...prev, since: since + late, plays }, end: since + late + more * k };
   };
+  /**
+   * HIS TELL IN HIS REST (`Book.tell`): the ticks his tell is drawn on in his rest that the puppet began on `began`
+   * and that is drawn from `since` (later, after a late clip or his swap); null where none is.
+   */
+  const tellIn = (began: number, since: number): { since: number; end: number; plays: string; steps: number } | null => {
+    const tell = book.tell;
+    const steps = tell ? book.stepsOf(tell.plays) : null;
+    if (!tell || steps === null || steps < 1) return null;
+    const on = s.tellSince?.[tell.word], off = s.tellUntil?.[tell.word];
+    const shown = on ?? off?.since;
+    if (shown === undefined) return null;
+    const settled = since + TELL_SETTLE_STEPS * k;
+    let at: number;
+    if (began <= shown) at = Math.max(settled, since + Math.ceil((shown - since) / k) * k);
+    else if (began - shown <= TELL_WITHIN_STEPS * k) at = settled;
+    else return null;
+    // (taken off before he came to it: none)
+    if (on === undefined && off && off.until <= at) return null;
+    return { since: at, end: at + steps * k, plays: tell.plays, steps };
+  };
   // WALKED ONCE A GOING-OVER (the lead's B3686, Dec 8, 2026: "can the list be walked once a draw"). What is drawn of
   // a start of the list on a tick is a function of that start, the starts before it and the tick, and `at` asks it
   // of the start before ahead of every early return; `lateOf` asks it again where a start began on the clock's end
@@ -290,8 +332,17 @@ const goingOver = (book: Book, s0: Readonly<ManState>, k: number, names: Readonl
     if (!d) kept.set(t, (d = walk(start, i, t, until)));
     return d;
   };
-  // (`via`: the start made for the performance drawn between the start before and this one, `thenAtEnd`; this one is his rest, begun on its last step.)
-  const walk = (start: Readonly<StartOf>, i: number, t: number, until?: number, via?: Readonly<StartOf>): Drawn => {
+  // What a start `walk` made drew on the step before the start made after it began: kept for this one going-over, as `drew` is.
+  const viaDrew = new Map<string, Drawn>();
+  const viaAt = (via: Link, i: number, t: number): Drawn => {
+    const key = `${i}:${via.since}:${via.plays ?? via.action}:${t}`;
+    let d = viaDrew.get(key);
+    if (!d) viaDrew.set(key, (d = walk(via, i, t, undefined, via.via)));
+    return d;
+  };
+  // (`via`: the start made for the performance drawn between the start before and this one, `thenAtEnd` and `tellIn`; this one is drawn from its last step.)
+  // (`given`: what the start before drew on the step before this one began, where the caller holds it.)
+  const walk = (start: Readonly<StartOf>, i: number, t: number, until?: number, via?: Link, given?: Drawn): Drawn => {
     WALKED.starts++;
     const elapsed = Math.floor((t - start.since) / k);
     const prev = via ?? history[i];
@@ -315,10 +366,29 @@ const goingOver = (book: Book, s0: Readonly<ManState>, k: number, names: Readonl
       const left = lateAtEnd(prev, i + 1, start.since);
       // HIS SWAP AFTER HIS ASK (`thenAtEnd`): drawn from the ask's last step as a start of its own, and his rest begins on its last step.
       const then = start.action === "idle" ? thenAtEnd(prev, start.since, left) : null;
-      if (then) return t < then.start.since ? at(prev, i + 1, t) : t < then.end ? walk(then.start, i, t) : walk({ ...start, since: then.end }, i, t, undefined, then.start);
-      if (left > 0) return t < start.since + left ? at(prev, i + 1, t) : at({ ...start, since: start.since + left }, i, t, start.action === "idle" ? undefined : until);
+      if (then) return t < then.start.since ? at(prev, i + 1, t) : t < then.end ? walk(then.start, i, t) : walk({ ...start, since: then.end, began: start.since }, i, t, undefined, then.start);
+      if (left > 0) return t < start.since + left ? at(prev, i + 1, t) : at({ ...start, since: start.since + left, began: start.since }, i, t, start.action === "idle" ? undefined : until);
     }
-    let from = via ? walk(via, i, start.since - k) : at(prev, i + 1, start.since - k);
+    let from = given;
+    // HIS TELL IN HIS REST (`tellIn`): drawn from his rest as a start of its own, and his rest goes on from its last step.
+    // Not in a rest that began on a sip's step (the sip's own steps home are drawn under it, the glass in his hand).
+    if (book.tell && start.action === "idle" && !start.told) {
+      const tell = tellIn(start.began ?? start.since, start.since);
+      if (tell && t >= tell.since) {
+        const over = book.armsOf && book.arms ? OVER_MOST_STEPS : BLEND_STEPS;
+        const before = via ? null : (from ??= at(prev, i + 1, start.since - k));
+        if (!(before && before.as === "PLAYS" && book.sipOf?.(before.name))) {
+          // (the going-over from its last step is over: he is at rest, and nothing more is walked for it)
+          if (t >= tell.end + over * k) return plainAt(book, start, t, k, names);
+          const rest: Link = via ? { ...start, via } : start;
+          const told: Link = { ...start, action: TELL_START, since: tell.since, plays: tell.plays, via: rest };
+          if (t < tell.end) return walk(told, i, t, undefined, rest);
+          // (its last step is drawn plain where the going-over into it is over by then: not walked again)
+          return walk({ ...start, since: tell.end, told: true }, i, t, undefined, told, tell.steps - 1 >= over ? plainAt(book, told, tell.end - k, k, names) : undefined);
+        }
+      }
+    }
+    from ??= via ? viaAt(via, i, start.since - k) : at(prev, i + 1, start.since - k);
     let mixed = elapsed;
     // A sip, whole or still going over itself (B1487 (3): a sip cut on its first steps went straight to rest,
     // through what stands between; it goes by the clip's own steps as a later cut does, and what was left of
