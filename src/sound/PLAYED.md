@@ -69,9 +69,9 @@ THE COUNTS of the table (the manager's call M49). Rows played today: 88. Rows pl
 | glass.bounce | drinks | src/sound/things.ts:104 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:236 | where the glass lands; a tumbler lands without breaking |  |  |
 | liquid.thrown | drinks | src/shop/items.ts:289 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:1496)) | plays today | src/shop/hears.ts:70; src/sound/loader.ts:215 | the man it lands on; a drink is thrown in a man's face |  |  |
 | liquid.poured | drinks | src/shop/items.ts:274 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:1496)); src/shop/items.ts:300 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:1496)) | plays today | src/shop/hears.ts:745; src/shop/system.ts:787; src/sound/loader.ts:216 | the man it lands on; a drink is poured slowly over a man |  |  |
-| lighter.open | fire | src/sound/things.ts:522 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `lighter.open` (src/shop/engine.ts:689)) | plays today | src/shop/engine.ts:689; src/sound/loader.ts:282 | the lighter; the lid flips open |  |  |
+| lighter.open | fire | src/sound/things.ts:527 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `lighter.open` (src/shop/engine.ts:689)) | plays today | src/shop/engine.ts:689; src/sound/loader.ts:282 | the lighter; the lid flips open |  |  |
 | lighter.strike | fire | src/sound/things.ts:293 (`sounding`) | plays today | src/sound/loader.ts:249 | the lighter; the wheel is struck and the flame catches |  |  |
-| lighter.miss | fire | nothing | table, Phase 4 (RULED B234) | src/sound/things.ts:523; src/sound/things.ts:523 | the lighter; the wheel is struck and nothing catches | nothing found | RULED (B234). Thing: the lighter. Unit: table. Phase: 4. Holds "lighter": the kit's table (kit/03-METHOD.md:52). Why: the row says "the lighter" |
+| lighter.miss | fire | nothing | table, Phase 4 (RULED B234) | src/sound/things.ts:528; src/sound/things.ts:528 | the lighter; the wheel is struck and nothing catches | nothing found | RULED (B234). Thing: the lighter. Unit: table. Phase: 4. Holds "lighter": the kit's table (kit/03-METHOD.md:52). Why: the row says "the lighter" |
 | lighter.flame | fire | src/sound/things.ts:300 (`sounding`) | plays today | src/sound/loader.ts:250; src/sound/things.ts:274 | the flame; while the lighter burns; very quiet |  |  |
 | lighter.close | fire | src/sound/things.ts:306 (`sounding`) | plays today | src/sound/loader.ts:251 | the lighter; the lid snaps shut |  |  |
 | cigar.draw | fire | src/sound/system.ts:320 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:179 | the tip of Sal's cigar; Sal draws on the cigar (the breath is his voice; this is the tobacco) |  |  |
@@ -93,7 +93,7 @@ THE COUNTS of the table (the manager's call M49). Rows played today: 88. Rows pl
 | lamp.swing | small | src/scenes/room/room.ts:327 (`addSound`); src/scenes/room/room.ts:375 (`addSound`); src/scenes/room/room.ts:409 (`addSound`) | plays today | src/scenes/room/room.ts:25; src/sound/loader.ts:164 | the lamp chain and shade; after a pull, the chain swings |  |  |
 | watch.button | small | src/sound/watch.ts:24 (`sounding`); src/sound/watch.ts:25 (`sounding`) | plays today | src/sound/loader.ts:193 | the watch on the player's wrist; the help button on the wrist is pressed |  |  |
 | chair.creak | room | src/sound/system.ts:317 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:178 | the man's chair; a man leans back or shifts his weight |  |  |
-| chair.scrape | room | src/sound/things.ts:602 (`sounding`) | plays today | src/sound/loader.ts:264; src/sound/things.ts:521; src/sound/things.ts:521 | the chair legs; a chair is shoved a few inches |  |  |
+| chair.scrape | room | src/sound/things.ts:607 (`sounding`) | plays today | src/sound/loader.ts:264; src/sound/things.ts:521; src/sound/things.ts:521 | the chair legs; a chair is shoved a few inches |  |  |
 | cloth.leather | room | src/sound/system.ts:325 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:330 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:333 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:182 | Vince's jacket; Vince moves |  |  |
 | cloth.wool | room | src/sound/system.ts:324 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:329 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:181 | Sal's suit; Sal moves |  |  |
 | cloth.satin | room | src/sound/system.ts:326 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:331 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:183 | Donnie's jacket; Donnie moves |  |  |
@@ -143,7 +143,7 @@ Each is a call whose id is not a string or a name the tool can follow (a variabl
 - src/sound/system.ts:266 `sounding(world, ctx, s);`
 - src/sound/system.ts:381 `sounding(world, ctx, s);`
 - src/sound/things.ts:230 `sounding(world, ctx, s.speed === null ? { id: s.id, at: s.at } : { id: s.id, at: s.at, spe`
-- src/sound/things.ts:585 `sounding(world, ctx, { id: line.id, ...where, ...speed });`
+- src/sound/things.ts:590 `sounding(world, ctx, { id: line.id, ...where, ...speed });`
 
 ## Functions that write a row and wait for a caller
 
@@ -170,8 +170,8 @@ A unit writes a row `{ what: "activity", cue }` to `world.things.happened` at th
 - `peanut.crack` plays peanut.crack (src/sound/things.ts:517): said at src/scenes/table/crack.ts:29
 - `pour.short` plays pour.short (src/sound/things.ts:520): said at src/scenes/table/pour.ts:244
 - `chair.scrape` plays chair.scrape (src/sound/things.ts:521): said by nobody in this tree; the line plays nothing today
-- `lighter.open` plays lighter.open (src/sound/things.ts:522): said at src/shop/engine.ts:689
-- `lighter.miss` plays lighter.miss (src/sound/things.ts:523): said by nobody in this tree; the line plays nothing today
+- `lighter.open` plays lighter.open (src/sound/things.ts:527): said at src/shop/engine.ts:689
+- `lighter.miss` plays lighter.miss (src/sound/things.ts:528): said by nobody in this tree; the line plays nothing today
 
 ## What the lead ruled to be written in this file
 
