@@ -186,6 +186,23 @@ describe("a sending the table withdrew is no break the dealer carried, by the ta
     expect(got.length).toBe(6);
   });
 
+  // HELD PAST THE LIMIT WHILE THE PLAYER STILL HAS THE ROLL (the lead's B9302, Dec 16, 2026: "Take B ... No change
+  // should travel on its own"). CONSTRUCTED: the break 500, the limit 1100, the player lets the roll go late, all
+  // six are stamped anew on 1235 and that sending is whole.
+  it("PAST THE LIMIT, CONSTRUCTED: held to 1234 with its roll in the player's hand or falling on every tick past 1100 lacks nothing; RED: its roll not read, read on too few ticks, or in no hand and not falling on 3 of them", () => {
+    const late = (past: Partial<NonNullable<RouteRow["held"]>>): RouteRow[] =>
+      [wRoll({ held: { ...wRoll().held!, missed: 620 } }), ...IDS.map((id) => wChange(id, { held: { ...wChange(id).held!, ticks: 615, to: 1234, ...past } })), aRoll({ sent: 1235, letGo: 1400 }), ...IDS.map((id) => aChange(id, { sent: 1235, letGo: 1440 }))];
+    const of = (rows: RouteRow[]) => heldBackLacks(rows.find((r) => r.id === "stack.You.15" && r.sent === 500)!, rows, "Sal", MEN, 5, 600, dealerLacks);
+    const whole = late({ past: 135, pastHeld: 129, pastFall: 6, pastFree: 0 });
+    expect(lacksIn(whole)).toEqual(["roll.You.0: whole", ...IDS.map((id) => `${id}: whole`)]);
+    expect(of(late({}))).toEqual(["held back to tick 1234, at or past its limit 1100"]);
+    expect(of(late({ past: 100, pastHeld: 100, pastFall: 0, pastFree: 0 }))).toEqual(["held back to tick 1234, at or past its limit 1100: its roll was read on 100 of those 135 ticks (counted 100)"]);
+    expect(of(late({ past: 135, pastHeld: 120, pastFall: 6, pastFree: 0 }))).toEqual(["held back to tick 1234, at or past its limit 1100: its roll was read on 126 of those 135 ticks (counted 135)"]);
+    expect(of(late({ past: 135, pastHeld: 126, pastFall: 6, pastFree: 3 }))).toEqual(["held back to tick 1234, past its limit 1100, on 3 of 135 ticks with its roll in no hand of the player's and not falling"]);
+    // And with no later sending it is never whole, however long the roll is held (OPEN, not a pass).
+    expect(of(late({ past: 135, pastHeld: 135, pastFall: 0, pastFree: 0 }).filter((r) => !r.again))).toEqual(["no later sending of it (it is still withdrawn at the end of the read: OPEN, not a pass)"]);
+  });
+
   it("the roll withdrawn with none of its change (some of it was out already, rollways.ts `missed`) is asked for the roll alone; a mark on a man's own piece, or on the dealer's piece with an own mark, is UNCLASSIFIED", () => {
     const rows = [wRoll(), aRoll(), ...IDS.map((id) => aChange(id, { sent: 500, again: undefined }))];
     expect(routesOf(rows, "Sal", MEN).heldback.map((r) => r.id)).toEqual(["roll.You.0"]);
