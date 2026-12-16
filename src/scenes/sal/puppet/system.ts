@@ -39,7 +39,7 @@ import { forgetRest, keepRest, keptRest } from "./rides";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
-import { respond, type Response } from "./respond";
+import { BACK_MOST, respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
 
 /** What takes away the steps given for a take with no body drawn (below, "WITH NO BODY DRAWN"); null when none are given. */
@@ -176,16 +176,17 @@ const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.cal
  * pushed too much back to the player (B5.01) is not one of these and goes as it did.
  */
 /**
- * A RETURN OF SEVERAL STACKS UNDER ONE HAND (the lead's B8528, B8542): his hand comes over each stack of the
- * return before it goes to the pile (built/back.ts, `BACK.hopSteps` steps of his body a further stack), so the
- * action is that much longer than its seconds: 3 steps a stack after the first, by the count the game's event
- * gave (respond.ts puts it last in the args), no more than `BACK_MOST` stacks. A count of the game, not a
- * measure of the night: the length is the same whatever plays.
+ * A RETURN OF SEVERAL STACKS UNDER ONE HAND (the lead's B8528, B8542, B8553): his hand comes over each stack of
+ * the return before it goes to the pile, so the action is longer than its seconds by 4 steps of his body a stack
+ * after the first: 3 to come over it (built/back.ts, `BACK.hopSteps`) and 1 for its own let go, the first taken
+ * let go first, a step apart, and none before the last is taken (the first touch no later than the action's
+ * step 11: the last touch is then step 11 + 3 (m - 1), the first let go step 12 + 3 (m - 1)). By the count the
+ * game's event gave (respond.ts puts it last in the args, no more than `BACK_MOST` a carry). A count of the
+ * game, not a measure of the night: the length is the same whatever plays.
  */
-const BACK_MOST = 5;
-const backMoreTicks = (args: readonly (string | number)[], k: number): number => {
+export const backMoreTicks = (args: readonly (string | number)[], k: number): number => {
   const n = args[args.length - 1];
-  return typeof n === "number" && Number.isFinite(n) && n > 1 ? 3 * k * (Math.min(BACK_MOST, Math.floor(n)) - 1) : 0;
+  return typeof n === "number" && Number.isFinite(n) && n > 1 ? 4 * k * (Math.min(BACK_MOST, Math.floor(n)) - 1) : 0;
 };
 const carriesBack = (action: string, args: readonly (string | number)[]): boolean => action === "take stacks back" || (action === "slide stacks back" && args[1] !== "extra");
 
