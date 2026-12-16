@@ -61,6 +61,12 @@ const aloneAt = (t: Readonly<Thing>, move: Readonly<HandMove>): number => {
   const known = Number(t.data.mvKnown);
   if (!(known > move.first) || (t.kind !== "stack" && t.kind !== "roll")) return known;
   const starts = fin(t.data.pathT0, 0);
+  // A broken roll's piece that waited for his action in his queue (handsteps.ts, `mvQueued`) had its world's way
+  // put off a tick for every tick it waited (rollways.ts, holdRollWaysWhileQueued): `starts - move.first` holds
+  // the whole wait, and added to `known` it drew the piece standing for as long again after the world sent it
+  // (MEASURED, tests/table.rollqueue 8, CONSTRUCTED: cancelled +100, the world's roll away +143, drawn standing
+  // at the player's place to +201 and then gone with no way drawn). It goes alone from the world's own start.
+  if (typeof t.data.mvQueued === "number") return Math.max(known, starts);
   return starts > move.first ? known + (starts - move.first) : known;
 };
 

@@ -105,6 +105,21 @@ const waitFaults = (world: World, roll: Thing, lay: Vec3, made: readonly Thing[]
   return bad;
 };
 
+/**
+ * One tick's faults of pieces that went alone after a wait, AS DRAWN against the world: a piece the world has taken
+ * away is not drawn; a piece is not drawn standing where it lay more than the puppet step after the world sent it.
+ */
+const aloneFaults = (world: World, pieces: readonly Thing[], tick: number, F: number): string[] => {
+  const bad: string[] = [];
+  for (const t of pieces) {
+    const d = drawnOf(world, t, tick);
+    if (t.where === "away" && !d.hidden) bad.push(`+${tick - F} ${t.id} is away and drawn (${d.part})`);
+    const sent = t.data.path === true ? Number(t.data.pathT0) : t.where === "away" || t.data.path === false ? Number(t.data.pathT0) : Infinity;
+    if (!d.hidden && d.part === "stands" && tick - sent > WAIT + 1) bad.push(`+${tick - F} ${t.id} is drawn standing ${tick - sent} ticks after the world sent it`);
+  }
+  return bad;
+};
+
 describe("a roll broken while the dealer is in another action waits for his 'break a roll', and no longer than the limit (B8788)", () => {
   it("1. his 'break a roll' is to come behind a serve: the roll lies where it lay and no stack is out until he begins it; then his hand has every piece; the counts are the game's on every tick", () => {
     const { world, step, man, rolls, counts, census, now } = night();
@@ -168,6 +183,7 @@ describe("a roll broken while the dealer is in another action waits for his 'bre
       const c = counts();
       if (c.you !== after.you || c.pot !== after.pot) off++;
       if (stepped < X) bad.push(...waitFaults(world, roll, lay, made, tick, F));
+      else bad.push(...aloneFaults(world, [roll, ...made], tick, F));
       if (known < 0 && typeof roll.data.mvKnown === "number") known = Number(roll.data.mvKnown);
       if (awayFrom < 0 && roll.where === "away") awayFrom = tick;
     }
@@ -205,6 +221,7 @@ describe("a roll broken while the dealer is in another action waits for his 'bre
       if (c.you !== after.you || c.pot !== after.pot) off++;
       if (known < 0 && typeof roll.data.mvKnown === "number") known = Number(roll.data.mvKnown);
       if (known < 0) bad.push(...waitFaults(world, roll, lay, made, tick, F));
+      else bad.push(...aloneFaults(world, [roll, ...made], tick, F));
       if (awayFrom < 0 && roll.where === "away") awayFrom = tick;
     }
     const pieces = [roll, ...made];
@@ -355,6 +372,73 @@ describe("a roll broken while the dealer is in another action waits for his 'bre
       expect(roll.where).toBe("away");
       expect(made.filter((t) => t.where === "table" && t.data.path !== true && t.owner === "You" && moneySpotOf(t) === "pile").length).toBe(WORTH);
       void firstOut;
+    }
+  });
+
+  it("8. SUPERSEDED, THEN HE DOES IT ANYWAY (B8804): the action left his queue and the pieces went alone; a 'break a roll' he begins later, in their flight or after they lie, takes none of them again: no second roll at the player's place, no second change, no piece drawn in his hand", () => {
+    for (const late of [10, 200]) {
+      const { world, step, man, rolls, counts, census, now } = night();
+      let asked = 0;
+      takeAway.push(registerHandSteps(DEALER, (move) => { asked++; return inTheBreak(move); }));
+      const roll = rolls[0]!;
+      const F = now();
+      const X = F + 100;
+      const B = X + late;
+      man("serve", F - 10, X, [ROLL_ACTION]);
+      const made = breakRoll(world.things, "You", F, clock);
+      const pieces = [roll, ...made];
+      const after = counts();
+      const things = world.things.list.length;
+      let off = 0;
+      let rewritten = 0;
+      let inHand = 0;
+      let rollSeenAfterAway = 0;
+      let longest = 0;
+      let moreThings = 0;
+      const was = new Map<string, Vec3>();
+      const stamp = new Map<string, string>();
+      const rest = new Map<string, Vec3>();
+      let movedAfterRest = 0;
+      for (let k = 0; k < 420; k++) {
+        const stepped = now();
+        // A new ante supersedes it: the action is no longer to come, he idles; then he begins one all the same.
+        if (stepped === X) man("idle", X, B, []);
+        if (stepped === B) man(ROLL_ACTION, B, B + LEN, []);
+        if (stepped === B + LEN) man("idle", B + LEN, B + LEN + 600, []);
+        step();
+        const tick = stepped + 1;
+        const c = counts();
+        if (c.you !== after.you || c.pot !== after.pot) off++;
+        if (world.things.list.length !== things) moreThings++;
+        for (const t of pieces) {
+          const d = drawnOf(world, t, tick);
+          const key = `${t.data.mvSince}|${t.data.mvAlone}|${t.data.mvKnown}`;
+          if (stepped > X && stamp.has(t.id) && stamp.get(t.id) !== key) rewritten++;
+          if (stepped >= X) stamp.set(t.id, key);
+          if (stepped > B && (d.part === "held" || d.part === "reach" || d.part === "hand")) inHand++;
+          if (t === roll && stepped > B && roll.where === "away" && !d.hidden) rollSeenAfterAway++;
+          const before = was.get(t.id);
+          if (before && !d.hidden && stepped > X) longest = Math.max(longest, far(before, d.p));
+          if (!d.hidden) was.set(t.id, d.p); else was.delete(t.id);
+          if (t !== roll && t.where === "table" && t.data.path !== true) {
+            const r = rest.get(t.id);
+            if (!r) rest.set(t.id, [t.p[0], t.p[1], t.p[2]]);
+            else if (far(r, t.p) > 0.003) movedAfterRest++;
+          }
+        }
+      }
+      console.log(`ROLLQUEUE 8 (CONSTRUCTED), he begins a 'break a roll' +${B - F} after the pieces went alone at +${X - F}: stamps rewritten ${rewritten}; giver asked ${asked}; piece-ticks drawn in his hand after it ${inHand}; ticks the gone roll is drawn ${rollSeenAfterAway}; longest step drawn ${(longest * 1000).toFixed(1)} mm; stacks moved after they lay ${movedAfterRest}; ticks with more things ${moreThings}; counts off ${off}; ${JSON.stringify(census())}`);
+      expect(off).toBe(0);
+      expect(rewritten).toBe(0);
+      expect(asked).toBe(0);
+      expect(inHand).toBe(0);
+      expect(rollSeenAfterAway).toBe(0);
+      expect(longest).toBeLessThanOrEqual(0.06);
+      expect(movedAfterRest).toBe(0);
+      expect(moreThings).toBe(0);
+      expect(pieces.every((t) => t.data.mvAlone === true)).toBe(true);
+      expect(made.filter((t) => t.where === "table" && t.data.path !== true && t.owner === "You" && moneySpotOf(t) === "pile").length).toBe(WORTH);
+      expect(census()).toEqual({ rollsHis: 0, rollsBroken: 1, rollThings: 1 });
     }
   });
 
