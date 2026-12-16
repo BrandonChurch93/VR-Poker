@@ -99,7 +99,10 @@ const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => 
     free.push(Number(t.data.slot));
     // Sal's own exchange: a card he gives up waits in his left hand for its let go (salswap.ts). It is counted here as it was.
     if (salGivesUp(t)) { t.data.swapNth = n; n++; continue; }
-    discard(things, t, tick, clock, n * 6, seat === "You" ? undefined : { seat, kind: "discard", nth: n, of: 0 });
+    // A held card loses the support of the fingers now. Stagger only the
+    // cards already lying down; don't change when Sal deals replacements.
+    const delay = seat === "You" && t.heldBy !== null ? 0 : n * 6;
+    discard(things, t, tick, clock, delay, seat === "You" ? undefined : { seat, kind: "discard", nth: n, of: 0 });
     n++;
   }
   const gone = n;
@@ -134,7 +137,8 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
         const whole = e.seat === "You" && e.tick !== undefined && world.hands.more.reader.shortcutFoldTick === e.tick;
         const folded = handOf(things, e.seat).filter((t) => whole || t.heldBy === null);
         for (const t of folded) {
-          discard(things, t, tick, clock, n * 4, e.seat === "You" ? undefined : { seat: e.seat, kind: "fold", nth: n, of: folded.length });
+          const delay = whole && t.heldBy !== null ? 0 : n * 4;
+          discard(things, t, tick, clock, delay, e.seat === "You" ? undefined : { seat: e.seat, kind: "fold", nth: n, of: folded.length });
           n++;
         }
         break;

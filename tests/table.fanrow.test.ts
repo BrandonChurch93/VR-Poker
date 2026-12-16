@@ -11,6 +11,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, GameEvent, SeatName } from "../src/game/events";
+import { Game } from "../src/game/game";
 import { tablePort } from "../src/hands/table-port";
 import {
   FAN_ID, HAND, HOME_WAY, ROWS, SEAT_NAMES, TABLE, cardOfThing, cardsAt, dealHands, deckCards, grabbable, hold, isFree, kindOf, qAxis, qLying, qMul, release, rowPlace,
@@ -54,6 +55,16 @@ const turnBetween = (a: Quat, b: Quat): number => (2 * Math.acos(Math.min(1, Mat
 const playersCards = (world: World): Thing[] =>
   world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && (spotOf(t) === "fan" || spotOf(t) === "row")).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
 const onWay = (t: Thing) => t.data.path === true;
+// A scheduled path does not prove the card has left the grip.
+const firstFreeStep = (cards: Thing[], step: () => void) => {
+  const start = cards.map(t => [...t.p] as Vec3);
+  step();
+  for (const [i, t] of cards.entries()) {
+    const mm = Math.hypot(...t.p.map((a, j) => a - start[i]![j]!)) * 1000;
+    expect(mm, `${t.id} starts moving when the grip is gone`).toBeGreaterThan(1);
+    expect(mm, `${t.id} moves without jumping`).toBeLessThanOrEqual(BAR_MM);
+  }
+};
 
 /** The wrist's turns the fan is let go at: its faces to the player, tipped back face up, turned to the men, and rolled. */
 const TURNS: { name: string; q: Quat }[] = [
@@ -296,7 +307,8 @@ describe("the player's fan let go over the felt goes down to its row, and does n
       // The hands reader lets go when its shape disappears. A later release
       // must not interrupt any flight or pick up another player's cards.
       hands.left.holds = hands.right.holds = null;
-      n.step(120);
+      firstFreeStep(cards, n.step);
+      n.step(119);
       expect(cardsAt(things, "discards")).toHaveLength(5);
       for (const t of cards) {
         expect(t.heldBy).toBeNull();
@@ -304,6 +316,34 @@ describe("the player's fan let go over the felt goes down to its row, and does n
         expect(turn(t.q, [0, 1, 0])[1]).toBeLessThan(-.99);
       }
     }
+  });
+
+  it("a held draw sends 1, 3 and 5 off together, keeps 2 and 4 in the grip and deals exactly three new cards", () => {
+    const n = night();
+    const { things, game } = n.world;
+    const left: Vec3 = [-.08, TABLE.feltY + .21, .48];
+    setHand(n.world, "left", left, FAN_ID);
+    n.step(8);
+    const cards = playersCards(n.world);
+    expect(cards.filter(t => t.heldBy === "left")).toHaveLength(5);
+    const leaving = [cards[0]!, cards[2]!, cards[4]!];
+    const kept = [cards[1]!, cards[3]!];
+    const fresh = deckCards(things).reverse().slice(0, 3);
+    const want = [fresh[0]!, kept[0]!, fresh[1]!, kept[1]!, fresh[2]!];
+    const view = new Game({ seed: config.seed }).view();
+    game.view = { ...view, seats: { ...view.seats, You: { ...view.seats.You, cards: want.map(cardOfThing) } } };
+    game.happenings = [{ kind: "cards_swapped", seat: "You", count: 3, tick: n.world.tick, hand: 1, why: null }];
+    n.step();
+    game.happenings = [];
+    expect(leaving.every(t => t.heldBy === null && spotOf(t) === "discards" && onWay(t))).toBe(true);
+    firstFreeStep(leaving, n.step);
+    for (let i = 0; i < 150; i++) {
+      expect(kept.every(t => t.heldBy === "left" && spotOf(t) === "fan")).toBe(true);
+      n.step();
+    }
+    expect(playersCards(n.world).map(t => t.id)).toEqual(want.map(t => t.id));
+    expect(leaving.every(t => !onWay(t) && turn(t.q, [0, 1, 0])[1] < -.99)).toBe(true);
+    expect(cardsAt(things, "discards")).toHaveLength(3);
   });
 
   it("the optional S lays the fan and the other hand's single card up together, changing no opponent's row", () => {
