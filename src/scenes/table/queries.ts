@@ -3,9 +3,10 @@
 // knock on the felt, a push over the felt, and putting a thing back. Nothing here keeps anything of its own:
 // every answer is read from the list it is given.
 import type { ClockNumbers } from "../../core/tick";
-import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
+import type { HandSide, HandState, ManState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
+import { fanAimOf, type FanAim } from "./fanhold";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
@@ -168,6 +169,19 @@ const MEN_NAMES: ReadonlySet<string> = new Set(["Sal", "Vince", "Donnie"]);
 /** Is the thing a man's own: his glass, his cards, his chips (its `owner` is his name)? */
 export const isMans = (t: Readonly<Thing> | undefined | null): boolean => !!t && typeof t.owner === "string" && MEN_NAMES.has(t.owner);
 /**
+ * What the men's fans are drawn from on the tick being stepped: the table's step says it before the peanuts'
+ * step (which keeps the tick a hand closes and calls `sayGrabbed`) and takes it away after. Three things kept
+ * and nothing made: the places are read (fanhold.ts, `fanAimOf`) only on a tick a hand closes.
+ */
+let aimMen: Readonly<Partial<Record<ManName, ManState>>> | null = null;
+let aimTick = 0;
+let aimPerStep = 0;
+export const fanAimFrom = (men: Readonly<Partial<Record<ManName, ManState>>> | null | undefined, tick: number, ticksPerStep: number): void => {
+  aimMen = men ?? null;
+  aimTick = tick;
+  aimPerStep = ticksPerStep;
+};
+/**
  * THE PLAYER'S HAND CLOSES ON A MAN'S OWN THING (the lead's B2817 (4), Dec 7, 2026: "A row in
  * world.things.happened when the player's hand closes on a man's own thing (his glass, his cards, his chips),
  * naming the man and the thing."; B2860 (5): the hands refuse the hold, "and the closing is still told").
@@ -176,9 +190,11 @@ export const isMans = (t: Readonly<Thing> | undefined | null): boolean => !!t &&
  * woken here: it stays his.
  * Which thing: what the hand holds on that tick, if the hands gave it a man's thing; else, for a hand that
  * holds nothing, the man's thing nearest the grip point within `HAND.grabRadiusM` (of two as near, the
- * higher), unless something the hand could take that is no man's is nearer still.
+ * higher), unless something the hand could take that is no man's is nearer still. A card of a man's fan is
+ * near where it is drawn (fanhold.ts: the lead's B8264, B8286) as well as at its own place; `aim` left out:
+ * by what the table's step said of this tick (`fanAimFrom`), and null: its own place alone.
  */
-export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>): void => {
+export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim?: FanAim | null): void => {
   let his: Thing | null = null;
   if (hand.holds !== null) {
     const held = thingById(things, hand.holds);
@@ -187,9 +203,13 @@ export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>): void
     const at = gripPointOf(hand.wrist);
     if (!Number.isFinite(at[0]) || !Number.isFinite(at[1]) || !Number.isFinite(at[2])) return;
     let best = Infinity;
+    if (aim === undefined) aim = aimMen ? fanAimOf(things.list, aimMen, aimTick, aimPerStep) : null;
     for (const t of things.list) {
       if (!t || t.where === "away" || t.heldBy !== null || !isMans(t)) continue;
-      const d = reachTo(t, at);
+      // A man's fan is measured where it is drawn too (fanhold.ts): in his hand as his body holds it on this
+      // tick, or face down in his row. The card's own place in the world still counts, and is not moved.
+      const drawn = aim ? aim(t) : null;
+      const d = drawn ? Math.min(reachTo(t, at), reachTo({ ...t, p: drawn }, at)) : reachTo(t, at);
       if (d > HAND.grabRadiusM || d > best || (d === best && his !== null && t.p[1] <= his.p[1])) continue;
       best = d;
       his = t;
