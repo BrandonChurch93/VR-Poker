@@ -780,6 +780,10 @@ const breakOf = (t: Readonly<Thing>): number => (typeof t.data.brokeAt === "numb
 export const rollActionToCome = (man: Readonly<ManState>): boolean =>
   [man.queue, man.inbox, man.awaits].some((l) => Array.isArray(l) && l.some((q) => q?.action === ROLL_ACTION));
 
+/** Whether the roll broken on `broke` is still the one the table left in the player's hand: not handed over, not stamped anew, not away. */
+const rollNotHandedOver = (list: readonly Thing[], broke: number): boolean =>
+  list.some((r) => !!r && r.kind === "roll" && r.data.handOff === broke && r.where !== "away");
+
 export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<ManName, ManState>>>, tick: number, tickHz: number, waitTicks: number) => {
   // The rolls that wait and the actions that rolls were written with, as they are before this tick's stamps.
   const rollOldest = new Map<string, number>();
@@ -843,8 +847,17 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
         // THE CHANGE OF A ROLL THE DEALER'S HAND MISSED IN THE PLAYER'S (rollways.ts, handOffHeldRolls; the lead's
         // B8982): held back in his hand, whatever he does, until the roll lies and is stamped anew (`mvHold` is
         // taken off there) or the break's limit is reached; then it is written as any piece is, below.
+        // NO CHANGE GOES ON ITS OWN WHILE ITS ROLL IS NOT HANDED OVER (the lead's B9302, Dec 16, 2026: "Take B ... No
+        // change should travel on its own, nor does a holder get to spend both"). MEASURED before (tests/
+        // table.awardride EVADE=150 EVADE_UP=700 HOLDROLL=1, break 6145): on the limit, +600, with the roll still in
+        // the player's hand, all five were written alone and went 915 to 955 mm with no hand at them, 42 to 43 ticks
+        // each, and lay in his piles from +644 while he held the roll they were the change of. NOW: past the limit
+        // the stack stays held, unseen in the dealer's hand, for as long as the roll of its break is still the one
+        // the table left in the player's hand and has not stamped anew (`handOff`, rollways.ts: in his hand, or let
+        // go and not lying yet). The roll that lies is stamped anew and takes this hold off with its own limit
+        // (handOffHeldRolls). The limit stands where no such roll is. The game waits for none of it.
         if (roll && typeof t.data.mvHold === "number") {
-          if (tick < most) {
+          if (tick < most || rollNotHandedOver(list, t.data.mvHold)) {
             t.data.mvQueued = tick;
             continue;
           }
