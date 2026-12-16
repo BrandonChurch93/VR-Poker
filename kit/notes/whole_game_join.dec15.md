@@ -566,3 +566,8 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - MEASURED: c2381a5dd6e5 = d4f7eeb4c0b9 + Donnie 4c6e91b6fe96: donnie-loss 6, clearance 1 pass; men.headturn 1 failed on 4 pins, baseline queued.
 - MEASURED: with twenty 4b83a4b3ac + men b2a4028e8b: 018173f90c alone gives 2 red B8839 cases; branch whole 5bf69c85bd with guard 66c2eb2639c9 (8e9968cfab97) 10 passed 3 failed of 13; without splitrel (b7463dcecb2c) f310f4645's 12 of 12. Owners told.
 - MEASURED: lead/gameplay 55793101dac6 holds d4f7eeb4c0b9, not e98237dff; my candidates merge onto it with 0 conflicts.
+
+## 10:50 AM Dec 16: B8903/B8904 partial order pushed
+MEASURED: agent/whole-game-join-on-55793101d = 233f17dd3ce1 (55793101d + 4eddd6ff643a, 32840296fb40, Donnie 4c6e91b6fe96, 4b83a4b3ac, ace3d4bbd2, 30fc1118bc7d, eff1dec67606, f213b865288f); tsc 0; approved 15 OK.
+MEASURED: men.headturn four pin misses are the same on d4f7eeb4c without Donnie. Split-release group held unpushed (tip 5326f5d86fcd), UNKNOWN until run.
+A headset: UNKNOWN. Nothing is called MET.
