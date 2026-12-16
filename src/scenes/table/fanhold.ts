@@ -48,9 +48,10 @@ import { HEAD_SUM as VINCE_SUM } from "../vince/built/headdrawn";
 import { ownDrawnAt as vinceDrawnAt } from "../vince/built/played";
 import { salSipGlassRow } from "./glass";
 import { TABLE } from "./layout";
-import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rowCardPose, salFanHoldAt, salFanUp, spotOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rowCardPose, salFanHoldAt, salFanUp, salShowFanHoldAt, showSinceOf, showTurnShare, spotOf } from "./cards";
 import donnieTable from "./fanhold.donnie.json";
 import salTable from "./fanhold.sal.json";
+import salTurnTable from "./fanhold.salturn.json";
 import vinceTable from "./fanhold.vince.json";
 
 export interface FanHoldTable {
@@ -175,6 +176,49 @@ const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number
 };
 
 /**
+ * THE TURN OF SAL'S LEFT HOLD for what his drawer's plan says of the tick (fanhold.salturn.json: the turn of the
+ * same node on the same steps as the places): the plan's poses mixed by the shares `salHoldLAt` mixes their
+ * places by, then the yaw of his trunk before it (as `trunkTurned` lays Donnie's). The rise of his hand over the
+ * rail turns nothing. Null where the table holds no turn for a pose of the plan.
+ */
+const salHoldTurnAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number, world: unknown): Quat | null => {
+  const rowAt = (p: Readonly<{ name: string; step: number }>): number[] => {
+    const lo = Math.floor(p.step);
+    const a = rowOf(table, { name: p.name, step: lo, as: "PLAYS" });
+    const part = p.step - lo;
+    if (!(part > 0)) return [...a];
+    const b = rowOf(table, { name: p.name, step: lo + 1, as: "PLAYS" });
+    const side = a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]! + a[3]! * b[3]! < 0 ? -1 : 1;
+    return a.map((v, c) => v + (side * b[c]! - v) * part);
+  };
+  const plan = headPlanAt(state, tick, config);
+  let v = rowAt(plan.now);
+  if (plan.base && plan.chain.length > 0) {
+    v = rowAt(plan.base);
+    for (let i = plan.chain.length - 1; i >= 0; i -= 1) {
+      const seg = plan.chain[i]!;
+      const over = rowAt(seg.pose);
+      const side = v[0]! * over[0]! + v[1]! * over[1]! + v[2]! * over[2]! + v[3]! * over[3]! < 0 ? -1 : 1;
+      for (let c = 0; c < v.length; c += 1) v[c] = v[c]! + (side * over[c]! - v[c]!) * seg.weight;
+    }
+  }
+  const l = v.length >= 4 ? Math.hypot(v[0]!, v[1]!, v[2]!, v[3]!) : 0;
+  if (!(l > 1e-9) || !Number.isFinite(l)) return null;
+  const q: Quat = [v[0]! / l, v[1]! / l, v[2]! / l, v[3]! / l];
+  if (!world) return q;
+  try {
+    const trunk: TrunkTurn = trunkTurnAt(world as HeadDrawnWorld, tick, config);
+    if (!Number.isFinite(trunk.yaw)) return q;
+    const h = Math.sin(trunk.yaw / 2);
+    const w = Math.cos(trunk.yaw / 2);
+    // (the turn about the room's up, [0, h, 0, w], before his hold's own)
+    return [h * q[2] + w * q[0], h * q[3] + w * q[1], w * q[2] - h * q[0], w * q[3] - h * q[1]];
+  } catch {
+    return q;
+  }
+};
+
+/**
  * VINCE'S AND DONNIE'S HOLD WITH THE TURN OF THE TRUNK LAID (the lead's B8372): the hold's place and turn go
  * round his chest by the shoulders' yaw his head's sum lays and up by his breath (src/scenes/men/headsum.ts,
  * `trunkAt`). With the men alone, or a world it cannot be read from, the pose's hold stands.
@@ -206,6 +250,7 @@ const trunkTurned = (hold: Pose, sum: HeadSum, tick: number, world: unknown, yaw
 /** The ticks of a puppet step (src/scenes/men/holds.ts reads the same two numbers). */
 const PER_STEP = config.clock.tickHz / config.clock.puppetStepHz;
 const TABLES = { Vince: vinceTable as unknown as FanHoldTable, Donnie: donnieTable as unknown as FanHoldTable, Sal: salTable as unknown as FanHoldTable };
+const SAL_TURNS = salTurnTable as unknown as FanHoldTable;
 const DRAWN = { Vince: vinceDrawnAt, Donnie: donnieDrawnAt };
 const SUMS = { Vince: VINCE_SUM, Donnie: DONNIE_SUM };
 /**
@@ -222,17 +267,57 @@ const CLIPS = { Vince: clipsOf(TABLES.Vince), Donnie: clipsOf(TABLES.Donnie) };
 const NAMES = { Vince: new Set(Object.keys(TABLES.Vince.clips)) as ReadonlySet<string>, Donnie: new Set(Object.keys(TABLES.Donnie.clips)) as ReadonlySet<string> };
 const isMan = (seat: unknown): seat is ManName => seat === "Vince" || seat === "Donnie" || seat === "Sal";
 
+/** His row as it stood on an earlier `tick`: what he played then, from the performances it keeps behind it (draw.ts, `sliceThen`: the same reading). */
+type Kept = { action: unknown; variant: unknown; since: number };
+const stateThen = (state: Readonly<ManState>, tick: number): Readonly<ManState> => {
+  let slice = state as unknown as { action: unknown; variant: unknown; actionSince: number; actionUntil?: number | null; before?: Kept | null; befores?: Kept[] };
+  for (let n = 0; n < 12 && tick < slice.actionSince; n += 1) {
+    const before = slice.befores && slice.befores.length > 0 ? slice.befores[0] : slice.before;
+    if (!before) break;
+    const rest = (slice.befores ?? []).slice(1);
+    slice = { ...slice, action: before.action, variant: before.variant, actionSince: before.since, actionUntil: slice.actionSince, before: rest[0] ?? null, befores: rest };
+  }
+  return slice as unknown as Readonly<ManState>;
+};
+/**
+ * SAL'S FAN WHILE HE SHOWS IT (the lead's B8767; cards.ts, `salShowFanHoldAt`; draw.ts, carryFan for Sal): from
+ * the tick the game shows his hand (`since`, `showSinceOf` of the first card of his fan) his drawn fan is the
+ * upright fan of that tick carried by the turn his left hold has made since, a puppet step's turn over its
+ * ticks. The same reading here, of the tables: his hold's place and turn on `since`, on `tick`, and on the
+ * last tick of the step before. MEASURED before this (tests/table.fanaim.test.ts, rough, seed 1987): the port
+ * stood to 161.6 mm from his cards as drawn on 36 ticks of each of his three shows.
+ * Null (the upright fan at his hold stands, as before) with no show, on its first tick, and where a place or
+ * a turn cannot be read for one of those ticks.
+ */
+const salShownHold = (state: Readonly<ManState>, first: Readonly<Thing> | null | undefined, tick: number, k: number, world: unknown): Pose | null => {
+  const since = showSinceOf(first);
+  if (since === null || !(tick > since)) return null;
+  const at = (then: number): Pose | null => {
+    const was = then === tick ? state : stateThen(state, then);
+    const w = world && was !== state ? { ...(world as object), men: { ...((world as { men?: object }).men ?? {}), Sal: was } } : world;
+    const q = salHoldTurnAt(SAL_TURNS, was, then, w);
+    return q ? { p: salHoldLAt(TABLES.Sal, was, then, w), q } : null;
+  };
+  const now = at(tick);
+  const from = at(since);
+  if (!now || !from) return null;
+  const { ago, share } = showTurnShare(Number((state as unknown as { actionSince: number }).actionSince), tick, k);
+  const before = share >= 1 ? null : tick - ago > since ? at(tick - ago) : from;
+  if (share < 1 && !before) return null;
+  const hold = salShowFanHoldAt(now, from, before, share);
+  return hold.p.every(Number.isFinite) && hold.q.every(Number.isFinite) ? hold : null;
+};
 /**
  * The frame his fan is drawn in on `tick` (for `fanCardPose`), from his row of world.men; `k` the ticks of a
  * puppet step. Null for a seat with no port (the player) and for a row that cannot be read: the world's own
  * place of his cards then stands alone.
  */
-export const manFanHold = (seat: SeatName, state: Readonly<ManState> | null | undefined, tick: number, k: number = PER_STEP, world: unknown = null): Pose | null => {
+export const manFanHold = (seat: SeatName, state: Readonly<ManState> | null | undefined, tick: number, k: number = PER_STEP, world: unknown = null, first: Readonly<Thing> | null = null): Pose | null => {
   if (!isMan(seat) || !state || !Number.isFinite(tick) || !(k > 0)) return null;
   try {
     const hold =
       seat === "Sal"
-        ? salFanHoldAt(salHoldLAt(TABLES.Sal, state, tick, world))
+        ? ((first ? salShownHold(state, first, tick, k, world) : null) ?? salFanHoldAt(salHoldLAt(TABLES.Sal, state, tick, world)))
         : fanHoldOf(seat, trunkTurned(holdLAt(TABLES[seat], DRAWN[seat](state, tick, k)), SUMS[seat], tick, world, TRUNK_YAW_LAID[seat]));
     return hold.p.every(Number.isFinite) && hold.q.every(Number.isFinite) ? hold : null;
   } catch {
@@ -274,11 +359,12 @@ export const fanAimOf = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
   const seats = new Map<ManName, { fan: Thing[]; hold: Pose; played: number } | null>();
   const seatOf = (seat: ManName) => {
     if (seats.has(seat)) return seats.get(seat)!;
-    const hold = manFanHold(seat, men?.[seat], tick, k, world);
     const played = manFanPlayed(seat, men?.[seat], tick, k);
     const fan = list
       .filter((t) => t && t.kind === "card" && t.data?.seat === seat && (spotOf(t) === "fan" || (spotOf(t) === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && fanUpOf(t) > 0)))
       .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    // (the first card of his fan says whether his hand shows it, as his drawer asks it: draw.ts, carryFan)
+    const hold = manFanHold(seat, men?.[seat], tick, k, world, fan[0] ?? null);
     const row = hold && played !== null ? { fan, hold, played } : null;
     seats.set(seat, row);
     return row;
