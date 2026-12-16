@@ -125,6 +125,8 @@ interface State {
   /** How far his head stands from its place over the seat now (LEAN), and where the lean key sends it (null: not held). */
   lean: Vec3;
   leanTo: Vec3 | null;
+  /** The thing the lean was begun for while the other hand held the card read and the pointer was clear of its print (B9162). */
+  leanFor?: string;
   recline?: "back" | "return";
   watchUp: boolean;
   /**
@@ -2354,9 +2356,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         h.mode = "carry"; // a latched hand follows the mouse again
         return;
       }
-      // a press on the print of the card his other hand holds is a fingertip on that spot (B8224), not a take
+      // a press on the print of the card his other hand holds is a fingertip on that spot (B8224), not a take.
+      // Not so on the thing this lean was begun for (B9162): MEASURED before, the lean brought his eyes up to the
+      // held print, its Buy lay under the pointer on the glass he leaned to, and the press bought a second glass.
       const spot = facePointed(world, side);
-      if (spot) {
+      if (spot && (s.leanFor === undefined || pointed(world, side)?.id !== s.leanFor)) {
         tap(side, spot);
         return;
       }
@@ -2497,6 +2501,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
         if (what === "lean") {
           s.leanTo = null;
+          delete s.leanFor;
           if (s.recline) s.recline = "return";
         }
         if ((what === "seat" || what === "leave") && (s.right.mode === "press" || (s.right.mode === "reach" && s.right.stay !== null && s.right.line.some((p) => p.then === "press")))) {
@@ -2548,7 +2553,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           return;
         }
         // toward the thing the pointer is on, or the place on the felt it points at; kept while the key is down
-        if (s.leanTo === null) s.leanTo = pullPointed(world)?.p ?? pointed(world, s.active)?.p ?? theirsPointed(world)?.p ?? aim();
+        if (s.leanTo === null) {
+          const on = port.pressFace?.(world)?.heldBy === other(s.active) && facePointed(world, s.active) === null ? pointed(world, s.active) : null;
+          if (on) s.leanFor = on.id;
+          s.leanTo = pullPointed(world)?.p ?? pointed(world, s.active)?.p ?? theirsPointed(world)?.p ?? aim();
+        }
       }
       else if (what === "watch") {
         if (s.watchUp) {
@@ -2963,6 +2972,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const seated = world.ui.screen === "seated";
         if (!seated) {
           s.leanTo = null;
+          delete s.leanFor;
           if (s.recline) s.recline = "return";
         }
         // (a tool brought to a head: the lean is toward the head of the man the pointer is on, and follows it: BROUGHT)
