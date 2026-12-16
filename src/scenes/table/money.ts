@@ -8,7 +8,7 @@ import type { Quat, Thing, ThingsSlice } from "../../core/world";
 import type { SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
-import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
+import { LINE, RESERVE, REST_CLEAR_M, SEATS, TABLE, moneySpots, pileSpots, type Flat } from "./layout";
 import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing, stacksMeet } from "./things";
@@ -67,13 +67,40 @@ const ROLL = kindOf("roll");
  */
 const PILE_SCATTER_M = 0.003;
 
-/** The spot of a seat's pile where the next stack goes: the lower of T's two. */
+/**
+ * The spot of a seat's pile where the next stack goes: the lowest of its open piles. T's two are always open;
+ * a reserve pile (layout.ts, RESERVE) is open once every pile before it holds RESERVE.openAt stacks, and only
+ * while it holds a stack or its place on the rail is free of everything else that lies there. With all open
+ * piles as high as one another, the first. (Before: the lower of T's two, however high: Donnie's 80 stacks
+ * stood 40 to a pile, 240 mm.) No stack is refused or put away: with no reserve place free, T's two grow.
+ */
 const nextPile = (things: ThingsSlice, seat: SeatName): number => {
-  const spots = moneySpots(seat).stacks;
-  const counts = spots.map((_, i) => moneyOf(things, seat).filter((t) => t.kind === "stack" && t.data.pile === i).length);
+  const spots = pileSpots(seat);
+  const mine = moneyOf(things, seat);
+  const counts = spots.map((_, i) => mine.filter((t) => t.kind === "stack" && t.data.pile === i).length);
   let least = 0;
-  for (let i = 1; i < counts.length; i++) if (counts[i] < counts[least]) least = i;
+  for (let i = 1; i < counts.length; i++) {
+    if (i >= 2) {
+      let full = true;
+      for (let k = 0; k < i; k++) if (counts[k] < RESERVE.openAt) full = false;
+      if (!full) break;
+      if (counts[i] === 0 && !reserveFree(things, seat, i)) continue;
+    }
+    if (counts[i] < counts[least]) least = i;
+  }
   return least;
+};
+/** Is a reserve pile's place free: nothing at rest on the table within REST_CLEAR_M of its outline? */
+const reserveFree = (things: ThingsSlice, seat: SeatName, pile: number): boolean => {
+  const spot = pileSpots(seat)[pile];
+  const own = cornersAt(spot.at, spot.yaw);
+  for (const g of things.list) {
+    if (!g || g.where !== "table" || g.heldBy !== null) continue;
+    if (hyp2(g.p[0] - spot.at[0], g.p[2] - spot.at[1]) > 0.3) continue;
+    const theirs = footprintOf(g);
+    if (theirs.length > 0 && gapBetween(own, theirs) < REST_CLEAR_M) return false;
+  }
+  return true;
 };
 /**
  * THE HALF TURN OF THE PLAYER'S STACKS (the lead's B4436 (1) and B4459 (1), Dec 8, 2026). In the built files
@@ -90,7 +117,7 @@ const nextPile = (things: ThingsSlice, seat: SeatName): number => {
  */
 const HALF_TURN: Record<SeatName, number> = { You: Math.PI, Sal: 0, Vince: 0, Donnie: 0 };
 /** The turn of a seat's pile as its stacks are laid: T's turn of the spot and the half turn above. Given in two places: the piles here, and a stack's home (queries.ts, homeOf). */
-export const pileTurnOf = (seat: SeatName, pile: number): number => moneySpots(seat).stacks[pile].yaw + HALF_TURN[seat];
+export const pileTurnOf = (seat: SeatName, pile: number): number => pileSpots(seat)[pile].yaw + HALF_TURN[seat];
 /** The four corners of a stack lying at a spot, seen from above (the kind's box, turned as `qLying` turns it). */
 const cornersAt = (at: Flat, yaw: number): Flat[] => {
   const c = Math.cos(yaw);
@@ -127,7 +154,7 @@ export const pilesApart = (seat: SeatName): { way: Flat; gapM: number } => {
   return best;
 };
 const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: number } => {
-  const spot = moneySpots(seat).stacks[pile];
+  const spot = pileSpots(seat)[pile];
   let dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
   let dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
   // No further than PILE_SCATTER_M any way (a round scatter, not a square one: the corners were 5.7 mm out).
@@ -137,8 +164,9 @@ const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: numbe
     dz *= PILE_SCATTER_M / out;
   }
   // The scatter never goes towards the seat's other pile: its part along the piles' parting way is turned round.
+  // (A reserve pile lies alone on the rail: its scatter is as drawn.)
   const { way } = pilesApart(seat);
-  const along = (dx * way[0] + dz * way[1]) * (pile === 0 ? 1 : -1);
+  const along = pile >= 2 ? 0 : (dx * way[0] + dz * way[1]) * (pile === 0 ? 1 : -1);
   if (along > 0) {
     dx -= 2 * along * way[0] * (pile === 0 ? 1 : -1);
     dz -= 2 * along * way[1] * (pile === 0 ? 1 : -1);
