@@ -17,6 +17,7 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
+import { fanAimOf } from "../scenes/table/fanhold";
 import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../shop/touch";
 import { timing as roomTiming } from "../scenes/room/layout";
 import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
@@ -257,7 +258,14 @@ export const realTablePort = (): TablePort => {
     all: (world) => grabbableBy(world, null),
     theirs: (world) => {
       const out: ThingShape[] = [];
-      for (const t of world.things.list) if (t.where === "man" && t.owner !== "You" && Number.isFinite(t.p[0] + t.p[1] + t.p[2])) out.push(shapeOf(t));
+      // A card of a man's fan stands where it is drawn in his hand (src/scenes/table/fanhold.ts, the lead's B8309):
+      // the place the table measures a closing from, so the pointer and the hand go to the card that is seen.
+      const aim = fanAimOf(world.things.list, world.men, world.tick);
+      for (const t of world.things.list) {
+        if (!(t.where === "man" && t.owner !== "You" && Number.isFinite(t.p[0] + t.p[1] + t.p[2]))) continue;
+        const drawn = aim(t);
+        out.push(drawn ? { ...shapeOf(t), p: drawn } : shapeOf(t));
+      }
       return out;
     },
     pulls: (world) => {

@@ -17,22 +17,28 @@
 // is drawn. The fan's frame on that hold is the men's own rule (src/scenes/men/holds.ts, `fanHoldOf`), the one
 // draw.ts uses. No three.js, no file read, nothing of the picture: the same answer in a run that draws nothing.
 //
-// NOT IN IT: his breath; a reach that solves an arm after the clip; the look's turn laid on his trunk
-// (tests/table.fanaim.test.ts measures how far the drawn cards stand from this). Sal: his body is drawn by a
-// mix of poses of his own (src/scenes/sal/built/man.ts) that no pure reading gives; his row is the step his
-// scene says he plays (`performanceAt`), with nothing laid on it.
+// SAL. His body is not drawn by drawn.ts: the plan of its mix (src/scenes/sal/built/plan.ts, read through
+// `headPlanAt` of his headdrawn.ts, the port of his head) names the pose under the mix and the chain of poses
+// he is still easing out of, each with its share; his hold's places are mixed by the same shares, as his
+// drawer mixes his wrists (man.ts: "the straight way"). His table holds places alone (cards.ts, `salFanHoldAt`).
 //
-// WHAT THE WORLD KEEPS. His cards' own place in the world is not moved: it is the seat's fixed hold, where a
-// run without his body's file draws them (draw.ts, `carryFan` is not called without a built man), and a step
-// cannot know which was drawn. `fanAimOf` is one more place the same card is measured at.
+// NOT IN IT: his breath; a reach that solves an arm after the clip; the look's turn laid on his trunk; Sal's
+// lean over the table (tests/table.fanaim.test.ts measures how far the drawn cards stand from this).
+//
+// WHAT THE WORLD KEEPS. His cards' own place in the world is not moved: it is the seat's fixed hold. Where
+// this file has a place for a card (his row of world.men is there and the card is of his fan), that place is
+// the card's for a closing hand and its own place counts for nothing (the lead's B8309: "let the live target
+// replace the invisible one ONLY where the drawn fan and the man exist, keep the absent-body fallback");
+// where it has none, the card's own place stands.
+import { config } from "../../core/config";
 import type { ManState, Pose, Quat, Thing, Vec3 } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
 import { ownDrawnAt as donnieDrawnAt } from "../donnie/built/played";
 import type { Drawn } from "../men/drawn";
 import { fanDownAt, fanFlipTicksAt, fanHoldOf } from "../men/holds";
-import { performanceAt as salPerformanceAt } from "../sal/built/played";
+import { headPlanAt } from "../sal/built/headdrawn";
 import { ownDrawnAt as vinceDrawnAt } from "../vince/built/played";
-import { fanCardPose, fanUpOf, fanWayShare, rowCardPose, salFanHoldAt, salFanUp, spotOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rowCardPose, salFanHoldAt, salFanUp, spotOf } from "./cards";
 import donnieTable from "./fanhold.donnie.json";
 import salTable from "./fanhold.sal.json";
 import vinceTable from "./fanhold.vince.json";
@@ -78,11 +84,38 @@ export const holdLAt = (table: FanHoldTable, drawn: Readonly<Drawn>): Pose => {
   return { p: [n[0]! / 1000, n[1]! / 1000, n[2]! / 1000], q };
 };
 
+/** Sal's left hold's place for what his drawer's plan says of the tick, room metres. */
+const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number): Vec3 => {
+  // (a cut sip's own step on its walk home may be a fraction: between the two steps)
+  const rowAt = (p: Readonly<{ name: string; step: number }>): number[] => {
+    const lo = Math.floor(p.step);
+    const a = rowOf(table, { name: p.name, step: lo, as: "PLAYS" });
+    const part = p.step - lo;
+    if (!(part > 0)) return [a[0]!, a[1]!, a[2]!];
+    const b = rowOf(table, { name: p.name, step: lo + 1, as: "PLAYS" });
+    return [a[0]! + (b[0]! - a[0]!) * part, a[1]! + (b[1]! - a[1]!) * part, a[2]! + (b[2]! - a[2]!) * part];
+  };
+  const plan = headPlanAt(state, tick, config);
+  let v = rowAt(plan.now);
+  if (plan.base && plan.chain.length > 0) {
+    v = rowAt(plan.base);
+    // (each pose of the chain is laid over the mix below it by its share, from the last to the first)
+    for (let i = plan.chain.length - 1; i >= 0; i -= 1) {
+      const seg = plan.chain[i]!;
+      const over = rowAt(seg.pose);
+      for (let c = 0; c < 3; c += 1) v[c] = v[c]! + (over[c]! - v[c]!) * seg.weight;
+    }
+  }
+  return [v[0]! / 1000, v[1]! / 1000, v[2]! / 1000];
+};
+
+/** The ticks of a puppet step (src/scenes/men/holds.ts reads the same two numbers). */
+const PER_STEP = config.clock.tickHz / config.clock.puppetStepHz;
 const TABLES = { Vince: vinceTable as unknown as FanHoldTable, Donnie: donnieTable as unknown as FanHoldTable, Sal: salTable as unknown as FanHoldTable };
 const DRAWN = { Vince: vinceDrawnAt, Donnie: donnieDrawnAt };
 const clipsOf = (t: FanHoldTable): ReadonlyMap<string, { steps: number }> => new Map(Object.entries(t.clips).map(([name, rows]) => [name, { steps: rows.length }]));
 const CLIPS = { Vince: clipsOf(TABLES.Vince), Donnie: clipsOf(TABLES.Donnie) };
-const NAMES: Record<ManName, ReadonlySet<string>> = { Vince: new Set(Object.keys(TABLES.Vince.clips)), Donnie: new Set(Object.keys(TABLES.Donnie.clips)), Sal: new Set(Object.keys(TABLES.Sal.clips)) };
+const NAMES = { Vince: new Set(Object.keys(TABLES.Vince.clips)) as ReadonlySet<string>, Donnie: new Set(Object.keys(TABLES.Donnie.clips)) as ReadonlySet<string> };
 const isMan = (seat: unknown): seat is ManName => seat === "Vince" || seat === "Donnie" || seat === "Sal";
 
 /**
@@ -90,12 +123,12 @@ const isMan = (seat: unknown): seat is ManName => seat === "Vince" || seat === "
  * puppet step. Null for a seat with no port (the player) and for a row that cannot be read: the world's own
  * place of his cards then stands alone.
  */
-export const manFanHold = (seat: SeatName, state: Readonly<ManState> | null | undefined, tick: number, k: number): Pose | null => {
+export const manFanHold = (seat: SeatName, state: Readonly<ManState> | null | undefined, tick: number, k: number = PER_STEP): Pose | null => {
   if (!isMan(seat) || !state || !Number.isFinite(tick) || !(k > 0)) return null;
   try {
     const hold =
       seat === "Sal"
-        ? salFanHoldAt(holdLAt(TABLES.Sal, salPerformanceAt(state, tick, k, NAMES.Sal) as Drawn).p)
+        ? salFanHoldAt(salHoldLAt(TABLES.Sal, state, tick))
         : fanHoldOf(seat, holdLAt(TABLES[seat], DRAWN[seat](state, tick, k)));
     return hold.p.every(Number.isFinite) && hold.q.every(Number.isFinite) ? hold : null;
   } catch {
@@ -108,7 +141,7 @@ export const manFanHold = (seat: SeatName, state: Readonly<ManState> | null | un
  * Vince's and Donnie's the men's own rule (`fanDownAt`, `fanFlipTicksAt`), with the steps of each performance
  * counted from the table beside this file.
  */
-export const manFanPlayed = (seat: SeatName, state: Readonly<ManState> | null | undefined, tick: number, k: number): number | null => {
+export const manFanPlayed = (seat: SeatName, state: Readonly<ManState> | null | undefined, tick: number, k: number = PER_STEP): number | null => {
   if (!isMan(seat) || !state || !Number.isFinite(tick) || !(k > 0)) return null;
   try {
     if (seat === "Sal") return salFanUp(state as never, tick);
@@ -124,12 +157,13 @@ export type FanAim = (t: Readonly<Thing>) => Vec3 | null;
 
 /**
  * WHERE EACH CARD OF A MAN'S FAN IS DRAWN ON `tick`, for a hand that closes on what it sees (queries.ts,
- * `sayGrabbed`). As draw.ts lays it (`carryFan`): the cards of his fan by slot, each at its place in the fan
- * in his hand, at its place face down in his row where his fan is down (what he plays, or the card's own
- * `fanUp`: a man who says "Private."), and on the straight line between over the ticks of the way. Read only
- * when asked, once a seat; nothing is written and no thing is moved.
+ * `sayGrabbed`; peanut.ts gives it on the tick a hand closes). As draw.ts lays it (`carryFan`): the cards of
+ * his fan by slot, each at its place in the fan in his hand, at its place face down in his row where his fan
+ * is down (what he plays, or the card's own `fanUp`: a man who says "Private."), and on the way between as
+ * `fanWayPose` has it. Read only when asked, once a seat; nothing is written and no thing is moved.
+ * Null for a card where there is no man of that seat in `men` or no reading of him: its own place stands.
  */
-export const fanAimOf = (list: readonly Thing[], men: Readonly<Partial<Record<ManName, ManState>>> | null | undefined, tick: number, k: number): FanAim => {
+export const fanAimOf = (list: readonly Thing[], men: Readonly<Partial<Record<ManName, ManState>>> | null | undefined, tick: number, k: number = PER_STEP): FanAim => {
   const seats = new Map<ManName, { fan: Thing[]; hold: Pose; played: number } | null>();
   const seatOf = (seat: ManName) => {
     if (seats.has(seat)) return seats.get(seat)!;
@@ -150,10 +184,10 @@ export const fanAimOf = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
     const i = row ? row.fan.indexOf(t as Thing) : -1;
     if (!row || i < 0) return null;
     const share = Math.min(row.played, fanUpOf(t as Thing));
-    const inHand = fanCardPose(row.hold, i, row.fan.length).p;
-    if (share >= 1) return inHand;
-    const lying = rowCardPose(seat, Number(t.data.slot), false).p;
-    if (share <= 0) return lying;
-    return [lying[0] + (inHand[0] - lying[0]) * share, lying[1] + (inHand[1] - lying[1]) * share, lying[2] + (inHand[2] - lying[2]) * share];
+    const inHand = fanCardPose(row.hold, i, row.fan.length);
+    if (share >= 1) return inHand.p;
+    const lying = rowCardPose(seat, Number(t.data.slot), false);
+    if (share <= 0) return lying.p;
+    return fanWayPose(lying, inHand, share, row.hold.p, t.data.faceUp === true, list).p;
   };
 };

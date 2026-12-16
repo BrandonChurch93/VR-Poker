@@ -43,6 +43,7 @@ import { tablePort } from "../src/hands/table-port";
 import { parseGlb } from "../src/scenes/sal/built/testing";
 import { system as tableSystem } from "../src/scenes/table";
 import { FACE_DOWN_LINES, FAN_WAY_TICKS, rowCardPose, stepFaceDownLines, stepFanWays, takeRowUp, type LineSaid } from "../src/scenes/table/cards";
+import { fanAimOf } from "../src/scenes/table/fanhold";
 import { gripPointOf } from "../src/scenes/table/queries";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
 import { joinVince } from "../src/scenes/vince/built/man";
@@ -180,7 +181,13 @@ const play = async (tier: Tier): Promise<Played> => {
         const inputs = base.at(tick, w);
         const h = inputs.hands.left;
         const o = gripPointOf({ p: [0, 0, 0], q: h.wrist.q });
-        const to: Vec3 = [target[0] - o[0], target[1] - o[1], target[2] - o[2]];
+        // RESTATED Dec 16, 2026 (the lead's B8309: "let the live target replace the invisible one ONLY where the
+        // drawn fan and the man exist"): the hand is led to where his middle card is drawn on the tick (fanhold.ts,
+        // `fanAimOf`), not to the card's own place in the world, where a closing is no longer told while the man is
+        // there (tests/table.fanaim.test.ts). What is asked of the closing, the line and the turn is as it was.
+        const card = w.things.list.find((t) => t && t.id === ids[2]);
+        const seen = (card ? fanAimOf(w.things.list, w.men, tick)(card) : null) ?? target;
+        const to: Vec3 = [seen[0] - o[0], seen[1] - o[1], seen[2] - o[2]];
         if (from === null) from = [...h.wrist.p] as Vec3;
         const n = Math.max(1, Math.ceil(dist(to, from) / HAND_STEP_M));
         const k = tick - fanTick;

@@ -19,7 +19,7 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, stepPotWaits, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, fanAimFrom, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
@@ -493,13 +493,7 @@ export const system: System = {
     // A peanut in his hand is cracked once on its way to his mouth, before it is eaten (crack.ts; B8124).
     stepCracks(world, safeTick);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
-    // A closing told there measures a man's fan where it is drawn on this tick too (fanhold.ts; B8264, B8286).
-    fanAimFrom(world.men, safeTick, clock.tickHz / clock.puppetStepHz);
-    try {
-      stepPeanuts(world, safeTick);
-    } finally {
-      fanAimFrom(null, 0, 0);
-    }
+    stepPeanuts(world, safeTick);
     stepBeers(world, safeTick, clock);
     // Money that landed on the felt on this tick sounds, once a landing (moneydrop.ts; B3282, B3724 (3)).
     soundMoneyLanded(world, ctx);
