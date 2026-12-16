@@ -353,6 +353,7 @@ const forgetPotWait = (t: Thing) => {
   delete t.data.potFrom;
   delete t.data.potThenBy;
   delete t.data.potThenKind;
+  delete t.data.potThenTo;
   delete t.data.potToX;
   delete t.data.potToZ;
   delete t.data.potToYaw;
@@ -391,6 +392,7 @@ const sendBackToItsPush = (t: Thing) => {
   delete t.data.potFrom;
   delete t.data.potThenBy;
   delete t.data.potThenKind;
+  delete t.data.potThenTo;
   delete t.data.potToX;
   delete t.data.potToZ;
   delete t.data.potToYaw;
@@ -441,8 +443,10 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
       const yaw = Number(t.data.potToYaw);
       const bySeat = String(t.data.potThenBy ?? "");
       const kind = String(t.data.potThenKind ?? "");
+      // The seat the table wrote for a stack that comes back goes on with it (handsteps.ts, `MoveBy.to`).
+      const byTo = typeof t.data.potThenTo === "string" && t.data.potThenTo ? { to: t.data.potThenTo } : {};
       forgetPotWait(t);
-      startPath(t, to, qLying(yaw), tick, clock, { delayTicks: k * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: landed!.length } } : {}) });
+      startPath(t, to, qLying(yaw), tick, clock, { delayTicks: k * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: landed!.length, ...byTo } } : {}) });
       if (bySeat && kind) stamped.push(t);
     });
     if (stamped.length > 0) stampTop(stamped);
@@ -468,8 +472,9 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
     const yaw = Number(t.data.potToYaw);
     const bySeat = String(t.data.potThenBy ?? "");
     const kind = String(t.data.potThenKind ?? "");
+    const byTo = typeof t.data.potThenTo === "string" && t.data.potThenTo ? { to: t.data.potThenTo } : {};
     forgetPotWait(t);
-    startPath(t, to, qLying(yaw), tick, clock, { delayTicks: (pushes.length + k) * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: owed.length } } : {}) });
+    startPath(t, to, qLying(yaw), tick, clock, { delayTicks: (pushes.length + k) * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: owed.length, ...byTo } } : {}) });
     if (bySeat && kind) stamped.push(t);
   });
   if (stamped.length > 0) stampTop(stamped);
@@ -834,6 +839,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
       t.data.potThen = seat;
       t.data.potThenBy = by ? by.seat : "";
       t.data.potThenKind = by ? by.kind : "";
+      if (by && typeof by.to === "string") t.data.potThenTo = by.to;
       t.data.potToX = spot.at[0];
       t.data.potToZ = spot.at[1];
       t.data.potToYaw = spot.yaw;
@@ -860,6 +866,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
         t.data.potFrom = payer;
         t.data.potThenBy = by ? by.seat : "";
         t.data.potThenKind = by ? by.kind : "";
+        if (by && typeof by.to === "string") t.data.potThenTo = by.to;
         t.data.potToX = spot.at[0];
         t.data.potToZ = spot.at[1];
         t.data.potToYaw = spot.yaw;

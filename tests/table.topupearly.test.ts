@@ -214,6 +214,28 @@ describe("a payment that waits for a top up, and what comes before the top up is
     // Each that came back was stamped take_back once, after it lay in the heap (no stamp given in the air: `bad`).
     expect(r.said.filter((x) => x.includes(" take_back by Donnie ")).length, "stamps take_back on the four").toBe(2);
   });
+  it("+104: the same, sent as the table sends it (the dealer's, to Donnie): the two that land first and then come back carry their seat as those taken at once do", () => {
+    // The lead's B8496 (Dec 16, 2026): "Keep open the no-seat case until you can show where the path actually fires."
+    // Here it fires: more comes back than lies, so two of the payment in the air are his by count, land in the heap
+    // and are sent on a tick later (money.ts, potLand and stepPotWaits). The seat the table wrote for the return
+    // (`to`, the stamp's mvTo: handsteps.ts stampMen waits for the dealer's gesture to that seat by it) has to be on
+    // those two as it is on the ones taken where they lay.
+    let pot = 0;
+    const r = run(104, (w, tick) => {
+      pot = worthOf(potOf(w.things));
+      expect(potTo(w.things, "Donnie", pot - 2, tick, clockNumbers(), { seat: "Sal", kind: "take_back", to: "Donnie" })).toBe(pot - 2);
+      return { Donnie: pot - 2, pot: -(pot - 2) };
+    });
+    inTheAir(r);
+    expect(r.bad).toEqual([]);
+    const later = r.end.filter((t) => t.owner === "Donnie");
+    const atOnce = (r.w.things.list as Thing[]).filter((t) => t.kind === "stack" && t.data.mvKind === "take_back" && !r.waited.includes(t.id));
+    console.log(`EARLY +104 to Donnie by the dealer: taken at once ${atOnce.length}, seat written on ${atOnce.filter((t) => t.data.mvTo === "Donnie").length}; sent on after landing ${later.length}: ${later.map((t) => `${t.id.replace("stack.", "")} ${String(t.data.mvKind)} by ${String(t.data.mvSeat)} to ${String(t.data.mvTo)}`).join(", ")}`);
+    expect(later.length, "of the four in the air, his in the end").toBe(2);
+    expect(atOnce.length, "taken where they lay").toBeGreaterThan(0);
+    expect(atOnce.map((t) => String(t.data.mvTo)), "the seat on those taken at once").toEqual(atOnce.map(() => "Donnie"));
+    expect(later.map((t) => `${String(t.data.mvKind)} by ${String(t.data.mvSeat)} to ${String(t.data.mvTo)}`), "the seat on those sent on after landing").toEqual(["take_back by Sal to Donnie", "take_back by Sal to Donnie"]);
+  });
   it("+104: the pot to Vince, and Vince pays all he has and one more at once: the one still in the air is the pot's again and lies there, none made, none from the air", () => {
     let all = 0, n0 = 0;
     const r = run(104, (w, tick) => {
