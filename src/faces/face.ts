@@ -6,6 +6,7 @@ import { clockNumbers, shapeNames } from "../core/config";
 import { staringBack, watchingBrow } from "../core/stare";
 import { faceStep } from "../core/tick";
 import { faceActAdds } from "./acts";
+import { bodyActAt } from "./body-act";
 import { witnessAt } from "./witness";
 import { lineAt, lineMood, type LineOut } from "./line";
 import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
@@ -204,13 +205,17 @@ export const faceAt = (input: FaceInput): Face => {
   // the live layer's ease (the act's own rule), so no shape jumps on a row's first tick. Kept apart from
   // `adds`: his resting face between lines (B5533 (2)) eases out as an add comes in, and an act must leave
   // his mouth as it is with no act.
-  const act = faceActAdds(world, man, tick, c);
-  // A reaction to a move, showdown or lull has no file and never names an act on the
-  // returned face. Share the above-mouth layer, not the mouth's rest mix.
+  const primary = faceActAdds(world, man, tick, c);
   const witness = witnessAt(world, man, tick, c);
-  const actAdds = act?.values ?? witness?.values ?? null;
-  if (act && witness) for (const name in witness.values)
-    act.values[name] = Math.max(act.values[name] ?? 0, witness.values[name]!);
+  const physical = bodyActAt(world, man, tick, c);
+  // Only one id is reported, in this priority order. Curves overlap by
+  // maximum, not by addition. Each selector returns a fresh sample.
+  const act = primary ?? witness ?? physical;
+  const actAdds = act?.values ?? null;
+  if (actAdds && witness && witness !== act) for (const name in witness.values)
+    actAdds[name] = Math.max(actAdds[name] ?? 0, witness.values[name]!);
+  if (actAdds && physical && physical !== act) for (const name in physical.values)
+    actAdds[name] = Math.max(actAdds[name] ?? 0, physical.values[name]!);
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
   const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;

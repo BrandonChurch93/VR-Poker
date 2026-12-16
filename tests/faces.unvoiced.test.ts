@@ -19,8 +19,9 @@
 //              over 12 ticks, for good: barred on the nights (after the 12 ticks the face is the face with no
 //              act to the act's end), on a second row in the same act, on a row he was saying when the act
 //              began, and on a tick asked for alone (a saved world, and a second night stepped there).
-//      "mouth" the file moves the jaw alone: it is never played. See faces.witness for the separate live
-//              observer gestures on .09 and .36–.38; none is its missing sound or a file on the face.
+//      "witness" nine files played above the mouth on public observer markers (faces.witness).
+//              The six body files follow the action clocks (faces.body-act). The original seven
+//              are also measured in isolation, so their step and handoff bounds stay specific.
 //   4. F1.42 HIT AGAIN IN THE GASP (the lead's B8567 and B8588): by the table's own last hit of each thing the
 //      gasp he is in plays on and the new one comes in under it: on the men's own step with the table's rows
 //      written by hand, and on a night by the hands (two dice and a lighter thrown at him, three real hits).
@@ -40,7 +41,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type ManState, type World } from "../src/core/world";
 import { SILENT_REACTION } from "../src/faces/silent-reaction";
 import { HIT_WINDOW_SECONDS, HITS_KEPT_MOST } from "../src/faces/hit-window";
-import { ACT_SECONDS, BAD_BEAT_KINDS, FACE_ACTS, PUFF_ACTION, SLOW_PUFF_VARIANT, aboveTheMouth, actFileOf, faceActAt, faceActsAt, firstRowSince, forgetActFiles, giveActFile, hitsKnown } from "../src/faces/acts";
+import { ACT_SECONDS, ALL_ACTS, BAD_BEAT_KINDS, BODY_ACTS, FACE_ACTS, PUFF_ACTION, SLOW_PUFF_VARIANT, WITNESS_ACTS, aboveTheMouth, actFileOf, faceActAt, faceActsAt, firstRowSince, forgetActFiles, giveActFile, hitsKnown } from "../src/faces/acts";
 import { faceAt } from "../src/faces/face";
 import { liveOf } from "../src/faces/live";
 import { isMouthShape } from "../src/faces/names";
@@ -53,11 +54,11 @@ import { faceRowWorld } from "../src/scenes/men/facerow";
 import { menSystems } from "../src/scenes/sal/puppet/night";
 import { readTheList } from "../src/sound/testing/listread";
 
-type Class = "cue" | "body" | "face" | "mouth";
+type Class = "body" | "face" | "witness";
 interface Row { id: string; man: ManName; cls: Class; action?: string; tell?: string }
 const ROWS: Row[] = [
-  { id: "F1.07", man: "Sal", cls: "mouth" },
-  { id: "F1.09", man: "Sal", cls: "mouth" },
+  { id: "F1.07", man: "Sal", cls: "witness" },
+  { id: "F1.09", man: "Sal", cls: "witness" },
   { id: "F1.10", man: "Sal", cls: "face" },
   { id: "F1.11", man: "Sal", cls: "face", action: PUFF_ACTION },
   { id: "F1.12", man: "Sal", cls: "face", action: PUFF_ACTION },
@@ -68,16 +69,16 @@ const ROWS: Row[] = [
   { id: "F1.21", man: "Vince", cls: "face" },
   { id: "F1.28", man: "Vince", cls: "body", tell: "vince_toothpick_stops" },
   { id: "F1.30", man: "Vince", cls: "body", action: "sip" },
-  { id: "F1.36", man: "Donnie", cls: "mouth" },
-  { id: "F1.37", man: "Donnie", cls: "mouth" },
-  { id: "F1.38", man: "Donnie", cls: "mouth" },
-  { id: "F1.39", man: "Donnie", cls: "mouth" },
-  { id: "F1.40", man: "Donnie", cls: "mouth" },
+  { id: "F1.36", man: "Donnie", cls: "witness" },
+  { id: "F1.37", man: "Donnie", cls: "witness" },
+  { id: "F1.38", man: "Donnie", cls: "witness" },
+  { id: "F1.39", man: "Donnie", cls: "witness" },
+  { id: "F1.40", man: "Donnie", cls: "witness" },
   { id: "F1.41", man: "Donnie", cls: "face" },
   { id: "F1.42", man: "Donnie", cls: "face" },
-  { id: "F1.43", man: "Donnie", cls: "mouth" },
+  { id: "F1.43", man: "Donnie", cls: "witness" },
   { id: "F1.44", man: "Donnie", cls: "body", action: "drum the rail" },
-  { id: "F1.46", man: "Donnie", cls: "mouth" },
+  { id: "F1.46", man: "Donnie", cls: "witness" },
 ];
 const IDS = new Set(ROWS.map((r) => r.id));
 const MEN: ManName[] = ["Sal", "Vince", "Donnie"];
@@ -364,11 +365,15 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
   it("are 22, and the seven face-only acts are rows of them, in the order of their ids", () => {
     expect(ROWS.length).toBe(22);
     expect(IDS.size).toBe(22);
+    const owners = (cls?: Class) => ROWS.filter(r => !cls || r.cls === cls).map(({id, man}) => ({id, man}));
+    expect(ALL_ACTS.map(({id, man}) => ({id, man}))).toEqual(owners());
+    expect(WITNESS_ACTS).toEqual(owners("witness"));
+    expect(BODY_ACTS).toEqual(owners("body"));
     expect(FACE_ACTS.map((r) => r.id)).toEqual(["F1.10", "F1.11", "F1.12", "F1.17", "F1.21", "F1.41", "F1.42"]);
     for (const r of FACE_ACTS) expect(ROWS.find((x) => x.id === r.id && x.man === r.man)?.cls, r.id).toBe("face");
     expect(ROWS.filter((r) => r.cls === "face").map((r) => r.id)).toEqual(FACE_ACTS.map((r) => r.id));
     // One frame of a file is one tick: the bound on a one-tick step is read off the file's frames.
-    for (const r of FACE_ACTS) expect(fileOf(r.id)!.hz, r.id).toBe(config.clock.tickHz);
+    for (const r of ALL_ACTS) expect(fileOf(r.id)!.hz, r.id).toBe(config.clock.tickHz);
     expect(ACT_TICKS).toBe(72);
     expect(EASE).toBe(12);
   });
@@ -387,12 +392,9 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
     expect(file!.seconds).toBe(ACT_SECONDS);
     const moved = new Set<string>();
     for (let f = 0; f < file!.frames; f++) { const v = aboveTheMouth(file!, f, r.man, config); for (const n in v) if (Math.abs(v[n]!) > 0.02) moved.add(n); }
-    // "mouth" and "body": the file moves the mouth alone. "face" and the cue: brows, lids or nose move.
-    if (r.cls === "mouth" || r.cls === "body") expect([...moved]).toEqual([]);
-    else expect(moved.size).toBeGreaterThan(0);
-    // Only the rows of the table are ever held as an act's file.
+    expect(moved.size).toBeGreaterThan(0);
     giveActFile(file);
-    expect(actFileOf(r.id) !== null).toBe(r.cls === "face");
+    expect(actFileOf(r.id)).toBe(file);
   });
 
   it.each(ROWS)("$id: no sound, no line and no row of a body or a face carries it on the two whole nights", (r) => {
@@ -484,9 +486,18 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
     console.log(`[unvoiced] MEASURED F1.17 cut by hand (another action takes him): ${drops.join("; ")}; the nose on ticks ${pulse[0]} to ${pulse[8]} of the reaction; the file's most ${fileNumbers("F1.17").peak.toFixed(4)}, its bound ${fileNumbers("F1.17").bound.toFixed(4)}`);
   });
 
-  it.each(ROWS.filter((r) => r.cls === "mouth"))("$id: the jaw-only file is never registered or played", (r) => {
-    expect(FACE_ACTS.some((a) => a.id === r.id)).toBe(false);
-    expect(actFileOf(r.id)).toBeNull();
+  it.each(ROWS)("$id: a recording, another man's file and an unknown id never enter the silent registry", (r) => {
+    const file = fileOf(r.id)!;
+    try {
+      forgetActFiles();
+      giveActFile({ ...file, silent: false });
+      giveActFile({ ...file, man: r.man === "Vince" ? "Sal" : "Vince" });
+      giveActFile({ ...file, id: "not-a-row" });
+      expect(actFileOf(r.id)).toBeNull();
+      expect(actFileOf("not-a-row")).toBeNull();
+    } finally {
+      for (const row of FACE_ACTS) giveActFile(fileOf(row.id));
+    }
   });
 
   it.each(FACE_ACTS.filter((r) => r.id !== "F1.42"))("$id on the two nights: it is begun in play; its first tick adds nothing; his mouth and the rest of his face are as with no act; no step over its bound", (r) => {

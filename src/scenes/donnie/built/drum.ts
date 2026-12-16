@@ -2,7 +2,7 @@
 // clip and its exact clock. The RIGHT hand only: his cards (left), both
 // wrist positions and all the gameplay marks stay put.
 import { Euler, Object3D, Quaternion, Vector3 } from "three";
-import { firstRowSince } from "../../../faces/acts";
+import { drummingAt } from "./drum-cue";
 import type { FaceWorld } from "../../../faces/types";
 import { marksOf } from "../../sal/puppet/api";
 import { TABLE } from "../../table/layout";
@@ -33,10 +33,7 @@ export function makeDrum(root: Object3D, k: number) {
   };
   return (world: Readonly<FaceWorld>, tick: number, fromSwap: boolean) => {
     const s = world.men.Donnie;
-    if (s.action !== "drum the rail" || tick < s.actionSince || tick >= s.actionUntil ||
-        s.counter || s.catchMotion || s.dip || s.showdownLoss || s.carried?.some(c => c.hand === "R") ||
-        s.lineId || s.faceLineId || (s.lineUntil > s.actionSince && s.lineSince <= tick) ||
-        firstRowSince(world, "Donnie", s.actionSince, tick) !== null) return false;
+    if (!drummingAt(world, tick)) return false;
     const step = (t: number) => Math.floor((t - s.actionSince) / k);
     const now = step(tick);
     let moved = false;

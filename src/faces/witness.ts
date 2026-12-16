@@ -1,10 +1,9 @@
-// A bystander's response to public play, or a break in the talk. The script's
-// sounds are missing; not one of their jaw-only files is played. The id here
-// identifies the direction, not a line, sound, caption, or frame on the face.
+// A bystander's response to public play, or a break in the talk. The marker
+// clocks an upper-face file. It never makes a line, sound or caption.
 import type { ShowcaseConfig } from "../core/config";
 import type { ManState, World } from "../core/world";
 import type { ManName } from "../game/events";
-import { ACT_SECONDS, BAD_BEAT_KINDS, firstRowSince, hitsKnown } from "./acts";
+import { ACT_SECONDS, BAD_BEAT_KINDS, firstRowSince, gestureSample, hitsKnown } from "./acts";
 import { liveOf } from "./live";
 import type { FaceWorld } from "./types";
 
@@ -107,8 +106,8 @@ const smooth = (t: number) => {
   return k * k * (3 - 2 * k);
 };
 
-/** A short live gesture above the mouth. Delays and holds are in units of
- * the normal line ease; the first and last values are always zero. */
+/** The authored file runs once. On interruption hold its current frame
+ * and let that frame go, even if another line or hit follows the first. */
 export function witnessAt(world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig) {
   const a = world.men[man]?.witness;
   if (!a || man === "Vince" || (man === "Sal") !== (a.id === "F1.07" || a.id === "F1.09")) return null;
@@ -121,64 +120,7 @@ export function witnessAt(world: Readonly<FaceWorld>, man: ManName, tick: number
   const hit = hitsKnown(world, man, tick, span)[0];
   const cut = Math.min(a.cut ?? Infinity, row ?? Infinity, hit ?? Infinity);
   if (cut <= since || tick >= cut + ease) return null;
-  const time = (Math.min(tick, cut) - since) / ease;
+  const phase = (Math.min(tick, cut) - since) / span;
   const tail = Math.min((since + span - tick) / ease, 1 - (tick - cut) / ease);
-  const pulse = (start: number, peak: number, hold: number, end: number) =>
-    smooth(Math.min((time - start) / (peak - start), (end - time) / (end - hold), tail));
-  const values: Record<string, number> = {};
-  const up = live.browUpMix, pinch = live.temperMix;
-  if (id === "F1.07") {
-    // Sal dismisses the raise: a heavy, short frown, then the nose creases.
-    const drop = pulse(0, 1, 1.25, 2.5), nose = pulse(.5, 1.5, 1.75, 3.5);
-    values.browDownLeft = pinch.browDownLeft * drop;
-    values.browDownRight = pinch.browDownRight * .85 * drop;
-    values.noseSneerLeft = pinch.noseSneerLeft * nose;
-    values.noseSneerRight = pinch.noseSneerRight * nose;
-  } else if (id === "F1.09") {
-    // Sal sees the loss: inner brow first, a rueful narrowing after it.
-    // Out by tick 42: he can start naming the pot at tick 44.
-    values.browInnerUp = up.browInnerUp * .8 * pulse(0, 1, 1.5, 3.25);
-    values.eyeSquintLeft = pinch.eyeSquintLeft * pulse(.75, 1.75, 2, 3.5);
-    values.eyeSquintRight = pinch.eyeSquintRight * pulse(.75, 1.75, 2, 3.5);
-  } else if (id === "F1.37") {
-    // Donnie winces at the beat. Squeeze then release, nose trailing.
-    const wince = pulse(0, 1, 1.25, 2.75), nose = pulse(.25, 1.25, 1.5, 3.25);
-    values.eyeSquintLeft = pinch.eyeSquintLeft * wince;
-    values.eyeSquintRight = pinch.eyeSquintRight * wince;
-    values.noseSneerLeft = pinch.noseSneerLeft * nose;
-    values.noseSneerRight = pinch.noseSneerRight * nose;
-  } else if (id === "F1.38") {
-    // Impressed by trips or better: a cocked brow, the other follows less.
-    values.browOuterUpLeft = up.browOuterUpLeft * pulse(.25, 1.5, 2.5, 4.5);
-    values.browOuterUpRight = up.browOuterUpRight * .4 * pulse(1, 2, 2.5, 4);
-  } else if (id === "F1.39") {
-    // Without the radio his eyebrows chase two uneven notes, out of time.
-    values.browOuterUpRight = up.browOuterUpRight * .8 * pulse(0, 1, 1.25, 3);
-    values.browOuterUpLeft = up.browOuterUpLeft * .65 * pulse(1.75, 3.25, 3.5, 5.75);
-  } else if (id === "F1.40") {
-    // Two equal beats with the radio, the second one smaller.
-    const beat = pulse(0, 1, 1.25, 2.5) + .65 * pulse(2.5, 3.5, 3.75, 5);
-    values.browInnerUp = up.browInnerUp * .6 * beat;
-    values.browOuterUpRight = up.browOuterUpRight * .35 * beat;
-    values.browOuterUpLeft = up.browOuterUpLeft * .35 * beat;
-  } else if (id === "F1.43") {
-    // A quick, one-sided scoff at somebody's move.
-    values.eyeSquintLeft = pinch.eyeSquintLeft * pulse(0, 1, 1.25, 2.75);
-    values.noseSneerLeft = pinch.noseSneerLeft * pulse(0, 1, 1.75, 3.5);
-    values.browOuterUpRight = up.browOuterUpRight * .7 * pulse(.5, 1.5, 2, 3.5);
-  } else if (id === "F1.46") {
-    // Fighting a yawn late in the night. Eye squeeze, then an effort to
-    // look alert. No eyelid closure is substituted for an actual blink.
-    const squeeze = pulse(0, 2, 3.25, 5);
-    values.eyeSquintLeft = pinch.eyeSquintLeft * squeeze;
-    values.eyeSquintRight = pinch.eyeSquintRight * squeeze;
-    values.browInnerUp = up.browInnerUp * .75 * pulse(2.5, 4, 4.5, 6);
-  } else {
-    // The long look as the money goes: a slower, sustained double lift.
-    const lift = pulse(.5, 2.25, 4, 6);
-    values.browInnerUp = up.browInnerUp * lift;
-    values.browOuterUpLeft = up.browOuterUpLeft * .8 * lift;
-    values.browOuterUpRight = up.browOuterUpRight * .8 * lift;
-  }
-  return { id, values };
+  return gestureSample(id, man, phase, smooth(tail), c);
 }

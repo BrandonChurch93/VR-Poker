@@ -5,6 +5,7 @@ import { soundSpans, mouthFromSounds, easeInPlace } from "./letters.mjs";
 import { fromServiceLetters, fromSilentLetters, fromCheckedWords, roomForSounds } from "./timing.mjs";
 import { picksFor, closuresKeptAfterStepping, encodeCurve, FORMAT_VERSION } from "./format.mjs";
 import { loudness, relativeLoudness } from "./wav.mjs";
+import { gestureValues } from "./gestures.mjs";
 
 /** The version of these rules. It goes up when the bake writes something else for the same input. */
 export const RULES = 1;
@@ -334,6 +335,16 @@ export function perform(inp) {
       for (const name of lids) { const c = curve(add, name); for (let f = l.frame - 5; f <= l.frame + 12; f++) if (f > 0 && f < last) c[f] += style.lidAccent * l.amount * bump(f, l.frame, 5, 12) * edge[f]; }
       accents.push(["brow", l.frame, amount, 5, 12]);
       if (l.first) accents.push(["nod", l.frame, Math.round(style.nodDegrees * 10) / 10, 5, 9]);
+    }
+  }
+
+  // 6b. A wordless row with no take may still have an authored gesture.
+  // The spoken bake and the seven existing face acts are unchanged.
+  if (silent && wordless) {
+    for (let f = 0; f < frames; f++) {
+      for (const [name, v] of Object.entries(gestureValues(row.id, f, last, config))) {
+        curve(add, name)[f] += v;
+      }
     }
   }
 
