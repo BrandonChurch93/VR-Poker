@@ -369,8 +369,8 @@ const run = async (argv) => {
   // music checks also read the verified pack members, never assumed paths.
   let packed = [];
   try {
-    packed = embeddedMembers(dist).filter((m) => !m.probe);
-    if (packed.length) l.say(true, "embedded pack integrity", `${packed.length} members, with both decoder probes also checked on disk`);
+    packed = embeddedMembers(dist).filter((m) => !m.direct);
+    if (packed.length) l.say(true, "embedded pack integrity", `${packed.length} pack-only members, with the face index and both decoder probes also checked on disk`);
   } catch (error) {
     l.say(false, "embedded pack integrity", oneLine(error));
   }

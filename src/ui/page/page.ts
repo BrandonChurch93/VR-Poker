@@ -70,6 +70,8 @@ export const buildPage = (): PageHandle => {
   let headset: boolean | null = null;
   let inHeadset = false;
   let engineFrames = false;
+  let loadingSeat = false;
+  let restoreLoading: (() => void) | null = null;
 
   // ---- the picture ----
   // B2821 (1): Real frame of the game from the same commit as the built folder (never the old stand-in drawing).
@@ -187,11 +189,12 @@ export const buildPage = (): PageHandle => {
     controls.hidden = !playable;
     if (next !== "first") ownHelp.hidden = true;
     sit.textContent = next === "sitting" ? copy.page.sitting : copy.page.sitDown;
-    sit.setAttribute("aria-busy", String(next === "sitting"));
-    if (!playable) {
-      sit.disabled = false;
-      hideLoading();
-    }
+    // A narrow window can hide and then restore the lobby during the same
+    // download. Hiding controls never completes that download.
+    sit.disabled = next !== "first" || loadingSeat;
+    sit.setAttribute("aria-busy", String(next === "sitting" || (next === "first" && loadingSeat)));
+    if (!playable) hideLoading();
+    else if (next === "first" && loadingSeat) restoreLoading?.();
     panel.hidden = next === "seated" && sentence === "";
     if (!playable) for (const box of [howTo, credits]) if (box.open) box.close();
   };
@@ -251,7 +254,7 @@ export const buildPage = (): PageHandle => {
     page.sitDown({ headset: withHeadset }).then(seated, () => fail("failedStart"));
   };
   sit.addEventListener("click", () => {
-    if (state !== "first") return;
+    if (state !== "first" || loadingSeat) return;
     set("sitting");
     // The press itself starts the night. The headset check was asked for when the Page came; if its
     // answer is not in yet, the short wait for it still counts as this press for the browser.
@@ -364,8 +367,9 @@ export const buildPage = (): PageHandle => {
       );
       given.ready.catch(() => fail("failedStart"));
       if (given.buttonReady) {
+        loadingSeat = true;
         sit.disabled = true;
-        sit.setAttribute("aria-busy", "true");
+        sit.setAttribute("aria-busy", String(state === "first"));
         const warm = typeof navigator !== "undefined" && Boolean(navigator.serviceWorker?.controller);
         let shownPct = 0;
         let latestPct = 0;
@@ -386,11 +390,13 @@ export const buildPage = (): PageHandle => {
         });
         let warmTimer: ReturnType<typeof setTimeout> | null = null;
         if (!warm) {
+          restoreLoading = showLoad;
           showLoad();
         } else {
           // B2907 (2b): on warm loads, reveal the label and bar whenever Sit down stays off > 0.5 s.
           warmTimer = setTimeout(() => {
             warmTimer = null;
+            restoreLoading = showLoad;
             showLoad();
           }, 500);
         }
@@ -404,8 +410,10 @@ export const buildPage = (): PageHandle => {
             unsub = null;
           }
           const done = () => {
+            loadingSeat = false;
+            restoreLoading = null;
             hideLoading();
-            sit.disabled = false;
+            sit.disabled = state !== "first";
             if (state !== "sitting") sit.setAttribute("aria-busy", "false");
           };
           if (!loadLabel.hidden && state === "first") {
@@ -415,7 +423,10 @@ export const buildPage = (): PageHandle => {
             done();
           }
         };
-        given.buttonReady.then(finishButtonReady, finishButtonReady);
+        given.buttonReady.then(finishButtonReady, () => {
+          if (!failed()) fail("failedStart");
+          finishButtonReady();
+        });
       }
     },
     fail,

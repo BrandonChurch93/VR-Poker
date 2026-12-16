@@ -414,6 +414,29 @@ describe("the page where the game cannot be played", () => {
     await plain.page.context().browser()!.close();
   }, 120000);
 
+  it.each(["resolve", "reject"])("a narrow detour cannot bypass the seat download: %s", async (outcome) => {
+    const main = fakeMain().replace('mode: "live",', `mode: "live",
+      buttonReady: new Promise((resolve, reject) => { window.completeSeat = { resolve, reject }; }),`);
+    const { page } = await openPage({ main });
+    const sit = page.locator("#sit");
+    expect(await sit.isDisabled()).toBe(true);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 760 });
+      await page.waitForFunction(want => document.body.dataset.page === want, width < 500 ? "phone" : "first", { polling: 50 });
+      expect(await sit.isDisabled()).toBe(true);
+    }
+    expect(await sit.getAttribute("aria-busy")).toBe("true");
+    expect(await page.locator("#load-label").isVisible()).toBe(true);
+    await page.evaluate(kind => (window as unknown as { completeSeat: Record<string, () => void> }).completeSeat[kind]!(), outcome);
+    await page.waitForFunction(() => document.getElementById("sit")?.getAttribute("aria-busy") === "false", null, { polling: 50 });
+    const p = await read(page);
+    expect(p.calls).toEqual([]);
+    expect(p.state).toBe(outcome === "resolve" ? "first" : "failedStart");
+    expect(await sit.isEnabled()).toBe(outcome === "resolve");
+    if (outcome === "reject") onlyThePictureAndOneSentence(p, copy.page.failedStart);
+    await page.context().browser()!.close();
+  }, 120000);
+
   it("with no WebGL, with the game's own start code: the picture and one sentence", async () => {
     const { page } = await openPage({ main: null, init: [noWebgl] });
     const p = await read(page);

@@ -4,7 +4,7 @@
 import { giveActFile } from "./acts";
 import { sound } from "../sound";
 import { loadRank } from "../sound/loader";
-import { getFacesLaterPack, getFacesPack } from "../core/packs";
+import { getFacesLaterPack, getFacesPack, needsPacks } from "../core/packs";
 import { readManifest, setFolder, type Manifest, type SetName } from "../sound/manifest";
 import { BREATH_EXHALE_ROW_IDS, isBreathSidecar, readLaughSound } from "./laugh-sound";
 import { readPerformance } from "./performance";
@@ -104,6 +104,7 @@ let deferredHeld = new Map<string, Performance | null>();
 let deferredRun: Promise<void> | null = null;
 let deferredButtonReady: Promise<void> = Promise.resolve();
 let resolveDeferredButton: (() => void) | null = null;
+let rejectDeferredButton: ((error: Error) => void) | null = null;
 let deferredNightIds = new Set<string>();
 let deferredNightRetryFn: (() => Promise<void>) | null = null;
 let deferredNightRetryInFlight: Promise<void> | null = null;
@@ -120,10 +121,14 @@ export const deferFaces = (on: boolean): void => {
   deferredNightRetryInFlight = null;
   resolveDeferredButton?.();
   resolveDeferredButton = null;
+  rejectDeferredButton = null;
   if (on) {
-    deferredButtonReady = new Promise<void>((resolve) => {
+    deferredButtonReady = new Promise<void>((resolve, reject) => {
       resolveDeferredButton = resolve;
+      rejectDeferredButton = reject;
     });
+    // The first draw may finish before the page subscribes.
+    void deferredButtonReady.catch(() => {});
   } else {
     deferredButtonReady = Promise.resolve();
   }
@@ -132,6 +137,15 @@ export const deferFaces = (on: boolean): void => {
 /** Resolves when the button's share of deferred face files is in (B2250 (3)). Immediately resolved when deferral is off. */
 export const facesButtonReady = (): Promise<void> => (facesDeferred ? deferredButtonReady : Promise.resolve());
 
+const loadNightOnce = (load: () => Promise<void>): Promise<void> => {
+  const flight = load().finally(() => {
+    // A previous scene can still have a request in the air after deferFaces resets it.
+    if (deferredNightRetryInFlight === flight) deferredNightRetryInFlight = null;
+  });
+  deferredNightRetryInFlight = flight;
+  return flight;
+};
+
 /** True when a line's face file is ready (or the line has no face file, or deferral is off). */
 export const isFaceLineReady = (lineId: string): boolean => {
   if (!facesDeferred) return true;
@@ -139,9 +153,7 @@ export const isFaceLineReady = (lineId: string): boolean => {
   if (!deferredIndex || !(lineId in deferredIndex.rows)) return true;
   if (deferredHeld.has(lineId)) return true;
   if (deferredNightRetryFn && !deferredNightRetryInFlight && deferredNightIds.has(lineId)) {
-    deferredNightRetryInFlight = deferredNightRetryFn().finally(() => {
-      deferredNightRetryInFlight = null;
-    });
+    void loadNightOnce(deferredNightRetryFn);
   }
   return false;
 };
@@ -151,13 +163,22 @@ export const beginDeferredFaces = (): Promise<void> => {
   if (!facesDeferred || !deferredUrl) {
     resolveDeferredButton?.();
     resolveDeferredButton = null;
+    rejectDeferredButton = null;
     return Promise.resolve();
   }
   if (deferredRun) return deferredRun;
   const url = deferredUrl;
   const held = deferredHeld;
   const finishButton = () => {
+    if (held !== deferredHeld) return;
     resolveDeferredButton?.();
+    resolveDeferredButton = null;
+    rejectDeferredButton = null;
+  };
+  const failButton = () => {
+    if (held !== deferredHeld) return;
+    rejectDeferredButton?.(new Error("The first set of character performances could not be loaded."));
+    rejectDeferredButton = null;
     resolveDeferredButton = null;
   };
   const fetchBatch = async (ids: readonly string[]) => {
@@ -165,17 +186,26 @@ export const beginDeferredFaces = (): Promise<void> => {
     let cursor = 0;
     await Promise.all(
       Array.from({ length: workers }, async () => {
-        while (cursor < ids.length) {
+        while (held === deferredHeld && cursor < ids.length) {
           const id = ids[cursor++]!;
           const perf = await loadPerformance(url, id);
-          held.set(id, perf);
+          if (perf || !packedOnly) held.set(id, perf);
         }
       }),
     );
   };
+  let packedOnly = false;
   deferredRun = (async () => {
     const base = baseOf(url);
-    const pack = await getFacesPack(base);
+    const [pack, required] = await Promise.all([getFacesPack(base), needsPacks(base)]);
+    if (held !== deferredHeld) return;
+    packedOnly = required;
+    if (!pack && required) {
+      // No individual rows exist on this host. An index alone cannot make
+      // the characters ready. Let the lobby show its failed-start state.
+      failButton();
+      return;
+    }
     let index: FaceIndex | null = pack ? (pack.index as FaceIndex) : null;
     if (!index) {
       try {
@@ -185,6 +215,7 @@ export const beginDeferredFaces = (): Promise<void> => {
         index = null;
       }
     }
+    if (held !== deferredHeld) return;
     deferredIndex = index;
     deferredIndexDone = true;
     if (!index) {
@@ -195,26 +226,29 @@ export const beginDeferredFaces = (): Promise<void> => {
     entries.sort((a, b) => a.order.rank - b.order.rank);
     const buttonIds = entries.filter((e) => e.order.stage === "button").map((e) => e.id);
     const nightIds = entries.filter((e) => e.order.stage !== "button").map((e) => e.id);
+    if (required && (!buttonIds.length || buttonIds.some((id) => !pack?.rows[id]))) {
+      failButton();
+      return;
+    }
     deferredNightIds = new Set(nightIds);
     const loadNightBatch = async (): Promise<void> => {
       if (pack) {
         const later = await getFacesLaterPack(base);
         // If faces-later failed to fetch, leave nightIds absent from `held` so isFaceLineReady stays false and retries (B3191 (b)).
-        if (!later) return;
+        if (!later || held !== deferredHeld) return;
       }
       const missing = nightIds.filter((id) => !held.has(id));
       if (missing.length > 0) await fetchBatch(missing);
     };
     deferredNightRetryFn = loadNightBatch;
-    try {
-      await fetchBatch(buttonIds);
-    } finally {
-      finishButton();
+    await fetchBatch(buttonIds);
+    if (held !== deferredHeld) return;
+    if (required && buttonIds.some((id) => !held.has(id))) {
+      failButton();
+      return;
     }
-    deferredNightRetryInFlight = loadNightBatch().finally(() => {
-      deferredNightRetryInFlight = null;
-    });
-    await deferredNightRetryInFlight;
+    finishButton();
+    await loadNightOnce(loadNightBatch);
   })();
   return deferredRun;
 };
@@ -254,6 +288,7 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
         raw = laterPack?.rows[id] ?? null;
       }
     } else {
+      if (await needsPacks(base)) return null;
       const answer = await fetch(join(url, `${id}.json`));
       if (!answer.ok) return null;
       raw = await answer.json();

@@ -3,6 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { canFetchLooseAudio, fetchPackedAudio, getFacesLaterPack, getFacesPack, prefetchDeferredPacks, resetPackCaches } from "../src/core/packs";
+import { beginDeferredFaces, clearManifestCache, deferFaces, facesButtonReady, isFaceLineReady, loadFaceIndex, loadPerformance, loadPerformances } from "../src/faces/store";
 // @ts-expect-error Node build tool
 import { packDistAssets } from "../tools/pack-assets.mjs";
 // @ts-expect-error Node build tool
@@ -46,9 +47,161 @@ const fixture = (compact = true) => {
   return JSON.parse(readFileSync(join(dir, packed.audioIndexRel), "utf8"));
 };
 afterEach(() => {
+  deferFaces(false);
+  clearManifestCache();
   resetPackCaches();
   vi.unstubAllGlobals();
   if (dir) rmSync(dir, { recursive: true, force: true });
+});
+
+describe("First seat on a host without loose performances", () => {
+  const firstId = "A1.01";
+  const laterId = "F1.01";
+  const sample = (id: string) => JSON.parse(readFileSync(join("public/faces", id + ".json"), "utf8"));
+  const index = { v: 1, hz: 60, stepHz: 15, rows: { [firstId]: {}, [laterId]: {} } };
+  const firstPack = { v: 1, index, rows: { [firstId]: sample(firstId) }, sidecars: {} };
+  const laterPack = { v: 1, rows: { [laterId]: sample(laterId) }, sidecars: {} };
+  const packInfo = { v: 1, compact: true, faces: "packs/first.json", facesLater: "packs/second.json", audioPacks: [] };
+  const host = (first: (n: number) => Response | Promise<Response>, later = async () => Response.json(laterPack)) => {
+    const requests: string[] = [];
+    let attempts = 0;
+    vi.stubGlobal("document", { querySelector: () => ({}) });
+    vi.stubGlobal("fetch", async (url: string) => {
+      requests.push(url);
+      if (url === "./packs/manifest.json") return Response.json(packInfo);
+      if (url === "./packs/first.json") return first(++attempts);
+      if (url === "./packs/second.json") return later();
+      if (url === "./faces/index.json") return Response.json(index);
+      return new Response("", { status: 404 });
+    });
+    return requests;
+  };
+  const prepare = async () => {
+    deferFaces(true);
+    await loadFaceIndex("./faces");
+    return loadPerformances({ url: "./faces", ids: [firstId, laterId] });
+  };
+  it.each(["interrupted", "truncated", "broken index"])("shares just one retry after an %s first pack, even when prefetched", async (fault) => {
+    let release!: () => void;
+    const wait = new Promise<void>((resolve) => { release = resolve; });
+    const calls = host((n) => {
+      if (n === 2) return Response.json(firstPack);
+      if (fault === "interrupted") throw new TypeError("interrupted");
+      if (fault === "truncated") return new Response('{"v":1,');
+      return Response.json({ ...firstPack, index: {} });
+    }, async () => { await wait; return Response.json(laterPack); });
+    const perfs = await prepare();
+    prefetchDeferredPacks("./");
+    const run = beginDeferredFaces();
+    const together = Array.from({length: 8}, () => getFacesPack());
+    await facesButtonReady();
+    expect((await Promise.all(together)).every((p) => p?.rows[firstId])).toBe(true);
+    expect(perfs.get(firstId)?.id).toBe(firstId);
+    expect(isFaceLineReady(firstId)).toBe(true);
+    expect(isFaceLineReady(laterId)).toBe(false);
+    release();
+    await run;
+    expect(isFaceLineReady(laterId)).toBe(true);
+    expect(perfs.get(laterId)?.id).toBe(laterId);
+    expect(calls.filter((s) => s === "./packs/first.json")).toHaveLength(2);
+    expect(calls.filter((s) => s === "./packs/second.json")).toHaveLength(1);
+    expect(calls.filter((s) => s.startsWith("./faces/"))).toEqual([]);
+  });
+  it("does not label missing voices ready on persistent loss, or ask for removed files, and starts after a reload", async () => {
+    const calls = host((n) => n <= 2 ? new Response("", { status: 503 }) : Response.json(firstPack));
+    await prepare();
+    await beginDeferredFaces();
+    await expect(facesButtonReady()).rejects.toThrow(/performances/);
+    expect(isFaceLineReady(firstId)).toBe(false);
+    expect(isFaceLineReady(laterId)).toBe(false);
+    expect(await loadPerformance("./faces", firstId)).toBeNull();
+    expect(calls).toEqual(["./packs/manifest.json", "./packs/first.json", "./packs/first.json"]);
+    deferFaces(false);
+    expect(await loadFaceIndex("./faces")).toEqual(index);
+    resetPackCaches();
+    const perfs = await prepare();
+    await beginDeferredFaces();
+    await facesButtonReady();
+    expect(perfs.get(firstId)?.id).toBe(firstId);
+    expect(calls.filter((s) => s.startsWith("./faces/"))).toEqual(["./faces/index.json"]);
+  });
+  it("does not mistake a damaged performance for a playable row", async () => {
+    host(() => Response.json({ ...firstPack, rows: { [firstId]: {} } }));
+    await prepare();
+    await beginDeferredFaces();
+    await expect(facesButtonReady()).rejects.toThrow(/performances/);
+    expect(isFaceLineReady(firstId)).toBe(false);
+  });
+  it("ignores a late failure from a discarded start while the new second pack is still in flight", async () => {
+    const complete: ((response: Response) => void)[] = [];
+    const calls = host(() => Response.json(firstPack), () => new Promise(resolve => complete.push(resolve)));
+    await prepare();
+    const oldRun = beginDeferredFaces();
+    await facesButtonReady();
+    await vi.waitFor(() => expect(complete).toHaveLength(1));
+    resetPackCaches();
+    const active = await prepare();
+    const currentRun = beginDeferredFaces();
+    await facesButtonReady();
+    await vi.waitFor(() => expect(complete).toHaveLength(2));
+    const currentTransfer = getFacesLaterPack();
+    complete[0]!(new Response("", { status: 503 }));
+    await oldRun;
+    expect(isFaceLineReady(firstId)).toBe(true);
+    expect(isFaceLineReady(laterId)).toBe(false);
+    expect(getFacesLaterPack()).toBe(currentTransfer);
+    complete[1]!(Response.json(laterPack));
+    await currentRun;
+    expect(active.get(laterId)?.id).toBe(laterId);
+    expect(calls.filter(url => url.endsWith("second.json"))).toHaveLength(2);
+  });
+  it("retries an incomplete embedded manifest without fetching the loose rows", async () => {
+    vi.stubGlobal("__VR_POKER_EMBEDDED__", true);
+    vi.stubGlobal("document", { querySelector: () => ({}) });
+    let n = 0;
+    const calls = vi.fn(async (url: string) => {
+      if (url.endsWith("manifest.json")) return Response.json(++n === 1 ? { v: 1 } :
+        { ...packInfo, audioIndex: "packs/audio.json", audioPacks: ["packs/a.bin"] });
+      if (url.endsWith("first.json")) return Response.json(firstPack);
+      if (url.endsWith("second.json")) return Response.json(laterPack);
+      return new Response("", { status: 404 });
+    });
+    vi.stubGlobal("fetch", calls);
+    const rows = await prepare();
+    await beginDeferredFaces();
+    await facesButtonReady();
+    expect(rows.get(firstId)?.id).toBe(firstId);
+    expect(rows.get(laterId)?.id).toBe(laterId);
+    expect(calls.mock.calls.map(([url]) => url).filter(s => s.startsWith("./faces/"))).toEqual([]);
+    expect(calls.mock.calls.filter(([url]) => url === "./packs/manifest.json")).toHaveLength(2);
+  });
+  it("never guesses there are loose clips when the embedded manifest is unreachable", async () => {
+    vi.stubGlobal("__VR_POKER_EMBEDDED__", true);
+    vi.stubGlobal("document", { querySelector: () => ({}) });
+    const calls = vi.fn(async (_url: string) => new Response("", { status: 503 }));
+    vi.stubGlobal("fetch", calls);
+    await prepare();
+    await beginDeferredFaces();
+    await expect(facesButtonReady()).rejects.toThrow(/performances/);
+    expect(await canFetchLooseAudio(voice)).toBe(false);
+    expect(calls.mock.calls.map(([url]) => url)).toEqual(["./packs/manifest.json", "./packs/manifest.json"]);
+  });
+  it("continues to load loose rows on the standalone page when its optional pack is missing", async () => {
+    vi.stubGlobal("document", { querySelector: () => ({}) });
+    vi.stubGlobal("fetch", async (url: string) => {
+      if (url.endsWith("packs/manifest.json")) return Response.json({ ...packInfo, compact: false });
+      if (url.endsWith("faces/index.json")) return Response.json(index);
+      if (url.endsWith("faces/A1.01.json")) return Response.json(firstPack.rows[firstId]);
+      if (url.endsWith("faces/F1.01.json")) return Response.json(laterPack.rows[laterId]);
+      return new Response("", { status: 404 });
+    });
+    const perfs = await prepare();
+    await beginDeferredFaces();
+    await facesButtonReady();
+    expect(perfs.get(firstId)?.id).toBe(firstId);
+    expect(perfs.get(laterId)?.id).toBe(laterId);
+    expect(await canFetchLooseAudio(voice)).toBe(true);
+  });
 });
 
 describe("The smaller public preview keeps both decoder sets and every performance", () => {
@@ -56,7 +209,7 @@ describe("The smaller public preview keeps both decoder sets and every performan
     const idx = fixture();
     const members = embeddedMembers(dir, true);
     expect(members).toHaveLength(11);
-    for (const { file, probe } of members) if (!probe) unlinkSync(join(dir, file));
+    for (const { file, direct } of members) if (!direct) unlinkSync(join(dir, file));
     const packed = embeddedMembers(dir);
     expect(soundRow(manifest, [...walk(dir), ...packed], { strict: true }).pass).toBe(true);
     const music = { radio: [{ title: "Test Radio" }], tape: { title: "Test Tape" }, artist: "Band", licence: "Open", licenceUrl: "https://example.test/", creditPattern: "<Title>, Band, Open, https://example.test/" };
@@ -86,6 +239,20 @@ describe("The smaller public preview keeps both decoder sets and every performan
     expect((await getFacesPack())?.sidecars["audio/mp3/voice/A1.01.json"]).toMatchObject({ level30: timing.level30 });
     expect(JSON.parse(Buffer.from((await fetchPackedAudio("audio/mp3/voice/A1.01.json"))!).toString())).toEqual(timing);
     expect([...fetched].every(file => file.startsWith("packs/"))).toBe(true);
+  });
+  it("keeps the direct discovery index and verifies it even after removing loose performances", () => {
+    fixture();
+    const keep = [];
+    for (const { file, direct } of embeddedMembers(dir, true)) {
+      if (direct) keep.push(file);
+      else unlinkSync(join(dir, file));
+    }
+    expect(keep.sort()).toEqual(["audio/mp3/decode-test.mp3", "audio/opus/decode-test.ogg", "faces/index.json"]);
+    expect(embeddedMembers(dir)).toHaveLength(11);
+    put("faces/index.json", { rows: { "A1.01": {} } });
+    expect(() => embeddedMembers(dir)).toThrow(/contents of faces\/index/);
+    unlinkSync(join(dir, "faces/index.json"));
+    expect(() => embeddedMembers(dir)).toThrow(/index\.json/);
   });
   it("rejects missing originals and changed contents before deleting a duplicate", () => {
     fixture();

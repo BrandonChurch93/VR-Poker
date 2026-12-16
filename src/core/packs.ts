@@ -184,19 +184,33 @@ const fetchJsonSafe = async <T>(url: string, trackBytes = false): Promise<T | nu
 const packsAvailable = (): boolean =>
   typeof document !== "undefined" && Boolean(document.querySelector('meta[name="vr-poker-packs"]'));
 
+declare const __VR_POKER_EMBEDDED__: boolean;
+const embedded = (): boolean => typeof __VR_POKER_EMBEDDED__ !== "undefined" && __VR_POKER_EMBEDDED__;
+const usableManifest = (m: PackManifest | null): m is PackManifest =>
+  m?.v === 1 && (!embedded() || (m.compact === true &&
+    typeof m.faces === "string" && !!m.faces && typeof m.facesLater === "string" && !!m.facesLater &&
+    typeof m.audioIndex === "string" && !!m.audioIndex && Array.isArray(m.audioPacks) && m.audioPacks.length > 0));
+
 export const getPackManifest = (base = "./"): Promise<PackManifest | null> => {
   if (!packsAvailable()) return Promise.resolve(null);
   const b = normBase(base);
   const hit = manifestCache.get(b);
   if (hit) return hit;
-  const p = fetchJsonSafe<PackManifest>(`${b}packs/manifest.json`).then((m) => {
-    if (!m || m.v !== 1) return null;
+  const url = `${b}packs/manifest.json`;
+  const p = fetchJsonSafe<PackManifest>(url).then(async (first) => {
+    const m = usableManifest(first) || !embedded() ? first : await fetchJsonSafe<PackManifest>(url);
+    if (!usableManifest(m)) return null;
     noteExpectedTotal(m);
     return m;
   });
   manifestCache.set(b, p);
   return p;
 };
+
+// A failed manifest cannot turn the storage-free build into the loose-file
+// build. Probe and discovery files are the only direct copies it keeps.
+export const needsPacks = async (base: string): Promise<boolean> =>
+  embedded() || !!(await getPackManifest(base))?.compact;
 
 const fetchBytesSafe = async (url: string): Promise<Uint8Array | null> => {
   try {
@@ -208,6 +222,13 @@ const fetchBytesSafe = async (url: string): Promise<Uint8Array | null> => {
     return null;
   }
 };
+
+const isRecord = (o: unknown): o is Record<string, unknown> =>
+  !!o && typeof o === "object" && !Array.isArray(o);
+const faceRowsValid = (p: FacesLaterPack | null): p is FacesLaterPack =>
+  p?.v === 1 && isRecord(p.rows) && isRecord(p.sidecars);
+const validFirstPack = (p: FacesPack | null): FacesPack | null =>
+  faceRowsValid(p) && isRecord(p.index) && isRecord(p.index.rows) ? p : null;
 
 const getFacesRaw = (base = "./"): Promise<Uint8Array | null> => {
   const b = normBase(base);
@@ -222,16 +243,19 @@ export const getFacesPack = (base = "./"): Promise<FacesPack | null> => {
   const b = normBase(base);
   const hit = facesPackCache.get(b);
   if (hit) return hit;
-  const p = getFacesRaw(b).then((bytes) => {
-    if (!bytes) return null;
+  const raw = getFacesRaw(b);
+  const p: Promise<FacesPack | null> = raw.then(async (bytes) => {
+    if (facesRawCache.get(b) === raw) facesRawCache.delete(b);
     try {
-      const parsed = JSON.parse(new TextDecoder().decode(bytes)) as FacesPack;
-      // Release raw bytes once parsed into the JSON object.
-      facesRawCache.delete(b);
-      return parsed;
+      const first = bytes && validFirstPack(JSON.parse(new TextDecoder().decode(bytes)));
+      if (first) return first;
     } catch {
-      return null;
+      // A truncated response is retryable too.
     }
+    // One shared retry, not one request per character or per line.
+    if (facesPackCache.get(b) !== p) return null;
+    const m = await getPackManifest(b);
+    return m?.compact && m.faces ? validFirstPack(await fetchJsonSafe<FacesPack>(`${b}${m.faces}`, true)) : null;
   });
   facesPackCache.set(b, p);
   return p;
@@ -241,12 +265,12 @@ export const getFacesLaterPack = (base = "./"): Promise<FacesLaterPack | null> =
   const b = normBase(base);
   const hit = facesLaterPackCache.get(b);
   if (hit) return hit;
-  const p = getPackManifest(b).then(async (m) => {
+  const p: Promise<FacesLaterPack | null> = getPackManifest(b).then(async (m) => {
     if (!m?.facesLater) return null;
     const data = await fetchJsonSafe<FacesLaterPack>(`${b}${m.facesLater}`);
-    if (!data) {
+    if (!faceRowsValid(data)) {
       // Evict failed fetch so a subsequent request tries again (B3191 (b)).
-      facesLaterPackCache.delete(b);
+      if (facesLaterPackCache.get(b) === p) facesLaterPackCache.delete(b);
       return null;
     }
     return data;
@@ -324,7 +348,7 @@ export const audioRelKey = (url: string): string | null => {
 export const canFetchLooseAudio = async (url: string): Promise<boolean> => {
   const key = audioRelKey(url);
   if (!key || key === "audio/manifest.json" || /^audio\/[^/]+\/decode-test\./.test(key)) return true;
-  return !(await getPackManifest(baseFromUrl(url)))?.compact;
+  return !(await needsPacks(baseFromUrl(url)));
 };
 
 /** Fetches a single audio file's bytes from its binary pack if present; otherwise returns null. */
@@ -378,7 +402,7 @@ export const setReleaseCompletedPacks = (enabled: boolean): void => {
 export const prefetchDeferredPacks = (base = "./", maxAudioPackIndex = 3): void => {
   if (!packsAvailable()) return;
   const b = normBase(base);
-  void getFacesRaw(b);
+  if (!facesPackCache.has(b)) void getFacesRaw(b);
   void getAudioIndex(b).then((idx) => {
     if (!isValidAudioIndex(idx)) return;
     const end = Math.min(idx.packs.length - 1, maxAudioPackIndex, (idx.firstLoadPacks ?? idx.packs.length) - 1);

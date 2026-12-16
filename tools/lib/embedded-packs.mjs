@@ -46,18 +46,21 @@ export function embeddedMembers(dist, compare = false) {
       if (compare || probe) {
         check(data.subarray(start, end).equals(readFileSync(join(dist, file))), `contents of ${file}`);
       }
-      members.push({ file, bytes, pack: path, offset: start, probe });
+      members.push({ file, bytes, pack: path, offset: start, probe, direct: probe });
     }
     check(end > 0 && end === data.length, `coverage of ${path}`);
   }
   const first = JSON.parse(read(m.faces, /^packs\/faces\.[0-9a-f]{8}\.json$/));
   const later = JSON.parse(read(m.facesLater, /^packs\/faces-later\.[0-9a-f]{8}\.json$/));
   const face = (file, value, path) => {
-    if (compare) {
+    // The index is also the discovery path for readers without a parsed pack.
+    // Verify its on-disk copy after compaction as well as before it.
+    const direct = file === "faces/index.json";
+    if (compare || direct) {
       const original = JSON.parse(readFileSync(join(dist, file), "utf8"));
       check(isDeepStrictEqual(value, original), `contents of ${file}`);
     }
-    members.push({ file, bytes: Buffer.byteLength(JSON.stringify(value)), pack: path });
+    members.push({ file, bytes: Buffer.byteLength(JSON.stringify(value)), pack: path, direct });
   };
   check(first.v === 1 && later.v === 1 && first.index && first.index.rows, "face index");
   face("faces/index.json", first.index, m.faces);

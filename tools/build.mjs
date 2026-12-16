@@ -67,8 +67,8 @@ if (embedded) {
   if (members.length !== expected || !packed.packedMp3Count || members.filter((m) => m.probe).length !== 2) {
     throw new Error(`Incomplete embedded release: ${members.length} of ${expected} members or missing decoder probes`);
   }
-  for (const m of members) if (!m.probe) unlinkSync(join(dist, m.file));
-  console.log(`Embedded: ${members.length} checked members. Kept both direct decoder probes.`);
+  for (const m of members) if (!m.direct) unlinkSync(join(dist, m.file));
+  console.log(`Embedded: ${members.length} checked members. Kept the face index and both direct decoder probes.`);
 }
 console.log(
   `Packs: ${packed.packedFaceCount} faces + ${packed.packedSidecarCount} sidecars -> ${packed.facesRel}; ${packed.packedOggCount} Opus, ${packed.packedMp3Count} MP3 and ${packed.packedTimingCount} timing files -> ${packed.audioPackCount} packs; sw cache ${packed.cacheName}.`,
