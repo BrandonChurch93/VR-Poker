@@ -13,7 +13,7 @@ import { bareSpotNear } from "../bare";
 import { carriedAt, gripFor, isFlatCore } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
-import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
+import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { BOUND, STROKE_BACK } from "../reach";
 import { jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
@@ -27,7 +27,7 @@ export const mouseKeys = keys;
  * so a press on that point takes the row as it always did, and far less than the 3 cm at which it must not.
  */
 export const ROW_RIM_M = 0.01;
-export type MouseDo = "switch" | "knock" | "turn" | "lift" | "lower" | "watch" | "help" | "seat" | "leave";
+export type MouseDo = "switch" | "knock" | "turn" | "lift" | "lower" | "tip" | "watch" | "help" | "seat" | "leave";
 export type MouseEvent =
   /** The pointer, -1 to 1 across the picture and -1 (bottom) to 1 (top). */
   | { type: "move"; x: number; y: number }
@@ -67,6 +67,9 @@ interface Hand extends HandPose {
   stay: HandPose | null;
   lift: number;
   turn: number;
+  /** How far the held thing is tipped now, radians, and whether the key that tips it is down (poses.ts, USE). */
+  tip: number;
+  tipping: boolean;
   /** The button came up while the hand was still taking the thing. */
   upWaiting: boolean;
   /** Where the thing in the hand lay when the hand was sent for it. */
@@ -259,7 +262,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, tip: 0, tipping: false, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -446,12 +449,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!shape) return null;
     const grip = gripFor(side, shape);
     const turn = onFelt ? (TURNS[h.turn] === "up" ? "up" : "down") : TURNS[h.turn];
+    // turned to him: a thing that is drunk from, eaten or smoked is at his mouth, tipped as far as the key has tipped it
+    if (turn === "you" && goesToMouth(shape.kind)) return mouthPose(side, c, shape, { p: headAt, q: headTurn() }, h.tip);
     if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : 0.03 + h.lift + (turn === "up" ? 0.03 : 0));
     const asked = over ?? h.sendTo ?? aim();
     // (the pointer's own place, not the table's answer nor a place over the felt, is kept out of what stands)
     const a = !onFelt && over === null && h.sendTo == null ? clearOfStanding(world, shape, asked, y - shape.halfHeight) : asked;
+    // tipped over the place the pointer is on (the key, poses.ts USE): what it leans past falls there
+    if (!onFelt && h.tip > 1e-6 && !shape.flat) return pourPose(side, c, shape, a, y + shape.halfHeight, h.tip);
     const pose = carryPose(side, c, shape, [a[0], y, a[2]], turn);
     if (!onFelt || shape.kind !== "house_card" || turn !== "down") return pose;
     // THE HOUSE CARD IS LAID SQUARE TO HIS SEAT. The hand's turn is along the line from its shoulder to the place, and
@@ -1436,6 +1443,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const what = doOf(event.code);
       if (what === null) return;
       if (!event.down) {
+        if (what === "tip") s.left.tipping = s.right.tipping = false;
         if ((what === "seat" || what === "leave") && (s.right.mode === "press" || (s.right.mode === "reach" && s.right.stay !== null && s.right.line.some((p) => p.then === "press")))) {
           const rest = s.right.mode === "press" ? [] : s.right.line.map((p) => ({ ...p, then: undefined }));
           s.right.mode = "reach";
@@ -1459,6 +1467,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       } else if (what === "turn") turn(side, 1);
       else if (what === "lift") lift(side, N.wheelMetresPerNotch);
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
+      else if (what === "tip") {
+        if (h.holds !== null) h.tipping = true;
+      }
       else if (what === "watch") {
         if (s.watchUp) {
           if (s.right.mode !== "free" || s.right.line.length > 0) return;
@@ -1830,6 +1841,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       callBack(world, "left");
       callBack(world, "right");
       while (queue.length > 0 && queue[0].tick <= s.tick) take(world, queue.shift()!.event);
+      for (const side of ["left", "right"] as const) {
+        // the tip of the held thing follows its key: up while it is down and the hand carries, back when it is not
+        const h = s[side];
+        if (h.holds === null) h.tipping = false;
+        const to = h.tipping && h.mode === "carry" ? USE.mostRad : 0;
+        h.tip = tidy(h.tip + clamp(to - h.tip, -USE.radPerSecond / hz, USE.radPerSecond / hz));
+      }
       move(world, "left");
       move(world, "right");
     } finally {

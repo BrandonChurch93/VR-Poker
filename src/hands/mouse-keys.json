@@ -14,6 +14,7 @@
     { "do": "turn", "codes": ["KeyF"], "label": "F", "says": "Turns what the hand holds, as Shift and wheel does." },
     { "do": "lift", "codes": ["ArrowUp"], "label": "Up arrow", "says": "Lifts what the hand holds, as the wheel does." },
     { "do": "lower", "codes": ["ArrowDown"], "label": "Down arrow", "says": "Lowers what the hand holds." },
+    { "do": "tip", "codes": ["KeyT"], "label": "Hold T", "says": "Tips what the hand holds: a bottle pours where the mouse points. Turned to you (F), a glass or a bottle is at your mouth and T drinks from it; a peanut there is eaten." },
     { "do": "watch", "codes": ["KeyW"], "label": "W", "says": "Brings the watch up, and down again." },
     { "do": "help", "codes": ["KeyH"], "label": "H", "says": "With the watch up: presses it. The help opens or closes." },
     { "do": "seat", "codes": ["KeyR"], "label": "Hold R", "says": "With the help open: Set my seat again. Hold for a second." },
