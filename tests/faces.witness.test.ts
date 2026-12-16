@@ -1,12 +1,14 @@
-// B8860. Observer movement only. These checks do not count a jaw-only
-// file as played and make no claim for an unheard syllable or whistle.
-import { expect, it } from "vitest";
+// Observer movement only. Every gesture comes from its own silent file.
+// No claim for an unheard syllable or whistle.
+import { readFileSync } from "node:fs";
+import { beforeEach, expect, it } from "vitest";
 import { Vector3 } from "three";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, type ManState, type World } from "../src/core/world";
-import { ACT_SECONDS, faceActsAt, firstRowSince } from "../src/faces/acts";
+import { ACT_SECONDS, WITNESS_ACTS, faceActsAt, firstRowSince, forgetActFiles, giveActFile } from "../src/faces/acts";
+import { readPerformance } from "../src/faces/performance";
 import { faceAt } from "../src/faces/face";
 import { isEyeLook, isMouthShape } from "../src/faces/names";
 import type { FaceWorld } from "../src/faces/types";
@@ -22,6 +24,12 @@ import { readTheList } from "../src/sound/testing/listread";
 import { createBench } from "../src/talk/bench";
 import { ticksToFiller } from "../src/talk/system";
 
+const files = WITNESS_ACTS.map(({ id }) =>
+  readPerformance(JSON.parse(readFileSync(`public/faces/${id}.json`, "utf8")), msg => { throw Error(msg); })!);
+beforeEach(() => {
+  forgetActFiles();
+  files.forEach(giveActFile);
+});
 const start = 200, span = config.clock.tickHz * ACT_SECONDS, ease = config.clock.tickHz * config.faces.live.lineEaseSeconds;
 const big = config.game.smallPotUnder / config.game.stackValue;
 const table = (what: "push_pot" | "end_hand" | "name_pot" = "push_pot", win: HandKind = "pair", lose: HandKind = "high_card", potStacks = big) => {
@@ -427,7 +435,7 @@ for (const [id, man, raw, key, peak] of examples) {
   const at = (t: number, world: FaceWorld = w) => witnessAt(world, man, start + t, config);
   const read = (t: number, world: FaceWorld = w) => faceAt({ world, man, tick: start + t, config, stepped: false });
   const off = bare(w, man);
-  it(id + " adds only the gesture, with no line, file act, gaze, blink timing, breath or pose change", () => {
+  it(id + " adds its file's gesture, with no line, gaze, blink timing, breath or pose change", () => {
     const snapshot = JSON.stringify(w);
     expect(at(-1)).toBeNull();
     expect(at(span)).toBeNull();
@@ -436,8 +444,8 @@ for (const [id, man, raw, key, peak] of examples) {
     let prior: Record<string, number> = {};
     for (let t = 0; t <= span; t++) {
       const a = read(t), b = read(t, off), now = at(t)?.values ?? {};
-      expect({ ...a, shapes: {} }).toEqual({ ...b, shapes: {} });
-      expect(a.act).toBeUndefined();
+      expect({ ...a, shapes: {}, act: undefined }).toEqual({ ...b, shapes: {}, act: undefined });
+      expect(a.act).toEqual(at(t) ? { id, frame: t } : undefined);
       if (!t || t === span) expect(a).toEqual(b);
       for (const name in a.shapes) {
         if (a.shapes[name] !== b.shapes[name]) {
@@ -450,6 +458,21 @@ for (const [id, man, raw, key, peak] of examples) {
     }
     expect(read(peak)).toEqual(read(peak, JSON.parse(snapshot)));
     expect(JSON.stringify(w)).toBe(snapshot);
+  });
+  it(id + " has no substitute if just its file is absent or all its channels are zero", () => {
+    const baseline = read(peak, off);
+    const loaded = read(peak);
+    expect(loaded.act).toEqual({ id, frame: peak });
+    expect(loaded.shapes[key]).toBeGreaterThan(baseline.shapes[key]);
+    forgetActFiles();
+    files.filter(f => f.id !== id).forEach(giveActFile);
+    expect(at(peak)).toBeNull();
+    expect(read(peak)).toEqual(baseline);
+    const f = files.find(f => f.id === id)!;
+    giveActFile({ ...f, curves: Object.fromEntries(Object.keys(f.curves).map(n => [n, 0])) });
+    expect(read(peak)).toEqual(baseline);
+    giveActFile(f);
+    expect(read(peak)).toEqual(loaded);
   });
   it(id + " yields to the first new row or flinch and does not restart", () => {
     const cut = start + peak;

@@ -57,12 +57,9 @@
 //         oldest is known no longer and what its gasp alone still held goes in one tick (the later gasps
 //         play on); (b) hit again in the last 0.2 s of a gasp, the face holds where it had sunk to and rises.
 //
-// NOT HERE, and why (the whole account is tests/faces.unvoiced.test.ts):
-//   - F1.13, F1.14, F1.15, F1.28, F1.30, F1.44 are business of the body the men already do; their files move
-//     the jaw alone, so there is no face to add.
-//   - F1.07, F1.09, F1.36 to F1.40, F1.43, F1.46: the file moves the jaw alone and is not played.
-//     These nine directions are live responses to public moves, showdowns and a lull (witness.ts).
-//     They are not playback of the missing sounds or of the jaw-only files.
+// The other fifteen silent files play on the public witness marker (witness.ts)
+// or an action already being drawn (body-act.ts). They use this same registry
+// and upper-face filter, but their timing comes from the observer or body.
 import { valueAt } from "../core/random";
 import type { ShowcaseConfig } from "../core/config";
 import type { ManName } from "../game/events";
@@ -90,7 +87,21 @@ export const FACE_ACTS: readonly FaceActRow[] = [
   { id: "F1.41", man: "Donnie", text: "a groan with his head on the table", on: "a showdown's pot ends that he showed his cards in and lost" },
   { id: "F1.42", man: "Donnie", text: "a gasp", on: "a thrown or dropped thing hits him (startledAt)" },
 ];
-const ROW = new Map(FACE_ACTS.map((r) => [r.id, r]));
+type Owner = Pick<FaceActRow, "id" | "man">;
+export const WITNESS_ACTS: readonly Owner[] = [
+  { id: "F1.07", man: "Sal" }, { id: "F1.09", man: "Sal" },
+  { id: "F1.36", man: "Donnie" }, { id: "F1.37", man: "Donnie" },
+  { id: "F1.38", man: "Donnie" }, { id: "F1.39", man: "Donnie" },
+  { id: "F1.40", man: "Donnie" }, { id: "F1.43", man: "Donnie" },
+  { id: "F1.46", man: "Donnie" },
+];
+export const BODY_ACTS: readonly Owner[] = [
+  { id: "F1.13", man: "Sal" }, { id: "F1.14", man: "Sal" }, { id: "F1.15", man: "Sal" },
+  { id: "F1.28", man: "Vince" }, { id: "F1.30", man: "Vince" }, { id: "F1.44", man: "Donnie" },
+];
+export const ALL_ACTS: readonly Owner[] = [...FACE_ACTS, ...WITNESS_ACTS, ...BODY_ACTS]
+  .sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const ROW = new Map(ALL_ACTS.map((r) => [r.id, r]));
 
 /** The length of every face file made with no recording, in seconds (public/faces/F1.NN.json, `seconds`). */
 export const ACT_SECONDS = 1.2;
@@ -205,6 +216,21 @@ export const aboveTheMouth = (file: Performance, frame: number, man: ManName, c:
   for (const name in all) if (!isMouthShape(name, man, c) && !isEyeLook(name)) out[name] = all[name]!;
   return out;
 };
+
+/** Read only the authored channels of a silent gesture. Some finish early;
+ * a resting frame is not a reason to hide another act's name. */
+export function gestureSample(id: string, man: ManName, phase: number, weight: number, c: ShowcaseConfig) {
+  const file = actFileOf(id);
+  if (!file || file.man !== man || !(phase >= 0 && phase < 1 && weight > 0)) return null;
+  const frame = Math.round(phase * (file.frames - 1));
+  const values = aboveTheMouth(file, frame, man, c);
+  let visible = false;
+  for (const name in values) {
+    values[name] = values[name]! * Math.min(1, weight);
+    if (values[name]! > 0) visible = true;
+  }
+  return visible ? { id, frame, values } : null;
+}
 
 /** What the acts he is on add to his face at `tick`, with the frame shown of the one that began first; null with no act or no file. */
 export const faceActAdds = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig): { id: string; frame: number; values: Record<string, number> } | null => {
