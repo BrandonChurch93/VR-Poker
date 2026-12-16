@@ -251,10 +251,26 @@ describe("a payment that waits for a top up, and what comes before the top up is
       expect(Number(first[0]!.data.mvFy), "taken at once: the nth 0 stack is the highest").toBe(highest);
       expect([...new Set(atOnce.map((t) => Number(t.data.mvOf)))], "taken at once: mvOf is their number").toEqual([atOnce.length]);
     }
+    // THE GROUP OF A RETURN (the lead's B8528 and B8534, Dec 16, 2026: "For multi-stack return make one real bundle
+    // under the hand if reachable ... All stacks must have a physical cause"; "For disjoint stacks consider a short
+    // gathering sweep inside the approach then taking the group"). The dealer's giver is asked one stack at a time;
+    // to take his hand over every stack of the return it has to know where each lies. So every stack of one return
+    // of more than one carries the places all of them lay, in the order they go (mvGroup, JSON text; the move's
+    // `group`). BEFORE: no such word on any.
+    {
+      const want = JSON.stringify([...atOnce].sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth)).map((t) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)]));
+      console.log(`EARLY +104 the group, taken at once: ${atOnce.length} stacks, group written on ${atOnce.filter((t) => typeof t.data.mvGroup === "string").length}, texts ${new Set(atOnce.map((t) => String(t.data.mvGroup))).size}, as the froms in nth order ${atOnce.filter((t) => t.data.mvGroup === want).length}; sent on after landing with a group ${later.filter((t) => "mvGroup" in t.data).length}`);
+      expect(atOnce.length, "a return of more than one").toBeGreaterThan(1);
+      for (const t of atOnce) expect(t.data.mvGroup, `${t.id}: the group is the froms of all, in the order they go`).toBe(want);
+      // Where the first of them lands (its way's own toX, toZ), on each: the one hand's one way after it has them all.
+      const first = atOnce.find((t) => Number(t.data.mvNth) === 0)!;
+      for (const t of atOnce) expect([t.data.mvGroupX, t.data.mvGroupZ], `${t.id}: the group's landing is the first's`).toEqual([first.data.toX, first.data.toZ]);
+    }
     // MEASURED: the two of the payment land on ticks of their own, so each is sent on as a send of one: its top is
-    // its own place, nth 0, mvOf 1.
+    // its own place, nth 0, mvOf 1, and it has no group.
     console.log(`EARLY +104 one top, sent on after landing: ${later.map((t) => `${t.id.replace("stack.", "")} first ${String(t.data.mvFirst)} top ${topOf(t)} from ${fromOf(t)} nth ${String(t.data.mvNth)} of ${String(t.data.mvOf)}`).join("; ")}`);
     for (const t of later) expect([topOf(t), Number(t.data.mvNth), Number(t.data.mvOf)], `${t.id}: a send of its own`).toEqual([fromOf(t), 0, 1]);
+    for (const t of later) expect("mvGroup" in t.data, `${t.id}: a send of one has no group`).toBe(false);
   });
   it("+104: the pot to Vince, and Vince pays all he has and one more at once: the one still in the air is the pot's again and lies there, none made, none from the air", () => {
     let all = 0, n0 = 0;

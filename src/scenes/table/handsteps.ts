@@ -50,6 +50,21 @@ export interface HandMove {
    */
   top?: Vec3;
   /**
+   * THE GROUP OF A RETURN (the lead's B8528 and B8534, Dec 16, 2026: "For multi-stack return make one real bundle
+   * under the hand if reachable ... All stacks must have a physical cause"; "For disjoint stacks consider a short
+   * gathering sweep inside the approach then taking the group"). The `from` of every stack of one return of more
+   * than one (a "take_back" with its seat written), in the order they go (`nth` 0 first, the highest): the same
+   * frozen list on every stack of it, so a giver asked for one stack knows where its hand has to be for each.
+   * Absent on a move of one thing and on every other kind. `stampGroup` writes it; no giver writes in it.
+   */
+  group?: readonly Vec3[];
+  /**
+   * With `group`: the place on the felt (x, z) the first of the group (`nth` 0) lands, the same on every stack
+   * of the return. Each stack's own `to` is its own place in his piles, and they differ; the one hand that has
+   * them all has one way. (Asked for by the men's builder, Dec 16, 2026, 5:07 AM MT.)
+   */
+  groupTo?: readonly [number, number];
+  /**
    * How much of a way from a man's hand the thing gives up in a tick while it goes, metres (a card that left
    * his fan onto a path: cards.ts, `rideOn` writes `mvRide`), or absent. A thing that goes alone from where it
    * lay goes that much slower, so the two together are no longer in a tick than the go alone is.
@@ -363,7 +378,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -406,6 +421,25 @@ export const stampTop = (things: readonly Thing[]) => {
     t.data.mvTx = top.data.mvFx;
     t.data.mvTy = top.data.mvFy;
     t.data.mvTz = top.data.mvFz;
+  }
+};
+
+/**
+ * The stacks of one return, all stamped (after `stampTop`): each is given the places all of them lay before the
+ * move, in the order they go (`mvGroup`, JSON text: thing.data holds no list), which `moveOf` gives as `group`.
+ * `to`: where the first of them (nth 0) lands on the felt (`mvGroupX`, `mvGroupZ`; the move's `groupTo`).
+ * Fewer than two: none is written. Called where the table sends the stacks of one return (money.ts, potTo).
+ */
+export const stampGroup = (things: readonly Thing[], to?: readonly [number, number]) => {
+  const all = things.filter((t) => typeof t.data.mvSeat === "string").sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth));
+  if (all.length < 2) return;
+  const text = JSON.stringify(all.map((t) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)]));
+  for (const t of all) {
+    t.data.mvGroup = text;
+    if (to && Number.isFinite(to[0]) && Number.isFinite(to[1])) {
+      t.data.mvGroupX = to[0];
+      t.data.mvGroupZ = to[1];
+    }
   }
 };
 
@@ -559,6 +593,25 @@ const argsOf = (text: string): readonly (string | number)[] => {
   return list;
 };
 
+// One list for each group written, made once and frozen: every stack of one return reads the same list.
+const GROUPS_READ = new Map<string, readonly Vec3[]>();
+const groupOf = (text: string): readonly Vec3[] | null => {
+  let list = GROUPS_READ.get(text);
+  if (!list) {
+    let read: unknown = [];
+    try {
+      read = JSON.parse(text);
+    } catch {
+      read = [];
+    }
+    const places = Array.isArray(read) ? read.filter((a): a is Vec3 => Array.isArray(a) && a.length === 3 && a.every((x) => typeof x === "number" && Number.isFinite(x))) : [];
+    list = Object.freeze(places.map((a) => Object.freeze([a[0], a[1], a[2]]) as unknown as Vec3));
+    if (GROUPS_READ.size >= 64) GROUPS_READ.clear();
+    GROUPS_READ.set(text, list);
+  }
+  return list.length >= 2 ? list : null;
+};
+
 /** The move a thing carries, with its landing place `to`, or null: no stamp, or one whose man's action is not written yet. */
 export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
   const d = t.data;
@@ -584,5 +637,7 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     cutAt: typeof d.mvCut === "number" ? d.mvCut : null,
     ...(typeof d.mvRide === "number" && d.mvRide > 0 ? { ride: d.mvRide } : {}),
     ...(d.mvFromHand === true || d.mvKind === "top_up" ? { fromHand: true as const } : {}),
+    ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) ? { group: groupOf(d.mvGroup)! } : {}),
+    ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupX === "number" && typeof d.mvGroupZ === "number" ? { groupTo: [d.mvGroupX, d.mvGroupZ] as const } : {}),
   };
 };

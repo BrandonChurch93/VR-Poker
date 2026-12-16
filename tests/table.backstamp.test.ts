@@ -13,7 +13,7 @@
 import { describe, expect, it } from "vitest";
 import { clockNumbers } from "../src/core/config";
 import type { Thing } from "../src/core/world";
-import { BACK_WAIT_SECONDS, stampMen, stampMove } from "../src/scenes/table/handsteps";
+import { BACK_WAIT_SECONDS, moveOf, stampGroup, stampMen, stampMove, stampTop, unstampMove } from "../src/scenes/table/handsteps";
 
 const clock = clockNumbers();
 const WAIT = 4;
@@ -86,5 +86,42 @@ describe("a stack that comes back is written to the dealer's gesture to its own 
     expect("mvTo" in t.data).toBe(false);
     stampMen([t], sal("slide stacks back", ["Donnie"], 4000, [{ action: "take stacks back", args: [], ticks: 52 }]), 4000, clock.tickHz, WAIT);
     expect(written(t)).toEqual(["slide stacks back", '["Donnie"]', 4000, 4052, 4000]);
+  });
+  // THE GROUP OF A RETURN (the lead's B8528, B8534, Dec 16, 2026): the one hand that takes a return of more than one
+  // has to be over every stack of it; its giver is asked one stack at a time, so each carries the places of all.
+  it("a return of three to one seat: every stack's move gives the same frozen list, where all three lay, in the order they go; a return of one gives none", () => {
+    const lay: [number, number, number][] = [[0.047, 0.773, -0.069], [-0.063, 0.779, -0.046], [0.017, 0.773, 0.063]];
+    // Stamped in the order chosen, the highest second: the order they go is by nth, as money.ts gives it.
+    const three = lay.map((p, i) => {
+      const t = aStack(`stack.G.${i}`);
+      t.p = [...p];
+      stampMove(t, { seat: "Sal", kind: "take_back", nth: [1, 0, 2][i]!, of: 3, to: "Donnie" }, 8000);
+      return t;
+    });
+    stampTop(three);
+    stampGroup(three, [0.332, 0.073]);
+    const one = back("stack.G.9", "Sal", 8000);
+    stampTop([one]);
+    stampGroup([one]);
+    expect("mvGroup" in one.data, "a return of one").toBe(false);
+    // No move before his gesture is written; then each gives the group.
+    expect(moveOf(three[0]!, [0.3, 0.773, 0.07])).toBe(null);
+    stampMen([...three, one], sal("slide stacks back", ["Donnie"], 8001, [{ action: "take stacks back", args: [], ticks: 52 }]), 8001, clock.tickHz, WAIT);
+    const moves = three.map((t) => moveOf(t, [0.3, 0.773, 0.07])!);
+    const want = [lay[1], lay[0], lay[2]];
+    for (const m of moves) {
+      expect(m.group, `${m.thing}: the froms of all three, nth 0 first`).toEqual(want);
+      expect(m.group, `${m.thing}: the same list on each`).toBe(moves[0]!.group);
+      expect(Object.isFrozen(m.group) && m.group!.every((p) => Object.isFrozen(p)), `${m.thing}: no giver writes in it`).toBe(true);
+      expect(m.group![m.nth], `${m.thing}: its own place is the group's at its nth`).toEqual(m.from);
+      expect(m.top, `${m.thing}: the top is the group's first`).toEqual(m.group![0]);
+      expect(m.groupTo, `${m.thing}: where the first of the group lands, on each`).toEqual([0.332, 0.073]);
+    }
+    stampMen([one], sal("take stacks back", [], 8053), 8053, clock.tickHz, WAIT);
+    expect(moveOf(one, [-0.31, 0.773, -0.34])!.group, "a return of one: no group on the move").toBe(undefined);
+    expect(moveOf(one, [-0.31, 0.773, -0.34])!.groupTo, "a return of one: no group's landing").toBe(undefined);
+    // Its next way is nobody's: the group goes with the stamp.
+    unstampMove(three[0]!);
+    expect(["mvGroup", "mvGroupX", "mvGroupZ"].filter((k) => k in three[0]!.data)).toEqual([]);
   });
 });

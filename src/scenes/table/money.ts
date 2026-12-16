@@ -13,7 +13,7 @@ import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing, stacksMeet } from "./things";
 import { holdPointOf, startPath } from "./cards";
-import { stampTop, type MoveBy } from "./handsteps";
+import { stampGroup, stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
 import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, NO_KEYS_PLACE, inHeapRoom, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
 
@@ -913,5 +913,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: after + k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
+  // A return of more than one: each stack carries where all of them lay, for the one hand that takes them (B8528).
+  if (by?.kind === "take_back" && typeof by.to === "string") stampGroup(went, byHeight[0]?.s.to);
   return stacks - left;
 };
