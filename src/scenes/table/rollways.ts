@@ -10,8 +10,8 @@
 //
 // THE RULE. The roll is stamped as his move (money.ts, breakRoll: "roll_in") and its world's way waits
 // `rollInWaitTicks` before it begins, so it has not begun when the stamp gets his action (handsteps.ts, stampMen).
-// On the tick the stamp is written with a hand's steps for it, the way's start is set so that it ENDS the tick
-// after his let go: until then the roll is in the world and is drawn where it lay and then in his hold
+// On the tick the stamp is written with a hand's steps for it, the way's start is set so that it ENDS in the step
+// of his let go's tick (the frame drawn after that step is the first without it): until then the roll is in the world and is drawn where it lay and then in his hold
 // (onmove.ts); from that tick it is away, as its way always ended. The way's length is not touched where it can
 // end by then, and is made shorter where it cannot (MEASURED, tests/table.rollbreak 2: a way of 33 ticks, 29 to
 // the let go: the roll was in the world 4 ticks after it); a way that has begun is not touched; with no steps (no man built, he does not begin the action, his giver has
@@ -29,11 +29,16 @@ export const endRollWaysWithHand = (list: readonly Thing[], tick: number): void 
     const on = stepsOnMove(list, t);
     if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER)) continue;
     const long = pathEnd(t) - Number(d.pathT0);
-    const start = Math.max(tick + 1, on.steps.letGo + 1 - long);
+    // THE DRAWN TICK IS THE WORLD'S AFTER THE STEP (src/core/engine.ts: a step of tick T leaves world.tick T + 1, and
+    // the frame is drawn at that). The roll is last drawn, in his hold, on the let go's tick: so its way ends, and it
+    // is away, in the step of the tick before that frame's, `letGo`. MEASURED before, with the men's 889fdf2a9f
+    // joined (tests/table.awardride, BYHANDS=1 SEED=5, break on tick 21476, his let go +32): the way ended a tick
+    // later and the roll was drawn going on alone for 1 tick, 47.5 mm from the tick before.
+    const start = Math.max(tick + 1, on.steps.letGo - long);
     d.pathT0 = start;
     // Too long a way to end by then (his let go is sooner than a way of that length from the next tick): its
     // flight is made as short as it must be. Nobody sees that way: the roll is drawn by his hand until it is away.
-    const room = Math.max(1, on.steps.letGo + 1 - start);
+    const room = Math.max(1, on.steps.letGo - start);
     if (long > room) {
       const slide = Math.min(Math.max(0, Number(d.pathSlide)), room - 1);
       d.pathSlide = slide;
