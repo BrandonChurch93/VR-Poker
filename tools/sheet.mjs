@@ -8,7 +8,9 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, rename
 import { createHash } from "node:crypto";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { root, config, workDir, mountainTime, commit, dirty, machine } from "./lib/paths.mjs";
+import { tmpdir } from "node:os";
+import { verifiedPicture } from "./lib/facts.mjs";
+import { root, config, mountainTime, commit, dirty, machine } from "./lib/paths.mjs";
 
 export const USAGE =
   'Usage: node tools/sheet.mjs --out PATH [--title TEXT] [--cols N] [--max WIDTHxHEIGHT] [--labels "a|b|c"] [--bg HEX] [--upscale] FILE FILE ...';
@@ -31,10 +33,8 @@ const MAX_CANVAS = 16384; // the browser's own limit on a canvas side
 
 export class UsageError extends Error {}
 
-// Rule: a file inside references/approved/ is never read where it lies. It is copied once, read-only, to
-// out/work/copies/ under the same file name, and the copy is read. This decides it from a path alone.
-// A path is treated as approved when it lies in this repo's references/approved/, or when it has the two
-// folder names references/approved anywhere in it (another clone of the repo): a copy too many harms nothing.
+// Classify by name alone. Only external synthetic stand-ins use the staging
+// destination below; safeInput resolves actual pictures via the manifest.
 export const readPlan = (file, { repoRoot = root, cwd = process.cwd() } = {}) => {
   const abs = resolve(cwd, String(file));
   const rel = relative(join(repoRoot, "references", "approved"), abs);
@@ -194,19 +194,48 @@ const kindOf = (bytes) => {
 };
 const fail = (message) => new Error(message);
 
-// Reads one input. An approved picture is copied first and only the copy is read.
-const readInput = (file) => {
-  const first = readPlan(file);
-  if (!existsSync(first.path)) throw fail(`Input not found: ${file}`);
-  if (!statSync(first.path).isFile()) throw fail(`Input is not a file: ${file}`);
-  const real = readPlan(realpathSync(first.path));
-  const plan = first.approved ? first : real.approved ? { ...real, path: first.path } : first;
-  if (plan.approved) {
-    mkdirSync(dirname(plan.readFrom), { recursive: true });
-    const part = `${plan.readFrom}.${process.pid}.part`;
-    copyFileSync(plan.path, part); // the one read-only opening of the original
-    renameSync(part, plan.readFrom);
+// Resolve existing ancestors too, so a symlink cannot route a new output into a copy.
+const canonical = (path) => {
+  if (existsSync(path)) return realpathSync(path);
+  const parent = dirname(path);
+  return parent === path ? path : join(canonical(parent), basename(path));
+};
+const inside = (path, dir) => path === dir || path.startsWith(dir + sep);
+export const checkDestination = (path) => {
+  const dir = process.env.VRPOKER_REFERENCE_COPY;
+  if (readPlan(path).approved || readPlan(canonical(resolve(path))).approved)
+    throw fail("Nothing is ever written inside references/approved/.");
+  if (dir && (resolve(dir).includes("/references/approved") || inside(canonical(resolve(path)), canonical(resolve(dir)))))
+    throw fail("The verified reference copy is read-only.");
+  return path;
+};
+
+// Preserve the given logical path in records, but never stat it for a repo
+// picture. Only non-project stand-ins in external temporary trees may be staged.
+export const safeInput = (file, { cwd = process.cwd() } = {}) => {
+  const first = readPlan(file, { cwd });
+  const plan = first.approved ? first : readPlan(canonical(first.path));
+  if (!plan.approved) {
+    if (!existsSync(first.path)) throw fail(`Input not found: ${file}`);
+    if (!statSync(first.path).isFile()) throw fail(`Input is not a file: ${file}`);
+    return { given: file, ...first };
   }
+  const logical = plan.path.split(sep).join("/");
+  const suffix = logical.slice(logical.lastIndexOf("references/approved/"));
+  const standIn = !inside(plan.path, root) && inside(plan.path, tmpdir()) &&
+    !basename(plan.path).startsWith(config().name + " - ") && basename(plan.path) !== "MANIFEST.sha256";
+  if (!standIn) return { given: file, path: first.path, approved: true, readFrom: verifiedPicture(suffix) };
+  if (realpathSync(plan.path) !== plan.path) throw fail("Temporary stand-ins must not be links.");
+  checkDestination(plan.readFrom);
+  mkdirSync(dirname(plan.readFrom), { recursive: true });
+  const part = checkDestination(`${plan.readFrom}.${process.pid}.part`);
+  copyFileSync(plan.path, part);
+  renameSync(part, plan.readFrom);
+  return { given: file, path: first.path, approved: true, readFrom: plan.readFrom };
+};
+
+const readInput = (file) => {
+  const plan = safeInput(file);
   const bytes = readFileSync(plan.readFrom);
   const type = kindOf(bytes);
   if (!type) throw fail(`Input is not a PNG or JPEG: ${file}`);
@@ -303,6 +332,8 @@ const run = async (argv) => {
   const max = o.max ?? { width: still.width, height: still.height };
   const out = outPlan(o.out);
   if (readPlan(out).approved) throw new UsageError("A sheet is never written inside references/approved/.");
+  checkDestination(out);
+  checkDestination(`${out}.record.json`);
   const title = o.title === null ? basename(out, extname(out)) : o.title.trim();
   const hasTitle = title.length > 0;
   const n = o.files.length;

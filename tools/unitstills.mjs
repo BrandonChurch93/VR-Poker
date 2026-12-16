@@ -15,6 +15,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { checkDestination } from "./sheet.mjs";
 import { UsageError, main, parse, probe, safeInput, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
 import { unitStillPlan, unitStillLine } from "./lib/unitstills-plan.mjs";
 
@@ -53,12 +54,12 @@ const run = async (argv) => {
   }
   const dir = o.out ? join(root, o.out) : at("out", "work", "unitstills");
   // npm run still writes into a folder that is there: a first run has none yet.
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(checkDestination(dir), { recursive: true });
   const results = [];
   for (const row of rows) {
     const started = process.hrtime.bigint();
     const seconds = () => Number(process.hrtime.bigint() - started) / 1e9;
-    const still = join(dir, `${row.unit}.${row.view}.s${seed}.f${row.frame}${trial ? `.${tier}` : ""}.png`);
+    const still = checkDestination(join(dir, `${row.unit}.${row.view}.s${seed}.f${row.frame}${trial ? `.${tier}` : ""}.png`));
     let result;
     const drawn = node("still.mjs", ["--view", row.view, "--preset", row.preset, "--seed", seed, "--frame", String(row.frame), "--tier", tier, "--format", row.format, "--out", still]);
     if (drawn.status !== 0 || !existsSync(still)) result = { made: false, why: lastWords(drawn), step: "still" };

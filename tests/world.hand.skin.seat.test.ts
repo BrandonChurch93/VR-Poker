@@ -1,5 +1,5 @@
 // B2089 (3): Player's hands and cuffs from the seat (`hand.before-draw`, seed 1987, frame 30, eyes view)
-// measured on both tiers with `pipeline/look/bench/hands_tools/skin_measure.py` against a `/tmp` copy of H5.
+// measured on both tiers with `pipeline/look/bench/hands_tools/skin_measure.py` against the verified copy of H5.
 // Bars:
 //   - each channel of the right hand's skin median within 12 of H5's right hand median
 //   - at most 25% of the right hand's skin pixels over 240 in red
@@ -7,11 +7,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 // @ts-expect-error plain JavaScript helper command
 import { launch } from "../tools/lib/browser.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { verifiedPicture } from "../tools/lib/facts.mjs";
+import cfg from "../config/showcase.json";
 
 const FILM_RECORD_PATH = resolve(process.cwd(), "pipeline/look/film-lab-record.json");
 const RECORD_SCRIPT = "node tools/record-film-lab.mjs";
@@ -57,7 +60,6 @@ interface MeasureRow {
 }
 
 const SKIN_TOOL = resolve(process.cwd(), "pipeline/look/bench/hands_tools/skin_measure.py");
-const H5_APPROVED = resolve(process.cwd(), "references/approved/VR Poker - R5 H5 - 2720x1530.png");
 
 // Normalized boxes from pipeline/look/bench/hands_tools/skin_measure.py:
 const SEAT_BOXES = {
@@ -99,7 +101,6 @@ interface Page {
 
 describe("B2089 (3) player hand skin and cuffs from the seat vs H5", () => {
   let workDir = "";
-  let h5Copy = "";
   let h5: { right_hand: MeasureRow; right_cuff: MeasureRow } | null = null;
   let srv: ChildProcess | null = null;
   let served: { address: string; close: () => Promise<void> } | null = null;
@@ -108,8 +109,7 @@ describe("B2089 (3) player hand skin and cuffs from the seat vs H5", () => {
 
   beforeAll(async () => {
     workDir = mkdtempSync(join(tmpdir(), "b2089-hand-skin-"));
-    h5Copy = join(workDir, "h5_copy.png");
-    copyFileSync(H5_APPROVED, h5Copy);
+    const h5Copy = verifiedPicture(cfg.keys.H5.file);
     const h5Res = runSkinMeasure([
       `${h5Copy}|right_hand|${H5_BOXES.right_hand}|skin`,
       `${h5Copy}|right_cuff|${H5_BOXES.right_cuff}|cuff`,

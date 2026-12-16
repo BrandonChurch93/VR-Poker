@@ -20,6 +20,7 @@ import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { basename, extname, join, resolve } from "node:path";
 import { UsageError, main, parse, rawRgb, safeInput, safeName, sha256Of, shown, recordOf, writeJson, config, at, mb } from "./lib/cli.mjs";
 import { commit } from "./lib/paths.mjs";
+import { checkDestination } from "./sheet.mjs";
 import { patchMeasure, steppingOf, trendOf } from "./lib/measures.mjs";
 
 export const USAGE = "Usage: node tools/measure.mjs patches --frame FRAME.png (--key KEY | --picture FILE) [--view NAME] | stepping --take FILE [--tracks a,b] [--step puppet|face] | site | list";
@@ -56,7 +57,7 @@ const patches = async (o) => {
   const result = patchMeasure(a, b, cfg.quality.measures.patchesPerView);
   const view = o.view ?? basename(frame.path, extname(frame.path));
   const name = `patches.${safeName(view)}.${safeName(o.key ?? basename(picture.path, extname(picture.path)))}`;
-  const file = o.out ? resolve(o.out) : join(dirOut(), `${name}.json`);
+  const file = checkDestination(o.out ? resolve(o.out) : join(dirOut(), `${name}.json`));
   let before = null;
   try {
     before = JSON.parse(readFileSync(file, "utf8"));
@@ -73,7 +74,7 @@ const patches = async (o) => {
     result, trend, before: before ? { made: before.made, commit: before.commit, frameSha256: before.frame?.sha256, meanDeltaE: before.result?.meanDeltaE, maxDeltaE: before.result?.maxDeltaE } : null,
   });
   writeJson(file, record);
-  appendFileSync(file.replace(/\.json$/, ".history.jsonl"), JSON.stringify({ made: record.made, commit: record.commit, frameSha256: record.frame.sha256, meanDeltaE: result.meanDeltaE, maxDeltaE: result.maxDeltaE, meanLighter: result.meanLighter, lightSpread: result.lightSpread, trend }) + "\n");
+  appendFileSync(checkDestination(file.replace(/\.json$/, ".history.jsonl")), JSON.stringify({ made: record.made, commit: record.commit, frameSha256: record.frame.sha256, meanDeltaE: result.meanDeltaE, maxDeltaE: result.maxDeltaE, meanLighter: result.meanLighter, lightSpread: result.lightSpread, trend }) + "\n");
   console.log(`Patches, ${view} against ${o.key ?? shown(picture.path)}: ${result.count} patches, mean distance ${result.meanDeltaE}, largest ${result.maxDeltaE} (patch ${result.worst}); the frame is ${Math.abs(result.meanLighter)} L* ${result.meanLighter >= 0 ? "lighter" : "darker"}; spread of light ${result.lightSpread.frame} in the frame, ${result.lightSpread.picture} in the picture.`);
   console.log(trend.word === "first" ? "No earlier record of this measure: this is the first." : `Against the last record (${before.made}, commit ${before.commit}): ${trend.word}${trend.word === "held" ? "" : ` by ${Math.abs(trend.change)}`}${trend.word === "rose" ? ". A rise is explained in the log" : ""}.`);
   if (!sameShape) console.log(`NOTE  the frame (${a.width}x${a.height}) and the picture (${b.width}x${b.height}) are not the same shape: the patches are the same parts of each, not the same places in the room.`);

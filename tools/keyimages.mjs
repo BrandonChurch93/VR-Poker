@@ -12,6 +12,7 @@
 // One drawing at a time. Exit 0 when every asked key was made, 1 otherwise. --plan prints the rows and draws nothing.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { checkDestination } from "./sheet.mjs";
 import { join, relative, resolve } from "node:path";
 import { UsageError, main, parse, probe, ffmpeg, safeInput, sha256Of, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
 import { keyImagePlan, keyImageLine, keyImagesLast, keptName } from "./lib/keyimages-plan.mjs";
@@ -37,7 +38,7 @@ const run = async (argv) => {
   }
   let keepIn = null;
   if (o["keep-in"]) {
-    keepIn = resolve(root, o["keep-in"]);
+    keepIn = checkDestination(resolve(root, o["keep-in"]));
     const rel = relative(root, keepIn).split("\\").join("/");
     if (!/^(out|deliver)\//.test(rel) || /^out\/work(\/|$)/.test(rel)) throw new UsageError("--keep-in is a folder under out/ (not out/work/) or deliver/: the gates read a comparison image's record there.");
   }
@@ -49,13 +50,13 @@ const run = async (argv) => {
     return 0;
   }
   const dir = o.out ? join(root, o.out) : at("out", "work", "keyimages");
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(checkDestination(dir), { recursive: true });
   if (keepIn) mkdirSync(keepIn, { recursive: true });
   const results = [];
   for (const row of rows) {
     const started = process.hrtime.bigint();
     const seconds = () => Number(process.hrtime.bigint() - started) / 1e9;
-    const still = join(dir, `${row.key}.${row.view}.s${seed}.f${frame}.png`);
+    const still = checkDestination(join(dir, `${row.key}.${row.view}.s${seed}.f${frame}.png`));
     let result;
     const drawn = node("still.mjs", ["--view", row.view, "--preset", preset, "--seed", seed, "--frame", frame, "--tier", "film", "--format", row.format, "--out", still]);
     if (drawn.status !== 0 || !existsSync(still)) result = { made: false, why: lastWords(drawn), step: "still" };
@@ -74,7 +75,7 @@ const run = async (argv) => {
   // Kept only after the last drawing, so that every still and sheet is of the tree as it stood at the start.
   for (const r of results) {
     if (keepIn && r.made) {
-      const kept = join(keepIn, keptName(r));
+      const kept = checkDestination(join(keepIn, keptName(r)));
       ffmpeg(["-i", r.sheet, "-frames:v", "1", "-q:v", "3", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact", kept]);
       const made = JSON.parse(readFileSync(`${r.sheet}.record.json`, "utf8"));
       writeJson(`${kept}.record.json`, { ...made, kept: { path: shown(kept), bytes: statSync(kept).size, sha256: sha256Of(kept), from: shown(r.sheet), fromSha256: sha256Of(r.sheet), how: "the sheet as a JPEG (ffmpeg -q:v 3), nothing else changed" }, still: { preset, seed: Number(seed), frame: Number(frame), tier: "film", format: r.format } });

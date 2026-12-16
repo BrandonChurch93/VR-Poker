@@ -8,7 +8,8 @@
 // to out/work/copies/ first and only the copy is read (the manager's call M1).
 import { copyFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { basename, extname, join, relative, resolve } from "node:path";
+import { basename, extname, join, relative } from "node:path";
+import { checkDestination, readPlan, safeInput } from "./sheet.mjs";
 import { args } from "./lib/page.mjs";
 import { root, at, config, workDir, ensureDir, mountainTime } from "./lib/paths.mjs";
 
@@ -23,13 +24,6 @@ const sizeOf = (file) => {
   const out = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", file], { encoding: "utf8" }).trim();
   const [w, h] = out.split("x").map(Number);
   return { w, h };
-};
-const safeSource = (file) => {
-  const full = resolve(file);
-  if (!full.startsWith(at("references", "approved"))) return full;
-  const copy = join(workDir("copies"), basename(full));
-  copyFileSync(full, copy);
-  return copy;
 };
 
 // Which pictures: the ones named, or the newest stills, looks and sheets.
@@ -55,17 +49,17 @@ const made = [];
 let n = 0;
 for (const p of picks) {
   n++;
-  if (!existsSync(p.file)) {
+  if (!readPlan(p.file).approved && !existsSync(p.file)) {
     console.log(`Not found, left out: ${p.file}`);
     continue;
   }
-  const source = safeSource(p.file);
+  const source = safeInput(p.file).readFrom;
   const { w, h } = sizeOf(source);
   const scale = Math.min(1, edge / Math.max(w, h));
   const tw = Math.max(2, Math.round((w * scale) / 2) * 2);
   const th = Math.max(2, Math.round((h * scale) / 2) * 2);
   const ext = extname(source).toLowerCase() === ".png" ? ".png" : ".jpg";
-  const tmp = join(workDir("status"), `picture-${n}${ext}`);
+  const tmp = checkDestination(join(workDir("status"), `picture-${n}${ext}`));
   if (scale < 1) execFileSync("ffmpeg", ["-v", "error", "-y", "-i", source, "-vf", `scale=${tw}:${th}:flags=lanczos`, ...(ext === ".jpg" ? ["-q:v", "2"] : []), tmp]);
   else copyFileSync(source, tmp);
   const size = scale < 1 ? `${tw}x${th}` : `${w}x${h}`;
@@ -74,7 +68,7 @@ for (const p of picks) {
   const what = p.what || `Status Picture ${basename(source).replace(/\.[^.]+$/, "").replace(/^still\./, "").slice(0, 60)}`;
   let name = `${project} - ${what} - ${size}${ext}`;
   for (let k = 2; existsSync(join(deliver, name)) && !readFileSync(join(deliver, name)).equals(bytes); k++) name = `${project} - ${what} ${String(k).padStart(2, "0")} - ${size}${ext}`;
-  writeFileSync(join(deliver, name), bytes);
+  writeFileSync(checkDestination(join(deliver, name)), bytes);
   made.push({ name, file: join(deliver, name), bytes: bytes.length, from: relative(root, p.file) });
 }
 
@@ -113,7 +107,7 @@ const text = [
   `Live address: ${live}`,
   `ElevenLabs credits spent: ${spent.toLocaleString("en-US")} of ${cfg.elevenlabs.cap.toLocaleString("en-US")}`,
 ].join("\n");
-writeFileSync(join(workDir("status"), "status.txt"), text + "\n");
+writeFileSync(checkDestination(join(workDir("status"), "status.txt")), text + "\n");
 console.log(made.length ? `Pictures for the status, in deliver/ (${made.length}):` : "No pictures gathered.");
 for (const m of made) console.log(`  ${m.name}  (${m.bytes.toLocaleString("en-US")} bytes, from ${m.from})`);
 console.log(previews[0] ? `Newest finished preview: deliver/${previews[0].f}` : "Newest finished preview: none yet.");

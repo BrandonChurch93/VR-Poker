@@ -3,14 +3,15 @@
 // says about a file, and the record every output carries (kit/05-ARCHITECTURE.md, The helper commands).
 // Exit codes of every command here: 0 done or pass; 2 wrong usage, with a usage line; 1 any failure or a
 // failed check, with a plain reason.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, statfsSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, statfsSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import os from "node:os";
 import { root, config, mountainTime, commit, dirty, machine, agentName, at } from "./paths.mjs";
-import { readPlan } from "../sheet.mjs";
+import { checkDestination, readPlan } from "../sheet.mjs";
+export { safeInput } from "../sheet.mjs";
 
 export class UsageError extends Error {}
 
@@ -88,29 +89,11 @@ export const main = async (metaUrl, name, usage, run) => {
   process.exit(code);
 };
 
-/**
- * An input file, read safely. A file inside references/approved/ is copied once, read-only, to
- * out/work/copies/ under the same name, and the copy's path is returned; the original is never handed on.
- */
-export const safeInput = (file, { cwd = process.cwd() } = {}) => {
-  const first = readPlan(file, { cwd });
-  if (!existsSync(first.path)) throw new Error(`Input not found: ${file}`);
-  if (!statSync(first.path).isFile()) throw new Error(`Input is not a file: ${file}`);
-  const real = readPlan(realpathSync(first.path), { cwd });
-  const plan = first.approved ? first : real.approved ? { ...real, path: first.path } : first;
-  if (plan.approved) {
-    mkdirSync(dirname(plan.readFrom), { recursive: true });
-    const part = `${plan.readFrom}.${process.pid}.part`;
-    copyFileSync(plan.path, part); // the one read-only opening of the original
-    renameSync(part, plan.readFrom);
-  }
-  return { given: file, path: plan.path, approved: plan.approved, readFrom: plan.readFrom };
-};
-
 /** Refuses a place to write that lies in a references/approved/ folder. */
 export const safeOutput = (file, { cwd = process.cwd() } = {}) => {
   const plan = readPlan(file, { cwd });
   if (plan.approved || relative(at("references", "approved"), plan.path) === "") throw new UsageError("Nothing is ever written inside references/approved/.");
+  checkDestination(plan.path);
   mkdirSync(dirname(plan.path), { recursive: true });
   return plan.path;
 };
@@ -211,6 +194,7 @@ export const recordOf = async (metaUrl, extra = {}, { browser = false } = {}) =>
   };
 };
 export const writeJson = (file, data) => {
+  checkDestination(file);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
   return file;

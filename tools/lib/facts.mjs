@@ -2,7 +2,7 @@
 // (src/core/validate.ts, ConfigFacts). Used by the build, the gate and the tests; the page gets the
 // file list from the build (vite.config.ts) and never ships the pictures themselves.
 import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { at, readJson, config, git } from "./paths.mjs";
 
@@ -13,6 +13,7 @@ export const sha256File = (path) => createHash("sha256").update(readFileSync(pat
 // Neither the local directory nor the picture contents are sent to the page.
 export const verifiedNames = (directory) => {
   const fail = () => { throw new Error("BLOCKED: the reference images are not approved."); };
+  if (!directory || resolve(directory).includes("/references/approved")) fail();
   const dir = realpathSync(directory);
   if (!/\/(out|deliver)\//.test(dir) || dir.includes("/references/approved")) fail();
   const manifest = join(dir, "MANIFEST.sha256");
@@ -30,13 +31,22 @@ export const verifiedNames = (directory) => {
   return names;
 };
 
+// A logical config path is never a filesystem input. Resolve only in the
+// checked directory, and do not grant access to unlisted files alongside it.
+export const verifiedPicture = (name) => {
+  const dir = process.env.VRPOKER_REFERENCE_COPY;
+  if (!dir) throw new Error("BLOCKED: set VRPOKER_REFERENCE_COPY to a verified copy under out/ or deliver/.");
+  if (!verifiedNames(dir).has(name)) throw new Error("BLOCKED: picture not in the verified manifest.");
+  return join(realpathSync(dir), basename(name));
+};
+
 /** The paths the config names that exist on disk, written as the config writes them. */
 export const existingFiles = (cfg = config()) => {
   const named = [...Object.values(cfg.keys).map((k) => k.file), cfg.look.file, cfg.talk.reviewSet];
   const dir = process.env.VRPOKER_REFERENCE_COPY;
   const copied = dir ? verifiedNames(dir) : null;
   return named.filter((f) => typeof f === "string" &&
-    (copied && f.startsWith("references/approved/") ? copied.has(f) : existsSync(at(f))));
+    (f.startsWith("references/approved/") ? copied?.has(f) : existsSync(at(f))));
 };
 
 const readIf = (...p) => (existsSync(at(...p)) ? readJson(...p) : undefined);
