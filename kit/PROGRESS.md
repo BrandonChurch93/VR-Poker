@@ -12,8 +12,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
-- Held notifications (quiet hours): (1) Status 535, stamped 1:16 AM MT, Dec 15, 2026: delivered in the chat at once; its notice held by the lead's call at about 1:17 AM MT, answered suppressed, Brandon's last word in the chat being 12:04 AM MT, more than an hour before. (2) Status 536, stamped 1:30 AM MT, Dec 15, 2026: delivered in the chat in the same turn; its notice held by the lead's call at about 1:31 AM MT, answered suppressed, on the same ground. The first status after 7:00 AM MT notifies once for everything on this line; the lead then clears it. Line last written after the lead's clock read of 1:31:11 AM MST.
-- Quiet-hours carry, Dec 16, 12:43 AM MT: Status 545 is in chat. Routine phone/web notices held for 543, 544 and 545; suppression confirmed for the 12:06 wake. Bundle held notices once at the first status after 7 AM MT.
+- Held notifications (quiet hours): (1) Status 535, stamped 1:16 AM MT, Dec 15, 2026: delivered in the chat at once; its notice held by the lead's call at about 1:17 AM MT, answered suppressed, Brandon's last word in the chat being 12:04 AM MT, more than an hour before. (2) Status 536, stamped 1:30 AM MT, Dec 15, 2026: delivered in the chat in the same turn; its notice held by the lead's call at about 1:31 AM MT, answered suppressed, on the same ground. The first status after 7:00 AM MT notifies once for everything on this line; the lead then clears it. Line last written after the lead's clock read of 1:31:11 AM MST. Dec 16 carry: routine notices for 543 to 546 held, 12:06 AM and 1:06 AM MT wakes confirmed suppressed. Deliver in chat as usual and notify once with the first status after 7 AM MT.
+- Quiet-hours carry, Dec 16, 1:09 AM MT: Status 546 in chat. No new decision, finished phase or stop. No change to the build authorization.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
@@ -42,6 +42,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 546, Dec 16, 2026, 1:09 AM MT. Attached Working Looks 1375 Cards in hand, 1376 Sal warns the player, 1377 Cards face down and 1378 Back to the draw at 1280x720, lamp deliberately out; Phase 2 Preview 01 One Hand With Stand-Ins is still the latest finished whole hand, 114 seconds. Dec 14 address unchanged. MEASURED in the gameplay working tree: 1,697 of 1,838 pass (92.3% of parts, not overall completion); 141 remain, Sal 25, Vince 44, Donnie 47, sound 25. The working tree includes the sound change not yet pushed. Ranking/portraits/controls 14/14. The four early pot-guard cases passed; the held fan is a separate check. Quality paused, 0 of 36 hours, 18 reserved, no score or lowest. Headset UNKNOWN. Ledger carried: 25,407 of 25,000; no purchase.
 
 - Status 545, Dec 16, 2026, 12:43 AM MT. In chat with the unchanged Dec 14 address. Attached Working Looks 1371 Second showdown, 1372 Between hands, 1373 Checking the controls and 1374 Gripping the lamp chain, each 1280x720, plus Phase 2 Preview 01 One Hand With Stand-Ins (114 s), the last finished full hand. MEASURED on the gameplay working tree: 1,695 of 1,838 pass (92.2% of parts, NOT overall completion), including all 27 hand rows. 143 remain: Sal 26, Vince 44, Donnie 47, sound 26. Controller frames are not a physical Quest. Quality paused at 0 of 36 h; no score or lowest unit assigned. Ledger 25,407 of 25,000, no new spend.
 
@@ -593,13 +595,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 12:43 AM MT
+- Tick: Dec 16, 2026, 1:09 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 228 h 14 min (open); phase 4 228 h 14 min (open); phase 5 228 h 14 min (open); phase 6 3 h 29 min (open); phase 7 3 h 29 min (open).
-- Last status: Dec 16, 2026, 12:43 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 228 h 40 min (open); phase 4 228 h 40 min (open); phase 5 228 h 40 min (open); phase 6 3 h 55 min (open); phase 7 3 h 55 min (open).
+- Last status: Dec 16, 2026, 1:09 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2578,6 +2580,15 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8287 and B8288 (same interval). Keep browser failures open on the game itself. Next the page owner tests each failing action without a game shortcut, repeatability and framed entry. Men and table next run the nine interrupted-sip timing checks against the same tick and the man actually carrying the glass.
 - B8289 and B8290 (same interval). A first night that differs because someone touched the room needs a finding, not a changed expectation. Next isolate the first different event and the second-night blackout. A throw is proven through a real pickup, hand release and impact, not by positioning a loose coin. Next gather and throw by hand, retaining the natural over-felt miss and floor drop as controls.
 - B8291 (Dec 16 about 12:44 AM MT). MEASURED: 10/10 fine and confiscation tests and 32/32 lamp, reset and last-step tests passed. The fine test uses a simulated reach and does not certify Sal's skeleton. The first test of hair passed at runtime but passed a tick as a serving gate and failed type checking. Next the lead corrects its clock and room fixtures, reruns both checks, verifies the wordless gap schedule on the joined night, then brings Sal to the real pot. Work stays on lead/gameplay, not main.
+
+- B8292 to B8300 (Dec 16, 12:43 to 1:03 AM MT, consolidated working decisions). Keep the tested shared head material and real fresh-night reset. Replay both timing modes without pinning the old event count to a changed night. Cancel a pending, no longer true lamp reply, not an exchange already being spoken (ff8e1f38b). Sal's E5.04 uses a settled pot and both hands, never a payment. MEASURED on the two early runs: 30 steps, 20 contact ticks, peak steps 46.65 and 43.89 mm; next check the held fan and both clearances, with a seek. Keep the other room and test-night results separate.
+- B8301 and B8302 (same interval). Take the grip at the blank foot of the ranking card and refreshed portrait records (c6cb36aeb), then test in the running game. Test bought and thrown objects from an actual purchase; next run each route with the corresponding actor, not just the dispatch record.
+- B8303 to B8307 (same interval). No sound for an unvoiced row, no phantom words or mouth cycle. Keep the first real overlap and the shifted story open until measured on the joined night. The next work is both reproducers and the two eligible existing recordings, F1.24 and F1.26, on their own events only. No new buys. Keep live money and left-hand card ownership independent of the warning.
+- B8308 and B8309 (same interval). Find the first difference in the paper and moving nights and the stale room reactions. Use the drawn fan for a take, not the invisible waiting place. Next resolve the last Sal miss and test moving cards through the actual hand input. A partial offer does not clear a row.
+- B8310 and B8311 (same interval). Joiner next verifies Sal's display, return of extra money and Vince's jacket with the live hand. Shop next reproves no-money and end-of-night presses, then cassette handling and the Sal card reach. Do not change a clock pin until its first divergence is known.
+- B8312 to B8314 (same interval). Stage the missed lighter, actual payment sounds and both playback tables. Next verify all sound routes without treating unavailable takes as passes. First table retains the topmost-first transfer and checks physical contact, award and recovery on the combined build. Page owner next exercises the seated signed-out browser, both grips, exit and re-entry locally, without publication.
+- B8315 to B8318 (Dec 16, 1:05 to 1:09 AM MT). The gap cannot predict a human's fold. Check both existing and starting sounds at a decision and leave precedence with speech. Preserve the pot push, prove exact paper timing with no actor, and account for the real wait in the full engine. Check the neon look for stale replies. Keep once-only lines once, measure the actual leaving tick and the refusal display. Take the rim grip independently of the register and recheck the drawn head port. STATED by hands: the Vince offer is 37 ticks normally and 33 when cut by the ante; next verify both on this tree.
+- B8319 (Dec 16, 1:09 AM MT). With less than 150 MiB free the combined compiler and checks stopped returning promptly. Ended only the lead's type check for an isolated retry. Do not count that run or the timed film check as passing. Next rerun the affected checks, align the register totals with measured rows, implement the pub-game recoveries and rebuild the existing hosted preview. No quality round or paid work.
 
 ## Calls by the manager
 
