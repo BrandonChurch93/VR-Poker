@@ -250,19 +250,28 @@ const roomSide = (x: number, z: number, r: number, under: number, half: number, 
     let moved = false;
     for (let i = 0; i < BIG.length; i++) {
       const s = BIG[i];
-      if (!(hi > s.min[1] + SIM.eps) || !(lo < s.max[1] - SIM.eps)) continue;
-      // Over its top at the piece's start it comes down ON it where its middle is over it; beside it, with its
-      // rim over the top's edge, it is put out of the side in the piece that takes it under the top.
-      if (under >= s.max[1] - SIM.eps && nx >= s.min[0] && nx <= s.max[0] && nz >= s.min[2] && nz <= s.max[2]) continue;
+      if (!(hi > s.min[1] + SIM.eps)) continue;
+      // Over its top at the piece's start it comes down ON it where its middle is over it. Beside it, with its
+      // rim over the top's edge, it is put out of the side AS IT COMES DOWN, not in the one piece that takes it
+      // under the top (MEASURED Dec 15, 2026, tests/table.throwman: a boombox let fall by the shelf's corner
+      // was moved 72 mm sideways in a tick): from two radii over the top its rim may be over the edge by half
+      // its height over the top and no more, so it goes sideways half as fast as it falls.
+      let reach = r;
+      if (under >= s.max[1] - SIM.eps) {
+        if (nx >= s.min[0] && nx <= s.max[0] && nz >= s.min[2] && nz <= s.max[2]) continue;
+        const over = lo - s.max[1];
+        if (!(dy < 0) || over >= 2 * r) continue;
+        if (over > 0) reach = r - over / 2;
+      }
       const qx = nx < s.min[0] ? s.min[0] : nx > s.max[0] ? s.max[0] : nx;
       const qz = nz < s.min[2] ? s.min[2] : nz > s.max[2] ? s.max[2] : nz;
       const ex = nx - qx;
       const ez = nz - qz;
       const d = hyp2(ex, ez);
-      if (d >= r) continue;
+      if (d >= reach) continue;
       if (d > 1e-9) {
-        nx = qx + (ex / d) * r;
-        nz = qz + (ez / d) * r;
+        nx = qx + (ex / d) * reach;
+        nz = qz + (ez / d) * reach;
       } else {
         // Its middle is in the box seen from above: out through the nearest side.
         const outs = [nx - s.min[0], s.max[0] - nx, nz - s.min[2], s.max[2] - nz];

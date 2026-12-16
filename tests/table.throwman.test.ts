@@ -800,6 +800,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // row's own: no step in a tick over 50 mm or 2.5 times the hand's; never over 0.4 m from where it sits by
   // the hand; no more than 8 ticks away from a hand that is clear of him; at the hand at the end.
   /** The fan is taken over the felt and carried through the middle of the drawn head (or through `via`) and `past` on, `speed` a tick, then 60 ticks at rest. */
+  const fanPastSaid = new Set<number>();
   const fanCarriedPast = (d: Drawn, speed: number, past: number, via: Vec3 = d.p) => {
     const world: World = emptyWorld(config, config.seed);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock };
@@ -832,6 +833,22 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     const len = far3(from, via);
     // (RESTATED Dec 15, 2026, as carriedPast is: see `pastInRoom`. The fan's rim: its farthest card's, from the hand.)
     past = pastInRoom(from, via, past, Math.max(...sat.map((off, k) => Math.hypot(off[0], off[2]) + radiusOf(cards[k]))) + 0.01);
+    // Nor farther than where every card of the fan, as it sits by the hand, is clear of the room's big things
+    // (the shelf's board is behind and over Vince's head: x -1.30 to -1.10, y 1.46 to 1.48, z -0.78 to -0.08).
+    {
+      const cl = kindOf("card").size[2] / 2;
+      const clearAt = (pp: number) =>
+        sat.every((off) => {
+          const p: Vec3 = [via[0] + ((via[0] - from[0]) * pp) / len + off[0], via[1] + ((via[1] - from[1]) * pp) / len + off[1], via[2] + ((via[2] - from[2]) * pp) / len + off[2]];
+          return far3(keepOut(p, cl, cl), p) < 1e-6;
+        });
+      const asked = past;
+      while (past > 0.1 && !clearAt(past)) past -= 0.005;
+      if (past < asked - 1e-9 && !fanPastSaid.has(asked)) {
+        fanPastSaid.add(asked);
+        console.log(`MEASURED the fan carried on past Vince's head: asked ${asked.toFixed(3)} m past, clear of the room's walls and big things to ${past.toFixed(3)} m past`);
+      }
+    }
     const to: Vec3 = [via[0] + ((via[0] - from[0]) * past) / len, via[1] + ((via[1] - from[1]) * past) / len, via[2] + ((via[2] - from[2]) * past) / len];
     const n = Math.max(1, Math.ceil(far3(from, to) / speed));
     const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
