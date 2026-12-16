@@ -72,6 +72,8 @@ export const keepThrownCash = (things: ThingsSlice, e: { readonly to: unknown; r
     if (comeBack(things, t, tick, clock, man)) {
       t.data.keptBy = man;
       t.data.keptTick = tick;
+      // The tick it leaves his hand for his pile (comeBack's): kept, so the men's arm knows it after the way is over.
+      t.data.keptLeaves = Number(t.data.pathT0);
       out.caught = t.id;
       left -= 1;
     } else t.owner = "You";
