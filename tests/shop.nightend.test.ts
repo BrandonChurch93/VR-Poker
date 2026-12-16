@@ -170,6 +170,43 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
     expect({ ...n.read(), tick: 0 }).toEqual({ ...at, tick: 0 });
   });
 
+  it("a leave on every tick round the price and through the serve, in the first night's opening talk (the lead's B8593): the price is never lost and never spent or given back twice; the card reads the game's count; nothing comes after, past the talk's end", () => {
+    // The first night's opening talk holds the first hand to about tick 2,078 (MEASURED, tests/shop.buying-fair.test.ts);
+    // the lighter pressed on 200 is taken in its gap on 242 and spent on 243. A leave is pressed on each tick from
+    // six before the taking to six after the spend (the spend asked and not yet counted is among them), in the
+    // reach, in the slide, and after the thing is down.
+    const delivered = 243 + REACH + SLIDE;
+    const leaves = [...Array.from({ length: 14 }, (_, i) => 236 + i), 260, 243 + REACH - 1, 243 + REACH, 243 + REACH + 30, delivered - 2, delivered - 1, delivered, delivered + 10];
+    const rows: string[] = [];
+    for (const leave of leaves) {
+      const n = play({ 200: "shop.buy:lighter", [leave]: LEAVE }, leave + 4);
+      const at = n.read();
+      const spends = n.seen.filter((x) => x.kind === "money_spent");
+      const left = n.seen.filter((x) => x.kind === "player_left");
+      const say = `leave pressed on ${leave}: spent ${spends.map((x) => x.tick).join(",") || "never"}, given back ${at.givenBack.map((g) => `${g.dollars} on ${g.tick} (${g.phase})`).join(",") || "nothing"}, bought [${at.bought.join(",")}], the card ${at.cardDollars}, the game ${at.gameDollars}`;
+      rows.push(say);
+      expect(left.length, say).toBe(1);
+      expect(n.end(), say).toBe(leave + 1);
+      expect(spends.length, say).toBeLessThanOrEqual(1);
+      expect(at.givenBack.length, say).toBeLessThanOrEqual(spends.length);
+      expect(at.serve, say).toBeNull();
+      expect(at.queue, say).toBe(0);
+      expect(at.cardDollars, say).toBe(at.gameDollars);
+      // the thing or the money, never both and never neither
+      const has = at.bought.length === 1;
+      expect(has ? { dollars: 190, back: 0, spends: 1, thing: ["table"] } : { dollars: 200, back: spends.length, spends: spends.length, thing: at.thing }, say).toEqual({ dollars: at.gameDollars, back: at.givenBack.length, spends: spends.length, thing: at.thing });
+      if (!has) expect(at.thing.every((where) => where === "away"), say).toBe(true);
+      // past the opening talk's end: nothing is spent, served or given back after the night
+      n.step(2_600);
+      expect({ ...n.read(), tick: 0 }, say).toEqual({ ...at, tick: 0 });
+      expect(n.seen.filter((x) => x.kind === "money_spent").length, say).toBe(spends.length);
+    }
+    console.log(`MEASURED a leave in the first night's opening talk, the lighter pressed on 200 (tests/shop.nightend.test.ts):\n${rows.join("\n")}`);
+    // both ends of the sweep are in it: a leave before the price (nothing spent) and one after the thing is down (kept)
+    expect(rows[0]).toMatch(/spent never, given back nothing, bought \[\], the card 200, the game 200/);
+    expect(rows[rows.length - 1]).toMatch(/bought \[bought\.1 lighter\], the card 190, the game 190/);
+  });
+
   it("the engine alone, the night's end given by the gate: a paid order in the reach is given back once and its stacks are the player's again; a second order not yet paid is dropped with nothing given", () => {
     const engine = createShopEngine({ config, startTick: 0, wallet: { looseStacks: 20, rolls: 0, potDollars: 0 } });
     const open = { level1TalkActive: false, salDealing: false };
