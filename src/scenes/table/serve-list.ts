@@ -120,8 +120,14 @@ const searchFirsts = (onT: readonly Thing[]) => (other: string): { at: Flat; yaw
  * round, against 9 for the rocket alone. NOT reached: hand.draw, hand.pot and hand.showdown of seed 1, where
  * a card of Donnie's row lies under the way to (0.25, 0.16) and nothing is lifted over a lying card
  * (`arcOver`); on that table no place within Sal's reach (whole centimetres, 12 turns) leaves the other one.
+ *
+ * THE LIGHTER (the lead's B9140, Dec 16, 2026; a ROUTE ON SCRATCH, not joined). MEASURED on 61dca319: the
+ * lighter on the search's own place (0.23, 0.13) leaves the six orders named here no felt place by the search;
+ * on (-0.17, 0.04), the next of its list, it leaves all sixteen one. NOT reached with it: the full room of
+ * tests/table.serve.places (lighter, glass, hairspray, beer), where the search then finds the quarters and the
+ * ball no felt place at all.
  */
-export const LEAVES: Readonly<Record<string, readonly string[]>> = { flare: ["bottle_rocket"], bottle_rocket: ["flare"] };
+export const LEAVES: Readonly<Record<string, readonly string[]>> = { flare: ["bottle_rocket"], bottle_rocket: ["flare"], lighter: ["whiskey_bottle", "peanuts", "camera", "firecrackers", "extinguisher", "clippers"] };
 const listFirsts = new Map<string, { at: Flat; yaw: number } | null>();
 const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number } | null => {
   if (!listFirsts.has(item)) {
