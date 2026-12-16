@@ -13,7 +13,7 @@ import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing, stacksMeet } from "./things";
 import { holdPointOf, startPath } from "./cards";
-import { stampTop, type MoveBy } from "./handsteps";
+import { stampGroup, stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
 import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, NO_KEYS_PLACE, inHeapRoom, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
 
@@ -353,9 +353,11 @@ const forgetPotWait = (t: Thing) => {
   delete t.data.potFrom;
   delete t.data.potThenBy;
   delete t.data.potThenKind;
+  delete t.data.potThenTo;
   delete t.data.potToX;
   delete t.data.potToZ;
   delete t.data.potToYaw;
+  delete t.data.potLand;
 };
 
 /**
@@ -380,11 +382,17 @@ const sendBackToItsPush = (t: Thing) => {
   t.data.spot = "pot";
   t.data.pile = -1;
   t.owner = null;
+  // One still on its way to the pot (`potLand`) waited as no push: it is a piece of the pot again and lies there.
+  if (t.data.potLand === true) {
+    forgetPotWait(t);
+    return;
+  }
   t.data.potSeat = t.data.potFrom;
   delete t.data.potThen;
   delete t.data.potFrom;
   delete t.data.potThenBy;
   delete t.data.potThenKind;
+  delete t.data.potThenTo;
   delete t.data.potToX;
   delete t.data.potToZ;
   delete t.data.potToYaw;
@@ -401,8 +409,15 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
   let go: Thing[] | null = null;
   let of: unknown = null;
   let held: unknown = null;
+  let landed: Thing[] | null = null;
   for (const t of things.list) {
     if (!t || !t.data || typeof t.data.potWait !== "string") continue;
+    if (t.data.potLand === true) {
+      // A piece of a pot that was pushed while it was still on its way to the heap (`potTo`): it goes on when it lies.
+      if (t.where === "away" || t.heldBy !== null) forgetPotWait(t);
+      else if (!onItsWay(t)) (landed ??= []).push(t);
+      continue;
+    }
     const then = owedOn(t);
     if ((!then && t.data.spot !== "pot") || t.where === "away" || t.heldBy !== null) {
       forgetPotWait(t);
@@ -418,6 +433,23 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
     }
     (go ??= []).push(t);
     of = seat;
+  }
+  if (landed) {
+    // From the heap to its owner's pile, the highest first, under the stamp the pot's push gave.
+    landed.sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
+    const stamped: Thing[] = [];
+    landed.forEach((t, k) => {
+      const to: Flat = [Number(t.data.potToX), Number(t.data.potToZ)];
+      const yaw = Number(t.data.potToYaw);
+      const bySeat = String(t.data.potThenBy ?? "");
+      const kind = String(t.data.potThenKind ?? "");
+      // The seat the table wrote for a stack that comes back goes on with it (handsteps.ts, `MoveBy.to`).
+      const byTo = typeof t.data.potThenTo === "string" && t.data.potThenTo ? { to: t.data.potThenTo } : {};
+      forgetPotWait(t);
+      startPath(t, to, qLying(yaw), tick, clock, { delayTicks: k * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: landed!.length, ...byTo } } : {}) });
+      if (bySeat && kind) stamped.push(t);
+    });
+    if (stamped.length > 0) stampTop(stamped);
   }
   if (!go) return;
   const pushes = go.filter((t) => !owedOn(t)).sort((a, b) => Number(a.data.potNth) - Number(b.data.potNth));
@@ -440,8 +472,9 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
     const yaw = Number(t.data.potToYaw);
     const bySeat = String(t.data.potThenBy ?? "");
     const kind = String(t.data.potThenKind ?? "");
+    const byTo = typeof t.data.potThenTo === "string" && t.data.potThenTo ? { to: t.data.potThenTo } : {};
     forgetPotWait(t);
-    startPath(t, to, qLying(yaw), tick, clock, { delayTicks: (pushes.length + k) * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: owed.length } } : {}) });
+    startPath(t, to, qLying(yaw), tick, clock, { delayTicks: (pushes.length + k) * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: owed.length, ...byTo } } : {}) });
     if (bySeat && kind) stamped.push(t);
   });
   if (stamped.length > 0) stampTop(stamped);
@@ -500,7 +533,16 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
       if (g.where === "table" && g.data.path !== true) lows.push(footprintOf(g));
       continue;
     }
-    const ofPot = isMoney(g) && moneySpotOf(g) === "pot";
+    // A STACK THAT WAITS ON ITS PAYER'S PILE IS NO PIECE OF THE HEAP (the lead's B8375, Dec 16, 2026). It is the pot's
+    // by count from the tick of the payment (`potWait`), and it is on the top up's way to his pile or lies there:
+    // read as a piece of the heap on its way it held his pile's place as a heap place, and where no felt of the
+    // heap's room was free the next payment was sent squarely on it. MEASURED before (tests/table.pilesapart,
+    // night.first seed 9, tick 114538): Donnie's raise of 4 went to Sal's piles, onto the four of Sal's call that
+    // waited, and stood 12 to 18 mm in the air when those left; tests/table.topupearly, Vince and Sal paying 33
+    // while Donnie's four wait: 22 sent to Donnie's piles. One that lands in the heap for its new owner
+    // (`potLand`) holds its place there as a piece of the heap does.
+    const waits = typeof g.data.potWait === "string" && g.data.potLand !== true;
+    const ofPot = !waits && isMoney(g) && (moneySpotOf(g) === "pot" || g.data.potLand === true);
     // on its way (in the air or on the felt): a piece of the heap holds the place it goes to
     if (g.data.path === true) {
       if (ofPot && Number.isFinite(Number(g.data.toX)) && Number.isFinite(Number(g.data.toZ))) {
@@ -662,7 +704,7 @@ export const lateForTheHeap = (things: ThingsSlice, t: Thing): number => {
   if (!Number.isFinite(end)) return 0;
   let late = 0;
   for (const g of things.list) {
-    if (!g || g === t || g.kind !== "stack" || g.data.path !== true || g.data.spot !== "pot" || g.heldBy !== null) continue;
+    if (!g || g === t || g.kind !== "stack" || g.data.path !== true || g.data.spot !== "pot" || g.heldBy !== null || typeof g.data.potWait === "string") continue;
     const gEnd = Number(g.data.pathT0) + Number(g.data.pathFly) + Number(g.data.pathSlide);
     if (!Number.isFinite(gEnd) || gEnd < end - late) continue;
     if (!stacksMeet(Number(t.data.toX), Number(t.data.toZ), Number(t.data.toYaw), Number(g.data.toX), Number(g.data.toZ), Number(g.data.toYaw))) continue;
@@ -697,6 +739,12 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
   for (const t of moneyOf(things, seat)) {
     if (left <= 0) break;
     if (t.where !== "table" || t.heldBy !== null || !isPastTheLine([t.p[0], t.p[2]])) continue;
+    // A stack of his that is going back to him (the extra of an earlier move, a return: stamped take_back and not
+    // landed) does not lie there: it waits for the dealer's hand or rides under it, and is no part of a new push
+    // (the lead's B8550). MEASURED before, tests/table.extraspend, a made step on seed 1: his roll laid past the
+    // line beside an extra of three still on its way and the table told to take its worth, 5: it took two stacks
+    // of the extra (2 of 5) and left the roll his, past the line.
+    if (t.data.path === true && t.data.mvKind === "take_back") continue;
     if (stacksWorth(t) > left) continue;
     t.data.spot = "pot";
     t.data.pile = -1;
@@ -717,13 +765,16 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
  * his loose stacks, no roll broken) is still his whole and still lies past the line: it goes back whole
  * (MEASURED before, seed 1, after the draw: the roll lay past his line 300 ticks on and for the rest of the hand).
  */
-export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
+export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind" | "to">): number => {
   let left = stacks;
   let n = 0;
   const went: Thing[] = [];
   const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
   const lying = moneyOf(things, seat)
-    .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]))
+    // Not one that is going back already (as `takeWhereItLies`): it keeps its stamp and its dealer's gesture.
+    // MEASURED before, tests/table.extraspend, a made step: one more stack laid there and one sent back: a stack of
+    // the first extra was stamped again and the stack laid stayed past the line.
+    .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]) && !(t.data.path === true && t.data.mvKind === "take_back"))
     .sort((a, b) => stacksWorth(b) - stacksWorth(a) || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
   const send = (t: Thing): void => {
     const worth = stacksWorth(t);
@@ -762,7 +813,7 @@ export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
 };
 
 /** `stacks` worth of the pot goes to a seat's piles (the pot pushed to the winner, or stacks slid back). */
-export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
+export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind" | "to">): number => {
   let left = stacks;
   let n = 0;
   // The stamp's count is of the pieces that go, known only when all are chosen: written after the loop.
@@ -772,10 +823,40 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   // Rolls first while they fit, then stacks from the heap's top down (`fromTheTop`): none is taken from under one that stays.
   // A stack that still waits for its payer's top up (`potWait`) is no piece of the heap yet: it is taken after the heap's.
   const waiting = (t: Readonly<Thing>): number => (typeof t.data.potWait === "string" ? 1 : 0);
-  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || waiting(a) - waiting(b) || fromTheTop(a, b) || (a.id < b.id ? -1 : 1));
+  // A PAYMENT STILL IN THE AIR IS NOT SENT ON FROM THE AIR (the lead's B8369, Dec 16, 2026; B8304: "no missing or
+  // doubled payment on early pot push"). A stack on its way to the heap (a man's payment the pot's push overtakes)
+  // was taken like a piece that lies and sent to the winner from where it was on that tick. MEASURED before
+  // (tests/table.topupearly on the lead's 3f8f95a736, night.first seed 1987, the pot pushed to Vince 104 ticks
+  // after Donnie's top up, 19 ticks after his call of 4 left his pile): four stacks stamped "pot" from y 0.873,
+  // 0.813, 0.797 and 0.797, 57 to 133 mm over the felt. Not reached in that night as played.
+  // Now: it is taken after the pieces that lie; it is the winner's by count on this tick as before (its owner, its
+  // spot, a pile of his), it goes its way to the heap to the end, and on the first tick it lies it goes on to his
+  // pile under this push's stamp (`potLand`; `stepPotWaits`).
+  const flying = (t: Readonly<Thing>): number => (t.kind === "stack" && !waiting(t) && t.data.path === true ? 1 : 0);
+  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || waiting(a) - waiting(b) || flying(a) - flying(b) || fromTheTop(a, b) || (a.id < b.id ? -1 : 1));
   for (const t of pot) {
     const worth = stacksWorth(t);
     if (worth > left) continue;
+    if (flying(t)) {
+      const pile = nextPile(things, seat);
+      t.data.spot = "pile";
+      t.owner = seat;
+      t.data.pile = pile;
+      const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
+      t.data.potWait = "";
+      t.data.potLand = true;
+      t.data.potThen = seat;
+      t.data.potThenBy = by ? by.seat : "";
+      t.data.potThenKind = by ? by.kind : "";
+      if (by && typeof by.to === "string") t.data.potThenTo = by.to;
+      t.data.potToX = spot.at[0];
+      t.data.potToZ = spot.at[1];
+      t.data.potToYaw = spot.yaw;
+      n++;
+      left -= worth;
+      if (left <= 0) break;
+      continue;
+    }
     if (waiting(t)) {
       // His by count on this tick, and it stays on the top up's way (see `owedOn`); it goes on when the top up is over.
       const payer = t.data.potSeat as SeatName;
@@ -794,6 +875,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
         t.data.potFrom = payer;
         t.data.potThenBy = by ? by.seat : "";
         t.data.potThenKind = by ? by.kind : "";
+        if (by && typeof by.to === "string") t.data.potThenTo = by.to;
         t.data.potToX = spot.at[0];
         t.data.potToZ = spot.at[1];
         t.data.potToYaw = spot.yaw;
@@ -827,8 +909,21 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   // above; only the order of going is by height. With a hand's steps that do not come earlier for a later
   // piece, no stack then stands drawn in the air over a gap (the lead's B844, 2).
   const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
-  byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
+  // A POT SHARED IS TAKEN FROM ITS TOP DOWN ACROSS ITS WINNERS (the lead's B8406, Dec 16, 2026: "all-pot splitting
+  // faults"; B8313: "no pulling from underneath"). The table is told a shared pot one winner after another on one
+  // tick (index.ts, pot_pushed); each winner's pieces went from that tick on, three ticks apart, so the second
+  // winner's, which lie under the first's, left with them. MEASURED before (tests/table.potsplit, night.first seed
+  // 1987, the third pot of 33 said as shared by two, no man's body): stack.You.6 left y 0.773 on +3 from under
+  // stack.You.7, the first winner's, whose way began 39 ticks later; two such in a share of two, four of three.
+  // Now a winner's pieces follow the last piece the same hand sent by the same kind of move on this tick. Whose each
+  // piece is, the count and the tick it is his are as before; one winner alone is as before to the tick.
+  let after = 0;
+  if (by) for (const t of things.list) if (t && (t.kind === "stack" || t.kind === "roll") && t.data.path === true && t.data.mvSeat === by.seat && t.data.mvKind === by.kind && Number(t.data.mvFirst) === tick) after = Math.max(after, Number(t.data.pathT0) - tick + 3);
+  byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: after + k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
+  // A return of more than one: each stack carries where all of them lay, for the one hand that takes them (B8528).
+  // More than the dealer's hand takes at once (BACK_CARRY_MOST): carries, each its own group and its own landing.
+  if (by?.kind === "take_back" && typeof by.to === "string") stampGroup(went, (t) => sends.find((s) => s.t === t)?.to, stacksWorth);
   return stacks - left;
 };

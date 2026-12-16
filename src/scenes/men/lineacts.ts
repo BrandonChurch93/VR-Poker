@@ -4,6 +4,9 @@ import type { Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
 import type { Frame } from "../sal/puppet/pose";
 import { capPointOf } from "../table/beer";
+import { gestureAt } from "./gesture";
+import { alreadyAnswered, directsEyes } from "./physicals";
+import { config } from "../../core/config";
 
 type Focus = ManName | "You" | "cards" | "study-glass" | "peanut" | "your-hand" | "your-chair" | "mustache" | "show-left" | "show-right" | "beer-cap";
 
@@ -47,12 +50,33 @@ const stuckCap = (w: Readonly<World>) => w.things.list.find(t =>
   typeof t.data.struggledTick !== "number" && !t.data.openerTicks);
 
 /** Some looks begin with a physical change, even if somebody else has the floor. */
-export function reactionLook(world: Readonly<World>, me: ManName, tick: number): Focus | null {
+export function reactionLook(world: Readonly<World>, me: ManName, tick: number, k = config.clock.tickHz / config.clock.puppetStepHz): Focus | null {
+  const s = world.men[me];
+  // Donnie keeps the fan raised. The turn that carries his left hand
+  // belongs to the grab, not to the later (possibly absent) warning.
+  if (s.gesture?.event === "hands.grab.cards.donnie" && !s.gesture.done) return "You";
+  if (s.gesture?.event && !s.gesture.done && directsEyes(s.gesture.id)) {
+    // The words can be missing, cut short, or several seconds late. The
+    // look still follows the object on the clock that first received it.
+    const act = gestureAt(s, tick, k);
+    if (act) return lineLookOf(act.id, act.step, act.rise + act.hold + act.fall);
+    if (s.gesture.id === "H1.14") return "cards";
+  }
   if (me === "Vince" && world.things.peanutActs?.some(a => a.man === me)) return "cards";
   if (me === "Vince" && stuckCap(world)) return "beer-cap";
   const lamp = world.room.lamp;
   if (me === "Sal" && lamp.on && lamp.pulls === 2 && tick >= lamp.changedAt && tick < lamp.changedAt + 120) return "Donnie";
   return null;
+}
+
+/** The voice might catch up after the reply has finished. Don't have
+ * Vince look down a second time to find a hand that has long since left. */
+export function spokenLook(s: World["men"][ManName], id: string, elapsed: number, duration: number, cue?: number): Focus | null {
+  if (directsEyes(id) && alreadyAnswered(s, id, cue)) {
+    if (id === "H1.14") return "cards";
+    return id === "H1.08" ? "You" : null;
+  }
+  return lineLookOf(id, elapsed, duration);
 }
 
 /** The silent half of the look before Sal answers Donnie. Don't take a speaking man's eyes. */

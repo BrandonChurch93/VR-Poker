@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node tools/phase6takes.mjs [--shot NAME|all] [--seed N] [--out DIR] [--check-sound]
+// node tools/phase6takes.mjs [--shot NAME|all] [--seed N] [--out DIR] [--check-sound] [--no-lean]
 //
 // Phase 6 real player-hand take generator (B8236).
 // Generates standard `vr-poker-world-take` files for the Phase 6 shot list (kit/08-BUILD-ORDER.md, Phase 6;
@@ -14,10 +14,11 @@ import { join } from "node:path";
 import { UsageError, main, parse, whole, sha256, shown, recordOf, writeJson } from "./lib/cli.mjs";
 import { workDir } from "./lib/paths.mjs";
 import { fromSrc } from "./lib/src.mjs";
+import { HANDWORK, handwork } from "./lib/handwork.mjs";
 import { mixTake, roadsOf } from "./mix.mjs";
 
 export const USAGE =
-  "Usage: node tools/phase6takes.mjs [--shot menu-in-hand|quarters-bought|extinguisher-sal|hairspray-vince|flare-strike|all] [--seed N] [--out DIR] [--check-sound]";
+  "Usage: node tools/phase6takes.mjs [--shot menu-in-hand|quarters-bought|extinguisher-sal|hairspray-vince|flare-strike|all] [--seed N] [--out DIR] [--check-sound] [--no-lean]";
 
 export const PHASE6_SHOTS = {
   "menu-in-hand": {
@@ -76,7 +77,8 @@ export const PHASE6_SHOTS = {
       { do: "rest", hand: "right" },
     ],
     item: "extinguisher",
-    use: { targetMan: "Sal", hand: "left", expectEventPrefix: "use.extinguisher.", expectMark: "frostUntil" },
+    // Two closings of the index finger: the first pulls the pin, the second squeezes; the opening is the release.
+    use: { targetMan: "Sal", hand: "right", expectEvent: "use.extinguisher.blast.sal", expectMark: "frostUntil", closings: [[0, 12], [32, 75]] },
     tailSeconds: 9,
   },
   "hairspray-vince": {
@@ -95,11 +97,11 @@ export const PHASE6_SHOTS = {
       { do: "rest", hand: "right" },
     ],
     item: "hairspray",
-    use: { targetMan: "Vince", hand: "left", expectEventPrefix: "use.hairspray.", expectMark: null },
+    use: { targetMan: "Vince", hand: "left", expectEvent: "use.hairspray.spray.vince", expectMark: "wetUntil", closings: [[0, 30]] },
     tailSeconds: 9,
   },
   "flare-strike": {
-    what: "Right index buys a road flare on the card; Sal slides it over; left hand grabs it and strikes it.",
+    what: "Right index buys a road flare on the card; Sal slides it over; the right hand takes it, holds it within the arm's reach and strikes it.",
     buySteps: [
       { do: "wait", seconds: 0.4 },
       { do: "tap", press: "shop.card.pick", hand: "right" },
@@ -114,7 +116,8 @@ export const PHASE6_SHOTS = {
       { do: "rest", hand: "right" },
     ],
     item: "flare",
-    use: { targetMan: "Vince", hand: "left", expectEventPrefix: "use.flare.", expectMark: null },
+    // A strike names no man: the hand that is nearer the served thing takes it and works it where the arm reaches.
+    use: { targetMan: null, hand: "right", expectEvent: "use.flare.strike", expectMark: null, closings: [[0, 15]] },
     tailSeconds: 9,
   },
 };
@@ -124,19 +127,26 @@ const DISTURBING = [
   "out_of_money", "player_all_in", "roll_broken", "hand_shown", "thing_done",
 ];
 
-const shortOfFace = (world, man, tablePort) => {
-  const eyes = tablePort.layout(world).menEyes[man];
-  const head = world.hands.head.p;
-  const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]) || 1;
-  return [
-    eyes[0] + ((head[0] - eyes[0]) * 0.25) / d,
-    eyes[1] + 0.05,
-    eyes[2] + ((head[2] - eyes[2]) * 0.25) / d,
-  ];
+/**
+ * WHERE A HELD THING IS WORKED (the lead's B8376 and B8381, Dec 16, 2026). Before, the wrist was sent to 0.25 m
+ * short of the man's face: 1.51 m from the eyes, and the sleeve stood loose across the table (MEASURED on the take
+ * of 45b004e75). Now the wrist stays within the two bones of the arm (SLEEVE.upperArmM + forearmM, 0.56 m) of its
+ * shoulder over the seat, the eyes do not move, and a thing with a nozzle is turned by the wrist until the shop's
+ * own nozzle line (src/shop/stream.ts, where a tree has it) is on the middle of the man's head as drawn. Nothing is
+ * pressed and nothing is said to the shop: the index finger closes and the game hears it or does not.
+ */
+export const REACH = {
+  // the working place, the turn and the carry: tools/lib/handwork.mjs, shared with tools/phase7take.mjs
+  ...HANDWORK,
+  /** After the thing's work has gone by (the mark lapsed, the flare out), the take runs this many seconds more. */
+  afterSeconds: 1.5,
+  /** The longest a take runs after the work to see it go by, seconds. */
+  recoveryMostSeconds: 45,
 };
 
+
 /** Builds one Phase 6 real player-hand take and returns { take, text, measures }. */
-export const buildPhase6Take = async (shotName, { seed = null, checkSound = false } = {}) => {
+export const buildPhase6Take = async (shotName, { seed = null, checkSound = false, lean = true } = {}) => {
   const spec = PHASE6_SHOTS[shotName];
   if (!spec) throw new UsageError(`Unknown shot ${shotName}. Valid shots: ${Object.keys(PHASE6_SHOTS).join(", ")}.`);
 
@@ -145,7 +155,17 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
   const { cardHands } = await fromSrc("shop", "cardhands.ts");
   const { scriptedHands } = await fromSrc("hands/sources", "scripted.ts");
   const { tablePort } = await fromSrc("hands", "table-port.ts");
-  const { qAxis, qMul, rot } = await fromSrc("hands", "math.ts");
+  const { HEAD_REACH_M } = await fromSrc("shop", "hears.ts");
+  // THE LEAN, THE REACH OF BOTH ARMS, THE AIM (tools/lib/handwork.mjs). The lean is the game's own rule and numbers
+  // (src/hands/reach.ts: "a player reaches that far by leaning"; the lead's B8393: the normal way a take is
+  // recorded): the body goes after the hand that is farther out, REACH.leanMostM at the most, the head following by
+  // REACH.headFollow a tick. A page that draws the take takes the shoulders from the take's own head
+  // (src/capture/takebody.ts). With --no-lean (the negative case, kept on purpose) the head stays over the seat and
+  // every wrist past the arm is a fault.
+  const hw = await handwork({ lean });
+  const { armM, stream, leaned } = hw;
+  const meter = hw.meter();
+  const reach = meter.reach;
 
   const useSeed = seed ?? config.seed;
   const clock = clockNumbers(config);
@@ -163,35 +183,31 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
 
   let mode = "card"; // "card" -> "script"
   let n = 0;
-  let lead = null;
-
+  /**
+   * The wrist the tool leads itself, from the tick the grip is settled to the take's end: rows { k, p, q | aim,
+   * pinch } by ticks from `from`. Between two rows the place and the turn go smoothly; `pinch` (0 or 1) is the
+   * index finger from its row on; `aim` names a man: the turn is then reckoned on every tick from the world.
+   */
+  let own = null;
+  let lastIn = null;
   const compositeSource = {
     name: "scripted",
     gripBlend: 1,
     at(tick, w) {
+      const inputs = mode === "card" ? cardSrc.at(tick, w) : scriptSrc.at(tick, w);
       if (mode === "card") {
         n += 1;
-        return cardSrc.at(tick, w);
+        return leaned(inputs, w);
       }
-      const inputs = scriptSrc.at(tick, w);
-      if (lead && n >= lead.from && n < lead.from + 2 * lead.ticks + lead.hold) {
-        const k = n - lead.from;
-        const u = k < lead.ticks ? (k + 1) / lead.ticks : k < lead.ticks + lead.hold ? 1 : 1 - (k - lead.ticks - lead.hold + 1) / lead.ticks;
-        const hand = inputs.hands[lead.side];
-        const p = hand.wrist.p;
-        let q = hand.wrist.q;
-        if (lead.work && k >= lead.ticks && k < lead.ticks + lead.hold) {
-          const h = (k - lead.ticks) / lead.hold;
-          if (h < 2 / 3) hand.pinch = Math.floor(h * 6) % 2 === 1 ? 1 : 0;
-          else q = qMul(q, qAxis(rot(q, [0, 0, -1]), (2 * Math.PI) / 3));
-        }
-        hand.wrist = {
-          p: [p[0] + (lead.to[0] - p[0]) * u, p[1] + (lead.to[1] - p[1]) * u, p[2] + (lead.to[2] - p[2]) * u],
-          q,
-        };
+      lastIn = { left: { p: [...inputs.hands.left.wrist.p], q: [...inputs.hands.left.wrist.q] }, right: { p: [...inputs.hands.right.wrist.p], q: [...inputs.hands.right.wrist.q] } };
+      if (own) {
+        const pose = hw.poseOf(w, own, n - own.from);
+        const hand = inputs.hands[own.side];
+        hand.wrist = { p: pose.p, q: pose.q };
+        hand.pinch = pose.pinch;
       }
       n += 1;
-      return inputs;
+      return leaned(inputs, w);
     },
   };
   night.setSource(compositeSource);
@@ -200,7 +216,9 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
   const last = {};
   const soundCount = [];
   const disturbances = [];
+  /** Both arms on every tick (the meter of tools/lib/handwork.mjs); the wrist the tool leads counts from the tick it has come in from the grip (the served thing lies past the arm: Sal's serve, not the tool's). */
   const write = (t) => {
+    meter.read(world, t, own && n > own.from + REACH.carryTicks ? own.side : null);
     for (const s of TAKE_SLICES) {
       const text = JSON.stringify(world[s]);
       if (text !== last[s]) {
@@ -248,41 +266,76 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
     }
   }
 
-  // Phase 2: If this shot uses the served item, switch to real scriptedHands: grab it, aim at target man, and work it.
+  // Phase 2: the served thing is taken by the made-up player's own take (src/hands/sources/scripted.ts), and from
+  // the tick its grip is settled the tool leads that wrist itself: to a place within the arm, the nozzle turned on
+  // the man where the thing has one, the index finger closed and opened, and back to a place where it is kept in
+  // the hand to the take's end. It never goes back to the pose the made-up player holds a taken thing at (for the
+  // extinguisher over 0.9 m from the shoulder and above the eyes: MEASURED Dec 16, 2026).
   let heldTicks = 0;
+  let heldFromTick = null;
+  let notHeldTicks = 0;
   let useTriggeredTick = null;
+  let recoveredTick = null;
+  const work = { place: null, kept: null, turnDeg: null, closings: [], lowestOverFeltMm: null, lowestOverFeltTick: null, lowestByShapeMm: null, lowestByShapeTick: null };
+  const side = spec.use?.hand ?? null;
+  const man = spec.use?.targetMan ?? null;
+  const heldNow = () => side !== null && world.hands[side].holds === boughtThingId;
+  const stepHeld = () => {
+    stepOne();
+    if (heldFromTick === null) return;
+    if (heldNow()) heldTicks += 1;
+    else notHeldTicks += 1;
+    const over = hw.overFelt(world, side, boughtThingId);
+    if (over !== null && (work.lowestOverFeltMm === null || over.ball < work.lowestOverFeltMm)) {
+      work.lowestOverFeltMm = over.ball;
+      work.lowestOverFeltTick = t;
+    }
+    if (over !== null && (work.lowestByShapeMm === null || over.shape < work.lowestByShapeMm)) {
+      work.lowestByShapeMm = over.shape;
+      work.lowestByShapeTick = t;
+    }
+    if (useTriggeredTick === null && set.shop.dispatchedEvents().slice(eventsBefore).some((d) => d.event === spec.use.expectEvent)) useTriggeredTick = t;
+  };
   if (spec.use && boughtThingId !== null) {
     mode = "script";
     // Let hand settle briefly, then take the served item.
     for (let i = 0; i < 30; i++) stepOne();
-    scriptSrc.add([{ do: "take", hand: spec.use.hand, thing: boughtThingId }]);
-    for (let i = 0; i < 150; i++) {
-      stepOne();
-      if (world.hands[spec.use.hand].holds === boughtThingId) heldTicks += 1;
-    }
-    const targetPos = shortOfFace(world, spec.use.targetMan, tablePort);
-    lead = { side: spec.use.hand, from: n, ticks: 40, hold: 90, to: targetPos, work: true };
-    for (let i = 0; i < 240; i++) {
-      stepOne();
-      if (world.hands[spec.use.hand].holds === boughtThingId) heldTicks += 1;
-      if (useTriggeredTick === null) {
-        const evs = set.shop.dispatchedEvents().slice(eventsBefore).map((d) => d.event);
-        const hitEvent = evs.some((e) => e.startsWith(spec.use.expectEventPrefix));
-        const hitState = (spec.item === "flare" && world.shop.flare !== null) ||
-          (spec.item === "extinguisher" && world.shop.blast !== null);
-        if (hitEvent || hitState) useTriggeredTick = t;
+    scriptSrc.add([{ do: "take", hand: side, thing: boughtThingId }]);
+    for (let i = 0; i < 300 && !(heldNow() && world.hands[side].gripBlend >= 1); i++) stepOne();
+    if (heldNow()) {
+      heldFromTick = t;
+      const plan = hw.workPlan(world, { side, man, thingId: boughtThingId, from: lastIn[side], closings: spec.use.closings });
+      work.place = plan.place;
+      work.kept = plan.kept;
+      work.turnDeg = plan.turnDeg;
+      own = { ...plan, from: n };
+      // the eyes go to the man the thing is aimed at, and stay on him to the take's end (his mark and its going)
+      if (man) hw.lookAt(man);
+      const closeAt = new Set(plan.closeAt.map((k) => own.from + k));
+      for (let i = 0; i < plan.ticks; i++) {
+        // what the nozzle is on, read on the tick before the index finger closes (the engine reads the same pose)
+        if (closeAt.has(n)) work.closings.push(hw.closingRead(world, { side, man, item: spec.item, t: t + 1 }));
+        stepHeld();
       }
     }
-    lead = null;
   }
 
-  // Phase 3: Tail for the men's voiced answers & captions to play out.
+  // Phase 3: the take runs until the work has gone by (the man's mark lapsed, the flare out and its smoke
+  // cleared), then a little more, and never less than the tail the men's spoken answers need.
   const tailTicks = Math.round(spec.tailSeconds * hz);
-  for (let i = 0; i < tailTicks; i++) stepOne();
+  const workedStill = () =>
+    (man && spec.use.expectMark ? world.shop.marks?.[man]?.[spec.use.expectMark] != null : false) || (spec.item === "flare" && world.shop.flare != null);
+  const tailFrom = t;
+  if (spec.use && useTriggeredTick !== null) {
+    for (let i = 0; i < Math.round(REACH.recoveryMostSeconds * hz) && workedStill(); i++) stepHeld();
+    if (!workedStill()) recoveredTick = t;
+    for (let i = 0; i < Math.round(REACH.afterSeconds * hz); i++) stepHeld();
+  }
+  while (t - tailFrom < tailTicks) stepHeld();
 
   // Pad to a whole number of capture frames.
   const tpf = clock.tickHz / clock.captureFps;
-  while (t % tpf !== 0) stepOne();
+  while (t % tpf !== 0) stepHeld();
 
   const events = set.shop.dispatchedEvents().slice(eventsBefore).map((d) => d.event);
   const marksSnapshot = JSON.parse(JSON.stringify(world.shop.marks));
@@ -333,13 +386,33 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
   if (boughtThingId === null) faults.push(`item ${spec.item} was not served onto the felt`);
   if (slices.hands.length < 100) faults.push(`only ${slices.hands.length} hand slice changes; expected real player-hand motion`);
   if (spec.use) {
-    if (heldTicks < 30) faults.push(`left hand held ${spec.item} for only ${heldTicks} ticks`);
-    const hitEvent = events.some((e) => e.startsWith(spec.use.expectEventPrefix));
-    const hitState = (spec.item === "flare" && world.shop.flare !== null) ||
-      (spec.item === "extinguisher" && (world.shop.blast !== null || maxMarkUntil !== null));
-    if (!hitEvent && !hitState) faults.push(`real hand use of ${spec.item} did not trigger ${spec.use.expectEventPrefix}*`);
-    if (spec.use.expectMark && maxMarkUntil === null) faults.push(`expected ${spec.use.targetMan}.${spec.use.expectMark} to be set`);
+    if (heldFromTick === null) faults.push(`the ${side} hand never held ${spec.item} settled in its grip`);
+    // HANDHELD THROUGHOUT: from the settled grip to the take's last tick the hand holds it on every tick.
+    if (notHeldTicks > 0) faults.push(`${spec.item} left the ${side} hand for ${notHeldTicks} ticks after the grip was settled`);
+    // THE EXACT EVENT, and the man's mark where the thing leaves one. No other event of the thing stands in for it.
+    if (!events.includes(spec.use.expectEvent)) {
+      const c = work.closings[work.closings.length - 1];
+      const why = !man
+        ? ""
+        : stream
+          ? ` (the shop's nozzle line named ${c?.named ?? "nobody"}; on ${man} it was ${c?.nozzle ? `${c.nozzle.offDeg} degrees off at ${c.nozzle.alongM} m, inside: ${c.nozzle.inside}` : "not read"})`
+          : ` (this tree has no src/shop/stream.ts: the game hears ${man} only with the thing within ${HEAD_REACH_M} m of the middle of his head, and from the arm's reach it came to ${c?.thingToHeadM ?? "?"} m)`;
+      faults.push(`the hand's work of ${spec.item} did not raise ${spec.use.expectEvent}${why}`);
+    }
+    if (spec.use.expectMark && maxMarkUntil === null) faults.push(`${man}.${spec.use.expectMark} was never set`);
+    if (useTriggeredTick !== null && recoveredTick === null) faults.push(`the work of ${spec.item} had not gone by ${REACH.recoveryMostSeconds} s after it`);
+    // IN REACH: the wrist the tool leads stays within the arm's two bones of its shoulder, and the eyes stay over the seat.
+    if (reach.ownMostM > armM) faults.push(`the led wrist stood ${reach.ownMostM.toFixed(3)} m from its shoulder at tick ${reach.ownTick}: the arm is ${armM} m`);
+    for (const c of work.closings) if (c.eyesOffDeg != null && c.eyesOffDeg > HANDWORK.eyesOffMostDeg) faults.push(`the finger closed at tick ${c.tick} with the eyes ${c.eyesOffDeg} degrees off ${man}'s head: over ${HANDWORK.eyesOffMostDeg}, he is not in the middle of the picture`);
+    for (const c of work.closings) if (c.leanM > 0.005) faults.push(`the finger closed at tick ${c.tick} with the head ${c.leanM} m off its place over the seat`);
+    if (work.turnDeg !== null && work.turnDeg > REACH.turnMostDeg) faults.push(`the aim turns the wrist ${work.turnDeg} degrees from the pose of its take: over ${REACH.turnMostDeg}`);
+    // by its own round body at the turn it has on that tick (the ball of its largest half size is kept beside it as a measure: a body's rim reaches past that ball)
+    if (work.lowestByShapeMm !== null && work.lowestByShapeMm < 0) faults.push(`the held ${spec.item} stood ${-work.lowestByShapeMm} mm into the felt at tick ${work.lowestByShapeTick} (its round body at the turn it had)`);
   }
+
+  // BOTH ARMS, EVERY TICK: the buy on the card and the take of the served thing are the made-up player's own
+  // reaches, and they count as the tool's do.
+  faults.push(...meter.faults());
 
   const measures = {
     shot: shotName,
@@ -352,8 +425,16 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
     servedTick,
     boughtThingId,
     heldTicks,
+    heldFromTick,
+    notHeldTicks,
     useTriggeredTick,
+    recoveredTick,
     maxMarkUntil,
+    aimedNozzle: stream !== null,
+    usedHand: side,
+    targetMan: man,
+    work,
+    reach: meter.measures(),
     handSliceChanges: slices.hands.length,
     thingsSliceChanges: slices.things.length,
     linesSaid: world.talk.said - saidBefore,
@@ -364,11 +445,12 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
     soundCheck,
     faults,
   };
+  hw.restore();
   return { take, text, measures };
 };
 
 export const run = async (argv) => {
-  const o = parse(argv, { valued: ["shot", "seed", "out"], switches: ["check-sound"] });
+  const o = parse(argv, { valued: ["shot", "seed", "out"], switches: ["check-sound", "no-lean"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
   const { config } = await fromSrc("core", "config.ts");
   const seed = o.seed === undefined ? config.seed : whole(o.seed, "seed");
@@ -381,7 +463,7 @@ export const run = async (argv) => {
   let failed = 0;
 
   for (const s of shots) {
-    const { text, measures } = await buildPhase6Take(s, { seed, checkSound: !!o["check-sound"] });
+    const { text, measures } = await buildPhase6Take(s, { seed, checkSound: !!o["check-sound"], lean: !o["no-lean"] });
     const file = join(outDir, `phase6.${s}.s${seed}.take.json`);
     writeFileSync(file, text);
     const takeSha256 = sha256(text);
@@ -391,7 +473,9 @@ export const run = async (argv) => {
     console.log(
       `${status} phase6.${s}: ${measures.seconds}s (${measures.ticks} ticks), handMoves=${measures.handSliceChanges}, ` +
       `boughtTick=${measures.boughtTick}, servedTick=${measures.servedTick}, heldTicks=${measures.heldTicks}, ` +
-      `useTick=${measures.useTriggeredTick}, lines=${measures.linesSaid}, events=[${measures.events.join(", ")}]` +
+      `useTick=${measures.useTriggeredTick}, goneByTick=${measures.recoveredTick}, lines=${measures.linesSaid}, events=[${measures.events.join(", ")}]` +
+      `, reach of the arm ${measures.reach.armM} m: led wrist ${measures.reach.ledMostM} m; left ${measures.reach.left.mostM} m (tick ${measures.reach.left.tick}, ${measures.reach.left.ticksPastArm} ticks past the arm), ` +
+      `right ${measures.reach.right.mostM} m (tick ${measures.reach.right.tick}, ${measures.reach.right.ticksPastArm} ticks past); eyes moved ${measures.reach.eyesMovedM} m` +
       (measures.soundCheck ? `, shippedSound=${measures.soundCheck.used}/${measures.soundCheck.used + measures.soundCheck.missing} (${measures.soundCheck.lufs} LUFS)` : "") +
       ` -> ${shown(file)} (${takeSha256.slice(0, 12)})`,
     );

@@ -102,12 +102,28 @@ describe("hands that belong to an object or to a spoken line", () => {
     expect(s.gesture?.since).toBeUndefined();
     s.action = "idle";
     stepGesture(w, "Vince", 340, k);
-    expect(gestureAt(s, 340, k)?.share).toBe(0);
+    const atRest = gestureAt(s, 340, k)!;
+    expect(atRest.share).toBe(0);
     expect(gestureAt(s, 344, k)?.share).toBeLessThan(0.1);
     s.lineId = null;
-    stepGesture(w, "Vince", 404, k);
-    expect(gestureAt(s, 404, k)?.share).toBe(1);
-    stepGesture(w, "Vince", 512, k);
+    // The wrist needs the whole approach even if the words run out first.
+    // Check the stroke, not one sample at the former faster contact time.
+    const touch = 340 + atRest.rise * k;
+    const release = touch + atRest.hold * k;
+    const home = release + atRest.fall * k;
+    expect(touch).toBeGreaterThan(s.lineUntil);
+    expect(home - 340).toBeLessThanOrEqual(50 * k);
+    let previous = gestureAt(s, 360, k)!.share;
+    for (let tick = 364; tick < home; tick += k) {
+      stepGesture(w, "Vince", tick, k);
+      const current = gestureAt(s, tick, k)!.share;
+      if (tick < touch) expect(current).toBeGreaterThan(previous);
+      else if (tick <= release) expect(current).toBe(1);
+      else expect(current).toBeLessThan(previous);
+      previous = current;
+    }
+    expect(previous).toBeLessThan(0.1);
+    stepGesture(w, "Vince", home, k);
     expect(s.gesture).toBeUndefined();
   });
   for (const tier of ["rough", "film"] as const) {

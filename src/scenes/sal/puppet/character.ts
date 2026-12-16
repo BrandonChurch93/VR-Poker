@@ -65,7 +65,15 @@ export interface Character {
    * many puppet steps. Given for a man whose drawer walks a cut action home over more than BEFORES_STEPS
    * (Sal's sip). Without it the field is never written.
    */
-  homing?: { actions: readonly string[]; steps: number };
+  homing?: {
+    actions: readonly string[];
+    steps: number;
+    /**
+     * The steps of his body the walk home takes from a cut of `action`, variant `variant`, on its step `step`
+     * (the drawer's own count; Sal: src/scenes/sal/built/walkhome.ts). Left out: `steps`, the ceiling.
+     */
+    walk?: (action: string, variant: number, step: number) => number;
+  };
   /**
    * How many puppet steps a start must have run, when the next one began, for `befores` to end at it
    * (`beforesAfterStart`, src/scenes/sal/puppet/system.ts; the lead's B2709 (1), Dec 7, 2026). Given for a

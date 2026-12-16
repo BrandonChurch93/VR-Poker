@@ -64,6 +64,7 @@ describe("every payment of a man's is touched by his hand where it lies", () => 
     let wasLay = new Set<string>();
     const v = new THREE.Vector3();
     const ends: string[] = [];
+    const details: string[] = [];
     const drew: Partial<Record<Man, number>> = {};
     for (let n = 0; n < MOST && !(world.game as { over?: boolean }).over; n++) {
       night.engine.step(1);
@@ -119,9 +120,20 @@ describe("every payment of a man's is touched by his hand where it lies", () => 
           if (tick === sm.steps.touch) {
             r.holdMm = dist(sm.steps.holdAt(tick), at) * 1000;
             seated.men[r.man].root.updateMatrixWorld(true);
-            let best = Infinity;
-            for (const b of handBones[r.man]) { b.getWorldPosition(v); best = Math.min(best, dist([v.x, v.y, v.z], at)); }
+            let best = Infinity, bestName = "", bestAt: Vec3 = [0, 0, 0];
+            for (const b of handBones[r.man]) { b.getWorldPosition(v); const dd = dist([v.x, v.y, v.z], at); if (dd < best) { best = dd; bestName = b.name; bestAt = [v.x, v.y, v.z]; } }
             r.boneMm = best * 1000;
+            // SAY_MAN=<man>: the hand, the stamp and the stack side by side on the touch tick (asked for by the lead, B8333).
+            if (process.env.SAY_MAN === r.man) {
+              const mv = sm.move, h = sm.steps.holdAt(tick);
+              const mm = (a: readonly number[]) => `(${a.map((x) => (x * 1000).toFixed(0)).join(", ")})`;
+              const off = (a: readonly number[], b: readonly number[]) => mm([a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!]);
+              // His hold on every tick of the action he was given: where it comes nearest the stack, and when.
+              let near = Infinity, nearTick = -1, nearAt: Vec3 = h;
+              const until = typeof mv.actionUntil === "number" ? mv.actionUntil : sm.steps.letGo;
+              for (let k = mv.actionSince; k <= until; k++) { const q = sm.steps.holdAt(k); const dd = dist(q, at); if (Number.isFinite(dd) && dd < near) { near = dd; nearTick = k; nearAt = q; } }
+              details.push(`${r.man} ${r.kind} ${r.id} (${mv.nth + 1} of ${mv.of}): STAMP action "${mv.action}" variant ${mv.variant} since ${mv.actionSince} until ${String(mv.actionUntil)}, first ${mv.first}, sent ${r.sent}; giver touch ${sm.steps.touch} (+${sm.steps.touch - mv.actionSince}), let go ${sm.steps.letGo} (+${sm.steps.letGo - mv.actionSince}). STACK lies ${mm(at)} mm, goes to ${mm(mv.to)}. HOLD at the touch ${mm(h)}, hold less stack ${off(h, at)} = ${(dist(h, at) * 1000).toFixed(1)} mm (level ${(Math.hypot(h[0] - at[0]!, h[2] - at[2]!) * 1000).toFixed(1)}, up ${((h[1] - at[1]!) * 1000).toFixed(1)}). NEAREST BONE drawn ${bestName} ${mm(bestAt)}, less stack ${off(bestAt, at)} = ${(best * 1000).toFixed(1)} mm. HOLD NEAREST the stack in the action: tick ${nearTick} (+${nearTick - mv.actionSince}, touch ${nearTick - sm.steps.touch >= 0 ? "+" : ""}${nearTick - sm.steps.touch}) at ${mm(nearAt)}, ${(near * 1000).toFixed(1)} mm`);
+            }
           }
         }
         // Done when the world has laid it in the pot and the table draws it there too (past the touch, or with no hand's steps).
@@ -148,6 +160,7 @@ describe("every payment of a man's is touched by his hand where it lies", () => 
     const most = (xs: number[]) => (xs.length ? Math.max(...xs).toFixed(1) : "-");
     console.log(`TOPUPPAY at the touch, all: hold most ${most(fin(all.map((r) => r.holdMm)))} mm, nearest bone most ${most(fin(all.map((r) => r.boneMm)))} mm, drawn off its place before the touch most ${most(all.map((r) => r.movedBeforeMm))} mm`);
     for (const r of waited) console.log(`TOPUPPAY WAITED ${say(r)}`);
+    for (const d of details) console.log(`TOPUPPAY SIDE BY SIDE ${d}`);
     const far = farOf(all);
     for (const r of far.slice(0, Number(process.env.SAY_MOST ?? 30))) console.log(`TOPUPPAY FAR ${say(r)}`);
     for (const m of MENS) {

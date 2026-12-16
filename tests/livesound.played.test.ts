@@ -93,6 +93,7 @@ describe("the tool, on a made-up tree", () => {
     ["src/y/other.ts", 'const IDS = { two: "nothing.of.the.list" };\nsounding(world, ctx, { id: IDS.five });\n'],
     ["src/sound/system.ts", 'const BEDS: x = [\n  ["a.six", "room"],\n];\nexport const soundOfHappening = (e) => {\n  return null;\n};\nexport const MARK_SOUNDS: x = [\n];\n'],
     ["src/sound/things.ts", 'export const THING_SOUNDS: x = [\n];\n'],
+    ["src/sound/gesture.ts", 'export const GESTURE_CLOTH = {} as const;\n'],
   ];
 
   it("a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not", () => {
@@ -502,7 +503,11 @@ describe("the tool, on a made-up tree", () => {
     expect(t.waiting).toEqual([]);
     expect(plan.entries.some((e: { id: string }) => e.id === "felt.brush")).toBe(false);
     expect(t.rows.find((r: { id: string }) => r.id === "felt.brush").plays.map((p: { file: string }) => p.file)).toEqual(["src/sound/brush.ts"]);
-    for (const id of ["cigar.ash", "money.jacket", "money.handle", "keys.handle", "chair.creak", "cigar.draw", "cloth.wool", "cloth.leather", "cloth.satin", "glass.down_felt", "cards.pickup", "money.roll", "table.slap", "cards.overhand"]) {
+    // cigar.ash left the men's marks on Dec 16, 2026 (the lead's B8468: the drawn body taps no ash on that mark); it
+    // plays where the player's own lit cigar is pressed out in the ashtray (stepCigarOut, src/sound/things.ts).
+    expect(plan.entries.some((e: { id: string }) => e.id === "cigar.ash")).toBe(false);
+    expect(t.rows.find((r: { id: string }) => r.id === "cigar.ash").plays.map((p: { file: string }) => p.file)).toEqual(["src/sound/things.ts"]);
+    for (const id of ["money.jacket", "money.handle", "keys.handle", "chair.creak", "cigar.draw", "cloth.wool", "cloth.leather", "cloth.satin", "glass.down_felt", "cards.pickup", "money.roll", "table.slap", "cards.overhand"]) {
       expect(plan.entries.some((e: { id: string }) => e.id === id), id).toBe(false);
       expect(t.rows.find((r: { id: string }) => r.id === id).plays.some((p: { file: string }) => p.file === "src/sound/system.ts"), id).toBe(true);
     }
@@ -603,11 +608,14 @@ describe("the tool, on a made-up tree", () => {
   });
 
   it("a road that is no longer in the code is a failure of the tool, not a silence", () => {
-    // The roads stand in two files (src/sound/system.ts: three; src/sound/things.ts: one, since Dec 15, 2026).
-    const t = playedTable(rows, files.filter(([p]) => p !== "src/sound/system.ts" && p !== "src/sound/things.ts"));
+    // The roads stand in three files (src/sound/system.ts: three; src/sound/things.ts: one, since Dec 15, 2026;
+    // src/sound/gesture.ts: one, since Dec 16, 2026).
+    const t = playedTable(rows, files.filter(([p]) => p !== "src/sound/system.ts" && p !== "src/sound/things.ts" && p !== "src/sound/gesture.ts"));
     expect(t.missingRoads.length).toBe(ROADS.length);
-    expect(ROADS.length).toBe(4);
+    expect(ROADS.length).toBe(5);
     const one = playedTable(rows, files.filter(([p]) => p !== "src/sound/things.ts"));
     expect(one.missingRoads.map((r: { file: string }) => r.file)).toEqual(["src/sound/things.ts"]);
+    const two = playedTable(rows, files.filter(([p]) => p !== "src/sound/gesture.ts"));
+    expect(two.missingRoads.map((r: { file: string }) => r.file)).toEqual(["src/sound/gesture.ts"]);
   });
 });

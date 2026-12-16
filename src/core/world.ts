@@ -206,6 +206,11 @@ export interface ThingsSlice {
   /** Most recent transfer, not a promise. Only current when tick is this step;
    * spent matches money_spent.tick and left is the uncollected balance. */
   owedTaken?: { tick: number; n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; hand: OwedRow["hand"]; what: string; spent: number; things: string[]; at: Vec3; left: number };
+  /**
+   * Every row that take paid, the oldest first, each with its own stacks (the lead's B8551: house prices that
+   * stand one after the other are paid by one touch). `owedTaken` is its first entry; a fine or one price: a list of one.
+   */
+  owedTakes?: NonNullable<ThingsSlice["owedTaken"]>[];
   /** The held peanut and fingertip for each return. The fingertip stays at the
    * release for the hand's recovery, while the thing itself flies freely. */
   peanutActs?: { man: "Donnie" | "Vince"; id: string; since: number; from: Vec3; at: Vec3; released: boolean }[];
@@ -338,7 +343,15 @@ export interface ManState {
   own?: { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
   /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
    * cue identifies the performance, since its first free step. A finished row cannot start twice. */
-  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean };
+  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string };
+  /** At most one pending touch per direction. Keep the receipt past recovery:
+   * a queued line cannot call the hand back up. Saved along with the pose. */
+  replies?: {
+    seen: Record<string, number>;
+    /** Previous stamps of the same reply, while its first words can still be queued. */
+    previous?: { id: string; cue: number }[];
+    waiting: { event: string; id: string; cue: number; until: number }[];
+  };
   /** The last step of his temper, including the trip back to rest after contact.
    * Lives on the man so a seek never needs the drawer's previous frame. */
   counter?: (ShopReturn & { side: "L" | "R" }) | VinceKept;
@@ -661,6 +674,8 @@ export interface RoomSlice {
 export interface SpokenLine {
   lineId: string;
   speaker: ManName;
+  /** The event's time, not the delayed first word. Absent on older recordings. */
+  setOffTick?: number;
   /** "line" has a caption; "sound" and "cue" have none. */
   what: "line" | "sound" | "cue";
   startTick: number;

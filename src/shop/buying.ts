@@ -109,6 +109,26 @@ export interface ServeGate {
   readonly takeOffRuns?: boolean;
   /** The order the take-off runs for, when one runs (B993, 3: an order behind another's take-off does not age). */
   readonly takeOffFor?: string | null;
+  /**
+   * True while Sal's body is in an action of the game's (his ante, the shuffle, a fold he takes, his "take the
+   * money": the men's `busyUntil`), or a price or fine owed to his hand lies free on the felt, untaken: no serve
+   * begins (the lead's B8470, Dec 16, 2026). His hands do one thing at a time, and he takes one price before he
+   * sells the next thing. BEFORE (MEASURED, night.later seed 93, the menu pressed every 300 ticks, the list read):
+   * the dice were paid for on tick 332 and reached, slid and set down by tick 560 with his body in the take of the
+   * beer's price (324 to 624), a serve with no hand; each price's take began on the tick the last ended, and his
+   * own ante, due from tick 427, never came: no card dealt, 200 dollars gone in the shop by tick 2732.
+   */
+  readonly salTakesMoney?: boolean;
+  /**
+   * True while the table waits on Sal himself: a step of the game's is his and has come due (his ante, the
+   * shuffle, the deal, the round to open, his turn, the pot), or the game has stepped within the last few ticks and
+   * his body has yet to begin what it ordered. No serve begins (B8470; kit/13-SHOP.md, section 4: "Sal serves at
+   * the next gap in the game's own talk (level 1) and never while he is dealing. Buying never takes or skips the
+   * player's turn"). A serve brings a line of his and a take of the price; begun while the table waited on him,
+   * each order put its line and its take in front of his step. A wait for another seat, and the game's own pause
+   * before a step of his comes due, are gaps, and he serves in them as before.
+   */
+  readonly tableWaitsOnSal?: boolean;
 }
 
 export interface ServeStepOutput {
@@ -503,7 +523,7 @@ export const stepServeQueue = (
   // leaves on this tick, so an order is first in line from the tick after the one before it left or was delivered.
   // Nor does it age on a tick Sal is kept from it (B1650, 4): a level-1 line is being said or he deals, the two
   // things on which no serve begins. The guard does not take an order off the player for ticks Sal could not come.
-  const salKept = gate.level1TalkActive === true || gate.salDealing === true;
+  const salKept = gate.level1TalkActive === true || gate.salDealing === true || gate.salTakesMoney === true || gate.tableWaitsOnSal === true;
   let earlier = false;
   for (const o of buying.queue) {
     if (o.phase === "delivered") continue;
@@ -525,7 +545,10 @@ export const stepServeQueue = (
   // Start the next queued serve only at a level-1 talk gap, never while dealing, and never after night over: at
   // the night's end no order is left to begin (settleTakingPayment: the unpaid are dropped, the paid given back).
   // Nor while his hand takes a thing off the table (B930, 2): one thing at a time.
-  if (!active && !gate.takeOffRuns && !gate.level1TalkActive && !gate.salDealing && !gate.nightOver) {
+  // Nor while his hand is at money owed him, or a price owed him lies free and untaken (B8470): one price taken
+  // before the next thing is sold, so no thing is served with his body elsewhere and no take follows a take.
+  // Nor while the table waits on him (B8470): the table's step comes before the next thing sold.
+  if (!active && !gate.takeOffRuns && !gate.salTakesMoney && !gate.tableWaitsOnSal && !gate.level1TalkActive && !gate.salDealing && !gate.nightOver) {
     while (true) {
       const nextIdx = buying.queue.findIndex((o) => o.phase === "queued" || o.phase === "waiting");
       if (nextIdx < 0) break;

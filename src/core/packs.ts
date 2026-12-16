@@ -1,7 +1,7 @@
 // B2821 (3): Runtime reader for build-time content-hashed face + audio packs.
 // In production (dist/), dist/packs/manifest.json points to:
 //   - packs/faces.<hash>.json (all face rows + index + laugh-sound sidecars in 1 request)
-//   - packs/audio-index.<hash>.json + packs/audio-<n>.<hash>.bin (all .ogg audio in ~5 packs)
+//   - packs/audio-index.<hash>.json + packs/audio-<n>.<hash>.bin (both sets on the embedded page)
 // In dev mode or unit tests without dist/packs/manifest.json, every function returns null
 // so callers fall back seamlessly to individual file fetches.
 
@@ -14,6 +14,7 @@ export interface PackManifest {
   audioPacks: string[];
   sizes?: Record<string, number>;
   totalBytes?: number;
+  compact?: boolean;
 }
 
 export interface PackProgress {
@@ -38,6 +39,7 @@ export interface FacesLaterPack {
 interface AudioPackIndex {
   v: 1;
   packs: string[];
+  firstLoadPacks?: number;
   entries: Record<string, [number, number, number]>;
 }
 
@@ -303,6 +305,9 @@ const getAudioPackBuf = (packUrl: string): Promise<ArrayBuffer | null> => {
     })
     .catch(() => null);
   audioPackBufCache.set(packUrl, p);
+  void p.then((buf) => {
+    if (buf === null && audioPackBufCache.get(packUrl) === p) audioPackBufCache.delete(packUrl);
+  });
   return p;
 };
 
@@ -311,6 +316,15 @@ export const audioRelKey = (url: string): string | null => {
   const clean = url.split("?")[0].split("#")[0];
   const idx = clean.indexOf("audio/");
   return idx >= 0 ? clean.slice(idx) : null;
+};
+
+// The manifest and decoder probes are always separate. A missing binary
+// pack on the embedded page must not lead to hundreds of requests for
+// individual files which only the standalone game serves.
+export const canFetchLooseAudio = async (url: string): Promise<boolean> => {
+  const key = audioRelKey(url);
+  if (!key || key === "audio/manifest.json" || /^audio\/[^/]+\/decode-test\./.test(key)) return true;
+  return !(await getPackManifest(baseFromUrl(url)))?.compact;
 };
 
 /** Fetches a single audio file's bytes from its binary pack if present; otherwise returns null. */
@@ -323,6 +337,7 @@ export const fetchPackedAudio = async (url: string): Promise<ArrayBuffer | null>
   const entry = index.entries[key];
   if (!Array.isArray(entry) || entry.length < 3) return null;
   const [packIdx, offset, length] = entry;
+  if (![packIdx, offset, length].every(Number.isSafeInteger) || packIdx < 0 || offset < 0 || length <= 0) return null;
   const packRel = index.packs[packIdx];
   if (!packRel) return null;
   const packUrl = `${base}${packRel}`;
@@ -366,7 +381,7 @@ export const prefetchDeferredPacks = (base = "./", maxAudioPackIndex = 3): void 
   void getFacesRaw(b);
   void getAudioIndex(b).then((idx) => {
     if (!isValidAudioIndex(idx)) return;
-    const end = Math.min(idx.packs.length - 1, maxAudioPackIndex);
+    const end = Math.min(idx.packs.length - 1, maxAudioPackIndex, (idx.firstLoadPacks ?? idx.packs.length) - 1);
     for (let i = 1; i <= end; i++) {
       const packRel = idx.packs[i];
       if (packRel) void getAudioPackBuf(`${b}${packRel}`);

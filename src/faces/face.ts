@@ -5,7 +5,8 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { staringBack, watchingBrow } from "../core/stare";
 import { faceStep } from "../core/tick";
-import { lineAt, lineMood } from "./line";
+import { faceActAdds } from "./acts";
+import { lineAt, lineMood, type LineOut } from "./line";
 import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { applyLidRule } from "./lids";
@@ -80,6 +81,27 @@ const laughCapAt = (
     if (ease > 0) return { active: true, ease };
   }
   return { active: false, ease: undefined };
+};
+
+// A shorter take may end before a later word in the performance file. During
+// the ease out, finish a nod that already started, never start the next one.
+// Use the same puppet tick for the face, the turn-only read and the card hand.
+const withHeadAccents = (pitch: number, input: FaceInput, tick: number, line: LineOut): number => {
+  const p = line.file;
+  if (!p || (line.state !== "playing" && line.state !== "over")) return pitch;
+  const m = input.world.men[input.man];
+  const since = m?.lineSince ?? 0;
+  const until = m?.lineUntil ?? 0;
+  const hz = input.config.clock.tickHz;
+  const at = input.stepped === false ? line.at : ((tick - since) * p.hz) / hz;
+  if (at < 0) return pitch;
+  for (const a of p.accents) {
+    if (a.kind !== "nod" && a.kind !== "lift") continue;
+    if (line.state === "over" && until > since && (a.frame - a.rise) * hz >= (until - since) * p.hz) continue;
+    const delta = a.amount * RAD * accentAt(a, at, input.config);
+    pitch += a.kind === "nod" ? delta : -delta;
+  }
+  return pitch;
 };
 
 export const faceAt = (input: FaceInput): Face => {
@@ -176,6 +198,13 @@ export const faceAt = (input: FaceInput): Face => {
   const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
   const { adds, headYaw, headPitch, laughSoundActive, laughWeight: addsLaughWeight } = addsAt(world, man, tick, c, body, line, laughSound, input.wordlessStart);
   const laughWeight = Math.max(addsLaughWeight, beatFloorJaw > 0 ? 1 : 0);
+  // A face-only act of a row with no recording (src/faces/acts.ts): its file's shapes above the mouth, added to
+  // the live face. A row of his that begins in the act (a line or a laugh's sound) takes the face from it over
+  // the live layer's ease (the act's own rule), so no shape jumps on a row's first tick. Kept apart from
+  // `adds`: his resting face between lines (B5533 (2)) eases out as an add comes in, and an act must leave
+  // his mouth as it is with no act.
+  const act = faceActAdds(world, man, tick, c);
+  const actAdds = act ? act.values : null;
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
   const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;
@@ -207,7 +236,8 @@ export const faceAt = (input: FaceInput): Face => {
     const live =
       (rest[name] ?? 0) +
       (betweenRestScale > 0 ? betweenRestScale * (betweenRest[name] ?? 0) : 0) +
-      (adds[name] ?? 0);
+      (adds[name] ?? 0) +
+      (actAdds ? (actAdds[name] ?? 0) : 0);
     let v = live;
     const fileValue = !laughSoundActive && lineValues ? lineValues[name] : undefined;
     if (!laughSoundActive && lineValues) {
@@ -221,28 +251,19 @@ export const faceAt = (input: FaceInput): Face => {
         }
       }
       // On a look the line marks, its lids are its own.
-      else if (lineLook && LID_OF_THE_LINE.test(name)) mine = fileValue ?? 0;
+      // (What is left of an act goes out on top of them: it is not cut on the look's first frame.)
+      else if (lineLook && LID_OF_THE_LINE.test(name)) mine = (fileValue ?? 0) + (actAdds ? (actAdds[name] ?? 0) : 0);
       // The rest: the file's value where it has one, and what only the night knows on top.
-      else mine = fileValue !== undefined ? fileValue + (adds[name] ?? 0) : live;
+      else mine = fileValue !== undefined ? fileValue + (adds[name] ?? 0) + (actAdds ? (actAdds[name] ?? 0) : 0) : live;
       v = mine + (live - mine) * line.ease;
     }
     if (isEyeLook(name)) v = eyeLook[name] ?? 0;
     shapes[name] = v;
   }
   // The head: where the look aims it, the listening, the laugh shake, and the line's nods.
-  let pitch = look.head.pitch + headPitch;
   // Head-bone nods/lifts stay on the global puppet step grid (`tick`) so bones never step between puppet steps.
   const headLine = stepped && input.tick !== tick ? lineAt({ ...input, tick }, c) : line;
-  const accentsOf = headLine.file && (headLine.state === "playing" || headLine.state === "over") ? headLine.file : null;
-  if (accentsOf) {
-    const at = stepped ? tick - (world.men[man]?.lineSince ?? 0) : headLine.at;
-    if (at >= 0) {
-      for (const a of accentsOf.accents) {
-        if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
-        else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
-      }
-    }
-  }
+  let pitch = withHeadAccents(look.head.pitch + headPitch, input, tick, headLine);
   // B1771 (3) / B1811 (4) / B1815 (3) / B1959 (3): Cap whole downward head pitch (body pose + our head pitch) to <= 30.0 deg
   // normally, and ease smoothly to LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man] (-2.0 deg for Sal) over the laugh window so no
   // drawn step snaps > 0.30 rad while the laugh's peak pose remains untouched.
@@ -321,6 +342,7 @@ export const faceAt = (input: FaceInput): Face => {
     line: { id: line.id, state: line.state, frame: line.frame, closed: line.closed, silent: line.file?.silent ?? false, mood: lineMood(line) },
     layers: { mouth: line.values && line.ease < 1 ? "line" : "live", lids: lineLook ? "line-look" : "live", ease: line.ease },
     ...(laughWeight > 0 ? { laughWeight } : {}),
+    ...(act ? { act: { id: act.id, frame: act.frame } } : {}),
   };
 };
 
@@ -387,18 +409,8 @@ export const turnAt = (input: FaceInput): FaceTurn => {
   const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
   const { adds, headYaw, headPitch, laughSoundActive } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
 
-  let pitch = look.head.pitch + headPitch;
   const headLine = stepped && input.tick !== tick ? lineAt({ ...input, tick }, c) : line;
-  const accentsOf = headLine.file && (headLine.state === "playing" || headLine.state === "over") ? headLine.file : null;
-  if (accentsOf) {
-    const at = stepped ? tick - (world.men[man]?.lineSince ?? 0) : headLine.at;
-    if (at >= 0) {
-      for (const a of accentsOf.accents) {
-        if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
-        else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
-      }
-    }
-  }
+  let pitch = withHeadAccents(look.head.pitch + headPitch, input, tick, headLine);
 
   if (input.seat) {
     const sf = input.seat.forward;

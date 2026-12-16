@@ -4,7 +4,12 @@
 // Before (the third reader's finding, Dec 15, 2026): the gate took size[0] / 2 and size[1] / 2, so a thing that
 // is not as deep as it is wide could never read as the table's own.
 import { describe, expect, it } from "vitest";
-import { asThePortReads, isTablesOwn } from "../tools/lib/gate-hands";
+import { asThePortReads, isTablesOwn, measureGrip } from "../tools/lib/gate-hands";
+import { measureChain, measureFan } from "../tools/lib/grip-routes";
+import { config } from "../src/core/config";
+import { HAND_SIDES } from "../src/core/world";
+// @ts-expect-error the report reader is plain JavaScript
+import { gripLine } from "../tools/lib/gate3.mjs";
 import { KINDS, plainRadius } from "../src/scenes/table/kinds";
 
 describe("the gate's reading of the table's own size", () => {
@@ -27,4 +32,38 @@ describe("the gate's reading of the table's own size", () => {
     expect(isTablesOwn({ radius: port.radius + 0.002, halfHeight: port.halfHeight }, KINDS.roll)).toBe(false);
     expect(isTablesOwn({ radius: port.radius, halfHeight: port.halfHeight - 0.002 }, KINDS.roll)).toBe(false);
   });
+});
+
+describe("grips that do not have a single thing on the bench", () => {
+  const check = config.hands.checks;
+  for (const side of HAND_SIDES) {
+    it(`the ${side} hand picks up, reads and returns the same five dealt cards`, () => {
+      const row = side === "right" ? measureGrip("card fan") : measureFan(side);
+      const n = row.numbers;
+      expect(row.why).toEqual([]);
+      expect(row.measured && row.pass).toBe(true);
+      expect(n.cardsMeasured).toBe(5 * Number(n.ticksHeld));
+      expect(n.ticksRaised).toBeGreaterThanOrEqual(config.clock.tickHz);
+      expect(n.cardsReturned).toBe(5);
+      expect(n.deepestMm).toBeLessThanOrEqual(check.skinDeepMm);
+      expect(n.padGapMm).toBeLessThanOrEqual(check.thumbSeatMm);
+      expect(n.restFromAimMm).toBeLessThanOrEqual(check.returnToleranceMm);
+      expect(gripLine({ grips: [row] }, row.grip).status).toBe("pass");
+      expect(gripLine({ grips: [{ ...row, numbers: { ...n, cardsReturned: 4 } }] }, row.grip).status).toBe("fail");
+    });
+    it(`the ${side} mouse hand takes the hanging handle and leaves the poker choice alone`, () => {
+      const row = side === "right" ? measureGrip("lamp chain") : measureChain(side);
+      const n = row.numbers;
+      expect(row.why).toEqual([]);
+      expect(row.measured && row.pass).toBe(true);
+      expect(n.pulls).toBe(1);
+      expect(n.pending).toBe("unchanged");
+      expect(n.blendTicks).toBeLessThanOrEqual(Math.round(check.blendInSeconds * config.clock.tickHz));
+      expect(n.restFromAimMm).toBeLessThanOrEqual(check.returnToleranceMm);
+      const line = gripLine({ grips: [row] }, row.grip);
+      expect(line.status).toBe("pass");
+      expect(line.detail).toContain("after release");
+      expect(gripLine({ grips: [{ ...row, numbers: { ...n, pulls: 0 } }] }, row.grip).status).toBe("fail");
+    });
+  }
 });

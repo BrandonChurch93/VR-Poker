@@ -943,6 +943,10 @@ describe("Pass 17: end-to-end multi-hand desktop (mouseHands) + WebXR (trackedHa
       expect(sawWatchLeave).toBe(true);
       expect(sawLeaveMove).toBe(true);
       expect(engine1.world.game.view?.nightOver).toBe(true);
+      // B8456: ui.screen stays "seated" while farewell lines drain, then flips to "over" on world.game.over.
+      if (!engine1.world.game.over) expect(engine1.world.ui.screen).toBe("seated");
+      for (let i = 0; i < 1500 && !engine1.world.game.over; i++) engine1.step(1);
+      expect(engine1.world.game.over).toBe(true);
       expect(engine1.world.ui.screen).toBe("over");
 
       // While on the game-over screen, desktop knock shortcut must not emit spurious knocks.

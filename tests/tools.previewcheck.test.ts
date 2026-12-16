@@ -3,7 +3,7 @@
 // (kit/09-QA-GAUNTLET.md), "one whole hand with banter and several gags" (kit/08-BUILD-ORDER.md, Phase 7).
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of tools/
-import { previewLines, clipRecordOf, lastLine, NAMES, PASS, FAIL, NONE } from "../tools/lib/previewcheck-plan.mjs";
+import { previewLines, clipRecordOf, gagsPlayedOf, lastLine, NAMES, PASS, FAIL, NONE } from "../tools/lib/previewcheck-plan.mjs";
 
 const cfg = { formats: { preview: { width: 1280, height: 720, fps: 30 } } };
 const file = (over: Record<string, unknown> = {}) => ({
@@ -94,6 +94,59 @@ describe("the preview of one whole hand, checked by the kit's words", () => {
     expect(named(previewLines({ file: file(), record: clip(), take: take({ handEndedAt: 7600 }), cfg }), "one whole hand").words).toMatch(/does not end inside the take/);
     expect(named(previewLines({ file: file(), record: clip(), take: take({ lines: 0 }), cfg }), "one whole hand").words).toMatch(/no banter/);
     expect(named(previewLines({ file: file({ video: { ...file().video, fps: 60, frames: 7560 } }), record: clip({ fps: 60, frames: 7560 }), take: take(), cfg }), "made at").words).toMatch(/60 frames a second, not 30/);
+  });
+  // The record of tools/phase7take.mjs (real player hands): the shape of out/work/p7c/a/phase7.take.json.record.json.
+  const hands = (over: Record<string, unknown> = {}) => ({
+    takeSha256: "0ddfa64a3d0c", faults: [], handEndedAt: 7246, tickHz: 60, lines: 40,
+    bought: ["extinguisher"],
+    events: ["lighter.flick", "peanut.eat", "buy.card", "buy.extinguisher", "use.extinguisher.blast.sal"],
+    gags: { lighter: { hand: "right", raised: true }, peanut: { hand: "right", bowl: "peanut_bowl", eatenTick: 593, raised: true }, item: null },
+    item: { hand: "right", man: "sal", closings: [{ tick: 7700 }, { tick: 7800 }], thing: "bought.1" },
+    ...over,
+  });
+  const whole = (t: unknown) => named(previewLines({ file: file(), record: clip(), take: t, cfg }), "one whole hand");
+  it("reads the named gags of a take by real player hands, each by the event the shop raised", () => {
+    expect(gagsPlayedOf(hands())).toEqual({ names: ["lighter.flick", "peanut.eat", "use.extinguisher.blast.sal"], faults: [] });
+    expect(whole(hands()).state).toBe(PASS);
+    expect(whole(hands()).words).toMatch(/3 gags played whole \(lighter\.flick, peanut\.eat, use\.extinguisher\.blast\.sal\); 40 lines said/);
+    // The list of tools/wholehand.mjs reads as before, and a buy alone is no gag.
+    expect(gagsPlayedOf(take())).toEqual({ names: ["a", "b", "c"], faults: [] });
+    expect(gagsPlayedOf(hands({ events: ["lighter.flick", "peanut.eat", "buy.card", "buy.extinguisher"] })).names).toEqual(["lighter.flick", "peanut.eat"]);
+  });
+  it("still fails gags that are absent, not raised or not tried", () => {
+    expect(whole(take({ gags: undefined })).words).toMatch(/holds no gags/);
+    expect(whole(take({ gags: [] })).words).toMatch(/0 gags in the take/);
+    expect(whole(hands({ gags: { lighter: null, peanut: null, item: null }, item: null, events: [], bought: [] })).words).toMatch(/0 gags in the take/);
+    // The blast did not land: two gags are not several.
+    expect(whole(hands({ events: ["lighter.flick", "peanut.eat", "buy.card", "buy.extinguisher"] })).words).toMatch(/2 gags in the take/);
+    // The peanut was not eaten.
+    const uneaten = hands({ events: ["lighter.flick", "buy.card", "buy.extinguisher", "use.extinguisher.blast.sal"], gags: { lighter: { raised: true }, peanut: { raised: false }, item: null } });
+    expect(whole(uneaten).state).toBe(FAIL);
+    expect(whole(uneaten).words).toMatch(/2 gags in the take/);
+    // A take's own faults fail the line whatever its gags say.
+    expect(whole(hands({ faults: ["required real-hand gag peanut.eat was not raised organically"] })).words).toMatch(/not raised organically/);
+  });
+  it("fails bad data in either shape rather than count it", () => {
+    expect(whole(take({ gags: "lighter, peanut, extinguisher" })).state).toBe(FAIL);
+    expect(whole(take({ gags: 3 })).state).toBe(FAIL);
+    expect(whole(take({ gags: [{ name: "a" }, { name: "b" }, {}] })).words).toMatch(/gag row 2 of the take's record has no name/);
+    expect(whole(take({ gags: [{ name: "a" }, { name: "b" }, null] })).state).toBe(FAIL);
+    expect(whole(take({ gags: [{ name: "a" }, { name: "a" }, { name: "a" }] })).words).toMatch(/named twice/);
+    expect(whole(take({ gags: [{ name: "a" }, { name: "b" }, { name: "c" }], events: ["a", "b"] })).words).toMatch(/gag c: its event was not raised/);
+    expect(whole(take({ events: "a,b,c" })).words).toMatch(/not a list of names/);
+    // The hands' shape: a row that says raised without its event, a row with no word of it, no events at all.
+    expect(whole(hands({ events: ["peanut.eat", "buy.extinguisher", "use.extinguisher.blast.sal"] })).words).toMatch(/"lighter" says raised true, and lighter\.flick is not among the events/);
+    expect(whole(hands({ gags: { lighter: { raised: false }, peanut: { raised: true }, item: null } })).words).toMatch(/"lighter" says raised false, and lighter\.flick is among the events/);
+    expect(whole(hands({ gags: { lighter: { hand: "right" }, peanut: { raised: true }, item: null } })).words).toMatch(/"lighter" does not say whether its event was raised/);
+    expect(whole(hands({ gags: { lighter: true, peanut: { raised: true }, item: null } })).state).toBe(FAIL);
+    expect(whole(hands({ events: undefined })).words).toMatch(/no list of the events the shop raised/);
+    expect(whole(hands({ gags: { lighter: { raised: true }, peanut: { raised: true }, darts: { raised: true } } })).words).toMatch(/"darts" is not one this check reads/);
+    // The bought thing: used with no closing of the hand, with no list of what was bought, with work that is not work.
+    expect(whole(hands({ item: { closings: [] } })).words).toMatch(/holds no closing/);
+    expect(whole(hands({ bought: undefined })).words).toMatch(/no list of what was bought/);
+    expect(whole(hands({ item: "extinguisher" })).words).toMatch(/no list of closings/);
+    // A use of a thing that was not bought is not counted.
+    expect(whole(hands({ bought: ["darts"] })).words).toMatch(/2 gags in the take/);
   });
   it("fails the wrong tier, size or length", () => {
     expect(named(previewLines({ file: file(), record: clip({ tier: "rough" }), take: take(), cfg }), "made at").words).toMatch(/the tier is rough/);

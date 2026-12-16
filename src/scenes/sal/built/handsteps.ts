@@ -12,8 +12,11 @@ import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } fro
 import type { BuiltSal } from "./man";
 import { HOME_PERFORMANCE, playedFor, stepTicksOf } from "./played";
 import { makeSalFineGiver } from "./fine";
+import { payStepsOf } from "./pay";
+import { DRAW_PICK, DRAW_UP, DRAW_SELF, DRAW_TO, drawOf, drawPacket, drawVariant } from "../draw";
 
 export { makeSalFineGiver };
+import { backStepsOf, bakeBackReach, type BackReach } from "./back";
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -168,7 +171,7 @@ export const registerSalFine = (root: THREE.Object3D, cfg: ShowcaseConfig): (() 
 };
 
 /** Builds Sal's StepsGiver from pre-baked world-space hold tracks and clip keys. */
-export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, cfg: ShowcaseConfig, seat?: { at: Vec3; forward: Vec3 }): StepsGiver => {
+export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, cfg: ShowcaseConfig, seat?: { at: Vec3; forward: Vec3 }, backReach?: ReadonlyMap<string, BackReach>): StepsGiver => {
   const clk = clockNumbers(cfg);
   const k = Math.max(1, Math.round(clk.tickHz / clk.puppetStepHz));
   const clipNames = new Set(tracks.keys());
@@ -216,7 +219,41 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
 
     // 1. DEAL ("deal", "deal the draw", "dealer draws")
     if (move.kind === "deal") {
-      if (!clipName.startsWith("sal.action.deal.") && !clipName.startsWith("sal.action.deal-the-draw.")) return null;
+      const draw = drawOf(move.action, move.variant);
+      if (draw) {
+        // Older stamps may have only the seat's first variant. The table
+        // knows how many fresh cards there are, independently of the clip.
+        if (!draw.count || move.of < 1 || move.of > 3 || move.nth < 0 || move.nth >= move.of) return null;
+        const ways = move.action === "dealer draws" ? DRAW_SELF : DRAW_TO;
+        const d = move.of === draw.count ? draw : ways[drawVariant(ways, [draw.seat, move.of])]!;
+        const release = d.releases[move.nth];
+        const leaf = keys.cardLeaves?.find((row) => row.to === d.seat && row.step === d.leaf && row.node === "sal_hold_R");
+        if (release === undefined || !leaf || heldStepOf(keys, (p) => p === "deck_pick") !== DRAW_PICK) return null;
+        const touch = Math.max(move.first, move.actionSince + DRAW_PICK * k);
+        const letGo = move.actionSince + release * k;
+        if (letGo < touch) return null;
+        // Lift the whole packet once in the left hand. Each successive
+        // card stays there until its own stroke. Transfer just that card
+        // to the throwing hand. Remove the starting offset during the lift:
+        // placeOnMove adds it back, so both hands meet the packet itself.
+        const pick = track.L[DRAW_PICK]!;
+        const right = track.R[leaf.step]!;
+        const offset = (p: Vec3): Vec3 => move.fromHand ? p : [
+          p[0] - move.from[0] + pick[0],
+          p[1] - move.from[1] + pick[1],
+          p[2] - move.from[2] + pick[2],
+        ];
+        const lift = [pick, offset(drawPacket(pick, right))];
+        const toss = [lift[1]!, offset(right)];
+        const start = letGo - 2 * k;
+        return {
+          touch, letGo,
+          holdAt: (tick) => tick <= start
+            ? sampleTrack(lift, move.actionSince + DRAW_PICK * k, (DRAW_UP - DRAW_PICK) * k, tick)
+            : sampleTrack(toss, start, 2 * k, tick),
+        };
+      }
+      if (!clipName.startsWith("sal.action.deal.")) return null;
       const pickStep = heldStepOf(keys, (p) => p === "deck_pick");
       const leaves = keys.cardLeaves;
       if (pickStep < 0 || !leaves || leaves.length === 0) return null;
@@ -251,6 +288,9 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
     // 3. POT & TAKE_BACK ("pull in the pot", "push the pot", "take stacks back", "slide stacks back")
     if (move.kind === "pot" || move.kind === "take_back") {
       if (!clipName.startsWith("sal.action.pull-in-the-pot.") && !clipName.startsWith("sal.action.push-the-pot.")) return null;
+      // A stack that comes back: his right hand on it where it lies, by the action's own ticks (./back.ts; the lead's B8454).
+      const back = backStepsOf(move, k, track.R, backReach?.get(clipName) ?? null, backReach?.get(HOME_PERFORMANCE)?.tips[0] ?? null);
+      if (back) return back;
       const meet = keys.handsMeetThePile?.[0];
       if (!meet) return null;
       const touchStep = meet.step;
@@ -282,7 +322,8 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       );
       if (letGoStep < touchStep) return null;
       const squeezeTicks = clipName === "sal.action.call.2" ? Math.max(1, Math.round(0.9 * clk.tickHz) - 2) : undefined;
-      return makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks);
+      // His hold is over the stack he takes up, where it lies (./pay.ts; the lead's B8339).
+      return payStepsOf(makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), move);
     }
 
     // 5. FOLD ("fold")
@@ -400,5 +441,19 @@ export const registerSalHandSteps = (man: BuiltSal, cfg: ShowcaseConfig): (() =>
   man.root.updateMatrixWorld(true);
   const at = man.root.getWorldPosition(new THREE.Vector3());
   const z = new THREE.Vector3().setFromMatrixColumn(man.root.matrixWorld, 2);
-  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }));
+  // How far his right arm goes on each step of the clips a stack comes back by (./back.ts).
+  const backReach = new Map<string, BackReach>();
+  for (const [action, v] of [["slide stacks back", 1], ["take stacks back", 0]] as const) {
+    const name = playedFor(action, v, new Set(tracks.keys())).name;
+    const reach = name && !backReach.has(name) ? bakeBackReach(man, name) : null;
+    if (name && reach) backReach.set(name, reach);
+  }
+  if (backReach.size > 0 && man.clips.has(HOME_PERFORMANCE)) {
+    // And where the ends of his fingers are in the pose he sits in: his hand's way back ends there. It leaves him posed home.
+    const home = bakeBackReach(man, HOME_PERFORMANCE);
+    if (home) backReach.set(HOME_PERFORMANCE, home);
+    man.pose(HOME_PERFORMANCE, 0);
+    man.root.updateMatrixWorld(true);
+  }
+  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }, backReach));
 };

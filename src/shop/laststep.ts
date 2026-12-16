@@ -3,6 +3,7 @@
 // Neither a guessed line length nor a successful request proves completion.
 import type { World } from "../core/world";
 import type { ManName } from "../game/events";
+import { handReplyPending } from "../scenes/men/physicals";
 import type { ShopEngine } from "./engine";
 import { KEPT } from "./kept";
 import { RETURNS } from "./returns";
@@ -100,7 +101,9 @@ export class LastSteps {
       if (tick <= raised || pending(event, raised)) continue;
       const s = world.men[man];
       if (s.counter || (s.busyUntil !== null && tick < s.busyUntil)) continue;
-      if (man === "Donnie" && world.things.peanutActs?.some(a => a.man === man)) continue;
+      // The third grab still earns the ordinary guard. Only the return waits:
+      // claiming his throwing hand here would itself keep the guard from starting.
+      if (man === "Donnie" && (handReplyPending(s) || world.things.peanutActs?.some(a => a.man === man))) continue;
       if (man === "Sal" && (s.action === "take the money" || s.action === "serve" || world.shop.serve)) continue;
       const held = man === "Vince" ? stillHeld(world, r.step) : undefined;
       const step = man === "Vince" && !held ? { ...r.step, heldItem: null } : r.step;

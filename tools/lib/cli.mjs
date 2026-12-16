@@ -146,11 +146,39 @@ export const freeDiskGb = (dir = root) => {
   const s = statfsSync(dir);
   return (s.bavail * s.bsize) / 2 ** 30;
 };
+/**
+ * A tree that stands in memory (a worktree in /dev/shm on a machine whose disk is nearly full; the lead's B8451)
+ * writes its frames to memory, not to the disk. Then, and only then, VRPOKER_FLOOR_AT names a folder on the disk
+ * whose floor is kept: work.freeDiskGb is asked of that disk, unchanged, and the kit's stop rule (a run stops
+ * under 1,000 MB of free disk or memory) is asked of the memory the tree stands in and of the machine's memory.
+ * A tree on a disk is measured on its own disk, whatever the variable says.
+ */
+export const MEMORY_TREE = { env: "VRPOKER_FLOOR_AT", stopMb: 1000, tmpfs: 0x01021994 };
+/** What is wrong with the room left, or null. Pure. GB here are 2^30 bytes, MB 2^20, as freeDiskGb counts. */
+export const diskFaultOf = ({ floorGb, treeFreeGb, treeInMemory = false, floorAt = null, floorAtFreeGb = null, memAvailableMb = null, stopMb = MEMORY_TREE.stopMb }) => {
+  if (!treeInMemory || !floorAt) return treeFreeGb < floorGb ? `Only ${treeFreeGb.toFixed(1)} GB of disk is free; work.freeDiskGb asks for ${floorGb}.` : null;
+  if (!(floorAtFreeGb >= floorGb)) return `Only ${(floorAtFreeGb ?? 0).toFixed(1)} GB is free on the disk of ${floorAt}; work.freeDiskGb asks for ${floorGb}.`;
+  if (treeFreeGb * 1024 < stopMb) return `The tree stands in memory with ${Math.round(treeFreeGb * 1024)} MB free there; a run stops under ${stopMb} MB.`;
+  if (memAvailableMb !== null && memAvailableMb < stopMb) return `${Math.round(memAvailableMb)} MB of memory is free; a run stops under ${stopMb} MB.`;
+  return null;
+};
+const memAvailableMb = () => {
+  try {
+    const m = /MemAvailable:\s+(\d+) kB/.exec(readFileSync("/proc/meminfo", "utf8"));
+    return m ? Number(m[1]) / 1024 : null;
+  } catch {
+    return null;
+  }
+};
 /** Every capture checks free disk against work.freeDiskGb before it writes frames. */
 export const needDisk = (cfg = config()) => {
   const free = freeDiskGb();
-  if (free < cfg.work.freeDiskGb) throw new Error(`Only ${free.toFixed(1)} GB of disk is free; work.freeDiskGb asks for ${cfg.work.freeDiskGb}.`);
-  return free;
+  const floorAt = process.env[MEMORY_TREE.env] || null;
+  const treeInMemory = statfsSync(root).type === MEMORY_TREE.tmpfs;
+  const inMemory = treeInMemory && Boolean(floorAt);
+  const fault = diskFaultOf({ floorGb: cfg.work.freeDiskGb, treeFreeGb: free, treeInMemory, floorAt, floorAtFreeGb: inMemory ? freeDiskGb(floorAt) : null, memAvailableMb: inMemory ? memAvailableMb() : null });
+  if (fault) throw new Error(fault);
+  return inMemory ? freeDiskGb(floorAt) : free;
 };
 
 let browserLine;

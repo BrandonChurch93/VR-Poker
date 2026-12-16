@@ -2,8 +2,8 @@
 // before a night in a capture (src/main.ts, `start`), so a line with a voice file lasts its file's length.
 // `readTheList` of src/sound/testing/listread.ts does the same in Node, for every tool and test that wants
 // the page's night. Held here: what it reads, that it fails loudly, that it leaves `fetch` as it found it,
-// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 71,793)
-// and Node's old one with `--silent-lengths` (tick 67,201). Nothing is rendered and nothing is heard.
+// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 70,585)
+// and Node's old one with `--silent-lengths` (tick 67,217). Nothing is rendered and nothing is heard.
 // The list-read numbers are the list's as it stands on this commit; they were tick 68,407 and 1,892 rows before
 // the ninth owner's Job 3 (Dec 5, 2026). The lead's rulings B544 (2) and B565 (4): only the pinned numbers change,
 // and they are written again in the same commit as every change of the list, by
@@ -176,7 +176,12 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // of six taps, one fewer creak, slide and jacket sound, one more knock, one new roll,
   // and six gap sounds instead of five (F1.18 and F1.22 instead of F1.29). Silent:
   // the only new event is money.roll at 44198. Check the dialogue separately, not just totals.
-  it("seed 2: the list read ends in tick 70,585 with 2,873 sound rows; silent lengths in tick 67,217 with 2,762; each says which in its first line and in its kept take, under two names", async () => {
+  // Dec 16, on d436a9f3b against 60f96dcea, same tool both ways, rows compared by tick, action, id and source:
+  // 3,038 not 2,949 and 2,916 not 2,828; both end ticks the same. Gone: cigar.ash at Sal, 5 (ticks 13913 20049
+  // 33477 36689 49913) and 4 silent (18689 30829 33589 53065): the body drawn there taps no ash (B8468).
+  // New: cloth.satin at Donnie 53 and 47 (fix his hair, play with his chain), cloth.wool at Sal 41 and 45 (turn to
+  // a man, turn to the player): cloth where the drawn body moves (B8489). Every other row stands on its tick, in order.
+  it("seed 2: the list read ends in tick 70,585 with 3,038 sound rows; silent lengths in tick 67,217 with 2,916; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -190,8 +195,8 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: { kind: string; key: string | null; id: string; tick: number }[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2873 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2762 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 3038 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2916 });
     const speech = (t: typeof a) => t.sound.filter(s => s.kind === "line" && !s.key?.startsWith("wordless:"));
     expect([speech(a).length, speech(b).length]).toEqual([396, 387]);
     expect(a.sound.filter(s => s.key?.startsWith("wordless:")).map(s => s.id)).toEqual(["F1.23", "F1.18", "F1.16", "F1.23", "F1.16", "F1.22"]);

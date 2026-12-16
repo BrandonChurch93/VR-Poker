@@ -1,7 +1,7 @@
 // THE SECONDS OF A BUILT ROW BY PLACE AND COUNT (the manager's M83, Dec 2, 2026): `rowSeconds` of
 // src/scenes/sal/puppet/rowseconds.ts. "Deal the draw" is to have one built performance for each place and
 // each count of cards; the reader takes its length from `drawnByPlace` of the scene's seconds.json where
-// that has one, and the variant's length from `drawn` where it has none. It is read only while
+// that has one, and the performance's length from `drawn` or `drawnByArgs` where it has none. It is read only while
 // config.game.orderedRowsWhole is true. The test reads no clock: the limit below is the runner's only.
 import { afterEach, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -20,10 +20,10 @@ import {
 } from "../src/scenes/sal/puppet/rowseconds";
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
-const drawn = (builtSeconds as RowTable).drawn;
+const { drawn, drawnByArgs } = builtSeconds;
 /** A made-up table: the draw's rows by count, one list for each place. Donnie has no row for three cards; Vince's two-card row is null. */
 const MADE_UP: RowTable = {
-  drawn,
+  drawn, drawnByArgs,
   drawnByPlace: { sal: { "deal the draw": { Donnie: [1.6, 2], You: [1.7, 2.1, 2.5], Vince: [1.8, null, 2.6] }, "dealer draws": { Sal: [1.5, 1.9, 2.3] } } },
 };
 
@@ -34,7 +34,7 @@ describe("the seconds of a built row by place and count (M83)", () => {
     expect((builtSeconds as RowTable).drawnByPlace).toBeUndefined();
     let asked = 0;
     for (const [action, def] of Object.entries(ACTIONS)) {
-      for (let v = 0; v < def.variants; v++) {
+      for (let v = 0; v < Math.max(def.variants, def.byArgs ?? 0); v++) {
         for (const args of [[], ["Donnie", 3], ["You", 1], ["Vince", 2], [2]] as (string | number)[][]) {
           expect(rowSeconds("sal", action, v, args, "Sal"), `${action} #${v} ${args.join(",")}`).toBe(drawnSeconds("sal", action, v));
           asked++;
@@ -74,6 +74,25 @@ describe("the seconds of a built row by place and count (M83)", () => {
     expect(rowSeconds("sal", "deal the draw", 0, ["You", 1], "Sal")).toBe(variants);
   });
 
+  it("Donnie drawing three picks a nonzero performance even when the trial has no third length at his seat", () => {
+    const action = "deal the draw", args = ["Donnie", 3] as const;
+    const v = ACTIONS[action]!.variantOf!(args);
+    expect(v).toBeGreaterThan(0);
+    expect(drawn.sal[action][v]).toBeUndefined();
+    const seconds = drawnByArgs.sal[action][v]!;
+    expect(seconds).toBeGreaterThan(0);
+    useRowTable(MADE_UP);
+    expect(rowSeconds("sal", action, v, args, "Sal")).toBe(seconds);
+    // Trial values must be read locally, in priority order, even if the real list holds this pick.
+    const at = (n: number | null) => ({ sal: { [action]: Array(v + 1).fill(n) } });
+    useRowTable({ drawn: at(3.25), drawnByArgs: at(2.75) });
+    expect(rowSeconds("sal", action, v, args, "Sal")).toBe(3.25);
+    useRowTable({ drawn: at(null), drawnByArgs: at(2.75) });
+    expect(rowSeconds("sal", action, v, args, "Sal")).toBe(2.75);
+    useRowTable({ drawn });
+    expect(rowSeconds("sal", action, v, args, "Sal")).toBeNull();
+  });
+
   it("in a night with the key true (a trial in memory): each of Sal's draws lasts its own row by place and count, and never less than the engine's seconds", () => {
     useRowTable(MADE_UP);
     const c = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
@@ -106,7 +125,7 @@ describe("the seconds of a built row by place and count (M83)", () => {
       cardByPlace: { Donnie: 0.467, You: 0.467, Vince: 0.467, Sal: 0.467 },
       sweepByPlace: { Donnie: 0.467, You: 0.467, Vince: 0.467, Sal: 0.467 },
     };
-    const table: RowTable = { drawn, drawPieces: { sal: pieces } };
+    const table: RowTable = { drawn, drawnByArgs, drawPieces: { sal: pieces } };
     useRowTable(table);
     expect((builtSeconds as RowTable).drawPieces).toBeUndefined();
     // Donnie is first and draws 3 cards: takeUp + 3 * card = 0.8 + 1.401 = 2.201
@@ -137,7 +156,7 @@ describe("the seconds of a built row by place and count (M83)", () => {
       cardByPlace: { Donnie: 0.467, You: 0.467, Vince: 0.467, Sal: 0.467 },
       sweepByPlace: { Donnie: 0.467, You: 0.467, Vince: 0.467, Sal: 0.467 },
     };
-    useRowTable({ drawn, drawPieces: { sal: pieces } });
+    useRowTable({ drawn, drawnByArgs, drawPieces: { sal: pieces } });
     const c = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
     const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true, config: c });
     const world = night.engine.world as World;

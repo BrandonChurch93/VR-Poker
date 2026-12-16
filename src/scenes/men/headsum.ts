@@ -10,7 +10,7 @@
 //      turns of the bones from the first to `chest` on every step of every performance (the arms' table, arms.json)
 //      by the going-over's own rule (src/scenes/men/mix.ts); `neck`, `head` and the head's mount hang under `chest`
 //      where the head's table has them (head.json: no performance of his file moves them);
-//   2. the face player's turn of his head and shoulders (`faceAt`), asked twice as the drawer asks it (from where
+//   2. the face player's turn of his head and shoulders (`turnAt`), asked twice as the drawer asks it (from where
 //      his eyes stand on the pose, then from where they stand once the turn is laid), with the drawer's own work on
 //      it: the bound of a sip's first step (Vince), the share a sip takes off, the pace of the shoulders' turn after
 //      a change of action (`paceBeforeOf`, `walkOutPaceOf`, `joinedPaceOf`, ported line for line), and the
@@ -25,20 +25,20 @@
 // It takes nothing from the night's random streams and writes nothing: a function of the world and the tick.
 import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3 } from "../../core/world";
-import { faceAt } from "../../faces/face";
+import { faceAt, turnAt, type FaceTurn } from "../../faces/face";
 import { liveOf, seatHeadYawBounds } from "../../faces/live";
-import type { Accent, Face, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
+import type { Accent, FaceInput, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
 import type { Character } from "../sal/puppet/character";
 import { faceBodyOf, frameOf } from "../sal/puppet/pose";
 import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact";
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
-import { faceRowWorld, withBodyBreath } from "./facerow";
+import { faceRowWorld } from "./facerow";
 import { bendAt, bentPoint } from "./dip";
 import { counterLean, leaned } from "./counter";
 import lips from "./lips.measured.json";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
-import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
+import { cardOnWay, riseInsideEase, sinceBodyStep, yawKeptIn } from "./lookhold";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
@@ -167,7 +167,7 @@ const qOfLook = (pitch: number, yaw: number, roll: number): Q => qMul(qMul(qAbou
 /** src/scenes/men/reach.ts, `lookTickBefore` (that file loads three.js; tests/men.headdrawn.test.ts holds the two the same). */
 export const lookTickBeforeOf = (s: { readonly actionSince: number; readonly lookSince?: number }): number => Math.max(s.lookSince ?? 0, s.actionSince - 1);
 
-type Turned = { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } };
+type Turned = FaceTurn;
 type Bound = { lo: number; hi: number; weight: number };
 type Pace = { before: number; band: number; sip: boolean };
 /** A pose laid: the place and the turn of `chest`, in the man's own axes, and the spine's own turns it was laid from. */
@@ -178,7 +178,21 @@ type Over = { turns: readonly Q[]; size: number };
 const LAUGH_TURNS: ReadonlySet<string> = new Set(["spine_1", "spine_2", "chest"]);
 type Entered = { step: number; before: Drawn; from: Drawn };
 
+/**
+ * THE TURN OF HIS TRUNK THE SUM LAYS (the lead's B8372, Dec 16, 2026, for the table's port of his held cards,
+ * src/scenes/table/fanhold.ts): what `at` turns and lifts his head by about `chest`, given out, since the bone
+ * carries both his arms as well. `chest`: its place in the room, metres. `yaw`: radians about the room's up, the
+ * shoulders' yaw of his face as the sum holds and eases it. `riseM`: metres up, his breath. Not in it: a laugh
+ * laid over, Donnie's bend, a lean at the counter.
+ */
+export interface TrunkTurn {
+  chest: Vec3;
+  yaw: number;
+  riseM: number;
+}
 export interface HeadSum {
+  /** The turn of his trunk `at` lays on `tick` (`at` answers what it did). */
+  trunkAt(world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o?: HeadSumOptions): TrunkTurn;
   /** His head as drawn on `tick`, from the world as it stands. */
   at(world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o?: HeadSumOptions): HeadSummed;
   /** His head as drawn on the tick after `tick`, from the state of `tick` (what a system that steps before the men reads on its step to that tick). */
@@ -311,7 +325,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     return size < 0 ? qBack(q) : q;
   };
 
-  const at = (world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}, posed?: Readonly<Drawn>, said?: { name: string; step: number; laugh: number }): HeadSummed => {
+  const at = (world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}, posed?: Readonly<Drawn>, said?: { name: string; step: number; laugh: number; trunk?: TrunkTurn }): HeadSummed => {
     const s = world.men[man];
     const clock = clockNumbers(c);
     const k = clock.tickHz / clock.puppetStepHz;
@@ -376,30 +390,25 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     const rowWorld = faceRowWorld(world, man);
     const told = faceBodyOf(s, tick, world.seed, spec.character, c, stepped);
     const body = { puff: told.puff, smile: told.smile, brow: told.brow, ...(s.action === "laugh" ? { laugh: { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } } : {}) };
-    const keptIn = (f: Face, held: Bound | null): Face => {
+    const keptIn = (f: Turned, held: Bound | null): Turned => {
       if (!held) return f;
       const total = f.head.yaw + f.shoulders.yaw;
       if (total >= held.lo && total <= held.hi) return f;
       const kept = yawKeptIn(f.head.yaw, f.shoulders.yaw, held);
       return { ...f, head: { ...f.head, yaw: kept.head }, shoulders: { yaw: kept.shoulders } };
     };
-    const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
+    const eased = (f: Turned, offNow: number | LookOff, pace: Pace | null): Turned =>
       !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
-    const faceOn = (l: Laid, tickAt: number, offNow: number | LookOff, held: Bound | null = null, pace: Pace | null = null): Face => {
-      const ask = (w: Readonly<FaceWorld>, seat: Seat): Face =>
-        faceAt({
-          man,
-          world: w,
-          tick: tickAt,
-          config: c,
-          performance: (o.lines ? o.lines.get(w.men[man].lineId) : lineFileOf(w.men[man].lineId, c)) ?? null,
-          lastPerformance: (o.lines ? o.lines.get(w.men[man].lastLineId) : lineFileOf(w.men[man].lastLineId, c)) ?? null,
-          seat,
-          body,
-          stepped,
-          head: table.numbers,
-        });
-      const read = (seat: Seat): Face => (rowWorld === world ? ask(world, seat) : withBodyBreath(ask(rowWorld, seat), ask(world, seat)));
+    // The two eye origins, the pace history and the held step need only the turn. The body row
+    // can lag the face row by three ticks. It owns the breath only, never a second turn.
+    const inputOf = (w: Readonly<FaceWorld>, tickAt: number): FaceInput => ({
+      man, world: w, tick: tickAt, config: c, body, stepped, head: table.numbers,
+      performance: (o.lines ? o.lines.get(w.men[man].lineId) : lineFileOf(w.men[man].lineId, c)) ?? null,
+      lastPerformance: (o.lines ? o.lines.get(w.men[man].lastLineId) : lineFileOf(w.men[man].lastLineId, c)) ?? null,
+    });
+    const faceOn = (l: Laid, tickAt: number, offNow: number | LookOff, held: Bound | null = null, pace: Pace | null = null): Turned => {
+      const input = inputOf(rowWorld, tickAt);
+      const read = (seat: Seat): Turned => turnAt({ ...input, seat });
       const first = stand(l, null, 0);
       const firstTurn = qMul(seatTurn, first.Wm);
       // The first read is eased as his drawer's is (the lead's B4078 (1)): where his head and neck have a share of
@@ -518,8 +527,8 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     const gone = sinceBodyStep(tick, s.actionSince, k);
     if (gone > 0 && (!stepped || (spec.cardHold && cardOnWay(world, man)))) {
       const then = faceOn(laid, tick - gone, offs, held, pace);
-      face = withShouldersHeld(face, then.shoulders.yaw, table.numbers, c);
-      if (!stepped && spec.breath === "face") face = withBodyBreath(face, then);
+      // withShouldersHeld also compensates the eyes, which never enter the mount transform.
+      if (Number.isFinite(face.shoulders.yaw - then.shoulders.yaw)) face = { ...face, shoulders: then.shoulders };
     }
     // A sip begun inside a look's ease (the lead's B4922 (3), B4933; lookhold.ts, `riseInsideEase`), for a man whose
     // head and neck rise by a list of their own: as his man.ts draws it.
@@ -531,10 +540,12 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     const breathAct = o.breathAct === false ? 0 : breathActAt(s.lineId, s.lineSince, tick, k, clock.tickHz) * (1 - Math.min(1, Math.max(0, off)));
     if (breathAct > 0) face = { ...face, head: { ...face.head, pitch: face.head.pitch + BREATH_ACT_DIP_RAD * breathAct } };
     const idle = spec.character.idle;
-    const breath =
-      spec.breath === "own"
-        ? Math.sin((2 * Math.PI * ((Math.floor(tick / k) * k) / clock.tickHz)) / idle.breathSeconds)
-        : Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth));
+    // Breath is independent of eye origin. Even when the face has begun its next line, keep
+    // the body's line and its own whole step, just as the drawer does in withBodyBreath.
+    const chest = spec.breath === "face" ? faceAt(inputOf(world, stepped ? tick : tick - gone)).breath : null;
+    const breath = chest
+      ? Math.max(-2, Math.min(2, chest.chest * chest.depth))
+      : Math.sin((2 * Math.PI * ((Math.floor(tick / k) * k) / clock.tickHz)) / idle.breathSeconds);
     const overs = oversOf(s, tick, k, drawn, off);
     if (said) {
       said.name = drawn.name;
@@ -542,6 +553,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       said.laugh = overs.length > 0 ? overs[overs.length - 1]!.size : 0;
     }
     const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct, overs);
+    if (said) said.trunk = { chest: toRoom(laid.C), yaw: face.shoulders.yaw, riseM: idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct };
     const bend = man === "Donnie" ? bendAt(s, tick, k) : 0;
     const base = qMul(seatTurn, end.Wm);
     const lean = counterLean(s, tick, k);
@@ -569,6 +581,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       return at(world, tick + 1, c, o, over ? drawnAt(book, s, tick, clock.tickHz / clock.puppetStepHz, names) : undefined);
     },
     size,
+    trunkAt: (world, tick, c, o) => {
+      const said: { name: string; step: number; laugh: number; trunk?: TrunkTurn } = { name: "", step: 0, laugh: 0 };
+      at(world, tick, c, o, undefined, said);
+      return said.trunk!;
+    },
     laidAt: (world, tick, c, o) => {
       const said = { name: "", step: 0, laugh: 0 };
       at(world, tick, c, o, undefined, said);

@@ -17,9 +17,10 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
-import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_LEAN, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
-import { fanAimOf } from "../scenes/table/fanhold";
+import { fanAimIn } from "../scenes/table/fanhold";
+import { carriedGlassOf } from "../scenes/table/glasshold";
 import { workingEnd } from "../shop/things";
+import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_LEAN, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
 import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../shop/touch";
 import { timing as roomTiming } from "../scenes/room/layout";
 import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
@@ -188,6 +189,25 @@ export const tableFollowingHands = (table: System): System => ({
  */
 export const PLAYER_FAN_STEP: number = (table as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You") ?? TABLE_FAN.step;
 
+// In grip coordinates. The same card poses, order and thickness the table uses on the following step.
+// A fan only changes its local outline when the other hand takes a card out of it.
+const outlines = new Map<number, readonly Vec3[]>();
+const fanCorners = (count: number): readonly Vec3[] => {
+  const cached = outlines.get(count);
+  if (cached) return cached;
+  const hold = holdOf({ p: [0, 0, 0], q: [0, 0, 0, 1] }, TABLE_FAN.pivotM - FAN_OUT_M);
+  const [w, h, l] = kindOf("card").size;
+  const points: Vec3[] = [];
+  for (let i = 0; i < count; i++) {
+    const c = table.fanCardPose(hold, i, count, PLAYER_FAN_STEP);
+    for (const x of [-w / 2, w / 2]) for (const y of [-h / 2, h / 2]) for (const z of [-l / 2, l / 2]) {
+      points.push(add(c.p, rot(c.q, [x, y, z])));
+    }
+  }
+  outlines.set(count, points);
+  return points;
+};
+
 /** A box that is not flat and whose across and deep differ: its own half sizes, as the kind says them (port.ts, boxHalf). */
 const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
   const k = kindOf(t.kind);
@@ -196,13 +216,18 @@ const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
 
 export const realTablePort = (): TablePort => {
   const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), ...boxHalfOf(t), flat: isFlat(t), where: t.where, owner: t.owner });
+  // One pose per glass. Its rest is not a second target while he sips.
+  const seenShapeOf = (world: Readonly<World>, t: Thing): ThingShape => {
+    const carried = t.kind === "glass" ? carriedGlassOf(world, t, world.tick) : null;
+    return carried ? { ...shapeOf(t), p: carried.p, q: carried.q } : shapeOf(t);
+  };
   const fanShape = (world: Readonly<World>): ThingShape | null => {
     const held = heldFan(world);
     if (held.length > 0) {
       const hand = side(held[0])!;
       const thing = world.hands[hand].holds === FAN_ID ? moreOf(world)[hand]?.thing : null;
       const pose = thing ?? fanThing(gripPoseOf(world.hands[hand].wrist));
-      return { id: FAN_ID, kind: "fan", p: pose.p, q: pose.q, ...FAN_SIZE, flat: true, where: "hand", count: held.length, step: PLAYER_FAN_STEP };
+      return { id: FAN_ID, kind: "fan", p: pose.p, q: pose.q, ...FAN_SIZE, flat: true, where: "hand", count: held.length, step: PLAYER_FAN_STEP, floorCorners: fanCorners(held.length) };
     }
     const row = lyingRow(world);
     // the row is taken up when every card dealt to him has landed
@@ -210,7 +235,7 @@ export const realTablePort = (): TablePort => {
     const q = row[Math.floor(row.length / 2)].q;
     const mid: Vec3 = [0, 0, 0];
     for (const t of row) for (let a = 0; a < 3; a++) mid[a] += t.p[a] / row.length;
-    return { id: FAN_ID, kind: "fan", p: add(mid, rot(q, [0, 0, FAN_OUT_M])), q, ...FAN_SIZE, flat: true, where: "table", count: row.length, step: PLAYER_FAN_STEP };
+    return { id: FAN_ID, kind: "fan", p: add(mid, rot(q, [0, 0, FAN_OUT_M])), q, ...FAN_SIZE, flat: true, where: "table", count: row.length, step: PLAYER_FAN_STEP, floorCorners: fanCorners(row.length) };
   };
   const cardOf = (t: Thing): PlayerCard => ({
     id: t.id,
@@ -255,7 +280,7 @@ export const realTablePort = (): TablePort => {
         if (spotOf(t) === "fan" && side(t) !== null && (other === null || side(t) === other)) out.push(shapeOf(t));
         continue;
       }
-      if (isFree(t) || (t.data.path && t.where === "air")) out.push(shapeOf(t));
+      if (isFree(t) || (t.data.path && t.where === "air")) out.push(seenShapeOf(world, t));
     }
     return out;
   };
@@ -268,7 +293,7 @@ export const realTablePort = (): TablePort => {
     shape: (world, id) => {
       if (id === FAN_ID) return fanShape(world);
       const t = world.things.list.find((x) => x.id === id);
-      return t && t.where !== "away" && t.where !== "man" ? shapeOf(t) : null;
+      return t && t.where !== "away" && t.where !== "man" ? seenShapeOf(world, t) : null;
     },
     near: (world, point, reach, hand) =>
       grabbableBy(world, hand)
@@ -281,7 +306,7 @@ export const realTablePort = (): TablePort => {
       const out: ThingShape[] = [];
       // A card of a man's fan stands where it is drawn in his hand (src/scenes/table/fanhold.ts, the lead's B8309):
       // the place the table measures a closing from, so the pointer and the hand go to the card that is seen.
-      const aim = fanAimOf(world.things.list, world.men, world.tick);
+      const aim = fanAimIn(world, world.tick);
       for (const t of world.things.list) {
         if (!(t.where === "man" && t.owner !== "You" && Number.isFinite(t.p[0] + t.p[1] + t.p[2]))) continue;
         const drawn = aim(t);

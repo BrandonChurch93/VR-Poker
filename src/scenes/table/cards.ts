@@ -4,8 +4,9 @@
 // to rest by rule at the end. The player's five lie in a row and pick up as one fan, faces to the holder
 // (settled S7); a single card can be pinched out of the fan.
 import type { ClockNumbers } from "../../core/tick";
-import type { Pose, Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
-import type { Card, SeatName } from "../../game/events";
+import type { ManState, Pose, Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
+import type { Card, GameEvent, SeatName } from "../../game/events";
+import { alreadyAnswered } from "../men/physicals";
 import { cardOf, indexOf } from "../../game/cards";
 import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
@@ -31,6 +32,10 @@ export const spotOf = (t: Thing): CardSpot => t.data.spot as CardSpot;
 
 const THICK = kindOf("card").size[1];
 const CARD_LONG = kindOf("card").size[2];
+const CARD_WIDE = kindOf("card").size[0];
+/** The half extent of the card along the room's up, not half its length regardless of tilt. */
+export const cardHalfUp = (q: Quat): number =>
+  Math.abs(qTurn(q, [CARD_WIDE / 2, 0, 0])[1]) + Math.abs(qTurn(q, [0, THICK / 2, 0])[1]) + Math.abs(qTurn(q, [0, 0, CARD_LONG / 2])[1]);
 const deckAt = placeOf("deck").at;
 const discardsAt = placeOf("discards");
 
@@ -597,6 +602,7 @@ export const faceOf = (t: Thing): Vec3 => qTurn(t.q, [0, 1, 0]);
 const FAN_OUT_TRIES = 6;
 /** Where each card sits by the hand before it is kept out: three numbers a card, grown once and kept. */
 const FAN_SAT: number[] = [];
+const FAN_HALF_UP: number[] = [];
 const FAN_AT: Vec3 = [0, 0, 0];
 /** poseFan's going round (written in place): where the fan's middle card was on the tick before, where it is put now, and each card from the middle card. */
 const FAN_WAS: Vec3 = [0, 0, 0];
@@ -611,6 +617,7 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
     FAN_SAT[3 * i] = pose.p[0];
     FAN_SAT[3 * i + 1] = pose.p[1];
     FAN_SAT[3 * i + 2] = pose.p[2];
+    FAN_HALF_UP[i] = seat === "You" ? cardHalfUp(pose.q) : CARD_LONG / 2;
     t.q = pose.q;
     t.v = [0, 0, 0];
     t.w = [0, 0, 0];
@@ -619,8 +626,8 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
     t.where = seat === "You" ? "hand" : "man";
     t.data.faceUp = false;
   });
-  // A card in a fan stands on its edge: it is as tall as it is long. It stays out of every solid; with the men's
-  // drawn heads handed on a man is his head over his shoulders, and the fan is moved whole.
+  // The player also holds the fan flat. The table uses each card's projected height; for the men and
+  // the way round a head keep the standing clearance. The whole fan moves together as before.
   const tries = heads === undefined ? 1 : FAN_OUT_TRIES;
   // THE FAN GOES ROUND HIS HEAD, NOT THROUGH IT (the lead's B3289 (6), Dec 8, 2026), as a held thing does
   // (queries.ts, carry; things.ts, heldRound). Put out at the nearest side of where the hand is, the fan was
@@ -659,7 +666,7 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
         FAN_AT[0] = FAN_SAT[3 * i] + sx;
         FAN_AT[1] = FAN_SAT[3 * i + 1] + sy;
         FAN_AT[2] = FAN_SAT[3 * i + 2] + sz;
-        const out = keepOut(FAN_AT, CARD_LONG / 2, CARD_LONG / 2, heads);
+        const out = keepOut(FAN_AT, CARD_LONG / 2, CARD_LONG / 2, heads, undefined, FAN_HALF_UP[i]);
         const dx = out[0] - FAN_AT[0];
         const dy = out[1] - FAN_AT[1];
         const dz = out[2] - FAN_AT[2];
@@ -1378,7 +1385,6 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
  * (`data.showUp`, ticks gone; moved by `stepFanWays`), so the drawer keeps nothing (B818, 3).
  */
 export const SHOW_TURN_TICKS = 7;
-const CARD_WIDE = kindOf("card").size[0];
 /**
  * Which way round a seat's row turns at the show (the lead's B1193 (1), Dec 5, 2026): the way that brings the
  * cards' faces round on the player's side, so the player sees faces coming up, not backs. +1 or -1 times the
@@ -1655,9 +1661,17 @@ export const stepFanWays = (things: ThingsSlice, bodySteps?: (seat: SeatName) =>
       t.p = [row[0] + (inHand[0] - row[0]) * s, row[1] + (inHand[1] - row[1]) * s, row[2] + (inHand[2] - row[2]) * s];
     }
   }
-  // A card that came down this tick lies in the row where `layFanDown` lays it.
-  for (const t of landed) {
-    if (spotOf(t) !== "row") continue;
+  // A card that came down this tick lies in the row where `layFanDown` lays it: by slot, each on those laid
+  // before it. THE CARDS THAT LAND TOGETHER HOLD ONE ANOTHER UP ONLY ONCE LAID (the lead's B8408, Dec 16, 2026:
+  // "fix contact if false"). On the way's last tick they stand at the row's place all in one plane, and each was
+  // laid in the order of the world's list on the others still standing there. MEASURED before (tests/
+  // table.private, seed 1987, Vince's five at B8.01): 3 2 1 2 3 cards' thicknesses over the felt on the tick
+  // they lay (the middle one on nothing; 4 in another night's order: 1.2 mm), then steps of 0.3 mm on three
+  // ticks to 2 1 0 1 2, slots 1 and 3 in one plane and over one another. So the ones landing are first in the
+  // air, where a flat thing holds up nothing (things.ts, `pileUnderAt`), and are laid slot by slot.
+  const down = landed.filter((t) => spotOf(t) === "row").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+  for (const t of down) t.where = "air";
+  for (const t of down) {
     const seat = t.data.seat as SeatName;
     const at = rowPlace(seat, Number(t.data.slot));
     layAt(things, t, at[0], at[1], qLying(ROWS[seat].yaw, t.data.faceUp === true));
@@ -1773,39 +1787,40 @@ export const FACE_DOWN_LINES: Readonly<Record<string, SeatName>> = { "B8.01": "V
 export interface LineSaid {
   lineId: string;
   speaker: string;
+  setOffTick?: number;
   startTick: number;
   endTick: number;
   cutTick?: number | null;
 }
-/**
- * One tick of those lines. While the man says such a line (from its first tick to its end or its cut) the cards
- * of his fan that no hand holds go face down into his row by `layFanOnItsWay`: over the way's own ticks from
- * where each stands (a fan in the middle of its way up goes down from where it had got to), each in its own slot,
- * the same five things, still his (`owner`, `data.seat`). MEASURED before this (seed 1987, preset hand.deal, a
- * hand closing on his held fan): the closing told, the hand holding nothing, B8.01 said, and his five standing in
- * his fan to the end. A turn of his that starts while he says it takes his row up in the game's step and it is
- * laid again here in the same step, before any tick of the way: his cards stay down. After the line they come up
- * as his row does: at his next turn (index.ts, turn_started). Nothing is made on a tick no such line is said.
- */
-export const stepFaceDownLines = (things: ThingsSlice, speaking: readonly Readonly<LineSaid>[] | null | undefined, tick: number): void => {
-  if (!speaking || speaking.length === 0 || !Number.isFinite(tick)) return;
+/** Turn the original fan, in place in the deal. Never take a card away
+ * from a hand or a path. An interrupted lift reverses where it stood. */
+function turnPrivate(things: ThingsSlice, seat: SeatName, tick: number) {
+  let inFan = false;
+  for (const t of things.list) {
+    if (!t || t.kind !== "card" || t.data?.seat !== seat || spotOf(t) !== "fan") continue;
+    if (t.owner !== seat || t.heldBy !== null || t.data.path || t.where === "away") return;
+    inFan = true;
+  }
+  if (inFan) layFanOnItsWay(things, seat, false, tick);
+}
+
+/** A grab travels from shop to game and then to the next table tick.
+ * Never wait for a slot in the conversation or replay the same grab
+ * against a later hand. A lean or an older take still has the line alone. */
+export const stepFaceDownLines = (things: ThingsSlice, speaking: readonly Readonly<LineSaid>[] | null | undefined,
+  tick: number, happenings?: readonly GameEvent[], vince?: Readonly<ManState>): void => {
+  if (!Number.isFinite(tick)) return;
+  if (happenings?.some(e => e.kind === "thing_done" && e.name === "hands.grab.cards.vince" &&
+      e.man === "Vince" && e.happenedTick != null && e.tick === tick - 1)) turnPrivate(things, "Vince", tick);
+  if (!speaking?.length) return;
   for (let i = 0; i < speaking.length; i++) {
     const line = speaking[i];
     if (!line) continue;
     const seat = FACE_DOWN_LINES[line.lineId];
     if (seat === undefined || line.speaker !== seat || !(line.startTick <= tick) || !(tick < line.endTick)) continue;
     if (typeof line.cutTick === "number" && tick >= line.cutTick) continue;
-    let inFan = false;
-    for (const t of things.list) {
-      if (!t || t.kind !== "card" || t.data?.seat !== seat || spotOf(t) !== "fan") continue;
-      // A card of his a hand holds, or one a path moves, is left where it is: the whole fan waits for it.
-      if (t.heldBy !== null || t.data.path || t.where === "away") {
-        inFan = false;
-        break;
-      }
-      inFan = true;
-    }
-    if (inFan) layFanOnItsWay(things, seat, false, tick);
+    if (vince && seat === "Vince" && alreadyAnswered(vince, line.lineId, line.setOffTick)) continue;
+    turnPrivate(things, seat, tick);
   }
 };
 

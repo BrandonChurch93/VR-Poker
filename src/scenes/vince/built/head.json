@@ -1,8 +1,8 @@
 {
  "about": "Made by `npx tsx src/scenes/men/headtable.tool.ts` from the body's and the head's files. Do not edit by hand. For world.men.<man>.headDrawn (src/scenes/men/headsum.ts; the lead's B2943 (2), B2948, B3338 (1)). `spine`: the bones from the first to `chest`, whose turns on every step are the arms' table's (arms.json). `neck`, `head`, `mount`: where each hangs under the one before (`at`, metres) and its own turn (`q`: x, y, z, w); no performance of the file moves them. `middleOwn`, `halfM`: the middle and the half sizes of the box of the head's drawn points (the meshes head and hair, a marked neck's skirt left out; `boxOf` says what was counted) in the head root's own axes, from the film head; in z the half depth of the skin at and above the eyes. `eyesOwn`: his eyeballs there. `numbers`: what the face player is told of his head. `sips`: his sips' rows as his drawer reads them from the clips as posed (src/scenes/men/sip.ts). `roughApart`: how far the rough head's middle and half sizes stand off, metres, and (`lateM`) the most a length of `late` differs in the film body. `late`: what his reach counts the late steps of a push's clip from (src/scenes/men/reach.ts, `lateTable`; src/scenes/men/latestep.ts), from the ROUGH body on his seat (the tier the game's page draws). `linesHz`, `lines`: the lines he says, by id, from public/faces: the file's frames, then five numbers for each nod, lift and beat of it (the kind's place in that list, the frame, the amount, the rise, the fall), which the face player lays on his head's pitch and his breath (the lead's B3455 (2)). tests/men.headdrawn.test.ts holds it equal to the files.",
  "from": {
-  "body.film": "public/assets/men/vince-body.film.glb blob e6fdb2a63424cd57b013f6b403be5fbf3333b530",
-  "body.rough": "public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53",
+  "body.film": "public/assets/men/vince-body.film.glb blob 000a00befef02b7f31ce916487317b25dd964ad0",
+  "body.rough": "public/assets/men/vince-body.rough.glb blob d5e9b31128f21b48d5b007da7c3d808ba3a89549",
   "head.film": "public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568",
   "head.rough": "public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc"
  },
@@ -102,6 +102,13 @@
    "steps": 54,
    "top": 23,
    "lowers": 28
+  },
+  "vince.action.sip.3": {
+   "grab": 12,
+   "back": 39,
+   "steps": 51,
+   "top": 23,
+   "lowers": 28
   }
  },
  "late": {
@@ -113,17 +120,17 @@
   ],
   "piles": [
    [
-    -0.395,
-    0.026
+    -0.4115,
+    0.0305
    ],
    [
-    -0.35,
+    -0.325,
     0.088
    ]
   ],
   "mid": [
-   -0.3725,
-   0.056999999999999995
+   -0.36824999999999997,
+   0.05925
   ],
   "pileM": 0.045,
   "stepMostM": 0.06,
@@ -134,16 +141,16 @@
     "first": 3,
     "steps": 22,
     "pad": [
-     0.0303497927787079,
-     0.031022487031883098
+     0.04499658751093929,
+     0.030830945131555453
     ],
     "grip": [
-     0.10261411676919908,
-     -0.09611756286864367,
-     -0.05423100111963182
+     0.07257467515134285,
+     -0.10151359648513572,
+     -0.07747298158563207
     ],
-    "yUp": 0.013163695695858232,
-    "floorY": 0.7555204705617928,
+    "yUp": 0.013124440139720858,
+    "floorY": 0.7501244401397209,
     "ways": {
      "vince.action.top-up-his-money.1": [
       0.2729570634998527,
@@ -293,16 +300,16 @@
     "first": 3,
     "steps": 26,
     "pad": [
-     0.0303497927787079,
-     0.031022487031883098
+     0.04499658751093929,
+     0.030830945131555453
     ],
     "grip": [
-     0.10261411676919908,
-     -0.09611756286864367,
-     -0.05423100111963182
+     0.07257467515134285,
+     -0.10151359648513572,
+     -0.07747298158563207
     ],
-    "yUp": 0.013163695695858232,
-    "floorY": 0.7555204705617928,
+    "yUp": 0.013124440139720858,
+    "floorY": 0.7501244401397209,
     "ways": {
      "vince.action.top-up-his-money.1": [
       0.2729570634998527,
@@ -480,16 +487,16 @@
     "first": 4,
     "steps": 24,
     "pad": [
-     0.0303497927787079,
-     0.031022487031883098
+     0.04499658751093929,
+     0.030830945131555453
     ],
     "grip": [
-     0.10261411676919908,
-     -0.09611756286864367,
-     -0.05423100111963182
+     0.07257467515134285,
+     -0.10151359648513572,
+     -0.07747298158563207
     ],
-    "yUp": 0.013163695695858232,
-    "floorY": 0.7555204705617928,
+    "yUp": 0.013124440139720858,
+    "floorY": 0.7501244401397209,
     "ways": {
      "vince.action.top-up-his-money.1": [
       0.2729570634998527,
@@ -646,16 +653,16 @@
     "first": 3,
     "steps": 22,
     "pad": [
-     0.0303497927787079,
-     0.031022487031883098
+     0.04499658751093929,
+     0.030830945131555453
     ],
     "grip": [
-     0.10261411676919908,
-     -0.09611756286864367,
-     -0.05423100111963182
+     0.07257467515134285,
+     -0.10151359648513572,
+     -0.07747298158563207
     ],
-    "yUp": 0.013163695695858232,
-    "floorY": 0.7555204705617928,
+    "yUp": 0.013124440139720858,
+    "floorY": 0.7501244401397209,
     "ways": {
      "vince.action.top-up-his-money.1": [
       0.2729570634998527,
@@ -805,16 +812,16 @@
     "first": 3,
     "steps": 26,
     "pad": [
-     0.0303497927787079,
-     0.031022487031883098
+     0.04499658751093929,
+     0.030830945131555453
     ],
     "grip": [
-     0.10261411676919908,
-     -0.09611756286864367,
-     -0.05423100111963182
+     0.07257467515134285,
+     -0.10151359648513572,
+     -0.07747298158563207
     ],
-    "yUp": 0.013163695695858232,
-    "floorY": 0.7555204705617928,
+    "yUp": 0.013124440139720858,
+    "floorY": 0.7501244401397209,
     "ways": {
      "vince.action.top-up-his-money.1": [
       0.2729570634998527,
@@ -992,16 +999,16 @@
     "first": 3,
     "steps": 31,
     "pad": [
-     0.0303497927787079,
-     0.031022487031883098
+     0.04499658751093929,
+     0.030830945131555453
     ],
     "grip": [
-     0.10261411676919908,
-     -0.09611756286864367,
-     -0.05423100111963182
+     0.07257467515134285,
+     -0.10151359648513572,
+     -0.07747298158563207
     ],
-    "yUp": 0.013163695695858232,
-    "floorY": 0.7555204705617928,
+    "yUp": 0.013124440139720858,
+    "floorY": 0.7501244401397209,
     "ways": {
      "vince.action.top-up-his-money.1": [
       0.2729570634998527,
@@ -1214,16 +1221,16 @@
     "first": 3,
     "steps": 35,
     "pad": [
-     0.0303497927787079,
-     0.031022487031883098
+     0.04499658751093929,
+     0.030830945131555453
     ],
     "grip": [
-     0.10261411676919908,
-     -0.09611756286864367,
-     -0.05423100111963182
+     0.07257467515134285,
+     -0.10151359648513572,
+     -0.07747298158563207
     ],
-    "yUp": 0.013163695695858232,
-    "floorY": 0.7555204705617928,
+    "yUp": 0.013124440139720858,
+    "floorY": 0.7501244401397209,
     "ways": {
      "vince.action.top-up-his-money.1": [
       0.2729570634998527,
@@ -1464,16 +1471,16 @@
     "first": 3,
     "steps": 28,
     "pad": [
-     0.0303497927787079,
-     0.031022487031883098
+     0.04499658751093929,
+     0.030830945131555453
     ],
     "grip": [
-     0.10261411676919908,
-     -0.09611756286864367,
-     -0.05423100111963182
+     0.07257467515134285,
+     -0.10151359648513572,
+     -0.07747298158563207
     ],
-    "yUp": 0.013163695695858232,
-    "floorY": 0.7555204705617928,
+    "yUp": 0.013124440139720858,
+    "floorY": 0.7501244401397209,
     "ways": {
      "vince.action.top-up-his-money.1": [
       0.2729570634998527,
@@ -1665,16 +1672,16 @@
     "first": 9,
     "steps": 28,
     "pad": [
-     0.0303497927787079,
-     0.031022487031883098
+     0.04499658751093929,
+     0.030830945131555453
     ],
     "grip": [
-     0.10261411676919908,
-     -0.09611756286864367,
-     -0.05423100111963182
+     0.07257467515134285,
+     -0.10151359648513572,
+     -0.07747298158563207
     ],
-    "yUp": 0.013163695695858232,
-    "floorY": 0.7555204705617928,
+    "yUp": 0.013124440139720858,
+    "floorY": 0.7501244401397209,
     "ways": {
      "vince.action.top-up-his-money.1": [
       0.2729570634998527,
@@ -1828,7 +1835,7 @@
   "boxOf": [
    "head 7439 of 7439 points"
   ],
-  "lateM": 0.003772225
+  "lateM": 0.003831454
  },
  "linesHz": 60,
  "lines": {

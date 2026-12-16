@@ -26,6 +26,7 @@ import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
+import { carriedGlassesIn } from "./glasshold";
 import { lostByLean, stepPours } from "./pour";
 import { stepDrinks } from "./drinks";
 import { stepBought } from "./bought";
@@ -70,8 +71,16 @@ type Clock = Ctx["clock"];
  * hand. A pot is the dealer's to give whoever wins it (the lead's B8053, Dec 15, 2026: the dealer answers
  * pot_pushed with his push for every winner, src/scenes/sal/puppet/respond.ts, and a man's own giver has no
  * steps for a pot, so pieces stamped to the winner went alone).
+ * A stack that comes back out of the pot is the dealer's to slide to whoever it comes back to, as it was for the
+ * player alone (the lead's B8426, Dec 16, 2026: "get real hands under the returned stacks: choose Sal to slide for
+ * all seats if the receiver cannot reach"). It lies on the heap, 811 to 882 mm from the receiver's seat and 434 mm
+ * past his own pile; his own giver has no steps for it, so stamped to him it went alone. MEASURED before
+ * (tests/table.awardride, night.first, three men built): seed 11, stack.Vince.36 sent 35561; seed 5,
+ * stack.Donnie.8 sent 31695 and stack.You.0 sent 47765: 3 of 3 with no hand's steps. The dealer plays "slide stacks
+ * back" for it (src/scenes/sal/puppet/respond.ts, the men's builder's). Whose the stack is, the count and the
+ * tick are as before.
  */
-const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" || kind === "pot" ? (config.game.dealer as ManName) : seat, kind });
+const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" || kind === "pot" || kind === "take_back" ? (config.game.dealer as ManName) : seat, kind });
 
 /** The seat's cards as the table has them against the cards the game says he holds: give up what he no longer holds, deal what is new. */
 const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => {
@@ -132,8 +141,8 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
         // What the player pushed beyond the round's amount still lies past the line and is his: that goes back
         // under the dealer's name. The pot took what the game took and no more, so nothing of the pot's goes to
         // him (before: the pot gave him the count again; his money on the table stood that much over the game's).
-        if (e.seat === "You") backWhereItLies(things, "You", e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
-        else potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
+        if (e.seat === "You") backWhereItLies(things, "You", e.stacksSlidBack, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
+        else potTo(things, e.seat, e.stacksSlidBack, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
       }
       break;
     }
@@ -141,7 +150,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       pushToPot(things, e.man, e.stacks, tick, clock, { seat: e.man, kind: "call" });
       break;
     case "stacks_returned":
-      potTo(things, e.seat, e.stacks, tick, clock, byOf(e.seat, "take_back"));
+      potTo(things, e.seat, e.stacks, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
       break;
     case "roll_broken":
       breakRoll(things, "You", tick, clock);
@@ -355,6 +364,7 @@ export const system: System = {
     delete world.things.peanutActs;
     delete world.things.owed;
     delete world.things.owedTaken;
+    delete world.things.owedTakes;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
@@ -387,8 +397,8 @@ export const system: System = {
     dealWaiting(world, safeTick, clock);
     stepSalShow(things, world.men?.Sal, safeTick, clock.tickHz / clock.puppetStepHz);
     syncSalFan(world, safeTick);
-    // A man who says "Private." turns his held cards face down (cards.ts, stepFaceDownLines; script B8.01).
-    stepFaceDownLines(things, world.talk?.speaking, safeTick);
+    // Answer a closing hand on the table clock, a lean on the line alone.
+    stepFaceDownLines(things, world.talk?.speaking, safeTick, world.game.happenings, world.men?.Vince);
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
@@ -467,7 +477,7 @@ export const system: System = {
         const told = world.hands.more?.knocks.find((k) => k.side === side);
         const free = was.knockTick === undefined || !Number.isFinite(was.knockTick) || safeTick < was.knockTick || safeTick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
         if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
-        pushWith(things, was.p, now, null, clock.tickHz);
+        pushWith(things, was.p, now, null, clock.tickHz, world, safeTick);
       }
       things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
@@ -488,7 +498,15 @@ export const system: System = {
     );
     stepPeanutReplies(world, safeTick, clock);
     // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
-    stepFreeThings(things, clock, safeTick, headsOf(world.men));
+    // A glass a man has in his hand is not on the felt for what moves there (glasshold.ts; B8358): for the solver's
+    // step it is with him, and stands at its rest again after it. Nothing of it is moved, slept or woken by this.
+    const lifted = carriedGlassesIn(world, things.list, safeTick);
+    for (const g of lifted) g.where = "man";
+    try {
+      stepFreeThings(things, clock, safeTick, headsOf(world.men));
+    } finally {
+      for (const g of lifted) g.where = "table";
+    }
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf, headsOf(world.men));
     // The dice: the pair's name, the face of each that lies, a thrown die's rest said once (dice.ts; B8055).

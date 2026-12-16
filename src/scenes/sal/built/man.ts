@@ -27,11 +27,15 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
-import { actFor, drawnStepOf, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
+import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
+import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
+import { backHoldAt } from "./back";
+import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
+import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
@@ -54,6 +58,8 @@ export const TRANSITION_BLEND_STEPS = 9;
  * before, so that the guard lets go over steps and not in one (B2220 (4), B2517 (3)).
  */
 const GLASS_CARRY: readonly number[] = [0.64, 0.4, 0.16];
+/** The performance whose first step is his arm's rest beside a slide back (./slideback.ts). */
+const SLIDE_REST_CLIP = "sal.action.idle-at-the-table.1";
 /** The puppet steps after the one that cut a reaching sip on which the glass's guard keeps the grip's weight. */
 const CUT_HELD_STEPS = 2;
 /**
@@ -517,9 +523,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const serveRig = makeServeRig(root, body);
   // His take of money owed (./fine.ts, ./finerig.ts): he stands, leans over the felt, and his right hand takes it.
   const fineRig = makeFineRig(root, body.holds.R);
+  const payArm = makePayArm(root);
   const _fineSeat = new THREE.Vector3();
   const _fineZ = new THREE.Vector3();
   const takeOffTracker = makeTakeOffTracker();
+  // The collarbones, for the slide back's arm (./slideback.ts): the serve's rig sets both to rest when it is
+  // asked, and the hand that does not slide keeps what his performance gave it.
+  const slideCollar = { L: root.getObjectByName("shoulder_L") ?? null, R: root.getObjectByName("shoulder_R") ?? null };
+  const _slideCollarQ = new THREE.Quaternion();
+  const _slideCollarQ2 = new THREE.Quaternion();
+  const _slideOtherP = new THREE.Vector3();
+  const _slideOtherQ = new THREE.Quaternion();
   const restHoldV = new THREE.Vector3();
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
@@ -531,7 +545,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const fromScale = bones.map(() => new THREE.Vector3());
   // Room for the poses a draw's mixes ask more than once (see `posed`). Only room: a draw begins with none kept
   // and reads no number an earlier draw wrote.
-  const keptPoses: { name: string; step: number; as: string; n: Float64Array }[] = [];
+  const keptPoses: { name: string; step: number; as: string; stroke?: DrawStroke; n: Float64Array }[] = [];
   const keptObjs: THREE.Object3D[] = [];
 
   // Stateless table-surface clearance guard so hand/finger bones and fingertips never dip through the felt or rail.
@@ -763,6 +777,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       else if (step === 16) step = 15.92;
       else if (step === 17) step = 16.76;
     }
+    // The two knocks before he pays are squeezed to the game's call window.
+    // On the way from the second knock to the grab he draws keys 16, 18, 20.
+    // Split the palm turn over the latter two instead of snapping into the claw.
+    if (name === "sal.action.call.2" && step === 18) step = 17;
+    // On the first toss he turns the whole palm in the last step before the
+    // cut. Start that turn one step earlier. Keep both the grab and release
+    // keys and the last pose a following action blends from.
+    if (name === "sal.action.raise.3" && step === 12) step = 12.4;
     const safeStep = Number.isFinite(step) ? Math.min(Math.max(step, 0), clip.steps - 1) : 0;
     const lo = Math.floor(safeStep);
     const frac = safeStep - lo;
@@ -795,6 +817,26 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
     }
   };
+
+  // The slide back (./slideback.ts): his arm that does not slide rests as his idle has it, from the collarbone
+  // down. Read once here from the idle's first step, and every bone set back to its rest; each draw lays them all again.
+  const slideRest: Record<"L" | "R", { bones: THREE.Object3D[]; q: THREE.Quaternion[] }> = { L: { bones: [], q: [] }, R: { bones: [], q: [] } };
+  if (clips.has(SLIDE_REST_CLIP)) {
+    poseRaw(SLIDE_REST_CLIP, 0);
+    for (const side of ["L", "R"] as const) {
+      slideCollar[side]?.traverse((o) => {
+        slideRest[side].bones.push(o);
+        slideRest[side].q.push(o.quaternion.clone());
+      });
+    }
+    for (let i = 0; i < bones.length; i++) {
+      const o = bones[i]!;
+      const r = rest[i]!;
+      o.position.copy(r.p);
+      o.quaternion.copy(r.q);
+      o.scale.copy(r.s);
+    }
+  }
 
   let disposed = false;
 
@@ -1041,6 +1083,61 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const sipRig = makeSipRig(root, body, head, clips, pose);
   applySipGrip = (name, step) => sipRig.applySipGrip(name, step);
 
+  // The file deals to several seats in one round. The game calls one seat at
+  // a time. Keep the file's fingers, elbow planes and actual release for that
+  // seat, not the long detour to the seat the file happened to deal to first.
+  // These anchors are immutable, in the man's frame, sampled by the very same
+  // pose() the table bakes. pose() itself must stay the unretimed source.
+  const drawAnchor = (side: 0 | 1) => {
+    const arm = reachArms[side]!;
+    const at = root.worldToLocal(arm.hand!.getWorldPosition(new THREE.Vector3()));
+    const hold = root.worldToLocal(body.holds[side ? "R" : "L"].getWorldPosition(new THREE.Vector3()));
+    const turn = root.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(arm.hand!.getWorldQuaternion(new THREE.Quaternion()));
+    return { at, hold, turn, upper: arm.upper!.quaternion.clone(), fore: arm.fore!.quaternion.clone() };
+  };
+  const makeStroke = ({ route }: DrawStroke) => {
+    pose(route.name, 0);
+    const home = [drawAnchor(0), drawAnchor(1)] as const;
+    pose(route.name, DRAW_PICK);
+    const left = drawAnchor(0);
+    pose(route.name, route.leaf);
+    const right = drawAnchor(1);
+    const packet = new THREE.Vector3(...drawPacket(left.hold.toArray(), right.hold.toArray()));
+    return { home, left, right, packet };
+  };
+  const drawAnchors = new Map<string, ReturnType<typeof makeStroke>>();
+  const target = new THREE.Vector3(), packetOffset = new THREE.Vector3();
+  const turn = new THREE.Quaternion(), parentTurn = new THREE.Quaternion();
+  const poseStroke = (p: Now, stroke: DrawStroke): void => {
+    if (reachArms.some((a) => !a.hand?.parent || !a.upper || !a.fore)) return pose(p.name, p.step);
+    const { route, beat } = stroke;
+    let keys = drawAnchors.get(route.seat);
+    if (!keys) drawAnchors.set(route.seat, keys = makeStroke(stroke));
+    pose(p.name, p.step);
+    for (const side of [0, 1] as const) {
+      const arm = reachArms[side]!, hand = arm.hand!;
+      const a = keys.home[side], b = side ? keys.right : keys.left;
+      const inReach = Math.min(1, beat / (side ? DRAW_UP : DRAW_PICK));
+      const lift = Math.min(1, Math.max(0, (beat - DRAW_PICK) / (DRAW_UP - DRAW_PICK)));
+      const onPacket = side ? 1 - throwShare(stroke) : lift;
+      arm.upper!.quaternion.copy(a.upper).slerp(b.upper, inReach);
+      arm.fore!.quaternion.copy(a.fore).slerp(b.fore, inReach);
+      // The palms straddle the packet. Both offsets vanish at the recorded
+      // pickup / release, so neither a cut nor a cold seek can move a key.
+      packetOffset.subVectors(keys.packet, b.hold);
+      packetOffset.y += side ? 0.01 : -0.01;
+      target.copy(b.at).addScaledVector(packetOffset, onPacket).lerp(a.at, 1 - inReach);
+      reachWrist(arm, root.localToWorld(target));
+      turn.copy(a.turn).slerp(b.turn, inReach);
+      turn.premultiply(root.getWorldQuaternion(parentTurn));
+      hand.quaternion.copy(hand.parent!.getWorldQuaternion(parentTurn).invert()).multiply(turn);
+    }
+    wristGuard.apply();
+    liftBlendClearance();
+  };
+  const sameStroke = (a: DrawStroke | undefined, b: DrawStroke | undefined): boolean =>
+    a?.route === b?.route && a?.beat === b?.beat;
+
   // B1197 (1): lazy cumulative arc length of `holds.L` across each sip clip so paced cut-sip carries
   // move at constant speed (<= 60 mm/tick) instead of spiking where the raw clip moves fastest.
   const sipArcCache = new Map<string, number[]>();
@@ -1117,9 +1214,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // (a slice made by hand, an old take) is read by the rule above.
     const given = b.span !== undefined && Number.isFinite(b.span) && b.span > 0 ? b.span : Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2);
     const kEff = stepTicksOf(prevName, given, k);
-    const rawStep = drawnStepOf(prevName, Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff));
-    const step = Number.isFinite(rawStep) ? Math.max(0, Math.min(maxStep, rawStep)) : 0;
-    return { name: prevName, step, as: "PLAYS" };
+    return playingPose(prevName, Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff), b.action, b.variant, maxStep);
   };
 
   const smoothstep01 = (u: number): number => {
@@ -1131,6 +1226,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
 
   const posesMatch = (a: Now, b: Now): boolean => {
+    if (!sameStroke(a.stroke, b.stroke)) return false;
     if (a.name === b.name && a.step === b.step) return true;
     if (Math.abs(restRightWeightAt(a.name, a.step) - restRightWeightAt(b.name, b.step)) > 1e-3) return false;
     poseRaw(a.name, a.step);
@@ -1635,9 +1731,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               }
               if (!eased) break;
             }
-            const weight = (lowEased ? homeShare01 : smoothstep01)((elapsed + 1) / (blendSteps + 1));
+            // Same nine steps and end points, but no sprint in the middle
+            // when leaving a draw: the left hand is still over the packet.
+            const takeHome = lowEased || !!prev.stroke;
+            const weight = (takeHome ? homeShare01 : smoothstep01)((elapsed + 1) / (blendSteps + 1));
             if (hi === 0) {
-              mixTopLow = lowEased;
+              mixTopLow = takeHome;
               mixTopElapsed = elapsed;
               mixTopSteps = blendSteps;
             }
@@ -1757,6 +1856,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
     let salStacksTopY = 0;
     const touchesMoney = s.action === "push a bet" || s.action === "pull in the pot" || s.action === "lose";
+    // The payment his hand is on, if any (./pay.ts; his ante, call and raise as his bet): asked once a draw, by
+    // his body's last whole step. While it is, the lift reads a way's share as his body steps, as below.
+    const payList = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
+    const payStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
+    // Or the stack that comes back out of the pot under his hand (./back.ts; the lead's B8454).
+    const payNow = payArm ? (payHoldAt(payList, payStep, k) ?? backHoldAt(payList, payStep, k, moneyTopInSalsPlace(safeWorld))) : null;
     // His money on a way to or from his place (the lead's B2905 (A); moneyway.ts): the lift reads a thing that is
     // coming from the tick its path begins, at the place it will stand, and one that left where it stood, each by
     // its share of the path's ticks. With none on a way the top is the standing money's, as it was.
@@ -1785,7 +1890,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         for (const m of drawnLanded) standingTop = Math.max(standingTop, m.p[1]! + moneyTopOver(m.kind));
         liftFrom = liftFrom.filter((m) => !drawnLanded.some((x) => x.id === m.id));
       }
-      const liftWay = touchesMoney && liftFrom.length > 0 ? liftFrom.map((m) => ({ ...m, share: moneyShareByStep(m, liftStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) })) : liftFrom;
+      const liftWay = (touchesMoney || payNow) && liftFrom.length > 0 ? liftFrom.map((m) => ({ ...m, share: moneyShareByStep(m, liftStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) })) : liftFrom;
       salStacksTopY = moneyTopWithWay(standingTop, liftWay, feltY);
       salMoneyShare = moneyLiftShare(standingTop, liftWay, feltY);
       // With none standing the share is laid on once, by the lift, not twice: the top is handed over whole.
@@ -1793,7 +1898,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     if (blendBase && blendChain.length > 0) {
       const base = blendBase;
-      const straight = !!cutSipEase && Number.isFinite(homingCutAt);
+      // The draw is posed by its two hand targets. Blending its elbow and
+      // shoulder turns alone swings the wrist far outside the path between
+      // those targets. Carry the wrist in room space through a cut as well.
+      const homeFromSip = Number.isFinite(homingCutAt) ? cutSipEase : null;
+      const straight = !!base.stroke || !!homeFromSip;
       // Each pose of a plain mix is kept out of the standing glass before it is mixed, as it is when it is
       // drawn alone: the mix then runs between poses that are clear of the glass, and the guard after the mix
       // has only what the way between them crosses. A sip's own poses reach for the glass and are left.
@@ -1819,6 +1928,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // written between a draw's mixes: his face and his lean come after the last of them. A mix called after
       // his face or his lean in a draw would have to keep those as well.
       const posePosed = (p: Now): void => {
+        if (p.stroke) {
+          poseStroke(p, p.stroke);
+          outOfGlass(p);
+          return;
+        }
         poseRaw(p.name, p.step);
         headFit.apply(p.name, p.step);
         restRightHandOnRail(p.name, p.step);
@@ -1876,7 +1990,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const posed = (p: Now): void => {
         for (let k = 0; k < keptN; k++) {
           const e = keptPoses[k]!;
-          if (e.name !== p.name || e.step !== p.step || e.as !== p.as) continue;
+          if (e.name !== p.name || e.step !== p.step || e.as !== p.as || !sameStroke(e.stroke, p.stroke)) continue;
           writePosed(e.n);
           if (posedCheck.on) {
             const copy = new Float64Array(e.n.length);
@@ -1903,6 +2017,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         e.name = p.name;
         e.step = p.step;
         e.as = p.as;
+        e.stroke = p.stroke;
         readPosed(e.n);
       };
       /** Writes the mix of the chain's poses. `newest`: the newest pose is laid on at that share, whatever its own. */
@@ -2034,8 +2149,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // the cutter is that pose's action on those steps; six mixes more on such a step, none on any other.
       const rightArm = reachArms[1]!;
       moneyCarry.set(0, 0, 0);
-      const easeBack = straight ? cutSipEase!.back : undefined;
-      const easeAhead = straight ? cutSipEase!.ahead : undefined;
+      const easeBack = homeFromSip?.back;
+      const easeAhead = homeFromSip?.ahead;
       if (easeBack && easeAhead && blendChain.length === 1 && salStacksTopY > 0 && rightArm.hand && now.as === "PLAYS" && !idleNow) {
         const top = blendChain[0]!;
         const topPose = top.pose;
@@ -2105,7 +2220,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
       }
     } else {
-      pose(now.name, now.step);
+      if (now.stroke) poseStroke(now, now.stroke);
+      else pose(now.name, now.step);
       if (salStacksTopY > 0) {
         liftBlendClearance("R", salStacksTopY, restRightNow);
       }
@@ -2134,6 +2250,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // before `faceAt` so his head/eyes track from the leaned torso.
     let servePlan: ServePlan | null = null;
     let isTakeOffPlan = false;
+    // True where the plan is his hand's for the extra he slides back (./slideback.ts): laid by the serve's rig as a take-off's is.
+    let isSlidePlan = false;
+    let slideMend = 0;
+    let slideOtherKept = false;
     // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
     let takeYaw = 0;
     if (!play) {
@@ -2170,6 +2290,48 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
       }
       if (isTakeOffPlan && servePlan) takeYaw = takeOffTrunkYawRad(Math.min(leanRad, MAX_LEAN_RAD), servePlan.side);
+      // 1b'. The extra he slides back (./slideback.ts, B5.01): where no serve and no take-off has him, his hand
+      // goes to the stacks the table sends back under his name. From the stamps and the tick alone.
+      if (!servePlan && leanRad <= 0) {
+        const back = slideBackIn(worldThings, safeTick);
+        if (back) {
+          body.holds.L.getWorldPosition(restHoldV);
+          const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
+          body.holds.R.getWorldPosition(restHoldV);
+          const holdR: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
+          // The rig sets both collarbones to rest to measure; they are given back as they stood.
+          const cL = slideCollar.L, cR = slideCollar.R;
+          if (cL) _slideCollarQ.copy(cL.quaternion);
+          if (cR) _slideCollarQ2.copy(cR.quaternion);
+          const restShoulders = serveRig.measureRestShoulders();
+          if (cL) cL.quaternion.copy(_slideCollarQ);
+          if (cR) cR.quaternion.copy(_slideCollarQ2);
+          leanRad = slideBackLeanAt(back, safeTick, restShoulders, serveRig.palmReachM, s);
+          servePlan = slideBackPlanAt(back, safeTick, { L: holdL, R: holdR }, leanRad, s);
+          isSlidePlan = servePlan !== null;
+          slideMend = isSlidePlan ? slideBackMendAt(back, safeTick, s) : 0;
+          // His other arm: toward its rest in his idle by the plan's own weight, so it plays no part of the
+          // stand-in performance beside the hand on the stacks (the lead's B8391).
+          // Where that wrist then stands in the room, before any lean of the plan's, is kept: it is laid there
+          // again after the lean (below), so his trunk leans and the resting hand does not ride it into his glass
+          // (MEASURED riding it, seed 1: a bone of that hand 36.9 mm inside the glass's wall).
+          if (servePlan) {
+            const otherSide = servePlan.side === "L" ? "R" : "L";
+            const other = slideRest[otherSide];
+            for (let i = 0; i < other.bones.length; i++) other.bones[i]!.quaternion.slerp(other.q[i]!, servePlan.armWeight);
+            const hand = reachArms[otherSide === "L" ? 0 : 1]!.hand;
+            if (hand) {
+              root.updateMatrixWorld(true);
+              hand.getWorldPosition(_slideOtherP);
+              // On the way to its rest it goes over an arc, none at either end (MEASURED without, seed 1: a
+              // bone of a finger 14.5 mm inside the glass's wall under its rim on 5 ticks of the way).
+              if (safeTick < back.touch) _slideOtherP.y += SLIDE_BACK.otherLiftM * Math.sin(Math.PI * servePlan.armWeight);
+              hand.getWorldQuaternion(_slideOtherQ);
+              slideOtherKept = true;
+            }
+          }
+        }
+      }
       if (leanRad > 0) serveRig.applyLean(leanRad);
     }
     // 1c. His take of money owed (the lead's B8265): the pelvis up and to the rail, the spine's bend, the legs
@@ -2545,17 +2707,50 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       riseOnTop(chest, Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive);
       applyFace(head, stepFace);
     }
-    if (!play && !servePlan && !carryingCutSip && !cutSipEase && !inHandNow && linePlay(world, tick)) order.push("line");
+    const mayPlayLine = !play && !servePlan && !carryingCutSip && !cutSipEase && !inHandNow;
+    if (!fineStep && mayPlayLine && linePlay(world, tick)) order.push("line");
     if (servePlan) {
+      // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
+      // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
+      const otherCollar = isSlidePlan ? slideCollar[servePlan.side === "L" ? "R" : "L"] : null;
+      if (otherCollar) _slideCollarQ.copy(otherCollar.quaternion);
       serveRig.applyArm(servePlan, () => wristGuard.apply());
+      // The slide back has no grip, so the rig solves the hold once and the wrist's guard then turns the hand
+      // (MEASURED, seed 1: the hold stood 54 mm off its target). Asked again with the target moved by what
+      // the hold missed, twice: from the plan and the pose of this tick alone. Only while the arm's weight is
+      // whole (the rig asked twice at a part weight goes further each time), and by the plan's own share of
+      // the mend (`slideBackMendAt`), which is none where the weight becomes whole: no step of its own
+      // (MEASURED when it began whole: a step of 71 mm in a tick).
+      if (isSlidePlan && slideMend > 0 && servePlan.armWeight >= 1) {
+        const want = servePlan.target;
+        let aim: [number, number, number] = [want[0], want[1], want[2]];
+        for (let pass = 0; pass < 2; pass++) {
+          root.updateMatrixWorld(true);
+          body.holds[servePlan.side].getWorldPosition(restHoldV);
+          aim = [aim[0] + (want[0] - restHoldV.x) * slideMend, aim[1] + (want[1] - restHoldV.y) * slideMend, aim[2] + (want[2] - restHoldV.z) * slideMend];
+          serveRig.applyArm({ ...servePlan, target: aim }, () => wristGuard.apply());
+        }
+      }
+      if (otherCollar) otherCollar.quaternion.copy(_slideCollarQ);
+      // The slide back's other wrist: laid where it stood in the room before the lean, turned as it was.
+      if (isSlidePlan && slideOtherKept) {
+        const arm = reachArms[servePlan.side === "L" ? 1 : 0]!;
+        if (arm.hand?.parent) {
+          root.updateMatrixWorld(true);
+          reachWrist(arm, _slideOtherP);
+          arm.hand.parent.getWorldQuaternion(_riseP);
+          arm.hand.quaternion.copy(_riseP.invert()).multiply(_slideOtherQ);
+          arm.hand.updateMatrixWorld(true);
+        }
+      }
       // Keep the resting non-serving hand above the felt/rail as the spine leans forward,
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
       liftBlendClearance(offSide, 0, 0, 1, true);
-      if (!isTakeOffPlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
+      if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
         liftBlendClearance(servePlan.side, 0, 0, 1, true);
       }
-      order.push("serve");
+      order.push(isSlidePlan ? "slide" : "serve");
     }
     root.updateMatrixWorld(true);
     // Refine eye vergence to the post-applyBody eye-to-target 3D distance so Sal's two gaze lines
@@ -2680,6 +2875,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         riseLeft(riseM);
       }
     }
+    // His hand to the money he pays with (./pay.ts; the lead's B8339): the right arm alone, at its own length,
+    // on his body's whole steps: with his chest still the step's own (his arms ride the live chest from the next
+    // lines on, as they did), and BEFORE the clear of his standing money, which has the last word.
+    let payIds: readonly string[] | null = null;
+    if (!play && !servePlan && !fineStep && payArm && payNow) {
+      payArm(payNow);
+      payIds = payNow.ids;
+    }
     if (stepRead) {
       // The live face again: his chest as the live face has it (his arms ride it) and the live shapes on his head.
       chest.quaternion.copy(_chestLiveQ);
@@ -2698,14 +2901,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // And the stacks of his that leave from anywhere else on the table (the pot's heap under his arm while he
       // pushes or pulls it; B8075; moneyway.ts, `hisStacksLeavingElsewhere`): read where they stood, by the same share.
       const elsewhere = hisStacksLeavingElsewhere((safeWorld as { things?: { list?: readonly Thing[] } }).things?.list, safeTick);
-      const allWay = elsewhere.length === 0 ? moneyWay : moneyWay.length === 0 ? elsewhere : [...moneyWay, ...elsewhere];
+      const everyWay = elsewhere.length === 0 ? moneyWay : moneyWay.length === 0 ? elsewhere : [...moneyWay, ...elsewhere];
+      // Not the stacks of the payment his hand is on (./pay.ts): the table draws them under his hand by his hand's
+      // steps, and where the world has them on their way meanwhile is no place his arm has to keep clear of.
+      const allWay = payIds && everyWay.length > 0 ? everyWay.filter((m) => !payIds!.includes(m.id)) : everyWay;
       // A thing the world has taken off the table since his last whole step stands for his arm until his next
       // (moneyway.ts, `stoodOnLastStep`): the clear is asked with it standing where it stood.
       let stood: MoneyOnWay[] | null = null;
       for (const m of allWay) if ((m.id === "roll.Sal.0" || m.kind === "stack") && stoodOnLastStep(m, lastStep)) (stood ??= []).push(m);
       // And a stack the table draws landed in his place by his next whole step, at its drawn place (`comingDrawnLanded`).
       const landedNow = s.action !== "pull in the pot" ? NO_WAY : comingDrawnLanded(safeWorld as unknown as World, lastStep + k);
-      if (landedNow.length > 0) stood = stood ? [...stood, ...landedNow] : [...landedNow];
+      // A stack of his in the pot's heap that he pulls in is both: it leaves the heap, and it is drawn landed. Drawn
+      // landed it is read there alone, on every tick: read where it stood in the heap for the one off-step tick the
+      // world takes it off the table, his elbow swivelled with his hold standing (MEASURED night.first seed 3, "pull
+      // in the pot" since 23,424: stack.Sal.7, `pathT0` 23,489, drawn landed from his step 23,488; his right elbow
+      // 8.08 mm against his hold 0.40 mm in the tick 23,491).
+      if (landedNow.length > 0) stood = stood ? [...stood.filter((m) => !landedNow.some((x) => x.id === m.id)), ...landedNow] : [...landedNow];
       const clearWay = stood ? allWay.filter((m) => !stood!.some((x) => x.id === m.id)) : allWay;
       const clearWorld = !stood
         ? safeWorld
@@ -2931,8 +3142,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         entry.mesh.morphTargetInfluences![entry.index] = yieldW;
       }
     }
-    // His take's arms, after all else of his body: the right hold on the step's place, the left wrist where the pose had it.
-    if (fineStep && fineRig) fineRig.arm(fineStep);
+    // First plant both arms on the moving body. A physical catch on the
+    // spare left hand starts at that planted wrist, never at the bent
+    // torso's uncorrected pose. The right hold stays on the stack.
+    if (fineStep && fineRig) {
+      fineRig.arm(fineStep);
+      if (mayPlayLine && linePlay(world, tick)) order.push("line");
+    }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
     return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order, mix: blendBase && blendChain.length > 0 ? { base: blendBase, chain: blendChain.map((c) => ({ pose: c.pose, weight: c.weight })) } : null };
   };

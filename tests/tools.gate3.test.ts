@@ -135,6 +135,25 @@ describe("gate3: the measures", () => {
     expect((g.gripLine(record, "cigar") as Line).status).toBe("none");
     expect((g.gripLine(null, "roll") as Line).status).toBe("none");
   });
+  it("a claimed pass cannot replace five real leaves, a released handle, or the checks along the reach", () => {
+    const shared = { ticks: 350, ticksHeld: 100, deepestMm: 1.25, thumbFromSeatMm: 0.25, blendTicks: 6, restFromAimMm: 0, headClearMm: 100, handsClearMm: 12, underFeltMm: 0 };
+    const fan = { ...shared, heldIn: "card fan", cardsMeasured: 500, ticksRaised: 60, cardsReturned: 5, padGapMm: 7.25, seatGapMm: 0, lagAfterMm: 0 };
+    const lamp = { ...shared, heldIn: "lamp chain", pulls: 1, pullMm: 55, released: true, indexGapMm: 0, gripErrorMm: 0, pending: "unchanged" };
+    for (const n of [fan, lamp]) {
+      const read = (changed: object) => g.gripLine({ grips: [{ grip: n.heldIn, measured: true, pass: true, why: [], numbers: { ...n, ...changed } }] }, n.heldIn).status;
+      expect(read({})).toBe("pass");
+      expect(read({ deepestMm: -0.02, underFeltMm: -2 })).toBe("pass");
+      const distances = n === fan ? ["lagAfterMm", "padGapMm", "seatGapMm"] : ["indexGapMm", "gripErrorMm", "pullMm"];
+      for (const key of ["thumbFromSeatMm", "restFromAimMm", ...distances])
+        expect(read({ [key]: -0.001 })).toBe("fail");
+      for (const changed of [{ ticksHeld: 0 }, { ticksHeld: "100" }, { blendTicks: 8 }, { deepestMm: 4.001 }, { thumbFromSeatMm: 8.1 }, { restFromAimMm: null }, { handsClearMm: -0.002 }, { headClearMm: 0 }, { underFeltMm: 1 }])
+        expect(read(changed)).toBe("fail");
+      const bad = n === fan
+        ? [{ cardsMeasured: 499 }, { cardsReturned: 4 }, { ticksRaised: 101 }, { ticksRaised: 59 }, { lagAfterMm: 3 }, { padGapMm: NaN }, { seatGapMm: 9 }]
+        : [{ pulls: 2 }, { pullMm: 0 }, { released: false }, { pending: "changed" }, { indexGapMm: 2 }, { gripErrorMm: 1 }];
+      for (const changed of bad) expect(read(changed)).toBe("fail");
+    }
+  });
   it("the whole night: not ended, stuck, a wrong card count, cards never counted, a line twice, lines never read or a missing seed is not PASS", () => {
     const night = { seed: 1, mode: "capture", ended: true, ticks: 90000, reason: "bust", handsPlayed: 17, stuck: false, longestQuietTicks: 700, cardsWrong: null, cardsWrongAtTick: null, cardTicks: 80000, linesSaid: 400, linesTwice: [], threw: null };
     expect((g.nightLine({ timed: "the list read", nights: [night] }, [1], "capture") as Line).status).toBe("pass");

@@ -13,7 +13,8 @@
 // and his five standing in his fan to the end of the 420 ticks read: nothing turned them down.
 //
 // HELD HERE:
-//   - the world: from the tick after B8.01 starts his five are his row's, face down, and lie there within the
+//   - the world: from the first table step after the game gets the grab, before B8.01, his five are his row's,
+//     face down, and lie there within the
 //     fan's own way (FAN_WAY_TICKS and the ticks his body steps); the same five things, each in its own slot,
 //     `owner` and `data.seat` Vince on every tick; the hand holds nothing on any tick; no card of his goes more
 //     than 60 mm in a tick by the world's own place; they are still down when the line is over;
@@ -23,10 +24,8 @@
 //   - the step's own rule, on that world after the night's reading: a fan in the middle of its way up goes down
 //     from where it had got to; a turn begun while he says it leaves the cards down; another line, another
 //     speaker, a tick outside the line, a cut line and a card in a hand lay nothing.
-// NOT SHOWN HERE: what Vince's body does with his left hand (the men's: no performance of his names B8.01, his hand
-// keeps the pose of what he plays, empty); when the talk says the line (it waited for Sal's line here, the
-// script has "cuts in": the talk's); a closing at the place his fan is DRAWN (MEASURED below, printed: the world
-// has his fan at the seat's fixed hold, not in his drawn hand; the table tells a closing by the world's place).
+// The closing follows the drawn fan, not the idle fan's old place. The hand that guards his cards is
+// independently read in men.storygrab. The line-only fallback still belongs to a lean or an older recording.
 // Ticks are read, nothing is timed. Headset: UNKNOWN.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -41,9 +40,9 @@ import type { Ctx, FrameInfo, Inputs, InputSource, Stage, Thing, Vec3, World } f
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { parseGlb } from "../src/scenes/sal/built/testing";
-import { system as tableSystem } from "../src/scenes/table";
+import { ROWS, SEATS, eyesOf, groundAt, kindOf, system as tableSystem } from "../src/scenes/table";
 import { FACE_DOWN_LINES, FAN_WAY_TICKS, rowCardPose, stepFaceDownLines, stepFanWays, takeRowUp, type LineSaid } from "../src/scenes/table/cards";
-import { fanAimOf } from "../src/scenes/table/fanhold";
+import { fanAimIn } from "../src/scenes/table/fanhold";
 import { gripPointOf } from "../src/scenes/table/queries";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
 import { joinVince } from "../src/scenes/vince/built/man";
@@ -69,6 +68,22 @@ const CLOSED_TICKS = 30;
 /** Ticks read after the line is over. */
 const AFTER_LINE = 60;
 
+/** A card's thickness, and how far two cards of a man's row may be apart along it and still lie over one another. */
+const CARD_THICK_M = kindOf("card").size[1];
+const CARD_WIDE_M = kindOf("card").size[0];
+const ROW_STEP_M = Math.hypot(ROWS[MAN].step[0], ROWS[MAN].step[1]);
+/** By slot: how many cards' thicknesses the card lies over the top that is under its own place in the world. */
+const layersOf = (his: readonly Thing[]): number[] =>
+  [...his].sort((a, b) => Number(a.data.slot) - Number(b.data.slot)).map((t) => (t.p[1] - (groundAt(t.p[0], t.p[2]).y + CARD_THICK_M / 2)) / CARD_THICK_M);
+/** The player's eyes from his seat, and leaned this far toward the man's seat (level). */
+const LEAN_M = 0.3;
+const EYES = eyesOf("You");
+const EYES_LEANED: Vec3 = (() => {
+  const dx = SEATS[MAN].at[0] - EYES[0];
+  const dz = SEATS[MAN].at[1] - EYES[2];
+  const l = Math.hypot(dx, dz) || 1;
+  return [EYES[0] + (dx / l) * LEAN_M, EYES[1], EYES[2] + (dz / l) * LEAN_M];
+})();
 const dist = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const hisCards = (world: World): Thing[] => world.things.list.filter((t) => t && t.kind === "card" && t.data.seat === MAN).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
 
@@ -130,24 +145,46 @@ interface Played {
   grabbed: { tick: number; id: string; on: string }[];
   /** Ticks a hand of the player's held anything of Vince's, and ticks it held anything at all while it went to the cards and back. */
   heldHis: number;
-  line: { startTick: number; endTick: number } | null;
-  /** By ticks from the line's start: his five as the world has them. */
+  line: { startTick: number; endTick: number; setOffTick?: number } | null;
+  tableAt: number | null;
+  /** By ticks from the grab: his five as the world has them. */
   world: { spots: string; owners: string; seats: string; slots: string; faceUp: string; where: string; onWay: number }[];
   worldStepMost: number;
-  /** The first count from the line's start on which the five lie in his row with no way left. */
+  /**
+   * THE TABLE'S OWN PLANE (the lead's B8408): how many cards' thicknesses each of the five, by slot, lies over
+   * the top under its own place (0: on the felt) on the tick they lie, and on the last tick read; and the
+   * largest step of a card of his on a tick after that one, metres.
+   */
+  layers: number[];
+  layersEnd: number[];
+  afterLieStepMost: number;
+  /**
+   * THE FACES AFTER THE PLAYER'S REACH (the lead's B8383): from the tick the closing is told, on every tick drawn,
+   * each of the five as drawn: the cosine between its face (its own +y) and the line from its middle to the
+   * player's eyes, from his seat and leaned LEAN_M toward the man; over 0 the face is on the player's side.
+   * `downOff`: lying, how far the face is from straight down on the table's plane, degrees, the most.
+   */
+  faces: { ticks: number; seatMost: number; leanMost: number; seatToward: number; leanToward: number; downOff: number };
+  /** The first count from the grab on which the five lie in his row with no way left. */
   lieAt: number | null;
   /** The cards that were his at the fan's tick and are not his five on some later tick read. */
   lost: string[];
   drawn: {
-    /** From the world's place of his fan's middle card to where it is drawn, the tick before the line, metres. */
+    /** From the world's place of his fan's middle card to where it is drawn just before contact, metres. */
     fanFromWorld: number;
     stepMost: number;
     stepMostAt: string;
     /** Steps over STEP_MOST_M on ticks his hold stood. */
     over: number;
     turnMost: number;
-    /** Each card's drawn place and turn against its row's, once it lies: metres and degrees, the most. */
+    /**
+     * Once it lies: each card's drawn place against its row's place in the table's plane (x and z), metres, and
+     * its turn against the row's, degrees, the most; and the drawn card from the world's own card, metres. Its
+     * height is the world's (`layers`): five cards 22 mm apart and 63.5 mm wide lie on one another, and the row's
+     * place as `rowCardPose` gives it has them all in one plane.
+     */
     endOffM: number;
+    endFromWorldM: number;
     endOffDegrees: number;
     ticks: number;
   };
@@ -183,10 +220,10 @@ const play = async (tier: Tier): Promise<Played> => {
         const o = gripPointOf({ p: [0, 0, 0], q: h.wrist.q });
         // RESTATED Dec 16, 2026 (the lead's B8309: "let the live target replace the invisible one ONLY where the
         // drawn fan and the man exist"): the hand is led to where his middle card is drawn on the tick (fanhold.ts,
-        // `fanAimOf`), not to the card's own place in the world, where a closing is no longer told while the man is
+        // `fanAimIn`), not to the card's own place in the world, where a closing is no longer told while the man is
         // there (tests/table.fanaim.test.ts). What is asked of the closing, the line and the turn is as it was.
         const card = w.things.list.find((t) => t && t.id === ids[2]);
-        const seen = (card ? fanAimOf(w.things.list, w.men, tick)(card) : null) ?? target;
+        const seen = (card ? fanAimIn(w, tick)(card) : null) ?? target;
         const to: Vec3 = [seen[0] - o[0], seen[1] - o[1], seen[2] - o[2]];
         if (from === null) from = [...h.wrist.p] as Vec3;
         const n = Math.max(1, Math.ceil(dist(to, from) / HAND_STEP_M));
@@ -211,11 +248,16 @@ const play = async (tier: Tier): Promise<Played> => {
       grabbed: [],
       heldHis: 0,
       line: null,
+      tableAt: null,
       world: [],
       worldStepMost: 0,
+      layers: [],
+      layersEnd: [],
+      faces: { ticks: 0, seatMost: -1, leanMost: -1, seatToward: 0, leanToward: 0, downOff: 0 },
+      afterLieStepMost: 0,
       lieAt: null,
       lost: [],
-      drawn: { fanFromWorld: 0, stepMost: 0, stepMostAt: "", over: 0, turnMost: 0, endOffM: 0, endOffDegrees: 0, ticks: 0 },
+      drawn: { fanFromWorld: 0, stepMost: 0, stepMostAt: "", over: 0, turnMost: 0, endOffM: 0, endFromWorldM: 0, endOffDegrees: 0, ticks: 0 },
       after: world,
     };
     const lost = new Set<string>();
@@ -234,20 +276,26 @@ const play = async (tier: Tier): Promise<Played> => {
       for (const id of ids) if (!his.some((t) => t.id === id)) lost.add(id);
       const now = places();
       for (const id of ids) got.worldStepMost = Math.max(got.worldStepMost, dist(now.get(id)!, was.get(id)!));
+      if (got.lieAt !== null) for (const id of ids) got.afterLieStepMost = Math.max(got.afterLieStepMost, dist(now.get(id)!, was.get(id)!));
       was = now;
       if (got.line === null) {
         const said = world.talk.speaking.find((l) => l.lineId === LINE && l.speaker === MAN);
         if (said) {
-          got.line = { startTick: said.startTick, endTick: said.endTick };
+          got.line = { startTick: said.startTick, endTick: said.endTick, setOffTick: said.setOffTick };
           end = said.endTick + AFTER_LINE;
-          // The tick before the line's first step of the table: where the fan is drawn against where the world has it.
-          if (drawnWas) got.drawn.fanFromWorld = dist(drawnWas.at.get(ids[2]!)!.p, target);
         }
       }
-      // Drawn at every tick up to the line and through the way down (the drawer keeps nothing: tests/table.fansteps.test.ts).
-      const count = got.line ? world.tick - got.line.startTick : -1;
+      const count = got.grabbed.length ? world.tick - got.grabbed[0]!.tick : -1;
+      if (count === 0 && drawnWas) got.drawn.fanFromWorld = dist(drawnWas.at.get(ids[2]!)!.p, target);
+      for (const e of world.game.happenings) if (e.kind === "thing_done" && e.name === "hands.grab.cards.vince") {
+        expect(e.man).toBe(MAN);
+        expect(e.happenedTick).toBe(got.grabbed[0]!.tick - 1);
+        expect(got.tableAt).toBeNull();
+        // The world clock advances after stepping. Things read the game's events on the following step.
+        got.tableAt = count + 1;
+      }
       const drawn = count <= WAY_TICKS_MOST + 8 ? scene.draw(world, ids) : null;
-      if (drawn && drawnWas && got.line) {
+      if (drawn && drawnWas && count >= 0) {
         got.drawn.ticks++;
         const holdWent = dist(drawn.hold, drawnWas.hold);
         for (const id of ids) {
@@ -264,8 +312,22 @@ const play = async (tier: Tier): Promise<Played> => {
           got.drawn.turnMost = Math.max(got.drawn.turnMost, (a.q.angleTo(b.q) * 180) / Math.PI);
         }
       }
+      if (drawn && got.grabbed.length > 0) {
+        got.faces.ticks++;
+        for (const id of ids) {
+          const d = drawn.at.get(id)!;
+          const face = new THREE.Vector3(0, 1, 0).applyQuaternion(d.q);
+          const cosTo = (eyes: readonly number[]): number => face.dot(new THREE.Vector3(eyes[0]! - d.p[0]!, eyes[1]! - d.p[1]!, eyes[2]! - d.p[2]!).normalize());
+          const seat = cosTo(EYES);
+          const lean = cosTo(EYES_LEANED);
+          got.faces.seatMost = Math.max(got.faces.seatMost, seat);
+          got.faces.leanMost = Math.max(got.faces.leanMost, lean);
+          if (seat > 0) got.faces.seatToward++;
+          if (lean > 0) got.faces.leanToward++;
+        }
+      }
       drawnWas = drawn;
-      if (got.line) {
+      if (count >= 0) {
         const onWay = his.filter((t) => typeof t.data.fanUp === "number").length;
         got.world.push({
           spots: his.map((t) => `${String(t.data.spot)}${t.data.path ? "~" : ""}`).join(),
@@ -278,16 +340,21 @@ const play = async (tier: Tier): Promise<Played> => {
         });
         if (got.lieAt === null && his.length === 5 && onWay === 0 && his.every((t) => t.data.spot === "row" && t.where === "table")) {
           got.lieAt = count;
+          got.layers = layersOf(his);
           const lying = scene.draw(world, ids);
           for (const t of his) {
             const row = rowCardPose(MAN, Number(t.data.slot), false);
             const d = lying.at.get(t.id)!;
-            got.drawn.endOffM = Math.max(got.drawn.endOffM, dist(d.p, row.p));
+            got.drawn.endOffM = Math.max(got.drawn.endOffM, Math.hypot(d.p[0]! - row.p[0], d.p[2]! - row.p[2]));
+            got.drawn.endFromWorldM = Math.max(got.drawn.endFromWorldM, dist(d.p, t.p));
+            // (the table's top is level: straight down is the plane's own way down)
+            got.faces.downOff = Math.max(got.faces.downOff, (new THREE.Vector3(0, 1, 0).applyQuaternion(d.q).angleTo(new THREE.Vector3(0, -1, 0)) * 180) / Math.PI);
             got.drawn.endOffDegrees = Math.max(got.drawn.endOffDegrees, (d.q.angleTo(new THREE.Quaternion(row.q[0], row.q[1], row.q[2], row.q[3])) * 180) / Math.PI);
           }
         }
       }
     }
+    got.layersEnd = layersOf(hisCards(world));
     got.lost = [...lost];
     return got;
   } finally {
@@ -332,21 +399,24 @@ describe("B8.01 (Vince, B8.m01): a hand closes on the fan he holds in a dealt ha
     expect(g.heldHis).toBe(0);
     expect(g.line, `${LINE} was not said`).not.toBeNull();
     expect(g.line!.startTick).toBeGreaterThan(g.grabbed[0]!.tick);
+    expect(g.line!.setOffTick).toBe(g.grabbed[0]!.tick - 1);
   });
 
-  test("from the tick after the line starts his cards are his row's, face down, and lie there within the fan's own way; they are down when the line is over", () => {
+  test("his five go down on the first table step, before the line, and stay there after it", () => {
     const g = got.rough;
     const rows = g.world;
-    console.log(`MEASURED seed ${SEED}: the five lie in his row ${g.lieAt} ticks after ${LINE} starts (the way ${FAN_WAY_TICKS} ticks and the ticks his body steps); the world's largest step of a card of his in a tick ${(g.worldStepMost * 1000).toFixed(1)} mm; read to ${rows.length - 1} ticks after the start.`);
-    expect(rows[0]!.spots, "on the line's first tick the table has not stepped on it yet").toBe("fan,fan,fan,fan,fan");
-    for (let k = 1; k < rows.length; k++) {
+    console.log(`MEASURED seed ${SEED}: first table step +${g.tableAt}, five lying +${g.lieAt} ticks from the grab; maximum world step ${(g.worldStepMost * 1000).toFixed(1)} mm; read to +${rows.length - 1}.`);
+    expect(g.tableAt).toBe(2);
+    for (let k = 0; k < g.tableAt!; k++) expect(rows[k]!.spots).toBe("fan,fan,fan,fan,fan");
+    for (let k = g.tableAt!; k < rows.length; k++) {
       expect([k, rows[k]!.spots, rows[k]!.faceUp]).toEqual([k, "row,row,row,row,row", "down,down,down,down,down"]);
     }
     expect(g.lieAt).not.toBeNull();
     expect(g.lieAt!).toBeGreaterThanOrEqual(FAN_WAY_TICKS);
     expect(g.lieAt!).toBeLessThanOrEqual(WAY_TICKS_MOST);
+    expect(g.grabbed[0]!.tick + g.lieAt!).toBeLessThan(g.line!.startTick);
     for (let k = g.lieAt!; k < rows.length; k++) expect([k, rows[k]!.where, rows[k]!.onWay]).toEqual([k, "table,table,table,table,table", 0]);
-    expect(rows.length - 1).toBeGreaterThanOrEqual(g.line!.endTick - g.line!.startTick + AFTER_LINE - 1);
+    expect(rows.length - 1).toBeGreaterThanOrEqual(g.line!.endTick - g.grabbed[0]!.tick + AFTER_LINE - 1);
     expect(g.worldStepMost).toBeLessThanOrEqual(STEP_MOST_M);
   });
 
@@ -365,18 +435,72 @@ describe("B8.01 (Vince, B8.m01): a hand closes on the fan he holds in a dealt ha
     const g = got[tier];
     const d = g.drawn;
     console.log(
-      `MEASURED ${tier}, seed ${SEED}: ${d.ticks} ticks drawn from the line's start; the largest step of a card with his hold still ${(d.stepMost * 1000).toFixed(1)} mm (${d.stepMostAt}), over ${STEP_MOST_M * 1000} mm ${d.over}; the largest turn in a tick ${d.turnMost.toFixed(1)} degrees; lying, drawn ${(d.endOffM * 1000).toFixed(2)} mm and ${d.endOffDegrees.toFixed(2)} degrees from the row's place face down; before the line his fan's middle card is drawn ${(d.fanFromWorld * 1000).toFixed(0)} mm from the world's place of it.`,
+      `MEASURED ${tier}, seed ${SEED}: ${d.ticks} ticks drawn from contact; the largest step of a card with his hold still ${(d.stepMost * 1000).toFixed(1)} mm (${d.stepMostAt}), over ${STEP_MOST_M * 1000} mm ${d.over}; the largest turn in a tick ${d.turnMost.toFixed(1)} degrees; lying, drawn ${(d.endOffM * 1000).toFixed(2)} mm in the table's plane and ${d.endOffDegrees.toFixed(2)} degrees from the row's place face down, ${(d.endFromWorldM * 1000).toFixed(3)} mm from the world's own card; before the line his fan's middle card is drawn ${(d.fanFromWorld * 1000).toFixed(0)} mm from the world's place of it.`,
     );
     expect(d.ticks).toBeGreaterThanOrEqual(FAN_WAY_TICKS);
     expect(d.over).toBe(0);
     expect(d.turnMost).toBeLessThanOrEqual(TURN_MOST_DEGREES);
+    // In the table's plane it is at its row's place; its height is the world's own card's (the test below).
     expect(d.endOffM).toBeLessThan(0.001);
+    expect(d.endFromWorldM).toBeLessThan(0.00001);
     expect(d.endOffDegrees).toBeLessThan(1);
+  });
+
+  test("on the table's own plane: on the tick they lie each card rests on the felt or on a card of his row under it, no two that lie over one another are in one plane, and none of them steps again", () => {
+    const g = got.rough;
+    const said = (l: readonly number[]) => l.map((v) => v.toFixed(2)).join(" ");
+    console.log(`MEASURED seed ${SEED}: his five by slot, cards' thicknesses (${CARD_THICK_M * 1000} mm) over the felt under each: ${said(g.layers)} on the tick they lie, ${said(g.layersEnd)} on the last tick read; the largest step of a card of his after the tick they lie ${(g.afterLieStepMost * 1000).toFixed(3)} mm; two cards of the row lie over one another to ${Math.ceil(CARD_WIDE_M / ROW_STEP_M) - 1} slots apart (${ROW_STEP_M * 1000} mm a slot, a card ${CARD_WIDE_M * 1000} mm wide).`);
+    expect(g.layers.length).toBe(5);
+    const whole = g.layers.map((v) => Math.round(v));
+    // (a whole number of cards over the felt, to a hundredth of a card; none under it)
+    g.layers.forEach((v, i) => expect([i, Math.abs(v - whole[i]!) < 0.01, whole[i]! >= 0]).toEqual([i, true, true]));
+    for (let a = 0; a < 5; a++) {
+      const over = (b: number): boolean => b !== a && Math.abs(a - b) * ROW_STEP_M < CARD_WIDE_M;
+      // No card in the plane of one it lies over.
+      for (let b = a + 1; b < 5; b++) if (over(b)) expect([a, b, whole[a] !== whole[b]], `slots ${a} and ${b} lie over one another: layers ${said(g.layers)}`).toEqual([a, b, true]);
+      // Over the felt: a card of his row is right under it.
+      if (whole[a]! > 0) expect([a, [0, 1, 2, 3, 4].some((b) => over(b) && whole[b] === whole[a]! - 1)], `slot ${a} lies on nothing: layers ${said(g.layers)}`).toEqual([a, true]);
+    }
+    // They lie as they were laid: no step of a card after that tick, and the same layers at the end.
+    expect(g.afterLieStepMost).toBeLessThan(0.00001);
+    expect(said(g.layersEnd)).toBe(said(g.layers));
+  });
+
+  test.each(["rough", "film"] as const)("%s, as drawn, after the player's reach: from the closing to the cards lying no face of the five is on the player's side, from his seat or leaned 0.3 m toward Vince, and lying each is face down on the table's plane", (tier) => {
+    const f = got[tier].faces;
+    const deg = (cos: number): string => ((Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI).toFixed(1);
+    console.log(`MEASURED ${tier}, seed ${SEED}: ${f.ticks} ticks drawn from the closing (tick ${got[tier].grabbed[0]?.tick}); the face nearest the player's eyes from his seat ${deg(f.seatMost)} degrees from the line to them (cosine ${f.seatMost.toFixed(3)}), leaned ${LEAN_M} m toward ${MAN} ${deg(f.leanMost)} degrees (${f.leanMost.toFixed(3)}); card ticks with the face on his side ${f.seatToward} and ${f.leanToward}; lying, the face ${f.downOff.toFixed(3)} degrees from straight down on the table's plane.`);
+    expect(f.ticks).toBeGreaterThanOrEqual(FAN_WAY_TICKS);
+    expect([f.seatToward, f.leanToward]).toEqual([0, 0]);
+    expect(f.downOff).toBeLessThan(0.01);
   });
 
   test("the world is the same on both tiers: the same ticks, the same rows", () => {
     expect([got.film.fanTick, got.film.line, got.film.lieAt, got.film.grabbed, got.film.ids]).toEqual([got.rough.fanTick, got.rough.line, got.rough.lieAt, got.rough.grabbed, got.rough.ids]);
     expect(got.film.world).toEqual(got.rough.world);
+  });
+
+  test("with the line muted a fresh grab still turns the fan; stale events and delayed words leave his next fan alone", () => {
+    const w = structuredClone(got.rough.after), v = w.men.Vince;
+    const tick = w.tick + 10, cue = got.rough.line!.setOffTick!;
+    expect(v.replies?.seen[LINE]).toBe(cue);
+    takeRowUp(w.things, MAN);
+    for (let i = 0; i < FAN_WAY_TICKS + 2; i++) stepFanWays(w.things);
+    const event = { kind: "thing_done", name: "hands.grab.cards.vince", man: MAN, hand: 1, tick: tick - 1, happenedTick: tick - 2 } as const;
+    const step = (more: Partial<typeof event> = {}) => stepFaceDownLines(w.things, [], tick, [{ ...event, ...more }], v);
+    step({ tick: tick - 2 });
+    stepFaceDownLines(w.things, [lineAt(tick, { setOffTick: cue })], tick, [], v);
+    expect(hisCards(w).every(t => t.data.spot === "fan")).toBe(true);
+    const card = hisCards(w)[1]!;
+    card.heldBy = "left";
+    step();
+    card.heldBy = null;
+    card.data.path = true;
+    step();
+    delete card.data.path;
+    expect(hisCards(w).every(t => t.data.spot === "fan")).toBe(true);
+    step();
+    expect(hisCards(w).every(t => t.data.spot === "row" && t.owner === MAN && !t.data.faceUp)).toBe(true);
   });
 
   test("the step's own rule: nothing is laid by another line, another speaker, a tick outside the line, a cut line or with a card in a hand; a fan on its way up goes down from where it had got to; a turn begun in the line leaves the cards down", () => {

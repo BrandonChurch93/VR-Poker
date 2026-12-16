@@ -32,6 +32,17 @@ const meshesOf = (root: THREE.Object3D): THREE.Mesh[] => {
 /** The flag a shape of this part carries: none for a built part, the part's own id for one that is not built yet. */
 const flagOf = (part: string): string | undefined => (BUILT_PARTS.has(part) ? undefined : part);
 
+// The lighter has one moving root with two visible pieces, never a second
+// picture in the plain instanced batch. Count active roots, not mesh children.
+const shownLighters = (root: THREE.Object3D) => {
+  const pool = root.getObjectByName("table.thing.lighter.hinged")!;
+  expect(pool.visible).toBe(true);
+  const shown = pool.children.filter((o) => o.visible);
+  expect(shown.map((o) => o.userData.thingId)).toEqual(pool.userData.rows.map((row: { id: string }) => row.id));
+  return shown;
+};
+const inBatch = (name: string, kind: string) => kind !== "lighter" && name === `every ${kind}`;
+
 describe("the table drawn as plain shapes, with no browser", () => {
   it("has a flag written out for the part of every kind of loose thing that is not built, and none for a built one", () => {
     for (const [name, kind] of Object.entries(KINDS)) expect(FLAGGED_PARTS.includes(kind.part), `${name}: ${kind.part}`).toBe(!BUILT_PARTS.has(kind.part));
@@ -43,6 +54,17 @@ describe("the table drawn as plain shapes, with no browser", () => {
     let alone = 0;
     let together = 0;
     for (const t of world.things.list) {
+      if (t.kind === "lighter") {
+        const shown = shownLighters(root).filter((o) => o.userData.thingId === t.id);
+        expect(shown).toHaveLength(1);
+        const slot = shown[0]!;
+        expect(slot.position.toArray()).toEqual(t.p);
+        expect(slot.quaternion.toArray()).toEqual(t.q);
+        expect(slot.children.filter((o) => o.visible).map((o) => o.name)).toEqual(["lighter.body", "lighter.lid"]);
+        for (const piece of slot.children) expect(piece.userData[STAND_IN_MARK]).toBe(flagOf(KINDS[t.kind].part));
+        alone++;
+        continue;
+      }
       const mesh = meshes.find((m) => m.name === t.id);
       if (mesh) {
         // A shape of its own.
@@ -74,7 +96,7 @@ describe("the table drawn as plain shapes, with no browser", () => {
     }
     expect(alone + together).toBe(world.things.list.length);
     // No shape draws more rows than there are things of its kind.
-    for (const m of meshes) if ((m as THREE.InstancedMesh).isInstancedMesh && m.name !== "every liquid") expect((m as THREE.InstancedMesh).count, m.name).toBe(world.things.list.filter((t) => `every ${t.kind}` === m.name).length);
+    for (const m of meshes) if ((m as THREE.InstancedMesh).isInstancedMesh && m.name !== "every liquid") expect((m as THREE.InstancedMesh).count, m.name).toBe(world.things.list.filter((t) => inBatch(m.name, t.kind)).length);
     // Every shape here but the ranking card is plain and unlit (there is no browser: nothing is drawn). The shape of
     // a part that is not built yet is flagged as that part's stand-in; the shape of a built part, T's reach guide
     // and the ranking card carry no flag (B441, 3). The ranking card's box and its face are lit paper with zero
@@ -110,7 +132,7 @@ describe("the table drawn as plain shapes, with no browser", () => {
     const things = world.things.list;
     /** How many times a thing is drawn: its own shape if it is on show, and every drawn row that names it. */
     const timesDrawn = (id: string): number => {
-      let n = 0;
+      let n = shownLighters(root).filter((o) => o.userData.thingId === id).length;
       for (const m of meshesOf(root)) {
         if (m.name === id && m.visible) n++;
         const many = m as THREE.InstancedMesh;
@@ -129,7 +151,7 @@ describe("the table drawn as plain shapes, with no browser", () => {
       for (const m of meshesOf(root)) {
         const many = m as THREE.InstancedMesh;
         if (!many.isInstancedMesh || m.name === "every liquid") continue;
-        expect(many.count, m.name).toBe(things.filter((t) => `every ${t.kind}` === m.name && t.where !== "away").length);
+        expect(many.count, m.name).toBe(things.filter((t) => inBatch(m.name, t.kind) && t.where !== "away").length);
         expect((many.userData.rows as string[]).length, m.name).toBe(many.count);
       }
     };

@@ -317,7 +317,8 @@ export const buildPage = (): PageHandle => {
     if (state === "seated" && page) {
       let over = false;
       try {
-        over = page.world().ui.screen === "over";
+        // B8405: the farewell is said (game.over), not the leaving itself (ui.screen "over"): the ticks run until then.
+        over = page.world().game.over;
       } catch {
         over = false;
       }
@@ -342,7 +343,7 @@ export const buildPage = (): PageHandle => {
     if (state !== "seated" || !page) return;
     let over = false;
     try {
-      over = page.world().ui.screen === "over";
+      over = page.world().game.over;
     } catch {
       over = false;
     }

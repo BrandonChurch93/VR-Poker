@@ -40,10 +40,12 @@ const CATCH_UP_SHORTER = 0.98;
 /** What the catch-up's step is held under its bar by, metres: the wrist is written in rounded numbers (math.ts, tidy). */
 const CATCH_UP_ROOM_M = 1e-6;
 
+type HandOffset = { d: Vec3; r: number; floorOnly?: true };
+
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
   wrist: Vec3,
-  offsets: { d: Vec3; r: number }[],
+  offsets: HandOffset[],
   feltY: number,
   tableRadius: number,
   solids: Solid[],
@@ -78,6 +80,7 @@ export const keepOut = (
           }
         }
       }
+      if (o.floorOnly) continue;
       for (const s of solids) {
         if (s.kind === "ball") {
           if (!Number.isFinite(s.c[0]) || !Number.isFinite(s.c[1]) || !Number.isFinite(s.c[2]) || !Number.isFinite(s.r)) continue;
@@ -243,9 +246,9 @@ const handColliderOffsets = (
   heldShape: ThingShape | null,
   thingInHand: Pose | null,
   around = 0,
-): { d: Vec3; r: number }[] => {
+): HandOffset[] => {
   const local = handPoints(side, { p: [0, 0, 0], q }, pinch, curl, around);
-  const offsets: { d: Vec3; r: number }[] = [
+  const offsets: HandOffset[] = [
     { d: [0, 0, 0], r: HAND.wristRadius },
     { d: rot(q, HAND.palmCollider), r: HAND.palmRadius },
     ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
@@ -256,6 +259,12 @@ const handColliderOffsets = (
   }
   if (heldShape && thingInHand) {
     offsets.push({ d: rot(q, thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
+    // Lift the wrist WITH the fan as the outside card nears the felt or rail. The table still owns
+    // the separate route around a man's head. A small allowance covers rounding of the wrist pose.
+    if (heldShape.floorCorners) {
+      const mid = rot(q, thingInHand.p), turn = qMul(q, thingInHand.q);
+      for (const c of heldShape.floorCorners) offsets.push({ d: add(mid, rot(turn, c)), r: 0.00002, floorOnly: true });
+    }
     // THE HAND'S FLOOR FOR AN AIMED CAN (the lead's B8425; gates' find on 550921fe2: a led wrist turned the
     // extinguisher's body 14 mm into the felt). The one ball at its middle does not reach the ends of a tall thing
     // that is turned in the hand, so a spray can and the extinguisher (grips.ts, isAimed) carry more: a ball of the

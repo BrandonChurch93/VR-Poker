@@ -15,7 +15,7 @@ import {
   actFor,
   HOME_PERFORMANCE,
   playedFor,
-  drawnStepOf,
+  playingPose,
   stepTicksOf,
   tellFor,
   type CigarStepsRow,
@@ -182,11 +182,7 @@ export const planAt = (
         ? b.span
         : Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2);
     const kEff = stepTicksOf(prevName, given, k);
-    const rawStep = drawnStepOf(prevName, Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff));
-    const step = Number.isFinite(rawStep)
-      ? Math.max(0, Math.min(maxStep, rawStep))
-      : 0;
-    return { name: prevName, step, as: "PLAYS" };
+    return playingPose(prevName, Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff), b.action, b.variant, maxStep);
   };
   let now: Now = rawNow;
   let carryingCutSip = false;
@@ -550,7 +546,10 @@ export const planAt = (
             )
               break;
           }
-          const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
+          // A cut draw keeps the same return ramp as man.ts.
+          const weight = (prev.stroke ? homeShare01 : smoothstep01)(
+            (elapsed + 1) / (blendSteps + 1),
+          );
           if (hi === 0) {
             mixTopElapsed = elapsed;
             mixTopSteps = blendSteps;

@@ -6,12 +6,14 @@ export interface TreeMark {
 }
 export interface DistStamp extends TreeMark {
   index: string;
+  embedded?: boolean;
   [more: string]: unknown;
 }
 export interface Where {
   root: string;
   distDir?: string;
   stampPath?: string;
+  embedded?: boolean;
 }
 export interface DistRead {
   ok: boolean;

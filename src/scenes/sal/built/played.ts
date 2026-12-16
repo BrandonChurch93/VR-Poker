@@ -18,6 +18,7 @@
 //      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
 import type { ManState } from "../../../core/world";
 import { laughOnBeats } from "../../men/laughs";
+import { DRAW_SELF, DRAW_TO, drawOf, drawStep, type DrawStroke } from "../draw";
 import { ACTIONS, ACT_LINES, actActionOf, ANSWER_EVENTS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
 import builtSeconds from "./seconds.json";
 
@@ -107,6 +108,8 @@ export const TURN_PLAYER_HOW: readonly string[] = ["he leans in across the table
 /** How his body turns to a man whose bet it is to open, in the order of the file's numbers. */
 export const TURN_MAN_HOW: readonly string[] = ["he turns his chest to the man on his left (Donnie)", "he turns his chest to the man on his right (Vince)", "he leans on his right forearm towards the man on his right (Vince)"];
 export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> = {
+  "deal the draw": DRAW_TO.map((draw) => draw.name),
+  "dealer draws": DRAW_SELF.map((draw) => draw.name),
   "puff his cigar": [
     "sal.action.idle-at-the-table.1",
     "sal.action.idle-at-the-table.4",
@@ -117,6 +120,14 @@ export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> =
   // The pot by whom it goes to (puppet/actions.ts, `byArgs`): 0 the player and himself, 1 the man on his left
   // (Donnie), 2 the man on his right (Vince). One way in the puppet; the argument picks, nothing is drawn.
   "push the pot": POT_TO.map((_to, v) => `sal.action.push-the-pot.${v + 1}`),
+  // A stack that comes back out of the pot, to a seat or to himself: his right hand goes out to it where it lies
+  // on the heap (./back.ts; the lead's B8454). MEASURED on the body file (rough): his right shoulder is 699 to
+  // 717 mm from the heap's middle in number 2 (his right shoulder comes forward), 767 to 786 mm in number 1 and
+  // 741 to 771 mm in the pull's three; his arm and fingers are 737.6 mm long. So number 2 plays for both.
+  // Money that comes back from the pot (built/back.ts): the one performance of the file that brings his right
+  // shoulder within his arm's length of the pot's heap. The player's extra (number 0) plays what it played.
+  "slide stacks back": ["sal.action.push-the-pot.1", "sal.action.push-the-pot.2"],
+  "take stacks back": ["sal.action.push-the-pot.2"],
   // The ante by the hand it opens (puppet/actions.ts, `byArgs`): the file's three in turn, hand 1 the first.
   "call the ante": ANTE_HOW.map((_how, v) => `sal.action.call-the-ante.${v + 1}`),
   // His body's turn to the seat whose turn begins (puppet/actions.ts, `byArgs`, `inRest`; respond.ts, turn_started).
@@ -150,7 +161,11 @@ export const SKIPPED_STEPS: Readonly<Record<string, Readonly<{ from: number; cou
   "sal.action.show-his-cards.1": { from: 14, count: 9 },
 };
 /** The step of the file drawn for the puppet step `step` of the performance `name`. */
-export const drawnStepOf = (name: string, step: number): number => {
+export const drawnStepOf = (name: string, step: number, action?: string, variant?: number): number => {
+  if (action !== undefined && variant !== undefined) {
+    const draw = drawOf(action, variant);
+    if (draw?.count && draw.name === name) return drawStep(draw, step);
+  }
   const skip = ownProp(SKIPPED_STEPS, name);
   return skip && Number.isFinite(step) && step >= skip.from ? step + skip.count : step;
 };
@@ -282,6 +297,9 @@ export const actFor = (s: Readonly<Pick<ManState, "action" | "actionSince" | "li
 };
 
 export interface Now {
+  /** The game orders a single seat. Two different seats can share a file
+   * key before or between tosses, but need different packet positions. */
+  stroke?: DrawStroke;
   /** The performance to pose from. */
   name: string;
   /** The puppet step within it, from 0. */
@@ -289,6 +307,16 @@ export interface Now {
   /** PLAYS: his action's own performance. HOLD: the home pose, because nothing is named (idle, NONE, UNKNOWN) or the action is over. */
   as: "PLAYS" | "HOLD";
 }
+/** Keep the game beat as well as the source key, also for a cut read back
+ * from history. Other actions have exactly their old three fields. */
+export const playingPose = (name: string, beat: number, action: string, variant: number, max = Infinity): Now => {
+  const file = drawnStepOf(name, beat, action, variant);
+  const step = Number.isFinite(file) ? Math.max(0, Math.min(max, file)) : 0;
+  const route = drawOf(action, variant);
+  const p: Now = { name, step, as: "PLAYS" };
+  if (route?.count && route.name === name && beat > 0) p.stroke = { route, beat };
+  return p;
+};
 /** Clips whose hand release step exceeds a 0.9 s game action window and are squeezed to fit `[actionSince, actionUntil]` in lockstep with `handsteps.ts`. */
 const SQUEEZE_LET_GO_STEP: Readonly<Record<string, number>> = {
   "sal.action.call.2": 25,
@@ -323,8 +351,8 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
   if (name === null) return hold;
   const kEff = stepTicksOf(name, s.actionUntil - s.actionSince, k);
   const elapsed = Math.floor((tick - s.actionSince) / k) * k;
-  const step = drawnStepOf(name, Math.floor(elapsed / kEff));
-  return Number.isFinite(step) && step >= 0 ? { name, step, as: "PLAYS" } : hold;
+  const beat = Math.floor(elapsed / kEff);
+  return Number.isFinite(beat) && beat >= 0 ? playingPose(name, beat, s.action, s.variant) : hold;
 };
 
 /** One row of cigar.json: the hand that takes the cigar, the step it leaves his mouth, the step it is back, the steps of the performance. */

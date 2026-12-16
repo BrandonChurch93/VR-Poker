@@ -2,7 +2,8 @@
 // "frames equal length times rate; H.264 with AAC; plays on a phone; captions on; the mixed sound of its take",
 // and kit/08-BUILD-ORDER.md, Phase 7: "one whole hand with banter and several gags"; kit/07-QUALITY-BAR.md:
 // "always made at the preview tier and at `formats.preview`. Expect it to run 2 to 4 minutes." Pure: it reads
-// what ffprobe says of the file and the records that travel with it (keep, fit, clip; tools/wholehand.mjs).
+// what ffprobe says of the file and the records that travel with it (keep, fit, clip; the take's record, of
+// tools/wholehand.mjs or of tools/phase7take.mjs).
 export const PASS = "PASS";
 export const FAIL = "FAIL";
 export const NONE = "NOT MEASURED";
@@ -18,6 +19,59 @@ export const NAMES = [
 ];
 /** "several gags" (kit/08, Phase 7): read as three or more. The kit gives no number; this is the gates builder's reading. */
 export const SEVERAL = 3;
+
+/**
+ * The gags a take's record names as played, from either shape a take's record has (the lead's B8562). A gag is
+ * counted only where the record holds the measure of its success: the shop raised its event (`events`).
+ *   tools/wholehand.mjs: `gags` is a list, one row for each gag the shop's own playGag played: { name, ... }.
+ *     The tool fails its own take (`faults`) when a gag was not played whole; where the record holds `events`,
+ *     a row whose name is not among them is named here too.
+ *   tools/phase7take.mjs (real player hands): `gags` is { lighter, peanut, item }. A row of lighter or peanut
+ *     holds `raised`, and its event (lighter.flick, peanut.eat) must be in `events`. The bought thing's work is
+ *     the record's `item` (its closings), with the thing in `bought` and a `use.<thing>.` event in `events`.
+ * Returns { names, faults }: `faults` names every row that is not what its shape holds (bad data), and a row
+ * that says a gag was done without its event. A gag that was not tried (a null row) is not counted, and is no fault.
+ */
+export const gagsPlayedOf = (take) => {
+  const names = [];
+  const faults = [];
+  const g = take?.gags;
+  const events = Array.isArray(take?.events) && take.events.every((e) => typeof e === "string") ? take.events : null;
+  if (take?.events !== undefined && events === null) faults.push("the take's record holds `events` that is not a list of names");
+  if (Array.isArray(g)) {
+    for (const [i, row] of g.entries()) {
+      if (!row || typeof row !== "object" || typeof row.name !== "string" || !row.name) faults.push(`gag row ${i} of the take's record has no name`);
+      else if (events && !events.includes(row.name)) faults.push(`gag ${row.name}: its event was not raised`);
+      else if (names.includes(row.name)) faults.push(`gag ${row.name} is named twice`);
+      else names.push(row.name);
+    }
+    return { names, faults };
+  }
+  if (!g || typeof g !== "object") return { names, faults: [...faults, "the take's record holds no gags"] };
+  // tools/phase7take.mjs
+  if (events === null) return { names, faults: [...faults, "the take's record holds no list of the events the shop raised, so no gag's success is measured"] };
+  const BY_HAND = { lighter: "lighter.flick", peanut: "peanut.eat" };
+  for (const key of Object.keys(g)) if (!(key in BY_HAND) && key !== "item") faults.push(`the gag row "${key}" is not one this check reads`);
+  for (const [key, event] of Object.entries(BY_HAND)) {
+    const row = g[key];
+    if (row === null || row === undefined) continue;
+    if (typeof row !== "object" || typeof row.raised !== "boolean") faults.push(`the gag row "${key}" does not say whether its event was raised`);
+    else if (row.raised !== events.includes(event)) faults.push(`the gag row "${key}" says raised ${row.raised}, and ${event} is ${events.includes(event) ? "" : "not "}among the events`);
+    else if (row.raised) names.push(event);
+  }
+  const work = take.item;
+  if (work !== null && work !== undefined) {
+    const bought = Array.isArray(take.bought) ? take.bought.filter((b) => typeof b === "string" && b) : null;
+    if (typeof work !== "object" || !Array.isArray(work.closings)) faults.push("the bought thing's work holds no list of closings");
+    else if (bought === null) faults.push("the take's record holds no list of what was bought");
+    else {
+      const used = events.filter((e) => bought.some((b) => e.startsWith(`use.${b}.`)));
+      if (used.length && !work.closings.length) faults.push(`${used[0]} is among the events and the hand's work holds no closing`);
+      for (const e of used) if (!names.includes(e)) names.push(e);
+    }
+  }
+  return { names, faults };
+};
 const line = (state, name, words) => ({ state, name, words });
 
 /** The clip's own record inside a kept or fitted file's record (`sourceRecord`, at any depth); null when there is none. */
@@ -121,12 +175,16 @@ export const previewLines = ({ file, record = null, take = null, cfg }) => {
     const name = "one whole hand with banter and several gags";
     if (!clip) out.push(line(FAIL, name, noRecord));
     else if (!take) out.push(line(FAIL, name, `no record of tools/wholehand.mjs for take ${String(clip.take.sha256).slice(0, 12)}: the preset ${clip.take.preset} alone holds no gag`));
-    else if (take.takeSha256 !== clip.take.sha256) out.push(line(FAIL, name, `the record of tools/wholehand.mjs is of take ${String(take.takeSha256).slice(0, 12)}, the clip of take ${String(clip.take.sha256).slice(0, 12)}`));
+    else if (take.takeSha256 !== clip.take.sha256) out.push(line(FAIL, name, `the take's record is of take ${String(take.takeSha256).slice(0, 12)}, the clip of take ${String(clip.take.sha256).slice(0, 12)}`));
     else if (!Array.isArray(take.faults) || take.faults.length) out.push(line(FAIL, name, Array.isArray(take.faults) ? take.faults.join("; ") : "the take's record holds no list of faults"));
     else if (!(take.handEndedAt > 0) || !(take.handEndedAt <= clip.take.ticks)) out.push(line(FAIL, name, `the hand does not end inside the take (ended at tick ${take.handEndedAt}, the take holds ${clip.take.ticks})`));
-    else if (!Array.isArray(take.gags) || take.gags.length < SEVERAL) out.push(line(FAIL, name, `${Array.isArray(take.gags) ? take.gags.length : 0} gags in the take; "several" is read here as ${SEVERAL} or more`));
-    else if (!(take.lines > 0)) out.push(line(FAIL, name, "no line is said in the take: no banter"));
-    else out.push(line(PASS, name, `the hand ends ${(take.handEndedAt / take.tickHz).toFixed(1)} s in; ${take.gags.length} gags played whole (${take.gags.map((g) => g.name).join(", ")}); ${take.lines} lines said`));
+    else {
+      const played = gagsPlayedOf(take);
+      if (played.faults.length) out.push(line(FAIL, name, `the take's record of its gags: ${played.faults.join("; ")}`));
+      else if (played.names.length < SEVERAL) out.push(line(FAIL, name, `${played.names.length} gags in the take; "several" is read here as ${SEVERAL} or more`));
+      else if (!(take.lines > 0)) out.push(line(FAIL, name, "no line is said in the take: no banter"));
+      else out.push(line(PASS, name, `the hand ends ${(take.handEndedAt / take.tickHz).toFixed(1)} s in; ${played.names.length} gags played whole (${played.names.join(", ")}); ${take.lines} lines said`));
+    }
   }
   // the preview tier, formats.preview, 2 to 4 minutes
   {

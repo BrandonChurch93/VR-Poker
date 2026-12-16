@@ -1,0 +1,475 @@
+// THE POT'S AWARD AND THE RIDE OF EVERY STACK A HAND MOVES, AND THE COUNTS ON EVERY TICK (the lead's B8333, B8338
+// and B8352, Dec 16, 2026: "continue award, overpayment and stack checks"; "Next awards and actual ride";
+// "Don't count a hold as a bone").
+//
+// What it reads: a night played by the engine alone (startNight, autoplay, the sound's list read) with the three
+// men seated as on the page (seatThree, rough; Vince's and Donnie's reach and Sal's own giver registered).
+//   1. THE RIDE. For every stack stamped to a man's hand (his ante, call, bet, raise; the dealer's "pot" and
+//      "take_back"): on the touch tick and on every tick the table draws it as riding (`drawnOnMove`, part "rides"),
+//      the man is drawn (`drawAt`) and the nearest BONE of his two hands (wrists and fingers) to the stack's middle
+//      as drawn is read. The giver's hold is printed beside it and is not counted as a hand.
+//      Also: the longest step it is drawn over in a tick, from the stamp to its rest.
+//   2. THE AWARD. On every pot_pushed: the worth of the pieces stamped "pot" on that tick is the pot's (the game's
+//      count the tick before), and LANDED ticks on every one of them lies at rest in a pile of a seat the pot went to.
+//   3. THE COUNTS. On every tick: each seat's money on the table (`moneyOf`) is the game's count of its stacks, and
+//      the pot's (`potOf`) is the game's pot. A tick on which they differ is written down with its seat.
+// What it holds (asserted): the counts on every tick, the table's against the game's of that tick or of the tick
+// before (the table shows the player's own payments and the pot's push the step after the game counts them); the award's worth and its rest; Vince's and Donnie's bones on
+// the touch tick and on every tick of the ride; no stack drawn over STEPS.stepMostM in a tick. Sal's bones are
+// printed and not asserted: his hand does not come down to a pile yet (the men's builder has it, B8339), and the
+// pot is a heap his two hands sweep, so a piece of it is not asked to have a bone within 60 mm: the nearest and
+// the farthest piece from a bone at his touch are printed a pot.
+//   4. A SHARED POT AND A STACK THAT COMES BACK (the lead's B8406 and B8426, Dec 16, 2026: "all-pot splitting
+//      faults"; "get real hands under the returned stacks ... Require it in the test when fixed. Make mixed returns
+//      with every shared-pot order agree with the actual hand too"). No night as played shares a pot (8 seeds, 135
+//      pots). With TIE (seats joined by "+") the first deal of hand TIE_HAND is a stacked deck (the game's own
+//      `stackedDeck`): each seat named holds ace to ten in other suits, the others eight high; every card after is
+//      the game's. The game then plays, ties, gives back and shares by its own rules; the run ends when that pot
+//      has landed. MEASURED by a scan with no man's body: seed 11, hand 5, the player goes all in in that hand and
+//      one stack comes back to Donnie before the pot is shared (Vince+Donnie 8 and 8; Sal+Donnie; You+Donnie;
+//      Sal+Vince+Donnie 6 each, 2 left; all four).
+//      Held in every run: every stack that comes back and every piece of a shared pot has a hand's steps (none
+//      alone); none of them is drawn leaving from under a stack that is still drawn lying on it; a shared pot's
+//      stamped pieces are the winners' even shares and what cannot be shared stays the pot's (the counts, 3).
+//      A stack that comes back with a hand's steps is in that hand's grip a tick at least (B8455, B8471); the grip
+//      and the free slide after it are printed a stack (GRIP).
+//      A REAL GRIP AND RELEASE (the lead's B8496, B8498: "Do not count whole returns until with real grip and
+//      release"). A stack that comes back is counted whole only when: it has a hand's steps; it is in the grip two
+//      ticks or more; on every tick of the grip a bone of his hand is within BONE_MOST_M of its middle; it is
+//      carried in the grip (its place on the last tick of it is not its place on the first); and his action lasts to
+//      the let go (it is not cut before it); and it is not drawn off its place before the touch. THE APPROACH (the
+//      ticks of his gesture before the touch: his nearest bone to it, tick by tick) and THE EXIT (the bone on the
+//      last tick of the grip and of the slide) are printed (APPROACH), and THE MONEY IN ALL on the table and in the
+//      game the tick before it is sent and the tick it rests (TOTAL; asked: the table's is the game's on both;
+//      B8518). Printed (WHOLE) with what each one lacks, and asked last, softly, so
+//      that every line above it is still judged in a run where a return is not whole.
+//   5. THE TAIL (B8471). The run's pots and stacks are all judged: the world is stepped past the run's last tick
+//      until they are (LANDED + 400 ticks at most); one still not judged then is red.
+//   The man and the stack are read at the tick the game draws them (the world's tick after the step).
+// What it does not show: the look of anything; a night played by a person's hands; the film tier.
+// Ticks are counted; nothing waits on wall time. Env: SEED (1987), MOST_TICKS (75000), PRESET (night.first),
+// SAY_MOST (rows printed, 20), TIE and TIE_HAND (1), GIVE (a made first deal of hand TIE_HAND, "Sal=top,You=pair"). MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
+import * as THREE from "three";
+import { describe, expect, it, vi } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import { freshDeck } from "../src/game/cards";
+import type { Card } from "../src/game/events";
+import { yawOf } from "../src/scenes/table/kinds";
+import { stacksMeet } from "../src/scenes/table/things";
+import type { Thing, Vec3, World } from "../src/core/world";
+import { config } from "../src/core/config";
+import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { STEPS, waitingForHisAction } from "../src/scenes/table/handsteps";
+import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+
+vi.setConfig({ testTimeout: 1_500_000 });
+const KINDS = new Set(["ante", "call", "bet", "raise", "pot", "take_back"]);
+type Man = "Sal" | "Vince" | "Donnie";
+const MENS: readonly Man[] = ["Sal", "Vince", "Donnie"];
+const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
+const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "Donnie";
+/** The most a hand's nearest bone is from the middle of a stack it touches or carries (tests/table.topuppay). */
+const BONE_MOST_M = 0.06;
+/** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
+const LANDED = 240;
+type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number };
+/** The stacked first deal of a tied hand: the seats of `tied` hold ace to ten in other suits, the others eight high; the rest in a fixed made order. */
+const tiedDeck = (tied: readonly string[]): Card[] => givenDeck(Object.fromEntries(tied.map((seat) => [seat, "top"])));
+/** The hands a made deal may give a seat (GIVE): ace to ten; a pair of sevens; eight high. */
+const GIVEN: Record<string, readonly number[]> = { top: [14, 13, 12, 11, 10], pair: [7, 7, 9, 5, 2], low: [8, 6, 4, 3, 2] };
+/** A stacked first deal: each seat holds what `give` names for it (eight high where it names none), in suits that differ seat by seat. */
+const givenDeck = (give: Readonly<Record<string, string>>): Card[] => {
+  const suits = ["s", "h", "d", "c"] as const;
+  const order = config.game.order as readonly string[];
+  const hands = order.map((seat, k) => (GIVEN[give[seat] ?? "low"] ?? GIVEN.low!).map((rank, i): Card => ({ rank, suit: suits[(i + k) % 4]! })));
+  if (new Set(hands.flat().map((c) => `${c.rank}${c.suit}`)).size !== 20) throw new Error("the made deal holds a card twice");
+  const rest = freshDeck().filter((c) => !hands.flat().some((u) => u.rank === c.rank && u.suit === c.suit));
+  let x = 12345;
+  for (let i = rest.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) % 2147483648; const j = x % (i + 1); [rest[i], rest[j]] = [rest[j]!, rest[i]!]; }
+  const deck: Card[] = [];
+  for (let r = 0; r < 5; r++) for (const h of hands) deck.push(h[r]!);
+  return [...deck, ...rest];
+};
+const dist = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+
+describe("the pot's award, the ride of every stack a hand moves, and the counts on every tick", () => {
+  it(`${process.env.PRESET ?? "night.first"}, seed ${process.env.SEED ?? 1987}${process.env.TIE ? `, hand ${process.env.TIE_HAND ?? 1} tied by ${process.env.TIE}` : ""}`, async () => {
+    const TIE = (process.env.TIE ?? "").split("+").filter(Boolean);
+    const TIE_HAND = Number(process.env.TIE_HAND ?? 1);
+    const seed = Number(process.env.SEED ?? 1987);
+    const MOST = Number(process.env.MOST_TICKS ?? 75000);
+    const SAY = Number(process.env.SAY_MOST ?? 20);
+    await readTheList();
+    const seated: SeatedMen = await seatThree("rough");
+    const offSal = registerSalHandSteps(seated.men.Sal as never, config);
+    const handBones = {} as Record<Man, THREE.Object3D[]>;
+    for (const m of MENS) {
+      const all: THREE.Object3D[] = [];
+      for (const side of ["L", "R"] as const) seated.bones[m][side].traverse((o) => { if ((o as THREE.Bone).isBone) all.push(o); });
+      handBones[m] = all;
+    }
+    // GIVE: a made first deal of hand TIE_HAND with no tie asked, "Sal=top,You=pair" (a hand in which stacks come back to Sal).
+    const GIVE = Object.fromEntries((process.env.GIVE ?? "").split(",").filter(Boolean).map((x) => x.split("=") as [string, string]));
+    const deck = TIE.length ? tiedDeck(TIE) : Object.keys(GIVE).length ? givenDeck(GIVE) : null;
+    const engine = deck
+      ? createEngine({ seed, mode: "capture", preset: process.env.PRESET ?? "night.first", config, systems: makeSystems({ stackedDeck: (hand, deal) => (hand === TIE_HAND && deal === 1 ? deck : null), config }).systems, autoplay: true })
+      : startNight({ preset: process.env.PRESET ?? "night.first", seed, mode: "capture", autoplay: true } as never).engine;
+    const world = engine.world as World;
+    const rows = new Map<string, Row>();
+    const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3 }[]>();
+    const v = new THREE.Vector3();
+    const drew: Partial<Record<Man, number>> = {};
+    const nearBone = (man: Man, at: readonly number[], tick: number): { mm: number; name: string } => {
+      if (drew[man] !== tick) { seated.men[man].drawAt(world, tick); drew[man] = tick; }
+      seated.men[man].root.updateMatrixWorld(true);
+      let best = Infinity, name = "";
+      for (const b of handBones[man]) { b.getWorldPosition(v); const d = dist([v.x, v.y, v.z], at); if (d < best) { best = d; name = b.name; } }
+      return { mm: best * 1000, name };
+    };
+    // THE COUNTS
+    const off: { seat: string; from: number; to: number; table: number; game: number }[] = [];
+    const open: Record<string, { from: number; table: number; game: number } | undefined> = {};
+    const lateTicks: Record<string, number> = {};
+    // THE AWARDS
+    const pots: { tick: number; to: string[]; game: number; stamped: number; ids: string[]; bad: string[]; checked: boolean; nearMm: number; farMm: number }[] = [];
+    let potBefore = 0;
+    let events = 0;
+    // The table shows some of what the game says a step late (MEASURED, seed 1987: the player's own payments and the
+    // pot's push, one tick; a man's payment on the game's tick): a count is right if it is the game's of this tick or
+    // of the tick before. The ticks it is the earlier one's are counted a seat.
+    let gameBefore: Record<string, number> | null = null;
+    // THE NEXT ORDER (the lead's B8496, B8507, B8522: "the next real order"; "priority over sip and any new game
+    // order"): what the game says, by its tick, and every action the dealer begins, by its first and last tick.
+    const said: { kind: string; tick: number }[] = [];
+    const salDid: { action: string; since: number; until: number }[] = [];
+    // THE MONEY IN ALL, before and after a stack comes back (the lead's B8518: "confirm the money totals before and
+    // after"): the table's and the game's counts of the tick before it is sent and of the tick it comes to rest.
+    // "Before" is two ticks before the table sends it: the tick before the game's own count changes (the table
+    // shows the return the step after the game says it).
+    let countsBefore2 = "", countsBefore = "", countsNow = "", wholeBefore2 = true, wholeBefore = true, wholeNow = true;
+    // Stacks drawn leaving from under one still drawn lying on it, by the kind of the move.
+    const under: { kind: string; line: string }[] = [];
+    const drawnNow = new Map<string, Vec3>();
+    // THE RUN AND ITS TAIL (the lead's B8471: "extending the tail long enough past an in-scope push to judge it"). What
+    // is judged is what the game did in the first MOST ticks (or to the game's end). The world is stepped on past that,
+    // TAIL_MOST ticks at most, until every pot pushed and every stack stamped in those ticks is judged; a pot pushed
+    // and a stack stamped in the tail are not this run's. None of the run's is left out.
+    const TAIL_MOST = LANDED + 400;
+    let scopeEnd = -1;
+    for (let n = 0; ; n++) {
+      if (scopeEnd < 0 && (n >= MOST || (world.game as { over?: boolean }).over === true)) scopeEnd = world.tick;
+      if (scopeEnd >= 0) {
+        const waits = pots.some((p) => !p.checked) || [...rows.values()].some((r) => r.rest < 0);
+        if (!waits || world.tick >= scopeEnd + TAIL_MOST) break;
+      }
+      engine.step(1);
+      const tick = world.tick - 1;
+      // THE DRAWN TICK. The game draws the world it has after a step at that world's own tick (src/core/world.ts, the
+      // frame's tick; src/scenes/table/draw.ts and every man's drawAt read it). So the man and the stack are read
+      // there, not a tick behind it: a tick behind, on the last tick of his action, the man is already idle in the
+      // world and is drawn at home for one tick (the men's builder's probe, 3:55 AM MT Dec 16: seed 11, tick 35615,
+      // nearest bone 500.9 mm for that one tick; my reading, not his arm).
+      const shown = world.tick;
+      {
+        const sal = world.men?.Sal as { action: string; actionSince: number; actionUntil: number } | undefined;
+        const lastDid = salDid.at(-1);
+        if (sal && (!lastDid || lastDid.since !== sal.actionSince || lastDid.action !== sal.action)) salDid.push({ action: sal.action, since: sal.actionSince, until: sal.actionUntil });
+      }
+      const list = world.things.list as Thing[];
+      const view = world.game.view!;
+      for (const h of world.game.happenings as { kind: string; tick: number; to?: string[] }[]) {
+        events++;
+        said.push({ kind: h.kind, tick });
+        if (h.kind === "pot_pushed" && scopeEnd < 0) pots.push({ tick, to: [...(h.to ?? [])], game: potBefore, stamped: 0, ids: [], bad: [], checked: false, nearMm: Infinity, farMm: 0 });
+      }
+      if (view) {
+        const now: Record<string, number> = { You: view.seats.You.stacks, Sal: view.seats.Sal.stacks, Vince: view.seats.Vince.stacks, Donnie: view.seats.Donnie.stacks, "the pot": view.potStacks };
+        const table: Record<string, number> = { "the pot": worthOf(potOf(world.things)) };
+        for (const s of SEATS) table[s] = worthOf(moneyOf(world.things, s));
+        for (const seat of [...SEATS, "the pot"]) {
+          const o = open[seat];
+          // The game's count of this tick, or of the tick before (a step late).
+          const late = table[seat] !== now[seat] && gameBefore !== null && table[seat] === gameBefore[seat];
+          if (late) lateTicks[seat] = (lateTicks[seat] ?? 0) + 1;
+          if (table[seat] === now[seat] || late) { if (o) { off.push({ seat, from: o.from, to: tick - 1, table: o.table, game: o.game }); open[seat] = undefined; } }
+          else if (!o) open[seat] = { from: tick, table: table[seat]!, game: now[seat]! };
+        }
+        const sayCounts = (c: Record<string, number>) => `${[...SEATS, "the pot"].map((x) => `${x} ${c[x]}`).join(", ")}, in all ${[...SEATS, "the pot"].reduce((a, x) => a + c[x]!, 0)}`;
+        countsBefore2 = countsBefore;
+        wholeBefore2 = wholeBefore;
+        countsBefore = countsNow;
+        wholeBefore = wholeNow;
+        countsNow = `tick ${tick}: the table ${sayCounts(table)}; the game ${sayCounts(now)}`;
+        wholeNow = [...SEATS, "the pot"].reduce((a, x) => a + table[x]!, 0) === [...SEATS, "the pot"].reduce((a, x) => a + now[x]!, 0);
+        potBefore = view.potStacks;
+        gameBefore = now;
+      }
+      for (const t of list) {
+        if (!t || t.kind !== "stack" || !t.data) continue;
+        const man = t.data.mvSeat;
+        const key = `${t.id}@${String(t.data.mvFirst)}`;
+        // In the tail: only what was stamped on the run's last tick is still the run's (it shows a tick late).
+        if (isMan(man) && KINDS.has(String(t.data.mvKind)) && typeof t.data.mvFirst === "number" && !rows.has(key) && (scopeEnd < 0 || tick <= scopeEnd)) {
+          rows.set(key, { id: t.id, man, kind: String(t.data.mvKind), first: Number(t.data.mvFirst), sent: tick, steps: "none", from: [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)], fromYaw: Number.isFinite(Number(t.data.fromYaw)) ? Number(t.data.fromYaw) : yawOf(t.q), left: -1, touch: -1, letGo: -1, holdMm: NaN, boneMm: NaN, boneAt: "", rideTicks: 0, rideBoneMm: 0, rideBoneTick: -1, stepMm: 0, stepTick: -1, rest: -1, last: null });
+          if (t.data.mvKind === "take_back") { const r0 = rows.get(key)!; r0.before = countsBefore2; r0.wholeOk = wholeBefore2 && wholeBefore; }
+          // A stack that comes back to a man: from where to where, when its way begins and ends, and what he does on that tick.
+          if (t.data.mvKind === "take_back") {
+            const me = world.men[man];
+            const mm = (a: readonly number[]) => `(${a.map((x) => (x * 1000).toFixed(0)).join(", ")})`;
+            rows.get(key)!.back = `from ${mm(t.p)} to (${(Number(t.data.toX) * 1000).toFixed(0)}, ${(Number(t.data.toZ) * 1000).toFixed(0)}), way begins +${Number(t.data.pathT0) - tick}; his action "${String(me.action)}" since ${String(me.actionSince)} until ${String(me.actionUntil)}; stamp since ${String(t.data.mvSince)} until ${String(t.data.mvUntil)}, alone ${String(t.data.mvAlone)}`;
+          }
+          const pot = pots.at(-1);
+          if (t.data.mvKind === "pot" && pot && tick <= pot.tick + 1) { pot.stamped += stacksWorth(t); pot.ids.push(t.id); }
+        }
+        const made = rows.get(key);
+        if (made?.back && typeof t.data.mvTo === "string") made.toSeat = t.data.mvTo;
+        if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") { made.act = String(t.data.mvAction); made.actArgs = typeof t.data.mvArgs === "string" ? t.data.mvArgs : "[]"; made.actSince = Number(t.data.mvSince); made.actUntil = Number(t.data.mvUntil); }
+        if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") made.back += `; STAMPED +${Number(t.data.mvKnown) - made.sent}: action "${String(t.data.mvAction)}" variant ${String(t.data.mvVariant)} since ${String(t.data.mvSince)} until ${String(t.data.mvUntil)}, alone ${String(t.data.mvAlone)}, cut ${String(t.data.mvCut)}`;
+      }
+      drawnNow.clear();
+      for (const r of rows.values()) {
+        if (r.rest >= 0) continue;
+        const t = list.find((x) => x && x.id === r.id);
+        if (!t || Number(t.data.mvFirst) !== r.first || t.data.mvSeat !== r.man || tick > r.sent + 400) { r.rest = tick; continue; }
+        const sm = stepsOnMove(list, t);
+        const d = drawnOnMove(world, t, shown);
+        const at: Vec3 = d ? [d.p[0], d.p[1], d.p[2]] : [t.p[0], t.p[1], t.p[2]];
+        // One not out of his hand yet is not drawn (`hidden`): its first place is where it is first shown.
+        if (d && d.hidden) { r.last = null; }
+        else {
+          if (r.last) { const step = dist(at, r.last) * 1000; if (step > r.stepMm) { r.stepMm = step; r.stepTick = shown; } }
+          // A stack that comes back: THE APPROACH, from the first tick of the gesture written on it to the tick
+          // before the touch (B8518: "the whole approach, carrying and exit"): his nearest bone to it, and how far
+          // it is drawn from where it lay (it stands until the hand is on it).
+          if (r.kind === "take_back" && sm && !sm.alone && d && typeof t.data.mvSince === "number" && shown >= t.data.mvSince && shown < sm.steps.touch) {
+            (r.appr ??= []).push({ tick: shown, boneMm: nearBone(r.man, at, shown).mm, movedMm: dist(at, r.from) * 1000 });
+          }
+          // A stack that comes back: every tick from the touch on, the hand's part told from the free slide after it.
+          if (r.kind === "take_back" && sm && !sm.alone && d && shown >= sm.steps.touch && d.part !== "landed") {
+            const b = nearBone(r.man, at, shown);
+            (r.grip ??= []).push({ tick: shown, part: d.part, boneMm: b.mm, holdMm: dist(sm.steps.holdAt(shown), at) * 1000, stepMm: r.last ? dist(at, r.last) * 1000 : 0, at });
+            if (typeof t.data.mvCut === "number") r.cut = t.data.mvCut;
+          }
+          // A stack that comes back, every tick it is drawn from its touch on (landed too): read against the others
+          // of its return below (IN ANOTHER; the lead's B8590).
+          if (r.kind === "take_back" && d && d.part !== "stands") {
+            let row = backAt.get(shown);
+            if (!row) backAt.set(shown, (row = []));
+            row.push({ id: r.id, sent: r.sent, part: d.part, at });
+          }
+          r.last = at;
+          drawnNow.set(r.id, at);
+          if (r.left < 0 && dist(at, r.from) > 0.003) r.left = tick;
+        }
+        if (sm) r.steps = sm.alone ? "alone" : "hand";
+        if (sm && !sm.alone) {
+          r.touch = sm.steps.touch;
+          r.letGo = sm.steps.letGo;
+          if (shown === sm.steps.touch) {
+            r.holdMm = dist(sm.steps.holdAt(shown), at) * 1000;
+            const b = nearBone(r.man, at, shown);
+            r.boneMm = b.mm;
+            r.boneAt = b.name;
+            if (r.kind === "pot") { const p = pots.filter((x) => x.tick <= r.sent && x.ids.includes(r.id)).at(-1); if (p) { p.nearMm = Math.min(p.nearMm, b.mm); p.farMm = Math.max(p.farMm, b.mm); } }
+          }
+          if (d && d.part === "rides") {
+            r.rideTicks++;
+            const b = nearBone(r.man, at, shown);
+            if (b.mm > r.rideBoneMm) { r.rideBoneMm = b.mm; r.rideBoneTick = shown; }
+          }
+        }
+        // A stack whose man's action is not written yet is drawn standing where it lay (onmove.ts, `waits`), whatever
+        // the world has done with it: it is not at rest. (MEASURED, seed 26 with the men's 648b13d4ff: the second
+        // return's stack waits 55 ticks for its own gesture; the world has it in his pile at +36; this reading took
+        // that for its rest and judged it with no hand's steps. The reading's miss, mended here.)
+        const lies = t.where === "table" && t.data.path !== true && tick > r.sent + 1 && waitingForHisAction(t) === null;
+        if (lies && (!sm || sm.alone || (shown > sm.steps.touch && (!d || d.part === "landed")))) { r.rest = shown; r.restOwner = String(t.owner); r.restSpot = String(moneySpotOf(t)); if (r.kind === "take_back") { r.after = countsNow; r.wholeOk = (r.wholeOk ?? true) && wholeNow; } }
+      }
+      // On the tick a stack is first drawn off the place it lay: what is drawn lying right over that place.
+      for (const r of rows.values()) {
+        if (r.left !== tick) continue;
+        const t = list.find((x) => x && x.id === r.id);
+        if (!t) continue;
+        // How it lay, not how the world has it by now: in the world it is on its way and turning to its pile.
+        const myYaw = r.fromYaw;
+        for (const o of list) {
+          if (!o || o === t || o.kind !== "stack" || o.where !== "table" || o.heldBy !== null) continue;
+          const po = drawnNow.get(o.id) ?? o.p;
+          if (!(po[1] > r.from[1] + 0.001) || po[1] > r.from[1] + 0.0065) continue;
+          const its = [...rows.values()].find((x) => x.id === o.id && x.rest < 0);
+          // One a hand has touched by now goes with that hand; one on a way is not lying.
+          if (its ? its.left >= 0 || (its.steps === "hand" && tick >= its.touch) : o.data.path === true) continue;
+          if (stacksMeet(r.from[0], r.from[2], myYaw, po[0], po[2], yawOf(o.q))) under.push({ kind: r.kind, line: `tick ${tick}: ${r.id} (${r.man} ${r.kind} sent ${r.sent}) leaves (${(r.from[0] * 1000).toFixed(0)}, ${(r.from[1] * 1000).toFixed(0)}, ${(r.from[2] * 1000).toFixed(0)}) from under ${o.id} at (${(po[0] * 1000).toFixed(0)}, ${(po[1] * 1000).toFixed(0)}, ${(po[2] * 1000).toFixed(0)}), ${String(o.owner ?? "the pot")}'s${its ? ` (${its.man} ${its.kind} sent ${its.sent}, not gone yet)` : " (which stays)"}` });
+        }
+      }
+      if (TIE.length && pots.some((p) => p.to.length > 1 && tick > p.tick + LANDED + 30)) break;
+      for (const p of pots) {
+        if (p.checked || tick < p.tick + LANDED) continue;
+        p.checked = true;
+        for (const id of p.ids) {
+          const t = list.find((x) => x && x.id === id);
+          if (!t) { p.bad.push(`${id}: gone`); continue; }
+          // One that a later payment took is the pot's again or on its way there: that is not the award's fault.
+          if (moneySpotOf(t) === "pot" || (t.data.mvKind !== "pot" && t.data.mvFirst !== undefined && Number(t.data.mvFirst) > p.tick + 1)) continue;
+          if (t.where !== "table" || t.heldBy !== null || t.data.path === true) p.bad.push(`${id}: not at rest (${t.where}${t.data.path === true ? ", on a way" : ""})`);
+          else if (!p.to.includes(String(t.owner)) || moneySpotOf(t) !== "pile") p.bad.push(`${id}: owner ${String(t.owner)}, spot ${String(t.data.spot)}`);
+        }
+      }
+    }
+    offSal();
+    seated.leave();
+    const shared = pots.filter((p) => p.to.length > 1);
+    for (const s of Object.keys(open)) { const o = open[s]; if (o) off.push({ seat: s, from: o.from, to: world.tick - 1, table: o.table, game: o.game }); }
+
+    const all = [...rows.values()];
+    // IN ANOTHER (the lead's B8590: "whether ... one stack vanishes into another after release"): two stacks of one
+    // return, neither standing where it lay, nearer in the flat than a stack is wide (63 mm: they overlap however
+    // they are turned) and less than a stack's height (6 mm) apart in height. Two that ride are the hand's column
+    // (a stack's height apart) and are not counted by this. READ, not asserted.
+    {
+      const pairs = new Map<string, string[]>();
+      let ticks = 0, deepest = 0, nearest = Infinity;
+      for (const [tick, row] of [...backAt.entries()].sort((a, b) => a[0] - b[0])) {
+        let any = false;
+        for (let a = 0; a < row.length; a++) for (let b = a + 1; b < row.length; b++) {
+          const A = row[a]!, B = row[b]!;
+          if (A.sent !== B.sent) continue;
+          const apart = Math.hypot(A.at[0] - B.at[0], A.at[2] - B.at[2]);
+          const deep = 0.006 - Math.abs(A.at[1] - B.at[1]);
+          if (apart >= 0.063 || deep <= 0.0005) continue;
+          any = true;
+          deepest = Math.max(deepest, deep);
+          if (deep > 0.003) nearest = Math.min(nearest, apart);
+          const key = `sent ${A.sent} ${A.id.replace("stack.", "")}/${B.id.replace("stack.", "")}`;
+          pairs.set(key, [...(pairs.get(key) ?? []), `+${tick - A.sent} ${A.part}/${B.part} ${(deep * 1000).toFixed(1)} (${(apart * 1000).toFixed(0)} apart)`]);
+        }
+        if (any) ticks++;
+      }
+      console.log(`AWARDRIDE IN ANOTHER: ticks a stack that comes back is drawn in another of its return ${ticks}; deepest ${(deepest * 1000).toFixed(1)} mm; the nearest two middles more than 3 mm deep ${Number.isFinite(nearest) ? `${(nearest * 1000).toFixed(0)} mm` : "-"}`);
+      for (const [k, v] of pairs) console.log(`AWARDRIDE IN ANOTHER ${k}: ${v.join("; ")}`);
+    }
+    const fin = (xs: number[]) => xs.filter((x) => Number.isFinite(x));
+    const most = (xs: number[]) => (fin(xs).length ? Math.max(...fin(xs)).toFixed(1) : "-");
+    const say = (r: Row) => `${r.man} ${r.kind} sent ${r.sent} ${r.id}: steps ${r.steps}, touch ${r.touch < 0 ? "-" : `+${r.touch - r.sent}`}, let go ${r.letGo < 0 ? "-" : `+${r.letGo - r.sent}`}; at the touch hold ${r.holdMm.toFixed(1)} mm, bone ${r.boneAt} ${r.boneMm.toFixed(1)} mm; rides ${r.rideTicks} ticks, bone most ${r.rideBoneMm.toFixed(1)} mm (tick +${r.rideBoneTick - r.sent}); longest step ${r.stepMm.toFixed(1)} mm (tick +${r.stepTick - r.sent}); rest +${r.rest - r.sent}`;
+    console.log(`AWARDRIDE seed ${seed}: the run to tick ${scopeEnd < 0 ? world.tick : scopeEnd}${(world.game as { over?: boolean }).over ? " (the game is over)" : ""}, its tail to tick ${world.tick}: game events ${events}; stacks moved by a man's hand ${all.length}; pots pushed ${pots.length}`);
+    for (const k of KINDS) {
+      for (const m of MENS) {
+        const mine = all.filter((r) => r.kind === k && r.man === m);
+        if (!mine.length) continue;
+        const hand = mine.filter((r) => r.steps === "hand");
+        console.log(`AWARDRIDE ${m} ${k}: ${mine.length} stacks; a hand's steps ${hand.length}, alone ${mine.filter((r) => r.steps === "alone").length}, none ${mine.filter((r) => r.steps === "none").length}; at the touch bone over ${BONE_MOST_M * 1000} mm: ${hand.filter((r) => !(r.boneMm <= BONE_MOST_M * 1000)).length} (most ${most(hand.map((r) => r.boneMm))}); hold over ${STEPS.touchMostM * 1000} mm: ${hand.filter((r) => !(r.holdMm <= STEPS.touchMostM * 1000)).length} (most ${most(hand.map((r) => r.holdMm))}); rode ${hand.filter((r) => r.rideTicks > 0).length}, ride ticks ${Math.min(...hand.map((r) => r.rideTicks))} to ${Math.max(...hand.map((r) => r.rideTicks))}, on the ride bone over ${BONE_MOST_M * 1000} mm: ${hand.filter((r) => r.rideBoneMm > BONE_MOST_M * 1000).length} (most ${most(hand.map((r) => r.rideBoneMm))}); longest step ${most(mine.map((r) => r.stepMm))} mm, over ${STEPS.stepMostM * 1000} mm: ${mine.filter((r) => r.stepMm > STEPS.stepMostM * 1000 + 0.05).length}`);
+      }
+    }
+    const rideFar = all.filter((r) => r.steps === "hand" && (r.rideBoneMm > BONE_MOST_M * 1000 || !(r.boneMm <= BONE_MOST_M * 1000)));
+    for (const r of rideFar.filter((x) => x.man !== "Sal").slice(0, SAY)) console.log(`AWARDRIDE FAR ${say(r)}`);
+    for (const r of rideFar.filter((x) => x.man === "Sal" && x.kind === "pot").slice(0, Math.min(SAY, 6))) console.log(`AWARDRIDE FAR ${say(r)}`);
+    for (const r of all.filter((x) => x.kind === "take_back").slice(0, SAY)) console.log(`AWARDRIDE BACK ${say(r)}; ${r.back ?? ""}`);
+    // IN THE GRIP AND AFTER IT (the lead's B8455: "steps and contact during intentional grip, and distinguish the free slide").
+    for (const r of all.filter((x) => x.kind === "take_back" && x.grip).slice(0, SAY)) {
+      const g = r.grip!;
+      const held = g.filter((x) => x.part === "rides");
+      const free = g.filter((x) => x.part === "goes");
+      const most = (xs: number[]) => (xs.length ? Math.max(...xs).toFixed(1) : "-");
+      const least = (xs: number[]) => (xs.length ? Math.min(...xs).toFixed(1) : "-");
+      console.log(`AWARDRIDE GRIP ${r.id} sent ${r.sent}: in the grip ${held.length} ticks (+${held.length ? held[0]!.tick - r.sent : "-"} to +${held.length ? held.at(-1)!.tick - r.sent : "-"}), his action cut ${r.cut === undefined ? "no" : `+${r.cut - r.sent}`}, let go said +${r.letGo - r.sent}; nearest bone least ${least(held.map((x) => x.boneMm))} most ${most(held.map((x) => x.boneMm))} mm, each tick ${held.map((x) => x.boneMm.toFixed(0)).join(" ")}; from the hold ${least(held.map((x) => x.holdMm))} to ${most(held.map((x) => x.holdMm))} mm; longest step in the grip ${most(held.slice(1).map((x) => x.stepMm))} mm, the first step into it ${held.length ? held[0]!.stepMm.toFixed(1) : "-"} mm. FREE SLIDE after it ${free.length} ticks (+${free.length ? free[0]!.tick - r.sent : "-"} to +${free.length ? free.at(-1)!.tick - r.sent : "-"}), longest step ${most(free.map((x) => x.stepMm))} mm, nearest bone at its first tick ${free.length ? free[0]!.boneMm.toFixed(1) : "-"} mm, at rest +${r.rest - r.sent}`);
+      const a = r.appr ?? [];
+      console.log(`AWARDRIDE APPROACH ${r.id} sent ${r.sent}: ${a.length} ticks of his gesture before the touch (+${a.length ? a[0]!.tick - r.sent : "-"} to +${a.length ? a.at(-1)!.tick - r.sent : "-"}); nearest bone from ${a.length ? a[0]!.boneMm.toFixed(1) : "-"} to ${a.length ? a.at(-1)!.boneMm.toFixed(1) : "-"} mm, every fourth tick ${a.filter((_, i) => i % 4 === 0).map((x) => x.boneMm.toFixed(0)).join(" ")}; the stack drawn off its place before the touch ${most(a.map((x) => x.movedMm))} mm. EXIT: nearest bone on the last tick of the grip ${held.length ? held.at(-1)!.boneMm.toFixed(1) : "-"} mm, on the last tick of the slide ${free.length ? free.at(-1)!.boneMm.toFixed(1) : "-"} mm`);
+      console.log(`AWARDRIDE TOTAL ${r.id} sent ${r.sent}: BEFORE ${r.before ?? "-"}. AFTER (at rest) ${r.after ?? "-"}. The table's money in all is the game's on both: ${r.wholeOk === true ? "yes" : "NO"}`);
+    }
+    const longStep = all.filter((r) => r.stepMm > STEPS.stepMostM * 1000 + 0.05);
+    for (const r of longStep.slice(0, SAY)) console.log(`AWARDRIDE LONG STEP ${say(r)}`);
+    for (const p of pots) console.log(`AWARDRIDE POT pushed ${p.tick} to ${p.to.join(",")}: the game's pot ${p.game}, stamped "pot" ${p.stamped} (${p.ids.length} pieces); at the dealer's touch his nearest bone to a piece ${p.nearMm.toFixed(1)} mm, to the farthest piece ${p.farMm.toFixed(1)} mm; not at rest in a winner's pile +${LANDED}: ${p.bad.length}${p.bad.length ? " " + p.bad.slice(0, 4).join(" | ") : ""}`);
+    console.log(`AWARDRIDE UNDER: stacks drawn leaving from under one still drawn lying: ${[...KINDS].map((k) => `${k} ${under.filter((u) => u.kind === k).length}`).join(", ")}`);
+    for (const u of under.slice(0, SAY)) console.log(`AWARDRIDE UNDER ${u.line}`);
+    console.log(`AWARDRIDE COUNTS: runs of ticks with the table's count neither the game's of the tick nor of the tick before: ${off.length}; ticks a step late: ${[...SEATS, "the pot"].map((x) => `${x} ${lateTicks[x] ?? 0}`).join(", ")}`);
+    for (const o of off.slice(0, SAY)) console.log(`AWARDRIDE COUNT OFF ${o.seat} ticks ${o.from} to ${o.to} (${o.to - o.from + 1}): table ${o.table}, game ${o.game}`);
+
+    expect(pots.length, "pots pushed").toBeGreaterThan(0);
+    // THE AWARD: what is stamped is the pot, whole, and it lies with a winner.
+    // A shared pot: each winner's even share, and what cannot be shared stays (the game's rule, game.ts pushPot).
+    const whole = (p: { game: number; to: string[] }) => Math.floor(p.game / Math.max(1, p.to.length)) * p.to.length;
+    // None of the run's pots is left out: the tail runs until each is judged. One the tail could not reach is said
+    // and is red.
+    const cutOff = pots.filter((p) => !p.checked && !(TIE.length && p.to.length < 2));
+    for (const p of cutOff) console.log(`AWARDRIDE POT pushed ${p.tick} NOT JUDGED: the run and its tail end at tick ${world.tick}`);
+    const unrested = all.filter((r) => r.rest < 0);
+    for (const r of unrested.slice(0, SAY)) console.log(`AWARDRIDE NOT AT REST when the tail ends (tick ${world.tick}): ${say(r)}`);
+    expect(cutOff.map((p) => `pushed ${p.tick} to ${p.to.join(",")}`), "pots of the run not judged when its tail ends").toEqual([]);
+    if (!TIE.length) expect(unrested.map(say), "stacks of the run not at rest when its tail ends").toEqual([]);
+    expect(pots.filter((p) => p.stamped !== whole(p)).map((p) => `${p.tick}: stamped ${p.stamped}, the game's ${p.game} to ${p.to.length}`), "pots whose stamped pieces are not the game's pot (shared: its even shares)").toEqual([]);
+    if (TIE.length) expect(shared.map((p) => [...p.to].sort().join("+")), "the pot of the tied hand is shared by the seats tied").toEqual([[...TIE].sort().join("+")]);
+    // A STACK THAT COMES BACK AND A SHARED POT'S PIECES: a hand's steps for every one, none from under one that lies.
+    const sharedIds = new Set(shared.flatMap((p) => p.ids.map((id) => `${id}@${p.tick}`)));
+    const mustHand = all.filter((r) => r.kind === "take_back" || (r.kind === "pot" && [...sharedIds].some((k) => k.startsWith(`${r.id}@`) && Math.abs(Number(k.split("@")[1]) - r.sent) <= 1)));
+    expect(mustHand.filter((r) => r.steps !== "hand").map(say), "stacks that come back, and pieces of a shared pot, with no hand's steps").toEqual([]);
+    // Steps alone are no hand at the stack: his action must last to the touch, so that the stack is in the grip a tick
+    // at least (MEASURED before this line, seed 5, hand 4 made so that stacks come back to Donnie and to Sal on one
+    // tick, the men's 89fa03aaa3 joined: "slide stacks back" lasted 24 ticks, the touch was at +46; 4 of 4 stacks had
+    // steps and none was ever in the grip). How near the bones are in the grip is printed (GRIP), not asked here yet.
+    expect(mustHand.filter((r) => r.steps === "hand" && r.rideTicks === 0).map(say), "stacks that come back, and pieces of a shared pot, whose hand's action ended before its touch").toEqual([]);
+    // EACH TO ITS OWN SEAT, BY THE GESTURE TO THAT SEAT (the lead's B8483: "each take_back stamped to its real
+    // destination ... must not attach all stacks to the first ... proper recipients"). A stack that comes back with a
+    // hand's steps rides the dealer's gesture to the seat it goes to ("take stacks back" to himself, "slide stacks
+    // back" with that seat first in its args to another), and comes to rest that seat's.
+    const backs = all.filter((r) => r.kind === "take_back" && r.toSeat !== undefined);
+    const itsGesture = (r: Row) => (r.toSeat === r.man ? r.act === "take stacks back" : r.act === "slide stacks back" && (JSON.parse(r.actArgs ?? "[]") as unknown[])[0] === r.toSeat);
+    for (const r of backs) console.log(`AWARDRIDE TO ${r.id} sent ${r.sent}: goes to ${String(r.toSeat)}; stamped "${String(r.act)}" ${String(r.actArgs)}: ${itsGesture(r) ? "ITS OWN" : "ANOTHER'S"}; at rest +${r.rest - r.sent} owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
+    expect(backs.filter((r) => r.steps === "hand" && !itsGesture(r)).map((r) => `${r.id} sent ${r.sent} to ${String(r.toSeat)}: "${String(r.act)}" ${String(r.actArgs)}`), "stacks that come back on a gesture that is not to their seat").toEqual([]);
+    expect(backs.filter((r) => r.restOwner !== undefined && (r.restOwner !== r.toSeat || r.restSpot === "pot")).map((r) => `${r.id} sent ${r.sent} to ${String(r.toSeat)}: owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`), "stacks that come back and do not rest with the seat they were for").toEqual([]);
+    expect(under.filter((u) => u.kind === "pot" || u.kind === "take_back").map((u) => u.line), "stacks of the pot drawn leaving from under one still drawn lying").toEqual([]);
+    expect(pots.flatMap((p) => p.bad.map((b) => `${p.tick} ${b}`)), "pieces of a pot not at rest in a winner's pile").toEqual([]);
+    // THE COUNTS, every tick.
+    expect(off.map((o) => `${o.seat} ${o.from} to ${o.to}: table ${o.table}, game ${o.game}`), "ticks with the table's count not the game's").toEqual([]);
+    // THE RIDE: Vince's and Donnie's bones at the stack on the touch tick and on every tick it rides.
+    expect(rideFar.filter((r) => r.man !== "Sal").map(say), "stacks Vince and Donnie carry with no bone of a hand at them").toEqual([]);
+    expect(longStep.map(say), `stacks drawn over ${STEPS.stepMostM * 1000} mm in a tick`).toEqual([]);
+    // A REAL GRIP AND RELEASE for every stack that comes back (B8496, B8498). Asked last and softly: see the head, 4.
+    const lacks = (r: Row): string[] => {
+      const held = (r.grip ?? []).filter((x) => x.part === "rides");
+      const out: string[] = [];
+      if (r.steps !== "hand") return ["no hand's steps"];
+      if (held.length < 2) out.push(`in the grip ${held.length} tick${held.length === 1 ? "" : "s"}`);
+      const far = held.filter((x) => x.boneMm > BONE_MOST_M * 1000 + 0.05);
+      if (far.length > 0) out.push(`no bone within ${BONE_MOST_M * 1000} mm on ${far.length} of ${held.length} ticks of the grip (most ${Math.max(...far.map((x) => x.boneMm)).toFixed(1)} mm)`);
+      if (held.length >= 2 && dist(held[0]!.at, held.at(-1)!.at) <= 0.003) out.push("not carried in the grip");
+      const early = Math.max(0, ...(r.appr ?? []).map((x) => x.movedMm));
+      if (early > 3) out.push(`drawn ${early.toFixed(1)} mm off its place before the touch`);
+      if (r.cut !== undefined && r.cut < r.letGo) out.push(`his action cut +${r.cut - r.sent} before the let go +${r.letGo - r.sent}`);
+      return out;
+    };
+    const returned = all.filter((r) => r.kind === "take_back");
+    const notWhole = returned.map((r) => ({ r, lacks: lacks(r) })).filter((x) => x.lacks.length > 0);
+    console.log(`AWARDRIDE WHOLE: stacks that came back ${returned.length}; with a real grip and release ${returned.length - notWhole.length}; not whole ${notWhole.length}`);
+    for (const x of notWhole.slice(0, SAY)) console.log(`AWARDRIDE NOT WHOLE ${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`);
+    expect.soft(notWhole.map((x) => `${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`), "stacks that come back with no real grip and release").toEqual([]);
+    // THE NEXT ORDER after the stacks of one tick have come back: the dealer's gestures for them one after another,
+    // none begun before the one before it has ended; what he was doing when they came; the game's next word and the
+    // dealer's next action after the last of them, against that gesture's last tick and the last stack's let go.
+    const QUIET = new Set(["idle", "look", "sip", "puff"]);
+    const overlaps: string[] = [];
+    const tooSoon: string[] = [];
+    for (const sent of [...new Set(returned.map((r) => r.sent))]) {
+      const group = returned.filter((r) => r.sent === sent && r.actSince !== undefined);
+      const gestures = [...new Map(group.map((r) => [`${r.act}@${r.actSince}`, { act: `"${String(r.act)}" ${String(r.actArgs)}`, since: r.actSince!, until: r.actUntil!, stacks: group.filter((x) => x.act === r.act && x.actSince === r.actSince).length }])).values()].sort((a, b) => a.since - b.since);
+      if (gestures.length === 0) { console.log(`AWARDRIDE NEXT sent ${sent}: no gesture of the dealer's written on its ${returned.filter((r) => r.sent === sent).length} stacks`); continue; }
+      const end = Math.max(...gestures.map((g) => g.until));
+      const lastLetGo = Math.max(...group.filter((r) => r.letGo >= 0).map((r) => r.letGo), -1);
+      const was = salDid.filter((d) => d.since < gestures[0]!.since).at(-1);
+      const nextSaid = said.find((e) => e.tick > sent && e.kind !== "stacks_returned");
+      const nextShow = said.find((e) => e.tick > sent && e.kind === "showdown_started");
+      const nextDid = salDid.find((d) => d.since >= gestures[0]!.since && !gestures.some((g) => g.since === d.since) && !QUIET.has(d.action));
+      for (let i = 1; i < gestures.length; i++) if (gestures[i]!.since < gestures[i - 1]!.until) overlaps.push(`sent ${sent}: ${gestures[i]!.act} begins ${gestures[i]!.since}, before ${gestures[i - 1]!.act} ends ${gestures[i - 1]!.until}`);
+      if (nextDid && lastLetGo >= 0 && nextDid.since < lastLetGo) tooSoon.push(`sent ${sent}: "${nextDid.action}" begins ${nextDid.since}, before the last stack's let go ${lastLetGo}`);
+      console.log(`AWARDRIDE NEXT sent ${sent}: he was in "${was?.action ?? "-"}" (${was?.since ?? "-"} to ${was?.until ?? "-"}); gestures ${gestures.map((g) => `${g.act} +${g.since - sent} to +${g.until - sent} (${g.until - g.since} ticks, ${g.stacks} stack${g.stacks === 1 ? "" : "s"})`).join(", then ")}; the last let go +${lastLetGo - sent}; the game's next word "${nextSaid?.kind ?? "-"}" +${nextSaid ? nextSaid.tick - sent : "-"}, showdown_started +${nextShow ? nextShow.tick - sent : "-"} (${nextShow ? nextShow.tick - end : "-"} ticks after the last gesture's end); his next action that is not idle, a look, a sip or a puff: "${nextDid?.action ?? "-"}" +${nextDid ? nextDid.since - sent : "-"} (${nextDid ? nextDid.since - end : "-"} ticks after the last gesture's end)`);
+    }
+    expect.soft(overlaps, "the dealer's gestures for stacks that come back on one tick, one begun before the one before it has ended").toEqual([]);
+    expect.soft(tooSoon, "the dealer's next action begun before the last returned stack is let go").toEqual([]);
+    // THE MONEY IN ALL (B8518): the table's is the game's on the tick before a stack is sent back and on the tick it rests.
+    expect.soft(returned.filter((r) => r.rest >= 0 && r.wholeOk !== true).map((r) => `${r.id} sent ${r.sent}: ${r.before} | ${r.after}`), "stacks that come back with the table's money in all not the game's before or after").toEqual([]);
+  });
+});

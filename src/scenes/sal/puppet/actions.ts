@@ -4,6 +4,7 @@
 // STAND-INS, every one: only what a man does, to what, and how long it takes are real. The lengths are
 // shares of the game's own pace (src/game/gaps.ts), so each action ends inside the time the game gives it.
 import { madeUpPlayer, paceSeconds as P } from "../../../game/gaps";
+import { DRAW_SELF, DRAW_TO, drawVariant } from "../draw";
 import type { Character } from "./character";
 // The seconds of the performances of a man's built body, by action and variant: a committed table that
 // `npm run sal:played` writes from the body's record (never the built file at run time; the lead, B191).
@@ -48,15 +49,16 @@ export interface Drawn {
   unit: string;
   variant: number;
 }
-/** The seconds of the built performance that is drawn for this man's action and variant; null where he has no built body or the action has no performance. */
-export const drawnSeconds = (unit: string, action: string, variant: number): number | null => {
-  type Table = Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>;
-  const of = (builtSeconds.drawn as Table)[unit];
-  // A performance the arguments pick (`byArgs`: whom the pot goes to, the thing done to him) is no variant: its
-  // seconds stand in the table's `drawnByArgs`, by the same number.
-  const picked = ((builtSeconds as { drawnByArgs?: Table }).drawnByArgs ?? {})[unit];
-  return of?.[action]?.[variant] ?? picked?.[action]?.[variant] ?? null;
-};
+type Lengths = Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>;
+export interface PerformanceTable {
+  drawn?: Lengths;
+  drawnByArgs?: Lengths;
+}
+
+/** An argument-picked row (seat and card count, pot winner, reaction) is stored at the same
+ * index in drawnByArgs. A trial table replaces both lists; it never borrows from the real one. */
+export const drawnSeconds = (unit: string, action: string, variant: number, table: PerformanceTable = builtSeconds): number | null =>
+  table.drawn?.[unit]?.[action]?.[variant] ?? table.drawnByArgs?.[unit]?.[action]?.[variant] ?? null;
 /**
  * THE THINGS DONE TO A MAN THAT HIS BODY ANSWERS WITH A MOVE OF ITS OWN (the names of script/shop_events.json;
  * the body's `<unit>.answer.<name>.1`). The place in this list is the variant of the action "answer": a place
@@ -92,11 +94,11 @@ export const ANSWER_EVENTS: readonly string[] = [
   "hands.grab.cards.sal",
   "hands.grab.money.sal",
   "temper.sal.2",
+  "use.lighter.flame.sal",
+  "hands.fist.sal",
 ];
 /** The answers the body holds that are not started, each with what it waits for. */
 export const ANSWER_WAITS: Readonly<Record<string, string>> = {
-  "use.lighter.flame.sal": "the moment's line C9.03 starts \"lean in\" and that plays the same move (sal.act.C9.03.1); started here too he would lean in twice",
-  "hands.fist.sal": "the moment's line H1.04 starts \"lean back\" and that plays his lean out of reach (sal.act.H1.04.1); started here too he would lean back twice",
   "hands.cash.sal": "money_spent starts \"take the money\" on the same tick, and the sound of the stack picked up is on that action's mark (src/sound/system.ts); it takes one action that carries both, agreed with the sound's builder",
   "temper.sal.3": "the performance is a stand-in by the lead's B108 (the reach stops at the edge of what he can reach from his chair); it takes the fine drawn in his hand",
 };
@@ -368,6 +370,8 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
     // The last draw of a hand that Sal is out of is followed by the betting, not by another draw: the shorter of the two waits.
     seconds: fixed(Math.min(low(P.manDraw), low(P.beforeBetting)) * 0.9),
     variants: 1,
+    byArgs: DRAW_TO.length,
+    variantOf: (args) => drawVariant(DRAW_TO, args),
     look: "arg0",
     keys: (v, args, ch) => {
       const seat = seatsOf(args)[0] ?? "You";
@@ -386,6 +390,8 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
     kind: "game",
     seconds: fixed(P.beforeBetting * 0.9),
     variants: 1,
+    byArgs: DRAW_SELF.length,
+    variantOf: (args) => drawVariant(DRAW_SELF, args),
     look: "cards",
     keys: (v, args, ch) => {
       const n = countOf(args, 0);
@@ -454,7 +460,12 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   "slide stacks back": {
     kind: "game",
     seconds: fixed(low(P.manMove) * 0.9),
+    // One way; two performances by what goes back (the built dealer's): the player's extra, marked in the args
+    // (respond.ts; number 0, as it was), and money the pot gives back to a man (number 1: his one right hand
+    // carries it, built/back.ts). No stream is read for it.
     variants: 1,
+    byArgs: 2,
+    variantOf: (args) => (args[1] === "extra" ? 0 : 1),
     look: "arg0",
     keys: (_v, args) => [
       { at: 0.35, R: R("pot", 0.03), holdR: "stack", mark: "grab" },

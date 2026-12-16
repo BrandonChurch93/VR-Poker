@@ -9,6 +9,7 @@
 //              line and the stop row then stops it;
 //   SEEK PAST  a player that first reads the log after both rows starts nothing for them and holds nothing.
 // Asserted by ticks of the made-up clock; nobody here can hear. A real headset is UNKNOWN.
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { addSound, type FrameInfo, type SoundEvent, type World } from "../src/core/world";
@@ -117,4 +118,51 @@ describe("a wordless sound cut short for a line nobody had booked, through the l
     expect(after.waitingForLine).toBe(before.waitingForLine);
     console.log(`MEASURED a seek past the cut: sources of a line's file made ${lines().length}, still sounding ${stillOn.length} (line:Sal); sounding keys [${player.sounding().join(", ")}]`);
   });
+});
+
+// The lead's B8351: Vince's huh at the first all in (F1.24) and his scoff at a shown bluff (F1.26) as rows of their
+// own (never the cue files of G5.r02 and C8.r01). The row is the one src/faces/wordless.ts writes on night.first
+// seed 5 (tests/faces.wordless.test.ts, "F1.24 on a real path"): one play row from his mouth and no stop row.
+describe("an uncut wordless sound of Vince's, through the live player", () => {
+  for (const id of ["F1.24", "F1.26"]) {
+    it(`${id}: the shipped list names its own file in both sets, the files are there, and its play row starts one voice that nothing stops`, async () => {
+      const listed = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { sets: Record<string, { dir: string; ext: string }>; items: Record<string, { kind: string; pieces: { file: string; seconds: number; id?: string }[] }> };
+      const item = listed.items[id]!;
+      expect(item.kind).toBe("line");
+      expect(item.pieces.map((p) => [p.file, p.id])).toEqual([[`voice/${id}`, id]]);
+      for (const set of Object.values(listed.sets)) expect(existsSync(`public/audio/${set.dir}/${item.pieces[0]!.file}.${set.ext}`), `${set.dir} has the file`).toBe(true);
+      const site = madeUpSite({ lines: [id, "A1.01"], music: [] });
+      const audio = new FakeAudio();
+      const sound = createSound({ makeAudio: () => audio, fetchBytes: site.fetchBytes, log: () => {} }, { shipped: true });
+      await sound.prepare();
+      await sound.parts().loader?.idle();
+      sound.sitDown();
+      await settle();
+      const voices = () => audio.starts.filter((v) => Math.abs((v.buffer as FakeBuffer).duration - 1.5) < 1e-6);
+      const WHOLE = 1.5 * hz;
+      let heardAt = -1;
+      stepNight(1987, "live", BEGIN + WHOLE + 60, {
+        system: sound.system,
+        quietTable: true,
+        afterTick(w, tick) {
+          if (tick === BEGIN) addSound(w, { id, kind: "line", source: "Vince.mouth", at: [-0.9, 1.07, 0], key: "wordless:Vince" });
+          audio.advance(1 / hz);
+          sound.system.draw?.(w, { ...live, tick, frame: -1 });
+          if (heardAt < 0 && voices().length > 0) heardAt = tick;
+          if (tick === BEGIN + WHOLE - 5) {
+            expect(voices().length, "one voice near its end").toBe(1);
+            expect(voices()[0]!.stopped, "nothing has stopped it").toBeNull();
+            expect(sound.parts().player?.sounding()).toContain("wordless:Vince");
+          }
+        },
+      });
+      expect(voices().length, "one voice for the one play row").toBe(1);
+      const v = voices()[0]!;
+      expect(v.started?.offset ?? 0, "from its own first sample").toBeCloseTo(0, 9);
+      expect(v.stopped, "it ran its whole file: nobody told it to stop").toBeNull();
+      expect(heardAt - BEGIN, "started within 2 ticks of its row").toBeLessThanOrEqual(2);
+      expect(sound.parts().player?.sounding(), "let go once it has ended").not.toContain("wordless:Vince");
+      console.log(`MEASURED ${id} in the live player: play row tick ${BEGIN}, the voice was started on tick ${heardAt}, one voice, never stopped; the shipped file is ${item.pieces[0]!.seconds} s (${Math.round(item.pieces[0]!.seconds * hz)} ticks) in ${Object.values(listed.sets).map((x) => x.dir).join(" and ")}`);
+    });
+  }
 });

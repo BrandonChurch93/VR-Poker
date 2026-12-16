@@ -26,6 +26,22 @@ export interface Told {
 }
 type Answer<K extends GameEventKind> = (e: Extract<GameEvent, { kind: K }>, me: ManName, told: Told, c: ShowcaseConfig) => Response[];
 
+/**
+ * THE MOST STACKS OF ONE RETURN UNDER THE DEALER'S HAND AT ONCE (built/back.ts, `BACK.most`: each stack his hand
+ * has lies 6 mm under the one before, and the hold at the touch of the fifth is the table's 30 mm). What the game
+ * can send back to one seat (game.ts, `playerIsAllIn`: a man's round less the player's): the bet after the draw
+ * with every raise, config.game.betStacksAfterDraw x (1 + maxRaisesPerRound) = 6 stacks, when the player is in
+ * for none of that round (all in by spending); 5 when he is in for one.
+ */
+export const BACK_MOST = 5;
+/** The stacks of each carry of a return of `stacks`, in order: `BACK_MOST` at a time, the rest last; every stack is in one. */
+export const backCarries = (stacks: number): number[] => {
+  const n = Number.isFinite(stacks) && stacks >= 1 ? Math.floor(stacks) : 1;
+  const out: number[] = [];
+  for (let left = n; left > 0; left -= BACK_MOST) out.push(Math.min(BACK_MOST, left));
+  return out;
+};
+
 const dealer = (c: ShowcaseConfig): ManName => c.game.dealer as ManName;
 const none = (): Response[] => [];
 const lookAt = (target: string): Response[] => [{ look: target }];
@@ -121,12 +137,25 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
     // The player pushed more than the round allows (B5.m01, "he slides the extra back"): the game says it on his move
     // (`stacksSlidBack`), never as `stacks_returned`, and the table sends the extra from the pot to his pile under the
     // dealer's name on that tick. The dealer's hand goes with it, when no action of the game holds him (B8152).
-    if (e.seat === "You" && e.stacksSlidBack > 0 && me === dealer(c)) return [{ action: "slide stacks back", args: [e.seat], look: "You" }];
+    // The second arg names it the extra (not the pot's return of `stacks_returned`): the table writes the args on
+    // the things' stamps, and his hand's plan for it reads them there (built/slideback.ts; the lead's B8305).
+    if (e.seat === "You" && e.stacksSlidBack > 0 && me === dealer(c)) return [{ action: "slide stacks back", args: [e.seat, "extra"], look: "You" }];
     return lookAt(e.move === "check" || e.move === "fold" ? e.seat : "pot");
   },
   move_refused: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "wave it back", look: "You" }] : lookAt("You")),
   player_all_in: (_e, me) => (me === "Donnie" ? [{ action: "lean in", look: "You" }] : lookAt("You")),
-  stacks_returned: (e, me, _t, c) => (e.seat === me ? [{ action: "take stacks back", must: true }] : me === dealer(c) && e.seat === "You" ? [{ action: "slide stacks back", args: [e.seat], must: true }] : none()),
+  // The dealer's args carry how many stacks come back (the event's count): his one hand takes them all, and his
+  // action is that much longer (system.ts, `backMoreTicks`). No more than `BACK_MOST` under his hand at once: a
+  // larger return is carries one after the other, the first of `BACK_MOST`, none of it left out (`backCarries`).
+  // Another man's own take has no args, as it was.
+  stacks_returned: (e, me, _t, c) =>
+    me === dealer(c) && e.seat !== me
+      ? backCarries(e.stacks).map((n) => ({ action: "slide stacks back", args: [e.seat, n], must: true }))
+      : e.seat === me
+        ? me === dealer(c)
+          ? backCarries(e.stacks).map((n) => ({ action: "take stacks back", args: [n], must: true }))
+          : [{ action: "take stacks back", must: true }]
+        : none(),
   // ---- the draw ----
   draw_started: (_e, _me, _t, c) => lookAt(dealer(c)),
   draw_turn_started: (e, me) => (e.seat === me ? lookAt("cards") : lookAt(e.seat)),
@@ -181,7 +210,7 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
     if (standsStill(me, e.name, e.man)) return none();
     if (me === "Donnie" && e.man === null && DONNIE_DIPS.includes(e.name)) return none();
     if (e.man === me && answers(me, e.name)) return [{ action: "answer", args: [e.name], look: "You" }];
-    // An answer of Sal's that waits (ANSWER_WAITS: the moment's line plays the same move) is left to that line.
+    // Sal takes actual money through the table's transfer, never with a second empty-handed move.
     if (e.man === me && lineAnswers(e.name)) return none();
     if (e.man === me) return ANSWER_WAITS[e.name] ? lookAt("You") : [{ action: bodyAnswerOf(e.name), args: [e.name], look: "You" }];
     if (e.man === null) return STARTLES.includes(e.name) ? [{ action: "lean back", look: "You" }] : lookAt("You");

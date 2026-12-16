@@ -53,6 +53,8 @@ export interface Grip {
    * from the felt, carried over it and laid down; `heldAs` gives the one or the other by the wrist's turn.
    */
   up?: { thingInHand: Pose; curl: FiveFingers; thumbSeat: Vec3; fiveInHand: Pose };
+  /** Offsets from the straight path into the fan hold, fitted to all five card counts together. */
+  fanTurn?: readonly FanKnot[];
 }
 
 /**
@@ -140,8 +142,46 @@ export const FAN_HOLD_WIDE: Record<HandSide, readonly { p: Vec3; q: Quat; curl: 
  * The fan's row for a number of cards (none said, or more than five: five) and the turn from one card to the next
  * the table draws it at (none said: a man's, `FAN_HOLD_STEP`): the rows reckoned at the nearer of the two steps.
  */
+const wideFan = (step?: number) => step !== undefined && Math.abs(step - FAN_HOLD_WIDE_STEP) < Math.abs(step - FAN_HOLD_STEP);
 export const fanHold = (side: HandSide, count?: number, step?: number): { p: Vec3; q: Quat; curl: FiveFingers } =>
-  (step !== undefined && Math.abs(step - FAN_HOLD_WIDE_STEP) < Math.abs(step - FAN_HOLD_STEP) ? FAN_HOLD_WIDE : FAN_HOLD)[side][Math.max(1, Math.min(5, Math.round(count ?? 5))) - 1]!;
+  (wideFan(step) ? FAN_HOLD_WIDE : FAN_HOLD)[side][Math.max(1, Math.min(5, Math.round(count ?? 5))) - 1]!;
+
+// The thumb changes sides on the way up. Sliding the fan straight into the palm put the first
+// three fingers through the cards and the thumb through the face. Draw the foot of the fan out
+// around the thumb, hold back the ring finger, then seat the cards. Reverse along the same path.
+// Corrections at fifths of the turn, wrist xyz in mm, thumb through ring curl in hundredths.
+// Fit against skinPoints and the nearest point on each oriented card, for counts 1..5. The
+// endpoint poses and the little finger do not change. See hands.fan-turn.test.ts for the sweep.
+type FanKnot = readonly [number, number, number, number, number, number, number];
+const FLAT_OR_UP: FanKnot = [0, 0, 0, 0, 0, 0, 0];
+const FAN_TURN: Record<HandSide, readonly FanKnot[]> = {
+  left: [
+    [2.5, 3.13, -2.07, 0.13, -3.17, -2.09, -5.16],
+    [4.38, 5.38, -5.86, 0.5, -6.13, -4.01, -6.17],
+    [4.5, 6.25, -7.48, 0.25, -7.25, -5.01, -4.92],
+    [2.63, 4.25, -4.95, -0.25, -5.29, -3.71, -2.65],
+  ],
+  right: [
+    [-2.25, 5, 0.55, -0.25, -3.42, -1.72, -7.66],
+    [-3.88, 7.25, -5.11, 0.13, -6.26, -3.14, -9.17],
+    [-4.5, 7.75, -10.73, 1.13, -7.75, -3.88, -7.3],
+    [-3.13, 5.13, -8.32, 0.88, -5.92, -2.84, -3.9],
+  ],
+};
+const FAN_TURN_WIDE: typeof FAN_TURN = {
+  left: [
+    [4.38, 1, -6.45, -1.88, -3.17, -4.59, -9.16],
+    [8.25, 1, -13.23, -3.38, -6.13, -8.76, -14.55],
+    [10, 2.75, -14.23, -4.13, -7.63, -11.51, -12.3],
+    [8.5, 2, -8.07, -3, -5.42, -10.09, -6.65],
+  ],
+  right: [
+    [-0.25, 5.63, 0.93, -1, -3.17, -1.72, -11.03],
+    [-2.13, 4.75, -7.48, -0.25, -4.63, -2.89, -19.8],
+    [-5.5, 3.63, -16.86, 2.5, -5.63, -3.26, -21.92],
+    [-6, 3.63, -13.2, 3.75, -5.04, -2.46, -13.15],
+  ],
+};
 
 const smooth01 = (x: number): number => {
   const k = Math.max(0, Math.min(1, x));
@@ -169,9 +209,17 @@ export const heldAs = (grip: Grip, wristQ: Quat): { thingInHand: Pose; curl: Fiv
   const u = turnedUp(wristQ);
   if (u <= 0) return grip;
   if (u >= 1) return grip.up;
+  const p = lerp3(grip.thingInHand.p, grip.up.thingInHand.p, u);
+  const curl = grip.curl.map((c, i) => lerp(c, grip.up!.curl[i]!, u)) as FiveFingers;
+  if (grip.fanTurn) {
+    const x = u * (grip.fanTurn.length + 1), k = Math.floor(x);
+    const a = grip.fanTurn[k - 1] ?? FLAT_OR_UP, b = grip.fanTurn[k] ?? FLAT_OR_UP;
+    for (let i = 0; i < 3; i++) p[i] += lerp(a[i], b[i], x - k) / 1000;
+    for (let i = 0; i < 4; i++) curl[i] += lerp(a[i + 3], b[i + 3], x - k) / 100;
+  }
   return {
-    thingInHand: { p: lerp3(grip.thingInHand.p, grip.up.thingInHand.p, u), q: qSlerp(grip.thingInHand.q, grip.up.thingInHand.q, u) },
-    curl: grip.curl.map((c, i) => c + (grip.up!.curl[i]! - c) * u) as FiveFingers,
+    thingInHand: { p, q: qSlerp(grip.thingInHand.q, grip.up.thingInHand.q, u) },
+    curl,
     thumbSeat: lerp3(grip.thumbSeat, grip.up.thumbSeat, u),
   };
 };
@@ -1623,6 +1671,7 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
         pinch: 0,
         reach: "over",
         core: "card fan",
+        fanTurn: (wideFan(shape.step) ? FAN_TURN_WIDE : FAN_TURN)[side],
         thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
         // turned up off the level: the fan stands between the thumb's pad and the fingers (FAN_HOLD)
         // (`fiveInHand`: where the plate of a fan of five of the same rows is, by which the hand is placed in the room)

@@ -11,6 +11,14 @@
 // that tick; each row's two voice files are on disk and not empty, and its face file names the same row and length. Nothing is handed to a night: every happening is the
 // game's own.
 //
+// THE NIGHTS NAMED ANEW, Dec 16, 2026 (the lead's B8468: "finish the two wordless reds"). Since the lead's exact
+// holds of the wordless sounds (86e4fc421: a sound is held where the next line or step is due inside it) seed 7 no
+// longer starts F1.20 (MEASURED: held at 17,312 by the line due then, at 17,313 by the happening) and seed 9 no
+// longer starts F1.29 (tests/sound.wordlessnight.test.ts asked it there). Both are still heard in whole nights of
+// the same rules (MEASURED, seeds 1 to 12, each to its end: F1.20 in 2 nights, seeds 1 and 5; F1.29 in 7 nights, 11
+// times; F1.19 in seeds 1, 7 and 9). So seed 1 is named for F1.19 and F1.20, and F1.29 is asked here of seed 8, the
+// night this file already plays. Every bar stands as it stood; no rule of the faces' is changed.
+//
 // This checks the event log and the files, not the page, speakers or listening quality.
 // The ticks are printed as measures and not pinned: the nights are the lead's to pin. Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
@@ -23,8 +31,8 @@ import { readTheList } from "../src/sound/testing/listread";
 
 const hz = config.clock.tickHz;
 const NIGHTS: readonly { seed: number; ids: readonly string[] }[] = [
-  { seed: 8, ids: ["F1.06", "F1.27", "F1.45"] },
-  { seed: 7, ids: ["F1.19", "F1.20"] },
+  { seed: 8, ids: ["F1.06", "F1.27", "F1.45", "F1.29"] },
+  { seed: 1, ids: ["F1.19", "F1.20"] },
 ];
 
 describe("five more wordless sounds, each in a whole night", () => {

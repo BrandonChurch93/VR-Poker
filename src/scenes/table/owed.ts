@@ -33,6 +33,26 @@
 //               stack: nothing moves, nothing changes seats, the row stays whole and waits for his next action.
 // A stack the player holds, one in the pot or past his line, one on a way (a roll's stacks coming, a wager
 // going) is never taken; the debt waits for one that lies free. One action of his is one take.
+//
+// HOUSE PRICES THAT STAND ONE AFTER THE OTHER ARE PAID BY ONE TOUCH (the lead's B8551, Dec 16, 2026: "a
+// bounded batch for contiguous house receipts ... one action = one real take, touch only, max one reachable
+// column (up to OWED.columnMost). Preserve per-purchase identity, receipt counts/history, partial rows, spent,
+// destination, one physical cue per touch; do not mix with fines or add fake cash").
+//   BEFORE     one price a take: two prices bought one after the other were two actions of the dealer's (300
+//              ticks each, STATED by the shop's builder), the second row with no aim until the first was paid.
+//   NOW        THE BATCH of a hand is its oldest row and, when that is a price, the prices written right after
+//              it in `things.owed`, up to the first fine of any man (batchOf). His one take is still ONE column
+//              from ONE aimed top down, OWED.columnMost stacks at the most, never more than the batch owes; it
+//              is fixed on the first tick of his action (rows written by then; a later row waits for his next
+//              action) and done on the tick of his touch or not at all, as before. The column pays the rows in
+//              their order, the top stack the oldest price: each stack keeps the row it paid (data.owedRow,
+//              owedSpent), each row is counted down by its own stacks and its `takes` by one, a row the column
+//              does not cover whole stays with what is left. Said once: ONE row of `happened` for the touch;
+//              `owedTakes`, one entry for each row paid (its own n, what, spent, stacks, left), that tick only;
+//              `owedTaken` is its first entry, the oldest row paid. A fine is never in a batch and its take is
+//              as it was. No stack is made, none goes twice: a row is counted down only by stacks that left.
+//   takeNowOf, priceRoomOf   for the shop: what his next touch would collect, and how many stacks of a NEW
+//              price that same touch could still take (0 with any fine waiting or his take already on its way).
 import type { ClockNumbers } from "../../core/tick";
 import type { ManState, OwedRow, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
@@ -138,19 +158,74 @@ const columnFrom = (things: ThingsSlice, top: Thing, most: number): Thing[] => {
   return out;
 };
 
-const most = (row: OwedRow): number => Math.max(1, Math.min(row.stacks, OWED.columnMost));
-
-/** The aim of a row: the one it has while that stack is still a free top, else the free top nearest the man's seat. */
-const aimOf = (things: ThingsSlice, row: OwedRow): OwedRow["aim"] => {
-  const tops = freeTopsOf(things);
-  if (tops.length === 0) return null;
-  let top = row.aim ? tops.find((t) => t.id === row.aim!.thing) : undefined;
-  if (!top) {
-    const seat = SEATS[row.hand].at;
-    const far = (t: Thing) => hyp2(t.p[0] - seat[0], t.p[2] - seat[1]);
-    top = tops.slice().sort((a, b) => far(a) - far(b) || (a.id < b.id ? -1 : 1))[0]!;
+/**
+ * THE BATCH of a hand's oldest row `first` (B8551): itself, and when it is a price the prices that stand right
+ * after it in the rows, up to the first fine of any man. `by`: only rows the table had on that tick (the first
+ * tick of his action). A fine is alone, always.
+ */
+const batchOf = (rows: readonly OwedRow[], first: OwedRow, by = Infinity): OwedRow[] => {
+  if (first.kind !== "purchase") return [first];
+  const out: OwedRow[] = [first];
+  for (let i = rows.indexOf(first) + 1; i > 0 && i < rows.length; i++) {
+    const r = rows[i]!;
+    if (r.stacks <= 0) continue;
+    if (r.kind !== "purchase" || r.hand !== first.hand || r.since > by) break;
+    out.push(r);
   }
-  return { thing: top.id, at: [top.p[0], top.p[1], top.p[2]], of: columnFrom(things, top, most(row)).length };
+  return out;
+};
+const owes = (batch: readonly OwedRow[]): number => batch.reduce((sum, r) => sum + Math.max(0, r.stacks), 0);
+/** The most stacks one take of that batch takes: what it owes, one column of OWED.columnMost at the most. */
+const most = (batch: readonly OwedRow[]): number => Math.max(1, Math.min(owes(batch), OWED.columnMost));
+
+/** The top a row is aimed at: the one it has while that stack is still a free top, else the free top nearest the man's seat. */
+const topFor = (things: ThingsSlice, row: Pick<OwedRow, "aim" | "hand">): Thing | undefined => {
+  const tops = freeTopsOf(things);
+  if (tops.length === 0) return undefined;
+  const kept = row.aim ? tops.find((t) => t.id === row.aim!.thing) : undefined;
+  if (kept) return kept;
+  const seat = SEATS[row.hand].at;
+  const far = (t: Thing) => hyp2(t.p[0] - seat[0], t.p[2] - seat[1]);
+  return tops.slice().sort((a, b) => far(a) - far(b) || (a.id < b.id ? -1 : 1))[0]!;
+};
+
+/** The aim of a hand's oldest row: that top, and how many stacks of its column one take of the row's batch takes. */
+const aimOf = (things: ThingsSlice, row: OwedRow, batch: readonly OwedRow[]): OwedRow["aim"] => {
+  const top = topFor(things, row);
+  if (!top) return null;
+  return { thing: top.id, at: [top.p[0], top.p[1], top.p[2]], of: columnFrom(things, top, most(batch)).length };
+};
+
+const oldestOf = (things: Readonly<ThingsSlice>, hand: ManName): OwedRow | undefined => (things.owed ?? []).find((r) => r.hand === hand && r.stacks > 0);
+
+/**
+ * FOR THE SHOP (B8551), nothing written: the stacks that hand's next touch would collect as the table lies
+ * now. 0: no row of his, or no stack of the player's lies free. While a take of his is on its way: its stacks.
+ */
+export const takeNowOf = (things: Readonly<ThingsSlice>, hand: ManName): number => {
+  const first = oldestOf(things, hand);
+  if (!first) return 0;
+  if (first.take) return first.take.things.length;
+  const top = topFor(things as ThingsSlice, first);
+  return top ? columnFrom(things as ThingsSlice, top, most(batchOf(things.owed ?? [], first))).length : 0;
+};
+
+/**
+ * FOR THE SHOP (B8551), nothing written: the stacks of a NEW house price that the same touch of that hand
+ * could still take. 0 when his oldest row is a fine, when a fine of any man waits anywhere in the rows (a
+ * batch stops at a fine), when his take is already on its way (the batch was fixed when his action began),
+ * when no stack of the player's lies free, and when the column under the aimed top (OWED.columnMost stacks at
+ * the most) is all owed already. With no row of his: the column under the free top nearest him.
+ */
+export const priceRoomOf = (things: Readonly<ThingsSlice>, hand: ManName): number => {
+  const rows = things.owed ?? [];
+  if (rows.some((r) => r.kind === "fine" && r.stacks > 0)) return 0;
+  const first = oldestOf(things, hand);
+  if (first && (first.kind !== "purchase" || first.take)) return 0;
+  const top = topFor(things as ThingsSlice, first ?? { aim: null, hand });
+  if (!top) return 0;
+  const reach = columnFrom(things as ThingsSlice, top, OWED.columnMost).length;
+  return Math.max(0, reach - (first ? owes(batchOf(rows, first)) : 0));
 };
 
 /** Where a taken stack goes, as the move says it: the next place of his pile (a fine), his hold (a price: out of the game there). Exported for the men (their action's `to`, the same sum as the table's). */
@@ -175,7 +250,8 @@ const beginTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState>, t
   const aim = row.aim!;
   const top = things.list.find((t) => t && t.id === aim.thing);
   if (!top) return;
-  const column = columnFrom(things, top, most(row));
+  // The batch as it stands on the first tick of his action: one column for all of it, no more than it owes.
+  const column = columnFrom(things, top, most(batchOf(things.owed ?? [], row, man.actionSince)));
   const to = landingOf(things, row, 0);
   const move: HandMove = {
     seat: row.hand,
@@ -213,9 +289,21 @@ const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | und
   const near = (t: Thing) => hyp3(t.p[0] - take.hold[0], t.p[1] - take.hold[1], t.p[2] - take.hold[2]);
   const top = tops.find((t) => t.id === aim.thing && near(t) <= STEPS.touchMostM) ?? tops.filter((t) => near(t) <= STEPS.touchMostM).sort((a, b) => near(a) - near(b) || (a.id < b.id ? -1 : 1))[0];
   if (!top) return noTake(row, take.since);
-  const column = columnFrom(things, top, Math.min(most(row), take.things.length));
+  // The rows this touch pays: the batch as it stood when his action began (B8551), the oldest first.
+  const batch = batchOf(things.owed ?? [], row, take.since);
+  const column = columnFrom(things, top, Math.min(most(batch), take.things.length));
   const kind: HandMoveKind = row.kind;
+  // Which row each stack of the column pays: from the top down, the oldest row first, each row its own stacks.
+  const paid: { row: OwedRow; stacks: Thing[] }[] = [];
+  const pays: OwedRow[] = [];
+  for (const r of batch) {
+    const mine = column.slice(pays.length, pays.length + Math.max(0, r.stacks));
+    if (mine.length === 0) break;
+    paid.push({ row: r, stacks: mine });
+    for (let i = 0; i < mine.length; i++) pays.push(r);
+  }
   column.forEach((t, k) => {
+    const row = pays[k]!;
     const to = landingOf(things, row, k);
     if (row.to === "house") {
       t.data.spot = "gone";
@@ -232,13 +320,21 @@ const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | und
     t.data.owedTick = tick;
   });
   stampTop(column);
-  row.stacks -= column.length;
-  // THE TRANSFER, SAID ONCE, ON THIS TICK ONLY (the lead's B8272): one row of `happened` for the sound and the
-  // record of the take for whoever reads the tick.
-  const lay: Vec3 = [Number(top.data.mvFx), Number(top.data.mvFy), Number(top.data.mvFz)];
+  // THE TRANSFER, SAID ONCE, ON THIS TICK ONLY (the lead's B8272): one row of `happened` for the touch (the
+  // sound's one cue) and the record of the take for whoever reads the tick: one entry for each row it paid,
+  // the oldest first, each with its own stacks and where the top one of them lay (B8551).
+  const layOf = (t: Thing): Vec3 => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)];
+  const lay = layOf(top);
   things.happened.push({ what: "activity", cue: row.kind === "fine" ? "money.fine" : "money.price", id: top.id, at: lay, speed: 0, on: row.hand });
-  things.owedTaken = { tick, n: row.n, kind: row.kind, to: row.to, hand: row.hand, what: row.what, spent: row.spent, things: column.map((t) => t.id), at: [lay[0], lay[1], lay[2]], left: row.stacks };
-  row.takes += 1;
+  things.owedTakes = paid.map(({ row: r, stacks }) => {
+    r.stacks -= stacks.length;
+    r.takes += 1;
+    r.usedAct = Math.max(r.usedAct, take.since);
+    r.take = null;
+    r.aim = null;
+    return { tick, n: r.n, kind: r.kind, to: r.to, hand: r.hand, what: r.what, spent: r.spent, things: stacks.map((t) => t.id), at: layOf(stacks[0]!), left: r.stacks };
+  });
+  things.owedTaken = things.owedTakes[0]!;
   row.take = null;
   row.aim = null;
 };
@@ -264,11 +360,12 @@ export const stepOwed = (world: World, tick: number, clock: ClockNumbers) => {
       if (!man || man.actionSince !== take0(row)) noTake(row, take0(row));
       else if (tick >= row.take.touch) {
         doTake(things, row, man, tick, clock);
+        // That action of his is used up for every row of his hand that is paid or next: one action, one take.
         if (row.stacks <= 0) for (const other of rows) if (other.hand === row.hand) other.usedAct = Math.max(other.usedAct, row.usedAct);
       }
       continue;
     }
-    row.aim = aimOf(things, row);
+    row.aim = aimOf(things, row, batchOf(rows, row));
     if (row.aim && man && TAKE_ACTIONS.includes(man.action) && man.actionSince >= row.since && man.actionSince > row.usedAct) beginTake(things, row, man, tick);
   }
   if (rows.some((r) => r.stacks <= 0)) things.owed = rows.filter((r) => r.stacks > 0);

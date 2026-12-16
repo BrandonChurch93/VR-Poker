@@ -38,8 +38,14 @@ export const saveMemory = (mode: Mode, store: Store | null | undefined, memory: 
   }
 };
 
+// Only the build for the embedded preview defines this. The host forbids the storage
+// API itself, not just writes. Leave that code out of the bundle altogether. The
+// live NightKeeper in capture/remember.ts carries the same memory between seats.
+declare const __VR_POKER_EMBEDDED__: boolean;
+
 /** The browser's storage, or null where there is none or it may not be touched. */
 export const browserStore = (): Store | null => {
+  if (typeof __VR_POKER_EMBEDDED__ !== "undefined" && __VR_POKER_EMBEDDED__) return null;
   try {
     const s = (globalThis as { localStorage?: Store }).localStorage;
     return s ?? null;

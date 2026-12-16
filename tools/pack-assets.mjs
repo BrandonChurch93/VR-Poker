@@ -1,8 +1,6 @@
 #!/usr/bin/env node
-// B2821 (3): Packs the 658 public/faces/*.json + laugh-sound sidecar JSONs into one content-hashed
-// bundle and packs the 877 public/audio/opus/**/*.ogg files into <= 8 MB content-hashed binary packs,
-// then writes dist/packs/manifest.json and a Cache Storage Service Worker (dist/sw.js) so a cold load
-// stays under 60 requests and a second load serves >= 90% of bytes from cache.
+// Split face performances and sounds by first need. Only the embedded build
+// also packs the second codec and the original timing files.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -153,7 +151,7 @@ self.addEventListener("fetch", (event) => {
 });
 `;
 
-export const packDistAssets = ({ distDir, commitSha }) => {
+export const packDistAssets = ({ distDir, commitSha, compact = false }) => {
   const packsDir = join(distDir, "packs");
   mkdirSync(packsDir, { recursive: true });
 
@@ -194,14 +192,17 @@ export const packDistAssets = ({ distDir, commitSha }) => {
       const base = relative(facesDir, file);
       if (base === "index.json") continue;
       const id = base.replace(/\.json$/, "");
-      const row = trimRow(JSON.parse(readFileSync(file, "utf8")));
+      const raw = JSON.parse(readFileSync(file, "utf8"));
+      // On the embedded page the pack is the only copy. Keep every field.
+      const row = compact ? raw : trimRow(raw);
       if (isFirstNightId(id)) firstRows[id] = row;
       else laterRows[id] = row;
       packedFaceCount++;
     }
     const sidecars = {};
     const opusDir = join(distDir, "audio", "opus");
-    for (const file of walkFiles(opusDir, (p) => p.endsWith(".json"))) {
+    const faceSoundDirs = compact ? [opusDir, join(distDir, "audio", "mp3")] : [opusDir];
+    for (const file of faceSoundDirs.flatMap((dir) => walkFiles(dir, (p) => p.endsWith(".json")))) {
       const raw = JSON.parse(readFileSync(file, "utf8"));
       if (
         !raw ||
@@ -214,6 +215,7 @@ export const packDistAssets = ({ distDir, commitSha }) => {
         continue;
       }
       const trimmed = { bursts: raw.bursts, level30: raw.level30 };
+      if (compact && typeof raw.text_sent === "string") trimmed.text_sent = raw.text_sent;
       if (typeof raw.seconds === "number" && raw.seconds > 0) trimmed.seconds = raw.seconds;
       const key = posix(relative(distDir, file)); // e.g. "audio/opus/voice/F1.01.json"
       sidecars[key] = trimmed;
@@ -227,7 +229,7 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     facesLaterRel = `packs/faces-later.${sha8(laterBuf)}.json`;
     writeFileSync(join(distDir, facesLaterRel), laterBuf);
 
-    // B3687 (2): the single files stay in dist/ beside the packs (faces/*.json, faces/index.json and the
+    // B3687 (2): in the standalone game the single files stay beside the packs (faces/*.json, faces/index.json and the
     // audio/opus/**/*.json sidecars), as the .ogg files do below: the page before the packs asks for them by
     // those paths, and a visitor may have it open across a publish. This page reads them from the packs.
   }
@@ -241,6 +243,14 @@ export const packDistAssets = ({ distDir, commitSha }) => {
   //    Tier 5: music (firstLoad: false) -> isolated packs at the end, never pulled on cold load
   const opusDir = join(distDir, "audio", "opus");
   const oggFiles = walkFiles(opusDir, (p) => p.endsWith(".ogg"));
+  const secondDir = join(distDir, "audio", "mp3");
+  const mp3Files = compact ? walkFiles(secondDir, (p) => p.endsWith(".mp3")) : [];
+  // The manifest also names the complete timing sidecars. The game's small
+  // performance subset is in the face packs. Archive the originals separately;
+  // a visitor never needs the whole timing archive to start a hand.
+  const sidecarFiles = compact
+    ? [opusDir, secondDir].flatMap((dir) => walkFiles(dir, (p) => p.endsWith(".json")))
+    : [];
   let audioIndexRel = null;
   const audioPacks = [];
   const firstLoadAudioPacks = new Set();
@@ -279,11 +289,16 @@ export const packDistAssets = ({ distDir, commitSha }) => {
       if (rel.startsWith("sfx/")) return 3;
       return 4;
     };
-    oggFiles.sort((a, b) => {
-      const ra = posix(relative(opusDir, a));
-      const rb = posix(relative(opusDir, b));
-      return tierOf(ra) - tierOf(rb) || ra.localeCompare(rb);
-    });
+    const tierFor = (file) => {
+      if (file.endsWith(".json")) return 12;
+      if (file.endsWith(".mp3")) return 6 + tierOf(posix(relative(secondDir, file)).replace(/\.mp3$/, ".ogg"));
+      return tierOf(posix(relative(opusDir, file)));
+    };
+    // No MP3 file shares a pack with Opus. The order and hashes of the
+    // primary set remain stable, and only the chosen decoder loads its set.
+    const byNeed = (a, b) => tierFor(a) - tierFor(b) || a.localeCompare(b);
+    oggFiles.sort(byNeed);
+    mp3Files.sort(byNeed);
     const entries = {};
     let curChunks = [];
     let curBytes = 0;
@@ -299,10 +314,10 @@ export const packDistAssets = ({ distDir, commitSha }) => {
       curChunks = [];
       curBytes = 0;
     };
-    for (const file of oggFiles) {
-      const relInOpus = posix(relative(opusDir, file));
-      const tier = tierOf(relInOpus);
+    for (const file of [...oggFiles, ...mp3Files, ...sidecarFiles]) {
+      const tier = tierFor(file);
       const data = readFileSync(file);
+      if (data.length === 0 || data.length > MAX_AUDIO_PACK_BYTES) throw new Error(`Invalid pack member size: ${file}`);
       // Flush at tier boundaries so fast opening packs (0: beds, 1: opening voice) and music (5) stay isolated.
       if (curChunks.length > 0 && (tier !== curTier || curBytes + data.length > MAX_AUDIO_PACK_BYTES)) {
         flush();
@@ -315,7 +330,10 @@ export const packDistAssets = ({ distDir, commitSha }) => {
       curBytes += data.length;
     }
     flush();
-    const indexBuf = Buffer.from(JSON.stringify({ v: 1, packs: audioPacks, entries }));
+    const indexBuf = Buffer.from(JSON.stringify({
+      v: 1, packs: audioPacks, entries,
+      ...(compact ? { firstLoadPacks: firstLoadAudioPacks.size } : {}),
+    }));
     const indexHash = sha8(indexBuf);
     audioIndexRel = `packs/audio-index.${indexHash}.json`;
     writeFileSync(join(distDir, audioIndexRel), indexBuf);
@@ -344,6 +362,7 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     audioPacks,
     sizes,
     totalBytes,
+    ...(compact ? { compact: true } : {}),
   };
   writeFileSync(join(packsDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 
@@ -396,6 +415,8 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     audioIndexRel,
     audioPackCount: audioPacks.length,
     packedOggCount: oggFiles.length,
+    packedMp3Count: mp3Files.length,
+    packedTimingCount: sidecarFiles.length,
     cacheName,
   };
 };

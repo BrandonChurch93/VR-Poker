@@ -4,7 +4,7 @@
 // What was so: his body file holds a performance for each thing of script/shop_events.json that is done to him
 // (a slap, a pat, a dart, the clippers...) and no code started one: the puppet answered `thing_done` with a look.
 // Now: a thing named in ANSWER_EVENTS starts the puppet's action "answer" when he is free, as any reaction; its
-// variant is the thing's place in that list (no stream is read) and its length the performance's own. Four
+// variant is the thing's place in that list (no stream is read) and its length the performance's own. Two
 // things wait and say why (ANSWER_WAITS). Vince and Donnie have no such performances: they lean back or turn to
 // the player with what their files hold (the lead's B8047; tests/men.bodyanswers.test.ts).
 //

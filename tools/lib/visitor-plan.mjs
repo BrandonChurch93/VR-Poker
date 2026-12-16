@@ -174,21 +174,29 @@ export const nightsKept = (text) => {
  * What is wrong with a visitor's coming back (tools/visitor.mjs --again). `kept`: the text the page kept when the
  * night ended by leaving; `sat`: "Sit down" pressed again in the same page; `keptAtReload`: the text kept when the
  * page was loaded anew in the same browser; `reloaded`: sat at there. Each read: { sitShown, seated, night,
- * firstLine }. The night sat at is the one after the nights kept at that time, and no kept night is lost. Pure.
+ * firstLine }. The night sat at is the one after the nights kept at that time, and no kept night is lost.
+ * `writes` (when counted): how many times the page wrote its memory from the load to the night's end; once is
+ * asked. `refused`: the browser refused the page its storage (--storage-refused): then nothing can be kept, the
+ * same page still knows the night it played (night 2), and the page loaded anew begins at night 1. Pure.
  */
-export const againFaults = ({ kept, sat, keptAtReload, reloaded }) => {
+export const againFaults = ({ kept, sat, keptAtReload, reloaded, writes, refused = false }) => {
   const faults = [];
-  const nights = nightsKept(kept);
-  const nightsThen = nightsKept(keptAtReload);
-  if (nights === null) faults.push(`the page kept no count of nights when the night ended (kept: ${kept ?? "nothing"})`);
-  else if (nights < 1) faults.push(`the night that ended was not counted: the page kept ${nights} nights`);
-  if (nights !== null && (nightsThen === null || nightsThen < nights)) faults.push(`loaded anew, the page held ${nightsThen ?? "no"} nights where ${nights} were kept`);
+  const nights = refused ? 1 : nightsKept(kept);
+  const nightsThen = refused ? 0 : nightsKept(keptAtReload);
+  if (refused) {
+    if (kept != null || keptAtReload != null) faults.push(`storage was refused and something was kept all the same (${kept ?? keptAtReload})`);
+  } else {
+    if (nights === null) faults.push(`the page kept no count of nights when the night ended (kept: ${kept ?? "nothing"})`);
+    else if (nights < 1) faults.push(`the night that ended was not counted: the page kept ${nights} nights`);
+    if (nights !== null && (nightsThen === null || nightsThen < nights)) faults.push(`loaded anew, the page held ${nightsThen ?? "no"} nights where ${nights} were kept`);
+    if (writes !== undefined && writes !== 1) faults.push(`the page wrote its memory ${writes} times by the night's end, where once is asked`);
+  }
   for (const [name, r, n] of [["in the same page", sat, nights], ["on the page loaded anew", reloaded, nightsThen]]) {
     if (!r || !r.sitShown) faults.push(`${name}: no "Sit down" to press`);
     else if (!r.seated) faults.push(`${name}: "Sit down" was pressed and nobody was seated`);
     else {
       if (!r.firstLine) faults.push(`${name}: seated, and no line began`);
-      if (n !== null && r.night !== n + 1) faults.push(`${name}: night ${r.night}, where ${n} nights were kept and the next is ${n + 1}`);
+      if (n !== null && r.night !== n + 1) faults.push(refused ? `${name}, storage refused: night ${r.night}, where night ${n + 1} is asked` : `${name}: night ${r.night}, where ${n} nights were kept and the next is ${n + 1}`);
     }
   }
   return faults;

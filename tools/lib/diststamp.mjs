@@ -76,13 +76,16 @@ export function clearDistStamp(stampPath) {
   rmSync(stampPath, { force: true });
 }
 
-const where = (o) => ({ root: o.root, distDir: o.distDir ?? join(o.root, "dist"), stampPath: o.stampPath ?? join(o.root, STAMP_NAME) });
+const where = (o) => ({
+  root: o.root, distDir: o.distDir ?? join(o.root, "dist"),
+  stampPath: o.stampPath ?? join(o.root, STAMP_NAME), embedded: o.embedded ?? false,
+});
 
 /** Written by the build when it ends well. `tree` is the tree as it lay when the build began. */
 export function writeDistStamp(o) {
-  const { root, distDir, stampPath } = where(o);
+  const { root, distDir, stampPath, embedded } = where(o);
   const tree = o.tree ?? treeMark(root);
-  const stamp = { commit: tree.commit, changes: tree.changes, index: distMark(distDir), ...(o.extra ?? {}) };
+  const stamp = { ...(o.extra ?? {}), commit: tree.commit, changes: tree.changes, index: distMark(distDir), embedded };
   writeFileSync(stampPath, JSON.stringify(stamp, null, 2) + "\n");
   return stamp;
 }
@@ -95,6 +98,10 @@ export function distOfTree(o) {
   const no = (why) => ({ ok: false, why, tree, stamp });
   if (!tree.commit) return no("the tree's commit cannot be read");
   if (!stamp) return no(`no ${STAMP_NAME} beside dist: which tree this dist was built from is not known`);
+  // Older stamps all predate the storage-free variant. They can only
+  // describe standalone builds. Do not accept either variant for the other.
+  if ((stamp.embedded ?? false) !== (o.embedded ?? false))
+    return no(`expected the ${o.embedded ? "embedded" : "standalone"} build of this tree`);
   if (stamp.commit !== tree.commit) return no(`dist was built from commit ${String(stamp.commit).slice(0, 12)}, the tree is ${tree.commit.slice(0, 12)}`);
   if (stamp.changes !== tree.changes) return no("dist was built with other uncommitted changes than the tree holds now");
   if (!stamp.index || stamp.index !== distMark(distDir)) return no("the folder in dist's place is not the one this stamp was written for");

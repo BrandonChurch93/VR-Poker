@@ -174,6 +174,9 @@ const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<Play
   };
 };
 
+/** The ticks after a step of the game's in which no serve begins: his body begins the step's action inside them. */
+const SAL_BODY_FOLLOWS_TICKS = 4;
+
 const computeServeGate = (world: Readonly<World>): ServeGate => {
   const salDealing =
     world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
@@ -189,9 +192,38 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
       gameSpendRefused = true;
     }
   }
+  // His body in an action of the game's (the men's busyUntil: his take of money owed is one), or money owed to
+  // his hand that lies free for it (src/scenes/table/owed.ts: a row with an aim). A debt with no stack lying free
+  // holds nothing: he cannot take it, and the shop goes on.
+  const sal = world.men.Sal;
+  const salTakesMoney =
+    (sal.busyUntil !== null && world.tick < sal.busyUntil) ||
+    (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null);
+  // The table waits on him: a step of the game's is his, has come due by the game's own pace, and it is his own
+  // mouth that holds it (a man does not move while he says a line: his reply to a thing bought, MEASURED on
+  // night.later seed 93 from the end of his take on tick 624). The serve waits for his line and the step after
+  // it. A step of his that is due and held with him silent is held by the game's own level-1 talk, said by turns
+  // (the first night's E1.01 to E1.13 hold start_hand from tick 120 to 2078, MEASURED): its gaps are the gaps
+  // kit/13-SHOP.md, section 4 serves in, as before the guard (the lead's B8527). The game steps before the shop
+  // in a tick (SYSTEM_ORDER), so a due step seen here with his body free is one the talk holds.
+  // And for SAL_BODY_FOLLOWS_TICKS after any step of the game's, the time his body takes to begin what the step
+  // ordered (MEASURED, seed 93: shuffle_started on tick 1589, his shuffle begun on 1592).
+  const next = world.game.pending;
+  const dueTick = world.game.nextStepTick;
+  const salSpeaks = world.talk.speaking.some((line) => line.speaker === "Sal" && line.what === "line");
+  // And a step of his that is due on the tick his body ends an action: the game steps before the men in a tick,
+  // so it was held by that action on this tick and comes on the next (MEASURED, seed 93, a press every 300
+  // ticks: the peanuts' serve began on tick 1588 with his shuffle due, shuffle_started on 1589). His body's
+  // present action has to be SAL_BODY_FOLLOWS_TICKS old before a serve begins in front of a due step of his.
+  const hisStepDue = next !== null && next.actor === "Sal" && typeof dueTick === "number" && world.tick >= dueTick;
+  const tableWaitsOnSal =
+    (hisStepDue && (salSpeaks || world.tick - sal.actionSince < SAL_BODY_FOLLOWS_TICKS)) ||
+    (next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS);
   return {
     level1TalkActive,
     salDealing,
+    salTakesMoney,
+    tableWaitsOnSal,
     // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view
     // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
     nightOver: world.game.over || world.game.view?.nightOver === true,
@@ -660,12 +692,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     },
     step(world: World, inputs: Inputs, tick: number): void {
       // Sync live player money from the game's real table pile every tick (kit/13-SHOP.md:39-40).
-      if (world.game.view) {
-        const synced = walletFromView(world.game.view, engine.config);
-        engine.wallet.looseStacks = sanitizeWalletCount(synced.looseStacks, 0);
-        engine.wallet.rolls = sanitizeWalletCount(synced.rolls, 0);
-        engine.wallet.potDollars = sanitizeNonNegFinite(synced.potDollars, 0);
-      }
+      // A fine asked of the game on the step before is no longer held apart (B8563; src/shop/engine.ts, mirrorWallet).
+      engine.mirrorWallet(world.game.view ? walletFromView(world.game.view, engine.config) : null);
 
       // Sync engine tick before lifecycle hooks so onNewNight / onShuffleStart stamp the current tick.
       // Reject corrupt ticks (NaN / +/-Infinity / negative / > MAX_SAFE_TICK) so engine state recovers on the next valid tick.

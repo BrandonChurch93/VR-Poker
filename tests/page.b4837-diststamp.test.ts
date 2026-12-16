@@ -100,6 +100,20 @@ describe("B4837: a dist that is not of the tree is built anew before it is read"
     expect(builds.length).toBe(1);
   });
 
+  it("a storage-free embedded build cannot stand in for the standalone game or vice versa", () => {
+    const here = { root: ROOT, distDir, stampPath, embedded: true };
+    expect(distOfTree(here).why).toContain("embedded");
+    stampOf(s => { delete s.embedded; });
+    expect(gate().built).toBe(false);
+    expect(distOfTree(here).ok).toBe(false);
+    writeDistStamp(here);
+    const checked = distForThisTree({ ...here, command: "unexpected", run: standIn });
+    expect(checked).toMatchObject({ built: false, ok: true });
+    expect(gate()).toMatchObject({ built: true, ok: true, why: expect.stringContaining("standalone") });
+    expect(builds).toEqual(["the file's own build"]);
+    expect(distOfTree(here).ok).toBe(false);
+  });
+
   it("a dist of this commit built with other uncommitted changes is built anew", () => {
     stampOf((s) => (s.changes = "0".repeat(64)));
     gate();

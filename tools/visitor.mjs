@@ -10,7 +10,7 @@
 //   --seed <n>     asks the page for that night (?seed=n); left out, the page draws its own, as for a visitor
 //   --hand <n>     the hand is over when hand n is (default 1; 0 plays no hand, a trial of the help and the leaving alone: never a pass)
 //   --every <n>    a picture for the clip where the pass stops to look, no two nearer than n ticks (default
-//                  120; 0 keeps no pictures and makes no clip)
+//                  120; 0 skips the clip but still saves the named stills)
 //   --out <dir>    where the record goes (default out/work/visitor)
 //   --moves <list> the other moves of kit/02, How the player makes a move, each tried once at the first chance,
 //                  by the same real pointer and keys: two-at-ante, early, short, raise, swap, fold
@@ -19,7 +19,11 @@
 //                  that began after it. That run is a record of those moves, never the pass of the whole hand.
 //   --again        after the leaving, "Sit down" is pressed again in the same page, and then the page is loaded
 //                  anew in the same browser and sat at once more: what the page kept, the night's number and the
-//                  first line said are read each time. A fault there makes the exit code 1.
+//                  first line said are read each time. A fault there makes the exit code 1. The writes of the
+//                  page's memory are counted from the load to the night's end (once is asked).
+//   --storage-refused  the browser refuses the page its storage (every read and write of localStorage throws,
+//                  as a browser with storage blocked does), from before the page's first script and after each
+//                  load. With --again: nothing is kept, the same page sits at night 2, a page loaded anew at 1.
 //
 // The game's ticks are stepped by the tool (vrPoker.step); every wait is a count of ticks and a state read,
 // never wall seconds. Seconds are printed as measures. This machine draws in software: no measure here says
@@ -40,12 +44,13 @@ import { fromSrc } from "./lib/src.mjs";
 import { readFileSync } from "node:fs";
 import { planOf, takenOf, cuesOf, cueLines, pixelOf, insideBox, moneyHeld, againFaults, MOVES, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "./lib/visitor-plan.mjs";
 
-const USAGE = "node tools/visitor.mjs [--address <url>] [--seed <n>] [--hand <n>] [--every <ticks>] [--moves <move,move>] [--again] [--out <dir>]";
+const USAGE = "node tools/visitor.mjs [--address <url>] [--seed <n>] [--hand <n>] [--every <ticks>] [--moves <move,move>] [--again] [--storage-refused] [--out <dir>]";
 const config = readConfig();
 const MOVE_KEYS = ["a", "b", "d", "s", "y", "1", "2", "3", "4", "5"];
 
 await main(import.meta.url, "visitor", USAGE, async (argv) => {
-  const o = parse(argv, { valued: ["address", "seed", "hand", "every", "out", "moves"], switches: ["again"] });
+  const o = parse(argv, { valued: ["address", "seed", "hand", "every", "out", "moves"], switches: ["again", "storage-refused"] });
+  const storageRefused = Boolean(o["storage-refused"]);
   const movesAsked = o.moves ? String(o.moves).split(",").map((m) => m.trim()).filter(Boolean) : [];
   for (const m of movesAsked) if (!MOVES.includes(m)) throw new Error(`--moves knows ${MOVES.join(", ")}; not "${m}"`);
   const hand = o.hand === undefined ? 1 : whole(o.hand, "hand", 0, 60);
@@ -88,6 +93,21 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
   const record = { what: "visitor", when: mountainTime(), commit: `${commit()}${dirty() ? "+changes" : ""}`, browser: browserVersion().version, asked: url.href, builtFrom, hand, lineRadius, commitSeconds: config.game.commitSeconds };
   let code = 1;
   try {
+    // Before the page's own first script, at every load: the writes of localStorage are counted by key (the
+    // write itself is not changed), and with --storage-refused every read and write throws as a blocked store does.
+    await page.addInitScript((refused) => {
+      const writes = (window.__visitorWrites = {});
+      const P = Storage.prototype;
+      const set = P.setItem;
+      const deny = () => { throw new DOMException("The operation is insecure.", "SecurityError"); };
+      P.setItem = function (k, v) {
+        writes[k] = (writes[k] ?? 0) + 1;
+        if (refused) deny();
+        return set.call(this, k, v);
+      };
+      if (refused) P.getItem = P.removeItem = deny;
+    }, storageRefused);
+    record.storageRefused = storageRefused;
     const response = await page.goto(url.href, { waitUntil: "load", timeout: 120000 });
     record.httpStatus = response ? response.status() : 0;
     record.firstViewSeconds = null;
@@ -102,7 +122,21 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       return 3;
     }
     record.firstViewSeconds = Number(sinceStart().toFixed(1));
-    const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
+    // The live loop may skip a browser frame while the previous GPU fence is
+    // unsignalled. Drain it before asking for the stepped tick, then drain the
+    // new draw before the compositor copies it. Only the visitor pays this cost.
+    const frame = () => page.evaluate(async () => {
+      const gl = document.getElementById("view").getContext("webgl2");
+      const pixel = new Uint8Array(4);
+      const drain = () => {
+        if (!gl || gl.isContextLost()) throw new Error("no live drawing context at the visitor's shutter");
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      };
+      drain();
+      await new Promise(requestAnimationFrame);
+      drain();
+      await new Promise(requestAnimationFrame);
+    });
     await frame();
     await page.screenshot({ path: join(outDir, "first.png") });
     record.sitButton = await page.evaluate(() => {
@@ -171,11 +205,17 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     const look = () => stepLook(0);
     let shots = 0;
     let lastShot = -Infinity;
-    const shutter = async (tick, must = false) => {
-      if (!every || (!must && tick - lastShot < every)) return;
-      lastShot = tick;
+    const shutter = async (tick, must = false, still = null) => {
+      const clip = every > 0 && (must || tick - lastShot >= every);
+      if (!clip && !still) return;
       await frame();
-      await page.screenshot({ path: join(outDir, "pictures", `p${String(shots++).padStart(5, "0")}.png`) });
+      const png = await page.screenshot();
+      if (still) writeFileSync(join(outDir, still), png);
+      if (clip) {
+        lastShot = tick;
+        writeFileSync(join(outDir, "pictures", `p${String(shots++).padStart(5, "0")}.png`), png);
+      }
+      return png;
     };
     const step = async (n, target = null) => {
       const s = await stepLook(n, target);
@@ -282,8 +322,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     record.seed = before.seed;
     record.standInsDrawn = before.drawn;
     writeFileSync(join(outDir, "state.before.json"), JSON.stringify(await page.evaluate(() => window.vrPoker.state())) + "\n");
-    await shutter(before.tick, true);
-    await page.screenshot({ path: join(outDir, "seated.png") });
+    await shutter(before.tick, true, "seated.png");
     console.log(`visitor: ${url.href}${builtFrom ? ` (${builtFrom})` : ""}`);
     console.log(`  first view after ${record.firstViewSeconds} s, seated after ${record.seatedSeconds} s (measures of this machine); seed ${before.seed}`);
     let spot = 0;
@@ -469,7 +508,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       const same = after.pending && after.pending.actor === "You" && after.pending.what === s.pending.what && (after.view.lastMove ? after.view.lastMove.tick : -1) === movesBefore && after.view.handNumber === s.view.handNumber;
       if (same) throw new Error(`the game still asks the player for "${s.pending.what}" after the mouse hands' ${plan.why}: the move was not taken`);
     }
-    await page.screenshot({ path: join(outDir, "end.png") });
+    const endStill = await shutter(done.tick, false, "end.png");
     writeFileSync(join(outDir, "state.after.json"), JSON.stringify(await page.evaluate(() => window.vrPoker.state())) + "\n");
 
     // ---- the help on the watch, and leaving the table (kit/08, Phase 7: "a first night from sitting down to
@@ -481,8 +520,9 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     await key("KeyH");
     await step(ticksOf(1.5));
     const helped = await ui();
-    await shutter(helped.tick, true);
-    await page.screenshot({ path: join(outDir, "help.png") });
+    const helpStill = await shutter(helped.tick, true, "help.png");
+    const changed = !helpStill.equals(endStill);
+    if (!changed) console.log("  FAULT the watch picture is identical to the end of the hand");
     console.log(`  tick ${String(helped.tick).padStart(6)}  the help on the watch: W, then H: ${helped.helpOpen ? "the help is open" : "the help did NOT open"}`);
     keysPressed.push("KeyL");
     await page.keyboard.down("KeyL");
@@ -494,10 +534,21 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       await step(60);
       left = await ui();
     }
-    await shutter(left.tick, true);
-    await page.screenshot({ path: join(outDir, "left.png") });
-    record.help = { opened: helped.helpOpen, tick: helped.tick };
-    record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown };
+    // The farewell (donnie_head_second's restart, 5174536ab): a page that stays seated while the men say good
+    // night stands up only when the game itself says over. So the visitor waits, by ticks and never by a wall
+    // time, until the page is no longer seated or the game is over; a page that stood up at the leaving waits 0.
+    const leftAtTick = left.tick;
+    for (let i = 0; i < 120 && left.nightOver && left.seated && !left.over; i++) {
+      await step(30);
+      left = await ui();
+    }
+    const farewellTicks = left.tick - leftAtTick;
+    await frame();
+    left = await ui();
+    await shutter(left.tick, true, "left.png");
+    record.help = { opened: helped.helpOpen, tick: helped.tick, pictureChanged: changed };
+    record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown, farewellTicks, gameOver: left.over, seated: left.seated };
+    console.log(`  tick ${String(left.tick).padStart(6)}  after the leaving: ${farewellTicks} ticks of farewell stepped; game.over ${left.over}, the page seated: ${left.seated}`);
     console.log(`  tick ${String(left.tick).padStart(6)}  leaving: L held for 2.2 s with the help open: ${left.nightOver ? `the night is over (${left.reason})` : "the night did NOT end"}; the page ${left.sitShown ? 'shows "Sit down" again' : 'does not show "Sit down"'}`);
     // ---- --again (the lead's B8314): the visitor who left presses "Sit down" again in the same page, and then
     // loads the page anew in the same browser and sits once more. What was kept, the night's number and the first
@@ -535,6 +586,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
         return read;
       };
       const kept = await keptText();
+      const writes = await page.evaluate((k) => (window.__visitorWrites ?? {})[k] ?? 0, STORAGE_KEY);
       const sat = await sitAndHear("again");
       await page.reload({ waitUntil: "load", timeout: 120000 });
       await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 180000 });
@@ -542,10 +594,10 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       await frame();
       const keptAtReload = await keptText();
       const reloaded = await sitAndHear("reloaded");
-      const faults = againFaults({ kept, sat, keptAtReload, reloaded });
-      record.again = { kept, sat, keptAtReload, reloaded, faults };
+      const faults = againFaults({ kept, sat, keptAtReload, reloaded, writes, refused: storageRefused });
+      record.again = { kept, writes, storageRefused, sat, keptAtReload, reloaded, faults };
       const say = (r) => `${r.sitShown ? "" : 'no "Sit down" to press; '}${r.seated ? `seated, night ${r.night}, first line ${r.firstLine ? `${r.firstLine.lineId} (${r.firstLine.moment}, ${r.firstLine.speaker}) after ${r.ticks} ticks` : `none in ${r.ticks} ticks`}` : "NOT seated"}`;
-      console.log(`  again: the page kept ${kept ?? "nothing"} when the night ended`);
+      console.log(`  again: the page kept ${kept ?? "nothing"} when the night ended; its memory was written ${writes} time${writes === 1 ? "" : "s"} from the load to then${storageRefused ? " (each write refused: --storage-refused)" : ""}`);
       console.log(`  again: "Sit down" pressed in the same page: ${say(sat)}`);
       console.log(`  again: the page loaded anew in the same browser (kept there: ${keptAtReload ?? "nothing"}), "Sit down" pressed: ${say(reloaded)}`);
       for (const f of faults) console.log(`      FAULT ${f}`);
@@ -571,7 +623,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       for (const line of cueLines(record.cues)) console.log(`    ${line}`);
     }
     const whole = played.includes("ante") && played.includes("keep all five") && (played.includes("show") || (shownDown && shownDown.endedBy === "everyone_folded"));
-    const good = Boolean(whole) && record.money.held && errors.length === 0 && moved.length === 0 && record.help.opened && record.left.nightOver;
+    const good = Boolean(whole) && record.money.held && errors.length === 0 && moved.length === 0 && record.help.opened && changed && record.left.nightOver;
     console.log(`  the hand: ${played.join(", ")}; ticks ${before.tick} to ${done.tick}; ended by ${shownDown ? shownDown.endedBy : "UNKNOWN (the result was not in the view at a read)"}${shownDown ? `, won by ${shownDown.winners.join(" and ")}` : ""}`);
     console.log(`  money: ${totalBefore} dollars before, ${totalAfter} after: ${record.money.held ? "the same sum" : "NOT the same sum"}`);
     console.log(`  keys pressed: ${[...new Set(keysPressed)].join(", ") || "none"}; keys that name a move outright (A, B, D, S, Y, 1 to 5): ${moved.length ? moved.join(", ") : "none"}`);

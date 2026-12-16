@@ -1021,6 +1021,19 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (!head || goesFirst(p, head)) head = p;
       }
       if (!head) return;
+      // Addendum 001 §4: the warning gets the catch's place when both
+      // wait. A reservation counts for repeat control, not as speech.
+      // Another use can have dropped the warning since the hit: then
+      // keep the act, without spending his once-a-night reply.
+      const next = head.items[head.idx];
+      if (next?.lineId === "G3.04" && !next.actOnly && !saidTonight.has("G3.01")) {
+        const warning = queue.find(p => p.items[p.idx]?.lineId === "G3.01" && !p.items[p.idx]!.actOnly);
+        if (warning) head = warning;
+        else {
+          reserved.delete(next.lineId);
+          next.actOnly = true;
+        }
+      }
       if (head.idx >= head.items.length) {
         queue.splice(queue.indexOf(head), 1);
         continue;

@@ -10,14 +10,16 @@ import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, t
 import type { ManName, SeatName } from "../../../game/events";
 import { noteStare, staringBack } from "../../../core/stare";
 import { lookFromNow } from "../../../faces/live";
+import { SILENT_REACTION } from "../../../faces/silent-reaction";
 import { hisRow } from "../../../faces/wordless";
 import { wordTimesOf } from "../../../talk/captions";
 import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
-import { answeringLook, lineLookOf, linePointOf, reactionLook } from "../../men/lineacts";
+import { answeringLook, spokenLook, linePointOf, reactionLook } from "../../men/lineacts";
 import { coinStepAt, stepGesture } from "../../men/gesture";
+import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePhysical } from "../../men/physicals";
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
@@ -38,7 +40,8 @@ import { forgetRest, keepRest, keptRest } from "./rides";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
-import { respond, type Response } from "./respond";
+import { BACK_MOST, respond, type Response } from "./respond";
+import { priceWaitsFor } from "./owedfirst";
 import { tidy3 } from "./vec";
 
 /** What takes away the steps given for a take with no body drawn (below, "WITH NO BODY DRAWN"); null when none are given. */
@@ -163,6 +166,58 @@ export const hasHisCards = (world: Readonly<World>, me: ManName): boolean => {
 const isFiniteV3 = (p: readonly number[] | null | undefined): p is Vec3 =>
   !!p && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
 const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.call(ACTIONS, name);
+/** His answer to a thing done to him (./respond.ts, `thing_done`): one of the three moves, with the event's name. */
+/**
+ * A RETURN OF MONEY BY THE DEALER'S HAND (the lead's B8473 and B8482, Dec 16, 2026: "two unsqueezed distinct
+ * carries"). The game sends money back to two or three men on one tick (the player is all in for less: game.ts,
+ * `stacks_returned`, one a man). Each is a carry of his one right hand from the pot to a pile (../built/back.ts):
+ * his hand is at the stack late in the action, by the way's length, and lets it go on its step 12. A carry squeezed to its share of
+ * a run (MEASURED seed 26, tick 21380: 24 ticks each) or cut is over before his hand is at the stack. So a return
+ * keeps its own seconds (actions.ts) whatever is ordered with it, and a later order of the game waits behind it
+ * as behind a top up. The cause is the carry and the time is the action's own. The slide of what the player
+ * pushed too much back to the player (B5.01) is not one of these and goes as it did.
+ */
+/**
+ * A RETURN OF SEVERAL STACKS UNDER ONE HAND (the lead's B8528, B8542, B8553): his hand comes over each stack of
+ * the return before it goes to the pile, so the action is longer than its seconds by 4 steps of his body a stack
+ * after the first: 3 to come over it (built/back.ts, `BACK.hopSteps`) and 1 for its own let go, the first taken
+ * let go first, a step apart, and none before the last is taken (the first touch no later than the action's
+ * step 11: the last touch is then step 11 + 3 (m - 1), the first let go step 12 + 3 (m - 1)). By the count the
+ * game's event gave (respond.ts puts it last in the args, no more than `BACK_MOST` a carry). A count of the
+ * game, not a measure of the night: the length is the same whatever plays.
+ */
+export const backMoreTicks = (args: readonly (string | number)[], k: number): number => {
+  const n = args[args.length - 1];
+  return typeof n === "number" && Number.isFinite(n) && n > 1 ? 4 * k * (Math.min(BACK_MOST, Math.floor(n)) - 1) : 0;
+};
+/**
+ * THE CARRY AFTER A CUT SIP (the lead's B8521, B8528: "repair the sip ... paths without changing game stakes,
+ * timers or dropping poker", "no overlap with sip"). A return of money that begins while his sip is going cuts
+ * it, and his hands walk home with the glass and the cigar (`homing`; the drawer's walk): his right hand has
+ * the cigar at his mouth and cannot be at the pot. So he rests for the steps the walk has left, the carry waits
+ * first in his queue (the table's stamp finds it there and the stacks wait where they lie), and it begins on
+ * the step the walk is over, from his rest as any carry does. The game waits as it does for the carry
+ * (`busyUntil`). The count is the walk's own from the cut's step (`ch.homing.walk`: the body's record; left
+ * out, the ceiling `steps`): the state's, not a measure of what was drawn.
+ * MEASURED before it, night.first seed 26, stack.You.12 to Donnie sent 21381, his sip 21160 cut on 21384: the
+ * nearest bone of his hand 205.5 mm from the stack in the carry, his wrist 131.5 mm in the tick 21396.
+ */
+const backLeadTicks = (s: Readonly<ManState>, T: number, k: number, homing: Character["homing"]): number => {
+  if (!homing) return 0;
+  const stepsFrom = (action: string, variant: number, since: number, cutAt: number): number =>
+    homing.walk ? Math.min(homing.steps, Math.max(0, homing.walk(action, variant, Math.floor((cutAt - k - since) / k)))) : homing.steps;
+  const named = (s as ManState & { homing?: Homing | null }).homing ?? null;
+  const cutsNow = homing.actions.includes(s.action) && s.actionSince < T && T < s.actionUntil;
+  const walkEnd = cutsNow
+    ? T + stepsFrom(s.action, s.variant, s.actionSince, T) * k
+    : named && Number.isFinite(named.cutAt) ? named.cutAt + stepsFrom(named.action, named.variant, named.since, named.cutAt) * k : -Infinity;
+  return walkEnd > T ? Math.ceil((walkEnd - T) / k) * k : 0;
+};
+const carriesBack = (action: string, args: readonly (string | number)[]): boolean => action === "take stacks back" || (action === "slide stacks back" && args[1] !== "extra");
+
+const waitsAsAnswer = (action: string, args: readonly (string | number)[]): boolean =>
+  (action === "answer" || action === "lean back" || action === "lean in") && typeof args[0] === "string" && args[0].includes(".");
+
 const ticksOf = (seconds: number, ctx: Ctx): number => {
   if (!Number.isFinite(seconds) || seconds <= 0) return 1;
   return Math.max(1, Math.min(1e9, Math.round(seconds * ctx.clock.tickHz)));
@@ -424,7 +479,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026: "Fix the actual top-up timing; do not register a cut"):
     // the next order of the game waits in his queue until the money is on the table. MEASURED before on
     // night.first seed 1987: Vince's top up of tick 68,892 was ended by his ante 24 ticks into its 104.
-    s.action === "top up" || s.action === TAKE_ACTION ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+    s.action === "top up" || s.action === TAKE_ACTION || carriesBack(s.action, s.args) ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
 
   /** The most ticks past his top up's end a queued order waits for the table to send its stacks. */
   const PUSH_WAIT_MOST_TICKS = 32;
@@ -714,6 +769,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     delete s.watched;
     delete s.gesture;
+    delete s.replies;
     delete s.catchMotion;
     delete s.coinFrom;
     delete s.dip;
@@ -762,6 +818,25 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        if (e.kind === "thing_done") {
+          // At the last step he gives the touch back. That is already
+          // the answer, not a second stroke after checking his cheek.
+          const returning = me === "Donnie" && world.shop.temper?.Donnie >= ctx.config.shop.tempers.steps &&
+            (e.name === "hands.slap.donnie" || e.name === "hands.pat.donnie");
+          notePhysical(s, me, e, T, k, returning);
+          // The scripted turn replaces the generic recoil and stare.
+          // In particular H1.14 must never start a turn toward the player.
+          const direction = e.man === me && directionFor(e.name);
+          if (direction && s.replies?.seen[direction] === e.happenedTick && e.happenedTick != null) {
+            if (directsEyes(direction)) continue;
+            // His hand is guarding the thing itself. A second, generic
+            // lean would move the shoulder while he reaches for it.
+            if (/^hands\.grab\.(cards|money|glass)\./.test(e.name)) {
+              s.inbox.push({ look: "You" });
+              continue;
+            }
+          }
+        }
         if (e.kind === "thing_done" && me === "Vince" && e.name === "hands.fist.vince") {
           s.gesture = { id: "H1.05", cue: T, until: T + 28 * k };
         }
@@ -833,6 +908,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     let asked: Response | null = null;
     let cards: string | null = null;
     for (const r of inbox) {
+      // A dart already caught by the free arm is not an answer to queue
+      // for when he sits down. Keep the look, never replay the catch.
+      if (me === "Sal" && s.action === TAKE_ACTION && r.action === "answer" &&
+          r.args?.[0] === "use.darts.hit.sal" && s.catchMotion?.kind === "dart" && s.catchMotion.side === "L") {
+        if (r.look !== undefined) lookTo = r.look;
+        continue;
+      }
       // An action that waits for his cards (ruling B159) is kept, with what it does to his cards, until they have landed.
       if (r.action && r.when === "cards") {
         s.awaits = [...s.awaits, { action: r.action, args: r.args ?? [], ...(r.cards ? { cards: r.cards } : {}), since: T }];
@@ -881,7 +963,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.awaits = [];
     }
     // The act that goes with the line he begins to say, when the game asks nothing of him on this step.
-    const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
+    // A line on its own still has an act. The same words after an answered
+    // shop event keep their face and look but do not call that move back.
+    const act = s.lineId !== null && s.lineId !== wasSaying &&
+      !alreadyAnswered(s, s.lineId, mine?.setOffTick) ? ch.flags.acts[s.lineId] : undefined;
     if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
@@ -906,7 +991,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
       const totalSeconds = seconds.reduce((a, b) => a + b, 0);
       const squeeze = totalSeconds > 0 ? runMostSeconds(seconds) / totalSeconds : 1;
-      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
+      // THE RETURNS UNSQUEEZED (`carriesBack`): one after the other, each its own seconds.
+      const carry = (r: (typeof musts)[number]): boolean => me === "Sal" && carriesBack(r.action as string, r.args ?? []);
+      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * (carry(r) ? 1 : squeeze), ctx) + (carry(r) ? backMoreTicks(r.args ?? [], k) : 0) }));
       // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
@@ -917,18 +1004,38 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const inTopUp = s.action === "top up" && T < s.actionUntil;
       // THE TAKE WHOLE (B8265): and behind his take of money owed.
       const inTake = me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil;
-      if (inRow || inTopUp || inTake) {
-        s.queue = [...s.queue, ...run];
+      // THE RETURN WHOLE (`carriesBack`): and behind a return of money that is going.
+      const inBack = me === "Sal" && carriesBack(s.action, s.args) && T < s.actionUntil;
+      if (inRow || inTopUp || inTake || inBack) {
+        // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
+        s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
         const all = keeps ? [...s.queue, ...run] : run;
-        s.queue = all.slice(1);
-        start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
+        const lead = carry(all[0]) ? backLeadTicks(s, T, k, ch.homing) : 0;
+        if (lead > 0) {
+          // THE CARRY AFTER A CUT SIP (`backLeadTicks`): he rests while his hands walk home, the run waits.
+          s.queue = all;
+          if (s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
+          s.actionUntil = T + lead;
+          s.busyUntil = T + lead + k;
+        } else {
+          s.queue = all.slice(1);
+          start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
+        }
       }
       if (cards) s.cards = cards;
     } else if (T >= orderedUntil(s) && s.queue.length > 0 && !pushWaits(s, world, T)) {
       const next = s.queue[0];
-      s.queue = s.queue.slice(1);
-      start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+      const lead = me === "Sal" && carriesBack(next.action, next.args) ? backLeadTicks(s, T, k, ch.homing) : 0;
+      if (lead > 0) {
+        // THE CARRY AFTER A CUT SIP (`backLeadTicks`): a walk home still going when its turn comes.
+        if (s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
+        s.actionUntil = T + lead;
+        s.busyUntil = T + lead + k;
+      } else {
+        s.queue = s.queue.slice(1);
+        start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+      }
       if (cards) s.cards = cards;
     } else if (free && may?.action && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, may.action, may.args ?? [])) && !(me === "Sal" && (s.action === "serve" || (s.action === TAKE_ACTION && T < s.actionUntil)))) {
       // (A reaction does not begin in a serve: it began, and the serve began again from its first step on the
@@ -958,7 +1065,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           lm.laughsThisNight++;
           start(s, "laugh", may.args ?? [], T, world, ctx, k);
         } else {
-          start(s, "lean back", ["pleased"], T, world, ctx, k);
+          start(s, SILENT_REACTION.action, [SILENT_REACTION.arg], T, world, ctx, k);
         }
       } else {
         start(s, may.action, may.args ?? [], T, world, ctx, k);
@@ -966,6 +1073,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       }
       if (cards) s.cards = cards;
       if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
+    } else if (me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil && s.queue.length === 0 && may?.action && waitsAsAnswer(may.action, may.args ?? [])) {
+      // A THING DONE TO HIM WHILE HE TAKES MONEY OWED (the lead's B8342: "carry the action queue through a real
+      // thrown ball while taking a price"): the take is whole, the stack stays in his hand, and his answer is
+      // not lost: it waits in his queue as an order does and begins on the step the take is over. One waits,
+      // the first; an order of the game that comes meanwhile takes its place (above).
+      s.queue = [{ action: may.action, args: may.args ?? [], ticks: ticksOf(safeActionOf(may.action).seconds(may.args ?? []), ctx) }];
     } else if (cards && cards !== s.cards) {
       // His cards came or went with no action of his own: his hands find their new rest.
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
@@ -984,7 +1097,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       bodilessTake();
       bodilessTake = null;
     }
-    if (me === "Sal" && !taking && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0 && !world.shop?.serve && s.action !== "serve" && (s.action === "idle" || T >= s.actionUntil)) {
+    if (me === "Sal" && !taking && !s.catchMotion && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0 && !world.shop?.serve && s.action !== "serve" && (s.action === "idle" || T >= s.actionUntil)) {
       const row = (world.things.owed ?? []).find((r) => r.hand === me && r.stacks > 0);
       if (row && row.aim && row.take === null && T > row.usedAct) {
         const fr = frameOf(me, ctx.config);
@@ -1143,9 +1256,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // A line's explicit stage direction takes priority over a default reaction's stare at
     // the player. Never take the dealer's glance or a game action's own target away from it.
     const contest = staringBack(me, s, T, ctx.config);
-    const directed = contest ? "You" : reactionLook(world, me, T) ?? (
-      s.lineId !== null ? lineLookOf(s.lineId, T - s.lineSince, s.lineUntil - s.lineSince)
-      : coming && comingTo !== null ? lineLookOf(coming.lineId, T - coming.startTick, coming.endTick - coming.startTick)
+    const physical = hasPhysical(s);
+    if (physical) stepGesture(world, me, T, k, ctx.clock.tickHz);
+    const directed = contest ? "You" : reactionLook(world, me, T, k) ?? (
+      s.lineId !== null ? spokenLook(s, s.lineId, T - s.lineSince, s.lineUntil - s.lineSince, mine?.setOffTick)
+      : coming && comingTo !== null ? spokenLook(s, coming.lineId, T - coming.startTick, coming.endTick - coming.startTick, coming.setOffTick)
       : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null);
     const current = safeActionOf(s.action);
     if (directed && !(acting && (HANDS_ACTIONS.includes(s.action) || (current.kind === "game" && current.look)))) {
@@ -1215,7 +1330,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // ---- his idle business, when nothing of the game is his to do ----
     if (s.dip) stepDip(s, T, k);
     stepCounter(world, me, T, k);
-    if (s.action === "idle" && !contest && !s.dip && !s.counter && T >= s.nextBusinessAt) {
+    // (A carry that waits in his queue behind his rest, `backLeadTicks`: no business of his begins before it.)
+    const carryWaits = me === "Sal" && s.queue.length > 0 && carriesBack(s.queue[0].action, s.queue[0].args);
+    if (s.action === "idle" && !carryWaits && !contest && !s.dip && !s.counter && !hasPhysical(s) && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
       const hisTurn = view?.turn === me;
       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
@@ -1228,7 +1345,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           roll -= weights[i];
           if (roll < 0) break;
         }
-        if (pick && (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx))) start(s, pick.action, [], T, world, ctx, k);
+        // A price his hand can reach goes before a business of his own (./owedfirst.ts; the lead's B8551).
+        if (pick && !priceWaitsFor(world, me, ctx.config) && (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx))) start(s, pick.action, [], T, world, ctx, k);
       }
       const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
       s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
@@ -1254,7 +1372,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (engine !== undefined) (s as { engineUntil?: number }).engineUntil = engine;
       if (safeActionOf(s.action).inRest && s.actionSince === T) keepRest(s, rest, s.action, T);
     }
-    stepGesture(world, me, T, k);
+    if (!physical) stepGesture(world, me, T, k, ctx.clock.tickHz);
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.

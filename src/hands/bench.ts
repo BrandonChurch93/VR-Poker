@@ -79,7 +79,7 @@ export const clearances = (world: Readonly<World>): { hands: number; head: numbe
   return { hands, head };
 };
 /** How far under the felt the lowest point of a clay hand is, metres (0 or less: it is above). */
-export const underFelt = (world: Readonly<World>, table: FakeTable): number => {
+export const underFelt = (world: Readonly<World>, table: Pick<FakeTable, "port">): number => {
   const layout = table.port.layout(world);
   let deepest = -Infinity;
   for (const side of HAND_SIDES) for (const b of balls(world, side)) if (Math.hypot(b.c[0], b.c[2]) <= layout.tableRadius && b.c[1] > layout.feltY - 0.04) deepest = Math.max(deepest, layout.feltY - (b.c[1] - b.r));
