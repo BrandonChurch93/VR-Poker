@@ -11,7 +11,8 @@ import type { LastStep } from "./temper";
 type Flight =
   | { kind: "fine"; since: number; spent?: number }
   | { kind: "peanut"; since: number }
-  | { kind: "return" | "take"; since: number };
+  | { kind: "return"; since: number }
+  | { kind: "take"; since: number; thing: string };
 interface Reply {
   step: LastStep;
   flight?: Flight;
@@ -20,8 +21,8 @@ interface Reply {
 
 const stillHeld = (world: World, step: LastStep) => {
   const item = step.heldItem;
-  if (!item) return false;
-  return world.things.list.some(t => t.data.bought === item.uid && t.where !== "away" &&
+  if (!item) return undefined;
+  return world.things.list.find(t => t.data.bought === item.uid && t.where !== "away" &&
     (item.scripted || (t.heldBy !== null && world.hands[t.heldBy].holds === t.id)));
 };
 
@@ -29,10 +30,14 @@ const progress = (world: World, flight: Flight, tick: number): "done" | "wait" |
   switch (flight.kind) {
     case "return":
       return tick >= flight.since + RETURNS.impactTicks ? "done" : "wait";
-    case "take":
-      // The catch, not the initial order to make the thing leave a hand.
-      if (!world.shop.kept?.some(k => k.since === flight.since)) return "cancel";
-      return tick >= flight.since + KEPT.catchTicks ? "done" : "wait";
+    case "take": {
+      // A take is a request until the table actually relinquishes the very
+      // thing in the player's grip. A second object of the order is not it.
+      const item = world.shop.kept?.find(k => k.since === flight.since && k.id === flight.thing);
+      if (!item) return "cancel";
+      if (tick < flight.since + KEPT.catchTicks) return "wait";
+      return item.away ? "done" : "cancel";
+    }
     case "peanut": {
       // The table consumes the order one tick later, drawing the first pose at N+2.
       const toss = world.things.peanutActs?.find(a => a.man === "Donnie" && a.since === flight.since + 2);
@@ -97,14 +102,16 @@ export class LastSteps {
       if (s.counter || (s.busyUntil !== null && tick < s.busyUntil)) continue;
       if (man === "Donnie" && world.things.peanutActs?.some(a => a.man === man)) continue;
       if (man === "Sal" && (s.action === "take the money" || s.action === "serve" || world.shop.serve)) continue;
-      const step = man === "Vince" && !stillHeld(world, r.step) ? { ...r.step, heldItem: null } : r.step;
+      const held = man === "Vince" ? stillHeld(world, r.step) : undefined;
+      const step = man === "Vince" && !held ? { ...r.step, heldItem: null } : r.step;
       const act = engine.beginAnswer(step);
       switch (act.kind) {
         case "sal_fine":
           r.flight = { kind: "fine", since: tick };
           break;
         case "vince_take_item":
-          r.flight = { kind: "take", since: tick };
+          if (held) r.flight = { kind: "take", since: tick, thing: held.id };
+          else this.queue.splice(i--, 1);
           break;
         case "donnie_return_slap":
         case "donnie_return_pat":

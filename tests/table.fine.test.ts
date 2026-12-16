@@ -50,7 +50,7 @@ const start = () => {
   const w = engine.world;
   for (let i = 0; i < 15000 && w.game.view?.stage !== "before_draw"; i++) engine.step(1);
   for (let i = 0; i < 3000 && !quiet(w); i++) engine.step(1);
-  return { engine, w, shop: set.shop.engine() };
+  return { engine, w, shop: set.shop.engine(), events: set.shop.dispatchedEvents };
 };
 
 describe("money the game took from the player is taken out of his pile by a man's hand (owed.ts)", () => {
@@ -357,7 +357,7 @@ describe("money the game took from the player is taken out of his pile by a man'
   });
 
   it("a real fine: the shop's slap, the game's money_spent, Sal's own action; the felt is the game's count plus what is owed, and the game's count once his hand has it", () => {
-    const { engine, w, shop } = start();
+    const { engine, w, shop, events } = start();
     takeAway.push(registerHandSteps("Sal", madeUp()));
     const felt = () => stacksOf(w.things, "You").length;
     const game = () => w.game.view!.player.looseStacks;
@@ -398,6 +398,14 @@ describe("money the game took from the player is taken out of his pile by a man'
     expect(said).toEqual([{ tick: actAt + TOUCH, cue: "money.fine", id: took!.id, on: "Sal" }]);
     expect(w.things.owedTaken).toMatchObject({ tick: actAt + TOUCH, kind: "fine", to: "Sal", hand: "Sal", what: "fine", spent: gameTick, things: [took!.id], left: 0 });
     expect(took!.data.owedSpent).toBe(gameTick);
+    const replies = () => events().filter(e => e.event === "temper.sal.3");
+    const cause = events().find(e => e.event === "hands.slap.sal")!;
+    expect(cause).toBeDefined();
+    expect(replies()).toHaveLength(1);
+    expect(replies()[0]).toMatchObject({
+      raisedTick: actAt + TOUCH, dispatchedTick: actAt + TOUCH, givenTick: actAt + TOUCH + 1,
+      answerTo: { event: cause.event, tick: cause.dispatchedTick },
+    });
     expect([took!.data.mvSince, took!.data.mvAction, took!.data.mvSeat]).toEqual([actAt, "take the money", "Sal"]);
     expect([took!.owner, took!.data.spot, took!.where, took!.data.path === true]).toEqual(["Sal", "pile", "table", false]);
     expect(felt()).toBe(before.felt - 1);
@@ -428,6 +436,7 @@ describe("money the game took from the player is taken out of his pile by a man'
     engine.setSource(stillSource(config));
     console.log(`price: money_spent +${priceAt - b0} after the press; owed ${JSON.stringify((w.things.owed ?? []).map((r) => [r.kind, r.what, r.stacks, r.takes, r.noHand]))}; the player's pushes since: ${moves}; seen ${seen.join(", ")}; felt ${felt()}, game ${game()}, owed ${owed()}; longest run of ticks with felt != game + owed: ${offMost}`);
     expect(priceAt).toBeGreaterThan(0);
+    expect(replies()).toHaveLength(1);
     expect(moves).toBeGreaterThan(0);
     expect(offMost).toBeLessThanOrEqual(2);
     expect(felt()).toBe(game() + owed());
