@@ -6,7 +6,7 @@
 // THE LAST STACK: the made-up player plays his cards with his own hands (src/hands/player-script.ts: his antes, his
 // bets, his draws), and whenever his hands are free and the game is not waiting on him the test's lines take one
 // lying stack of his pile and toss it at Vince's eyes, until the game counts no money of his.
-// THE ROLL: the scripted hands take roll.You.0 and toss it at each man in turn.
+// THE ROLL: tossed at a man, tests/men.storyroll.test.ts (the lead's B8263).
 import { beforeAll, describe, expect, test } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -143,54 +143,6 @@ describe("the last stack: every lying stack of the player's pile thrown at Vince
   });
 });
 
-describe("the roll thrown at a man by the hands: the table's rule for a roll let go in the air (src/scenes/table/letgo.ts, the lead's B1295 (3))", () => {
-  for (const man of MEN) {
-    test(`at ${man}: the roll is not set flying; it goes home on a way of the table's, hits no one, stays the player's, and the game takes no spend`, () => {
-      const n = startNight({ preset: "night.later", seed: 1987 });
-      const world = n.engine.world as World;
-      const hands = scriptedHands(config, tablePort, n.engine.ctx.random, []);
-      n.setSource({ name: "scripted", gripBlend: 1, at: (tick: number, w: Readonly<World>): Inputs => (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w) } as unknown as InputSource);
-      n.engine.step(30);
-      const roll = world.things.list.find((t) => t.kind === "roll" && t.owner === "You")!;
-      const home = [...roll.p];
-      const was = { table: tableOf(world), game: gameOf(world) };
-      const eyes = tablePort.layout(world).menEyes[man];
-      hands.add([{ do: "take", hand: "left", thing: roll.id }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }]);
-      const from = world.tick;
-      const events0 = n.set.shop.dispatchedEvents().length;
-      let inHand = -1, letGo = -1, home2 = -1, farthest = 0, spends = 0, refused = 0, flew = 0;
-      const rows: string[] = [];
-      for (let i = 0; i < 400; i++) {
-        n.engine.step(1);
-        const at = world.tick - from;
-        for (const e of world.game.happenings as GameEvent[]) { if (e.kind === "money_spent") spends += 1; if (e.kind === "move_refused" && e.tried === "spend") refused += 1; }
-        for (const h of world.things.happened) if (h.id === roll.id) rows.push(`${at} ${h.what}`);
-        if (String(roll.where) === "hand" && inHand < 0) inHand = at;
-        if (inHand >= 0 && letGo < 0 && String(roll.where) !== "hand") letGo = at;
-        if (letGo >= 0 && home2 < 0) {
-          farthest = Math.max(farthest, Math.hypot(roll.p[0] - home[0], roll.p[2] - home[2]));
-          if (roll.data.path !== true) flew += 1;
-          if (String(roll.where) === "table" && roll.data.path !== true) home2 = at;
-        }
-      }
-      const cash = n.set.shop.dispatchedEvents().slice(events0).filter((e) => e.event.startsWith("hands.cash")).length;
-      const off = Math.hypot(roll.p[0] - home[0], roll.p[2] - home[2]);
-      console.log(`MEASURED the roll at ${man}: in the hand +${inHand}, let go +${letGo} (${(farthest * 1000).toFixed(0)} mm from its place), lying again +${home2}, ${(off * 1000).toFixed(2)} mm from where it lay; the table's rows for it: ${rows.join(", ") || "none"}; spends ${spends}, refused ${refused}, the shop's hands.cash events ${cash}`);
-      expect(inHand).toBeGreaterThan(0);
-      expect(letGo).toBeGreaterThan(inHand);
-      expect(farthest).toBeGreaterThan(0.3);
-      // On every tick between the hand and its place it is on a way of the table's, never a free thing in flight.
-      expect(flew).toBeLessThanOrEqual(1);
-      expect(rows.filter((r) => r.endsWith(" hit")).length).toBe(0);
-      expect(home2).toBeGreaterThan(letGo);
-      expect(off).toBeLessThanOrEqual(0.001);
-      expect(roll.owner).toBe("You");
-      expect(spends).toBe(0);
-      expect(refused).toBe(0);
-      expect(cash).toBe(0);
-      expect(tableOf(world)[0]).toBe(was.table[0]);
-      expect(gameOf(world)[0]).toBe(was.game[0]);
-    });
-  }
-  test.todo("a real roll caught by a man: not possible by the hands on this tree. The roll is one of the five things the table never sets flying (KINDS_LET_GO in src/scenes/table/letgo.ts, by the lead's B1295 (3): its speed from the hand is capped so that it does not leave the felt; let go beyond the table it goes home). A roll in a man's hand needs that rule changed for a roll let go toward a man; the rule is the lead's and the file the first table's");
-});
+// THE ROLL THROWN AT A MAN: tests/men.storyroll.test.ts. The three rows that stood here read the table's rule of
+// before the lead's B8263 (Dec 16, 2026): the roll went home, hit no one, no spend. By that ruling a roll tossed at
+// a man flies and is his, so the rows are read there as the rule is now; the todo that named the obstacle is done.
