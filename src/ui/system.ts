@@ -180,8 +180,11 @@ export const heldHouseCardBox = (thing: { kind: string; p: Vec3; q?: Quat }): Bo
   }
   return { min: [thing.p[0] - ex, thing.p[1] - ey, thing.p[2] - ez], max: [thing.p[0] + ex, thing.p[1] + ey, thing.p[2] + ez] };
 };
-/** The house card's box while a hand holds it (heldHouseCardBox), or null: no array is made when no hand holds a thing. */
-export const heldMenuBox = (world: Readonly<World>): Box | null => {
+/**
+ * The house card's box while a hand holds it (heldHouseCardBox), or null: no array is made when no hand holds a thing.
+ * `kind`: the same for another card that is read in the hand (B8405: the worn card of hands, "ranking_card").
+ */
+export const heldMenuBox = (world: Readonly<World>, kind = "house_card"): Box | null => {
   const l = world.hands?.left?.holds ?? null;
   const r = world.hands?.right?.holds ?? null;
   if (l === null && r === null) return null;
@@ -189,7 +192,7 @@ export const heldMenuBox = (world: Readonly<World>): Box | null => {
   if (!list) return null;
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
-    if (t.kind === "house_card" && (t.id === l || t.id === r)) return heldHouseCardBox(t);
+    if (t.kind === kind && (t.id === l || t.id === r)) return heldHouseCardBox(t);
   }
   return null;
 };
@@ -272,7 +275,7 @@ export const trialEPlayerObstacles = (
       reachObstacles.push(...bareHandBoxes(wp, wq));
       activeSig += `|${side}:r:${Math.round(wp[0] * 50)},${Math.round(wp[1] * 50)}`;
       if (heldThing) {
-        reachObstacles.push(heldThing.kind === "house_card" ? heldHouseCardBox(heldThing) : thingBox(heldThing));
+        reachObstacles.push(heldThing.kind === "house_card" || heldThing.kind === "ranking_card" ? heldHouseCardBox(heldThing) : thingBox(heldThing));
       } else if (more?.slide?.id) {
         const sliding = world.things.list.find((t) => t.id === more.slide!.id);
         if (sliding) reachObstacles.push(thingBox(sliding));
@@ -1218,12 +1221,15 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const eyes = eyesViewInto(inputs.head, c);
       // B8370: a plate that hangs where the house card in his hand now stands is hung again clear of it (its prices
       // and its detail are read through that place). Not before it has hung MENU_REHANG_MIN_TICKS.
+      // B8405: the same for the worn card of hands in his hand (its box was its lying size too).
       const menuBox = heldMenuBox(world);
       const menuRect = menuBox ? rectOfBox(eyes, menuBox) : null;
+      const rankBox = heldMenuBox(world, "ranking_card");
+      const rankRect = rankBox ? rectOfBox(eyes, rankBox) : null;
       const onHeldMenu = (place: NonNullable<Caption["place"]>): boolean => {
-        if (!menuRect || tick - place.sinceTick < MENU_REHANG_MIN_TICKS) return false;
+        if ((!menuRect && !rankRect) || tick - place.sinceTick < MENU_REHANG_MIN_TICKS) return false;
         const pr = rectOfBox(eyes, boxOfPlacement(place));
-        return pr !== null && overlaps(pr, menuRect);
+        return pr !== null && ((menuRect !== null && overlaps(pr, menuRect)) || (rankRect !== null && overlaps(pr, rankRect)));
       };
       let anyNeedsPlace = false;
       for (const a of active) {
