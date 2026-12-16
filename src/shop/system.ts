@@ -178,7 +178,11 @@ const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<Play
 /** The ticks after a step of the game's in which no serve begins: his body begins the step's action inside them. */
 const SAL_BODY_FOLLOWS_TICKS = 4;
 
-const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => {
+/** His action while his hand breaks a roll of the player's: the men's own name for it (src/scenes/sal/built/rollbreak.ts, ROLL_BREAK_ACTION; held equal by tests/shop.breakguard.test.ts). */
+export const SAL_BREAKS_A_ROLL = "break a roll";
+
+/** The gate of one tick, read from the world alone. Exported for its rows (tests/shop.breakguard.test.ts). */
+export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => {
   const salDealing =
     world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
   const level1TalkActive = world.talk.speaking.some(
@@ -197,8 +201,16 @@ const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultCon
   // his hand that lies free for it (src/scenes/table/owed.ts: a row with an aim). A debt with no stack lying free
   // holds nothing: he cannot take it, and the shop goes on.
   const sal = world.men.Sal;
+  // HIS HAND IN A ROLL HE BREAKS (the lead's B8928, Dec 16, 2026). The seated break is 68 ticks of his body (the
+  // change let go on +64) while the game waits for 52 of them (`busyUntil`, the game's, not moved). BEFORE, with
+  // an order in line, its price was asked on +53 and its reach begun on +54, his hand still on the change
+  // (MEASURED, night.later seed 93: break on tick 6528, the glass's money_spent 6581, no "serve" of his: the
+  // thing slid while he shuffled). NOW no order begins while his action is the break, to its own end. Only that
+  // action: any other is held by what the game waits for, as before. Nothing is asked twice and no order leaves.
+  const salBreaksARoll = sal.action === SAL_BREAKS_A_ROLL && world.tick < sal.actionUntil;
   const salTakesMoney =
     (sal.busyUntil !== null && world.tick < sal.busyUntil) ||
+    salBreaksARoll ||
     (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null);
   // The table waits on him: a step of the game's is his, has come due by the game's own pace, and it is his own
   // mouth that holds it (a man does not move while he says a line: his reply to a thing bought, MEASURED on
