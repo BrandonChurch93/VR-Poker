@@ -171,6 +171,11 @@ export interface HandsMore {
   reader: ReaderMore;
   /** Places a source named (HandInput.sentTo) on a tick on which that hand let nothing go: dropped, and counted here. Absent until the first. */
   sentToDropped?: number;
+  /**
+   * True on a tick whose hands a real body gave (a headset's joints or a controller's grip: ./reach.ts, isBodied), so
+   * the drawn shoulders stand under world.hands.head (built.ts, headLean). Absent on every other tick.
+   */
+  bodyWithHead?: true;
   /** Strikes on the felt that landed THIS tick, for the table's event and the sound. Emptied each tick. */
   knocks: { side: HandSide; at: Vec3; speed: number }[];
   /**

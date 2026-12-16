@@ -29,11 +29,13 @@ export const builtHandFile = (base: string, side: HandSide, tier: Stage["tier"])
  */
 /**
  * How far the player's head stands from its place over the seat, for the shoulders that go with it (./reach.ts); null
- * off that flag, and where the world gives no head.
+ * off that flag on a tick whose hands no real body gave (world.hands.more.bodyWithHead), and where the world gives
+ * no head.
  */
 export const headLean = (world: Readonly<World>, c: ShowcaseConfig = config): Vec3 | null => {
   const p = world.hands?.head?.p;
-  if (!(REACH.on || BODY.withHead) || !p || p.length !== 3 || !p.every(Number.isFinite)) return null;
+  const body = (world.hands as { more?: { bodyWithHead?: boolean } } | undefined)?.more?.bodyWithHead === true;
+  if (!(REACH.on || BODY.withHead || body) || !p || p.length !== 3 || !p.every(Number.isFinite)) return null;
   return [p[0], p[1] - c.seat.eyeHeightM, p[2] - (c.seat.tableDiameterM / 2 + 0.3)];
 };
 
@@ -130,8 +132,8 @@ export const loadBuiltHands = async (
         // no forearm is given: the poser aims the sleeve at the elbow (./sleeve.ts), on the mean line of this tick
         // and the ticks before it that the frame names (SLEEVE.easeTicks)
         // on the reach's flag (./reach.ts) the wrist carries the head's lean, and the shoulders go with the head
-        const wrist: ArmPose = lean && g.wrist ? { ...g.wrist, lean } : g.wrist;
-        poseClayHand(rigs[side], side, wrist, g.pinch, g.curl, g.around, undefined, frame?.wristsBefore?.map((at): ArmPose => (lean ? { ...at[side], lean } : at[side])));
+        const wrist: ArmPose = lean && g.wrist ? { ...g.wrist, lean, withHead: true } : g.wrist;
+        poseClayHand(rigs[side], side, wrist, g.pinch, g.curl, g.around, undefined, frame?.wristsBefore?.map((at): ArmPose => (lean ? { ...at[side], lean, withHead: true } : at[side])));
       }
       // one watch only (ruling B561, 3): the hand's own case and face are not drawn while the page draws its watch
       showClayWatch(rigs.left, !pageWatchDrawn(world));

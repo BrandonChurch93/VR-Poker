@@ -6,7 +6,8 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, fistOn, flatMidY, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
+import { eggDepth } from "./egg";
+import { aimedTurn, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -14,7 +15,7 @@ import { emptyHandsMore, type HandMore, type HandsMore, type HeldBackBy, type Ma
 import { touchedSpot } from "./watch";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
-import { BOUND, REACH, STROKE_BACK } from "./reach";
+import { BOUND, REACH, STROKE_BACK, isBodied } from "./reach";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
@@ -28,6 +29,16 @@ export interface TableRail {
 const SLIDE_AGAIN_TICKS = 30;
 /** The most the closing fingers put the solid hand up from the real one in one tick, metres (the lead's B1382, 7: the bar is 5 mm a tick). */
 const CLOSE_RISE_M = 0.004;
+
+/** The way out of an ellipsoid, written by eggDepth and read at once. */
+const EGG_OUT: Vec3 = [0, 0, 1];
+const finiteEgg = (q: Quat, half: Vec3): boolean =>
+  Number.isFinite(q[0]) && Number.isFinite(q[1]) && Number.isFinite(q[2]) && Number.isFinite(q[3]) && half[0] > 0 && half[1] > 0 && half[2] > 0 && Number.isFinite(half[0] + half[1] + half[2]);
+
+/** The catch-up's step made shorter (system, B8337): this share of the catch-up's own, so that what keeps it out again has room. */
+const CATCH_UP_SHORTER = 0.98;
+/** What the catch-up's step is held under its bar by, metres: the wrist is written in rounded numbers (math.ts, tidy). */
+const CATCH_UP_ROOM_M = 1e-6;
 
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
@@ -70,6 +81,17 @@ export const keepOut = (
       for (const s of solids) {
         if (s.kind === "ball") {
           if (!Number.isFinite(s.c[0]) || !Number.isFinite(s.c[1]) || !Number.isFinite(s.c[2]) || !Number.isFinite(s.r)) continue;
+          if (s.q && s.half) {
+            // a head as drawn: an ellipsoid (the lead's B2948), not a ball
+            if (!finiteEgg(s.q, s.half)) continue;
+            const depth = eggDepth(s.c, s.q, s.half, c, o.r, EGG_OUT);
+            if (depth > deepest) {
+              deepest = depth;
+              push = scale(EGG_OUT, depth);
+              pusher = { name: s.name, at: c };
+            }
+            continue;
+          }
           const away = sub(c, s.c);
           const depth = s.r + o.r - len(away);
           if (depth > deepest) {
@@ -115,7 +137,7 @@ const SHOULDER_UP = 0.35;
 const CHEST_FRONT = 0.5;
 /**
  * WHICH MAN AND WHICH PART OF HIM HOLDS A HAND BACK (the lead's B2816, 2). The table's port gives each man as two
- * balls (table-port.ts, solids: "<man>.head", 0.13 m round his eyes, and "<man>.body", 0.22 m, 0.35 m under them).
+ * solids (table-port.ts, solids: "<man>.head", his head as drawn, and "<man>.body", 0.22 m, 0.35 m under his eyes).
  * `by` is the ball that pushed the hand farthest this tick and the middle of the hand's point it pushed; the part
  * is read from where that point stands on the ball, the man's front being the way from him to the table's middle:
  *   head ball: over CROWN_UP "hair" (his crown, whether or not hair grows on it); else on his front half "face";
@@ -179,6 +201,8 @@ const solidsSum = (solids: Solid[]): number => {
   for (const s of solids) {
     const v = s.kind === "ball" ? [s.c[0], s.c[1], s.c[2], s.r] : [s.min[0], s.min[1], s.min[2], s.max[0], s.max[1], s.max[2]];
     for (const x of v) sum += x * (k += 0.61803398875);
+    // a head as drawn turns and has three half sizes: they are in the sum, after the ball's own four
+    if (s.kind === "ball" && s.q && s.half) sum += (s.q[0] + 2 * s.q[1] + 3 * s.q[2] + 4 * s.q[3] + 5 * s.half[0] + 6 * s.half[1] + 7 * s.half[2]) * (k + 0.5);
   }
   return sum;
 };
@@ -616,7 +640,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
       // (a thing in the generic fist keeps the turn it was taken at: its place under the hand and the curls are that turn's: grips.ts, fistOn)
       const fist = grip.core === undefined && grip.name === "fist" && isFistOutlined(heldShape);
-      const as = fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
+      // (an aimed thing comes to the turn at which its nozzle is away from the forearm: grips.ts, aimedTurn)
+      const aimedQ = fist && isAimed(heldShape) ? aimedTurn(from.q) : null;
+      const as = aimedQ ? fistOf(side, heldShape, aimedQ) : fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
       const pads = isPadded(heldShape) && grip.padsAt !== undefined;
@@ -630,7 +656,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const byOutline = wrap || pads || level || fist || pinched;
       m.levelHeld = level;
       m.openFrom = undefined;
-      const turn = level ? qSlerp(from.q, flatTurnInto(from.q, as.thingInHand.q, flatMidY(heldShape) !== 0), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : pinched ? qSlerp(from.q, bodyTurnInto(heldShape, from.q, as.thingInHand.q), kPads) : from.q;
+      const turn = level ? qSlerp(from.q, flatTurnInto(from.q, as.thingInHand.q, flatMidY(heldShape) !== 0), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : pinched ? qSlerp(from.q, bodyTurnInto(heldShape, from.q, as.thingInHand.q), kPads) : aimedQ ? qSlerp(from.q, aimedQ, k) : from.q;
       // (how far up into the level hold the thing is: LEVEL_LAID; what is under it: the felt or the rail, and every thing of the table its outline lies over)
       let levelUp = 1;
       if (level && grip.takeAt) {
@@ -733,7 +759,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
     const gap = sub(m.real.p, curWristP);
     const most = T.catchUpMetresPerSecond / hz;
-    const toward = m.blocked || m.lag > most ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
+    // AND ITS LAST STEP BACK (B8337): a tick behind by the catch-up's step or less it stood on the real hand at once,
+    // by what it was behind and the real hand's own step together (MEASURED 66.5 mm in a tick at a script's 19.9,
+    // out of Donnie's head). While the real hand's own step is under the catch-up's, that step too is the catch-up's
+    // at the most; a real hand that goes faster than the catch-up is stood on at once, as before.
+    const behind = m.blocked || m.lag > most || (m.lag > 0 && len(gap) > most && dist(m.real.p, was.real.p) < most);
+    const toward = behind ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
     let kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     // THE FINGERS CLOSE ON A THING NO FASTER THAN KEEPS THE SOLID HAND'S RISE TO CLOSE_RISE_M A TICK (the lead's
     // B1382, 7: 5 mm a tick on the hand that takes a stack it can reach). MEASURED before this, a stack on the felt
@@ -762,6 +793,18 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       st.curl = at(lo);
       offsets = offsetsOf(st.curl);
       kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
+    }
+    // ON ITS WAY BACK THE SOLID HAND'S OWN STEP IS THE CATCH-UP'S AT THE MOST (the lead's B8337, Dec 16, 2026). The
+    // step toward the real hand is the catch-up's, and where that end is in a man it is put out of him on top of it.
+    // MEASURED before this on the night's own tick, a fan carried at 20 mm a tick through the middle of a drawn head:
+    // 50.3 mm in a tick round Vince's and 51.2 mm round Donnie's, with the catch-up at 50.0. Now a step over it is
+    // made shorter along its own line and kept out again, three times at the most: the hand is in no solid after it.
+    if (toward !== m.real.p) {
+      for (let again = 0; again < 3; again++) {
+        const went = dist(kept.p, curWristP);
+        if (went <= most - CATCH_UP_ROOM_M) break;
+        kept = keepOut(add(curWristP, scale(sub(kept.p, curWristP), (CATCH_UP_SHORTER * most) / went)), offsets, layout.feltY, layout.tableRadius, solids, rail);
+      }
     }
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
@@ -997,6 +1040,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const head: Pose = validHead ? { p: tidy3(inputs.head.p), q: tidyQ(qSafe(inputs.head.q)) } : fallbackHead;
       const headStill = samePose(head, world.hands.head);
       world.hands.head = head;
+      // a real body's hands (a headset's): the drawn shoulders go with this head (reach.ts, isBodied; the lead's B8402)
+      if (isBodied(inputs.hands?.left) || isBodied(inputs.hands?.right)) more.bodyWithHead = true;
+      else if (more.bodyWithHead !== undefined) delete more.bodyWithHead;
       let allSkipped = true;
       for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx)) allSkipped = false;
       // the place named is written on the tick the hand let the thing go; named on any other tick (nothing held, the

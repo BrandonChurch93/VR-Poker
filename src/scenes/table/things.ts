@@ -1185,8 +1185,29 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
   const oy = out[1];
   const oz = out[2];
   const far = hyp2(ox - was[0], oz - was[2]);
-  if (!(far > stepM)) return 0;
   const heads = headSolidsOf(headsSaid);
+  if (!(far > stepM)) {
+    // ON ITS WAY, NEAR SEEN FROM ABOVE AND AT ANOTHER HEIGHT (the lead's B8353, Dec 16, 2026). It was kept over
+    // a man's shoulders while the hand that has it came down under his jaw (src/hands, his head as drawn); at
+    // his post's side it is within a step of where it is put, seen from above, and was put there, down, in one
+    // tick (MEASURED 55.4 mm with 50.0 down in it, the hand's own step 34.5: tests/table.throwman, Donnie's head
+    // at 20 mm a tick). It goes there by its step, the height counted.
+    const all = hyp3(ox - was[0], oy - was[1], oz - was[2]);
+    if (!lagging || !(all > stepM)) return 0;
+    out[0] = was[0] + ((ox - was[0]) * stepM) / all;
+    out[1] = was[1] + ((oy - was[1]) * stepM) / all;
+    out[2] = was[2] + ((oz - was[2]) * stepM) / all;
+    if (partsClear(out, half, radius, heads, parts)) return 1;
+    // That step is in his post, under his shoulders: over where it is put first, and by the rest of its step
+    // toward that height.
+    const rest = Math.sqrt(stepM * stepM - far * far);
+    out[0] = ox;
+    out[1] = oy > was[1] ? was[1] + rest : was[1] - rest;
+    out[2] = oz;
+    if (partsClear(out, half, radius, heads, parts)) return 1;
+    out[1] = oy;
+    return 0;
+  }
   const n = Math.ceil((2 * far) / HELD_ROUND.stepM);
   // The lowest and the highest of its parts' middles, from its own, and the farthest seen from above.
   let low = 0;
@@ -1214,7 +1235,9 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     break;
   }
   const level = Math.abs(ey - was[1]) <= stepM;
-  for (let i = 0; level && i < heads.length; i++) {
+  // Round a head's level cut at the height `ey`: true with `out` written, false with `out` as it was given.
+  const roundHead = (ey: number): boolean => {
+   for (let i = 0; i < heads.length; i++) {
     const hd = heads[i];
     if (!hd.on) continue;
     // The middle of the head's level cut nearest its own middle, of the heights the thing reaches.
@@ -1275,12 +1298,15 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     out[1] = ey;
     out[2] = cz + uz * hi;
     // In another head, a wall or a top there: as `keepOut` put it. In his post there: round his post, below.
-    if (partsClear(out, half, radius, heads, parts)) return 1;
+    if (partsClear(out, half, radius, heads, parts)) return true;
     out[0] = ox;
     out[1] = oy;
     out[2] = oz;
-    break;
-  }
+    return false;
+   }
+   return false;
+  };
+  if (level && roundHead(ey)) return 1;
   for (let i = 0; i < MEN_SOLIDS.length; i++) {
     const m = MEN_SOLIDS[i];
     // His post goes up to his shoulders with his head said, else to every height (keepOut).
@@ -1316,14 +1342,35 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     const most = (stepM * HELD_ROUND.postPace) / dWas;
     if (turn > most) turn = most;
     else if (turn < -most) turn = -most;
-    const ux = Math.cos(a0 + turn);
-    const uz = Math.sin(a0 + turn);
+    let ux = Math.cos(a0 + turn);
+    let uz = Math.sin(a0 + turn);
     let lo = 0;
     let hi = m.r + radius + reach + HELD_ROUND.stepM;
     for (let k = 0; k < HELD_ROUND.halvings; k++) {
       const mid = (lo + hi) / 2;
       if (partsInPost(m, top, m.x + ux * mid, oy, m.z + uz * mid, half, radius, parts)) lo = mid;
       else hi = mid;
+    }
+    // THE FAN'S STEP ROUND HIS POST IS ITS WHOLE STEP TOO (the lead's B8353, Dec 16, 2026), as round his head
+    // (B5070). The turn is bounded by a step along the post; the height is the hand's, and a hand that comes down
+    // under his jaw as it goes round took the fan down with it on top of the turn (MEASURED 57.2 mm in a tick,
+    // tests/table.throwman, Donnie's head at 20 mm a tick). While the fan's whole step is over the post's pace
+    // the turn is made smaller, the height left as it is, and the post's side found anew.
+    const pace = stepM * HELD_ROUND.postPace;
+    for (let again = 0; parts !== null && again < ROUND_AGAIN && hyp3(m.x + ux * hi - was[0], oy - was[1], m.z + uz * hi - was[2]) > pace; again++) {
+      const up = Math.abs(oy - was[1]);
+      const flatWent = hyp2(m.x + ux * hi - was[0], m.z + uz * hi - was[2]);
+      const flatMay = up < pace ? Math.sqrt(pace * pace - up * up) : 0;
+      turn *= flatWent > 1e-9 ? Math.min(1, flatMay / flatWent) * 0.98 : 0;
+      ux = Math.cos(a0 + turn);
+      uz = Math.sin(a0 + turn);
+      lo = 0;
+      hi = m.r + radius + reach + HELD_ROUND.stepM;
+      for (let k = 0; k < HELD_ROUND.halvings; k++) {
+        const mid = (lo + hi) / 2;
+        if (partsInPost(m, top, m.x + ux * mid, oy, m.z + uz * mid, half, radius, parts)) lo = mid;
+        else hi = mid;
+      }
     }
     out[0] = m.x + ux * hi;
     out[2] = m.z + uz * hi;
@@ -1351,6 +1398,35 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
   out[2] = was[2] + ((oz - was[2]) * stepM) / far;
   out[1] = was[1] + ((oy - was[1]) * stepM) / far;
   if (partsClear(out, half, radius, heads, parts)) return 1;
+  // ON ITS WAY AND THE STRAIGHT STEP NOT CLEAR (the lead's B8353, Dec 16, 2026). The hand that has it is itself
+  // kept out of a man's head as drawn and goes round under his jaw and over his shoulder (src/hands, the drawn
+  // head). Then the straight step was in him, 0 was given back and the thing was put by the hand in one tick
+  // (MEASURED the fan 424.5 to 444.9 mm, tests/table.throwman, Donnie's head at 20 mm a tick).
+  // (a) RISEN OVER HIS SHOULDERS ACROSS HIS POST: it went round his post, the hand is over his shoulder at the
+  // post's far side, and where it is put is over his shoulders' line while the straight step is still under it
+  // and in his post. It goes to the height it is put at first, and by the rest of its step toward the hand.
+  const up = oy - was[1];
+  if (up > -stepM && up < stepM) {
+    const flat = Math.sqrt(stepM * stepM - up * up);
+    out[0] = was[0] + ((ox - was[0]) * flat) / far;
+    out[1] = oy;
+    out[2] = was[2] + ((oz - was[2]) * flat) / far;
+    if (partsClear(out, half, radius, heads, parts)) return 1;
+  }
+  // (b) A HEAD BETWEEN AND THE HAND AT ANOTHER HEIGHT, by more than a step (75 mm there): not level, the way round
+  // his head was not read. It goes round his head at a height half a step nearer the one it is put at.
+  const part = up > stepM / 2 ? stepM / 2 : up < -stepM / 2 ? -stepM / 2 : up;
+  out[0] = ox;
+  out[1] = oy;
+  out[2] = oz;
+  if (roundHead(was[1] + part)) return 1;
+  // (c) Neither: toward the height it is put at, where it stands, while that is another height.
+  if (up > 1e-6 || up < -1e-6) {
+    out[0] = was[0];
+    out[1] = was[1] + (up > stepM ? stepM : up < -stepM ? -stepM : up);
+    out[2] = was[2];
+    if (partsClear(out, half, radius, heads, parts)) return 1;
+  }
   out[0] = ox;
   out[1] = oy;
   out[2] = oz;

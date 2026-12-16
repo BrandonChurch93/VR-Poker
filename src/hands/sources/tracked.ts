@@ -4,6 +4,7 @@
 // hands system decides what is held from the fingers.
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, World } from "../../core/world";
 import { clamp01, dist, qSafe } from "../math";
+import { bodied } from "../reach";
 import { FINGER_BEND_TOTAL, HAND, JOINT, boneAngle, jointPlace, jointTurn } from "../skeleton";
 
 /**
@@ -27,7 +28,7 @@ const finiteBounded3 = (v: readonly [number, number, number] | undefined): v is 
   Math.abs(v[0]) <= 1e6 &&
   Math.abs(v[1]) <= 1e6 &&
   Math.abs(v[2]) <= 1e6;
-const lostHand = (last: HandInput): HandInput => ({ tracked: false, wrist: last.wrist, pinch: last.pinch, curl: last.curl, joints: null });
+const lostHand = (last: HandInput): HandInput => bodied({ tracked: false, wrist: last.wrist, pinch: last.pinch, curl: last.curl, joints: null });
 
 /** One hand from its 25 joints (7 numbers each: place, then rotation, room space). Null joints: the hand is not tracked this tick. */
 export const trackedHand = (side: HandSide, joints: readonly number[] | null, last: HandInput): HandInput => {
@@ -42,7 +43,7 @@ export const trackedHand = (side: HandSide, joints: readonly number[] | null, la
   const pinch = clamp01((PINCH_GAP.open - dist(at("thumb-tip"), at("index-finger-tip"))) / (PINCH_GAP.open - PINCH_GAP.closed));
   const thumb = clamp01(boneAngle(at("thumb-metacarpal"), at("thumb-phalanx-proximal"), at("thumb-phalanx-distal"), at("thumb-tip")) / HAND.thumbBend[1]);
   const curl = [thumb, ...FINGERS.map((f) => clamp01(boneAngle(at(`${f}-metacarpal`), at(`${f}-phalanx-proximal`), at(`${f}-phalanx-distal`), at(`${f}-tip`)) / FINGER_BEND_TOTAL))] as FiveFingers;
-  return { tracked: true, wrist, pinch, curl, joints: [...joints] };
+  return bodied({ tracked: true, wrist, pinch, curl, joints: [...joints] });
 };
 
 /** What a page (or the emulator harness) hands over each tick: the eyes and each hand's joints. */

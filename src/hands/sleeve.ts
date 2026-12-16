@@ -117,11 +117,12 @@ export const shoulderOf = (side: HandSide, c: ShowcaseConfig = config): Vec3 => 
 /** The sleeve running straight on from the hand (a studio picture of a hand alone asks for it by name). */
 /**
  * A wrist as the arm is reckoned for it. `lean`: how far the player's head stands from its place over the seat on
- * that tick (src/hands/built.ts gives it; read on the flag of ./reach.ts only; left out, none).
+ * that tick (src/hands/built.ts gives it; read on the flag of ./reach.ts, or where `withHead` says the draw asked
+ * it of the world: a real body's hands; left out, none).
  */
-export type ArmPose = Pose & { lean?: Vec3 };
+export type ArmPose = Pose & { lean?: Vec3; withHead?: boolean };
 const NO_LEAN: Vec3 = [0, 0, 0];
-const leanOf = (wrist: ArmPose): Vec3 => ((REACH.on || BODY.withHead) && wrist.lean && wrist.lean.length === 3 && wrist.lean.every(Number.isFinite) ? wrist.lean : NO_LEAN);
+const leanOf = (wrist: ArmPose): Vec3 => ((REACH.on || BODY.withHead || wrist.withHead === true) && wrist.lean && wrist.lean.length === 3 && wrist.lean.every(Number.isFinite) ? wrist.lean : NO_LEAN);
 
 /**
  * Where the shoulder is for a wrist: its set offset from the head (over the seat, shoulderOf, and gone with the
