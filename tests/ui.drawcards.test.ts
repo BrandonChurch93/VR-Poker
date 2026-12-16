@@ -4,15 +4,21 @@ import { readTheList } from "../src/sound/testing/listread";
 import { eyesView, overlaps, rectOfBox, rectOfPlacement } from "../src/ui/placer";
 import { ui } from "../src/ui/tuning";
 
-it("keeps a spoken line visible and clear of each replacement card, even after placement", async () => {
+// Both failures had a clear plate when the words were placed. Watching the first frame alone
+// misses the card paths that enter the picture while the same words are still on screen.
+it.each([
+  { id: "E2.04", deal: "replacements", until: 7500 },
+  { id: "E4.09", deal: "the first five cards after an ante", until: 82000 },
+])("keeps $id in place and clear of $deal", async ({ id, until }) => {
   await readTheList();
   const { engine } = startNight({ preset: "night.first", seed: 1989, mode: "capture", autoplay: true });
   const hits: number[] = [];
   let inFlight = 0, stationary = 0, changes = 0;
   let previous: string | undefined;
-  for (let n = 0; n < 7500; n++) {
+  let beforeDeal = 0, waiting = 0, flying = 0;
+  for (let n = 0; n < until; n++) {
     const w = engine.step(1);
-    const line = w.ui.captions.find((c) => c.lineId === "E2.04");
+    const line = w.ui.captions.find((c) => c.lineId === id);
     if (!line) continue;
     const view = eyesView(engine.lastInputs!.head);
     expect(line.place).not.toBeNull();
@@ -22,6 +28,9 @@ it("keeps a spoken line visible and clear of each replacement card, even after p
     if (previous && previous !== place) changes++;
     previous = place;
     const cards = w.things.list.filter((t) => t.kind === "card" && t.owner === "You" && t.where !== "away");
+    if (w.game.view?.stage === "ante" && !cards.length) beforeDeal++;
+    if (cards.length === 5 && cards.every(t => t.data.path && t.where === "table")) waiting++;
+    if (cards.some(t => t.where === "air")) flying++;
     if (cards.some((t) => t.data.path)) inFlight++;
     else stationary++;
     for (const { p: [x, y, z] } of cards) {
@@ -32,6 +41,11 @@ it("keeps a spoken line visible and clear of each replacement card, even after p
   }
   expect(stationary).toBeGreaterThan(100);
   expect(inFlight).toBeGreaterThan(40);
+  if (id === "E4.09") {
+    expect(beforeDeal).toBeGreaterThan(100);
+    expect(waiting).toBeGreaterThan(0);
+    expect(flying).toBeGreaterThan(0);
+  }
   expect(hits).toEqual([]);
   expect(changes).toBe(0);
-}, 90_000);
+}, 180_000);

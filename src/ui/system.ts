@@ -336,14 +336,17 @@ const cardBounds = (p: Vec3, pad: number = ui.cardPadM): Box => ({
   max: [p[0] + pad, p[1] + pad, p[2] + pad],
 });
 
-// In a table draw the dealer can send replacements while the player is
-// already reading. Allow for that path before the first card leaves the deck.
+// A line can begin during the ante and still be up when the next five cards
+// are dealt. Even before the first one leaves the deck it counts as the
+// player's card. Protect that path as well as replacements during a draw.
 // On the first lift the other hand is about to be used for the opening
 // bet. Don't reserve the pile again after the draw: the player may be
 // looking back at the replacement cards rather than reaching for money.
 const reserveCardRoutes = (world: Readonly<World>, c: ShowcaseConfig, out: Box[], reach: Box[]): void => {
   const view = world.game.view;
-  if (!view?.seats.You.inHand) return;
+  if (!view) return;
+  const firstDeal = view.stage === "ante" || view.stage === "deal";
+  if (!firstDeal && !view.seats.You.inHand) return;
   const left = world.hands.left.holds === "fan.You";
   if (left || world.hands.right.holds === "fan.You") {
     if (view.turn !== "You" || view.stage !== "before_draw") return;
@@ -355,13 +358,20 @@ const reserveCardRoutes = (world: Readonly<World>, c: ShowcaseConfig, out: Box[]
     }
     return;
   }
-  if (view.stage !== "draw" || view.seats.You.swapped !== null) return;
+  if (!firstDeal && (view.stage !== "draw" || view.seats.You.swapped !== null)) return;
   let top: World["things"]["list"][number] | undefined;
+  let bottom: World["things"]["list"][number] | undefined;
   for (const t of world.things.list) {
-    if (t.kind !== "card" || t.where === "away") continue;
-    if (t.data.spot === "deck" && (!top || t.p[1] > top.p[1])) top = t;
+    if (t.kind !== "card" || t.where === "away" || t.data.spot !== "deck") continue;
+    if (!top || t.p[1] > top.p[1]) top = t;
+    if (!bottom || t.p[1] < bottom.p[1]) bottom = t;
   }
   if (!top) return;
+  if (firstDeal && bottom) {
+    // The entire deck can be spoken for at once, with staggered releases.
+    // Reserve both ends of the pile, not just the arc from its top card.
+    out.push(cardBounds(bottom.p), cardBounds(top.p));
+  }
   const clock = clockNumbers(c);
   for (let slot = 0; slot < 5; slot++) {
     const row = rowCardPose("You", slot);
