@@ -76,18 +76,20 @@ beforeAll(async () => {
 }, 120_000);
 
 describe("the row said with a laugh is in the puppet's record of the laugh's start (B4170 (3))", () => {
-  it("Vince cannot borrow the story breath at 19,696; Donnie now starts F1.34 at 32,360", () => {
+  it("Vince cannot borrow the story breath at 19,696; Donnie starts F1.34 on the very next puppet step after it sounds", () => {
     const vince = starts.find((x) => x.man === "Vince" && x.tick === 19_696);
-    const donnie = starts.find((x) => x.man === "Donnie" && x.tick === 32_360);
+    // The joined deal, bets and waiting beats put the sound at 32,827 on this night.
+    const donnie = starts.find((x) => x.man === "Donnie" && x.tick === 32_828);
     expect(vince).toBeUndefined();
     expect(starts.some((s) => s.rowWithIt?.lineId === "D2.r04")).toBe(false);
-    expect(donnie?.rowWithIt, "Donnie's laugh after removing the extra row").toEqual({ lineId: "F1.34", startTick: 32_359 });
+    expect(donnie?.rowWithIt, "Donnie's laugh after removing the extra row").toEqual({ lineId: "F1.34", startTick: 32_827 });
   });
 
   it("a laugh begun with a row of his own holds that row in the start's record: lineAtStart the row, lineSinceAtStart the row's first tick", () => {
     const withRow = starts.filter((x) => x.rowWithIt !== null);
-    expect(withRow.map((x) => x.rowWithIt)).toContainEqual({ lineId: "F1.34", startTick: 32_359 });
+    expect(withRow.map((x) => x.rowWithIt)).toContainEqual({ lineId: "F1.34", startTick: 32_827 });
     for (const x of withRow) {
+      expect(x.tick).toBe(x.rowWithIt!.startTick + 1);
       expect(x.atStart, `${x.man}, the laugh of tick ${x.tick}: lineAtStart`).toBe(x.rowWithIt!.lineId);
       expect(x.sinceAtStart, `${x.man}, the laugh of tick ${x.tick}: lineSinceAtStart`).toBe(x.rowWithIt!.startTick);
     }
