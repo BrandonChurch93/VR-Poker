@@ -526,6 +526,9 @@ export interface ManState {
    * this night. Absent until he is actually watched. The face can read a single frame
    * of a take without running a timer, or inferring a stare from the last voice line. */
   watched?: { since: number | null; completed: number };
+  /** A public showdown witnessed while free. Only the face reads this
+   * clock; a first interruption is final. No marker on earlier takes. */
+  witness?: { id: "F1.09" | "F1.36" | "F1.37" | "F1.38"; since: number; cut?: number };
   /** The variant used last for each action, so that none comes twice running. */
   lastVariant: Record<string, number>;
   /** The tick his next idle business may start. */
