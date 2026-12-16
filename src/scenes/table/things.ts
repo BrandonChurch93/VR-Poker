@@ -206,23 +206,28 @@ const ALCOVE_Z = shell.zBack - shell.wallThick - door.alcoveDepth;
 const DOOR_X0 = door.x - door.width / 2;
 const DOOR_X1 = door.x + door.width / 2;
 /** The highest top of a big thing of the room under a place, not over `under` (the same slack as movePiece's "the top there is higher"); 0 where there is none. */
-const bigTopAt = (x: number, z: number, under: number, r?: number, half?: number): number => {
-  let best = 0;
+const bigTopAt = (x: number, z: number, under: number): number => {
   for (let i = 0; i < BIG.length; i++) {
     const s = BIG[i];
     if (x < s.min[0] || x > s.max[0] || z < s.min[2] || z > s.max[2] || s.max[1] > under + SIM.eps) continue;
     // (The room's own rule; its slack is a thousandth of a millimetre, ours a tenth of that.)
     const y = restUnder([x, under + SIM.eps - 1e-6, z]).y;
-    best = y > 0 ? y : 0;
-    break;
+    return y > 0 ? y : 0;
   }
-  // HELD ON AN EDGE (see heldOnEdge): the top its rim is over, where it cannot be put out of that thing's side.
-  if (r !== undefined) {
-    for (let i = 0; i < BIG.length; i++) {
-      const s = BIG[i];
-      if (s.max[1] > under + SIM.eps || s.max[1] <= best) continue;
-      if (heldOnEdge(s, x, z, r, half ?? r)) best = s.max[1];
-    }
+  return 0;
+};
+/**
+ * bigTopAt for a thing with its round and half height: also the top it is HELD ON BY ITS RIM (see heldOnEdge).
+ * A function of its own, so that the code letgo.ts's standingFor takes with it (groundYAt, bigTopAt) is what it
+ * was (MEASURED Dec 15, 2026, tests/table.steady-alloc: with the rim's rule inside bigTopAt the engine threw
+ * standingFor's fast code away once, "wrong map").
+ */
+const bigTopRim = (x: number, z: number, under: number, r: number, half: number): number => {
+  let best = bigTopAt(x, z, under);
+  for (let i = 0; i < BIG.length; i++) {
+    const s = BIG[i];
+    if (s.max[1] > under + SIM.eps || s.max[1] <= best) continue;
+    if (heldOnEdge(s, x, z, r, half)) best = s.max[1];
   }
   return best;
 };
@@ -339,22 +344,28 @@ const roomSide = (x: number, z: number, r: number, under: number, half: number, 
   return true;
 };
 /** The top of whatever solid lies under a place seen from above; with `under` given, a big thing of the room's too (see THE ROOM'S OWN SOLIDS). */
-export const groundAt = (x: number, z: number, under?: number, r?: number, half?: number): Ground => {
+export const groundAt = (x: number, z: number, under?: number): Ground => {
   const d = hyp2(x, z);
   if (d <= TABLE.feltRadius) return { y: TABLE.feltY, name: "felt" };
   if (d <= TABLE.radius) return { y: TABLE.feltY + TABLE.railRise, name: "rail" };
   if (inBox(SIDE_TABLE, x, z)) return { y: SIDE_TABLE.top, name: "side table" };
   if (inBox(CRATE, x, z)) return { y: CRATE.top, name: "crate" };
-  return { y: under === undefined ? 0 : bigTopAt(x, z, under, r, half), name: "floor" };
+  return { y: under === undefined ? 0 : bigTopAt(x, z, under), name: "floor" };
 };
 /** groundAt's height alone, with nothing made: for the pile rule, which asks on every tick for every thing near a move, and for letgo.ts's standingFor, which asks for every flat thing on the table. */
-export const groundYAt = (x: number, z: number, under?: number, r?: number, half?: number): number => {
+export const groundYAt = (x: number, z: number, under?: number): number => {
   const d = hyp2(x, z);
   if (d <= TABLE.feltRadius) return TABLE.feltY;
   if (d <= TABLE.radius) return TABLE.feltY + TABLE.railRise;
   if (inBox(SIDE_TABLE, x, z)) return SIDE_TABLE.top;
   if (inBox(CRATE, x, z)) return CRATE.top;
-  return under === undefined ? 0 : bigTopAt(x, z, under, r, half);
+  return under === undefined ? 0 : bigTopAt(x, z, under);
+};
+/** groundYAt for a thing with its round and half height: a big thing's top it is held on by its rim counts (bigTopRim). Off the table's own tops only. */
+const groundYRim = (x: number, z: number, under: number, r: number, half: number): number => {
+  const y = groundYAt(x, z, under);
+  if (y > 0 || hyp2(x, z) <= TABLE.radius || inBox(SIDE_TABLE, x, z) || inBox(CRATE, x, z)) return y;
+  return bigTopRim(x, z, under, r, half);
 };
 export const MEN_SOLIDS = (["Sal", "Vince", "Donnie"] as const).map((name) => ({ name, x: SEATS[name].at[0], z: SEATS[name].at[1], r: SEATS[name].solidRadius }));
 
@@ -886,7 +897,7 @@ const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: 
     top = gTop;
     pileThing = g;
   }
-  return Math.max(0, top - groundYAt(x, z, top, radiusOf(self), halfOf(self)));
+  return Math.max(0, top - groundYRim(x, z, top, radiusOf(self), halfOf(self)));
 };
 const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
   if (nearOf !== null && self === nearOf && list === nearFrom && Number.isFinite(x) && Number.isFinite(z)) return pileAhead(list, self, x, y, z);
@@ -932,7 +943,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
     }
     if (holdsUnder(self, selfPot, g, x, z, kind)) { top = gTop; pileThing = g; }
   }
-  return Math.max(0, top - groundYAt(x, z, top, radiusOf(self), halfOf(self)));
+  return Math.max(0, top - groundYRim(x, z, top, radiusOf(self), halfOf(self)));
 };
 /** Lays every flat thing at rest again by the rule, lowest first, until nothing moves: for a table that was set by hand. */
 export const settlePiles = (things: ThingsSlice): void => {
@@ -947,7 +958,7 @@ export const settlePiles = (things: ThingsSlice): void => {
   }
 };
 /** The height a thing's underside rests at, where it is now, with no card under it read (the step's own number). */
-const restOf = (list: readonly Thing[], t: Thing): number => groundYAt(t.p[0], t.p[2], t.p[1] - halfOf(t), radiusOf(t), halfOf(t)) + pileUnder(list, t);
+const restOf = (list: readonly Thing[], t: Thing): number => groundYRim(t.p[0], t.p[2], t.p[1] - halfOf(t), radiusOf(t), halfOf(t)) + pileUnder(list, t);
 /** The height a thing's underside rests at, where it is now: with what a low card under it holds it up by (`liftOverCard`). */
 export const supportOf = (list: readonly Thing[], t: Thing): number => restOf(list, t) + upOf(t);
 
@@ -1698,7 +1709,8 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   }
 
   // Up and down: never lower than the top under its middle.
-  let ground = groundAt(x, z, under, r, half);
+  let ground = groundAt(x, z, under);
+  if (ground.name === "floor") ground.y = groundYRim(x, z, under, r, half);
   let top = ground.y;
   if (under < top - SIM.eps) {
     // The top there is higher than it is: it may not go there. It stays where it was, seen from above.
@@ -1706,7 +1718,8 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     z = pz;
     t.v[0] = 0;
     t.v[2] = 0;
-    ground = groundAt(x, z, under, r, half);
+    ground = groundAt(x, z, under);
+    if (ground.name === "floor") ground.y = groundYRim(x, z, under, r, half);
     top = ground.y;
   }
   t.p[0] = x;
@@ -2287,7 +2300,7 @@ const heldUpStill = (list: readonly Thing[], t: Thing): boolean => {
   if (now === 0) {
     const pile = pileUnder(list, t);
     const g = pileThing;
-    if (g && pile > 0 && Math.abs(under - (groundYAt(t.p[0], t.p[2], under, radiusOf(t), halfOf(t)) + pile)) <= SIM.eps) now = upOf(g);
+    if (g && pile > 0 && Math.abs(under - (groundYRim(t.p[0], t.p[2], under, radiusOf(t), halfOf(t)) + pile)) <= SIM.eps) now = upOf(g);
   }
   return Math.abs(now - up) <= 1e-9;
 };
@@ -2303,7 +2316,7 @@ const liftOverCard = (list: readonly Thing[], stepped: readonly Thing[]): void =
     if (up === 0 && deep < 32) {
       const pile = pileUnder(list, t);
       const g = pileThing;
-      if (g && pile > 0 && Math.abs(t.p[1] - halfOf(t) - (groundYAt(t.p[0], t.p[2], t.p[1] - halfOf(t), radiusOf(t), halfOf(t)) + pile)) <= SIM.eps) up = stepped.includes(g) ? liftOf(g, deep + 1) : upOf(g);
+      if (g && pile > 0 && Math.abs(t.p[1] - halfOf(t) - (groundYRim(t.p[0], t.p[2], t.p[1] - halfOf(t), radiusOf(t), halfOf(t)) + pile)) <= SIM.eps) up = stepped.includes(g) ? liftOf(g, deep + 1) : upOf(g);
     }
     found.set(t, up);
     return up;
