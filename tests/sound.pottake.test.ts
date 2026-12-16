@@ -5,8 +5,8 @@
 // (src/scenes/table/acts.ts, sayTaken: what "activity", cue "pot.take", at the piece). The men answer it (src/talk,
 // "money.take.pot"); the sound had no line for the cue and counted it unheard.
 // WHAT IS: a STACK taken is the list's own "a stack picked up" (money.handle, "the bills in a hand"): one play on the
-// row's tick, at the row's place. The KEYS taken off the pot already sound as keys taken up (keys.handle, stepTaken):
-// the row's line is that same sound and adds no second one. A ROLL: the list has one set down or tossed in and none
+// row's tick, at the row's place. Loose KEYS sound once at pickup (keys.handle, stepTaken). Staked keys
+// may not be picked up (B8974), so an attempt makes no row and no sound. A ROLL has one set down or tossed in and none
 // taken up: no line, silent, counted unheard (a gap that is said, not filled with another row's file).
 // The sound listens only. No take is bought, none is borrowed.
 //
@@ -22,8 +22,8 @@ import { ACTIVITY_SILENT, ACTIVITY_SOUNDS, KEYS_HAND, soundOfActivity, unheardAc
 
 interface Row { tick: number; id: string; at: [number, number, number] }
 
-/** The night with the scripted hands; played until a piece of the pot of this kind lies at rest, then the right hand is told to take it. */
-const takeOffThePot = (preset: string, seed: number, kind: string, ticksAfter: number) => {
+/** Ask the same scripted right hand to pick up a piece in the pot or, for the positive keys control, before staking. */
+const tryTake = (preset: string, seed: number, kind: string, ticksAfter: number, inPot = true) => {
   const night = startNight({ preset, seed });
   const world = night.engine.world as World;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
@@ -38,7 +38,7 @@ const takeOffThePot = (preset: string, seed: number, kind: string, ticksAfter: n
     const tick = world.tick;
     night.engine.step(1);
     if (asked < 0 && i >= 60) {
-      const t = (world.things.list as Thing[]).find((x) => x.kind === kind && x.data?.spot === "pot" && x.where === "table" && x.heldBy === null && x.data?.path !== true);
+      const t = (world.things.list as Thing[]).find((x) => x.kind === kind && (x.data?.spot === "pot") === inPot && x.where === "table" && x.heldBy === null && x.data?.path !== true);
       if (t) {
         asked = tick;
         piece = t.id;
@@ -65,7 +65,7 @@ describe("a piece of the pot taken by the player's hand", () => {
   });
 
   it("a stack (night.later, seed 1987): one row of the table's on the tick the hand has it, one play of money.handle on that tick at that place, and no other placed one", () => {
-    const a = takeOffThePot("night.later", 1987, "stack", 240);
+    const a = tryTake("night.later", 1987, "stack", 240);
     expect(a.asked).toBeGreaterThan(0);
     expect(a.took, "the hand took the stack").toBeGreaterThan(a.asked);
     expect(a.rows.map((r) => `${r.tick} ${r.id}`)).toEqual([`${a.took} ${a.piece}`]);
@@ -78,14 +78,26 @@ describe("a piece of the pot taken by the player's hand", () => {
     console.log(`MEASURED: stack ${a.piece} asked for tick ${a.asked}, in the hand tick ${a.took} (${((a.took - a.asked) / a.hz).toFixed(2)} s); pot.take row tick ${a.rows[0]!.tick} at [${a.rows[0]!.at.map((v) => v.toFixed(3))}]; money.handle tick ${placed[0]!.tick}, gain ${placed[0]!.gain.toFixed(2)}, take ${placed[0]!.take}`);
   }, 240000);
 
-  it("the keys (keys.hand, seed 3, staked and lying in the pot): the table's row is there, keys.handle sounds once at the taking (not twice: stepTaken's and the row's are one), and no money.handle is laid on it", () => {
-    const a = takeOffThePot("keys.hand", 3, "keys", 240);
+  it("leaves staked keys in the pot without sounding a pickup when the right hand tries to take them", () => {
+    const a = tryTake("keys.hand", 3, "keys", 240);
     expect(a.asked).toBeGreaterThan(0);
-    expect(a.took, "the hand took the keys").toBeGreaterThan(a.asked);
-    expect(a.rows.map((r) => `${r.tick} ${r.id}`)).toEqual([`${a.took} ${a.piece}`]);
+    expect(a.piece).toBe("keys");
+    expect(a.world.game.view!.player.hasKeys).toBe(false);
+    expect(a.took).toBe(-1);
+    expect(a.world.things.list.find(t => t.id === a.piece)).toMatchObject({ data: { spot: "pot" }, heldBy: null });
+    expect(a.rows).toEqual([]);
+    expect(a.heard.filter(e => e.id === KEYS_HAND.id || (e.id === "money.handle" && e.source === null))).toEqual([]);
+    expect(unheardActivities(a.world).get("pot.take")).toBeUndefined();
+  }, 240000);
+
+  it("the same hand taking the loose keys before the stake sounds one keys.handle at pickup, not a pot grab", () => {
+    const a = tryTake("keys.offer", 3, "keys", 120, false);
+    expect(a.asked).toBeGreaterThan(0);
+    expect(a.piece).toBe("keys");
+    expect(a.took).toBeGreaterThan(a.asked);
+    expect(a.rows).toEqual([]);
     expect(a.heard.filter((e) => e.id === KEYS_HAND.id).map((e) => e.tick)).toEqual([a.took]);
     expect(a.heard.filter((e) => e.id === "money.handle" && e.source === null)).toEqual([]);
     expect(unheardActivities(a.world).get("pot.take")).toBeUndefined();
-    console.log(`MEASURED: keys asked for tick ${a.asked}, in the hand tick ${a.took}; pot.take row tick ${a.rows[0]!.tick}; heard ${a.heard.map((e) => `${e.tick} ${e.id} ${e.source ?? "placed"}`).join("; ")}`);
   }, 240000);
 });

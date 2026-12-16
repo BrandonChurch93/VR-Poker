@@ -79,6 +79,14 @@ const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.p
 // B8974: staked keys belong to the pot, including during a tied hand's re-deal.
 // The win gives them back where they lie. A loose set is never locked by location.
 const stakedKeys = (world: Readonly<World>, t: Thing) => t.kind === "keys" && world.game.view?.player?.hasKeys === false;
+// A named bet can use the last stack even while the inactive hand is latched
+// around it. The table already processed that grip, then took the money. Invalidate
+// only the old receipt, not the piece: a NEW grab of the pot must still trigger B9.
+// On a new grip the hands ask for a shape before the table has seen the grip.
+const reclaimedCash = (world: Readonly<World>, t: Thing) => isMoney(t) && t.heldBy === null && (
+  (world.hands.left.holds === t.id && world.things.handWas.left.holds === t.id) ||
+  (world.hands.right.holds === t.id && world.things.handWas.right.holds === t.id)
+);
 /**
  * Is this thing past the player's line? The table is asked once for a place: its question makes numbers on the heap
  * each time (it takes a square root by Math.hypot), and a thing that lies asleep was asked on every tick. The answer
@@ -300,7 +308,7 @@ export const realTablePort = (): TablePort => {
       const t = world.things.list.find((x) => x.id === id);
       // A roll the game has broken is no hand's to keep either: a hand that held it at the break lets it go on its
       // next step, no ghost in the hand while the roll goes to the dealer (isBrokenRoll; the lead's B8733, B8758).
-      return t && t.where !== "away" && t.where !== "man" && !isBrokenRoll(t) && !stakedKeys(world, t) ? seenShapeOf(world, t) : null;
+      return t && t.where !== "away" && t.where !== "man" && !isBrokenRoll(t) && !stakedKeys(world, t) && !reclaimedCash(world, t) ? seenShapeOf(world, t) : null;
     },
     near: (world, point, reach, hand) =>
       grabbableBy(world, hand)
