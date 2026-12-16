@@ -7,6 +7,9 @@
 //   - by the real mouse (the whole table, seed 2) and by controller frames made in this file: at every tick the room
 //     says a hand has the chain, the handle stands upright between that hand's two pads and no skin is in it; one
 //     pull is counted and the lamp is asked out.
+//   - the room reads the hand's own wrist, which is on the handle on the tick the room gives the chain; the wrist AS
+//     DRAWN goes there, and back, no further in a tick than the clay hand may catch the real one up (the lead's
+//     B8276: "resolve wrist snap, retain player agency and all timing").
 // By ticks, never by seconds. A real headset is UNKNOWN.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -15,6 +18,7 @@ import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import type { FiveFingers, HandInput, HandSide, Inputs, Pose, Quat, Vec3, World } from "../src/core/world";
 import { HAND_SIDES } from "../src/core/world";
+import { builtHandPose } from "../src/hands/built";
 import { poseClayHand } from "../src/hands/clay-pose";
 import { LAMP_CHAIN_FOUND, LAMP_CHAIN_HANDLE, PAD_GRIPS, chainGripFor, fingerDepthInPadded, outsideLathe, padSearch } from "../src/hands/grips";
 import { dist, qConj, rot, sub, toLocal } from "../src/hands/math";
@@ -23,6 +27,7 @@ import { HAND, fingerChain, thumbChain } from "../src/hands/skeleton";
 import { GRIP_TO_WRIST, controllerHands, type ControllersFrame } from "../src/hands/sources/controllers";
 import { mouseHands, type MouseDo } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
+import { handsTuning } from "../src/hands/tuning";
 import { lampPlaces } from "../src/scenes/room/room";
 import { buildPullCordGeometry } from "../src/scenes/room/surfaces";
 import { GROUPS, loadClay, type Group } from "../pipeline/look/bench/hands_tools/hold_fit";
@@ -120,17 +125,31 @@ describe("the lamp's chain: the grip", () => {
 });
 
 /** What is seen over the ticks a hand has the chain. */
-interface Seen { heldTicks: number; heldBy: HandSide | null; deep: number; thumb: [number, number]; index: [number, number]; grip: number; mostPull: number; named: string[]; jump: number; closedBy: number; openAfter: number }
+interface Seen { heldTicks: number; heldBy: HandSide | null; deep: number; thumb: [number, number]; index: [number, number]; grip: number; mostPull: number; named: string[]; jump: number; closedBy: number; openAfter: number; drawnTicks: number; drawnJump: number; drawnTurn: number }
+/** The furthest the clay hand may go in a tick to catch the real one up, metres (src/hands/system.ts). */
+const MOST = handsTuning.catchUpMetresPerSecond / hz;
 /** The ticks the fingers have to close onto a thing (config hands.checks.blendInSeconds, in ticks). */
 const BLEND = Math.round(config.hands.checks.blendInSeconds * hz);
 const watch = (world: World, step: () => void, ticks: number, side: HandSide): Seen => {
-  const seen: Seen = { heldTicks: 0, heldBy: null, deep: -Infinity, thumb: [Infinity, -Infinity], index: [Infinity, -Infinity], grip: 0, mostPull: 0, named: [], jump: 0, closedBy: -1, openAfter: 0 };
+  const seen: Seen = { heldTicks: 0, heldBy: null, deep: -Infinity, thumb: [Infinity, -Infinity], index: [Infinity, -Infinity], grip: 0, mostPull: 0, named: [], jump: 0, closedBy: -1, openAfter: 0, drawnTicks: 0, drawnJump: 0, drawnTurn: 0 };
   let was = world.hands[side].wrist.p;
+  let drawnWas = builtHandPose(world, side).wrist, onItsWay = false;
   for (let i = 0; i < ticks; i++) {
     step();
     const l = world.room.lamp;
     seen.jump = Math.max(seen.jump, dist(was, world.hands[side].wrist.p));
     was = world.hands[side].wrist.p;
+    // (the wrist as the page draws it, on the ticks it is on its way to the row's wrist and the tick it comes to it)
+    const drawn = builtHandPose(world, side).wrist;
+    const going = world.hands.more?.[side]?.shown !== undefined;
+    if (going || onItsWay) {
+      seen.drawnTicks++;
+      seen.drawnJump = Math.max(seen.drawnJump, dist(drawnWas.p, drawn.p));
+      const same = Math.abs(drawnWas.q[0] * drawn.q[0] + drawnWas.q[1] * drawn.q[1] + drawnWas.q[2] * drawn.q[2] + drawnWas.q[3] * drawn.q[3]);
+      seen.drawnTurn = Math.max(seen.drawnTurn, (2 * Math.acos(Math.min(1, same)) * 180) / Math.PI);
+    }
+    drawnWas = drawn;
+    onItsWay = going;
     for (const s of HAND_SIDES) if (world.hands[s].holds !== null) seen.named.push(String(world.hands[s].holds));
     if (l.chainHeldBy === null) continue;
     seen.heldTicks++;
@@ -149,7 +168,7 @@ const watch = (world: World, step: () => void, ticks: number, side: HandSide): S
   return seen;
 };
 const say = (how: string, side: HandSide, s: Seen) =>
-  console.log(`the chain in the hand, MEASURED (${how}, ${side}): the room had it in that hand ${s.heldTicks} ticks, most pull ${mm(s.mostPull)} mm; over them the skin's deepest in the handle ${mm(s.deep)} mm, the thumb's pad ${mm(s.thumb[0])} to ${mm(s.thumb[1])} mm off its skin, the forefinger's ${mm(s.index[0])} to ${mm(s.index[1])} mm, the handle ${mm(s.grip)} mm at most from its place in the grip; both pads on it by tick ${s.closedBy} of the hold (the blend is ${BLEND} ticks) and never more than ${mm(s.openAfter)} mm off it after; the clay wrist's longest way in one tick ${mm(s.jump)} mm`);
+  console.log(`the chain in the hand, MEASURED (${how}, ${side}): the room had it in that hand ${s.heldTicks} ticks, most pull ${mm(s.mostPull)} mm; over them the skin's deepest in the handle ${mm(s.deep)} mm, the thumb's pad ${mm(s.thumb[0])} to ${mm(s.thumb[1])} mm off its skin, the forefinger's ${mm(s.index[0])} to ${mm(s.index[1])} mm, the handle ${mm(s.grip)} mm at most from its place in the grip; both pads on it by tick ${s.closedBy} of the hold (the blend is ${BLEND} ticks) and never more than ${mm(s.openAfter)} mm off it after; the row's wrist's longest way in one tick ${mm(s.jump)} mm (the room reads it); the wrist AS DRAWN was on its way to it ${s.drawnTicks} ticks, its longest way in one of them ${mm(s.drawnJump)} mm (the catch-up's ${mm(MOST)}), its largest turn in one ${s.drawnTurn.toFixed(1)} degrees`);
 const holdsIt = (side: HandSide, s: Seen) => {
   expect(s.heldBy, "the room says which hand has the chain").toBe(side);
   expect(s.heldTicks).toBeGreaterThan(10);
@@ -160,6 +179,8 @@ const holdsIt = (side: HandSide, s: Seen) => {
   expect(s.closedBy, "within the blend").toBeLessThanOrEqual(BLEND);
   expect(s.openAfter, "and stay on it").toBeLessThan(0.001);
   expect(s.named, "the hand names no hold").toEqual([]);
+  expect(s.drawnTicks, "the drawn wrist goes to the handle and back over ticks").toBeGreaterThanOrEqual(2 * BLEND);
+  expect(s.drawnJump, "and no further in a tick than the clay hand catches the real one up").toBeLessThanOrEqual(MOST + 1e-6);
 };
 
 describe("the lamp's chain in the hand, by the real mouse", () => {
@@ -219,6 +240,7 @@ describe("the lamp's chain in the hand, by the real mouse", () => {
       expect(world.room.lamp.pulls).toBe(1);
       expect(world.room.lamp.on, "the lamp is asked out").toBe(false);
       expect(world.room.lamp.chainHeldBy).toBe(null);
+      expect(world.hands.more?.[side]?.shown, "the hand is drawn at its own wrist again").toBeUndefined();
       expect(JSON.stringify(world.game.pending), "no poker move went with it").toBe(pending);
     });
 });
@@ -270,6 +292,7 @@ describe("the lamp's chain in the hand, by controller frames", () => {
         expect(world.room.lamp.pulls).toBe(1);
         expect(world.room.lamp.on, "the lamp is asked out").toBe(false);
         expect(world.room.lamp.chainHeldBy).toBe(null);
+      expect(world.hands.more?.[side]?.shown, "the hand is drawn at its own wrist again").toBeUndefined();
         expect(JSON.stringify(world.game.pending), "no poker move went with it").toBe(pending);
       });
 });
