@@ -35,6 +35,7 @@ import { SOUND } from "./book";
 import { takeDealt } from "./deal";
 import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, stepCigarOut, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
+import { stepGestures } from "./gesture";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
 import { trimGainOf } from "./levels";
@@ -530,6 +531,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     // The player's sleeve on the felt (src/sound/brush.ts): read from his wrists on every tick.
     stepBrush(world, ctx);
     stepMarks(world, ctx, options.markSounds ?? MARK_SOUNDS);
+    // A man's cloth as his hand answers a touch (src/sound/gesture.ts): the men's own stroke, read on its first drawn step.
+    if (options.markSounds === undefined) stepGestures(world, ctx, MARK_SOUNDS, ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : STEP_TICKS);
     stepTalk(world, ctx, tick);
   },
 });

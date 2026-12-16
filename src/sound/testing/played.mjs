@@ -38,6 +38,7 @@ export const ROADS = [
   { file: "src/sound/system.ts", from: "const BEDS:", to: "\n];", why: "a row of BEDS; stepBeds starts it by `startBed`" },
   { file: "src/sound/system.ts", from: "export const MARK_SOUNDS", to: "\n];", why: "a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action" },
   { file: "src/sound/things.ts", from: "export const THING_SOUNDS", to: "\n];", why: "a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten" },
+  { file: "src/sound/gesture.ts", from: "export const GESTURE_CLOTH", to: " as const;", why: "a row of GESTURE_CLOTH; stepGestures hands it to `sounding` on the first drawn step of a man's hand answering a touch" },
 ];
 
 /**
