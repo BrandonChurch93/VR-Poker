@@ -167,3 +167,20 @@ MEASURED with the probe on that tree (same night, the hands and the boombox as d
 Still open on that tree: after a press the pressing hand stayed up where it waits (1.205 m) in two cases, because the
 straight way down to its place was not clear; the boombox carried fast across the resting hand (380 points of skin,
 22 ticks); the sleeve of the pressing hand; the carrying hand's own sleeve (0 to 326 points).
+
+## 3:31 PM MT, Dec 16: B9229 heartbeat, the tree's last two changes and its two test files (not committed yet: the other affected files have not run on it)
+
+Two more changes in src/hands/sources/mouse.ts, `eject`:
+
+- the pressing hand's line ends where the hand was before the press (it goes back the way it came), not where it
+  waits. MEASURED after it: in the four carried cases the pressing wrist is under 2 mm from where it rested.
+- a way onto the key that has a joint in the boombox is no way (before: taken for want of a clear one). MEASURED before
+  it, the right hand carrying the boombox 0.31 to 0.32 m to its own side, sat back, the pointer at four places: one
+  press each, 1,030 to 1,076 points of the pressing hand's skin inside, 12.2 mm, 40 ticks. MEASURED after it at the
+  same four places: no press, no sound, no use, the door shut, the left wrist moved 0.0 mm, 0 points inside; plain T
+  there plays. STATED: this is a place where Shift and T now does nothing (it ejected there before, through the body).
+
+tests/hands.mouse-boombox-clear.test.ts (new, 9 rows, unit) MEASURED on that tree: 9 passed, 123 s
+(/tmp/clear2.log). tests/hands.mouse-boombox-eject.test.ts (B9186's 7 rows): 7 passed after one row's `rest` is read
+before the boombox is taken (on the tree it failed at 99.9 mm: the row read the rest while carrying, which is now the
+place out of the boombox's way; let go, the hand is back at its own rest). No other row of it was changed.
