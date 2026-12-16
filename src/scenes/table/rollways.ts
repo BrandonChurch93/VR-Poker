@@ -347,7 +347,7 @@ export const revertOwnBreaksWithNoHand = (list: readonly Thing[], tick: number, 
       else keepStampThrough(t, () => startPath(t, to, toQ, tick, clock, { slideOnly: true, delayTicks: Math.max(1, was - tick), waitsWith: "man" }));
       delete t.data.brokeAt;
     });
-    for (const t of group) for (const key of ["mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ"]) delete t.data[key];
+    for (const t of group) for (const key of ["mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvOwnLying"]) delete t.data[key];
     stampTop(group.filter((t) => typeof t.data.mvSeat === "string").sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth)));
   }
 };
