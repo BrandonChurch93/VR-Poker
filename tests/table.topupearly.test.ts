@@ -235,6 +235,26 @@ describe("a payment that waits for a top up, and what comes before the top up is
     expect(atOnce.length, "taken where they lay").toBeGreaterThan(0);
     expect(atOnce.map((t) => String(t.data.mvTo)), "the seat on those taken at once").toEqual(atOnce.map(() => "Donnie"));
     expect(later.map((t) => `${String(t.data.mvKind)} by ${String(t.data.mvSeat)} to ${String(t.data.mvTo)}`), "the seat on those sent on after landing").toEqual(["take_back by Sal to Donnie", "take_back by Sal to Donnie"]);
+    // ONE TOP A RETURN (the men's builder's ask, 4:53 AM MT Dec 16: his giver takes the highest stack of a gesture
+    // into the hand and reads which it is from the stamp): every stack of one send carries the same top, the place
+    // the highest of them lay (mvTx, mvTy, mvTz = that one's mvFx, mvFy, mvFz); that one is nth 0; mvOf is their
+    // number. Those sent on after landing: see below.
+    const topOf = (t: Thing) => [Number(t.data.mvTx), Number(t.data.mvTy), Number(t.data.mvTz)].map((x) => x.toFixed(6)).join(",");
+    const fromOf = (t: Thing) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)].map((x) => x.toFixed(6)).join(",");
+    {
+      const first = atOnce.filter((t) => Number(t.data.mvNth) === 0);
+      const highest = Math.max(...atOnce.map((t) => Number(t.data.mvFy)));
+      console.log(`EARLY +104 one top, taken at once: ${atOnce.length} stacks, tops ${new Set(atOnce.map(topOf)).size}, nth 0 on ${first.length}, its from ${first[0] ? fromOf(first[0]) : "-"}, the top ${topOf(atOnce[0]!)}, mvOf ${[...new Set(atOnce.map((t) => Number(t.data.mvOf)))].join(",")}`);
+      expect(new Set(atOnce.map(topOf)).size, "taken at once: one top on all").toBe(1);
+      expect(first.length, "taken at once: one stack is nth 0").toBe(1);
+      expect(topOf(atOnce[0]!), "taken at once: the top is where the nth 0 stack lay").toBe(fromOf(first[0]!));
+      expect(Number(first[0]!.data.mvFy), "taken at once: the nth 0 stack is the highest").toBe(highest);
+      expect([...new Set(atOnce.map((t) => Number(t.data.mvOf)))], "taken at once: mvOf is their number").toEqual([atOnce.length]);
+    }
+    // MEASURED: the two of the payment land on ticks of their own, so each is sent on as a send of one: its top is
+    // its own place, nth 0, mvOf 1.
+    console.log(`EARLY +104 one top, sent on after landing: ${later.map((t) => `${t.id.replace("stack.", "")} first ${String(t.data.mvFirst)} top ${topOf(t)} from ${fromOf(t)} nth ${String(t.data.mvNth)} of ${String(t.data.mvOf)}`).join("; ")}`);
+    for (const t of later) expect([topOf(t), Number(t.data.mvNth), Number(t.data.mvOf)], `${t.id}: a send of its own`).toEqual([fromOf(t), 0, 1]);
   });
   it("+104: the pot to Vince, and Vince pays all he has and one more at once: the one still in the air is the pot's again and lies there, none made, none from the air", () => {
     let all = 0, n0 = 0;
