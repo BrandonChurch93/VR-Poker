@@ -15,6 +15,7 @@ import { TABLE } from "../src/scenes/table/layout";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
 import { readTheList } from "../src/sound/testing/listread";
+import { observeBreak, validBreak, type ExchangeFrame } from "./men.own-break.helpers";
 
 export const MEN = ["Vince", "Donnie"] as const;
 export type Man = (typeof MEN)[number];
@@ -118,6 +119,7 @@ export interface StackRow {
 }
 
 export interface NightMeasure {
+  exchanges?: ExchangeFrame[];
   seed: number;
   preset: string;
   over: boolean;
@@ -287,6 +289,13 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
         q.s.getVertexPosition(q.i, v).applyMatrix4(q.s.matrixWorld);
         pts.push([v.x, v.y, v.z]);
       }
+      if (who === "Vince") {
+        const own = live.find(t => typeof t.data.mvOwn === "number");
+        const since = Number(own?.data.mvSince), k = config.clock.tickHz / config.clock.puppetStepHz;
+        if (w.tick >= since + 5 * k && w.tick <= since + 10 * k) {
+          (out.exchanges ??= []).push(observeBreak(w, since, shown.drawn.step, now.name, pts));
+        }
+      }
       const held = live.some((t) => {
         const r = open.get(`${t.id}|${t.data.mvFirst}`);
         return !!r && r.steps === "hand" && w.tick >= r.touch && w.tick <= r.letGo;
@@ -427,6 +436,10 @@ export const sumOf = (who: Man, nights: readonly NightMeasure[]) => {
   const jumps = got.filter((r) => r.firstAlone >= 0 && r.firstAlone > r.lastIn + 1e-9);
   const jumpsOverLastMove = got.filter((r) => r.firstAlone >= 0 && r.firstAlone > r.lastMoveIn + 1e-9);
   const alone = got.map((r) => r.alone).sort((a, b) => a - b);
+  const ordinaryMiss = (r: StackRow) => {
+    const [name, step] = r.drawnAtTouch.split("@");
+    return !PUSH_STEPS[name!]?.some(([touch]) => touch === Number(step) || r.touch === r.first);
+  };
   const sum = {
     stacks: mine.length,
     seen: got.length,
@@ -448,10 +461,13 @@ export const sumOf = (who: Man, nights: readonly NightMeasure[]) => {
     aloneMedian: alone[alone.length >> 1] ?? 0,
     aloneMost: alone[alone.length - 1] ?? 0,
     aloneTicksMost: most((r) => r.aloneTicks),
-    notAtTouchStep: got.filter((r) => {
-      const [name, step] = r.drawnAtTouch.split("@");
-      return !PUSH_STEPS[name!]?.some(([touch]) => touch === Number(step) || r.touch === r.first);
-    }).length,
+    rawNotAtTouchStep: got.filter(ordinaryMiss).length,
+    notAtTouchStep: nights.reduce((count, night) => count + night.rows.filter(r => {
+      if (r.man !== who || r.steps !== "hand" || r.padTouch < 0) return false;
+      const frames = who === "Vince" ? night.exchanges?.filter(f => f.since === r.since) : undefined;
+      if (!frames?.length) return ordinaryMiss(r);
+      return !validBreak(night.rows.filter(p => p.man === who && p.since === r.since), frames);
+    }).length, 0),
   };
   const byClip = new Map<string, number>();
   for (const r of got) byClip.set(r.drawnAtTouch, (byClip.get(r.drawnAtTouch) ?? 0) + 1);
