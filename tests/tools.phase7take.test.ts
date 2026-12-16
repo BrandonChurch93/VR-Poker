@@ -36,6 +36,7 @@ const goodMeasures = (over: Record<string, unknown> = {}) => ({
   salFrostUntil: 9800,
   lines: 39,
   lineTiming: { timed: "the list read", listRead: "THE LIST READ", rows: 40, withFile: 40, fromFiles: 40, offFile: [], noFile: [] },
+  end: { tailTicks: 35, mostTicks: 1200, waitedTicks: 308, lastLine: { id: "G4.22", endsTick: 7880 }, lastSoundingTick: 7880, cut: [] },
   pressesGiven: 0,
   playGagCalls: 0,
   refusedPresses: 0,
@@ -121,6 +122,9 @@ describe("Phase 7 real-player-hand whole-hand take (tools/phase7take.mjs)", () =
     expect(lineTimingFaultsOf(undefined).join()).toMatch(/was not measured/);
     expect(phase7FaultsOf(goodMeasures({ lineTiming: asMade })).length).toBe(2);
     expect(phase7FaultsOf(goodMeasures({ lineTiming: undefined })).join()).toMatch(/was not measured/);
+    // B8667, MEASURED on 340b5e621 (seed 1987): the take ended at tick 9360 with G4.22 said to 9432
+    const cut = { ...(goodMeasures() as any).end, waitedTicks: 0, cut: [{ id: "G4.22", endsTick: 9432 }] };
+    expect(phase7FaultsOf(goodMeasures({ ticks: 9360, end: cut })).join()).toMatch(/G4\.22 is still being said at the take's end: it ends at take tick 9432 and the take has 9360 ticks/);
   });
 
   it("B8650, the negative case: with no list read (list: false) the take says so and is a fault", async () => {
@@ -216,7 +220,15 @@ describe("Phase 7 real-player-hand whole-hand take (tools/phase7take.mjs)", () =
     expect(measures.lineTiming.offFile).toEqual([]);
     expect(measures.lineTiming.fromFiles).toBe(measures.lineTiming.withFile);
     expect(measures.lineTiming.fromFiles).toBeGreaterThan(0);
-    console.log(`phase7 take, seed 1987: ${measures.seconds} s (${measures.ticks} ticks), ${measures.lineTiming.fromFiles} of ${measures.lineTiming.rows} started lines last their files' lengths, ${measures.lineTiming.noFile.length} with no file`);
+    // B8667: the end by itself. No line is cut by it; the last thing waited for (a line, or the extinguisher's
+    // release) is over, the room's tail and the turn under a voice have had their ticks, and the second is whole;
+    // the wait is under its most, so no endless talk was waited for.
+    expect(measures.end.cut).toEqual([]);
+    expect(measures.ticks).toBeGreaterThanOrEqual(measures.end.lastSoundingTick + measures.end.tailTicks);
+    expect(measures.ticks - (measures.end.lastSoundingTick + measures.end.tailTicks)).toBeLessThan(measures.tickHz);
+    expect(measures.ticks % measures.tickHz).toBe(0);
+    expect(measures.end.waitedTicks).toBeLessThan(measures.end.mostTicks);
+    console.log(`phase7 take, seed 1987: ${measures.seconds} s (${measures.ticks} ticks), ${measures.lineTiming.fromFiles} of ${measures.lineTiming.rows} started lines last their files' lengths, ${measures.lineTiming.noFile.length} with no file; the last line ${measures.end.lastLine.id} ends at tick ${measures.end.lastLine.endsTick}, the last sound waited for at ${measures.end.lastSoundingTick}, ${measures.end.tailTicks} ticks of tail, waited ${measures.end.waitedTicks}`);
     expect(measures.soundCheck).not.toBeNull();
     expect(measures.soundCheck.missing).toBe(0);
     expect(measures.soundCheck.used).toBeGreaterThan(0);

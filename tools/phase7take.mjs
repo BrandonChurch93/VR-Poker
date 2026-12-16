@@ -21,6 +21,14 @@
 // timed from no file, or a line whose world length is not its file's, is a fault. --silent-lengths is the
 // negative case kept on purpose: no list is read and the take says FAIL.
 //
+// THE TAKE'S END (the lead's B8658 and B8667, Dec 16, 2026: "make the endpoint automatic, wait through the actual
+// last utterance/release without adding infinite late talk, protect the mix tail"). MEASURED before: the take
+// ended when the extinguisher's work ran out, rounded to a second, and cut G4.22 1.20 s before its end. Now,
+// after the work, the night is stepped on until no line is being said or is set off and the bought thing's own
+// one-shots (its release) have run out, then the room's tail and the turn under a voice are given their time
+// (mix.roomReverbSeconds + TUNING.duckSeconds), then the second is made whole. The wait is PHASE7_TAIL_MOST_SECONDS
+// at the most; a line still being said at the take's end is a fault, and no line is waited for that is not yet set off.
+//
 // Sequence inside one seated night (hand.whole):
 //   1. Pre-ante real-hand Gag 1: a hand takes the room's lighter, flicks it (lighter.flick), puts it down.
 //   2. Pre-ante real-hand Gag 2: the right hand closes in the bowl of peanuts, has one out of it and eats it
@@ -61,6 +69,8 @@ const DISTURBING = [
 
 export const PHASE7_MIN_SECONDS = 120;
 export const PHASE7_MAX_SECONDS = 240;
+/** B8667: the most the take waits, after the item's work, for the talk and the item's release to end. */
+export const PHASE7_TAIL_MOST_SECONDS = 20;
 export const PHASE7_REQUIRED_GAGS = ["lighter.flick", "peanut.eat", "use.extinguisher.blast.sal"];
 /** The extinguisher's work: the hand, the man, and the index finger's closings as [ticks after the settle, ticks closed] (as tools/phase6takes.mjs, extinguisher-sal). */
 export const PHASE7_ITEM_WORK = { hand: "right", man: "Sal", closings: [[0, 12], [32, 75]] };
@@ -253,6 +263,8 @@ export const phase7FaultsOf = (m) => {
   if (m.lines < 20) out.push(`only ${m.lines} banter lines said (expected >= 20)`);
   // B8650: the page's night, every line with a voice file as long as that file
   out.push(...lineTimingFaultsOf(m.lineTiming));
+  // B8667: no line is cut by the take's end
+  for (const c of m.end?.cut ?? []) out.push(`${c.id} is still being said at the take's end: it ends at take tick ${c.endsTick} and the take has ${m.ticks} ticks (the take waited ${m.end.waitedTicks} of its most ${m.end.mostTicks} ticks)`);
 
   // Length & sound
   if (m.seconds < PHASE7_MIN_SECONDS || m.seconds > PHASE7_MAX_SECONDS) {
@@ -284,6 +296,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   const { mouthOf } = await fromSrc("scenes/table", "peanut.ts");
   const { readTheList, silentLengths } = await fromSrc("sound/testing", "listread.ts");
   const { sound } = await fromSrc("sound", "index.ts");
+  const { TUNING: SOUND_TUNING } = await fromSrc("sound", "tuning.ts");
   const hw = await handwork({ lean });
   const meter = hw.meter();
   // B8650: before startNight, as the page before a night in a capture. Read once a process, it stays read.
@@ -539,9 +552,45 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   // Ensure take reaches at least PHASE7_MIN_SECONDS (120s) cleanly with a tail for reactions/audio decay.
   const minTicks = PHASE7_MIN_SECONDS * hz;
   if (!stopBeforeHand && t < minTicks) stepHeld(minTicks - t);
+  // B8667: the end by itself. What still sounds, in take ticks: the lines being said or set off (the world's own
+  // ends, which are their files' with the list read) and the bought thing's own one-shots by their files' lengths
+  // on the sound's list (the release: ext.end). Loops, beds, the radio and the room's small sounds are not waited for.
+  const listed = list ? await sound.prepareList() : null; // the list already read: the same one, no second fetch
+  const fileTicksOf = (r) => {
+    const pieces = listed?.items?.[r.id]?.pieces;
+    if (!pieces?.length) {
+      if (listed) throw new Error(`The sound's list has no piece of ${r.id}: the take cannot tell when it runs out.`);
+      return 0;
+    }
+    const piece = pieces[((r.take % pieces.length) + pieces.length) % pieces.length];
+    return Math.ceil((piece.seconds / Math.max(r.rate, 1e-6)) * hz);
+  };
+  const itemName = world.shop.bought.length ? world.shop.bought[world.shop.bought.length - 1].item : null;
+  const soundingUntil = () => {
+    let until = 0;
+    for (const l of [...world.talk.speaking, ...world.talk.coming]) until = Math.max(until, (l.cutTick ?? l.endTick) - night.startTick);
+    if (itemName !== null) for (const r of world.sound.events) if (r.source === itemName && r.action === "play" && !r.loop) until = Math.max(until, r.tick - night.startTick + fileTicksOf(r));
+    return until;
+  };
+  const end = { tailTicks: Math.ceil((config.mix.roomReverbSeconds + SOUND_TUNING.duckSeconds) * hz), mostTicks: PHASE7_TAIL_MOST_SECONDS * hz, waitedTicks: 0, lastLine: null, lastSoundingTick: null, cut: [] };
+  if (!stopBeforeHand) {
+    const from = t;
+    // the latest end seen so far: a line that has ended is no longer among those being said, and its tail is still owed
+    let until = soundingUntil();
+    while (t - from < end.mostTicks && t < until + end.tailTicks) {
+      stepHeld(1);
+      until = Math.max(until, soundingUntil());
+    }
+    end.waitedTicks = t - from;
+  }
   // Round up to whole seconds so clip.mjs frame division is always clean.
   const rem = t % hz;
   if (rem !== 0) stepHeld(hz - rem);
+  // the last of what was waited for: the item's one-shots still counted, and every line started in the take
+  const lastLine = startedLines.reduce((a, l) => (a === null || l.tick + l.worldTicks > a.tick + a.worldTicks ? l : a), null);
+  end.lastLine = lastLine ? { id: lastLine.id, endsTick: lastLine.tick + lastLine.worldTicks } : null;
+  end.lastSoundingTick = Math.max(soundingUntil(), end.lastLine ? end.lastLine.endsTick : 0);
+  end.cut = world.talk.speaking.filter((l) => (l.cutTick ?? l.endTick) - night.startTick > t).map((l) => ({ id: l.lineId, endsTick: (l.cutTick ?? l.endTick) - night.startTick }));
   hw.restore();
   item.ledMostM = +meter.reach.ownMostM.toFixed(4);
 
@@ -598,6 +647,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     reach: { ...meter.measures(), pokerLeanBy: !lean ? "nobody" : hw.scriptLeans ? "the game's own script" : "the tool, by the game's rule" },
     lines: world.talk.said - saidBefore,
     lineTiming: lineTimingOf(startedLines, (id) => sound.lineSeconds(id), hz, listRead),
+    end,
     pressesGiven: 0,
     playGagCalls: 0,
     refusedPresses: set.shop.refusedPresses().length,
@@ -649,7 +699,7 @@ export const run = async (argv) => {
   console.log(
     `${status} phase7.wholehand (s${seed}): ${m.seconds}s (${m.ticks} ticks), handEnd=${(m.handEndedAt / m.tickHz).toFixed(1)}s, ` +
       `poker[ante=${m.poker.antePaid},deal=${m.poker.dealDone},rounds=${m.poker.bettingRounds},moves=${m.poker.moves},swap=${m.poker.cardsSwapped},show=${m.poker.handShown},pot=${m.poker.potPushed}], ` +
-      `handMoves=${m.handSliceChanges}, lines=${m.lines} (${m.lineTiming.timed}: ${m.lineTiming.fromFiles} of ${m.lineTiming.rows} started last their files' lengths, ${m.lineTiming.noFile.length} with no file), presses=0, gags=[${m.events.join(", ")}], Sal.frostUntil=${m.salFrostUntil}, ${sc}, ` +
+      `handMoves=${m.handSliceChanges}, lines=${m.lines} (${m.lineTiming.timed}: ${m.lineTiming.fromFiles} of ${m.lineTiming.rows} started last their files' lengths, ${m.lineTiming.noFile.length} with no file; the last sound waited for ends at tick ${m.end.lastSoundingTick}${m.end.lastLine ? ` (the last line ${m.end.lastLine.id} at ${m.end.lastLine.endsTick})` : ""}, the take waited ${m.end.waitedTicks} ticks for it, ${m.end.cut.length} cut by the end), presses=0, gags=[${m.events.join(", ")}], Sal.frostUntil=${m.salFrostUntil}, ${sc}, ` +
       `reach of the arm ${m.reach.armM} m: left ${m.reach.left.mostM} m (tick ${m.reach.left.tick}), right ${m.reach.right.mostM} m (tick ${m.reach.right.tick}), ticks past it ${m.reach.left.ticksPastArm} and ${m.reach.right.ticksPastArm}, lean ${m.reach.lean ? `${m.reach.eyesMovedM} m at the most` : "off"}, the poker hand's lean by ${m.reach.pokerLeanBy}, ` +
       `peanut eaten at tick ${m.gags.peanut?.eatenTick ?? "never"}, extinguisher: wrist turn ${m.item.turnDeg ?? "?"} degrees, ${m.item.lowestByShapeMm ?? "?"} mm over the felt at its lowest, ${m.item.notHeldTicks} ticks not held, ` +
       `elapsed=${m.elapsedSec}s, rss=${m.rssMb}MB` +
