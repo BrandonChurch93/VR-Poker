@@ -1,7 +1,6 @@
 // Controllers: a grip pose, a trigger and a squeeze, read into the Inputs of a tick.
 // The trigger is the pinch (thumb and index); the squeeze curls the other three fingers. `holds` is
 // left out: the hands system decides what is held from the fingers, as for tracked hands.
-import { standIn } from "../../core/parts";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Vec3, World } from "../../core/world";
 import { clamp01, qSafe, toRoom } from "../math";
 
@@ -38,7 +37,6 @@ export interface ControllersFrame {
   right: ControllerState;
 }
 export const controllerHands = (read: (tick: number, world: Readonly<World>) => ControllersFrame, first: Inputs): InputSource => {
-  standIn("hands.controllers");
   let last = first;
   return {
     name: "controllers",

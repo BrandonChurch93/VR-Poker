@@ -9,7 +9,7 @@
     { "do": "look", "input": "Drag on empty space", "says": "Looks around from the seat." }
   ],
   "keys": [
-    { "do": "switch", "codes": ["Tab", "KeyQ"], "label": "Tab or Q", "says": "Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down." },
+    { "do": "switch", "codes": ["Tab", "KeyQ"], "label": "Tab or Q", "says": "Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. To buy: take the house card, press F so it faces you, press Tab and let go; then click a price with the other hand." },
     { "do": "knock", "codes": ["Space", "KeyK"], "label": "Space or K", "says": "Knocks on the felt with a free hand: check, or keep all five." },
     { "do": "turn", "codes": ["KeyF"], "label": "F", "says": "Turns what the hand holds, as Shift and wheel does. To show your hand at the end: take your cards and press F twice, so they face the men." },
     { "do": "lift", "codes": ["ArrowUp"], "label": "Up arrow", "says": "Lifts what the hand holds, as the wheel does." },

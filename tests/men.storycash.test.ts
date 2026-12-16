@@ -14,6 +14,9 @@ import { tablePort } from "../src/hands/table-port";
 import { holdPointOf } from "../src/scenes/table/cards";
 import { cashCaughtOf, cashSpendOf, cashWhatOf, keepThrownCash, thrownCashOf } from "../src/scenes/table/cashkept";
 import { moneyOf, potOf, stacksWorth } from "../src/scenes/table/money";
+import { halfOf } from "../src/scenes/table/things";
+import { CASH_ARM, cashPoseAt, cashPoseId } from "../src/scenes/men/cashplay";
+import { guardBones } from "./helpers/guardbones";
 
 const clock = clockNumbers(config);
 const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
@@ -21,6 +24,8 @@ const STACK = "stack.You.14";
 /** Ticks played after the throw is asked. MEASURED: hit 60 to 90 ticks after; the line C10.05 70 ticks after the hit. */
 const PLAYED = 900;
 /** The table's own bound for a thing's way back (shop.returnSeconds), in ticks. */
+/** Ticks a puppet step, as the men's line poses count. */
+const K = Math.round(clock.tickHz / clock.puppetStepHz);
 const BACK_BY = Math.round(config.shop.returnSeconds * clock.tickHz);
 type Of<K extends GameEvent["kind"]> = Extract<GameEvent, { kind: K }>;
 
@@ -35,6 +40,7 @@ const sum = (list: Thing[]) => list.reduce((a, t) => a + stacksWorth(t), 0);
 const tableOf = (world: World) => ({ seats: SEATS.map((s) => sum(moneyOf(world.things, s))), pot: sum(potOf(world.things)) });
 const gameOf = (world: World) => ({ seats: SEATS.map((s) => world.game.view!.seats[s].stacks), pot: world.game.view!.potStacks });
 
+const bones = guardBones("C10.05", K);
 const thrown = (() => {
   const { n, world, hands } = night();
   n.engine.step(30);
@@ -52,6 +58,8 @@ const thrown = (() => {
   const way: { at: number; owner: string | null; where: string; p: number[]; path: boolean }[] = [];
   const caught: { at: number; since: number; leaves: number; lands: number }[] = [];
   // The table shows what the game said on its next step (the table steps before the game): one tick after the spend.
+  const arm: { at: number; share: number; pad: number[]; along: number[]; step: number; id: string; top: number[] }[] = [];
+  const others: number[] = [];
   let atSpend: { table: ReturnType<typeof tableOf>; game: ReturnType<typeof gameOf> } | null = null;
   for (let i = 0; i < PLAYED; i++) {
     n.engine.step(1);
@@ -66,11 +74,15 @@ const thrown = (() => {
     for (const l of world.talk.started) lines.push({ at, id: l.lineId, speaker: l.speaker });
     const t = world.things.list.find((x) => x.id === STACK)!;
     way.push({ at, owner: t.owner, where: String(t.where), p: [...t.p], path: t.data.path === true });
+    const pose = cashPoseAt(world, "Vince", world.tick, K);
+    bones.step(world, pose);
+    if (pose) arm.push({ at, share: pose.R.share, pad: [...pose.R.at], along: [...pose.R.along], step: pose.step, id: pose.id, top: [t.p[0], t.p[1] + halfOf(t), t.p[2]] });
+    if (cashPoseAt(world, "Sal", world.tick, K) || cashPoseAt(world, "Donnie", world.tick, K)) others.push(at);
     const c = cashCaughtOf(world.things, "Vince", world.tick);
     if (c && c.id === STACK) caught.push({ at, since: c.since - from, leaves: c.leaves - from, lands: c.lands - from });
   }
   const events = n.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => e.event);
-  return { world, before, spends, refused, vincePaid, rows, lines, way, caught, atSpend, events, end: { table: tableOf(world), game: gameOf(world) }, stack: world.things.list.find((x) => x.id === STACK)! };
+  return { world, before, spends, refused, vincePaid, arm, others, rows, lines, way, caught, atSpend, events, end: { table: tableOf(world), game: gameOf(world) }, stack: world.things.list.find((x) => x.id === STACK)! };
 })();
 
 describe("C10.05: a stack of the player's thrown at Vince by the hands", () => {
@@ -120,7 +132,7 @@ describe("C10.05: a stack of the player's thrown at Vince by the hands", () => {
     expect(c.leaves).toBeGreaterThan(c.since);
     expect(c.lands - c.since).toBeLessThanOrEqual(BACK_BY + 1);
     // It is never the player's again and never on the floor. It is Vince's until the game next takes money of his
-    // for the middle: MEASURED in this night his next ante takes the caught stack from his hand (the top of his money).
+    // for the middle. The ante must not pull it from his raised hand.
     const left = thrown.way.find((w) => w.at >= spendAt && w.owner !== "Vince");
     const paid = thrown.vincePaid[0];
     console.log(`MEASURED: the stack stops being Vince's ${left ? `+${left.at} (owner ${left.owner})` : "never"}; the game takes money of Vince's for the middle first +${paid?.at} (${paid?.kind}); the men's reading of the catch runs +${thrown.caught[0]?.at} to +${thrown.caught[thrown.caught.length - 1]?.at}`);
@@ -151,6 +163,59 @@ describe("C10.05: a stack of the player's thrown at Vince by the hands", () => {
   });
 });
 
+describe("C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's right index pad is for the stack he caught", () => {
+  test("no arm before the stack is his; from that tick the hand comes onto the stack's top within the in steps and stays on it while the stack waits in his hand", () => {
+    const spendAt = thrown.spends[0].at + 1;
+    const first = thrown.arm[0];
+    const full = thrown.arm.filter((a) => a.share === 1);
+    const off = Math.max(...full.map((a) => Math.hypot(a.pad[0] - a.top[0], a.pad[1] - a.top[1], a.pad[2] - a.top[2])));
+    console.log(`MEASURED the arm: first pose +${first?.at} (the table shows the spend +${spendAt}), share ${first?.share.toFixed(3)}; share 1 from +${full[0]?.at} to +${full[full.length - 1]?.at}; the pad's greatest distance from the stack's top at share 1: ${(off * 1000).toFixed(2)} mm; last pose +${thrown.arm[thrown.arm.length - 1]?.at}; id ${first?.id}; the pad at ${first?.pad.map((v) => v.toFixed(3)).join("/")}, along ${first?.along.map((v) => v.toFixed(2)).join("/")}`);
+    expect(first, "a pose").toBeDefined();
+    expect(first.at).toBe(spendAt);
+    expect(first.id).toBe(cashPoseId("Vince"));
+    expect(first.id).toBe("C10.05");
+    expect(full[0].at - spendAt).toBeLessThanOrEqual(CASH_ARM.inSteps * K);
+    expect(off).toBeLessThan(0.001);
+    // The finger's way is a unit direction, toward the table and down.
+    for (const a of thrown.arm) expect(Math.abs(Math.hypot(a.along[0], a.along[1], a.along[2]) - 1), `+${a.at}`).toBeLessThan(1e-9);
+    expect(first.along[0]).toBeGreaterThan(0);
+    expect(first.along[1]).toBeLessThan(0);
+  });
+
+  test("it lets go on the tick the stack leaves his hand, does not go with the stack, and is back within the out steps; the share never rises again and no pose is given after", () => {
+    const leftAt = thrown.way.find((w) => w.at > thrown.spends[0].at && (w.owner !== "Vince" || Math.hypot(w.p[0] - holdPointOf("Vince")[0], w.p[2] - holdPointOf("Vince")[2]) > 0.001))!;
+    const last = thrown.arm[thrown.arm.length - 1];
+    const firstLess = thrown.arm.find((a, i) => i > 0 && thrown.arm[i - 1].share === 1 && a.share < 1)!;
+    const hold = holdPointOf("Vince");
+    console.log(`MEASURED the arm lets go: the stack leaves his hold point +${leftAt.at}; the share falls from +${firstLess.at}; the last pose +${last.at}; out steps ${CASH_ARM.outSteps} of ${K} ticks`);
+    expect(Math.abs(firstLess.at - leftAt.at)).toBeLessThanOrEqual(K);
+    expect(last.at - firstLess.at).toBeLessThanOrEqual(CASH_ARM.outSteps * K);
+    // Ticks in a row from the first pose to the last: no hole, and none after.
+    expect(thrown.arm.length).toBe(last.at - thrown.arm[0].at + 1);
+    let fell = false;
+    for (let i = 1; i < thrown.arm.length; i++) {
+      const d = thrown.arm[i].share - thrown.arm[i - 1].share;
+      if (d < 0) fell = true;
+      if (fell) expect(d, `+${thrown.arm[i].at}`).toBeLessThanOrEqual(0);
+      // No jump of the share in a tick larger than one step of either ramp.
+      expect(Math.abs(d), `+${thrown.arm[i].at}`).toBeLessThanOrEqual(0.5);
+    }
+    // After it let go the pad's place is over his hold point, not on the way of the stack.
+    for (const a of thrown.arm) if (a.at >= firstLess.at) expect(Math.hypot(a.pad[0] - hold[0], a.pad[2] - hold[2]), `+${a.at}`).toBeLessThan(0.001);
+  });
+
+  test("no arm for a man who caught nothing, none with no things, and the same world and tick give the same pose", () => {
+    expect(thrown.others).toEqual([]);
+    expect(cashPoseAt({}, "Vince", 100, K)).toBeNull();
+    expect(cashPoseAt(thrown.world, "Vince", thrown.world.tick, 0)).toBeNull();
+    const w = thrown.world;
+    const kept = w.things.list.find((t) => t.id === STACK)!;
+    const at = Number(kept.data.keptTick) + 2 * K;
+    expect(cashPoseAt(w, "Vince", at, K)).toEqual(cashPoseAt(w, "Vince", at, K));
+    expect(cashPoseAt(w, "Vince", Number(kept.data.keptTick) - 1, K)).toBeNull();
+  });
+});
+
 describe("the bridge's two halves alone (no flight played)", () => {
   const fresh = () => {
     const { n, world } = night();
@@ -169,9 +234,9 @@ describe("the bridge's two halves alone (no flight played)", () => {
     expect(cashSpendOf(world, cash(STACK), [{ stacks: 1, to: "Vince", what: cashWhatOf(STACK) }])).toBeNull();
     const broke = { ...world, game: { ...world.game, view: { ...world.game.view!, seats: { ...world.game.view!.seats, You: { ...world.game.view!.seats.You, stacks: 0 } } } } } as unknown as World;
     expect(cashSpendOf(broke, cash(STACK))).toBeNull();
-    // A roll is its legal worth in stacks (game.rollValue / game.stackValue).
+    // A roll is its legal worth in stacks (game.rollValue / game.stackValue), handed over as ONE WHOLE ROLL (the lead's B8263, Dec 16, 2026).
     const roll = world.things.list.find((t) => t.kind === "roll" && t.owner === "You");
-    if (roll) expect(cashSpendOf(world, cash(roll.id))).toEqual({ stacks: config.game.rollValue / config.game.stackValue, to: "Vince", what: cashWhatOf(roll.id) });
+    if (roll) expect(cashSpendOf(world, cash(roll.id))).toEqual({ stacks: config.game.rollValue / config.game.stackValue, to: "Vince", what: cashWhatOf(roll.id), rolls: 1 });
     console.log(`MEASURED: the player's roll in this night: ${roll ? roll.id : "none"}`);
   });
 
@@ -184,25 +249,42 @@ describe("the bridge's two halves alone (no flight played)", () => {
     expect(JSON.stringify(tableOf(world))).toBe(was);
   });
 
-  test("a roll's worth, the table's half given the game's word by hand: the roll stays the player's, that many loose stacks of his go to the man's piles, the pot is not touched", () => {
+  // THE RULE CHANGED HERE BY THE LEAD'S B8263 (Dec 16, 2026: "Money thrown to a man is explicitly his"): this row read
+  // "the roll stays the player's, that many loose stacks of his go to the man's piles". The roll itself is the man's now.
+  test("a roll's worth, the table's half given the game's word by hand: the roll itself is the man's, in his hand, no loose stack of the player's moves, the pot is not touched", () => {
     const world = fresh();
     const roll = world.things.list.find((t) => t.kind === "roll" && t.owner === "You");
     expect(roll, "the player has a roll in this night").toBeDefined();
     const worth = stacksWorth(roll!);
     const was = tableOf(world);
+    const loose = world.things.list.filter((t) => t.kind === "stack" && t.owner === "You").map((t) => t.id).join();
     const kept = keepThrownCash(world.things, { to: "Donnie", stacks: worth, what: cashWhatOf(roll!.id) }, world.tick, clock);
     const now = tableOf(world);
-    console.log(`MEASURED a roll's worth (${worth}) to Donnie, the table's half alone: slid ${kept.slid.join(", ")}; the table before ${was.seats} + ${was.pot}, after ${now.seats} + ${now.pot}`);
-    expect(kept.caught).toBeNull();
-    expect(kept.slid.length).toBe(worth);
-    expect(roll!.owner).toBe("You");
+    console.log(`MEASURED a roll's worth (${worth}) to Donnie, the table's half alone: caught ${kept.caught}, slid ${kept.slid.length}; the table before ${was.seats} + ${was.pot}, after ${now.seats} + ${now.pot}`);
+    expect(kept.caught).toBe(roll!.id);
+    expect(kept.slid.length).toBe(0);
+    expect(roll!.owner).toBe("Donnie");
+    expect(world.things.list.filter((t) => t.kind === "stack" && t.owner === "You").map((t) => t.id).join()).toBe(loose);
+    expect(cashCaughtOf(world.things, "Donnie", world.tick)?.id).toBe(roll!.id);
     expect(now.seats[0]).toBe(was.seats[0] - worth);
     expect(now.seats[3]).toBe(was.seats[3] + worth);
     expect(now.pot).toBe(was.pot);
+    // A worth that is not the roll's is not the whole roll handed over: the roll is left as it is.
+    const other = fresh();
+    const roll2 = other.things.list.find((t) => t.kind === "roll" && t.owner === "You")!;
+    keepThrownCash(other.things, { to: "Donnie", stacks: 1, what: cashWhatOf(roll2.id) }, other.tick, clock);
+    expect(roll2.owner).toBe("You");
   });
 
-  test.todo("the caught stack lying at rest in Vince's own pile, played by the hands: in this night his ante takes it from his hand first (MEASURED above); whether a caught stack may be anted before it lands is the first table's and the lead's to say");
-  test.todo("a ROLL thrown at a man, played by the hands: not played here (MEASURED by the shop, Dec 15: the scripted toss of roll.You.0 is set back where it stood and hits no one); the game's breaking of rolls for the spend is the game's own and is not read on the table here");
-  test.todo("the LAST stack thrown: the game's own rule for money that runs out by spending (playerSpends: all in, or the keys) is not played here by hands");
-  test.todo("C10.05, the arm: no arm of Vince's goes to the stack (the men's base move \"lean in\" plays); cashCaughtOf gives the stack, the tick it is in his hand, the tick it leaves and the tick it lands, for the lead's hook after handAnswer");
+  test("the thrown stack is at rest in Vince's pile before the next ante; his hand has already let go", () => {
+    const caught = thrown.caught[0];
+    const paid = thrown.vincePaid[0];
+    const rest = thrown.way.find(w => w.at >= caught.lands && !w.path && w.where === "table" && w.owner === "Vince");
+    expect(rest).toBeDefined();
+    expect(paid.kind).toBe("ante_paid");
+    expect(rest!.at).toBeLessThan(paid.at);
+    expect(thrown.arm.at(-1)!.at).toBeLessThan(paid.at);
+  });
+  // Last stack and roll, including the all-in, are played by hands in storylast and storyroll.
+  bones.check();
 });

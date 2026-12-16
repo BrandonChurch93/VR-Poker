@@ -8,7 +8,8 @@ import type { ManState, Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
 import type { FaceWorld } from "../../faces/types";
 import type { BallBack, BallHeld } from "../../shop/ballback";
-import type { StuckDart } from "../../shop/stuck";
+import type { DartHeld, StuckDart } from "../../shop/stuck";
+import { COINS } from "../../shop/coins";
 import { headDrawnAt as salAt } from "../sal/built/headdrawn";
 import { headDrawnAt as vinceAt } from "../vince/built/headdrawn";
 import { headDrawnAt as donnieAt } from "../donnie/built/headdrawn";
@@ -16,16 +17,19 @@ import { LINE, TABLE } from "../table/layout";
 import { potOf } from "../table/money";
 import { PEANUT_REPLY, peanutMeet } from "../table/peanut";
 import { gestureAt, gestureFree, handFree, stroke } from "./gesture";
+import { cashPoseAt } from "./cashplay";
+import { guardPoseAt, GUARD_LINES } from "./guardplay";
 import { REACH, solveArm } from "./reach";
 
 type BodyWorld = FaceWorld & Partial<Pick<World, "things" | "hands" | "shop" | "room">>;
 type Hand = "R" | "L";
 type ShopPlaces = {
+  dartHeld?: readonly DartHeld[];
   ballHeld?: readonly BallHeld[];
   back?: readonly BallBack[];
   stuck?: readonly StuckDart[];
 };
-type Place = { at: Vec3; along: Vec3; share: number; lift?: number };
+export type Place = { at: Vec3; along: Vec3; share: number; lift?: number };
 export interface LinePose {
   id: string;
   step: number;
@@ -98,6 +102,26 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
     const contact: Vec3 = [p[0], p[1] + (low ? 0.016 : -0.011), p[2]];
     const along: Vec3 = low ? [0.82, -0.36, 0.35] : [0, 0.93, 0.38];
     return { id: man === "Vince" ? "G3.10" : "G3.08", step, R: place(contact, along, ease((step + 1) / 3)) };
+  }
+  if (man === "Donnie" && world.shop) {
+    const r = world.shop.coinReach;
+    const took = world.shop.coinsTaken?.at(-1);
+    const at = r?.at ?? took?.at;
+    if (at && roomPoint(at)) {
+      const since = r?.since ?? (took!.tick - 1);
+      const step = Math.floor((tick - since) / k);
+      const share = r ? stroke(step * k / COINS.approachTicks) : 1 - stroke(step * k / COINS.recoverTicks);
+      if (step >= 0 && share > 0)
+        return { id: "G3.12", step, R: place([at[0], at[1] + 0.003, at[2]], [-0.92, -0.35, 0.16], share, 0.05) };
+    }
+  }
+  if (man === "Vince") {
+    const held = shop.dartHeld?.find(h => h.man === "Vince" && h.since <= tick);
+    if (held && roomPoint(held.from) && held.throwTick !== undefined && tick < held.throwTick) {
+      const step = Math.floor((tick - held.since) / k);
+      return { id: "G3.05", step, R: place(held.from, [0.4, 0.8, -0.35],
+        stroke((step + 1) * k / (held.throwTick - held.since)), 0.015) };
+    }
   }
   if (man === "Vince" && shop.stuck) {
     for (let j = shop.stuck.length - 1; j >= 0; --j) {
@@ -190,7 +214,16 @@ export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: numbe
   if (!gestureFree(s, tick)) return null;
   // A held object is the target for this very same answer (not a second
   // gesture). An unrelated flinch, guard or duck always takes precedence.
-  if (answering && !String(s.args?.[0]).startsWith("use.ball.catch.")) return null;
+  const event = answering ? String(s.args?.[0]) : "";
+  if (!answering || event === "hands.cash." + man.toLowerCase()) {
+    const stack = cashPoseAt(world, man, tick, k);
+    if (stack) return stack;
+  }
+  if (!answering || event === "hands.grab.cards.vince" || event === "hands.grab.money.vince") {
+    const guard = guardPoseAt(world, man, tick, k);
+    if (guard && (!answering || guard.id === (event === "hands.grab.cards.vince" ? GUARD_LINES.cards : GUARD_LINES.money))) return guard;
+  }
+  if (answering && event !== "use.ball.catch." + man.toLowerCase()) return null;
   const object = following(world, man, tick, k);
   if (object || answering) return object;
   if (man === "Donnie") {
@@ -205,7 +238,7 @@ const bone = (root: THREE.Object3D, name: string) => {
   root.traverse(o => { if (!found && (o as THREE.Bone).isBone && o.name === name) found = o; });
   return found;
 };
-function arm(root: THREE.Object3D, side: Hand) {
+export function arm(root: THREE.Object3D, side: Hand) {
   const shoulder = bone(root, "upper_arm_" + side), elbow = bone(root, "forearm_" + side);
   const wrist = bone(root, "hand_" + side), pad = bone(root, "index_3_" + side);
   if (!shoulder || !elbow || !wrist || !pad) return null;
@@ -238,7 +271,7 @@ function arm(root: THREE.Object3D, side: Hand) {
     collar.quaternion.copy(parent.invert()).multiply(swing).multiply(initial);
     collar.updateMatrixWorld(true);
   }
-  return (p: Place) => {
+  return (p: Place, moveTrunk?: () => void) => {
     wrist.getWorldPosition(start);
     pad.getWorldPosition(span).sub(start);
     if (span.lengthSq() < 1e-8) return;
@@ -251,6 +284,9 @@ function arm(root: THREE.Object3D, side: Hand) {
     q.slerp(swing.multiply(q), p.share);
     start.lerp(at, p.share);
     start.y += (p.lift ?? 0) * 4 * p.share * (1 - p.share);
+    // Interpolate from his original wrist, not one carried by a moving
+    // shoulder. The trunk and collar close only the gap still outstanding.
+    moveTrunk?.();
     followCollar(start);
     solveArm(shoulder, elbow, wrist, start, q);
   };

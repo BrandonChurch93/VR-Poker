@@ -30,6 +30,17 @@ export const copy = {
     /** The browser cannot decode the game's sound in either shipped set (kit/addenda/005). */
     noSound: "This browser cannot play the game's sound, and the game is made for a current Chrome or Edge at a desktop and for the browser of a Meta Quest headset.",
     over: "Good night. The chair is still warm if you want another go.",
+    /**
+     * Inside another site's frame that is not allowed the headset's feature (src/ui/page/ownpage.ts; the lead's
+     * asks of Dec 16, 2026). On a host that serves the game only inside this page: this sentence, and no link.
+     */
+    headsetNotHere: "Immersive mode is not available inside this page. The game plays here with a mouse and keyboard.",
+    /** On any other host: the link to the game's own address, and the words after a press on it. */
+    ownPage: "Open as its own page",
+    ownPageAddressName: "The game's address",
+    ownPageHeadset: "In a headset: this page sits inside another site, and a headset cannot enter from here. Press Open as its own page, then Sit down there.",
+    ownPageOpened: "The game opened in a new tab. With the headset on, press Sit down there. If that tab shows no game, copy this address into the browser's address bar.",
+    ownPageFailed: "The browser opened nothing. Press and hold Open as its own page and choose to open it in a new tab, or copy this address into the browser's address bar.",
   },
 
   howTo: {
@@ -48,7 +59,10 @@ export const copy = {
     helpTitle: "Help at the table",
     help: "Press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.",
     headsetTitle: "In a headset",
-    headset: "Sit down, then use your own hands or the controllers. The table comes to your reach.",
+    headset: "Sit down, then use your hands or the controllers. To buy something, hold the house card in one hand and touch the price with the other.",
+    /** One of these two is added under it, only where the page sits inside a frame that is not allowed the headset's feature. */
+    headsetNotHere: "This page is shown inside another site, which does not let a headset in: immersive mode is not available inside this page.",
+    headsetFramed: "This page is shown inside another site, which does not let a headset in. Press Open as its own page under Sit down, and sit down in the tab that opens. If nothing opens, press and hold that link and choose to open it in a new tab, or copy the address shown under it. If the game does not come up there either, this address serves the game only inside the other site, and a headset cannot enter from it.",
     mouseTitle: "At a desktop: mouse hands",
     mouseIntro: "The mouse aims a hand at what it points to.",
     /**

@@ -565,7 +565,7 @@ export type WorkedUse = ItemUseAction & { readonly thing?: string };
  * the tick's inputs; writes `mem` alone. `c` is the config of the engine the uses go to (left out: the default):
  * the rocket's flight is as many ticks long as that engine makes it (the lead's B6063 (5)).
  */
-export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory, c?: ShowcaseConfig): WorkedUse[] => {
+export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory, c?: ShowcaseConfig, orders?: Map<WorkedUse, string>): WorkedUse[] => {
   const out: WorkedUse[] = [];
   const placeOf = (side: HandSide, thing: Thing): Vec3 => {
     const held = world.hands?.more?.[side]?.thing?.p;
@@ -627,6 +627,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const came = man !== null && mem.at.get(id) !== man;
     const far = heldBy(other(side));
     const inFlame = far !== null && far.kind === "lighter" && world.shop?.lighterLit === true && dist(here, placeOf(other(side), far)) <= FLAME_REACH_M;
+    const before = out.length;
     switch (thing.kind) {
       case "lighter":
         if (world.shop?.lighterLit === true) mem.litHeld = id;
@@ -718,6 +719,11 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         break;
       default:
         break;
+    }
+    // The very order the hand worked, even with several cans of one kind.
+    // Keep the actions themselves identical for scripts and recorded input.
+    if (orders && typeof thing.data?.bought === "string") {
+      for (let n = before; n < out.length; n++) orders.set(out[n]!, thing.data.bought);
     }
     mem.at.set(id, man);
   }

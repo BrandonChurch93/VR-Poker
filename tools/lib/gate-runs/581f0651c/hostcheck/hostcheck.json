@@ -1,0 +1,494 @@
+{
+  "made": "Dec 16, 2026, 12:01 AM MT",
+  "agent": "lead",
+  "commit": "581f0651c5+changes",
+  "code": {
+    "tools/hostcheck.mjs": "9020625a4f7aac135d436e7c72ab66714317e4dd7497cf600c94062710c0c90d",
+    "tools/lib/cli.mjs": "fd52153d0efd129196abd277b293598e9bded420839e83f0b5f01298b6156241"
+  },
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "hostcheck",
+  "pass": true,
+  "cleanBuild": true,
+  "dist": "dist",
+  "build": {
+    "ran": true,
+    "exit": 0,
+    "last": "Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings"
+  },
+  "budgets": {
+    "totalMb": 400,
+    "largestFileMb": 10,
+    "firstLoadMb": 25,
+    "note": "largestFileMb is the same number as repo.hostedFileMaxMb; the startup check fails if they differ. totalMb and firstLoadMb are the planner's starting numbers (Dec 1, 2026)."
+  },
+  "hostedFileMaxMb": 10,
+  "files": 3915,
+  "totalBytes": 283587341,
+  "largest": [
+    {
+      "file": "assets/men/vince-head.film.glb",
+      "bytes": 9989532
+    },
+    {
+      "file": "models/hands/left-hand.film.glb",
+      "bytes": 9103488
+    },
+    {
+      "file": "models/hands/right-hand.film.glb",
+      "bytes": 8702132
+    },
+    {
+      "file": "assets/men/donnie-head.film.glb",
+      "bytes": 7627712
+    },
+    {
+      "file": "packs/audio-5.97409e0f.bin",
+      "bytes": 7596035
+    },
+    {
+      "file": "packs/audio-2.c9dd28e8.bin",
+      "bytes": 7495918
+    }
+  ],
+  "firstLoad": {
+    "files": 4,
+    "bytes": 5273221,
+    "ready": true,
+    "why": "",
+    "until": "button",
+    "seconds": 0.625,
+    "list": [
+      {
+        "file": "index.html",
+        "bytes": 6092
+      },
+      {
+        "file": "sw.js",
+        "bytes": 4948
+      },
+      {
+        "file": "assets/index-B-uNUeXF.js",
+        "bytes": 5261932
+      },
+      {
+        "file": "lobby-still.json",
+        "bytes": 249
+      }
+    ]
+  },
+  "untilReady": {
+    "files": 52,
+    "bytes": 65380199,
+    "seconds": 9.15,
+    "ready": true,
+    "list": [
+      {
+        "file": "index.html",
+        "bytes": 6092
+      },
+      {
+        "file": "sw.js",
+        "bytes": 4948
+      },
+      {
+        "file": "assets/index-B-uNUeXF.js",
+        "bytes": 5261932
+      },
+      {
+        "file": "lobby-still.json",
+        "bytes": 249
+      },
+      {
+        "file": "lobby-still.png",
+        "bytes": 1638898
+      },
+      {
+        "file": "baked/manifest.json",
+        "bytes": 5794
+      },
+      {
+        "file": "models/hands/left-hand.rough.glb",
+        "bytes": 1826140
+      },
+      {
+        "file": "assets/men/vince-head.rough.glb",
+        "bytes": 3539896
+      },
+      {
+        "file": "models/hands/right-hand.rough.glb",
+        "bytes": 1783424
+      },
+      {
+        "file": "models/table/table.rough.glb",
+        "bytes": 1508532
+      },
+      {
+        "file": "models/table/table_props.rough.glb",
+        "bytes": 2355900
+      },
+      {
+        "file": "assets/men/sal-head.rough.glb",
+        "bytes": 3397200
+      },
+      {
+        "file": "assets/men/sal-body.rough.glb",
+        "bytes": 4391100
+      },
+      {
+        "file": "assets/men/donnie-head.rough.glb",
+        "bytes": 3406476
+      },
+      {
+        "file": "assets/men/vince-body.rough.glb",
+        "bytes": 1445796
+      },
+      {
+        "file": "assets/men/donnie-body.rough.glb",
+        "bytes": 1644264
+      },
+      {
+        "file": "models/room/room.rough.glb",
+        "bytes": 1064560
+      },
+      {
+        "file": "packs/manifest.json",
+        "bytes": 997
+      },
+      {
+        "file": "baked/layer.clay.512.webp",
+        "bytes": 557580
+      },
+      {
+        "file": "baked/layer.plaster.512.webp",
+        "bytes": 291012
+      },
+      {
+        "file": "baked/layer.wood.512.webp",
+        "bytes": 69816
+      },
+      {
+        "file": "baked/layer.steel.512.webp",
+        "bytes": 113312
+      },
+      {
+        "file": "baked/layer.leather.512.webp",
+        "bytes": 318406
+      },
+      {
+        "file": "baked/layer.satin.512.webp",
+        "bytes": 687258
+      },
+      {
+        "file": "baked/layer.knit.512.webp",
+        "bytes": 446050
+      },
+      {
+        "file": "baked/layer.denim.512.webp",
+        "bytes": 466266
+      },
+      {
+        "file": "baked/layer.floor.512.webp",
+        "bytes": 148602
+      },
+      {
+        "file": "baked/layer.wool.512.webp",
+        "bytes": 418916
+      },
+      {
+        "file": "baked/layer.backdrop.512.webp",
+        "bytes": 381750
+      },
+      {
+        "file": "baked/layer.plain.512.webp",
+        "bytes": 474766
+      },
+      {
+        "file": "baked/layer.smoke.512.webp",
+        "bytes": 253570
+      },
+      {
+        "file": "baked/dartboard.256.webp",
+        "bytes": 65234
+      },
+      {
+        "file": "baked/layer.enamel.512.webp",
+        "bytes": 482448
+      },
+      {
+        "file": "baked/backing.card_797x1104_c70_f2ead8.webp",
+        "bytes": 410786
+      },
+      {
+        "file": "baked/backing.card_684x947_c46_f2ead8.webp",
+        "bytes": 321654
+      },
+      {
+        "file": "baked/backing.card_797x1104_c70_b6aa92.webp",
+        "bytes": 394462
+      },
+      {
+        "file": "baked/backing.card_1007x1272_c70_f2eada.webp",
+        "bytes": 594996
+      },
+      {
+        "file": "baked/backing.soft_1551x401_c70_default.webp",
+        "bytes": 103192
+      },
+      {
+        "file": "packs/audio-index.e3d1d5c0.json",
+        "bytes": 46233
+      },
+      {
+        "file": "audio/manifest.json",
+        "bytes": 3722206
+      },
+      {
+        "file": "packs/audio-0.205a805e.bin",
+        "bytes": 1588398
+      },
+      {
+        "file": "models/room/room.rough.light.json",
+        "bytes": 1618
+      },
+      {
+        "file": "models/room/room.rough.light.png",
+        "bytes": 1884085
+      },
+      {
+        "file": "assets/Lekton-Bold-C1Wa-41i.ttf",
+        "bytes": 113684
+      },
+      {
+        "file": "assets/PermanentMarker-Regular-DnjE0ONq.ttf",
+        "bytes": 74632
+      },
+      {
+        "file": "packs/faces.627df442.json",
+        "bytes": 1885271
+      },
+      {
+        "file": "packs/audio-1.1c8dce0f.bin",
+        "bytes": 758584
+      },
+      {
+        "file": "packs/audio-2.c9dd28e8.bin",
+        "bytes": 7495918
+      },
+      {
+        "file": "packs/audio-3.560c7b1a.bin",
+        "bytes": 6362708
+      },
+      {
+        "file": "assets/ui/portrait-sal.png",
+        "bytes": 388219
+      },
+      {
+        "file": "assets/ui/portrait-vince.png",
+        "bytes": 382941
+      },
+      {
+        "file": "assets/ui/portrait-donnie.png",
+        "bytes": 393428
+      }
+    ]
+  },
+  "sound": {
+    "strict": true,
+    "manifest": "audio/manifest.json",
+    "shipped": true,
+    "warn": false,
+    "sets": [
+      {
+        "set": "first",
+        "dir": "opus",
+        "ext": "ogg",
+        "probe": "audio/opus/decode-test.ogg",
+        "probeThere": true
+      },
+      {
+        "set": "second",
+        "dir": "mp3",
+        "ext": "mp3",
+        "probe": "audio/mp3/decode-test.mp3",
+        "probeThere": true
+      }
+    ],
+    "named": 3162,
+    "missing": []
+  },
+  "credits": {
+    "read": "the text of the built JavaScript: every .js, .mjs and .html file of the build",
+    "music": 10,
+    "lines": [
+      {
+        "id": "radio.last_kiss_goodnight",
+        "title": "Last Kiss Goodnight",
+        "line": "\"Last Kiss Goodnight\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      },
+      {
+        "id": "radio.in_your_arms",
+        "title": "In Your Arms",
+        "line": "\"In Your Arms\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      },
+      {
+        "id": "radio.apero_hour",
+        "title": "Apero Hour",
+        "line": "\"Apero Hour\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      },
+      {
+        "id": "radio.niles_blues",
+        "title": "Nile's Blues",
+        "line": "\"Nile's Blues\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      },
+      {
+        "id": "tape.donnie",
+        "title": "Two Finger Johnny",
+        "line": "\"Two Finger Johnny\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      }
+    ],
+    "oldSentence": {
+      "words": "supplied by Brandon Church",
+      "files": []
+    }
+  },
+  "xrCheck": {
+    "feature": "xr-spatial-tracking",
+    "servedAsItsOwnPage": {
+      "href": "http://127.0.0.1:33025/",
+      "title": "VR Poker",
+      "top": true,
+      "feature": "allowed",
+      "xr": true,
+      "secure": true,
+      "canvas": true,
+      "game": true
+    },
+    "liveAddress": {
+      "asked": "https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg",
+      "httpStatus": 403,
+      "served": "not the game (a wall, a bot check or an error)",
+      "gameIsTopPage": null,
+      "result": "UNKNOWN (the game was not served to this browser)",
+      "frames": [
+        {
+          "href": "https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg",
+          "title": "Just a moment...",
+          "top": true,
+          "feature": "allowed",
+          "xr": true,
+          "secure": true,
+          "canvas": false,
+          "game": false
+        },
+        {
+          "href": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/mtzwl/0x4AAAAAAADnPIDROrmt1Wwj/light/fbE/new/normal?lang=auto",
+          "title": "Checking your Browser…",
+          "top": false,
+          "feature": "allowed",
+          "xr": true,
+          "secure": true,
+          "canvas": false,
+          "game": false
+        }
+      ]
+    }
+  },
+  "lines": [
+    {
+      "name": "a clean build",
+      "pass": true,
+      "detail": "dist/ deleted and built again with tools/build.mjs. Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings"
+    },
+    {
+      "name": "the site has files",
+      "pass": true,
+      "detail": "3915 files, index.html among them"
+    },
+    {
+      "name": "the whole site",
+      "pass": true,
+      "detail": "283.59 MB of budgets.site.totalMb 400 MB"
+    },
+    {
+      "name": "the largest file",
+      "pass": true,
+      "detail": "assets/men/vince-head.film.glb, 9.99 MB of budgets.site.largestFileMb 10 MB"
+    },
+    {
+      "name": "the two limits on one file are the same number",
+      "pass": true,
+      "detail": "budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10"
+    },
+    {
+      "name": "no shipped file over the hosted limit",
+      "pass": true,
+      "detail": "none over repo.hostedFileMaxMb 10 MB"
+    },
+    {
+      "name": "the first load",
+      "pass": true,
+      "detail": "4 files, 5.27 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.6 s)"
+    },
+    {
+      "name": "index.html asks only for relative paths",
+      "pass": true,
+      "detail": "every src and href is relative"
+    },
+    {
+      "name": "no outside call and no missing file",
+      "pass": true,
+      "detail": "52 files asked for, all from the site itself"
+    },
+    {
+      "name": "the headset permission xr-spatial-tracking, where the build is served as its own page",
+      "pass": true,
+      "detail": "allowed; the game is the top page; navigator.xr present; secure context true"
+    },
+    {
+      "name": "the sound that ships: the manifest, two sets, the start's decode file in each",
+      "pass": true,
+      "detail": "audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site"
+    },
+    {
+      "name": "the music's credit lines are in the build",
+      "pass": true,
+      "detail": "10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address"
+    },
+    {
+      "name": "no file of the build says \"supplied by Brandon Church\"",
+      "pass": true,
+      "detail": "1943 text files read, none holds the words"
+    },
+    {
+      "name": "the deploy settings leave the headset permission alone",
+      "pass": true,
+      "detail": "vercel.json sets no Permissions-Policy header"
+    }
+  ]
+}

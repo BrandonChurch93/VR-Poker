@@ -84,9 +84,11 @@ export interface TablePort {
   /**
    * What hangs in the room to be pulled (the lamp's chain): where its handle is now, how near a pinching wrist has
    * hold of it, how hard the pinch and how far down one pull is (the room's own numbers; the room reads the hand).
-   * Read only. A port that does not say: none.
+   * `pinchOff`: the pinch under which the room lets it go; `maxPullM`: the farthest the handle comes down;
+   * `heldBy`: the hand the room says has it now, or null. The hands show their own grip on it (system.ts, the chain
+   * in the hand). Read only. A port that does not say: none.
    */
-  pulls?(world: Readonly<World>): { id: string; p: Vec3; grabM: number; pinchOn: number; pullM: number }[];
+  pulls?(world: Readonly<World>): { id: string; p: Vec3; grabM: number; pinchOn: number; pullM: number; pinchOff: number; maxPullM: number; heldBy: HandSide | null }[];
   /** Everything a hand can grab, for a mouse that aims at what it points to. */
   all(world: Readonly<World>): ThingShape[];
   pastTheLine(world: Readonly<World>): PastTheLine;
@@ -110,6 +112,13 @@ export interface TablePort {
    * peanut at the grip point instead. A port that does not say: no thing has an opening.
    */
   openingAt?(world: Readonly<World>, wrist: Pose, side: HandSide): string | null;
+  /**
+   * THE PRINTED FACE A FINGERTIP PRESSES (the lead's B8224: the visitor reads the house card and picks a price while
+   * he holds it): the middle of the face as the shop has it, its turn (+y out of the print, +x across it), half its
+   * width (x) and half its length (z), and the hand that holds it. Null: no such face in the room, or it is in no
+   * hand. A port that does not say: nothing is pressed by a fingertip.
+   */
+  pressFace?(world: Readonly<World>): { p: Vec3; q: Quat; half: [number, number]; heldBy: HandSide } | null;
   /**
    * Where a held thing would come to rest if it were let go with its middle at `from`, at speed `v`, the table as
    * it lies this tick: the table's own way for a thing let go (its fall, its slide, what it meets), played ahead

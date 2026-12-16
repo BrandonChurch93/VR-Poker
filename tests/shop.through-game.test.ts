@@ -77,8 +77,8 @@ describe("the shop's events go through the game", () => {
       // Between the last system of the slot "moves" and the giver stands nothing but the game's other giver, by name.
       // RESTATED Dec 16, 2026 (was: nothing stands between, `giver` is the last move's place plus one): the lead's
       // fb58e58d put "game.activity" (src/core/activity.ts, the reader of the table's own results that gives to the
-      // game) in the slot "game" before the shop's giver. Any other system there is red; a tree without it is green.
-      expect(ordered.slice(Math.max(...moves) + 1, giver).map((sy) => sy.name).filter((name) => name !== "game.activity")).toEqual([]);
+      // game) in the slot "game" before the shop's giver. Check its exact place and multiplicity.
+      expect(ordered.slice(Math.max(...moves) + 1, giver).map(sy => sy.name)).toEqual(["game.activity"]);
     }
   });
 

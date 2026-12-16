@@ -236,13 +236,23 @@ export const PULL = {
    * the thumb's tip behind the card, and of those the least bend at the wrist.
    */
   riseDeg: { left: 40, right: 25 },
-  awayDeg: { left: 15, right: 25 },
+  awayDeg: { left: 15, right: 35 },
   rollDeg: { left: 35, right: 40 },
+  // (The right hand's awayDeg was 25 until Dec 16, 2026. Its middle finger now comes in, closes and draws the card
+  // out at the single card's own curl, on the card's back with the index (grips.ts, SINGLE_CARD_PINCH), and at 25
+  // its tip's ball stood 0.9 mm in a card of the fan; MEASURED over the fan of five at 35: 6.2 mm clear, the ring
+  // and the little finger 20.3 mm, and every rule of tests/hands.pull.test.ts for the pose kept.)
   /** The card is drawn out this far up its own length and this far back to the hand's own side, metres. */
   outM: 0.07,
   asideM: 0.07,
   /** The wrist is never higher than the card's top edge plus this, metres (the ruling's number). */
   wristOverTopMaxM: 0.06,
+  /**
+   * The index's curl as the hand comes in for the card: its tip is laid on the card's face inside the top edge. It
+   * was the single card's grip's own index curl until that grip was fit on the clay (grips.ts, SINGLE_CARD_PINCH,
+   * Dec 15, 2026); the reach is as it was and the fingers go to the grip's curls as the card is drawn out.
+   */
+  indexCurl: 0.64,
 } as const;
 export const pullPose = (side: HandSide, card: ThingShape): { pose: HandPose; closed: { pinch: number; curl: FiveFingers }; away: Vec3; at: Vec3; topY: number } => {
   const grip = gripFor(side, card);
@@ -266,13 +276,18 @@ export const pullPose = (side: HandSide, card: ThingShape): { pose: HandPose; cl
   // that is the next card's
   const at = add(card.p, scale(top, long - PULL.inFromTopM));
   // the index's tip, curled as the grip has it, lies on the card's face there
-  const indexTip = handPoints(side, { p: [0, 0, 0], q: [0, 0, 0, 1] }, grip.pinch, grip.curl).tips[1];
+  const loose = CARD_LOOSE[side].held;
+  // the middle finger: the left hand's is one of the loose three until the card is held; the right hand's, which
+  // meets the fan's stacked side, is at the grip's own curl from the reach in (it lies on the card's back with the
+  // index and never has to pass the fan's other cards to get there)
+  const middle = side === "left" ? { coming: CARD_LOOSE.left.coming, held: loose } : { coming: grip.curl[2], held: grip.curl[2] };
+  const indexTip = handPoints(side, { p: [0, 0, 0], q: [0, 0, 0, 1] }, grip.pinch, [grip.curl[0], PULL.indexCurl, loose, loose, loose]).tips[1];
   const corners = [1, -1].map((k) => add(card.p, add(scale(top, long), scale(wide, k * half)))[1]);
   return {
-    pose: { p: sub(add(at, scale(face, HAND.tipRadius + card.halfHeight)), rot(q, indexTip)), q, pinch: 0, curl: [CURLS.open[0], grip.curl[1], CARD_LOOSE[side].coming, CARD_LOOSE[side].coming, CARD_LOOSE[side].coming] },
+    pose: { p: sub(add(at, scale(face, HAND.tipRadius + card.halfHeight)), rot(q, indexTip)), q, pinch: 0, curl: [CURLS.open[0], PULL.indexCurl, middle.coming, CARD_LOOSE[side].coming, CARD_LOOSE[side].coming] },
     // the reader of tracked hands knows a pinch by the thumb's and the index's tips coming together; the last three
-    // fingers go to the card's own grip and no further, clear of the fan's other cards (grips.ts, CARD_LOOSE)
-    closed: { pinch: 1, curl: [CURLS.pinchRest[0], CURLS.pinchRest[1], grip.curl[2], grip.curl[3], grip.curl[4]] },
+    // fingers go to CARD_LOOSE.held and no further, clear of the fan's other cards (grips.ts, CARD_LOOSE)
+    closed: { pinch: 1, curl: [CURLS.pinchRest[0], CURLS.pinchRest[1], middle.held, loose, loose] },
     away: add(scale(top, PULL.outM), scale(inPlane, -PULL.asideM)),
     at,
     topY: Math.max(...corners),

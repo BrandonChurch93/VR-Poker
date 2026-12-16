@@ -6,6 +6,7 @@ import { makeBowlHand, type BowlHanded } from "../bowlhand";
 import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
 import { makeLinePlay } from "../../men/lineplay";
+import { makeCounter } from "../../men/counterdraw";
 import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
@@ -276,6 +277,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
   const marks = markPainter(root, "Vince");
   const linePlay = makeLinePlay(root, "Vince", k);
+  const counter = makeCounter(root, k);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
   const handAnswer = makeHandAnswer(root, "Vince", c);
   const bowlHand = makeBowlHand(root, c);
@@ -728,7 +730,12 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     // His own bowl at E4.08: his right hand on it while the table has it in his hand (../bowlhand.ts; B8227).
     const bowl: BowlHanded | null = o.play ? null : bowlHand.apply(world, tick);
     if (bowl) order.push("bowl");
-    else if (!o.play && !reached && !off && !sips.has(drawn.name) && linePlay(world, tick, !!answered)) order.push("line");
+    else if (!o.play && !reached && !off) {
+      // Blend the catch from the gesture he is actually finishing. Dropping
+      // the pose at the last syllable snapped his wrist back to the rail.
+      if (!sips.has(drawn.name) && linePlay(world, tick, !!answered)) order.push("line");
+      if (counter(s, tick)) order.push("counter");
+    }
 
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
     const holdingCards = world.game?.view ? world.game.view.stillIn.includes("Vince") : true;

@@ -24,7 +24,7 @@ import type { ManState, Thing, Vec3, World } from "../../core/world";
 import { hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
-export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up";
+export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "fine" | "purchase";
 
 /** One move of one thing by a man's hand, as the table knows it on the tick the thing's way begins. */
 export interface HandMove {
@@ -407,6 +407,12 @@ export const stampTop = (things: readonly Thing[]) => {
 };
 
 /**
+ * The actions of a man in which his hand takes owed money out of the player's pile (owed.ts): no stack is
+ * taken in any other. The men's builder names a new one here.
+ */
+export const TAKE_ACTIONS: readonly string[] = ["take the money"];
+
+/**
  * The moves that have one action of the man's, by kind (the lead's B785, 4): the cards are gathered by "gather
  * the cards" and the pot is pulled in by "pull in the pot", whatever he is doing on the tick the stamp is
  * written. `his` are the actions of his that are that move's (the dealer plays "gather the cards" as the pot
@@ -424,6 +430,10 @@ export const stampTop = (things: readonly Thing[]) => {
 const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]; own?: readonly string[] }>> = {
   gather: { name: "gather the cards", his: ["gather the cards"] },
   pot: { name: "pull in the pot", his: ["pull in the pot", "gather the cards", "push the pot"], own: ["push the pot"] },
+  // Money the game took from the player that his hand takes out of the player's pile (owed.ts; B8259): the
+  // stamp is written on the tick of his touch, inside the action, so it is written at once and by its own name.
+  fine: { name: "take the money", his: TAKE_ACTIONS, own: TAKE_ACTIONS },
+  purchase: { name: "take the money", his: TAKE_ACTIONS, own: TAKE_ACTIONS },
 };
 
 /**

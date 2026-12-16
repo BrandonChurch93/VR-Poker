@@ -30,6 +30,8 @@ export type AnswerBackAct =
 export interface HeldItemContext {
   readonly uid: string;
   readonly kind: string;
+  /** A named use in a scripted gag stands for the hand holding the thing. */
+  readonly scripted?: boolean;
 }
 
 export interface TemperState {
@@ -63,12 +65,56 @@ export interface TemperResolution {
 }
 
 export interface ResolveEventOptions {
+  /** A joined night asks for the physical reply only when the original moment is over. */
+  readonly deferAnswer?: (step: LastStep) => void;
   /** Whether the player is currently holding a takeable item (used when Vince reaches step 3). */
   readonly heldItem?: HeldItemContext | null;
   /** Whether the event's own moment conditions (`needs`) are currently satisfied. Defaults to true. */
   readonly momentNeedsTrue?: boolean;
   /** Optional sound hooks produced by the physical act itself. */
   readonly actSounds?: readonly ShopSoundHook[];
+}
+
+export interface LastStep {
+  readonly event: string;
+  readonly tick: number;
+  readonly man: ManName;
+  readonly heldItem: HeldItemContext | null;
+}
+
+/**
+ * Choose the act and pay for it ONCE, at the time it can be done. This does not
+ * count another incident, replay its sounds, or pretend the act has finished.
+ */
+export function answerLastStep(state: TemperState, wallet: PlayerWallet, step: LastStep, c: ShowcaseConfig):
+    Pick<TemperResolution, "answerBack" | "spend"> {
+  const { man, heldItem, event } = step;
+  if (man === "Sal") {
+    const payment = takePayment(wallet, c.shop.fineStacks * c.game.stackValue, c);
+    if (!payment.ok) return { answerBack: { kind: "sal_bare_felt" }, spend: null };
+    return {
+      answerBack: { kind: "sal_fine", stacksTaken: payment.paidStacks, dollarsTaken: payment.paidDollars },
+      spend: { stacks: payment.paidStacks, to: "Sal", what: "fine" },
+    };
+  }
+  if (man === "Vince") {
+    if (heldItem && !isAlwaysComeBack(heldItem.kind, c)) {
+      state.vinceConfiscatedUids.push(heldItem.uid);
+      return { answerBack: { kind: "vince_take_item", itemUid: heldItem.uid }, spend: null };
+    }
+    state.vinceDodgingThisHand = true;
+    return { answerBack: { kind: "vince_dodge_block" }, spend: null };
+  }
+  const kind = event === "hands.slap.donnie" || event === "hands.fist.donnie" ? "donnie_return_slap"
+    : event === "hands.pat.donnie" ? "donnie_return_pat" : "donnie_throw_peanut";
+  return { answerBack: { kind }, spend: null };
+}
+
+export function answeredEvent(state: TemperState, man: ManName): string {
+  const name = `temper.${manKey(man)}.3`;
+  const { moment } = lookupShopEvent(name);
+  if (moment) state.spokenMomentsTonight.add(moment);
+  return name;
 }
 
 export const createTemperState = (): TemperState => ({
@@ -217,7 +263,7 @@ export const resolveTemperEvent = (
     state.spokenMomentsTonight.add(row.moment);
     // C6.m04 ("1st time; he throws one back at you") plays Donnie's returned peanut landing in front
     // of the player at any temper step (kit/addenda/001-shop-lines.md:129; kit/13-SHOP.md:106,108).
-    if (eventName === "hands.peanut.donnie") {
+    if (eventName === "hands.peanut.donnie" && !(options.deferAnswer && state.temper.Donnie + row.temper >= maxSteps)) {
       sounds.push({ id: "peanut.land", tick: safeTick, source: "seat:You" });
     }
   }
@@ -261,67 +307,20 @@ export const resolveTemperEvent = (
       if (warnRow.moment) state.spokenMomentsTonight.add(warnRow.moment);
     }
   } else if (tier === "answer_back") {
-    // Temper rules 7 & 8: each man answers back in his own way.
-    if (man === "Sal") {
-      const fineDollars = c.shop.fineStacks * c.game.stackValue;
-      const payment = takePayment(wallet, fineDollars, c);
-      if (payment.ok) {
-        spend = { stacks: payment.paidStacks, to: "Sal", what: "fine" };
-        answerBack = {
-          kind: "sal_fine",
-          stacksTaken: payment.paidStacks,
-          dollarsTaken: payment.paidDollars,
-        };
-        const t3 = "temper.sal.3";
-        raisedEvents.push(t3);
-        const t3Row = lookupShopEvent(t3);
-        if (t3Row.moment) state.spokenMomentsTonight.add(t3Row.moment);
-      } else {
-        // Less than shop.fineStacks in front of the player: Sal looks at the bare felt and lets it go.
-        answerBack = { kind: "sal_bare_felt" };
-      }
-    } else if (man === "Vince") {
-      const held = options.heldItem ?? null;
-      const canConfiscate = held !== null && !isAlwaysComeBack(held.kind, c);
-      if (canConfiscate && held) {
-        state.vinceConfiscatedUids.push(held.uid);
-        answerBack = { kind: "vince_take_item", itemUid: held.uid };
-        const t3 = "temper.vince.3";
-        raisedEvents.push(t3);
-        const t3Row = lookupShopEvent(t3);
-        if (t3Row.moment) state.spokenMomentsTonight.add(t3Row.moment);
-      } else {
-        // Nothing takeable (bare hand, thrown/poured, or alwaysComeBack): dodges/blocks every reach
-        // toward him until the hand is over, and says nothing (kit/13-SHOP.md:104).
-        state.vinceDodgingThisHand = true;
-        answerBack = { kind: "vince_dodge_block" };
-      }
+    const step: LastStep = { man, event: eventName, tick: safeTick, heldItem: options.heldItem ?? null };
+    if (options.deferAnswer) {
+      options.deferAnswer(step);
     } else {
-      // Donnie (kit/13-SHOP.md:105-108):
-      // - Bare hand (slap, fast fist, pat): gives it back lightly (hit.slap or hit.pat); view never moves.
-      // - Thrown thing (kit/13:106) or anything that cannot be done back — drink, bought thing,
-      //   grabbing his things, his hair (kit/13:107): throws a peanut back (peanut.land).
-      // - C6.m04 (first peanut hit tonight) already includes the peanut throw once (kit/13:108; addendum 001:129).
-      if (eventName === "hands.slap.donnie" || eventName === "hands.fist.donnie") {
-        answerBack = { kind: "donnie_return_slap" };
-        // kit/13-SHOP.md:105: plays at the player's cheek (resolved in ShopEngine.syncWorld).
-        sounds.push({ id: "hit.slap", tick: safeTick, source: "player.cheek" });
-      } else if (eventName === "hands.pat.donnie") {
-        answerBack = { kind: "donnie_return_pat" };
-        // kit/13-SHOP.md:105: plays at the player's shoulder (resolved in ShopEngine.syncWorld).
-        sounds.push({ id: "hit.pat", tick: safeTick, source: "player.shoulder" });
-      } else {
-        answerBack = { kind: "donnie_throw_peanut" };
-        const alreadyDoneByC6 = eventName === "hands.peanut.donnie" && ownMomentGivesLine;
-        if (!alreadyDoneByC6) {
-          // kit/13-SHOP.md:106: peanut flies past the player or lands in front of him on the felt.
-          sounds.push({ id: "peanut.land", tick: safeTick, source: "seat:You" });
-        }
+      // Standalone temper and shop: no room, scheduler or puppet to report a later completion.
+      ({ answerBack, spend } = answerLastStep(state, wallet, step, c));
+      if (answerBack.kind !== "sal_bare_felt" && answerBack.kind !== "vince_dodge_block") {
+        raisedEvents.push(answeredEvent(state, man));
       }
-      const t3 = "temper.donnie.3";
-      raisedEvents.push(t3);
-      const t3Row = lookupShopEvent(t3);
-      if (t3Row.moment) state.spokenMomentsTonight.add(t3Row.moment);
+      if (answerBack.kind === "donnie_return_slap") sounds.push({ id: "hit.slap", tick: safeTick, source: "player.cheek" });
+      else if (answerBack.kind === "donnie_return_pat") sounds.push({ id: "hit.pat", tick: safeTick, source: "player.shoulder" });
+      else if (answerBack.kind === "donnie_throw_peanut" && !(eventName === "hands.peanut.donnie" && ownMomentGivesLine)) {
+        sounds.push({ id: "peanut.land", tick: safeTick, source: "seat:You" });
+      }
     }
   }
 

@@ -150,7 +150,7 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
         expect(["roll", "stack", "bill"], `${row.id} is not money's`).not.toContain(kind);
       }
     }
-    expect(THING_SOUNDS.length).toBe(22);
+    expect(THING_SOUNDS.length).toBe(25); // 22 and the three struck lines (glass, whiskey, beer on the rail)
     expect(IDS.size).toBe(21);
   });
 

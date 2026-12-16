@@ -14,13 +14,15 @@
 // THE COUNT: world.shop.coinCount { made, gathered, inGlass }, from the first roll cracked: `made` the loose quarters
 // cracked rolls made tonight (the most things of kind `quarter` world.things has held), `gathered` those Donnie took, `inGlass` those the table said landed in a glass (its
 // row "landed" of a quarter on a thing of kind glass). The rest are in world.things.
-import type { Thing, Vec3, World } from "../core/world";
-import { eyesOf } from "../scenes/table/layout";
+import type { ShopSlice, Thing, Vec3, World } from "../core/world";
+import { eyesOf, TABLE } from "../scenes/table/layout";
 
 export const COINS = {
   man: "Donnie",
   /** From the last quarter that hit him to his gathering: 24 steps of a man's body (4 ticks each). */
   gatherTicks: 96,
+  approachTicks: 64,
+  recoverTicks: 64,
   /** How far from his seat, level, a quarter that hit him may lie and still be gathered, metres. */
   reachM: 0.9,
   /** How long a row stands (B8211: 2 seconds at 60 ticks a second). */
@@ -33,6 +35,13 @@ export interface CoinsTaken {
   at: Vec3;
   tick: number;
 }
+/** His hand starts out before any quarter disappears. This is not a receipt. */
+export interface CoinReach {
+  ids: string[];
+  at: Vec3;
+  since: number;
+  touch: number;
+}
 export interface CoinCount {
   made: number;
   gathered: number;
@@ -41,6 +50,7 @@ export interface CoinCount {
 export interface CoinMemory {
   /** The quarters that hit him and are not yet gathered: id, the tick of the hit. */
   hit: Map<string, number>;
+  reach?: CoinReach;
   /** Named to the table on the tick before. */
   asked: { ids: string[]; at: Vec3 } | null;
   rows: CoinsTaken[];
@@ -64,7 +74,7 @@ const finite3 = (p: unknown): p is Vec3 => Array.isArray(p) && p.length === 3 &&
  * One tick of the coins. Reads the world and `mem`; writes only `mem`. `ask`: the quarters to name in
  * world.shop.usedUp on this tick; `changed`: whether mem.rows or the counts are other than on the tick before.
  */
-export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory): { ask: readonly string[]; changed: boolean } => {
+export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory, free = true): { ask: readonly string[]; changed: boolean } => {
   if (tick === mem.stepped) return QUIET;
   mem.stepped = tick;
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : null;
@@ -86,12 +96,14 @@ export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory)
   if (mem.asked !== null) {
     const took = mem.asked.ids.filter((id) => find(id)?.where === "away");
     if (took.length > 0) {
-      mem.rows.push({ ids: took, man: COINS.man, at: mem.asked.at, tick });
+      const at = took.length === mem.asked.ids.length ? mem.asked.at : middle(took, find);
+      mem.rows.push({ ids: took, man: COINS.man, at, tick });
       mem.gathered += took.length;
       changed = true;
     }
     for (const id of mem.asked.ids) mem.hit.delete(id);
     mem.asked = null;
+    delete mem.reach;
   }
   // 2. A row that has stood its time.
   if (mem.rows.length > 0 && tick - mem.rows[0]!.tick > COINS.shownTicks) {
@@ -104,7 +116,7 @@ export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory)
       if (!row || typeof row.id !== "string" || (row.what !== "hit" && row.what !== "landed")) continue;
       const t = find(row.id);
       if (!t || t.kind !== "quarter") continue;
-      if (row.what === "hit" && row.on === COINS.man) mem.hit.set(t.id, tick);
+      if (row.what === "hit" && row.on === COINS.man && !mem.inGlass.has(t.id)) mem.hit.set(t.id, tick);
       else if (row.what === "landed" && typeof row.on === "string" && find(row.on)?.kind === "glass" && !mem.inGlass.has(t.id)) {
         mem.inGlass.add(t.id);
         mem.hit.delete(t.id);
@@ -112,14 +124,29 @@ export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory)
       }
     }
   }
-  // 4. His gathering.
-  if (mem.hit.size === 0) return changed ? { ask: NONE, changed } : QUIET;
+  // 4. Taking a quarter back cancels the claim, even if it is put down
+  // again before his hand arrives. Never take an airborne or floor coin.
+  let falling = false;
+  for (const id of mem.hit.keys()) {
+    const t = find(id);
+    if (!t || t.kind !== "quarter" || t.where === "away" || t.where === "hand" || t.where === "man" ||
+        t.heldBy !== null || !finite3(t.p)) mem.hit.delete(id);
+    else if (t.where === "air") falling = true;
+    else if (t.p[1] < TABLE.feltY - 0.02 || t.where === "floor") mem.hit.delete(id);
+  }
+  const prior = mem.rows.at(-1);
+  if (!free || falling || mem.hit.size === 0 || (prior && tick - prior.tick < COINS.recoverTicks)) {
+    delete mem.reach;
+    return changed ? { ask: NONE, changed } : QUIET;
+  }
   let last = -Infinity;
   for (const at of mem.hit.values()) last = Math.max(last, at);
-  if (tick - last < COINS.gatherTicks) return changed ? { ask: NONE, changed } : QUIET;
+  if (tick - last < COINS.gatherTicks - COINS.approachTicks) {
+    delete mem.reach;
+    return changed ? { ask: NONE, changed } : QUIET;
+  }
   const seat = eyesOf(COINS.man);
   const ids: string[] = [];
-  const sum: Vec3 = [0, 0, 0];
   for (const id of [...mem.hit.keys()]) {
     const t = find(id);
     // Gone, in a hand again, or out of his reach: not his.
@@ -127,16 +154,30 @@ export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory)
       mem.hit.delete(id);
       continue;
     }
-    // Still coming down: he waits for it (and the others wait with it).
-    if (t.where === "air") return changed ? { ask: NONE, changed } : QUIET;
     ids.push(id);
-    sum[0] += t.p[0];
-    sum[1] += t.p[1];
-    sum[2] += t.p[2];
   }
-  if (ids.length === 0) return changed ? { ask: NONE, changed } : QUIET;
-  mem.asked = { ids, at: [sum[0] / ids.length, sum[1] / ids.length, sum[2] / ids.length] };
+  if (ids.length === 0) {
+    delete mem.reach;
+    return changed ? { ask: NONE, changed } : QUIET;
+  }
+  const at = middle(ids, find);
+  const r = mem.reach;
+  if (!r || r.ids.length !== ids.length || ids.some((id, i) => id !== r.ids[i]) ||
+      Math.hypot(...at.map((v, i) => v - r.at[i]!)) > 0.025) {
+    mem.reach = { ids, at, since: tick, touch: tick + COINS.approachTicks };
+  }
+  if (tick < mem.reach!.touch) return changed ? { ask: NONE, changed } : QUIET;
+  mem.asked = { ids, at };
   return { ask: ids, changed };
+};
+
+const middle = (ids: string[], find: (id: string) => Thing | undefined): Vec3 => {
+  const sum: Vec3 = [0, 0, 0];
+  for (const id of ids) {
+    const p = find(id)!.p;
+    sum[0] += p[0]; sum[1] += p[1]; sum[2] += p[2];
+  }
+  return [sum[0] / ids.length, sum[1] / ids.length, sum[2] / ids.length];
 };
 
 /**
@@ -144,7 +185,9 @@ export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory)
  * row stands and absent otherwise; world.shop.coinCount is one kept object from the first loose quarter of the night
  * and absent before it. Writes `shop` only; makes no array or object on a tick where nothing changed.
  */
-export const writeCoins = (shop: Record<string, unknown>, mem: CoinMemory): void => {
+export const writeCoins = (shop: Pick<ShopSlice, "coinsTaken" | "coinCount" | "coinReach">, mem: CoinMemory): void => {
+  if (mem.reach) shop.coinReach = mem.reach;
+  else if ("coinReach" in shop) delete shop.coinReach;
   if (mem.rows.length > 0) shop.coinsTaken = mem.rows;
   else if ("coinsTaken" in shop) delete shop.coinsTaken;
   if (mem.made > 0 || mem.gathered > 0 || mem.inGlass.size > 0) {

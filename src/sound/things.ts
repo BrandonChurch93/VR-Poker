@@ -107,6 +107,14 @@ export const THING_SOUNDS: readonly ThingSound[] = [
   // The bottles. "The bottle set down"; "a beer bottle set down".
   { what: "landed", kinds: ["whiskey_bottle"], on: TOPS, standing: true, id: "bottle.down", once: 0.5 },
   { what: "landed", kinds: ["beer_bottle"], on: TOPS, standing: true, id: "beer.down", once: 0.5 },
+  // A glass or a bottle in the player's hand brought down on the rail (the table's row "struck", on "rail":
+  // src/scenes/table/queries.ts, readStruck; slower than its STRUCK.minSpeed the table says none). The same two
+  // bodies meet as when that thing is set down on the rail, so it sounds as its coming down on the rail does, and
+  // within `once` of it the set-down that follows is the same one sound. Every other kind struck there is silent
+  // here (the roll of quarters is the shop's own: src/shop/hears.ts). The sound builder's call, Dec 15, 2026.
+  { what: "struck", kinds: ["glass"], on: ["rail"], id: "glass.down_wood", once: 0.5 },
+  { what: "struck", kinds: ["whiskey_bottle"], on: ["rail"], id: "bottle.down", once: 0.5 },
+  { what: "struck", kinds: ["beer_bottle"], on: ["rail"], id: "beer.down", once: 0.5 },
   // The car keys. "Landing on paper money on felt"; "keys picked up, shaken or dropped on the floor".
   { what: "landed", kinds: ["keys"], on: ["felt"], id: "keys.drop", once: 0.5 },
   { what: "landed", kinds: ["keys"], on: ["floor"], id: "keys.handle", once: 1.5 },
@@ -137,11 +145,12 @@ const thingOf = (list: readonly Thing[], id: string): Thing | undefined => {
 };
 
 /** Does the log hold a row of this sound that started inside the last `ticks` ticks. Read from the end; the log is in tick order. */
-const soundedWithin = (events: readonly SoundEvent[], id: string, tick: number, ticks: number): boolean => {
+const soundedWithin = (events: readonly SoundEvent[], id: string, tick: number, ticks: number, placedOnly = false): boolean => {
   for (let i = events.length - 1; i >= 0; i--) {
     const e = events[i]!;
     if (e.tick <= tick - ticks) return false;
-    if (e.id === id && e.action === "play" && e.tick <= tick) return true;
+    // `placedOnly`: only a row with a place of its own and no named source (a thing's or a hand's, not a seat's).
+    if (e.id === id && e.action === "play" && e.tick <= tick && (!placedOnly || (e.source === null && e.at !== null))) return true;
   }
   return false;
 };
@@ -222,6 +231,38 @@ export const takenFromTheBowl = (world: Readonly<World>): ThingSounding[] => {
   return out;
 };
 
+// ---- the player's knuckles on the table ----
+
+/**
+ * THE PLAYER'S OWN KNOCK (the table's row "knock": src/scenes/table/queries.ts, knockAt; its id is the hand,
+ * "hand:left" or "hand:right", its place the point struck, on "felt" or "rail"). The list's row table.knock is "the
+ * player's or a man's knuckles ... on the table" (sound/sounds.json): the knuckles sound where and when they land,
+ * whether or not the game takes the knock as a move. `once`: a kept piece holds its raps already, so a second strike
+ * inside it starts no second one. `moveSeconds`: the game's own knock of the player's seat (a check, or keeping all
+ * five) that comes this soon after his knuckles sounded is that same knock and sounds no second time (the move goes
+ * out when the hand has come up again, within the hands' `tapLiftSeconds`, 0.5 s: src/hands/tuning.ts;
+ * tests/sound.handknock.test.ts holds this number over theirs). The sound builder's call, Dec 15, 2026.
+ */
+export const HAND_KNOCK = { id: "table.knock", once: 0.5, moveSeconds: 0.6 } as const;
+
+/** The player's knocks of this tick that sound, by HAND_KNOCK. Pure: it reads the world and writes nothing. */
+export const knocksOfHands = (world: Readonly<World>, tickHz: number): ThingSounding[] => {
+  const out: ThingSounding[] = [];
+  const rows = world.things?.happened;
+  if (!Array.isArray(rows)) return out;
+  for (let i = 0; i < rows.length; i++) {
+    const h = rows[i]!;
+    if (h.what !== "knock" || typeof h.id !== "string" || !h.id.startsWith("hand:")) continue;
+    if (out.length > 0 || soundedWithin(world.sound.events, HAND_KNOCK.id, world.tick, Math.round(HAND_KNOCK.once * tickHz), true)) break;
+    out.push({ id: HAND_KNOCK.id, at: [h.at[0], h.at[1], h.at[2]], speed: h.speed > 0 ? h.speed : null });
+  }
+  return out;
+};
+
+/** Did the player's own knuckles sound (a row of knocksOfHands: a place and no named source) inside HAND_KNOCK.moveSeconds before this tick, or on it. */
+export const handKnockHeard = (world: Readonly<World>, tickHz: number): boolean =>
+  soundedWithin(world.sound.events, HAND_KNOCK.id, world.tick, Math.round(HAND_KNOCK.moveSeconds * tickHz) + 1, true);
+
 /** Called once a tick by the sound system, after the things have stepped. Returns the rows it wrote. */
 export const stepThings = (world: World, ctx: Ctx, table: readonly ThingSound[] = THING_SOUNDS): SoundEvent[] => {
   const written: SoundEvent[] = [];
@@ -234,6 +275,10 @@ export const stepThings = (world: World, ctx: Ctx, table: readonly ThingSound[] 
   if (table === THING_SOUNDS) {
     for (const s of takenFromTheBowl(world)) {
       const row = sounding(world, ctx, { id: "peanut.bowl", at: s.at });
+      if (row) written.push(row);
+    }
+    for (const s of knocksOfHands(world, ctx.clock.tickHz)) {
+      const row = sounding(world, ctx, s.speed === null ? { id: s.id, at: s.at } : { id: s.id, at: s.at, speed: s.speed });
       if (row) written.push(row);
     }
   }
@@ -539,6 +584,8 @@ export const ACTIVITY_SILENT: Readonly<Record<string, string>> = {
   "glass.up": "a glass raised touches nothing; the clink is its own cue",
   "beer.struggle": "the list has the cap coming off (beer.cap) and no row of a cap that will not",
   "bottle.pickup": "the list has a bottle set down (bottle.down, beer.down) and no row of one taken up",
+  // The table's src/scenes/table/dice.ts says it once a throw, on the tick a thrown die comes to lie.
+  "die.rest": "a die that has come to lie makes no sound: its roll and its landing are heard as it lands (dice.roll, dice.floor)",
 };
 
 /** The cues heard that no line and no silence names, by the log they would have been written in: for a test or a report to read. */

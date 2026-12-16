@@ -70,7 +70,11 @@ describe("coinsStep (no night, a made-up list)", () => {
     const due = 100 + COINS.gatherTicks;
     for (let t = 101; t < due + 30; t++) expect(tick(w, mem, t).ask, `tick ${t}`).toEqual([]);
     flying.where = "floor";
-    expect(tick(w, mem, due + 30).ask).toEqual([flying.id, down.id]);
+    // The one on the floor is out of a seated man's reach. The other is
+    // still his, but the hand needs its full approach after the wait.
+    expect(tick(w, mem, due + 30).ask).toEqual([]);
+    expect(mem.reach?.ids).toEqual([down.id]);
+    expect(tick(w, mem, due + 30 + COINS.approachTicks).ask).toEqual([down.id]);
     expect([held.where, far.where, atSal.where]).toEqual(["hand", "table", "table"]);
   });
   it("(3) NOTHING FAKED: named and NOT set away (the table as it is today): no row, no count, and it is not asked again; hit anew, it is asked anew", () => {

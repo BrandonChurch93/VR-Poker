@@ -14,11 +14,11 @@ import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, sanitizeSpin, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
-import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
+import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, stepPotWaits, takeWhereItLies, toPot } from "./money";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -35,6 +35,7 @@ import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong 
 import { stepTakenOff } from "./takeoff";
 import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { keepThrownCash } from "./cashkept";
+import { oweOf, stepOwed } from "./owed";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
@@ -54,6 +55,8 @@ export * from "./landing";
 export * from "./bought";
 export * from "./letgo";
 export * from "./beer";
+export { offeredBowlAt } from "./peanut";
+export * from "./vincebowl";
 export * from "./ahead";
 export * from "./takeoff";
 export * from "./dice";
@@ -205,6 +208,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "money_spent":
       // Money thrown at a man that the game took as his (the lead's B8217; cashkept.ts): any other spend is not shown here.
       keepThrownCash(things, e, tick, clock);
+      oweOf(things, e, tick);
       break;
     case "move_refused":
       // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
@@ -348,6 +352,8 @@ export const system: System = {
     world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
     delete world.things.peanutActs;
+    delete world.things.owed;
+    delete world.things.owedTaken;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
@@ -380,6 +386,8 @@ export const system: System = {
     dealWaiting(world, safeTick, clock);
     stepSalShow(things, world.men?.Sal, safeTick, clock.tickHz / clock.puppetStepHz);
     syncSalFan(world, safeTick);
+    // A man who says "Private." turns his held cards face down (cards.ts, stepFaceDownLines; script B8.01).
+    stepFaceDownLines(things, world.talk?.speaking, safeTick);
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
@@ -387,6 +395,11 @@ export const system: System = {
     stepVinceBowl(world, safeTick, clock);
     // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.
     stepTakenOff(things, world.shop?.takeOff, safeTick);
+    // A push that waited for its seat's top up to be over goes to the pot (money.ts; B8233).
+    stepPotWaits(things, safeTick, clock);
+    // A booked amount moves only on the collector's verified contact. Stacks
+    // already on the way to the pot cannot also pay for an order or fine.
+    stepOwed(world, safeTick, clock);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
 

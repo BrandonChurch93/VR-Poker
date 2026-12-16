@@ -17,6 +17,7 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
+import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../shop/touch";
 import { timing as roomTiming } from "../scenes/room/layout";
 import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
@@ -263,7 +264,7 @@ export const realTablePort = (): TablePort => {
       const room = (world as { room?: World["room"] }).room;
       if (!room?.lamp) return [];
       const T = roomTiming.lamp;
-      return [{ id: CHAIN_THING, p: lampPlaces(room).handle, grabM: T.grabM, pinchOn: T.pinchOn, pullM: T.pullM }];
+      return [{ id: CHAIN_THING, p: lampPlaces(room).handle, grabM: T.grabM, pinchOn: T.pinchOn, pullM: T.pullM, pinchOff: T.pinchOff, maxPullM: T.maxPullM, heldBy: room.lamp.chainHeldBy ?? null }];
     },
     pastTheLine: (world): PastTheLine => {
       const money: PastTheLine["money"] = [];
@@ -401,6 +402,12 @@ export const realTablePort = (): TablePort => {
     // agent/blender-table, peanutBowlAt and PEANUT; STATED by the table's builder, Dec 7, 2026, 2:50 PM MT): the
     // table's grip point, in the bowl's own frame no farther than OPENING.inM from its axis, from its underside up
     // to OPENING.overM over its rim; the bowl on a ground, in no hand, on no way, not taken off, not on its side.
+    // The house card's print as the shop reads a fingertip on it (src/shop/touch.ts, cardPoseOfWorld and fingerOnCard).
+    pressFace: (world) => {
+      const pose = cardPoseOfWorld(world);
+      if (!pose || pose.how !== "held" || pose.heldBy === null) return null;
+      return { p: cardPointOfUv(pose, 0.5, 0.5), q: pose.q, half: [(CARD_WIDTH_M * pose.scale) / 2, (CARD_HEIGHT_M * pose.scale) / 2], heldBy: pose.heldBy };
+    },
     openingAt: (world, wrist) => {
       const at = gripPointOf(wrist);
       for (const b of world.things.list) {
@@ -414,7 +421,11 @@ export const realTablePort = (): TablePort => {
       // hands' review): the same rule as the bowl. The table makes a beer at the grip point of an empty hand that
       // closes in the top of the standing case (src/scenes/table/beer.ts, beerCaseAt, the one reading of where
       // that is); the hand is not given the case, and its close window takes the beer a tick later.
-      return table.beerCaseAt(world.things, at)?.id ?? null;
+      // VINCE'S BOWL HELD OUT (the lead's B8241, Dec 15, 2026; written by the table's builder for the hands' review):
+      // the same rule again. While Vince holds his bowl out over the felt (src/scenes/table/vincebowl.ts) a hand that
+      // closes in its opening is given a peanut by the table (peanut.ts, offeredBowlAt, the one reading), not the
+      // bowl; a closing on its wall or rim from outside takes the bowl out of his hand as any closing does.
+      return table.beerCaseAt(world.things, at)?.id ?? table.offeredBowlAt(world.things, at)?.id ?? null;
     },
     solids: (): Solid[] => {
       solid ??= deepFrozen<Solid[]>([

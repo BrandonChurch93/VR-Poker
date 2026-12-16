@@ -29,6 +29,8 @@ import {
   type HouseCardNavResult,
 } from "./card";
 import { createShopEngine, type ShopEngine } from "./engine";
+import { LastSteps } from "./laststep";
+import type { WorkedUse } from "./hears";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
@@ -39,6 +41,8 @@ import { keepStep, newKeepMemory } from "./vincekeeps";
 import { crackerJolt, placeOfThing, rocketJolt } from "./jolt";
 import { cigarStep, newCigarMemory } from "./cigar";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
+import { coinsStep, newCoinMemory, writeCoins } from "./coins";
+import { gestureFree } from "../scenes/men/gesture";
 import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
 import { SHOW_PRESS, showFeedOf, shownThings } from "./showrows";
 import { TABLE, insideReach } from "../scenes/table/layout";
@@ -47,6 +51,7 @@ import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from ".
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
 export interface DispatchedShopEvent {
+  readonly answerTo?: RaisedShopEvent["answerTo"];
   readonly event: string;
   readonly man: ManName | null;
   readonly moment: string | null;
@@ -58,6 +63,8 @@ export interface DispatchedShopEvent {
 }
 
 export interface ShopSystemOptions {
+  /** The game has already advanced its talk hook when the shop runs. */
+  readonly shopMomentPending?: (event: string, tick: number) => boolean;
   readonly config?: ShowcaseConfig;
   /** Optional observer called each time the shop's step takes up an event it raised. */
   readonly onEventDispatched?: (record: DispatchedShopEvent) => void;
@@ -212,10 +219,11 @@ const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
  * the lead's B6023 (3)): the loose one of that name is the thing held where there is one, and the engine is told
  * the name. A press names nothing.
  */
-const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null): void => {
+const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null, order?: string, scripted = false): void => {
   const mine = (l: { itemId: string; confiscatedByVince?: boolean }): boolean => l.itemId === action.item && l.confiscatedByVince !== true;
-  const loose = (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
-  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null, named);
+  const loose = order !== undefined ? engine.buying.looseItems.find(l => l.uid === order && mine(l))
+    : (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
+  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named);
 };
 
 /** The rocket a launch is said for: the newest one bought tonight (as src/shop/engine.ts says it to the world). */
@@ -233,7 +241,7 @@ const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPre
     else if (!usableNow(engine, action.item)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
     // A launch is not taken unless the rocket lies on the felt (the lead's B4028 (1); src/shop/rocket.ts).
     else if (world && action.item === "bottle_rocket" && action.kind === "launch" && !rocketLiesOnTheFelt(world, newestRocket(engine))) refused?.push({ press, tick: engine.tick, why: "the rocket does not lie on the felt" });
-    else giveUse(engine, action);
+    else giveUse(engine, action, null, undefined, true);
     return;
   }
   if (press.startsWith(HANDS_PRESS)) {
@@ -495,7 +503,11 @@ const FELT_KINDS: FeltKinds = { kindOf: (kind) => KINDS[kind], yawOf, inReach: (
 
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const baseConfig = options.config ?? defaultConfig;
-  let engine: ShopEngine = withTheTablesAnswer(createShopEngine({ config: baseConfig, startTick: 0 }));
+  const answers = new LastSteps();
+  const orders = new Map<WorkedUse, string>();
+  // A standalone shop without the game's hook has neither lines nor physical confirmations.
+  const deferAnswer = options.shopMomentPending ? answers.add : undefined;
+  let engine: ShopEngine = withTheTablesAnswer(createShopEngine({ config: baseConfig, startTick: 0, deferAnswer }));
   let soundCursor = 0;
   let eventCursor = 0;
   let dispatched: DispatchedShopEvent[] = [];
@@ -506,6 +518,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let workMemory = newWorkMemory();
   let noiseMemory = newNoiseMemory();
   let stickMemory = newStickMemory();
+  let coinMemory = newCoinMemory();
   let ballMemory = newBallMemory();
   let keepMemory = newKeepMemory();
   let cigarMemory = newCigarMemory();
@@ -558,6 +571,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     while (eventCursor < engine.raisedEvents.length) {
       const ev: RaisedShopEvent = engine.raisedEvents[eventCursor++];
       const record: DispatchedShopEvent = {
+        ...(ev.answerTo ? { answerTo: ev.answerTo } : {}),
         event: ev.event,
         man: ev.man,
         moment: ev.moment,
@@ -586,7 +600,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         const e = dispatched[givenCursor];
         // The tick of the use travels with it (the lead's ruling B429, point 2 (a)): the game says it on
         // `thing_done`, and the talk counts the wait before the answer's first line from it, not from this tick.
-        world.hands.moves.push({ do: "thing", name: e.event, man: e.man, happenedTick: e.dispatchedTick });
+        world.hands.moves.push({ do: "thing", name: e.event, man: e.man, happenedTick: e.dispatchedTick,
+          ...(e.answerTo ? { answerTo: e.answerTo } : {}) });
         e.givenTick = tick;
       }
     },
@@ -611,7 +626,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     heardByHands: () => byHands,
     cardTouch: () => touch.last(),
     init(world: World, ctx: Ctx): void {
+      answers.clear();
+      orders.clear();
       engine = withTheTablesAnswer(createShopEngine({
+        deferAnswer,
         config: ctx.config,
         startTick: world.tick,
         wallet: walletFromView(world.game.view, ctx.config),
@@ -626,6 +644,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       workMemory = newWorkMemory();
       noiseMemory = newNoiseMemory();
       stickMemory = newStickMemory();
+      coinMemory = newCoinMemory();
+      writeCoins(world.shop, coinMemory);
       ballMemory = newBallMemory();
       keepMemory = newKeepMemory();
       cigarMemory = newCigarMemory();
@@ -658,11 +678,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       let vinceGivesBack = false;
       for (const h of world.game.happenings) {
         if (h.kind === "night_started" && safeTick > 0) {
+          answers.clear();
           engine.onNewNight();
+          coinMemory = newCoinMemory();
           vincePeanuts = 0;
         } else if (h.kind === "shuffle_started") {
           engine.onShuffleStart();
         } else if (h.kind === "hand_ended") {
+          answers.handOver();
           if (engine.onHandEnd().returnedVinceUids.length > 0) vinceGivesBack = true;
         }
       }
@@ -709,6 +732,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
                 if (r.event === "hands.peanut.vince" && ++vincePeanuts === 3) {
                   (world.shop.peanutReplies ??= []).push({ man: "Vince", thing: thrown.thing, tick: safeTick });
                 }
+                if (r.event === "hands.peanut.donnie") answers.namePeanut(safeTick, thrown.thing);
                 if (r.event === "hands.peanut.donnie" && r.sounds.some(s => s.id === "peanut.land" && s.source === "seat:You")) {
                   returnId = thrown.thing;
                 }
@@ -750,13 +774,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           engine.handOnMan(act);
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
-        for (const heard of worksHeard(world, inputs, workMemory, engine.config)) {
+        orders.clear();
+        for (const heard of worksHeard(world, inputs, workMemory, engine.config, orders)) {
           // The launch's name of the thing held to the flame goes beside the use, not in it (B6023 (3)).
           const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
           const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
           note("work", use);
           if (usableNow(engine, use.item)) {
-            giveUse(engine, use, named);
+            giveUse(engine, use, named, orders.get(heard));
             // ONE ACTUAL FLICK (the lead's B8051): the hand that holds a lighter lit it on this tick. The talk's own
             // name `lighter.flick` (C9.m01) is raised once, as `peanut.eat` is, and goes to the game by the giver.
             if (use.item === "lighter" && use.kind === "flick" && engine.raiseTableName("lighter.flick")) byHands.push({ tick: safeTick, by: "work", what: "lighter.flick" });
@@ -801,6 +826,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       const darts = sticksStep(world, safeTick, engine.config.clock.tickHz, stickMemory);
       if (darts.ask.length > 0 || darts.stuck.length > 0) engine.dartsOfTick(darts.ask, darts.stuck, STICK.most, !gate.nightOver);
       engine.dartsHeldOfTick(stickMemory.held);
+      const donnie = world.men.Donnie;
+      const coinHandFree = !gate.nightOver && !donnie.counter && gestureFree(donnie, safeTick) &&
+        !world.things.peanutActs?.some(a => a.man === "Donnie") &&
+        !world.shop.ballHeld?.some(b => b.man === "Donnie");
+      const coins = coinsStep(world, safeTick, coinMemory, coinHandFree);
+      if (coins.ask.length) engine.dartsOfTick(coins.ask, [], STICK.most, !gate.nightOver);
       // The catches asked on the tick before: the use of the dart at the man, caught (catch.palm) or not (darts.bounce).
       if (!gate.nightOver) {
         for (const c of darts.caught) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName, caught: true });
@@ -834,6 +865,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Where tonight's bought things are and whether the head sees them (the table's things, the hands' head).
       engine.readWorld(world);
+
+      // Work on this tick, before the engine increments it. This also lets
+      // keepStep, the spend reader and the table see each answer just once.
+      if (gate.nightOver) answers.clear();
+      else if (options.shopMomentPending) answers.advance(engine, world, options.shopMomentPending);
 
       // Step serve queue and recovery aligned with engine tick.
       engine.step(gate);
@@ -879,6 +915,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
+      writeCoins(world.shop, coinMemory);
     },
     async build(stage: Stage, ctx: Ctx): Promise<void> {
       const gen = ++buildGen;
