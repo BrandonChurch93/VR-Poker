@@ -34,6 +34,7 @@ import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong 
 import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
 import { stepBeers } from "./beer";
+import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
@@ -460,6 +461,8 @@ export const system: System = {
     stepLetGoRest(things, homeOf, headsOf(world.men));
     // The dice: the pair's name, the face of each that lies, a thrown die's rest said once (dice.ts; B8055).
     stepDice(things, safeTick);
+    // A peanut in his hand is cracked once on its way to his mouth, before it is eaten (crack.ts; B8124).
+    stepCracks(world, safeTick);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
     stepBeers(world, safeTick, clock);

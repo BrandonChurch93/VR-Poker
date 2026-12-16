@@ -61,6 +61,13 @@ export const POUR = {
   atMouthM: 0.09,
   /** Away from his mouth for this long: the next is a new sip, seconds. */
   visitSeconds: 0.5,
+  /**
+   * A SHORT POUR (the list's pour.short, "a short pour"): a pour by hand that put this much or more into a glass,
+   * litres, and stopped for this long, seconds, before it was named (under `saidAtL`). It is said once, and the
+   * pour is over: what goes in after is a new pour.
+   */
+  shortLeastL: 0.003,
+  shortSeconds: 0.25,
 } as const;
 const CUE_AT_MOUTH: Record<string, string> = { glass: "sip", whiskey_bottle: "drink.bottle", beer_bottle: "beer.drink" };
 
@@ -158,6 +165,12 @@ export const glassUnder = (list: readonly Thing[], from: Thing, m: Readonly<Vec3
 };
 
 /** Whose glass it is, as a row's `on`: the man, "You" for the player's, the thing's id for a glass of no one. */
+/** The glass of that id that stands open, or null. */
+const glassOf = (list: readonly Thing[], id: unknown): Thing | null => {
+  if (typeof id !== "string" || id === "") return null;
+  for (const g of list) if (g && g.id === id) return g.kind === "glass" && g.where !== "away" && placed(g) ? g : null;
+  return null;
+};
 export const glassOn = (g: Thing): string => (g.owner === null || g.owner === undefined ? g.id : g.owner);
 const isMan = (name: string): boolean => (MEN as readonly string[]).includes(name);
 
@@ -207,8 +220,16 @@ const landsWet = (from: Thing, x: number, z: number, litres: number, tick: numbe
 export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, world?: Readonly<World>): void => {
   const gapTicks = Math.round(POUR.gapSeconds * tickHz);
   const visitTicks = Math.round(POUR.visitSeconds * tickHz);
+  const shortTicks = Math.round(POUR.shortSeconds * tickHz);
   let his: Vec3 | null = null;
   for (const t of things.list) {
+    // A SHORT POUR: by hand, into a glass, stopped before it was named.
+    if (t?.data?.pourSaid === false && t.data.pourHand === true && typeof t.data.pourInTick === "number" && tick - t.data.pourInTick >= shortTicks) {
+      const g = num(t.data.pourL) >= POUR.shortLeastL ? glassOf(things.list, t.data.pourTo) : null;
+      t.data.pourSaid = true;
+      t.data.pourTo = "";
+      if (g) things.happened.push({ what: "activity", cue: "pour.short", id: t.id, at: clampInRoom(rimOf(g)), speed: POUR.flowLps[t.kind] ?? 0.3, on: glassOn(g) });
+    }
     const had = t?.data?.neck;
     if (typeof had !== "number" || !(had > 0)) continue;
     if (!isOpen(t)) {
@@ -267,6 +288,7 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
       t.data.pourL = num(t.data.pourL) + into;
     }
     const byHand = t.heldBy !== null;
+    t.data.pourHand = byHand;
     const on = glassOn(g);
     const speed = flow;
     if (byHand && t.data.pourSaid !== true && num(t.data.pourL) >= POUR.saidAtL) {
