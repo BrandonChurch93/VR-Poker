@@ -96,7 +96,7 @@ const read = (letGoOf: (k: number, lastStep: number) => number, c: Case = THREE)
         if (deep > 0.0005) {
           through++;
           const key = `${IDS[a]!.replace("stack.", "")}/${IDS[b]!.replace("stack.", "")}`;
-          pairs.set(key, [...(pairs.get(key) ?? []), `+${tick - SINCE} ${A.part}/${B.part} ${(deep * 1000).toFixed(1)}`]);
+          pairs.set(key, [...(pairs.get(key) ?? []), `+${tick - SINCE} ${A.part}/${B.part} ${(deep * 1000).toFixed(1)} (${(flat(A.p, B.p) * 1000).toFixed(0)} apart)`]);
           if (deep > deepest) { deepest = deep; throughAt = `${IDS[a]} and ${IDS[b]} +${tick - SINCE}`; }
         }
       }

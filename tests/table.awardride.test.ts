@@ -121,6 +121,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       : startNight({ preset: process.env.PRESET ?? "night.first", seed, mode: "capture", autoplay: true } as never).engine;
     const world = engine.world as World;
     const rows = new Map<string, Row>();
+    const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3 }[]>();
     const v = new THREE.Vector3();
     const drew: Partial<Record<Man, number>> = {};
     const nearBone = (man: Man, at: readonly number[], tick: number): { mm: number; name: string } => {
@@ -254,6 +255,13 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             (r.grip ??= []).push({ tick: shown, part: d.part, boneMm: b.mm, holdMm: dist(sm.steps.holdAt(shown), at) * 1000, stepMm: r.last ? dist(at, r.last) * 1000 : 0, at });
             if (typeof t.data.mvCut === "number") r.cut = t.data.mvCut;
           }
+          // A stack that comes back, every tick it is drawn from its touch on (landed too): read against the others
+          // of its return below (IN ANOTHER; the lead's B8590).
+          if (r.kind === "take_back" && d && d.part !== "stands") {
+            let row = backAt.get(shown);
+            if (!row) backAt.set(shown, (row = []));
+            row.push({ id: r.id, sent: r.sent, part: d.part, at });
+          }
           r.last = at;
           drawnNow.set(r.id, at);
           if (r.left < 0 && dist(at, r.from) > 0.003) r.left = tick;
@@ -319,6 +327,32 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     for (const s of Object.keys(open)) { const o = open[s]; if (o) off.push({ seat: s, from: o.from, to: world.tick - 1, table: o.table, game: o.game }); }
 
     const all = [...rows.values()];
+    // IN ANOTHER (the lead's B8590: "whether ... one stack vanishes into another after release"): two stacks of one
+    // return, neither standing where it lay, nearer in the flat than a stack is wide (63 mm: they overlap however
+    // they are turned) and less than a stack's height (6 mm) apart in height. Two that ride are the hand's column
+    // (a stack's height apart) and are not counted by this. READ, not asserted.
+    {
+      const pairs = new Map<string, string[]>();
+      let ticks = 0, deepest = 0, nearest = Infinity;
+      for (const [tick, row] of [...backAt.entries()].sort((a, b) => a[0] - b[0])) {
+        let any = false;
+        for (let a = 0; a < row.length; a++) for (let b = a + 1; b < row.length; b++) {
+          const A = row[a]!, B = row[b]!;
+          if (A.sent !== B.sent) continue;
+          const apart = Math.hypot(A.at[0] - B.at[0], A.at[2] - B.at[2]);
+          const deep = 0.006 - Math.abs(A.at[1] - B.at[1]);
+          if (apart >= 0.063 || deep <= 0.0005) continue;
+          any = true;
+          deepest = Math.max(deepest, deep);
+          if (deep > 0.003) nearest = Math.min(nearest, apart);
+          const key = `sent ${A.sent} ${A.id.replace("stack.", "")}/${B.id.replace("stack.", "")}`;
+          pairs.set(key, [...(pairs.get(key) ?? []), `+${tick - A.sent} ${A.part}/${B.part} ${(deep * 1000).toFixed(1)} (${(apart * 1000).toFixed(0)} apart)`]);
+        }
+        if (any) ticks++;
+      }
+      console.log(`AWARDRIDE IN ANOTHER: ticks a stack that comes back is drawn in another of its return ${ticks}; deepest ${(deepest * 1000).toFixed(1)} mm; the nearest two middles more than 3 mm deep ${Number.isFinite(nearest) ? `${(nearest * 1000).toFixed(0)} mm` : "-"}`);
+      for (const [k, v] of pairs) console.log(`AWARDRIDE IN ANOTHER ${k}: ${v.join("; ")}`);
+    }
     const fin = (xs: number[]) => xs.filter((x) => Number.isFinite(x));
     const most = (xs: number[]) => (fin(xs).length ? Math.max(...fin(xs)).toFixed(1) : "-");
     const say = (r: Row) => `${r.man} ${r.kind} sent ${r.sent} ${r.id}: steps ${r.steps}, touch ${r.touch < 0 ? "-" : `+${r.touch - r.sent}`}, let go ${r.letGo < 0 ? "-" : `+${r.letGo - r.sent}`}; at the touch hold ${r.holdMm.toFixed(1)} mm, bone ${r.boneAt} ${r.boneMm.toFixed(1)} mm; rides ${r.rideTicks} ticks, bone most ${r.rideBoneMm.toFixed(1)} mm (tick +${r.rideBoneTick - r.sent}); longest step ${r.stepMm.toFixed(1)} mm (tick +${r.stepTick - r.sent}); rest +${r.rest - r.sent}`;
