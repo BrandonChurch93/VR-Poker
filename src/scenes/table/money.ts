@@ -528,7 +528,16 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
       if (g.where === "table" && g.data.path !== true) lows.push(footprintOf(g));
       continue;
     }
-    const ofPot = isMoney(g) && moneySpotOf(g) === "pot";
+    // A STACK THAT WAITS ON ITS PAYER'S PILE IS NO PIECE OF THE HEAP (the lead's B8375, Dec 16, 2026). It is the pot's
+    // by count from the tick of the payment (`potWait`), and it is on the top up's way to his pile or lies there:
+    // read as a piece of the heap on its way it held his pile's place as a heap place, and where no felt of the
+    // heap's room was free the next payment was sent squarely on it. MEASURED before (tests/table.pilesapart,
+    // night.first seed 9, tick 114538): Donnie's raise of 4 went to Sal's piles, onto the four of Sal's call that
+    // waited, and stood 12 to 18 mm in the air when those left; tests/table.topupearly, Vince and Sal paying 33
+    // while Donnie's four wait: 22 sent to Donnie's piles. One that lands in the heap for its new owner
+    // (`potLand`) holds its place there as a piece of the heap does.
+    const waits = typeof g.data.potWait === "string" && g.data.potLand !== true;
+    const ofPot = !waits && isMoney(g) && (moneySpotOf(g) === "pot" || g.data.potLand === true);
     // on its way (in the air or on the felt): a piece of the heap holds the place it goes to
     if (g.data.path === true) {
       if (ofPot && Number.isFinite(Number(g.data.toX)) && Number.isFinite(Number(g.data.toZ))) {
@@ -690,7 +699,7 @@ export const lateForTheHeap = (things: ThingsSlice, t: Thing): number => {
   if (!Number.isFinite(end)) return 0;
   let late = 0;
   for (const g of things.list) {
-    if (!g || g === t || g.kind !== "stack" || g.data.path !== true || g.data.spot !== "pot" || g.heldBy !== null) continue;
+    if (!g || g === t || g.kind !== "stack" || g.data.path !== true || g.data.spot !== "pot" || g.heldBy !== null || typeof g.data.potWait === "string") continue;
     const gEnd = Number(g.data.pathT0) + Number(g.data.pathFly) + Number(g.data.pathSlide);
     if (!Number.isFinite(gEnd) || gEnd < end - late) continue;
     if (!stacksMeet(Number(t.data.toX), Number(t.data.toZ), Number(t.data.toYaw), Number(g.data.toX), Number(g.data.toZ), Number(g.data.toYaw))) continue;

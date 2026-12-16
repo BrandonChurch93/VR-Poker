@@ -238,4 +238,39 @@ describe("a payment that waits for a top up, and what comes before the top up is
       expect(typeof t.data.potWait, `${t.id} waits for nothing`).toBe("undefined");
     }
   });
+  // A STACK THAT WAITS ON ITS PAYER'S PILE IS NO PIECE OF THE HEAP (the lead's B8375, Dec 16, 2026: "seed 9 stacks").
+  // It is the pot's by count while it waits, and the heap's rule took it for a piece of the heap on its way: where
+  // the felt of the heap's room was full, another seat's payment was sent squarely ON it, to the payer's pile.
+  // MEASURED before (tests/table.pilesapart, night.first seed 9, tick 114538 on): Donnie's raise of 4 went to Sal's
+  // two piles onto the four of Sal's call that waited for his top up, lay there 50 ticks, and stood 12 to 18 mm in
+  // the air when Sal's call left from under it.
+  it("+40: Vince and Sal pay all they have while the four wait: every stack is sent inside the line, none to Donnie's pile", () => {
+    let sent: { id: string; to: [number, number] }[] = [];
+    let paid = 0;
+    const r = run(40, (w, tick) => {
+      const change: Partial<Counts> = { pot: 0 };
+      for (const seat of ["Vince", "Sal"] as const) {
+        const n = moneyOf(w.things, seat).filter((t) => t.kind === "stack").length;
+        const took = pushToPot(w.things, seat, n, tick, clockNumbers(), { seat, kind: "raise" });
+        expect(took.length, `${seat}'s stacks taken`).toBe(n);
+        sent = sent.concat(took.map((t) => ({ id: t.id, to: [Number(t.data.toX), Number(t.data.toZ)] as [number, number] })));
+        change[seat] = -n;
+        change.pot! += n;
+        paid += n;
+      }
+      return change;
+    });
+    const off = sent.filter((x) => !(Math.hypot(x.to[0], x.to[1]) < 0.16));
+    const end = sent.map((x) => stacks(r.w).find((t) => t.id === x.id)!);
+    const offEnd = end.filter((t) => !(Math.hypot(t.p[0], t.p[2]) < 0.16) || !lies(t));
+    console.log(`EARLY +40 Vince and Sal pay ${paid}: sent outside the line ${off.length}${off.length ? ` (${off.slice(0, 4).map((x) => `${x.id} to (${(x.to[0] * 1000).toFixed(0)}, ${(x.to[1] * 1000).toFixed(0)})`).join("; ")})` : ""}; in the end not lying inside the line ${offEnd.length}; the four: ${r.end.map((t) => `${t.id.replace("stack.", "")} ${t.owner ?? "pot"} ${lies(t) ? "lies" : "NOT lying"} (${(t.p[0] * 1000).toFixed(0)}, ${(t.p[1] * 1000).toFixed(0)}, ${(t.p[2] * 1000).toFixed(0)})`).join(", ")}; misses ${r.bad.length}`);
+    expect(paid, "stacks paid").toBeGreaterThan(30);
+    expect(off.map((x) => x.id), "sent to a place outside the line").toEqual([]);
+    expect(offEnd.map((t) => t.id), "not lying inside the line in the end").toEqual([]);
+    expect(r.bad).toEqual([]);
+    for (const t of r.end) {
+      expect(lies(t), `${t.id} lies in the end`).toBe(true);
+      expect(typeof t.data.potWait, `${t.id} waits no more`).toBe("undefined");
+    }
+  });
 });
