@@ -122,7 +122,8 @@ describe("money the game took from the player is taken out of his pile by a man'
     {
       const things = fresh();
       const had = { you: ids(things, "You"), sal: ids(things, "Sal") };
-      oweOf(things, { to: "Sal", stacks: 1, what: "fine" }, tick);
+      const spentTick = tick - 1;
+      oweOf(things, { to: "Sal", stacks: 1, what: "fine", tick: spentTick }, tick);
       takeAway.push(registerHandSteps("Sal", madeUp([0.08, 0.01, 0])));
       run(2);
       act();
@@ -146,6 +147,10 @@ describe("money the game took from the player is taken out of his pile by a man'
       expect([t.owner, t.data.spot, t.data.path, t.data.mvSeat, t.data.mvKind, t.data.mvFirst, t.data.mvSince, t.data.mvAction, t.data.mvNth, t.data.mvOf]).toEqual(["Sal", "pile", true, "Sal", "fine", since + TOUCH, since, "take the money", 0, 1]);
       expect([t.data.mvFx, t.data.mvFy, t.data.mvFz]).toEqual(lay);
       expect(things.owed ?? []).toEqual([]);
+      // The transfer is said once: one row of `happened` and the record of the take, with the spend it pays.
+      expect(things.happened.filter((h) => h.what === "activity" && String(h.cue).startsWith("money."))).toEqual([{ what: "activity", cue: "money.fine", id: t.id, at: lay, speed: 0, on: "Sal" }]);
+      expect(things.owedTaken).toEqual({ tick: since + TOUCH, n: 1, kind: "fine", to: "Sal", hand: "Sal", what: "fine", spent: spentTick, things: [t.id], at: lay, left: 0 });
+      expect([t.data.owedRow, t.data.owedKind, t.data.owedSpent, t.data.owedTick]).toEqual([1, "fine", spentTick, since + TOUCH]);
       expect(ids(things, "You")).toEqual(had.you.filter((id) => id !== t.id));
       expect(ids(things, "Sal")).toEqual([...had.sal, t.id].sort());
       // As drawn: it stands where it lay until the touch and is at the hold from it, no step over 60 mm.
@@ -368,8 +373,12 @@ describe("money the game took from the player is taken out of his pile by a man'
     let tookAt = -1;
     let actAt = -1;
     let took: Thing | null = null;
+    const said: { tick: number; cue: string; id: string; on: string }[] = [];
+    let gameTick = -1;
     for (let i = 0; i < 400; i++) {
       engine.step(1);
+      for (const h of w.game.happenings) if (h.kind === "money_spent" && h.what === "fine") gameTick = h.tick;
+      for (const h of w.things.happened) if (h.what === "activity" && String(h.cue).startsWith("money.")) said.push({ tick: w.things.owedTaken!.tick, cue: String(h.cue), id: h.id, on: h.on });
       if (spentAt < 0 && w.game.happenings.some((h) => h.kind === "money_spent" && h.what === "fine")) spentAt = w.tick;
       if (rowAt < 0 && owed() > 0) rowAt = w.tick;
       if (actAt < 0 && spentAt >= 0 && w.men.Sal.action === "take the money") actAt = w.men.Sal.actionSince;
@@ -385,6 +394,10 @@ describe("money the game took from the player is taken out of his pile by a man'
     expect(rowAt - spentAt).toBe(1);
     expect(took).not.toBeNull();
     expect(took!.data.mvFirst).toBe(actAt + TOUCH);
+    // Said once in the 400 ticks, on the tick of the touch, with the game's own tick of the spend.
+    expect(said).toEqual([{ tick: actAt + TOUCH, cue: "money.fine", id: took!.id, on: "Sal" }]);
+    expect(w.things.owedTaken).toMatchObject({ tick: actAt + TOUCH, kind: "fine", to: "Sal", hand: "Sal", what: "fine", spent: gameTick, things: [took!.id], left: 0 });
+    expect(took!.data.owedSpent).toBe(gameTick);
     expect([took!.data.mvSince, took!.data.mvAction, took!.data.mvSeat]).toEqual([actAt, "take the money", "Sal"]);
     expect([took!.owner, took!.data.spot, took!.where, took!.data.path === true]).toEqual(["Sal", "pile", "table", false]);
     expect(felt()).toBe(before.felt - 1);

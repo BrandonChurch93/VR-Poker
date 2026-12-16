@@ -24,7 +24,11 @@
 //               with him still in that action and a free stack still there (the aimed one, or the one that lay
 //               under it), do the stacks change seats: a column from that top down, his from that tick, each on
 //               its way to his pile (a fine) or out of the game by his hand (a price), stamped as his move so
-//               they are drawn in his hold from that tick (onmove.ts). The row is counted down there, once.
+//               they are drawn in his hold from that tick (onmove.ts). The row is counted down there, once,
+//               and the transfer is said once, on that tick only: one row of `happened` (what "activity", cue
+//               "money.fine" or "money.price", id the top stack, at where it lay, on the man) and
+//               `world.things.owedTaken` (the lead's B8272); each stack keeps what it paid (data.owedRow,
+//               owedKind, owedSpent: the game's tick of the spend, owedTick: this tick).
 //     ELSE      no giver, no answer, a hold that is not at the stack, an action cut before the touch, no free
 //               stack: nothing moves, nothing changes seats, the row stays whole and waits for his next action.
 // A stack the player holds, one in the pot or past his line, one on a way (a roll's stacks coming, a wager
@@ -60,7 +64,7 @@ const STACK_HIGH = kindOf("stack").size[1];
  * The game's `money_spent`, shown: a row for a fine or a price. Returns the row, or null: money thrown at a
  * man (cashkept.ts shows that one), or no spend that can be shown.
  */
-export const oweOf = (things: ThingsSlice, e: { readonly to: unknown; readonly stacks: number; readonly what: unknown }, tick: number): OwedRow | null => {
+export const oweOf = (things: ThingsSlice, e: { readonly to: unknown; readonly stacks: number; readonly what: unknown; readonly tick?: number }, tick: number): OwedRow | null => {
   if (thrownCashOf(e.what) !== null) return null;
   if (!Number.isInteger(e.stacks) || e.stacks <= 0) return null;
   if (e.to !== "house" && !isMan(e.to)) return null;
@@ -75,6 +79,7 @@ export const oweOf = (things: ThingsSlice, e: { readonly to: unknown; readonly s
     what: typeof e.what === "string" ? e.what : "",
     stacks: e.stacks,
     since: tick,
+    spent: typeof e.tick === "number" && Number.isFinite(e.tick) ? e.tick : tick - 1,
     aim: null,
     take: null,
     usedAct: -1,
@@ -220,10 +225,19 @@ const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | und
       t.data.pile = to.pile;
       startPath(t, to.at, qLying(to.yaw), tick, clock, { delayTicks: k * 3, by: { seat: row.hand, kind, nth: k, of: column.length } });
     }
+    // What it paid, kept on the stack: the row, fine or price, the game's tick of the spend, the tick it was taken.
     t.data.owedRow = row.n;
+    t.data.owedKind = row.kind;
+    t.data.owedSpent = row.spent;
+    t.data.owedTick = tick;
   });
   stampTop(column);
   row.stacks -= column.length;
+  // THE TRANSFER, SAID ONCE, ON THIS TICK ONLY (the lead's B8272): one row of `happened` for the sound and the
+  // record of the take for whoever reads the tick.
+  const lay: Vec3 = [Number(top.data.mvFx), Number(top.data.mvFy), Number(top.data.mvFz)];
+  things.happened.push({ what: "activity", cue: row.kind === "fine" ? "money.fine" : "money.price", id: top.id, at: lay, speed: 0, on: row.hand });
+  things.owedTaken = { tick, n: row.n, kind: row.kind, to: row.to, hand: row.hand, what: row.what, spent: row.spent, things: column.map((t) => t.id), at: [lay[0], lay[1], lay[2]], left: row.stacks };
   row.takes += 1;
   row.take = null;
   row.aim = null;

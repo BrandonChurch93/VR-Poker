@@ -353,6 +353,7 @@ export const system: System = {
     world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
     delete world.things.owed;
+    delete world.things.owedTaken;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();

@@ -172,9 +172,10 @@ export interface OwedRow {
   kind: "fine" | "purchase";
   /** The spend's own name (the game's `money_spent.what`). */
   what: string;
-  /** How many stacks are still to be taken, and the tick the game said it. */
+  /** How many stacks are still to be taken, the tick the table was shown the spend, and the game's own tick of it (`money_spent.tick`). */
   stacks: number;
   since: number;
+  spent: number;
   /**
    * The stack his hand is to take: the top of a pile of the player's as it lies now, its middle, and how many
    * go in one take (a column from that top down). Only the oldest row of a hand has one; null while no stack
@@ -231,6 +232,14 @@ export interface ThingsSlice {
    * it. The oldest first. Absent or empty: nothing owed. (Added by table_builder_twenty.)
    */
   owed?: OwedRow[];
+  /**
+   * THE LAST TAKE OF OWED MONEY (owed.ts; the lead's B8272): written on the tick the stacks change seats in the
+   * man's hand and kept until the next take. `tick` is that tick: a reader acts on `tick === world.tick`. The
+   * same tick has one row in `happened`: what "activity", cue "money.fine" or "money.price", id the top stack,
+   * at where it lay, on the man whose hand has it. `spent`: the game's tick of the spend it pays; `left`: what
+   * of that spend is still owed after it. Absent before the first take of a night.
+   */
+  owedTaken?: { tick: number; n: number; kind: "fine" | "purchase"; to: OwedRow["to"]; hand: OwedRow["hand"]; what: string; spent: number; things: string[]; at: Vec3; left: number };
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
   handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number; /** The hand's velocity in each of its last few ticks, newest last: what a throw is read from. (Added by table_builder_twenty, ruling B356.) */ moved?: Vec3[] }>;
   /**
