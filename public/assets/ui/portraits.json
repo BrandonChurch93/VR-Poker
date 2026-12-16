@@ -18,11 +18,11 @@
     },
     "donnie": {
       "file": "portrait-donnie.png",
-      "sha256": "6303e95268b94789a4f98be849dfeadb0b59d71b309f05354b7fbfb78bdce47c",
+      "sha256": "80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327",
       "sources": [
         {
           "file": "public/assets/men/donnie-head.film.glb",
-          "sha256": "6303e95268b94789a4f98be849dfeadb0b59d71b309f05354b7fbfb78bdce47c"
+          "sha256": "80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327"
         },
         {
           "file": "public/assets/men/donnie-body.film.glb",
@@ -30,7 +30,7 @@
         }
       ],
       "commit": "20fb5d52",
-      "renderedAt": "2026-12-15T17:00:49.985Z"
+      "renderedAt": "2026-12-15T21:22:17.308Z"
     },
     "sal": {
       "file": "portrait-sal.png",

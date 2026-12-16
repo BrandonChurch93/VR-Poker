@@ -1,5 +1,5 @@
 // The 22 rows of "The product" in kit/09-QA-GAUNTLET.md, each with what this machine measured on one commit.
-// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--nightsheet FILE] [--captions FILE,FILE] [--reading DIR] [--emulator FILE,FILE] [--page FILE,FILE] [--no-browser] [--out DIR]
+// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--nightsheet FILE] [--captions FILE,FILE] [--reading DIR] [--emulator FILE,FILE] [--page FILE,FILE] [--visitor DIR] [--no-browser] [--out DIR]
 //
 // It measures nothing by eye and nothing at the live address. For a row it gathers:
 //   - the lines of a Phase 8 gate run that are the row's own check (given with --gate, read by their names);
@@ -9,11 +9,12 @@
 // measure was red; else NOT MEASURED, which counts as not passed. kit/PROGRESS.md is not written by this tool:
 // the file it makes is what "QA results" would be filled from.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { emulatorEvidence, CONTROLLERS_LACK, SEAT_LACK } from "./qa-emulator.mjs";
-import { pageEvidence, rowOf, PAGE_ROWS } from "./qa-page.mjs";
+import { pageEvidence, rowOf, PAGE_ROWS, MODES_LACK, SLOW_LACK } from "./qa-page.mjs";
+import { visitorEvidence, CLIP_LACK, STATE_LACK } from "./qa-visitor.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const LIVE = "not measured at the live address";
@@ -42,8 +43,8 @@ export const ROWS = [
   { n: 16, path: "A phone-width window; a browser without WebGL", gate: [], tests: ["tests/page.test.ts", "tests/page.contextlost.test.ts"], lacks: ["two stills: a phone-width window, a browser without WebGL"] },
   { n: 17, path: "The page by keyboard only", gate: [], tests: ["tests/page.test.ts", "tests/ui.lettering.test.ts", "tests/copy.credits.test.ts", "tests/copy.seated.test.ts", "tests/copy.note.test.ts"], lacks: ["a report of every control reached and worked by keyboard only in a real browser"] },
   { n: 18, path: "The review menu", gate: [/README\.md` lists every review parameter/, /every event it names plays from an address/], tests: ["tests/engine.test.ts"], lacks: ["each README example opened in a browser, and a bad value's console note read there"] },
-  { n: 19, path: "`?mode=probe` and `?mode=face`", gate: [], tests: ["tests/ui.faceview.test.ts"], lacks: ["stills of `probe` ending in text that can be copied and of the face viewer, stepped and smooth"] },
-  { n: 20, path: "Loading", gate: [], tests: ["tests/page.defer-load.test.ts", "tests/livesound.loader.test.ts", "tests/talk.startreading.test.ts"], lacks: ["a test with the network slowed, in a real browser"] },
+  { n: 19, path: "`?mode=probe` and `?mode=face`", gate: [], tests: ["tests/ui.faceview.test.ts"], lacks: [MODES_LACK] },
+  { n: 20, path: "Loading", gate: [], tests: ["tests/page.defer-load.test.ts", "tests/livesound.loader.test.ts", "tests/talk.startreading.test.ts"], lacks: [SLOW_LACK] },
   { n: 21, path: "Comfort", gate: [/game in a real headset/], tests: [], lacks: ["frame runs of the fireball, the flare and the lamp", "a check that nothing moves the player or the horizon"] },
   { n: 22, path: "Words", gate: [], tests: ["tests/ui.words3d.test.ts", "tests/ui.lettering.test.ts"], lacks: ["a sheet of frames from a whole night", "the reading test of row 13"] },
 ];
@@ -175,7 +176,7 @@ const run = () => {
   const value = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : "");
   const gateFile = value("--gate");
   if (!gateFile || !existsSync(resolve(root, gateFile))) {
-    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--captions <caption-night records, with commas>] [--reading <the folder of tools/reading.mjs>] [--emulator <records of tools/emulator/hands-play.mjs --input controller and tools/emulator/seat.mjs, with commas>] [--page <records of tools/pagestills.mjs, tools/keyboardpass.mjs and tools/reviewmenu.mjs, with commas>] [--no-browser] [--out DIR]");
+    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--captions <caption-night records, with commas>] [--reading <the folder of tools/reading.mjs>] [--emulator <records of tools/emulator/hands-play.mjs --input controller and tools/emulator/seat.mjs, with commas>] [--page <records of tools/pagestills.mjs, tools/keyboardpass.mjs and tools/reviewmenu.mjs, with commas>] [--visitor <the folder of tools/visitor.mjs>] [--no-browser] [--out DIR]");
     return 2;
   }
   const noBrowser = args.includes("--no-browser");
@@ -219,6 +220,19 @@ const run = () => {
   // --page FILE[,FILE]: the records of tools/pagestills.mjs (row 16), tools/keyboardpass.mjs (row 17) and
   // tools/reviewmenu.mjs (row 18).
   const pageRecords = value("--page").split(",").filter(Boolean).map((f) => ({ file: f, record: readJson(resolve(root, f)) })).filter((x) => x.record);
+  // --visitor DIR: the folder of tools/visitor.mjs (visitor.json, hand.mp4, state.before.json, state.after.json)
+  // for row 3.
+  const visitorDir = value("--visitor") ? resolve(root, value("--visitor")) : "";
+  const visitorRecord = visitorDir ? readJson(join(visitorDir, "visitor.json")) : null;
+  const visitorFiles = visitorDir
+    ? {
+        clip: existsSync(join(visitorDir, "hand.mp4")) ? { path: `${value("--visitor").replace(/\/$/, "")}/hand.mp4`, bytes: statSync(join(visitorDir, "hand.mp4")).size } : null,
+        before: readJson(join(visitorDir, "state.before.json")),
+        after: readJson(join(visitorDir, "state.after.json")),
+        beforePath: `${value("--visitor").replace(/\/$/, "")}/state.before.json`,
+        afterPath: `${value("--visitor").replace(/\/$/, "")}/state.after.json`,
+      }
+    : {};
   // A record made on an earlier commit is read as this commit's only when git says the game's own files (src,
   // public, config, script) are the same in both: then only papers and tools were committed since.
   const sameGameAs = (commit) => {
@@ -248,6 +262,14 @@ const run = () => {
       const e = sheetEvidence(sheetRecord, sameGame ? of : head);
       out.lacks = [...out.lacks.filter((l) => l !== "a sheet of frames from a whole night"), ...e.lacks];
       if (e.line) out.evidence = [sameGame && !head.startsWith(of) && !of.startsWith(head) ? `${e.line}; made on commit ${of}, whose src, public, config and script are the same as this commit's` : e.line];
+    }
+    if (row.n === 3) {
+      const given = visitorRecord && sameGameAs(visitorRecord.commit) ? { ...visitorRecord, commit: head } : visitorRecord;
+      const e = visitorEvidence(given, visitorFiles, head);
+      out.lacks = [...out.lacks.filter((l) => l !== CLIP_LACK && l !== STATE_LACK), ...e.lacks];
+      const older = visitorRecord && sameGameAs(visitorRecord.commit) && !head.startsWith(visitorRecord.commit) && !String(visitorRecord.commit).startsWith(head);
+      if (e.lines.length) out.evidence = [...e.lines.map((l) => short(l, 700)), ...(older ? [`the record was made on commit ${visitorRecord.commit}, whose src, public, config and script are the same as this commit's`] : [])];
+      if (e.red) out.verdict = "FAIL";
     }
     if (row.n === 13) {
       const e = captionEvidence(captionRecords.map((r) => (sameGameAs(r?.commit) ? { ...r, commit: head } : r)), head);
