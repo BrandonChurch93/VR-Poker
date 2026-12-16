@@ -322,6 +322,13 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
       if (ar !== br) return ar - br;
       if (ar === 0) return Number(b.data.pathT0) - Number(a.data.pathT0) || (a.id < b.id ? 1 : -1);
       if (ar === 1 && hand(a) !== hand(b)) return hand(a) - hand(b);
+      // Of a roll's change still in the dealer's hand (all at one point): the last made first. It is the top of
+      // the pillar he brings (the lower the `nth`, the lower it lies in the hand and in the player's pile), so the
+      // push takes from the top and the rest come to lie in the order they are held (the lead's B8313: "topmost
+      // first ... no pulling from underneath"). Before: the first made, the one that lands lowest.
+      const an = changeByOf(a)?.nth;
+      const bn = changeByOf(b)?.nth;
+      if (an !== undefined && bn !== undefined && an !== bn) return bn - an;
       return b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1);
     })
     .slice(0, stacks);

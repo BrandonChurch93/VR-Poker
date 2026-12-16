@@ -126,7 +126,8 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     const made = breakRoll(world.things, "You", F, clock);
     const bet = pushToPot(world.things, "You", 1, F, clock);
     expect(bet.length).toBe(1);
-    expect(made.includes(bet[0]!)).toBe(true);
+    // The bet takes the top of the pillar he brings: the last made.
+    expect(bet[0]).toBe(made[WORTH - 1]);
     expect([bet[0]!.data.mvSeat, bet[0]!.data.mvKind, bet[0]!.data.mvFromHand, moneySpotOf(bet[0]!), bet[0]!.owner]).toEqual([DEALER, "change_out", true, "pot", null]);
     expect(made.every((t) => typeof t.data.mvTx === "number" && typeof t.data.mvTy === "number")).toBe(true);
     const after = counts();
