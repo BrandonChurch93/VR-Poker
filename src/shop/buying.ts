@@ -120,12 +120,13 @@ export interface ServeGate {
    */
   readonly salTakesMoney?: boolean;
   /**
-   * True while the table waits on Sal himself: a step of a hand is his to take (his ante, the shuffle, the deal,
-   * the round to open, his turn, the pot), or his step between hands has come due. No serve begins (B8470;
-   * kit/13-SHOP.md, section 4: "Sal serves at the next gap in the game's own talk (level 1) and never while he is
-   * dealing. Buying never takes or skips the player's turn"). A serve brings a line of his and a take of the
-   * price; begun while the table waited on him, each order put its line and its take in front of his step. A wait
-   * for another seat, and the game's own pause between hands, are gaps, and he serves in them as before.
+   * True while the table waits on Sal himself: a step of the game's is his and has come due (his ante, the
+   * shuffle, the deal, the round to open, his turn, the pot), or the game has stepped within the last few ticks and
+   * his body has yet to begin what it ordered. No serve begins (B8470; kit/13-SHOP.md, section 4: "Sal serves at
+   * the next gap in the game's own talk (level 1) and never while he is dealing. Buying never takes or skips the
+   * player's turn"). A serve brings a line of his and a take of the price; begun while the table waited on him,
+   * each order put its line and its take in front of his step. A wait for another seat, and the game's own pause
+   * before a step of his comes due, are gaps, and he serves in them as before.
    */
   readonly tableWaitsOnSal?: boolean;
 }
