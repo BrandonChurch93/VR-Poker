@@ -9,6 +9,7 @@ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
+import { applyHair, shopHairOf } from "../../../faces/hair";
 import type { ManState } from "../../../core/world";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
@@ -594,6 +595,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     if (head) {
       applyFace(head, face);
       order.push("applyFace");
+      applyHair(head, shopHairOf(world)); // the shop's clippers and tonic (src/faces/hair.ts); writes only when a flag of his changed
     }
     applyBody(body, face);
     order.push("applyBody");
