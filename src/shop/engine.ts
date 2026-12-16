@@ -338,6 +338,8 @@ export class ShopEngine {
   /** The table's things and the head as last read (`readWorld`): what the cap counts from. Never written. */
   private roomThings: readonly Thing[] | null = null;
   private roomHead: { p: readonly number[]; q: readonly number[] } | null = null;
+  /** The gate's word of the last step: the price is taken by his hand before the reach (ServeGate.priceFirst). */
+  private priceFirst = false;
   /**
    * The cap (src/shop/cap.ts, B813), asked before Sal's reach for an order begins (B851, 1): the orders to
    * go first, or that it waits. With no room read yet nothing stands, so nothing goes and nothing waits.
@@ -593,6 +595,7 @@ export class ShopEngine {
     this.ensureValidWallet();
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
+    this.priceFirst = gate.priceFirst === true;
     for (let i = this.printsOut.length - 1; i >= 0; i--) {
       if (this.tick <= this.printsOut[i]!.outTick) continue;
       this.printsOut.splice(i, 1);
@@ -1417,7 +1420,13 @@ export class ShopEngine {
     let serving: PendingServe | null = null;
     for (let i = 0; i < queue.length; i++) {
       const o = queue[i];
-      if (o.phase === "queued" || o.phase === "waiting") {
+      // The price first (ServeGate.priceFirst; the lead's B8813): an order whose price is asked of the game is no
+      // serve yet. The game may still refuse it, and paid, his hand takes the price before he reaches under: a serve
+      // seen for those ticks began his body's "serve" with nothing to hand over, and under it his hand's own
+      // business with the money did not begin (the men's builder, Dec 16, 2026: his "break a roll" lost). It is an
+      // order that waits, as it was a tick before, and its plate stays ORDERED.
+      const asked = this.priceFirst && o.phase === "taking_payment";
+      if (o.phase === "queued" || o.phase === "waiting" || asked) {
         const row = rowAt(this.nowOrders, orders++, blankOrder);
         row.uid = o.uid;
         row.item = o.itemId;
@@ -1429,7 +1438,7 @@ export class ShopEngine {
         row.item = o.itemId;
         row.stacks = o.paidStacks;
       }
-      if (serving === null && (o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding")) serving = o;
+      if (serving === null && !asked && (o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding")) serving = o;
     }
     shop.orders = keptRows(this.nowOrders, orders, shop.orders);
     // The launched rocket is looked for here, before this tick's `gone` is written (the lead's B4028 (2), ONE

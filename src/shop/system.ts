@@ -195,10 +195,18 @@ const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultCon
   // His body in an action of the game's (the men's busyUntil: his take of money owed is one), or money owed to
   // his hand that lies free for it (src/scenes/table/owed.ts: a row with an aim). A debt with no stack lying free
   // holds nothing: he cannot take it, and the shop goes on.
+  // And money owed to his hand that is on its way to lie free: a stack of the player's pile on a path that has
+  // paid nothing yet (a roll broken for the price: its stacks come down over the next ticks, and the table gives
+  // the row no aim until one lies; MEASURED Dec 16, 2026, night.later seed 93, an extinguisher: spent on tick
+  // 3089, the roll's four stacks in the air from 3090, the first down on 3092, aimed on 3093). The price is taken
+  // before the thing is served (kit/13-SHOP.md:37), so the serve waits for them to lie, as for a price that lies.
   const sal = world.men.Sal;
+  const owedToSal = (world.things.owed ?? []).filter((row) => row.hand === "Sal" && row.stacks > 0);
   const salTakesMoney =
     (sal.busyUntil !== null && world.tick < sal.busyUntil) ||
-    (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null);
+    owedToSal.some((row) => row.aim !== null) ||
+    (owedToSal.length > 0 &&
+      (world.things.list ?? []).some((t) => t.kind === "stack" && t.owner === "You" && t.data.spot === "pile" && t.heldBy === null && t.data.path === true && t.data.owedRow === undefined));
   // The table waits on him: a step of the game's is his, has come due by the game's own pace, and it is his own
   // mouth that holds it (a man does not move while he says a line: his reply to a thing bought, MEASURED on
   // night.later seed 93 from the end of his take on tick 624). The serve waits for his line and the step after
@@ -232,6 +240,9 @@ const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultCon
     // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
     nightOver: world.game.over || world.game.view?.nightOver === true,
     deferSpendToGame: true,
+    // The price before the thing (kit/13-SHOP.md:37; the lead's B8777): the table shows a price as money owed
+    // and his hand takes it (salTakesMoney above), so the reach waits for it.
+    priceFirst: true,
     gameMoneySpent,
     gameSpendRefused,
   };
