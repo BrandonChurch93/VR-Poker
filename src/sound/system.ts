@@ -224,6 +224,11 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
       return { id: "money.rake", source: "table", force: TUNING.plainForce };
     case "keys_staked":
       return { id: "keys.drop", source: "seat:You", force: TUNING.plainForce };
+    // A man puts his stacks in the middle against the keys: the table pushes them to the pot as a call
+    // (src/scenes/table/index.ts, `kind: "call"`). "A banded stack pushed over the line: bet, call or raise".
+    // Silent until Dec 16, 2026 (the lead's B8433).
+    case "keys_matched":
+      return { id: "money.push", source: `seat:${e.man}`, force: money(e.stacks) };
     default:
       return null;
   }
@@ -296,6 +301,10 @@ export interface MarkSound {
   at?: number;
   /** The one man whose action it is, where the sound is of his own things (his cloth). Left out: any man. */
   man?: "Sal" | "Vince" | "Donnie";
+  /** Only this way of the action (the men's `variant` of the run). Left out: every way. */
+  variant?: number;
+  /** Only the n-th mark of this name in one run of the action, 0 the first (a piece that already holds both raps). Left out: every mark. */
+  nth?: number;
   /** The row of sound/sounds.json played once on each such mark. Not on the list: asked for, and silent. */
   id: string;
   /** How hard each mark of one run of the action sounds, 0 to 1, in the order of its marks. A mark the list
@@ -359,6 +368,22 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // the right hand down by his cards: its key at 0.35 carries the mark `knock` ("forward, a slap on the felt"); the
   // other two variants carry no mark and stay silent. The list: table.slap, "a man laughs and hits the table".
   { action: "laugh", mark: "knock", id: "table.slap" },
+  // FIVE MORE, Dec 16, 2026 (the lead's B8428 and B8433: a shipped sound for a trigger nothing answers, where it truly
+  // fits; the sound builder's call on each). MEASURED silent in whole nights of seeds 2 and 5 before this.
+  // "take stacks back": a man takes back the stacks nobody called (`grab` at the line). "A stack picked up".
+  { action: "take stacks back", mark: "grab", id: "money.handle" },
+  // "break a roll": the dealer takes the player's roll (`grab`) and makes stacks of it. "A stack picked up, counted".
+  { action: "break a roll", mark: "grab", id: "money.handle" },
+  // "nudge": the dealer's hand comes down by the pot twice (two keys marked `knock`) when the player keeps him
+  // waiting. "The player's or a man's knuckles", "two knuckles rapping twice": the piece holds both raps, so the first
+  // mark alone starts it.
+  { action: "nudge", mark: "knock", nth: 0, id: "table.knock" },
+  // "call the ante", its second way alone (src/scenes/sal/built/played.ts, ANTE_HOW: "raps his knuckles twice and
+  // opens his palm"; the other two pat the felt or point round the table and stay silent). The same knuckles.
+  { action: "call the ante", mark: "knock", variant: 1, id: "table.knock" },
+  // "shoot his cuffs" (1.6 s; Vince's business alone): his right hand is at his left cuff at the key 0.25 and pulls
+  // it to 0.4. "Vince moves", "an old leather jacket creaking softly at the elbow".
+  { action: "shoot his cuffs", at: 0.25, id: "cloth.leather", man: "Vince" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
@@ -370,18 +395,18 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
     const now = world.men[man];
     if (now.action !== "idle") {
       for (const row of table) {
-        if (row.at === undefined || row.action !== now.action || (row.man && row.man !== man)) continue;
+        if (row.at === undefined || row.action !== now.action || (row.man && row.man !== man) || (row.variant !== undefined && row.variant !== now.variant)) continue;
         if (world.tick === now.actionSince + Math.round(row.at * (now.actionUntil - now.actionSince))) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[0] ?? TUNING.plainForce });
       }
     }
     const marks = actionMarks(world, man);
     if (!marks.length) continue;
     for (const row of table) {
-      if (row.mark === undefined || (row.man && row.man !== man)) continue;
+      if (row.mark === undefined || (row.man && row.man !== man) || (row.variant !== undefined && row.variant !== now.variant)) continue;
       // The n-th mark of this name in the action takes the n-th level of the list.
       const same = marks.filter((m) => m.action === row.action && m.mark === row.mark);
       same.forEach((m, n) => {
-        if (m.tick === world.tick) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[n] ?? TUNING.plainForce });
+        if (m.tick === world.tick && (row.nth === undefined || row.nth === n)) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[n] ?? TUNING.plainForce });
       });
     }
   }

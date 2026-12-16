@@ -289,7 +289,7 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
 
   it("the palm on the table (Dec 15, 2026): table.slap starts on the knock of a man's laugh, once, at his seat, in the one variant that brings his hand down on the felt; the two other laughs, a laugh cut before the knock and another action's knock sound none; a night gains that row alone", () => {
     const ONE: MarkSound[] = [{ action: "laugh", mark: "knock", id: "table.slap" }];
-    expect(MARK_SOUNDS.slice(17)).toEqual(ONE);
+    expect(MARK_SOUNDS.slice(17, 18)).toEqual(ONE); // five more stand after it since Dec 16, 2026 (tests/sound.moremarks.test.ts)
     expect(SOUND.has("table.slap")).toBe(true);
     const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
     const men = (man: "Sal" | "Vince" | "Donnie", doing: object, tick: number) => ({ tick, men: { Sal: still, Vince: still, Donnie: still, [man]: doing } }) as unknown as World;
@@ -316,7 +316,7 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     // no man laughs that way, so the count printed is 0 (MEASURED in 60,000 ticks: seed 2 one, Donnie at tick 55,583,
     // gain 0.371; seeds 3 and 1987 none).
     const before = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 17) }));
-    const after = night(createSoundSystem());
+    const after = night(createSoundSystem({ markSounds: MARK_SOUNDS.slice(0, 18) }));
     const gained = after.rows.filter((e) => e.id === "table.slap");
     expect(before.rows.filter((e) => e.id === "table.slap")).toEqual([]);
     expect(gained.every((e) => e.action === "play" && e.kind === "sound" && /^seat:(Sal|Vince|Donnie)$/.test(String(e.source)))).toBe(true);

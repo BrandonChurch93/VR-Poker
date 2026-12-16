@@ -39,7 +39,11 @@ describe("the pinned numbers of the list are written by a tool that changes numb
     expect(out.listText).toContain("seed 2: the list read ends in tick 71,234 with 2,001 sound rows;");
     expect(pinnedNight(out.listText)).toEqual({ endedAt: 71234, rows: 2001 });
     // The silent lengths' pins are not the list's: they stay where no night with silent lengths is handed in.
-    expect(out.listText).toContain('expect(first(silent)).toContain("ends in tick 67201");');
+    // Read from the test as it stands, not written here: the pin is the lead's and moves with the night (it was 67,201
+    // when this line named it; 67,217 on Dec 16, 2026), and this test asks only that the tool leaves it alone.
+    const silentPin = listText.match(/expect\(first\(silent\)\)\.toContain\("ends in tick \d+"\);/g) ?? [];
+    expect(silentPin.length).toBe(1);
+    expect(out.listText).toContain(silentPin[0]!);
     expect(pinnedSilentNight(out.listText)).toEqual(pinnedSilentNight(listText));
     // As many assertions after as before: none removed, none skipped, none turned into a range.
     const count = (t: string, re: RegExp) => (t.match(re) ?? []).length;
