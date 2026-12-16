@@ -78,6 +78,10 @@ export interface Night {
   /** Earliest scheduled attempt at the pending move. A gate may defer it.
    * A human turn has no scheduled move; never expose the previous actor's time. */
   readonly nextStepTick: number | null;
+  /** The tick the next nudge of a slow player comes due on (nudge_due is recorded on it while he still has
+   * not moved), by the nudge times of the step he is waited on at. Null when the table waits on a man, on a
+   * step with no nudges, or when every nudge of this wait has been said. Read only: nothing is counted or moved. */
+  readonly nextNudgeTick: number | null;
   /** A number that goes up each time the thing waited for changes. */
   readonly stepNumber: number;
   /** Steps one tick. `given` are the player's moves that commit on this tick (only read when the night has no player of its own). */
@@ -429,6 +433,11 @@ export const createNight = (options: NightOptions = {}): Night => {
       if (game.over || !step) return null;
       if (step.actor !== "You" || player) return dueTick;
       return step.what === "stake_keys" ? stepCameTick + ticksOf(n, n.keysHoldSeconds) : null;
+    },
+    get nextNudgeTick() {
+      if (game.over || !step) return null;
+      const nudges = nudgeTimes(step);
+      return nudges && nudgesSaid < nudges.at.length ? stepCameTick + ticksOf(n, nudges.at[nudgesSaid]) : null;
     },
     get stepNumber() {
       return stepNumber;

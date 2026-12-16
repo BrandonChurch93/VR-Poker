@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { gripFor, heldAs } from "../src/hands/grips";
 import { lookPose } from "../src/hands/poses";
-import { pinchPointLocal } from "../src/hands/skeleton";
 import { add, dist, rot } from "../src/hands/math";
 import { KINDS } from "../src/scenes/table/kinds";
 import { rankingCard } from "../src/ui/cards";
@@ -59,12 +58,12 @@ describe("ranking card size, held pose, margin grip, and paper stock (B397a, B40
     expect(faceNormal[1]).toBeGreaterThan(0.65);
   });
 
-  it("grips the ranking card in the bottom margin without covering any hand name or pip", () => {
-    const grip = gripFor("right", rkShape);
-    const pinch = pinchPointLocal("right");
-    // Card centre is shifted out along -z from pinchPoint by >= 82% of half-length so pinch stays in bottom margin
-    const offsetZ = pinch[2] - grip.thingInHand.p[2];
-    expect(offsetZ / rkShape.radius).toBeGreaterThanOrEqual(0.82);
+  it("keeps the foot of the ranking card's print blank for the grip (the hand itself: tests/ui.ranking.grip-print.test.ts)", () => {
+    // (Until Dec 16, 2026 this asked that the card's middle be 82% of its half-length out from the hand's pinch point.
+    // That was a number of the old pinch; the read cards' hold of B8224 has the thumb's pad on the face, and where
+    // the pinch point is says nothing of it. The lead's B8301 replaced it: tests/ui.ranking.grip-print.test.ts
+    // carries the drawn skin of both hands, at the read pose, from the eyes onto the print and holds it clear of
+    // every dot of ink. The print's own blank foot is still held here.)
 
     // Bottom 8% of the ranking card texture is a clean blank grip margin (no dark ink pixels)
     const card = rankingCard(42, false, boxW / boxD);

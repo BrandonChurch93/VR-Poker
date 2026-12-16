@@ -1,120 +1,223 @@
-// E5.04 (Sal, E5.m02): THE PLAYER PUT THE LAMP OUT EARLIER AND REACHES FOR ITS CHAIN AGAIN; SAL COVERS THE POT
-// (script/lines.json, detail "he covers the pot with both arms"; the lead's B8146, and his word of 11:53 PM MT,
-// Dec 15, 2026: "please implement E5.04").
-// Played on the real engine and the real systems, night.later, seed 1987. The two things of the lamp are handed to
-// the game as the player's `thing` by a press "move:{...}" (the moves' own reader, src/hands/moves.ts): the game
-// says thing_done, the talk hears it, Sal's puppet starts the line's act. Every reading is in ticks.
-// WHAT IS HELD HERE: the hearing, the line, the control and the money. HIS ACT IS NOT STARTED ON THIS TREE: see the
-// last block for the measure that keeps it out.
-import { describe, expect, test } from "vitest";
+// The player's right hand closes on the actual chain, pulls it, leaves and
+// comes back open. Neither a poker move nor a row of speech is injected.
+import { Vector3, type Object3D } from "three";
+import { expect, test } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
-import type { Inputs, InputSource, Thing, World } from "../src/core/world";
+import { stillInputs, type Vec3, type World } from "../src/core/world";
 import type { GameEvent } from "../src/game/events";
-import { scriptedHands } from "../src/hands/sources/scripted";
-import { tablePort } from "../src/hands/table-port";
-import { moneyOf, potOf, stacksWorth } from "../src/scenes/table/money";
+import { sub } from "../src/hands/math";
+import { controllerHands, GRIP_TO_WRIST } from "../src/hands/sources/controllers";
+import { coverOf, gestureAt, stepGesture } from "../src/scenes/men/gesture";
+import { linePoseAt } from "../src/scenes/men/lineplay";
+import { lampPlaces } from "../src/scenes/room/room";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { boneNumbers, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { cardsAt, fanUpOf, handOf, salLaysCardsDown } from "../src/scenes/table/cards";
+import { LINE } from "../src/scenes/table/layout";
+import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
+import { halfOf } from "../src/scenes/table/things";
 
-const clock = clockNumbers(config);
-const K = Math.round(clock.tickHz / clock.puppetStepHz);
-const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
-/** The name his act of the line would have (src/scenes/sal/puppet/actions.ts, `actActionOf`). */
-const ACT = "act E5.04";
-/** The night's tick the lamp goes out, and the tick the hand comes near its chain again. MEASURED: by 1,500 the lines of the dark (C8.01 to C8.05) are over and Sal is idle. */
-const OUT_AT = 30;
-const REACH_AT = 1500;
-const PLAYED = 1900;
-const press = (name: string) => `move:${JSON.stringify({ do: "thing", name })}`;
+const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+const seats = ["You", "Sal", "Vince", "Donnie"] as const;
+const point = (o: Object3D) => o.getWorldPosition(new Vector3());
+const backAt = 1500;
+const id = "E5.04";
 
-const sum = (list: Thing[]) => list.reduce((a, t) => a + stacksWorth(t), 0);
-const play = (presses: Map<number, string>) => {
-  const n = startNight({ preset: "night.later", seed: 1987 });
-  const world = n.engine.world as World;
-  const hands = scriptedHands(config, tablePort, n.engine.ctx.random, []);
-  let asked = 0;
-  n.setSource({
-    name: "scripted",
-    gripBlend: 1,
-    at: (tick: number, w: Readonly<World>): Inputs => {
-      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
-      const p = presses.get(asked);
-      if (p) inputs.presses.push(p);
-      asked += 1;
-      return inputs;
-    },
-  } as unknown as InputSource);
-  const done: { tick: number; name: string }[] = [];
-  const lines: { tick: number; id: string; speaker: string; end: number }[] = [];
-  const sal: { tick: number; action: string; since: number; until: number; lineId: string | null }[] = [];
-  const through: { tick: number; action: string; table: number[]; game: number[]; pot: string }[] = [];
-  let last = "";
-  for (let i = 0; i < PLAYED; i++) {
-    n.engine.step(1);
-    for (const e of world.game.happenings as GameEvent[]) if (e.kind === "thing_done") done.push({ tick: world.tick, name: e.name });
-    for (const l of world.talk.started) lines.push({ tick: world.tick, id: l.lineId, speaker: l.speaker, end: l.endTick });
-    const s = world.men.Sal;
-    const now = `${s.action}@${s.actionSince}`;
-    if (now !== last) {
-      sal.push({ tick: world.tick, action: s.action, since: s.actionSince, until: s.actionUntil, lineId: s.lineId ?? null });
-      last = now;
+function lampNight(pull: boolean, preset: "night.later" | "hand.before-draw" = "night.later") {
+  const n = startNight({ preset, seed: 1987, byHands: true, autoplay: false });
+  const base = n.engine.world.tick;
+  const [x, y, z] = lampPlaces(n.engine.world.room).handle;
+  const rest: Vec3 = [x + 0.25, y - 0.3, z + 0.3];
+  const grip: Vec3 = [x + 0.02, y - 0.03, z + 0.09];
+  const low: Vec3 = [grip[0], grip[1] - 0.06, grip[2]];
+  const move = (a: Vec3, b: Vec3, t: number) => a.map((v, i) => v + (b[i]! - v) * t) as Vec3;
+  n.setSource(controllerHands(at => {
+    const t = at - base;
+    let p = rest;
+    if (pull && t < 142) {
+      if (t < 40) p = move(rest, grip, (t + 1) / 40);
+      else if (t < 52) p = grip;
+      else if (t < 72) p = move(grip, low, (t - 51) / 20);
+      else if (t < 112) p = low;
+      else p = move(low, rest, (t - 111) / 30);
     }
-    if (world.tick >= REACH_AT) {
-      through.push({
-        tick: world.tick,
-        action: s.action,
-        table: [...SEATS.map((seat) => sum(moneyOf(world.things, seat))), sum(potOf(world.things))],
-        game: [...SEATS.map((seat) => world.game.view!.seats[seat].stacks), world.game.view!.potStacks],
-        pot: potOf(world.things).map((t) => `${t.id}:${t.p.map((v) => v.toFixed(4)).join("/")}`).join(" "),
-      });
-    }
+    const j = t - backAt;
+    if (j >= 0 && j < 100) p = move(rest, grip, Math.min(1, (j + 1) / 40, (99 - j) / 40));
+    return {
+      head: { p: [x, y - 0.25, z + 0.45], q: [0, 0, 0, 1] },
+      left: { grip: { p: sub([x - 0.25, rest[1], rest[2]], GRIP_TO_WRIST), q: [0, 0, 0, 1] }, trigger: 0, squeeze: 0 },
+      right: { grip: { p: sub(p, GRIP_TO_WRIST), q: [0, 0, 0, 1] }, trigger: Number(pull && t >= 40 && t < 82), squeeze: 0 },
+    };
+  }, stillInputs(0, config)));
+  return n.engine;
+}
+
+const money = (w: World) => ({
+  table: [...seats.map(seat => worthOf(moneyOf(w.things, seat))), worthOf(potOf(w.things))],
+  game: [...seats.map(seat => w.game.view!.seats[seat].stacks), w.game.view!.potStacks],
+  pot: potOf(w.things).map(t => [t.id, t.owner, t.heldBy, ...t.p, ...t.q]),
+});
+
+test("reaching an unpulled chain alone earns neither the warning nor the cover", () => {
+  const e = lampNight(false), w = e.world;
+  const heard: string[] = [];
+  for (let t = 0; t < backAt + 260; ++t) {
+    e.step(1);
+    for (const row of w.game.happenings as GameEvent[]) if (row.kind === "thing_done") heard.push(row.name);
+    expect(w.talk.started.some(l => l.lineId === id)).toBe(false);
+    expect(w.men.Sal.gesture?.id).not.toBe(id);
   }
-  return { done, lines, sal, through };
-};
+  expect(heard).toEqual(["lamp.reach"]);
+  expect(w.room.lamp.pulls).toBe(0);
+}, 60_000);
 
-describe("E5.04: the lamp was put out earlier tonight and the hand comes near its chain again", () => {
-  const run = play(new Map([[OUT_AT, press("lamp.out")], [REACH_AT, press("lamp.reach")]]));
-  const line = () => run.lines.find((l) => l.id === "E5.04")!;
-
-  test("the game hears both things once, and Sal says E5.04 once, on the game's tick of the reach", () => {
-    console.log(`MEASURED E5.04: things ${run.done.map((d) => `${d.tick} ${d.name}`).join(", ")}; lines ${run.lines.filter((l) => l.id.startsWith("C8.") || l.id.startsWith("E5.")).map((l) => `${l.tick} ${l.id} ${l.speaker}`).join(", ")}; Sal's actions from the reach: ${run.sal.filter((s) => s.tick >= REACH_AT).map((s) => `${s.tick} ${s.action} (${s.since} to ${s.until})`).join(", ")}`);
-    expect(run.done.map((d) => d.name)).toEqual(["lamp.out", "lamp.reach"]);
-    const said = run.lines.filter((l) => l.id === "E5.04");
-    expect(said.map((l) => l.speaker)).toEqual(["Sal"]);
-    const reach = run.done.find((d) => d.name === "lamp.reach")!;
-    expect(said[0].tick - reach.tick).toBeGreaterThanOrEqual(0);
-    expect(said[0].tick - reach.tick).toBeLessThanOrEqual(1);
-  });
-
-  test("nothing is taken: through the line the money on the table is the game's count seat by seat, and no piece of the pot is moved", () => {
-    const l = line();
-    const inIt = run.through.filter((t) => t.tick >= l.tick && t.tick <= l.end);
-    console.log(`MEASURED E5.04 money You/Sal/Vince/Donnie/pot through the line (ticks ${l.tick} to ${l.end}): the table ${inIt[0].table}, the game ${inIt[0].game}; pieces of the pot: ${inIt[0].pot.split(" ").filter(Boolean).length}; Sal's actions in it: ${[...new Set(inIt.map((t) => t.action))].join(", ")}`);
-    expect(inIt.length).toBe(l.end - l.tick + 1);
-    for (const t of inIt) {
-      expect(t.table, `tick ${t.tick}`).toEqual(t.game);
-      expect(t.pot, `tick ${t.tick}`).toBe(inIt[0].pot);
+test.each([
+  ["rough", "night.later"], ["film", "night.later"],
+  ["rough", "hand.before-draw"], ["film", "hand.before-draw"],
+] as const)("%s %s: both arms guard the live pot for the warning, then withdraw without a transfer", async (tier, preset) => {
+  const actor = await joinFromDisk(tier);
+  seatSal(actor, config);
+  try {
+    const e = lampNight(true, preset), w = e.world;
+    const returnAt = w.tick + backAt;
+    const dealt = preset === "hand.before-draw";
+    const hand = () => handOf(w.things, "Sal").map(c => [c.id, c.owner, c.data.slot, c.data.index]);
+    let cards: ReturnType<typeof hand> | undefined;
+    let laid = 0, returning = 0, lowering = 0, leftStarts = -1;
+    const hands = (["R", "L"] as const).map(side => ({
+      wrist: actor.bones.find(b => b.name === "hand_" + side)!,
+      fingertip: actor.bones.find(b => b.name === "index_3_" + side)!,
+      side,
+    }));
+    const heard: [string, number][] = [], spoken: [string, number][] = [];
+    let then: Vector3[] | undefined, before: ReturnType<typeof money> | undefined;
+    let first = -1, contact = 0, worst = 0, miss = 0, worstAt = -1;
+    let seek: { frame: World; bones: number[] } | undefined;
+    const steps = new Set<number>();
+    for (let t = 0; t < backAt + 230; ++t) {
+      e.step(1);
+      for (const row of w.game.happenings as GameEvent[]) if (row.kind === "thing_done") heard.push([row.name, w.tick]);
+      for (const l of w.talk.started) if (l.lineId === id) spoken.push([l.speaker, w.tick]);
+      if (w.tick < returnAt) continue;
+      const now = money(w);
+      before ??= now;
+      expect(now.game).toEqual(now.table);
+      expect(now).toEqual(before);
+      if (dealt) {
+        const fan = cardsAt(w.things, "fan", "Sal"), row = cardsAt(w.things, "row", "Sal");
+        if (!cards) {
+          expect(fan).toHaveLength(5);
+          expect(fan.every(c => fanUpOf(c) === 1)).toBe(true);
+          cards = hand();
+        }
+        expect(hand()).toEqual(cards);
+        expect(w.men.Sal.cards).toBe("held");
+        expect(fan.length + row.length).toBe(5);
+        if (row.length) {
+          expect(row).toHaveLength(5);
+          expect(row.every(c => !c.data.faceUp && c.heldBy == null)).toBe(true);
+          if (row.every(c => fanUpOf(c) === 0)) ++laid;
+          else ++lowering;
+        } else if (laid && fan.some(c => fanUpOf(c) < 1)) ++returning;
+      }
+      if (first >= 0 && w.tick > first + 31 * k) continue;
+      const order = actor.drawAt(w, w.tick).order;
+      const wrists = hands.map(h => point(h.wrist));
+      if (then) for (const [i, wr] of wrists.entries()) {
+        const gap = wr.distanceTo(then[i]!);
+        if (gap > worst) { worst = gap; worstAt = w.tick; }
+      }
+      then = wrists;
+      const g = gestureAt(w.men.Sal, w.tick, k);
+      const pose = linePoseAt(w, "Sal", w.tick, k);
+      if (g?.id !== id) {
+        expect(pose?.id).not.toBe(id);
+        continue;
+      }
+      if (first < 0) first = w.tick;
+      steps.add(g.step);
+      if (g.share === 0) continue;
+      expect(order).toContain("line");
+      expect(pose?.id).toBe(id);
+      if (dealt && pose?.L) {
+        if (leftStarts === -1) leftStarts = g.step;
+        const row = cardsAt(w.things, "row", "Sal");
+        expect(row).toHaveLength(5);
+        expect(row.every(c => fanUpOf(c) === 0)).toBe(true);
+      }
+      if (!dealt || g.share === 1) expect(pose?.L).toBeDefined();
+      if (g.share < 1) continue;
+      ++contact;
+      const top = Math.max(...potOf(w.things).map(t => t.p[1] + halfOf(t)));
+      for (const h of hands) {
+        const tip = point(h.fingertip);
+        const aim = pose![h.side]!.at;
+        miss = Math.max(miss, tip.distanceTo(new Vector3(...aim)));
+        expect(Math.hypot(tip.x, tip.z)).toBeLessThan(LINE.potDiscRadius);
+        expect(tip.x * (h.side === "R" ? -1 : 1)).toBeGreaterThan(0.025);
+        expect(tip.y - top).toBeGreaterThan(0.025);
+        expect(tip.y - top).toBeLessThan(0.14);
+      }
+      seek ??= { frame: JSON.parse(JSON.stringify(w)) as World, bones: boneNumbers(actor) };
     }
-  });
-});
+    console.log("MEASURED", tier, preset, { heard, spoken, first, steps: steps.size, contact, laid, lowering, returning, leftStarts,
+      worstMm: worst * 1000, worstAt, missMm: miss * 1000, stacks: before?.game });
+    expect(heard.map(([name]) => name)).toEqual(["lamp.reach", "lamp.out", "lamp.reach"]);
+    expect(spoken).toEqual([["Sal", heard[2]![1]]]);
+    expect(w.room.lamp.pulls).toBe(1);
+    expect(w.room.lamp.chainHeldBy).toBeNull();
+    expect(w.room.lamp.on).toBe(false);
+    expect(before!.pot.length).toBeGreaterThan(0);
+    expect(first - spoken[0]![1]).toBeGreaterThanOrEqual(0);
+    expect(first - spoken[0]![1]).toBeLessThanOrEqual(k);
+    expect([...steps]).toEqual(Array.from({ length: 30 }, (_, i) => i));
+    expect(contact).toBeGreaterThanOrEqual(4 * k);
+    expect(miss).toBeLessThan(0.012);
+    expect(worst).toBeLessThanOrEqual(0.06);
+    expect(w.men.Sal.gesture?.id).not.toBe(id);
+    if (dealt) {
+      expect(lowering).toBeGreaterThan(0);
+      expect(laid).toBeGreaterThanOrEqual(contact);
+      expect(leftStarts).toBeGreaterThan(0);
+      expect(returning).toBeGreaterThan(0);
+      const restored = cardsAt(w.things, "fan", "Sal");
+      expect(restored).toHaveLength(5);
+      expect(restored.every(c => fanUpOf(c) === 1)).toBe(true);
+      expect(hand()).toEqual(cards);
+    }
+    actor.drawAt(seek!.frame, seek!.frame.tick);
+    expect(boneNumbers(actor)).toEqual(seek!.bones);
+  } finally { actor.dispose(); }
+}, 90_000);
 
-describe("E5.04, the control: the hand comes near the chain and the lamp was never put out tonight", () => {
-  const run = play(new Map([[REACH_AT, press("lamp.reach")]]));
-  test("the game hears the reach and Sal does not say E5.04", () => {
-    console.log(`MEASURED E5.04 control: things ${run.done.map((d) => `${d.tick} ${d.name}`).join(", ")}; lines after the reach: ${run.lines.filter((l) => l.tick >= REACH_AT).map((l) => `${l.tick} ${l.id} ${l.speaker}`).join(", ") || "none"}`);
-    expect(run.done.map((d) => d.name)).toEqual(["lamp.reach"]);
-    expect(run.lines.filter((l) => l.id === "E5.04")).toEqual([]);
-  });
-});
-
-describe("E5.04: what is not on this tree", () => {
-  // MEASURED Dec 16, 2026, 12:01 AM MT, with the act named in three rows (ACT_LINES, ACTS, ACT_OF_LINE; the tables
-  // remade by the played tool): the line at tick 1501, "act E5.04" from 1504 to 1624 (120 ticks, the clip's 30 steps),
-  // uncut, the money as above. The same naming turns one standing audit red, tests/scene.sal.all-clips ("audits deal,
-  // fold, win..."), on the clip sal.act.E5.04.1 as it lies in his body file: the fan in his left hand is 80 to 86 mm
-  // from his glass's middle at steps 0 and 21 to 27 (the audit's floor is 130; his 20 other acts read 154 to 159) and
-  // 97 mm over the felt at step 3 (floor 100; the others 114 to 121). The audit is not changed and the act is not
-  // named here; the clip is his body's builder's.
-  test.todo(`Sal starts "${ACT}" on his body's next step after the line and plays its 30 steps uncut: waits for the clip sal.act.E5.04.1 to hold the fan clear of his glass`);
-  test.todo("the giving: no system of this tree hands the game lamp.out or lamp.reach from a hand at the chain (STATED by the lead, B8217: his src/core/activity.ts on lead/gameplay gives both); here the two things are pressed in");
-  test.todo("his two arms against the pot on his bones: where his hands are against the pot's pieces is not read here");
-});
+test("neither a moving pot, a busy hand nor a carried glass is taken for this warning", () => {
+  const e = lampNight(true), w = e.world;
+  e.step(backAt + 68);
+  const s = w.men.Sal;
+  expect(gestureAt(s, w.tick, k)?.id).toBe(id);
+  const pot = potOf(w.things);
+  expect(pot.length).toBeGreaterThan(1);
+  const top = coverOf(w.things)!.top;
+  const high = pot[0]!;
+  high.p[1] += 0.05;
+  expect(coverOf(w.things)!.top).toBeCloseTo(top + 0.05, 6);
+  high.heldBy = "left";
+  expect(coverOf(w.things)!.top).toBeCloseTo(top, 6);
+  high.heldBy = null;
+  high.v[2] = 0.4;
+  expect(coverOf(w.things)!.top).toBeCloseTo(top, 6);
+  for (const t of pot) t.data.path = true;
+  expect(linePoseAt(w, "Sal", w.tick, k)).toBeNull();
+  for (const t of pot) delete t.data.path;
+  for (const action of ["serve", "sip", "deal", "ante", "call", "push the pot"]) {
+    s.action = action;
+    expect(linePoseAt(w, "Sal", w.tick, k)).toBeNull();
+  }
+  s.action = "idle";
+  s.carried = [{ hand: "L", what: "glass", from: [0.1, 0.9, 0] }];
+  expect(linePoseAt(w, "Sal", w.tick, k)).toBeNull();
+  stepGesture(w, "Sal", w.tick, k);
+  expect(s.gesture?.done).toBe(true);
+  expect(salLaysCardsDown(s, w.tick)).toBe(false);
+}, 60_000);

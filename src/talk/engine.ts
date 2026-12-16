@@ -1371,6 +1371,16 @@ export const createTalk = (options: TalkOptions): Talk => {
         break;
       case "lamp.out":
         n.lampOuts = (n.lampOuts ?? 0) + 1;
+        for (const p of [...queue]) {
+          if (p.moment.id === "C8.m02") drop(p, "the lamp went out again before the remaining relight lines began");
+        }
+        break;
+      case "lamp.on":
+        for (const p of [...queue]) {
+          if (p.moment.id === "C8.m01" || p.moment.id === "C8.m03") {
+            drop(p, "the light came back before the remaining dark lines began");
+          }
+        }
         break;
       case "pour.overfill":
       case "glass.over":

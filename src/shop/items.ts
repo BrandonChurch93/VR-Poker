@@ -428,6 +428,14 @@ export const applyItemUseAction = (
 
     case "boombox":
       if (action.kind === "play") {
+        // THE TAPE'S DOOR (the lead's B8306, Dec 16, 2026). A play with the door open (after an eject) reseats the
+        // tape and shuts the door: the note "tape_loaded" and one row tape.load, on this play alone. The first
+        // play, and a play after a stop, find the door shut: no note, no row.
+        const reseated = recovery.room.tapeDoorOpen;
+        if (reseated) {
+          recovery.room.tapeDoorOpen = false;
+          recovery.room.tapeDoorMovedAtTick = tick;
+        }
         recovery.room.boomboxPlaying = true;
         // The tape is config.music.tape.seconds long and a play under its key begins it anew (src/sound/player.ts). A use
         // is given between two steps and its rows are the next step's (world.sound, MEASURED in tests/shop.tapeend):
@@ -435,6 +443,7 @@ export const applyItemUseAction = (
         recovery.room.tapeEndsAtTick = tick + 1 + secondsToTicks(c.music.tape.seconds, c);
         recovery.room.radioDucked = true;
         sounds.push({ id: "tape.buttons", tick, source: "boombox" });
+        if (reseated) sounds.push({ id: "tape.load", tick, source: "boombox" });
         // A loop (sound/sounds.json), so it carries loop: without it the hiss played its file once and ended under a tape that ran on (B3517 (5)).
         sounds.push({ id: "tape.hiss", tick, source: "boombox", key: "boombox.hiss", loop: true });
         sounds.push({
@@ -444,10 +453,15 @@ export const applyItemUseAction = (
           kind: "music",
           key: "boombox.tape",
         });
-        return { events: [{ event: "use.boombox.play" }], sounds, notes: ["tape_playing", "radio_down"] };
+        return { events: [{ event: "use.boombox.play" }], sounds, notes: reseated ? ["tape_loaded", "tape_playing", "radio_down"] : ["tape_playing", "radio_down"] };
       }
       if (action.kind === "stop" || action.kind === "eject") {
         const wasPlaying = recovery.room.boomboxPlaying;
+        // The eject opens the door, once; the tape stays in the machine. A stop does not move it (B8306).
+        if (action.kind === "eject" && !recovery.room.tapeDoorOpen) {
+          recovery.room.tapeDoorOpen = true;
+          recovery.room.tapeDoorMovedAtTick = tick;
+        }
         recovery.room.boomboxPlaying = false;
         recovery.room.tapeEndsAtTick = null;
         recovery.room.radioDucked = false;
