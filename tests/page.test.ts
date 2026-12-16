@@ -238,6 +238,11 @@ describe("the page, by keyboard only", () => {
     expect(p.pure).toEqual([]);
     const keys = await page.evaluate(() => [...document.querySelectorAll("#mouse-keys dt")].map((dt) => [dt.textContent, dt.nextElementSibling?.textContent]));
     expect(keys).toEqual(copy.howTo.mouseKeys.map((row) => [...row]));
+    const controls = Object.fromEntries(keys);
+    expect(controls["Roll the dice"]).toMatch(/open felt.*press T.*button first/);
+    expect(controls["Open a beer"]).toMatch(/open case.*opener.*cap pops/);
+    expect(controls["Light a cigar"]).toMatch(/cutter.*press T.*lighter.*press F/);
+    expect(controls["Crack the roll of quarters"]).toMatch(/padded rail.*press T/);
     expect(await page.evaluate(() => document.querySelector("#how-to")!.getAttribute("aria-labelledby") && document.getElementById(document.querySelector("#how-to")!.getAttribute("aria-labelledby")!)!.textContent)).toBe(copy.howTo.title);
     // Tab stays inside the open card.
     await press(page, "Tab", "Tab");
