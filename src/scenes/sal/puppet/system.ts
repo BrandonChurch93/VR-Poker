@@ -13,6 +13,7 @@ import { lookFromNow } from "../../../faces/live";
 import { SILENT_REACTION } from "../../../faces/silent-reaction";
 import { HIT_WINDOW_SECONDS, HITS_KEPT_MOST } from "../../../faces/hit-window";
 import { hisRow } from "../../../faces/wordless";
+import { stepWitness } from "../../../faces/witness";
 import { wordTimesOf } from "../../../talk/captions";
 import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
@@ -769,6 +770,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     delete s.watched;
+    delete s.witness;
     delete s.gesture;
     delete s.replies;
     delete s.catchMotion;
@@ -1435,5 +1437,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   };
   const draw = (world: Readonly<World>, frame: FrameInfo): void => drawer?.draw(world, frame);
 
-  return { name: ch.unit, slot: "men", init, step, build, draw };
+  return { name: ch.unit, slot: "men", init, build, draw,
+    step(world, inputs, tick, ctx) {
+      step(world, inputs, tick, ctx);
+      stepWitness(world, me, tick + 1, ctx.config);
+    },
+  };
 };

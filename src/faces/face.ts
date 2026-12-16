@@ -6,6 +6,7 @@ import { clockNumbers, shapeNames } from "../core/config";
 import { staringBack, watchingBrow } from "../core/stare";
 import { faceStep } from "../core/tick";
 import { faceActAdds } from "./acts";
+import { witnessAt } from "./witness";
 import { lineAt, lineMood, type LineOut } from "./line";
 import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
@@ -204,7 +205,12 @@ export const faceAt = (input: FaceInput): Face => {
   // `adds`: his resting face between lines (B5533 (2)) eases out as an add comes in, and an act must leave
   // his mouth as it is with no act.
   const act = faceActAdds(world, man, tick, c);
-  const actAdds = act ? act.values : null;
+  // A bystander's movement has no file and never names an act on the
+  // returned face. Share the above-mouth layer, not the mouth's rest mix.
+  const witness = witnessAt(world, man, tick, c);
+  const actAdds = act?.values ?? witness?.values ?? null;
+  if (act && witness) for (const name in witness.values)
+    act.values[name] = Math.max(act.values[name] ?? 0, witness.values[name]!);
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
   const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;

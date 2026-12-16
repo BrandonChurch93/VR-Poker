@@ -60,8 +60,8 @@
 // NOT HERE, and why (the whole account is tests/faces.unvoiced.test.ts):
 //   - F1.13, F1.14, F1.15, F1.28, F1.30, F1.44 are business of the body the men already do; their files move
 //     the jaw alone, so there is no face to add.
-//   - F1.07, F1.09, F1.36 to F1.40, F1.43, F1.46: the file moves the jaw alone and the row is a sound of the
-//     mouth: with no recording there is nothing to act.
+//   - F1.07, F1.09, F1.36 to F1.40, F1.43, F1.46: the file moves the jaw alone and is not played.
+//     The observers' reactions (.09 and .36–.38, witness.ts) are live movement, not these files or sounds.
 import { valueAt } from "../core/random";
 import type { ShowcaseConfig } from "../core/config";
 import type { ManName } from "../game/events";

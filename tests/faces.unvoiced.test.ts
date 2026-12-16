@@ -19,7 +19,8 @@
 //              over 12 ticks, for good: barred on the nights (after the 12 ticks the face is the face with no
 //              act to the act's end), on a second row in the same act, on a row he was saying when the act
 //              began, and on a tick asked for alone (a saved world, and a second night stepped there).
-//      "mouth" the file moves the jaw alone: with no recording there is nothing to act (nothing is played).
+//      "mouth" the file moves the jaw alone: it is never played. See faces.witness for the separate live
+//              observer gestures on .09 and .36–.38; none is its missing sound or a file on the face.
 //   4. F1.42 HIT AGAIN IN THE GASP (the lead's B8567 and B8588): by the table's own last hit of each thing the
 //      gasp he is in plays on and the new one comes in under it: on the men's own step with the table's rows
 //      written by hand, and on a night by the hands (two dice and a lighter thrown at him, three real hits).
@@ -483,7 +484,7 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
     console.log(`[unvoiced] MEASURED F1.17 cut by hand (another action takes him): ${drops.join("; ")}; the nose on ticks ${pulse[0]} to ${pulse[8]} of the reaction; the file's most ${fileNumbers("F1.17").peak.toFixed(4)}, its bound ${fileNumbers("F1.17").bound.toFixed(4)}`);
   });
 
-  it.each(ROWS.filter((r) => r.cls === "mouth"))("$id: nothing is played for it (no act of the face names it)", (r) => {
+  it.each(ROWS.filter((r) => r.cls === "mouth"))("$id: the jaw-only file is never registered or played", (r) => {
     expect(FACE_ACTS.some((a) => a.id === r.id)).toBe(false);
     expect(actFileOf(r.id)).toBeNull();
   });
