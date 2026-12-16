@@ -1,0 +1,45 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/dev/shm/b8202_capture[39m
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)
+[22m[39mMEASURED the night's end in a session, setup: readyMs=2550.7 ms, pumps=1 of 400, picture=game
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mleft by the watch: the session stays on through the farewell, the night is kept once at its end, then the session ends; Sit down again is a fresh night in a new session
+[22m[39mMEASURED night 1: seated in a session after 1 pumped frames, tick 0, night 1
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mleft by the watch: the session stays on through the farewell, the night is kept once at its end, then the session ends; Sit down again is a fresh night in a new session
+[22m[39mMEASURED the emulator, not a headset: the farewell in a session: {"from":40,"to":857,"nightOverAt":41,"overAt":857,"ticks":817,"frames":817,"fullStereoFrames":4,"drawSkippedFrames":813,"lostTicks":0,"early":0,"setsBefore":0,"setsAfter":1,"onAtEnd":true,"seatedAtEnd":true}
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mleft by the watch: the session stays on through the farewell, the night is kept once at its end, then the session ends; Sit down again is a fresh night in a new session
+[22m[39mMEASURED after the farewell: the session was off after 1 pumped frames, at tick 857
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mleft by the watch: the session stays on through the farewell, the night is kept once at its end, then the session ends; Sit down again is a fresh night in a new session
+[22m[39mMEASURED night 2: seated in a session after 1 pumped frames, tick 0, night 2
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mleft by the watch: the session stays on through the farewell, the night is kept once at its end, then the session ends; Sit down again is a fresh night in a new session
+[22m[39mMEASURED night 2 ended midway: the session was off after 0 pumped frames, at tick 20
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mthe session lost in the middle of the farewell is not the night's end: Sit down goes on with the same night, which is kept once when its farewell is said
+[22m[39mMEASURED the night in progress: seated in a session after 1 pumped frames, tick 20, night 2
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mthe session lost in the middle of the farewell is not the night's end: Sit down goes on with the same night, which is kept once when its farewell is said
+[22m[39mMEASURED the session lost in the farewell: the session was off after 0 pumped frames, at tick 46
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mthe session lost in the middle of the farewell is not the night's end: Sit down goes on with the same night, which is kept once when its farewell is said
+[22m[39mMEASURED back in the farewell: seated in a session after 1 pumped frames, tick 46, night 3
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mthe session lost in the middle of the farewell is not the night's end: Sit down goes on with the same night, which is kept once when its farewell is said
+[22m[39mMEASURED the emulator, not a headset: the rest of a farewell after the session was lost: {"from":46,"to":736,"nightOverAt":47,"overAt":736,"ticks":690,"frames":690,"fullStereoFrames":4,"drawSkippedFrames":686,"lostTicks":0,"early":0,"setsBefore":1,"setsAfter":2,"onAtEnd":true,"seatedAtEnd":true}
+
+[90mstdout[2m | tests/page.restart-session.test.ts[2m > [22m[2mthe night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mthe session lost in the middle of the farewell is not the night's end: Sit down goes on with the same night, which is kept once when its farewell is said
+[22m[39mMEASURED after the rest of the farewell: the session was off after 1 pumped frames, at tick 736
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/page.restart-session.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 285433[2mms[22m[39m
+     [33m[2m✓[22m[39m left by the watch: the session stays on through the farewell, the night is kept once at its end, then the session ends; Sit down again is a fresh night in a new session [33m 194883[2mms[22m[39m
+     [33m[2m✓[22m[39m the session lost in the middle of the farewell is not the night's end: Sit down goes on with the same night, which is kept once when its farewell is said [33m 76595[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 12:45:21
+[2m   Duration [22m 286.20s[2m (transform 85ms, setup 0ms, import 584ms, tests 285.43s, environment 0ms)[22m
+
