@@ -3,10 +3,11 @@
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
 import type { ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
-import { addSound } from "../core/world";
+import { addSound, HAND_SIDES } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
-import { orderChoice } from "../scenes/table/bought";
+import { releaseHold } from "../hands/release";
+import { orderChoice, takeAway } from "../scenes/table/bought";
 import { BOUGHT } from "../scenes/table/kinds";
 import { placeOf } from "../sound/places";
 import { TUNING } from "../sound/tuning";
@@ -1465,6 +1466,22 @@ export class ShopEngine {
         if (this.rocketShown !== null) {
           this.gone.push(uid);
           usedUp = uid;
+          // A rocket launched out of a hand leaves the hand and the table on this same step (the lead's B9158 and
+          // B9184): the shop steps after both, so it calls the hands' own let-go (src/hands/release.ts) and the
+          // table's own taking away (src/scenes/table/bought.ts) here, for this one thing and only where a hand
+          // holds it. The words above are said as before; the table's step after finds the thing away.
+          for (const t of things) {
+            if (t.id !== uid || t.where === "away") continue;
+            let held = t.heldBy !== null;
+            for (const side of HAND_SIDES) {
+              const st = world.hands?.[side];
+              const m = world.hands?.more?.[side];
+              if (!st || !m || st.holds !== uid) continue;
+              releaseHold(st, m, world.tick);
+              held = true;
+            }
+            if (held) takeAway(t);
+          }
         }
       }
     }

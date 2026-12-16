@@ -533,6 +533,21 @@ const stepJolts = (world: World, tick: number, clock: ClockNumbers): void => {
   }
 };
 
+/**
+ * A bought thing is taken away, out of a hand if one holds it: in no hand, away, still, off its path, awake. These
+ * are stepBought's own lines for a thing the shop's `gone` names, in a function so that the shop can call them on
+ * the step it launches a rocket out of a hand (the lead's B9158 and B9184; src/shop/engine.ts, syncWorld): the shop
+ * steps after the table, and the table would take that thing only on its next step.
+ */
+export const takeAway = (t: Thing): void => {
+  t.heldBy = null;
+  t.where = "away";
+  t.v = [0, 0, 0];
+  t.w = [0, 0, 0];
+  if (t.data.path) t.data.path = false;
+  wake(t);
+};
+
 /** One tick of the bought things: what the shop sent away is taken away, and a serve that has begun to slide is made. */
 export const stepBought = (world: World, tick: number, clock: ClockNumbers): void => {
   const things = world.things;
@@ -550,15 +565,8 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
       // A thing in a hand is never taken out of it: the shop's rule sends away only what is out of view.
       // But what a use was made out of on this tick is used up, in a hand or not (a roll of quarters cracked),
       // and so is a thing the shop names in `usedUp` on this tick (a launched rocket: nothing is made of it).
-      if (t.heldBy !== null) {
-        if (!made.some((row) => row && row.from === t.id) && !usedUp.includes(t.id)) continue;
-        t.heldBy = null;
-      }
-      t.where = "away";
-      t.v = [0, 0, 0];
-      t.w = [0, 0, 0];
-      if (t.data.path) t.data.path = false;
-      wake(t);
+      if (t.heldBy !== null && !made.some((row) => row && row.from === t.id) && !usedUp.includes(t.id)) continue;
+      takeAway(t);
     }
   }
   // A BOUGHT THING THE SHOP NAMES IN `usedUp` BY ITSELF, WHERE NO HAND HOLDS IT, IS TAKEN AWAY (the shop's
