@@ -508,6 +508,24 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
       continue;
     }
     const then = owedOn(t);
+    // ONE OWED TO A WINNER THAT A HAND HAS KEEPS ITS WAIT IN THE HAND (the lead's B9120, Dec 16, 2026: "the untested
+    // potWait+held path ... crossing an ante while it waits and letting go later"). Until this its wait was dropped
+    // like any held one's, and it lay where he let it go. MEASURED before (tests/table.heldaward K and L, a made
+    // world, on 17ab388d97): Donnie's by count, 276 mm from Donnie's nearest stack, on the player's side, never sent
+    // on. Now it waits as a piece of the pot held when the pot was pushed does (`potLand`, `potHeld`): it goes on to
+    // its owner's pile from where it comes to rest after the let go, under the pot push's stamp. It waits on no
+    // top up any more (`potFrom`).
+    if (then && t.heldBy !== null && t.where !== "away") {
+      delete t.data.potFrom;
+      delete t.data.potSeat;
+      delete t.data.potNth;
+      delete t.data.potOf;
+      delete t.data.potPile;
+      t.data.potWait = "";
+      t.data.potLand = true;
+      t.data.potHeld = true;
+      continue;
+    }
     if ((!then && t.data.spot !== "pot") || t.where === "away" || t.heldBy !== null) {
       forgetPotWait(t);
       continue;
@@ -1076,8 +1094,24 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
       if (payer === seat) {
         // The payer's own again: it lies on his pile where the top up lays it, and waits for nothing.
         const pile = typeof t.data.potPile === "number" ? t.data.potPile : nextPile(things, seat);
+        const inAHand = t.heldBy !== null && seat !== "You";
         forgetPotWait(t);
         t.data.pile = pile;
+        if (inAHand) {
+          // In the player's hand on this tick: it comes to its owner's pile after the let go (`potHeld`; `stepPotWaits`).
+          const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
+          t.data.potWait = "";
+          t.data.potLand = true;
+          t.data.potHeld = true;
+          t.data.potThen = seat;
+          t.data.potThenBy = by ? by.seat : "";
+          t.data.potThenKind = by ? by.kind : "";
+          if (by && typeof by.to === "string") t.data.potThenTo = by.to;
+          t.data.potToX = spot.at[0];
+          t.data.potToZ = spot.at[1];
+          t.data.potToYaw = spot.yaw;
+          n++;
+        }
       } else {
         const pile = nextPile(things, seat);
         t.data.pile = pile;
