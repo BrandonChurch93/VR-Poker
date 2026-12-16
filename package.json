@@ -12,6 +12,7 @@
     "prepare": "git config core.hooksPath tools/hooks 2>/dev/null || true",
     "build": "node tools/build.mjs",
     "build:embedded": "node tools/build.mjs --embedded",
+    "build:play": "node tools/build.mjs --play",
     "gate": "node tools/gate.mjs",
     "status": "node tools/status.mjs",
     "clock": "node tools/clock.mjs",

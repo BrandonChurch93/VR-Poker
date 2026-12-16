@@ -1,6 +1,6 @@
 // A shop direction belongs to the thing, even if the talk is occupied.
 // An old take or a pure performance with no shop stamp keeps its line cue.
-import type { ManState } from "../../core/world";
+import type { ManState, ShopSlice } from "../../core/world";
 import type { ManName, ThingDone } from "../../game/events";
 import { contactIds } from "./contactbeats";
 
@@ -41,7 +41,8 @@ export function directionFor(event: unknown): string | undefined {
 
 // These are head turns, not hands over the face. Vince also keeps his
 // eyes off the player throughout the hair stroke, including its approach.
-export const eyesOnly = (id: string) => id === "G4.03" || id === "G5.06" || id === "H1.08";
+export const peanutLook = (id: string) => id === "C6.07" || id === "C6.09";
+export const eyesOnly = (id: string) => peanutLook(id) || id === "G4.03" || id === "G5.06" || id === "H1.08";
 export const directsEyes = (id: string) => eyesOnly(id) || id === "H1.14";
 
 /** A different lean towards his cards may play the same line much later.
@@ -65,6 +66,20 @@ function remember(s: ManState, id: string, cue: number) {
   }
   r.seen[id] = cue;
   return r;
+}
+
+/** Vince takes the count from the very same accepted impacts as his catch.
+ * A new hit supersedes a waiting glance, never a bet, grab or guard. */
+export function notePeanut(s: ManState, e: ThingDone, hit: ShopSlice["peanutHit"], tick: number, k: number): boolean {
+  if (!hit || e.man !== "Vince" || e.name !== "hands.peanut.vince" || e.happenedTick !== hit.tick) return false;
+  const id = hit.count === 1 ? "C6.07" : hit.count === 2 ? "C6.09" : "C6.10";
+  const r = remember(s, id, hit.tick);
+  if (!r) return true;
+  if (s.gesture?.event === e.name) delete s.gesture;
+  r.waiting = r.waiting.filter(row => row.event !== e.name);
+  // His third is already in the table's hands. He doesn't look up for it.
+  if (hit.count < 3) r.waiting.push({ id, event: e.name, thing: hit.thing, cue: hit.tick, until: tick + 36 * k });
+  return true;
 }
 
 export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: number, k: number, returning = false) {

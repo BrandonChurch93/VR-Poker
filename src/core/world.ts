@@ -343,14 +343,14 @@ export interface ManState {
   own?: { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
   /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
    * cue identifies the performance, since its first free step. A finished row cannot start twice. */
-  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string };
+  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string; thing?: string };
   /** At most one pending touch per direction. Keep the receipt past recovery:
    * a queued line cannot call the hand back up. Saved along with the pose. */
   replies?: {
     seen: Record<string, number>;
     /** Previous stamps of the same reply, while its first words can still be queued. */
     previous?: { id: string; cue: number }[];
-    waiting: { event: string; id: string; cue: number; until: number }[];
+    waiting: { event: string; id: string; cue: number; until: number; thing?: string }[];
   };
   /** The last step of his temper, including the trip back to rest after contact.
    * Lives on the man so a seek never needs the drawer's previous frame. */
@@ -913,6 +913,8 @@ export interface ShopSlice {
   /** A physical answer to consume before the next free step. A null id means
    * Donnie was given something other than a peanut, so he supplies his own. */
   peanutReplies?: { man: "Donnie" | "Vince"; thing: string | null; tick: number }[];
+  /** The accepted impact, not a nearby peanut. Carried to the men's next tick with thing_done. */
+  peanutHit?: { thing: string; tick: number; count: 1 | 2 | 3 };
   /** One pulse per bang, absent the rest of the night. The table applies it on its next step. */
   jolt?: { p: Vec3; reachM: number; mps: number }[];
   /** The player's cigar, independent of Sal's: the table and the room read this same state. */
