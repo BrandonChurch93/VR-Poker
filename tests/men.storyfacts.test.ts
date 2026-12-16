@@ -7,7 +7,7 @@
 // The first seven are set off by the game's own happenings (a man's move, a top-up, cards seen, the talk's own
 // reply and calm table). The last three are set off by a thing of the room or the hands (the lamp, a stare, the
 // beer's cap): here the thing is handed to the game as the player's `thing` by the night's script, and the
-// the independent physical givers are exercised separately in tests/engine.activity.test.ts.
+// independent physical inputs are exercised in tests/engine.activity.test.ts and tests/men.beerlook.test.ts.
 import { beforeAll, describe, expect, test } from "vitest";
 import { config } from "../src/core/config";
 import type { GameEvent, ManName } from "../src/game/events";
@@ -259,5 +259,6 @@ describe("set off by a thing of the room or the hands, handed to the game by the
     expect(lines[0].tick).toBeLessThan(heard[1].tick);
     expect(said(nights.get(seed)!, "C4.04").length).toBe(0);
   });
-  test.todo("C4.04, the giving: a hand that holds the beer by its cap for 4 s without the cap coming off gives the game `beer.struggle` (on this tree no system does; the wait that makes it \"a while\" is the giver's to measure)");
+  // tests/men.beerlook.test.ts follows the two tracked pinches from the case
+  // through the interrupted four-second hold, the game's event and Vince's line.
 });

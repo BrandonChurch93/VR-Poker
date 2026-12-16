@@ -11,6 +11,9 @@
 //   hand, not vice versa"): his drawer lifts his empty left hand over his standing glass there (his sip.ts,
 //   `clearGlassOnRelease`) and carries his wrist straight (his man.ts, `straight`), and his fan is in that hand
 //   or is taken up in it. Every tick of the windows is read, the first and the last step of the ease with them.
+// 8 and 9 are read the same way on the REAL DEALS OF THE DRAW THAT BEGIN INSIDE A CUT SIP'S EASE (the lead's B9228):
+//   the card that is actually visible at his hand there is on its way down to his row, and the port has it; past
+//   the way down no card of his is at his hand, so there is no fan to carry through such a deal.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -23,7 +26,7 @@ import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
 import { joinFromDisk as joinSalFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
-import { showSinceOf, spotOf } from "../src/scenes/table/cards";
+import { FAN_WAY_TICKS, fanUpOf, salLaysCardsDown, showSinceOf, spotOf } from "../src/scenes/table/cards";
 import { headPlanAt } from "../src/scenes/sal/built/headdrawn";
 import { rollBreakIn } from "../src/scenes/sal/built/rollbreak";
 import { fanAimIn, salArmHoldOn, salHoldNodeAt } from "../src/scenes/table/fanhold";
@@ -323,10 +326,144 @@ describe("Sal's fan on a cut sip's way home, as drawn: the port goes over his gl
       expect(r.roll.over.slice(0, 12), `seed ${r.seed}: ticks the port stands over 28 mm above his drawn hold (${r.roll.over.length})`).toEqual([]);
     }
   });
+});
 
-  // NOT IN A REAL NIGHT (seeds 2, 5 and 1987, 30,000 ticks each): a fan in his hand through a deal of the draw
-  // that starts inside a cut sip's ease. The deal's reach takes his arm from the ease and the port, which reads
-  // the plan alone, would stand 161 to 218 mm off his drawn hold (MEASURED with no fan there, seed 1987 ticks
-  // 27984 to 28035; no card is in his left hand on those ticks). The deal's reach is the men's.
-  it.todo("8. a fan in his hand through a deal of the draw begun inside a cut sip's ease: the port within 28 mm of his drawn hold");
+/**
+ * night.first: the deals of the draw that begin inside a cut sip's ease (MEASURED Dec 16, 2026, the engine alone,
+ * seeds 1 to 60 and 1987, 30,000 ticks each: 21 such deals, every one "deal the draw", none his own exchange).
+ * A card of his is in his left hand or leaving it in three of them, and only on its way down: seed 2 (taken up
+ * a third of the way when the deal begins), seeds 30 and 35 (a sip cut on its fourth tick, the fan two thirds
+ * up). In the other 18 his fan lies in his row before the deal begins, seed 1987's among them: that is the deal
+ * the port's node was read 161 to 218 mm off his drawn hold in, with no card of his at his hand.
+ * `held`: the ticks from the deal's first on which a card of his is at his hand or leaving it.
+ */
+const DEALT: readonly { seed: number; deal: readonly [number, number]; held: number }[] = [
+  { seed: 2, deal: [26416, 26496], held: 3 },
+  { seed: 30, deal: [16440, 16520], held: 7 },
+  { seed: 35, deal: [25912, 25992], held: 7 },
+  { seed: 1987, deal: [27956, 28036], held: 0 },
+];
+/** A card's share of the way from his row to his hand under which it lies in his row (the way is stepped in ninths, three ticks in four: what is left of the sum at its end is not a card at his hand). */
+const UP_NONE = 1e-6;
+/** His plan on a tick is inside a cut sip's ease: it carries the cut sip, clears his hand home from it, or mixes a sip's pose under what he plays. */
+const inCutSipEase = (plan: unknown): boolean => {
+  const p = plan as { carryingCutSip?: boolean; glassClear?: unknown; homeStraight?: boolean; base: { name: string } | null; chain: { pose: { name: string } }[] };
+  const sip = (pose: { name: string } | null): boolean => !!pose && pose.name.startsWith("sal.action.sip");
+  return !!p.carryingCutSip || !!p.glassClear || !!p.homeStraight || sip(p.base) || p.chain.some((c) => sip(c.pose));
+};
+
+describe("Sal's fan through a deal of the draw begun inside a cut sip's ease, as drawn", () => {
+  type Read = { n: number; most: number; at: string; over: string[] };
+  const fresh = (): Read => ({ n: 0, most: 0, at: "", over: [] });
+  const reads = DEALT.map((c) => ({ seed: c.seed, begun: "", cards: fresh(), heldTicks: 0, lastHeld: -1, late: [] as string[], up: [] as string[], notDown: [] as string[], ticks: 0, bare: fresh() }));
+
+  beforeAll(async () => {
+    await readTheList();
+    for (let c = 0; c < DEALT.length; c += 1) {
+      const { seed, deal } = DEALT[c]!;
+      const read = reads[c]!;
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+      const root = new THREE.Group();
+      const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+      stage.scene.add(root);
+      const sal = (await builtSal({
+        standIn: (): never => {
+          throw new Error("a stand-in was asked for: the built files did not load");
+        },
+        load: () => joinSalFromDisk("rough"),
+      })(SAL, stage, ctx)) as unknown as { draw: (world: World, f: FrameInfo) => void; dispose?: () => void };
+      expect(builtSalState().drawn, "Sal is built").toBe("built");
+      await tableSystem.build!(stage, ctx);
+      let mesh: THREE.InstancedMesh | null = null;
+      root.traverse((o) => {
+        if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") mesh = o as THREE.InstancedMesh;
+      });
+      expect(mesh, "the table's one mesh of cards").toBeTruthy();
+      const drawnAt = (id: string): Vec3 => {
+        const rows = mesh!.userData.rows as string[];
+        const place = (mesh!.userData.place as (row: number) => number[])(rows.indexOf(id));
+        return [place[12]!, place[13]!, place[14]!];
+      };
+      const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const at = new THREE.Vector3();
+      let upWas = -1;
+      while (world.tick < deal[1] - 1 && !world.game.over) {
+        n.engine.step(1);
+        const tick = world.tick;
+        if (tick < deal[0]) continue;
+        const s = world.men.Sal;
+        const who = `seed ${seed} tick ${tick} (+${tick - deal[0]}), he: ${s.action} ${s.variant ?? ""} +${tick - s.actionSince}`;
+        if (tick === deal[0]) read.begun = `${s.action} since ${s.actionSince} to ${s.actionUntil}, ${inCutSipEase(headPlanAt(s, tick, config)) ? "inside" : "outside"} a cut sip's ease`;
+        read.ticks += 1;
+        if (!salLaysCardsDown(s as never, tick)) read.notDown.push(who);
+        const f: FrameInfo = { tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+        sal.draw(world, f);
+        tableSystem.draw!(world, f);
+        root.updateMatrixWorld(true);
+        const aim = fanAimIn(world, tick);
+        let held = 0;
+        let up = 0;
+        for (const t of world.things.list) {
+          if (t.kind !== "card" || t.data.seat !== "Sal" || t.where === "away") continue;
+          // (at his hand or leaving it: upright in it, or on its way down to his row)
+          const inHand = spotOf(t) === "fan" || fanUpOf(t) > UP_NONE;
+          if (!inHand) continue;
+          held += 1;
+          up = Math.max(up, fanUpOf(t));
+          if (t.data.path || showSinceOf(t) !== null) continue;
+          const to = aim(t);
+          if (to) add(read.cards, far(to, drawnAt(t.id)), `${who} ${t.id}, ${fanUpOf(t).toFixed(2)} up`);
+        }
+        if (held > 0) {
+          read.heldTicks += 1;
+          read.lastHeld = tick - deal[0];
+          if (tick > deal[0] + FAN_WAY_TICKS) read.late.push(`${who}: ${held} cards`);
+          // (the way goes one way: down)
+          if (upWas >= 0 && up > upWas + UP_NONE) read.up.push(`${who}: ${upWas.toFixed(3)} to ${up.toFixed(3)}`);
+          upWas = up;
+        } else {
+          // (no card of his at his hand: the port's node against his drawn hold is not a card's place. Read, not barred.)
+          const port = salHoldNodeAt(s, tick, world);
+          root.getObjectByName("sal_hold_L")!.getWorldPosition(at);
+          if (port) add(read.bare, far(port.p, [at.x, at.y, at.z]), who);
+        }
+      }
+      sal.dispose?.();
+    }
+    function add(r: Read, off: number, at: string): void {
+      r.n += 1;
+      if (off > r.most) {
+        r.most = off;
+        r.at = at;
+      }
+      if (off > BAR_M) r.over.push(`${at}: ${mm(off)} mm`);
+    }
+  }, 900_000);
+
+  it("8. the real card: in every real deal of the draw begun inside a cut sip's ease, every card of his that is at his hand or leaving it is, as drawn, within 28 mm of the port's place of it", () => {
+    for (let c = 0; c < DEALT.length; c += 1) {
+      const r = reads[c]!;
+      const { deal, held } = DEALT[c]!;
+      console.log(`MEASURED seed ${r.seed}, the deal at ${deal[0]} (${r.begun}): ${r.heldTicks} ticks with a card of his at his hand or leaving it, the last +${r.lastHeld}; ${r.cards.n} card ticks, the port against the card as drawn the most ${mm(r.cards.most)} mm (${r.cards.at})`);
+      expect(r.begun, `seed ${r.seed}: the trigger is there, a deal of the draw begun on this tick inside a cut sip's ease`).toBe(`deal the draw since ${deal[0]} to ${deal[1]}, inside a cut sip's ease`);
+      expect(r.heldTicks, `seed ${r.seed}: ticks of the deal with a card of his at his hand or leaving it`).toBe(held);
+      expect(r.cards.n, `seed ${r.seed}: card ticks read, five cards a tick`).toBe(held * 5);
+      expect(r.cards.over.slice(0, 12), `seed ${r.seed}: card ticks over 28 mm (${r.cards.over.length})`).toEqual([]);
+    }
+    expect(reads.filter((r) => r.cards.n > 0).length, "real deals with a card of his visible at his hand").toBe(3);
+  });
+
+  it("9. no fan is carried through such a deal: he lays his cards down on every tick of it, the way never goes back up, and past the way down no card of his is at his hand", () => {
+    for (let c = 0; c < DEALT.length; c += 1) {
+      const r = reads[c]!;
+      const { deal } = DEALT[c]!;
+      console.log(`MEASURED seed ${r.seed}, the deal at ${deal[0]}: ${r.ticks} ticks read, ${r.bare.n} with no card of his at his hand; on those the port's node is ${mm(r.bare.most)} mm at most off sal_hold_L as drawn (${r.bare.at}), ${r.bare.over.length} ticks over 28 mm: no card is drawn or picked there`);
+      expect(r.ticks, `seed ${r.seed}: every tick of the deal is read`).toBe(deal[1] - deal[0]);
+      expect(r.notDown.slice(0, 12), `seed ${r.seed}: ticks of the deal he does not lay his cards down (${r.notDown.length})`).toEqual([]);
+      expect(r.up.slice(0, 12), `seed ${r.seed}: ticks a card of his goes up again on its way down (${r.up.length})`).toEqual([]);
+      expect(r.late.slice(0, 12), `seed ${r.seed}: ticks past the way down (${FAN_WAY_TICKS} ticks) with a card of his at his hand (${r.late.length})`).toEqual([]);
+      expect(r.heldTicks + r.bare.n, `seed ${r.seed}: every tick is one or the other`).toBe(r.ticks);
+    }
+  });
 });
