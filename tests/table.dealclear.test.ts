@@ -257,6 +257,13 @@ describe("a dealt card is not thrown up beside a pile it does not get over (B804
   // card can get over the lower 14 of them at the place its outline first reaches theirs and not over the
   // upper four, and was lifted for the 14. Made up here to that measure: Donnie's two piles of the hand's
   // start set down as one of 15 (90 mm high) at his first pile's place before a card is dealt.
+  // RESTATED Dec 15, 2026, 11:22 PM MT (the lead's B8200 reply: "Resolve dealclear against moves and actual
+  // contact, don't weaken it"). The pile was made up at his first pile's place of the day, which was the measure's
+  // (346, 11 mm). The first table has since moved that pile to (332, 76 mm), 148 mm from his fifth place, where no
+  // dealt card's outline reaches it (the card and the pile reach 129 mm between them): the row read 0 cards beside
+  // the pile and was red by its own guard, on 03d25d3a2d58 and after. The pile is now set down where the fault
+  // was measured, whatever the layout's own places are; what is asked of the cards is as it was.
+  const PILE_AT: [number, number] = [0.346, 0.011];
   const STACK = kindOf("stack");
   const REACH_M = Math.hypot(STACK.size[0], STACK.size[2]) / 2 + Math.hypot(CARD.size[0], CARD.size[2]) / 2;
   for (const seed of [2, 5, 9]) {
@@ -272,15 +279,15 @@ describe("a dealt card is not thrown up beside a pile it does not get over (B804
       expect(under.length, "Donnie's first pile").toBeGreaterThan(3);
       expect(under.length + moved.length, "Donnie's banded stacks").toBeGreaterThanOrEqual(15);
       const base = under[0]!;
-      moved.forEach((t, i) => {
-        t.p = [base.p[0], base.p[1] + STACK.size[1] * (under.length + i), base.p[2]];
+      const all = [...under, ...moved];
+      all.forEach((t, i) => {
+        t.p = [PILE_AT[0], base.p[1] + STACK.size[1] * i, PILE_AT[1]];
         t.q = [base.q[0], base.q[1], base.q[2], base.q[3]];
         t.v = [0, 0, 0];
         t.w = [0, 0, 0];
         t.asleep = true;
         t.data.pile = 0;
       });
-      const all = [...under, ...moved];
       const top = Math.max(...all.map((t) => t.p[1])) + STACK.size[1] / 2;
       const ways = new Map<string, { beside: number; overTop: boolean; liftBeside: number; high: number; at: string }>();
       const inside: string[] = [];
