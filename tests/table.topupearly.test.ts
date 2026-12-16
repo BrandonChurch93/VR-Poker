@@ -46,28 +46,15 @@ const run = (after: number, what: (w: World, tick: number, waited: readonly stri
   expect(top, "Donnie's top up").toBeGreaterThan(0);
   engine.step(1);
   const waited = stacks(w).filter((t) => typeof t.data.potWait === "string").map((t) => t.id);
-  engine.step(after - 1);
-  const ids0 = stacks(w).map((t) => t.id).sort();
-  const before = countsOf(w);
-  const where0 = waited.map((id) => { const t = stacks(w).find((x) => x.id === id)!; return `${t.where}${t.data.path === true ? " on its way" : ""} y ${t.p[1].toFixed(3)}`; });
-  const change = what(w, w.tick, waited);
-  const want: Counts = { ...before };
-  for (const k of Object.keys(change) as (keyof Counts)[]) want[k] += change[k]!;
-  expect(countsOf(w), "the counts on the tick of the call").toEqual(want);
+  // The four are read from the tick after the top up on, not from the call on: with the top up's ways ended at his
+  // action's end (topupways.ts) the wait is over 85 ticks on, and a stack that lay on his pile and left it under its
+  // own payment's stamp before the call has lain (B8369: on the lead's 3f8f95a736 the reading that began at the call
+  // took that stamp, given on his pile at y 0.797 to 0.809, for one given in the air).
   const bad: string[] = [];
   const said: string[] = [];
-  const lay = new Map<string, boolean>(waited.map((id) => [id, where0[waited.indexOf(id)]!.startsWith("table y")]));
+  const lay = new Map<string, boolean>(waited.map((id) => [id, false]));
   const lastStamp = new Map<string, string>();
-  // The game goes on (other seats pay and are paid): only what the call changed is held, by the stacks that waited and the ids.
-  let lastTick = 0;
-  for (let n = 0; n < 400; n++) {
-    engine.step(1);
-    const tick = w.tick - 1;
-    lastTick = tick;
-    const now = stacks(w);
-    const ids = now.map((t) => t.id);
-    if (new Set(ids).size !== ids.length) bad.push(`tick ${tick}: an id twice`);
-    for (const id of ids0) if (!ids.includes(id)) bad.push(`tick ${tick}: ${id} is gone`);
+  const readStamps = (tick: number, now: Thing[]) => {
     for (const id of waited) {
       const t = now.find((x) => x.id === id)!;
       const stamp = `${String(t.data.mvKind)}@${String(t.data.mvFirst)}`;
@@ -78,9 +65,35 @@ const run = (after: number, what: (w: World, tick: number, waited: readonly stri
           if (t.data.mvKind !== "top_up" && !lay.get(id)) bad.push(`tick ${tick}: ${id} stamped ${String(t.data.mvKind)} from y ${fromY.toFixed(3)} (${((fromY - TABLE.feltY) * 1000).toFixed(0)} mm over the felt) before it lay`);
         }
         lastStamp.set(id, stamp);
+        // Each stamp is asked anew: it has left under this one, and has to lie again before the next.
+        if (t.data.mvKind !== "top_up") lay.set(id, false);
       }
       if (lies(t)) lay.set(id, true);
     }
+  };
+  readStamps(w.tick - 1, stacks(w));
+  for (let n = 0; n < after - 1; n++) {
+    engine.step(1);
+    readStamps(w.tick - 1, stacks(w));
+  }
+  const ids0 = stacks(w).map((t) => t.id).sort();
+  const before = countsOf(w);
+  const where0 = waited.map((id) => { const t = stacks(w).find((x) => x.id === id)!; return `${t.where}${t.data.path === true ? " on its way" : ""} y ${t.p[1].toFixed(3)}`; });
+  const change = what(w, w.tick, waited);
+  const want: Counts = { ...before };
+  for (const k of Object.keys(change) as (keyof Counts)[]) want[k] += change[k]!;
+  expect(countsOf(w), "the counts on the tick of the call").toEqual(want);
+  // The game goes on (other seats pay and are paid): only what the call changed is held, by the stacks that waited and the ids.
+  let lastTick = 0;
+  for (let n = 0; n < 400; n++) {
+    engine.step(1);
+    const tick = w.tick - 1;
+    lastTick = tick;
+    const now = stacks(w);
+    const ids = now.map((t) => t.id);
+    if (new Set(ids).size !== ids.length) bad.push(`tick ${tick}: an id twice`);
+    for (const id of ids0) if (!ids.includes(id)) bad.push(`tick ${tick}: ${id} is gone`);
+    readStamps(tick, now);
   }
   const end = waited.map((id) => stacks(w).find((x) => x.id === id)!);
   return { w, top, waited, where0, before, bad, said, end, lastTick };

@@ -356,6 +356,7 @@ const forgetPotWait = (t: Thing) => {
   delete t.data.potToX;
   delete t.data.potToZ;
   delete t.data.potToYaw;
+  delete t.data.potLand;
 };
 
 /**
@@ -380,6 +381,11 @@ const sendBackToItsPush = (t: Thing) => {
   t.data.spot = "pot";
   t.data.pile = -1;
   t.owner = null;
+  // One still on its way to the pot (`potLand`) waited as no push: it is a piece of the pot again and lies there.
+  if (t.data.potLand === true) {
+    forgetPotWait(t);
+    return;
+  }
   t.data.potSeat = t.data.potFrom;
   delete t.data.potThen;
   delete t.data.potFrom;
@@ -401,8 +407,15 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
   let go: Thing[] | null = null;
   let of: unknown = null;
   let held: unknown = null;
+  let landed: Thing[] | null = null;
   for (const t of things.list) {
     if (!t || !t.data || typeof t.data.potWait !== "string") continue;
+    if (t.data.potLand === true) {
+      // A piece of a pot that was pushed while it was still on its way to the heap (`potTo`): it goes on when it lies.
+      if (t.where === "away" || t.heldBy !== null) forgetPotWait(t);
+      else if (!onItsWay(t)) (landed ??= []).push(t);
+      continue;
+    }
     const then = owedOn(t);
     if ((!then && t.data.spot !== "pot") || t.where === "away" || t.heldBy !== null) {
       forgetPotWait(t);
@@ -418,6 +431,21 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
     }
     (go ??= []).push(t);
     of = seat;
+  }
+  if (landed) {
+    // From the heap to its owner's pile, the highest first, under the stamp the pot's push gave.
+    landed.sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
+    const stamped: Thing[] = [];
+    landed.forEach((t, k) => {
+      const to: Flat = [Number(t.data.potToX), Number(t.data.potToZ)];
+      const yaw = Number(t.data.potToYaw);
+      const bySeat = String(t.data.potThenBy ?? "");
+      const kind = String(t.data.potThenKind ?? "");
+      forgetPotWait(t);
+      startPath(t, to, qLying(yaw), tick, clock, { delayTicks: k * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: landed!.length } } : {}) });
+      if (bySeat && kind) stamped.push(t);
+    });
+    if (stamped.length > 0) stampTop(stamped);
   }
   if (!go) return;
   const pushes = go.filter((t) => !owedOn(t)).sort((a, b) => Number(a.data.potNth) - Number(b.data.potNth));
@@ -772,10 +800,39 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   // Rolls first while they fit, then stacks from the heap's top down (`fromTheTop`): none is taken from under one that stays.
   // A stack that still waits for its payer's top up (`potWait`) is no piece of the heap yet: it is taken after the heap's.
   const waiting = (t: Readonly<Thing>): number => (typeof t.data.potWait === "string" ? 1 : 0);
-  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || waiting(a) - waiting(b) || fromTheTop(a, b) || (a.id < b.id ? -1 : 1));
+  // A PAYMENT STILL IN THE AIR IS NOT SENT ON FROM THE AIR (the lead's B8369, Dec 16, 2026; B8304: "no missing or
+  // doubled payment on early pot push"). A stack on its way to the heap (a man's payment the pot's push overtakes)
+  // was taken like a piece that lies and sent to the winner from where it was on that tick. MEASURED before
+  // (tests/table.topupearly on the lead's 3f8f95a736, night.first seed 1987, the pot pushed to Vince 104 ticks
+  // after Donnie's top up, 19 ticks after his call of 4 left his pile): four stacks stamped "pot" from y 0.873,
+  // 0.813, 0.797 and 0.797, 57 to 133 mm over the felt. Not reached in that night as played.
+  // Now: it is taken after the pieces that lie; it is the winner's by count on this tick as before (its owner, its
+  // spot, a pile of his), it goes its way to the heap to the end, and on the first tick it lies it goes on to his
+  // pile under this push's stamp (`potLand`; `stepPotWaits`).
+  const flying = (t: Readonly<Thing>): number => (t.kind === "stack" && !waiting(t) && t.data.path === true ? 1 : 0);
+  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || waiting(a) - waiting(b) || flying(a) - flying(b) || fromTheTop(a, b) || (a.id < b.id ? -1 : 1));
   for (const t of pot) {
     const worth = stacksWorth(t);
     if (worth > left) continue;
+    if (flying(t)) {
+      const pile = nextPile(things, seat);
+      t.data.spot = "pile";
+      t.owner = seat;
+      t.data.pile = pile;
+      const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
+      t.data.potWait = "";
+      t.data.potLand = true;
+      t.data.potThen = seat;
+      t.data.potThenBy = by ? by.seat : "";
+      t.data.potThenKind = by ? by.kind : "";
+      t.data.potToX = spot.at[0];
+      t.data.potToZ = spot.at[1];
+      t.data.potToYaw = spot.yaw;
+      n++;
+      left -= worth;
+      if (left <= 0) break;
+      continue;
+    }
     if (waiting(t)) {
       // His by count on this tick, and it stays on the top up's way (see `owedOn`); it goes on when the top up is over.
       const payer = t.data.potSeat as SeatName;
