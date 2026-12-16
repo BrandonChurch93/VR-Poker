@@ -17,6 +17,7 @@ import { builtState } from "../sal/built";
 import { heldBy, mayCarryGlass, sipHomeTicks, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
 import { levelLiquidOf, levelLiquidRoom } from "./level";
 import { makePourDraw } from "./pourdraw";
+import { makeLighterDraw } from "./lighterdraw";
 import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
@@ -1686,6 +1687,12 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   carriedLiquid.userData.levels = [] as { topY: number; nominalTopY: number; rimLowY: number; crossesRim: boolean; tilt: number; middle: [number, number, number]; first: number; corners: number }[];
   root.add(carriedLiquid);
   if (!glb?.props.has("liquid")) flagOrFail(carriedLiquid, "table.thing.liquid", "the whiskey of a carried glass");
+  // Hinged open/shut lighter lid driven by data.open === true (lighterdraw.ts; B8141).
+  const lighterDraw = makeLighterDraw(geometryOf("lighter"), materialOf("lighter"), {
+    castShadow: true,
+    receiveShadow: Boolean(glb),
+  });
+  root.add(lighterDraw.group);
   // A stream that pours, what runs over a full glass and the wet places (pourdraw.ts; the lead's B8072): the liquid's own material.
   const poured = makePourDraw(carriedMaterial);
   trackGeometry(poured.mesh.geometry);
@@ -1796,6 +1803,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     carriedCorners = 0;
     carriedLiquid.visible = false;
     carriedGeometry.setDrawRange(0, 0);
+    lighterDraw.begin();
     (carriedLiquid.userData.rows as string[]).length = 0;
     (carriedLiquid.userData.levels as unknown[]).length = 0;
     for (const m of many.values()) {
@@ -2008,6 +2016,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // (two kinds may draw from one shape; the builder's condition 3).
       if (farOn && !isAlone(t.kind) && (!atRest || !FAR.restNoShadow.has(t.kind))) shapesUp.add(kindShape(t.kind));
       if (oneCaster && !atRest && !isAlone(t.kind)) shapesAwake.add(kindShape(t.kind));
+      if (t.kind === "lighter") {
+        lighterDraw.put(t, pos, quat);
+        continue;
+      }
       if (isAlone(t.kind)) {
         const obj = shapeOf(t);
         obj.visible = true;
@@ -2172,6 +2184,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       carriedGeometry.getAttribute("normal").needsUpdate = true;
       carriedLiquid.visible = true;
     }
+    lighterDraw.end();
     poured.draw(world?.things, frame.tick);
   });
 
@@ -2184,6 +2197,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     }
     root.removeFromParent();
     oneCaster?.mesh.removeFromParent();
+    lighterDraw.dispose();
     for (const im of ownedInstancedMeshes) im.dispose();
     for (const g of ownedGeometries) g.dispose();
     for (const m of ownedMaterials) m.dispose();
