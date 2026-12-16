@@ -254,13 +254,22 @@ export const createStage = (o: StageOptions) => {
   /** Asked for once: the picture on the canvas at the end of the next frame of the session (a session's picture is gone after its frame). */
   let wantStill: ((png: string) => void) | null = null;
   let seatedAgainAt = -1;
-  // B8022 (b): "Set my seat again" pressed and not yet handed to the session (no frame of the session came on that tick).
+  // B8022 (b), B8649: "Set my seat again" pressed and not yet handed to the session. Observed on every stepped
+  // tick (liveSource.at + after follow/step) so multi-tick catch-up frames never lose watch.seat before the next XR frame.
   let seatAgainOwed = false;
+  const noteSeatAgain = (world: Readonly<World> | null | undefined) => {
+    if (!world || !headset || headset.ended()) return;
+    if (world.hands.presses.includes("watch.seat") && seatedAgainAt !== world.tick) {
+      seatedAgainAt = world.tick;
+      seatAgainOwed = true;
+    }
+  };
   const liveSource: InputSource = {
     get name() {
       return headset && headsetHands ? headsetHands.name : ("mouse" as const);
     },
     at: (tick, world): Inputs => {
+      noteSeatAgain(world);
       const from = headset && headsetHands && headset.latest() ? headsetHands.at(tick, world) : mouse ? mouse.at(tick, world) : stillInputs(tick, config);
       return pressed.length ? { ...from, presses: [...from.presses, ...pressed.splice(0)] } : from;
     },
@@ -285,6 +294,8 @@ export const createStage = (o: StageOptions) => {
     worldTake = null;
     bodyLeftTake();
     pressed.length = 0;
+    seatedAgainAt = -1;
+    seatAgainOwed = false;
   };
   if (isGamePreset(preset)) startGame(preset, o.seedNamed === false && o.mode === "capture" ? null : seed);
   /** The world to draw at a tick: read from the loaded take, or the engine's own. Null on the test scene. */
@@ -539,12 +550,7 @@ export const createStage = (o: StageOptions) => {
         if (headset && !session) return;
         if (session) {
           // "Set my seat again" on the watch (src/hands, watch.seat): the room is placed again from the head now.
-          const world = night?.engine.world;
-          const again = !!world && world.hands.presses.includes("watch.seat") && seatedAgainAt !== world.tick;
-          if (again) {
-            seatedAgainAt = world.tick;
-            seatAgainOwed = true;
-          }
+          noteSeatAgain(night?.engine.world);
           // No tick is stepped and nothing is drawn until the room is placed under the player's own eyes.
           // B8022 (b): the ask is handed over on the first frame the session gives; from then on the session
           // keeps it until a frame has a head (src/capture/headset.ts).
@@ -559,7 +565,10 @@ export const createStage = (o: StageOptions) => {
         if (frozenIdle && idleDrawn) return;
         // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks for one drawn frame.
         if (night) {
-          if (!stepped && seated && before !== null) night.engine.follow(ms - before);
+          if (!stepped && seated && before !== null) {
+            night.engine.follow(ms - before);
+            noteSeatAgain(night.engine.world);
+          }
           // The night's end is remembered once, in the browser's storage (never in capture).
           rememberNight();
         } else if (!stepped) {
@@ -875,6 +884,7 @@ export const createStage = (o: StageOptions) => {
       const n = Math.max(0, Math.floor(ticks));
       if (night) {
         const world = night.engine.step(n);
+        noteSeatAgain(world);
         rememberNight();
         return world;
       }
@@ -946,6 +956,7 @@ export const createStage = (o: StageOptions) => {
           onEnd: () => {
             headset = null;
             headsetHands = null;
+            seatAgainOwed = false;
             renderer.toneMapping = tone.mapping;
             renderer.toneMappingExposure = tone.exposure;
             // Drain any pending stereo GPU commands before returning to flat-screen rendering or teardown.
@@ -969,6 +980,7 @@ export const createStage = (o: StageOptions) => {
         sampler.releaseTargets();
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
+        seatedAgainAt = -1;
         seatAgainOwed = false;
         return api.headset.state();
       },
