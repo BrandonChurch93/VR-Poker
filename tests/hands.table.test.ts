@@ -137,6 +137,24 @@ describe("what the table's owner's port answered, now answered here", () => {
     const mid = cards.map((k) => tablePort.shape(bench.world, k.id)!.p).reduce((s, p) => [s[0] + p[0] / 5, s[1] + p[1] / 5, s[2] + p[2] / 5], [0, 0, 0]);
     expect(Math.hypot(fan.p[0] - mid[0], fan.p[1] - mid[1], fan.p[2] - mid[2])).toBeCloseTo(FAN_PLATE_BELOW_MIDDLES_M, 6);
   });
+  it("both ports give a fan pull the card's half length, not its half width", () => {
+    const real = handsBench({ seed: 4, game: true, real: true });
+    real.engine.setSource(playerHands(config, real.table.port, real.engine.ctx.random));
+    const row = () => real.table.port.playerCards(real.world).filter(k => k.inFan && k.onFelt && k.atRest);
+    for (let t = 0; t < 3000 && row().length < 5; t++) real.tick();
+    expect(row()).toHaveLength(5);
+    const fake = handsBench({ seed: 4 });
+    fake.table.dealRow(fake.world);
+    const cards = fake.table.port.playerCards(fake.world);
+    expect(cards).toHaveLength(5);
+    for (const card of row()) {
+      const actual = real.table.port.shape(real.world, card.id)!;
+      const mate = cards.find(k => k.place === card.place)!;
+      const fixture = fake.table.port.shape(fake.world, mate.id)!;
+      expect(actual.halfLength).toBeGreaterThan(actual.radius);
+      expect(fixture.halfLength).toBe(actual.halfLength);
+    }
+  });
 });
 
 describe("a whole hand by scripted hands on the real table, against the real game", () => {
