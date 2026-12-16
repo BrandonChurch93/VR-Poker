@@ -87,6 +87,15 @@ describe("the house card under the player's hands", () => {
     expect(held).toEqual([]);
     expect(night.set.shop.refusedPresses()).toEqual([]);
     expect(w.shop.bought.map((b) => b.item)).toEqual(["lighter"]);
+    const [lighter] = w.shop.bought;
+    const delivered = w.things.list.filter(t => t.id === lighter!.uid);
+    expect(delivered).toHaveLength(1);
+    expect(delivered[0]).toMatchObject({ where: "table", heldBy: null });
+    expect(w.shop.orders).toEqual([]);
+    expect(w.shop.serve).toBeNull();
+    expect(w.shop.held).toEqual([]);
+    expect(w.shop.card.dollars).toBe(config.game.startStacks * config.game.stackValue + config.game.startRolls * config.game.rollValue - 10);
+    expect(night.set.shop.dispatchedEvents().map(e => e.event)).toEqual(["buy.card", "buy.lighter"]);
     expect(w.shop.cardOpen).toBe(true);
     expect(cardOf(w).heldBy).toBeNull();
   });
@@ -505,4 +514,3 @@ describe("each move of the card's scripted eyes begins slow and ends slow (B3725
     expect(over, all).toEqual([]);
   });
 });
-
