@@ -77,6 +77,58 @@ const start = () => {
 };
 
 describe("a price picked by the mouse on the house card he holds", () => {
+  it("losing the pointer before the finger reaches Buy does not buy; a fresh tap still works", () => {
+    const t = start();
+    const { world, engine, push } = t;
+    const holder = t.takeAndRead();
+    t.click("shop.category:Bad ideas");
+    t.click("shop.tile:flare");
+    const dollars = world.shop!.card!.dollars;
+    const region = getHouseCardLayout(cardStateOfWorld(world), config).regions.find(r => r.press === "shop.buy")!;
+    const [u0, v0, u1, v1] = region.uv;
+    t.move(cardPointOfUv(cardPoseOfWorld(world)!, (u0 + u1) / 2, (v0 + v1) / 2));
+    engine.step(10);
+    push({ type: "down" });
+    engine.step(2);
+    push({ type: "cancel" });
+    let purchases = 0;
+    for (let i = 0; i < 180; i++) {
+      engine.step(1);
+      purchases += world.shop!.orders.length + world.shop!.bought.length + world.shop!.spends.length;
+    }
+    expect(purchases).toBe(0);
+    expect(world.shop!.card!.dollars).toBe(dollars);
+    expect(world.hands[holder].holds).toBe(t.card.id);
+    expect(t.click("shop.buy")).toBeGreaterThan(0);
+    expect(world.shop!.card!.dollars).toBeLessThan(dollars);
+  }, 120_000);
+
+  it("an interrupted reach takes nothing; a held card stays put until deliberately carried again", () => {
+    const { world, engine, mouse, move, push, card } = start();
+    move(card.p);
+    engine.step(30);
+    push({ type: "down" });
+    engine.step(1);
+    push({ type: "cancel" });
+    engine.step(120);
+    expect([world.hands.left.holds, world.hands.right.holds]).toEqual([null, null]);
+    push({ type: "down" });
+    engine.step(120);
+    const side = mouse.active();
+    expect(world.hands[side].holds).toBe(card.id);
+    const at = [...world.hands[side].wrist.p];
+    push({ type: "cancel" });
+    push({ type: "move", x: 0, y: 0.2 });
+    engine.step(150);
+    expect(mouse.active()).toBe(side);
+    expect(world.hands[side].holds).toBe(card.id);
+    expect(world.hands[side].wrist.p).toEqual(at);
+    push({ type: "down" });
+    engine.step(90);
+    expect(world.hands[side].holds).toBe(card.id);
+    expect(world.hands[side].wrist.p).not.toEqual(at);
+  }, 120_000);
+
   it("press on the card, F, Tab, let go: the card stays in the hand, its print to his eyes; four presses on the print open a tag and a thing, buy it and go back", () => {
     const t = start();
     const { world, card } = t;

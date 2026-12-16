@@ -7,6 +7,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer, type ViteDevServer } from "vite";
 import type { Browser, Page as BrowserPage } from "playwright-core";
+import type { FrameInterface } from "../src/capture/api";
+import type { Visitor } from "./page.session.helpers";
 // @ts-expect-error plain JavaScript helpers shared with the tools
 import { launch } from "../tools/lib/browser.mjs";
 // @ts-expect-error plain JavaScript helpers shared with the tools
@@ -219,3 +221,99 @@ describe("the seated page at a desktop", () => {
     }
   }, 240_000);
 });
+
+// Chromium headless reports real window blur when another tab comes forward,
+// but can keep visibilityState "visible".
+type Desktop = Visitor & { vrPoker: Pick<FrameInterface, "mouseAt" | "ready"> };
+
+it("tab away holding money: the stack stays on this side until a fresh drag; a real up still puts it down", async () => {
+  const port = await freePort();
+  const server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false });
+  await server.listen();
+  const opened = await launch({ width: 1280, height: 720 });
+  const page: BrowserPage = opened.page;
+  const errors: string[] = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  try {
+    const other = await page.context().newPage();
+    const cdp = await page.context().newCDPSession(page);
+    await page.goto(`http://127.0.0.1:${port}/?seed=2&w=384&h=216`);
+    await page.waitForFunction(() => (window as unknown as Desktop).vrPoker?.ready);
+    await cdp.send("Emulation.setFocusEmulationEnabled", { enabled: false });
+    await page.bringToFront();
+    await page.click("#sit");
+    await page.waitForFunction(() => (window as unknown as Desktop).vrPoker.seated());
+    const until = (what: string) => page.evaluate(want => {
+      const v = (window as unknown as Desktop).vrPoker;
+      for (let i = 0; i < 400; i++) {
+        const pending = v.step(30).game.pending;
+        if (pending?.actor === "You" && pending.what === want) return;
+      }
+      throw new Error("Did not reach player's " + want);
+    }, what);
+    await until("ante");
+    await page.keyboard.press("a");
+    await until("turn");
+    const at = await page.evaluate(() => {
+      const v = (window as unknown as Desktop).vrPoker;
+      const stack = v.state().things.list.filter(t => t.kind === "stack" && t.owner === "You" && t.where === "table" && t.data.spot === "pile")
+        .sort((a, b) => b.p[1] - a.p[1] || b.p[0] - a.p[0])[0]!;
+      const [x, y] = v.mouseAt(stack.p)!;
+      const box = document.getElementById("view")!.getBoundingClientRect();
+      window.addEventListener("blur", e => { if (e.isTrusted) document.body.dataset.blurred = "yes"; });
+      window.addEventListener("pointerdown", e => { document.body.dataset.pointer = String(e.pointerId); });
+      return { id: stack.id, x: box.left + (x + 1) * box.width / 2, y: box.top + (1 - y) * box.height / 2 };
+    });
+    const step = (ticks: number) => page.evaluate(({ id, ticks }) => {
+      const v = (window as unknown as Desktop).vrPoker;
+      let w = v.state();
+      let transactions = 0;
+      for (let i = 0; i < ticks; i++) {
+        w = v.step(1);
+        transactions += w.shop!.spends.length + w.shop!.orders.length + w.shop!.bought.length;
+      }
+      return { grips: [w.hands.left.holds, w.hands.right.holds], position: w.things.list.find(t => t.id === id)!.p,
+        actor: w.game.pending?.actor, pot: w.game.view!.potStacks, money: w.game.view!.totalDollars, transactions,
+        saved: localStorage.getItem("vr-poker.memory") };
+    }, { id: at.id, ticks });
+    await page.mouse.move(at.x, at.y);
+    await step(30);
+    await page.mouse.down();
+    const held = await step(140);
+    expect(held).toMatchObject({ grips: [at.id, null], actor: "You", pot: 4, money: 800, transactions: 0, saved: null });
+    await other.bringToFront();
+    await page.waitForFunction(() => document.body.dataset.blurred === "yes", null, { polling: 50, timeout: 5000 });
+    await page.bringToFront();
+    // Even if a late up *does* arrive here it is not a lay-down.
+    await page.mouse.up();
+    await page.mouse.move(640, 310);
+    expect(await step(300)).toEqual(held);
+    // Separately exercise each fallback without any blur. Inject only
+    // the missing event; use the real browser for the down and late up.
+    for (const type of ["pointercancel", "lostpointercapture", "pointermove"]) {
+      await page.mouse.move(at.x, at.y);
+      await page.mouse.down();
+      const before = await step(60);
+      await page.evaluate(type => {
+        document.getElementById("view")!.dispatchEvent(new PointerEvent(type, {
+          pointerId: Number(document.body.dataset.pointer), buttons: 0, clientX: 640, clientY: 310,
+        }));
+      }, type);
+      await page.mouse.up();
+      await page.mouse.move(640, 310);
+      expect(await step(150), type).toEqual(before);
+    }
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.down();
+    await page.mouse.move(at.x + 35, at.y);
+    const carried = await step(120);
+    expect(carried.grips).toEqual(held.grips);
+    expect(carried.position).not.toEqual(held.position);
+    await page.mouse.up();
+    expect(await step(180)).toMatchObject({ grips: [null, null], actor: "You", pot: 4, money: 800, transactions: 0, saved: null });
+    expect(errors).toEqual([]);
+  } finally {
+    await opened.close();
+    await server.close();
+  }
+}, 240_000);
