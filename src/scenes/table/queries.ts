@@ -748,7 +748,38 @@ const layOnWhatLies = (things: ThingsSlice, t: Thing): void => {
   const on = ground.y + lies + halfOf(t);
   if (t.p[1] < on) t.p[1] = on;
 };
-export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid): void => {
+// The grip on a fan has one id; the physics engine sees only its individual cards.
+// Keep the release on the world so that another grip during the flight cannot cancel the joke.
+// A flat last stroke just above the felt is still a perfectly good fold or draw.
+const rememberToss = (things: ThingsSlice, t: Thing, held: string, v: Vec3, tick?: number): void => {
+  if (tick === undefined || !isCard(t) || t.data.seat !== "You" || spotOf(t) !== "loose") return;
+  if (hyp3(...v) < LAY_DOWN_SPEED || (v[1] <= 0.25 && t.p[1] < TABLE.feltY + 0.16)) return;
+  (things.cardThrows ??= []).push({ id: t.id, held, tick });
+};
+
+/** Respond only to a real collision. A miss also returns, before the move reader can mistake it for a play. */
+export const stepCardThrows = (things: ThingsSlice, now: number, clock: ClockNumbers): void => {
+  if (!things.cardThrows) return;
+  const last = Math.round(config.shop.returnSeconds * clock.tickHz);
+  const down = qLying(ROWS.You.yaw, false);
+  things.cardThrows = things.cardThrows.filter(({ id, held, tick }) => {
+    const t = thingById(things, id);
+    if (!t || t.data.seat !== "You" || spotOf(t) !== "loose" || !isFree(t)) return false;
+    const slot = Number(t.data.slot);
+    if (!Number.isInteger(slot) || slot < 0 || slot >= 5) return false;
+    const hit = things.happened.find(h => h.id === id && h.what === "hit" && MEN_NAMES.has(h.on));
+    const home = rowPlace("You", slot);
+    if (!hit && t.where === "air" && t.p[1] > TABLE.feltY + 0.02 && now - tick + homeWayTicks(things, t, home, down) < last) return true;
+    if (hit) hit.cardThrow = { held, tick };
+    t.data.spot = "row";
+    t.data.faceUp = false;
+    startHomeWay(things, t, home, down);
+    return false;
+  });
+  if (!things.cardThrows.length) delete things.cardThrows;
+};
+
+export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid, releaseTick?: number): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
   if (id === FAN_ID) {
@@ -777,6 +808,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
     // Thrown, or let go over the edge: each card goes its own way, a little apart, the same from the same cards.
     for (const t of cards) {
       t.data.spot = "loose";
+      rememberToss(things, t, id, sv, releaseTick);
       const n = Number(t.data.index);
       const spread: Vec3 = [(valueAt(config.seed, n, 21) - 0.5) * 0.6, (valueAt(config.seed, n, 22) - 0.5) * 0.3, (valueAt(config.seed, n, 23) - 0.5) * 0.6];
       dropFree(t, [sv[0] + spread[0], sv[1] + spread[1], sv[2] + spread[2]], [valueAt(config.seed, n, 24) * 8 - 4, valueAt(config.seed, n, 25) * 8 - 4, 0]);
@@ -790,6 +822,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads)) return;
   if (letFallToFreePlace(things, t, sv, heads)) return;
   layOnWhatLies(things, t);
+  rememberToss(things, t, id, sv, releaseTick);
   dropFree(t, sv, sw);
 };
 

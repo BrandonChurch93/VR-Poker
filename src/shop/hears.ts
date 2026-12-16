@@ -83,21 +83,22 @@ const SIDES: readonly HandSide[] = ["left", "right"];
  * The throws of this tick: every row of world.things.happened that says a thing hit a man, where the thing is
  * the one a hand of the player let go last, no longer than FLIGHT_SECONDS ago. A thing a man threw, a card Sal
  * dealt and a thing that fell by itself are no throw of the player's. `heard` holds the flights already
- * answered ("<thing>@<tick let go>") and is added to here.
+ * answered ("<thing>@<tick let go>") and is added to here. For a thrown fan the table has already
+ * checked the release. Keep the physical card for the act but count the grip once, even across ticks.
  */
 export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>): HeardThrow[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardThrow[] = [];
   for (const row of rows) {
     if (!row || row.what !== "hit" || !isManName(row.on)) continue;
-    const letGoAt = Math.max(
+    const letGoAt = row.cardThrow?.tick ?? Math.max(
       ...SIDES.map((side) => {
         const more = world.hands?.more?.[side];
         return more && more.lastHeld === row.id && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 ? more.letGoAt : -1;
       }),
     );
-    if (letGoAt < 0 || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
-    const key = `${row.id}@${letGoAt}`;
+    if (!Number.isInteger(letGoAt) || letGoAt < 0 || letGoAt > tick || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
+    const key = `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
     if (heard.has(key)) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
     let act = thing ? actOfThrownThing(thing, row.on) : null;

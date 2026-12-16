@@ -20,7 +20,7 @@ import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap"
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, returnRefusedStacks, stacksWorth, stepPotWaits, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
@@ -489,7 +489,10 @@ export const system: System = {
           // (A hand the source has lost throws nothing: what it held is let go with no speed. B8064: "guard
           // against accidental tracking loss". The hands unit says so by `tracked`; a hand nobody steps is not read.)
           const lost = more !== undefined && more !== null && hand.tracked === false;
-          if (!went) release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads);
+          if (!went) {
+            const fromHand = !lost && !sent && more?.lastHeld === was.holds && more.letGoAt === safeTick;
+            release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined);
+          }
           dieLetGo(things, was.holds, mate, went ? sent : null, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, safeTick);
         }
         if (hand.holds !== null) {
@@ -546,6 +549,8 @@ export const system: System = {
     } finally {
       for (const g of lifted) g.where = "table";
     }
+    // A toss is not a fold or trade, even if a card bounces down on the betting line.
+    stepCardThrows(things, safeTick, clock);
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf, headsOf(world.men));
     // The dice: the pair's name, the face of each that lies, a thrown die's rest said once (dice.ts; B8055).

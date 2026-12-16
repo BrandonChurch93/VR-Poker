@@ -164,6 +164,8 @@ export interface ThingHappening {
   speed: number;
   /** What it landed on or hit: "felt", "rail", "floor", "wall", "side table", "crate", a man's name, a thing id. */
   on: string;
+  /** A hit by a thrown player card. All cards in one fan have the same release. */
+  cardThrow?: { held: string; tick: number };
   /** On "activity": the name of the action, e.g. "pour.for". `on` names the recipient or target. */
   cue?: string;
   /**
@@ -211,6 +213,8 @@ export interface OwedRow {
 }
 
 export interface ThingsSlice {
+  /** Real free cards, not the virtual fan grip. Gone on a new grip, a poker move or the return. */
+  cardThrows?: { id: string; held: string; tick: number }[];
   /** Game debits still physically at the player's seat, in issue order. */
   owed?: OwedRow[];
   /** Most recent transfer, not a promise. Only current when tick is this step;

@@ -312,8 +312,6 @@ export const DROP_IN = { overM: 0.012, uprightCos: 0.95 } as const;
 export const DROPPED_KINDS: readonly string[] = ["quarter", "peanut"];
 export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter", "glass"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
-// Never put cash in THROWN_KINDS. Releasing it normally is how a player bets.
-const ownCash = (shape: ThingShape | null): boolean => shape?.owner === "You" && (shape.kind === "stack" || shape.kind === "roll");
 /** The pub dartboard's round face as the room draws it (src/scenes/room/layout.ts): middle, radius and face z. */
 const DARTBOARD_FACE: { at: Vec3; radius: number; faceZ: number } = (() => {
   const row = roomPlaces.find((p) => p.id === "dartboard") as { at?: readonly number[]; size?: readonly number[] } | undefined;
@@ -707,6 +705,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   const everything = (world: Readonly<World>): ThingShape[] => (stepping ? (shapesNow ??= port.all(world)) : port.all(world));
   const held = (world: Readonly<World>, h: Hand): ThingShape | null => (h.holds ? port.shape(world, h.holds) : null);
+  // A normal button up plays poker. Only a deliberate key press can toss money or cards at a man.
+  const pokerToss = (world: Readonly<World>, shape: ThingShape | null): boolean =>
+    !!shape && ((shape.owner === "You" && (shape.kind === "stack" || shape.kind === "roll")) ||
+      shape.kind === "fan" || (shape.kind === "card" && port.playerCards(world).some(card => card.id === shape.id)));
   /**
    * A HELD THING IS KEPT OUT OF A THING THAT STANDS (the lead's B1603, 3 and B1649, 2: "a held stack stands 49.48 mm
    * inside the bottle's outline"). MEASURED before this, real table, seed 2 at his ante: a stack held at the
@@ -2876,7 +2878,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
       else if (what === "tip") {
         const aimedHeld = h.holds !== null ? held(world, h) : null;
-        if (event.shift && aimedHeld && ownCash(aimedHeld)) {
+        if (event.shift && aimedHeld && pokerToss(world, aimedHeld)) {
           // B9310: an explicit toss, not a put-down. A miss leaves the grip alone. A
           // latched hand (Tab, blur) must first be picked up with a new mouse press.
           if (s.button) toss(world, side, h, aimedHeld);
@@ -3209,10 +3211,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (h.mode === "carry" && h.holds !== null) next = heldClear(world, side, h, next, qSlerp(h.q, to.q, 0.22));
     // (a tool brought to a head gives way to the head at once: broughtAway)
     if (h.mode === "carry" && h.holds !== null) next = broughtAway(world, side, h, next, qSlerp(h.q, to.q, 0.22), top);
-    // A THING SAL SERVED, OR CASH CARRIED TOWARD A MAN, STAYS ON THE ARM: the wrist no farther from its shoulder than the arm as drawn,
+    // A THING SAL SERVED, OR CARDS OR CASH CARRIED TOWARD A MAN, STAYS ON THE ARM: the wrist no farther from its shoulder than the arm as drawn,
     // and brought back onto it no faster than a tick's top step (he sits back from a lean with it in his hand)
     h.pastArm = false;
-    if (HOVER.onArm && !BOUND.on && h.mode === "carry" && dist(next, shoulderNow(side, c)) > ARM_FULL_M - 5e-7 && (servedHeld(world, h) || ownCash(held(world, h)))) {
+    if (HOVER.onArm && !BOUND.on && h.mode === "carry" && dist(next, shoulderNow(side, c)) > ARM_FULL_M - 5e-7 && (servedHeld(world, h) || pokerToss(world, held(world, h)))) {
       const on = onArm(side, next);
       next = dist(on, h.p) <= top + 1e-9 ? on : add(h.p, scale(norm(sub(on, h.p)), top));
       h.pastArm = true;
