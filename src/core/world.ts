@@ -276,6 +276,13 @@ export interface ThingsSlice {
    * (Added by the engine's owner, Dec 2, 2026.)
    */
   waitingDeal: WaitingDeal | null;
+  /**
+   * The player's own exchange whose new cards wait in the deck for the dealer's hands (the lead's B9290 (b),
+   * Dec 16, 2026; src/game/dealerhands.ts): told on `since` while his hands took a price or slid a thing.
+   * `freeAt`: the first tick his hands were free of that; `dealt`: the tick the cards were dealt (kept until his
+   * deal of them ends, so the game steps nothing done with his hands in between). The table's alone.
+   */
+  waitingSwap?: { seat: SeatName; since: number; freeAt: number | null; dealt: number | null } | null;
 }
 /** See ThingsSlice.waitingDeal. */
 export interface WaitingDeal {
