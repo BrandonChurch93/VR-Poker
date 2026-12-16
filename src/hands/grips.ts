@@ -686,13 +686,12 @@ export const CARD_LOOSE: Record<HandSide, { coming: number; held: number }> = {
  * from below onto the face and the two fingers from above onto the back, on both tiers. MEASURED with them and the
  * ring and little finger at CARD_LOOSE.held: 0 points between the faces, none through, both tiers, both hands; the
  * thumb's pad 0.18 to 0.39 mm off the face, the index 0.31 to 0.37 and the middle 0.29 to 0.43 mm off the back.
- * NOT YET IN THE RIGHT HAND: its middle finger is still at CARD_LOOSE.held (0.9), and there it crosses the card's
- * near end (MEASURED: 1 point between the faces on the rough tier, 27 on the film tier; before this the index and
- * the middle finger were through, 55 to 60 points). It cannot simply go to the back as the left hand's does: the
- * right hand comes in on the fan's stacked side (CARD_LOOSE), where a middle finger curled under 0.5 stands in the
- * fan's other cards, and on the way from 0.9 to 0.234 it would pass through them as the card is drawn out
- * (tests/hands.pull.test.ts, MEASURED: up to 8.3 mm inside the next card). What it would take: a right hand's
- * pullPose that comes in with the middle finger behind the pulled card. tests/hands.single-card.test.ts reads both.
+ * With the middle finger left at the right hand's CARD_LOOSE.held (0.9) it crosses the card's near end (MEASURED: 1
+ * point between the faces on the rough tier, 27 on the film tier), so it is on the back in both hands. The right
+ * hand's middle finger therefore comes in for a card of the fan already at this curl (poses.ts, pullPose and
+ * PULL.awayDeg): from 0.9 to 0.234 it would pass through the fan's other cards as the card is drawn out (MEASURED:
+ * up to 8.3 mm inside the next card). tests/hands.single-card.test.ts holds the grip, tests/hands.pull.test.ts the
+ * fingers' way clear of the fan.
  */
 export const SINGLE_CARD_PINCH: { at: Vec3; curl: [number, number, number] } = { at: [0.036, -0.0415, -0.103], curl: [0.5625, 0.289, 0.234] };
 
@@ -1425,9 +1424,6 @@ const generic = new Map<string, Grip>();
  */
 const flagCoreGripNotAuthored = (kind: string): void => {
   switch (kind) {
-    case "card":
-      standIn("hands.grip.single-card");
-      break;
     case "cigar":
       standIn("hands.grip.cigar");
       break;
@@ -1477,18 +1473,17 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
     }
     if (shape.kind === "card") {
       // THE SINGLE CARD BETWEEN THE PADS (the lead's B8045: "individual playing card ... must have real pick/use/release
-      // gestures"). The card's near end between the thumb's pad, on its face, and the index's pad, on its back; kept
-      // within 20 mm of pinchPointLocal so the pull from the fan reaches within grabReachM. The place is the one it
-      // had; the curls are SINGLE_CARD_PINCH's, fit on the clay. In the left hand the middle finger lies on the back
-      // beside the index; in the right hand it is still one of CARD_LOOSE's three (see SINGLE_CARD_PINCH: that is why
-      // the row hands.grip.single-card is still a stand-in and `core` is not set).
+      // gestures"). The card's near end between the thumb's pad, on its face, and the pads of the index and the
+      // middle finger, on its back; kept within 20 mm of pinchPointLocal so the pull from the fan reaches within
+      // grabReachM. The place is the one it had; the curls are SINGLE_CARD_PINCH's, fit on the clay. The ring and
+      // the little finger take no part in it: CARD_LOOSE.
       const held: Vec3 = [t * SINGLE_CARD_PINCH.at[0], SINGLE_CARD_PINCH.at[1], SINGLE_CARD_PINCH.at[2]];
-      const [thumb, index] = SINGLE_CARD_PINCH.curl;
-      const middle = side === "left" ? SINGLE_CARD_PINCH.curl[2] : CARD_LOOSE[side].held;
+      const [thumb, index, middle] = SINGLE_CARD_PINCH.curl;
       const tip = thumbChain(side, thumb)[3];
       return {
         name,
         twoStage: true,
+        core: "single card",
         thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
         curl: [thumb, index, middle, CARD_LOOSE[side].held, CARD_LOOSE[side].held],
         pinch: 0,
