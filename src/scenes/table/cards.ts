@@ -1075,12 +1075,15 @@ export const WAY_TURN_DEGREES = 26;
  * WAY_TURN_DEGREES a tick allows; the turn about its own normal (which does not stand the card up) goes from
  * the way's start, as fast as that allows before the swing begins and with what is left of it beside the swing.
  */
-export const qWayTurn = (a: Quat, b: Quat, s: number, steps: number, open = false, mostDegrees = WAY_TURN_DEGREES, near?: number): Quat => {
+export const qWayTurn = (a: Quat, b: Quat, s: number, steps: number, open = false, mostDegrees = WAY_TURN_DEGREES, near?: number, planBy?: number): Quat => {
   const t = faceTurnOf(a, b, open, near);
   if (!t) return qBetween(a, b, s);
   const most = (mostDegrees * Math.PI) / 180;
   const n = Math.max(1, Math.round(steps));
-  const twistAll = Math.abs(t.twist);
+  // `planBy`: the turn about the normal the ticks of the swing are picked by, where `a` itself turns on the way
+  // (a card on a path that turns it: `rideWayPose`). The turn that is left then changes from tick to tick, and
+  // picked by it the swing began on another tick from one reading to the next.
+  const twistAll = Math.abs(planBy !== undefined && Number.isFinite(planBy) ? planBy : t.twist);
   let k = Math.min(n, Math.max(1, Math.ceil(t.swing / most)));
   let before = 0;
   let beside = 0;
@@ -1721,7 +1724,17 @@ export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>,
   const off = typeof fromYaw === "number" && Number.isFinite(fromYaw) ? Math.atan2(Math.sin(fromYaw - yawOf(lying)), Math.cos(fromYaw - yawOf(lying))) : 0;
   const turned = Math.abs(off) < 1e-6 ? lying : qMul(qAxis([0, 1, 0], off), lying);
   const round = faceTurnOf(turned, inHand.q, open)?.twist;
-  const q = qWayTurn(base.q, inHand.q, s, WAY_TURN_STEPS, open, WAY_TURN_DEGREES, round);
+  // WHEN THE SWING BEGINS IS PICKED ONCE, by the turn about the normal the way STARTED with (`round`), not by
+  // what is left of it on this tick: the path turns the card under the way, so what is left changes, and picked
+  // by it the swing began on another tick from one reading to the next (the lead's B8870). MEASURED before,
+  // tests/table.rideround.test.ts row 5, read at 16 places a tick: of 1,080 ways let go at every 5 degrees
+  // round to a pile -30, 0 and 25 on, 64 out: 42 over 30 degrees in one tick's time (to 41.5) and the face's
+  // normal back from the pile's on 43 (to 17.0). After: none out, 28.0 degrees at the most. A NAMED way whose
+  // path does not turn the card is as before to the last digit (MEASURED: 2,160 ways, none differ). One that
+  // is NOT named and does not start as his row lies was out of the bar before and is no better now (a made-up
+  // card at yaw 0 for Sal's row at 180: 32.1 degrees on a whole tick before, 38.6 now): the path's start is to
+  // be named. MEASURED the night of seed 2 to tick 30,000, Sal built: 247 readings of a ride, all of them named.
+  const q = qWayTurn(base.q, inHand.q, s, WAY_TURN_STEPS, open, WAY_TURN_DEGREES, round, round);
   if (things) {
     const up = heldUpOver(p[0], p[2], q, things);
     if (up > p[1]) p[1] += Math.min(up - p[1], RIDE_OVER.endMPerShare * Math.min(s, 1 - s));
