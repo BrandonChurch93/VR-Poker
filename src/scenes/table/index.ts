@@ -219,7 +219,9 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     }
     case "keys_staked": {
       const keys = things.list.find((t) => t.kind === "keys");
-      if (keys && keys.heldBy === null && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
+      // Y can stake straight from either hand. The pot path clears heldBy, so the
+      // hand's release below cannot throw the keys as well. Leave a physical stake where it lies.
+      if (keys && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
       break;
     }
     case "money_spent":

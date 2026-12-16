@@ -171,6 +171,58 @@ describe("a natural bust at the desktop table", () => {
     });
   }, 300_000);
 
+  it.each(["left", "right"] as const)("Y takes the keys once from the %s hand, even before button-up", async side => {
+    await play(side === "left" ? 5 : 96, async page => {
+      const pick = async () => {
+        await aim(page, "keys");
+        await watchKeys(page, 20);
+        await page.mouse.down();
+        return watchKeys(page, 92);
+      };
+      expect(await pick()).toMatchObject({ held: "left", keys: true, stakes: 0 });
+      if (side === "right") {
+        await aim(page, [0.29, 0.33]);
+        await watchKeys(page, 95);
+        await page.mouse.up();
+        expect(await watchKeys(page, 195)).toMatchObject({ held: null, keys: true, stakes: 0 });
+        await page.keyboard.press("Tab");
+        await watchKeys(page, 10);
+        expect(await pick()).toMatchObject({ held: "right", keys: true, stakes: 0 });
+      }
+      await page.keyboard.press("y");
+      const handoff = await page.evaluate(() => {
+        const api = (window as unknown as Live).vrPoker;
+        const starts = new Set<unknown>();
+        let staked = 0;
+        for (let tick = 0; tick < 150; tick++) {
+          const w = api.step(1);
+          const keys = w.things.list.filter(t => t.kind === "keys");
+          if (w.hands.autoplay || keys.length !== 1 || w.game.view!.player.hasKeys) throw Error("Not one human stake");
+          if (w.game.happenings.some(e => e.kind === "keys_staked")) staked++;
+          if (keys[0]!.data.path) starts.add(keys[0]!.data.pathT0);
+          // The event is consumed by the table on its very next tick.
+          if (tick && (keys[0]!.heldBy || w.hands.left.holds || w.hands.right.holds)) throw Error("Stale grip at " + w.tick);
+        }
+        const k = api.state().things.list.find(t => t.kind === "keys")!;
+        return { staked, paths: starts.size, spot: k.data.spot, owner: k.owner, asleep: k.asleep, p: k.p };
+      });
+      expect(handoff).toMatchObject({ staked: 1, paths: 1, spot: "pot", owner: null, asleep: true });
+      expect(Math.hypot(handoff.p[0], handoff.p[2])).toBeLessThan(0.16);
+      await page.mouse.up();
+      expect(await watchKeys(page, 180)).toMatchObject({ held: null, tookKeys: false, stakes: 0, keys: false });
+      expect(await next(page)).toMatchObject({ hand: 3, what: "draw", keysHand: true, keys: false, bank: 0 });
+      expect(await page.evaluate(() => (window as unknown as Live).vrPoker.state().things.list.find(t => t.kind === "keys")!.p)).toEqual(handoff.p);
+      expect(await pressKeys(page)).toMatchObject({ held: null, tookKeys: false, keys: false, stakes: 0 });
+      if (side === "right") {
+        await page.keyboard.press("d");
+        expect(await next(page)).toMatchObject({ what: "show" });
+        await page.keyboard.press("s");
+        expect(await next(page)).toMatchObject({ what: "ante", keys: true, bank: 150 });
+        expect(await pressKeys(page)).toMatchObject({ tookKeys: true, keys: true, stakes: 0 });
+      }
+    });
+  }, 300_000);
+
   it("Y stakes the keys, winning returns them and the next ordinary ante spends only one stack", async () => {
     await play(96, async (page) => {
       await page.keyboard.press("y");

@@ -70,6 +70,8 @@ describe.each(["mouse", "tracked", "controller"] as const)("%s keys gesture", (s
     expect(at).toBeGreaterThan(0);
     const interrupted = run(source, 0, Infinity, at);
     expect(interrupted.stakes).toEqual([]);
+    // Loss immediately before Sal asks, on his opening tick or one tick later.
+    for (const opens of [at + 1, at, at - 1]) expect(run(source, opens, Infinity, at).stakes).toEqual([]);
     if (source === "mouse") {
       expect(interrupted.held).toBe("keys.You.1");
       expect(interrupted.release).toBe(-1);
