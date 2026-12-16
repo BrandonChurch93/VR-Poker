@@ -168,6 +168,19 @@ export const grabNear = (things: ThingsSlice, point: Vec3, radius: number = HAND
 const MEN_NAMES: ReadonlySet<string> = new Set(["Sal", "Vince", "Donnie"]);
 /** Is the thing a man's own: his glass, his cards, his chips (its `owner` is his name)? */
 export const isMans = (t: Readonly<Thing> | undefined | null): boolean => !!t && typeof t.owner === "string" && MEN_NAMES.has(t.owner);
+const SHEET = kindOf("card").size;
+/**
+ * How far a point is from a card that lies in `pose` (its own x across it, its own y through it, its own z
+ * along it): `flat`, off its rectangle in its own plane (0: the point is over the card); `all`, from the card.
+ */
+const sheetFar = (pose: Readonly<Pose>, at: Readonly<Vec3>): { flat: number; all: number } => {
+  const q = pose.q;
+  const l = qTurn([-q[0], -q[1], -q[2], q[3]], [at[0] - pose.p[0], at[1] - pose.p[1], at[2] - pose.p[2]]);
+  const flat = hyp2(Math.max(0, Math.abs(l[0]) - SHEET[0] / 2), Math.max(0, Math.abs(l[2]) - SHEET[2] / 2));
+  return { flat, all: hyp2(flat, Math.max(0, Math.abs(l[1]) - SHEET[1] / 2)) };
+};
+/** How far a point is from a thing as a closing hand measures it (the thing's own solid; 0: the point is in it). */
+export const reachOf = (t: Thing, point: Vec3): number => reachTo(t, point);
 /**
  * THE PLAYER'S HAND CLOSES ON A MAN'S OWN THING (the lead's B2817 (4), Dec 7, 2026: "A row in
  * world.things.happened when the player's hand closes on a man's own thing (his glass, his cards, his chips),
@@ -177,7 +190,8 @@ export const isMans = (t: Readonly<Thing> | undefined | null): boolean => !!t &&
  * woken here: it stays his.
  * Which thing: what the hand holds on that tick, if the hands gave it a man's thing; else, for a hand that
  * holds nothing, the man's thing nearest the grip point within `HAND.grabRadiusM` (of two as near, the
- * higher), unless something the hand could take that is no man's is nearer still.
+ * higher), unless something the hand could take that is no man's is nearer still. A card of a man's fan that
+ * `aim` has a lie for is measured as the sheet it is drawn as (below: the card under the palm).
  * A CARD OF A MAN'S FAN (the lead's B8264, B8286, B8309, Dec 16, 2026) is measured where it is drawn, which
  * `aim` says (fanhold.ts, `fanAimOf`: a pure reading of his row of world.men), and the row's `at` is that
  * place: the point the hand closed at. Its own place in the world, the seat's fixed hold, then counts for
@@ -193,8 +207,34 @@ export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: 
     const at = gripPointOf(hand.wrist);
     if (!Number.isFinite(at[0]) || !Number.isFinite(at[1]) || !Number.isFinite(at[2])) return;
     let best = Infinity;
+    // THE CARD UNDER THE PALM (the lead's B8372, Dec 16, 2026: "give the card actually visible under the
+    // player's palm the grab unless a closer visible object is physically blocking it"). A card of a man's fan
+    // is the sheet it is drawn as, turned as it is drawn (`aim.pose`), not a post about its middle: a hand on
+    // its corner is on it. Of the cards the point is over, the one in front as the hand comes (its sheet the
+    // nearest the wrist: the others are behind it); with the point over none, the nearest sheet.
+    let sheet: Thing | null = null;
+    let sheetAt: Vec3 | null = null;
+    let sheetD = Infinity;
+    let sheetOver = false;
+    let sheetKey = Infinity;
     for (const t of things.list) {
       if (!t || t.where === "away" || t.heldBy !== null || !isMans(t)) continue;
+      const lies = aim && aim.pose ? aim.pose(t) : null;
+      if (lies) {
+        const f = sheetFar(lies, at);
+        if (f.all > HAND.grabRadiusM) continue;
+        const over = f.flat <= 1e-9;
+        const up = qTurn(lies.q, [0, 1, 0]);
+        const w = hand.wrist.p;
+        const key = over ? Math.abs(up[0] * (w[0] - lies.p[0]) + up[1] * (w[1] - lies.p[1]) + up[2] * (w[2] - lies.p[2])) : f.all;
+        if ((sheetOver && !over) || (sheetOver === over && key >= sheetKey)) continue;
+        sheet = t;
+        sheetAt = lies.p;
+        sheetD = f.all;
+        sheetOver = over;
+        sheetKey = key;
+        continue;
+      }
       // A card of a man's fan is where his body holds it on this tick, or face down in his row (fanhold.ts), and
       // not at its own place in the world, which no one sees. The card is not moved. With no place said for it
       // (no `aim`, no man, no port of his): its own place, as before.
@@ -204,6 +244,12 @@ export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: 
       hisAt = drawn;
       best = d;
       his = t;
+    }
+    // Another thing of a man's has the closing only where it is nearer the point than the card is.
+    if (sheet && sheetD <= best) {
+      his = sheet;
+      hisAt = sheetAt;
+      best = sheetD;
     }
     if (!his) return;
     for (const g of grabbable(things, at)) {
