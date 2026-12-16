@@ -17,6 +17,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Quiet-hours carry, Dec 16, 1:34 AM MT: Status 547 in chat. No new decision, finished phase or stop. No outside notice. The one after 7 AM MT is still due.
 - Quiet-hours carry, Dec 16, 1:55 AM MT: Status 548 in chat. No new decision, finished phase or stop. No outside notice. The one after 7 AM MT is still due.
 - Quiet-hours carry, Dec 16, 2:08 AM MT: Status 549 in chat. No new decision, finished phase or stop. Outside notice suppressed. One notice after 7 AM MT still due.
+- Quiet-hours carry, Dec 16, 2:25, 2:38, 2:54, 3:20 and 3:31 AM MT: Status 550 to 554 in chat. No new decision, finished phase or review stop. Hold outside notices. One combined notice after 7 AM MT still due.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
@@ -45,6 +46,12 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 554, Dec 16, 2026, stamped 3:31:52 AM MT. Attached Working Looks 1399 Reaching across to Vince and 1400 Vince answers the grab (local private-card replay), Table Test 01 Buying from the house card and Phase 2 Preview 01 One Hand With Stand-Ins. The separate sip-grab can still trigger a pat on withdrawal. MEASURED on the gameplay branch: 1,716/1,838 rows built, 122 stand-ins, not a score. Dec 14 address unchanged. Quality paused 0/36 hours, 18 reserved. No scores. Headset UNKNOWN. No purchase.
+- Status 553, Dec 16, 2026, stamped 3:20:53 AM MT. Working Looks 1397 Vince keeps his cards private and 1398 From the ante to the foam. Table Test 01 is the short house-card purchase, not the forthcoming complete hand.
+- Status 552, Dec 16, 2026, stamped 2:54:08 AM MT. Working Looks 1394 Sal reaches across the table, 1395 The quarters and the ante, 1396 Money on the felt. Local check views; neither these nor Table Test 01 are a final game or a quality review.
+- Status 551, Dec 16, 2026, stamped 2:38:51 AM MT. Working Looks 1391 Flare in hand, 1392 Sal spots the flare and 1393 The table lit red. Table Test 01 Buying from the house card, 18.7 seconds. Working material only.
+- Status 550, Dec 16, 2026, stamped 2:25:21 AM MT. Working Looks 1388 The extinguisher arrives, 1389 The reach fault and 1390 Foam at the table. The slip in the wrist and tool is evidence of a defect, not a demonstration to approve. Stamps for 550 to 553 from the clock and subjects from the retained delivery copies. No verbatim reconstruction of missing chat text.
 
 - Status 549, Dec 16, 2026, stamped 2:08 AM MT. Attached Working Looks 1385 The house card in hand, 1386 Choosing the road flare and 1387 Delivery on the felt, from the local buy sequence. Phase 2 Preview 01 One Hand With Stand-Ins attached again. The Dec 14 page was not replaced. MEASURED 1,716 of 1,838 parts built (93.4% of the register only); 122 stand-ins: 23 Sal, 36 Vince, 38 Donnie, 25 sound. All 27 player-hand rows built does not mean every grip looks right throughout a game. No score, no lowest unit, quality paused at zero of 36, 18 reserved. Ledger 25,407 of 25,000, no new spend. Actual headset UNKNOWN.
 
@@ -604,13 +611,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 2:15 AM MT
+- Tick: Dec 16, 2026, 3:31 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 229 h 45 min (open); phase 4 229 h 45 min (open); phase 5 229 h 45 min (open); phase 6 5 h 01 min (open); phase 7 5 h 01 min (open).
-- Last status: Dec 16, 2026, 2:08 AM MT, 7 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 231 h 02 min (open); phase 4 231 h 02 min (open); phase 5 231 h 02 min (open); phase 6 6 h 17 min (open); phase 7 6 h 17 min (open).
+- Last status: Dec 16, 2026, 3:31 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -647,6 +654,8 @@ Score reads a number and its word, for example `6, clear` (`kit/07-QUALITY-BAR.m
 ### Parts
 
 Parts not built yet, with state and why. The full register is `parts/PARTS.json`, made in Phase 2.
+
+Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built and 122 stand-ins: Sal 23, Vince 36, Donnie 38, sound 25. The latter include two bought takes still to prove with their face performance and 23 missing recordings (22 wordless and a cassette). Scripted fallbacks are not recordings. This is a parts tally, not the fraction of the project or the score.
 
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
@@ -2616,6 +2625,9 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8376 and B8377 (Dec 16, 2:14 to 2:15 AM MT). MEASURED by lead: the local extinguisher check clip has 819 frames over 27.3 s, 1280 by 720, H.264 and stereo AAC 48 kHz. Its stills show an unattached left sleeve and a floating extinguisher. STATED by capture: scripted wrist travelled 1.51 m from the eyes. Not a finished preview or gate proof. Capture to aim from inside reach with a held item and genuine trigger, verify the intended man, effect and full return before recording again. Reader separately checks the real page wrist and drawn rig. No reach extension or forced result.
 - B8378 (Dec 16, 2:15 to 2:16 AM MT). Room continues full-night and saved return runs with compact results, no expensive recording. Lead joined the two paper and return test deltas for an independent run. MEASURED on lead: 15/15 copies verified with the unchanged manifest, 842 charge rows totalling 25,407, 52/52 fine and cut checks plus the three targeted room, answer and pot checks. Nine timed reaction checks passed: eight physical interactions with and without the delayed words and one duplicate/queue/seek check. The merged hand and fan sources typecheck. No claim for the pending movement or full-night runs.
 
+- B8379 to B8445 (Dec 16, 2:16 to 3:31 AM MT). Recovery record by evidence, not a transcription. The old messages were not all retrievable. Preserve these numbers. No change to Brandon's direction at 9:12 PM. On the gameplay branch only, joined moving hand and card targets, money paid against the book, prop and sleeve positions, live and recorded controls, real returns from the shop, warning order, wordless reactions and recoverable restart. MEASURED locally in this interval: 16/16 private/fan checks, 32/32 split-pot, award, top-up, spray and tonic checks, 19/19 gesture, line and head checks and 8/8 fine and missing-take suppression checks. Four focused assertions passed on the two played Vince reactions in seeds 5 and 34. Do not read any of these as the whole suite. The first combined run held three failures in 76: dropped warning, reminder after a dart, and a second event on pulling back from Vince's moving glass. Keep the first warning ahead of its reply; keep the two independent hands, one real payment and actual reminder. The last event remains open. The agents continue the table, acting, hands, night, caption, sound, shop and capture work, not the paused quality round. No new service charge. Earlier generated report's configured cap is not authorization: 842 rows independently sum to 25,407 of 25,000, 407 over; historical report gives 4,162 discarded in 117 rows. No new spend.
+- B8446 to B8449 (Dec 16, 3:32 to 3:33 AM MT). Use a single clean commit, pinned browser, matching input and one continuous mix for the whole-hand preview. Capture to check the picture split and a backup for quarter 2; room to continue the full night, no render on a disk short of its floor. The hands and first table owners check capacity while continuing gameplay. MEASURED on the lead: checked the manifest on the authorized copy and 15/15 copied files, then both room programs passed (rough 128 compiled/64 linked and film 208/104, zero program and console shader errors). Both real price-throw cases passed with the reminder on its actual tick and 22 interruption checks passed. Right ante now 52.3 mm at its largest drawn step in both cases rather than 83.2, so restore the 60 mm assertion. An interrupted or uncommitted run is not proof for a later commit.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2876,6 +2888,8 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- Dec 16, 3:33 AM MT. The moving hand and card, guard, coat, pot, payment, live caption, restart and recording join is under test. Keep the scripted preview and the last complete clip distinct. Local shader check passed. Next: end the false withdrawal event, verify the joined branch, capture and test it cleanly and update only the existing game address. Log the finished hand and three gags with the commit they actually show.
 
 - Dec 16, 12:43 AM MT. MEASURED the house-card clip is advancing: four chunks of 48 done and part of the fifth, of 561 frames. Not a finished film. The 132 s preview of the new hand is still a recorded take, not a video. Tools on the gameplay branch: receipts and shop responses, hair/reset, hands on the chain, top up and push. Next: remove the type errors in the new test, run the joined proof of the remaining physical reactions and recheck the unchanged sound counts against the joined night before any repin. Build, signed-out check, shader and repeatability on the new tree still due. Quality paused; no paid calls.
 
