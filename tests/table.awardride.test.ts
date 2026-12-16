@@ -70,7 +70,10 @@ import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
 
 vi.setConfig({ testTimeout: 1_500_000 });
-const KINDS = new Set(["ante", "call", "bet", "raise", "pot", "take_back"]);
+const KINDS = new Set(["ante", "call", "bet", "raise", "pot", "take_back", "roll_in", "change_out"]);
+// The dealer breaks the player's roll (the lead's B8694): the roll to his hand and each stack of its change out of it
+// are read in the grip as a stack that comes back is.
+const ROLL_KINDS = new Set(["roll_in", "change_out"]);
 type Man = "Sal" | "Vince" | "Donnie";
 const MENS: readonly Man[] = ["Sal", "Vince", "Donnie"];
 const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
@@ -79,7 +82,7 @@ const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "D
 const BONE_MOST_M = 0.06;
 /** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
 const LANDED = 240;
-type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number };
+type Row = { id: string; man: Man; kind: string; first: number; sent: number; stampAlone?: boolean; stampKnown?: number; stampSince?: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number };
 /** The stacked first deal of a tied hand: the seats of `tied` hold ace to ten in other suits, the others eight high; the rest in a fixed made order. */
 const tiedDeck = (tied: readonly string[]): Card[] => givenDeck(Object.fromEntries(tied.map((seat) => [seat, "top"])));
 /** The hands a made deal may give a seat (GIVE): ace to ten; a pair of sevens; eight high. */
@@ -262,7 +265,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         gameBefore = now;
       }
       for (const t of list) {
-        if (!t || t.kind !== "stack" || !t.data) continue;
+        if (!t || (t.kind !== "stack" && !(t.kind === "roll" && t.data?.mvKind === "roll_in")) || !t.data) continue;
         const man = t.data.mvSeat;
         const key = `${t.id}@${String(t.data.mvFirst)}`;
         // In the tail: only what was stamped on the run's last tick is still the run's (it shows a tick late).
@@ -279,6 +282,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           if (t.data.mvKind === "pot" && pot && tick <= pot.tick + 1) { pot.stamped += stacksWorth(t); pot.ids.push(t.id); }
         }
         const made = rows.get(key);
+        if (made && ROLL_KINDS.has(made.kind) && made.stampKnown === undefined && typeof t.data.mvKnown === "number") { made.stampKnown = t.data.mvKnown; made.stampAlone = t.data.mvAlone === true; made.stampSince = Number(t.data.mvSince); }
         if (made?.back && typeof t.data.mvTo === "string") made.toSeat = t.data.mvTo;
         if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") { made.act = String(t.data.mvAction); made.actArgs = typeof t.data.mvArgs === "string" ? t.data.mvArgs : "[]"; made.actSince = Number(t.data.mvSince); made.actUntil = Number(t.data.mvUntil); }
         if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") made.back += `; STAMPED +${Number(t.data.mvKnown) - made.sent}: action "${String(t.data.mvAction)}" variant ${String(t.data.mvVariant)} since ${String(t.data.mvSince)} until ${String(t.data.mvUntil)}, alone ${String(t.data.mvAlone)}, cut ${String(t.data.mvCut)}`;
@@ -288,6 +292,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (r.rest >= 0) continue;
         const t = list.find((x) => x && x.id === r.id);
         if (!t || Number(t.data.mvFirst) !== r.first || t.data.mvSeat !== r.man || tick > r.sent + 400) { r.rest = tick; continue; }
+        // A roll the dealer breaks is out of the game when its world's way ends: it is not drawn from then.
+        if (t.where === "away") { r.rest = shown; r.restOwner = String(t.owner); r.restSpot = String(moneySpotOf(t)); continue; }
         const sm = stepsOnMove(list, t);
         const d = drawnOnMove(world, t, shown);
         const at: Vec3 = d ? [d.p[0], d.p[1], d.p[2]] : [t.p[0], t.p[1], t.p[2]];
@@ -302,14 +308,14 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             (r.appr ??= []).push({ tick: shown, boneMm: nearBone(r.man, at, shown).mm, movedMm: dist(at, r.from) * 1000 });
           }
           // A stack that comes back: every tick from the touch on, the hand's part told from the free slide after it.
-          if (r.kind === "take_back" && sm && !sm.alone && d && shown >= sm.steps.touch && d.part !== "landed") {
+          if ((r.kind === "take_back" || ROLL_KINDS.has(r.kind)) && sm && !sm.alone && d && shown >= sm.steps.touch && d.part !== "landed") {
             const b = nearBone(r.man, at, shown);
             (r.grip ??= []).push({ tick: shown, part: d.part, boneMm: b.mm, holdMm: dist(sm.steps.holdAt(shown), at) * 1000, stepMm: r.last ? dist(at, r.last) * 1000 : 0, at });
             if (typeof t.data.mvCut === "number") r.cut = t.data.mvCut;
           }
           // A stack that comes back, every tick it is drawn from its touch on (landed too): read against the others
           // of its return below (IN ANOTHER; the lead's B8590).
-          if (r.kind === "take_back" && d && d.part !== "stands") {
+          if ((r.kind === "take_back" || r.kind === "change_out") && d && d.part !== "stands") {
             let row = backAt.get(shown);
             if (!row) backAt.set(shown, (row = []));
             row.push({ id: r.id, sent: r.sent, part: d.part, at, to: [t.p[0], t.p[1], t.p[2]], from: r.from });
@@ -550,6 +556,25 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const notWhole = returned.map((r) => ({ r, lacks: lacks(r) })).filter((x) => x.lacks.length > 0);
     console.log(`AWARDRIDE WHOLE: stacks that came back ${returned.length}; with a real grip and release ${returned.length - notWhole.length}; not whole ${notWhole.length}`);
     for (const x of notWhole.slice(0, SAY)) console.log(`AWARDRIDE NOT WHOLE ${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`);
+    // A ROLL THE DEALER BREAKS (the lead's B8694): the roll and every stack of its change with a real grip and release,
+    // as a stack that comes back; and the roll is not drawn going on after his hand let it go (it is in his hand).
+    const rollRows = all.filter((r) => ROLL_KINDS.has(r.kind));
+    const rollLacks = (r: Row): string[] => {
+      const out = lacks(r);
+      const free = (r.grip ?? []).filter((x) => x.part === "goes");
+      if (r.kind === "roll_in" && free.length > 0) out.push(`drawn going on ${free.length} ticks after the let go`);
+      return out;
+    };
+    const rollNotWhole = rollRows.map((r) => ({ r, lacks: rollLacks(r) })).filter((x) => x.lacks.length > 0);
+    for (const r of rollRows) {
+      const g = r.grip ?? [];
+      const held = g.filter((x) => x.part === "rides");
+      const free = g.filter((x) => x.part === "goes");
+      const mostOf = (xs: number[]) => (xs.length ? Math.max(...xs).toFixed(1) : "-");
+      console.log(`AWARDRIDE ROLL PIECE ${r.id} ${r.kind} sent ${r.sent}: stamp written ${r.stampKnown === undefined ? "-" : `+${r.stampKnown - r.sent}`}${r.stampAlone ? " ALONE (he did not begin the action)" : ` with his action since +${Number(r.stampSince) - r.sent}`}; steps ${r.steps}, touch ${r.touch < 0 ? "-" : `+${r.touch - r.sent}`}, let go ${r.letGo < 0 ? "-" : `+${r.letGo - r.sent}`}, cut ${r.cut === undefined ? "no" : `+${r.cut - r.sent}`}; in the grip ${held.length} ticks, bone most ${mostOf(held.map((x) => x.boneMm))} mm, hold most ${mostOf(held.map((x) => x.holdMm))} mm, carried ${held.length >= 2 ? (dist(held[0]!.at, held.at(-1)!.at) * 1000).toFixed(1) : "-"} mm, longest step in it ${mostOf(held.map((x) => x.stepMm))} mm; going on ${free.length} ticks, longest step ${mostOf(free.map((x) => x.stepMm))} mm; rest +${r.rest - r.sent} owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
+    }
+    console.log(`AWARDRIDE ROLL WHOLE: pieces of a roll the dealer breaks ${rollRows.length}; with a real grip and release ${rollRows.length - rollNotWhole.length}; not whole ${rollNotWhole.length}`);
+    for (const x of rollNotWhole.slice(0, SAY)) console.log(`AWARDRIDE ROLL NOT WHOLE ${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`);
     const noHand: string[] = [];
     for (const b of broke) {
       const say = [...b.pieces].map(([id, r]) => `${id.replace("stack.", "").replace("roll.", "roll ")} (${r.kind === "roll" ? "to the dealer" : r.spot === "pot" ? "to the pot" : "to his pile"}) in the air +${r.firstAir - b.tick} while he is in "${r.action}", his nearest bone ${r.firstMm.toFixed(0)} mm, on its whole way ${r.leastMm.toFixed(0)} mm at the least`);
@@ -558,6 +583,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     }
     console.log(`AWARDRIDE ROLLS BROKEN: ${broke.length}; pieces that go with no bone of the dealer's hand within 60 mm of them on their way ${noHand.length}`);
     expect.soft(noHand, "pieces of a broken roll that go with no bone of the dealer's hand within 60 mm on their way").toEqual([]);
+    expect.soft(rollNotWhole.map((x) => `${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`), "pieces of a roll the dealer breaks with no real grip and release").toEqual([]);
+    // Every piece the game's break made is one of those: the roll, and as many stacks as it was worth.
+    expect.soft(broke.map((b) => rollRows.filter((r) => Math.abs(r.sent - b.tick) <= 1).length), "pieces of each broken roll stamped as the dealer's (the roll and its worth in stacks)").toEqual(broke.map(() => 1 + Math.round(config.game.rollValue / config.game.stackValue)));
     expect.soft(pileOrder.through, "stacks of one pile that come back drawn through one another").toEqual([]);
     expect.soft(pileOrder.turned, "stacks of one pile that come back turned over where they come to lie").toEqual([]);
     expect.soft(pileOrder.ticks, "ticks a stack that comes back is drawn in another of its return").toBe(0);
