@@ -23,11 +23,17 @@ git checkout -q --detach FETCH_HEAD
 # references/approved/ is NOT checked out (B8710). The approved pictures the startup check reads are extracted from
 # the commit itself (git archive COMMIT:references/approved) into a separate directory under the lane tree's ignored
 # out/work/, and lane.sh names it in VRPOKER_REFERENCE_COPY; tools/lib/facts.mjs checks its manifest and 15 hashes.
+# a clone without blobs: the files wanted are fetched in ONE request first, and git archive is given the folder's own
+# tree. MEASURED on a fresh machine (lane 3, Dec 16, 2026): git archive COMMIT with a path began fetching blobs of the
+# whole commit (audio/LEDGER.csv among them); the folder's tree, after the one fetch, took 3 s.
+blobs() { git fetch -q --no-write-fetch-head --filter=blob:none origin $(git ls-tree -r "$1" | awk '{print $3}'); }
+blobs "$commit:references/approved"
 mkdir -p out/work/refs; git archive "$commit:references/approved" | tar -x -C out/work/refs
 # the probes, beside the tree and not in it: the commit drawn from need not hold them (B8697)
 if [ -n "$tools" ]; then
   git fetch -q --depth 1 --filter=blob:none origin "$tools"; out="../$(basename "$dir").tools"
-  mkdir -p "$out"; git archive "$tools" tools/probes/p7lane | tar -x -C "$out" --strip-components=3
+  blobs "$tools:tools/probes/p7lane"
+  mkdir -p "$out"; git archive "$tools:tools/probes/p7lane" | tar -x -C "$out"
   echo "probes of $tools in $out"
 fi
 npm ci --no-audit --no-fund > /tmp/p7lane-npm.txt 2>&1 || { tail -5 /tmp/p7lane-npm.txt; echo "FAIL: npm ci"; exit 1; }
