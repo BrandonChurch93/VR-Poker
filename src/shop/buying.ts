@@ -166,7 +166,29 @@ export interface ServeGate {
    *   rollBroken  the game broke a roll on this tick: change is on its way to the player's pile.
    */
   readonly handTakes?: { readonly owed: boolean; readonly room: boolean; readonly busy: boolean; readonly rollBroken: boolean };
+  /**
+   * HIS HAND AND THIS ORDER (the lead's B9290, Dec 16, 2026: "pair real serve action to order, refuse to make
+   * progress without the matching hand"). The uid of the order his body's "serve" is for (the men's own action
+   * and its first arg, read, never written; his inbox is not read), or null while his body is in any other
+   * action. Absent: no body steps at his seat (a shop stepped alone), and the serve runs on its clock as before.
+   * While it is not this order's uid the reach under the table does not go on (`SERVE_HAND_COMES_TICKS`,
+   * `SERVE_REGRIP_TICKS`), so no thing comes out with no hand on it. A slide once begun is never held.
+   */
+  readonly salServes?: string | null;
+  /**
+   * The ticks to the game's next step that already has its tick (0: due now, or one was taken within the last few
+   * ticks and his body has yet to begin what it ordered); null or absent: none is dated. The slide does not begin
+   * in front of a step it cannot end before (the men's puppet lets a step of the game's cut "serve" on any tick):
+   * the thing stays under the table, his hand on it, and comes out after the step. A step with no tick yet (the
+   * player's own) holds nothing.
+   */
+  readonly gameStepDueInTicks?: number | null;
 }
+
+/** The ticks his body has to begin "serve" from the tick a reach begins (his body steps every 4th tick; 4, MEASURED: reach 4244, his "serve" 4248). */
+export const SERVE_HAND_COMES_TICKS = 4;
+/** What is left of the reach when his hand comes back to it: the men's own ease into a serve (src/scenes/sal/built/serve.ts, SERVE_LEAN_EASE_TICKS). */
+export const SERVE_REGRIP_TICKS = 16;
 
 export interface ServeStepOutput {
   readonly sounds: ShopSoundHook[];
@@ -717,7 +739,18 @@ export const stepServeQueue = (
   }
 
   if (active) {
-    if (active.phase === "reaching_under" && safeTick - active.phaseSinceTick >= reachTicks) {
+    const reached = safeTick - active.phaseSinceTick;
+    const handAway = gate.salServes !== undefined && gate.salServes !== active.uid;
+    if (active.phase === "reaching_under" && handAway && reached > SERVE_HAND_COMES_TICKS) {
+      // His hand is not at this order (B9290): the reach's clock does not count this tick, and stays at least a
+      // re-grip from its end, so that the slide begins with his hand back under the table. The order is paid and
+      // stays the one in hand; the night's end gives its price back as it does for any reach.
+      active.phaseSinceTick = safeTick - Math.max(0, Math.min(reached - 1, reachTicks - SERVE_REGRIP_TICKS - 1));
+    } else if (active.phase === "reaching_under" && reached >= reachTicks && typeof gate.gameStepDueInTicks === "number" && gate.gameStepDueInTicks <= slideTicks) {
+      // A step of the game's is dated before the slide could end: the thing waits under the table, one tick from
+      // the reach's end, his hand on it.
+      active.phaseSinceTick = safeTick - (reachTicks - 1);
+    } else if (active.phase === "reaching_under" && reached >= reachTicks) {
       // The reach runs its own length: the cap was asked before it began (B851, 1).
       active.phase = "sliding";
       active.phaseSinceTick = safeTick;
