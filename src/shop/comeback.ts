@@ -68,6 +68,14 @@ export interface RoomTransientState {
   boomboxPlaying: boolean;
   /** The step's tick on which Donnie's tape is out, while it plays (config.music.tape.seconds after the tick its play row is of); null with no tape playing. Read by stepTape (src/shop/items.ts). */
   tapeEndsAtTick: number | null;
+  /**
+   * THE TAPE'S DOOR (the lead's B8306, Dec 16, 2026: "on eject open the door with a visible tape still in the
+   * mechanism, first Play from open physically reseats and closes before playback"). True from an eject until the
+   * next play; a stop leaves it as it is. The tape is in the machine all the while: no other thing is made.
+   */
+  tapeDoorOpen: boolean;
+  /** The tick the door last moved (the eject that opened it, the play that reseated the tape and shut it); null while it has not moved this night. */
+  tapeDoorMovedAtTick: number | null;
   radioDucked: boolean;
   extinguisherBlasting: boolean;
   /** The clippers' one voice (clip.buzz) is asked for and not yet stopped: src/shop/items.ts, the lead's B3517 (5). */
@@ -136,6 +144,8 @@ export const createRecoveryState = (): RecoveryState => ({
     sootFireActive: false,
     boomboxPlaying: false,
     tapeEndsAtTick: null,
+    tapeDoorOpen: false,
+    tapeDoorMovedAtTick: null,
     radioDucked: false,
     extinguisherBlasting: false,
     clippersRunning: false,
@@ -323,6 +333,8 @@ export const resetRecoveryForNewNight = (state: RecoveryState): void => {
     sootFireActive: false,
     boomboxPlaying: false,
     tapeEndsAtTick: null,
+    tapeDoorOpen: false,
+    tapeDoorMovedAtTick: null,
     radioDucked: false,
     extinguisherBlasting: false,
     clippersRunning: false,
