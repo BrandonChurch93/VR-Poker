@@ -18,6 +18,8 @@
 // THE TABLE'S HALF (src/scenes/table/bought.ts, stepBought; the table's bc714a3941 of Dec 15, 2026): a thing named
 // in world.shop.back that is bought and away is set in the air at `p` with speed `v`, awake, in no hand, on the
 // table's next step. The shop keeps the ball in his hand as drawn until the table has done so.
+// VINCE ROLLS IT (the lead's B8045): where the felt's edge leaves no free way he sets it down where his arm reaches
+// and rolls it the short free way that ends inside the player's reach (BALL_CATCH.roll.armM, shortRollOf).
 // NOT HERE: no man's arm moves for the catch or the throw (the men's); which of his hands holds a thing of his own
 // is not read (a hand at rest on the rail is taken as free).
 import type { Thing, Vec3, World } from "../core/world";
@@ -108,6 +110,30 @@ export const BALL_CATCH = {
     /** The way is walked in steps this long, metres. */
     stepM: 0.004,
     ballRadiusM: 0.03,
+    /**
+     * THE SHORT ROLL (the lead's B8045, Dec 15, 2026: "Use scripted roll for Vince if that is in script"; it is,
+     * script/moments.json G3.m09). MEASURED before it, night.later and night.first, seed 1987, 18 ticks of 18: no
+     * way above was free and he threw it every time. Where none of them is free he now sets the ball down on a free
+     * place of the felt no farther than `armM` from the hand that had it (level) and rolls it along a way that is
+     * free to its end, at the speed that stops it there (`slowMps2`: the table's own slowing of a ball on the felt,
+     * its kind's drag times the fall; tests/shop.ballback.test.ts holds the two equal). The way is at least
+     * `leastM` long, stops `shortM` before the first thing on it, and ENDS INSIDE THE PLAYER'S REACH (the table's
+     * dashed line, handed in by the caller); of all such ways the one that ends nearest `toward`, among equals the
+     * least stretch of his arm, then the first tried; a way that does not bring the ball nearer `toward` by
+     * `backShare` of its length is no way back and is not taken. Places are tried on a grid of `gridM`, ways in `ways`
+     * directions round, ends each `endStepM`; `edgeM` is kept to the felt's edge. Only where there is no such way
+     * (or no reach is handed in) does he still throw it. STATED numbers, this builder's, the lead's to move.
+     */
+    armM: 0.4,
+    gridM: 0.02,
+    ways: 36,
+    backShare: 0.5,
+    leastM: 0.12,
+    shortM: 0.03,
+    endStepM: 0.02,
+    edgeM: 0.04,
+    mostM: 0.7,
+    slowMps2: 0.15 * 9.81,
   },
 } as const;
 
@@ -216,13 +242,68 @@ export const freeRun = (from: readonly [number, number], d: readonly [number, nu
   return most;
 };
 
+/** Whether a place on the felt (x, z) is within the player's reach as he sits (the table's own line, handed in). */
+export type InReach = (x: number, z: number) => boolean;
+
+/**
+ * The short roll (BALL_CATCH.roll.armM and what follows it): where the ball is set down, how fast it leaves, where
+ * it stops and how far his arm is stretched for it; null where no way of them is free.
+ */
+export const shortRollOf = (hand: Readonly<Vec3>, feltY: number, feltRadius: number, things: readonly FeltThing[], inReach: InReach): { p: Vec3; v: Vec3; lenM: number; end: [number, number]; armM: number } | null => {
+  const r = BALL_CATCH.roll;
+  const R = r.ballRadiusM + r.clearM;
+  const most = feltRadius - r.edgeM;
+  const n = Math.ceil(feltRadius / r.gridM);
+  let best: { from: [number, number]; d: [number, number]; len: number; end: [number, number]; off: number; arm: number } | null = null;
+  const onWay: FeltThing[] = [];
+  for (let i = -n; i <= n; i++) {
+    for (let j = -n; j <= n; j++) {
+      const x = i * r.gridM;
+      const z = j * r.gridM;
+      if (Math.hypot(x, z) > most) continue;
+      const arm = Math.hypot(x - hand[0], z - hand[2]);
+      if (arm > r.armM) continue;
+      let set = true;
+      for (const o of things) if (meets(o, x, z)) { set = false; break; }
+      if (!set) continue;
+      for (let k = 0; k < r.ways; k++) {
+        const a = (k * 2 * Math.PI) / r.ways;
+        const d: [number, number] = [Math.cos(a), Math.sin(a)];
+        // Only what lies along this way can be met on it (the same answer as freeRun over all of them).
+        onWay.length = 0;
+        for (const o of things) {
+          const ox = o.x - x;
+          const oz = o.z - z;
+          const along = ox * d[0] + oz * d[1];
+          if (Math.abs(ox * d[1] - oz * d[0]) <= o.r + R && along >= -(o.r + R) && along <= r.mostM + o.r + R) onWay.push(o);
+        }
+        const free = freeRun([x, z], d, r.mostM, onWay);
+        const reach = (free + 1e-9 >= r.mostM ? r.mostM : free - r.shortM) + 1e-9;
+        for (let len = r.leastM; len <= reach; len += r.endStepM) {
+          const end: [number, number] = [x + d[0] * len, z + d[1] * len];
+          if (Math.hypot(end[0], end[1]) > most) break;
+          if (!inReach(end[0], end[1])) continue;
+          const off = Math.hypot(end[0] - r.toward[0], end[1] - r.toward[1]);
+          // It is rolled BACK: the way brings it nearer the player by `backShare` of its length at the least.
+          if (Math.hypot(x - r.toward[0], z - r.toward[1]) - off < r.backShare * len) continue;
+          if (best === null || off < best.off - 1e-9 || (off <= best.off + 1e-9 && arm < best.arm - 1e-9)) best = { from: [x, z], d, len, end, off, arm };
+        }
+      }
+    }
+  }
+  if (best === null) return null;
+  const mps = Math.min(r.mps, Math.sqrt(2 * r.slowMps2 * best.len));
+  return { p: [best.from[0], feltY + r.overFeltM, best.from[1]], v: [best.d[0] * mps, 0, best.d[1] * mps], lenM: best.len, end: best.end, armM: best.arm };
+};
+
 /**
  * How the ball leaves the man who had it at `hand` (the hand's own place, not the ball's): Donnie's throw, Vince's
- * roll, and Vince's throw where the felt leaves his roll no free way (BALL_CATCH.roll.farM). `things`: what stands
- * on the felt (the roll's; none: straight from before his hand at `toward`). `how` says which it is; `freeM`, how
- * far the best way of the roll was free.
+ * roll, his short roll where the felt leaves the roll no free way (BALL_CATCH.roll.farM) and `inReach` is handed
+ * in, and his throw where there is no short roll either. `things`: what stands on the felt (the roll's; none:
+ * straight from before his hand at `toward`). `how` says which it is; `freeM`, how far the best way of the roll
+ * was free; `end`, where a short roll stops.
  */
-export const ballBackOf = (man: string, hand: Vec3, feltY: number, feltRadius: number, things: readonly FeltThing[] = NO_FELT): { p: Vec3; v: Vec3; freeM?: number; how: "throw" | "roll" } => {
+export const ballBackOf = (man: string, hand: Vec3, feltY: number, feltRadius: number, things: readonly FeltThing[] = NO_FELT, inReach?: InReach): { p: Vec3; v: Vec3; freeM?: number; how: "throw" | "roll"; end?: [number, number] } => {
   let freeM: number | undefined;
   if (man === "Vince") {
     const r = BALL_CATCH.roll;
@@ -247,8 +328,11 @@ export const ballBackOf = (man: string, hand: Vec3, feltY: number, feltRadius: n
       }
     }
     if (best !== null && best.freeM + 1e-9 >= best.wantM) return { p: best.p, v: best.v, freeM: best.freeM, how: "roll" };
-    // No way on the felt is free: he throws it.
     freeM = best === null ? 0 : best.freeM;
+    // No way from the felt's edge is free: the short roll, from where his arm reaches.
+    const near = inReach ? shortRollOf(hand, feltY, feltRadius, things, inReach) : null;
+    if (near !== null) return { p: near.p, v: near.v, freeM: near.lenM, how: "roll", end: near.end };
+    // No way on the felt at all: he throws it.
   }
   const t = BALL_CATCH.throw;
   const flat = Math.hypot(hand[0], hand[2]);
@@ -265,6 +349,8 @@ const NO_FELT: readonly FeltThing[] = [];
 export interface FeltKinds {
   kindOf: (kind: string) => { shape: "disc" | "box"; size: Vec3 } | undefined;
   yawOf: (q: Thing["q"]) => number;
+  /** The player's reach on the felt (the short roll ends inside it); none handed in: no short roll. */
+  inReach?: InReach;
 }
 
 /**
@@ -428,7 +514,7 @@ export const ballStep = (
     h.backTick = tick;
     changed = true;
     if (back === NO_BACKS) back = [];
-    const { p, v } = ballBackOf(h.man, h.hand, feltY, feltRadius, h.man === "Vince" && kinds ? feltThingsOf(world, h.id, feltY, feltRadius, kinds) : NO_FELT);
+    const { p, v } = ballBackOf(h.man, h.hand, feltY, feltRadius, h.man === "Vince" && kinds ? feltThingsOf(world, h.id, feltY, feltRadius, kinds) : NO_FELT, h.man === "Vince" && kinds ? kinds.inReach : undefined);
     back.push({ id: h.id, p, v });
   }
   return ask === NO_IDS && caught === NO_CATCHES && missed === NO_CATCHES && back === NO_BACKS && !changed ? NOTHING : { ask, caught, missed, back, changed };

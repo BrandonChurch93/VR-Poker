@@ -37,7 +37,7 @@ import { rocketLiesOnTheFelt } from "./rocket";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
 import { SHOW_PRESS, showFeedOf, shownThings } from "./showrows";
-import { TABLE } from "../scenes/table/layout";
+import { TABLE, insideReach } from "../scenes/table/layout";
 import { KINDS, yawOf } from "../scenes/table/kinds";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
@@ -487,7 +487,7 @@ const withTheTablesAnswer = (engine: ShopEngine): ShopEngine => {
 };
 
 /** The table's kinds as the ball's roll asks them (src/shop/ballback.ts): a kind's shape and full size, a rotation's turn about the upright. */
-const FELT_KINDS: FeltKinds = { kindOf: (kind) => KINDS[kind], yawOf };
+const FELT_KINDS: FeltKinds = { kindOf: (kind) => KINDS[kind], yawOf, inReach: (x, z) => insideReach([x, z]) };
 
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const baseConfig = options.config ?? defaultConfig;
