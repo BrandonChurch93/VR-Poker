@@ -380,6 +380,35 @@ export const stepPaths = (things: ThingsSlice, tick: number) => {
 export const DEAL_GAP_SECONDS = 0.16;
 
 /**
+ * THE CARD THAT IS DEALT IS THE TOP CARD OF THE DECK (the lead's B8583, Dec 16, 2026: "finish compacting the
+ * in-hand stack without changing the identity of the card being dealt, face down, first/last and decreasing
+ * count ... The spare 32 cannot be duplicated").
+ *
+ * The game names the card; in the squared deck it lay wherever its number put it (MEASURED Dec 16, 2026 on
+ * 60f96dceacf8, hand.deal of seed 1987: the 20 dealt cards lay at 0.45 to 15.15 mm in a deck of 15.6 mm, and
+ * each rode his hand at its own height: 19 cards in a pile 14.7 mm high with 13 mm of nothing between them,
+ * the spare 32 on the felt with the 20 gaps). Before it is dealt the named card and the cards of the deck that
+ * lie on it change places: it goes to the top of them, each of them one place down. Every height that was taken
+ * is taken after and no other: no card is made, none is in two places, the cards that wait above (dealt before
+ * it in the same deal and not gone yet) are not moved. So the first dealt is the highest, the cards his hand
+ * lifts are one pile with no gap that is one card lower with each card that leaves, and the spare cards are
+ * one pile with no gap under it. All the cards of a squared deck lie the same way, face down: which of them
+ * lies where cannot be seen. A card that does not lie at rest in the deck's place is left where it is.
+ */
+export const takeFromTop = (things: ThingsSlice, t: Thing): void => {
+  const lies = (c: Thing): boolean => !c.data.path && c.where === "table" && c.heldBy === null && Math.abs(c.p[0] - deckAt[0]) < 0.0005 && Math.abs(c.p[2] - deckAt[1]) < 0.0005;
+  if (spotOf(t) !== "deck" || !lies(t)) return;
+  const above = cardsOf(things).filter((c) => c !== t && spotOf(c) === "deck" && lies(c) && c.p[1] > t.p[1] + THICK * 0.25).sort((x, y) => x.p[1] - y.p[1]);
+  let free = t.p[1];
+  for (const c of above) {
+    const was = c.p[1];
+    c.p = [c.p[0], free, c.p[2]];
+    free = was;
+  }
+  t.p = [t.p[0], free, t.p[2]];
+};
+
+/**
  * Deals one card from the deck to a seat's row: it leaves the deck's place, flies, lands and slides to the
  * slot. `card` names which card (the game decides the cards; the table only moves them).
  */
@@ -388,6 +417,7 @@ export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: 
   if (!t) throw new Error(`There is no card ${card.rank}${card.suit} on the table.`);
   if (spotOf(t) !== "deck") throw new Error(`The ${card.rank}${card.suit} is not in the deck: it is ${spotOf(t)}.`);
   const to = rowPlace(seat, slot);
+  takeFromTop(things, t);
   t.data.spot = "row";
   t.data.seat = seat;
   t.data.slot = slot;
