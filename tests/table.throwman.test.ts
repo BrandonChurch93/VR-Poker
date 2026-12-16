@@ -1136,7 +1136,21 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // step in each tick against the drawn hand's own step in that tick (world.hands.right.wrist, what is drawn).
   // That the drawn hand itself may jump with the script (332.5 and 837.1 mm in a tick where it was not held
   // back) is the hands' unit's and is not this row's: the card going with it stays within the bar (1.11 times).
-  const fanJumpInNight = (axisY: number, after: number, jumpTo: Vec3) => {
+  // THE TICK OF THE JUMP BY MEASURE (the lead's B8361, Dec 16, 2026: "keep meaningful 40 mm lag and test recovery,
+  // not a weaker limit, when the head now checks the hand earlier"). With the hand itself kept out of a man's head
+  // as drawn (the hands' 42efc5befe67, 516dfea7fdd6), 3 and 8 ticks past his axis at 1.346 m the fan is 14 to 27 mm
+  // behind and no more: the premise below (40 mm) was not met. There `after` is not a number said by hand
+  // ("behind"): a first pass carries the fan the whole way with no jump and reads the first tick on which the
+  // middle card is BEHIND_M or more further from the drawn hand than it sits in it (`sit`: where it stood in
+  // the hand at rest before the carry); the night is then played again to that tick and the script's hand jumps
+  // on the next one. No such tick: the row fails. At 1.000 m the ticks stay 3 and 8.
+  const BEHIND_M = 0.04;
+  const fanJumpInNight = (axisY: number, after: number | "behind" | null, jumpTo: Vec3): { held: boolean; cards: number; before: number; most: number; mostHand: number; worst: number; worstAt: number; over: number; end: number; jumped: number; sit: number; firstBehind: number | null; mostBehind: number; restStep: number; after: number } => {
+    if (after === "behind") {
+      const first = fanJumpInNight(axisY, null, jumpTo);
+      if (first.firstBehind === null) return { ...first, held: first.held, over: -1 };
+      return fanJumpInNight(axisY, first.firstBehind + 1, jumpTo);
+    }
     const speed = 0.02;
     const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: false });
     const world = n.engine.world;
@@ -1148,7 +1162,9 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     const len = far3(from, aim);
     const to: Vec3 = [aim[0] + ((aim[0] - from[0]) * 0.35) / len, aim[1] + ((aim[1] - from[1]) * 0.35) / len, aim[2] + ((aim[2] - from[2]) * 0.35) / len];
     const steps = Math.max(1, Math.ceil(far3(from, to) / speed));
-    const jump = Math.round((len / far3(from, to)) * steps) + after;
+    const axisAt = Math.round((len / far3(from, to)) * steps);
+    // (no jump: the script's hand goes the whole way to `to` and stays)
+    const jump = after === null ? steps + 1 : axisAt + after;
     const mine = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You");
     const mid0: Vec3 = [0, 1, 2].map((k) => mine.reduce((sum, t) => sum + t.p[k], 0) / Math.max(1, mine.length)) as Vec3;
     const at0: Vec3 = [mid0[0], mid0[1] + 0.01, mid0[2]];
@@ -1158,7 +1174,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     hand(0, at0);
     for (let i = 1; i <= 30; i++) hand(10 + i, between(at0, from, i / 30));
     for (let i = 1; i < jump; i++) hand(LEAD + i, between(from, to, i / steps));
-    for (let i = jump; i <= jump + 80; i++) hand(LEAD + i, jumpTo);
+    for (let i = jump; i <= jump + 80; i++) hand(LEAD + i, after === null ? to : jumpTo);
     n.setSource(scriptedSource(rows, config));
     const fan = () => world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
     let wasCard: Vec3 | null = null;
@@ -1172,6 +1188,10 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     let worstAt = 0;
     let over = 0; // ticks on which the card's step is over the bar
     let end = Infinity;
+    let sit = Infinity; // the middle card from the drawn hand at rest in it, on the tick before the carry starts
+    let firstBehind: number | null = null; // ticks past his axis of the first tick the card is BEHIND_M behind
+    let mostBehind = 0;
+    let restStep = 0; // the middle card's largest step in the last 20 ticks read
     for (let i = 1; i <= LEAD + jump + 80; i++) {
       n.engine.step(1);
       const c = fan();
@@ -1183,6 +1203,13 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       if (m) {
         cards = c.length;
         if (k === -1) before = far3(m.p, grip);
+        if (i === LEAD) sit = far3(m.p, grip);
+        if (i > LEAD && k < 0) {
+          const behind = far3(m.p, grip) - sit;
+          mostBehind = Math.max(mostBehind, behind);
+          if (firstBehind === null && behind >= BEHIND_M) firstBehind = i - LEAD - axisAt;
+        }
+        if (wasCard && k > 60) restStep = Math.max(restStep, far3(m.p, wasCard));
         if (wasCard && wasGrip && k >= 0) {
           const st = far3(m.p, wasCard);
           const hs = far3(grip, wasGrip);
@@ -1197,27 +1224,36 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       } else wasCard = null;
       wasGrip = grip;
     }
-    return { held, cards, before, most, mostHand, worst, worstAt, over, end, jumped: far3(jumpTo, between(from, to, (jump - 1) / steps)) };
+    return { held, cards, before, most, mostHand, worst, worstAt, over, end, jumped: far3(jumpTo, between(from, to, (jump - 1) / steps)), sit, firstBehind, mostBehind, restStep, after: jump - axisAt };
   };
   it("on the night's own tick: the script's hand jumps while the fan is behind, 3 and 8 ticks past Vince's seat's axis at 1.0 m and at 1.346 m, to his far side and back over the felt: from the jump on, no step of the middle card is more than 2.5 times the drawn hand's own step in that tick or 50 mm, whichever is larger", () => {
     const lines: string[] = [];
-    const got: { said: string; g: ReturnType<typeof fanJumpInNight> }[] = [];
+    const got: { said: string; g: ReturnType<typeof fanJumpInNight>; byMeasure: boolean; where: string }[] = [];
     for (const y of [1.0, 1.346]) {
-      for (const after of [3, 8]) {
+      for (const after of y === 1.0 ? [3, 8] : (["behind"] as const)) {
         for (const [where, jumpTo] of [["his far side", [SEATS.Vince.at[0] - 0.45, y, SEATS.Vince.at[1] - 0.1]], ["over the felt", [-0.2, 1.3, 0.25]]] as [string, Vec3][]) {
           const g = fanJumpInNight(y, after, jumpTo);
-          const said = `through his seat's axis at ${y.toFixed(3)} m, the script's hand ${after} ticks past it jumps ${(g.jumped * 1000).toFixed(0)} mm to ${where}`;
-          got.push({ said, g });
-          lines.push(`${said}: the fan in the hand ${g.held}, ${g.cards} cards; the middle card ${(g.before * 1000).toFixed(0)} mm from the drawn hand on the tick before and ${(g.end * 1000).toFixed(0)} mm at the end; from the jump on its largest step ${(g.most * 1000).toFixed(1)} mm, the drawn hand's ${(g.mostHand * 1000).toFixed(1)} mm; at the worst ${g.worst.toFixed(2)} times the drawn hand's own step in that tick or 20 mm (+${g.worstAt}); over the bar on ${g.over} ticks`);
+          const said = `through his seat's axis at ${y.toFixed(3)} m, the script's hand ${g.after} ticks past it${after === "behind" ? " (the first tick after the fan is 40 mm behind)" : ""} jumps ${(g.jumped * 1000).toFixed(0)} mm to ${where}`;
+          got.push({ said, g, byMeasure: after === "behind", where });
+          lines.push(`${said}: the fan in the hand ${g.held}, ${g.cards} cards; the middle card ${(g.before * 1000).toFixed(0)} mm from the drawn hand on the tick before, ${(g.sit * 1000).toFixed(1)} mm at rest in it before the carry and ${(g.end * 1000).toFixed(1)} mm at the end, its largest step in the last 20 ticks ${(g.restStep * 1000).toFixed(2)} mm; from the jump on its largest step ${(g.most * 1000).toFixed(1)} mm, the drawn hand's ${(g.mostHand * 1000).toFixed(1)} mm; at the worst ${g.worst.toFixed(2)} times the drawn hand's own step in that tick or 20 mm (+${g.worstAt}); over the bar on ${g.over} ticks`);
         }
       }
     }
     console.log(`MEASURED a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through Vince's seat's axis at 20 mm a tick, the script's hand jumping while the fan is behind:\n  ${lines.join("\n  ")}`);
-    for (const { said, g } of got) {
+    for (const { said, g, byMeasure, where } of got) {
       expect(g.held, `${said}: the fan is in the hand`).toBe(true);
       expect(g.cards, `${said}: cards in the fan`).toBe(5);
-      // The fan is behind when the script jumps: further from the drawn hand than where it sits in it, by 40 mm or more.
-      expect(g.before - g.end, `${said}: the middle card behind its place in the drawn hand on the tick before`).toBeGreaterThanOrEqual(0.04);
+      // The fan is behind when the script jumps: further from the drawn hand than where it sits in it, by 40 mm or
+      // more. Where the tick is picked by measure, "where it sits in it" is read at rest before the carry (`sit`)
+      // and not at the end: at his far side the fan ends kept out of him, a little off its place in the hand.
+      expect(byMeasure ? g.firstBehind : 0, `${said}: a tick on which the fan is 40 mm behind was found (the furthest behind before the jump ${(g.mostBehind * 1000).toFixed(1)} mm)`).not.toBeNull();
+      expect(g.before - (byMeasure ? g.sit : g.end), `${said}: the middle card behind its place in the drawn hand on the tick before`).toBeGreaterThanOrEqual(BEHIND_M);
+      if (byMeasure) {
+        // RECOVERY, BY STEPS: the fan comes to rest, and it rests at the hand (over the felt: in its place in it;
+        // at his far side: kept out of him, within 10 mm of its place).
+        expect(g.restStep, `${said}: the middle card's largest step in the last 20 ticks`).toBeLessThanOrEqual(0.0005);
+        expect(Math.abs(g.end - g.sit), `${said}: the middle card at the end from where it sits in the hand`).toBeLessThanOrEqual(where === "over the felt" ? 0.002 : 0.01);
+      }
       expect(g.over, `${said}: ticks with the middle card's step over 2.5 times the drawn hand's own or 50 mm (at the worst ${g.worst.toFixed(2)} times, +${g.worstAt})`).toBe(0);
     }
   }, 60000);
