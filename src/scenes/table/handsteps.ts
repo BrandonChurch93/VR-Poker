@@ -95,6 +95,20 @@ export interface HandMove {
    * (Asked for by the men's builder, Dec 15, 2026, on the lead's B8039, 3.)
    */
   fromHand?: true;
+  /**
+   * A PIECE OF A ROLL THE MAN BROKE HIMSELF FOR THIS PUSH (the lead's B9038 and B9047, Dec 16, 2026: "roll_in, 2
+   * change_out, 3 mvFromHand from actual roll; one other stack stays live until touch"): the tick of that break,
+   * the same on the roll ("roll_in", his own seat, `from` where the roll lies), on the stacks of its change that
+   * go to his piles ("change_out", his own seat) and on those the push takes for the pot (the push's own kind).
+   * On each of the stacks `fromHand` is true and `from` is THE ROLL'S PLACE: his hand takes the roll there and has
+   * the stacks from there. Absent on every other move; written only for a seat and a kind a giver's owner has
+   * registered (`registerOwnBreak`). `moveOf` writes it.
+   * ALSO on every stack of that push that LIES (his own stack the push takes from his pile, live and drawn where
+   * it lies until his hand's touch): there `fromHand` is absent and `from` is its own place.
+   */
+  ownBreak?: number;
+  /** With `ownBreak`, on every piece of it: where the roll lay when it was broken, in the room, metres. */
+  ownRoll?: Vec3;
   /** His action as world.men had it on `first`: its name, its variant and the tick it began. The giver finds its clip by these. */
   action: string;
   variant: number;
@@ -268,7 +282,7 @@ const asked = new Map<string, HandSteps | null>();
 // Everything of a move a giver may read but `cutAt` (it must answer the same after a cut): two moves of two
 // nights played in one process that share a thing, a tick and an action's start are still two moves when
 // his action, its variant or the places differ (the lead's B844, 1).
-const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.returnLift ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}`;
+const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.returnLift ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}|${m.ownBreak ?? ""}|${(m.ownRoll ?? []).join(",")}`;
 /** A new night begins (the table's `init`): no answer of the night before is kept. The givers stay. */
 export const forgetSteps = () => {
   asked.clear();
@@ -447,7 +461,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued", "mvHold", "mvBound", "mvAgain"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued", "mvHold", "mvBound", "mvAgain"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -582,6 +596,42 @@ export const TAKE_ACTIONS: readonly string[] = ["take the money"];
  * so until he plays it as the pot goes this changes nothing in that night.
  */
 /** The dealer's action for a roll of the player's that the game breaks (src/scenes/sal/puppet/respond.ts, roll_broken). */
+/**
+ * THE SEATS AND KINDS OF PUSH FOR WHICH A MAN'S OWN ROLL BREAK IS HIS HAND'S MOVE (the lead's B9047, Dec 16, 2026:
+ * "no hardcoded seed/tick, no broad scope, regression controls"). Empty until a giver's owner registers one, with
+ * the shapes of push it takes (`takes`; none given: every shape of that seat and kind): with
+ * none registered money.ts (pushToPot) breaks a man's own roll exactly as before, nothing stamped. Returns the
+ * function that takes the registration off.
+ */
+/**
+ * The shape of a push that breaks a roll of the man's own, as the table has it on the break's tick: how many stacks
+ * the push is of, how many stacks the roll is worth, how many stacks of his lie in his piles then, and how many
+ * he has in all that are not rolls (those and the ones on a way), and where the roll and those lying stacks are. A
+ * registration may take only some shapes. (The man's action and its variant are not known on that tick.)
+ */
+export interface OwnBreakShape {
+  stacks: number;
+  worth: number;
+  lying: number;
+  loose: number;
+  /** Where the roll that would be broken lies, in metres, in the room. */
+  rollAt: Vec3;
+  /** Where each of his stacks that lie in his piles then lies (`lying` of them), in the order the table has them. */
+  lyingAt: Vec3[];
+}
+const OWN_BREAKS = new Map<string, ((shape: Readonly<OwnBreakShape>) => boolean) | null>();
+export const registerOwnBreak = (seat: ManName, kind: HandMoveKind, takes?: (shape: Readonly<OwnBreakShape>) => boolean): (() => void) => {
+  const key = `${seat}|${kind}`;
+  OWN_BREAKS.set(key, takes ?? null);
+  return () => void OWN_BREAKS.delete(key);
+};
+export const ownBreakIsByHand = (seat: string, kind: string, shape: Readonly<OwnBreakShape>): boolean => {
+  const key = `${seat}|${kind}`;
+  if (!OWN_BREAKS.has(key)) return false;
+  const takes = OWN_BREAKS.get(key);
+  return takes ? takes(shape) === true : true;
+};
+
 export const ROLL_ACTION = "break a roll";
 // Match the compulsory orders in sal/puppet/respond.ts. A look or a
 // reaction isn't a reason to hold up cash or cards. Both the initial
@@ -699,6 +749,8 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
   const rollTook = new Map<string, number>();
   for (const t of list) {
     if (!t || !t.data || typeof t.data.mvSeat !== "string" || !isRollPiece(t)) continue;
+    // (A piece of a man's own break, `mvOwn`, waits in no queue: it is written with the push's action, below.)
+    if (typeof t.data.mvOwn === "number") continue;
     const seat = t.data.mvSeat;
     // (A piece held back for a roll still in the player's hand, `mvHold`, waits for no action: it is not the oldest.)
     if (typeof t.data.mvSince !== "number") {
@@ -739,7 +791,9 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
           if (queued) t.data.mvWaitOut = tick;
         }
       }
-      const named = NAMED[t.data.mvKind as HandMoveKind];
+      // A piece of a roll the man broke himself for a push of his (`mvOwn`; B9047) has no action of its own: it is
+      // written with the action he is in, as the push's stacks are (the last lines of this branch).
+      const named = typeof t.data.mvOwn === "number" ? undefined : NAMED[t.data.mvKind as HandMoveKind];
       if (named) {
         // The move's own action, whatever he does. He is doing it (whenever it began): its variant and its
         // start are written at once. He is not: the stamp waits `waitTicks` for him to begin it, and then is
@@ -908,6 +962,7 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     ...(typeof d.mvRide === "number" && d.mvRide > 0 ? { ride: d.mvRide } : {}),
     ...(typeof d.mvReturnLift === "number" && d.mvReturnLift > 0 ? { returnLift: d.mvReturnLift } : {}),
     ...(d.mvFromHand === true || d.mvKind === "top_up" ? { fromHand: true as const } : {}),
+    ...(typeof d.mvOwn === "number" ? { ownBreak: d.mvOwn, ownRoll: [Number(d.mvOwnX), Number(d.mvOwnY), Number(d.mvOwnZ)] as Vec3 } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) ? { group: groupOf(d.mvGroup)! } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupX === "number" && typeof d.mvGroupZ === "number" ? { groupTo: [d.mvGroupX, d.mvGroupZ] as const } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupLands === "string" && landsOf(d.mvGroupLands)?.length === groupOf(d.mvGroup)!.length ? { groupLands: landsOf(d.mvGroupLands)! } : {}),
