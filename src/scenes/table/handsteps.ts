@@ -52,6 +52,15 @@ export interface HandMove {
   /** Shared rise of a far return whose push crosses a standing roll. */
   returnLift?: number;
   /**
+   * THE TICK IT LIES, where that is later than its own way from the let go ends (the lead's B9053 and B9076, Dec 16,
+   * 2026: "own the actual one-landing fix for 27090, preserving release and stack continuity"). A stack of a
+   * roll's change that goes to the pot, let go from the top of the pillar still in his hand, whose landing place
+   * that pillar is still over when its way across ends: it stays over the pillar and lies on this tick, in the
+   * world and in the drawing (rollways.ts writes it once, on the stamp's tick; onmove.ts, `changeLandsAt`).
+   * `landingTickOf` gives it; `placeOnMove` does not know it (the way across is the stack's own).
+   */
+  landsAt?: number;
+  /**
    * THE GROUP OF A RETURN (the lead's B8528 and B8534, Dec 16, 2026: "For multi-stack return make one real bundle
    * under the hand if reachable ... All stacks must have a physical cause"; "For disjoint stacks consider a short
    * gathering sweep inside the approach then taking the group"). The `from` of every stack of one return of more
@@ -411,7 +420,8 @@ export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz
   const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  return leaves + goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined);
+  const own = leaves + goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined);
+  return cut === null && move.landsAt !== undefined && move.landsAt > own ? move.landsAt : own;
 };
 
 // ---- the stamp: what the world keeps of a move, on the thing itself (world.things is the table's) ----
@@ -437,7 +447,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -868,6 +878,7 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     ...(typeof d.mvUntil === "number" ? { actionUntil: d.mvUntil } : {}),
     ...(typeof d.mvArgs === "string" ? { args: argsOf(d.mvArgs) } : {}),
     cutAt: typeof d.mvCut === "number" ? d.mvCut : null,
+    ...(typeof d.mvLandsAt === "number" ? { landsAt: d.mvLandsAt } : {}),
     ...(typeof d.mvRide === "number" && d.mvRide > 0 ? { ride: d.mvRide } : {}),
     ...(typeof d.mvReturnLift === "number" && d.mvReturnLift > 0 ? { returnLift: d.mvReturnLift } : {}),
     ...(d.mvFromHand === true || d.mvKind === "top_up" ? { fromHand: true as const } : {}),
