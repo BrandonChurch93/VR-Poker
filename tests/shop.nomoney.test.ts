@@ -5,8 +5,8 @@
 // plate for 180 ticks, as an order the guard takes off shows TABLE'S FULL. The plate is read from the world alone
 // (`plateFromWorld`), as a drawing reads it, and from the engine (`shop.plate`); the two are one plate.
 //
-// The rows: eleven orders that left so, each by its seed, the plate read on the tick the order leaves, on each
-// tick of the 180, and 180 ticks on: in four of the ten nights (the head looking round), in two of the thirteen
+// The rows: ten orders (eleven until Dec 15, 2026) that left so, each by its seed, the plate read on the tick the order leaves, on each
+// tick of the 180, and 180 ticks on: in three of the ten nights (the head looking round; four until Dec 15, 2026), in two of the thirteen
 // (the head still) and in two of forty further seeds (one with the head still, one with it looking round); and
 // the orders the guard takes off, whose word stays TABLE'S FULL: seed 24's darts, seed 168's darts and seed 163's
 // darts (seed 146's until the table's 616588a928; seed 122's hairspray until the table's 7bdb9d98, its quarters
@@ -171,10 +171,26 @@
 //     25,531 off on 30,124), 17, 48, 71, 88 and 198 (none unserved).
 //   The pins were made by `npx tsx tests/shop.nomoney.pins.tool.ts --write --seed 146=163 --accept 9,93,163`.
 //
+// THE JOINER'S STAGE 5e8e190f512e (the table's pile rest 28c2e216c4, the room's street 4487e5f286e0, the hands'
+// 9f96f5f27ec1; the lead's B8108 and B8145, Dec 15, 2026) moved five nights. MEASURED by the shop's builder on that
+// tip, each night played whole by the tool; seeds 18, 41, 22, 6, 7, 24, 168 and the made night are as pinned, to
+// the tick. Which of the stage's commits moved which night is UNKNOWN (not played apart).
+//   seeds 166, 93 and 163: ticks alone (166: the two leave on 20,027, were 20,007; 93: over on 19,025, was 19,000;
+//     163: the guard takes the darts off on 10,852, was 11,067). The same orders, dollars, prices and plates.
+//   seed 1 (the ten): the camera pressed on 13,231 is SERVED on 15,632; no order leaves that night unserved. The
+//     case (a camera, dollars under its 40, the head looking round) is LOST in this seed and held by seed 35 of
+//     the forty: pressed on 3,031 it leaves on 5,534 with 30 dollars against 40, NO MONEY for 180 ticks then BUY,
+//     2,013 ticks after the last G1.02 (3,521). The ten's other nights with no row (2, 3, 4, 5, 8, 10): none unserved.
+//   seed 9 (the ten): the ball pressed on 21,031 leaves on 23,860 (was 24,559), 0 against 10, its plate as before.
+//     The quarters pressed on 21,331 make NO ORDER now: buy.short AT THE PRESS, he holds 40 dollars and the 5
+//     orders standing have them all (0 free against 10); nothing is spent and nothing leaves a queue. The row
+//     reads one order where it read two, so the list holds ten orders, not eleven (its first row says so).
+//   The pins were made by `npx tsx tests/shop.nomoney.pins.tool.ts --write --seed 1=35 --accept 35,9`.
+//
 // BY EAR (the lead's rulings B1549, 3 and 4, and B1602, 2, Dec 6, 2026). G1.02, Sal's line for a Buy without the
 // money, is "plain" in script/moments.json: it is said again once its lockout (config.talk.lockoutSeconds, 9,000
 // ticks) is over. An order lost for dollars begins G1.02 when the last G1.02 began 9,000 ticks back or more, or
-// never; inside the lockout it begins no line. In the nights of the list each of the eleven orders leaves inside the
+// never; inside the lockout it begins no line. In the nights of the list each of the orders leaves inside the
 // lockout of a G1.02 that a press on a struck Buy began, so the rows read, by their ticks, that none begins a
 // line; the other case is read on a night made for it (one press, no G1.02 before the order leaves).
 //
@@ -272,15 +288,15 @@ const nightOf = (seed: number, sweep: boolean, upTo: number): Left[] => {
   return got;
 };
 
-describe("the eleven orders that left for want of dollars, by their seeds: the plate says NO MONEY (B1537, 3), the list read", () => {
+describe("the ten orders that left for want of dollars, by their seeds: the plate says NO MONEY (B1537, 3), the list read", () => {
   let said = "";
   beforeAll(async () => {
     said = (await readTheList()).said;
   });
 
-  it("the list holds eleven orders in eight nights: four of the ten, two of the thirteen, and two of the forty further, one with the head still and one with it looking round", () => {
-    expect(NIGHTS.flatMap((n) => n.left).length).toBe(11);
-    expect(NIGHTS.map((n) => `${n.seed} ${n.set}`)).toEqual(["18 thirteen", "41 further, still", "166 thirteen", "1 ten", "22 further, round", "6 ten", "7 ten", "9 ten"]);
+  it("the list holds ten orders in eight nights: three of the ten, two of the thirteen, and three of the forty further, one with the head still and two with it looking round", () => {
+    expect(NIGHTS.flatMap((n) => n.left).length).toBe(10);
+    expect(NIGHTS.map((n) => `${n.seed} ${n.set}`)).toEqual(["18 thirteen", "41 further, still", "166 thirteen", "35 further, round", "22 further, round", "6 ten", "7 ten", "9 ten"]);
     expect(NIGHTS.map((n) => looksRound(n.set))).toEqual([false, false, false, true, true, true, true, true]);
   });
 
