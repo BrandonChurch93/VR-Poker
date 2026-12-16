@@ -23,40 +23,47 @@ for (const tier of ["rough", "film"] as const) it(tier + ": the free wrist finis
   try {
     const m = seat.men.Donnie, wrist = m.root.getObjectByName("hand_R")!;
     const k = config.clock.tickHz / config.clock.puppetStepHz;
-    for (const [since, end, action, variant, count, x, y, z, next] of rows) {
-      const w = emptyWorld(config, 3);
-      const s = w.men.Donnie;
-      Object.assign(s, { action, variant, actionSince: since, actionUntil: end });
-      for (let i = 0; i < count; i++) makeThing(w.things, "stack", [x, y - i * REACH.stackM, z], {
-        data: { mvSeat: "Donnie", mvKind: action === "push a bet" ? "bet" : action, mvSince: since,
-          mvFirst: since, mvUntil: end, mvAction: action, mvVariant: variant, mvNth: i, mvOf: count,
-          mvTx: x, mvTy: y, mvTz: z, mvFx: x, mvFy: y - i * REACH.stackM, mvFz: z },
-      });
-      const clip = "donnie.action." + (action === "call" || action === "raise" ? action : "push-a-bet") + "." + (variant + 1);
-      const late = seat.reach.Donnie.lateOf(clip, [x, y, z])!;
-      expect(late.late).toBeGreaterThan(late.tail);
-      const release = since + (PUSH_STEPS[clip]![0]![1] + late.late) * k;
-      const sample = (t: number) => {
-        w.tick = t;
-        const shown = m.drawAt(w, t);
-        if (t < end) expect(shown.now.name).toBe(clip);
-        return wrist.getWorldPosition(new THREE.Vector3());
-      };
-      const sought = sample(end - 1);
-      let p = sample(release);
-      const start = p.clone();
-      for (let t = release + 1; t <= end + k; t++) {
-        if (t === end) {
-          const before = { action, variant, since, span: end - since, line: null, lineSince: 0 };
-          Object.assign(s, { action: next, actionSince: end, actionUntil: end + 100,
-            before, befores: [before], beforesLong: [before] });
+    for (const stepped of [true, false]) {
+      Object.assign(m, { stepped });
+      for (const [since, end, action, variant, count, x, y, z, next] of rows) {
+        const w = emptyWorld(config, 3);
+        const s = w.men.Donnie;
+        Object.assign(s, { action, variant, actionSince: since, actionUntil: end });
+        for (let i = 0; i < count; i++) makeThing(w.things, "stack", [x, y - i * REACH.stackM, z], {
+          data: { mvSeat: "Donnie", mvKind: action === "push a bet" ? "bet" : action, mvSince: since,
+            mvFirst: since, mvUntil: end, mvAction: action, mvVariant: variant, mvNth: i, mvOf: count,
+            mvTx: x, mvTy: y, mvTz: z, mvFx: x, mvFy: y - i * REACH.stackM, mvFz: z },
+        });
+        const clip = "donnie.action." + (action === "call" || action === "raise" ? action : "push-a-bet") + "." + (variant + 1);
+        const late = seat.reach.Donnie.lateOf(clip, [x, y, z])!;
+        expect(late.late).toBeGreaterThan(late.tail);
+        const release = since + (PUSH_STEPS[clip]![0]![1] + late.late) * k;
+        const sample = (t: number) => {
+          w.tick = t;
+          const shown = m.drawAt(w, t);
+          if (t < end) expect(shown.now.name).toBe(clip);
+          return wrist.getWorldPosition(new THREE.Vector3());
+        };
+        const sought = sample(end - 1);
+        let p = sample(release);
+        const start = p.clone();
+        const poses = [p];
+        for (let t = release + 1; t <= end + k; t++) {
+          if (t === end) {
+            const before = { action, variant, since, span: end - since, line: null, lineSince: 0 };
+            Object.assign(s, { action: next, actionSince: end, actionUntil: end + 100,
+              before, befores: [before], beforesLong: [before] });
+          }
+          const q = sample(t);
+          expect(q.distanceTo(p), clip + " at " + t).toBeLessThanOrEqual(REACH.stepMostM);
+          if ((t - since) % k) expect(q.distanceTo(p), clip + " held step at " + t).toBeLessThan(1e-6);
+          if (poses.length >= k) expect(q.distanceTo(poses[poses.length - k]!), clip + " four ticks at " + t).toBeLessThanOrEqual(REACH.stepMostM);
+          poses.push(q);
+          if (t === end - 1) expect(q.distanceTo(sought)).toBeLessThan(1e-6);
+          p = q;
         }
-        const q = sample(t);
-        expect(q.distanceTo(p), clip + " at " + t).toBeLessThanOrEqual(REACH.stepMostM);
-        if (t === end - 1) expect(q.distanceTo(sought)).toBeLessThan(1e-6);
-        p = q;
+        expect(start.distanceTo(sought)).toBeGreaterThan(REACH.stepMostM);
       }
-      expect(start.distanceTo(sought)).toBeGreaterThan(REACH.stepMostM);
     }
   } finally { seat.leave(); }
 }, 60000);
