@@ -54,7 +54,9 @@
      2.771,
      2.44,
      2.723
-    ]
+    ],
+    "mustacheCutTint": "PCY0PCQoPSguIR0fOiUtOiEqQy0xNyUqFyIjFyEiFyEiFyMkNyQpHRodFyEiPi41PikuNiQsFiEhFSQiFSYjFiEgFiEhFSUjFSMkLCk0PyYxFiMjNSYtNyQpFyQkFyIjFiMhFyEjQCwyFSEjNSwsNSgrIx8mFiQkFSMjFSMiGSgnFx8hNSYtFSMjPSwuOCc0FiQiFiEhOisuKCEtMiUqOywuRzA2OycuKCIsRDU5MyMqPDE3NSguLyEoPSkuKSYrQCYxOCsyMyQrOCYuNSMxOCwtOCYuMCAjOjAvOyszPCMtNSUtOCkxQy42NikvMyYsOCYuNikuOCgtNCkuNicuOycvQCwyHRkeNCYtPS4vNysuOCkxPSkyPysxMSEqIhshMSYsOioyOy4xNSwyOCsyOi0uOiYuPioyRC85Oy4xOCsxNiwyOC4xPCgxPSwxOCsxPC40OCsyNSksSS43Ny0zOCwuNiwyOycvPysxOCgtOy00PSkyOigxNSsxNygvOCUqNSgpQCwyJSIoNyoxOy00Ois1NCkuOiwzPCsvOCsyPyYxOysyIhsgOiwzPzA0Oy00PCsvOikuOCsyFyYoFh8hPCsuOy00Rj5MNyoxQiwyFiUjRiw1GCMjFSMiFSQi",
+    "tintStep": 16
    },
    "rough": {
     "file": "public/assets/men/donnie-head.rough.glb",
@@ -68,6 +70,34 @@
      1.941,
      2.341,
      2.421
+    ],
+    "mustacheCutTint": "MSkzOycrFiMiOCYrGB8gFiIgJSMqFiMiFiIgHB0fNCcrFiMiFiMhGC0qOS4zKyYuFCYkOCwyQC84NyowNCkxOS8yNywsPiUsOS8wNicuGiYlPi4zOzEyQyo2MSUtQC4yNS4wQCgyPC4wGCUlQS4yOS4yOCwyGR8gGCUlGCMjFCYmFiQiGCsmGCUlFiMhFiMiGR8gPi8yQy8zPi8wPCouLR8mOCg2NisvOywuQC8yNiguFismFyUkGispFyMiFiomFiMiFiEgGCEhGSMkFiIgGCYmGiYmGCMkFiMiFiMkGiAhFiMhFiIhFiIhGR4fGikpFiIhFiIgGR0fGCMiFiMiFyEiFiIhGR0fGSQkFiIhFiIgGSooGCEhGCQkFiIgFiMhGSIiGR4fGiYlGCUlGispGSIi",
+    "tintStep": 16
+   }
+  },
+  "vince": {
+   "film": {
+    "file": "public/assets/men/vince-head.film.glb",
+    "sha256": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+    "points": 28273,
+    "hairPoints": 6039,
+    "browPoints": 13,
+    "skinOverHair": [
+     26.593,
+     25.329,
+     12.644
+    ]
+   },
+   "rough": {
+    "file": "public/assets/men/vince-head.rough.glb",
+    "sha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+    "points": 7439,
+    "hairPoints": 1496,
+    "browPoints": 8,
+    "skinOverHair": [
+     31.094,
+     29.356,
+     13.634
     ]
    }
   }

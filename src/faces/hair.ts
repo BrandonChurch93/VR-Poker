@@ -47,7 +47,7 @@ export const shopHairOf = (world: object): Readonly<ShopHair> | undefined => (wo
 /** STATED (metres and shares; no measure of a headset). */
 export const HAIR = {
   part: { skin: 0, hair: 6 },
-  vince: { halfWidth: 0.03, flatHalfWidth: 0.017, depth: 0.02, toward: [0, 0.03, -0.09] as const, aboveY: -0.05, paler: [3, 2.6, 2.5] as const },
+  vince: { halfWidth: 0.03, flatHalfWidth: 0.017, depth: 0.02, toward: [0, 0.03, -0.09] as const, aboveY: -0.05, stubble: 0.35, paler: [3, 2.6, 2.5] as const },
   donnie: { mulletUnderY: -0.045, napeBand: 0.03, napeBehindZ: -0.03, napeOff: 0.003, mustacheIn: 0.0025, mustacheShade: 0.85 },
   sal: {
     sidesIn: 0.0015, sidesShade: 0.7, tintMost: 6,
@@ -56,7 +56,7 @@ export const HAIR = {
   },
 } as const;
 
-interface RegionRow { points: number; sides?: string; scalp?: string; mustacheCut?: string; skinOverHair?: number[]; hairOverSkin?: number[] }
+interface RegionRow { points: number; sides?: string; scalp?: string; mustacheCut?: string; mustacheCutTint?: string; tintStep?: number; skinOverHair?: number[]; hairOverSkin?: number[] }
 const REGIONS = (regionsFile as unknown as { men: Record<string, Record<string, RegionRow>> }).men;
 /** The masks of a man's head by the paint, or null when the json has none for him or its count is not the mesh's. */
 const regionOf = (head: Head, points: number): RegionRow | null => {
@@ -144,6 +144,9 @@ const layVinceStrip = (k: Kept, head: Head): boolean => {
   const m = keep(k, mesh, true);
   const p = mesh.geometry.getAttribute("position");
   const v = HAIR.vince;
+  // His hair's paint is lit to the stubbled skin of his own forehead (the json's measure), or `paler` with no measure.
+  const over = regionOf(head, p.count)?.skinOverHair;
+  const to = over ? [over[0]! * v.stubble, over[1]! * v.stubble, over[2]! * v.stubble] : v.paler;
   let moved = 0;
   for (let i = 0; i < p.count; i++) {
     if (Math.round(part.getX(i)) !== HAIR.part.hair) continue;
@@ -155,7 +158,7 @@ const layVinceStrip = (k: Kept, head: Head): boolean => {
     const len = Math.hypot(dx, dy, dz) || 1;
     const by = Math.min(v.depth * w, len * 0.5) / len;
     p.setXYZ(i, x + dx * by, y + dy * by, z + dz * by);
-    tint(m, i, 1 + (v.paler[0] - 1) * w, 1 + (v.paler[1] - 1) * w, 1 + (v.paler[2] - 1) * w);
+    tint(m, i, 1 + (to[0]! - 1) * w, 1 + (to[1]! - 1) * w, 1 + (to[2]! - 1) * w);
     moved++;
   }
   return moved > 0;
@@ -215,11 +218,15 @@ const layPaintCut = (k: Kept, head: Head, mask: "mustacheCut" | "sides", inM: nu
   const n = mesh.geometry.getAttribute("normal");
   const most = HAIR.sal.tintMost;
   const r = Math.min(most, over[0]! * shade), g = Math.min(most, over[1]! * shade), b = Math.min(most, over[2]! * shade);
+  // A point's own tint where the json states one (the mustache: its paint is not one darkness), else the patch's.
+  const own = mask === "mustacheCut" && row?.mustacheCutTint && row.tintStep ? atob(row.mustacheCutTint) : null;
+  const step = row?.tintStep ?? 1;
   let moved = 0;
   for (let i = 0; i < p.count; i++) {
     if (!bits[i]) continue;
     if (n) p.setXYZ(i, m.position[i * 3]! - n.getX(i) * inM, m.position[i * 3 + 1]! - n.getY(i) * inM, m.position[i * 3 + 2]! - n.getZ(i) * inM);
-    tint(m, i, r, g, b);
+    if (own && own.length >= (moved + 1) * 3) tint(m, i, (own.charCodeAt(moved * 3) / step) * shade, (own.charCodeAt(moved * 3 + 1) / step) * shade, (own.charCodeAt(moved * 3 + 2) / step) * shade);
+    else tint(m, i, r, g, b);
     moved++;
   }
   return moved > 0;

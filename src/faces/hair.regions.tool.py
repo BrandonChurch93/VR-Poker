@@ -10,7 +10,7 @@ import base64, hashlib, io, json, struct, sys
 import numpy as np
 from PIL import Image
 
-MEN = ["sal", "donnie"]
+MEN = ["sal", "donnie", "vince"]
 TIERS = ["film", "rough"]
 OUT = "src/faces/hair.regions.json"
 # STATED numbers of this tool (metres, the head's own space: +x his left, +y up, +z forward).
@@ -21,6 +21,8 @@ SAL_EAR = dict(x=0.085, ymax=0.05)                # skin out past x and under ym
 DONNIE_DARK = 0.55
 DONNIE_BOX = dict(x=0.06, ymin=-0.105, ymax=-0.05, zmin=0.0)
 DONNIE_CUT_FROM_X = 0.0    # his left half goes
+TINT_STEP = 16             # a point's own tint is kept as a byte, 1/16 a step, 15.9 the most
+VINCE_BROW = dict(x=0.04, ymin=0.04, zmin=0.05)   # the skin of his forehead, whose light his cut strip is told from
 
 def load(path):
     b = open(path, "rb").read()
@@ -55,6 +57,10 @@ def bits(mask):
 def lin(c):  # the paint's value to light
     return np.asarray(c) ** 2.2
 
+def tints(target_light, own):  # what turns each point's own paint into the target's light, three bytes a point
+    t = np.clip(np.round(target_light[None, :] / np.maximum(lin(own), 1e-4) * TINT_STEP), 0, 255).astype(np.uint8)
+    return base64.b64encode(t.tobytes()).decode()
+
 def three(v):
     return [round(float(x), 3) for x in v]
 
@@ -81,6 +87,11 @@ def make():
                     # light of the bare scalp over light of the hair's paint, and its inverse: what turns one into the other
                     "skinOverHair": three(skin_light / hair_light), "hairOverSkin": three(hair_light / skin_light),
                 })
+            elif man == "vince":
+                brow = skin & (np.abs(P[:, 0]) < VINCE_BROW["x"]) & (P[:, 1] > VINCE_BROW["ymin"]) & (P[:, 2] > VINCE_BROW["zmin"])
+                hair = part == 6
+                row.update({"hairPoints": int(hair.sum()), "browPoints": int(brow.sum()),
+                            "skinOverHair": three(lin(col[brow].mean(0)) / lin(col[hair].mean(0)))})
             else:
                 box = skin & (np.abs(P[:, 0]) < DONNIE_BOX["x"]) & (P[:, 1] > DONNIE_BOX["ymin"]) & (P[:, 1] < DONNIE_BOX["ymax"]) & (P[:, 2] > DONNIE_BOX["zmin"])
                 whole = box & (lum < DONNIE_DARK)
@@ -90,6 +101,8 @@ def make():
                     "mustache": bits(whole), "mustachePoints": int(whole.sum()),
                     "mustacheCut": bits(cut), "mustacheCutPoints": int(cut.sum()),
                     "skinOverHair": three(lin(col[cheek].mean(0)) / lin(col[cut].mean(0))),
+                    # each cut point's own tint to his cheek's light, in the mask's rising order of points
+                    "mustacheCutTint": tints(lin(col[cheek].mean(0)), col[cut]), "tintStep": TINT_STEP,
                 })
             out["men"][man][tier] = row
     return json.dumps(out, indent=1) + "\n"
