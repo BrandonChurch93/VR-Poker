@@ -17,7 +17,10 @@
 //      as "rides"), and across the felt goes as his hold goes on every tick it rides, to within RIDE_WITH_M;
 //   6. every tick a piece is drawn at a new place, he is playing "push the pot"; none steps over STEPS.stepMostM;
 //   7. every piece is at rest on the felt where the world has it LANDED_BY ticks after pot_pushed;
-//   8. hand_ended is not before his action's end (the game waits on him: the push is not cut by the gather).
+//   8. hand_ended is not before his action's end (the game waits on him: the push is not cut by the gather);
+//   9. (B8157, B8167: "contact at longer actions") on no tick is a piece that rides or goes on drawn over
+//      INSIDE_M inside a thing that stands at rest on the table (a glass, a bottle, the ashtray, a die, the
+//      lighter: not a card, not money), by its own turned outline, its lower face.
 // WHAT THIS DOES NOT SHOW: how the push looks (nothing here is a picture); a pot split between the player and a
 // man; the pot the dealer wins himself; any seed but 2; the film tier. (The pot a man wins: the second
 // describe, B8053.) Ticks are asserted; nothing is timed.
@@ -41,6 +44,7 @@ import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/bui
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
 import { STEPS } from "../src/scenes/table/handsteps";
+import { kindOf, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
@@ -106,6 +110,38 @@ const DEALER = config.game.dealer as ManName;
 const WAIT_TICKS = Math.round((clockNumbers().tickHz / clockNumbers().puppetStepHz) * 3);
 /** A piece that rides goes across the felt as the giver's hold goes, to within this in a tick, metres. */
 const RIDE_WITH_M = 0.001;
+/** How deep in a thing that stands a point of a piece may be drawn (tests/table.potstep, the same). */
+const INSIDE_M = 0.001;
+type V3 = readonly [number, number, number];
+/** The piece's lower face as it is drawn: 7 by 5 points of its box, turned as it is. */
+const pointsOf = (t: Thing, p: V3, q: Thing["q"]): [number, number, number][] => {
+  const K = kindOf(t.kind);
+  const out: [number, number, number][] = [];
+  const u = qUnit(q);
+  for (let a = 0; a <= 6; a++) {
+    for (let b = 0; b <= 4; b++) {
+      const l = qTurn(u, [K.size[0] * (a / 6 - 0.5), -K.size[1] / 2, K.size[2] * (b / 4 - 0.5)]);
+      out.push([p[0] + l[0], p[1] + l[1], p[2] + l[2]]);
+    }
+  }
+  return out;
+};
+/** How deep the deepest of `pts` is inside `g` as it stands (its box, or its round outline), metres; 0 when none is. */
+const deepIn = (pts: readonly V3[], g: Thing): number => {
+  const K = kindOf(g.kind);
+  const q = qUnit(g.q);
+  const back: Thing["q"] = [-q[0], -q[1], -q[2], q[3]];
+  let deep = 0;
+  for (const p of pts) {
+    const l = qTurn(back, [p[0] - g.p[0], p[1] - g.p[1], p[2] - g.p[2]]);
+    const under = K.size[1] / 2 - l[1];
+    const side = K.shape === "disc" ? K.size[0] / 2 - Math.hypot(l[0], l[2]) : Math.min(K.size[0] / 2 - Math.abs(l[0]), K.size[2] / 2 - Math.abs(l[2]));
+    const d = Math.min(under, side);
+    if (d > deep) deep = d;
+  }
+  return deep;
+};
+const stands = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data.path && g.kind !== "card" && g.kind !== "stack" && g.kind !== "roll" && !(kindOf(g.kind).flat && kindOf(g.kind).size[1] < 0.002);
 /** Every piece is at rest this many ticks after pot_pushed. */
 const LANDED_BY = 240;
 /** The night is read no further than this many ticks (seed 2: the first pot Vince wins alone is pushed on tick 33,796). */
@@ -117,6 +153,7 @@ interface Pot {
   pieces: Set<string>; stamps: Set<string>; alone: string[]; touch: number; letGo: number;
   rides: Map<string, number>; movedBeforeTouch: string[]; notWith: string[]; rideOff: number;
   moved: number; movedNotPushing: string[]; over: string[]; longest: number; lastMove: number; notLanded: string[];
+  inside: string[]; deepest: number; wayTicks: number;
 }
 
 /** Steps the night to the end of the first pot that goes to `to` alone and reads it. */
@@ -138,7 +175,7 @@ const readPot = async (to: string): Promise<Pot | null> => {
       for (const e of world.game.happenings) {
         if (e.kind === "pot_ended") { endedAt = tick; early = []; }
         if (e.kind === "pot_pushed" && e.to.length === 1 && e.to[0] === to) {
-          pot = { endedAt, pushedAt: tick, to: e.to, handEndedAt: -1, early, start: -1, until: -1, args: [], pieces: new Set(), stamps: new Set(), alone: [], touch: -1, letGo: -1, rides: new Map(), movedBeforeTouch: [], notWith: [], rideOff: 0, moved: 0, movedNotPushing: [], over: [], longest: 0, lastMove: -1, notLanded: [] };
+          pot = { endedAt, pushedAt: tick, to: e.to, handEndedAt: -1, early, start: -1, until: -1, args: [], pieces: new Set(), stamps: new Set(), alone: [], touch: -1, letGo: -1, rides: new Map(), movedBeforeTouch: [], notWith: [], rideOff: 0, moved: 0, movedNotPushing: [], over: [], longest: 0, lastMove: -1, notLanded: [], inside: [], deepest: 0, wayTicks: 0 };
         }
         if (e.kind === "pot_pushed") endedAt = -1;
         if (e.kind === "hand_ended" && pot && pot.handEndedAt < 0) pot.handEndedAt = tick;
@@ -160,6 +197,16 @@ const readPot = async (to: string): Promise<Pot | null> => {
         if (on && !on.alone) { pot.touch = on.steps.touch; pot.letGo = on.steps.letGo; }
         const b = before.get(t.id);
         const riding = d?.part === "rides";
+        if (d && (d.part === "rides" || d.part === "goes")) {
+          pot.wayTicks += 1;
+          const pts = pointsOf(t, d.p, d.q);
+          for (const g of list) {
+            if (!stands(g) || Math.hypot(g.p[0] - d.p[0], g.p[2] - d.p[2]) > 0.3) continue;
+            const deep = deepIn(pts, g);
+            if (deep > pot.deepest) pot.deepest = deep;
+            if (deep > INSIDE_M) pot.inside.push(`${t.id} ${d.part} in ${g.id} at tick ${tick} (+${tick - pot.pushedAt}): ${(deep * 1000).toFixed(2)} mm, drawn at ${d.p.map((x) => (x * 1000).toFixed(1)).join(", ")}, it at ${g.p.map((x) => (x * 1000).toFixed(1)).join(", ")}`);
+          }
+        }
         if (riding) pot.rides.set(t.id, (pot.rides.get(t.id) ?? 0) + 1);
         const hold = riding && on && tick >= on.steps.touch && tick <= on.steps.letGo ? on.steps.holdAt(tick) : null;
         if (b) {
@@ -201,6 +248,7 @@ const pushedTo = async (to: string): Promise<void> => {
     console.log(
       `MEASURED rough, night.first, seed ${SEED}, the three men built: pot_ended ${p.endedAt}, pot_pushed ${p.pushedAt} (+${p.pushedAt - p.endedAt}) to ${p.to.join("+")}; ${DEALER} began "push the pot" ${p.early.length} times before pot_pushed; began it on ${p.start} (+${p.start - p.pushedAt}), until ${p.until}, args ${JSON.stringify(p.args)}; ${p.pieces.size} pieces, stamps: ${[...p.stamps].join(" | ")}; ${p.alone.length} alone; the giver's touch ${p.touch} (+${p.touch - p.pushedAt}), let go ${p.letGo} (+${p.letGo - p.pushedAt}); ride ticks ${Math.min(...rides)} to ${Math.max(...rides)}; ${p.movedBeforeTouch.length} piece-ticks moved before the touch; farthest from the hold's own step across in a tick ${(p.rideOff * 1000).toFixed(3)} mm; ${p.moved} piece-ticks moved, ${p.movedNotPushing.length} of them while he does not play it; longest step ${(p.longest * 1000).toFixed(2)} mm; last step ${p.lastMove} (+${p.lastMove - p.pushedAt}); ${p.notLanded.length} not landed ${LANDED_BY} ticks after; hand_ended ${p.handEndedAt} (+${p.handEndedAt - p.pushedAt}).`,
     );
+    console.log(`MEASURED the same pot to ${to}: ${p.wayTicks} piece-ticks riding or going on; ${p.inside.length} over 1 mm inside a thing that stands, deepest ${(p.deepest * 1000).toFixed(2)} mm. ${p.inside.slice(0, 6).join(" | ")}`);
     // 1 and 2.
     expect(p.early, `ticks ${DEALER} began "push the pot" between pot_ended and pot_pushed`).toEqual([]);
     expect(p.start, `the tick ${DEALER} began "push the pot"`).toBeGreaterThanOrEqual(p.pushedAt);
@@ -225,6 +273,8 @@ const pushedTo = async (to: string): Promise<void> => {
     expect(p.notLanded.slice(0, 8), `pieces not at rest ${LANDED_BY} ticks after pot_pushed`).toEqual([]);
     // 8.
     expect(p.handEndedAt, "hand_ended").toBeGreaterThanOrEqual(p.until);
+    // 9.
+    expect(p.inside.slice(0, 8), "piece-ticks inside a thing that stands while the piece rides or goes on").toEqual([]);
 };
 
 describe("the pot the player wins is pushed to him by the dealer's hands (B8045)", () => {
