@@ -449,12 +449,21 @@ export const settleTakingPayment = (
       // The game took the stacks and they lie before the player, the house's: his hand takes them first
       // (`kit/13-SHOP.md:37`). The order is `waiting`, paid, with no serve (so his body is free for the take: the
       // men begin no take under a serve); its reach begins in stepServeQueue, as any paid order's that waits, on
-      // the first tick after this one on which nothing keeps him. The cap is asked there, as the reach begins.
-      // The night's end before that gives the price back, once (below).
+      // the first tick after this one on which nothing keeps him. The night's end before that gives the price
+      // back, once (below).
+      // What goes to make room goes NOW, on the tick the price is taken, as it did when the reach began on this
+      // tick: the cap let it go unseen on this tick, and the thing is paid for. The cap is asked again as the
+      // reach begins and then finds its room. (MEASURED Dec 16, 2026 without this, a press every 300 ticks, seed
+      // 1: the ball paid for on tick 5534, its price in his hand by 5836, and the cap, asked only at the reach
+      // with the head back at the table, held it until 6362.) If the cap lets nothing go on this tick (the head
+      // turned back as the money was taken) the paid order waits for room, as before.
       taking.paid = true;
       taking.phase = "waiting";
       taking.phaseSinceTick = safeTick;
       taking.paidAtTick = safeTick;
+      const call = cap ? cap(taking.itemId) : { go: [], waits: false };
+      if (call.waits) waits = true;
+      else makeRoomFor(buying, call.go, evictedUids);
     } else if (confirmed) {
       // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
       // What goes to make room is named now, as the reach begins, and not when the money was asked for: a spend
