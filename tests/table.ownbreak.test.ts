@@ -111,9 +111,16 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
   const worldOut = new Map<string, number>();
   const longest = new Map<string, number>();
   const was = new Map<string, Vec3>();
+  let stampAt = -1;
+  let atStamp = { roll: {} as Record<string, unknown>, five: [] as { id: string; where: string; p: Vec3; kind: unknown; own: unknown; fromHand: boolean; spot: string; t0: number }[], lies: {} as Record<string, unknown>, ownLeft: 0 };
   for (let k = 0; k < 160; k++) {
     if (now() === F + LEN) man("idle", F + LEN, F + LEN + 6000);
+    const written = typeof lies.data.mvSince === "number";
     step();
+    if (stampAt < 0 && !written && typeof lies.data.mvSince === "number") {
+      stampAt = now() - 1;
+      atStamp = { roll: { where: roll.where, seat: roll.data.mvSeat, kind: roll.data.mvKind, own: roll.data.mvOwn, path: roll.data.path === true }, five: five5.map((t) => ({ id: t.id, where: t.where, p: [t.p[0], t.p[1], t.p[2]] as Vec3, kind: t.data.mvKind, own: t.data.mvOwn, fromHand: t.data.mvFromHand === true, spot: moneySpotOf(t), t0: Number(t.data.pathT0) - F })), lies: { where: lies.where, kind: lies.data.mvKind, own: lies.data.mvOwn, spot: moneySpotOf(lies) }, ownLeft: world.things.list.filter((t) => t && typeof t.data.mvOwn === "number").length };
+    }
     const tick = now();
     const c = counts();
     if (c.his !== after.his || c.pot !== after.pot) off++;
@@ -142,7 +149,7 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
       if (far(d.p, liesAt) > 1e-6) liesMovedBeforeTouch++;
     }
   }
-  return { world, roll, lies, took, five5, before, after, atBreak, off, both, rollMovedLying, rollAwayAt, rollLastSeen, liesMovedBeforeTouch, liesHiddenBeforeTouch, firstSeen, worldLies, drawnLies, worldOut, longest, lay, liesAt, F, seen, shapes, end: counts() };
+  return { world, roll, lies, took, five5, before, after, atBreak, off, both, rollMovedLying, rollAwayAt, rollLastSeen, liesMovedBeforeTouch, liesHiddenBeforeTouch, firstSeen, worldLies, drawnLies, worldOut, longest, lay, liesAt, F, seen, shapes, stampAt, atStamp, end: counts() };
 };
 
 describe("a man's own roll, broken for a raise of his, is his hand's move where a giver's owner has registered it (B9038, B9047)", () => {
@@ -161,19 +168,36 @@ describe("a man's own roll, broken for a raise of his, is his hand's move where 
     });
   }
 
-  it("CONTROL, registered and the giver has NO steps for it (another variant of his action): it is not hidden: every piece is counted in `noSteps` and goes alone; the counts are the game's", () => {
+  it("FALLBACK AT THE STAMP (B9069), registered and the giver has NO steps for his action (another variant): on the tick his action is written every piece is put as the unregistered break has it: the roll unstamped, the five at his hold point, the push's three with the push's stamp, the pile's two with none, nothing of an own break left; the places at the end and the counts are the control's", () => {
+    const c = run(24, "no", true);
+    const cAt = new Map(c.five5.map((t) => [t.id, [t.p[0], t.p[1], t.p[2]] as Vec3]));
+    const cSeen = new Map(c.firstSeen);
+    const cLies = new Map(c.worldLies);
+    const cRoll = { last: c.rollLastSeen - c.F, away: c.rollAwayAt - c.F };
+    const cNo = [...noSteps.entries()].map(([k, n]) => `${k} ${n}`).join("; ");
+    forgetNoSteps();
     const r = run(24, "yes", true);
     const F = r.F;
-    console.log(`OWNBREAK no steps: givers with no steps ${noSteps.size}: ${[...noSteps.entries()].map(([k, n]) => `${k} ${n}`).join("; ")}; the roll at the break ${JSON.stringify(r.atBreak.roll)}; last seen +${r.rollLastSeen - F}, away from +${r.rollAwayAt - F}; ticks the roll and a stack of its change are both seen ${r.both}; first seen: ${r.five5.map((t) => `${t.id.slice(-2)} +${(r.firstSeen.get(t.id)?.tick ?? NaN) - F} ${r.firstSeen.get(t.id)?.part} ${(flat(r.firstSeen.get(t.id)?.p ?? [NaN, NaN, NaN], r.lay) * 1000).toFixed(1)} mm from the roll's place, longest step ${((r.longest.get(t.id) ?? 0) * 1000).toFixed(1)} mm`).join("; ")}; counts ticks off ${r.off}; at the end his ${r.end.his} pot ${r.end.pot}`);
-    expect([...noSteps.keys()].sort()).toEqual([`${MAN} change_out`, `${MAN} raise`, `${MAN} roll_in`]);
-    // (MEASURED 8, not 7: "raise" is counted 5 times for 4 pieces, one piece under two keys. Why: NOT READ.)
-    expect([...noSteps.values()].reduce((a, n) => a + n, 0)).toBeGreaterThanOrEqual(2 + WORTH);
-    // MEASURED, and OPEN: with no steps the roll goes alone and the stacks come alone from where it lay while it is
-    // still seen (`both`). Before this change they came alone from his hold point while it was still seen.
-    expect(r.both).toBeGreaterThan(0);
+    const no = [...noSteps.entries()].map(([k, n]) => `${k} ${n}`).join("; ");
+    const hold = r.atStamp.five.map((x) => x.p);
+    console.log(`OWNBREAK fallback: the stamp written +${r.stampAt - F}; after that tick: the roll ${JSON.stringify(r.atStamp.roll)}; the five: ${r.atStamp.five.map((x) => `${x.id.slice(-2)} ${x.where} ${mm(x.p)} ${String(x.kind)} own ${String(x.own)} fromHand ${x.fromHand} t0 +${x.t0}`).join("; ")}; the lying one ${JSON.stringify(r.atStamp.lies)}; pieces of an own break left ${r.atStamp.ownLeft}`);
+    console.log(`OWNBREAK fallback against the control (nothing registered, the same giver): givers with no steps: ${no} (control: ${cNo}); the roll last seen +${r.rollLastSeen - F}, away +${r.rollAwayAt - F} (control: +${cRoll.last}, +${cRoll.away}); ${r.five5.map((t) => `${t.id.slice(-2)} first seen +${(r.firstSeen.get(t.id)?.tick ?? NaN) - F} ${r.firstSeen.get(t.id)?.part} (control +${(cSeen.get(t.id)?.tick ?? NaN) - c.F} ${cSeen.get(t.id)?.part}), ${(far(r.firstSeen.get(t.id)?.p ?? [NaN, NaN, NaN], cSeen.get(t.id)?.p ?? [NaN, NaN, NaN]) * 1000).toFixed(1)} mm from the control's first seen place; the world lays it +${(r.worldLies.get(t.id) ?? NaN) - F} (control +${(cLies.get(t.id) ?? NaN) - c.F}); at the end ${(far(t.p, cAt.get(t.id)!) * 1000).toFixed(2)} mm from the control's`).join("; ")}; ticks the roll and a stack of its change are both seen ${r.both} (control ${c.both}); counts ticks off ${r.off}; at the end his ${r.end.his} pot ${r.end.pot}`);
+    // After the stamp's tick: as the control has them on the break's tick.
+    expect([r.atStamp.roll.seat, r.atStamp.roll.kind, r.atStamp.roll.own, r.atStamp.roll.path]).toEqual([undefined, undefined, undefined, true]);
+    expect(r.atStamp.five.map((x) => [x.kind, x.own, x.fromHand, x.spot])).toEqual([["raise", undefined, true, "pot"], ["raise", undefined, true, "pot"], ["raise", undefined, true, "pot"], [undefined, undefined, false, "pile"], [undefined, undefined, false, "pile"]]);
+    expect(Math.max(...hold.map((p) => far(p, c.atBreak.five[0]!.p)))).toBe(0);
+    expect(r.atStamp.ownLeft).toBe(0);
+    expect([r.atStamp.lies.kind, r.atStamp.lies.own, r.atStamp.lies.spot]).toEqual(["raise", undefined, "pot"]);
+    // The giver's "no" for the roll's own move is not counted: what is counted is what the control counts.
+    expect(no).toBe(cNo);
+    // The ids, the places at the end and the counts are the control's.
+    expect(r.five5.map((t) => t.id)).toEqual(c.five5.map((t) => t.id));
+    expect(Math.max(...r.five5.map((t) => far(t.p, cAt.get(t.id)!)))).toBeLessThan(1e-9);
+    expect(r.five5.map((t) => r.worldLies.get(t.id)! - F)).toEqual(c.five5.map((t) => cLies.get(t.id)! - c.F));
     expect([r.after.his, r.after.pot]).toEqual([r.before.his - RAISE, r.before.pot + RAISE]);
+    expect([r.end.his, r.end.pot]).toEqual([c.end.his, c.end.pot]);
     expect(r.off).toBe(0);
-    expect(r.rollAwayAt).toBeGreaterThan(F);
+    expect(r.rollAwayAt - F - cRoll.away).toBeLessThanOrEqual(5);
     expect(r.five5.filter((t) => t.where === "table" && t.data.path !== true).length).toBe(WORTH);
   });
 
