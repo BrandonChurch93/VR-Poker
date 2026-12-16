@@ -826,6 +826,7 @@ export type SalCardActionState = Readonly<{
   variant: number;
   actionSince: number;
   actionUntil: number;
+  gesture?: Readonly<{ id: string; since?: number; done?: boolean }>;
   before?: Readonly<{ action: string; variant: number; since: number }> | null;
   befores?: readonly Readonly<{ action: string; variant: number; since: number }>[];
 }>;
@@ -841,6 +842,9 @@ export const salLaysCardsDown = (
   ticksPerStep = DEFAULT_TICKS_PER_STEP,
 ): boolean => {
   if (!sal) return false;
+  const cover = sal.gesture;
+  if (cover?.id === "E5.04" && cover.since != null && !cover.done &&
+      (tick === undefined || tick >= cover.since)) return true;
   if (tick === undefined) return salActionLaysCardsDown(sal.action, sal.variant);
   if (tick < sal.actionSince) return false;
   if (tick < sal.actionUntil && salActionLaysCardsDown(sal.action, sal.variant)) return true;

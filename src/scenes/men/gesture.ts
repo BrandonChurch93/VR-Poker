@@ -2,11 +2,15 @@
 // word, and the first time a hand is free can all have different ticks.
 import type { ManState, World } from "../../core/world";
 import type { ManName } from "../../game/events";
+import { LINE } from "../table/layout";
+import { potOf } from "../table/money";
+import { halfOf } from "../table/things";
 
 // Rise, time at the target, recovery in whole puppet steps. Allow enough
 // room to come down after a short line, in particular Vince's "We're even."
 const spans: Record<string, readonly [number, number, number]> = {
   "B8.01": [11, 3, 11], "B9.07": [9, 6, 9],
+  "E5.04": [13, 4, 13],
   "G3.07": [12, 18, 12], "G3.15": [10, 12, 10], "G3.16": [11, 12, 11],
   "G4.10": [17, 16, 17], "G4.24": [11, 16, 11],
   "G5.03": [17, 12, 17], "G5.05": [12, 19, 12], "G5.07": [12, 12, 12],
@@ -22,6 +26,22 @@ export const handFree = (s: ManState, side: "R" | "L") =>
 export const gestureFree = (s: ManState, tick: number) =>
   freeActions.has(s.action) && (s.busyUntil == null || s.busyUntil <= tick) &&
   !s.awaits?.length && !s.queue?.length && handFree(s, "R");
+
+// An ante or a win in flight does not belong to the gesture. Bracket the
+// settled pot, measuring its top separately from its centre on the felt.
+export function coverOf(things: World["things"]) {
+  let top = -Infinity, x0 = Infinity, x1 = -Infinity, z0 = Infinity;
+  for (const t of potOf(things)) {
+    if (t.where !== "table" || t.heldBy || t.data.path || !t.p.every(Number.isFinite) ||
+        Math.hypot(t.p[0], t.p[2]) > LINE.radius || t.v.some(v => Math.abs(v) > 0.001)) continue;
+    top = Math.max(top, t.p[1] + halfOf(t));
+    x0 = Math.min(x0, t.p[0]); x1 = Math.max(x1, t.p[0]);
+    z0 = Math.min(z0, t.p[2]);
+  }
+  if (!Number.isFinite(top)) return null;
+  const x = Math.max(-0.022, Math.min(0.022, (x0 + x1) / 2));
+  return { x, top, z: Math.min(-0.028, Math.max(-0.064, z0)) };
+}
 
 // Short shoulders on each end of a near-linear stroke. A conventional
 // smoothstep covers half the distance in its middle third, too abrupt at 15 Hz.
@@ -57,7 +77,8 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
   // A cut is not an invitation to play the rest of the line later.
   if (g.id !== "H1.05" && tick < g.until && (s.lineId !== g.id || s.lineSince !== g.cue)) g.done = true;
   if (!g.done) {
-    const free = gestureFree(s, tick) && !world.things.peanutActs?.some(a => a.man === man);
+    const free = gestureFree(s, tick) && !world.things.peanutActs?.some(a => a.man === man) &&
+      (g.id !== "E5.04" || (man === "Sal" && !s.carried?.length && !!coverOf(world.things)));
     if (g.since == null) {
       if (free && tick < g.until) g.since = tick;
     } else if (!free) g.done = true;

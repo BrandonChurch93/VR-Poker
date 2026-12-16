@@ -1017,6 +1017,7 @@ export class ShopEngine {
       this.sounds.push({ id: this.config.music.tape.id, tick: this.tick, source: "boombox", kind: "music", action: "stop", key: "boombox.tape" });
       this.sounds.push({ id: "tape.hiss", tick: this.tick, source: "boombox", action: "stop", key: "boombox.hiss" });
       room.boomboxPlaying = false;
+      room.tapeEndsAtTick = null;
       room.radioDucked = false;
     }
     if (room.extinguisherBlasting) {
@@ -1207,6 +1208,9 @@ export class ShopEngine {
         },
         vinceDodging: this.temper.vinceDodgingThisHand,
         boomboxPlaying: this.recovery.room.boomboxPlaying,
+        tapeDoorOpen: this.recovery.room.tapeDoorOpen,
+        tapeDoorMovedAtTick: this.recovery.room.tapeDoorMovedAtTick,
+        tapeEndsAtTick: this.recovery.room.tapeEndsAtTick,
         hair: {
           salBald: this.recovery.hair.salBald,
           donnieMustacheWhole: this.recovery.hair.donnieMustacheWhole,
@@ -1301,6 +1305,10 @@ export class ShopEngine {
 
     resetRecoveryForNewNight(this.recovery);
     this.recovery.room.boomboxPlaying = snap.boomboxPlaying;
+    this.recovery.room.radioDucked = snap.boomboxPlaying;
+    this.recovery.room.tapeDoorOpen = snap.tapeDoorOpen;
+    this.recovery.room.tapeDoorMovedAtTick = snap.tapeDoorMovedAtTick;
+    this.recovery.room.tapeEndsAtTick = snap.tapeEndsAtTick;
     this.recovery.hair.salBald = snap.hair.salBald;
     this.recovery.hair.donnieMustacheWhole = snap.hair.donnieMustacheWhole;
 
@@ -1518,6 +1526,8 @@ export class ShopEngine {
     shop.temper = keptRecord(temper, shop.temper);
     shop.vinceDodging = this.temper.vinceDodgingThisHand;
     shop.boomboxPlaying = this.recovery.room.boomboxPlaying;
+    shop.tapeDoorOpen = this.recovery.room.tapeDoorOpen;
+    shop.tapeDoorMovedAtTick = this.recovery.room.tapeDoorMovedAtTick;
     const litUntil = this.recovery.room.flareLitUntilTick;
     if (litUntil !== null && litUntil > this.tick) {
       // Struck again while it burns, it only burns longer.

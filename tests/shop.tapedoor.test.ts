@@ -11,6 +11,7 @@
 // fingertip on this). Offline: no browser, no sound file is asked of the disk.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
 import { createShopEngine, secondsToTicks } from "../src/shop";
 import { resetRecoveryForNewNight } from "../src/shop/comeback";
 
@@ -118,6 +119,73 @@ describe("the tape's door: eject opens it, the next play reseats the tape and sh
       shop.advanceTicks(40);
     }
     expect(loads).toBe(3);
+  });
+
+  it("keeps an ejected cassette through a save, a seek and a stop; one Play reseats it once", () => {
+    const before = createShopEngine();
+    const world = emptyWorld(config, 1987);
+    before.advanceTicks(87);
+    told(before, "eject");
+    before.advanceTicks(13);
+    before.syncWorld(world);
+    const open = JSON.parse(JSON.stringify(world.shop));
+    expect(open).toMatchObject({ tapeDoorOpen: true, tapeDoorMovedAtTick: 87, boomboxPlaying: false });
+    const restored = createShopEngine();
+    restored.restoreMemory(JSON.stringify(before.exportMemory()));
+    restored.syncWorld(world);
+    expect(world.shop).toMatchObject({ tapeDoorOpen: true, tapeDoorMovedAtTick: 87, boomboxPlaying: false });
+    expect(restored.sounds).toHaveLength(0);
+    expect(told(restored, "stop")).toMatchObject({ open: true, moved: 87, loads: 0 });
+    restored.advanceTicks(10);
+    expect(told(restored, "play")).toMatchObject({ open: false, moved: 110, loads: 1, ducked: true });
+    restored.advanceTicks(1);
+    restored.syncWorld(world);
+    expect(world.shop).toMatchObject({ tapeDoorOpen: false, tapeDoorMovedAtTick: 110, boomboxPlaying: true });
+    expect(open.tapeDoorOpen).toBe(true);
+    expect(told(restored, "play")).toMatchObject({ open: false, moved: 110, loads: 0 });
+  });
+
+  it("keeps the original end of the tape and restores the radio exactly once, including at night end", () => {
+    const before = createShopEngine();
+    before.advanceTicks(12);
+    told(before, "eject");
+    before.advanceTicks(27);
+    const end = told(before, "play").ends!;
+    before.advanceTicks(end - before.tick - 3);
+    const saved = JSON.stringify(before.exportMemory());
+    const restored = createShopEngine();
+    restored.restoreMemory(saved);
+    expect(restored.recovery.room).toMatchObject({ boomboxPlaying: true, radioDucked: true,
+      tapeDoorOpen: false, tapeDoorMovedAtTick: 39, tapeEndsAtTick: end });
+    restored.advanceTicks(2);
+    expect(restored.recovery.room.radioDucked).toBe(true);
+    restored.advanceTicks(1);
+    expect(restored.tick).toBe(end);
+    expect(restored.recovery.room).toMatchObject({ boomboxPlaying: false, radioDucked: false, tapeEndsAtTick: null });
+    restored.onNightEnd();
+    expect(restored.sounds.map(s => [s.id, s.action, s.tick])).toEqual([
+      [config.music.tape.id, "stop", end], ["tape.hiss", "stop", end],
+    ]);
+    const quit = createShopEngine();
+    quit.restoreMemory(saved);
+    quit.onNightEnd();
+    quit.onNightEnd();
+    expect(quit.recovery.room).toMatchObject({ boomboxPlaying: false, radioDucked: false, tapeEndsAtTick: null });
+    expect(quit.sounds.filter(s => s.action === "stop")).toHaveLength(2);
+  });
+
+  it("reads old saves and rejects a future hinge, an impossible duration or an open playing deck", () => {
+    const shop = createShopEngine();
+    const old = { tick: 20, boomboxPlaying: true };
+    for (const raw of [old, { ...old, tapeDoorOpen: true, tapeDoorMovedAtTick: 21, tapeEndsAtTick: 1e11 }]) {
+      expect(shop.restoreMemory(raw)).toMatchObject({ tapeDoorOpen: false, tapeDoorMovedAtTick: null, tapeEndsAtTick: null });
+      expect(shop.recovery.room.radioDucked).toBe(true);
+      shop.advanceTicks(1);
+      expect(shop.recovery.room.tapeEndsAtTick).toBe(21 + secondsToTicks(config.music.tape.seconds, config));
+    }
+    expect(shop.restoreMemory({ tapeDoorMovedAtTick: -1, tapeEndsAtTick: 20, tapeDoorOpen: "yes" }))
+      .toMatchObject({ tapeDoorOpen: false, tapeDoorMovedAtTick: null, tapeEndsAtTick: null });
+    expect(shop.recovery.room.radioDucked).toBe(false);
   });
 
   it("a new night finds the door shut and unmoved, as it finds the tape stopped", () => {

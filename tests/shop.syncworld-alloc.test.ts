@@ -154,6 +154,8 @@ const asItStood = (e: Inside): Pick<ShopSlice, Part> => {
     temper: { Sal: e.temper.temper.Sal, Vince: e.temper.temper.Vince, Donnie: e.temper.temper.Donnie },
     vinceDodging: e.temper.vinceDodgingThisHand,
     boomboxPlaying: e.recovery.room.boomboxPlaying,
+    tapeDoorOpen: e.recovery.room.tapeDoorOpen,
+    tapeDoorMovedAtTick: e.recovery.room.tapeDoorMovedAtTick,
     flare: e.flareShown ? { ...e.flareShown } : null,
     marks,
     hair: { salBald: hair.salBald, salSidesCut: hair.salSidesCut, salNewHairCut: hair.salNewHairCut, donnieMulletCut: hair.donnieMulletCut, donnieMustacheWhole: hair.donnieMustacheWhole, vinceHairCut: hair.vinceHairCut },

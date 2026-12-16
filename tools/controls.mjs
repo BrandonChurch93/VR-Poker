@@ -137,6 +137,11 @@ await main(import.meta.url, "controls", USAGE, async (argv) => {
         await page.mouse.up();
         await step(ticksOf(0.8));
       },
+      /** A picture of the page as it is now, while a thing is held. */
+      async shot(name) {
+        await frame();
+        await page.screenshot({ path: join(outDir, `${name}.png`) });
+      },
       async letGo() {
         await page.mouse.up();
         await step(ticksOf(0.8));

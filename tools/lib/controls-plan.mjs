@@ -8,7 +8,7 @@
 const rise = (from, to) => (from && to ? Math.round((to.p[1] - from.p[1]) * 1000) / 1000 : null);
 
 /** Takes a thing, lifts it by the wheel, turns it once with F, waits, and puts it back where it was. */
-const liftAndBack = (id, { notches = 6, turns = 0, waitSeconds = 1.5 } = {}) => async (hand) => {
+const liftAndBack = (id, { notches = 6, turns = 0, waitSeconds = 1.5, shot = "" } = {}) => async (hand) => {
   const was = await hand.thing(id);
   if (!was) return { thing: id, took: false, why: "the thing is not on the table" };
   const g = await hand.grab(id);
@@ -20,6 +20,8 @@ const liftAndBack = (id, { notches = 6, turns = 0, waitSeconds = 1.5 } = {}) => 
   for (let i = 0; i < turns; i++) await hand.key("KeyF");
   await hand.step(hand.ticksOf(waitSeconds));
   const high = await hand.thing(id);
+  // a picture while the thing is held (the act's own picture is of the table after it is laid back)
+  if (shot && hand.shot) await hand.shot(shot);
   for (let i = 0; i < turns; i++) await hand.key("KeyF");
   await hand.wheel(-notches);
   await hand.putAt(was.p[0], was.p[2]);
@@ -156,6 +158,12 @@ export const ACTS = [
     control: "press on the worn card of hands, wheel up, hold, put it back",
     wanted: ["ranking_card.pickup"],
     run: liftAndBack("ranking_card", { notches: 5, waitSeconds: 2 }),
+  },
+  {
+    name: "ranking-read",
+    control: "press on the worn card of hands, F turns its face to the eyes, hold (a picture of it held), F, put it back",
+    wanted: ["ranking_card.pickup"],
+    run: liftAndBack("ranking_card", { notches: 0, turns: 1, waitSeconds: 2, shot: "ranking-read.held" }),
   },
   {
     name: "mans-glass",
