@@ -388,3 +388,8 @@
 - MEASURED (seed 1, rough, by hands): right hold 24.2 mm from the extra's top stack, within 9.3 mm of its place from touch to let go, longest step 53.7 mm; left hold longest step 71.8 mm (parent 92 mm at the same ticks), lowest left-hand bone 20.4 mm over the felt, left hold 67 mm from the glass's place at the least.
 - MEASURED: neighbours red: men.storyphysical 2 rows that pin the action's args as ["You"] (my change adds "extra"); men.test 1 row (night 1987, Sal's ante and call 4 ticks late), being run on the stage tip to see whose it is; scene.sal.serve row 7 as before.
 - STATED: B8368: the lead takes H1.14; mine are B5.01 on b36a6909d, then A12.04 with hands.jacket.vince as one right-hand move, then shows, swaps, dealer draw. A real headset is UNKNOWN.
+
+## 2:25 AM Dec 16: B5.01 on the stage and sent as a patch on the lead's b36a6909d604
+- MEASURED: stage scratch/joiner-stage-next f6f628c4d4af (on 34441c2ae44e). On b36a6909d + patch: men.salslideback 4 of 4, men.storyphysical 8 passed 1 todo, 7 neighbour files 59 passed, tsc 0 lines.
+- MEASURED: the men.test red of the 2:13 note was the older base c6cb36aeb5 with my copy on it; it passes on the stage tip and on b36a6909d with B5.01. scene.sal.head-takeoff film row is red the same at the stage's parent in my sparse tree (8 ticks, 10.8 mm).
+- STATED: H1.14 is the lead's (B8368). Next: A12.04 with hands.jacket.vince as one right-hand move. A real headset is UNKNOWN.
