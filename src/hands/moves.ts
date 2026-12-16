@@ -184,6 +184,19 @@ export const movesSystem = (port: TablePort): System => {
     // ---- the car keys past the line ----
     {
       const busy = port.playerThingsBusy(world, "keys");
+      // B8966: a drop before Sal asks must not answer him, even if the animation,
+      // flight or commit wait ends during the offer. Follow the actual grip across
+      // the opening tick. For a mouse the choice is made at button-up, not when
+      // the lowering hand finally opens. A fresh grip cancels a pending choice.
+      const held = busy && HAND_SIDES.find(side => {
+        const id = world.hands[side].holds;
+        return id !== null && !("releasing" in inputs.hands[side]) && port.shape(world, id)?.kind === "keys";
+      });
+      if (held) r.keysGesture = held;
+      else if (stage !== "keys_offer" || (!busy && !past.keys)) r.keysGesture = undefined;
+      else if (r.keysGesture && r.keysGesture !== "released") {
+        r.keysGesture = inputs.hands[r.keysGesture].tracked ? "released" : undefined;
+      }
       // A stake that was told is forgotten when the keys are back on his side or in a hand, not when they
       // are only nudged awake where they lie (MEASURED Dec 2, 2026, seed 5: the keys won at tick 50722 lay in
       // the middle, a man's ante woke them at 51170 and the stake was told again at 51247 and refused).
@@ -194,7 +207,8 @@ export const movesSystem = (port: TablePort): System => {
       else if (world.game.view?.keysHand === true && stage !== "keys_offer") r.toldKeys = true;
       if (past.keys !== r.seenKeys || busy || r.keysSince < 0) r.keysSince = tick;
       r.seenKeys = past.keys;
-      if (past.keys && !r.toldKeys) {
+      // Outside an offer still let the game refuse a misplaced set and send it home.
+      if (past.keys && !r.toldKeys && !world.game.view?.nightOver && (stage !== "keys_offer" || r.keysGesture === "released")) {
         if (!busy && tick - r.keysSince >= commitTicks) {
           out.push({ do: "stake_keys" });
           r.toldKeys = true;

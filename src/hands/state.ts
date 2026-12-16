@@ -143,6 +143,8 @@ export interface ReaderMore {
   /** Card ids past the line, and the keys, already told. */
   toldCards: string[];
   toldKeys: boolean;
+  /** B8966: who is still choosing, or a release made during this offer that has yet to settle. */
+  keysGesture?: HandSide | "released";
   /** The cards that lay past the line when the game refused them ("" when none): they are not told again until what lies there changes; then all of it is told. */
   refusedCards: string;
   /** What lay past the line the tick before, as one string per kind: any change starts the commit wait again. */

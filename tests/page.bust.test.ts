@@ -10,7 +10,7 @@ import { launch } from "../tools/lib/browser.mjs";
 // @ts-expect-error JS helper shared with the tools
 import { freePort } from "../tools/lib/page.mjs";
 
-type Live = Window & { vrPoker: { ready: Promise<unknown>; seated(): boolean; state(): World; step(n: number): World } };
+type Live = Window & { vrPoker: { ready: Promise<unknown>; seated(): boolean; state(): World; step(n: number): World; mouseAt(p: [number, number, number]): [number, number] } };
 let server: ViteDevServer;
 let port: number;
 beforeAll(async () => {
@@ -48,7 +48,43 @@ const next = (page: Page, until: "decision" | "settlement" | "end" = "decision")
     throw Error("No " + until + " within 8000 ticks");
   }, until);
 
-const play = async (seed: number, choice: (page: Page, offerTick: number) => Promise<void>) => {
+const aim = async (page: Page, target: "keys" | [number, number]) => {
+  const point = await page.evaluate(({ target, felt }) => {
+    const api = (window as unknown as Live).vrPoker;
+    const [x, y] = api.mouseAt(target === "keys" ? api.state().things.list.find(t => t.kind === "keys")!.p : [target[0], felt, target[1]]);
+    const box = document.querySelector("#view")!.getBoundingClientRect();
+    const u = box.left + (1 + x) * box.width / 2;
+    const v = box.top + (1 - y) * box.height / 2;
+    return { u, v, hit: document.elementFromPoint(u, v)?.id };
+  }, { target, felt: config.seat.tableHeightM });
+  expect(point.hit).toBe("view");
+  await page.mouse.move(point.u, point.v, { steps: 5 });
+};
+
+const watchKeys = (page: Page, ticks: number) => page.evaluate((ticks) => {
+  const api = (window as unknown as Live).vrPoker;
+  let w = api.state();
+  let stakes = 0;
+  for (let i = 0; i < ticks; i++) {
+    w = api.step(1);
+    if (w.hands.autoplay || !api.seated()) throw Error("Lost human control");
+    if (w.hands.moves.some(m => m.do === "stake_keys")) stakes++;
+  }
+  const k = w.things.list.find(t => t.kind === "keys")!;
+  return { tick: w.tick, held: k.heldBy, asleep: k.asleep, radius: Math.hypot(k.p[0], k.p[2]), stakes,
+    stage: w.game.view!.stage, keys: w.game.view!.player.hasKeys, pending: w.hands.reading.some(m => m.input.do === "stake_keys") };
+}, ticks);
+
+const carryKeys = async (page: Page) => {
+  await aim(page, "keys");
+  await watchKeys(page, 20);
+  await page.mouse.down();
+  expect(await watchKeys(page, 92)).toMatchObject({ held: "left", stakes: 0 });
+  await aim(page, [0, 0.1]);
+  expect(await watchKeys(page, 135)).toMatchObject({ held: "left", stakes: 0 });
+};
+
+const play = async (seed: number, choice: (page: Page, offerTick: number) => Promise<void>, secondShow?: (page: Page) => Promise<void>) => {
   const { page, close, consoleLines }: { page: Page; close(): Promise<void>; consoleLines: string[] } = await launch({ frameLimit: true });
   try {
     page.setDefaultTimeout(120_000);
@@ -64,7 +100,8 @@ const play = async (seed: number, choice: (page: Page, offerTick: number) => Pro
       for (const key of "bbdbbs") {
         const at = await next(page);
         expect(at).toMatchObject({ hand, what: key === "b" ? "turn" : key === "d" ? "draw" : "show", keysHand: false });
-        await page.keyboard.press(key);
+        if (secondShow && hand === 2 && key === "s") await secondShow(page);
+        else await page.keyboard.press(key);
       }
     }
     const offer = await next(page);
@@ -77,6 +114,25 @@ const play = async (seed: number, choice: (page: Page, offerTick: number) => Pro
 };
 
 describe("a natural bust at the desktop table", () => {
+  it("a mouse drop before Sal's offer is not a stake; a fresh release during it is", async () => {
+    // B8966, seed 5: up at 16042, free at 16070, asleep by 16088, offer 16113.
+    // Before the fix the page staked at 16147 without another input.
+    await play(5, async (page) => {
+      expect(await watchKeys(page, 200)).toMatchObject({ stage: "keys_offer", keys: true, stakes: 0, pending: false });
+      await carryKeys(page);
+      await page.mouse.up();
+      expect(await watchKeys(page, 200)).toMatchObject({ keys: false, stakes: 1, held: null });
+    }, async (page) => {
+      await carryKeys(page);
+      await page.keyboard.press("s");
+      expect(await watchKeys(page, 1380)).toMatchObject({ stage: "none", held: "left" });
+      await page.mouse.up();
+      const early = await watchKeys(page, 46);
+      expect(early).toMatchObject({ stage: "none", held: null, asleep: true, stakes: 0, pending: true });
+      expect(early.radius).toBeLessThan(0.16);
+    });
+  }, 300_000);
+
   it("leaving the keys alone keeps them, finishes the farewell seated and starts night two on Sit down", async () => {
     await play(5, async (page, offerTick) => {
       const farewell = await next(page, "settlement");
