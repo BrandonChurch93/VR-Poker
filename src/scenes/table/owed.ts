@@ -122,12 +122,13 @@ export const owedStacksOf = (things: Readonly<ThingsSlice>): number => (things.o
 type PriceRow = OwedRow & { pendingOrder?: string };
 //
 // THE PRICE BEFORE THE REACH (B9264, the shop's builder's scratch): the order the shop holds for his hand, paid,
-// in `held`, in neither `orders` (not waiting for room) nor `serve` (no reach begun), is not held back: its row
-// has its aim at once and he takes it before the thing is reached for. An order that waits for room, or one in
-// its reach or slide, holds its row back as before.
+// in `held`, named by the shop in `world.shop.priceDue` (B9321: it is in `orders` too, so the plate says ORDERED),
+// is not held back: its row has its aim at once and he takes it before the thing is reached for. An order that
+// waits for room, or one in its reach or slide, holds its row back as before.
 const trackOrders = (world: World, rows: PriceRow[], tick: number) => {
   const held = world.shop?.held ?? [];
-  const forHisHand = (uid: string): boolean => world.shop?.serve?.uid !== uid && !(world.shop?.orders ?? []).some(o => o.uid === uid);
+  const due = (world.shop as { priceDue?: string } | undefined)?.priceDue ?? null;
+  const forHisHand = (uid: string): boolean => due === uid;
   let last = held.length - 1;
   for (let i = rows.length - 1; i >= 0; i--) {
     const row = rows[i]!;
