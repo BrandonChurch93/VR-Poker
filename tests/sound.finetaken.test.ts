@@ -23,9 +23,13 @@
 // tick, at its place, and there is no other. How many takes there are is PRINTED, not asked: on Dec 16, 2026, 1:05
 // AM MT there were none (Sal's giver answers nothing for a fine or a price, so no stack leaves the pile), and so no
 // play. The day his hand takes a stack this same test holds the sound to that receipt.
+// THAT DAY (Dec 16, 2026, 2:30 AM MT, the men's a1d1becd3d00 laid on this tree for the proof, not committed here): Sal
+// stands and takes it. Where his hand is on the tree (`SAL_TAKES`) more is asked: one take, one receipt of the cue
+// asked (money.fine, money.price), one play on it inside the take, nothing still owed, no other sound of money in it.
 //
 // WHAT THIS DOES NOT SHOW: his hand at the money on the joined tree (the men's reach: STATED not built), the page, a
 // speaker, how it sounds. Ticks are counted. Headset: UNKNOWN.
+import { existsSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
@@ -44,6 +48,8 @@ import { readTheList } from "../src/sound/testing/listread";
 const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
 const taking = { action: "take the money", variant: 0, args: [], actionSince: 1000, actionUntil: 1052 };
 const menAt = (tick: number, things?: object) => ({ tick, men: { Sal: taking, Vince: still, Donnie: still }, ...(things ? { things } : {}) }) as unknown as World;
+/** Sal's own hand takes the money on this tree (the men's a1d1becd3d00). Without it no stack leaves the pile and (4) asks only what it asked before. */
+const SAL_TAKES = existsSync("src/scenes/sal/built/fine.ts");
 const isTake = (r: unknown): r is { cue: string; at: Vec3 } => (r as { what?: string }).what === "activity" && ["money.fine", "money.price"].includes((r as { cue?: string }).cue ?? "");
 
 describe("the fine taken", () => {
@@ -99,9 +105,10 @@ describe("the fine taken", () => {
     let kept = false;
     const said: { tick: number; cue: string; at: Vec3 }[] = [];
     for (let n = 0; n < 3000 && (takeTo < 0 || n < 1200); n++) {
+      // The step of tick T leaves world.tick at T + 1 (src/core/engine.ts): a row read here is of tick world.tick - 1.
       night.engine.step(1);
       for (const e of world.game.happenings ?? []) if (e.kind === "money_spent" && (e as { to?: string }).to === "Sal" && fineAt < 0) fineAt = world.tick;
-      for (const r of world.things.happened as readonly unknown[]) if (isTake(r)) said.push({ tick: world.tick, cue: r.cue, at: [r.at[0], r.at[1], r.at[2]] });
+      for (const r of world.things.happened as readonly unknown[]) if (isTake(r)) said.push({ tick: world.tick - 1, cue: r.cue, at: [r.at[0], r.at[1], r.at[2]] });
       if (owedKept(world)) kept = true;
       const s = world.men.Sal;
       if (s.action === "take the money" && takeFrom < 0) takeFrom = s.actionSince;
@@ -141,16 +148,19 @@ describe("the fine and the price with Sal's seated giver (B8306)", () => {
     await readTheList();
     seated = await seatThree("rough");
     off = registerSalHandSteps(seated.men.Sal as unknown as BuiltSal, config);
-    const run = (name: string, options: Parameters<typeof startNight>[0], ticks: number) => {
+    const run = (name: string, cue: string, options: Parameters<typeof startNight>[0], ticks: number) => {
       const night = startNight(options);
       const world = night.engine.world as World;
       const spent: number[] = [];
       const said: { tick: number; cue: string; at: Vec3 }[] = [];
       const acts = new Set<number>();
+      let takeTo = -1;
+      const other: string[] = [];
       for (let n = 0; n < ticks; n++) {
         night.engine.step(1);
+        if (acts.size > 0 && takeTo < 0 && world.men.Sal.action !== "take the money") takeTo = world.tick;
         for (const e of world.game.happenings ?? []) if (e.kind === "money_spent") spent.push(world.tick);
-        for (const r of world.things.happened as readonly unknown[]) if (isTake(r)) said.push({ tick: world.tick, cue: r.cue, at: [r.at[0], r.at[1], r.at[2]] });
+        for (const r of world.things.happened as readonly unknown[]) if (isTake(r)) said.push({ tick: world.tick - 1, cue: r.cue, at: [r.at[0], r.at[1], r.at[2]] });
         if (world.men.Sal.action === "take the money") acts.add(world.men.Sal.actionSince);
       }
       const plays = world.sound.events.filter((e) => e.id === "money.handle" && e.action === "play");
@@ -160,8 +170,21 @@ describe("the fine and the price with Sal's seated giver (B8306)", () => {
       expect(spent.length, `${name}: money is spent`).toBeGreaterThan(0);
       expect(plays.map((e) => e.tick), name).toEqual(said.map((r) => r.tick));
       plays.forEach((e, i) => expect(e.at, `${name}, play ${i}`).toEqual(said[i]!.at));
+      if (!SAL_TAKES) return;
+      // Sal's own hand takes the money (the men's a1d1becd3d00, src/scenes/sal/built/fine.ts on this tree): ONE receipt,
+      // of the cue asked, while he takes it; one play; nothing still owed; no other sound of money in that span.
+      const takeFrom = Math.min(...acts);
+      expect(acts.size, `${name}: one take`).toBe(1);
+      expect(said.map((r) => r.cue), name).toEqual([cue]);
+      expect(plays.length, `${name}: the one play`).toBe(1);
+      expect(plays[0]!.tick, name).toBeGreaterThanOrEqual(takeFrom);
+      expect(takeTo, `${name}: the take ends`).toBeGreaterThan(plays[0]!.tick);
+      expect(left, `${name}: nothing still owed`).toBe(0);
+      for (const e of world.sound.events) if (e.action === "play" && e.id.startsWith("money.") && e.tick >= takeFrom && e.tick <= takeTo && e !== plays[0]) other.push(`${e.id} ${e.tick}`);
+      console.log(`MEASURED ${name}: the take ${takeFrom} to ${takeTo}; the receipt ${said[0]!.tick} (${said[0]!.cue}), ${said[0]!.tick - takeFrom} ticks in; other sounds of money in the take: ${other.join(", ") || "none"}`);
+      expect(other, `${name}: no other sound of money while he takes it`).toEqual([]);
     };
-    run("the fine (the gag temper.sal.3)", { preset: presetOfGag("temper.sal.3") }, 2400);
-    run("a price (night.later, seed 1987, shop.buy:lighter pressed on tick 30)", { preset: "night.later", seed: 1987, mode: "capture", autoplay: true, script: [{ tick: 30, presses: ["shop.buy:lighter"] }] } as never, 3000);
+    run("the fine (the gag temper.sal.3)", "money.fine", { preset: presetOfGag("temper.sal.3") }, 2400);
+    run("a price (night.later, seed 1987, shop.buy:lighter pressed on tick 30)", "money.price", { preset: "night.later", seed: 1987, mode: "capture", autoplay: true, script: [{ tick: 30, presses: ["shop.buy:lighter"] }] } as never, 3000);
   }, 300000);
 });
