@@ -146,7 +146,26 @@ export interface ServeGate {
    * before a step of his comes due, are gaps, and he serves in them as before.
    */
   readonly tableWaitsOnSal?: boolean;
+  /**
+   * True while Sal's body is in any action but "serve" (the lead's B8954, A). The men's puppet lets an action of
+   * the game take his hand from a serve on any tick and gives it back when the action is done; while it is away
+   * the reach under the table does not go on (below, `SERVE_HAND_COMES_TICKS`, `SERVE_REGRIP_TICKS`), so the thing
+   * never comes out with no hand on it. Absent: his hand is taken to be at the serve, as before.
+   */
+  readonly salHandElsewhere?: boolean;
+  /**
+   * The ticks to the game's next step that already has its tick (0: due now, or one was taken within the last few
+   * ticks and his body has yet to begin what it ordered); null or absent: none is dated. The slide does not begin
+   * in front of a step it cannot end before: the thing stays under the table, his hand on it, and comes out in
+   * the next gap. A step with no tick yet (the player's own) holds nothing.
+   */
+  readonly gameStepDueInTicks?: number | null;
 }
+
+/** The ticks his body has to begin "serve" from the tick a reach begins (the men step before the shop: 1, MEASURED; 4 as SAL_BODY_FOLLOWS_TICKS). */
+export const SERVE_HAND_COMES_TICKS = 4;
+/** What is left of the reach when his hand comes back to it: the men's own ease into a serve (src/scenes/sal/built/serve.ts, SERVE_LEAN_EASE_TICKS). */
+export const SERVE_REGRIP_TICKS = 16;
 
 export interface ServeStepOutput {
   readonly sounds: ShopSoundHook[];
@@ -673,7 +692,16 @@ export const stepServeQueue = (
   }
 
   if (active) {
-    if (active.phase === "reaching_under" && safeTick - active.phaseSinceTick >= reachTicks) {
+    const reached = safeTick - active.phaseSinceTick;
+    if (active.phase === "reaching_under" && gate.salHandElsewhere === true && reached > SERVE_HAND_COMES_TICKS) {
+      // His hand is in an action of the game's (B8954, A): the reach's clock does not count this tick, and stays
+      // at least a re-grip from its end, so that the slide begins with his hand back under the table.
+      active.phaseSinceTick = safeTick - Math.max(0, Math.min(reached - 1, reachTicks - SERVE_REGRIP_TICKS - 1));
+    } else if (active.phase === "reaching_under" && reached >= reachTicks && typeof gate.gameStepDueInTicks === "number" && gate.gameStepDueInTicks <= slideTicks) {
+      // A step of the game's is dated before the slide could end: the thing waits under the table, one
+      // tick from the reach's end, his hand on it.
+      active.phaseSinceTick = safeTick - (reachTicks - 1);
+    } else if (active.phase === "reaching_under" && reached >= reachTicks) {
       // The reach runs its own length: the cap was asked before it began (B851, 1).
       active.phase = "sliding";
       active.phaseSinceTick = safeTick;

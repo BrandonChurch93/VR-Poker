@@ -177,7 +177,7 @@ const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<Play
 /** The ticks after a step of the game's in which no serve begins: his body begins the step's action inside them. */
 const SAL_BODY_FOLLOWS_TICKS = 4;
 
-const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => {
+export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => {
   const salDealing =
     world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
   const level1TalkActive = world.talk.speaking.some(
@@ -216,6 +216,16 @@ const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultCon
   // ticks: the peanuts' serve began on tick 1588 with his shuffle due, shuffle_started on 1589). His body's
   // present action has to be SAL_BODY_FOLLOWS_TICKS old before a serve begins in front of a due step of his.
   const hisStepDue = next !== null && next.actor === "Sal" && typeof dueTick === "number" && world.tick >= dueTick;
+  // His hand and the serve (the lead's B8954, A). The men's puppet lets an action of the game cut "serve" on any
+  // tick (B368), and the shop's thing then went on with no hand on it (MEASURED before, seed 93: the glass begun on
+  // tick 31, "call the ante" in his body from 212, the glass sliding to 260). The gate says where his hand is and
+  // how near a step of the game's is that already has its tick; the serve's own clock (buying.ts) waits on both.
+  // Any seat's dated step counts: his hand answers most of them (MEASURED, seeds 93 and 3: a man's draw is
+  // followed by "deal the draw", a show by "read a hand", a fold by "take a fold", a man's ante by his own), and
+  // so do the SAL_BODY_FOLLOWS_TICKS after a step. A step with no tick yet (the player's own) reserves nothing.
+  const salHandElsewhere = sal.action !== "serve";
+  const stepJustTaken = next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS;
+  const gameStepDueInTicks = stepJustTaken ? 0 : next !== null && typeof dueTick === "number" ? Math.max(0, dueTick - world.tick) : null;
   const tableWaitsOnSal =
     (hisStepDue && (salSpeaks || world.tick - sal.actionSince < SAL_BODY_FOLLOWS_TICKS)) ||
     (next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS);
@@ -227,6 +237,8 @@ const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultCon
     salDealing,
     salTakesMoney,
     tableWaitsOnSal,
+    salHandElsewhere,
+    gameStepDueInTicks,
     anteOwedDollars,
     // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view
     // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
