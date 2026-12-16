@@ -35,6 +35,7 @@ import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import { cashSpendOf } from "../scenes/table/cashkept";
+import { priceRoomOf } from "../scenes/table/owed";
 import type { ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
@@ -192,13 +193,21 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
       gameSpendRefused = true;
     }
   }
-  // His body in an action of the game's (the men's busyUntil: his take of money owed is one), or money owed to
+  // His body in an action of the game's (the men's busyUntil: his take of money owed is one), or a fine owed to
   // his hand that lies free for it (src/scenes/table/owed.ts: a row with an aim). A debt with no stack lying free
   // holds nothing: he cannot take it, and the shop goes on.
   const sal = world.men.Sal;
+  const salOwed = (world.things.owed ?? []).filter((row) => row.hand === "Sal" && row.stacks > 0);
   const salTakesMoney =
     (sal.busyUntil !== null && world.tick < sal.busyUntil) ||
-    (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null);
+    salOwed.some((row) => row.kind === "fine" && row.aim !== null);
+  // THE BATCH (the lead's B8551, Dec 16, 2026). A house price owed his hand that lies free and untaken no longer
+  // holds every serve: one touch of his takes the house prices that stand one after the other, as far as the
+  // column under the stack he aims at goes (src/scenes/table/owed.ts). The room is the table's own answer: the
+  // stacks one more price may bring and still go in that touch; 0 behind a fine of any man, with his take on
+  // its way, or with the column all owed. No five is assumed here. With no price of his lying free there is no
+  // batch and nothing to wait for: a single purchase is served and taken as before.
+  const salPriceRoom = salOwed.length === 0 || salOwed[0]!.aim === null ? null : priceRoomOf(world.things, "Sal");
   // The table waits on him: a step of the game's is his, has come due by the game's own pace, and it is his own
   // mouth that holds it (a man does not move while he says a line: his reply to a thing bought, MEASURED on
   // night.later seed 93 from the end of his take on tick 624). The serve waits for his line and the step after
@@ -223,6 +232,7 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
     level1TalkActive,
     salDealing,
     salTakesMoney,
+    salPriceRoom,
     tableWaitsOnSal,
     // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view
     // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
