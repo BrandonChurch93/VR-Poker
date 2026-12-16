@@ -8,7 +8,8 @@
 //
 // The nights are those of seeds 166 and 1, where the three presses were found. (Seed 122's night with no press
 // runs 144,067 ticks and read 29.1 s alone at 4:02 PM MT, MEASURED, too near the 30 s a row has; no limit is
-// lengthened, so it is not a row here.)
+// lengthened, so it is not a row here. Since B8557 the three rows that play a night to its end have a
+// longer wall, NIGHT_OVER_WALL_MS below; no tick bound is changed and seed 122 is still no row.)
 // A night here is autoplayed with no press of Buy until it is over, so that the player's dollars at the end are
 // what the cards left him and no order waits. Then Buy is pressed for a thing on one tick, and the night is
 // played on for longer than a plate's word lasts. The same press on the same night BEFORE its end is the other
@@ -49,6 +50,11 @@ import { priceInStacks, secondsToTicks, SHOP_ITEMS, type ShopItemId } from "../s
 
 const PLATE_TICKS = secondsToTicks(SHOP_FULL_PLATE_SECONDS, config);
 const MOST_TICKS = 200_000;
+// THE WALL OF THE THREE ROWS THAT PLAY A NIGHT TO ITS END (the lead's B8557, Dec 16, 2026: "longer wall only for the
+// three night-over rows, no changing the tick bounds"). The nights are over on ticks 90,194 (seed 166) and 92,591
+// (seed 1), 34 to 36 s a row (MEASURED on lead/gameplay d436a9f3), past the 30 s a row has by default. The wall
+// is no bar of the game: MOST_TICKS, the tick bound, is as it was, and every row asserts by ticks.
+const NIGHT_OVER_WALL_MS = 180_000;
 
 /** A night of the seed, autoplayed; `press(item)` presses Buy for the thing on the next tick alone. */
 const nightOf = (seed: number) => {
@@ -104,7 +110,7 @@ describe("after the night's end a press of Buy raises no event and takes no doll
       expect.soft({ item: g.item, events: g.events, dispatched: g.dispatched }, `the press of Buy for the ${g.item} after the night's end (tick ${overOn}) raised an event`).toEqual({ item: g.item, events: [], dispatched: 0 });
       expect.soft({ item: g.item, most: g.most, after: g.after }, `the press of Buy for the ${g.item} after the night's end made an order, a spend or took a dollar`).toEqual({ item: g.item, most: { queue: g.before.queue, orders: g.before.orders, spends: g.before.spends }, after: g.before });
     }
-  });
+  }, NIGHT_OVER_WALL_MS);
 
   it("the game's refusal: after the end of seed 166's night a Buy given straight to the game's player() (a spend of the quarters' price to the house) returns false and raises no spend; the same spend 600 ticks into that night counts", () => {
     const spendOf = (n: ReturnType<typeof nightOf>) => {
@@ -133,7 +139,7 @@ describe("after the night's end a press of Buy raises no event and takes no doll
     console.log(`MEASURED seed 166, a spend of ${refused.stacks} stacks (the quarters, ${price("quarters")} dollars) given to the game's player(): 600 ticks in it returned ${counted.counted}, ${counted.spent} money_spent, dollars ${counted.before} -> ${counted.after}; after the night's end (tick ${overOn}) it returned ${refused.counted}, ${refused.spent} money_spent, dollars ${refused.before} -> ${refused.after}`);
     expect({ counted: counted.counted, spent: counted.spent, took: counted.before - counted.after }, "600 ticks into the night the spend did not count").toEqual({ counted: true, spent: 1, took: price("quarters") });
     expect({ counted: refused.counted, spent: refused.spent, after: refused.after }, "after the night's end the game's player() took the spend").toEqual({ counted: false, spent: 0, after: refused.before });
-  });
+  }, NIGHT_OVER_WALL_MS);
 
   it("the same press 600 ticks into the night of seed 166 is read: an order of the peanuts, or buy.short (so the silence after the end is the rule's, not the press's)", () => {
     const n = nightOf(166);

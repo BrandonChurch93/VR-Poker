@@ -6,6 +6,7 @@ import { config } from "../src/core/config";
 import { createEngine, stillSource } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import { SYSTEM_ORDER, stillInputs, type InputSource, type SpokenLine } from "../src/core/world";
+import { MOMENT } from "../src/talk/data";
 import {
   MEN_NAMES,
   SHOP_ITEMS,
@@ -91,6 +92,7 @@ describe("Phase 6 live System + Talk wiring", () => {
     expect(set.shop.dispatchedEvents().some((e) => e.event === "buy.card")).toBe(true);
 
     // Buy all 18 items via shop.buy:<id> presses and wait for Sal to slide each across.
+    const saidBeforeTheUses: SpokenLine[] = [];
     for (const item of SHOP_ITEMS) {
       const beforeCount = engine.world.shop.bought.length;
       const buyTick = engine.world.tick;
@@ -99,6 +101,7 @@ describe("Phase 6 live System + Talk wiring", () => {
         engine,
         () => engine.world.shop.bought.length > beforeCount,
         2_000,
+        () => saidBeforeTheUses.push(...engine.world.talk.started),
       );
       expect(delivered, `failed to deliver ${item.id}`).toBe(true);
     }
@@ -136,8 +139,11 @@ describe("Phase 6 live System + Talk wiring", () => {
     const startedLines: SpokenLine[] = [];
     for (const action of allItemUses) {
       shop.useItem(action);
-      engine.step(2);
-      startedLines.push(...engine.world.talk.started);
+      // Two ticks as before, read one at a time: world.talk.started holds one tick's lines.
+      for (let i = 0; i < 2; i++) {
+        engine.step(1);
+        startedLines.push(...engine.world.talk.started);
+      }
     }
 
     // Drain a few seconds so queued shop talk lines begin speaking.
@@ -163,9 +169,40 @@ describe("Phase 6 live System + Talk wiring", () => {
     const ofTheShop = startedLines.filter((l) => l.momentId && momentsOfTheShop.has(l.momentId));
     // Changed with the lead's ruling B369 (accepted B394): the answers to the uses go ahead of the words on the buys, so the first lines are of parts C and H, not G.
     expect(ofTheShop.length).toBeGreaterThan(0);
-    // The first line to start answers a use, not a buy: the answers went ahead.
-    const firstEvent = set.shop.dispatchedEvents().find((e) => e.moment === ofTheShop[0].momentId);
-    expect(firstEvent?.event.startsWith("buy.")).toBe(false);
+    // B369 ITSELF, NOT THE TICK THE USES FELL ON (RED Dec 16, 2026 on lead/gameplay d436a9f3: "expected true to be
+    // false"). This row asked that the first line to start after the uses answer a use. MEASURED on that tree: the
+    // 18th thing was down with the exchange on the clippers (G5.m01) half said: G5.01 from 15910 to 16130, G5.02
+    // started on 16142, the tick the first use was given, and the first answer (H1.12, set off 16143) started on
+    // 16398, the tick G5.02 ended. No rule was broken: "No line that is being said is stopped by this"
+    // (src/talk/triggers.ts). By the lead's B8584 and B8593 the rule is asked as it is written:
+    //   (a) the first line that BEGINS a moment after the uses answers a use, not a buy;
+    //   (b) from the tick that answer is set off to the tick it starts, no moment of a buy begins;
+    //   (c) once it has started, an exchange on a buy that had begun before it says no further line;
+    //   (d) what begins between its set-off and its start is of level 1 (the engine's order), goes on an exchange
+    //       begun before, or answers a use itself.
+    const eventsOf = (moment: string | null) => set.shop.dispatchedEvents().filter((e) => e.moment === moment).map((e) => e.event);
+    const answersAUse = (l: SpokenLine): boolean => eventsOf(l.momentId).some((e) => e.startsWith("use.") || e.startsWith("hands."));
+    const onABuy = (l: SpokenLine): boolean => eventsOf(l.momentId).length > 0 && eventsOf(l.momentId).every((e) => e.startsWith("buy."));
+    const begunBefore = new Set(saidBeforeTheUses.map((l) => l.momentId));
+    const begins: SpokenLine[] = [];
+    for (const l of ofTheShop) if (!begunBefore.has(l.momentId) && !begins.some((b) => b.momentId === l.momentId)) begins.push(l);
+    const say = (l: SpokenLine): string => `${l.lineId} (${l.momentId}, ${eventsOf(l.momentId).join(" ")}) set off ${l.setOffTick}, started ${l.startTick}`;
+    expect(begins.length, "moments of the shop begun after the uses").toBeGreaterThan(0);
+    // (a)
+    expect(answersAUse(begins[0]) && !onABuy(begins[0]), `the first moment begun after the uses: ${say(begins[0])}`).toBe(true);
+    const answer = begins[0];
+    expect(typeof answer.setOffTick, "the answer's own set-off tick").toBe("number");
+    // (b)
+    expect(begins.filter((l) => onABuy(l) && l.startTick >= answer.setOffTick! && l.startTick < answer.startTick).map(say), "moments of a buy begun while the answer waited").toEqual([]);
+    // (c)
+    const buysBegunBefore = new Set([...saidBeforeTheUses, ...startedLines.filter((l) => l.startTick < answer.startTick)].filter(onABuy).map((l) => l.momentId));
+    expect(startedLines.filter((l) => l.startTick >= answer.startTick && l !== answer && buysBegunBefore.has(l.momentId)).map(say), "lines of an exchange on a buy said after the answer started").toEqual([]);
+    // (d)
+    const before = [...saidBeforeTheUses, ...startedLines].filter((l) => l !== answer && l.startTick <= answer.setOffTick!);
+    const floorFreeBy = Math.max(answer.setOffTick!, ...before.map((l) => l.cutTick ?? l.endTick));
+    const between = [...saidBeforeTheUses, ...startedLines].filter((l) => l !== answer && l.startTick > answer.setOffTick! && l.startTick < answer.startTick);
+    console.log(`MEASURED B369 after the 18 uses: the first moment begun is ${say(answer)}; the last line begun before its set-off ended on ${floorFreeBy}; begun between: ${between.map(say).join("; ") || "none"}`);
+    expect(between.filter((l) => !begunBefore.has(l.momentId) && !answersAUse(l) && !(l.momentId !== null && MOMENT.get(l.momentId)?.level === 1)).map(say), "moments begun between the answer's set-off and its start that are not of level 1 and answer no use").toEqual([]);
     expect(engine.world.sound.events.some((s) => s.id === "shop.slide")).toBe(true);
   });
 
@@ -534,26 +571,60 @@ describe("Phase 6 live System + Talk wiring", () => {
       viewBefore.player.rolls * config.game.rollValue;
 
     // 1. Buy a $40 boombox -> real game pile decreases by $40 via game.ts:1112 and money_spent fires with stacks: 4.
-    let spentEvent: { stacks: number; to: string; what: string } | null = null;
+    // THE PRESS IS IN HIS DEAL (RED Dec 16, 2026 on lead/gameplay d436a9f3: "expected false to be true", the thing
+    // in bought 618 ticks after the press against the 600 this row stepped). The effect is not missing: the first
+    // tick of before_draw is the tick the game dealt, and his body deals and looks at his cards after it
+    // (kit/13-SHOP.md, section 4: "never while he is dealing"). By the lead's B8584 and B8593 the press stays where
+    // it was and the one budget is three, each under its own limit and read on every tick: his body's busy time,
+    // the serve's beginning after it, the reach and the slide. MEASURED on that tree with the fair guard: his body
+    // free 382 ticks after the press, the serve begun on that tick, spent the next, in bought 228 after the spend.
+    const HIS_BODY_FREE_BY_TICKS = 400;
+    const SERVE_BEGINS_BY_TICKS = 4;
+    const REACH_AND_SLIDE_TICKS = secondsToTicks(config.shop.reachUnderSeconds) + secondsToTicks(config.shop.slideAcrossSeconds);
+    const spends: { tick: number; stacks: number; to: string; what: string }[] = [];
     const buyTick = engine.world.tick;
     engine.setSource(pressOnceSource(buyTick, ["shop.buy:boombox"]));
+    const salBusy = (): boolean => {
+      const sal = engine.world.men.Sal;
+      return sal.action === "deal" || (sal.busyUntil !== null && engine.world.tick < sal.busyUntil);
+    };
+    let freeTick: number | null = null;
+    let seenBusy = false;
+    let serveTick: number | null = null;
+    const servedInHisBusy: string[] = [];
     const delivered = stepUntil(
       engine,
       () => engine.world.shop.bought.some((b) => b.item === "boombox"),
-      600,
+      HIS_BODY_FREE_BY_TICKS + SERVE_BEGINS_BY_TICKS + 1 + REACH_AND_SLIDE_TICKS,
       () => {
+        const now = engine.world.tick;
         for (const h of engine.world.game.happenings) {
-          if (h.kind === "money_spent" && h.what === "boombox") {
-            spentEvent = { stacks: h.stacks, to: h.to, what: h.what };
-          }
+          if (h.kind === "money_spent" && h.what === "boombox") spends.push({ tick: now, stacks: h.stacks, to: h.to, what: h.what });
         }
+        const order = shop.buying.queue.find((o) => o.itemId === "boombox");
+        const begun = order !== undefined && order.phase !== "queued" && order.phase !== "waiting";
+        // His body begins the deal the game ordered a few ticks after the step (MEASURED: the press on 3882, his
+        // deal from 3884): it is free on the first tick it is not busy after it was, or was never busy at all.
+        if (freeTick === null && salBusy()) {
+          seenBusy = true;
+          if (begun || spends.length > 0) servedInHisBusy.push(`tick ${now}: ${order?.phase}, ${spends.length} spent, his action "${engine.world.men.Sal.action}"`);
+        } else if (freeTick === null && (seenBusy || now - buyTick > SERVE_BEGINS_BY_TICKS)) freeTick = now;
+        if (serveTick === null && begun) serveTick = now;
       },
     );
     engine.setSource(stillSource(config));
     const boomboxPrice = getShopItem("boombox").price;
     const boomboxStacks = priceInStacks("boombox");
+    const boughtTick = engine.world.tick;
+    console.log(`MEASURED the boombox pressed in his deal on tick ${buyTick}: his body free on ${freeTick} (+${freeTick === null ? "never" : freeTick - buyTick}; the limit ${HIS_BODY_FREE_BY_TICKS}), the serve begun on ${serveTick} (+${serveTick === null || freeTick === null ? "never" : serveTick - freeTick}; the limit ${SERVE_BEGINS_BY_TICKS}), spent on ${spends.map((x) => x.tick).join(", ")}, in bought on ${boughtTick} (+${spends[0] ? boughtTick - spends[0].tick : "never"} after the spend; the limit ${REACH_AND_SLIDE_TICKS})`);
+    expect(servedInHisBusy, "a serve begun or a price spent with his body in the deal or his look").toEqual([]);
+    expect(freeTick, `his body free within ${HIS_BODY_FREE_BY_TICKS} ticks of the press on tick ${buyTick}`).not.toBeNull();
+    expect(freeTick! - buyTick).toBeLessThanOrEqual(HIS_BODY_FREE_BY_TICKS);
+    expect(serveTick, "the serve begun").not.toBeNull();
+    expect(serveTick! - freeTick!, "the serve begins after his body is free").toBeLessThanOrEqual(SERVE_BEGINS_BY_TICKS);
     expect(delivered).toBe(true);
-    expect(spentEvent).toEqual({ stacks: boomboxStacks, to: "house", what: "boombox" });
+    expect(spends.map(({ stacks, to, what }) => ({ stacks, to, what })), "the price is spent once").toEqual([{ stacks: boomboxStacks, to: "house", what: "boombox" }]);
+    expect(boughtTick - spends[0]!.tick, "the reach and the slide after the spend").toBeLessThanOrEqual(REACH_AND_SLIDE_TICKS);
 
     const viewAfterBuy = engine.world.game.view!;
     const playerDollarsAfterBuy =
@@ -590,20 +661,29 @@ describe("Phase 6 live System + Talk wiring", () => {
       engine.world.game.happenings.flatMap((h) => (h.kind === "money_spent" && h.to === "Sal" && h.what === "fine" ? [{ tick: h.tick, stacks: h.stacks }] : []));
     let fine: { tick: number; stacks: number } | null = null;
     let youBefore = engine.world.game.view!.seats.You.dollars;
+    // Sal's pile is read on the tick before, as the player's is (RED Dec 16, 2026 on lead/gameplay d436a9f3 with
+    // the fair guard: "expected { stacks: 1, you: 120, sal: 19 } to deeply equal { ..., sal: 20 }"). The fine was
+    // not lost: MEASURED his own call of 1 stack on tick 5537 (19 to 18), the fine on 5538 (18 to 19, the player's
+    // 130 to 120). His pile may fall by his own moves on the way; it rises only by the game's own paying
+    // (GAME_PAYS), never by a fine not yet spent.
+    const GAME_PAYS: readonly string[] = ["pot_pushed", "pot_ended", "stacks_returned", "man_tops_up"];
+    let salBefore = engine.world.game.view!.seats.Sal.stacks;
+    expect(salBefore, "Sal's pile on the slap is his pile after the buy").toBe(salStacksBefore);
     const early: string[] = [];
     for (let i = 0; i < FINE_BY_TICKS && fine === null; i++) {
       engine.step(1);
       const view = engine.world.game.view!;
       const now = finesOf();
       if (now.length === 0) {
-        if (view.seats.Sal.stacks > salStacksBefore) early.push(`Sal has ${view.seats.Sal.stacks} stacks on tick ${engine.world.tick} with no fine spent`);
+        if (view.seats.Sal.stacks > salBefore && !engine.world.game.happenings.some((h) => GAME_PAYS.includes(h.kind))) early.push(`Sal has ${view.seats.Sal.stacks} stacks on tick ${engine.world.tick}, ${salBefore} the tick before, with no fine spent and nothing paid by the game`);
         youBefore = view.seats.You.dollars;
+        salBefore = view.seats.Sal.stacks;
         continue;
       }
       expect(now, "one fine on the tick it is spent").toHaveLength(1);
       fine = now[0]!;
       // the same tick: out of the player's pile, into Sal's
-      expect({ stacks: fine.stacks, you: view.seats.You.dollars, sal: view.seats.Sal.stacks }, `the fine's tick ${engine.world.tick}`).toEqual({ stacks: config.shop.fineStacks, you: youBefore - fineDollars, sal: salStacksBefore + config.shop.fineStacks });
+      expect({ stacks: fine.stacks, you: view.seats.You.dollars, sal: view.seats.Sal.stacks }, `the fine's tick ${engine.world.tick}`).toEqual({ stacks: config.shop.fineStacks, you: youBefore - fineDollars, sal: salBefore + config.shop.fineStacks });
     }
     expect(early, "Sal's pile before the fine is spent").toEqual([]);
     expect(fine, `no money_spent of the fine in ${FINE_BY_TICKS} ticks after the slap on tick ${slapTick}`).not.toBeNull();
@@ -640,29 +720,52 @@ describe("Phase 6 live System + Talk wiring", () => {
     ).toBe(true);
 
     // 4. Spending the rest of the player's real table pile triggers game.ts:1112's own running-out rule (keys_offered / player_all_in).
+    // THE LAST PRICES ARE SPENT AFTER THE PRESSES (RED Dec 16, 2026 on lead/gameplay d436a9f3 with the fair guard:
+    // "expected false to be true"). The effect is not missing: Sal serves between the game's steps, so a thing
+    // pressed in the draw is not down inside the 600 ticks this loop steps, the next press finds the pile already
+    // promised (the card's dollars 0) and the loop ends with two orders in line and not a price of theirs spent.
+    // MEASURED: the loop over on tick 8129 with 20 dollars in the pile, spent on 8189 and 9208, hand_ended 9921,
+    // keys_offered on 10041. By the lead's B8584 and B8593 the 600 of each press stays, and the row steps on to the
+    // game's own rule under an explicit limit with the receipts of the way: every press of this part is spent
+    // once, for its own price, none is refused, and the pile is never under 0 and is 0 when the game says so.
+    const RUNNING_OUT_BY_TICKS = 3000;
+    const pileBefore = engine.world.game.view!.seats.You.dollars;
+    const pressed: ShopItemId[] = [];
+    const spentAfter: { tick: number; what: string; stacks: number }[] = [];
+    const refused: number[] = [];
+    let under = 0;
     let sawAllInOrKeys = false;
+    const seeTheGame = (): void => {
+      for (const h of engine.world.game.happenings) {
+        if (h.kind === "keys_offered" || h.kind === "player_all_in") sawAllInOrKeys = true;
+        if (h.kind === "money_spent" && h.to === "house") spentAfter.push({ tick: engine.world.tick, what: h.what, stacks: h.stacks });
+        if (h.kind === "move_refused" && h.tried === "spend") refused.push(engine.world.tick);
+      }
+      if (engine.world.game.view!.seats.You.dollars < 0) under += 1;
+    };
     while (shop.availableDollars >= 10) {
       const priceItem: ShopItemId = shop.availableDollars >= boomboxPrice ? "boombox" : "beer";
       const beforeBought = engine.world.shop.bought.length;
       const t = engine.world.tick;
       engine.setSource(pressOnceSource(t, [`shop.buy:${priceItem}`]));
+      pressed.push(priceItem);
       stepUntil(
         engine,
         () => engine.world.shop.bought.length > beforeBought || sawAllInOrKeys,
         600,
-        () => {
-          if (
-            engine.world.game.happenings.some(
-              (h) => h.kind === "keys_offered" || h.kind === "player_all_in",
-            )
-          ) {
-            sawAllInOrKeys = true;
-          }
-        },
+        seeTheGame,
       );
       engine.setSource(stillSource(config));
       if (sawAllInOrKeys) break;
     }
+    const loopOver = engine.world.tick;
+    const inLine = shop.buying.queue.filter((o) => !o.paid).length;
+    stepUntil(engine, () => sawAllInOrKeys, RUNNING_OUT_BY_TICKS, seeTheGame);
+    console.log(`MEASURED the pile spent out: ${pileBefore} dollars before, pressed ${pressed.join(", ")}; the presses over on tick ${loopOver} with ${inLine} not yet paid; spent ${spentAfter.map((x) => `${x.what} ${x.stacks} on ${x.tick}`).join(", ")}; the game's keys or all-in on tick ${engine.world.tick} (+${engine.world.tick - loopOver} after the presses; the limit ${RUNNING_OUT_BY_TICKS}); the pile ${engine.world.game.view!.seats.You.dollars}`);
+    expect(refused, "spends of the shop refused by the game").toEqual([]);
+    expect(under, "ticks with the player's pile under 0").toBe(0);
+    expect(spentAfter.map((x) => `${x.what} ${x.stacks}`), "every press of this part spent once, for its own price, in the order pressed").toEqual(pressed.map((id) => `${id} ${priceInStacks(id)}`));
+    expect(spentAfter.reduce((a, x) => a + x.stacks * config.game.stackValue, 0), "the dollars spent in this part").toBeLessThanOrEqual(pileBefore);
     expect(sawAllInOrKeys).toBe(true);
   });
 });
