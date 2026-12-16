@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers } from "../src/core/config";
+import { bendAt } from "../src/scenes/men/dip";
 import { gestureAt } from "../src/scenes/men/gesture";
 import { handAnswerOf } from "../src/scenes/men/handanswer";
 import { directionFor, eyesOnly } from "../src/scenes/men/physicals";
@@ -60,6 +61,7 @@ const runtimeProbe = (entry: (typeof ALL_57)[number]) => {
   let lineSpokeTick = -1;
   let dirGestureFired = false;
   let bodyActionFired = false;
+  let dipFired = false;
   let lookedAtYou = false;
   const gagActions = new Set<string>();
   const gagGestures = new Set<string>();
@@ -77,6 +79,7 @@ const runtimeProbe = (entry: (typeof ALL_57)[number]) => {
     if (active) {
       if (s.action && s.action !== "idle" && s.action !== "ante") gagActions.add(s.action);
       if (expectedBody && s.action === expectedBody) bodyActionFired = true;
+      if (bendAt(s, now, k) !== 0) dipFired = true;
       if (s.lookAt === "You" || s.lookAt === "your-hand") lookedAtYou = true;
       const g = gestureAt(s, now, k);
       if (g?.id) {
@@ -88,8 +91,8 @@ const runtimeProbe = (entry: (typeof ALL_57)[number]) => {
 
   let route: "distinct-motion" | "eyes-only" | "vince-still" | "generic-line" | "no-response";
   if (still) route = "vince-still";
-  else if (genericLine && !dirGestureFired && !bodyActionFired) route = "generic-line";
-  else if (dirGestureFired || bodyActionFired || (line === "A12.04" && lineSpokeTick >= 0)) route = "distinct-motion";
+  else if (dirGestureFired || bodyActionFired || dipFired || (line === "A12.04" && lineSpokeTick >= 0)) route = "distinct-motion";
+  else if (genericLine) route = "generic-line";
   else if (eyes && lookedAtYou) route = "eyes-only";
   else route = "no-response";
 
@@ -149,17 +152,17 @@ describe("B8586 single runtime route across all 57 remaining Donnie and Vince st
     expect(donnieCash?.route).toBe("distinct-motion");
 
     // Verify the exact measured runtime split on D (zero silent unrouted surprises):
-    // 49 distinct-motion, 4 intentional vince-still, 3 generic-line (peanut.donnie, peanut.vince, fist.donnie),
-    // and 1 (vince.answer.hands.grab.cards.vince) that needs a physical card grab on the felt (tests/men.storygrab.test.ts) rather than SHOP_GAGS alone.
+    // 50 distinct-motion (including donnie.answer.hands.fist.donnie via dip.ts and donnie.answer.hands.cash.donnie),
+    // 4 intentional vince-still, 2 generic-line (peanut.donnie, peanut.vince),
+    // and 1 (vince.answer.hands.grab.cards.vince) that needs real hand-to-card contact (tests/men.fist-grabcard.test.ts).
     expect((byRoute["vince-still"] ?? []).length).toBe(4);
     expect((byRoute["generic-line"] ?? []).map((r) => r.id).sort()).toEqual([
-      "donnie.answer.hands.fist.donnie",
       "donnie.answer.hands.peanut.donnie",
       "vince.answer.hands.peanut.vince",
     ]);
     expect((byRoute["no-response"] ?? []).map((r) => r.id)).toEqual([
       "vince.answer.hands.grab.cards.vince",
     ]);
-    expect((byRoute["distinct-motion"] ?? []).length).toBe(49);
+    expect((byRoute["distinct-motion"] ?? []).length).toBe(50);
   }, 180_000);
 });
