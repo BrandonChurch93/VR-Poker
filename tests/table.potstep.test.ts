@@ -51,6 +51,20 @@
 //      point of its underside over a laid card, that point is no lower than the card's top; a piece the hand
 //      has that is drawn higher than it lay is no higher than 5 mm over the top card; none steps over 60 mm;
 //  10. the same with the cards laid 0.85 of the way along, past where the hand lets go (the pieces go on).
+//
+// AND THE DEALER'S PUSH IS THE POT'S OWN ACTION (the same item). MEASURED on a trial join of 89fe9c0b with the
+// first table's f11bb5f5, night.first of seed 2 to tick 50,000 with the three men built (a probe): 8 pots; in
+// none did a piece move while Sal played "push the pot" (136 ticks from the game's pot_ended): his push had
+// ended 12 to 1,033 ticks before the first piece moved (the game's pot_pushed), and the 34 pieces of the pot
+// pushed to the player (the dealer's stamp, first tick 15661) went alone, Sal idle. A pot's stamp was written
+// "pull in the pot" whatever its man did, and one who was pushing it was not doing the pot's action.
+//  11. a pot stamped to a man who is doing "push the pot", begun before the move's first tick or within the
+//      puppet step after it: the stamp is written with that action, its variant and its start, a hand at it;
+//      his giver is asked for "push the pot"; his next action cuts it. One who does neither of the pot's
+//      actions for the whole wait: "pull in the pot", alone, as before.
+// WHAT THIS ROW DOES NOT SHOW: that Sal pushes when the pot goes. When he plays "push the pot" is his puppet's
+// (src/scenes/sal/puppet/respond.ts, on pot_ended), not the table's; until that is on pot_pushed, row 11's
+// first case does not come up in the game.
 // Ticks are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -58,8 +72,8 @@ import type { Thing, Vec3, World } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { startNight } from "../src/capture/worldtake";
 import { gamePresets } from "../src/capture/presets";
-import { STEPS, forgetNoSteps, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
-import { drawnOnMove } from "../src/scenes/table/onmove";
+import { STEPS, forgetNoSteps, registerHandSteps, stampMen, stampMove, type StepsGiver } from "../src/scenes/table/handsteps";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { potOf, potTo, stacksWorth } from "../src/scenes/table/money";
 import { kindOf, qLying, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
@@ -486,4 +500,45 @@ describe("the pot's pieces are drawn over the cards that lie under them (B8026, 
       });
     }
   }
+});
+
+describe("the dealer's push of the pot is the pot's own action (B8026, iii)", () => {
+  const aStack = (id: string): Thing => ({ id, kind: "stack", p: [0.1, 0.75, 0.1], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], where: "table", heldBy: null, owner: null, asleep: false, data: {} }) as unknown as Thing;
+  const man = (action: string, variant: number, actionSince: number) => ({ Sal: { action, variant, actionSince } }) as never;
+  const WAIT = 4;
+  const stampOf = (t: Thing) => [t.data.mvAction, t.data.mvVariant, t.data.mvSince, t.data.mvKnown, t.data.mvAlone];
+  it("11. a pot stamped to a man who is doing \"push the pot\": written with that action, its variant and its start, a hand at it; his giver is asked for it; his next action cuts it; one who does neither of the pot's actions for the whole wait is written \"pull in the pot\", alone", () => {
+    const asked: string[] = [];
+    takeAway.push(registerHandSteps("Sal", (m) => (asked.push(`${m.action} v${m.variant} since ${m.actionSince}`), { touch: m.first + 6, letGo: m.first + 12, holdAt: () => [0, 0.8, 0] })));
+    // He began the push 30 ticks before the pieces go: written at once.
+    const a = aStack("stack.You.3");
+    stampMove(a, { seat: "Sal", kind: "pot", nth: 0, of: 4 }, 2000);
+    stampMen([a], man("push the pot", 1, 1970), 2000, clock.tickHz, WAIT);
+    expect(stampOf(a), "begun before the move's first tick").toEqual(["push the pot", 1, 1970, 2000, undefined]);
+    const on = stepsOnMove([a], a);
+    expect(asked, "his giver is asked for the push").toEqual(["push the pot v1 since 1970"]);
+    expect(on?.alone === true, "a hand is at it").toBe(false);
+    expect(on?.steps.touch, "the giver's touch").toBe(2006);
+    stampMen([a], man("idle", 0, 2110), 2110, clock.tickHz, WAIT);
+    expect(a.data.mvCut, "his next action cuts it").toBe(2110);
+    // He is idle on the move's first tick and begins the push on his next puppet step: the stamp waits, then is written.
+    const b = aStack("stack.You.4");
+    stampMove(b, { seat: "Sal", kind: "pot", nth: 1, of: 4 }, 3000);
+    stampMen([b], man("idle", 0, 2900), 3000, clock.tickHz, WAIT);
+    expect(b.data.mvSince, "it waits for him").toBeUndefined();
+    stampMen([b], man("push the pot", 0, 3002), 3002, clock.tickHz, WAIT);
+    expect(stampOf(b), "begun within the wait").toEqual(["push the pot", 0, 3002, 3002, undefined]);
+    // He does neither for the whole wait: as before.
+    const c = aStack("stack.You.5");
+    stampMove(c, { seat: "Sal", kind: "pot", nth: 2, of: 4 }, 4000);
+    for (let tick = 4000; tick < 4000 + WAIT; tick++) stampMen([c], man("puff his cigar", 2, 3990), tick, clock.tickHz, WAIT);
+    expect(c.data.mvSince, "it waits the puppet step").toBeUndefined();
+    stampMen([c], man("puff his cigar", 2, 3990), 4000 + WAIT, clock.tickHz, WAIT);
+    expect(stampOf(c), "neither of the pot's actions").toEqual(["pull in the pot", 0, 4000, 4000 + WAIT, true]);
+    // And one who pulls it in is written as before.
+    const d = aStack("stack.You.6");
+    stampMove(d, { seat: "Sal", kind: "pot", nth: 3, of: 4 }, 5000);
+    stampMen([d], man("pull in the pot", 2, 4990), 5000, clock.tickHz, WAIT);
+    expect(stampOf(d), "the pull").toEqual(["pull in the pot", 2, 4990, 5000, undefined]);
+  });
 });
