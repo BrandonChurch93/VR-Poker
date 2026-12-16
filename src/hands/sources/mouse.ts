@@ -248,7 +248,11 @@ const broughtToHead = (shape: Pick<ThingShape, "kind">): boolean => isBrought(sh
  * on empty space); taken out of it and thrown, the shop hears hands.peanut.<man> (tests/hands.mouse-peanut.test.ts).
  * NOT HERE, not measured by the mouse: a loose quarter (the roll is not cracked by the mouse yet).
  */
-export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut"];
+/** The blow of a held roll on the rail (struckOnRail, below): lifted `upM` in `upS`, down in `downTicks` gaining speed, its underside `overM` over the rail's top, back in `backS`; the roll at least `inM` inside the leather's two edges. */
+export const STRIKE = { upM: 0.09, upS: 0.15, downTicks: 8, overM: 0.001, backS: 0.15, inM: 0.012 } as const;
+/** The things that are struck on the rail by T. */
+export const STRUCK_KINDS: readonly string[] = ["quarters"];
+export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
@@ -1749,6 +1753,39 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (dist(from, S) > ARM_FULL_M - 1e-6 || dist(to, S) > ARM_FULL_M - 1e-6) return null;
     return { back: { p: tidy3(from), q: h.q, pinch: h.pinch, curl: h.curl }, step: tidy3(scale(way.d, way.v / hz)) };
   };
+  /**
+   * THE ROLL OF QUARTERS CRACKED ON THE RAIL (kit/13-SHOP.md, section 5: "Crack the paper roll on the table edge";
+   * the lead's B8591: "split the roll"). The shop hears a roll cracked when the table says a thing in the player's
+   * hand was struck on the rail (src/shop/hears.ts, strikesHeard; src/scenes/table/queries.ts, readStruck: its
+   * lowest point comes down to the rail's top no slower than 0.5 m/s). MEASURED before this, mouse and keys only:
+   * carried over the rail and lowered by the Down arrow from four notches up, the roll met the rail at 0.2 m/s
+   * (the carry eases in) and no row was written; T tipped it. So: the roll carried, held over the leather, T: the
+   * hand lifts it `upM`, brings it straight down until its underside is on the rail's top, gaining speed all the
+   * way, and lifts it back to where it was carried. Nothing is said to the table: the roll meets the rail by the
+   * table's own rule or does not. Both ends of the blow lie within the arm; past it, or over the felt, T tips as before.
+   */
+  const struckOnRail = (world: Readonly<World>, side: HandSide, h: Hand): boolean => {
+    if (h.mode !== "carry" || h.line.length > 0 || h.stroke || h.sendTo) return false;
+    const shape = held(world, h);
+    if (!shape || !STRUCK_KINDS.includes(shape.kind)) return false;
+    const layout = port.layout(world);
+    const from = Math.hypot(shape.p[0], shape.p[2]);
+    if (!(from > (layout.feltRadius ?? layout.tableRadius) + STRIKE.inM) || !(from < layout.tableRadius - STRIKE.inM)) return false;
+    const over = shape.p[1] - shape.halfHeight - (layout.feltY + (layout.railRise ?? 0)) - STRIKE.overM;
+    if (!(over >= 0) || over > STRIKE.upM) return false;
+    const now: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+    const up: HandPose = { ...now, p: tidy3([h.p[0], h.p[1] + STRIKE.upM, h.p[2]]) };
+    const down: HandPose = { ...now, p: tidy3([h.p[0], h.p[1] - over, h.p[2]]) };
+    const S = shoulderNow(side, c);
+    if (dist(up.p, S) > ARM_FULL_M - 1e-6 || dist(down.p, S) > ARM_FULL_M - 1e-6) return false;
+    h.mode = "reach";
+    play(h, [
+      { to: up, ticks: ticks(STRIKE.upS), ease: "both" },
+      { to: down, ticks: STRIKE.downTicks, ease: "in" },
+      { to: now, ticks: ticks(STRIKE.backS), ease: "out", then: "carry" as Mode },
+    ]);
+    return true;
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
@@ -2100,6 +2137,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (aimedHeld && isAimed(aimedHeld)) {
           // a thing that is aimed is squeezed, not tipped (AIM): in the hand that carries it, turned neither to him nor to the men
           if (h.mode === "carry" && TURNS[h.turn] === "down") h.squeeze = true;
+        } else if (h.holds !== null && struckOnRail(world, side, h)) {
+          // the roll of quarters over the rail: brought down on it (STRIKE), not tipped
         } else if (h.holds !== null && workedBy(aimedHeld)?.tips === false) {
           // a thing the shop works by the finger (WORKED_KINDS): the finger closes on it and it is not tipped
           if (h.mode === "carry") h.squeeze = true;
