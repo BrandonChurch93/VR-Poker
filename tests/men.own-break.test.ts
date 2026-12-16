@@ -183,10 +183,15 @@ for (const tier of ["rough", "film"] as const) it("Vince breaks his own roll int
         if (!visible) continue;
         const b = { id, center, turn };
         boxes.push(b);
-        if (t === exchange && i !== 0) {
+        if (t >= exchange && t < exchange + 4 && i !== 0) {
           const from = last.get(rollId)!;
           expect(Math.hypot(center.x - from.x, center.z - from.z), when).toBeLessThan(1e-8);
-          expect(center.y, when).toBeCloseTo(TABLE.feltY + (0.5 + i) * height, 7);
+          expect(center.y - height / 2, when).toBeCloseTo(TABLE.feltY + i * height, 7);
+          if (i === 1) {
+            const lying = boxes[0]!;
+            expect(center.y - lying.center.y, when).toBeCloseTo(height, 7);
+            expect(overlap(lying, { ...b, center: center.clone().setY(lying.center.y) }), when).toBe(true);
+          }
         }
         if (t >= take && t <= drop) {
           const on = stepsOnMove(list, o)!;
