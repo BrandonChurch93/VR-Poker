@@ -459,3 +459,10 @@
 - kit/notes/patches/owedfirst-on-lead-d436a9f3.patch (190 lines, sha256 651c98b98f02d74a): src/scenes/sal/puppet/owedfirst.ts (new), sal/puppet/system.ts (import + one condition at his business's start), tests/men.owedfirst.test.ts (new).
 - MEASURED on D d436a9f3b, 125 gag nights of 2,400 ticks, no body: as played 86 of 86 nights with a row the same starts with the rule on and off (1,365 starts, 94 takes), 0 businesses ahead of a price. With his business due every step: 2 begun ahead of a price with the rule off (puff his cigar, buy.short@1804 and use.clippers.newhair.sal@1272), 0 with it on; takes 93 off, 94 on; none later, 2 sooner (276 ticks at the most).
 - MEASURED trial copy, D + table one's 025ddaa5eae7 + this: men.owedfirst, table.pricebatch, table.fine, men.salfine, men.salballtake, sound.finetaken, shop.laststep, shop.buying-fair, shop.take pass; shop.wiring 2 of 5 red, the same 2 rows red on clean D.
+
+## 5:46 AM Dec 16: B8565 rehearsal branch begun
+- Branch scratch/whole-game-rehearsal-on-d, pushed at df7ad91d21e1. On D d436a9f3b6cb: merge 7bb58e5331 (table returns, clean) 880c9ec87; merge d0719bde13 (men returns; one conflict, src/scenes/sal/built/PLAYED.md, made again by the tool from the joined tree: 192 rows, 151 PLAYS, 13 UNKNOWN, 28 NONE; cigar.json and seconds.json unchanged) 919fa25d5; merge 025ddaa5ea (receipts, clean) 65faaca3f; the price guard patch df7ad91d2 (its import line set by hand beside BACK_MOST).
+- MEASURED: a whole fetch of origin wants a 1,080 MB pack and filled the disk to 0 MB; the part pack removed, single branches fetched instead; free 1,061 MB after. tsc exit 0 on df7ad91d2.
+- Checks run one at a time from /tmp/wt/j3 at df7ad91d21e1; logs /dev/shm/b8022/reh/.
+- Sal's exchange: men said yes to one line at the end of pose() calling sal/built/swapreach.ts; table one no objection. MEASURED swap-cards.1: right hold 203 to 260 mm from the fan's cards on steps 11 and 25. Nothing built yet.
+- A time I wrote wrongly: two mails at 5:40 AM said "5:46 AM (clock read)"; the clock had read 5:40.
