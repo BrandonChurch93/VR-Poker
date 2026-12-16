@@ -7,10 +7,9 @@
 // file holds at least as many performances of it as its row of the register asks for and the game draws them
 // (./built/played.ts); its flag call is gone too.
 //
-// Body clips with fewer than the requested performances stay flagged. Looks are not body clips:
+// All his frequent actions have three performances on each tier. Looks are not body clips:
 // the live layer drives eyes, head and shoulders from three independently timed alternatives
 // (faces/live.ts). The running puppet chooses them, including when he leans toward the player.
-import { standIn } from "../../core/parts";
 import type { Flags } from "../sal/puppet/character";
 
 const NOOP = (): void => {};
@@ -36,18 +35,14 @@ const BUILT: readonly string[] = [
   "play with his chain",
   "drum the rail",
   "eat a peanut",
+  "look at his cards",
+  "fold",
+  "ask for cards",
+  "pull in the pot",
+  "laugh",
+  "lean back",
+  "sip",
 ];
-
-/** The puppet's actions whose part is still a stand-in by its row's own words: the flag stays. */
-const ACTION: Record<string, () => string> = {
-  "look at his cards": () => standIn("vince.action.look-at-his-cards"), // 1 of 3 in the file
-  fold: () => standIn("vince.action.fold"), // 2 of 3
-  "ask for cards": () => standIn("vince.action.ask-for-cards"), // 2 of 3
-  "pull in the pot": () => standIn("vince.action.pull-in-the-pot"), // 1 of 3
-  laugh: () => standIn("vince.action.laugh"), // 1 of 3
-  "lean back": () => standIn("vince.action.lean-back"), // 1 of 3
-  sip: () => standIn("vince.action.sip"), // 2 of 3
-};
 // Asking for cards is also the swap: his discards go down and the new cards come up. The file's one clip of the swap is drawn
 // after his ask where his rest follows it (./built/played.ts, BOOK.thenOf; src/scenes/men/drawn.ts): no flag of its own.
 
@@ -66,7 +61,7 @@ export const VINCE_FLAGS: Flags = {
   acts: ACTS,
   // His built body and head are what the game loads: no shape of his is flagged.
   shapes: NOOP,
-  action: (name) => void ACTION[name]?.(),
+  action: NOOP,
   look: NOOP,
   // His tell is built: his body draws its performance inside his rest when the word shows (./built/played.ts,
   // BOOK.tell; src/scenes/men/drawn.ts). No flag.
@@ -74,4 +69,4 @@ export const VINCE_FLAGS: Flags = {
 };
 
 /** The names of the action table that have a part of his, built or still flagged. */
-export const VINCE_FLAGGED: readonly string[] = [...BUILT, ...Object.keys(ACTION).filter((name) => !BUILT.includes(name))];
+export const VINCE_FLAGGED: readonly string[] = BUILT;

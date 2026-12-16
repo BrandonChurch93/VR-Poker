@@ -10,6 +10,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import type { ShowcaseConfig, Tier } from "../../../core/config";
 import type { Body } from "../../../faces/body";
 import { TABLE } from "../../table/layout";
+import seconds from "../built/seconds.json";
 
 export interface VincePropState {
   showCards: boolean;
@@ -45,8 +46,10 @@ export const CARD_ACTIONS = new Set<string>([
 /** Actions where Vince lifts his whiskey rocks glass with his right hand. */
 export const SIP_ACTIONS = new Set<string>(["vince.action.sip"]);
 
-/** Step window [firstLiftedStep, lastLiftedStep] inside sip clips where the glass is held in hand_R. */
-export const SIP_HOLD_STEPS = { start: 6, end: 29 } as const;
+/** On the bench as at the table, he only has the glass after closing his fingers and before setting it down. */
+const sips: Readonly<Record<string, { grab: number; back: number }>> = seconds.sips;
+const firstSip = seconds.sips["vince.action.sip.1"];
+export const SIP_HOLD_STEPS = { start: firstSip.grab + 1, end: firstSip.back - 1 } as const;
 
 /**
  * The step of each fold from which the fan is out of his hand (the lead's ruling B792 (2), Dec 5, 2026): the
@@ -56,7 +59,9 @@ export const SIP_HOLD_STEPS = { start: 6, end: 29 } as const;
  * laid it down with the hand 276 mm from the row, on its way home. tests/men.fold.test.ts holds a row for
  * every fold the file has.
  */
-export const FOLD_DOWN_STEP: Readonly<Record<string, number>> = { "vince.action.fold.1": 9, "vince.action.fold.2": 15 };
+export const FOLD_DOWN_STEP: Readonly<Record<string, number>> = {
+  "vince.action.fold.1": 9, "vince.action.fold.2": 15, "vince.action.fold.3": 9,
+};
 /** A fold with no row above: as it was before B792. */
 const FOLD_DOWN_STEP_OTHER = 18;
 
@@ -74,9 +79,9 @@ export const propStateFor = (
   holdingCards = true,
 ): VincePropState => {
   const part = stripVariant(actionName);
-  const isSip = SIP_ACTIONS.has(part);
+  const sip = sips[actionName];
   const glassMode: "table" | "hand" =
-    isSip && step >= SIP_HOLD_STEPS.start && step <= SIP_HOLD_STEPS.end ? "hand" : "table";
+    sip && step > sip.grab && step < sip.back ? "hand" : "table";
 
   let showCards = holdingCards;
   if (part === "vince.action.stand-up" || part === "vince.action.top-up-his-money") {

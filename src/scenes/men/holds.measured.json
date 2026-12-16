@@ -1,9 +1,9 @@
 {
   "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the files named in `files` (sha256): what the table's one glass does in each man's right hand by the rows of his glass.json, carried as the table carries Sal's (`salSipGlassPose`: rigidly from its rest by the hold's turn and move since `grab`). Distances in mm, with breath (tick = step x 4). A pad: the skin's points that the last bone of a finger carries most of; its distance is from the wall of the glass's solid (radius 39 mm, 85 mm tall), under 0 inside it. The bar (B621): the nearest pad 0 to 3 mm from the wall and the hand nowhere more than 1 mm inside.",
   "files": {
-    "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+    "vince-body.rough.glb": "968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd",
     "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
-    "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+    "vince-body.film.glb": "61eb41df97b45f790b5b9bff88ea70a9288e5a5c07bcb204dbf1a563de1bd5b7",
     "vince-head.film.glb": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
     "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
     "donnie-head.rough.glb": "58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1",
@@ -13,9 +13,9 @@
   "fans": {
     "Vince": {
       "rough": {
-        "performances": 33,
-        "heldSteps": 736,
-        "downSteps": 68,
+        "performances": 44,
+        "heldSteps": 1016,
+        "downSteps": 76,
         "at": {
           "name": "vince.action.idle-at-the-table.1",
           "step": 0
@@ -28,26 +28,26 @@
           "little": 102.7
         },
         "nearestPadLeastMm": 59.3,
-        "nearestPadMostMm": 100.2,
-        "handDeepestMm": 3.4,
+        "nearestPadMostMm": 102,
+        "handDeepestMm": 0.1,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "vince.action.show-his-cards.1",
-          "step": 3,
-          "nearestPadMm": 79.4,
-          "handDeepestMm": 3.4
+          "name": "vince.action.look-at-his-cards.2",
+          "step": 7,
+          "nearestPadMm": 76.6,
+          "handDeepestMm": 0.1
         },
         "farthest": {
-          "name": "vince.action.fold.1",
-          "step": 7,
-          "nearestPadMm": 100.2,
-          "handDeepestMm": 4.8
+          "name": "vince.action.show-his-cards.1",
+          "step": 12,
+          "nearestPadMm": 102,
+          "handDeepestMm": 4.6
         }
       },
       "film": {
-        "performances": 33,
-        "heldSteps": 736,
-        "downSteps": 68,
+        "performances": 44,
+        "heldSteps": 1016,
+        "downSteps": 76,
         "at": {
           "name": "vince.action.idle-at-the-table.1",
           "step": 0
@@ -59,21 +59,21 @@
           "ring": 87.8,
           "little": 102.8
         },
-        "nearestPadLeastMm": 57.8,
-        "nearestPadMostMm": 93.5,
-        "handDeepestMm": 3.4,
+        "nearestPadLeastMm": 55.5,
+        "nearestPadMostMm": 93.8,
+        "handDeepestMm": 0,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "vince.action.show-his-cards.1",
-          "step": 3,
-          "nearestPadMm": 74.9,
-          "handDeepestMm": 3.4
+          "name": "vince.action.look-at-his-cards.2",
+          "step": 7,
+          "nearestPadMm": 68.3,
+          "handDeepestMm": 0
         },
         "farthest": {
-          "name": "vince.action.fold.1",
-          "step": 7,
-          "nearestPadMm": 93.5,
-          "handDeepestMm": 4.8
+          "name": "vince.action.show-his-cards.1",
+          "step": 12,
+          "nearestPadMm": 93.8,
+          "handDeepestMm": 4.6
         }
       }
     },
@@ -245,6 +245,56 @@
         "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
         "liftMostMm": 450.3
+      },
+      "vince.action.sip.3": {
+        "grab": 12,
+        "back": 39,
+        "steps": 51,
+        "backFromGrabMm": 0,
+        "backFromGrabDeg": 0,
+        "carriedFromRestAtGrabMm": 0,
+        "carriedFromRestAtBackMm": 0,
+        "holdToGlassMiddleAtGrabMm": 59.7,
+        "holdToGlassAxisAtGrabMm": 54.9,
+        "padsAtGrabMm": {
+          "thumb": 5.4,
+          "index": 10.9,
+          "middle": 3,
+          "ring": 1.3,
+          "little": 14.1
+        },
+        "nearestPadLeastMm": 1.3,
+        "nearestPadMostMm": 1.3,
+        "handDeepestMm": -0.5,
+        "handDeepestPointMm": 1.3,
+        "handDeepestWhere": {
+          "step": 19,
+          "vertices": [
+            4270,
+            4272,
+            4273
+          ],
+          "bones": [
+            "thumb_3_R",
+            "thumb_3_R",
+            "hand_R"
+          ],
+          "aboveMiddleMm": 45.1
+        },
+        "handPointsRead": 722,
+        "handTrianglesRead": 994,
+        "heldStepsInBar": 26,
+        "heldStepsInBarByPoints": 26,
+        "heldSteps": 26,
+        "rimToLipsLeastMm": 1,
+        "rimToLipsStep": 23,
+        "rimThroughLipsMostMm": -4.6,
+        "rimThroughLipsStep": 23,
+        "rimToLipsSignedMm": 1,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
+        "tiltMostStep": 23,
+        "liftMostMm": 450.3
       }
     },
     "film": {
@@ -298,6 +348,52 @@
         "grab": 12,
         "back": 39,
         "steps": 54,
+        "backFromGrabMm": 0,
+        "backFromGrabDeg": 0,
+        "carriedFromRestAtGrabMm": 0,
+        "carriedFromRestAtBackMm": 0,
+        "holdToGlassMiddleAtGrabMm": 59.7,
+        "holdToGlassAxisAtGrabMm": 54.9,
+        "padsAtGrabMm": {
+          "thumb": 5.4,
+          "index": 10.3,
+          "middle": 3,
+          "ring": 1.3,
+          "little": 14
+        },
+        "nearestPadLeastMm": 1.3,
+        "nearestPadMostMm": 1.3,
+        "handDeepestMm": 1.3,
+        "handDeepestPointMm": 1.3,
+        "handDeepestWhere": {
+          "step": 21,
+          "vertices": [
+            1758
+          ],
+          "bones": [
+            "ring_3_R"
+          ],
+          "aboveMiddleMm": 4.8
+        },
+        "handPointsRead": 1264,
+        "handTrianglesRead": 1780,
+        "heldStepsInBar": 26,
+        "heldStepsInBarByPoints": 26,
+        "heldSteps": 26,
+        "rimToLipsLeastMm": 0.5,
+        "rimToLipsStep": 23,
+        "rimThroughLipsMostMm": -5.6,
+        "rimThroughLipsStep": 23,
+        "rimToLipsSignedMm": 0.5,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
+        "tiltMostStep": 23,
+        "liftMostMm": 451.4
+      },
+      "vince.action.sip.3": {
+        "grab": 12,
+        "back": 39,
+        "steps": 51,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,

@@ -34,7 +34,18 @@
     "vince.action.his-tell.1": 21,
     "vince.action.stand-up.1": 20,
     "vince.act.C6.21.1": 25,
-    "vince.act.E1.06.1": 14
+    "vince.act.E1.06.1": 14,
+    "vince.action.look-at-his-cards.2": 20,
+    "vince.action.look-at-his-cards.3": 20,
+    "vince.action.fold.3": 17,
+    "vince.action.ask-for-cards.3": 24,
+    "vince.action.pull-in-the-pot.2": 26,
+    "vince.action.pull-in-the-pot.3": 26,
+    "vince.action.sip.3": 51,
+    "vince.action.laugh.2": 28,
+    "vince.action.laugh.3": 28,
+    "vince.action.lean-back.2": 24,
+    "vince.action.lean-back.3": 24
   },
   "sips": {
     "vince.action.sip.1": {
@@ -48,6 +59,13 @@
       "grab": 12,
       "back": 39,
       "steps": 54,
+      "top": 23,
+      "lowers": 28
+    },
+    "vince.action.sip.3": {
+      "grab": 12,
+      "back": 39,
+      "steps": 51,
       "top": 23,
       "lowers": 28
     }

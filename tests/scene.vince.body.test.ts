@@ -1,5 +1,5 @@
 // TESTS FOR VINCE'S PHASE 4 BUILT BODY, SKELETON, SEATED/TABLE ACTIONS, AND CLAY STAND-IN HEAD SOCKET.
-// Verifies GLB budgets, outward watertight winding, 33 STEP animations, headMount + stand-in head preservation,
+// Verifies GLB budgets, outward watertight winding, 44 STEP animations, headMount + stand-in head preservation,
 // material mapping (wear.ts), action parity (played.ts vs parts.ts), determinism, disposal, fallback loading,
 // and M186 ceiling-fan tassel clearances.
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -21,9 +21,8 @@ import { frameOf } from "../src/scenes/sal/puppet/pose";
 import { SEATS } from "../src/scenes/table/layout";
 import { materialNumbers } from "../src/world/look";
 
-const FILM_GLB = "out/work/vince/vince-body.film.glb";
-const ROUGH_GLB = "out/work/vince/vince-body.rough.glb";
-const HAS_GLBS = existsSync(FILM_GLB) && existsSync(ROUGH_GLB);
+const FILM_GLB = "public/assets/men/vince-body.film.glb";
+const ROUGH_GLB = "public/assets/men/vince-body.rough.glb";
 
 const parseGlb = async (path: string) => {
   const buf = readFileSync(path);
@@ -152,8 +151,7 @@ describe("vince built body: played.ts parity with src/scenes/vince/parts.ts", ()
 
 describe("vince built body: the puppet's number of an action against the file's clips (the lead's ruling B520 (1))", () => {
   const SHIPPED = ["public/assets/men/vince-body.rough.glb", "public/assets/men/vince-body.film.glb"] as const;
-  /** The nine the joiner's measure found held at the home pose (kit/notes/whole_game_join.md on agent/whole-game, 11bd7dc8). */
-  const NINE = ["sip", "look at his cards", "lean back", "ask for cards", "show his cards", "fold", "knock", "laugh", "pull in the pot"] as const;
+  const THREE_TAKES = ["sip", "look at his cards", "lean back", "ask for cards", "fold", "laugh", "pull in the pot"] as const;
 
   it.each(SHIPPED)("%s: the puppet's k of an action draws the file's clip ((k - 1) mod n) + 1, and none of his actions is left at the home pose", (file) => {
     const names = new Set((glbJson(file).animations ?? []).map((a) => a.name));
@@ -173,10 +171,15 @@ describe("vince built body: the puppet's number of an action against the file's 
       }
       if (variants > n) drawn.push(action);
     }
-    // The nine are the ones the puppet has more of than the file, and each is drawn now.
-    for (const action of NINE) expect(drawn, action).toContain(action);
-    // The clips go round: the puppet's third sip is the file's first, its second the file's second.
-    expect(playedFor("sip", 2, names).name).toBe("vince.action.sip.1");
+    // Only the show and knock still wrap. Each new member of the seven threes plays on its own turn.
+    expect(drawn.sort()).toEqual(["knock", "show his cards"]);
+    for (const action of THREE_TAKES) {
+      expect(countOf(PART_OF[action]!, names), action).toBe(3);
+      expect(ACTIONS[action]!.variants, action).toBe(3);
+      expect(new Set([0, 1, 2].map((v) => playedFor(action, v, names).name)).size, action).toBe(3);
+    }
+    expect(playedFor("sip", 2, names).name).toBe("vince.action.sip.3");
+    expect(playedFor("sip", 3, names).name).toBe("vince.action.sip.1");
     expect(playedFor("sip", 1, names).name).toBe("vince.action.sip.2");
   });
 });
@@ -198,8 +201,8 @@ describe("vince built body: M186 standing height and ceiling fan tassel clearanc
   });
 });
 
-describe.skipIf(!HAS_GLBS)("vince built body: GLB budgets, structure, winding, actions, determinism & disposal", () => {
-  it("both film and rough GLBs meet budgets, have all 33 STEP anims, headMount + standinHead (no finished face morphs), and full material coverage", () => {
+describe("vince built body: GLB budgets, structure, winding, actions, determinism & disposal", () => {
+  it("both film and rough GLBs meet budgets, have all 44 STEP anims, headMount + standinHead (no finished face morphs), and full material coverage", () => {
     const maxBytes = config.budgets.site.largestFileMb * 1024 * 1024;
 
     for (const [label, path] of [
@@ -242,7 +245,7 @@ describe.skipIf(!HAS_GLBS)("vince built body: GLB budgets, structure, winding, a
       expect(nodeNames.has(STANDIN_HEAD_NAME), `${label} ${STANDIN_HEAD_NAME}`).toBe(true);
 
       const anims = gltf.animations ?? [];
-      expect(anims.length, `${label} animation count`).toBe(33);
+      expect(anims.length, `${label} animation count`).toBe(44);
       for (const a of anims) {
         for (const s of a.samplers ?? []) {
           expect(s.interpolation, `${label} ${a.name} interpolation`).toBe("STEP");
@@ -256,13 +259,13 @@ describe.skipIf(!HAS_GLBS)("vince built body: GLB budgets, structure, winding, a
     }
   });
 
-  it("joins film GLB, swaps world materials cleanly, seats at SEATS.Vince, solves all 33 actions deterministically, and disposes cleanly", async () => {
+  it("joins film GLB, swaps world materials cleanly, seats at SEATS.Vince, solves all 44 actions deterministically, and disposes cleanly", async () => {
     const gltf = await parseGlb(FILM_GLB);
     const man = joinVince({ config, body: gltf.scene, animations: gltf.animations });
 
     expect(man.body.mount.name).toBe("vince_head_mount");
     expect(man.standinHead.name).toBe(STANDIN_HEAD_NAME);
-    expect(man.names.size).toBe(33);
+    expect(man.names.size).toBe(44);
 
     // Wear world materials (using fake material factory to avoid WebGL context in Node)
     const wear = wearWorld(man.root, "film", (name) => new THREE.MeshStandardMaterial({ name: `test.${name}` }));
@@ -286,7 +289,8 @@ describe.skipIf(!HAS_GLBS)("vince built body: GLB budgets, structure, winding, a
     for (const [name, clip] of man.clips) {
       const mid = Math.floor(clip.steps / 2);
       const shown = man.drawAt(world, 60, { play: { name, step: mid } });
-      expect(shown.order).toEqual(["action", "breath", "props"]);
+      // A clip that needs its palm lifted clear of the rail is solved after the breath and before attaching its prop.
+      expect(shown.order.join(" ")).toMatch(/^action breath( guard)? props$/);
       for (const b of man.bones) {
         expect(Number.isFinite(b.position.x) && Number.isFinite(b.quaternion.w), `${name} ${b.name}`).toBe(true);
       }

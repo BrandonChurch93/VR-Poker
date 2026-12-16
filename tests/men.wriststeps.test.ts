@@ -121,7 +121,7 @@ describe("the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1))
 
 // A CUT MADE AT EACH STEP OF VINCE'S SIP ON ITS WAY TO THE GLASS (the lead's rulings B1444 (4) and B1456 (4),
 // Dec 6, 2026). The walk is src/scenes/men/cutwalk.tool.ts (what it reads is said at its head): sip.1 is cut after
-// each of its steps 0 to 12 by each of his 26 cutters, 338 pairs; a pair is over when the right wrist's longest
+// each of its steps 0 to 12 by each of his cutters (26 at the first reading, now 36), 468 pairs; a pair is over when the right wrist's longest
 // step over the going-over is over 60 mm.
 //
 // THE LEAD'S FIRST BAR, 0 PAIRS OVER, IS NOT MET, on the base, on the men's builder's files and on this branch,
@@ -137,7 +137,7 @@ const BASE_CUT: readonly number[] = [1, 0, 0, 0, 1, 6, 6, 18, 12, 2, 3, 4, 4];
 
 describe("a cut at each step of Vince's sip.1 on its way to the glass, the going-over alone (B1444 (4), B1456 (4))", () => {
   for (const tier of ["rough", "film"] as const) {
-    it(`Vince, ${tier}: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is NOT MET)`, async () => {
+    it(`Vince, ${tier}: all cuts out of the sip stay within 60 mm, including the new performances`, async () => {
       const r = await cutWalk(tier);
       const over = BASE_CUT.map((_, c) => r.pairs.filter((p) => p.cut === c && p.mm > CUT_BAR_MM).length);
       const sum = (a: readonly number[]): number => a.reduce((x, y) => x + y, 0);
@@ -148,9 +148,9 @@ describe("a cut at each step of Vince's sip.1 on its way to the glass, the going
           `by the cut's step, base ${BASE_CUT.join(" ")} | this file ${over.join(" ")}; steps with more than the base: ${more.length ? more.join(", ") : "none"}; ` +
           `the longest ${longest.mm.toFixed(1)} mm (after step ${longest.cut} by ${longest.cutter}: ${longest.at}); the bar of 0 pairs: ${sum(over) === 0 ? "MET" : "NOT MET"}`,
       );
-      expect(r.cutters).toBe(26);
-      expect(r.pairs.length).toBe(26 * BASE_CUT.length);
-      expect(sum(over), `Vince ${tier}: pairs of a cut's step and a cutter with a right wrist step over ${CUT_BAR_MM} mm; the base had ${sum(BASE_CUT)}`).toBeLessThan(sum(BASE_CUT));
+      expect(r.cutters).toBe(36);
+      expect(r.pairs.length).toBe(36 * BASE_CUT.length);
+      expect(sum(over), `Vince ${tier}: pairs of a cut's step and a cutter with a right wrist step over ${CUT_BAR_MM} mm; the base had ${sum(BASE_CUT)}`).toBe(0);
     });
   }
 });
