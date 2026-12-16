@@ -129,6 +129,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           override: (step, view, tries) => {
             if (pushed || tries > 0 || step.what !== "turn" || view.round !== "before_draw" || view.handNumber < 2 || view.toCallStacks !== 0) return undefined;
             pushed = true;
+            console.log(`AWARDRIDE BYHANDS: the player pushes ${view.betStacks} + ${Number(process.env.EXTRA ?? 3)} stacks on tick ${e.world.tick}, hand ${view.handNumber}`);
             return { do: "push_stacks", stacks: view.betStacks + Number(process.env.EXTRA ?? 3) };
           },
         }),
@@ -144,6 +145,13 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const rows = new Map<string, Row>();
     const landsOn = new Map<string, { has: boolean; own: boolean }>();
     let pileOrder: { ticks: number; through: string[]; turned: string[] } = { ticks: 0, through: [], turned: [] };
+    // A ROLL BROKEN (the lead's B8678: "stacks ... returning to their ... piles"): the player's roll goes to the
+    // dealer and its worth comes from him in stacks, to the pot and to the player's piles (money.ts `breakRoll`,
+    // `bringStacks`), with no stamp of a hand. Each piece: the dealer's nearest hand bone to it on the first tick
+    // it is in the air, and the nearest on its whole way.
+    const dealerMan = config.game.dealer as Man;
+    const broke: { tick: number; pieces: Map<string, { kind: string; spot: string; firstAir: number; firstMm: number; leastMm: number; rest: number; action: string }> }[] = [];
+    const knownIds = new Set<string>();
     const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3; to: Vec3; from: Vec3 }[]>();
     const v = new THREE.Vector3();
     const drew: Partial<Record<Man, number>> = {};
@@ -210,6 +218,27 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         said.push({ kind: h.kind, tick });
         if (h.kind === "pot_pushed" && scopeEnd < 0) pots.push({ tick, to: [...(h.to ?? [])], game: potBefore, stamped: 0, ids: [], bad: [], checked: false, nearMm: Infinity, farMm: 0 });
       }
+      if ((world.game.happenings as { kind: string }[]).some((h) => h.kind === "roll_broken")) broke.push({ tick, pieces: new Map() });
+      for (const b of broke) {
+        if (tick <= b.tick + 2) {
+          for (const t of list) {
+            if (!t || (t.kind !== "stack" && t.kind !== "roll") || !t.id.includes(".You.") || t.data.path !== true || typeof t.data.mvSeat === "string" || b.pieces.has(t.id)) continue;
+            if (knownIds.has(t.id) && !(t.kind === "roll" && t.data.spot === "gone")) continue;
+            b.pieces.set(t.id, { kind: t.kind, spot: String(t.data.spot), firstAir: -1, firstMm: NaN, leastMm: Infinity, rest: -1, action: "" });
+          }
+        }
+        for (const [id, r] of b.pieces) {
+          if (r.rest >= 0) continue;
+          const t = list.find((x) => x && x.id === id);
+          if (!t || t.data.path !== true || tick > b.tick + 400) { r.rest = tick; continue; }
+          if (t.where === "man") continue;
+          const d = drawnOnMove(world, t, shown);
+          const mm = nearBone(dealerMan, d ? d.p : t.p, shown).mm;
+          if (r.firstAir < 0) { r.firstAir = tick; r.firstMm = mm; r.action = String((world.men?.[dealerMan] as { action: string } | undefined)?.action); }
+          r.leastMm = Math.min(r.leastMm, mm);
+        }
+      }
+      for (const t of list) if (t) knownIds.add(t.id);
       if (view) {
         const now: Record<string, number> = { You: view.seats.You.stacks, Sal: view.seats.Sal.stacks, Vince: view.seats.Vince.stacks, Donnie: view.seats.Donnie.stacks, "the pot": view.potStacks };
         const table: Record<string, number> = { "the pot": worthOf(potOf(world.things)) };
@@ -521,6 +550,14 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const notWhole = returned.map((r) => ({ r, lacks: lacks(r) })).filter((x) => x.lacks.length > 0);
     console.log(`AWARDRIDE WHOLE: stacks that came back ${returned.length}; with a real grip and release ${returned.length - notWhole.length}; not whole ${notWhole.length}`);
     for (const x of notWhole.slice(0, SAY)) console.log(`AWARDRIDE NOT WHOLE ${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`);
+    const noHand: string[] = [];
+    for (const b of broke) {
+      const say = [...b.pieces].map(([id, r]) => `${id.replace("stack.", "").replace("roll.", "roll ")} (${r.kind === "roll" ? "to the dealer" : r.spot === "pot" ? "to the pot" : "to his pile"}) in the air +${r.firstAir - b.tick} while he is in "${r.action}", his nearest bone ${r.firstMm.toFixed(0)} mm, on its whole way ${r.leastMm.toFixed(0)} mm at the least`);
+      console.log(`AWARDRIDE ROLL BROKEN tick ${b.tick}: ${b.pieces.size} pieces with no stamp of a hand: ${say.join("; ")}`);
+      for (const [id, r] of b.pieces) if (!(r.leastMm <= 60)) noHand.push(`${id} of the roll broken on ${b.tick}: ${r.leastMm.toFixed(0)} mm`);
+    }
+    console.log(`AWARDRIDE ROLLS BROKEN: ${broke.length}; pieces that go with no bone of the dealer's hand within 60 mm of them on their way ${noHand.length}`);
+    expect.soft(noHand, "pieces of a broken roll that go with no bone of the dealer's hand within 60 mm on their way").toEqual([]);
     expect.soft(pileOrder.through, "stacks of one pile that come back drawn through one another").toEqual([]);
     expect.soft(pileOrder.turned, "stacks of one pile that come back turned over where they come to lie").toEqual([]);
     expect.soft(pileOrder.ticks, "ticks a stack that comes back is drawn in another of its return").toBe(0);
