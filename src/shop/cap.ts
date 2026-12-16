@@ -68,6 +68,46 @@ export const SHOP_CAP = {
   floorOrders: 3,
 } as const;
 
+/**
+ * NO SECOND BOWL BY THE FLOOR WHILE ONE STANDS ON THE FELT (the lead's B9035, B9051 and B9062, Dec 16, 2026). A
+ * bowl of peanuts is eaten from where it stands on the felt (src/scenes/table/peanut.ts); by the floor the player
+ * takes the bowl, not a peanut. For an order of this set, while a BOUGHT thing of its own kind stands on the felt
+ * (`feltOnlyHolds`) and the table's choice of a place is the floor, the order waits as an order waits for the
+ * cap's room and is not served: no price is asked. If every such bowl has peanuts in it, no hand of Sal's makes
+ * room: the order is refused on the tick its turn comes and leaves as the guard has an order leave, TABLE'S FULL
+ * on its plate, nothing taken, and the next order is asked on that same tick (B9087: no order waits behind it).
+ * If one of them is EMPTY (`feltOnlySpent`) the order waits, that bowl is Sal's to take off by the take-off's
+ * own rules (engine.ts), and it comes once the bowl is off; a bowl with peanuts in it is never taken off for it.
+ * An order paid for is never held by this rule.
+ *
+ * NO BOWL BY THE FLOOR AT ALL (the lead's B9140, Dec 16, 2026: "an honest unpaid no-room refusal only where
+ * nothing valid can be delivered on the table under existing rules"). With NO bought bowl on the felt and the
+ * table's choice the floor, the order is refused the same way: on the tick its turn comes, TABLE'S FULL, nothing
+ * asked, the next order asked on that tick. MEASURED before (61dca319, night.first seed 1987): a lighter bought
+ * first rests at (0.23, 0.13), 3 of the bowl's 6 listed places lie within 2 cm of it and the room's own keys,
+ * whiskey bottle and ashtray cover the other 3, no other point inside the reach line is clear (a 1 cm grid, 0
+ * of 2,831), and the bowl was paid for and came by the floor at (0.352, 0.025, 0.860), where the player takes
+ * the bowl and not a peanut. No place is changed for it: the lighter lies where it lay.
+ */
+export const SHOP_FELT_ONLY: ReadonlySet<string> = new Set(["peanuts"]);
+
+/** A bought thing of this kind stands on the felt: in no hand, with no man, not on its way. Nothing is written. */
+export const feltOnlyHolds = (list: readonly (CapThing & { readonly kind?: string })[] | null | undefined, kind: string | undefined): boolean => {
+  if (!Array.isArray(list) || kind === undefined) return false;
+  for (const t of list) {
+    if (!t || typeof t !== "object" || t.kind !== kind || t.where !== "table" || !t.data || typeof t.data !== "object") continue;
+    if (typeof t.data.bought !== "string" || t.data.path === true || (t.heldBy !== null && t.heldBy !== undefined)) continue;
+    return true;
+  }
+  return false;
+};
+
+/**
+ * The bowl is empty: the last peanut is out of it (the table's `data.peanutsLeft`, exactly 0; a bowl nobody has
+ * taken from holds no such number and is full: STATED by the bowl's builder, Dec 16, 2026).
+ */
+export const feltOnlySpent = (t: CapThing | null | undefined): boolean => !!t && !!t.data && typeof t.data === "object" && t.data.peanutsLeft === 0;
+
 /** What the rule reads of a thing: the table's own row. */
 export interface CapThing {
   readonly id: string;

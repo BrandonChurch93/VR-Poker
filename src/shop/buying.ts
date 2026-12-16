@@ -172,7 +172,12 @@ export interface ServeStepOutput {
 
 /** Asked before Sal's reach for an order begins: what goes first, or that the order waits (src/shop/cap.ts; B851, 1). */
 /** `headHoldsNothing` true: asked for a paid order past the guard's limit; the head's view holds no order back. */
-export type ServeCap = (itemId: ShopItemId, headHoldsNothing?: boolean) => { readonly go: readonly string[]; readonly waits: boolean; readonly floor?: boolean };
+/**
+ * `paid` true: the order is paid for; the bowl's wait (src/shop/cap.ts, SHOP_FELT_ONLY) is not asked of it.
+ * `refuses` (with `waits`): no room can be made for it by any hand of Sal's: an order not paid for leaves on this
+ * tick as the guard has it leave (TABLE'S FULL, nothing taken), and the next is asked (B9087).
+ */
+export type ServeCap = (itemId: ShopItemId, headHoldsNothing?: boolean, paid?: boolean) => { readonly go: readonly string[]; readonly waits: boolean; readonly floor?: boolean; readonly refuses?: boolean };
 
 export const REACH_UNDER_SECONDS = config.shop.reachUnderSeconds;
 export const SLIDE_ACROSS_SECONDS = config.shop.slideAcrossSeconds;
@@ -444,7 +449,7 @@ export const settleTakingPayment = (
       // again here; if on this tick it lets nothing go (the head turned back as the money was taken), the order
       // is `waiting`, paid, Sal in his rest, and its reach begins when room is made.
       taking.paid = true;
-      const call = cap ? cap(taking.itemId) : { go: [], waits: false };
+      const call = cap ? cap(taking.itemId, false, true) : { go: [], waits: false };
       taking.phaseSinceTick = safeTick;
       if (call.waits) {
         taking.phase = "waiting";
@@ -577,9 +582,10 @@ export const stepServeQueue = (
       // on the tick the reach begins, not before: an order he cannot pay for when its wait ends is dropped as
       // any such order is (`buy.short`), and sends nothing away (B870, 2).
       // The guard (B907, 2a): an order paid for and held past the limit comes with the head where it is.
-      const call = cap ? cap(next.itemId, next.paid && next.phase === "waiting" && pastLimit(next)) : { go: [], waits: false };
+      const call: ReturnType<ServeCap> = cap ? cap(next.itemId, next.paid && next.phase === "waiting" && pastLimit(next), next.paid) : { go: [], waits: false };
       if (call.waits) {
-        if (!next.paid && pastLimit(next)) {
+        // `refuses` (B9087): a second bowl with a full one on the felt leaves now, not at the limit: no order waits behind it.
+        if (!next.paid && (pastLimit(next) || call.refuses === true)) {
           // The guard: not paid for, no room, the limit past. It leaves; nothing is taken; the next is asked.
           buying.queue.splice(nextIdx, 1);
           full.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });

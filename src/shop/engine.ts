@@ -10,7 +10,7 @@ import { orderChoice } from "../scenes/table/bought";
 import { BOUGHT } from "../scenes/table/kinds";
 import { placeOf } from "../sound/places";
 import { TUNING } from "../sound/tuning";
-import { capCallWhy, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingOrders } from "./cap";
+import { capCallWhy, feltOnlyHolds, feltOnlySpent, SHOP_FELT_ONLY, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingOrders } from "./cap";
 import { createTakeOffState, stepTakeOff, TAKE_OFF, type MayTakeOff, type TakeOffState, type TakeOffStep } from "./takeoff";
 import { plateOf, type ShopPlate } from "./plate";
 import type { HeardNoise } from "./hears";
@@ -344,11 +344,11 @@ export class ShopEngine {
    * The cap (src/shop/cap.ts, B813), asked before Sal's reach for an order begins (B851, 1): the orders to
    * go first, or that it waits. With no room read yet nothing stands, so nothing goes and nothing waits.
    */
-  private readonly capOf: ServeCap = (itemId, headHoldsNothing = false) => this.capOn(this.roomThings, itemId, headHoldsNothing);
+  private readonly capOf: ServeCap = (itemId, headHoldsNothing = false, paid = false) => this.capOn(this.roomThings, itemId, headHoldsNothing, paid);
   /** The cap's answer on a list: the room's, or the room's less some things (the take-off asks what its things gone would leave). */
-  private capOn(list: readonly Thing[] | null, itemId: ShopItemId, headHoldsNothing = false): ReturnType<ServeCap> {
+  private capOn(list: readonly Thing[] | null, itemId: ShopItemId, headHoldsNothing = false, paid = false): ReturnType<ServeCap> {
     if (!list) return { go: [], waits: false };
-    return capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, (gone) => {
+    const comesByFloor = (gone: readonly string[]): boolean => {
       // The table's choice is a search of the floor: asked again only when a thing has moved, come or gone.
       let sum = 0;
       let count = 0;
@@ -367,7 +367,20 @@ export class ShopEngine {
       if (this.capAsked.size >= 32) this.capAsked.clear();
       this.capAsked.set(key, byFloor);
       return byFloor;
-    });
+    };
+    const call = capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, comesByFloor);
+    // No bowl by the floor (cap.ts, SHOP_FELT_ONLY; B9051, B9062, B9087, B9140): the cap has room, the order
+    // is not paid for and the table has no place for it on the felt. With no bought thing of its kind on the
+    // felt, or none of them empty, no hand of Sal's makes room, and it is refused on this tick, nothing asked.
+    // With an EMPTY one among them it waits (the take-off may take that one).
+    if (call.waits || paid || !SHOP_FELT_ONLY.has(itemId) || !comesByFloor(call.go)) return call;
+    const kind = BOUGHT[itemId]?.kind;
+    if (!feltOnlyHolds(list, kind)) return { go: [], waits: true, refuses: true };
+    const spent = list.filter((t) => !!t && t.kind === kind && t.where === "table" && typeof t.data?.bought === "string" && feltOnlySpent(t));
+    if (spent.length === 0) return { go: [], waits: true, refuses: true };
+    // With the empty ones gone: does one with peanuts in it still stand, the place still the floor?
+    const stillHeld = feltOnlyHolds(list.filter((t) => !spent.includes(t)), kind) && comesByFloor([...call.go, ...spent.map((t) => t.data!.bought as string)]);
+    return { go: [], waits: true, refuses: stillHeld };
   }
   private readonly capAsked = new Map<string, boolean>();
   /**
@@ -1685,20 +1698,24 @@ export class ShopEngine {
     const running = this.takeOff.field;
     // The cap is asked only on a tick a thing could be named: the order has waited and nothing else stops it.
     const asks = !running && this.mayTakeOff !== null && next !== null && next.phase === "waiting" && this.tick - next.phaseSinceTick >= TAKE_OFF.waitTicks;
+    // The wait is the bowl's and not the cap's: asked only of an order of SHOP_FELT_ONLY that waits.
+    const bowlWaits = next !== null && !next.paid && next.phase === "waiting" && SHOP_FELT_ONLY.has(next.itemId) && this.capOf(next.itemId).refuses !== undefined;
     const did = stepTakeOff<Thing>(this.takeOff, {
       tick: this.tick,
       first: next ? { orderId: next.orderId, orderedAtTick: next.orderedAtTick, behindTicks: next.behindTicks, waiting: next.phase === "waiting", waitingSinceTick: next.phaseSinceTick } : null,
-      cap: asks && next ? this.capOf(next.itemId) : { waits: false },
-      capWithout: (gone) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => !gone.includes(t)), next.itemId) : { waits: false }),
+      cap: asks && next ? this.capOf(next.itemId, false, next.paid) : { waits: false },
+      capWithout: (gone) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => !gone.includes(t)), next.itemId, false, next.paid) : { waits: false }),
       serveRuns: q.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding"),
       covered: next === null || next.paid || nonPotDollars(this.spendable(), this.config) - Math.max(0, gate.anteOwedDollars ?? 0) >= next.paidDollars,
       coveredButForAnte: next !== null && !next.paid && nonPotDollars(this.spendable(), this.config) >= next.paidDollars,
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.nightOver,
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),
       list: this.roomThings,
-      mayTakeOff: this.mayTakeOff,
+      // An order that waits for the bowl on the felt and not for the cap (`bowlWaits`, B9062): only an EMPTY
+      // bought bowl may go for it; a bowl with peanuts in it is not replaced by Sal's hand.
+      mayTakeOff: bowlWaits && this.mayTakeOff !== null ? ((mayTakeOff, kind) => (list: readonly Thing[], thing: Thing) => thing.kind === kind && feltOnlySpent(thing) && mayTakeOff(list, thing))(this.mayTakeOff, BOUGHT[next.itemId]?.kind) : this.mayTakeOff,
       // B1470 (2a): asked only while a thing is named for this order and Sal has not touched it.
-      roomWithoutIt: running !== null && next !== null && next.orderId === this.takeOff.forOrder && this.tick - running.since < TAKE_OFF.touchTicks && !this.capOf(next.itemId).waits,
+      roomWithoutIt: running !== null && next !== null && next.orderId === this.takeOff.forOrder && this.tick - running.since < TAKE_OFF.touchTicks && !this.capOf(next.itemId, false, next.paid).waits,
     });
     // The price before the room (takeoff.ts, "price"): said to the serve's step of this tick, not logged.
     this.priceBeforeRoomFor = did === "price" && next ? next.orderId : null;
