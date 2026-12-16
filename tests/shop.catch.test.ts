@@ -16,7 +16,7 @@ import type { Inputs, InputSource, Thing, Vec3, World } from "../src/core/world"
 import { rot } from "../src/hands/math";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
-import { askCatch, CATCH, DARTBOARD, STICK, inBull, newStickMemory, placeStuckInList, sticksStep, stuckDartsOf, vinceThrowPose, type StuckDart } from "../src/shop/stuck";
+import { askCatch, CATCH, DARTBOARD, STICK, dartsHeldOf, inBull, newStickMemory, placeDartsHeldInList, placeStuckInList, sticksStep, stuckDartsOf, vinceThrowPose, type DartHeld, type StuckDart } from "../src/shop/stuck";
 import { drawnThings } from "../src/shop/things";
 
 const hz = config.clock.tickHz;
@@ -164,6 +164,9 @@ const thrownAt = (man: Man, tableHalf: boolean) => {
   const sounds: { tick: number; id: string }[] = [];
   const rows: { tick: number; row: StuckDart }[] = [];
   const drawn: { tick: number; p: Vec3 }[] = [];
+  // The dart a man holds (world.shop.dartHeld): the row on each tick it stands, and where the drawer has the dart by it.
+  const held: { tick: number; row: DartHeld }[] = [];
+  const heldDrawn: { tick: number; p: Vec3 }[] = [];
   let heard = world.sound.events.length;
   let awayAt = -1;
   for (let i = 0; i < 480; i++) {
@@ -185,9 +188,12 @@ const thrownAt = (man: Man, tableHalf: boolean) => {
     placeStuckInList(list, stuckDartsOf(world), world.things.list, now);
     const shown = list.find((x) => x.id === id);
     if (shown && t.where === "away") drawn.push({ tick: now, p: [...shown.p] as Vec3 });
+    for (const row of dartsHeldOf(world)) if (row.id === id) held.push({ tick: now, row: { ...row } });
+    const inHand = drawnThings(world.things.list);
+    if (placeDartsHeldInList(inHand, dartsHeldOf(world), world.things.list) > 0) heldDrawn.push({ tick: now, p: [...inHand.find((x) => x.id === id)!.p] as Vec3 });
   }
   const events = night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => ({ event: e.event, tick: e.raisedTick }));
-  return { world, id: id!, hits, said, sounds, rows, drawn, awayAt, events, ended: world.things.list.find((x) => x.id === id)!.where };
+  return { world, id: id!, hits, said, sounds, rows, drawn, held, heldDrawn, awayAt, events, ended: world.things.list.find((x) => x.id === id)!.where };
 };
 
 describe("the catch in the real night: the player's own hand throws a bought dart at a man", () => {
@@ -228,6 +234,19 @@ describe("the catch in the real night: the player's own hand throws a bought dar
     expect(got.rows, told).toEqual([]);
     expect(got.drawn, told).toEqual([]);
     expect(got.events.some((e) => e.event === "use.darts.bull"), told).toBe(false);
+    // IN HIS HAND (world.shop.dartHeld; the lead's B8185, "dart catch including Sal's contact"): one row from the
+    // tick he caught it, `from` where the dart was then, standing salShowSeconds; drawn there on each of those ticks.
+    const caughtAt = hit.tick + 1;
+    const show = Math.round(CATCH.salShowSeconds * hz);
+    expect(got.held.map((h) => h.tick), told).toEqual(Array.from({ length: show }, (_, i) => caughtAt + i));
+    const row = got.held[0]!.row;
+    expect({ id: row.id, man: row.man, since: row.since, awayTick: row.awayTick, throwTick: row.throwTick }, told).toEqual({ id: got.id, man: "Sal", since: caughtAt, awayTick: caughtAt + show, throwTick: undefined });
+    for (const h of got.held) expect(h.row).toEqual(row);
+    expect(got.heldDrawn.map((h) => h.tick), told).toEqual(got.held.map((h) => h.tick));
+    for (const h of got.heldDrawn) expect(h.p).toEqual(row.from);
+    // The contact: no farther from Sal's seat than a man's reach (0.9 m, level).
+    const sal = tablePort.layout(got.world).menEyes.Sal;
+    expect(Math.hypot(row.from[0] - sal[0], row.from[2] - sal[2]), told).toBeLessThan(0.9);
   });
 
   it("(6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board)", () => {
@@ -247,7 +266,13 @@ describe("the catch in the real night: the player's own hand throws a bought dar
     expect({ by: row.by, on: row.on, fromTick: row.fromTick, tick: row.tick, bull: row.bull }, told).toEqual({ by: "Vince", on: "dartboard", fromTick: caughtAt + HOLD, tick: caughtAt + HOLD + FLY, bull: undefined });
     expect(got.sounds.filter((s) => s.id === "darts.board").map((s) => s.tick), told).toEqual([row.tick]);
     expect(inBull(pointOf(row)), told).toBe(true);
-    // Not drawn while he holds it; drawn from the tick he throws it, nearer the board on every tick, then still.
+    // While he holds it it is drawn in his hand (world.shop.dartHeld, the lead's B8190: "between accepted catch and
+    // release ... drawn at from"); from the tick he throws it by its row of world.shop.stuck, nearer the board on
+    // every tick, then still. No tick between the catch and the board is without it.
+    expect(got.held.map((h) => h.tick), told).toEqual(Array.from({ length: HOLD }, (_, i) => caughtAt + i));
+    expect({ id: got.held[0]!.row.id, man: got.held[0]!.row.man, from: got.held[0]!.row.from, since: got.held[0]!.row.since, throwTick: got.held[0]!.row.throwTick, awayTick: got.held[0]!.row.awayTick }, told).toEqual({ id: got.id, man: "Vince", from: row.from, since: caughtAt, throwTick: row.fromTick, awayTick: undefined });
+    expect(got.heldDrawn.map((h) => h.tick), told).toEqual(got.held.map((h) => h.tick));
+    for (const h of got.heldDrawn) expect(h.p).toEqual(row.from);
     expect(got.drawn[0]!.tick, told).toBe(row.fromTick);
     const farOf = (p: Vec3) => Math.hypot(p[0] - row.p[0], p[1] - row.p[1], p[2] - row.p[2]);
     for (let i = 1; i < got.drawn.length; i++) {

@@ -201,4 +201,26 @@ describe("what the engine writes of it (src/shop/engine.ts, cigarOfTick)", () =>
     engine.syncWorld(world, 0);
     expect(world.shop.cigar).toBeUndefined();
   });
+  // The sound's builder's measure, Dec 15, 2026: the table's own lighter (id "lighter", no order) was lit with no
+  // row lighter.open. The lid is said from the lighter a hand holds, bought or not; a lighter that only lies there
+  // is not it.
+  it("the lid of the table's own lighter: a flick with no bought lighter says one lighter.open from the lighter a hand holds, at its place; with none held, no row", () => {
+    const thing = (id: string, heldBy: string | null, p: [number, number, number]) => ({ id, kind: "lighter", p, q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], asleep: false, heldBy, where: heldBy === null ? "table" : "hand", owner: "You", data: {} });
+    const lids = (list: unknown[]) => {
+      const engine = createShopEngine();
+      const world = emptyWorld(config, 1987, "capture", "night.first");
+      (world.things as unknown as { list: unknown[] }).list = list;
+      engine.tick = 5;
+      engine.readWorld(world);
+      engine.useItem({ item: "lighter", kind: "flick" }, null);
+      engine.syncWorld(world, 0);
+      return { lit: world.shop.lighterLit, rows: (world.things.happened as unknown as { what: string; cue?: string }[]).filter((r) => r.what === "activity" && r.cue === "lighter.open") };
+    };
+    const held = lids([thing("other", null, [9, 9, 9]), thing("lighter", "left", [0.1, 0.9, 0.2])]);
+    expect(held.lit).toBe(true);
+    expect(held.rows).toEqual([{ what: "activity", cue: "lighter.open", id: "lighter", at: [0.1, 0.9, 0.2], speed: 0, on: "You" }]);
+    const lying = lids([thing("lighter", null, [0.1, 0.8, 0.2])]);
+    expect(lying.lit).toBe(true);
+    expect(lying.rows).toEqual([]);
+  });
 });

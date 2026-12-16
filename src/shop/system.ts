@@ -775,6 +775,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // The darts (src/shop/stuck.ts): one that hit hard and straight is asked of the table; one the table has set away is stuck.
       const darts = sticksStep(world, safeTick, engine.config.clock.tickHz, stickMemory);
       if (darts.ask.length > 0 || darts.stuck.length > 0) engine.dartsOfTick(darts.ask, darts.stuck, STICK.most, !gate.nightOver);
+      engine.dartsHeldOfTick(stickMemory.held);
       // The catches asked on the tick before: the use of the dart at the man, caught (catch.palm) or not (darts.bounce).
       if (!gate.nightOver) {
         for (const c of darts.caught) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName, caught: true });
