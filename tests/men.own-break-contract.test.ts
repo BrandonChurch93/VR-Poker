@@ -1,0 +1,52 @@
+import { expect, it } from "vitest";
+import { measureNight, seatMen, sumOf, type NightMeasure } from "./men.reach.helpers";
+
+for (const tier of ["rough", "film"] as const) it("mixed raise: only the witnessed exchange admits an extra touch, " + tier, async () => {
+  const seated = await seatMen(tier);
+  try {
+    const night = await measureNight(seated, "night.first", 2);
+    const count = (n: NightMeasure) => sumOf("Vince", [n]).sum;
+    const measured = count(night);
+    console.log(tier, "natural raise", measured);
+    expect(measured.seen).toBe(38);
+    expect(measured.rawNotAtTouchStep).toBe(3);
+    expect(measured.notAtTouchStep).toBe(0);
+    expect(measured.touchNotSeen + measured.alone + measured.over60 + measured.movedBefore).toBe(0);
+    expect(measured.padMost).toBeLessThanOrEqual(0.030);
+    expect(measured.holdMost).toBeLessThanOrEqual(0.030);
+    const frames = night.exchanges!;
+    expect(frames.length).toBe(21);
+    const exchange = frames.find(f => f.tick === 32308)!;
+    const paid = night.rows.filter(p => p.since === 32284 && p.man === "Vince");
+    expect(paid.length).toBe(4);
+    const miss = (what: string, change: () => void) => {
+      const saved = structuredClone({ rows: night.rows, exchanges: night.exchanges });
+      change();
+      expect(count(night).notAtTouchStep, what).toBeGreaterThan(0);
+      night.rows = saved.rows;
+      night.exchanges = saved.exchanges;
+    };
+    const frame = () => night.exchanges!.find(f => f.tick === exchange.tick)!;
+    const piece = (kind: string, n: number) => frame().pieces.find(p => p.move === kind && p.nth === n)!;
+    const row = (n: number) => night.rows.find(p => p.man === "Vince" && p.since === 32284 && p.nth === n)!;
+    miss("early transfer", () => { piece("raise", 1).touch!--; });
+    miss("late transfer", () => { piece("raise", 2).touch!++; });
+    miss("wrong layer", () => { piece("raise", 2).pos[1]! += 0.006; });
+    miss("other break stamp", () => { piece("raise", 3).stamp = 0; });
+    miss("same stack paid twice", () => { row(2).id = row(1).id; });
+    miss("change reused", () => { piece("change_out", 4).id = piece("raise", 3).id; });
+    miss("wrong owner", () => { piece("change_out", 3).owner = "You"; });
+    miss("wrong roll owner", () => { night.exchanges![0]!.pieces.find(p => p.kind === "roll")!.owner = "You"; });
+    miss("roll still visible", () => { frame().pieces.find(p => p.kind === "roll")!.visible = true; });
+    miss("no roll", () => { frame().pieces = frame().pieces.filter(p => p.kind !== "roll"); });
+    miss("no change", () => { frame().pieces = frame().pieces.filter(p => p.move !== "change_out"); });
+    miss("lying stack early", () => { row(0).touch -= 4; });
+    miss("lying stack late", () => { row(0).touch += 4; });
+    miss("wrong clip step", () => { row(1).drawnAtTouch = "vince.action.raise.3@7"; });
+    miss("other push still checked", () => {
+      night.rows.find(p => p.man === "Vince" && p.since !== 32284 && p.touch !== p.first)!.drawnAtTouch = "vince.action.raise.3@6";
+    });
+    miss("missing observation", () => { night.exchanges = []; });
+    expect(count(night).notAtTouchStep).toBe(0);
+  } finally { seated.leave(); }
+}, 300_000);
