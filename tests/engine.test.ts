@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText } from "../src/capture/worldtake";
 import { gamePresets } from "../src/capture/presets";
-import { readAddress, nearestName, readCards, type Known } from "../src/core/address";
+import { isLivePage, readAddress, nearestName, readCards, type Known } from "../src/core/address";
 import { config } from "../src/core/config";
 import { createEngine, inOrder, stillSource } from "../src/core/engine";
 import { STORAGE_KEY, loadMemory, saveMemory, type Store } from "../src/core/storage";
@@ -450,6 +450,10 @@ describe("what is remembered across nights", () => {
 });
 
 describe("the address", () => {
+  it("opens a player's seat with live input only for actual play and its measurement", () => {
+    expect((["live", "autopilot", "capture", "probe", "face"] as const).filter(isLivePage)).toEqual(["live", "probe"]);
+  });
+
   const known: Known = {
     modes: ["live", "autopilot", "capture", "probe"],
     stubModes: ["face"],

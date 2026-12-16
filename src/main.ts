@@ -19,7 +19,7 @@ import { buildNote, tableLine } from "./capture/pagewords";
 import { allPresetNames, isGamePreset } from "./capture/presets";
 import { gameViewNames } from "./capture/views";
 import { gagNames } from "./shop/gags";
-import { readAddress } from "./core/address";
+import { isLivePage, readAddress } from "./core/address";
 import { canHeadset } from "./core/headset";
 import { reserveHeadset } from "./capture/headset";
 import type { Page, World } from "./core/world";
@@ -81,7 +81,7 @@ const address = readAddress(location.search, {
 });
 for (const line of address.notes) console.warn(line);
 const { mode, tier } = address;
-const livePage = mode === "live" || mode === "probe";
+const livePage = isLivePage(mode);
 // With no preset named, a visitor gets the game; a capture gets the test scene the helper commands were written against.
 const preset = address.presetNamed ? address.preset : mode === "capture" ? defaultPreset : defaultGamePreset;
 // The night's seed: named in the address, or, outside capture, drawn once from the browser's own random
@@ -201,7 +201,7 @@ const makeStage = (): Api => {
           }
           return;
         }
-        if (e.repeat || focused() || mode !== "live" || api.headset.state().on) return;
+        if (e.repeat || focused() || !livePage || api.headset.state().on) return;
         const press = shortcuts.press(world, e.key);
         if (press) api.press(press);
       });

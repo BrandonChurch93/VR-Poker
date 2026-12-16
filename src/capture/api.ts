@@ -5,6 +5,7 @@ import { createContextHold, type HoldTimers } from "../core/contexthold";
 import { createFenceGate } from "./fencegate";
 import * as THREE from "three";
 import facts from "virtual:vr-poker-facts";
+import { isLivePage } from "../core/address";
 import { clockNumbers, config, look, type Tier } from "../core/config";
 import { playOnly } from "../core/release";
 import { valueAt } from "../core/random";
@@ -177,7 +178,7 @@ export const createStage = (o: StageOptions) => {
   // B4797 (3), a trial: a skeleton's bones are sent only when they are not the bytes last sent.
   sendBonesIfChanged();
   // B2523 (2): turn off synchronous shader error checks on the live page's path; capture mode and tests keep it on.
-  const liveLike = o.mode === "live" || o.mode === "probe";
+  const liveLike = isLivePage(o.mode);
   renderer.debug.checkShaderErrors = o.checkShaderErrors ?? !liveLike;
   renderer.setPixelRatio(1);
   renderer.setSize(o.width, o.height, false);
@@ -232,7 +233,7 @@ export const createStage = (o: StageOptions) => {
   /** Presses waiting for the next tick: the keys of live play, and press() from a test. */
   const pressed: string[] = [];
   const keysSource: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: pressed.splice(0) }) };
-  const engineMode: Mode = o.mode === "probe" || stubModeNames.includes(o.mode) ? "live" : o.mode;
+  const engineMode: Mode = liveLike || stubModeNames.includes(o.mode) ? "live" : o.mode;
   // ---- the hands of live play (kit/05-ARCHITECTURE.md, Modes) ----
   // The page's live night is played by hands: the real hands and the real move reader of src/hands are in
   // its list. Its inputs are the headset's (tracked hands or controllers) while a session runs, and the mouse

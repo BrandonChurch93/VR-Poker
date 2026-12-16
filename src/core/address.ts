@@ -5,6 +5,9 @@ import type { Card } from "../game/events";
 import type { Tier } from "./config";
 import type { Mode } from "./world";
 
+/** The probe measures a real visit. It has the same seat, sound and controls as ordinary play. */
+export const isLivePage = (mode: Mode): boolean => mode === "live" || mode === "probe";
+
 export interface Known {
   modes: readonly Mode[];
   /** Modes that are named in the plan and answer with a stub today. */
