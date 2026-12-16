@@ -121,7 +121,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       : startNight({ preset: process.env.PRESET ?? "night.first", seed, mode: "capture", autoplay: true } as never).engine;
     const world = engine.world as World;
     const rows = new Map<string, Row>();
-    const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3 }[]>();
+    const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3; to: Vec3 }[]>();
     const v = new THREE.Vector3();
     const drew: Partial<Record<Man, number>> = {};
     const nearBone = (man: Man, at: readonly number[], tick: number): { mm: number; name: string } => {
@@ -260,7 +260,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           if (r.kind === "take_back" && d && d.part !== "stands") {
             let row = backAt.get(shown);
             if (!row) backAt.set(shown, (row = []));
-            row.push({ id: r.id, sent: r.sent, part: d.part, at });
+            row.push({ id: r.id, sent: r.sent, part: d.part, at, to: [t.p[0], t.p[1], t.p[2]] });
           }
           r.last = at;
           drawnNow.set(r.id, at);
@@ -352,6 +352,19 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       }
       console.log(`AWARDRIDE IN ANOTHER: ticks a stack that comes back is drawn in another of its return ${ticks}; deepest ${(deepest * 1000).toFixed(1)} mm; the nearest two middles more than 3 mm deep ${Number.isFinite(nearest) ? `${(nearest * 1000).toFixed(0)} mm` : "-"}`);
       for (const [k, v] of pairs) console.log(`AWARDRIDE IN ANOTHER ${k}: ${v.join("; ")}`);
+      // NEAR A LANDING (the lead's B8594): how near in the flat a stack still under his hand comes to a place where
+      // a stack of its own return lands. READ, not asserted.
+      const lands = new Map<number, Map<string, readonly number[]>>();
+      for (const row of backAt.values()) for (const x of row) { let m = lands.get(x.sent); if (!m) lands.set(x.sent, (m = new Map())); m.set(x.id, x.to); }
+      const least = new Map<number, { mm: number; what: string }>();
+      for (const [tick, row] of backAt) for (const x of row) {
+        if (x.part !== "rides") continue;
+        for (const [id, at] of lands.get(x.sent) ?? []) {
+          const mm = Math.hypot(x.at[0] - at[0]!, x.at[2] - at[2]!) * 1000;
+          if (mm < (least.get(x.sent)?.mm ?? Infinity)) least.set(x.sent, { mm, what: `${x.id.replace("stack.", "")} +${tick - x.sent} from where ${id.replace("stack.", "")} lands` });
+        }
+      }
+      for (const [sent, l] of least) console.log(`AWARDRIDE NEAR A LANDING sent ${sent}: a stack under his hand is ${l.mm.toFixed(0)} mm in the flat at the least from a landing place of its return (${l.what})`);
     }
     const fin = (xs: number[]) => xs.filter((x) => Number.isFinite(x));
     const most = (xs: number[]) => (fin(xs).length ? Math.max(...fin(xs)).toFixed(1) : "-");
