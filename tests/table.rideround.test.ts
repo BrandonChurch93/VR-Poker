@@ -24,6 +24,8 @@
 //      time, begun at any of the 16 places, it turns 30 degrees at the most;
 //   5. the same let go at every 5 degrees round, at each of the six places of his hand (see the note at the row).
 //   6. row 5 for Vince and Donnie, whose rows lie a quarter turn either way, from the hand each holds his fan in.
+//   7. the starts a night has, with the path turning as far under the card as a night turns it (to 120 either way).
+//   8. TODO, not a pass: Sal's let go as his row lies with the path turning 60 and more on (not in a night read).
 // Ticks and turns are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset
 // (Headset: UNKNOWN).
 import { describe, expect, it } from "vitest";
@@ -276,4 +278,54 @@ describe("a card that leaves a hand onto a path goes round as the path started (
       expect(bad.slice(0, 12), `${seat}: ways over the bar in a tick's time, with the normal back, turned back past the path's own, or a whole turn (${bad.length})`).toEqual([]);
     }
   });
+  // WHAT A NIGHT HAS (MEASURED Dec 16, 2026, the night of seed 2 to tick 30,000, rough, the three men built,
+  // every reading of a ride as draw.ts asks it: 717, all named). The starts: Vince's at 90 and Donnie's at -90
+  // (as their rows lie), Sal's at 180 (as his row lies) and at 0 (his exchange). The path had turned under the
+  // card, with the card still on its way to it: Donnie's 115 degrees at the most, Vince's 102, Sal's from yaw 0
+  // 23, Sal's from 180 none (seed 1987, Sal built: 23 and none as well). Rows 5 and 6 turn the path 30 at the
+  // most; this row turns it to 120 either way for the three starts a night turns. These ways were inside the
+  // bars before row 5's change too (the same numbers but one): the row keeps them there.
+  it("7. the starts a night has with the path turning to 120 degrees either way under the card: 30 degrees in any one tick's time, the normal never back, nothing turned back but the path's own, no whole turn", () => {
+    const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    night.engine.step(1);
+    const world = night.engine.world;
+    for (const [seat, from] of [["Vince", 90], ["Donnie", -90], ["Sal", 0]] as const) {
+      const lying = rowCardPose(seat, 0, false).q;
+      const hold = manFanHold(seat, world.men[seat], world.tick, 4, world);
+      expect(hold, `${seat}'s hold of his fan on tick ${world.tick}`).toBeTruthy();
+      if (seat !== "Sal") expect(Math.abs(deg(yawOf(lying)) - from), `${seat}'s row lies at ${from}`).toBeLessThan(1);
+      let ways = 0;
+      let mostWindow = 0;
+      let mostSwingBack = 0;
+      let at = "";
+      const bad: string[] = [];
+      for (const [h, [dx, dy, dz]] of ([[0, 0, 0], [0.04, 0, 0], [-0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.04], [0, 0, -0.04]] as const).entries()) {
+        const here: Pose = { p: [hold!.p[0] + dx, hold!.p[1] + dy, hold!.p[2] + dz], q: hold!.q };
+        for (const [i, inHand] of [0, 1, 2, 3, 4].map((c) => fanCardPose(here, c, 5)).entries()) {
+          for (let to = -120; to <= 120; to += 15) {
+            const r = rideFine(inHand, here.p, lying, rad(from), rad(from + to));
+            ways += 1;
+            if (r.window > mostWindow) { mostWindow = r.window; at = `hand ${h}, card ${i}, the pile ${to} on`; }
+            mostSwingBack = Math.max(mostSwingBack, r.swingBack);
+            if (Math.abs(r.twist) >= 330 || r.back > Math.abs(to) + 0.5 || r.window > BAR_DEG || r.swingBack > 0.01) bad.push(`hand ${h} card ${i} to ${to}: about its normal ${r.twist.toFixed(1)}, back ${r.back.toFixed(2)}, a tick's time ${r.window.toFixed(1)}, normal back ${r.swingBack.toFixed(2)}`);
+          }
+        }
+      }
+      console.log(`MEASURED ${seat}'s five let go at yaw ${from}, six places of his hand, the pile -120 to 120 on by 15, read at ${SUB} places a tick: ${ways} ways; in any one tick's time ${mostWindow.toFixed(1)} degrees at the most (${at}); the normal back ${mostSwingBack.toFixed(3)} degrees at the most`);
+      expect(ways).toBe(6 * 5 * 17);
+      expect(bad.slice(0, 12), `${seat}: ways over the bar in a tick's time, with the normal back, turned back past the path's own, or a whole turn (${bad.length})`).toEqual([]);
+    }
+  });
+  // NOT A PASS, and not in a night read (Sal's cards let go as his row lies went on paths that did not turn,
+  // seeds 2 and 1987). Row 7's ways for Sal's let go at yaw 180, the first hand of the night of seed 2 and five
+  // places about it. MEASURED Dec 16, 2026: inside the bar with the pile -120 to 45 on (27.4 degrees at the
+  // most; before row 5's change 6 of 30 ways out at -45 and 24 at 45, the normal to 13.8 back). Out with the
+  // pile 60 on (6 of 30 ways, 30.1 degrees), 75 (24, 32.8), 90, 105 and 120 (all 30: 35.4, 38.1, 40.8; before
+  // the change 41.0, 40.8, 38.3 in a tick's time, 31.5, 33.8, 36.1 on a whole tick). His card there turns over
+  // 200 degrees about its normal the same way as the path, and the swing's nine ticks at 26 with the path's own
+  // 5 to 10 a tick beside them do not fit under 30. NOT SHOWN IMPOSSIBLE on the way's 12 ticks: spread evenly
+  // over all 12, some 17 a tick with the path's 10 would be under the bar on paper (not tried), but that is
+  // another count of the swing's ticks (cards.ts, WAY_TURN_STEPS 9), a step limit that is not changed for a
+  // way no night has.
+  it.todo("8. Sal's let go as his row lies (yaw 180) with the path turning 60 to 120 degrees on under the card: 30.1 to 40.8 degrees in a tick's time");
 });
