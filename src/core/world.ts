@@ -206,6 +206,11 @@ export interface ThingsSlice {
   /** Most recent transfer, not a promise. Only current when tick is this step;
    * spent matches money_spent.tick and left is the uncollected balance. */
   owedTaken?: { tick: number; n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; hand: OwedRow["hand"]; what: string; spent: number; things: string[]; at: Vec3; left: number };
+  /**
+   * Every row that take paid, the oldest first, each with its own stacks (the lead's B8551: house prices that
+   * stand one after the other are paid by one touch). `owedTaken` is its first entry; a fine or one price: a list of one.
+   */
+  owedTakes?: NonNullable<ThingsSlice["owedTaken"]>[];
   /** The held peanut and fingertip for each return. The fingertip stays at the
    * release for the hand's recovery, while the thing itself flies freely. */
   peanutActs?: { man: "Donnie" | "Vince"; id: string; since: number; from: Vec3; at: Vec3; released: boolean }[];
