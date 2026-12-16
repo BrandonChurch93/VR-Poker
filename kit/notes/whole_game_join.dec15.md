@@ -506,3 +506,9 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 ## 7:27 AM Dec 16: fallback line e251d46d49; 35 area files, 33 exit 0; men.salpot 3 of 4 (lead), game.endsbyhands 8 of 14 (mine, causes traced, patch next). MEASURED.
 
 ## 7:40 AM Dec 16: new cumulative branch agent/b8661-game 3b646cac18 (lead 92790f7ec, light 8be15baf53, endsbyhands 696d4f1d15 14 of 14, reader adad5f0cf2). Checks running: Vince ways on 5 seeds for efa3f5afb8, shop reds, FLAME kind. MEASURED.
+
+## 7:53 AM Dec 16: joins made off-tree on 3b646cac18, tests running, not yet pushed
+- c4 reader 0c7432e836 (flame for the can alone), c5 reader fbe7f5a534 (roll taken from over it), c6 men 49e6a72d68 + 4bef733c62, c7/c8 light 52332726b9 + ef1e08e6ed = 324f61eeda, c9 twentyone efa3f5afb8 = 77282935b3. 0 conflicts each.
+- MEASURED on 324f61eeda: hands.mouse-flame 7 of 7, hands.take-from-past 1 of 1, game.endsbyhands 14 of 14 (hand 3 tick 14954 still "call 2, slid back 4").
+- MEASURED Vince as drawn with efa3f5afb, 27,000 ticks, seeds 2, 1, 1987, 7, 3: longest straight way 372.6 to 372.7 mm, 0 calls at 470 mm or over, 0 in his glass.
+- MEASURED swap window, seed 2: "dealer draws" 6336-6416 off, 6336-6628 on (212 ticks longer); cards_swapped and the next line unmoved.
