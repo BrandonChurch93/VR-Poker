@@ -48,6 +48,24 @@ const RECOILS: readonly string[] = [
   "use.extinguisher.blast", "use.lighter.flame", "use.clippers.", "hands.slap", "hands.fist", "hands.cutter", "hands.drink",
 ];
 export const bodyAnswerOf = (event: string): "lean back" | "lean in" => (RECOILS.some((stem) => event.startsWith(stem)) ? "lean back" : "lean in");
+/**
+ * VINCE HAS NOT MOVED (the lead's B8183, Dec 15, 2026; the script's directions of G4.09 "sooty, he has not
+ * moved", G4.23 "frosted white, he has not moved", H1.02 and H1.11 "he has not moved", and of G4.17 after the
+ * string of firecrackers). For these his reaction starts nothing and turns no look: his body stays in what it
+ * was doing, the marks are drawn on him (src/scenes/men/marks.ts) and his line is said with his face.
+ */
+export const VINCE_STILL: readonly string[] = ["use.hairspray.fire.vince", "use.extinguisher.blast.vince", "hands.slap.vince", "hands.drink.vince"];
+export const standsStill = (me: string, event: string, man: string | null): boolean =>
+  me === "Vince" && (man === null ? STARTLES.includes(event) : man === me && VINCE_STILL.includes(event));
+/**
+ * THINGS DONE TO A MAN THAT HIS LINE'S OWN ACT ANSWERS (the lead's B8182 and B8203, Dec 15, 2026). Vince's and
+ * Donnie's peanut (C6.10, C6.11) is played from the real peanut an instant after it lands, and the dart thrown
+ * at Vince (G3.05) is caught "without looking": both by the lead's line play. A base move begun here too would
+ * be a second one over it, and a look turned here would turn him to the player: his reaction starts nothing and
+ * turns no look.
+ */
+export const LINE_ANSWERS: readonly string[] = ["hands.peanut.", "use.darts.hit.vince"];
+export const lineAnswers = (event: string): boolean => LINE_ANSWERS.some((stem) => event.startsWith(stem));
 /** The bangs and the ball of fire that are done to no man: every man at the table starts back from them. */
 export const STARTLES: readonly string[] = ["use.firecrackers.string", "use.bottle_rocket.launch", "use.hairspray.fire"];
 
@@ -153,8 +171,10 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // same, with what his file holds (BODY_ANSWER below; the lead's B8047, Dec 15, 2026). A bang at the table that
   // is done to no man makes all three start.
   thing_done: (e, me) => {
+    if (standsStill(me, e.name, e.man)) return none();
     if (e.man === me && answers(me, e.name)) return [{ action: "answer", args: [e.name], look: "You" }];
     // An answer of Sal's that waits (ANSWER_WAITS: the moment's line plays the same move) is left to that line.
+    if (e.man === me && lineAnswers(e.name)) return none();
     if (e.man === me) return ANSWER_WAITS[e.name] ? lookAt("You") : [{ action: bodyAnswerOf(e.name), args: [e.name], look: "You" }];
     if (e.man === null) return STARTLES.includes(e.name) ? [{ action: "lean back", look: "You" }] : lookAt("You");
     return none();

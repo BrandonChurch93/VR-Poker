@@ -209,6 +209,8 @@ describe("the namer says the late let go, the late hold and where the drawn clip
 
   it("hand.whole, seed 2, the made-up giver at the three seats, every move of a stack drawn late by 16, 40 or 72 ticks in turn with the drawn clip not cut: no stack is away before its named tick, each rides its late hold, no step is over 60 mm, and the chips and the game are as with no namer on every tick", () => {
     const LATES = [16, 40, 72] as const;
+    /** A move drawn 72 ticks late is over in fewer ticks than this from its first (MEASURED on the joined tip: under 130). */
+    const SETTLE = 240;
     const play = (named: boolean) => {
       let nthMove = 0;
       const lates = new Map<string, number>();
@@ -224,7 +226,7 @@ describe("the namer says the late let go, the late hold and where the drawn clip
       const world = night.engine.world;
       const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
       const worlds: string[] = [];
-      const r = { moves: 0, cutByTheTable: 0, stood: 0, awayEarly: 0, rode: 0, offHold: 0, over60: 0, longestMm: 0, notAtTheWorlds: 0 };
+      const r = { moves: 0, cutByTheTable: 0, stood: 0, awayEarly: 0, rode: 0, offHold: 0, over60: 0, longestMm: 0, notAtTheWorlds: 0, onItsWayAtTheEnd: 0, oldAtTheEnd: 0, ticksOn: 0 };
       const seen = new Map<string, { first: number; at: Vec3 | null; counted: boolean }>();
       for (let n = 0; n < ticks; n++) {
         night.engine.step(1);
@@ -265,7 +267,36 @@ describe("the namer says the late let go, the late hold and where the drawn clip
             if (step > STEPS.stepMostM * 1000 + 1e-6) r.over60++;
           }
           s.at = at;
-          if (n === ticks - 1 && (!at || far(at, t.p) > 1e-12)) r.notAtTheWorlds++;
+          if (n === ticks - 1 && (!at || far(at, t.p) > 1e-12)) {
+            r.onItsWayAtTheEnd++;
+            if (tick - first > SETTLE) r.oldAtTheEnd++;
+          }
+        }
+      }
+      // RESTATED (the lead's B8157, Dec 15, 2026). Until this the stacks not drawn where the world has them
+      // were counted on the hand's last tick and asked to be 0. Every pot is now the dealer's to push (B8053),
+      // his giver here has steps for it, and on the joined tip he begins the push 9 ticks before that last
+      // tick (MEASURED: first tick 8696, last 8705): 3 of its 7 pieces were still drawn where they lay, each
+      // drawn late. So the night is stepped on, SETTLE ticks at the most, until every stack with steps of a
+      // hand is drawn where the world has it, and it is asked that it comes to that and that no stack on its
+      // way on the hand's last tick is of a move older than SETTLE ticks.
+      const awayNow = (): number => {
+        let away = 0;
+        for (const t of world.things.list as Thing[]) {
+          if (t.kind !== "stack" || typeof t.data.mvSeat !== "string" || t.where === "away") continue;
+          const on = stepsOnMove(world.things.list, t);
+          if (!on || on.alone) continue;
+          const drawn = drawnOnMove(world, t, world.tick);
+          if (drawn ? drawn.hidden || far(drawn.p, t.p) > 1e-12 : false) away++;
+        }
+        return away;
+      };
+      if (named) {
+        r.notAtTheWorlds = awayNow();
+        while (r.notAtTheWorlds > 0 && r.ticksOn < SETTLE) {
+          night.engine.step(1);
+          r.ticksOn++;
+          r.notAtTheWorlds = awayNow();
         }
       }
       while (takeAway.length) takeAway.pop()!();
@@ -276,13 +307,15 @@ describe("the namer says the late let go, the late hold and where the drawn clip
     let differ = 0;
     for (let i = 0; i < none.worlds.length; i++) if (none.worlds[i] !== late.worlds[i]) differ++;
     const r = late.r;
-    console.log(`MEASURED hand.whole, seed 2, each move of a stack drawn 16, 40 or 72 ticks late in turn, cutAt null: ${r.moves} moves with steps, ${r.cutByTheTable} of them cut by the table's own reading at or before the late let go; ${r.stood} stack-ticks at or before the named tick, away from where it lay on ${r.awayEarly}; ${r.rode} stack-ticks of the late ride, off the late hold on ${r.offHold}; steps over 60 mm ${r.over60}, longest ${r.longestMm.toFixed(1)} mm; stacks not where the world has them on the last tick ${r.notAtTheWorlds}; the chips and the game differ from the night with no namer on ${differ} of ${none.worlds.length} ticks.`);
+    console.log(`MEASURED hand.whole, seed 2, each move of a stack drawn 16, 40 or 72 ticks late in turn, cutAt null: ${r.moves} moves with steps, ${r.cutByTheTable} of them cut by the table's own reading at or before the late let go; ${r.stood} stack-ticks at or before the named tick, away from where it lay on ${r.awayEarly}; ${r.rode} stack-ticks of the late ride, off the late hold on ${r.offHold}; steps over 60 mm ${r.over60}, longest ${r.longestMm.toFixed(1)} mm; stacks on their way on the hand's last tick ${r.onItsWayAtTheEnd} (${r.oldAtTheEnd} of a move over ${SETTLE} ticks old), all where the world has them ${r.ticksOn} ticks on (not: ${r.notAtTheWorlds}); the chips and the game differ from the night with no namer on ${differ} of ${none.worlds.length} ticks.`);
     expect(r.moves, "moves of a stack with steps of a hand").toBeGreaterThanOrEqual(4);
     expect(r.awayEarly, "stack-ticks at or before the named tick with the stack away from where it lay").toBe(0);
     expect(r.rode).toBeGreaterThan(50);
     expect(r.offHold, "stack-ticks of the late ride on which the stack is not in the late hold").toBe(0);
     expect(r.over60, "steps of a stack over 60 mm in a tick").toBe(0);
-    expect(r.notAtTheWorlds).toBe(0);
+    expect(r.oldAtTheEnd, `stacks on their way on the hand's last tick whose move is over ${SETTLE} ticks old`).toBe(0);
+    expect(r.notAtTheWorlds, `stacks not drawn where the world has them ${r.ticksOn} ticks after the hand's last tick`).toBe(0);
+    expect(r.ticksOn, "ticks after the hand's last tick until every stack is where the world has it").toBeLessThan(SETTLE);
     expect(differ, "ticks on which the chips or the game differ from the night with no namer").toBe(0);
   });
 });
