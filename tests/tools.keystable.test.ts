@@ -2,12 +2,15 @@
 // visitor's text holds the final bindings and no invented key). Red here: run node tools/lib/keys-table.mjs --write.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import { Game } from "../src/game/game";
 import mouseKeys from "../src/hands/mouse-keys.json";
+import { pokerKeys } from "../src/hands/shortcuts";
 // @ts-expect-error a plain module of tools/
 import { BEGIN, END, keysTable, clashes, blockOf, withTable } from "../tools/lib/keys-table.mjs";
 
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-const main = readFileSync(new URL("../src/main.ts", import.meta.url), "utf8");
 
 describe("README.md's table of the mouse hands", () => {
   it("is the game's own file, row for row and word for word", () => {
@@ -22,12 +25,30 @@ describe("README.md's table of the mouse hands", () => {
   it("no key is on two things: not within the file, and not with the keys the page takes beside the hands", () => {
     expect(clashes(mouseKeys)).toEqual([]);
     expect(clashes({ keys: [{ do: "a", codes: ["KeyD"] }, { do: "b", codes: ["KeyD", "KeyE"] }] })).toEqual(["KeyD: a and b"]);
-    // the keys of moveOf (src/main.ts): the letters of its cases, and 1 to 5
-    const letters = [...main.slice(main.indexOf("const moveOf"), main.indexOf("const canvas")).matchAll(/case "([a-z])":/g)].map((m) => `Key${m[1].toUpperCase()}`);
-    expect(letters.length).toBeGreaterThan(0);
-    const beside = [...letters, "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Backquote"];
+    // Exercise the same shortcut reader as the live page. Number keys mark a
+    // discard without issuing a move, so a non-null press alone is not enough.
+    const w = emptyWorld(config, 5, "live");
+    w.ui.screen = "seated";
+    w.hands.autoplay = false;
+    w.game.view = { ...new Game({ seed: w.seed }).view(), toCallStacks: 1 };
+    const beside = new Set(["Backquote"]);
+    const prompts = [
+      ["ante", "a"], ["turn", "abx"], ["stake_keys", "y"], ["show", "s"], ["draw", "d12345"],
+    ] as const;
+    for (const [what, expected] of prompts) {
+      w.game.pending = { actor: "You", what };
+      const accepted: string[] = [];
+      for (const key of "abcdefghijklmnopqrstuvwxyz0123456789") {
+        const reader = pokerKeys();
+        const press = reader.press(w, key);
+        if (press === null && !reader.marks(w).length) continue;
+        accepted.push(key);
+        beside.add(/[0-9]/.test(key) ? `Digit${key}` : `Key${key.toUpperCase()}`);
+      }
+      expect(accepted.join(""), what).toBe(expected);
+    }
     const taken = mouseKeys.keys.flatMap((k) => k.codes);
-    expect(beside.filter((code) => taken.includes(code))).toEqual([]);
+    expect([...beside].filter((code) => taken.includes(code))).toEqual([]);
   });
   it("the block is found only between the two marks, once each, and writing it changes nothing else", () => {
     expect(blockOf("no marks")).toBeNull();
