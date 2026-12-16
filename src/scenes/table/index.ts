@@ -36,7 +36,7 @@ import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong 
 import { stepTakenOff } from "./takeoff";
 import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { keepThrownCash } from "./cashkept";
-import { givenBackOf, oweOf, stepOwed } from "./owed";
+import { givenBackOf, oweOf, stepOwed, stepOwedBack } from "./owed";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
@@ -417,6 +417,7 @@ export const system: System = {
     // A booked amount moves only on the collector's verified contact. Stacks
     // already on the way to the pot cannot also pay for an order or fine.
     stepOwed(world, safeTick, clock);
+    stepOwedBack(things, safeTick, clock);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
     // The stacks of a top up lie by the end of the action he brings them with (topupways.ts).

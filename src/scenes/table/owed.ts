@@ -64,7 +64,7 @@ import { hyp2, hyp3 } from "./hyp";
 import { kindOf, qLying } from "./kinds";
 import { footprintOf, gapBetween } from "./landing";
 import { SEATS, TABLE } from "./layout";
-import { isPastTheLine, moneyOf, nextPilePlace } from "./money";
+import { bringBackStacks, isPastTheLine, moneyOf, nextPilePlace } from "./money";
 import { halfOf } from "./things";
 
 export const OWED = {
@@ -122,31 +122,72 @@ export const oweOf = (things: ThingsSlice, e: { readonly to: unknown; readonly s
  * `made.owedBack`) are struck from the house's rows, the newest price first (the shop charges one order at a time
  * and the one not handed over is the last), each row by no more than it still owes. A take of his that is on its
  * way to its touch takes what its rows still owe then (doTake), or nothing.
- * NOT BUILT, counted honestly: stacks of a price given back that his hand had ALREADY taken off the felt are not
- * brought back by a hand here; their number is kept in `made.owedBackShort` (the felt shows that many too few).
- * A fine is never struck. Nothing is made and nothing moves.
+ * STACKS OF A GIVEN-BACK PRICE THAT HIS HAND HAD ALREADY TAKEN COME BACK OUT OF HIS HAND, ONCE (the lead's B8837,
+ * Dec 16, 2026: "physically return already taken cancelled money once, no replacement spend, no stranded debt").
+ * The prices are gone through from the newest (the row's number) down: what a price still owes is struck, what
+ * his hand took for it (the stacks that keep its number, `data.owedRow`) is marked to come back (`owedBackDue`),
+ * until the given-back sum is whole. stepOwedBack, each tick: when none of the marked stacks is still on its way
+ * out by his hand, they come back together, THE SAME THINGS, out of the dealer's hand to the player's piles as
+ * the change of a roll does (money.ts, bringBackStacks; the move "change_out" of his "break a roll", from his
+ * hand: handsteps.ts waits for that action if it is to come in his queue and sends them alone if not). Each keeps
+ * what it was (`owedBackRow`, `owedBackTick`) and is ordinary money of the player's again; it is never marked
+ * twice. No stack is made, no row is written, nothing is spent.
+ * A given-back stack that is neither owed nor found taken is counted in `made.owedBackShort` (none is known).
+ * A fine is never struck and never comes back.
  */
-export const givenBackOf = (things: ThingsSlice, e: { readonly givenBack?: number }, stackValue: number): { stacks: number; struck: number; short: number } | null => {
+export const givenBackOf = (things: ThingsSlice, e: { readonly givenBack?: number }, stackValue: number): { stacks: number; struck: number; back: number; short: number } | null => {
   const total = typeof e.givenBack === "number" && Number.isFinite(e.givenBack) && stackValue > 0 ? Math.round(e.givenBack / stackValue) : 0;
   let need = total - Number(things.made.owedBack ?? 0);
   if (!(need > 0)) return null;
   const stacks = need;
   things.made.owedBack = total;
   const rows = things.owed ?? [];
-  for (let i = rows.length - 1; i >= 0 && need > 0; i--) {
-    const row = rows[i]!;
-    if (row.kind !== "purchase" || row.stacks <= 0) continue;
-    const cut = Math.min(row.stacks, need);
-    row.stacks -= cut;
-    need -= cut;
-    if (row.stacks <= 0) {
-      row.aim = null;
-      row.take = null;
+  let struck = 0;
+  let back = 0;
+  for (let n = Number(things.made.owed ?? 0); n >= 1 && need > 0; n--) {
+    const row = rows.find((r) => r.n === n);
+    if (row && row.kind !== "purchase") continue;
+    if (row && row.stacks > 0) {
+      const cut = Math.min(row.stacks, need);
+      row.stacks -= cut;
+      need -= cut;
+      struck += cut;
+      if (row.stacks <= 0) {
+        row.aim = null;
+        row.take = null;
+      }
+    }
+    // What his hand took for that price: the last taken first (the lowest of the last column).
+    const took = things.list
+      .filter((t) => t && t.kind === "stack" && t.data.owedKind === "purchase" && t.data.owedRow === n && t.data.spot === "gone" && t.data.owedBackDue !== true)
+      .sort((a, b) => Number(b.data.owedTick) - Number(a.data.owedTick) || Number(b.data.mvNth ?? 0) - Number(a.data.mvNth ?? 0) || (a.id < b.id ? -1 : 1));
+    for (const t of took) {
+      if (!(need > 0)) break;
+      t.data.owedBackDue = true;
+      need--;
+      back++;
     }
   }
   if (rows.some((r) => r.stacks <= 0)) things.owed = rows.filter((r) => r.stacks > 0);
   if (need > 0) things.made.owedBackShort = Number(things.made.owedBackShort ?? 0) + need;
-  return { stacks, struck: stacks - need, short: need };
+  return { stacks, struck, back, short: need };
+};
+
+/** One tick of the stacks that are to come back (givenBackOf): together, once none of them is still on its way out. */
+export const stepOwedBack = (things: ThingsSlice, tick: number, clock: ClockNumbers): Thing[] => {
+  const due = things.list.filter((t) => t && t.kind === "stack" && t.data.owedBackDue === true);
+  if (due.length === 0 || due.some((t) => t.data.path === true || t.where !== "away")) return [];
+  // The first taken comes back first: as they went.
+  due.sort((a, b) => Number(a.data.owedTick) - Number(b.data.owedTick) || Number(a.data.mvNth ?? 0) - Number(b.data.mvNth ?? 0) || (a.id < b.id ? -1 : 1));
+  for (const t of due) {
+    t.data.owedBackRow = t.data.owedRow;
+    t.data.owedBackTick = tick;
+    for (const key of ["owedBackDue", "owedRow", "owedKind", "owedSpent", "owedTick"]) delete t.data[key];
+  }
+  const dealer = config.game.dealer as ManName;
+  bringBackStacks(things, "You", dealer, due, tick, clock, { seat: dealer, kind: "change_out" });
+  for (const t of due) t.data.brokeAt = tick;
+  return due;
 };
 
 /** How many stacks the felt still shows too many of at the player's seat: what is owed and not taken yet. */
