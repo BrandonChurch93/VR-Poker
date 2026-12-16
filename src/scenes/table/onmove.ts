@@ -379,14 +379,15 @@ const fromPiece = (px: number, pz: number, ax: number, az: number, bx: number, b
  */
 const outlinesMeet = (p: Vec3, yaw: number, g: Readonly<Thing>, byM: number): boolean => meets(p[0], p[2], yaw, g, byM);
 /** `outlinesMeet` for a card whose middle is over (px, pz). */
-const meets = (px: number, pz: number, yaw: number, g: Readonly<Thing>, byM: number): boolean => {
+const meets = (px: number, pz: number, yaw: number, g: Readonly<Thing>, byM: number, box: readonly number[] = CARD_SIZE): boolean => {
   // The card's two half sides on the felt, turned by `yaw` as `qLying` turns it (either face: the same outline).
+  // `box`: a piece of money that goes is asked by its own box, turned the same way.
   const c = Math.cos(yaw);
   const sn = Math.sin(yaw);
-  const e1x = c * (CARD_SIZE[0] / 2);
-  const e1z = -sn * (CARD_SIZE[0] / 2);
-  const e2x = sn * (CARD_SIZE[2] / 2);
-  const e2z = c * (CARD_SIZE[2] / 2);
+  const e1x = c * (box[0]! / 2);
+  const e1z = -sn * (box[0]! / 2);
+  const e2x = sn * (box[2]! / 2);
+  const e2z = c * (box[2]! / 2);
   // The thing's middle from the card's.
   const dx = g.p[0] - px;
   const dz = g.p[2] - pz;
@@ -482,7 +483,7 @@ const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>,
  * mm a tick to 89.0 mm over the felt beside it. Numbers only, nothing made.
  */
 const WAY_READ_M = 0.004;
-const comesOverOnWay = (from: Vec3, to: Vec3, whole: number, fromYaw: number, turnBy: number, g: Readonly<Thing>, own: number): boolean => {
+const comesOverOnWay = (from: Vec3, to: Vec3, whole: number, fromYaw: number, turnBy: number, g: Readonly<Thing>, own: number, size: readonly number[] = CARD_SIZE): boolean => {
   const ux = (to[0] - from[0]) / whole;
   const uz = (to[2] - from[2]) / whole;
   const at = (g.p[0] - from[0]) * ux + (g.p[2] - from[2]) * uz;
@@ -493,7 +494,7 @@ const comesOverOnWay = (from: Vec3, to: Vec3, whole: number, fromYaw: number, tu
   const n = Math.max(1, Math.ceil((b - a) / WAY_READ_M));
   for (let i = 0; i <= n; i++) {
     const s = a + ((b - a) * i) / n;
-    if (meets(from[0] + ux * s, from[2] + uz * s, fromYaw + turnBy * (s / whole), g, OVER.sideM)) return true;
+    if (meets(from[0] + ux * s, from[2] + uz * s, fromYaw + turnBy * (s / whole), g, OVER.sideM, size)) return true;
   }
   return false;
 };
@@ -502,7 +503,7 @@ const comesOverOnWay = (from: Vec3, to: Vec3, whole: number, fromYaw: number, tu
  * last over `g`'s by more than `OVER.inM`, seen from above: -1 when it never is, `whole` when it lies so at
  * its place.
  */
-const outlineLeavesAt = (from: Vec3, to: Vec3, whole: number, fromYaw: number, turnBy: number, g: Readonly<Thing>, own: number): number => {
+const outlineLeavesAt = (from: Vec3, to: Vec3, whole: number, fromYaw: number, turnBy: number, g: Readonly<Thing>, own: number, size: readonly number[] = CARD_SIZE): number => {
   const ux = (to[0] - from[0]) / whole;
   const uz = (to[2] - from[2]) / whole;
   const at = (g.p[0] - from[0]) * ux + (g.p[2] - from[2]) * uz;
@@ -510,7 +511,7 @@ const outlineLeavesAt = (from: Vec3, to: Vec3, whole: number, fromYaw: number, t
   const a = Math.max(0, at - reach);
   const b = Math.min(whole, at + reach);
   if (a > b) return -1;
-  const over = (s: number): boolean => meets(from[0] + ux * s, from[2] + uz * s, fromYaw + turnBy * (s / whole), g, -OVER.inM);
+  const over = (s: number): boolean => meets(from[0] + ux * s, from[2] + uz * s, fromYaw + turnBy * (s / whole), g, -OVER.inM, size);
   const n = Math.max(1, Math.ceil((b - a) / WAY_READ_M));
   for (let i = n; i >= 0; i--) {
     const s = a + ((b - a) * i) / n;
@@ -534,11 +535,12 @@ const outlineLeavesAt = (from: Vec3, to: Vec3, whole: number, fromYaw: number, t
  * the card lay on the felt at `from`: a thing its outline reached there it lay under or against, and it comes
  * out from under it as it lay, not up through it.
  */
-const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0, firstM: number = STEPS.goFirstStepM, firstMostM: number = Infinity, turnBy: number | null = null, ticksLeft: number = Infinity): number => {
+const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0, firstM: number = STEPS.goFirstStepM, firstMostM: number = Infinity, turnBy: number | null = null, ticksLeft: number = Infinity, overMoney = true): number => {
   const half = halfOf(t);
   const across = acrossOf(t, from, to);
   const own = reachOf(t);
   const money = isMoneyPiece(t);
+  const size = kindOf(t.kind).size;
   const whole = hyp2(to[0] - from[0], to[2] - from[2]);
   let need = p[1];
   let held = -Infinity;
@@ -547,19 +549,37 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
     const kind = kindOf(g.kind);
     // A card, a bill, a card of words: a card comes to lie on those, it does not go over them.
     if (kind.flat && kind.size[1] < 0.002) continue;
-    // A piece of money comes from a heap or a pile of money and goes to one: it is not lifted over money.
-    if (money && isMoneyPiece(g)) continue;
-    const over = g.p[1] + halfOf(g) + OVER.clearM + half;
+    // A PIECE OF MONEY GOES OVER MONEY TOO (the lead's B8026 (4 i and iii), Dec 15, 2026: "no dealt card passes
+    // through ... any thing on the felt", "the pot's push and gather"). Until this it was lifted over no money
+    // (3d36a079). MEASURED on a trial join of 1e901f58 with the first table's f11bb5f5, night.first of seed 5
+    // with the three men built, as drawn (a probe): 1,770 pair-ticks of a stack that goes more than 1 mm inside
+    // one drawn at rest, 892 pairs; tests/table.potstep row 12, hand.whole of seeds 2, 5, 9: 77 to 91 of 100 to
+    // 113 piece-ticks of one pot, to 27.00 mm deep in the winner's roll and 2.00 mm in the top of the pile it
+    // lands on. Two kinds of money are not gone over. The money its own outline was over where it lay it lay
+    // on, under or against, and it leaves as it lay. The pile it lands on (the pieces under its own outline at
+    // its place, their tops no higher than its underside there) it comes over with no room kept, which is the
+    // height it lands at: it is level before its outline comes over the pile, not up through the pile's side.
+    // A piece that slides late on a push's clock (`overMoney` false) is lifted over no money, as before: its
+    // step across is its longest (50 mm, tests/table.touchlate: "no step of a slide is over 50 mm"), and a rise
+    // on it made it longer: MEASURED with it lifted, that file, seed 1987: 50.36 mm.
+    let landsOn = false;
+    if (money && isMoneyPiece(g)) {
+      if (!overMoney) continue;
+      const reach = reachOf(g) + own;
+      if (hyp2(from[0] - g.p[0], from[2] - g.p[2]) <= reach && meets(from[0], from[2], fin(t.data.fromYaw, 0), g, -OVER.inM, size)) continue;
+      landsOn = g.p[1] + halfOf(g) <= to[1] - half + 1e-6 && hyp2(to[0] - g.p[0], to[2] - g.p[2]) <= reach && meets(to[0], to[2], fin(t.data.toYaw, 0), g, -OVER.inM, size);
+    }
+    const over = g.p[1] + halfOf(g) + (landsOn ? 0 : OVER.clearM) + half;
     if (!(over > need)) continue;
     const reach = reachOf(g) + own;
     if (offWay(from, to, g.p[0], g.p[2]) > reachOf(g) + across + OVER.clearM) continue;
     // A card whose turn on the way is known (`turnBy`) is asked as it is turned where it passes (`comesOverOnWay`).
-    if (turnBy !== null && whole > 0 && !comesOverOnWay(from, to, whole, fin(t.data.fromYaw, 0), turnBy, g, own)) continue;
+    if (turnBy !== null && whole > 0 && !comesOverOnWay(from, to, whole, fin(t.data.fromYaw, 0), turnBy, g, own, size)) continue;
     if (lay && hyp2(from[0] - g.p[0], from[2] - g.p[2]) <= reach) continue;
     // What it cannot get over it is not thrown up at (B8040 (2): "lower the arc to what clears"): MEASURED on
     // the trial join, night.first of seed 2: a pot piece bound for Donnie was drawn 184.0 mm over its straight
     // way beside his whiskey bottle (280 mm high) and was still under its top.
-    if (cannotClear(from, to, whole, g, reach, over - OVER.clearM, lay ? -1 : firstM, firstMostM)) continue;
+    if (cannotClear(from, to, whole, g, reach, g.p[1] + halfOf(g) + half, lay ? -1 : firstM, firstMostM)) continue;
     // Nor at the lower pieces of a pile whose top it cannot get over (`topOfPile`).
     if (isMoneyPiece(g)) {
       const top = topOfPile(list, g);
@@ -577,7 +597,7 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
     // over the pile's. So: while its outline as it is turned is over the thing's by more than `inM` it stays
     // over the thing, and from there it comes down evenly to its place (`held`), no faster than it can (below).
     if (!lay && turnBy !== null && whole > 0) {
-      const last = outlineLeavesAt(from, to, whole, fin(t.data.fromYaw, 0), turnBy, g, own);
+      const last = outlineLeavesAt(from, to, whole, fin(t.data.fromYaw, 0), turnBy, g, own, size);
       if (last >= 0 && last < whole) {
         const gone = ((p[0] - from[0]) * (to[0] - from[0]) + (p[2] - from[2]) * (to[2] - from[2])) / whole;
         const h = gone <= last ? over : to[1] + (over - to[1]) * Math.sqrt(Math.max(0, whole - gone) / (whole - last));
@@ -784,8 +804,9 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const ride = leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? move.ride : 0;
     const firstMost = !isCard && leaves >= steps.touch ? FIRST_RISE_FROM_HAND_M : ride > 0 ? Math.max(OVER.riseMPerM * across, Math.sqrt(Math.max(0, (OVER.stepM - ride) * (OVER.stepM - ride) - across * across))) : Infinity;
     // A card that goes on by its own slide (not late on a push's clock) turns evenly with its way, as it is drawn above.
-    const turnBy = isCard && !(move.cutAt === null && steps.arriveBy !== undefined) ? turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0)) : null;
-    at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, across, firstMost, turnBy, lands - tick);
+    const late = move.cutAt === null && steps.arriveBy !== undefined;
+    const turnBy = !late ? turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0)) : null;
+    at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, across, firstMost, turnBy, lands - tick, !late);
   }
   // A piece of money a hand has, or that goes on, is drawn over the cards that lie under it (`overLyingCards`),
   // from the tick it has moved from where it lay.

@@ -62,7 +62,21 @@
 //      puppet step after it: the stamp is written with that action, its variant and its start, a hand at it;
 //      his giver is asked for "push the pot"; his next action cuts it. One who does neither of the pot's
 //      actions for the whole wait: "pull in the pot", alone, as before.
-// WHAT THIS ROW DOES NOT SHOW: that Sal pushes when the pot goes. When he plays "push the pot" is his puppet's
+//
+// AND THE PIECES DO NOT GO THROUGH MONEY (the same item, and (i): "any thing on the felt"). 3d36a079 lifted a
+// piece over what stands and left money out ("not lifted over money"). MEASURED on a trial join of 1e901f58
+// with the first table's f11bb5f5, night.first of seed 5 with the three men built, as drawn (a probe, each
+// stack that goes against each stack drawn at rest, over 2 mm in from above and over 1 mm in height): 1,770
+// pair-ticks, 892 pairs in the night; 605 pair-ticks in the pile the piece goes to (it comes up its way
+// evenly, so it meets the upper pieces of its own pile side on) and 438 beside its end (the pile next to it).
+//  12. the pot pushed with no hand at it: no piece on its way is over 1 mm inside a piece of money that is
+//      drawn at rest (where it is drawn: one that waits to go where it lay, one that has landed where it
+//      lands), and none steps over 60 mm.
+// WHAT ROW 12 DOES NOT SHOW: a piece a hand carries (it is drawn at the man's hold: the men's); a piece a hand
+// lets go already inside a pile; a pile the piece cannot get over (it is not thrown up at it: B8040 (2)); a
+// piece that slides late on a push's clock (its step is 50 mm across and may be no longer: tests/table.touchlate).
+//
+// WHAT ROW 11 DOES NOT SHOW: that Sal pushes when the pot goes. When he plays "push the pot" is his puppet's
 // (src/scenes/sal/puppet/respond.ts, on pot_ended), not the table's; until that is on pot_pushed, row 11's
 // first case does not come up in the game.
 // Ticks are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
@@ -137,7 +151,7 @@ const stands = (g: Thing): boolean => g.where === "table" && g.heldBy === null &
 
 interface Piece { nth: number; t0: number; left: number; alone: boolean; last: Vec3; ended: boolean }
 interface Move { key: string; first: number; pieces: Map<string, Piece> }
-interface Read { moves: Move[]; over: string[]; longest: number; notLanded: string[]; pushedAt: number; inside: string[]; deepest: number; deepestIn: string; wayTicks: number; highest: number; drawn: Map<string, Vec3>; under: [number, number][]; setAt: string }
+interface Read { inMoney: string[]; deepestMoney: number; moves: Move[]; over: string[]; longest: number; notLanded: string[]; pushedAt: number; inside: string[]; deepest: number; deepestIn: string; wayTicks: number; highest: number; drawn: Map<string, Vec3>; under: [number, number][]; setAt: string }
 /** A thing this file sets down on the tick of the push: the ashtray one step from the pot, or the whiskey bottle at a place given. */
 type SetDown = { ashtray: true } | { bottleAt: [number, number] };
 /** Sets a thing that stands at rest down at (x, z) on the top there, at rest. */
@@ -157,7 +171,7 @@ const readNight = (seed: number, to: "You" | "Vince", set?: SetDown): Read => {
   const world: World = night.engine.world;
   const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
   const moves = new Map<string, Move>();
-  const r: Read = { moves: [], over: [], longest: 0, notLanded: [], pushedAt: -1, inside: [], deepest: 0, deepestIn: "", wayTicks: 0, highest: 0, drawn: new Map(), under: [], setAt: "" };
+  const r: Read = { inMoney: [], deepestMoney: 0, moves: [], over: [], longest: 0, notLanded: [], pushedAt: -1, inside: [], deepest: 0, deepestIn: "", wayTicks: 0, highest: 0, drawn: new Map(), under: [], setAt: "" };
   for (let n = 0; n < ticks; n++) {
     night.engine.step(1);
     const tick = world.tick;
@@ -226,6 +240,20 @@ const readNight = (seed: number, to: "You" | "Vince", set?: SetDown): Read => {
           if (deep > r.deepest) { r.deepest = deep; r.deepestIn = `${g.id} at tick ${tick} (${t.id})`; }
           if (deep > INSIDE_M) r.inside.push(`${t.id} of ${key} in ${g.id} at tick ${tick}: ${(deep * 1000).toFixed(2)} mm`);
         }
+        // Row 12: against every piece of money as it is drawn at rest (the points drawn in 1 mm from its edge: two pieces of one pile lie edge on edge).
+        if (d && d.part === "goes") {
+          const inner = pts.map((point): Vec3 => [p[0] + (point[0] - p[0]) * 0.97, point[1], p[2] + (point[2] - p[2]) * 0.97]);
+          for (const g of list) {
+            if (g === t || (g.kind !== "stack" && g.kind !== "roll") || g.where !== "table" || g.heldBy !== null) continue;
+            const dg = drawnOnMove(world, g, tick);
+            if (dg ? dg.hidden || (dg.part !== "stands" && dg.part !== "landed") : g.data.path === true) continue;
+            const at: Thing = dg ? ({ ...g, p: dg.p, q: dg.q } as Thing) : g;
+            if (Math.hypot(at.p[0] - p[0], at.p[2] - p[2]) > 0.2) continue;
+            const deep = deepIn(inner, at);
+            if (deep > r.deepestMoney) r.deepestMoney = deep;
+            if (deep > INSIDE_M) r.inMoney.push(`${t.id} of ${key} in ${g.id} at tick ${tick} (${tick - r.pushedAt} after the push): ${(deep * 1000).toFixed(2)} mm, drawn at ${p.map((x) => (x * 1000).toFixed(1)).join(", ")}, it at ${at.p.map((x) => (x * 1000).toFixed(1)).join(", ")}`);
+          }
+        }
       }
       // The move is over for this piece: the world has it at rest and the reader says nothing or that it has landed.
       const over = !t.data.path && t.where === "table" && (!d || d.part === "landed");
@@ -292,6 +320,21 @@ describe("the pot's pieces go over what stands on the felt (B8026, 4 iii)", () =
         console.log(`MEASURED hand.whole, seed ${seed}, made-up giver with no steps for a pot, ${which} (pushed on tick ${r.pushedAt}): ${r.wayTicks} piece-ticks on the way; ${r.inside.length} piece-ticks over 1 mm in a thing (${[...things].join(", ") || "none"}); deepest ${(r.deepest * 1000).toFixed(2)} mm${r.deepestIn ? ` in ${r.deepestIn}` : ""}; highest over the felt as it goes ${(r.highest * 1000).toFixed(1)} mm; longest step ${(r.longest * 1000).toFixed(2)} mm.`);
         expect(r.wayTicks, "piece-ticks read").toBeGreaterThan(6);
         expect(r.inside.slice(0, 8), "piece-ticks in a thing on the way").toEqual([]);
+        expect(r.over.slice(0, 8), "steps over 60 mm").toEqual([]);
+      });
+    }
+  }
+});
+
+describe("the pot's pieces do not go through money (B8026, 4 i and iii)", () => {
+  for (const seed of [2, 5, 9]) {
+    for (const to of ["You", "Vince"] as const) {
+      const which = to === "You" ? "the pot pushed to the player by the dealer's stamp" : "the pot pushed to Vince by his own stamp";
+      it(`12. hand.whole, seed ${seed}, a made-up giver with no steps for a pot, ${which}: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick`, () => {
+        const r = readNight(seed, to);
+        console.log(`MEASURED hand.whole, seed ${seed}, made-up giver with no steps for a pot, ${which} (pushed on tick ${r.pushedAt}): ${r.wayTicks} piece-ticks on the way; ${r.inMoney.length} over 1 mm inside a piece of money drawn at rest, deepest ${(r.deepestMoney * 1000).toFixed(2)} mm; highest over the felt ${(r.highest * 1000).toFixed(1)} mm; longest step ${(r.longest * 1000).toFixed(2)} mm. ${r.inMoney.slice(0, 3).join(" | ")}`);
+        expect(r.wayTicks, "piece-ticks read").toBeGreaterThan(6);
+        expect(r.inMoney.slice(0, 8), "piece-ticks inside money on the way").toEqual([]);
         expect(r.over.slice(0, 8), "steps over 60 mm").toEqual([]);
       });
     }
