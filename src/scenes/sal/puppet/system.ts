@@ -22,7 +22,7 @@ import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, spokenLook, linePointOf, reactionLook } from "../../men/lineacts";
 import { coinStepAt, stepGesture } from "../../men/gesture";
 import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePeanut, notePhysical } from "../../men/physicals";
-import { noteDodge } from "../../men/dodge";
+import { DODGE_ARG, isRetreat, noteDodge, RETREAT_ACTION, retreatAsked, retreatMayBegin } from "../../men/dodge";
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
@@ -580,6 +580,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     const name = hasAction(rawName) ? rawName : "idle";
     const def = safeActionOf(name);
+    // VINCE'S WORDLESS RETREAT (the lead's B9221; src/scenes/men/dodge.ts): its variant is drawn from a stream
+    // nothing else reads and is not kept as the action's last one, and the rest begun over it draws nothing and
+    // is the rest he left. So no other pick of the night moves by a retreat.
+    const retreat = isRetreat(name, args);
+    const afterRetreat = name === "idle" && isRetreat(s.action, s.args);
     // Every action starts from where his hands and trunk are now.
     const before = toldAt(s, T, ch, ctx.config);
     // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
@@ -690,14 +695,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // his rest's own draw does (B237 (3)): the game never asked for that run, and no other draw of the night
       // moves by it. MEASURED on 2fbdb30f, seed 3: with those runs drawing from `.variant`, Sal's seven sips
       // after tick 45,000 took variants 3, 3, 2, 3, 2, 2, 3 where the night without them takes 1, 1, 2, 1, 3, 1, 2.
-      v = ctx.random.stream(byBeats ? `${ch.unit}.laughbeats` : `${ch.unit}.variant`).int(def.variants);
-      if (v === s.lastVariant[name]) v = (v + 1) % def.variants;
+      v = ctx.random.stream(byBeats ? `${ch.unit}.laughbeats` : retreat ? `${ch.unit}.dodge` : `${ch.unit}.variant`).int(def.variants);
+      if (!retreat && v === s.lastVariant[name]) v = (v + 1) % def.variants;
     }
     // B752: a push the run squeezed (`ticks` given) is drawn as a variant whose release can be drawn in those
     // ticks. Only where the engine's ticks are the length of what is drawn: a man with `clipSteps` draws his
     // performance at its own length and is left his pick.
     if (ticks !== undefined && !options.clipSteps) v = pushVariantFor(name, v, Math.max(k, Math.floor(ticks / k) * k));
-    if (name !== "idle") s.lastVariant[name] = v;
+    if (name !== "idle" && !retreat) s.lastVariant[name] = v;
     // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
     ch.flags.action(name, v);
     // His idle's own draw (B237 (3)): a number from a stream nothing else reads, so no other draw of the night
@@ -705,7 +710,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // row `idlePick % rows` from `actionSince`. The number is moved on until its step from the one before is
     // divided by none of 2, 3, 5, 7, 11 and 13: then `% rows` never gives the same row twice running, for any
     // count of rows from 2 to 16. The stand-in does not read it: his idle is his rest.
-    if (name === "idle") s.idlePick = idlePickAfter(s.idlePick, ctx.random.stream(`${ch.unit}.idle`).int(IDLE_PICKS));
+    if (name === "idle" && !afterRetreat) s.idlePick = idlePickAfter(s.idlePick, ctx.random.stream(`${ch.unit}.idle`).int(IDLE_PICKS));
     s.action = name;
     s.variant = v;
     s.args = args;
@@ -751,6 +756,24 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
       look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
     }
+  };
+
+  /**
+   * The most ticks a retreat begun on puppet step `T` can last (src/scenes/men/dodge.ts): the longest of its
+   * variants, each as `start` would give it. His slice is not written and no stream is read.
+   */
+  const retreatTicksAtMost = (s: ManState, T: number, ctx: Ctx, k: number): number => {
+    const def = safeActionOf(RETREAT_ACTION);
+    let most = 0;
+    for (let v = 0; v < def.variants; v++) {
+      let ticks = Math.max(k, Math.floor(ticksOf(def.seconds([DODGE_ARG], { unit: ch.unit, variant: v }), ctx) / k) * k);
+      const steps = options.clipSteps
+        ? options.clipSteps({ ...s, action: RETREAT_ACTION, variant: v, args: [DODGE_ARG], actionSince: T, lineAtStart: s.lineId ?? s.lastLineId ?? null, lineSinceAtStart: s.lineSince }, k)
+        : null;
+      if (steps !== null && Number.isFinite(steps) && steps >= 1) ticks = Math.floor(steps) * k;
+      most = Math.max(most, ticks);
+    }
+    return most;
   };
 
   /**
@@ -887,7 +910,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       }
     }
     // A reach toward Vince that he dodged on the shop's step before this one (the lead's B9181): his open palm, once.
-    if (me === "Vince") noteDodge(s, world, tick, T, k);
+    if (me === "Vince" && !noteDodge(s, world, tick, T, k) && retreatAsked(s, world, tick)) s.inbox.push({ action: RETREAT_ACTION, args: [DODGE_ARG] });
     // A thing hit him this tick (the things step before the men; kit/13: "The man flinches at once").
     // The face player blinks on this tick. His pose does not read it, so it is written on the tick itself.
     // The hits before it that are still in his gasp are kept too (the lead's B8602 and B8611): one thing that
@@ -962,7 +985,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     let lookTo: string | null | undefined;
     let asked: Response | null = null;
     let cards: string | null = null;
+    // Vince's retreat from a reach he dodged (src/scenes/men/dodge.ts) is no reaction among the others: it takes
+    // no other's turn on this step and begins last, below, if nothing else of his has.
+    let retreatNow = false;
     for (const r of inbox) {
+      if (isRetreat(r.action, r.args)) {
+        retreatNow = true;
+        continue;
+      }
       // A dart already caught by the free arm is not an answer to queue
       // for when he sits down. Keep the look, never replay the catch.
       if (me === "Sal" && s.action === TAKE_ACTION && r.action === "answer" &&
@@ -1299,7 +1329,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const playerMoved = s.playerMovedAt !== null && T - s.playerMovedAt <= ticksOf(PLAYER_HOLDS_EYES_SECONDS, ctx);
 
     // ---- where he looks ----
-    const acting = T < s.actionUntil && s.action !== "idle";
+    // (Vince's wordless retreat, src/scenes/men/dodge.ts, is his rest to his eyes: he looks where he would have.)
+    const acting = T < s.actionUntil && s.action !== "idle" && !isRetreat(s.action, s.args);
     const lookStream = ctx.random.stream(`${ch.unit}.look`);
     const second = ctx.clock.tickHz;
     // ONE LOOK WHILE A MAN'S OWN ROW SOUNDS (the lead's B1694 (4), Dec 6, 2026: the men's e099d8e3 and the
@@ -1401,6 +1432,16 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       }
       look(s, target, T, ticksOf(lookStream.range(1.2, 3.2) * ch.tempo, ctx), world, ctx, k);
       void second;
+    }
+
+    // ---- Vince's wordless retreat (the lead's B9221; src/scenes/men/dodge.ts) ----
+    // On this step alone (it is never kept), in his rest, where nothing was ordered or asked of him on this step
+    // and his hands hold nothing but his cards.
+    if (retreatNow && musts.length === 0 && !may && !asked && retreatMayBegin(s, world, T, retreatTicksAtMost(s, T, ctx, k))) {
+      const told = toldAt(s, T, ch, ctx.config);
+      if (told.holdR === null && (told.holdL === null || (told.holdL === "cards" && s.cards === "held")) && told.carried.length === 0) {
+        start(s, RETREAT_ACTION, [DODGE_ARG], T, world, ctx, k);
+      }
     }
 
     // ---- his idle business, when nothing of the game is his to do ----

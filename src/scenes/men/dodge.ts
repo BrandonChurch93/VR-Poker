@@ -78,3 +78,44 @@ export function noteDodge(s: ManState, world: Readonly<Pick<World, "shop"> & Par
   s.gesture = { id: DODGE_GESTURE, cue: T, until: T + DODGE_WAIT_STEPS * k, since: T };
   return true;
 }
+
+// THE WORDLESS RETREAT (the lead's B9221, Dec 16, 2026: "take option 2 ... narrow own stream for the wordless
+// retreat, independent of ordinary variants AND rests, no cuts to occupied hands, no overwriting waiting work.
+// The two existing in-room sounds are appropriate").
+//
+// A reach he dodged for which no palm was asked (a stroke of his in motion, answers that wait, the warning too
+// near its last tick) is answered by his body: his existing "lean back", begun as an action of his own with the
+// argument below. kit/13-SHOP.md, section 6, says he "dodges or blocks every reach"; what he does when his hand
+// is taken it does not say (a gap, named to the lead, who ruled B9221).
+//   - It begins only in his rest, on the step nothing else of his begins, with nothing ordered, queued or awaited
+//     and nothing in either hand but his cards: it cuts no sip, deal, take or catch, and is never kept for later.
+//   - It ends before his next business would begin, so that business begins on the tick it would have.
+//   - Its variant is drawn from a stream of its own and turns no other pick; the rest after it draws nothing and
+//     is the rest he left (src/scenes/sal/puppet/system.ts, `start`).
+//   - His next move of the game cuts it, as it cuts any lean back.
+/** His body's action for the retreat: his own, existing. */
+export const RETREAT_ACTION = "lean back";
+/** The argument that names a lean back as the retreat. No reader of a lean back's argument knows the word. */
+export const DODGE_ARG = "dodge";
+export const isRetreat = (action: string | undefined, args: readonly (string | number)[] | undefined): boolean =>
+  action === RETREAT_ACTION && args?.[0] === DODGE_ARG;
+
+/** True on the step after a reach he dodged for which his palm is not the answer: no palm of his stands or waits. */
+export function retreatAsked(s: Readonly<ManState>, world: Readonly<Pick<World, "shop">>, tick: number): boolean {
+  const d = world.shop.vinceDodged;
+  if (!d || d.tick !== tick - 1) return false;
+  return !(s.gesture?.id === DODGE_GESTURE && !s.gesture.done);
+}
+
+/**
+ * True when a retreat of at most `ticksAtMost` may begin on his puppet step `T`: he rests, nothing of his is
+ * ordered, queued or awaited, he says nothing, he takes, catches and holds nothing of another act, and it is
+ * over before his next business. What his hands hold is asked by the caller, which knows his pose.
+ */
+export function retreatMayBegin(s: Readonly<ManState>, world: Readonly<Pick<World, "shop">>, T: number, ticksAtMost: number): boolean {
+  if (s.action !== "idle" || s.queue.length > 0 || s.awaits.length > 0 || (s.busyUntil != null && s.busyUntil > T)) return false;
+  if (s.lineId !== null) return false;
+  if (s.counter || s.catchMotion || s.dip || s.homing || (s.carried?.length ?? 0) > 0) return false;
+  if (world.shop.dartHeld?.some((held) => held.man === "Vince")) return false;
+  return T + ticksAtMost <= s.nextBusinessAt;
+}
