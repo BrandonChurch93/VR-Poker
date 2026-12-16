@@ -139,10 +139,10 @@ const nightOf = (world: World): Night => {
 };
 
 /**
- * The review pieces: the presets whose take says picked rows in place of drawn ones (src/capture/presets.ts,
- * `picks`; tests/faces.wordless holds this list against the presets). A piece's voice rows are its picked rows
- * and the game's own laugh alone (tests/engine.reviewhand), so the men make no sound of this file in a world of
- * such a preset, live or in a take alike (the lead's B8052: review.hand is not broken; B8067: an isolated piece).
+ * The review piece review.hand alone (the lead's B8119), whose take says 23 picked rows in place of drawn ones
+ * (src/capture/presets.ts, `picks`). Its voice rows are those rows and the game's own laugh alone
+ * (tests/engine.reviewhand), so the men make no sound of this file in a world of that preset, live or in a take
+ * alike (the lead's B8052: review.hand is not broken). Another preset with picked rows is not here by rule.
  */
 export const PICKED_PIECES: readonly string[] = ["review.hand"];
 

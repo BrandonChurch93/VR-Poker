@@ -267,10 +267,10 @@ describe("one sound by hand, at a quiet tick of that night's world", () => {
     expect(wordlessOf(world).at(-1)).toMatchObject({ id: "F1.20", man: "Vince", tick: T1 + SETTLE });
   }, 600000);
 
-  it("says no row in a world of a review piece (a preset with picked rows), live or in a take, where the same world under the night's own preset says it", async () => {
-    // The list in the file is the presets' own: every preset with picked rows, and no other.
-    expect([...PICKED_PIECES].sort()).toEqual(Object.keys(gamePresets).filter((name) => (gamePresets as Record<string, { picks?: unknown }>)[name]!.picks !== undefined).sort());
-    expect(PICKED_PIECES).toContain("review.hand");
+  it("says no row in a world of the review piece review.hand, live or in a take, where the same world under the night's own preset says it", async () => {
+    // The lead's B8119: the one piece, review.hand with its 23 picked rows, and no other preset by rule.
+    expect(PICKED_PIECES).toEqual(["review.hand"]);
+    expect((gamePresets as Record<string, { picks?: unknown }>)["review.hand"]!.picks).toBeDefined();
     const { world, ctx } = await quietWorld();
     // Later than every tick of the tests above (they end before the night's last tick + 80 spacings).
     const T0 = world.tick + 80 * SPACING;
