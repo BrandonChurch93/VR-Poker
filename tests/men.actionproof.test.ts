@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { passedCases, responseProofs, salProofs, ticksFor, voiceProof, type Evidence } from "../src/scenes/men/actionproof.tool";
+import { liveSalProof, passedCases, responseProofs, salProofs, ticksFor, voiceProof, type Evidence } from "../src/scenes/men/actionproof.tool";
 import { readNightProof } from "../src/scenes/men/nightproof.tool";
-import { advance, loadActor, readBody } from "../src/scenes/men/partsrows.tool";
+import { advance, livePartArg, loadActor, readBody } from "../src/scenes/men/partsrows.tool";
 import saved from "../src/scenes/men/drawnnight.rows.json";
 
 const at = "Dec 16, 2026, 8:35 AM MT", commit = "a".repeat(40);
@@ -18,6 +18,76 @@ const report = () => ({
   success: true, numFailedTests: 0, numFailedTestSuites: 0, numPassedTests: 1, numTotalTests: 3,
   testResults: [{ name: "/game/tests/" + file + ".test.ts", status: "passed",
     assertionResults: [result("passed"), result("skipped", "filtered"), result("todo", "not built")] }],
+});
+
+type Case = { file: string; title: string; suite: string; status: string };
+const liveReport = (cases: Case[]) => ({
+  ...report(), numPassedTests: cases.filter(c => c.status === "passed").length, numTotalTests: cases.length,
+  testResults: [...new Set(cases.map(c => c.file))].map(file => ({
+    name: "/game/tests/" + file + ".test.ts", status: "passed",
+    assertionResults: cases.filter(c => c.file === file).map(c => result(c.status, c.title, c.suite)),
+  })),
+});
+
+describe("one live Sal move at a time", () => {
+  const swap = "sal.action.swap-cards", extra = "sal.act.B5.01";
+  it("never falls back to the whole-night path for a malformed or repeated --part", () => {
+    expect(livePartArg(["--reports", "whole.json"])).toBeNull();
+    for (const part of [swap, extra]) expect(livePartArg(["--part", part])).toBe(part);
+    for (const args of [["--part"], ["--part", ""], ["--part", "--reports"], ["--part", "sal.act.H2.02"],
+      ["--part", swap, "--part", extra], ["--part", swap, "--part", swap], ["--part=" + extra]]) {
+      expect(() => livePartArg(args)).toThrow(/--part/);
+    }
+    for (const id of ["", "sal.act.H2.02", swap + ".1", extra + ".1"])
+      expect(() => liveSalProof(id, () => {})).toThrow("Part proof: unsupported live part " + id);
+  });
+
+  it.each([swap, extra])("%s needs every exact case of its own, independently of other reports and unused clips", part => {
+    const cases: Case[] = [];
+    liveSalProof(part, (file, title, suite) => {
+      expect(suite).toBeTruthy();
+      cases.push({ file, title, suite: suite!, status: "passed" });
+    });
+    const inFile = (file: string) => cases.filter(c => c.file === file);
+    if (part === swap) {
+      expect(cases).toHaveLength(13);
+      for (const tier of ["rough", "film"]) {
+        const drawn = inFile("men.salswap").filter(c => c.suite.includes("exchange on " + tier + ":"));
+        expect(drawn).toHaveLength(5);
+        for (const seed of [2, 1987])
+          expect(drawn.some(c => c.title.startsWith(`seed ${seed}: each card he gives up`))).toBe(true);
+        for (const phrase of ["switch on and off", "only on some ticks", "cut before a let go"])
+          expect(drawn.some(c => c.title.includes(phrase))).toBe(true);
+      }
+      const stamps = inFile("table.handsteps");
+      expect(stamps).toHaveLength(3);
+      for (const phrase of ["night.first, seed 2", "all nine go alone", "let-go tick itself"])
+        expect(stamps.some(c => c.title.includes(phrase))).toBe(true);
+    } else {
+      expect(cases).toHaveLength(16);
+      const story = inFile("men.storyphysical");
+      expect(story.filter(c => c.suite.startsWith("B5.01 (Sal, B5.m01)"))).toHaveLength(8);
+      expect(story.some(c => c.title.startsWith("the control:") && c.title.includes("sends nothing back"))).toBe(true);
+      expect(story.filter(c => c.suite.startsWith("B5.01, the event through his hand:")).map(c => c.title.split(":")[0]).sort())
+        .toEqual(["seed 1, film", "seed 1, rough", "seed 2, rough"]);
+      const hand = inFile("men.salslideback");
+      expect(hand.filter(c => c.suite.startsWith("the plan of Sal's hand"))).toHaveLength(3);
+      expect(hand.some(c => c.title.includes("autoplay night of seed 1"))).toBe(true);
+      expect(hand.filter(c => c.suite.startsWith("Sal's right hand")).map(c => c.title.split(":")[0]).sort()).toEqual(["film", "rough"]);
+    }
+    const prove = (list: Case[]) => liveSalProof(part, passedCases([liveReport(list)]));
+    expect(prove(cases)).toMatchObject({ part, clips: [], note: expect.stringMatching(/^MEASURED /) });
+    for (const c of cases) {
+      const rest = cases.filter(other => other !== c);
+      expect(() => prove(rest)).toThrow(/missing pass/);
+      for (const bad of [{ status: "skipped" }, { file: "wrong" }, { suite: "other" }, { title: part + ".1" }])
+        expect(() => prove([...rest, { ...c, ...bad }])).toThrow(/missing pass/);
+      const otherTier = (text: string) => text.replace(/rough|film/g, t => t === "rough" ? "film" : "rough");
+      if (/rough|film/.test(c.title + c.suite))
+        expect(() => prove([...rest, { ...c, title: otherTier(c.title), suite: otherTier(c.suite) }])).toThrow(/missing pass|duplicate/);
+      expect(() => prove([...cases, c])).toThrow(/duplicate/);
+    }
+  });
 });
 
 describe("only measured actions move in the register", () => {

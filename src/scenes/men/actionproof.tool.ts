@@ -157,6 +157,66 @@ export function salProofs(passed: Passed, proof: NightProof): Map<string, Eviden
   return out;
 }
 
+/** These two moves are drawn by the live hands and table, not by the separate clips
+ * in the body file. Each has its own complete set of positive and negative cases. */
+export function liveSalProof(part: string, passed: Passed): Evidence {
+  const requireCases = (file: string, suite: string, titles: string[]) => {
+    for (const title of titles) passed(file, title, suite);
+  };
+  const table = "src/scenes/table/";
+  if (part === "sal.action.swap-cards") {
+    for (const tier of tiers) {
+      requireCases("men.salswap", `Sal's own exchange on ${tier}: the cards he gives up, as drawn (B8546, B8682, B8698)`, [
+        ...[2, 1987].map(seed => `seed ${seed}: each card he gives up is in his left hand until its let go, then goes to the pile inside the house bars`),
+        "seed 2: with the switch on and off the game, his actions, the cards he keeps and his fresh cards are the same on every tick; off, nothing waits",
+        "seed 2: a night drawn only on some ticks draws them as the night drawn on every tick",
+        "seed 2: his action cut before a let go: what is left in his hand is let go on that tick",
+      ]);
+    }
+    requireCases("table.handsteps", "a card that goes alone with a way from a man's hand still on it (HandMove.ride)", [
+      "night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them",
+      "the same night with Sal's exchange switched off (as it was): all nine go alone, written late, with a way from the hand on them; none is let go from his fan",
+    ]);
+    requireCases("table.handsteps", "the names a scene registers against (handsteps.ts)", [
+      "an action cut on the let-go tick itself is no cut before the let go: its slide is its own, and after a late let go it goes by the late road; a tick sooner the least stands",
+    ]);
+    return {
+      part, clips: [],
+      files: ["src/scenes/sal/swap.ts", table + "salswap.ts", table + "cards.ts", table + "index.ts", table + "draw.ts", table + "onmove.ts"],
+      note: 'MEASURED tests/men.salswap.test.ts, rough and film, seeds 2 and 1987: on "dealer draws" his left hand carries and releases the discards. Seed 2 also checks switch off, sparse draws and cuts. ' +
+        "tests/table.handsteps.test.ts: seed 2, four first-tick releases and five late stamps; off, all nine late. The reader also checks a cut on the let-go tick. Live exchange, not the separate swap clip.",
+    };
+  }
+  if (part === "sal.act.B5.01") {
+    requireCases("men.storyphysical", "B5.01 (Sal, B5.m01): the player pushes more than the round allows", [
+      "the game: the move is the round's amount, the rest is named slid back on the move itself; no stacks_returned and no refusal follows",
+      "the money is kept: on the table the player has what the game says he has, the pot what the game says is in it, and none is made or lost",
+      "the stacks: the three he pushed too many go back from where they lie to his pile, under the dealer's name, from the move's tick; none of the pot's goes",
+      "the roll: its change is in his pile by the dealer's breaking it; nothing is slid back a second time",
+      'Sal: with no roll to break, his action "slide stacks back" to the player begins on his body\'s next step after the move, while the stacks are on their way',
+      "the talk: before the draw Sal says B5.01 once after the move",
+      "after the draw, where the hands push a roll worth more than the extra and the game breaks none: the roll goes back whole to its place, Sal's hand goes with it, and the money is the game's count",
+      "the control: a move of the player's that pushes no more than the round takes sends nothing back and starts no slide of Sal's",
+    ]);
+    requireCases("men.storyphysical", "B5.01, the event through his hand: the game's move, his action, his hand on the stacks, the stacks in the player's money",
+      ["1, rough", "2, rough", "1, film"].map(run => `seed ${run}: each of the three stacks stands, rides his right hand and moves in it, goes alone and rests his`));
+    requireCases("men.salslideback", "the plan of Sal's hand for the extra, from the stamps alone (B5.01)", [
+      "it is read only where the action's args name the extra, and it runs out",
+      "the share goes in, stays whole from the touch to the end of the follow, and goes out; an action of the game after the let go takes the arm",
+      "an autoplay night of seed 1 has no such plan on any tick",
+    ]);
+    requireCases("men.salslideback", "Sal's right hand is on the extra the player pushed too many, as drawn (B5.01, seed 1, by the hands' own push)",
+      tiers.map(tier => `${tier}: the hold reaches the stacks by the table's touch, stays on them to its let go, his other arm rests, and the ticks of the game and of the table's move are as they were`));
+    return {
+      part, clips: [],
+      files: [sal + "slideback.ts", sal + "handsteps.ts", sal + "man.ts", "src/scenes/sal/puppet/respond.ts", table + "onmove.ts", table + "money.ts"],
+      note: 'MEASURED tests/men.storyphysical.test.ts: the overbet starts "slide stacks back"; three stacks ride his right hand back to the player (rough seeds 1 and 2, film seed 1). ' +
+        "Game checks: stacks (seeds 1, 2, 4), rolls (5, 3), after the draw (1), money, the line and no-extra control. tests/men.salslideback.test.ts: plan and release, seed 1 autoplay negative, seed 1 hand contact on rough and film. No second reach or separate B5.01 clip at the line.",
+    };
+  }
+  throw new Error("Part proof: unsupported live part " + part);
+}
+
 export const vinceVoices = ["F1.24", "F1.26"] as const;
 export function voiceProof(id: typeof vinceVoices[number], passed: Passed, read: (file: string) => Buffer): Evidence {
   const suite = "a whole night with the wordless sounds and without";
