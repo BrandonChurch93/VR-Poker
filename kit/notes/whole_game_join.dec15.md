@@ -426,3 +426,7 @@
 ## 4:01 AM Dec 16: Donnie exchange patch
 - MEASURED on b36a6909d: kit/notes/patches/donnieswap-on-lead-b36a6909.patch (5 files); 9 files, 75 tests pass with it (men.donnieswap 6, men.swap, men.wriststeps, scene.men.holds, table.fansteps, men.rowseconds, men, scene.donnie.actions, table.carryfan); table.fanaim 3 of 3.
 - MEASURED night.first seed 1987, 30,000 ticks, both tiers: asks 4, swaps drawn whole 3, 1 ask has "drum the rail" on its clock end and no swap; wrists 56.0 mm; the world the same on every tick with the swap off.
+
+## 4:16 AM Dec 16: Donnie exchange, wider check
+- MEASURED rough, night.first, seeds 1987, 2, 3, 7, 110,000 ticks, with the first patch: over 60 mm at swap file step 8 (64.4-64.5 L, 62.3-62.5 R; 1987@106928, 3@14276, 7@61328), a sip cutting the swap (seed 2@12352-12368, R 66.6-74.9), a lean back cutting it (3@94388, L 62.9). Mailed lead (2034) and men.
+- Second patch in work: halves 8, 9, 10 (28 drawn steps); tests/men.donnieswap 9 pass + 2 todo (the two cut-ins, open, the pace is the men's), men.swap 4 of 4.
