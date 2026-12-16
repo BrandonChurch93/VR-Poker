@@ -486,3 +486,6 @@
 - The lead's new base E = lead/gameplay 6d1c26d881. Of the assembly's 37 files, E lacks only three bench pictures; `sal:played --check` exits 1 on E (PLAYED.md row order).
 - B8596 cash hit on Sal (local branch scratch/whole-game-salcash-on-e, not pushed): the answer started, plus the men's cash pose laid on his arm inside it (new sal/built/cashreach.ts, 4 lines in man.ts, asked of men). MEASURED both throws: 420 ticks, 0 differ in happenings, counts, owners and places with the answer and without; index on the stack 0.00 mm; wrist step 58.3 mm alone, 74.0 mm where it cuts his call for the antes (OPEN).
 - Sal's swap: card in his hand evened, longest step 45 mm (was 260); men said yes to one respond.ts line (two musts).
+
+## 6:41 AM Dec 16: Sal cash pushed
+scratch/whole-game-salcash-on-e d6044c484c + f15ac0320c on E 6d1c26d881. men.salcash 12 pass; salpot 1 of 4 and endsbyhands 6 of 14 red on E alike. PLAYED.md cites line numbers: remake after any man.ts or system.ts edit. Mail 2043 sent. Next: Donnie cash B8605.
