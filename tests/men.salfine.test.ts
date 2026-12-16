@@ -191,7 +191,8 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
           if (!stood) stood = ankles();
           const stack = taken ? (drawnOnMove(world, taken.thing, tick)?.p ?? taken.thing.p) : null;
           // An action of his own that begins in the 300 ticks after the take (his ante: see the counts' row) is
-          // not the take's and not judged here: its steps are told apart and printed.
+          // not the take's and not judged here: its steps are told apart and printed. They are held to the same
+          // 60 mm in the ante's own suite, tests/men.salownante.test.ts (the lead's B9122).
           const elsewhere = !!take && tick >= take.until && s.action !== "idle" && s.action !== TAKE_ACTION;
           if (prev && elsewhere) {
             const d = far(wrist, prev.wrist);
