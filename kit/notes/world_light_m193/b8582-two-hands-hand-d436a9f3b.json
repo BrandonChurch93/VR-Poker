@@ -1,0 +1,674 @@
+{
+  "note": "Two-hand WebXR emulator run (controllers or tracked hands) on real game and real table; no fake API or device button shortcuts. Emulator is not a headset.",
+  "profile": "Meta Quest 3",
+  "mode": "hand",
+  "seeds": [
+    2,
+    4,
+    5
+  ],
+  "errors": [],
+  "results": [
+    {
+      "mode": "hand",
+      "seed": 2,
+      "ok": true,
+      "elapsedMs": 8761,
+      "tick": 10447,
+      "xrFrames": 10453,
+      "handsEnded": 2,
+      "reachedHand2": true,
+      "hand2YouAntePaid": true,
+      "hand2Dealt": true,
+      "hand2Ended": true,
+      "initialTotalStacks": 80,
+      "stakesMismatchTicks": 0,
+      "firstStakesMismatch": null,
+      "topUpEvents": [],
+      "lostTicks": 0,
+      "kinds": {
+        "tracked": 20894
+      },
+      "maxWristErrorMm": 0,
+      "maxUnderFeltMm": 0,
+      "hand1": {
+        "handNumber": 1,
+        "startedAtTick": 120,
+        "beforeSnapshot": {
+          "tick": 120,
+          "handNumber": 0,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        },
+        "youAnteAtTick": 528,
+        "dealtAtTick": 829,
+        "endedAtTick": 5035,
+        "winners": [
+          "Sal"
+        ],
+        "potPaidStacks": 7,
+        "actions": [
+          "150:Donnie:ante_paid",
+          "180:Vince:ante_paid",
+          "210:Sal:ante_paid",
+          "528:You:ante_paid",
+          "1343:Donnie:check",
+          "1842:You:bet(1)",
+          "1927:Vince:fold",
+          "2089:Sal:call(1)",
+          "2269:Donnie:call(1)",
+          "2510:Donnie:cards_swapped",
+          "3232:You:cards_swapped",
+          "3370:Sal:cards_swapped",
+          "3552:Donnie:check",
+          "4015:You:check",
+          "4147:Sal:check",
+          "4765:pot_ended:Sal:+7",
+          "5035:table:hand_ended"
+        ],
+        "afterSnapshot": {
+          "tick": 5036,
+          "handNumber": 1,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 18,
+              "dollars": 180,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 25,
+              "dollars": 250,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 19,
+              "dollars": 190,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 18,
+              "dollars": 180,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        }
+      },
+      "hand2": {
+        "handNumber": 2,
+        "startedAtTick": 5155,
+        "beforeSnapshot": {
+          "tick": 5155,
+          "handNumber": 1,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 18,
+              "dollars": 180,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 25,
+              "dollars": 250,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 19,
+              "dollars": 190,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 18,
+              "dollars": 180,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        },
+        "youAnteAtTick": 5594,
+        "dealtAtTick": 5895,
+        "endedAtTick": 10446,
+        "winners": [
+          "Vince"
+        ],
+        "potPaidStacks": 25,
+        "actions": [
+          "5185:Donnie:ante_paid",
+          "5215:Vince:ante_paid",
+          "5245:Sal:ante_paid",
+          "5594:You:ante_paid",
+          "6418:Donnie:check",
+          "6830:You:check",
+          "6893:Vince:check",
+          "7037:Sal:bet(1)",
+          "7233:Donnie:raise(2)",
+          "7672:You:fold",
+          "7832:Vince:call(2)",
+          "8012:Sal:raise(2)",
+          "8137:Donnie:call(1)",
+          "8260:Vince:call(1)",
+          "8494:Donnie:cards_swapped",
+          "8657:Vince:cards_swapped",
+          "8863:Sal:cards_swapped",
+          "9100:Donnie:bet(2)",
+          "9245:Vince:raise(4)",
+          "9450:Sal:fold",
+          "9583:Donnie:raise(4)",
+          "9756:Vince:call(2)",
+          "10176:pot_ended:Vince:+25",
+          "10446:table:hand_ended"
+        ],
+        "afterSnapshot": {
+          "tick": 10447,
+          "handNumber": 2,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 17,
+              "dollars": 170,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 21,
+              "dollars": 210,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 34,
+              "dollars": 340,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 8,
+              "dollars": 80,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        }
+      }
+    },
+    {
+      "mode": "hand",
+      "seed": 4,
+      "ok": true,
+      "elapsedMs": 6250,
+      "tick": 8656,
+      "xrFrames": 19111,
+      "handsEnded": 2,
+      "reachedHand2": true,
+      "hand2YouAntePaid": true,
+      "hand2Dealt": true,
+      "hand2Ended": true,
+      "initialTotalStacks": 80,
+      "stakesMismatchTicks": 0,
+      "firstStakesMismatch": null,
+      "topUpEvents": [],
+      "lostTicks": 0,
+      "kinds": {
+        "tracked": 17312
+      },
+      "maxWristErrorMm": 0,
+      "maxUnderFeltMm": 0,
+      "hand1": {
+        "handNumber": 1,
+        "startedAtTick": 120,
+        "beforeSnapshot": {
+          "tick": 120,
+          "handNumber": 0,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        },
+        "youAnteAtTick": 567,
+        "dealtAtTick": 868,
+        "endedAtTick": 4747,
+        "winners": [
+          "Sal"
+        ],
+        "potPaidStacks": 19,
+        "actions": [
+          "150:Donnie:ante_paid",
+          "180:Vince:ante_paid",
+          "210:Sal:ante_paid",
+          "567:You:ante_paid",
+          "1339:Donnie:check",
+          "1820:You:check",
+          "2001:Vince:bet(1)",
+          "2151:Sal:call(1)",
+          "2266:Donnie:call(1)",
+          "2717:You:fold",
+          "2953:Donnie:cards_swapped",
+          "3132:Vince:cards_swapped",
+          "3263:Sal:cards_swapped",
+          "3425:Donnie:bet(2)",
+          "3548:Vince:call(2)",
+          "3624:Sal:raise(4)",
+          "3764:Donnie:call(2)",
+          "3937:Vince:call(2)",
+          "4477:pot_ended:Sal:+19",
+          "4747:table:hand_ended"
+        ],
+        "afterSnapshot": {
+          "tick": 4748,
+          "handNumber": 1,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 19,
+              "dollars": 190,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 33,
+              "dollars": 330,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 14,
+              "dollars": 140,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 14,
+              "dollars": 140,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        }
+      },
+      "hand2": {
+        "handNumber": 2,
+        "startedAtTick": 4867,
+        "beforeSnapshot": {
+          "tick": 4867,
+          "handNumber": 1,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 19,
+              "dollars": 190,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 33,
+              "dollars": 330,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 14,
+              "dollars": 140,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 14,
+              "dollars": 140,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        },
+        "youAnteAtTick": 5201,
+        "dealtAtTick": 5502,
+        "endedAtTick": 8655,
+        "winners": [
+          "Sal"
+        ],
+        "potPaidStacks": 6,
+        "actions": [
+          "4897:Donnie:ante_paid",
+          "4927:Vince:ante_paid",
+          "4957:Sal:ante_paid",
+          "5201:You:ante_paid",
+          "5965:Donnie:check",
+          "6351:You:check",
+          "6517:Vince:check",
+          "6674:Sal:bet(1)",
+          "6857:Donnie:call(1)",
+          "7108:You:fold",
+          "7195:Vince:fold",
+          "7453:Donnie:cards_swapped",
+          "7577:Sal:cards_swapped",
+          "7790:Donnie:check",
+          "7965:Sal:check",
+          "8385:pot_ended:Sal:+6",
+          "8655:table:hand_ended"
+        ],
+        "afterSnapshot": {
+          "tick": 8656,
+          "handNumber": 2,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 18,
+              "dollars": 180,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 37,
+              "dollars": 370,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 13,
+              "dollars": 130,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 12,
+              "dollars": 120,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        }
+      }
+    },
+    {
+      "mode": "hand",
+      "seed": 5,
+      "ok": true,
+      "elapsedMs": 11938,
+      "tick": 14191,
+      "xrFrames": 33304,
+      "handsEnded": 2,
+      "reachedHand2": true,
+      "hand2YouAntePaid": true,
+      "hand2Dealt": true,
+      "hand2Ended": true,
+      "initialTotalStacks": 80,
+      "stakesMismatchTicks": 0,
+      "firstStakesMismatch": null,
+      "topUpEvents": [],
+      "lostTicks": 0,
+      "kinds": {
+        "tracked": 28382
+      },
+      "maxWristErrorMm": 0,
+      "maxUnderFeltMm": 0,
+      "hand1": {
+        "handNumber": 1,
+        "startedAtTick": 120,
+        "beforeSnapshot": {
+          "tick": 120,
+          "handNumber": 0,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 20,
+              "dollars": 200,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        },
+        "youAnteAtTick": 565,
+        "dealtAtTick": 866,
+        "endedAtTick": 6199,
+        "winners": [
+          "Donnie"
+        ],
+        "potPaidStacks": 16,
+        "actions": [
+          "150:Donnie:ante_paid",
+          "180:Vince:ante_paid",
+          "210:Sal:ante_paid",
+          "565:You:ante_paid",
+          "1363:Donnie:bet(1)",
+          "1844:You:call(1)",
+          "2025:Vince:fold",
+          "2102:Sal:raise(2)",
+          "2291:Donnie:call(1)",
+          "2645:You:call(1)",
+          "2940:Donnie:cards_swapped",
+          "3708:You:cards_swapped",
+          "3847:Sal:cards_swapped",
+          "4077:Donnie:bet(2)",
+          "5067:You:call(2)",
+          "5272:Sal:call(2)",
+          "5929:pot_ended:Donnie:+16",
+          "6199:table:hand_ended"
+        ],
+        "afterSnapshot": {
+          "tick": 6200,
+          "handNumber": 1,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 15,
+              "dollars": 150,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 15,
+              "dollars": 150,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 19,
+              "dollars": 190,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 31,
+              "dollars": 310,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        }
+      },
+      "hand2": {
+        "handNumber": 2,
+        "startedAtTick": 6319,
+        "beforeSnapshot": {
+          "tick": 6319,
+          "handNumber": 1,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 15,
+              "dollars": 150,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 15,
+              "dollars": 150,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 19,
+              "dollars": 190,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 31,
+              "dollars": 310,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        },
+        "youAnteAtTick": 6760,
+        "dealtAtTick": 7061,
+        "endedAtTick": 14190,
+        "winners": [
+          "Sal"
+        ],
+        "potPaidStacks": 18,
+        "actions": [
+          "6349:Donnie:ante_paid",
+          "6379:Vince:ante_paid",
+          "6409:Sal:ante_paid",
+          "6760:You:ante_paid",
+          "7596:Donnie:bet(1)",
+          "9400:You:call(1)",
+          "9487:Vince:call(1)",
+          "9678:Sal:raise(2)",
+          "9811:Donnie:call(1)",
+          "10138:You:call(1)",
+          "10282:Vince:call(1)",
+          "10511:Donnie:cards_swapped",
+          "11310:You:cards_swapped",
+          "11507:Vince:cards_swapped",
+          "11630:Sal:cards_swapped",
+          "11856:Donnie:bet(2)",
+          "12529:table:refused:too_few",
+          "12941:You:call(2)",
+          "13095:Vince:fold",
+          "13247:Sal:call(2)",
+          "13920:pot_ended:Sal:+18",
+          "14190:table:hand_ended"
+        ],
+        "afterSnapshot": {
+          "tick": 14191,
+          "handNumber": 2,
+          "stage": "none",
+          "seats": {
+            "You": {
+              "stacks": 10,
+              "dollars": 100,
+              "topUps": 0
+            },
+            "Sal": {
+              "stacks": 28,
+              "dollars": 280,
+              "topUps": 0
+            },
+            "Vince": {
+              "stacks": 16,
+              "dollars": 160,
+              "topUps": 0
+            },
+            "Donnie": {
+              "stacks": 26,
+              "dollars": 260,
+              "topUps": 0
+            }
+          },
+          "potStacks": 0,
+          "potDollars": 0,
+          "totalTableStacks": 80,
+          "topUpStacksAdded": 0,
+          "spentStacks": 0,
+          "netAccountedStacks": 80
+        }
+      }
+    }
+  ]
+}
