@@ -462,6 +462,14 @@ export const rollBreakHomeArgs = (things: ThingsSlice | undefined, seat: { at: V
   const on = rollBreakHoldOnRoll(lay);
   if (fineBendFor(fineOwn(on, seat.at, seat.forward), 1, 1) === null) return null;
   const n = Math.max(1, Math.round(Number.isFinite(of) ? of : 1));
+  // A TAKE ONLY: a roll stamped anew for a fresh reach (`rollBreakAgainWaits`) whose change is not waiting on
+  // his hand (it is out already) has nothing to carry to the player: his hold stays at his in place to the let
+  // go's step and goes home from there.
+  const takeOnly = roll !== null && roll.data.mvAgain === true && typeof roll.data.handOffAgain === "number" && !rollBreakChangeIsHis(things, NaN);
+  if (takeOnly) {
+    const at = rollBreakHoldIn();
+    return fineRollArgs(n, on, at, at, at) as (string | number)[];
+  }
   const out = rollHomeHoldOut(things, n, roll !== null);
   if (!out || fineBendFor(fineOwn(out, seat.at, seat.forward), 1, 1) === null) return null;
   const out0: Vec3 = [out[0], out[1] + ROLL_HOME.downM, out[2]];
@@ -486,6 +494,16 @@ export const rollBreakHomeHolds = (things: ThingsSlice | undefined, args: readon
   }
   return false;
 };
+
+/**
+ * Whether a roll the table stamped anew for a fresh reach of his waits for his "break a roll" (table/rollways.ts,
+ * `handOffAgain` and `mvAgain`; the lead's B8982: the player carried it away from his touch, let it go, and it
+ * lies): stamped for his hand, no action written on it, not gone alone.
+ */
+export const rollBreakAgainWaits = (things: ThingsSlice | undefined): boolean =>
+  !!things &&
+  Array.isArray(things.list) &&
+  things.list.some((t) => !!t && t.kind === "roll" && t.where !== "away" && !!t.data && t.data.mvAgain === true && typeof t.data.handOffAgain === "number" && t.data.mvSeat === "Sal" && t.data.mvKind === ROLL_IN && t.data.mvAlone !== true && typeof t.data.mvSince !== "number");
 
 /** Whether the table has given his hand any stack of a broken roll's change that no action is written on yet, or that his action of `since` is written on. */
 export const rollBreakChangeIsHis = (things: ThingsSlice | undefined, since: number): boolean =>

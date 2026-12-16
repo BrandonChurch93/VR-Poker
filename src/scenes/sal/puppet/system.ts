@@ -33,7 +33,7 @@ import { moneyOf, nextPilePlace } from "../../table/money";
 import { serveWayOf } from "../../table/bought";
 import { serveAfterOf, servedThingOf } from "../built/serve";
 import { FINE, TAKE_ACTION, fineArgs, fineAskOf, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
-import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds, rollBreakSeatedTicks } from "../built/rollbreak";
+import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakAgainWaits, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds, rollBreakSeatedTicks } from "../built/rollbreak";
 
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
@@ -771,13 +771,17 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // game busyUntil +52 in play"): the game waits the whole break only where money is owed to his hand, as before;
     // in play it waits its 52 ticks and an order of its waits in his queue to the break's end (`inTake`).
     const owed = (world.things.owed ?? []).some((r) => r.hand === me && r.stacks > 0) || (world.game.happenings as readonly { kind: string }[]).some((e) => e.kind === "money_spent");
+    // A FRESH REACH (above, `rollBreakAgainWaits`) is no order of the game's: the game waits for none of it
+    // (the lead's B8982: "never delay the game itself"); an order of its waits in his queue behind it (`inBreak`).
+    if (rollBreakAgainWaits(world.things)) s.busyUntil = null;
+    const fresh = s.busyUntil === null;
     const fr = frameOf(me, ctx.config);
     const seat = { at: fr.seat as Vec3, forward: fr.f as Vec3 };
     const args = rollBreakHomeArgs(world.things, seat);
     if (!args) return;
     s.args = args;
     s.actionUntil = T + Math.max(k, Math.floor(FINE.rollTicks / k) * k);
-    if (owed) s.busyUntil = s.actionUntil;
+    if (owed && !fresh) s.busyUntil = s.actionUntil;
     if (!hasGiver(me)) bodilessTake = registerHandSteps(me, makeSalRollHomeGiver(ctx.config, seat));
     look(s, "You", T, s.actionUntil - T, world, ctx, k);
   };
@@ -1024,6 +1028,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const act = s.lineId !== null && s.lineId !== wasSaying &&
       !alreadyAnswered(s, s.lineId, mine?.setOffTick) ? ch.flags.acts[s.lineId] : undefined;
     if (act && !may) may = { action: act.action };
+    // A ROLL STAMPED ANEW FOR A FRESH REACH (the lead's B8982, B9009 and B9018, Dec 16, 2026: "After a miss require
+    // release, settle, re-stamp for a fresh reach, no lone flight"; "a fresh real Sal action at table builder's new
+    // released-roll stamp"). The player carried the broken roll away from his touch, let it go, and it lies: the
+    // table stamps it for his hand again (table/rollways.ts, `handOffAgain`) and holds the change back. No
+    // happening of the game says so, so he reads the stamp: on each step it waits with no action written on it
+    // he would break it, as he does on the game's `roll_broken`, and begins on the first step he is free.
+    if (me === "Sal" && !may && musts.length === 0 && rollBreakAgainWaits(world.things)) may = { action: ROLL_BREAK_ACTION };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
     // A laugh of his said in a moment counts among his laughs of the night and is the row he said last, under the
