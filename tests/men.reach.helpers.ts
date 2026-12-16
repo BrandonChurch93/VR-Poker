@@ -289,11 +289,13 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
         q.s.getVertexPosition(q.i, v).applyMatrix4(q.s.matrixWorld);
         pts.push([v.x, v.y, v.z]);
       }
-      if (who === "Vince") {
+      {
         const own = live.find(t => typeof t.data.mvOwn === "number");
         const since = Number(own?.data.mvSince), k = config.clock.tickHz / config.clock.puppetStepHz;
-        if (w.tick >= since + 5 * k && w.tick <= since + 10 * k) {
-          (out.exchanges ??= []).push(observeBreak(w, since, shown.drawn.step, now.name, pts));
+        const take = who === "Donnie" ? 2 : 5;
+        const release = who === "Donnie" ? 8 : own?.data.mvOwnLying === 3 ? 11 : 10;
+        if (w.tick >= since + take * k && w.tick <= since + release * k) {
+          (out.exchanges ??= []).push(observeBreak(w, who, Number(own?.data.mvFirst), since, shown.drawn.step, now.name, pts));
         }
       }
       const held = live.some((t) => {
@@ -483,7 +485,7 @@ export const sumOf = (who: Man, nights: readonly NightMeasure[]) => {
     rawNotAtTouchStep: got.filter(ordinaryMiss).length,
     notAtTouchStep: nights.reduce((count, night) => count + night.rows.filter(r => {
       if (r.man !== who || r.steps !== "hand" || r.padTouch < 0) return false;
-      const frames = who === "Vince" ? night.exchanges?.filter(f => f.since === r.since) : undefined;
+      const frames = night.exchanges?.filter(f => f.man === who && f.since === r.since);
       if (!frames?.length) return railMiss(r, night.rows.filter(o => o.steps === "hand" && o.padTouch >= 0)) ?? ordinaryMiss(r);
       return !validBreak(night.rows.filter(p => p.man === who && p.since === r.since), frames);
     }).length, 0),

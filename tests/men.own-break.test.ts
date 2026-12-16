@@ -51,11 +51,7 @@ const overlap = (a: Box, b: Box) => {
   });
 };
 
-const since = 32284, exchange = 32308, payment = 32320, release = 32348;
-const ids = ["stack.Vince.1", "stack.Vince.15", "stack.Vince.16", "stack.Vince.17", "stack.Vince.18", "stack.Vince.19"];
-const rollId = "roll.Vince.0";
-
-it("only Vince's single lying stack and roll in place opt in; leave unregisters it", async () => {
+it("only registered shapes with the lying stacks and roll in place opt in; leave unregisters them", async () => {
   const seated = await seatMen("rough");
   const places = moneySpots("Vince");
   const [x, z] = places.stacks[1]!.at, [u, v] = places.roll.at;
@@ -86,13 +82,24 @@ const pressure = (pads: THREE.Vector3[], b: Box, roll: boolean) => {
   return Math.min(...above.map(v => roll ? Math.hypot(v.y, v.z) : v.y)) - h / 2;
 };
 
-for (const tier of ["rough", "film"] as const) it("Vince breaks his own roll into three paid stacks and two change, " + tier, async () => {
+const shapes = [
+  { man: "Vince", seed: 2, first: 32284, since: 32284, exchange: 32308, payment: 32320, release: 32348, back: 32324, pot: 12, lying: [1] },
+  { man: "Vince", seed: 4, first: 21653, since: 21656, exchange: 21680, payment: 21692, release: 21720, back: 21700, pot: 9, lying: [3, 0, 1] },
+  { man: "Donnie", seed: 1, first: 28074, since: 28076, exchange: 28088, payment: 28100, release: 28128, back: 28108, pot: 16, lying: [1] },
+] as const;
+for (const tier of ["rough", "film"] as const) for (const shape of shapes)
+it(shape.man + " breaks his own roll, seed " + shape.seed + ", " + tier, async () => {
+  const { man: who, seed, first, since, exchange, payment, release, back, pot, lying } = shape;
+  const paid = who === "Vince" ? 4 : 2, move = who === "Vince" ? "raise" : "bet";
+  const clip = who === "Vince" ? "vince.action.raise.3" : "donnie.action.push-a-bet.3";
+  const ids = [...lying, 15, 16, 17, 18, 19].map(i => "stack." + who + "." + i);
+  const rollId = "roll." + who + ".0";
   const seated = await seatMen(tier);
   try {
     await readTheList();
-    const { engine } = startNight({ preset: "night.first", mode: "capture", seed: 2, autoplay: true });
+    const { engine } = startNight({ preset: "night.first", mode: "capture", seed, autoplay: true });
     const w = engine.world as World;
-    const man = seated.men.Vince, skin = skinOf(man.root);
+    const man = seated.men[who], skin = skinOf(man.root);
     const wrist = man.root.getObjectByName("hand_R")!, arm = man.root.getObjectByName("upper_arm_R")!;
     const history: THREE.Vector3[] = [], last = new Map<string, THREE.Vector3>(), landed = new Set<string>();
     const stride = new Map<string, number>(), ends = new Map<string, THREE.Vector3>();
@@ -102,7 +109,7 @@ for (const tier of ["rough", "film"] as const) it("Vince breaks his own roll int
     while (w.tick < since + 116 && !w.game.over) {
       engine.step(1);
       const t = w.tick;
-      if (t < since - 4) continue;
+      if (t < first - 4) continue;
       const at = tier + " " + t, view = w.game.view!;
       const shown = man.drawAt(w, t) as { now: { name: string; step: number; as: string }; drawn: { step: number } };
       man.root.updateMatrixWorld(true);
@@ -113,25 +120,27 @@ for (const tier of ["rough", "film"] as const) it("Vince breaks his own roll int
         const step = hand.distanceTo(history.at(-1)!);
         maxWrist = Math.max(maxWrist, step);
         maxFour = Math.max(maxFour, hand.distanceTo(history.at(-4)!));
-        if (t % 4 && t <= 32395) expect(step, at).toBeLessThan(1e-6);
+        if (t % 4 && t <= release + 47) expect(step, at).toBeLessThan(1e-6);
       }
       history.push(hand);
       const list = w.things.list;
       const roll = list.find(o => o.id === rollId)!;
-      if (t === since - 1) {
-        start = view.seats.Vince.stacks;
+      if (t === first - 1) {
+        start = view.seats[who].stacks;
         player = view.seats.You.stacks;
-        expect(view.potStacks).toBe(12);
-        expect([roll.where, roll.owner]).toEqual(["table", "Vince"]);
-        const cash = list.find(o => o.id === ids[0])!;
-        expect([cash.where, cash.owner]).toEqual(["table", "Vince"]);
-        last.set(cash.id, new THREE.Vector3(...cash.p));
+        expect(view.potStacks).toBe(pot);
+        expect([roll.where, roll.owner]).toEqual(["table", who]);
+        for (const id of ids.slice(0, lying.length)) {
+          const cash = list.find(o => o.id === id)!;
+          expect([cash.where, cash.owner]).toEqual(["table", who]);
+          last.set(cash.id, new THREE.Vector3(...cash.p));
+        }
         last.set(roll.id, new THREE.Vector3(...roll.p));
       }
-      if (t < since || landed.size === 6) continue;
-      expect([view.seats.Vince.stacks, view.seats.You.stacks, view.potStacks], at).toEqual([start - 4, player, 16]);
-      expect(view.lastMove, at).toMatchObject({ seat: "Vince", move: "raise", stacks: 4 });
-      const pads = t >= 32304 && t <= release ? skin() : [];
+      if (t < first || landed.size === ids.length) continue;
+      expect([view.seats[who].stacks, view.seats.You.stacks, view.potStacks], at).toEqual([start - paid, player, pot + paid]);
+      expect(view.lastMove, at).toMatchObject({ seat: who, move, stacks: paid });
+      const pads = t >= exchange - 4 && t <= release ? skin() : [];
       const rd = drawnOnMove(w, roll, t);
       // draw.ts skips away things before querying their pose. Check the
       // actual removal, not just whether the optional pose is hidden.
@@ -141,20 +150,21 @@ for (const tier of ["rough", "film"] as const) it("Vince breaks his own roll int
       if (visible) {
         const center = new THREE.Vector3(...(rd?.p ?? roll.p));
         expect(center.distanceTo(last.get(roll.id)!), at).toBeLessThan(1e-8);
-        if (t >= 32304) {
+        if (t >= exchange - 4) {
           const handoff = stepsOnMove(list, roll)!;
-          expect([handoff.steps.touch, handoff.steps.letGo], at).toEqual([32304, exchange - 1]);
+          expect([handoff.steps.touch, handoff.steps.letGo], at).toEqual([exchange - 4, exchange - 1]);
           expect(handoff.alone, at).toBeFalsy();
-          if (t === 32304) {
-            const { giver } = seated.reach.Vince;
-            expect(giver({ ...handoff.move, seat: "Donnie" })).toBeNull();
-            expect(giver({ ...handoff.move, ownBreak: since - 1 })).toBeNull();
+          if (t === exchange - 4) {
+            const { giver } = seated.reach[who];
+            expect(giver({ ...handoff.move, seat: who === "Vince" ? "Donnie" : "Vince" })).toBeNull();
+            expect(giver({ ...handoff.move, ownBreak: first - 1 })).toBeNull();
+            expect(giver({ ...handoff.move, ownLying: 2 })).toBeNull();
             expect(giver({ ...handoff.move, variant: 1 })).toBeNull();
             expect(giver({ ...handoff.move, from: [0, TABLE.feltY, 0] })).toBeNull();
             expect(giver({ ...handoff.move, ownRoll: undefined })).toBeNull();
           }
           expect(rd?.part, at).toBe("rides");
-          expect(shown.drawn.step, at).toBe(5);
+          expect(shown.drawn.step, at).toBe((exchange - since) / 4 - 1);
           expect(pressure(pads, { id: roll.id, center, turn: new THREE.Quaternion(...(rd?.q ?? roll.q)) }, true), at).toBeCloseTo(REACH.clearM, 5);
           maxPad = Math.max(maxPad, Math.min(...pads.map(v => v.distanceTo(center))));
         }
@@ -166,28 +176,30 @@ for (const tier of ["rough", "film"] as const) it("Vince breaks his own roll int
         const center = new THREE.Vector3(...(d?.p ?? o.p)), turn = new THREE.Quaternion(...(d?.q ?? o.q));
         const visible = o.where !== "away" && (d ? !d.hidden : o.where !== "man");
         const when = at + " " + id;
-        expect(visible, when).toBe(i === 0 || t >= exchange);
-        expect([o.owner, o.data.spot], when).toEqual(i < 4 ? [null, "pot"] : ["Vince", "pile"]);
-        const take = i === 0 ? payment : exchange, drop = i < 4 ? release : 32324;
+        const lay = i < lying.length;
+        expect(visible, when).toBe(lay || t >= exchange);
+        expect([o.owner, o.data.spot], when).toEqual(i < paid ? [null, "pot"] : [who, "pile"]);
+        if (i >= paid) expect(o.data.pile, when).toBe((i - paid) % 2);
+        const take = lay ? payment : exchange, drop = i < paid ? release : back;
         const prev = last.get(id);
         if (prev) {
           const speed = center.distanceTo(prev);
           maxStack = Math.max(maxStack, speed);
-          if (t <= exchange && i !== 0) maxHidden = Math.max(maxHidden, speed);
+          if (t <= exchange && !lay) maxHidden = Math.max(maxHidden, speed);
           expect(speed, when).toBeLessThanOrEqual(0.060);
           if (t === drop) stride.set(id, speed);
           if (t === drop + 1) expect(speed, when).toBeLessThanOrEqual(stride.get(id)!);
-          if (t < take || i === 0 && t === take) expect(speed, when).toBeLessThan(1e-8);
+          if (t < take || lay && t === take) expect(speed, when).toBeLessThan(1e-8);
         }
         last.set(id, center);
         if (!visible) continue;
         const b = { id, center, turn };
         boxes.push(b);
-        if (t >= exchange && t < exchange + 4 && i !== 0) {
+        if (t >= exchange && t < exchange + 4 && !lay) {
           const from = last.get(rollId)!;
           expect(Math.hypot(center.x - from.x, center.z - from.z), when).toBeLessThan(1e-8);
-          expect(center.y - height / 2, when).toBeCloseTo(TABLE.feltY + i * height, 7);
-          if (i === 1) {
+          expect(center.y - height / 2, when).toBeCloseTo(TABLE.feltY + (i - lying.length + (lying.length === 3 ? 2 : 1)) * height, 7);
+          if (i === 1 && seed === 2) {
             const lying = boxes[0]!;
             expect(center.y - lying.center.y, when).toBeCloseTo(height, 7);
             expect(overlap(lying, { ...b, center: center.clone().setY(lying.center.y) }), when).toBe(true);
@@ -195,33 +207,35 @@ for (const tier of ["rough", "film"] as const) it("Vince breaks his own roll int
         }
         if (t >= take && t <= drop) {
           const on = stepsOnMove(list, o)!;
-          if (t === exchange && i >= 4) {
-            const { giver } = seated.reach.Vince;
-            expect(giver({ ...on.move, nth: 2 })).toBeNull();
+          if (t === exchange && i >= paid) {
+            const { giver } = seated.reach[who];
+            expect(giver({ ...on.move, nth: paid - lying.length - 1 })).toBeNull();
             expect(giver({ ...on.move, fromHand: undefined })).toBeNull();
           }
           expect(on.alone, when).toBeFalsy();
+          expect(on.move.ownLying, when).toBe(lying.length);
+          expect(on.move.nth, when).toBe(i < paid ? i : i - lying.length);
           expect([on.steps.touch, on.steps.letGo], when).toEqual([take, drop]);
           expect(d?.part, when).toBe("rides");
-          expect(shown.now.name, when).toBe("vince.action.raise.3");
+          expect(shown.now.name, when).toBe(clip);
           expect(shown.drawn.step, when).toBe(Math.floor((t - since) / 4));
           expect(center.distanceTo(new THREE.Vector3(...on.steps.holdAt(t))), when).toBeLessThanOrEqual(0.030);
           const pad = Math.min(...pads.map(v => v.distanceTo(center)));
           maxPad = Math.max(maxPad, pad);
           expect(pad, when).toBeLessThanOrEqual(0.030);
-          if (i === 5 || i === 3 && t >= 32316) expect(pressure(pads, b, false), when).toBeCloseTo(REACH.clearM, 5);
+          if (i === ids.length - 1 || i === paid - 1 && t >= payment - 4) expect(pressure(pads, b, false), when).toBeCloseTo(REACH.clearM, 5);
           if (t === drop) {
             const end = new THREE.Vector3(...on.move.to);
             ends.set(id, end);
             expect(center.clone().sub(prev!).dot(end.clone().sub(center)), when).toBeGreaterThan(0);
-            if (i === 0) expect(center.y - height / 2, when).toBeCloseTo(TABLE.feltY, 7);
+            if (i === (lying.length === 3 ? 1 : 0)) expect(center.y - height / 2, when).toBeCloseTo(TABLE.feltY, 7);
           }
         } else if (t > drop && (!d || d.part === "landed")) {
           expect(center.distanceTo(ends.get(id)!), when).toBeLessThan(1e-6);
           landed.add(id);
         }
       }
-      expect(boxes.length + Number(visible) * 5, at).toBe(6);
+      expect(boxes.length + Number(visible) * 5, at).toBe(ids.length);
       const compare = [...boxes];
       for (const o of list) {
         if (o.kind !== "stack" || ids.includes(o.id) || o.where === "away") continue;
@@ -238,7 +252,7 @@ for (const tier of ["rough", "film"] as const) it("Vince breaks his own roll int
     }
     console.log(tier, { maxWrist, maxFour, maxJoint, maxStack, maxHidden, maxPad, post });
     console.log(tier, "post-release only", postPairs.join("; "));
-    expect(landed.size).toBe(6);
+    expect(landed.size).toBe(ids.length);
     expect(maxWrist).toBeLessThanOrEqual(0.060);
     expect(maxFour).toBeLessThanOrEqual(0.060);
     expect(maxJoint).toBeLessThanOrEqual(0.060);

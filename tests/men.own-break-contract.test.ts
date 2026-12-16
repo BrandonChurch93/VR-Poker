@@ -59,3 +59,37 @@ for (const tier of ["rough", "film"] as const) it("mixed raise: only the witness
     expect(count(night).notAtTouchStep).toBe(0);
   } finally { seated.leave(); }
 }, 300_000);
+
+for (const [man, seed, since, open, count] of [["Vince", 4, 21656, 21680, 4], ["Donnie", 1, 28076, 28088, 2]] as const)
+it(man + " pays with one of five only when the whole exchange is witnessed", async () => {
+  const seated = await seatMen("rough");
+  try {
+    const night = await measureNight(seated, "night.first", seed);
+    const sample = {
+      ...night,
+      rows: night.rows.filter(r => r.man === man && r.since === since),
+      exchanges: night.exchanges!.filter(f => f.man === man && f.since === since),
+    };
+    const observed = () => sumOf(man, [sample]).sum;
+    console.log(man, "one paid", observed(), sample.rows.map(r => [r.id, r.padTouch, r.padMost]));
+    expect(sample.exchanges.length).toBe(25);
+    expect(sample.rows.length).toBe(count);
+    expect(observed()).toMatchObject({ seen: count, rawNotAtTouchStep: 1, notAtTouchStep: 0, touchNotSeen: 0, alone: 0, over60: 0, movedBefore: 0 });
+    const miss = (what: string, change: () => void) => {
+      const saved = structuredClone({ rows: sample.rows, exchanges: sample.exchanges });
+      change();
+      expect(observed().notAtTouchStep, what).toBeGreaterThan(0);
+      Object.assign(sample, saved);
+    };
+    const back = () => sample.exchanges.find(f => f.tick === open + 3)!.pieces.filter(p => p.move === "change_out");
+    expect(back().length).toBe(4);
+    miss("fourth stack of change owned by player", () => { back()[3]!.owner = "You"; });
+    miss("second and third returns merged", () => { back()[2]!.id = back()[1]!.id; });
+    miss("wrong count on stamp", () => { back()[0]!.lying = 2; });
+    miss("return without hand", () => { back()[0]!.hand = false; });
+    miss("fourth tick drifts across the roll", () => { back()[1]!.pos[2]! += 0.001; });
+    miss("lying stack early", () => { sample.rows.find(r => r.nth === 0)!.touch -= 4; });
+    miss("no handoff", () => { sample.exchanges = []; });
+    expect(observed().notAtTouchStep).toBe(0);
+  } finally { seated.leave(); }
+}, 300_000);
