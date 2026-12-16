@@ -32,6 +32,7 @@ import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import { cashSpendOf } from "../scenes/table/cashkept";
 import type { ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
@@ -693,7 +694,13 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         let ballHand: Vec3 | null = null;
         for (const thrown of throwsHeard(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
           note("throw", "hand" in thrown.act ? thrown.act.hand : thrown.act.use);
-          if ("hand" in thrown.act) engine.handOnMan(thrown.act.hand);
+          if ("hand" in thrown.act) {
+            engine.handOnMan(thrown.act.hand);
+            // Money thrown at a man is his to keep (the lead's B8217): one spend of the game's own, to that man, for
+            // the thing that hit him (src/scenes/table/cashkept.ts, the joiner's). None where it is not his to spend.
+            const kept = cashSpendOf(world, thrown, engine.pendingSpends);
+            if (kept) engine.pendingSpends.push(kept);
+          }
           // A dart at a man who catches (Sal, Vince; src/shop/stuck.ts, CATCH): the dart is asked of the table on
           // this tick and the use is given on the next, caught or not, when the table has answered.
           else if (thrown.act.use.item === "darts" && thrown.act.use.kind === "throw_at_man" && CATCH.men.includes(thrown.man) && usableNow(engine, "darts")) askCatch(stickMemory, thrown.thing, thrown.man);
