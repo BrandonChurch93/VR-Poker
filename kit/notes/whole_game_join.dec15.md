@@ -622,3 +622,8 @@ MEASURED B9116 on 61dca3191: build:play exit 0, strict hostcheck 14 of 14; film 
 MEASURED on its tree but for comment lines: table.rollsplit 8 passed, guard 13 passed, table.changelands 3 passed; 1987/27400 drawn through 4 to 0; still red roll_in 27090 "no hand's steps" (sent to men).
 MEASURED without the landingOf line on the same tree: guard 1 failed of 13.
 B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consolidated patch on 1052dd0cc with no ancestry is being made; scratch R1 9fc00ffb7629 (1052dd0cc + the chain) under test.
+
+## 1:31 PM Dec 16: B9136 scratch R1 9fc00ffb7629 (1052dd0cc + my chain's final tree cba41c7ef1c8), unpushed
+- MEASURED R1: rollsplit 8, changelands 3, rollbreak 6, rollqueue 8, backstamp 10, fine 2, heldaward 13, handsteps 17, guard 13, men.rollbreak 9, rollbreakhome 3, brokenroll 1, topupearly 11, reserve-payment 4 passed; men.reach 6 failed of 10 (before on 1052dd0cc running).
+- MEASURED variant (landingOf back to one line): rollsplit 2 failed of 8, guard 3 failed of 13. So 210d1bf0b3's landingOf block is needed code.
+- Next: five single-parent commits on 1052dd0cc, no 210d1bf0b3 ancestry.
