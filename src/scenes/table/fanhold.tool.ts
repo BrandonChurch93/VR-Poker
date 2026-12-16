@@ -9,6 +9,7 @@
 //
 // The rough tier's body is read: it has the same bones and the same performances as the film's.
 import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import * as THREE from "three";
 import { seatThree } from "../men/nightwrists.tool";
 import { HOME_PERFORMANCE as SAL_HOME } from "../sal/built/played";
@@ -21,9 +22,13 @@ const FILES: Record<Man, string> = { Vince: repoPath("src", "scenes", "table", "
 
 /** Sal's left hold's TURN on the same steps (fanhold.ts, the fan his hand turns while he shows it). */
 const SAL_TURN_FILE = repoPath("src", "scenes", "table", "fanhold.salturn.json");
-type Made = Record<Man, string> & { SalTurn: string };
+export type Made = Record<Man, string> & { SalTurn: string };
 
-const make = async (): Promise<Made> => {
+/** The four files and where they are (tests/table.fanholdmade.test.ts holds them against `makeFanholdTables`). */
+export const fanholdFiles = (): Record<keyof Made, string> => ({ ...FILES, SalTurn: SAL_TURN_FILE });
+
+/** The text of the four files as the bodies' files make them now; nothing is written. */
+export const makeFanholdTables = async (): Promise<Made> => {
   await readTheList();
   const rough = await seatThree("rough", false);
   const out = {} as Made;
@@ -91,7 +96,7 @@ const make = async (): Promise<Made> => {
 };
 
 const main = async (): Promise<void> => {
-  const made = await make();
+  const made = await makeFanholdTables();
   const check = process.argv.includes("--check");
   let differs = 0;
   for (const [man, file, text] of [...MEN.map((m) => [m, FILES[m], made[m]] as const), ["Sal's turn", SAL_TURN_FILE, made.SalTurn] as const]) {
@@ -109,4 +114,4 @@ const main = async (): Promise<void> => {
   }
   if (differs > 0) process.exit(1);
 };
-void main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) void main();
