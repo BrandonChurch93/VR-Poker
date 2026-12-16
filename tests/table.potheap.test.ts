@@ -99,7 +99,7 @@ describe("the heap's row (pot-heap.json) is the maker's and keeps the heap's rul
     expect(file).toBe(text);
   }, 600_000);
 
-  it(`${HEAP_PLACES.length} places, more than four; each rests well on those before it, in the heap's room, clear of the ranking card (and of the keys' place where one is kept); the floor's four lie on the felt at uneven distances, a quarter turn on each, the first three leaving the fourth quarter free; each piece of a layer over them has a turn of its own`, () => {
+  it(`${HEAP_PLACES.length} places, more than four; each rests well on those before it, in the heap's room, clear of the ranking card (and of the keys' place where one is kept); the floor's three lie on the felt at uneven distances, a quarter turn on each, the fourth quarter the keys' own; each piece of a layer over them has a turn of its own`, () => {
     expect(HEAP_PLACES.length).toBe(HEAP_MAKE.count);
     expect(HEAP_PLACES.length).toBeGreaterThan(4);
     const card = rankingCardOutline();
@@ -138,7 +138,7 @@ describe("the heap's row (pot-heap.json) is the maker's and keeps the heap's rul
         for (let j = i + 1; j < at.length; j++) {
           const a = row[at[i]!]!;
           const b = row[at[j]!]!;
-          // the floor's four lie a quarter turn on each (opposite ones lie alike but for their own small turn)
+          // the floor's three lie a quarter turn on each (opposite ones lie alike but for their own small turn)
           if (level > 0) leastTurn = Math.min(leastTurn, turnsApart(a.yaw, b.yaw));
           const gap = gapBetween(a.poly, b.poly);
           leastGap = Math.min(leastGap, gap);
@@ -158,22 +158,29 @@ describe("the heap's row (pot-heap.json) is the maker's and keeps the heap's rul
         `the farthest corner ${mm(farthest)} mm from the table's middle (the line ${mm(LINE.radius)}); from the ranking card ${mm(leastCard)} mm, from the keys' place ${mm(leastKeys)} mm at the least`,
     );
     expect(bad).toEqual([]);
-    expect(felt).toEqual([0, 1, 2, 3]);
+    expect(felt).toEqual([0, 1, 2]);
+    expect(HEAP_MAKE.floor.stacks).toBe(3);
     expect(leastStep).toBeGreaterThanOrEqual(HEAP_MAKE.floor.stepM - 1e-9);
-    // the floor: each about its own quarter in the order laid, opposite quarters first; so after the first three
-    // (the men's antes) the fourth quarter's felt is free: a stack laid there at its turn is clear of the three
-    const quarterOf = (n: number): number => Math.round((Math.atan2(-(row[n]!.at[1] - HEAP.mid[1]), row[n]!.at[0] - HEAP.mid[0]) + Math.PI * 2) / (Math.PI / 2)) % 4;
-    console.log(`[potheap] the floor's quarters in the order laid: ${felt.map(quarterOf).join(" ")}; the fourth from the first three: ${felt.slice(0, 3).map((n) => mm(gapBetween(row[3]!.poly, row[n]!.poly))).join(", ")} mm`);
-    expect(new Set(felt.map(quarterOf)).size).toBe(4);
+    // the floor: each about its own quarter in the order laid, opposite quarters first; the fourth quarter is the
+    // keys' own place, on the player's left, and its round is clear of the three (so of a stack's width of felt
+    // there for the player's bet after the men's antes: tests/hands.betpile-men reads that)
+    const quarterAt = (at: Flat): number => Math.round((Math.atan2(-(at[1] - HEAP.mid[1]), at[0] - HEAP.mid[0]) + Math.PI * 2) / (Math.PI / 2)) % 4;
+    const quarterOf = (n: number): number => quarterAt(row[n]!.at);
+    console.log(`[potheap] the floor's quarters in the order laid: ${felt.map(quarterOf).join(" ")}; the keys' quarter ${quarterAt(KEYS_PLACE.at)}, its round from the three: ${felt.map((n) => mm(gapBetween(keys, row[n]!.poly))).join(", ")} mm`);
+    expect(new Set(felt.map(quarterOf)).size).toBe(3);
     expect(Math.abs(quarterOf(0) - quarterOf(1))).toBe(2);
-    for (const n of felt.slice(0, 3)) expect(gapBetween(row[3]!.poly, row[n]!.poly)).toBeGreaterThanOrEqual(HEAP.gapM - 1e-9);
+    expect(felt.map(quarterOf)).not.toContain(quarterAt(KEYS_PLACE.at));
+    expect(KEYS_PLACE.at[0], "the keys' place lies on the player's left").toBeLessThan(0);
+    expect(KEYS_PLACE.kept).toBe(true);
+    for (const n of felt) expect(gapBetween(keys, row[n]!.poly)).toBeGreaterThanOrEqual(HEAP.cardGapM - 1e-9);
+    for (const c of keys) expect(Math.hypot(c[0], c[1]), "the keys' round inside the line").toBeLessThan(LINE.radius);
     expect(turns.size).toBe(row.length);
     expect(leastTurn).toBeGreaterThanOrEqual(HEAP_MAKE.turnApart - 1e-9);
     expect(leastCarried).toBeGreaterThanOrEqual(HEAP.carried);
     expect(farthest).toBeLessThanOrEqual(HEAP.reachM + 1e-9);
     expect(farthest).toBeLessThan(LINE.radius);
     expect(leastCard).toBeGreaterThanOrEqual(HEAP.cardGapM - 1e-9);
-    if (KEYS_PLACE.kept) expect(leastKeys).toBeGreaterThanOrEqual(HEAP.cardGapM - 1e-9);
+    expect(leastKeys).toBeGreaterThanOrEqual(HEAP.cardGapM - 1e-9);
   });
 
   it("the world's question is the rule's: `stacksMeet` says of 20,000 pairs of places and turns what the outlines' shared area says", () => {
@@ -267,20 +274,20 @@ describe("in the world a pot stack rests ON the pot stacks its outline lies over
     console.log(`[potheap] 40 heaps of 14 stacks laid anywhere: in one another ${pairs} pairs; the most levels ${most}; PRINTED, NO BAR (laid anywhere a stack may rest on a corner or on a hair of another: that is what the row is made for): under half carried ${onCorner} of 560, over a piece it shares under 4 mm2 with ${air}`);
   });
 
-  // THE KEYS' OWN PLACE IS NOT MADE YET (`KEYS_PLACE.kept` false; B8042 (4): the pot, then the keys' place): the
-  // ring's felt has no room for the keys' round beside the floor of four. Until then this row holds what the pot's
-  // rule holds with the keys in the heap, and prints where they lie; the bars of a place of their own read when it is kept.
-  it("the keys staked and the men's 45 stacks after them: 0 pairs in one another, 0 stacks in the air, each stack clear of the keys; where a place of their own is kept: the keys lie there and the stacks go to the same places as without them", () => {
+  // THE KEYS' OWN PLACE (B8037 item 4; B8042 (4)): the floor's fourth quarter (`KEYS_PLACE`). MEASURED before it,
+  // the keys taking a heap place: the men's 45 stacks after them stood on 23 levels, 15 without the keys, and went
+  // to other places than without them.
+  it("the keys staked and the men's 45 stacks after them: 0 pairs in one another, 0 stacks in the air, each stack clear of the keys; the keys lie at their own place on the felt and the stacks go to the same places, on as many levels, as without them", () => {
     const run = (withKeys: boolean) => {
       const n = setUp(2);
       const keys = n.things.list.find((t) => t.kind === "keys")!;
       expect(keys, "the keys are on the table").toBeDefined();
       if (withKeys) {
         toPot(n.things, keys, n.tick(), clock);
-        if (KEYS_PLACE.kept) expect([Number(keys.data.toX), Number(keys.data.toZ)]).toEqual([KEYS_PLACE.at[0], KEYS_PLACE.at[1]]);
+        expect([Number(keys.data.toX), Number(keys.data.toZ)]).toEqual([KEYS_PLACE.at[0], KEYS_PLACE.at[1]]);
         for (let i = 0; i < 900 && keys.data.path === true; i++) n.step();
         n.step(30);
-        if (KEYS_PLACE.kept) expect(Math.hypot(keys.p[0] - KEYS_PLACE.at[0], keys.p[2] - KEYS_PLACE.at[1]), "the keys lie at their place").toBeLessThan(1e-6);
+        expect(Math.hypot(keys.p[0] - KEYS_PLACE.at[0], keys.p[2] - KEYS_PLACE.at[1]), "the keys lie at their place").toBeLessThan(1e-6);
         expect(Math.hypot(keys.p[0], keys.p[2]) + kindOf("keys").size[0] / 2, "the keys lie inside the line").toBeLessThan(LINE.radius);
       }
       const to: Flat[] = [];
@@ -301,13 +308,38 @@ describe("in the world a pot stack rests ON the pot stacks its outline lies over
     const withThem = run(true);
     console.log(`[potheap] the keys at (${mm(KEYS_PLACE.at[0])}, ${mm(KEYS_PLACE.at[1])}) mm: the men's 45 stacks go to the same 45 places with the keys there as without: ${JSON.stringify(withThem.to) === JSON.stringify(without.to)}; the nearest stack ${mm(withThem.least)} mm from the keys; in one another ${withThem.r.inPairs.length}, in the air ${withThem.r.inAir.length}, under half carried ${withThem.r.halfAir.length}`);
     console.log(`[potheap] the keys lie at (${mm(withThem.keysAt[0])}, ${mm(withThem.keysAt[1])}) mm, a place of their own kept: ${KEYS_PLACE.kept}; with them the 45 stacks lie on ${withThem.r.levels} levels (without: ${without.r.levels}), under half carried ${withThem.r.halfAir.length}`);
-    if (KEYS_PLACE.kept) expect(withThem.to).toEqual(without.to);
+    expect(withThem.to).toEqual(without.to);
+    expect(withThem.r.levels).toBe(without.r.levels);
     expect(withThem.least).toBeGreaterThanOrEqual(REST_CLEAR_M);
     expect(withThem.r.inPairs).toEqual([]);
     expect(withThem.r.inAir).toEqual([]);
     expect(withThem.r.halfAir).toEqual([]);
     // the keys lie on the felt, on no stack
     expect(withThem.keysY - kindOf("keys").size[1] / 2 - TABLE.feltY).toBeLessThan(0.001);
+  });
+
+  it("a stack of the player's lies in the keys' round when they are staked: the keys take a place of the heap as before, in no stack", () => {
+    const n = setUp(2);
+    const keys = n.things.list.find((t) => t.kind === "keys")!;
+    const his = n.things.list.find((t) => t.kind === "stack" && t.owner === "You")!;
+    his.data.spot = "pot";
+    layAt(n.things, his, KEYS_PLACE.at[0] + 0.01, KEYS_PLACE.at[1] - 0.008, qLying(0.35));
+    n.step(30);
+    expect(gapBetween(outlineOf(his), keysPlaceOutline()), "his stack lies in the keys' round").toBeLessThanOrEqual(0);
+    toPot(n.things, keys, n.tick(), clock);
+    const to: Flat = [Number(keys.data.toX), Number(keys.data.toZ)];
+    expect(Math.hypot(to[0] - KEYS_PLACE.at[0], to[1] - KEYS_PLACE.at[1]), "the keys are not sent to their place").toBeGreaterThan(0.01);
+    for (let i = 0; i < 900 && keys.data.path === true; i++) n.step();
+    n.step(30);
+    const high = kindOf("keys").size[1];
+    const inStacks: string[] = [];
+    for (const t of n.things.list.filter((x) => x.kind === "stack" && atRest(x))) {
+      const shared = Math.min(t.p[1] + STACK[1] / 2, keys.p[1] + high / 2) - Math.max(t.p[1] - STACK[1] / 2, keys.p[1] - high / 2);
+      if (shared > HEIGHT_SHARED_M && gapBetween(outlineOf(t), outlineOf(keys)) <= 0) inStacks.push(`${t.id} ${mm(shared)} mm`);
+    }
+    console.log(`[potheap] his stack at (${mm(his.p[0])}, ${mm(his.p[2])}) in the keys' round: the keys sent to (${mm(to[0])}, ${mm(to[1])}), lie at (${mm(keys.p[0])}, ${mm(keys.p[2])}), ${mm(keys.p[1] - high / 2 - TABLE.feltY)} mm over the felt; in a stack: ${inStacks.length}`);
+    expect(inStacks).toEqual([]);
+    expect(Math.hypot(keys.p[0], keys.p[2]) + kindOf("keys").size[0] / 2, "the keys lie inside the line").toBeLessThan(LINE.radius);
   });
 });
 

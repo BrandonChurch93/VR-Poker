@@ -15,11 +15,14 @@
  *   - keeps its middle inside T's dashed reach line or `HEAP.pastReachM` past it at the most: the pot is an
  *     amber place of T's key, one the seated player reaches (tests/table.layout holds T's antes to it);
  *   - keeps clear of the ranking card where the layout lays it (and of the keys' place, where one is kept).
- * THE ROW IS A FLOOR OF FOUR AND A HEAP ON IT (potheap-make.ts). THE KEYS' PLACE IS NOT MADE YET: beside the
- * floor the ring's felt has no room for the keys' round of 92 mm (`KEYS_PLACE.kept` false); staked, the keys
- * take a heap place as before (MEASURED, tests/table.potheap: staked first, the men's 45 stacks then stand on
- * 23 levels, 15 without them). THE PLAYER'S BET'S ROOM (`BET_ROOM`) is not kept either: the floor's fourth
- * quarter is free for it after the men's three antes (tests/hands.betpile-men: 0 pairs).
+ * THE ROW IS A FLOOR OF THREE AND A HEAP ON IT (potheap-make.ts); the floor's fourth quarter, on the player's
+ * left, is THE KEYS' OWN PLACE (`KEYS_PLACE`): no place of the row comes within `HEAP.cardGapM` of its round, so
+ * the heap is laid the same with the keys there or not. The keys are staked on an empty pot (src/game/events.ts:
+ * the one last hand, the men's stacks put in against them after), so the place is free for them. MEASURED
+ * before, the keys taking a heap place (tests/table.potheap, staked first, the men's 45 stacks after): the
+ * stacks stood on 23 levels, 15 without the keys. In every other hand that quarter is where the made-up
+ * player's bet lies after the men's three antes (tests/hands.betpile-men: 0 pairs); THE PLAYER'S BET'S ROOM
+ * (`BET_ROOM`) is not kept.
  * MEASURED before, the pot's four squared piles (tests/table.pilesapart): 0 pairs in one another; the lead on
  * the picture: "four squared piles read tidier than T". Headset: UNKNOWN.
  */
@@ -56,8 +59,12 @@ export const HEAP = {
   sameM: 0.0005,
 } as const;
 
-/** The staked keys' own place, where one is kept (`kept`): then no stack's place comes within `HEAP.cardGapM` of its round. Not kept now (the head of this file). */
-export const KEYS_PLACE: { at: Flat; yaw: number; radiusM: number; kept: boolean } = { at: [-0.098, 0.055], yaw: 0, radiusM: 0.046, kept: false };
+/**
+ * The staked keys' own place (kept: no stack's place of the row comes within `HEAP.cardGapM` of its round): the
+ * floor's fourth quarter. MEASURED on the row's three floor stacks and the ranking card: a round of 46 mm here is
+ * 24.6 mm clear of them all, the most the ring gives on a 1 mm grid, its far edge 155.8 mm from the table's middle.
+ */
+export const KEYS_PLACE: { at: Flat; yaw: number; radiusM: number; kept: boolean } = { at: [-0.105, 0.032], yaw: 0, radiusM: 0.046, kept: true };
 
 /** A piece of the heap as the rules read it: its outline from above, its middle, its turn, its bottom and top over the felt. */
 export interface HeapPiece {
@@ -178,6 +185,8 @@ export const restsOn = (poly: readonly Flat[], at: Flat, pieces: readonly HeapPi
   return { ok: !hair && midHeld && carried >= HEAP.carried, bottom, carried };
 };
 
+/** No keys' place: an outline far off the table, for a place that is asked about with no room kept for the keys. */
+export const NO_KEYS_PLACE: Flat[] = [[9, 9], [9.1, 9], [9, 9.1]];
 /** The keys' place as an outline (16 sides about its round). */
 export const keysPlaceOutline = (): Flat[] => {
   const out: Flat[] = [];
@@ -226,7 +235,7 @@ export const pastReach = (at: Flat): number => {
  */
 /*
  * `kept` is false. MEASURED with the room kept: a row of places thrown about the middle has 2 on the felt, or 1,
- * and is a tower (34 stacks on 17 or 18 levels); with the serving lane too, one pile. With the floor of four
+ * and is a tower (34 stacks on 17 or 18 levels); with the serving lane too, one pile. With the floor of three
  * (potheap-make.ts) the made-up player's bet finds the fourth quarter free: tests/hands.betpile-men, 0 pairs.
  */
 export const BET_ROOM: { at: Flat; turnFrom: number; turnTo: number; turnStep: number; clearM: number; kept: boolean } = { at: [0.11, 0.035], turnFrom: -0.1745, turnTo: 0.611, turnStep: 0.0873, clearM: 0.005, kept: false };

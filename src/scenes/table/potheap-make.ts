@@ -4,9 +4,11 @@
  * the nearest the middle, is a tower (48 pieces on 46 and 47 levels); two side by side and the next two across
  * them is a tower of two a level (34 pieces on 17 levels); and the ring's felt holds FOUR lying stacks beside the
  * ranking card and no more (a stack is 134 mm long, the pot's reach 156 mm).
- * So the row is A FLOOR AND A HEAP ON IT. THE FLOOR is four stacks on the felt about the heap's middle, each a
- * quarter turn on from the last, each at its own distance and its own small turn (`floor`); they are laid
- * opposite quarters first, so the first three of the pot (the men's antes) leave the fourth quarter free for the
+ * So the row is A FLOOR AND A HEAP ON IT. THE FLOOR is found as four stacks on the felt about the heap's middle,
+ * each a quarter turn on from the last, each at its own distance and its own small turn (`floor`), opposite
+ * quarters first; the first three (`stacks`) are the row's, clear of the keys' place, and the fourth quarter is
+ * left to the keys (potheap.ts, `KEYS_PLACE`). So the first three of the pot (the men's antes) lie on the felt
+ * and the fourth quarter is free for the keys, or for the
  * player's. The floor is MIRRORED (`mirrored`): the free quarter lies on the player's LEFT. MEASURED on the
  * money line's hands (seed 1987, tick 1700) with it on his right: his bet lay at (105, 5) mm and his left hand
  * crossed his body to it, tests/hands.upper-arm red on 12 ticks (1684 to 1687); mirrored it lies at (-115, 40)
@@ -18,7 +20,7 @@
 import { valueAt } from "../../core/random";
 import { kindOf } from "./kinds";
 import type { Flat } from "./layout";
-import { HEAP, apartBy, inHeapRoom, keysPlaceOutline, rankingCardOutline, restsOn, stackOutline, type HeapPiece } from "./potheap";
+import { HEAP, NO_KEYS_PLACE, apartBy, inHeapRoom, keysPlaceOutline, rankingCardOutline, restsOn, stackOutline, type HeapPiece } from "./potheap";
 
 export const HEAP_MAKE = {
   /** The row's own seed (no night's). */
@@ -28,10 +30,10 @@ export const HEAP_MAKE = {
   /**
    * The floor: a stack lies `alongM` along its own length and `acrossM` across it from the heap's middle (each from,
    * to), turned at the most `turn` from its quarter; the quarters in the order they are laid, the floor mirrored
-   * left for right where `mirrored`; the four lie at
+   * left for right where `mirrored`; the first `stacks` of the four are the row's; the four lie at
    * distances from the table's middle that differ by `stepM` at the least; tries for the four.
    */
-  floor: { alongM: [0.033, 0.04] as readonly [number, number], acrossM: [0.061, 0.071] as readonly [number, number], turn: 0.05, order: [0, 2, 1, 3] as readonly number[], mirrored: true, stepM: 0.003, tries: 200000 },
+  floor: { alongM: [0.033, 0.04] as readonly [number, number], acrossM: [0.061, 0.071] as readonly [number, number], turn: 0.05, order: [0, 2, 1, 3] as readonly number[], mirrored: true, stacks: 3, stepM: 0.003, tries: 200000 },
   /** The most pieces of one layer of the heap. */
   perLayer: 4,
   /** Layers tried for each layer of the heap, and places tried for each piece of a layer tried. */
@@ -64,7 +66,7 @@ export const makeHeapPlaces = (): [number, number, number][] => {
     }
   };
   // The floor: the first try whose four keep the room, lie apart, and lie at distances from the table's middle
-  // that differ by `stepM` at the least.
+  // that differ by `stepM` at the least; the row takes the first `stacks` of them.
   const f = HEAP_MAKE.floor;
   let floor: HeapPiece[] | null = null;
   for (let n = 0; n < f.tries && !floor; n++) {
@@ -80,15 +82,16 @@ export const makeHeapPlaces = (): [number, number, number][] => {
       const at: Flat = [round(HEAP.mid[0] + side * (along * c - across * s)), round(HEAP.mid[1] - along * s - across * c)];
       const yaw = round((((side * (quarter + (valueAt(HEAP_MAKE.seed, n * 4 + k, 23) * 2 - 1) * f.turn)) % Math.PI) + Math.PI) % Math.PI);
       const poly = stackOutline(at, yaw);
-      if (!inHeapRoom(poly, at, card, keys)) break;
+      if (!inHeapRoom(poly, at, card, k < f.stacks ? keys : NO_KEYS_PLACE)) break;
       if (got.some((g) => apartBy(poly, g.poly) < HEAP.gapM)) break;
       got.push({ poly, at, yaw, bottom: 0, top: height });
       from.push(Math.hypot(at[0], at[1]));
     }
+    // (the fourth is tried with no room kept for the keys: it lies where their place is)
     if (got.length < 4) continue;
     from.sort((a, b) => a - b);
     if (from.some((v, i) => i > 0 && v - from[i - 1]! < f.stepM)) continue;
-    floor = got;
+    floor = got.slice(0, f.stacks);
   }
   if (!floor) throw new Error("the heap's row: no floor of four found");
   lay(floor);

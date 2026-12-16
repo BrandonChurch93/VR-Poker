@@ -15,7 +15,7 @@ import { isLow, layAt, makeThing, stacksMeet } from "./things";
 import { holdPointOf, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
-import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, inHeapRoom, keysPlaceOutline, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
+import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, NO_KEYS_PLACE, inHeapRoom, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
 
 const game = config.game;
 
@@ -309,12 +309,17 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
     return offTheCards(outline);
   };
-  // THE KEYS STAKED HAVE A PLACE OF THEIR OWN (B8037 item 4): no stack's place of the row comes near it, so
-  // the heap is laid as it is with the keys there or not. Before, the keys took the heap's n-th place and
-  // their outline barred most of the places after it. Not free (a thing of the player's lies there): a heap
-  // place as before. WITH THE FLOOR OF FOUR (potheap-make.ts) the ring's felt has no room for a round of 92 mm
-  // beside the heap: `KEYS_PLACE.kept` is false and the keys take a heap place as before, until their place is made.
-  if (t.kind === "keys" && KEYS_PLACE.kept && free(KEYS_PLACE)) return { at: [KEYS_PLACE.at[0], KEYS_PLACE.at[1]], yaw: KEYS_PLACE.yaw };
+  // THE KEYS STAKED HAVE A PLACE OF THEIR OWN (B8037 item 4): the floor's fourth quarter (potheap.ts). No stack's
+  // place of the row comes near it, so the heap is laid as it is with the keys there or not. Before, the keys
+  // took the heap's n-th place and their outline barred most of the places after it. Not free (a thing of the
+  // player's lies there, or a stack of the pot lies or lands in its round): a heap place as before.
+  if (t.kind === "keys" && KEYS_PLACE.kept && free(KEYS_PLACE)) {
+    const round = outlineAt(KEYS_PLACE);
+    let clear = true;
+    for (const g of lying) if (gapBetween(round, g.poly) <= 0) clear = false;
+    for (const g of coming) if (gapBetween(round, stackOutline([Number(g.data.toX), Number(g.data.toZ)], Number.isFinite(Number(g.data.toYaw)) ? Number(g.data.toYaw) : 0)) <= 0) clear = false;
+    if (clear) return { at: [KEYS_PLACE.at[0], KEYS_PLACE.at[1]], yaw: KEYS_PLACE.yaw };
+  }
   // A place a piece went on to is held: the next piece's n-th place may be that one.
   const held = (place: { at: Flat }): boolean => heapAt.some((at) => hyp2(place.at[0] - at[0], place.at[1] - at[1]) <= HEAP_AT_M);
   // A STACK IS SENT WHERE IT WILL REST WELL ON WHAT IS THERE (potheap.ts, `restsOn`: on the felt clear of every
@@ -364,11 +369,13 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     let lowest: { at: Flat; yaw: number } | null = null;
     let lowestAt = Infinity;
     const card = rankingCardOutline();
-    const keys = keysPlaceOutline();
+    // The keys' own place is kept clear by the MADE row. Off the row a stack may lie in that quarter: the keys
+    // are staked on an empty pot, and where they lie they bar the place themselves (`free`). MEASURED with the
+    // quarter kept from the search too (tests/table.potfree, his stack at (0.11, 0.045)): 15 stacks, one tower.
     // the felt: the row's own places first (each a place and a turn of the made heap), then places looked for
     for (let j = 0; j < count + HEAP_SEARCH.samples && lowestAt > HEAP.sameM; j++) {
       const place = j < count ? HEAP_PLACES[j]! : searchedPlace(j - count);
-      if (!inHeapRoom(stackOutline(place.at, place.yaw), place.at, card, keys) || !free(place)) continue;
+      if (!inHeapRoom(stackOutline(place.at, place.yaw), place.at, card, NO_KEYS_PLACE) || !free(place)) continue;
       if (restsAt(place) > HEAP.sameM) continue;
       lowest = place;
       lowestAt = 0;
