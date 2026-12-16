@@ -186,6 +186,59 @@ const ensureBounds = (g: THREE.BufferGeometry): void => {
   if (!g.boundingSphere) g.computeBoundingSphere();
 };
 
+/**
+ * The case bottle's crown is part of one continuous lathe, not a removable
+ * mesh (build_props.py, build_beer_bottle). Turn the three rings above the
+ * collar inward once at mount: one lip, an inner wall and a recessed dark
+ * floor. Keep the authored body, index, UV seam and both tiers' segment counts.
+ * The sealed mesh and the separate physical cap never share these vertices.
+ */
+const uncappedBeer = (sealed: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const g = sealed.clone();
+  const p = g.getAttribute("position");
+  const uv = g.getAttribute("uv");
+  const normal = g.getAttribute("normal");
+  const tangent = g.getAttribute("tangent");
+  const tint = new THREE.Float32BufferAttribute(new Float32Array(p.count * 3).fill(1), 3);
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i);
+    if (y < 0.104) continue;
+    const x = p.getX(i), z = p.getZ(i);
+    const r = Math.hypot(x, z);
+    const nx = r ? x / r : 0, nz = r ? z / r : 0;
+    // Sample amber glass, not the metallic crown (GLB V < 0.10).
+    // The floor has a separate UV island even at the coincident rim.
+    // Keep the tangent orthogonal on both sides of the old seam.
+    const floor = y > 0.114 && uv.getY(i) > 0.025;
+    if (floor) {
+      uv.setXY(i, 0.5 + 0.012 * nx, 0.17 + 0.012 * nz);
+      tangent?.setXYZW(i, 1, 0, 0, -1);
+    } else {
+      uv.setY(i, y < 0.106 ? 0.16 : y < 0.11 ? 0.15 : y < 0.114 ? 0.14 : 0.13);
+      tangent?.setXYZW(i, -nz, 0, nx, -1);
+    }
+    if (y < 0.106) {
+      normal.setXYZ(i, 0.6 * nx, 0.8, 0.6 * nz);
+    } else if (y < 0.11) {
+      p.setXYZ(i, 0.009 * nx, 0.105, 0.009 * nz);
+      normal.setXYZ(i, -0.6 * nx, 0.8, -0.6 * nz);
+    } else if (y < 0.114) {
+      p.setXYZ(i, 0.0088 * nx, 0.103, 0.0088 * nz);
+      normal.setXYZ(i, -nx, 0, -nz);
+      tint.setXYZ(i, 0.28, 0.22, 0.18);
+    } else {
+      p.setXYZ(i, 0.0088 * nx, 0.091, 0.0088 * nz);
+      if (floor) normal.setXYZ(i, 0, 1, 0);
+      else normal.setXYZ(i, -nx, 0, -nz);
+      tint.setXYZ(i, 0.03, 0.02, 0.02);
+    }
+  }
+  g.setAttribute("color", tint);
+  g.computeBoundingBox();
+  g.computeBoundingSphere();
+  return g;
+};
+
 /** Clones a GLB prop Group while passing existing geometry/material to Mesh so zero throwaway GPU objects are allocated. */
 const cloneGroupZeroAlloc = (src: THREE.Group): THREE.Group => {
   const cloneNode = (node: THREE.Object3D): THREE.Object3D => {
@@ -1655,6 +1708,16 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       inst.mesh.visible = false;
     }
   }
+  const beer = glb?.props.get("beer_bottle");
+  const openBeer = beer?.geometry && beer.material && !Array.isArray(beer.material)
+    ? manyOf("every open beer_bottle", "beer_bottle", () => defaultRoomFor("beer_bottle"),
+        () => uncappedBeer(beer.geometry!), () => {
+          const material = (beer.material as THREE.Material).clone();
+          material.vertexColors = true;
+          return material;
+        }, KINDS.beer_bottle.part)
+    : null;
+  if (openBeer) openBeer.mesh.visible = false;
   const bowls = many.get(kindShape("peanut_bowl"))!.mesh;
   const vessel = stage.tier === "film" ? 319 : 209;
   const nut = stage.tier === "film" ? 91 : 63;
@@ -2064,7 +2127,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     if (oneCaster && glb) casterMembers.push(glb.tableScene);
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
-      if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0 && !(sharedBowls && t.kind === "peanut_bowl")) continue;
+      if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0 && !(sharedBowls && t.kind === "peanut_bowl") && !isBrokenVessel(t)) continue;
       // What a use of a bought thing made (bought.ts, WHAT A USE MAKES: a loose quarter, a print, one cracker)
       // carries `data.made` and no `data.bought`; it is the shop's to draw as well. The same words as madeRowOf
       // in src/shop/things.ts.
@@ -2093,6 +2156,11 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       }
       if (isBrokenVessel(t)) {
         brokenDraw.put(t, pos, quat, frame.tick);
+        continue;
+      }
+      if (openBeer && t.kind === "beer_bottle" && t.data?.sealed !== true) {
+        const row = openBeer.put(pos, quat);
+        openBeer.mesh.userData.rows[row] = t.id;
         continue;
       }
       if (isAlone(t.kind)) {
@@ -2269,6 +2337,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     if (disposed) return;
     disposed = true;
     if (sharedBowls) delete stage.root.userData.tableDrawsPeanutBowls;
+    delete stage.root.userData.tableDrawsBrokenVessels;
     if (activeDispose === disposeMount) {
       activeDispose = null;
       setDrawer(null);
@@ -2293,6 +2362,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   };
   root.userData.dispose = disposeMount;
   if (sharedBowls) stage.root.userData.tableDrawsPeanutBowls = true;
+  stage.root.userData.tableDrawsBrokenVessels = true;
   activeDispose = disposeMount;
 };
 

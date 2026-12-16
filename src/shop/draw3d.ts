@@ -24,6 +24,7 @@ import {
 } from "./menu";
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
+import { isBrokenVessel } from "../scenes/table/brokendraw";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
@@ -2600,11 +2601,16 @@ export const buildShopScene = (
     lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
     lastServe = world.shop?.serve ?? null;
     const list = drawnThings(lastThings);
-    // The table's loaded bowl draws the real contents, including for purchases.
-    // Leave menu pictures, shop-only mounts and show-only rows alone.
-    if (stage.root.userData.tableDrawsPeanutBowls === true) {
+    // The table draws the contents of loaded bowls and the shards of broken
+    // vessels. Leave menu pictures, shop-only mounts and show-only rows alone.
+    const bowls = stage.root.userData.tableDrawsPeanutBowls === true;
+    const shards = stage.root.userData.tableDrawsBrokenVessels === true;
+    if (bowls || shards) {
       let kept = 0;
-      for (const t of list) if (t.kind !== "peanut_bowl") list[kept++] = t;
+      for (const t of list) {
+        if ((bowls && t.kind === "peanut_bowl") || (shards && isBrokenVessel(t))) continue;
+        list[kept++] = t;
+      }
       list.length = kept;
     }
     // A launched rocket is drawn on its path, not where its row in world.things still lies (src/shop/rocket.ts).

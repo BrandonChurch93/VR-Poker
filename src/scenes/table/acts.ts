@@ -17,7 +17,7 @@
 //   man's glass, the player's glass, the house's whiskey bottle) comes back whole from the nearest man's hand as
 //   a stray does (`came_back`), a glass empty, the bottle full; a bought one is away and stays broken (the
 //   shop reads `data.broken`). One that broke on the floor and always comes back is brought by the strays' own
-//   rule on the tick it lies still, as before. The whole thing is drawn until it is cleared: no shards are made.
+//   rule on the tick it lies still, as before. Until cleared, brokendraw.ts draws the pieces, even for purchases.
 import type { ClockNumbers } from "../../core/tick";
 import type { Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { comeBack } from "./queries";

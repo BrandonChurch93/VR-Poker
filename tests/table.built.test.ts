@@ -12,6 +12,7 @@ import { STAND_IN_MARK, markStandIn } from "../src/core/parts";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { KINDS, START_FILL, TABLE, kindOf, makeThing, setPictureT, system } from "../src/scenes/table";
 import { buildShopScene } from "../src/shop/draw3d";
+import { BEER, capPointOf, stepBeers } from "../src/scenes/table/beer";
 import { BUILT_PARTS, FLAGGED_PARTS, GLASS_LOOK, WHISKEY_FIT, WHISKEY_LOOK, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
 
 const FRAME = { diagnostic: "none" } as FrameInfo;
@@ -90,6 +91,91 @@ describe("the table's built parts", () => {
   });
 
   for (const tier of ["film", "rough"] as const) {
+    it(`[${tier}] the opener frees exactly one crown, the neck is open and another beer stays sealed`, async () => {
+      aBrowser();
+      const { stage, ctx, root } = stageOf(tier);
+      await buildTable(stage, ctx);
+      const w = emptyWorld(config, 2);
+      const first = makeThing(w.things, "beer_bottle", [0.22, 0.86, 0.1], { id: "first", where: "table", data: { sealed: true, fill: 1 } });
+      const other = makeThing(w.things, "beer_bottle", [0.42, 0.86, 0.1], { id: "other", where: "table", data: { sealed: true, fill: 1 } });
+      const opener = makeThing(w.things, "bottle_opener", capPointOf(first), { where: "hand" });
+      opener.heldBy = "left";
+      const draw = (tick: number) => system.draw!(w, { ...FRAME, tick });
+      const mesh = (name: string) => root.getObjectByName("every " + name) as THREE.InstancedMesh;
+      const sealed = mesh("beer_bottle"), open = mesh("open beer_bottle"), cap = mesh("cap");
+      const geometry = open.geometry;
+      const material = open.material as THREE.Material;
+      const firstHit = (m: THREE.InstancedMesh) => new THREE.Raycaster(new THREE.Vector3(0.001, 0.14, 0.001), new THREE.Vector3(0, -1, 0))
+        .intersectObject(new THREE.Mesh(m.geometry, m.material))[0].point.y;
+      const ticks = Math.max(1, Math.round(BEER.popSeconds * ctx.clock.tickHz));
+      for (let i = 0; i < ticks - 1; i++) stepBeers(w, i, ctx.clock);
+      draw(ticks - 2);
+      expect(sealed.userData.rows).toEqual([first.id, other.id]);
+      expect(open.visible).toBe(false);
+      expect(cap.count).toBe(0);
+      for (let i = ticks - 1; i < ticks * 2; i++) {
+        stepBeers(w, i, ctx.clock);
+        draw(i);
+        expect(sealed.userData.rows).toEqual([other.id]);
+        expect(open.userData.rows).toEqual([first.id]);
+        expect(cap.count).toBe(1);
+      }
+      expect(open.geometry).toBe(geometry);
+      expect(open.material).toBe(material);
+      expect(open.material).not.toBe(sealed.material);
+      expect(material.vertexColors).toBe(true);
+      expect(geometry.index!.count).toBe(sealed.geometry.index!.count);
+      expect(geometry.boundingBox!.max.y).toBeCloseTo(0.105, 5);
+      expect(firstHit(sealed)).toBeCloseTo(0.115, 5);
+      expect(firstHit(open)).toBeCloseTo(0.091, 5);
+      const normals = geometry.getAttribute("normal"), tangents = geometry.getAttribute("tangent");
+      for (let i = 0; i < normals.count; i++) {
+        if (sealed.geometry.getAttribute("position").getY(i) < 0.104) continue;
+        expect(geometry.getAttribute("uv").getY(i)).toBeGreaterThan(0.1);
+        const n = new THREE.Vector3().fromBufferAttribute(normals, i);
+        expect(n.length()).toBeCloseTo(1, 4);
+        expect(n.dot(new THREE.Vector3().fromBufferAttribute(tangents, i))).toBeCloseTo(0, 4);
+      }
+      first.data.broken = true;
+      draw(2 * ticks);
+      expect(open.visible).toBe(false);
+      expect(sealed.userData.rows).toEqual([other.id]);
+      const disposed = [vi.spyOn(geometry, "dispose"), vi.spyOn(material, "dispose")];
+      disposeTable();
+      for (const spy of disposed) expect(spy).toHaveBeenCalledOnce();
+    });
+
+    it(`[${tier}] a broken purchase is only shards until it is cleared`, async () => {
+      aBrowser();
+      const { stage, ctx, root } = stageOf(tier);
+      await buildTable(stage, ctx);
+      vi.stubGlobal("window", { location: { search: "" } });
+      const shop = buildShopScene(stage, ctx, { createCanvas: () => null });
+      const w = emptyWorld(config, 2);
+      const drinks = ["beer_bottle", "glass", "whiskey_bottle"].map((kind, i) => {
+        const id = "bought." + (i + 1);
+        return makeThing(w.things, kind, [i * 0.2, 0.86, 0.1], { id, where: "table", data: { bought: id } });
+      });
+      const draw = (tick: number) => {
+        w.tick = tick;
+        const frame = { ...FRAME, tick };
+        system.draw!(w, frame);
+        shop.draw(w, frame, { open: false, pickedUpTonight: false, category: "Buy it again", view: "grid", selectedItemId: null, hoveredItemId: null }, 500);
+        return root.getObjectByName("table.thing.broken.clusters")!.userData.rows.map((x: { id: string }) => x.id);
+      };
+      expect(draw(1)).toEqual([]);
+      expect(shop.activePropsGroup.children).toHaveLength(3);
+      for (const t of drinks) Object.assign(t.data, { broken: true, brokeTick: 2 });
+      expect(draw(2)).toEqual(drinks.map(t => t.id));
+      expect(shop.activePropsGroup.children).toHaveLength(0);
+      for (const t of drinks) t.where = "away";
+      expect(draw(200)).toEqual([]);
+      expect(shop.activePropsGroup.children).toHaveLength(0);
+      shop.dispose();
+      disposeTable();
+      expect(root.userData.tableDrawsBrokenVessels).toBeUndefined();
+    });
+
     it(`[${tier}] the same loaded bowl for all three, a complete authored nut per debit, no second shop copy`, async () => {
       aBrowser((url, file) => {
         if (!url.includes("table_props.")) return;
