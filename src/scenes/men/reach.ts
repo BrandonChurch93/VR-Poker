@@ -1598,7 +1598,12 @@ export const makeReach = (
     // (`came.before`) and from the clip's step 0; `came.step` is there the walk's length on the action's clock.
     const came = came0 && joinedLate(s) ? { ...came0, step: 0 } : came0;
     const paced = came !== null && now.step >= came.step && first > came.step;
-    if (shares.abs <= 0 && !paced) return null;
+    // Donnie's off-pile bets can arrive later than the clip's standing tail.
+    // Advance the free wrist's return keys over the stationary follow after
+    // release. Keep the original ease and follow corrections underneath and
+    // leave the shoulder, body, and head on their original delayed steps.
+    const returning = seat === "Donnie" && late > track.tail && step > track.pairs[track.pairs.length - 1]![1];
+    if (shares.abs <= 0 && !paced && !returning) return null;
     if (paced && came) {
       // Where the wrist was: the pose of the step before the action's first, with what this drawing laid on
       // its own pose (the shoulders' turn and the breath move the hand and are not in a pose). The bones are
@@ -1629,6 +1634,13 @@ export const makeReach = (
     if (on.last >= 0 && step > track.pairs[on.last]![1]) {
       const way = goOnOf(track, now.name, on.last);
       if (way && goOnAt(way, step - track.pairs[on.last]![1], gOn)) wrist.add(gOn);
+    }
+    if (returning) {
+      const target = Math.min(track.steps - track.tail, step + late - track.tail + 1);
+      m.copy(track.hand[step]!).invert().premultiply(hand.matrixWorld).multiply(track.hand[target]!);
+      m.decompose(_a, qClip, _scale);
+      wrist.add(_a.sub(wNow));
+      t0.multiply(qNow.invert()).multiply(qClip);
     }
     const shortM = solveArm(upper, fore, hand, wrist, t0);
     return { share: shares.abs, shortM, late };

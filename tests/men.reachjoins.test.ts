@@ -32,7 +32,7 @@
 // ticks the page draws the wrist this file calls smooth; the join in steps is what tests and tools draw when
 // they ask for it. Not measured on a page.
 //
-// RED TODAY, and meant to be (MEASURED on 41430786: 2 failed of 2; Donnie's right wrist apart on 16 ticks, most
+// ORIGINAL FAILURES (MEASURED on 41430786: 2 failed of 2; Donnie's right wrist apart on 16 ticks, most
 // 0.1227 mm at tick 51,908; Vince's on 16 ticks, most 0.7881 mm at tick 52,328; a reach on on 53 ticks of each
 // window). No hold is written and no mend is opened (the lead's B5204 (2)): the rows stand NOT MET by number.
 // No cause is named here beyond the read above; the film tier and other nights are UNKNOWN.
@@ -50,9 +50,13 @@ import { readTheList } from "../src/sound/testing/listread";
 
 /** The bar: metres between the right wrist's places on the two joins, the same tick (0.001 mm). */
 const SAME_M = 1e-6;
+// B9054. On 328468509 neither original window contains a reach anymore.
+// Keep reading those exact ticks as controls. Also read the same span, from
+// 28 ticks before the actual tenth ante through its first 53 ticks. Reject an
+// idle window or one in which only one of the two joins solved the reach.
 const CASES = [
-  { name: "Donnie", seed: 1987, from: 51880, to: 51960 },
-  { name: "Vince", seed: 3, from: 52300, to: 52380 },
+  { name: "Donnie", seed: 1987, from: 51880, to: 51960, ante: 52148 },
+  { name: "Vince", seed: 3, from: 52300, to: 52380, ante: 52840 },
 ] as const;
 type Case = (typeof CASES)[number];
 
@@ -103,17 +107,24 @@ const read = async (c: Case): Promise<{ ticks: number; on: number; apart: string
     const at = { steps: new THREE.Vector3(), smooth: new THREE.Vector3() }, hold = { steps: new THREE.Vector3(), smooth: new THREE.Vector3() };
     const apart: string[] = [];
     let ticks = 0, on = 0, most = 0, mostAt = -1, holdApart = 0, holdMost = 0, holdAt = -1;
-    for (; w.tick <= c.to && !w.game.over; night.engine.step(1)) {
+    const span = c.to - c.from + 1;
+    const active = c.ante - 28;
+    for (; w.tick < active + span && !w.game.over; night.engine.step(1)) {
+      if (w.tick > c.to && w.tick < active) continue;
+      if (w.tick === c.ante) {
+        expect(w.men[c.name].action).toBe("ante");
+        expect(w.men[c.name].actionSince).toBe(c.ante);
+      }
       ticks += 1;
-      let told = false;
+      let solved = 0;
       for (const j of ["steps", "smooth"] as const) {
         const shown = men[j].drawAt(w, w.tick);
-        if (shown.reached) told = true;
+        if (shown.reached && shown.reached.share > 0) solved++;
         men[j].root.updateMatrixWorld(true);
         wrist[j].getWorldPosition(at[j]);
         men[j].body.holds.R.getWorldPosition(hold[j]);
       }
-      if (told) on += 1;
+      if (w.tick >= c.ante && solved === 2) on += 1;
       const d = at.steps.distanceTo(at.smooth), dh = hold.steps.distanceTo(hold.smooth);
       if (d > most) { most = d; mostAt = w.tick; }
       if (dh > SAME_M) { holdApart += 1; if (dh > holdMost) { holdMost = dh; holdAt = w.tick; } }
@@ -130,10 +141,10 @@ beforeAll(async () => { const said = await readTheList(); console.log(`LISTREAD 
 
 describe("the right wrist through a reach, joined in steps and joined smooth on the same night (B5189)", () => {
   for (const c of CASES) {
-    it(`${c.name}, seed ${c.seed}, ticks ${c.from} to ${c.to}: his right wrist stands at the same place on the two joins, and a reach is on`, async () => {
+    it(`${c.name}, seed ${c.seed}: same wrist in the original window and through the ante at ${c.ante}`, async () => {
       const r = await read(c);
-      console.log(`MEASURED ${c.name} seed ${c.seed}, ticks ${c.from} to ${c.to}: ${r.ticks} ticks, a reach on (a share told) on ${r.on}; his right wrist (hand_R) apart between the joins by more than ${mm(SAME_M)} mm on ${r.apart.length} ticks, most ${mm(r.most)} mm at tick ${r.at}; his right hold apart on ${r.holdApart} ticks${r.holdApart ? `, most ${mm(r.holdMost)} mm at tick ${r.holdAt}` : ""}`);
-      expect(r.ticks).toBe(c.to - c.from + 1);
+      console.log(`MEASURED ${c.name} seed ${c.seed}, ticks ${c.from} to ${c.to} and ${c.ante - 28} to ${c.ante + 52}: ${r.ticks} ticks, both reaching on ${r.on} ante ticks; his right wrist (hand_R) apart between the joins by more than ${mm(SAME_M)} mm on ${r.apart.length} ticks, most ${mm(r.most)} mm at tick ${r.at}; his right hold apart on ${r.holdApart} ticks${r.holdApart ? `, most ${mm(r.holdMost)} mm at tick ${r.holdAt}` : ""}`);
+      expect(r.ticks).toBe(2 * (c.to - c.from + 1));
       expect(r.on).toBeGreaterThan(0);
       expect(r.apart).toEqual([]);
     }, 300_000);
