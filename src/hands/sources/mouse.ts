@@ -2950,7 +2950,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const wrist: Pose = { p: h.p, q: h.q };
     // (sentTo: the place named for the thing let go this tick, on a table that takes a place; the lead's B1909)
     // (the key that tips, held on a thing that is aimed: the finger is closed on it, AIM)
-    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}) };
+    // B8966: button-up is the player's choice. The fingers may stay closed for the rest
+    // of a reach, a laying or a stroke. A latched grip (Tab or blur) is NOT a release.
+    const releasing = h.holds !== null && (h.upWaiting || h.sendTo !== null || h.stroke !== null || h.line.some(p => p.holds === null));
+    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(releasing ? { releasing: true } : {}), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}) };
   };
   const headTurn = (): Quat => {
     const cam = camera();
