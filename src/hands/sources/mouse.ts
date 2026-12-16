@@ -126,6 +126,8 @@ interface State {
   /** How far his head stands from its place over the seat now (LEAN), and where the lean key sends it (null: not held). */
   lean: Vec3;
   leanTo: Vec3 | null;
+  /** The head a tool is brought to (BROUGHT, broughtOut): its middle as last read, the tick it was last seen to move on, and how far it moved then. */
+  headCame?: { man: string; p: Vec3; by: Vec3; tick: number };
   recline?: "back" | "return";
   watchUp: boolean;
   /**
@@ -362,7 +364,7 @@ export const pressReachesAsNow = (port: TablePort, world: Readonly<World>, shape
  * hand is 1, which is what the shop reads as the finger (src/shop/hears.ts); let go, it is the grip's again. The
  * key's going up lets nothing go.
  */
-export const AIM = { outM: 0.38, asideOf: 0.6, overM: 0.06, nearM: 0.45, farM: 3 };
+export const AIM = { outM: 0.38, asideOf: 0.6, overM: 0.06, nearM: 0.45, farM: 3, turns: 4 };
 /**
  * A TOOL IS BROUGHT TO A MAN'S HEAD (the lead's B8499: "the held-tool reach ... with E and aimed pointer tracking to
  * a target within the game's allowed lean. Preserve physical bounds and grip, no bypass of actual item contact").
@@ -380,7 +382,7 @@ export const AIM = { outM: 0.38, asideOf: 0.6, overM: 0.06, nearM: 0.45, farM: 3
  * on the arm (onArm): a head the arm does not reach is not reached. The grip is the hold's own, the hand and the
  * thing are kept out of his head by the hands' own solid of it, and the shop reads the thing where the hand has it.
  */
-export const BROUGHT = { skinM: 0.03, middleM: 0.2, stepM: 0.005 };
+export const BROUGHT = { skinM: 0.03, middleM: 0.2, stepM: 0.005, strideTicks: 6 };
 /**
  * A THING SAL SERVED STAYS ON THE ARM (the lead's B8385: "general overreach while holding other things, especially
  * clippers and tonic. No extended arms"). A carried thing the shop made (its id begins `bought`) takes the wrist no
@@ -822,6 +824,34 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (sin < 1e-9) return cos > 0 ? [0, 0, 0, 1] : qAxis(norm(Math.abs(a[1]) < 0.9 ? cross(a, [0, 1, 0]) : cross(a, [1, 0, 0])), Math.PI);
     return qAxis(scale(axis, 1 / sin), Math.atan2(sin, cos));
   };
+  /**
+   * WHAT A TOOL BROUGHT TO A HEAD IS KEPT OUT OF (BROUGHT; the lead's B9179): his head as drawn (the port's
+   * headEggOf) grown by `skinM`, where the port reads it now AND where its last move takes it next. A drawn head
+   * that is written once in several ticks comes on by a stride at a time, and the hands' source reads it before the
+   * tick's step, the men write it in the step. MEASURED (night.later, seed 1987, Sal leaning over the felt to take
+   * the money, the tonic and the clippers held out to him in either hand): a stride of 17 to 25 mm a write, one
+   * write in 4 ticks, each taking 0.09 to 0.14 of his head's half sizes off the thing's distance at once; kept
+   * `skinM` out of the head as read alone, the thing's middle stood 1.02 to 1.06 of the half sizes from its middle
+   * after a write. So the head's middle is remembered from read to read (in the saved state): when it has moved,
+   * the move is taken as its next one too, until it has stood `strideTicks` ticks. True where `at` is out of both;
+   * null where the table reads no whole head of that man.
+   */
+  const broughtOut = (world: Readonly<World>, man: "Donnie" | "Vince" | "Sal"): ((at: Vec3) => boolean) | null => {
+    const egg = port.headEggOf?.(world, man) ?? null;
+    if (!egg) return null;
+    const was = s.headCame && s.headCame.man === man ? s.headCame : null;
+    if (!was || world.tick < was.tick) s.headCame = { man, p: tidy3(egg.p), by: [0, 0, 0], tick: world.tick };
+    else if (dist(was.p, egg.p) > 1e-7) s.headCame = { man, p: tidy3(egg.p), by: world.tick - was.tick <= BROUGHT.strideTicks ? tidy3(sub(egg.p, was.p)) : [0, 0, 0], tick: world.tick };
+    else if (world.tick - was.tick > BROUGHT.strideTicks && len(was.by) > 0) s.headCame = { ...was, by: [0, 0, 0] };
+    const by = s.headCame!.by;
+    const inv = qConj(egg.q);
+    const outOf = (at: Vec3, middle: Vec3): boolean => {
+      const d = rot(inv, sub(at, middle));
+      return Math.hypot(d[0] / (egg.half[0] + BROUGHT.skinM), d[1] / (egg.half[1] + BROUGHT.skinM), d[2] / (egg.half[2] + BROUGHT.skinM)) > 1;
+    };
+    const next = len(by) > 0 ? add(egg.p, by) : null;
+    return (at: Vec3): boolean => outOf(at, egg.p) && (next === null || outOf(at, next));
+  };
   /** The hand that carries a tool brought to a head (BROUGHT), leaned, the pointer on a man: where its wrist is asked, from the plain carry's pose; null where none of that holds. */
   const broughtPose = (world: Readonly<World>, side: HandSide, shape: ThingShape, base: HandPose): HandPose | null => {
     const now = world.hands[side];
@@ -834,14 +864,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!(far > 1e-6)) return null;
     const u = scale(sub(to, S), 1 / far);
     // back from the point on his head along the way to the shoulder, until the thing's middle is out of the skin
-    const egg = port.headEggOf?.(world, man) ?? null;
+    // (out of his head as it is read and as its last move takes it next: broughtOut)
+    const out = broughtOut(world, man);
     let t = far - BROUGHT.middleM;
-    if (egg) {
-      const inv = qConj(egg.q);
-      const out = (at: Vec3): boolean => {
-        const d = rot(inv, sub(at, egg.p));
-        return Math.hypot(d[0] / (egg.half[0] + BROUGHT.skinM), d[1] / (egg.half[1] + BROUGHT.skinM), d[2] / (egg.half[2] + BROUGHT.skinM)) > 1;
-      };
+    if (out) {
       t = far;
       while (t > 0 && !out(add(S, scale(u, t)))) t -= BROUGHT.stepM;
     }
@@ -853,20 +879,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const q = BROUGHT_STANDING.includes(shape.kind) ? base.q : tidyQ(qMul(qArc(norm(rot(base.q, inHand)), u), base.q));
     return { ...base, q, p: tidy3(onArm(side, sub(middle, rot(q, inHand)))) };
   };
-  /** The wrist that holds an aimed thing on the arm with its nozzle at the pointer's place (AIM); null where the hand does not have it yet. */
-  const aimedPose = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape): { p: Vec3; q: Quat } | null => {
+  /**
+   * An aimed thing in this hand (AIM): where its middle is in the wrist's own frame, the place the pointer is on, and
+   * the wrist that holds its middle at a place with its nozzle on the pointer's; null where the hand does not have it yet.
+   */
+  const aimedHold = (world: Readonly<World>, side: HandSide, shape: ThingShape): { inHand: Vec3; to: Vec3; heldAt: (mid: Vec3) => { p: Vec3; q: Quat } } | null => {
     const now = world.hands[side];
     if (now.holds !== shape.id) return null;
     // the thing in the hand as the hands' system has it now: its middle and its turn, in the wrist's own frame
     const inHand = rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p));
     const turned = qMul(qConj(now.wrist.q), shape.q);
-    const S = shoulderNow(side, c);
     const to = aimedAt(world);
-    const u = norm([to[0] - S[0], 0, to[2] - S[2]]);
-    // ahead of the shoulder and aside from the place, so the hand and the thing are not between his eyes and it
-    const w = norm([u[0] * (side === "left" ? -1 : 1) > 0 ? -u[0] * AIM.asideOf : 0, 0, -1]);
-    const at: Vec3 = [S[0] + w[0] * AIM.outM, feltY + shape.halfHeight + AIM.overM + Math.max(0, h.lift), S[2] + w[2] * AIM.outM];
-    if (dist(to, at) < 1e-6) return null;
     // the thing's turn in the room: the line out of its nozzle (the port's aimOf; its middle and its own +z where the
     // port has none) through the place, its up as near the room's as that leaves it. Twice: the nozzle moves with the turn.
     const end = port.aimOf?.(world, shape.id) ?? null;
@@ -878,6 +901,77 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const q = tidyQ(qMul(inRoom, qConj(turned)));
       return { p: sub(mid, rot(q, inHand)), q };
     };
+    return { inHand, to, heldAt };
+  };
+  /**
+   * THE NOZZLE IS TURNED FROM WHERE THE WRIST STANDS (the lead's B9179). aimedPose turns the thing for the place it
+   * asks the wrist at; the wrist is then put on the arm (onArm) and, in the hand's step, kept APART_M from the
+   * other wrist, and the turn made for the place asked was kept. MEASURED before this (night.later, seed 1987, the
+   * hairspray in the right hand, the pointer on Donnie's head as drawn, tests/hands.aim-served.test.ts): the wrist
+   * asked across his chest came inside the left wrist's keep-off and was put 0.2000 m from it, 38 mm higher, and the
+   * line out of the nozzle passed 4.03 degrees off the middle of his head (0.73 at Sal, 0.30 at Vince, where the
+   * wrist stood where it was asked). So the turn is made for the wrist's own place `p`: the thing's middle is where
+   * that wrist carries it, and the turn that lays the nozzle's line on the pointer's place from there is found by
+   * going round `AIM.turns` times (the middle moves with the turn; each round leaves about a tenth of the last).
+   * Null where the hand carries no aimed thing as aimedPose holds it.
+   */
+  const aimedTurnAt = (world: Readonly<World>, side: HandSide, h: Hand, p: Vec3, q: Quat): Quat | null => {
+    if (h.mode !== "carry" || h.sendTo != null || TURNS[h.turn] !== "down") return null;
+    const shape = held(world, h);
+    const hold = shape && isAimed(shape) ? aimedHold(world, side, shape) : null;
+    if (!hold) return null;
+    let turn = q;
+    for (let i = 0; i < AIM.turns; i++) {
+      const mid = add(p, rot(turn, hold.inHand));
+      if (dist(hold.to, mid) < 1e-6) return null;
+      turn = hold.heldAt(mid).q;
+    }
+    return turn;
+  };
+  /**
+   * A TOOL BROUGHT TO A HEAD GIVES WAY TO THE HEAD AT ONCE (BROUGHT; the lead's B9179). broughtPose asks the thing's
+   * middle `skinM` out of the skin of his head as drawn, and the hand goes to the place asked by the step's lag (a
+   * share of the way a tick). MEASURED before this (night.later, seed 1987, the clippers in the right hand held out
+   * to Sal with E, tests/hands.aim-served.test.ts): as he leans over the felt to take the money his head as drawn
+   * comes 17 to 25 mm nearer at each of its writes (one in 4 ticks); the place asked went back as far, the hand a
+   * share of that, and the thing's middle stood 0.995 of his head's half sizes from its middle (inside the skin) on
+   * tick 1515, where the place asked was out of it. So the place the wrist is put at on this tick, turned `q`, is
+   * read again: where the thing's middle would be in what it is kept out of (broughtOut: `skinM` of the skin of the
+   * head as the port reads it now, and of that head where its last move takes it next), the wrist goes back toward
+   * the leaned shoulder until it is not, by `stepM`, and no step of the wrist is longer
+   * than a tick's top step `top`. Nothing is done where the middle is out of it: the hand goes no nearer and no
+   * farther than it went.
+   */
+  const broughtAway = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, q: Quat, top: number): Vec3 => {
+    if (h.mode !== "carry" || h.sendTo != null || s.leanTo === null || TURNS[h.turn] !== "down") return next;
+    const shape = held(world, h);
+    const now = world.hands[side];
+    if (!shape || !broughtToHead(shape) || now.holds !== shape.id) return next;
+    const man = manPointed(world);
+    const out = man ? broughtOut(world, man) : null;
+    if (!out) return next;
+    // the thing's middle as this wrist carries it (the thing in the hand as the hands' system has it now)
+    const mid = add(next, rot(q, rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p))));
+    if (out(mid)) return next;
+    const way = sub(shoulderNow(side, c), mid);
+    if (!(len(way) > 1e-6)) return next;
+    const back = norm(way);
+    let t = 0;
+    while (t < len(way) && !out(add(mid, scale(back, t)))) t += BROUGHT.stepM;
+    const away = add(next, scale(back, Math.min(t, len(way))));
+    return dist(away, h.p) <= top + 1e-9 ? away : add(h.p, scale(norm(sub(away, h.p)), top));
+  };
+  /** The wrist that holds an aimed thing on the arm with its nozzle at the pointer's place (AIM); null where the hand does not have it yet. */
+  const aimedPose = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape): { p: Vec3; q: Quat } | null => {
+    const hold = aimedHold(world, side, shape);
+    if (!hold) return null;
+    const { to, heldAt } = hold;
+    const S = shoulderNow(side, c);
+    const u = norm([to[0] - S[0], 0, to[2] - S[2]]);
+    // ahead of the shoulder and aside from the place, so the hand and the thing are not between his eyes and it
+    const w = norm([u[0] * (side === "left" ? -1 : 1) > 0 ? -u[0] * AIM.asideOf : 0, 0, -1]);
+    const at: Vec3 = [S[0] + w[0] * AIM.outM, feltY + shape.halfHeight + AIM.overM + Math.max(0, h.lift), S[2] + w[2] * AIM.outM];
+    if (dist(to, at) < 1e-6) return null;
     // BEHIND THE FLAME (FLAME): the lit lighter in his other hand, the spray can (and no other aimed thing: the
     // lead's B8673) is held on the far side of it from
     // the place, so that what leaves the nozzle passes the flame; only where its wrist is on the arm and
@@ -2886,6 +2980,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
     }
     if (h.mode === "carry" && h.holds !== null) next = heldClear(world, side, h, next, qSlerp(h.q, to.q, 0.22));
+    // (a tool brought to a head gives way to the head at once: broughtAway)
+    if (h.mode === "carry" && h.holds !== null) next = broughtAway(world, side, h, next, qSlerp(h.q, to.q, 0.22), top);
     // A THING SAL SERVED STAYS ON THE ARM (SERVED): the wrist no farther from its shoulder than the arm as drawn,
     // and brought back onto it no faster than a tick's top step (he sits back from a lean with it in his hand)
     h.pastArm = false;
@@ -2921,7 +3017,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (kept !== next && dist(kept, h.p) <= top + 1e-9) next = kept;
     }
     h.p = tidy3(next);
-    h.q = tidyQ(qSlerp(h.q, to.q, 0.22));
+    // (an aimed thing is turned for the place the wrist is put at on this tick, not for the place asked: aimedTurnAt)
+    h.q = tidyQ(qSlerp(h.q, (opened ? null : aimedTurnAt(world, side, h, h.p, to.q)) ?? to.q, 0.22));
     h.pinch = opened ? 0 : tidy(lerp(h.pinch, to.pinch, 0.3));
     h.curl = opened ? CURLS.open : (h.curl.map((v, i) => tidy(lerp(v, to.curl[i], 0.3))) as FiveFingers);
   };

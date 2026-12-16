@@ -23,7 +23,7 @@ import { config } from "../src/core/config";
 import type { HandSide, Quat, Thing, Vec3 } from "../src/core/world";
 import { BROUGHT_KINDS, isAimed } from "../src/hands/grips";
 import { dist, qConj, rot } from "../src/hands/math";
-import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
+import { SLEEVE, shoulderOf, sleeveAim } from "../src/hands/sleeve";
 import { AIM, BROUGHT, MOUSE_LEAN, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
@@ -32,6 +32,10 @@ import { readTheList } from "../src/sound/testing/listread";
 
 const ARM_M = SLEEVE.upperArmM + SLEEVE.forearmM;
 const MEN = ["Sal", "Vince", "Donnie"] as const;
+/** The two wrists are kept this far apart, metres (src/hands/sources/mouse.ts, APART_M). */
+const KEEP_OFF_M = 0.2;
+/** The longest step of a wrist in a tick, metres (mouse.ts, the hand's step: 2.2 m a second). */
+const TOP_STEP_M = 2.2 / config.clock.tickHz;
 /** The shop's aimed stream (src/shop/stream.ts, the lead's B8380) is on this tree: then what the shop hears by T is held too. */
 const STREAM_ON_TREE = existsSync(fileURLToPath(new URL("../src/shop/stream.ts", import.meta.url)));
 const seatHead: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
@@ -515,6 +519,176 @@ describe("a tool is brought to a man's head by E, the pointer and T, the mouse a
       expect(world.hands[side].holds).toBe(n.id);
       expect(dist(world.hands.head.p, seatHead), "E up: he sits back").toBeLessThan(0.001);
       bounds(n);
+    }, 300_000);
+  }
+
+  /**
+   * EITHER HAND, READ ON EVERY TICK, AS HIS HEAD COMES ON (the lead's B9179). MEASURED before the mend (Dec 16, 2026,
+   * night.later, seed 1987): the clippers in the right hand held out to Sal as he leans over the felt to take the
+   * money, the thing's middle stood 0.995 of his head's half sizes from its middle on tick 1515 (the row above, read
+   * once in 5 ticks). His head as drawn is written once in 4 ticks and comes on 17 to 25 mm a write; the hand went
+   * back by a share of the way a tick. Held now, in either hand and on every tick: the thing's middle is never in his
+   * head, the wrist is on the arm and steps no farther than the top step, and T still works the thing on him.
+   */
+  for (const hand of ["right", "left"] as const) {
+    for (const [item, heardOf] of [["tonic", "use.tonic."], ["clippers", "use.clippers."]] as const) {
+      it(`Sal comes over the felt to the ${item} held out in the ${hand} hand${hand === "left" ? " (Tab)" : ""}: on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him`, () => {
+        const n = served(item, hand);
+        const { world, side } = n;
+        expect(side).toBe(hand);
+        expect(n.point(n.headOf("Sal"), 20)).toBe(true);
+        n.key("lean", true);
+        for (let i = 0; i < 24; i++) n.point(n.headOf("Sal"), 5);
+        const usesBefore = n.uses().length;
+        n.buy("flare");
+        let skin = Infinity;
+        let skinAt = -1;
+        let least = Infinity;
+        let strideMost = 0;
+        let stepMost = 0;
+        let seen = true;
+        let headWas = tablePort.headEggOf!(world, "Sal")!.p;
+        for (let k = 0; k < 750; k++) {
+          if (k % 60 === 0) n.key("tip", true);
+          if (k % 60 === 20) n.key("tip", false);
+          const was: Vec3 = [world.hands[side].wrist.p[0], world.hands[side].wrist.p[1], world.hands[side].wrist.p[2]];
+          seen = n.point(n.headOf("Sal"), 1) && seen;
+          stepMost = Math.max(stepMost, dist(world.hands[side].wrist.p, was));
+          const head = tablePort.headEggOf!(world, "Sal")!.p;
+          strideMost = Math.max(strideMost, dist(head, headWas));
+          headWas = head;
+          const out = outOf(n, "Sal", n.inHand().p);
+          if (out < skin) {
+            skin = out;
+            skinAt = world.tick;
+          }
+          least = Math.min(least, dist(n.inHand().p, n.headOf("Sal")));
+        }
+        n.key("tip", false);
+        n.key("lean", false);
+        n.step(90);
+        const heard = n.uses().slice(usesBefore);
+        console.log(
+          `${item} in the ${side} hand at Sal as he comes over the felt, read on each of 750 ticks: least ${skin.toFixed(3)} of his head's half sizes (tick ${skinAt}), nearest ${least.toFixed(3)} m from its middle; ` +
+            `his head as the table reads it moved at most ${(strideMost * 1000).toFixed(1)} mm in a tick; the wrist's longest step ${(stepMost * 1000).toFixed(2)} mm (top ${(TOP_STEP_M * 1000).toFixed(2)}); heard ${heard.join(", ") || "nothing"}`,
+        );
+        expect(seen, "his head stays in the picture").toBe(true);
+        expect(strideMost, "his head did come on by strides").toBeGreaterThan(0.015);
+        expect(skin, "the thing's middle stays out of his head on every tick").toBeGreaterThan(1);
+        expect(least).toBeLessThan(0.3);
+        expect(stepMost, "no step of the wrist over the top step").toBeLessThanOrEqual(TOP_STEP_M + 1e-6);
+        expect(heard.some((h) => h.startsWith(heardOf) && h.endsWith(".sal")), heard.join(",")).toBe(true);
+        expect(world.hands[side].holds).toBe(n.id);
+        expect(dist(world.hands.head.p, seatHead), "E up: he sits back").toBeLessThan(0.001);
+        bounds(n);
+      }, 300_000);
+    }
+  }
+});
+
+/**
+ * THE NOZZLE'S LINE IS READ IN THE ROOM, IN EITHER HAND, ALSO WHERE THE OTHER WRIST STANDS IN THE WAY (the lead's
+ * B9179). MEASURED before the mend (Dec 16, 2026, night.later, seed 1987): the hairspray in the right hand, the
+ * pointer on Donnie's head as drawn, the wrist asked across his chest came inside the keep-off of the left wrist and
+ * was put 0.2000 m from it, and the line out of the nozzle passed 4.03 degrees off the middle of his head (the row
+ * above); in the left hand at Vince, the mirror of it, 5.33 degrees. The turn had been made for the place asked.
+ * Held now for each hand: at every man the line out of the nozzle (the shop's workingEnd of the thing as the hand
+ * holds it, in the room's own frame, not as his eyes see it) lies on the middle of his head as drawn; the row in
+ * which the other wrist stands in the way is among them; the wrists stay apart and the wrist on the arm, no step
+ * of the wrist is over the top step, and T is heard by the shop at that man. The whole bend at the wrist (the solved
+ * sleeve's line off the hand's own, src/hands/sleeve.ts) is printed for every row and held for the spray can.
+ */
+describe("an aimed thing in either hand, where the other wrist stands in its way (B9179)", () => {
+  const bendDeg = (side: HandSide, wrist: { p: Readonly<Vec3>; q: Readonly<Quat> }): number =>
+    (Math.acos(Math.max(-1, Math.min(1, rot(sleeveAim(side, { p: [wrist.p[0], wrist.p[1], wrist.p[2]], q: [wrist.q[0], wrist.q[1], wrist.q[2], wrist.q[3]] }).q, [0, 0, 1])[2]))) * 180) / Math.PI;
+  /** The man at whom the other wrist stands in the way of the hand's place, by hand (MEASURED: the wrists 0.2000 m apart there). */
+  const IN_THE_WAY = { right: "Donnie", left: "Vince" } as const;
+  for (const [item, hand] of [["hairspray", "right"], ["hairspray", "left"], ["extinguisher", "left"]] as const) {
+    it(`the ${item} in the ${hand} hand${hand === "left" ? " (Tab)" : ""}: its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man`, () => {
+      const n = served(item, hand);
+      const { world, side } = n;
+      expect(side).toBe(hand);
+      expect(isAimed({ kind: n.thing().kind })).toBe(true);
+      const other: HandSide = side === "left" ? "right" : "left";
+      const seen = { stepMost: 0, turnMost: 0, apartLeast: Infinity };
+      /** One thing done (a tick with the pointer moved, or a tick with it still), the wrists read before and after. */
+      const watched = <T>(go: () => T): T => {
+        const w = world.hands[side].wrist;
+        const wasP: Vec3 = [w.p[0], w.p[1], w.p[2]];
+        const wasQ: Quat = [w.q[0], w.q[1], w.q[2], w.q[3]];
+        const got = go();
+        const now = world.hands[side].wrist;
+        seen.stepMost = Math.max(seen.stepMost, dist(now.p, wasP));
+        seen.turnMost = Math.max(seen.turnMost, turnDeg(wasQ, now.q));
+        seen.apartLeast = Math.min(seen.apartLeast, dist(now.p, world.hands[other].wrist.p));
+        return got;
+      };
+      const order = item === "extinguisher" ? ([...MEN, "Sal"] as const) : MEN;
+      const heard: string[][] = [];
+      const inTheWay: string[] = [];
+      let bendMost = 0;
+      let from = n.headOf(order[0]);
+      expect(n.point(from, 30)).toBe(true);
+      for (const man of order) {
+        // the pointer goes over to him in 30 ticks (straight through the room from where it was), stands 40, is put on
+        // his head as drawn again in 4 and stands 20: the pointer of the rows above, every tick read
+        const to = n.headOf(man);
+        for (let i = 1; i <= 30; i++) expect(watched(() => n.point([from[0] + ((to[0] - from[0]) * i) / 30, from[1] + ((to[1] - from[1]) * i) / 30, from[2] + ((to[2] - from[2]) * i) / 30], 1)), `the way to ${man} is in the picture`).toBe(true);
+        for (let i = 0; i < 40; i++) watched(() => n.step(1));
+        for (let i = 0; i < 4; i++) watched(() => n.point(n.headOf(man), 1));
+        for (let i = 0; i < 20; i++) watched(() => n.step(1));
+        from = n.headOf(man);
+        const t = n.inHand();
+        const end = workingEnd(t)!;
+        const head = n.headOf(man);
+        const line = off(head, end.at);
+        const offDeg = deg(line, end.toward);
+        const alongM = line[0] * end.toward[0] + line[1] * end.toward[1] + line[2] * end.toward[2];
+        const eyes = world.hands.head.p;
+        const sight = off(head, eyes);
+        const wristOff = deg(sight, off(world.hands[side].wrist.p, eyes));
+        const thingOff = deg(sight, off(t.p, eyes));
+        const apart = dist(world.hands[side].wrist.p, world.hands[other].wrist.p);
+        const bend = bendDeg(side, world.hands[side].wrist);
+        const kept = apart < KEEP_OFF_M + 5e-4;
+        if (kept) inTheWay.push(man);
+        bendMost = Math.max(bendMost, bend);
+        console.log(
+          `${item} in the ${side} hand at ${man} (tick ${world.tick}): nozzle ${offDeg.toFixed(2)} deg off the middle of his head as drawn, ${alongM.toFixed(3)} m along; the wrists ${apart.toFixed(4)} m apart` +
+            `${kept ? " (the other wrist in the way)" : ""}; from the eyes the wrist is ${wristOff.toFixed(1)} deg and the thing ${thingOff.toFixed(1)} deg off the line to him; the wrist's whole bend ${bend.toFixed(1)} deg`,
+        );
+        expect(world.hands[side].holds).toBe(n.id);
+        expect(offDeg, `the nozzle's line at ${man}`).toBeLessThan(2);
+        expect(alongM).toBeGreaterThan(0.5);
+        expect(alongM).toBeLessThan(1.6);
+        expect(wristOff).toBeGreaterThan(20);
+        expect(thingOff).toBeGreaterThan(20);
+        expect(apart).toBeGreaterThanOrEqual(KEEP_OFF_M - 1e-4);
+        // T: the shop hears it at the man the line is on
+        const usesBefore = n.uses().length;
+        n.key("tip", true);
+        for (let i = 0; i < 12; i++) watched(() => n.step(1));
+        n.key("tip", false);
+        for (let i = 0; i < 20; i++) watched(() => n.step(1));
+        expect(world.hands[side].holds).toBe(n.id);
+        heard.push(n.uses().slice(usesBefore));
+      }
+      console.log(
+        `${item} in the ${side} hand: by T at ${order.join(", ")} the shop heard ${heard.map((h) => h.join(" ") || "nothing").join(" | ")}; the other wrist in the way at ${inTheWay.join(", ") || "no man"}; ` +
+          `over all ticks the wrists at least ${seen.apartLeast.toFixed(4)} m apart, the wrist's longest step ${(seen.stepMost * 1000).toFixed(2)} mm (top ${(TOP_STEP_M * 1000).toFixed(2)}) and largest turn ${seen.turnMost.toFixed(2)} deg in a tick, ` +
+          `at most ${n.read.wristMost.toFixed(3)} m from the shoulder (arm ${ARM_M} m); the whole bend at most ${bendMost.toFixed(1)} deg (SLEEVE.wristBendMostDeg ${SLEEVE.wristBendMostDeg})`,
+      );
+      if (STREAM_ON_TREE) {
+        if (item === "hairspray") expect(heard).toEqual(order.map((man) => [`use.hairspray.spray.${man.toLowerCase()}`]));
+        else expect(heard).toEqual([[], ["use.extinguisher.blast.vince"], ["use.extinguisher.blast.donnie"], ["use.extinguisher.blast.sal"]]);
+      }
+      // the row the mend is for is among the rows read: the spray can's place across his chest is inside the other wrist's keep-off
+      if (item === "hairspray") expect(inTheWay).toContain(IN_THE_WAY[hand]);
+      expect(seen.apartLeast, "the wrists apart on every tick").toBeGreaterThanOrEqual(KEEP_OFF_M - 1e-4);
+      expect(seen.stepMost, "no step of the wrist over the top step").toBeLessThanOrEqual(TOP_STEP_M + 1e-6);
+      expect(n.read.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
+      expect(n.read.headMost).toBeLessThan(0.001);
+      if (item === "hairspray") expect(bendMost, "the spray can: the whole bend at the wrist, degrees").toBeLessThanOrEqual(SLEEVE.wristBendMostDeg);
     }, 300_000);
   }
 });
