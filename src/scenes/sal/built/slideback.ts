@@ -13,14 +13,20 @@
 //
 //   since .. touch      the hold goes from where his performance has it to the top stack, and his trunk leans as far
 //                       as the place asks
-//   touch .. letGo      the hold stays on the stacks
-//   letGo .. + follow   the stacks go; the hold goes after them a short way along their road
+//   touch .. letGo      the hold PUSHES the stacks: it goes `pushM` along their road, from standing to the pace
+//                       its follow begins at, and the stacks go with it (the table has them ride the hold the
+//                       giver says, ./handsteps.ts: `slideBackStepsOf` here, the same place on every tick). The
+//                       lead's B8625: "the pile must start moving during a real touch, on or before release".
+//                       MEASURED before, seed 1, the player's own hands, action 11220 to 11272: the hold on the
+//                       pile from +44, the pile standing to +52 and going alone at +53 by 55.4 mm.
+//   letGo .. + follow   the stacks go on alone; the hold goes after them a short way along their road
 //   .. + home           the arm's weight and the lean go out; his performance has him again
 //
 // An action of the game that starts after the let go takes his arm at once (`yieldTicks`).
 import type { Thing, Vec3 } from "../../../core/world";
 import { kindOf } from "../../table/kinds";
-import { TABLE } from "../../table/layout";
+import type { HandMove, HandSteps } from "../../table/handsteps";
+import { SEAT_NAMES, TABLE, placeOf } from "../../table/layout";
 import { stepsOnMove } from "../../table/onmove";
 import type { ServePlan, ServeSide } from "./serve";
 
@@ -37,13 +43,23 @@ export const SLIDE_BACK = {
   /** After the let go the hold follows the stacks this long and this far. */
   followTicks: 12,
   followM: 0.09,
+  /**
+   * From the touch to the let go the hold pushes the stacks this far along their road, by the square of the
+   * time: with 8 ticks of it the last step in his hand is 14.1 mm and the follow's first is 14.4.
+   */
+  pushM: 0.06,
   /** Then the arm goes home over this many ticks. */
   homeTicks: 44,
   /** An action of the game started after the let go has his arm within this many ticks. */
   yieldTicks: 12,
-  /** The hold stands this far behind the top stack's middle (against its road) and this far over its top. */
-  behindM: 0.012,
-  overM: 0.012,
+  /**
+   * The hold (the middle of his grip, under his palm) stands this far behind the top stack's middle, against its
+   * road, and this far over its top face: a little under it. MEASURED seeds 1 and 2, three stacks in one pillar
+   * (18 and 24 mm of it): at 12 mm behind and 12 mm over, his nearest bone was 63.1 to 69.5 mm from the lowest
+   * stack's middle and the hold 35.1 mm; so: the bone 47.7 to 53.3 mm, the hold 26.2 mm (the table's bars 60 and 30).
+   */
+  behindM: 0.018,
+  overM: -0.002,
   /**
    * The lean: none while the place is within the palm's reach of his shoulder as his performance has it; all
    * of `leanMostRad` at `leanSpanM` further. MEASURED on the rough body: the shoulder stands 0.50 m over the bone
@@ -70,6 +86,8 @@ export interface SlideBack {
   top: Vec3;
   /** Where that stack lands. */
   to: Vec3;
+  /** The way his hand pushes them, flat, a unit: the same for every stack of the move (`slideBackRoad`). Absent (a plan made by hand): toward `to`. */
+  road?: readonly [number, number];
   side: ServeSide;
   /** How many things go. */
   count: number;
@@ -122,25 +140,94 @@ export const slideBackIn = (things: readonly Thing[] | undefined, tick: number):
   const asked = top.heldBy === null ? stepsOnMove(things, top) : null;
   const given = asked && !asked.alone && Number.isFinite(asked.steps.touch) ? asked.steps.touch : NaN;
   const least = since + SLIDE_BACK.reachLeastTicks;
-  const touch = given >= least && given <= letGo ? given : Math.max(least, letGo - SLIDE_BACK.touchBeforeEndTicks);
+  const touch = given >= least && given <= letGo ? given : slideBackTouch(since, letGo);
   const to: Vec3 = asked ? [asked.move.to[0], asked.move.to[1], asked.move.to[2]] : [top.p[0], top.p[1], top.p[2]];
   const half = kindOf(top.kind).size[1] * 0.5;
-  const b: SlideBack = { since, until, touch, letGo: Math.max(touch, letGo), top: [from[0], from[1] + half, from[2]], to, side: from[0] < 0 ? "R" : "L", count };
+  const b: SlideBack = { since, until, touch, letGo: Math.max(touch, letGo), top: [from[0], from[1] + half, from[2]], to, road: slideBackRoad(from, seatIn(d.mvArgs), to), side: from[0] < 0 ? "R" : "L", count };
   return tick < slideBackEnd(b) ? b : null;
 };
 
-/** The way the stacks go, flat, a unit; toward the player's seat when they go nowhere. */
-const roadOf = (b: Readonly<SlideBack>): [number, number] => {
-  const x = b.to[0] - b.top[0];
-  const z = b.to[2] - b.top[2];
+/** The touch with none from the table's giver: a fixed way before the let go, and never a shorter reach than `reachLeastTicks`. */
+export const slideBackTouch = (since: number, letGo: number): number => Math.max(since + SLIDE_BACK.reachLeastTicks, letGo - SLIDE_BACK.touchBeforeEndTicks);
+
+/** The seat named first in the action's args as the table stamps them (a string of JSON), or null. */
+const seatIn = (args: unknown): string | null => {
+  if (typeof args !== "string") return null;
+  const m = /^\["([^"]+)"/.exec(args);
+  return m ? m[1]! : null;
+};
+
+/**
+ * The way his hand pushes the stacks, flat, a unit: from the highest stack toward the place the money of the
+ * seat they go back to stands in (the table's layout), so every stack of the move has the same road whatever
+ * its own landing is; with no such seat toward `to`; toward the player's seat when they go nowhere.
+ */
+export const slideBackRoad = (top: Readonly<Vec3>, seat: string | null | undefined, to?: Readonly<Vec3> | null): [number, number] => {
+  let x = NaN, z = NaN;
+  if (typeof seat === "string" && (SEAT_NAMES as readonly string[]).includes(seat)) {
+    const at = placeOf(`money.${seat}`).at;
+    x = at[0] - top[0];
+    z = at[1] - top[2];
+  } else if (to) {
+    x = to[0] - top[0];
+    z = to[2] - top[2];
+  }
   const d = Math.hypot(x, z);
   return d > 1e-6 ? [x / d, z / d] : [0, 1];
 };
 
+const roadOf = (b: Readonly<Pick<SlideBack, "top" | "road"> & Partial<Pick<SlideBack, "to">>>): readonly [number, number] => b.road ?? slideBackRoad(b.top, null, b.to);
+
+/**
+ * How far along the road the hold is from where it touched, metres: none to the touch; `pushM` by the square
+ * of the time from the touch to the let go (the stacks in his hand go with it); then the follow, eased out.
+ */
+export const slideBackWayAt = (touch: number, letGo: number, tick: number): number => {
+  if (!(tick > touch)) return 0;
+  const pushed = letGo > touch ? SLIDE_BACK.pushM : 0;
+  if (tick <= letGo) {
+    const u = (tick - touch) / (letGo - touch);
+    return pushed * u * u;
+  }
+  const f = clamp((tick - letGo) / SLIDE_BACK.followTicks, 0, 1);
+  return pushed + SLIDE_BACK.followM * (1 - (1 - f) * (1 - f));
+};
+
 /** Where the hold stands on the stacks: behind the top stack's middle against its road, a little over its top. */
-export const slideBackHoldOn = (b: Readonly<SlideBack>): Vec3 => {
+export const slideBackHoldOn = (b: Readonly<Pick<SlideBack, "top" | "road"> & Partial<Pick<SlideBack, "to">>>): Vec3 => {
   const [rx, rz] = roadOf(b);
   return [b.top[0] - rx * SLIDE_BACK.behindM, Math.max(b.top[1] + SLIDE_BACK.overM, TABLE.feltY + 0.022), b.top[2] - rz * SLIDE_BACK.behindM];
+};
+
+/** Where the hold is on a tick from the touch on: on the stacks, then along their road by `slideBackWayAt`. */
+export const slideBackHoldAt = (b: Readonly<Pick<SlideBack, "top" | "road" | "touch" | "letGo"> & Partial<Pick<SlideBack, "to">>>, tick: number): Vec3 => {
+  const on = slideBackHoldOn(b);
+  const [rx, rz] = roadOf(b);
+  const way = slideBackWayAt(b.touch, b.letGo, tick);
+  return [on[0] + rx * way, on[1], on[2] + rz * way];
+};
+
+/**
+ * THE GIVER'S HALF (./handsteps.ts asks it for a stack of the extra): the touch, the let go and the hold's place
+ * as this plan lays his hand, from the move alone, so the table has the stacks ride the hand that is drawn.
+ * The touch is the plan's own (`slideBackTouch`), the let go the action's last tick, and the place the same
+ * for every stack of the move (`move.top`, the highest; the road by the seat in the args). Null: not the extra,
+ * or a move with no action's end or no top.
+ */
+export const slideBackStepsOf = (move: Readonly<HandMove>): HandSteps | null => {
+  if (move.kind !== "take_back" || move.action !== SLIDE_BACK_ACTION || move.args?.[1] !== SLIDE_BACK_MARK) return null;
+  if (move.thingKind !== "stack" && move.thingKind !== "roll") return null;
+  const since = move.actionSince;
+  const until = move.actionUntil;
+  const highest = move.top ?? move.from;
+  if (typeof until !== "number" || !(until > since) || !highest.every((v) => Number.isFinite(v))) return null;
+  const letGo = until;
+  const touch = Math.max(move.first, slideBackTouch(since, letGo));
+  if (touch > letGo) return null;
+  const seat = typeof move.args?.[0] === "string" ? move.args[0] : null;
+  const half = kindOf(move.thingKind).size[1] * 0.5;
+  const b = { top: [highest[0], highest[1] + half, highest[2]] as Vec3, road: slideBackRoad(highest, seat, move.to), touch, letGo };
+  return { touch, letGo, holdAt: (tick: number) => slideBackHoldAt(b, Math.min(Math.max(tick, touch), letGo)) };
 };
 
 /** The man's state as the plan reads it: an action of the game started after the let go takes his arm. */
@@ -180,7 +267,8 @@ export const slideBackLeanAt = (b: Readonly<SlideBack> | null, tick: number, sho
   if (!b) return 0;
   const share = slideBackShare(b, tick, man);
   if (share <= 0) return 0;
-  const on = slideBackHoldOn(b);
+  // The furthest place the stacks are in his hand: the end of the push.
+  const on = slideBackHoldAt(b, b.letGo);
   const sh = shoulder[b.side];
   const d = Math.hypot(on[0] - sh[0], on[1] - sh[1], on[2] - sh[2]);
   return clamp((d - palmReachM - SLIDE_BACK.shoulderForwardM) / SLIDE_BACK.leanSpanM, 0, 1) * SLIDE_BACK.leanMostRad * share;
@@ -195,12 +283,8 @@ export const slideBackPlanAt = (b: Readonly<SlideBack> | null, tick: number, hol
   if (!b) return null;
   const share = slideBackShare(b, tick, man);
   if (share <= 0) return null;
-  const on = slideBackHoldOn(b);
-  const [rx, rz] = roadOf(b);
-  // After the let go: a short way after the stacks, eased out.
-  const f = tick <= b.letGo ? 0 : clamp((tick - b.letGo) / SLIDE_BACK.followTicks, 0, 1);
-  const way = SLIDE_BACK.followM * (1 - (1 - f) * (1 - f));
-  const at: Vec3 = [on[0] + rx * way, on[1], on[2] + rz * way];
+  // On the stacks at the touch; with them along their road to the let go; a short way after them, eased out.
+  const at = slideBackHoldAt(b, tick);
   const from = holdNow[b.side];
   // On the reach the hold comes over the stacks from above: a low arc, gone at the touch.
   const arc = tick < b.touch ? 0.03 * Math.sin(Math.PI * share) : 0;
