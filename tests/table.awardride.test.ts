@@ -62,12 +62,17 @@ const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "D
 const BONE_MOST_M = 0.06;
 /** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
 const LANDED = 240;
-type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string };
+type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number }[]; cut?: number };
 /** The stacked first deal of a tied hand: the seats of `tied` hold ace to ten in other suits, the others eight high; the rest in a fixed made order. */
-const tiedDeck = (tied: readonly string[]): Card[] => {
+const tiedDeck = (tied: readonly string[]): Card[] => givenDeck(Object.fromEntries(tied.map((seat) => [seat, "top"])));
+/** The hands a made deal may give a seat (GIVE): ace to ten; a pair of sevens; eight high. */
+const GIVEN: Record<string, readonly number[]> = { top: [14, 13, 12, 11, 10], pair: [7, 7, 9, 5, 2], low: [8, 6, 4, 3, 2] };
+/** A stacked first deal: each seat holds what `give` names for it (eight high where it names none), in suits that differ seat by seat. */
+const givenDeck = (give: Readonly<Record<string, string>>): Card[] => {
   const suits = ["s", "h", "d", "c"] as const;
   const order = config.game.order as readonly string[];
-  const hands = order.map((seat, k) => (tied.includes(seat) ? [14, 13, 12, 11, 10] : [8, 6, 4, 3, 2]).map((rank, i): Card => ({ rank, suit: suits[(i + k) % 4]! })));
+  const hands = order.map((seat, k) => (GIVEN[give[seat] ?? "low"] ?? GIVEN.low!).map((rank, i): Card => ({ rank, suit: suits[(i + k) % 4]! })));
+  if (new Set(hands.flat().map((c) => `${c.rank}${c.suit}`)).size !== 20) throw new Error("the made deal holds a card twice");
   const rest = freshDeck().filter((c) => !hands.flat().some((u) => u.rank === c.rank && u.suit === c.suit));
   let x = 12345;
   for (let i = rest.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) % 2147483648; const j = x % (i + 1); [rest[i], rest[j]] = [rest[j]!, rest[i]!]; }
@@ -93,7 +98,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       for (const side of ["L", "R"] as const) seated.bones[m][side].traverse((o) => { if ((o as THREE.Bone).isBone) all.push(o); });
       handBones[m] = all;
     }
-    const deck = TIE.length ? tiedDeck(TIE) : null;
+    // GIVE: a made first deal of hand TIE_HAND with no tie asked, "Sal=top,You=pair" (a hand in which stacks come back to Sal).
+    const GIVE = Object.fromEntries((process.env.GIVE ?? "").split(",").filter(Boolean).map((x) => x.split("=") as [string, string]));
+    const deck = TIE.length ? tiedDeck(TIE) : Object.keys(GIVE).length ? givenDeck(GIVE) : null;
     const engine = deck
       ? createEngine({ seed, mode: "capture", preset: process.env.PRESET ?? "night.first", config, systems: makeSystems({ stackedDeck: (hand, deal) => (hand === TIE_HAND && deal === 1 ? deck : null), config }).systems, autoplay: true })
       : startNight({ preset: process.env.PRESET ?? "night.first", seed, mode: "capture", autoplay: true } as never).engine;
@@ -177,6 +184,12 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (d && d.hidden) { r.last = null; }
         else {
           if (r.last) { const step = dist(at, r.last) * 1000; if (step > r.stepMm) { r.stepMm = step; r.stepTick = tick; } }
+          // A stack that comes back: every tick from the touch on, the hand's part told from the free slide after it.
+          if (r.kind === "take_back" && sm && !sm.alone && d && tick >= sm.steps.touch && d.part !== "landed") {
+            const b = nearBone(r.man, at, tick);
+            (r.grip ??= []).push({ tick, part: d.part, boneMm: b.mm, holdMm: dist(sm.steps.holdAt(tick), at) * 1000, stepMm: r.last ? dist(at, r.last) * 1000 : 0 });
+            if (typeof t.data.mvCut === "number") r.cut = t.data.mvCut;
+          }
           r.last = at;
           drawnNow.set(r.id, at);
           if (r.left < 0 && dist(at, r.from) > 0.003) r.left = tick;
@@ -254,6 +267,15 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     for (const r of rideFar.filter((x) => x.man !== "Sal").slice(0, SAY)) console.log(`AWARDRIDE FAR ${say(r)}`);
     for (const r of rideFar.filter((x) => x.man === "Sal" && x.kind === "pot").slice(0, Math.min(SAY, 6))) console.log(`AWARDRIDE FAR ${say(r)}`);
     for (const r of all.filter((x) => x.kind === "take_back").slice(0, SAY)) console.log(`AWARDRIDE BACK ${say(r)}; ${r.back ?? ""}`);
+    // IN THE GRIP AND AFTER IT (the lead's B8455: "steps and contact during intentional grip, and distinguish the free slide").
+    for (const r of all.filter((x) => x.kind === "take_back" && x.grip).slice(0, SAY)) {
+      const g = r.grip!;
+      const held = g.filter((x) => x.part === "rides");
+      const free = g.filter((x) => x.part === "goes");
+      const most = (xs: number[]) => (xs.length ? Math.max(...xs).toFixed(1) : "-");
+      const least = (xs: number[]) => (xs.length ? Math.min(...xs).toFixed(1) : "-");
+      console.log(`AWARDRIDE GRIP ${r.id} sent ${r.sent}: in the grip ${held.length} ticks (+${held.length ? held[0]!.tick - r.sent : "-"} to +${held.length ? held.at(-1)!.tick - r.sent : "-"}), his action cut ${r.cut === undefined ? "no" : `+${r.cut - r.sent}`}, let go said +${r.letGo - r.sent}; nearest bone least ${least(held.map((x) => x.boneMm))} most ${most(held.map((x) => x.boneMm))} mm, each tick ${held.map((x) => x.boneMm.toFixed(0)).join(" ")}; from the hold ${least(held.map((x) => x.holdMm))} to ${most(held.map((x) => x.holdMm))} mm; longest step in the grip ${most(held.slice(1).map((x) => x.stepMm))} mm, the first step into it ${held.length ? held[0]!.stepMm.toFixed(1) : "-"} mm. FREE SLIDE after it ${free.length} ticks (+${free.length ? free[0]!.tick - r.sent : "-"} to +${free.length ? free.at(-1)!.tick - r.sent : "-"}), longest step ${most(free.map((x) => x.stepMm))} mm, nearest bone at its first tick ${free.length ? free[0]!.boneMm.toFixed(1) : "-"} mm, at rest +${r.rest - r.sent}`);
+    }
     const longStep = all.filter((r) => r.stepMm > STEPS.stepMostM * 1000 + 0.05);
     for (const r of longStep.slice(0, SAY)) console.log(`AWARDRIDE LONG STEP ${say(r)}`);
     for (const p of pots) console.log(`AWARDRIDE POT pushed ${p.tick} to ${p.to.join(",")}: the game's pot ${p.game}, stamped "pot" ${p.stamped} (${p.ids.length} pieces); at the dealer's touch his nearest bone to a piece ${p.nearMm.toFixed(1)} mm, to the farthest piece ${p.farMm.toFixed(1)} mm; not at rest in a winner's pile +${LANDED}: ${p.bad.length}${p.bad.length ? " " + p.bad.slice(0, 4).join(" | ") : ""}`);
@@ -266,12 +288,20 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // THE AWARD: what is stamped is the pot, whole, and it lies with a winner.
     // A shared pot: each winner's even share, and what cannot be shared stays (the game's rule, game.ts pushPot).
     const whole = (p: { game: number; to: string[] }) => Math.floor(p.game / Math.max(1, p.to.length)) * p.to.length;
-    expect(pots.filter((p) => p.stamped !== whole(p)).map((p) => `${p.tick}: stamped ${p.stamped}, the game's ${p.game} to ${p.to.length}`), "pots whose stamped pieces are not the game's pot (shared: its even shares)").toEqual([]);
+    // A pot pushed on the run's last tick or the one before has not been stamped yet when the run ends: said, not judged.
+    const cutOff = pots.filter((p) => p.tick + 1 >= world.tick);
+    for (const p of cutOff) console.log(`AWARDRIDE POT pushed ${p.tick} NOT JUDGED: the run ends at tick ${world.tick}, before its stamp`);
+    expect(pots.filter((p) => !cutOff.includes(p) && p.stamped !== whole(p)).map((p) => `${p.tick}: stamped ${p.stamped}, the game's ${p.game} to ${p.to.length}`), "pots whose stamped pieces are not the game's pot (shared: its even shares)").toEqual([]);
     if (TIE.length) expect(shared.map((p) => [...p.to].sort().join("+")), "the pot of the tied hand is shared by the seats tied").toEqual([[...TIE].sort().join("+")]);
     // A STACK THAT COMES BACK AND A SHARED POT'S PIECES: a hand's steps for every one, none from under one that lies.
     const sharedIds = new Set(shared.flatMap((p) => p.ids.map((id) => `${id}@${p.tick}`)));
     const mustHand = all.filter((r) => r.kind === "take_back" || (r.kind === "pot" && [...sharedIds].some((k) => k.startsWith(`${r.id}@`) && Math.abs(Number(k.split("@")[1]) - r.sent) <= 1)));
     expect(mustHand.filter((r) => r.steps !== "hand").map(say), "stacks that come back, and pieces of a shared pot, with no hand's steps").toEqual([]);
+    // Steps alone are no hand at the stack: his action must last to the touch, so that the stack is in the grip a tick
+    // at least (MEASURED before this line, seed 5, hand 4 made so that stacks come back to Donnie and to Sal on one
+    // tick, the men's 89fa03aaa3 joined: "slide stacks back" lasted 24 ticks, the touch was at +46; 4 of 4 stacks had
+    // steps and none was ever in the grip). How near the bones are in the grip is printed (GRIP), not asked here yet.
+    expect(mustHand.filter((r) => r.steps === "hand" && r.rideTicks === 0).map(say), "stacks that come back, and pieces of a shared pot, whose hand's action ended before its touch").toEqual([]);
     expect(under.filter((u) => u.kind === "pot" || u.kind === "take_back").map((u) => u.line), "stacks of the pot drawn leaving from under one still drawn lying").toEqual([]);
     expect(pots.flatMap((p) => p.bad.map((b) => `${p.tick} ${b}`)), "pieces of a pot not at rest in a winner's pile").toEqual([]);
     // THE COUNTS, every tick.
