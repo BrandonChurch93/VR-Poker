@@ -7,7 +7,7 @@ import { COINS } from "../../shop/coins";
 import { LINE } from "../table/layout";
 import { potOf } from "../table/money";
 import { halfOf } from "../table/things";
-import { alreadyAnswered, eyesOnly, hasPhysical } from "./physicals";
+import { alreadyAnswered, eyesOnly, hasPhysical, peanutLook } from "./physicals";
 import { knownNextTick } from "./known";
 import { contactSpans } from "./contactbeats";
 
@@ -19,6 +19,8 @@ const spans: Record<string, readonly [number, number, number]> = {
   // The pile is beside his resting hand. A short cover and release
   // fits before even the first ante, without looking ahead to his words.
   "B9.07": [7, 3, 7], "B9.11": [6, 3, 6],
+  // Glances on the impact clock only. A spoken-only take uses its own duration.
+  "C6.07": [8, 8, 14], "C6.09": [6, 9, 6],
   "glass.vince": [12, 7, 12], "glass.donnie": [12, 7, 12],
   "C14.07": [12, 8, 12], "toothpick.vince": [16, 8, 16],
   "E5.04": [13, 4, 13],
@@ -99,7 +101,7 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
     }
   }
   // "Slow" is his verdict, never a second block during the ante.
-  if (id && id !== "H1.05" && spans[id] && !hasPhysical(s) && s.lineSince <= tick &&
+  if (id && id !== "H1.05" && !peanutLook(id) && spans[id] && !hasPhysical(s) && s.lineSince <= tick &&
       (s.gesture?.id !== id || s.gesture.cue !== s.lineSince) &&
       !alreadyAnswered(s, id, world.talk.speaking.find(l => l.speaker === man &&
         l.lineId === id && l.startTick === s.lineSince)?.setOffTick) &&

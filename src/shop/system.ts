@@ -685,6 +685,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       peanutsEatenSeen = peanutsEatenCount(world);
       vincePeanuts = 0;
       delete world.shop.peanutReplies;
+      delete world.shop.peanutHit;
       gag = null;
       takeLast = null;
       touch = createCardTouchReader(ctx.config);
@@ -700,6 +701,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       const safeTick = isValidTick(tick) ? Math.floor(tick) : engine.tick;
       engine.tick = safeTick;
       if (world.shop.peanutReplies) delete world.shop.peanutReplies;
+      if (world.shop.peanutHit) delete world.shop.peanutHit;
       let returnId: string | null = null;
 
       // React to poker hand / night lifecycle happenings from this tick.
@@ -757,8 +759,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
             if (thrown.act.hand.kind === "throw_peanut") {
               for (const r of outcome.resolutions) {
                 if (r.debounced || !r.raisedEvents.includes(r.event)) continue;
-                if (r.event === "hands.peanut.vince" && ++vincePeanuts === 3) {
-                  (world.shop.peanutReplies ??= []).push({ man: "Vince", thing: thrown.thing, tick: safeTick });
+                if (r.event === "hands.peanut.vince") {
+                  const count = ++vincePeanuts;
+                  if (count === 1 || count === 2 || count === 3) {
+                    world.shop.peanutHit = { thing: thrown.thing, tick: safeTick, count };
+                    if (count === 3) (world.shop.peanutReplies ??= []).push({ man: "Vince", thing: thrown.thing, tick: safeTick });
+                  }
                 }
                 if (r.event === "hands.peanut.donnie") answers.namePeanut(safeTick, thrown.thing);
                 if (r.event === "hands.peanut.donnie" && r.sounds.some(s => s.id === "peanut.land" && s.source === "seat:You")) {

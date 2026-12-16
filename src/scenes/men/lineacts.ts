@@ -25,6 +25,7 @@ export function lineLookOf(id: string, elapsed: number, duration: number): Focus
     // The silence is at the front of these takes. The warning itself is for you.
     case "C5.05": return u < 0.29 ? "study-glass" : "You";
     case "C6.07": return u < 0.55 ? "peanut" : "You";
+    case "C6.09": return "You";
     case "C6.10": return "cards";
     case "C6.20": return "study-glass";
     case "C8.04": return "Donnie";
@@ -106,6 +107,12 @@ export function linePointOf(target: string, me: ManName, world: Readonly<World>,
       return present(glass?.p) ? [glass.p[0], glass.p[1] + 0.045, glass.p[2]] : null;
     }
     case "peanut": {
+      const g = world.men[me].gesture;
+      if (g?.id === "C6.07" && g.thing) {
+        const nut = world.things.list.find(t => t.id === g.thing && t.kind === "peanut" && t.where !== "away");
+        return present(nut?.p) ? nut.p : null;
+      }
+      // A line-only performance has no hit record. Keep its old blocking.
       let nearest: Vec3 | null = null;
       for (const t of world.things.list) {
         if (t.kind !== "peanut" || t.where === "away" || !present(t.p)) continue;

@@ -19,7 +19,7 @@ import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, spokenLook, linePointOf, reactionLook } from "../../men/lineacts";
 import { coinStepAt, stepGesture } from "../../men/gesture";
-import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePhysical } from "../../men/physicals";
+import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePeanut, notePhysical } from "../../men/physicals";
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
@@ -819,6 +819,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
         if (e.kind === "thing_done") {
+          if (me === "Vince" && notePeanut(s, e, world.shop.peanutHit, T, k)) continue;
           // At the last step he gives the touch back. That is already
           // the answer, not a second stroke after checking his cheek.
           const returning = me === "Donnie" && world.shop.temper?.Donnie >= ctx.config.shop.tempers.steps &&
@@ -1265,14 +1266,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const current = safeActionOf(s.action);
     if (directed && !(acting && (HANDS_ACTIONS.includes(s.action) || (current.kind === "game" && current.look)))) {
       const until = directed === "beer-cap" ? T + k : s.lineId !== null ? s.lineUntil : coming && comingTo !== null ? coming.endTick : T + k;
-      // Jitter should not restart the turn, but lifting a bottle well away
-      // from the first point should bring his eyes with it.
-      const movedCap = () => {
-        if (directed !== "beer-cap" || T - s.lookSince < 4 * k) return false;
+      // Follow a substantial move without restarting the turn on each wobble.
+      const movedProp = () => {
+        const nut = directed === "peanut" && s.gesture?.id === "C6.07" && s.gesture.thing;
+        if ((!nut && directed !== "beer-cap") || T - s.lookSince < 4 * k) return false;
         const p = lookPointOf(directed, ch, s, world, ctx);
         return Math.hypot(p[0] - s.lookPoint[0], p[1] - s.lookPoint[1], p[2] - s.lookPoint[2]) > 0.05;
       };
-      if (s.lookAt !== directed || movedCap()) look(s, directed, T, Math.max(k, until - T), world, ctx, k);
+      if (s.lookAt !== directed || movedProp()) look(s, directed, T, Math.max(k, until - T), world, ctx, k);
       else s.lookUntil = Math.max(s.lookUntil, until);
     } else if (saidTo !== null) {
       const own = safeActionOf(s.action).look;
