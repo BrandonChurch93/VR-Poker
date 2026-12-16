@@ -627,3 +627,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED R1: rollsplit 8, changelands 3, rollbreak 6, rollqueue 8, backstamp 10, fine 2, heldaward 13, handsteps 17, guard 13, men.rollbreak 9, rollbreakhome 3, brokenroll 1, topupearly 11, reserve-payment 4 passed; men.reach 6 failed of 10 (before on 1052dd0cc running).
 - MEASURED variant (landingOf back to one line): rollsplit 2 failed of 8, guard 3 failed of 13. So 210d1bf0b3's landingOf block is needed code.
 - Next: five single-parent commits on 1052dd0cc, no 210d1bf0b3 ancestry.
+
+## 1:48 PM Dec 16: B9136 recut pushed, five single-parent commits, 210d1bf0b3 not an ancestor
+- agent/whole-game-recut-on-1052dd0cc = 546b1ff4d9c1; agent/whole-game-recut-on-ad36203b5 = 2d219574834f (same patch-ids). Mail 2092.
+- MEASURED 2d21957: rollsplit 8, changelands 3, rollbreak 6, rollqueue 8, guard 13, heldaward 16, handsteps 17, men.rollbreak 9, scene.sal.headsteps 2 passed, tsc 0; BYHANDS 2 night passed.
+- STILL RED there: roll.You.0 roll_in "no hand's steps" at 27090 (seed 1987) and 32056 (seed 3). Bare 1052dd0cc: men.reach Vince 273.58 mm; old guard 1 of 5; bare ad36203b5: headsteps 2 of 2 failed.
+- Scratch E1 560432789b36 (+men's 6b357eb457), E2 69b352e3a1d1 (+ac0edfeb71 test hunk): not yet run.
