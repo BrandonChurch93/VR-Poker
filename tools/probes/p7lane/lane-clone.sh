@@ -11,6 +11,10 @@ url=$1; commit=$2; dir=$3; tools=${4:-}
 [ ${#commit} = 40 ] || { echo "FAIL: COMMIT is the whole 40-character id"; exit 2; }
 git init -q "$dir"; cd "$dir"
 git remote add origin "$url"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+# the built site holds the commit's short id (tools/lib/paths.mjs: git rev-parse --short HEAD), and a repo of few
+# objects shortens it to 7 characters where the whole repo gives 9: MEASURED, the same commit built as another site
+# hash by those 2 bytes alone (the control chunk was the same). So the length is fixed here.
+git config core.abbrev 9
 git fetch -q --depth 1 --filter=blob:none origin "$commit"
 git sparse-checkout set --no-cone '/*' '!/pipeline/' '!/audio/' '!/references/' '!/kit/' '!/out/' \
   '/audio/FORMAT.json' '/pipeline/blender/sal/sal.json' '/pipeline/heads/vince/presets.json' '/references/approved/'

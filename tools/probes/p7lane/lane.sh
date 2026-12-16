@@ -20,6 +20,8 @@ state() { node -e 'const s=JSON.parse(require("fs").readFileSync(process.argv[1]
 free() { df -m . | tail -1 | awk '{print $4}'; }
 [ $((from % 15)) = 0 ] && [ $((frames % 15)) = 0 ] || { echo "FAIL: FROM_FRAME and FRAMES must be multiples of 15"; exit 2; }
 [ -z "$(git status --porcelain)" ] || { echo "FAIL: the lane's tree has changes"; exit 1; }
+full=$(git rev-parse HEAD)
+[ "$(git rev-parse --short HEAD)" = "${full:0:9}" ] || { echo "FAIL: this repo writes the commit as $(git rev-parse --short HEAD), not ${full:0:9}; the built site holds that short id, so its hash would be another. In this tree: git config core.abbrev 9"; exit 1; }
 echo "lane $lane: commit $(git rev-parse HEAD), $(nproc) processors, $(free) MB free"
 # the room: work.freeDiskGb (5 GiB = 5,120 MB) is asked before every chunk and stops the clip under it
 need=$((5120 + 600)); [ -s $take ] || need=$((need + 190))
