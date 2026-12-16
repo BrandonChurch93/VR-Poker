@@ -19,18 +19,17 @@
 // every closing names a card of his, 0.88 name the card under the palm), each phase at each bar it is at
 // (`HELD_TO`).
 //
-// NOT HELD HERE, MEASURED (61dca3191929, list-read nights, three bodies built; seed 2 and seed 5):
-//   "pickup", the place and the very card: the port 88.2 and 85.3 mm from the card as drawn at the most (99% the
-//     same), the card under the palm named on 257 of 315 and 362 of 420 (0.816, 0.862). All of it is his fan
-//     taken up while his left hand walks home from a sip (seed 2 ticks 5105 to 5123, idle steps 20 to 24: his
-//     hold drawn at y 937 to 864 mm, the port's at 835 to 839).
-//   "held", every closing names his card and 0.999 inside the radius: seed 5 names another thing on 40 of 17,740
-//     (121.8 mm, tick 29752, the same walk home).
+// HELD NOW, AND WHAT WAS NOT (MEASURED, list-read nights, three bodies built; seed 2 and seed 5):
+//   "pickup" and "held" were not at the bars on 61dca3191929: his fan taken up while his left hand walks home
+//     from a sip (seed 2 ticks 5105 to 5123, idle steps 20 to 24: his hold drawn at y 937 to 864 mm, the port's at
+//     835 to 839). The port 88.2 and 85.3 mm from the card as drawn at the most, the card under the palm named on
+//     257 of 315 and 362 of 420; in his hand, seed 5, another thing named on 40 of 17,740 (121.8 mm, tick 29752).
+//     With the port's own reading of that walk home (fanhold.ts, `salGlassCleared` and the straight carry, over
+//     the two fields the men's plan.ts tells: `glassClear`, `homeStraight`) both are at all four bars.
+// NOT HELD HERE:
 //   "lay", the very card: 552 of 816 and 596 of 828 (0.676, 0.720), all on steps 0 to 3 of "deal the draw" and
-//     "dealer draws" (tests/table.fanlay.test.ts prints them by step).
-// With the port's own reading of that walk home (fanhold.ts as 6bcf93201b54 has it, over the men's plan.ts of
-// 22afef7e704d) the first two measure, on 61dca3191929: pickup 5.1 and 10.2 mm, 315 of 315 and 419 of 420;
-// held 15.6 and 18.3 mm at the most, every closing a card of his. Neither is in this line.
+//     "dealer draws" (tests/table.fanlay.test.ts prints them by step): his drawer's guards after the mix of two
+//     poses, which the port does not read yet. Printed, not asserted; no bar is made for it.
 //
 // A headset: UNKNOWN.
 import { dirname, join } from "node:path";
@@ -108,18 +107,20 @@ type Drawer = { draw: (world: World, f: FrameInfo) => void; dispose?: () => void
 let men: Drawer[] = [];
 let root: THREE.Group;
 let mesh: THREE.InstancedMesh;
+/** The tier of the three bodies read: the rough one, or the film's where SALFAN_TIER=film is set (the same bars). */
+const TIER: "rough" | "film" = process.env.SALFAN_TIER === "film" ? "film" : "rough";
 beforeAll(async () => {
   await readTheList();
   const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers(config) };
   root = new THREE.Group();
-  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, obj: THREE.Object3D) => markStandIn(id, obj) } as Stage;
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: TIER, standIn: (id: string, obj: THREE.Object3D) => markStandIn(id, obj) } as Stage;
   stage.scene.add(root);
   const no = (): never => {
     throw new Error("a stand-in was asked for: the body's file was not read");
   };
-  const body = (man: string) => parseGlb(join(repo, "public", "assets", "men", `${man}-body.rough.glb`));
-  const sal = await builtSal({ standIn: no, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
-  const vince = await builtVince({ standIn: no, load: async () => { const b = await body("vince"); return joinVince({ config, body: b.scene, animations: b.animations, tier: "rough" }); } })(VINCE, stage, ctx);
+  const body = (man: string) => parseGlb(join(repo, "public", "assets", "men", `${man}-body.${TIER}.glb`));
+  const sal = await builtSal({ standIn: no, load: () => joinSalFromDisk(TIER) })(SAL, stage, ctx);
+  const vince = await builtVince({ standIn: no, load: async () => { const b = await body("vince"); return joinVince({ config, body: b.scene, animations: b.animations, tier: TIER }); } })(VINCE, stage, ctx);
   const donnie = await builtDonnie({ standIn: no, load: async () => { const b = await body("donnie"); return joinDonnie({ config, body: b.scene, animations: b.animations }); } })(DONNIE, stage, ctx);
   men = [sal, vince, donnie] as never;
   await tableSystem.build!(stage, ctx);
@@ -156,8 +157,8 @@ type Bar = "told" | "within" | "p99" | "very";
  * (not in this file as it stands: no row here is red on purpose, none is skipped).
  */
 const HELD_TO: Record<Phase, readonly Bar[]> = {
-  pickup: ["told"],
-  held: ["p99", "very"],
+  pickup: ["told", "within", "p99", "very"],
+  held: ["told", "within", "p99", "very"],
   discard: ["told", "within", "p99", "very"],
   lay: ["told", "within", "p99"],
   retake: ["told", "within", "p99", "very"],
@@ -208,7 +209,7 @@ describe("Sal's hand of five through a real night: taken up, held, given up, lai
       if (String(doing.action) === "deal the draw") drawBegun = true;
       const todo = his.map((t) => [t, phaseOf(t, drawBegun)] as const).filter(([, ph]) => ph !== null && tick % EVERY[ph] === 0) as [Thing, Phase][];
       if (todo.length === 0) continue;
-      const f: FrameInfo = { tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      const f: FrameInfo = { tick, shutter: 0, next: null, frame: 0, seed, tier: TIER, diagnostic: "none", captions: false };
       for (const m of men) m.draw(world, f);
       tableSystem.draw!(world, f);
       const rows = mesh.userData.rows as string[];
