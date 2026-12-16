@@ -425,6 +425,8 @@ const forgetPotWait = (t: Thing) => {
   delete t.data.potToZ;
   delete t.data.potToYaw;
   delete t.data.potLand;
+  delete t.data.potHeld;
+  delete t.data.potGoes;
 };
 
 /**
@@ -478,11 +480,31 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
   let held: unknown = null;
   let landed: Thing[] | null = null;
   for (const t of things.list) {
-    if (!t || !t.data || typeof t.data.potWait !== "string") continue;
+    if (!t || !t.data) continue;
+    if (typeof t.data.potGoes === "number") {
+      // A payment of the pot on its way to its owner's pile (`potTo`). In a hand of the player's before it lay (he took
+      // it out of the air): it waits there as one he held when the pot was pushed. Else the mark ends with its way.
+      if (t.heldBy !== null && t.owner === t.data.potThen && moneySpotOf(t) === "pile") {
+        delete t.data.potGoes;
+        t.data.potWait = "";
+        t.data.potLand = true;
+        t.data.potHeld = true;
+      } else if (t.data.path !== true || t.where === "away" || t.owner !== t.data.potThen) forgetPotWait(t);
+      continue;
+    }
+    if (typeof t.data.potWait !== "string") continue;
     if (t.data.potLand === true) {
       // A piece of a pot that was pushed while it was still on its way to the heap (`potTo`): it goes on when it lies.
-      if (t.where === "away" || t.heldBy !== null) forgetPotWait(t);
-      else if (!onItsWay(t)) (landed ??= []).push(t);
+      // ONE IN A HAND WAITS IN THE HAND (the lead's B9092 and B9112, Dec 16, 2026: "held pot award"; B8958: "no
+      // detaching cash from someone still holding it"). Until this the wait was dropped on the first tick a hand had
+      // it, so it lay where he let it go, its owner's by count and on no pile of his. MEASURED before
+      // (tests/table.heldaward C, a made world): 196 mm in the flat from the nearest stack of its owner's, on the
+      // player's own pile. Now it waits while he holds it, and goes on from where it comes to rest on the table
+      // after his let go (asleep: no piece is sent out of a fall). One that comes to rest off the table is its
+      // owner's and comes home as every stray does (queries.ts, `bringBackStrays`): it waits for nothing more.
+      if (t.where === "away" || t.where === "floor") forgetPotWait(t);
+      else if (t.heldBy !== null) t.data.potHeld = true;
+      else if (!onItsWay(t) && (t.data.potHeld !== true || t.asleep)) (landed ??= []).push(t);
       continue;
     }
     const then = owedOn(t);
@@ -981,7 +1003,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   // The stamp's count is of the pieces that go, known only when all are chosen: written after the loop.
   const went: Thing[] = [];
   // Where each chosen piece goes; they are sent after the loop, the highest first (see there).
-  const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
+  const sends: { t: Thing; to: [number, number]; q: Quat; yaw: number }[] = [];
   // Rolls first while they fit, then stacks from the heap's top down (`fromTheTop`): none is taken from under one that stays.
   // A stack that still waits for its payer's top up (`potWait`) is no piece of the heap yet: it is taken after the heap's.
   const waiting = (t: Readonly<Thing>): number => (typeof t.data.potWait === "string" ? 1 : 0);
@@ -995,18 +1017,45 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   // spot, a pile of his), it goes its way to the heap to the end, and on the first tick it lies it goes on to his
   // pile under this push's stamp (`potLand`; `stepPotWaits`).
   const flying = (t: Readonly<Thing>): number => (t.kind === "stack" && !waiting(t) && t.data.path === true ? 1 : 0);
-  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || waiting(a) - waiting(b) || flying(a) - flying(b) || fromTheTop(a, b) || (a.id < b.id ? -1 : 1));
+  // A PIECE OF THE POT IN A HAND IS NOT TAKEN OUT OF THE HAND (the lead's B9092 and B9112, Dec 16, 2026: "held pot
+  // award"; B8958: "no detaching cash from someone still holding it"; B8730: "Do not ... grab from it"). Until this
+  // a piece of the heap the player held was sent like one that lies: out of his hand, to the winner's pile. MEASURED
+  // before (tests/table.heldaward B, a made world, the hand through the table's input, the same on 61dca31919): on
+  // the tick held by null, in the air, on a way; 392 mm from his grip at the end. Now it is the winner's by count
+  // on this tick as before (its owner, its spot, a pile of his) and it stays in the hand; it goes on to his pile
+  // from where it comes to rest after the let go, under this push's stamp (`potLand`, `potHeld`; `stepPotWaits`).
+  // Taken after every piece that lies or flies: when the pot is not pushed whole it is the one left. The player's own
+  // (the pot comes to him) is his in his hand and waits for nothing.
+  const inHand = (t: Readonly<Thing>): number => (!waiting(t) && t.heldBy !== null ? 1 : 0);
+  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || waiting(a) - waiting(b) || inHand(a) - inHand(b) || flying(a) - flying(b) || fromTheTop(a, b) || (a.id < b.id ? -1 : 1));
   for (const t of pot) {
     const worth = stacksWorth(t);
     if (worth > left) continue;
-    if (flying(t)) {
-      const pile = nextPile(things, seat);
+    if (inHand(t) && seat === "You") {
       t.data.spot = "pile";
       t.owner = seat;
-      t.data.pile = pile;
-      const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
+      t.data.pile = t.kind === "roll" ? -1 : nextPile(things, seat);
+      left -= worth;
+      if (left <= 0) break;
+      continue;
+    }
+    if (flying(t) || inHand(t)) {
+      t.data.spot = "pile";
+      t.owner = seat;
+      let spot: { at: readonly number[]; yaw: number };
+      if (t.kind === "roll") {
+        const rolls = moneySpots(seat).roll;
+        const have = moneyOf(things, seat).filter((x) => x.kind === "roll" && x !== t).length;
+        t.data.pile = -1;
+        spot = { at: [rolls.at[0] + have * (ROLL.size[0] + 0.004), rolls.at[1]], yaw: 0 };
+      } else {
+        const pile = nextPile(things, seat);
+        t.data.pile = pile;
+        spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
+      }
       t.data.potWait = "";
       t.data.potLand = true;
+      if (inHand(t)) t.data.potHeld = true;
       t.data.potThen = seat;
       t.data.potThenBy = by ? by.seat : "";
       t.data.potThenKind = by ? by.kind : "";
@@ -1054,12 +1103,12 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
       const spot = moneySpots(seat).roll;
       const have = moneyOf(things, seat).filter((x) => x.kind === "roll" && x !== t).length;
       t.data.pile = -1;
-      sends.push({ t, to: [spot.at[0] + have * (ROLL.size[0] + 0.004), spot.at[1]], q: qLying(0) });
+      sends.push({ t, to: [spot.at[0] + have * (ROLL.size[0] + 0.004), spot.at[1]], q: qLying(0), yaw: 0 });
     } else {
       const pile = nextPile(things, seat);
       t.data.pile = pile;
       const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
-      sends.push({ t, to: [spot.at[0], spot.at[1]], q: qLying(spot.yaw) });
+      sends.push({ t, to: [spot.at[0], spot.at[1]], q: qLying(spot.yaw), yaw: spot.yaw });
     }
     went.push(t);
     left -= worth;
@@ -1084,6 +1133,20 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: after + k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
+  // A PAYMENT THE PLAYER TAKES OUT OF THE AIR STILL COMES TO ITS OWNER (the lead's B9112: "regrip of a payout"). Each
+  // piece that goes to another seat's pile carries, to the end of its way, where it goes and whose push sent it
+  // (`potGoes`); in a hand before it lies it waits as one held when the pot was pushed (`stepPotWaits`). His own
+  // (a pot or a return that comes to him) is his to lay where he likes: no mark.
+  if (seat !== "You") for (const s of sends) {
+    s.t.data.potGoes = tick;
+    s.t.data.potThen = seat;
+    s.t.data.potThenBy = by ? by.seat : "";
+    s.t.data.potThenKind = by ? by.kind : "";
+    if (by && typeof by.to === "string") s.t.data.potThenTo = by.to;
+    s.t.data.potToX = s.to[0];
+    s.t.data.potToZ = s.to[1];
+    s.t.data.potToYaw = s.yaw;
+  }
   // A return of more than one: each stack carries where all of them lay, for the one hand that takes them (B8528).
   // More than the dealer's hand takes at once (BACK_CARRY_MOST): carries, each its own group and its own landing.
   if (by?.kind === "take_back" && typeof by.to === "string") stampGroup(went, (t) => sends.find((s) => s.t === t)?.to, stacksWorth);
