@@ -1,0 +1,21 @@
+diff --git a/src/scenes/table/bought.ts b/src/scenes/table/bought.ts
+index 33a3becc..b5ed918a 100644
+--- a/src/scenes/table/bought.ts
++++ b/src/scenes/table/bought.ts
+@@ -453,6 +453,16 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
+       wake(t);
+     }
+   }
++  // A bought thing the shop names in `usedUp` by itself, where no hand holds it (a dart that stuck:
++  // src/shop/stuck.ts): it alone is taken away. One in a hand named so stays in the hand (tests/table.usedup.test.ts).
++  for (const id of usedUp) {
++    const t = things.list.find((x) => x && x.id === id);
++    if (!t || t.where === "away" || t.heldBy !== null || typeof t.data?.bought !== "string") continue;
++    t.where = "away";
++    t.v = [0, 0, 0];
++    t.w = [0, 0, 0];
++    wake(t);
++  }
+   const serve = feed.serve;
+   const row = serve && typeof serve.uid === "string" ? BOUGHT[serve.item] : undefined;
+   // No serve, a serve of nothing on the menu, or its things made already: nothing to do.

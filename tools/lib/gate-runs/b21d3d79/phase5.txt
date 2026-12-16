@@ -1,0 +1,27 @@
+PASS  the approved pictures: 15 of 15 files match the manifest and git sees no change
+PASS  above the stop: "the price test: the sound fan.tick (elevenlabs.priceTest), which is also that sound's own…": a kept file, or logged as waiting with its cost: bought 1, still to make 0
+PASS  above the stop: "the two early talk pieces (faces.earlyPieces), so Sal's face is built on his real voice": a kept file, or logged as waiting with its cost: bought 2, still to make 0
+PASS  above the stop: "beds: the rest of the sounds of order 1": a kept file, or logged as waiting with its cost: bought 5, still to make 0
+PASS  above the stop: "key events of the game (order 2, every group but shop)": a kept file, or logged as waiting with its cost: bought 114, still to make 0; 1 failed, logged with the cost in the ledger: beer.cap take 2 (the take and its one remake both failed a check)
+PASS  above the stop: "secondary sounds of the game (order 3, every group but shop)": a kept file, or logged as waiting with its cost: bought 95, still to make 0
+PASS  above the stop: "the rest of the review talking (talk.reviewSet)": a kept file, or logged as waiting with its cost: bought 28, still to make 0
+PASS  above the stop: "the buy menu's sounds (group shop)": a kept file, or logged as waiting with its cost: bought 85, still to make 0; 2 failed, logged with the cost in the ledger: tape.load (the take and its one remake both failed a check); rocket.launch take 2 (the take and its one remake both failed a check)
+PASS  section 6, recorded for each: The take has its ledger row: 300 of 300
+PASS  section 6, recorded for each: The row has its record audio/records/<id>.md: 132 of 132
+PASS  section 6, recorded for each: The record holds a line for length, no clipping, not silent and the row's own kind (one, perf or loop): 132 of 132
+PASS  section 6, recorded for each: The manifest says the shipped piece's machine checks are passed: 305 of 305
+PASS  section 6, recorded for each: The file that ships is read back from disk (decodes, length, sounds where its source does): 1880 of 1880
+PASS  section 6, recorded for each: Loops: the join passes on the take: 13 of 13
+PASS  section 6, recorded for each: Loops: the join is proven on the file that ships, in both sets: 13 of 13
+FAIL  section 6, recorded for each: Blind description by a tool on the record (sounds-heard.json): 207 of 300; not recorded or not passed: fan.tick.take1.remake.wav, table.fingertap.take1.wav, cigar.ash.piece1.note.wav, cigar.ash.piece2.note.remake.wav, cigar.ash.piece3.note.wav, peanut.ashtray.piece1.note.remake.wav, watch.button.piece…
+FAIL  section 6, recorded for each: Voice: the speech-to-text check on the record (words-heard.json): 634 of 635; not recorded or not passed: A11.01
+PASS  section 6, recorded for each: Voice: the timing check on the record: 635 of 635 recorded; 635 passed
+PASS  every row above the stop ships a file, and a row that ships fewer than it asks is named with its reason: sounds with no shipped file 0, short 1; review talking with none 0, short 0; short: beer.cap, each named in the manifest's notShipped with its reason
+PASS  `audio/LEDGER.csv` adds up: every kept file has a row, the rows sum to the total, the total is at or under `elevenlabs.cap`: `node pipeline/sound/sound.mjs check` exit 0. 842 rows, 25407 of 26400 credits (elevenlabs.cap 26400), 1342 kept files. The ledger adds up.
+PASS  `CREDITS.md` carries the music lines: CREDITS.md carries all 5 music lines, each whole by music.creditPattern
+PASS  the Credits page carries the music lines: the Credits page's own lines (src/copy.ts, copy.credits.lines, drawn by src/ui/page/page.ts) carries all 5 music lines, each whole by music.creditPattern
+FAIL  Review stop 2: a sound sampler for each group of the game's own sounds (every group but `shop`; export.files.soundSampler): 0 of 7 groups have a tracked sampler; none for beds, cards, drinks, fire, small, room, hands
+FAIL  Review stop 2: the radio sampler (export.files.radioSampler): no tracked file is named "VR Poker - Sound Sampler <NN> - The Radio - <Resolution>" (export.files.radioSampler)
+FAIL  Review stop 2: the nine files of test talking (the eight pieces, and one as it sounds in the room): 0 tracked files by export.files.reviewTalk (8 asked), 0 by export.files.reviewTalkInRoom (1 asked)
+NOT MEASURED  how the sounds are heard: nobody in the build can hear and Brandon has not heard them (kit/12-SOUND.md, section 6: listening stays UNKNOWN)
+Phase 5 gate: FAIL, 6 of 26 lines not passed: 5 FAIL, 1 NOT MEASURED.

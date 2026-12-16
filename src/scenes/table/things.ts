@@ -2376,12 +2376,18 @@ const stopAtCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number): void 
  * which the thing's middle lies off the standing thing's) that keeps it clear. With no such turn it stops
  * there. A thing that is nearer than that already may go any way that brings it no nearer.
  */
+/** The longest step `stopAtStanding` reads, metres: longer than the room from corner to corner. */
+const STEP_FAR_M = 10;
 const stopAtStanding = (things: ThingsSlice, t: Thing, kind: Kind, h: number): void => {
   if (!kind.flat || isLow(t.kind) || (t.v[0] === 0 && t.v[2] === 0)) return;
   const list = things.list;
   const dx = t.v[0] * h;
   const dz = t.v[2] * h;
   const far = hyp2(dx, dz);
+  // A step longer than the room is no way over the table (a corrupt speed: tests/table.resilience, 1e18 m/s, and
+  // NaN): the walls keep it (`keepOut`). MEASURED without this line, once a thing in the air was asked too (WHAT
+  // FALLS, at `stepOne`): the step was read in 1e19 pieces and the row did not end (cut at 1,200 s).
+  if (!(far <= STEP_FAR_M)) return;
   const now = deepInStanding(list, t, kind, t.p[0], t.p[2], REST_CLEAR_M);
   const clear = (x: number, z: number): boolean => deepInStanding(list, t, kind, x, z, REST_CLEAR_M) <= now + 1e-9;
   const n = Math.max(1, Math.ceil(far / OFF_THE_CARD.stepM));
