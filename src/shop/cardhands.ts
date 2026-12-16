@@ -48,6 +48,9 @@ export interface CardHands extends InputSource {
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 const CARD = "house_card";
 
+/** The read card's turn against a wrist whose fingers point up its face and whose palm looks at the eyes: tipped 6 degrees about its long axis, turned half round its normal. */
+const READ_TURN: Quat = qMul([Math.sin((-3 * Math.PI) / 180), 0, 0, Math.cos((-3 * Math.PI) / 180)], [0, 0, 1, 0]);
+
 /** Where the held card's middle is brought to be read, and the wrist that has it there, its face square to the eyes. */
 export const readingPose = (side: HandSide, c: ShowcaseConfig, port: TablePort, world: Readonly<World>, eyes: Vec3): HandPose | null => {
   const shape = port.shape(world, CARD);
@@ -58,8 +61,10 @@ export const readingPose = (side: HandSide, c: ShowcaseConfig, port: TablePort, 
   // the fingers point up the face: up, less its part along the line to the eyes
   const up: Vec3 = [0, 1, 0];
   const fingers = norm(sub(up, scale(toEyes, dot(up, toEyes))));
-  const q = qFacing(fingers, toEyes);
-  // the card sits in the grip with its own turn: the wrist is the card's pose with the grip's taken out
+  // THE CARD IS TURNED TO THE EYES, NOT THE HAND (Dec 15, 2026: the hands' level hold of the card, FLAT_GRIPS, gave it
+  // another turn in the grip, and the wrist turned to the eyes then held its face away from them). The card's own
+  // turn when read is what it was under the old hold (READ_TURN); the wrist is that with the grip's own taken out.
+  const q = qMul(qMul(qFacing(fingers, toEyes), READ_TURN), qConj(grip.thingInHand.q));
   return { p: wristFor(q, grip.thingInHand.p, at), q, ...closedFor(grip) };
 };
 

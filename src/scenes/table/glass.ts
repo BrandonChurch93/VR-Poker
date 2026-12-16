@@ -39,6 +39,17 @@ export const mostFillAt = (t: Thing, tilt: number): number => {
   // Leant so far that the level top meets the bottom: a wedge is left.
   return Math.max(0, tall / (4 * drop));
 };
+/**
+ * The lean at which a vessel of this shape holding `fill` begins to lose, radians: `mostFillAt` read the other
+ * way (a full one: 0; an empty one: a quarter turn).
+ */
+export const tiltThatHolds = (t: Thing, fill: number): number => {
+  if (!(fill > 0)) return Math.PI / 2;
+  if (fill >= 1) return 0;
+  const kind = kindOf(t.kind);
+  const tall = kind.size[1];
+  return Math.atan2(fill >= 0.5 ? (1 - fill) * tall : tall / (4 * fill), kind.size[0] / 2);
+};
 /** The liquid of one glass: how full, how far the glass leans, and the height of its level top in the room. */
 export const liquidOf = (t: Thing): { fill: number; tilt: number; topY: number; up: Vec3 } => {
   const fill = sanitizeFill(t.data?.fill ?? 0);

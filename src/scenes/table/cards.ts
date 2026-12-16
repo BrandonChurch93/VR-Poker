@@ -1758,6 +1758,54 @@ export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: bool
   return cards;
 };
 
+/**
+ * SAL'S SHOW WAITS FOR HIS HAND (the men's ask, Dec 15, 2026: his performance "sal.action.show-his-cards.1" lays
+ * his cards at its step 25 of 45, and the table laid them on the game's hand_shown, so played he would lift and
+ * turn an empty hand). `layStep` is the puppet step of "show his cards" at which his cards lie face up in his
+ * row, or null: the table lays them on hand_shown, as it did. It is null until the men play the performance:
+ * the men's commit that plays it sets the number (src/scenes/sal/built: the step is theirs).
+ * With a number: on hand_shown his fan stays in his left hold (`holdSalShow` marks its cards, `data.showFrom`),
+ * and `stepSalShow` lays it face up FAN_WAY_TICKS ticks before the tick of that step, so the way down is over
+ * on the tick before it (the way takes no step of its own on the tick his body steps: `stepFanWays`). It is
+ * laid at once, face up, where that cannot be: he has not begun "show his cards" a puppet step after
+ * hand_shown, his action has ended (a puppet step past its end and not lengthened), he has begun something
+ * else, or what he plays has his fan on the felt (`salLaysCardsDown`). An action written shorter than the step
+ * is waited through to its end: the men lengthen it as it plays. A card that is no longer in his fan (gathered, on a path, in a hand) waits
+ * for nothing.
+ */
+export const SAL_SHOW: { layStep: number | null } = { layStep: null };
+/** hand_shown for Sal with his whole hand in his fan and a step set: his cards wait for his hand. True when they wait. */
+export const holdSalShow = (things: ThingsSlice, tick: number): boolean => {
+  if (SAL_SHOW.layStep === null) return false;
+  const fan = cardsAt(things, "fan", "Sal");
+  if (fan.length === 0 || cardsAt(things, "row", "Sal").length > 0 || fan.some((t) => t.heldBy !== null || t.data.path)) return false;
+  for (const t of fan) t.data.showFrom = tick;
+  return true;
+};
+/** One tick of the wait above: lays his fan face up when it is time. Nothing is made on a tick with no card waiting. */
+export const stepSalShow = (things: ThingsSlice, sal: SalCardActionState | null | undefined, tick: number, ticksPerStep = DEFAULT_TICKS_PER_STEP): void => {
+  let from = -1;
+  for (const t of things.list) {
+    if (!t || t.kind !== "card" || typeof t.data?.showFrom !== "number") continue;
+    if (t.data.seat !== "Sal" || spotOf(t) !== "fan" || t.data.path || t.heldBy !== null || t.where === "away" || !Number.isFinite(t.data.showFrom)) delete t.data.showFrom;
+    else from = t.data.showFrom;
+  }
+  if (from < 0) return;
+  const step = SAL_SHOW.layStep;
+  let lay = step === null || salLaysCardsDown(sal, tick, ticksPerStep);
+  if (!lay && step !== null) {
+    // (His action's end is read a puppet step late: the men lengthen "show his cards" on the puppet step it would
+    // end at, and the table steps before the men, so on that one tick it reads the old end. The men's ask, Dec 15,
+    // 2026, 10:34 PM MT: the end as first written is not waited against, only the action itself.)
+    const shows = !!sal && sal.action === "show his cards" && sal.actionSince >= from - ticksPerStep && tick < sal.actionUntil + ticksPerStep;
+    if (shows) lay = tick >= sal!.actionSince + step * ticksPerStep - FAN_WAY_TICKS;
+    else lay = tick - from > ticksPerStep;
+  }
+  if (!lay) return;
+  for (const t of things.list) if (t && t.kind === "card" && typeof t.data?.showFrom === "number") delete t.data.showFrom;
+  layFanOnItsWay(things, "Sal", true, tick);
+};
+
 /** Which men the faces of a held fan are turned to: the face looks toward his eyes. */
 export const fanShownTo = (things: ThingsSlice, seat: SeatName, others: readonly SeatName[]): SeatName[] => {
   const cards = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "fan");

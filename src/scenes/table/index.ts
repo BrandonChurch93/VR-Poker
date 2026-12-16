@@ -14,11 +14,11 @@ import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, sanitizeSpin, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
-import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
+import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -33,8 +33,9 @@ import { stepVinceBowl } from "./vincebowl";
 import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { stepTakenOff } from "./takeoff";
-import { stepPeanuts } from "./peanut";
+import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { stepBeers } from "./beer";
+import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
@@ -59,8 +60,13 @@ export * from "./acts";
 
 type Clock = Ctx["clock"];
 
-/** Whose hand makes a move of the game's (B528): the man himself; a move for the player's seat is the dealer's hand. */
-const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" ? (config.game.dealer as ManName) : seat, kind });
+/**
+ * Whose hand makes a move of the game's (B528): the man himself; a move for the player's seat is the dealer's
+ * hand. A pot is the dealer's to give whoever wins it (the lead's B8053, Dec 15, 2026: the dealer answers
+ * pot_pushed with his push for every winner, src/scenes/sal/puppet/respond.ts, and a man's own giver has no
+ * steps for a pot, so pieces stamped to the winner went alone).
+ */
+const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" || kind === "pot" ? (config.game.dealer as ManName) : seat, kind });
 
 /** The seat's cards as the table has them against the cards the game says he holds: give up what he no longer holds, deal what is new. */
 const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => {
@@ -117,7 +123,13 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       const there = e.seat === "You" ? takeWhereItLies(things, "You", e.stacks) : 0;
       const how: HandMoveKind = e.kind === "ante_paid" ? "ante" : e.move === "raise" ? "raise" : e.move === "call" ? "call" : "bet";
       if (there < e.stacks) pushToPot(things, e.seat, e.stacks - there, tick, clock, e.seat === "You" ? undefined : { seat: e.seat, kind: how });
-      if (e.kind === "move" && e.stacksSlidBack > 0) potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
+      if (e.kind === "move" && e.stacksSlidBack > 0) {
+        // What the player pushed beyond the round's amount still lies past the line and is his: that goes back
+        // under the dealer's name. The pot took what the game took and no more, so nothing of the pot's goes to
+        // him (before: the pot gave him the count again; his money on the table stood that much over the game's).
+        if (e.seat === "You") backWhereItLies(things, "You", e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
+        else potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
+      }
       break;
     }
     case "keys_matched":
@@ -159,6 +171,8 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "hand_shown":
       // His cards go down face up in his row. The player's are left alone while a hand of his holds them.
       if (cardsAt(things, "fan", e.seat).every((t) => t.heldBy === null)) {
+        // Sal's fan waits in his hold for the step of his show that lays it, where the men have named one (cards.ts, SAL_SHOW).
+        if (e.seat === "Sal" && holdSalShow(things, tick)) break;
         // His row still on its way down from his hand (cards.ts, startHomeWay) comes to lie face up.
         showRowOnItsWay(things, e.seat);
         const turned: Thing[] = [];
@@ -328,6 +342,7 @@ export const system: System = {
     world.things.happened = [];
     world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
+    delete world.things.peanutActs;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
@@ -358,6 +373,7 @@ export const system: System = {
     }
     for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
+    stepSalShow(things, world.men?.Sal, safeTick, clock.tickHz / clock.puppetStepHz);
     syncSalFan(world, safeTick);
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
@@ -449,12 +465,15 @@ export const system: System = {
       },
       perStep,
     );
+    stepPeanutReplies(world, safeTick, clock);
     // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
     stepFreeThings(things, clock, safeTick, headsOf(world.men));
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf, headsOf(world.men));
     // The dice: the pair's name, the face of each that lies, a thrown die's rest said once (dice.ts; B8055).
     stepDice(things, safeTick);
+    // A peanut in his hand is cracked once on its way to his mouth, before it is eaten (crack.ts; B8124).
+    stepCracks(world, safeTick);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
     stepBeers(world, safeTick, clock);

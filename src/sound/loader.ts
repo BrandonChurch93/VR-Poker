@@ -259,6 +259,27 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   // The ranking card taken up or put down, and the dice shaken in the hand (stepTaken, the same file).
   "card.ranking",
   "dice.shake",
+  // The player's chair as he gets up from the table (stepLeft, the same file; the game's `player_left`): it waits on
+  // the player as a loose thing does, and is due at a night's end, so it does not go ahead of the lines.
+  "chair.scrape",
+  // The air going back into a bottle as it starts to fill a glass, and a glass run over (stepActivities, the same
+  // file): the table says both as actions with a thing (src/scenes/table/pour.ts; cues pour.own, pour.for, pour.overfill).
+  "pour.glug",
+  "pour.overflow",
+  // What the tables say of a thing as an action (stepActivities again; Dec 15, 2026): a glass, the whiskey bottle or
+  // a beer broken (src/scenes/table/things.ts), a beer's cap off (src/scenes/table/beer.ts), a shell cracked
+  // (src/scenes/table/crack.ts), a short pour (src/scenes/table/pour.ts).
+  "glass.smash",
+  "bottle.smash",
+  "beer.smash",
+  "beer.cap",
+  "peanut.crack",
+  "pour.short",
+  // What the shop says of the player's cigar and his lighter as an action (stepActivities; Dec 15, 2026): the cigar
+  // cut and lit (src/shop/cigar.ts), the lighter's lid opened (src/shop/engine.ts).
+  "cigar.cut",
+  "cigar.light",
+  "lighter.open",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 

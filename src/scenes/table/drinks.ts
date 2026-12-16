@@ -21,7 +21,7 @@ import { hyp2, hyp3 } from "./hyp";
 import { holdsLiquid } from "./glass";
 import { TABLE } from "./layout";
 import { clampInRoom, sanitizeEventSpeed } from "./things";
-import { POUR, litresOf, mouthPointOf } from "./pour";
+import { POUR, litresOf, mouthPointOf, placed } from "./pour";
 import { mouthOf } from "./peanut";
 
 export const UP = { overFeltM: 0.25, middleM: 0.25, towardM: 0.5, seconds: 0.5 } as const;
@@ -42,7 +42,7 @@ const MEN = ["Sal", "Vince", "Donnie"] as const;
 const SIDES = ["left", "right"] as const;
 const VESSELS: ReadonlySet<string> = new Set(["glass", "whiskey_bottle", "beer_bottle"]);
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
-const isVessel = (t: Thing | undefined): t is Thing => Boolean(t && VESSELS.has(t.kind) && holdsLiquid(t) && t.where !== "away" && t.data.broken !== true);
+const isVessel = (t: Thing | undefined | null): t is Thing => Boolean(t && VESSELS.has(t.kind) && holdsLiquid(t) && t.where !== "away" && t.data.broken !== true && placed(t));
 
 /** Which way a glass in the player's hand is held up now: "middle", a man's name, or null. */
 export const heldUpTo = (world: Readonly<World>, g: Thing): string | null => {
@@ -52,7 +52,7 @@ export const heldUpTo = (world: Readonly<World>, g: Thing): string | null => {
   let best: string | null = null;
   let bestD: number = UP.towardM;
   for (const t of world.things.list) {
-    if (t.kind !== "glass" || t === g || t.owner === null || !(MEN as readonly string[]).includes(t.owner) || t.where === "away") continue;
+    if (!t || t.kind !== "glass" || t === g || typeof t.owner !== "string" || !(MEN as readonly string[]).includes(t.owner) || t.where === "away" || !Array.isArray(t.p)) continue;
     const d = hyp3(t.p[0] - g.p[0], t.p[1] - g.p[1], t.p[2] - g.p[2]);
     if (d <= bestD) {
       best = t.owner;
@@ -130,12 +130,16 @@ export const stepDrinks = (world: World, tick: number, tickHz: number): void => 
   for (const side of SIDES) {
     const id = world.hands?.[side]?.holds;
     if (!id) continue;
-    const t = list.find((x) => x.id === id);
+    const t = list.find((x) => x?.id === id);
     if (!isVessel(t) || t.heldBy === null) continue;
     // AT HIS MOUTH: the tick is kept, so the pour knows one visit from the next.
     his ??= mouthOf(world);
     mouthPointOf(t, mouthAt);
-    if (his.every(Number.isFinite) && hyp3(mouthAt[0] - his[0], mouthAt[1] - his[1], mouthAt[2] - his[2]) <= POUR.atMouthM) t.data.mouthTick = tick;
+    if (his.every(Number.isFinite) && hyp3(mouthAt[0] - his[0], mouthAt[1] - his[1], mouthAt[2] - his[2]) <= POUR.atMouthM) {
+      // (a visit begins on the tick the mouth is there after `POUR.visitSeconds` away: `mouthSince`, the visit's own name)
+      if (typeof t.data.mouthTick !== "number" || tick - t.data.mouthTick > Math.round(POUR.visitSeconds * tickHz)) t.data.mouthSince = tick;
+      t.data.mouthTick = tick;
+    }
     // GLASS UP.
     if (t.kind === "glass") {
       const drinks = typeof t.data.mouthTick === "number" && tick - t.data.mouthTick <= Math.round(UP.seconds * tickHz);
@@ -196,7 +200,7 @@ export const stepDrinks = (world: World, tick: number, tickHz: number): void => 
     if (!state || state.action !== "sip" || state.cut === true) continue;
     const since = state.actionSince;
     if (!(tick >= since + (state.actionUntil - since) / 2)) continue;
-    const g = list.find((x) => x.kind === "glass" && x.owner === man && x.id === `glass.${man}`);
+    const g = list.find((x) => x?.kind === "glass" && x.owner === man && x.id === `glass.${man}`);
     if (!g || !isVessel(g) || g.data.manSip === since) continue;
     g.data.manSip = since;
     g.data.fill = Math.max(0, num(g.data.fill) - MAN_SIP_L / litresOf(g.kind));

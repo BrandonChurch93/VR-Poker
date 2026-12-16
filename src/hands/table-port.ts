@@ -17,6 +17,8 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
+import { timing as roomTiming } from "../scenes/room/layout";
+import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -252,6 +254,17 @@ export const realTablePort = (): TablePort => {
         .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
         .map((x) => x.s),
     all: (world) => grabbableBy(world, null),
+    theirs: (world) => {
+      const out: ThingShape[] = [];
+      for (const t of world.things.list) if (t.where === "man" && t.owner !== "You" && Number.isFinite(t.p[0] + t.p[1] + t.p[2])) out.push(shapeOf(t));
+      return out;
+    },
+    pulls: (world) => {
+      const room = (world as { room?: World["room"] }).room;
+      if (!room?.lamp) return [];
+      const T = roomTiming.lamp;
+      return [{ id: CHAIN_THING, p: lampPlaces(room).handle, grabM: T.grabM, pinchOn: T.pinchOn, pullM: T.pullM }];
+    },
     pastTheLine: (world): PastTheLine => {
       const money: PastTheLine["money"] = [];
       const cards: PlayerCard[] = [];

@@ -31,9 +31,12 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
-import { crackersLanded, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
-import { rocketLiesOnTheFelt } from "./rocket";
+import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
+import { keepStep, newKeepMemory } from "./vincekeeps";
+import { crackerJolt, placeOfThing, rocketJolt } from "./jolt";
+import { cigarStep, newCigarMemory } from "./cigar";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
 import { SHOW_PRESS, showFeedOf, shownThings } from "./showrows";
@@ -503,8 +506,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let noiseMemory = newNoiseMemory();
   let stickMemory = newStickMemory();
   let ballMemory = newBallMemory();
+  let keepMemory = newKeepMemory();
+  let cigarMemory = newCigarMemory();
   /** The table's count of peanuts eaten as the shop last read it (src/shop/hears.ts, peanutsEatenCount). */
   let peanutsEatenSeen = 0;
+  // C6.10 counts separate, accepted throws, not bounces, warnings or misses.
+  let vincePeanuts = 0;
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
   // `endsAt`: the last tick of the gag's own length (SHOP_GAGS[name].seconds from its first tick), the night's last
   // tick for the shop's loops (the lead's B3553 (1)); null until the gag's first tick.
@@ -619,8 +626,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       noiseMemory = newNoiseMemory();
       stickMemory = newStickMemory();
       ballMemory = newBallMemory();
+      keepMemory = newKeepMemory();
+      cigarMemory = newCigarMemory();
       // Peanuts the table counted eaten before this night's first tick are not said.
       peanutsEatenSeen = peanutsEatenCount(world);
+      vincePeanuts = 0;
+      delete world.shop.peanutReplies;
       gag = null;
       takeLast = null;
       touch = createCardTouchReader(ctx.config);
@@ -639,15 +650,19 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Reject corrupt ticks (NaN / +/-Infinity / negative / > MAX_SAFE_TICK) so engine state recovers on the next valid tick.
       const safeTick = isValidTick(tick) ? Math.floor(tick) : engine.tick;
       engine.tick = safeTick;
+      if (world.shop.peanutReplies) delete world.shop.peanutReplies;
+      let returnId: string | null = null;
 
       // React to poker hand / night lifecycle happenings from this tick.
+      let vinceGivesBack = false;
       for (const h of world.game.happenings) {
         if (h.kind === "night_started" && safeTick > 0) {
           engine.onNewNight();
+          vincePeanuts = 0;
         } else if (h.kind === "shuffle_started") {
           engine.onShuffleStart();
         } else if (h.kind === "hand_ended") {
-          engine.onHandEnd();
+          if (engine.onHandEnd().returnedVinceUids.length > 0) vinceGivesBack = true;
         }
       }
 
@@ -685,7 +700,20 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         let ballHand: Vec3 | null = null;
         for (const thrown of throwsHeard(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
           note("throw", "hand" in thrown.act ? thrown.act.hand : thrown.act.use);
-          if ("hand" in thrown.act) engine.handOnMan(thrown.act.hand);
+          if ("hand" in thrown.act) {
+            const outcome = engine.handOnMan(thrown.act.hand);
+            if (thrown.act.hand.kind === "throw_peanut") {
+              for (const r of outcome.resolutions) {
+                if (r.debounced || !r.raisedEvents.includes(r.event)) continue;
+                if (r.event === "hands.peanut.vince" && ++vincePeanuts === 3) {
+                  (world.shop.peanutReplies ??= []).push({ man: "Vince", thing: thrown.thing, tick: safeTick });
+                }
+                if (r.event === "hands.peanut.donnie" && r.sounds.some(s => s.id === "peanut.land" && s.source === "seat:You")) {
+                  returnId = thrown.thing;
+                }
+              }
+            }
+          }
           // A dart at a man who catches (Sal, Vince; src/shop/stuck.ts, CATCH): the dart is asked of the table on
           // this tick and the use is given on the next, caught or not, when the table has answered.
           else if (thrown.act.use.item === "darts" && thrown.act.use.kind === "throw_at_man" && CATCH.men.includes(thrown.man) && usableNow(engine, "darts")) askCatch(stickMemory, thrown.thing, thrown.man);
@@ -699,15 +727,21 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const cracker of crackersLanded(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
           byHands.push({ tick: safeTick, by: "throw", what: "firecrackers.single_lands" });
           engine.crackerWentOff(cracker.made, cracker.thing);
+          engine.joltOfTick(crackerJolt(placeOfThing(world, cracker.thing)));
         }
         // An empty hand of the player's that landed on a man.
         for (const act of touchesHeard(world, inputs, safeTick, engine.config.clock.tickHz, workMemory)) {
           note("touch", act);
           engine.handOnMan(act);
         }
-        // A hand of the player's that took hold of a man's own glass.
+        // A hand of the player's that took hold of a man's own glass, of his cards or of his money.
         for (const act of grabsHeard(world, safeTick, engine.config.clock.tickHz, workMemory)) {
           note("grab", act);
+          engine.handOnMan(act);
+        }
+        // The table's cigar cutter held to a man's finger, cigar or toothpick.
+        for (const act of cutterHeard(world, safeTick, engine.config.clock.tickHz, workMemory)) {
+          note("touch", act);
           engine.handOnMan(act);
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
@@ -778,6 +812,17 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const c of balls.missed) giveUse(engine, { item: "ball", kind: "throw_at_man", man: c.man as ManName });
       }
 
+      // THE ROCKET HAS POPPED AND COME TO REST (script/shop_events.json, use.bottle_rocket.spent; the lead's B8059): on
+      // the tick the flight the shop said ends (world.shop.rocket.until, src/shop/rocket.ts) the use is given, once
+      // for one launch (the engine keeps which). Before this only a press said it.
+      const flown = gate.nightOver ? null : shopRocketOf(world);
+      if (flown !== null && safeTick === flown.until) {
+        giveUse(engine, { item: "bottle_rocket", kind: "spent" });
+      }
+
+      // The rocket's skitter over the felt kicks what lies near it (src/shop/jolt.ts).
+      engine.joltOfTick(rocketJolt(flown, safeTick, TABLE.feltY, TABLE.feltRadius));
+
       // The table's count is taken on every tick, said or not: a peanut eaten once the night is over is never said.
       peanutsEatenSeen = peanutsEatenCount(world);
 
@@ -803,8 +848,28 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         if (safeTick === takeLast) engine.onGagEnd();
       } else if (gag !== null && gag.endsAt !== null && safeTick <= gag.endsAt && gag.endsAt - safeTick <= engine.gagEndLeadTicks()) engine.onGagEnd(gag.endsAt - safeTick);
 
+      // WHAT VINCE TOOK AND KEEPS (src/shop/vincekeeps.ts): the orders his step 3 took on this tick are named to the
+      // table, and on the hand's end they are given back as a caught ball is.
+      const keeps = keepStep(world, safeTick, keepMemory, engine.drainVinceTook(), vinceGivesBack, TABLE.feltY, TABLE.feltRadius, FELT_KINDS);
+      if (keeps.taken.length > 0 || keeps.back.length > 0 || keeps.changed) engine.keptOfTick(keeps.orders, keeps.taken, keeps.back, keeps.changed ? keepMemory.kept : null);
+
+      // THE PLAYER'S OWN CIGAR (src/shop/cigar.ts; C15): taken out of the box, cut, lit, drawn on, put out.
+      if (!gate.nightOver) engine.cigarOfTick(cigarStep(world, inputs, safeTick, cigarMemory, engine.extinguisherBlasting));
+
       // Take up the events raised before or during this tick. The game is given them on the next tick.
       dispatchNewEvents(safeTick);
+
+      // The standalone shop has no table. Its return sound is a promise of a
+      // landing, not a second impact at the instant the player hits Donnie.
+      // Exchange only that promise for the actual toss. This also covers his
+      // last temper step after a drink, a grab or another thrown object.
+      for (let i = soundCursor; !gate.nightOver && i < engine.sounds.length; i++) {
+        const s = engine.sounds[i]!;
+        if (s.id !== "peanut.land" || s.source !== "seat:You" || s.tick !== safeTick) continue;
+        (world.shop.peanutReplies ??= []).push({ man: "Donnie", thing: returnId, tick: safeTick });
+        returnId = null;
+        engine.sounds.splice(i--, 1);
+      }
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);

@@ -16,7 +16,7 @@ import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import type { ManName } from "../src/game/events";
 import { gameSystem } from "../src/game/system";
-import { laughRowsFor, REACTIVE_LAUGH_ROWS } from "../src/scenes/sal/puppet/system";
+import { laughRowsFor, reactiveLaughRowsFor, REACTIVE_LAUGH_ROWS } from "../src/scenes/sal/puppet/system";
 import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
 import { talkJoin } from "../src/talk/system";
 // @ts-expect-error a plain module with no types
@@ -54,7 +54,7 @@ const toCalm = (engine: ReturnType<typeof createEngine>) => {
   }
 };
 /** The rows `man` starts by himself (in no moment of the talk) when he is asked for one, `rounds` times with a calm table. */
-const askedFor = (man: ManName, lineSeconds: Seconds, rounds: number): string[] => {
+const askedFor = (man: ManName, lineSeconds: Seconds, rounds: number, pleased?: Set<number>): string[] => {
   const engine = night(lineSeconds);
   const picked: string[] = [];
   for (let round = 0; round < rounds; round++) {
@@ -69,6 +69,7 @@ const askedFor = (man: ManName, lineSeconds: Seconds, rounds: number): string[] 
     for (let i = 0; i < 20; i++) {
       engine.step(1);
       for (const l of w.talk.started) if (l.speaker === man && l.momentId === null) picked.push(l.lineId);
+      if (w.men[man].action === "lean back" && w.men[man].args[0] === "pleased") pleased?.add(round);
     }
     for (let i = 0; i < 320; i++) engine.step(1);
   }
@@ -124,6 +125,13 @@ describe("a row of the men's own pool with no sound file is never chosen by the 
     // (read on the tree after the ship, seen red first with "expected [ 'D2.r04' ] to deeply equal [ 'F1.17' ]"),
     // as it was before F1.17's fourth take shipped (1ea5109c).
     expect(laughRowsFor(engine.world, "Vince").shipped).toEqual(["D2.r04"]);
+  });
+  it("reserves Vince's once-only story breath and answers six free requests physically instead", () => {
+    const engine = night(inTheList);
+    expect(reactiveLaughRowsFor(engine.world, "Vince")).toEqual([]);
+    const pleased = new Set<number>();
+    expect(askedFor("Vince", inTheList, 6, pleased)).toEqual([]);
+    expect([...pleased]).toEqual([0, 1, 2, 3, 4, 5]);
   });
   it("asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone", () => {
     for (const man of ["Sal", "Donnie"] as const) {

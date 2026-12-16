@@ -13,6 +13,12 @@
 //   WET: where a stream or what ran over lands on the felt, the rail, a side table, the crate or the floor, the
 //     source says where and when (`data.wetX`, `wetY`, `wetZ`, `wetTick`) and how much since the landing began
 //     (`wetL`).
+//   THE WET PLACES STAY (the lead's B8072 and B8104): the vessel keeps up to `WET.spots` places it made wet
+//     (`data.wet0X`, `wet0Y`, `wet0Z`, `wet0L`, `wet0T`, `wet0On`, and 1 to 3 the same), in the room: a place
+//     does not move with the vessel or with a glass that stood on it. What lands within `WET.joinM` of a place
+//     the vessel made wet, on the same ground, adds to it; a fifth place takes the oldest's. `wetSpotsOf` is
+//     the one reading of them for the drawer, the room and the shop. A vessel taken out of the world takes its
+//     places with it (the spill is wiped up with what is cleared).
 //   THE ROWS (src/core/CONTRACT.md, "An action with a thing"): one `{what:"activity"}` a pour, on the tick
 //     `POUR.saidAtL` litres have gone into one glass from a vessel in the player's hand: `pour.own` (the glass
 //     is the player's or no man's) or `pour.for` (`on` the man whose glass it is); and one `pour.overfill` a
@@ -32,7 +38,7 @@
 import type { Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { hasKind, kindOf, qTurn, qUnit } from "./kinds";
 import { hyp2, hyp3 } from "./hyp";
-import { holdsLiquid, mostFillAt, tiltOf } from "./glass";
+import { holdsLiquid, mostFillAt, tiltOf, tiltThatHolds } from "./glass";
 import { clampInRoom, groundAt } from "./things";
 import { mouthOf } from "./peanut";
 
@@ -41,6 +47,18 @@ export const POUR = {
   litres: { glass: 0.24, whiskey_bottle: 0.75, beer_bottle: 0.355 } as Record<string, number>,
   /** The most that leaves through its mouth, litres a second. */
   flowLps: { glass: 0.3, whiskey_bottle: 0.06, beer_bottle: 0.05 } as Record<string, number>,
+  /**
+   * THE FLOW FOLLOWS THE LEAN (the lead's B8200, Dec 15, 2026: "Correct afterflow to match physical rotation, no
+   * sharp cutoff except an upright bottle; a normal stop short of full must be possible"). A bottle's mouth is
+   * small and on its axis: at the lean where it begins to lose (`tiltThatHolds`) the level is at the mouth's
+   * lower lip and a thread leaves; the mouth is under the level, and the whole of `flowLps` leaves, when the
+   * bottle leans this much further, radians. Between, the share is the root of the lean's share of that turn. So a bottle stood up pours less
+   * and less as it turns and ends where it began; nothing is cut. A glass has no neck: not named here, it lets
+   * `flowLps` go at once, as before. STATED: 0.2 rad is the turn over which the level of a whiskey bottle 0.42
+   * full, read as a cylinder of the kind's size, crosses a mouth of 22 mm (about 87 to 98 degrees of lean; the
+   * rule begins it at `tiltThatHolds`, where the cylinder's own rim is met).
+   */
+  riseRad: { whiskey_bottle: 0.2, beer_bottle: 0.2 } as Record<string, number>,
   /** The open mouth's radius, metres: where its stream begins, and for a glass what it takes a stream within. */
   mouthM: { glass: 0.033, whiskey_bottle: 0.011, beer_bottle: 0.009 } as Record<string, number>,
   /** A glass leaning no more than this takes a stream, radians. */
@@ -55,14 +73,52 @@ export const POUR = {
   atMouthM: 0.09,
   /** Away from his mouth for this long: the next is a new sip, seconds. */
   visitSeconds: 0.5,
+  /**
+   * A SHORT POUR (the list's pour.short, "a short pour"): a pour by hand that put this much or more into a glass,
+   * litres, and stopped for this long, seconds, before it was named (under `saidAtL`). It is said once, and the
+   * pour is over: what goes in after is a new pour.
+   */
+  shortLeastL: 0.003,
+  shortSeconds: 0.25,
 } as const;
 const CUE_AT_MOUTH: Record<string, string> = { glass: "sip", whiskey_bottle: "drink.bottle", beer_bottle: "beer.drink" };
 
+export const WET = {
+  /** A vessel keeps this many places it made wet. */
+  spots: 4,
+  /** What lands within this of a place the vessel made wet, on the same ground, adds to it, metres. */
+  joinM: 0.06,
+  /** A wet place is taken to lie this deep, metres: its radius is that of a round of its litres so deep, */
+  depthM: 0.002,
+  /** no less than this and no more than this, metres. */
+  leastM: 0.012,
+  mostM: 0.12,
+} as const;
+const WET_KEYS = [0, 1, 2, 3].map((k) => ({ x: `wet${k}X`, y: `wet${k}Y`, z: `wet${k}Z`, l: `wet${k}L`, t: `wet${k}T`, on: `wet${k}On` }));
+/** How wide a wet place of so many litres is drawn and read, metres (its radius). */
+export const wetRadiusOf = (litres: number): number => (litres > 0 ? Math.min(WET.mostM, Math.max(WET.leastM, Math.sqrt((litres * 0.001) / (Math.PI * WET.depthM)))) : 0);
+/**
+ * Every wet place there is, each given once: where (room space, on its ground), how many litres lie there, the
+ * tick the last of it landed, the ground's name (things.ts, groundAt) and the vessel it came from. Nothing is made.
+ */
+export const wetSpotsOf = (things: ThingsSlice, each: (x: number, y: number, z: number, litres: number, tick: number, on: string, from: Thing) => void): void => {
+  for (const t of things.list) {
+    if (!t || t.where === "away" || typeof t.data?.wet0L !== "number") continue;
+    for (const k of WET_KEYS) {
+      const litres = t.data[k.l];
+      if (typeof litres !== "number" || !(litres > 0)) continue;
+      each(num(t.data[k.x]), num(t.data[k.y]), num(t.data[k.z]), litres, num(t.data[k.t]), String(t.data[k.on] ?? ""), t);
+    }
+  }
+};
+
 const MEN = ["Sal", "Vince", "Donnie"] as const;
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+/** Has it a place and a turn of numbers? A thing that has not neither pours nor takes drink (tests/table.resilience.test.ts). */
+export const placed = (t: Thing): boolean => Array.isArray(t.p) && Array.isArray(t.q) && Number.isFinite(t.p[0] + t.p[1] + t.p[2]) && Number.isFinite(t.q[0] + t.q[1] + t.q[2] + t.q[3]);
 export const litresOf = (kind: string): number => POUR.litres[kind] ?? 0.24;
 /** Does it pour and take drink now? Not a sealed beer, not a broken vessel, not a thing put away. */
-export const isOpen = (t: Thing): boolean => holdsLiquid(t) && t.where !== "away" && t.data.sealed !== true && t.data.broken !== true;
+export const isOpen = (t: Thing): boolean => holdsLiquid(t) && t.where !== "away" && t.data.sealed !== true && t.data.broken !== true && placed(t);
 
 /** What `stepLiquids` took from `t` by its lean (a share of its fill) stands behind its mouth. */
 export const lostByLean = (t: Thing, share: number): void => {
@@ -108,7 +164,7 @@ export const glassUnder = (list: readonly Thing[], from: Thing, m: Readonly<Vec3
   let best: Thing | null = null;
   let bestY = -Infinity;
   for (const g of list) {
-    if (g === from || g.kind !== "glass" || !isOpen(g) || g.where === "man") continue;
+    if (!g || g === from || g.kind !== "glass" || !isOpen(g) || g.where === "man") continue;
     if (hyp2(g.p[0] - m[0], g.p[2] - m[2]) > 0.2) continue;
     if (tiltOf(g) > POUR.takesTiltRad) continue;
     rimOf(g, rimAt);
@@ -121,6 +177,12 @@ export const glassUnder = (list: readonly Thing[], from: Thing, m: Readonly<Vec3
 };
 
 /** Whose glass it is, as a row's `on`: the man, "You" for the player's, the thing's id for a glass of no one. */
+/** The glass of that id that stands open, or null. */
+const glassOf = (list: readonly Thing[], id: unknown): Thing | null => {
+  if (typeof id !== "string" || id === "") return null;
+  for (const g of list) if (g && g.id === id) return g.kind === "glass" && g.where !== "away" && placed(g) ? g : null;
+  return null;
+};
 export const glassOn = (g: Thing): string => (g.owner === null || g.owner === undefined ? g.id : g.owner);
 const isMan = (name: string): boolean => (MEN as readonly string[]).includes(name);
 
@@ -135,6 +197,32 @@ const landsWet = (from: Thing, x: number, z: number, litres: number, tick: numbe
   from.data.wetL = (fresh ? 0 : num(from.data.wetL)) + litres;
   from.data.wetTick = tick;
   from.data.wetOn = ground.name;
+  // The place that stays: one the vessel made wet near here on the same ground, or a free one, or the oldest's.
+  let at = WET_KEYS[0]!;
+  let joins = false;
+  let oldest = Infinity;
+  for (const k of WET_KEYS) {
+    const has = num(from.data[k.l]);
+    if (has > 0 && from.data[k.on] === ground.name && hyp2(num(from.data[k.x]) - x, num(from.data[k.z]) - z) <= WET.joinM) {
+      at = k;
+      joins = true;
+      break;
+    }
+    const since = has > 0 ? num(from.data[k.t]) : -Infinity;
+    if (since < oldest) {
+      oldest = since;
+      at = k;
+    }
+  }
+  if (!joins) {
+    from.data[at.x] = x;
+    from.data[at.y] = ground.y;
+    from.data[at.z] = z;
+    from.data[at.on] = ground.name;
+    from.data[at.l] = 0;
+  }
+  from.data[at.l] = num(from.data[at.l]) + litres;
+  from.data[at.t] = tick;
 };
 
 /**
@@ -144,9 +232,18 @@ const landsWet = (from: Thing, x: number, z: number, litres: number, tick: numbe
 export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, world?: Readonly<World>): void => {
   const gapTicks = Math.round(POUR.gapSeconds * tickHz);
   const visitTicks = Math.round(POUR.visitSeconds * tickHz);
+  const shortTicks = Math.round(POUR.shortSeconds * tickHz);
   let his: Vec3 | null = null;
   for (const t of things.list) {
-    const had = t.data?.neck;
+    // A SHORT POUR: by hand, into a glass, stopped before it was named.
+    if (t?.data?.pourSaid === false && t.data.pourHand === true && typeof t.data.pourInTick === "number" && tick - t.data.pourInTick >= shortTicks) {
+      // (a pour that ran the glass over is no short pour: it was said as "pour.overfill")
+      const g = num(t.data.pourL) >= POUR.shortLeastL && t.data.overSaid !== true ? glassOf(things.list, t.data.pourTo) : null;
+      t.data.pourSaid = true;
+      t.data.pourTo = "";
+      if (g) things.happened.push({ what: "activity", cue: "pour.short", id: t.id, at: clampInRoom(rimOf(g)), speed: POUR.flowLps[t.kind] ?? 0.3, on: glassOn(g) });
+    }
+    const had = t?.data?.neck;
     if (typeof had !== "number" || !(had > 0)) continue;
     if (!isOpen(t)) {
       t.data.neck = 0;
@@ -162,8 +259,15 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
       t.data.neck = 0;
       continue;
     }
-    const flow = POUR.flowLps[t.kind] ?? 0.3;
+    const rise = POUR.riseRad[t.kind];
+    const lean = rise === undefined ? 1 : (tiltOf(t) - tiltThatHolds(t, whole)) / rise;
+    // (the root: what leaves under a head goes as the head's root, so a bottle held still ends in a counted time)
+    const flow = (POUR.flowLps[t.kind] ?? 0.3) * (lean >= 1 ? 1 : lean > 0 ? Math.sqrt(lean) : 0);
     const out = Math.min(neck, flow / tickHz);
+    if (!(out > 0)) {
+      t.data.neck = neck;
+      continue;
+    }
     neck -= out;
     t.data.neck = neck > 1e-12 ? neck : 0;
     t.data.pourTick = tick;
@@ -171,8 +275,13 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
     if (world && t.heldBy !== null) {
       his ??= mouthOf(world);
       if (his.every(Number.isFinite) && hyp3(mouthAt[0] - his[0], mouthAt[1] - his[1], mouthAt[2] - his[2]) <= POUR.atMouthM) {
-        // The same visit while its mouth has not been away from his for the visit's gap (drinks.ts keeps `mouthTick`).
-        const fresh = typeof t.data.mouthTick !== "number" || typeof t.data.sipTick !== "number" || tick - t.data.mouthTick > visitTicks;
+        // The same visit while its mouth has not been away from his for the visit's gap (drinks.ts keeps `mouthTick`
+        // on every tick it is there, and names the visit by its first tick, `mouthSince`). The row is said once a
+        // visit, on the first tick drink leaves in it: a glass brought to his mouth and tipped a while later (the
+        // mouse's F, then T) is a sip each time it is brought, not only the first time of the night.
+        if (typeof t.data.mouthTick !== "number" || tick - t.data.mouthTick > visitTicks) t.data.mouthSince = tick;
+        const fresh = t.data.sipSince !== t.data.mouthSince;
+        t.data.sipSince = t.data.mouthSince;
         t.data.sipL = (fresh ? 0 : num(t.data.sipL)) + out;
         t.data.sipTick = tick;
         t.data.mouthTick = tick;
@@ -204,6 +313,7 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
       t.data.pourL = num(t.data.pourL) + into;
     }
     const byHand = t.heldBy !== null;
+    t.data.pourHand = byHand;
     const on = glassOn(g);
     const speed = flow;
     if (byHand && t.data.pourSaid !== true && num(t.data.pourL) >= POUR.saidAtL) {

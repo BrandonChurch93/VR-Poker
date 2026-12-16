@@ -34,14 +34,19 @@ export const FLIGHT_SECONDS = 3;
 
 /**
  * The act a thrown thing is, by its kind, when it hits a man (kit/13-SHOP.md, sections 5 and 6). Null: not the
- * shop's to answer. Cards and money thrown at a man are the script's own (blocks B8 and B9; section 6).
+ * shop's to answer. CARDS AND MONEY (the lead's B8059, Dec 15, 2026: the shop says them, the core does not): a card
+ * the player threw that HIT a man is hands.cards.<man> ("and the throw is not a fold": a fold comes down on the felt
+ * and hits no man, so the table writes no hit on a man for it); a banded stack, a roll or a loose bill that hit him
+ * is hands.cash.<man>, one stack for one thing. Until that ruling both returned null here and only a press said them.
  */
 export const actOfThrownThing = (thing: Pick<Thing, "kind" | "data">, man: ManName): HeardAct | null => {
   switch (thing.kind) {
     case "card":
+      return { hand: { kind: "throw_cards", man } };
     case "stack":
     case "roll":
-      return null;
+    case "bill":
+      return { hand: { kind: "throw_cash", man, stacks: 1 } };
     case "die":
       return { use: { item: "dice", kind: "throw_at_man", man } };
     case "dart":
@@ -405,6 +410,13 @@ export interface WorkMemory {
   /** What each hand held on the last tick, and the tick each man's thing was last heard taken hold of, by thing id. */
   heldWas: Record<HandSide, string | null>;
   grabbedAt: Map<string, number>;
+  /** Whether each empty hand's fingers were closed on the last tick (the tick's inputs): a closing is heard on the tick it closes. */
+  fistWas: Record<HandSide, boolean>;
+  /** The man whose own thing a hand closed on since it came to him: that landing is the hold, and no pat is said of it. */
+  heldOn: Record<HandSide, ManName | null>;
+  /** The man the held cigar cutter was at on the last tick, by hand, and the tick it last came off one. */
+  cutterAt: Record<HandSide, ManName | null>;
+  cutterEndedAt: Record<HandSide, number>;
   /** The boombox's key each hand's index fingertip was on at the last tick (src/shop/boomkeys.ts): a press is heard once. */
   keyOn: KeysOn;
 }
@@ -424,6 +436,10 @@ export const newWorkMemory = (): WorkMemory => ({
   slowOn: { left: null, right: null },
   heldWas: { left: null, right: null },
   grabbedAt: new Map(),
+  fistWas: { left: false, right: false },
+  heldOn: { left: null, right: null },
+  cutterAt: { left: null, right: null },
+  cutterEndedAt: { left: -1e9, right: -1e9 },
   keyOn: newKeysOn(),
 });
 
@@ -793,6 +809,125 @@ export const FOLLOW_THROUGH_SECONDS = 1;
 /** A hand that came off a man is not heard on a man again for this long, seconds: one landing is one act. */
 export const TOUCH_AGAIN_SECONDS = 0.5;
 
+// ---- a man's own things by their places (kit/13-SHOP.md, section 6: "Takes hold of a man's own things: cigar,
+// toothpick, chain"; script/shop_events.json: hands.jacket.vince; the lead's B8059, Dec 15, 2026) ----
+//
+// None of the four is a thing of world.things. WHERE EACH IS:
+//   Sal's cigar       world.men.Sal.headDrawn.cigar.p, his own system's word of where it is drawn (in his mouth
+//                     or in his hand; the lead's B3208 (2)). No sum of the shop's: where he gives none, none.
+//   Vince's toothpick world.men.Vince.own.toothpick, else headDrawn.mouth, else the shop's sum.
+//   Donnie's chain    world.men.Donnie.own.chain, else the shop's sum.
+//   Vince's jacket    world.men.Vince.own.jacket, else the shop's sum.
+// `own` is the lead's key of 5444f1c76 (room space, metres, as drawn this tick, written by the man's own system);
+// until a man writes it the place is THE SHOP'S SUM from his head as drawn, in the head's own axes (+y up, +z out
+// of his face), STATED by this builder and read from no bone:
+//   toothpick  on the front of the head, 0.4 of its half height under its middle;
+//   chain      0.08 m under the bottom of the head, half the head's half depth forward (the front of his neck);
+//   jacket     0.22 m under the bottom of the head, 0.10 m to his left, 0.4 of the half depth forward (his lapel).
+
+/** One of a man's own things and where it is. `byBone`: the place is the man's own word, not the shop's sum. */
+export interface OwnPlace {
+  readonly man: ManName;
+  readonly thing: "cigar" | "toothpick" | "chain" | "jacket";
+  readonly p: Vec3;
+  readonly byBone: boolean;
+}
+/** An open hand at rest this near Vince's jacket's place by bone rests on it, metres. */
+export const OWN_REST_M = 0.12;
+
+const turnedBy = (q: readonly number[], v: Vec3): Vec3 => {
+  const [x, y, z, w] = q as [number, number, number, number];
+  const c1: Vec3 = [y * v[2] - z * v[1], z * v[0] - x * v[2], x * v[1] - y * v[0]];
+  const c2: Vec3 = [y * c1[2] - z * c1[1], z * c1[0] - x * c1[2], x * c1[1] - y * c1[0]];
+  return [v[0] + 2 * (w * c1[0] + c2[0]), v[1] + 2 * (w * c1[1] + c2[1]), v[2] + 2 * (w * c1[2] + c2[2])];
+};
+
+/** The places of the men's own things on this tick: every one that can be said. */
+export const ownPlacesOf = (world: Readonly<World>): OwnPlace[] => {
+  const out: OwnPlace[] = [];
+  const drawn = (man: ManName) => {
+    const h = world.men?.[man]?.headDrawn;
+    return h && isPlace(h.p) && isPlace(h.halfM) && Array.isArray(h.q) && h.q.length === 4 && h.q.every((n) => typeof n === "number" && Number.isFinite(n)) ? h : null;
+  };
+  const ownOf = (man: ManName, key: "toothpick" | "chain" | "jacket"): Vec3 | null => {
+    const p = (world.men?.[man] as { own?: Record<string, unknown> } | undefined)?.own?.[key];
+    return isPlace(p) ? p : null;
+  };
+  const sum = (man: ManName, v: (half: Vec3) => Vec3): Vec3 | null => {
+    const h = drawn(man);
+    if (!h) return null;
+    const r = turnedBy(h.q, v(h.halfM));
+    return [h.p[0] + r[0], h.p[1] + r[1], h.p[2] + r[2]];
+  };
+  const cigar = drawn("Sal")?.cigar?.p;
+  if (isPlace(cigar)) out.push({ man: "Sal", thing: "cigar", p: cigar, byBone: true });
+  const pick = ownOf("Vince", "toothpick") ?? (isPlace(drawn("Vince")?.mouth) ? (drawn("Vince")!.mouth as Vec3) : null);
+  const pickSum = pick ?? sum("Vince", (half) => [0, -0.4 * half[1], half[2]]);
+  if (pickSum) out.push({ man: "Vince", thing: "toothpick", p: pickSum, byBone: pick !== null });
+  const chain = ownOf("Donnie", "chain");
+  const chainSum = chain ?? sum("Donnie", (half) => [0, -(half[1] + 0.08), 0.5 * half[2]]);
+  if (chainSum) out.push({ man: "Donnie", thing: "chain", p: chainSum, byBone: chain !== null });
+  const jacket = ownOf("Vince", "jacket");
+  const jacketSum = jacket ?? sum("Vince", (half) => [0.1, -(half[1] + 0.22), 0.4 * half[2]]);
+  if (jacketSum) out.push({ man: "Vince", thing: "jacket", p: jacketSum, byBone: jacket !== null });
+  return out;
+};
+
+/** The man's own thing nearest `at`, no further than `reach`, or null. */
+const ownThingAt = (world: Readonly<World>, at: Vec3, reach: number): OwnPlace | null => {
+  let best: OwnPlace | null = null;
+  let least = reach;
+  for (const place of ownPlacesOf(world)) {
+    const d = dist(at, place.p);
+    if (d <= least) {
+      least = d;
+      best = place;
+    }
+  }
+  return best;
+};
+
+/** The cigar cutter's ring this near a man's finger, cigar or toothpick is held to it, metres. */
+export const CUTTER_REACH_M = 0.08;
+
+/**
+ * THE CIGAR CUTTER HELD TO A MAN (script/shop_events.json, hands.cutter.<man>: "The player holds the cigar cutter
+ * to <man>'s finger, cigar or toothpick"; kit/13-SHOP.md, section 6; the lead's B8059: before it no hand said this,
+ * only a press). The table's own cutter (kind `cigar_cutter`) in a hand of the player's, its middle within
+ * CUTTER_REACH_M of one of a man's two hands (world.men.<man>.handL, handR), of Sal's cigar or of Vince's toothpick
+ * (ownPlacesOf). Heard once when it comes to him, and not again within TOUCH_AGAIN_SECONDS of leaving him.
+ */
+export const cutterHeard = (world: Readonly<World>, tick: number, tickHz: number, mem: WorkMemory): HandOnManAction[] => {
+  const out: HandOnManAction[] = [];
+  const list = Array.isArray(world.things?.list) ? world.things.list : [];
+  for (const side of SIDES) {
+    const id = world.hands?.[side]?.holds;
+    const cutter = typeof id === "string" ? list.find((t) => t.id === id && t.kind === "cigar_cutter") : undefined;
+    let man: ManName | null = null;
+    if (cutter && isPlace(cutter.p)) {
+      let least = CUTTER_REACH_M;
+      const near = (name: ManName, p: unknown) => {
+        if (!isPlace(p)) return;
+        const d = dist(cutter.p, p);
+        if (d <= least) {
+          least = d;
+          man = name;
+        }
+      };
+      for (const name of MEN) {
+        near(name, world.men?.[name]?.handL);
+        near(name, world.men?.[name]?.handR);
+      }
+      for (const place of ownPlacesOf(world)) if (place.thing === "cigar" || place.thing === "toothpick") near(place.man, place.p);
+    }
+    const was = mem.cutterAt[side];
+    if (man !== null && man !== was && tick - mem.cutterEndedAt[side] >= TOUCH_AGAIN_SECONDS * tickHz) out.push({ kind: "cigar_cutter", man });
+    if (man === null && was !== null) mem.cutterEndedAt[side] = tick;
+    mem.cutterAt[side] = man;
+  }
+  return out;
+};
+
 /**
  * The hands on a man of this tick: an empty hand of the player whose real wrist came inside a man's head as the
  * shop measures it (his drawn head's ellipsoid grown by HEAD_MARGIN_M), or
@@ -836,12 +971,37 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       else if (fast >= FAST_HAND_MPS && overMiddle(world, man, real) >= -CHEEK_BELOW_EYES_M && overMiddle(world, man, real) < CROWN_OVER_EYES_M) out.push({ kind: "slap", man });
       else mem.slowOn[side] = man;
     }
+    // THE HAND CLOSES ON A MAN'S OWN THING (his cigar, toothpick, chain, jacket; ownPlacesOf, below): an empty hand
+    // whose fingers close on this tick with its real wrist within HAND_LENGTH_M of the thing's place has taken hold
+    // of it. The landing that brought the hand there is that hold: no pat is said of it.
+    const curl = inputs?.hands?.[side]?.curl;
+    const closed = st !== undefined && st.holds === null && !threw && (Number(inputs?.hands?.[side]?.pinch) >= handsTuning.grabPinch || (Array.isArray(curl) && (Number(curl[2]) + Number(curl[3]) + Number(curl[4])) / 3 >= handsTuning.grabFist));
+    if (closed && !mem.fistWas[side] && isPlace(real)) {
+      const own = ownThingAt(world, real, HAND_LENGTH_M);
+      if (own !== null) {
+        const key = `${own.thing}.${own.man}`;
+        const last = mem.grabbedAt.get(key);
+        mem.grabbedAt.set(key, tick);
+        if (last === undefined || tick - last >= TOUCH_AGAIN_SECONDS * tickHz) out.push({ kind: "grab", man: own.man, thing: own.thing });
+        mem.heldOn[side] = own.man;
+      }
+    }
+    mem.fistWas[side] = closed;
     const waits = mem.slowOn[side];
     if (waits !== null && isPlace(real) && (man === null || speed <= REST_HAND_MPS)) {
-      out.push(slow(waits, real));
+      // VINCE'S JACKET, "or rests on it" (script/shop_events.json, hands.jacket.vince: "a pat that lands and leaves
+      // is hands.pat.vince"): an open hand that comes to REST on him within OWN_REST_M of his jacket's place as his
+      // own system gives it (world.men.Vince.own.jacket). By the shop's own sum of the place it is not heard: the
+      // sum is too rough to tell a pat on his chest from a hand on his lapel.
+      const rests = man !== null && waits === "Vince" && mem.heldOn[side] === null ? ownThingAt(world, real, OWN_REST_M) : null;
+      if (mem.heldOn[side] === waits) {
+        // The hold said it.
+      } else if (rests !== null && rests.thing === "jacket" && rests.byBone) out.push({ kind: "grab", man: "Vince", thing: "jacket" });
+      else out.push(slow(waits, real));
       mem.slowOn[side] = null;
     }
     if (man === null && mem.touching[side] !== null) mem.touchEndedAt[side] = tick;
+    if (man === null && !closed) mem.heldOn[side] = null;
     mem.touching[side] = man;
   }
   return out;
@@ -849,8 +1009,15 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
 
 // ---- a hand that takes hold of a man's own thing (kit/13-SHOP.md, section 6: "He holds on, pulls back or covers them") ----
 
-/** A man's own glass in world.things: his name is its owner. His cards and money are the script's (blocks B8, B9) and are not heard. */
+/** A man's own glass in world.things: his name is its owner. */
 const mansGlass = (t: Thing): ManName | null => (t.kind === "glass" && isManName(t.owner) ? t.owner : null);
+/**
+ * A man's cards or money in world.things (the lead's B8059, Dec 15, 2026: the shop says hands.grab.cards.<man> and
+ * hands.grab.money.<man>, the core does not): a card dealt to him, or a banded stack, a roll or a bill of his pile.
+ * His name is its owner (the table's deal and piles write it; the deck, the board and the pot are no one's).
+ */
+const mansPaper = (t: Thing): { man: ManName; thing: "cards" | "money" } | null =>
+  !isManName(t.owner) ? null : t.kind === "card" ? { man: t.owner, thing: "cards" } : t.kind === "stack" || t.kind === "roll" || t.kind === "bill" ? { man: t.owner, thing: "money" } : null;
 
 /**
  * The holds of this tick on a man's own glass: a hand of the player's that came to hold it (the hands gave the
@@ -865,14 +1032,40 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
     mem.grabbedAt.set(thing.id, tick);
     if (last === undefined || tick - last >= TOUCH_AGAIN_SECONDS * tickHz) out.push({ kind: "grab", man, thing: "glass" });
   };
+  // HIS CARDS, HIS MONEY (the lead's B8059): one closing is one hold of that man's cards or money, and not again
+  // within TOUCH_AGAIN_SECONDS.
+  const hearPaper = (paper: { man: ManName; thing: "cards" | "money" }) => {
+    const key = `${paper.thing}.${paper.man}`;
+    const last = mem.grabbedAt.get(key);
+    mem.grabbedAt.set(key, tick);
+    if (last === undefined || tick - last >= TOUCH_AGAIN_SECONDS * tickHz) out.push({ kind: "grab", man: paper.man, thing: paper.thing });
+  };
+  // WHICH THING THE HAND CLOSED ON IS THE TABLE'S WORD (src/scenes/table/queries.ts, sayGrabbed: one row "grabbed" on
+  // the tick a hand closes from open, `id` the man's thing nearest the grip point, none when a thing that is no
+  // man's is nearer). The shop measures no second time: a closing the table names on his cards or his money is that
+  // hold, and is no hold of the glass that stands beside them.
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  let tableSaysPaper = false;
+  for (const row of rows) {
+    if (!row || row.what !== "grabbed") continue;
+    const thing = list.find((t) => t.id === row.id);
+    const paper = thing ? mansPaper(thing) : null;
+    if (paper === null) continue;
+    tableSaysPaper = true;
+    hearPaper(paper);
+  }
   for (const side of SIDES) {
     const st = world.hands?.[side];
     const holds = typeof st?.holds === "string" ? st.holds : null;
     if (holds !== null && holds !== mem.heldWas[side]) {
       const thing = list.find((t) => t.id === holds);
       const man = thing ? mansGlass(thing) : null;
+      const paper = thing ? mansPaper(thing) : null;
       if (thing && man) hear(thing, man);
-    } else if (holds === null && st && isPlace(st.wrist?.p) && world.hands?.more?.[side]?.closedAt === tick) {
+      // The hands gave the hold of a card or of money that is a man's: heard, whether the table wrote a row or not.
+      else if (paper) hearPaper(paper);
+    } else if (holds === null && !tableSaysPaper && st && isPlace(st.wrist?.p) && world.hands?.more?.[side]?.closedAt === tick) {
+      // ONE CLOSING IS ONE HOLD: of the glasses within HAND_LENGTH_M of the wrist, the nearest.
       let best: Thing | null = null;
       let least = HAND_LENGTH_M;
       for (const t of list) {

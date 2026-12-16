@@ -5,6 +5,16 @@
 // The visitor plays the plainest whole hand the rules allow: he antes, checks where nothing is bet and calls
 // where something is, keeps all five at the draw, and shows. He never raises and never folds; where he has
 // too few loose stacks for what is asked, the plan says so by name and the pass stops there, not passed.
+//
+// THE OTHER MOVES (kit/09, rows 3 and 4; the lead's B8082: input to the game's own consequence). With `moves`
+// the visitor leaves the plain hand once for each move named, at the first chance the game gives:
+//   two-at-ante  a stack too many at the ante           the game takes the ante's stacks and no more
+//   early        a knock while a man is asked           refused, out of turn
+//   short        one stack where two or more are asked  refused, too few; the turn is not over
+//   raise        the call and a bet on top (a bet where nothing is to call)
+//   swap         two cards slid past the line at the draw
+//   fold         the cards laid past the line in a betting round, in the last hand asked for
+// What the game then heard is judged by takenOf below, from the game's own happenings.
 
 /** The spots past the line where stacks are put down, [x, z] on the felt, in the order they are used. */
 export const STACK_SPOTS = [
@@ -38,21 +48,40 @@ export const looseStacks = (things, lineRadius) =>
  * Answers: wait (not the player's turn), push (ante or call, with the stacks to carry), knock (check),
  * keep (all five at the draw), show, done (the hand asked for is over), or stop with the reason.
  */
-export const planOf = ({ pending, view, things, anteStacks, lineRadius, hand = 1 }) => {
+export const MOVES = ["two-at-ante", "early", "short", "raise", "swap", "fold"];
+/** The places in the row of the two cards a swap gives up (0 is the first card). */
+export const SWAP_SLOTS = [1, 3];
+
+/**
+ * The next step. As above, and with `moves` (the moves of MOVES not yet tried) and `lying` (the stacks a short
+ * push left past the line): early, swap, fold, and a push whose `uses` names the move it tries.
+ */
+export const planOf = ({ pending, view, things, anteStacks, lineRadius, hand = 1, moves = [], lying = 0 }) => {
+  const has = (m) => moves.includes(m);
   if (!view) return { do: "wait", why: "the night has not started" };
   if (view.nightOver) return view.handNumber > hand || view.showdown ? { do: "done", why: "the night ended with the hand" } : { do: "stop", why: `the night ended in hand ${view.handNumber} before it was played out (${view.nightEndReason})` };
   if (view.handNumber > hand) return { do: "done", why: `hand ${view.handNumber} has started` };
-  if (!pending || pending.actor !== "You") return { do: "wait", why: pending ? `${pending.actor}: ${pending.what}` : "nobody is asked" };
+  if (!pending || pending.actor !== "You") {
+    if (has("early") && pending && pending.what === "turn" && view.round) return { do: "early", why: "a knock out of turn", uses: "early" };
+    return { do: "wait", why: pending ? `${pending.actor}: ${pending.what}` : "nobody is asked" };
+  }
   const loose = looseStacks(things, lineRadius);
-  const push = (stacks, why) =>
-    loose.length >= stacks ? { do: "push", why, stacks, ids: loose.slice(0, stacks) } : { do: "stop", why: `${why} asks ${stacks} stacks and ${loose.length} lie loose on the player's side: a roll would have to be broken, which this pass does not do` };
+  const push = (stacks, why, uses) =>
+    loose.length >= stacks
+      ? { do: "push", why, stacks, ids: loose.slice(0, stacks), ...(uses ? { uses } : {}) }
+      : { do: "stop", why: `${why} asks ${stacks} stacks and ${loose.length} lie loose on the player's side: a roll would have to be broken, which this pass does not do` };
   switch (pending.what) {
     case "ante":
-      return push(anteStacks, "ante");
+      return has("two-at-ante") ? push(anteStacks + 1, "ante, with a stack too many", "two-at-ante") : push(anteStacks, "ante");
     case "turn":
+      // a short push left stacks past the line and the turn is not over: the rest of the call follows
+      if (lying > 0 && view.toCallStacks > lying) return push(view.toCallStacks - lying, "call, the rest of it");
+      if (has("short") && view.toCallStacks >= 2) return push(1, "one stack where more are asked", "short");
+      if (has("raise") && view.raisesLeftThisRound > 0) return push(view.toCallStacks + view.betStacks, view.toCallStacks === 0 ? "bet" : "raise", "raise");
+      if (has("fold") && view.handNumber >= hand) return { do: "fold", why: "fold", uses: "fold" };
       return view.toCallStacks === 0 ? { do: "knock", why: "check" } : push(view.toCallStacks, "call");
     case "draw":
-      return { do: "keep", why: "keep all five" };
+      return has("swap") ? { do: "swap", why: `swap ${SWAP_SLOTS.length} cards`, slots: SWAP_SLOTS, uses: "swap" } : { do: "keep", why: "keep all five" };
     case "show":
       return { do: "show", why: "show" };
     default:
@@ -65,3 +94,61 @@ export const pixelOf = (screen, box) => [box.left + ((screen[0] + 1) / 2) * box.
 
 /** The money check of a hand: all the money there is, before and after, must be the same sum. */
 export const moneyHeld = (before, after) => Number.isFinite(before) && before === after;
+
+/**
+ * Whether the game took a move of MOVES as kit/02-SUBJECT.md, How the player makes a move, says. `heard` is
+ * every row of state().game.happenings from the move's first tick until it had settled. Answers
+ * { taken, said }: `said` is what the game's own rows hold of it, in words.
+ */
+export const takenOf = (name, heard, { anteStacks = 1 } = {}) => {
+  const mine = (kind) => heard.filter((h) => h.kind === kind && h.seat === "You");
+  const refused = heard.filter((h) => h.kind === "move_refused");
+  const refusedWords = refused.length ? `; refused: ${refused.map((r) => `${r.tried} (${r.reason})`).join(", ")}` : "";
+  const moved = mine("move");
+  const movedWords = moved.length ? moved.map((m) => `${m.move} of ${m.stacks} stack${m.stacks === 1 ? "" : "s"}`).join(", ") : "no move of the player's";
+  switch (name) {
+    case "two-at-ante": {
+      const paid = mine("ante_paid");
+      return { taken: paid.length === 1 && paid[0].stacks === anteStacks, said: paid.length ? `ante_paid, ${paid.map((p) => p.stacks).join(" and ")} stack${paid.length === 1 && paid[0].stacks === 1 ? "" : "s"}${refusedWords}` : `no ante_paid of the player's${refusedWords}` };
+    }
+    case "early":
+      return { taken: refused.some((r) => r.reason === "out_of_turn") && moved.length === 0, said: `${movedWords}${refusedWords}` };
+    case "short":
+      return { taken: refused.some((r) => r.reason === "too_few") && moved.length === 0, said: `${movedWords}${refusedWords}` };
+    case "raise":
+      return { taken: moved.some((m) => m.move === "bet" || m.move === "raise"), said: `${movedWords}${refusedWords}` };
+    case "fold":
+      return { taken: moved.some((m) => m.move === "fold"), said: `${movedWords}${refusedWords}` };
+    case "swap": {
+      const swapped = mine("cards_swapped");
+      return { taken: swapped.some((x) => x.count === SWAP_SLOTS.length), said: swapped.length ? `cards_swapped, ${swapped.map((x) => x.count).join(" and ")}${refusedWords}` : `no cards_swapped of the player's${refusedWords}` };
+    }
+    default:
+      throw new Error(`no move named ${name}`);
+  }
+};
+
+/**
+ * THE CUES: what the game gave a visitor the first time it asked him for each thing. `askings` are the rows the
+ * visitor kept each time the game asked the player ({ tick, hand, stage, actor, what, toCallStacks, does, say, lines }),
+ * `lines` being the lines that began since the asking before; `rowOf(id)` gives a row of script/lines.json.
+ * The things: the ante, a turn with nothing to call, a turn with a bet to call, the draw, the show.
+ */
+export const CUE_THINGS = ["ante", "turn, nothing to call", "turn, a bet to call", "draw", "show"];
+export const cueThingOf = (a) => (a.what === "turn" ? (a.toCallStacks > 0 ? "turn, a bet to call" : "turn, nothing to call") : a.what);
+export const cuesOf = (askings, rowOf) =>
+  CUE_THINGS.map((thing) => {
+    const a = askings.find((x) => x.actor === "You" && cueThingOf(x) === thing);
+    if (!a) return { thing, asked: false };
+    const lines = a.lines.filter((l) => l.lineId).map((l) => {
+      const row = rowOf(l.lineId);
+      return { lineId: l.lineId, moment: l.moment ?? null, speaker: l.speaker, tick: l.tick, block: row ? row.block : null, text: row ? row.text : null };
+    });
+    return { thing, asked: true, tick: a.tick, hand: a.hand, stage: a.stage, did: a.does, say: a.say, lines, teaching: lines.filter((l) => l.block === "E2").map((l) => l.lineId) };
+  });
+export const cueLines = (cues) =>
+  cues.map((c) =>
+    !c.asked
+      ? `${c.thing}: NOT MEASURED, the game did not ask for it in this visit`
+      : `${c.thing} (hand ${c.hand}, tick ${c.tick}; the visitor then did: ${c.did}): ${c.teaching.length ? `taught by ${c.teaching.join(", ")}` : "no line of block E2 began before it"}; lines: ${c.lines.map((l) => `${l.lineId} ${l.speaker} "${l.text ?? "?"}"`).join(" / ") || "none"}; the page said "${c.say}"`,
+  );

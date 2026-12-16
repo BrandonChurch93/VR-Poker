@@ -4,7 +4,7 @@
 import { gameSystem, type GameSetup } from "../game/system";
 import { handsSystem, movesSystem, tablePort } from "../hands";
 import { system as donnie } from "../scenes/donnie";
-import { system as room } from "../scenes/room";
+import { streetDoor, system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
 import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { showsSystem as tableShows, system as things } from "../scenes/table";
@@ -15,7 +15,8 @@ import { soundingSpanOf } from "../sound/book";
 import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
-import { talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
+import { activityReader } from "./activity";
+import { sirenDue, sirensOf, talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
 import { config as showcase, type ShowcaseConfig } from "./config";
 import type { System } from "./world";
 
@@ -35,6 +36,10 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // same in every mode (the page, a take, the tests): the built man's pinned mouth where one is pinned, else
   // the stand-in's mouth at rest (src/scenes/sal/puppet/rest.ts). A place is written into the sound's log.
   setPlaces(soundPlaces(setup.config ?? showcase));
+  // The game advances its talk hook before the room steps. This lets the
+  // room play each siren on the very tick the table falls quiet. These two
+  // lookups are keyed by world, not by the last night to be constructed.
+  streetDoor({ sirenDue, sirensOf });
   // The talk times a line by its voice file where the sound has one, and in live play waits for a line's
   // file to be loaded; in a capture it never asks whether one is loaded (src/talk).
   // `picks`: the rows of a review piece, given by the preset review.hand alone (src/capture/worldtake.ts) and
@@ -66,6 +71,9 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     // 1 to 9 and 1987 each give the night on paper, event for event (996 to 2,013 events a night).
     movesSystem(tablePort),
     ...(playerByHands ? [] : [madeUpPlayerByName()]),
+    // Read the physical outcomes of this tick, not the intentions that began a gesture.
+    // Like shop.gives, append only after the move reader has cleared last tick's moves.
+    activityReader(() => talk.talk()?.talk.activeTeller() ?? null),
     // The shop's events of the tick before, given to the game as the player's `thing` (the lead's ruling B381,
     // point 3): the game says `thing_done`, and the men's scenes and the talk hear it there. Its slot is the
     // game's and it stands before the game: after every system of the slot "moves", which it leaves as it was.

@@ -58,6 +58,12 @@ export const REACH: {
  * with the flag on (real table, seed 2, the keys' two rows of the last stroke): Sal's glass moved 78.21 mm. Not a
  * row of the game while the flag is off; it becomes one, with its test, in the commit that turns the flag on.
  */
+/**
+ * THE BODY GOES WITH THE HEAD while a source that leans the body says so: the mouse's lean (sources/mouse.ts, LEAN)
+ * sets it on each tick the head is off its place over the seat, and clears it when he has sat back. On, the drawn
+ * shoulders go with the head as they do on REACH.on, so no sleeve lies across the table from a shoulder left behind.
+ */
+export const BODY: { withHead: boolean } = { withHead: false };
 export const BOUND: { on: boolean; armM: number; leanMostM: number; reachM: number } = { on: asked("BOUND", "handsBound"), armM: 0.56, leanMostM: 0.08, reachM: 0.71 };
 /**
  * THE STROKE IN REVERSE (the lead's B1347, 1). A stack, a card or the keys of the player's own that lies past the

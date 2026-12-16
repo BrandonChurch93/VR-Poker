@@ -33,13 +33,14 @@ const lighterAt = (id: string, p: [number, number, number], more: Partial<Thing>
 const told = (rows: readonly SoundEvent[]) => rows.map((e) => `${e.tick} ${e.action} ${e.id} key ${e.key} loop ${e.loop} ${e.source}`);
 
 describe("the lighter struck (stepLighter, src/sound/things.ts)", () => {
-  it("names sounds of the list with their kept takes; the wheel, the flame and the lid shut left the plan, the lid opening and the miss stay in it, and none goes ahead", () => {
+  it("names sounds of the list with their kept takes; the wheel, the flame, the lid shut and the lid opening left the plan, the miss stays in it, and none goes ahead", () => {
     expect(SOUND.get("lighter.strike")?.loop).toBe(false);
     expect(SOUND.get("lighter.flame")?.loop).toBe(true);
     expect(rankedOf("lighter.strike").length).toBe(3);
     const planned = (JSON.parse(readFileSync("src/sound/plan.json", "utf8")) as { entries: { id: string }[] }).entries.map((e) => e.id);
-    // Four of the lighter's stayed in the plan until the shop shut the lighter (Dec 15, 2026); two since.
-    expect(planned.filter((id) => id.startsWith("lighter.")).sort()).toEqual(["lighter.miss", "lighter.open"]);
+    // Four of the lighter's stayed in the plan until the shop shut the lighter (Dec 15, 2026); two until the shop said
+    // the lid opened (`lighter.open`, src/shop/engine.ts; tests/sound.cigarsays.test.ts); the miss alone since.
+    expect(planned.filter((id) => id.startsWith("lighter.")).sort()).toEqual(["lighter.miss"]);
     expect(rankedOf("lighter.flame").length).toBe(1);
     expect(rankedOf("lighter.close").length).toBe(3);
     expect(SOUND.get("lighter.close")?.loop).toBe(false);
@@ -52,8 +53,11 @@ describe("the lighter struck (stepLighter, src/sound/things.ts)", () => {
     expect(readFileSync("src/sound/things.ts", "utf8").match(/id: "lighter\.flame"/g)?.length).toBe(1);
     expect(readFileSync("src/sound/things.ts", "utf8")).toMatch(/id: "lighter\.flame", key: FLAME_KEY/);
     expect(FLAME_KEY).toBe("lighter.flame");
-    // The shop gives the flame no sound of its own: no hook of src/shop names a row of the lighter's.
-    for (const file of ["src/shop/items.ts", "src/shop/engine.ts", "src/shop/hears.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/["'`]lighter\.(open|strike|miss|flame|close)["'`]/);
+    // The shop gives the flame no sound of its own: no hook of src/shop names the wheel, the miss, the flame or the
+    // lid shut. The lid opening it does say, as an action for the sound to hear (the lead's B8127; engine.ts, one call).
+    for (const file of ["src/shop/items.ts", "src/shop/engine.ts", "src/shop/hears.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/["'`]lighter\.(strike|miss|flame|close)["'`]/);
+    expect(readFileSync("src/shop/engine.ts", "utf8").match(/activity\("lighter\.open"/g)?.length, "the shop's one lighter.open").toBe(1);
+    for (const file of ["src/shop/items.ts", "src/shop/hears.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/["'`]lighter\.open["'`]/);
   });
 
   it("which lighter: the one the shop shows the flame on (the one a hand holds, else the first in the room; none while the flame is down or the lighter is away)", () => {

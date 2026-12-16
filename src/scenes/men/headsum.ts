@@ -33,6 +33,8 @@ import { faceBodyOf, frameOf } from "../sal/puppet/pose";
 import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact";
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld, withBodyBreath } from "./facerow";
+import { bendAt, bentPoint } from "./dip";
+import lips from "./lips.measured.json";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
@@ -120,6 +122,7 @@ export interface HeadSummed {
   q: Q;
   halfM: Vec3;
   radiusM: number;
+  mouth: Vec3;
 }
 
 const UP: Vec3 = [0, 1, 0];
@@ -202,6 +205,9 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
   const HEAD_AT = table.head.at as unknown as Vec3, HEAD_Q = table.head.q as unknown as Q;
   const MOUNT_AT = table.mount.at as unknown as Vec3, MOUNT_Q = table.mount.q as unknown as Q;
   const MIDDLE = table.middleOwn as unknown as Vec3;
+  // Same reference frame as middleOwn. These are the measured front lip
+  // points from the real heads' roll shapes, not the old puppet's mouth.
+  const LIPS = lips[man].film.lipsInHeadMm.map(mm => mm / 1000) as Vec3;
   const EYE_L = table.eyesOwn.left as unknown as Vec3, EYE_R = table.eyesOwn.right as unknown as Vec3;
   const EYE_HALF_M = Math.hypot(EYE_L[0] - EYE_R[0], EYE_L[1] - EYE_R[1], EYE_L[2] - EYE_R[2]) / 2;
   const half: Vec3 = [table.halfM[0]!, table.halfM[1]!, table.halfM[2]!];
@@ -535,9 +541,13 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       said.laugh = overs.length > 0 ? overs[overs.length - 1]!.size : 0;
     }
     const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct, overs);
-    const q = qMul(seatTurn, end.Wm);
+    const bend = man === "Donnie" ? bendAt(s, tick, k) : 0;
+    const base = qMul(seatTurn, end.Wm);
+    const q = bend ? qMul(qAbout([1, 0, 0], bend), base) : base;
     const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
-    return { p: toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), q: [q[0] / n, q[1] / n, q[2] / n, q[3] / n], halfM: [half[0], half[1], half[2]], radiusM: size.radiusM };
+    const p = toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), mouth = toRoom(add(end.M, qTurn(end.Wm, LIPS)));
+    return { p: bend ? bentPoint(p, bend) : p, mouth: bend ? bentPoint(mouth, bend) : mouth,
+      q: [q[0] / n, q[1] / n, q[2] / n, q[3] / n], halfM: [half[0], half[1], half[2]], radiusM: size.radiusM };
   };
 
   return {

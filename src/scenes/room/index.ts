@@ -19,10 +19,12 @@
 //   PRESS               presses a script may give: one pull of the chain, a knock of the lamp, a stir of the beads
 import type { FrameInfo, Stage, System, World } from "../../core/world";
 import { initRoom, stepRoom, type RoomRows } from "./room";
+import { stepStreet } from "./street";
 
 export * from "./layout";
 export * from "./room";
 export * from "./solids";
+export * from "./street";
 export { seenIn, middleOf, stillViews, VIEW_NAMES, type Seen } from "./views";
 
 interface Drawing {
@@ -64,7 +66,10 @@ const roomSystem = (rows: RoomRows): System => ({
   name: "room",
   slot: "room",
   init: initRoom,
-  step: (world, inputs, tick, ctx) => stepRoom(world, inputs, tick, ctx, rows),
+  step: (world, inputs, tick, ctx) => {
+    stepRoom(world, inputs, tick, ctx, rows);
+    stepStreet(world, tick, ctx);
+  },
   ...shown,
 });
 export const system: System = roomSystem("seen");

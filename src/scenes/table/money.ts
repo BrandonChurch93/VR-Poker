@@ -514,6 +514,51 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
   return stacks - left;
 };
 
+/**
+ * Money of the player's that lies past the line and that the game did not take (he pushed more than the round
+ * allows: `stacksSlidBack` of his move) goes back to his piles from where it lies, under the name `by` gives
+ * (the dealer slides it back). Called after `takeWhereItLies`, so what the pot took is no longer his. Nothing of
+ * the pot's is touched: the pot holds what the game took and no more, so the money on the table stays the game's
+ * count. Returns the worth sent. It is short of `stacks` where the extra was a roll the game broke: the roll's
+ * change is in his pile already (`breakRoll`), and nothing more is his to get back (B8152, B8172).
+ */
+export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
+  let left = stacks;
+  let n = 0;
+  const went: Thing[] = [];
+  const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
+  const lying = moneyOf(things, seat)
+    .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]))
+    .sort((a, b) => stacksWorth(b) - stacksWorth(a) || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
+  for (const t of lying) {
+    if (left <= 0) break;
+    const worth = stacksWorth(t);
+    if (worth > left) continue;
+    if (t.kind === "roll") {
+      const spot = moneySpots(seat).roll;
+      const have = moneyOf(things, seat).filter((x) => x.kind === "roll" && x !== t && !lying.includes(x)).length;
+      t.data.pile = -1;
+      sends.push({ t, to: [spot.at[0] + have * (ROLL.size[0] + 0.004), spot.at[1]], q: qLying(0) });
+    } else {
+      // It left its pile in his hand: it is counted in none while the lowest open pile is found.
+      t.data.pile = -1;
+      const pile = nextPile(things, seat);
+      t.data.pile = pile;
+      const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
+      sends.push({ t, to: [spot.at[0], spot.at[1]], q: qLying(spot.yaw) });
+    }
+    went.push(t);
+    left -= worth;
+    n++;
+  }
+  // The highest goes first, as the pot's pieces do (`potTo`).
+  const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
+  byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
+  if (by) for (const t of went) t.data.mvOf = went.length;
+  if (by) stampTop(went);
+  return stacks - left;
+};
+
 /** `stacks` worth of the pot goes to a seat's piles (the pot pushed to the winner, or stacks slid back). */
 export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
   let left = stacks;

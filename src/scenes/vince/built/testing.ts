@@ -13,12 +13,12 @@ export const repoPath = (...p: string[]): string => join(repo, ...p);
 
 export type FileSet = "film" | "rough";
 
-/** Where Vince's built body files live on disk (VINCE_BODY_DIR overrides out/work/vince). */
+/** Exercise the shipped bodies by default, or a named build directory for a bench run. */
 export const builtPaths = (set: FileSet): { body: string; record: string } => {
-  const bodyDir = process.env.VINCE_BODY_DIR ?? repoPath("out", "work", "vince");
+  const bodyDir = process.env.VINCE_BODY_DIR ?? repoPath("public", "assets", "men");
   return {
     body: join(bodyDir, `vince-body.${set}.glb`),
-    record: join(bodyDir, `record.seated.${set}.json`),
+    record: join(process.env.VINCE_BODY_DIR ?? repoPath("out", "work", "vince"), `record.seated.${set}.json`),
   };
 };
 

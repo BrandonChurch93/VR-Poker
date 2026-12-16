@@ -37,32 +37,32 @@
     {
      "item": "ball",
      "pressed": 17131,
-     "left": 20007,
+     "left": 20027,
      "dollars": 0,
      "price": 10,
-     "g102": 12786
+     "g102": 12806
     },
     {
      "item": "quarters",
      "pressed": 17431,
-     "left": 20007,
+     "left": 20027,
      "dollars": 0,
      "price": 10,
-     "g102": 12786
+     "g102": 12806
     }
    ]
   },
   {
-   "set": "ten",
-   "seed": 1,
+   "set": "further, round",
+   "seed": 35,
    "left": [
     {
      "item": "camera",
-     "pressed": 13231,
-     "left": 16799,
-     "dollars": 20,
+     "pressed": 3031,
+     "left": 5534,
+     "dollars": 30,
      "price": 40,
-     "g102": 13542
+     "g102": 3521
     }
    ]
   },
@@ -123,18 +123,10 @@
     {
      "item": "ball",
      "pressed": 21031,
-     "left": 24559,
+     "left": 23860,
      "dollars": 0,
      "price": 10,
-     "g102": 21742
-    },
-    {
-     "item": "quarters",
-     "pressed": 21331,
-     "left": 24559,
-     "dollars": 0,
-     "price": 10,
-     "g102": 21742
+     "g102": 21701
     }
    ]
   }
@@ -142,7 +134,7 @@
  "seed93": {
   "served": 16,
   "byTheGuard": 0,
-  "lastTick": 19000,
+  "lastTick": 19025,
   "over": true,
   "darts": [
    {
@@ -153,7 +145,7 @@
    {
     "item": "darts",
     "pressed": 11731,
-    "served": 14713
+    "served": 14730
    }
   ],
   "pressedOn26131": [],
@@ -161,7 +153,7 @@
    {
     "item": "hairspray",
     "pressed": 13231,
-    "left": 15415,
+    "left": 15432,
     "dollars": 0,
     "price": 20,
     "by": "short"
@@ -201,7 +193,7 @@
     {
      "item": "darts",
      "pressed": 6931,
-     "left": 11067,
+     "left": 10852,
      "dollars": 0,
      "price": 20,
      "by": "guard"

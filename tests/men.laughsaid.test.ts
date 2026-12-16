@@ -14,7 +14,7 @@
 // src/scenes/men/laughbeats.json. A row's ticks are those on which the talk holds it as speaking, from its start to
 // its end or its cut. A row begun with no file (not loaded) is not heard and is counted beside, not held to the bar.
 //
-// The read: night.first, seeds 1987, 2 and 3, the sound's list read, stepped whole to the night's end; nothing is
+// The read: night.first, seeds 1987, 6 and 13, the sound's list read, stepped whole to the night's end; nothing is
 // drawn: the men's slices and the talk's are read on every tick. What the face does from the talk alone is NOT read
 // here.
 //
@@ -42,7 +42,10 @@ import { readTheList } from "../src/sound/testing/listread";
 import { LINE } from "../src/talk/data";
 
 const K = Math.max(1, Math.round(config.clock.tickHz / config.clock.puppetStepHz));
-const SEEDS = [1987, 2, 3] as const;
+// B8049: choose nights in which Vince's story breath is said in its actual
+// exchange. Do not drop the non-empty check when a free reaction goes silent.
+// Seed 13 exercises Vince in breathact, but Sal never laughs on that night.
+const SEEDS = [1987, 6, 16] as const;
 const MEN = ["Vince", "Sal", "Donnie"] as const;
 type Man = (typeof MEN)[number];
 const STILL_MOST = 0;

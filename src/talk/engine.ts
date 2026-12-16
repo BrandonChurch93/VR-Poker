@@ -210,6 +210,8 @@ export interface Talk {
   siren(): { startTick: number; soundEndTick: number } | null;
   /** Every siren of the night so far, the one passing now included. */
   sirens(): readonly SirenRecord[];
+  /** Only a story actually in progress can notice the player looking away. */
+  activeTeller(): Man | null;
   /** The lines being said right now. */
   saying(): { lineId: string; speaker: Man; startTick: number; endTick: number; level: number }[];
   /** Vince has seen the player's cards in this hand (B7.m01). The game asks before Vince's next turn. */
@@ -1548,6 +1550,10 @@ export const createTalk = (options: TalkOptions): Talk => {
     sirenDue,
     siren: () => (siren ? { startTick: siren.record.startTick, soundEndTick: siren.soundEnd } : null),
     sirens: () => sirenLog,
+    activeTeller: () => {
+      const s = story();
+      return s?.started && !s.paused ? (s.moment.teller as Man) : null;
+    },
     saying: () => liveVoices().map((v) => ({ lineId: v.lineId, speaker: v.speaker, startTick: v.start, endTick: v.end, level: v.level })),
     vinceSawCards: () => vinceSaw,
     busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),

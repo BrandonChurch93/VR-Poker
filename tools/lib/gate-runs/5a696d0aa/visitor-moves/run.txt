@@ -1,0 +1,8 @@
+visitor: http://127.0.0.1:44239/?seed=1987 (this tree at 5a696d0aa with changes not committed, built by `npm run -s build` in 24.2 s and served from this machine: not the live address)
+  first view after 9.1 s, seated after 22.1 s (measures of this machine); seed 1987
+  tick   4386  before_draw: two-at-ante: 2 stacks carried past the line (stack.You.14, stack.You.12). The game: ante_paid, 1 stack. As kit/02 says. Lines: D4.03 (D4.m01), A1.10 (A1.m02), A2.01 (A2.m01)
+  tick   5104  before_draw: early: Space knocks on the felt while a man is asked. The game: no move of the player's; refused: knock (out_of_turn). As kit/02 says. Lines: B10.01 (B10.m01), A6.08 (A6.m01), E2.02 (E2.m02)
+  tick   5677  before_draw: raise: 1 stack carried past the line (stack.You.13). The game: bet of 1 stack. As kit/02 says. Lines: D1.15 (D1.m05), B1.04 (B1.m02)
+  tick   7238  draw: swap: a press takes the row of five, F turns the faces to the visitor, Tab gives the mouse to the other hand, the button let go; a press on each of the cards in places 2 and 4 (card.10, card.6) and the button let go past the line. The game: cards_swapped, 2. As kit/02 says. Lines: A5.13 (A5.m03), E2.04 (E2.m04), A5.27 (A5.m05), A5.09 (A5.m02)
+visitor: FAIL, the hand did not let go
+  still at the failure: out/work/visitor-moves/failed.png

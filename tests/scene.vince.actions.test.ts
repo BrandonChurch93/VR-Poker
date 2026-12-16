@@ -5,7 +5,7 @@ import { clockNumbers, config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { TABLE } from "../src/scenes/table/layout";
 import { seatVince } from "../src/scenes/vince/built/man";
-import { HOME_PERFORMANCE } from "../src/scenes/vince/built/played";
+import { HOME_PERFORMANCE, playedFor } from "../src/scenes/vince/built/played";
 import { boneNumbers, builtOnDisk, joinFromDisk } from "../src/scenes/vince/built/testing";
 import { propStateFor, SIP_HOLD_STEPS } from "../src/scenes/vince/puppet";
 import { SEATS } from "../src/scenes/table/layout";
@@ -45,6 +45,8 @@ describe("Vince seat-side prop state (propStateFor)", () => {
     });
     expect(propStateFor("vince.action.fold.1", 8, true).showCards).toBe(true);
     expect(propStateFor("vince.action.fold.1", 20, true).showCards).toBe(false);
+    expect(propStateFor("vince.action.fold.3", 8, true).showCards).toBe(true);
+    expect(propStateFor("vince.action.fold.3", 9, true).showCards).toBe(false);
     expect(propStateFor("vince.action.stand-up.1", 6, true).showCards).toBe(false);
     expect(propStateFor(HOME_PERFORMANCE, 0, false).showCards).toBe(false);
   });
@@ -54,6 +56,10 @@ describe("Vince seat-side prop state (propStateFor)", () => {
     expect(propStateFor("vince.action.sip.1", SIP_HOLD_STEPS.start, true).glassMode).toBe("hand");
     expect(propStateFor("vince.action.sip.1", 26, true).glassMode).toBe("hand");
     expect(propStateFor("vince.action.sip.2", 26, true).glassMode).toBe("hand");
+    for (const v of [1, 2, 3]) {
+      const held = (n: number) => propStateFor(`vince.action.sip.${v}`, n, true).glassMode;
+      expect([12, 13, 28, 38, 39, 40].map(held)).toEqual(["table", "hand", "hand", "hand", "table", "table"]);
+    }
     expect(propStateFor("vince.action.sip.1", SIP_HOLD_STEPS.end + 1, true).glassMode).toBe("table");
     expect(propStateFor("vince.action.push-a-bet.1", 17, true).glassMode).toBe("table");
   });
@@ -62,11 +68,38 @@ describe("Vince seat-side prop state (propStateFor)", () => {
 describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
   "Vince built GLB in-seat 15 Hz STEP playback (film + rough tiers)",
   () => {
-    it("loads both film and rough tiers with 33 STEP clips, clay stand-in head only, and zero neck/head tracks", async () => {
+    it.each(["rough", "film"] as const)("%s: all three turns of each action really move differently", async (tier) => {
+      const man = await joinFromDisk(tier);
+      try {
+        seatVince(man, config);
+        for (const action of ["look at his cards", "fold", "ask for cards", "pull in the pot", "sip", "laugh", "lean back"]) {
+          // Compare poses, not clip names or byte counts. Sample the same fractions of the action even across cuts of different lengths.
+          const turns = [0, 1, 2].map((v) => {
+            const { name, kind } = playedFor(action, v, man.names);
+            if (!name || kind !== "PLAYS") throw new Error(`${action} turn ${v + 1} did not play on ${tier}`);
+            const clip = man.clips.get(name);
+            if (!clip) throw new Error(`Missing ${name} on ${tier}`);
+            const last = clip.steps - 1;
+            return Array.from({ length: 9 }, (_, i) => {
+              man.pose(name, Math.round((i + 1) * last / 10));
+              return boneNumbers(man);
+            }).flat();
+          });
+          for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) {
+            const largest = turns[a].reduce((max, value, i) => Math.max(max, Math.abs(value - turns[b][i])), 0);
+            expect(largest, `${action} ${a + 1} vs ${b + 1}`).toBeGreaterThan(0.01);
+          }
+        }
+      } finally {
+        man.dispose();
+      }
+    });
+
+    it("loads both film and rough tiers with 44 STEP clips, clay stand-in head only, and zero neck/head tracks", async () => {
       for (const tier of ["film", "rough"] as const) {
         const man = await joinFromDisk(tier);
         try {
-          expect(man.names.size).toBe(33);
+          expect(man.names.size).toBe(44);
           expect(man.standinHead).toBeDefined();
           expect(man.body.mount.name).toBe("vince_head_mount");
           expect(man.body.holds.L.name).toBe("vince_hold_L");
@@ -80,7 +113,7 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
           });
           expect(morphCount).toBe(0);
 
-          // Zero keys on neck or head in any of the 33 clips
+          // Zero keys on neck or head in any of the 44 clips
           for (const clip of man.clips.values()) {
             for (const t of clip.tracks) {
               expect(t.node.name).not.toBe("neck");
@@ -93,7 +126,7 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
       }
     });
 
-    it("plays all 33 actions deterministically at 15 Hz STEP and attaches props cleanly in Vince's seat", async () => {
+    it("plays all 44 actions deterministically at 15 Hz STEP and attaches props cleanly in Vince's seat", async () => {
       const man = await joinFromDisk("film");
       try {
         seatVince(man, config);
@@ -106,7 +139,7 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
         expect(clock.puppetStepHz).toBe(15);
         const tblY = TABLE.feltY;
 
-        // Determinism check across every one of the 33 actions
+        // Determinism check across every one of the 44 actions
         for (const name of man.names) {
           const clip = man.clips.get(name)!;
           const midStep = Math.floor(clip.steps / 2);
@@ -114,8 +147,8 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
           const b1 = boneNumbers(man);
           const s2 = man.drawAt(world, midStep * 4, { play: { name, step: midStep } });
           const b2 = boneNumbers(man);
-          expect(s1.order).toEqual(["action", "breath", "props"]);
-          expect(s2.order).toEqual(["action", "breath", "props"]);
+          expect(s1.order.join(" ")).toMatch(/^action breath( guard)? props$/);
+          expect(s2.order).toEqual(s1.order);
           expect(b1).toEqual(b2);
         }
 

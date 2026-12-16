@@ -1,0 +1,6 @@
+refusal: the stand-in navigator.xr refused with NotAllowedError. Asked for: immersive-vr (required local-floor; optional hand-tracking).
+  seated: true. The page says: "The headset session did not start; the game plays on the page.". The game's sentence: "The headset session did not start; the game plays on the page.".
+  links a seated visitor sees: 0; buttons: none; the sentence's box covers 0% of the picture.
+  a real press on the player's own glass: the hand took it. Page errors: 0.
+refusal: MEASURED with a stand-in navigator.xr: the night goes on on the page with mouse hands, and the page says so in the game's one sentence, with no link. A real headset's refusal is NOT MEASURED.
+  the press was at 810, 540 on canvas#view; the console held the sentence 1 time. Record: out/work/refusal/refusal.json

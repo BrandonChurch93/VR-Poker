@@ -19,6 +19,7 @@ import { SAL } from "../character";
 import { actionOf } from "./actions";
 import type { Character } from "./character";
 import { frameOf, keysOf, MEN, pointOf, poseOf, sizesOf, trunkAtRest, type ManPose } from "./pose";
+import { underRide } from "./rides";
 import { tidy3 } from "./vec";
 
 export const CHARACTERS: Readonly<Record<ManName, Character>> = { Sal: SAL, Vince: VINCE, Donnie: DONNIE };
@@ -27,7 +28,8 @@ export { MEN };
 type Men = Pick<World, "men" | "seed" | "tick">;
 
 /** His whole pose at the world's tick. */
-export const manPose = (world: Readonly<Men>, man: ManName, c: ShowcaseConfig = config): ManPose => poseOf(world.men[man], world.tick, world.seed, CHARACTERS[man], c);
+// While something drawn rides his rest (rides.ts) his pose for the other folders is his rest's, as his places are.
+export const manPose = (world: Readonly<Men>, man: ManName, c: ShowcaseConfig = config): ManPose => poseOf(underRide(world.men[man]), world.tick, world.seed, CHARACTERS[man], c);
 
 export const mouthPoint = (world: Readonly<Men>, man: ManName, c: ShowcaseConfig = config): Vec3 => manPose(world, man, c).mouth;
 

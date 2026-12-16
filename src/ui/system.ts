@@ -5,14 +5,14 @@
 import { copy } from "../copy";
 import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture/focus";
 import type { ManName } from "../game/events";
-import { look, type ShowcaseConfig } from "../core/config";
+import { clockNumbers, look, type ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
 import { armAim, SLEEVE } from "../hands/sleeve";
 import { restPose } from "../hands/poses";
 import { watchSeat } from "../hands/watch-seat";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
 type ManPose = ReturnType<typeof manPose>;
-import { pathAt } from "../scenes/table/cards";
+import { pathAt, pathEnd, rowCardPose, startPath } from "../scenes/table/cards";
 import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
@@ -329,6 +329,94 @@ export const playerHandObstacles = (
     });
   }
   return out;
+};
+
+const cardBounds = (p: Vec3, pad: number = ui.cardPadM): Box => ({
+  min: [p[0] - pad, p[1] - pad, p[2] - pad],
+  max: [p[0] + pad, p[1] + pad, p[2] + pad],
+});
+
+// A line can begin during the ante and still be up when the next five cards
+// are dealt. Even before the first one leaves the deck it counts as the
+// player's card. Protect that path as well as replacements during a draw.
+// On the first lift the other hand is about to be used for the opening
+// bet. Don't reserve the pile again after the draw: the player may be
+// looking back at the replacement cards rather than reaching for money.
+const reserveCardRoutes = (world: Readonly<World>, c: ShowcaseConfig, out: Box[], reach: Box[]): void => {
+  const view = world.game.view;
+  if (!view) return;
+  const firstDeal = view.stage === "ante" || view.stage === "deal";
+  if (!firstDeal && !view.seats.You.inHand) return;
+  const left = world.hands.left.holds === "fan.You";
+  if (left || world.hands.right.holds === "fan.You") {
+    const hand = world.hands[left ? "right" : "left"];
+    if (view.stage === "draw" && view.turn === "You" && view.seats.You.swapped === null) {
+      // Reserve the movement as the free hand comes up to the fan, before
+      // it pinches a card. The same words can still be up at the discard.
+      const card = world.things.list.find(t => t.kind === "card" && t.owner === "You" && t.data.spot === "loose" && t.where !== "away");
+      const wrist = hand.wrist.p;
+      const pinching = !hand.holds && wrist[1] > c.seat.tableHeightM + 0.16 && Math.abs(wrist[0]) < 0.20;
+      if (card || pinching) {
+        // The loose card crosses the line, not the fan. Leave open the
+        // angle between the two as it descends toward the discard pile.
+        const side = left ? 1 : -1;
+        const near = world.hands[left ? "left" : "right"].wrist.p[2] - 0.11;
+        const felt = c.seat.tableHeightM;
+        out.push(cardBounds([side * 0.08, wrist[1], wrist[2]], 0.065));
+        out.push(cardBounds([side * 0.08, felt, 0.08], 0.065));
+        if (card) {
+          // A second card can join the first. Cover the near corner of
+          // their combined box through the turn back toward the fan.
+          out.push(cardBounds([side * 0.14, felt + 0.09, near], 0.09));
+          out.push(cardBounds([side * 0.12, felt + 0.16, (near + 0.08) / 2], 0.09));
+        }
+      }
+      return;
+    }
+    if (view.turn !== "You" || view.stage !== "before_draw") return;
+    if (hand.holds) {
+      // As the betting hand goes out, the other hand brings the fan
+      // back toward the middle of the player's field of view.
+      const fan = world.hands[left ? "left" : "right"].wrist.p;
+      out.push(cardBounds([fan[0] + (left ? 0.14 : -0.14), fan[1] + 0.04, fan[2] - 0.08], 0.09));
+    }
+    for (const t of world.things.list) {
+      if (t.kind !== "stack" || t.owner !== "You" || t.data.spot !== "pile" || (t.where !== "table" && t.id !== hand.holds)) continue;
+      if (hand.holds && t.id !== hand.holds) continue;
+      reach.push(cardBounds([t.p[0], t.p[1] + 0.06, t.p[2] + 0.07], 0.09));
+      if (!hand.holds) continue;
+      // The cuff trails the stack by a palm's length on the way to
+      // the line. It shouldn't arrive underneath a freshly placed line.
+      reach.push(cardBounds([t.p[0], t.p[1] + 0.035, t.p[2] + 0.21], 0.095));
+      reach.push(cardBounds([t.p[0] * 0.54, t.p[1] + 0.085, t.p[2] * 0.54 + 0.08], 0.085));
+    }
+    return;
+  }
+  if (!firstDeal && (view.stage !== "draw" || view.seats.You.swapped !== null)) return;
+  let top: World["things"]["list"][number] | undefined;
+  let bottom: World["things"]["list"][number] | undefined;
+  for (const t of world.things.list) {
+    if (t.kind !== "card" || t.where === "away" || t.data.spot !== "deck") continue;
+    if (!top || t.p[1] > top.p[1]) top = t;
+    if (!bottom || t.p[1] < bottom.p[1]) bottom = t;
+  }
+  if (!top) return;
+  if (firstDeal && bottom) {
+    // The entire deck can be spoken for at once, with staggered releases.
+    // Reserve both ends of the pile, not just the arc from its top card.
+    out.push(cardBounds(bottom.p), cardBounds(top.p));
+  }
+  const clock = clockNumbers(c);
+  for (let slot = 0; slot < 5; slot++) {
+    const row = rowCardPose("You", slot);
+    out.push(cardBounds(row.p));
+    // Use the table's deal on a private copy. No move, reveal or RNG draw.
+    const card = { ...top, data: { ...top.data } };
+    startPath(card, [row.p[0], row.p[2]], row.q, 0, clock);
+    const end = pathEnd(card);
+    for (let at = 0; at < end; at += 4) out.push(cardBounds(pathAt(world.things.list, card, at).p, 0.055));
+    out.push(cardBounds(pathAt(world.things.list, card, end).p));
+  }
 };
 
 /** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
@@ -684,19 +772,17 @@ const appendLineLookaheadRange = (
     const t = list[i];
     if (t.kind !== "card" || !t.data.path || t.where === "away") continue;
     let prev: Vec3 | null = null;
-    for (let ft = fromTick; ft <= end; ft += stride * 2) {
+    // A moving card can cross its own projected width between puppet steps.
+    // Reserve its actual route including the final landing, not just the air.
+    const increment = t.owner === "You" ? 2 : stride * 2;
+    for (let ft = fromTick; ; ft = Math.min(end, ft + increment)) {
       const res = pathAt(list, t, ft);
-      if (res.done) break;
       const at = res.p;
-      if (!movedEnough(prev, at, 0.03 * 0.03)) continue;
-      prev = at;
-      const pad = 0.055;
-      const box: Box = {
-        min: [at[0] - pad, at[1] - pad, at[2] - pad],
-        max: [at[0] + pad, at[1] + pad, at[2] + pad],
-      };
-      if (t.owner === "You") cardsHandOut.push(box);
-      else obstaclesOut.push(box);
+      if (res.done || ft === end || movedEnough(prev, at, 0.03 * 0.03)) {
+        prev = at;
+        (t.owner === "You" ? cardsHandOut : obstaclesOut).push(cardBounds(at, 0.055));
+      }
+      if (res.done || ft === end) break;
     }
   }
 };
@@ -959,7 +1045,10 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   // The watch: one press opens the help, the next closes it.
   const presses = world.hands.presses;
   const foldSt = helpFoldStateOf(world);
-  if (presses.includes(PRESS_HELP)) {
+  const down = presses.includes(PRESS_HELP);
+  const tapped = down && u.helpPressedAt !== tick - 1;
+  if (down) u.helpPressedAt = tick;
+  if (tapped) {
     u.helpOpen = !u.helpOpen;
     u.helpSince = tick;
     if (u.helpOpen) {
@@ -1106,6 +1195,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const actionsKey = `${mSal.action}|${mVince.action}|${mDonnie.action}`;
         const cards = playerCardsBox(world);
         const { cardsHandObstacles, reachObstacles, restObstacles, activeSig } = trialEPlayerObstacles(world, c);
+        reserveCardRoutes(world, c, cardsHandObstacles, reachObstacles);
         const cardsSig =
           (cards
             ? `${Math.round(cards.min[0] * 100)},${Math.round(cards.min[1] * 100)},${Math.round(cards.min[2] * 100)},${Math.round(cards.max[0] * 100)},${Math.round(cards.max[1] * 100)},${Math.round(cards.max[2] * 100)}`
@@ -1187,8 +1277,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           for (const id of slideTargets.keys()) if (!activeIds.has(id)) slideTargets.delete(id);
           for (const id of softBlocked.keys()) if (!activeIds.has(id)) softBlocked.delete(id);
         }
-        // A caption stays where it hangs in the room. It is hung again only when it would leave the view
-        // or come to lie over a face, the cards or another caption, or when its words change.
+        // Reserve an existing caption's place before hanging a second one.
         const taken: Box[] = [];
         const takenMeta: { box: Box; effEndTick: number }[] = [];
         const kept = new Map<Caption, NonNullable<Caption["place"]>>();
@@ -1224,8 +1313,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           }
           return true;
         };
-        // B1710 (4) & (5): One placing per line while in view — no mid-line eviction for hands, cards,
-        // or anything else while the plate stays inside the view. Only re-place if head turn sends it out of view.
+        // Keep one place across all parts unless it leaves the view.
         for (const d of due) {
           const old = d.caption.place;
           if (old && stillInView(eyes, old)) {
@@ -1351,7 +1439,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                   faces: laFaces,
                   obstacles: laObs,
                   exactObstacles: laMenHands,
-                  exactCardsHand: d.input.cardsHandObstacles,
+                  exactCardsHand: laCardsHand,
                   cardsHandObstacles: laCardsHand,
                   taken,
                   lastPlace,
@@ -1584,6 +1672,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         }
         const eyes = eyesView(inputs.head, c);
         const { cardsHandObstacles, reachObstacles, restObstacles } = trialEPlayerObstacles(world, c);
+        reserveCardRoutes(world, c, cardsHandObstacles, reachObstacles);
+        cardsHandObstacles.push(...job.cardsHandObstacles);
         const cards = playerCardsBox(world);
         const startWorld = { ...world, tick: job.startTick + 1 };
         const speakerBox = headBox(startWorld, job.speaker, c);
@@ -1593,7 +1683,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             view: eyes,
             speaker: speakerBox,
             faces: job.faces.length > 0 ? job.faces : MEN.map((m) => headBox(startWorld, m, c)),
-            cardsHandObstacles: [...cardsHandObstacles, ...job.cardsHandObstacles],
+            cardsHandObstacles,
             exactCardsHand: cardsHandObstacles,
             reachObstacles,
             obstacles: job.obstacles,
