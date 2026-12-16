@@ -17,13 +17,17 @@ git remote add origin "$url"; git config remote.origin.promisor true; git config
 git config core.abbrev 9
 git fetch -q --depth 1 --filter=blob:none origin "$commit"
 git sparse-checkout set --no-cone '/*' '!/pipeline/' '!/audio/' '!/references/' '!/kit/' '!/out/' \
-  '/audio/FORMAT.json' '/pipeline/blender/sal/sal.json' '/pipeline/heads/vince/presets.json' '/references/approved/'
+  '/audio/FORMAT.json' '/pipeline/blender/sal/sal.json' '/pipeline/heads/vince/presets.json'
 git checkout -q --detach FETCH_HEAD
 [ "$(git rev-parse HEAD)" = "$commit" ] || { echo "FAIL: HEAD is $(git rev-parse HEAD)"; exit 1; }
+# references/approved/ is NOT checked out (B8710). The approved pictures the startup check reads are extracted from
+# the commit itself (git archive COMMIT:references/approved) into a separate directory under the lane tree's ignored
+# out/work/, and lane.sh names it in VRPOKER_REFERENCE_COPY; tools/lib/facts.mjs checks its manifest and 15 hashes.
+mkdir -p out/work/refs; git archive "$commit:references/approved" | tar -x -C out/work/refs
 # the probes, beside the tree and not in it: the commit drawn from need not hold them (B8697)
 if [ -n "$tools" ]; then
   git fetch -q --depth 1 --filter=blob:none origin "$tools"; out="../$(basename "$dir").tools"
-  mkdir -p "$out"; for f in $(git ls-tree --name-only "$tools" tools/probes/p7lane/); do git show "$tools:$f" > "$out/$(basename "$f")"; done
+  mkdir -p "$out"; git archive "$tools" tools/probes/p7lane | tar -x -C "$out" --strip-components=3
   echo "probes of $tools in $out"
 fi
 npm ci --no-audit --no-fund > /tmp/p7lane-npm.txt 2>&1 || { tail -5 /tmp/p7lane-npm.txt; echo "FAIL: npm ci"; exit 1; }

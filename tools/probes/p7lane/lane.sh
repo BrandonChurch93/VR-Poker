@@ -17,6 +17,10 @@ want=$1; site=$2; control=$3; lane=$4; from=$5; frames=$6
 flags="--view eyes --tier rough --format preview --captions --shipped"
 take=out/work/p7/phase7.take.json
 state() { node -e 'const s=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(eval(process.argv[2]))' "out/work/clips/$1/clip.state.json" "$2"; }
+# the approved pictures: a verified copy outside references/ (B8710); a machine that has its own names it itself
+export VRPOKER_REFERENCE_COPY="${VRPOKER_REFERENCE_COPY:-$PWD/out/work/refs}"
+[ -s "$VRPOKER_REFERENCE_COPY/MANIFEST.sha256" ] || { echo "FAIL: no copy of the approved pictures at $VRPOKER_REFERENCE_COPY"; exit 1; }
+[ ! -e references/approved ] || { echo "FAIL: references/approved is checked out in this lane tree (B8710: it is not to be)"; exit 1; }
 free() { df -m . | tail -1 | awk '{print $4}'; }
 [ $((from % 15)) = 0 ] && [ $((frames % 15)) = 0 ] || { echo "FAIL: FROM_FRAME and FRAMES must be multiples of 15"; exit 2; }
 [ -z "$(git status --porcelain)" ] || { echo "FAIL: the lane's tree has changes"; exit 1; }
@@ -41,4 +45,5 @@ echo "control chunk $c and site $s (commit $k): the ones; $(state p7h1-control '
 [ "$frames" != 0 ] || { echo "QUALIFIES: this machine may draw a lane (FRAMES 0: none drawn)"; exit 0; }
 secs=$(node -e "console.log($frames/30)")
 node tools/clip.mjs --take $take --from $from --seconds $secs $flags --name p7h1-lane$lane --detached
+echo "in this shell first: export VRPOKER_REFERENCE_COPY=$VRPOKER_REFERENCE_COPY"
 echo "then: node tools/clip.mjs --status p7h1-lane$lane      and, finished: bash $(dirname "$0")/lane-report.sh $lane"

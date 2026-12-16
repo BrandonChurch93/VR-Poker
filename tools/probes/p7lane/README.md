@@ -10,16 +10,20 @@ The probes lie BESIDE the lane tree (`DIR.tools/`), not in it: the tree is the e
 that commit need not hold this folder (B8697). COMMIT = the commit drawn from; PROBES = a commit holding this folder.
 
 1. The lane tree.
-   A machine with the repo, in its main tree (nothing in it is changed; node_modules by a link, about 400 MB):
+   A machine with the repo, in its main tree (nothing in it is changed; node_modules by a link, about 330 MB):
    `git fetch origin COMMIT PROBES` then
    `git show PROBES:tools/probes/p7lane/lane-setup.sh > /tmp/lane-setup.sh && bash /tmp/lane-setup.sh COMMIT out/work/p7lane PROBES`
    A machine with no copy of the repo (B8689), with `lane-clone.sh` in hand (one commit, no history: about 310 MB
-   of git, 400 MB of files, 365 MB of node_modules from the commit's own lock file):
+   of git, 330 MB of files, 365 MB of node_modules from the commit's own lock file):
    `bash lane-clone.sh https://github.com/BrandonChurch93/VR-Poker.git COMMIT p7lane PROBES`
 2. In the lane tree (`out/work/p7lane` or `p7lane`); FRAMES 0 only qualifies the machine and draws no lane:
    `bash ../p7lane.tools/lane.sh TAKE_SHA256 SITE_SHA256 CONTROL_SHA256 LANE FROM_FRAME FRAMES`
    It makes the take (about a minute), draws the control chunk (frames 3960 to 3974, about two minutes), compares
    all three hashes and only then sends the lane off detached.
+   references/approved/ is not checked out (B8710): both setups extract the commit's approved pictures with
+   `git archive COMMIT:references/approved` into the lane tree's `out/work/refs/`, and `lane.sh` exports
+   `VRPOKER_REFERENCE_COPY` (its own value wins if a machine has set one). For the two lines below, in a new
+   shell: `export VRPOKER_REFERENCE_COPY=$PWD/out/work/refs`.
 3. `node tools/clip.mjs --status p7h1-laneLANE` says how far it is. A chunk is 15 frames; a finished chunk is never
    drawn twice; the line of step 2 run again carries a stopped lane on.
 4. Finished: `bash ../p7lane.tools/lane-report.sh LANE`, and the file `out/work/clips/p7h1-laneLANE.mp4` with
