@@ -244,6 +244,26 @@ export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName,
   return out;
 };
 
+/**
+ * Stacks a man's hand took out of the game come back to a seat's piles out of that hand (owed.ts: a price the game
+ * gave back): THE SAME THINGS, none made, each to the next place of the seat's piles as a new stack would go
+ * (bringStacks), in his hand (`where` "man") until its way begins.
+ */
+export const bringBackStacks = (things: ThingsSlice, seat: SeatName, from: SeatName, back: readonly Thing[], tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): void => {
+  const hold = holdPointOf(from);
+  back.forEach((t, n) => {
+    const pile = nextPile(things, seat);
+    const spot = pileAt(seat, pile, Number(t.id.slice(t.id.lastIndexOf(".") + 1)) || 0);
+    t.p = [hold[0], hold[1], hold[2]];
+    t.owner = seat;
+    t.where = "man";
+    t.data.spot = "pile";
+    t.data.pile = pile;
+    startPath(t, spot.at, qLying(spot.yaw), tick, clock, { delayTicks: 1 + n * 4, waitsWith: "man", ...(by ? { by: { ...by, nth: n, of: back.length } } : {}) });
+  });
+  if (by) stampTop(back as Thing[]);
+};
+
 /** A roll is broken into stacks: the roll goes to the dealer's hand and out of the game, the stacks come from it. */
 export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers): Thing[] => {
   const rolls = moneyOf(things, seat).filter((t) => t.kind === "roll");

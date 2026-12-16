@@ -64,7 +64,7 @@ import { hyp2, hyp3 } from "./hyp";
 import { kindOf, qLying } from "./kinds";
 import { footprintOf, gapBetween } from "./landing";
 import { SEATS, TABLE } from "./layout";
-import { isPastTheLine, moneyOf, nextPilePlace } from "./money";
+import { bringBackStacks, isPastTheLine, moneyOf, nextPilePlace } from "./money";
 import { halfOf } from "./things";
 
 export const OWED = {
@@ -76,6 +76,36 @@ export const OWED = {
   /** A stack counts as lying under this speed, metres a second. */
   restSpeed: 1e-3,
 } as const;
+
+/**
+ * A PRICE THAT NEEDS THE CHANGE OF A ROLL IS NOT AIMED WHILE THAT CHANGE IS ON ITS WAY (the lead's B8837, Dec 16,
+ * 2026: "hold a new price's aim while the change that covers that price is physically on its way. Only if it
+ * would spend arriving change, only until the pieces land or a bounded cancellation, preserving other spends,
+ * stop/refund, ordinary queue, caps, all amounts and order").
+ * BEFORE: the aim went on whatever lay free the moment the row was written. A price that broke a roll was aimed at
+ * the one or two loose stacks left, his take began on them, and the change that lay a moment later waited for his
+ * next takes (the shop's builder, MEASURED by him, seed 93: an extinguisher out of a broken roll taken in three
+ * touches, 1, 2, 1 stacks, 300 ticks apart).
+ * NOW: the oldest price of a hand has NO AIM (so no take begins) while all of these hold:
+ *   - stacks of a roll's change for the player are on their way (in the dealer's hand or in the air: owner "You",
+ *     move "change_out", `path`);
+ *   - the stacks of his that lie free are fewer than its batch owes: it would spend arriving change;
+ *   - the newest of those breaks is no older than `mostSeconds` (the bound: a roll's change lies within the roll's
+ *     own wait, handsteps.ts ROLL_WAIT_MOST_SECONDS, and its way; past it the aim is as before, whatever is on a way).
+ * A take already begun is not touched; a fine is never held; a price the lying stacks cover is aimed at once; no
+ * row, amount, order or column limit is changed. `mostSeconds` 0: no hold (as it was).
+ */
+export const CHANGE_HOLD: { mostSeconds: number } = { mostSeconds: 12 };
+const heldForChange = (things: ThingsSlice, batch: readonly OwedRow[], tick: number, tickHz: number): boolean => {
+  if (!(CHANGE_HOLD.mostSeconds > 0) || batch[0]?.kind !== "purchase") return false;
+  let newest = -Infinity;
+  for (const t of things.list) {
+    if (!t || t.kind !== "stack" || t.owner !== "You" || t.data.mvKind !== "change_out" || t.data.path !== true) continue;
+    newest = Math.max(newest, typeof t.data.brokeAt === "number" ? t.data.brokeAt : Number(t.data.mvFirst));
+  }
+  if (!(newest > -Infinity) || !(tick - newest < CHANGE_HOLD.mostSeconds * tickHz)) return false;
+  return moneyOf(things, "You").filter(liesFree).length < owes(batch);
+};
 
 const isMan = (v: unknown): v is ManName => v === "Sal" || v === "Vince" || v === "Donnie";
 const STACK_HIGH = kindOf("stack").size[1];
@@ -108,6 +138,86 @@ export const oweOf = (things: ThingsSlice, e: { readonly to: unknown; readonly s
   };
   rows.push(row);
   return row;
+};
+
+/**
+ * THE GAME GAVE A PRICE BACK: NO HAND TAKES IT OFF THE FELT AFTER THAT (the shop's builder, 9:54 AM MT Dec 16,
+ * 2026, MEASURED on his price-before-thing, seed 93: boombox pressed 30, spent 32, the player leaves on 100, the
+ * game gives the 5 stacks back on 101 (`player_left.givenBack`, 200 dollars; game.ts, giveBackHeld: the prices the
+ * shop held for things not yet handed over); the table's row stayed and the dealer's hand still took 5 stacks on
+ * 157: the pile showed 10 where the game counts 15. The lead's B8259: "Preserve gameplay ledger as owner of
+ * amount, only display follows ... Maintain table totals always").
+ * NOW: on the game's `player_left` and `night_ended`, the stacks given back (`givenBack` dollars by the game's
+ * stack value; `night_ended` says the night's whole sum, so what was counted before is not counted again:
+ * `made.owedBack`) are struck from the house's rows, the newest price first (the shop charges one order at a time
+ * and the one not handed over is the last), each row by no more than it still owes. A take of his that is on its
+ * way to its touch takes what its rows still owe then (doTake), or nothing.
+ * STACKS OF A GIVEN-BACK PRICE THAT HIS HAND HAD ALREADY TAKEN COME BACK OUT OF HIS HAND, ONCE (the lead's B8837,
+ * Dec 16, 2026: "physically return already taken cancelled money once, no replacement spend, no stranded debt").
+ * The prices are gone through from the newest (the row's number) down: what a price still owes is struck, what
+ * his hand took for it (the stacks that keep its number, `data.owedRow`) is marked to come back (`owedBackDue`),
+ * until the given-back sum is whole. stepOwedBack, each tick: when none of the marked stacks is still on its way
+ * out by his hand, they come back together, THE SAME THINGS, out of the dealer's hand to the player's piles as
+ * the change of a roll does (money.ts, bringBackStacks; the move "change_out" of his "break a roll", from his
+ * hand: handsteps.ts waits for that action if it is to come in his queue and sends them alone if not). Each keeps
+ * what it was (`owedBackRow`, `owedBackTick`) and is ordinary money of the player's again; it is never marked
+ * twice. No stack is made, no row is written, nothing is spent.
+ * A given-back stack that is neither owed nor found taken is counted in `made.owedBackShort` (none is known).
+ * A fine is never struck and never comes back.
+ */
+export const givenBackOf = (things: ThingsSlice, e: { readonly givenBack?: number }, stackValue: number): { stacks: number; struck: number; back: number; short: number } | null => {
+  const total = typeof e.givenBack === "number" && Number.isFinite(e.givenBack) && stackValue > 0 ? Math.round(e.givenBack / stackValue) : 0;
+  let need = total - Number(things.made.owedBack ?? 0);
+  if (!(need > 0)) return null;
+  const stacks = need;
+  things.made.owedBack = total;
+  const rows = things.owed ?? [];
+  let struck = 0;
+  let back = 0;
+  for (let n = Number(things.made.owed ?? 0); n >= 1 && need > 0; n--) {
+    const row = rows.find((r) => r.n === n);
+    if (row && row.kind !== "purchase") continue;
+    if (row && row.stacks > 0) {
+      const cut = Math.min(row.stacks, need);
+      row.stacks -= cut;
+      need -= cut;
+      struck += cut;
+      if (row.stacks <= 0) {
+        row.aim = null;
+        row.take = null;
+      }
+    }
+    // What his hand took for that price: the last taken first (the lowest of the last column).
+    const took = things.list
+      .filter((t) => t && t.kind === "stack" && t.data.owedKind === "purchase" && t.data.owedRow === n && t.data.spot === "gone" && t.data.owedBackDue !== true)
+      .sort((a, b) => Number(b.data.owedTick) - Number(a.data.owedTick) || Number(b.data.mvNth ?? 0) - Number(a.data.mvNth ?? 0) || (a.id < b.id ? -1 : 1));
+    for (const t of took) {
+      if (!(need > 0)) break;
+      t.data.owedBackDue = true;
+      need--;
+      back++;
+    }
+  }
+  if (rows.some((r) => r.stacks <= 0)) things.owed = rows.filter((r) => r.stacks > 0);
+  if (need > 0) things.made.owedBackShort = Number(things.made.owedBackShort ?? 0) + need;
+  return { stacks, struck, back, short: need };
+};
+
+/** One tick of the stacks that are to come back (givenBackOf): together, once none of them is still on its way out. */
+export const stepOwedBack = (things: ThingsSlice, tick: number, clock: ClockNumbers): Thing[] => {
+  const due = things.list.filter((t) => t && t.kind === "stack" && t.data.owedBackDue === true);
+  if (due.length === 0 || due.some((t) => t.data.path === true || t.where !== "away")) return [];
+  // The first taken comes back first: as they went.
+  due.sort((a, b) => Number(a.data.owedTick) - Number(b.data.owedTick) || Number(a.data.mvNth ?? 0) - Number(b.data.mvNth ?? 0) || (a.id < b.id ? -1 : 1));
+  for (const t of due) {
+    t.data.owedBackRow = t.data.owedRow;
+    t.data.owedBackTick = tick;
+    for (const key of ["owedBackDue", "owedRow", "owedKind", "owedSpent", "owedTick"]) delete t.data[key];
+  }
+  const dealer = config.game.dealer as ManName;
+  bringBackStacks(things, "You", dealer, due, tick, clock, { seat: dealer, kind: "change_out" });
+  for (const t of due) t.data.brokeAt = tick;
+  return due;
 };
 
 /** How many stacks the felt still shows too many of at the player's seat: what is owed and not taken yet. */
@@ -365,7 +475,8 @@ export const stepOwed = (world: World, tick: number, clock: ClockNumbers) => {
       }
       continue;
     }
-    row.aim = aimOf(things, row, batchOf(rows, row));
+    const batch = batchOf(rows, row);
+    row.aim = heldForChange(things, batch, tick, clock.tickHz) ? null : aimOf(things, row, batch);
     if (row.aim && man && TAKE_ACTIONS.includes(man.action) && man.actionSince >= row.since && man.actionSince > row.usedAct) beginTake(things, row, man, tick);
   }
   if (rows.some((r) => r.stacks <= 0)) things.owed = rows.filter((r) => r.stacks > 0);
