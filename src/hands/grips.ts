@@ -2,7 +2,6 @@
 // are authored when their things are built). A grip says: where the thing sits in the hand's frame,
 // how far each finger closes on it, and where the thumb's seat is. The fingers are closed onto the
 // stand-in shape by search, so no finger passes into the thing it holds.
-import { standIn } from "../core/parts";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { add, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, smooth, sub } from "./math";
 import type { ThingShape } from "./port";
@@ -757,6 +756,10 @@ export const PAD_GRIPS: Readonly<Record<string, { core?: string; body: "disc" | 
   // The cutter (the model is the same at both ends and both edges; MEASURED in table_props.rough.glb): by its middle, or
   // a third or two thirds of the way out to a long edge (the pads keep 5 mm of the 30 mm under them).
   cigar_cutter: { core: "cigar cutter", body: "plate", holds: [[0, 0], [0, 1 / 3], [0, 2 / 3]] },
+  // The cigar (the lead's B8045 and his mail of Dec 15, 2026, 11:57 PM MT): between the pad of the thumb and the pad
+  // of the forefinger by two opposite sides of its 18 mm, on its own long line, at its middle or 0.3 of its half
+  // length to either end (the table's box of 18 x 18 x 130 mm).
+  cigar: { core: "cigar", body: "plate", holds: [[0, 0], [0, 0.3], [0, -0.3]] },
   // The opener is held by its handle, and the handle is the model's, not the table's box of 90 x 4 x 30 mm: `boxes` are
   // the model's own outline in the thing's frame (middle and half sizes, metres; MEASURED in table_props.rough.glb and
   // .film.glb, node table.thing.bottle-opener, and held to both by tests/hands.padgrips.test.ts): the handle, 58.2 mm
@@ -812,7 +815,7 @@ export const isPadded = (shape: PadShape): boolean => !shape.flat && (shape.kind
 // nothing on the side across from either.
 // A thing thicker than PAD_PINCH_THICK_M is not held this way: MEASURED by the search, the thumb's skin 9.78 mm in a
 // flare (38 mm thick) and 11.06 mm in a bottle rocket (40 mm) on its way closed; pinchOn holds those.
-// The cigar has a row of its own in the register and is not held this way (its flag is raised by the generic grip).
+// The cigar has a row of its own in the register and a core grip of its own (PAD_GRIPS.cigar): it is not held this way.
 const PAD_PINCH_THICK_M = 0.025;
 const PAD_PINCH_NOT = new Set(["cigar"]);
 /** Is this a thing the generic pinch holds between the pads: not flat, no grip of its own, no thicker than the pads stand apart. */
@@ -1032,6 +1035,7 @@ export const PAD_FOUND: Readonly<Record<string, { half: Vec3; right: PadHold; le
   die: { half: [0.008, 0.008, 0.008], right: [0.6, 0.64, 0, 0, 0], left: [0.6, 0.64, 0, 0, 0] },
   dice: { half: [0.008, 0.008, 0.008], right: [0.6, 0.64, 0, 0, 0], left: [0.6, 0.64, 0, 0, 0] },
   cigar_cutter: { half: [0.03, 0.003, 0.015], right: [0.6, 0.775, 155, 0, 2 / 3], left: [0.6, 0.775, 205, 0, 2 / 3] },
+  cigar: { half: [0.009, 0.009, 0.065], right: [0.6, 0.62, 80, 0, 0], left: [0.6, 0.62, 85, 0, 0] },
   bottle_opener: { half: [0.0291, 0.0043, 0.0082], right: [0.6, 0.73, 180, -0.7, 0], left: [0.6, 0.73, 0, -0.7, 0] },
   lighter: { half: [0.0181, 0.0065, 0.01955], right: [0.6, 0.67, 230, -0.7, 0.5], left: [0.6, 0.67, 130, 0.7, 0.5] },
 };
@@ -1422,14 +1426,8 @@ const generic = new Map<string, Grip>();
  * stack with flatGripOf, above). The lamp's chain is no thing of the table and no grip here holds it: the room
  * reads a pinch near its handle (src/scenes/room/room.ts), so its row has no call here and stays a stand-in.
  */
-const flagCoreGripNotAuthored = (kind: string): void => {
-  switch (kind) {
-    case "cigar":
-      standIn("hands.grip.cigar");
-      break;
-    default:
-      break;
-  }
+const flagCoreGripNotAuthored = (_kind: string): void => {
+  // (none is left: the single card and the cigar have their own grips since Dec 16, 2026: SINGLE_CARD_PINCH and PAD_GRIPS.cigar)
 };
 export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
   const name = gripNameFor(shape);
