@@ -2,7 +2,7 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, Thing, Vec3, World } from "../core/world";
+import type { ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
@@ -19,6 +19,7 @@ import type { BallBack, BallHeld } from "./ballback";
 import type { VinceKept } from "./vincekeeps";
 import { stringJolt, type JoltRow } from "./jolt";
 import { RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
+import { clearMarkHeld, markHeldStep, newMarkHeld, type MarkHeld } from "./markhold";
 import { PRINT_OUT, type PrintOut } from "./printout";
 import type { CigarState, CigarStep } from "./cigar";
 import type { ShowFeed, ShownThing } from "./showrows";
@@ -142,6 +143,7 @@ export interface ShopActionOutcome {
 
 type PlateRow = World["shop"]["full"][number];
 const MEN_MARKED = ["Sal", "Vince", "Donnie"] as const;
+const NO_LINES: readonly SpokenLine[] = [];
 const blankOrder = (): ShopOrder => ({ uid: "", item: "", tick: 0 });
 const blankHeld = (): ShopHeld => ({ uid: "", item: "", stacks: 0 });
 const blankPlate = (): PlateRow => ({ item: "", tick: 0 });
@@ -305,6 +307,9 @@ export class ShopEngine {
   private readonly nowShort: PlateRow[] = [];
   private readonly nowTemper: World["shop"]["temper"] = { Sal: 0, Vince: 0, Donnie: 0 };
   private readonly nowMark: ShopManMarks = { frostUntil: null, sootUntil: null, wetUntil: null };
+  /** The drawn frost and soot of each man, held through his line about it (src/shop/markhold.ts). */
+  private readonly marksHeld: Record<(typeof MEN_MARKED)[number], { frost: MarkHeld; soot: MarkHeld }> = { Sal: { frost: newMarkHeld(), soot: newMarkHeld() }, Vince: { frost: newMarkHeld(), soot: newMarkHeld() }, Donnie: { frost: newMarkHeld(), soot: newMarkHeld() } };
+  private readonly markLinesSaid = new Set<string>();
   private readonly nowHair: ShopHair = { salBald: false, salSidesCut: false, salNewHairCut: false, donnieMulletCut: false, donnieMustacheWhole: false, vinceHairCut: false };
   private readonly nowPrints: ShopPrint[] = [];
   private readonly nowServe: ShopServe = { uid: "", item: "", phase: "taking_payment", since: 0 };
@@ -1111,6 +1116,11 @@ export class ShopEngine {
     this.returnsChanged = true;
     this.printsOut.length = 0;
     this.printsOutChanged = true;
+    for (const man of MEN_MARKED) {
+      clearMarkHeld(this.marksHeld[man].frost);
+      clearMarkHeld(this.marksHeld[man].soot);
+    }
+    this.markLinesSaid.clear();
     this.joltsNow.length = 0;
     this.cigarNow = null;
     this.activities.length = 0;
@@ -1217,6 +1227,11 @@ export class ShopEngine {
     this.returnsChanged = true;
     this.printsOut.length = 0;
     this.printsOutChanged = true;
+    for (const man of MEN_MARKED) {
+      clearMarkHeld(this.marksHeld[man].frost);
+      clearMarkHeld(this.marksHeld[man].soot);
+    }
+    this.markLinesSaid.clear();
     this.joltsNow.length = 0;
     this.cigarNow = null;
     this.activities.length = 0;
@@ -1482,8 +1497,10 @@ export class ShopEngine {
     for (let i = 0; i < MEN_MARKED.length; i++) {
       const man = MEN_MARKED[i];
       const m = this.recovery.men[man];
-      mark.frostUntil = m.frostedUntilTick;
-      mark.sootUntil = m.sootyUntilTick;
+      const held = this.marksHeld[man];
+      const speaking = world.talk?.speaking ?? NO_LINES;
+      mark.frostUntil = markHeldStep(held.frost, "frost", man, m.frostedUntilTick, this.tick, secondsToTicks(this.config.shop.frostThawSeconds, this.config), speaking, this.markLinesSaid);
+      mark.sootUntil = markHeldStep(held.soot, "soot", man, m.sootyUntilTick, this.tick, secondsToTicks(this.config.shop.sootFadeSeconds, this.config), speaking, this.markLinesSaid);
       mark.wetUntil = m.wetUntilTick;
       shop.marks[man] = keptRecord(mark, shop.marks[man]);
     }
