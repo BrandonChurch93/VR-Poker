@@ -189,7 +189,7 @@ describe("B5.01 (Sal, B5.m01): the player pushes more than the round allows", ()
       const slide = o.sal.find((s) => s.action === "slide stacks back");
       console.log(`MEASURED stacks, seed ${seed}: Sal: ${o.sal.slice(0, 4).map((s) => `+${s.since - o.tick} ${s.action}${s.args.length ? ` [${s.args}]` : ""} (${s.until - s.since} ticks)`).join(", ")}`);
       expect(slide, `seed ${seed}: the action`).toBeDefined();
-      expect(slide!.args, `seed ${seed}`).toEqual(["You"]);
+      expect(slide!.args, `seed ${seed}`).toEqual(["You", "extra"]);
       expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeGreaterThanOrEqual(0);
       expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeLessThanOrEqual(K);
     }
@@ -222,7 +222,7 @@ describe("B5.01 (Sal, B5.m01): the player pushes more than the round allows", ()
       for (const s of rest) expect(s.pastLine, `seed ${seed} ${s.id}: past the line ${REST_BY} ticks after`).toBe(false);
       const slide = o.sal.find((s) => s.action === "slide stacks back");
       expect(slide, `seed ${seed}: Sal's action`).toBeDefined();
-      expect(slide!.args, `seed ${seed}`).toEqual(["You"]);
+      expect(slide!.args, `seed ${seed}`).toEqual(["You", "extra"]);
       expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeGreaterThanOrEqual(0);
       expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeLessThanOrEqual(K);
       // After the draw the line is not B5.01 (its moment is before the draw).
@@ -243,5 +243,6 @@ describe("B5.01 (Sal, B5.m01): the player pushes more than the round allows", ()
     expect(read).toBeGreaterThan(0);
   });
 
-  test.todo("B5.01: Sal's own clip sal.act.B5.01.1 (28 steps, in his body file) is started by nothing; his hand goes by the made keys of \"slide stacks back\" (pot to the player's pile), not from where the extra lies");
+  // His right hand on the extra the player pushed too many is tests/men.salslideback.test.ts (./slideback.ts).
+  test.todo("B5.01: Sal's own clip sal.act.B5.01.1 (28 steps, in his body file) is started by nothing; on the extra his right hand is laid from where the stacks lie, his left still goes by the made keys of \"slide stacks back\"; the pot's return to the player's pile goes by those keys alone");
 });

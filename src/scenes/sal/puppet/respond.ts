@@ -121,7 +121,9 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
     // The player pushed more than the round allows (B5.m01, "he slides the extra back"): the game says it on his move
     // (`stacksSlidBack`), never as `stacks_returned`, and the table sends the extra from the pot to his pile under the
     // dealer's name on that tick. The dealer's hand goes with it, when no action of the game holds him (B8152).
-    if (e.seat === "You" && e.stacksSlidBack > 0 && me === dealer(c)) return [{ action: "slide stacks back", args: [e.seat], look: "You" }];
+    // The second arg names it the extra (not the pot's return of `stacks_returned`): the table writes the args on
+    // the things' stamps, and his hand's plan for it reads them there (built/slideback.ts; the lead's B8305).
+    if (e.seat === "You" && e.stacksSlidBack > 0 && me === dealer(c)) return [{ action: "slide stacks back", args: [e.seat, "extra"], look: "You" }];
     return lookAt(e.move === "check" || e.move === "fold" ? e.seat : "pot");
   },
   move_refused: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "wave it back", look: "You" }] : lookAt("You")),

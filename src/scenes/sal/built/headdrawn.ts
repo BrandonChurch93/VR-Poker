@@ -63,6 +63,7 @@ import {
 } from "./plan";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
 import { MAX_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
+import { slideBackIn, slideBackLeanAt, type SlidingMan } from "./slideback";
 import {
   TAKE_OFF_TICKS,
   takeOffLeanAt,
@@ -325,12 +326,18 @@ const leanAndYawOf = (
   const man: ServingMan = world.men.Sal;
   // B3291 (2): with no take-off named, the one his reach runs back from, as the drawer's tracker holds it.
   const takeOff = world.shop?.takeOff ?? takeOffRunBackOf(seen, tick);
-  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
-    return NO_LEAN;
   const safeTick = Number.isFinite(tick)
     ? Math.max(-1_000_000, Math.min(1_000_000_000, tick))
     : 0;
   const things = world.things?.list as readonly Thing[] | undefined;
+  // The extra he slides back (./slideback.ts, B5.01), as the drawer lays it: where no serve and no take-off
+  // leans him, the lean his hand's way to the stacks asks. From the things' stamps and the tick alone.
+  const slideLean = (): { lean: number; yaw: number } => {
+    const back = slideBackIn(things, safeTick);
+    if (!back) return NO_LEAN;
+    const lean = slideBackLeanAt(back, safeTick, shoulders(), headSteps.palmReachM, world.men.Sal as unknown as SlidingMan);
+    return lean > 0 ? { lean: Math.min(MAX_LEAN_RAD, lean), yaw: 0 } : NO_LEAN;
+  };
   let made: { L: Vec3; R: Vec3 } | undefined;
   const shoulders = (): { L: Vec3; R: Vec3 } => {
     if (made) return made;
@@ -349,6 +356,8 @@ const leanAndYawOf = (
     };
     return made;
   };
+  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
+    return slideLean();
   const served = serveLeanAt(
     man,
     world.shop?.serve ?? null,
@@ -378,6 +387,7 @@ const leanAndYawOf = (
       };
     }
   }
+  if (!served?.plan && !(leanRad > 0)) return slideLean();
   return { lean: Math.max(0, Math.min(MAX_LEAN_RAD, leanRad)), yaw: 0 };
 };
 

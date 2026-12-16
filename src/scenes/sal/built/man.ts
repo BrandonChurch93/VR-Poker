@@ -29,6 +29,7 @@ import puffSteps from "./puff.json";
 import { actFor, drawnStepOf, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
+import { slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
@@ -513,6 +514,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const wristGuard = makeWristGuard(options.body);
   const serveRig = makeServeRig(root, body);
   const takeOffTracker = makeTakeOffTracker();
+  // The collarbones, for the slide back's arm (./slideback.ts): the serve's rig sets both to rest when it is
+  // asked, and the hand that does not slide keeps what his performance gave it.
+  const slideCollar = { L: root.getObjectByName("shoulder_L") ?? null, R: root.getObjectByName("shoulder_R") ?? null };
+  const _slideCollarQ = new THREE.Quaternion();
+  const _slideCollarQ2 = new THREE.Quaternion();
   const restHoldV = new THREE.Vector3();
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
@@ -2115,6 +2121,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // before `faceAt` so his head/eyes track from the leaned torso.
     let servePlan: ServePlan | null = null;
     let isTakeOffPlan = false;
+    // True where the plan is his hand's for the extra he slides back (./slideback.ts): laid by the serve's rig as a take-off's is.
+    let isSlidePlan = false;
+    let slideMend = 0;
     // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
     let takeYaw = 0;
     if (!play) {
@@ -2151,6 +2160,28 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
       }
       if (isTakeOffPlan && servePlan) takeYaw = takeOffTrunkYawRad(Math.min(leanRad, MAX_LEAN_RAD), servePlan.side);
+      // 1b'. The extra he slides back (./slideback.ts, B5.01): where no serve and no take-off has him, his hand
+      // goes to the stacks the table sends back under his name. From the stamps and the tick alone.
+      if (!servePlan && leanRad <= 0) {
+        const back = slideBackIn(worldThings, safeTick);
+        if (back) {
+          body.holds.L.getWorldPosition(restHoldV);
+          const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
+          body.holds.R.getWorldPosition(restHoldV);
+          const holdR: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
+          // The rig sets both collarbones to rest to measure; they are given back as they stood.
+          const cL = slideCollar.L, cR = slideCollar.R;
+          if (cL) _slideCollarQ.copy(cL.quaternion);
+          if (cR) _slideCollarQ2.copy(cR.quaternion);
+          const restShoulders = serveRig.measureRestShoulders();
+          if (cL) cL.quaternion.copy(_slideCollarQ);
+          if (cR) cR.quaternion.copy(_slideCollarQ2);
+          leanRad = slideBackLeanAt(back, safeTick, restShoulders, serveRig.palmReachM, s);
+          servePlan = slideBackPlanAt(back, safeTick, { L: holdL, R: holdR }, leanRad, s);
+          isSlidePlan = servePlan !== null;
+          slideMend = isSlidePlan ? slideBackMendAt(back, safeTick, s) : 0;
+        }
+      }
       if (leanRad > 0) serveRig.applyLean(leanRad);
     }
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
@@ -2510,15 +2541,36 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       applyFace(head, stepFace);
     }
     if (servePlan) {
+      // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
+      // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
+      const otherCollar = isSlidePlan ? slideCollar[servePlan.side === "L" ? "R" : "L"] : null;
+      if (otherCollar) _slideCollarQ.copy(otherCollar.quaternion);
       serveRig.applyArm(servePlan, () => wristGuard.apply());
+      // The slide back has no grip, so the rig solves the hold once and the wrist's guard then turns the hand
+      // (MEASURED, seed 1: the hold stood 54 mm off its target). Asked again with the target moved by what
+      // the hold missed, twice: from the plan and the pose of this tick alone. Only while the arm's weight is
+      // whole (the rig asked twice at a part weight goes further each time), and by the plan's own share of
+      // the mend (`slideBackMendAt`), which is none where the weight becomes whole: no step of its own
+      // (MEASURED when it began whole: a step of 71 mm in a tick).
+      if (isSlidePlan && slideMend > 0 && servePlan.armWeight >= 1) {
+        const want = servePlan.target;
+        let aim: [number, number, number] = [want[0], want[1], want[2]];
+        for (let pass = 0; pass < 2; pass++) {
+          root.updateMatrixWorld(true);
+          body.holds[servePlan.side].getWorldPosition(restHoldV);
+          aim = [aim[0] + (want[0] - restHoldV.x) * slideMend, aim[1] + (want[1] - restHoldV.y) * slideMend, aim[2] + (want[2] - restHoldV.z) * slideMend];
+          serveRig.applyArm({ ...servePlan, target: aim }, () => wristGuard.apply());
+        }
+      }
+      if (otherCollar) otherCollar.quaternion.copy(_slideCollarQ);
       // Keep the resting non-serving hand above the felt/rail as the spine leans forward,
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
       liftBlendClearance(offSide, 0, 0, 1, true);
-      if (!isTakeOffPlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
+      if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
         liftBlendClearance(servePlan.side, 0, 0, 1, true);
       }
-      order.push("serve");
+      order.push(isSlidePlan ? "slide" : "serve");
     }
     root.updateMatrixWorld(true);
     // Refine eye vergence to the post-applyBody eye-to-target 3D distance so Sal's two gaze lines
