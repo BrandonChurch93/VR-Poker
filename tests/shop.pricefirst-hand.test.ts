@@ -9,7 +9,7 @@
 // his touch on 4356: the thing lay 186 ticks before the money left the felt. Three rules made it so: the table
 // gave a held order's price no aim (src/scenes/table/owed.ts, trackOrders), the dealer takes no price in a serve,
 // and the shop's reach began on the debit's own tick.
-// NOW the paid order stays `taking_payment`, in `held`, in neither `orders` nor `serve`, until his hand has taken
+// NOW the paid order stays `taking_payment`, in `held` and in `orders` (B9321: the plate), in no `serve`, until his hand has taken
 // the stacks and his take (or his break of a roll) is at its own end; then it begins as any order.
 //
 // What these rows hold, by ticks only (seconds are printed, never asked):
@@ -93,7 +93,7 @@ const readNight = (presses: readonly (readonly [number, string])[], ticks: numbe
       if (b.reach === null && t > b.debit) {
         const held = (w.shop.held ?? []).some((o) => o.uid === b.uid);
         const inLine = (w.shop.orders ?? []).some((o) => o.uid === b.uid);
-        if (!held || inLine || w.shop.serve?.uid === b.uid) b.notHeld.push(t);
+        if (!held || !inLine || w.shop.serve?.uid === b.uid) b.notHeld.push(t);
       }
       if (b.reach !== null && b.lies === null && inTake) b.handElsewhere.push(t);
     }
@@ -115,7 +115,7 @@ const paidBeforeReach = (b: Bought): void => {
   expect(lastTouch!.tick, `${b.what}: the money left the felt before the reach began: ${sayOf(b)}`).toBeLessThan(b.reach!);
   expect(b.slide, `${b.what}: it slid`).not.toBeNull();
   expect(b.lies, `${b.what}: it is the player's`).not.toBeNull();
-  expect(b.notHeld, `${b.what}: from the debit to the reach it is held, in neither orders nor serve`).toEqual([]);
+  expect(b.notHeld, `${b.what}: from the debit to the reach it is held and an order still (the plate's ORDERED), in no serve`).toEqual([]);
   expect(b.handElsewhere, `${b.what}: no tick of the reach or the slide has his body in a take or a break`).toEqual([]);
 };
 
