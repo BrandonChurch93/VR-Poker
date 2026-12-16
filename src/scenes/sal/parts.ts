@@ -66,6 +66,8 @@ export const SAL_FLAGGED: readonly string[] = [
   "slide stacks back",
   "take stacks back",
   "lean in",
+  "turn to the player",
+  "turn to a man",
   "puff his cigar",
   "square the deck",
   "shoot his cuffs",
