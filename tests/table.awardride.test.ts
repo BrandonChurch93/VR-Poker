@@ -62,7 +62,7 @@ import type { Thing, Vec3, World } from "../src/core/world";
 import { config } from "../src/core/config";
 import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
-import { STEPS } from "../src/scenes/table/handsteps";
+import { STEPS, waitingForHisAction } from "../src/scenes/table/handsteps";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
@@ -275,7 +275,11 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             if (b.mm > r.rideBoneMm) { r.rideBoneMm = b.mm; r.rideBoneTick = shown; }
           }
         }
-        const lies = t.where === "table" && t.data.path !== true && tick > r.sent + 1;
+        // A stack whose man's action is not written yet is drawn standing where it lay (onmove.ts, `waits`), whatever
+        // the world has done with it: it is not at rest. (MEASURED, seed 26 with the men's 648b13d4ff: the second
+        // return's stack waits 55 ticks for its own gesture; the world has it in his pile at +36; this reading took
+        // that for its rest and judged it with no hand's steps. The reading's miss, mended here.)
+        const lies = t.where === "table" && t.data.path !== true && tick > r.sent + 1 && waitingForHisAction(t) === null;
         if (lies && (!sm || sm.alone || (shown > sm.steps.touch && (!d || d.part === "landed")))) { r.rest = shown; r.restOwner = String(t.owner); r.restSpot = String(moneySpotOf(t)); if (r.kind === "take_back") { r.after = countsNow; r.wholeOk = (r.wholeOk ?? true) && wholeNow; } }
       }
       // On the tick a stack is first drawn off the place it lay: what is drawn lying right over that place.
