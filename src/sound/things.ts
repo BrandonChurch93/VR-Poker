@@ -572,6 +572,12 @@ export const ACTIVITY_SOUNDS: readonly ActivitySound[] = [
   { cue: "shop.slide", id: "shop.slide" },
   { cue: "lighter.open", id: "lighter.open" },
   { cue: "lighter.miss", id: "lighter.miss" },
+  // A man's hand takes what the player owes out of the player's pile (the table's src/scenes/table/owed.ts; the lead's
+  // B8272): one row a take, on the tick the stacks leave the pile, at where the top one lay; a fine to a man, or the
+  // house's price to the dealer. The list: "a stack picked up, counted or riffled with a thumb". No row, no sound: a
+  // take that comes to nothing is silent. The landing in his pile is the table's own money landing.
+  { cue: "money.fine", id: "money.handle" },
+  { cue: "money.price", id: "money.handle" },
 ];
 
 /**

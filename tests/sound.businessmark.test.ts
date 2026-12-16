@@ -94,7 +94,7 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     const FOUR: MarkSound[] = [
       { action: "top up", mark: "grab", id: "money.jacket" },
       { action: "take the keys", mark: "grab", id: "keys.handle" },
-      { action: "take the money", mark: "grab", id: "money.handle" },
+      { action: "take the money", mark: "grab", id: "money.handle", unlessOwedKept: true },
       { action: "puff his cigar", mark: "knock", id: "cigar.ash" },
     ];
     expect(MARK_SOUNDS.slice(1, 5)).toEqual(FOUR);
