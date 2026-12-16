@@ -33,6 +33,7 @@ import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
+import { stepBeers } from "./beer";
 import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
@@ -49,6 +50,7 @@ export * from "./drinks";
 export * from "./landing";
 export * from "./bought";
 export * from "./letgo";
+export * from "./beer";
 export * from "./ahead";
 export * from "./takeoff";
 export * from "./dice";
@@ -452,6 +454,7 @@ export const system: System = {
     stepDice(things, safeTick);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
+    stepBeers(world, safeTick, clock);
     // Money that landed on the felt on this tick sounds, once a landing (moneydrop.ts; B3282, B3724 (3)).
     soundMoneyLanded(world, ctx);
 

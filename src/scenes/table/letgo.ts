@@ -145,8 +145,12 @@ export const AHEAD_IN_AIR = { on: true };
 
 const KINDS_LET_GO: ReadonlySet<string> = new Set(["roll", "keys", "house_card", "ranking_card", "glass"]);
 /** The things of B1295 (3): the roll, the keys, the two cards of words, and the player's own glass. */
-/** A glass let go this fast or faster is thrown, metres a second (B8064). The hand's put-down is slower; the let-go's own cap is SIM.letGoSpeed, 3.3. */
-export const GLASS_THROW = { mps: 2 } as const;
+/**
+ * A glass let go this fast or faster is thrown, metres a second (B8064). The speed is the hand's mean over its
+ * last HAND.throwTicks ticks. The lead's bar of let-goes (tests/table.letgo) reads a hand at 2.6 m/s as a
+ * let-go, and that stands; the scripted hand's toss is 1.15 to 1.3 m/s.
+ */
+export const GLASS_THROW = { mps: 3 } as const;
 export const isLetGoThing = (t: Thing): boolean => Boolean(t && KINDS_LET_GO.has(t.kind) && (t.kind !== "glass" || t.owner === "You"));
 
 export type Home = { at: Flat; q: Quat } | null;

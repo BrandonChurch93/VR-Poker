@@ -51,6 +51,16 @@ const hold = (n: Night, id: string, at: Vec3, q: Quat): void => {
   n.world.hands.right.pinch = 1;
   n.world.hands.right.holds = id;
 };
+/**
+ * RESTATED Dec 15, 2026 (the lead's B8053, batch 4: "beer.pop via held bottle, cap and opener"): a bought beer
+ * now comes with its cap on (`data.sealed` true, bought.ts) and a sealed beer loses nothing (glass.ts,
+ * stepLiquids). The pour and spill rows below read the beer with its cap OFF, as the opener leaves it
+ * (tests/table.beercap.test.ts reads the pop itself and a sealed beer leant over).
+ */
+const capOff = (beer: Thing): void => {
+  expect(beer.data.sealed, "the bought beer comes sealed").toBe(true);
+  beer.data.sealed = false;
+};
 const spillsOf = (n: Night, id: string) => n.rows.filter((h) => h.what === "spill" && h.id === id);
 
 describe("a bought beer holds beer (B2817, 5)", () => {
@@ -72,6 +82,7 @@ describe("a bought beer holds beer (B2817, 5)", () => {
     const n = night();
     n.step(2);
     const beer = n.buy("bought.1", "beer");
+    capOff(beer);
     const at: Vec3 = [0.1, 1.0, 0.45];
     hold(n, beer.id, at, lean(0));
     n.step(20);
@@ -103,6 +114,7 @@ describe("a bought beer holds beer (B2817, 5)", () => {
     const n = night();
     n.step(2);
     const beer = n.buy("bought.1", "beer");
+    capOff(beer);
     const full = Number(beer.data.fill);
     tipOver(n.world.things, beer);
     n.rows.push(...n.world.things.happened);

@@ -334,6 +334,8 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
     const step = memberStep(item, n, landing.yaw);
     const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, stepX: step[0], stepZ: step[1] };
     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
+    // A beer comes with its cap on (beer.ts; the pours pass a sealed one over).
+    if (row.kind === "beer_bottle") data.sealed = true;
     if (landing.on === "felt") {
       // Sal's hand on that side of him carries it: his left to the player's right, his right to the player's left.
       const t = makeThing(things, row.kind, [start[0] + step[0], start[1], start[2] + step[1]], { id, q, owner: "You", where: "air", data });
@@ -609,6 +611,7 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
         const at: Vec3 = each ? [each[n][0], each[n][1], each[n][2]] : [r.p[0] + step[0], r.p[1], r.p[2] + step[1]];
         const data: Thing["data"] = { bought: r.uid, item: r.item, orderN: n, orderOf: ids.length, stepX: at[0] - midX, stepZ: at[2] - midZ };
         if (sold.kind in SERVE.fill) data.fill = SERVE.fill[sold.kind];
+        if (sold.kind === "beer_bottle") data.sealed = true;
         makeThing(things, sold.kind, at, { id: ids[n], q, owner: "You", where: "table", data });
       }
     }
