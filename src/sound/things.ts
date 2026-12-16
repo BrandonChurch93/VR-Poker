@@ -78,7 +78,9 @@ export interface ThingSound {
 const TOPS = ["felt", "rail", "side table", "crate"] as const;
 const WOOD = ["rail", "side table", "crate"] as const;
 /** The small metal things of the table (the list's own words: "the lighter, or another small metal thing"). */
-const SMALL_METAL = ["lighter", "cigar_cutter", "bottle_opener"] as const;
+// A beer's cap (src/scenes/table/beer.ts makes one where the opener takes it off; three more lie by the case) is
+// "another small metal thing" by the list's own words: where it comes down it sounds as the opener does.
+const SMALL_METAL = ["lighter", "cigar_cutter", "bottle_opener", "cap"] as const;
 /** The things heavy enough to shift the bottles of the beer case when they meet it (a peanut, a die, a card, a bill are not). */
 const HEAVY = ["glass", "whiskey_bottle", "beer_bottle", "ashtray", "cigar_box", "peanut_bowl", "keys", "camera", "boombox"] as const;
 
@@ -169,6 +171,10 @@ export const soundsOfThings = (world: Readonly<World>, tickHz: number, table: re
     const thing = thingOf(list, h.id);
     if (!thing) continue;
     const met = thingOf(list, h.on);
+    // What is left of a thing the table broke (`data.broken`, src/scenes/table/things.ts; whole again when it comes
+    // back) is not a tumbler or a bottle that lands or is set down: the list holds no take of broken glass moving, so
+    // it is silent, and so is a thing that meets it.
+    if (thing.data?.broken === true || met?.data?.broken === true) continue;
     for (const row of table) {
       if (row.what !== h.what) continue;
       if (row.onKinds) {
@@ -350,8 +356,10 @@ export const pouringNow = (world: Readonly<World>): Thing | null => {
  * Called once a tick by the sound system, after the things have stepped. "While the player holds the bottle
  * tipped": the stream's loop from the first tick the table says a bottle in his hand lost drink until
  * POUR.holdSeconds after the last such tick; then the stop row, and "the pour stops" (pour.end) from the same
- * bottle. The air going back into the bottle and a glass run over are the table's actions (pour.glug,
- * pour.overflow: stepActivities below); pour.short has no cue of the table and stays in the plan.
+ * bottle. The air going back into the bottle, a glass run over and a short pour are the table's actions (pour.glug,
+ * pour.overflow, pour.short: stepActivities below). A short pour is its own end: on the tick the table says it, a
+ * stream that no longer runs is stopped with no pour.end (the sound builder's call, Dec 15, 2026; the lead may rule
+ * otherwise). A stream that still runs then (it misses the glass) goes on and ends as any other.
  */
 export const stepPour = (world: World, ctx: Ctx): void => {
   const log = world.sound.events;
@@ -364,6 +372,10 @@ export const stepPour = (world: World, ctx: Ctx): void => {
   }
   if (!isSounding(world, POUR_KEY)) return;
   const last = pouredLast.get(log);
+  // The table says a short pour on this tick: the stream stops, and "a short pour" (pour.short, by stepActivities) is
+  // its end; no pour.end beside it, so that one pour does not end twice.
+  const rows = world.things?.happened as readonly unknown[] | undefined;
+  if (Array.isArray(rows) && rows.some((h) => cueOf(h) === "pour.short")) return void quiet(world, ctx, POUR_KEY, POUR.fadeSeconds);
   if (last && world.tick - last.tick < Math.round(POUR.holdSeconds * ctx.clock.tickHz)) return;
   quiet(world, ctx, POUR_KEY, POUR.fadeSeconds);
   sounding(world, ctx, { id: "pour.end", source: last?.source ?? "seat:You" });
@@ -503,6 +515,9 @@ export const ACTIVITY_SOUNDS: readonly ActivitySound[] = [
   { cue: "cigar.cut", id: "cigar.cut" },
   { cue: "cigar.light", id: "cigar.light" },
   { cue: "peanut.crack", id: "peanut.crack" },
+  // A short pour (src/scenes/table/pour.ts; the lead's B8124): the take is the pour's own end, so stepPour stops the
+  // stream on that tick and writes no pour.end.
+  { cue: "pour.short", id: "pour.short" },
   { cue: "chair.scrape", id: "chair.scrape" },
   { cue: "lighter.open", id: "lighter.open" },
   { cue: "lighter.miss", id: "lighter.miss" },
