@@ -1440,6 +1440,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           lineSince: m.lineSince - shift,
           lineUntil: m.lineUntil - shift,
           startledAt: m.startledAt == null ? m.startledAt : m.startledAt - shift,
+          ...(m.startledBefore ? { startledBefore: m.startledBefore.map((t) => t - shift) } : {}),
         };
   // The clips a laugh of his plays: the puppet's laughs and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
   const LAUGH_CLIPS = "sal.action.laugh.";

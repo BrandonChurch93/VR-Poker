@@ -571,6 +571,12 @@ export interface ManState {
   // ---- asked by the face player (src/faces/CONTRACT.md, section 10, point 6), Dec 2, 2026. Both optional. ----
   /** The tick he was last startled on: a thrown or dropped thing hit him. Null until it happens. The face player blinks on it. */
   startledAt?: number | null;
+  /**
+   * The ticks of the hits before that one that are no older than the gasp is long, each once, oldest first, at
+   * most `HITS_KEPT_MOST` (src/faces/hit-window.ts; the lead's B8602 and B8611). Written by the men's step on a
+   * hit, pruned there, never between hits. Absent until he is hit again inside that time, and after a night's start.
+   */
+  startledBefore?: number[];
   /** The line he said last (a row of script/lines.json), kept after it ends or is cut. Null until he has said one. */
   lastLineId?: string | null;
   /**

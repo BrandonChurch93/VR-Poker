@@ -23,7 +23,9 @@
 //   4. F1.42 HIT AGAIN IN THE GASP (the lead's B8567 and B8588): by the table's own last hit of each thing the
 //      gasp he is in plays on and the new one comes in under it: on the men's own step with the table's rows
 //      written by hand, and on a night by the hands (two dice and a lighter thrown at him, three real hits).
-//      The miss that stays is barred as it is: one thing that hits him twice inside 72 ticks begins again.
+//      One thing that hits him twice, or hits him and then the table, is kept by the men's step (the lead's
+//      B8602 and B8611, `startledBefore`: a list, pruned on a hit, bounded, gone at a night's start, read by
+//      no body). The miss that stays is printed: more hits on different ticks than the list keeps.
 //   5. F1.17 (the lead's B8570 and B8576): Vince's nose on his silent reaction ("lean back", "pleased") and on
 //      nothing else; counted on the nights beside the story row D2.r04; cut by another action it is gone on
 //      that tick and the drop is printed (a cut made by hand at 16, 20 and 24 ticks, and every cut of the nights).
@@ -36,6 +38,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type ManState, type World } from "../src/core/world";
 import { SILENT_REACTION } from "../src/faces/silent-reaction";
+import { HIT_WINDOW_SECONDS, HITS_KEPT_MOST } from "../src/faces/hit-window";
 import { ACT_SECONDS, BAD_BEAT_KINDS, FACE_ACTS, PUFF_ACTION, SLOW_PUFF_VARIANT, aboveTheMouth, actFileOf, faceActAt, faceActsAt, firstRowSince, forgetActFiles, giveActFile, hitsKnown } from "../src/faces/acts";
 import { faceAt } from "../src/faces/face";
 import { liveOf } from "../src/faces/live";
@@ -775,17 +778,19 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
     return { least, most: mostV };
   };
 
-  it("F1.42 hit again in the gasp, on the men's own step with the table's rows by hand: the first gasp plays on, the next comes in under it, nothing adds up, it ends 72 ticks after the last hit; one thing that hits twice begins again (the miss that stays)", () => {
+  it("F1.42 hit again in the gasp, on the men's own step with the table's rows by hand: the first gasp plays on, the next comes in under it, nothing adds up, it ends 72 ticks after the last hit; one thing that hits him again, or hits him and then the table, plays on too (his earlier hits are kept, a bounded list); more hits than are kept is the miss that stays", () => {
     const H1 = 40;
     const H2 = H1 + 24;
     const H3 = H2 + 40;
     const END = H3 + ACT_TICKS;
     // The table's own writing (src/scenes/table/things.ts, sayImpact): one row of `happened` on the tick, and the thing keeps its last hit.
-    const run = (hits: { tick: number; id: string; on: ManName }[]) => {
+    const run = (hits: { tick: number; id: string; on: ManName }[], strip = false) => {
       const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers(config) };
       const world = emptyWorld(config, config.seed);
       const systems = menSystems();
       for (const s of systems) s.init(world, ctx);
+      const rows: string[] = [];
+      let longest = 0;
       const seen: Record<number, { acts: number[]; wide: number; mouth: string[]; same: boolean; frame: number | undefined }> = {};
       for (let tick = 0; tick < END + 8; tick++) {
         const now = hits.filter((h) => h.tick === tick);
@@ -798,11 +803,16 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
         }
         for (const s of systems) s.step(world, stillInputs(tick, config), tick, ctx);
         world.tick = tick + 1;
+        longest = Math.max(longest, world.men.Donnie.startledBefore?.length ?? 0);
+        // With the list taken away after every step (`strip`), all else the men's step writes must be the same.
+        if (strip) delete world.men.Donnie.startledBefore;
+        rows.push(JSON.stringify([MEN.map((m) => ({ ...world.men[m], startledBefore: undefined })), world.sound.events.length, world.talk.started, world.talk.speaking]));
+        if (strip) continue;
         const f = face(world, "Donnie", tick);
         const none = faceWithNoAct(world, "Donnie", tick);
         seen[tick] = { acts: faceActsAt(world, "Donnie", tick, config).map((x) => x.since), wide: (f.shapes.eyeWideLeft ?? 0) - (none.shapes.eyeWideLeft ?? 0), mouth: mouthDiff(f, none, "Donnie"), same: rest(f) === rest(none), frame: f.act?.frame };
       }
-      return { seen, world };
+      return { seen, world, rows, longest, again: () => { for (const x of systems) x.init(world, ctx); return world; } };
     };
     const file = wideOfFile();
     const bound = fileNumbers("F1.42").bound;
@@ -864,13 +874,66 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
     expect(hitsKnown(world, "Donnie", H1 + ACT_TICKS, ACT_TICKS)).toEqual([H2, H3]);
     expect(hitsKnown(world, "Sal", H3, ACT_TICKS)).toEqual([H2 + 2]);
     expect(hitsKnown(world, "Donnie", END, ACT_TICKS)).toEqual([]);
-    // THE MISS THAT STAYS: one and the same thing hits him at 40 and at 64. The table keeps its last hit alone.
+    // ONE AND THE SAME THING hits him at 40 and at 64 (the lead's B8602): the table keeps its last hit alone, the
+    // men's step keeps the hit before his last (`startledBefore`), and the gasp he is in plays on.
     const twice = run([{ tick: H1, id: "die:a", on: "Donnie" }, { tick: H2, id: "die:a", on: "Donnie" }]);
+    expect(twice.world.men.Donnie.startledAt).toBe(H2);
+    expect(twice.world.men.Donnie.startledBefore).toEqual([H1]);
     expect(twice.seen[H2 - 1]!.acts).toEqual([H1]);
-    expect(twice.seen[H2]!.acts).toEqual([H2]);
-    expect(twice.seen[H2 - 1]!.wide).toBeGreaterThan(file.least - 1e-9);
-    expect(twice.seen[H2]!.wide).toBe(0);
-    console.log(`[unvoiced] MEASURED F1.42 hit again (men's step, three things at ${H1}, ${H2}, ${H3}): eye wide added ${seen[H2 - 1]!.wide.toFixed(4)} at ${H2 - 1}, ${seen[H2]!.wide.toFixed(4)} at ${H2}, ${seen[H3 - 1]!.wide.toFixed(4)} at ${H3 - 1}, ${seen[H3]!.wide.toFixed(4)} at ${H3}; least ${least.toFixed(4)} on ${H1 + EASE}..${END - EASE} (the file's least ${file.least.toFixed(4)}), most ${mostWide.toFixed(4)} (the file's most ${file.most.toFixed(4)}), largest one-tick step ${step.toFixed(4)} under ${bound.toFixed(4)}; last act tick ${END - 1}, nothing at ${END}. MISS: one thing twice (${H1}, ${H2}): ${twice.seen[H2 - 1]!.wide.toFixed(4)} at ${H2 - 1} to ${twice.seen[H2]!.wide.toFixed(4)} at ${H2}`);
+    expect(twice.seen[H2]!.acts).toEqual([H1, H2]);
+    expect(twice.seen[H2]!.wide).toBeGreaterThanOrEqual(file.least - 1e-9);
+    expect(Math.abs(twice.seen[H2]!.wide - twice.seen[H2 - 1]!.wide)).toBeLessThanOrEqual(bound + 1e-9);
+    expect(twice.seen[H2 + ACT_TICKS - 1]!.acts).toEqual([H2]);
+    expect(twice.seen[H2 + ACT_TICKS]!.wide).toBe(0);
+    // A THING THAT HIT HIM AND THEN THE TABLE (its own last hit is the table's from then on), and another thing after.
+    const bounced = run([{ tick: H1, id: "die:a", on: "Donnie" }, { tick: H1 + 6, id: "die:a", on: "table" as ManName }, { tick: H2, id: "die:b", on: "Donnie" }]);
+    expect(bounced.seen[H2 - 1]!.acts).toEqual([H1]);
+    expect(bounced.seen[H2]!.acts).toEqual([H1, H2]);
+    expect(bounced.seen[H2]!.wide).toBeGreaterThanOrEqual(file.least - 1e-9);
+    // One hit alone writes no second field: the state of a night with no second hit is as it was.
+    const once = run([{ tick: H1, id: "die:a", on: "Donnie" }]);
+    expect("startledBefore" in once.world.men.Donnie).toBe(false);
+    expect("startledBefore" in once.world.men.Sal).toBe(false);
+    // ONE AND THE SAME THING THREE TIMES (40, 52, 64), and another thing on the tick of the second (two hits on one
+    // tick are one tick of the list): all three gasps are known at 64 and none begins again.
+    const three = [{ tick: H1, id: "die:a", on: "Donnie" as ManName }, { tick: H1 + 12, id: "die:a", on: "Donnie" as ManName }, { tick: H1 + 12, id: "die:b", on: "Donnie" as ManName }, { tick: H2, id: "die:a", on: "Donnie" as ManName }];
+    const thrice = run(three);
+    expect(thrice.world.men.Donnie.startledAt).toBe(H2);
+    expect(thrice.world.men.Donnie.startledBefore).toEqual([H1, H1 + 12]);
+    expect(thrice.seen[H1 + 12]!.acts).toEqual([H1, H1 + 12]);
+    expect(thrice.seen[H2 - 1]!.acts).toEqual([H1, H1 + 12]);
+    expect(thrice.seen[H2]!.acts).toEqual([H1, H1 + 12, H2]);
+    expect(thrice.seen[H2]!.wide).toBeGreaterThanOrEqual(file.least - 1e-9);
+    let stepThrice = 0;
+    for (let tick = H1; tick <= H2 + ACT_TICKS; tick++) stepThrice = Math.max(stepThrice, Math.abs(thrice.seen[tick]!.wide - thrice.seen[tick - 1]!.wide));
+    expect(stepThrice).toBeLessThanOrEqual(bound + 1e-9);
+    expect(thrice.seen[H2 + ACT_TICKS - 1]!.acts).toEqual([H2]);
+    expect(thrice.seen[H2 + ACT_TICKS]!.wide).toBe(0);
+    const keptThrice = JSON.stringify(thrice.world.men.Donnie.startledBefore);
+    // NO NEW CUE OR MOVEMENT: the same hits with the list taken away after every step. Every man's state but the
+    // list, the count of the sound's rows and the talk are the same on every tick: nothing of the body reads it.
+    const stripped = run(three, true);
+    expect(stripped.rows.length).toBe(thrice.rows.length);
+    expect(stripped.rows.filter((r, n) => r !== thrice.rows[n]).length).toBe(0);
+    // A NIGHT'S START (the men's own init on the same world): no earlier hit is carried over.
+    expect("startledBefore" in thrice.again().men.Donnie).toBe(false);
+    // PRUNED ON A HIT: a hit after the gasp is over (72 ticks or more after the last) leaves no list at all.
+    const late = run([{ tick: 4, id: "die:a", on: "Donnie" }, { tick: 16, id: "die:a", on: "Donnie" }, { tick: 16 + ACT_TICKS, id: "die:a", on: "Donnie" }]);
+    expect(late.longest).toBe(1);
+    expect("startledBefore" in late.world.men.Donnie).toBe(false);
+    expect(late.seen[16 + ACT_TICKS]!.acts).toEqual([16 + ACT_TICKS]);
+    // BOUNDED: twelve hits of one thing on twelve ticks running (the table itself lets a thing hit once in 3 ticks).
+    // The list never holds more than HITS_KEPT_MOST, the latest. THE MISS THAT STAYS: the oldest are known no longer.
+    const many = run(Array.from({ length: 12 }, (_, n) => ({ tick: H1 + n, id: "die:a", on: "Donnie" as ManName })));
+    expect(many.longest).toBe(HITS_KEPT_MOST);
+    expect(many.world.men.Donnie.startledBefore).toEqual(Array.from({ length: HITS_KEPT_MOST }, (_, n) => H1 + 11 - HITS_KEPT_MOST + n));
+    expect(many.seen[H1 + 11]!.acts.length).toBe(HITS_KEPT_MOST + 1);
+    let stepMany = 0;
+    for (let tick = H1; tick <= H1 + 11 + ACT_TICKS; tick++) stepMany = Math.max(stepMany, Math.abs(many.seen[tick]!.wide - many.seen[tick - 1]!.wide));
+    // Many gasps at once come in no faster than one alone.
+    expect(stepMany).toBeLessThanOrEqual(bound + 1e-9);
+    expect(ACT_SECONDS).toBe(HIT_WINDOW_SECONDS);
+    console.log(`[unvoiced] MEASURED F1.42 hit again (men's step, three things at ${H1}, ${H2}, ${H3}): eye wide added ${seen[H2 - 1]!.wide.toFixed(4)} at ${H2 - 1}, ${seen[H2]!.wide.toFixed(4)} at ${H2}, ${seen[H3 - 1]!.wide.toFixed(4)} at ${H3 - 1}, ${seen[H3]!.wide.toFixed(4)} at ${H3}; least ${least.toFixed(4)} on ${H1 + EASE}..${END - EASE} (the file's least ${file.least.toFixed(4)}), most ${mostWide.toFixed(4)} (the file's most ${file.most.toFixed(4)}), largest one-tick step ${step.toFixed(4)} under ${bound.toFixed(4)}; last act tick ${END - 1}, nothing at ${END}. One thing twice (${H1}, ${H2}): ${twice.seen[H2 - 1]!.wide.toFixed(4)} at ${H2 - 1}, ${twice.seen[H2]!.wide.toFixed(4)} at ${H2}. One thing three times (${H1}, ${H1 + 12}, ${H2}), two things on ${H1 + 12}: ${thrice.seen[H2 - 1]!.wide.toFixed(4)} at ${H2 - 1}, ${thrice.seen[H2]!.wide.toFixed(4)} at ${H2}, largest step ${stepThrice.toFixed(4)}, earlier hits kept ${keptThrice}; with the list taken away ${stripped.rows.filter((r, n) => r !== thrice.rows[n]).length} of ${thrice.rows.length} ticks differ in the men's state, the sound's rows or the talk. MISS: one thing twelve times on twelve ticks: ${many.longest} earlier hits kept at most, largest one-tick step ${stepMany.toFixed(4)} (bound ${bound.toFixed(4)})`);
   });
 
   it("F1.42 on a night by the hands: two dice and a lighter thrown at Donnie hit him three times; the gasp is not begun again, ends 72 ticks after the last hit; his mouth, the talk and the captions are as with no act file", () => {
