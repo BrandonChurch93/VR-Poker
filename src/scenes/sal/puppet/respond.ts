@@ -59,13 +59,20 @@ export const standsStill = (me: string, event: string, man: string | null): bool
   me === "Vince" && (man === null ? STARTLES.includes(event) : man === me && VINCE_STILL.includes(event));
 /**
  * THINGS DONE TO A MAN THAT HIS LINE'S OWN ACT ANSWERS (the lead's B8182 and B8203, Dec 15, 2026). Vince's and
- * Donnie's peanut (C6.10, C6.11) is played from the real peanut an instant after it lands, and the dart thrown
- * at Vince (G3.05) is caught "without looking": both by the lead's line play. A base move begun here too would
+ * Donnie's peanut (C6.10, C6.11) is played from the real peanut an instant after it lands, the dart thrown at
+ * Vince (G3.05) is caught "without looking", and a fist at Vince or Donnie (H1.05 and after) is met by a palm or
+ * a duck laid on the event's clock (B8216): all by the lead's line play. The names are whole event names. A base move begun here too would
  * be a second one over it, and a look turned here would turn him to the player: his reaction starts nothing and
  * turns no look.
  */
-export const LINE_ANSWERS: readonly string[] = ["hands.peanut.", "use.darts.hit.vince"];
-export const lineAnswers = (event: string): boolean => LINE_ANSWERS.some((stem) => event.startsWith(stem));
+export const LINE_ANSWERS: readonly string[] = ["hands.peanut.vince", "hands.peanut.donnie", "use.darts.hit.vince", "hands.fist.vince", "hands.fist.donnie"];
+/**
+ * BANGS DONE TO NO MAN THAT DONNIE'S OWN DIP ANSWERS (the lead's B8216: his dip below the table's edge at the
+ * string, G4.16, and at the rocket is laid on the event's clock by the lead's line play). The base start back is
+ * not begun for him there; the ball of fire still makes him start back.
+ */
+export const DONNIE_DIPS: readonly string[] = ["use.firecrackers.string", "use.bottle_rocket.launch"];
+export const lineAnswers = (event: string): boolean => LINE_ANSWERS.includes(event);
 /** The bangs and the ball of fire that are done to no man: every man at the table starts back from them. */
 export const STARTLES: readonly string[] = ["use.firecrackers.string", "use.bottle_rocket.launch", "use.hairspray.fire"];
 
@@ -172,6 +179,7 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // is done to no man makes all three start.
   thing_done: (e, me) => {
     if (standsStill(me, e.name, e.man)) return none();
+    if (me === "Donnie" && e.man === null && DONNIE_DIPS.includes(e.name)) return none();
     if (e.man === me && answers(me, e.name)) return [{ action: "answer", args: [e.name], look: "You" }];
     // An answer of Sal's that waits (ANSWER_WAITS: the moment's line plays the same move) is left to that line.
     if (e.man === me && lineAnswers(e.name)) return none();
