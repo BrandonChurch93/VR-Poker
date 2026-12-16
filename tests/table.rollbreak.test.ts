@@ -29,11 +29,14 @@ import { system } from "../src/scenes/table";
 import { breakRoll, moneyOf, moneySpotOf, potOf, pushToPot, rollInWaitTicks, worthOf } from "../src/scenes/table/money";
 import { ROLL_ACTION, forgetNoSteps, noSteps, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
 import { drawnOnMove } from "../src/scenes/table/onmove";
+import { kindOf } from "../src/scenes/table/kinds";
 import { pathEnd } from "../src/scenes/table/cards";
 
 const clock = clockNumbers();
 const DEALER = config.game.dealer as ManName;
 const WORTH = Math.round(config.game.rollValue / config.game.stackValue);
+const STACK_HIGH = kindOf("stack").size[1];
+const STACK_SHORT = Math.min(kindOf("stack").size[0], kindOf("stack").size[2]);
 const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const takeAway: (() => void)[] = [];
 afterEach(() => {
@@ -158,11 +161,14 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     let longest = 0;
     const last = new Map<string, Vec3>();
     let awayFrom = -1;
+    let inAnother: string[] = [];
     for (let k = 0; k < 220; k++) {
-      const tick = now();
-      if (tick === since) man(ROLL_ACTION, since, since + LEN);
-      if (tick === since + LEN) man("idle", since + LEN, since + LEN + 600);
+      const stepped = now();
+      if (stepped === since) man(ROLL_ACTION, since, since + LEN);
+      if (stepped === since + LEN) man("idle", since + LEN, since + LEN + 600);
       step();
+      // THE DRAWN TICK is the world's after the step (src/core/engine.ts; the frame's tick): one more than the tick stepped.
+      const tick = stepped + 1;
       const c = counts();
       if (c.you !== after.you || c.pot !== after.pot) off++;
       // the roll
@@ -174,6 +180,7 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
         if (tick > letGoR) rollBad.push(`+${tick - F} still in the world after the let go +${letGoR - F}`);
       }
       // the stacks
+      const shownNow: { id: string; p: Vec3 }[] = [];
       for (const t of made) {
         const d = drawnOf(world, t, tick);
         if (tick < touchS && !d.hidden) stackBad.push(`${t.id} +${tick - F} drawn before its touch +${touchS - F}`);
@@ -182,13 +189,25 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
           const was = last.get(t.id);
           if (was) longest = Math.max(longest, far(d.p, was));
           last.set(t.id, d.p);
+          shownNow.push({ id: t.id, p: d.p });
         }
       }
+      // One in another: two of the change whose middles are nearer across than a stack's short side (so their outlines
+      // meet however they are turned) and less than a stack's height apart, by more than 3 mm.
+      for (let a = 0; a < shownNow.length; a++)
+        for (let b2 = a + 1; b2 < shownNow.length; b2++) {
+          const A = shownNow[a]!;
+          const B = shownNow[b2]!;
+          const deep = STACK_HIGH - Math.abs(A.p[1] - B.p[1]);
+          if (Math.hypot(A.p[0] - B.p[0], A.p[2] - B.p[2]) < STACK_SHORT && deep > 0.003) inAnother.push(`${A.id}/${B.id} +${tick - F} ${(deep * 1000).toFixed(1)} mm`);
+        }
     }
+    console.log(`ROLLBREAK 2 IN ANOTHER: ticks two of the change are drawn one in another ${inAnother.length}${inAnother.length ? `: ${inAnother.slice(0, 6).join("; ")}` : ""}`);
     console.log(`ROLLBREAK 2: the roll's touch +${touchR - F}, let go +${letGoR - F}, away from +${awayFrom - F}; the stacks' touch +${touchS - F}, let go +${letGoS - F}; longest step drawn ${(longest * 1000).toFixed(1)} mm; ticks with counts off ${off}; no steps ${JSON.stringify([...noSteps])}`);
     expect(rollBad).toEqual([]);
     expect(awayFrom).toBe(letGoR + 1);
     expect(stackBad).toEqual([]);
+    expect(inAnother).toEqual([]);
     expect(longest).toBeLessThanOrEqual(0.06);
     expect(off).toBe(0);
     expect(made.filter((t) => t.where === "table" && t.data.path !== true).length).toBe(WORTH);
