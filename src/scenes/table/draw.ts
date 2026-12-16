@@ -1898,7 +1898,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           if (onMove?.hidden) continue;
           const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
           const open = t.data.toFaceUp === true;
-          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then, from.at !== null && from.at < frame.tick ? from.at : frame.tick, t), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open, list));
+          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then, from.at !== null && from.at < frame.tick ? from.at : frame.tick, t), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open, list, typeof t.data.fromYaw === "number" ? t.data.fromYaw : undefined));
         }
       }
       if (fan.length === 0) return;
