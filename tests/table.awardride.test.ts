@@ -71,6 +71,7 @@ import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { STEPS, hasGiver, registerHandSteps, waitingForHisAction } from "../src/scenes/table/handsteps";
 import { ownLacks, routesOf } from "./table.rollroutes";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
+import { owedStacksOf } from "../src/scenes/table/owed";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -280,6 +281,26 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const off: { seat: string; from: number; to: number; table: number; game: number }[] = [];
     const open: Record<string, { from: number; table: number; game: number } | undefined> = {};
     const lateTicks: Record<string, number> = {};
+    // WHAT THE FELT STILL SHOWS OF MONEY THE GAME HAS TAKEN (owed.ts, `owedStacksOf`: "how many stacks the felt still shows
+    // too many of at the player's seat: what is owed and not taken yet"). Read on every tick beside the counts.
+    const owedRuns: { from: number; to: number; table: number; game: number; owed: number; rows: string; ended: string; wrong: number }[] = [];
+    let owedOpen: { from: number; table: number; game: number; owed: number; rows: string; wrong: number } | undefined;
+    const owedWrong: string[] = [];
+    // THE COUNTS THAT ARE ASKED (the lead's B9243, Dec 16, 2026: "the four EVADE count rows ... diagnose and fix the
+    // gameplay faults or stale tests ... Do not relax any test gate"; B8259: "Preserve gameplay ledger as owner of
+    // amount, only display follows"; B8304: "Allow the visible payment to arrive later"). The game takes a price on
+    // the tick the dealer comes to the order; the felt shows it when his hand has taken the stacks (owed.ts), and
+    // until then the table keeps its own row of what is owed. MEASURED (EVADE=150 HOLDROLL=1, the mouse's four buys,
+    // seed 1987 to 9,000, on a local join): the four runs of `off` ARE the four runs with a row owed, to the tick;
+    // on each of their 2,643 ticks the table's count less the stacks owed is the game's; each ends on the tick a
+    // take is said. So `bare` reads every tick as `off` does, with one difference: a tick of the player's is no tick
+    // off when the table shows the game's count plus EXACTLY what `owedStacksOf` says is owed (not one stack more
+    // or fewer; the game's of that tick or of the tick before, as ever). `off` is still read and printed whole.
+    // Asked beside it: no tick with money owed on which that sum is not the game's (`owedWrong`), and every run of
+    // money owed that ends, ends on a tick the table says a take.
+    const OWED_SKEW = Number(process.env.OWED_SKEW ?? 0);
+    const bare: { seat: string; from: number; to: number; table: number; game: number; owed: number }[] = [];
+    const bareOpen: Record<string, { from: number; table: number; game: number; owed: number } | undefined> = {};
     // THE AWARDS
     const pots: { tick: number; to: string[]; game: number; stamped: number; ids: string[]; bad: string[]; checked: boolean; nearMm: number; farMm: number }[] = [];
     let potBefore = 0;
@@ -455,6 +476,22 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         const now: Record<string, number> = { You: view.seats.You.stacks, Sal: view.seats.Sal.stacks, Vince: view.seats.Vince.stacks, Donnie: view.seats.Donnie.stacks, "the pot": view.potStacks };
         const table: Record<string, number> = { "the pot": worthOf(potOf(world.things)) };
         for (const s of SEATS) table[s] = worthOf(moneyOf(world.things, s));
+        const things = world.things;
+        // (A CONTROL that must be red: OWED_SKEW=<n> reads what is owed n stacks off, on every tick with a row owed.)
+        const owedNow = owedStacksOf(things) + (owedStacksOf(things) > 0 ? OWED_SKEW : 0);
+        const less = table.You! - owedNow;
+        const whole = less === now.You || (gameBefore !== null && less === gameBefore.You);
+        {
+          if (owedNow > 0 && !whole) owedWrong.push(`tick ${tick}: You table ${table.You}, owed ${owedNow}, game ${now.You}${gameBefore ? ` (the tick before ${gameBefore.You})` : ""}`);
+          if (owedNow > 0) {
+            if (!owedOpen) owedOpen = { from: tick, table: table.You!, game: now.You!, owed: owedNow, rows: (things.owed ?? []).filter((r) => r.stacks > 0).map((r) => `row ${r.n} ${r.kind} "${r.what}" ${r.stacks} to ${r.to} by ${r.hand}, spent ${r.spent}`).join("; "), wrong: 0 };
+            if (!whole) owedOpen.wrong++;
+          } else if (owedOpen) {
+            const took = things.owedTaken;
+            owedRuns.push({ ...owedOpen, to: tick - 1, ended: took && took.tick === tick ? `a take said on ${tick}: ${took.what} ${took.things.length} stacks (${took.things.join(", ")}), spent ${took.spent}` : `NO TAKE SAID on ${tick}` });
+            owedOpen = undefined;
+          }
+        }
         for (const seat of [...SEATS, "the pot"]) {
           const o = open[seat];
           // The game's count of this tick, or of the tick before (a step late).
@@ -462,6 +499,12 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           if (late) lateTicks[seat] = (lateTicks[seat] ?? 0) + 1;
           if (table[seat] === now[seat] || late) { if (o) { off.push({ seat, from: o.from, to: tick - 1, table: o.table, game: o.game }); open[seat] = undefined; } }
           else if (!o) open[seat] = { from: tick, table: table[seat]!, game: now[seat]! };
+          // THE SAME, LESS WHAT THE FELT STILL OWES (below, `bare`): a tick of the player's on which the table shows the
+          // game's count and, on top of it, exactly the stacks of the rows of `world.things.owed` is no tick off.
+          const b = bareOpen[seat];
+          const owes = seat === "You" && owedNow > 0 && whole;
+          if (table[seat] === now[seat] || late || owes) { if (b) { bare.push({ seat, from: b.from, to: tick - 1, table: b.table, game: b.game, owed: b.owed }); bareOpen[seat] = undefined; } }
+          else if (!b) bareOpen[seat] = { from: tick, table: table[seat]!, game: now[seat]!, owed: seat === "You" ? owedNow : 0 };
         }
         const sayCounts = (c: Record<string, number>) => `${[...SEATS, "the pot"].map((x) => `${x} ${c[x]}`).join(", ")}, in all ${[...SEATS, "the pot"].reduce((a, x) => a + c[x]!, 0)}`;
         countsBefore2 = countsBefore;
@@ -618,6 +661,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     seated.leave();
     const shared = pots.filter((p) => p.to.length > 1);
     for (const s of Object.keys(open)) { const o = open[s]; if (o) off.push({ seat: s, from: o.from, to: world.tick - 1, table: o.table, game: o.game }); }
+    for (const s of Object.keys(bareOpen)) { const o = bareOpen[s]; if (o) bare.push({ seat: s, from: o.from, to: world.tick - 1, table: o.table, game: o.game, owed: o.owed }); }
 
     const all = [...rows.values()];
     // IN ANOTHER (the lead's B8590: "whether ... one stack vanishes into another after release"): two stacks of one
@@ -725,6 +769,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     console.log(`AWARDRIDE UNDER: stacks drawn leaving from under one still drawn lying: ${[...KINDS].map((k) => `${k} ${under.filter((u) => u.kind === k).length}`).join(", ")}`);
     for (const u of under.slice(0, SAY)) console.log(`AWARDRIDE UNDER ${u.line}`);
     console.log(`AWARDRIDE COUNTS: runs of ticks with the table's count neither the game's of the tick nor of the tick before: ${off.length}; ticks a step late: ${[...SEATS, "the pot"].map((x) => `${x} ${lateTicks[x] ?? 0}`).join(", ")}`);
+    if (owedOpen) owedRuns.push({ ...owedOpen, to: -1, ended: "STILL OWED AT THE END OF THE RUN" });
+    for (const o of owedRuns.slice(0, SAY)) console.log(`AWARDRIDE OWED ticks ${o.from} to ${o.to < 0 ? "the end" : o.to}${o.to < 0 ? "" : ` (${o.to - o.from + 1})`}: at its first tick You table ${o.table}, owed ${o.owed}, game ${o.game}: ${o.rows}; ticks the table less what is owed is not the game's ${o.wrong}; ${o.ended}`);
+    console.log(`AWARDRIDE OWED: runs of ticks with money owed and not taken ${owedRuns.length}; ticks in them the table less what is owed is not the game's: ${owedWrong.length}${owedWrong.length ? `: ${owedWrong.slice(0, 6).join("; ")}` : ""}`);
+    console.log(`AWARDRIDE COUNTS LESS WHAT IS OWED: runs of ticks with the table's count neither the game's nor the game's and exactly the stacks owed: ${bare.length}${bare.length ? `: ${bare.slice(0, SAY).map((o) => `${o.seat} ${o.from} to ${o.to}: table ${o.table}, owed ${o.owed}, game ${o.game}`).join("; ")}` : ""} (of the ${off.length} runs below; those not here are owed to the stack on every tick)`);
     for (const o of off.slice(0, SAY)) console.log(`AWARDRIDE COUNT OFF ${o.seat} ticks ${o.from} to ${o.to} (${o.to - o.from + 1}): table ${o.table}, game ${o.game}`);
 
     if (MOUSEBUY) {
@@ -945,7 +993,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // below are printed too: MEASURED there (seed 1987), the game takes a price on the tick Sal comes to the order
     // and the table shows it when his hand has taken it, 354 to 655 ticks later (the lead's B8304: "Allow the
     // visible payment to arrive later"); this reading allows one tick.
-    (MOUSEBUY ? expect.soft : expect)(off.map((o) => `${o.seat} ${o.from} to ${o.to}: table ${o.table}, game ${o.game}`), "ticks with the table's count not the game's").toEqual([]);
+    // (From B9243 on `bare` is asked, not `off`: see where `bare` is made. Every run of `off` that is not owed to the stack on every tick is in it.)
+    (MOUSEBUY ? expect.soft : expect)(bare.map((o) => `${o.seat} ${o.from} to ${o.to}: table ${o.table}, owed ${o.owed}, game ${o.game}`), "ticks with the table's count neither the game's nor the game's and exactly what the table still owes").toEqual([]);
+    expect.soft(owedWrong, "ticks with money owed on which the table's count less what is owed is not the game's").toEqual([]);
+    expect.soft(owedRuns.filter((o) => o.to >= 0 && !o.ended.startsWith("a take said")).map((o) => `${o.from} to ${o.to}: ${o.rows}; ${o.ended}`), "runs of money owed that end on a tick the table says no take").toEqual([]);
     // THE RIDE: Vince's and Donnie's bones at the stack on the touch tick and on every tick it rides.
     expect(rideFar.filter((r) => r.man !== "Sal").map(say), "stacks Vince and Donnie carry with no bone of a hand at them").toEqual([]);
     expect(longStep.map(say), `stacks drawn over ${STEPS.stepMostM * 1000} mm in a tick`).toEqual([]);
