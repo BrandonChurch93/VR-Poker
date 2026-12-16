@@ -22,11 +22,12 @@ import type { ClockNumbers } from "../../core/tick";
 import type { ManName, SeatName } from "../../game/events";
 import { holdPointOf, pathEnd, startPath } from "./cards";
 import { config } from "../../core/config";
-import { ROLL_WAIT_MOST_SECONDS, handStepsOf, landingTickOf, moveOf, unstampMove } from "./handsteps";
+import { ROLL_WAIT_MOST_SECONDS, handStepsOf, landingTickOf, moveOf, rollReachOf, unstampMove } from "./handsteps";
+import { forgetLetGo, sendBrokenRollBack } from "./letgo";
 import { rollInWaitTicks } from "./money";
 import { qLying } from "./kinds";
 import { changeLandsAt, stepsOnMove } from "./onmove";
-import type { World } from "../../core/world";
+import type { ThingsSlice, World } from "../../core/world";
 
 export const endRollWaysWithHand = (list: readonly Thing[], tick: number): void => {
   for (const t of list) {
@@ -113,8 +114,24 @@ export const HAND_OFF_M = 0.03;
  *     (B9197), no later than that from the new stamp; past them the piece is written
  *     alone and goes with no hand, as the queue rule's limit has it (`mvWaitOut`). A player who never lets the roll
  *     go keeps it in his hand: a roll that is no money and that no count reads.
+ *
+ * LET GO OUT OF THE DEALER'S REACH, THE ROLL GOES BACK TO THE PLAYER'S ROLL PLACE FIRST (the lead's B9355, Dec 16,
+ * 2026: "W stops a roll going alone but unreached (x +400 z +200 mm) blocks change until a human does something.
+ * Own a return path for the single exact locked roll after release outside dealer reach: ordinary player roll home
+ * or nearest legitimately free collectable place visible to player, then actual collection and change. No warping
+ * in grip, no teleport or forced release, no duplicate change or gift/bet").
+ *   - With `things` given and a reading of his reach registered by the dealer's scene (handsteps.ts,
+ *     `registerRollReach`), the roll that has come to lie is asked of it BEFORE it is stamped anew. Reached: as
+ *     above. Not reached: no stamp; it stays the roll left after the miss (`handOff` kept, so its change stays held
+ *     in his hand and never goes on its own, and no hand can take the roll: money.ts, isBrokenRoll), and it is
+ *     marked ONCE (`handOffBack`, the tick) for the let-go things' own way home (letgo.ts, `sendBrokenRollBack`):
+ *     after LET_GO.restTicks a slide on the felt to the roll place of its owner, or to the free place nearest it.
+ *     Come to lie there it is asked again on each tick, and stamped anew on the first where his hand reaches.
+ *   - It is sent once. Where it still lies out of his reach after that (the roll place and all near it taken, or
+ *     a reading that reaches no place there), it lies locked and its change stays in his hand: nothing goes alone.
+ *   - With no reading registered, or no `things`: as before this rule.
  */
-export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: ClockNumbers): void => {
+export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: ClockNumbers, things?: ThingsSlice): void => {
   for (const t of list) {
     const d = t?.data;
     if (!d || t.kind !== "roll" || typeof d.handOff !== "number" || t.where === "away") continue;
@@ -127,6 +144,12 @@ export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: Cl
       }
       // It lies: at rest on the table, on no way (what he let go may fall, be sent home, come back from the floor).
       if (t.where !== "table" || d.path === true || t.asleep !== true) continue;
+      if (by && things && rollReachOf(by, things, t.p) === false) {
+        if (typeof d.handOffBack !== "number" && sendBrokenRollBack(t)) d.handOffBack = tick;
+        continue;
+      }
+      // His hand reaches it (or no reading is registered): it is no let-go thing on its way home from here.
+      if (d.letGoBack === true) forgetLetGo(t);
       const broke = d.handOff;
       delete d.handOff;
       d.handOffAgain = tick;
@@ -214,7 +237,7 @@ export const heldChangeOf = (world: { readonly things: { readonly list: readonly
 };
 
 /** What the table keeps on a roll that is still to be handed over, and on the pieces of its break (above). */
-const HELD_KEYS = ["handOff", "handOffBy", "handOffMissed", "handOffMissedM", "handOffLetGo", "handOffAt", "handOffAgain", "brokeAt", "mvHold", "mvBound", "mvAgain"] as const;
+const HELD_KEYS = ["handOff", "handOffBy", "handOffMissed", "handOffMissedM", "handOffLetGo", "handOffAt", "handOffAgain", "handOffBack", "brokeAt", "mvHold", "mvBound", "mvAgain"] as const;
 
 /**
  * FOR THE NIGHT'S END, CALLED BY ITS OWNER AFTER HE HAS SETTLED A BREAK (the whole-game joiner's yes, 4:31 PM MT

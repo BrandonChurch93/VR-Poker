@@ -439,7 +439,7 @@ export const system: System = {
     holdRollWaysWhileQueued(things.list, safeTick);
     endRollWaysWithHand(things.list, safeTick);
     endChangeWaysWithHand(things.list, safeTick, world);
-    handOffHeldRolls(things.list, safeTick, clock);
+    handOffHeldRolls(things.list, safeTick, clock, things);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {

@@ -20,7 +20,7 @@
 // A giver must answer the same for the same move whenever it is asked (it is asked again after the action
 // is over, for a still). It reads the move, not the world of the moment.
 import type { ManName } from "../../game/events";
-import type { ManState, Thing, Vec3, World } from "../../core/world";
+import type { ManState, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
@@ -232,6 +232,28 @@ export interface NamedTouch {
 }
 
 const namers = new Map<ManName, TouchNamer>();
+
+/**
+ * WHETHER A MAN'S HAND REACHES A BROKEN ROLL WHERE IT LIES (the lead's B9355, Dec 16, 2026: "own a return path for the
+ * single exact locked roll after release outside dealer reach"). The reading is the man's scene's own (the table
+ * imports nothing of a man): a broken roll lying at rest with its middle at `lay` (room metres), stamped for no
+ * one yet: would his fresh "break a roll" take it there, seated or stood. rollways.ts (`handOffHeldRolls`) asks it
+ * before it stamps a missed roll anew.
+ */
+export type RollReach = (things: ThingsSlice, lay: Readonly<Vec3>) => boolean;
+const rollReaches = new Map<ManName, RollReach>();
+/** A scene registers its man's reading of his reach of a roll. One a seat; a second takes the first's place. Returns what takes it away again. */
+export const registerRollReach = (seat: ManName, reads: RollReach): (() => void) => {
+  rollReaches.set(seat, reads);
+  return () => {
+    if (rollReaches.get(seat) === reads) rollReaches.delete(seat);
+  };
+};
+/** The reading: null with none registered for the seat (the roll is then stamped anew where it lies, as before). */
+export const rollReachOf = (seat: ManName, things: ThingsSlice, lay: Readonly<Vec3>): boolean | null => {
+  const reads = rollReaches.get(seat);
+  return reads ? reads(things, lay) === true : null;
+};
 
 /** A scene registers its man's namer of the touch. One a seat; a second takes the first's place. Returns what takes it away again. */
 export const registerTouchTick = (seat: ManName, namer: TouchNamer): (() => void) => {
