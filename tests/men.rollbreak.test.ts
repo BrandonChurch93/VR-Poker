@@ -11,7 +11,9 @@
 //   - the plan read from the stamps alone, and its end
 //   - AS DRAWN, where the table on this tree stamps a broken roll (the join with the table's builder's branch;
 //     skipped where it does not): seed 5 by the hands' own push, the roll broken on tick 21476. On every tick
-//     of both grips a bone of his right hand is within 60 mm of the piece as the table draws it.
+//     of both grips a bone of his right hand is within 60 mm of the piece as the table draws it; at the touch
+//     his drawn hold is within the table's 30 mm of the roll's middle (it was asked 125 mm from it), his arm
+//     not at its full length, and no tick of the reach takes the hold over 60 mm.
 // What is NOT here: closed fingers (the hand is laid as the slide back's is), the roll seen going into a pocket,
 // a roll at the player's own place (-165, 292 mm: not reached from his seat), a headset.
 import * as THREE from "three";
@@ -24,7 +26,7 @@ import { playerHands } from "../src/hands/player-script";
 import { tablePort } from "../src/hands/table-port";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
-import { CHANGE_OUT, ROLL_BREAK, ROLL_BREAK_ACTION, ROLL_IN, rollBreakHoldAt, rollBreakHoldIn, rollBreakHoldOnRoll, rollBreakHoldOut, rollBreakIn, rollBreakInHand, rollBreakReaches, rollBreakRoad, rollBreakStepsOf, rollBreakTicks } from "../src/scenes/sal/built/rollbreak";
+import { CHANGE_OUT, ROLL_BREAK, ROLL_BREAK_ACTION, ROLL_IN, rollBreakHoldAt, rollBreakHoldIn, rollBreakHoldOnRoll, rollBreakHoldOut, rollBreakIn, rollBreakInHand, rollBreakLeanFor, rollBreakMendAt, rollBreakReachWay, rollBreakReaches, rollBreakRoad, rollBreakStepsOf, rollBreakTicks } from "../src/scenes/sal/built/rollbreak";
 import { slideBackEnd } from "../src/scenes/sal/built/slideback";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { readTheList } from "../src/sound/testing/listread";
@@ -40,6 +42,8 @@ const UNTIL = 21532;
 /** The roll where the player's push left it, seed 5 by hands (MEASURED), and at the player's own place. */
 const PUSHED: Vec3 = [-0.115, 0.773, 0.04];
 const HOME: Vec3 = [-0.165, 0.773, 0.292];
+/** The furthest a roll lay past the line in 22 nights by hands (MEASURED seeds 3, 4, 7: -115, 91 to 93 mm). */
+const FURTHEST: Vec3 = [-0.115, 0.767, 0.093];
 
 /** A move as the table makes it for a piece of a broken roll, made by hand. */
 const move = (kind: string, thingKind: string, from: Vec3, nth = 0, of = 1, more: Partial<HandMove> = {}): HandMove =>
@@ -66,8 +70,12 @@ describe("the plan of Sal's hand for a roll the game breaks, from the move and t
     expect(rollBreakStepsOf(move(ROLL_IN, "roll", HOME)), "no steps: the table sends it alone").toBeNull();
     const s = rollBreakStepsOf(move(ROLL_IN, "roll", PUSHED))!;
     expect([s.touch, s.letGo]).toEqual([SINCE + 16, SINCE + 29]);
-    // The hold is not ON the roll (his arm does not reach that): short of its middle on his arm's line, over it.
+    expect(rollBreakReaches(FURTHEST), "the furthest roll seen past the line").toBe(true);
+    // The hold (the cup of his palm) is at the roll: within the table's bar of its middle at the touch.
     const on = s.holdAt(s.touch);
+    expect(dist(on, PUSHED), "the hold from the roll's middle at the touch").toBeLessThanOrEqual(tableSteps.STEPS.touchMostM);
+    const far = rollBreakStepsOf(move(ROLL_IN, "roll", FURTHEST))!;
+    expect(dist(far.holdAt(far.touch), FURTHEST)).toBeLessThanOrEqual(tableSteps.STEPS.touchMostM);
     expect(on).toEqual(rollBreakHoldOnRoll(PUSHED));
     expect(Math.hypot(on[0] - PUSHED[0], on[2] - PUSHED[2])).toBeCloseTo(ROLL_BREAK.gripBeforeM, 6);
     expect(on[1] - PUSHED[1]).toBeCloseTo(ROLL_BREAK.gripOverM, 6);
@@ -99,6 +107,7 @@ describe("the plan of Sal's hand for a roll the game breaks, from the move and t
       expect(hold[1] - (at[4]![1] + high / 2)).toBeCloseTo(ROLL_BREAK.pillarTopUnderM, 6);
     }
     expect(rollBreakInHand(0, 5)[1]).toBeLessThan(rollBreakInHand(4, 5)[1]);
+    expect(Math.hypot(rollBreakHoldOut(5)[0] - ROLL_BREAK.outAt[0], rollBreakHoldOut(5)[2] - ROLL_BREAK.outAt[1]), "the hold at the let go, short of the out place").toBeCloseTo(ROLL_BREAK.outBeforeM, 6);
     expect(rollBreakHoldOut(5)[1] - TABLE.feltY, "the hold at the let go, over the felt").toBeGreaterThanOrEqual(ROLL_BREAK.holdLeastOverFeltM - 1e-9);
     const low = steps[0]!;
     let most = 0;
@@ -138,6 +147,47 @@ describe("the plan of Sal's hand for a roll the game breaks, from the move and t
   });
 });
 
+describe("the reach's pace, the lean and the mend, closed forms", () => {
+  test("the hold goes the way to the roll at an even pace: no tick over 1.25 of the mean, none back", () => {
+    expect([rollBreakReachWay(0), rollBreakReachWay(1), rollBreakReachWay(-1), rollBreakReachWay(2)]).toEqual([0, 1, 0, 1]);
+    let most = 0;
+    for (let t = 1; t <= 16; t++) {
+      const step = rollBreakReachWay(t / 16) - rollBreakReachWay((t - 1) / 16);
+      expect(step, `tick ${t}`).toBeGreaterThan(0);
+      most = Math.max(most, step);
+    }
+    expect(most * 16).toBeLessThanOrEqual(1 / (1 - ROLL_BREAK.reachRampShare) + 1e-9);
+  });
+
+  test("his trunk leans the least that brings his shoulder to the hold: none for a near place, the rig's most for a far one", () => {
+    const sh = ROLL_BREAK.restShoulder;
+    const most = (27 * Math.PI) / 180;
+    expect(rollBreakLeanFor(sh, "R", [-0.3, 0.85, -0.5])).toBe(0);
+    expect(rollBreakLeanFor(sh, "R", rollBreakHoldOnRoll(HOME))).toBe(most);
+    const near = rollBreakLeanFor(sh, "R", rollBreakHoldOnRoll(PUSHED));
+    const far = rollBreakLeanFor(sh, "R", rollBreakHoldOnRoll(FURTHEST));
+    expect(near).toBeGreaterThan(0);
+    expect(near).toBeLessThan(most);
+    expect(far).toBeGreaterThan(near);
+    expect(far).toBeLessThanOrEqual(most);
+    // The same place, the same lean.
+    expect(rollBreakLeanFor(sh, "R", rollBreakHoldOnRoll(PUSHED))).toBe(near);
+  });
+
+  test("the mend is none where the arm's weight becomes whole and all at the grab", () => {
+    const b = rollBreakIn([stamped("roll.You.0", "roll", ROLL_IN, PUSHED, 0, 1)], SINCE + 1)!;
+    expect(rollBreakMendAt(b, SINCE)).toBe(0);
+    expect(rollBreakMendAt(b, SINCE + 16)).toBe(1);
+    let was = 0;
+    for (let t = SINCE; t <= SINCE + 16; t++) {
+      const m = rollBreakMendAt(b, t);
+      expect(m).toBeGreaterThanOrEqual(was);
+      was = m;
+    }
+    expect(rollBreakMendAt(null, SINCE + 16)).toBe(0);
+  });
+});
+
 /** Whether the table on this tree stamps a broken roll as his move (the table's builder's half). */
 const TABLE_STAMPS_ROLLS = "ROLL_ACTION" in (tableSteps as Record<string, unknown>);
 
@@ -160,6 +210,12 @@ describe("Sal's right hand on the roll and on its change, as drawn (seed 5, by t
       );
       const world = engine.world as unknown as { tick: number; men: { Sal: { action: string; actionSince: number; actionUntil: number } }; things: { list: Thing[] } };
       const sal = seated.men.Sal as unknown as { root: THREE.Object3D; body: { holds: { R: THREE.Object3D } }; drawAt: (w: unknown, t: number) => unknown };
+      const upper = sal.root.getObjectByName("upper_arm_R")!;
+      const wrist = sal.root.getObjectByName("hand_R")!;
+      let holdWas: Vec3 | null = null;
+      let reachStepMost = 0;
+      let armMost = 0;
+      let holdFromRollAtTouch = NaN;
       const bones: THREE.Object3D[] = [];
       seated.bones.Sal.R.traverse((o) => { if ((o as THREE.Bone).isBone) bones.push(o); });
       const v = new THREE.Vector3();
@@ -174,10 +230,14 @@ describe("Sal's right hand on the roll and on its change, as drawn (seed 5, by t
         if (since < 0) continue;
         if (world.tick > until) break;
         const pieces = world.things.list.filter((t) => t && t.data?.mvSeat === "Sal" && (t.data?.mvKind === ROLL_IN || t.data?.mvKind === CHANGE_OUT) && t.data?.mvSince === since);
-        if (pieces.length === 0) continue;
         sal.drawAt(world, world.tick);
         sal.root.updateMatrixWorld(true);
         const hold = sal.body.holds.R.getWorldPosition(new THREE.Vector3()).toArray() as Vec3;
+        // Every tick of the action: the hold's step and his arm's length from shoulder to wrist.
+        if (holdWas) reachStepMost = Math.max(reachStepMost, dist(hold, holdWas));
+        holdWas = hold;
+        armMost = Math.max(armMost, upper.getWorldPosition(new THREE.Vector3()).distanceTo(wrist.getWorldPosition(v)));
+        if (pieces.length === 0) continue;
         const b = rollBreakIn(world.things.list, world.tick);
         for (const t of pieces) {
           const sm = stepsOnMove(world.things.list as never, t as never);
@@ -188,6 +248,7 @@ describe("Sal's right hand on the roll and on its change, as drawn (seed 5, by t
           for (const o of bones) bone = Math.min(bone, dist(o.getWorldPosition(v).toArray(), at));
           const row = rows.get(t.id) ?? { kind: String(t.data.mvKind), touch: sm.steps.touch, letGo: sm.steps.letGo, ticks: 0, boneMost: 0, holdMost: 0, first: null, last: null };
           row.ticks++;
+          if (row.kind === ROLL_IN && world.tick === sm.steps.touch) holdFromRollAtTouch = dist(hold, at);
           row.boneMost = Math.max(row.boneMost, bone);
           if (b) row.holdMost = Math.max(row.holdMost, dist(hold, rollBreakHoldAt(b, world.tick)));
           row.first ??= [at[0]!, at[1]!, at[2]!];
@@ -213,6 +274,11 @@ describe("Sal's right hand on the roll and on its change, as drawn (seed 5, by t
         expect(r.holdMost, `${id}: his drawn hold from the plan's`).toBeLessThanOrEqual(0.02);
         expect(dist(r.first!, r.last!), `${id}: carried in the grip`).toBeGreaterThan(0.003);
       }
+      console.log(`MEASURED at the roll's touch his drawn hold is ${(holdFromRollAtTouch * 1000).toFixed(1)} mm from the roll's middle; over the action the hold's longest step ${(reachStepMost * 1000).toFixed(1)} mm, shoulder to wrist at most ${(armMost * 1000).toFixed(1)} mm of 545`);
+      expect(holdFromRollAtTouch, "his drawn hold from the roll's middle at the touch").toBeLessThanOrEqual(tableSteps.STEPS.touchMostM);
+      expect(reachStepMost, "the hold's longest step over the action").toBeLessThanOrEqual(0.06);
+      // His arm is 295 + 250 mm: not at its full length on any tick (no stretch).
+      expect(armMost, "shoulder to wrist").toBeLessThan(0.54);
       expect(same, "the same tick drawn twice").toEqual([0, 0]);
     } finally {
       off();
