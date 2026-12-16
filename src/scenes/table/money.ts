@@ -5,7 +5,7 @@
 // bet, the pot to the winner) goes along a computed path, as a dealt card does.
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingsSlice } from "../../core/world";
-import type { SeatName } from "../../game/events";
+import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { LINE, RESERVE, REST_CLEAR_M, SEATS, TABLE, moneySpots, pileSpots, type Flat } from "./layout";
@@ -245,9 +245,29 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
   roll.data.spot = "gone";
   const breaker: SeatName = seat === "You" ? (game.dealer as SeatName) : seat;
   const hold = holdPointOf(breaker);
-  startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away" });
-  return bringStacks(things, seat, breaker, worth, tick, clock);
+  // THE PLAYER'S ROLL IS BROKEN BY THE DEALER'S HAND (the lead's B8694, Dec 16, 2026). The roll and its change are
+  // the dealer's moves, written on them (handsteps.ts, "roll_in" and "change_out"): the roll lies where it lay
+  // until his hand is at it and is out of the game when that hand lets it go (rollways.ts); the stacks are not
+  // out until his hand brings them (`mvFromHand`). The game's tick, the counts and the owners are as before: the
+  // roll is no money of the player's from this tick, the stacks are his from this tick. With no hand's steps for
+  // them (no man built, an action of his that does not come) they go as before, the roll `ROLL_IN_WAIT` later.
+  const by = seat === "You" && breaker !== "You" ? (breaker as ManName) : null;
+  startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(by ? { delayTicks: rollInWaitTicks(clock), by: { seat: by, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
+  return bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
 };
+
+/**
+ * How long the world's way of a roll the dealer breaks waits before it begins, in ticks: one tick more than the
+ * stamp waits for his action (index.ts gives `stampMen` a puppet step), so the way has not begun when the stamp is
+ * written and rollways.ts can set it by his hand.
+ */
+export const rollInWaitTicks = (clock: ClockNumbers): number => Math.ceil(clock.tickHz / clock.puppetStepHz) + 1;
+
+/** The stamp of a stack of a roll's change that is not out of the dealer's hand yet, to be written again on a new way of it. */
+const changeByOf = (t: Readonly<Thing>): MoveBy | undefined =>
+  t.kind === "stack" && t.where === "man" && t.data.path === true && t.data.mvKind === "change_out" && typeof t.data.mvSeat === "string"
+    ? { seat: t.data.mvSeat as ManName, kind: "change_out", nth: Number(t.data.mvNth), of: Number(t.data.mvOf) }
+    : undefined;
 
 /**
  * A seat puts `stacks` in the pot (a man's ante, bet, call or raise): they go from the top of his piles to
@@ -321,8 +341,16 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
     });
     return take;
   }
-  take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
+  // A stack of a roll's change that the push takes before the dealer's hand has brought it out (the player's bet out
+  // of a roll he pushed: the game takes one, the roll is broken for it) keeps the dealer's stamp on its way to the
+  // pot: it comes out of his hand with the others, and goes to the pot from there.
+  const change = by ? [] : take.filter((t) => changeByOf(t));
+  take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : changeByOf(t)));
   if (by) stampTop(take);
+  else if (change.length > 0) {
+    const first = change[0]!.data.mvFirst;
+    stampTop(things.list.filter((t) => t && t.kind === "stack" && t.data.mvKind === "change_out" && t.data.mvFirst === first));
+  }
   return take;
 };
 
