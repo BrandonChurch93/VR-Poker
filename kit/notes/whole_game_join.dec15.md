@@ -347,3 +347,9 @@
 - MEASURED on lead/gameplay 7cb6d7ceccaa with my three new test files copied in: 7 story files, 55 pass, 12 todo, exit 0.
 - MEASURED in the work tree (uncommitted): roll tossed at Vince, Donnie, Sal by the scripted hands: hit, ONE spend of 5 named hands.cash:roll.You.0, rolls 1 to 0, loose stacks 15 before and after, table = game 15/19/24/19 pot 3.
 - STATED: files: src/scenes/table/rolltoss.ts (new), one early line in letgo.ts letGo, game.ts spend `rolls`, system.ts, world.ts ShopSpend.rolls, cashkept.ts. A headset: UNKNOWN.
+
+## 12:38 AM Dec 16: B8279/B8280/B8284
+- MEASURED: lead mail (2021) sent with the prerequisite list (62d8822a4255 needed; 0d615922cb38, 21180b382f70, f867351766b1 test-only) and the one-file patch against bb50b993a; check copy there tsc 0, 7 files 134 pass, 6 todo. STATED by the lead (B8280): the roll series is integrated on his tree.
+- MEASURED: local merge 3e5e9248e757 (stage 01b2e5a7 + first table 087f75345a): tsc 0; table.fine 2, storylast 6, storyroll 11, storycash 10 (+2 todo), realhands 4, answertaken 4, vincebowl 8, usedup 4, vincebowl-night 1, shop.nomoney 32 pass; men.vincebowl 2 red (two men's pins, B8247, not mine). Run not ended when written. Not pushed yet.
+- HELD (lead's base): gates 9ef056c297e7, sound a963bc036, twentyone 9bc300e66558. To join: twentyone 7376af31468d, hands 842da166afb9.
+- NEXT: endings test by the player's own hands (all-in, bust, keys, shop buys, cash, returns, another night); A9.13 and B5.01 routes. A headset: UNKNOWN.
