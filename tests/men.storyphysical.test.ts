@@ -12,7 +12,8 @@
 // his line and sent three MORE from the pot to his pile: his money on the table 15 stacks against the game's 12,
 // the pot three short; with the roll (seed 3) the table's You 4 stacks against the game's 2, the pot 24 for 26.
 // Sal started no action. After: the money on the table is the game's count, and his hand goes with the stacks.
-import { beforeAll, describe, expect, test } from "vitest";
+import * as THREE from "three";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
@@ -21,6 +22,11 @@ import type { GameEvent } from "../src/game/events";
 import { playerHands } from "../src/hands/player-script";
 import { tablePort } from "../src/hands/table-port";
 import { isPastTheLine, moneyOf, potOf, stacksWorth } from "../src/scenes/table/money";
+import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { STEPS } from "../src/scenes/table/handsteps";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
 
 const clock = clockNumbers(config);
 /** Ticks between two steps of a man's body. */
@@ -243,6 +249,172 @@ describe("B5.01 (Sal, B5.m01): the player pushes more than the round allows", ()
     expect(read).toBeGreaterThan(0);
   });
 
-  // His right hand on the extra the player pushed too many is tests/men.salslideback.test.ts (./slideback.ts).
-  test.todo("B5.01: Sal's own clip sal.act.B5.01.1 (28 steps, in his body file) is started by nothing; on the extra his right hand is laid from where the stacks lie, his left still goes by the made keys of \"slide stacks back\"; the pot's return to the player's pile goes by those keys alone");
+  // His right hand's plan on the extra is read part by part in tests/men.salslideback.test.ts (./slideback.ts);
+  // the event through his hand, in the whole game with the three men seated, is the next block.
+});
+
+// B5.01, THE EVENT THROUGH HIS HAND (the lead's B8671: "a strict event-through-hand test"). The whole game by the
+// player's own hands, as above, and the three men seated as built (rough and film), Sal's giver on the table. One
+// chain is read tick by tick, each link asked: the game's move names three stacks slid back; the table stamps
+// those three to the dealer; Sal's "slide stacks back" [You, "extra"] starts within a step of his body; each of
+// the three is drawn standing until his hand is on it, then riding his hand (a bone of his right hand within the
+// table's 60 mm of its middle on every such tick, and it no further than 15 mm off its place against his drawn
+// hold), MOVING while it rides and still moving on the last tick of it (the lead's B8625: "the pile must start
+// moving during a real touch, on or before release"), the let go no later than his action's end; then going
+// alone, no step over the table's 60 mm; then at rest in the player's money, his side of the line.
+// What it does not read: the look of his hand or of the stacks; the skin (bones are read); a roll broken (the
+// dealer's "break a roll" has no part of his built body). His own clip sal.act.B5.01.1 is started by nothing:
+// the move is played by sal.action.push-the-pot.1 with his right arm laid by sal/built/slideback.ts. The pot's
+// return to a player goes by sal/built/back.ts and is read in tests/men.salback.test.ts.
+// Ticks are counted; nothing waits on wall time. MEASURED in Node; a headset: UNKNOWN.
+const BONE_MOST_MM = 60;
+const SLIP_MOST_MM = 15;
+const CARRIED_LEAST_MM = 3;
+interface Seen { at: number; part: string; p: number[]; boneMm: number; holdMm: number; hold: number[] }
+interface Through {
+  seed: number;
+  tier: string;
+  tick: number;
+  slidBack: number;
+  sal: SalAt[];
+  /** By the thing's id: what the table stamped, and what was drawn on every tick after the move. */
+  things: Map<string, { seat: unknown; kind: unknown; action: unknown; args: unknown; seen: Seen[]; owner: string | null; pastLine: boolean; inHisMoney: boolean }>;
+  youAfter: number;
+  gameYouAfter: number;
+}
+const throughHand = async (seed: number, tier: "rough" | "film"): Promise<Through | null> => {
+  const seated: SeatedMen = await seatThree(tier);
+  const off = registerSalHandSteps(seated.men.Sal as never, config);
+  try {
+    const engine = createEngine({ seed, systems: makeSystems({ playerByHands: true }).systems });
+    const world = engine.world as World;
+    let done = false;
+    engine.setSource(
+      playerHands(config, tablePort, engine.ctx.random, {
+        override: (step, view, tries) => {
+          if (done || tries > 0 || step.what !== "turn" || view.round !== "before_draw" || view.handNumber < 2 || view.toCallStacks !== 0) return undefined;
+          done = true;
+          return { do: "push_stacks", stacks: view.betStacks + EXTRA };
+        },
+      }),
+    );
+    const bones: THREE.Object3D[] = [];
+    seated.bones.Sal.R.traverse((o) => { if ((o as THREE.Bone).isBone) bones.push(o); });
+    const hold = (seated.men.Sal as unknown as { body: { holds: { R: THREE.Object3D } } }).body.holds.R;
+    const v = new THREE.Vector3();
+    const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!) * 1000;
+    let out: Through | null = null;
+    for (let i = 0; i < 60_000 && !world.game.over; i++) {
+      engine.step(1);
+      const tick = world.tick;
+      const list = world.things.list as Thing[];
+      if (!out) {
+        const move = (world.game.happenings as GameEvent[]).find((e) => e.kind === "move" && e.seat === "You" && e.stacksSlidBack > 0) as Of<"move"> | undefined;
+        if (move) out = { seed, tier, tick, slidBack: move.stacksSlidBack, sal: [], things: new Map(), youAfter: NaN, gameYouAfter: NaN };
+        continue;
+      }
+      const at = tick - out.tick;
+      const s = world.men.Sal;
+      const last = out.sal[out.sal.length - 1];
+      if (!last || last.since !== s.actionSince || last.action !== s.action) out.sal.push({ action: s.action, args: [...s.args], since: s.actionSince, until: s.actionUntil });
+      seated.men.Sal.drawAt(world, tick);
+      seated.men.Sal.root.updateMatrixWorld(true);
+      const h = hold.getWorldPosition(v).toArray();
+      for (const t of list) {
+        if (!t || (t.kind !== "stack" && t.kind !== "roll") || t.data.mvKind !== "take_back" || Number(t.data.mvFirst) !== out.tick) continue;
+        let row = out.things.get(t.id);
+        if (!row) out.things.set(t.id, (row = { seat: t.data.mvSeat, kind: t.data.mvKind, action: t.data.mvAction, args: t.data.mvArgs, seen: [], owner: t.owner, pastLine: true, inHisMoney: false }));
+        const d = drawnOnMove(world, t, tick);
+        const p = d ? [...d.p] : [...t.p];
+        let boneMm = Infinity;
+        for (const b of bones) boneMm = Math.min(boneMm, far(b.getWorldPosition(v).toArray(), p));
+        row.seen.push({ at, part: d?.part ?? "rest", p, boneMm, holdMm: far(h, p), hold: [...h] });
+        // His action is written on the stamp when it starts (a tick or more after the move): read as it is while it rides.
+        if (d?.part === "rides") { row.action = t.data.mvAction; row.args = t.data.mvArgs; }
+        row.owner = t.owner;
+        row.pastLine = isPastTheLine([t.p[0], t.p[2]]);
+        row.inHisMoney = moneyOf(world.things, "You").some((m) => m.id === t.id);
+      }
+      if (at === REST_BY) {
+        out.youAfter = moneyOf(world.things, "You").reduce((a, t) => a + stacksWorth(t), 0);
+        out.gameYouAfter = world.game.view!.seats.You.stacks;
+        break;
+      }
+    }
+    return out;
+  } finally {
+    off();
+    seated.leave();
+  }
+};
+
+const THROUGH: [number, "rough" | "film"][] = [[1, "rough"], [2, "rough"], [1, "film"]];
+const went = new Map<string, Through | null>();
+describe("B5.01, the event through his hand: the game's move, his action, his hand on the stacks, the stacks in the player's money", () => {
+  beforeAll(async () => {
+    await readTheList();
+    for (const [seed, tier] of THROUGH) went.set(`${seed} ${tier}`, await throughHand(seed, tier));
+  }, 600_000);
+  afterAll(() => went.clear());
+
+  test.each(THROUGH)("seed %i, %s: each of the three stacks stands, rides his right hand and moves in it, goes alone and rests his", (seed, tier) => {
+    const o = went.get(`${seed} ${tier}`)!;
+    expect(o, "the over bet was made").not.toBeNull();
+    // THE GAME, THE STAMP, HIS ACTION.
+    expect(o.slidBack, "the game's move: stacks slid back").toBe(EXTRA);
+    expect(o.things.size, "things the table stamped take_back on the move").toBe(EXTRA);
+    const slide = o.sal.find((x) => x.action === "slide stacks back");
+    expect(slide, "Sal's action").toBeDefined();
+    expect(slide!.args, "its args").toEqual(["You", "extra"]);
+    expect(slide!.since - o.tick, "ticks from the move to its start").toBeGreaterThanOrEqual(0);
+    expect(slide!.since - o.tick, "ticks from the move to its start").toBeLessThanOrEqual(K);
+    const said: string[] = [];
+    for (const [id, t] of o.things) {
+      expect([t.seat, t.kind, t.action, t.args], `${id}: the stamp`).toEqual([config.game.dealer, "take_back", "slide stacks back", '["You","extra"]']);
+      // THE ORDER OF ITS PARTS: it stands, rides, goes, rests; none twice, none missing.
+      const parts = t.seen.map((x) => (x.part === "stands" ? "s" : x.part === "rides" ? "r" : x.part === "goes" ? "g" : x.part === "rest" ? "." : "?")).join("");
+      expect(parts, `${id}: the parts it is drawn in, tick by tick`).toMatch(/^s+r{2,}g+\.+$/);
+      const stands = t.seen.filter((x) => x.part === "stands");
+      const rides = t.seen.filter((x) => x.part === "rides");
+      const goes = t.seen.filter((x) => x.part === "goes");
+      const rest = t.seen.find((x) => x.part === "rest")!;
+      const step = (a: Seen, b: Seen) => Math.hypot(b.p[0]! - a.p[0]!, b.p[1]! - a.p[1]!, b.p[2]! - a.p[2]!) * 1000;
+      // STANDING: where it lay, to the hundredth of a millimetre.
+      for (const x of stands) expect(step(stands[0]!, x), `${id} +${x.at}: off its place before his hand is on it, mm`).toBeLessThan(0.01);
+      // IN HIS HAND: inside his action, a bone at it, with his drawn hold, and moving.
+      const touch = rides[0]!.at + o.tick;
+      const letGo = rides.at(-1)!.at + o.tick;
+      expect(touch, `${id}: the touch against his action's start`).toBeGreaterThan(slide!.since);
+      expect(letGo, `${id}: the let go against his action's end`).toBeLessThanOrEqual(slide!.until);
+      expect(step(stands.at(-1)!, rides[0]!), `${id}: its step onto his hand, mm`).toBeLessThan(0.01);
+      const inHold = (x: Seen) => [x.p[0]! - x.hold[0]!, x.p[1]! - x.hold[1]!, x.p[2]! - x.hold[2]!];
+      const first = inHold(rides[0]!);
+      let boneMost = 0, slipMost = 0;
+      const steps: number[] = [];
+      for (let k = 0; k < rides.length; k++) {
+        const x = rides[k]!;
+        boneMost = Math.max(boneMost, x.boneMm);
+        const now = inHold(x);
+        slipMost = Math.max(slipMost, Math.hypot(now[0]! - first[0]!, now[1]! - first[1]!, now[2]! - first[2]!) * 1000);
+        expect(x.boneMm, `${id} +${x.at}: his nearest right hand bone from its middle while it rides, mm`).toBeLessThanOrEqual(BONE_MOST_MM);
+        if (k > 0) steps.push(step(rides[k - 1]!, x));
+      }
+      expect(slipMost, `${id}: off its place against his drawn hold while it rides, mm`).toBeLessThan(SLIP_MOST_MM);
+      expect(step(rides[0]!, rides.at(-1)!), `${id}: carried in his hand, mm`).toBeGreaterThan(CARRIED_LEAST_MM);
+      expect(steps.at(-1)!, `${id}: its step on the last tick in his hand (it is moving at the let go), mm`).toBeGreaterThan(1);
+      for (const st of steps) expect(st, `${id}: a step in his hand, mm`).toBeLessThanOrEqual(STEPS.stepMostM * 1000);
+      // ALONE: no step over the table's most; then at rest, his, his side of the line, by REST_BY.
+      let freeMost = 0;
+      const after = [rides.at(-1)!, ...goes, rest];
+      for (let k = 1; k < after.length; k++) freeMost = Math.max(freeMost, step(after[k - 1]!, after[k]!));
+      expect(freeMost, `${id}: its longest step after the let go, mm`).toBeLessThanOrEqual(STEPS.stepMostM * 1000 + 1e-6);
+      expect(rest.at, `${id}: ticks from the move to its rest`).toBeLessThanOrEqual(REST_BY);
+      for (const x of t.seen.filter((y) => y.part === "rest")) expect(step(rest, x), `${id} +${x.at}: moved after its rest, mm`).toBeLessThan(0.01);
+      expect([t.owner, t.pastLine, t.inHisMoney], `${id}: whose it is at the end, past the line, among the player's money`).toEqual(["You", false, true]);
+      said.push(`${id} stands to +${stands.at(-1)!.at}, rides +${rides[0]!.at} to +${rides.at(-1)!.at} (bone ${Math.min(...rides.map((x) => x.boneMm)).toFixed(1)} to ${boneMost.toFixed(1)} mm, against his hold ${slipMost.toFixed(1)} mm, steps ${steps.map((x) => x.toFixed(1)).join(" ")}), goes +${goes[0]!.at} (longest step ${freeMost.toFixed(1)} mm), rests +${rest.at}`);
+    }
+    // THE MONEY: on the table the player has what the game says.
+    expect(o.youAfter, `the player's money on the table ${REST_BY} ticks after, against the game's`).toBe(o.gameYouAfter);
+    console.log(`MEASURED B5.01 through his hand, seed ${seed}, ${tier}: the move on tick ${o.tick}, slid back ${o.slidBack}; Sal "slide stacks back" [${slide!.args}] +${slide!.since - o.tick} to +${slide!.until - o.tick}; ${said.join("; ")}; the player's money ${o.youAfter} for the game's ${o.gameYouAfter}`);
+  });
 });
