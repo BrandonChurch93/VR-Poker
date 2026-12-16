@@ -53,6 +53,61 @@ export const drawnSeconds = (unit: string, action: string, variant: number): num
   const of = (builtSeconds.drawn as Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>)[unit];
   return of?.[action]?.[variant] ?? null;
 };
+/**
+ * THE THINGS DONE TO A MAN THAT HIS BODY ANSWERS WITH A MOVE OF ITS OWN (the names of script/shop_events.json;
+ * the body's `<unit>.answer.<name>.1`). The place in this list is the variant of the action "answer": a place
+ * is never taken out or moved, new names go at the end (a kept take holds the number).
+ */
+export const ANSWER_EVENTS: readonly string[] = [
+  "use.darts.hit.sal",
+  "use.ball.head.sal",
+  "use.ball.hit.sal",
+  "use.quarters.hit.sal",
+  "use.camera.shot.sal",
+  "use.hairspray.spray.sal",
+  "use.hairspray.fire.sal",
+  "use.firecrackers.single.sal",
+  "use.extinguisher.blast.sal",
+  "use.clippers.sides.sal",
+  "use.clippers.bald.sal",
+  "use.clippers.newhair.sal",
+  "use.clippers.skin.sal",
+  "use.tonic.grow.sal",
+  "use.tonic.nothing.sal",
+  "hands.slap.sal",
+  "hands.pat.sal",
+  "hands.drink.sal",
+  "hands.hair.sal",
+  "hands.head.sal",
+  "hands.peanut.sal",
+  "hands.cards.sal",
+  "hands.throw.sal",
+  "hands.cutter.sal",
+  "hands.grab.cigar.sal",
+  "hands.grab.glass.sal",
+  "hands.grab.cards.sal",
+  "hands.grab.money.sal",
+  "temper.sal.2",
+];
+/** The answers the body holds that are not started, each with what it waits for. */
+export const ANSWER_WAITS: Readonly<Record<string, string>> = {
+  "use.lighter.flame.sal": "the moment's line C9.03 starts \"lean in\" and that plays the same move (sal.act.C9.03.1); started here too he would lean in twice",
+  "hands.fist.sal": "the moment's line H1.04 starts \"lean back\" and that plays his lean out of reach (sal.act.H1.04.1); started here too he would lean back twice",
+  "hands.cash.sal": "money_spent starts \"take the money\" on the same tick, and the sound of the stack picked up is on that action's mark (src/sound/system.ts); it takes one action that carries both, agreed with the sound's builder",
+  "temper.sal.3": "the performance is a stand-in by the lead's B108 (the reach stops at the edge of what he can reach from his chair); it takes the fine drawn in his hand",
+};
+/** The variant of "answer" for a thing done, or -1 where no answer is started for it. */
+export const answerVariant = (event: string): number => ANSWER_EVENTS.indexOf(event);
+/** The man a thing is done to, by its name (`hands.slap.sal`, `temper.sal.2`): his unit, or null. */
+const unitOfEvent = (event: string): string | null => event.split(".").find((part) => part === "sal" || part === "vince" || part === "donnie") ?? null;
+/** The seconds of the answer to a thing done: those of the performance of the man it is done to; null where he has none. By the name alone: the game's pace, not a pick, sets a reaction's length. */
+export const answerSeconds = (event: string): number | null => {
+  const v = answerVariant(event), unit = unitOfEvent(event);
+  return v < 0 || unit === null ? null : drawnSeconds(unit, "answer", v);
+};
+/** True where the man named has an answer of his own to the thing done to him, by the seconds of his built body. */
+export const answers = (man: string, event: string): boolean => unitOfEvent(event) === man.toLowerCase() && answerSeconds(event) !== null;
+
 export interface ActionDef {
   /** game: the game's own happening, it cuts whatever he is doing. react: only when he is free. business: his idle business. */
   kind: ActionKind;
@@ -626,6 +681,17 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
       if (v === 2) return [{ at: 0.3, lean: -0.18 * g, side: 0.1 * g, R: R("restR", 0.02, 0.18, -0.22), tilt: 0.08 }, { at: 0.85, side: 0.06 * g }];
       return [{ at: 0.3, lean: -0.22 * g, R: R("restR", 0, 0, -0.1), nod: -0.1 }, { at: 0.85, lean: -0.18 * g }];
     },
+  },
+  // His answer to a thing the player does to him (respond.ts, thing_done): the variant is the thing's place in
+  // ANSWER_EVENTS, by the argument, and the seconds are those of his body's own answer. The keys are the
+  // stand-in's: a start back with the shoulders up, the same for every thing.
+  answer: {
+    kind: "react",
+    seconds: (a) => answerSeconds(String(a[0])) ?? 1,
+    variants: ANSWER_EVENTS.length,
+    variantOf: (a) => Math.max(0, answerVariant(String(a[0]))),
+    look: "You",
+    keys: (_v, _a, ch) => [{ at: 0.15, move: 0.12, lean: -0.14 * ch.gesture, shrug: 0.6, brow: 0.6 }, { at: 0.8, lean: -0.06 * ch.gesture, shrug: 0.2 }],
   },
   "lean in": { kind: "react", seconds: fixed(1), variants: 1, look: "You", keys: (_v, _a, ch) => [{ at: 0.3, lean: 0.25 * ch.gesture, nod: -0.05, brow: 0.5 }, { at: 0.8, lean: 0.2 * ch.gesture }] },
   nod: { kind: "react", seconds: fixed(0.8), variants: 1, keys: () => [{ at: 0.4, move: 0.15, nod: 0.22 }, { at: 0.75, nod: 0.04 }] },

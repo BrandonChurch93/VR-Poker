@@ -16,7 +16,7 @@
 //      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
 import type { ManState } from "../../../core/world";
 import { laughOnBeats } from "../../men/laughs";
-import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
+import { ACTIONS, ANSWER_EVENTS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
 
 /** The puppet's action -> the part id, as src/scenes/sal/parts.ts has it (tests/scene.sal.played.test.ts holds the two equal). */
 export const PART_OF: Readonly<Record<string, string>> = {
@@ -85,6 +85,8 @@ export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> =
     "sal.action.idle-at-the-table.4",
     "sal.action.idle-at-the-table.5",
   ],
+  // His answer to a thing done to him: variant v is the thing ANSWER_EVENTS[v] (puppet/actions.ts).
+  answer: ANSWER_EVENTS.map((event) => `sal.answer.${event}.1`),
 };
 
 /**
@@ -122,11 +124,17 @@ const ownProp = <T>(rec: Readonly<Record<string, T>>, key: string): T | undefine
 /** Rules 1, 2 and 4 for one puppet action and variant. `names`: every performance name of the body's file. */
 export const playedFor = (action: string, variant: number, names: ReadonlySet<string>): Played => {
   const part = ownProp(PART_OF, action);
+  const safeVariant = Number.isFinite(variant) ? Math.max(0, Math.trunc(variant)) : 0;
+  const explicit = ownProp(VARIANT_PERFORMANCES, action);
+  // An action with no part of its own whose every variant is named (his answers): the named one plays.
+  if (!part && explicit) {
+    const name = explicit[safeVariant] ?? null;
+    if (!name || !names.has(name)) return { kind: "NONE", name: null, why: `the file holds no performance ${name ?? `for variant ${variant}`}` };
+    return { kind: "PLAYS", name, why: `variant ${safeVariant} is named: ${name}` };
+  }
   if (!part) return { kind: "NONE", name: null, why: "parts.ts names no part for this action" };
   const inFile = countOf(part, names);
   if (inFile === 0) return { kind: "NONE", name: null, why: `the file holds no performance of ${part}` };
-  const safeVariant = Number.isFinite(variant) ? Math.max(0, Math.trunc(variant)) : 0;
-  const explicit = ownProp(VARIANT_PERFORMANCES, action);
   if (explicit) {
     const name = explicit[safeVariant] ?? null;
     if (!name || !names.has(name)) return { kind: "NONE", name: null, why: `the file holds no performance ${name ?? `for variant ${variant}`}` };

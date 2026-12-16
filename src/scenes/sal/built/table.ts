@@ -1,7 +1,7 @@
 // THE TABLE FROM THE GAME TO THE BODY'S FILE AND BACK, as text. Made by `npm run sal:played`
 // (played.tool.ts) and never by hand; tests/scene.sal.played.test.ts holds that every row is in it once.
 // No file is read here: the tool and the test hand in what they read.
-import { ACTIONS } from "../puppet/actions";
+import { ACTIONS, ANSWER_WAITS, answerVariant } from "../puppet/actions";
 import { ACT_OF_LINE, countOf, LOOKS, PART_OF, playedFor, SIDE_PARTS, type CigarStepsRow } from "./played";
 
 export interface TableInput {
@@ -92,7 +92,13 @@ export const gameRows = (input: TableInput): GameRow[] => {
     else rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: "the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one)" });
   }
   for (const id of input.answers) {
-    rows.push({ id: `answer ${id.slice("sal.answer.".length)}`, kind: "NONE", name: null, why: "the puppet starts no action for an answer: respond.ts answers thing_done with a look, drink_poured_for with \"sip\", money_spent with \"take the money\"" });
+    const event = id.slice("sal.answer.".length);
+    const name = `${id}.1`;
+    const v = answerVariant(event);
+    if (v >= 0 && names.has(name)) rows.push({ id: `answer ${event}`, kind: "PLAYS", name, why: `respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place ${v}); that action plays the answer's own performance` });
+    else if (v >= 0) rows.push({ id: `answer ${event}`, kind: "NONE", name: null, why: `respond.ts starts "answer" for it, and the file holds no ${name}` });
+    else if (ANSWER_WAITS[event]) rows.push({ id: `answer ${event}`, kind: "NONE", name: null, why: `the puppet starts no action for this answer. It waits: ${ANSWER_WAITS[event]}` });
+    else rows.push({ id: `answer ${event}`, kind: "NONE", name: null, why: "the puppet starts no action for this answer: respond.ts answers the thing with a look (actions.ts, ANSWER_EVENTS, does not name it)" });
   }
   return rows;
 };
