@@ -614,13 +614,16 @@ const lyingYawOf = (t: Thing): number => (t.data.path === true && typeof t.data.
  */
 export const stacksMeet = (ax: number, az: number, ayaw: number, bx: number, bz: number, byaw: number): boolean => {
   const size = KINDS.stack!.size;
-  const hx = size[0] / 2;
-  const hz = size[2] / 2;
+  return boxesMeet(size[0] / 2, size[2] / 2, ax, az, ayaw, bx, bz, byaw);
+};
+/** `stacksMeet`'s question of two boxes of one size, `hx` by `hz` from the middle to the sides. */
+const boxesMeet = (hx: number, hz: number, ax: number, az: number, ayaw: number, bx: number, bz: number, byaw: number): boolean => {
   const dx = bx - ax;
   const dz = bz - az;
-  // Nearer than a stack is wide: they meet, however they are turned. Farther than two corners reach: they do not.
+  // Nearer than the box is wide: they meet, however they are turned. Farther than two corners reach: they do not.
   const d2 = dx * dx + dz * dz;
-  if (d2 < 4 * hz * hz) return true;
+  const least = hx < hz ? hx : hz;
+  if (d2 < 4 * least * least) return true;
   if (d2 >= 4 * (hx * hx + hz * hz)) return false;
   // As `footprintHolds` turns a box: its long side lies along (c, -s), its short side along (s, c).
   const ac = Math.cos(ayaw);
@@ -636,11 +639,34 @@ export const stacksMeet = (ax: number, az: number, ayaw: number, bx: number, bz:
   if (Math.abs(dx * bs + dz * bc) >= hz + hx * ls + hz * ll) return false;
   return true;
 };
-/** The pile rule's question of one thing under another: a pot stack over a pot stack by their outlines, every other pair by the middle. */
-const holdsUnder = (self: Thing, selfPot: boolean, g: Thing, x: number, z: number, kind: Kind): boolean => {
-  if (selfPot && isPotStack(g)) {
-    PILE_TALLY.holds++;
-    return stacksMeet(x, z, lyingYawOf(self), g.p[0], g.p[2], yawOf(g.q));
+/**
+ * THE ROW'S RULE (the lead's B8383, Dec 16, 2026: a man's "five playing cards"; the first table's word of
+ * 3:20 AM that day: "outlines for two cards of one seat's row. Keep it to that pair only: both kind card,
+ * data.spot "row", the same data.seat"). A man's row is stepped 22 mm and a card is 63.5 mm wide: two cards
+ * two slots apart share 19.5 mm of their outlines and neither's middle lies on the other, so by the middle's
+ * rule they lay in one plane through one another once the card between them was gone (MEASURED on a745e2b9
+ * by tests/table.rowlayers, hand.deal seeds 1987 and 3: 27,143 pair ticks). A row card rests on the highest
+ * card of its own row its OUTLINE lies over. Only two cards of one seat's row are read so.
+ */
+const isRowCard = (t: Thing): boolean => t.kind === "card" && t.data !== undefined && t.data.spot === "row" && typeof t.data.seat === "string";
+const CARD_HX = KINDS.card!.size[0] / 2;
+const CARD_HZ = KINDS.card!.size[2] / 2;
+/**
+ * The pile rule's question of one thing under another: a pot stack over a pot stack, and a row card over a
+ * card of its own row, by their outlines; every other pair by the middle. (`selfOut`: is `self` a pot stack
+ * or a row card, asked once for a walk.)
+ */
+const holdsUnder = (self: Thing, selfOut: boolean, g: Thing, x: number, z: number, kind: Kind): boolean => {
+  if (selfOut) {
+    if (self.kind === "stack") {
+      if (isPotStack(g)) {
+        PILE_TALLY.holds++;
+        return stacksMeet(x, z, lyingYawOf(self), g.p[0], g.p[2], yawOf(g.q));
+      }
+    } else if (isRowCard(g) && g.data.seat === self.data.seat) {
+      PILE_TALLY.holds++;
+      return boxesMeet(CARD_HX, CARD_HZ, x, z, lyingYawOf(self), g.p[0], g.p[2], yawOf(g.q));
+    }
   }
   return footprintHolds(g, x, z, kind);
 };
@@ -850,7 +876,8 @@ const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): read
 const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
   PILE_TALLY.walks++;
   const selfPot = isPotStack(self);
-  const yawNow = selfPot ? lyingYawOf(self) : 0;
+  const selfOut = selfPot || isRowCard(self);
+  const yawNow = selfOut ? lyingYawOf(self) : 0;
   if (x === askedX && z === askedZ && yawNow === askedYaw) {
     PILE_TALLY.sameAsks++;
   } else {
@@ -873,7 +900,7 @@ const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: 
       if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
       const kind = hasKind(g.kind) ? KINDS[g.kind] : undefined;
       if (!kind || !kind.flat) continue;
-      if (holdsUnder(self, selfPot, g, x, z, kind)) coverList.push(g);
+      if (holdsUnder(self, selfOut, g, x, z, kind)) coverList.push(g);
     }
     askedX = x;
     askedZ = z;
@@ -907,6 +934,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
   let selfAt = -1;
   const here = y !== NOT_THERE_YET;
   const selfPot = isPotStack(self);
+  const selfOut = selfPot || isRowCard(self);
   pileThing = undefined;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
@@ -941,7 +969,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
       if (selfAt < 0) selfAt = list.indexOf(self);
       if (i > selfAt) continue;
     }
-    if (holdsUnder(self, selfPot, g, x, z, kind)) { top = gTop; pileThing = g; }
+    if (holdsUnder(self, selfOut, g, x, z, kind)) { top = gTop; pileThing = g; }
   }
   return Math.max(0, top - groundYRim(x, z, top, radiusOf(self), halfOf(self)));
 };
