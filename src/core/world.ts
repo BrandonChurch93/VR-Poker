@@ -786,6 +786,8 @@ export interface UiSlice {
   screen: "page" | "seated" | "over";
   /** The tick the help last opened or closed, so the card folds out and in on the game clock. */
   helpSince: number;
+  /** Forearm fold hysteresis and animation origin, only while open or closing. */
+  helpFold?: { foldedDown: boolean; foldSince: number };
   /** The press-and-hold item of the help card under a fingertip now and the tick the hold began; null when none. */
   hold: { item: "setSeat" | "leave"; fromTick: number } | null;
 }

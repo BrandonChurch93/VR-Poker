@@ -22,10 +22,9 @@ import {
 import { KINDS } from "../scenes/table/kinds";
 import type { Pixels } from "./lettering/lettering";
 import { handsTuning } from "../hands/tuning";
-import { helpOnWrist } from "./help";
+import { helpOnWrist, helpSheetAt } from "./help";
 import { capMetresFor, turnedTo } from "./placer";
-import { captionRows, helpFoldStateOf, playerCardsBox } from "./system";
-import { ui } from "./tuning";
+import { captionRows, playerCardsBox } from "./system";
 import { CARD_DARK_FLOOR, CARD_DARK_TINT, captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
 import { watchSeat } from "../hands/watch-seat";
 import { buildWatch3D } from "./watch3d";
@@ -396,8 +395,6 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   const helpTabMatrix = new THREE.Matrix4();
   const helpTabPos = new THREE.Vector3();
   const helpTabQuat = new THREE.Quaternion();
-  const helpFoldRot = new THREE.Quaternion();
-  const Z_AXIS = new THREE.Vector3(0, 0, 1);
 
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const u = world.ui;
@@ -472,21 +469,13 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     }
 
     // The help card: folds out of the watch on the left wrist and back in, on the game clock.
-    const foldTicks = Math.max(1, Math.round(ui.watch.foldSeconds * ctx.clock.tickHz));
-    const since = Math.min(1, Math.max(0, (frame.tick - u.helpSince) / foldTicks));
-    const open = u.helpOpen ? since : 1 - since;
-    // Fault 6 (B401 4a): when dial > 40 deg off eye, fold flat along the forearm in 0.25 s; inside 30 deg stand again in 0.25 s.
-    const foldSt = helpFoldStateOf(world);
-    const downTicks = Math.max(1, Math.round(0.25 * ctx.clock.tickHz));
-    const downSince = Math.min(1, Math.max(0, (frame.tick - foldSt.foldSince) / downTicks));
-    const downRaw = foldSt.foldedDown ? downSince : foldSt.foldSince > 0 ? 1 - downSince : 0;
-    const foldDown = downRaw * downRaw * (3 - 2 * downRaw);
+    const guide = helpSheetAt(world, c, frame.tick);
     helpSheet.visible = false;
     if (helpBack) helpBack.visible = false;
     if (helpTab) helpTab.visible = false;
     let roughHelpKey: string | null = null;
     let roughHelpPixels: WordCard["pixels"] | null = null;
-    if (open > 0 && (u.helpOpen || u.helpSince > 0)) {
+    if (guide) {
       const holdTicks = Math.max(1, Math.round(handsTuning.watchHoldSeconds * ctx.clock.tickHz));
       // The fill of a held item is drawn in a few steps, so a hold makes a handful of pictures and no more.
       const share = u.hold ? Math.min(1, Math.round(((frame.tick - u.hold.fromTick) / holdTicks) * 8) / 8) : 0;
@@ -503,21 +492,13 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         hm.emissive.setHex(effectiveDark > 0.001 ? CARD_DARK_TINT : 0x000000);
         hm.emissiveIntensity = CARD_DARK_FLOOR * effectiveDark;
       }
-      // Standing pose rotates smoothly -86 deg around local Z (along the forearm) and folds to 22% height when foldDown = 1.
-      helpFoldRot.setFromAxisAngle(Z_AXIS, -foldDown * ((86 * Math.PI) / 180));
-      helpSheet.quaternion.copy(wristTurn).multiply(onWrist).multiply(helpFoldRot);
-      const effHeight = on.heightM * open * (1 - 0.78 * foldDown);
-      // It unfolds from its lower edge, which stays at the watch's fold tab.
-      // When folded along the forearm (foldDown -> 1), slide 36 mm toward the elbow so it sits clear of the watch bezel.
-      offset.set(on.foot[0] - 0.012 * foldDown, on.foot[1], on.foot[2] + 0.036 * foldDown).applyQuaternion(wristTurn);
-      helpSheet.position.fromArray(wrist.p).add(offset);
-      offset.set(0, effHeight / 2, 0).applyQuaternion(helpSheet.quaternion);
-      helpSheet.position.add(offset);
-      helpSheet.scale.set(on.widthM, effHeight, 1);
+      helpSheet.quaternion.fromArray(guide.q);
+      helpSheet.position.fromArray(guide.p);
+      helpSheet.scale.set(guide.widthM, guide.heightM, 1);
 
       // Fault 17 (B401 4c) + B690 (2)(a): tuck cardstock fold tab strictly above the watch bezel
       // (x = -0.020 -> -0.018 m, 8 mm tall, y = 0.0195 m under the case back) so 100% of the dial is clear.
-      helpTabQuat.copy(wristTurn).multiply(onWrist);
+      helpTabQuat.fromArray(guide.standing);
       offset.set(on.foot[0] + 0.0015, 0.0195, on.foot[2]).applyQuaternion(wristTurn);
       helpTabPos.fromArray(wrist.p).add(offset);
       helpTabMatrix.compose(helpTabPos, helpTabQuat, watchScale);
@@ -527,7 +508,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         helpBack.quaternion.copy(helpSheet.quaternion);
         offset.set(0, 0, -0.0009).applyQuaternion(helpSheet.quaternion);
         helpBack.position.copy(helpSheet.position).add(offset);
-        helpBack.scale.set(on.widthM, effHeight, 1);
+        helpBack.scale.copy(helpSheet.scale);
       }
       if (helpTab) {
         helpTab.visible = true;

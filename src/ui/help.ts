@@ -2,9 +2,10 @@
 // for the drawing (words3d.ts) and for whoever reads a fingertip on them (src/hands), so what is
 // pressed is what is seen. No three.js and no browser in this file.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { Vec3 } from "../core/world";
+import type { Vec3, World } from "../core/world";
+import { add, clamp01, qAxis, qMul } from "../hands/math";
 import { capPxFor, helpCard } from "./cards";
-import { capMetresFor } from "./placer";
+import { capMetresFor, quatOfAxes, rectOfPlacement, turn, type Rect, type SeatView } from "./placer";
 import { ui } from "./tuning";
 
 export interface HelpOnWrist {
@@ -47,4 +48,33 @@ export const helpOnWrist = (c: ShowcaseConfig = config): HelpOnWrist => {
   const value: HelpOnWrist = { widthM, heightM, foot, right, up, facing, spots: { setSeat: spotOf("setSeat"), leave: spotOf("leave") } };
   kept = { c, value };
   return value;
+};
+
+export const helpFoldTicks = (c: ShowcaseConfig) => Math.max(1, Math.round(ui.watch.foldSeconds * c.clock.tickHz));
+
+/** The actual sheet at the drawn tick, including the closing tail and the fold toward the elbow.
+ * Drawing and caption clearance must use the same pose, even on a copied capture world. */
+export const helpSheetAt = (world: Readonly<World>, c: ShowcaseConfig, tick = world.tick) => {
+  const u = world.ui;
+  if (!u.helpOpen && !u.helpSince) return null;
+  const since = clamp01((tick - u.helpSince) / helpFoldTicks(c));
+  const open = u.helpOpen ? since : 1 - since;
+  if (open <= 0) return null;
+  const fold = u.helpFold;
+  const elapsed = clamp01((tick - (fold?.foldSince ?? 0)) / Math.max(1, Math.round(0.25 * c.clock.tickHz)));
+  const amount = fold?.foldedDown ? elapsed : fold?.foldSince ? 1 - elapsed : 0;
+  const down = amount * amount * (3 - 2 * amount);
+  const on = helpOnWrist(c);
+  const wrist = world.hands.left.wrist;
+  const standing = qMul(wrist.q, quatOfAxes(on.right, on.up, on.facing));
+  const q = qMul(standing, qAxis([0, 0, 1], -down * ((86 * Math.PI) / 180)));
+  const heightM = on.heightM * open * (1 - 0.78 * down);
+  // Keep the lower edge at the tab; slide 36 mm toward the elbow when flat to clear the bezel.
+  const foot = add(wrist.p, turn([on.foot[0] - 0.012 * down, on.foot[1], on.foot[2] + 0.036 * down], wrist.q));
+  return { p: add(foot, turn([0, heightM / 2, 0], q)), q, widthM: on.widthM, heightM, standing };
+};
+
+export const helpRectForView = (world: Readonly<World>, view: SeatView, c: ShowcaseConfig, tick = world.tick): Rect | null => {
+  const sheet = helpSheetAt(world, c, tick);
+  return sheet ? rectOfPlacement(view, sheet) : null;
 };

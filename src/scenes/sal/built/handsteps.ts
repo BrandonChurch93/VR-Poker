@@ -18,6 +18,7 @@ import { capDrawHold } from "./drawheight";
 
 export { makeSalFineGiver };
 import { backStepsOf, bakeBackReach, type BackReach } from "./back";
+import { slideBackStepsOf } from "./slideback";
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -295,6 +296,9 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       // A stack that comes back: his right hand on it where it lies, by the action's own ticks (./back.ts; the lead's B8454).
       const back = backStepsOf(move, k, track.R, backReach?.get(clipName) ?? null, backReach?.get(HOME_PERFORMANCE)?.tips[0] ?? null);
       if (back) return back;
+      // The player's extra he slides back (B5.01): his hand is laid by ./slideback.ts, and the stacks ride that hand.
+      const extra = slideBackStepsOf(move);
+      if (extra) return extra;
       const meet = keys.handsMeetThePile?.[0];
       if (!meet) return null;
       const touchStep = meet.step;
