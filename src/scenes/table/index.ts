@@ -40,6 +40,7 @@ import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { keepThrownCash } from "./cashkept";
 import { oweOf, stepOwed } from "./owed";
 import { stepOwedBack } from "./owedback";
+import { stepTerminal } from "./terminal";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
@@ -445,6 +446,7 @@ export const system: System = {
     world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
     delete world.things.waitingSwap;
+    delete world.things.terminal;
     delete world.things.peanutActs;
     delete world.things.owed;
     delete world.things.owedTaken;
@@ -500,6 +502,8 @@ export const system: System = {
     stepOwed(world, safeTick, clock);
     // A collected price the game has given back comes back onto the player's pile (owedback.ts; B9280).
     stepOwedBack(world, safeTick, clock);
+    // What still stands at the night's end is settled to the game's count, once, in the dark (terminal.ts; B9326).
+    stepTerminal(world, safeTick);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
     // A man's own break that no hand has steps for goes as it did before it was his hand's move (rollways.ts; B9047, B9069).

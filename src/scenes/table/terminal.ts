@@ -1,0 +1,123 @@
+// THE MONEY LEFT STANDING AT THE NIGHT'S END IS SETTLED TO THE GAME'S COUNT, ONCE, IN THE DARK (the lead's B9326,
+// Dec 16, 2026: "own the terminal money reconciliation explicitly (table 20 found a spent but STILL HELD roll with
+// three of five hidden change stacks owed). Leave allowed anytime; on watch Leave, keys kept/lost, terminal:
+// cancel/refund undelivered orders once, release dead grips naturally as night winds down, then settle physical
+// remnants to the final ledger in the dark, no fresh charge, coins flying alone on a lit table, duplication or
+// waits for input after exit. Ordinary hand end is not a terminal or charge cancel.").
+//
+// WHAT IS ALREADY DONE AT A TERMINAL, AND STAYS AS IT IS. With the night over (the game's view, from the leave or
+// any other end): the game gives back the price of every thing not yet handed over, once (game.ts, giveBackHeld);
+// owed.ts (settlePrices) drops what the dealer has not yet taken of it; owedback.ts brings back what he has. A row
+// still charged (its thing was handed over) is still taken by his hand while the table is lit, as before.
+//
+// WHAT WAS LEFT. Two things no hand ends once the player is gone (the table builder's read, 4:26 PM MT):
+//   1. THE CHANGE OF A ROLL NEVER HANDED OVER. The game broke his roll; he kept hold of it (or let it fall and no
+//      fresh gesture came); its five stand in the dealer's hand, the player's by owner and count, on no tick out.
+//   2. A ROW STILL OWED that no take can reach (its stacks are those five; or no stack lies free for it).
+//
+// NOW, each tick, after owed.ts and owedback.ts and before the tick's stamps (index.ts):
+//   WHEN     only with the night over AND ended (`world.game.over`) AND the lamp down (off, level 0): one tick,
+//            once for the night (`things.terminal.settled`). Never at a hand's end. If the lamp is not down
+//            TERMINAL_DARK_MOST_TICKS after the end it is done then (no wait without end) and says so (`lit`).
+//   CHANGE   every break rollways.ts lists (heldChangeOf): closed by the table's own closeHeldChange (its stamps
+//            and ways off; nothing of this file deletes one), then each of its stacks is laid at rest where its
+//            own way was to end, on the owner's pile: no way, no flight, no hand. The roll, spent, is put away if
+//            no hand has it; one still in the player's hand is left to that hand (the hands are not this file's).
+//   ROWS     each row still owed, the oldest first: that many of the payer's stacks that lie on his pile, the
+//            highest first, are the house's (out of the game, as a take leaves them) or the man's (laid on his
+//            pile) with what they paid written on them as a take writes it. The game's count is not touched: it
+//            was debited at the spend. Where fewer lie than are owed the rest stays a row and is counted (`short`).
+//   SAID     `world.things.terminal.settled`: the tick, the breaks and their stacks, the rows and their stacks,
+//            what could not be settled. No `owedTaken`, no sound's cue: nothing is shown or heard of it.
+// WHAT IT DOES NOT DO. It opens no hand and asks the dealer for no gesture; it makes and removes no stack; it
+// charges nothing; a break his action is already written on is his hand's move and is left to end on its own.
+import type { OwedRow, Thing, World } from "../../core/world";
+import type { SeatName } from "../../game/events";
+import { qLying } from "./kinds";
+import { moneyOf, nextPilePlace } from "./money";
+import { closeHeldChange, heldChangeOf } from "./rollways";
+import { layAt } from "./things";
+
+/** The most ticks after the night's end the settlement waits for the lamp to be down (its dimming is 0.6 s). */
+export const TERMINAL_DARK_MOST_TICKS = 600;
+
+export interface TerminalSettled {
+  tick: number;
+  /** True when it was done with the lamp not down (the wait's limit): never expected. */
+  lit: boolean;
+  change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again"; stacks: string[]; rollInHand: string | null }[];
+  rows: { n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; what: string; things: string[]; short: number }[];
+}
+
+const fin = (v: unknown, or: number): number => (typeof v === "number" && Number.isFinite(v) ? v : or);
+
+/** The lamp is down: off and at level 0 (room.ts dims it from the night's end; a world with no room is dark). */
+export const lampDown = (world: Readonly<World>): boolean => {
+  const lamp = world.room?.lamp;
+  return !lamp || (lamp.on !== true && !(lamp.level > 0));
+};
+
+/** One tick of the night's end: see the head of this file. Called after stepOwedBack, before stampMen. */
+export const stepTerminal = (world: World, tick: number): void => {
+  const things = world.things;
+  const view = world.game.view;
+  if (!view?.nightOver) return;
+  const term = things.terminal ?? (things.terminal = { over: tick, ended: null, settled: null });
+  if (term.settled) return;
+  if (term.ended === null) {
+    if (world.game.over !== true) return;
+    term.ended = tick;
+  }
+  const dark = lampDown(world);
+  if (!dark && tick - term.ended < TERMINAL_DARK_MOST_TICKS) return;
+  const settled: TerminalSettled = { tick, lit: !dark, change: [], rows: [] };
+  // 1. THE CHANGE STILL IN THE DEALER'S HAND: closed by the table, then laid where its own way was to end.
+  for (const entry of heldChangeOf(world)) {
+    const stacks = entry.stacks.map((id) => things.list.find((t) => t.id === id)).filter((t): t is Thing => !!t);
+    const roll = things.list.find((t) => t.id === entry.roll);
+    closeHeldChange(world, entry.brokeAt);
+    stacks.forEach((t, k) => {
+      const place = nextPilePlace(things, entry.owner, k);
+      const x = fin(t.data.toX, place.at[0]);
+      const z = fin(t.data.toZ, place.at[1]);
+      layAt(things, t, x, z, qLying(fin(t.data.toYaw, place.yaw)));
+    });
+    if (roll && roll.heldBy === null) {
+      roll.where = "away";
+      roll.v = [0, 0, 0];
+      roll.w = [0, 0, 0];
+    }
+    settled.change.push({ roll: entry.roll, owner: entry.owner, brokeAt: entry.brokeAt, state: entry.state, stacks: stacks.map((t) => t.id), rollInHand: roll?.heldBy ?? null });
+  }
+  // 2. THE ROWS STILL OWED: the payer's lying stacks, the highest first, are whose the game says they are.
+  const rows = things.owed ?? [];
+  for (const row of rows) {
+    if (!(row.stacks > 0)) continue;
+    const lying = moneyOf(things, "You")
+      .filter((t) => t.kind === "stack" && t.where === "table" && t.heldBy === null && t.data.path !== true)
+      .sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? 1 : -1));
+    const mine = lying.slice(0, row.stacks);
+    mine.forEach((t, k) => {
+      t.data.owedRow = row.n;
+      t.data.owedKind = row.kind;
+      t.data.owedSpent = row.spent;
+      t.data.owedTick = tick;
+      t.data.owedTerminal = tick;
+      if (row.to === "house") {
+        t.data.spot = "gone";
+        t.where = "away";
+      } else {
+        const place = nextPilePlace(things, row.to, k);
+        t.owner = row.to;
+        t.data.pile = place.pile;
+        layAt(things, t, place.at[0], place.at[1], qLying(place.yaw));
+      }
+    });
+    row.stacks -= mine.length;
+    row.aim = null;
+    row.take = null;
+    settled.rows.push({ n: row.n, kind: row.kind, to: row.to, what: String(row.what), things: mine.map((t) => t.id), short: Math.max(0, row.stacks) });
+  }
+  if (rows.some((r) => r.stacks <= 0)) things.owed = rows.filter((r) => r.stacks > 0);
+  term.settled = settled;
+};

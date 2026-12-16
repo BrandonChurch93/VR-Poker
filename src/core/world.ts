@@ -226,6 +226,20 @@ export interface ThingsSlice {
    * (owedback.ts; the lead's B9280): the dealer's hand, the stacks' names. Most recent, as `owedTaken`.
    */
   owedBack?: { tick: number; hand: OwedRow["hand"]; to: "You"; things: string[]; stacks: number };
+  /**
+   * The night's end at the table (terminal.ts; the lead's B9326): the tick the night was first seen over, the tick
+   * it was seen ended, and what was settled to the game's count in the dark, once. Not there in a night that goes on.
+   */
+  terminal?: {
+    over: number;
+    ended: number | null;
+    settled: {
+      tick: number;
+      lit: boolean;
+      change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again"; stacks: string[]; rollInHand: string | null }[];
+      rows: { n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; what: string; things: string[]; short: number }[];
+    } | null;
+  };
   /** The held peanut and fingertip for each return. The fingertip stays at the
    * release for the hand's recovery, while the thing itself flies freely. */
   peanutActs?: {
