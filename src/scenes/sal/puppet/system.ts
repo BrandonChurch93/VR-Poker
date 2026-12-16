@@ -175,6 +175,18 @@ const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.cal
  * as behind a top up. The cause is the carry and the time is the action's own. The slide of what the player
  * pushed too much back to the player (B5.01) is not one of these and goes as it did.
  */
+/**
+ * A RETURN OF SEVERAL STACKS UNDER ONE HAND (the lead's B8528, B8542): his hand comes over each stack of the
+ * return before it goes to the pile (built/back.ts, `BACK.hopSteps` steps of his body a further stack), so the
+ * action is that much longer than its seconds: 3 steps a stack after the first, by the count the game's event
+ * gave (respond.ts puts it last in the args), no more than `BACK_MOST` stacks. A count of the game, not a
+ * measure of the night: the length is the same whatever plays.
+ */
+const BACK_MOST = 5;
+const backMoreTicks = (args: readonly (string | number)[], k: number): number => {
+  const n = args[args.length - 1];
+  return typeof n === "number" && Number.isFinite(n) && n > 1 ? 3 * k * (Math.min(BACK_MOST, Math.floor(n)) - 1) : 0;
+};
 const carriesBack = (action: string, args: readonly (string | number)[]): boolean => action === "take stacks back" || (action === "slide stacks back" && args[1] !== "extra");
 
 const waitsAsAnswer = (action: string, args: readonly (string | number)[]): boolean =>
@@ -948,7 +960,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const squeeze = totalSeconds > 0 ? runMostSeconds(seconds) / totalSeconds : 1;
       // THE RETURNS UNSQUEEZED (`carriesBack`): one after the other, each its own seconds.
       const carry = (r: (typeof musts)[number]): boolean => me === "Sal" && carriesBack(r.action as string, r.args ?? []);
-      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * (carry(r) ? 1 : squeeze), ctx) }));
+      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * (carry(r) ? 1 : squeeze), ctx) + (carry(r) ? backMoreTicks(r.args ?? [], k) : 0) }));
       // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.

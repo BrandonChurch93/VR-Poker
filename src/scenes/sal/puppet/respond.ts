@@ -128,7 +128,9 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   },
   move_refused: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "wave it back", look: "You" }] : lookAt("You")),
   player_all_in: (_e, me) => (me === "Donnie" ? [{ action: "lean in", look: "You" }] : lookAt("You")),
-  stacks_returned: (e, me, _t, c) => (me === dealer(c) && e.seat !== me ? [{ action: "slide stacks back", args: [e.seat], must: true }] : e.seat === me ? [{ action: "take stacks back", must: true }] : none()),
+  // The dealer's args carry how many stacks come back (the event's count): his one hand takes them all, and his
+  // action is that much longer (system.ts, `backMoreTicks`). Another man's own take has no args, as it was.
+  stacks_returned: (e, me, _t, c) => (me === dealer(c) && e.seat !== me ? [{ action: "slide stacks back", args: [e.seat, e.stacks], must: true }] : e.seat === me ? [{ action: "take stacks back", ...(me === dealer(c) ? { args: [e.stacks] } : {}), must: true }] : none()),
   // ---- the draw ----
   draw_started: (_e, _me, _t, c) => lookAt(dealer(c)),
   draw_turn_started: (e, me) => (e.seat === me ? lookAt("cards") : lookAt(e.seat)),
