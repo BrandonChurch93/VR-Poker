@@ -77,6 +77,36 @@ export const OWED = {
   restSpeed: 1e-3,
 } as const;
 
+/**
+ * A PRICE THAT NEEDS THE CHANGE OF A ROLL IS NOT AIMED WHILE THAT CHANGE IS ON ITS WAY (the lead's B8837, Dec 16,
+ * 2026: "hold a new price's aim while the change that covers that price is physically on its way. Only if it
+ * would spend arriving change, only until the pieces land or a bounded cancellation, preserving other spends,
+ * stop/refund, ordinary queue, caps, all amounts and order").
+ * BEFORE: the aim went on whatever lay free the moment the row was written. A price that broke a roll was aimed at
+ * the one or two loose stacks left, his take began on them, and the change that lay a moment later waited for his
+ * next takes (the shop's builder, MEASURED by him, seed 93: an extinguisher out of a broken roll taken in three
+ * touches, 1, 2, 1 stacks, 300 ticks apart).
+ * NOW: the oldest price of a hand has NO AIM (so no take begins) while all of these hold:
+ *   - stacks of a roll's change for the player are on their way (in the dealer's hand or in the air: owner "You",
+ *     move "change_out", `path`);
+ *   - the stacks of his that lie free are fewer than its batch owes: it would spend arriving change;
+ *   - the newest of those breaks is no older than `mostSeconds` (the bound: a roll's change lies within the roll's
+ *     own wait, handsteps.ts ROLL_WAIT_MOST_SECONDS, and its way; past it the aim is as before, whatever is on a way).
+ * A take already begun is not touched; a fine is never held; a price the lying stacks cover is aimed at once; no
+ * row, amount, order or column limit is changed. `mostSeconds` 0: no hold (as it was).
+ */
+export const CHANGE_HOLD: { mostSeconds: number } = { mostSeconds: 12 };
+const heldForChange = (things: ThingsSlice, batch: readonly OwedRow[], tick: number, tickHz: number): boolean => {
+  if (!(CHANGE_HOLD.mostSeconds > 0) || batch[0]?.kind !== "purchase") return false;
+  let newest = -Infinity;
+  for (const t of things.list) {
+    if (!t || t.kind !== "stack" || t.owner !== "You" || t.data.mvKind !== "change_out" || t.data.path !== true) continue;
+    newest = Math.max(newest, typeof t.data.brokeAt === "number" ? t.data.brokeAt : Number(t.data.mvFirst));
+  }
+  if (!(newest > -Infinity) || !(tick - newest < CHANGE_HOLD.mostSeconds * tickHz)) return false;
+  return moneyOf(things, "You").filter(liesFree).length < owes(batch);
+};
+
 const isMan = (v: unknown): v is ManName => v === "Sal" || v === "Vince" || v === "Donnie";
 const STACK_HIGH = kindOf("stack").size[1];
 
@@ -445,7 +475,8 @@ export const stepOwed = (world: World, tick: number, clock: ClockNumbers) => {
       }
       continue;
     }
-    row.aim = aimOf(things, row, batchOf(rows, row));
+    const batch = batchOf(rows, row);
+    row.aim = heldForChange(things, batch, tick, clock.tickHz) ? null : aimOf(things, row, batch);
     if (row.aim && man && TAKE_ACTIONS.includes(man.action) && man.actionSince >= row.since && man.actionSince > row.usedAct) beginTake(things, row, man, tick);
   }
   if (rows.some((r) => r.stacks <= 0)) things.owed = rows.filter((r) => r.stacks > 0);
