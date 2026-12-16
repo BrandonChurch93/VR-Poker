@@ -21,13 +21,36 @@ const LIMIT = 1_800;
 /** 3 s of ticks. */
 const FULL = 180;
 
+/**
+ * THE TWO NIGHTS (the shop's builder, Dec 16, 2026; the lead's joined run 652 on lead/gameplay 6d1c26d8: "0 orders
+ * dropped"). MEASURED on 6d1c26d8: with the head still and level, what has no clear place on the felt is served by
+ * the floor beside the chair (the peanuts, the fifth order, and all after them); a level head does not see it
+ * there, the cap sends the oldest of it away for the next order, and no order stands to the limit (the longest
+ * first in line with Sal free 751 ticks): the guard has nothing to drop. That night is kept as it was, with the
+ * count of Sal's free ticks as it was. The night that jams is the second: the same presses with the head turned
+ * down HEAD_DOWN_DEGREES at the table (the head of tests/shop.heldback.test.ts), which has the felt and the floor
+ * by the chair in view, so nothing may go. There Sal is free, as the engine counts it since B8470
+ * (src/shop/buying.ts, `salKept`), on a tick with no level-1 line, no deal, his hands in no move of the game's or
+ * take of a price, and the table not waiting on him. The night is 85,993 ticks (MEASURED), so its wall is longer;
+ * the wall is no bar of the game.
+ */
+const HEAD_DOWN_DEGREES = 35;
+/** A head turned down `deg` degrees about the axis across the seat. */
+const headDown = (deg: number): [number, number, number, number] => [Math.sin((-deg * Math.PI) / 360), 0, 0, Math.cos((-deg * Math.PI) / 360)];
+/** The most ticks an order stands first in line in the night that jams, kept ticks and all: 150 s. MEASURED 7,325 (the tonic). */
+const FIRST_IN_LINE_MOST = 9_000;
+const NIGHTS = [
+  { name: "the still-head night", downDeg: 0, kept: "talk" as const, jams: false, wallMs: 120_000, closes: "the cap makes room by the floor and no order comes to the limit" },
+  { name: `the night of a head turned down ${HEAD_DOWN_DEGREES} degrees at the table`, downDeg: HEAD_DOWN_DEGREES, kept: "hands" as const, jams: true, wallMs: 600_000, closes: "the guard drops orders, each plate says TABLE'S FULL for its 180 ticks, and none stands first in line over 9,000 ticks" },
+];
+
 describe("the guard on a wait (B907, 2a), a whole night", () => {
   it(`the limit is ${LIMIT} ticks and a plate says TABLE'S FULL for ${FULL}`, () => {
     expect(secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, config)).toBe(LIMIT);
     expect(secondsToTicks(SHOP_FULL_PLATE_SECONDS, config)).toBe(FULL);
   });
 
-  it(`the still-head night of seed 1, the whole menu round and round, through the game's own spend: no order is first in line with Sal free to serve it, "queued" or "waiting", over ${LIMIT} ticks (B993, 3: an order's clock does not run while it stands behind an earlier one; B1650, 4: nor while a level-1 line is said or Sal deals), the card's dollars are the game's less the orders not yet paid for on every tick, and every thing's plate says what its order does on every tick`, async () => {
+  for (const row of NIGHTS) it(`${row.name} of seed 1, the whole menu round and round, through the game's own spend: no order is first in line with Sal free to serve it, "queued" or "waiting", over ${LIMIT} ticks (B993, 3: an order's clock does not run while it stands behind an earlier one; B1650, 4: nor while a level-1 line is said or Sal deals${row.kept === "hands" ? "; B8470: nor while his hands are in a move of the game's or a take of a price, or the table waits on him" : ""}), the card's dollars are the game's less the orders not yet paid for on every tick, and every thing's plate says what its order does on every tick; ${row.closes}`, async () => {
     const read = await readTheList();
     console.log(`list read: ${read.said}`);
     const seed = 1;
@@ -44,6 +67,7 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
       name: "scripted",
       at: (tick) => {
         const inputs = stillInputs(tick, config);
+        if (row.downDeg !== 0) inputs.head = { p: inputs.head.p, q: headDown(row.downDeg) } as typeof inputs.head;
         const n = (tick - night.startTick - 30) / 300;
         if (n >= 0 && Number.isInteger(n)) { inputs.presses.push(`shop.buy:${items[(n + seed) % items.length]}`); presses += 1; }
         return inputs;
@@ -54,8 +78,12 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
     // The gate of each tick, as the shop was stepped with it: is a level-1 line said, does Sal deal (B1650, 4).
     let salKept = false;
     const stepWas = shop.step.bind(shop);
-    shop.step = (gate) => { salKept = gate?.level1TalkActive === true || gate?.salDealing === true; return stepWas(gate); };
+    shop.step = (gate) => {
+      salKept = gate?.level1TalkActive === true || gate?.salDealing === true || (row.kept === "hands" && (gate?.salTakesMoney === true || gate?.tableWaitsOnSal === true));
+      return stepWas(gate);
+    };
     const stands = readStands(shop);
+    let madeRoomFor = 0;
     let longestFree = 0; let longestFreeWas = "";
     const served = new Set<string>();
     let longest = 0; let longestWas = ""; let longestFirst = 0; let longestFirstWas = ""; let mostInLine = 0; let mostStanding = 0; let orders = 0;
@@ -70,6 +98,7 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
     while (!world.game.over && world.tick - night.startTick < 400_000) {
       night.engine.step(1);
       const tick = world.tick - night.startTick;
+      madeRoomFor += world.shop.gone?.length ?? 0;
       const standing = world.things.list.filter((t) => t.where !== "away" && typeof t.data?.bought === "string").length;
       mostStanding = Math.max(mostStanding, standing);
       expect(standing, `tick ${tick}: bought things in the room`).toBeLessThanOrEqual(SHOP_CAP.things);
@@ -130,9 +159,20 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
     expect(world.game.over, "the night ends").toBe(true);
     // What the guard dropped, by the engine's own list and by the world's lists: the same orders.
     expect(worldDrops.map((d) => d.item)).toEqual(shop.fullOrders.map((d) => d.itemId));
-    expect(shop.fullOrders.length, "orders the guard dropped").toBeGreaterThan(0);
+    if (row.jams) {
+      // The night jams: all that was bought is in the head's view, nothing may go, and the guard has to act.
+      expect(shop.fullOrders.length, "orders the guard dropped").toBeGreaterThan(0);
+      expect(plateTicks["TABLE'S FULL"], "ticks a plate said TABLE'S FULL").toBe(shop.fullOrders.length * FULL);
+      expect(longestFree, "the guard acts on the limit's own tick").toBe(LIMIT);
+      expect(longestFirst, `the longest an order stood first in line, kept ticks and all (${longestFirstWas})`).toBeLessThanOrEqual(FIRST_IN_LINE_MOST);
+    } else {
+      // The night does not jam: what has no clear place on the felt lies by the floor (src/scenes/table/bought.ts,
+      // orderChoice), a still head does not see it there, and the cap sends the oldest of it away for the next.
+      expect(madeRoomFor, "orders the cap sent away to make room").toBeGreaterThan(0);
+      expect(longestFree, "no order came to the limit").toBeLessThan(LIMIT);
+    }
     const ticks = world.tick - night.startTick;
-    console.log(`MEASURED the still-head night of seed 1 with the guard: ${ticks} ticks, ${presses} presses, ${orders} orders, ${served.size} served, ${shop.fullOrders.length} dropped by the guard (${shop.fullOrders.map((d) => `${d.itemId} on tick ${d.tick - night.startTick}`).join(", ")}); the longest an order was "queued" or "waiting": ${longest} ticks, ${longestWas}; the longest first in line: ${longestFirst} ticks, ${longestFirstWas}; the longest first in line with Sal free: ${longestFree} ticks, ${longestFreeWas}; most orders in the queue at once ${mostInLine}; most standing ${mostStanding}; plate ticks over the ${items.length} things: BUY ${plateTicks.BUY}, ORDERED ${plateTicks.ORDERED}, TABLE'S FULL ${plateTicks["TABLE'S FULL"]}; most orders of one thing at once ${mostOrdersOfOne}.`);
-    console.log(stands.say("the still-head night of seed 1, the whole menu round and round (tests/shop.guard.test.ts)"));
-  }, 120_000);
+    console.log(`MEASURED ${row.name} of seed 1 with the guard: ${ticks} ticks, ${madeRoomFor} orders sent away by the cap, ${presses} presses, ${orders} orders, ${served.size} served, ${shop.fullOrders.length} dropped by the guard (${shop.fullOrders.map((d) => `${d.itemId} on tick ${d.tick - night.startTick}`).join(", ")}); the longest an order was "queued" or "waiting": ${longest} ticks, ${longestWas}; the longest first in line: ${longestFirst} ticks, ${longestFirstWas}; the longest first in line with Sal free: ${longestFree} ticks, ${longestFreeWas}; most orders in the queue at once ${mostInLine}; most standing ${mostStanding}; plate ticks over the ${items.length} things: BUY ${plateTicks.BUY}, ORDERED ${plateTicks.ORDERED}, TABLE'S FULL ${plateTicks["TABLE'S FULL"]}; most orders of one thing at once ${mostOrdersOfOne}.`);
+    console.log(stands.say(`${row.name} of seed 1, the whole menu round and round (tests/shop.guard.test.ts)`));
+  }, row.wallMs);
 });
