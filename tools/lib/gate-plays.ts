@@ -34,8 +34,8 @@ const out = arg("out", "");
 // The lists src/main.ts hands the reader (src/capture/api.ts: modeNames, stubModeNames, tierNames, diagnostics).
 const cfg = config as unknown as { seed: number; clock: { tickHz: number }; formats: { preview: { width: number; height: number } }; captions: { on: boolean } };
 const known = {
-  modes: ["live", "autopilot", "capture", "face"] as never[],
-  stubModes: ["probe"] as never[],
+  modes: ["live", "autopilot", "capture", "probe", "face"] as never[],
+  stubModes: [] as never[],
   tiers: ["rough", "preview", "film"] as never[],
   presets: allPresetNames(),
   views: ["none", "standins", "normals", "linear"],

@@ -119,7 +119,7 @@ export const readAddress = (search: string, known: Known): Address => {
   };
 
   const mode = name("mode", [...known.modes, ...known.stubModes], d.mode) as Mode;
-  if (known.stubModes.includes(mode)) notes.push(`VR Poker: mode=${mode} is a stub in this phase: the page says so and shows the ${d.mode} game.`);
+  if (known.stubModes.includes(mode) && !known.modes.includes(mode)) notes.push(`VR Poker: mode=${mode} is a stub in this phase: the page says so and shows the ${d.mode} game.`);
   const tier = name("tier", known.tiers, d.tier) as Tier;
   const seed = params.has("seed") ? whole("seed", d.seed, 0, SEED_TOP) : null;
   const preset = name("preset", known.presets, d.preset);
