@@ -9,7 +9,7 @@ import { config, type ShowcaseConfig } from "../core/config";
 import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type Vec3, type World } from "../core/world";
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
 import { clamp01 } from "./math";
-import { REACH } from "./reach";
+import { BODY, REACH } from "./reach";
 import { SLEEVE_SHUTTER, sleeveSampleShare, type ArmPose } from "./sleeve";
 import { pageWatchDrawn } from "./watch-seat";
 
@@ -33,7 +33,7 @@ export const builtHandFile = (base: string, side: HandSide, tier: Stage["tier"])
  */
 export const headLean = (world: Readonly<World>, c: ShowcaseConfig = config): Vec3 | null => {
   const p = world.hands?.head?.p;
-  if (!REACH.on || !p || p.length !== 3 || !p.every(Number.isFinite)) return null;
+  if (!(REACH.on || BODY.withHead) || !p || p.length !== 3 || !p.every(Number.isFinite)) return null;
   return [p[0], p[1] - c.seat.eyeHeightM, p[2] - (c.seat.tableDiameterM / 2 + 0.3)];
 };
 

@@ -15,7 +15,7 @@ import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
-import { BOUND, STROKE_BACK } from "../reach";
+import { BODY, BOUND, STROKE_BACK } from "../reach";
 import { jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
 import { handsTuning as T } from "../tuning";
@@ -27,7 +27,7 @@ export const mouseKeys = keys;
  * so a press on that point takes the row as it always did, and far less than the 3 cm at which it must not.
  */
 export const ROW_RIM_M = 0.01;
-export type MouseDo = "switch" | "knock" | "turn" | "lift" | "lower" | "tip" | "watch" | "help" | "seat" | "leave";
+export type MouseDo = "switch" | "knock" | "turn" | "lift" | "lower" | "tip" | "lean" | "watch" | "help" | "seat" | "leave";
 export type MouseEvent =
   /** The pointer, -1 to 1 across the picture and -1 (bottom) to 1 (top). */
   | { type: "move"; x: number; y: number }
@@ -104,6 +104,9 @@ interface State {
   looking: boolean;
   yaw: number;
   pitch: number;
+  /** How far his head stands from its place over the seat now (LEAN), and where the lean key sends it (null: not held). */
+  lean: Vec3;
+  leanTo: Vec3 | null;
   watchUp: boolean;
   /** The hand the mouse was on when a nearer hand was lent it for one of his own things (B1286, 1); a press on any other thing goes back to it. */
   lent: HandSide | null;
@@ -230,6 +233,8 @@ export const pressReachesAsNow = (port: TablePort, world: Readonly<World>, shape
       shape.kind === "house_card" ||
       shape.kind === "ranking_card" ||
       port.playerMoney(world).some((m) => m.id === shape.id)));
+/** The mouse's lean (mouseHands, THE LEAN): the farthest the head goes, what it leaves between the shoulder and the place leaned to, its speed, and the head's ball. `mostM` is a stand-in number. */
+export const MOUSE_LEAN = { mostM: 0.45, easyM: 0.5, mPerSecond: 0.7, headM: 0.11 };
 
 export const HOVER: { onArm: boolean } = {
   onArm: (() => {
@@ -248,7 +253,36 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const hz = c.clock.tickHz;
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * hz));
   const feltY = c.seat.tableHeightM;
-  const headAt: Vec3 = [0, c.seat.eyeHeightM, c.seat.tableDiameterM / 2 + 0.3];
+  /** His head's place over the seat, and his head now: gone from it by his lean (LEAN, below), with his shoulders. */
+  const seatHead: Vec3 = [0, c.seat.eyeHeightM, c.seat.tableDiameterM / 2 + 0.3];
+  const headAt: Vec3 = [seatHead[0], seatHead[1], seatHead[2]];
+  /**
+   * THE LEAN (the lead's B8062, B8064, B8077: a physical approach by the mouse, "not an unbounded wrist"). The key
+   * held leans his body toward what the pointer was on as the key went down: along the line from the shoulder of
+   * the hand the mouse is on, by what leaves that place `easyM` from the shoulder, and by `mostM` at the most.
+   * His eyes go with it (the picture and the pointer's line are from where his head is) and so do both shoulders:
+   * a press reaches what lies within the arm's length of the LEANED shoulder, so no hand leaves its arm (ruling
+   * B1275) and no wrist goes farther than a seated body takes it. What lies past arm + mostM is not reached.
+   * `mostM` is a stand-in number (a seated man bent some 50 degrees at the hips), `mPerSecond` how fast the head
+   * goes and comes back. THE EYES ENTER NOTHING (the lead's B8085): the head, a ball of `headM`, goes no nearer a
+   * thing on the table or a man (the port's solids) than that; where it would, it stays where it is. Sitting back
+   * is never stopped. The key let go, a page that loses the keyboard (main.ts lets every held key go), or a seat
+   * left: he sits back, and what his hand holds stays in it (it goes where the pointer is, as any carried thing).
+   */
+  const LEAN = MOUSE_LEAN;
+  const headClear = (world: Readonly<World>, at: Vec3): boolean => {
+    for (const b of port.solids(world)) if (b.kind === "ball" && dist(at, b.c) < b.r + LEAN.headM) return false;
+    for (const t of everything(world)) if (dist(at, t.p) < Math.max(t.radius, t.halfHeight, t.halfLength ?? 0) + LEAN.headM) return false;
+    return true;
+  };
+  const shoulderNow = (side: HandSide, cfg: ShowcaseConfig): Vec3 => add(shoulderOf(side, cfg), s.lean);
+  const leanFor = (side: HandSide, to: Vec3): Vec3 => {
+    const v = sub(to, shoulderOf(side, c));
+    const d = len(v);
+    if (!(d > LEAN.easyM) || !Number.isFinite(d)) return [0, 0, 0];
+    const by = scale(v, Math.min(LEAN.mostM, d - LEAN.easyM) / d);
+    return [by[0], Math.min(0, by[1]), by[2]];
+  };
   const fovDeg =
     options.fovDegrees !== undefined && Number.isFinite(options.fovDegrees) && options.fovDegrees > 1 && options.fovDegrees < 179
       ? options.fovDegrees
@@ -275,7 +309,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     Number.isFinite(options.ahead[2]) &&
     len(options.ahead) > 1e-9;
   const startPitch = validAhead ? clamp(downOf(toTable) - downOf(norm(options.ahead!)), -limit, limit) : 0;
-  let s: State = { tick: -1, active: "right", x: 0, y: -0.2, button: false, looking: false, yaw: 0, pitch: startPitch, watchUp: false, lent: null, left: hand("left"), right: hand("right") };
+  let s: State = { tick: -1, active: "right", x: 0, y: -0.2, button: false, looking: false, yaw: 0, pitch: startPitch, lean: [0, 0, 0], leanTo: null, watchUp: false, lent: null, left: hand("left"), right: hand("right") };
 
   // ---- the eyes: looking at the middle of the table, turned by a drag on empty space ----
   const camera = () => {
@@ -518,7 +552,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    */
   const BOUND_FULL_M = BOUND.reachM + BOUND.leanMostM;
   const onArm = (side: HandSide, p: Vec3, fullM = ARM_FULL_M): Vec3 => {
-    const S = shoulderOf(side, c);
+    const S = shoulderNow(side, c);
     if (dist(p, S) <= fullM - 5e-7) return p;
     const ARM_M = fullM - 1e-6;
     const dy = clamp(p[1] - S[1], -ARM_M, ARM_M);
@@ -585,7 +619,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    */
   const shortOf = (side: HandSide, g: Vec3, o: Vec3): Vec3 => {
     const rest = restPose(side, c).p;
-    const home: Vec3 = [rest[0], Math.min(g[1], shoulderOf(side, c)[1]), rest[2]];
+    const home: Vec3 = [rest[0], Math.min(g[1], shoulderNow(side, c)[1]), rest[2]];
     const along = sub(home, g);
     const from = sub(g, o);
     const A = along[0] * along[0] + along[1] * along[1] + along[2] * along[2];
@@ -765,7 +799,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // shoulder, the bound being 0.79 m there, and let the card fall at once. The hand that holds the fan brings
       // it toward the taking hand, as far as the card's place is past the reach, and stays there.
       const o = s[other(side)];
-      const sh = shoulderOf(side, c);
+      const sh = shoulderNow(side, c);
       const most = BOUND_FULL_M - 0.004;
       if (HOVER.onArm && BOUND.on && o.mode === "latched" && o.stay && dist(far, sh) > most) {
         const was = shape;
@@ -775,7 +809,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           shape = { ...was, p: add(was.p, d) };
           far = fromFan();
         }
-        if (dist(far, sh) <= most && dist(add(o.stay.p, d), shoulderOf(other(side), c)) <= BOUND_FULL_M) o.stay = { ...o.stay, p: tidy3(add(o.stay.p, d)) };
+        if (dist(far, sh) <= most && dist(add(o.stay.p, d), shoulderNow(other(side), c)) <= BOUND_FULL_M) o.stay = { ...o.stay, p: tidy3(add(o.stay.p, d)) };
         else {
           shape = was;
           fromFan();
@@ -788,6 +822,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // an empty hand moving at its height. From straight over its grasp the hand comes down with no way across the
     // felt, and nothing is in front of it.
     let down: HandPose | null = null;
+    /** For a thing whose top is over the usual way in: where the hand goes straight up to first. */
+    let up: HandPose | null = null;
     /** The way down from over the thing, seconds (the standing thing's, the roll's and a waited thing's own). */
     let downS = 0.25;
     // HIS ROLL TOO (the lead's B1382, 6: a bet moves no other thing over 5 mm). MEASURED before this, real table,
@@ -796,7 +832,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // middle (the roll 0.027 m) is come down on.
     if (!over && (standsTall(shape) || (!shape.flat && shape.where === "table" && shape.halfHeight >= FROM_OVER_M))) {
       down = pose;
-      over = { ...pose, p: add(pose.p, [0, shape.halfHeight + OVER_STANDING_M, 0]) };
+      // and high enough that the flat of the hand is over the thing's own top (a bottle's grasp is low on it:
+      // MEASURED before this, the whiskey bottle taken by the leaning mouse: the hand came over it with its flat
+      // 13 mm under the bottle's top, the table's push slid the bottle 107 mm and it knocked his glass over)
+      // such a thing the hand does not come across to either: it goes up where it is first, then across over the top
+      // (the table pushes with a hand that moves across the felt at the thing's height; straight up it pushes nothing)
+      const flat = add(pose.p, rot(pose.q, PUSH.grip));
+      const usual = shape.halfHeight + OVER_STANDING_M;
+      const clear = shape.p[1] + shape.halfHeight + PUSH.belowM + PUSH.overM - flat[1];
+      over = { ...pose, p: add(pose.p, [0, Math.max(usual, clear), 0]) };
+      if (clear > usual && h.p[1] < over.p[1]) up = { ...over, p: [h.p[0], over.p[1], h.p[2]] };
     }
     // A THING THAT LIES BESIDE ONE THAT IS NOT FLAT IS COME DOWN ON TOO (the lead's B1382, 6: 5 mm). MEASURED before
     // this, real table, seed 2 at his ante: the left hand, empty, sent for the ranking card came in level, its flat
@@ -848,7 +893,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.tookAt = [shape.p[0], shape.p[1], shape.p[2]];
     h.mode = "reach";
     play(h, [
-      ...(over ? [{ to: over, ticks: Math.max(reachTicks(h.p, over.p), comesIn), lift: comesIn > 0 ? 0 : down ? OVER_LIFT_M : 0.03 }, { to: pose, ticks: ticks(downS) }] : [{ to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 }]),
+      ...(up ? [{ to: up, ticks: reachTicks(h.p, up.p) }] : []),
+      ...(over ? [{ to: over, ticks: Math.max(reachTicks(up ? up.p : h.p, over.p), comesIn), lift: up || comesIn > 0 ? 0 : down ? OVER_LIFT_M : 0.03 }, { to: pose, ticks: ticks(downS) }] : [{ to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 }]),
       { ticks: ticks(c.hands.motion.holdBeforeGrabSeconds[0]) },
       { to: { ...pose, ...closed }, ticks: ticks(0.1), holds: shape.id },
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
@@ -877,7 +923,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   /** How far along the flat line `u` from `p` the bound lies, metres (0 at it or past it). */
   const roomTo = (side: HandSide, p: Vec3, u: Vec3): number => {
-    const d = sub(p, shoulderOf(side, c));
+    const d = sub(p, shoulderNow(side, c));
     const R = BOUND_FULL_M - 2e-6;
     const b = dot(d, u);
     const disc = b * b - (dot(d, d) - R * R);
@@ -922,7 +968,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const STROKE_END_M = 0.12;
   const turnedEdge = (side: HandSide, edge: Vec3, deg: number): Vec3 => {
     if (deg === 0) return edge;
-    const S = shoulderOf(side, c);
+    const S = shoulderNow(side, c);
     const co = Math.cos((deg * Math.PI) / 180);
     const si = Math.sin((deg * Math.PI) / 180);
     const x = edge[0] - S[0];
@@ -948,7 +994,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // taken back along the line until it has: below)
     // and its wrist stays over the table
     const rim = c.seat.tableDiameterM / 2 - 0.03;
-    if (turned && (dist(from, shoulderOf(side, c)) > BOUND_FULL_M || roomTo(side, from, along) < back - 0.005 || Math.hypot(from[0], from[2]) > rim || Math.hypot(edge[0], edge[2]) > rim)) return false;
+    if (turned && (dist(from, shoulderNow(side, c)) > BOUND_FULL_M || roomTo(side, from, along) < back - 0.005 || Math.hypot(from[0], from[2]) > rim || Math.hypot(edge[0], edge[2]) > rim)) return false;
     if (nearLine(otherWrist, from, edge) < APART_M + 0.005) return false;
     const half = sent.halfLength !== undefined ? Math.hypot(sent.radius, sent.halfLength) : sent.radius;
     const thingFrom: Vec3 = [at[0] - along[0] * back, at[1], at[2] - along[2] * back];
@@ -1181,7 +1227,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the table once on its tick as before, the lead's B1979, 2; the table's answer there is inside the bound.)
     if (takesPlace() && strokes(world, h)) {
       const bare = carry(world, side, h, true);
-      if (bare && dist(bare.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7 && dist(bare.p, onArm(side, bare.p, BOUND_FULL_M)) >= STROKE.setSpeed / hz) {
+      if (bare && dist(bare.p, shoulderNow(side, c)) > BOUND_FULL_M - 5e-7 && dist(bare.p, onArm(side, bare.p, BOUND_FULL_M)) >= STROKE.setSpeed / hz) {
         h.sendTo = aim();
         return;
       }
@@ -1195,7 +1241,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // home, 627.1 mm from it)
     if (strokes(world, h)) {
       const put = freed ?? carry(world, side, h, true);
-      if (put && dist(put.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
+      if (put && dist(put.p, shoulderNow(side, c)) > BOUND_FULL_M - 5e-7) {
         // (to the table's free place nearest the pointer's, where the table says one: laidAtFree, above)
         const a = aim();
         // (one call a tick: the laying's answer where the laying asked on this tick, askedNow above)
@@ -1288,7 +1334,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // goes over it and into it within the bound.
     const within = (p: Vec3): boolean => {
       if (!HOVER.onArm || !BOUND.on) return true;
-      const S = shoulderOf(side, c);
+      const S = shoulderNow(side, c);
       return dist(knockPose(side, c, p, 0.06).p, S) <= BOUND_FULL_M - 0.002 && dist(knockPose(side, c, p, -0.006).p, S) <= BOUND_FULL_M - 0.002;
     };
     if (!within(aimed)) {
@@ -1360,7 +1406,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // the mouse while he goes on with his own things; a press on any other thing (his cards, a man's glass) is by
       // the hand he chose, unless he has switched hands himself meanwhile.
       let by = side;
-      const from = (x: HandSide, of: ThingShape) => dist(graspPose(x, c, of).p, shoulderOf(x, c));
+      const from = (x: HandSide, of: ThingShape) => dist(graspPose(x, c, of).p, shoulderNow(x, c));
       /** Whether the table's slide, asked now for this hand, would bring the thing to lie within this hand's reach. */
       const slidesIn = (x: HandSide, of: ThingShape): boolean => {
         if (!port.slideBackAhead) return true;
@@ -1444,6 +1490,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (what === null) return;
       if (!event.down) {
         if (what === "tip") s.left.tipping = s.right.tipping = false;
+        if (what === "lean") s.leanTo = null;
         if ((what === "seat" || what === "leave") && (s.right.mode === "press" || (s.right.mode === "reach" && s.right.stay !== null && s.right.line.some((p) => p.then === "press")))) {
           const rest = s.right.mode === "press" ? [] : s.right.line.map((p) => ({ ...p, then: undefined }));
           s.right.mode = "reach";
@@ -1469,6 +1516,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
       else if (what === "tip") {
         if (h.holds !== null) h.tipping = true;
+      } else if (what === "lean") {
+        // toward the thing the pointer is on, or the place on the felt it points at; kept while the key is down
+        if (s.leanTo === null) s.leanTo = pointed(world, s.active)?.p ?? aim();
       }
       else if (what === "watch") {
         if (s.watchUp) {
@@ -1554,7 +1604,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the idle hover stays on the arm (B1237, 2), also where going round the other hand would take it off
     const hovering = idle(side);
     if (h.follow > 0) h.follow--;
-    const wasOnArm = hovering && dist(h.p, shoulderOf(side, c)) <= ARM_FULL_M;
+    const wasOnArm = hovering && dist(h.p, shoulderNow(side, c)) <= ARM_FULL_M;
     // what it keeps clear of: where the other hand rests, when the other hand only rests (so the idle hover never
     // pushes the resting hand from its place, and the two never chase each other); else where the other hand is
     // (WHERE IT RESTS IN FACT, the lead's B1455, 3 c: an empty hand at rest is kept over a thing that stands, as
@@ -1580,7 +1630,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const sentLaid = sentAs && isFlatCore(sentAs) ? gripFor(side, sentAs).takeAt : undefined;
     const sentOver = sentLaid ? add(world.hands[side].wrist.p, rot(world.hands[side].wrist.q, sentLaid)) : null;
     const sent = sentAs && sentOver ? { ...sentAs, p: [sentOver[0], sentAs.p[1], sentOver[2]] as Vec3 } : sentAs;
-    if (sent && (h.sendTo !== null || dist(to.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7)) {
+    if (sent && (h.sendTo !== null || dist(to.p, shoulderNow(side, c)) > BOUND_FULL_M - 5e-7)) {
       const a = h.sendTo ?? aim();
       const D = Math.hypot(a[0] - sent.p[0], a[2] - sent.p[2]);
       if (D > 1e-6) {
@@ -1721,7 +1771,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
     }
     if (h.mode === "carry" && h.holds !== null) next = heldClear(world, side, h, next, qSlerp(h.q, to.q, 0.22));
-    if (HOVER.onArm && BOUND.on && !hovering && (h.mode === "carry" || h.mode === "free") && dist(next, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
+    if (HOVER.onArm && BOUND.on && !hovering && (h.mode === "carry" || h.mode === "free") && dist(next, shoulderNow(side, c)) > BOUND_FULL_M - 5e-7) {
       next = onArm(side, next, BOUND_FULL_M);
       const shape = h.mode === "carry" ? held(world, h) : null;
       // the ranking card's way is home (B1295, 3): it is let go when the wrist has stood at the bound as long as the
@@ -1820,7 +1870,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!shape) return;
     const lies: ThingShape = { ...shape, p: [slide.ends[0], y, slide.ends[1]], where: "table" };
     const comesIn = slide.until - s.tick + 2;
-    if (dist(graspPose(side, c, lies).p, shoulderOf(side, c)) <= BOUND_FULL_M) grab(world, side, lies, false, comesIn);
+    if (dist(graspPose(side, c, lies).p, shoulderNow(side, c)) <= BOUND_FULL_M) grab(world, side, lies, false, comesIn);
     else {
       const wait = { ...graspPose(side, c, lies), pinch: 0, curl: CURLS.open };
       wait.p = tidy3(onArm(side, wait.p, BOUND_FULL_M - BACK_INSIDE_M));
@@ -1841,6 +1891,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       callBack(world, "left");
       callBack(world, "right");
       while (queue.length > 0 && queue[0].tick <= s.tick) take(world, queue.shift()!.event);
+      {
+        // the lean follows its keys, no faster than LEAN.mPerSecond; the eyes and the shoulders go with it
+        const seated = world.ui.screen === "seated";
+        if (!seated) s.leanTo = null;
+        const to: Vec3 = s.leanTo ? leanFor(s.active, s.leanTo) : [0, 0, 0];
+        const d = sub(to, s.lean);
+        const most = LEAN.mPerSecond / hz;
+        if (len(d) > 0) {
+          const next = tidy3(len(d) <= most ? to : add(s.lean, scale(norm(d), most)));
+          if (s.leanTo === null || headClear(world, add(seatHead, next))) s.lean = next;
+        }
+        for (let i = 0; i < 3; i++) headAt[i] = seatHead[i]! + s.lean[i]!;
+        BODY.withHead = len(s.lean) > 0;
+      }
       for (const side of ["left", "right"] as const) {
         // the tip of the held thing follows its key: up while it is down and the hand carries, back when it is not
         const h = s[side];
@@ -1885,7 +1949,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           stepOnce(world);
         }
       }
-      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+      return { tick: Math.max(0, s.tick), head: { p: [headAt[0], headAt[1], headAt[2]], q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: [] };
     },
     save: () => JSON.parse(JSON.stringify({ s, queue })),
     load(state: unknown) {
