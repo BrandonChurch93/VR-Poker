@@ -32,7 +32,7 @@ import { stepBought } from "./bought";
 import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { stepTakenOff } from "./takeoff";
-import { stepPeanuts } from "./peanut";
+import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
@@ -335,6 +335,7 @@ export const system: System = {
     world.things.happened = [];
     world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
+    delete world.things.peanutActs;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
@@ -455,6 +456,7 @@ export const system: System = {
       },
       perStep,
     );
+    stepPeanutReplies(world, safeTick, clock);
     // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
     stepFreeThings(things, clock, safeTick, headsOf(world.men));
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).

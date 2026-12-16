@@ -135,7 +135,7 @@ export interface ThingHappening {
   what:
     | "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back" | "dealt"
     | "activity" // an action that actually took place; one per action, not one per animation frame
-    | "eaten" // the player ate it: `id` the thing (a peanut), `at` his mouth, `speed` 0, `on` "You" (the lead's B2860 (3), Dec 7, 2026)
+    | "eaten" // a peanut at the eater's mouth, speed 0; on "You" or "Vince". Only "You" changes the player's count.
     | "struck" // a thing in the player's hand met a solid: `id` the thing, `at` where they met, `speed` the hand's there, `on` the solid ("rail")
     | "grabbed"; // the player's hand closed on a man's own thing, which stays his: `id` the thing, `at` its place, `speed` 0, `on` the man's name
   /** The thing it happened to, or for a knock the hand: "hand:left", "hand:right". */
@@ -163,6 +163,9 @@ export interface ThingHappening {
   draw?: boolean;
 }
 export interface ThingsSlice {
+  /** The held peanut and fingertip for each return. The fingertip stays at the
+   * release for the hand's recovery, while the thing itself flies freely. */
+  peanutActs?: { man: "Donnie" | "Vince"; id: string; since: number; from: Vec3; at: Vec3; released: boolean }[];
   list: Thing[];
   /** Counts used to make new ids, by kind. */
   made: Record<string, number>;
@@ -793,6 +796,9 @@ export interface ShopCardFace {
 
 /** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
+  /** A physical answer to consume before the next free step. A null id means
+   * Donnie was given something other than a peanut, so he supplies his own. */
+  peanutReplies?: { man: "Donnie" | "Vince"; thing: string | null; tick: number }[];
   /** One pulse per bang, absent the rest of the night. The table applies it on its next step. */
   jolt?: { p: Vec3; reachM: number; mps: number }[];
   /** The player's cigar, independent of Sal's: the table and the room read this same state. */
