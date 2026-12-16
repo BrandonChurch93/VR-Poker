@@ -72,6 +72,20 @@
 // shown bluff (B13.m01: Sal, Donnie) to 13,761, then B2.m01 from that same tick. No quiet for 960 ticks: the
 // row is keyed and is not heard. A pair shown (seed 6, hand 3) names no row.
 //
+// CUT SHORT FOR SPEECH NOBODY HAD BOOKED (the lead's B8331, Dec 16, 2026: "distinguish scheduled future lines vs
+// surprise input; cut short on speech as necessary"). The holds above keep a sound off everything that IS booked
+// when it begins. A human's move is booked nowhere: MEASURED on the lead's play tree, night.first seed 6:
+// Donnie's F1.45 began on 71,477 with nothing due before its end on 71,544 (the next line read 71,986, no step,
+// no nudge); the player folded on 71,521 and Sal's call of it (B1.13) was booked for 71,532 from that tick on.
+// So a sound made in a gap is cut short for such a line, of any man: while it lasts the next line of the talk
+// is read (`nextLineTick`, never run), and where one is now due before the sound's end the voice is stopped
+// over CUT_FADE_SECONDS so that the fade ends on the tick the line starts; a line that is live with no word
+// ahead of it stops the sound on the tick it is seen. The sound's row in the log ends there (`wordlessOf`), and
+// his face lets the row go on his next puppet step (MEASURED seed 6: the sound 52 ticks, the row on his face
+// 55). A sound nothing interrupts keeps its file's whole length. F1.27 is made under a line and is not cut by
+// one. His own line cuts it the same way: MEASURED seed 1, Sal's F1.08 began on 12,456, the player raised on
+// 12,472 and Sal's own call of it (B1.11) was booked for 12,483: the sound ends on 12,480.
+//
 // UNDER A STORY (F1.27, "a long slow breath out": "the kid has started a story"; the lead's B8067 and B8136).
 // Its own use is under a live line, so it asks for no quiet gap: UNDER_SECONDS after the first line of a longer
 // story Donnie tells has started (script/moments.json: block D2, teller Donnie, the moment's first entry),
@@ -192,7 +206,7 @@ interface Live { id: string; startTick: number; endTick: number }
 export type HeldBy = "line" | "step" | "nudge" | "happening";
 interface Want { id: string; from: number; until: number; underUntil?: number; held?: HeldBy[] }
 interface Mans { live: Live | null; want: Want | null; lastStart: number | null }
-interface Night { men: Record<ManName, Mans>; made: Map<string, number>; out: boolean; log: { id: string; man: ManName; tick: number; endTick: number }[]; nightAt: number; voiceAt: number; held: { id: string; man: ManName; tick: number; by: HeldBy; dueTick: number }[] }
+interface Night { men: Record<ManName, Mans>; made: Map<string, number>; out: boolean; log: { id: string; man: ManName; tick: number; endTick: number }[]; nightAt: number; voiceAt: number; held: { id: string; man: ManName; tick: number; by: HeldBy; dueTick: number }[]; cut: { id: string; man: ManName; tick: number; lineTick: number | null }[] }
 
 const nights = new WeakMap<World, Night>();
 const fresh = (): Night => ({
@@ -203,6 +217,7 @@ const fresh = (): Night => ({
   nightAt: -1,
   voiceAt: -Infinity,
   held: [],
+  cut: [],
 });
 const nightOf = (world: World): Night => {
   let n = nights.get(world);
@@ -230,6 +245,14 @@ export const wordlessOf = (world: World): readonly { id: string; man: ManName; t
  * for it and it was not started, what held it and the tick that was due on. For the measure of the holds.
  */
 export const wordlessHeldOf = (world: World): readonly { id: string; man: ManName; tick: number; by: HeldBy; dueTick: number }[] => nights.get(world)?.held ?? [];
+
+/**
+ * Every sound of this file the world's night cut short for a line, of any man's, that nothing had booked when
+ * the sound began: the row, the man, the tick it ended on, and the tick the line was read as due on (null where
+ * the line was live with no word ahead of it). A sound stopped on the step his own line was already live (the
+ * older stop, above) is not here.
+ */
+export const wordlessCutOf = (world: World): readonly { id: string; man: ManName; tick: number; lineTick: number | null }[] => nights.get(world)?.cut ?? [];
 
 const keyOf = (man: ManName) => `wordless:${man}`;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
@@ -317,15 +340,36 @@ export const hisRow = (world: World, me: ManName, T: number, ctx: Ctx, talks: Sp
       const from = T + ticksOf(SETTLE_SECONDS, ctx);
       mine.want = { id: "F1.16", from, until: from + ticksOf(ROW.get("F1.16")!.withinSeconds, ctx) };
     }
-    // The kid has started a story (F1.27): the line the talk started on the step before this one.
-    if (!mine.want) {
-      for (const l of world.talk.started) {
-        const id = storyStartOf(l, me);
-        if (!id) continue;
-        const from = T + ticksOf(UNDER_SECONDS, ctx);
-        mine.want = { id, from, until: from + ticksOf(ROW.get(id)!.withinSeconds, ctx), underUntil: l.endTick };
-        break;
-      }
+  }
+  // The kid has started a story (F1.27): the line the talk started on the step before this one. A want for a gap
+  // whose window is over before that line ends can no longer start (the table is not quiet while the line is
+  // live), so the story's want takes its place: MEASURED on the lead's play tree, night.first seed 3, the player
+  // went all in on 87,843, Vince's want of F1.24 was open to 88,027, Donnie's D2.29 ran 87,975 to 88,251, and
+  // the breath under it was never wanted.
+  if (!mine.live && mine.want?.underUntil === undefined) {
+    for (const l of world.talk.started) {
+      const id = storyStartOf(l, me);
+      if (!id) continue;
+      if (mine.want && mine.want.until > l.endTick) break;
+      const from = T + ticksOf(UNDER_SECONDS, ctx);
+      mine.want = { id, from, until: from + ticksOf(ROW.get(id)!.withinSeconds, ctx), underUntil: l.endTick };
+      break;
+    }
+  }
+  // Speech nobody had booked when his sound began (CUT SHORT, header): it is stopped so that its fade ends as the line starts.
+  if (!talks && mine.live && !ROW.get(mine.live.id)?.under) {
+    const live = mine.live;
+    const fade = ticksOf(CUT_FADE_SECONDS, ctx);
+    const due = nextLineTick(world);
+    const heard = (l: Readonly<SpokenLine>) => l.cutTick === null && l.endTick > T && l.startTick >= live.startTick - 1;
+    const spoken = world.talk.speaking.some(heard) || world.talk.started.some(heard);
+    // His step writes the row of tick T - 1: a stop written there with this fade is silent from `due` on.
+    if (spoken || (due !== null && due < live.endTick && T - 1 >= due - fade)) {
+      addSound(world, { id: live.id, kind: "line", action: "stop", key: keyOf(me), gain: 0, fadeTicks: spoken || due === null ? fade : Math.max(1, Math.min(fade, due - (T - 1))) });
+      const said = night.log[night.log.length - 1];
+      if (said && said.man === me && said.id === live.id) said.endTick = T;
+      night.cut.push({ id: live.id, man: me, tick: T, lineTick: spoken ? null : due });
+      mine.live = null;
     }
   }
   if (talks) return talks;
