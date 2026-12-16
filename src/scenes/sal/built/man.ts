@@ -33,7 +33,7 @@ import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
 import { backHoldAt } from "./back";
-import { DEAL_RIDE_OUT_STEPS, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
+import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
 import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
@@ -1140,6 +1140,47 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
   const _drHold = new THREE.Vector3(), _drWrist = new THREE.Vector3(), _drA = new THREE.Vector3(), _drB = new THREE.Vector3();
   const _drWas = new THREE.Quaternion(), _drWant = new THREE.Quaternion(), _drStep = new THREE.Quaternion(), _drPart = new THREE.Quaternion();
+  /** Where his left hold and hand stood before the deal, in his own frame: read in a draw's mix, used by the same draw. */
+  const dealFromHold = new THREE.Vector3(), dealFromTurn = new THREE.Quaternion();
+  const _drQU = new THREE.Quaternion(), _drQF = new THREE.Quaternion(), _drQH = new THREE.Quaternion();
+  const _drNU = new THREE.Quaternion(), _drNF = new THREE.Quaternion(), _drNH = new THREE.Quaternion();
+  /** His left arm's own turns where it stood before the deal (`readDealFrom`). */
+  const dealFromQU = new THREE.Quaternion(), dealFromQF = new THREE.Quaternion(), dealFromQH = new THREE.Quaternion();
+  const _drC = new THREE.Vector3(), _drTryHold = new THREE.Vector3(), _drTryWrist = new THREE.Vector3();
+  /** Reads his left hold and his left hand's turn as he is posed now, in his own frame. */
+  const readDealFrom = (): void => {
+    const hand = reachArms[0]!.hand;
+    if (!hand) return;
+    root.updateMatrixWorld(true);
+    root.worldToLocal(body.holds.L.getWorldPosition(dealFromHold));
+    root.getWorldQuaternion(dealFromTurn).invert().multiply(hand.getWorldQuaternion(_drWas));
+    const arm = reachArms[0]!;
+    if (arm.upper) dealFromQU.copy(arm.upper.quaternion);
+    if (arm.fore) dealFromQF.copy(arm.fore.quaternion);
+    dealFromQH.copy(hand.quaternion);
+  };
+  /**
+   * His left arm on the deal's EMPTY reach, before the lift (./dealride.ts, `dealReachShare`): his hold goes
+   * `gone` of the one straight way from where it stood before the deal (`dealFromHold`) to the pick's place,
+   * his hand's turn the same. No card is in his hand on these steps and the deck lies still.
+   */
+  const reachDealHand = (keys: DealRideKeys, gone: number): void => {
+    const arm = reachArms[0]!;
+    const hand = arm.hand;
+    if (!arm.upper || !arm.fore || !hand || !hand.parent) return;
+    root.updateMatrixWorld(true);
+    body.holds.L.getWorldPosition(_drHold);
+    hand.getWorldPosition(_drWrist);
+    hand.getWorldQuaternion(_drWas);
+    _drA.subVectors(_drHold, _drWrist).applyQuaternion(_drWant.copy(_drWas).invert());
+    _drHold.copy(dealFromHold).lerp(keys.hold[keys.still]!, gone);
+    root.localToWorld(_drHold);
+    root.getWorldQuaternion(_drWant).multiply(_drStep.copy(dealFromTurn).slerp(keys.turn[keys.still]!, gone));
+    _drWrist.copy(_drHold).sub(_drA.applyQuaternion(_drWant));
+    reachWrist(arm, _drWrist);
+    hand.quaternion.copy(hand.parent.getWorldQuaternion(_drStep).invert()).multiply(_drWant);
+    root.updateMatrixWorld(true);
+  };
   /** `share` of the turn from `a` to `b`, as a turn to lay on a bone that stands at `a`. */
   const partTurn = (a: THREE.Quaternion, b: THREE.Quaternion, share: number): THREE.Quaternion => {
     _drStep.copy(a).invert().multiply(b);
@@ -1558,6 +1599,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const rawNow: Now = play ? { name: play.name, step: Number.isFinite(play.step) ? play.step : 0, as: "PLAYS" } : performanceAt(s, safeTick, k, names);
     // The deck's ride in his left hand (./dealride.ts): the clip's keys are read here, before this draw poses him.
     const dealKeys = !play && rawNow.as === "PLAYS" && !rawNow.stroke && isDealRideClip(rawNow.name) ? dealRideOf(rawNow.name) : null;
+    /** Whether this draw read where his left hand stood before the deal (`dealFromHold`). */
+    let dealFromRead = false;
     // B707 (2): if a sip was cut while the glass was off the table (`grab < cutStep < back`), keep playing
     // the sip's own steps home to `back` (so `carryGlass` carries the glass in hand at <= whole-sip speed and
     // sets it down at 0.00 mm / 0.00 deg of `grab`), then ease into `rawNow` over TRANSITION_BLEND_STEPS.
@@ -2164,6 +2207,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // left. Read from the state and the tick alone; kept by no draw. Inside a sip's walk home the newest pose
       // of the chain is read the same way, so that an action ending into the idle there is drawn as it is
       // without the cut sip (row 6's pin); the glass's part stays out of it, his hand being at its glass.
+      // The deal's empty reach (./dealride.ts): where his left hand stands in this mix without the deal's pose,
+      // which is where it stood before the deal began. Read from the state and the tick alone; kept by no draw.
+      if (dealKeys && !cutSipEase && blendChain[0]!.pose.name === rawNow.name && blendChain[0]!.pose.step === rawNow.step && dealReachShare(rawNow.step, dealKeys.still) > 0 && rawNow.step < dealKeys.still) {
+        mixPoses(0);
+        // As he was drawn there: his fingers over the felt and his hand out of his standing glass.
+        liftBlendClearance("L");
+        outOfGlass(now);
+        readDealFrom();
+        dealFromRead = true;
+      }
       mixPoses(0.5);
       root.updateMatrixWorld(true);
       for (const arm of reachArms) arm.hand?.getWorldPosition(arm.shed);
@@ -3233,8 +3286,53 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // to the table's own line for the cards, on every tick from the pick to the last let go. Last, so that his
     // hold is on it.
     if (dealKeys && !servePlan && !fineStep && !carryingCutSip && !cutSipEase && now.as === "PLAYS" && !now.stroke && now.name === rawNow.name) {
-      const held = dealRideHeld(now.name, now.step, dealKeys.still);
-      if (held > 0) rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), held);
+      const gone = dealReachShare(now.step, dealKeys.still);
+      const arm = reachArms[0]!;
+      // THE EMPTY REACH, before the lift. The straight way is walked whole here on every draw of the reach,
+      // from the state and the tick alone: from his arm as it stood before the deal (`dealFromQU` and its two),
+      // step after step to the pick's place, the guards of his standing glass and of the felt run on every
+      // step, each step from the arm the step before left. This step's arm of that walk is the one drawn, so
+      // every draw of one step draws the same arm. The straight way is his where no step of the walk moves
+      // his hold or his wrist further than `DEAL_REACH_STEP_MOST_M`; where one would (after a sip cut at its
+      // reach his hand stands at the glass and the guard pushes it off the way) the way stays the mix's own,
+      // which carries his arm over the rim, held to the pick's place by `dealRideHeld`.
+      let straightWay = false;
+      if (gone > 0 && now.step < dealKeys.still && arm.upper && arm.fore && arm.hand && dealFromRead) {
+        _drQU.copy(arm.upper.quaternion);
+        _drQF.copy(arm.fore.quaternion);
+        _drQH.copy(arm.hand.quaternion);
+        arm.upper.quaternion.copy(dealFromQU);
+        arm.fore.quaternion.copy(dealFromQF);
+        arm.hand.quaternion.copy(dealFromQH);
+        straightWay = true;
+        for (let st = 0; st <= dealKeys.still && straightWay; st++) {
+          reachDealHand(dealKeys, dealReachShare(st, dealKeys.still));
+          // The guards of a mix, on the reach as well: his arm out of his standing glass, his fingers over the
+          // felt and the rail.
+          sipRig.clearStandingGlass(safeWorld, false);
+          liftBlendClearance("L");
+          root.updateMatrixWorld(true);
+          body.holds.L.getWorldPosition(_drB);
+          arm.hand.getWorldPosition(_drC);
+          if (st > 0 && (_drB.distanceTo(_drTryHold) > DEAL_REACH_STEP_MOST_M || _drC.distanceTo(_drTryWrist) > DEAL_REACH_STEP_MOST_M)) straightWay = false;
+          _drTryHold.copy(_drB);
+          _drTryWrist.copy(_drC);
+          if (st === now.step) {
+            _drNU.copy(arm.upper.quaternion);
+            _drNF.copy(arm.fore.quaternion);
+            _drNH.copy(arm.hand.quaternion);
+          }
+        }
+        // This step's own arm of the way, or the arm this draw had.
+        arm.upper.quaternion.copy(straightWay ? _drNU : _drQU);
+        arm.fore.quaternion.copy(straightWay ? _drNF : _drQF);
+        arm.hand.quaternion.copy(straightWay ? _drNH : _drQH);
+        root.updateMatrixWorld(true);
+      }
+      if (!straightWay) {
+        const held = dealRideHeld(now.name, now.step, dealKeys.still);
+        if (held > 0) rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), held);
+      }
     }
     // First plant both arms on the moving body. A physical catch on the
     // spare left hand starts at that planted wrist, never at the bent
