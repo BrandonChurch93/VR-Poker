@@ -32,7 +32,8 @@ import { TABLE } from "../../table/layout";
 import { moneyOf, nextPilePlace } from "../../table/money";
 import { serveWayOf } from "../../table/bought";
 import { serveAfterOf, servedThingOf } from "../built/serve";
-import { FINE, TAKE_ACTION, fineArgs, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
+import { FINE, TAKE_ACTION, fineArgs, fineAskOf, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
+import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
 
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
@@ -47,6 +48,14 @@ import { tidy3 } from "./vec";
 
 /** What takes away the steps given for a take with no body drawn (below, "WITH NO BODY DRAWN"); null when none are given. */
 let bodilessTake: (() => void) | null = null;
+
+/**
+ * HE STANDS OVER THE FELT: his take of money owed, or his break of a roll that lies at the player's place
+ * (../built/fine.ts lays both, the lead's B8265 and B8773). What holds for the take holds for both: whole, an
+ * order of the game waits behind it, no answer, serve or take begins in it.
+ */
+const standsOver = (s: { readonly action: string; readonly args?: readonly unknown[] }): boolean =>
+  s.action === TAKE_ACTION || (s.action === ROLL_BREAK_ACTION && fineAskOf(s.args)?.kind === "roll");
 
 /** Reactive laugh rows a man may speak (one line per row so removing a row is a one-line change; B595). A row without a file on the join is never chosen. */
 export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
@@ -480,7 +489,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026: "Fix the actual top-up timing; do not register a cut"):
     // the next order of the game waits in his queue until the money is on the table. MEASURED before on
     // night.first seed 1987: Vince's top up of tick 68,892 was ended by his ante 24 ticks into its 104.
-    s.action === "top up" || s.action === TAKE_ACTION || carriesBack(s.action, s.args) ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+    s.action === "top up" || standsOver(s) || carriesBack(s.action, s.args) ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
 
   /** The most ticks past his top up's end a queued order waits for the table to send its stacks. */
   const PUSH_WAIT_MOST_TICKS = 32;
@@ -740,6 +749,29 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
       look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
     }
+  };
+
+  /**
+   * A ROLL THAT LIES AT THE PLAYER'S PLACE, BROKEN FOR MONEY OWED (the lead's B8773, B8783 and B8790, Dec 16, 2026).
+   * His "break a roll" has just begun on this step. Where money is owed to his hand (a price or a fine: his take
+   * follows, and the game waits for that already) and the roll lies out of his seated reach and within his
+   * standing one, the action is the one he stands for: its arguments name his hold's places, it lasts
+   * `FINE.rollTicks` and the game waits for it as for his take. Any other break is as before: its 52 ticks, seated.
+   * No amount, count, owner or order of the game is touched.
+   */
+  const standForRoll = (s: ManState, me: string, T: number, world: World, ctx: Ctx, k: number): void => {
+    if (me !== "Sal" || s.action !== ROLL_BREAK_ACTION || s.actionSince !== T) return;
+    const owed = (world.things.owed ?? []).some((r) => r.hand === me && r.stacks > 0) || (world.game.happenings as readonly { kind: string }[]).some((e) => e.kind === "money_spent");
+    if (!owed) return;
+    const fr = frameOf(me, ctx.config);
+    const seat = { at: fr.seat as Vec3, forward: fr.f as Vec3 };
+    const args = rollBreakHomeArgs(world.things, seat);
+    if (!args) return;
+    s.args = args;
+    s.actionUntil = T + Math.max(k, Math.floor(FINE.rollTicks / k) * k);
+    s.busyUntil = s.actionUntil;
+    if (!hasGiver(me)) bodilessTake = registerHandSteps(me, makeSalRollHomeGiver(ctx.config, seat));
+    look(s, "You", T, s.actionUntil - T, world, ctx, k);
   };
 
   /** The places other folders read as plain data: where his head, mouth and hands are from this puppet step to the next. */
@@ -1019,7 +1051,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // THE TOP UP WHOLE (B8233): an order that comes while he tops up waits behind it too.
       const inTopUp = s.action === "top up" && T < s.actionUntil;
       // THE TAKE WHOLE (B8265): and behind his take of money owed.
-      const inTake = me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil;
+      const inTake = me === "Sal" && standsOver(s) && T < s.actionUntil;
       // THE RETURN WHOLE (`carriesBack`): and behind a return of money that is going.
       const inBack = me === "Sal" && carriesBack(s.action, s.args) && T < s.actionUntil;
       if (inRow || inTopUp || inTake || inBack) {
@@ -1051,9 +1083,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       } else {
         s.queue = s.queue.slice(1);
         start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+        standForRoll(s, me, T, world, ctx, k);
       }
       if (cards) s.cards = cards;
-    } else if (free && may?.action && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, may.action, may.args ?? [])) && !(me === "Sal" && (s.action === "serve" || (s.action === TAKE_ACTION && T < s.actionUntil)))) {
+    } else if (free && may?.action && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, may.action, may.args ?? [])) && !(me === "Sal" && (s.action === "serve" || (standsOver(s) && T < s.actionUntil)))) {
       // (A reaction does not begin in a serve: it began, and the serve began again from its first step on the
       // same puppet step, below. MEASURED by the shop's builder on stage 5e8e190f, night.later seed 1987, clippers
       // bought on tick 31, hands.head.sal said on tick 226 in the serve: his drawn crown 140 mm in the one tick
@@ -1086,10 +1119,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       } else {
         start(s, may.action, may.args ?? [], T, world, ctx, k);
         if (fromAct && act) act.flag();
+        standForRoll(s, me, T, world, ctx, k);
       }
       if (cards) s.cards = cards;
       if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
-    } else if (me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil && s.queue.length === 0 && may?.action && waitsAsAnswer(may.action, may.args ?? [])) {
+    } else if (me === "Sal" && standsOver(s) && T < s.actionUntil && s.queue.length === 0 && may?.action && waitsAsAnswer(may.action, may.args ?? [])) {
       // A THING DONE TO HIM WHILE HE TAKES MONEY OWED (the lead's B8342: "carry the action queue through a real
       // thrown ball while taking a price"): the take is whole, the stack stays in his hand, and his answer is
       // not lost: it waits in his queue as an order does and begins on the step the take is over. One waits,
@@ -1108,7 +1142,17 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // is taken up again on his next free step (`usedAct`). While he takes, an order of the game waits in his
     // queue behind it (as behind a top up: a man standing over the felt is not in his seat a tick later), no
     // answer, laugh or serve begins, and the game waits for him as for any move of his (`busyUntil`).
-    const taking = me === "Sal" && s.action === TAKE_ACTION && T < s.actionUntil;
+    if (me === "Sal" && T === s.actionSince + k && s.action === ROLL_BREAK_ACTION && fineAskOf(s.args)?.kind === "roll" && !rollBreakHomeHolds(world.things, s.args)) {
+      // One step into a break he stands for, the table has sent him no roll where his hand is going (`standForRoll`
+      // foresaw it on the game's tick): he does not stand for nothing. The break is the seated one, its own ticks.
+      // A table that gives his hand nothing of the break at all (no stamp on the roll or on its change): the
+      // action ends here, as it did before he stood for any (the serve then begins as it always has).
+      const own = rollBreakChangeIsHis(world.things, s.actionSince) ? Math.max(k, Math.floor(ticksOf(safeActionOf(ROLL_BREAK_ACTION).seconds([]), ctx) / k) * k) : k;
+      s.args = [];
+      s.actionUntil = s.actionSince + own;
+      s.busyUntil = s.actionUntil;
+    }
+    const taking = me === "Sal" && standsOver(s) && T < s.actionUntil;
     if (me === "Sal" && !taking && bodilessTake) {
       bodilessTake();
       bodilessTake = null;
@@ -1174,7 +1218,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
               }
             }
           }
-        } else if (musts.length === 0 && free && !(s.action === TAKE_ACTION && T < s.actionUntil)) {
+        } else if (musts.length === 0 && free && !(standsOver(s) && T < s.actionUntil)) {
           start(s, "serve", [shopServe.uid, shopServe.phase], T, world, ctx, k);
         }
       } else if (s.action === "serve") {
@@ -1203,7 +1247,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // (While a look at his cards waits for them he is busy for the game, below: no action of his own begins
       // under that wait. On the join's tree a laugh kept for later is asked for there, MEASURED seed 2 tick 4068,
       // Donnie, D1.r02; the laugh is then laid over his rest, src/scenes/men/laughover.ts.)
-      const held = musts.length > 0 || s.queue.length > 0 || s.awaits.length > 0 || s.action === "serve" || (s.action === TAKE_ACTION && T < s.actionUntil) || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
+      const held = musts.length > 0 || s.queue.length > 0 || s.awaits.length > 0 || s.action === "serve" || (standsOver(s) && T < s.actionUntil) || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
       if (span !== null && !held) {
         const step = laughStepOf(span, T - s.lineSince, laughing);
         if (step === "start") {
