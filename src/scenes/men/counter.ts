@@ -8,6 +8,7 @@ import { HIP } from "./dip";
 import { handFree, stroke } from "./gesture";
 
 const recovery = 18;
+const LATE = 0.08;
 
 export function stepCounter(world: Readonly<World>, man: ManName, tick: number, k: number) {
   if (man === "Sal") return;
@@ -46,8 +47,12 @@ const contactShare = (since: number, impact: number, tick: number, k: number) =>
   // acceleration over the first three poses; still land on the sound.
   if (step > 0 && step < out) {
     const u = step / out;
-    return u < 0.1875 ? u * u / (0.375 * 0.875)
+    const v = u < 0.1875 ? u * u / (0.375 * 0.875)
       : u < 0.9375 ? (u - 0.09375) / 0.875 : 1 - (1 - u) ** 2 / (0.125 * 0.875);
+    // The wrist travels further for each share near its start than near the cheek, and a return that
+    // waited for a stroke of his (src/shop/laststep.ts) starts while his recoil comes home: the same
+    // way out, a shade slower at first and faster at the end. It still lands on the sound.
+    return v - LATE * v * (1 - v);
   }
   return step <= 0 ? 0 : stroke((out + recovery - step) / recovery);
 };
