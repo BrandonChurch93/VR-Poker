@@ -102,6 +102,17 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
     const thing = world.things.list.find((t) => t.id === row.id);
     let act = thing ? actOfThrownThing(thing, row.on) : null;
     if (!act) continue;
+    // A GLASS (the lead's B8621, Dec 16, 2026). The table empties a glass with drink in it on the tick it hits a
+    // man at SPLASH.mps or faster and says so with one row "spill" on that man (src/scenes/table/things.ts,
+    // splashOn; B8064), before the shop reads: `data.fill` is 0 by then and the glass read dry. The drink on him is
+    // that row, not the fill: with it the throw is the drink in his face, once; with none the glass bounced off him
+    // (an empty one, or a full one too slow to splash, which keeps its drink). A glass a hand holds as it spills
+    // on him is the pour's to say (poursHeard, below): one spill is one drink on one man.
+    if (thing?.kind === "glass") {
+      const spilt = rows.some((r) => r && r.what === "spill" && r.id === row.id && r.on === row.on);
+      if (spilt && SIDES.some((side) => world.hands?.[side]?.holds === row.id)) continue;
+      act = spilt ? { hand: { kind: "drink_splash", man: row.on, soundId: "liquid.thrown" } } : { hand: { kind: "throw_other", man: row.on } };
+    }
     // The ball off Sal's HEAD is its own row of the rule (use.ball.head.sal; src/shop/items.ts): the place the
     // table says it hit him is on his head as drawn, grown by the ball's own radius and BALL_ON_HEAD_M.
     if ("use" in act && act.use.item === "ball" && act.use.kind === "throw_at_man" && row.on === "Sal" && ballOnHead(world, "Sal", row.at)) act = { use: { ...act.use, hitHead: true } };
