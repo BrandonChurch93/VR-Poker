@@ -221,6 +221,11 @@ export interface ThingsSlice {
    * stand one after the other are paid by one touch). `owedTaken` is its first entry; a fine or one price: a list of one.
    */
   owedTakes?: NonNullable<ThingsSlice["owedTaken"]>[];
+  /**
+   * The collected price stacks that came back to the player on `tick` because the game gave their price back
+   * (owedback.ts; the lead's B9280): the dealer's hand, the stacks' names. Most recent, as `owedTaken`.
+   */
+  owedBack?: { tick: number; hand: OwedRow["hand"]; to: "You"; things: string[]; stacks: number };
   /** The held peanut and fingertip for each return. The fingertip stays at the
    * release for the hand's recovery, while the thing itself flies freely. */
   peanutActs?: {
@@ -271,6 +276,15 @@ export interface ThingsSlice {
    * (Added by the engine's owner, Dec 2, 2026.)
    */
   waitingDeal: WaitingDeal | null;
+  /**
+   * The player's own exchange whose new cards wait in the deck for the dealer's hands (the lead's B9290 (b),
+   * Dec 16, 2026; src/game/dealerhands.ts): told on `since` while his hands took a price or slid a thing.
+   * `freeAt`: the first tick his hands were free of that; `dealt`: the tick the cards were dealt (kept until his
+   * deal of them ends, so the game steps nothing done with his hands in between). `hand`: the game's number of
+   * the hand it was told in: a waiting exchange of a hand that is over, or of a seat that has folded since, is
+   * forgotten and deals nothing (the lead's B9315). The table's alone.
+   */
+  waitingSwap?: { seat: SeatName; since: number; hand: number; freeAt: number | null; dealt: number | null } | null;
 }
 /** See ThingsSlice.waitingDeal. */
 export interface WaitingDeal {
