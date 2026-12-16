@@ -58,6 +58,9 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
   const lineRadius = layout.LINE.radius;
   const feltY = config.seat.tableHeightM;
 
+  const tried = [];
+  const allLines = [];
+  const askings = [];
   let served = null;
   let address = o.address;
   let builtFrom = null;
@@ -205,6 +208,8 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       for (let i = 1; i <= n; i++) {
         if (!got) throw new Error(`${typeof target === "string" ? target : JSON.stringify(target)} is not in the picture`);
         const px = pixelOf(got.s, got.box);
+        // a visitor's pointer works on the picture only (src/main.ts listens on the canvas): a point under or beside it is no input
+        if (px[0] < got.box.x + 2 || px[0] > got.box.x + got.box.width - 2 || px[1] < got.box.y + 2 || px[1] > got.box.y + got.box.height - 2) throw new Error(`${typeof target === "string" ? target : JSON.stringify(target)} is at ${px.map((v) => Math.round(v)).join(", ")} of the page, outside the picture's box (${[got.box.x, got.box.y, got.box.width, got.box.height].map((v) => Math.round(v)).join(", ")}): a visitor cannot point there`);
         const u = i / n;
         const e = u * u * (3 - 2 * u);
         at = [from[0] + (px[0] - from[0]) * e, from[1] + (px[1] - from[1]) * e];
@@ -213,10 +218,25 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
         got = (await step(6, target)).point;
       }
     };
+    /** The button down, as a visitor's: only where the picture itself lies under the pointer. What lay under it is kept. */
+    const downs = [];
+    record.downs = downs;
+    const down = async () => {
+      const u = await page.evaluate(([x, y]) => {
+        const c = document.querySelector("#view");
+        const b = c.getBoundingClientRect();
+        const el = document.elementFromPoint(x, y);
+        return { clientXY: [Math.round(x), Math.round(y)], box: [b.left, b.top, b.width, b.height].map(Math.round), window: [innerWidth, innerHeight], under: el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}` : null, onThePicture: el === c, tick: window.vrPoker.state().tick };
+      }, at);
+      downs.push(u);
+      if (!u.onThePicture) throw new Error(`the pointer at ${u.clientXY.join(", ")} is not on the picture (under it: ${u.under}; the picture's box ${u.box.join(", ")} in a window ${u.window.join(" x ")}): a press there is no input of a visitor's`);
+      await page.mouse.down();
+      return u;
+    };
     const grab = async (id) => {
       await to(id, 0.4);
       await step(ticksOf(0.25));
-      await page.mouse.down();
+      await down();
       let s = await step(20);
       for (let i = 0; i < 12 && !s.holds.includes(id); i++) s = await step(20);
       if (!s.holds.includes(id)) throw new Error(`a press on ${id} did not take it (the hands hold ${JSON.stringify(s.holds)})`);
@@ -226,7 +246,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     const grabCard = async (id) => {
       await to(id, 0.4);
       await step(ticksOf(0.25));
-      await page.mouse.down();
+      await down();
       const took = (x) => x.holds.some((h) => h !== null && h !== "fan.You");
       let s = await step(20);
       for (let i = 0; i < 12 && !took(s); i++) s = await step(20);
@@ -271,12 +291,55 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     const WAIT_MOST = 60 * 60 * hz; // an hour of the game's clock for one hand: a ceiling, in ticks
     // ---- the other moves (--moves): what is still to try, what was tried, and the lines of the whole visit ----
     let movesLeft = [...movesAsked];
-    const tried = [];
-    const allLines = [];
     let lying = 0;
     let shortTick = -1;
     // what the game gave the visitor each time it asked him: the lines begun since the last asking, the page's own line
-    const askings = [];
+    let fanInOtherHand = false;
+    /** The fan left in the other hand after a draw goes back down beside the new cards: Tab to its hand, a press (a
+     *  hand that kept hold follows the mouse again), and the button let go over the row (as the hands' own
+     *  tests/hands.mouse-table.test.ts lays it). */
+    const layFanDown = async (s) => {
+      const lying = s.things.filter((t) => s.cards.includes(t.id) && t.p[1] < feltY + 0.02 && Math.hypot(t.p[0], t.p[2]) > lineRadius);
+      const inFan = s.things.filter((t) => s.cards.includes(t.id) && t.p[1] >= feltY + 0.05);
+      // beside the new cards, and no nearer the visitor than 0.40 m from the middle: nearer than that the felt is under the picture's lower edge
+      const spot = lying.length ? [lying.reduce((a, t) => a + t.p[0], 0) / lying.length + 0.08, Math.min(0.4, lying.reduce((a, t) => a + t.p[2], 0) / lying.length + 0.03)] : [0.1, 0.4];
+      const wrists = () => page.evaluate(() => { const w = window.vrPoker.state(); const r = (v) => v.map((x) => Math.round(x * 1000) / 1000); return { tick: w.tick, holds: [w.hands.left.holds, w.hands.right.holds], left: r((w.hands.left.wrist ?? w.hands.left).p), right: r((w.hands.right.wrist ?? w.hands.right).p) }; });
+      // every pointer down and up as the page gets it (capture phase, before the page's own listeners), and each key after them
+      await page.evaluate(() => {
+        if (window.__ptr) return;
+        window.__ptr = [];
+        const name = (e) => (e && e.tagName ? `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}` : String(e));
+        for (const t of ["pointerdown", "pointerup", "pointercancel"]) window.addEventListener(t, (e) => window.__ptr.push({ type: t, target: name(e.target), button: e.button, buttons: e.buttons, clientXY: [Math.round(e.clientX), Math.round(e.clientY)], tick: window.vrPoker.state().tick }), true);
+        window.addEventListener("keydown", (e) => window.__ptr.push({ type: "keydown", code: e.code, target: name(e.target), takenByThePage: e.defaultPrevented, tick: window.vrPoker.state().tick }));
+      });
+      const side = s.holds.indexOf("fan.You");
+      const key3 = side === 0 ? "left" : "right";
+      const trail = [{ at: "asked", ...(await wrists()) }];
+      await key("Tab");
+      // as a visitor would: the pointer over the fan he sees, then the button
+      if (inFan.length) await to(inFan[Math.floor(inFan.length / 2)].id, 0.6);
+      await step(ticksOf(0.25));
+      const pressedAt = await down();
+      await step(20);
+      trail.push({ at: "button down + 20 ticks", ...(await wrists()) });
+      await to([spot[0], feltY, spot[1]], 0.7);
+      await step(ticksOf(0.5));
+      trail.push({ at: "pointer over the place", ...(await wrists()) });
+      await page.mouse.up();
+      let laid = false;
+      for (let i = 0; i < 13 && !laid; i++) {
+        const x = await step(20);
+        laid = x.holds[side] === null;
+        if (laid || i === 0 || i === 12) trail.push({ at: `button up + ${(i + 1) * 20} ticks`, ...(await wrists()) });
+      }
+      const movedM = Math.round(Math.hypot(...trail[2][key3].map((v, i) => v - trail[0][key3][i])) * 1000) / 1000;
+      const events = await page.evaluate(() => window.__ptr.splice(0));
+      record.fanLaying = { spot, hand: key3, laid, wristMovedAfterDownM: movedM, pressedAt, upAt: at.map((v) => Math.round(v)), events, trail };
+      fanInOtherHand = false;
+      await step(ticksOf(0.6));
+      note(await look(), { did: `the fan ${laid ? `laid down again (${trail[trail.length - 1].tick - trail[2].tick} ticks after the button's up)` : "NOT let go (260 ticks after the button's up)"}: Tab, the pointer over the fan, the button down at ${pressedAt.clientXY.join(", ")} on ${pressedAt.under} (the picture's box ${pressedAt.box.join(", ")}), carried to (${spot.map((x) => x.toFixed(2)).join(", ")}) at ${at.map((v) => Math.round(v)).join(", ")}, the button up. The page got ${events.filter((e) => e.type !== "keydown").map((e) => `${e.type} on ${e.target}`).join(", ") || "no pointer event"}; the ${key3} wrist moved ${movedM.toFixed(3)} m after the down` });
+      if (!laid) throw new Error("the fan was not let go");
+    };
     const takeHeard = async () => {
       if (!movesAsked.length) return { game: [], lines: [], moves: [] };
       const h = await page.evaluate(() => window.__takeHeard());
@@ -304,6 +367,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       }
       waited = 0;
       const movesBefore = s.view.lastMove ? s.view.lastMove.tick : -1;
+      if (fanInOtherHand && s.holds.includes("fan.You")) await layFanDown(s);
       if (movesAsked.length) askings.push({ tick: s.tick, hand: s.view.handNumber, stage: s.view.stage, actor: s.pending ? s.pending.actor : null, what: s.pending ? s.pending.what : null, toCallStacks: s.view.toCallStacks, does: plan.uses ?? plan.why, say: s.say, lines: (await takeHeard()).lines });
       if (plan.uses) {
         // One of the other moves. A move that stops halfway is kept as tried and not taken; the plain hand goes on.
@@ -314,7 +378,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
               await grab(id);
               await putAt(STACK_SPOTS[spot++ % STACK_SPOTS.length]);
             }
-            await to([0.25, feltY, 0.45], 0.4);
+            await to([0.25, feltY, 0.38], 0.4);
             await step(commitTicks + ticksOf(0.6));
             row.did = `${plan.stacks} stack${plan.stacks === 1 ? "" : "s"} carried past the line (${plan.ids.join(", ")})`;
           } else if (plan.do === "early") {
@@ -335,18 +399,15 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
               await grabCard(ids[i]);
               await putAt(spots[i % spots.length]);
             }
-            await to([-0.25, feltY, 0.45], 0.4);
+            await to([-0.25, feltY, 0.38], 0.4);
             await step(commitTicks + ticksOf(0.6));
-            // back to the hand with the fan: a press takes it up again, a release lays it down
-            await key("Tab");
-            await page.mouse.down();
-            await step(20);
-            await putAt([0.1, 0.4]);
-            row.did = `the fan up (F), Tab to the other hand, the cards in places ${plan.slots.map((n) => n + 1).join(" and ")} (${ids.join(", ")}) slid past the line, the fan laid down`;
+            // the fan stays in the other hand while Sal deals; it is laid down when the game next asks (layFanDown)
+            fanInOtherHand = true;
+            row.did = `a press takes the row of five, F turns the faces to the visitor, Tab gives the mouse to the other hand, the button let go; a press on each of the cards in places ${plan.slots.map((n) => n + 1).join(" and ")} (${ids.join(", ")}) and the button let go past the line`;
           } else if (plan.do === "fold") {
             await grab("fan.You");
             await putAt([0, 0.06]);
-            await to([0.25, feltY, 0.45], 0.4);
+            await to([0.25, feltY, 0.38], 0.4);
             await step(commitTicks + ticksOf(0.6));
             row.did = "the row of five carried past the line and laid there face down";
           }
@@ -374,7 +435,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
           await grab(id);
           await putAt(STACK_SPOTS[spot++ % STACK_SPOTS.length]);
         }
-        await to([0.25, feltY, 0.45], 0.4);
+        await to([0.25, feltY, 0.38], 0.4);
         await step(commitTicks + ticksOf(0.6));
         note(await look(), { did: `${plan.why}: ${plan.stacks} stack${plan.stacks === 1 ? "" : "s"} carried past the line (${plan.ids.join(", ")})`, plan: plan.why });
       } else if (plan.do === "knock") {
@@ -386,7 +447,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
         await grab("fan.You");
         await key("Space");
         await step(ticksOf(1));
-        await putAt([0, 0.45]);
+        await putAt([0, 0.4]);
         note(await look(), { did: "keep all five: Space knocks with the free hand while the other holds the cards", plan: plan.why });
       } else if (plan.do === "show") {
         await grab("fan.You");
@@ -396,7 +457,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
           await step(ticksOf(0.6));
         }
         await putAt(SHOW_SPOT);
-        await to([0.25, feltY, 0.45], 0.4);
+        await to([0.25, feltY, 0.38], 0.4);
         await step(commitTicks + ticksOf(0.6));
         note(await look(), { did: "show: the cards turned face up with F and laid on the felt", plan: plan.why });
       }
@@ -411,7 +472,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     // ---- the help on the watch, and leaving the table (kit/08, Phase 7: "a first night from sitting down to
     // going bust or leaving, the help on the watch"): W brings the watch up, H presses it, L held leaves. ----
     const ui = () => page.evaluate(() => { const w = window.vrPoker.state(); const v = w.game.view; return { tick: w.tick, helpOpen: Boolean(w.ui && w.ui.helpOpen), nightOver: Boolean(v && v.nightOver), reason: v ? v.nightEndReason : null, over: Boolean(w.game.over), seated: window.vrPoker.seated(), sitShown: (() => { const b = document.getElementById("sit"); if (!b) return false; const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(b).visibility !== "hidden"; })() }; });
-    await to([0.25, feltY, 0.45], 0.4);
+    await to([0.25, feltY, 0.38], 0.4);
     await key("KeyW");
     await step(ticksOf(1));
     await key("KeyH");
@@ -448,11 +509,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     record.played = played;
     if (movesAsked.length) {
       await takeHeard();
-      record.moves = tried;
-      record.movesAsked = movesAsked;
       record.movesWithNoChance = movesLeft;
-      record.lines = allLines;
-      record.askings = askings;
       const words = new Map(JSON.parse(readFileSync(join(root, "script", "lines.json"), "utf8")).map((r) => [r.id, r]));
       record.cues = cuesOf(askings, (id) => words.get(id) ?? null);
       console.log("  what the game gave the visitor the first time it asked for each thing (the lines begun since the asking before; the page's own line):");
@@ -496,6 +553,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     code = 1;
   } finally {
     record.steps = steps;
+    if (movesAsked.length) Object.assign(record, { movesAsked, moves: tried, lines: allLines, askings });
     record.console = consoleLines.filter((l) => /^(error|pageerror)/.test(l)).slice(0, 20);
     writeFileSync(join(outDir, "visitor.json"), JSON.stringify(record, null, 1) + "\n");
     await opened.close().catch(() => {});
