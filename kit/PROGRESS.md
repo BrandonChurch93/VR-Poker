@@ -44,6 +44,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 568, Dec 16, 2026, 9:06 AM MT. Attached Working Looks 1440 Sal says good night and 1441 A fresh night in stereo (1280x720, local WebXR emulator, not a physical Quest) and the latest finished Table Test 05 One hand from the seat (121 seconds, C; voices cross near 1:34). MEASURED in 731: an ordinary visit, no preset, no watch command. Brief holds cancelled. One recenter and one Leave by emulated finger at offset 60 each. The farewell finished at 3003. No early write, one save. Next visit, tick 6: exactly one night remembered, $800 total. No console issues. F unchanged, the public wrapper has not granted immersive tracking. 06 still being drawn. Routine update direct to Brandon, no hold, no review.
+
 - Status 567, Dec 16, 2026, 8:41 AM MT. Attached Working Looks 1437 First seat in stereo, 1438 Opening the guide by touch and 1439 Holding Leave by touch (1280x720, local WebXR emulator, not a physical headset or a public change). MEASURED in 725: both tracked hands, one Help, partial holds cancelled, one full recenter and one full Leave at offset 60. 743 ticks from the observed nightOver to game.over at tick 3065; no early exit or save, one memory write. Re-seating by the named hand.ante preset deliberately bypasses memory; it does NOT prove a normal return. A caption clips in stereo. Latest finished recording reattached: Table Test 05 One hand from the seat, C, 121 s H.264 30 fps stereo AAC; voices cross near 1:34. 06 still being made, not a review. Public address still F. Routine notice suppressed. Brandon directly, no manager.
 
 - Status 566, Dec 16, 2026, 8:18 AM MT. Attached Working Look 1434 Public table signed out (live F), 1435 Wrist guide before and 1436 Wrist guide after (local e59be35, not the public page). All 1280x720. MEASURED: the words no longer hide the instructions but cover some of the dial. 46 samples, 26 caption frames, none unplaced, one ten-high help frame and no page errors. Not a whole night. Table Test 05 One hand from the seat, the newest finished recording from build C, 121 seconds; the voices cross near 1:34. Test 06 is a separate working test, not shared unfinished. Routine notice suppressed, no manager.
@@ -627,13 +629,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 8:43 AM MT
+- Tick: Dec 16, 2026, 9:07 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 236 h 14 min (open); phase 4 236 h 14 min (open); phase 5 236 h 14 min (open); phase 6 11 h 29 min (open); phase 7 11 h 29 min (open).
-- Last status: Dec 16, 2026, 8:41 AM MT, 3 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 236 h 38 min (open); phase 4 236 h 38 min (open); phase 5 236 h 38 min (open); phase 6 11 h 53 min (open); phase 7 11 h 53 min (open).
+- Last status: Dec 16, 2026, 9:06 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2701,6 +2703,9 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8737 to B8741 (Dec 16, 8:41 AM MT). Join d68f26903 to the fine transfer on lead/gameplay (0af993427), not to main. Hold the Sal swap with 18 turn misses. Second table checks the swap and glasses, hands checks mouse actions and the roll withdrawal at 14867, first table checks the port and the roll, men checks the 52-tick break and service order. Do not join be602aa9 or relax poker timing. The ordinary Sit down test follows 725 because src/capture/api.ts explicitly ignores stored nights on a named preset.
 - B8742 to B8745 (Dec 16, 8:44 AM MT). Shop to check called and future antes against the purchase, conservation and replay, limits still 5,400 and 1,800. Mouse dice ed2833e780c3 to join only after the other release paths still work, quarter over the glass next. First table re-engaged on the cash stack after interrupted turn. Lead owns view bounds, controls copy, site, visitor and register. No quality rounds.
 
+- B8746 to B8752 (Dec 16, 8:44 to 9:06 AM MT, recorded together). Use ordinary seating to test remembered nights (731 and the committed wrist-session test 6dae4d10c); fit both camera fields in XR, 627fd4fc8. Keep the evidence on lead/gameplay, not on main: first 1987, 3, 2 and later 1987 on 57b2d3c53 ended in 121456, 101507, 70585 and 119488 ticks. e9a964aef changed 72 states. MEASURED 732: 1791 pass of 1838; 47 stand-ins break down into two Sal actions, 22 wordless performances and 23 sound records. Not a passed parts gate. Do not treat Sal's fine or a B5 line alone as the overbet returned by his hand.
+- B8753 to B8760 (same interval). Keep the four 06 lanes separate, one site, one take, one mix, no advance review. 44c60d0b0, 0d524f4b0 and 1a964533d joined returns, dice and card motion; the guide and both tiers of the swap test plus held-button and turn regressions are on lead/gameplay at 133ac2ada. Do not release the discard change on the strength of the unit test: check missing motion stamps, fan aim, interrupted draws, a glass and turns that occur in actual play. Verify the broken roll is withdrawn from the player too. No rule, owner or game-clock changes. No buying: local sound plan 25407 charged, 4162 in 117 rows not kept, no authority to use the higher configured number. Rechecked copies 15/15. Look work remains paused.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2962,6 +2967,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 9:07 AM MT. 714 finished all four nights; 731 passed a normal return, 732 still 47 open. 741 both shaders passed. 742 type check and 743 (42 tests in 7 files) passed. 744 live wrist regression, 156.34 s, passed at tick 3003 and next seat at night 2. 745 session restart under way, expected about 3 min. 06 reports at 9:05: lane 2, 831 frames; lane 4, 672 frames. Expected finishes about 9:24, 9:30, 9:30 and 9:39, then checks and joining. Public F stays up. Run the next joined game, host and visitor checks only when the live tests clear.
+
 - Dec 16, 8:44 AM MT. 714 first 1987/3/2 ended 121456/101507/70585 ticks; later 1987 still running. 716, 717, 721 reports retained; 725 ended on the preset/return distinction; 726 proof tests ended. 727 ordinary WebXR finger visitor (expect about six minutes, limit 690 s) and 728 seven joined files (about four minutes, limit 450 s) started 8:42. F remains served on 40323. 06 lane 1 reports 33/81 at 8:43, ETA 9:24; other lanes estimated 9:29, 9:30, 9:39 to 9:41. One continuous soundtrack. Verify all four before posting.
 
 - Dec 16, 8:18 AM MT. 40323 local F still served, 689, 705, 707, 710, 712 and 713 ended. 714 serial whole-night playback on 57b2d3c53 first seeds 1987, 3, 2 then later 1987. Allow 10 min each, time limit 1,150 s each, then split. New visitor, host, game client, viewer and sound checks on the next combined candidate before replacing F. Test 06 working recording: 1,215 frames per lane, 81 resumable groups, take, site and control must match. Lane 1 began about 8:14 (estimate 9:47), lane 2 about 8:17 (estimate 9:49), lane 3 qualifying, fourth to assign when a slot is open.
@@ -3007,6 +3014,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 9:07 AM MT. Ten assignments still carried. whole_game_joiner B8756: discard stamps and fan aim; table_builder_twentyone B8755/60: interrupted plays, glass and reachable turn angles; whole_read_third_reader B8757: mouse quarter and roll; table_builder_twenty B8758: broken roll and hand release; men_builder B8759: right palm and priority; shop_builder B8742: paid stacks and future antes. Table Test 06: gates_builder lane 1 and assembly, wrist_guide_builder B8753 lane 2, tabletest_six_third_renderer lane 3, tabletest_six_fourth_renderer lane 4. Same limits. No spending, no publishing by helpers, no character work to main.
 
 - Dec 16, 8:44 AM MT. Ten assignments: whole_game_joiner B8737/44, table_builder_twentyone B8738, whole_read_third_reader B8739/43, table_builder_twenty B8740/45 (resumed and reported at 8:44), men_builder B8741, shop_builder B8742. Four Test 06 lanes of 1215 frames: gates_builder B8728, wrist_guide_builder, tabletest_six_third_renderer, tabletest_six_fourth_renderer. Sound's 696981e87 is in the join; no further sound assignment at this time. Same 20-minute check, 120-minute briefs, no spending or public releases by agents.
 
