@@ -29,7 +29,7 @@ const TURNS_OF_YOURS = 2;
 const RUN_TICKS = 4200;
 
 type Presses = "none" | "one" | "all";
-interface Begin { tick: number; item: string; next: string; salAction: string; salBusy: boolean; owedFree: boolean }
+interface Begin { tick: number; item: string; next: string; due: boolean; salSpeaks: boolean; salAction: string; salBusy: boolean; owedFree: boolean }
 interface Take { tick: number; next: string; steps: number }
 interface Played {
   order: string[];
@@ -43,7 +43,7 @@ interface Played {
 }
 
 const items = SHOP_ITEMS.map((i) => i.id);
-const inHand = (next: string): boolean => next.startsWith("Sal:") && next !== "Sal:start_hand" && next !== "Sal:end_night";
+const his = (next: string): boolean => next.startsWith("Sal:");
 
 const play = (presses: Presses, upTo: number): Played => {
   const night = startNight({ preset: "night.later", seed: SEED, autoplay: true });
@@ -86,7 +86,10 @@ const play = (presses: Presses, upTo: number): Played => {
       if (begun.has(o.orderId) || o.phase === "queued" || o.phase === "waiting") continue;
       begun.add(o.orderId);
       const owedFree = (w.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null);
-      out.begins.push({ tick: t, item: o.itemId, next, salAction: sal.action, salBusy, owedFree });
+      const dueTick = w.game.nextStepTick;
+      const due = his(next) && typeof dueTick === "number" && w.tick >= dueTick;
+      const salSpeaks = w.talk.speaking.some((l) => l.speaker === "Sal" && l.what === "line");
+      out.begins.push({ tick: t, item: o.itemId, next, due, salSpeaks, salAction: sal.action, salBusy, owedFree });
     }
     // One take is one action of his with its own price named (the men's args), so a take that follows a take on
     // the next tick is read as a second one.
@@ -133,22 +136,24 @@ describe("shop.buying-fair: the menu pressed all night does not stall the table 
     expect(one.order).toEqual(none.order);
   });
 
-  it("NO SERVE BEGINS WHILE THE TABLE WAITS ON SAL: not on a step of a hand that is his, not with his body in a take, not with a price untaken", () => {
-    const wrong = all.begins.filter((b) => inHand(b.next) || b.salAction === "take the money" || b.salBusy || b.owedFree);
+  it("NO SERVE BEGINS WHILE THE TABLE WAITS ON SAL: not with a step of his due and held by his own line, not with his body in a take, not with a price untaken", () => {
+    const wrong = all.begins.filter((b) => (b.due && b.salSpeaks) || b.salAction === "take the money" || b.salBusy || b.owedFree);
     expect(wrong).toEqual([]);
   });
 
   it("NO TAKE FOLLOWS A TAKE IN FRONT OF HIS STEP: between two takes of a price begun on a step of his, the game has stepped", () => {
     expect(all.takes.length).toBeGreaterThanOrEqual(2);
-    const stalled = all.takes.filter((take, i) => i > 0 && inHand(all.takes[i - 1]!.next) && take.steps === all.takes[i - 1]!.steps);
+    const stalled = all.takes.filter((take, i) => i > 0 && his(all.takes[i - 1]!.next) && take.steps === all.takes[i - 1]!.steps);
     expect(stalled).toEqual([]);
   });
 
-  it("REAL SERVICE AT A GAP: the first press is paid for at once, and a serve begins inside the hand while the table waits on another seat", () => {
+  it("REAL SERVICE AT A GAP: the first press is paid for at once, and serves begin inside the hand, in a wait for another seat and in the pause before a step of his", () => {
     expect(all.begins[0]!.tick - PRESS_FROM).toBeLessThanOrEqual(GAP_PAID_BY_TICKS);
     expect(all.first.money_spent! - PRESS_FROM).toBeLessThanOrEqual(GAP_PAID_BY_TICKS);
-    const atATurn = all.begins.filter((b) => !b.next.startsWith("Sal:") && b.next !== "none");
+    const atATurn = all.begins.filter((b) => !his(b.next) && b.next !== "none");
     expect(atATurn.length).toBeGreaterThanOrEqual(1);
+    const inHisPause = all.begins.filter((b) => his(b.next) && b.next !== "Sal:start_hand" && !b.due);
+    expect(inHisPause.length).toBeGreaterThanOrEqual(1);
     console.log(`MEASURED serves begun: ${all.begins.map((b) => `${b.item}@${b.tick} (${b.next})`).join(", ")}.`);
   });
 });
@@ -167,5 +172,96 @@ describe("shop.buying-fair: the queue's own gate", () => {
       const { serve } = shop.step({ level1TalkActive: false, salDealing: false });
       expect(serve.spends).toEqual([{ stacks: 1, to: "house", what: "beer" }]);
     }
+  });
+});
+
+// THE FIRST NIGHT (the lead's B8527, Dec 16, 2026). On night.first the game's own level-1 talk, E1.01 to E1.13,
+// holds Sal's start_hand from the tick it is due (120) to tick 2078 (MEASURED, seed 1987, no press), with gaps of
+// 12 ticks between its lines. A due step held by that talk, with Sal silent, is no wait of the table on his hands:
+// the first thing bought is served in the first gap, as kit/13-SHOP.md, section 4 says and as it was before the
+// guard. The guard as first written held it past the start of the first hand (STATED, B8527: it landed on tick 2307).
+describe("shop.buying-fair: the first night, a thing bought while the game's own talk holds the first hand (B8527)", () => {
+  const SEED_FIRST = 1987;
+  const PRESSED = [200, 230] as const;
+  /** The first order is in the taking by this many ticks after the first tick with no line said (MEASURED 1: gap 240, begun 241). */
+  const BEGUN_AFTER_GAP_TICKS = 2;
+  /** The first gap after the press comes by this tick (MEASURED 240). */
+  const FIRST_GAP_BY_TICKS = 300;
+  /** A serve, from the taking to the thing set down (MEASURED 229: begun 241, down 470). */
+  const SERVE_TICKS = 240;
+  /** The second order is in the taking by this tick (MEASURED 965, after the first price is in his hand on 740). */
+  const SECOND_BEGUN_BY_TICKS = 1000;
+  /** The first hand starts by this tick with the two things bought (MEASURED 2078, the same tick as with no press). */
+  const FIRST_HAND_BY_TICKS = 2400;
+
+  const playFirst = (pressed: readonly number[], upTo: number) => {
+    const night = startNight({ preset: "night.first", seed: SEED_FIRST, autoplay: true });
+    const w = night.engine.world;
+    const shop = night.set.shop.engine();
+    night.setSource({
+      name: "scripted",
+      at: (tick: number) => {
+        const inputs = stillInputs(tick, config);
+        if (pressed.includes(tick - night.startTick)) inputs.presses.push("shop.buy:beer");
+        return inputs;
+      },
+    } as never);
+    const begun = new Map<string, { tick: number; next: string; due: boolean; salSpeaks: boolean; down: number | null }>();
+    const out = { begun, firstGap: null as number | null, dueFrom: null as number | null, handStarted: null as number | null, receipts: [] as number[], serveInATake: [] as number[] };
+    let lastReceipt = -1;
+    while (w.tick - night.startTick < upTo) {
+      night.engine.step(1);
+      const t = w.tick - night.startTick;
+      const pending = w.game.pending;
+      const next = pending ? `${pending.actor}:${pending.what}` : "none";
+      const dueTick = w.game.nextStepTick;
+      const due = next.startsWith("Sal:") && typeof dueTick === "number" && w.tick >= dueTick;
+      if (out.dueFrom === null && next === "Sal:start_hand" && due) out.dueFrom = t;
+      if (out.firstGap === null && t > pressed[0]! && w.talk.speaking.length === 0) out.firstGap = t;
+      // The hand has started on the first tick start_hand is no longer the step that waits.
+      if (out.handStarted === null && out.dueFrom !== null && next !== "Sal:start_hand") out.handStarted = t;
+      const inLine = new Set<string>();
+      for (const o of shop.buying.queue) {
+        inLine.add(o.orderId);
+        if (begun.has(o.orderId) || o.phase === "queued" || o.phase === "waiting") continue;
+        begun.set(o.orderId, { tick: t, next, due, salSpeaks: w.talk.speaking.some((l) => l.speaker === "Sal" && l.what === "line"), down: null });
+      }
+      for (const [id, b] of begun) if (b.down === null && !inLine.has(id)) b.down = t;
+      const taken = w.things.owedTaken;
+      if (taken && taken.tick !== lastReceipt) { lastReceipt = taken.tick; out.receipts.push(taken.tick - night.startTick); }
+      if (w.men.Sal.action === "take the money" && shop.buying.queue.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding")) out.serveInATake.push(t);
+    }
+    return out;
+  };
+
+  it("the first thing is served in the first gap of the talk that holds start_hand, the second after the first price is taken, and no serve runs in a take", () => {
+    const bare = playFirst([], FIRST_HAND_BY_TICKS + 200);
+    const two = playFirst(PRESSED, FIRST_HAND_BY_TICKS + 200);
+    const [first, second] = [...two.begun.values()];
+    expect(two.begun.size).toBe(2);
+    expect(two.dueFrom).not.toBeNull();
+    expect(two.dueFrom!).toBeLessThan(PRESSED[0]);
+    expect(two.firstGap!).toBeLessThanOrEqual(FIRST_GAP_BY_TICKS);
+    // In the first gap, with start_hand his, due, and held by the talk with him silent.
+    expect(first!.tick - two.firstGap!).toBeLessThanOrEqual(BEGUN_AFTER_GAP_TICKS);
+    expect({ next: first!.next, due: first!.due, salSpeaks: first!.salSpeaks }).toEqual({ next: "Sal:start_hand", due: true, salSpeaks: false });
+    expect(first!.down! - first!.tick).toBeLessThanOrEqual(SERVE_TICKS);
+    // The second, the same thing again: after the first price is in his hand, and before the limit.
+    expect(two.receipts.length).toBeGreaterThanOrEqual(1);
+    expect(second!.tick).toBeGreaterThan(two.receipts[0]!);
+    expect(second!.tick).toBeLessThanOrEqual(SECOND_BEGUN_BY_TICKS);
+    expect(second!.down! - second!.tick).toBeLessThanOrEqual(SERVE_TICKS);
+    expect(two.serveInATake).toEqual([]);
+    // The first hand still starts.
+    expect(bare.handStarted).not.toBeNull();
+    expect(two.handStarted).not.toBeNull();
+    expect(two.handStarted!).toBeLessThanOrEqual(FIRST_HAND_BY_TICKS);
+    // Buying takes no tick from the table: the hand starts no later than on the night with no press.
+    expect(two.handStarted!).toBeLessThanOrEqual(bare.handStarted!);
+    console.log(
+      `MEASURED night.first seed ${SEED_FIRST}: start_hand due from tick ${two.dueFrom}; beer pressed on ${PRESSED.join(" and ")}; first gap ${two.firstGap}; ` +
+        `served ${[...two.begun.values()].map((b) => `${b.tick} to ${b.down}`).join(" and ")}; prices taken on ${two.receipts.join(", ")}; ` +
+        `the first hand started on ${two.handStarted} (no press ${bare.handStarted}).`,
+    );
   });
 });
