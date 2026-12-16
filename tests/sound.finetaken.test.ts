@@ -16,14 +16,26 @@
 // adds none; (3) the gag's own night (temper.sal.3, nothing handed): the plays of money.handle are the table's rows,
 // tick for tick, where the table keeps the money owed; else the one play on the mark.
 //
+// (4) (the lead's B8306: "run physical fine/price with the seated giver on the user path and confirm the sole
+// money.handle plays on real receipt") the three men seated from their shipped bodies and Sal's own giver registered
+// (the page's way: seatThree, registerSalHandSteps), then the fine (the gag temper.sal.3) and a price (the card's own
+// press `shop.buy:lighter`, night.later, seed 1987): every play of money.handle is one take row of the table's, on its
+// tick, at its place, and there is no other. How many takes there are is PRINTED, not asked: on Dec 16, 2026, 1:05
+// AM MT there were none (Sal's giver answers nothing for a fine or a price, so no stack leaves the pile), and so no
+// play. The day his hand takes a stack this same test holds the sound to that receipt.
+//
 // WHAT THIS DOES NOT SHOW: his hand at the money on the joined tree (the men's reach: STATED not built), the page, a
 // speaker, how it sounds. Ticks are counted. Headset: UNKNOWN.
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Vec3, type World } from "../src/core/world";
+import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import type { BuiltSal } from "../src/scenes/sal/built/man";
 import { actionMarks } from "../src/scenes/sal/puppet/api";
+import { forgetNoSteps, forgetSteps } from "../src/scenes/table/handsteps";
 import { presetOfGag } from "../src/shop/gags";
 import { MARK_SOUNDS, createSoundSystem, owedKept, soundsOfMarks } from "../src/sound/system";
 import { ACTIVITY_SOUNDS, soundOfActivity, unheardActivities } from "../src/sound/things";
@@ -113,4 +125,43 @@ describe("the fine taken", () => {
       expect(plays[0]!.tick).toBeLessThanOrEqual(takeTo);
     }
   }, 120000);
+});
+
+describe("the fine and the price with Sal's seated giver (B8306)", () => {
+  let seated: SeatedMen | null = null;
+  let off: (() => void) | null = null;
+  afterAll(() => {
+    off?.();
+    forgetSteps();
+    forgetNoSteps();
+    seated?.leave();
+  });
+
+  it("every play of money.handle is a take row of the table's, on its tick, at its place; how many there are is printed", async () => {
+    await readTheList();
+    seated = await seatThree("rough");
+    off = registerSalHandSteps(seated.men.Sal as unknown as BuiltSal, config);
+    const run = (name: string, options: Parameters<typeof startNight>[0], ticks: number) => {
+      const night = startNight(options);
+      const world = night.engine.world as World;
+      const spent: number[] = [];
+      const said: { tick: number; cue: string; at: Vec3 }[] = [];
+      const acts = new Set<number>();
+      for (let n = 0; n < ticks; n++) {
+        night.engine.step(1);
+        for (const e of world.game.happenings ?? []) if (e.kind === "money_spent") spent.push(world.tick);
+        for (const r of world.things.happened as readonly unknown[]) if (isTake(r)) said.push({ tick: world.tick, cue: r.cue, at: [r.at[0], r.at[1], r.at[2]] });
+        if (world.men.Sal.action === "take the money") acts.add(world.men.Sal.actionSince);
+      }
+      const plays = world.sound.events.filter((e) => e.id === "money.handle" && e.action === "play");
+      const left = ((world.things as { owed?: { stacks: number }[] }).owed ?? []).reduce((a, r) => a + r.stacks, 0);
+      console.log(`MEASURED with Sal's seated giver, ${name}: money spent on ${spent.join(", ") || "no tick"}; Sal's "take the money" from ${[...acts].join(", ") || "no tick"}; take rows on ${said.map((r) => `${r.tick} (${r.cue})`).join(", ") || "no tick"}; money.handle played on ${plays.map((e) => e.tick).join(", ") || "no tick"}; stacks still owed ${left}`);
+      expect(owedKept(world), name).toBe(true);
+      expect(spent.length, `${name}: money is spent`).toBeGreaterThan(0);
+      expect(plays.map((e) => e.tick), name).toEqual(said.map((r) => r.tick));
+      plays.forEach((e, i) => expect(e.at, `${name}, play ${i}`).toEqual(said[i]!.at));
+    };
+    run("the fine (the gag temper.sal.3)", { preset: presetOfGag("temper.sal.3") }, 2400);
+    run("a price (night.later, seed 1987, shop.buy:lighter pressed on tick 30)", { preset: "night.later", seed: 1987, mode: "capture", autoplay: true, script: [{ tick: 30, presses: ["shop.buy:lighter"] }] } as never, 3000);
+  }, 300000);
 });
