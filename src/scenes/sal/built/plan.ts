@@ -116,6 +116,14 @@ export interface Plan {
   glassClear: { weight: number; eased?: number } | null;
   /** Whether the mix carries his wrists straight home from a cut sip named by a state (man.ts `homeFromSip`, with a mix). */
   homeStraight: boolean;
+  /**
+   * The tick the glass of a cut sip is back on the felt on its walk home: the first tick his carried step is at or
+   * under the sip's `grab` or at or past its `back` (glass.json). Told on every tick his plan names that walk
+   * (from the cut on, after the set-down too), the same number each time; null with no cut sip walking home,
+   * and for a sip cut with the glass on the felt (it never left it). A whole sip sets its glass down itself and is never told here. A listener asks
+   * `cutSipDownAt === tick`, once a tick (asked by the sound's owner; the lead's B9171, Dec 16, 2026).
+   */
+  cutSipDownAt: number | null;
 }
 
 export const planAt = (
@@ -205,6 +213,7 @@ export const planAt = (
   } | null;
   let homingCutAt = NaN;
   let carriedClear = 0;
+  let cutSipDownAt = null as number | null;
   if (!play) {
     const rawSipRow =
       rawNow.as === "PLAYS" ? SIP_GLASS_WINDOWS[rawNow.name] : undefined;
@@ -310,33 +319,47 @@ export const planAt = (
               ? Math.max(1, Math.ceil(dist / pace))
               : dist;
           const progress = elapsedSinceCut + 1;
-          if (progress <= totalSteps) {
-            const frac = totalSteps > 0 ? progress / totalSteps : 1;
-            const fromStep = goBack ? prev.step : startFrom;
-            // B1264 (5): when pacing a backward cut-sip carry across `cRow.out`, land on `cRow.out`
-            // on the penultimate tick before stepping to `cRow.out - 1`, so the cigar never skips
-            // over the mouth-contact handoff step (`holds.L` is stationary on the coaster there).
-            const landOnCigarOut =
-              totalSteps < dist &&
-              goBack &&
-              cValid &&
-              endStep === cRow!.out - 1 &&
-              totalSteps >= 2;
-            const carriedStep = landOnCigarOut
-              ? progress < totalSteps
+          const fromStep = goBack ? prev.step : startFrom;
+          // B1264 (5): when pacing a backward cut-sip carry across `cRow.out`, land on `cRow.out`
+          // on the penultimate tick before stepping to `cRow.out - 1`, so the cigar never skips
+          // over the mouth-contact handoff step (`holds.L` is stationary on the coaster there).
+          const landOnCigarOut =
+            totalSteps < dist &&
+            goBack &&
+            cValid &&
+            endStep === cRow!.out - 1 &&
+            totalSteps >= 2;
+          /** His carried step on the `p`th drawn step of the walk, 1 to `totalSteps`. */
+          const carriedOn = (p: number): number =>
+            landOnCigarOut
+              ? p < totalSteps
                 ? arcStepBetween(
                     prev.name,
                     fromStep,
                     cRow!.out,
-                    progress / (totalSteps - 1),
+                    p / (totalSteps - 1),
                     safeWorld,
                   )
                 : endStep
               : totalSteps < dist
-                ? arcStepBetween(prev.name, fromStep, endStep, frac, safeWorld)
+                ? arcStepBetween(prev.name, fromStep, endStep, totalSteps > 0 ? p / totalSteps : 1, safeWorld)
                 : goBack
-                  ? prev.step - progress
-                  : startFrom + progress;
+                  ? prev.step - p
+                  : startFrom + p;
+          // The tick his glass is back on the felt (`Plan.cutSipDownAt`): the first step of the walk on which the
+          // carried step is out of the glass's window, by the same steps the walk is drawn by.
+          if (glassOff) {
+            cutSipDownAt = cutAt + Math.max(0, totalSteps - 1) * k;
+            for (let p = 1; p <= totalSteps; p++) {
+              const at = carriedOn(p);
+              if (goBack ? at <= gRow!.grab : at >= gRow!.back) {
+                cutSipDownAt = cutAt + (p - 1) * k;
+                break;
+              }
+            }
+          }
+          if (progress <= totalSteps) {
+            const carriedStep = carriedOn(progress);
             now = { name: prev.name, step: carriedStep, as: "PLAYS" };
             carryingCutSip = true;
             if (!paced && gValid) {
@@ -633,5 +656,6 @@ export const planAt = (
     cigarGlide,
     glassClear,
     homeStraight,
+    cutSipDownAt,
   };
 };
