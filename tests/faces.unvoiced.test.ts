@@ -7,9 +7,10 @@
 //   2. PER ID, NO SOUND FABRICATED: on the whole night no sound row, no line of the talk and no row of any man's
 //      body or face carries the id.
 //   3. PER CLASS, what a man does for the row with no sound:
-//      "cue"   F1.17: played whole (its own voice and face) as the script's cue D2.r04 on Vince's face.
+//      (F1.17 was "cue" till the lead's B8576: the script's cue D2.r04 is the same breath WITH its voice and
+//      is the talk's row. The row with no recording is now a face-only act, on Vince's silent reaction.)
 //      "body"  the men's own business, counted on the night (an action begun, or a tell held).
-//      "face"  F1.10, F1.11, F1.12, F1.21, F1.41 and F1.42: src/faces/acts.ts adds the file's brows, lids and
+//      "face"  F1.10, F1.11, F1.12, F1.17, F1.21, F1.41 and F1.42: src/faces/acts.ts adds the file's brows, lids and
 //              nose to his live face. Barred on every tick of both nights: the first tick adds nothing, no
 //              shape of the mouth and no other part of the face (line, head, eyes, breath, blink) differs from
 //              the same face with no act, and what the act adds never steps in one tick by more than its own
@@ -23,6 +24,9 @@
 //      gasp he is in plays on and the new one comes in under it: on the men's own step with the table's rows
 //      written by hand, and on a night by the hands (two dice and a lighter thrown at him, three real hits).
 //      The miss that stays is barred as it is: one thing that hits him twice inside 72 ticks begins again.
+//   5. F1.17 (the lead's B8570 and B8576): Vince's nose on his silent reaction ("lean back", "pleased") and on
+//      nothing else; counted on the nights beside the story row D2.r04; cut by another action it is gone on
+//      that tick and the drop is printed (a cut made by hand at 16, 20 and 24 ticks, and every cut of the nights).
 // PRINTED, not barred: the counts and ticks. Nothing here says a row is finished for the eye.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -31,6 +35,7 @@ import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type ManState, type World } from "../src/core/world";
+import { SILENT_REACTION } from "../src/faces/silent-reaction";
 import { ACT_SECONDS, BAD_BEAT_KINDS, FACE_ACTS, PUFF_ACTION, SLOW_PUFF_VARIANT, aboveTheMouth, actFileOf, faceActAt, faceActsAt, firstRowSince, forgetActFiles, giveActFile, hitsKnown } from "../src/faces/acts";
 import { faceAt } from "../src/faces/face";
 import { liveOf } from "../src/faces/live";
@@ -55,7 +60,7 @@ const ROWS: Row[] = [
   { id: "F1.13", man: "Sal", cls: "body", action: PUFF_ACTION, tell: "sal_puffs_faster" },
   { id: "F1.14", man: "Sal", cls: "body", action: "sip" },
   { id: "F1.15", man: "Sal", cls: "body", action: "shuffle" },
-  { id: "F1.17", man: "Vince", cls: "cue", action: "laugh" },
+  { id: "F1.17", man: "Vince", cls: "face" },
   { id: "F1.21", man: "Vince", cls: "face" },
   { id: "F1.28", man: "Vince", cls: "body", tell: "vince_toothpick_stops" },
   { id: "F1.30", man: "Vince", cls: "body", action: "sip" },
@@ -193,6 +198,9 @@ interface Night {
   laughs: { since: number; rows: string[] }[];
   /** The cue D2.r04 on Vince's face: the tick it is first read, what his body does then, and whether its sound row was written on its first tick. */
   cues: { tick: number; since: number; action: string; sounded: boolean }[];
+  /** Vince's silent reaction: the ticks it began on, and each one another action took before its 72 ticks were out (what the nose held on the tick before). */
+  pleased: number[];
+  cut17: { since: number; at: number; by: string; held: number }[];
   acts: Record<string, ActStat>;
   /** A slow puff of Sal's with no row on his face, 36 ticks into F1.12. */
   f12snap: { men: Record<ManName, ManState>; since: number; until: number } | null;
@@ -206,7 +214,7 @@ let night: Night;
 const runNight = (seed: number): Night => {
   const n = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true } as never);
   const world = n.engine.world as World;
-  const out: Night = { seed, ticks: 0, heard: new Set(), begun: {}, tellTicks: {}, puffsUnderTell: 0, laughs: [], cues: [], acts: {}, f12snap: null, hits: 0, snaps: [] };
+  const out: Night = { seed, ticks: 0, heard: new Set(), begun: {}, tellTicks: {}, puffsUnderTell: 0, laughs: [], cues: [], pleased: [], cut17: [], acts: {}, f12snap: null, hits: 0, snaps: [] };
   const stat = (id: string): ActStat => (out.acts[id] ??= { begun: 0, firsts: [], due: 0, rows: 0, second: 0, busy: 0, busyThenRow: 0, maxStep: 0, why: "", lidStepOnBlink: 0, mouth: [], other: [], firstTick: [], afterHandoff: [], overBound: [], cutPeak: 0, cutWhy: "", handoffStep: 0 });
   const note = (ids: string[], step: number, why: string) => {
     const bound = boundOf(ids);
@@ -220,6 +228,7 @@ const runNight = (seed: number): Night => {
   const inst = new Map<string, { row: number | null; busy: boolean; second: boolean }>();
   let heard = 0;
   let lastHit: number | null = null;
+  let on17: { since: number; until: number; tick: number; held: number } | null = null;
   for (let i = 0; i < 400000 && !world.game.over; i++) {
     n.engine.step(1);
     const tick = world.tick;
@@ -236,6 +245,7 @@ const runNight = (seed: number): Night => {
         out.begun[`${m} ${s.action}`] = (out.begun[`${m} ${s.action}`] ?? 0) + 1;
         if (m === "Sal" && s.action === PUFF_ACTION && s.tells.includes("sal_puffs_faster")) out.puffsUnderTell++;
         if (m === "Vince" && s.action === "laugh") out.laughs.push({ since: tick, rows: [] });
+        if (m === "Vince" && s.action === SILENT_REACTION.action && s.args?.[0] === SILENT_REACTION.arg) out.pleased.push(tick);
       }
       for (const t of s.tells) out.tellTicks[t] = (out.tellTicks[t] ?? 0) + 1;
     }
@@ -248,6 +258,11 @@ const runNight = (seed: number): Night => {
     for (const m of MEN) {
       const acts = faceActsAt(world, m, tick, config);
       const p = prev[m];
+      if (m === "Vince") {
+        const a17 = acts.find((a) => a.id === "F1.17");
+        if (!a17 && on17 && on17.tick === tick - 1 && tick < on17.until) out.cut17.push({ since: on17.since, at: tick, by: world.men.Vince.action, held: on17.held });
+        on17 = a17 ? { since: a17.since, until: a17.until, tick, held: 0 } : null;
+      }
       if (acts.length === 0) {
         // The tick after an act's last: what it still added goes to nothing.
         if (p && p.tick === tick - 1) { const last = most(p.d); note(p.ids, last.v, `seed ${seed} tick ${tick} ${m} ${last.name} to nothing after the act`); }
@@ -260,6 +275,7 @@ const runNight = (seed: number): Night => {
       const none = faceWithNoAct(world, m, tick);
       const d = added(f, none);
       const ids = acts.map((a) => a.id);
+      if (m === "Vince" && on17) on17.held = Math.max(0, ...Object.values(d).map((x) => Math.abs(x)));
       const before = p && p.tick === tick - 1 ? p.d : {};
       const blinkMoved = p !== undefined && p.tick === tick - 1 && p.blink !== f.blink;
       let step = 0;
@@ -341,10 +357,10 @@ beforeAll(async () => {
 }, 900_000);
 
 describe("the 22 rows of F1 with no recording, one by one", () => {
-  it("are 22, and the six face-only acts are rows of them, in the order of their ids", () => {
+  it("are 22, and the seven face-only acts are rows of them, in the order of their ids", () => {
     expect(ROWS.length).toBe(22);
     expect(IDS.size).toBe(22);
-    expect(FACE_ACTS.map((r) => r.id)).toEqual(["F1.10", "F1.11", "F1.12", "F1.21", "F1.41", "F1.42"]);
+    expect(FACE_ACTS.map((r) => r.id)).toEqual(["F1.10", "F1.11", "F1.12", "F1.17", "F1.21", "F1.41", "F1.42"]);
     for (const r of FACE_ACTS) expect(ROWS.find((x) => x.id === r.id && x.man === r.man)?.cls, r.id).toBe("face");
     expect(ROWS.filter((r) => r.cls === "face").map((r) => r.id)).toEqual(FACE_ACTS.map((r) => r.id));
     // One frame of a file is one tick: the bound on a one-tick step is read off the file's frames.
@@ -388,16 +404,80 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
     if (r.tell) expect(night.tellTicks[r.tell] ?? 0, r.tell).toBeGreaterThan(0);
   });
 
-  it("F1.17: the script's cue D2.r04 is played on Vince's face with its own voice and face file; a laugh of his body, where there is one, plays that row", () => {
-    const cues = [...nights[2]!.cues, ...nights[1987]!.cues];
-    // MEASURED on C 60f96dcea: Vince's body begins no laugh on either night; the cue is played once, on seed 1987.
-    expect(cues.length).toBeGreaterThan(0);
-    for (const c of cues) expect(c.sounded, `the cue at ${c.since}`).toBe(true);
-    for (const seed of [2, 1987]) for (const l of nights[seed]!.laughs) expect(l.rows, `seed ${seed}: the laugh at ${l.since}`).toEqual(["D2.r04"]);
+  it("F1.17 on the two nights: every silent reaction of Vince's (lean back, pleased) begins it and nothing else does; the story row D2.r04, the same breath with its voice, is the talk's and is not the act; every cut by another action is printed", () => {
     const manifest = json("public/audio/manifest.json") as { items: Record<string, unknown> };
     expect(manifest.items["D2.r04"]).toBeDefined();
     expect(fileOf("D2.r04")?.silent ?? false).toBe(false);
-    console.log(`[unvoiced] MEASURED F1.17 by its cue D2.r04: on Vince's face ${nights[2]!.cues.length} times on seed 2 and ${nights[1987]!.cues.length} on seed 1987 (${JSON.stringify(nights[1987]!.cues)}); laughs of Vince's body ${nights[2]!.laughs.length} and ${nights[1987]!.laughs.length}`);
+    // The same nine values of the nose in the two files: the act shows what the story row shows, with no voice.
+    const nose = (id: string): number[] => {
+      const file = fileOf(id)!;
+      const out: number[] = [];
+      for (let f = 0; f < file.frames; f++) { const v = aboveTheMouth(file, f, "Vince", config).noseSneerLeft ?? 0; if (v > 0) out.push(Math.round(v * 255)); }
+      return out;
+    };
+    expect(nose("F1.17")).toEqual([7, 19, 26, 24, 20, 15, 10, 5, 1]);
+    expect(nose("D2.r04")).toEqual(nose("F1.17"));
+    const cuts: string[] = [];
+    for (const seed of [2, 1987]) {
+      const n = nights[seed]!;
+      expect(n.pleased.length, `seed ${seed}`).toBeGreaterThan(0);
+      expect(n.acts["F1.17"]!.firsts, `seed ${seed}`).toEqual(n.pleased);
+      // A laugh of his body, where there is one, plays the story row; the row sounds where it is on his face.
+      for (const l of n.laughs) expect(l.rows, `seed ${seed}: the laugh at ${l.since}`).toEqual(["D2.r04"]);
+      for (const c of n.cues) expect(c.sounded, `seed ${seed}: the cue at ${c.since}`).toBe(true);
+      // The story row never plays inside the act (the reaction is what he does when no laugh of his may sound).
+      for (const c of n.cues) for (const since of n.pleased) expect(c.since >= since && c.since < since + ACT_TICKS, `seed ${seed}: the cue at ${c.since} in the act of ${since}`).toBe(false);
+      for (const c of n.cut17) cuts.push(`seed ${seed} the act of ${c.since} cut at ${c.at} (${c.at - c.since} ticks in) by "${c.by}", the nose held ${c.held.toFixed(4)}`);
+    }
+    console.log(`[unvoiced] MEASURED F1.17 on Vince's silent reaction: begun ${nights[2]!.pleased.length} times on seed 2 (${nights[2]!.pleased.join(", ")}) and ${nights[1987]!.pleased.length} on seed 1987 (${nights[1987]!.pleased.join(", ")}); the story row D2.r04 on his face ${nights[2]!.cues.length} and ${nights[1987]!.cues.length} times (${JSON.stringify(nights[1987]!.cues)}); begun while he was saying a line ${nights[2]!.acts["F1.17"]!.busy} and ${nights[1987]!.acts["F1.17"]!.busy}; a row of his began in the act ${nights[2]!.acts["F1.17"]!.rows} and ${nights[1987]!.acts["F1.17"]!.rows}; cut by another action before its 72 ticks ${cuts.length} (${cuts.join("; ") || "none"}); largest one-tick step ${Math.max(nights[2]!.acts["F1.17"]!.maxStep, nights[1987]!.acts["F1.17"]!.maxStep).toFixed(4)} under ${fileNumbers("F1.17").bound.toFixed(4)}`);
+  });
+
+  it("F1.17 cut by hand: another action 16, 20 and 24 ticks into the reaction takes his face on that tick (the incoming action wins); a lean back that is not pleased and another man's pleased lean back show no nose", () => {
+    const worldOf = (man: ManName, over: Partial<ManState>): World => {
+      const w = emptyWorld(config, config.seed);
+      Object.assign(w.men[man], over);
+      return w;
+    };
+    const SINCE = 100;
+    const on = { action: SILENT_REACTION.action, args: [SILENT_REACTION.arg], actionSince: SINCE, actionUntil: SINCE + 90 } as unknown as Partial<ManState>;
+    const noseAt = (w: World, man: ManName, tick: number): number => (face(w, man, tick).shapes.noseSneerLeft ?? 0) - (faceWithNoAct(w, man, tick).shapes.noseSneerLeft ?? 0);
+    const whole = worldOf("Vince", on);
+    // Whole: nothing on its first tick, the file's nine values of the nose on nine ticks running, nothing after to its last, gone at 72.
+    expect(faceActsAt(whole, "Vince", SINCE - 1, config)).toEqual([]);
+    expect(faceActsAt(whole, "Vince", SINCE, config).map((a) => a.id)).toEqual(["F1.17"]);
+    expect(noseAt(whole, "Vince", SINCE)).toBe(0);
+    const pulse: number[] = [];
+    for (let t = SINCE; t < SINCE + ACT_TICKS; t++) if (noseAt(whole, "Vince", t) > 0) pulse.push(t - SINCE);
+    expect(pulse.length).toBe(9);
+    expect(pulse[8]! - pulse[0]!).toBe(8);
+    expect(pulse[0]!).toBeGreaterThanOrEqual(EASE);
+    expect(pulse.map((t) => Math.round(noseAt(whole, "Vince", SINCE + t) * 255))).toEqual([7, 19, 26, 24, 20, 15, 10, 5, 1]);
+    const PEAK = SINCE + pulse[2]!;
+    expect(faceActsAt(whole, "Vince", SINCE + ACT_TICKS - 1, config).map((a) => a.id)).toEqual(["F1.17"]);
+    expect(faceActsAt(whole, "Vince", SINCE + ACT_TICKS, config)).toEqual([]);
+    expect(mouthDiff(face(whole, "Vince", PEAK), faceWithNoAct(whole, "Vince", PEAK), "Vince")).toEqual([]);
+    expect(rest(face(whole, "Vince", PEAK))).toBe(rest(faceWithNoAct(whole, "Vince", PEAK)));
+    const drops: string[] = [];
+    for (const into of [16, 20, 24]) {
+      const cut = SINCE + into;
+      const held = noseAt(whole, "Vince", cut - 1);
+      // The action that comes in, as the men's step writes it: his own since, the reaction kept as `before`.
+      const after = worldOf("Vince", { action: "sip", args: [], actionSince: cut, actionUntil: cut + 240, before: { action: SILENT_REACTION.action, since: SINCE, span: 90, variant: 0 } } as unknown as Partial<ManState>);
+      for (let t = cut; t < SINCE + ACT_TICKS; t++) {
+        expect(faceActsAt(after, "Vince", t, config), `cut ${into}, tick ${t}`).toEqual([]);
+        expect(noseAt(after, "Vince", t), `cut ${into}, tick ${t}`).toBe(0);
+      }
+      drops.push(`${into} ticks in ${held.toFixed(4)} to 0.0000`);
+    }
+    // The worst a cut can drop is the file's most; a cut after the last tick of the nose drops nothing.
+    expect(noseAt(whole, "Vince", PEAK)).toBeCloseTo(fileNumbers("F1.17").peak, 6);
+    expect(noseAt(whole, "Vince", SINCE + pulse[8]! + 1)).toBe(0);
+    // Not the reaction: a lean back with no argument (a lost bet), the pleased one of another man, another action with the argument.
+    expect(faceActsAt(worldOf("Vince", { ...on, args: [] } as Partial<ManState>), "Vince", PEAK, config)).toEqual([]);
+    expect(faceActsAt(worldOf("Vince", { ...on, args: ["You"] } as unknown as Partial<ManState>), "Vince", PEAK, config)).toEqual([]);
+    expect(faceActsAt(worldOf("Vince", { ...on, action: "lean in" } as Partial<ManState>), "Vince", PEAK, config)).toEqual([]);
+    for (const m of ["Sal", "Donnie"] as const) expect(faceActsAt(worldOf(m, on), m, PEAK, config).filter((a) => a.id === "F1.17"), m).toEqual([]);
+    console.log(`[unvoiced] MEASURED F1.17 cut by hand (another action takes him): ${drops.join("; ")}; the nose on ticks ${pulse[0]} to ${pulse[8]} of the reaction; the file's most ${fileNumbers("F1.17").peak.toFixed(4)}, its bound ${fileNumbers("F1.17").bound.toFixed(4)}`);
   });
 
   it.each(ROWS.filter((r) => r.cls === "mouth"))("$id: nothing is played for it (no act of the face names it)", (r) => {

@@ -30,6 +30,12 @@
 //   F1.12 Sal, "one slow puff and a long breath out": the last 1.2 s of his action "puff his cigar" in its
 //         variant 1, the one he puffs with no hand at his mouth and the longest of the three (216 ticks
 //         against 176 and 184, MEASURED on night.first seed 2: 13 of his 43 puffs).
+//   F1.17 Vince, "one breath out through the nose": the first 1.2 s of his action "lean back" with the
+//         argument "pleased" (`SILENT_REACTION`, ./silent-reaction.ts: what the men's step starts when he is
+//         pleased and no laugh of his may sound; the lead's B8576). His nose alone, 9 frames of the file. No
+//         other lean back (a lost bet has no argument) and no other man. Cut by another action it is gone on
+//         that tick, with no way out of its own: the action that comes in has his face. The script's cue
+//         D2.r04, the same breath WITH its voice, is the talk's and is not this act.
 //   F1.21 Vince, "a slow breath in through the teeth" (the script: "at somebody's bad beat"): the 1.2 s from
 //         the tick a showdown's pot ends (pending push_pot), when a man other than Vince showed two pair or
 //         better and lost, and Vince did not win it.
@@ -50,7 +56,6 @@
 //         (c) hit again in the last 0.2 s of a gasp, the face holds where it had sunk to and rises from there.
 //
 // NOT HERE, and why (the whole account is tests/faces.unvoiced.test.ts):
-//   - F1.17 is played whole, voice and face, as the script's cue D2.r04 on Vince's face.
 //   - F1.13, F1.14, F1.15, F1.28, F1.30, F1.44 are business of the body the men already do; their files move
 //     the jaw alone, so there is no face to add.
 //   - F1.07, F1.09, F1.36 to F1.40, F1.43, F1.46: the file moves the jaw alone and the row is a sound of the
@@ -60,6 +65,7 @@ import type { ShowcaseConfig } from "../core/config";
 import type { ManName } from "../game/events";
 import { liveOf } from "./live";
 import { isEyeLook, isMouthShape } from "./names";
+import { SILENT_REACTION } from "./silent-reaction";
 import { valuesAt } from "./performance";
 import type { FaceWorld, Performance } from "./types";
 
@@ -76,6 +82,7 @@ export const FACE_ACTS: readonly FaceActRow[] = [
   { id: "F1.10", man: "Sal", text: "clearing his throat before a big statement", on: "the game begins to wait for him to name the pot at a showdown" },
   { id: "F1.11", man: "Sal", text: "a short smoker's cough", on: 'the last 1.2 s of his action "puff his cigar", variants 0 and 2, about one in three' },
   { id: "F1.12", man: "Sal", text: "one slow puff and a long breath out", on: 'the last 1.2 s of his action "puff his cigar", variant 1' },
+  { id: "F1.17", man: "Vince", text: "one breath out through the nose", on: 'the first 1.2 s of his action "lean back" with the argument "pleased" (SILENT_REACTION)' },
   { id: "F1.21", man: "Vince", text: "a slow breath in through the teeth", on: "a showdown's pot ends that another man showed two pair or better in and lost, and Vince did not win" },
   { id: "F1.41", man: "Donnie", text: "a groan with his head on the table", on: "a showdown's pot ends that he showed his cards in and lost" },
   { id: "F1.42", man: "Donnie", text: "a gasp", on: "a thrown or dropped thing hits him (startledAt)" },
@@ -157,6 +164,10 @@ export const faceActsAt = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
         if (id) out.push({ id, since, until, ...(cut === null ? {} : { fadeFrom: cut }) });
       }
     }
+  }
+  // His silent reaction, while it is the action he is on: from its first tick, and gone on the tick another takes him.
+  if (man === "Vince" && s.action === SILENT_REACTION.action && s.args?.[0] === SILENT_REACTION.arg && Number.isFinite(s.actionSince) && tick >= s.actionSince && tick < s.actionSince + ticks) {
+    out.push({ id: "F1.17", since: s.actionSince, until: s.actionSince + ticks });
   }
   if (man === "Donnie") for (const hit of hitsKnown(world, man, tick, ticks)) out.push({ id: "F1.42", since: hit, until: hit + ticks });
   return out;
