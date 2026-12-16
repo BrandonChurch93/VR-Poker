@@ -54,8 +54,13 @@ export type RouteRow = {
  * every tick of the row before the miss: `unheld` no hand of the player's held it, `onWay` it was on a way.
  * A stack of the change: `bound` the break's limit (`mvBound`), `from`/`to` the first and the last tick the mark was
  * read; counted on every tick it was read: `out` not in the dealer's hand, `seen` drawn.
+ * PAST THE LIMIT (the lead's B9302, Dec 16, 2026: "Take B ... No change should travel on its own, nor does a holder
+ * get to spend both"): a stack is held on past its limit only while the roll of its break is still the player's to
+ * let go. Counted on every tick it was read held at or past `bound`: `past` those ticks; `pastHeld` its roll was in
+ * a hand of the player's; `pastFall` its roll was let go and not lying yet; `pastFree` neither (its roll lay at rest
+ * in no hand, was handed over, or is gone): the hold had no cause on that tick.
  */
-export type Held = { broke: number; ticks: number; missed?: number; missedMm?: number; owner?: string | null; unheld?: number; onWay?: number; bound?: number; from?: number; to?: number; out?: number; seen?: number; after?: HeldAfter };
+export type Held = { broke: number; ticks: number; missed?: number; missedMm?: number; owner?: string | null; unheld?: number; onWay?: number; bound?: number; from?: number; to?: number; out?: number; seen?: number; past?: number; pastHeld?: number; pastFall?: number; pastFree?: number; after?: HeldAfter };
 /**
  * What a stack of the change did when the table's hold on it ended and no later sending took it (the lead's B8982:
  * "report explicitly what a holder sees if he outwaits it"; his mail of 3:43 PM, Dec 16: "test late releases after
@@ -139,7 +144,13 @@ export const heldBackLacks = <R extends RouteRow>(r: R, rows: readonly R[], deal
     if ((h.out ?? 0) > 0) out.push(`out of the dealer's hand on ${h.out} of ${h.ticks} ticks it was held back`);
     if ((h.seen ?? 0) > 0) out.push(`drawn on ${h.seen} of ${h.ticks} ticks it was held back`);
     if (typeof h.bound !== "number" || h.bound - h.broke !== boundTicks) out.push(`its limit ${String(h.bound)} is not ${boundTicks} ticks from the break ${h.broke}`);
-    else if (typeof h.to === "number" && h.to >= h.bound) out.push(`held back to tick ${h.to}, at or past its limit ${h.bound}`);
+    // Held at or past its limit: a fault, unless its roll was read on every such tick and was still in the player's
+    // hand, or let go and not lying yet, on each of them (B9302). With no such reading it is the fault it was.
+    else if (typeof h.to === "number" && h.to >= h.bound) {
+      if (typeof h.past !== "number" || typeof h.pastFree !== "number") out.push(`held back to tick ${h.to}, at or past its limit ${h.bound}`);
+      else if (h.past !== h.to - h.bound + 1 || (h.pastHeld ?? 0) + (h.pastFall ?? 0) + h.pastFree !== h.past) out.push(`held back to tick ${h.to}, at or past its limit ${h.bound}: its roll was read on ${(h.pastHeld ?? 0) + (h.pastFall ?? 0) + h.pastFree} of those ${h.to - h.bound + 1} ticks (counted ${h.past})`);
+      else if (h.pastFree > 0) out.push(`held back to tick ${h.to}, past its limit ${h.bound}, on ${h.pastFree} of ${h.past} ticks with its roll in no hand of the player's and not falling`);
+    }
     // THE HOLD ENDED WITH NO LATER SENDING (the holder outwaited it): what the stack did then is named. Never a pass.
     if (h.after) out.push(`its hold ended on tick ${h.after.tick} (+${h.after.tick - h.broke} from the break) with the roll not handed over: ${h.after.alone ? "written with NO hand at it" : "written with a hand's action"}, out of the dealer's hand and not lying on ${h.after.air} ticks, ${h.after.mm.toFixed(0)} mm, ${h.after.rest === undefined ? "not read to its rest" : `lying +${h.after.rest - h.broke}`}`);
   }
