@@ -55,6 +55,7 @@ import { halfOf, makeThing, thingById } from "./things";
 import { comeDownOf, firstClear, landingQ, roomAt, LANDING, type Landing, type ServePlace } from "./landing";
 import { hyp2 } from "./hyp";
 import { ACTIONS } from "../sal/puppet/actions";
+import { carriedGlassOf, GLASS_ID } from "./glasshold";
 
 export const VINCE_BOWL = {
   id: "bowl.Vince",
@@ -248,7 +249,7 @@ const inHand = (t: Thing, at: Vec3, tick: number, clock: ClockNumbers): void => 
   t.where = "air";
 };
 
-const start = (world: World, line: SpokenLine, tick: number, clock: ClockNumbers): void => {
+const start = (world: World, lineStart: number, offered: number, t: Thing, tick: number, clock: ClockNumbers): void => {
   const things = world.things;
   const kind = kindOf(VINCE_BOWL.kind);
   const origin = vinceBowlOrigin();
@@ -257,11 +258,11 @@ const start = (world: World, line: SpokenLine, tick: number, clock: ClockNumbers
   const carry = ticksOf(VINCE_BOWL.carrySeconds, clock);
   const up = tick + VINCE_BOWL.handTicks;
   const landing = firstClear(things.list, kind, vinceBowlPlaces(), () => from).landing;
-  const t = makeThing(things, VINCE_BOWL.kind, origin, { id: VINCE_BOWL.id, q: landingQ(0), owner: null, where: "air", data: { vinceBowl: true } });
   const hold = vinceBowlHold();
   const way: VinceBowlWay = {
-    id: t.id, lineStart: line.startTick, madeTick: tick, fromTick: up + rise, downTick: up + rise + carry, letGoTick: VINCE_BOWL.never,
-    restTick: up + rise + carry + ticksOf(VINCE_BOWL.holdSeconds, clock),
+    id: t.id, lineStart, madeTick: tick, fromTick: up + rise, downTick: up + rise + carry, letGoTick: VINCE_BOWL.never,
+    // A glass can shorten the hold, never extend the offer.
+    restTick: offered + VINCE_BOWL.handTicks + rise + carry + ticksOf(VINCE_BOWL.holdSeconds, clock),
     origin, from, down: hold, rest: hold, hand: VINCE_BOWL.hand, held: true, back: false, slid: false, given: false,
     riseTick: up, backFrom: null, awayTick: null, givenTick: null, ended: null, backOverTick: null, backDownTick: null,
   };
@@ -317,10 +318,27 @@ export const stepVinceBowl = (world: World, tick: number, clock: ClockNumbers): 
   const things = world.things;
   let way = things.vinceBowl;
   if (!way) {
-    const line = vinceBowlLine(world, tick);
-    // (not on a tick a move of the game has his hand: it is made on the first tick of the line it has not)
-    if (!line || thingById(things, VINCE_BOWL.id) || gameHasHisHand(world)) return;
-    start(world, line, tick, clock);
+    // E4.08 reserves exactly one bowl. Keep it offstage (not on a path or in reach)
+    // while the right hand walks a real glass home. The reservation survives a seek.
+    let bowl = thingById(things, VINCE_BOWL.id);
+    if (!bowl) {
+      const line = vinceBowlLine(world, tick);
+      if (!line || gameHasHisHand(world)) return;
+      bowl = makeThing(things, VINCE_BOWL.kind, vinceBowlOrigin(), {
+        id: VINCE_BOWL.id, q: landingQ(0), owner: null, where: "away",
+        data: { vinceBowl: true, waitLine: line.startTick, waitSince: tick },
+      });
+    }
+    const { waitLine, waitSince } = bowl.data;
+    if (typeof waitLine !== "number" || typeof waitSince !== "number") return;
+    const carrying = carriedGlassOf(world, thingById(things, GLASS_ID.Vince), tick);
+    const cancel = world.game?.over || world.game?.happenings?.some(h => h.kind === "player_left" || h.kind === "night_ended")
+      || gameHasHisHand(world) || ((carrying || tick > waitSince) && dealStarts(world));
+    if (!cancel && carrying) return;
+    delete bowl.data.waitLine;
+    delete bowl.data.waitSince;
+    if (cancel) return;
+    start(world, waitLine, waitSince, bowl, tick, clock);
     way = things.vinceBowl;
     if (!way) return;
   }
