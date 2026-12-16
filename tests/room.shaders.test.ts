@@ -103,8 +103,10 @@ const checkTier = async (tier: Tier): Promise<ShaderCheckResult> => {
 };
 
 describe("room WebGL2 shader compile and link check (M178)", () => {
-  it("compiles and links every room program on rough and film tiers with walls visibly drawn", async () => {
-    for (const tier of ["rough", "film"] as Tier[]) {
+  // Both tiers boot an independent browser, renderer and scene. Give each
+  // its own deadline so a slow first boot never eats the other's test time.
+  for (const tier of ["rough", "film"] as Tier[]) {
+    it(`compiles and links every ${tier} room program with walls visibly drawn`, async () => {
       const r = await checkTier(tier);
       console.log(
         `[room.shaders] tier=${r.tier} compiled=${r.compiledCount} linked=${r.linkedCount} shaderErrors=${r.shaderErrors.length} consoleShaderErrors=${r.consoleShaderErrors.length} wallRgb=[${r.wallSampleRgb.join(",")}]`,
@@ -115,6 +117,6 @@ describe("room WebGL2 shader compile and link check (M178)", () => {
       expect(r.consoleShaderErrors).toEqual([]);
       // Back wall above phone must not be black (uncompiled wall shader drops it to [0..3, 0..1, 0])
       expect(Math.max(...r.wallSampleRgb)).toBeGreaterThan(30);
-    }
-  }, 180000);
+    }, 180000);
+  }
 });

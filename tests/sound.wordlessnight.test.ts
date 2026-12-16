@@ -6,10 +6,8 @@
 // F1.08, F1.16, F1.22, F1.23, F1.25, F1.29; each from its man's mouth, under his wordless key, and each row's two
 // files are on disk and not empty. Nothing is handed to the night: every happening is the game's own.
 //
-// WHAT THIS DOES NOT SHOW: the page, a speaker, how a sound sounds. The seven other rows of ROWS (F1.06, F1.18, F1.19,
-// F1.20, F1.24, F1.26, F1.45) were started in none of 17 such nights (seeds 1, 3 to 15 and 1987; MEASURED Dec 15,
-// 2026, `node src/sound/testing/wordlessnights.mjs <seed>`): their happenings are the player's own (he checks, draws
-// none, goes all in, shows, pours for a man) or wait on a gap the talk did not leave. They are not asked here.
+// This checks the event log and the files, not the page, speakers or listening quality.
+// Other reactions can start as well: their opportunities depend on the hand and the gaps in speech.
 // The ticks are printed as measures and not pinned: the night is the lead's to pin. Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { existsSync, statSync } from "node:fs";
@@ -25,11 +23,12 @@ describe("a whole night's wordless sounds", () => {
     const night = startNight({ preset: "night.first" as never, seed: 9, mode: "capture", autoplay: true });
     const world = night.engine.world as World;
     for (let n = 0; n < 400000 && !world.game.over; n += 200) night.engine.step(200);
+    expect(world.game.over, "a complete night, not a sample stopped by the time limit").toBeTruthy();
     const ids = new Set(ROWS.map((r) => r.id));
     const plays = world.sound.events.filter((e) => ids.has(e.id) && e.action === "play");
     const by = new Map<string, number[]>();
     for (const e of plays) by.set(e.id, [...(by.get(e.id) ?? []), e.tick]);
-    console.log(`MEASURED night.first seed 9, the list read, ended on tick ${world.tick}: ${[...by].sort().map(([id, t]) => `${id} at ${t.join(", ")}`).join("; ")}`);
+    console.log(`MEASURED night.first seed 9, the list read, over by tick ${world.tick}: ${[...by].sort().map(([id, t]) => `${id} at ${t.join(", ")}`).join("; ")}`);
     for (const id of ["F1.08", "F1.16", "F1.22", "F1.23", "F1.25", "F1.29"]) {
       const row = ROWS.find((r) => r.id === id)!;
       const mine = plays.filter((e) => e.id === id);

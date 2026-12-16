@@ -127,7 +127,7 @@ describe("the pour fills a glass (B8051)", () => {
     expect(own.length, "pour.own rows").toBe(1);
     expect(own[0]!.h.id).toBe("whiskey_bottle");
     expect(own[0]!.h.on).toBe("You");
-    // RESTATED Dec 15, 2026, 11:30 PM MT (the lead's B8200: the flow follows the lean): it asked for the tick
+    // RESTATED Dec 15, 2026, 11:20 PM MT (the lead's B8200: the flow follows the lean): it asked for the tick
     // 0.03 l is in at the mouth's whole flow, tick 29. At 82 degrees this bottle is 7 degrees past the lean where
     // it begins to lose, so less than the whole flow leaves (the row below); the row is asked on the tick 0.03 l
     // is in, read here from the glass, and that tick is no sooner than the whole flow's.

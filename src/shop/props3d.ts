@@ -1145,7 +1145,8 @@ export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: 
     const g = new THREE.Group();
     g.name = "shop.thing.die";
     const atlasTex = dieAtlasTexture();
-    addMesh(g, makeDieGeometry(0.022, [2, 5, 3, 4, 1, 6]), new THREE.MeshStandardMaterial({ color: atlasTex ? 0xffffff : 0x9c1e1a, map: atlasTex, roughness: 0.62, metalness: 0.02 }), [0, 0.011, 0]);
+    // The faces the table counts (src/scenes/table/dieface.ts): +x 5, -x 2, +y 6, -y 1, +z 3, -z 4, in the box's own order of faces.
+    addMesh(g, makeDieGeometry(0.022, [5, 2, 6, 1, 3, 4]), new THREE.MeshStandardMaterial({ color: atlasTex ? 0xffffff : 0x9c1e1a, map: atlasTex, roughness: 0.62, metalness: 0.02 }), [0, 0.011, 0]);
     return mergeByMaterial(g);
   }
   if (kind === "dart") {

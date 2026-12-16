@@ -370,26 +370,36 @@ describe("Manager Call 231 (M138) — shop rules 1 to 8", () => {
     expect(secondReturnRows[0].at).toEqual(seatYouAt);
 
     // 4. Bare slap & fist at step 3 -> hit.slap at player's right cheek (source: "head", at: cheek), NOT source "Donnie".
-    shop.advanceTicks(gap);
-    const beforeSlap = world2.sound.events.length;
-    shop.handOnMan({ kind: "slap", man: "Donnie" });
-    cur2 = shop.syncWorld(world2, cur2);
-    const slapReturnRow = world2.sound.events
-      .slice(beforeSlap)
-      .find((e) => e.id === "hit.slap" && e.source === "head");
-    expect(slapReturnRow).toBeDefined();
-    expect(slapReturnRow?.at).toEqual([head[0] + 0.08, head[1] - 0.05, head[2]]);
+    // THE SOUND IS ON THE LANDING (the lead's B8211, Dec 15, 2026; src/shop/returns.ts): on the tick of the event a row
+    // stands in world.shop.returns with the place and the tick it lands on, 64 ticks on, and no sound is asked for;
+    // the sound is asked for on that tick and on no tick before it. It was asked for on the tick of the event until then.
+    const returnsOf = (w: typeof world2) => (w.shop as unknown as { returns?: { man: string; how: string; at: number[]; since: number; impactTick: number }[] }).returns;
+    const landing = (act: "slap" | "pat", id: string, at: number[]) => {
+      shop.advanceTicks(gap);
+      const before = world2.sound.events.length;
+      const since = shop.tick;
+      shop.handOnMan({ kind: act, man: "Donnie" });
+      cur2 = shop.syncWorld(world2, cur2);
+      expect(returnsOf(world2)).toEqual([{ man: "Donnie", how: act, at, since, impactTick: since + 64 }]);
+      shop.advanceTicks(63);
+      cur2 = shop.syncWorld(world2, cur2);
+      expect(world2.sound.events.slice(before).filter((e) => e.id === id && e.source === "head")).toEqual([]);
+      expect(returnsOf(world2)?.length).toBe(1);
+      shop.advanceTicks(1);
+      cur2 = shop.syncWorld(world2, cur2);
+      const rows = world2.sound.events.slice(before).filter((e) => e.id === id && e.source === "head");
+      expect(rows.length).toBe(1);
+      expect(rows[0]!.at).toEqual(at);
+      // The row stands through the tick it lands on and is gone on the next.
+      expect(returnsOf(world2)?.length).toBe(1);
+      shop.advanceTicks(1);
+      cur2 = shop.syncWorld(world2, cur2);
+      expect(returnsOf(world2)).toBeUndefined();
+    };
+    landing("slap", "hit.slap", [head[0] + 0.08, head[1] - 0.05, head[2]]);
 
     // 5. Bare pat at step 3 -> hit.pat at player's right shoulder (source: "head", at: shoulder), NOT source "Donnie".
-    shop.advanceTicks(gap);
-    const beforePat = world2.sound.events.length;
-    shop.handOnMan({ kind: "pat", man: "Donnie" });
-    cur2 = shop.syncWorld(world2, cur2);
-    const patReturnRow = world2.sound.events
-      .slice(beforePat)
-      .find((e) => e.id === "hit.pat" && e.source === "head");
-    expect(patReturnRow).toBeDefined();
-    expect(patReturnRow?.at).toEqual([head[0] + 0.18, head[1] - 0.22, head[2]]);
+    landing("pat", "hit.pat", [head[0] + 0.18, head[1] - 0.22, head[2]]);
   });
 
   it("rule 7: extinguisher splits pull_pin, squeeze, and release onto separate hand-driven ticks with no invented delay", () => {

@@ -2,7 +2,7 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, Thing, Vec3, World } from "../core/world";
+import type { ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
@@ -18,6 +18,9 @@ import type { StuckDart } from "./stuck";
 import type { BallBack, BallHeld } from "./ballback";
 import type { VinceKept } from "./vincekeeps";
 import { stringJolt, type JoltRow } from "./jolt";
+import { RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
+import { clearMarkHeld, markHeldStep, newMarkHeld, type MarkHeld } from "./markhold";
+import { PRINT_OUT, type PrintOut } from "./printout";
 import type { CigarState, CigarStep } from "./cigar";
 import type { ShowFeed, ShownThing } from "./showrows";
 import {
@@ -140,6 +143,7 @@ export interface ShopActionOutcome {
 
 type PlateRow = World["shop"]["full"][number];
 const MEN_MARKED = ["Sal", "Vince", "Donnie"] as const;
+const NO_LINES: readonly SpokenLine[] = [];
 const blankOrder = (): ShopOrder => ({ uid: "", item: "", tick: 0 });
 const blankHeld = (): ShopHeld => ({ uid: "", item: "", stacks: 0 });
 const blankPlate = (): PlateRow => ({ item: "", tick: 0 });
@@ -273,6 +277,12 @@ export class ShopEngine {
   /** What Vince keeps, where that list is other than it was (null: as it was); the things taken on this tick. */
   private keptNow: VinceKept[] | null = null;
   private readonly takenNow: string[] = [];
+  /** Donnie's hand on its way back to the player (src/shop/returns.ts); `at` null until the world is read for it. */
+  private readonly returns: (Omit<ShopReturn, "at"> & { at: Vec3 | null })[] = [];
+  private returnsChanged = false;
+  /** The prints on their way out of the camera (src/shop/printout.ts). */
+  private readonly printsOut: PrintOut[] = [];
+  private printsOutChanged = false;
   /** The bangs of this tick that kick what lies near (src/shop/jolt.ts). */
   private readonly joltsNow: JoltRow[] = [];
   /** The player's cigar as the shop last heard it (src/shop/cigar.ts): undefined, as it was. */
@@ -297,6 +307,9 @@ export class ShopEngine {
   private readonly nowShort: PlateRow[] = [];
   private readonly nowTemper: World["shop"]["temper"] = { Sal: 0, Vince: 0, Donnie: 0 };
   private readonly nowMark: ShopManMarks = { frostUntil: null, sootUntil: null, wetUntil: null };
+  /** The drawn frost and soot of each man, held through his line about it (src/shop/markhold.ts). */
+  private readonly marksHeld: Record<(typeof MEN_MARKED)[number], { frost: MarkHeld; soot: MarkHeld }> = { Sal: { frost: newMarkHeld(), soot: newMarkHeld() }, Vince: { frost: newMarkHeld(), soot: newMarkHeld() }, Donnie: { frost: newMarkHeld(), soot: newMarkHeld() } };
+  private readonly markLinesSaid = new Set<string>();
   private readonly nowHair: ShopHair = { salBald: false, salSidesCut: false, salNewHairCut: false, donnieMulletCut: false, donnieMustacheWhole: false, vinceHairCut: false };
   private readonly nowPrints: ShopPrint[] = [];
   private readonly nowServe: ShopServe = { uid: "", item: "", phase: "taking_payment", since: 0 };
@@ -528,6 +541,20 @@ export class ShopEngine {
     this.ensureValidWallet();
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
+    for (let i = this.printsOut.length - 1; i >= 0; i--) {
+      if (this.tick <= this.printsOut[i]!.outTick) continue;
+      this.printsOut.splice(i, 1);
+      this.printsOutChanged = true;
+    }
+    // Donnie's hand lands (src/shop/returns.ts): its sound on the tick of the landing; the row stands through it.
+    for (let i = this.returns.length - 1; i >= 0; i--) {
+      const r = this.returns[i]!;
+      if (this.tick === r.impactTick) this.sounds.push({ ...RETURN_SOUND[r.how], tick: this.tick });
+      else if (this.tick > r.impactTick) {
+        this.returns.splice(i, 1);
+        this.returnsChanged = true;
+      }
+    }
     // THE NIGHT WENT ON PAST A GAG'S LAST TICK (onGagEnd; the lead's B3586 (1)): the take is named longer than the
     // gag. The loops stopped there whose source still runs are asked for again, each under its key.
     if (this.heldOver.length > 0 && this.tick >= this.heldOverFrom) {
@@ -895,6 +922,10 @@ export class ShopEngine {
       const id = `made.${this.nextMadeSeq++}`;
       this.made.push({ id, kind: "print", count: 1, from });
       this.printThings.set(newest.id, id);
+      // It slides out of the camera (src/shop/printout.ts): a row from this tick until it is wholly out.
+      const since = this.ensureValidTick();
+      this.printsOut.push({ id, from, since, outTick: since + PRINT_OUT.ticks });
+      this.printsOutChanged = true;
       // At most shop.printsKept prints are kept: the thing of one that is dropped is sent away.
       for (const [printId, madeId] of [...this.printThings.entries()]) {
         if (prints.some((p) => p.id === printId)) continue;
@@ -1081,6 +1112,15 @@ export class ShopEngine {
     this.vinceHas.clear();
     this.takenNow.length = 0;
     this.keptNow = [];
+    this.returns.length = 0;
+    this.returnsChanged = true;
+    this.printsOut.length = 0;
+    this.printsOutChanged = true;
+    for (const man of MEN_MARKED) {
+      clearMarkHeld(this.marksHeld[man].frost);
+      clearMarkHeld(this.marksHeld[man].soot);
+    }
+    this.markLinesSaid.clear();
     this.joltsNow.length = 0;
     this.cigarNow = null;
     this.activities.length = 0;
@@ -1183,6 +1223,15 @@ export class ShopEngine {
     this.vinceHas.clear();
     this.takenNow.length = 0;
     this.keptNow = [];
+    this.returns.length = 0;
+    this.returnsChanged = true;
+    this.printsOut.length = 0;
+    this.printsOutChanged = true;
+    for (const man of MEN_MARKED) {
+      clearMarkHeld(this.marksHeld[man].frost);
+      clearMarkHeld(this.marksHeld[man].soot);
+    }
+    this.markLinesSaid.clear();
     this.joltsNow.length = 0;
     this.cigarNow = null;
     this.activities.length = 0;
@@ -1359,6 +1408,19 @@ export class ShopEngine {
       else if (withKept.kept !== undefined) delete withKept.kept;
       this.keptNow = null;
     }
+    if (this.printsOutChanged) {
+      const withPrints = shop as typeof shop & { printOut?: PrintOut[] };
+      if (this.printsOut.length > 0) withPrints.printOut = this.printsOut.map((r) => ({ ...r }));
+      else if (withPrints.printOut !== undefined) delete withPrints.printOut;
+      this.printsOutChanged = false;
+    }
+    if (this.returnsChanged) {
+      const withReturns = shop as typeof shop & { returns?: ShopReturn[] };
+      for (const r of this.returns) if (r.at === null) r.at = resolveSoundPlacement(RETURN_SOUND[r.how].source, world, this.config).at;
+      if (this.returns.length > 0) withReturns.returns = this.returns.map((r) => ({ man: r.man, how: r.how, at: [r.at![0], r.at![1], r.at![2]], since: r.since, impactTick: r.impactTick }));
+      else if (withReturns.returns !== undefined) delete withReturns.returns;
+      this.returnsChanged = false;
+    }
     if (this.joltsNow.length > 0) shop.jolt = this.joltsNow.splice(0, this.joltsNow.length);
     else if (shop.jolt !== undefined) delete shop.jolt;
     if (this.cigarNow !== undefined) {
@@ -1435,8 +1497,10 @@ export class ShopEngine {
     for (let i = 0; i < MEN_MARKED.length; i++) {
       const man = MEN_MARKED[i];
       const m = this.recovery.men[man];
-      mark.frostUntil = m.frostedUntilTick;
-      mark.sootUntil = m.sootyUntilTick;
+      const held = this.marksHeld[man];
+      const speaking = world.talk?.speaking ?? NO_LINES;
+      mark.frostUntil = markHeldStep(held.frost, "frost", man, m.frostedUntilTick, this.tick, secondsToTicks(this.config.shop.frostThawSeconds, this.config), speaking, this.markLinesSaid);
+      mark.sootUntil = markHeldStep(held.soot, "soot", man, m.sootyUntilTick, this.tick, secondsToTicks(this.config.shop.sootFadeSeconds, this.config), speaking, this.markLinesSaid);
       mark.wetUntil = m.wetUntilTick;
       shop.marks[man] = keptRecord(mark, shop.marks[man]);
     }
@@ -1598,7 +1662,14 @@ export class ShopEngine {
         continue;
       }
       if (!res.debounced) {
-        for (const s of res.sounds) this.sounds.push(s);
+        // Donnie gives a bare hand back (src/shop/returns.ts): a row from this tick, the sound when it lands.
+        const how = res.answerBack.kind === "donnie_return_slap" ? "slap" : res.answerBack.kind === "donnie_return_pat" ? "pat" : null;
+        if (how !== null) {
+          const since = this.ensureValidTick();
+          this.returns.push({ man: "Donnie", how, at: null, since, impactTick: since + RETURNS.impactTicks });
+          this.returnsChanged = true;
+        }
+        for (const s of res.sounds) if (how === null || s.id !== RETURN_SOUND[how].id || s.source !== RETURN_SOUND[how].source) this.sounds.push(s);
         for (const ev of res.raisedEvents) this.recordShopEvent(ev);
         if (res.spend) this.pendingSpends.push(res.spend);
         if (res.answerBack.kind === "vince_take_item") {

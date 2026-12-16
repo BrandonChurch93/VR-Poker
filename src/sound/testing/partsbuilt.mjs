@@ -81,7 +81,7 @@ for (const [i, line] of lines.entries()) {
   const tool = g ? "npm run sound:played" : w ? "src/sound/testing/partsbuilt.mjs" : "npm run sound:played -- --shop-music";
   const reading = `a line of code plays it: ${plays.map((p) => `${p.file}:${p.line} (${p.how})`).join("; ")}, as ${tool} reads the code`;
   row.state = "built";
-  row.history.push({ state: "built", at, by, commit: head, note: `Built by two proofs, both by script. (a) The file is real: ${a} (measured at ${last.commit.slice(0, 10)}; git reads each of the files unchanged from there to this commit; ${now}). (b) The page reaches it: ${reading}. (c) Written at runtime (the lead's B8099): ${ran.slice(0, 4).join("; ")}${ran.length > 4 ? `; and ${ran.length - 4} more` : ""} (${runtimeFile}, measured on 80fa5c86: the sound's 108 test files, 1,510 of 1,510 passed, and the takes of a night and of the 125 gags). Not heard by a person.` });
+  row.history.push({ state: "built", at, by, commit: head, note: `Built by two proofs, both by script. (a) The file is real: ${a} (measured at ${last.commit.slice(0, 10)}; git reads each of the files unchanged from there to this commit; ${now}). (b) The page reaches it: ${reading}. (c) Written at runtime (the lead's B8099): ${ran.slice(0, 4).join("; ")}${ran.length > 4 ? `; and ${ran.length - 4} more` : ""} (${runtimeFile}). Not heard by a person.` });
   lines[i] = "  " + JSON.stringify(row) + comma;
   built.push(`${row.id}\tbuilt\t${plays.map((p) => `${p.file}:${p.line}`).join(", ")}`);
 }
