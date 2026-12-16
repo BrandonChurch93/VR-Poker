@@ -430,3 +430,7 @@
 ## 4:16 AM Dec 16: Donnie exchange, wider check
 - MEASURED rough, night.first, seeds 1987, 2, 3, 7, 110,000 ticks, with the first patch: over 60 mm at swap file step 8 (64.4-64.5 L, 62.3-62.5 R; 1987@106928, 3@14276, 7@61328), a sip cutting the swap (seed 2@12352-12368, R 66.6-74.9), a lean back cutting it (3@94388, L 62.9). Mailed lead (2034) and men.
 - Second patch in work: halves 8, 9, 10 (28 drawn steps); tests/men.donnieswap 9 pass + 2 todo (the two cut-ins, open, the pace is the men's), men.swap 4 of 4.
+
+## 4:29 AM Dec 16: Donnie exchange, second patch on C
+- MEASURED on 60f96dcea (C): kit/notes/patches/donnieswap2-on-lead-60f96dce.patch (3 files: donnie/built/played.ts halves 8, 9, 10; tests/men.donnieswap; tests/men.swap). 4 files, 32 pass + 2 todo (men.donnieswap, men.swap, men.wriststeps, scene.men.holds); on b36a6909d with both patches 10 files, 80 pass + 2 todo incl. table.fanaim.
+- MEASURED rough, 4 seeds, 110,000 ticks with it: swap ticks 56.0 mm at the most; over 60 left: the sip cut-in (seed 2@12352-12368, 61.4-72.9) and the lean back cut-in (3@94388, 62.9), both the men's by his word of 4:16 AM.

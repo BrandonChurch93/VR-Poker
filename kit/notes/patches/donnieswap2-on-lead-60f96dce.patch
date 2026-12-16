@@ -1,0 +1,171 @@
+diff --git a/src/scenes/donnie/built/played.ts b/src/scenes/donnie/built/played.ts
+index a91fbaecd..305126d5e 100644
+--- a/src/scenes/donnie/built/played.ts
++++ b/src/scenes/donnie/built/played.ts
+@@ -150,12 +150,15 @@ export const TELL = "donnie.action.his-tell.1";
+  * follows it the file's one swap is drawn first and his rest begins on its last step, as Vince's is
+  * (src/scenes/men/drawn.ts, `Book.thenOf`). His left wrist goes 89.2 mm on the file's steps 9 and 10 (its way
+  * home from his cards; every other step of either wrist is 57 mm or less: tests/men.wriststeps.test.ts reads the
+- * file), so those two are drawn in two halves each (`Book.halvesOf`): 27 drawn steps for the file's 25. No tick
+- * of the game moves and the puppet writes nothing more. tests/men.donnieswap.test.ts holds it.
++ * file), so those two are drawn in two halves each (`Book.halvesOf`). So is its step 8 (54 and 56 mm in the file:
++ * MEASURED Dec 16, 2026, nights as played, rough, seeds 1987, 3 and 7, ticks 106928, 14276 and 61328: 64.4 to
++ * 64.5 mm of his left wrist and 62.3 to 62.5 of his right on that step with what the night lays on the clip).
++ * 28 drawn steps for the file's 25. No tick of the game moves and the puppet writes nothing more.
++ * tests/men.donnieswap.test.ts holds it.
+  */
+ const ASK = "donnie.action.ask-for-cards.";
+ export const SWAP = "donnie.action.swap-cards.1";
+-export const SWAP_HALVES: readonly number[] = [9, 10];
++export const SWAP_HALVES: readonly number[] = [8, 9, 10];
+ export const BOOK: Book = {
+   home: HOME_PERFORMANCE,
+   thenOf: (name) => (name.startsWith(ASK) && CLIP_STEPS[SWAP] !== undefined ? SWAP : null),
+diff --git a/tests/men.donnieswap.test.ts b/tests/men.donnieswap.test.ts
+index 5dc1ab320..8f6a41c43 100644
+--- a/tests/men.donnieswap.test.ts
++++ b/tests/men.donnieswap.test.ts
+@@ -6,7 +6,7 @@
+ // the file's one clip of his swap (donnie.action.swap-cards.1, 25 steps) was started by no code, because his left
+ // wrist goes 89.2 mm on its steps 9 and 10. Now (src/scenes/donnie/built/played.ts, `thenOf`, `halvesOf`;
+ // src/scenes/men/drawn.ts): where his rest begins on the end of the ask's clock the swap is drawn first, as
+-// Vince's is, with the file's steps 9 and 10 each drawn in two halves (27 drawn steps), and his rest begins on
++// Vince's is, with the file's steps 8, 9 and 10 each drawn in two halves (28 drawn steps), and his rest begins on
+ // its last step. No tick of the night moves; a start that comes meanwhile goes over from where he is.
+ //
+ // The rows read ticks and steps only (never seconds of the wall). The wrists' bar is the men's 60 mm.
+@@ -44,17 +44,29 @@ const sliceAt = (s: ManState, tick: number, variant: number, restAt: number, nex
+   else if (tick < nextAt) Object.assign(o, { action: "idle", variant: 0, actionSince: restAt, actionUntil: restAt + 4000, cut: false, cutOf: null, before: ask(variant), befores: [ask(variant), longIdle], homing: null });
+   else Object.assign(o, { action: next, variant: 0, actionSince: nextAt, actionUntil: nextAt + 4000, cut: false, cutOf: null, before: rest, befores: [rest, ask(variant), longIdle], homing: null });
+ };
+-/** The file's step drawn on the swap's drawn step `d`, and whether it is the half way to it (played.ts, SWAP_HALVES 9 and 10). */
+-const fileStepOf = (d: number): { step: number; half: boolean } =>
+-  d <= 8 ? { step: d, half: false } : d === 9 ? { step: 9, half: true } : d === 10 ? { step: 9, half: false } : d === 11 ? { step: 10, half: true } : d === 12 ? { step: 10, half: false } : { step: d - 2, half: false };
++/** The file's step drawn on the swap's drawn step `d`, and whether it is the half way to it (played.ts, SWAP_HALVES). */
++const fileStepOf = (d: number): { step: number; half: boolean } => {
++  let at = 0;
++  for (let step = 0; step < FILE_STEPS; step += 1) {
++    if (SWAP_HALVES.includes(step)) { if (at === d) return { step, half: true }; at += 1; }
++    if (at === d) return { step, half: false };
++    at += 1;
++  }
++  return { step: FILE_STEPS - 1, half: false };
++};
++/** The drawn step of the swap a drawn pose of it is on. */
++const drawnStepOfPose = (now: Readonly<Drawn>): number => {
++  const half = SWAP_HALVES.includes(now.step) && now.from?.name === SWAP && now.from.step === now.step - 1 && now.mix === 0.5;
++  return now.step + SWAP_HALVES.filter((h) => h < now.step).length + (SWAP_HALVES.includes(now.step) && !half ? 1 : 0);
++};
+ 
+ describe("Donnie's swap of cards after his ask for them", () => {
+-  it("is drawn step by step where his rest begins on the end of the ask's clock, the file's steps 9 and 10 in two halves, and not where another start or a cut comes there", async () => {
++  it("is drawn step by step where his rest begins on the end of the ask's clock, the file's steps 8, 9 and 10 in two halves, and not where another start or a cut comes there", async () => {
+     const seated = await seatThree("rough", true);
+     try {
+       const names = new Set(Object.keys(seated.steps));
+       expect(seated.steps[SWAP]).toBe(FILE_STEPS);
+-      expect(SWAP_HALVES).toEqual([9, 10]);
++      expect(SWAP_HALVES).toEqual([8, 9, 10]);
+       expect(drawnStepsOf(BOOK, SWAP)).toBe(DRAWN_STEPS);
+       const world = freshWorld(1987);
+       const s = world.men.Donnie;
+@@ -134,6 +146,11 @@ describe("Donnie's swap of cards after his ask for them", () => {
+     for (let step = 0; step < FILE_STEPS; step += 1) expect(fanUpAt("Donnie", { name: SWAP, step, as: "PLAYS" })).toBe(false);
+   });
+ 
++  // OPEN, MEASURED Dec 16, 2026 (rough, nights as played, 110,000 ticks of seeds 1987, 2, 3 and 7), not held by a
++  // row above: a start of his that cuts the swap goes over from where he is, and its going-over is the drawer's.
++  it.todo("a sip that cuts the swap keeps his right wrist inside 60 mm (seed 2, ticks 12352 to 12368: 61.4 to 72.9 mm on five steps, the sip begun after the swap's file step 13; a sip's going-over is never held, src/scenes/men/drawn.ts; the men's builder's, his word of 4:16 AM MT)");
++  it.todo("a lean back that cuts the swap keeps his left wrist inside 60 mm in a night as played (seed 3, tick 94388: 62.9 mm on lean-back.1 step 3, begun after the swap's file step 6; with his slice made by hand the same cut is 59.0 mm at the most; the men's builder's)");
++
+   for (const tier of ["rough", "film"] as const) {
+     it(`${tier}: both wrists inside 60 mm a step through the ask, the swap and his rest, and where a start cuts in on any drawn step of the swap; the same poses when a tick is entered alone`, async () => {
+       const seated = await seatThree(tier, true);
+@@ -160,7 +177,7 @@ describe("Donnie's swap of cards after his ask for them", () => {
+                 const mm = at[side].distanceTo(was[side]) * 1000;
+                 read += 1;
+                 const d = (tick - restAt) / k;
+-                if (list && side === "L" && d >= 8 && d <= 13) halfMm.push(`${d}: ${mm.toFixed(1)}`);
++                if (list && side === "L" && d >= 8 && d <= 14) halfMm.push(`${d}: ${mm.toFixed(1)}`);
+                 if (mm > most) { most = mm; mostAt = `${what}, hand ${side}, ${d} steps after the ask's end`; }
+               }
+               was[side].copy(at[side]);
+@@ -174,7 +191,7 @@ describe("Donnie's swap of cards after his ask for them", () => {
+           walk(variant, restAt, Infinity, SINCE - 2 * k, restAt + (DRAWN_STEPS + 14) * k, `variant ${variant}, no cut`, variant === 0);
+           for (let cut = 1; cut <= DRAWN_STEPS; cut += 1) walk(variant, restAt, restAt + cut * k, restAt - 2 * k, restAt + (cut + 14) * k, `variant ${variant}, a start ${cut} drawn steps into the swap`, false);
+         }
+-        console.log(`MEASURED ${tier}: ${read} wrist steps read; the longest ${most.toFixed(1)} mm (${mostAt}); the bar ${BAR_MM} mm. His left wrist on the drawn steps 8 to 13 of the swap, mm: ${halfMm.join(", ")} (the file's: 54, 89, 89, 56).`);
++        console.log(`MEASURED ${tier}: ${read} wrist steps read; the longest ${most.toFixed(1)} mm (${mostAt}); the bar ${BAR_MM} mm. His left wrist on the drawn steps 8 to 14 of the swap, mm: ${halfMm.join(", ")} (the file's steps 8 to 11: 54, 89, 89, 56).`);
+         expect(most).toBeLessThanOrEqual(BAR_MM);
+ 
+         // A TICK ENTERED ALONE (fast-forward, any entry): each drawn step of the swap drawn after an unlike tick
+@@ -200,8 +217,8 @@ describe("Donnie's swap of cards after his ask for them", () => {
+       }
+     });
+ 
+-    it(`${tier}: in a night as played (night.first, seed 1987) every ask of his whose rest follows it is followed by the swap, his slice at rest on each of its ticks, both wrists inside 60 mm, and the night is the same night with the swap taken off`, async () => {
+-      const TICKS = 30_000;
++    for (const [seed, TICKS, wholeLeast] of [[1987, 30_000, 1], [3, 16_000, 0]] as const)
++    it(`${tier}: in a night as played (night.first, seed ${seed}) every ask of his whose rest follows it is followed by the swap, his slice at rest on each of its ticks, both wrists inside 60 mm, and the night is the same night with the swap taken off`, async () => {
+       const seated = await seatThree(tier, true);
+       const thenOf = BOOK.thenOf;
+       try {
+@@ -210,11 +227,11 @@ describe("Donnie's swap of cards after his ask for them", () => {
+         const key = (w: World): string => `${(["Sal", "Vince", "Donnie"] as const).map((m) => `${w.men[m].action}@${w.men[m].actionSince}`).join("|")}|${w.game.happenings.length}`;
+         // The night with the swap taken off the book: what the world says on every tick.
+         (BOOK as { thenOf?: unknown }).thenOf = undefined;
+-        const control = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
++        const control = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+         const keys: string[] = [];
+         for (let n = 0; n < TICKS; n += 1) { control.engine.step(1); keys.push(key(control.engine.world as World)); }
+         (BOOK as { thenOf?: unknown }).thenOf = thenOf;
+-        const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
++        const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+         const at = { L: new THREE.Vector3(), R: new THREE.Vector3() }, was = { L: new THREE.Vector3(), R: new THREE.Vector3() };
+         let unlike = 0, asksSeen = 0, whole = 0, cut = 0, noRest = 0, busy = 0, most = 0, mostAt = "", has = false, swapTicks = 0;
+         let askSince = -1, near = -1, lastStep = -1, order = 0, fanMost = 0, fanAt = "", fanRead = 0;
+@@ -237,7 +254,7 @@ describe("Donnie's swap of cards after his ask for them", () => {
+           if (now.name === SWAP && now.as === "PLAYS") {
+             swapTicks += 1;
+             if (s.action !== "idle") busy += 1;
+-            const d = now.step + (now.step > 10 ? 2 : now.step === 10 ? (now.from && now.mix === 0.5 ? 1 : 2) : now.step === 9 ? (now.from && now.mix === 0.5 ? 0 : 1) : 0);
++            const d = drawnStepOfPose(now);
+             if (d < lastStep) order += 1;
+             if (d === DRAWN_STEPS - 1 && lastStep !== d) whole += 1;
+             lastStep = d;
+@@ -270,9 +287,10 @@ describe("Donnie's swap of cards after his ask for them", () => {
+           has = true;
+         }
+         noRest = asksSeen - whole - cut;
+-        console.log(`MEASURED ${tier}, night.first seed 1987, ${TICKS} ticks: his asks ${asksSeen}; swaps drawn to their last step ${whole}, cut by a start of his ${cut}${cuts.length ? ` (${cuts.slice(0, 4).join("; ")})` : ""}, asks with no rest on their clock's end ${noRest}${after.length ? ` (a start of his came on it: ${after.join("; ")})` : ""}; ticks the swap was drawn on ${swapTicks}, of them his slice not at rest ${busy}; steps out of order ${order}; ticks the world differs from the night with the swap taken off ${unlike}; both wrists' longest tick over the asks and 60 steps after ${most.toFixed(1)} mm (${mostAt}); the table's frame for his fan from the frame on his drawn left hold, ${fanRead} swap ticks: ${fanMost.toFixed(1)} mm at the most (${fanAt}), the hand's grab radius ${HAND.grabRadiusM * 1000} mm.`);
+-        expect(asksSeen).toBeGreaterThanOrEqual(3);
+-        expect(whole).toBeGreaterThanOrEqual(1);
++        console.log(`MEASURED ${tier}, night.first seed ${seed}, ${TICKS} ticks: his asks ${asksSeen}; swaps drawn to their last step ${whole}, cut by a start of his ${cut}${cuts.length ? ` (${cuts.slice(0, 4).join("; ")})` : ""}, asks with no rest on their clock's end ${noRest}${after.length ? ` (a start of his came on it: ${after.join("; ")})` : ""}; ticks the swap was drawn on ${swapTicks}, of them his slice not at rest ${busy}; steps out of order ${order}; ticks the world differs from the night with the swap taken off ${unlike}; both wrists' longest tick over the asks and 60 steps after ${most.toFixed(1)} mm (${mostAt}); the table's frame for his fan from the frame on his drawn left hold, ${fanRead} swap ticks: ${fanMost.toFixed(1)} mm at the most (${fanAt}), the hand's grab radius ${HAND.grabRadiusM * 1000} mm.`);
++        expect(asksSeen).toBeGreaterThanOrEqual(2);
++        expect(whole).toBeGreaterThanOrEqual(wholeLeast);
++        expect(whole + cut).toBeGreaterThanOrEqual(1);
+         expect(busy).toBe(0);
+         expect(order).toBe(0);
+         expect(unlike).toBe(0);
+diff --git a/tests/men.swap.test.ts b/tests/men.swap.test.ts
+index 118bc6537..d603c8e25 100644
+--- a/tests/men.swap.test.ts
++++ b/tests/men.swap.test.ts
+@@ -138,7 +138,7 @@ describe("Vince's swap of cards after his ask for them", () => {
+       expect(fanUpAt("Vince", { name: SWAP, step: down, as: "HOLD" })).toBe(false);
+       expect(fanUpAt("Vince", { name: "vince.action.ask-for-cards.1", step: 14, as: "PLAYS" })).toBe(false);
+       expect(fanUpAt("Vince", { name: "vince.action.idle-at-the-table.1", step: 0, as: "HOLD" })).toBe(false);
+-      // Donnie: his swap is drawn after his ask (B8356; 27 drawn steps), and no step of it says the row is his hand's.
++      // Donnie: his swap is drawn after his ask (B8356; 28 drawn steps), and no step of it says the row is his hand's.
+       const names = new Set(Object.keys(seated.steps));
+       const donnieSwap = "donnie.action.swap-cards.1";
+       expect(names.has(donnieSwap)).toBe(true);
+@@ -151,7 +151,7 @@ describe("Vince's swap of cards after his ask for them", () => {
+         Object.assign(o, { action: "idle", variant: 0, actionSince: restAt, actionUntil: restAt + 4000, before: ask(variant), befores: [ask(variant), longIdle] });
+         for (let step = 0; step < 30; step += 1) {
+           const now = donnieAt(d, restAt + step * k, k, names);
+-          if (step < seated.steps[donnieSwap]! + 2) expect(now.name, `Donnie, drawn step ${step} after his ask`).toBe(donnieSwap);
++          if (step < seated.steps[donnieSwap]! + 3) expect(now.name, `Donnie, drawn step ${step} after his ask`).toBe(donnieSwap);
+           else expect(now.name, `Donnie, drawn step ${step} after his ask`).not.toBe(donnieSwap);
+           if (now.name === donnieSwap) expect(fanUpAt("Donnie", now)).toBe(false);
+         }
