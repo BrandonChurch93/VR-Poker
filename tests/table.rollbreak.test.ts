@@ -23,7 +23,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import type { ManName } from "../src/game/events";
-import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { emptyWorld, stillInputs, type Ctx, type HandSide, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND as PLAYER_HAND, grabbable } from "../src/scenes/table/queries";
 import { system } from "../src/scenes/table";
 import { breakRoll, moneyOf, moneySpotOf, potOf, pushToPot, rollInWaitTicks, worthOf } from "../src/scenes/table/money";
 import { ROLL_ACTION, forgetNoSteps, noSteps, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
@@ -81,6 +82,21 @@ const night = () => {
   roll.p = [-0.115, roll.p[1], 0.04];
   const counts = () => ({ you: worthOf(moneyOf(world.things, "You")), pot: worthOf(potOf(world.things)) });
   return { world, step, man, roll, counts, now: () => tick };
+};
+/** The table's own input of a hand (index.ts reads `world.hands`): its grip point at `grip`, and what the hands unit says it holds. */
+const setHand = (world: World, side: HandSide, grip: readonly number[], holds: string | null) => {
+  const o = PLAYER_HAND.gripOffset;
+  world.hands[side].wrist = { p: [grip[0]! - o[0], grip[1]! - o[1], grip[2]! - o[2]], q: [0, 0, 0, 1] };
+  world.hands[side].holds = holds;
+};
+/** A stack of the player's lying on the felt at his side, made for the other hand to hold (night() took his own away). */
+const breakRollFree = (world: World): Thing => {
+  const gone = world.things.list.find((t) => t && t.kind === "stack" && t.id.startsWith("stack.You.") && t.where === "away")!;
+  gone.owner = "You";
+  gone.data.spot = "pile";
+  gone.where = "table";
+  gone.p = [0.2, gone.p[1], 0.3];
+  return gone;
 };
 const drawnOf = (world: World, t: Thing, tick: number): { p: Vec3; part: string; hidden: boolean } => {
   const d = drawnOnMove(world, t, tick);
@@ -250,5 +266,93 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
       expect([moneySpotOf(first), moneySpotOf(second)]).toEqual(["gone", "pile"]);
       expect(counts()).toEqual(before);
     }
+  });
+
+  it("5. the roll in the player's hand when a payment breaks it (B8733, A): only its hold is taken, its way begins on that tick from where the hand held it, no dealer's stamp on it, one roll, the thing in his other hand stays held, the counts are the game's, it is away at the end and no hand takes it on the way", () => {
+    const { world, step, roll, counts, now } = night();
+    // Through the table's input: the right hand takes the roll where it lies, the left a stack of his made for it, both are carried up.
+    const stack = breakRollFree(world);
+    setHand(world, "right", roll.p, roll.id);
+    setHand(world, "left", stack.p, stack.id);
+    step(2);
+    expect([roll.heldBy, roll.where, stack.heldBy, stack.where]).toEqual(["right", "hand", "left", "hand"]);
+    const up = (p: readonly number[], k: number): Vec3 => [p[0]!, p[1]! + 0.01 * k, p[2]!];
+    const r0: Vec3 = [roll.p[0], roll.p[1], roll.p[2]];
+    const s0: Vec3 = [stack.p[0], stack.p[1], stack.p[2]];
+    for (let k = 1; k <= 15; k++) { setHand(world, "right", up(r0, k), roll.id); setHand(world, "left", up(s0, k), stack.id); step(); }
+    const before = counts();
+    const heldAt: Vec3 = [roll.p[0], roll.p[1], roll.p[2]];
+    const stackAt: Vec3 = [stack.p[0], stack.p[1], stack.p[2]];
+    expect(heldAt[1] - r0[1]).toBeGreaterThan(0.1);
+    const F = now();
+    const made = breakRoll(world.things, "You", F, clock);
+    expect(made.length).toBe(WORTH);
+    // On the break's tick: its hold only, no wait, from where it was held, no stamp of a hand that is not at it.
+    expect([roll.heldBy, roll.where, roll.data.path, Number(roll.data.pathT0), moneySpotOf(roll), far(roll.p, heldAt)]).toEqual([null, "air", true, F, "gone", 0]);
+    expect([roll.data.mvSeat, roll.data.mvKind]).toEqual([undefined, undefined]);
+    expect([stack.heldBy, stack.where, far(stack.p, stackAt)]).toEqual(["left", "hand", 0]);
+    const after = counts();
+    expect(after).toEqual(before);
+    let off = 0;
+    let longest = 0;
+    let taken = 0;
+    let offered = 0;
+    let stackLost = 0;
+    let was: Vec3 = heldAt;
+    let awayFrom = -1;
+    for (let k = 1; k <= 120; k++) {
+      // The hands unit goes on saying the right hand holds it for 5 ticks, opens, and closes on it again where it is from +10 on; the left carries its stack on.
+      setHand(world, "right", k < 10 ? up(r0, 15) : roll.p, k <= 5 || k >= 10 ? roll.id : null);
+      setHand(world, "left", up(s0, 15 + Math.min(k, 10)), stack.id);
+      step();
+      const c = counts();
+      if (c.you !== after.you || c.pot !== after.pot) off++;
+      if (roll.heldBy !== null) taken++;
+      if (stack.heldBy !== "left" || stack.where !== "hand") stackLost++;
+      if (roll.where === "away") { if (awayFrom < 0) awayFrom = now() - 1; continue; }
+      if (grabbable(world.things, roll.p, 0.2).some((g) => g.id === roll.id)) offered++;
+      longest = Math.max(longest, far(roll.p, was));
+      was = [roll.p[0], roll.p[1], roll.p[2]];
+    }
+    const rolls = world.things.list.filter((t) => t && t.kind === "roll" && t.id.startsWith("roll.You."));
+    console.log(`ROLLBREAK 5: held at (${heldAt.map((v) => (v * 1000).toFixed(0)).join(", ")}) mm; way begins +${Number(roll.data.pathT0) - F}; away from +${awayFrom - F}; longest step ${(longest * 1000).toFixed(1)} mm; ticks held again ${taken}, offered to a hand ${offered}; ticks the other hand's stack not held ${stackLost}, it rose ${((stack.p[1] - stackAt[1]) * 1000).toFixed(0)} mm; rolls of his ${rolls.length}, not away ${rolls.filter((t) => t.where !== "away").length}; counts ${JSON.stringify(before)} to ${JSON.stringify(counts())}, ticks off ${off}`);
+    expect(off).toBe(0);
+    expect(taken).toBe(0);
+    expect(offered).toBe(0);
+    expect(stackLost).toBe(0);
+    expect(stack.p[1] - stackAt[1]).toBeGreaterThan(0.09);
+    expect(awayFrom).toBeGreaterThan(F);
+    expect([rolls.length, rolls.filter((t) => t.where !== "away").length]).toEqual([1, 0]);
+  });
+
+  it("6. a roll the game has broken is no hand's to take from that tick until it is away (B8733, B): lying, waiting for the dealer's hand, and on its way", () => {
+    const { world, step, roll, counts, now } = night();
+    expect(grabbable(world.things, roll.p, 0.05).some((g) => g.id === roll.id)).toBe(true);
+    const before = counts();
+    const F = now();
+    breakRoll(world.things, "You", F, clock);
+    let held = 0;
+    let offered = 0;
+    let off = 0;
+    let ticks = 0;
+    let awayFrom = -1;
+    for (let k = 0; k < 120; k++) {
+      if (roll.where !== "away") {
+        ticks++;
+        if (grabbable(world.things, roll.p, 0.2).some((g) => g.id === roll.id)) offered++;
+        // The hands unit says the right hand closes on it where it is, on every other tick anew.
+        setHand(world, "right", roll.p, k % 2 === 0 ? roll.id : null);
+      } else setHand(world, "right", [0.3, 1, 0.6], null);
+      step();
+      if (roll.heldBy !== null || roll.where === "hand") held++;
+      if (roll.where === "away" && awayFrom < 0) awayFrom = now() - 1;
+      const c = counts();
+      if (c.you !== before.you || c.pot !== before.pot) off++;
+    }
+    console.log(`ROLLBREAK 6: ticks from the break to away ${ticks} (away from +${awayFrom - F}); offered to a hand ${offered}; held ${held}; counts off ${off}; in the end where ${roll.where}, spot ${moneySpotOf(roll)}`);
+    expect(offered).toBe(0);
+    expect(held).toBe(0);
+    expect(off).toBe(0);
+    expect(roll.where).toBe("away");
   });
 });

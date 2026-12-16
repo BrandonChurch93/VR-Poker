@@ -27,6 +27,13 @@ export const dollarsWorth = (t: Thing): number => stacksWorth(t) * game.stackVal
 /** Where a piece of money is in the game: in a seat's "pile", in the "pot", or "gone" (a roll that was broken). */
 export type MoneySpot = "pile" | "pot" | "gone";
 export const moneySpotOf = (t: Thing): MoneySpot => t.data.spot as MoneySpot;
+/**
+ * A roll the game has broken, from that tick until it is out of the world: no money of anyone's and no hand's to
+ * take (the lead's B8733, Dec 16, 2026: "a surrendered roll cannot be picked up from the moment it is committed
+ * through removal"). MEASURED before, tests/table.rollbreak case 6, the table's own input of a hand closing on it:
+ * it was held on 60 of 120 ticks and never went away, a roll worth nothing left in the world.
+ */
+export const isBrokenRoll = (t: Readonly<Thing> | undefined | null): boolean => !!t && t.kind === "roll" && t.data?.spot === "gone";
 export const moneyOf = (things: ThingsSlice, seat: SeatName): Thing[] => things.list.filter((t) => isMoney(t) && t.owner === seat && moneySpotOf(t) === "pile");
 export const potOf = (things: ThingsSlice): Thing[] => things.list.filter((t) => isMoney(t) && moneySpotOf(t) === "pot");
 export const worthOf = (list: readonly Thing[]): number => list.reduce((sum, t) => sum + stacksWorth(t), 0);
@@ -256,8 +263,16 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
   // out until his hand brings them (`mvFromHand`). The game's tick, the counts and the owners are as before: the
   // roll is no money of the player's from this tick, the stacks are his from this tick. With no hand's steps for
   // them (no man built, an action of his that does not come) they go as before, the roll `ROLL_IN_WAIT` later.
+  // THE ROLL IN THE PLAYER'S HAND WHEN A PAYMENT OF HIS BREAKS IT (the lead's B8733, Dec 16, 2026: "remove only that
+  // roll's hold and start the transfer immediately at its last held transform, no wait, no duplicate and no grab
+  // from the other hand ... [do not] mask the lost contact as a reach"). It leaves his hand on this tick from where
+  // he held it and goes to the dealer's hold alone: it is not written as the dealer's hand's move, since no hand of
+  // his is at it there, and it does not wait for one. Its change is the dealer's as ever. MEASURED before,
+  // tests/table.rollbreak case 5: its way began 5 ticks later, the roll standing in the air where his hand had been.
+  const inHisHand = roll.heldBy !== null || roll.where === "hand";
   const by = seat === "You" && breaker !== "You" ? (breaker as ManName) : null;
-  startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(by ? { delayTicks: rollInWaitTicks(clock), by: { seat: by, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
+  const rollBy = inHisHand ? null : by;
+  startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(rollBy ? { delayTicks: rollInWaitTicks(clock), by: { seat: rollBy, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
   return bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
 };
 
