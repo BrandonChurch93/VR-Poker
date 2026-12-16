@@ -64,6 +64,21 @@ export const REACH: {
  * shoulders go with the head as they do on REACH.on, so no sleeve lies across the table from a shoulder left behind.
  */
 export const BODY: { withHead: boolean } = { withHead: false };
+/**
+ * A HAND A REAL BODY GAVE (the lead's B8402: "tracked hands AND controllers' shoulder uses the matching head at draw
+ * time without leaving the flag on after leaving XR"). A hand read from a headset's joints or from a controller's
+ * grip (sources/tracked.ts, trackedHand; sources/controllers.ts, controllerHand; lost ones too) is noted here by the
+ * function that made it. The hands' step asks it of the tick's two hands and writes world.hands.more.bodyWithHead
+ * for that tick (state.ts); the draw reads the world (built.ts, headLean), so the shoulders stand under the head the
+ * headset gave. No flag of this file is set by it: on the first tick whose hands another source gives, the world
+ * says so no more.
+ */
+const BODIED = new WeakSet<object>();
+export const bodied = <T extends object>(hand: T): T => {
+  BODIED.add(hand);
+  return hand;
+};
+export const isBodied = (hand: unknown): boolean => typeof hand === "object" && hand !== null && BODIED.has(hand);
 export const BOUND: { on: boolean; armM: number; leanMostM: number; reachM: number } = { on: asked("BOUND", "handsBound"), armM: 0.56, leanMostM: 0.08, reachM: 0.71 };
 /**
  * THE STROKE IN REVERSE (the lead's B1347, 1). A stack, a card or the keys of the player's own that lies past the

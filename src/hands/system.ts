@@ -15,7 +15,7 @@ import { emptyHandsMore, type HandMore, type HandsMore, type HeldBackBy, type Ma
 import { touchedSpot } from "./watch";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
-import { BOUND, REACH, STROKE_BACK } from "./reach";
+import { BOUND, REACH, STROKE_BACK, isBodied } from "./reach";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
@@ -642,7 +642,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const fist = grip.core === undefined && grip.name === "fist" && isFistOutlined(heldShape);
       // (an aimed thing comes to the turn at which its nozzle is away from the forearm: grips.ts, aimedTurn)
       const aimedQ = fist && isAimed(heldShape) ? aimedTurn(from.q) : null;
-      const as = fist ? fistOf(side, heldShape, aimedQ ?? from.q) : heldAs(grip, nextReal.q);
+      const as = aimedQ ? fistOf(side, heldShape, aimedQ) : fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
       const pads = isPadded(heldShape) && grip.padsAt !== undefined;
@@ -1040,6 +1040,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const head: Pose = validHead ? { p: tidy3(inputs.head.p), q: tidyQ(qSafe(inputs.head.q)) } : fallbackHead;
       const headStill = samePose(head, world.hands.head);
       world.hands.head = head;
+      // a real body's hands (a headset's): the drawn shoulders go with this head (reach.ts, isBodied; the lead's B8402)
+      if (isBodied(inputs.hands?.left) || isBodied(inputs.hands?.right)) more.bodyWithHead = true;
+      else if (more.bodyWithHead !== undefined) delete more.bodyWithHead;
       let allSkipped = true;
       for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx)) allSkipped = false;
       // the place named is written on the tick the hand let the thing go; named on any other tick (nothing held, the

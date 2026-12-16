@@ -52,7 +52,7 @@ At a desktop, the mouse hands:
 | Up arrow | Lifts what the hand holds, as the wheel does. |
 | Down arrow | Lowers what the hand holds. |
 | Hold T | Tips what the hand holds: a bottle pours where the mouse points. Turned to you (F), a glass or a bottle is at your mouth and T drinks from it; a peanut there is eaten. A spray can or the extinguisher is not tipped: it stays in your hand with its nozzle on what the mouse points at, and T squeezes it. |
-| Hold E | Leans you toward what the mouse points at, up to 0.45 m: a press then takes what lies up to about 1 m from your shoulder (the bottle, the pot, what lies before Vince and Donnie; not Sal's side of the table). Let go and you sit back with what you took. |
+| Hold E | Leans you toward what the mouse points at, up to 0.45 m: a press then takes what lies up to about 1 m from your shoulder (the bottle, the pot, what lies before Vince and Donnie; not Sal's side of the table). Let go and you sit back with what you took. A thing Sal served is carried no farther than your arm reaches (0.56 m from your shoulder): let the button go past that and it is laid on the felt within reach, and nothing is thrown. |
 | W | Brings the watch up, and down again. W, then H, opens the help; with it open, hold L to leave the table. |
 | H | With the watch up: presses it. The help opens or closes. |
 | Hold R | With the help open: Set my seat again. Hold for a second. |
