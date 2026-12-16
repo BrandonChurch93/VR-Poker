@@ -1,11 +1,13 @@
 #!/bin/bash
 # One lane of the 1280x720 rough working test of the Phase 7 take (B8679). Not a gate, not the preview tier.
 #   bash tools/probes/p7lane/lane.sh TAKE_SHA256 SITE_SHA256 CONTROL_SHA256 LANE FROM_FRAME FRAMES
-# Run inside the lane tree that lane-setup.sh made (a clean checkout of the one commit every lane draws from).
+# Run inside the lane tree that lane-setup.sh (a machine with the repo) or lane-clone.sh (a machine without) made:
+# a clean checkout of the one commit every lane draws from.
 #   TAKE_SHA256     the take this machine must make for itself (189 MB: made here, never sent)
 #   SITE_SHA256     the built site every lane must draw from (the clip builds its own copy and hashes it)
 #   CONTROL_SHA256  the encoded chunk of frames 3960 to 3974, the same 15 frames on every machine, drawn first
 #   FROM_FRAME, FRAMES  multiples of 15 (take tick = 2 x frame): the lane is frames FROM_FRAME to FROM_FRAME+FRAMES-1
+#                       FRAMES 0: only qualify the machine (take, site, control chunk), draw no lane
 # It stops with FAIL before any lane frame if the tree is not clean, the room is short, or the take, the site or the
 # control chunk is another. The lane itself is sent off detached; a chunk is 15 frames, and a finished chunk is
 # never drawn twice: stopped, the same line run again carries on. The lane's own sound is not used: ONE mix of the
@@ -34,6 +36,7 @@ rm -f out/work/clips/p7h1-control/take.json   # the finished control's own copy 
 [ "$s" = "$site" ] || { echo "FAIL: this machine builds the site as $s, not $site: draw no lane here"; exit 1; }
 [ "$c" = "$control" ] || { echo "FAIL: this machine draws the control chunk as $c, not $control: draw no lane here"; exit 1; }
 echo "control chunk $c and site $s (commit $k): the ones; $(state p7h1-control 's.drawSeconds') s for 15 frames; $(free) MB free"
+[ "$frames" != 0 ] || { echo "QUALIFIES: this machine may draw a lane (FRAMES 0: none drawn)"; exit 0; }
 secs=$(node -e "console.log($frames/30)")
 node tools/clip.mjs --take $take --from $from --seconds $secs $flags --name p7h1-lane$lane --detached
 echo "then: node tools/clip.mjs --status p7h1-lane$lane      and, finished: bash tools/probes/p7lane/lane-report.sh $lane"

@@ -9,7 +9,10 @@ One commit, one take, one built site, one control chunk. A lane that gets anothe
 1. In the repo's main tree (nothing in it is changed):
    `git fetch origin agent/gates-p7-tail` then
    `git show COMMIT:tools/probes/p7lane/lane-setup.sh > /tmp/lane-setup.sh && bash /tmp/lane-setup.sh COMMIT out/work/p7lane`
-2. In `out/work/p7lane`:
+   On a machine with no copy of the repo (B8689), with this folder's `lane-clone.sh` in hand:
+   `bash lane-clone.sh https://github.com/BrandonChurch93/VR-Poker.git COMMIT p7lane` (one commit, no history: about
+   310 MB of git, 400 MB of files, 365 MB of node_modules from the commit's own lock file).
+2. In the lane tree (`out/work/p7lane` or `p7lane`); FRAMES 0 only qualifies the machine and draws no lane:
    `bash tools/probes/p7lane/lane.sh TAKE_SHA256 SITE_SHA256 CONTROL_SHA256 LANE FROM_FRAME FRAMES`
    It makes the take (about a minute), draws the control chunk (frames 3960 to 3974, about two minutes), compares
    all three hashes and only then sends the lane off detached.
