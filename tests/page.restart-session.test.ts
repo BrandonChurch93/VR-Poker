@@ -7,12 +7,74 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Page as BrowserPage } from "playwright-core";
 import { STORAGE_KEY } from "../src/core/storage";
-import { FAREWELL_CAP_TICKS, openVisitor, sessionOff, sitInSession } from "./page.session.helpers";
+import { FAREWELL_CAP_TICKS, openVisitor, sessionOff, sitInSession, type Visitor } from "./page.session.helpers";
 
 const SEED = 1987;
 // Session loss is not pagehide. Compare the actual saved record, not just the
 // number of calls to setItem, including when this test runs after another night.
 const saved = (page: BrowserPage) => page.evaluate(key => localStorage.getItem(key), STORAGE_KEY);
+
+// The emulator advances only when pumped. This lets the device end a session
+// before its first frame, separately from ending it before the page can use it.
+describe("losing the emulated session before its first frame", () => {
+  const open = () => openVisitor("before the first session frame", SEED, { p: [0, 1.5, 0], q: [0, 0, 0, 1] });
+  const sit = async (page: BrowserPage) => {
+    await page.click("#sit");
+    await page.waitForFunction(() => document.body.dataset.page === "seated" && (window as unknown as Visitor).vrPoker.seated(), null, { polling: 50 });
+  };
+
+  it("a session lost after entry but before placement returns to the same night at tick zero", async () => {
+    const { page, close } = await open();
+    try {
+      await sit(page);
+      const before = await page.evaluate(() => {
+        const v = (window as unknown as Visitor).vrPoker;
+        const h = v.headset.state();
+        return { tick: v.state().tick, on: h.on, presenting: h.presenting, frames: h.frames, seat: h.seat };
+      });
+      expect(before).toEqual({ tick: 0, on: true, presenting: true, frames: 0, seat: null });
+      await page.evaluate(() => (window as unknown as Visitor).vrPokerEmulator.quit());
+      expect(await sessionOff(page, "before placement")).toMatchObject({
+        page: "first", stopped: true, tick: 0, over: false, sets: 0, stored: null, sit: { shown: true, disabled: false },
+      });
+      expect(await sitInSession(page, "after interrupted entry")).toMatchObject({
+        seed: SEED, tick: 0, nightNumber: 1, nightOver: false, sets: 0, stored: null, presenting: true,
+      });
+    } finally { await close(); }
+  }, 300_000);
+
+  it("a session ended before handoff still gives a playable table and working mouse hands on the page", async () => {
+    const { page, close } = await open();
+    try {
+      await page.evaluate(() => {
+        const xr = navigator.xr!;
+        const ask = xr.requestSession.bind(xr);
+        xr.requestSession = async (...args) => {
+          xr.requestSession = ask;
+          const session = await ask(...args);
+          session.addEventListener("end", () => { document.body.dataset.testSessionEnded = "yes"; }, { once: true });
+          await session.end();
+          return session;
+        };
+      });
+      await sit(page);
+      expect(await page.getAttribute("body", "data-test-session-ended")).toBe("yes");
+      const advance = (ticks: number) => page.evaluate(n => {
+        const { vrPoker: v, __sets } = window as unknown as Visitor;
+        const w = v.step(n);
+        const h = v.headset.state();
+        return { on: h.on, presenting: h.presenting, money: w.game.view?.totalDollars, night: w.game.view?.nightNumber,
+          watch: w.ui.watchUp, help: w.ui.helpOpen, over: w.game.over, writes: __sets };
+      }, ticks);
+      expect(await advance(1)).toMatchObject({ on: false, presenting: false, money: 800, night: 1, help: false, over: false, writes: 0 });
+      await page.keyboard.press("w");
+      expect((await advance(100)).watch).toBe(true);
+      await page.keyboard.press("h");
+      expect(await advance(120)).toMatchObject({ help: true, money: 800, night: 1, over: false, writes: 0 });
+      expect(await saved(page)).toBeNull();
+    } finally { await close(); }
+  }, 300_000);
+});
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
