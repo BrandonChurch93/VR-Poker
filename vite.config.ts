@@ -118,6 +118,7 @@ const pageConfig = (): Plugin => ({
 const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headset.b8649.test.ts",
+  "tests/engine.headset.b8662.test.ts",
   "tests/engine.headsetgrade.test.ts",
   "tests/faces.downward-head-cap.test.ts",
   // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
