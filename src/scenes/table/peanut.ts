@@ -19,6 +19,7 @@ import type { ClockNumbers } from "../../core/tick";
 import { handsTuning } from "../../hands/tuning";
 import { hyp2, hyp3 } from "./hyp";
 import { qTurn } from "./kinds";
+import { fanAimOf } from "./fanhold";
 import { gripPointOf, sayGrabbed } from "./queries";
 import { SIM, clampInRoom, groundAt, halfOf, letFly, makeThing, radiusOf, tipped, wake } from "./things";
 
@@ -209,7 +210,7 @@ export const stepPeanuts = (world: World, tick: number): void => {
     const told = world.hands.more?.[side]?.closedAt;
     if (typeof told === "number" && told >= 0 ? told !== tick : !now || was) continue;
     // The tick a hand closes from open: a closing on a man's own thing is told (queries.ts, sayGrabbed).
-    sayGrabbed(things, hand);
+    sayGrabbed(things, hand, fanAimOf(things.list, world.men, tick));
     if (hand.holds !== null) continue;
     const at = gripPointOf(hand.wrist);
     if (!at.every(Number.isFinite)) continue;
