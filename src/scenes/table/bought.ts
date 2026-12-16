@@ -217,6 +217,9 @@ const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] =
   const flatLength = hyp2(off[0], off[2]);
   off = flatLength > 0.3 ? [off[0] / flatLength, 0, off[2] / flatLength] : [0, 0, 1];
   if (off[2] < 0) off = [-off[0], 0, -off[2]];
+  // OUT OF THE CIGAR BOX (the shop's ask, Dec 15, 2026, 9:38 PM MT: "beside the box on the side table where a
+  // hand can take it"): off the end of the box that is nearer the player's seat, not the far one.
+  if (from.kind === "cigar_box" && off[0] * (SEATS.You.at[0] - from.p[0]) + off[2] * (SEATS.You.at[1] - from.p[2]) < 0) off = [-off[0], 0, -off[2]];
   const out: Thing[] = [];
   for (let n = 0; n < count; n++) {
     const step = count === 1 ? 0 : ((n + 0.5) / count - 0.5) * size[axis];
@@ -334,8 +337,7 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
     const step = memberStep(item, n, landing.yaw);
     const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, stepX: step[0], stepZ: step[1] };
     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
-    // A beer comes with its cap on (beer.ts; the pours pass a sealed one over).
-    if (row.kind === "beer_bottle") data.sealed = true;
+    // (A bought beer is served with its cap off: Sal opens what he sells. The beers of the case are sealed, beer.ts.)
     if (landing.on === "felt") {
       // Sal's hand on that side of him carries it: his left to the player's right, his right to the player's left.
       const t = makeThing(things, row.kind, [start[0] + step[0], start[1], start[2] + step[1]], { id, q, owner: "You", where: "air", data });
@@ -462,6 +464,38 @@ const comesBackAfterJolt = (t: Thing): boolean => {
   if (t.kind === "stack" || t.kind === "roll") return t.data.spot === "pile" && typeof t.owner === "string";
   return false;
 };
+/**
+ * WHAT THE SHOP SAYS OF A THING, COPIED ONTO THE THING (the shop's ask, Dec 15, 2026, 9:38 PM MT; the lead's
+ * B8063: "single cigar geometry/ember/cut and table lighter open/shut lid (functional changes only)").
+ *   THE PLAYER'S CIGAR: `world.shop.cigar = { thing, cut, lit, ... }` names one thing; its `data.cut` and
+ *     `data.lit` are the shop's. The cigar's own frame: the lit end at +z (0, 0, +half its length), the cut end,
+ *     the mouth's, at -z.
+ *   THE LIGHTER'S LID: `data.open` true on the lighter in the player's hand while `world.shop.lighterLit` is
+ *     true (the first such in the list, as src/shop/uses.ts litLighterOf finds it); on no other, and gone when
+ *     the flame is. The lighter's mesh is one piece with the lid built open: the flag is not drawn yet.
+ * Written only when it changes.
+ */
+const stepShopSaid = (world: World): void => {
+  const shop = world.shop;
+  if (!shop) return;
+  const lit = shop.lighterLit === true;
+  const cigar = shop.cigar && typeof shop.cigar.thing === "string" ? shop.cigar : null;
+  let open = false;
+  for (const t of world.things.list) {
+    if (!t || !t.data) continue;
+    if (t.kind === "lighter") {
+      const mine = lit && !open && (t.heldBy === "left" || t.heldBy === "right") && t.where !== "away";
+      if (mine) open = true;
+      if (mine && t.data.open !== true) t.data.open = true;
+      if (!mine && "open" in t.data) delete t.data.open;
+    } else if (cigar && t.id === cigar.thing) {
+      const cut = cigar.cut === true;
+      const burns = cigar.lit === true;
+      if (t.data.cut !== cut) t.data.cut = cut;
+      if (t.data.lit !== burns) t.data.lit = burns;
+    }
+  }
+};
 const stepJolts = (world: World, tick: number, clock: ClockNumbers): void => {
   const things = world.things;
   const jolts = (world.shop as { jolt?: readonly { p: Vec3; reachM: number; mps: number }[] }).jolt;
@@ -559,6 +593,7 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
     }
   }
   stepJolts(world, tick, clock);
+  stepShopSaid(world);
   // THE SHOP'S FIXED VIEW OF ALL IT SELLS (the shop's builder's ask, Dec 15, 2026, 6:24 PM MT: the view
   // `shop.things`, "all eighteen things in rows on the felt"; the eighteen at true size fit only a bare felt).
   // `world.shop.show` is read as `back` is, for one tick. With `bare` true every thing of the table's own that
@@ -611,7 +646,6 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
         const at: Vec3 = each ? [each[n][0], each[n][1], each[n][2]] : [r.p[0] + step[0], r.p[1], r.p[2] + step[1]];
         const data: Thing["data"] = { bought: r.uid, item: r.item, orderN: n, orderOf: ids.length, stepX: at[0] - midX, stepZ: at[2] - midZ };
         if (sold.kind in SERVE.fill) data.fill = SERVE.fill[sold.kind];
-        if (sold.kind === "beer_bottle") data.sealed = true;
         makeThing(things, sold.kind, at, { id: ids[n], q, owner: "You", where: "table", data });
       }
     }

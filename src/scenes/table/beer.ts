@@ -5,8 +5,8 @@
 //     numbers) with its grip point in the open top of the beer case where it stands, one thing of kind
 //     "beer_bottle" is made at the grip point, full, its cap on (`data.sealed` true, `data.from` the case). The
 //     case holds BEER.inCase a night (`world.things.made["beer.made"]` counts them); empty, it gives none. The
-//     hand's hold of it says the row (acts.ts, sayTaken: cue "beer.take", once a bottle; a bought beer's first
-//     taking says the same).
+//     hand's hold of it says the row (acts.ts, sayTaken: cue "beer.take", once a bottle). A bought beer is
+//     served with its cap off (bought.ts): it says no beer.take, no struggle and no pop, and pours as it did.
 //   THE CAP ON: a sealed beer pours nothing and is drunk from by nobody (glass.ts, pour.ts read `data.sealed`).
 //   THE STRUGGLE: a sealed beer in one hand of the player's and his other hand, empty and closed, at its cap for
 //     BEER.struggleSeconds running: one row, cue "beer.struggle", once a bottle. The cap stays on.
