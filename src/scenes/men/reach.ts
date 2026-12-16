@@ -45,7 +45,8 @@ import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3, World } from "../../core/world";
 import { TABLE_GUARD_ROWS } from "./tableguard.rows";
-import { registerHandSteps, registerTouchTick, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver, type TouchNamer } from "../table/handsteps";
+import { registerHandSteps, registerOwnBreak, registerTouchTick, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver, type TouchNamer } from "../table/handsteps";
+import { kindOf } from "../table/kinds";
 import { pathEnd } from "../table/cards";
 import { moneySpots, placeOf, TABLE } from "../table/layout";
 import type { Drawn } from "./drawn";
@@ -735,6 +736,52 @@ export const makeReach = (
   const wNow = new THREE.Vector3();
   const qNow = new THREE.Quaternion();
   const wrist = new THREE.Vector3();
+  // The roll lies past the two piles. Rotate the clavicle just far enough
+  // for the ordinary two-bone solve; neither bone gets any longer.
+  const shoulder = bone("shoulder_R");
+  const braceBreak = (goal: THREE.Vector3) => {
+    if (!shoulder) return;
+    const pivot = shoulder.getWorldPosition(new THREE.Vector3());
+    const joint = upper.getWorldPosition(new THREE.Vector3());
+    const elbow = fore.getWorldPosition(new THREE.Vector3());
+    const arm = (joint.distanceTo(elbow) + elbow.distanceTo(hand.getWorldPosition(new THREE.Vector3()))) * REACH.stretchMost;
+    if (joint.distanceTo(goal) <= arm) return;
+    const ray = goal.clone().sub(pivot);
+    joint.sub(pivot);
+    const cos = (joint.lengthSq() + ray.lengthSq() - arm * arm) / (2 * joint.length() * ray.length());
+    const angle = joint.angleTo(ray) - Math.acos(THREE.MathUtils.clamp(cos, -1, 1));
+    turnInRoom(shoulder, new THREE.Quaternion().setFromAxisAngle(joint.cross(ray).normalize(), angle));
+  };
+  // B9047. One right hand. The roll (-1) becomes a single column of
+  // five (1..5) in place. Split off the upper two with the thumb, lay
+  // the other three on the last lying stack (0) at the clip's own 9,
+  // and set down change only once that stack has left its spot. The
+  // four paid stacks still leave on 16. The way is in seated room metres.
+  const [rollWidth, rollHeight] = kindOf("roll").size;
+  const [stackWidth, , stackDepth] = kindOf("stack").size;
+  const radius = rollHeight / 2;
+  const rollSpot = moneySpots(seat).roll.at;
+  const atRoll = (x: unknown, y: unknown, z: unknown) =>
+    typeof x === "number" && typeof y === "number" && typeof z === "number" &&
+    Math.hypot(x - rollSpot[0], y - TABLE.feltY - radius, z - rollSpot[1]) < 1e-5;
+  const fromBreak = (step: number, piece: number): THREE.Vector3 => {
+    const pos = (x: number, y: number, z: number) => new THREE.Vector3(x, TABLE.feltY + y, z);
+    if (piece === -1) return pos(rollSpot[0], radius, rollSpot[1]);
+    const h = REACH.stackM * (piece + 0.5);
+    if (step === 6) return pos(rollSpot[0], h, rollSpot[1]);
+    if (step === 7) return pos(-0.322, h, 0.012);
+    if (piece >= 4) {
+      if (step === 8) return pos(-0.376, h, 0.005);
+      if (step === 9) return pos(piece === 4 ? -0.389 : -0.408, h, 0.022);
+      return piece === 4 ? pos(-0.394, 0.003, 0.025) : pos(-0.367, 0.009, 0.025);
+    }
+    const [x, z] = spots[1]!;
+    if (step === 8) return pos(-0.318, h, 0.055);
+    if (step === 9) return pos(x, h, z);
+    if (step === 10) return pos(-0.297, 0.012 + h, 0.087);
+    if (step === 16) return pos(-0.222, h, 0.046);
+    return pos(-0.293, 0.006 + h, 0.080).lerp(pos(-0.280, 0.006 + h, 0.052), (step - 11) / 4);
+  };
 
   const gF = new THREE.Vector3();
   const wF = new THREE.Vector3();
@@ -771,11 +818,12 @@ export const makeReach = (
     return late <= 0 ? step : step <= first + late ? Math.round((step * first) / (first + late)) : step - late;
   };
   /** His stacks on the move of the action he is doing: the top one of each grab, and the place of the highest of the move as the stamps have it. Null: none. */
-  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number } | null => {
+  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean } | null => {
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
     let top: Vec3 | null = null;
     let any = false;
+    let own = false;
     // The last grab of the move that takes a stack, as the stamps count the move's stacks (-1: none read).
     let last = -1;
     const firstTick = world.tick === s.actionSince;
@@ -789,6 +837,8 @@ export const makeReach = (
       // that carry a stamp and no `mvSince` are this action's, and the way's first share is drawn on that tick.
       if (d.mvSince !== s.actionSince && !(firstTick && typeof d.mvSince !== "number" && typeof d.mvFirst === "number")) continue;
       any = true;
+      if (d.mvKind === "raise" && d.mvOf === 4 && typeof d.mvOwn === "number" && d.mvOwn === d.mvFirst &&
+          atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) own = true;
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
       last = Math.max(last, pairOf(Number(d.mvOf) - 1, Number(d.mvOf), track.pairs.length));
@@ -796,7 +846,7 @@ export const makeReach = (
       tops[pair] = Number(d.mvFy);
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
-    return any ? { tops, wheres, top, last } : null;
+    return any ? { tops, wheres, top, last, own } : null;
   };
   /**
    * THE SLICE OF THE START WHOSE CLIP IS DRAWN (the lead's B2813 (2), Dec 7, 2026). A push that cut a sip is drawn
@@ -1598,6 +1648,69 @@ export const makeReach = (
     // (`came.before`) and from the clip's step 0; `came.step` is there the walk's length on the action's clock.
     const came = came0 && joinedLate(s) ? { ...came0, step: 0 } : came0;
     const paced = came !== null && now.step >= came.step && first > came.step;
+    if (seat === "Vince" && now.name === "vince.action.raise.3" && on.own && step <= 16) {
+      const key = Math.max(5, step);
+      const roll = key === 5;
+      const target = fromBreak(key, roll ? -1 : key < 8 ? 5 : 3);
+      target.y += (roll ? radius : REACH.stackM / 2) + REACH.clearM;
+      const finger = track.grabs[0]!.fingers[1];
+      if (paced && came) cameAt(came, poseBefore!);
+      reachAt(track, Math.max(9, key), 0, key <= 9 ? 1 : shares.to, target.y, spots[1]!, g0, t0);
+      wrist.copy(target).sub(_a.copy(track.pad.get(finger)![key]!).multiply(_scale).applyQuaternion(t0));
+      if (key === 8) wrist.x += 0.008;
+      wrist.y += 0.01;
+      const part = Math.min(1, (step + 1) / 6);
+      if (step < 5 && came) {
+        wrist.lerpVectors(cameWrist, wrist, part);
+        t0.copy(qNow.copy(cameTurn).slerp(t0, part));
+      }
+      braceBreak(wrist);
+      let shortM = solveArm(upper, fore, hand, wrist, t0);
+      const split = key >= 8 && key <= 10;
+      const second = fromBreak(key, 5);
+      second.y += REACH.stackM / 2 + REACH.clearM;
+      // Read the actual posed skin. On the split steps, move vertically
+      // onto the first face and tip around that contact onto the second.
+      // The roll is a horizontal cylinder, not a flat rectangular face.
+      if (step >= 5) for (let pass = 0; pass < 6; pass++) {
+        const seen = new Set<THREE.Skeleton>();
+        let y = Infinity, y2 = Infinity;
+        const main = new THREE.Vector3(), other = new THREE.Vector3();
+        for (const p of padsOfHand) {
+          if (!seen.has(p.mesh.skeleton)) { p.mesh.skeleton.update(); seen.add(p.mesh.skeleton); }
+          p.mesh.getVertexPosition(p.i, padAt).applyMatrix4(p.mesh.matrixWorld).sub(target);
+          if (Math.abs(padAt.x) <= (roll ? rollWidth : stackWidth) / 2 && Math.abs(padAt.z) <= (roll ? radius : stackDepth / 2)) {
+            const r = radius + REACH.clearM;
+            const gap = roll ? padAt.y + r - Math.sqrt(r * r - padAt.z * padAt.z) : padAt.y;
+            if (gap < y) {
+              y = gap;
+              main.copy(padAt).add(target);
+            }
+          }
+          if (split) {
+            padAt.add(target).sub(second);
+            if (Math.abs(padAt.x) <= stackWidth / 2 && Math.abs(padAt.z) <= stackDepth / 2 && padAt.y < y2) {
+              y2 = padAt.y;
+              other.copy(padAt).add(second);
+            }
+          }
+        }
+        if (!Number.isFinite(y) || Math.abs(y) < 1e-6 && (!split || Math.abs(y2) < 1e-6)) break;
+        wrist.y -= y;
+        if (split && Number.isFinite(y2)) {
+          const v = other.sub(main).setY(0);
+          if (v.lengthSq() < 1e-12) break;
+          const angle = Math.atan((y - y2) / v.length());
+          const q = new THREE.Quaternion().setFromAxisAngle(v.cross(UP).normalize(), angle);
+          main.y -= y;
+          wrist.sub(main).applyQuaternion(q).add(main);
+          t0.premultiply(q);
+        }
+        braceBreak(wrist);
+        shortM = solveArm(upper, fore, hand, wrist, t0);
+      }
+      return { share: part, shortM, late, ...(came ? { from: [cameWrist.x, cameWrist.y, cameWrist.z] as Vec3 } : {}) };
+    }
     if (shares.abs <= 0 && !paced) return null;
     if (paced && came) {
       // Where the wrist was: the pose of the step before the action's first, with what this drawing laid on
@@ -1635,6 +1748,22 @@ export const makeReach = (
   };
 
   const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
+    if (seat === "Vince" && move.seat === seat && move.action === "raise" && clipOf(move.action, move.variant) === "vince.action.raise.3" &&
+        move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll) &&
+        (move.kind === "raise" && move.nth === 0 || atRoll(...move.from)) && (
+          move.kind === "roll_in" && move.thingKind === "roll" && move.nth === 0 && move.of === 1 ||
+          move.kind === "change_out" && move.thingKind === "stack" && move.of === 5 && (move.nth === 3 || move.nth === 4) && move.fromHand ||
+          move.kind === "raise" && move.thingKind === "stack" && move.of === 4 && (move.nth === 0 ? !move.fromHand : move.nth >= 1 && move.nth <= 3 && move.fromHand)
+        )) {
+      const piece = move.kind === "roll_in" ? -1 : move.kind === "change_out" ? move.nth + 1 : move.nth;
+      // A let go is inclusive. The last tick with the roll is therefore
+      // the tick BEFORE the first one with the five stacks in its place.
+      return {
+        touch: move.actionSince + (piece === -1 ? 5 : piece === 0 ? 9 : 6) * k,
+        letGo: move.actionSince + (piece === -1 ? 6 * k - 1 : (piece >= 4 ? 10 : 16) * k),
+        holdAt: tick => fromBreak(Math.floor((tick - move.actionSince) / k), piece).toArray(),
+      };
+    }
     if (move.seat !== seat || !PUSH_KINDS.has(move.kind)) return null;
     const name = clipOf(move.action, move.variant);
     const track = name ? tracks.get(name) : undefined;
@@ -1684,7 +1813,7 @@ export const makeReach = (
   const namer: TouchNamer = (move, _tick, world) => {
     // A stack of his top up: his hand has it on the push's way in (`Brought`).
     if (isTopUp(move)) return nameBrought(move, world);
-    if (!lateOfStart || move.seat !== seat || move.thingKind !== "stack" || !PUSH_KINDS.has(move.kind)) return null;
+    if (!lateOfStart || move.seat !== seat || (move.ownBreak === undefined && (move.thingKind !== "stack" || !PUSH_KINDS.has(move.kind)))) return null;
     const s = world.men?.[seat];
     const lateTicks = s ? lateOfStart(s, move.actionSince) : null;
     const kept = past.get(move.actionSince);
@@ -1777,7 +1906,18 @@ export const makeReach = (
 export const registerReach = (reach: Reach): (() => void) => {
   const offSteps = registerHandSteps(reach.seat, (move) => reach.giver(move) ?? reach.bringer(move));
   const offTouch = registerTouchTick(reach.seat, reach.namer);
+  const places = moneySpots(reach.seat);
+  const offOwn = reach.seat === "Vince" ? registerOwnBreak(reach.seat, "raise",
+    ({ stacks, worth, lying, loose, lyingAt, rollAt }) => {
+      if (stacks !== 4 || worth !== 5 || lying !== 1 || loose !== 1 || lyingAt.length !== 1) return false;
+      const [x, y, z] = lyingAt[0]!;
+      const [a, b] = places.stacks[1]!.at;
+      const [u, v] = places.roll.at;
+      return Math.hypot(x - a, z - b) <= 0.005 && Math.abs(y - TABLE.feltY - REACH.stackM / 2) < 1e-5 &&
+        Math.hypot(rollAt[0] - u, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - v) < 1e-5;
+    }) : null;
   return () => {
+    offOwn?.();
     offSteps();
     offTouch();
   };
