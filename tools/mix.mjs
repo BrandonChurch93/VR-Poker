@@ -86,6 +86,11 @@ export const TURNED_BY = liveLevels?.turnedDownUnderVoice ? "turnedDownUnderVoic
 /** Whether the live player turns a row down while a line sounds. `row` is a row of the sound log. */
 export const turnedDownUnderVoice = (row, bedIds = bedIdsOf()) => (liveLevels?.turnedDownUnderVoice ? liveLevels.turnedDownUnderVoice(row, bedIds) : livePlayer.busOf(row) === "effects");
 /**
+ * How many dB further than the others the live player turns a row down while a line sounds (B8650): the game's
+ * own furtherUnderVoiceDb of src/sound/levels.ts over TUNING.duckFurtherDb; 0 on a tree that has neither.
+ */
+export const furtherUnderVoiceDb = (row, bedIds = bedIdsOf()) => (liveLevels?.furtherUnderVoiceDb && SOUND_TUNING.duckFurtherDb ? liveLevels.furtherUnderVoiceDb(row, bedIds, SOUND_TUNING.duckFurtherDb) : 0);
+/**
  * What renderMix needs for the least fade (the lead's B3613 (3)): the live player's own number, over which the
  * page ends a sound whose key is stopped or taken again and brings a loop in. Never a number of tools/.
  */
@@ -96,7 +101,7 @@ export const leastFadeArgs = () => {
 /** What renderMix needs for the turn: the depth from the config, the ramp from src/sound/tuning.ts, the rows from the game. */
 export const duckFor = (mix, bedIds = bedIdsOf(), off = false) => {
   if (!(SOUND_TUNING.duckSeconds >= 0)) throw new Error("TUNING.duckSeconds of src/sound/tuning.ts is not a number: the mix does not make up a ramp of its own.");
-  return { depthDb: mix.voiceOverRestMinDb, rampSeconds: SOUND_TUNING.duckSeconds, turned: (row) => turnedDownUnderVoice(row, bedIds), off };
+  return { depthDb: mix.voiceOverRestMinDb, rampSeconds: SOUND_TUNING.duckSeconds, turned: (row) => turnedDownUnderVoice(row, bedIds), furtherDb: (row) => furtherUnderVoiceDb(row, bedIds), off };
 };
 
 /**

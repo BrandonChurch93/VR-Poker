@@ -572,10 +572,21 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   // `duck` is the turn under a voice (M35): { depthDb, rampSeconds, turned(row), off }. The rows it names are the
   // plain sounds: they are mixed on a bus of their own, so that one gain can be laid on all of them and on what
   // they send to the room, as the live player's effects bus does. With `off` they are kept apart and not turned.
+  // `duck.furtherDb(row)` (B8650, left out: none) names a plain sound that stands that many dB further down under
+  // a voice than the others (the game's own furtherUnderVoiceDb of src/sound/levels.ts): such rows are laid on a
+  // bus of their own for each number, turned by depthDb plus it over the same spans, and then joined to the plain
+  // sounds, so every measure of "the plain sounds" has them in it. With no voice sounding they are as they were.
+  if (duck && duck.furtherDb !== undefined && typeof duck.furtherDb !== "function") throw new Error("furtherDb of the turn under a voice is a function of a row (furtherUnderVoiceDb of src/sound/levels.ts).");
   if (duck && (typeof duck.turned !== "function" || !(duck.depthDb >= 0) || !(duck.rampSeconds >= 0))) throw new Error("The turn under a voice needs turned(row), depthDb (mix.voiceOverRestMinDb) and rampSeconds (TUNING.duckSeconds of src/sound/tuning.ts).");
   const pair = () => [new Float32Array(length), new Float32Array(length)];
   const bus = { voice: pair(), rest: pair(), plain: duck ? pair() : null };
   const send = { voice: new Float32Array(length), rest: new Float32Array(length), plain: duck ? new Float32Array(length) : null };
+  /** The plain sounds turned further under a voice, by their number of dB: { pair, send, rows }. */
+  const further = new Map();
+  const furtherOf = (db) => {
+    if (!further.has(db)) further.set(db, { pair: pair(), send: new Float32Array(length), rows: 0 });
+    return further.get(db);
+  };
   const lines = [];
   const ownTops = new Map();
   let turnedRows = 0;
@@ -588,6 +599,9 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   // A line said silent is skipped whole, with its own reason: its file is never asked for (it may well be there).
   for (const r of saidSilentRows) skipped.push({ tick: r.tick, id: r.id, kind: r.kind, take: r.take, why: SAID_SILENT });
   const levels = new Map();
+  // B8650: with no voice among the rows nothing is turned, and a row with a further number is laid with the plain
+  // sounds as before: the no-voice mix is the mix it was, sample for sample.
+  const anyVoice = voices.some((v) => classOfRow(v.row, bedIds) === "voice");
   for (const v of voices) {
     const r = v.row;
     // Stopped before the stretch begins: nothing of it is heard, and its file is not asked for.
@@ -618,9 +632,13 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const fadeIn = Math.max(r.loop ? least : edge, r.fadeTicks * perTick);
     const fadeOut = v.endTick !== null ? Math.max(least, v.fadeOutTicks * perTick) : end === length ? Math.max(edge, v.fadeOutTicks * perTick) : edge;
     const turned = duck !== null && cls !== "voice" && duck.turned(r) === true;
-    const out = cls === "voice" ? bus.voice : turned ? bus.plain : bus.rest;
+    const moreDb = turned && !duck.off && duck.furtherDb ? duck.furtherDb(r) : 0;
+    if (!(moreDb >= 0)) throw new Error(`furtherDb of the turn under a voice gave ${moreDb} for ${r.id}: it is 0 or more dB.`);
+    const deep = moreDb > 0 && anyVoice ? furtherOf(moreDb) : null;
+    if (deep) deep.rows++;
+    const out = cls === "voice" ? bus.voice : deep ? deep.pair : turned ? bus.plain : bus.rest;
     // The room: the voices, the placed sounds and everything out of the radio's speaker (kit/12, section 8).
-    const wet = cls === "voice" ? send.voice : turned ? send.plain : cls === "sound" || cls === "radio" || band ? send.rest : null;
+    const wet = cls === "voice" ? send.voice : deep ? deep.send : turned ? send.plain : cls === "sound" || cls === "radio" || band ? send.rest : null;
     if (cls === "voice") lines.push({ tick: r.tick, id: r.id, ...lineSpanOf(v, samples.length / RATE, tickHz), heard: end > 0 });
     // A row out of the speaker is laid down alone first, so that the band can be put on it before its place.
     const n0 = Math.max(0, start);
@@ -683,8 +701,9 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   // The turn under a voice: one gain over time on the plain sounds and on what they send to the room.
   const ducked = duck ? duckOf({ spans: lines, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds }) : null;
   let secondsDown = 0;
-  if (ducked && !duck.off) {
-    const pts = ducked.points;
+  /** One gain over time, by the points of a turn, laid on a pair and its feed; returns the seconds it is under 1. */
+  const turnDown = (pts, chs, feed) => {
+    let down = 0;
     let k = 0;
     for (let n = 0; n < length; n++) {
       const t = n / RATE;
@@ -695,11 +714,24 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
         g = !b || !(b.seconds > a.seconds) ? a.gain : a.gain + ((b.gain - a.gain) * (t - a.seconds)) / (b.seconds - a.seconds);
       }
       if (g === 1) continue;
-      secondsDown += 1 / RATE;
-      bus.plain[0][n] *= g;
-      bus.plain[1][n] *= g;
-      send.plain[n] *= g;
+      down += 1 / RATE;
+      chs[0][n] *= g;
+      chs[1][n] *= g;
+      feed[n] *= g;
     }
+    return down;
+  };
+  if (ducked && !duck.off) secondsDown = turnDown(ducked.points, bus.plain, send.plain);
+  // B8650: the rows turned further, each number by its own turn over the same spans, then joined to the plain sounds.
+  const furtherRows = [];
+  for (const [db, deep] of further) {
+    turnDown(duckOf({ spans: lines, depthDb: duck.depthDb + db, rampSeconds: duck.rampSeconds }).points, deep.pair, deep.send);
+    for (let n = 0; n < length; n++) {
+      bus.plain[0][n] += deep.pair[0][n];
+      bus.plain[1][n] += deep.pair[1][n];
+      send.plain[n] += deep.send[n];
+    }
+    furtherRows.push({ furtherDb: db, depthDb: duck.depthDb + db, rows: deep.rows });
   }
   const names = duck ? ["voice", "rest", "plain"] : ["voice", "rest"];
   if (reverb && mix.roomReverbSeconds > 0 && room) {
@@ -852,7 +884,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       ...(duck ? { voiceOverPlainDb: voiceOverPlainDb === Infinity ? "no plain sound under the voices" : num(voiceOverPlainDb) } : {}),
       voiceBlocks: blocks,
       lines: lineLevels,
-      duck: duck ? { on: !duck.off, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds, rowsTurned: turnedRows, lines: lines.length, stretches: ducked.spans.length, secondsDown: Number(secondsDown.toFixed(3)), instants: "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)" } : null,
+      duck: duck ? { on: !duck.off, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds, rowsTurned: turnedRows, ...(furtherRows.length ? { further: furtherRows } : {}), lines: lines.length, stretches: ducked.spans.length, secondsDown: Number(secondsDown.toFixed(3)), instants: "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)" } : null,
       levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.aboveItsClassDb ? { aboveItsClassDb: v.aboveItsClassDb } : {}), ...(v.band ? { band: v.band, beforeBandLufs: num(v.beforeBandLufs), afterBandAndGainLufs: num(v.fileLufs + v.gainDbExact) } : {}), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),
     },
     played,
