@@ -308,6 +308,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const ownSeen = new Map<number, { key: string; id: string; kind: string; at: Vec3; yaw: number; part: string; hidden: boolean; act: string }[]>();
     const ownGone: { tick: number; id: string; seat: string; marked: boolean; lying: number | null; made: string[]; stamped: string[] }[] = [];
     const rollSpotWas = new Map<string, string>();
+    const ownProps: string[] = [];
     let stackIdsWas = new Set<string>();
     // THE RUN AND ITS TAIL (the lead's B8471: "extending the tail long enough past an in-scope push to judge it"). What
     // is judged is what the game did in the first MOST ticks (or to the game's end). The world is stepped on past that,
@@ -778,6 +779,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       console.log(`AWARDRIDE OWN BREAK IN ITS OWN ${r.id}: ticks a stack out of the roll is drawn in another stack of this break that lay, over the 60 ticks: ${inMate.length}${inMate.length ? `: ${inMate.slice(0, 8).join("; ")}` : ""}`);
       const props = [r, ...out].flatMap((x) => (x.ownTrace ?? []).filter((y) => y.inProp !== "").map((y) => `${x.id} +${y.tick - r.sent} in ${y.inProp}`));
       console.log(`AWARDRIDE OWN BREAK THIRD PROP ${r.id}: ticks the roll or a stack out of it is drawn in another thing on the table that is not of this break, over the 60 ticks from the send: ${props.length}${props.length ? `: ${props.slice(0, 8).join("; ")}` : ""}`);
+      // Asked (softly, with the exchange below) of the things that are no stack; a stack is the wrist's builder's to ask.
+      for (const x of [r, ...out]) for (const y of x.ownTrace ?? []) for (const g of y.inProp === "" ? [] : y.inProp.split("), ")) if (!g.startsWith("stack.")) ownProps.push(`${x.id} +${y.tick - r.sent} in ${g.split(" ")[0]}`);
       const acts: string[] = [];
       for (const y of r.ownTrace ?? []) if (acts.at(-1)?.split(" from +")[0] !== y.act) acts.push(`${y.act} from +${y.tick - r.sent}`);
       console.log(`AWARDRIDE OWN BREAK PUBLIC ${r.id}: what the game says from 2 ticks before the send to the let go: ${said.filter((h) => h.tick >= r.sent - 2 && h.tick <= r.letGo).map((h) => `${h.kind} ${h.tick - r.sent >= 0 ? "+" : ""}${h.tick - r.sent}`).join(", ") || "nothing"}; the action written on the roll "${String(r.ownAct ?? "-")}"; his action as drawn, by its first tick: ${acts.join(", ") || "-"}; where each stack out of it is last read within 60 ticks: ${out.map((x) => { const l = lastOf(x); return l ? `${x.id} ${l.part} +${l.tick - r.sent} ${(dist(l.at, o.lay) * 1000).toFixed(0)} mm off` : `${x.id} -`; }).join("; ")}`);
@@ -819,6 +822,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     {
       const worth = Math.round(config.game.rollValue / config.game.stackValue);
       const rollSize = kindOf("roll").size, stackSize = kindOf("stack").size;
+      for (const x of ownProps) ownFaults.push(`PROP ${x}`);
       const ticks = [...ownSeen.keys()].sort((a, b) => a - b);
       const breaks = [...new Set([...ownPieces.values()].map((o) => `${o.man}|${o.own}`))];
       for (const b of breaks) {
