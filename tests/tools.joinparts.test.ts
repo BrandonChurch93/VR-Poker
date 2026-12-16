@@ -11,6 +11,8 @@ import { JOIN, joinPlanOf, sameMakeFaults, pictureDiff, overlapFaultsOf, soundHo
 // @ts-expect-error plain JavaScript tool
 import { joinParts } from "../tools/joinparts.mjs";
 // @ts-expect-error plain JavaScript helper of the tools
+import { diskFaultOf, needDisk, MEMORY_TREE } from "../tools/lib/cli.mjs";
+// @ts-expect-error plain JavaScript helper of the tools
 import { RATE } from "../tools/lib/mixer.mjs";
 
 describe("the plan of a join", () => {
@@ -108,4 +110,47 @@ describe("the join of made parts", () => {
     const r = joinParts({ parts: [a, b], cuts: [0, 30], frames: 60, out: join(dir, "none.mp4"), work: join(dir, "w3") });
     expect(r.faults).toEqual([`part 1 runs 0 frames into part 2, where at least ${JOIN.minOverlap} are compared before they are dropped`]);
   }, 60_000);
+});
+
+describe("the room left for a capture, with a tree in memory (B8451)", () => {
+  it("a tree on a disk is measured on its own disk, whatever is named", () => {
+    expect(diskFaultOf({ floorGb: 5, treeFreeGb: 5.2 })).toBeNull();
+    expect(diskFaultOf({ floorGb: 5, treeFreeGb: 4.9 })).toBe("Only 4.9 GB of disk is free; work.freeDiskGb asks for 5.");
+    expect(diskFaultOf({ floorGb: 5, treeFreeGb: 4.9, treeInMemory: false, floorAt: "/", floorAtFreeGb: 50 })).toBe("Only 4.9 GB of disk is free; work.freeDiskGb asks for 5.");
+  });
+
+  it("a tree in memory with no disk named is refused under the same floor", () => {
+    expect(diskFaultOf({ floorGb: 5, treeFreeGb: 3.9, treeInMemory: true })).toBe("Only 3.9 GB of disk is free; work.freeDiskGb asks for 5.");
+  });
+
+  it("a tree in memory keeps the named disk's floor unchanged, and the stop rule of the memory it stands in", () => {
+    const at = { floorGb: 5, treeInMemory: true, floorAt: "/" };
+    expect(diskFaultOf({ ...at, treeFreeGb: 3.9, floorAtFreeGb: 5.11, memAvailableMb: 6000 })).toBeNull();
+    expect(diskFaultOf({ ...at, treeFreeGb: 3.9, floorAtFreeGb: 4.99, memAvailableMb: 6000 })).toBe("Only 5.0 GB is free on the disk of /; work.freeDiskGb asks for 5.");
+    expect(diskFaultOf({ ...at, treeFreeGb: 0.9, floorAtFreeGb: 5.11, memAvailableMb: 6000 })).toBe(`The tree stands in memory with 922 MB free there; a run stops under ${MEMORY_TREE.stopMb} MB.`);
+    expect(diskFaultOf({ ...at, treeFreeGb: 3.9, floorAtFreeGb: 5.11, memAvailableMb: 800 })).toBe(`800 MB of memory is free; a run stops under ${MEMORY_TREE.stopMb} MB.`);
+  });
+
+  it("on this machine's disk the named folder changes nothing", () => {
+    const before = process.env[MEMORY_TREE.env];
+    let plain: unknown;
+    let named: unknown;
+    const read = () => {
+      try {
+        return Math.round(needDisk({ work: { freeDiskGb: 0 } }) * 8);
+      } catch (e) {
+        return String(e);
+      }
+    };
+    try {
+      delete process.env[MEMORY_TREE.env];
+      plain = read();
+      process.env[MEMORY_TREE.env] = "/dev/shm";
+      named = read();
+    } finally {
+      if (before === undefined) delete process.env[MEMORY_TREE.env];
+      else process.env[MEMORY_TREE.env] = before;
+    }
+    expect(named).toBe(plain);
+  });
 });
