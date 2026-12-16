@@ -86,7 +86,7 @@ await main(import.meta.url, "controls", USAGE, async (argv) => {
         stage: w.game.view ? w.game.view.stage : null,
         holds: [w.hands.left.holds, w.hands.right.holds],
         things: list.filter((t) => t.kind !== "card").map((t) => ({ id: t.id, kind: t.kind, p: t.p.map((x) => Math.round(x * 1000) / 1000) })),
-        ui: { helpOpen: w.ui.helpOpen, handName: w.ui.handName },
+        ui: { helpOpen: w.ui.helpOpen, handName: w.ui.handName, watchUp: w.ui.watchUp },
         head: w.hands.head.q.map((x) => Math.round(x * 1000) / 1000),
         headAt: w.hands.head.p.map((x) => Math.round(x * 1000) / 1000),
         room: { lampOn: w.room.lamp ? w.room.lamp.on : null },

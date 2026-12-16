@@ -192,8 +192,18 @@ export const ACTS = [
       const open = await hand.step(hand.ticksOf(1));
       await hand.key("KeyH");
       const shut = await hand.step(hand.ticksOf(1));
+      // A press is taken only by a right hand at rest (src/hands/sources/mouse.ts): where the H one second after the
+      // first did not close the help, the hand is given four seconds to come away and H is pressed once more.
+      let later = null;
+      if (shut.ui.helpOpen !== false) {
+        await hand.step(hand.ticksOf(4));
+        await hand.key("KeyH");
+        later = await hand.step(hand.ticksOf(1.5));
+      }
+      await hand.step(hand.ticksOf(4));
       await hand.key("KeyW");
-      return { helpOpened: open.ui.helpOpen === true, helpClosed: shut.ui.helpOpen === false };
+      const down = await hand.step(hand.ticksOf(1.5));
+      return { helpOpened: open.ui.helpOpen === true, helpClosed: shut.ui.helpOpen === false, helpClosedByAnHFiveSecondsLater: later ? later.ui.helpOpen === false : null, watchUpAtTheEnd: down.ui.watchUp === true };
     },
   },
   {
@@ -225,7 +235,7 @@ export const linesOf = (row) => {
   const took = row.stopped
     ? `stopped: ${row.stopped}`
     : row.thing === undefined
-      ? Object.entries(row).filter(([k]) => ["helpOpened", "helpClosed", "turned"].includes(k)).map(([k, v]) => `${k} ${v}`).join(", ")
+      ? Object.entries(row).filter(([k]) => ["helpOpened", "helpClosed", "helpClosedByAnHFiveSecondsLater", "watchUpAtTheEnd", "turned"].includes(k)).map(([k, v]) => `${k} ${v}`).join(", ")
       : row.took
         ? `the hand took ${row.thing}${typeof row.roseM === "number" ? `, it rose ${row.roseM.toFixed(3)} m` : ""}`
         : `a press on ${row.thing} did not take it${row.why ? ` (${row.why})` : ""}`;

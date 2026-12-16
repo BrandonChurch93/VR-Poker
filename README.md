@@ -41,12 +41,12 @@ At a desktop, the mouse hands:
 | Mouse or key | What it does |
 | --- | --- |
 | Move the mouse | The hand goes to what the mouse points to. |
-| Press on a thing | The hand takes it. Keep the button down to carry it over the table. |
+| Press on a thing | The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). |
 | Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. |
 | Wheel | Lifts and lowers what the hand holds. |
 | Shift and wheel | Turns what the hand holds: face down, facing you, facing the men, face up. |
 | Drag on empty space | Looks around from the seat. |
-| Tab or Q | Switches hands. A hand that holds something keeps holding it. |
+| Tab or Q | Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. |
 | Space or K | Knocks on the felt with a free hand: check, or keep all five. |
 | F | Turns what the hand holds, as Shift and wheel does. |
 | Up arrow | Lifts what the hand holds, as the wheel does. |
@@ -58,6 +58,19 @@ At a desktop, the mouse hands:
 | Hold R | With the help open: Set my seat again. Hold for a second. |
 | Hold L | With the help open: Leave the table. Hold for a second. |
 <!-- keys:end -->
+
+A first hand at a desktop, by the mouse hands alone. None of the keys beside the hands is used. Each step names what tells a new player to do it: Sal's own lines of the first night (`E2.01` to `E2.04` in `script/lines.json`), the help card on the watch and the table above.
+
+1. Sit down. Sal asks for the ante (`E2.01`: "See the line on the felt? Push one stack past it."): press on one of your stacks, keep the button down, carry it past the line of stitches, let go.
+2. Press on your five cards: they come up as a fan. `F` turns the faces to you.
+3. Your turn before the draw (`E2.02`: "Knock on the table to check. Push a stack past the line to bet."): `Space` knocks, which checks. A stack carried past the line bets. Later (`E2.03`: "One stack to call, two to raise. Or toss your cards in to fold."): stacks past the line call or raise; the cards let go past the line fold.
+4. The draw (`E2.04`: "Pinch the cards you don't want and slide 'em to me, up to three. Love 'em all, keep 'em all."): `Space` keeps all five. To give cards up: take the fan, press `Tab`, and with the other hand press on a card of the fan, carry it past the line and let go; once for each card, three at most. Then `Tab` back, a press, and let go over your side of the felt to lay the fan down.
+5. The show (Sal: "Show 'em."; the help card: "Show: lay cards up"): `F` until the faces are up, then let the cards go on the felt.
+6. To leave (the help card: "Leave the table", "Hold for a second"): `W` brings the watch up, `H` opens the help, hold `L` for a second.
+
+What no man and no card at the table says, so a new player has it only from the page's "How to play": that a knock keeps all five at the draw (the help card says "Draw: up to 3 to Sal"), how a mouse hand takes one card out of the fan (`Tab`), and the keys of the watch (`W`, `H`, hold `L`).
+
+At 1280 x 720 the felt nearest you (nearer than about 0.42 m from the table's middle, your own row at the picture's lower edge) is under the picture: drag on empty space to look down before you point there. A press outside the picture is no input.
 
 Keys beside the hands, for now (the page's own note says "For now"): `A` ante or call, `B` bet or raise, `1` to `5` mark cards, `D` draw the marked cards (with none marked: knock), `S` show, `Y` stake the keys. The backquote key shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
 
@@ -102,6 +115,10 @@ npm run compare -- --frame FRAME.png --key V1
 npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
 node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
+node tools/visitor.mjs --seed 1987 --hand 1 --moves swap   # the same visit with other moves of kit/02 (two-at-ante, early, short, raise, swap, fold): what the game said to each, and the lines that taught it
+node tools/refusal.mjs                # a browser that refuses the headset session (a stand-in navigator.xr): the seated page's one sentence, no link, the night by mouse hands; a real headset's refusal is NOT MEASURED
+node tools/returning.mjs              # the second visit: what the page keeps in the browser's storage and how Sal greets by it, seven states of the storage
+node tools/lib/keys-table.mjs --check # the mouse hands' table above against src/hands/mouse-keys.json; --write makes it again
 node tools/controls.mjs               # the player's other doings by real pointer and keys (glass, bottle, dice, lighter, watch, a look away): what the hand took, what the table and the game heard
 node tools/nightsheet.mjs --seed 1987 # sheets of frames from one whole scripted night, a frame a minute of the game's time
 node tools/fit.mjs --from CLIP.mp4    # a copy of a clip under repo.maxFileMb (50 MB): the picture encoded again, every frame and the sound kept
@@ -147,6 +164,15 @@ Besides the kit's nine, the page reads `mode` (`?mode=capture`, also `live` and 
 - Built on three.js and Meta's Immersive Web SDK (`@iwsdk/core`); the headset emulator of the tests is Meta's Immersive Web Emulation Runtime (`iwer`). Versions: `package.json`.
 
 ## What is MEASURED and what is UNKNOWN
+
+MEASURED on throwaway merges of the stage with the hands' and the lead's gameplay branches (never pushed; the builds were served from this machine, not the live address), a headless Chrome at 1280 x 720 drawing in software, real mouse and key events, Dec 15, 2026. Records: `tools/lib/gate-runs/0b23c81f2/` and `tools/lib/gate-runs/5a696d0aa/`.
+
+- `node tools/visitor.mjs --seed 1987 --hand 1 --moves swap` on 0b23c81f2: exit 0 in 13 min 30 s, 0 page errors. From the first view: "Sit down" by a real click, ante by one stack, check by Space, two cards given up (the game: cards_swapped 2), the fan laid again 20 ticks after the button's up, call by two stacks, show, the showdown won, hand 2 begun, the help by W and H, leaving by L held. Keys: Space, F, Tab, W, H, L; none of the keys beside the hands. Every button down was on the picture (`canvas#view`), read before it was pressed.
+- `node tools/controls.mjs --only watch` on 0b23c81f2: exit 0. H opens the help; an H one second later does not close it, an H five seconds after that does (the press is taken only by a hand at rest).
+- `node tools/controls.mjs --only lean-bottle,watch` on 5a696d0aa: exit 0. A press on the whiskey bottle from the seat took nothing; with E held the player leaned 0.23 m and the press took it; F brought it 0.23 m from the head, T held tipped it (the table said spill), the game heard `thing_done drink.bottle`.
+- `node tools/refusal.mjs` on 5a696d0aa: exit 0. A stand-in `navigator.xr` refused `immersive-vr` with NotAllowedError: the visitor is seated, the page says "The headset session did not start; the game plays on the page.", shows no link and no button, and a real press took his glass. A real headset's refusal is NOT MEASURED.
+- `node tools/returning.mjs` on 5a696d0aa: exit 1. The seven states of the storage each read as kit/11 section 5 says (first night E1.m01, a second night E3.m01, after going bust B12.m06; a broken, another version's or a refused storage: a first night), 0 page errors. The written half (a night played to its end, then the page opened again) is NOT MEASURED: the tool's own wait ran out.
+- `node tools/visitor.mjs --seed 1987 --hand 2 --moves two-at-ante,early,short,raise,swap,fold` on 5a696d0aa: exit 1 by the tool's own fault (it pressed under the picture; mended since). Before that, four moves as kit/02 says: two stacks at the ante count as one, a knock out of turn is refused, one stack is a bet, two cards are swapped. `short` and `fold` were NOT RUN.
 
 MEASURED on the joined top 08d54891 (this branch's merge of it, 73a18e351, and the commits on it up to ee91b2026, which change what the page reports and no rule of the game), in a headless browser that draws in software, on Dec 15, 2026. Records: `tools/lib/gate-runs/08d54891/`.
 
