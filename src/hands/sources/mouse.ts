@@ -287,6 +287,19 @@ export const STRUCK_KINDS: readonly string[] = ["quarters"];
  */
 export const ROLL_OUT = { speed: 1.0 } as const;
 export const ROLLED_KINDS: readonly string[] = ["die"];
+/**
+ * A QUARTER OR A PEANUT DROPPED INTO A GLASS (kit/13-SHOP.md, section 5: "Loose quarters: flick them, drop them in
+ * glasses"; kit/02-SUBJECT.md, C6). The table takes a free quarter or peanut that comes down inside the mouth of a
+ * glass that stands open (src/scenes/table/peanut.ts, IN A GLASS). MEASURED before this, mouse and keys only: a
+ * quarter carried with the pointer on his own glass and let go was laid by the table's way on the felt 12 mm from
+ * the glass's axis, and no glass counted it. So: one of these carried, the pointer on a standing glass in no hand,
+ * the button's up: the hand lifts it beside the glass until it is clear of the rim, carries it across until its
+ * middle is over the middle of the rim, `overM` clear, and lets it go at rest with no place named. It falls by the
+ * table's own rule and the glass takes it or does not. Every place of the way is within the arm; a glass the arm
+ * does not reach so, the button's up lays the thing as before.
+ */
+export const DROP_IN = { overM: 0.012, uprightCos: 0.95 } as const;
+export const DROPPED_KINDS: readonly string[] = ["quarter", "peanut"];
 export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter", "glass"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
@@ -2035,6 +2048,44 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     play(h, [{ to: back, ticks: Math.max(ticks(0.2), reachTicks(h.p, back.p)), ease: "both" }, { ticks: ticks(0.05), throws: tidy3(scale(u, ROLL_OUT.speed / hz)) }]);
     return true;
   };
+  /** A quarter or a peanut dropped into the glass the pointer is on (DROP_IN): true where the hand has begun. */
+  const droppedIn = (world: Readonly<World>, side: HandSide, h: Hand): boolean => {
+    if (h.mode !== "carry" || h.line.length > 0 || h.stroke || h.sendTo) return false;
+    const shape = held(world, h);
+    if (!shape || !DROPPED_KINDS.includes(shape.kind)) return false;
+    // the pointer anywhere on the glass's own outline: its line within the glass's radius of its axis between its
+    // foot and its rim (the mouth too, which the press's rule, the line within the radius of the middle, misses
+    // from the seat: MEASURED 41 mm off his own glass's middle with the pointer on the middle of its rim)
+    const d = ray();
+    const on = (it: ThingShape): number => {
+      const axis = rot(it.q, [0, 1, 0]);
+      for (const k of [1, 0.5, 0, -0.5, -1]) {
+        const to = sub(add(it.p, scale(axis, k * it.halfHeight)), headAt);
+        const t = dot(to, d);
+        if (t > 0 && len(sub(to, scale(d, t))) <= it.radius) return t;
+      }
+      return -1;
+    };
+    const glass = everything(world)
+      .filter((it) => it.kind === "glass" && it.where === "table" && world.hands.left.holds !== it.id && world.hands.right.holds !== it.id && rot(it.q, [0, 1, 0])[1] >= DROP_IN.uprightCos && on(it) > 0)
+      .sort((a, b) => on(a) - on(b) || (a.id < b.id ? -1 : 1))[0];
+    if (!glass) return false;
+    const rim = add(glass.p, rot(glass.q, [0, glass.halfHeight, 0]));
+    // where the thing's middle is from the wrist, as the hand has it now: kept all the way
+    const inHand = sub(shape.p, h.p);
+    const over = sub([rim[0], rim[1] + DROP_IN.overM + Math.max(shape.halfHeight, shape.radius), rim[2]], inHand);
+    const up: Vec3 = [h.p[0], Math.max(h.p[1], over[1]), h.p[2]];
+    const S = shoulderNow(side, c);
+    if (dist(over, S) > ARM_FULL_M - 1e-6 || dist(up, S) > ARM_FULL_M - 1e-6) return false;
+    const pose = (at: Vec3): HandPose => ({ p: tidy3(at), q: h.q, pinch: h.pinch, curl: h.curl });
+    h.mode = "reach";
+    play(h, [
+      { to: pose(up), ticks: reachTicks(h.p, up), ease: "both" },
+      { to: pose(over), ticks: reachTicks(up, over), ease: "both" },
+      { ticks: ticks(0.1), throws: [0, 0, 0] },
+    ]);
+    return true;
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
@@ -2047,6 +2098,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       play(h, [{ to: thrown.back, ticks: Math.max(ticks(0.2), reachTicks(h.p, thrown.back.p)), ease: "both" }, { ticks: ticks(0.05), throws: thrown.step }]);
       return;
     }
+    if (droppedIn(world, side, h)) return;
     // ON A TABLE WHOSE LET-GO TAKES THE PLACE THE HAND NAMES (the lead's B1950, 1: "the hand names the pointer's
     // place bare and makes no freePlace call; the table's let-go finds the free place"): a thing that goes by the
     // stroke, held where the pose at the pointer's own place is past the bound, is sent to the pointer's place as

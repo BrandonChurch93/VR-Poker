@@ -56,13 +56,21 @@ it("does not lose an early Play press to a silent row or let an old response rep
     expect(await status.textContent()).toContain("silent false, timing from checked");
     expect(Number(await time.getAttribute("max"))).toBeCloseTo(235 / 60, 4);
     expect(await play.isEnabled()).toBe(true);
+    // Resolve the viewer once outside the poll. A Promise is truthy even
+    // when it will resolve to false, and must not satisfy waitForFunction.
+    const viewer = await page.evaluateHandle(() => (window as unknown as FacePage).vrPoker.viewer());
     await play.click();
-    await page.waitForFunction(async () => {
+    const running = await page.waitForFunction(v => {
       const win = window as unknown as FacePage;
       const sound = win.observedVoices.at(-1);
-      const face = (await win.vrPoker.viewer()).face();
-      return sound && !sound.paused && sound.currentTime > 0 && face?.line.state === "playing" && face.line.frame > 0;
-    }, null, { timeout: 60_000 });
+      const line = v.face()?.line;
+      if (!sound || sound.paused || !(sound.currentTime > 0) ||
+          line?.id !== "C6.21" || line.state !== "playing" || !(line.frame > 0)) return false;
+      return { active: win.observedVoices.filter(a => !a.paused).length, row: line.id };
+    }, viewer, { timeout: 60_000 });
+    expect(await running.jsonValue()).toEqual({ active: 1, row: "C6.21" });
+    await running.dispose();
+    await viewer.dispose();
     await page.locator("#faces button", { hasText: "Stop" }).click();
     expect(await page.evaluate(() => (window as unknown as FacePage).observedVoices.every(v => v.paused))).toBe(true);
 

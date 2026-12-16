@@ -243,6 +243,7 @@ describe("the page, by keyboard only", () => {
     expect(controls["Open a beer"]).toMatch(/open case.*opener.*cap pops/);
     expect(controls["Light a cigar"]).toMatch(/cutter.*press T.*lighter.*press F/);
     expect(controls["Crack the roll of quarters"]).toMatch(/padded rail.*press T/);
+    expect(controls["Drop a quarter or peanut into a glass"]).toMatch(/loose quarter.*peanut.*upright glass within reach.*release the mouse button.*No T/);
     expect(await page.evaluate(() => document.querySelector("#how-to")!.getAttribute("aria-labelledby") && document.getElementById(document.querySelector("#how-to")!.getAttribute("aria-labelledby")!)!.textContent)).toBe(copy.howTo.title);
     // Tab stays inside the open card.
     await press(page, "Tab", "Tab");

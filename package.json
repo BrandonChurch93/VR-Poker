@@ -9,6 +9,7 @@
   },
   "scripts": {
     "emulator:hands": "node tools/emulator/hands-play.mjs",
+    "hands": "tsx tools/lib/gate-hands.ts",
     "prepare": "git config core.hooksPath tools/hooks 2>/dev/null || true",
     "build": "node tools/build.mjs",
     "build:embedded": "node tools/build.mjs --embedded",

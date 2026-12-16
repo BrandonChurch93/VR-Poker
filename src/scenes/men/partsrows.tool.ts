@@ -3,6 +3,10 @@
 // merge the whole-night logs with drawnnight.tool.ts on the same revision.
 //   npx tsx src/scenes/men/partsrows.tool.ts --commit <full hash> --at <MT> \
 //     --reports sal.json,words.json,actors.json [--write]
+// For just one live move on its tested revision, omit the whole-night merge:
+//   npx tsx src/scenes/men/partsrows.tool.ts --commit <full hash> --at <MT> \
+//     --part sal.action.swap-cards --reports men.salswap.json,table.handsteps.json [--write]
+// Or use --part sal.act.B5.01 --reports men.storyphysical.json,men.salslideback.json.
 // Follow --write with node parts/make-parts.mjs, npm run parts:made and npm run parts.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -12,7 +16,7 @@ import { pathToFileURL } from "node:url";
 // @ts-expect-error The register's checks are JavaScript shared with the command-line gate.
 import { checkPart, flagsIn, unreadFlagsIn } from "../../../tools/parts.mjs";
 import { checkReading, MEN, readNightProof } from "./nightproof.tool";
-import { passedCases, responseProofs, salProofs, tiers, vinceVoices, voiceProof, type Evidence } from "./actionproof.tool";
+import { liveSalProof, passedCases, responseProofs, salProofs, tiers, vinceVoices, voiceProof, type Evidence } from "./actionproof.tool";
 
 type Read = (file: string) => Buffer;
 type Flag = { id: string; file: string; line: number };
@@ -157,19 +161,34 @@ export function advance(text: string, evidence: ReadonlyMap<string, Evidence>, a
   return { text: lines.join("\n"), added };
 }
 
+export function livePartArg(args: string[]): string | null {
+  const flags = args.filter(arg => arg === "--part" || arg.startsWith("--part="));
+  if (!flags.length) return null;
+  requireProof(flags.length === 1 && flags[0] === "--part", "give --part <id> once");
+  const part = args[args.indexOf("--part") + 1];
+  requireProof(part === "sal.action.swap-cards" || part === "sal.act.B5.01", "missing or unsupported --part id");
+  return part;
+}
+
 function main() {
   const arg = (name: string) => {
     const i = process.argv.indexOf("--" + name);
     return i < 0 ? "" : process.argv[i + 1] ?? "";
   };
   const at = arg("at"), commit = arg("commit"), register = "parts/PARTS.json";
+  const part = livePartArg(process.argv.slice(2));
   checkReading(commit, at);
   const from = atRevision(commit);
   const reports = arg("reports").split(",").filter(Boolean).map(file => JSON.parse(read(file).toString()));
   const passed = passedCases(reports);
-  const nights = readNightProof(JSON.parse(read("src/scenes/men/drawnnight.rows.json").toString()), commit);
-  const evidence = new Map([...responseProofs(passed), ...salProofs(passed, nights)]);
-  for (const id of vinceVoices) evidence.set("vince.performance." + id, voiceProof(id, passed, from));
+  let evidence: Map<string, Evidence>;
+  if (part !== null) {
+    evidence = new Map([[part, liveSalProof(part, passed)]]);
+  } else {
+    const nights = readNightProof(JSON.parse(read("src/scenes/men/drawnnight.rows.json").toString()), commit);
+    evidence = new Map([...responseProofs(passed), ...salProofs(passed, nights)]);
+    for (const id of vinceVoices) evidence.set("vince.performance." + id, voiceProof(id, passed, from));
+  }
   const actors = Object.fromEntries(MEN.map(man => [man.toLowerCase(), loadActor(man, from)]));
   const result = advance(read(register).toString(), evidence, at, commit, actors, allFlags(), from);
   console.log(JSON.stringify({ checked: evidence.size, added: result.added.length, ids: result.added }));

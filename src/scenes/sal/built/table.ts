@@ -119,6 +119,7 @@ export const gameRows = (input: TableInput): GameRow[] => {
     const action = ACT_OF_LINE[line];
     const name = `${id}.1`;
     if (line === "H2.02" || line === "H2.03") rows.push(take(`act ${line}`, `the ${line === "H2.02" ? "first" : "second"} fine: "${TAKE_ACTION}" is the act, not a second reach when the line is said`));
+    else if (line === "B5.01") rows.push({ id: `act ${line}`, kind: "PLAYS", name: null, why: 'the overbet starts "slide stacks back" (slideback.ts, handsteps.ts, table/money.ts). The extra rides his right hand back to the player; this is not a fine. No second reach or act clip starts with the line.' });
     else if (action && names.has(name)) rows.push({ id: `act ${line}`, kind: "PLAYS", name, why: `parts.ts, ACTS: the line starts "${action}" when he is free; that action then plays the act's own performance` });
     else if (action) rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: `parts.ts, ACTS, starts "${action}", and the file holds no ${name}` });
     else rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: "the puppet starts no action for this line (parts.ts, ACTS, does not name it)" });
