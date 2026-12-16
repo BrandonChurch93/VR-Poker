@@ -938,7 +938,7 @@ export const createStage = (o: StageOptions) => {
       if (!mouse || !night || headset) return false;
       // A key released (also on blur) cancels an existing hold on the first
       // restored tick. Mouse up can lay down or throw a thing, so keep it blocked.
-      if (contextHold.lost() && !(event.type === "key" && !event.down)) return false;
+      if (contextHold.lost() && event.type !== "cancel" && !(event.type === "key" && !event.down)) return false;
       mouse.push(night.engine.world.tick, event);
       return true;
     },

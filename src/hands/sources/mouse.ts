@@ -33,6 +33,8 @@ export type MouseEvent =
   | { type: "move"; x: number; y: number }
   | { type: "down" }
   | { type: "up" }
+  /** Pointer lost, not released: no throw, lay-down or play. */
+  | { type: "cancel" }
   | { type: "wheel"; dy: number; shift?: boolean }
   /** `focused`: a control of the page (a button, a link, a field) has the keyboard's focus; the key is the page's then. */
   | { type: "key"; code: string; down: boolean; focused?: boolean };
@@ -57,6 +59,8 @@ interface Phase {
   nut?: boolean;
   /** Once this phase is over the hand takes the cigar the table made beside the box (CIGAR_OUT). */
   cigar?: boolean;
+  /** Last phase of a finger tap on the house card. */
+  tap?: boolean;
   /** Once this phase is over the hand throws what it holds: a stroke of this step a tick (THROW). */
   throws?: Vec3;
 }
@@ -1570,7 +1574,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: off, ticks: Math.max(ticks(TAP.toS), reachTicks(h.p, off.p)), lift: 0.02 },
       { to: tapPose(side, spot.point, spot.normal, -TAP.inM), ticks: ticks(TAP.pressS) },
       { ticks: ticks(TAP.holdS) },
-      { to: off, ticks: ticks(TAP.backS), then: "free" as Mode },
+      { to: off, ticks: ticks(TAP.backS), then: "free" as Mode, tap: true },
     ]);
   };
   /**
@@ -2271,6 +2275,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     ];
   };
 
+  const latch = (h: Hand) => {
+    h.stay = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+    h.mode = "latched";
+  };
   const take = (world: Readonly<World>, event: MouseEvent) => {
     const side = s.active;
     const h = s[side];
@@ -2386,6 +2394,27 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.active = by;
         grab(world, by, shape, true);
       }
+    } else if (event.type === "cancel") {
+      if (!s.button) return;
+      s.button = false;
+      s.looking = false;
+      // Like switching hands, but keep this hand active. Do not start a
+      // release stroke, or interrupt a release the player already made.
+      if (h.mode === "carry" && !h.stroke && !h.sendTo) {
+        latch(h);
+        // A latched wrist would otherwise keep pouring after the tip key
+        // was let go. Stand the vessel back up where it is, not at the aim.
+        const vessel = h.tip > 0 ? held(world, h) : null;
+        h.tipping = false;
+        if (vessel && !vessel.flat) h.stay = carryPose(side, c, vessel, vessel.p);
+      } else if (h.mode === "reach" && !h.upWaiting && (h.calls || h.line.some((p) => p.then === "carry" || p.tap || p.cigar))) {
+        play(h, []);
+        if (h.nut || h.calls) h.holds = world.hands[side].holds;
+        h.calls = null;
+        h.nut = false;
+        if (h.holds !== null) latch(h);
+        else h.mode = "free";
+      }
     } else if (event.type === "up") {
       s.button = false;
       s.looking = false;
@@ -2425,10 +2454,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (what === "watch" || what === "seat" || what === "leave") s.helpWaits = false;
       if (what === "switch") {
         if (s.watchUp) return; // the left hand is showing the watch
-        if (h.holds !== null && h.line.length === 0) {
-          h.stay = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
-          h.mode = "latched";
-        }
+        if (h.holds !== null && h.line.length === 0) latch(h);
         s.active = other(side);
         s.lent = null; // his own choice of hand stands
       } else if (what === "knock") {

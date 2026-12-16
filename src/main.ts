@@ -235,11 +235,20 @@ const makeStage = (): Api => {
       });
       // The page loses the keyboard with a key down (another window, another tab): no keyup comes, so every held key
       // of the mouse hands is let go here (a held lean sits back, a held tip rights itself).
+      let pointer: number | null = null;
+      // An up is a play (it can bet or fold). Losing the pointer is not.
+      const cancelPointer = () => {
+        if (pointer === null) return;
+        pointer = null;
+        api.mouse({ type: "cancel" });
+      };
       const letGoAll = () => {
         for (const code of held) api.mouse({ type: "key", code, down: false });
         held.clear();
+        cancelPointer();
       };
       window.addEventListener("blur", letGoAll);
+      window.addEventListener("pagehide", letGoAll);
       document.addEventListener("visibilitychange", () => void (document.hidden && letGoAll()));
       if (mode === "live") {
         // The mouse hands: the pointer over the picture, -1 to 1 across and -1 (bottom) to 1 (top).
@@ -247,23 +256,32 @@ const makeStage = (): Api => {
           const box = canvas.getBoundingClientRect();
           if (box.width > 0 && box.height > 0) api.mouse({ type: "move", x: ((e.clientX - box.left) / box.width) * 2 - 1, y: 1 - ((e.clientY - box.top) / box.height) * 2 });
         };
-        let down = false;
-        canvas.addEventListener("pointermove", (e) => void (api.seated() && point(e)));
+        canvas.addEventListener("webglcontextlost", cancelPointer);
+        canvas.addEventListener("pointermove", (e) => {
+          if (pointer !== null && pointer !== e.pointerId) return;
+          if (!(e.buttons & 1)) cancelPointer();
+          if (api.seated()) point(e);
+        });
         canvas.addEventListener("pointerdown", (e) => {
-          if (e.button !== 0 || !api.seated()) return;
+          if (e.button !== 0 || !api.seated() || (pointer !== null && pointer !== e.pointerId)) return;
+          cancelPointer();
           e.preventDefault();
           canvas.setPointerCapture?.(e.pointerId);
           point(e);
-          down = api.mouse({ type: "down" });
+          if (api.mouse({ type: "down" })) pointer = e.pointerId;
         });
-        const up = (e: PointerEvent) => {
-          if (!down) return;
-          down = false;
+        canvas.addEventListener("pointerup", (e) => {
+          if (e.pointerId !== pointer) return;
+          if (!api.seated()) return cancelPointer();
+          pointer = null;
           point(e);
           api.mouse({ type: "up" });
+        });
+        const interrupted = (e: PointerEvent) => {
+          if (e.pointerId === pointer) cancelPointer();
         };
-        canvas.addEventListener("pointerup", up);
-        canvas.addEventListener("pointercancel", up);
+        canvas.addEventListener("pointercancel", interrupted);
+        canvas.addEventListener("lostpointercapture", interrupted);
         canvas.addEventListener(
           "wheel",
           (e) => {

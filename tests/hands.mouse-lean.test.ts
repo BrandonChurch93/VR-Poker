@@ -97,6 +97,25 @@ const night = () => {
 };
 
 describe("the mouse's lean", () => {
+  it("losing the pointer and the lean and tip keys keeps the bottle but stops the pour", () => {
+    const n = night();
+    n.pressOn("whiskey_bottle", "right", true);
+    n.run(hz);
+    expect(n.world.hands.right.holds).toBe("whiskey_bottle");
+    n.key("tip", true);
+    n.run(hz);
+    const upright = () => rot(n.thing("whiskey_bottle").q, [0, 1, 0])[1];
+    expect(upright()).toBeLessThan(0.9);
+    n.key("lean", false);
+    n.key("tip", false);
+    n.mouse.push(n.world.tick, { type: "cancel" });
+    n.mouse.push(n.world.tick, { type: "move", x: -0.9, y: 0.1 });
+    n.run(2 * hz);
+    expect(Math.hypot(...n.leanNow())).toBeLessThan(1e-9);
+    expect(n.world.hands.right.holds).toBe("whiskey_bottle");
+    expect(upright()).toBeGreaterThan(0.999);
+  });
+
   it("the whiskey bottle stands past the arm: pressed from the seat it is not taken; with E held he leans to it, takes it within the arm of the leaned shoulder, and sits back with it in his hand", () => {
     const seat = night();
     const far = dist(seat.thing("whiskey_bottle").p, shoulderOf("right", config));
