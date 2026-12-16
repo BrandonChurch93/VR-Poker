@@ -11,6 +11,7 @@ import { salSipGlassRow } from "../../table/glass";
 import { kindOf } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
 import { START_FILL } from "../../table/setup";
+import { sipStepFill } from "./sipfill";
 import type { Clip } from "./man";
 import { SALS_PLACE } from "./moneyway";
 
@@ -456,6 +457,7 @@ export const makeSipRig = (
   head: Head,
   clips: ReadonlyMap<string, Clip>,
   poseClip: (name: string, step: number) => void,
+  k: number,
 ): SipRig => {
   const upper = root.getObjectByName("upper_arm_L") ?? null;
   const fore = root.getObjectByName("forearm_L") ?? null;
@@ -796,9 +798,6 @@ export const makeSipRig = (
     out.set(0, own.rest[1] - 0.004, own.rest[2] + 0.025).applyMatrix4(own.home.matrixWorld);
   };
 
-  /** The glass's fill as read for the step of the sip being drawn (see `apply`). */
-  let fillRead: { name: string; step: number; fill: number } | null = null;
-
   return {
     apply(world, now, quietShapes) {
       if (now.as !== "PLAYS" || !upper || !fore || !hand) return false;
@@ -811,14 +810,7 @@ export const makeSipRig = (
       // Read glass.Sal rest pose and fill from world.things.
       const glass = world.things?.list?.find((t) => t && t.id === "glass.Sal");
       if (!glass || glass.where !== "table" || glass.data.on !== "felt") return false;
-      const rawFill = Number(glass.data?.fill);
-      const fill = Number.isFinite(rawFill) ? rawFill : START_FILL.glass;
-      // The fill is read once for a step of the sip, on the first tick the step is drawn: the world lowers it
-      // one tick after his whole step (MEASURED night.first seed 2: data.fill changes on tick 5005, "sip" since
-      // 4888, his body's step on 5004; his left hold went 2.21 mm on that one tick, tests/scene.sal.body-wholestep).
-      // His tilt answers the new fill on his next step.
-      if (!fillRead || fillRead.name !== now.name || fillRead.step !== now.step) fillRead = { name: now.name, step: now.step, fill };
-      const theta = sipTiltForFill(fillRead.fill);
+      const theta = sipTiltForFill(sipStepFill(glass.data, world.men.Sal, now.step, k));
 
       // Gentle natural head tilt-back for low fills (theta > 40 deg) so the nose clears the upper rim.
       const headBack = Math.max(0, (theta - 0.70) * 0.45) * w;

@@ -203,6 +203,12 @@ export const stepDrinks = (world: World, tick: number, tickHz: number): void => 
     const g = list.find((x) => x?.kind === "glass" && x.owner === man && x.id === `glass.${man}`);
     if (!g || !isVessel(g) || g.data.manSip === since) continue;
     g.data.manSip = since;
-    g.data.fill = Math.max(0, num(g.data.fill) - MAN_SIP_L / litresOf(g.kind));
+    const before = num(g.data.fill);
+    if (man === "Sal") {
+      // His head and hand both read the fill as it stood at the start of their step.
+      g.data.manSipBefore = before;
+      g.data.manSipTick = tick;
+    }
+    g.data.fill = Math.max(0, before - MAN_SIP_L / litresOf(g.kind));
   }
 };
