@@ -29,7 +29,8 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 
 const ROOT = resolve(process.env.REPO ?? ".");
-const OUT = resolve(process.argv[2] ?? join(ROOT, "out/third_reader/backed22"));
+const IS_CLI = /backed22\.ts$/.test(process.argv[1] ?? "");
+const OUT = resolve(process.env.BACKED_OUT ?? (IS_CLI && process.argv[2] ? process.argv[2] : join(ROOT, "out/third_reader/backed22")));
 const ALL22 = ["F1.07", "F1.09", "F1.10", "F1.11", "F1.12", "F1.13", "F1.14", "F1.15", "F1.17", "F1.21", "F1.28", "F1.30", "F1.36", "F1.37", "F1.38", "F1.39", "F1.40", "F1.41", "F1.42", "F1.43", "F1.44", "F1.46"];
 const ASKED = (process.env.BACKED_IDS ?? ALL22.join(",")).split(",").map((s) => s.trim()).filter(Boolean);
 // The played worlds. Each is the page's own capture night (startNight({ preset, seed, mode: "capture" })) with the
@@ -127,6 +128,7 @@ const main = async () => {
     const body = readFileSync(file);
     return new Response(body, { status: 200, headers: { "content-type": "application/json", "content-length": String(body.length) } });
   }) as typeof fetch;
+  const hadDocument = "document" in globalThis, pageDocument = (globalThis as any).document;
   if (packed) (globalThis as any).document = { querySelector: (sel: string) => (mark && sel.includes("vr-poker-packs") ? {} : null) };
   const heldNow = (): string[] => ALL22.filter((id) => acts.actFileOf(id) !== null);
   const got: Record<string, any> = {};
@@ -192,7 +194,7 @@ const main = async () => {
   }
   const drawn: Record<string, boolean> = Object.fromEntries(ALL22.map((id) => { const f = acts.actFileOf(id); return [id, !!f && got[manOf(id)].get(id) === f]; }));
   globalThis.fetch = realFetch;
-  delete (globalThis as any).document;
+  if (hadDocument) (globalThis as any).document = pageDocument; else delete (globalThis as any).document;
   if (packed) rmSync(dist, { recursive: true, force: true });
   const lineFile = (id: string | null | undefined) => { for (const man of MEN) { const p = got[man].get(id); if (p) return p; } return null; };
   const held: Record<string, any> = {};
@@ -301,7 +303,8 @@ const main = async () => {
         hold({ zero: x.id });
         const z = face(world, man, tick);
         const zd = diff(z, off, man);
-        if (zd.above || zd.mouth) st.zeroNotOff++;
+        // With its curves at nothing the face is the face with the file off, and its selector adds nothing.
+        if (zd.above || zd.mouth || (alone && moved(onAt(world, man, tick).find((y) => y.id === x.id)?.out?.values))) st.zeroNotOff++;
         if (diff(all, z, man).above) st.zeroDiffers++;
       }
       hold({});
@@ -342,7 +345,9 @@ const main = async () => {
   }
   {
     const name = "night.later seed 1987, a die and a lighter thrown at Donnie";
-    cueOfRun[name] = "scripted hands";
+    // The hands are this script's; the hit, and the gasp that answers it, are the game's. No event is put into
+    // the world and no state of it is written (the lead's B9163).
+    cueOfRun[name] = "a real hit made by scripted hands";
     const n = startNight({ preset: "night.later", seed: 1987 });
     const world = n.engine.world;
     const hands = scriptedHands(config, tablePort, n.engine.ctx.random, []);
@@ -359,7 +364,7 @@ const main = async () => {
   hold({});
 
   // ---- the answer, by id
-  const cues: Record<string, string[]> = { natural: [], "natural, the player waited for": [], "scripted hands": [], "by hand": [], none: [] };
+  const cues: Record<string, string[]> = { natural: [], "natural, the player waited for": [], "a real hit made by scripted hands": [], "by hand": [], none: [] };
   const rows: string[] = ["id\tman\tkind\tcue\tbegun on plain nights\tbegun with the player waited for\tbegun under scripted hands\tloaded from\theld at the button\theld when the later share is refused\tthe drawer's own object\tfile held\tbegun\tticks on\talone on\tALL differs from OFF\tmoves with its file OFF\tZERO differs from OFF\tALL differs from ZERO\tover the file\tmouth\tnot alone\tpeak\tshape\tworld\tfile-backed\twhy not"];
   const answer: Record<string, any> = {};
   const notBacked: string[] = [];
@@ -386,11 +391,11 @@ const main = async () => {
     }
     const begun = st ? Object.values(st.begunIn).reduce((a, b) => a + b, 0) : 0;
     const begunBy = (kind: string) => Object.entries(played[id]?.begunIn ?? {}).filter(([k]) => cueOfRun[k] === kind).reduce((a, [, b]) => a + b, 0);
-    const natural = begunBy("natural"), idleBegun = begunBy("natural, the player waited for"), scripted = begunBy("scripted hands");
+    const natural = begunBy("natural"), idleBegun = begunBy("natural, the player waited for"), scripted = begunBy("a real hit made by scripted hands");
     // The kinds of cue, never mixed. The game's own: on a plain night; on a night the player sits out; under
     // hands this script moves (the hit is the game's). Not the game's: a marker this script sets. Only the
     // game's own cue can make a row eligible (the lead's B9155: no artificial marker).
-    const cue = natural ? "natural" : idleBegun ? "natural, the player waited for" : scripted ? "scripted hands" : st?.ticks ? "by hand" : "none";
+    const cue = natural ? "natural" : idleBegun ? "natural, the player waited for" : scripted ? "a real hit made by scripted hands" : st?.ticks ? "by hand" : "none";
     const whereBegun = Object.entries(played[id]?.begunIn ?? {}).map(([k, v]) => `${k}: ${v}`);
     if (cue === "by hand") why.push("its cue was set by this script, not by the game");
     cues[cue].push(id);
@@ -400,14 +405,17 @@ const main = async () => {
     rows.push([id, manOf(id), kindOf(id), cue, natural, idleBegun, scripted, whereOf(id), route.button.held.includes(id) ? "yes" : "no", route.refused.held.includes(id) ? "yes" : "no", drawn[id] ? "yes" : "no", held[id] ? "yes" : "no", begun, st?.ticks ?? 0, st?.soloTicks ?? 0, st?.onDiffers ?? 0, st?.offStillMoves ?? 0, st?.zeroNotOff ?? 0, st?.zeroDiffers ?? 0, st?.over ?? 0, st?.mouth ?? 0, st?.notAlone ?? 0, (st?.peak ?? 0).toFixed(4), st?.shape ?? "", st?.byHand ? "marker by hand" : st && st.ticks ? "played" : "", ok ? "yes" : "no", why.join("; ")].join("\t"));
   }
   writeFileSync(join(OUT, "backed22.tsv"), rows.join("\n") + "\n");
-  writeFileSync(join(OUT, "backed22.json"), JSON.stringify({ commit: commitOf(), asked: ASKED, worlds: WORLDS, cueOfRun, route, cues, markersByHand: handMade, runs, byHandAt, bodyActAt: bodyFrom || null, allActs: table ? table.length : null, tableWrong, held: Object.keys(held), byHand, aloneChecks, notBacked, answer }, null, 1) + "\n");
-  console.log(rows.join("\n"));
+  const record = { commit: commitOf(), asked: ASKED, worlds: WORLDS, cueOfRun, route, cues, markersByHand: handMade, runs, byHandAt, bodyActAt: bodyFrom || null, allActs: table ? table.length : null, tableWrong, held: Object.keys(held), byHand, aloneChecks, notBacked, answer };
+  writeFileSync(join(OUT, "backed22.json"), JSON.stringify(record, null, 1) + "\n");
+  if (IS_CLI) console.log(rows.join("\n"));
   console.log(`[backed22] worlds ${JSON.stringify(runs)}`);
   console.log(`[backed22] ALL_ACTS: ${table ? `${table.length} rows, wrong ${tableWrong.length}` : "not in the tree"}; bodyActAt: ${bodyFrom || "not in the tree"}; files held ${Object.keys(held).length}: ${Object.keys(held).join(" ")}; alone checks ${aloneChecks}; read only with a marker set by hand (seed 2, ticks ${JSON.stringify(byHandAt)}): ${byHand.join(" ") || "none"}`);
   console.log(`[backed22] route ${ROUTE}: packer's mark ${route.packersMark}, needsPacks ${route.needsPacks}; at the button held ${route.button.held.length} of 22, packs asked ${route.button.packsAsked.length}; later share refused once: held ${route.refused.held.length}, after the next ask ${route.refused.heldAfterTheNextAsk.length}; whole: held ${route.whole.held.length}, requests ${route.whole.asked}, single face files ${route.whole.singleFaceFilesAsked}, packs ${route.whole.packsAsked.length}`);
   for (const c in cues) console.log(`[backed22] cue ${c}: ${cues[c].join(" ") || "none"}`);
   console.log(`[backed22] file-backed ${ALL22.filter((id) => answer[id].fileBacked).join(" ") || "none"}`);
   console.log(`[backed22] asked ${ASKED.length}; not file-backed of those asked ${notBacked.length}: ${notBacked.join(" ")}`);
-  process.exit(notBacked.length ? 1 : 0);
+  return record;
 };
-main();
+/** The whole proof, once: the record it also writes to the out folder. tests/faces.backed22.test.ts reads it. */
+export const backed22 = main;
+if (IS_CLI) main().then((r) => process.exit(r.notBacked.length ? 1 : 0));

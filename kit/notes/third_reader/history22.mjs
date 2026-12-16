@@ -7,7 +7,8 @@
 // It reads the record of kit/notes/third_reader/backed22.ts (backed22.json) and the register (parts/PARTS.json),
 // and for each of the 22 rows `<unit>.performance.F1.NN` writes down the history entry the proof allows:
 //   built      only if the proof ran on a packed route, on a commit it names, and the row is file-backed there on a
-//              cue the game gave (a plain night, a night on which the player was waited for, or scripted hands);
+//              cue the game gave (a plain night, a night on which the player was waited for, or a real hit made by
+//              scripted hands with no event put in and no state written: the lead's B9163);
 //   stand-in   otherwise, with the reasons the proof printed.
 // It NEVER writes the register. It writes, under the out folder: entries.json, entries.tsv and, with --copy, a
 // copy of the register with the 22 entries added (PARTS.proposed.json), for the one who is asked to apply it.
@@ -26,7 +27,7 @@ const OUT = resolve(arg("out", join(ROOT, "out/third_reader/history22")));
 const BY = arg("by", "whole_read_third_reader");
 const COPY = process.argv.includes("--copy");
 const IDS = ["F1.07", "F1.09", "F1.10", "F1.11", "F1.12", "F1.13", "F1.14", "F1.15", "F1.17", "F1.21", "F1.28", "F1.30", "F1.36", "F1.37", "F1.38", "F1.39", "F1.40", "F1.41", "F1.42", "F1.43", "F1.44", "F1.46"];
-const GAME_CUES = ["natural", "natural, the player waited for", "scripted hands"];
+const GAME_CUES = ["natural", "natural, the player waited for", "a real hit made by scripted hands"];
 const SELECTOR = { face: "faceActAdds (src/faces/acts.ts)", witness: "witnessAt (src/faces/witness.ts)", body: "bodyActAt (src/faces/body-act.ts)" };
 const stop = (words) => { console.error(`[history22] ${words}`); process.exit(1); };
 const git = (...a) => { try { return execFileSync("git", a, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
@@ -108,4 +109,4 @@ if (COPY) {
 console.log(table.join("\n"));
 console.log(`[history22] at ${at}; commit ${commit}; route ${proof.route.route}; the proof allows built for ${record.built.length} of 22: ${record.built.map((x) => x.split(".").slice(-2).join(".")).join(" ") || "none"}`);
 console.log(`[history22] stand-in ${record.standIn.length}: ${record.standIn.map((x) => x.split(".").slice(-2).join(".")).join(" ") || "none"}`);
-console.log(`[history22] sound rows of these ids, not read for change and not written: ${soundRows.length}; the register was not written${COPY ? `; a copy with the entries is ${join(OUT, "PARTS.proposed.json")}` : ""}`);
+console.log(`[history22] voice rows of these ids in unit sound, not read for change and not written: ${soundRows.length}; no other sound row is looked at; the register was not written${COPY ? `; a copy with the entries is ${join(OUT, "PARTS.proposed.json")}` : ""}`);
