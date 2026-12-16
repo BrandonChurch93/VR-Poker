@@ -1324,7 +1324,7 @@ describe("the held can and the blast on Donnie, by the hands (the lead's B8269, 
    * own head (the place of the rows at Vince above, at his layout eyes) and worked there: the index finger closed
    * twice, the hand turned over. Read: every event of the shop's, and how near the thing came to his head as drawn.
    */
-  const workedAtDonnie = (item: string) => {
+  const workedAt = (item: string, man: Man) => {
     const n = nightByHands(`shop.buy:${item}`);
     const { night, world, hands } = n;
     const before = new Set(world.things.list.map((t) => t.id));
@@ -1338,11 +1338,18 @@ describe("the held can and the blast on Donnie, by the hands (the lead's B8269, 
     night.engine.step(120);
     hands.add([{ do: "take", hand: "left", thing: id! }]);
     const taken = play(n, 150, id, "left");
-    const eyes = eyesOf(world, "Donnie");
+    // The aim is read when he sits at rest (the rows at Sal below say why), and the hand stays where it was led.
+    let waited = 0;
+    while (world.men[man].action !== "idle" && waited < 600) {
+      play(n, 1, id, "left");
+      waited++;
+    }
+    const eyes = eyesOf(world, man);
     const head = world.hands.head.p;
     const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
     const short: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
-    n.leadAndWork("left", short, 40, 90);
+    // The clippers and the tonic are worked on his head: at the top of his head as drawn (the rows at Vince above).
+    n.leadAndWork("left", item === "clippers" || item === "tonic" ? onDrawnHead(world, man, [0, 0, 0], "top", 0) : short, 40, 90);
     const heard: string[] = [...taken.heard];
     let held = 0;
     let nearDrawn = Infinity;
@@ -1350,14 +1357,33 @@ describe("the held can and the blast on Donnie, by the hands (the lead's B8269, 
       const got = play(n, 1, id, "left");
       held += got.held;
       heard.push(...got.heard);
-      const at = (world.hands as unknown as { more?: { left?: { thing?: { p?: Vec3 } } } }).more?.left?.thing?.p ?? world.things.list.find((t) => t.id === id)!.p;
-      const mid = world.men.Donnie.headDrawn!.p;
+      const at = world.things.list.find((t) => t.id === id)!.p;
+      const mid = world.men[man].headDrawn!.p;
       if (world.hands.left.holds === id) nearDrawn = Math.min(nearDrawn, Math.hypot(at[0] - mid[0], at[1] - mid[1], at[2] - mid[2]));
     }
-    const marks = (world.shop as unknown as { marks?: Record<string, Record<string, unknown>> }).marks?.Donnie ?? {};
-    const says = `the hand held the ${item} ${taken.held} ticks at the take and ${held} of 300 while it was led and worked; nearest the middle of Donnie's head as drawn it stood ${(nearDrawn * 1000).toFixed(0)} mm; the shop heard: ${heard.join(", ") || "nothing"}; world.shop.marks.Donnie ${JSON.stringify(marks)}`;
+    const marks = (world.shop as unknown as { marks?: Record<string, Record<string, unknown>> }).marks?.[man] ?? {};
+    const says = `the hand held the ${item} ${taken.held} ticks at the take and ${held} of 300 while it was led and worked at ${man}; nearest the middle of his head as drawn it stood ${(nearDrawn * 1000).toFixed(0)} mm; the shop heard: ${heard.join(", ") || "nothing"}; world.shop.marks.${man} ${JSON.stringify(marks)}; flashTick ${String((world.shop as unknown as { flashTick?: number | null }).flashTick ?? null)}`;
     return { heard, nearDrawn, marks, world, says };
   };
+  const workedAtDonnie = (item: string) => workedAt(item, "Donnie");
+
+  // EIGHT THINGS WORKED BY THE HAND AT EACH OF THE THREE MEN (the lead's B8269 and B8295, Dec 16, 2026): bought,
+  // taken by the left hand, led to him and worked, each is heard at that man and at no other, once. MEASURED on
+  // 8a4a639d + this row, 12:50 AM MT: 24 of 24; the thing stood 155 to 336 mm from the middle of his drawn head.
+  const cells: readonly [string, Man, string][] = [
+    ["whiskey_bottle", "Sal", "hands.drink.sal"], ["whiskey_bottle", "Donnie", "hands.drink.donnie"], ["whiskey_bottle", "Vince", "hands.drink.vince"],
+    ["beer", "Sal", "hands.drink.sal"], ["beer", "Donnie", "hands.drink.donnie"], ["beer", "Vince", "hands.drink.vince"],
+    ["glass", "Sal", "hands.drink.sal"], ["glass", "Donnie", "hands.drink.donnie"], ["glass", "Vince", "hands.drink.vince"],
+    ["tonic", "Sal", "use.tonic.grow.sal"], ["tonic", "Donnie", "use.tonic.nothing.donnie"], ["tonic", "Vince", "use.tonic.nothing.vince"],
+    ["camera", "Sal", "use.camera.shot.sal"], ["camera", "Donnie", "use.camera.shot.donnie"], ["camera", "Vince", "use.camera.shot.vince"],
+    ["extinguisher", "Sal", "use.extinguisher.blast.sal"], ["extinguisher", "Donnie", "use.extinguisher.blast.donnie"], ["extinguisher", "Vince", "use.extinguisher.blast.vince"],
+    ["hairspray", "Sal", "use.hairspray.spray.sal"], ["hairspray", "Donnie", "use.hairspray.spray.donnie"], ["hairspray", "Vince", "use.hairspray.spray.vince"],
+    ["clippers", "Sal", "use.clippers.sides.sal"], ["clippers", "Donnie", "use.clippers.mullet.donnie"], ["clippers", "Vince", "use.clippers.hair.vince"],
+  ];
+  it.each(cells)("the %s worked by the hand at %s: the shop hears %s, once, and nothing on another man", (item, man, event) => {
+    const got = workedAt(item, man);
+    expect(got.heard.filter(onAMan), got.says).toEqual([event]);
+  });
 
   it("the hairspray, bought, taken and worked a forearm short of Donnie's face: the shop hears it sprayed at Donnie (use.hairspray.spray.donnie), at no other man, nothing else on a man, and he is wet with it (world.shop.marks.Donnie.wetUntil)", () => {
     const got = workedAtDonnie("hairspray");
