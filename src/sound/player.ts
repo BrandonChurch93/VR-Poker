@@ -24,7 +24,7 @@ import type { ClockNumbers } from "../core/tick";
 import type { SoundEvent, Vec3, World } from "../core/world";
 import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
 import { BED_IDS } from "./book";
-import { classOf, fallsWithDistance, gainDbOf, gainOfDb, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
+import { classOf, fallsWithDistance, furtherUnderVoiceDb, gainDbOf, gainOfDb, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import type { Manifest } from "./manifest";
 import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
@@ -49,6 +49,9 @@ interface Voice {
   moves: string | null;
   /** The ticks a line runs behind the night: it was held and started at its own first sample. 0 for every other voice. */
   behindTicks: number;
+  /** B8650: the gain of its own that stands a plain sound further down under a voice, and by how many dB; null and 0 for every other row. */
+  under: GainLike | null;
+  furtherDb: number;
 }
 
 /** A row that was not played because its file was not loaded: which, when, and the state its file was in. */
@@ -523,6 +526,10 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   };
   const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0, noLevel: 0, heldByPeak: 0 };
   let ducked = false;
+  /** B8650: the sounds that stand further down under a voice go down, and come back, with the table's turn. */
+  const turnFurther = (down: boolean, seconds: number) => {
+    for (const v of [...keyed.values(), ...loose]) if (v.under) ramp(v.under.gain, down ? db(-v.furtherDb) : 1, seconds);
+  };
   const skipped: SkippedRow[] = [];
   const lateRows: LateRow[] = [];
   /** Counts a row late, and keeps the first few to name them. Nothing that plays reads it. */
@@ -620,6 +627,17 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       out = lowpass;
       nodes.push(highpass, lowpass);
     }
+    // B8650: a plain sound with a number in TUNING.duckFurtherDb stands that many dB further down than the table's
+    // other sounds while a voice sounds. One more gain of its own, after the row's gain and before the feed and the
+    // place, so its sound and what it sends to the room go down alike. With no voice sounding it stands at 1.
+    const furtherDb = bus === "effects" ? furtherUnderVoiceDb(row, BED_IDS, TUNING.duckFurtherDb) : 0;
+    let under: GainLike | null = null;
+    if (furtherDb > 0) {
+      under = gainNode(ducked ? db(-furtherDb) : 1);
+      out.connect(under);
+      out = under;
+      nodes.push(under);
+    }
     // The feed to the room leaves here: after the row's own gain (and the speaker's band), before the place.
     const unplaced = out;
     let panner: PannerLike | null = null;
@@ -667,7 +685,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     const fade = row.loop ? Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds) : row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
     ramp(gain.gain, row.gain * level, fade);
     source.start(now, offset);
-    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null, behindTicks: fromFirstSample && !row.loop ? lateTicks : 0 };
+    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null, behindTicks: fromFirstSample && !row.loop ? lateTicks : 0, under, furtherDb };
     if (row.key !== null) {
       const before = keyed.get(row.key);
       // A key names one playing sound: what sounded under it ends as the new one starts.
@@ -828,7 +846,10 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       silence(TUNING.stopFadeSeconds);
       events = null;
       cursor = 0;
-      if (ducked) turnTable(1, 0);
+      if (ducked) {
+        turnTable(1, 0);
+        turnFurther(false, 0);
+      }
       ducked = false;
     },
     /**
@@ -890,11 +911,14 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       if (voice !== ducked) {
         ducked = voice;
         turnTable(voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
+        turnFurther(voice, TUNING.duckSeconds);
       }
     },
     stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size - notBefore.size, waitingForLine: notBefore.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], lateRows: [...lateRows], heldByPeak: counts.heldByPeak, ...guardStats() }),
     /** For tests: the keys sounding now. */
     sounding: (): string[] => [...keyed.keys()].sort(),
+    /** For tests (B8650): the sounds that stand further down under a voice, sounding now: the id, the dB, and the gain of its own. */
+    further: (): { id: string; furtherDb: number; gain: GainLike }[] => [...keyed.values(), ...loose].filter((v) => v.under !== null).map((v) => ({ id: v.row.id, furtherDb: v.furtherDb, gain: v.under as GainLike })),
     buses,
     master,
     /** What the master opens to at "Sit down": mix.pageMasterDb as a plain factor. 1 at 0 dB. */

@@ -164,6 +164,17 @@ export const fallsWithDistance = (cls: LevelClass): boolean => cls === "sound";
 export const turnedDownUnderVoice = (row: { id: string; kind: string }, bedIds: ReadonlySet<string>): boolean =>
   classOf(row, bedIds) === "sound" && row.id !== "bed.radio_static" && row.id !== "tape.hiss";
 
+/**
+ * How many dB FURTHER than the others a row is turned down while a voice sounds (the lead's B8650): the number
+ * `further` gives its id (TUNING.duckFurtherDb of tuning.ts), 0 for a row that is not turned at all or has no
+ * number. One rule for both players, as `turnedDownUnderVoice`.
+ */
+export const furtherUnderVoiceDb = (row: { id: string; kind: string }, bedIds: ReadonlySet<string>, further: Readonly<Record<string, number>>): number => {
+  if (!turnedDownUnderVoice(row, bedIds)) return 0;
+  const db = Object.prototype.hasOwnProperty.call(further, row.id) ? further[row.id] : 0;
+  return typeof db === "number" && db > 0 ? db : 0;
+};
+
 /** Decibels as a straight gain. */
 export const gainOfDb = (db: number): number => Math.pow(10, db / 20);
 

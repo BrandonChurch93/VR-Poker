@@ -136,6 +136,14 @@ export const TUNING = {
   pannerRolloff: 1.0,
   /** How fast the rest is turned down under a voice, and comes back, in seconds. */
   duckSeconds: 0.08,
+  /**
+   * Plain sounds that stand this many dB FURTHER down than the others while a voice sounds (the lead's B8650,
+   * Dec 16, 2026), by the row's id. The others are turned by mix.voiceOverRestMinDb, which leaves a voice that
+   * far over a sound only when the sound was no louder than the voice. The extinguisher's tail is: it plays as
+   * loud as its file (peak -1.4 dBFS) in the player's own hand. With no voice sounding it is as it was, and no
+   * tick of the night moves. The number is MEASURED, not heard: tests/livesound.further.test.ts.
+   */
+  duckFurtherDb: { "ext.end": 8 } as Readonly<Record<string, number>>,
   /** A one-shot older than this when the player gets to it is not played late. */
   lateSeconds: 0.25,
   /** How long before the radio comes to its next piece that piece is fetched and decoded. */
