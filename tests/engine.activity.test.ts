@@ -12,6 +12,7 @@ import type { GameEvent, ManName, ThingDone } from "../src/game/events";
 import { norm, qNorm, sub } from "../src/hands/math";
 import { faceRowWorld } from "../src/scenes/men/facerow";
 import { lampPlaces, neonAt } from "../src/scenes/room/room";
+import { dieFaceOf, qAxis } from "../src/scenes/table";
 import { HAND } from "../src/scenes/table/queries";
 import { readTheList } from "../src/sound/testing/listread";
 import { SEAT } from "./faces.helpers";
@@ -114,9 +115,20 @@ describe("physical outcomes reach the other seats once, on the game clock", () =
     const extra = (id: string): Thing => ({ ...structuredClone(a), id, where: "away" });
     const c = extra("extra.1"), d = extra("extra.2");
     n.w.things.list.push(c, d);
+    // A resting face is read again from the actual die on the next tick.
+    // Turn the fixture as well as supplying its observation. Leave the
+    // impossible face in the rejection case deliberately inconsistent.
+    const x = (n: number) => qAxis([1, 0, 0], n * Math.PI / 2);
+    const z = (n: number) => qAxis([0, 0, 1], n * Math.PI / 2);
+    const turns = [z(2), z(-1), x(-1), x(1), z(1), z(0)];
     const land = (die: Thing, pair: string, thrown: number, face: number, floor = false) => n.step(1, (s, tick) => {
       die.where = floor ? "floor" : "table";
       die.heldBy = null;
+      die.asleep = true;
+      if (turns[face - 1]) {
+        die.q = turns[face - 1]!;
+        expect(dieFaceOf(die.q)).toBe(face);
+      }
       Object.assign(die.data, { pair, throwTick: thrown, restTick: tick, face });
       s.things.happened.push(observed("die.rest", floor ? "floor" : "felt", die.id));
     });
