@@ -17,6 +17,7 @@ import { isManName, secondsToTicks } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 import { lensOf, manInLens } from "./printpicture";
 import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
+import { manInStream } from "./stream";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -239,6 +240,8 @@ export const peanutsEatenCount = (world: Readonly<World>): number => {
 //   2. A thing is AT A MAN while it is within HEAD_REACH_M of the middle of his head as drawn (world.men.<man>
 //      .headDrawn.p; all three since Dec 8, 2026), or of his eyes of the layout where his system writes none
 //      (src/scenes/table/layout.ts, eyesOf).
+//      NOT the hairspray and NOT the extinguisher (the lead's B8380, Dec 16, 2026): those two are AIMED. Their man
+//      is the one the stream from the nozzle is on (src/shop/stream.ts, manInStream), however near the thing is.
 //   3. A fuse is lit, and a spray is through the flame, when the other hand holds the lit lighter within
 //      FLAME_REACH_M of the thing.
 
@@ -628,6 +631,13 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const far = heldBy(other(side));
     const inFlame = far !== null && far.kind === "lighter" && world.shop?.lighterLit === true && dist(here, placeOf(other(side), far)) <= FLAME_REACH_M;
     const before = out.length;
+    // THE HAIRSPRAY AND THE EXTINGUISHER ARE AIMED (the lead's B8380; src/shop/stream.ts): the man is the one the
+    // stream from the nozzle is on, as the hand holds the thing on this tick, and not the one the thing is near.
+    // Asked on the closing tick alone.
+    const aimedAt = (): ManName | null => {
+      const held = heldPose(side, thing);
+      return manInStream(world, { kind: thing.kind, p: held.p, q: held.q });
+    };
     switch (thing.kind) {
       case "lighter":
         if (world.shop?.lighterLit === true) mem.litHeld = id;
@@ -643,7 +653,10 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         if (worked) out.push({ item: "boombox", kind: world.shop?.boomboxPlaying === true ? "stop" : "play" });
         break;
       case "hairspray":
-        if (worked) out.push(inFlame ? { item: "hairspray", kind: "spray_through_flame", men: man ? [man] : [] } : { item: "hairspray", kind: "spray", men: man ? [man] : [] });
+        if (worked) {
+          const on = aimedAt();
+          out.push(inFlame ? { item: "hairspray", kind: "spray_through_flame", men: on ? [on] : [] } : { item: "hairspray", kind: "spray", men: on ? [on] : [] });
+        }
         break;
       case "flare":
         if (worked && !world.shop?.flare) out.push({ item: "flare", kind: "strike" });
@@ -675,7 +688,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           out.push({ item: "extinguisher", kind: "pull_pin" });
         } else if (worked) {
           mem.squeezing[side] = id;
-          out.push({ item: "extinguisher", kind: "squeeze", men: man ? [man] : [] });
+          const on = aimedAt();
+          out.push({ item: "extinguisher", kind: "squeeze", men: on ? [on] : [] });
         }
         break;
       case "clippers":

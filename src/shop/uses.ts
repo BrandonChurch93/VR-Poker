@@ -27,6 +27,7 @@ import { config, type ShowcaseConfig } from "../core/config";
 import type { SoundEvent, Thing, Vec3, World } from "../core/world";
 import { BLAST_CLOUD_CLEAR_SECONDS, hash01 } from "./flare";
 import { ROCKET_FLIGHT, rocketPoseAt, shopRocketOf, type ShopRocket } from "./rocket";
+import { STREAM, STREAM_WIDE_M } from "./stream";
 import { axisOfThing, inTheRoom, pointOfThing, WORKING_END, workingEnd } from "./things";
 
 /**
@@ -47,8 +48,10 @@ export const USES_LOOK = {
   flameGlowAlpha: 0.1,
   /** One burst of spray: how long its mist is seen, how far it reaches, how wide it ends. */
   burstSeconds: 0.6,
-  sprayReachM: 0.34,
-  sprayWideM: 0.15,
+  // (the reach and the width at its end are the rule's own: src/shop/stream.ts, the lead's B8380. Before it the mist
+  // went 0.34 m and ended 0.15 wide, and the man was the one the can was near.)
+  sprayReachM: STREAM.hairspray.rangeM,
+  sprayWideM: STREAM_WIDE_M.hairspray,
   sprayPuffs: 8,
   sprayAlpha: 0.32,
   /** The ball of fire: "a short soft ball of fire". Its fire, then the smoke it leaves. */
@@ -72,8 +75,10 @@ export const USES_LOOK = {
   /** The extinguisher's blast: the puffs on their way out, how far, how wide; and the cloud that hangs after. */
   blastPuffs: 14,
   blastPuffSeconds: 0.55,
-  blastReachM: 1.1,
-  blastWideM: 0.5,
+  // (the blast's reach and width are the rule's too; the cloud hangs where it hung, about cloudReachM out)
+  blastReachM: STREAM.extinguisher.rangeM,
+  blastWideM: STREAM_WIDE_M.extinguisher,
+  cloudReachM: 1.1,
   blastAlpha: 0.5,
   cloudSheets: 5,
   cloudWideM: 0.7,
@@ -457,7 +462,7 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
       shown.cloud = level;
       if (level > 0) {
         for (let i = 0; i < L.cloudSheets; i++) {
-          const far = L.blastReachM * (0.45 + 0.75 * (i / (L.cloudSheets - 1)));
+          const far = L.cloudReachM * (0.45 + 0.75 * (i / (L.cloudSheets - 1)));
           const drift = blasting ? 0 : ended * 0.05;
           put(
             `shop.extinguisher.cloud.${i}`,
