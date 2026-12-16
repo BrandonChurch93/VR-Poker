@@ -103,14 +103,25 @@ describe("what a use makes (world.shop.made)", () => {
   });
 
   it("the same night played twice names the same things on the same ticks", () => {
-    const script = [
+    const buys = [
       { tick: 30, presses: ["shop.buy:quarters"] },
       { tick: 31, presses: ["shop.buy:firecrackers"] },
-      { tick: 900, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Vince" })] },
-      { tick: 960, presses: [use({ item: "quarters", kind: "crack_roll" })] },
     ];
-    const a = run(script, 18 * HZ);
-    const b = run(script, 18 * HZ);
+    // The uses are pressed once both things are his: the tick the second is handed over is measured on a night of
+    // the two presses alone (Dec 16, 2026: it was inside tick 900 until Sal took each price in his hand before the
+    // next thing was sold, B8470), and is inside the 5,400 ticks no order may take (B8526).
+    const both = startNight({ preset: "night.later", script: buys });
+    let handed = 0;
+    while (both.engine.world.shop.bought.length < 2 && handed < 31 + 5_400) { both.engine.step(1); handed += 1; }
+    expect(both.engine.world.shop.bought.map((x) => x.item), `both handed over by tick ${handed}`).toEqual(["quarters", "firecrackers"]);
+    console.log(`MEASURED the same night twice: the second thing is handed over on tick ${handed} of the night; the uses are pressed 60 and 120 ticks after`);
+    const script = [
+      ...buys,
+      { tick: handed + 60, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Vince" })] },
+      { tick: handed + 120, presses: [use({ item: "quarters", kind: "crack_roll" })] },
+    ];
+    const a = run(script, handed + 120 + 10 * HZ);
+    const b = run(script, handed + 120 + 10 * HZ);
     expect(a.made.length).toBe(2);
     expect(b.made).toEqual(a.made);
     expect(b.gone).toEqual(a.gone);
