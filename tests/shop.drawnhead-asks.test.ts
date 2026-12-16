@@ -369,8 +369,11 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
   // the middle of his head as drawn leans from his eyes of the layout. A move of his that leans it further than the
   // bound must show red here by name, not go unseen. The bar is this row's own number, the lead's: 0.42 m.
   // RED Dec 7, 2026, 10:27 PM MT with the bar tried at 0.40: the lean 405.5 mm against 0.4 m; put back to 0.42 after.
-  const LEAN_BOUND_BAR_M = 0.42;
-  it("THE LEAN'S BOUND: over the staged serve and take-off the middle of Sal's head as drawn is never further than 0.42 m from his eyes of the layout, and DRAWN_HEAD_ASK_M is the shop's reach (0.4 m) plus that bound", () => {
+  // RED Dec 16, 2026, 12:10 AM MT on lead/gameplay 581f0651: the lean 433.1 mm (tick 250, Sal's serve as he plays it
+  // now) against 0.42. THE MEND IS THE ONE THIS ROW NAMES, a wider look: the bound and DRAWN_HEAD_LEAN_M are 0.45
+  // (the shop asks from 0.85 m, was 0.82: it looks from further, never from nearer). A lean past 0.45 is red here.
+  const LEAN_BOUND_BAR_M = 0.45;
+  it("THE LEAN'S BOUND: over the staged serve and take-off the middle of Sal's head as drawn is never further than 0.45 m from his eyes of the layout, and DRAWN_HEAD_ASK_M is the shop's reach (0.4 m) plus that bound", () => {
     const read = staged();
     const told = `THE LEAN'S BOUND (B3240): ${stagedTold(read)}; the bound ${LEAN_BOUND_BAR_M} m; DRAWN_HEAD_ASK_M ${DRAWN_HEAD_ASK_M} m, HEAD_REACH_M ${HEAD_REACH_M} m, DRAWN_HEAD_LEAN_M ${DRAWN_HEAD_LEAN_M} m`;
     console.log(`MEASURED ${told}`);

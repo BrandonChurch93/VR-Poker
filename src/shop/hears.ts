@@ -268,9 +268,13 @@ interface DrawnHead {
 /**
  * THE LEAN'S BOUND, metres (the lead's B3240 (1), Dec 7, 2026): the furthest the middle of a man's head as drawn is
  * taken to stand from his eyes of the layout. MEASURED 405.5 mm at the most (Sal's take-off of a bought thing, tick
- * 704, night.later seed 1987, Sal's second's a12e5c7c; 10:12 PM MT); in his serve less. 0.42 is over it by 14.5 mm.
+ * 704, night.later seed 1987, Sal's second's a12e5c7c; 10:12 PM MT); in his serve less. 0.42 was over it by 14.5 mm.
+ * WIDENED Dec 16, 2026 to 0.45: on lead/gameplay 581f0651 Sal's serve leans it 433.1 mm (tick 250, the same night;
+ * MEASURED 12:10 AM MT, the row THE LEAN'S BOUND red at 0.42). 0.45 is over it by 16.9 mm; the shop looks from
+ * further (0.85 m), never from nearer. His largest halfM plus HEAD_MARGIN_M (0.328 m) plus 433.1 mm is 761 mm,
+ * 1 mm past the hands' gate (0.76 m, src/hands/head-ball.ts, not the shop's): STATED to the lead, not mended here.
  */
-export const DRAWN_HEAD_LEAN_M = 0.42;
+export const DRAWN_HEAD_LEAN_M = 0.45;
 /**
  * HOW NEAR a place must be to a man before the shop asks for his head as drawn, metres: to his eyes of the layout
  * (the hands' own measure) or to his stand-in head (world.men.<man>.head); either one opens the look.
