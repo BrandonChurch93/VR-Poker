@@ -398,8 +398,8 @@ export const PULL = { pointM: 0.05, upRad: (60 * Math.PI) / 180, pastM: 0.015 };
  * (Tab) and the button let go, the first hand keeps the card where it is; a press whose ray meets the print then sends
  * the free hand's index fingertip to that point of it: `offM` off the face first, `inM` past it (the shop's reader,
  * src/shop/touch.ts, counts a tap by the fingertip's own way and speed, so the mouse presses nothing itself), held
- * `holdS`, and off again. The pose is the shop's own tapPose (src/shop/cardhands.ts), made here so that the hands'
- * sources import no shop file.
+ * `holdS`, and off again. The pose is the shop's own tapPose (src/shop/cardhands.ts), made here and not imported.
+ * (Of the shop's files this source imports one, src/shop/boomkeys.ts, for where the boombox's keys are: `eject`.)
  */
 export const TAP = { offM: 0.05, inM: 0.002, toS: 0.3, pressS: 0.14, holdS: 0.1, backS: 0.25 };
 /**
@@ -411,6 +411,18 @@ export const TAP = { offM: 0.05, inM: 0.002, toS: 0.3, pressS: 0.14, holdS: 0.1,
  * side, and up from the bar), metres.
  */
 export const EJECT = { offM: 0.03, inM: 0.002, outM: 0.01, toS: 0.3, pressS: 0.14, holdS: 0.1, backS: 0.25, downDeg: [35, 45, 55], turnDeg: [0, -30, 30], clearM: 0.03, readyOutM: 0.2, readyUpM: 0.06 };
+/**
+ * AN EMPTY HAND KEEPS OUT OF THE BOOMBOX THE OTHER HAND HAS (the lead's B9229; `clearOfBoom` and `eject`, below).
+ * The hand is read as balls: one about each of its joints and a row of them down the sleeve's line toward the elbow
+ * (their sizes at the wrist and at the sleeve's end), each kept `marginM` from the boombox's own box as the kind
+ * says it. The place is looked for round the place the hand would have had, at its height, `stepM` at a time out to
+ * `mostM`, in `ways` ways round it; a place across from the hand's own side counts `acrossCost` times its way
+ * across farther than it is; the straight way to it is tried at `wayParts` parts. `handle`: the handle over the
+ * boombox's top as it is drawn, in the thing's own space, and `pressJointM` the ball about a pressing hand's joint
+ * (tests/hands.mouse-boombox-clear.test.ts holds these to the model): the pressing finger's hand keeps out of it
+ * and out of the body under the keys.
+ */
+export const BOOM_CLEAR = { jointM: 0.022, sleeveM: [0.04, 0.066], sleeveStepM: 0.04, marginM: 0.004, stepM: 0.02, mostM: 0.5, ways: 16, acrossCost: 2, wayParts: 6, handle: { halfX: 0.16, z: [-0.028, 0.004] }, pressJointM: 0.013 } as const;
 /**
  * A CIGAR OUT OF THE BOX BY THE MOUSE (the lead's B8645 and B8665, Dec 16, 2026: "fix missing playable desktop
  * interactions"). MEASURED before this, night.later, seed 1987: a press on the cigar box took the BOX in the whole
@@ -1119,6 +1131,81 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const FOLLOW_S = 0.25;
   /** Whether a hand only follows the pointer: the active one, nothing in it, no line, no throw just made, not looking around. */
   const idle = (side: HandSide): boolean => HOVER.onArm && s[side].mode === "free" && s[side].holds === null && s[side].line.length === 0 && s[side].follow === 0 && side === s.active && !s.looking;
+  // ---- an empty hand and the boombox the other hand has (the lead's B9229) ----
+  /** The boombox `side` has in its hand, carried or latched, where the world shows it, and its own half sizes; null where it has none. */
+  const boomIn = (world: Readonly<World>, side: HandSide): { p: Vec3; back: Quat; half: Vec3 } | null => {
+    const o = s[side];
+    if (o.holds === null || (o.mode !== "carry" && o.mode !== "latched")) return null;
+    const shape = held(world, o);
+    const at = world.hands.more?.[side]?.thing;
+    if (shape?.kind !== "boombox" || world.hands[side].holds !== o.holds || !at) return null;
+    return { p: at.p as Vec3, back: qConj(at.q as Quat), half: shape.boxHalf ?? [shape.radius, shape.halfHeight, shape.radius] };
+  };
+  /** How far a point is outside a box about the middle of its own space, metres; 0 inside it. */
+  const outOfBox = (l: Vec3, lo: Vec3, hi: Vec3): number => Math.hypot(Math.max(lo[0] - l[0], l[0] - hi[0], 0), Math.max(lo[1] - l[1], l[1] - hi[1], 0), Math.max(lo[2] - l[2], l[2] - hi[2], 0));
+  /** The balls a hand is read as (BOOM_CLEAR): x, y, z and size, four numbers a ball; the joints about `at`, then, where sizes are given for it, the sleeve's line toward the elbow. */
+  const handBalls = (side: HandSide, at: HandPose, jointM: number, sleeveM: readonly [number, number] | null, skip: (joint: number) => boolean = () => false): number[] => {
+    const out: number[] = [];
+    const joints = jointsOf(side, at, at.pinch, at.curl);
+    for (let i = 0; i + 6 < joints.length; i += 7) if (!skip(i / 7)) out.push(joints[i], joints[i + 1], joints[i + 2], jointM);
+    if (!sleeveM) return out;
+    const to = sub(elbowFor(side, { p: at.p, q: at.q, lean: s.lean }).elbow, at.p);
+    const long = len(to);
+    if (long < 1e-6) return out;
+    for (let d = BOOM_CLEAR.sleeveStepM; d <= SLEEVE.endM + 1e-9; d += BOOM_CLEAR.sleeveStepM) {
+      out.push(at.p[0] + (to[0] * d) / long, at.p[1] + (to[1] * d) / long, at.p[2] + (to[2] * d) / long, lerp(sleeveM[0], sleeveM[1], d / SLEEVE.endM));
+    }
+    return out;
+  };
+  /** How far in the worst of a hand's balls is among boxes of the boombox's own space (`back` and `p` take the room there): 0 clear of all by BOOM_CLEAR.marginM, 1 a ball's middle inside one. */
+  const ballsIn = (balls: readonly number[], p: Vec3, back: Quat, boxes: readonly (readonly [Vec3, Vec3])[]): number => {
+    let worst = 0;
+    for (let i = 0; i < balls.length; i += 4) {
+      const l = rot(back, sub([balls[i], balls[i + 1], balls[i + 2]], p));
+      const keep = balls[i + 3] + BOOM_CLEAR.marginM;
+      for (const [lo, hi] of boxes) worst = Math.max(worst, (keep - outOfBox(l, lo, hi)) / keep);
+    }
+    return worst;
+  };
+  /**
+   * HOW FAR AN EMPTY HAND IS IN THE BOOMBOX THE OTHER HAND HAS (the lead's B9229), for a pose: 0 clear, 1 a ball's
+   * middle inside; null where the other hand has none. MEASURED before this (night.later, seed 1987, the hands as
+   * drawn against the boombox as drawn): the left hand at rest stood 551 points of its skin inside the boombox the
+   * right hand carried, 32.5 mm deep, on every tick, and the hand the mouse moved after Tab stood in it whole
+   * (6,329 of 6,723 points).
+   */
+  const boomDepth = (world: Readonly<World>, side: HandSide): ((at: HandPose) => number) | null => {
+    const box = boomIn(world, other(side));
+    if (!box) return null;
+    const boxes = [[scale(box.half, -1), box.half]] as const;
+    return (at) => ballsIn(handBalls(side, at, BOOM_CLEAR.jointM, BOOM_CLEAR.sleeveM), box.p, box.back, boxes);
+  };
+  /**
+   * WHERE AN EMPTY HAND IS ASKED TO BE WITH THE BOOMBOX IN THE OTHER HAND: `want` where the hand there is clear of
+   * it, else the nearest place round it, at its height, that is clear, on the arm as drawn (ARM_FULL_M, the reach
+   * as it was) and off the other wrist; a place across from the hand's own side counts farther (BOOM_CLEAR), so
+   * the hand gives way to its own side where it can and is not left with the boombox between it and its key.
+   * None such: `want`.
+   */
+  const clearOfBoom = (side: HandSide, want: Vec3, clearAt: (p: Vec3) => boolean): Vec3 => {
+    if (clearAt(want)) return want;
+    const S = shoulderNow(side, c);
+    const o = s[other(side)].p;
+    const own = side === "left" ? -1 : 1;
+    let best: Vec3 | null = null;
+    let least = Infinity;
+    for (let r = BOOM_CLEAR.stepM; r <= BOOM_CLEAR.mostM + 1e-9 && r < least; r += BOOM_CLEAR.stepM) {
+      for (let k = 0; k < BOOM_CLEAR.ways; k++) {
+        const a = (k * 2 * Math.PI) / BOOM_CLEAR.ways;
+        const cost = r + BOOM_CLEAR.acrossCost * Math.max(0, -own * r * Math.cos(a)) - 1e-4 * own * Math.cos(a);
+        const p: Vec3 = [want[0] + r * Math.cos(a), want[1], want[2] + r * Math.sin(a)];
+        if (cost >= least || dist(p, S) > ARM_FULL_M - 1e-6 || dist(p, o) < KEEP_M || !clearAt(p)) continue;
+        best = p;
+        least = cost;
+      }
+    }
+    return best ?? want;
+  };
   const target = (world: Readonly<World>, side: HandSide): HandPose => {
     const h = s[side];
     if (h.mode === "watch") return watchPose(c, headAt);
@@ -1656,7 +1743,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * end from the key's middle. Of EJECT's ways onto the key the finger takes the one that leaves the pressing
    * wrist nearest its shoulder among those whose joints stay EJECT.clearM from the carrying hand's and whose wrist
    * stays APART_M from the carrying wrist; with none such, the one farthest from the carrying hand. No way inside
-   * the reach's bound (BOUND_FULL_M): no press.
+   * the reach's bound (BOUND_FULL_M) with every joint out of the boombox (B9229, below): no press.
    * The carrying hand holds the boombox where it is until the finger is off again. MEASURED without that (the card's
    * tap as it was, the left hand carrying): the carrying wrist went round the pressing one (APART_M), the boombox
    * rose and fell 65 mm under the finger and the key was heard twice.
@@ -1667,6 +1754,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const by = other(side);
     const normal = rot(box.q, [0, 1, 0]);
     const point = add(box.p, rot(box.q, [BOOM_KEYS.x.eject + EJECT.outM, BOOM_KEYS.topY + BOOM_KEYS.upM, BOOM_KEYS.z]));
+    // (THE PRESSING HAND OUT OF THE BOOMBOX, the lead's B9229: every joint but the pressing finger's own last three
+    // is BOOM_CLEAR.pressJointM and its margin from the body under the keys and from the handle over them, as the
+    // hand waits, over the key and on it. MEASURED before this, the hands and the boombox as drawn: on the key the
+    // thumb's pad, its root and the middle finger stood 169 points of skin inside the boombox, 5.6 mm, 20 ticks.)
+    const half = held(world, s[side])?.boxHalf ?? [0.225, 0.149, 0.082];
+    const back = qConj(box.q);
+    const solids: [Vec3, Vec3][] = [
+      [scale(half, -1), [half[0], BOOM_KEYS.topY, half[2]]],
+      [[-BOOM_CLEAR.handle.halfX, BOOM_KEYS.topY, BOOM_CLEAR.handle.z[0]], [BOOM_CLEAR.handle.halfX, half[1], BOOM_CLEAR.handle.z[1]]],
+    ];
+    const inBoom = (at: HandPose): boolean => ballsIn(handBalls(by, at, BOOM_CLEAR.pressJointM, null, (joint) => joint >= 7 && joint <= 9), box.p, back, solids) > 0;
     let best: { ready: HandPose; over: HandPose; on: HandPose; clear: boolean; apart: number; far: number } | null = null;
     for (const down of EJECT.downDeg) {
       for (const turn of EJECT.turnDeg) {
@@ -1678,6 +1776,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const S = shoulderNow(by, c);
         const far = Math.max(dist(ready.p, S), dist(over.p, S), dist(on.p, S));
         if (far > BOUND_FULL_M - 0.002) continue;
+        // (a way that has a joint in the boombox is no way: MEASURED with such a way taken for want of another, the
+        // right hand carrying it 0.32 m to its own side, sat back: 1,076 points of the pressing hand's skin inside)
+        if (inBoom(ready) || inBoom(over) || inBoom(on)) continue;
         const apart = Math.min(jointsApart(jointsOf(by, over, 0, CURLS.point), box.joints), jointsApart(jointsOf(by, on, 0, CURLS.point), box.joints));
         const clear = apart >= EJECT.clearM && Math.min(dist(over.p, s[side].p), dist(on.p, s[side].p)) >= APART_M + 0.002;
         if (best === null || (clear && !best.clear) || (clear === best.clear && (clear ? far < best.far - 1e-9 : apart > best.apart + 1e-9))) best = { ready, over, on, clear, apart, far };
@@ -1686,13 +1787,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (best === null) return;
     const h = s[by];
     h.mode = "reach";
+    // (and back the way it came, to where it was: an empty hand does not cross the boombox to its place, B9229, and
+    // MEASURED with the line ending where the hand waits, the left hand carrying: the right hand stayed there,
+    // 1.205 m up, the straight way down to its place not clear)
+    const was: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
     play(h, [
       { to: best.ready, ticks: Math.max(ticks(EJECT.toS), reachTicks(h.p, best.ready.p)), lift: 0.02 },
       { to: best.over, ticks: reachTicks(best.ready.p, best.over.p) },
       { to: best.on, ticks: ticks(EJECT.pressS) },
       { ticks: ticks(EJECT.holdS) },
       { to: best.over, ticks: ticks(EJECT.backS) },
-      { to: best.ready, ticks: reachTicks(best.over.p, best.ready.p), then: "free" as Mode, tap: true },
+      { to: best.ready, ticks: reachTicks(best.over.p, best.ready.p), tap: true },
+      { to: was, ticks: Math.max(ticks(EJECT.toS), reachTicks(best.ready.p, was.p)), then: "free" as Mode, tap: true },
     ]);
     play(s[side], [{ ticks: h.line.reduce((n, ph) => n + ph.ticks, 0) }]);
   };
@@ -2768,6 +2874,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // before this: the left hand laid a stack at (0.15, 0.45), its wrist 0.105 m from the right's, and the right
     // hand, which gave way at a tick's top step only once the left was inside 0.2 m, was 0.1837 m from it.
     if (empty && !hovering) for (const ph of o.line) if (ph.to) goal = aside(side, goal, ph.to.p);
+    // AND OUT OF THE BOOMBOX THE OTHER HAND HAS (the lead's B9229; clearOfBoom, above): the place asked, not a step,
+    // so the hand comes there by its own lag and top speed
+    const boomAt = empty ? boomDepth(world, side) : null;
+    if (boomAt) {
+      const free = (p: Vec3) => boomAt({ ...to, p }) <= 0;
+      goal = clearOfBoom(side, goal, free);
+      // (AND NOT THROUGH IT TO THAT PLACE: where the straight way there is not clear the hand keeps to the clear
+      // place nearest where it is, on its side of the boombox, until the way is clear. MEASURED before this, the
+      // place asked already clear: after Tab, on its way to the pointer's place past the boombox, the hand went
+      // through it, 6,529 points of skin, 19 ticks.)
+      for (let k = 1; k < BOOM_CLEAR.wayParts; k++) {
+        if (free(lerp3(h.p, goal, k / BOOM_CLEAR.wayParts))) continue;
+        goal = clearOfBoom(side, h.p, free);
+        break;
+      }
+    }
     // A STACK, A CARD OR THE KEYS OVER A PLACE PAST THE BOUND (ruling B1319, 2 c and d): the hand waits with the thing
     // inside the bound, as far inside as the last stroke is long, while the button is held; when the button comes
     // up (h.sendTo) the stroke sends the thing to the pointer's place. (Let go as the hand came to the bound, the
