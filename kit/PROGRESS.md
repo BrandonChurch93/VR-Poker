@@ -43,6 +43,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 565, Dec 16, 2026, 7:53 AM MT, clock stamped 7:54 on recovery. Attached Working Looks 1430 Next ante after showdown, 1431 Opening the wrist guide, 1432 Returning to the lobby, 1433 A second night without storage, all 1280x720. MEASURED: the four are from visitor 696 on local play F with storage refused, not the public page. Table Test 05 One hand from the seat, the last finished test from C, 121 s, stereo AAC and H.264 at 30 fps; the talk around 1:34 overlaps, not the closing preview. All five shares persisted. Direct to Brandon, routine status, morning notice already delivered in 563.
+
 - Status 564, Dec 16, 2026, 7:29 AM MT. Working Looks 1427 Retry after interruption, 1428 Ready without browser storage and 1429 At the table after retry are from the local play folder F (56e29789c). Table Test 05 One hand from the seat is the last finished rough 121 s file from C, with voices crossing near 1:34. It is not the closing preview. These are already attached. Neither the shots nor the video prove a change at the public address. Ordinary notice suppressed; no held overnight items.
 
 - Status 563, Dec 16, 2026, 7:06 AM MT. Working Looks 1423 Donnie at the first visit, 1424 Returning to the table, 1425 Payout from the seat, 1426 Ready for hand two. Table Test 05 One hand from the seat: rough 121 s viewing copy of C (60f96dcea), not the closing preview. There is an offline voice overlap near 1:34. Local desktop evidence, not a new deployment. No change to quality, spending or review stops.
@@ -620,13 +622,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 7:28 AM MT
+- Tick: Dec 16, 2026, 7:54 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 234 h 59 min (open); phase 4 234 h 59 min (open); phase 5 234 h 59 min (open); phase 6 10 h 15 min (open); phase 7 10 h 15 min (open).
-- Last status: Dec 16, 2026, 7:28 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 235 h 25 min (open); phase 4 235 h 25 min (open); phase 5 235 h 25 min (open); phase 6 10 h 40 min (open); phase 7 10 h 40 min (open).
+- Last status: Dec 16, 2026, 7:54 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2679,6 +2681,11 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8654 to B8660 (same interval). Keep testing the show, the glass, the open palm, the deals, draws, fines and swaps, the return of three piles on seed 1, the physical visitor with storage refused, and shop regressions including the pen. Keep the slope bound and the 34 straight card paths. STATED: the retimed take is not ready to deliver; G4.22 is still cut. The staged hand remains a test only. MEASURED: 694 had an interrupted request, showed Try again, opened the controls and the nine credit paragraphs, entered the seat without storage at tick 18 on E1.01, 103 normal requests with no further failures. The separate Vince C6.21 viewer said NO FILE at tick 48 despite a packed face row; investigate loading and playback. 695 independently at tick 15 has Donnie's E1.01. 1,719 built, 119 stand-ins in 1,838 rows; not a project score. Gameplay ledger reread: 842 entries, 25,407 credits, 407 over the 25,000 limit. MEASURED: 4,538 byte-identical archived generated files consolidated by hard link on tmpfs, saving 251.89 MiB. Do not write into those archived files.
 - B8661 and B8662 (Dec 16, 7:28 AM MT). Joining the silent-line mixer and the headset recenter work on F. Protect value conservation after purchases, distinguish intended key stakes from incidental ones, test lost hands and controller changes while carrying cards or money. STATED: the joiner's 35-file selection passed in 33 files, two reporting differences on Sal's pot and the end-by-hands fixtures. The table's offered glass fix covers the observed Sal crossing, not every hypothetical approach by Vince. Check the evidence on the actual joined branch.
 
+- B8663 to B8671, Dec 16, after 7:28 AM MT. Continue the signed-out visitor, the lost viewer Play investigation, the actual cash transfer, deal, swap, matching three stacks and buyer hand. MEASURED: 696 completes a mouse-hand visit with browser storage refused, seed 1987. Vince wins, total 800 to 800; next ante 9830, watch guide 10012, lobby 10774. Same page night 2 (Donnie), reload night 1 (Sal); 0 page errors. No direct move keys. 699 passed 59/59 and 701 passed 68/68. Pushed dec4d6c32 on lead/gameplay: one cash stack to Vince's free left hand and pile, right hand free for his ante, Donnie's matching catch preserved. 703 viewer browser case passed with controlled out-of-order responses. Actual packed viewer with sound still to confirm.
+- B8672 to B8678, Dec 16, before 7:50 AM MT. No paid calls. Check the fix to the mix on existing takes, the unvoiced gestures without pretending they are words, table returns and held money, watch recenter, and card re-entry. MEASURED: 703 on the local software renderer showed two browser headset failures; reproduce and isolate with the XR builder. 704 passed rough and film: Vince's biggest wrist step on the peanut catch now 39.93 mm against a limit of 60, with seek and contact guards. The 689 failures on the earlier tree stand until checked. B8678 resumed one stopped table worker on the three-pile return at 6309e244b6, no change of ownership.
+- B8679 to B8683, Dec 16, after 7:49 AM MT. Target a working rough-tier 162 s hand and gags test in 4 equal sections of 1,215 frames at 30 fps, one whole mix. No start until the exact clean checkout, level, no cuts/overlaps and identical control and take checks on each machine; use 3 if needed. STATED by gates: on the longer recording 42 of 42 voiced lines whole with no overlap; G4.22 only 8.89 dB above the rest where 10 is required. Further work before recording. Lead to address guide/caption collision on night.first seed 1987 tick 7440 and dedicated collection of the fine. Declined 212 extra game ticks for Sal's swap, keep the original deal timing. Joiner owns swap, men and first table coordinate B5.01's return.
+- B8684 to B8686, Dec 16, 7:53 AM MT. STATED: the browser emulator's four tests passed on c65ecf7fb with fewer redundant draws. Independent verification on the join still due, physical Quest UNKNOWN. Continue hands, speechless acts and shop regressions first. Check space for eventual preview work. MEASURED on two agent images at tick 7440: watch text is legible from normal view, two rows obscured by the portrait caption in close view.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2940,6 +2947,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 7:54 AM MT. 40323 is the local static F host. 696, 699, 701 and 704 done, see B8663 to B8678. 689 check remaining files at 8:17. 703 viewer passed, headset and film shader timeout, rough shader clean. 705 lineplay and nightend (allow 6 minutes then split), 706 type check (allow 2 minutes). Workspace slow or unresponsive around 7:50 to 7:54, then recovered, files checked. Keep browser and large type/build workloads apart. Reclaimed duplicate staging space only where the files compared equal. Follow with focused shop, viewer on a fresh play build and another check of the one existing public address.
+
 - Dec 16, 7:29 AM MT. Local server 40323, embedded play F. 695 reached its seat. 696 is the next whole desktop visitor with storage refused (allow 16 minutes, then check the remaining transitions in short pieces). 689 is the serial 32-file joined check, account for the slow night tests separately (allow 32 minutes, split remainder at twice the estimate). Next: trace the packed face viewer, run the targeted headset check and both room shader checks on the next join. Keep browsers serial. Upload still open for the single public address.
 
 - Dec 16, 6:29 AM MT. Two E test groups in progress after a workspace slowdown; isolate any failures on the actual commit. The narrow film shader retry has a 3 minute test limit; run one browser at a time. Next: rebuild the checked embedded folder, host check, client and new visitor, allow 8 minutes per step. The old address remains until an update and signed-out visit succeed. The full hand is a separate job on the capture machine, not finished at this entry.
@@ -2979,6 +2988,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 7:54 AM MT. Ten active: whole_game_joiner (B8676/80/82); whole_read_third_reader (B8665/73); table_builder_twenty (B8678); table_builder_twentyone (Sal's show and a glass); men_builder (B8671/83); shop_builder (B8660/70/85); sound_builder (B8672/81); gates_builder (B8666/79); donnie_head_second (B8674/86); world_light_m193 (B8675/77/84). At most ten at once, 20 min reports and 120 min assignments. No separate new rendering workers started.
 
 - Dec 16, 7:29 AM MT. Same ten roles: whole_game_joiner (B8643, B8661); whole_read_third_reader (B8656); table_builder_twenty (seed 1 three-stack return); table_builder_twentyone (B8654, B8657); men_builder (B8655); shop_builder (B8660); sound_builder (B8650); gates_builder (B8651, B8658); donnie_head_second (B8644, B8659); world_light_m193 (B8649, B8662). Work on actions, not appearance. Time limits unchanged.
 
