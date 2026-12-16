@@ -97,6 +97,23 @@ export const headDrawnTurn = (made: HeadDrawn): Readonly<Quat> | undefined => (m
  * not the hands' gate: this file names nothing of the shop.
  */
 export const HEAD_GATE_M = 0.84;
+/**
+ * A MAN OUT OF HIS CHAIR (the lead's B8392, Dec 16, 2026: "tests/hands.head-gate.test.ts fails the serve at 431 ...
+ * a fix without losing the no-read fast path on plain play or reducing coverage"). MEASURED on lead/gameplay
+ * b36a6909d604 (night.later, seed 1987, each thing of the shop bought once and 900 ticks played, and 3000 plain
+ * ticks): one action of the three men carries a drawn head past what the gate at his eyes holds, Sal's "take the
+ * money" (src/scenes/sal/built/fine.ts, TAKE_ACTION): he leans over the felt for the price and the middle of his
+ * head goes 0.641 m from his eyes of the layout, so its skin 0.8451 m and a hand that touches it 0.9999 m. His
+ * serve takes it 0.428 m and every other action of the three at most 0.255 m.
+ * The gate is not made wider (B8337: "do not raise the distance bar"). While his row names that action the gate
+ * has a second middle, `fromEyes` off his eyes of the layout and over the felt, with the same reach. The port asks
+ * the wrists of it by arithmetic first and reads the row's action (a string, no sum) only with a wrist inside
+ * it; headDrawn is read only when the action is the one named. On every other tick the gate is the one at his
+ * eyes and nothing else, so a plain night reads his head as often as before: never.
+ */
+export const HEAD_GATE_LEAN: Readonly<Record<string, { readonly action: string; readonly fromEyes: Readonly<Vec3> } | undefined>> = {
+  Sal: { action: "take the money", fromEyes: [0, 0.113, 0.334] },
+};
 
 /** The row's headDrawn, when it is written in either form. */
 export const headDrawnOf = (row: unknown): HeadDrawn | undefined => {

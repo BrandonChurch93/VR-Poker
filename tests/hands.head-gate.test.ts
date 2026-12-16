@@ -54,7 +54,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Inputs, InputSource, Quat, Vec3, World } from "../src/core/world";
 import { eggDepth } from "../src/hands/egg";
-import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_M, headDrawnKind, headDrawnMiddle, headDrawnOf, headDrawnTurn } from "../src/hands/head-ball";
+import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_LEAN, HEAD_GATE_M, headDrawnKind, headDrawnMiddle, headDrawnOf, headDrawnTurn } from "../src/hands/head-ball";
 import { rot } from "../src/hands/math";
 import type { Solid } from "../src/hands/port";
 import { HAND, handPoints } from "../src/hands/skeleton";
@@ -71,7 +71,7 @@ import { readTheList } from "../src/sound/testing/listread";
 type Man = (typeof HEAD_BALL_MEN)[number];
 type Ball = Extract<Solid, { kind: "ball" }>;
 type Made = { p: Vec3; q?: Quat; halfM?: Vec3; radiusM?: number; next?: { p: Vec3; q?: Quat } };
-type Row = { headDrawn?: Made; head?: Vec3 };
+type Row = { headDrawn?: Made; head?: Vec3; action?: string };
 
 const HALF: Vec3 = [0.1643, 0.2429, 0.1821];
 const Q1: Quat = [0.2567, 0.1227, -0.0329, 0.9581];
@@ -407,11 +407,43 @@ describe("the gate reaches as far as a hand can touch Sal's head (the lead's B31
     let lean = 0;
     let extreme: { c: Vec3; q: Quat; half: Vec3; at: Vec3 } | null = null;
     const forms = new Set<string>();
+    // OUT OF HIS CHAIR (the lead's B8392; src/hands/head-ball.ts, HEAD_GATE_LEAN). While his row names the action
+    // "take the money" the gate has a second middle over the felt; on those ticks the solid's farthest point is
+    // measured from whichever of the gate's two middles holds the whole of it nearer, and the reach is the same
+    // 0.84 m. On every other tick it is measured from his eyes as before. What it is from his eyes alone on those
+    // ticks is printed (it is what failed this row: 0.8451 m, with the hand 0.9999 m).
+    const leanGate = HEAD_GATE_LEAN.Sal!;
+    const second: Vec3 = [eyes[0] + leanGate.fromEyes[0], eyes[1] + leanGate.fromEyes[1], eyes[2] + leanGate.fromEyes[2]];
+    expect(readFileSync(repoPath("src", "scenes", "sal", "built", "fine.ts"), "utf8"), "the action named is the one Sal's take is played under").toContain(`export const TAKE_ACTION = "${leanGate.action}";`);
+    let outFar = 0;
+    let outTicks = 0;
+    let outFromEyes = 0;
+    let outTick = -1;
+    let outLean = 0;
+    let outSum = 0;
+    let outExtreme: { c: Vec3; q: Quat; half: Vec3; at: Vec3; far: number } | null = null;
     for (let t = 0; t < SERVE_TICKS; t++) {
       night.engine.step(1);
       const row = world.men.Sal as unknown as Row;
       const drawn = headDrawnOf(row);
       const kind = headDrawnKind(drawn);
+      if (row.action === leanGate.action) {
+        expect(drawn && kind === "egg", `tick ${world.tick}: his head is an ellipsoid while he takes the money`).toBe(true);
+        const c = headDrawnMiddle(drawn!);
+        const q = unit(headDrawnTurn(drawn!) as Quat);
+        const half = drawn!.halfM!;
+        const fromEyes = farOf(eyes, c, q, half);
+        outTicks++;
+        outFar = Math.max(outFar, Math.min(fromEyes, farOf(second, c, q, half)));
+        outLean = Math.max(outLean, dist(c, eyes));
+        outSum = Math.max(outSum, Math.min(dist(c, eyes), dist(c, second)) + Math.max(half[0], half[1], half[2]));
+        if (fromEyes > outFromEyes) {
+          outFromEyes = fromEyes;
+          outTick = world.tick;
+          outExtreme = { c: [c[0], c[1], c[2]], q, half: [half[0], half[1], half[2]], at: farPointOf(eyes, c, q, half), far: fromEyes };
+        }
+        continue;
+      }
       let f: number;
       if (drawn && kind === "egg") f = farOf(eyes, headDrawnMiddle(drawn), headDrawnTurn(drawn)!, drawn.halfM!);
       else if (drawn && kind === "ball") f = dist(headDrawnMiddle(drawn), eyes) + drawn.radiusM!;
@@ -435,6 +467,14 @@ describe("the gate reaches as far as a hand can touch Sal's head (the lead's B31
         `the open hand's reach ${reach.toFixed(4)} m; together ${(far + reach).toFixed(4)} m against the gate's ${HEAD_GATE_M} m`,
     );
     expect(far + reach, "the solid's farthest point from his eyes plus the open hand's reach, metres").toBeLessThanOrEqual(HEAD_GATE_M);
+    console.log(
+      `[head-gate] out of his chair, ${outTicks} ticks under "${leanGate.action}": the solid's farthest point from the nearer of the gate's two middles ${outFar.toFixed(4)} m, ` +
+        `with the open hand's reach ${(outFar + reach).toFixed(4)} m against the gate's ${HEAD_GATE_M} m; from his eyes alone ${outFromEyes.toFixed(4)} m on tick ${outTick} (with the hand ${(outFromEyes + reach).toFixed(4)} m), ` +
+        `the middle ${outLean.toFixed(4)} m from his eyes; the second middle stands ${dist(second, eyes).toFixed(4)} m from his eyes`,
+    );
+    expect(outTicks, "ticks of the serve on which he took the money").toBeGreaterThan(100);
+    expect(outFar + reach, "out of his chair: the solid's farthest point from the nearer middle of the gate plus the open hand's reach, metres").toBeLessThanOrEqual(HEAD_GATE_M);
+    expect(outSum + reach, "out of his chair: the middle's distance to the nearer middle of the gate, the largest half size and the reach, metres").toBeLessThanOrEqual(HEAD_GATE_M);
 
     // THE NEAR AND THE FAR CASE AT THE EXTREME (the lead's B8273: "keep a near and far case to prove it"). His head
     // as it stood on the farthest tick is written into a counted row of another night. FAR: a wrist 1 micrometre
@@ -481,6 +521,57 @@ describe("the gate reaches as far as a hand can touch Sal's head (the lead's B31
     // The sum that needs no night: the farthest the head's middle went, its largest half size and the hand's reach.
     const sum = lean + Math.max(ex.half[0], ex.half[1], ex.half[2]) + reach;
     expect(sum, "the middle's farthest lean, the largest half size and the open hand's reach together, metres").toBeLessThanOrEqual(HEAD_GATE_M);
+    // OUT OF HIS CHAIR, THE SAME THREE CASES (B8392). His head as it stood farthest from his eyes while he took the
+    // money, in the same counted row. The wrist where the open hand's fingertip stands 2 mm in the skin at the
+    // head's farthest point from his eyes: outside the gate at his eyes. PLAIN: his row names another action: his
+    // head is not read (the head is not there on such a tick). TAKING: his row names the action: read once, the
+    // solid is the head as drawn and keepOut moves the wrist out, held back by "Sal.head". FAR: the action named
+    // and the wrist 1 micrometre outside the second middle's reach, on the side away from his eyes: not read.
+    expect(outExtreme, "he took the money within the serve's ticks").not.toBeNull();
+    const ox = outExtreme!;
+    const ou: Vec3 = [(ox.at[0] - eyes[0]) / ox.far, (ox.at[1] - eyes[1]) / ox.far, (ox.at[2] - eyes[2]) / ox.far];
+    const oturn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(tip[0] / tipLen, tip[1] / tipLen, tip[2] / tipLen), new THREE.Vector3(-ou[0], -ou[1], -ou[2]));
+    const od: Vec3 = rot([oturn.x, oturn.y, oturn.z, oturn.w], [tip[0], tip[1], tip[2]]);
+    other.rows.Sal.headDrawn = { p: ox.c, q: ox.q, halfM: ox.half, radiusM: Math.min(ox.half[0], ox.half[1], ox.half[2]) };
+    const outTried = (wrist: Vec3, action: string) => {
+      other.rows.Sal.action = action;
+      other.put("right", wrist);
+      const was = other.reads.Sal.headDrawn + other.reads.Sal.head;
+      const solids = tablePort.solids(other.world);
+      const read = other.reads.Sal.headDrawn + other.reads.Sal.head - was;
+      const kept = keepOut(wrist, [{ d: od, r: HAND.tipRadius }], layout.feltY, layout.tableRadius, solids, { feltRadius: layout.feltRadius ?? layout.tableRadius, railRise: layout.railRise ?? 0 });
+      const depth = eggDepth(ox.c, ox.q, ox.half, [wrist[0] + od[0], wrist[1] + od[1], wrist[2] + od[2]], HAND.tipRadius, out);
+      return { read, kept, depth, from: dist(wrist, eyes), fromSecond: dist(wrist, second), head: solids.find((s) => s.name === "Sal.head") as Ball };
+    };
+    const touchAt = ox.far + reach - 0.002;
+    const touch: Vec3 = [eyes[0] + ou[0] * touchAt, eyes[1] + ou[1] * touchAt, eyes[2] + ou[2] * touchAt];
+    const was = other.rows.Sal.action ?? "idle";
+    expect(was, "the counted night's Sal is not taking money").not.toBe(leanGate.action);
+    const plainCase = outTried(touch, was);
+    expect(plainCase.from, "plain: the wrist is outside the gate at his eyes, metres").toBeGreaterThan(HEAD_GATE_M);
+    expect(plainCase.fromSecond, "plain: the wrist is inside the second middle's reach, metres").toBeLessThan(HEAD_GATE_M);
+    expect(plainCase.read, "plain: reads of his head with another action named").toBe(0);
+    const takingCase = outTried(touch, leanGate.action);
+    expect(takingCase.read, "taking: reads of his head").toBe(1);
+    expect(takingCase.head.half, "taking: the solid is the head as drawn").toEqual(ox.half);
+    expect(dist(takingCase.head.c, ox.c), "taking: the solid's middle from the drawn head's, metres").toBeLessThan(1e-9);
+    expect(takingCase.depth, "taking: the fingertip's depth in the head as drawn, metres").toBeGreaterThan(0.001);
+    expect(takingCase.depth, "taking: the fingertip's depth in the head as drawn, metres").toBeLessThan(0.003);
+    expect(takingCase.kept.moved, "taking: the hands' keepOut moves the wrist out").toBe(true);
+    expect(takingCase.kept.by?.name, "taking: what held the hand back").toBe("Sal.head");
+    const away = dist(second, eyes);
+    const ov: Vec3 = [(second[0] - eyes[0]) / away, (second[1] - eyes[1]) / away, (second[2] - eyes[2]) / away];
+    const farOut = outTried([second[0] + ov[0] * (HEAD_GATE_M + 1e-6), second[1] + ov[1] * (HEAD_GATE_M + 1e-6), second[2] + ov[2] * (HEAD_GATE_M + 1e-6)], leanGate.action);
+    expect(farOut.read, "far, taking: reads of his head with the wrist outside both").toBe(0);
+    const justIn = outTried([second[0] + ov[0] * (HEAD_GATE_M - 1e-6), second[1] + ov[1] * (HEAD_GATE_M - 1e-6), second[2] + ov[2] * (HEAD_GATE_M - 1e-6)], leanGate.action);
+    expect(justIn.from, "just inside the second middle's reach: outside the gate at his eyes, metres").toBeGreaterThan(HEAD_GATE_M);
+    expect(justIn.read, "just inside the second middle's reach, taking: reads of his head").toBe(1);
+    other.rows.Sal.action = was;
+    console.log(
+      `[head-gate] out of his chair, the extreme, tick ${outTick}: the wrist ${(plainCase.from * 1000).toFixed(1)} mm from his eyes and ${(plainCase.fromSecond * 1000).toFixed(1)} mm from the second middle; ` +
+        `plain ("${was}"): reads ${plainCase.read}; taking: reads ${takingCase.read}, the fingertip ${(takingCase.depth * 1000).toFixed(2)} mm in, pushed out by ${takingCase.kept.by?.name}; ` +
+        `1 micrometre outside the second reach, taking: reads ${farOut.read}; 1 micrometre inside: reads ${justIn.read}`,
+    );
     // The hands' gate names nothing of the shop: its look is the shop's own (the lead's B8276).
     expect(/from "\.\.\/shop/.test(readFileSync(repoPath("src", "hands", "head-ball.ts"), "utf8")), "src/hands/head-ball.ts reads the shop").toBe(false);
     console.log(

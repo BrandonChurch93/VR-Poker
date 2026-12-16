@@ -17,7 +17,7 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
-import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
+import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_LEAN, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
 import { fanAimOf } from "../scenes/table/fanhold";
 import { workingEnd } from "../shop/things";
 import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../shop/touch";
@@ -232,6 +232,8 @@ export const realTablePort = (): TablePort => {
   // and the world and the tick of the call before, so that a head's last place is never carried from one night into
   // another or back over a night's reset.
   let eyes: Vec3[] | null = null;
+  // a man out of his chair (HEAD_GATE_LEAN): the gate's second middle, and the action that opens it
+  let leans: ({ action: string; at: Vec3 } | null)[] | null = null;
   let seenWorld: WeakRef<object> | null = null;
   let seenTick = 0;
   const read: HeadRead = { kind: null, p: undefined, q: undefined, halfM: undefined, radiusM: NaN };
@@ -475,8 +477,9 @@ export const realTablePort = (): TablePort => {
       // made anew but, once, the turn and the half sizes of a head that shows them first.
       //
       // ONLY WHERE A HAND CAN REACH IT (the lead's B3099): a man's row is read on a call on which one of the two
-      // wrists, as it stands in the world, is within HEAD_GATE_M of his eyes of the layout. On any other call
-      // nothing of his row is read, neither headDrawn (it may be a sum made when it is read) nor head, and his
+      // wrists, as it stands in the world, is within HEAD_GATE_M of his eyes of the layout (or, while his row names
+      // the action of HEAD_GATE_LEAN, of that second middle: B8392). On any other call
+      // neither headDrawn (it may be a sum made when it is read) nor head is read of his row, and his
       // head's solid stays at its last place. headDrawn is asked once on such a call and its next once, p and q only
       // where next does not carry them (readHeadDrawn, src/hands/head-ball.ts). On the first
       // call of a night (another world, or the same world at an earlier tick) the three heads' solids stand as they
@@ -492,6 +495,11 @@ export const realTablePort = (): TablePort => {
         { kind: "room", name: "walls", min: [ROOM.x0, 0, ROOM.z0], max: [ROOM.x1, ROOM.ceiling, ROOM.z1] },
       ];
       eyes ??= MEN_NAMES.map((name) => eyesOf(name));
+      leans ??= MEN_NAMES.map((name, i) => {
+        const lean = HEAD_GATE_LEAN[name];
+        const e = eyes![i]!;
+        return lean ? { action: lean.action, at: [e[0] + lean.fromEyes[0], e[1] + lean.fromEyes[1], e[2] + lean.fromEyes[2]] } : null;
+      });
       const tick = world?.tick ?? 0;
       const another = world ? seenWorld?.deref() !== world : false;
       if (another || tick < seenTick) {
@@ -514,7 +522,12 @@ export const realTablePort = (): TablePort => {
       for (let i = 0; i < MEN_NAMES.length; i++) {
         const ball = solid[2 * i]!;
         const e = eyes[i]!;
-        if (!near(left, e) && !near(right, e)) continue;
+        if (!near(left, e) && !near(right, e)) {
+          // out of his chair (HEAD_GATE_LEAN): the wrists are asked first, then the name of what he does, a string
+          const lean = leans[i];
+          if (!lean || (!near(left, lean.at) && !near(right, lean.at))) continue;
+          if (world?.men?.[MEN_NAMES[i]!]?.action !== lean.action) continue;
+        }
         const row = world?.men?.[MEN_NAMES[i]!];
         // headDrawn.next (B2972, 2), where it is written: the head as drawn one tick on, which the hands' step meets
         const drawn = readHeadDrawn(row, read);
