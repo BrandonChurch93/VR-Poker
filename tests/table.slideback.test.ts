@@ -446,7 +446,13 @@ describe("the slide played backward: a thing of the player's comes back over the
     layAt(things, card, 0.04999961461399336, -0.08000049792212717, [-0.12457500176364596, 0, 0.9922101939284779, 0]);
     for (let i = 0; i < 20; i++) made.step();
     const feltTop = TABLE.feltY + halfOf(card);
-    expect(stacks.map((g) => Math.round((g.p[1] + halfOf(g) - TABLE.feltY) * 1000)), "the pile's tops over the felt, mm").toEqual([6, 12, 12, 18]);
+    // RESTATED Dec 15, 2026 by the table's first builder (the lead's B8158; the pot's rule of B8037 item 4,
+    // things.ts THE POT'S RULE): a pot stack rests on the highest pot stack its OUTLINE lies over, not only on
+    // what is under its middle, so these four lie at four levels, 6, 12, 18 and 24 mm, and none lies IN another.
+    // By the middle's rule they lay at 6, 12, 12, 18 (two of them in one another by 61.5 mm), which the title's
+    // "three stacks, 18 mm high" still says: the title is left as it stood so lists that name the row hold.
+    // Everything the row asks of the CARD is unchanged.
+    expect(stacks.map((g) => Math.round((g.p[1] + halfOf(g) - TABLE.feltY) * 1000)), "the pile's tops over the felt, mm").toEqual([6, 12, 18, 24]);
     expect((card.p[1] - feltTop) * 1000, "the card lies on the felt, mm over it").toBeCloseTo(0, 3);
     const over = stacks.filter((g) => gapBetween(footprintOf(card), footprintOf(g)) === 0);
     expect(over.map((g) => g.id), "its edge lies over these stacks' edges, seen from above").toContain("stack.Sal.14");

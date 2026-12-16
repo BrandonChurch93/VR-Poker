@@ -83,3 +83,35 @@ describe("a thing the shop says is used up (world.shop.usedUp)", () => {
     expect(rocket.heldBy).toBe("right");
   });
 });
+
+describe("a bought thing a man takes and keeps (world.shop.taken; the shop's ask of Dec 15, 2026, 10:38 PM MT, the lead's B8161)", () => {
+  it("named in `taken` for one tick, a camera in the right hand is let go and away, and so is a can that lies on the felt; a glass in the left hand not named stays; `back` brings the camera back into the air", () => {
+    const n = night();
+    n.step(3);
+    const camera = n.held("bought.1", "camera", "right", 0.15);
+    const glass = n.held("bought.2", "glass", "left", -0.2);
+    const can = makeThing(n.world.things, "tonic", [0.05, TABLE.feltY + kindOf("tonic").size[1] / 2, 0.2], { id: "bought.3", owner: "You", data: { bought: "bought.3", item: "tonic" } });
+    n.step(5);
+    (n.world.shop as { taken?: readonly string[] }).taken = ["bought.1", "bought.3", "no such thing"];
+    n.step(1);
+    delete (n.world.shop as { taken?: readonly string[] }).taken;
+    expect([camera.where, camera.heldBy], "the camera").toEqual(["away", null]);
+    expect(can.where, "the can").toBe("away");
+    expect([glass.where, glass.heldBy], "the glass").toEqual(["hand", "left"]);
+    n.step(30);
+    expect(camera.where).toBe("away");
+    // The word that is no list changes nothing.
+    (n.world.shop as unknown as { taken: unknown }).taken = "bought.2";
+    n.step(1);
+    delete (n.world.shop as { taken?: unknown }).taken;
+    expect([glass.where, glass.heldBy]).toEqual(["hand", "left"]);
+    // The return is the ball's road: `back`, for one tick.
+    (n.world.shop as { back?: unknown }).back = [{ id: "bought.1", p: [-0.5, 1.0, 0.2], v: [1.2, 1, 0.3] }];
+    n.step(1);
+    delete (n.world.shop as { back?: unknown }).back;
+    expect(camera.where, "the camera given back").not.toBe("away");
+    expect(camera.heldBy).toBe(null);
+    n.step(240);
+    expect(camera.where === "table" || camera.where === "floor", `the camera lies (${camera.where})`).toBe(true);
+  });
+});

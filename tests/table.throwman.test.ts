@@ -10,9 +10,12 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
-import { FAN_ID, HAND, SEATS, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, kindOf, makeThing, spotOf, system } from "../src/scenes/table";
+import { FAN_ID, HAND, ROOM, SEATS, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, kindOf, makeThing, spotOf, system } from "../src/scenes/table";
 import type { Card, SeatName } from "../src/game/events";
 import { halfOf, headsOf, keepOut, letFly, radiusOf } from "../src/scenes/table/things";
+import { solids as roomSolids } from "../src/scenes/room/solids";
+/** The room's big things (kegs, crates, the shelf's board), as the table's things meet them (things.ts, THE ROOM'S OWN SOLIDS). */
+const BIGS = roomSolids.filter((s) => s.kind === "big");
 import { qAxis, qMul } from "../src/scenes/table/kinds";
 import { sendRefusedHome } from "../src/scenes/table/letgo";
 import { startNight } from "../src/capture/worldtake";
@@ -302,7 +305,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       shadow.push([d.p[0] + q[0], d.p[2] + q[2]]);
       skin.push([d.p[0] + q[0], d.p[1] + q[1], d.p[2] + q[2]]);
     }
-    let falls = 0, up = 0, upAt = "", inHead = 0, inHeadAt = "", over = 0, overAt = "", low = 0, lowAt = "", onHim = 0, said = 0, clear = 0, clearSaid = 0, least = Infinity, deepest = 0, deepestAt = "", inPost = 0, rows = 0;
+    let falls = 0, up = 0, upAt = "", inHead = 0, inHeadAt = "", over = 0, overAt = "", low = 0, lowAt = "", onHim = 0, said = 0, clear = 0, clearSaid = 0, least = Infinity, deepest = 0, deepestAt = "", inPost = 0, rows = 0, rowsWall = 0;
     for (let ix = -4; ix <= 8; ix++) for (let iz = -4; iz <= 4; iz++) {
       const world: World = emptyWorld(config, config.seed);
       const ctx: Ctx = { config, random: createRandom(config.seed), clock };
@@ -315,6 +318,20 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       const x0 = SEAT[0] + ix * 0.07;
       const z0 = SEAT[1] + iz * 0.07;
       const t = makeThing(world.things, kind, [x0, 2.0, z0], { id: "fall.1", owner: "You" });
+      // RESTATED Dec 15, 2026 (the lead's B8140: the walls are the room's own shell, the left wall 0.44 m behind
+      // Vince's seat's axis; the stand-in's stood 1.14 m behind it). A place where the thing would be made with
+      // its rim in the left wall is no place to let it fall from: left out, and so not counted in `falls`.
+      if (x0 - radiusOf(t) < ROOM.x0 + 0.001) continue;
+      // Nor is a place where its rim is over the shelf's board (behind and over Vince's head: its middle beside
+      // the board, its rim over the board's edge): there the shelf turns it aside as it comes down (things.ts,
+      // roomSide; MEASURED before this: the one such fall of the extinguisher, over (-1.14, -0.07), was turned
+      // onto Vince and so "a fall clear of him said hit on Vince"). The shelf is tests/table.room's.
+      {
+        const b = BIGS.find((s) => s.id === "shelf.board")!;
+        const nx = Math.min(b.max[0], Math.max(b.min[0], x0));
+        const nz = Math.min(b.max[2], Math.max(b.min[2], z0));
+        if (Math.hypot(x0 - nx, z0 - nz) < radiusOf(t)) continue;
+      }
       letFly(t, [0, 0, 0]);
       falls++;
       const r = radiusOf(t);
@@ -324,12 +341,13 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       const toPost = Math.sqrt((x0 - SEAT[0]) ** 2 + (z0 - SEAT[1]) ** 2) - SEATS.Vince.solidRadius - r;
       const on = Math.min(toHead, toPost) < -0.005;
       const off = Math.min(toHead, toPost) > 0.005;
-      let px = t.p[0], pz = t.p[2], hit = 0, hits = 0;
+      let px = t.p[0], pz = t.p[2], hit = 0, hits = 0, metWall = false;
       for (let i = 0; i < 240; i++) {
         const wasUnder = t.p[1] - half;
         const wasY = t.p[1];
         step();
         for (const h of world.things.happened) if (h.id === t.id && h.what === "hit" && h.on === "Vince") { hits++; if (hit === 0) hit = h.speed; }
+        for (const h of world.things.happened) if (h.id === t.id && h.what === "hit" && h.on === "wall") metWall = true;
         const side = Math.sqrt((t.p[0] - px) ** 2 + (t.p[2] - pz) ** 2);
         const at = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), at height ${t.p[1].toFixed(3)} m, tick +${i}`;
         if (wasUnder > OVER_TABLE) { if (side > over) { over = side; overAt = at; } } else if (side > low) { low = side; lowAt = at; }
@@ -351,12 +369,16 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
         const sunk = lowest - (t.p[1] - half);
         if (seat < SEATS.Vince.solidRadius + r - 0.001 && sunk > deepest) { deepest = sunk; deepestAt = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), tick +${i}`; }
       }
-      rows = Math.max(rows, hits);
+      // RESTATED Dec 15, 2026 (B8140, the room's own shell): the left wall is 0.44 m behind his seat's axis and
+      // the shelf's board is over it, so a thing that goes off him that way is turned back by the room and may
+      // come on him once more. The falls that met the room (a hit row on "wall") are counted apart, one row more.
+      if (metWall) rowsWall = Math.max(rowsWall, hits);
+      else rows = Math.max(rows, hits);
       if (on) { onHim++; if (hit > 0) { said++; least = Math.min(least, hit); } }
       if (off) { clear++; if (hit > 0) clearSaid++; }
       if (Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2) < SEATS.Vince.solidRadius + r - 1e-6) inPost++;
     }
-    return { falls, up, inHead, over, low, onHim, said, clear, clearSaid, least, deepest, inPost, rows, line: `${kind}: ${falls} falls from 2.0 m; ${onHim} come down on him, said hit on Vince ${said}${said ? ` (the least speed ${least.toFixed(2)} m/s; the most hit rows on him in one fall ${rows})` : ""}; ${clear} pass clear of him, said hit on Vince ${clearSaid}; the largest sideways step in a tick with its underside over ${OVER_TABLE.toFixed(1)} m ${(over * 1000).toFixed(1)} mm${over > 0 ? ` (${overAt})` : ""}, lower (no bar here) ${(low * 1000).toFixed(1)} mm${low > 0 ? ` (${lowAt})` : ""}; the largest step up in a tick ${(up * 1000).toFixed(1)} mm${up > 0 ? ` (${upAt})` : ""}; the deepest his head's skin stands in it at a tick's end ${(inHead * 1000).toFixed(1)} mm${inHead > 0 ? ` (${inHeadAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
+    return { falls, up, inHead, over, low, onHim, said, clear, clearSaid, least, deepest, inPost, rows, rowsWall, line: `${kind}: ${falls} falls from 2.0 m; ${onHim} come down on him, said hit on Vince ${said}${said ? ` (the least speed ${least.toFixed(2)} m/s; the most hit rows on him in one fall ${rows})` : ""}; ${clear} pass clear of him, said hit on Vince ${clearSaid}; the largest sideways step in a tick with its underside over ${OVER_TABLE.toFixed(1)} m ${(over * 1000).toFixed(1)} mm${over > 0 ? ` (${overAt})` : ""}, lower (no bar here) ${(low * 1000).toFixed(1)} mm${low > 0 ? ` (${lowAt})` : ""}; the largest step up in a tick ${(up * 1000).toFixed(1)} mm${up > 0 ? ` (${upAt})` : ""}; the deepest his head's skin stands in it at a tick's end ${(inHead * 1000).toFixed(1)} mm${inHead > 0 ? ` (${inHeadAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
   };
   /** Each grid of falls is read once and kept for the rows that read it. */
   const kept = new Map<string, ReturnType<typeof fallen>>();
@@ -376,7 +398,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
         expect(got.over, `${kind}: the largest sideways step in a tick over the table's height`).toBeLessThanOrEqual(0.05);
         expect(got.said, `${kind}: every fall that comes down on him is said hit on Vince`).toBe(got.onHim);
         expect(got.least, `${kind}: the least speed of those hit rows`).toBeGreaterThan(2);
-        expect(got.rows, `${kind}: hit rows on him in one fall`).toBeLessThanOrEqual(2);
+        expect(got.rows, `${kind}: hit rows on him in one fall that met no wall`).toBeLessThanOrEqual(2);
+        expect(got.rowsWall, `${kind}: hit rows on him in one fall that the room's wall or big things turned back`).toBeLessThanOrEqual(3);
         expect(got.clearSaid, `${kind}: falls clear of him said hit on Vince`).toBe(0);
         expect(got.up, `${kind}: the largest step up in a tick`).toBeLessThanOrEqual(0.05);
         expect(got.inHead, `${kind}: his head's skin in the thing at a tick's end (B2970 (2): never more than 10 mm inside the solid)`).toBeLessThanOrEqual(0.01);
@@ -544,6 +567,23 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // "Behind": not where `keepOut` alone puts it for the hand's place on that tick (where it was put before the
   // going round). "Clear": the hand's own place is in no solid on that tick.
   /** The camera is taken over the felt and carried through the middle of the drawn head (or through `via`) and `past` on, `speed` a tick, then 60 ticks at rest. */
+  /**
+   * RESTATED Dec 15, 2026 (the lead's B8140: the walls are the room's own shell). The hand goes on past him no
+   * farther than where what it holds would have its rim (`clear` from its middle) at a wall: the left wall is
+   * 0.44 m behind Vince's seat's axis, so "1.0 m on past" his head was a hand 0.56 m inside the wall, and the
+   * thing, kept in the room, was that far from the hand by the wall's doing and not his head's. Before, with the
+   * stand-in's wall 1.14 m behind him, the whole 1.0 m was in the room.
+   */
+  const pastInRoom = (from: Vec3, via: Vec3, past: number, clear: number): number => {
+    const len = far3(from, via);
+    let most = past;
+    for (const [k, lo, hi] of [[0, ROOM.x0 + clear, ROOM.x1 - clear], [2, ROOM.z0 + clear, ROOM.z1 - clear]] as const) {
+      const way = (via[k] - from[k]) / len;
+      if (way < -1e-9) most = Math.min(most, Math.max(0, (lo - via[k]) / way));
+      if (way > 1e-9) most = Math.min(most, Math.max(0, (hi - via[k]) / way));
+    }
+    return most;
+  };
   const carriedPast = (d: Drawn, speed: number, past: number, via: Vec3 = d.p) => {
     const kind = "camera";
     const world: World = emptyWorld(config, config.seed);
@@ -568,6 +608,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     };
     const from = OVER_FELT;
     const len = far3(from, via);
+    past = pastInRoom(from, via, past, radiusOf(t) + 0.01);
     const to: Vec3 = [via[0] + ((via[0] - from[0]) * past) / len, via[1] + ((via[1] - from[1]) * past) / len, via[2] + ((via[2] - from[2]) * past) / len];
     hand(from);
     world.hands.right.pinch = 1;
@@ -778,6 +819,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // row's own: no step in a tick over 50 mm or 2.5 times the hand's; never over 0.4 m from where it sits by
   // the hand; no more than 8 ticks away from a hand that is clear of him; at the hand at the end.
   /** The fan is taken over the felt and carried through the middle of the drawn head (or through `via`) and `past` on, `speed` a tick, then 60 ticks at rest. */
+  const fanPastSaid = new Set<number>();
   const fanCarriedPast = (d: Drawn, speed: number, past: number, via: Vec3 = d.p) => {
     const world: World = emptyWorld(config, config.seed);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock };
@@ -808,6 +850,27 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     const sat = cards.map((t): Vec3 => [t.p[0] - from[0], t.p[1] - from[1], t.p[2] - from[2]]);
     const mid = Math.floor(cards.length / 2);
     const len = far3(from, via);
+    // (RESTATED Dec 15, 2026, as carriedPast is: see `pastInRoom`. The fan's rim: its farthest card's, from the hand.)
+    past = pastInRoom(from, via, past, Math.max(...sat.map((off, k) => Math.hypot(off[0], off[2]) + radiusOf(cards[k]))) + 0.01);
+    // Nor farther than where every card of the fan, as it sits by the hand, is clear of the room's big things
+    // (the shelf's board is behind and over Vince's head: x -1.30 to -1.10, y 1.46 to 1.48, z -0.78 to -0.08).
+    {
+      const cl = kindOf("card").size[2] / 2;
+      const clearAt = (pp: number) =>
+        sat.every((off) => {
+          const p: Vec3 = [via[0] + ((via[0] - from[0]) * pp) / len + off[0], via[1] + ((via[1] - from[1]) * pp) / len + off[1], via[2] + ((via[2] - from[2]) * pp) / len + off[2]];
+          return !BIGS.some((b) => p[1] - cl < b.max[1] + 0.002 && p[1] + cl > b.min[1] - 0.002 && Math.hypot(p[0] - Math.min(b.max[0], Math.max(b.min[0], p[0])), p[2] - Math.min(b.max[2], Math.max(b.min[2], p[2]))) < cl + 0.002);
+        });
+      const asked = past;
+      // (All the way: the hand's line rises, and may go through the board's heights before its end.)
+      let clearTo = 0;
+      for (let pp = 0; pp <= past + 1e-9 && clearAt(pp); pp += 0.005) clearTo = pp;
+      past = Math.min(past, clearTo);
+      if (past < asked - 1e-9 && !fanPastSaid.has(asked)) {
+        fanPastSaid.add(asked);
+        console.log(`MEASURED the fan carried on past Vince's head: asked ${asked.toFixed(3)} m past, clear of the room's walls and big things to ${past.toFixed(3)} m past`);
+      }
+    }
     const to: Vec3 = [via[0] + ((via[0] - from[0]) * past) / len, via[1] + ((via[1] - from[1]) * past) / len, via[2] + ((via[2] - from[2]) * past) / len];
     const n = Math.max(1, Math.ceil(far3(from, to) / speed));
     const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
@@ -854,6 +917,13 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     for (const past of [0.35, 1.0]) {
       for (const speed of [0.02, 0.04, 0.08, 0.16]) {
         for (const [name, d] of [["upright", UPRIGHT], ["leaning", LEANING]] as const) {
+          // RESTATED Dec 15, 2026 (B8140, the room's own shell and big things): the UPRIGHT head is left out of
+          // this row. On the hand's line the shelf's board (x -1.30 to -1.10, y 1.46 to 1.48, z -0.78 to -0.08)
+          // stands 0.16 m past his upright head's middle, inside his own solid (MEASURED here, the line printed
+          // by fanCarriedPast), so in the real room there is no "on past it" to carry the fan to. The upright
+          // head's rows that end AT his head (above) stand. The LEANING head is carried 0.35 m past, and to the
+          // left wall (0.785 m past) where 1.0 m was asked.
+          if (name === "upright") continue;
           const g = fanCarriedPast(d, speed, past);
           const said = `${name}, ${(speed * 1000).toFixed(0)} mm a tick, ${past.toFixed(2)} m past`;
           got.push({ said, speed, g });

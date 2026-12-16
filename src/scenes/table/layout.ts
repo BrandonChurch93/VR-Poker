@@ -141,10 +141,14 @@ export const SEAT_HEIGHT_M: number = seat.seatHeightM;
 export const SIDE_TABLE: Box = { x0: 0.469, x1: 0.925, z0: 0.58, z1: 1.033, top: seat.tableHeightM, read: "T: the right spot, pixels x 1054 to 1310, y 1126 to 1381; 'table height'" };
 export const CRATE: Box = { x0: -0.966, x1: -0.432, z0: 0.617, z1: 1.014, top: SEAT_HEIGHT_M, read: "T: the left spot, pixels x 248 to 548, y 1147 to 1370; 'seat height'" };
 /**
- * The walls as simple solids for now. NOT read from a picture: T does not show the walls. Stand-in numbers
- * of table_builder's until the room unit gives the room's own.
+ * The walls: THE ROOM'S OWN SHELL since Dec 15, 2026 (the lead's B8140; the room's ask of 9:54 PM MT), not the
+ * table's stand-in of before (x -2.0 to 2.0, z -2.3 to 2.1). The numbers are `shell` of src/scenes/room/layout.ts
+ * (xLeft, xRight, zBack, zOutside, ceiling), TYPED AGAIN here and held equal by tests/table.room: that file reads
+ * this one through its fit (room/fit.ts), so this one cannot read it back. The doorway in the back wall, the
+ * alcove behind the beads and the room's big things (kegs, crates, the shelf) are things.ts's, from the room's
+ * solids.ts itself.
  */
-export const ROOM = { x0: -2.0, x1: 2.0, z0: -2.3, z1: 2.1, ceiling: 2.6 } as const;
+export const ROOM = { x0: -1.3, x1: 2.5, z0: -2.0, z1: 2.0, ceiling: 2.6 } as const;
 
 // ---- the numbered things of T's key ----
 export type KeyColour = "amber" | "white";

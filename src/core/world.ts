@@ -175,6 +175,17 @@ export interface ThingsSlice {
    * (Added by table_builder_twenty, the lead's leave B3483 (2), Dec 8, 2026.)
    */
   shownEarly?: { tick: number; n: number; happened: ThingHappening[] };
+  /**
+   * The way of Vince's own bowl, id "bowl.Vince", from his line E4.08 on (src/scenes/table/vincebowl.ts; kit/13,
+   * section 5; the lead's B8226, Dec 15, 2026): the ticks and the points of its middle. Absent before E4.08.
+   * (Added by table_builder_twenty.)
+   */
+  vinceBowl?: {
+    id: string; lineStart: number; madeTick: number; fromTick: number; downTick: number; letGoTick: number; restTick: number;
+    origin: Vec3; from: Vec3; down: Vec3; rest: Vec3; hand: "right" | "left";
+    /** True while no place on the felt is clear for it: he holds it out at `rest` from downTick to restTick. `back`: not taken, he took it back. */
+    held: boolean; back: boolean; slid: boolean; given: boolean;
+  };
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
   handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number; /** The hand's velocity in each of its last few ticks, newest last: what a throw is read from. (Added by table_builder_twenty, ruling B356.) */ moved?: Vec3[] }>;
   /**
