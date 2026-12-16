@@ -301,3 +301,7 @@
 ## 10:09 PM Dec 15: stage4 run
 - MEASURED: stage4 4d397d6c0afb: files 17, exit 0 16; tests passed 160, failed 1, skipped 0, todo 0, expected fail 0; red files so far: ui.trial-e 
 - stage4 run on 4d397d6c0afb going; B8101 storyfacts in hand
+
+## 10:18 PM Dec 15: stage5 run
+- MEASURED: stage5 e3d4ca6ba4fc: files 5, exit 0 5; tests passed 29, failed 0, skipped 0, todo 3, expected fail 0; red files so far: none
+- stage e3d4ca6ba4fc pushed (both tables, street pair, hands lean, storyfacts); run of 62 begun
