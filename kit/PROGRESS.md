@@ -17,7 +17,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
-- Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 16, 2026, Build J (25a16062fa591c01e68917e3e132537cfda3288b), same public app. MEASURED: clean player and staged dist identical on SHA-256, 128 files/146349798 bytes, strict hosting 14/14, first load 6.96 MB, ready 67.58 MB. STATED 3:02 PM MT: signed-out reader sees index-BnqQ1BTe.js after the interrupted deployment receipt. All-file and public-hand checks still pending as of 582. The prior frame did not delegate xr-spatial-tracking; physical Quest UNKNOWN. No second publication.
+- Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 16, 2026, Build J (25a16062fa591c01e68917e3e132537cfda3288b), same public app. MEASURED: clean player and staged dist identical on SHA-256, 128 files/146349798 bytes, strict hosting 14/14, first load 6.96 MB, ready 67.58 MB. Signed-out browser log: index-BnqQ1BTe.js, fetched 128 (146365553 bytes), 127 byte-identical, index.html with one host-inserted 15755-byte script, original 9930 bytes kept. Real inputs and stepped time: ante, draw, pair of queens won $80, player $260 before next ante at tick 10282, $800 throughout. No page faults. Separate W/H/hold L and second seat, night 2 at $200 each with Sal E3.02. The embedding frame denies xr-spatial-tracking (SecurityError), not headset proof or a speed reading. Physical Quest UNKNOWN; no new site.
 - Prior live address record: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 16, 2026, Build I (ad36203b5), same public app. MEASURED: clean stamped player matches dist, 127 files/146329682 bytes, index-CKj7An6p.js, 14/14 strict local hosting checks. Attached test log on the identical packed folder: mouse hand to Vince, $800 before and after, wrist exit, second night without storage, fresh night on reload. Signed-out public I verification separate. Real Quest UNKNOWN. No second public address.
 - Prior live address record: Build G (ca7079bd7), Dec 16, 2026, same public app. MEASURED the clean stamped folder matches the uploaded folder, 128 files/145940851 bytes, index-CeEgUNz5.js. STATED signed out: Donnie took $130 in the first hand, a two of clubs exchanged for an ace of diamonds in the second, Vince won $260, third hand began with all $800 accounted for. Permission for xr-spatial-tracking not delegated by the wrapper; real Quest UNKNOWN. No second address authorized.
 - Prior live address record: Build F (56e29789c), Dec 16, 2026, 8:01 AM MT, same app and address. 127-file embedded player, /assets/index-j_MSDA3m.js. STATED by the signed-out tester: seated in Chrome, clock running, $800 in play; the outer page did not grant xr-spatial-tracking, immersive-vr refused. MEASURED from the returned shot: seated greeting. Physical Quest UNKNOWN. A second public address is not authorized. Earlier public page record follows.
@@ -46,6 +46,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 583, Dec 16, 2026, 3:30:49 PM MT, 26 min 20 s since 582. Decision needed: none. Delivered directly, routine notification suppressed, none held. Working Looks 1493 Fold before and after, 1494 Five cards moving, 1495 Second public ante and 1496 Eighteen house items. 1493 compares 25a16062f to a63e13562 on the same ticks, 1494 is development, 1495 is public J. Table Test 17 Releasing the fold (300 frames, 5 s) and Table Test 18 Ordering from the house card (380 frames, 6.333 s) are silent development replays, H.264 640x360 60 fps. 18 shows the $200 to $180 entry and Sal serving the can, not the pending physical tender change. Public J checked signed out through a pair of queens, $80 awarded, $260 to You before the second ante and $800 throughout. W/H/L and sit again separately. A stepped hand is not a rate or physical headset check.
 
 - Status 582, Dec 16, 2026, 3:04:29 PM MT, 28 min 22 s since 581. Decision needed: none. Direct chat; routine notification suppressed, none held. Attached VR Poker Working Looks 1489 Holding five, 1490 The fold delay, 1491 Cards down and 1492 Next ante paid; Table Test 15 Trading three cards and Table Test 16 Folding from the hand (H.264, 640x360, 300 frames each at 60 fps, 5 s, silent). These are local J before B9247, not proof of that fix. The fold was counted once; cards hung briefly after let go and the next ante was accepted. MEASURED independently: local packed J keyboard replay through the next ante, no missing requests or errors, $800 in both accounts. B9247 failures and 40/40 after the fix, not yet public. STATED by the whole-night builder: 23 hands, $1800 after 5 top-ups in engine capture on 1e7038e8be03, not this public page.
 
@@ -660,13 +662,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 3:04 PM MT
+- Tick: Dec 16, 2026, 3:30 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 242 h 35 min (open); phase 4 242 h 35 min (open); phase 5 242 h 35 min (open); phase 6 17 h 50 min (open); phase 7 17 h 50 min (open).
-- Last status: Dec 16, 2026, 3:04 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 243 h 01 min (open); phase 4 243 h 01 min (open); phase 5 243 h 01 min (open); phase 6 18 h 16 min (open); phase 7 18 h 16 min (open).
+- Last status: Dec 16, 2026, 3:30 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2790,6 +2792,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - Dec 16, 2:36 to 3:04 PM MT, B9227 to B9248 grouped. Bring the cut-sip return and hold through 1e7038e8be03 without 84fbba5a5; keep the dealer's change, home stacks, post-release money and pot audits separate pending combined checks. B9232: let the floor delivery land before pressing. Keep game input at the seat and correct the desktop fold: X only during betting (including when the fan is held), keyboard and physical moves on one decision, show and retry distinct. B9234/39/45: test actual keys in a seat, avoid leaving a browser after the interrupted start. Keep the probe out of an ordinary night. B9235/42: replay complete nights and distinguish a standing break from a seated push. B9236/46: run one paid use of each of 18 things during each of four stages, follow it through the next deal; only retry a missed Vince print/tonic stroke on the matching words in the same hand. The sent test logs show 105 passes, 72 identical cases outside gesture lists; prove on joined code too. B9247/48: held discards start together at release, not one per stagger after grip; two red cases in 947, 40 green in 948, typecheck 949, same-tick film comparison requested. Keep the just-published J separate from these; no double upload while the independent public read is in flight. No paid sound calls. B9249: one disk stop in 950, cold preview copies checked before moving, unchanged reserve, 951 15/15. B9250: ask for the reproducible capture reader, seed 2 audit delta and tied-keys evidence; no dismissal of the 31 post-release steps.
 
+- Dec 16, 3:04 to 3:30 PM MT, B9251 to B9270 grouped. B9251/52: keep the two-pinch beer opening and fan test in the actual event path; aim both canisters through their nozzles. B9253/54: Sal waits for the words for this order, not another order, before moving his cards or cash. B9255: no purchases, only expired sounds and failed load recovery. B9256/57: retain the fixed buy card view and the shop sheet. B9258: compare folds at matched ticks, then record order, collection and use. B9259 to B9265: keep the delayed gesture distinct from the event, test grounded inputs, Donnie's swap to lean on both tiers, every purchase actually in hand, and reach to an exposed card, not the spot Sal's cards left. B9262 measured 419 mm to nearest card after Sal lifted the fan (no grab) vs 68.654 mm with a left-controller reach (one warning, no card stolen, min clearance 2.72 mm); do not increase reach. B9266: settle visible tender and change before Sal serves, preserve a refund for paid undelivered orders; no skipped betting turns, lost change or deal through a delivery. B9267 to B9270: strict copy-only gate, shaders, new room.v1 still and typecheck on 638c02e656, complete-night run and emulator, keep B9266 separate until verified. No new paid calls, secondary site or look pass.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3067,6 +3071,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 3:30 PM MT. MEASURED on the gameplay branch while joining: 954 125/125 tests across six files, 964 cash 27/27, 966 spray 32 selected, 967 5/5, 968 11/11 including a 55.972 mm step on both tiers at 94364, 969 helper tests 65/65, 971 19 selected including 18 held purchases. The 12 s house-card take cut off before the lighter: at tick 720 on its way, at 776 delivered. Extended the take to 14 s and made the test require a single lighter at rest on felt, $10 spent once, only the two order events, nothing held and no outstanding order. 974 28/28 with captions. 975 four fan cases on the combined tests. Earlier scratch gate: 38/38 shop parts but 374392/921600 pixels painted as stand-ins. The fallback is now flagged only when there is no baked light. 972 had failed and 973 passed 26/26 including an actual marked mesh and restoration. 976 tsc and 977 browser were stopped by the local RAM reserve, not passed. Clean shader/whole-still review and gate with wrist builder, 979 whole night with the lead. No final verdict yet.
+
 - Dec 16, 2:36 PM MT. 906: all 25 reaction file tests. 914 and 917: 102 and 7 desktop tests. 918: 23 missing sound rows only. 919: 3 failures before returning guide cards. 920: 32/32 after. 922 native typecheck clean. 923 just passed 21/21, 6 sound files, including interruptions, actual checks and ante. 926 typecheck then 927 fan and sip tests. Only one heavy command here. Build J will be separate from I.
 
 - Dec 16, 2:10 PM MT. 887 Build I ready; 888 hostcheck 14/14; 889 seated at tick 3. 890/891 local Chromium ended at the memory guard; alternate packed visitor PASS, no page error. 900 native typecheck clean; 901 backed22: 216480 single-file checks, 18 ordinary, 3 waits, 1 scripted hit, none forced by marker. 902 proposed histories only. 903 passed 24/24 in 177 s. 904 page suite reached the memory guard, no verdict. 905 smaller bet and short-offer set running, expected 2 min. Next: stronger 25-test proof, expected 3 min, and separate browser tests. No judgment or spend.
@@ -3134,6 +3140,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 3:30 PM MT. Parallel work remains on gameplay. Signed-out J, raises, emulated controls: gates. Clips of ordering, collecting and using the can: tabletest. Actual grabs and strict gate: wrist. Poker and chatter: talk. Shop, men and whole game joiner coordinating physical payment, delivery, change and refund. Money path and handoffs: table 20. Vince interruptions: table 21. Last controller checks: shop 31. No-buy load recovery: sound. No visual trials.
 
 - Dec 16, 3:04 PM MT. Signed-out J and controller checks: gates. Matched replays: tabletest six fourth. Shop response matrix: wrist. Vince: talk. Floor and pickup: shop; tape/touch: shop 31. Cut sip: table 21. Pot/cash: table 20, change and carry: men, combined audit: whole-game joiner. Sound testing only, no purchases. Visual judging remains paused.
 
@@ -5077,6 +5085,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 16, 3:29 PM MT. After fetch and ff-only check, pushed 14 commits to lead/gameplay from a63e135621 to 638c02e656ca348c88f356c6c8e79da3f11c069a, verified by ls-remote. Diff, sizes and attribution checked. This is not a live version. Last three commits d48d5f7097 (14 s purchase), cb9026cab3 (two card reaches), 638c02e656 (room diagnostics, proof pending). Journal follows 2bffce0c65 on main.
+
 - Dec 16, 3:04 PM MT. Remote lead/gameplay through a63e135621aac1d09787b7f832d1ebb6a487b9cd after J 25a16062fa and 118001e2fb. Local 6d12e4b2a7: Vince palm blocked once, no second reach or extra line; lean-back check under way. Journal follows d5e0d6616f on main.
 
 - Dec 16, 2:36 PM MT. Remote lead/gameplay through c09a75b725795f2190922ffe95e0f5c8ee3971e3, including adad64a06, 67d873640 and 70d3ebb03. Five further sound picks through a89faf3bb under typecheck. Journal follows f7f04329f on main. Build I remains at the public address.
@@ -5172,6 +5182,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 16, 3:30:49 PM MT. Status 583 direct. Four stills and two game clips. Gameplay first, verification on clean 638c02e656 and changes to the handling of tender and change under way. Project and lowest unjudged; quality 0 of 36 hours, 18 reserved. Ledger re-read: 842 entries, 841 positive, 501 eleven_v4, 25,407 charged, 407 above the explicit 25,000 cap, zero open, no new calls. Keep working without pausing for the status.
 
 - Dec 16, 3:04:29 PM MT. Status 582 delivered directly, no decision. 4 stills, 2 short clips. Quality paused, 0/36 h used, 18 reserved, project and lowest unjudged. Ledger read again with pipeline/sound/lib/ledger.mjs: 842 rows, 841 positive, 25,407 credits paid, 407 over 25,000, 0 open. No further paid calls. Continue with shop and money interactions, actual use, signed-out page and emulator.
 
