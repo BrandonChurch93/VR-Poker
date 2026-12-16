@@ -25,7 +25,7 @@ describe("B8662 real-browser hot-plug and session end/re-entry", () => {
   let url = "";
 
   const openPage = async (seed: number, label: string) => {
-    await page.goto(`${url}/?xr=emulator&seed=${seed}`, { waitUntil: "load", timeout: 60_000 });
+    await page.goto(`${url}/?xr=emulator&seed=${seed}&tier=rough&w=320&h=180`, { waitUntil: "load", timeout: 60_000 });
     await page.waitForFunction(() => "vrPoker" in window && "vrPokerEmulator" in window, null, { timeout: 120_000 });
     await waitForEmulatedFirstFrame(page, label);
   };
