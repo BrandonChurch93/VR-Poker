@@ -29,8 +29,11 @@ import { stepLiquids } from "./glass";
 import { lostByLean, stepPours } from "./pour";
 import { stepDrinks } from "./drinks";
 import { stepBought } from "./bought";
+import { sayTaken, stepBroken } from "./acts";
+import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
+import { stepBeers } from "./beer";
 import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
@@ -47,8 +50,11 @@ export * from "./drinks";
 export * from "./landing";
 export * from "./bought";
 export * from "./letgo";
+export * from "./beer";
 export * from "./ahead";
 export * from "./takeoff";
+export * from "./dice";
+export * from "./acts";
 
 type Clock = Ctx["clock"];
 
@@ -397,14 +403,32 @@ export const system: System = {
           // (The men's drawn heads go with it: the way it is sent on does not pass through a head.)
           const heads = headsOf(world.men);
           // (The bowl of peanuts let go over its seat by a hand that stood until this tick is put, not thrown: queries.ts, putAtSeat.)
-          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, putAtSeat(things, was.holds, v, thrown.record), w, heads);
+          // (The die held beside a die is asked before the let-go and let go with it: dice.ts; B8056.)
+          const mate = mateToLetGo(things, was.holds, side);
+          const went = Boolean(sent && releaseTo(things, was.holds, sent, heads));
+          // (A hand the source has lost throws nothing: what it held is let go with no speed. B8064: "guard
+          // against accidental tracking loss". The hands unit says so by `tracked`; a hand nobody steps is not read.)
+          const lost = more !== undefined && more !== null && hand.tracked === false;
+          if (!went) release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads);
+          dieLetGo(things, was.holds, mate, went ? sent : null, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, safeTick);
         }
-        if (hand.holds !== null) hold(things, hand.holds, side, grip);
+        if (hand.holds !== null) {
+          // (A die's pair's other die lying beside it comes up with it: dice.ts; B8056.)
+          const mate = dieMateNear(things, hand.holds);
+          if (hold(things, hand.holds, side, grip)) {
+            takeMateAlong(things, hand.holds, mate, side);
+            // What he took is said once: the pot's money, the whiskey bottle, a capped beer (acts.ts; B8063).
+            sayTaken(things, hand.holds, safeTick);
+          }
+        }
       }
       // A held thing that meets the rail on this tick: one "struck" row (queries.ts, readStruck; B2817 (6)). Read before it is carried there.
       if (hand.holds !== null) readStruck(things, hand.holds, grip, safeTick, clock.tickHz, Math.round(handsTuning.knockAgainSeconds * clock.tickHz), was.holds !== hand.holds);
       // (The hand's own step on this tick goes with it: a hand that jitters at a man's seat's axis, things.ts, HELD_AT_AXIS.)
-      if (hand.holds !== null) carry(things, hand.holds, side, grip, headsOf(world.men), Math.sqrt((now[0] - was.p[0]) ** 2 + (now[1] - was.p[1]) ** 2 + (now[2] - was.p[2]) ** 2));
+      if (hand.holds !== null) {
+        carry(things, hand.holds, side, grip, headsOf(world.men), Math.sqrt((now[0] - was.p[0]) ** 2 + (now[1] - was.p[1]) ** 2 + (now[2] - was.p[2]) ** 2));
+        carryMate(things, hand.holds);
+      }
       else if (was.holds === null) {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
@@ -434,8 +458,11 @@ export const system: System = {
     stepFreeThings(things, clock, safeTick, headsOf(world.men));
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf, headsOf(world.men));
+    // The dice: the pair's name, the face of each that lies, a thrown die's rest said once (dice.ts; B8055).
+    stepDice(things, safeTick);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
+    stepBeers(world, safeTick, clock);
     // Money that landed on the felt on this tick sounds, once a landing (moneydrop.ts; B3282, B3724 (3)).
     soundMoneyLanded(world, ctx);
 
@@ -445,6 +472,8 @@ export const system: System = {
     stepPours(things, safeTick, clock.tickHz, world);
     // A glass held up, a clink, a man's sip out of his own glass (drinks.ts; B8051).
     stepDrinks(world, safeTick, clock.tickHz);
+    // What broke is cleared and comes back whole (acts.ts; B8053, batch 5).
+    stepBroken(things, safeTick, clock);
     bringBackStrays(things, safeTick, clock);
   },
 

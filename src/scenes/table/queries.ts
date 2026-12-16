@@ -14,6 +14,7 @@ import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, 
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
 import { moneySpots, pileSpots } from "./layout";
+import { dieSnap } from "./dieface";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
 
@@ -147,6 +148,8 @@ export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAN
     if (!inPlayersFan && !(isFree(t) || (t.data.path && t.where === "air"))) continue;
     // A thing Sal is taking off the table is his from the touch (takeoff.ts; B930, 2): no hand takes it.
     if (typeof t.data.takeSince === "number") continue;
+    // A broken glass or bottle is no thing to take (things.ts, breakOn; B8053).
+    if (t.data.broken === true) continue;
     const distance = reachTo(t, point);
     if (distance > radius) continue;
     // His row, lying or on its way down from his hand to lie (B1271, 2), is taken as one fan. A card dealt to it, still flying, is not.
@@ -618,7 +621,8 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
   const place = letGoPlace(things, id, [at[0], at[1]]);
   if (!place) return false;
   const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
-  return sendTo(things, t, place, qLying(yawOf(t.q), faceUp), heads);
+  // (A die is laid on the face the hand had nearest down: dieface.ts.)
+  return sendTo(things, t, place, t.kind === "die" ? dieSnap(t.q) : qLying(yawOf(t.q), faceUp), heads);
 };
 
 /**
