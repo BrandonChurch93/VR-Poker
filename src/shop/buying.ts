@@ -120,6 +120,14 @@ export interface ServeGate {
    */
   readonly salTakesMoney?: boolean;
   /**
+   * The dollars of an ante Sal has called and the player has not yet put in (the game's step in wait is an
+   * ante): the game's money already, though it still lies before him. 0 or absent: none. The take-off counts
+   * them out of the dollars that cover an order's price, so no thing is taken off for an order the ante then
+   * leaves short (MEASURED Dec 16, 2026, seed 9 of tests/shop.takeoff-table: 40 dollars, a camera at 40, the
+   * ante called 588 ticks before the naming; two things went by Sal's hand and the order left for want of dollars).
+   */
+  readonly anteOwedDollars?: number;
+  /**
    * True while the table waits on Sal himself: a step of the game's is his and has come due (his ante, the
    * shuffle, the deal, the round to open, his turn, the pot), or the game has stepped within the last few ticks and
    * his body has yet to begin what it ordered. No serve begins (B8470; kit/13-SHOP.md, section 4: "Sal serves at

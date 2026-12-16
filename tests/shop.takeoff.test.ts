@@ -834,6 +834,63 @@ describe("the guard's clock (B993, 3): it counts the ticks in which an order is 
     expect(night.standingNow()).toEqual(EIGHT.map((_x, i) => `bought.${i + 1}`));
   }, 60_000);
 
+  it(`the price and an ante called (B8742): the ninth order pressed, the player's dollars at its price, an ante called and not yet put in. Nothing is named while the ante's dollars would leave the price short; all eight stand. With the ante's dollars over the price a thing is named on that tick, the order is served and the ante's stacks are left`, () => {
+    // BEFORE (MEASURED Dec 16, 2026, seed 9 of tests/shop.takeoff-table with the prices taken together): 40
+    // dollars, a camera at 40, the ante called 588 ticks before the naming; two things went by Sal's hand, the
+    // ante took 10 and the order left for want of dollars. The gate's `anteOwedDollars` is what src/shop/system.ts
+    // reads from the game's step in wait.
+    const night = nightOfEight(yes);
+    const { shop, w, step, fields } = night;
+    const order = shop.buyDirect("lighter").order!;
+    const anteStacks = config.game.anteStacks;
+    const owed: ServeGate = { level1TalkActive: false, salDealing: false, anteOwedDollars: anteStacks * config.game.stackValue };
+    expect(owed.anteOwedDollars).toBeGreaterThan(0);
+    shop.wallet.looseStacks = order.paidStacks;
+    for (let i = 0; i < WAIT + 300; i++) {
+      step(owed);
+      expect(w.shop.takeOff, `tick ${night.tick}: the dollars at the price, the ante owed`).toBeNull();
+    }
+    expect(shop.takeOffLog).toEqual([]);
+    expect(shop.buying.queue.map((o) => `${o.orderId}:${o.phase}:${o.paid}`), "it keeps its place in the line").toEqual([`${order.orderId}:waiting:false`]);
+    expect(night.standingNow()).toEqual(EIGHT.map((_x, i) => `bought.${i + 1}`));
+    // the dollars cover the ante and the price (a pot won): a thing is named on that tick, the ante still owed
+    shop.wallet.looseStacks = order.paidStacks + anteStacks;
+    step(owed);
+    const since = night.tick;
+    expect(fields[since]).toEqual({ thing: "bought.1", since });
+    let ran = 0;
+    while ((w.shop.serve !== null || shop.buying.queue.length > 0) && ran < 2_000) { step(owed); ran += 1; }
+    expect(shop.fullOrders, "the guard dropped nothing").toEqual([]);
+    expect(shop.takeOffLog.map((l) => `${l.did}@${l.tick - since}:${l.thing}:${l.orderId}`)).toEqual([`named@0:bought.1:${order.orderId}`, `done@${REST}:bought.1:${order.orderId}`]);
+    expect(shop.wallet.looseStacks, "the price is taken once; the ante's stacks are left for the game").toBe(anteStacks);
+    expect(night.standingNow()).toEqual([...EIGHT.slice(1).map((_x, i) => `bought.${i + 2}`), order.uid]);
+  }, 60_000);
+
+  it(`RECORDED, an ante NOT yet called (B8742): the same ninth order, the dollars at its price, no ante in wait. The shop sets nothing aside for a step the game has not called: a thing is named on the tick the wait is ${WAIT}, the order is served, and the player is at 0 dollars when the ante is then called`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step, fields } = night;
+    const pressed = night.tick;
+    const order = shop.buyDirect("lighter").order!;
+    shop.wallet.looseStacks = order.paidStacks;
+    const notCalled: ServeGate = { level1TalkActive: false, salDealing: false, anteOwedDollars: 0 };
+    let since = 0;
+    let ran = 0;
+    while ((w.shop.serve !== null || shop.buying.queue.length > 0) && ran < 3_000) {
+      step(notCalled);
+      ran += 1;
+      if (since === 0 && w.shop.takeOff) since = night.tick;
+    }
+    expect(fields[since]).toEqual({ thing: "bought.1", since });
+    expect(since - pressed - 1, "ticks waited when the thing is named").toBe(WAIT);
+    expect(shop.takeOffLog.map((l) => `${l.did}:${l.thing}`)).toEqual(["named:bought.1", "done:bought.1"]);
+    expect(nonPotDollars(shop.wallet, config), "the dollars left when the next ante is called").toBe(0);
+    console.log(
+      `RECORDED (not a rule of the shop's): with no ante in wait the order is served for the player's last ${order.paidDollars} dollars; ` +
+        `an ante called after it finds 0 dollars before him, and what the game then does is the game's own (src/game/game.ts playerAntes: ` +
+        `the ante asked is the lesser of the ante and his stacks). Whether a night reaches this: UNKNOWN.`,
+    );
+  }, 60_000);
+
   it(`an order first in line for which no thing can be named still drops ${LIMIT} ticks after its press; the order pressed with it, behind it, drops ${LIMIT} ticks after that and not with it`, () => {
     const night = nightOfEight(() => false);
     const { shop, w, step } = night;
