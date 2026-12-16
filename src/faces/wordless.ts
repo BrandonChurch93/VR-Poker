@@ -83,9 +83,15 @@
 // B8351 (Dec 16, 2026): shown 30, 250, 450, 520, 580 and 640 ticks after the pot, the answer is each time
 // B13.01 (Sal, 144 ticks) then B13.02 (Donnie, 182) then the next hand's deal; the longest quiet before that
 // booked step is 65 ticks and 86 are needed (the settle 51, the sound 35); a show 700 after is refused
-// (not_now). B13.m01 is said once a night, so a SECOND shown bluff may be met by quiet: UNKNOWN, no second
-// weak uncontested win was found (seeds 1 to 11 played straight on; 107,000 ticks of always raising on seed
-// 4). The window stays 1.5 s: a scoff later than the men's own answer to the cards would be about nothing.
+// (not_now). B13.m01 is said once a night, so a SECOND shown bluff may be met by quiet. HEARD SO (the lead's
+// B8379, MEASURED Dec 16, 2026, 2:40 AM MT, night.first seed 34, a scripted player of legal moves who bets
+// where every man in holds less than a pair; tests/faces.wordless.test.ts): he wins three pots so (30,764,
+// 49,972, 79,037), keeps the first face down, shows the second on 50,393 (the men's answer follows) and the
+// third on 79,458: the table is quiet and Vince scoffs whole, 79,509 to 79,544, the next hand on 79,613. All
+// three shown: the second (50,413) falls under a story (D2.80 live, D2.81 inside the settle) and is not
+// heard; the scoff comes after the third (79,301 to 79,336). Seeds 1 to 36: one such pot on 10 nights, two on
+// seed 20, three on seed 34. The window stays 1.5 s, unstretched: a scoff later than the men's own answer to
+// the cards would be about nothing.
 //
 // CUT SHORT FOR SPEECH NOBODY HAD BOOKED (the lead's B8331, Dec 16, 2026: "distinguish scheduled future lines vs
 // surprise input; cut short on speech as necessary"). The holds above keep a sound off everything that IS booked
