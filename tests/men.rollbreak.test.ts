@@ -93,7 +93,9 @@ describe("the plan of Sal's hand for a roll the game breaks, from the move and t
   test("the change is one pillar in his hand, the first to go the lowest, moving at the let go; also where the roll was not reached", () => {
     const high = kindOf("stack").size[1];
     const from: Vec3 = [0, 0.94, -0.499];
-    const steps = [0, 1, 2, 3, 4].map((nth) => rollBreakStepsOf(move(CHANGE_OUT, "stack", from, nth, 5, { fromHand: true }))!);
+    // Each stack's landing is one of the player's own two piles, as the table sends his change.
+    const piles: Vec3[] = [[-0.3276, 0.767, 0.2859], [-0.27, 0.767, 0.344]];
+    const steps = [0, 1, 2, 3, 4].map((nth) => rollBreakStepsOf(move(CHANGE_OUT, "stack", from, nth, 5, { fromHand: true, to: piles[nth % 2]! }))!);
     for (const s of steps) expect([s.touch, s.letGo]).toEqual([SINCE + 29, SINCE + 43]);
     for (const tick of [SINCE + 29, SINCE + 36, SINCE + 43]) {
       const at = steps.map((s) => s.holdAt(tick));
@@ -119,6 +121,37 @@ describe("the plan of Sal's hand for a roll the game breaks, from the move and t
     expect(last[0] * road[0] + last[1] * road[1], "the way of the last tick in his hand, along the road").toBeGreaterThan(0.005);
     // The roll's own reach does not change the change's steps.
     expect(rollBreakStepsOf(move(CHANGE_OUT, "roll", from, 0, 5)), "a thing that is no stack").toBeNull();
+  });
+
+  test("a stack of the change that lands in the pot is let go where his hand closes on its landing, with those over it; the player's at the push", () => {
+    // wrist_guide_builder's landings, MEASURED night.first seed 2 and his cases (f310f46457): the pot's, then the player's piles.
+    const from: Vec3 = [0, 0.94, -0.499];
+    const pot: Vec3[] = [[0.0246, 0.767, 0.0655], [0.0584, 0.767, -0.0576], [0.0682, 0.767, -0.0477], [0.0346, 0.767, 0.0592], [-0.0352, 0.767, -0.0721]];
+    const piles: Vec3[] = [[-0.3284, 0.767, 0.284], [-0.2682, 0.767, 0.3453]];
+    const flat = (a: Readonly<Vec3>, b: Readonly<Vec3>): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
+    for (const paid of [0, 3, 5]) {
+      const to = (nth: number): Vec3 => (nth >= 5 - paid ? pot[nth]! : piles[nth % 2]!);
+      const steps = [0, 1, 2, 3, 4].map((nth) => rollBreakStepsOf(move(CHANGE_OUT, "stack", from, nth, 5, { fromHand: true, to: to(nth) }))!);
+      const lets = steps.map((s) => s.letGo);
+      for (let nth = 0; nth < 5; nth++) {
+        const s = steps[nth]!;
+        expect(s.touch, `${paid} paid, stack ${nth}: the touch`).toBe(SINCE + 29);
+        expect(s.letGo, `${paid} paid, stack ${nth}: the let go within the action's release`).toBeLessThanOrEqual(SINCE + 43);
+        expect(s.letGo, `${paid} paid, stack ${nth}: held a tick at the least`).toBeGreaterThan(s.touch);
+        // It leaves his hand going toward where it lands.
+        expect(flat(s.holdAt(s.letGo), to(nth)), `${paid} paid, stack ${nth}: closing on its landing at the let go`).toBeLessThan(flat(s.holdAt(s.letGo - 1), to(nth)));
+        // His hand's place for it does not go on after the let go, and no step in his hand is over the table's bar.
+        expect(dist(s.holdAt(s.letGo + 5), s.holdAt(s.letGo))).toBe(0);
+        for (let t = s.touch + 1; t <= s.letGo; t++) expect(dist(s.holdAt(t), s.holdAt(t - 1)), `${paid} paid, stack ${nth}, tick ${t - SINCE}`).toBeLessThanOrEqual(tableSteps.STEPS.stepMostM);
+        // No stack is let go before one that stands on it.
+        if (nth > 0) expect(lets[nth]!, `${paid} paid: stack ${nth} goes no later than stack ${nth - 1} under it`).toBeLessThanOrEqual(lets[nth - 1]!);
+      }
+      const player = lets.slice(0, 5 - paid);
+      expect(player.every((t) => t === SINCE + 43), `${paid} paid: the player's stacks at the push`).toBe(true);
+      const paidLets = lets.slice(5 - paid);
+      expect(new Set(paidLets).size, `${paid} paid: the pot's stacks on one tick`).toBeLessThanOrEqual(1);
+      if (paid > 0) console.log(`MEASURED ${paid} of 5 for the pot: let go +${paidLets[0]! - SINCE} (the player's +43); from its landing at the let go ${paidLets.map((_, i) => (flat(steps[5 - paid + i]!.holdAt(paidLets[i]!), to(5 - paid + i)) * 1000).toFixed(1)).join(", ")} mm`);
+    }
   });
 
   test("the plan is read from the stamps alone: its ticks, the roll where it lay, the count; before, cut, unreached and run out", () => {
