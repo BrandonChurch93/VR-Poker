@@ -2721,7 +2721,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       for (const m of allWay) if ((m.id === "roll.Sal.0" || m.kind === "stack") && stoodOnLastStep(m, lastStep)) (stood ??= []).push(m);
       // And a stack the table draws landed in his place by his next whole step, at its drawn place (`comingDrawnLanded`).
       const landedNow = s.action !== "pull in the pot" ? NO_WAY : comingDrawnLanded(safeWorld as unknown as World, lastStep + k);
-      if (landedNow.length > 0) stood = stood ? [...stood, ...landedNow] : [...landedNow];
+      // A stack of his in the pot's heap that he pulls in is both: it leaves the heap, and it is drawn landed. Drawn
+      // landed it is read there alone, on every tick: read where it stood in the heap for the one off-step tick the
+      // world takes it off the table, his elbow swivelled with his hold standing (MEASURED night.first seed 3, "pull
+      // in the pot" since 23,424: stack.Sal.7, `pathT0` 23,489, drawn landed from his step 23,488; his right elbow
+      // 8.08 mm against his hold 0.40 mm in the tick 23,491).
+      if (landedNow.length > 0) stood = stood ? [...stood.filter((m) => !landedNow.some((x) => x.id === m.id)), ...landedNow] : [...landedNow];
       const clearWay = stood ? allWay.filter((m) => !stood!.some((x) => x.id === m.id)) : allWay;
       const clearWorld = !stood
         ? safeWorld
