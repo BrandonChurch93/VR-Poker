@@ -1,6 +1,7 @@
 // The system of Sal: slot "men" (src/core/CONTRACT.md, G). The puppet all three men share is in src/scenes/sal/puppet.
 import { SAL } from "./character";
 import { builtSal } from "./built";
+import { wholeSteps } from "./built/played";
 import type { System } from "../../core/world";
 import { HEAD_DRAWN_SIZE, headDrawnAt, headDrawnNextAt, type TakeOffSeen } from "./built/headdrawn";
 import { withHeadDrawn } from "./puppet/drawnhead";
@@ -18,7 +19,9 @@ import { makeManSystem } from "./puppet/system";
 // (`TakeOffSeen`: one object for a night, written only on a step the shop names a thing; nothing in the world)
 // and gives it to the sum, which finds the tracker's run back again from it (headdrawn.ts `takeOffRunBackOf`).
 const takeOffSeenOf = new WeakMap<object, TakeOffSeen>();
-const sal = makeManSystem(SAL, { drawer: builtSal() });
+// "call the ante" is played to the end of the performance drawn for it (built/played.ts, WHOLE_ACTIONS): the
+// steps it has left when the action runs out ride his rest (puppet/system.ts, `rideSteps`), and nothing else moves.
+const sal = makeManSystem(SAL, { drawer: builtSal(), rideSteps: wholeSteps });
 const seeing: System = {
   ...sal,
   init(world, ctx) {
