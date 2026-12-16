@@ -152,7 +152,7 @@ describe("the moves of kit/02, by mouse hands", () => {
   it("the keys are one data file, each key on one thing only", () => {
     const codes = mouseKeys.keys.flatMap((k) => k.codes);
     expect(new Set(codes).size).toBe(codes.length);
-    expect(mouseKeys.keys.map((k) => k.do)).toEqual(["switch", "knock", "turn", "lift", "lower", "tip", "watch", "help", "seat", "leave"]);
+    expect(mouseKeys.keys.map((k) => k.do)).toEqual(["switch", "knock", "turn", "lift", "lower", "tip", "lean", "watch", "help", "seat", "leave"]);
   });
 
   it("ante: a press grabs a stack, moving carries it, a release past the line puts it down: push_stacks 1 after the commit wait", () => {
