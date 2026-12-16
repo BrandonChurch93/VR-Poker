@@ -229,6 +229,8 @@ export class ShopEngine {
   /** The take-off (src/shop/takeoff.ts; B930, 2): the thing named for Sal's hand, written to world.shop.takeOff. */
   readonly takeOff: TakeOffState = createTakeOffState();
   /** What the take-off's step did on each tick it did something other than run or rest: for the counts. */
+  /** The order whose price is asked before its room is made, on this tick only (src/shop/takeoff.ts, "price"). */
+  private priceBeforeRoomFor: string | null = null;
   readonly takeOffLog: { readonly tick: number; readonly did: TakeOffStep; readonly thing: string | null; readonly orderId: string | null }[] = [];
   /**
    * The table's `mayTakeOff(list, thing)` (src/scenes/table), or null while the table has none: then no thing is
@@ -623,7 +625,7 @@ export class ShopEngine {
     // The cut's voice needs running clippers (the lead's B3537 (1): a looped voice never outlives its source): a
     // cut asked of clippers that do not run (a use given with no switch-on before it) is stopped here, one step on.
     if (this.recovery.room.clippersCutting && !this.recovery.room.clippersRunning) stopClippersCut(this.recovery, this.tick, this.sounds);
-    const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : gate, this.config, gate.deferSpendToGame === true ? this.spendable() : this.wallet, this.capOf);
+    const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : this.priceBeforeRoomFor !== null ? { ...gate, priceBeforeRoomFor: this.priceBeforeRoomFor } : gate, this.config, gate.deferSpendToGame === true ? this.spendable() : this.wallet, this.capOf);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
     // What the rule of shop.maxLooseOfAKind sent away on this tick: told to the table in world.shop.gone.
@@ -1690,6 +1692,7 @@ export class ShopEngine {
       capWithout: (gone) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => !gone.includes(t)), next.itemId) : { waits: false }),
       serveRuns: q.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding"),
       covered: next === null || next.paid || nonPotDollars(this.spendable(), this.config) - Math.max(0, gate.anteOwedDollars ?? 0) >= next.paidDollars,
+      coveredButForAnte: next !== null && !next.paid && nonPotDollars(this.spendable(), this.config) >= next.paidDollars,
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.nightOver,
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),
       list: this.roomThings,
@@ -1697,7 +1700,9 @@ export class ShopEngine {
       // B1470 (2a): asked only while a thing is named for this order and Sal has not touched it.
       roomWithoutIt: running !== null && next !== null && next.orderId === this.takeOff.forOrder && this.tick - running.since < TAKE_OFF.touchTicks && !this.capOf(next.itemId).waits,
     });
-    if (did !== "none" && did !== "runs") this.takeOffLog.push({ tick: this.tick, did, thing: (running ?? this.takeOff.field)?.thing ?? null, orderId: next?.orderId ?? null });
+    // The price before the room (takeoff.ts, "price"): said to the serve's step of this tick, not logged.
+    this.priceBeforeRoomFor = did === "price" && next ? next.orderId : null;
+    if (did !== "none" && did !== "runs" && did !== "price") this.takeOffLog.push({ tick: this.tick, did, thing: (running ?? this.takeOff.field)?.thing ?? null, orderId: next?.orderId ?? null });
   }
 
   private recordMenuResult(res: HouseCardActionResult): void {
