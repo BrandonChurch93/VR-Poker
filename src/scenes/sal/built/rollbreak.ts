@@ -35,7 +35,7 @@ import { pathAt, pathEnd } from "../../table/cards";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { HandMove, HandSteps, StepsGiver } from "../../table/handsteps";
 import { FINE_PIVOTS, fineAskOf, fineBendFor, fineHoldAt, fineOwn, fineRollArgs, fineRollStepsOf, fineRoom } from "./fine";
-import { SEAT_NAMES, TABLE, pileSpots, placeOf } from "../../table/layout";
+import { LINE, SEAT_NAMES, TABLE, pileSpots, placeOf } from "../../table/layout";
 import { isPastLineOf, moneyOf, stacksWorth } from "../../table/money";
 import { MAX_LEAN_RAD, type ServePlan } from "./serve";
 import { SLIDE_BACK, slideBackEnd, slideBackShare, type SlideBack, type SlidingMan } from "./slideback";
@@ -289,6 +289,8 @@ export const rollBreakStepsOf = (move: Readonly<HandMove>, k: number = ROLL_BREA
   const since = move.actionSince;
   const until = move.actionUntil;
   if (typeof until !== "number" || !Number.isFinite(since) || !(until > since)) return null;
+  // A break he stands for is laid by his standing body (`makeSalRollHomeGiver`): this seated plan has no step of it.
+  if (fineAskOf(move.args)?.kind === "roll") return null;
   const { grab, money, release } = rollBreakTicks(since, until, k);
   const road = rollBreakRoad(null);
   if (kind === ROLL_IN) {
@@ -525,7 +527,34 @@ export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forw
     // THE WAD: each stack rides where it will lie, carried by how far his hold is from its place at the let go.
     const out = ask.out ?? ask.to;
     const to = move.to;
-    if (Math.hypot(to[0] - (out[0] + ROLL_HOME.knuckles[0]), to[2] - (out[2] + ROLL_HOME.knuckles[1])) > ROLL_HOME.apartMostM) return null;
+    if (Math.hypot(to[0] - (out[0] + ROLL_HOME.knuckles[0]), to[2] - (out[2] + ROLL_HOME.knuckles[1])) > ROLL_HOME.apartMostM) {
+      // A stack that lands off his hand and not on the pot's disc (a reserve pile on the rail) is not his hand's.
+      const pot = placeOf("pot").at;
+      if (Math.hypot(to[0] - pot[0], to[2] - pot[1]) > LINE.potDiscRadius) return null;
+      // A STACK OF THE CHANGE THAT LANDS ELSEWHERE (the pot's part of a bet the roll was broken for, in play: the
+      // lead's B8953 and B8845, "the paid piles move directly toward the pot ... supported until actual let-go"):
+      // it rides over the wad under his hold, the last of the move the lowest, and is let go on the whole step of
+      // the carry on which his hand is the nearest its landing, flat: up to there his hand closes on it, after it
+      // it goes away. (Not `rollBreakLetGoOf`: MEASURED with it, seed 1987, the stack was carried 399.4 mm to the
+      // player's place and let go on +326, the short push there being the tick his hand closed the most.)
+      const over = Math.max(0, move.of - 1 - move.nth);
+      const at = (tick: number): Vec3 => {
+        const h = hold(clamp(tick, touch, letGo));
+        return [h[0] + ROLL_HOME.knuckles[0], h[1] - ROLL_HOME.overM + (over + 0.5) * STACK_HIGH, h[2] + ROLL_HOME.knuckles[1]];
+      };
+      let far = letGo;
+      let least = Infinity;
+      for (let t = touch + 1; t <= letGo; t++) {
+        if ((t - since) % k !== 0) continue;
+        const p = at(t);
+        const d = Math.hypot(p[0] - to[0], p[2] - to[2]);
+        if (d < least - 1e-9) {
+          least = d;
+          far = t;
+        }
+      }
+      return { touch, letGo: far, holdAt: (tick: number) => at(Math.min(tick, far)) };
+    }
     return {
       touch,
       letGo,
