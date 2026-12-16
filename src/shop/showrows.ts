@@ -12,8 +12,8 @@
 //
 // HOW IT COMES: the press `shop.show` (SHOW_PRESS; given by the preset `shop.things` alone, never by a played
 // night) is said by the shop for one tick in world.shop.show, for the table to make the things real and to bare
-// the felt (the table's builder is asked, Dec 15, 2026, 6:24 PM MT; until the table reads it nothing of the
-// table's changes), and kept in world.shop.shown. The drawer shows each thing of world.shop.shown that the table
+// the felt (src/scenes/table/bought.ts reads it from the table's commit 33463f169e, Dec 15, 2026; in a tree
+// without that commit nothing of the table's changes), and kept in world.shop.shown. The drawer shows each thing of world.shop.shown that the table
 // has NOT made as the shop's own model at its place (placeShownInList, as a stuck dart is shown): such a thing is
 // no thing of the room, no hand takes it, and the table's own things lie where they lay.
 //
@@ -104,7 +104,7 @@ export const VIEW_SHOP_THINGS = {
   from: [0, 1.7, VIEW_FROM_SEAT.from[2]] as Vec3,
   aim: [0, TABLE.feltY + 0.06, -0.06] as Vec3,
   up: [0, 1, 0] as Vec3,
-  fieldOfViewDegrees: 36,
+  fieldOfViewDegrees: 38,
   near: 0.05,
 } as const;
 
