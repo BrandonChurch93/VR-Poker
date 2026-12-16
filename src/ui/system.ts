@@ -18,6 +18,7 @@ import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize, handNameSize } from "./cards";
 import { boxOfPlacement, eyesView, eyesViewInto, inside, overlaps, placeCaption, plateHiddenByTableOrRail, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, viewRect, warmupPlacer, type Box, type Placement, type PlacerInput, type Rect, type SeatView } from "./placer";
+import { helpFoldTicks, helpRectForView } from "./help";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -607,17 +608,6 @@ export const watchAngleDeg = (world: Readonly<World>, eye: Vec3): number => {
 /** Is the watch's face turned to the eyes? The watch sits on the back of the left wrist, whose own y axis points out of it. */
 const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => watchAngleDeg(world, eye) <= ui.watch.upWithinDegrees;
 
-/** Per-world help-card forearm-fold state (Fault 6, B401 4a), kept internal to the UI unit without changing UiSlice. */
-const helpFoldMap = new WeakMap<object, { foldedDown: boolean; foldSince: number }>();
-export const helpFoldStateOf = (world: Readonly<World>): { foldedDown: boolean; foldSince: number } => {
-  let st = helpFoldMap.get(world);
-  if (!st) {
-    st = { foldedDown: false, foldSince: 0 };
-    helpFoldMap.set(world, st);
-  }
-  return st;
-};
-
 /** The rows of a caption, parted from its text. */
 export const captionRows = (caption: Pick<Caption, "text">): string[] => caption.text.split("\n");
 
@@ -1085,7 +1075,6 @@ const init = (world: World, ctx: Ctx): void => {
       refusalUntilTick: -1,
       focusRamp: { blend: 0, nearM: 1.25 },
     });
-    helpFoldMap.set(world, { foldedDown: false, foldSince: 0 });
   };
   resetUiState();
   // B1710 (7): Warm up JIT compilation of the placer, pose helpers, and step() once while loading, before tick 0.
@@ -1220,24 +1209,17 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
 
   // The watch: one press opens the help, the next closes it.
   const presses = world.hands.presses;
-  const foldSt = helpFoldStateOf(world);
   const down = presses.includes(PRESS_HELP);
   const tapped = down && u.helpPressedAt !== tick - 1;
   if (down) u.helpPressedAt = tick;
   if (tapped) {
     u.helpOpen = !u.helpOpen;
     u.helpSince = tick;
-    if (u.helpOpen) {
-      const ang = watchAngleDeg(world, inputs.head.p);
-      foldSt.foldedDown = ang > 40;
-      foldSt.foldSince = tick;
-    } else {
-      foldSt.foldedDown = false;
-      foldSt.foldSince = tick;
-    }
+    u.helpFold = { foldedDown: u.helpOpen && watchAngleDeg(world, inputs.head.p) > 40, foldSince: tick };
   } else if (u.helpOpen) {
     // Fault 6 (B401 4a): outside the reading pose (> 40 deg off the eye) the card folds flat along the forearm;
     // inside 30 deg it stands again (0.25 s each way). helpOpen and handName do not change.
+    const foldSt = (u.helpFold ??= { foldedDown: false, foldSince: 0 });
     const ang = watchAngleDeg(world, inputs.head.p);
     if (!foldSt.foldedDown && ang > 40) {
       foldSt.foldedDown = true;
@@ -1246,6 +1228,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       foldSt.foldedDown = false;
       foldSt.foldSince = tick;
     }
+  } else if (u.helpFold && tick + 1 - u.helpSince >= helpFoldTicks(c)) {
+    delete u.helpFold;
   }
   // The hands say what a fingertip rests on and since when (world.hands.more.watch); the ui only shows it.
   const watch = world.hands.more ? world.hands.more.watch : null;
@@ -1320,8 +1304,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     u.hold = null;
     u.handName = null;
     u.watchUp = false;
-    foldSt.foldedDown = false;
-    foldSt.foldSince = 0;
+    delete u.helpFold;
     cache.rankingOpenLinear = 0;
     (u as { rankingOpen?: number }).rankingOpen = 0;
     cache.refusalCount = 0;
@@ -1388,8 +1371,14 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const menuRect = menuBox ? rectOfBox(eyes, menuBox) : null;
       const rankBox = heldMenuBox(world, "ranking_card");
       const rankRect = rankBox ? rectOfBox(eyes, rankBox) : null;
+      const guide = helpRectForView(world, eyes, c, tick + 1);
       const onHeldMenu = (place: NonNullable<Caption["place"]>): boolean => {
-        if ((!menuRect && !rankRect) || tick - place.sinceTick < MENU_REHANG_MIN_TICKS) return false;
+        if ((!menuRect && !rankRect && !guide) || tick - place.sinceTick < MENU_REHANG_MIN_TICKS) return false;
+        if (guide) {
+          const plate = rectOfPlacement(eyes, place);
+          if (plate && overlaps(plate, guide)) return true;
+          if (!menuRect && !rankRect) return false;
+        }
         const pr = rectOfBox(eyes, boxOfPlacement(place));
         return pr !== null && ((menuRect !== null && overlaps(pr, menuRect)) || (rankRect !== null && overlaps(pr, rankRect)));
       };
@@ -1512,6 +1501,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           effEndTick: a.effEndTick,
           input: {
             view: eyes,
+            guide,
             speaker: faces[MEN.indexOf(a.caption.speaker)],
             faces,
             cardsHandObstacles,
@@ -1609,7 +1599,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             const cr = rectOfPlacement(eyes, cand);
             // wholly in the view with the same room to its edges: a place at the edge is left by the next turn of the head,
             // and the plate would move twice (MEASURED, phase6.menu-in-hand's hands: moved at tick 88 and again at 89)
-            if (!cr || !inside(cr, viewEdges, clear)) continue;
+            if (!cr || !inside(cr, viewEdges, clear) || (guide && overlaps(cr, guide))) continue;
             if (hits(cr, d.input.faces) || hits(cr, menHands) || hits(cr, taken) || hits(cr, d.input.cardsHandObstacles) || hits(cr, d.input.reachObstacles) || hits(cr, d.input.softObstacles)) continue;
             if (cards && hits(cr, [cards])) continue;
             if (!ahead) {
@@ -1658,7 +1648,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
               const qDot = Math.abs(hq[0] * pre.eyeQ[0] + hq[1] * pre.eyeQ[1] + hq[2] * pre.eyeQ[2] + hq[3] * pre.eyeQ[3]);
               if (preMatchesPrev && eyeDist < 0.04 && qDot > 0.995 && stillInView(eyes, pre.place)) {
                 const pr = rectOfBox(eyes, boxOfPlacement(pre.place));
-                let blocked = false;
+                let blocked = !!(pr && guide && overlaps(pr, guide));
                 if (pr) {
                   for (let i = 0; i < faces.length && !blocked; i++) {
                     const fr = rectOfBox(eyes, faces[i]);
@@ -1705,7 +1695,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                   };
                   if (stillInView(eyes, cand)) {
                     const pr = rectOfBox(eyes, boxOfPlacement(cand));
-                    let blocked = false;
+                    let blocked = !!(pr && guide && overlaps(pr, guide));
                     if (pr) {
                       for (let i = 0; i < faces.length && !blocked; i++) {
                         const fr = rectOfBox(eyes, faces[i]);
@@ -1814,6 +1804,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                       return false;
                     };
                     let blocked =
+                      !!(guide && overlaps(cr, guide)) ||
                       hitsAny(d.input.faces) ||
                       hitsAny(menHands) ||
                       hitsAny(taken) ||
@@ -2006,6 +1997,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const placed = placeCaption(
           {
             view: eyes,
+            guide: helpRectForView(world, eyes, c, tick + 1),
             speaker: speakerBox,
             faces: job.faces.length > 0 ? job.faces : MEN.map((m) => headBox(startWorld, m, c)),
             cardsHandObstacles,
@@ -2078,6 +2070,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     }
     const baseInput: PlacerInput = {
       view: eyes,
+      guide: helpRectForView(world, eyes, c, tick + 1),
       speaker: anchor,
       faces,
       obstacles: [...menHands, ...pHands],
@@ -2133,11 +2126,13 @@ export const captionsForView = (
   const { cardsHandObstacles, reachObstacles, restObstacles } = trialEPlayerObstacles(world, c);
   const taken: Box[] = [];
   const out: Caption[] = [];
+  const guide = helpRectForView(world, view, c);
   for (const cap of existing) {
     const sz = captionSize(cap.text.split("\n"), c);
     const placed = placeCaption(
       {
         view,
+        guide,
         speaker: faces[MEN.indexOf(cap.speaker)],
         faces,
         cardsHandObstacles,
