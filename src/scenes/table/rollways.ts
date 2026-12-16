@@ -84,27 +84,49 @@ export const holdRollWaysWhileQueued = (list: readonly Thing[], tick: number): v
  * player's piles, in the world and not drawn, for some 170 ticks: money that can be taken and is not seen.
  * NOW: each tick, a stack of the change that is written with his action (not alone) and has a hand's steps does not
  * begin its world's way before the tick from which that way ends on the drawn landing (handsteps.ts,
- * landingTickOf): until then it is in his hand (`where` "man"), as it is before any way of it begins. Never sooner
- * than its way was to begin. One whose way began before the stamp was written (the first leaves a tick after the
+ * landingTickOf): until then it is in his hand (`where` "man"), as it is before any way of it begins. Since B8908
+ * (below) that begin is put sooner as well as later, wherever his hand is sooner than the world's own begin, so
+ * that the world and the drawing have ONE landing tick. One whose way began before the stamp was written (the first leaves a tick after the
  * break) is put back in his hand on the stamp's tick. With no steps, or alone, nothing is touched.
  */
 export const endChangeWaysWithHand = (list: readonly Thing[], tick: number): void => {
-  for (const t of list) {
-    const d = t?.data;
-    if (!d || t.kind !== "stack" || d.mvKind !== "change_out" || d.mvFromHand !== true || d.path !== true) continue;
-    if (typeof d.mvSince !== "number" || d.mvAlone === true) continue;
-    const begun = !(Number(d.pathT0) > tick);
-    if (begun && d.mvKnown !== tick) continue;
-    const on = stepsOnMove(list, t);
-    if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER)) continue;
-    const long = pathEnd(t) - Number(d.pathT0);
-    const start = landingTickOf(on.move, on.steps, config.clock.tickHz) - long;
-    if (!(start > Number(d.pathT0)) || !(start > tick)) continue;
-    if (begun) {
-      t.p = [Number(d.fromX), Number(d.fromY), Number(d.fromZ)];
-      t.v = [0, 0, 0];
-      t.where = "man";
+  // ONE LANDING FOR THE WORLD AND THE DRAWING (the lead's B8908, Dec 16, 2026: "one deterministic landing plan for
+  // world and drawing"). Where a stack lands depends on which of its mates lie there first, and that on when each
+  // way ends, which this rule sets: BEFORE, a way's begin was only ever put later, one stack after another in the
+  // list's order, so a stack timed while a mate was not yet timed kept that tick when the mate's turn changed what
+  // lies under it. MEASURED on the join with the men's b2a4028e8b: tests/table.rollsplit, the men's own hand, 5 of
+  // the pot, stack.You.15: the world laid it 2 ticks after the drawing had it lying; the made-up hand, stack.You.17,
+  // 1 tick. And a way never began sooner than the world's own begin for it (1, 4, 7 ... ticks after the break, the
+  // top stack first): the men's hand lets all the pot's stacks go on one tick, so the lowest was drawn lying
+  // before the world's own way for it could end, and the world laid it ON a mate the drawing had it under until
+  // then (the same case: stack.You.15 and stack.You.18, 12 mm apart, 6 mm the other way round on +43).
+  // NOW, until a way begins, it begins on the tick from which it ends on the drawn landing: sooner or later than
+  // it stood the tick before, and sooner than the world's own begin where his hand is sooner (never before the
+  // next tick). The stacks are read again within the tick until none changes (`PLAN_PASSES` at the most). No
+  // amount, owner or spot is touched: only the tick the world lays what the game has already counted.
+  for (let pass = 0; pass < PLAN_PASSES; pass++) {
+    let changed = false;
+    for (const t of list) {
+      const d = t?.data;
+      if (!d || t.kind !== "stack" || d.mvKind !== "change_out" || d.mvFromHand !== true || d.path !== true) continue;
+      if (typeof d.mvSince !== "number" || d.mvAlone === true) continue;
+      const begun = !(Number(d.pathT0) > tick);
+      if (begun && d.mvKnown !== tick) continue;
+      const on = stepsOnMove(list, t);
+      if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER)) continue;
+      const long = pathEnd(t) - Number(d.pathT0);
+      const start = landingTickOf(on.move, on.steps, config.clock.tickHz) - long;
+      if (!(start > tick) || start === Number(d.pathT0)) continue;
+      if (begun) {
+        t.p = [Number(d.fromX), Number(d.fromY), Number(d.fromZ)];
+        t.v = [0, 0, 0];
+        t.where = "man";
+      }
+      d.pathT0 = start;
+      changed = true;
     }
-    d.pathT0 = start;
+    if (!changed) break;
   }
 };
+/** How many times at the most the stacks of a change are read again within one tick until their ways' begins agree. */
+const PLAN_PASSES = 6;
