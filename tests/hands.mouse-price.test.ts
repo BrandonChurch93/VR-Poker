@@ -1,0 +1,130 @@
+// A PRICE PICKED BY THE MOUSE ON THE HOUSE CARD HE HOLDS (the lead's B8224, Dec 15, 2026: "ensure the visitor can read
+// and pick a price while holding it"; B8047: the mouse itself, not a script). The whole table, seed 1987, the mouse's
+// own events and nothing else: a press on the house card takes it, F turns its print to his eyes, Tab and a let-go
+// leave it in that hand, and a press of the pointer on a spot of the print sends the other hand's index fingertip to
+// that spot. The shop's own reader (src/shop/touch.ts) makes the press out of the fingertip: the mouse names none.
+// By ticks, never by seconds. A headset is UNKNOWN.
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import type { HandSide, Vec3 } from "../src/core/world";
+import { mouseHands, type MouseEvent } from "../src/hands/sources/mouse";
+import { tablePort } from "../src/hands/table-port";
+import { getHouseCardLayout } from "../src/shop/card";
+import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../src/shop/touch";
+
+const start = () => {
+  const { systems } = makeSystems({ playerByHands: true });
+  const engine = createEngine({ seed: 1987, systems });
+  const world = engine.world;
+  const mouse = mouseHands(config, tablePort);
+  engine.setSource(mouse);
+  for (let i = 0; i < 60 * 120 && world.game.pending?.actor !== "You"; i++) engine.step(1);
+  let x = 0, y = -0.2;
+  const push = (e: MouseEvent) => mouse.push(world.tick, e);
+  const move = (to: Vec3, n = 20) => {
+    const s = mouse.screenOf(to)!;
+    const x0 = x, y0 = y;
+    for (let i = 1; i <= n; i++) {
+      x = x0 + ((s[0] - x0) * i) / n;
+      y = y0 + ((s[1] - y0) * i) / n;
+      push({ type: "move", x, y });
+      engine.step(1);
+    }
+  };
+  const key = (code: string) => {
+    push({ type: "key", code, down: true });
+    engine.step(1);
+    push({ type: "key", code, down: false });
+    engine.step(1);
+  };
+  const card = world.things.list.find((t) => t.kind === "house_card")!;
+  /** The mouse's own way to the card read in the hand: press on it, F, Tab, let go. The hand that holds it. */
+  const takeAndRead = (): HandSide => {
+    move(card.p);
+    engine.step(20);
+    push({ type: "down" });
+    engine.step(60);
+    key("KeyF");
+    engine.step(60);
+    const holder: HandSide = world.hands.left.holds === card.id ? "left" : "right";
+    if (mouse.active() === holder) key("Tab");
+    engine.step(10);
+    push({ type: "up" });
+    engine.step(30);
+    return holder;
+  };
+  /** A press of the pointer on the middle of the printed spot that gives `press`: down, 8 ticks, up, 90 ticks. The tick the shop's card first changed, counted from the down. */
+  const click = (press: string): number => {
+    const region = getHouseCardLayout(cardStateOfWorld(world), config).regions.find((r) => r.press === press)!;
+    expect(region, press).toBeDefined();
+    const [u0, v0, u1, v1] = region.uv;
+    move(cardPointOfUv(cardPoseOfWorld(world)!, (u0 + u1) / 2, (v0 + v1) / 2));
+    engine.step(10);
+    const face = () => JSON.stringify([world.shop?.card?.view, world.shop?.card?.category, world.shop?.card?.selected, world.shop?.card?.dollars]);
+    const before = face(), t0 = world.tick;
+    let at = -1;
+    push({ type: "down" });
+    for (let i = 0; i < 98; i++) {
+      if (i === 8) push({ type: "up" });
+      engine.step(1);
+      if (at < 0 && face() !== before) at = world.tick - t0;
+    }
+    return at;
+  };
+  return { engine, world, mouse, card, move, push, key, takeAndRead, click };
+};
+
+describe("a price picked by the mouse on the house card he holds", () => {
+  it("press on the card, F, Tab, let go: the card stays in the hand, its print to his eyes; four presses on the print open a tag and a thing, buy it and go back", () => {
+    const t = start();
+    const { world, card } = t;
+    const holder = t.takeAndRead();
+    const free: HandSide = holder === "left" ? "right" : "left";
+    expect(world.hands[holder].holds).toBe(card.id);
+    expect(world.hands[free].holds).toBeNull();
+    expect(t.mouse.active()).toBe(free);
+    const pose = cardPoseOfWorld(world)!;
+    expect(pose.how).toBe("held");
+    const mid = cardPointOfUv(pose, 0.5, 0.5), out = cardPointOfUv(pose, 0.5, 0.5, 1);
+    const eyes = world.hands.head?.p ?? ([0, 1.2, 0.9] as Vec3);
+    const to: Vec3 = [eyes[0] - mid[0], eyes[1] - mid[1], eyes[2] - mid[2]];
+    const far = Math.hypot(...to);
+    const cos = ((out[0] - mid[0]) * to[0] + (out[1] - mid[1]) * to[1] + (out[2] - mid[2]) * to[2]) / far;
+    console.log(`the house card read by mouse, MEASURED: in the ${holder} hand, the mouse on the ${free}; its print ${(Math.acos(cos) * 180 / Math.PI).toFixed(1)} degrees off square to the eyes, ${far.toFixed(3)} m from them`);
+    expect(cos).toBeGreaterThan(0.7);
+    const dollars = world.shop!.card!.dollars as number;
+    const ats: number[] = [];
+    ats.push(t.click("shop.category:Bad ideas"));
+    expect(world.shop!.card!.category).toBe("Bad ideas");
+    ats.push(t.click("shop.tile:flare"));
+    expect(world.shop!.card!.view).toBe("detail");
+    expect(world.shop!.card!.selected).toBe("flare");
+    ats.push(t.click("shop.buy"));
+    expect(world.shop!.card!.dollars as number).toBeLessThan(dollars);
+    ats.push(t.click("shop.back"));
+    expect(world.shop!.card!.view).toBe("grid");
+    console.log(`four presses of the pointer on the print, MEASURED: the card changed ${ats.join(", ")} ticks after the button went down (tag, thing, Buy, Back); $${dollars} to $${world.shop!.card!.dollars}`);
+    for (const at of ats) expect(at).toBeGreaterThan(0);
+    // the card never left the hand, and the mouse's hand holds nothing
+    expect(world.hands[holder].holds).toBe(card.id);
+    expect(world.hands[free].holds).toBeNull();
+  }, 120_000);
+
+  it("a press beside the print is no press on it: the card's face stays as it is and the card stays in the hand", () => {
+    const t = start();
+    const { world, card } = t;
+    const holder = t.takeAndRead();
+    const face = () => JSON.stringify([world.shop?.card?.view, world.shop?.card?.category, world.shop?.card?.selected, world.shop?.card?.dollars]);
+    const before = face();
+    // a bare place of the felt on the free hand's side
+    t.move([holder === "left" ? 0.3 : -0.3, config.seat.tableHeightM, 0.3]);
+    t.push({ type: "down" });
+    t.engine.step(8);
+    t.push({ type: "up" });
+    t.engine.step(90);
+    expect(face()).toBe(before);
+    expect(world.hands[holder].holds).toBe(card.id);
+  }, 120_000);
+});

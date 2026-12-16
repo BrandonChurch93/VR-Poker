@@ -111,6 +111,13 @@ export interface TablePort {
    */
   openingAt?(world: Readonly<World>, wrist: Pose, side: HandSide): string | null;
   /**
+   * THE PRINTED FACE A FINGERTIP PRESSES (the lead's B8224: the visitor reads the house card and picks a price while
+   * he holds it): the middle of the face as the shop has it, its turn (+y out of the print, +x across it), half its
+   * width (x) and half its length (z), and the hand that holds it. Null: no such face in the room, or it is in no
+   * hand. A port that does not say: nothing is pressed by a fingertip.
+   */
+  pressFace?(world: Readonly<World>): { p: Vec3; q: Quat; half: [number, number]; heldBy: HandSide } | null;
+  /**
    * Where a held thing would come to rest if it were let go with its middle at `from`, at speed `v`, the table as
    * it lies this tick: the table's own way for a thing let go (its fall, its slide, what it meets), played ahead
    * on a copy. Writes nothing. Null where the table cannot say (no such thing). For the hand that lets a thing go
