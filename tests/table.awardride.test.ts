@@ -60,6 +60,7 @@ import { kindOf, yawOf } from "../src/scenes/table/kinds";
 import { TABLE as TABLE_AT } from "../src/scenes/table/layout";
 import { stacksMeet } from "../src/scenes/table/things";
 import type { Thing, Vec3, World } from "../src/core/world";
+import { scriptedSource } from "../src/core/inputs";
 import { config } from "../src/core/config";
 import { playerHands } from "../src/hands/player-script";
 import { tablePort } from "../src/hands/table-port";
@@ -156,6 +157,22 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // named and no order is written by the test: the shop reads the fingertip, Sal comes to the orders, the shop
     // writes what he pays and the game breaks his roll when his loose stacks are fewer than a price.
     const MOUSEBUY = process.env.MOUSEBUY ?? "";
+    // LATEBUY=<item id> (the lead's B9275, Dec 16: "Add a real paid order late in a played hand to the test: script a
+    // buy at a stable draw or bet ..., let him finish the hand, then measure at next ante and end of night"). The
+    // night is the ordinary one (autoplay plays every seat); the one thing added is the press `shop.buy:<item>`,
+    // LATE_AFTER ticks (30) after the game says the round LATE_ROUND ("after_draw", the last bets) is begun in a hand
+    // not before LATE_HAND (2), and only if the game is still in that round then. No tick and no seed is written here.
+    const LATEBUY = process.env.LATEBUY ?? "";
+    const LATE_ROUND = process.env.LATE_ROUND ?? "after_draw";
+    const LATE_HAND = Number(process.env.LATE_HAND ?? 2);
+    const LATE_AFTER = Number(process.env.LATE_AFTER ?? 30);
+    const latePresses: string[] = [];
+    const late = {
+      due: -1, skipped: 0, pressed: -1, hand: 0, round: "", youBefore: NaN, tableBefore: NaN, boughtBefore: 0, boughtAt: -1,
+      spent: [] as { tick: number; stacks: number; what: string }[],
+      rows: new Map<number, { n: number; kind: string; what: string; stacks: number; spent: number; first: number; stacksFirst: number; gone: number }>(),
+      handEnded: -1, atHandEnd: "", nextAnte: -1, nextAnteKind: "", atNextAnte: [] as { n: number; kind: string; what: string; stacks: number; spent: number }[], youAtNextAnte: NaN, tableAtNextAnte: NaN, owedAtNextAnte: NaN,
+    };
     const heldRoll = { line: [] as string[], says: 0, held: 0, ghost: 0, away: -1, moved: -1, step: 0, last: null as Vec3 | null };
     let homeRollAt: Vec3 | null = null;
     let homeNear = { mm: Infinity, tick: -1, name: "", action: "" };
@@ -256,7 +273,17 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       ? byHands()
       : deck
       ? createEngine({ seed, mode: "capture", preset: process.env.PRESET ?? "night.first", config, systems: makeSystems({ stackedDeck: (hand, deal) => (hand === TIE_HAND && deal === 1 ? deck : null), config }).systems, autoplay: true })
-      : startNight({ preset: process.env.PRESET ?? "night.first", seed, mode: "capture", autoplay: true } as never).engine;
+      : (() => {
+          const night = startNight({ preset: process.env.PRESET ?? "night.first", seed, mode: "capture", autoplay: true } as never);
+          // LATEBUY (the lead's B9275): the night's own scripted source (still hands, autoplay plays), and on it the
+          // one press `shop.buy:<item>` the shop reads from a script (src/shop/system.ts), given on the tick after
+          // the read below asks for it. Nothing else of the night is changed.
+          if (LATEBUY) {
+            const still = scriptedSource([], config);
+            night.setSource({ name: "scripted", at: (tick, w) => { const inputs = still.at(tick, w); inputs.presses.push(...latePresses.splice(0)); return inputs; } });
+          }
+          return night.engine;
+        })();
     const world = engine.world as World;
     const rows = new Map<string, Row>();
     const landsOn = new Map<string, { has: boolean; own: boolean }>();
@@ -300,6 +327,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // Asked beside it: no tick with money owed on which that sum is not the game's (`owedWrong`), and every run of
     // money owed that ends, ends on a tick the table says a take.
     const OWED_SKEW = Number(process.env.OWED_SKEW ?? 0);
+    type LateRow = { n: number; kind: string; what: string; stacks: number; spent: number };
+    const lateRows = (): LateRow[] => (world.things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent }));
+    const lateBought = (): number => ((world as unknown as { shop?: { bought?: unknown[] } }).shop?.bought ?? []).length;
+    const lateSay = (rs: LateRow[]) => rs.map((r) => `row ${r.n} ${r.kind} "${r.what}" ${r.stacks} stacks spent ${r.spent}`).join("; ") || "none";
     // (CONTROLS that must be red, for the withdrawn sendings, tests/table.rollroutes.ts: BACK_MARKS=0 reads none of the
     // table's marks of a withdrawn sending, as the test did before; BACK_NO_RETRY=1 forgets the sendings stamped anew.)
     const BACK_MARKS = process.env.BACK_MARKS !== "0";
@@ -411,6 +442,46 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (h.kind === "pot_pushed" && scopeEnd < 0) pots.push({ tick, to: [...(h.to ?? [])], game: potBefore, stamped: 0, ids: [], bad: [], checked: false, nearMm: Infinity, farMm: 0 });
       }
       if ((world.game.happenings as { kind: string }[]).some((h) => h.kind === "roll_broken")) broke.push({ tick, pieces: new Map() });
+      if (LATEBUY) {
+        // A REAL PAID ORDER LATE IN A PLAYED HAND (the lead's B9275). Read on every tick, nothing written but the press.
+        const hs = world.game.happenings as { kind: string; round?: string; seat?: string; to?: string; stacks?: number; what?: string }[];
+        const hand = Number((view as { handNumber?: number } | undefined)?.handNumber ?? 0);
+        const round = String((view as { round?: unknown } | undefined)?.round);
+        if (late.pressed < 0) {
+          // Armed by the game saying the round is begun, in a hand not before LATE_HAND; pressed LATE_AFTER ticks on,
+          // only if the game is still in that hand and that round (a "stable" draw or bet), else armed again.
+          if (hs.some((h) => h.kind === "betting_round_started" && h.round === LATE_ROUND) && hand >= LATE_HAND) late.due = tick + LATE_AFTER;
+          if (late.due === tick) {
+            if (round === LATE_ROUND && hand >= LATE_HAND) {
+              latePresses.push(`shop.buy:${LATEBUY}`);
+              Object.assign(late, { pressed: tick + 1, hand, round, youBefore: Number(view?.seats.You.stacks), tableBefore: worthOf(moneyOf(world.things, "You")), boughtBefore: lateBought() });
+            } else late.skipped++;
+          }
+        } else {
+          for (const h of hs) {
+            if (h.kind === "money_spent" && h.to === "house") late.spent.push({ tick, stacks: Number(h.stacks), what: String(h.what) });
+            if (h.kind === "hand_ended" && late.handEnded < 0) { late.handEnded = tick; late.atHandEnd = lateSay(lateRows().filter((r) => r.stacks > 0)); }
+            if (late.handEnded >= 0 && tick > late.handEnded && late.nextAnte < 0 && (h.kind === "hand_started" || h.kind === "ante_called" || (h.kind === "ante_paid" && h.seat === "You"))) {
+              late.nextAnte = tick;
+              late.nextAnteKind = h.kind;
+              late.atNextAnte = lateRows().filter((r) => r.stacks > 0);
+              late.youAtNextAnte = Number(view?.seats.You.stacks);
+              late.tableAtNextAnte = worthOf(moneyOf(world.things, "You"));
+              late.owedAtNextAnte = owedStacksOf(world.things);
+            }
+          }
+          const owedOnTick = lateRows();
+          for (const r of owedOnTick) {
+            if (r.spent < late.pressed || r.stacks <= 0) continue;
+            const known = late.rows.get(r.n);
+            if (!known) late.rows.set(r.n, { ...r, first: tick, stacksFirst: r.stacks, gone: -1 });
+            else known.stacks = r.stacks;
+          }
+          // Taken: the row is no longer in the table's list with stacks left (owed.ts takes a paid row off it).
+          for (const known of late.rows.values()) if (known.gone < 0 && !owedOnTick.some((r) => r.n === known.n && r.stacks > 0)) { known.gone = tick; known.stacks = 0; }
+          if (late.boughtAt < 0 && lateBought() > late.boughtBefore) late.boughtAt = tick;
+        }
+      }
       if (MOUSEBUY) {
         // THE DEALER'S HAND AT THE PLAYER'S PLACE FOR THE PRICE (owed.ts: his hand takes a price out of the player's pile).
         // Each take: where the column lay, how far that is from where the broken roll lay, and his nearest hand bone to
@@ -812,6 +883,27 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const nightOver = (world.game as { over?: boolean }).over === true;
     const owedAtEnd = owedAtNightEnd(nightOver, (world.things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent })), owedStacksOf(world.things));
     console.log(`AWARDRIDE OWED AT THE END: hands the game said ended ${owedEnd.settlements}; ticks the game said a hand started, the ante called or the player's ante paid ${owedEnd.antes}; of them with a row owed that was spent on or before the settlement of the hand before: ${owedEnd.intoAnte.length}${owedEnd.intoAnte.length ? `: ${owedEnd.intoAnte.slice(0, SAY).join(" | ")}` : ""}; the run ends on tick ${world.tick} with the game ${nightOver ? "over" : "NOT over (the ended night is not read on this run)"}; still owed then, of a night that is over: ${owedAtEnd.length}${owedAtEnd.length ? `: ${owedAtEnd.join("; ")}` : ""}; stacks owed on the felt then ${owedStacksOf(world.things)}`);
+    if (LATEBUY) {
+      const shop = (world as unknown as { shop: { orders: unknown[]; bought: unknown[]; held: unknown[]; serve?: unknown } }).shop;
+      const rows = [...late.rows.values()];
+      console.log(`AWARDRIDE LATEBUY "${LATEBUY}": ${late.pressed < 0 ? `NOT PRESSED (the round ${LATE_ROUND} of a hand from ${LATE_HAND} on was never held ${LATE_AFTER} ticks; armed and passed ${late.skipped})` : `pressed on tick ${late.pressed}, hand ${late.hand}, round ${late.round} (${LATE_AFTER} ticks after the game said it begun); the player's stacks then, the game ${late.youBefore}, the table ${late.tableBefore}`}`);
+      if (late.pressed >= 0) {
+        console.log(`AWARDRIDE LATEBUY spent to the house from the press on: ${late.spent.map((x) => `tick ${x.tick} (+${x.tick - late.pressed}) "${x.what}" ${x.stacks} stacks`).join("; ") || "NOTHING"}`);
+        console.log(`AWARDRIDE LATEBUY rows owed that were spent from the press on: ${rows.map((r) => `row ${r.n} ${r.kind} "${r.what}" ${r.stacksFirst} stacks spent ${r.spent}, first read ${r.first}, ${r.gone < 0 ? `STILL ${r.stacks} OWED at the end of the read` : `taken by tick ${r.gone} (+${r.gone - r.spent})`}`).join("; ") || "none"}`);
+        console.log(`AWARDRIDE LATEBUY the hand: ${late.handEnded < 0 ? "NOT ENDED in the read" : `ended on tick ${late.handEnded} (+${late.handEnded - late.pressed}); owed then: ${late.atHandEnd}`}; the next ante: ${late.nextAnte < 0 ? "NOT REACHED in the read" : `tick ${late.nextAnte} "${late.nextAnteKind}"; rows owed then: ${lateSay(late.atNextAnte)}; stacks owed on the felt ${late.owedAtNextAnte}; the player's stacks, the game ${late.youAtNextAnte}, the table ${late.tableAtNextAnte} (less what is owed ${late.tableAtNextAnte - late.owedAtNextAnte})`}`);
+        console.log(`AWARDRIDE LATEBUY the order: bought by the shop's list ${late.boughtAt < 0 ? "NOT in the read" : `on tick ${late.boughtAt} (+${late.boughtAt - late.pressed})`}; at the end of the read (tick ${world.tick}, the game ${nightOver ? "over" : "NOT over"}): bought ${shop.bought.length}, orders that wait ${shop.orders.length}, held ${shop.held.length}, a serve ${shop.serve ? "under way" : "none"}; rows owed ${lateSay(lateRows().filter((r) => r.stacks > 0))}; stacks owed on the felt ${owedStacksOf(world.things)}`);
+      }
+      // No green by skipping: the order must be pressed, paid once, its hand played out, the next ante and the night's end read.
+      expect.soft(late.pressed, "LATEBUY: the tick the order was pressed in a stable late round of a played hand").toBeGreaterThan(0);
+      expect.soft(late.spent.filter((x) => x.what === late.spent[0]?.what).length, "LATEBUY: times the game said that price spent to the house (one order, one charge)").toBe(1);
+      expect.soft(late.handEnded, "LATEBUY: the tick the hand of the order ended").toBeGreaterThan(late.pressed);
+      expect.soft(late.nextAnte, "LATEBUY: the tick of the next ante after that hand").toBeGreaterThan(late.handEnded);
+      expect.soft(late.atNextAnte.filter((r) => r.spent <= late.handEnded).map((r) => `row ${r.n} ${r.kind} "${r.what}" ${r.stacks} stacks spent ${r.spent}`), "LATEBUY: rows still owed at the next ante that were spent on or before the hand's end").toEqual([]);
+      expect.soft(late.tableAtNextAnte - late.owedAtNextAnte, "LATEBUY: the player's money on the felt less what is owed, at the next ante, is the game's").toBe(late.youAtNextAnte);
+      expect.soft(nightOver, "LATEBUY: the night is read to its end (MOST_TICKS too few is no pass)").toBe(true);
+      expect.soft(rows.filter((r) => r.gone < 0).map((r) => `row ${r.n} "${r.what}" ${r.stacks} stacks`), "LATEBUY: rows of the order's money still owed at the end of the read").toEqual([]);
+      expect.soft([shop.orders.length, shop.held.length, shop.serve ? 1 : 0, late.boughtAt > 0], "LATEBUY: at the end of the read, orders that wait, held, a serve under way, and the order bought").toEqual([0, 0, 0, true]);
+    }
     for (const o of owedRuns.slice(0, SAY)) console.log(`AWARDRIDE OWED ticks ${o.from} to ${o.to < 0 ? "the end" : o.to}${o.to < 0 ? "" : ` (${o.to - o.from + 1})`}: at its first tick You table ${o.table}, owed ${o.owed}, game ${o.game}: ${o.rows}; ticks the table less what is owed is not the game's ${o.wrong}; ${o.ended}`);
     console.log(`AWARDRIDE OWED: runs of ticks with money owed and not taken ${owedRuns.length}; ticks in them the table less what is owed is not the game's: ${owedWrong.length}${owedWrong.length ? `: ${owedWrong.slice(0, 6).join("; ")}` : ""}`);
     console.log(`AWARDRIDE COUNTS LESS WHAT IS OWED: runs of ticks with the table's count neither the game's nor the game's and exactly the stacks owed: ${bare.length}${bare.length ? `: ${bare.slice(0, SAY).map((o) => `${o.seat} ${o.from} to ${o.to}: table ${o.table}, owed ${o.owed}, game ${o.game}`).join("; ")}` : ""} (of the ${off.length} runs below; those not here are owed to the stack on every tick)`);
