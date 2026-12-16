@@ -1103,7 +1103,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       more.knocks = [];
       more.knockMoves = [];
       world.hands.cardsTapped = null;
-      world.hands.presses = Array.isArray(inputs.presses) ? inputs.presses.filter((name) => !name.startsWith("move:")) : [];
+      world.hands.presses = Array.isArray(inputs.presses) ? inputs.presses.filter((name) => !name.startsWith("move:") && !name.startsWith("shortcut:")) : [];
       // THE PLACE A SOURCE NAMES FOR THE THING A HAND LETS GO (the lead's B1909: HandInput.sentTo, set by a source
       // only on the tick on which its hand lets go). It is in the hands' slice on that one tick (state.ts, sentTo):
       // a place named the tick before is taken off here, and what each hand held as the tick began is kept to tell

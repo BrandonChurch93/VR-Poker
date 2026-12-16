@@ -159,6 +159,8 @@ export interface ReaderMore {
   /** The fan faces the men, or the cards lie face up, since this tick; -1 when not. And whether it was given. */
   showSince: number;
   showGiven: boolean;
+  /** Only an explicit keyboard reveal asks the table to lay down a held fan on our behalf. */
+  shortcutShowTick?: number;
   /** The last tick a hand of his held a card of his; -1 when none has. */
   cardsHeldTick: number;
   /** Since which tick all his cards are face up with none in a hand (-1 when not), and whether a hand of his turned them: one held them within the commit time before. Cards the table turned for the game are no show of his. */

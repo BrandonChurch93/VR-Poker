@@ -23,7 +23,7 @@ import { readAddress } from "./core/address";
 import { canHeadset } from "./core/headset";
 import { reserveHeadset } from "./capture/headset";
 import type { Page, World } from "./core/world";
-import type { PlayerInput } from "./game/game";
+import { pokerKeys } from "./hands/shortcuts";
 import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
 import { beginDeferredFaces, deferFaces, facesButtonReady } from "./faces/store";
 import { beginDeferredPortraits, deferPortraits, portraitsButtonReady } from "./ui/portraits-defer";
@@ -88,42 +88,11 @@ const preset = address.presetNamed ? address.preset : mode === "capture" ? defau
 const drawnSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
 const seed = address.seed ?? (mode === "capture" ? config.seed : drawnSeed());
 
-// Live play: the hands are the mouse hands of src/hands (or the headset's). FOR NOW a few keys still name a
-// move outright, beside the hands, while the table is stand-ins: A, B, D, S, Y and 1 to 5. The keys the mouse
-// hands own (src/hands/mouse-keys.json: Tab or Q, Space or K, F, the arrows, W, H, R, L) go to the mouse hands.
-const marked: number[] = [];
+// The mouse has its own keys. Other desktop poker keys belong to one live player prompt only.
+const shortcuts = pokerKeys();
 let world: World | null = null;
 /** Who is told when a headset session ends (Page.onSessionEnd): the page of src/ui. */
 const sessionEnded: (() => void)[] = [];
-const moveOf = (key: string): PlayerInput | null => {
-  const view = world?.game.view;
-  if (!view) return null;
-  const k = key.toLowerCase();
-  if (k >= "1" && k <= "5") {
-    const place = Number(k) - 1;
-    const at = marked.indexOf(place);
-    if (at >= 0) marked.splice(at, 1);
-    else marked.push(place);
-    return null;
-  }
-  switch (k) {
-    case "a":
-      return { do: "push_stacks", stacks: view.stage === "ante" || view.toCallStacks === 0 ? config.game.anteStacks : view.toCallStacks };
-    case "b":
-      return { do: "push_stacks", stacks: view.toCallStacks + view.betStacks };
-    case "d": {
-      const cards = [...marked].sort();
-      marked.length = 0;
-      return cards.length ? { do: "cards_past_line", cards } : { do: "knock" };
-    }
-    case "s":
-      return { do: "show" };
-    case "y":
-      return { do: "stake_keys" };
-    default:
-      return null;
-  }
-};
 
 const canvas = document.getElementById("view") as HTMLCanvasElement;
 type Api = ReturnType<typeof createStage>;
@@ -151,7 +120,7 @@ const makeStage = (): Api => {
     continuousIdle: address.stats || mode === "probe",
     ...(disableTrial ? { checkShaderErrors: true, compileAhead: false, syncLiveFrames: true } : {}),
     onHeadsetEnd: () => {
-      marked.length = 0;
+      shortcuts.clear();
       sound.standUp();
       // The page is told (Page.onSessionEnd): it shows "Sit down" again.
       for (const told of sessionEnded) told();
@@ -178,7 +147,7 @@ const makeStage = (): Api => {
       // The first line says what is drawn, from the page's own state (B2246 (2)): nothing when no stand-in is drawn.
       const drawn = api.drawn();
       const label = stubModes.includes(mode) ? copy.seated.stub(mode) : drawn ? buildNote(drawn.built, drawn.standIns) : null;
-      const lines = [...(label === null ? [] : [label]), tableLine(w, config.game.stackValue, marked)];
+      const lines = [...(label === null ? [] : [label]), tableLine(w, config.game.stackValue, shortcuts.marks(w))];
       lines.push(w.game.over ? copy.seated.over : w.hands.autoplay ? copy.seated.autopilot : copy.seated.keys);
       if (address.stats) {
         const cost = api.stats();
@@ -231,9 +200,9 @@ const makeStage = (): Api => {
           }
           return;
         }
-        if (e.repeat || focused()) return;
-        const move = moveOf(e.key);
-        if (move) api.press(`move:${JSON.stringify(move)}`);
+        if (e.repeat || focused() || mode !== "live" || api.headset.state().on) return;
+        const press = shortcuts.press(world, e.key);
+        if (press) api.press(press);
       });
       window.addEventListener("keyup", (e) => {
         // Releasing either half of Shift+E ends the lean. Shift itself is
@@ -510,7 +479,7 @@ const page: Page = {
     sessionEnded.push(listener);
   },
   standUp() {
-    marked.length = 0;
+    shortcuts.clear();
     sound.standUp();
     void started.then(
       (api) => {

@@ -491,15 +491,37 @@ describe("The game: the showdown and the pot", () => {
     expect(stacksOf(t, "You")).toBe(n.startTotalStacks + 3 * n.anteStacks);
   });
 
-  it("rule: a player who wins that way may show a bluff (block B13)", () => {
+  it.each(["pot_ended", "pot_pushed"] as const)("rule: the winner can show a bluff once after %s, without changing the payout (block B13)", (when) => {
     const t = table({ numbers: tight, decks: { 1: deckOf(JUNK) } });
     t.you(ante);
     t.you(push(1));
-    t.until("pot_ended");
+    t.until(when);
+    const before = t.game.view();
+    const next = t.game.pending();
+    expect(before.player.showedAfterWin).toBe(false);
+    expect(before.showdown?.shown).toEqual([]);
     expect(t.now(show)).toBe(true);
     expect(t.last("player_showed_after_win")).toMatchObject({ handKind: "high_card", lessThanAPair: true });
+    expect(t.game.pending()).toEqual(next);
+    expect(t.game.view().player.showedAfterWin).toBe(true);
+    expect(t.game.view().showdown).toEqual(before.showdown);
+    expect(t.game.view().seats).toEqual(before.seats);
+    expect(t.game.view().potStacks).toBe(before.potStacks);
     // Once is all there is to show.
     expect(t.now(show)).toBe(false);
+    t.until("hand_ended");
+    expect(t.of("player_showed_after_win")).toHaveLength(1);
+    expect(t.of("hand_shown")).toEqual([]);
+    expect(t.of("pot_pushed")).toHaveLength(1);
+    expect(stacksOf(t, "You")).toBe(n.startTotalStacks + 3 * n.anteStacks);
+    expect(t.game.view().potStacks).toBe(0);
+    expect(t.now(show)).toBe(false);
+    // Running all the way to our next decision also pays the men's next antes.
+    expect(t.run()).toEqual({ actor: "You", what: "ante" });
+    expect(t.game.view().player.showedAfterWin).toBe(false);
+    expect(t.game.view().potStacks).toBe(n.menInOrder.length * n.anteStacks);
+    expect(t.now(show)).toBe(false);
+    expect(t.of("pot_pushed")).toHaveLength(1);
   });
 
   it("rule: a man who wins when everyone else folds does not have to show either", () => {

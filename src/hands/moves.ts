@@ -14,6 +14,7 @@ import { pinchPointLocal } from "./skeleton";
 import type { TablePort } from "./port";
 import { emptyReader } from "./state";
 import { moreOf } from "./system";
+import { readShortcut } from "./shortcuts";
 import { handsTuning as T } from "./tuning";
 
 const MAX_VALID_TICK = 1e9;
@@ -58,6 +59,7 @@ export const movesSystem = (port: TablePort): System => {
 
     const past = port.pastTheLine(world);
     const cards = port.playerCards(world);
+    const before = r.toldStacks;
 
     // ---- stacks past the line, counted at commit ----
     {
@@ -220,6 +222,24 @@ export const movesSystem = (port: TablePort): System => {
 
     // ---- "Leave the table", pressed and held on the watch ----
     if (world.hands.presses.includes("watch.leave")) out.push({ do: "leave" });
+
+    // One action per decision. A physical move already on its way (or just committed)
+    // wins over a key. Do not price a key from a stale short on the withdrawal tick:
+    // the game removes that credit in its own step immediately after this one.
+    if (inputs.presses.length && !reading.length && !out.length && !inputs.headsetField) {
+      for (const press of inputs.presses) {
+        if (!press.startsWith("shortcut:")) continue;
+        const move = readShortcut(world, press, ctx.config.game.anteStacks);
+        if (!move) continue;
+        if (move.do === "push_stacks" && (r.toldStacks < before || port.playerThingsBusy(world, "money"))) break;
+        if (move.do === "show") {
+          r.showGiven = true;
+          r.shortcutShowTick = tick;
+        }
+        out.push(move);
+        break;
+      }
+    }
 
     world.hands.moves = out;
     world.hands.reading = reading;

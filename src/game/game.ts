@@ -1368,6 +1368,7 @@ export class Game {
         allIn: this.allIn,
         stacksPastTheLine: this.pastLine,
         hasKeys: this.hasKeys,
+        showedAfterWin: this.showedAfterWin,
         cardsSeenBy: [...this.seenBy],
         winsInARow: this.winsInARow,
         lossesInARow: this.lossesInARow,
