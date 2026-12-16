@@ -1084,8 +1084,23 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
     if (mates.length > 0) {
       const seen = memo ?? new Map<string, DrawnOnMove | null>();
       const size = kindOf(t.kind).size;
+      // IT COMES DOWN FROM OVER A MATE ONLY FROM THE TICK AFTER IT HAS LEFT THAT MATE'S OUTLINE (the lead's B8908, Dec
+      // 16, 2026: "the actual pass-through under 50mm"). Held up only by what it is over ON the tick, it came down
+      // on the very tick it left a mate's outline: between the two ticks, on the straight way from over the mate
+      // to beside it and lower, it was drawn through the mate's edge. MEASURED before on the join with the men's
+      // 68 ticks (4c111b3517), tests/table.awardride BYHANDS=1 SEED=5, the roll broken on 21476: stack.You.19 from
+      // +62 to +63 from 6.0 mm over stack.You.18 to 26.9 mm under it (and under 17, 16, 15, all four still riding
+      // in his hand), more than 3 mm in each of them from 0.10 to 0.64 of the tick; a step of 39.7 mm, under every
+      // bar. Now a mate it was over on the tick before holds it up on this tick too, where that mate is now: it
+      // leaves the outline first and comes down after (by `CHANGE_FALL`, or at once where it goes to a pile).
+      const ownAt = (k: number): { p: Vec3; yaw: number } | null => {
+        const d = onMoveOf(world, t, k, seen, true);
+        if (!d || d.hidden || (d.part !== "goes" && d.part !== "rides")) return null;
+        return { p: d.p, yaw: Math.atan2(-2 * (d.q[0] * d.q[2] - d.q[1] * d.q[3]), 1 - 2 * (d.q[1] * d.q[1] + d.q[2] * d.q[2])) };
+      };
       const upBy = (p: Vec3, yaw: number, k: number): number => {
         let up = 0;
+        const prev = k > hadIt ? ownAt(k - 1) : null;
         for (const under of mates) {
           const was = drawnSeen(world, under, k, seen);
           if (was && was.hidden) continue;
@@ -1094,7 +1109,12 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
           // be over it: MEASURED, 5 of the pot, the lower ones of the pillar came to lie on the top one).
           if (k >= lands && !(was && (was.part === "rides" || (was.part === "goes" && under.data.spot === "pile")))) continue;
           const g: Readonly<Thing> = was ? { ...under, p: was.p, q: was.q } : under;
-          if (meets(p[0], p[2], yaw, g, 0, size)) up = Math.max(up, g.p[1] + halfOf(under) + halfOf(t) - p[1]);
+          let over = meets(p[0], p[2], yaw, g, 0, size);
+          if (!over && prev) {
+            const wasBefore = drawnSeen(world, under, k - 1, seen);
+            if (!(wasBefore && wasBefore.hidden)) over = meets(prev.p[0], prev.p[2], prev.yaw, wasBefore ? { ...under, p: wasBefore.p, q: wasBefore.q } : under, 0, size);
+          }
+          if (over) up = Math.max(up, g.p[1] + halfOf(under) + halfOf(t) - p[1]);
         }
         return up;
       };
