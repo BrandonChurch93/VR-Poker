@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <title>VR Poker: two hands with stakes accounting by emulated tracked hands (WebXR emulator, not a headset)</title>
+    <style>
+      html, body { margin: 0; background: #111; color: #ddd; font: 14px/1.4 system-ui, sans-serif; }
+      #note { padding: 12px; }
+      canvas { width: 64px; height: 64px; }
+    </style>
+  </head>
+  <body>
+    <div id="note">Two whole hands played by emulated tracked hands with every stake accounted for. Stepped by a script; no fake API or device button. The emulator is not a headset.</div>
+    <canvas id="c" width="64" height="64"></canvas>
+    <script type="module" src="./two-hands-run.ts"></script>
+  </body>
+</html>
