@@ -431,7 +431,7 @@ const main = async () => {
     cues[cue].push(id);
     const ok = why.length === 0;
     if (!ok && ASKED.includes(id)) notBacked.push(id);
-    answer[id] = { man: manOf(id), kind: kindOf(id), cue, begunOnPlainNights: natural, begunWithThePlayerWaitedFor: idleBegun, begunUnderScriptedHands: scripted, whereBegun, file: facts[id], loadedFrom: whereOf(id), theDrawersOwnObject: drawn[id], held: !!held[id], fileBacked: ok, whyNot: why, byHand: st?.byHand ?? false, ...(st ?? {}) };
+    answer[id] = { ...(st ?? {}), man: manOf(id), kind: st?.kind ?? kindOf(id), cue, begunOnPlainNights: natural, begunWithThePlayerWaitedFor: idleBegun, begunUnderScriptedHands: scripted, whereBegun, file: facts[id], loadedFrom: whereOf(id), theDrawersOwnObject: drawn[id], held: !!held[id], fileBacked: ok, whyNot: why, byHand: st?.byHand ?? false };
     rows.push([id, manOf(id), kindOf(id), cue, natural, idleBegun, scripted, whereOf(id), route.button.held.includes(id) ? "yes" : "no", route.refused.held.includes(id) ? "yes" : "no", drawn[id] ? "yes" : "no", held[id] ? "yes" : "no", begun, st?.ticks ?? 0, st?.soloTicks ?? 0, st?.onDiffers ?? 0, st?.offStillMoves ?? 0, st?.zeroNotOff ?? 0, st?.zeroDiffers ?? 0, st?.over ?? 0, st?.mouth ?? 0, st?.notAlone ?? 0, (st?.peak ?? 0).toFixed(4), st?.shape ?? "", st?.byHand ? "marker by hand" : st && st.ticks ? "played" : "", ok ? "yes" : "no", why.join("; "), st?.faceDiffers ?? 0, st?.actNamed ?? 0, st?.actOther ?? 0, st?.actNone ?? 0, st?.actOffNamed ?? 0].join("\t"));
   }
   writeFileSync(join(OUT, "backed22.tsv"), rows.join("\n") + "\n");
