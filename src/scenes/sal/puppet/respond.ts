@@ -3,7 +3,7 @@
 // The men never guess: an action of the game starts because the game said so, on the tick it said so.
 import { config, type ShowcaseConfig } from "../../../core/config";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../../../game/events";
-import { answers } from "./actions";
+import { answers, TURN_TO_MAN, TURN_TO_PLAYER } from "./actions";
 
 /** One thing a man does about a happening. `must`: an action of the game, it cuts what he is doing. */
 export interface Response {
@@ -62,7 +62,14 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   betting_round_started: () => none(),
   betting_round_skipped: () => lookAt("You"),
   betting_round_ended: () => lookAt("pot"),
-  turn_started: (e, me) => (e.seat === me ? lookAt("cards") : lookAt(e.seat)),
+  // The dealer's body turns with his eyes (actions.ts, TURN_TO_PLAYER, TURN_TO_MAN; only in his rest): to the
+  // player at each turn of his, to a man when the bet is his to open. Any other turn: a look, as before.
+  turn_started: (e, me, _t, c) => {
+    if (e.seat === me) return lookAt("cards");
+    if (me !== dealer(c)) return lookAt(e.seat);
+    if (e.seat === "You") return [{ action: TURN_TO_PLAYER, args: [e.seat, e.hand, e.round], look: e.seat }];
+    return e.toCallStacks === 0 ? [{ action: TURN_TO_MAN, args: [e.seat, e.hand, e.round], look: e.seat }] : lookAt(e.seat);
+  },
   move: (e, me, _t, c) => {
     if (e.seat === me) return [{ action: MOVE_ACTION[e.move], must: true, ...(e.move === "fold" ? { cards: "none" } : {}) }];
     if (e.move === "fold" && me === dealer(c)) return [{ action: "take a fold", args: [e.seat], must: true }];
