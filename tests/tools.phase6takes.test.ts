@@ -87,6 +87,7 @@ describe("Phase 6 real player-hand take routes (tools/phase6takes.mjs)", () => {
         expect(measures.faults[0]).toContain(`did not raise ${use.expectEvent}`);
         expect(measures.faults[1]).toContain(`${use.targetMan}.${use.expectMark} was never set`);
       }
-    }, 30_000);
+      // B8407: the wall bound of this long playback row only (36 s under load for the flare); no assertion is by wall time.
+    }, 120_000);
   }
 });
