@@ -767,15 +767,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // change let go on +64, the action's end a step after it (../built/rollbreak.ts). What the game waits for
     // (`busyUntil`) is not moved; an order of the game's waits in his queue to the action's end, as for a top up.
     s.actionUntil = Math.max(s.actionUntil, T + rollBreakSeatedTicks(k));
+    // IN PLAY TOO (the lead's B8953, Dec 16, 2026: "authorized to stand specifically for an unheld home roll out of
+    // seated reach in play as well, not just when owed; actual grab at the roll, not an automatic flight. Keep
+    // game busyUntil +52 in play"): the game waits the whole break only where money is owed to his hand, as before;
+    // in play it waits its 52 ticks and an order of its waits in his queue to the break's end (`inTake`).
     const owed = (world.things.owed ?? []).some((r) => r.hand === me && r.stacks > 0) || (world.game.happenings as readonly { kind: string }[]).some((e) => e.kind === "money_spent");
-    if (!owed) return;
     const fr = frameOf(me, ctx.config);
     const seat = { at: fr.seat as Vec3, forward: fr.f as Vec3 };
     const args = rollBreakHomeArgs(world.things, seat);
     if (!args) return;
     s.args = args;
     s.actionUntil = T + Math.max(k, Math.floor(FINE.rollTicks / k) * k);
-    s.busyUntil = s.actionUntil;
+    if (owed) s.busyUntil = s.actionUntil;
     if (!hasGiver(me)) bodilessTake = registerHandSteps(me, makeSalRollHomeGiver(ctx.config, seat));
     look(s, "You", T, s.actionUntil - T, world, ctx, k);
   };
@@ -1062,7 +1065,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const inTake = me === "Sal" && standsOver(s) && T < s.actionUntil;
       // THE RETURN WHOLE (`carriesBack`): and behind a return of money that is going.
       const inBack = me === "Sal" && carriesBack(s.action, s.args) && T < s.actionUntil;
-      if (inRow || inTopUp || inTake || inBack) {
+      // THE ROLL BREAK WHOLE (the lead's B8879, B8927 and B8953, Dec 16, 2026: "Last go must be strictly before the
+      // exclusive actionUntil"; "let the next order draw at earliest hands-free step without dropping it"): and
+      // behind a seated break, whose change is in his hand to +64 of its 68 ticks while the game waits 52. MEASURED
+      // without by the shop's builder, night.later seed 93: break since 6528, "shuffle" began on 6588, +60.
+      const inBreak = me === "Sal" && s.action === ROLL_BREAK_ACTION && T < s.actionUntil;
+      if (inRow || inTopUp || inTake || inBack || inBreak) {
         // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
         s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {

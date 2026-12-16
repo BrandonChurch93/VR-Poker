@@ -16,7 +16,7 @@ import { describe, expect, test } from "vitest";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
 import { FINE, FINE_PIVOTS, ROLL_ACTION, fineAskOf, fineBendFor, fineHoldAt, fineOn, fineOwn, fineRollArgs, fineRollStepsOf, fineRoom, fineStepAt } from "../src/scenes/sal/built/fine";
-import { CHANGE_OUT, ROLL_BREAK, ROLL_HOME, ROLL_IN, makeSalRollHomeGiver, rollBreakHoldIn, rollBreakHoldOnRoll, rollBreakReaches } from "../src/scenes/sal/built/rollbreak";
+import { CHANGE_OUT, ROLL_BREAK, ROLL_HOME, ROLL_IN, makeSalRollHomeGiver, rollBreakHoldIn, rollBreakHoldOnRoll, rollBreakReaches, rollBreakStepsOf } from "../src/scenes/sal/built/rollbreak";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { STEPS, type HandMove } from "../src/scenes/table/handsteps";
 
@@ -90,6 +90,25 @@ describe("Sal stands for a roll broken at the player's place: the closed forms",
     expect(mostStep).toBeLessThanOrEqual(STEPS.stepMostM);
     // A stack that lands off his hand (a reserve pile on the rail) is not his hand's.
     expect(giver(move(CHANGE_OUT, "stack", [0, 0.94, -0.499], [-0.6, 0.743, 0.3], 0, 5))).toBeNull();
+    // IN PLAY (the lead's B8953): the stack of the change that lands in the pot (MEASURED seed 1987, (-35, -72) mm)
+    // is his hand's too: in it from the change's touch, let go on a whole step of the carry, the one on which his
+    // hand is the nearest that landing (a step after the touch: a hand has held what it lets go), and no step of
+    // it over the table's bar.
+    const POT: Vec3 = [-0.035, 0.77, -0.072];
+    const pot = giver(move(CHANGE_OUT, "stack", [0, 0.94, -0.499], POT, 4, 5))!;
+    expect(pot).not.toBeNull();
+    expect(pot.touch - SINCE).toBe(220);
+    expect(pot.letGo).toBeGreaterThan(pot.touch);
+    expect(pot.letGo - SINCE).toBeLessThanOrEqual(328);
+    expect((pot.letGo - SINCE) % K).toBe(0);
+    const flat = (t: number): number => Math.hypot(pot.holdAt(t)[0] - POT[0], pot.holdAt(t)[2] - POT[2]);
+    for (let t = pot.touch + K; t <= SINCE + 328; t += K) expect(flat(pot.letGo), `tick +${t - SINCE}`).toBeLessThanOrEqual(flat(Math.min(t, pot.letGo)) + 1e-9);
+    for (let t = pot.touch + 1; t <= pot.letGo; t++) expect(far(pot.holdAt(t), pot.holdAt(t - 1))).toBeLessThanOrEqual(STEPS.stepMostM);
+    // After the let go the place given stands (the table has it go on from there).
+    expect(far(pot.holdAt(pot.letGo + 40), pot.holdAt(pot.letGo))).toBeLessThan(1e-9);
+    // The seated plan has no step of a break he stands for.
+    expect(rollBreakStepsOf(move(CHANGE_OUT, "stack", [0, 0.94, -0.499], POT, 4, 5), K)).toBeNull();
+    expect(rollBreakStepsOf(move(ROLL_IN, "roll", HOME, [0, 0.94, -0.499]), K)).toBeNull();
   });
 
   test("his hold's steps are under the table's 60 mm; he stands from the touch to the let go, his arm at its length on every step", () => {
