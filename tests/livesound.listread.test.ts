@@ -2,8 +2,8 @@
 // before a night in a capture (src/main.ts, `start`), so a line with a voice file lasts its file's length.
 // `readTheList` of src/sound/testing/listread.ts does the same in Node, for every tool and test that wants
 // the page's night. Held here: what it reads, that it fails loudly, that it leaves `fetch` as it found it,
-// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 71,492)
-// and Node's old one with `--silent-lengths` (tick 67,059). Nothing is rendered and nothing is heard.
+// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 71,793)
+// and Node's old one with `--silent-lengths` (tick 67,201). Nothing is rendered and nothing is heard.
 // The list-read numbers are the list's as it stands on this commit; they were tick 68,407 and 1,892 rows before
 // the ninth owner's Job 3 (Dec 5, 2026). The lead's rulings B544 (2) and B565 (4): only the pinned numbers change,
 // and they are written again in the same commit as every change of the list, by
@@ -156,21 +156,27 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // THE PALM ON THE TABLE (the same builder, the same day; table.slap on the `knock` of a man's laugh forward):
   // 2,254, not 2,253; the same end tick, the same lines. MEASURED by this row's own tool: table.slap 1 for 0 (Vince, tick 38,919); the
   // 2,253 other rows equal the old take's one for one. Silent lengths: 2,172, not 2,171 (one).
-  it("seed 2: the list read ends in tick 71,492 with 2,254 sound rows; silent lengths in tick 67,059 with 2,172; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // THE POT PUSHED AND THE TABLE'S DRINKS (the joiner's stage 72b62091351e, Dec 15, 2026; not the sound's change):
+  // the night itself moved. The list read ends in tick 71,793 with 2,259 rows, not 71,492 with 2,254; silent lengths
+  // in tick 67,201 with 2,186, not 67,059 with 2,172. MEASURED the same on the bare stage and with the sound's
+  // commits on it (the sound listens; it moves no tick). STATED by the joiner: the dealer now pushes the pot on
+  // `pot_pushed` (the men's 72e6afaa). table.slap is 2 in the list read (Vince, tick 33,571; Sal, tick 43,918).
+  it("seed 2: the list read ends in tick 71,793 with 2,259 sound rows; silent lengths in tick 67,201 with 2,186; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
     expect(first(list)).toContain(`${timedOnDisk} of ${lines.length} lines timed from the list`);
-    expect(first(list)).toContain("ends in tick 71492");
+    expect(first(list)).toContain("ends in tick 71793");
     expect(first(list)).not.toMatch(/silent lengths/i);
     expect(first(silent)).toContain("NIGHT OF SEED 2, SILENT LENGTHS");
     expect(first(silent)).toContain(`0 of ${lines.length} lines timed from the list`);
-    expect(first(silent)).toContain("ends in tick 67059");
+    expect(first(silent)).toContain("ends in tick 67201");
     expect(first(silent)).not.toMatch(/the list read/i);
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2254 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2172 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71793, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2259 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67201, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2186 });
   }, 240_000);
 });
