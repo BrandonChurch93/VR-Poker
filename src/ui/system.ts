@@ -156,6 +156,47 @@ export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig):
 export const TRIAL_E_TEXT_SCALE = 0.8;
 
 /**
+ * THE HOUSE CARD IN HIS HAND, AS IT STANDS (the lead's B8370, Dec 16, 2026: "Sal's caption obscures the held house
+ * card while purchasing"). The box kept clear for a held thing was the kind's LYING size about its middle, with no
+ * turn: for the house card 0.19 x 0.001 x 0.125 m, so a card turned up to his eyes was kept as a strip 4 cm tall.
+ * MEASURED on b36a6909d by the mouse's own way to buy (tests/ui.caption-housecard.test.ts): 21.7 percent of the
+ * read card's picture lay outside every kept box, 46.4 at the most. This is the same box (the same 0.015 m pad and
+ * the same least halves) turned as the card is turned, and the box about that: with no turn, the same numbers.
+ */
+export const heldHouseCardBox = (thing: { kind: string; p: Vec3; q?: Quat }): Box => {
+  const sz = KINDS[thing.kind]?.size ?? [0.07, 0.07, 0.07];
+  const h: Vec3 = [Math.max(0.03, sz[0] * 0.5 + 0.015), Math.max(0.02, sz[1] * 0.5 + 0.015), Math.max(0.03, sz[2] * 0.5 + 0.015)];
+  const q = thing.q;
+  const n = q ? Math.hypot(q[0], q[1], q[2], q[3]) : 0;
+  let ex = h[0], ey = h[1], ez = h[2];
+  if (q && Number.isFinite(n) && n > 1e-9 && (q[0] !== 0 || q[1] !== 0 || q[2] !== 0)) {
+    const u: Quat = [q[0] / n, q[1] / n, q[2] / n, q[3] / n];
+    const ax = turn([h[0], 0, 0], u);
+    const ay = turn([0, h[1], 0], u);
+    const az = turn([0, 0, h[2]], u);
+    ex = Math.abs(ax[0]) + Math.abs(ay[0]) + Math.abs(az[0]);
+    ey = Math.abs(ax[1]) + Math.abs(ay[1]) + Math.abs(az[1]);
+    ez = Math.abs(ax[2]) + Math.abs(ay[2]) + Math.abs(az[2]);
+  }
+  return { min: [thing.p[0] - ex, thing.p[1] - ey, thing.p[2] - ez], max: [thing.p[0] + ex, thing.p[1] + ey, thing.p[2] + ez] };
+};
+/** The house card's box while a hand holds it (heldHouseCardBox), or null: no array is made when no hand holds a thing. */
+export const heldMenuBox = (world: Readonly<World>): Box | null => {
+  const l = world.hands?.left?.holds ?? null;
+  const r = world.hands?.right?.holds ?? null;
+  if (l === null && r === null) return null;
+  const list = world.things?.list;
+  if (!list) return null;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (t.kind === "house_card" && (t.id === l || t.id === r)) return heldHouseCardBox(t);
+  }
+  return null;
+};
+/** A plate that hangs is not moved off the held house card before it has hung this many ticks (B1418 (3): a plate stays put 30 ticks). */
+export const MENU_REHANG_MIN_TICKS = 30;
+
+/**
  * B1659 (3)(b)-(c) Trial E: partition player hands/watch/reached things into exact priority tiers
  * (NO sleeves, rail, felt, or player bills):
  * - Tier 1 (`cardsHandObstacles`): bare hand holding the player's cards.
@@ -231,7 +272,7 @@ export const trialEPlayerObstacles = (
       reachObstacles.push(...bareHandBoxes(wp, wq));
       activeSig += `|${side}:r:${Math.round(wp[0] * 50)},${Math.round(wp[1] * 50)}`;
       if (heldThing) {
-        reachObstacles.push(thingBox(heldThing));
+        reachObstacles.push(heldThing.kind === "house_card" ? heldHouseCardBox(heldThing) : thingBox(heldThing));
       } else if (more?.slide?.id) {
         const sliding = world.things.list.find((t) => t.id === more.slide!.id);
         if (sliding) reachObstacles.push(thingBox(sliding));
@@ -1175,9 +1216,18 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     }
     if (active.length > 0) {
       const eyes = eyesViewInto(inputs.head, c);
+      // B8370: a plate that hangs where the house card in his hand now stands is hung again clear of it (its prices
+      // and its detail are read through that place). Not before it has hung MENU_REHANG_MIN_TICKS.
+      const menuBox = heldMenuBox(world);
+      const menuRect = menuBox ? rectOfBox(eyes, menuBox) : null;
+      const onHeldMenu = (place: NonNullable<Caption["place"]>): boolean => {
+        if (!menuRect || tick - place.sinceTick < MENU_REHANG_MIN_TICKS) return false;
+        const pr = rectOfBox(eyes, boxOfPlacement(place));
+        return pr !== null && overlaps(pr, menuRect);
+      };
       let anyNeedsPlace = false;
       for (const a of active) {
-        if (!a.caption.place || !stillInView(eyes, a.caption.place)) {
+        if (!a.caption.place || !stillInView(eyes, a.caption.place) || onHeldMenu(a.caption.place)) {
           anyNeedsPlace = true;
           break;
         }
@@ -1316,7 +1366,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         // Keep one place across all parts unless it leaves the view.
         for (const d of due) {
           const old = d.caption.place;
-          if (old && stillInView(eyes, old)) {
+          if (old && stillInView(eyes, old) && !onHeldMenu(old)) {
             const box = boxOfPlacement(old);
             taken.push(box);
             takenMeta.push({ box, effEndTick: d.effEndTick });
