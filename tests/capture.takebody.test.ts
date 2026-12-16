@@ -45,6 +45,29 @@ describe("the body goes with the head in a take (src/capture/takebody.ts)", () =
     expect(headLean(leaned)).toBeNull();
   });
 
+  it("nothing is inherited: a seek back to a tick over the seat, a second take, or a world with no head each leave the shoulders over the seat (B8397)", () => {
+    const leaned = headAt([seat[0], seat[1], seat[2] - 0.3]);
+    const S = shoulderOf("left", config);
+    const wrist = { p: [-0.2, 0.9, 0.5] as [number, number, number], q: [0, 0, 0, 1] as [number, number, number, number] };
+    const drawnFor = (world: World) => {
+      bodyWithTakeHead(world);
+      return shoulderFor("left", { ...wrist, lean: headLean(world) ?? undefined }, config);
+    };
+    expect(far(drawnFor(leaned), S)).toBeCloseTo(0.3, 9);
+    // a seek: the next world read is one whose head is over the seat
+    expect(far(drawnFor(headAt(seat)), S)).toBe(0);
+    // leaned again, then the take is left (a second take is loaded, the night starts again, a step by hand)
+    expect(far(drawnFor(leaned), S)).toBeCloseTo(0.3, 9);
+    bodyLeftTake();
+    expect(shoulderFor("left", { ...wrist, lean: headLean(leaned) ?? undefined }, config)).toEqual(S);
+    // a world whose head is gone (a tracker that fell away) after a leaned one
+    expect(far(drawnFor(leaned), S)).toBeCloseTo(0.3, 9);
+    expect(far(drawnFor({ hands: {} } as unknown as World), S)).toBe(0);
+    // and a lean kept on the wrist's pose alone bends nothing while the flag is off
+    bodyLeftTake();
+    expect(shoulderFor("left", { ...wrist, lean: [0, 0, -0.3] }, config)).toEqual(S);
+  });
+
   it("the flare's take: on every tick both wrists are within the arm of the shoulder the page draws; with the flag left off they are not", async () => {
     const { text } = await buildPhase6Take("flare-strike", { seed: 1987 });
     const take = parseWorldTake(text);
