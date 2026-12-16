@@ -63,6 +63,9 @@ describe("the list of what an action sounds like", () => {
     const ids = [...SOUND.keys()];
     expect(ids.filter((id) => /sip|swallow|drink|gulp/.test(id))).toEqual([]);
     for (const cue of ["sip", "drink.bottle", "beer.drink"]) expect(ACTIVITY_SILENT[cue], cue).toMatch(/no row/);
+    // A thrown die come to lie (the table's cue die.rest, src/scenes/table/dice.ts): named silent, its roll is the landing's.
+    expect(ACTIVITY_SILENT["die.rest"]).toMatch(/dice\.roll/);
+    expect(ACTIVITY_SOUNDS.some((l) => l.cue === "die.rest")).toBe(false);
   });
 
   it("a row is an action only with what `activity` and a cue; the line is the first whose cue and kind fit", () => {

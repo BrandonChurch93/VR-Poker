@@ -539,6 +539,8 @@ export const ACTIVITY_SILENT: Readonly<Record<string, string>> = {
   "glass.up": "a glass raised touches nothing; the clink is its own cue",
   "beer.struggle": "the list has the cap coming off (beer.cap) and no row of a cap that will not",
   "bottle.pickup": "the list has a bottle set down (bottle.down, beer.down) and no row of one taken up",
+  // The table's src/scenes/table/dice.ts says it once a throw, on the tick a thrown die comes to lie.
+  "die.rest": "a die that has come to lie makes no sound: its roll and its landing are heard as it lands (dice.roll, dice.floor)",
 };
 
 /** The cues heard that no line and no silence names, by the log they would have been written in: for a test or a report to read. */

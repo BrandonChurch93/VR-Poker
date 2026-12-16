@@ -93,7 +93,7 @@ THE COUNTS of the table (the manager's call M49). Rows played today: 88. Rows pl
 | lamp.swing | small | src/scenes/room/room.ts:327 (`addSound`); src/scenes/room/room.ts:375 (`addSound`); src/scenes/room/room.ts:409 (`addSound`) | plays today | src/scenes/room/room.ts:25; src/sound/loader.ts:164 | the lamp chain and shade; after a pull, the chain swings |  |  |
 | watch.button | small | src/sound/watch.ts:24 (`sounding`); src/sound/watch.ts:25 (`sounding`) | plays today | src/sound/loader.ts:193 | the watch on the player's wrist; the help button on the wrist is pressed |  |  |
 | chair.creak | room | src/sound/system.ts:317 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:178 | the man's chair; a man leans back or shifts his weight |  |  |
-| chair.scrape | room | src/sound/things.ts:607 (`sounding`) | plays today | src/sound/loader.ts:264; src/sound/things.ts:521; src/sound/things.ts:521 | the chair legs; a chair is shoved a few inches |  |  |
+| chair.scrape | room | src/sound/things.ts:609 (`sounding`) | plays today | src/sound/loader.ts:264; src/sound/things.ts:521; src/sound/things.ts:521 | the chair legs; a chair is shoved a few inches |  |  |
 | cloth.leather | room | src/sound/system.ts:325 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:330 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:333 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:182 | Vince's jacket; Vince moves |  |  |
 | cloth.wool | room | src/sound/system.ts:324 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:329 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:181 | Sal's suit; Sal moves |  |  |
 | cloth.satin | room | src/sound/system.ts:326 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:331 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:183 | Donnie's jacket; Donnie moves |  |  |
@@ -143,7 +143,7 @@ Each is a call whose id is not a string or a name the tool can follow (a variabl
 - src/sound/system.ts:266 `sounding(world, ctx, s);`
 - src/sound/system.ts:381 `sounding(world, ctx, s);`
 - src/sound/things.ts:230 `sounding(world, ctx, s.speed === null ? { id: s.id, at: s.at } : { id: s.id, at: s.at, spe`
-- src/sound/things.ts:590 `sounding(world, ctx, { id: line.id, ...where, ...speed });`
+- src/sound/things.ts:592 `sounding(world, ctx, { id: line.id, ...where, ...speed });`
 
 ## Functions that write a row and wait for a caller
 
