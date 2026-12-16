@@ -184,3 +184,62 @@ tests/hands.mouse-boombox-clear.test.ts (new, 9 rows, unit) MEASURED on that tre
 (/tmp/clear2.log). tests/hands.mouse-boombox-eject.test.ts (B9186's 7 rows): 7 passed after one row's `rest` is read
 before the boombox is taken (on the tree it failed at 99.9 mm: the row read the rest while carrying, which is now the
 place out of the boombox's way; let go, the hand is back at its own rest). No other row of it was changed.
+
+## 3:52 PM MT, Dec 16: B9229 committed (6f5ae607665a158e849f77ee99104b129dc94452), what was run on it and what is still open
+
+The code is one commit on ad630be4: src/hands/sources/mouse.ts (+130/-0 net of 5 changed lines), the new
+tests/hands.mouse-boombox-clear.test.ts (9 rows) and 6 lines of tests/hands.mouse-boombox-eject.test.ts (one row's
+`rest` read before the take). No new package, no new sound, art, key, word or file the page loads.
+
+MEASURED on that tree before it was committed (the three files' sums checked the same at the commit):
+
+- the 78 affected unit files and the new one, one run, 800 s: 76 files passed, 3 failed; 505 rows passed, 4 failed.
+  The 4 are the 4 that fail on the base ad36203b with the same numbers (hands.aim-served two rows, 4.0337 and 0.9951;
+  hands.roll-on-pile SCRIPTED, 0.1636 m; table.awardride night.first seed 1987). The whole `npm test` was not run.
+- `npx tsc --noEmit -p .`: 0 lines in mouse.ts or the boombox files (8 lines, all in tests/faces.*lips-gap*, files my
+  sparse tree does not hold the module for).
+- the new file's 9 rows on ad630be4's own mouse.ts: 9 failed (resting hand 1,257 / 6,299 / 1,858 points, pressing
+  skin 169, after Tab 8,270 / 8,511, the far place 1,076; the model row because BOOM_CLEAR is not there).
+
+MEASURED by the new file on the committed tree (other hand's skin / all points inside the boombox as drawn):
+
+| carried by | at rest | plain T | Shift and T | resting wrist: from its shoulder, from the carrying wrist |
+|---|---|---|---|---|
+| right, leaned | 0 / 0 | 0 / 0, plays once | 0 / 346 (sleeve, 49.9 mm, 42 ticks), one press, door open | 0.420 m, 0.451 m |
+| right, sat back | 0 / 0 | 0 / 0, plays once | 0 / 66 (15.0 mm, 44 ticks), one press, door open | 0.441 m, 0.427 m |
+| left, leaned | 0 / 0 | 0 / 0, plays once | 0 / 38 (2.3 mm, 34 ticks), one press, door open | 0.520 m, 0.317 m |
+| left, sat back | 0 / 0 | 0 / 0, plays once | 0 / 124 (38.8 mm, 68 ticks), one press, door open | 0.393 m, 0.430 m |
+
+- After Tab (latched, the hand the mouse moves asked onto it, the pointer across it and back), either hand: 0 / 0 on
+  every tick; T and Shift and T: no sound, no use, no fingertip on a key. Taken again (Tab, the button): 0 / 0 (left:
+  0 / 2 on 1 tick); T stops once; Shift and T one press, 0 skin, all 332 (right) / 22 (left).
+- Latched by the pointer leaving the page, taken again by the button: T plays once, Shift and T one press, 0 / 346.
+- The watch up, the right hand carrying: Shift and T no sound, no use, door shut, the watch's hand moved 0.00 mm;
+  plain T plays.
+- The right hand carrying it 0.306 to 0.320 m to its own side, sat back, four pointer places: no press, no sound, no
+  use, the left wrist moved 0.0 mm; plain T there plays. (Before: a press through the body, 1,030 to 1,076 points.)
+- The carrying hand's skin: 0 in every row. Its own sleeve: 0 to 334 points (the grip as it is, not touched).
+
+MEASURED on a local, unpushed join of 6f5ae607 with lead/gameplay 638c02e656ca348c88f356c6c8e79da3f11c069a (no
+conflict; both patches also apply plainly to that tree and to the base): the three boombox files, hands.mouse,
+hands.mouse-hover, hands.mouse-dartboard, hands.shortcuts, shop.boomkeys, shop.boomdoor: 9 files, 72 rows passed;
+tests/tools.keystable.test.ts 1 row of 4 failed ("no key is on two things": 0 letters found after `const moveOf` in
+src/main.ts). STATED from the files: that row reads src/main.ts and its own test file, and both are lead/gameplay's
+own, unchanged by these patches; it was not run on lead/gameplay alone.
+
+STILL OPEN, measured and not closed:
+
+- the pressing hand's sleeve and cuff through the press: 22 to 346 points, to 49.9 mm, 34 to 68 ticks (skin 0);
+- the carrying hand's own sleeve in the grip: 0 to 334 points;
+- the far place sat back: Shift and T does nothing there (no other way onto the key was found without a joint in it);
+- probe only, not in the test file and not measured again after the last two changes: the boombox carried fast
+  across the resting hand (380 points of skin, 22 ticks), the let-go with the left hand leaned (2,415 points, 21
+  ticks, as before the change), and the right-hand regrip sat back;
+- the hand the mouse moves waits on its side of the boombox while the straight way to the pointer's place is not clear;
+- the sleeve as drawn is the mean over earlier ticks; the reading here poses each tick alone;
+- the headset's hands, controllers and the page in a browser were not run (tests/engine.headset.test.ts and
+  tests/page.test.ts are in the browser list).
+
+Disk: 672 MB free. MEASURED: it fell from 1,182 MB when the patches were tried against lead/gameplay's whole tree in
+a spare index (git fetched one pack of 534 MB, pack-832e3f0e53e130964d75791892b5c5cf10f65b27, promisor). Under 1 G:
+nothing more is drawn or run here.
