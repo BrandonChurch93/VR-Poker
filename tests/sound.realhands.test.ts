@@ -11,42 +11,106 @@ import { config } from "../src/core/config";
 import type { Inputs, InputSource, SoundEvent, Thing, World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
+import { lampPlaces } from "../src/scenes/room/room";
+import { gripPointOf } from "../src/scenes/table/queries";
 
 interface Said { tick: number; what: string; cue: string; id: string; on: string; speed: number }
 interface Rest { tick: number; on: string; where: string }
 type Step = Parameters<ReturnType<typeof scriptedHands>["add"]>[0][number];
 
 /** The sounds this file reads: every one a loose thing or the player's wrist makes. The men's and the room's own go on beside them. */
-const MINE = /^(drop\.|dice\.|cards\.floor|card\.ranking|glass\.|bottle\.|beer\.|pour\.|keys\.|peanut\.|watch\.)/;
+const MINE = /^(drop\.|dice\.|cards\.floor|card\.ranking|glass\.|bottle\.|beer\.|pour\.|keys\.|peanut\.|watch\.|lamp\.)/;
 
-/** night.later, seed 1987: 120 ticks in, the script is given and `ticks` ticks are played. */
-const play = (script: Step[], ticks: number, watch?: string) => {
+/** A wrist led to a place over so many ticks (the way of tests/shop.by-hands.test.ts): closed, pinched, or as the source has the fingers. */
+/** `letGo`: the source says the hand holds nothing (an open hand: what it held is let go at the hand's own speed). */
+interface Leg { side: "left" | "right"; to: [number, number, number]; ticks: number; close?: boolean; pinch?: number; letGo?: boolean }
+
+/**
+ * night.later, seed 1987, the hands' scripted source from the first tick. `press` is pressed once, on tick 30 (a
+ * thing bought in the game's own shop: no money of anyone's). `lead` leads a wrist through places from the next tick.
+ */
+const nightByHands = (press: string | null = null) => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world = night.engine.world as World;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
-  night.setSource({ name: "scripted", gripBlend: 1, at: (tick: number, w: Readonly<World>): Inputs => (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w) } as unknown as InputSource);
-  night.engine.step(120);
-  const from = world.sound.events.length;
-  hands.add(script);
-  const said: Said[] = [];
-  /** The first tick the watched thing, let go by the hand that held it, is at rest on the table (not on a way). */
-  let rest: Rest | null = null;
-  let held = false;
-  for (let i = 0; i < ticks; i++) {
-    const tick = world.tick;
-    night.engine.step(1);
-    for (const h of world.things.happened as unknown as Array<Record<string, unknown>>) {
-      if (h.what === "dealt" || h.what === "spill") continue;
-      said.push({ tick, what: String(h.what), cue: typeof h.cue === "string" ? h.cue : "", id: String(h.id), on: String(h.on), speed: Number(h.speed) });
+  let n = 0;
+  let legs: Leg[] = [];
+  let legsFrom = 0;
+  let legsStart: [number, number, number] | null = null;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      if (press !== null && n === 30) inputs.presses.push(press);
+      let k = n - legsFrom;
+      let i = 0;
+      while (i < legs.length && k >= legs[i]!.ticks) k -= legs[i++]!.ticks;
+      if (i < legs.length) {
+        const leg = legs[i]!;
+        const hand = inputs.hands[leg.side];
+        legsStart ??= [hand.wrist.p[0], hand.wrist.p[1], hand.wrist.p[2]];
+        const a = i === 0 ? legsStart : legs[i - 1]!.to;
+        const u = (k + 1) / leg.ticks;
+        hand.wrist = { p: [a[0] + (leg.to[0] - a[0]) * u, a[1] + (leg.to[1] - a[1]) * u, a[2] + (leg.to[2] - a[2]) * u], q: hand.wrist.q };
+        if (leg.close) {
+          hand.curl = [1, 1, 1, 1, 1];
+          hand.pinch = 1;
+        }
+        if (leg.pinch !== undefined) hand.pinch = leg.pinch;
+        if (leg.letGo) {
+          hand.curl = [0, 0, 0, 0, 0];
+          hand.pinch = 0;
+          hand.holds = null;
+        }
+      }
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  let from = 0;
+  /** Plays so many ticks: the table's rows and this file's sounds in them, and where the watched thing first rests after a hand held it. */
+  const play = (ticks: number, watch?: string) => {
+    const said: Said[] = [];
+    let rest: Rest | null = null;
+    let held = false;
+    for (let i = 0; i < ticks; i++) {
+      const tick = world.tick;
+      night.engine.step(1);
+      for (const h of world.things.happened as unknown as Array<Record<string, unknown>>) {
+        if (h.what === "dealt" || h.what === "spill") continue;
+        said.push({ tick, what: String(h.what), cue: typeof h.cue === "string" ? h.cue : "", id: String(h.id), on: String(h.on), speed: Number(h.speed) });
+      }
+      if (watch) {
+        const t = world.things.list.find((x: Thing) => x.id === watch);
+        if (t && (t.heldBy === "left" || t.heldBy === "right")) held = true;
+        else if (t && held && rest === null && t.where !== "air" && t.data?.path !== true) rest = { tick, on: String(t.data?.on), where: String(t.where) };
+      }
     }
-    if (watch) {
-      const t = world.things.list.find((x: Thing) => x.id === watch);
-      if (t && (t.heldBy === "left" || t.heldBy === "right")) held = true;
-      else if (t && held && rest === null && t.where !== "air" && t.data?.path !== true) rest = { tick, on: String(t.data?.on), where: String(t.where) };
-    }
-  }
-  const heard = world.sound.events.slice(from).filter((e: SoundEvent) => e.action === "play" && MINE.test(e.id));
-  return { world, said, heard, rest, hz: night.engine.ctx.clock.tickHz };
+    const heard = world.sound.events.slice(from).filter((e: SoundEvent) => e.action === "play" && MINE.test(e.id));
+    from = world.sound.events.length;
+    return { said, heard, rest };
+  };
+  const lead = (list: Leg[]) => {
+    legs = list;
+    legsFrom = n;
+    legsStart = null;
+  };
+  /** Where the wrist of a hand must be for its grip point to stand at a place. */
+  const wristFor = (side: "left" | "right", at: [number, number, number]): [number, number, number] => {
+    const wrist = world.hands[side].wrist;
+    const g = gripPointOf(wrist);
+    return [at[0] - (g[0] - wrist.p[0]), at[1] - (g[1] - wrist.p[1]), at[2] - (g[2] - wrist.p[2])];
+  };
+  return { night, world, hands, play, lead, wristFor, hz: night.engine.ctx.clock.tickHz };
+};
+
+/** 120 ticks in, the script is given and `ticks` ticks are played. */
+const play = (script: Step[], ticks: number, watch?: string) => {
+  const n = nightByHands();
+  n.play(120);
+  n.hands.add(script);
+  return { world: n.world, hz: n.hz, ...n.play(ticks, watch) };
 };
 const of = (heard: readonly SoundEvent[], id: string): SoundEvent[] => heard.filter((e) => e.id === id);
 const came = (said: readonly Said[], what: string, id: string, on: string): Said[] => said.filter((s) => s.what === what && s.id === id && s.on === on && s.speed > 0);
@@ -168,5 +232,154 @@ describe("the things' sounds by the player's real hands, in the whole game (nigh
     const b = play([{ do: "watch", up: true }, { do: "press", item: "watch", seconds: 0.3 }], 180);
     expect(of(b.heard, "watch.button").length).toBe(1);
     console.log(`MEASURED: ranking card: heard ${told(rows)} (at rest tick ${a.rest!.tick}); watch: heard ${told(b.heard)}`);
+  }, 120000);
+
+  it("a small metal thing thrown at the wall, a bought camera thrown to the floor: drop.wall on the table's hit, drop.plastic_floor on its landing", () => {
+    const a = play([{ do: "take", hand: "left", thing: "lighter" }, { do: "toss", hand: "left", toward: [-1.6, 0.2] }], 320);
+    const wall = a.said.filter((s) => s.what === "hit" && s.id === "lighter" && s.on === "wall" && s.speed > 0);
+    expect(wall.length).toBeGreaterThan(0);
+    expect(of(a.heard, "drop.wall").map((e) => e.tick)).toEqual([wall[0]!.tick]);
+    // The camera is bought in the game's own shop by a press on tick 30 and stands on the table when it has come.
+    const n = nightByHands("shop.buy:camera");
+    n.play(600);
+    const camera = n.world.things.list.find((t: Thing) => t.kind === "camera" && t.where !== "away");
+    expect(camera, "no camera came").toBeDefined();
+    n.hands.add([{ do: "take", hand: "right", thing: camera!.id }, { do: "toss", hand: "right", toward: [1.6, 0.2] }]);
+    const b = n.play(440);
+    const floor = came(b.said, "landed", camera!.id, "floor");
+    expect(floor.length).toBeGreaterThan(0);
+    expect(of(b.heard, "drop.plastic_floor").map((e) => e.tick)).toEqual([floor[0]!.tick]);
+    console.log(`MEASURED: lighter hit the wall tick ${wall[0]!.tick} at ${wall[0]!.speed.toFixed(2)} m/s, heard ${told(a.heard)}; camera ${camera!.id} on the floor tick ${floor[0]!.tick} at ${floor[0]!.speed.toFixed(2)} m/s, heard ${told(b.heard)}`);
+  }, 180000);
+
+  it("the lamp's chain pinched, pulled down and let go: lamp.chain at the pull, lamp.swing when the hand lets go", () => {
+    const n = nightByHands();
+    n.play(120);
+    const h = lampPlaces(n.world.room).handle as [number, number, number];
+    const down: [number, number, number] = [h[0], h[1] - 0.12, h[2]];
+    n.lead([{ side: "right", to: h, ticks: 50 }, { side: "right", to: h, ticks: 10, pinch: 1 }, { side: "right", to: down, ticks: 20, pinch: 1 }, { side: "right", to: down, ticks: 10, pinch: 0 }]);
+    const pulls = n.world.room.lamp.pulls;
+    const a = n.play(210);
+    expect(n.world.room.lamp.pulls).toBe(pulls + 1);
+    const chain = of(a.heard, "lamp.chain");
+    const swing = of(a.heard, "lamp.swing");
+    expect(chain.length).toBe(1);
+    expect(swing.length).toBe(1);
+    // The pull is inside the 20 ticks the pinched hand goes down; the swing on the first tick the pinch is open.
+    expect(chain[0]!.tick).toBeGreaterThanOrEqual(120 + 60);
+    expect(chain[0]!.tick).toBeLessThan(120 + 80);
+    expect(swing[0]!.tick).toBe(120 + 80);
+    console.log(`MEASURED: the chain: heard ${told(a.heard)}; pulls ${pulls} to ${n.world.room.lamp.pulls}`);
+  }, 120000);
+
+  it("a hand closed in the peanut bowl, the peanut let go over Sal's glass and over the ashtray: peanut.bowl, peanut.plop, peanut.ashtray on the table's own ticks", () => {
+    for (const target of ["glass.Sal", "ashtray"]) {
+      const n = nightByHands();
+      n.play(120);
+      const bowl = n.world.things.list.find((t: Thing) => t.kind === "peanut_bowl")!;
+      const to = n.wristFor("right", [bowl.p[0], bowl.p[1] + 0.02, bowl.p[2]]);
+      const above: [number, number, number] = [to[0], to[1] + 0.25, to[2]];
+      n.lead([{ side: "right", to: above, ticks: 25 }, { side: "right", to, ticks: 25 }, { side: "right", to, ticks: 40, close: true }, { side: "right", to: above, ticks: 25 }]);
+      const a = n.play(200);
+      const peanut = n.world.things.list.find((t: Thing) => t.kind === "peanut" && t.where !== "away");
+      expect(peanut, "no peanut was made").toBeDefined();
+      // "Fingers in the peanut bowl": once, on the first tick the hand is closed in the bowl.
+      expect(of(a.heard, "peanut.bowl").map((e) => e.tick)).toEqual([120 + 50]);
+      n.hands.add([{ do: "take", hand: "left", thing: peanut!.id }]);
+      n.play(180);
+      expect(n.world.hands.left.holds).toBe(peanut!.id);
+      const g = n.world.things.list.find((t: Thing) => t.id === target)!;
+      const wrist = n.world.hands.left.wrist.p;
+      const over: [number, number, number] = [wrist[0] + g.p[0] - peanut!.p[0], wrist[1] + g.p[1] + 0.2 - peanut!.p[1], wrist[2] + g.p[2] - peanut!.p[2]];
+      n.lead([{ side: "left", to: over, ticks: 60 }, { side: "left", to: over, ticks: 90 }]);
+      n.play(90);
+      n.hands.add([{ do: "drop", hand: "left" }]);
+      const b = n.play(200);
+      if (target === "ashtray") {
+        const hit = b.said.filter((s) => s.what === "hit" && s.id === peanut!.id && s.on === "ashtray" && s.speed > 0);
+        expect(hit.length).toBeGreaterThan(0);
+        expect(of(b.heard, "peanut.ashtray").map((e) => e.tick)).toEqual([hit[0]!.tick]);
+      } else {
+        const inGlass = came(b.said, "landed", peanut!.id, "glass.Sal");
+        expect(inGlass.length).toBe(1);
+        expect(of(b.heard, "peanut.plop").map((e) => e.tick)).toEqual([inGlass[0]!.tick]);
+        expect(of(b.heard, "peanut.land")).toEqual([]);
+      }
+      console.log(`MEASURED: peanut ${peanut!.id} out of the bowl, heard ${told(a.heard)}; let go over ${target}, heard ${told(b.heard)}`);
+    }
+  }, 180000);
+
+  it("a beer taken from the case, set down, dropped and thrown: beer.crate at the take, beer.down once (plain set down, louder dropped), beer.smash where it breaks", () => {
+    const got: Record<string, string> = {};
+    for (const how of ["put", "drop", "toss"] as const) {
+      const n = nightByHands();
+      n.play(120);
+      const crate = n.world.things.list.find((t: Thing) => t.kind === "beer_case")!;
+      const to = n.wristFor("left", [crate.p[0], crate.p[1] + 0.12, crate.p[2]]);
+      const above: [number, number, number] = [to[0], to[1] + 0.25, to[2]];
+      n.lead([{ side: "left", to: above, ticks: 30 }, { side: "left", to, ticks: 30 }, { side: "left", to, ticks: 40, close: true }, { side: "left", to: above, ticks: 30, close: true }]);
+      n.play(200);
+      const beer = n.world.things.list.find((t: Thing) => t.kind === "beer_bottle" && t.where !== "away");
+      expect(beer, "the case gave no beer").toBeDefined();
+      n.hands.add([{ do: "take", hand: "left", thing: beer!.id }]);
+      const a = n.play(180);
+      expect(n.world.hands.left.holds).toBe(beer!.id);
+      const taken = a.said.filter((s) => s.what === "activity" && s.cue === "beer.take" && s.id === beer!.id);
+      expect(taken.length).toBe(1);
+      expect(of(a.heard, "beer.crate").map((e) => e.tick)).toEqual([taken[0]!.tick]);
+      n.hands.add([how === "put" ? { do: "put", hand: "left", at: [-0.1, 0.3] } : how === "drop" ? { do: "drop", hand: "left" } : { do: "toss", hand: "left", toward: [-1.6, 0.2] }]);
+      const b = n.play(260, beer!.id);
+      const down = of(b.heard, "beer.down");
+      if (how === "put") {
+        expect(b.said.filter((s) => s.id === beer!.id && (s.what === "landed" || s.what === "hit" || s.what === "struck" || s.what === "tipped"))).toEqual([]);
+        expect(b.rest?.on).toBe("felt");
+        expect(down.map((e) => e.tick)).toEqual([b.rest!.tick]);
+        got.put = down[0]!.gain.toFixed(2);
+      } else if (how === "drop") {
+        const landed = b.said.filter((s) => s.what === "landed" && s.id === beer!.id && s.speed > 0);
+        expect(landed.length).toBeGreaterThan(0);
+        expect(down.map((e) => e.tick)).toEqual([landed[0]!.tick]);
+        got.drop = down[0]!.gain.toFixed(2);
+      } else {
+        const broke = b.said.filter((s) => s.what === "activity" && s.cue === "beer.smash" && s.id === beer!.id);
+        expect(broke.length).toBe(1);
+        expect(of(b.heard, "beer.smash").map((e) => e.tick)).toEqual([broke[0]!.tick]);
+        expect(down).toEqual([]);
+      }
+      console.log(`MEASURED: beer ${beer!.id} taken tick ${taken[0]!.tick}, heard ${told(a.heard)}; ${how}: heard ${told(b.heard)}`);
+    }
+    expect(Number(got.drop)).toBeGreaterThan(Number(got.put));
+  }, 240000);
+
+  it("the player's glass flung low over the floor lands without breaking: glass.bounce on the table's landing; let go slower it is carried home and set down", () => {
+    // The table's own numbers: a glass let go at GLASS_THROW.mps (3 m/s) or faster is thrown (B8064), and one that
+    // lands on the floor under BREAK.hardMps (2.5 m/s) does not break. A fall from the felt's height is 3.8 m/s: off
+    // the table a glass always breaks (glass.smash), so "a tumbler lands without breaking" is a low throw.
+    const fling = (mps: number) => {
+      const n = nightByHands();
+      n.play(120);
+      n.hands.add([{ do: "take", hand: "right", thing: "glass.You" }]);
+      n.play(120);
+      expect(n.world.hands.right.holds).toBe("glass.You");
+      const step = mps / n.hz;
+      const a: [number, number, number] = [0.45, 0.3, 0.85];
+      const b: [number, number, number] = [a[0] + step * 10, a[1], a[2]];
+      const c: [number, number, number] = [b[0] + step * 4, a[1], a[2]];
+      n.lead([{ side: "right", to: [0.45, 0.9, 0.85], ticks: 40 }, { side: "right", to: a, ticks: 50 }, { side: "right", to: a, ticks: 20 }, { side: "right", to: b, ticks: 10 }, { side: "right", to: c, ticks: 4, letGo: true }, { side: "right", to: c, ticks: 400, letGo: true }]);
+      return { n, ...n.play(330, "glass.You") };
+    };
+    const fast = fling(3.6);
+    const floor = came(fast.said, "landed", "glass.You", "floor");
+    expect(floor.length).toBeGreaterThan(0);
+    expect(floor[0]!.speed).toBeLessThan(2.5);
+    expect(fast.said.filter((s) => s.what === "activity" && s.cue === "glass.smash")).toEqual([]);
+    expect(of(fast.heard, "glass.bounce").map((e) => e.tick)).toEqual([floor[0]!.tick]);
+    expect(of(fast.heard, "glass.down_felt")).toEqual([]);
+    const slow = fling(2);
+    expect(came(slow.said, "landed", "glass.You", "floor")).toEqual([]);
+    expect(of(slow.heard, "glass.bounce")).toEqual([]);
+    expect(slow.rest?.on).toBe("felt");
+    expect(of(slow.heard, "glass.down_felt").map((e) => e.tick)).toEqual([slow.rest!.tick]);
+    console.log(`MEASURED: glass flung at 3.6 m/s from 0.3 m: landed on the floor tick ${floor[0]!.tick} at ${floor[0]!.speed.toFixed(2)} m/s, heard ${told(fast.heard)}; at 2 m/s: carried home, at rest tick ${slow.rest!.tick}, heard ${told(slow.heard)}`);
   }, 120000);
 });
