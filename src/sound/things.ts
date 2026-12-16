@@ -107,6 +107,14 @@ export const THING_SOUNDS: readonly ThingSound[] = [
   // The bottles. "The bottle set down"; "a beer bottle set down".
   { what: "landed", kinds: ["whiskey_bottle"], on: TOPS, standing: true, id: "bottle.down", once: 0.5 },
   { what: "landed", kinds: ["beer_bottle"], on: TOPS, standing: true, id: "beer.down", once: 0.5 },
+  // A glass or a bottle in the player's hand brought down on the rail (the table's row "struck", on "rail":
+  // src/scenes/table/queries.ts, readStruck; slower than its STRUCK.minSpeed the table says none). The same two
+  // bodies meet as when that thing is set down on the rail, so it sounds as its coming down on the rail does, and
+  // within `once` of it the set-down that follows is the same one sound. Every other kind struck there is silent
+  // here (the roll of quarters is the shop's own: src/shop/hears.ts). The sound builder's call, Dec 15, 2026.
+  { what: "struck", kinds: ["glass"], on: ["rail"], id: "glass.down_wood", once: 0.5 },
+  { what: "struck", kinds: ["whiskey_bottle"], on: ["rail"], id: "bottle.down", once: 0.5 },
+  { what: "struck", kinds: ["beer_bottle"], on: ["rail"], id: "beer.down", once: 0.5 },
   // The car keys. "Landing on paper money on felt"; "keys picked up, shaken or dropped on the floor".
   { what: "landed", kinds: ["keys"], on: ["felt"], id: "keys.drop", once: 0.5 },
   { what: "landed", kinds: ["keys"], on: ["floor"], id: "keys.handle", once: 1.5 },
