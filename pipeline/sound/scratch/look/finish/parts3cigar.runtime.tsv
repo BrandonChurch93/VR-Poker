@@ -1,0 +1,3 @@
+cigar.cut	addSound wrote it while tests/sound.cigarsays.test.ts ran (passed; the row is the shop's own, by cigarStep, cigarOfTick and syncWorld)
+cigar.light	addSound wrote it while tests/sound.cigarsays.test.ts ran (passed; the row is the shop's own, by cigarStep, cigarOfTick and syncWorld)
+lighter.open	addSound wrote it while tests/sound.cigarsays.test.ts ran (passed; a night by the hands, a bought lighter flicked; the row is the shop engine's own)
