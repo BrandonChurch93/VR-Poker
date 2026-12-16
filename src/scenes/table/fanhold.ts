@@ -50,6 +50,7 @@ import { salSipGlassRow } from "./glass";
 import { TABLE } from "./layout";
 import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rowCardPose, salFanHoldAt, salFanUp, salShowFanHoldAt, showSinceOf, showTurnShare, spotOf } from "./cards";
 import donnieTable from "./fanhold.donnie.json";
+import salArmTable from "./fanhold.salarm.json";
 import salTable from "./fanhold.sal.json";
 import salTurnTable from "./fanhold.salturn.json";
 import vinceTable from "./fanhold.vince.json";
@@ -112,6 +113,170 @@ const smooth01 = (u: number): number => {
   return 0.7 * (t * t * (3 - 2 * t)) + 0.3 * (t * t * t * (t * (t * 6 - 15) + 10));
 };
 
+/**
+ * THE WAY FROM SAL'S BODY DOWN TO HIS LEFT HOLD (fanhold.salarm.json, made by fanhold.tool.ts): the fixed frame
+ * over the first bone that turns, each node under it with its fixed place in its parent, and the turns of the
+ * nodes that turn on every step of every performance. Kept small: every distinct row of turns once, as whole
+ * numbers of 1/32767 in 16 bits (the low byte first, base64), and for every step the row it stands in.
+ */
+interface ArmFile {
+  base: { p: number[]; q: number[] };
+  nodes: { name: string; at: number[]; turn: number[] | null }[];
+  wrist: string;
+  moving: number;
+  rows: number;
+  turns: string;
+  home: number;
+  clips: Record<string, number[]>;
+}
+type Q4 = [number, number, number, number];
+const qUnit = (x: number, y: number, z: number, w: number): Q4 => {
+  const l = Math.hypot(x, y, z, w);
+  return l > 1e-9 ? [x / l, y / l, z / l, w / l] : [0, 0, 0, 1];
+};
+/** The file read once as the module is read, and never written after: the rows of unit turns, null where the file is not as the tool makes it. */
+const SAL_ARM: Readonly<{ file: ArmFile; rows: readonly (readonly Q4[])[] }> | null = ((): { file: ArmFile; rows: Q4[][] } | null => {
+  const file = salArmTable as unknown as ArmFile;
+  if (!file || typeof file.turns !== "string" || !Array.isArray(file.nodes) || !(file.moving > 0) || !(file.rows > 0)) return null;
+  if (file.nodes.filter((n) => n.turn === null).length !== file.moving) return null;
+  const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  const bytes: number[] = [];
+  let held = 0;
+  let bits = 0;
+  for (let i = 0; i < file.turns.length; i += 1) {
+    const v = ABC.indexOf(file.turns[i]!);
+    if (v < 0) continue;
+    held = (held << 6) | v;
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      bytes.push((held >> bits) & 255);
+      held &= (1 << bits) - 1;
+    }
+  }
+  if (bytes.length !== file.rows * file.moving * 8) return null;
+  const at = (n: number): number => {
+    const u = bytes[n * 2]! | (bytes[n * 2 + 1]! << 8);
+    return (u >= 32768 ? u - 65536 : u) / 32767;
+  };
+  const rows: Q4[][] = [];
+  for (let r = 0; r < file.rows; r += 1) {
+    const row: Q4[] = [];
+    for (let m = 0; m < file.moving; m += 1) {
+      const n = (r * file.moving + m) * 4;
+      row.push(qUnit(at(n), at(n + 1), at(n + 2), at(n + 3)));
+    }
+    rows.push(row);
+  }
+  return { file, rows };
+})();
+/** `a` then `b`'s own turn: a * b. */
+const qMul = (a: Readonly<Q4>, b: Readonly<Q4>): Q4 => [
+  a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+  a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+  a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+  a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
+];
+const qTurn = (q: Readonly<Q4>, v: readonly number[]): Vec3 => {
+  const [x, y, z, w] = q;
+  const tx = 2 * (y * v[2]! - z * v[1]!);
+  const ty = 2 * (z * v[0]! - x * v[2]!);
+  const tz = 2 * (x * v[1]! - y * v[0]!);
+  return [v[0]! + w * tx + y * tz - z * ty, v[1]! + w * ty + z * tx - x * tz, v[2]! + w * tz + x * ty - y * tx];
+};
+/** His drawer's own mix of two turns (three's Quaternion.slerp: the near side, a plain mix under 1.8 degrees). */
+const qSlerp = (a: Readonly<Q4>, b: Readonly<Q4>, t: number): Q4 => {
+  let [x, y, z, w] = b;
+  let dot = a[0] * x + a[1] * y + a[2] * z + a[3] * w;
+  if (dot < 0) {
+    x = -x;
+    y = -y;
+    z = -z;
+    w = -w;
+    dot = -dot;
+  }
+  let sa = 1 - t;
+  let sb = t;
+  if (dot < 0.9995) {
+    const theta = Math.acos(dot);
+    const sin = Math.sin(theta);
+    sa = Math.sin(sa * theta) / sin;
+    sb = Math.sin(sb * theta) / sin;
+    return [a[0] * sa + x * sb, a[1] * sa + y * sb, a[2] * sa + z * sb, a[3] * sa + w * sb];
+  }
+  return qUnit(a[0] * sa + x * sb, a[1] * sa + y * sb, a[2] * sa + z * sb, a[3] * sa + w * sb);
+};
+type PlanPose = Readonly<{ name: string; step: number; stroke?: unknown }>;
+type PlanMix = Readonly<{ now: PlanPose; base?: PlanPose | null; chain: readonly Readonly<{ pose: PlanPose; weight: number }>[] }>;
+/** The turns of the nodes that turn on a pose of his plan (a cut sip's own step on its walk home may be a fraction: his drawer poses between the two steps, bone by bone). */
+const salArmTurns = (p: PlanPose): Q4[] | null => {
+  if (!SAL_ARM) return null;
+  const steps = Object.prototype.hasOwnProperty.call(SAL_ARM.file.clips, p.name) ? SAL_ARM.file.clips[p.name] : undefined;
+  if (!steps || steps.length === 0 || !Number.isFinite(p.step)) return null;
+  const rowOn = (step: number): readonly Q4[] | undefined => SAL_ARM.rows[steps[step < 0 ? 0 : step >= steps.length ? steps.length - 1 : step]!];
+  const lo = Math.floor(p.step);
+  const a = rowOn(lo);
+  if (!a) return null;
+  const part = p.step - lo;
+  const b = part > 0 ? rowOn(lo + 1) : null;
+  if (b === undefined) return null;
+  return a.map((q, m) => (b ? qSlerp(q, b[m]!, part) : [q[0], q[1], q[2], q[3]]));
+};
+/** The hold's place and turn and his wrist's place in the room (metres) with these turns on the nodes that turn. */
+const salArmLaid = (turns: readonly Q4[]): { hold: Vec3; wrist: Vec3; turn: Quat } | null => {
+  if (!SAL_ARM) return null;
+  const { base, nodes, wrist: wristName } = SAL_ARM.file;
+  let p: Vec3 = [base.p[0]!, base.p[1]!, base.p[2]!];
+  let q: Q4 = qUnit(base.q[0]!, base.q[1]!, base.q[2]!, base.q[3]!);
+  let wrist: Vec3 | null = null;
+  let m = 0;
+  for (const node of nodes) {
+    const d = qTurn(q, node.at);
+    p = [p[0] + d[0], p[1] + d[1], p[2] + d[2]];
+    if (node.name === wristName) wrist = p;
+    q = qMul(q, node.turn ? qUnit(node.turn[0]!, node.turn[1]!, node.turn[2]!, node.turn[3]!) : turns[m++]!);
+  }
+  if (!wrist || ![...p, ...q, ...wrist].every(Number.isFinite)) return null;
+  return { hold: p, wrist, turn: q };
+};
+/** For tests/table.fancarry.test.ts: the hold as the arm's file lays it on one step of a performance (room metres), null with no row. */
+export const salArmHoldOn = (name: string, step: number): { hold: Vec3; wrist: Vec3; turn: Quat } | null => {
+  const turns = salArmTurns({ name, step });
+  return turns ? salArmLaid(turns) : null;
+};
+/**
+ * SAL'S LEFT HOLD WHERE HIS DRAWER MIXES POSES (the lead's B8820: "no free cards where the live hand is
+ * carrying").
+ *
+ * Going into an action his drawer lays the new pose over the old one by a share that grows step by step, BONE BY
+ * BONE (his man.ts, `mixPoses`: each bone's turn slerped; from the pose under the chain, each pose of the chain
+ * from the last to the first). His hand then swings on an arc round his shoulder and elbow. Mixing the two
+ * PLACES of the hold instead goes straight from one to the other: MEASURED, idle to "look at another man" the
+ * hold goes 196.6 mm and the straight way stands 42.4 mm off the arc at a half share (night.first, seed 2,
+ * ticks 7456 to 7471: his whole fan 36.6 to 42.5 mm from the port's place of it).
+ *
+ * So with a mix the turns of the bones are mixed as his drawer mixes them and the hold is laid from them: its
+ * place, its turn, and his wrist's place (for the rise of his hand over the rail), in the room, before the turn
+ * of his trunk. Null, and the straight mix of the places stands as before: with no mix (the pose's own row, to
+ * the digit); in a stroke of the draw (his drawer walks the wrist straight there: man.ts, `straight`); with a
+ * pose the file has no row for.
+ * NOT LAID: what his drawer does to the arm after the mix (his wrist's guard, the lift of a mixed arm clear of
+ * the rail and of his glass), and a cut sip's walk home, which his drawer also walks straight and his plan does
+ * not name: tests/table.fancarry.test.ts and tests/table.fanaim.test.ts say how far that leaves the port.
+ */
+const salArmAt = (plan: PlanMix): { hold: Vec3; wrist: Vec3; turn: Quat } | null => {
+  if (!plan.base || plan.chain.length === 0 || plan.base.stroke) return null;
+  const mix = salArmTurns(plan.base);
+  if (!mix) return null;
+  for (let i = plan.chain.length - 1; i >= 0; i -= 1) {
+    const seg = plan.chain[i]!;
+    const over = salArmTurns(seg.pose);
+    if (!over || !Number.isFinite(seg.weight)) return null;
+    for (let m = 0; m < mix.length; m += 1) mix[m] = qSlerp(mix[m]!, over[m]!, seg.weight);
+  }
+  return salArmLaid(mix);
+};
+
 /** Sal's left hold's place for what his drawer's plan says of the tick, room metres. */
 const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number, world: unknown): Vec3 => {
   // (a cut sip's own step on its walk home may be a fraction: between the two steps)
@@ -134,9 +299,11 @@ const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number
       for (let c = 0; c < v.length; c += 1) v[c] = v[c]! + (over[c]! - v[c]!) * seg.weight;
     }
   }
-  const hold: Vec3 = [v[0]! / 1000, v[1]! / 1000, v[2]! / 1000];
+  // (with a mix: the bones mixed as his drawer mixes them, `salArmAt`; else the pose's own row)
+  const arm = salArmAt(plan);
+  const hold: Vec3 = arm ? arm.hold : [v[0]! / 1000, v[1]! / 1000, v[2]! / 1000];
   // (his left wrist with it, where the table holds it: the bone his drawer asks for the hand's rise)
-  const wrist: Vec3 | null = v.length >= 6 ? [v[3]! / 1000, v[4]! / 1000, v[5]! / 1000] : null;
+  const wrist: Vec3 | null = arm ? arm.wrist : v.length >= 6 ? [v[3]! / 1000, v[4]! / 1000, v[5]! / 1000] : null;
   // THE TURN OF HIS TRUNK (the lead's B8335): his chest carries his arms, and his drawer turns it by the
   // shoulders' yaw of his face and lifts it by his breath after the pose (his headdrawn.ts, `trunkTurnAt`: the
   // numbers his head's port is summed with). Laid where the whole world is given (the face player reads who he
@@ -204,7 +371,12 @@ const salHoldTurnAt = (table: FanHoldTable, state: Readonly<ManState>, tick: num
   }
   const l = v.length >= 4 ? Math.hypot(v[0]!, v[1]!, v[2]!, v[3]!) : 0;
   if (!(l > 1e-9) || !Number.isFinite(l)) return null;
-  const q: Quat = [v[0]! / l, v[1]! / l, v[2]! / l, v[3]! / l];
+  const mixed: Quat = [v[0]! / l, v[1]! / l, v[2]! / l, v[3]! / l];
+  // (with a mix: the hold's turn from the bones mixed as his drawer mixes them, `salArmAt`, on the table's side
+  // of the turn's two numberings)
+  const arm = salArmAt(plan);
+  const side = arm && arm.turn[0] * mixed[0] + arm.turn[1] * mixed[1] + arm.turn[2] * mixed[2] + arm.turn[3] * mixed[3] < 0 ? -1 : 1;
+  const q: Quat = arm ? [side * arm.turn[0], side * arm.turn[1], side * arm.turn[2], side * arm.turn[3]] : mixed;
   if (!world) return q;
   try {
     const trunk: TrunkTurn = trunkTurnAt(world as HeadDrawnWorld, tick, config);
