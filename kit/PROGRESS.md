@@ -44,6 +44,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 567, Dec 16, 2026, 8:41 AM MT. Attached Working Looks 1437 First seat in stereo, 1438 Opening the guide by touch and 1439 Holding Leave by touch (1280x720, local WebXR emulator, not a physical headset or a public change). MEASURED in 725: both tracked hands, one Help, partial holds cancelled, one full recenter and one full Leave at offset 60. 743 ticks from the observed nightOver to game.over at tick 3065; no early exit or save, one memory write. Re-seating by the named hand.ante preset deliberately bypasses memory; it does NOT prove a normal return. A caption clips in stereo. Latest finished recording reattached: Table Test 05 One hand from the seat, C, 121 s H.264 30 fps stereo AAC; voices cross near 1:34. 06 still being made, not a review. Public address still F. Routine notice suppressed. Brandon directly, no manager.
+
 - Status 566, Dec 16, 2026, 8:18 AM MT. Attached Working Look 1434 Public table signed out (live F), 1435 Wrist guide before and 1436 Wrist guide after (local e59be35, not the public page). All 1280x720. MEASURED: the words no longer hide the instructions but cover some of the dial. 46 samples, 26 caption frames, none unplaced, one ten-high help frame and no page errors. Not a whole night. Table Test 05 One hand from the seat, the newest finished recording from build C, 121 seconds; the voices cross near 1:34. Test 06 is a separate working test, not shared unfinished. Routine notice suppressed, no manager.
 
 - Status 565, Dec 16, 2026, 7:53 AM MT, clock stamped 7:54 on recovery. Attached Working Looks 1430 Next ante after showdown, 1431 Opening the wrist guide, 1432 Returning to the lobby, 1433 A second night without storage, all 1280x720. MEASURED: the four are from visitor 696 on local play F with storage refused, not the public page. Table Test 05 One hand from the seat, the last finished test from C, 121 s, stereo AAC and H.264 at 30 fps; the talk around 1:34 overlaps, not the closing preview. All five shares persisted. Direct to Brandon, routine status, morning notice already delivered in 563.
@@ -625,13 +627,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 8:18 AM MT
+- Tick: Dec 16, 2026, 8:43 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 235 h 49 min (open); phase 4 235 h 49 min (open); phase 5 235 h 49 min (open); phase 6 11 h 04 min (open); phase 7 11 h 04 min (open).
-- Last status: Dec 16, 2026, 8:18 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 236 h 14 min (open); phase 4 236 h 14 min (open); phase 5 236 h 14 min (open); phase 6 11 h 29 min (open); phase 7 11 h 29 min (open).
+- Last status: Dec 16, 2026, 8:41 AM MT, 3 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2694,6 +2696,11 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8707 to B8713 (same interval). Use c82a48522 for the longer unjudged Table Test 06, one mix, 4,860 frames, only after take/site/control match on each machine. No preview substitutions. 712: 42 tests in 7 files passed and type check clear. 57b2d3c53 on lead/gameplay maps Sal's fine to the actual one-way transfer, not a second animation. Two consecutive fines move two distinct stacks once each. MEASURED: current register 1,719 built and 119 stand-ins of 1,838; 842 ledger rows sum to 25,407 charged. No paid call; 407 over Brandon's 25,000 despite the higher config value. Do not count a missing recording as a performance.
 - B8714 to B8719 (Dec 16, 8:18 AM MT). Keep shop service limits. Verify the 20-step Sal swap path, B5.01, mouse beer and cigar, e59be35 wrist guide, cash and the audio guard in the join; isolate the placer timing from other checks. Hold Donnie's slump pending the head-turn check, no pin changes on that evidence. Low disk: clean only reproducible or duplicate outputs, never the archives or the stash. 15 of 15 copied reference hashes passed at 8:18. B8718: use matching browser and hashes for lane 3. B8719: joiner holds the candidate; lead handles register and release. Audit four whole night logs on clean 57b2d3c53 before any further count, with targeted physical proofs, never count generic motion alone. Keep the original records.
 
+- B8720 to B8727 (Dec 16, 8:18 to 8:41 AM MT). Limit disk use and join the sound regression for the full returned object, not a paid take. The four separate first/later replays on 57b2d3c53 measure real performances, not files present. Read only clean runtime inputs; a changed test reader alone proves no action. Keep the original response cases and distinguish simple register coverage from a passing gate. Check the guide by finger poses, including partial holds, at the real session boundary.
+- B8728 to B8736 (same interval). Collect all four parts of Table Test 06 on c82a48522 after lane 1, compare each decoded frame with its part, use one whole mix, no missing or repeated boundary frames. Keep a 120-minute limit on the separate joining brief. The cash roll that has been broken cannot be grabbed again (B8733); test the hands' table port too. Never loosen the actual palm or motion checks to make the number green. No further paid calls. MEASURED after resuming: copied hashes 15/15, ledger 842 rows totalling 25,407, 407 over Brandon's 25,000, unchanged.
+- B8737 to B8741 (Dec 16, 8:41 AM MT). Join d68f26903 to the fine transfer on lead/gameplay (0af993427), not to main. Hold the Sal swap with 18 turn misses. Second table checks the swap and glasses, hands checks mouse actions and the roll withdrawal at 14867, first table checks the port and the roll, men checks the 52-tick break and service order. Do not join be602aa9 or relax poker timing. The ordinary Sit down test follows 725 because src/capture/api.ts explicitly ignores stored nights on a named preset.
+- B8742 to B8745 (Dec 16, 8:44 AM MT). Shop to check called and future antes against the purchase, conservation and replay, limits still 5,400 and 1,800. Mouse dice ed2833e780c3 to join only after the other release paths still work, quarter over the glass next. First table re-engaged on the cash stack after interrupted turn. Lead owns view bounds, controls copy, site, visitor and register. No quality rounds.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2955,6 +2962,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 8:44 AM MT. 714 first 1987/3/2 ended 121456/101507/70585 ticks; later 1987 still running. 716, 717, 721 reports retained; 725 ended on the preset/return distinction; 726 proof tests ended. 727 ordinary WebXR finger visitor (expect about six minutes, limit 690 s) and 728 seven joined files (about four minutes, limit 450 s) started 8:42. F remains served on 40323. 06 lane 1 reports 33/81 at 8:43, ETA 9:24; other lanes estimated 9:29, 9:30, 9:39 to 9:41. One continuous soundtrack. Verify all four before posting.
+
 - Dec 16, 8:18 AM MT. 40323 local F still served, 689, 705, 707, 710, 712 and 713 ended. 714 serial whole-night playback on 57b2d3c53 first seeds 1987, 3, 2 then later 1987. Allow 10 min each, time limit 1,150 s each, then split. New visitor, host, game client, viewer and sound checks on the next combined candidate before replacing F. Test 06 working recording: 1,215 frames per lane, 81 resumable groups, take, site and control must match. Lane 1 began about 8:14 (estimate 9:47), lane 2 about 8:17 (estimate 9:49), lane 3 qualifying, fourth to assign when a slot is open.
 
 - Dec 16, 7:54 AM MT. 40323 is the local static F host. 696, 699, 701 and 704 done, see B8663 to B8678. 689 check remaining files at 8:17. 703 viewer passed, headset and film shader timeout, rough shader clean. 705 lineplay and nightend (allow 6 minutes then split), 706 type check (allow 2 minutes). Workspace slow or unresponsive around 7:50 to 7:54, then recovered, files checked. Keep browser and large type/build workloads apart. Reclaimed duplicate staging space only where the files compared equal. Follow with focused shop, viewer on a fresh play build and another check of the one existing public address.
@@ -2998,6 +3007,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 8:44 AM MT. Ten assignments: whole_game_joiner B8737/44, table_builder_twentyone B8738, whole_read_third_reader B8739/43, table_builder_twenty B8740/45 (resumed and reported at 8:44), men_builder B8741, shop_builder B8742. Four Test 06 lanes of 1215 frames: gates_builder B8728, wrist_guide_builder, tabletest_six_third_renderer, tabletest_six_fourth_renderer. Sound's 696981e87 is in the join; no further sound assignment at this time. Same 20-minute check, 120-minute briefs, no spending or public releases by agents.
 
 - Dec 16, 8:18 AM MT. world_light_m193 (B8706, B8716) closed: low disk, public desktop check and earlier emulator still handed over. donnie_head_second ended about 8:15. Ten continuing: whole_game_joiner (B8715, B8719), whole_read_third_reader (mouse interactions, asked for hand-off B8721), table_builder_twenty and men_builder (roll break and money), table_builder_twentyone (show, glass and reach), shop_builder (B8714), sound_builder (existing audio tests, B8720 disk check), gates_builder (preview and lane 1), wrist_guide_builder (guide offered, B8711 lane 2), tabletest_six_third_renderer (B8718 lane 3, control passed). No quality work, releases or purchases by helpers. Heartbeat 20 min, assignments 120 min.
 
