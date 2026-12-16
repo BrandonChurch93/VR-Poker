@@ -1,0 +1,159 @@
+{
+  "what": "One whole hand of poker for each seed, played by emulated controllers (IWER, Meta Quest 3 profile) against the real game and the real table of src/scenes/table (read through src/hands/table-port.ts). The emulator is not a headset: what a real Quest 3 does is UNKNOWN.",
+  "gate": {
+    "line": "emulator, not a headset",
+    "input": "controllers (the tracked hands' record is emulator_hands.json)",
+    "aWholeHandReachedItsEnd": true,
+    "seedsPlayed": [
+      2
+    ],
+    "seedsEnded": [
+      2
+    ],
+    "deviceProfile": "Meta Quest 3",
+    "emulator": "iwer 2.9.2",
+    "table": "real",
+    "game": "real (src/game/system.ts)",
+    "commit": "d9c954f5a+changes",
+    "everyTick": {
+      "ticksWithoutJoints": 0,
+      "minBetweenHandsM": 0.0321,
+      "minHandToHeadM": 0.2411,
+      "maxUnderFeltM": 0,
+      "skippedSteps": 0
+    }
+  },
+  "label": "MEASURED on this machine by tools/emulator/hands-play.mjs",
+  "when": "Dec 15, 2026, 11:58 PM MT",
+  "commit": "d9c954f5a+changes",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "browser": {
+    "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "version": "Google Chrome for Testing 159.0.8154.6"
+  },
+  "packages": {
+    "iwer": "2.9.2",
+    "vite": "8.4.1",
+    "playwright-core": "1.65.2"
+  },
+  "how": "Each tick: the scripted player's hands and head are set on the emulated device (each hand as the controller it would hold: the grip that puts the wrist where the script has it, the trigger at the pinch, the squeeze at the mean curl of the last three fingers), one XR frame is stepped, the grips, triggers, squeezes and the viewer pose are read from the XRFrame with the page's own reader (readHeadsetFrame) and go through the page's own headset source (controllerHand of src/hands) into the hands system; then the real game and the hands step that tick. The page steps every frame itself; no wall clock is read. A hand is not driven by its fingers: what a controller cannot say is lost, as in a headset with controllers.",
+  "emulator": {
+    "profile": "Meta Quest 3",
+    "version": "2.9.2",
+    "xrFrames": 5042,
+    "tickHz": 60,
+    "table": "real",
+    "input": "controller"
+  },
+  "fit": {
+    "what": "Where the emulator's grip is from the pose that is set on a controller (it sets the origin of the pointing ray), each side, and the check of that measure on a second, turned pose.",
+    "sides": {
+      "left": {
+        "gripFromSetPose": {
+          "p": [
+            -0.003979802131652832,
+            -0.01585787534713745,
+            0.049641883373260476
+          ],
+          "q": [
+            0.3819696001449764,
+            0.05640149850190611,
+            -0.023362250951463992,
+            0.922156332062144
+          ]
+        },
+        "checkGripErrorM": 2.811545473147e-8,
+        "checkGripTurnRad": 0,
+        "triggerSet": 0.5,
+        "triggerRead": 0.5,
+        "squeezeSet": 0.25,
+        "squeezeRead": 0.25
+      },
+      "right": {
+        "gripFromSetPose": {
+          "p": [
+            0.00397983193397522,
+            -0.01585787534713745,
+            0.0496418237686157
+          ],
+          "q": [
+            0.38196962551886,
+            -0.05640150157329469,
+            0.023362250680609223,
+            0.9221563213709464
+          ]
+        },
+        "checkGripErrorM": 2.9108799596610586e-8,
+        "checkGripTurnRad": 0.00012002296959772871,
+        "triggerSet": 0.5,
+        "triggerRead": 0.5,
+        "squeezeSet": 0.25,
+        "squeezeRead": 0.25
+      }
+    }
+  },
+  "hands": [
+    {
+      "seed": 2,
+      "handEnded": true,
+      "endedAtTick": 5035,
+      "ticks": 5036,
+      "xrFramesStepped": 5042,
+      "happenings": [
+        "528:ante_paid",
+        "1842:move:bet",
+        "3232:cards_swapped",
+        "4015:move:check",
+        "5035:hand_ended"
+      ],
+      "movesRead": [
+        "528:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1842:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3232:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "4015:{\"do\":\"knock\"}",
+        "4555:{\"do\":\"show\"}",
+        "4557:{\"do\":\"show_cards_to\",\"men\":[\"Donnie\",\"Sal\"]}"
+      ],
+      "plans": [
+        "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1344:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2511:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "3553:turn:{\"do\":\"knock\"}",
+        "4358:show:{\"do\":\"show\"}"
+      ],
+      "skipped": [],
+      "notScripted": [],
+      "held": [
+        "left:stack.You.10",
+        "right:fan.You",
+        "left:stack.You.13",
+        "left:card.15",
+        "left:card.26",
+        "left:card.11",
+        "right:fan.You"
+      ],
+      "everyTick": {
+        "minBetweenHandsM": 0.0321,
+        "minHandToHeadM": 0.2411,
+        "maxUnderFeltM": 0,
+        "maxWristErrorM": 1e-7,
+        "ticksWithoutJoints": 0,
+        "kinds": {
+          "controller": 10072
+        },
+        "maxTriggerError": 0,
+        "maxSqueezeError": 0
+      },
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ]
+}

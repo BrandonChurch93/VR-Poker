@@ -34,12 +34,19 @@ export const SHOW_SPOT = [0, 0.3];
 const flat = (p) => Math.hypot(p[0], p[2]);
 
 /**
+ * Whether a pixel of the page lies inside the picture's box (left, top, width, height), `margin` pixels in from
+ * its edges. The page listens for the pointer on the picture only: a press outside it is no input of a visitor's.
+ */
+export const insideBox = (px, box, margin = 2) =>
+  px[0] >= box.left + margin && px[0] <= box.left + box.width - margin && px[1] >= box.top + margin && px[1] <= box.top + box.height - margin;
+
+/**
  * The player's stacks that lie on his own side of the line, in the order a hand can take them: his stacks stand
  * in piles, so the highest comes first (the top of a pile), and of two as high the one nearer the line.
  */
 export const looseStacks = (things, lineRadius) =>
   things
-    .filter((t) => /^stack\.You\.\d+$/.test(t.id) && flat(t.p) > lineRadius)
+    .filter((t) => (t.owner === undefined ? /^stack\.You\.\d+$/.test(t.id) : /^stack\./.test(t.id) && t.owner === "You") && flat(t.p) > lineRadius)
     .sort((a, b) => Math.round((b.p[1] - a.p[1]) * 1000) || flat(a.p) - flat(b.p) || a.id.localeCompare(b.id))
     .map((t) => t.id);
 

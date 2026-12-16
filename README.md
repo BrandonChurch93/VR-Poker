@@ -46,7 +46,7 @@ At a desktop, the mouse hands:
 | Wheel | Lifts and lowers what the hand holds. |
 | Shift and wheel | Turns what the hand holds: face down, facing you, facing the men, face up. |
 | Drag on empty space | Looks around from the seat. |
-| Tab or Q | Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. |
+| Tab or Q | Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. To buy: take the house card, press F so it faces you, press Tab and let go; then click a price with the other hand. |
 | Space or K | Knocks on the felt with a free hand: check, or keep all five. |
 | F | Turns what the hand holds, as Shift and wheel does. To show your hand at the end: take your cards and press F twice, so they face the men. |
 | Up arrow | Lifts what the hand holds, as the wheel does. |
@@ -77,6 +77,8 @@ Keys beside the hands, for now (the page's own note says "For now"): `A` ante or
 Help at the table: press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.
 
 In a headset: sit down, then use your own hands or the controllers; the table comes to your reach. That is what the page says. Where the browser refuses the headset session, the seated page says "The headset session did not start; the game plays on the page." and the night is played there with mouse hands; the page offers no link out of that. Nobody in the build has played it in a real headset: UNKNOWN (the last section). The controllers are a stand-in in the register (`hands.controllers`).
+
+Inside another site's frame: a frame that does not grant `xr-spatial-tracking` lets no headset in. The page reads that of its own document and, on its first view only, offers a small link under Sit down, "Open as its own page". A press opens the page's own address (scheme, host and path; nothing after the path is passed along) in a new tab; if nothing opens, the page says so and shows the address to copy. On a private preview's host (`*.pplx.app`) there is no link and no address: a headset browser is told "Immersive mode is not available inside this page. The game plays here with a mouse and keyboard." A top page, and a frame that grants the feature, show neither. The page never leaves by itself.
 
 ## Build
 
@@ -117,6 +119,7 @@ npm run signedout                     # opens the live address with no account, 
 node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
 node tools/visitor.mjs --seed 1987 --hand 1 --moves swap   # the same visit with other moves of kit/02 (two-at-ante, early, short, raise, swap, fold): what the game said to each, and the lines that taught it
 node tools/refusal.mjs                # a browser that refuses the headset session (a stand-in navigator.xr): the seated page's one sentence, no link, the night by mouse hands; a real headset's refusal is NOT MEASURED
+node tools/framed.mjs                 # the page inside a frame, seven cases: its own page, a frame that lets a headset in, one that does not (the link, a press, nothing opening, a headset browser), a private preview host (no link); the live address is UNKNOWN, a real headset NOT MEASURED
 node tools/returning.mjs              # the second visit: what the page keeps in the browser's storage and how Sal greets by it, seven states of the storage
 node tools/lib/keys-table.mjs --check # the mouse hands' table above against src/hands/mouse-keys.json; --write makes it again
 node tools/controls.mjs               # the player's other doings by real pointer and keys (glass, bottle, dice, lighter, watch, a look away): what the hand took, what the table and the game heard
@@ -164,6 +167,16 @@ Besides the kit's nine, the page reads `mode` (`?mode=capture`, also `live` and 
 - Built on three.js and Meta's Immersive Web SDK (`@iwsdk/core`); the headset emulator of the tests is Meta's Immersive Web Emulation Runtime (`iwer`). Versions: `package.json`.
 
 ## What is MEASURED and what is UNKNOWN
+
+MEASURED on the lead's gameplay branch at 0fb961bf5 and on a throwaway merge d9c954f5a (the lead's 701f148df with the hands' 74209adaf; never pushed), builds served from this machine (not the live address), a headless Chrome at 1280 x 720 drawing in software, real mouse and key events, the night of Dec 15 to 16, 2026. Records: `tools/lib/gate-runs/0fb961bf5/`, `tools/lib/gate-runs/d9c954f5a/`, `tools/lib/gate-runs/581f0651c/`.
+
+- `node tools/framed.mjs` on 0fb961bf5 with this commit's page: exit 0, 7 of 7 cases. Its own page and a frame with `allow="xr-spatial-tracking"`: no link. A frame as the live address's (no `allow`) on an open host: the link; a press opened a new tab, a top page with the feature allowed, at the address with nothing after the path; after Sit down the link and its words were gone. In a frame that may open no tab: the page said so and showed the address. A headset browser's name: the headset sentence. A stand-in for the private preview's host (https, a certificate made for the test): no link, no address, the one sentence for a headset browser's name only. The cases with a headset browser's name change the name alone: no headset was there.
+- `node tools/visitor.mjs --seed 1987 --hand 2 --moves swap` on 0fb961bf5: exit 0 in 23 min 30 s, 0 page errors. Hand 1: ante, check, two cards given up, the fan laid again, call, show. Hand 2: ante, call, keep five, call, show (Donnie's). Hand 3 begun, the help by W and H, leaving by L held; 800 dollars before and after. Keys: Space, F, Tab, W, H, L; none of the keys beside the hands. The tool's last line is MOVES, not the pass of the whole hand.
+- `node tools/visitor.mjs --seed 1987 --hand 2` on d9c954f5a: exit 0 in about 21 min, 0 page errors: two whole hands by mouse hands, hand 3 begun, help, leaving; 800 dollars before and after.
+- `node tools/controls.mjs --only watch` on d9c954f5a: exit 0. H opens the help and an H one second later closes it (it did not on 0b23c81f2, below).
+- `node tools/emulator/seat.mjs --no-hand --inputs hand,controller` on d9c954f5a: exit 0, 4 of 4 lines; the felt 0.46 m under the eyes with emulated hands and with emulated controllers. `node tools/emulator/hands-play.mjs --input controller --seeds 2`: exit 0, 1 of 1 hand played to its end (one seed of six). An emulator is not a headset.
+- `node tools/hostcheck.mjs --strict --live` on 581f0651c: exit 0, 14 of 14 lines: 3,915 files, 283.59 MB of 400; the largest file 9.99 MB of 10; the first load 4 files, 5.27 MB of 25. Its line on the live address is UNKNOWN (the host's bot check answered the headless browser with HTTP 403).
+- The live address, read by hand at 12:02 AM and 12:08 AM Mountain Time, Dec 16 (nothing written to it): the game is in a frame with no `allow` attribute, so a headset is not let in there; the frame's host answers its own address, opened as a top page with no session, with HTTP 401. What it serves on another day is UNKNOWN.
 
 MEASURED on throwaway merges of the stage with the hands' and the lead's gameplay branches (never pushed; the builds were served from this machine, not the live address), a headless Chrome at 1280 x 720 drawing in software, real mouse and key events, Dec 15, 2026. Records: `tools/lib/gate-runs/0b23c81f2/` and `tools/lib/gate-runs/5a696d0aa/`.
 
@@ -224,6 +237,7 @@ MEASURED on an older joined top, and not run again on 68f01c26:
 UNKNOWN on a real headset, all of it. Nobody in the build has a headset, and an emulator is not a headset:
 
 - whether the game starts, and at what frame rate, in a headset's browser;
+- whether a headset at the live address can enter at all: the frame there grants no headset permission (read Dec 16), and no headset has opened it;
 - comfort, the scale of the room and the height of the seat;
 - how tracked hands grab, hold and let go, and whether a pinch is read as the player means it;
 - how the picture and its colour look through the lenses;

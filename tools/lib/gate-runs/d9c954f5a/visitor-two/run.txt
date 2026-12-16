@@ -1,0 +1,27 @@
+(!) Some chunks are larger than 4000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+  total  %build  calls   avg   max  callback
+visitor: http://127.0.0.1:46305/?seed=1987 (this tree at d9c954f5a with changes not committed, built by `npm run -s build` in 24.2 s and served from this machine: not the live address)
+  first view after 9.6 s, seated after 22.9 s (measures of this machine); seed 1987
+  tick   3926  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   4824  before_draw: check: Space knocks on the felt
+  tick   5929  draw: keep all five: Space knocks with the free hand while the other holds the cards
+  tick   7473  after_draw: call: 2 stacks carried past the line (stack.You.12, stack.You.13)
+  tick   8416  showdown: show: the cards turned face up with F and laid on the felt
+  tick  10409  ante: ante: 1 stack carried past the line (stack.You.10)
+  tick  11472  before_draw: call: 1 stack carried past the line (stack.You.11)
+  tick  12537  draw: keep all five: Space knocks with the free hand while the other holds the cards
+  tick  13481  after_draw: call: 2 stacks carried past the line (stack.You.8, stack.You.9)
+  tick  14154  showdown: show: the cards turned face up with F and laid on the felt
+  tick  15444  ante: the hand is over: hand 3 has started
+  tick  15626  the help on the watch: W, then H: the help is open
+  tick  15848  leaving: L held for 2.2 s with the help open: the night is over (left); the page shows "Sit down" again
+  the hand: ante, check, keep all five, call, show, ante, call, keep all five, call, show; ticks 13 to 15444; ended by showdown, won by Donnie
+  money: 800 dollars before, 800 after: the same sum
+  keys pressed: Space, KeyF, KeyW, KeyH, KeyL; keys that name a move outright (A, B, D, S, Y, 1 to 5): none
+  page errors: 0
+  the page says of what it draws: {"built":["sal","vince","donnie"],"fellBack":[],"flagged":1,"standIns":212,"registerKnown":true,"continuing":true}
+  clip: out/work/visitor-two/hand.mp4, 69 pictures, no two nearer than 120 ticks, shown 0.5 a second (a record of the pass, not a film)
+  stills: out/work/visitor-two/first.png, out/work/visitor-two/seated.png, out/work/visitor-two/end.png, out/work/visitor-two/help.png, out/work/visitor-two/left.png; state: out/work/visitor-two/state.before.json, out/work/visitor-two/state.after.json
+visitor: PASS, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, was played at a build served from this machine (not the live address).

@@ -44,6 +44,10 @@
       #say { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 17px; max-width: 46em; justify-self: center; }
       #say:empty { display: none; }
       #small { display: flex; gap: 18px; }
+      /* The game's own address, shown after a press on "Open as its own page" (src/ui/page/ownpage.ts). */
+      #own-help { grid-column: 1 / -1; justify-self: center; box-sizing: border-box; width: min(46em, 100%); text-align: center; font-size: 15px; color: var(--quiet); }
+      #own-help p { margin: 0 0 6px; }
+      #own-address { box-sizing: border-box; width: 100%; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: var(--card); border: 1px solid var(--edge); border-radius: 6px; padding: 6px 8px; }
 
       button { font: inherit; color: inherit; cursor: pointer; }
       #sit { min-width: 220px; padding: 12px 32px; font-size: 22px; font-weight: 650; color: var(--brass-ink); background: var(--brass); border: 2px solid #f1c877; border-radius: 10px; }
