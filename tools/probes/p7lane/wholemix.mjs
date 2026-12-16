@@ -2,13 +2,18 @@
 // The same calls tools/clip.mjs makes for a clip's own stretch (mixTake --shipped, holdPeak at 192 kb/s), over
 // ticks 0 to take.ticks. Reads the take and the shipped sound files; writes the WAV and a record beside it, with
 // each line's level over the rest (stats.lines[].overRestDb; the floor is mix.voiceOverRestMinDb).
-//   node tools/probes/p7lane/wholemix.mjs TAKE.take.json [OUT.wav]
+//   node PATH/wholemix.mjs TAKE.take.json [OUT.wav]        run from the top of the tree whose mixer is meant
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { config, at } from "../../lib/paths.mjs";
-import { mixTake, roadsOf } from "../../mix.mjs";
-import { RATE } from "../../lib/mixer.mjs";
-import { holdPeak } from "../../lib/cardvideo.mjs";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+// the tree's own mixer, by the working directory: this file may lie outside the tree it reads (an exact commit
+// that does not hold the probes, B8697), and is run from the tree's top
+const tree = (...p) => import(pathToFileURL(resolve("tools", ...p)).href);
+const { config, at } = await tree("lib", "paths.mjs");
+const { mixTake, roadsOf } = await tree("mix.mjs");
+const { RATE } = await tree("lib", "mixer.mjs");
+const { holdPeak } = await tree("lib", "cardvideo.mjs");
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const file = process.argv[2];
 const text = readFileSync(file, "utf8");

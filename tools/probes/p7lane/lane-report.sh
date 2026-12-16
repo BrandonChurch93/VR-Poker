@@ -1,6 +1,6 @@
 #!/bin/bash
 # What a finished lane sends back with its file (B8679): counts and hashes only.
-#   bash tools/probes/p7lane/lane-report.sh LANE
+#   bash PATH/lane-report.sh LANE        run from the top of the lane tree
 set -euo pipefail
 n=p7h1-lane$1; f=out/work/clips/$n.mp4
 node -e '

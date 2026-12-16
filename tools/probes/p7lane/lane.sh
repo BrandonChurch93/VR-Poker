@@ -1,6 +1,6 @@
 #!/bin/bash
 # One lane of the 1280x720 rough working test of the Phase 7 take (B8679). Not a gate, not the preview tier.
-#   bash tools/probes/p7lane/lane.sh TAKE_SHA256 SITE_SHA256 CONTROL_SHA256 LANE FROM_FRAME FRAMES
+#   bash PATH/lane.sh TAKE_SHA256 SITE_SHA256 CONTROL_SHA256 LANE FROM_FRAME FRAMES
 # Run inside the lane tree that lane-setup.sh (a machine with the repo) or lane-clone.sh (a machine without) made:
 # a clean checkout of the one commit every lane draws from.
 #   TAKE_SHA256     the take this machine must make for itself (189 MB: made here, never sent)
@@ -39,4 +39,4 @@ echo "control chunk $c and site $s (commit $k): the ones; $(state p7h1-control '
 [ "$frames" != 0 ] || { echo "QUALIFIES: this machine may draw a lane (FRAMES 0: none drawn)"; exit 0; }
 secs=$(node -e "console.log($frames/30)")
 node tools/clip.mjs --take $take --from $from --seconds $secs $flags --name p7h1-lane$lane --detached
-echo "then: node tools/clip.mjs --status p7h1-lane$lane      and, finished: bash tools/probes/p7lane/lane-report.sh $lane"
+echo "then: node tools/clip.mjs --status p7h1-lane$lane      and, finished: bash $(dirname "$0")/lane-report.sh $lane"
