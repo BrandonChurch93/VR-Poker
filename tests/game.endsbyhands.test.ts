@@ -12,8 +12,15 @@
 //           "leave" pressed after the first hand is over.
 //   AGAIN   SHOP once more with the same memory, after LEAVE: the same night to the event.
 // The felt against the game on every tick: each seat's money and the pot as the table has them, less what the
-// player still owes on the felt (src/scenes/table/owed.ts: a price waits there for a man's hand; in these nights
-// no man's giver is registered, so none is taken), against the game's count.
+// player still owes on the felt (src/scenes/table/owed.ts: a price waits there for a man's hand), against the
+// game's count.
+// A PRICE IS COUNTED ONCE, WHEN THE HOUSE TAKES IT (the lead's B8623, Dec 16, 2026). Since Sal's "take the money"
+// a price leaves the felt under his hand, and the table writes each take once (`things.owedTakes`: the row, the
+// game's tick of the spend, the stacks). Three counts are read, each from its own source: what the game spent for
+// a price or a fine (its `money_spent`), what a hand took (the table's takes), what still lies owed (the table's
+// rows). The felt's whole money is the night's less what the house took. No count is made from the difference of
+// two others. MEASURED before this, CALL: the felt went 80, 79, 78, 76 on the ticks of Sal's three takes, with
+// nothing owed after each, where this file asked 80 on every tick and four stacks owed at the end.
 import { beforeAll, describe, expect, test } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -48,8 +55,15 @@ interface Plan {
   throws: (Man | "off")[];
   /** The roll is thrown at this man once the stacks are thrown. */
   roll?: Man;
-  /** Once, at a turn of the second hand before the draw with no bet to call, his hands push this many stacks more than the bet. */
+  /**
+   * Once, at the first turn before the draw with no bet to call where he has the loose stacks for it, his hands
+   * push this many stacks more than the bet. MEASURED before this (the turn asked from hand 2 on): on hand 3 he
+   * had two loose stacks and his roll, the prices being taken off the felt now; the script covered the rest with
+   * the roll (src/hands/player-script.ts, "the smallest thing that covers the rest") and six were slid back.
+   */
   over?: number;
+  /** He keeps the keys when they are offered: said here, not left to the made-up player's dice. */
+  keeps?: boolean;
   /** He stakes the keys by hand when they are offered. */
   stakes?: boolean;
   /** He leaves by the watch after this many hands are over. */
@@ -70,6 +84,16 @@ interface Played {
   notScripted: string[];
   /** Stacks still owed on the felt when the night was over. */
   owedLeft: number;
+  /** Each take of owed money by a man's hand, as the table wrote it, once. */
+  takes: { tick: number; n: number; to: string; hand: string; what: string; spent: number; things: string[]; left: number; wrong: string[] }[];
+  /** Stacks the house took that were anybody's money on the felt again when the night was over. */
+  takenBack: string[];
+  /**
+   * His push too many, thing by thing: what lay past his line on the move, which of it the pot took and which the
+   * dealer sent back (the table's own stamp on the thing), the first tick after on which every piece sent back lay
+   * asleep on his side and still his, and his money by the game and by the felt before the move and on that tick.
+   */
+  refund: { tick: number; bet: number; slidBack: number; pushed: { id: string; units: number }[]; pot: string[]; back: string[]; home: number | null; gameBefore: number; gameAfter: number; feltBefore: number; feltAfter: number } | null;
   /** money_spent after the night was over, though a press of the menu came. */
   spentAfter: number;
   memoryAfter: Memory;
@@ -91,7 +115,11 @@ const play = (p: Plan): Played => {
   let overDone = false;
   const hands = playerHands(config, tablePort, n.engine.ctx.random, {
     override: (step, view, tries) => {
-      if (!p.over || overDone || tries > 0 || step.what !== "turn" || view.round !== "before_draw" || view.handNumber < 2 || view.toCallStacks !== 0) return undefined;
+      if (p.keeps && step.what === "stake_keys") return "keep_keys";
+      if (!p.over || overDone || tries > 0 || step.what !== "turn" || view.round !== "before_draw" || view.toCallStacks !== 0) return undefined;
+      // His own loose stacks on his side, less what he owes: enough single stacks for the bet and the stacks too many.
+      const loose = tablePort.playerMoney(world).filter((m) => !m.pastLine && m.units === 1).length - owedOf(world);
+      if (loose < view.betStacks + p.over) return undefined;
       overDone = true;
       return { do: "push_stacks", stacks: view.betStacks + p.over };
     },
@@ -108,7 +136,7 @@ const play = (p: Plan): Played => {
   } as unknown as InputSource);
   const referee = new Referee(gameNumbers(config));
   const events: GameEvent[] = [];
-  const out: Played = { events, endTick: -1, over: false, apart: 0, apartRun: 0, notWhole: 0, thrown: [], shop: [], plans: [], notScripted: [], owedLeft: 0, spentAfter: 0, memoryAfter: world.talk.memory, problems: referee.problems, last: { game: [], table: [] }, stakedByTest: -1, leftAt: -1 };
+  const out: Played = { events, endTick: -1, over: false, apart: 0, apartRun: 0, notWhole: 0, thrown: [], shop: [], plans: [], notScripted: [], owedLeft: 0, takes: [], takenBack: [], refund: null, spentAfter: 0, memoryAfter: world.talk.memory, problems: referee.problems, last: { game: [], table: [] }, stakedByTest: -1, leftAt: -1 };
   const eyes = tablePort.layout(world).menEyes;
   let whole = -1;
   let run = 0;
@@ -116,13 +144,33 @@ const play = (p: Plan): Played => {
   let handsOver = 0;
   let offerAt = -1;
   let rollThrown = false;
+  let houseTook = 0;
+  let pastWas: { id: string; units: number }[] = [];
+  const thing = (id: string) => world.things.list.find((t) => t.id === id);
+  const counted = (id: string) => SEATS.some((s) => moneyOf(world.things, s).some((t) => t.id === id)) || potOf(world.things).some((t) => t.id === id);
   const read = () => {
+    // The table's takes: a take stays written until the next; each is read once, by its own tick and row.
+    for (const t of world.things.owedTakes ?? []) {
+      if (out.takes.some((x) => x.tick === t.tick && x.n === t.n)) continue;
+      // Whose each stack is on the tick it is taken: the house's is nobody's money on the felt, a man's is that man's;
+      // and the stack carries the row and the spend it paid.
+      const wrong = t.things.filter((id) => {
+        const s = thing(id);
+        return !s || s.data.owedRow !== t.n || s.data.owedSpent !== t.spent || (t.to === "house" ? counted(id) : s.owner !== t.to);
+      });
+      out.takes.push({ tick: t.tick, n: t.n, to: String(t.to), hand: t.hand, what: t.what, spent: t.spent, things: [...t.things], left: t.left, wrong });
+      if (t.to === "house") houseTook += t.things.length;
+    }
     for (const e of world.game.happenings as GameEvent[]) {
       events.push(e);
       referee.see(e);
       if (e.kind === "man_tops_up") toppedUp += e.dollars / gameNumbers(config).stackValue;
       if (e.kind === "hand_ended") handsOver++;
       if (e.kind === "keys_offered") offerAt = world.tick;
+      if (e.kind === "move" && e.seat === "You" && e.stacksSlidBack > 0 && out.refund === null) {
+        const lying = tablePort.pastTheLine(world).money;
+        out.refund = { tick: world.tick, bet: e.stacks, slidBack: e.stacksSlidBack, pushed: (lying.length > 0 ? lying : pastWas).map((m) => ({ id: m.id, units: m.units })), pot: [], back: [], home: null, gameBefore: out.last?.game[0] ?? -1, gameAfter: -1, feltBefore: (out.last?.table[0] ?? -1) - owedOf(world), feltAfter: -1 };
+      }
       if (e.kind === "money_spent" && typeof e.what === "string" && e.what.startsWith("hands.cash:")) {
         const row = [...out.thrown].reverse().find((t) => t.id === e.what.slice("hands.cash:".length));
         if (row) row.spend = world.tick;
@@ -144,7 +192,23 @@ const play = (p: Plan): Played => {
       run++;
       out.apartRun = Math.max(out.apartRun, run);
     } else run = 0;
-    if (all(table) !== whole + toppedUp) out.notWhole++;
+    const r = out.refund;
+    if (r && r.home === null && world.tick > r.tick) {
+      const his = tablePort.playerMoney(world);
+      for (const m of r.pushed) {
+        const t = thing(m.id);
+        if (t && t.owner !== "You" && potOf(world.things).includes(t) && !r.pot.includes(m.id)) r.pot.push(m.id);
+        if (t && t.owner === "You" && t.data.mvKind === "take_back" && !r.back.includes(m.id)) r.back.push(m.id);
+      }
+      // Home: every piece is the pot's or was sent back, and each one sent back lies asleep on his side, his.
+      if (r.pushed.every((m) => r.pot.includes(m.id) || (r.back.includes(m.id) && his.some((h) => h.id === m.id && !h.pastLine)))) {
+        r.home = world.tick;
+        r.gameAfter = game[0];
+        r.feltAfter = table[0] - owed;
+      }
+    }
+    pastWas = tablePort.pastTheLine(world).money.map((m) => ({ id: m.id, units: m.units }));
+    if (all(table) !== whole + toppedUp - houseTook) out.notWhole++;
     out.last = { game, table };
   };
   const freeTop = (kind: "stack" | "roll") => {
@@ -202,6 +266,7 @@ const play = (p: Plan): Played => {
   out.plans = hands.plans.map((pl) => (typeof pl.input === "string" ? pl.input : pl.input.do));
   out.notScripted = hands.notScripted;
   out.owedLeft = owedOf(world);
+  out.takenBack = out.takes.filter((t) => t.to === "house").flatMap((t) => t.things).filter(counted);
   out.memoryAfter = { ...world.talk.memory, heard: [...world.talk.memory.heard] };
   return out;
 };
@@ -220,9 +285,9 @@ const SHOP_BUYS = { 200: "shop.buy:boombox", 700: "shop.buy:camera", 1200: "shop
 
 beforeAll(() => {
   nights.call = play({ seed: 1987, buys: { 200: "shop.buy:beer", 2500: "shop.buy:ball", 4000: "shop.buy:darts" }, throws: ["Vince", "Vince", "off", "Vince", "Vince", "off"], stakes: true, over: 3 });
-  nights.shop = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [] });
+  nights.shop = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [], keeps: true });
   nights.leave = play({ seed: 3, memory: nights.shop.memoryAfter, buys: { 200: "shop.buy:peanuts" }, throws: [], roll: "Sal", leavesAfter: 1 });
-  nights.again = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [] });
+  nights.again = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [], keeps: true });
   say("CALL", nights.call);
   say("SHOP", nights.shop);
   say("LEAVE", nights.leave);
@@ -239,9 +304,26 @@ describe("every night here: the hands had a script for every move, the game's ru
       expect(of(o, "night_ended").length).toBe(1);
       // The felt is the game's count and what is owed, but for single ticks (the table shows a happening one tick after it).
       expect(o.apartRun, "the longest run of ticks the felt was not the game's count and what is owed").toBeLessThanOrEqual(1);
-      expect(o.notWhole, "ticks the felt's whole money was not the night's").toBe(0);
-      // What the game took for a price or a fine is on the felt as owed (no giver here: no hand takes it): no debt is lost.
-      expect(o.owedLeft, "owed on the felt against the game's prices and fines").toBe(notThrown(o));
+      expect(o.notWhole, "ticks the felt's whole money was not the night's less what the house took").toBe(0);
+      // Each take names a spend of the game's: the same thing, the same seat, the game's own tick of it.
+      const priced = of(o, "money_spent").filter((e) => !e.what.startsWith("hands.cash:"));
+      for (const t of o.takes) expect(priced.filter((e) => e.what === t.what && e.to === t.to && e.tick === t.spent).length, `the take of ${t.what} on tick ${t.tick} against the game's spends`).toBe(1);
+      // A price is taken once: no stack in two takes, and of one spend no more stacks than the game spent.
+      const taken = o.takes.flatMap((t) => t.things);
+      expect(new Set(taken).size, "stacks taken, each once").toBe(taken.length);
+      for (const e of priced) {
+        const its = o.takes.filter((t) => t.what === e.what && t.spent === e.tick);
+        expect(its.reduce((a, t) => a + t.things.length, 0), `stacks taken for ${e.what}`).toBeLessThanOrEqual(e.stacks);
+        // The table's own balance of that price after each take: what the game spent less what hands took so far.
+        let sofar = 0;
+        for (const t of its) expect(t.left, `still owed for ${e.what} after the take on tick ${t.tick}`).toBe(e.stacks - (sofar += t.things.length));
+      }
+      // Whose it is: on the tick of its take each stack carried its row and spend and was the taker's (the house's: nobody's on the felt), and none the house took is money on the felt at the end.
+      expect(o.takes.flatMap((t) => t.wrong), "stacks taken that were not the taker's or did not carry their spend").toEqual([]);
+      expect(o.takenBack, "stacks the house took that are money on the felt at the end").toEqual([]);
+      // The balance, each count from its own source: what the game spent for prices and fines is what a hand took and what still lies owed.
+      console.log(`MEASURED ${name}, prices and fines: the game spent ${notThrown(o)}, hands took ${taken.length} in ${o.takes.length} takes (${o.takes.map((t) => `${t.what} ${t.things.length} by ${t.hand} on ${t.tick}, ${t.tick - t.spent} ticks after the spend`).join("; ") || "none"}), still owed ${o.owedLeft}`);
+      expect(taken.length + o.owedLeft, "taken by a hand and still owed, against the game's prices and fines").toBe(notThrown(o));
       expect(o.spentAfter, "money spent by a press after the night was over").toBe(0);
     });
   }
@@ -269,6 +351,22 @@ describe("CALL: purchases, cash thrown, returns, hands over, all in by a call, t
     console.log(`MEASURED CALL, the push too many: ${over.map((e) => `hand ${e.hand} tick ${e.tick} ${e.round}: ${e.move} ${e.stacks}, slid back ${e.stacksSlidBack}`).join("; ") || "none"}`);
     expect(over.filter((e) => e.stacksSlidBack === 3 && e.round === "before_draw").length, "moves of his with three slid back before the draw").toBe(1);
     expect(of(o, "move_refused").filter((e) => e.tried === "push_stacks")).toEqual([]);
+    // The three come back to his side, thing by thing, before his next move.
+    const r = o.refund!;
+    const next = of(o, "move").find((e) => e.seat === "You" && e.tick > r.tick);
+    const units = (ids: string[]) => r.pushed.filter((m) => ids.includes(m.id)).reduce((a, m) => a + m.units, 0);
+    console.log(`MEASURED CALL, the three slid back: on tick ${r.tick} past his line ${r.pushed.map((m) => `${m.id} ${m.units}`).join(", ")}; the pot took ${r.pot.join(", ") || "none"}; sent back ${r.back.join(", ") || "none"}; all of them asleep on his side ${r.home === null ? "never" : `${r.home - r.tick} ticks after the move`}; his money by the game ${r.gameBefore} then ${r.gameAfter}, on the felt less owed ${r.feltBefore} then ${r.feltAfter}; his next move on tick ${next?.tick ?? "none"}`);
+    expect(r.slidBack).toBe(3);
+    // Nothing made and nothing lost: what lay past his line is the bet and the three, each piece in one of the two.
+    expect(units(r.pushed.map((m) => m.id)), "stacks past his line on the move").toBe(r.bet + r.slidBack);
+    expect(units(r.pot), "of them, the pot's").toBe(r.bet);
+    expect(units(r.back), "of them, sent back and his").toBe(r.slidBack);
+    expect(r.pot.filter((id) => r.back.includes(id))).toEqual([]);
+    expect(r.home, "the tick every piece sent back lay asleep on his side").not.toBeNull();
+    if (next) expect(r.home!).toBeLessThan(next.tick);
+    // The spend: by the game and by the felt he is down the bet and no more.
+    expect(r.gameBefore - r.gameAfter, "his money by the game, down by").toBe(r.bet);
+    expect(r.feltBefore - r.feltAfter, "his money on the felt less owed, down by").toBe(r.bet);
   });
 
   test("he goes all in once, by a call his hand pushed; hands end before it and the money moves at each", () => {
