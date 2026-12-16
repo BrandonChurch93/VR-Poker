@@ -37,9 +37,10 @@ describe("Sal's push of the pot by who won it", () => {
     for (const [args, v] of [[["You"], 0], [["Sal"], 0], [[], 0], [["Donnie"], 1], [["Vince"], 2], [["Donnie", "Vince"], 1], [[7, "Vince"], 2], [["nobody"], 0]] as const) {
       expect(def.variantOf!(args), JSON.stringify(args)).toBe(v);
     }
-    // Two actions of the puppet's are picked by their arguments, from no stream: this and his answer to a thing
-    // done to him (tests/men.answers.test.ts). Every other one is drawn as it was.
-    expect(Object.entries(ACTIONS).filter(([, d]) => d.variantOf).map(([name]) => name).sort()).toEqual(["answer", PUSH]);
+    // Three actions of the puppet's are picked by their arguments, from no stream: this, his answer to a thing
+    // done to him (tests/men.answers.test.ts) and his call of the ante, by the hand's number
+    // (tests/men.salante.test.ts). Every other one is drawn as it was.
+    expect(Object.entries(ACTIONS).filter(([, d]) => d.variantOf).map(([name]) => name).sort()).toEqual(["answer", "call the ante", PUSH]);
     // The length of the action is no variant's: the night's ticks do not move by the pick.
     for (let v = 0; v < 3; v += 1) expect(def.seconds(["Donnie"], { unit: "sal", variant: v })).toBe(def.seconds(["Donnie"]));
   });

@@ -207,6 +207,17 @@ export const pushVariantFor = (action: string, picked: number, ticks: number): n
  */
 const POT_VARIANT_BY_SEAT: Readonly<Record<string, number>> = { Donnie: 1, Vince: 2 };
 
+/**
+ * "call the ante" by the hand it opens (the event's `hand`, 1 for the night's first): the file's three in turn,
+ * 1, 2, 3, 1, ... so no two hands running open the same way. No argument (a start with no event): number 1.
+ */
+export const ANTE_WAYS = 3;
+const anteWayOf = (args: readonly (string | number)[]): number => {
+  const hand = args[0];
+  if (typeof hand !== "number" || !Number.isFinite(hand)) return 0;
+  return (((Math.trunc(hand) - 1) % ANTE_WAYS) + ANTE_WAYS) % ANTE_WAYS;
+};
+
 function low(v: number | readonly [number, number]): number {
   return typeof v === "number" ? v : v[0];
 }
@@ -269,7 +280,11 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   "call the ante": {
     kind: "game",
     seconds: fixed(P.manAnte * 0.9),
+    // One way; three performances in turn by the hand it opens (the built dealer's: pats the felt, raps his
+    // knuckles, his finger goes round the table). The number comes with the event; nothing is drawn.
     variants: 1,
+    byArgs: ANTE_WAYS,
+    variantOf: anteWayOf,
     look: "You",
     keys: (_v, _a, ch) => [{ at: 0.55, move: 0.12, R: R("knock", 0.01), lean: 0.06 * ch.gesture, mark: "knock" }],
   },

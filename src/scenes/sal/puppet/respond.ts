@@ -38,7 +38,8 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   player_left: () => lookAt("You"),
   // ---- ante and deal ----
   hand_started: () => [{ cards: "none" }],
-  ante_called: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "call the ante", must: true }] : lookAt(dealer(c))),
+  // The hand's number goes with it: the dealer's three ways of calling come in turn by it (actions.ts, `byArgs`).
+  ante_called: (e, me, _t, c) => (me === dealer(c) ? [{ action: "call the ante", args: [e.hand], must: true }] : lookAt(dealer(c))),
   ante_paid: (e, me) => (e.seat === me ? [{ action: "ante", must: true }] : e.seat === "You" ? lookAt("You") : none()),
   nudge_due: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "nudge", look: "You" }] : lookAt("You")),
   shuffle_started: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "shuffle", must: true }] : lookAt("deck")),

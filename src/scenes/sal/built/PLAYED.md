@@ -10,7 +10,7 @@ puppet has one of an action and the file has several, it is not ruled which: the
 plays until it is ruled (the lead, Dec 2, 2026). Anything else is UNKNOWN (no word says which) or NONE (nothing
 to play): he then holds the home pose, step 0 of `sal.action.idle-at-the-table.1`. Nothing is guessed.
 
-Counts: 171 rows of the game: 120 PLAYS (6 of them the live layer, no performance), 21 UNKNOWN (15 of them play number 1 until ruled), 30 NONE. 143 performances in the file: 94 played, 3 played as number 1 of a row not ruled, 9 built and never started (the other numbers of those rows), 5 with no word which row plays them, 32 that no code starts today.
+Counts: 173 rows of the game: 123 PLAYS (6 of them the live layer, no performance), 20 UNKNOWN (14 of them play number 1 until ruled), 30 NONE. 143 performances in the file: 97 played, 2 played as number 1 of a row not ruled, 7 built and never started (the other numbers of those rows), 5 with no word which row plays them, 32 that no code starts today.
 
 The length: a performance is played one step of the file each puppet step, from the action's first tick.
 If the puppet's action is shorter, the performance is cut where the action ends; if longer, its last step holds.
@@ -20,7 +20,7 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | Row of the game | Plays | Performance | Steps in the file | Seconds in the file | Seconds of the puppet's action | The performance's own words (the body's record) | Why |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | action idle #0 | UNKNOWN | `sal.action.idle-at-the-table.1` | 44 | 2.93 | 0.30 | idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md) | not ruled which: the puppet has 1 of it, the file has 6 of sal.action.idle-at-the-table. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. The first step of number 1 is held (the home pose): the puppet's idle has no end, and the breath on top is the face player's |
-| action call the ante #0 | UNKNOWN | `sal.action.call-the-ante.1` | 33 | 2.20 | 0.45 | leans in and pats the felt toward the middle twice with his flat right hand, where the antes go, and holds it there | not ruled which: the puppet has 1 of it, the file has 3 of sal.action.call-the-ante. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled |
+| action call the ante #0 | PLAYS | `sal.action.call-the-ante.1` | 33 | 2.20 | 0.45 | leans in and pats the felt toward the middle twice with his flat right hand, where the antes go, and holds it there | picked by the action's arguments, not drawn (actions.ts, byArgs): number 0 of 3 is sal.action.call-the-ante.1 |
 | action shuffle #0 | PLAYS | `sal.action.shuffle.1` | 60 | 4.00 | 3.80 | overhand: the deck in his left hand, the right lifts packets off and drops them back, four times, then squares it | variant v plays sal.action.shuffle.<v + 1> (3 and 3) |
 | action shuffle #1 | PLAYS | `sal.action.shuffle.2` | 74 | 4.93 | 3.80 | riffle on the felt, then squared in his hands: two halves under his hands, thumbs lift and let go, he pushes the halves together, takes the deck up into his left hand, his right hand closes over it and squares it twice, and he sets it back | variant v plays sal.action.shuffle.<v + 1> (3 and 3) |
 | action shuffle #2 | PLAYS | `sal.action.shuffle.3` | 53 | 3.53 | 3.80 | a riffle and a cut: he riffles once, lifts the top half out to his right, sets it down and puts the rest on it | variant v plays sal.action.shuffle.<v + 1> (3 and 3) |
@@ -116,6 +116,8 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | action act H1.10 #0 | PLAYS | `sal.act.H1.10.1` | 33 | 2.20 | 2.20 | dripping, he has not moved: a hold in the home pose | variant 0 is named: sal.act.H1.10.1 |
 | pot to the man on his left (Donnie) | PLAYS | `sal.action.push-the-pot.2` | 38 | 2.53 | 2.30 | to the man on his left: his right hand stands at the pile's edge on the side away from that man and sweeps it to his left | picked by the action's arguments, not drawn (actions.ts, byArgs): number 1 of 3 is sal.action.push-the-pot.2 |
 | pot to the man on his right (Vince) | PLAYS | `sal.action.push-the-pot.3` | 38 | 2.53 | 2.30 | to the man on his right: his left hand stands at the pile's edge on the side away from that man and sweeps it to his right | picked by the action's arguments, not drawn (actions.ts, byArgs): number 2 of 3 is sal.action.push-the-pot.3 |
+| ante of hand 2, 5, ... (raps his knuckles twice and opens his palm) | PLAYS | `sal.action.call-the-ante.2` | 40 | 2.67 |  | raps the table twice with his knuckles and opens a palm to the table | picked by the action's arguments, not drawn (actions.ts, byArgs): number 1 of 3 is sal.action.call-the-ante.2 |
+| ante of hand 3, 6, ... (his finger goes round the table) | PLAYS | `sal.action.call-the-ante.3` | 34 | 2.27 |  | his finger goes round the table, from the man on his left to the man on his right | picked by the action's arguments, not drawn (actions.ts, byArgs): number 2 of 3 is sal.action.call-the-ante.3 |
 | look look at the player #0 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:377); faceAt reads them (src/faces/live.ts:605) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:2180, applyFace (the eyes) src/scenes/sal/built/man.ts:2421, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:2456, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:2465. The puppet's way of turning (variant 0) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
 | look look at the player #1 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:377); faceAt reads them (src/faces/live.ts:605) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:2180, applyFace (the eyes) src/scenes/sal/built/man.ts:2421, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:2456, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:2465. The puppet's way of turning (variant 1) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
 | look look at the player #2 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:377); faceAt reads them (src/faces/live.ts:605) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:2180, applyFace (the eyes) src/scenes/sal/built/man.ts:2421, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:2456, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:2465. The puppet's way of turning (variant 2) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
@@ -256,9 +258,9 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | `sal.trial.draw.sweep-you.1` | 15 | NEVER: no code starts it today | in his mouth | TRIAL, a piece of the draw (M83, way B, way (ii)): after putting the deck down, sweeps the player's old cards from the near side of the pot to the discard pile, from table to table with no lead step |
 | `sal.trial.draw.sweep-vince.1` | 15 | NEVER: no code starts it today | in his mouth | TRIAL, a piece of the draw (M83, way B, way (ii)): after putting the deck down, sweeps Vince's old cards toward the discard pile, from table to table with no lead step |
 | `sal.trial.draw.sweep-sal.1` | 15 | NEVER: no code starts it today | in his mouth | TRIAL, a piece of the draw (M83, way B, way (ii)): after putting the deck down, sweeps Sal's own old cards to the discard pile, from table to table with no lead step |
-| `sal.action.call-the-ante.1` | 33 | NUMBER 1, not ruled which: action call the ante #0 | in his mouth | leans in and pats the felt toward the middle twice with his flat right hand, where the antes go, and holds it there |
-| `sal.action.call-the-ante.2` | 40 | BUILT, NEVER STARTED: number 1 plays for action call the ante (1 in the puppet) | in his mouth | raps the table twice with his knuckles and opens a palm to the table |
-| `sal.action.call-the-ante.3` | 34 | BUILT, NEVER STARTED: number 1 plays for action call the ante (1 in the puppet) | in his mouth | his finger goes round the table, from the man on his left to the man on his right |
+| `sal.action.call-the-ante.1` | 33 | action call the ante #0 | in his mouth | leans in and pats the felt toward the middle twice with his flat right hand, where the antes go, and holds it there |
+| `sal.action.call-the-ante.2` | 40 | ante of hand 2, 5, ... (raps his knuckles twice and opens his palm) | in his mouth | raps the table twice with his knuckles and opens a palm to the table |
+| `sal.action.call-the-ante.3` | 34 | ante of hand 3, 6, ... (his finger goes round the table) | in his mouth | his finger goes round the table, from the man on his left to the man on his right |
 | `sal.action.ante.1` | 33 | NEVER: no code starts it today | in his mouth | pays his own ante (src/game/game.ts `ante_paid`; config game.anteStacks: one stack): pushes one stack over the line with two fingers and taps it once |
 | `sal.action.ante.2` | 33 | NEVER: no code starts it today | in his mouth | pays his own ante: lifts one stack between thumb and fingers, holds it over the line and lets it fall |
 | `sal.action.ante.3` | 31 | NEVER: no code starts it today | in his mouth | pays his own ante: takes one stack, sits back and flips it in from where he sits |
@@ -401,7 +403,7 @@ not thereby the same thing.
 - `sal.answer.hands.cash.sal.1`: no code starts it today
 - `sal.answer.temper.sal.3.1`: no code starts it today
 
-### Built, never started: the other numbers of a row that plays number 1 until it is ruled: 9
+### Built, never started: the other numbers of a row that plays number 1 until it is ruled: 7
 
 - `sal.action.idle-at-the-table.2`: number 1 plays for action idle (1 in the puppet); action square the deck (1 in the puppet); action shoot his cuffs (1 in the puppet); action smooth his jacket (1 in the puppet); action fix his hair (3 in the puppet); action play with his chain (1 in the puppet); action drum the rail (1 in the puppet); action eat a peanut (1 in the puppet)
 - `sal.action.idle-at-the-table.3`: number 1 plays for action idle (1 in the puppet); action square the deck (1 in the puppet); action shoot his cuffs (1 in the puppet); action smooth his jacket (1 in the puppet); action fix his hair (3 in the puppet); action play with his chain (1 in the puppet); action drum the rail (1 in the puppet); action eat a peanut (1 in the puppet)
@@ -410,8 +412,6 @@ not thereby the same thing.
 - `sal.action.look-at-the-player.3`: number 1 plays for action lean in (1 in the puppet); flagged by a look at the player (parts.ts, look) and by "lean in"
 - `sal.action.deal-the-draw.2`: number 1 plays for action deal the draw (1 in the puppet); action dealer draws (1 in the puppet)
 - `sal.action.deal-the-draw.3`: number 1 plays for action deal the draw (1 in the puppet); action dealer draws (1 in the puppet)
-- `sal.action.call-the-ante.2`: number 1 plays for action call the ante (1 in the puppet)
-- `sal.action.call-the-ante.3`: number 1 plays for action call the ante (1 in the puppet)
 
 ### No word says which row plays it: 5
 
@@ -421,7 +421,7 @@ not thereby the same thing.
 - `sal.action.show-his-cards.1`: action show his cards (3 in the puppet)
 - `sal.action.swap-cards.1`: flagged with "ask for cards" (parts.ts): the puppet has one action for the ask and the swap
 
-All three: 46 of 143 performances are started by no code today.
+All three: 44 of 143 performances are started by no code today.
 
 ## F. The lengths: the file's performance against the puppet's action
 
@@ -518,7 +518,6 @@ performance are in seconds.json beside this file, for the puppet to read (the le
 ## E. The rows that stay UNKNOWN: what the tool looked for and did not find
 
 - action idle #0: not ruled which: the puppet has 1 of it, the file has 6 of sal.action.idle-at-the-table. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. The first step of number 1 is held (the home pose): the puppet's idle has no end, and the breath on top is the face player's
-- action call the ante #0: not ruled which: the puppet has 1 of it, the file has 3 of sal.action.call-the-ante. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled
 - action deal the draw #0: not ruled which: the puppet has 1 of it, the file has 3 of sal.action.deal-the-draw. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled
 - action dealer draws #0: not ruled which: the puppet has 1 of it, the file has 3 of sal.action.deal-the-draw. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled
 - action gather the cards #0: not ruled which: the puppet has 1 of it, the file has 3 of sal.action.pull-in-the-pot. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled

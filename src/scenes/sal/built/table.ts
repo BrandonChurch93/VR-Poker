@@ -2,7 +2,7 @@
 // (played.tool.ts) and never by hand; tests/scene.sal.played.test.ts holds that every row is in it once.
 // No file is read here: the tool and the test hand in what they read.
 import { ACTIONS, ANSWER_WAITS, answerVariant } from "../puppet/actions";
-import { ACT_OF_LINE, countOf, LOOKS, PART_OF, playedFor, POT_TO, SIDE_PARTS, TELL_ACTION, TELL_PERFORMANCE, type CigarStepsRow } from "./played";
+import { ACT_OF_LINE, ANTE_HOW, countOf, LOOKS, PART_OF, playedFor, POT_TO, SIDE_PARTS, TELL_ACTION, TELL_PERFORMANCE, type CigarStepsRow } from "./played";
 
 export interface TableInput {
   /** Every performance name of the body's file, in the file's order, with its steps. */
@@ -67,6 +67,8 @@ export const gameRows = (input: TableInput): GameRow[] => {
   }
   // The pot's other two (actions.ts, byArgs): no variant of the puppet's, picked by whom the pot goes to.
   for (let v = 1; v < POT_TO.length; v++) rows.push({ id: `pot to ${POT_TO[v]}`, ...playedFor("push the pot", v, names) });
+  // The ante's other two (actions.ts, byArgs): no variant of the puppet's, picked by the hand's number.
+  for (let v = 1; v < ANTE_HOW.length; v++) rows.push({ id: `ante of hand ${v + 1}, ${v + 4}, ... (${ANTE_HOW[v]})`, ...playedFor("call the ante", v, names) });
   for (const look of LOOKS.actions) {
     const part = look === "look at the player" ? "sal.action.look-at-the-player" : "sal.action.look-at-another-man";
     for (let v = 0; v < LOOKS.variants; v++) {
