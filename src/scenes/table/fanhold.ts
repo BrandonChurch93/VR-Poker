@@ -735,13 +735,46 @@ export const fanAimOf = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
     seats.set(seat, row);
     return row;
   };
+  // His fan's frame as it stood on a tick gone by (draw.ts, `holdLThen`): his row of `men` read back to the
+  // start he was in on that tick (`stateThen`). Read once a seat and tick of this asking; nothing is kept after.
+  const thens = new Map<string, Pose | null>();
+  const holdThen = (seat: ManName, then: number, first: Readonly<Thing>): Pose | null => {
+    const key = `${seat}|${then}|${showSinceOf(first as Thing) ?? ""}`;
+    if (thens.has(key)) return thens.get(key)!;
+    const state = men?.[seat];
+    const slice = state ? stateThen(state, then) : null;
+    const w = slice && world && typeof world === "object" ? { ...(world as object), men: { ...(men ?? {}), [seat]: slice } } : world;
+    const hold = slice ? manFanHold(seat, slice, then, k, w, first) : null;
+    thens.set(key, hold);
+    return hold;
+  };
   const pose = (t: Readonly<Thing>): Pose | null => {
-    if (!t || t.kind !== "card" || t.where !== "man" || t.heldBy !== null || !t.data || spotOf(t as Thing) !== "fan" || t.data.path) return null;
+    if (!t || t.kind !== "card" || t.heldBy !== null || !t.data || t.data.path) return null;
+    // A CARD ON ITS WAY DOWN FROM HIS HAND TO HIS ROW (the lead's B9044, Dec 16, 2026) is of his row already
+    // (`layFanOnItsWay`) and is drawn on the way from his hand as it is drawn (draw.ts, `carryFan`), while its
+    // own place in the world is on the way from the seat's fixed hold. MEASURED before, list-read nights of
+    // seeds 2 and 5, Sal built: 575 of 936 and 614 of 1,068 card ticks of such a card over 70 mm from its own
+    // place, the most 307.9 mm (seed 2 tick 26229) and 265.4 mm on the first tick after a deal began (5965).
+    // It is told on the same way as it is drawn: from its place in his row to the card of the fan it was
+    // (`fanI` of `fanN`) at the port's hold of this tick, by what is left of its way (`fanUpOf`).
+    const down = spotOf(t as Thing) === "row" && t.where !== "away" && fanUpOf(t as Thing) > 0;
+    if (!down && (t.where !== "man" || spotOf(t as Thing) !== "fan")) return null;
     const seat = t.data.seat;
     if (!isMan(seat)) return null;
     const row = seatOf(seat);
     const i = row ? row.fan.indexOf(t as Thing) : -1;
     if (!row || i < 0) return null;
+    if (down) {
+      const was = typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
+      const held = was ? fanCardPose(row.hold, Number(t.data.fanI), Number(t.data.fanN)) : fanCardPose(row.hold, i, row.fan.length);
+      // It turns from the hand as it stood on the tick it was laid (draw.ts, the lead's B1084 (1)): its place
+      // is on the line to his hand of this tick, its turn from the fan as his hand held it then.
+      const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < tick ? t.data.fanAt : null;
+      const then = laid === null ? null : holdThen(seat, laid, t);
+      const turnedAs = then ? fanCardPose(then, Number(t.data.fanI), Number(t.data.fanN)).q : held.q;
+      const open = t.data.faceUp === true;
+      return fanWayPose({ p: rowCardPose(seat, Number(t.data.slot), open).p, q: t.q }, { p: held.p, q: turnedAs }, fanUpOf(t as Thing), row.hold.p, open, list);
+    }
     // A CARD SAL GIVES UP IN HIS OWN EXCHANGE is in his left hand until it lets it go, whatever his play says of
     // his fan, and is the card of the whole fan it was (salswap.ts, `holdSalSwap`; draw.ts, `givesUp`). MEASURED
     // before, night.first, seeds 2 and 1987: on the first one or two ticks of "dealer draws" the port laid such a
