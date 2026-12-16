@@ -109,6 +109,8 @@ export interface GameSlice {
   waitingSince: number;
   /** Earliest scheduled move. Null when waiting for an unscheduled input, absent on older takes. */
   nextStepTick?: number | null;
+  /** The tick the next nudge of a slow player comes due on. Null when none is to come in this wait, absent on older takes. */
+  nextNudgeTick?: number | null;
   /** Goes up by one each time the thing waited for changes: tells a new wait from the same one. */
   stepNumber: number;
   /** True once the night is over and its last line has been said: nothing more will happen. */
