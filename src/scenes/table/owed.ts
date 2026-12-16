@@ -113,6 +113,32 @@ export const oweOf = (things: ThingsSlice, e: { readonly to: unknown; readonly s
 /** How many stacks the felt still shows too many of at the player's seat: what is owed and not taken yet. */
 export const owedStacksOf = (things: Readonly<ThingsSlice>): number => (things.owed ?? []).reduce((sum, r) => sum + Math.max(0, r.stacks), 0);
 
+// The game may already have charged the last dollars while the shop waits
+// for room. During that wait there is no serve to keep Sal from collecting.
+// The table sees the spend and the shop's matching hold together on the
+// next tick. Bind only new receipts, newest first, to the paid queue suffix.
+// Remember the uid, not merely the product: a later identical order cannot
+// put a delivered receipt back on hold. Keep the original debt and clocks.
+type PriceRow = OwedRow & { pendingOrder?: string };
+const trackOrders = (world: World, rows: PriceRow[], tick: number) => {
+  const held = world.shop?.held ?? [];
+  let last = held.length - 1;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const row = rows[i]!;
+    if (row.kind !== "purchase") continue;
+    if (row.pendingOrder !== undefined) {
+      if (!held.some(o => o.uid === row.pendingOrder)) delete row.pendingOrder;
+    } else if (row.since === tick && row.takes === 0) {
+      const order = held[last];
+      if (order && order.item === row.what && order.stacks === row.stacks &&
+          !rows.some(r => r.pendingOrder === order.uid)) {
+        row.pendingOrder = order.uid;
+        last--;
+      }
+    }
+  }
+};
+
 /** A stack of the player's pile that lies where a hand may take it. Not: what is on it. */
 const liesFree = (t: Thing): boolean =>
   t.kind === "stack" &&
@@ -163,13 +189,13 @@ const columnFrom = (things: ThingsSlice, top: Thing, most: number): Thing[] => {
  * after it in the rows, up to the first fine of any man. `by`: only rows the table had on that tick (the first
  * tick of his action). A fine is alone, always.
  */
-const batchOf = (rows: readonly OwedRow[], first: OwedRow, by = Infinity): OwedRow[] => {
+const batchOf = (rows: readonly PriceRow[], first: OwedRow, by = Infinity): OwedRow[] => {
   if (first.kind !== "purchase") return [first];
   const out: OwedRow[] = [first];
   for (let i = rows.indexOf(first) + 1; i > 0 && i < rows.length; i++) {
     const r = rows[i]!;
     if (r.stacks <= 0) continue;
-    if (r.kind !== "purchase" || r.hand !== first.hand || r.since > by) break;
+    if (r.kind !== "purchase" || r.hand !== first.hand || r.since > by || r.pendingOrder !== undefined) break;
     out.push(r);
   }
   return out;
@@ -196,7 +222,7 @@ const aimOf = (things: ThingsSlice, row: OwedRow, batch: readonly OwedRow[]): Ow
   return { thing: top.id, at: [top.p[0], top.p[1], top.p[2]], of: columnFrom(things, top, most(batch)).length };
 };
 
-const oldestOf = (things: Readonly<ThingsSlice>, hand: ManName): OwedRow | undefined => (things.owed ?? []).find((r) => r.hand === hand && r.stacks > 0);
+const oldestOf = (things: Readonly<ThingsSlice>, hand: ManName): PriceRow | undefined => (things.owed ?? []).find((r) => r.hand === hand && r.stacks > 0);
 
 /**
  * FOR THE SHOP (B8551), nothing written: the stacks that hand's next touch would collect as the table lies
@@ -204,7 +230,7 @@ const oldestOf = (things: Readonly<ThingsSlice>, hand: ManName): OwedRow | undef
  */
 export const takeNowOf = (things: Readonly<ThingsSlice>, hand: ManName): number => {
   const first = oldestOf(things, hand);
-  if (!first) return 0;
+  if (!first || first.pendingOrder !== undefined) return 0;
   if (first.take) return first.take.things.length;
   const top = topFor(things as ThingsSlice, first);
   return top ? columnFrom(things as ThingsSlice, top, most(batchOf(things.owed ?? [], first))).length : 0;
@@ -219,7 +245,7 @@ export const takeNowOf = (things: Readonly<ThingsSlice>, hand: ManName): number 
  */
 export const priceRoomOf = (things: Readonly<ThingsSlice>, hand: ManName): number => {
   const rows = things.owed ?? [];
-  if (rows.some((r) => r.kind === "fine" && r.stacks > 0)) return 0;
+  if (rows.some((r: PriceRow) => (r.kind === "fine" || r.pendingOrder !== undefined) && r.stacks > 0)) return 0;
   const first = oldestOf(things, hand);
   if (first && (first.kind !== "purchase" || first.take)) return 0;
   const top = topFor(things as ThingsSlice, first ?? { aim: null, hand });
@@ -364,22 +390,31 @@ const settlePrices = (world: World, rows: OwedRow[]) => {
 /** One tick of the owed money: see the head of this file. Called before the tick's stamps are written (stampMen). */
 export const stepOwed = (world: World, tick: number, clock: ClockNumbers) => {
   const things = world.things;
-  const rows = things.owed;
+  const rows: PriceRow[] | undefined = things.owed;
   if (!rows || rows.length === 0) return;
   settlePrices(world, rows);
+  trackOrders(world, rows, tick);
   const busy = new Set<ManName>();
   for (const row of rows) {
     if (row.stacks <= 0) continue;
     // Only the oldest row of a hand is served: one action of his is one take.
-    if (busy.has(row.hand)) {
+    // Sal reads the first debt, while the shop looks for ANY aim of his.
+    // A later aim behind an undelivered price would block its own service.
+    const behind = busy.has(row.hand);
+    busy.add(row.hand);
+    if (behind || row.pendingOrder !== undefined) {
       row.aim = null;
       row.take = null;
       continue;
     }
-    busy.add(row.hand);
     const man = world.men?.[row.hand] as Readonly<ManState> | undefined;
     if (row.take) {
       // From his action's first tick to the touch the aim is as he was told it.
+      const limit = most(batchOf(rows, row, row.take.since));
+      if (row.take.things.length > limit) {
+        row.take.things.length = limit;
+        if (row.aim) row.aim.of = limit;
+      }
       if (!man || man.actionSince !== take0(row)) noTake(row, take0(row));
       else if (tick >= row.take.touch) {
         doTake(things, row, man, tick, clock);
