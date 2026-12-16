@@ -1,0 +1,10 @@
+ ✓  unit  tests/shop.engine-integration.test.ts (4 tests) 46724ms
+     ✓ completes a 2-night full-engine playthrough across all 3 tabs, audits spatial audio bounds & active effects, and matches bit-exact determinism  45893ms
+     ✓ enforces non-pot bankroll gating mid-hand so pot dollars can never subsidize a shop purchase  804ms
+ ✓  unit  tests/shop.finewallet.test.ts (11 tests) 2130ms
+     ✓ INTERRUPTED BEFORE THE GAME COUNTS IT: the player leaves on the step the spend comes to the game: no fine is counted, none is said, no row, and the wallet is the view on every tick  422ms
+     ✓ INTERRUPTED AFTER THE GAME COUNTED IT: the player leaves on the next step: the fine is counted once and stays counted, no second is asked, none is said without the take, and the wallet is the view on every tick  344ms
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Duration  52.49s (transform 2.10s, setup 0ms, import 3.16s, tests 48.85s, environment 0ms)
+exit 0

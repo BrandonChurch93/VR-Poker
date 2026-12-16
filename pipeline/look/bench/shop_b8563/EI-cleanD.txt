@@ -1,0 +1,13 @@
+ ❯  unit  tests/shop.engine-integration.test.ts (4 tests | 1 failed) 1968ms
+     × completes a 2-night full-engine playthrough across all 3 tabs, audits spatial audio bounds & active effects, and matches bit-exact determinism 678ms
+     ✓ enforces non-pot bankroll gating mid-hand so pot dollars can never subsidize a shop purchase  1253ms
+     ✓ resets all active effects (boombox, extinguisher blast, hair, tempers, menu, loose items) cleanly on night_started rollover 25ms
+     ✓ clamps and sanitizes spatial coordinates even when player head pose is non-finite or out of room bounds 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 490 to be 500 // Object.is equality
+ ❯ runTwoNightFullEnginePlaythrough tests/shop.engine-integration.test.ts:312:58
+ ❯ tests/shop.engine-integration.test.ts:368:40
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Duration  4.74s (transform 2.06s, setup 0ms, import 2.61s, tests 1.97s, environment 0ms)
+exit 1

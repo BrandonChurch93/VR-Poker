@@ -1,0 +1,31 @@
+ ❯  unit  tests/shop.wiring.test.ts (5 tests | 2 failed) 31234ms
+     × places shopSystem in SYSTEM_ORDER before talk and buys & uses all 18 items live 9555ms
+     ✓ returns alwaysComeBack items cleanly while keeping hand and pot intact  3458ms
+     ✓ wires salBald() and donnieMustacheWhole() live into Talk conditions  3327ms
+     ✓ runs the kit/13-SHOP.md §7 gauntlet and measures Addendum 001 §9 event-to-line waits  13617ms
+     × routes purchases and Sal fines through game.ts:1112 spend, updates men temper via men scenes (CONTRACT.md:18), and emits music.tape 1275ms
+ ❯  unit  tests/shop.nightend.test.ts (7 tests | 4 failed) 1481ms
+     × the row as it was measured on the page: the buy at tick 200, the price taken, the leave at 260 in the reach; at the page's last tick 200 dollars on the shop's card, no row in bought, no serve, and one giving back of $10; nothing comes after 638ms
+     × the thing handed over before the leave: the price stays taken and the row stays in bought 237ms
+     ✓ an order still waiting with no money taken is dropped, as before: nothing is taken and nothing is given back 224ms
+     × the leave while the thing slides: the price is given back and the thing the table made is sent away on that tick 173ms
+     ✓ the engine alone, the night's end given by the gate: a paid order in the reach is given back once and its stacks are the player's again; a second order not yet paid is dropped with nothing given 6ms
+     × a new night begun in the same world after a giving back: on the tick it begins the list is empty and the card reads the game's count alone, with no stacks of the night before 195ms
+     ✓ the engine alone: an order paid for and held "waiting" is given back at the night's end as one in the reach is, and no reach begins for it after the night 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { tick: 261, …(2) } ] to deeply equal [ { tick: 243, …(2) }, …(1) ]
+ ❯ tests/shop.nightend.test.ts:77:20
+AssertionError: expected [ { tick: 1, phase: 'none' } ] to deeply equal [ { tick: 1, phase: 'none' }, …(4) ]
+ ❯ tests/shop.nightend.test.ts:122:21
+AssertionError: expected [] to deeply equal [ { uid: 'bought.1', …(5) } ]
+ ❯ tests/shop.nightend.test.ts:166:26
+AssertionError: expected +0 to be 1 // Object.is equality
+ ❯ tests/shop.nightend.test.ts:197:44
+AssertionError: expected true to be false // Object.is equality
+ ❯ tests/shop.wiring.test.ts:168:50
+AssertionError: expected false to be true // Object.is equality
+ ❯ tests/shop.wiring.test.ts:555:23
+ Test Files  2 failed (2)
+      Tests  6 failed | 6 passed (12)
+   Duration  36.31s (transform 2.16s, setup 0ms, import 3.25s, tests 32.72s, environment 0ms)
+exit 1

@@ -1,0 +1,117 @@
+ ❯  unit  tests/shop.wiring.test.ts (5 tests | 2 failed) 31123ms
+     × places shopSystem in SYSTEM_ORDER before talk and buys & uses all 18 items live 9502ms
+     ✓ returns alwaysComeBack items cleanly while keeping hand and pot intact  3502ms
+     ✓ wires salBald() and donnieMustacheWhole() live into Talk conditions  3424ms
+     ✓ runs the kit/13-SHOP.md §7 gauntlet and measures Addendum 001 §9 event-to-line waits  13473ms
+     × routes purchases and Sal fines through game.ts:1112 spend, updates men temper via men scenes (CONTRACT.md:18), and emits music.tape 1219ms
+ ✓  unit  tests/shop.engine-integration.test.ts (4 tests) 47644ms
+     ✓ completes a 2-night full-engine playthrough across all 3 tabs, audits spatial audio bounds & active effects, and matches bit-exact determinism  46800ms
+     ✓ enforces non-pot bankroll gating mid-hand so pot dollars can never subsidize a shop purchase  816ms
+ ✓  unit  tests/shop.economy-stress.test.ts (12 tests) 154740ms
+     ✓ the live session, night 1 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 1 night played  19522ms
+     ✓ the live session, night 2 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 2 nights played  17545ms
+     ✓ the live session, night 3 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 3 nights played  16834ms
+     ✓ preserves exact bankroll conservation, GPU hygiene, and nightOver input blocking across 3 nights & 24 hands in a persistent shopSystem  413ms
+     ✓ the first of the two runs, night 1 of 3: 7 or more hands  17987ms
+     ✓ the first of the two runs, night 2 of 3: 7 or more hands  16258ms
+     ✓ plays the first of two independent 3-night, 21+ hand runs of the same event stream  16453ms
+     ✓ the second of the two runs, night 1 of 3: the same night as the first run's, deeply equal  17324ms
+     ✓ the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal  15710ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  16536ms
+ ✓  unit  tests/shop.perf-and-churn.test.ts (7 tests) 11958ms
+     ✓ [film] 1,000-tick rapid tab/hover/detail/purchase/extinguisher/boombox/night-rollover churn leaks ZERO GPU resources and bounds draw calls & state  5155ms
+     ✓ [rough] 1,000-tick rapid tab/hover/detail/purchase/extinguisher/boombox/night-rollover churn leaks ZERO GPU resources and bounds draw calls & state  5265ms
+     ✓ handles rapid prop replacement, more things than the menu has (24), and rough <-> film live shopSystem rebuilds with zero GPU leaks  1260ms
+ ✓  unit  tests/table.fine.test.ts (2 tests) 7252ms
+     ✓ stepped by hand: rows, the aim, the take on the tick of the touch, and every way it comes to nothing  2058ms
+     ✓ a real fine: the shop's slap, the game's money_spent, Sal's own action; the felt is the game's count plus what is owed, and the game's count once his hand has it  5192ms
+ ✓  unit  tests/shop.takeoff.test.ts (27 tests) 5218ms
+     ✓ a ninth order that comes on the felt, the head seeing all eight: it waits 600 ticks unpaid; on the next tick the oldest thing on the table is named; no serve for 228 ticks; the thing is away at 196; on tick 228 the field is null and the reach begins, 
+     ✓ the missing room is the floor's whatever leaves the felt (B930, 2: point i, as restated in B1029, 3): a ninth order of a thing that stands by the floor alone (the boombox), where three orders lie, names nothing though the table says yes for every thin
+     ✓ the serve's gate: while a level-1 line is spoken or Sal deals on the tick the wait is 600, nothing is named; it is named on the first tick the gate is open, and once named a shut gate does not end it  523ms
+     ✓ an order of three things (the darts) behind an order with two take-offs (the dice) is served: its reach begins over 1800 ticks after its press, its own clock under 1800; five things are taken off by hand, the guard drops nothing, eight stand  331ms
+     ✓ B1029, 3 (a): the same two orders at the night of eight single things, three orders by the floor. With one thing off the felt the darts would still come by the floor, which is full; with three off they come on the felt. Three things are named for them
+     ✓ an order first in line for which no thing can be named still drops 1800 ticks after its press; the order pressed with it, behind it, drops 1800 ticks after that and not with it  499ms
+     ✓ a full room, no thing the table lets go, and dollars over the price: the guard takes the order off 1800 ticks after its press; its plate says ORDERED until then, TABLE'S FULL from that tick for 180 ticks, then BUY, and never NO MONEY; no buy.short is 
+ ✓  unit  tests/shop.vr-and-perf.test.ts (4 tests) 3662ms
+       ✓ [film] guarantees valid finite bounding boxes/spheres and zero false frustum culls across 120 VR yaw/pitch headings, 6 card poses, and all 18 active props  968ms
+       ✓ [rough] guarantees valid finite bounding boxes/spheres and zero false frustum culls across 120 VR yaw/pitch headings, 6 card poses, and all 18 active props  1290ms
+       ✓ [film] runs 1,000 steady-state ticks with active tab switches, hover/raycast, purchases, and all 18 props + prop states active with ZERO GPU allocations and constant mesh/child counts  826ms
+       ✓ [rough] runs 1,000 steady-state ticks with active tab switches, hover/raycast, purchases, and all 18 props + prop states active with ZERO GPU allocations and constant mesh/child counts  576ms
+ ✓  unit  tests/shop.call231.test.ts (11 tests) 2495ms
+     ✓ rule 1: Sal serves only once game confirms money_spent; refused spend or night over delivers nothing for free  2449ms
+ ✓  unit  tests/shop.resilience.test.ts (8 tests) 2089ms
+       ✓ handles 1,000 ticks of rapid tab switches, buy attempts, use triggers, and hover/raycast churn with 0 exceptions, 0 NaN matrices/coords, and exact recovery  795ms
+       ✓ handles 1,000 ticks of rapid tab switches, buy attempts, use triggers, and hover/raycast churn with 0 exceptions, 0 NaN matrices/coords, and exact recovery  753ms
+ ✓  unit  tests/shop.fuzz.test.ts (6 tests) 1935ms
+     ✓ survives 500 ticks of rapid tab/toggle/buy/VR+keyboard/hand/night fuzz with zero leaks and bit-exact determinism  590ms
+     ✓ handles high-throughput 500-tick multi-prop spawning across 3 night rollovers with zero duplicates, zero leaks, and bit-exact determinism  1271ms
+ ✓  unit  tests/shop.card-layout.test.ts (13 tests) 1399ms
+     ✓ the BUY plate says what the thing's order does (B907, 3; B930, 3): ORDERED, ORDERED x2, TABLE'S FULL in the words' builder's numbers, inside the plate, never struck, on all 18 pages and both canvas sizes; BUY as before with no plate  526ms
+ ✓  unit  tests/shop.syncworld-alloc.test.ts (4 tests) 1043ms
+ ✓  unit  tests/shop.vr-and-culling.test.ts (11 tests) 484ms
+ ✓  unit  tests/shop.disposal.test.ts (6 tests) 421ms
+ ✓  unit  tests/shop.flow3d.test.ts (3 tests) 230ms
+ ✓  unit  tests/shop.guard-salfree.test.ts (7 tests) 152ms
+ ✓  unit  tests/shop.edge-cases.test.ts (8 tests) 225ms
+ ✓  unit  tests/men.salacts.test.ts (5 tests) 12472ms
+     ✓ each thing done begins one answer of both hands to his head, played whole; the line comes later and starts nothing  4494ms
+     ✓ C9.03: one lean in, without breaking a payment or holding the ante  2558ms
+     ✓ H1.04: one lean back, without breaking a payment or holding the ante  1128ms
+     ✓ the grab begins one answer: his head goes back from the player with the cigar in his teeth on every tick; the line comes later and starts nothing  998ms
+     ✓ each fine the game charges is taken once by his own hand out of the player's pile: one charge, one take, one sound, one line; no second take and no performance of the act's  3291ms
+ ✓  unit  tests/men.storycash.test.ts (13 tests) 1686ms
+     ✓ C10.05 lands on the table target and can be sought, rough  603ms
+     ✓ C10.05 lands on the table target and can be sought, film  908ms
+ ✓  unit  tests/men.salfine.test.ts (3 tests) 6439ms
+     ✓ rough: he begins one take when he is free, his palm is on the stack on the tick it changes hands, it rides his hand to his pile, and he is seated again  3485ms
+     ✓ film: he begins one take when he is free, his palm is on the stack on the tick it changes hands, it rides his hand to his pile, and he is seated again  2920ms
+ ✓  unit  tests/shop.finewallet.test.ts (11 tests) 2051ms
+     ✓ INTERRUPTED BEFORE THE GAME COUNTS IT: the player leaves on the step the spend comes to the game: no fine is counted, none is said, no row, and the wallet is the view on every tick  402ms
+     ✓ INTERRUPTED AFTER THE GAME COUNTED IT: the player leaves on the next step: the fine is counted once and stays counted, no second is asked, none is said without the take, and the wallet is the view on every tick  329ms
+ ✓  unit  tests/shop.tablewait.test.ts (4 tests) 8887ms
+     ✓ NO PAIR WAITS: of the 289 ordered pairs of listed orders (the lists leave 126 with no place by the table's own answer), every second has its serve begun and is paid for within 60 ticks of its press, or is told TABLE'S FULL within 60 ticks and pays not
+ ❯  unit  tests/shop.nightend.test.ts (7 tests | 4 failed) 1359ms
+     × the row as it was measured on the page: the buy at tick 200, the price taken, the leave at 260 in the reach; at the page's last tick 200 dollars on the shop's card, no row in bought, no serve, and one giving back of $10; nothing comes after 596ms
+     × the thing handed over before the leave: the price stays taken and the row stays in bought 250ms
+     ✓ an order still waiting with no money taken is dropped, as before: nothing is taken and nothing is given back 226ms
+     × the leave while the thing slides: the price is given back and the thing the table made is sent away on that tick 169ms
+     ✓ the engine alone, the night's end given by the gate: a paid order in the reach is given back once and its stacks are the player's again; a second order not yet paid is dropped with nothing given 3ms
+     × a new night begun in the same world after a giving back: on the tick it begins the list is empty and the card reads the game's count alone, with no stacks of the night before 106ms
+     ✓ the engine alone: an order paid for and held "waiting" is given back at the night's end as one in the reach is, and no reach begins for it after the night 7ms
+ ✓  unit  tests/shop.props-integration.test.ts (2 tests) 450ms
+     ✓ verifies film vs rough parity (identical slot placement, world bounds, bounded draw calls) and zero unintended emissive materials at ?lamp=0  391ms
+ ✓  unit  tests/shop.waitcomes.test.ts (1 test) 76ms
+ ✓  unit  tests/shop.interaction3d.test.ts (2 tests) 104ms
+ ✓  unit  tests/shop.navigation.test.ts (3 tests) 68ms
+ ✓  unit  tests/sound.finetaken.test.ts (5 tests) 6545ms
+     ✓ in the gag temper.sal.3: money.handle plays where the table says a stack was taken, and nowhere else  1450ms
+     ✓ one physical receipt and one money.handle per fine or price, on its tick and at its place  2332ms
+     ✓ (5) a first fine, a second and five more in one night (night.later, seed 1987, Sal slapped nine times): each fine spent is one take row and one play of money.handle on it  2081ms
+ ✓  unit  tests/shop.buying.test.ts (6 tests) 61ms
+ ✓  unit  tests/shop.type.test.ts (6 tests) 66ms
+ ✓  unit  tests/shop.still.test.ts (3 tests) 47ms
+ ✓  unit  tests/shop.comeback.test.ts (4 tests) 65ms
+ ✓  unit  tests/shop.temper.test.ts (5 tests) 20ms
+ ✓  unit  tests/shop.laststep.test.ts (15 tests) 16ms
+ ✓  unit  tests/men.salserveanswer.test.ts (2 tests) 3009ms
+     ✓ in the gag temper.sal.3 the fine is said, and he begins "take the money" on the puppet step his answer to the thing is over; the stack's mark is on that action  939ms
+     ✓ a thing done to him while he serves starts nothing: his action stays "serve" with the actionSince it had, and the night after the serve has his answer to the same thing  2068ms
+ ✓  unit  tests/shop.menu.test.ts (7 tests) 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { tick: 261, …(2) } ] to deeply equal [ { tick: 243, …(2) }, …(1) ]
+ ❯ tests/shop.nightend.test.ts:77:20
+AssertionError: expected [ { tick: 1, phase: 'none' } ] to deeply equal [ { tick: 1, phase: 'none' }, …(4) ]
+ ❯ tests/shop.nightend.test.ts:122:21
+AssertionError: expected [] to deeply equal [ { uid: 'bought.1', …(5) } ]
+ ❯ tests/shop.nightend.test.ts:166:26
+AssertionError: expected +0 to be 1 // Object.is equality
+ ❯ tests/shop.nightend.test.ts:197:44
+AssertionError: expected true to be false // Object.is equality
+ ❯ tests/shop.wiring.test.ts:168:50
+AssertionError: expected false to be true // Object.is equality
+ ❯ tests/shop.wiring.test.ts:555:23
+ Test Files  2 failed | 34 passed (36)
+      Tests  6 failed | 236 passed (242)
+   Duration  343.90s (transform 4.13s, setup 0ms, import 22.15s, tests 315.50s, environment 3ms)
+exit 1
