@@ -1524,6 +1524,16 @@ const drawCornerBadge = (
   ctx.restore();
 };
 
+/**
+ * The card's one pen, asked for the same way every time. The browser keeps the first asking's choice for the canvas's
+ * whole life, so every asking goes through here. It is asked to draw in memory ("willReadFrequently"): drawn on the
+ * graphics card, the same strokes came out differently on a canvas's first drawing than on any later one (measured, the
+ * rule under the grid: 120 pixels of the frame, two levels), so a frame's picture depended on which frames the page had
+ * drawn before it; and one reading of the canvas moved it to memory for good (1,460 pixels, up to 14 levels).
+ */
+export const houseCardPen = (canvas: HTMLCanvasElement): CanvasRenderingContext2D | null =>
+  (canvas.getContext?.("2d", { willReadFrequently: true }) as CanvasRenderingContext2D | null | undefined) ?? null;
+
 /** Renders the live house card UI onto a 2D canvas from HouseCardState + non-pot dollars. */
 export const renderHouseCardCanvas = (
   canvas: HTMLCanvasElement,
@@ -1534,7 +1544,7 @@ export const renderHouseCardCanvas = (
 ): void => {
   const w = canvas.width;
   const h = canvas.height;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = houseCardPen(canvas)!;
   const ownedCounts = renderCtx?.ownedCounts;
   const ownedLook = { border: OWNED_LOOK.border, borderPx: Math.max(1, Math.round((w * OWNED_LOOK.borderPxAt1024) / 1024)), ink: OWNED_LOOK.ink };
 
@@ -2305,7 +2315,7 @@ export const buildShopScene = (
       const again = document.createElement("canvas");
       again.width = canvas.width;
       again.height = canvas.height;
-      const ctx = again.getContext("2d")!;
+      const ctx = houseCardPen(again)!;
       const words: Array<{ how: "fill" | "stroke"; text: string; x: number; y: number; font: string; align: string; baseline: string; lineWidth: number; most: number | null; moved: boolean; edges: number[] }> = [];
       const keep = (how: "fill" | "stroke") => {
         const real = (how === "fill" ? ctx.fillText : ctx.strokeText).bind(ctx);
@@ -2691,7 +2701,7 @@ export const buildShopScene = (
       // The card's first draw waits for its two faces (src/shop/type.ts): until they are in, nothing is drawn and
       // no key is kept, so the first tick after them draws the card.
       if (key !== lastKey && shopFacesIn()) {
-        if (canvas && canvas.getContext?.("2d")) {
+        if (canvas && houseCardPen(canvas)) {
           renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts, plate });
           lastCardDraw = { state: { ...state }, dollars, ownedCounts: { ...ownedCounts }, plate };
           if (tex) tex.needsUpdate = true;
