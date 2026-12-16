@@ -9,13 +9,13 @@ import { mouseHands } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { getHouseCardLayout } from "../src/shop/card";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../src/shop/touch";
-import { moneyOf, stacksWorth } from "../src/scenes/table/money";
+import { isPastLineOf, moneyOf, potOf, stacksWorth } from "../src/scenes/table/money";
 import { drawnOnMove } from "../src/scenes/table/onmove";
 import { oweOf, stepOwed, takeNowOf } from "../src/scenes/table/owed";
 import { makeThing } from "../src/scenes/table/things";
 import { stepPaths } from "../src/scenes/table/cards";
 
-const leave = (delay: number, full = false) => {
+const leave = (delay: number | "refused", full = false, afterRefusal?: number) => {
   const { systems } = makeSystems({ playerByHands: true });
   const engine = createEngine({ seed: 5, mode: "live", systems, autoplay: false });
   const w = engine.world;
@@ -25,6 +25,8 @@ const leave = (delay: number, full = false) => {
   const drift: number[] = [];
   const paid = new Set<string>();
   const lastPrice: number[] = [];
+  const refused: string[] = [];
+  let kept = false;
   let offered = false;
   let reached = false, left = -1;
   const step = (n: number, until?: () => boolean) => {
@@ -35,6 +37,8 @@ const leave = (delay: number, full = false) => {
       for (const e of w.game.happenings) {
         if (e.kind === "money_spent") spends.push(e.tick);
         if (e.kind === "keys_offered") offered = true;
+        if (e.kind === "keys_kept") kept = true;
+        if (e.kind === "move_refused") refused.push(e.tried + ":" + e.reason);
         if (e.kind === "player_left") { left = w.tick; refunds.push(e.givenBack ?? 0); }
         if (e.kind === "night_ended") ended.push(e.givenBack ?? 0);
       }
@@ -123,13 +127,46 @@ const leave = (delay: number, full = false) => {
     expect(offered).toBe(true);
     expect(w.game.view!.seats.You.dollars).toBe(0);
   } else step(55);
-  step(delay);
-  key("KeyW", 60);
-  key("KeyH", 90);
-  expect(w.ui.helpOpen).toBe(true);
-  mouse.push(w.tick, { type: "key", code: "KeyL", down: true });
-  step(350, () => !!w.game.view?.nightOver);
-  mouse.push(w.tick, { type: "key", code: "KeyL", down: false });
+  let refusedStack: string | undefined;
+  if (delay === "refused") {
+    // The nine taps exhausted the bank, but four physical stacks are still
+    // waiting for the last delivery. Try to ante one during the keys offer.
+    expect(w.game.pending?.what).toBe("stake_keys");
+    const pot = () => potOf(w.things).map(t => t.id);
+    const initial = pot();
+    const cash = moneyOf(w.things, "You").filter(t => t.kind === "stack" && t.where === "table")
+      .sort((a, b) => b.p[1] - a.p[1] || b.p[0] - a.p[0])[0]!;
+    move(cash.p);
+    button(true);
+    step(80);
+    expect([w.hands.left.holds, w.hands.right.holds]).toContain(cash.id);
+    move([0, config.seat.tableHeightM, 0.09]);
+    step(23);
+    button(false);
+    step(300, () => refused.length > 0);
+    expect(refused).toEqual(["push_stacks:not_now"]);
+    expect(isPastLineOf("You", [cash.p[0], cash.p[2]])).toBe(true);
+    step(200, () => cash.asleep && !isPastLineOf("You", [cash.p[0], cash.p[2]]));
+    expect([cash.asleep, cash.owner, cash.where, cash.heldBy, isPastLineOf("You", [cash.p[0], cash.p[2]])])
+      .toEqual([true, "You", "table", null, false]);
+    expect(w.shop.held.map(o => o.uid)).toEqual(["bought.9"]);
+    expect(pot()).toEqual(initial);
+    refusedStack = cash.id;
+    if (afterRefusal === undefined) {
+      step(2700);
+      expect(kept).toBe(true);
+    }
+  }
+  const exitDelay = delay === "refused" ? afterRefusal : delay;
+  if (exitDelay !== undefined) {
+    step(exitDelay);
+    key("KeyW", 60);
+    key("KeyH", 90);
+    expect(w.ui.helpOpen).toBe(true);
+    mouse.push(w.tick, { type: "key", code: "KeyL", down: true });
+    step(350, () => !!w.game.view?.nightOver);
+    mouse.push(w.tick, { type: "key", code: "KeyL", down: false });
+  }
   step(5000);
   const bought = w.shop.bought.map(o => o.uid);
   const pile = moneyOf(w.things, "You").reduce((s, t) => s + stacksWorth(t), 0);
@@ -138,6 +175,14 @@ const leave = (delay: number, full = false) => {
   expect(w.shop.held).toEqual([]);
   expect(w.shop.orders).toEqual([]);
   expect(w.shop.serve).toBeNull();
+  if (refusedStack !== undefined) {
+    expect(refused).toEqual(["push_stacks:not_now"]);
+    expect(w.things.owed ?? []).toEqual([]);
+    const wasRefunded = refunds[0] === 40;
+    expect(paid.has(refusedStack)).toBe(!wasRefunded);
+    const inPile = moneyOf(w.things, "You").filter(t => t.id === refusedStack && t.where === "table");
+    expect(inPile).toHaveLength(wasRefunded ? 1 : 0);
+  }
   return { left, reached, spends, takes, refunds, ended, pile, bought, firstDrift: drift[0], bank: w.game.view!.seats.You.dollars,
     paid: paid.size, lastPrice };
 };
@@ -152,6 +197,24 @@ describe("the dealer collects only the prices still charged at goodbye", () => {
   it("if delivered just before leaving, the second lighter is still collected", () => {
     expect(leave(320)).toMatchObject({ reached: true, refunds: [0], ended: [0], bank: 180,
       bought: ["bought.1", "bought.2"], pile: 18, takes: [4244, 4948], spends: [3832, 4534] });
+  }, 120_000);
+
+  it("returns the refused ante for collection after delivery and keeps the keys on timeout", () => {
+    const result = leave("refused", true);
+    expect(result.spends).toHaveLength(9);
+    expect(result.bought).toHaveLength(9);
+    expect(result.lastPrice.reduce((sum, n) => sum + n, 0)).toBe(4);
+    expect(result).toMatchObject({ refunds: [], bank: 0, pile: 0, paid: 20, firstDrift: undefined });
+  }, 120_000);
+
+  it.each([110, 650])("follows the same refused stack through goodbye (delay %i after return)", delay => {
+    const result = leave("refused", true, delay);
+    const delivered = delay === 650;
+    const back = delivered ? 0 : 40;
+    expect(result.spends).toHaveLength(9);
+    expect(result.bought).toHaveLength(delivered ? 9 : 8);
+    expect(result).toMatchObject({ refunds: [back], ended: [back], bank: back, pile: back / 10,
+      paid: delivered ? 20 : 16, firstDrift: undefined, lastPrice: delivered ? [2, 2] : [] });
   }, 120_000);
 
   // With the ante still due the shop charges the last dollars BEFORE it
