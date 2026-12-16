@@ -24,7 +24,7 @@ import type { ManState, Thing, Vec3, World } from "../../core/world";
 import { hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
-export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "fine" | "purchase";
+export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "fine" | "purchase" | "roll_in" | "change_out";
 
 /** One move of one thing by a man's hand, as the table knows it on the tick the thing's way begins. */
 export interface HandMove {
@@ -553,13 +553,24 @@ export const TAKE_ACTIONS: readonly string[] = ["take the money"];
  * pot_ended, 148 to 1,169 ticks before the pieces go on pot_pushed: that is his puppet's, not the table's,
  * so until he plays it as the pot goes this changes nothing in that night.
  */
-const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]; own?: readonly string[] }>> = {
+/** The dealer's action for a roll of the player's that the game breaks (src/scenes/sal/puppet/respond.ts, roll_broken). */
+export const ROLL_ACTION = "break a roll";
+const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]; own?: readonly string[]; fresh?: true }>> = {
   gather: { name: "gather the cards", his: ["gather the cards"] },
   pot: { name: "pull in the pot", his: ["pull in the pot", "gather the cards", "push the pot"], own: ["push the pot"] },
   // Money the game took from the player that his hand takes out of the player's pile (owed.ts; B8259): the
   // stamp is written on the tick of his touch, inside the action, so it is written at once and by its own name.
   fine: { name: "take the money", his: TAKE_ACTIONS, own: TAKE_ACTIONS },
   purchase: { name: "take the money", his: TAKE_ACTIONS, own: TAKE_ACTIONS },
+  // THE DEALER BREAKS THE PLAYER'S ROLL (the lead's B8694, Dec 16, 2026: "own the new actual roll-break failure
+  // and its timing stamps on the table side"; agreed with the men's builder, 8:00 AM MT). The roll that goes to
+  // his hand ("roll_in") and each stack of its change that comes out of it ("change_out", the pot's one and the
+  // piles' ones alike: money.ts, breakRoll) are written by the action's own name, and only to an action of his
+  // that began with the break (`fresh`): one he was still in from an earlier roll is not this roll's.
+  // MEASURED before, tests/table.awardride BYHANDS=1 SEED=5 on d558d5e7bf: the roll and its five stacks had no
+  // stamp; 6 of 6 went with no bone of his hand within 60 mm (the roll 127 mm at the least, the stacks 144 to 162).
+  roll_in: { name: ROLL_ACTION, his: [ROLL_ACTION], fresh: true },
+  change_out: { name: ROLL_ACTION, his: [ROLL_ACTION], fresh: true },
 };
 
 /**
@@ -654,7 +665,7 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
         // The move's own action, whatever he does. He is doing it (whenever it began): its variant and its
         // start are written at once. He is not: the stamp waits `waitTicks` for him to begin it, and then is
         // written with no hand at it (`mvAlone`): no giver is asked, and the thing goes alone.
-        const doing = named.his.includes(man.action);
+        const doing = named.his.includes(man.action) && (named.fresh !== true || man.actionSince >= first - 1);
         if (!doing && tick - first < waitTicks) continue;
         t.data.mvAction = doing && named.own?.includes(man.action) ? man.action : named.name;
         t.data.mvVariant = doing ? man.variant : 0;

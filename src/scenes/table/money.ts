@@ -5,7 +5,7 @@
 // bet, the pot to the winner) goes along a computed path, as a dealt card does.
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingsSlice } from "../../core/world";
-import type { SeatName } from "../../game/events";
+import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { LINE, RESERVE, REST_CLEAR_M, SEATS, TABLE, moneySpots, pileSpots, type Flat } from "./layout";
@@ -27,6 +27,13 @@ export const dollarsWorth = (t: Thing): number => stacksWorth(t) * game.stackVal
 /** Where a piece of money is in the game: in a seat's "pile", in the "pot", or "gone" (a roll that was broken). */
 export type MoneySpot = "pile" | "pot" | "gone";
 export const moneySpotOf = (t: Thing): MoneySpot => t.data.spot as MoneySpot;
+/**
+ * A roll the game has broken, from that tick until it is out of the world: no money of anyone's and no hand's to
+ * take (the lead's B8733, Dec 16, 2026: "a surrendered roll cannot be picked up from the moment it is committed
+ * through removal"). MEASURED before, tests/table.rollbreak case 6, the table's own input of a hand closing on it:
+ * it was held on 60 of 120 ticks and never went away, a roll worth nothing left in the world.
+ */
+export const isBrokenRoll = (t: Readonly<Thing> | undefined | null): boolean => !!t && t.kind === "roll" && t.data?.spot === "gone";
 export const moneyOf = (things: ThingsSlice, seat: SeatName): Thing[] => things.list.filter((t) => isMoney(t) && t.owner === seat && moneySpotOf(t) === "pile");
 export const potOf = (things: ThingsSlice): Thing[] => things.list.filter((t) => isMoney(t) && moneySpotOf(t) === "pot");
 export const worthOf = (list: readonly Thing[]): number => list.reduce((sum, t) => sum + stacksWorth(t), 0);
@@ -239,15 +246,48 @@ export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName,
 
 /** A roll is broken into stacks: the roll goes to the dealer's hand and out of the game, the stacks come from it. */
 export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers): Thing[] => {
-  const roll = moneyOf(things, seat).find((t) => t.kind === "roll");
+  const rolls = moneyOf(things, seat).filter((t) => t.kind === "roll");
+  // WHICH ROLL OF THE PLAYER'S (the game says only that one is broken): one that lies past his line (the one he
+  // pushed) before one that lies at his place, and either before one in his hand or on a way (the lead's B8259:
+  // "don't steal held cash"); with none that lies, the first, as before. Before: the first made, wherever it was.
+  const lies = (t: Thing): boolean => t.where === "table" && t.heldBy === null && t.data.path !== true;
+  const roll = seat === "You" ? (rolls.find((t) => lies(t) && isPastLineOf(seat, [t.p[0], t.p[2]])) ?? rolls.find(lies) ?? rolls[0]) : rolls[0];
   if (!roll) return [];
   const worth = stacksWorth(roll);
   roll.data.spot = "gone";
   const breaker: SeatName = seat === "You" ? (game.dealer as SeatName) : seat;
   const hold = holdPointOf(breaker);
-  startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away" });
-  return bringStacks(things, seat, breaker, worth, tick, clock);
+  // THE PLAYER'S ROLL IS BROKEN BY THE DEALER'S HAND (the lead's B8694, Dec 16, 2026). The roll and its change are
+  // the dealer's moves, written on them (handsteps.ts, "roll_in" and "change_out"): the roll lies where it lay
+  // until his hand is at it and is out of the game when that hand lets it go (rollways.ts); the stacks are not
+  // out until his hand brings them (`mvFromHand`). The game's tick, the counts and the owners are as before: the
+  // roll is no money of the player's from this tick, the stacks are his from this tick. With no hand's steps for
+  // them (no man built, an action of his that does not come) they go as before, the roll `ROLL_IN_WAIT` later.
+  // THE ROLL IN THE PLAYER'S HAND WHEN A PAYMENT OF HIS BREAKS IT (the lead's B8733, Dec 16, 2026: "remove only that
+  // roll's hold and start the transfer immediately at its last held transform, no wait, no duplicate and no grab
+  // from the other hand ... [do not] mask the lost contact as a reach"). It leaves his hand on this tick from where
+  // he held it and goes to the dealer's hold alone: it is not written as the dealer's hand's move, since no hand of
+  // his is at it there, and it does not wait for one. Its change is the dealer's as ever. MEASURED before,
+  // tests/table.rollbreak case 5: its way began 5 ticks later, the roll standing in the air where his hand had been.
+  const inHisHand = roll.heldBy !== null || roll.where === "hand";
+  const by = seat === "You" && breaker !== "You" ? (breaker as ManName) : null;
+  const rollBy = inHisHand ? null : by;
+  startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(rollBy ? { delayTicks: rollInWaitTicks(clock), by: { seat: rollBy, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
+  return bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
 };
+
+/**
+ * How long the world's way of a roll the dealer breaks waits before it begins, in ticks: one tick more than the
+ * stamp waits for his action (index.ts gives `stampMen` a puppet step), so the way has not begun when the stamp is
+ * written and rollways.ts can set it by his hand.
+ */
+export const rollInWaitTicks = (clock: ClockNumbers): number => Math.ceil(clock.tickHz / clock.puppetStepHz) + 1;
+
+/** The stamp of a stack of a roll's change that is not out of the dealer's hand yet, to be written again on a new way of it. */
+const changeByOf = (t: Readonly<Thing>): MoveBy | undefined =>
+  t.kind === "stack" && t.where === "man" && t.data.path === true && t.data.mvKind === "change_out" && typeof t.data.mvSeat === "string"
+    ? { seat: t.data.mvSeat as ManName, kind: "change_out", nth: Number(t.data.mvNth), of: Number(t.data.mvOf) }
+    : undefined;
 
 /**
  * A seat puts `stacks` in the pot (a man's ante, bet, call or raise): they go from the top of his piles to
@@ -302,6 +342,13 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
       if (ar !== br) return ar - br;
       if (ar === 0) return Number(b.data.pathT0) - Number(a.data.pathT0) || (a.id < b.id ? 1 : -1);
       if (ar === 1 && hand(a) !== hand(b)) return hand(a) - hand(b);
+      // Of a roll's change still in the dealer's hand (all at one point): the last made first. It is the top of
+      // the pillar he brings (the lower the `nth`, the lower it lies in the hand and in the player's pile), so the
+      // push takes from the top and the rest come to lie in the order they are held (the lead's B8313: "topmost
+      // first ... no pulling from underneath"). Before: the first made, the one that lands lowest.
+      const an = changeByOf(a)?.nth;
+      const bn = changeByOf(b)?.nth;
+      if (an !== undefined && bn !== undefined && an !== bn) return bn - an;
       return b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1);
     })
     .slice(0, stacks);
@@ -321,8 +368,16 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
     });
     return take;
   }
-  take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
+  // A stack of a roll's change that the push takes before the dealer's hand has brought it out (the player's bet out
+  // of a roll he pushed: the game takes one, the roll is broken for it) keeps the dealer's stamp on its way to the
+  // pot: it comes out of his hand with the others, and goes to the pot from there.
+  const change = by ? [] : take.filter((t) => changeByOf(t));
+  take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : changeByOf(t)));
   if (by) stampTop(take);
+  else if (change.length > 0) {
+    const first = change[0]!.data.mvFirst;
+    stampTop(things.list.filter((t) => t && t.kind === "stack" && t.data.mvKind === "change_out" && t.data.mvFirst === first));
+  }
   return take;
 };
 

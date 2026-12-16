@@ -30,6 +30,8 @@ export interface Rect {
 }
 export interface PlacerInput {
   view: SeatView;
+  /** Visible wrist guide, projected from its four corners in this view. */
+  guide?: Rect | null;
   /** The head of the man who is speaking. */
   speaker: Box;
   /** Every face that must stay clear: the three men's (the speaker's among them). */
@@ -111,7 +113,7 @@ export const turn = (v: Vec3, q: Quat): Vec3 => {
 };
 const back = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];
 /** The rotation whose x, y and z axes are these three unit vectors. */
-const quatOfAxes = (x: Vec3, y: Vec3, z: Vec3): Quat => {
+export const quatOfAxes = (x: Vec3, y: Vec3, z: Vec3): Quat => {
   const m00 = x[0], m10 = x[1], m20 = x[2];
   const m01 = y[0], m11 = y[1], m21 = y[2];
   const m02 = z[0], m12 = z[1], m22 = z[2];
@@ -294,6 +296,7 @@ const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: n
 };
 
 interface ProjectedInput {
+  guide?: Rect | null;
   faces: Rect[];
   facesBB: Rect | null;
   cardsHandObstacles: Rect[];
@@ -376,6 +379,7 @@ const projectInput = (input: PlacerInput): ProjectedInput => {
   return {
     faces,
     facesBB: unionRects(faces),
+    guide: input.guide,
     cardsHandObstacles,
     cardsHandBB: unionRects(cardsHandObstacles),
     reachObstacles,
@@ -558,6 +562,7 @@ const clearOfProjectedFast = (
   checkLegacyCards = true,
 ): boolean => {
   if (!inside(rect, edge, margin)) return false;
+  if (proj.guide && overlaps(rect, proj.guide, margin)) return false;
   if (proj.speaker && overlaps(rect, proj.speaker, off)) return false;
   if (checkLegacyCards && proj.cards && overlaps(rect, proj.cards, cardOff)) return false;
   if (proj.facesBB && overlaps(rect, proj.facesBB, off)) {
@@ -1336,6 +1341,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       const cardsHandOver = sumOver(r, area, proj.cardsHandObstacles);
       const reachOver = sumOver(r, area, proj.reachObstacles);
       const takenOver = over(r, area, proj.taken);
+      const guideOver = proj.guide ? shared(r, proj.guide) / area : 0;
       let cost =
         (outside > 1e-6 ? 5000 : 0) +
         outside * t.forced.outside * 100 +
@@ -1351,6 +1357,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         cardsNear * t.forced.cards +
         (cardsHandOver > 0 ? 250 : 0) +
         cardsHandOver * 200 +
+        (guideOver > 0 ? 220 + 150 * guideOver : 0) +
         (reachOver > 0 ? 180 : 0) +
         reachOver * 120 +
         (takenOver > 0 ? 800 : 0) +

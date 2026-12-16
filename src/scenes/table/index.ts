@@ -42,6 +42,7 @@ import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { endTopUpWaysWithAction } from "./topupways";
+import { endRollWaysWithHand } from "./rollways";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -423,6 +424,8 @@ export const system: System = {
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
     // The stacks of a top up lie by the end of the action he brings them with (topupways.ts).
     endTopUpWaysWithAction(things.list, safeTick);
+    // A roll the dealer breaks is in the world until his hand lets it go (rollways.ts; B8694).
+    endRollWaysWithHand(things.list, safeTick);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {

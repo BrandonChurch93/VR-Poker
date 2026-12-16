@@ -275,6 +275,18 @@ export const STRIKE = { upM: 0.09, upS: 0.15, downTicks: 8, overM: 0.001, backS:
 export const FLAME = { behindM: 0.12, mostM: 0.14, clearM: 0.01, roundDeg: [0, 30, 60, 90, 120, -30, -60], dropM: [0, 0.04] } as const;
 /** The things that are struck on the rail by T. */
 export const STRUCK_KINDS: readonly string[] = ["quarters"];
+/**
+ * THE DICE ROLLED OUT ON THE FELT BY T (kit/02-SUBJECT.md, "Rolls the dice", C7; the lead's B8726: the real mouse on
+ * the small things). The table calls a die thrown, and says its rest (the talk's dice.roll and dice.seven), only
+ * when a hand lets it go in the air faster than its DICE.throwSpeed with no place named (src/scenes/table/dice.ts,
+ * dieLetGo). MEASURED before this, mouse and keys only: the button's up over the felt laid both dice at a place
+ * (no rest said, the faces as they lay) and T tipped the hand with the dice still in it. So: a die carried, the
+ * pointer on no man, T: the hand draws back toward its shoulder by the stroke's own length and goes forward again
+ * at `speed`, letting go where it was carried; the dice fly and roll by the table's own rule. The whole line lies
+ * nearer the shoulder than the carry. The pointer on a man, T tips as before (the button's up throws at him).
+ */
+export const ROLL_OUT = { speed: 1.0 } as const;
+export const ROLLED_KINDS: readonly string[] = ["die"];
 export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter", "glass"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
@@ -2008,6 +2020,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     ]);
     return true;
   };
+  /** The dice rolled out (ROLL_OUT): true where the hand has begun the roll. */
+  const rolledOut = (world: Readonly<World>, side: HandSide, h: Hand): boolean => {
+    if (h.mode !== "carry" || h.line.length > 0 || h.stroke || h.sendTo) return false;
+    const shape = held(world, h);
+    if (!shape || !ROLLED_KINDS.includes(shape.kind) || manPointed(world) !== null) return false;
+    const S = shoulderNow(side, c);
+    const flatFar = Math.hypot(h.p[0] - S[0], h.p[2] - S[2]);
+    const way = ((STROKE.ticks + 1) * ROLL_OUT.speed) / hz;
+    if (!(flatFar > way + 0.1) || dist(h.p, S) > ARM_FULL_M) return false;
+    const u: Vec3 = [(h.p[0] - S[0]) / flatFar, 0, (h.p[2] - S[2]) / flatFar];
+    const back: HandPose = { p: tidy3(sub(h.p, scale(u, way))), q: h.q, pinch: h.pinch, curl: h.curl };
+    h.mode = "reach";
+    play(h, [{ to: back, ticks: Math.max(ticks(0.2), reachTicks(h.p, back.p)), ease: "both" }, { ticks: ticks(0.05), throws: tidy3(scale(u, ROLL_OUT.speed / hz)) }]);
+    return true;
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
@@ -2365,6 +2392,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           if (h.mode === "carry" && TURNS[h.turn] === "down") h.squeeze = true;
         } else if (h.holds !== null && struckOnRail(world, side, h)) {
           // the roll of quarters over the rail: brought down on it (STRIKE), not tipped
+        } else if (h.holds !== null && rolledOut(world, side, h)) {
+          // the dice over the felt, the pointer on no man: rolled out (ROLL_OUT), not tipped
         } else if (h.holds !== null && worked(aimedHeld)?.tips === false) {
           // a thing the shop works by the finger (WORKED_KINDS): the finger closes on it and it is not tipped
           if (h.mode === "carry") h.squeeze = true;
