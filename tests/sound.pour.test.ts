@@ -43,14 +43,30 @@ const pourNight = (kind: string, steps: number, leanAt: (t: number) => number) =
   const { night, world, thing } = nightHolding(kind);
   const from = world().sound.events.length;
   const spills: number[] = [];
+  const ran: number[] = [];
   for (let t = 0; t < steps; t++) {
     carry(world().things, thing.id, "right", { p: AT, q: lean(leanAt(t)) });
     const tick = world().tick;
     night.engine.step(1);
-    if (world().things.happened.some((r) => r.what === "spill" && r.id === thing.id)) spills.push(tick);
+    const spilt = world().things.happened.some((r) => r.what === "spill" && r.id === thing.id);
+    if (spilt) spills.push(tick);
+    // The bottle pours on a tick its level fell (the "spill" row) or drink left its mouth (the table's data.pourTick).
+    if (spilt || thing.data.pourTick === tick) ran.push(tick);
   }
-  return { thing, spills, rows: mine(world().sound.events, from), world: world() };
+  return { thing, spills, ran, rows: mine(world().sound.events, from), world: world() };
 };
+/** The goes of a pour: its ticks, parted wherever more than POUR.holdSeconds passed with none. */
+const goesOf = (ran: readonly number[]): [number, number][] => {
+  const goes: [number, number][] = [];
+  for (const t of ran) {
+    const last = goes[goes.length - 1];
+    if (last && t - last[1] <= HOLD_TICKS) last[1] = t;
+    else goes.push([t, t]);
+  }
+  return goes;
+};
+/** What the sound is asked to write for those goes. */
+const askedOf = (goes: readonly [number, number][]): string[] => goes.flatMap(([a, b]) => [`${a} play pour.stream`, `${b + HOLD_TICKS} stop pour.stream`, `${b + HOLD_TICKS} play pour.end`]);
 
 describe("the four are on the list, have left the plan and wait with what a loose thing plays", () => {
   it("each has its pieces, no entry of the plan, a place on the loader's list of loose things and none ahead of the lines", () => {
@@ -63,20 +79,29 @@ describe("the four are on the list, have left the plan and wait with what a loos
       expect(PLAYED_AHEAD, id).not.toContain(id);
     }
     expect(SOUND.get("pour.stream")?.loop).toBe(true);
-    // What the table has no row for stays planned: no glass is filled or run over, no air goes back into the bottle.
-    for (const id of ["pour.short", "pour.glug", "pour.overflow"]) expect(plan.entries.some((e) => e.id === id), id).toBe(true);
+    // What the table has no row for stays planned: a short pour. Until the table said the pour as an action with a
+    // thing (src/scenes/table/pour.ts; Dec 15, 2026) pour.glug and pour.overflow stood here too: they are played now
+    // (stepActivities; tests/sound.activity.test.ts).
+    expect(plan.entries.some((e) => e.id === "pour.short")).toBe(true);
+    for (const id of ["pour.glug", "pour.overflow"]) expect(plan.entries.some((e) => e.id === id), id).toBe(false);
   });
 });
 
 describe("the bottle poured from the player's hand", () => {
-  it.each(POURING_KINDS.map((k) => [k]))("the %s tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last, and the pour's end on that tick", (kind) => {
+  it.each(POURING_KINDS.map((k) => [k]))("the %s tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick", (kind) => {
     // Upright for a second, over to 2.4 rad in 4 s, held there, and back.
-    const { thing, spills, rows } = pourNight(kind, 600, (t) => (t < 60 ? 0 : t < 300 ? ((t - 60) / 240) * 2.4 : t < 420 ? 2.4 : Math.max(0, 2.4 - ((t - 420) / 60) * 2.4)));
+    const { thing, spills, ran, rows } = pourNight(kind, 900, (t) => (t < 60 ? 0 : t < 300 ? ((t - 60) / 240) * 2.4 : t < 420 ? 2.4 : Math.max(0, 2.4 - ((t - 420) / 60) * 2.4)));
     expect(spills.length).toBeGreaterThan(5);
     // The table's rows come on ticks running: the bottle loses on each tick what it leans past.
     expect(spills.at(-1)! - spills[0]!).toBe(spills.length - 1);
-    const stop = spills.at(-1)! + HOLD_TICKS;
-    expect(said(rows)).toEqual([`${spills[0]} play pour.stream`, `${stop} stop pour.stream`, `${stop} play pour.end`]);
+    // What left the level runs out of the mouth at the mouth's flow (src/scenes/table/pour.ts, since Dec 15, 2026):
+    // on ticks running, from the first "spill" row, for longer than the level falls. Until then the stream was held
+    // to the "spill" rows alone and stopped while drink still ran.
+    expect(ran[0]).toBe(spills[0]);
+    expect(ran.at(-1)! - ran[0]!).toBe(ran.length - 1);
+    expect(ran.length).toBeGreaterThan(spills.length);
+    const stop = ran.at(-1)! + HOLD_TICKS;
+    expect(said(rows)).toEqual([`${ran[0]} play pour.stream`, `${stop} stop pour.stream`, `${stop} play pour.end`]);
     const [stream, stopRow, end] = rows as [SoundEvent, SoundEvent, SoundEvent];
     expect(stream.loop).toBe(true);
     expect(stream.key).toBe(POUR_KEY);
@@ -90,27 +115,32 @@ describe("the bottle poured from the player's hand", () => {
       expect(row.gain).toBeLessThanOrEqual(1);
       expect(row.take).toBeLessThan(rankedOf(row.id).length);
     }
-    console.log(`MEASURED, ${kind}: ${spills.length} "spill" rows on ticks ${spills[0]} to ${spills.at(-1)} (${(spills.length / hz).toFixed(2)} s); the stream ${stop - spills[0]!} ticks (${((stop - spills[0]!) / hz).toFixed(2)} s), gain ${stream.gain.toFixed(3)}; pour.end on tick ${stop}, gain ${end.gain.toFixed(3)}`);
+    console.log(`MEASURED, ${kind}: ${spills.length} "spill" rows on ticks ${spills[0]} to ${spills.at(-1)} (${(spills.length / hz).toFixed(2)} s); drink left the mouth on ${ran.length} ticks, to ${ran.at(-1)}; the stream ${stop - spills[0]!} ticks (${((stop - spills[0]!) / hz).toFixed(2)} s), gain ${stream.gain.toFixed(3)}; pour.end on tick ${stop}, gain ${end.gain.toFixed(3)}`);
   }, 120000);
 
-  it("a wrist that stops for less than POUR.holdSeconds is one pour; one that stops for longer is two, each with its stop row and its end", () => {
-    // Over to 1.45 rad (some of it out), still for `still` steps, then on to 2.4 rad.
+  it("drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end", () => {
+    // Over to 1.45 rad (some of it out), still for `still` steps, then on to 2.4 rad. What left the level in the first
+    // go runs out of the mouth for some 2.5 s after the wrist is still (MEASURED: to step 270), so the wrist is held
+    // still till just after that, or well after it.
     const twoGoes = (still: number) => (t: number) => (t < 120 ? (t / 120) * 1.45 : t < 120 + still ? 1.45 : Math.min(2.4, 1.45 + ((t - 120 - still) / 120) * 0.95));
-    const short = pourNight("whiskey_bottle", 400, twoGoes(HOLD_TICKS - 5));
-    const gapsShort = short.spills.slice(1).map((t, i) => t - short.spills[i]!).filter((g) => g > 1);
+    const short = pourNight("whiskey_bottle", 700, twoGoes(160));
+    const gapsShort = short.ran.slice(1).map((t, i) => t - short.ran[i]!).filter((g) => g > 1);
     expect(gapsShort.length).toBe(1);
     expect(gapsShort[0]!).toBeLessThan(HOLD_TICKS);
-    expect(said(short.rows)).toEqual([`${short.spills[0]} play pour.stream`, `${short.spills.at(-1)! + HOLD_TICKS} stop pour.stream`, `${short.spills.at(-1)! + HOLD_TICKS} play pour.end`]);
+    expect(said(short.rows)).toEqual([`${short.ran[0]} play pour.stream`, `${short.ran.at(-1)! + HOLD_TICKS} stop pour.stream`, `${short.ran.at(-1)! + HOLD_TICKS} play pour.end`]);
 
-    const long = pourNight("whiskey_bottle", 400, twoGoes(HOLD_TICKS + 30));
-    const second = long.spills.findIndex((t, i) => i > 0 && t - long.spills[i - 1]! > 1);
+    const long = pourNight("whiskey_bottle", 700, twoGoes(200));
+    const second = long.ran.findIndex((t, i) => i > 0 && t - long.ran[i - 1]! > 1);
     expect(second).toBeGreaterThan(0);
-    const firstStop = long.spills[second - 1]! + HOLD_TICKS;
-    const lastStop = long.spills.at(-1)! + HOLD_TICKS;
+    expect(long.ran[second]! - long.ran[second - 1]!).toBeGreaterThan(HOLD_TICKS);
+    const firstStop = long.ran[second - 1]! + HOLD_TICKS;
+    const lastStop = long.ran.at(-1)! + HOLD_TICKS;
     expect(said(long.rows)).toEqual([
-      `${long.spills[0]} play pour.stream`, `${firstStop} stop pour.stream`, `${firstStop} play pour.end`,
-      `${long.spills[second]} play pour.stream`, `${lastStop} stop pour.stream`, `${lastStop} play pour.end`,
+      `${long.ran[0]} play pour.stream`, `${firstStop} stop pour.stream`, `${firstStop} play pour.end`,
+      `${long.ran[second]} play pour.stream`, `${lastStop} stop pour.stream`, `${lastStop} play pour.end`,
     ]);
+    console.log(`MEASURED, still 160 steps: drink ran ${JSON.stringify(goesOf(short.ran))}, a gap of ${gapsShort[0]} ticks inside it; still 200 steps: ${JSON.stringify(goesOf(long.ran))}`);
+    expect(said(long.rows)).toEqual(askedOf(goesOf(long.ran)));
   }, 120000);
 
   it("only a bottle in a hand of the player pours: a glass in his hand, and a bottle no hand holds, do not", () => {
@@ -122,6 +152,16 @@ describe("the bottle poured from the player's hand", () => {
     expect(pouringNow(worldOf(thing("whiskey_bottle", null)))).toBeNull();
     expect(pouringNow(worldOf(thing("whiskey_bottle", "Sal")))).toBeNull();
     expect(pouringNow({ tick: 5 } as unknown as World)).toBeNull();
+    // Drink leaving the mouth with no "spill" row on the tick (the table's data.pourTick): the bottle pours; not on
+    // another tick, not a glass, and not a bottle at his mouth (data.sipTick: he drinks it, and no row is of drinking).
+    const running = (kind: string, data: Record<string, number>) => ({ tick: 5, things: { list: [{ id: kind, kind, heldBy: "right", where: "hand", p: [0, 1, 0], data: { fill: 0.2, ...data } }], happened: [] } }) as unknown as World;
+    expect(pouringNow(running("whiskey_bottle", { pourTick: 5 }))?.id).toBe("whiskey_bottle");
+    expect(pouringNow(running("beer_bottle", { pourTick: 5 }))?.id).toBe("beer_bottle");
+    expect(pouringNow(running("whiskey_bottle", { pourTick: 4 }))).toBeNull();
+    expect(pouringNow(running("glass", { pourTick: 5 }))).toBeNull();
+    expect(pouringNow(running("whiskey_bottle", { pourTick: 5, sipTick: 5 }))).toBeNull();
+    const drunk = worldOf({ ...thing("whiskey_bottle", "right"), data: { fill: 0.2, sipTick: 5 } });
+    expect(pouringNow(drunk)).toBeNull();
     // The bottle held upright the whole time: the table says no "spill", and nothing sounds.
     const upright = pourNight("whiskey_bottle", 200, () => 0);
     expect(upright.spills).toEqual([]);

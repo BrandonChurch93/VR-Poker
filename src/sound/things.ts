@@ -319,7 +319,16 @@ export const POUR = { holdSeconds: 0.25, fadeSeconds: 0.05 } as const;
 /** The tick and the source of the last "spill" row of a bottle in a hand, by the log the stream is written in. */
 const pouredLast = new WeakMap<object, { tick: number; source: string }>();
 
-/** The bottle in a hand of the player that lost drink on this tick (the table's "spill" row), or null. Pure. */
+/** Is the bottle at the player's mouth on this tick (the table's `data.sipTick`: what leaves it is drunk, not poured)? */
+const drunkNow = (t: Thing, tick: number): boolean => t.data?.sipTick === tick;
+
+/**
+ * The bottle in a hand of the player that pours on this tick, or null. Pure. Two things of the table say it: a
+ * "spill" row (the bottle's level fell: it was leant further), and `data.pourTick` of the bottle (drink left its
+ * mouth on this tick: src/scenes/table/pour.ts, since Dec 15, 2026; at a lean held still the level falls once and
+ * the drink runs on for seconds, MEASURED 15 ticks of stream over a pour of 480). A bottle he drinks from is not
+ * pouring: the list has no row of drinking.
+ */
 export const pouringNow = (world: Readonly<World>): Thing | null => {
   const rows = world.things?.happened;
   const list = world.things?.list;
@@ -328,7 +337,11 @@ export const pouringNow = (world: Readonly<World>): Thing | null => {
     const row = rows[i];
     if (!row || row.what !== "spill" || typeof row.id !== "string") continue;
     const t = thingOf(list, row.id);
-    if (t && POURING_KINDS.includes(t.kind) && held(t)) return t;
+    if (t && POURING_KINDS.includes(t.kind) && held(t) && !drunkNow(t, world.tick)) return t;
+  }
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i]!;
+    if (t.data?.pourTick === world.tick && POURING_KINDS.includes(t.kind) && held(t) && !drunkNow(t, world.tick)) return t;
   }
   return null;
 };
@@ -337,8 +350,8 @@ export const pouringNow = (world: Readonly<World>): Thing | null => {
  * Called once a tick by the sound system, after the things have stepped. "While the player holds the bottle
  * tipped": the stream's loop from the first tick the table says a bottle in his hand lost drink until
  * POUR.holdSeconds after the last such tick; then the stop row, and "the pour stops" (pour.end) from the same
- * bottle. The table fills no glass and runs none over: pour.short, pour.glug and pour.overflow have no row of the
- * table to sound on and stay in the plan.
+ * bottle. The air going back into the bottle and a glass run over are the table's actions (pour.glug,
+ * pour.overflow: stepActivities below); pour.short has no cue of the table and stays in the plan.
  */
 export const stepPour = (world: World, ctx: Ctx): void => {
   const log = world.sound.events;
