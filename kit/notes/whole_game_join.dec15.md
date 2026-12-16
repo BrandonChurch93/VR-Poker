@@ -377,3 +377,8 @@
 - B5.01 MEASURED seed 1: Sal is in a sip (right hold at [103,1073,-451]) when the over-push comes; wrists bar is 60 mm per tick.
 - Men offer a1d1becd3d00 (agent/men-sal-take) HELD: touches man.ts 1c stage and headdrawn; my B5.01 hunk must sit beside it.
 - Shop offer 6a0409df HELD.
+
+## 1:53 AM Dec 16: B5.01 built in the check copy, not committed yet
+- MEASURED (seed 1, rough, by hands): Sal's right hold stands 24.2 mm from the top stack of the extra he slides back (236 mm before); tests/men.salslideback 4 rows pass in the check copy.
+- MEASURED: with the slide laid as a serve's plan his glass (left side of the picture) sat up to 230 mm lower than the parent has it; the slide now has its own plan laid last, glass within about 60 mm of the parent's path. Still being measured.
+- STATED: next the neighbours' runs, then the port to the stage and a patch on the lead's tip. A real headset is UNKNOWN.
