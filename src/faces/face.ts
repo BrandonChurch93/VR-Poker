@@ -4,6 +4,7 @@
 // The order of who owns what is kit/14-FACES.md, section 6, last point, and CONTRACT section 6.
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
+import { faceActAdds } from "./acts";
 import { lineAt, lineMood } from "./line";
 import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
@@ -169,6 +170,10 @@ export const faceAt = (input: FaceInput): Face => {
   const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
   const { adds, headYaw, headPitch, laughSoundActive, laughWeight: addsLaughWeight } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
   const laughWeight = Math.max(addsLaughWeight, beatFloorJaw > 0 ? 1 : 0);
+  // A face-only act of a row with no recording (src/faces/acts.ts): its file's shapes above the mouth, added to
+  // the live face. A row on his face, playing or easing out, and a laugh's sound own the face: then none.
+  const act = !laughSoundActive && line.state === "none" ? faceActAdds(world, man, tick, c) : null;
+  if (act) for (const name in act.values) adds[name] = (adds[name] ?? 0) + act.values[name]!;
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
   const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;
@@ -314,6 +319,7 @@ export const faceAt = (input: FaceInput): Face => {
     line: { id: line.id, state: line.state, frame: line.frame, closed: line.closed, silent: line.file?.silent ?? false, mood: lineMood(line) },
     layers: { mouth: line.values && line.ease < 1 ? "line" : "live", lids: lineLook ? "line-look" : "live", ease: line.ease },
     ...(laughWeight > 0 ? { laughWeight } : {}),
+    ...(act ? { act: { id: act.id, frame: act.frame } } : {}),
   };
 };
 

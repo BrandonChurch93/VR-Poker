@@ -184,4 +184,6 @@ export interface Face {
   layers: { mouth: "line" | "live"; lids: "live" | "line-look"; ease: number };
   /** 0 to 1: active laugh weight alone (sound laugh hold, wordless laugh hold, or speaking-row laugh envelope; 0 at rest/smile/speech). */
   laughWeight?: number;
+  /** The face-only act of a row with no recording he is on, and the frame of its file shown (src/faces/acts.ts). Left out with none. */
+  act?: { id: string; frame: number };
 }
