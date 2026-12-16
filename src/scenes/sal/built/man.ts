@@ -146,6 +146,28 @@ export const BREATH_M = SAL.idle.breathM;
 export const STEP_BREATH_RIDE_M = 0.001;
 const NO_WAY: readonly MoneyOnWay[] = [];
 
+/** Past this tick his face is asked for a tick counted from the last whole multiple of it (`drawAt`), and his ticks with it. */
+export const MAX_FACE_TICK = 360_000;
+/**
+ * His state with every tick the face reads moved back by `shift` (the rollover of `drawAt`): his action, his look,
+ * his line, his last hit and the earlier hits kept with it (`startledBefore`, the lead's B8611 and B8618). With
+ * no shift it is the same object; a state with no list gets none.
+ */
+export const shiftManTicks = (m: FaceWorld["men"]["Sal"], shift: number): FaceWorld["men"]["Sal"] =>
+  shift === 0
+    ? m
+    : {
+        ...m,
+        actionSince: m.actionSince - shift,
+        actionUntil: m.actionUntil - shift,
+        lookSince: m.lookSince - shift,
+        lookUntil: m.lookUntil - shift,
+        lineSince: m.lineSince - shift,
+        lineUntil: m.lineUntil - shift,
+        startledAt: m.startledAt == null ? m.startledAt : m.startledAt - shift,
+        ...(m.startledBefore ? { startledBefore: m.startledBefore.map((t) => t - shift) } : {}),
+      };
+
 /**
  * The top of the money standing in his stacks' place on the table (stacks, the roll, bills), metres up in the
  * room; 0 with none. His right hand is lifted clear of it (`liftBlendClearance`). Read from the world's things on
@@ -1426,21 +1448,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     };
   };
 
-  const MAX_FACE_TICK = 360_000;
-  const shiftManTicks = (m: FaceWorld["men"]["Sal"], shift: number): FaceWorld["men"]["Sal"] =>
-    shift === 0
-      ? m
-      : {
-          ...m,
-          actionSince: m.actionSince - shift,
-          actionUntil: m.actionUntil - shift,
-          lookSince: m.lookSince - shift,
-          lookUntil: m.lookUntil - shift,
-          lineSince: m.lineSince - shift,
-          lineUntil: m.lineUntil - shift,
-          startledAt: m.startledAt == null ? m.startledAt : m.startledAt - shift,
-          ...(m.startledBefore ? { startledBefore: m.startledBefore.map((t) => t - shift) } : {}),
-        };
   // The clips a laugh of his plays: the puppet's laughs and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
   const LAUGH_CLIPS = "sal.action.laugh.";
   const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `sal.act.${line}.1`));
