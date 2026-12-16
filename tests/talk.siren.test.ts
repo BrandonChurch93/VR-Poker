@@ -15,10 +15,21 @@
 //
 // Thirteen whole nights, 15 to 20 s each.
 import { createHash } from "node:crypto";
-import { describe, expect, test } from "vitest";
-import { startNight } from "../src/capture/worldtake";
+import { describe, expect, test, vi } from "vitest";
+// ONE RUN FOR EACH NIGHT (the lead's B8999, Dec 16, 2026). `sirenNight` returns no happening of the game and chains
+// the whole slices itself. So that the rows below can read the very night `sirenNight` steps, and not step it a
+// second time, `startNight` is wrapped in this file alone (vi.mock, as tests/men.facereads.test.ts wraps `faceAt`):
+// the night it returns is the real one, and while `tap.onNight` is set the night is handed to it first. Nothing
+// under src/ is changed and nothing the night does is.
+const tap = vi.hoisted(() => ({ onNight: null as null | ((night: StartedNight) => void) }));
+vi.mock("../src/capture/worldtake", async (orig) => {
+  const m = await orig<typeof import("../src/capture/worldtake")>();
+  return { ...m, startNight: (...a: Parameters<typeof m.startNight>) => { const night = m.startNight(...a); tap.onNight?.(night); return night; } };
+});
+import { startNight, type StartedNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { World } from "../src/core/world";
+import type { SpokenLine, World } from "../src/core/world";
+import type { Card, GameEvent, SeatName } from "../src/game/events";
 import { MOMENT } from "../src/talk/data";
 import { SIREN_MOMENT, SIREN_SOUND, TUNING } from "../src/talk/tuning";
 import { SIREN_LINES, sirenNight, sirenSpanOfTheList, wordsOfSirens, type SirenNight } from "../src/capture/testing/sirens";
@@ -50,6 +61,22 @@ const LONG = 600_000;
 // Dec 16, 2026 (B8421). MEASURED after world.game.nightLeaving was added (13a990805, B8354/B8356).
 // JSON.stringify(world.game) now includes nightLeaving: false, moving the chained sha256 hashes only;
 // every lastTick (67201 / 96626 / 114227), line count, and siren schedule is unchanged.
+// Dec 16, 2026 (B8977, B8999). THE HASHES OF STANDING, GAME_ALONE AND STREET_ON ARE KEPT AS THEY WERE WRITTEN, AND
+// ARE READ AS THEY WERE WRITTEN. They failed from the commit that wrote them (60f96dceac) on, with these received:
+//                game and talk       game alone          street on
+//   seed 2       8735fd16ec69dbdb    635ec4250f56cd47    d81929f841960968
+//   seed 3       50f05ff75baade54    5bfc00b17424f90e    c32e2f5c3a12429e
+//   seed 1987    433f98fcb1d486d5    7bb0a5242cd3fa5c    5b7eaf1f74f2a7bf
+// MEASURED on 60f96dceac, 55793101da, 397e6eef5c and d2fb45fba1, the same on all four; every last tick, line count
+// and siren row passed on all four. The cause is not the one the note above gives: world.game has no key
+// nightLeaving on these trees. It is two keys the slices gained after the hashes were read: nextNudgeTick in
+// world.game (63b4fb439c) and setOffTick on a spoken line in world.talk (60f96dceac itself). Written without
+// nextNudgeTick (`gameAsPinned` below), world.game chains to GAME_ALONE on every seed. Written without both
+// (`talkAsPinned` too), the two slices chain to STANDING and to STREET_ON on every seed; without the first alone
+// they do not. No card, move, line or tick moved. So the rows below chain the slices as pinned and set them
+// beside these hashes; what the night holds today is held by the pairs and by NO_SIREN below.
+// THE NEXT KEY ADDED TO world.game OR world.talk WILL MOVE THESE CHAINS AGAIN. That is a key, not a moved night:
+// NO_SIREN and the pairs tell the two apart.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "f9c60e916d371b9e", lastTick: 67201 },
   1987: { chain: "408dc65ceefaf0f4", lastTick: 114227 },
@@ -112,11 +139,239 @@ const SCHEDULES: Record<string, number[]> = {
   [HARD]: Array.from({ length: 90 }, (_, i) => (30 + 24 * i) * hz),
 };
 const span = sirenSpanOfTheList();
-const nights = new Map<string, SirenNight>();
-const nightOf = (schedule: string, seed: number): SirenNight => {
-  const key = `${schedule}|${seed}`;
-  if (!nights.has(key)) nights.set(key, sirenNight(seed, SCHEDULES[schedule], span, false));
-  return nights.get(key) as SirenNight;
+
+/**
+ * world.game written as it was when the chains of STANDING, GAME_ALONE and STREET_ON were read: without the key
+ * nextNudgeTick. Every other key, in its place.
+ */
+const gameAsPinned = (world: World): string => {
+  const then: Record<string, unknown> = { ...world.game };
+  delete then.nextNudgeTick;
+  return JSON.stringify(then);
+};
+/**
+ * world.talk written as it was then: without the key setOffTick of a spoken line, in the three lists that hold
+ * spoken lines and nowhere else. Every other key, in its place. The slice itself is copied, never changed.
+ */
+const talkAsPinned = (world: World): string => {
+  const then = (lines: readonly SpokenLine[]): unknown[] => lines.map((line) => {
+    const copy: Record<string, unknown> = { ...line };
+    delete copy.setOffTick;
+    return copy;
+  });
+  return JSON.stringify({ ...world.talk, started: then(world.talk.started), speaking: then(world.talk.speaking), coming: then(world.talk.coming) });
+};
+
+// ----- the table's play, written from named fields alone (B8977) -----
+const ORDER: readonly SeatName[] = ["Donnie", "You", "Vince", "Sal"];
+const bySeat = (r: Readonly<Partial<Record<SeatName, number>>>): string => ORDER.filter((s) => r[s] !== undefined).map((s) => `${s}:${r[s]}`).join(",");
+const cardsOf = (cards: readonly Card[]): string => cards.map((c) => `${c.rank}${c.suit}`).join(",");
+type Of<K extends GameEvent["kind"]> = Extract<GameEvent, { kind: K }>;
+/**
+ * What the table plays and every seat can see: the antes, the seats dealt to, the moves, the cards swapped, the
+ * hands shown, the pots and who took them, the money after each hand, and how the night ends. One row for each
+ * such happening, from the fields named here and no others. Not here: the game's marks of its own steps
+ * (ante_called, turn_started and the like), the reasons in words, the lines (they are read apart), and any kind
+ * that is not named: a new kind is not read until it is named here.
+ */
+const PLAY: { readonly [K in GameEvent["kind"]]?: (e: Of<K>) => string } = {
+  night_started: (e) => `night ${e.nightNumber} $${e.startDollars}`,
+  hand_started: (e) => `${e.phase}${e.keysHand ? " keys" : ""} carried ${e.carriedStacks}`,
+  ante_paid: (e) => `${e.seat} ${e.stacks}${e.allIn ? " all in" : ""}`,
+  deal_done: (e) => e.seatsDealt.join(","),
+  roll_broken: (e) => `rolls left ${e.rollsLeft} loose ${e.looseStacks}`,
+  man_tops_up: (e) => `${e.man} $${e.dollars}`,
+  betting_round_skipped: (e) => `${e.round} ${e.why}`,
+  move: (e) => `${e.seat} ${e.round} ${e.move} ${e.stacks}${e.allIn ? " all in" : ""}`,
+  move_refused: (e) => `${e.tried} ${e.reason}`,
+  player_all_in: (e) => `${e.by} ${e.amountStacks}`,
+  stacks_returned: (e) => `${e.seat} ${e.stacks}`,
+  cards_swapped: (e) => `${e.seat} ${e.count}`,
+  hand_shown: (e) => `${e.seat} ${e.handKind} ${cardsOf(e.cards)}`,
+  pot_ended: (e) => `${e.endedBy}${e.keysHand ? " keys" : ""} pot ${e.potStacks} to ${e.winners.join(",")} shares ${bySeat(e.shares)}`,
+  player_showed_after_win: (e) => e.handKind,
+  hand_ended: (e) => bySeat(e.dollarsAfter),
+  out_of_money: () => "",
+  keys_offered: () => "",
+  keys_staked: () => "",
+  keys_matched: (e) => `${e.man} ${e.stacks}`,
+  keys_hand_tied: () => "",
+  keys_won: (e) => `${e.stacks}`,
+  keys_lost: () => "",
+  keys_kept: () => "",
+  player_left: (e) => `$${e.dollars}${e.midHand ? " mid hand" : ""}`,
+  night_ended: (e) => `${e.reason} hands ${e.handsPlayed} $${e.playerDollars}`,
+};
+/** The row of one happening, or null when its kind is not of the table's play. */
+const playRow = (e: GameEvent): string | null => {
+  const write = PLAY[e.kind] as ((e: GameEvent) => string) | undefined;
+  return write ? `hand ${e.hand} ${e.kind} ${write(e)}`.trimEnd() : null;
+};
+/** One line as said: its start tick, its id and who says it. No other field of the line is read. */
+const saidRow = (line: { lineId: string; speaker: string; startTick: number }): string => `${line.startTick} ${line.lineId} ${line.speaker}`;
+const sha16 = (rows: readonly string[]): string => createHash("sha256").update(rows.join("\n")).digest("hex").slice(0, 16);
+const withTicks = (rows: readonly string[], ticks: readonly number[]): string[] => rows.map((row, i) => `${ticks[i]} ${row}`);
+/** The rows that are before a tick, each with its tick in front. */
+const rowsBefore = (rows: readonly string[], ticks: readonly number[], tick: number): string[] => rows.flatMap((row, i) => (ticks[i] < tick ? [`${ticks[i]} ${row}`] : []));
+
+// ----- the two keys the hashes above are read without, read for themselves (the lead's B9011) -----
+/**
+ * What the tap reads of world.game.nextNudgeTick and of the setOffTick of a spoken line on every step of a night.
+ * The rules are checked on the step itself; a rule that a step broke is written to `wrong` in words.
+ *   nextNudgeTick  is written on every step. A tick is named only while the table waits on the player, and it is
+ *                  still to come. While the wait stands it moves only on the step a nudge falls due. Each
+ *                  nudge_due falls on the very tick that was named the step before, which is the wait's first
+ *                  tick plus the nudge's own seconds. A named tick that comes while the wait stands has a nudge.
+ *   setOffTick     every line that starts carries one: a whole tick, not before the night and not after the
+ *                  line's start. A line carries the same one in every list of world.talk it is seen in.
+ */
+interface Fields {
+  wrong: string[];
+  /** world.game.nextNudgeTick before the night's first step, and after its last. */
+  first: number | null | undefined;
+  last: number | null | undefined;
+  /** How many steps named a tick. */
+  named: number;
+  /** Each nudge_due: its tick, the tick its wait began on, what it is about, which one and its seconds. */
+  nudges: { tick: number; waitingSince: number; about: string; which: number; seconds: number }[];
+  /** Each wait on the player that named a tick as it began: what was waited for, and the tick named less the wait's first tick. */
+  fresh: { what: string; ticks: number }[];
+  /** Each line as it started. */
+  started: { lineId: string; momentId: string | null; startTick: number; setOffTick: number | undefined }[];
+}
+/** Reads one step of a night into `fields`. `before`: the tick named and the wait's number as the last step left them. */
+const readFields = (world: World, fields: Fields, before: { named: number | null | undefined; step: number }, seen: Map<string, number | undefined>): void => {
+  const game = world.game;
+  // The tick this step was: the happenings of the step carry it.
+  const tick = world.tick - 1;
+  const now = game.nextNudgeTick;
+  const sameWait = game.stepNumber === before.step;
+  const wrong = (what: string) => { if (fields.wrong.length < 20) fields.wrong.push(`tick ${tick}: ${what}`); };
+  if (now === undefined) wrong("world.game.nextNudgeTick is not written");
+  if (typeof now === "number") {
+    fields.named++;
+    if (game.pending?.actor !== "You") wrong(`a nudge is named for tick ${now} while the table waits on ${game.pending?.actor ?? "no one"}`);
+    if (now <= tick) wrong(`the nudge named, tick ${now}, is not still to come`);
+    if (!sameWait) fields.fresh.push({ what: game.pending?.what ?? "", ticks: now - game.waitingSince });
+  }
+  let nudged = false;
+  for (const e of game.happenings) {
+    if (e.kind !== "nudge_due") continue;
+    nudged = true;
+    if (e.tick !== before.named) wrong(`nudge_due (${e.about}, ${e.which}) fell on tick ${e.tick}; the step before named ${before.named}`);
+    if (e.tick !== game.waitingSince + e.seconds * hz) wrong(`nudge_due (${e.about}, ${e.which}) fell on tick ${e.tick}; its wait began on ${game.waitingSince} and its seconds are ${e.seconds}`);
+    fields.nudges.push({ tick: e.tick, waitingSince: game.waitingSince, about: e.about, which: e.which, seconds: e.seconds });
+  }
+  if (sameWait && !nudged && now !== before.named) wrong(`the tick named moved from ${before.named} to ${now} inside one wait, with no nudge due`);
+  if (sameWait && !nudged && before.named === tick) wrong(`the tick named came, the wait stands, and no nudge fell due`);
+  before.named = now;
+  before.step = game.stepNumber;
+  for (const line of world.talk.started) {
+    fields.started.push({ lineId: line.lineId, momentId: line.momentId ?? null, startTick: line.startTick, setOffTick: line.setOffTick });
+    const at = line.setOffTick;
+    if (at === undefined || !Number.isInteger(at) || at < 0 || at > line.startTick) wrong(`${line.lineId} starts on tick ${line.startTick} with setOffTick ${at}`);
+  }
+  for (const list of [world.talk.started, world.talk.speaking, world.talk.coming]) {
+    for (const line of list) {
+      const key = `${line.lineId}|${line.startTick}`;
+      if (!seen.has(key)) seen.set(key, line.setOffTick);
+      else if (seen.get(key) !== line.setOffTick) wrong(`${line.lineId} of tick ${line.startTick} carried setOffTick ${seen.get(key)} and now carries ${line.setOffTick}`);
+    }
+  }
+};
+
+/** What the tap reads of a night while `sirenNight` steps it. */
+interface Tapped {
+  /** The chain of both slices as pinned (`gameAsPinned`, `talkAsPinned`), or null when it was not asked for. */
+  chainAsPinned: string | null;
+  hands: number;
+  /** Every happening of the game but the lines, whole, without its tick, in order: for pairs of one run alone. */
+  happened: string[];
+  happenedTick: number[];
+  /** The table's play (PLAY), and the tick of each row. */
+  play: string[];
+  playTick: number[];
+  /** The lines said (saidRow), in the order the game was told of them, and the start tick of each. */
+  said: string[];
+  saidTick: number[];
+  /** The two keys the hashes are read without (B9011). */
+  fields: Fields;
+}
+interface TappedNight {
+  night: SirenNight;
+  read: Tapped;
+}
+/** Runs `sirenNight` once and reads the same night through the tap. `whole`: chain the slices as pinned too. */
+const tapped = (seed: number, whole: boolean, run: () => SirenNight): TappedNight => {
+  const fields: Fields = { wrong: [], first: undefined, last: undefined, named: 0, nudges: [], fresh: [], started: [] };
+  const read: Tapped = { chainAsPinned: null, hands: 0, happened: [], happenedTick: [], play: [], playTick: [], said: [], saidTick: [], fields };
+  let chain = createHash("sha256").update(String(seed)).digest("hex");
+  tap.onNight = (started) => {
+    const world = started.engine.world as World;
+    const step = started.engine.step;
+    fields.first = world.game.nextNudgeTick;
+    const before = { named: world.game.nextNudgeTick, step: world.game.stepNumber };
+    const seen = new Map<string, number | undefined>();
+    started.engine.step = (ticks?: number) => {
+      const stepped = step(ticks);
+      readFields(world, fields, before, seen);
+      fields.last = world.game.nextNudgeTick;
+      if (whole) chain = createHash("sha256").update(chain).update(gameAsPinned(world)).update(talkAsPinned(world)).digest("hex");
+      for (const e of world.game.happenings) {
+        if (e.kind === "line_said") {
+          // The line's own start tick; a line told with none is read on the tick the game was told of it.
+          const startTick = e.line.startTick ?? e.tick;
+          read.said.push(saidRow({ lineId: e.line.lineId, speaker: e.line.speaker, startTick }));
+          read.saidTick.push(startTick);
+          continue;
+        }
+        if (e.kind === "hand_started") read.hands++;
+        const { tick, ...rest } = e;
+        read.happened.push(JSON.stringify(rest));
+        read.happenedTick.push(tick);
+        const row = playRow(e);
+        if (row !== null) {
+          read.play.push(row);
+          read.playTick.push(tick);
+        }
+      }
+      return stepped;
+    };
+  };
+  try {
+    const night = run();
+    if (whole) read.chainAsPinned = chain;
+    return { night, read };
+  } finally {
+    tap.onNight = null;
+  }
+};
+const tappedNights = new Map<string, TappedNight>();
+const tappedOf = (key: string, seed: number, whole: boolean, run: () => SirenNight): TappedNight => {
+  if (!tappedNights.has(key)) tappedNights.set(key, tapped(seed, whole, run));
+  return tappedNights.get(key) as TappedNight;
+};
+/** The night with no siren due and the street off, stepped once for every row that reads it. */
+const standingOf = (seed: number): TappedNight => tappedOf(`standing|${seed}`, seed, true, () => sirenNight(seed, [], span, false));
+/** The night as the game plays it, the room's own street on, stepped once. */
+const streetOnOf = (seed: number): TappedNight => tappedOf(`street on|${seed}`, seed, true, () => sirenNight(seed, [], span));
+const scheduleOf = (schedule: string, seed: number): TappedNight => tappedOf(`${schedule}|${seed}`, seed, false, () => sirenNight(seed, SCHEDULES[schedule], span, false));
+const nightOf = (schedule: string, seed: number): SirenNight => scheduleOf(schedule, seed).night;
+
+/**
+ * THE NIGHTS WITH NO SIREN, PINNED BY NAMED FIELDS ALONE (B8977, B8999; Dec 16, 2026). `lastTick` is STANDING's.
+ * `play`: how many rows of the table's play (PLAY) and the sha256 of them without ticks; it moves only when a
+ * card, a move, a pot or the money moves. `clock`: the sha256 of the same rows with their ticks. `said`: how many
+ * lines and the sha256 of start tick, id and speaker. A key added to world.game, to a happening or to a spoken
+ * line moves none of them (the last row of this file). `clock` and `said` MOVE WITH ANY ENGINE MEND that moves a
+ * line, a wait or a draw of the seeded generator, as the last ticks do, and are then written anew here with the
+ * cause, by the lead's word.
+ * MEASURED on d2fb45fba1 and, the same, on 397e6eef5c.
+ */
+const NO_SIREN: Record<number, { lastTick: number; hands: number; play: [number, string]; clock: string; said: [number, string] }> = {
+  2: { lastTick: 67201, hands: 13, play: [301, "9acf0bb062e5fdf0"], clock: "854d7bd74a7a8d80", said: [385, "91367cade26d8f1f"] },
+  3: { lastTick: 96626, hands: 18, play: [434, "a7a764f8d60c2287"], clock: "bbf8d9a1d6d72977", said: [523, "04994ed95d462688"] },
+  1987: { lastTick: 114227, hands: 23, play: [524, "d7824da3a7f5e880"], clock: "609a2c099eaa9c28", said: [658, "90e29c2b104406a3"] },
 };
 const quietEnd = (n: SirenNight, i: number): number => n.sirens[i].quietEndTick ?? n.lastTick + 1;
 /** The siren whose quiet this tick is in, or -1. */
@@ -133,12 +388,18 @@ describe("the siren and the table: kit/addenda/014", () => {
 
   test("a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987", { timeout: LONG }, () => {
     for (const seed of SEEDS) {
-      const n = sirenNight(seed, [], span, false);
+      const { night: n, read } = standingOf(seed);
       expect(n.sirens.length).toBe(0);
       expect(n.played).toEqual([]);
       expect(n.moved).toEqual([]);
       expect.soft(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed].lastTick);
-      expect.soft(n.chain.slice(0, 16), `seed ${seed}, the chained hash`).toBe(STANDING[seed].chain);
+      // The hash as it was written, set beside the slices as they were written then (B8999): without nextNudgeTick and setOffTick.
+      expect.soft(read.chainAsPinned?.slice(0, 16), `seed ${seed}, the chained hash, the slices as pinned`).toBe(STANDING[seed].chain);
+      // What the night holds today, by named fields alone.
+      const named = { lastTick: n.lastTick, hands: read.hands, play: [read.play.length, sha16(read.play)], clock: sha16(withTicks(read.play, read.playTick)), said: [read.said.length, sha16(read.said)] };
+      expect.soft(named, `seed ${seed}, the night by named fields (clock and said move with any engine mend)`).toEqual(NO_SIREN[seed]);
+      expect(read.said.length, `seed ${seed}: the game was told of every line`).toBe(n.lines.length);
+      console.log(`MEASURED no siren due, seed ${seed}: chained sha256 of the slices as pinned ${read.chainAsPinned?.slice(0, 16)}…; by named fields ${JSON.stringify(named)}`);
       expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).length, `seed ${seed}: D1.m15 is never said without a siren`).toBe(0);
       console.log(`MEASURED no siren due, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading; D1.m15's lines said 0 times`);
     }
@@ -153,23 +414,32 @@ describe("the siren and the table: kit/addenda/014", () => {
       streetOff(world);
       let both = createHash("sha256").update(String(seed)).digest("hex");
       let game = both;
+      // The same two chains with the slices as pinned (B8999).
+      let bothAsPinned = both;
+      let gameAsPinnedChain = both;
       while (!world.game.over && world.tick < 400_000) {
         night.engine.step(1);
         const g = JSON.stringify(world.game);
-        both = createHash("sha256").update(both).update(g).update(JSON.stringify(world.talk)).digest("hex");
+        const then = gameAsPinned(world);
+        const talk = JSON.stringify(world.talk);
+        both = createHash("sha256").update(both).update(g).update(talk).digest("hex");
         game = createHash("sha256").update(game).update(g).digest("hex");
+        bothAsPinned = createHash("sha256").update(bothAsPinned).update(then).update(talkAsPinned(world)).digest("hex");
+        gameAsPinnedChain = createHash("sha256").update(gameAsPinnedChain).update(then).digest("hex");
       }
-      // It is the same night as the row above reads: the same last tick and the same chain of both.
+      // It is the same night as the row above reads: the same last tick and the same chain of both. The chain of
+      // the whole slices is set beside the one `sirenNight` read in the row above, in this same run (a pair, no pin).
       expect.soft(world.tick, `seed ${seed}, last tick`).toBe(STANDING[seed].lastTick);
-      expect.soft(both.slice(0, 16), `seed ${seed}, the chain of both, as the row above reads it`).toBe(STANDING[seed].chain);
-      expect.soft(game.slice(0, 16), `seed ${seed}, the chain of world.game alone`).toBe(GAME_ALONE[seed]);
-      console.log(`MEASURED no siren due, seed ${seed}: chained sha256 of world.game alone ${game.slice(0, 16)}…`);
+      expect.soft(both, `seed ${seed}, the chain of both, whole, as the row above reads it in this run`).toBe(standingOf(seed).night.chain);
+      expect.soft(bothAsPinned.slice(0, 16), `seed ${seed}, the chain of both, the slices as pinned`).toBe(STANDING[seed].chain);
+      expect.soft(gameAsPinnedChain.slice(0, 16), `seed ${seed}, the chain of world.game alone, as pinned`).toBe(GAME_ALONE[seed]);
+      console.log(`MEASURED no siren due, seed ${seed}: chained sha256 of world.game alone ${game.slice(0, 16)}… whole, ${gameAsPinnedChain.slice(0, 16)}… as pinned`);
     }
   });
 
   test("the nights as the game plays them, with the room's own street on and no siren given here: the pinned readings of seeds 2, 3 and 1987", { timeout: LONG }, () => {
     for (const seed of SEEDS) {
-      const n = sirenNight(seed, [], span);
+      const { night: n, read } = streetOnOf(seed);
       const sirens = n.sirens.map((s) => [s.dueTick, s.startTick, s.hand, s.saidTick !== null]);
       expect(n.sirens.length).toBeGreaterThan(0);
       expect(n.played, `seed ${seed}: one audible start on the very tick each quiet begins`).toEqual(n.sirens.map(s => s.startTick));
@@ -179,11 +449,12 @@ describe("the siren and the table: kit/addenda/014", () => {
         for (let t = s.startTick + STREET.moveEveryTicks; t < end; t += STREET.moveEveryTicks) pans.push(t);
       }
       expect(n.moved, `seed ${seed}: the pass keeps moving through the file's tail`).toEqual(pans);
-      expect.soft({ chain: n.chain.slice(0, 16), lastTick: n.lastTick, lines: n.lines.length, sirens }, `seed ${seed}, the street on (it moves with any engine mend)`).toEqual(STREET_ON[seed]);
+      // The chain as it was written, set beside the slices as they were written then (B8999): without nextNudgeTick and setOffTick.
+      expect.soft({ chain: read.chainAsPinned?.slice(0, 16), lastTick: n.lastTick, lines: n.lines.length, sirens }, `seed ${seed}, the street on, the slices as pinned (it moves with any engine mend)`).toEqual(STREET_ON[seed]);
       // The room's siren sets D1.m15 off in the middle of the night alone, and no line is being said where one starts.
       for (const s of n.sirens) expect(s.setOff, `seed ${seed}: the siren of hand ${s.hand} (${s.phase})`).toBe(s.phase === "middle");
       expect(n.saidAtStart, `seed ${seed}: lines being said on the tick a siren starts`).toEqual(n.sirens.map(() => []));
-      console.log(`MEASURED the street on, seed ${seed}: last tick ${STANDING[seed].lastTick} -> ${n.lastTick}, chained sha256 ${STANDING[seed].chain}… -> ${n.chain.slice(0, 16)}…, ${n.lines.length} lines`);
+      console.log(`MEASURED the street on, seed ${seed}: last tick ${STANDING[seed].lastTick} -> ${n.lastTick}, chained sha256 ${STANDING[seed].chain}… -> ${read.chainAsPinned?.slice(0, 16)}… (the slices as pinned; whole ${n.chain.slice(0, 16)}…), ${n.lines.length} lines`);
       for (const line of wordsOfSirens(n).slice(1)) console.log(`MEASURED ${line}`);
     }
   });
@@ -281,9 +552,108 @@ describe("the siren and the table: kit/addenda/014", () => {
   }
 
   test("with no sounding span from the sound, a siren that is due does not start, and nothing of D1.m15 is said", { timeout: LONG }, () => {
-    const n = sirenNight(2, SCHEDULES["two a night (minutes 7 and 14)"], null, false);
+    const { night: n, read } = tapped(2, true, () => sirenNight(2, SCHEDULES["two a night (minutes 7 and 14)"], null, false));
     expect(n.sirens.length).toBe(0);
     expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).length).toBe(0);
-    expect(n.chain.slice(0, 16), "the night is the standing one").toBe(STANDING[2].chain);
+    expect(read.chainAsPinned?.slice(0, 16), "the night is the standing one: the hash as written, the slices as pinned").toBe(STANDING[2].chain);
+    // A pair, no pin (B8977): the whole slices on every tick, beside the no-siren night's of this same run.
+    expect(n.chain, "the night is the standing one, whole, tick for tick").toBe(standingOf(2).night.chain);
+    expect(n.lastTick).toBe(standingOf(2).night.lastTick);
+  });
+
+  // PAIRS, WITH NO PIN (B8977, B8999). Each siren night is set beside the no-siren night of its seed, both stepped
+  // once in this run (the rows above read the same nights). A key added to a slice or to a happening is on both
+  // sides and moves nothing here; a siren that moved a card, a move or the money would.
+  for (const how of ["the street on", TWO_A_NIGHT, HARD]) {
+    test(`a pair, ${how}: the table's play is the no-siren night's, and up to the tick the first siren is due it is that night to the tick`, { timeout: LONG }, () => {
+      for (const seed of SEEDS) {
+        const standing = standingOf(seed).read;
+        const { night: n, read } = how === "the street on" ? streetOnOf(seed) : scheduleOf(how, seed);
+        expect(n.sirens.length, `seed ${seed} has a siren`).toBeGreaterThan(0);
+        // Unmoved play: every happening of the game but the lines, whole, in the same order, tick aside.
+        expect(read.happened.length, `seed ${seed}: as many happenings`).toBe(standing.happened.length);
+        const first = read.happened.findIndex((row, i) => row !== standing.happened[i]);
+        expect(first === -1 ? "the same" : `row ${first}: ${standing.happened[first]} became ${read.happened[first]}`, `seed ${seed}: the game's happenings, tick aside`).toBe("the same");
+        expect(read.play, `seed ${seed}: the table's play by named fields`).toEqual(standing.play);
+        expect(read.hands).toBe(standing.hands);
+        // Before the first siren is due nothing differs, ticks and lines too.
+        const firstDue = Math.min(...n.sirens.map((s) => s.dueTick));
+        expect(rowsBefore(read.happened, read.happenedTick, firstDue), `seed ${seed}: the happenings before tick ${firstDue}, with their ticks`).toEqual(rowsBefore(standing.happened, standing.happenedTick, firstDue));
+        expect(read.said.filter((_, i) => read.saidTick[i] < firstDue), `seed ${seed}: the lines that start before tick ${firstDue}`).toEqual(standing.said.filter((_, i) => standing.saidTick[i] < firstDue));
+        const moved = read.happenedTick.filter((t, i) => t !== standing.happenedTick[i]).length;
+        console.log(`MEASURED a pair, ${how}, seed ${seed}: ${n.sirens.length} siren(s), the first due at tick ${firstDue}; ${read.happened.length} happenings of the game the same in the same order, ${moved} of them on another tick; ${read.play.length} rows of table play the same; lines ${standing.said.length} -> ${read.said.length}; last tick ${standingOf(seed).night.lastTick} -> ${n.lastTick}`);
+      }
+    });
+  }
+
+  // THE TWO KEYS THE HASHES ARE READ WITHOUT, READ FOR THEMSELVES (the lead's B9011, Dec 16, 2026), on the twelve
+  // nights the rows above stepped, each stepped once. No pin: the rules of `Fields`, the game's own nudge
+  // seconds from config/showcase.json, the siren's own record, and the no-siren night of the same run.
+  const NIGHTS: [string, (seed: number) => TappedNight][] = [["no siren", standingOf], ["the street on", streetOnOf], [TWO_A_NIGHT, (seed) => scheduleOf(TWO_A_NIGHT, seed)], [HARD, (seed) => scheduleOf(HARD, seed)]];
+  const FIRST_NUDGE: Record<string, number> = { ante: config.game.anteNudgeSeconds[0], turn: config.game.turnNudgeSeconds[0], draw: config.game.turnNudgeSeconds[0], show: config.game.turnNudgeSeconds[0] };
+  /** A nudge as the table has it, its tick aside: what it is about, which one, its seconds, and how long the wait had stood. */
+  const nudgeRow = (n: Fields["nudges"][number]): string => `${n.about} ${n.which} ${n.seconds}s ${n.tick - n.waitingSince}`;
+
+  test("world.game.nextNudgeTick: no tick is named before the first step or after the last; a wait on the player names its first tick plus the first nudge seconds; every nudge_due falls on the tick named, a siren passing or not", { timeout: LONG }, () => {
+    for (const [how, of] of NIGHTS) {
+      for (const seed of SEEDS) {
+        const { night: n, read } = of(seed);
+        const f = read.fields;
+        expect(f.wrong, `${how}, seed ${seed}: the rules of the two keys, on every step`).toEqual([]);
+        expect(f.first, `${how}, seed ${seed}: before the first step`).toBeNull();
+        expect(f.last, `${how}, seed ${seed}: after the last step`).toBeNull();
+        // A fresh wait on the player: the tick named is the wait's first tick plus the first of the game's own nudge seconds.
+        expect(f.fresh.length, `${how}, seed ${seed}: waits on the player that named a tick`).toBeGreaterThan(0);
+        const off = f.fresh.filter((w) => w.ticks !== FIRST_NUDGE[w.what] * hz);
+        expect(off, `${how}, seed ${seed}: a fresh wait names its first tick plus the first nudge seconds`).toEqual([]);
+        // The nudges are the no-siren night's, in order, tick aside: a siren moves no deadline off its wait.
+        expect(f.nudges.map(nudgeRow), `${how}, seed ${seed}: the nudges, tick aside`).toEqual(standingOf(seed).read.fields.nudges.map(nudgeRow));
+        // The waits a quiet passed over: their nudges fell on the tick named all the same (the rules above).
+        const overAQuiet = f.nudges.filter((x) => n.sirens.some((s, i) => s.startTick <= x.tick && quietEnd(n, i) > x.waitingSince)).length;
+        console.log(`MEASURED nextNudgeTick, ${how}, seed ${seed}: ${f.named} steps named a tick; ${f.fresh.length} waits on the player named one as they began; ${f.nudges.length} nudges fell due, each on the tick named the step before and on its wait's first tick plus its seconds; ${overAQuiet} of them in a wait a siren's quiet passed over`);
+      }
+    }
+  });
+
+  test("setOffTick: every line that starts carries the tick it was set off on, never after its start; the night's first line carries tick 0; D1.m15's lines carry the siren's own start tick; before the first siren is due they are the no-siren night's", { timeout: LONG }, () => {
+    for (const [how, of] of NIGHTS) {
+      for (const seed of SEEDS) {
+        const { night: n, read } = of(seed);
+        const f = read.fields;
+        expect(f.wrong, `${how}, seed ${seed}: the rules of the two keys, on every step`).toEqual([]);
+        expect(f.started.length, `${how}, seed ${seed}: every line the night said was seen starting`).toBe(n.lines.length);
+        // A fresh start: the night's first line is of the moment the night opens with, set off on tick 0.
+        expect(f.started[0].setOffTick, `${how}, seed ${seed}: the night's first line (${f.started[0].lineId})`).toBe(0);
+        // The siren's own cue: each line of D1.m15 carries the start tick of its siren, and the first starts on the siren's saidTick.
+        const ofSiren = f.started.filter((l) => l.momentId === SIREN_MOMENT);
+        const said = n.sirens.filter((s) => s.saidTick !== null);
+        expect(ofSiren.map((l) => l.lineId), `${how}, seed ${seed}: D1.m15's lines`).toEqual(said.flatMap(() => SIREN_LINES));
+        said.forEach((s, i) => {
+          const lines = ofSiren.slice(i * SIREN_LINES.length, (i + 1) * SIREN_LINES.length);
+          expect(lines.map((l) => l.setOffTick), `${how}, seed ${seed}: the siren of tick ${s.startTick}, the tick its lines were set off on`).toEqual(lines.map(() => s.startTick));
+          expect(lines[0].startTick, `${how}, seed ${seed}: the siren of tick ${s.startTick}, its first line`).toBe(s.saidTick);
+        });
+        // Where the nights should agree: before the first siren is due, every line and the tick it was set off on.
+        const firstDue = n.sirens.length ? Math.min(...n.sirens.map((s) => s.dueTick)) : n.lastTick + 1;
+        const rows = (x: Fields) => x.started.filter((l) => l.startTick < firstDue).map((l) => `${l.startTick} ${l.lineId} set off ${l.setOffTick}`);
+        expect(rows(f), `${how}, seed ${seed}: the lines that start before tick ${firstDue}, with the tick each was set off on`).toEqual(rows(standingOf(seed).read.fields));
+        const waits = f.started.map((l) => l.startTick - (l.setOffTick ?? l.startTick));
+        const longest = f.started[waits.indexOf(Math.max(...waits))];
+        console.log(`MEASURED setOffTick, ${how}, seed ${seed}: ${f.started.length} lines started, each with its tick; ${waits.filter((w) => w === 0).length} on the very tick they were set off; the longest from set off to start ${(Math.max(...waits) / hz).toFixed(1)} s (${longest.lineId}, ${longest.momentId}); D1.m15's lines ${ofSiren.length}, each set off on its siren's start tick`);
+      }
+    }
+  });
+
+  test("the rows are of named fields: a key added to a happening or to a line moves no row, and a move that changes does", () => {
+    const move = { kind: "move", tick: 10, hand: 1, seat: "Sal", round: "before_draw", move: "bet", stacks: 1, dollars: 10, lastRaiseAllowed: true, allIn: false, raisedWhose: null, foldedWhenCheckWasFree: false, stacksSlidBack: 0, why: null } as const satisfies Of<"move">;
+    const row = playRow(move);
+    expect(row).toBe("hand 1 move Sal before_draw bet 1");
+    expect(playRow({ ...move, aKeyOfLater: 7 } as GameEvent), "a key added to the happening").toBe(row);
+    expect(playRow({ ...move, tick: 99, dollars: 0 }), "its tick and a field not named are not in the row").toBe(row);
+    expect(playRow({ ...move, move: "raise", stacks: 2 }), "another move").not.toBe(row);
+    expect(playRow({ kind: "turn_started", tick: 1, hand: 1, seat: "Sal", round: "before_draw", toCallStacks: 0, toCallDollars: 0, mayCheck: true, mayBet: true, mayRaise: false, raisesLeft: 2, playersFirstTurnFacingABet: false }), "a mark of the game's own step is not table play").toBeNull();
+    const line = { lineId: "A3.07", speaker: "Sal", startTick: 5 };
+    expect(saidRow(line)).toBe("5 A3.07 Sal");
+    expect(saidRow({ ...line, setOffTick: 1, aKeyOfLater: true } as typeof line), "a key added to the line").toBe(saidRow(line));
   });
 });
