@@ -5,7 +5,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
-import { stillInputs, type HandSide, type Inputs, type Vec3, type World } from "../src/core/world";
+import { stillInputs, type HandSide, type Inputs, type InputSource, type Vec3 } from "../src/core/world";
 import { bendAt, FOLD } from "../src/scenes/men/dip";
 import { gestureAt } from "../src/scenes/men/gesture";
 import { gripPointOf } from "../src/scenes/table/queries";
@@ -30,10 +30,10 @@ interface HandMovePlan {
   pinch?: boolean;
 }
 
-const makeHandSource = (plans: readonly HandMovePlan[]) => {
+const makeHandSource = (plans: readonly HandMovePlan[]): InputSource => {
   const base = stillInputs(0, config);
   return {
-    name: "b8595-real-contact",
+    name: "scripted",
     at(tick: number): Inputs {
       const inp = stillInputs(tick, config);
       for (const p of plans) {
