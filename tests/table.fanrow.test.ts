@@ -214,7 +214,7 @@ describe("the player's fan let go over the felt goes down to its row, and does n
     }
   });
 
-  it("the game shows his hand while his row is on its way down: every card goes on from where it is and comes to lie face up at its place, no step over 60 mm", () => {
+  it.each(["player_showed_after_win", "hand_shown"] as const)("%s while the row is coming down: every card goes on from where it is and comes to lie face up, no step over 60 mm", (kind) => {
     const n = night();
     const things = n.world.things;
     expect(hold(things, FAN_ID, "left", { p: [0, TABLE.feltY + 0.25, 0.42], q: [0, 0, 0, 1] })).toBe(true);
@@ -226,7 +226,7 @@ describe("the player's fan let go over the felt goes down to its row, and does n
       expect(t.data.faceUp === true, `${t.id} was let go face down`).toBe(false);
     }
     let was = cards.map((t) => ({ p: [...t.p] as Vec3, q: [...t.q] as Quat }));
-    n.world.game.happenings = [{ kind: "hand_shown", seat: "You" } as GameEvent];
+    n.world.game.happenings = [kind === "hand_shown" ? { kind, seat: "You" } as GameEvent : { kind, tick: n.world.tick, hand: 1, handKind: "high_card", lessThanAPair: true }];
     let ticks = 0;
     let longestMm = 0;
     let greatestTurn = 0;
@@ -258,6 +258,38 @@ describe("the player's fan let go over the felt goes down to its row, and does n
       expect(Math.hypot(t.p[0] - at[0], t.p[2] - at[1]) * 1000, `${t.id} lies at its place in his row, mm off`).toBeLessThan(0.001);
     }
     console.log(`shown on its way down: longest step ${longestMm.toFixed(1)} mm, greatest turn in a tick ${greatestTurn.toFixed(1)} degrees, lying ${landedAt[0]} ticks after the show`);
+  });
+
+  it("the optional S lays the fan and the other hand's single card up together, changing no opponent's row", () => {
+    const n = night();
+    const { things, hands, game } = n.world;
+    const cards = playersCards(n.world);
+    const positions = () => cards.map(t => [...t.p] as Vec3);
+    const otherRows = () => cardsAt(things, "row").filter(t => t.data.seat !== "You").map(t => [t.id, t.data.faceUp]);
+    const before = otherRows();
+    expect(before.length).toBe(15);
+    expect(hold(things, FAN_ID, "left", { p: [-.08, TABLE.feltY + .21, .48], q: [0, 0, 0, 1] })).toBe(true);
+    expect(hold(things, cards[3]!.id, "right", { p: [.2, TABLE.feltY + .18, .35], q: [0, 0, 0, 1] })).toBe(true);
+    hands.more.reader.shortcutShowTick = n.world.tick;
+    game.happenings = [{ kind: "player_showed_after_win", tick: n.world.tick, hand: 1, handKind: "high_card", lessThanAPair: true }];
+    let was = positions();
+    let landed = false;
+    for (let k = 0; k < 80 && !landed; k++) {
+      n.step();
+      game.happenings = [];
+      for (const [i, t] of cards.entries()) {
+        expect(t.heldBy).toBeNull();
+        expect(t.data.faceUp).toBe(true);
+        expect(spotOf(t)).toBe("row");
+        expect(Math.hypot(...t.p.map((a, j) => a - was[i]![j]!)) * 1000).toBeLessThanOrEqual(BAR_MM);
+        expect(onWay(t)).toBe(onWay(cards[0]!));
+      }
+      was = positions();
+      landed = !cards.some(onWay);
+    }
+    expect(landed).toBe(true);
+    expect(otherRows()).toEqual(before);
+    for (const t of cards) expect(turn(t.q, [0, 1, 0])[1]).toBeGreaterThan(.99);
   });
 
   it("the row on its way down is not there for the men's game to turn or take until it lies: a card on the way is no card lying in the row", () => {

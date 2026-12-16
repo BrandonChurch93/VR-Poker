@@ -14,7 +14,7 @@ import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, sanitizeSpin, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
@@ -195,28 +195,35 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       // A man looks at his cards when his turn comes: his row comes up as a fan. (A snap for now: his reach is the men's units' acting.)
       if (e.seat !== "You" && cardsAt(things, "row", e.seat).some((t) => !t.data.path)) takeRowUp(things, e.seat);
       break;
-    case "hand_shown":
+    case "player_showed_after_win":
+    case "hand_shown": {
+      const seat = e.kind === "hand_shown" ? e.seat : "You";
+      if (seat === "You" && world.hands.more.reader.shortcutShowTick === e.tick && e.tick !== undefined) {
+        layPlayerShow(things);
+        break;
+      }
       // His cards go down face up in his row. The player's are left alone while a hand of his holds them.
-      if (cardsAt(things, "fan", e.seat).every((t) => t.heldBy === null)) {
+      if (cardsAt(things, "fan", seat).every((t) => t.heldBy === null)) {
         // Sal's fan waits in his hold for the step of his show that lays it, where the men have named one (cards.ts, SAL_SHOW).
-        if (e.seat === "Sal" && holdSalShow(things, tick)) break;
+        if (seat === "Sal" && holdSalShow(things, tick)) break;
         // His row still on its way down from his hand (cards.ts, startHomeWay) comes to lie face up.
-        showRowOnItsWay(things, e.seat);
+        showRowOnItsWay(things, seat);
         const turned: Thing[] = [];
-        for (const t of cardsAt(things, "row", e.seat)) {
+        for (const t of cardsAt(things, "row", seat)) {
           if (t.data.path) continue;
           t.data.spot = "fan";
           // It lies in the row already: it is turned over where it lies, with no way down from the hand.
-          if (e.seat !== "You" && typeof t.data.fanUp !== "number") {
+          if (seat !== "You" && typeof t.data.fanUp !== "number") {
             t.data.fanUp = 0;
             if (t.data.faceUp !== true) turned.push(t);
           }
         }
-        layFanOnItsWay(things, e.seat, true, tick);
+        layFanOnItsWay(things, seat, true, tick);
         // Turned over where it lies over SHOW_TURN_TICKS ticks, not in one (the lead's B1066, 1).
         for (const t of turned) beginShowTurn(t);
       }
       break;
+    }
     case "pot_pushed": {
       // Sal pushes the pot: each winner's even share; what cannot be shared stays in the middle.
       const share = Math.floor(potOf(things).reduce((sum, t) => sum + stacksWorth(t), 0) / Math.max(1, e.to.length));

@@ -120,7 +120,7 @@ export const copy = {
     plural: ["hands"] as readonly string[],
     and: "and",
     builtNote: (names: string, more: boolean) => `VR Poker, still being built. ${names} ${more ? "are" : "is"} built but not finished; everything else is a plain stand-in shape.`,
-    keys: "Mouse hands: move the mouse to aim a hand, press on a thing to take it, let go to put it down; the keys are under How to play. For now, beside the hands: A ante or call, B bet or raise, 1 to 5 mark cards, D draw, S show, Y stake the keys.",
+    keys: "Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
     noSession: "The headset session did not start; the game plays on the page.",
     autopilot: "A made-up player is playing.",
     stub: (mode: string) => `mode=${mode} is not built yet (it comes in a later phase). Showing the game instead.`,

@@ -85,6 +85,7 @@ export interface Inputs {
    * Presses that are not a pose: the watch's two buttons and the house card's rows, by name
    * ("watch.leave", "watch.help", "shop.buy:<item id>"). Empty on most ticks. A source may only add a name
    * the hands system would also have read from the poses; it is here so a script can press without a finger path.
+   * A desktop "shortcut:" names a key and its exact player prompt. It yields to a physical move.
    * For tests and scripts only, a press may also be "move:" followed by the JSON of a PlayerInput: the move
    * reader hands that move to the game on this tick as if the hands had made it and the commit wait were over.
    */

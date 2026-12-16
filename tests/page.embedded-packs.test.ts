@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { canFetchLooseAudio, fetchPackedAudio, getFacesLaterPack, getFacesPack, prefetchDeferredPacks, resetPackCaches } from "../src/core/packs";
 import { beginDeferredFaces, clearManifestCache, deferFaces, facesButtonReady, isFaceLineReady, loadFaceIndex, loadPerformance, loadPerformances } from "../src/faces/store";
+import { actFileOf, forgetActFiles } from "../src/faces/acts";
 // @ts-expect-error Node build tool
 import { packDistAssets } from "../tools/pack-assets.mjs";
 // @ts-expect-error Node build tool
@@ -48,6 +49,7 @@ const fixture = (compact = true) => {
 };
 afterEach(() => {
   deferFaces(false);
+  forgetActFiles();
   clearManifestCache();
   resetPackCaches();
   vi.unstubAllGlobals();
@@ -81,6 +83,50 @@ describe("First seat on a host without loose performances", () => {
     await loadFaceIndex("./faces");
     return loadPerformances({ url: "./faces", ids: [firstId, laterId] });
   };
+  it.each([true, false])("has every silent act before the later pack arrives (compact: %s)", async compact => {
+    fixture(compact);
+    const all = JSON.parse(readFileSync("public/faces/index.json", "utf8"));
+    const silent = Object.keys(all.rows).filter(id => all.rows[id].silent === true);
+    expect(silent.length).toBeGreaterThan(0);
+    const ids = [firstId, laterId, ...silent];
+    put("faces/index.json", { ...all, rows: Object.fromEntries(ids.map(id => [id, all.rows[id]])) });
+    for (const id of ids) put(`faces/${id}.json`, sample(id));
+    packDistAssets({ distDir: dir, commitSha: "acts", compact });
+    const packs = JSON.parse(readFileSync(join(dir, "packs/manifest.json"), "utf8"));
+    const opening = JSON.parse(readFileSync(join(dir, packs.faces), "utf8"));
+    const later = JSON.parse(readFileSync(join(dir, packs.facesLater), "utf8"));
+    expect(Object.keys(later.rows)).toEqual([laterId]);
+    expect(Object.keys(opening.rows).sort()).toEqual([firstId, ...silent].sort());
+    let release!: () => void;
+    const gate = new Promise<void>(r => { release = r; });
+    const calls = host(() => Response.json(opening), async () => { await gate; return Response.json(later); });
+    forgetActFiles();
+    const loaded = await prepare();
+    const run = beginDeferredFaces();
+    try {
+      await facesButtonReady();
+      expect(isFaceLineReady(laterId)).toBe(false);
+      for (const id of silent) {
+        expect(isFaceLineReady(id), id).toBe(true);
+        expect(loaded.get(id)?.silent, id).toBe(true);
+        expect(actFileOf(id), id).toBe(loaded.get(id));
+      }
+      expect(calls.some(url => url.startsWith("./faces/"))).toBe(false);
+    } finally {
+      release();
+      await run;
+    }
+    expect(isFaceLineReady(laterId)).toBe(true);
+  });
+  it("does not seat without a promised opening reaction on a packed-only host", async () => {
+    const withAct = { ...index, rows: { ...index.rows, "F1.07": { silent: true } } };
+    const calls = host(() => Response.json({ ...firstPack, index: withAct }));
+    await prepare();
+    await beginDeferredFaces();
+    await expect(facesButtonReady()).rejects.toThrow(/performances/);
+    expect(calls).not.toContain("./packs/second.json");
+    expect(isFaceLineReady("F1.07")).toBe(false);
+  });
   it.each(["interrupted", "truncated", "broken index"])("shares just one retry after an %s first pack, even when prefetched", async (fault) => {
     let release!: () => void;
     const wait = new Promise<void>((resolve) => { release = resolve; });

@@ -254,6 +254,7 @@ const BROWSER_TESTS = [
 // 95,734 ms there, 94,239 ms on the joiner's machine). The limit is as it was; the light's builder makes the row
 // cheaper. tests/world.sal.bodymask (114,563 ms of 120,000 alone) is in the browser list, one at a time already.
 const NIGHT_TESTS = [
+  "tests/faces.backed22.test.ts",
   "tests/faces.eased-step.test.ts",
   "tests/hands.mouse-press.test.ts",
   "tests/hands.stroke-calls.test.ts",

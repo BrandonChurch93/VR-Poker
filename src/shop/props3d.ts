@@ -809,8 +809,8 @@ const buildGlass = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** Longneck brown pub beer bottle (gold neck foil, crown cap, curved cream "HOUSE / LAGER" label). Base at y = 0. */
-const buildBeer = (): THREE.Group => {
+/** The menu pictures a sealed beer. A beer served by the house arrives open. */
+const buildBeer = (open = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.beer";
   const brownGlass = mat(0x5e2d12, 0.30, 0.06);
@@ -818,9 +818,19 @@ const buildBeer = (): THREE.Group => {
 
   addMesh(g, new THREE.CylinderGeometry(0.019, 0.019, 0.062, 20), brownGlass, [0, 0.031, 0]);
   addMesh(g, new THREE.CylinderGeometry(0.0095, 0.019, 0.026, 20), brownGlass, [0, 0.075, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.0082, 0.0095, 0.030, 16), brownGlass, [0, 0.103, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.0090, 0.0096, 0.014, 16), goldFoil, [0, 0.106, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.0098, 0.0092, 0.006, 14), goldFoil, [0, 0.121, 0]);
+  if (open) {
+    // No disc across the neck or foil. Looking in, the shoulder closes the
+    // well 30 mm below the rim. Both pieces still batch by their material.
+    const neck = [[0.0095, 0.088], [0.0082, 0.114], [0.009, 0.116],
+      [0.0084, 0.118], [0.0058, 0.118], [0.0058, 0.088]].map(([r, y]) => new THREE.Vector2(r, y));
+    addMesh(g, new THREE.LatheGeometry(neck, 16), brownGlass);
+  } else {
+    addMesh(g, new THREE.CylinderGeometry(0.0082, 0.0095, 0.030, 16), brownGlass, [0, 0.103, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.0098, 0.0092, 0.006, 14), goldFoil, [0, 0.121, 0]);
+  }
+  // The narrow foil sits proud of the neck even between its twelve sides.
+  // Spend those eight triangles on the well, keeping the served model's budget.
+  addMesh(g, new THREE.CylinderGeometry(0.0090, 0.0096, 0.014, open ? 12 : 16, 1, open), goldFoil, [0, 0.106, 0]);
 
   const beerTex = labelTexture("#e8d8b8", "#8e1b18", ["HOUSE", "LAGER"], "#1f140d", "#c89632");
   const lblMat = new THREE.MeshStandardMaterial({
@@ -989,7 +999,7 @@ export const buildShopThingMesh = (id: ShopItemId, rough = false): THREE.Group =
   // The rough tier's own models of the three heaviest kinds (the lead's B851, 2): 720 triangles or fewer each. The
   // film tier's thing and the card's picture are the models as they were.
   const cut = !rough ? null : id === "ball" ? buildBall(true) : id === "boombox" ? buildBoombox(true) : id === "firecrackers" ? buildFirecrackers(true) : null;
-  const g = cut ?? (id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : buildShopPropMesh(id));
+  const g = cut ?? (id === "beer" ? buildBeer(true) : id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : buildShopPropMesh(id));
   const turn = THING_TURN[id];
   if (turn) {
     const m = new THREE.Matrix4().makeRotationY(turn);

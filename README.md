@@ -77,7 +77,7 @@ At a desktop, the mouse hands:
 
 Switching browser tabs is different from pressing the game's `Tab` key. If you return still holding something, press and hold again to move it. Release slowly on your own side of the felt to set it down.
 
-Keys beside the hands, for now (the page's own note says "For now"): `A` ante or call, `B` bet or raise, `1` to `5` mark cards, `D` draw the marked cards (with none marked: knock), `S` show, `Y` stake the keys. The backquote key shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
+Desktop keys on your turn: `A` pays the ante or calls a bet you owe. Use `Space` to check. `B` bets or raises (calls at the raise limit). If you already pushed some cash across, let it settle first: the key adds only what is missing. At the draw, `1` to `5` toggle marks on this hand, then `D` draws the marked cards or keeps all five if none are marked. `S` lays out your cards at showdown. If everyone folds to you, showing is optional: press `S` before Sal collects the cards. `Y` stakes the keys when offered. A physical move takes priority over a simultaneous shortcut. The backquote key shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
 
 Help at the table: press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.
 

@@ -17,7 +17,8 @@ import { LINE } from "../src/talk/data";
 
 const BEFORE = {
   gameNote: "VR Poker: Phase 2. The whole game on plain stand-in shapes.",
-  keys: "Mouse hands: move the mouse to aim a hand, press on a thing to take it, let go to put it down; the keys are under How to play. For now, beside the hands: A ante or call, B bet or raise, 1 to 5 mark cards, D draw, S show, Y stake the keys.",
+  // Updated for prompt-bound desktop keys and the optional reveal before the gather.
+  keys: "Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
   noSession: "The headset session did not start; the game plays on the page.",
   autopilot: "A made-up player is playing.",
   stub: "mode=film is not built yet (it comes in a later phase). Showing the game instead.",

@@ -12,28 +12,12 @@ import { kindOf } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
 import { START_FILL } from "../../table/setup";
 import { sipStepFill } from "./sipfill";
+import { SIP_LIPS_WINDOWS } from "./sip-windows";
+export { SIP_LIPS_WINDOWS } from "./sip-windows";
 import type { Clip } from "./man";
 import { SALS_PLACE } from "./moneyway";
 
 export type SipWorld = Readonly<FaceWorld> & { things?: { list?: readonly Thing[] } };
-
-/** Per-variant sip-at-lips blending windows (steps, inclusive endpoints, 15 Hz puppet steps). */
-interface SipWindow {
-  /** First step where IK weight starts ramping up from 0 (> row.grab). */
-  liftStart: number;
-  /** First step at full lips contact & fill-angle tilt (weight = 1). */
-  holdStart: number;
-  /** Last step at full lips contact & fill-angle tilt (weight = 1). */
-  holdEnd: number;
-  /** First step where IK weight returns to 0 (< row.back). */
-  lowerEnd: number;
-}
-
-export const SIP_LIPS_WINDOWS: Readonly<Record<string, SipWindow>> = {
-  "sal.action.sip.1": { liftStart: 12, holdStart: 26, holdEnd: 30, lowerEnd: 45 },
-  "sal.action.sip.2": { liftStart: 14, holdStart: 38, holdEnd: 38, lowerEnd: 60 },
-  "sal.action.sip.3": { liftStart: 13, holdStart: 28, holdEnd: 28, lowerEnd: 44 },
-};
 
 const GLASS_KIND = kindOf("glass");
 const GLASS_TALL = GLASS_KIND.size[1]; // 0.085 m

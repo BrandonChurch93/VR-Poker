@@ -332,6 +332,19 @@ export const showRowOnItsWay = (things: ThingsSlice, seat: SeatName): Thing[] =>
   });
   return cards;
 };
+/** A desktop show lays out the whole hand, including a pinched-out card. No snap out of a grip. */
+export const layPlayerShow = (things: ThingsSlice): void => {
+  const cards = handOf(things, "You");
+  if (!cards.length) return;
+  const up = qLying(ROWS.You.yaw, true);
+  const places = cards.map(t => rowPlace("You", Number(t.data.slot)));
+  const ticks = Math.max(...cards.map((t, i) => homeWayTicks(things, t, places[i]!, up)));
+  cards.forEach((t, i) => {
+    t.data.spot = "row";
+    t.data.faceUp = true;
+    startHomeWay(things, t, places[i]!, up, ticks);
+  });
+};
 /** One tick of a way home: the next place and turn, or, at its end, laid at its place. */
 const stepHomeWay = (things: ThingsSlice, t: Thing) => {
   const d = t.data;

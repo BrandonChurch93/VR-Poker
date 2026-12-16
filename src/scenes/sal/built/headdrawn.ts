@@ -43,6 +43,7 @@ import { salSipGlassRow } from "../../table/glass";
 import { kindOf as thingKindOf } from "../../table/kinds";
 import { START_FILL } from "../../table/setup";
 import { sipStepFill } from "./sipfill";
+import { SIP_LIPS_WINDOWS } from "./sip-windows";
 import { SAL } from "../character";
 import {
   headRead,
@@ -82,27 +83,7 @@ const CIGAR = cigarSteps.performances as Readonly<
   Record<string, CigarStepsRow>
 >;
 const GLASS = glassSteps.performances as Readonly<Record<string, SipGlassRow>>;
-/** ./sip.ts SIP_LIPS_WINDOWS (that file loads three.js); the row holds the two equal. */
-export const HEAD_DRAWN_LIPS: Readonly<Record<string, SipLipsRow>> = {
-  "sal.action.sip.1": {
-    liftStart: 12,
-    holdStart: 26,
-    holdEnd: 30,
-    lowerEnd: 45,
-  },
-  "sal.action.sip.2": {
-    liftStart: 14,
-    holdStart: 38,
-    holdEnd: 38,
-    lowerEnd: 60,
-  },
-  "sal.action.sip.3": {
-    liftStart: 13,
-    holdStart: 28,
-    holdEnd: 28,
-    lowerEnd: 44,
-  },
-};
+export const HEAD_DRAWN_LIPS: Readonly<Record<string, SipLipsRow>> = SIP_LIPS_WINDOWS;
 const stepsOf = (name: string): number | undefined => {
   const row = CLIPS[name];
   return row ? row.length / STEP : undefined;

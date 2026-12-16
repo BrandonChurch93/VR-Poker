@@ -242,9 +242,12 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
 
   it("B2250 (3): deferred faces fetch in the night's order (button share first) and facesButtonReady gates Sit down until button share is in", async () => {
     const buttonIds = Object.keys(realIndex.rows).filter((id) => loadRank(id, "line").stage === "button").slice(0, 2);
-    const nightIds = Object.keys(realIndex.rows).filter((id) => loadRank(id, "line").stage === "night").slice(0, 2);
+    const nightIds = Object.keys(realIndex.rows).filter((id) => !realIndex.rows[id]!.silent && loadRank(id, "line").stage === "night").slice(0, 2);
     expect(buttonIds.length).toBe(2);
     expect(nightIds.length).toBe(2);
+    const act = Object.keys(realIndex.rows).find(id => realIndex.rows[id]!.silent && loadRank(id, "line").stage === "night")!;
+    expect(act).toBeTruthy();
+    buttonIds.push(act);
 
     const asked: string[] = [];
     let releaseButton: (() => void) | null = null;
@@ -288,8 +291,8 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
     // Flush microtasks: index fetched, button share started, night share NOT started yet, button NOT ready yet.
     await new Promise((r) => setTimeout(r, 20));
     expect(buttonSettled).toBe(false);
-    const askedIdsBeforeRelease = asked.filter((u) => !u.endsWith("index.json")).map((u) => u.split("/").pop()!.replace(/\.json$/, ""));
-    expect(askedIdsBeforeRelease.every((id) => buttonIds.includes(id))).toBe(true);
+    const askedIdsBeforeRelease = asked.filter((u) => u.includes("/faces/") && !u.endsWith("index.json")).map((u) => u.split("/").pop()!.replace(/\.json$/, ""));
+    expect(askedIdsBeforeRelease.sort()).toEqual([...buttonIds].sort());
 
     // Release button share: facesButtonReady resolves even while night share is still held back.
     releaseButton!();

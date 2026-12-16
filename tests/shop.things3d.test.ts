@@ -92,6 +92,16 @@ const flightsTipToTipMm = (model: THREE.Object3D, t: Thing): [number, number] =>
 };
 
 describe("the shop's models at the pose of their things", () => {
+  it("shows a crown on the menu, but serves a beer with a clear opening through the neck and foil", () => {
+    for (const [g, depth] of [[buildShopPropMesh("beer"), 0], [buildShopThingMesh("beer"), 0.03], [buildShopThingMesh("beer", true), 0.03]] as const) {
+      g.updateMatrixWorld(true);
+      const max = new THREE.Box3().setFromObject(g).max.y;
+      const ray = new THREE.Raycaster(new THREE.Vector3(0.001, 0.2, 0.001), new THREE.Vector3(0, -1, 0));
+      const top = ray.intersectObject(g, true)[0].point.y;
+      expect(max - top).toBeCloseTo(depth, 5);
+    }
+  });
+
   // B421, point 3: eighteen, not eleven. The promise that stays: every kind the shop draws is a kind of the
   // table's list, and is the kind its order is served as.
   it("the shop draws a model for each of the eighteen things, the seven second copies of the table's own things among them", () => {

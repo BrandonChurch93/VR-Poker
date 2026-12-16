@@ -306,7 +306,10 @@ async function main() {
     return console.log(`faces: the dictionary is at ${DICT.file} and is the pinned one (sha256 ${DICT.sha256.slice(0, 16)}...)`);
   }
   if (what === "moods") { const all = loadAll({ needDict: false }); const text = makeRowMoods(all); writeIfChanged(at("pipeline/faces/row_moods.json"), text); const n = {}; for (const list of Object.values(JSON.parse(text).rows)) for (const [m] of list) n[m] = (n[m] || 0) + 1; return console.log(`faces: row_moods.json written for ${all.rows.length} rows; spans by mood: ${JSON.stringify(n)}`); }
-  const all = loadAll({ soundFrom: args["sound-from"] || null, lookFrom: args["look-from"] || null });
+  const all = loadAll({ needDict: false, soundFrom: args["sound-from"] || null, lookFrom: args["look-from"] || null });
+  // Wordless selections have no phonemes to look up. Keep the pinned
+  // dictionary mandatory wherever so much as one spoken word is baked.
+  if (what || rowsWanted(all, args).some(r => wordsOf(r.spoken || "").length)) all.dict = loadDictionary(ROOT);
   if (what === "score") {
     const rows = rowsWanted(all, args.row || args.piece ? args : { all: true });
     const s = scoreRows(all, rows, { dir: args.dir || OUT });

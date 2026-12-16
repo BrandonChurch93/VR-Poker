@@ -564,6 +564,8 @@ export interface PlayerView {
   /** Stacks lying past the line that are too few for a move. They are still his. */
   readonly stacksPastTheLine: number;
   readonly hasKeys: boolean;
+  /** The voluntary reveal after everyone else folded, not a showdown. Resets on the next deal. */
+  readonly showedAfterWin: boolean;
   /** The men who have seen the faces of his cards in this hand. */
   readonly cardsSeenBy: readonly ManName[];
   readonly winsInARow: number;

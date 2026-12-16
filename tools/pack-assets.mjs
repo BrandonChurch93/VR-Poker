@@ -163,8 +163,8 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   };
 
   // 1. Pack faces/*.json + audio/opus/**/*.json laugh-sound sidecars into two content-hashed JSON packs:
-  //    - packs/faces.<hash>.json: index + first-night rows + first-night laugh sidecars (needed before Sit down)
-  //    - packs/faces-later.<hash>.json: later-night rows + later-night laugh sidecars (loaded after Sit down)
+  //    - packs/faces.<hash>.json: index, first-night voices, silent acts and laugh sidecars
+  //    - packs/faces-later.<hash>.json: the remaining voice performances
   //    Strips non-laugh sidecars and unused provenance fields (readPerformance / readLaughSound parity preserved).
   const facesDir = join(distDir, "faces");
   const indexPath = join(facesDir, "index.json");
@@ -195,7 +195,8 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
       const raw = JSON.parse(readFileSync(file, "utf8"));
       // On the embedded page the pack is the only copy. Keep every field.
       const row = compact ? raw : trimRow(raw);
-      if (isFirstNightId(id)) firstRows[id] = row;
+      // A silent act can be triggered by the first deal, independently of the voice schedule.
+      if (isFirstNightId(id) || index.rows[id]?.silent === true) firstRows[id] = row;
       else laterRows[id] = row;
       packedFaceCount++;
     }
