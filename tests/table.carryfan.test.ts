@@ -6,8 +6,13 @@
 // draw), at every step of a performance with the cards in his hand; at the steps where his own scene's rule
 // has them out of his hand (`fanDownAt`) they lie face down in his row; and the man has no fan of his own in the
 // scene. Within FAN_WAY_TICKS ticks of the tick he lays the fan down or takes it up (`fanFlipTicks`) a card is
-// on its way between the two places (B785, 4): on the straight line between them, at the share of the way
-// that is gone. Both tiers. No browser: the body files are joined from this machine's disk.
+// on its way between the two places (B785, 4): on the way cards.ts gives between them (`fanWayPose` with the
+// world's things), at the share of the way that is gone. That way is the straight line where nothing stands on
+// it and goes over what stands on it (the lead's B8040 (3), Dec 15, 2026: Vince's glass stands between his row
+// and his hand, and until then this row asked for the straight line through it; MEASURED here on dcf7b2c1 with
+// the way given the things: "Vince fold.1@16: card.0 is 0.583 of its way", 58.8 mm over that line). Still asked
+// of every such card: it is never under the straight line where it is, and how many were on it and over it is printed.
+// Both tiers. No browser: the body files are joined from this machine's disk.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -19,7 +24,7 @@ import { DONNIE } from "../src/scenes/donnie/character";
 import { fanDownAt, fanHoldOf, heldBy } from "../src/scenes/men/holds";
 import { HELD_MEN, joinHeld, type FileSet, type HeldManName } from "../src/scenes/men/holds.tool";
 import { system as tableSystem } from "../src/scenes/table";
-import { FAN_WAY_TICKS, fanCardPose, rowCardPose } from "../src/scenes/table/cards";
+import { FAN_WAY_TICKS, fanCardPose, fanWayPose, rowCardPose } from "../src/scenes/table/cards";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
 import { VINCE } from "../src/scenes/vince/character";
 
@@ -97,6 +102,8 @@ describe("the table carries each man's fan of the game's cards in his left hand"
           let down = 0;
           let far = 0;
           let way = 0;
+          let wayStraight = 0;
+          let wayOver = 0;
           const downAt: string[] = [];
           const check = (label: string, cards: typeof hand, now: { name: string; step: number; as: string }): void => {
             const isDown = fanDownAt(who, now, held.man.clips);
@@ -106,15 +113,23 @@ describe("the table carries each man's fan of the game's cards in his left hand"
             const holdL = holdPose(held.man.body.holds.L as THREE.Object3D);
             const hold = fanHoldOf(who, holdL);
             if (gone < 1) {
-              // On its way: on the straight line between its place in the row and its place in the hand, at
-              // the share of the way that is gone.
+              // On its way: on the way between its place in the row and its place in the hand (the straight
+              // line, or over what stands on it: B8040, 3), at the share of the way that is gone.
               way += 1;
               const share = isDown ? 1 - gone : gone;
               cards.forEach((t, i) => {
                 const row = rowCardPose(who, Number(t.data.slot), false);
                 const inHand = fanCardPose(hold, i, cards.length);
-                const want = [0, 1, 2].map((a) => row.p[a]! + (inHand.p[a]! - row.p[a]!) * share);
+                const line = [0, 1, 2].map((a) => row.p[a]! + (inHand.p[a]! - row.p[a]!) * share);
+                const want = fanWayPose(row, inHand, share, holdL.p, false, world.things.list).p;
                 expect(dist3(drawn(t.id).p, want) * 1000, `${label}: ${t.id} is ${share.toFixed(3)} of its way from row to hand, mm`).toBeLessThan(0.01);
+                // Over the straight line where it is, seen from above (a way that rises at the row is behind the line's own share).
+                const dx = inHand.p[0] - row.p[0];
+                const dz = inHand.p[2] - row.p[2];
+                const along = ((drawn(t.id).p[0] - row.p[0]) * dx + (drawn(t.id).p[2] - row.p[2]) * dz) / (dx * dx + dz * dz);
+                expect((drawn(t.id).p[1] - (row.p[1] + (inHand.p[1] - row.p[1]) * along)) * 1000, `${label}: ${t.id} is not under the straight line, mm`).toBeGreaterThan(-0.01);
+                if (dist3(want, line) * 1000 < 0.01) wayStraight += 1;
+                else wayOver += 1;
               });
               return;
             }
@@ -154,7 +169,7 @@ describe("the table carries each man's fan of the game's cards in his left hand"
           expect(up, `${who}: steps with the fan in his hand`).toBeGreaterThan(50);
           wayOfAll += way;
           expect(far, `${who}: a card's middle from his left hold, m`).toBeLessThan(0.15);
-          console.log(`MEASURED ${tier} ${who}: the table's fan drawn at his left hold at ${up} steps read, on their way at ${way}, laid in his row at ${down} (${downAt.join(", ") || "none"}); the farthest card's middle from his left hold ${(far * 1000).toFixed(1)} mm; no mesh of a fan of his own`);
+          console.log(`MEASURED ${tier} ${who}: the table's fan drawn at his left hold at ${up} steps read, on their way at ${way} (cards on the straight line ${wayStraight}, over what stands ${wayOver}), laid in his row at ${down} (${downAt.join(", ") || "none"}); the farthest card's middle from his left hold ${(far * 1000).toFixed(1)} mm; no mesh of a fan of his own`);
         }
         expect(wayOfAll, "steps read with a man's cards on their way between row and hand").toBeGreaterThan(0);
       } finally {

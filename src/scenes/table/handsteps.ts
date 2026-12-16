@@ -403,10 +403,19 @@ export const stampTop = (things: readonly Thing[]) => {
  * the cards" and the pot is pulled in by "pull in the pot", whatever he is doing on the tick the stamp is
  * written. `his` are the actions of his that are that move's (the dealer plays "gather the cards" as the pot
  * goes; its clip is the pot's).
+ *
+ * `own` are the actions of `his` that the stamp is written by their own name: the dealer who pushes the pot
+ * to its winner is doing the pot's action, and his giver finds his clip by "push the pot" (the lead's B8026
+ * (4 iii), Dec 15, 2026: "the pot's push and gather in step with the hands that move it"). MEASURED on a
+ * trial join of 89fe9c0b with the first table's f11bb5f5, night.first of seed 2 to tick 50,000 with the three
+ * men built (a probe): 8 pots, and in none did a piece move while Sal played "push the pot"; the 34 pieces
+ * pushed to the player (the dealer's stamp, first tick 15661) went alone. Sal plays it on the game's
+ * pot_ended, 148 to 1,169 ticks before the pieces go on pot_pushed: that is his puppet's, not the table's,
+ * so until he plays it as the pot goes this changes nothing in that night.
  */
-const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[] }>> = {
+const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]; own?: readonly string[] }>> = {
   gather: { name: "gather the cards", his: ["gather the cards"] },
-  pot: { name: "pull in the pot", his: ["pull in the pot", "gather the cards"] },
+  pot: { name: "pull in the pot", his: ["pull in the pot", "gather the cards", "push the pot"], own: ["push the pot"] },
 };
 
 /**
@@ -439,7 +448,7 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
         // written with no hand at it (`mvAlone`): no giver is asked, and the thing goes alone.
         const doing = named.his.includes(man.action);
         if (!doing && tick - first < waitTicks) continue;
-        t.data.mvAction = named.name;
+        t.data.mvAction = doing && named.own?.includes(man.action) ? man.action : named.name;
         t.data.mvVariant = doing ? man.variant : 0;
         t.data.mvSince = doing ? man.actionSince : first;
         if (doing && typeof man.actionUntil === "number") t.data.mvUntil = man.actionUntil;
