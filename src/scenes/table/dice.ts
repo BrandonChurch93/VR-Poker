@@ -1,0 +1,187 @@
+// THE DICE AS A PAIR: taken up together, thrown together, read when they lie (the lead's B8051, B8055 and both
+// B8056, Dec 15, 2026). Faces: dieface.ts. The tumble on the felt: things.ts (stepOne, a thrown die).
+//
+// WHAT THE CORE READS (the lead's B8055, the fields as he ruled them):
+//   - `data.pair`, a string, the same on both dice of a pair and on no other pair: "dice" for the house's two
+//     (dice.0, dice.1), the buy's own id (`data.bought`) for the two of a bought order.
+//   - `data.throwTick`, the tick a hand let the die go as a throw (faster than DICE.throwSpeed). Two dice let
+//     go by one hand on one tick carry the same number. A die set down, sent to a place, nudged, jolted or
+//     served carries none.
+//   - `data.face`, 1 to 6, on every die that lies still in no hand; absent while it is held or thrown.
+//   - `data.restTick`, the tick a thrown die came to lie; and on that tick one row
+//     { what: "activity", cue: "die.rest", id, at, speed: 0, on: <what it lies on: "felt", "rail", "floor" ...> }.
+//     Once a throw. A die brought back by a man's hand after a throw (off the table) says none.
+//
+// THE PAIR IN ONE HAND. A hand holds one thing (world.hands.<side>.holds). The hand that takes a die takes its
+// pair's other die with it when that one lies in no hand within DICE.pairNearM of it: the second is held
+// beside the first (`data.with` = the first's id, `heldBy` the same hand), goes where the first goes, and is
+// let go on the tick the first is: thrown, both with the hand's speed, the second a little aside and with its
+// own spin; set down or sent to a place, the second beside it. A die of another pair is never taken along.
+import type { HandSide, Thing, ThingsSlice, Vec3 } from "../../core/world";
+import { hyp2, hyp3 } from "./hyp";
+import { qAxis, qMul, qTurn, qUnit } from "./kinds";
+import { dieFaceOf, dieSnap } from "./dieface";
+import { letFly, sanitizeSpin, wake } from "./things";
+import { releaseTo } from "./queries";
+
+export const DICE = {
+  /** The pair's other die is taken along when its middle is this near the taken die's (level), metres. */
+  pairNearM: 0.06,
+  /** Let go faster than this a die is thrown, metres a second. Slower it is set down. */
+  throwSpeed: 0.25,
+  /** The second die is held this far beside the first along the first's own x, metres (16 mm dice, 1 mm apart). */
+  besideM: 0.017,
+  /** A thrown die is given this much spin for each metre a second of its speed where the hand gave less, radians a second. */
+  spinPerMps: 45,
+  /** The second die leaves turned this far aside of the first, radians, and this much slower. */
+  asideRad: 0.07,
+  asideSlower: 0.93,
+} as const;
+
+const isDie = (t: Thing | undefined): t is Thing => Boolean(t && t.kind === "die" && t.data);
+const byId = (things: ThingsSlice, id: string): Thing | undefined => things.list.find((t) => t && t.id === id);
+export const pairOf = (t: Thing): string => (typeof t.data.pair === "string" ? t.data.pair : typeof t.data.bought === "string" ? t.data.bought : "dice");
+
+/** The pair's other die lying in no hand within reach of this one, before a hand takes this one. The nearest; null when none. */
+export const dieMateNear = (things: ThingsSlice, id: string): Thing | null => {
+  const t = byId(things, id);
+  if (!isDie(t) || t.heldBy !== null) return null;
+  let best: Thing | null = null;
+  let least: number = DICE.pairNearM;
+  for (const g of things.list) {
+    if (!isDie(g) || g === t || g.heldBy !== null || (g.where !== "table" && g.where !== "floor") || g.data.path === true || typeof g.data.takeSince === "number") continue;
+    if (pairOf(g) !== pairOf(t)) continue;
+    const d = hyp2(g.p[0] - t.p[0], g.p[2] - t.p[2]);
+    if (d < least && Math.abs(g.p[1] - t.p[1]) < DICE.pairNearM) {
+      least = d;
+      best = g;
+    }
+  }
+  return best;
+};
+
+/** The die a hand holds beside `id`. */
+const mateHeld = (things: ThingsSlice, id: string): Thing | null => {
+  for (const g of things.list) if (isDie(g) && g.data.with === id && g.heldBy !== null && g.where === "hand") return g;
+  return null;
+};
+const QUARTER = qAxis([0, 0, 1], Math.PI / 2);
+const beside = (first: Thing, mate: Thing): void => {
+  const off = qTurn(first.q, [DICE.besideM, 0, 0]);
+  mate.p = [first.p[0] + off[0], first.p[1] + off[1], first.p[2] + off[2]];
+  mate.q = qUnit(qMul(first.q, QUARTER));
+  mate.v = [0, 0, 0];
+  mate.w = [0, 0, 0];
+};
+
+/** The hand `side` has just taken the die `id`: `mate` (dieMateNear, asked before the take) comes with it. */
+export const takeMateAlong = (things: ThingsSlice, id: string, mate: Thing | null, side: HandSide): void => {
+  const t = byId(things, id);
+  if (!isDie(t) || t.heldBy !== side) return;
+  for (const k of ["face", "restTick", "throwTick", "thrown", "with"]) delete t.data[k];
+  if (!mate || mate.heldBy !== null) return;
+  mate.heldBy = side;
+  mate.where = "hand";
+  mate.data.path = false;
+  mate.data.with = id;
+  for (const k of ["face", "restTick", "throwTick", "thrown", "leftTable"]) delete mate.data[k];
+  wake(mate);
+  beside(t, mate);
+};
+
+/** After the hand has carried `id` on this tick: the die held beside it goes with it. One taken by the other hand since is no longer beside it. */
+export const carryMate = (things: ThingsSlice, id: string): void => {
+  const t = byId(things, id);
+  if (!isDie(t) || t.heldBy === null) return;
+  const mate = mateHeld(things, id);
+  if (!mate) return;
+  if (mate.heldBy !== t.heldBy) {
+    delete mate.data.with;
+    return;
+  }
+  beside(t, mate);
+};
+
+/** What a hand held beside `id`, asked before `id` is let go (the let-go clears who holds it). */
+export const mateToLetGo = (things: ThingsSlice, id: string, side: HandSide): Thing | null => {
+  const t = byId(things, id);
+  if (!isDie(t)) return null;
+  const mate = mateHeld(things, id);
+  return mate && mate.heldBy === side ? mate : null;
+};
+
+const spinFor = (v: Vec3, w: Vec3, turn: number): Vec3 => {
+  const speed = hyp3(v[0], v[1], v[2]);
+  const want = DICE.spinPerMps * speed;
+  if (hyp3(w[0], w[1], w[2]) >= want) return sanitizeSpin(w);
+  // Forward over its own leading edge, and about the upright too, so that every face can come up.
+  const level = hyp2(v[0], v[2]);
+  const fx = level > 1e-6 ? v[0] / level : 0;
+  const fz = level > 1e-6 ? v[2] / level : 1;
+  const c = Math.cos(turn);
+  const s = Math.sin(turn);
+  return sanitizeSpin([w[0] + (fz * c + fx * s) * want * 0.8, w[1] + want * 0.6 * (turn === 0 ? 1 : -1), w[2] + (-fx * c + fz * s) * want * 0.8]);
+};
+
+/**
+ * The hand has let the die `id` go on this tick (index.ts, after release or releaseTo). `sent` is the place it
+ * was sent to, if it was; `v` and `w` the hand's speed and spin. A die in the air faster than DICE.throwSpeed
+ * is thrown: marked, and given spin where the hand gave little. The die held beside it is let go with it.
+ */
+export const dieLetGo = (things: ThingsSlice, id: string, mate: Thing | null, sent: readonly [number, number] | null, v: Vec3, w: Vec3, tick: number): void => {
+  const t = byId(things, id);
+  if (!isDie(t)) return;
+  const speed = hyp3(v[0], v[1], v[2]);
+  const thrown = !sent && t.heldBy === null && t.where === "air" && t.data.path !== true && speed > DICE.throwSpeed;
+  if (thrown) {
+    t.data.thrown = true;
+    t.data.throwTick = tick;
+    t.w = spinFor(t.v, t.w, 0);
+  }
+  if (!mate || mate.heldBy === null) return;
+  delete mate.data.with;
+  if (thrown) {
+    const c = Math.cos(DICE.asideRad);
+    const s = Math.sin(DICE.asideRad);
+    const mv: Vec3 = [(t.v[0] * c + t.v[2] * s) * DICE.asideSlower, t.v[1], (-t.v[0] * s + t.v[2] * c) * DICE.asideSlower];
+    letFly(mate, mv, spinFor(mv, w, 1.1));
+    mate.data.thrown = true;
+    mate.data.throwTick = tick;
+    return;
+  }
+  // Set down or sent: the second goes to the place beside the first's, or falls where the hand has it.
+  const at: [number, number] = sent ? [sent[0] + DICE.besideM + 0.005, sent[1]] : [mate.p[0], mate.p[2]];
+  if (sent && releaseTo(things, mate.id, at)) return;
+  letFly(mate, [v[0], v[1], v[2]]);
+};
+
+/** One tick of the dice, after the free things have stepped: the pair's name, the face of each that lies, and a thrown die's rest. */
+export const stepDice = (things: ThingsSlice, tick: number): void => {
+  for (const t of things.list) {
+    if (!isDie(t)) continue;
+    if (typeof t.data.pair !== "string") t.data.pair = pairOf(t);
+    if (t.heldBy !== null || t.where === "hand" || t.where === "man" || t.where === "away") {
+      if ("face" in t.data) delete t.data.face;
+      if (t.where !== "hand" && "thrown" in t.data) delete t.data.thrown;
+      continue;
+    }
+    if (t.data.path === true) {
+      // On a way (served, sent to a place, brought back): no throw comes to rest of it.
+      if ("thrown" in t.data) delete t.data.thrown;
+      if ("face" in t.data) delete t.data.face;
+      continue;
+    }
+    if (!t.asleep) {
+      if (t.data.thrown === true && "face" in t.data) delete t.data.face;
+      continue;
+    }
+    const face = dieFaceOf(t.q);
+    if (t.data.face !== face) t.data.face = face;
+    if (t.data.thrown === true) {
+      delete t.data.thrown;
+      t.data.restTick = tick;
+      things.happened.push({ what: "activity", cue: "die.rest", id: t.id, at: [t.p[0], t.p[1], t.p[2]], speed: 0, on: typeof t.data.on === "string" ? t.data.on : t.where });
+    }
+  }
+};
+export { dieFaceOf, dieSnap };
