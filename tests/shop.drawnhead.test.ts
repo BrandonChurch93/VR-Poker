@@ -208,6 +208,7 @@ const nightWithSalDrawn = async (set: FileSet, press: string | null = null) => {
   const play = (ticks: number) => {
     const said: { event: string; tick: number; mm: number }[] = [];
     const mms: number[] = [];
+    const acts: string[] = [];
     let heldBack = 0;
     let nearestMm = Infinity;
     for (let i = 0; i < ticks; i++) {
@@ -219,10 +220,11 @@ const nightWithSalDrawn = async (set: FileSet, press: string | null = null) => {
       const mm = head.nearest(real) * 1000;
       nearestMm = Math.min(nearestMm, mm);
       mms.push(mm);
+      acts.push(`${world.men.Sal.action}${world.shop.serve !== null ? "+serve" : ""}`);
       if (more?.blockedBy?.man === "Sal") heldBack++;
       for (const e of night.set.shop.dispatchedEvents().slice(before)) if (e.event.startsWith("hands.")) said.push({ event: e.event, tick: world.tick - night.startTick, mm });
     }
-    return { said, heldBack, nearestMm, mms, onSal: said.filter((x) => x.event.endsWith(".sal")) };
+    return { said, heldBack, nearestMm, mms, acts, onSal: said.filter((x) => x.event.endsWith(".sal")) };
   };
   const leadByPath = (points: (() => Vec3)[], ticks: number[], hold: number) => { path = { from: n, points, ticks, hold }; return 2 * ticks.reduce((a, b) => a + b, 0) + hold; };
   return { night, world, draw, head, play, leadByPath, mostStep: () => mostStep, leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { from: n, ticks, hold, to }) };
@@ -285,10 +287,19 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
     );
     const got = n.play(ticks + 120);
     // While the hand rests (the 40 ticks after the 170 of the way there) he goes on sitting as he sits: the nearest and the furthest the skin came to the hand.
-    const rest = got.mms.slice(170, 170 + REST_TICKS);
-    const restMm = { least: Math.min(...rest), most: Math.max(...rest) };
+    // HE ANSWERS THE TOUCH NOW (the men's body answers, src/scenes/sal/puppet/respond.ts; the lead's B8077 and B8108,
+    // Dec 15, 2026). MEASURED by 10:34 PM MT (clock read) on the stage 5e8e190f512e, the temple and the nape, both tiers: the touch is
+    // said on tick 202 or 203 with the skin 20 mm off, his action is "idle" to that tick and "answer" from tick 204,
+    // and in the answer his drawn head goes in steps (30 to 50 mm on ticks 228, 232, 236, 240, still between): the
+    // rest's 5 to 35 mm cannot hold through an answer that moves his head. The bars are read on the rest's ticks
+    // BEFORE HIS ANSWER BEGINS (all 40 where he does not answer); the whole rest is printed as before.
+    const whole = got.mms.slice(170, 170 + REST_TICKS);
+    const answerAt = got.acts.findIndex((a, i) => i >= 170 && a.startsWith("answer"));
+    const rest = answerAt >= 0 && answerAt < 170 + REST_TICKS ? got.mms.slice(170, Math.max(171, answerAt)) : whole;
+    const restMm = { least: Math.min(...rest), most: Math.max(...rest), wholeLeast: Math.min(...whole), wholeMost: Math.max(...whole), answerAt, idleToSaid: got.onSal[0] ? got.acts[got.onSal[0].tick - 31] ?? "" : "" };
     const told = `${set}, the ${place} of Sal's drawn head ${at3(at.toArray())}, the real wrist led to ${mmOff} mm off it ${at3(to)}: while it rested the drawn skin stood ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm from it; its nearest in the whole lead ${got.nearestMm.toFixed(0)} mm; the led wrist's largest step ${(n.mostStep() * 1000).toFixed(1)} mm a tick; held back by Sal (blockedBy.man) on ${got.heldBack} ticks; the shop said: ${got.said.map((s) => `${s.event} on tick ${s.tick}, the hand ${s.mm.toFixed(0)} mm from the drawn skin`).join("; ") || "nothing"}`;
     console.log(`MEASURED ${told}`);
+    console.log(`MEASURED ${set}, the ${place}, ${mmOff} mm: his answer begins ${answerAt < 0 ? "on no tick" : `on tick ${answerAt + 31}`}; the skin from the resting hand before it ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm (${rest.length} ticks), over the whole rest ${restMm.wholeLeast.toFixed(0)} to ${restMm.wholeMost.toFixed(0)} mm`);
     return { got, told, restMm };
   };
   const cells = (["rough", "film"] as const).flatMap((set) => PLACES.map((place) => [set, place] as const));
@@ -305,10 +316,15 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
   for (const [set, place] of cells) {
     row(set, place, 20, `${set} files, the ${place}: the wrist led slowly to rest 20 mm off the drawn skin is said on Sal, once`, async () => {
       const { got, told, restMm } = await play(set, place, 20);
-      // He goes on moving while the hand rests: the row is a row of a hand 20 mm off only if, while it rested, the skin stood between 5 and 35 mm from it.
+      // He goes on moving while the hand rests: the row is a row of a hand 20 mm off only if, while it rested and before he answered, the skin stood between 5 and 35 mm from it.
       expect(restMm.least, `the drawn skin's nearest to the resting hand: ${told}`).toBeGreaterThanOrEqual(5);
       expect(restMm.most, `the drawn skin's furthest from the resting hand: ${told}`).toBeLessThanOrEqual(35);
       expect(got.onSal.length, told).toBe(1);
+      // THE ANSWER FOLLOWS THE CONTACT (B8077): he sits idle on the tick the touch is said, and his body's answer begins after it, within 6 ticks.
+      const saidAt = got.onSal[0]!.tick - 31;
+      expect(restMm.idleToSaid, `his action on the tick the touch is said: ${told}`).toBe("idle");
+      expect(restMm.answerAt, `the tick his answer begins (the touch said on ${saidAt + 31}): ${told}`).toBeGreaterThan(saidAt);
+      expect(restMm.answerAt, `the tick his answer begins (the touch said on ${saidAt + 31}): ${told}`).toBeLessThanOrEqual(saidAt + 6);
       expect(got.said.length, told).toBe(1);
     });
   }
@@ -347,11 +363,13 @@ describe("the touch zone on Sal's head as drawn WHILE HE SERVES (the lead's B309
     const said: { event: string; tick: number; mm: number }[] = [];
     const mms: number[] = [];
     const serving: boolean[] = [];
+    const acts: string[] = [];
     let heldBack = 0;
     for (let i = 0; i < ticks + 60; i++) {
       const got = n.play(1);
       said.push(...got.said);
       mms.push(got.mms[0]!);
+      acts.push(got.acts[0]!);
       heldBack += got.heldBack;
       serving.push(n.world.shop.serve !== null);
     }
@@ -361,7 +379,15 @@ describe("the touch zone on Sal's head as drawn WHILE HE SERVES (the lead's B309
     const last = serving.lastIndexOf(true);
     const told = `${set}, the serve under way ${last < 0 ? "on no tick of the lead" : `to tick ${last + 56} of the night`}, the hand at rest on ticks 226 to ${225 + SERVE_REST_TICKS} (${servedInRest} of ${SERVE_REST_TICKS} in the serve): while it rested the drawn skin stood ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm from it; the led wrist's largest step ${(n.mostStep() * 1000).toFixed(1)} mm a tick; held back by Sal (blockedBy.man) on ${heldBack} ticks; the shop said: ${said.map((x) => `${x.event} on tick ${x.tick}, the hand ${x.mm.toFixed(0)} mm from the drawn skin`).join("; ") || "nothing"}`;
     console.log(`MEASURED ${told}`);
-    return { said, onSal: said.filter((x) => x.event.endsWith(".sal")), told, restMm, servedInRest };
+    // To the tick the touch is said, and through the whole rest (each tick: the night's tick, the skin's mm from the hand, his action).
+    const onSal = said.filter((x) => x.event.endsWith(".sal"));
+    const saidAt = onSal[0] ? onSal[0].tick - 56 : -1;
+    const before = saidAt >= 170 ? mms.slice(170, saidAt + 1) : rest;
+    const toSaid = { least: Math.min(...before), most: Math.max(...before) };
+    let jump = { mm: 0, tick: -1 };
+    for (let i = 171; i < 170 + SERVE_REST_TICKS; i++) if (Math.abs(mms[i]! - mms[i - 1]!) > jump.mm) jump = { mm: Math.abs(mms[i]! - mms[i - 1]!), tick: i + 56 };
+    console.log(`MEASURED ${set}, the serve: the touch said on tick ${saidAt + 56}; the skin from the resting hand to that tick ${toSaid.least.toFixed(0)} to ${toSaid.most.toFixed(0)} mm; its largest change in one tick of the rest ${jump.mm.toFixed(0)} mm on tick ${jump.tick}; the rest: ${mms.slice(170, 170 + SERVE_REST_TICKS).map((v, i) => `${170 + i + 56}:${v.toFixed(0)}:${acts[170 + i]}`).join(" ")}`);
+    return { said, onSal, told, restMm, toSaid, servedInRest };
   };
   // RED, both tiers, Dec 7, 2026, 7:34 PM MT, on the shop's b7bb779a (the zones aimed at world.men.Sal.head): the
   // hand rested 19 to 20 mm off the drawn crown on all 16 ticks, in the serve, and the shop said nothing. An expected
@@ -372,14 +398,29 @@ describe("the touch zone on Sal's head as drawn WHILE HE SERVES (the lead's B309
   // 11.6 mm rough, 10.7 mm film at the most from the drawn skin's middle through the serve), and this commit aims the
   // zones at it. MEASURED 8:17 PM MT on a scratch of the shop's eefc57cd with 80f8c892: with his sum and the zones
   // still on world.men.Sal.head both rows failed as marked; 8:20 PM MT with the zones on the head as drawn both pass.
+  //
+  // TWO ROWS OF ONE (Dec 15, 2026; the lead's B8108: "fix real failures, do not ease the bars"). MEASURED 10:34 PM MT (clock read) on
+  // the stage 5e8e190f512e, both tiers: the touch is said once, on tick 226, the hand 20 mm from the drawn skin; on
+  // tick 228 the drawn skin stands 160 mm (rough) and 149 mm (film) from the hand that was 20 mm off it on tick 227:
+  // his head as drawn goes about 140 mm in ONE tick, his action "serve" before and after, and the hand, led 20 mm a
+  // tick, is back at 20 mm on tick 234. The row was red on the rest's 5 to 35 mm and never came to what the shop
+  // says. It is two rows now, the same bars: (1) what the shop says, the hand's distance read to the tick it is said;
+  // (2) the rest's 5 to 35 mm over all 16 ticks, a plain row, RED while his head jumps (the men's: src/scenes/sal).
   it.each(["rough", "film"] as const)("%s files, while Sal serves: the wrist resting 20 mm off the drawn crown is said on Sal, once", async (set) => {
-    const { said, onSal, told, restMm, servedInRest } = await play(set);
+    const { said, onSal, told, toSaid, servedInRest } = await play(set);
     // The row is a row of a hand at rest 20 mm off his crown while he serves: every tick of the rest in the serve,
-    // the skin between 5 and 35 mm from the resting hand.
+    // the skin between 5 and 35 mm from the resting hand to the tick the touch is said.
+    expect(servedInRest, told).toBe(SERVE_REST_TICKS);
+    expect(toSaid.least, `the drawn skin's nearest to the resting hand, to the tick it is said: ${told}`).toBeGreaterThanOrEqual(5);
+    expect(toSaid.most, `the drawn skin's furthest from the resting hand, to the tick it is said: ${told}`).toBeLessThanOrEqual(35);
+    expect(onSal.length, told).toBe(1);
+    expect(said.length, told).toBe(1);
+  });
+
+  it.each(["rough", "film"] as const)("%s files, while Sal serves and is touched: his head as drawn stays under the resting hand, the skin 5 to 35 mm from it on all 16 ticks of the rest", async (set) => {
+    const { told, restMm, servedInRest } = await play(set);
     expect(servedInRest, told).toBe(SERVE_REST_TICKS);
     expect(restMm.least, `the drawn skin's nearest to the resting hand: ${told}`).toBeGreaterThanOrEqual(5);
     expect(restMm.most, `the drawn skin's furthest from the resting hand: ${told}`).toBeLessThanOrEqual(35);
-    expect(onSal.length, told).toBe(1);
-    expect(said.length, told).toBe(1);
   });
 });
