@@ -19,7 +19,7 @@ import { capDrawHold } from "./drawheight";
 export { makeSalFineGiver };
 import { backStepsOf, bakeBackReach, type BackReach } from "./back";
 import { slideBackStepsOf } from "./slideback";
-import { CHANGE_OUT, ROLL_IN, rollBreakStepsOf } from "./rollbreak";
+import { CHANGE_OUT, ROLL_IN, makeSalRollHomeGiver, rollBreakStepsOf } from "./rollbreak";
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -179,6 +179,7 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
   const k = Math.max(1, Math.round(clk.tickHz / clk.puppetStepHz));
   const clipNames = new Set(tracks.keys());
   const fineGiver = seat ? makeSalFineGiver(cfg, seat) : null;
+  const rollHomeGiver = seat ? makeSalRollHomeGiver(cfg, seat) : null;
 
   const makeSteps = (
     track: BakedTrack,
@@ -214,7 +215,7 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
 
     // 0b. A roll of the player's he breaks and the stacks of its change (./rollbreak.ts): his body has no clip
     // for it, his arm is laid by that plan, and the steps are the plan's.
-    if ((move.kind as string) === ROLL_IN || (move.kind as string) === CHANGE_OUT) return rollBreakStepsOf(move);
+    if ((move.kind as string) === ROLL_IN || (move.kind as string) === CHANGE_OUT) return rollHomeGiver?.(move) ?? rollBreakStepsOf(move);
 
     // Resolve the clip that Sal's body actually plays for `move.action` / `move.variant`.
     const played = playedFor(move.action, move.variant, clipNames);

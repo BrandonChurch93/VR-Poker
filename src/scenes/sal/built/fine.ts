@@ -21,6 +21,13 @@ import type { HandMove, HandSteps, StepsGiver } from "../../table/handsteps";
 
 /** The puppet's action of the take. One name: the table reads it in TAKE_ACTIONS (src/scenes/table/handsteps.ts). */
 export const TAKE_ACTION = "take the money";
+/**
+ * His action on a roll of the player's that the game breaks (./rollbreak.ts has its seated plan). Where the roll
+ * lies further than his seated arm reaches and a price is owed (puppet/system.ts), the action is laid by THIS
+ * move: he stands and bends as for a take, his hand on the roll, the roll to his in place, the change out before
+ * the player (`FineAsk.kind` "roll"). The lead's B8773, B8783 and B8790, Dec 16, 2026.
+ */
+export const ROLL_ACTION = "break a roll";
 
 export const FINE = {
   /** TUNING. The whole take, ticks: 5 seconds. The touch is the action's `grab` mark (0.4), the let go its `release` (0.8). */
@@ -57,6 +64,24 @@ export const FINE = {
   sitHome: 0.6,
   /** His bend on a step is the least that brings his shoulder within this share of his arm's length of the wrist. */
   armShare: 0.96,
+  /**
+   * A ROLL BROKEN WHERE IT LIES AT THE PLAYER'S PLACE. The action's ticks: its touch (the script's 0.30 of it)
+   * falls on tick 120, the take's own touch, so he rises at the take's pace (MEASURED on the take, rough body:
+   * his head 51.7 mm a tick at the most, his hold 48.3; in the action's own 52 ticks the same rise would be 7.5
+   * times that). The roll is at his in place at 0.55, the change let go at 0.82: the script's shares of the action.
+   */
+  rollTicks: 400,
+  rollTouchShare: 0.3,
+  rollMoneyShare: 0.55,
+  rollLetGoShare: 0.82,
+  /** Before the let go of the change his hold goes from `out0` to `out` over this many steps, by the square of the time: the stacks are moving when he lets go (B8625). */
+  rollPushSteps: 2,
+  /** TUNING. His arm comes to the break's hold from where his pose has it over this many steps (MEASURED at 2, a break that cut "call the ante": his hold went 137.3 and 125.6 mm in its first two steps). */
+  rollArmSteps: 8,
+  /** TUNING. His hand's way home after the change is down: this share of it is eased, the rest at an even pace (the way is the longest of the action and has the fewest steps). */
+  rollHomeEase: 0.3,
+  /** TUNING. He sits from this share of his hand's way home to its end. */
+  rollSitFrom: 0,
 } as const;
 
 /**
@@ -98,21 +123,43 @@ export const forwardOf = (up: number): number => clamp01((up - 0.7) / 0.3);
 /** The take's arguments in his state: the row's kind and number, the top stack's middle, where the money goes. */
 export const fineArgs = (kind: "fine" | "purchase", n: number, top: Vec3, to: Vec3): unknown[] => [kind, n, top[0], top[1], top[2], to[0], to[1], to[2]];
 
+/** The arguments of a roll broken at the player's place: the hold's own places, on the roll, at his in place, where the push of the change begins and where it is let go. */
+export const fineRollArgs = (n: number, on: Vec3, inAt: Vec3, out0: Vec3, out: Vec3): unknown[] => ["roll", n, ...on, ...inAt, ...out0, ...out];
+
 export interface FineAsk {
-  kind: "fine" | "purchase";
+  kind: "fine" | "purchase" | "roll";
   n: number;
+  /** A take: the top stack's middle and where the money goes. A roll: his hold's place on the roll and at his in place. */
   top: Vec3;
   to: Vec3;
+  /** A roll only: his hold where the push of the change begins and where it is let go. */
+  out0?: Vec3;
+  out?: Vec3;
 }
 
 /** Reads `fineArgs` back; null where the arguments are not a take's. */
 export const fineAskOf = (args: readonly unknown[] | undefined): FineAsk | null => {
   if (!args || args.length < 8) return null;
   const kind = args[0];
+  if (kind === "roll") {
+    if (args.length < 14) return null;
+    const r = args.slice(1, 14).map(Number);
+    if (!r.every(Number.isFinite)) return null;
+    return { kind, n: r[0]!, top: [r[1]!, r[2]!, r[3]!], to: [r[4]!, r[5]!, r[6]!], out0: [r[7]!, r[8]!, r[9]!], out: [r[10]!, r[11]!, r[12]!] };
+  }
   if (kind !== "fine" && kind !== "purchase") return null;
   const nums = args.slice(1, 8).map(Number);
   if (!nums.every(Number.isFinite)) return null;
   return { kind, n: nums[0]!, top: [nums[1]!, nums[2]!, nums[3]!], to: [nums[4]!, nums[5]!, nums[6]!] };
+};
+
+/** The steps of a roll broken at the player's place, of `ticks` ticks at `k` a step: the whole, the touch on the roll, the step it is at his in place and the change in his hand, the let go of the change. */
+export const fineRollStepsOf = (ticks: number, k: number): { steps: number; touch: number; money: number; letGo: number } => {
+  const steps = Math.max(12, Math.floor(ticks / k));
+  const touch = Math.max(2, Math.round((ticks * FINE.rollTouchShare) / k));
+  const money = Math.max(touch + 2, Math.round((ticks * FINE.rollMoneyShare) / k));
+  const letGo = Math.max(money + FINE.rollPushSteps + 1, Math.round((ticks * FINE.rollLetGoShare) / k));
+  return { steps: Math.max(steps, letGo + 3), touch, money, letGo };
 };
 
 /** The steps of a take of `ticks` ticks at `k` ticks a step: the whole, the step of the touch, the step of the let go. */
@@ -142,11 +189,45 @@ export interface FineStep {
 const lifted = (p: Vec3, share: number, lift: number): Vec3 => [p[0], p[1] + lift * Math.sin(Math.PI * clamp01(share)), p[2]];
 
 /**
+ * A ROLL BROKEN AT THE PLAYER'S PLACE, his right hold on step `j`: out to the roll (on it one step before the
+ * touch), with it to his in place, with the change to where its push begins, along the push to the let go, home.
+ * `ask.top` and the rest are the hold's own places (./rollbreak.ts names them), so nothing is laid over them.
+ */
+const rollHoldAt = (j: number, ticks: number, k: number, ask: FineAsk, rest: Vec3): { hold: Vec3; arm: number; phase: "rest" | "out" | "carry" | "home"; f: number } => {
+  const { steps, touch, money, letGo } = fineRollStepsOf(ticks, k);
+  if (j <= 0 || j >= steps) return { hold: rest, arm: 0, phase: "rest", f: 0 };
+  const out = ask.out ?? ask.to;
+  const out0 = ask.out0 ?? out;
+  const arm = Math.min(1, j / FINE.rollArmSteps, (steps - j) / 2);
+  if (j <= touch) {
+    const f = clamp01(j / (touch - 1));
+    const g = (f - FINE.outLag) / (1 - FINE.outLag);
+    return { hold: lifted(lerp3(rest, ask.top, smooth(g)), g, FINE.liftOutM), arm, phase: "out", f };
+  }
+  if (j <= money) {
+    const f = clamp01((j - touch) / (money - 1 - touch));
+    return { hold: lifted(lerp3(ask.top, ask.to, smooth(f)), f, FINE.liftCarryM), arm, phase: "carry", f };
+  }
+  if (j <= letGo) {
+    const from = letGo - FINE.rollPushSteps;
+    if (j <= from) {
+      const g = clamp01((j - money) / Math.max(1, from - money));
+      return { hold: lifted(lerp3(ask.to, out0, smooth(g)), g, FINE.liftCarryM), arm, phase: "carry", f: 1 };
+    }
+    const w = (j - from) / FINE.rollPushSteps;
+    return { hold: lerp3(out0, out, w * w), arm, phase: "carry", f: 1 };
+  }
+  const f = clamp01((j - letGo) / (steps - 1 - letGo));
+  return { hold: lifted(lerp3(out, rest, f + FINE.rollHomeEase * (smooth(f) - f)), f, FINE.liftHomeM), arm, phase: "home", f };
+};
+
+/**
  * His right hold on step `j` of the take (0 the first of the action), in the room, and how much the arm is the
  * take's. `rest` is where his hold lies at rest. This is what his hand's steps tell the table (./handsteps.ts)
  * and what his arm is solved to (./finerig.ts): one place.
  */
 export const fineHoldAt = (j: number, ticks: number, k: number, ask: FineAsk, rest: Vec3): { hold: Vec3; arm: number; phase: "rest" | "out" | "carry" | "home"; f: number } => {
+  if (ask.kind === "roll") return rollHoldAt(j, ticks, k, ask, rest);
   const { steps, touch, letGo } = fineStepsOf(ticks, k);
   if (j <= 0 || j >= steps) return { hold: rest, arm: 0, phase: "rest", f: 0 };
   const at: Vec3 = [ask.top[0], ask.top[1] + FINE.cupM, ask.top[2]];
@@ -176,9 +257,12 @@ export const fineHoldAt = (j: number, ticks: number, k: number, ask: FineAsk, re
 export const fineStepAt = (j: number, ticks: number, k: number, ask: FineAsk, rest: Vec3, seat: FineSeat): FineStep => {
   const h = fineHoldAt(j, ticks, k, ask, rest);
   if (h.phase === "rest") return { up: 0, forward: 0, bend: 0, hold: h.hold, arm: 0 };
-  const { steps, touch, letGo } = fineStepsOf(ticks, k);
-  const sitFrom = touch + FINE.sitFrom * (letGo - 1 - touch);
-  const sitTo = letGo + FINE.sitHome * (steps - 1 - letGo);
+  // A roll: he stands from the touch to the let go of the change (it is set down where it lies, at the player's
+  // place) and sits on his hand's way home.
+  const roll = ask.kind === "roll" ? fineRollStepsOf(ticks, k) : null;
+  const { steps, touch, letGo } = roll ? { steps: roll.steps, touch: roll.touch, letGo: roll.letGo } : fineStepsOf(ticks, k);
+  const sitFrom = roll ? roll.letGo + FINE.rollSitFrom * (steps - 1 - roll.letGo) : touch + FINE.sitFrom * (letGo - 1 - touch);
+  const sitTo = roll ? steps - 1 : letGo + FINE.sitHome * (steps - 1 - letGo);
   const up = h.phase === "out" ? smooth(h.f / FINE.upBy) : 1 - smooth((j - sitFrom) / (sitTo - sitFrom));
   const forward = forwardOf(up);
   return { up, forward, bend: fineBendFor(fineOwn(h.hold, seat.at, seat.forward), up, forward) ?? 1, hold: h.hold, arm: h.arm };
@@ -190,9 +274,9 @@ export const fineOn = (
   tick: number,
   k: number,
 ): { ask: FineAsk; j: number; ticks: number } | null => {
-  if (s.action !== TAKE_ACTION) return null;
+  if (s.action !== TAKE_ACTION && s.action !== ROLL_ACTION) return null;
   const ask = fineAskOf(s.args);
-  if (!ask) return null;
+  if (!ask || (ask.kind === "roll") !== (s.action === ROLL_ACTION)) return null;
   const ticks = s.actionUntil - s.actionSince;
   if (!(ticks > 0) || tick < s.actionSince) return null;
   return { ask, j: Math.floor((tick - s.actionSince) / k), ticks };

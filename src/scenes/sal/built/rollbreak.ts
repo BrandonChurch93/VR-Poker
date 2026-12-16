@@ -29,10 +29,14 @@
 // What it does not do: his fingers do not close on the roll or on the stacks (the hand is laid as the slide
 // back's is); the roll is not seen going into a pocket; his trunk is not turned and he does not rise for it, so
 // it reaches no further than his arm does from his seat.
-import type { Thing, Vec3 } from "../../../core/world";
+import type { Thing, ThingsSlice, Vec3 } from "../../../core/world";
 import { kindOf } from "../../table/kinds";
-import type { HandMove, HandSteps } from "../../table/handsteps";
-import { SEAT_NAMES, TABLE, placeOf } from "../../table/layout";
+import { pathAt, pathEnd } from "../../table/cards";
+import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+import type { HandMove, HandSteps, StepsGiver } from "../../table/handsteps";
+import { FINE_PIVOTS, fineAskOf, fineBendFor, fineHoldAt, fineOwn, fineRollArgs, fineRollStepsOf, fineRoom } from "./fine";
+import { SEAT_NAMES, TABLE, pileSpots, placeOf } from "../../table/layout";
+import { isPastLineOf, moneyOf, stacksWorth } from "../../table/money";
 import { MAX_LEAN_RAD, type ServePlan } from "./serve";
 import { SLIDE_BACK, slideBackEnd, slideBackShare, type SlideBack, type SlidingMan } from "./slideback";
 
@@ -276,9 +280,192 @@ export const rollBreakStepsOf = (move: Readonly<HandMove>): HandSteps | null => 
   };
 };
 
+/** Whether a stamp's action is the one laid by his standing body (./fine.ts, a roll at the player's place): then this file's seated plan is not its. */
+const standsFor = (args: unknown): boolean => {
+  if (typeof args !== "string" || args.length < 8) return false;
+  try {
+    const a: unknown = JSON.parse(args);
+    return Array.isArray(a) && fineAskOf(a)?.kind === "roll";
+  } catch {
+    return false;
+  }
+};
+
+// A ROLL THAT LIES AT THE PLAYER'S PLACE, FOR A PRICE (the lead's B8773, B8783 and B8790, Dec 16, 2026: "give Sal
+// a real break at the start of the purchase"; "build reach without violating arm length"; the table may wait
+// past the 52 ticks). MEASURED: seated, his hold on the home roll (-165, 292) is 1.124 m from his shoulder at
+// rest and no bend of his brings his arm to it; he must rise 200 mm at the least. His take of a price is that
+// move (./fine.ts), so the break is laid by it: the puppet writes the hold's places below as the action's
+// arguments and gives it the take's pace; the drawer, his head's reading and this giver read the same step.
+
+/**
+ * THE CHANGE OF A BREAK HE STANDS FOR IS SET DOWN WHERE IT LIES. His hand carries it back to the player's piles
+ * and lets each stack go at its own place: nothing slides on after his let go. `overM` is how far over the
+ * highest stack's top face his hold stands at the let go; `knuckles` is where the roots of his middle and ring
+ * fingers stand from his hold, flat, in the room, his hand turned as it rests (MEASURED on the rough body, night
+ * seed 1987, steps 30 to 82 of the break: middle_1_R at 9, 42, 33 mm and ring_1_R at -20, 27, 42 mm from the
+ * hold, the same on every step): the stacks' middle is set under them. `downM`: his hold comes down this far
+ * on them in the last steps. `apartMostM`: a stack that lands further than this from that middle, flat, is not
+ * his hand's (a reserve pile on the rail): the giver answers nothing for it.
+ */
+export const ROLL_HOME = {
+  overM: 0.004,
+  knuckles: [-0.0055, 0.0375] as readonly [number, number],
+  downM: 0.03,
+  apartMostM: 0.09,
+};
+
+/**
+ * Where his hold stands at the let go of a home break's change of `n` stacks, or null when it cannot be told.
+ * `sent`: the table has sent the change (the end of each stack's way, table/cards.ts). Not yet (the
+ * game's own tick): by the table's rule (table/money.ts `nextPile`: the lower of the player's two piles, the
+ * first when they are level), counted on the stacks that lie at his two spots.
+ */
+const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean): Vec3 | null => {
+  const lands: Vec3[] = [];
+  if (sent) {
+    for (const t of things.list) {
+      if (!t || t.kind !== "stack" || t.where !== "man" || !t.data || t.data.mvSeat !== "Sal" || t.data.mvKind !== CHANGE_OUT || t.data.mvAlone === true || typeof t.data.mvSince === "number") continue;
+      if (t.data.path !== true) continue;
+      const to = pathAt(things.list, t, pathEnd(t)).p;
+      if (to.every((v) => Number.isFinite(v))) lands.push([to[0], to[1], to[2]]);
+    }
+  } else {
+    const spots = pileSpots("You").slice(0, 2);
+    if (spots.length < 2) return null;
+    const counts = spots.map((sp) => things.list.filter((t) => t && t.kind === "stack" && t.where === "table" && Math.hypot(t.p[0] - sp.at[0], t.p[2] - sp.at[1]) <= 0.03).length);
+    for (let i = 0; i < n; i++) {
+      const pile = counts[1]! < counts[0]! ? 1 : 0;
+      lands.push([spots[pile]!.at[0], TABLE.feltY + (counts[pile]! + 0.5) * STACK_HIGH, spots[pile]!.at[1]]);
+      counts[pile] = counts[pile]! + 1;
+    }
+  }
+  if (lands.length === 0) return null;
+  let x = 0;
+  let z = 0;
+  let top = -Infinity;
+  for (const p of lands) {
+    x += p[0] / lands.length;
+    z += p[2] / lands.length;
+    top = Math.max(top, p[1] + STACK_HIGH * 0.5);
+  }
+  return [x - ROLL_HOME.knuckles[0], top + ROLL_HOME.overM, z - ROLL_HOME.knuckles[1]];
+};
+
+/**
+ * The arguments of a break he stands for, or null. The roll is the one the table has sent him and no action of
+ * his is written on yet; on the game's own tick, before the table has sent it (the table steps before the game),
+ * the one the table will send: its own rule (table/money.ts `breakRoll`: one that lies past the player's line
+ * before one that lies at his place; one in his hand is not the dealer's hand's). Null where the roll lies
+ * within his seated reach (this file's seated plan) or out of his standing one. `seat` is his root's place and
+ * the way it faces. The giver below answers only for a roll that lies where these arguments have his hold.
+ */
+export const rollBreakHomeArgs = (things: ThingsSlice | undefined, seat: { at: Vec3; forward: Vec3 }): (string | number)[] | null => {
+  if (!things || !Array.isArray(things.list)) return null;
+  let roll: Thing | null = null;
+  for (const t of things.list) {
+    if (!t || t.kind !== "roll" || t.where === "away" || !t.data || t.data.mvSeat !== "Sal" || t.data.mvKind !== ROLL_IN || t.data.mvAlone === true) continue;
+    if (typeof t.data.mvSince === "number") continue;
+    if (!roll || num(t.data.mvFirst) > num(roll.data.mvFirst)) roll = t;
+  }
+  let lay: Vec3;
+  let of: number;
+  if (roll) {
+    const from: Vec3 = [num(roll.data.mvFx), num(roll.data.mvFy), num(roll.data.mvFz)];
+    lay = from.every((v) => Number.isFinite(v)) ? from : [roll.p[0], roll.p[1], roll.p[2]];
+    of = stacksWorth(roll);
+  } else {
+    const rolls = moneyOf(things, "You").filter((t) => t.kind === "roll");
+    const lies = (t: Thing): boolean => t.where === "table" && t.heldBy === null && t.data.path !== true;
+    const next = rolls.find((t) => lies(t) && isPastLineOf("You", [t.p[0], t.p[2]])) ?? rolls.find(lies) ?? rolls[0];
+    if (!next || !lies(next)) return null;
+    lay = [next.p[0], next.p[1], next.p[2]];
+    of = stacksWorth(next);
+  }
+  if (!lay.every((v) => Number.isFinite(v)) || rollBreakReaches(lay)) return null;
+  const on = rollBreakHoldOnRoll(lay);
+  if (fineBendFor(fineOwn(on, seat.at, seat.forward), 1, 1) === null) return null;
+  const n = Math.max(1, Math.round(Number.isFinite(of) ? of : 1));
+  const out = rollHomeHoldOut(things, n, roll !== null);
+  if (!out || fineBendFor(fineOwn(out, seat.at, seat.forward), 1, 1) === null) return null;
+  const out0: Vec3 = [out[0], out[1] + ROLL_HOME.downM, out[2]];
+  return fineRollArgs(n, on, rollBreakHoldIn(), out0, out) as (string | number)[];
+};
+
+/**
+ * Whether the table has sent him the roll the arguments of a break he stands for were made for: a roll that is
+ * his hand's to bring in ("roll_in"), not gone alone, lying where the arguments have his hold. Asked by his
+ * puppet one step into the action: with no such roll (a table that does not give him the roll, or another roll
+ * than the one foreseen) he does not stand for it.
+ */
+export const rollBreakHomeHolds = (things: ThingsSlice | undefined, args: readonly unknown[] | undefined): boolean => {
+  const ask = fineAskOf(args);
+  if (!ask || ask.kind !== "roll" || !things || !Array.isArray(things.list)) return false;
+  for (const t of things.list) {
+    if (!t || t.kind !== "roll" || t.where === "away" || !t.data || t.data.mvSeat !== "Sal" || t.data.mvKind !== ROLL_IN || t.data.mvAlone === true) continue;
+    const from: Vec3 = [num(t.data.mvFx), num(t.data.mvFy), num(t.data.mvFz)];
+    if (!from.every((v) => Number.isFinite(v))) continue;
+    const on = rollBreakHoldOnRoll(from);
+    if (Math.hypot(on[0] - ask.top[0], on[1] - ask.top[1], on[2] - ask.top[2]) <= 0.001) return true;
+  }
+  return false;
+};
+
+/** Whether the table has given his hand any stack of a broken roll's change that no action is written on yet, or that his action of `since` is written on. */
+export const rollBreakChangeIsHis = (things: ThingsSlice | undefined, since: number): boolean =>
+  !!things &&
+  Array.isArray(things.list) &&
+  things.list.some((t) => !!t && t.kind === "stack" && !!t.data && t.data.mvSeat === "Sal" && t.data.mvKind === CHANGE_OUT && t.data.mvAlone !== true && (typeof t.data.mvSince !== "number" || t.data.mvSince === since));
+
+/**
+ * THE GIVER OF A BREAK HE STANDS FOR: the roll from the touch to the step it is at his in place, riding as it lay
+ * under his hold; a stack of the change from that step to the let go, where it will lie, carried by his hold (ROLL_HOME).
+ * The hold is the one his body is drawn with (./fine.ts `fineHoldAt`, on his puppet's steps). Null: another
+ * move, an action with no such arguments, or a roll that does not lie where the arguments have his hold.
+ */
+export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forward: Vec3 }): StepsGiver => {
+  const clk = clockNumbers(cfg);
+  const k = Math.max(1, Math.round(clk.tickHz / clk.puppetStepHz));
+  return (move: Readonly<HandMove>): HandSteps | null => {
+    const kind = move.kind as string;
+    if (move.seat !== "Sal" || (kind !== ROLL_IN && kind !== CHANGE_OUT) || move.action !== ROLL_BREAK_ACTION) return null;
+    const ask = fineAskOf(move.args);
+    const since = move.actionSince;
+    const until = move.actionUntil;
+    if (!ask || ask.kind !== "roll" || typeof until !== "number" || !Number.isFinite(since) || !(until > since)) return null;
+    const ticks = until - since;
+    const st = fineRollStepsOf(ticks, k);
+    const rest = fineRoom(FINE_PIVOTS.holdRest, seat.at, seat.forward);
+    const hold = (tick: number): Vec3 => fineHoldAt(Math.max(0, Math.floor((tick - since) / k)), ticks, k, ask, rest).hold;
+    if (kind === ROLL_IN) {
+      const touch = since + st.touch * k;
+      const letGo = since + st.money * k;
+      const on = rollBreakHoldOnRoll(move.from);
+      if (move.thingKind !== "roll" || move.first > touch || Math.hypot(on[0] - ask.top[0], on[1] - ask.top[1], on[2] - ask.top[2]) > 0.001) return null;
+      return { touch, letGo, holdAt: (tick: number) => hold(clamp(tick, touch, letGo)) };
+    }
+    if (move.thingKind !== "stack") return null;
+    const touch = Math.max(move.first, since + st.money * k);
+    const letGo = since + st.letGo * k;
+    if (touch >= letGo) return null;
+    // THE WAD: each stack rides where it will lie, carried by how far his hold is from its place at the let go.
+    const out = ask.out ?? ask.to;
+    const to = move.to;
+    if (Math.hypot(to[0] - (out[0] + ROLL_HOME.knuckles[0]), to[2] - (out[2] + ROLL_HOME.knuckles[1])) > ROLL_HOME.apartMostM) return null;
+    return {
+      touch,
+      letGo,
+      holdAt: (tick: number) => {
+        const h = hold(clamp(tick, touch, letGo));
+        return [to[0] + h[0] - out[0], to[1] + h[1] - out[1], to[2] + h[2] - out[2]];
+      },
+    };
+  };
+};
+
 const isPiece = (t: Readonly<Thing>): boolean => {
   const d = t.data;
-  if (!d || d.mvSeat !== "Sal" || d.mvAction !== ROLL_BREAK_ACTION || d.mvAlone === true) return false;
+  if (!d || d.mvSeat !== "Sal" || d.mvAction !== ROLL_BREAK_ACTION || d.mvAlone === true || standsFor(d.mvArgs)) return false;
   if (!((d.mvKind === ROLL_IN && t.kind === "roll") || (d.mvKind === CHANGE_OUT && t.kind === "stack"))) return false;
   return Number.isFinite(num(d.mvSince)) && Number.isFinite(num(d.mvUntil)) && num(d.mvUntil) > num(d.mvSince);
 };
