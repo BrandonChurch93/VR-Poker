@@ -105,7 +105,7 @@ export const glassOf = (
  * Puff ember/cheek draw envelopes for built performances where Sal keeps the cigar in his mouth
  * (`!r.cigar`) and plays `puff_*` beats. Derived purely from `record.seated.film.json` (`held`, `heldNames`):
  * `home` / `puff_*_out` -> 0, `puff_*_chest` -> 1, `puff_*_in` -> 0.35 when between two `puff_*_chest` beats
- * (mid-dip of a double puff), else 1.
+ * (mid-dip of a double puff), else 1. His tell's four quick puffs are named `tell_in` (1) and `tell_out` (0).
  */
 export const puffOf = (rows: readonly RecordRow[]): Record<string, PuffStepsRow> => {
   const out: Record<string, PuffStepsRow> = {};
@@ -113,7 +113,7 @@ export const puffOf = (rows: readonly RecordRow[]): Record<string, PuffStepsRow>
     if (r.cigar) continue;
     const names = r.heldNames ?? [];
     const held = r.held ?? [];
-    const hasPuff = names.some((n) => n.startsWith("puff_") && n !== "puff_reach" && n !== "puff_away");
+    const hasPuff = names.some((n) => (n.startsWith("puff_") && n !== "puff_reach" && n !== "puff_away") || n === "tell_in");
     if (!hasPuff || names.length !== held.length) continue;
     const knots: [number, number][] = [];
     for (let i = 0; i < names.length; i++) {
@@ -223,6 +223,8 @@ export const readInput = (
       steps: Object.fromEntries(performances.map((p) => [p.name, p.steps])),
       aboutDrawn: "The seconds of the performance that is drawn for each of the puppet's actions and each of its variants (played.ts says which performance), by the man's unit; null where no performance is drawn. src/scenes/sal/puppet/actions.ts reads it for the actions he picks on his own (the lead, B191).",
       drawn: { sal: Object.fromEntries(Object.entries(ACTIONS).map(([action, def]) => [action, Array.from({ length: def.variants }, (_x, v) => drawnSeconds(action, v))])) },
+      aboutDrawnByArgs: "The same for an action whose performance its arguments pick and the puppet does not draw (actions.ts, byArgs: whom the pot goes to, the thing done to him): the seconds of each of them, by its number.",
+      drawnByArgs: { sal: Object.fromEntries(Object.entries(ACTIONS).filter(([, def]) => def.byArgs).map(([action, def]) => [action, Array.from({ length: def.byArgs! }, (_x, v) => drawnSeconds(action, v))])) },
     },
     null,
     1,

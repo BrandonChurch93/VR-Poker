@@ -3,6 +3,7 @@
 // The men never guess: an action of the game starts because the game said so, on the tick it said so.
 import { config, type ShowcaseConfig } from "../../../core/config";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../../../game/events";
+import { answers } from "./actions";
 
 /** One thing a man does about a happening. `must`: an action of the game, it cuts what he is doing. */
 export interface Response {
@@ -106,7 +107,9 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // ---- things the player does ----
   cards_seen: (e, me) => (e.by.includes(me) ? [{ action: "lean in", look: "You" }] : none()),
   drink_poured_for: (e, me) => (e.man === me ? [{ action: "sip" }] : lookAt("You")),
-  thing_done: (e, me) => (e.man === me || e.man === null ? lookAt("You") : none()),
+  // A thing done to him that his body has an answer of its own to (actions.ts, ANSWER_EVENTS): he does it when
+  // he is free, as any reaction. Any other thing done to him, or to no man: a look, as before.
+  thing_done: (e, me) => (e.man === me && answers(me, e.name) ? [{ action: "answer", args: [e.name], look: "You" }] : e.man === me || e.man === null ? lookAt("You") : none()),
   money_spent: (e, me, _t, c) => ((e.to === "house" ? dealer(c) : e.to) === me ? [{ action: "take the money", look: "You" }] : none()),
   // ---- not happenings at the table ----
   line_said: () => none(),

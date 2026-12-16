@@ -235,6 +235,10 @@ describe("a laugh cut under its own line goes on from the pose he left", () => {
       const before = { action: m.action, variant: m.variant, since: m.actionSince, line: m.lineId, lineSince: m.lineSince };
       m.before = before;
       m.befores = [before, ...m.befores].slice(0, 4);
+      // The two fields the puppet writes on a start over an action that had not run out (puppet/system.ts, `s.cut`,
+      // `s.cutOf`): the faces ease the laugh's cap out by them (B4631). Left out, the state is one no night holds.
+      m.cut = true;
+      m.cutOf = { action: before.action, variant: before.variant, since: before.since, line: before.line, lineSince: before.lineSince };
       m.action = "idle";
       m.variant = 0;
       m.actionSince = cut;
