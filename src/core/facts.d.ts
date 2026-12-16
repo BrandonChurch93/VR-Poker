@@ -7,6 +7,12 @@ declare module "virtual:vr-poker-facts" {
     configSha256: string;
     lookSha256: string;
     sdk: string;
+    /**
+     * The register's own totals of stand-ins (parts/PARTS.json), counted by the build (tools/lib/facts.mjs,
+     * `registerFacts`; B8065, B8068): its rows, its stand-in rows, those by unit and their ids. Null or absent
+     * where the build had no register; the page reads it through `registerOf` of src/capture/meninfo.ts.
+     */
+    register?: { rows: number; standIn: number; byUnit: Record<string, number>; ids: string[] } | null;
   };
   export default facts;
 }
