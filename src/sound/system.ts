@@ -224,6 +224,7 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
       return { id: "cards.slide", source: `seat:${e.seat}`, force: TUNING.plainForce };
     case "hand_shown":
       return { id: "cards.flip", source: `seat:${e.seat}`, force: TUNING.plainForce };
+    // The rule alone. In the game the row waits for the hand that moves the pot (stepRake, below).
     case "pot_pushed":
       return { id: "money.rake", source: "table", force: TUNING.plainForce };
     case "keys_staked":
@@ -273,10 +274,94 @@ export const stepShuffle = (world: World, ctx: Ctx): SoundEvent | null => {
   return riffle ? (sounding(world, ctx, riffle) ?? null) : null;
 };
 
+// ---- the pot raked in (Dec 16, 2026; the lead's B8587: "an evidence-backed source keyed to the real grab") ----
+// The list: money.rake, "The pot raked in", from "the pot as it is pulled in". The game says `pot_pushed` on one tick;
+// the table sends the pot's pieces on the next and writes on each whose hand moves it and by which action of his (the
+// stamp: mvKind "pot", mvFirst, mvAction, mvSince, mvAlone, mvCut; src/scenes/table/handsteps.ts, `stampMen`). A piece
+// is drawn standing until that hand's touch (`placeOnMove`), and the built dealer's touch is the step his clip's hands
+// meet the pile, counted from the start of his action (src/scenes/sal/built/handsteps.ts, POT: `handsMeetThePile[0]`
+// of the record, `touch = max(first, actionSince + step * k)`). MEASURED Dec 16, 2026, night.first of seeds 2, 5 and
+// 1987 with the built dealer's giver, 53 pots: the first piece is touched 24 ticks after "pull in the pot" starts and
+// 44 after "push the pot" starts, every pot, every variant, one hand and two; the row written on `pot_pushed` came
+// 25 to 48 ticks before it. So the row waits and is written on the tick of that touch:
+//   a pot with a hand at it     the tick of the touch, by the stamp's own action and start
+//   his action cut before it    the tick of the cut: the pieces go alone from that tick (`placeOnMove`, `cutAt`)
+//   a pot with no hand at it    (`mvAlone`: he began no pot action within one puppet step) the tick the stamp was
+//                               written, when the first piece leaves
+//   a pot shared                one `pot_pushed`, one action of his, one touch: one row
+//   no piece sent at all        (no table, or nothing in the middle) the rule alone, on the tick after it was said
+// The sound reads the table and the men and writes nothing of theirs. The steps are held against the body's record
+// and against the built dealer's own answer by tests/sound.rake.test.ts.
+
+/** The puppet step of his action on which the built dealer's hands meet the pile (the body's record, read). */
+export const RAKE_TOUCH_STEPS: Readonly<Record<string, number>> = { "pull in the pot": 6, "push the pot": 11 };
+
+/** The pot that was said and is not yet sounded, and the tick it was said, by the log it will be in. */
+const rakeSaid = new WeakMap<object, { tick: number; e: GameEvent }>();
+
+/** The tick the pot said on `said` is first moved, as far as the world knows on this tick: a tick, or null (wait). */
+export const rakeDue = (world: Readonly<World>, ctx: Readonly<Pick<Ctx, "clock">>, said: number): number | null => {
+  const k = ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : 0;
+  if (!(k > 0)) return world.tick;
+  // The table shows a move on the tick after the game says it.
+  if (world.tick <= said) return null;
+  const list = (world.things as { list?: readonly { data?: Record<string, unknown> }[] } | undefined)?.list ?? [];
+  let due: number | null = null;
+  let unwritten = false;
+  let sent = 0;
+  for (const t of list) {
+    const d = t?.data;
+    if (!d || d.mvKind !== "pot" || typeof d.mvSeat !== "string" || !(Number(d.mvFirst) > said)) continue;
+    sent++;
+    if (typeof d.mvSince !== "number") {
+      unwritten = true;
+      continue;
+    }
+    const first = Number(d.mvFirst);
+    const known = typeof d.mvKnown === "number" ? d.mvKnown : first;
+    const step = RAKE_TOUCH_STEPS[String(d.mvAction)];
+    let at: number;
+    if (d.mvAlone === true || step === undefined) at = known;
+    else {
+      at = Math.max(first, d.mvSince + step * k);
+      if (typeof d.mvCut === "number" && d.mvCut < at) at = d.mvCut;
+    }
+    if (due === null || at < due) due = at;
+  }
+  // Nothing sent: the rule alone. Sent and not yet written: the table waits one puppet step for his action.
+  if (sent === 0) return world.tick;
+  if (due === null) return unwritten && world.tick <= said + 1 + k ? null : world.tick;
+  return due;
+};
+
+/** Called once a tick, after the table and the men have stepped. Returns the row it wrote, or null. */
+export const stepRake = (world: World, ctx: Ctx): SoundEvent | null => {
+  const log = world.sound.events;
+  const write = (e: GameEvent): SoundEvent | null => {
+    const s = soundOfHappening(e);
+    return s ? (sounding(world, ctx, s) ?? null) : null;
+  };
+  const now = world.game?.happenings?.find((e) => e.kind === "pot_pushed");
+  if (now) {
+    // A pot said while another still waits (no night does it): the one that waits is not lost.
+    const waited = rakeSaid.get(log);
+    if (waited) write(waited.e);
+    rakeSaid.set(log, { tick: world.tick, e: now });
+  }
+  const waits = rakeSaid.get(log);
+  if (!waits) return null;
+  const due = rakeDue(world, ctx, waits.tick);
+  if (due === null || world.tick < due) return null;
+  rakeSaid.delete(log);
+  return write(waits.e);
+};
+
 const stepGame = (world: World, ctx: Ctx) => {
   for (const e of world.game.happenings) {
     // The shuffle's sound waits for Sal's hands (stepShuffle, above).
     if (e.kind === "shuffle_started") continue;
+    // The pot's sound waits for the hand that moves it (stepRake, above).
+    if (e.kind === "pot_pushed") continue;
     const s = soundOfHappening(e);
     // The player's knock that the game takes as his move already sounded where his knuckles landed (HAND_KNOCK,
     // src/sound/things.ts): one knock, one sound. A move with no hand in it (a key, a script) sounds here as before.
@@ -286,6 +371,7 @@ const stepGame = (world: World, ctx: Ctx) => {
     if (s) sounding(world, ctx, s);
   }
   stepShuffle(world, ctx);
+  stepRake(world, ctx);
 };
 
 // ---- a business's mark (the lead's mail B4173 (7), Dec 8, 2026) ----
