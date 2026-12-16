@@ -243,6 +243,12 @@ export const PULL = {
   asideM: 0.07,
   /** The wrist is never higher than the card's top edge plus this, metres (the ruling's number). */
   wristOverTopMaxM: 0.06,
+  /**
+   * The index's curl as the hand comes in for the card: its tip is laid on the card's face inside the top edge. It
+   * was the single card's grip's own index curl until that grip was fit on the clay (grips.ts, SINGLE_CARD_PINCH,
+   * Dec 15, 2026); the reach is as it was and the fingers go to the grip's curls as the card is drawn out.
+   */
+  indexCurl: 0.64,
 } as const;
 export const pullPose = (side: HandSide, card: ThingShape): { pose: HandPose; closed: { pinch: number; curl: FiveFingers }; away: Vec3; at: Vec3; topY: number } => {
   const grip = gripFor(side, card);
@@ -266,13 +272,14 @@ export const pullPose = (side: HandSide, card: ThingShape): { pose: HandPose; cl
   // that is the next card's
   const at = add(card.p, scale(top, long - PULL.inFromTopM));
   // the index's tip, curled as the grip has it, lies on the card's face there
-  const indexTip = handPoints(side, { p: [0, 0, 0], q: [0, 0, 0, 1] }, grip.pinch, grip.curl).tips[1];
+  const loose = CARD_LOOSE[side].held;
+  const indexTip = handPoints(side, { p: [0, 0, 0], q: [0, 0, 0, 1] }, grip.pinch, [grip.curl[0], PULL.indexCurl, loose, loose, loose]).tips[1];
   const corners = [1, -1].map((k) => add(card.p, add(scale(top, long), scale(wide, k * half)))[1]);
   return {
-    pose: { p: sub(add(at, scale(face, HAND.tipRadius + card.halfHeight)), rot(q, indexTip)), q, pinch: 0, curl: [CURLS.open[0], grip.curl[1], CARD_LOOSE[side].coming, CARD_LOOSE[side].coming, CARD_LOOSE[side].coming] },
+    pose: { p: sub(add(at, scale(face, HAND.tipRadius + card.halfHeight)), rot(q, indexTip)), q, pinch: 0, curl: [CURLS.open[0], PULL.indexCurl, CARD_LOOSE[side].coming, CARD_LOOSE[side].coming, CARD_LOOSE[side].coming] },
     // the reader of tracked hands knows a pinch by the thumb's and the index's tips coming together; the last three
-    // fingers go to the card's own grip and no further, clear of the fan's other cards (grips.ts, CARD_LOOSE)
-    closed: { pinch: 1, curl: [CURLS.pinchRest[0], CURLS.pinchRest[1], grip.curl[2], grip.curl[3], grip.curl[4]] },
+    // fingers go to CARD_LOOSE.held and no further, clear of the fan's other cards (grips.ts, CARD_LOOSE)
+    closed: { pinch: 1, curl: [CURLS.pinchRest[0], CURLS.pinchRest[1], loose, loose, loose] },
     away: add(scale(top, PULL.outM), scale(inPlane, -PULL.asideM)),
     at,
     topY: Math.max(...corners),
