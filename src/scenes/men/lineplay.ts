@@ -16,6 +16,8 @@ import { LINE, TABLE } from "../table/layout";
 import { potOf } from "../table/money";
 import { PEANUT_REPLY, peanutMeet } from "../table/peanut";
 import { gestureAt, gestureFree, handFree, stroke } from "./gesture";
+import { cashPoseAt } from "./cashplay";
+import { guardPoseAt, GUARD_LINES } from "./guardplay";
 import { REACH, solveArm } from "./reach";
 
 type BodyWorld = FaceWorld & Partial<Pick<World, "things" | "hands" | "shop" | "room">>;
@@ -25,7 +27,7 @@ type ShopPlaces = {
   back?: readonly BallBack[];
   stuck?: readonly StuckDart[];
 };
-type Place = { at: Vec3; along: Vec3; share: number; lift?: number };
+export type Place = { at: Vec3; along: Vec3; share: number; lift?: number };
 export interface LinePose {
   id: string;
   step: number;
@@ -190,7 +192,16 @@ export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: numbe
   if (!gestureFree(s, tick)) return null;
   // A held object is the target for this very same answer (not a second
   // gesture). An unrelated flinch, guard or duck always takes precedence.
-  if (answering && !String(s.args?.[0]).startsWith("use.ball.catch.")) return null;
+  const event = answering ? String(s.args?.[0]) : "";
+  if (!answering || event === "hands.cash." + man.toLowerCase()) {
+    const stack = cashPoseAt(world, man, tick, k);
+    if (stack) return stack;
+  }
+  if (!answering || event === "hands.grab.cards.vince" || event === "hands.grab.money.vince") {
+    const guard = guardPoseAt(world, man, tick, k);
+    if (guard && (!answering || guard.id === (event === "hands.grab.cards.vince" ? GUARD_LINES.cards : GUARD_LINES.money))) return guard;
+  }
+  if (answering && event !== "use.ball.catch." + man.toLowerCase()) return null;
   const object = following(world, man, tick, k);
   if (object || answering) return object;
   if (man === "Donnie") {

@@ -677,6 +677,24 @@ export const CARD_LOOSE: Record<HandSide, { coming: number; held: number }> = {
   left: { coming: 0.3, held: 0.3 },
   right: { coming: 0.6, held: 0.9 },
 };
+/**
+ * THE SINGLE CARD BETWEEN THE PADS (the lead's B8045, Dec 15, 2026). MEASURED before this on the clay, both hands:
+ * with the thumb at 0.24 and the index at 0.64 the index and the middle finger went THROUGH the card (1 to 9 points
+ * between its faces on the rough tier, 55 to 60 on the film tier). `at` is where the card's middle is in the left
+ * hand (x mirrored for the right), as it was. The curls of the thumb, the index and the middle finger are
+ * card_fit.ts's (--kind card --fit 1 --edge -0.05855 --y -0.0415 --tilt 0 --x 0.036 --gap 0.3): the thumb closed
+ * from below onto the face and the two fingers from above onto the back, on both tiers. MEASURED with them and the
+ * ring and little finger at CARD_LOOSE.held: 0 points between the faces, none through, both tiers, both hands; the
+ * thumb's pad 0.18 to 0.39 mm off the face, the index 0.31 to 0.37 and the middle 0.29 to 0.43 mm off the back.
+ * NOT YET IN THE RIGHT HAND: its middle finger is still at CARD_LOOSE.held (0.9), and there it crosses the card's
+ * near end (MEASURED: 1 point between the faces on the rough tier, 27 on the film tier; before this the index and
+ * the middle finger were through, 55 to 60 points). It cannot simply go to the back as the left hand's does: the
+ * right hand comes in on the fan's stacked side (CARD_LOOSE), where a middle finger curled under 0.5 stands in the
+ * fan's other cards, and on the way from 0.9 to 0.234 it would pass through them as the card is drawn out
+ * (tests/hands.pull.test.ts, MEASURED: up to 8.3 mm inside the next card). What it would take: a right hand's
+ * pullPose that comes in with the middle finger behind the pulled card. tests/hands.single-card.test.ts reads both.
+ */
+export const SINGLE_CARD_PINCH: { at: Vec3; curl: [number, number, number] } = { at: [0.036, -0.0415, -0.103], curl: [0.5625, 0.289, 0.234] };
 
 /**
  * THE HOUSE CARD IN THE HAND (the lead's B1347, 4: "Thumb on the near face, fingers on the far face"). The generic
@@ -1458,18 +1476,21 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
       };
     }
     if (shape.kind === "card") {
-      // Single card held between opposing pads: thumb pad on front face (-y), index pad on back face (+y),
-      // kept within 20 mm of pinchPointLocal so pull-from-fan reaches cleanly within grabReachM.
-      // The last three fingers take no part in it: CARD_LOOSE.
-      const held: Vec3 = [t * 0.036, -0.0415, -0.103];
-      const thumb = 0.24;
-      const index = 0.64;
+      // THE SINGLE CARD BETWEEN THE PADS (the lead's B8045: "individual playing card ... must have real pick/use/release
+      // gestures"). The card's near end between the thumb's pad, on its face, and the index's pad, on its back; kept
+      // within 20 mm of pinchPointLocal so the pull from the fan reaches within grabReachM. The place is the one it
+      // had; the curls are SINGLE_CARD_PINCH's, fit on the clay. In the left hand the middle finger lies on the back
+      // beside the index; in the right hand it is still one of CARD_LOOSE's three (see SINGLE_CARD_PINCH: that is why
+      // the row hands.grip.single-card is still a stand-in and `core` is not set).
+      const held: Vec3 = [t * SINGLE_CARD_PINCH.at[0], SINGLE_CARD_PINCH.at[1], SINGLE_CARD_PINCH.at[2]];
+      const [thumb, index] = SINGLE_CARD_PINCH.curl;
+      const middle = side === "left" ? SINGLE_CARD_PINCH.curl[2] : CARD_LOOSE[side].held;
       const tip = thumbChain(side, thumb)[3];
       return {
         name,
         twoStage: true,
         thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
-        curl: [thumb, index, CARD_LOOSE[side].held, CARD_LOOSE[side].held, CARD_LOOSE[side].held],
+        curl: [thumb, index, middle, CARD_LOOSE[side].held, CARD_LOOSE[side].held],
         pinch: 0,
         reach: "over",
         thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),

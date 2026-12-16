@@ -731,8 +731,12 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     return { on, crossings, said, asked, told };
   };
   it("running clippers shaken across the edge between Donnie's mustache and his mullet six times in 30 ticks cut each part once", () => {
-    const { on, crossings, said, told } = shaken();
+    const { on, crossings: seenCrossings, said, told } = shaken();
     expect(on.heard.filter(onAMan), told).toEqual([]);
+    // THE SHAKE'S OWN CROSSINGS: the six legs end on the lead's tick 90 and the held thing follows the wrist within
+    // 2 ticks. A crossing after that is the hand led away from his face (MEASURED Dec 15, 2026: one on tick 95,
+    // five ticks into the way back, since his head as drawn stands 18 mm lower by then; it cut nothing more).
+    const crossings = seenCrossings.filter((t) => t <= 60 + 6 * 5 + 2);
     expect(crossings.length, told).toBe(6);
     expect(crossings[5]! - crossings[0]!, told).toBeLessThanOrEqual(30);
     const events = said.map((x) => x.event);
@@ -1248,6 +1252,16 @@ describe("a held thing at Sal is at his head as drawn (src/shop/hears.ts, manAt;
     night.engine.step(120);
     hands.add([{ do: "take", hand: "left", thing: id! }]);
     const taken = play(n, 150, id, "left");
+    // THE AIM IS READ WHEN HE SITS AT REST. It is read once, and the hand then stays where it was led. Read while
+    // he called the ante (tick 532), his performance sat him back 52 mm before the can was worked: it stood 401 to
+    // 404 mm from the middle of his head on the ticks it was worked (586, 616), past the shop's 0.4 m, and the shop
+    // heard a spray at no man (MEASURED Dec 15, 2026; "nearest 332 mm" was the hand turned over afterwards).
+    let waited = 0;
+    while (world.men.Sal.action !== "idle" && waited < 600) {
+      play(n, 1, id, "left");
+      waited++;
+    }
+    expect(world.men.Sal.action, `Sal was not at rest within 600 ticks of the take`).toBe("idle");
     n.leadAndWork("left", to(world), 40, 90);
     // Where the held thing stood, tick by tick, against the middle of his head as drawn and against the table's
     // stand-in eyes (src/scenes/table/layout.ts, eyesOf): the least of each over the ticks it was led and worked.
@@ -1291,8 +1305,11 @@ describe("a held thing at Sal is at his head as drawn (src/shop/hears.ts, manAt;
   // drawn and over 0.4 m from the stand-in eyes (the row's own bar): heard at Sal only if manAt reads his head as
   // drawn. SEEN FAILING Dec 8, 2026, 1:43 AM MT with manAt tried at the stand-in eyes (the shop heard nothing; the
   // clippers' row above passed there).
-  it("the hairspray, bought, taken and worked 0.19 m in front of Sal's face as drawn, further than 0.4 m from the table's stand-in eyes: the shop hears it sprayed at Sal (use.hairspray.spray.sal)", () => {
-    const got = workedAtSal("hairspray", (world) => onSalsDrawnHead(world, [0, 0, 0], "face", 0.19));
+  // THE WRIST 0.17 m BEFORE HIS FACE, NOT 0.19 (Dec 15, 2026). With the aim read at his rest the can at 0.19 stood
+  // 356 mm from the middle of his head as drawn, past this row's own 0.35 m (the shop heard it at Sal all the same);
+  // both bars of the row are as they were.
+  it("the hairspray, bought, taken and worked 0.17 m in front of Sal's face as drawn, further than 0.4 m from the table's stand-in eyes: the shop hears it sprayed at Sal (use.hairspray.spray.sal)", () => {
+    const got = workedAtSal("hairspray", (world) => onSalsDrawnHead(world, [0, 0, 0], "face", 0.17));
     console.log(`MEASURED the hairspray in front of Sal's face as drawn: ${got.says}`);
     expect(got.nearDrawn, got.says).toBeLessThan(0.35);
     expect(got.nearEyes, got.says).toBeGreaterThan(0.4);
@@ -1464,8 +1481,24 @@ describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHO
       const to = ownPlacesOf(n.world).find((o) => o.man === man && o.thing === thing)!.p;
       n.leadRight(to, 50, 40);
       const got = play(n, 2 * 50 + 40 + 120, null, "right");
-      expect(got.heard.filter((e) => e.startsWith("hands.grab.") || e === "hands.jacket.vince"), `an open hand at ${man}'s ${thing}; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual([]);
+      // VINCE'S JACKET IS THE ONE THAT IS HEARD OF AN OPEN HAND, where his own system gives its place (by bone:
+      // world.men.Vince.own.jacket, the men's 7b803a49, Dec 15, 2026): script/shop_events.json, hands.jacket.vince,
+      // "The player's hand closes on Vince's jacket or rests on it (a pat that lands and leaves is hands.pat.vince)".
+      // This hand rests there 40 ticks: that is the script's "rests on it", once. On the stage 1276a562 this row
+      // read "the shop heard: hands.jacket.vince" against the bar of before the bone ("never the hold").
+      const place = ownPlacesOf(n.world).find((o) => o.man === man && o.thing === thing)!;
+      const rested = thing === "jacket" && place.byBone ? ["hands.jacket.vince"] : [];
+      expect(got.heard.filter((e) => e.startsWith("hands.grab.") || e === "hands.jacket.vince"), `an open hand at ${man}'s ${thing} (by bone: ${place.byBone}); the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual(rested);
     }
+  });
+
+  it("an OPEN hand that lands on Vince's jacket and leaves at once is a pat (hands.pat.vince), not hands.jacket.vince", () => {
+    const n = nightByHands(null);
+    n.night.engine.step(30);
+    const to = ownPlacesOf(n.world).find((o) => o.man === "Vince" && o.thing === "jacket")!.p;
+    n.leadRight(to, 50, 0);
+    const got = play(n, 2 * 50 + 120, null, "right");
+    expect(got.heard.filter(onAMan), `an open hand to Vince's jacket and straight back; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual(["hands.pat.vince"]);
   });
 });
 
@@ -1599,7 +1632,11 @@ describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut
     const { n, ids } = peanutOutOfTheBowl();
     expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").toHaveLength(1);
     const got = broughtToTheMouth(n, ids[0]!);
-    expect(got.tableRows, got.said).toEqual(["eaten on You"]);
+    // The table says the shell cracked too, a cue for the sound (src/scenes/table/crack.ts: what "activity", cue
+    // "peanut.crack", on You; on the stage 1276a562, Dec 15, 2026, where this row first read "activity on You, eaten
+    // on You"). A cue is no thing done to the peanut: of the rows that are, the one, eaten on You, as before.
+    expect(got.tableRows.filter((r) => !r.startsWith("activity on ")), got.said).toEqual(["eaten on You"]);
+    expect(got.tableRows.filter((r) => r.startsWith("activity on ")).every((r) => r === "activity on You"), got.said).toBe(true);
     expect(got.counted, got.said).toBe(1);
     expect(got.where, got.said).toBe("away");
   });

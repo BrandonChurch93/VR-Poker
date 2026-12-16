@@ -6,6 +6,7 @@ import type { ManName } from "../../game/events";
 // Rise, time at the target, recovery in whole puppet steps. Allow enough
 // room to come down after a short line, in particular Vince's "We're even."
 const spans: Record<string, readonly [number, number, number]> = {
+  "B8.01": [11, 3, 11], "B9.07": [9, 6, 9],
   "G3.07": [12, 18, 12], "G3.15": [10, 12, 10], "G3.16": [11, 12, 11],
   "G4.10": [17, 16, 17], "G4.24": [11, 16, 11],
   "G5.03": [17, 12, 17], "G5.05": [12, 19, 12], "G5.07": [12, 12, 12],
