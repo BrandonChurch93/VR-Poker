@@ -45,6 +45,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 574, Dec 16, 2026, 11:30:38 AM MT. Decision needed: none. Delivered here to Brandon directly. Notification suppressed; none held. Working Look 1456 Showing for the keys, 1457 Winning the keys back, 1458 Losing the keys and 1459 Sitting down after a loss (1280x720 copies from the browser tester, not proof of a physical wager). Attached Table Test 06 A hand with house rules again: earlier rough preview, H.264 1280x720, 4860 frames, 162.000 seconds, AAC stereo, not a recording of these tests. G stays public. No review or phase change.
+
 - Status 573, Dec 16, 2026, stamp 11:06 AM MT, delivered in chat directly to Brandon. Decision needed: none. Routine notification suppressed, none held. Attached Working Look 1452 (The second hand on the public table), 1453 (The third hand after the exchange), 1454 (Back to Sit down), 1455 (Donnie introduces the player). First three 1280x720, last a 1280x579 copy from the signed-out tester. Table Test 06 (A hand with house rules) reattached, not a new render: 1280x720, 4860 pictures, 162.0 s stereo, earlier rough c82a48522. Measurements from 764 and 772 distinct from returned tests on G and e96f14ac6. No review or phase closure.
 
 - Status 572, Dec 16, 2026, 10:42:24 AM MT. Public G. Recovery following a workspace interruption: the chat status stood; Working Look 1448 (Signed out at the table), 1449 (After Vince wins), 1450 (Wrist guide between hands) and 1451 (A new night without storage), 1280x720 copies, followed late. No approval or cost change. The missing clock entry was recovered at the actual delivery time, not the time work resumed.
@@ -640,13 +642,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 11:06 AM MT
+- Tick: Dec 16, 2026, 11:31 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 238 h 37 min (open); phase 4 238 h 37 min (open); phase 5 238 h 37 min (open); phase 6 13 h 52 min (open); phase 7 13 h 52 min (open).
-- Last status: Dec 16, 2026, 11:06 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 239 h 01 min (open); phase 4 239 h 01 min (open); phase 5 239 h 01 min (open); phase 6 14 h 17 min (open); phase 7 14 h 17 min (open).
+- Last status: Dec 16, 2026, 11:30 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -693,6 +695,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 16, 11:30 AM MT. MEASURED 842 rows, 25,407 charged, 0 open in the ledger on d2fb45fba. No spending. The explicit limit of 25,000 is exceeded by 407; the higher config is not new authority. Actions without the missing sounds are not recordings.
 
 - Dec 16, 11:06 AM MT. MEASURED readLedger, runningTotal and openRows on audio/LEDGER.csv again: 842 rows, 25,407 charged, 0 pending. 407 above the explicit 25,000. No new purchases. The register is still short 23 files (the 22 F1 recordings and tape.load) and 22 performances. Using an existing effect, an upper-face act or a hand movement does not supply a missing file.
 
@@ -2736,6 +2740,10 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - Dec 16, 10:15 AM to 11:06 AM MT, B8857 to B8941, grouped by outcome, not new approvals. Serve G from the already stamped ca7079bd7 after the 764 visitor, not a later untested tree. Clean shop price-before-room with competing ante, input-release and session handoff through 55793101d. Keep e98237dff, 3e99119bf, d9525e3d out. Prioritize gameplay: pointer cancel, witnessed showdowns, Donnie's losing response and hand clearance, standing break of a roll and delayed release, Sal's cards and the three men's rotated releases. Keep split contact in a separate branch pending the hand and world being in step. No cutting down a failing threshold or changing an old expected count just to pass it. B8920/B8928 keep ordered items visible and service out of Sal's actual +52 to +68 handoff where applicable. Keep both the 5,400 stress result and the first eligible gap. B8925 check e96f14ac6 independently. B8927/B8929/B8930 physical break, simultaneous orders and grip timing still in work. B8932 separate early ante hints and stale turn lines. B8937 require real completion of emulated frames, loss and shader checks, separately from first-frame tests. B8938 isolate head-turn and hand-count differences. B8939 cold-start and peak cost remain open even if pictures agree. B8940 exact ancestry, controls and real/fake card dimensions. B8941 verify two-finger movement at the table; not an audio purchase.
 - Dec 16, 11:05 to 11:07 AM MT, B8942/B8943. Shop: actual on-card queue feedback without changing the script, withholding stock, precharging or inserting another panel. Trial c56998e05 over e96f14ac6 in a separate machine: measure the single lobby frame and card print, help, seating and a natural end distinct from leaving. B8944: for F1.13 follow the exact script, three quick puffs, not the file's raw four. Measure the join in the file before remapping, leave the raw clips intact, test body, cheek/ember, draw sound and action cut. Keep paid work shut.
 
+- Dec 16, 11:07 to 11:27 AM MT, B8945 to B8965 grouped. Keep a real grip and release for Sal at every broken roll: do not remove the failure at seed 1987 tick 27090. Separate work on the standing pose, split and refund, dealer service, the glass during a debit, hand continuity into a sip and when a fan is carried, and compact emulator checks. Join the house card print for the lobby, Donnie's six finger taps and Sal's three actual bluff puffs at steps 4/11/18, the block on double use of the dealer's hand, natural bust checks and shared fill in Sal's head forecast. Test the last-stake hand through loss, recovery, timeout and sitting down again, not just reaching the offer. Preserve the 20 second offer. Keep script, poker rules, entrance waits, money and existing bounds. B8956: separately drop stale out-of-turn warnings and do not nudge for an ante before it can be paid.
+- Dec 16, 11:27 to 11:31 AM MT, B8966 to B8975. A button released BEFORE the offer must not commit AFTER the offer opens. A hand still holding the keys can choose to let them go during it; keep the normal 72 ticks to settle. No key pickup without ownership after a stake, including through a tie. Test restored ownership on recovery. Do not deploy H. Gate both headset input modes in the emulator, independent of the desktop. Handle held rolls by handoff, not sudden removal. Keep the split trial and 52/68 comparison on an isolated branch: 543deeaf6 is not a release. Do not admit the refund or the long seated break here. Limit the native stereo run; smaller viewport evidence is not evidence of native size or a real device.
+- Dec 16, 11:30 to 11:32 AM MT, B8976 to B8979. Do not cover a live double grip with a better wrist path: on a real overlap let Vince finish with his glass before physically offering the bowl, without delaying E4.08 or the game. Keep his jacket trial separate. Compare the stale siren fixtures with equivalent public events under controlled inputs and record every old discrepancy without silently repinning. Test evasion of the dealer's hand after a real break. No call for another look or any purchase.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2863,6 +2871,8 @@ none
 none
 
 ## Open items
+
+- Dec 16, 11:31 AM MT. H held. STATED before B8966: mouse up at 16042, release 16070, resting 16088, offer 16113, stake 16147 without new input. STATED B8974: unowned keys retrieved after release. 699bae10b6 for the former received, not yet tested by lead. Keep custody separate. Remaining: real split handoff and award, service ordering and feedback, late talk, four siren fixture failures, held fans and interruptions, shop and grip suites, fixed comparison views, register 45 open, 23 of them audio. No immersive permission on the public wrapper; device UNKNOWN. No second address or paid call.
 
 - Dec 16, 11:06 AM MT. G is desktop-playable, not proof of Quest. The public wrapper's permission, physical device and a separate address remain unresolved. Local 233f17dd3 reaction checks pass, but not a release test of e96f14ac6. Split roll, order feedback/in-flight service, the lobby's black rectangle, wrong-time hints, movement and loss of an active XR session remain under test. A long full-size emulated restart stalled the machine at tick zero. Do not repeat here. UI placement worst time is not met reliably; 45 open register entries; no sound spending or quality activity.
 
@@ -3003,6 +3013,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 11:31 AM MT. MEASURED: 772 reactions 110 pass, 773 table 33 pass/1 fail awardride/1 todo; 776 page 27 pass, 777 help one selected pass; 778 drum 11 pass/2 todo. 783 ember 6 pass (night 1987, 121456 ticks, 64 puffs, 11 begun showing the tell); 784 joined 13 pass, including two complete nights and seed 93 order pressed at 6538 during change, price at 6581, exit queue 6809. 785 typecheck. 786 bust 2 pass (wait, win). 787 WebGL2 both tiers, rough 128 shaders/64 programs, film 208/104; no shader errors. H, 788 build at clean d2fb45fba; 789 hostcheck strict 14/14, 6.85 MB first, 67.49 MB ready, top page only. 790 supplied client seated Donnie E1.01 tick 5, still inspected. 792 keyboard real browser seed 5 on H, lost_keys_hand 20085, farewell ended 20449, night 2 first ante 200 dollars and keys back, held nothing, 190 after ante with five cards, no errors or missing files. 793 unattended offer kept_keys to lobby at 17357; resat night 2 tick 8 then 12, no errors or missing files. 791 started 11:31:10, one hand with mouse hands on frozen H, refused storage, leave and return, about 10 min expected, limited 21 min.
+
 - Dec 16, 11:06 AM MT. 755/757 stamped G and hostcheck PASS 14/14, 758 client seated, 759 failed, 760 packed voice C6.21 PASS, 764 replay PASS (seed 1987, no storage; $800 before and after; physical ante, check, keep five, two-stack call, show, Vince wins, new ante, watch help, leave, night 2 then on reload night 1, no page errors). 765 19 pass, 766 7 selected pass, 768 15 pass and one todo; 769 incomplete after first seated pump at tick 0, not a pass; recovered at 10:59 AM MT after memory pressure; 770 44 pass. 771 typecheck, 772 110/110 in seven files, 237.14 s at 233f17dd3. 773 e96f14ac6 six hand/card suites (expect up to 285 s, 570 s bound), 774 typecheck (85/170 s) and 775 one page check (90/180 s) queued serially. No concurrent heavy clients on the lead's 8 GB machine.
 
 - Dec 16, 10:15 AM MT. 746 timeout, 747 inputs 41 pass and single page check 1 pass (20 not selected); 748/749 17 grips, identical records; 749 tools 11 pass. 750 Sal 60 pass, 751 made and types pass, parts FAIL 1793/1838, 752 shaders 2 pass, 753 lineplay 8 pass, 754 placement seed 2 FAIL and 1987 pass. 755 G built at ca7079bd7 clean, 756 viewer run replaced by 760, 757 host 14/14 (128 files, 145.94 MB, first 6.53 MB, largest 8.31 MB); 758 client seated tick 2 Donnie E1.01. 759 storage-refused visitor timed out clicking Sit after 180 s; 760 packed C6.21 media 0.289 to 0.751 seconds, face 18 to 42, one voice, scrub to smooth frame 30. 761 playback 9/9. 762 stopped by lead during swapless memory pressure, 763 alone exit 0, 764 same G on port 33981, seed 1987 with --again --storage-refused --every 0 began 10:15, expected about 15 minutes, bounded 38. Do not overlap another large process. F retained for rollback. No new render or spend.
@@ -3056,6 +3068,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 11:31 AM MT. Ten ongoing build and test assignments, no critics. whole_game_joiner: split integration sandbox; night_exit_builder: explicit release 699bae10b6 then custody; men_builder and table_builder_twenty: dealer and real handoff; table_builder_twentyone: Sal's carried fan; wrist_guide_builder: Donnie approach 58446a665 then Vince bowl; tabletest_six_fourth_renderer: Vince's jacket, cuffs and peanut, no new film; talk_builder: 4b5cf4d8c and 397e6eef5, isolate siren pins; gates_builder: 8c781db42 and both emulated input modes; shop_builder: physical order feedback and service. 20 min check-ins and 120 min briefs. All agent counts STATED pending joined checks.
 
 - Dec 16, 11:06 AM MT. whole_game_joiner e96f14ac6 then placer branch; night_exit_builder returned independent refusal, blur and drag recovery and now B8943; wrist_guide_builder isolated older counts; men_builder seated break +68 and queue; table_builder_twenty physical release timeline; table_builder_twentyone fan and sip; shop_builder c56998e05 and service/feedback; talk_builder timing; tabletest_six_fourth_renderer Donnie's fingers then Vince's jacket; gates_builder compact stereo session. whole_read_third_reader returned 2fffe5439c and a separate diagnostic only, idle. world_light_m193 returned signed-out evidence, idle. Reports are STATED until independently replayed. 20-minute heartbeats and 120-minute briefs, maximum ten working.
 
@@ -4983,6 +4997,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 16, 11:31 AM MT. Main journal follows 960bfcd83. Gameplay pushed 55793101d..d2fb45fba, 41 commits, verified level with fetched remote. Staged H NOT public. No forced updates.
+
 - Dec 16, 11:06 AM MT. main journal follows 083e037aa. Gameplay remote 55793101d, staged e96f14ac6 checked as direct extension, 30 commits/49 files (30 co-author trailers). Do not push gameplay to main before Look lock. No branch rewritten.
 
 - Dec 1, 2026, 9:07 PM MT: `f601962` to `main`. Pushed at the first try.
@@ -5062,6 +5078,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 16, 11:30:38 AM MT. Status 574, 23 min 51 s after 573. Measured natural bust paths and fresh deal; the gesture problem is distinct. Lead read the returned tester's contact sheet and ffprobe on the earlier cut. Copied manifest matched the remote blob; 15 hashes passed again on the copy. The build continues directly with Brandon, no look or quality pass.
 
 - Dec 16, 11:06 AM MT. Statuses 572 and 573. The lead's machine became unresponsive during 769. On recovery checked the clock stamp, rechecked all 15 hashes on a copy, reconciled the public G build with the stamped folder, and posted the delayed evidence. 572 to 573 gap 24 min 23 s. Remaining work continues without a review pause. No new charges.
 
