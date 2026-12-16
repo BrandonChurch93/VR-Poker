@@ -94,7 +94,9 @@ const roomForOne = (things: ThingsSlice): boolean => {
 };
 
 /** Times are in whole body poses, never display frames. */
-export const PEANUT_REPLY = { Vince: 9, Donnie: 8, recover: 5 } as const;
+export const PEANUT_REPLY = { meet: 9, Vince: 17, Donnie: 18, recover: 11 } as const;
+export const peanutMeet = (man: "Donnie" | "Vince"): Vec3 =>
+  man === "Vince" ? [-0.54, 1.077, 0.165] : [0.58, 1.09, -0.15];
 const blend = (a: Vec3, b: Vec3, t: number): Vec3 => {
   const u = Math.max(0, Math.min(1, t));
   const s = u * u * (3 - 2 * u);
@@ -123,14 +125,15 @@ export const stepPeanutReplies = (world: World, tick: number, clock: ClockNumber
     nut.asleep = true;
     nut.v = [0, 0, 0];
     nut.w = [0, 0, 0];
-    (things.peanutActs ??= []).push({ man: r.man, id: nut.id, since: tick, from: [...nut.p], at: [...nut.p], released: false });
+    (things.peanutActs ??= []).push({ man: r.man, id: nut.id, since: tick + 1, from: [...nut.p], at: [...nut.p], released: false });
   }
   const acts = things.peanutActs;
   if (!acts) return;
   for (let i = acts.length - 1; i >= 0; i--) {
     const a = acts[i]!;
     const end = PEANUT_REPLY[a.man];
-    const step = Math.floor((tick - a.since) / k);
+    // A step run for tick N produces the world drawn at N + 1.
+    const step = Math.floor((tick + 1 - a.since) / k);
     if (a.released) {
       if (step >= end + PEANUT_REPLY.recover) acts.splice(i, 1);
       continue;
@@ -140,18 +143,20 @@ export const stepPeanutReplies = (world: World, tick: number, clock: ClockNumber
       acts.splice(i, 1);
       continue;
     }
-    if (step > 0 && (tick - a.since) % k !== 0) continue;
-    if (a.man === "Vince") {
+    if ((tick + 1 - a.since) % k !== 0) continue;
+    const meet = peanutMeet(a.man);
+    const after = (step - PEANUT_REPLY.meet) / (end - PEANUT_REPLY.meet);
+    if (step <= PEANUT_REPLY.meet) {
+      a.at = blend(a.from, meet, step / PEANUT_REPLY.meet);
+    } else if (a.man === "Vince") {
       // Keep the knuckles in front of the cheek until the last two poses.
       const vince = world.men.Vince;
-      const actual = vince.headDrawn?.mouth ?? vince.mouth;
+      const actual = vince.headDrawn?.next?.mouth ?? vince.headDrawn?.mouth ?? vince.mouth;
       const mouth: Vec3 = actual?.every(Number.isFinite) ? [...actual] : [-0.65, 1.17, 0.04];
-      const catchAt: Vec3 = [mouth[0] + 0.13, mouth[1] - 0.08, mouth[2] + 0.13];
-      a.at = step < 3 ? blend(a.from, catchAt, step / 3) : blend(catchAt, mouth, (step - 4) / (end - 4));
+      a.at = blend(meet, mouth, after);
     } else {
       // Draw back to his own shoulder, flick across the rail, open his hand.
-      const back: Vec3 = [0.58, 1.09, -0.15];
-      a.at = step < 4 ? blend(a.from, back, step / 4) : blend(back, [0.41, 1.055, 0.058], (step - 4) / (end - 4));
+      a.at = blend(meet, [0.41, 1.055, 0.058], after);
     }
     nut.p = [...a.at];
     if (step < end) continue;

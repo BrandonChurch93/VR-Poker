@@ -16,7 +16,8 @@ import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
-import { answeringLook, lineLookOf, linePointOf } from "../../men/lineacts";
+import { answeringLook, lineLookOf, linePointOf, reactionLook } from "../../men/lineacts";
+import { stepGesture } from "../../men/gesture";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
@@ -664,6 +665,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     delete s.watched;
+    delete s.gesture;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);
@@ -709,6 +711,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        if (e.kind === "thing_done" && me === "Vince" && e.name === "hands.fist.vince") {
+          s.gesture = { id: "H1.05", cue: T, until: T + 28 * k };
+        }
         if (e.kind === "thing_done" && e.man === me && (e.name === "stare.start" || e.name === "stare.end")) {
           noteStare(s, e, ticksOf(ctx.config.game.stareSeconds, ctx));
         }
@@ -1041,10 +1046,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // A line's explicit stage direction takes priority over a default reaction's stare at
     // the player. Never take the dealer's glance or a game action's own target away from it.
     const contest = staringBack(me, s, T, ctx.config);
-    const directed = contest ? "You"
-      : s.lineId !== null ? lineLookOf(s.lineId, T - s.lineSince, s.lineUntil - s.lineSince)
+    const directed = contest ? "You" : reactionLook(world, me, T) ?? (
+      s.lineId !== null ? lineLookOf(s.lineId, T - s.lineSince, s.lineUntil - s.lineSince)
       : coming && comingTo !== null ? lineLookOf(coming.lineId, T - coming.startTick, coming.endTick - coming.startTick)
-      : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null;
+      : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null);
     const current = safeActionOf(s.action);
     if (directed && !(acting && (HANDS_ACTIONS.includes(s.action) || (current.kind === "game" && current.look)))) {
       const until = s.lineId !== null ? s.lineUntil : coming && comingTo !== null ? coming.endTick : T + k;
@@ -1143,6 +1148,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (engine !== undefined) (s as { engineUntil?: number }).engineUntil = engine;
       if (safeActionOf(s.action).inRest && s.actionSince === T) keepRest(s, rest, s.action, T);
     }
+    stepGesture(world, me, T, k);
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.

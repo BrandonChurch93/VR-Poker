@@ -3,7 +3,7 @@ import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { emptyWorld, noTurn, type Vec3 } from "../src/core/world";
 import { hold, makeThing, release } from "../src/scenes/table";
-import { PEANUT, peanutsOf, stepPeanutReplies, stepPeanuts } from "../src/scenes/table/peanut";
+import { PEANUT, PEANUT_REPLY, peanutsOf, stepPeanutReplies, stepPeanuts } from "../src/scenes/table/peanut";
 
 const start = () => {
   const night = startNight({ preset: "night.later", seed: 1987 });
@@ -55,7 +55,7 @@ function toss(e: ReturnType<typeof start>, man: "Vince" | "Donnie", ticks = 116)
 describe("C6: the men's own peanut, from the player's release to the last contact", () => {
   it("Donnie throws the same one back once, with only an actual landing on the near felt", () => {
     const e = start();
-    const { nut, hit, rows, sounds, caught, poses, air, nearest } = toss(e, "Donnie");
+    const { nut, hit, rows, sounds, caught, poses, air, nearest } = toss(e, "Donnie", 48 + (PEANUT_REPLY.Donnie + PEANUT_REPLY.recover) * 4);
     const landing = rows.find(h => h.what === "landed" && h.on === "felt" && h.tick > hit.tick);
     expect(caught).toBeGreaterThan(20);
     expect(poses).toBeGreaterThan(5);
@@ -75,7 +75,7 @@ describe("C6: the men's own peanut, from the player's release to the last contac
     const e = start();
     const first = toss(e, "Vince");
     const second = toss(e, "Vince");
-    const third = toss(e, "Vince");
+    const third = toss(e, "Vince", 48 + (PEANUT_REPLY.Vince + PEANUT_REPLY.recover) * 4);
     expect([first.caught, second.caught]).toEqual([0, 0]);
     expect(third.poses).toBeGreaterThan(5);
     expect(third.nut.where).toBe("away");

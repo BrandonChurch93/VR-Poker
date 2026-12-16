@@ -3,14 +3,19 @@
 // This layer changes only bones. The table/shop own contact, ownership, money,
 // sound and release. Nothing here starts an action or sets a busy tick.
 import * as THREE from "three";
+import { config } from "../../core/config";
 import type { ManState, Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
 import type { FaceWorld } from "../../faces/types";
 import type { BallBack, BallHeld } from "../../shop/ballback";
 import type { StuckDart } from "../../shop/stuck";
+import { headDrawnAt as salAt } from "../sal/built/headdrawn";
+import { headDrawnAt as vinceAt } from "../vince/built/headdrawn";
+import { headDrawnAt as donnieAt } from "../donnie/built/headdrawn";
 import { LINE, TABLE } from "../table/layout";
 import { potOf } from "../table/money";
-import { PEANUT_REPLY } from "../table/peanut";
+import { PEANUT_REPLY, peanutMeet } from "../table/peanut";
+import { gestureAt, gestureFree, handFree, stroke } from "./gesture";
 import { REACH, solveArm } from "./reach";
 
 type BodyWorld = FaceWorld & Partial<Pick<World, "things" | "hands" | "shop" | "room">>;
@@ -30,12 +35,6 @@ export interface LinePose {
 
 const ease = (v: number) => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v);
 const roomPoint = (p?: readonly number[]): p is Vec3 => !!p && p.length === 3 && p.every(Number.isFinite);
-const handFree = (s: ManState, side: Hand) =>
-  !(side === "L" && s.cards === "held") && !s.carried?.some(c => c.hand === side);
-const freeActions = new Set([
-  "idle", "lean in", "lean back", "turn to the player", "turn to a man", "nod", "laugh",
-  "look at the player", "look at another man", "drum the rail", "fix his hair", "smooth his jacket",
-]);
 const up: Vec3 = [0, 1, 0];
 const place = (at: Vec3, along: Vec3, share: number, lift = 0): Place => ({ at, along, share, lift });
 
@@ -79,12 +78,13 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
     if (a && roomPoint(a.at)) {
       const step = Math.floor((tick - a.since) / k);
       const end = PEANUT_REPLY[man];
-      const share = ease(step / 3) * (1 - ease((step - end) / PEANUT_REPLY.recover));
+      const share = stroke(step / PEANUT_REPLY.meet) * (1 - stroke((step - end) / PEANUT_REPLY.recover));
       // Vince turns his fingers back to his mouth. Donnie draws back over
       // his own rail, then points after the peanut as he lets go.
-      const t = ease((step - 4) / (end - 4));
+      const t = ease((step - PEANUT_REPLY.meet) / (end - PEANUT_REPLY.meet));
       const along: Vec3 = man === "Vince" ? [-0.34, 0.95, -0.43 - 0.27 * t] : [-0.58, 0.9 - 0.96 * t, 0.23 + 0.59 * t];
-      if (share > 0) return { id: man === "Vince" ? "C6.10" : "C6.11", step, R: place(a.at, along, share, 0.035) };
+      const at = step < PEANUT_REPLY.meet ? peanutMeet(man) : a.at;
+      if (share > 0) return { id: man === "Vince" ? "C6.10" : "C6.11", step, R: place(at, along, share, 0.035) };
     }
   }
   const shop: ShopPlaces | undefined = world.shop as ShopPlaces | undefined;
@@ -113,40 +113,39 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
   return null;
 }
 
-// No action is borrowed from a different speaker. Cut speech stops its accompanying act.
+// No pose starts in the middle because somebody was betting on the first word.
 function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number): LinePose | null {
   const s = world.men[man];
-  const line = world.talk.speaking.find(l =>
-    l.speaker === man &&
-    l.startTick <= tick && tick < l.endTick && (l.cutTick == null || tick < l.cutTick));
-  if (!line) return null;
-  const id = line.lineId;
-  const step = Math.floor((tick - line.startTick) / k);
-  const tail = Math.ceil((line.endTick - line.startTick) / k) - step;
-  const weight = (rise: number, hold: number, fall: number) =>
-    ease((step + 1) / rise) * ease(Math.min(tail, rise + hold + fall - step) / fall);
+  const act = gestureAt(s, tick, k);
+  if (!act || act.share <= 0) return null;
+  const { id, step, rise, share } = act;
+  const beat = Math.max(0, Math.min(act.hold, step - rise));
   const pose = (R: Place, L?: Place): LinePose | null => R.share <= 0 ? null :
     { id, step, R, ...(L && handFree(s, "L") ? { L } : {}) };
   if (man === "Donnie" && id === "H1.17" && roomPoint(s.own?.chain)) {
     const [x, y, z] = s.own.chain;
-    return pose(place([x - 0.025, y + 0.03, z + 0.01], [-0.2, 0.68, 0.78], weight(4, 19, 6)));
+    return pose(place([x - 0.025, y + 0.03, z + 0.01], [-0.2, 0.68, 0.78], share));
   }
-  const mid = s.headDrawn?.p ?? s.head;
+  // headDrawn is a non-enumerable live read. The take has the same motion
+  // but not the read: reconstruct it, never reach for the stand-in head.
+  const head = s.headDrawn ?? (world.things && world.hands && world.room && world.shop
+    ? ({ Sal: salAt, Vince: vinceAt, Donnie: donnieAt })[man](world as World, tick, config)
+    : undefined);
+  const mid = head?.p ?? s.head;
   if (!roomPoint(mid)) return null;
   const [x, y, z] = mid;
-  const palm = weight(5, 14, 6);
   if (man === "Sal") {
     if (id !== "G5.07") return null;
-    return pose(place([x - 0.135, y + 0.064, z + 0.025], [0.1, 0.91, -0.34], palm, 0.063));
+    return pose(place([x - 0.135, y + 0.064, z + 0.025], [0.1, 0.91, -0.34], share, 0.063));
   }
   if (man === "Vince") {
     if (id === "G3.15")
-      return pose(place([x + 0.42, y - 0.2, z + 0.31], [0.54, 0.33, 0.88], weight(4, 18, 6)));
+      return pose(place([x + 0.42, y - 0.2, z + 0.31], [0.54, 0.33, 0.88], share));
     if (id === "H1.05")
-      return pose(place([x + 0.184, y + 0.018, z + 0.246], up, weight(2, 6, 5)));
+      return pose(place([x + 0.184, y + 0.018, z + 0.246], up, share));
     if (id === "G5.12") {
-      const sweep = ease((step - 4) / 8);
-      return pose(place([x + 0.103 - 0.2 * sweep, y + 0.147, z + 0.045], [-0.84, 0.3, -0.36], weight(4, 10, 6), 0.08));
+      const sweep = ease(beat / 8);
+      return pose(place([x + 0.103 - 0.2 * sweep, y + 0.147, z + 0.045], [-0.84, 0.3, -0.36], share, 0.062));
     }
     return null;
   }
@@ -154,23 +153,33 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
     pose(place([x + dx, y + dy, z - dz], dir, share, lift),
       place([x + dx, y + dy, z + dz], [dir[0], dir[1], -dir[2]], share, lift));
   switch (id) {
-    case "G3.07": return pair(-0.2, 0.06, 0.235, [-0.3, 1, -0.1], weight(4, 24, 6));
-    case "G3.16": return pair(-0.135, -0.059, 0.164, [0.1, 0.91, 0.38], weight(4, 18, 7));
+    case "G3.07": return pair(-0.2, 0.06, 0.235, [-0.3, 1, -0.1], share);
+    case "G3.16": return pair(-0.135, -0.059, 0.164, [0.1, 0.91, 0.38], share);
     case "G4.10":
-      return pose(place([x - 0.03, y + 0.17 + (step % 4 < 2 ? 0.045 : 0), z - 0.04], [0.86, -0.2, 0.39], weight(5, 21, 6), 0.11));
+      return pose(place([x - 0.03, y + 0.17 + (beat % 4 < 2 ? 0.045 : 0), z - 0.04], [0.86, -0.2, 0.39], share, 0.055));
     case "G4.24": {
-      const tremble = step % 2 ? 0.014 : -0.014;
-      return pair(-0.212 + tremble, -0.192 + tremble, 0.044, [0.43, 0.52, 0.73], weight(3, 23, 6));
+      const tremble = beat % 2 ? 0.014 : -0.014;
+      return pair(-0.212 + tremble, -0.192 + tremble, 0.044, [0.43, 0.52, 0.73], share);
     }
-    case "G5.03": return pair(0.117, 0.06, 0.09, [0.38, 0.79, 0.45], weight(5, 21, 6), 0.14);
-    case "G5.05": return pair(-0.036, 0.144, 0.073, [0.59, 0.21, 0.77], weight(6, 27, 6), 0.135);
+    case "G5.03": return pair(0.117, 0.06, 0.09, [0.38, 0.79, 0.45], share, 0.056);
+    case "G5.05": {
+      // The cut was to his mustache, not his crown. Cover the two halves
+      // of his upper lip in head space, including when he turns to speak.
+      const q = new THREE.Quaternion().fromArray(head?.q ?? [0, -Math.SQRT1_2, 0, Math.SQRT1_2]);
+      const side = (sign: number) => {
+        const tip = new THREE.Vector3(sign * 0.024, -0.038, 0.146).applyQuaternion(q);
+        const along = new THREE.Vector3(-sign * 0.84, 0.45, -0.22).applyQuaternion(q);
+        return place([x + tip.x, y + tip.y, z + tip.z], along.toArray(), share, 0.048);
+      };
+      return pose(side(-1), side(1));
+    }
     case "G5.11": {
-      const rake = (1 - Math.cos(step * Math.PI / 5)) / 2;
-      return pair(-0.099 + 0.169 * rake, 0.169 + 0.019 * rake, 0.074, [0.87, 0.15, 0.42], weight(5, 30, 6), 0.147);
+      const rake = (1 - Math.cos(beat * Math.PI / 7)) / 2;
+      return pair(-0.099 + 0.169 * rake, 0.169 + 0.019 * rake, 0.074, [0.87, 0.15, 0.42], share, 0.05);
     }
     case "H1.13": {
-      const sweep = ease((step - 5) / 7);
-      return pair(-0.078 + 0.188 * sweep, 0.129 - 0.041 * sweep, 0.102, [0.8, 0.42, 0.25], weight(5, 12, 6), 0.117);
+      const sweep = ease(beat / 7);
+      return pair(-0.078 + 0.188 * sweep, 0.129 - 0.041 * sweep, 0.102, [0.8, 0.42, 0.25], share, 0.05);
     }
     default: return null;
   }
@@ -178,8 +187,7 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
 
 export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number, answering = false): LinePose | null {
   const s = world.men[man];
-  if (!freeActions.has(s.action) || (s.busyUntil != null && tick < s.busyUntil) ||
-      s.awaits?.length || s.queue?.length || !handFree(s, "R")) return null;
+  if (!gestureFree(s, tick)) return null;
   // A held object is the target for this very same answer (not a second
   // gesture). An unrelated flinch, guard or duck always takes precedence.
   if (answering && !String(s.args?.[0]).startsWith("use.ball.catch.")) return null;

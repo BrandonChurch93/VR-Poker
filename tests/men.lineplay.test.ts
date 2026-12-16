@@ -4,7 +4,10 @@ import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { noTurn, stillInputs, type SpokenLine, type Vec3, type World } from "../src/core/world";
 import type { ManName } from "../src/game/events";
+import type { Head } from "../src/faces/head";
+import { mouthOf } from "../src/scenes/men/holds.tool";
 import { linePoseAt } from "../src/scenes/men/lineplay";
+import { gestureAt, stepGesture } from "../src/scenes/men/gesture";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { hold, makeThing, release } from "../src/scenes/table";
 import { LINE } from "../src/scenes/table/layout";
@@ -56,8 +59,12 @@ describe("hands that belong to an object or to a spoken line", () => {
   it("talk cannot commandeer a moving stack, glass, deck, held fan, queued move, guard, or an interrupted line", () => {
     const w = play().world;
     const s = w.men.Donnie;
-    const line = speech("G5.03", "Donnie", w.tick - k * 7);
+    const line = speech("G5.03", "Donnie", w.tick - k * 18);
     w.talk.speaking = [line];
+    s.lineId = line.lineId;
+    s.lineSince = line.startTick;
+    s.lineUntil = line.endTick;
+    s.gesture = { id: line.lineId, cue: line.startTick, until: line.endTick, since: line.startTick };
     const here = (answer = false) => linePoseAt(w, "Donnie", w.tick, k, answer);
     for (const action of ["push a bet", "raise", "deal", "deal the draw", "top up", "sip", "take the money", "show his cards", "serve", "fold", "call"]) {
       s.action = action;
@@ -80,10 +87,28 @@ describe("hands that belong to an object or to a spoken line", () => {
     s.queue = [];
     expect(here(true)).toBeNull();
     line.cutTick = w.tick;
+    s.lineId = null;
+    stepGesture(w, "Donnie", w.tick, k);
     expect(here()).toBeNull();
     line.cutTick = null;
     line.endTick = w.tick;
     expect(here()).toBeNull();
+  });
+  it("starts at rest after a busy hand and finishes the withdrawal after the last word", () => {
+    const w = play().world;
+    const s = w.men.Vince;
+    Object.assign(s, { lineId: "G5.12", lineSince: 300, lineUntil: 362, action: "ante", busyUntil: 340 });
+    for (let tick = 300; tick < 340; tick += k) stepGesture(w, "Vince", tick, k);
+    expect(s.gesture?.since).toBeUndefined();
+    s.action = "idle";
+    stepGesture(w, "Vince", 340, k);
+    expect(gestureAt(s, 340, k)?.share).toBe(0);
+    expect(gestureAt(s, 344, k)?.share).toBeLessThan(0.1);
+    s.lineId = null;
+    stepGesture(w, "Vince", 404, k);
+    expect(gestureAt(s, 404, k)?.share).toBe(1);
+    stepGesture(w, "Vince", 512, k);
+    expect(s.gesture).toBeUndefined();
   });
   for (const tier of ["rough", "film"] as const) {
     it(tier + ": caught over the pot from the relight, before Sal speaks; the money stays put", async () => {
@@ -115,6 +140,7 @@ describe("hands that belong to an object or to a spoken line", () => {
             continue;
           }
           if (w.room.lamp.pulls !== 2) continue;
+          if (w.tick >= 912 && w.tick <= 1020) expect(w.men.Sal.lookAt).toBe("Donnie");
           if (w.tick >= 1100 && !drawn.order.includes("line")) gone++;
           if (w.tick >= 1020) continue;
           if (!held) { held = tip; frame = structuredClone(w); }
@@ -153,15 +179,20 @@ describe("hands that belong to an object or to a spoken line", () => {
             }
           }
           const id = toss(e, man);
-          let worst = 0, free = 0, touch = 0, away = 0;
+          let worst = 0, free = 0, touch = 0, away = 0, jump = 0;
+          let mouthGap = Infinity;
+          let previous: THREE.Vector3 | undefined;
           const steps: string[] = [];
           let saved: World | undefined, held: THREE.Vector3 | undefined;
-          for (let n = 0; n < 99; ++n) {
+          for (let n = 0; n < 52 + (PEANUT_REPLY[man] + PEANUT_REPLY.recover) * k; ++n) {
             e.step(1);
             const w = e.world;
             const a = w.things.peanutActs?.find(x => x.id === id);
             const p = linePoseAt(w, man, w.tick, k);
             const drawn = m.drawAt(w, w.tick) as { order: string[] };
+            const wrist = point(seated.bones[man].R);
+            if (previous && (a || (touch && !free))) jump = Math.max(jump, wrist.distanceTo(previous));
+            previous = wrist;
             if (!a) {
               if (touch && !drawn.order.includes("line")) free++;
               continue;
@@ -169,16 +200,24 @@ describe("hands that belong to an object or to a spoken line", () => {
             const stage = Math.floor((w.tick - a.since) / k);
             const tip = finger(m.root);
             const error = tip.distanceTo(new THREE.Vector3(...a.at));
+            if (man === "Vince" && stage === PEANUT_REPLY.Vince && a.released && mouthGap === Infinity) {
+              const mouth = mouthOf((m as unknown as { head: Head }).head);
+              mouthGap = mouth.distanceTo(new THREE.Vector3(...a.at));
+              console.log("MEASURED", tier, "peanut to drawn lips mm", mouthGap * 1000);
+            }
             if ((w.tick - a.since) % k === 0) steps.push([stage, w.men[man].action, p?.id ?? "-", drawn.order.includes("line") ? Math.round(error * 1000) : "off"].join(":"));
-            if (stage >= 3 && stage <= PEANUT_REPLY[man]) {
+            if (stage >= PEANUT_REPLY.meet && stage <= PEANUT_REPLY[man]) {
+              if (man === "Vince") expect(w.men.Vince.lookAt).toBe("cards");
               if (drawn.order.includes("line")) touch++;
               worst = Math.max(worst, error);
-              if (stage === 4 && !saved) { saved = structuredClone(w); held = tip; }
+              if (stage === PEANUT_REPLY.meet + 1 && !saved) { saved = structuredClone(w); held = tip; }
             }
             if (a.released && p?.R.share && p.R.share < 1) away++;
           }
-          console.log("MEASURED", tier, man, { touch, worst, away, free }, steps.join(" "));
-          expect(touch).toBeGreaterThanOrEqual((PEANUT_REPLY[man] - 3) * k);
+          console.log("MEASURED", tier, man, { touch, worst, away, free, jump }, steps.join(" "));
+          expect(touch).toBeGreaterThanOrEqual((PEANUT_REPLY[man] - PEANUT_REPLY.meet) * k);
+          if (man === "Vince") expect(mouthGap).toBeLessThan(0.012);
+          expect(jump).toBeLessThanOrEqual(0.06);
           expect(worst).toBeLessThan(0.012);
           expect(away).toBeGreaterThan(8);
           expect(free).toBeGreaterThan(12);
@@ -203,10 +242,14 @@ describe("hands that belong to an object or to a spoken line", () => {
           s.action = "idle";
           s.busyUntil = null;
           w.talk.speaking = [];
+          delete s.gesture;
           m.drawAt(w, w.tick);
           const base = finger(m.root), left = finger(m.root, "L");
           for (const id of acts[man]) {
-            w.talk.speaking = [speech(id, man, w.tick - 7 * k)];
+            const g = { id, cue: w.tick - 18 * k, since: w.tick - 18 * k, until: w.tick + 24 * k };
+            s.gesture = g;
+            g.since = w.tick - gestureAt(s, w.tick, k)!.rise * k;
+            w.talk.speaking = [speech(id, man, g.since)];
             const pose = linePoseAt(w, man, w.tick, k);
             expect(pose?.id, man + " " + id).toEqual(id);
             const game = JSON.stringify(w.game);

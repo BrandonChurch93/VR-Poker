@@ -20,7 +20,9 @@ export function lineLookOf(id: string, elapsed: number, duration: number): Focus
     // The silence is at the front of these takes. The warning itself is for you.
     case "C5.05": return u < 0.29 ? "study-glass" : "You";
     case "C6.07": return u < 0.55 ? "peanut" : "You";
+    case "C6.10": return "cards";
     case "C6.20": return "study-glass";
+    case "C8.04": return "Donnie";
     case "D1.12": return u < 0.41 ? "mustache" : "Donnie";
     // Tip down toward the chair on "sit right there", then lift to its new occupant.
     case "D1.19": return u < 0.38 ? "Sal" : u < 0.60 || u >= 0.84 ? "You" : "your-chair";
@@ -32,6 +34,14 @@ export function lineLookOf(id: string, elapsed: number, duration: number): Focus
     case "H1.14": return "cards";
     default: return null;
   }
+}
+
+/** Some looks begin with a physical change, even if somebody else has the floor. */
+export function reactionLook(world: Readonly<World>, me: ManName, tick: number): Focus | null {
+  if (me === "Vince" && world.things.peanutActs?.some(a => a.man === me)) return "cards";
+  const lamp = world.room.lamp;
+  if (me === "Sal" && lamp.on && lamp.pulls === 2 && tick >= lamp.changedAt && tick < lamp.changedAt + 120) return "Donnie";
+  return null;
 }
 
 /** The silent half of the look before Sal answers Donnie. Don't take a speaking man's eyes. */
