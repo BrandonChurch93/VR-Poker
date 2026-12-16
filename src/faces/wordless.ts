@@ -138,6 +138,14 @@ const nightOf = (world: World): Night => {
   return n;
 };
 
+/**
+ * The review pieces: the presets whose take says picked rows in place of drawn ones (src/capture/presets.ts,
+ * `picks`; tests/faces.wordless holds this list against the presets). A piece's voice rows are its picked rows
+ * and the game's own laugh alone (tests/engine.reviewhand), so the men make no sound of this file in a world of
+ * such a preset, live or in a take alike (the lead's B8052: review.hand is not broken; B8067: an isolated piece).
+ */
+export const PICKED_PIECES: readonly string[] = ["review.hand"];
+
 /** For a test that reads one night with these sounds and one without: this world's men make none. */
 export const leaveWordlessOut = (world: World, out = true): void => {
   nightOf(world).out = out;
@@ -155,6 +163,7 @@ const asLine = (man: ManName, live: Live): SpokenLine => ({ lineId: live.id, spe
  */
 export const hisRow = (world: World, me: ManName, T: number, ctx: Ctx, talks: SpokenLine | undefined): SpokenLine | undefined => {
   if (world.mode === "probe" || world.mode === "face") return talks;
+  if (PICKED_PIECES.includes(world.preset)) return talks;
   const night = nightOf(world);
   if (night.out) return talks;
   // A new night in the same world: the counts and the spacing are the night's own.

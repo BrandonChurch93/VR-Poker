@@ -156,7 +156,13 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // THE PALM ON THE TABLE (the same builder, the same day; table.slap on the `knock` of a man's laugh forward):
   // 2,254, not 2,253; the same end tick, the same lines. MEASURED by this row's own tool: table.slap 1 for 0 (Vince, tick 38,919); the
   // 2,253 other rows equal the old take's one for one. Silent lengths: 2,172, not 2,171 (one).
-  it("seed 2: the list read ends in tick 71,492 with 2,254 sound rows; silent lengths in tick 67,059 with 2,172; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // THE WORDLESS SOUNDS OF F1 (the head's second builder, Dec 15, 2026, the lead's B8052 and B8067; src/faces/wordless.ts,
+  // a play row from a man's mouth in a real gap of the talk): 2,257, not 2,254; the same end tick, the same lines.
+  // MEASURED by this row's own tool: 3 rows of key wordless:Vince for 0 (F1.23 at tick 11,569, F1.29 at 32,227, F1.23
+  // at 45,503); the 2,254 other rows are as they were (tests/faces.wordless holds the night with and without them
+  // row for row). Silent lengths: 2,172 as before (no row there has a file, so none sounds).
+  it("seed 2: the list read ends in tick 71,492 with 2,257 sound rows; silent lengths in tick 67,059 with 2,172; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -170,7 +176,7 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2254 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2257 });
     expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2172 });
   }, 240_000);
 });

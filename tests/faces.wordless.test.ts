@@ -18,7 +18,8 @@ import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type SpokenLine, type World } from "../src/core/world";
-import { hisRow, leaveWordlessOut, rowOfHappening, ROWS, SETTLE_SECONDS, SPACING_SECONDS, wordlessOf } from "../src/faces/wordless";
+import { gamePresets } from "../src/capture/presets";
+import { hisRow, leaveWordlessOut, PICKED_PIECES, rowOfHappening, ROWS, SETTLE_SECONDS, SPACING_SECONDS, wordlessOf } from "../src/faces/wordless";
 import type { GameEvent, ManName } from "../src/game/events";
 import { REACTIVE_LAUGH_ROWS } from "../src/scenes/sal/puppet/system";
 import { readTheList } from "../src/sound/testing/listread";
@@ -264,6 +265,40 @@ describe("one sound by hand, at a quiet tick of that night's world", () => {
     for (let T = T1 + 1; T < T1 + SETTLE; T++) expect(hisRow(world, "Vince", T, ctx, undefined)).toBeUndefined();
     expect(hisRow(world, "Vince", T1 + SETTLE, ctx, undefined)?.lineId).toBe("F1.20");
     expect(wordlessOf(world).at(-1)).toMatchObject({ id: "F1.20", man: "Vince", tick: T1 + SETTLE });
+  }, 600000);
+
+  it("says no row in a world of a review piece (a preset with picked rows), live or in a take, where the same world under the night's own preset says it", async () => {
+    // The list in the file is the presets' own: every preset with picked rows, and no other.
+    expect([...PICKED_PIECES].sort()).toEqual(Object.keys(gamePresets).filter((name) => (gamePresets as Record<string, { picks?: unknown }>)[name]!.picks !== undefined).sort());
+    expect(PICKED_PIECES).toContain("review.hand");
+    const { world, ctx } = await quietWorld();
+    // Later than every tick of the tests above (they end before the night's last tick + 80 spacings).
+    const T0 = world.tick + 80 * SPACING;
+    const own = world.preset;
+    expect(PICKED_PIECES).not.toContain(own);
+    const rowsBefore = wordlessRows(world).length;
+    const tryAt = (at: number): SpokenLine | undefined => {
+      let got: SpokenLine | undefined;
+      world.game.happenings = [ev({ kind: "drink_poured_for", man: "Donnie", plainForHands: 2 })];
+      got = hisRow(world, "Donnie", at, ctx, undefined);
+      world.game.happenings = [];
+      for (let T = at + 1; T < at + 4 * SETTLE; T++) got = got ?? hisRow(world, "Donnie", T, ctx, undefined);
+      return got;
+    };
+    for (const mode of ["capture", "live"] as const) {
+      world.preset = "review.hand";
+      world.mode = mode;
+      expect(tryAt(T0)).toBeUndefined();
+      expect(wordlessRows(world).length).toBe(rowsBefore);
+    }
+    world.preset = own;
+    world.mode = "capture";
+    // A new night in this world: the counts of the tests before this one are not his any more.
+    world.game.happenings = [ev({ kind: "night_started" })];
+    expect(hisRow(world, "Donnie", T0 + 9 * SPACING, ctx, undefined)).toBeUndefined();
+    world.game.happenings = [];
+    expect(tryAt(T0 + 10 * SPACING)?.lineId).toBe("F1.45");
+    expect(wordlessRows(world).length).toBe(rowsBefore + 1);
   }, 600000);
 
   it("says no row in a world with no shipped list, in the modes probe and face, or in a world told to leave it out", async () => {

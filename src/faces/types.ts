@@ -41,6 +41,10 @@ export interface BodyFace {
   brow?: number;
   /** Present while the man's body action is `laugh`: eases in/out and pulses jaw/lips/eyes/cheeks. */
   laugh?: BodyLaugh;
+  /** One eyebrow alone, up, 0 to 1 (B8084: before C11.06 Vince "only raises an eyebrow"). The caller eases it. */
+  browOne?: number;
+  /** "open": no blink of his shows while this stands (B8084: a stare held outside a row). */
+  lids?: "open";
 }
 
 /** Numbers of the head itself (CONTRACT, section 8). Until the head file carries them, the STATED ones. */
