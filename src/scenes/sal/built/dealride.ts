@@ -79,6 +79,21 @@ export const dealRideHeld = (name: string, step: number, still: number): number 
   return Math.max(0, 1 - (step - w.to) / DEAL_RIDE_OUT_STEPS);
 };
 
+/**
+ * THE EMPTY REACH. How much of the one straight way from where his left hand stood before the deal to the pick's
+ * place his hold has gone on a step before the lift: an even share a step, 0 on the clip's first step, 1 on
+ * `still`. The way is one line, so each step is its length over `still` (7 or 8 steps): under 60 mm for any way
+ * shorter than 420 mm. Before this the reach was the nine step mix of two poses (MEASURED, rough, preset
+ * hand.deal, seed 2, sal.action.deal.2 from his rest: 78.8, 58.9, 107.8 and 71.8 mm on steps 2 to 5).
+ */
+export const dealReachShare = (step: number, still: number): number => (Number.isFinite(step) && step > 0 && still > 0 ? Math.min(1, step / still) : 0);
+
+/**
+ * The furthest a step of the straight reach may move his left hold or wrist, with the guards run on it, for
+ * the reach to go the straight way, metres: the men's own 60 mm a tick (nightwrists.tool, BAR_MM).
+ */
+export const DEAL_REACH_STEP_MOST_M = 0.06;
+
 /** The steps the deck rides his left hold in this clip, or null for a clip it rides in none of. */
 export const dealRideWindow = (name: string): DealRideWindow | null => windows.get(name) ?? null;
 
