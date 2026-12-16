@@ -31,6 +31,7 @@ import { stepDrinks } from "./drinks";
 import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
+import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
@@ -434,6 +435,8 @@ export const system: System = {
     stepFreeThings(things, clock, safeTick, headsOf(world.men));
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf, headsOf(world.men));
+    // A peanut in his hand is cracked once on its way to his mouth, before it is eaten (crack.ts; B8124).
+    stepCracks(world, safeTick);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
     // Money that landed on the felt on this tick sounds, once a landing (moneydrop.ts; B3282, B3724 (3)).
