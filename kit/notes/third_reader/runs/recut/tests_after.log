@@ -1,0 +1,12 @@
+MEASURED looks at the seat on puppet steps in 40 s, the hand still / moving: 572 / 807 over all steps, 261 / 496 outside his own rows
+
+ ✓  unit  tests/men.test.ts (27 tests) 170374ms
+     ✓ the same seed gives the same poses at every puppet step, and another seed gives others  6630ms
+     ✓ the men look at the player more when his hand moves than when he sits still  457ms
+     ✓ put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick  133017ms
+
+ Test Files  11 passed (11)
+      Tests  170 passed (170)
+   Start at  08:01:27
+   Duration  173.14s (transform 4.57s, setup 0ms, import 7.10s, tests 186.03s, environment 1ms)
+

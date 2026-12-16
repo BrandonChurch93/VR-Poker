@@ -4,10 +4,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import { createLoader, isFirstNightLine, loadRank, PLAYED_AHEAD, statsLine, WANTED_HOLD_SECONDS } from "../src/sound/loader";
+import { createLoader, isFirstNightLine, loadRank, PLAYED_AHEAD, PLAYED_BY_A_LOOSE_THING, PLAYED_BY_THE_SHOP_ALONE, statsLine, WANTED_HOLD_SECONDS } from "../src/sound/loader";
 import { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, urlOfFile, urlOfProbe } from "../src/sound/manifest";
 import { FakeAudio, fakeFile, settle } from "../src/sound/testing/fake-audio";
 import { madeUpSite, type SiteOptions } from "../src/sound/testing/night";
+// @ts-expect-error a plain script of node, with no types of its own
+import { gameRows, playedTable, readTree } from "../src/sound/testing/played.mjs";
 import { TUNING } from "../src/sound/tuning";
 import { LINE } from "../src/talk/data";
 
@@ -90,7 +92,10 @@ describe("the order of loading", () => {
     expect(loadRank("cards.deal", "sound").rank).toBeGreaterThan(loadRank("A1.01", "line").rank);
     // The rank keeps its number; a played sound goes ahead of the lines by `ahead` (the lead's B2484 (2)).
     expect(loadRank("cards.deal", "sound").ahead).toBe(true);
-    expect(loadRank("glass.down_felt", "sound")).toEqual({ stage: "button", rank: 2 });
+    // A sound of rank 2 that nothing plays yet. Until Dec 15, 2026 this row named glass.down_felt, which a man's sip
+    // plays since (MARK_SOUNDS of src/sound/system.ts) and which so goes ahead; a peanut's shell cracked takes its place.
+    expect(loadRank("peanut.crack", "sound")).toEqual({ stage: "button", rank: 2 });
+    expect(loadRank("glass.down_felt", "sound")).toEqual({ stage: "button", rank: 2, ahead: true });
     expect(loadRank("radio.apero_hour", "music").stage).toBe("night");
     expect(loadRank("D2.01", "line").stage).toBe("night");
     expect(loadRank("G1.01", "line").rank).toBeGreaterThan(loadRank("D2.01", "line").rank);
@@ -135,7 +140,9 @@ describe("the order of loading", () => {
       ...[1, 2, 3, 4, 5].map((n) => `sfx/cards.deal.${n}`),
       ...[1, 2, 3, 4].map((n) => `sfx/beads.click.${n}`),
       ...[1, 2].map((n) => `sfx/street.car_pass.${n}`),
-      // Nothing plays them yet (src/sound/plan.json): they keep their place after the first night's lines.
+      // They keep their place after the first night's lines: glass.clink, which only a loose glass plays where it meets
+      // another (PLAYED_BY_A_LOOSE_THING; until Dec 15, 2026 nothing played it), and catch.palm, which only a thing
+      // bought from the shop plays (PLAYED_BY_THE_SHOP_ALONE).
       ...[1, 2, 3].map((n) => `sfx/glass.clink.${n}`),
       ...[1, 2].map((n) => `sfx/catch.palm.${n}`),
       "voice/D2.01",
@@ -157,7 +164,35 @@ describe("the order of loading", () => {
     expect(own.length).toBe(83); // 82 until the lead's B4285 (3), Dec 8, 2026: the row table.fingertap
     const played = own.filter((r) => !planned.has(r.id)).map((r) => r.id);
     expect(played.length).toBeGreaterThan(0);
-    for (const id of played) expect(PLAYED_AHEAD, id).toContain(id);
+    // Six of them are played by a thing bought from the shop and by nothing else (Dec 15, 2026; seven until peanut.land
+    // was played by a peanut that lands, too): they left the
+    // plan and keep their place after the first night's lines (PLAYED_BY_THE_SHOP_ALONE). The list is held to the
+    // code: every line that plays one of them is a hook under src/shop/, and no other played row is so.
+    const table = playedTable(gameRows(), readTree()).rows as { id: string; plays: { file: string }[] }[];
+    const shopAlone = table.filter((r) => r.plays.length && r.plays.every((p) => p.file.startsWith("src/shop/"))).map((r) => r.id);
+    expect([...shopAlone].sort()).toEqual([...PLAYED_BY_THE_SHOP_ALONE].sort());
+    for (const id of PLAYED_BY_THE_SHOP_ALONE) {
+      expect(planned.has(id), id).toBe(false);
+      expect(PLAYED_AHEAD, id).not.toContain(id);
+      expect(loadRank(id, "sound").ahead, id).toBeUndefined();
+    }
+    // Twenty more are played where a loose thing lands, is taken or is worked (THING_SOUNDS, peanut.bowl and the lighter's wheel of src/sound/things.ts) and by no other line of
+    // the game's own; the shop's hooks may play one beside it (peanut.land). They wait on the player letting a thing go,
+    // so they left the plan and keep their place too (PLAYED_BY_A_LOOSE_THING); asked for, one goes to the front. The
+    // list is held to the code: every line that plays one of them is in src/sound/things.ts or a hook under src/shop/.
+    // Two more since later that day: a peanut on a man's head or jacket (peanut.head, peanut.leather), played by
+    // src/sound/peanut.ts and its caller src/sound/peanutman.ts, which read the same rows of the table's.
+    const ofAThing = ["src/sound/things.ts", "src/sound/peanut.ts", "src/sound/peanutman.ts"];
+    const looseThing = table.filter((r) => r.plays.some((p) => ofAThing.includes(p.file)) && r.plays.every((p) => ofAThing.includes(p.file) || p.file.startsWith("src/shop/"))).map((r) => r.id);
+    expect([...looseThing].sort()).toEqual([...PLAYED_BY_A_LOOSE_THING].sort());
+    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(24); // 19 until the lighter's wheel (stepLighter), 20 until a peanut on a man, 22 until the lighter's flame and lid shut, Dec 15, 2026
+    for (const id of PLAYED_BY_A_LOOSE_THING) {
+      expect(planned.has(id), id).toBe(false);
+      expect(PLAYED_AHEAD, id).not.toContain(id);
+      expect(PLAYED_BY_THE_SHOP_ALONE, id).not.toContain(id);
+      expect(loadRank(id, "sound").ahead, id).toBeUndefined();
+    }
+    for (const id of played.filter((x) => !PLAYED_BY_THE_SHOP_ALONE.includes(x) && !PLAYED_BY_A_LOOSE_THING.includes(x))) expect(PLAYED_AHEAD, id).toContain(id);
     // The street's three are the room's by the lead's B234 and are played on the street's builder's branch
     // (653b3870), which is not in this tree yet: they go ahead by name. Once his code is here they are
     // "played" above and this line still holds.
@@ -170,7 +205,7 @@ describe("the order of loading", () => {
       expect(loadRank(id, "sound").ahead, id).toBe(true);
     }
   });
-  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 177,143 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
+  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 297,143 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
     // The list as it ships (public/audio/manifest.json), with made bytes of each file's own length.
     const text = readFileSync("public/audio/manifest.json", "utf8");
     const list = JSON.parse(text) as { sets: { first: { probe: string } }; items: Record<string, { kind: string; pieces: { file: string; seconds: number }[] }> };
@@ -215,7 +250,18 @@ describe("the order of loading", () => {
     const beds = Object.entries(list.items).filter(([id, item]) => loadRank(id, item.kind).rank === 0).flatMap(([, item]) => item.pieces).length;
     // 44 until the table played money.drop (four files; src/scenes/table/moneydrop.ts, the lead's B3724 (3)).
     // 49 since the lead's B4285 (3), Dec 8, 2026: the join's 48 and the one file of table.fingertap.
-    expect([beds, ahead.length]).toEqual([8, 49]);
+    // 59 since Dec 15, 2026: the ten files of the four sounds the men's marks now play (cigar.ash 3,
+    // money.jacket 2, money.handle 3, keys.handle 2; MARK_SOUNDS of src/sound/system.ts).
+    // 66 since later that day: the seven files of the two sounds at a point of a man's action (chair.creak 4,
+    // cigar.draw 3; the same table).
+    // 78 since the three cloths (cloth.wool, cloth.leather, cloth.satin, four files each; the same table).
+    // 82 since the glass set down after a sip (glass.down_felt, four files; the same table).
+    // 88 since a man's cards picked up and his roll laid down (cards.pickup 3, money.roll 3; the same table).
+    // 91 since the watch's own button (watch.button, three files; src/sound/watch.ts).
+    // 94 since a man's palm on the table as he laughs (table.slap, three files; MARK_SOUNDS).
+    // 95 since the shuffle hand over hand (cards.overhand, one file; stepShuffle of src/sound/system.ts).
+    // 98 since the player's sleeve on the felt (felt.brush, three files; stepBrush of src/sound/brush.ts).
+    expect([beds, ahead.length]).toEqual([8, 98]);
     const place = (file: string) => order.indexOf(file) + 1;
     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
     // The time of the last of them, from the first file's asking, at 0.35 files a second from the first file
@@ -236,20 +282,68 @@ describe("the order of loading", () => {
     //   and the first line that is not of the opening was the 66th.
     // SINCE THE TAP (the lead's B4285 (3), Dec 8, 2026): one played file more, table.fingertap's, so the last
     // played file is the 66th, asked for 177,143 ms after the first file, 2,857 ms later.
-    expect(Math.round(askedMs.get(last) as number)).toBe(177143);
-    expect(place(last)).toBe(66);
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(177143); expect(place(last)).toBe(66);
+    //   and the first line that is not of the opening was the 67th.
+    // SINCE THE FOUR MARK SOUNDS (Dec 15, 2026): ten played files more, so the last played file is the
+    // 76th, asked for 205,714 ms after the first file, 28,571 ms later; every line but the nine waits those ten.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(205714); expect(place(last)).toBe(76);
+    //   and the first line that is not of the opening was the 77th.
+    // SINCE THE TWO AT A POINT OF AN ACTION (Dec 15, 2026; chair.creak, cigar.draw): seven played files more, so the
+    // last played file is the 83rd, asked for 225,714 ms after the first file, 20,000 ms later; every line but the
+    // nine waits those seven.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(225714); expect(place(last)).toBe(83);
+    //   and the first line that is not of the opening was the 84th.
+    // SINCE THE THREE CLOTHS (Dec 15, 2026): twelve played files more, of the list's order 3, so last: the last
+    // played file is the 95th, asked for 260,000 ms after the first file, 34,286 ms later; every line but the nine
+    // waits those twelve.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(260000); expect(place(last)).toBe(95);
+    //   and the first line that is not of the opening was the 96th.
+    // SINCE THE GLASS SET DOWN (Dec 15, 2026; glass.down_felt): four played files more, so the last played file is
+    // the 99th, asked for 271,429 ms after the first file, 11,429 ms later; every line but the nine waits those four.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(271429); expect(place(last)).toBe(99);
+    //   and the first line that is not of the opening was the 100th.
+    // SINCE THE CARDS PICKED UP AND THE ROLL (Dec 15, 2026; cards.pickup, money.roll): six played files more, so the
+    // last played file is the 105th, asked for 288,571 ms after the first file, 17,143 ms later.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(288571); expect(place(last)).toBe(105);
+    //   and the first line that is not of the opening was the 106th.
+    // SINCE THE WATCH'S BUTTON (Dec 15, 2026; watch.button): three played files more, so the last played file is the
+    // 108th, asked for 297,143 ms after the first file, 8,571 ms later.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(297143); expect(place(last)).toBe(108);
+    //   and the first line that is not of the opening was the 109th.
+    // SINCE THE PALM ON THE TABLE (Dec 15, 2026; table.slap, of order 3): three played files more, so the last played
+    // file is the 111th, asked for 305,714 ms after the first file, 8,571 ms later.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(305714); expect(place(last)).toBe(111);
+    //   and the first line that is not of the opening was the 112th.
+    // SINCE THE SHUFFLE HAND OVER HAND (Dec 15, 2026; cards.overhand, of order 3): one played file more, so the last
+    // played file is the 112th, asked for 308,571 ms after the first file, 2,857 ms later.
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(308571); expect(place(last)).toBe(112);
+    //   and the first line that is not of the opening was the 113th.
+    // SINCE THE SLEEVE ON THE FELT (Dec 15, 2026; felt.brush, of order 3): three played files more, so the last played
+    // file is the 115th, asked for 317,143 ms after the first file, 8,571 ms later.
+    expect(Math.round(askedMs.get(last) as number)).toBe(317143);
+    expect(place(last)).toBe(115);
     const opening = order.slice(beds, beds + 9);
     expect(opening.every((f) => /^voice\/(E1\.01|E3\.\d+|A1\.\d+)$/.test(f)), opening.join(" ")).toBe(true);
     expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(9);
     // The first line that is not of the opening comes after the last played file.
-    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(67);
+    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(116);
     // What the street's builder measured on the page in the sandbox (his Report 12): 239 audio requests by
     // the seat, 79 s after the page was opened, and 16 to 24 files a minute after it; his four files were
     // asked for 996 to 1,009 s after the page was opened. Here they are the 57th to the 60th file (the 44th
     // to the 47th before the nine lines of the opening went ahead of them, the lead's B2946 (2); the 53rd to
     // the 56th before money.drop's four files went ahead of them), and every played sound's file is inside
     // the 239, the list and the probe counted with them.
-    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([57, 58, 59, 60]);
+    // The 64th to the 67th since Dec 15, 2026 (57th to 60th until then): chair.creak and cigar.draw are of the list's
+    // order 2 (rank 2), so their seven files stand with the cards' and the money's, ahead of the 22 files of rank 3
+    // (the neon, the street, the lamp, the beads, the tap, the four mark sounds), which each come seven places later.
+    // The 68th to the 71st since the glass set down: glass.down_felt is of order 2 as well, four files more at rank 2.
+    // The 71st to the 74th since the cards picked up: cards.pickup is of order 2, three files more at rank 2.
+    // The 74th to the 77th since the watch's own button: watch.button is of order 2, three files more at rank 2.
+    // Unmoved by the palm on the table: table.slap is of order 3 and its three files come after these.
+    // Unmoved by the shuffle hand over hand as well: cards.overhand (order 3, one file) stands at rank 3 in the list's
+    // own order, right after these: the 78th.
+    expect(place("sfx/cards.overhand")).toBe(78);
+    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([74, 75, 76, 77]);
     expect(place(last) + 2).toBeLessThanOrEqual(239);
     // Nothing is lost: every file of the list but the music's comes in the end.
     expect(loader.stats().waiting).toBe(0);
@@ -281,14 +375,16 @@ describe("the order of loading", () => {
     // What the street's builder measured in the sandbox (his Report 11): at about 0.35 files a second no
     // sound of rank 2 or 3 (cards, chips) was fetched 300 s after the seat. Since the lead's B2484 (2) the
     // cards and the chips go ahead of the lines; this row is of a sound that still waits behind them, which
-    // nothing plays yet: a glass set down on the felt. Here: one bed, 40 lines of the first night (rank 1),
-    // then the glass and the slap. The third piece of glass.down_felt is the 44th file.
+    // nothing plays yet: a peanut's shell cracked (until Dec 15, 2026 this row's sound was glass.down_felt, a glass
+    // set down on the felt, which a man's sip plays since and which so goes ahead; the row is the same but for
+    // the name). Here: one bed, 40 lines of the first night (rank 1), then the peanut and the slap. The third
+    // piece of peanut.crack is the 44th file.
     const firstNight = [...LINE.keys()].filter(isFirstNightLine).slice(0, 40);
     expect(firstNight.length).toBe(40);
-    expect(loadRank("glass.down_felt", "sound")).toEqual({ stage: "button", rank: 2 });
-    const site = madeUpSite({ sounds: ["bed.room_tone", "glass.down_felt", "hit.slap"], lines: firstNight, music: [] });
+    expect(loadRank("peanut.crack", "sound")).toEqual({ stage: "button", rank: 2 });
+    const site = madeUpSite({ sounds: ["bed.room_tone", "peanut.crack", "hit.slap"], lines: firstNight, music: [] });
     const files = Object.values(site.manifest.items).reduce((n, item) => n + item.pieces.length, 0);
-    expect(site.manifest.items["glass.down_felt"].pieces.length).toBe(4);
+    expect(site.manifest.items["peanut.crack"].pieces.length).toBe(4);
     const line = heldLine(site, 0.35);
     const audio = new FakeAudio();
     const loader = createLoader({ fetchBytes: line.fetchBytes, decode: (b) => audio.decodeAudioData(b), log: () => {}, now: () => 0 });
@@ -300,13 +396,13 @@ describe("the order of loading", () => {
     loader.begin();
     await settle();
     await line.carry(3);
-    expect(loader.fileState("glass.down_felt", 2)).toBe("waiting");
+    expect(loader.fileState("peanut.crack", 2)).toBe("waiting");
     expect(line.onTheWay().length).toBe(4);
-    // The glass is set down: the player asks the loader for the piece it plays, and the piece is not here.
-    expect(loader.buffer("glass.down_felt", 2)).toBeUndefined();
+    // The shell is cracked: the player asks the loader for the piece it plays, and the piece is not here.
+    expect(loader.buffer("peanut.crack", 2)).toBeUndefined();
     const asked = line.ms();
     let more = 0;
-    while (loader.fileState("glass.down_felt", 2) !== "loaded" && more < files) {
+    while (loader.fileState("peanut.crack", 2) !== "loaded" && more < files) {
       await line.carry(1);
       more++;
     }
@@ -314,11 +410,11 @@ describe("the order of loading", () => {
     // turn: 117,143 ms (measured then on the third piece of cards.deal, the 44th file as this one is).
     expect(Math.round(line.ms() - asked)).toBe(14286);
     expect(line.ms() - asked).toBeLessThanOrEqual(bar);
-    expect(loader.buffer("glass.down_felt", 2)).toBeDefined();
+    expect(loader.buffer("peanut.crack", 2)).toBeDefined();
     // The sound's other pieces follow the asked one, a file apart: all four are here 8 files after the
-    // asking (22,857 ms), whichever piece the next glass plays.
+    // asking (22,857 ms), whichever piece the next shell plays.
     await line.carry(3);
-    expect([0, 1, 2, 3].map((n) => loader.fileState("glass.down_felt", n))).toEqual(["loaded", "loaded", "loaded", "loaded"]);
+    expect([0, 1, 2, 3].map((n) => loader.fileState("peanut.crack", n))).toEqual(["loaded", "loaded", "loaded", "loaded"]);
     expect(Math.round(line.ms() - asked)).toBe(22857);
     // A sound nothing asked for keeps its place, and nothing is lost: every file comes in the end.
     expect(loader.fileState("hit.slap")).toBe("waiting");

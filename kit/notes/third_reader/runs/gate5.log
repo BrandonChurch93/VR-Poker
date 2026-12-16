@@ -1,0 +1,7 @@
+
+> vr-poker@0.0.0 gate
+> node tools/gate.mjs --phase 5
+
+PASS  the approved pictures: 15 of 15 files match the manifest and git sees no change
+FAIL  phase 5: this phase's gate is added to tools/gate.mjs when the phase is reached
+Phase 5 gate: FAIL, 1 of 2 lines.

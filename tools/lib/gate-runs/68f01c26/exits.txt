@@ -1,0 +1,7 @@
+Gates 3 to 8 run once on the joined top 68f01c26 merged into agent/gates-finish-upper, at 53c67ccb9 (a clean tree), `npm run -s gate -- --phase N`, 7 and 8 with --no-tests, beside the records' tools (one browser at a time). Written to out/work/q68f and copied here.
+phase 3 exit 1 seconds 225
+phase 4 exit 1 seconds 318
+phase 5 exit 1 seconds 4
+phase 6 exit 1 seconds 68
+phase 7 exit 1 seconds 769
+phase 8 exit 1 seconds 913

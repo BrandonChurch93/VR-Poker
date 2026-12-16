@@ -6,7 +6,23 @@
 //
 // This is the sound's part alone. The caller is the unit that sees the hit (phases 3 and 4): it
 // knows whose head it is, where the peanut landed and whether that head has hair now (the shop's
-// tonic and clippers change it). Nothing calls this yet.
+// tonic and clippers change it).
+//
+// THE CALLER (the sound builder, Dec 15, 2026; the finishing order's rule k; the shop builder's mail of 8:00
+// AM MT: "NOT taken: the peanut on a man's head or jacket"). The table says the hit itself: a row of
+// world.things.happened, `what` "hit", the peanut, `on` the man's name, `at` the peanut's middle where they
+// met, `speed` how fast (src/scenes/table/things.ts). The men say where each drawn head is
+// (world.men.<man>.headDrawn: p, q, halfM; to a thing in flight the man's solid IS that head at the head's
+// heights and a post below it). The shop says the hair (world.shop.hair). `stepPeanutsOnMen` of
+// src/sound/peanutman.ts reads the three on the tick of the row, after the things, and writes:
+//   on the head   peanutOnHead: peanut.head on bare scalp, peanut.leather 6 dB under on hair;
+//   under it      on Vince or Donnie peanut.leather ("the man's jacket"), at the row's place and speed;
+//                 on Sal, who wears no leather, peanut.land, unless the shop asked for its own on this tick.
+// A head is bare (DECIDED, the world says no more than these three flags): Sal's while `salBald`; Vince's once
+// `vinceHairCut`; Donnie's once `donnieMulletCut`.
+// The shop's own asking (src/shop/items.ts, `throw_peanut`: peanut.land from the man's seat at gain 1) still
+// stands beside a row written here until the shop takes that line out; its scripted throw with no peanut in
+// the air (`peanuts`, throw_at_man) has no row of the table's and keeps the shop's sound alone.
 import { men } from "../core/config";
 import type { Ctx, SoundEvent, Vec3, World } from "../core/world";
 import { peanutOnHairUnderDb } from "./levels";

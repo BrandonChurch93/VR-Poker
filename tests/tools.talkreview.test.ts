@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { numbersWritten, numberFault, laughGivenOf, OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf, noSentenceFault, LAUGH, LAUGH_SAYS, LAUGH_TITLE, laughSwapOf, withLaughOf, laughLines, laughWords, withLaughCard } from "../tools/talkreview.mjs";
+import { numbersWritten, numberFault, laughGivenOf, OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, laughPoolOf, ownLaughsOf, ownLaughWords, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf, noSentenceFault, LAUGH, LAUGH_SAYS, LAUGH_TITLE, laughSwapOf, withLaughOf, laughLines, laughWords, withLaughCard } from "../tools/talkreview.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { exportName } from "../tools/keep.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -243,6 +243,79 @@ describe("talkreview --take: the rows of a take against the rows of the piece", 
     const many = takeFault(Array.from({ length: 12 }, (_, i) => `a${i}`), Array.from({ length: 12 }, (_, i) => `b${i}`))!;
     expect(many).toContain("12 places differ");
     expect(many).toContain("and 4 more");
+  });
+
+  // The lead's B8035 (2), Dec 15, 2026: the reactive laugh is the game working. A row of the men's reactive laugh
+  // pool beside the piece's rows is admitted and named as the game's own laugh; any other extra row still fails.
+  describe("a laugh of the game's own beside the piece's rows (B8035 (2))", () => {
+    const reactive = { Sal: ["F1.01", "F1.02"], Vince: ["F1.17"], Donnie: ["F1.31"] };
+    const cues: [string, any][] = [
+      ["D2.r04", { kind: "cue", speaker: "Vince", sound_id: "F1.17" }],
+      ["D1.r01", { kind: "cue", speaker: "Sal", sound_id: "F1.01" }],
+      ["D9.r09", { kind: "cue", speaker: "Vince", sound_id: "F1.20" }], // a cue for a row that is not in the pool
+      ["D9.r10", { kind: "cue", speaker: "Sal", sound_id: "F1.17" }], // another man's row: not his laugh
+      ["A6.27", { kind: "line", speaker: "Donnie" }],
+    ];
+    const pool = laughPoolOf(reactive, cues);
+    const said = (ids: string[]) => ids.map((id, i) => ({ tick: 100 * (i + 1), id, take: 1 }));
+
+    it("the pool is each man's rows and the script's cues whose sound is one of his rows, and nothing else", () => {
+      expect([...pool.keys()].sort()).toEqual(["D1.r01", "D2.r04", "F1.01", "F1.02", "F1.17", "F1.31"]);
+      expect(pool.get("D2.r04")).toEqual({ man: "Vince", row: "F1.17" });
+      expect(pool.get("F1.31")).toEqual({ man: "Donnie", row: "F1.31" });
+      expect(laughPoolOf(undefined, undefined).size).toBe(0);
+    });
+
+    it("the tree's own pool holds the cue the review take says: D2.r04, Vince's, for his F1.17", async () => {
+      const { REACTIVE_LAUGH_ROWS } = await import("../src/scenes/sal/puppet/system");
+      const { LINE } = await import("../src/talk/data");
+      const own = laughPoolOf(REACTIVE_LAUGH_ROWS, LINE);
+      expect(own.get("D2.r04")).toEqual({ man: "Vince", row: "F1.17" });
+      for (const [man, rows] of Object.entries(REACTIVE_LAUGH_ROWS)) for (const row of rows as string[]) expect(own.get(row)).toEqual({ man, row });
+      // No row of the piece is in the pool: a laugh can never be taken for one of the 23, nor one of the 23 for a laugh.
+      const hand = reviewSet.pieces.find((p: any) => p.key === OWN.inRoomKey).ids;
+      expect(hand.filter((id: string) => own.has(id))).toEqual([]);
+    });
+
+    it("an extra row of the pool is admitted, named, and stands outside the piece's rows", () => {
+      const want = ["A1.02", "A2.01", "A6.27"];
+      const { piece, laughs } = ownLaughsOf(want, said(["A1.02", "A2.01", "D2.r04", "A6.27"]), pool);
+      expect(piece.map((r: any) => r.id)).toEqual(want);
+      expect(takeFault(want, piece.map((r: any) => r.id))).toBeNull();
+      expect(laughs).toEqual([{ tick: 300, id: "D2.r04", take: 1, man: "Vince", row: "F1.17" }]);
+      // Each piece row keeps its own tick: the laugh moves none of them.
+      expect(piece.map((r: any) => r.tick)).toEqual([100, 200, 400]);
+      const words = ownLaughWords([{ id: "D2.r04", speaker: "Vince", poolRow: "F1.17", startTick: 1200 }], 3, 60);
+      expect(words).toContain("Vince's D2.r04 (the cue for his laugh F1.17) at 20.00 s");
+      expect(words).toContain("not counted in the 3");
+    });
+
+    it("any other extra row still fails, by name; so does a missing row, with a laugh there or not", () => {
+      const want = ["A1.02", "A2.01"];
+      const other = ownLaughsOf(want, said(["A1.02", "A9.99", "A2.01"]), pool);
+      expect(other.laughs).toEqual([]);
+      expect(takeFault(want, other.piece.map((r: any) => r.id))).toContain("row 2: the piece has A2.01, the take says A9.99");
+      // A cue whose sound is no pooled row, and another man's cue for a pooled row, are not the game's own laugh.
+      for (const id of ["D9.r09", "D9.r10"]) {
+        const got = ownLaughsOf(want, said(["A1.02", id, "A2.01"]), pool);
+        expect(got.laughs).toEqual([]);
+        expect(takeFault(want, got.piece.map((r: any) => r.id))).toContain(`the take says ${id}`);
+      }
+      // A laugh does not stand in for a row the take never says.
+      const short = ownLaughsOf(want, said(["A1.02", "D2.r04"]), pool);
+      expect(short.laughs.map((l: any) => l.id)).toEqual(["D2.r04"]);
+      expect(takeFault(want, short.piece.map((r: any) => r.id))).toContain("row 2: the piece has A2.01, the take says nothing");
+      // With no pool given (the old tool) the extra row fails as before.
+      const none = ownLaughsOf(want, said(["A1.02", "D2.r04", "A2.01"]));
+      expect(none.laughs).toEqual([]);
+      expect(takeFault(want, none.piece.map((r: any) => r.id))).toContain("the take says D2.r04");
+    });
+
+    it("a row that is the piece's next row is the piece's, pooled or not", () => {
+      const got = ownLaughsOf(["A1.02", "F1.01"], said(["A1.02", "F1.01", "F1.01"]), pool);
+      expect(got.piece.map((r: any) => r.tick)).toEqual([100, 200]);
+      expect(got.laughs.map((l: any) => l.tick)).toEqual([300]);
+    });
   });
 
   it("the piece the take is held against is the review set's hand, 23 rows", () => {

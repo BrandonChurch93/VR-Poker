@@ -4,7 +4,7 @@
 // stand-in shape by search, so no finger passes into the thing it holds.
 import { standIn } from "../core/parts";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
-import { add, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub } from "./math";
+import { add, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, smooth, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, PINCH, THUMB_SIDE, fingerChain, palmPointLocal, pinchPointLocal, thumbChain } from "./skeleton";
 
@@ -30,6 +30,22 @@ export interface Grip {
   core?: string;
   /** 1 where the thumb holds the thing from round its far side (skeleton.ts, HAND.thumbAround); left out: 0. */
   around?: number;
+  /** A grip between the pads (padGrip): how deep the skin of each finger, thumb first, is in the thing at the grip's own hold, metres (0 for a finger clear of it). The fingers of a hand that holds a plate close that far in it as it comes into the grip, and no further. */
+  padDeep?: FiveFingers;
+  /** A plate between the pads: the share of the blend by which the thing is in its place in the hand (system.ts); the fingers close on it over the rest. */
+  thingInBy?: number;
+  /**
+   * Where the thing is in the hand's frame as the open hand comes to take it, where that is not where it is held
+   * (thingInHand.p): a flat thing held level under the fingers lies lower under the coming hand, on the felt, and
+   * comes up into the hold as the grip blends in. The table's flat of the hand (src/scenes/table/queries.ts,
+   * pushWith) pushes what stands as high as 25 mm under the hand's grip point: MEASURED, a hand come straight to the
+   * level hold pushed the player's stack 34 mm (right) and 43 mm (left) across the felt before it held it.
+   */
+  takeAt?: Vec3;
+  /** The generic pinch of a flat thing held level (flatGripOf, the generic level hold): the engine brings it into the hold as it does a flat thing in a level hold of its own. */
+  level?: true;
+  /** A grip between the pads (padGrip): the point of the thing, in its own frame, that sits between the two pads; left out: its middle. */
+  padsAt?: Vec3;
   /**
    * The card fan alone: where it is in the hand, and the curls, once the hand is turned up off the level (held up to
    * look, turned to the men). `thingInHand` and `curl` are then the fan lying flat under a level palm, as it is taken
@@ -240,7 +256,7 @@ const outsideRound = (d: Vec3, radius: number, halfHeight: number): number => {
 /** Half the thickness of the ball of the thumb round its first bone, metres (the clay at rest stands 25 mm off the hand's plane there, the bone 12 to 17 mm). */
 const BALL_SKIN = 0.013;
 /** The points along one finger (0 the thumb, 1 to 4) that its skin is tested at, with the skin's half thickness at each, in the hand's frame. */
-const skinPoints = (side: HandSide, finger: number, curl: number, around: number): { at: Vec3; skin: number; tip: boolean }[] => {
+export const skinPoints = (side: HandSide, finger: number, curl: number, around: number): { at: Vec3; skin: number; tip: boolean }[] => {
   const chain = finger === 0 ? thumbChain(side, curl, around) : fingerChain(side, finger, curl);
   const out: { at: Vec3; skin: number; tip: boolean }[] = [];
   // The thumb's first bone lies in the ball of the thumb. Where the thumb goes round the thing (around > 0) the ball's
@@ -341,17 +357,305 @@ export const wrapAxis = (side: HandSide, q: Quat): { q: Quat; angle: number } =>
   return { q: qMul(qAxis(about, angle), q), angle };
 };
 /** How far each finger (thumb first) can close on a held thing where it is in the hand now, by its real shape where the grip is authored. */
-export const closeLimitsHeld = (side: HandSide, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat">, around = 1): FiveFingers => {
-  if (!isWrapped(shape)) return closeLimits(side, held.p, shape);
+export const closeLimitsHeld = (side: HandSide, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat" | "boxHalf" | "flatHalf">, around = 1): FiveFingers => {
+  if (flatCoreHolds(side, shape)) return closeOnFlat(side, held, shape);
+  // (a plate lies on the thumb at its hold, so its fingers close as far in it as the hold has them: padDeep. A nut or a
+  // die stands clear of the skin until it is in its place: with the same leave the night's peanut was MEASURED 2.46 mm
+  // deep on its way in, without it 1.31)
+  if (isPadded(shape)) return closeOnPadded(side, held, shape, padSpec(shape)?.body === "plate" ? padGripOf(side, shape)?.padDeep : undefined);
+  if (!isWrapped(shape)) return isFistOutlined(shape) ? closeOnBody(side, held, shape) : isPinchOutlined(shape) ? closeOnPinched(side, held, shape) : closeLimits(side, held.p, shape);
   const found = closeOnRound(side, held, shape.radius, shape.halfHeight, 1, around);
   const most = Math.max(0.3, ...found.slice(1).filter((c) => c >= 0));
   return [found[0]! >= 0 ? found[0]! : 0.6, ...found.slice(1).map((c) => (c >= 0 ? c : most))] as FiveFingers;
 };
 /** How deep, metres, the hand's skin is in a held thing where it is in the hand now (0 or less: clear): the fingers' whole length for an authored grip, the fingertips for a generic one. */
-export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat">, wrapped = true, around = 1): number => {
+export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat" | "boxHalf" | "flatHalf">, wrapped = true, around = 1): number => {
+  if (flatCoreHolds(side, shape)) return Math.max(...curl.map((c, f) => fingerDepthInFlat(side, f, c, held, shape)));
   if (wrapped && isWrapped(shape)) return Math.max(...curl.map((c, f) => fingerDepthInRound(side, f, c, held, shape.radius, shape.halfHeight, around)));
+  if (isPadded(shape)) return Math.max(...curl.map((c, f) => fingerDepthInPadded(side, f, c, held, shape)));
+  if (isFistOutlined(shape) || isPinchOutlined(shape)) return Math.max(...curl.map((c, f) => fingerDepthInBody(side, f, c, held, shape)));
   const tips = [thumbChain(side, curl[0])[3]!, ...[1, 2, 3, 4].map((f) => fingerChain(side, f, curl[f]!)[3]!)];
   return Math.max(...tips.map((tip) => depthInThing(tip, held.p, gripBody(shape))));
+};
+
+// ---- the generic fist on the thing's own outline ----
+// THE GENERIC FIST HOLDS A THING BY ITS OWN OUTLINE (kit/03-METHOD.md, The hands: "hands.genericGrips with the thing
+// held firmly and nothing passing through"). Before this the fist closed the five fingertips on a ball of at most
+// 40 mm at the palm, whatever the thing: MEASURED on the hands' bench, the whole skin of the fingers against each
+// thing's own box or round (the table's size of it), taken, looked at and put down by the made-up player: the ashtray
+// 19.61 mm in it, the cigar box 29.61, the peanut bowl 27.57, the camera 37.45, the tonic 31.70, the beer case 104.00,
+// while the engine's own measure, fingertips against the ball, read -0.01.
+// Now the thing lies under the open hand, its highest point FIST_TOP_Y under the hand's plane whatever turn it was
+// taken at (it keeps that turn), and each finger and the thumb close until their skin, the whole length of it, meets
+// the thing's own box or round. Nothing of an open hand is lower than FIST_TOP_Y, so no finger is in the thing at any
+// curl it stops at. The hand lies on a thing wider than it can close round (the cigar box, the beer case): the
+// fingers are on its top and the thumb at its side or on its top, and that is all a generic grip can say of it.
+/** The highest point of a thing in the generic fist, in the hand's frame, metres: under the skin of the open hand's thumb, the lowest of an open hand (MEASURED 36.0 mm under the hand's plane). */
+export const FIST_TOP_Y = -0.0365;
+type BodyShape = Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat" | "boxHalf">;
+/**
+ * A ROUND THAT LIES ALONG ITS OWN X (the roll of quarters, 70 x 24.3 x 24.3 mm): the table's port reads a round by
+ * the lesser of its across and its deep (a round of 24.3 by 24.3 mm standing), and 22.85 mm of each end is outside
+ * that reading. MEASURED with the generic pinch closed on the port's reading: the middle finger's skin 18.08 mm in
+ * the roll as it lies. The hands hold it by the box it lies in, written here at the table's own size
+ * (src/scenes/table/kinds.ts; tests/hands.pinch-outline.test.ts holds the two equal); a thing of another size is
+ * held by the port's reading.
+ */
+export const LYING_ROUNDS: Readonly<Record<string, { radius: number; box: Vec3 }>> = {
+  quarters: { radius: 0.01215, box: [0.035, 0.01215, 0.01215] },
+};
+/** The box a thing is held by, where it is held by one: the port's own (a box whose across and deep differ), or the box a lying round lies in. */
+const bodyBox = (shape: Pick<ThingShape, "kind" | "radius" | "boxHalf">): Vec3 | undefined => shape.boxHalf ?? (LYING_ROUNDS[shape.kind]?.radius === shape.radius ? LYING_ROUNDS[shape.kind]!.box : undefined);
+/** Is this a thing the generic fist holds by its own outline: any thing that is not flat and that the whole hand takes. */
+export const isFistOutlined = (shape: Pick<ThingShape, "kind" | "radius" | "flat">): boolean => !shape.flat && (FIST_KINDS.has(shape.kind) || shape.radius > 0.024);
+/** How far a point (in the thing's own frame) is outside the thing's own box, where the port says one, or its round, metres (below 0: inside). */
+const outsideBody = (d: Vec3, shape: BodyShape): number => {
+  const box = bodyBox(shape);
+  return box ? outsideBox(d, box[0], box[1], box[2]) : outsideRound(d, shape.radius, shape.halfHeight);
+};
+/** How deep the skin of one finger (0 the thumb, 1 to 4), the whole length of it, is in a thing held at `thing` in the hand's frame, metres (0 or less: clear). */
+export const fingerDepthInBody = (side: HandSide, finger: number, curl: number, thing: Pose, shape: BodyShape): number => {
+  const back = qConj(thing.q);
+  let deepest = -Infinity;
+  for (const pnt of skinPoints(side, finger, curl, 0)) deepest = Math.max(deepest, pnt.skin - outsideBody(rot(back, sub(pnt.at, thing.p)), shape));
+  return deepest;
+};
+/** How far the pad of the thumb's tip is from the thing's own outline, metres. */
+const thumbPadOff = (side: HandSide, curl: number, thing: Pose, shape: BodyShape): number => outsideBody(rot(qConj(thing.q), sub(thumbChain(side, curl)[3]!, thing.p)), shape) - HAND.tipRadius;
+/** One finger (0 the thumb, 1 to 4) closed from open, in `steps` steps, until its skin meets the thing's own outline: the last curl clear of it; -1 where it never meets it. */
+const closeOneOnBody = (side: HandSide, f: number, thing: Pose, shape: BodyShape, steps = 200): number => {
+  let last = 0;
+  for (let i = 0; i <= steps; i++) {
+    const c = i / steps;
+    if (fingerDepthInBody(side, f, c, thing, shape) > 0) return last;
+    last = c;
+  }
+  return -1;
+};
+/** The thumb's curl on the thing: where its skin meets the outline; where it never does, the curl that brings its pad nearest to it. */
+const thumbOnBody = (side: HandSide, thing: Pose, shape: BodyShape, steps = 200): number => {
+  const met = closeOneOnBody(side, 0, thing, shape, steps);
+  if (met >= 0) return met;
+  let best = 0, least = Infinity;
+  for (let i = 0; i <= steps; i++) {
+    const off = thumbPadOff(side, i / steps, thing, shape);
+    if (off < least - 1e-9) (least = off), (best = i / steps);
+  }
+  return best;
+};
+/** How far each finger (thumb first) closes before its skin meets the thing's own outline where it is in the hand; a finger that never meets it lies beside those that do. */
+export const closeOnBody = (side: HandSide, thing: Pose, shape: BodyShape): FiveFingers => {
+  const found = [1, 2, 3, 4].map((f) => closeOneOnBody(side, f, thing, shape));
+  const most = Math.max(0.3, ...found.filter((c) => c >= 0));
+  return [thumbOnBody(side, thing, shape), ...found.map((c) => (c >= 0 ? c : most))] as FiveFingers;
+};
+/** How far a thing reaches along the hand's up (its own +y) from its middle, at the turn `q` in the hand's frame, metres. */
+const reachUp = (q: Quat, shape: BodyShape): number => {
+  const x = rot(q, [1, 0, 0]), y = rot(q, [0, 1, 0]), z = rot(q, [0, 0, 1]);
+  const box = bodyBox(shape);
+  if (box) return Math.abs(x[1]) * box[0] + Math.abs(y[1]) * box[1] + Math.abs(z[1]) * box[2];
+  return Math.abs(y[1]) * shape.halfHeight + Math.sqrt(Math.max(0, 1 - y[1] * y[1])) * shape.radius;
+};
+/**
+ * The skin of the open hand that a thing under it has to stay clear of, in the hand's frame: the whole length of the
+ * four open fingers and the open thumb (skinPoints), the ball of the thumb round its first bone, and the palm's skin
+ * (PALM_SKIN_Y) from the heel to the knuckles.
+ */
+const openSkin: Partial<Record<HandSide, { at: Vec3; skin: number }[]>> = {};
+const openSkinOf = (side: HandSide): { at: Vec3; skin: number }[] => {
+  const have = openSkin[side];
+  if (have) return have;
+  const out: { at: Vec3; skin: number }[] = [];
+  for (let f = 0; f <= 4; f++) for (const pnt of skinPoints(side, f, 0, 0)) out.push({ at: pnt.at, skin: pnt.skin });
+  const thumb = thumbChain(side, 0);
+  for (let i = 2; i <= 4; i++) out.push({ at: lerp3(thumb[0]!, thumb[1]!, i / 4), skin: BALL_SKIN });
+  for (let x = -0.04; x <= 0.0401; x += 0.01) for (let z = -0.012; z >= -0.0721; z -= 0.01) out.push({ at: [x, PALM_SKIN_Y, z], skin: 0 });
+  return (openSkin[side] = out);
+};
+/** How deep the open hand's skin is in a thing at `thing` in the hand's frame, metres (0 or less: clear). */
+const openHandIn = (side: HandSide, thing: Pose, shape: BodyShape): number => {
+  const back = qConj(thing.q);
+  let deepest = -Infinity;
+  for (const pnt of openSkinOf(side)) deepest = Math.max(deepest, pnt.skin - outsideBody(rot(back, sub(pnt.at, thing.p)), shape));
+  return deepest;
+};
+/**
+ * The generic fist on a thing at the turn `q` it has in the hand's frame: where its middle is in the hand, the five
+ * curls, and the thumb's seat (the point of the thing's skin nearest the thumb's tip).
+ * The thing is under the palm's grip point, as high under the open hand as it can be with the open hand's skin clear
+ * of it (searched down in steps of 0.5 mm from the palm's skin; at FIST_TOP_Y it is clear whatever it is). Where the
+ * thumb's pad does not come within FIST_THUMB_M of it there (a narrow thing high in the palm, which the thumb goes
+ * past), it is held lower, in steps of 2 mm and no lower than FIST_LOWER_M under FIST_TOP_Y: at the height that
+ * brings the thumb's pad nearest.
+ * A narrow thing is held nearer the thumb's side too (fistToThumb): by the one distance at every turn, so that the
+ * hand that reaches for it and the hand that lays it (which know its place in the hand by its shape alone: the grip's
+ * own thingInHand) are over the place it is held at. MEASURED with that distance chosen turn by turn: the clippers
+ * came to rest 20.0 mm from where the made-up player laid them.
+ */
+const FIST_THUMB_M = 0.004;
+/** The lowest a thing is held for the thumb's sake: its highest point this far under FIST_TOP_Y, metres. */
+const FIST_LOWER_M = 0.03;
+const FIST_TO_THUMB_M = [0, 0.01, 0.02] as const;
+/** The turn, in the hand's frame, of a thing that stands on the table under a hand come to it from above (poses.ts, reachTurn: the fingers 0.15 radians up off the level). */
+const FIST_REACH_Q: Quat = qAxis([1, 0, 0], -0.15);
+/** The thing's place under the hand, `toThumb` nearer the thumb's side, at the turn `q`; and how far the thumb's pad is from it there, metres. */
+const fistPlace = (side: HandSide, shape: BodyShape, q: Quat, toThumb: number): { held: Pose; off: number } => {
+  const palm = palmPointLocal(side);
+  const up = reachUp(q, shape);
+  const lowest = FIST_TOP_Y - up;
+  const at = (y: number): Pose => ({ p: [palm[0] + THUMB_SIDE(side) * toThumb, y, palm[2] - 0.012], q });
+  const padOff = (y: number): number => thumbPadOff(side, thumbOnBody(side, at(y), shape, 50), at(y), shape);
+  let y = Math.max(lowest, PALM_SKIN_Y - 0.0005 - up);
+  while (y > lowest && openHandIn(side, at(y), shape) > 0) y = Math.max(lowest, y - 0.0005);
+  let held = at(y), off = padOff(y);
+  for (y -= 0.002; off > FIST_THUMB_M && y >= lowest - FIST_LOWER_M - 1e-9; y -= 0.002) {
+    const there = padOff(y);
+    if (there < off - 1e-9) (off = there), (held = at(y));
+  }
+  return { held, off };
+};
+const toThumbs = new Map<string, number>();
+/** How far nearer the thumb's side than the palm's grip point a thing is held in the generic fist, metres: the least of FIST_TO_THUMB_M that brings the thumb's pad within FIST_THUMB_M of it upright in the hand and at the reaching hand's turn, or the one that brings it nearest at the worse of the two. */
+const fistToThumb = (side: HandSide, shape: BodyShape): number => {
+  const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.boxHalf?.[0] ?? ""}|${shape.boxHalf?.[2] ?? ""}`;
+  const have = toThumbs.get(key);
+  if (have !== undefined) return have;
+  let best = 0, least = Infinity;
+  for (const toThumb of FIST_TO_THUMB_M) {
+    const off = Math.max(fistPlace(side, shape, [0, 0, 0, 1], toThumb).off, fistPlace(side, shape, FIST_REACH_Q, toThumb).off);
+    if (off < least - 1e-9) (least = off), (best = toThumb);
+    if (least <= FIST_THUMB_M) break;
+  }
+  toThumbs.set(key, best);
+  return best;
+};
+export const fistOn = (side: HandSide, shape: BodyShape, q: Quat): { thingInHand: Pose; curl: FiveFingers; thumbSeat: Vec3 } => {
+  const held = fistPlace(side, shape, q, fistToThumb(side, shape)).held;
+  const curl = closeOnBody(side, held, shape);
+  const tip = thumbChain(side, curl[0])[3]!;
+  const d = rot(qConj(q), sub(tip, held.p));
+  // the nearest point of the outline: from the tip, back along the way the distance to the outline grows (by differences)
+  const far = outsideBody(d, shape);
+  const e = 1e-5;
+  const g = norm([outsideBody([d[0] + e, d[1], d[2]], shape) - far, outsideBody([d[0], d[1] + e, d[2]], shape) - far, outsideBody([d[0], d[1], d[2] + e], shape) - far]);
+  return { thingInHand: held, curl, thumbSeat: add(held.p, rot(q, sub(d, scale(g, far)))) };
+};
+
+// ---- the generic pinch on the thing's own outline: a thing that is not flat ----
+// THE GENERIC PINCH HOLDS A SMALL THING BY ITS OWN OUTLINE (kit/03-METHOD.md, The hands: "hands.genericGrips with the
+// thing held firmly and nothing passing through"). Before this the thumb's tip and the forefinger's closed on a ball
+// of the thing's radius at the pinch point, the thing kept the turn it was taken at and the last three fingers were
+// tucked to 0.9: MEASURED on the hands' bench, the whole skin of the fingers against each thing's own box or round
+// (the table's size of it): the dart 14.78 mm in it, the roll of quarters 6.93, the flare 27.60, the firecracker
+// 13.01, the bottle rocket 27.56, while the engine's own measure (the fingertips against the ball) read -0.01 to -0.16.
+// Now the thing comes to one turn in the hand (PINCH_YAW: as it lies on the table under a hand come to it from
+// above, its own length turned 45 degrees toward the thumb's side, by the shortest of the turns at which it fills
+// the same space: bodyTurnInto), its middle at the pinch point or as far under it as keeps the open hand's skin
+// clear, and up to 20 mm out along the fingers (PINCH_OUT_M: the place at which the pads of the thumb and of the
+// forefinger are nearest it); the thumb and the forefinger close until their skin, the whole length of it, meets
+// the outline, and the last three fingers stop on it where they meet it.
+/** The kinds the generic pinch does not hold by this rule: those with a branch of their own in genericGripMade. */
+const PINCH_OWN = new Set(["fan", "card", "chip", "house_card"]);
+/** Is this a thing the generic pinch holds by its own outline: a thing that is not flat, that the whole hand does not take and that has no grip of its own. */
+export const isPinchOutlined = (shape: Pick<ThingShape, "kind" | "radius"> & { flat?: boolean }): boolean =>
+  !shape.flat && !FIST_KINDS.has(shape.kind) && shape.radius <= 0.024 && !PINCH_OWN.has(shape.kind) && !(shape.kind in PAD_GRIPS) && !(shape.kind in FLAT_GRIPS) && !(shape.kind in WRAP_GRIPS);
+/** How far the pad of a fingertip at `tip` is from the thing's own outline, metres. */
+const padOffBody = (tip: Vec3, thing: Pose, shape: BodyShape): number => outsideBody(rot(qConj(thing.q), sub(tip, thing.p)), shape) - HAND.tipRadius;
+/** The point of the thing's outline nearest a point `at` of the hand's frame (from it, back along the way the distance to the outline grows: by differences). */
+const nearestOnBody = (at: Vec3, thing: Pose, shape: BodyShape): Vec3 => {
+  const d = rot(qConj(thing.q), sub(at, thing.p));
+  const far = outsideBody(d, shape);
+  const e = 1e-5;
+  const g = norm([outsideBody([d[0] + e, d[1], d[2]], shape) - far, outsideBody([d[0], d[1] + e, d[2]], shape) - far, outsideBody([d[0], d[1], d[2] + e], shape) - far]);
+  return add(thing.p, rot(thing.q, sub(d, scale(g, far))));
+};
+/** The last three fingers in the generic pinch: tucked this far, or stopped on the thing where they meet it sooner. */
+const PINCH_REST = 0.9;
+/** How far the thing's own length is turned, about the hand's up, from along the fingers toward the thumb's side, radians. */
+const PINCH_YAW = Math.PI / 4;
+/** How far out along the fingers from the pinch point the thing's middle may be held, metres. */
+const PINCH_OUT_M = [0, 0.005, 0.01, 0.015, 0.02] as const;
+/** The pads' distance from the thing at which a place is taken without looking further out, metres. */
+const PINCH_PADS_M = 0.002;
+/** The turns, in the hand's frame, at which a thing lies on the table under a hand come to it from above: every 15 degrees round. */
+const PINCH_LIES: Quat[] = Array.from({ length: 24 }, (_, i) => qMul(FIST_REACH_Q, qAxis([0, 1, 0], (i * Math.PI) / 12)));
+/** The turn of a thing in the generic pinch, in the hand's frame. */
+export const pinchTurn = (side: HandSide): Quat => qMul(FIST_REACH_Q, qAxis([0, 1, 0], -THUMB_SIDE(side) * PINCH_YAW));
+/** The five curls on a thing at `held`: the thumb and the forefinger closed until their skin meets it (or, where it never does, to where the pad is nearest), the last three stopped on it or tucked. */
+const pinchCurls = (side: HandSide, shape: BodyShape, held: Pose): FiveFingers => {
+  let index = closeOneOnBody(side, 1, held, shape);
+  if (index < 0) {
+    let least = Infinity;
+    for (let i = 0; i <= 200; i++) {
+      const off = padOffBody(fingerChain(side, 1, i / 200)[3]!, held, shape);
+      if (off < least - 1e-9) (least = off), (index = i / 200);
+    }
+  }
+  const rest = [2, 3, 4].map((f) => {
+    const met = closeOneOnBody(side, f, held, shape);
+    return met >= 0 ? Math.min(met, PINCH_REST) : PINCH_REST;
+  });
+  return [thumbOnBody(side, held, shape), index, rest[0]!, rest[1]!, rest[2]!];
+};
+const pinches = new Map<string, { thingInHand: Pose; curl: FiveFingers; thumbSeat: Vec3 }>();
+/**
+ * The generic pinch on a thing that is not flat: where it is in the hand, the five curls and the thumb's seat (the
+ * point of its outline nearest the thumb's tip). Kept once made: a function of the hand's side and the thing's shape.
+ */
+export const pinchOn = (side: HandSide, shape: BodyShape): { thingInHand: Pose; curl: FiveFingers; thumbSeat: Vec3 } => {
+  const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.boxHalf?.[0] ?? ""}|${shape.boxHalf?.[2] ?? ""}`;
+  const have = pinches.get(key);
+  if (have) return have;
+  const c = pinchPointLocal(side);
+  const q = pinchTurn(side);
+  const lowest = FIST_TOP_Y - reachUp(q, shape);
+  // (the open hand is clear of the thing at this place whatever way round it lies on the table under the hand that
+  // comes to it: PINCH_LIES. MEASURED with the hand clear of it at the pinch's own turn only: the open hand's skin
+  // 2.07 mm in a dart and 5.64 mm in a cigar on the tick they were taken, at 2 of 12 turns each)
+  const clear = (p: Vec3): boolean => PINCH_LIES.every((lies) => openHandIn(side, { p, q: lies }, shape) <= 0);
+  let best: { held: Pose; curl: FiveFingers } | null = null, least = Infinity;
+  for (const out of PINCH_OUT_M) {
+    const at = (y: number): Pose => ({ p: [c[0], y, c[2] - out], q });
+    let y = c[1];
+    while (y > lowest && !clear(at(y).p)) y = Math.max(lowest, y - 0.0005);
+    const held = at(y);
+    const curl = pinchCurls(side, shape, held);
+    const off = Math.max(thumbPadOff(side, curl[0], held, shape), padOffBody(fingerChain(side, 1, curl[1])[3]!, held, shape));
+    if (off < least - 1e-9) (least = off), (best = { held, curl });
+    if (least <= PINCH_PADS_M) break;
+  }
+  const made = { thingInHand: best!.held, curl: best!.curl, thumbSeat: nearestOnBody(thumbChain(side, best!.curl[0])[3]!, best!.held, shape) };
+  pinches.set(key, made);
+  return made;
+};
+/** How far each finger (thumb first) can close on a thing in the generic pinch before its skin meets the thing's own outline where it is in the hand now; 1 for one that never meets it. */
+const closeOnPinched = (side: HandSide, thing: Pose, shape: BodyShape): FiveFingers =>
+  [0, 1, 2, 3, 4].map((f) => {
+    const met = closeOneOnBody(side, f, thing, shape);
+    return met >= 0 ? met : 1;
+  }) as FiveFingers;
+/**
+ * The turn a thing comes to in the generic pinch, given the turn it was taken at and the grip's own (both in the
+ * hand's frame): of the turns at which its outline fills the same space as at the grip's, the nearest to the one it
+ * was taken at. A box: its three half turns. A round: its own axis laid on the grip's by the shortest way, either end.
+ */
+export const bodyTurnInto = (shape: BodyShape, from: Quat, to: Quat): Quat => {
+  if (!bodyBox(shape)) {
+    const axis = norm(rot(from, [0, 1, 0]));
+    const goal = norm(rot(to, [0, 1, 0]));
+    const d = dot(axis, goal);
+    const want: Vec3 = d >= 0 ? goal : scale(goal, -1);
+    const angle = Math.acos(Math.max(-1, Math.min(1, Math.abs(d))));
+    if (angle < 1e-6) return from;
+    return qMul(qAxis(norm(cross(axis, want)), angle), from);
+  }
+  let best = to, most = -1;
+  for (const same of SAME_TURNS.plate) {
+    const q = qMul(to, same);
+    const near = Math.abs(q[0] * from[0] + q[1] * from[1] + q[2] * from[2] + q[3] * from[3]);
+    if (near > most + 1e-12) (most = near), (best = q);
+  }
+  return best;
 };
 
 /**
@@ -398,10 +702,668 @@ export const HOUSE_CARD_HOLD: { edge: Vec3; tiltDeg: number; halfLongM: number; 
   curl: [0.463, 0.124, 0.112, 0.125, 0.187],
 };
 
-/** The grip of a thing for one hand: its whole-hand core grip where one is authored, else a generic grip. */
+// ---- the pads of the thumb and the forefinger on a small thing (the peanut, a die) ----
+// The thing is held by two opposite faces (its own +y and -y: a peanut's two ends, two faces of a die) between the pad
+// of the thumb and the pad of the forefinger, its middle half way between the two tips; the last three fingers stay
+// half closed, clear of it. The two curls are found by search on the thing's own shape and size as the table gives
+// them (a disc or a box of radius by half height; src/scenes/table/kinds.ts), not on a ball: the pads stand the
+// thing's thickness apart and the skin of all five fingers, along their whole length, is as little in the thing as it
+// can be. The thing turns into the grip by the shortest way its own shape allows (turnInto), so a die keeps the face
+// it showed as nearly as it can.
+/** The core grips authored this way: the table's kind (and the bench's "dice"), the grip's name in config hands.coreGrips, and the thing's own shape (a plate: a box whose across and deep differ, held by its two wide faces). */
+export const PAD_GRIPS: Readonly<Record<string, { core?: string; body: "disc" | "box" | "plate"; holds?: readonly (readonly [number, number])[]; boxes?: readonly (readonly [at: Vec3, half: Vec3])[]; frame?: Quat; turns?: Readonly<Record<HandSide, readonly [from: number, to: number]>> }>> = {
+  peanut: { core: "peanut", body: "disc" },
+  die: { core: "dice", body: "box" },
+  dice: { core: "dice", body: "box" },
+  // Where the pads may hold a plate, as shares of its half across (its own x) and of its half depth (z).
+  // The cutter (the model is the same at both ends and both edges; MEASURED in table_props.rough.glb): by its middle, or
+  // a third or two thirds of the way out to a long edge (the pads keep 5 mm of the 30 mm under them).
+  cigar_cutter: { core: "cigar cutter", body: "plate", holds: [[0, 0], [0, 1 / 3], [0, 2 / 3]] },
+  // The opener is held by its handle, and the handle is the model's, not the table's box of 90 x 4 x 30 mm: `boxes` are
+  // the model's own outline in the thing's frame (middle and half sizes, metres; MEASURED in table_props.rough.glb and
+  // .film.glb, node table.thing.bottle-opener, and held to both by tests/hands.padgrips.test.ts): the handle, 58.2 mm
+  // long, 8.6 mm thick and 16.4 mm wide, then the head, 35 mm long, 5.5 mm thick and 29.6 mm wide. The pads hold the
+  // FIRST box by its two wide faces, and the skin is measured against both. Holds: on the handle's middle line, 0.3,
+  // 0.5 or 0.7 of its half length from its middle toward its free end.
+  bottle_opener: {
+    core: "bottle opener",
+    body: "plate",
+    boxes: [
+      [[-0.0191, 0.0021, 0], [0.0291, 0.0043, 0.0082]],
+      [[0.0275, 0.00055, 0], [0.0175, 0.00275, 0.0148]],
+    ],
+    holds: [[-0.3, 0], [-0.5, 0], [-0.7, 0]],
+  },
+  // The lighter stands with its lid open, and it is 13 mm thick across its own z, not its y: the pads hold its case by
+  // the two wide faces. `frame` is the turn from the frame the boxes are written in (the held box thin along y, as
+  // every plate's) to the thing's own: a quarter turn about x, so the boxes' y is the lighter's z and their z is its
+  // down. `boxes`, in that frame (MEASURED in table_props.rough.glb and .film.glb, node table.thing.lighter, and held
+  // to both by tests/hands.padgrips.test.ts): the case, 36.2 mm wide, 39.1 mm tall with its rim, 13 mm thick; the
+  // works over it (insert, chimney, wick, wheel, cam), 30.6 x 23 x 9.8 mm; the open lid with the hinge, 33.3 x 40.3 x
+  // 13 mm as it leans. Holds: on the case's wide face, 0.5 or 0.7 of its half width toward either edge (MEASURED: at
+  // its middle line the thumb passes 8.6 mm through the case on its way closed; at 0.5 and beyond, 1.0 mm, the pads'
+  // own fit), at its middle or 0.3 or 0.5 of its half height toward its foot. `turns`: the turns about the line from
+  // pad to pad the search may take, degrees: those that stand the lighter's top to the thumb's side of the hand by a
+  // half or more (kit/03-METHOD.md: "The lighter opens and strikes with the thumb"). The lighter is not the same
+  // mirrored, its lid being to one side, so the two hands' holds are not each other's mirror.
+  lighter: {
+    core: "lighter",
+    body: "plate",
+    frame: [Math.SQRT1_2, 0, 0, Math.SQRT1_2],
+    boxes: [
+      [[0.0159, 0, 0.01515], [0.0181, 0.0065, 0.01955]],
+      [[0.0157, 0, -0.0138], [0.0153, 0.0049, 0.0115]],
+      [[-0.01735, 0, -0.01555], [0.01665, 0.0065, 0.02015]],
+    ],
+    holds: [[-0.7, 0], [-0.7, 0.3], [-0.7, 0.5], [-0.5, 0], [-0.5, 0.3], [-0.5, 0.5], [0.5, 0], [0.5, 0.3], [0.5, 0.5], [0.7, 0], [0.7, 0.3], [0.7, 0.5]],
+    turns: { right: [200, 300], left: [60, 150] },
+  },
+};
+/** A thing of PAD_GRIPS in the hand, as the frame its grip is written in stands there: the thing's own turn, or for a kind with a `frame` that turn carried into it. */
+const inPadFrame = (kind: string, q: Quat): Quat => {
+  const frame = PAD_GRIPS[kind]?.frame;
+  return frame ? qMul(q, frame) : q;
+};
+export const isPadded = (shape: PadShape): boolean => !shape.flat && (shape.kind in PAD_GRIPS || isPadPinched(shape));
+// THE GENERIC PINCH HOLDS A SMALL THING THAT IS NOT FLAT BETWEEN THE PADS, as the grips above hold a peanut or the
+// cutter: by its own +y and -y faces between the pad of the thumb and the pad of the forefinger, found by the same
+// search on its own box or round (padSearch), at its middle or 0.3 of its half length to either side of it, and
+// brought in and closed on as a plate between the pads is. Before this the thumb and the forefinger closed on it
+// where it lay under the fingertips (pinchOn): MEASURED on the hands' bench, both of them stopped on the same side
+// of a roll of quarters, and on a dart and a firecracker the thumb on one side and the forefinger on the next, with
+// nothing on the side across from either.
+// A thing thicker than PAD_PINCH_THICK_M is not held this way: MEASURED by the search, the thumb's skin 9.78 mm in a
+// flare (38 mm thick) and 11.06 mm in a bottle rocket (40 mm) on its way closed; pinchOn holds those.
+// The cigar has a row of its own in the register and is not held this way (its flag is raised by the generic grip).
+const PAD_PINCH_THICK_M = 0.025;
+const PAD_PINCH_NOT = new Set(["cigar"]);
+/** Is this a thing the generic pinch holds between the pads: not flat, no grip of its own, no thicker than the pads stand apart. */
+export const isPadPinched = (shape: PadShape): boolean =>
+  isPinchOutlined(shape) && !PAD_PINCH_NOT.has(shape.kind) && 2 * (bodyBox(shape)?.[1] ?? shape.halfHeight) <= PAD_PINCH_THICK_M;
+type PadSpec = (typeof PAD_GRIPS)[string];
+const PAD_PINCH_LONG_X: PadSpec = { body: "plate", holds: [[0, 0], [0.3, 0], [-0.3, 0]] };
+const PAD_PINCH_LONG_Z: PadSpec = { body: "plate", holds: [[0, 0], [0, 0.3], [0, -0.3]] };
+const PAD_PINCH_ROUND: PadSpec = { body: "disc" };
+/** How a thing is held between the pads: its own row of PAD_GRIPS, or the generic pinch's rule for a thing with none. */
+const padSpec = (shape: PadShape): PadSpec | undefined => {
+  const own = PAD_GRIPS[shape.kind];
+  if (own || !isPadPinched(shape)) return own;
+  const box = bodyBox(shape);
+  return !box ? PAD_PINCH_ROUND : box[0] >= box[2] ? PAD_PINCH_LONG_X : PAD_PINCH_LONG_Z;
+};
+/** How far a point is outside a box of half sizes hx, hy, hz (negative: inside), in the box's own frame. */
+const outsideBox = (d: Vec3, hx: number, hy: number, hz: number): number => {
+  const x = Math.abs(d[0]) - hx, y = Math.abs(d[1]) - hy, z = Math.abs(d[2]) - hz;
+  return Math.hypot(Math.max(x, 0), Math.max(y, 0), Math.max(z, 0)) + Math.min(Math.max(x, y, z), 0);
+};
+type PadShape = Pick<ThingShape, "kind" | "radius" | "halfHeight" | "boxHalf"> & { flat?: boolean };
+/** The half sizes of a thing of PAD_GRIPS in its own frame: a plate's own, where the port says them (boxHalf); of a thing held on boxes read from its model, the half sizes of the box the pads hold. */
+export const padHalf = (shape: PadShape): Vec3 => padSpec(shape)!.boxes?.[0]![1] ?? (padSpec(shape)!.body === "plate" && bodyBox(shape) ? bodyBox(shape)! : [shape.radius, shape.halfHeight, shape.radius]);
+const outsidePadded = (shape: PadShape, d: Vec3): number => {
+  if (padSpec(shape)!.body === "disc") return outsideRound(d, shape.radius, shape.halfHeight);
+  const boxes = padSpec(shape)!.boxes;
+  if (boxes) {
+    // the nearest of the model's boxes
+    let least = Infinity;
+    for (const [at, h] of boxes) least = Math.min(least, outsideBox(sub(d, at), h[0], h[1], h[2]));
+    return least;
+  }
+  const half = padHalf(shape);
+  return outsideBox(d, half[0], half[1], half[2]);
+};
+/** How deep the skin of one finger (0 the thumb, 1 to 4), along its whole length, is in a thing of PAD_GRIPS held at `thing` in the hand's frame, metres (0 or less: clear). */
+export const fingerDepthInPadded = (side: HandSide, finger: number, curl: number, thing: Pose, shape: PadShape): number => {
+  const back = qConj(inPadFrame(shape.kind, thing.q));
+  let deepest = -Infinity;
+  for (const pnt of skinPoints(side, finger, curl, 0)) deepest = Math.max(deepest, pnt.skin - outsidePadded(shape, rot(back, sub(pnt.at, thing.p))));
+  return deepest;
+};
+/**
+ * How far one finger can close before its skin meets a thing of PAD_GRIPS held at `thing` (before it is more than
+ * `allow` metres in it); 1 for one that never meets it up to `upTo`. Read in steps of a fiftieth, then in two-hundredths inside the step that met (the skin's balls are
+ * wider than a fiftieth of a curl moves them, so no meeting is stepped over; STATED, read in the hand's own sizes).
+ */
+const closeOnPaddedOne = (side: HandSide, f: number, thing: Pose, shape: PadShape, upTo = 1, allow = 0): number => {
+  const top = Math.round(upTo * 50);
+  const most = allow + 1e-9;
+  for (let i = 0; i <= top; i++) {
+    if (fingerDepthInPadded(side, f, i / 50, thing, shape) <= most) continue;
+    for (let j = Math.max(0, i * 4 - 3); j <= i * 4; j++) if (fingerDepthInPadded(side, f, j / 200, thing, shape) > most) return Math.max(0, j - 1) / 200;
+    return (i * 4) / 200;
+  }
+  return 1;
+};
+/**
+ * How far each finger (thumb first) can close before its skin meets a thing of PAD_GRIPS held at `thing` in the hand's
+ * frame; 1 for one that never meets it. `allow`: how deep each finger is in the thing at the grip's own hold (padDeep);
+ * a finger closes that far in and no further, so that it is at its place in the grip on the tick the grip is in
+ * (MEASURED before this on the cigar cutter: the thumb, stopped where its skin first met the plate, stood 19.5 mm
+ * from its seat on the first tick of the hold).
+ */
+const closeOnPadded = (side: HandSide, thing: Pose, shape: PadShape, allow?: FiveFingers): FiveFingers => [0, 1, 2, 3, 4].map((f) => closeOnPaddedOne(side, f, thing, shape, 1, allow?.[f] ?? 0)) as FiveFingers;
+/** The turns that leave a thing of PAD_GRIPS looking as it did: quarter turns about its own y and the flip (a box of radius by half height), every turn of a cube, the three half turns of a plate. A disc's are not listed: turnInto reckons them. */
+const sameTurns = (body: "cube" | "box" | "plate"): Quat[] => {
+  const about = (axis: Vec3, quarters: number) => qAxis(axis, (quarters * Math.PI) / 2);
+  const out: Quat[] = [];
+  const add1 = (q: Quat) => {
+    if (!out.some((o) => Math.abs(o[0] * q[0] + o[1] * q[1] + o[2] * q[2] + o[3] * q[3]) > 0.9999)) out.push(q);
+  };
+  const tops: Quat[] = body === "cube" ? [about([1, 0, 0], 0), about([1, 0, 0], 1), about([1, 0, 0], 2), about([1, 0, 0], 3), about([0, 0, 1], 1), about([0, 0, 1], 3)] : [about([1, 0, 0], 0), about([1, 0, 0], 2)];
+  for (const top of tops) for (let k = 0; k < 4; k += body === "plate" ? 2 : 1) add1(qMul(top, about([0, 1, 0], k)));
+  return out;
+};
+const SAME_TURNS = { cube: sameTurns("cube"), box: sameTurns("box"), plate: sameTurns("plate") };
+/**
+ * The turn a thing of PAD_GRIPS comes to in the hand, given the turn it was taken at and the grip's own (both in the
+ * hand's frame): of all the turns at which the thing fills the same space as at the grip's, the nearest to the one it
+ * was taken at. A disc: its own axis is laid on the grip's by the shortest way, either end to the thumb. A plate: its
+ * half turns fill the grip's space; of them, those that leave the point held between the pads (`padsAt`) where it is
+ * (an opener, held off its middle by a handle that is not its head, has one: the grip's own turn).
+ */
+export const turnInto = (shape: PadShape, from: Quat, to: Quat, padsAt?: Vec3): Quat => {
+  const body = padSpec(shape)!.body;
+  if (body === "disc") {
+    const axis = norm(rot(from, [0, 1, 0]));
+    const goal = norm(rot(to, [0, 1, 0]));
+    const d = dot(axis, goal);
+    const want: Vec3 = d >= 0 ? goal : scale(goal, -1);
+    const angle = Math.acos(Math.max(-1, Math.min(1, Math.abs(d))));
+    if (angle < 1e-6) return from;
+    return qMul(qAxis(norm(cross(axis, want)), angle), from);
+  }
+  const half = padHalf(shape);
+  const frame = padSpec(shape)!.frame;
+  const square = Math.abs(half[0] - half[2]) < 1e-6;
+  let best = to, most = -1;
+  for (const same of !square ? SAME_TURNS.plate : Math.abs(half[0] - half[1]) < 1e-6 ? SAME_TURNS.cube : SAME_TURNS.box) {
+    // a thing held off its middle keeps the held point between the pads (the thumb stays on its seat)
+    if (padsAt && dist(rot(same, padsAt), padsAt) > 1e-6) continue;
+    const q = frame ? qMul(qMul(qMul(to, frame), same), qConj(frame)) : qMul(to, same);
+    const near = Math.abs(q[0] * from[0] + q[1] * from[1] + q[2] * from[2] + q[3] * from[3]);
+    if (near > most + 1e-12) (most = near), (best = q);
+  }
+  return best;
+};
+/**
+ * A plate comes into its place in the hand over the first half of the blend, and the fingers close on it over the
+ * rest. MEASURED on the bench, an opener lying at 8 turns, both hands: with the plate and the fingers arriving
+ * together the thumb, stopped by a handle still turning under it, was up to 15.69 mm from its seat on the first tick
+ * of the hold (hands.checks.thumbSeatMm 8); with the plate in by half, 0.00 mm at every turn, and the cutter likewise.
+ */
+const PLATE_IN_BY = 0.5;
+/** The last three fingers in a pad grip: half closed, as a hand that holds a peanut has them. */
+const PAD_REST = 0.5;
+/** How near the two pads must stand to the thing's thickness for a pair of curls to be a hold of it, metres. */
+const PAD_FIT_M = 0.00025;
+/**
+ * One hold between the pads: the curls of the thumb and of the forefinger; and for a plate its turn about the line from
+ * pad to pad, degrees, and where on it the pads hold it, as shares of its half across (x) and of its half depth (z)
+ * from its middle (one of the kind's `holds` in PAD_GRIPS).
+ */
+export type PadHold = readonly [thumb: number, index: number, turnDeg: number, outX: number, outZ: number];
+/** The deepest the skin of one finger goes in a thing of PAD_GRIPS at `thing` on its way closed from open to `curl`: read at every two-hundredth, as closeOnPaddedOne reads it. */
+const deepestOnTheWay = (side: HandSide, f: number, curl: number, thing: Pose, shape: PadShape): number => {
+  let deepest = fingerDepthInPadded(side, f, curl, thing, shape);
+  for (let j = 0; j / 200 < curl; j++) deepest = Math.max(deepest, fingerDepthInPadded(side, f, j / 200, thing, shape));
+  return deepest;
+};
+/**
+ * The grip's pose and curls for one hold, and how deep the skin of the five fingers is in the thing: the thumb's and
+ * the forefinger's at the deepest of their whole way closed onto it from open (a thumb that would have to pass
+ * through the thing to reach its seat is no hold), the last three fingers' where they rest. `way`: that depth for
+ * each finger, 0 for one that is clear. Null where the pads do not stand the thing's thickness apart.
+ */
+export const padAt = (side: HandSide, shape: PadShape, hold: PadHold, under = Infinity): { thing: Pose; curl: FiveFingers; deep: number; way: FiveFingers; axis: Vec3; thumbAt: Vec3; padsAt: Vec3 } | null => {
+  const thumbTip = thumbChain(side, hold[0])[3]!;
+  const thumbAt: Vec3 = [thumbTip[0], thumbTip[1], thumbTip[2]];
+  const indexTip = fingerChain(side, 1, hold[1])[3]!;
+  const between = sub(indexTip, thumbAt);
+  if (Math.abs(len(between) - 2 * HAND.tipRadius - 2 * padHalf(shape)[1]) > PAD_FIT_M) return null;
+  const axis = norm(between);
+  const up = qFromUp(axis);
+  const q = hold[2] === 0 ? up : qMul(up, qAxis([0, 1, 0], (hold[2] * Math.PI) / 180));
+  const mid = scale(add(thumbAt, indexTip), 0.5);
+  const half = padHalf(shape);
+  // (the middle of the box the pads hold: the thing's own, or the first of the model's boxes)
+  const held = padSpec(shape)!.boxes?.[0]![0];
+  const padsAt: Vec3 = held ? [held[0] + hold[3] * half[0], held[1], held[2] + hold[4] * half[2]] : [hold[3] * half[0], 0, hold[4] * half[2]];
+  // (a kind with a `frame`: the thing's own turn is the written frame's, carried back by it)
+  const frame = padSpec(shape)!.frame;
+  const thing: Pose = { p: !held && hold[3] === 0 && hold[4] === 0 ? mid : sub(mid, rot(q, padsAt)), q: frame ? qMul(q, qConj(frame)) : q };
+  const curl: FiveFingers = [hold[0], hold[1], PAD_REST, PAD_REST, PAD_REST];
+  const way: FiveFingers = [0, 0, 0, 0, 0];
+  let deep = Math.max(fingerDepthInPadded(side, 0, curl[0], thing, shape), fingerDepthInPadded(side, 1, curl[1], thing, shape));
+  // a hold no better than the one in hand already is not reckoned to its end
+  if (deep >= under) return { thing, curl, deep, way, axis, thumbAt, padsAt };
+  for (let f = 0; f <= 4; f++) {
+    if (f >= 2) curl[f] = Math.min(PAD_REST, closeOnPaddedOne(side, f, thing, shape, PAD_REST));
+    const d = f >= 2 ? fingerDepthInPadded(side, f, curl[f]!, thing, shape) : deepestOnTheWay(side, f, curl[f]!, thing, shape);
+    way[f] = Math.max(0, d);
+    deep = Math.max(deep, d);
+    if (deep >= under) break;
+  }
+  return { thing, curl, deep, way, axis, thumbAt, padsAt };
+};
+/**
+ * THE SEARCH: of every pair of curls (the thumb's in hundredths from 0.30 to 0.80, the forefinger's in two-hundredths
+ * from 0.30 to 0.90) that stands the two pads the thing's thickness apart, and for a plate every turn about the line
+ * from pad to pad in steps of 5 degrees and each place of the kind's `holds`, the hold at which the skin of the five fingers is
+ * least in the thing, on the way closed onto it and at rest (padAt).
+ * Null where no pair of curls holds a thing this thick.
+ */
+export const padSearch = (side: HandSide, shape: PadShape): PadHold | null => {
+  const plate = padSpec(shape)!.body === "plate";
+  const span = padSpec(shape)!.turns?.[side] ?? [0, 355];
+  const turns = plate ? Array.from({ length: 72 }, (_, i) => i * 5).filter((t) => t >= span[0] && t <= span[1]) : [0];
+  const outs = padSpec(shape)!.holds ?? [[0, 0] as const];
+  const thick = 2 * HAND.tipRadius + 2 * padHalf(shape)[1];
+  const indexTips = Array.from({ length: 121 }, (_, i) => fingerChain(side, 1, (i + 60) / 200)[3]!);
+  // (the generic pinch's own rule: of the holds at which the skin is equally little in the thing, the one at which its
+  // longest side lies most nearly along the fingers, so that a dart points the way the hand does)
+  const own = shape.kind in PAD_GRIPS;
+  const half = padHalf(shape);
+  const long: Vec3 = half[0] >= half[2] ? [1, 0, 0] : [0, 0, 1];
+  let along = -1;
+  let best: PadHold | null = null, least = Infinity;
+  for (let a = 30; a <= 80; a++) {
+    const thumbTip = thumbChain(side, a / 100)[3]!;
+    for (let b = 60; b <= 180; b++) {
+      const tip = indexTips[b - 60]!;
+      if (Math.abs(Math.hypot(tip[0] - thumbTip[0], tip[1] - thumbTip[1], tip[2] - thumbTip[2]) - thick) > PAD_FIT_M) continue;
+      for (const turn of turns) {
+        for (const out of outs) {
+          const hold: PadHold = [a / 100, b / 200, turn, out[0], out[1]];
+          const at = padAt(side, shape, hold, own ? least - 1e-9 : least + 1e-9);
+          if (!at) continue;
+          if (at.deep < least - 1e-9) (least = at.deep), (best = hold), (along = own ? -1 : Math.abs(rot(at.thing.q, long)[2]));
+          else if (!own && at.deep <= least + 1e-9 && Math.abs(rot(at.thing.q, long)[2]) > along + 1e-9) (least = Math.min(least, at.deep)), (best = hold), (along = Math.abs(rot(at.thing.q, long)[2]));
+        }
+      }
+    }
+  }
+  return best;
+};
+/**
+ * THE HOLDS THE SEARCH FINDS for the things at the table's own size (src/scenes/table/kinds.ts), written out so that
+ * the game reckons no search on the tick a hand first closes on one: MEASURED in Node, the search of a peanut took
+ * 288 ms and of a die 163 ms, many ticks of the game. tests/hands.padgrips.test.ts holds every row here to the
+ * search's own answer, so a table that changes a size turns that test red. A thing of any other size is searched.
+ */
+export const PAD_FOUND: Readonly<Record<string, { half: Vec3; right: PadHold; left: PadHold }>> = {
+  peanut: { half: [0.008, 0.006, 0.008], right: [0.6, 0.685, 0, 0, 0], left: [0.6, 0.685, 0, 0, 0] },
+  die: { half: [0.008, 0.008, 0.008], right: [0.6, 0.64, 0, 0, 0], left: [0.6, 0.64, 0, 0, 0] },
+  dice: { half: [0.008, 0.008, 0.008], right: [0.6, 0.64, 0, 0, 0], left: [0.6, 0.64, 0, 0, 0] },
+  cigar_cutter: { half: [0.03, 0.003, 0.015], right: [0.6, 0.775, 155, 0, 2 / 3], left: [0.6, 0.775, 205, 0, 2 / 3] },
+  bottle_opener: { half: [0.0291, 0.0043, 0.0082], right: [0.6, 0.73, 180, -0.7, 0], left: [0.6, 0.73, 0, -0.7, 0] },
+  lighter: { half: [0.0181, 0.0065, 0.01955], right: [0.6, 0.67, 230, -0.7, 0.5], left: [0.6, 0.67, 130, 0.7, 0.5] },
+};
+/**
+ * THE HOLDS THE SEARCH FINDS for the things the generic pinch holds between the pads (isPadPinched), at the table's
+ * own sizes, written out as PAD_FOUND is and for the same reason; tests/hands.pinch-outline.test.ts holds every row
+ * to the search's own answer.
+ */
+export const PINCH_FOUND: Readonly<Record<string, { half: Vec3; right: PadHold; left: PadHold }>> = {
+  dart: { half: [0.006, 0.006, 0.07], right: [0.6, 0.685, 100, 0, 0], left: [0.6, 0.685, 80, 0, 0] },
+  firecracker: { half: [0.004, 0.004, 0.02], right: [0.6, 0.74, 50, 0, -0.3], left: [0.6, 0.74, 130, 0, 0.3] },
+  quarters: { half: [0.035, 0.01215, 0.01215], right: [0.6, 0.555, 175, 0, 0], left: [0.6, 0.555, 5, 0, 0] },
+};
+const sameHalf = (a: Vec3, b: Vec3) => Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9 && Math.abs(a[2] - b[2]) < 1e-9;
+const padded = new Map<string, Grip | null>();
+/** The grip between the pads of a thing of PAD_GRIPS; null where no pair of curls holds a thing this thick. Kept once made. */
+const padGripOf = (side: HandSide, shape: PadShape): Grip | null => {
+  const half = padHalf(shape);
+  const key = `${side}|${shape.kind}|${half[0]}|${half[1]}|${half[2]}`;
+  const have = padded.get(key);
+  if (have !== undefined) return have;
+  const found = PAD_FOUND[shape.kind] ?? PINCH_FOUND[shape.kind];
+  const hold = found && sameHalf(found.half, half) ? found[side] : padSearch(side, shape);
+  const best = hold ? padAt(side, shape, hold) : null;
+  if (!best) {
+    padded.set(key, null);
+    return null;
+  }
+  // the thumb's seat: the middle of the thing's face under the thumb's pad
+  const grip: Grip = { name: "pinch", twoStage: false, thingInHand: best.thing, curl: best.curl, pinch: 0, thumbSeat: add(best.thumbAt, scale(best.axis, HAND.tipRadius)), reach: "over", ...(padSpec(shape)!.core !== undefined ? { core: padSpec(shape)!.core! } : {}), padsAt: best.padsAt, ...(padSpec(shape)!.body === "plate" ? { thingInBy: PLATE_IN_BY } : {}), padDeep: best.curl.map((c, f) => Math.max(0, fingerDepthInPadded(side, f, c, best.thing, shape))) as FiveFingers };
+  padded.set(key, grip);
+  return grip;
+};
+// no pair of curls holds a thing this thick between the pads: the generic grip, flagged as the stand-in it is
+const padGrip = (side: HandSide, shape: ThingShape): Grip => padGripOf(side, shape) ?? genericGripFor(side, shape);
+
+// ---- a flat thing held level between the thumb under it and the fingers lying on it (the banded stack) ----
+// MEASURED before this on the page's night (night.later, seed 1987, the player's own stack of 134 x 6 x 63 mm, the
+// whole skin against that box): in the generic pinch the thumb's tip and the forefinger's stood on the same face of
+// the stack (15 and 13 mm off its middle plane, the same side) and nothing was under it; the middle finger was 14.1 mm
+// in it and the ring 9.8; and on its way in it was turned over through the fingers (13 mm in at the half turn).
+// HERE the stack lies level under the four fingers, whose skin lies on its top, and the thumb closes under it, its
+// pad on the under face by the stack's near edge: `at` is the stack's middle in the hand's frame (x to the thumb's
+// side) and `yawDeg` the turn of its length from across the hand, about the hand's own up. The place across the hand
+// is the generic pinch's (30 mm to the thumb's side): MEASURED, a level hold 40 mm farther across put three of the
+// mouse's tests red (hands.mouse-freeplace 2, hands.mouse-reach-two 1). It is not turned over: it comes to the
+// nearest of the turns at which it fills the same space (flatTurnInto). Each finger closes until its skin, along its
+// whole length, meets the box. Where the thumb does not come under the thing or fewer than three fingers lie on it
+// (a thing of another size: the table has none), there is no such hold and the generic pinch holds it.
+//
+// THE CAR KEYS lie as flat as a stack and the table does not call them flat (a disc of 90 x 8 mm, taken by the whole
+// hand): `box` is their own outline for this hold, half sizes and the height of its middle over the thing's own, read
+// from the model (table_props.rough.glb and .film.glb, node table.thing.car-keys, held to both by
+// tests/hands.keys-grip.test.ts): a ring with two keys on it, 5.4 mm thick from 4.0 mm under the thing's middle to
+// 1.4 mm over it, reaching 50.4 mm from that middle along its own x and 31.1 mm along its z. The model is not about
+// its middle along x (30.3 mm the one way, 50.4 the other), so the box is as wide either way as the model's farther
+// reach: it holds the model at the grip's turn and at the half turn about its own up, the two turns the keys come to
+// in the hand (they are not turned over: `box`'s middle is not the thing's). They are taken lying straight under
+// their place in the hold (gripFor), and the grip is still named for the whole hand, as the generic grip before it:
+// the catch is the palm's (system.ts, mouse.ts). MEASURED with this hold named a pinch: 3 rows red in
+// tests/hands.mouse-freeplace and hands.mouse-reach (the keys past the bound taken by the other hand, among them).
+// Where they lie low under the hand they lie level in the room, not in the hand (system.ts).
+// They are held as far along the hand as the whole hand held them before this (68 mm, the generic grip's): the
+// player's reach with them is what it was. MEASURED with them under the fingers, 110 mm along the hand as the stack
+// is: a place the mouse's test names as just past the bound was inside it (tests/hands.mouse-freeplace.test.ts, 1 row
+// red). MEASURED against the model's own parts (the ring, the two heads, the shanks, the tips: the boxes of
+// tests/hands.keys-grip.test.ts), both hands, both turns, at this place and turn: the thumb's skin 2.31 mm at most
+// under the nearest part, the forefinger's 1.77 mm over one and the middle finger's 1.49, and no skin in any part
+// (under the fingers, at 22.5 mm across and a turn of 40 degrees: 1.74, 0.66 and 0.80 mm).
+export const FLAT_GRIPS: Readonly<Record<string, { core: string; at: Vec3; yawDeg: number; box?: { half: Vec3; midY: number; takeLowerM: number } }>> = {
+  stack: { core: "banded stack", at: [0.0275, -0.015, -0.11], yawDeg: 25 },
+  keys: { core: "car keys", at: [0.009, -0.015, -0.068], yawDeg: 70, box: { half: [0.0504, 0.0027, 0.0311], midY: -0.0013, takeLowerM: 0.008 } },
+};
+type FlatShape = Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat" | "flatHalf">;
+export const isFlatCore = (shape: Pick<ThingShape, "kind" | "flat" | "flatHalf">): boolean => (shape.kind in FLAT_GRIPS && (FLAT_GRIPS[shape.kind]!.box !== undefined || (shape.flat === true && shape.flatHalf !== undefined))) || isLevelGeneric(shape);
+// THE GENERIC PINCH HOLDS A FLAT THING LEVEL, as the stack's own hold does: the fingers lying on its top and the
+// thumb closed under it (kit/03-METHOD.md, The hands: "hands.genericGrips with the thing held firmly and nothing
+// passing through"). Before this the plate lay under both tips at the pinch point, face to the palm, and the last
+// three fingers were tucked to 0.9: MEASURED on the hands' bench, the whole skin of the fingers against each thing's
+// own box or round (the table's size of it): the bill 11.16 mm in it, the matchbook 10.63, the print 11.68, the cap
+// 2.94, the quarter 2.26, and nothing under any of them.
+// Its place in the hand is found, not written: its under face LEVEL_UNDER_Y under the hand's plane (the stack's own
+// height), its length turned LEVEL_YAW_DEG from across the hand (the stack's own turn), its middle at each of
+// LEVEL_ACROSS_M to the thumb's side and LEVEL_ALONG_M along the fingers, and then the places a millimetre round the
+// best of those; of the places at which the open hand is clear of it, THE THUMB'S PAD IS UNDER IT (thumbUnder: the
+// middle of the thumb's tip, seen from above, on or inside its edge, and the pad within LEVEL_PAD_M of its under
+// face) and the forefinger stops on its top, the one with the most fingers on its top, and of those the one with the
+// thumb's tip furthest in from the edge. A finger that never meets it is tucked (PINCH_REST).
+// (The search before this asked only that the first point of the thumb's skin to meet the thing be below its under
+// face. MEASURED at the places it found: the thumb's tip 2.8 mm (the bill) to 9.2 mm (the quarter) OUTSIDE the edge
+// seen from above and 3.9 to 9.1 mm below the face: the thumb touched the under edge from outside and nothing was
+// under the thing. The thumb's chain slopes down through the plane of a level sheet, so its skin meets the edge
+// first wherever the sheet is put; the pad comes under only at the places where the tip is past the edge when the
+// thumb stops, a millimetre or two in, as the banded stack's own hold is: its tip 0.0 mm in, its pad 0.14 mm off.)
+// A THING AS WIDE AS IT IS DEEP (a bottle cap, a quarter: the table's discs; the port gives a flat thing its box) is
+// held to the round within that box: the thumb's tip on or inside the round, and a finger counted on its top only
+// where its skin is within LEVEL_PAD_M of that round (roundOff).
+// Not held by its two faces between the pads, as a peanut is: MEASURED by that grip's own search (padSearch) on a cap
+// and a quarter, the thumb's skin 2.73 mm at the least in the cap on its way closed, the forefinger's 6.03 mm in the
+// quarter; and the matchbook the thumb's 6.27 mm.
+/** The flat kinds the generic pinch does not hold level: those with a branch of their own in genericGripMade, and the ranking card (its own row of the register, held by its bottom margin). */
+const LEVEL_NOT = new Set(["fan", "card", "chip", "house_card", "ranking_card"]);
+/** Is this a flat thing the generic pinch holds level: any flat thing with no grip of its own. */
+export const isLevelGeneric = (shape: Pick<ThingShape, "kind" | "flat" | "flatHalf">): boolean => shape.flat === true && shape.flatHalf !== undefined && !LEVEL_NOT.has(shape.kind) && !(shape.kind in FLAT_GRIPS);
+const LEVEL_UNDER_Y = [-0.018, -0.021, -0.024, -0.027] as const;
+/** How far the skin of one finger at `curl` is from the round within a flat thing's box (its radius by its half height), metres. */
+const roundOff = (side: HandSide, finger: number, curl: number, thing: Pose, shape: FlatShape): number => {
+  const back = qConj(thing.q);
+  let least = Infinity;
+  for (const pnt of skinPoints(side, finger, curl, 0)) least = Math.min(least, outsideRound(rot(back, sub(pnt.at, thing.p)), shape.radius, flatBox(shape)[1]) - pnt.skin);
+  return least;
+};
+const LEVEL_YAW_DEG = 25;
+const LEVEL_ACROSS_M = Array.from({ length: 31 }, (_, i) => (2 * i - 10) / 1000);
+const LEVEL_ALONG_M = Array.from({ length: 37 }, (_, i) => (60 + 2 * i) / 1000);
+/** The furthest the thumb's pad may stand off the under face of a thing held level, and a finger's skin off the round within a disc, metres. */
+export const LEVEL_PAD_M = 0.0005;
+/** The half sizes of a flat thing's box in its own frame. */
+export const flatBox = (shape: FlatShape): Vec3 => FLAT_GRIPS[shape.kind]?.box?.half ?? [shape.flatHalf![0], shape.halfHeight, shape.flatHalf![1]];
+/** How far the middle of a flat thing's box is over the thing's own middle, along its own up, metres. */
+export const flatMidY = (shape: Pick<ThingShape, "kind">): number => FLAT_GRIPS[shape.kind]?.box?.midY ?? 0;
+/** How deep the skin of one finger (0 the thumb, 1 to 4), along its whole length, is in a flat thing's box held at `thing` in the hand's frame, metres (0 or less: clear); `where`: the point of the skin nearest it or deepest in it, in the thing's frame. */
+const fingerInFlat = (side: HandSide, finger: number, curl: number, thing: Pose, shape: FlatShape): { deep: number; where: Vec3 } => {
+  const back = qConj(thing.q);
+  const half = flatBox(shape);
+  const midY = flatMidY(shape);
+  let deep = -Infinity, where: Vec3 = [0, 0, 0];
+  for (const pnt of skinPoints(side, finger, curl, 0)) {
+    // (in the box's own frame: `where` too)
+    const d = rot(back, sub(pnt.at, thing.p));
+    d[1] -= midY;
+    const in1 = pnt.skin - outsideBox(d, half[0], half[1], half[2]);
+    if (in1 > deep) (deep = in1), (where = d);
+  }
+  return { deep, where };
+};
+export const fingerDepthInFlat = (side: HandSide, finger: number, curl: number, thing: Pose, shape: FlatShape): number => fingerInFlat(side, finger, curl, thing, shape).deep;
+/** How far one finger can close before its skin meets a flat thing's box held at `thing` (read as closeOnPaddedOne reads); 1 for one that never meets it. */
+const closeOnFlatOne = (side: HandSide, f: number, thing: Pose, shape: FlatShape): number => {
+  for (let i = 0; i <= 50; i++) {
+    if (fingerDepthInFlat(side, f, i / 50, thing, shape) <= 1e-9) continue;
+    for (let j = Math.max(0, i * 4 - 3); j <= i * 4; j++) if (fingerDepthInFlat(side, f, j / 200, thing, shape) > 1e-9) return Math.max(0, j - 1) / 200;
+    return (i * 4) / 200;
+  }
+  return 1;
+};
+const closeOnFlat = (side: HandSide, thing: Pose, shape: FlatShape): FiveFingers => [0, 1, 2, 3, 4].map((f) => closeOnFlatOne(side, f, thing, shape)) as FiveFingers;
+/**
+ * A flat thing held level at `thing` in the hand's frame: the five curls at which each finger's skin meets its box;
+ * whether the thumb stops on its under face (`under`); how many of the four fingers stop on its top (`onTop`), and
+ * whether the forefinger is one of them (`index`); and whether the open hand is clear of it (`open`).
+ */
+export const flatHoldAt = (side: HandSide, shape: FlatShape, thing: Pose): { curl: FiveFingers; under: boolean; onTop: number; index: boolean; open: boolean } => {
+  const half = flatBox(shape);
+  const curl = closeOnFlat(side, thing, shape);
+  // which face each finger stops on: the thing's own y at the point of its skin that meets the box first
+  const meets = curl.map((c, f) => (c >= 1 ? 0 : fingerInFlat(side, f, Math.min(1, c + 1 / 200), thing, shape).where[1]));
+  const under = meets[0]! < -half[1] + 1e-6;
+  const onTop = meets.slice(1).filter((y) => y > half[1] - 1e-6).length;
+  const open = curl.every((c, f) => fingerDepthInFlat(side, f, 0, thing, shape) <= 1e-9 || c > 0);
+  return { curl, under, onTop, index: meets[1]! > half[1] - 1e-6, open };
+};
+/**
+ * WHERE THE THUMB'S TIP IS UNDER A FLAT THING held at `thing` in the hand's frame, the thumb at `curl`: how far the
+ * middle of the tip, seen from above, is in from the thing's edge (`inside`; of the round within its box where it is
+ * as wide as it is deep; under 0, outside the thing), and how far its pad is below the under face (`off`), metres.
+ */
+export const thumbUnder = (side: HandSide, curl: number, thing: Pose, shape: FlatShape): { inside: number; off: number } => {
+  const half = flatBox(shape);
+  const d = rot(qConj(thing.q), sub(thumbChain(side, curl)[3]!, thing.p));
+  d[1] -= flatMidY(shape);
+  const inside = half[0] === half[2] ? shape.radius - Math.hypot(d[0], d[2]) : Math.min(half[0] - Math.abs(d[0]), half[2] - Math.abs(d[2]));
+  return { inside, off: -d[1] - half[1] - HAND.tipRadius };
+};
+const flats = new Map<string, Grip | null>();
+/**
+ * THE SEARCH for the generic level hold of a flat thing (isLevelGeneric): the thing's middle in the hand's frame, x to
+ * the thumb's side; null where the thumb's pad comes under it and the forefinger onto it at no place of the search.
+ */
+export const levelSearch = (side: HandSide, shape: FlatShape): Vec3 | null => {
+  const half = flatBox(shape);
+  const round = half[0] === half[2];
+  const q = qAxis([0, 1, 0], (THUMB_SIDE(side) * LEVEL_YAW_DEG * Math.PI) / 180);
+  let best: Vec3 | null = null, most = 0, furthest = -Infinity;
+  const tryAt = (under: number, across: number, along: number) => {
+    const thing: Pose = { p: [THUMB_SIDE(side) * across, under + half[1], -along], q };
+    // (the thumb first: most places fail by it)
+    const thumb = closeOnFlatOne(side, 0, thing, shape);
+    if (thumb >= 1) return;
+    const { inside, off } = thumbUnder(side, thumb, thing, shape);
+    if (inside < 0 || off > LEVEL_PAD_M) return;
+    const at = flatHoldAt(side, shape, thing);
+    if (!at.under || !at.index || !at.open) return;
+    let onTop = at.onTop;
+    if (round) {
+      // as wide as it is deep: the fingers that touch the round within its box
+      if (roundOff(side, 1, at.curl[1], thing, shape) > LEVEL_PAD_M) return;
+      onTop = [1, 2, 3, 4].filter((f) => at.curl[f]! < 1 && roundOff(side, f, at.curl[f]!, thing, shape) <= LEVEL_PAD_M).length;
+    }
+    if (onTop > most || (onTop === most && inside > furthest + 1e-9)) (most = onTop), (furthest = inside), (best = [across, thing.p[1], thing.p[2]]);
+  };
+  for (const under of LEVEL_UNDER_Y) for (const across of LEVEL_ACROSS_M) for (const along of LEVEL_ALONG_M) tryAt(under, across, along);
+  if (best) {
+    // the places a millimetre round the best of the grid
+    const [across, y, z] = best as Vec3;
+    for (const dx of [-0.001, 0, 0.001]) for (const dz of [-0.001, 0, 0.001]) if (dx !== 0 || dz !== 0) tryAt(y - half[1], Math.round((across + dx) * 1000) / 1000, Math.round((-z + dz) * 1000) / 1000);
+  }
+  return best;
+};
+/**
+ * THE PLACES THE SEARCH FINDS for the things at the table's own size (src/scenes/table/kinds.ts), written out so that
+ * the game reckons no search on the tick a hand first closes on one (MEASURED in Node: 155 to 314 ms a thing, many
+ * ticks of the game). tests/hands.pinch-outline.test.ts holds every row here to the search's own answer for both
+ * hands, so a table that changes a size turns that test red. A thing of any other size is searched.
+ */
+export const LEVEL_FOUND: Readonly<Record<string, { half: Vec3; at: Vec3 }>> = {
+  bill: { half: [0.067, 0.00005, 0.0315], at: [0.038, -0.01795, -0.116] },
+  print: { half: [0.044, 0.00025, 0.0535], at: [0.008, -0.01775, -0.126] },
+  matchbook: { half: [0.02, 0.0025, 0.025], at: [0.032, -0.0155, -0.106] },
+  cap: { half: [0.013, 0.003, 0.013], at: [0.044, -0.015, -0.098] },
+  quarter: { half: [0.01215, 0.000875, 0.01215], at: [0.043, -0.017125, -0.097] },
+};
+/** The level hold of a flat thing of FLAT_GRIPS; null where the thumb does not come under it or fewer than three fingers lie on it. Kept once made. */
+const flatGripOf = (side: HandSide, shape: FlatShape): Grip | null => {
+  if (!isFlatCore(shape)) return null;
+  const half = flatBox(shape);
+  const key = `${side}|${shape.kind}|${half[0]}|${half[1]}|${half[2]}`;
+  const have = flats.get(key);
+  if (have !== undefined) return have;
+  if (isLevelGeneric(shape)) {
+    // the generic level hold: at the place written out for the table's own size of it, or searched
+    const found = LEVEL_FOUND[shape.kind];
+    const at = found && sameHalf(found.half, half) ? found.at : levelSearch(side, shape);
+    let made: Grip | null = null;
+    if (at) {
+      const thing: Pose = { p: [THUMB_SIDE(side) * at[0], at[1], at[2]], q: qAxis([0, 1, 0], (THUMB_SIDE(side) * LEVEL_YAW_DEG * Math.PI) / 180) };
+      const curl = closeOnFlat(side, thing, shape).map((c) => (c >= 1 ? PINCH_REST : c)) as FiveFingers;
+      // the thumb's seat: the point of the thing's under face nearest the thumb's tip (of the round within it, where it is as wide as it is deep)
+      const d = rot(qConj(thing.q), sub(thumbChain(side, curl[0])[3]!, thing.p));
+      const far = Math.hypot(d[0], d[2]);
+      const on: Vec3 = half[0] === half[2] && far > shape.radius ? [(d[0] * shape.radius) / far, -half[1], (d[2] * shape.radius) / far] : [d[0], -half[1], d[2]];
+      made = { name: "pinch", twoStage: true, thingInHand: thing, curl, pinch: 0, thumbSeat: add(thing.p, rot(thing.q, on)), reach: "over", level: true };
+    }
+    flats.set(key, made);
+    return made;
+  }
+  const own = FLAT_GRIPS[shape.kind]!;
+  const thing: Pose = { p: [THUMB_SIDE(side) * own.at[0], own.at[1], own.at[2]], q: qAxis([0, 1, 0], (THUMB_SIDE(side) * own.yawDeg * Math.PI) / 180) };
+  const { curl, under, onTop, open } = flatHoldAt(side, shape, thing);
+  let made: Grip | null = null;
+  if (under && onTop >= 3 && open) {
+    const tip = thumbChain(side, curl[0])[3];
+    // the thumb's seat: the point of the thing's under face over the thumb's tip
+    made = { name: own.box ? "fist" : "pinch", twoStage: true, thingInHand: thing, curl, pinch: 0, thumbSeat: [tip[0], thing.p[1] + flatMidY(shape) - half[1], tip[2]], reach: "over", core: own.core };
+  }
+  flats.set(key, made);
+  return made;
+};
+/** Whether a flat thing is held in a level hold of its own (flatGripOf) by this hand. */
+export const flatCoreHolds = (side: HandSide, shape: FlatShape): boolean => flatGripOf(side, shape) !== null;
+/**
+ * The turn a flat thing of FLAT_GRIPS comes to in the hand, given the turn it was taken at and the grip's own (both
+ * in the hand's frame): of the four turns at which its box fills the same space as at the grip's, the nearest to the
+ * one it was taken at. It is not turned over in the fingers.
+ */
+export const flatTurnInto = (from: Quat, to: Quat, upKept = false): Quat => {
+  let best = to, most = -1;
+  for (const same of SAME_TURNS.plate) {
+    // (a thing whose box is not about its own middle along its up fills the same space only the same way up)
+    if (upKept && rot(same, [0, 1, 0])[1] < 0) continue;
+    const q = qMul(to, same);
+    const near = Math.abs(q[0] * from[0] + q[1] * from[1] + q[2] * from[2] + q[3] * from[3]);
+    if (near > most + 1e-12) (most = near), (best = q);
+  }
+  return best;
+};
+
+/**
+ * Where the hand's sources reckon a held thing in the hand: the grip's own place, or for a level hold (takeAt) the
+ * place the hand comes to it at as it lies. The thumb is under a thing held level, so the hand that lays it down
+ * stays as high over its place as the hand that took it: the thing is let go a thumb's thickness over the place and
+ * the table brings it down. MEASURED with the wrist led by the level hold's own place (27.7 mm lower): 5 tests red
+ * in tests/hands.bet, hands.keepoff, hands.letgo-named and hands.mouse-table (an ashtray pushed 19.5 mm, the let-go's
+ * last stroke off its speed, the empty hand within 10 mm of what stands).
+ */
+export const carriedAt = (grip: Grip): Vec3 => grip.takeAt ?? grip.thingInHand.p;
+const flatTaken = new Map<string, Grip>();
+/** Where a flat thing lies in the hand as the pinch takes it from the felt and lays it: its near edge at the pinch point, 0.6 of its radius out past the fingertips. */
+const flatTakeAt = (side: HandSide, shape: Pick<ThingShape, "radius">): Vec3 => add(pinchPointLocal(side), [0, 0, -shape.radius * 0.6]);
+/**
+ * THE WAY OF A FLAT THING BETWEEN THE PLACE IT IS TAKEN AT AND ITS LEVEL HOLD. The thumb is under a thing held level
+ * and stays on its seat; the thing lies lower in the hand as it is taken and laid (takeAt). Straight up from the one
+ * place to the other it would go through the thumb (MEASURED: the thumb 10.92 mm from its seat to let it by, where
+ * hands.checks gives 8). So it goes round the thumb: out from under the hand, across the thing's width, until the
+ * thumb is clear of all it sweeps as it comes up (`outBy` of the way), up to the hold's height (`upBy`), and in over
+ * the thumb. `steps` places of the way are kept with the curls at which each finger's skin meets the thing there.
+ */
+export const LEVEL_WAY = { outBy: 0.2, upBy: 0.75, steps: 20 } as const;
+export type LevelWay = { out: number; at: { p: Vec3; curl: FiveFingers }[] };
+const ways = new Map<string, LevelWay>();
+export const levelWayOf = (side: HandSide, shape: FlatShape, grip: Grip): LevelWay | null => {
+  if (!grip.takeAt || !isFlatCore(shape)) return null;
+  const half = flatBox(shape);
+  const key = `${side}|${shape.kind}|${half[0]}|${half[1]}|${half[2]}`;
+  const have = ways.get(key);
+  if (have) return have;
+  const low = grip.takeAt, high = grip.thingInHand.p, q = grip.thingInHand.q;
+  // all the thing sweeps as it comes up, but for the last half millimetre under the hold (the thumb's skin lies on its under face there)
+  const midY = flatMidY(shape);
+  const top = high[1] + midY + half[1] - 0.0005, bottom = Math.min(low[1], high[1]) + midY - half[1];
+  const swept: FlatShape = { ...shape, halfHeight: Math.max(half[1], (top - bottom) / 2) };
+  let out = Infinity, way: Vec3 = [0, 0, 0];
+  for (const sign of [-1, 1]) {
+    const u = rot(q, [0, 0, sign]);
+    for (let d = 0; d <= 0.08 && d < out; d += 0.0005) {
+      if (fingerDepthInFlat(side, 0, grip.curl[0], { p: [high[0] + u[0] * d, (top + bottom) / 2, high[2] + u[2] * d], q }, swept) > 1e-9) continue;
+      (out = d), (way = u);
+      break;
+    }
+  }
+  if (!Number.isFinite(out)) return null;
+  const lowOut: Vec3 = [high[0] + way[0] * out, low[1], high[2] + way[2] * out];
+  const highOut: Vec3 = [lowOut[0], high[1], lowOut[2]];
+  const at: LevelWay["at"] = [];
+  for (let i = 0; i <= LEVEL_WAY.steps; i++) {
+    const s = i / LEVEL_WAY.steps;
+    const p = s < LEVEL_WAY.outBy ? lerp3(low, lowOut, smooth(s / LEVEL_WAY.outBy)) : s < LEVEL_WAY.upBy ? lerp3(lowOut, highOut, smooth((s - LEVEL_WAY.outBy) / (LEVEL_WAY.upBy - LEVEL_WAY.outBy))) : lerp3(highOut, high, smooth((s - LEVEL_WAY.upBy) / (1 - LEVEL_WAY.upBy)));
+    const stops = closeOnFlat(side, { p, q }, shape);
+    // (the thumb never closes past its seat; a finger closes down onto the thing where it lies lower, and is the hold's own where it does not meet it)
+    at.push({ p, curl: grip.curl.map((c, f) => (f === 0 ? Math.min(c, stops[f]!) : stops[f]! >= 1 ? c : stops[f]!)) as FiveFingers });
+  }
+  const made = { out, at };
+  ways.set(key, made);
+  return made;
+};
+/** The thing's place in the hand and the fingers' curls at `s` of the way into a level hold (0 as it is taken, 1 held). */
+export const onLevelWay = (way: LevelWay, s: number): { p: Vec3; curl: FiveFingers } => {
+  const x = clamp01(s) * LEVEL_WAY.steps, i = Math.min(LEVEL_WAY.steps - 1, Math.floor(x)), k = x - i;
+  const a = way.at[i]!, b = way.at[i + 1]!;
+  return { p: lerp3(a.p, b.p, k), curl: a.curl.map((c, f) => lerp(c, b.curl[f]!, k)) as FiveFingers };
+};
+/** The grip of a thing for one hand: its core grip where one is authored, else a generic grip. */
 export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
   if (isWrapped(shape)) {
     return wrapGrip(side, shape);
+  }
+  if (isPadded(shape)) {
+    return padGrip(side, shape);
+  }
+  const flat = flatGripOf(side, shape);
+  if (flat) {
+    // taken where the hand comes to a flat thing lying on the felt (takeAt), then brought up level under the fingers
+    const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flatHalf?.[0]}|${shape.flatHalf?.[1]}`;
+    let taken = flatTaken.get(key);
+    if (!taken) {
+      // (the keys, the one thing here the whole hand takes: the place under the palm their take was measured from,
+      // below, which was the generic fist's before that fist held a thing by its outline: fistOn)
+      // (a flat thing in the pinch: the place the generic pinch held it at before it held it level, by its near edge at the pinch point)
+      const low: Vec3 = flat.name === "fist" ? add(palmPointLocal(side), [0, -Math.min(shape.radius, 0.04) * 0.55, -0.012]) : flatTakeAt(side, shape);
+      // (a thing with an outline of its own for this hold lies straight under its place in the hold as it is taken
+      // and laid: the hand that lays it asks the table for the place it will lie at. MEASURED with the keys taken at
+      // the generic grip's own place, under the palm, 46 mm from under the hold: the place the mouse's hand asked was
+      // 45.8 mm from the pointer's, where tests/hands.mouse-freeplace.test.ts gives 10.
+      // And lower than the generic grip has it by `takeLowerM`. MEASURED on the page's night, the keys' disc of
+      // 90 mm under the open hand, how far they were pushed before they were held, right and left: at the generic
+      // grip's height 5.7 and 12.4 mm, 4 mm lower and 8 mm lower 0.0)
+      const own = FLAT_GRIPS[shape.kind]?.box;
+      flatTaken.set(key, (taken = { ...flat, takeAt: own ? [flat.thingInHand.p[0], low[1] - own.takeLowerM, flat.thingInHand.p[2]] : low }));
+    }
+    return taken;
   }
   return genericGripFor(side, shape);
 };
@@ -414,9 +1376,39 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
  * the thing again on every call (the carry asks several times a tick). The stand-in is still noted on every call.
  */
 const generic = new Map<string, Grip>();
+/**
+ * A thing of the table that config hands.coreGrips gives a grip of its own, held in a generic grip because that grip
+ * is not authored yet: the row of parts/PARTS.json it stands in for is flagged, by the thing's kind (the kinds of
+ * src/scenes/table/kinds.ts and the hands' bench). A row leaves this list on the day its core grip is authored and
+ * passes hands.checks at every tick (the peanut, the die and the cigar cutter left it with padGrip, above; the banded
+ * stack with flatGripOf, above). The lamp's chain is no thing of the table and no grip here holds it: the room
+ * reads a pinch near its handle (src/scenes/room/room.ts), so its row has no call here and stays a stand-in.
+ */
+const flagCoreGripNotAuthored = (kind: string): void => {
+  switch (kind) {
+    case "card":
+      standIn("hands.grip.single-card");
+      break;
+    case "ranking_card":
+      standIn("hands.grip.ranking-card");
+      break;
+    case "house_card":
+      standIn("hands.grip.house-card");
+      break;
+    case "cigar":
+      standIn("hands.grip.cigar");
+      break;
+    default:
+      break;
+  }
+};
 export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
   const name = gripNameFor(shape);
-  standIn(name === "pinch" ? "hands.grip.pinch" : "hands.grip.fist");
+  // Each flag is a plain id, one call a row, so that tools/parts.mjs reads every one of them (it reads the id only
+  // where it is written out after `standIn(`; the two ids chosen by a test were a call it did not see).
+  // (the fist is no stand-in: it holds a thing by its own outline, fistOn; tests/hands.fist-outline.test.ts)
+  // (nor the generic pinch: a flat thing level, a small one between the pads, a thick one where it lies: tests/hands.pinch-outline.test.ts)
+  flagCoreGripNotAuthored(shape.kind);
   const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${shape.count ?? ""}|${shape.step ?? ""}`;
   let made = generic.get(key);
   if (!made) generic.set(key, (made = genericGripMade(side, shape, name)));
@@ -508,6 +1500,17 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
         thumbSeat: sub(tip, scale(face, dot(sub(tip, held), face))),
       };
     }
+    if (isLevelGeneric(shape)) {
+      // a flat thing: held level, the fingers on its top and the thumb under it (flatGripOf); taken and laid where the pinch came to it before (flatTakeAt)
+      const flat = flatGripOf(side, shape);
+      if (flat) return { ...flat, takeAt: flatTakeAt(side, shape) };
+    }
+    if (isPinchOutlined(shape)) {
+      // a thing that is not flat: on its own outline, at the pinch's own turn (pinchOn); it is in its place by half
+      // the blend and the fingers close on it where it then is, as a plate between the pads (PLATE_IN_BY)
+      const on = pinchOn(side, shape);
+      return { name, twoStage: false, thingInHand: on.thingInHand, curl: on.curl, pinch: 0, reach: "over", thumbSeat: on.thumbSeat, thingInBy: PLATE_IN_BY };
+    }
     const centre = pinchPointLocal(side);
     // A flat thing is held by its near edge, reaching out past the fingertips. A round one sits between the two tips.
     // Ranking card is gripped in its dedicated bottom margin (B397a) so no hand name or pip is covered.
@@ -529,19 +1532,11 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
       thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
     };
   }
-  const body = gripBody(shape);
-  const r = body.radius;
-  const centre = add(palmPointLocal(side), [0, -r * 0.55, -0.012]);
-  const curls: number[] = [closeOnto((c) => thumbChain(side, c)[3], 0, 1, centre, body)];
-  for (let f = 1; f <= 4; f++) curls.push(closeOnto((c) => fingerChain(side, f, c)[3], 0, 1, centre, body));
-  const tip = thumbChain(side, curls[0])[3];
-  return {
-    name,
-    twoStage: false,
-    thingInHand: { p: centre, q: [0, 0, 0, 1] },
-    curl: curls as FiveFingers,
-    pinch: 0,
-    reach: "over",
-    thumbSeat: add(tip, scale(norm(sub(centre, tip)), Math.max(0, Math.min(HAND.tipRadius, dist(centre, tip) - r)))),
-  };
+  // The whole hand: on the thing's own outline (fistOn). The engine holds the thing at the turn it was taken at and
+  // reckons its place for that turn (system.ts); this is its place as it stands on the table under a hand come to it
+  // from above, which is where the hands that reach for it and lay it take it to be. MEASURED with the place of a
+  // thing upright in the hand here: the hairspray came to rest 4.6 mm from where the made-up player laid it, the
+  // clippers 3.1, the tonic 2.5 (held 17 mm lower in a hand 0.15 radians off the level than this said).
+  const on = fistOn(side, shape, FIST_REACH_Q);
+  return { name, twoStage: false, thingInHand: { p: on.thingInHand.p, q: [0, 0, 0, 1] }, curl: on.curl, pinch: 0, reach: "over", thumbSeat: on.thumbSeat };
 };

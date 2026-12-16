@@ -169,7 +169,7 @@ export const buildPage = (): PageHandle => {
       sit.disabled = false;
       hideLoading();
     }
-    panel.hidden = next === "seated";
+    panel.hidden = next === "seated" && sentence === "";
     if (!playable) for (const box of [howTo, credits]) if (box.open) box.close();
   };
   const now = (): PageState => state;
@@ -189,7 +189,9 @@ export const buildPage = (): PageHandle => {
   const narrow = matchMedia(`(max-width: ${ui.page.phoneMaxWidthPx}px)`);
   const touchOnly = matchMedia("(hover: none) and (pointer: coarse)");
   const headsetBrowser = ui.page.headsetBrowsers.some((name) => navigator.userAgent.includes(name));
-  const isPhone = () => narrow.matches || (touchOnly.matches && !headsetBrowser);
+  // A headset's browser is never a phone's, at any width (the lead's B8044 (7)): its windows can be made narrow,
+  // and the game is played there. What a real headset's browser sends is UNKNOWN; the names are the tuning's.
+  const isPhone = () => !headsetBrowser && (narrow.matches || touchOnly.matches);
   const fit = () => {
     if (state === "first" && isPhone()) set("phone");
     else if (state === "phone" && !isPhone()) set("first");
@@ -209,8 +211,11 @@ export const buildPage = (): PageHandle => {
   });
 
   // ---- Sit down ----
-  const seated = () => {
-    set("seated");
+  const seated = (answer?: { sessionRefused?: boolean }) => {
+    // B8022 (b): a session that was asked for and not given is no headset session; the probe's text must not
+    // name its frames a headset's.
+    if (answer?.sessionRefused) inHeadset = false;
+    set("seated", answer?.sessionRefused ? copy.seated.noSession : "");
     sit.blur();
     if (probing) startProbe();
   };

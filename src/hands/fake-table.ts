@@ -12,18 +12,27 @@ import { add, dist, len, qAxis, rot, scale, tidy3, tidyQ } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
 import { handsTuning } from "./tuning";
+import { KINDS, plainRadius } from "../scenes/table/kinds";
 
 const SIZES: Record<string, { radius: number; halfHeight: number; flat: boolean }> = {
-  stack: { radius: 0.022, halfHeight: 0.012, flat: false },
-  roll: { radius: 0.02, halfHeight: 0.03, flat: false },
   card: { radius: 0.032, halfHeight: 0.0004, flat: true },
   fan: { radius: 0.06, halfHeight: 0.002, flat: true },
-  keys: { radius: 0.025, halfHeight: 0.008, flat: false },
-  glass: { radius: 0.035, halfHeight: 0.045, flat: false },
   dice: { radius: 0.008, halfHeight: 0.008, flat: false },
   ranking_card: { radius: 0.05, halfHeight: 0.0005, flat: true },
 };
-const sizeOf = (kind: string) => SIZES[kind] ?? { radius: 0.02, halfHeight: 0.02, flat: false };
+/**
+ * A kind this bench has no size of its own for stands at the table's own size (src/scenes/table/kinds.ts), read as
+ * the real port reads it (src/hands/table-port.ts, shapeOf): the radius half the lesser of across and deep, half the
+ * height (a flat thing's at most 4 mm), and a flat thing's own rectangle. So a grip measured here on such a kind is
+ * measured on the thing's size, not on a 20 mm ball. A kind the table does not have either keeps the 20 mm ball.
+ */
+const tableSize = (kind: string): { radius: number; halfHeight: number; flat: boolean; flatHalf?: [number, number]; boxHalf?: Vec3 } | null => {
+  const k = KINDS[kind];
+  if (!k) return null;
+  const half = k.size[1] / 2;
+  return { radius: plainRadius(k), halfHeight: k.flat ? Math.min(half, 0.004) : half, flat: k.flat, ...(k.flat ? { flatHalf: [k.size[0] / 2, k.size[2] / 2] as [number, number] } : {}), ...(!k.flat && k.shape === "box" && k.size[0] !== k.size[2] ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] as Vec3 } : {}) };
+};
+const sizeOf = (kind: string) => SIZES[kind] ?? tableSize(kind) ?? { radius: 0.02, halfHeight: 0.02, flat: false };
 const FACE_DOWN: Quat = qAxis([0, 0, 1], Math.PI);
 const FACE_UP: Quat = [0, 0, 0, 1];
 

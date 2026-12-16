@@ -31,8 +31,10 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
-import { grabsHeard, newWorkMemory, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import { crackersLanded, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
+import { rocketLiesOnTheFelt } from "./rocket";
+import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
@@ -57,7 +59,7 @@ export interface ShopSystemOptions {
 export interface RefusedShopPress {
   readonly press: string;
   readonly tick: number;
-  readonly why: "not a use" | "not a hand on a man" | "not served tonight";
+  readonly why: "not a use" | "not a hand on a man" | "not served tonight" | "the rocket does not lie on the felt";
 }
 
 /** One thing the shop heard of the player's hands (src/shop/hears.ts), with the tick: a throw, a held thing worked, a pour, a bare hand on a man, a hold on a man's own glass. */
@@ -186,25 +188,43 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
 
 /**
  * True when the thing can be used now: it was in the room from the start, or one served tonight is loose and
- * Vince has not taken it, or (the quarters) a roll was cracked tonight: the roll is gone and its quarters are loose.
+ * Vince has not taken it, or (the quarters) a roll was cracked tonight: the roll is gone and its quarters are loose,
+ * or (the bottle rocket) one was launched tonight: its thing is gone from the table at the launch (B4028 (2)) and
+ * the spent rocket lies where its flight ended by the shop's word, so the use of a spent rocket is still taken.
  */
 const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
   IN_THE_ROOM_FROM_THE_START.includes(item) ||
   engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true) ||
-  (item === "quarters" && engine.looseQuartersMade > 0);
+  (item === "quarters" && engine.looseQuartersMade > 0) ||
+  (item === "bottle_rocket" && engine.rocketLaunchedTonight);
 
-/** A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held. */
-const giveUse = (engine: ShopEngine, action: ItemUseAction): void => {
-  const loose = engine.buying.looseItems.find((l) => l.itemId === action.item && l.confiscatedByVince !== true);
-  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
+/**
+ * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
+ * `named` is the thing the hands' launch of a rocket says the hand held to the flame (src/shop/hears.ts, WorkedUse;
+ * the lead's B6023 (3)): the loose one of that name is the thing held where there is one, and the engine is told
+ * the name. A press names nothing.
+ */
+const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null): void => {
+  const mine = (l: { itemId: string; confiscatedByVince?: boolean }): boolean => l.itemId === action.item && l.confiscatedByVince !== true;
+  const loose = (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
+  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null, named);
 };
 
-const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
+/** The rocket a launch is said for: the newest one bought tonight (as src/shop/engine.ts says it to the world). */
+const newestRocket = (engine: ShopEngine): string | null => {
+  let uid: string | null = null;
+  for (const h of engine.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
+  return uid;
+};
+
+const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[], world?: Readonly<World>): void => {
   if (press.startsWith(USE_PRESS)) {
     // A use of a thing, as a script or a gag gives it (src/shop/gags.ts). What it does is the engine's useItem.
     const action = useOfPress(press);
     if (!action) refused?.push({ press, tick: engine.tick, why: "not a use" });
     else if (!usableNow(engine, action.item)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
+    // A launch is not taken unless the rocket lies on the felt (the lead's B4028 (1); src/shop/rocket.ts).
+    else if (world && action.item === "bottle_rocket" && action.kind === "launch" && !rocketLiesOnTheFelt(world, newestRocket(engine))) refused?.push({ press, tick: engine.tick, why: "the rocket does not lie on the felt" });
     else giveUse(engine, action);
     return;
   }
@@ -468,6 +488,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   /** The flights of thrown things already answered (src/shop/hears.ts): "<thing id>@<tick the hand let go>". */
   let heardThrows = new Set<string>();
   let workMemory = newWorkMemory();
+  let noiseMemory = newNoiseMemory();
+  let stickMemory = newStickMemory();
   /** The table's count of peanuts eaten as the shop last read it (src/shop/hears.ts, peanutsEatenCount). */
   let peanutsEatenSeen = 0;
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
@@ -581,6 +603,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       byHands = [];
       heardThrows = new Set();
       workMemory = newWorkMemory();
+      noiseMemory = newNoiseMemory();
+      stickMemory = newStickMemory();
       // Peanuts the table counted eaten before this night's first tick are not said.
       peanutsEatenSeen = peanutsEatenCount(world);
       gag = null;
@@ -635,7 +659,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const p of [...inputPresses, ...handPresses, ...touchPresses, ...ownPresses]) {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
-            handlePress(engine, p, refused);
+            handlePress(engine, p, refused, world);
           }
         }
       }
@@ -647,8 +671,16 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const thrown of throwsHeard(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
           note("throw", "hand" in thrown.act ? thrown.act.hand : thrown.act.use);
           if ("hand" in thrown.act) engine.handOnMan(thrown.act.hand);
+          // A dart at a man who catches (Sal, Vince; src/shop/stuck.ts, CATCH): the dart is asked of the table on
+          // this tick and the use is given on the next, caught or not, when the table has answered.
+          else if (thrown.act.use.item === "darts" && thrown.act.use.kind === "throw_at_man" && CATCH.men.includes(thrown.man) && usableNow(engine, "darts")) askCatch(stickMemory, thrown.thing, thrown.man);
           else if (usableNow(engine, thrown.act.use.item)) giveUse(engine, thrown.act.use);
           else engine.handOnMan({ kind: "throw_other", man: thrown.man });
+        }
+        // A pulled-off cracker the hand threw that came down on anything but a man: it goes off where it is.
+        for (const cracker of crackersLanded(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
+          byHands.push({ tick: safeTick, by: "throw", what: "firecrackers.single_lands" });
+          engine.crackerWentOff(cracker.made, cracker.thing);
         }
         // An empty hand of the player's that landed on a man.
         for (const act of touchesHeard(world, inputs, safeTick, engine.config.clock.tickHz, workMemory)) {
@@ -661,9 +693,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           engine.handOnMan(act);
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
-        for (const use of worksHeard(world, inputs, workMemory)) {
+        for (const heard of worksHeard(world, inputs, workMemory, engine.config)) {
+          // The launch's name of the thing held to the flame goes beside the use, not in it (B6023 (3)).
+          const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
+          const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
           note("work", use);
-          if (usableNow(engine, use.item)) giveUse(engine, use);
+          if (usableNow(engine, use.item)) giveUse(engine, use, named);
         }
         // A roll of quarters the hand brought down on the table's rail: the table's own row "struck" on "rail".
         // The roll that was struck is the one cracked (its order's id), where it is loose and Vince has not taken it.
@@ -692,9 +727,24 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           note("pour", "hand" in act ? act.hand : act.use);
           if ("hand" in act) engine.handOnMan(act.hand);
           else if (usableNow(engine, act.use.item)) giveUse(engine, act.use);
-          else engine.handOnMan({ kind: "drink_splash", man });
+          else engine.handOnMan({ kind: "drink_splash", man, soundId: "liquid.poured" });
         }
       }
+
+      // The can shaken or dropped, the extinguisher set down (src/shop/hears.ts): a sound of the thing, and no event.
+      // Heard after the night is over too: a can dropped then still sounds.
+      for (const noise of noisesHeard(world, safeTick, engine.config.clock.tickHz, noiseMemory)) engine.heardNoise(noise.id, noise.source);
+
+      // The darts (src/shop/stuck.ts): one that hit hard and straight is asked of the table; one the table has set away is stuck.
+      const darts = sticksStep(world, safeTick, engine.config.clock.tickHz, stickMemory);
+      if (darts.ask.length > 0 || darts.stuck.length > 0) engine.dartsOfTick(darts.ask, darts.stuck, STICK.most, !gate.nightOver);
+      // The catches asked on the tick before: the use of the dart at the man, caught (catch.palm) or not (darts.bounce).
+      if (!gate.nightOver) {
+        for (const c of darts.caught) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName, caught: true });
+        for (const c of darts.missed) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName });
+      }
+      // Vince's dart stands in the bull: the board's sound from the dart, and no bull of the player's.
+      for (const row of darts.landed) engine.dartLanded(row.id);
 
       // The table's count is taken on every tick, said or not: a peanut eaten once the night is over is never said.
       peanutsEatenSeen = peanutsEatenCount(world);

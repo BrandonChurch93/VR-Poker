@@ -14,7 +14,7 @@ import { readManifest, urlOfFile, type Manifest, type Piece } from "../manifest"
 import { limiterCore } from "../limiter";
 import { createPlayer, guardOut } from "../player";
 import { fallSeconds } from "./room-measures";
-import { TUNING } from "../tuning";
+import { limiterCeilingDb, TUNING } from "../tuning";
 
 const RATE = 48000;
 const clock = clockNumbers(config);
@@ -524,7 +524,10 @@ export interface LimiterStretch {
   backMs: number;
 }
 export interface LimiterProof {
+  /** The limiter's ceiling: mix.truePeakMaxDb less TUNING.limiterUnderDb. */
   thresholdDb: number;
+  /** mix.truePeakMaxDb itself: the line no sample stands over after the page's guard (M41, point 4). */
+  takeMaxDb: number;
   frames: number;
   /** The limiter's delay in frames. */
   delay: number;
@@ -556,7 +559,8 @@ export interface LimiterProof {
  * 1. There the two renders must be the same samples, `delay` frames apart.
  */
 export const limiterProof = (most = 200): LimiterProof => {
-  const thresholdDb = config.mix.truePeakMaxDb;
+  // The limiter's own ceiling (B8041 (2)(b)): mix.truePeakMaxDb less TUNING.limiterUnderDb, as the page's player sets it.
+  const thresholdDb = limiterCeilingDb(config.mix.truePeakMaxDb);
   const threshold = Math.pow(10, thresholdDb / 20);
   const core = limiterCore(RATE, threshold, TUNING.limiterLookSeconds, TUNING.limiterReleaseSeconds, TUNING.limiterLandOver);
   const delay = core.delay;
@@ -567,7 +571,7 @@ export const limiterProof = (most = 200): LimiterProof => {
   const pl = new Float32Array(BLOCK);
   const pr = new Float32Array(BLOCK);
   const gain = new Float64Array(BLOCK);
-  const answer: LimiterProof = { thresholdDb, frames: n, delay, overBefore: 0, overAfter: 0, topBeforeDb: 0, topAfterDb: 0, turnedFrames: 0, plainFrames: 0, differWherePlain: 0, differFromFunction: 0, deepestDb: 0, largestStep: 0, largestStepDb: 0, stretches: [], stretchCount: 0, longestBackMs: 0 };
+  const answer: LimiterProof = { thresholdDb, takeMaxDb: config.mix.truePeakMaxDb, frames: n, delay, overBefore: 0, overAfter: 0, topBeforeDb: 0, topAfterDb: 0, turnedFrames: 0, plainFrames: 0, differWherePlain: 0, differFromFunction: 0, deepestDb: 0, largestStep: 0, largestStepDb: 0, stretches: [], stretchCount: 0, longestBackMs: 0 };
   let topBefore = 0;
   let topAfter = 0;
   let lowest = 1;

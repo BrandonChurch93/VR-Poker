@@ -386,3 +386,53 @@ that record (and tests the mapping in node).
 - The record's `gate` block is what the Phase 2 gate reads: `aWholeHandReachedItsEnd`, the seeds, the
   device profile, the table, the commit, and its line "emulator, not a headset".
 - The emulator is not a headset. What a real Quest 3 does stays UNKNOWN.
+
+## A whole hand again with controllers
+
+kit/09-QA-GAUNTLET.md, row 14: "a scripted hand plays a whole hand with tracked-hand input and again with
+controllers". `node tools/emulator/hands-play.mjs --input controller [--seeds 2,4,5,7,3,8]` is the "again":
+it writes `records/emulator_controllers.json` and leaves `records/emulator_hands.json` (which the gates read)
+as it was. `tests/emulator.controllers.test.ts` tests the mapping in node.
+
+- Page: `controllers.html` with `controllers-run.ts`. It draws nothing. `window.emuControllers` has `ready`,
+  `start(seed)`, `run(ticks)`, `fit()` and `info()`.
+- The mapping (`controllers-map.ts`): each hand of the script becomes the controller it would hold: the grip
+  that puts the wrist where the script has it (`GRIP_TO_WRIST` of `src/hands/sources/controllers.ts`, undone),
+  the trigger at the pinch, the squeeze at the mean curl of the last three fingers.
+- The device sets a controller by the origin of its pointing ray (trap 9), so at the start the page measures
+  where the grip is from the pose it set, once for each side, and checks that measure on a second, turned
+  pose (`fit` in the record: the check was off by under a tenth of a micrometre).
+- Each tick the grips, triggers and squeezes are read back out of the XRFrame with the page's own reader
+  (`readHeadsetFrame` of `src/core/headset.ts`) and go through the page's own `headsetSource`, so through
+  `controllerHand`, into the hands system. The record counts the kind of each hand on each tick (`kinds`).
+- MEASURED on 217e68fec (the joined top 88738e93 with this branch's tools): exit 0, 6 of 6 hands reached
+  their end; every hand on every tick was a controller; the grip, trigger and squeeze read back as set. The
+  hands end on the same ticks as with tracked hands on five seeds of six (seed 8: tick 4,408, tracked 4,409),
+  with the same moves. Both inputs show the same two refused pushes on seed 3 ("too_few") and the same least
+  room between the two hands (-13.3 mm, on seed 3: the hands pass through each other there).
+- What a controller cannot say (an index held out beside curled fingers, a thumb of its own) is lost in the
+  mapping, as it is in a headset with controllers. No move of these six hands needed it.
+- The emulator is not a headset. What a real Quest 3 and its controllers do stays UNKNOWN.
+
+## The game's own page in the emulator: the seat
+
+kit/09-QA-GAUNTLET.md, row 14: "'Sit down' starts an immersive session; the table sits `seat.eyeAboveTableM`
+below the eyes". The two runs above play on this folder's bench pages. `node tools/emulator/seat.mjs` opens the
+game's OWN page (`?xr=emulator`, the Quest 3 profile) once for each input and writes `emulator_seat.json` with
+two-eyed stills. `tests/emulator.seat.test.ts` tests its lines in node.
+
+- "Sit down" is pressed by a real click. The tool reads what the page asked the browser for (an immersive
+  session or not), the seat from the page's own state, and the felt's height below the emulated eyes against
+  `seat.eyeAboveTableM`. The head is set 1.55 m up and turned 30 degrees before the click.
+- Every frame is stepped by the tool; no wall clock is read.
+- `--no-hand` stops there: the session and the seat, no hand played. About 6 minutes for both inputs here.
+- Without `--no-hand` the made-up player's scripted hands play a hand to its end through the emulated device
+  (tracked hands by the page's own door, controllers by `seat-page.ts`), up to `--ticks` (12,000).
+- MEASURED with `--no-hand` at 337004f2b (the joined top b21d3d79 with this branch's tools): exit 0, 4 lines
+  pass. For tracked hands and for controllers the page asked for "immersive-vr" (local-floor) and presents it;
+  the felt is 0.46000 m below the emulated eyes, off by 0.0000 mm from `seat.eyeAboveTableM` (0.46). Record
+  and stills: `tools/lib/gate-runs/b21d3d79/emulator-seat/`.
+- NOT MEASURED: a whole hand played in that seat. A hand is 4,400 to 8,100 ticks; with the whole room drawn to
+  both eyes in software, under 1,500 ticks ran in 43 minutes beside the gates, so one input is hours on this
+  machine. The run was stopped. It needs a machine with a graphics card, or a night of this one on a frozen top.
+- The emulator is not a headset. What a real Quest 3 does stays UNKNOWN.

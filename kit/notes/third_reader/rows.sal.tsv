@@ -1,0 +1,399 @@
+id	group	class	evidence
+sal.material.clay	material	NOT-MEASURED	
+sal.material.cloth	material	NOT-MEASURED	
+sal.material.hair	material	NOT-MEASURED	
+sal.material.eyes	material	NOT-MEASURED	
+sal.light.lamp-light	light	NOT-MEASURED	
+sal.light.neon-light	light	NOT-MEASURED	
+sal.light.smoke	light	NOT-MEASURED	
+sal.body	model	NOT-MEASURED	
+sal.head	model	NOT-MEASURED	
+sal.face-shapes	model	NOT-MEASURED	
+sal.clothes	model	NOT-MEASURED	
+sal.skeleton	model	NOT-MEASURED	
+sal.live-face-layer	model	NOT-MEASURED	
+sal.cigar	model	NOT-MEASURED	
+sal.action.look-at-his-cards	action	NOT-MEASURED	
+sal.action.push-a-bet	action	NOT-MEASURED	
+sal.action.call	action	NOT-MEASURED	
+sal.action.raise	action	NOT-MEASURED	
+sal.action.fold	action	NOT-MEASURED	
+sal.action.ask-for-cards	action	NOT-MEASURED	
+sal.action.pull-in-the-pot	action	NOT-MEASURED	
+sal.action.sip	action	NOT-MEASURED	
+sal.action.lean-back	action	NOT-MEASURED	
+sal.action.laugh	action	NOT-MEASURED	
+sal.action.look-at-the-player	action	NOT-MEASURED	
+sal.action.look-at-another-man	action	NOT-MEASURED	
+sal.action.shuffle	action	NOT-MEASURED	
+sal.action.deal	action	NOT-MEASURED	
+sal.action.deal-the-draw	action	NOT-MEASURED	
+sal.action.call-the-ante	action	NOT-MEASURED	
+sal.action.push-the-pot	action	NOT-MEASURED	
+sal.action.idle-at-the-table	action	NOT-MEASURED	
+sal.action.top-up-his-money	action	NOT-MEASURED	
+sal.action.show-his-cards	action	NOT-MEASURED	
+sal.action.swap-cards	action	NOT-MEASURED	
+sal.action.check	action	NOT-MEASURED	
+sal.action.his-tell	action	NOT-MEASURED	
+sal.act.A9.13	action	NOT-MEASURED	
+sal.act.A11.07	action	NOT-MEASURED	
+sal.act.B5.01	action	NOT-MEASURED	
+sal.act.C2.09	action	NOT-MEASURED	
+sal.act.C6.02	action	NOT-MEASURED	
+sal.act.C6.20	action	NOT-MEASURED	
+sal.act.C8.02	action	NOT-MEASURED	
+sal.act.C8.04	action	NOT-MEASURED	
+sal.act.C9.03	action	NOT-MEASURED	
+sal.act.C11.01	action	NOT-MEASURED	
+sal.act.C11.04	action	NOT-MEASURED	
+sal.act.C11.05	action	NOT-MEASURED	
+sal.act.D1.20	action	NOT-MEASURED	
+sal.act.D1.58	action	NOT-MEASURED	
+sal.act.D2.10	action	NOT-MEASURED	
+sal.act.D2.34	action	NOT-MEASURED	
+sal.act.D2.38	action	NOT-MEASURED	
+sal.act.E2.01	action	NOT-MEASURED	
+sal.act.E5.04	action	NOT-MEASURED	
+sal.act.E8.06	action	NOT-MEASURED	
+sal.act.G3.04	action	NOT-MEASURED	
+sal.act.G3.14	action	NOT-MEASURED	
+sal.act.G4.08	action	NOT-MEASURED	
+sal.act.G4.22	action	NOT-MEASURED	
+sal.act.G5.04	action	NOT-MEASURED	
+sal.act.G5.07	action	NOT-MEASURED	
+sal.act.G5.13	action	NOT-MEASURED	
+sal.act.G5.15	action	NOT-MEASURED	
+sal.act.H1.04	action	NOT-MEASURED	
+sal.act.H1.10	action	NOT-MEASURED	
+sal.act.H1.15	action	NOT-MEASURED	
+sal.act.H1.16	action	NOT-MEASURED	
+sal.act.H2.02	action	NOT-MEASURED	
+sal.act.H2.03	action	NOT-MEASURED	
+sal.answer.use.lighter.flame.sal	action	NOT-MEASURED	
+sal.answer.use.darts.hit.sal	action	NOT-MEASURED	
+sal.answer.use.ball.head.sal	action	NOT-MEASURED	
+sal.answer.use.ball.hit.sal	action	NOT-MEASURED	
+sal.answer.use.quarters.hit.sal	action	NOT-MEASURED	
+sal.answer.use.camera.shot.sal	action	NOT-MEASURED	
+sal.answer.use.hairspray.spray.sal	action	NOT-MEASURED	
+sal.answer.use.hairspray.fire.sal	action	NOT-MEASURED	
+sal.answer.use.firecrackers.single.sal	action	NOT-MEASURED	
+sal.answer.use.extinguisher.blast.sal	action	NOT-MEASURED	
+sal.answer.use.clippers.sides.sal	action	NOT-MEASURED	
+sal.answer.use.clippers.bald.sal	action	NOT-MEASURED	
+sal.answer.use.clippers.newhair.sal	action	NOT-MEASURED	
+sal.answer.use.clippers.skin.sal	action	NOT-MEASURED	
+sal.answer.use.tonic.grow.sal	action	NOT-MEASURED	
+sal.answer.use.tonic.nothing.sal	action	NOT-MEASURED	
+sal.answer.hands.slap.sal	action	NOT-MEASURED	
+sal.answer.hands.fist.sal	action	NOT-MEASURED	
+sal.answer.hands.pat.sal	action	NOT-MEASURED	
+sal.answer.hands.drink.sal	action	NOT-MEASURED	
+sal.answer.hands.hair.sal	action	NOT-MEASURED	
+sal.answer.hands.head.sal	action	NOT-MEASURED	
+sal.answer.hands.peanut.sal	action	NOT-MEASURED	
+sal.answer.hands.cards.sal	action	NOT-MEASURED	
+sal.answer.hands.cash.sal	action	NOT-MEASURED	
+sal.answer.hands.throw.sal	action	NOT-MEASURED	
+sal.answer.hands.cutter.sal	action	NOT-MEASURED	
+sal.answer.hands.grab.cigar.sal	action	NOT-MEASURED	
+sal.answer.hands.grab.glass.sal	action	NOT-MEASURED	
+sal.answer.hands.grab.cards.sal	action	NOT-MEASURED	
+sal.answer.hands.grab.money.sal	action	NOT-MEASURED	
+sal.answer.temper.sal.2	action	NOT-MEASURED	
+sal.answer.temper.sal.3	action	NOT-MEASURED	
+sal.performance.A1.01	performance	IN-TREE-BY-FILE	public/faces/A1.01.json
+sal.performance.A1.02	performance	IN-TREE-BY-FILE	public/faces/A1.02.json
+sal.performance.A1.06	performance	IN-TREE-BY-FILE	public/faces/A1.06.json
+sal.performance.A1.10	performance	IN-TREE-BY-FILE	public/faces/A1.10.json
+sal.performance.A1.11	performance	IN-TREE-BY-FILE	public/faces/A1.11.json
+sal.performance.A2.01	performance	IN-TREE-BY-FILE	public/faces/A2.01.json
+sal.performance.A2.03	performance	IN-TREE-BY-FILE	public/faces/A2.03.json
+sal.performance.A2.07	performance	IN-TREE-BY-FILE	public/faces/A2.07.json
+sal.performance.A3.01	performance	IN-TREE-BY-FILE	public/faces/A3.01.json
+sal.performance.A3.02	performance	IN-TREE-BY-FILE	public/faces/A3.02.json
+sal.performance.A3.07	performance	IN-TREE-BY-FILE	public/faces/A3.07.json
+sal.performance.A3.10	performance	IN-TREE-BY-FILE	public/faces/A3.10.json
+sal.performance.A3.13	performance	IN-TREE-BY-FILE	public/faces/A3.13.json
+sal.performance.A3.16	performance	IN-TREE-BY-FILE	public/faces/A3.16.json
+sal.performance.A3.19	performance	IN-TREE-BY-FILE	public/faces/A3.19.json
+sal.performance.A4.03	performance	IN-TREE-BY-FILE	public/faces/A4.03.json
+sal.performance.A4.09	performance	IN-TREE-BY-FILE	public/faces/A4.09.json
+sal.performance.A5.01	performance	IN-TREE-BY-FILE	public/faces/A5.01.json
+sal.performance.A5.05	performance	IN-TREE-BY-FILE	public/faces/A5.05.json
+sal.performance.A5.20	performance	IN-TREE-BY-FILE	public/faces/A5.20.json
+sal.performance.A5.21	performance	IN-TREE-BY-FILE	public/faces/A5.21.json
+sal.performance.A5.22	performance	IN-TREE-BY-FILE	public/faces/A5.22.json
+sal.performance.A5.24	performance	IN-TREE-BY-FILE	public/faces/A5.24.json
+sal.performance.A5.26	performance	IN-TREE-BY-FILE	public/faces/A5.26.json
+sal.performance.A5.27	performance	IN-TREE-BY-FILE	public/faces/A5.27.json
+sal.performance.A5.28	performance	IN-TREE-BY-FILE	public/faces/A5.28.json
+sal.performance.A5.31	performance	IN-TREE-BY-FILE	public/faces/A5.31.json
+sal.performance.A5.32	performance	IN-TREE-BY-FILE	public/faces/A5.32.json
+sal.performance.A5.33	performance	IN-TREE-BY-FILE	public/faces/A5.33.json
+sal.performance.A6.01	performance	IN-TREE-BY-FILE	public/faces/A6.01.json
+sal.performance.A6.04	performance	IN-TREE-BY-FILE	public/faces/A6.04.json
+sal.performance.A6.12	performance	IN-TREE-BY-FILE	public/faces/A6.12.json
+sal.performance.A6.15	performance	IN-TREE-BY-FILE	public/faces/A6.15.json
+sal.performance.A6.16	performance	IN-TREE-BY-FILE	public/faces/A6.16.json
+sal.performance.A6.29	performance	IN-TREE-BY-FILE	public/faces/A6.29.json
+sal.performance.A6.33	performance	IN-TREE-BY-FILE	public/faces/A6.33.json
+sal.performance.A6.45	performance	IN-TREE-BY-FILE	public/faces/A6.45.json
+sal.performance.A6.48	performance	IN-TREE-BY-FILE	public/faces/A6.48.json
+sal.performance.A6.58	performance	IN-TREE-BY-FILE	public/faces/A6.58.json
+sal.performance.A6.64	performance	IN-TREE-BY-FILE	public/faces/A6.64.json
+sal.performance.A6.66	performance	IN-TREE-BY-FILE	public/faces/A6.66.json
+sal.performance.A7.01	performance	IN-TREE-BY-FILE	public/faces/A7.01.json
+sal.performance.A7.05	performance	IN-TREE-BY-FILE	public/faces/A7.05.json
+sal.performance.A7.06	performance	IN-TREE-BY-FILE	public/faces/A7.06.json
+sal.performance.A7.07	performance	IN-TREE-BY-FILE	public/faces/A7.07.json
+sal.performance.A7.08	performance	IN-TREE-BY-FILE	public/faces/A7.08.json
+sal.performance.A7.09	performance	IN-TREE-BY-FILE	public/faces/A7.09.json
+sal.performance.A7.10	performance	IN-TREE-BY-FILE	public/faces/A7.10.json
+sal.performance.A7.11	performance	IN-TREE-BY-FILE	public/faces/A7.11.json
+sal.performance.A7.12	performance	IN-TREE-BY-FILE	public/faces/A7.12.json
+sal.performance.A7.13	performance	IN-TREE-BY-FILE	public/faces/A7.13.json
+sal.performance.A7.14	performance	IN-TREE-BY-FILE	public/faces/A7.14.json
+sal.performance.A7.19	performance	IN-TREE-BY-FILE	public/faces/A7.19.json
+sal.performance.A7.21	performance	IN-TREE-BY-FILE	public/faces/A7.21.json
+sal.performance.A8.01	performance	IN-TREE-BY-FILE	public/faces/A8.01.json
+sal.performance.A8.03	performance	IN-TREE-BY-FILE	public/faces/A8.03.json
+sal.performance.A8.05	performance	IN-TREE-BY-FILE	public/faces/A8.05.json
+sal.performance.A8.07	performance	IN-TREE-BY-FILE	public/faces/A8.07.json
+sal.performance.A8.09	performance	IN-TREE-BY-FILE	public/faces/A8.09.json
+sal.performance.A8.10	performance	IN-TREE-BY-FILE	public/faces/A8.10.json
+sal.performance.A8.11	performance	IN-TREE-BY-FILE	public/faces/A8.11.json
+sal.performance.A8.12	performance	IN-TREE-BY-FILE	public/faces/A8.12.json
+sal.performance.A8.13	performance	IN-TREE-BY-FILE	public/faces/A8.13.json
+sal.performance.A9.01	performance	IN-TREE-BY-FILE	public/faces/A9.01.json
+sal.performance.A9.07	performance	IN-TREE-BY-FILE	public/faces/A9.07.json
+sal.performance.A9.13	performance	IN-TREE-BY-FILE	public/faces/A9.13.json
+sal.performance.A9.20	performance	IN-TREE-BY-FILE	public/faces/A9.20.json
+sal.performance.A9.25	performance	IN-TREE-BY-FILE	public/faces/A9.25.json
+sal.performance.A9.28	performance	IN-TREE-BY-FILE	public/faces/A9.28.json
+sal.performance.A9.31	performance	IN-TREE-BY-FILE	public/faces/A9.31.json
+sal.performance.A9.34	performance	IN-TREE-BY-FILE	public/faces/A9.34.json
+sal.performance.A10.01	performance	IN-TREE-BY-FILE	public/faces/A10.01.json
+sal.performance.A10.13	performance	IN-TREE-BY-FILE	public/faces/A10.13.json
+sal.performance.A10.23	performance	IN-TREE-BY-FILE	public/faces/A10.23.json
+sal.performance.A10.34	performance	IN-TREE-BY-FILE	public/faces/A10.34.json
+sal.performance.A10.35	performance	IN-TREE-BY-FILE	public/faces/A10.35.json
+sal.performance.A10.37	performance	IN-TREE-BY-FILE	public/faces/A10.37.json
+sal.performance.A11.01	performance	IN-TREE-BY-FILE	public/faces/A11.01.json
+sal.performance.A11.07	performance	IN-TREE-BY-FILE	public/faces/A11.07.json
+sal.performance.A12.02	performance	IN-TREE-BY-FILE	public/faces/A12.02.json
+sal.performance.A13.01	performance	IN-TREE-BY-FILE	public/faces/A13.01.json
+sal.performance.A13.08a	performance	IN-TREE-BY-FILE	public/faces/A13.08a.json
+sal.performance.B1.01	performance	IN-TREE-BY-FILE	public/faces/B1.01.json
+sal.performance.B1.03	performance	IN-TREE-BY-FILE	public/faces/B1.03.json
+sal.performance.B1.04	performance	IN-TREE-BY-FILE	public/faces/B1.04.json
+sal.performance.B1.06	performance	IN-TREE-BY-FILE	public/faces/B1.06.json
+sal.performance.B1.07	performance	IN-TREE-BY-FILE	public/faces/B1.07.json
+sal.performance.B1.09	performance	IN-TREE-BY-FILE	public/faces/B1.09.json
+sal.performance.B1.10	performance	IN-TREE-BY-FILE	public/faces/B1.10.json
+sal.performance.B1.11	performance	IN-TREE-BY-FILE	public/faces/B1.11.json
+sal.performance.B1.13	performance	IN-TREE-BY-FILE	public/faces/B1.13.json
+sal.performance.B1.15	performance	IN-TREE-BY-FILE	public/faces/B1.15.json
+sal.performance.B2.01	performance	IN-TREE-BY-FILE	public/faces/B2.01.json
+sal.performance.B2.12	performance	IN-TREE-BY-FILE	public/faces/B2.12.json
+sal.performance.B2.r01	performance	IN-TREE-BY-FILE	public/faces/B2.r01.json
+sal.performance.B2.15	performance	IN-TREE-BY-FILE	public/faces/B2.15.json
+sal.performance.B3.05	performance	IN-TREE-BY-FILE	public/faces/B3.05.json
+sal.performance.B4.01	performance	IN-TREE-BY-FILE	public/faces/B4.01.json
+sal.performance.B4.04	performance	IN-TREE-BY-FILE	public/faces/B4.04.json
+sal.performance.B4.07	performance	IN-TREE-BY-FILE	public/faces/B4.07.json
+sal.performance.B5.01	performance	IN-TREE-BY-FILE	public/faces/B5.01.json
+sal.performance.B5.02	performance	IN-TREE-BY-FILE	public/faces/B5.02.json
+sal.performance.B5.09	performance	IN-TREE-BY-FILE	public/faces/B5.09.json
+sal.performance.B6.01	performance	IN-TREE-BY-FILE	public/faces/B6.01.json
+sal.performance.B6.04	performance	IN-TREE-BY-FILE	public/faces/B6.04.json
+sal.performance.B6.08	performance	IN-TREE-BY-FILE	public/faces/B6.08.json
+sal.performance.B7.11	performance	IN-TREE-BY-FILE	public/faces/B7.11.json
+sal.performance.B8.10	performance	IN-TREE-BY-FILE	public/faces/B8.10.json
+sal.performance.B8.11	performance	IN-TREE-BY-FILE	public/faces/B8.11.json
+sal.performance.B9.01	performance	IN-TREE-BY-FILE	public/faces/B9.01.json
+sal.performance.B9.04	performance	IN-TREE-BY-FILE	public/faces/B9.04.json
+sal.performance.B9.06	performance	IN-TREE-BY-FILE	public/faces/B9.06.json
+sal.performance.B9.09	performance	IN-TREE-BY-FILE	public/faces/B9.09.json
+sal.performance.B10.01	performance	IN-TREE-BY-FILE	public/faces/B10.01.json
+sal.performance.B11.05	performance	IN-TREE-BY-FILE	public/faces/B11.05.json
+sal.performance.B12.04	performance	IN-TREE-BY-FILE	public/faces/B12.04.json
+sal.performance.B12.05	performance	IN-TREE-BY-FILE	public/faces/B12.05.json
+sal.performance.B12.09	performance	IN-TREE-BY-FILE	public/faces/B12.09.json
+sal.performance.B12.12	performance	IN-TREE-BY-FILE	public/faces/B12.12.json
+sal.performance.B12.15	performance	IN-TREE-BY-FILE	public/faces/B12.15.json
+sal.performance.B12.19	performance	IN-TREE-BY-FILE	public/faces/B12.19.json
+sal.performance.B12.22	performance	IN-TREE-BY-FILE	public/faces/B12.22.json
+sal.performance.B13.01	performance	IN-TREE-BY-FILE	public/faces/B13.01.json
+sal.performance.B13.05	performance	IN-TREE-BY-FILE	public/faces/B13.05.json
+sal.performance.C1.01	performance	IN-TREE-BY-FILE	public/faces/C1.01.json
+sal.performance.C1.07	performance	IN-TREE-BY-FILE	public/faces/C1.07.json
+sal.performance.C2.01	performance	IN-TREE-BY-FILE	public/faces/C2.01.json
+sal.performance.C2.03	performance	IN-TREE-BY-FILE	public/faces/C2.03.json
+sal.performance.C2.05	performance	IN-TREE-BY-FILE	public/faces/C2.05.json
+sal.performance.C2.09	performance	IN-TREE-BY-FILE	public/faces/C2.09.json
+sal.performance.C3.07	performance	IN-TREE-BY-FILE	public/faces/C3.07.json
+sal.performance.C4.03	performance	IN-TREE-BY-FILE	public/faces/C4.03.json
+sal.performance.C5.04	performance	IN-TREE-BY-FILE	public/faces/C5.04.json
+sal.performance.C6.02	performance	IN-TREE-BY-FILE	public/faces/C6.02.json
+sal.performance.C6.03	performance	IN-TREE-BY-FILE	public/faces/C6.03.json
+sal.performance.C6.20	performance	IN-TREE-BY-FILE	public/faces/C6.20.json
+sal.performance.C6.22	performance	IN-TREE-BY-FILE	public/faces/C6.22.json
+sal.performance.C7.02	performance	IN-TREE-BY-FILE	public/faces/C7.02.json
+sal.performance.C8.02	performance	IN-TREE-BY-FILE	public/faces/C8.02.json
+sal.performance.C8.04	performance	IN-TREE-BY-FILE	public/faces/C8.04.json
+sal.performance.C8.07	performance	IN-TREE-BY-FILE	public/faces/C8.07.json
+sal.performance.C9.03	performance	IN-TREE-BY-FILE	public/faces/C9.03.json
+sal.performance.C10.01	performance	IN-TREE-BY-FILE	public/faces/C10.01.json
+sal.performance.C10.07	performance	IN-TREE-BY-FILE	public/faces/C10.07.json
+sal.performance.C10.10	performance	IN-TREE-BY-FILE	public/faces/C10.10.json
+sal.performance.C10.12	performance	IN-TREE-BY-FILE	public/faces/C10.12.json
+sal.performance.C11.01	performance	IN-TREE-BY-FILE	public/faces/C11.01.json
+sal.performance.C11.04	performance	IN-TREE-BY-FILE	public/faces/C11.04.json
+sal.performance.C11.05	performance	IN-TREE-BY-FILE	public/faces/C11.05.json
+sal.performance.C11.15	performance	IN-TREE-BY-FILE	public/faces/C11.15.json
+sal.performance.C12.01	performance	IN-TREE-BY-FILE	public/faces/C12.01.json
+sal.performance.C12.04	performance	IN-TREE-BY-FILE	public/faces/C12.04.json
+sal.performance.C14.01	performance	IN-TREE-BY-FILE	public/faces/C14.01.json
+sal.performance.C14.04	performance	IN-TREE-BY-FILE	public/faces/C14.04.json
+sal.performance.C15.03	performance	IN-TREE-BY-FILE	public/faces/C15.03.json
+sal.performance.C15.05	performance	IN-TREE-BY-FILE	public/faces/C15.05.json
+sal.performance.D1.r01	performance	IN-TREE-BY-FILE	public/faces/D1.r01.json
+sal.performance.D1.05	performance	IN-TREE-BY-FILE	public/faces/D1.05.json
+sal.performance.D1.07	performance	IN-TREE-BY-FILE	public/faces/D1.07.json
+sal.performance.D1.08	performance	IN-TREE-BY-FILE	public/faces/D1.08.json
+sal.performance.D1.r03	performance	IN-TREE-BY-FILE	public/faces/D1.r03.json
+sal.performance.D1.14	performance	IN-TREE-BY-FILE	public/faces/D1.14.json
+sal.performance.D1.20	performance	IN-TREE-BY-FILE	public/faces/D1.20.json
+sal.performance.D1.22	performance	IN-TREE-BY-FILE	public/faces/D1.22.json
+sal.performance.D1.42	performance	IN-TREE-BY-FILE	public/faces/D1.42.json
+sal.performance.D1.44	performance	IN-TREE-BY-FILE	public/faces/D1.44.json
+sal.performance.D1.47	performance	IN-TREE-BY-FILE	public/faces/D1.47.json
+sal.performance.D1.56	performance	IN-TREE-BY-FILE	public/faces/D1.56.json
+sal.performance.D1.58	performance	IN-TREE-BY-FILE	public/faces/D1.58.json
+sal.performance.D1.60	performance	IN-TREE-BY-FILE	public/faces/D1.60.json
+sal.performance.D1.79	performance	IN-TREE-BY-FILE	public/faces/D1.79.json
+sal.performance.D1.81	performance	IN-TREE-BY-FILE	public/faces/D1.81.json
+sal.performance.D1.82	performance	IN-TREE-BY-FILE	public/faces/D1.82.json
+sal.performance.D1.100	performance	IN-TREE-BY-FILE	public/faces/D1.100.json
+sal.performance.D1.105	performance	IN-TREE-BY-FILE	public/faces/D1.105.json
+sal.performance.D1.107	performance	IN-TREE-BY-FILE	public/faces/D1.107.json
+sal.performance.D1.155	performance	IN-TREE-BY-FILE	public/faces/D1.155.json
+sal.performance.D1.158	performance	IN-TREE-BY-FILE	public/faces/D1.158.json
+sal.performance.D1.165	performance	IN-TREE-BY-FILE	public/faces/D1.165.json
+sal.performance.D2.02	performance	IN-TREE-BY-FILE	public/faces/D2.02.json
+sal.performance.D2.06	performance	IN-TREE-BY-FILE	public/faces/D2.06.json
+sal.performance.D2.10	performance	IN-TREE-BY-FILE	public/faces/D2.10.json
+sal.performance.D2.30	performance	IN-TREE-BY-FILE	public/faces/D2.30.json
+sal.performance.D2.r02	performance	IN-TREE-BY-FILE	public/faces/D2.r02.json
+sal.performance.D2.34	performance	IN-TREE-BY-FILE	public/faces/D2.34.json
+sal.performance.D2.38	performance	IN-TREE-BY-FILE	public/faces/D2.38.json
+sal.performance.D2.41	performance	IN-TREE-BY-FILE	public/faces/D2.41.json
+sal.performance.D2.57	performance	IN-TREE-BY-FILE	public/faces/D2.57.json
+sal.performance.D2.59	performance	IN-TREE-BY-FILE	public/faces/D2.59.json
+sal.performance.D2.61	performance	IN-TREE-BY-FILE	public/faces/D2.61.json
+sal.performance.D2.64	performance	IN-TREE-BY-FILE	public/faces/D2.64.json
+sal.performance.D2.67	performance	IN-TREE-BY-FILE	public/faces/D2.67.json
+sal.performance.D2.69	performance	IN-TREE-BY-FILE	public/faces/D2.69.json
+sal.performance.D2.70	performance	IN-TREE-BY-FILE	public/faces/D2.70.json
+sal.performance.D2.72	performance	IN-TREE-BY-FILE	public/faces/D2.72.json
+sal.performance.D2.74	performance	IN-TREE-BY-FILE	public/faces/D2.74.json
+sal.performance.D2.75	performance	IN-TREE-BY-FILE	public/faces/D2.75.json
+sal.performance.D2.77	performance	IN-TREE-BY-FILE	public/faces/D2.77.json
+sal.performance.D2.79	performance	IN-TREE-BY-FILE	public/faces/D2.79.json
+sal.performance.D2.81	performance	IN-TREE-BY-FILE	public/faces/D2.81.json
+sal.performance.D2.84	performance	IN-TREE-BY-FILE	public/faces/D2.84.json
+sal.performance.D2.102	performance	IN-TREE-BY-FILE	public/faces/D2.102.json
+sal.performance.D2.106	performance	IN-TREE-BY-FILE	public/faces/D2.106.json
+sal.performance.D2.114	performance	IN-TREE-BY-FILE	public/faces/D2.114.json
+sal.performance.D3.04	performance	IN-TREE-BY-FILE	public/faces/D3.04.json
+sal.performance.D3.10	performance	IN-TREE-BY-FILE	public/faces/D3.10.json
+sal.performance.D3.24	performance	IN-TREE-BY-FILE	public/faces/D3.24.json
+sal.performance.D4.02	performance	IN-TREE-BY-FILE	public/faces/D4.02.json
+sal.performance.D5.01	performance	IN-TREE-BY-FILE	public/faces/D5.01.json
+sal.performance.D5.05	performance	IN-TREE-BY-FILE	public/faces/D5.05.json
+sal.performance.E1.02	performance	IN-TREE-BY-FILE	public/faces/E1.02.json
+sal.performance.E1.04	performance	IN-TREE-BY-FILE	public/faces/E1.04.json
+sal.performance.E1.05	performance	IN-TREE-BY-FILE	public/faces/E1.05.json
+sal.performance.E1.07	performance	IN-TREE-BY-FILE	public/faces/E1.07.json
+sal.performance.E1.09	performance	IN-TREE-BY-FILE	public/faces/E1.09.json
+sal.performance.E1.13	performance	IN-TREE-BY-FILE	public/faces/E1.13.json
+sal.performance.E1.14	performance	IN-TREE-BY-FILE	public/faces/E1.14.json
+sal.performance.E1.21	performance	IN-TREE-BY-FILE	public/faces/E1.21.json
+sal.performance.E1.22	performance	IN-TREE-BY-FILE	public/faces/E1.22.json
+sal.performance.E1.23	performance	IN-TREE-BY-FILE	public/faces/E1.23.json
+sal.performance.E2.01	performance	IN-TREE-BY-FILE	public/faces/E2.01.json
+sal.performance.E2.02	performance	IN-TREE-BY-FILE	public/faces/E2.02.json
+sal.performance.E2.03	performance	IN-TREE-BY-FILE	public/faces/E2.03.json
+sal.performance.E2.04	performance	IN-TREE-BY-FILE	public/faces/E2.04.json
+sal.performance.E2.05	performance	IN-TREE-BY-FILE	public/faces/E2.05.json
+sal.performance.E3.02	performance	IN-TREE-BY-FILE	public/faces/E3.02.json
+sal.performance.E4.04	performance	IN-TREE-BY-FILE	public/faces/E4.04.json
+sal.performance.E4.07	performance	IN-TREE-BY-FILE	public/faces/E4.07.json
+sal.performance.E5.01	performance	IN-TREE-BY-FILE	public/faces/E5.01.json
+sal.performance.E5.04	performance	IN-TREE-BY-FILE	public/faces/E5.04.json
+sal.performance.E8.06	performance	IN-TREE-BY-FILE	public/faces/E8.06.json
+sal.performance.E8.07	performance	IN-TREE-BY-FILE	public/faces/E8.07.json
+sal.performance.E9.01	performance	IN-TREE-BY-FILE	public/faces/E9.01.json
+sal.performance.E9.03	performance	IN-TREE-BY-FILE	public/faces/E9.03.json
+sal.performance.F1.01	performance	IN-TREE-BY-FILE	public/faces/F1.01.json
+sal.performance.F1.02	performance	IN-TREE-BY-FILE	public/faces/F1.02.json
+sal.performance.F1.03	performance	IN-TREE-BY-FILE	public/faces/F1.03.json
+sal.performance.F1.04	performance	IN-TREE-BY-FILE	public/faces/F1.04.json
+sal.performance.F1.05	performance	IN-TREE-BY-FILE	public/faces/F1.05.json
+sal.performance.F1.06	performance	IN-TREE-BY-FILE	public/faces/F1.06.json
+sal.performance.F1.07	performance	IN-TREE-BY-FILE	public/faces/F1.07.json
+sal.performance.F1.08	performance	IN-TREE-BY-FILE	public/faces/F1.08.json
+sal.performance.F1.09	performance	IN-TREE-BY-FILE	public/faces/F1.09.json
+sal.performance.F1.10	performance	IN-TREE-BY-FILE	public/faces/F1.10.json
+sal.performance.F1.11	performance	IN-TREE-BY-FILE	public/faces/F1.11.json
+sal.performance.F1.12	performance	IN-TREE-BY-FILE	public/faces/F1.12.json
+sal.performance.F1.13	performance	IN-TREE-BY-FILE	public/faces/F1.13.json
+sal.performance.F1.14	performance	IN-TREE-BY-FILE	public/faces/F1.14.json
+sal.performance.F1.15	performance	IN-TREE-BY-FILE	public/faces/F1.15.json
+sal.performance.F1.16	performance	IN-TREE-BY-FILE	public/faces/F1.16.json
+sal.performance.G1.01	performance	IN-TREE-BY-FILE	public/faces/G1.01.json
+sal.performance.G1.02	performance	IN-TREE-BY-FILE	public/faces/G1.02.json
+sal.performance.G1.03	performance	IN-TREE-BY-FILE	public/faces/G1.03.json
+sal.performance.G2.01	performance	IN-TREE-BY-FILE	public/faces/G2.01.json
+sal.performance.G2.02	performance	IN-TREE-BY-FILE	public/faces/G2.02.json
+sal.performance.G2.03	performance	IN-TREE-BY-FILE	public/faces/G2.03.json
+sal.performance.G2.05	performance	IN-TREE-BY-FILE	public/faces/G2.05.json
+sal.performance.G2.06	performance	IN-TREE-BY-FILE	public/faces/G2.06.json
+sal.performance.G2.08	performance	IN-TREE-BY-FILE	public/faces/G2.08.json
+sal.performance.G3.01	performance	IN-TREE-BY-FILE	public/faces/G3.01.json
+sal.performance.G3.04	performance	IN-TREE-BY-FILE	public/faces/G3.04.json
+sal.performance.G3.09	performance	IN-TREE-BY-FILE	public/faces/G3.09.json
+sal.performance.G3.11	performance	IN-TREE-BY-FILE	public/faces/G3.11.json
+sal.performance.G3.13	performance	IN-TREE-BY-FILE	public/faces/G3.13.json
+sal.performance.G3.14	performance	IN-TREE-BY-FILE	public/faces/G3.14.json
+sal.performance.G3.18	performance	IN-TREE-BY-FILE	public/faces/G3.18.json
+sal.performance.G3.20	performance	IN-TREE-BY-FILE	public/faces/G3.20.json
+sal.performance.G4.02	performance	IN-TREE-BY-FILE	public/faces/G4.02.json
+sal.performance.G4.04	performance	IN-TREE-BY-FILE	public/faces/G4.04.json
+sal.performance.G4.06	performance	IN-TREE-BY-FILE	public/faces/G4.06.json
+sal.performance.G4.08	performance	IN-TREE-BY-FILE	public/faces/G4.08.json
+sal.performance.G4.12	performance	IN-TREE-BY-FILE	public/faces/G4.12.json
+sal.performance.G4.15	performance	IN-TREE-BY-FILE	public/faces/G4.15.json
+sal.performance.G4.19	performance	IN-TREE-BY-FILE	public/faces/G4.19.json
+sal.performance.G4.21	performance	IN-TREE-BY-FILE	public/faces/G4.21.json
+sal.performance.G4.22	performance	IN-TREE-BY-FILE	public/faces/G4.22.json
+sal.performance.G5.01	performance	IN-TREE-BY-FILE	public/faces/G5.01.json
+sal.performance.G5.r01	performance	IN-TREE-BY-FILE	public/faces/G5.r01.json
+sal.performance.G5.04	performance	IN-TREE-BY-FILE	public/faces/G5.04.json
+sal.performance.G5.07	performance	IN-TREE-BY-FILE	public/faces/G5.07.json
+sal.performance.G5.08	performance	IN-TREE-BY-FILE	public/faces/G5.08.json
+sal.performance.G5.09	performance	IN-TREE-BY-FILE	public/faces/G5.09.json
+sal.performance.G5.10	performance	IN-TREE-BY-FILE	public/faces/G5.10.json
+sal.performance.G5.13	performance	IN-TREE-BY-FILE	public/faces/G5.13.json
+sal.performance.G5.15	performance	IN-TREE-BY-FILE	public/faces/G5.15.json
+sal.performance.H1.01	performance	IN-TREE-BY-FILE	public/faces/H1.01.json
+sal.performance.H1.04	performance	IN-TREE-BY-FILE	public/faces/H1.04.json
+sal.performance.H1.07	performance	IN-TREE-BY-FILE	public/faces/H1.07.json
+sal.performance.H1.10	performance	IN-TREE-BY-FILE	public/faces/H1.10.json
+sal.performance.H1.15	performance	IN-TREE-BY-FILE	public/faces/H1.15.json
+sal.performance.H1.16	performance	IN-TREE-BY-FILE	public/faces/H1.16.json
+sal.performance.H2.01	performance	IN-TREE-BY-FILE	public/faces/H2.01.json
+sal.performance.H2.02	performance	IN-TREE-BY-FILE	public/faces/H2.02.json
+sal.performance.H2.03	performance	IN-TREE-BY-FILE	public/faces/H2.03.json

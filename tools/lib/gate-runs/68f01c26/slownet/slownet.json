@@ -1,0 +1,626 @@
+{
+ "what": "kit/09-QA-GAUNTLET.md, row 20: Loading, a test with the network slowed",
+ "label": "MEASURED on this machine by tools/slownet.mjs",
+ "when": "Dec 15, 2026, 1:25 PM MT",
+ "commit": "456927045",
+ "from": "this tree at 456927045, its dist as `npm run -s build` left it (Dec 15, 2026, 1:14 PM MT) and served from this machine: not the live address",
+ "liveAddress": false,
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "browser": {
+  "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "version": "Google Chrome for Testing 159.0.8154.6"
+ },
+ "stills": [
+  "out/work/qa68f/slownet/slow.loading.1.png",
+  "out/work/qa68f/slownet/slow.loading.2.png"
+ ],
+ "lines": [
+  {
+   "state": "PASS",
+   "name": "the network was slowed, in a real browser",
+   "words": "asked of the browser: 1600 kbit/s down, 750 kbit/s up, 150 ms of delay, the service worker passed by, nothing kept from before; measured: packs/audio-5.97409e0f.bin (7.6 MB) took 42.9 s, 1418 kbit/s; \"Sit down\" could be pressed 359.5 s after the page was asked for; the last file the page took arrived 85.7 s after the press"
+  },
+  {
+   "state": "PASS",
+   "name": "No line is called before its sound and face are loaded",
+   "words": "26 lines started in 18000 ticks stepped at the game's own pace after a real click on \"Sit down\" (seed 1987); 24 of them while files were still arriving; none is marked not loaded by the page, and each one's voice file and face file had wholly arrived before the tick it started"
+  },
+  {
+   "state": "NOT MEASURED",
+   "name": "no man is seen frozen while something loads",
+   "words": "files were arriving over ticks 0 to 5127 of 18000; every tick asked for was stepped: yes; Donnie's state changed 57 times while files arrived (longest stretch without a change 288 ticks) and 143 times after (longest 152); Vince's state changed 43 times while files arrived (longest stretch without a change 300 ticks) and 92 times after (longest 228); Sal's state changed 53 times while files arrived (longest stretch without a change 348 ticks) and 99 times after (longest 300); the page drew 32 pictures in that time (longest wait between two 8397 ms, a measure of this machine's drawing). Whether a man is SEEN frozen is for an eye: stills out/work/qa68f/slownet/slow.loading.1.png, out/work/qa68f/slownet/slow.loading.2.png"
+  }
+ ],
+ "last": "Slowed network: FAIL, 1 of 3 lines not passed: 0 FAIL, 1 NOT MEASURED.",
+ "read": {
+  "conditions": {
+   "down": 1600,
+   "up": 750,
+   "latencyMs": 150,
+   "downloadThroughput": 200000,
+   "uploadThroughput": 93750
+  },
+  "asked": "http://127.0.0.1:41981/?seed=1987&tier=rough",
+  "stills": [
+   "out/work/qa68f/slownet/slow.loading.1.png",
+   "out/work/qa68f/slownet/slow.loading.2.png"
+  ],
+  "errors": [],
+  "readySeconds": 247.056,
+  "buttonSeconds": 359.543,
+  "mode": "live",
+  "seed": 1987,
+  "ticks": 18000,
+  "stepped": 18000,
+  "lines": [
+   {
+    "id": "E1.01",
+    "speaker": "Donnie",
+    "what": "line",
+    "tick": 0,
+    "notLoaded": false,
+    "at": 0
+   },
+   {
+    "id": "E1.02",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 251,
+    "notLoaded": false,
+    "at": 4456
+   },
+   {
+    "id": "E1.03",
+    "speaker": "Donnie",
+    "what": "line",
+    "tick": 360,
+    "notLoaded": false,
+    "at": 6267
+   },
+   {
+    "id": "E1.04",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 545,
+    "notLoaded": false,
+    "at": 9357.30000000447
+   },
+   {
+    "id": "E1.05",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 907,
+    "notLoaded": false,
+    "at": 15393.70000000298
+   },
+   {
+    "id": "E1.06",
+    "speaker": "Vince",
+    "what": "line",
+    "tick": 1008,
+    "notLoaded": false,
+    "at": 17068.80000000447
+   },
+   {
+    "id": "E1.07",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 1067,
+    "notLoaded": false,
+    "at": 18055.90000000596
+   },
+   {
+    "id": "E1.08",
+    "speaker": "Donnie",
+    "what": "line",
+    "tick": 1228,
+    "notLoaded": false,
+    "at": 20738.60000000149
+   },
+   {
+    "id": "E1.09",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 1420,
+    "notLoaded": false,
+    "at": 23944.30000000447
+   },
+   {
+    "id": "E1.10",
+    "speaker": "Donnie",
+    "what": "line",
+    "tick": 1542,
+    "notLoaded": false,
+    "at": 25977.30000000447
+   },
+   {
+    "id": "E1.11",
+    "speaker": "Vince",
+    "what": "line",
+    "tick": 1693,
+    "notLoaded": false,
+    "at": 28490.30000000447
+   },
+   {
+    "id": "E1.12",
+    "speaker": "Donnie",
+    "what": "line",
+    "tick": 1872,
+    "notLoaded": false,
+    "at": 31469.60000000149
+   },
+   {
+    "id": "E1.13",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 2000,
+    "notLoaded": false,
+    "at": 33602.70000000298
+   },
+   {
+    "id": "E1.14",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 2122,
+    "notLoaded": false,
+    "at": 35635.80000000447
+   },
+   {
+    "id": "E1.19",
+    "speaker": "Vince",
+    "what": "line",
+    "tick": 2397,
+    "notLoaded": false,
+    "at": 40225.10000000149
+   },
+   {
+    "id": "E1.20",
+    "speaker": "Donnie",
+    "what": "line",
+    "tick": 2522,
+    "notLoaded": false,
+    "at": 42308.90000000596
+   },
+   {
+    "id": "E1.21",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 2672,
+    "notLoaded": false,
+    "at": 44814.10000000149
+   },
+   {
+    "id": "E1.22",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 2839,
+    "notLoaded": false,
+    "at": 47590.70000000298
+   },
+   {
+    "id": "E1.23",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 3140,
+    "notLoaded": false,
+    "at": 52602.20000000298
+   },
+   {
+    "id": "E2.01",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 3220,
+    "notLoaded": false,
+    "at": 53934.20000000298
+   },
+   {
+    "id": "D4.05",
+    "speaker": "Donnie",
+    "what": "line",
+    "tick": 3520,
+    "notLoaded": false,
+    "at": 58942.5
+   },
+   {
+    "id": "D4.03",
+    "speaker": "Vince",
+    "what": "line",
+    "tick": 3708,
+    "notLoaded": false,
+    "at": 62068.70000000298
+   },
+   {
+    "id": "A1.10",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 3868,
+    "notLoaded": false,
+    "at": 64745.30000000447
+   },
+   {
+    "id": "A1.11",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 4408,
+    "notLoaded": false,
+    "at": 73738.40000000596
+   },
+   {
+    "id": "D5.08",
+    "speaker": "Vince",
+    "what": "line",
+    "tick": 5746,
+    "notLoaded": false,
+    "at": 96041.30000000447
+   },
+   {
+    "id": "D5.01",
+    "speaker": "Sal",
+    "what": "line",
+    "tick": 7093,
+    "notLoaded": false,
+    "at": 118490.90000000596
+   }
+  ],
+  "missed": 0,
+  "pressedAt": 359610.3999999985,
+  "arrived": {
+   "packs/manifest.json": -232201.69999999553,
+   "packs/audio-index.e3d1d5c0.json": -163689.5,
+   "audio/manifest.json": -140874.5,
+   "packs/audio-0.205a805e.bin": -132624,
+   "packs/faces.627df442.json": -75294,
+   "packs/audio-1.1c8dce0f.bin": -99451.5,
+   "packs/audio-2.c9dd28e8.bin": 9403.5,
+   "packs/audio-3.560c7b1a.bin": -1711.3999999985099,
+   "packs/audio-4.24d8d246.bin": -219.39999999850988,
+   "packs/faces-later.07246d6c.json": -49486.39999999851,
+   "packs/audio-5.97409e0f.bin": 42702.90000000596,
+   "packs/audio-6.804cc400.bin": 85746.10000000149
+  },
+  "resources": [
+   {
+    "path": "packs/manifest.json",
+    "bytes": 996,
+    "ms": 102249.80000000447,
+    "start": 25158.89999999851,
+    "end": 127408.70000000298
+   },
+   {
+    "path": "packs/audio-index.e3d1d5c0.json",
+    "bytes": 46233,
+    "ms": 68507.39999999851,
+    "start": 127413.5,
+    "end": 195920.8999999985
+   },
+   {
+    "path": "audio/manifest.json",
+    "bytes": 3722206,
+    "ms": 22811.89999999851,
+    "start": 195924,
+    "end": 218735.8999999985
+   },
+   {
+    "path": "packs/audio-0.205a805e.bin",
+    "bytes": 1588398,
+    "ms": 8120.89999999851,
+    "start": 218865.5,
+    "end": 226986.3999999985
+   },
+   {
+    "path": "packs/faces.627df442.json",
+    "bytes": 1885271,
+    "ms": 44319.29999999702,
+    "start": 239997.1000000015,
+    "end": 284316.3999999985
+   },
+   {
+    "path": "packs/audio-1.1c8dce0f.bin",
+    "bytes": 758584,
+    "ms": 20161.59999999404,
+    "start": 239997.30000000447,
+    "end": 260158.8999999985
+   },
+   {
+    "path": "packs/audio-2.c9dd28e8.bin",
+    "bytes": 7495918,
+    "ms": 129016.5,
+    "start": 239997.3999999985,
+    "end": 369013.8999999985
+   },
+   {
+    "path": "packs/audio-3.560c7b1a.bin",
+    "bytes": 6362708,
+    "ms": 117901.5,
+    "start": 239997.5,
+    "end": 357899
+   },
+   {
+    "path": "packs/audio-4.24d8d246.bin",
+    "bytes": 5742734,
+    "ms": 99187.39999999851,
+    "start": 260203.6000000015,
+    "end": 359391
+   },
+   {
+    "path": "packs/faces-later.07246d6c.json",
+    "bytes": 1279240,
+    "ms": 25730.69999999553,
+    "start": 284393.30000000447,
+    "end": 310124
+   },
+   {
+    "path": "packs/audio-5.97409e0f.bin",
+    "bytes": 7596035,
+    "ms": 42864.40000000596,
+    "start": 359448.8999999985,
+    "end": 402313.30000000447
+   },
+   {
+    "path": "packs/audio-6.804cc400.bin",
+    "bytes": 5856416,
+    "ms": 29436.10000000149,
+    "start": 415920.3999999985,
+    "end": 445356.5
+   }
+  ],
+  "files": {
+   "E1.01": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.01.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.02": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.02.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.03": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.03.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.04": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.04.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.05": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.05.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.06": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.06.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.07": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.07.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.08": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.08.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.09": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.09.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.10": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.10.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.11": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.11.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.12": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.12.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.13": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.13.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.14": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.14.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.19": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.19.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.20": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.20.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.21": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.21.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.22": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.22.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E1.23": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E1.23.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "E2.01": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/E2.01.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "D4.05": {
+    "voice": [
+     "packs/audio-4.24d8d246.bin",
+     "audio/mp3/voice/D4.05.mp3"
+    ],
+    "face": "packs/faces-later.07246d6c.json",
+    "silent": false
+   },
+   "D4.03": {
+    "voice": [
+     "packs/audio-4.24d8d246.bin",
+     "audio/mp3/voice/D4.03.mp3"
+    ],
+    "face": "packs/faces-later.07246d6c.json",
+    "silent": false
+   },
+   "A1.10": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/A1.10.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "A1.11": {
+    "voice": [
+     "packs/audio-1.1c8dce0f.bin",
+     "audio/mp3/voice/A1.11.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "D5.08": {
+    "voice": [
+     "packs/audio-2.c9dd28e8.bin",
+     "audio/mp3/voice/D5.08.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   },
+   "D5.01": {
+    "voice": [
+     "packs/audio-2.c9dd28e8.bin",
+     "audio/mp3/voice/D5.01.mp3"
+    ],
+    "face": "packs/faces.627df442.json",
+    "silent": false
+   }
+  },
+  "watchSeconds": 300.00190000000595,
+  "lastArrivalMs": 85746.10000000149,
+  "loadingTicks": 5127,
+  "men": {
+   "Donnie": {
+    "loading": {
+     "changes": 57,
+     "longest": 288
+    },
+    "after": {
+     "changes": 143,
+     "longest": 152
+    }
+   },
+   "Vince": {
+    "loading": {
+     "changes": 43,
+     "longest": 300
+    },
+    "after": {
+     "changes": 92,
+     "longest": 228
+    }
+   },
+   "Sal": {
+    "loading": {
+     "changes": 53,
+     "longest": 348
+    },
+    "after": {
+     "changes": 99,
+     "longest": 300
+    }
+   }
+  },
+  "frames": {
+   "loading": 32,
+   "all": 125,
+   "longestMs": 8397.39999999851
+  },
+  "seconds": 662
+ }
+}

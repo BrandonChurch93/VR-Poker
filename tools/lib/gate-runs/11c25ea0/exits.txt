@@ -1,0 +1,2 @@
+Gate 8 on the joined top 11c25ea0 merged into agent/gates-finish-upper, at b2c268cd, --no-tests. The files were written to out/work/q11 and copied here; the QA rows name the gate file by its path here.
+phase 8 exit 1 seconds 938

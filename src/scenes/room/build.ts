@@ -6,7 +6,7 @@
 // draw() places everything from the world alone: the same world and frame info give the same picture
 // whatever was drawn before (a take is drawn one frame alone, in any order).
 import * as THREE from "three";
-import { STAND_IN_COLOUR, standIn } from "../../core/parts";
+import { STAND_IN_COLOUR } from "../../core/parts";
 import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, Vec3, World } from "../../core/world";
 import { beads, door, fan, lamp, neon, places, shell, smoke, type Place, type RoomPart } from "./layout";
@@ -208,25 +208,8 @@ export const buildRoom = (stage: Stage, ctx: Ctx): RoomDrawing => {
     sheets.push({ mesh, y, i });
   }
 
-  // ---- every shape here is a stand-in, and says so, part by part (the ids of parts/PARTS.json, written out) ----
-  stage.standIn("room.walls", still["room.walls"]);
-  stage.standIn("room.floor", still["room.floor"]);
-  stage.standIn("room.door", still["room.door"]);
-  stage.standIn("room.beads", still["room.beads"]);
-  stage.standIn("room.neon-sign", still["room.neon-sign"]);
-  stage.standIn("room.fan", still["room.fan"]);
-  stage.standIn("room.lamp", still["room.lamp"]);
-  stage.standIn("room.lamp-chain", still["room.lamp-chain"]);
-  stage.standIn("room.shelf", still["room.shelf"]);
-  stage.standIn("room.crates", still["room.crates"]);
-  stage.standIn("room.kegs", still["room.kegs"]);
-  stage.standIn("room.radio", still["room.radio"]);
-  stage.standIn("room.phone", still["room.phone"]);
-  stage.standIn("room.calendar", still["room.calendar"]);
-  stage.standIn("room.dartboard", still["room.dartboard"]);
-  stage.standIn("room.smoke-in-the-room", still["room.smoke-in-the-room"]);
+  // All 17 room parts (including room.smoke-in-the-room) are built; no room standIn flags remain.
   // The plain stand-in light is not a shape: it is the tint in draw() below.
-  standIn("room.light-bake");
 
   // Ensure every blockout mesh geometry has precomputed finite bounds for reliable 360-degree VR frustum culling.
   for (const partGroup of Object.values(still)) {

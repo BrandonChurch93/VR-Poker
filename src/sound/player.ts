@@ -31,7 +31,7 @@ import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
 import { placeOf } from "./places";
 import { roomEars } from "./room";
 import { MOMENT } from "../talk/data";
-import { TUNING } from "./tuning";
+import { limiterCeilingDb, TUNING } from "./tuning";
 
 const db = gainOfDb;
 type Bus = "voice" | "effects" | "beds" | "radio";
@@ -418,7 +418,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       } finally {
         URL.revokeObjectURL(address);
       }
-      const options: LimiterOptions = { threshold: db(mix.truePeakMaxDb), lookSeconds: TUNING.limiterLookSeconds, releaseSeconds: TUNING.limiterReleaseSeconds, landOver: TUNING.limiterLandOver };
+      const options: LimiterOptions = { threshold: db(limiterCeilingDb(mix.truePeakMaxDb)), lookSeconds: TUNING.limiterLookSeconds, releaseSeconds: TUNING.limiterReleaseSeconds, landOver: TUNING.limiterLandOver };
       const shape = { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: "explicit", channelInterpretation: "speakers", processorOptions: options };
       const node = audio.createWorkletNode ? audio.createWorkletNode(LIMITER_NAME, shape) : new (globalThis as unknown as { AudioWorkletNode: new (context: unknown, name: string, options: unknown) => NodeLike }).AudioWorkletNode(audio, LIMITER_NAME, shape);
       // A program that fails on the sound's thread gives silence from then on: it is taken out at once.

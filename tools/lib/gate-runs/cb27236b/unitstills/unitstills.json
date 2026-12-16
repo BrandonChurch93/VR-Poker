@@ -1,0 +1,54 @@
+{
+  "made": 2,
+  "agent": "lead",
+  "commit": "8735aa9b8+changes",
+  "code": {
+    "tools/unitstills.mjs": "23530be807baf28bfd532f3b7a548e71e3db0f9d54d48c052d928ac2c0b4852f",
+    "tools/lib/cli.mjs": "fd52153d0efd129196abd277b293598e9bded420839e83f0b5f01298b6156241"
+  },
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "unitstills",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "tier": "film",
+  "kept": false,
+  "asked": 2,
+  "results": [
+    {
+      "unit": "room",
+      "view": "room.v1",
+      "key": "V1",
+      "name": "The Room",
+      "format": "2720x1530",
+      "alone": false,
+      "made": true,
+      "file": "out/work/unitstills/cb27/room.room.v1.beside.V1.png",
+      "kept": null,
+      "bytes": 3194400,
+      "seconds": 386.252181044
+    },
+    {
+      "unit": "table",
+      "view": "table.top",
+      "key": "T",
+      "name": "The Table",
+      "format": "2720x1530",
+      "alone": false,
+      "made": true,
+      "file": "out/work/unitstills/cb27/table.table.top.beside.T.png",
+      "kept": null,
+      "bytes": 1411078,
+      "seconds": 239.2040851
+    }
+  ]
+}

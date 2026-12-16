@@ -281,8 +281,13 @@ const assertTextureColorSpaces = (mat: THREE.MeshStandardMaterial, label: string
  * in one shape (1d7c6b801; sprites before, which the list never read, a sprite being no mesh). The list's length is
  * asserted in the row, and what the shape is has a row of its own, so that a second unlit thing cannot come in here
  * unseen: it fails the list as before.
+ *
+ * Two since Dec 15, 2026 (shop_builder, the shop's phase: what the used things show, kit/13-SHOP.md section 5): the
+ * second is `shop.uses.pieces` (src/shop/uses3d.ts), the lighter's flame, the ball of fire, the flash, the crackers'
+ * pops, with the spray and the extinguisher's cloud that dim with the lamp (src/shop/uses.ts, `grey`). It is made
+ * as the flare's shape is (src/shop/pieces3d.ts) and the row below holds it to the same words.
  */
-const THINGS_THAT_BURN = ["shop.flare.pieces"] as const;
+const THINGS_THAT_BURN = ["shop.flare.pieces", "shop.uses.pieces"] as const;
 
 const assertLampZeroEmissiveDiscipline = (mat: THREE.Material, label: string): void => {
   expect(mat, `${label} must be MeshStandardMaterial (no unlit MeshBasicMaterial at ?lamp=0)`).toBeInstanceOf(
@@ -435,8 +440,8 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
     });
   });
 
-  it("the one thing that burns, left out of the ?lamp=0 list by name: the flare's pieces are one shape with one ShaderMaterial, tone-mapped, and no scene light of its own (B4118)", () => {
-    expect(THINGS_THAT_BURN, "the things that burn: one today").toHaveLength(1);
+  it("the things that burn, left out of the ?lamp=0 list by name: the flare's pieces and the used things' pieces are each one shape with one ShaderMaterial, tone-mapped, and no scene light of its own (B4118)", () => {
+    expect(THINGS_THAT_BURN, "the things that burn: two today").toHaveLength(2);
     const tiers: Stage["tier"][] = ["film", "rough"];
     for (const tier of tiers) {
       const stage = makeStage(tier);
@@ -467,7 +472,7 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
   });
 
   it("enforces ?lamp=0 emissive discipline across all 18 props, all House Card poses, and active pyrotechnic/boombox shop states", () => {
-    expect(THINGS_THAT_BURN, "the things that burn, left out of this list by name: one today").toHaveLength(1);
+    expect(THINGS_THAT_BURN, "the things that burn, left out of this list by name: two today").toHaveLength(2);
     const tiers: readonly Stage["tier"][] = ["film", "rough"];
     const cardPoses: readonly {
       label: string;

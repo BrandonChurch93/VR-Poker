@@ -1,0 +1,1247 @@
+{
+ "note": "MEASURED by src/scenes/men/drawnnight.tool.ts: for each whole night, the ticks on which each man's own drawAt drew each performance of his body's file (the three built men seated, rough files, the page's clock with the list read). Each list is in the order of `nights`. Made by the tool, not by hand.",
+ "commit": "a31d80f79461ba131ad88341b070a6751443e2d7",
+ "at": "Dec 15, 2026, 7:45 PM MT",
+ "nights": [
+  {
+   "preset": "night.first",
+   "seed": 1987,
+   "ticks": 122309,
+   "over": true
+  },
+  {
+   "preset": "night.first",
+   "seed": 3,
+   "ticks": 101814,
+   "over": true
+  },
+  {
+   "preset": "night.first",
+   "seed": 2,
+   "ticks": 71492,
+   "over": true
+  },
+  {
+   "preset": "night.later",
+   "seed": 1987,
+   "ticks": 118349,
+   "over": true
+  }
+ ],
+ "drawn": {
+  "Sal": {
+   "sal.act.A11.07.1": [
+    100,
+    100,
+    0,
+    100
+   ],
+   "sal.act.C2.09.1": [
+    172,
+    0,
+    0,
+    172
+   ],
+   "sal.act.D1.58.1": [
+    116,
+    108,
+    0,
+    116
+   ],
+   "sal.act.D2.10.1": [
+    0,
+    96,
+    0,
+    96
+   ],
+   "sal.act.D2.34.1": [
+    60,
+    60,
+    0,
+    60
+   ],
+   "sal.act.D2.38.1": [
+    64,
+    0,
+    0,
+    60
+   ],
+   "sal.act.E2.01.1": [
+    132,
+    132,
+    132,
+    0
+   ],
+   "sal.action.call-the-ante.1": [
+    552,
+    408,
+    288,
+    552
+   ],
+   "sal.action.call.1": [
+    232,
+    260,
+    52,
+    260
+   ],
+   "sal.action.call.2": [
+    520,
+    260,
+    208,
+    416
+   ],
+   "sal.action.call.3": [
+    312,
+    364,
+    156,
+    388
+   ],
+   "sal.action.check.1": [
+    80,
+    0,
+    80,
+    80
+   ],
+   "sal.action.deal-the-draw.1": [
+    5276,
+    4948,
+    3120,
+    5280
+   ],
+   "sal.action.deal.1": [
+    1728,
+    2016,
+    1152,
+    1728
+   ],
+   "sal.action.deal.2": [
+    2592,
+    2016,
+    1152,
+    2280
+   ],
+   "sal.action.deal.3": [
+    2304,
+    1152,
+    1152,
+    2592
+   ],
+   "sal.action.fold.1": [
+    180,
+    96,
+    48,
+    180
+   ],
+   "sal.action.fold.2": [
+    84,
+    96,
+    96,
+    180
+   ],
+   "sal.action.fold.3": [
+    216,
+    48,
+    144,
+    120
+   ],
+   "sal.action.his-tell.1": [
+    1020,
+    1176,
+    2032,
+    1172
+   ],
+   "sal.action.idle-at-the-table.1": [
+    84837,
+    69898,
+    50076,
+    80809
+   ],
+   "sal.action.idle-at-the-table.4": [
+    1964,
+    2560,
+    596,
+    1464
+   ],
+   "sal.action.idle-at-the-table.5": [
+    1568,
+    1352,
+    888,
+    1576
+   ],
+   "sal.action.laugh.1": [
+    380,
+    172,
+    28,
+    64
+   ],
+   "sal.action.laugh.2": [
+    336,
+    220,
+    0,
+    96
+   ],
+   "sal.action.laugh.3": [
+    444,
+    152,
+    104,
+    48
+   ],
+   "sal.action.lean-back.1": [
+    176,
+    264,
+    256,
+    188
+   ],
+   "sal.action.lean-back.2": [
+    132,
+    440,
+    260,
+    164
+   ],
+   "sal.action.lean-back.3": [
+    188,
+    332,
+    160,
+    188
+   ],
+   "sal.action.look-at-his-cards.1": [
+    720,
+    400,
+    240,
+    720
+   ],
+   "sal.action.look-at-his-cards.2": [
+    480,
+    480,
+    400,
+    640
+   ],
+   "sal.action.look-at-his-cards.3": [
+    640,
+    560,
+    320,
+    480
+   ],
+   "sal.action.pull-in-the-pot.1": [
+    2592,
+    2052,
+    1512,
+    2700
+   ],
+   "sal.action.pull-in-the-pot.2": [
+    216,
+    108,
+    216,
+    108
+   ],
+   "sal.action.pull-in-the-pot.3": [
+    108,
+    216,
+    0,
+    108
+   ],
+   "sal.action.push-a-bet.1": [
+    364,
+    364,
+    364,
+    364
+   ],
+   "sal.action.push-a-bet.2": [
+    388,
+    312,
+    308,
+    520
+   ],
+   "sal.action.push-a-bet.3": [
+    468,
+    364,
+    104,
+    336
+   ],
+   "sal.action.push-the-pot.1": [
+    1732,
+    952,
+    680,
+    1732
+   ],
+   "sal.action.push-the-pot.2": [
+    1076,
+    1088,
+    544,
+    1076
+   ],
+   "sal.action.push-the-pot.3": [
+    136,
+    408,
+    408,
+    136
+   ],
+   "sal.action.raise.1": [
+    112,
+    56,
+    56,
+    112
+   ],
+   "sal.action.raise.2": [
+    168,
+    168,
+    168,
+    224
+   ],
+   "sal.action.raise.3": [
+    224,
+    168,
+    168,
+    168
+   ],
+   "sal.action.shuffle.1": [
+    1596,
+    912,
+    684,
+    1824
+   ],
+   "sal.action.shuffle.2": [
+    1824,
+    1368,
+    1140,
+    1544
+   ],
+   "sal.action.shuffle.3": [
+    1824,
+    1824,
+    912,
+    1824
+   ],
+   "sal.action.sip.1": [
+    592,
+    284,
+    212,
+    1004
+   ],
+   "sal.action.sip.2": [
+    736,
+    564,
+    388,
+    1208
+   ],
+   "sal.action.sip.3": [
+    500,
+    440,
+    488,
+    1044
+   ],
+   "sal.action.top-up-his-money.1": [
+    48,
+    0,
+    0,
+    48
+   ]
+  },
+  "Vince": {
+   "vince.act.E1.06.1": [
+    56,
+    56,
+    56,
+    0
+   ],
+   "vince.action.ask-for-cards.1": [
+    1056,
+    864,
+    576,
+    960
+   ],
+   "vince.action.ask-for-cards.2": [
+    256,
+    448,
+    64,
+    320
+   ],
+   "vince.action.call.1": [
+    616,
+    616,
+    176,
+    792
+   ],
+   "vince.action.call.2": [
+    624,
+    728,
+    520,
+    624
+   ],
+   "vince.action.call.3": [
+    672,
+    1056,
+    480,
+    480
+   ],
+   "vince.action.check.1": [
+    84,
+    84,
+    252,
+    84
+   ],
+   "vince.action.check.2": [
+    128,
+    64,
+    128,
+    128
+   ],
+   "vince.action.fold.1": [
+    544,
+    272,
+    340,
+    544
+   ],
+   "vince.action.fold.2": [
+    580,
+    0,
+    116,
+    580
+   ],
+   "vince.action.his-tell.1": [
+    252,
+    252,
+    84,
+    216
+   ],
+   "vince.action.idle-at-the-table.1": [
+    105973,
+    87494,
+    63467,
+    102925
+   ],
+   "vince.action.lean-back.1": [
+    1920,
+    1536,
+    481,
+    1536
+   ],
+   "vince.action.look-at-his-cards.1": [
+    1840,
+    1440,
+    960,
+    1840
+   ],
+   "vince.action.look-at-the-player.1": [
+    0,
+    0,
+    80,
+    0
+   ],
+   "vince.action.pull-in-the-pot.1": [
+    104,
+    312,
+    312,
+    104
+   ],
+   "vince.action.push-a-bet.1": [
+    880,
+    792,
+    352,
+    968
+   ],
+   "vince.action.push-a-bet.2": [
+    1040,
+    520,
+    520,
+    520
+   ],
+   "vince.action.push-a-bet.3": [
+    868,
+    496,
+    620,
+    1364
+   ],
+   "vince.action.raise.1": [
+    420,
+    280,
+    0,
+    280
+   ],
+   "vince.action.raise.2": [
+    112,
+    336,
+    0,
+    224
+   ],
+   "vince.action.raise.3": [
+    336,
+    224,
+    112,
+    336
+   ],
+   "vince.action.show-his-cards.1": [
+    800,
+    1120,
+    480,
+    800
+   ],
+   "vince.action.sip.1": [
+    1020,
+    612,
+    816,
+    1020
+   ],
+   "vince.action.sip.2": [
+    648,
+    688,
+    0,
+    216
+   ],
+   "vince.action.swap-cards.1": [
+    1432,
+    1500,
+    500,
+    1440
+   ],
+   "vince.action.top-up-his-money.1": [
+    48,
+    24,
+    0,
+    48
+   ]
+  },
+  "Donnie": {
+   "donnie.act.D2.78.1": [
+    40,
+    0,
+    0,
+    40
+   ],
+   "donnie.action.ask-for-cards.1": [
+    644,
+    552,
+    92,
+    460
+   ],
+   "donnie.action.ask-for-cards.2": [
+    700,
+    700,
+    600,
+    700
+   ],
+   "donnie.action.ask-for-cards.3": [
+    504,
+    420,
+    420,
+    672
+   ],
+   "donnie.action.call.1": [
+    504,
+    336,
+    336,
+    252
+   ],
+   "donnie.action.call.2": [
+    456,
+    304,
+    152,
+    608
+   ],
+   "donnie.action.call.3": [
+    460,
+    644,
+    276,
+    552
+   ],
+   "donnie.action.check.1": [
+    320,
+    0,
+    160,
+    320
+   ],
+   "donnie.action.check.2": [
+    336,
+    168,
+    336,
+    420
+   ],
+   "donnie.action.check.3": [
+    360,
+    120,
+    180,
+    300
+   ],
+   "donnie.action.fold.1": [
+    84,
+    0,
+    84,
+    84
+   ],
+   "donnie.action.fold.2": [
+    92,
+    0,
+    92,
+    92
+   ],
+   "donnie.action.fold.3": [
+    92,
+    92,
+    92,
+    92
+   ],
+   "donnie.action.his-tell.1": [
+    416,
+    308,
+    276,
+    296
+   ],
+   "donnie.action.idle-at-the-table.1": [
+    93899,
+    76838,
+    55195,
+    88997
+   ],
+   "donnie.action.idle-at-the-table.2": [
+    3394,
+    3020,
+    1680,
+    3948
+   ],
+   "donnie.action.idle-at-the-table.3": [
+    3256,
+    2128,
+    1672,
+    3572
+   ],
+   "donnie.action.laugh.1": [
+    528,
+    520,
+    312,
+    448
+   ],
+   "donnie.action.laugh.2": [
+    204,
+    140,
+    48,
+    204
+   ],
+   "donnie.action.laugh.3": [
+    244,
+    300,
+    300,
+    324
+   ],
+   "donnie.action.lean-back.1": [
+    928,
+    812,
+    464,
+    812
+   ],
+   "donnie.action.lean-back.2": [
+    700,
+    900,
+    300,
+    700
+   ],
+   "donnie.action.lean-back.3": [
+    620,
+    868,
+    373,
+    1116
+   ],
+   "donnie.action.look-at-his-cards.1": [
+    500,
+    700,
+    400,
+    800
+   ],
+   "donnie.action.look-at-his-cards.2": [
+    792,
+    440,
+    264,
+    704
+   ],
+   "donnie.action.look-at-his-cards.3": [
+    900,
+    600,
+    500,
+    700
+   ],
+   "donnie.action.look-at-the-player.1": [
+    0,
+    184,
+    92,
+    0
+   ],
+   "donnie.action.pull-in-the-pot.1": [
+    276,
+    276,
+    92,
+    276
+   ],
+   "donnie.action.pull-in-the-pot.2": [
+    352,
+    264,
+    88,
+    264
+   ],
+   "donnie.action.pull-in-the-pot.3": [
+    200,
+    200,
+    200,
+    300
+   ],
+   "donnie.action.push-a-bet.1": [
+    1656,
+    1380,
+    828,
+    1656
+   ],
+   "donnie.action.push-a-bet.2": [
+    1344,
+    1344,
+    924,
+    1260
+   ],
+   "donnie.action.push-a-bet.3": [
+    1716,
+    1440,
+    672,
+    1812
+   ],
+   "donnie.action.raise.1": [
+    100,
+    100,
+    200,
+    100
+   ],
+   "donnie.action.raise.2": [
+    184,
+    0,
+    92,
+    184
+   ],
+   "donnie.action.raise.3": [
+    176,
+    88,
+    88,
+    176
+   ],
+   "donnie.action.show-his-cards.1": [
+    600,
+    600,
+    400,
+    500
+   ],
+   "donnie.action.show-his-cards.2": [
+    368,
+    460,
+    184,
+    460
+   ],
+   "donnie.action.show-his-cards.3": [
+    600,
+    600,
+    300,
+    600
+   ],
+   "donnie.action.sip.1": [
+    1316,
+    1036,
+    1008,
+    1008
+   ],
+   "donnie.action.sip.2": [
+    1360,
+    1088,
+    1088,
+    844
+   ],
+   "donnie.action.sip.3": [
+    1064,
+    1816,
+    608,
+    1672
+   ],
+   "donnie.action.top-up-his-money.1": [
+    24,
+    28,
+    24,
+    24
+   ]
+  }
+ },
+ "actions": {
+  "Sal": {
+   "act A11.07": [
+    100,
+    100,
+    0,
+    100
+   ],
+   "act C2.09": [
+    172,
+    0,
+    0,
+    172
+   ],
+   "act D1.58": [
+    116,
+    116,
+    0,
+    116
+   ],
+   "act E2.01": [
+    132,
+    132,
+    132,
+    0
+   ],
+   "ante": [
+    1168,
+    884,
+    624,
+    1168
+   ],
+   "break a roll": [
+    52,
+    52,
+    52,
+    52
+   ],
+   "call": [
+    1064,
+    884,
+    416,
+    1064
+   ],
+   "call for the cards": [
+    936,
+    936,
+    624,
+    936
+   ],
+   "call the ante": [
+    552,
+    408,
+    288,
+    552
+   ],
+   "deal": [
+    6624,
+    5184,
+    3456,
+    6624
+   ],
+   "deal the draw": [
+    4000,
+    3680,
+    2240,
+    4000
+   ],
+   "dealer draws": [
+    1280,
+    1280,
+    880,
+    1280
+   ],
+   "fold": [
+    480,
+    240,
+    288,
+    480
+   ],
+   "gather the cards": [
+    2484,
+    1944,
+    1296,
+    2484
+   ],
+   "good night": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "idle": [
+    75717,
+    61334,
+    44939,
+    72709
+   ],
+   "knock": [
+    80,
+    0,
+    80,
+    80
+   ],
+   "laugh": [
+    1224,
+    640,
+    132,
+    364
+   ],
+   "lean back": [
+    496,
+    1036,
+    676,
+    540
+   ],
+   "lean in": [
+    60,
+    60,
+    0,
+    60
+   ],
+   "look at his cards": [
+    1840,
+    1440,
+    960,
+    1840
+   ],
+   "match the keys": [
+    0,
+    52,
+    0,
+    0
+   ],
+   "nudge": [
+    480,
+    432,
+    240,
+    480
+   ],
+   "offer the keys hand": [
+    0,
+    72,
+    72,
+    0
+   ],
+   "puff his cigar": [
+    5448,
+    6532,
+    4276,
+    5156
+   ],
+   "pull in the pot": [
+    432,
+    432,
+    432,
+    432
+   ],
+   "push a bet": [
+    52,
+    104,
+    156,
+    52
+   ],
+   "push the pot": [
+    2944,
+    2448,
+    1632,
+    2944
+   ],
+   "raise": [
+    504,
+    392,
+    392,
+    504
+   ],
+   "read a hand": [
+    1976,
+    2132,
+    1248,
+    1976
+   ],
+   "show his cards": [
+    864,
+    936,
+    432,
+    864
+   ],
+   "shuffle": [
+    5244,
+    4104,
+    2736,
+    5244
+   ],
+   "sip": [
+    1576,
+    1084,
+    924,
+    2880
+   ],
+   "square the deck": [
+    2760,
+    1756,
+    1052,
+    1744
+   ],
+   "take a fold": [
+    1336,
+    676,
+    624,
+    1336
+   ],
+   "take the keys": [
+    0,
+    72,
+    0,
+    0
+   ],
+   "top up": [
+    48,
+    0,
+    0,
+    48
+   ],
+   "wave it back": [
+    68,
+    240,
+    192,
+    68
+   ]
+  },
+  "Vince": {
+   "ante": [
+    2348,
+    1720,
+    1300,
+    2412
+   ],
+   "ask for cards": [
+    1312,
+    1312,
+    640,
+    1280
+   ],
+   "call": [
+    1912,
+    2400,
+    1176,
+    1896
+   ],
+   "fold": [
+    1124,
+    272,
+    456,
+    1124
+   ],
+   "idle": [
+    105853,
+    87158,
+    62563,
+    102501
+   ],
+   "knock": [
+    212,
+    148,
+    380,
+    212
+   ],
+   "laugh": [
+    112,
+    448,
+    336,
+    112
+   ],
+   "lean back": [
+    1920,
+    1536,
+    481,
+    1536
+   ],
+   "lean in": [
+    0,
+    0,
+    80,
+    0
+   ],
+   "look at his cards": [
+    1840,
+    1440,
+    960,
+    1840
+   ],
+   "match the keys": [
+    0,
+    88,
+    0,
+    0
+   ],
+   "nod": [
+    56,
+    56,
+    56,
+    0
+   ],
+   "pull in the pot": [
+    104,
+    312,
+    312,
+    104
+   ],
+   "push a bet": [
+    440,
+    0,
+    192,
+    440
+   ],
+   "raise": [
+    868,
+    840,
+    112,
+    840
+   ],
+   "shoot his cuffs": [
+    1116,
+    972,
+    684,
+    1296
+   ],
+   "show his cards": [
+    800,
+    1120,
+    480,
+    800
+   ],
+   "sip": [
+    1668,
+    1284,
+    816,
+    1188
+   ],
+   "smooth his jacket": [
+    576,
+    684,
+    468,
+    720
+   ],
+   "top up": [
+    48,
+    24,
+    0,
+    48
+   ]
+  },
+  "Donnie": {
+   "ante": [
+    2072,
+    1540,
+    1076,
+    2092
+   ],
+   "ask for cards": [
+    1848,
+    1672,
+    1112,
+    1832
+   ],
+   "call": [
+    1420,
+    1284,
+    764,
+    1412
+   ],
+   "drum the rail": [
+    3060,
+    2784,
+    1460,
+    2460
+   ],
+   "eat a peanut": [
+    2584,
+    2108,
+    1360,
+    2292
+   ],
+   "fix his hair": [
+    3394,
+    3020,
+    1680,
+    3948
+   ],
+   "fold": [
+    268,
+    92,
+    268,
+    268
+   ],
+   "idle": [
+    88691,
+    72334,
+    52651,
+    84553
+   ],
+   "knock": [
+    1016,
+    288,
+    676,
+    1040
+   ],
+   "laugh": [
+    1016,
+    968,
+    660,
+    1016
+   ],
+   "lean back": [
+    2248,
+    2580,
+    1137,
+    2628
+   ],
+   "lean in": [
+    0,
+    184,
+    92,
+    0
+   ],
+   "look at his cards": [
+    2192,
+    1740,
+    1164,
+    2204
+   ],
+   "match the keys": [
+    0,
+    92,
+    0,
+    0
+   ],
+   "play with his chain": [
+    3256,
+    2128,
+    1672,
+    3572
+   ],
+   "pull in the pot": [
+    828,
+    740,
+    380,
+    840
+   ],
+   "push a bet": [
+    2644,
+    2532,
+    1348,
+    2636
+   ],
+   "raise": [
+    460,
+    188,
+    380,
+    460
+   ],
+   "show his cards": [
+    1568,
+    1660,
+    884,
+    1560
+   ],
+   "sip": [
+    3720,
+    3852,
+    2704,
+    3512
+   ],
+   "top up": [
+    24,
+    28,
+    24,
+    24
+   ]
+  }
+ }
+}

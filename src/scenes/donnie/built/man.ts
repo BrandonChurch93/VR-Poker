@@ -15,6 +15,7 @@ import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfSt
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
+import { makeGuard } from "../../men/tableguard";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
@@ -249,6 +250,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   root.updateMatrixWorld(true);
 
   const poseDrawn = makePoser(bones, pose);
+  // His hand kept out of the table on the steps of a clip whose file has it in it (src/scenes/men/tableguard.ts; B8024 (4)(i)).
+  const guard = makeGuard({ root, bones }, clips);
   // The clips a laugh of his plays: the puppet's laughs and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
   const LAUGH_CLIPS = "donnie.action.laugh.";
   const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `donnie.act.${line}.1`));
@@ -587,6 +590,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     order.push("applyBody");
 
     // 4. Shoulders turn and chest breath on top of the performance.
+    if (guard) guard.mark(drawn);
     yawOnTop(chest, face.shoulders.yaw);
     order.push("shoulders");
     // The breath's rise lifts the arms and the head alike; through a sip it is eased off with the look's turn, so
@@ -594,6 +598,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     const breathM = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * (1 - Math.min(1, off));
     riseOnTop(chest, breathM);
     order.push("breath");
+    // The hand is moved out of the table where the clip's file has it in it, and is not sunk into it by the breath: tableguard.ts.
+    if (guard && guard.apply(drawn, -breathM)) order.push("guard");
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
@@ -646,8 +652,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
                 const heldStartTick = man.stepped ? startTick : startTick - sinceBodyStep(startTick, startFrom, k);
                 yaw = known ? faceOf(walkTick, lookOffAt(sips, d, SIP_RELEASE.Donnie), walkPace).shoulders.yaw : faceOf(heldStartTick, lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
               }
+              if (guard) guard.mark(d);
               yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);
+              if (guard) guard.apply(d, -breathM);
             },
           )
         : null;

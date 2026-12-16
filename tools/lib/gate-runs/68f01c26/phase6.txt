@@ -1,0 +1,15 @@
+PASS  the approved pictures: 15 of 15 files match the manifest and git sees no change
+PASS  eighteen things in `shop.items`: 18 things
+PASS  all eighteen things buyable: 2 of 2 passed: Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip buys all 18 items, decrements bankroll accurately, draws a model for each thing that is the shop's to draw where the table put it, and sur…
+PASS  all eighteen things usable: every event of script/shop_events.json can be raised: 1 of 1 passed: shop.items — all 18 items and 125 script/shop_events.json parity can raise every single one of the 125 events declared in script/shop_events.json (1:1 parity)
+PASS  every answer of the men built as an act: one gag for each event: 1 of 1 passed: the shop's gags there is one gag for each of the 125 events of script/shop_events.json, and it has the event's name
+FAIL  the parts check, unit shop: built with no stand-in left: `node tools/parts.mjs --unit shop --standins <the seat's standins view>` exit 1. Parts, shop: FAIL, 37 of 38 parts pass. Record: out/work/gate/phase6.parts.shop.json standins view: 376311 of 921600 pixels flagged (40.83 in a hundred)
+PASS  the come-back test of kit/13-SHOP.md, section 7: 1 of 1 passed: shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet kit/13-SHOP.md section 7 gauntlet: fires items at every man mid-hand, recovers all protected objects, and finishes the po…
+PASS  the come-back test: every kind of `shop.alwaysComeBack` comes back inside `shop.returnSeconds`: 1 of 1 passed: shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet automatically returns all 5 shop.alwaysComeBack kinds within shop.returnSeconds
+FAIL  the every-tick hand check, core grip "house card": held in the grip "pinch", not in its core grip "house card" (a generic grip: the named fallback, an open item); a finger 5.6 mm deep in the thing (hands.checks.skinDeepMm 4)
+FAIL  the every-tick hand check, core grip "cigar": held in the grip "pinch", not in its core grip "cigar" (a generic grip: the named fallback, an open item)
+PASS  the every-tick hand check, core grip "cigar cutter": held 144 ticks in its core grip; deepest 3.89 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim
+PASS  the working sheet of the card and its eighteen things (export.files.shopSheet): 1 kept: out/shop/VR Poker - The Buy Menu And Its Things 01 - 2400x1792.jpg
+FAIL  the unit's judged views captured (export.files.unitStill, the buy menu shown alone): no tracked file is named "VR Poker - <Unit> Beside Its Picture <NN> - <Resolution>" (export.files.unitStill)
+NOT MEASURED  the unit's judged views judged: a judged view is scored by eye; no tool measures a score
+Phase 6 gate: FAIL, 5 of 14 lines not passed: 4 FAIL, 1 NOT MEASURED.

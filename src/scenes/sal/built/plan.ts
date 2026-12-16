@@ -16,8 +16,10 @@ import {
   HOME_PERFORMANCE,
   playedFor,
   stepTicksOf,
+  tellFor,
   type CigarStepsRow,
   type Now,
+  type TellSlice,
 } from "./played";
 
 export const PLAN_BLEND_STEPS = 9; // man.ts TRANSITION_BLEND_STEPS
@@ -142,6 +144,7 @@ export const planAt = (
       span?: number;
     },
     atTick: number,
+    of: TellSlice,
   ): Now => {
     if (
       b.action === "idle" ||
@@ -160,7 +163,9 @@ export const planAt = (
         },
         k,
         names,
-      ) ?? playedFor(b.action, b.variant, names).name;
+      ) ??
+      tellFor(of, b.action, b.since, names) ??
+      playedFor(b.action, b.variant, names).name;
     if (prevName === null)
       return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
     const clip = clips.get(prevName);
@@ -425,7 +430,7 @@ export const planAt = (
         homing.cutAt <= s.actionSince &&
         homing.cutAt - homing.since >= TRANSITION_BLEND_STEPS * k &&
         walkHomeFrom(
-          beforeNowAt(homing, homing.cutAt - k),
+          beforeNowAt(homing, homing.cutAt - k, s),
           homing.cutAt,
           false,
           CUT_SIP_EASE_STEPS,
@@ -446,7 +451,7 @@ export const planAt = (
           if (!Number.isFinite(nextStart) || !Number.isFinite(safeTick)) break;
           if (
             walkHomeFrom(
-              beforeNowAt(entry, nextStart - k),
+              beforeNowAt(entry, nextStart - k, s),
               nextStart,
               true,
               TRANSITION_BLEND_STEPS,
@@ -507,7 +512,7 @@ export const planAt = (
           const elapsed = Math.floor((curTick - curStart) / k);
           if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= blendSteps)
             break;
-          const prev = beforeNowAt(history[hi]!, curStart - k);
+          const prev = beforeNowAt(history[hi]!, curStart - k, s);
           if (posesMatch(prev, { name: curNow.name, step: 0, as: curNow.as })) {
             // He began this one in the pose the one before left him in: nothing to ease, UNLESS the one
             // before was itself still easing out of the one before it on that step (a sip cut on its
@@ -536,7 +541,7 @@ export const planAt = (
             )
               break;
             if (
-              posesMatch(beforeNowAt(below, history[hi]!.since - k), {
+              posesMatch(beforeNowAt(below, history[hi]!.since - k, s), {
                 name: prev.name,
                 step: 0,
                 as: prev.as,

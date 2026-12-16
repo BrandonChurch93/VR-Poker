@@ -20,6 +20,7 @@ import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
+import { makeGuard } from "../../men/tableguard";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
@@ -261,6 +262,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   root.updateMatrixWorld(true);
 
   const poseDrawn = makePoser(bones, pose);
+  // His hand kept out of the table on the steps of a clip whose file has it in it (src/scenes/men/tableguard.ts; B8024 (4)(i)).
+  const guard = makeGuard({ root, bones }, clips);
 
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
@@ -656,6 +659,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       order.push("applyBody");
       // The shoulders' share of a big look, on the bone that carries both arms and the neck: the reader took it
       // off the head's and the eyes' turns, so without it the eyes stop that much short of their aim.
+      if (guard) guard.mark(drawn);
       yawOnTop(chest, face.shoulders.yaw);
       order.push("shoulders");
     }
@@ -670,6 +674,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     const breathM = BREATH_M * breathPhase * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct;
     riseOnTop(chest, breathM);
     order.push("breath");
+    // The hand is moved out of the table where the clip's file has it in it, and is not sunk into it by the breath: tableguard.ts.
+    if (guard && guard.apply(drawn, -breathM)) order.push("guard");
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
@@ -689,8 +695,10 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
               // and the first step was that much longer than the way's even step. The turn is the look's as it
               // stood before the action's first step (the lead's B1586 (1); `yawBefore` below), not this
               // drawing's: a look that eases while the hand goes in moved the way's start with it.
+              if (guard) guard.mark(d);
               if (face) yawOnTop(chest, yawBefore ? yawBefore(d) : face.shoulders.yaw);
               riseOnTop(chest, breathM);
+              if (guard) guard.apply(d, -breathM);
             },
           )
         : null;

@@ -1,0 +1,286 @@
+{
+ "what": "kit/09-QA-GAUNTLET.md, row 14, in the WebXR emulator (iwer, Meta Quest 3 profile) on the game's own page: Sit down, the seat, a whole hand by emulated tracked hands and again by emulated controllers. The emulator is not a headset: what a real Quest 3 does is UNKNOWN.",
+ "label": "MEASURED on this machine by tools/emulator/seat.mjs",
+ "when": "Dec 15, 2026, 10:49 AM MT",
+ "commit": "337004f2b",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "browser": {
+  "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "version": "Google Chrome for Testing 159.0.8154.6"
+ },
+ "seed": 1987,
+ "lines": [
+  {
+   "state": "PASS",
+   "name": "\"Sit down\" starts an immersive session (tracked-hand input)",
+   "words": "a real click on \"Sit down\"; the page asked for \"immersive-vr\" (local-floor) and presents it; the page shows \"seated\""
+  },
+  {
+   "state": "PASS",
+   "name": "the table sits `seat.eyeAboveTableM` below the eyes (tracked-hand input)",
+   "words": "the felt is 0.46000 m below the emulated eyes (set 1.55 m up, turned 30 degrees); seat.eyeAboveTableM is 0.46; off by 0.0000 mm"
+  },
+  {
+   "state": "PASS",
+   "name": "\"Sit down\" starts an immersive session (controllers)",
+   "words": "a real click on \"Sit down\"; the page asked for \"immersive-vr\" (local-floor) and presents it; the page shows \"seated\""
+  },
+  {
+   "state": "PASS",
+   "name": "the table sits `seat.eyeAboveTableM` below the eyes (controllers)",
+   "words": "the felt is 0.46000 m below the emulated eyes (set 1.55 m up, turned 30 degrees); seat.eyeAboveTableM is 0.46; off by 0.0000 mm"
+  }
+ ],
+ "last": "Emulator seat: PASS, 4 lines (an emulator, not a headset).",
+ "sessions": [
+  {
+   "input": "hand",
+   "seed": 1987,
+   "stills": [
+    "out/work/emulator-seat/seat.hand.seated.jpg"
+   ],
+   "firstFramePumps": 1,
+   "profile": "Meta Quest 3",
+   "what": "the WebXR emulator (iwer), not a headset",
+   "before": {
+    "on": false,
+    "page": "first",
+    "tick": 1865
+   },
+   "asked": {
+    "mode": "immersive-vr",
+    "requiredFeatures": [
+     "local-floor"
+    ],
+    "optionalFeatures": [
+     "hand-tracking"
+    ],
+    "given": true,
+    "visibility": "visible",
+    "blend": "opaque"
+   },
+   "state": {
+    "on": true,
+    "presenting": true,
+    "seated": 1,
+    "seat": {
+     "p": [
+      -0.049999986795389084,
+      0.3499999523162842,
+      -1.0794228795093335
+     ],
+     "q": [
+      0,
+      0.25881904061374555,
+      0,
+      0.965925827491832
+     ]
+    },
+    "head": {
+     "p": [
+      5.1619135632563484e-9,
+      1.2000000476837158,
+      0.8999999761581421
+     ],
+     "q": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "hands": {
+     "left": "lost",
+     "right": "lost"
+    }
+   },
+   "page": "seated",
+   "headSet": {
+    "p": [
+     0.4,
+     1.55,
+     -0.3
+    ],
+    "q": [
+     0,
+     0.25881904510252074,
+     0,
+     0.9659258262890683
+    ]
+   },
+   "eyesAboveFeltM": 0.46000004768371583,
+   "eyeAboveTableM": 0.46,
+   "handsAfter40": {
+    "left": "tracked",
+    "right": "tracked"
+   },
+   "played": {
+    "from": 1865,
+    "to": 1905,
+    "frames": 40,
+    "happenings": [],
+    "read": [],
+    "lostTicks": 0,
+    "maxWristErrorM": 0,
+    "maxHeadErrorM": 5.356133208458254e-8,
+    "kinds": {
+     "tracked": 80
+    },
+    "stopped": ""
+   },
+   "handPlayed": false,
+   "errors": [],
+   "console": []
+  },
+  {
+   "input": "controller",
+   "seed": 1987,
+   "stills": [
+    "out/work/emulator-seat/seat.controller.seated.jpg"
+   ],
+   "firstFramePumps": 1,
+   "profile": "Meta Quest 3",
+   "what": "the WebXR emulator (iwer), not a headset",
+   "before": {
+    "on": false,
+    "page": "first",
+    "tick": 1865
+   },
+   "asked": {
+    "mode": "immersive-vr",
+    "requiredFeatures": [
+     "local-floor"
+    ],
+    "optionalFeatures": [
+     "hand-tracking"
+    ],
+    "given": true,
+    "visibility": "visible",
+    "blend": "opaque"
+   },
+   "state": {
+    "on": true,
+    "presenting": true,
+    "seated": 1,
+    "seat": {
+     "p": [
+      -0.049999986795389084,
+      0.3499999523162842,
+      -1.0794228795093335
+     ],
+     "q": [
+      0,
+      0.25881904061374555,
+      0,
+      0.965925827491832
+     ]
+    },
+    "head": {
+     "p": [
+      5.1619135632563484e-9,
+      1.2000000476837158,
+      0.8999999761581421
+     ],
+     "q": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "hands": {
+     "left": "lost",
+     "right": "lost"
+    }
+   },
+   "page": "seated",
+   "headSet": {
+    "p": [
+     0.4,
+     1.55,
+     -0.3
+    ],
+    "q": [
+     0,
+     0.25881904510252074,
+     0,
+     0.9659258262890683
+    ]
+   },
+   "eyesAboveFeltM": 0.46000004768371583,
+   "eyeAboveTableM": 0.46,
+   "calibration": {
+    "left": {
+     "gripFromSetPose": {
+      "p": [
+       -0.003979802131652832,
+       -0.01585787534713745,
+       0.049641883373260476
+      ],
+      "q": [
+       0.3819696001449764,
+       0.05640149850190611,
+       -0.023362250951463992,
+       0.922156332062144
+      ]
+     },
+     "checkGripErrorM": 2.811545473147e-8,
+     "checkGripTurnRad": 0,
+     "triggerSet": 0.5,
+     "triggerRead": 0.5,
+     "squeezeSet": 0.25,
+     "squeezeRead": 0.25
+    },
+    "right": {
+     "gripFromSetPose": {
+      "p": [
+       0.00397983193397522,
+       -0.01585787534713745,
+       0.0496418237686157
+      ],
+      "q": [
+       0.38196962551886,
+       -0.05640150157329469,
+       0.023362250680609223,
+       0.9221563213709464
+      ]
+     },
+     "checkGripErrorM": 2.9108799596610586e-8,
+     "checkGripTurnRad": 0.00012002296959772871,
+     "triggerSet": 0.5,
+     "triggerRead": 0.5,
+     "squeezeSet": 0.25,
+     "squeezeRead": 0.25
+    }
+   },
+   "handsAfter40": {
+    "left": "controller",
+    "right": "controller"
+   },
+   "played": {
+    "from": 1878,
+    "to": 1918,
+    "frames": 40,
+    "happenings": [],
+    "read": [],
+    "lostTicks": 0,
+    "maxWristErrorM": 1.0000000005838672e-7,
+    "maxHeadErrorM": 5.356133208458254e-8,
+    "kinds": {
+     "controller": 80
+    },
+    "stopped": ""
+   },
+   "handPlayed": false,
+   "errors": [],
+   "console": []
+  }
+ ]
+}

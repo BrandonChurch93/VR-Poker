@@ -1,0 +1,56 @@
+PASS  the approved pictures: 15 of 15 files match the manifest and git sees no change
+PASS  the build: `npm run -s build` exit 0. - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+NOT MEASURED  tests: every test of the repo: not run: --no-tests was given (the whole run takes hours on a machine that draws in software)
+PASS  tests: the typecheck: `npx tsc --noEmit` exit 0. 
+PASS  `determinism`: the whole hand (preset hand.whole), the same hash every time: 6 of 6 checks, the same every time; 6840 ticks, 112,307,356 characters, sha256 7e79926e05d2b1522b41cd34c6b2ed3d9206ce7f38c9abf733f39014c0603626 and 7e79926e05d2b1522b41cd34c6b2ed3d9206ce7f38c9abf733f39014c0603626
+PASS  `hostcheck --strict`: the shipped site fits `budgets.site`, the headset permission, the sound that ships: run with --strict (public/audio/manifest.json is in the tree); pass, a clean build, commit c0d9bd55+changes; 14 lines.
+FAIL  the parts check: every part built, no stand-in path left: tools/parts.mjs exit 1; 60 of 1838 parts pass; 83 stand-in flags left in src; units still waiting on merges/built state: sal (0/398), vince (0/263), donnie (0/274), room (16/17), table (28/30), hands (12/27), shop (0/38), code (4/7), sound (0/784)
+FAIL  the parts check: no flagged pixel in the standins view from the seat: 366387 of 921600 pixels flagged (39.76 in a hundred)
+NOT MEASURED  the every-tick hand check, core grip "card fan": its core grip is the one the hand takes, but the hands' bench holds the bench's stand-in disc for a fan, so hands.checks are not measured on the thing itself (on the stand-in: a finger 11.1 mm deep in the thing (hands.checks.skinDeepMm 4); the grip came in over 13 ticks (hands.checks.blendInSeconds…
+FAIL  the every-tick hand check, core grip "single card": held in the grip "pinch", not in its core grip "single card" (a generic grip: the named fallback, an open item); a finger 9.8 mm deep in the thing (hands.checks.skinDeepMm 4); the grip came in over 13 ticks (hands.checks.blendInSeconds 0.12 is 7 ticks)
+FAIL  the every-tick hand check, core grip "banded stack": held in the grip "pinch", not in its core grip "banded stack" (a generic grip: the named fallback, an open item)
+NOT MEASURED  the every-tick hand check, core grip "roll": its core grip is the one the hand takes, but the hands' bench holds 40 x 60.0 mm, not the table's 66 x 54.0 mm, so hands.checks are not measured on the thing itself
+NOT MEASURED  the every-tick hand check, core grip "whiskey glass": its core grip is the one the hand takes, but the hands' bench holds 70 x 90.0 mm, not the table's 78 x 85.0 mm, so hands.checks are not measured on the thing itself
+NOT MEASURED  the every-tick hand check, core grip "whiskey bottle": its core grip is the one the hand takes, but the hands' bench holds 40 x 40.0 mm, not the table's 92 x 280.0 mm, so hands.checks are not measured on the thing itself (on the stand-in: the thumb 23.5 mm from its seat (hands.checks.thumbSeatMm 8))
+NOT MEASURED  the every-tick hand check, core grip "beer bottle": its core grip is the one the hand takes, but the hands' bench holds 40 x 40.0 mm, not the table's 60 x 230.0 mm, so hands.checks are not measured on the thing itself (on the stand-in: the thumb 23.5 mm from its seat (hands.checks.thumbSeatMm 8))
+FAIL  the every-tick hand check, core grip "bottle opener": held in the grip "fist", not in its core grip "bottle opener" (a generic grip: the named fallback, an open item)
+FAIL  the every-tick hand check, core grip "lighter": held in the grip "fist", not in its core grip "lighter" (a generic grip: the named fallback, an open item)
+FAIL  the every-tick hand check, core grip "peanut": held in the grip "pinch", not in its core grip "peanut" (a generic grip: the named fallback, an open item)
+FAIL  the every-tick hand check, core grip "dice": held in the grip "pinch", not in its core grip "dice" (a generic grip: the named fallback, an open item)
+FAIL  the every-tick hand check, core grip "car keys": held in the grip "fist", not in its core grip "car keys" (a generic grip: the named fallback, an open item)
+NOT MEASURED  the every-tick hand check, core grip "lamp chain": the hands' bench has no thing for the grip "lamp chain" to hold
+FAIL  the every-tick hand check, core grip "ranking card": held in the grip "pinch", not in its core grip "ranking card" (a generic grip: the named fallback, an open item); a finger 10.0 mm deep in the thing (hands.checks.skinDeepMm 4); the grip came in over 13 ticks (hands.checks.blendInSeconds 0.12 is 7 ticks)
+FAIL  the every-tick hand check, core grip "house card": held in the grip "pinch", not in its core grip "house card" (a generic grip: the named fallback, an open item); a finger 12.9 mm deep in the thing (hands.checks.skinDeepMm 4); the grip came in over 13 ticks (hands.checks.blendInSeconds 0.12 is 7 ticks)
+FAIL  the every-tick hand check, core grip "cigar": held in the grip "pinch", not in its core grip "cigar" (a generic grip: the named fallback, an open item)
+FAIL  the every-tick hand check, core grip "cigar cutter": held in the grip "pinch", not in its core grip "cigar cutter" (a generic grip: the named fallback, an open item)
+PASS  the scripted whole night plays to its end in `capture`, 3 seeds: no stuck turn, no line twice against the rules of the script, exactly 52 cards throughout: seed 1987: ended (left) after 23 hands, 113921 ticks, 52 cards on 113921 ticks, 653 lines and none twice; seed 1988: ended (left) after 16 hands, 87740 ticks, 52 cards on 87740 ticks, 501 lines and none twice; seed 1989: ended (left) after 17 hands, 96944 ticks, 52 cards on 96944 ticks, 547 lines and none twice
+PASS  the scripted whole night plays to its end in `autopilot`, 3 seeds: no stuck turn, no line twice against the rules of the script, exactly 52 cards throughout: seed 1987: ended (left) after 23 hands, 113921 ticks, 52 cards on 113921 ticks, 653 lines and none twice; seed 1988: ended (left) after 16 hands, 87740 ticks, 52 cards on 87740 ticks, 501 lines and none twice; seed 1989: ended (left) after 17 hands, 96944 ticks, 52 cards on 96944 ticks, 547 lines and none twice
+FAIL  freeze logged: Phase 7 freeze is not logged under "Phases" (row | 7 |) or "Status" in kit/PROGRESS.md yet
+NOT MEASURED  the game opens from the deployed address signed out: `node tools/signedout.mjs` exit 2: the host's bot check stopped this machine's headless browser (HTTP 403, page title "Just a moment..."). What a visitor is served is not measured from this machine
+PASS  one visitor pass in the headset emulator: a hand played to its end (an emulator, not a headset): emulator, not a headset (Meta Quest 3). node tools/emulator/hands-play.mjs exit 0; 6 of 6 hands reached their end by emulated tracked hands (seed 2 at tick 5058, seed 4 at tick 4763, seed 5 at tick 6220, seed 7 at tick 7681, seed 3 at tick 8147, seed 8 at tick 4409); commit c0d9bd55+changes.
+NOT MEASURED  one visitor pass in a desktop browser with mouse hands: this gate knows no tool of the repo that plays a whole visitor pass with mouse hands at the live address and records it
+NOT MEASURED  the game in a real headset: nobody in the build has a headset; an emulator is not a headset (UNKNOWN)
+FAIL  `FILMING.md` is written: it holds what kit/01-BRIEF.md asks: FILMING.md is not finished: it holds a place kept for a figure (@@...@@)
+PASS  `FILMING.md` exists and every event it names plays from an address: 35 of 35 addresses of FILMING.md play: each read by the page's own reader and started by the game's own start, stepped by ticks with no browser (tools/lib/gate-plays.ts); among them a line, a gag, a hand of chosen cards, a thing bought and a thing used
+PASS  `README.md` lists every review parameter with one example: all 9 review parameters have an example: tier, seed, preset, cards, line, gag, captions, stats, view
+FAIL  Review stop 3: a preview video of one whole hand (export.files.previewWholeHand): no tracked file is named "VR Poker - Preview <NN> - One Whole Hand - <Resolution>" (export.files.previewWholeHand)
+FAIL  Review stop 3: one still of sal beside its approved picture (export.files.unitStill): no tracked file is named "VR Poker - Sal Beside Its Picture <NN> - <Resolution>" (export.files.unitStill)
+FAIL  Review stop 3: one still of room beside its approved picture (export.files.unitStill): no tracked file is named "VR Poker - The Room Beside Its Picture <NN> - <Resolution>" (export.files.unitStill)
+FAIL  Review stop 3: one still of table beside its approved picture (export.files.unitStill): no tracked file is named "VR Poker - The Table Beside Its Picture <NN> - <Resolution>" (export.files.unitStill)
+FAIL  Review stop 3: one still of hands beside its approved picture (export.files.unitStill): no tracked file is named "VR Poker - The Hands Beside Its Picture <NN> - <Resolution>" (export.files.unitStill)
+FAIL  Review stop 3: one still of vince beside its approved picture (export.files.unitStill): no tracked file is named "VR Poker - Vince Beside Its Picture <NN> - <Resolution>" (export.files.unitStill)
+FAIL  Review stop 3: one still of donnie beside its approved picture (export.files.unitStill): no tracked file is named "VR Poker - Donnie Beside Its Picture <NN> - <Resolution>" (export.files.unitStill)
+FAIL  Review stop 3: one still of shop, shown alone (export.files.unitStill): no tracked file is named "VR Poker - <Unit> Beside Its Picture <NN> - <Resolution>" (export.files.unitStill)
+FAIL  each unit's final number and state from the frozen build: "Final scores" in kit/PROGRESS.md has no number and state (clear, parked or Accepted by Brandon) for sal, room, table, hands, vince, donnie, shop (the section says "none")
+FAIL  gauntlet evidence: a result for every row of kit/09-QA-GAUNTLET.md: "QA results" in kit/PROGRESS.md holds nothing (it says "none"): 0 of 22 rows of kit/09-QA-GAUNTLET.md have evidence
+FAIL  `parts/PARTS.json`: every part `built` or `fallback`: 1778 of 1838 parts are neither built nor fallback: sal.material.clay, sal.material.cloth, sal.material.hair, sal.material.eyes, sal.light.lamp-light, sal.light.neon-light…
+FAIL  files delivered with measured sizes: no preview of a whole hand and no unit still is tracked, so nothing is delivered to measure
+PASS  the repo: no file over `repo.maxFileMb`: 21453 tracked files, none over 50 MB
+FAIL  `README.md` finished: the live address, how to run and capture, the credits, what is MEASURED and what is UNKNOWN on a real headset: README.md is not finished: it holds a place kept for a figure (@@...@@)
+NOT MEASURED  a hand played at the live address, signed out: the signed-out check above opens the address and waits for the game to say it is ready; nobody played a hand there in this run
+NOT MEASURED  Review stop 3 approved by Brandon: Brandon's own review: no tool measures it
+Phase 8 gate: FAIL, 40 of 51 lines not passed: 28 FAIL, 12 NOT MEASURED.
+
+real	6m20.442s
+user	4m45.675s
+sys	0m21.265s

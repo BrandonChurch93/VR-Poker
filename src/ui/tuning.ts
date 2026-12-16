@@ -85,7 +85,7 @@ export const ui = {
   page: {
     /** At or under this width, or on a touch-only device, the page shows the picture and one sentence. */
     phoneMaxWidthPx: 820,
-    /** A touch-only browser whose name holds one of these is a headset's, not a phone's or a tablet's. */
+    /** A browser whose name holds one of these is a headset's, not a phone's or a tablet's, at any width (B8044 (7)). */
     headsetBrowsers: ["OculusBrowser", "Quest"],
   },
 } as const;
