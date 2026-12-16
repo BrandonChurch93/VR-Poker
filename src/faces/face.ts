@@ -174,6 +174,8 @@ export const faceAt = (input: FaceInput): Face => {
   let blink = 0;
   if (stepped) for (let t = tick; t < tick + per; t++) blink = Math.max(blink, blinkAt(world, man, t, c, input.seat, laughSince));
   else blink = blinkAt(world, man, tick, c, input.seat, laughSince);
+  // B8084: a stare the men's line acts hold outside a row: no blink of his shows.
+  if (input.body?.lids === "open") blink = 0;
 
   const lineLook = line.file !== null && line.ease < 1 && line.frame >= 0 && lookMarkedAt(line.file, Math.round(line.frame));
   const eyeLook: Record<string, number> = {};
