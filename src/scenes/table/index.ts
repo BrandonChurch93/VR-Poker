@@ -41,7 +41,7 @@ import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { endTopUpWaysWithAction } from "./topupways";
-import { endRollWaysWithHand } from "./rollways";
+import { endRollWaysWithHand, holdRollWaysWhileQueued } from "./rollways";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -417,6 +417,7 @@ export const system: System = {
     // The stacks of a top up lie by the end of the action he brings them with (topupways.ts).
     endTopUpWaysWithAction(things.list, safeTick);
     // A roll the dealer breaks is in the world until his hand lets it go (rollways.ts; B8694).
+    holdRollWaysWhileQueued(things.list, safeTick);
     endRollWaysWithHand(things.list, safeTick);
 
     // 2. The hands.

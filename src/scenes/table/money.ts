@@ -273,7 +273,10 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
   const by = seat === "You" && breaker !== "You" ? (breaker as ManName) : null;
   const rollBy = inHisHand ? null : by;
   startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(rollBy ? { delayTicks: rollInWaitTicks(clock), by: { seat: rollBy, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
-  return bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
+  const change = bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
+  // Which break each piece is of (handsteps.ts, breakOf: one "break a roll" of his is one roll's; B8788).
+  if (by) for (const t of [roll, ...change]) t.data.brokeAt = tick;
+  return change;
 };
 
 /**

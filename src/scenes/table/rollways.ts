@@ -46,3 +46,28 @@ export const endRollWaysWithHand = (list: readonly Thing[], tick: number): void 
     }
   }
 };
+
+/**
+ * WHILE A BROKEN ROLL WAITS FOR HIS "break a roll" (handsteps.ts, stampMen: `mvQueued`, this tick; the lead's B8788)
+ * the world's ways of its pieces do not begin: the roll lies where it lay, the stacks of its change are in his hand.
+ * A way that has not begun begins a tick later, so the pieces keep the ticks they leave apart. One that began in the
+ * ticks before the wait was known (the first stack of the change leaves a tick after the break; `waitTicks` is 4)
+ * is put back where it came from, in his hand, to begin again: MEASURED nowhere drawn, it is not out until his
+ * hand brings it (onmove.ts, `notOutYet`). On the tick the stamp is written no way is held: the roll's is then set
+ * by his hand (above), the others begin as they would have.
+ */
+export const holdRollWaysWhileQueued = (list: readonly Thing[], tick: number): void => {
+  for (const t of list) {
+    const d = t?.data;
+    if (!d || d.path !== true || d.mvQueued !== tick || (d.mvKind !== "roll_in" && d.mvKind !== "change_out")) continue;
+    if (Number(d.pathT0) > tick) {
+      d.pathT0 = Number(d.pathT0) + 1;
+      continue;
+    }
+    if (d.mvKind !== "change_out" || d.mvFromHand !== true) continue;
+    t.p = [Number(d.fromX), Number(d.fromY), Number(d.fromZ)];
+    t.v = [0, 0, 0];
+    t.where = "man";
+    d.pathT0 = tick + 2;
+  }
+};
