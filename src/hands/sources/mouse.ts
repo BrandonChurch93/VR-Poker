@@ -16,7 +16,7 @@ import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, q
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { BODY, BOUND, STROKE_BACK } from "../reach";
-import { jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
+import { HAND, handPoints, jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
 import { handsTuning as T } from "../tuning";
 
@@ -261,6 +261,17 @@ export const PULL = { pointM: 0.05, upRad: (60 * Math.PI) / 180, pastM: 0.015 };
  * point (peanut.ts) and the hands' close window gives it (system.ts, the bowl's opening). A press outside that, on
  * the rim or the wall, takes the bowl as before. `waitS`: the closed hand stays in the bowl this long for the peanut.
  */
+/**
+ * A PRICE PRESSED ON THE CARD THE OTHER HAND HOLDS (the lead's B8224, Dec 15, 2026: "ensure the visitor can read and
+ * pick a price while holding it"; before this no press of the mouse reached the print: MEASURED, the free hand hovered
+ * 0.15 m under the held card and its press went to the felt). The card held and turned to him (F), the hands switched
+ * (Tab) and the button let go, the first hand keeps the card where it is; a press whose ray meets the print then sends
+ * the free hand's index fingertip to that point of it: `offM` off the face first, `inM` past it (the shop's reader,
+ * src/shop/touch.ts, counts a tap by the fingertip's own way and speed, so the mouse presses nothing itself), held
+ * `holdS`, and off again. The pose is the shop's own tapPose (src/shop/cardhands.ts), made here so that the hands'
+ * sources import no shop file.
+ */
+export const TAP = { offM: 0.05, inM: 0.002, toS: 0.3, pressS: 0.14, holdS: 0.1, backS: 0.25 };
 export const NUT = { inM: 0.045, overM: 0.07, inRimM: 0.005, downRad: (65 * Math.PI) / 180, waitS: 0.15 };
 
 export const HOVER: { onArm: boolean } = {
@@ -1029,6 +1040,43 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: { ...over, ...pinched }, ticks: ticks(0.2), then: "carry" as Mode },
     ]);
   };
+  // ---- a price on the card the other hand holds (the lead's B8224) ----
+  /** Where the pointer's ray meets the print of the card the OTHER hand holds latched, and the print's own way out; null when it does not. */
+  const facePointed = (world: Readonly<World>, side: HandSide): { point: Vec3; normal: Vec3 } | null => {
+    const face = port.pressFace?.(world);
+    const o = s[other(side)];
+    if (!face || face.heldBy !== other(side) || o.mode !== "latched" || o.holds === null || s[side].holds !== null) return null;
+    const d = ray();
+    const normal = rot(face.q, [0, 1, 0]);
+    const toward = dot(d, normal);
+    if (toward > -1e-6) return null; // the eyes are behind the print
+    const t = dot(sub(face.p, headAt), normal) / toward;
+    if (!(t > 0)) return null;
+    const point = add(headAt, scale(d, t));
+    const local = rot(qConj(face.q), sub(point, face.p));
+    return Math.abs(local[0]) <= face.half[0] && Math.abs(local[2]) <= face.half[1] ? { point, normal } : null;
+  };
+  /** The wrist that has the index fingertip `off` metres off a point of the print: the finger comes from the hand's own side and from below. */
+  const tapPose = (side: HandSide, point: Vec3, normal: Vec3, off: number): HandPose => {
+    const fingers = norm(add(scale(normal, -1), [side === "right" ? -0.45 : 0.45, 0.3, 0]));
+    const across = cross(normal, fingers);
+    const palm = norm(cross(fingers, side === "right" ? across : scale(across, -1)));
+    const q = qFacing(fingers, palm[1] > 0 ? scale(palm, -1) : palm);
+    const tip = handPoints(side, { p: [0, 0, 0], q }, 0, CURLS.point).tips[1];
+    return { p: sub(add(point, scale(normal, HAND.tipRadius + off)), tip), q, pinch: 0, curl: CURLS.point };
+  };
+  /** One tap of the print: the fingertip before the spot, onto it, held, off it; nothing is held. */
+  const tap = (side: HandSide, spot: { point: Vec3; normal: Vec3 }) => {
+    const h = s[side];
+    const off = tapPose(side, spot.point, spot.normal, TAP.offM);
+    h.mode = "reach";
+    play(h, [
+      { to: off, ticks: Math.max(ticks(TAP.toS), reachTicks(h.p, off.p)), lift: 0.02 },
+      { to: tapPose(side, spot.point, spot.normal, -TAP.inM), ticks: ticks(TAP.pressS) },
+      { ticks: ticks(TAP.holdS) },
+      { to: off, ticks: ticks(TAP.backS), then: "free" as Mode },
+    ]);
+  };
   /** The wrist that puts the pinch on a hanging handle: the hand comes up to it from below, its fingers up and ahead. */
   const pullPose = (side: HandSide, one: Pull, downM = 0): HandPose => {
     const S = shoulderNow(side, c);
@@ -1559,6 +1607,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (h.mode === "watch" || h.mode === "press" || (h.line.length > 0 && !comingAway)) return;
       if (h.holds !== null) {
         h.mode = "carry"; // a latched hand follows the mouse again
+        return;
+      }
+      // a press on the print of the card his other hand holds is a fingertip on that spot (B8224), not a take
+      const spot = facePointed(world, side);
+      if (spot) {
+        tap(side, spot);
         return;
       }
       const shape = pointed(world, side);
