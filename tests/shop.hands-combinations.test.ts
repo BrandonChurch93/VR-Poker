@@ -1,0 +1,453 @@
+// TWO THINGS, ONE RULE, BY LED HANDS (the lead's B9584, Dec 16, 2026, 7:20 PM MT: "Take 1, then 2, 3, 4 on led input as
+// individual fixture rows, separate new file tests/shop.hands-combinations.test.ts"; "Only these tests, no changes to
+// src").
+//
+// What the rows of tests/shop.by-hands.test.ts hold: each bought thing worked by itself. What these hold: what one
+// thing does to what another left, and the flame held to a man by itself, each by the hands alone:
+//   1. the clippers cut a man's hair, then the tonic shaken on him grows it back (kit/13-SHOP.md, section 5, tonic:
+//      "Cut hair grows back"; "On hair that was not cut nothing grows; the man still answers");
+//   2. the extinguisher's blast puts out the burning flare and the lit lighter (section 5, extinguisher: "A white
+//      blast that puts out the flare, the lighter");
+//   3. the lit lighter's flame held to a man (script use.lighter.flame.<man>), each of the three;
+//   4. the hairspray sprayed through the lighter's flame with a man in its stream (section 5, hairspray: "spray it
+//      through the lighter's flame"), each of the three.
+//
+// What a row plays. The night is night.later, seed 1987, as in tests/shop.by-hands.test.ts. The player's hands are
+// the hands' own scripted source (src/hands/sources/scripted.ts: take, drop, rest) with a wrist led through the room
+// by this file, tick by tick, and the index finger closed and opened by it. Nothing here presses `shop.use:` or
+// `shop.hands:`, no gag is played and the shop's engine is never called. The one press a row makes is the card's
+// own `shop.buy:<item>`, paid out of the player's own pile by the dealer's hand, so that the thing is on the felt.
+//
+// EACH ROW HAS ITS OTHER ARM: the same night with the one act left out (the clippers never switched on, the pin
+// pulled and the handle not squeezed, the lighter not lit), and what the game says then. A row that passed with the
+// act left out would hold nothing.
+//
+// The fixture is a copy of that file's `nightByHands` and `play` (they are not exported, and that file has another
+// owner), with three things added: a lead for each hand at once, a press at any tick, and a led place that is read
+// anew on every tick from the man's head as drawn (his head turns with his look).
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { HandSide, Inputs, InputSource, Vec3, World } from "../src/core/world";
+import { qAxis, qMul, rot } from "../src/hands/math";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { FLAME_REACH_M, HEAD_REACH_M } from "../src/shop/hears";
+import { aimedTurn } from "./shop.spray-aim";
+
+type Man = "Sal" | "Vince" | "Donnie";
+const MEN: readonly Man[] = ["Sal", "Donnie", "Vince"];
+const key = (man: Man) => man.toLowerCase();
+
+/**
+ * A wrist led to a place and back. `work`: while it stays there the index finger closes and opens twice and the hand
+ * then turns over for the last third; `once`: it closes once. `toNow`: the place, read anew on every tick. `aim`:
+ * from half the way there until the hand turns over, the wrist is turned so that the held thing's nozzle points at
+ * the middle of this man's head as drawn (tests/shop.spray-aim.ts).
+ */
+interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; toNow?: (w: Readonly<World>) => Vec3; work: boolean; once?: boolean; aim?: Man }
+
+const nightByHands = () => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  let n = 0;
+  const leads: Partial<Record<HandSide, Lead>> = {};
+  const queued: string[] = [];
+  const source = {
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w_: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w_);
+      while (queued.length > 0) inputs.presses.push(queued.shift()!);
+      for (const side of ["left", "right"] as const) {
+        const lead = leads[side];
+        if (!lead || n < lead.from || n >= lead.from + 2 * lead.ticks + lead.hold) continue;
+        const k = n - lead.from;
+        const u = k < lead.ticks ? (k + 1) / lead.ticks : k < lead.ticks + lead.hold ? 1 : 1 - (k - lead.ticks - lead.hold + 1) / lead.ticks;
+        const hand = inputs.hands[side];
+        const p = hand.wrist.p;
+        let q = hand.wrist.q;
+        const staying = k >= lead.ticks && k < lead.ticks + lead.hold;
+        if (lead.work && staying) {
+          const h = (k - lead.ticks) / lead.hold;
+          // The index finger open, closed, open, closed in the first two thirds; the hand turned over in the last third.
+          if (lead.once) hand.pinch = h >= 1 / 6 && h < 1 / 3 ? 1 : 0;
+          else if (h < 2 / 3) hand.pinch = Math.floor(h * 6) % 2 === 1 ? 1 : 0;
+          else q = qMul(q, qAxis(rot(q, [0, 0, -1]), (2 * Math.PI) / 3));
+        }
+        const to = lead.toNow ? lead.toNow(w_) : lead.to;
+        const turnedOver = lead.work && !lead.once && k >= lead.ticks + (lead.hold * 2) / 3 && staying;
+        if (lead.aim && u >= 0.5 && !turnedOver) q = aimedTurn(w_, side, to, lead.aim) ?? q;
+        hand.wrist = { p: [p[0] + (to[0] - p[0]) * u, p[1] + (to[1] - p[1]) * u, p[2] + (to[2] - p[2]) * u], q };
+      }
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource;
+  night.setSource(source);
+  return {
+    night,
+    world,
+    hands,
+    /** A press of the card, given on the next tick. */
+    press: (p: string) => void queued.push(p),
+    /** A wrist led to a place and back, the fingers left as the source has them. */
+    leadTo: (side: HandSide, to: Vec3, ticks: number, hold: number, toNow?: (w: Readonly<World>) => Vec3) => (leads[side] = { side, from: n, ticks, hold, to, toNow, work: false }),
+    /** The hand that holds a thing is led to the place and works the thing there: the index finger closed twice, the hand turned over. */
+    leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number, aim?: Man, toNow?: (w: Readonly<World>) => Vec3) => (leads[side] = { side, from: n, ticks, hold, to, toNow, work: true, aim }),
+    /** The hand that holds a thing closes its index finger on the thing ONCE at the place. */
+    leadAndWorkOnce: (side: HandSide, to: Vec3, ticks: number, hold: number) => (leads[side] = { side, from: n, ticks, hold, to, work: true, once: true }),
+  };
+};
+type Night = ReturnType<typeof nightByHands>;
+
+/** An event of a hand or a thing on a man, or of a thing's use: what the men answer. */
+const onAMan = (e: string) => e.startsWith("hands.") || e.startsWith("use.");
+
+/** Plays `ticks` ticks: every event the shop raised in them with its tick, and how many ticks each hand was held back by the hands. */
+const play = (n: Night, ticks: number) => {
+  const { night, world } = n;
+  let seen = night.set.shop.dispatchedEvents().length;
+  const heard: string[] = [];
+  const when: string[] = [];
+  const pressed: string[] = [];
+  let heldBack = 0;
+  for (let i = 0; i < ticks; i++) {
+    night.engine.step(1);
+    const all = night.set.shop.dispatchedEvents();
+    for (; seen < all.length; seen++) {
+      heard.push(all[seen]!.event);
+      when.push(`${all[seen]!.event} on tick ${world.tick}`);
+    }
+    const more = (world.hands as unknown as { more?: Record<HandSide, { blocked?: boolean }> }).more;
+    if (more?.left?.blocked || more?.right?.blocked) heldBack++;
+    // NO USE BY A PRESS: a row's use is heard of the hands alone.
+    for (const p of world.hands.presses) if (p.startsWith("shop.use:") || p.startsWith("shop.hands:")) pressed.push(`${p} on tick ${world.tick}`);
+  }
+  expect(pressed, "a use was pressed: these rows play no press of a use").toEqual([]);
+  return { heard, when, heldBack };
+};
+
+/** What the shop heard of the player's hands from this tick on, as "<by> <what> on tick <tick>". */
+const byHandsSince = (n: Night, tick: number): string[] => n.night.set.shop.heardByHands().filter((h) => h.tick >= tick).map((h) => `${h.by} ${h.what} on tick ${h.tick}`);
+
+/** Buys the thing by the card's own press and waits until it lies still on the felt; its id in world.things. */
+const bought = (n: Night, item: string): string => {
+  const { night, world } = n;
+  const before = new Set(world.things.list.map((t) => t.id));
+  const asked = world.tick;
+  n.press(`shop.buy:${item}`);
+  let id: string | null = null;
+  for (let i = 0; i < 2400 && id === null; i++) {
+    night.engine.step(1);
+    const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+    if (t && t.asleep) id = t.id;
+  }
+  expect(id, `the ${item}, asked for on tick ${asked}, was not served in 2,400 ticks`).not.toBeNull();
+  night.engine.step(120);
+  return id!;
+};
+
+/** The hand takes the thing by the hands' own take; it holds it at the end. */
+const taken = (n: Night, side: HandSide, id: string) => {
+  n.hands.add([{ do: "take", hand: side, thing: id }]);
+  const got = play(n, 150);
+  expect(n.world.hands[side].holds, `the ${side} hand did not take ${id} in 150 ticks`).toBe(id);
+  return got;
+};
+
+/** The hand lets go of what it holds and goes to rest; it holds nothing at the end. */
+const letGo = (n: Night, side: HandSide) => {
+  n.hands.add([{ do: "drop", hand: side }, { do: "rest", hand: side }]);
+  const got = play(n, 120);
+  expect(n.world.hands[side].holds, `the ${side} hand still holds a thing 120 ticks after the drop`).toBeNull();
+  return got;
+};
+
+/** Plays on until the man sits at rest (600 ticks at the most); how many ticks it waited. */
+const atRest = (n: Night, man: Man): number => {
+  let waited = 0;
+  while (n.world.men[man].action !== "idle" && waited < 600) {
+    play(n, 1);
+    waited++;
+  }
+  return waited;
+};
+
+/** The top of a man's head as drawn (world.men.<man>.headDrawn): the middle of the drawn skin and its half height up the head's own +y. */
+const topOfHead = (w: Readonly<World>, man: Man): Vec3 => {
+  const h = w.men[man].headDrawn;
+  expect(h, `world.men.${man}.headDrawn`).toBeDefined();
+  const r = rot(h!.q, [0, h!.halfM[1], 0]);
+  return [h!.p[0] + r[0], h!.p[1] + r[1], h!.p[2] + r[2]];
+};
+
+/** A place this far from the middle of a man's head as drawn, on the line to the player's own head. */
+const before = (w: Readonly<World>, man: Man, m: number): Vec3 => {
+  const mid = w.men[man].headDrawn!.p, head = w.hands.head.p;
+  const d = Math.hypot(head[0] - mid[0], head[1] - mid[1], head[2] - mid[2]);
+  return [mid[0] + ((head[0] - mid[0]) * m) / d, mid[1] + ((head[1] - mid[1]) * m) / d, mid[2] + ((head[2] - mid[2]) * m) / d];
+};
+
+const thingAt = (w: Readonly<World>, id: string): Vec3 => w.things.list.find((t) => t.id === id)!.p;
+const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+const mm = (m: number) => `${(m * 1000).toFixed(0)} mm`;
+
+describe("1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: \"Cut hair grows back\")", () => {
+  /**
+   * The clippers bought, taken by the left hand and led to the top of the man's head as drawn. `cut`: worked there
+   * (the index finger closed twice: on, off); not `cut`: led there and held as long, never switched on. Let go.
+   * Then the tonic bought, taken by the same hand, led to the same place and worked (opened, shaken on him).
+   */
+  const clippedThenTonic = (man: Man, cut: boolean) => {
+    const n = nightByHands();
+    const { world } = n;
+    n.night.engine.step(30);
+    const clippers = bought(n, "clippers");
+    taken(n, "left", clippers);
+    atRest(n, man);
+    const clipFrom = world.tick;
+    const top = (w: Readonly<World>) => topOfHead(w, man);
+    if (cut) n.leadAndWork("left", top(world), 40, 90, undefined, top);
+    else n.leadTo("left", top(world), 40, 90, top);
+    const clip = play(n, 300);
+    const hairCut = { ...world.shop.hair };
+    letGo(n, "left");
+    const tonic = bought(n, "tonic");
+    taken(n, "left", tonic);
+    atRest(n, man);
+    const tonicFrom = world.tick;
+    n.leadAndWork("left", top(world), 40, 90, undefined, top);
+    const shake = play(n, 300);
+    const says = `clippers ${clippers} ${cut ? "worked" : "held, never switched on,"} at the top of ${man}'s head from tick ${clipFrom}: ${clip.when.join(", ") || "nothing heard"} (held back ${clip.heldBack} ticks); hair then ${JSON.stringify(hairCut)}; tonic ${tonic} worked there from tick ${tonicFrom}: ${shake.when.join(", ") || "nothing heard"} (held back ${shake.heldBack} ticks); hair at the end ${JSON.stringify(world.shop.hair)}; by the hands: ${byHandsSince(n, clipFrom).join(", ") || "nothing"}`;
+    return { clip, shake, hairCut, hair: { ...world.shop.hair }, byHands: byHandsSince(n, tonicFrom), says };
+  };
+
+  const rows: readonly [Man, string, string, keyof World["shop"]["hair"]][] = [
+    ["Donnie", "use.clippers.mullet.donnie", "mullet", "donnieMulletCut"],
+    ["Vince", "use.clippers.hair.vince", "slicked hair", "vinceHairCut"],
+  ];
+  it.each(rows)("%s: the led clippers cut (%s), his %s is cut (world.shop.hair); the led tonic shaken on him is heard as use.tonic.grow.<man>, once, and his hair is whole again", (man, cutEvent, _what, flag) => {
+    const got = clippedThenTonic(man, true);
+    console.log(`MEASURED 1, ${man}, cut: ${got.says}`);
+    expect(got.clip.heard.filter(onAMan), got.says).toEqual([cutEvent]);
+    expect(got.hairCut[flag], got.says).toBe(true);
+    expect(got.shake.heard.filter(onAMan), got.says).toEqual([`use.tonic.grow.${key(man)}`]);
+    expect(got.hair, got.says).toEqual({ salBald: true, salSidesCut: false, salNewHairCut: false, donnieMulletCut: false, donnieMustacheWhole: true, vinceHairCut: false });
+    // Heard of the hands: the shaking is the hand's own work, and it is heard once.
+    expect(got.byHands.filter((h) => h.startsWith("work tonic.shake_on_man")).length, got.says).toBe(1);
+  });
+  it.each(rows)("%s, the other arm: the clippers held at his head and never switched on cut nothing (no %s), and the same tonic shaken on him is use.tonic.nothing.<man>: nothing grows on hair that was not cut", (man, cutEvent, _what, flag) => {
+    const got = clippedThenTonic(man, false);
+    console.log(`MEASURED 1, ${man}, not cut: ${got.says}`);
+    expect(got.clip.heard.filter(onAMan), got.says).toEqual([]);
+    expect(got.clip.heard, got.says).not.toContain(cutEvent);
+    expect(got.hairCut[flag], got.says).toBe(false);
+    expect(got.shake.heard.filter(onAMan), got.says).toEqual([`use.tonic.nothing.${key(man)}`]);
+  });
+});
+
+describe("2. the extinguisher's blast by a led hand puts out the burning flare and the lit lighter (kit/13-SHOP.md, section 5: \"A white blast that puts out the flare, the lighter\")", () => {
+  it("the flare struck in the left hand burns; the extinguisher in the right, its pin pulled, puts nothing out; squeezed, the flare is out on the blast's first tick, before its own end", () => {
+    const n = nightByHands();
+    const { world } = n;
+    n.night.engine.step(30);
+    const flare = bought(n, "flare");
+    const ext = bought(n, "extinguisher");
+    taken(n, "left", flare);
+    // Struck where the left hand holds it: the index finger closes on it.
+    n.leadAndWork("left", world.hands.left.wrist.p, 2, 60);
+    const strike = play(n, 80);
+    expect(world.shop.flare, `the flare ${flare} struck by the left hand does not burn; heard: ${strike.when.join(", ") || "nothing"}`).not.toBeNull();
+    const burning = { ...world.shop.flare! };
+    expect(burning.thing, "the flare that burns is the bought one").toBe(flare);
+    expect(burning.until - burning.since, "it is to burn shop.flareBurnSeconds").toBe(Math.round(config.shop.flareBurnSeconds * config.clock.tickHz));
+    taken(n, "right", ext);
+    // The pin: the first closing of the index finger on it, and no more.
+    n.leadAndWorkOnce("right", world.hands.right.wrist.p, 2, 60);
+    play(n, 80);
+    const afterPin = { flare: world.shop.flare ? { ...world.shop.flare } : null, blast: world.shop.blast };
+    // The squeeze: the next closing.
+    const squeezeFrom = world.tick;
+    n.leadAndWorkOnce("right", world.hands.right.wrist.p, 2, 60);
+    let outOn: number | null = null;
+    let blastSince: number | null = null;
+    for (let i = 0; i < 80; i++) {
+      play(n, 1);
+      if (blastSince === null && world.shop.blast !== null) blastSince = world.shop.blast.since;
+      if (outOn === null && world.shop.flare !== null && world.shop.flare.until !== burning.until) outOn = world.tick;
+    }
+    const byHands = byHandsSince(n, burning.since - 1);
+    const squeezed = n.night.set.shop.heardByHands().find((h) => h.tick >= squeezeFrom && h.what === "extinguisher.squeeze");
+    const says = `flare ${flare} burning since ${burning.since}, to burn until ${burning.until}; after the pin: flare ${JSON.stringify(afterPin.flare)}, blast ${JSON.stringify(afterPin.blast)}; squeeze led from tick ${squeezeFrom}; the blast since tick ${String(blastSince)}; the flare's end changed on tick ${String(outOn)}; flare now ${JSON.stringify(world.shop.flare)}; by the hands: ${byHands.join(", ") || "nothing"}`;
+    console.log(`MEASURED 2, flare: ${says}`);
+    // The other arm: the pin alone puts nothing out.
+    expect(afterPin, says).toEqual({ flare: burning, blast: null });
+    expect(byHands.filter((h) => h.startsWith("work extinguisher.")).map((h) => h.split(" on tick ")[0]), says).toEqual(["work extinguisher.pull_pin", "work extinguisher.squeeze", "work extinguisher.release"]);
+    // The blast: the flare's end is the blast's own first tick (world.shop.blast.since), the tick after the hands'
+    // tick on which the squeeze was heard, and the world says so on that tick: well before it would have burnt down.
+    // (SEEN FAILING Dec 16, 2026, 7:25 PM MT against this row's first bar, "until is the tick the squeeze was heard":
+    // heard on 2161, the blast since 2162, until 2162. The shop's word in the world is of the tick after the hands'.)
+    expect(squeezed, says).toBeDefined();
+    expect(blastSince, says).toBe(squeezed!.tick + 1);
+    expect(outOn, says).toBe(blastSince);
+    expect(world.shop.flare, says).toEqual({ since: burning.since, until: blastSince, thing: flare });
+    expect(blastSince!, says).toBeLessThan(burning.until);
+    expect(world.hands.left.holds, says).toBe(flare);
+  });
+
+  it("the room's lighter flicked in the left hand is lit; the extinguisher in the right, its pin pulled, leaves it lit; squeezed, the flame is out on the blast's first tick with the lighter still in the hand; let go of the handle, a new flick lights it again", () => {
+    const n = nightByHands();
+    const { world } = n;
+    n.night.engine.step(30);
+    const ext = bought(n, "extinguisher");
+    taken(n, "left", "lighter");
+    n.leadAndWork("left", world.hands.left.wrist.p, 2, 60);
+    play(n, 80);
+    const lit = world.shop.lighterLit;
+    const litFrom = world.tick;
+    taken(n, "right", ext);
+    n.leadAndWorkOnce("right", world.hands.right.wrist.p, 2, 60);
+    play(n, 80);
+    const afterPin = { lit: world.shop.lighterLit, blast: world.shop.blast };
+    const squeezeFrom = world.tick;
+    n.leadAndWorkOnce("right", world.hands.right.wrist.p, 2, 60);
+    let outOn: number | null = null;
+    let blastSince: number | null = null;
+    for (let i = 0; i < 80; i++) {
+      play(n, 1);
+      if (blastSince === null && world.shop.blast !== null) blastSince = world.shop.blast.since;
+      if (outOn === null && !world.shop.lighterLit) outOn = world.tick;
+    }
+    const afterBlast = { lit: world.shop.lighterLit, holds: world.hands.left.holds, blast: world.shop.blast };
+    const squeezed = n.night.set.shop.heardByHands().find((h) => h.tick >= squeezeFrom && h.what === "extinguisher.squeeze");
+    // The handle is let go (the finger opened at the end of the squeeze's lead): the lighter is flicked anew.
+    n.leadAndWorkOnce("left", world.hands.left.wrist.p, 2, 60);
+    play(n, 80);
+    const says = `lit after the flick: ${lit}; after the pin: ${JSON.stringify(afterPin)}; squeeze led from tick ${squeezeFrom}, heard on ${String(squeezed?.tick)}; the flame out on tick ${String(outOn)}; after the blast: ${JSON.stringify(afterBlast)}; after the new flick: lit ${world.shop.lighterLit}; by the hands: ${byHandsSince(n, litFrom - 80).join(", ") || "nothing"}`;
+    console.log(`MEASURED 2, lighter: ${says}`);
+    expect(lit, says).toBe(true);
+    // The other arm: the pin alone puts nothing out.
+    expect(afterPin, says).toEqual({ lit: true, blast: null });
+    // Out on the blast's own first tick, the tick after the hands' tick on which the squeeze was heard (SEEN
+    // FAILING 7:25 PM MT against "out on the tick it was heard": heard on 1420, the blast since 1421, out on 1421).
+    expect(squeezed, says).toBeDefined();
+    expect(blastSince, says).toBe(squeezed!.tick + 1);
+    expect(outOn, says).toBe(blastSince);
+    expect({ lit: afterBlast.lit, holds: afterBlast.holds }, says).toEqual({ lit: false, holds: "lighter" });
+    expect(world.shop.lighterLit, says).toBe(true);
+  });
+});
+
+describe("3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)", () => {
+  /** How far from the middle of his head as drawn the lighter is brought, on the line to the player's own head: inside the shop's reach of a head (HEAD_REACH_M) by 0.1 m. */
+  const HELD_AT_M = HEAD_REACH_M - 0.1;
+  const flameTo = (man: Man, flick: boolean) => {
+    const n = nightByHands();
+    const { world } = n;
+    n.night.engine.step(30);
+    taken(n, "left", "lighter");
+    if (flick) {
+      n.leadAndWork("left", world.hands.left.wrist.p, 2, 60);
+      play(n, 80);
+    } else play(n, 80);
+    const lit = world.shop.lighterLit;
+    const waited = atRest(n, man);
+    const from = world.tick;
+    // The wrist is led so that the lighter itself comes to the place, read anew from his head on every tick.
+    const off: Vec3 = [world.hands.left.wrist.p[0] - thingAt(world, "lighter")[0], world.hands.left.wrist.p[1] - thingAt(world, "lighter")[1], world.hands.left.wrist.p[2] - thingAt(world, "lighter")[2]];
+    const to = (w: Readonly<World>): Vec3 => {
+      const at = before(w, man, HELD_AT_M);
+      return [at[0] + off[0], at[1] + off[1], at[2] + off[2]];
+    };
+    n.leadTo("left", to(world), 40, 90, to);
+    let nearest = Infinity;
+    const heard: string[] = [];
+    const when: string[] = [];
+    let heldBack = 0;
+    for (let i = 0; i < 300; i++) {
+      const got = play(n, 1);
+      heard.push(...got.heard);
+      when.push(...got.when);
+      heldBack += got.heldBack;
+      if (world.hands.left.holds === "lighter") nearest = Math.min(nearest, far(thingAt(world, "lighter"), world.men[man].headDrawn!.p));
+    }
+    const says = `the room's lighter in the left hand, ${flick ? "flicked" : "not flicked"} (lit ${lit}), led from tick ${from} (${waited} ticks waited for him) to ${mm(HELD_AT_M)} before the middle of ${man}'s head as drawn; nearest it stood ${mm(nearest)} (the shop's reach ${mm(HEAD_REACH_M)}); held back ${heldBack} ticks; heard: ${when.join(", ") || "nothing"}; lit at the end ${world.shop.lighterLit}; by the hands: ${byHandsSince(n, from).join(", ") || "nothing"}`;
+    return { heard, lit, nearest, litAtEnd: world.shop.lighterLit, byHands: byHandsSince(n, from), says };
+  };
+  it.each(MEN)("the lit lighter led to %s: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand", (man) => {
+    const got = flameTo(man, true);
+    console.log(`MEASURED 3, ${man}, lit: ${got.says}`);
+    expect(got.lit, got.says).toBe(true);
+    expect(got.nearest, got.says).toBeLessThan(HEAD_REACH_M);
+    expect(got.heard.filter(onAMan), got.says).toEqual([`use.lighter.flame.${key(man)}`]);
+    expect(got.byHands.filter((h) => h.startsWith("work lighter.flame_at_man")).length, got.says).toBe(1);
+    expect(got.litAtEnd, got.says).toBe(true);
+  });
+  it.each(MEN)("the other arm, %s: the same lighter never flicked, led the same way, is heard on no man and is not lit", (man) => {
+    const got = flameTo(man, false);
+    console.log(`MEASURED 3, ${man}, not lit: ${got.says}`);
+    expect(got.lit, got.says).toBe(false);
+    expect(got.nearest, got.says).toBeLessThan(HEAD_REACH_M);
+    expect(got.heard.filter(onAMan), got.says).toEqual([]);
+    expect(got.litAtEnd, got.says).toBe(false);
+  });
+});
+
+describe("4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: \"spray it through the lighter's flame\"; \"leaves soot on what it reaches\")", () => {
+  /**
+   * The hairspray bought; the left hand takes the room's lighter (`flick`: and flicks it); the right takes the can
+   * and is led so that the can comes 0.05 m over the lighter, its nozzle turned at the man, and works it there.
+   */
+  const throughFlameAt = (man: Man, flick: boolean) => {
+    const n = nightByHands();
+    const { world } = n;
+    n.night.engine.step(30);
+    const can = bought(n, "hairspray");
+    taken(n, "left", "lighter");
+    taken(n, "right", can);
+    if (flick) {
+      n.leadAndWork("left", world.hands.left.wrist.p, 2, 60);
+      play(n, 80);
+    } else play(n, 80);
+    const lit = world.shop.lighterLit;
+    const waited = atRest(n, man);
+    const from = world.tick;
+    const flame = thingAt(world, "lighter"), canAt = thingAt(world, can), wrist = world.hands.right.wrist.p;
+    const to: Vec3 = [wrist[0] + flame[0] - canAt[0], wrist[1] + flame[1] - canAt[1] + 0.05, wrist[2] + flame[2] - canAt[2]];
+    n.leadAndWork("right", to, 40, 90, man);
+    let nearestFlame = Infinity;
+    const heard: string[] = [];
+    const when: string[] = [];
+    let heldBack = 0;
+    for (let i = 0; i < 300; i++) {
+      const got = play(n, 1);
+      heard.push(...got.heard);
+      when.push(...got.when);
+      heldBack += got.heldBack;
+      if (world.hands.right.holds === can) nearestFlame = Math.min(nearestFlame, far(thingAt(world, can), thingAt(world, "lighter")));
+    }
+    const marks = (world.shop as unknown as { marks?: Record<string, Record<string, unknown>> }).marks?.[man] ?? {};
+    const says = `the can ${can} in the right hand, the room's lighter in the left ${flick ? "flicked" : "not flicked"} (lit ${lit}); led from tick ${from} (${waited} ticks waited for him), aimed at ${man}; nearest the lighter the can stood ${mm(nearestFlame)} (the flame's reach ${mm(FLAME_REACH_M)}); the can ended ${mm(far(thingAt(world, can), world.men[man].headDrawn!.p))} from the middle of his head as drawn; held back ${heldBack} ticks; heard: ${when.join(", ") || "nothing"}; world.shop.marks.${man} ${JSON.stringify(marks)}; by the hands: ${byHandsSince(n, from).join(", ") || "nothing"}`;
+    return { heard, lit, nearestFlame, marks, byHands: byHandsSince(n, from), says };
+  };
+  it.each(MEN)("through the lit flame at %s: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet", (man) => {
+    const got = throughFlameAt(man, true);
+    console.log(`MEASURED 4, ${man}, lit: ${got.says}`);
+    expect(got.lit, got.says).toBe(true);
+    expect(got.nearestFlame, got.says).toBeLessThanOrEqual(FLAME_REACH_M);
+    expect(got.heard.filter(onAMan), got.says).toEqual(["use.hairspray.fire", `use.hairspray.fire.${key(man)}`]);
+    expect(typeof got.marks.sootUntil, got.says).toBe("number");
+    expect({ wet: got.marks.wetUntil, frost: got.marks.frostUntil }, got.says).toEqual({ wet: null, frost: null });
+  });
+  it.each(MEN)("the other arm, %s: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty", (man) => {
+    const got = throughFlameAt(man, false);
+    console.log(`MEASURED 4, ${man}, not lit: ${got.says}`);
+    expect(got.lit, got.says).toBe(false);
+    expect(got.nearestFlame, got.says).toBeLessThanOrEqual(FLAME_REACH_M);
+    expect(got.heard.filter(onAMan), got.says).toEqual([`use.hairspray.spray.${key(man)}`]);
+    expect(typeof got.marks.wetUntil, got.says).toBe("number");
+    expect({ soot: got.marks.sootUntil, frost: got.marks.frostUntil }, got.says).toEqual({ soot: null, frost: null });
+  });
+});
