@@ -44,6 +44,36 @@ const makeVessel = (
 };
 
 describe("broken glass, whiskey, and beer smash draw (B8141 / B8163)", () => {
+  it("keeps the spill and shards finite on a missing clock and recovers on the next draw", () => {
+    const drawer = makeBrokenDraw();
+    const t = makeVessel("glass.you", "glass", { broken: true, brokeTick: 100 });
+    const draw = (tick: number) => {
+      drawer.begin();
+      drawer.put(t, t.p, t.q, tick);
+      drawer.end();
+      return ["base", "shards", "spill"].map(part => {
+        const m = drawer.group.getObjectByName(`broken.glass.${part}`) as THREE.InstancedMesh;
+        expect(m.count).toBeGreaterThan(0);
+        const values = [...m.instanceMatrix.array.slice(0, 16 * m.count)];
+        expect(values.every(Number.isFinite)).toBe(true);
+        return values;
+      });
+    };
+    try {
+      const impact = draw(100);
+      const next = draw(105);
+      expect(next).not.toEqual(impact);
+      expect(draw(NaN)).toEqual(impact);
+      expect(draw(105)).toEqual(next);
+      t.data.brokeTick = Infinity;
+      const restored = draw(5);
+      t.data.brokeTick = 0;
+      expect(draw(5)).toEqual(restored);
+    } finally {
+      drawer.dispose();
+    }
+  });
+
   it.each(["glass", "whiskey_bottle", "beer_bottle"] as const)(
     "draws no puddle for an empty %s without moving its shards, even on reuse (B10190)", (kind) => {
       const drawer = makeBrokenDraw();

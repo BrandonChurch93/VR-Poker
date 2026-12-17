@@ -14,7 +14,7 @@ import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsBusy, dealerHandsWaitForTest } from "../../game/dealerhands";
 import { config, type ShowcaseConfig } from "../../core/config";
-import { SIM, clampVelocity, headsOf, sanitizeSpin, stepFreeThings } from "./things";
+import { SIM, clampVelocity, headsOf, repairTableThings, sanitizeSpin, stepFreeThings } from "./things";
 import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
@@ -582,9 +582,14 @@ export const system: System = {
 
   step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
     const things = world.things;
+    repairTableThings(things.list);
     const clock = ctx.clock;
-    const safeTick = Number.isFinite(tick) ? tick : 0;
     things.happened = [];
+    // An unreadable clock is not the first tick of a new night. A repaired
+    // pose is safe to draw, but must not trigger an impact, a payment or a
+    // card return before the next actual step of the simulation.
+    if (!Number.isSafeInteger(tick) || tick < 0) return;
+    const safeTick = tick;
 
     // 1. The game's happenings of the tick before (the game steps after the things).
     // The head of the list that was shown on the game's own tick (showsSystem, above) is not shown again;

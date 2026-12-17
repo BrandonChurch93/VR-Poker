@@ -2087,6 +2087,31 @@ const isBadVec3 = (v: unknown): boolean =>
   !Array.isArray(v) || v.length < 3 || !Number.isFinite(v[0]) || !Number.isFinite(v[1]) || !Number.isFinite(v[2]);
 
 /**
+ * A restored thing can be queried before it ever gets a physics substep.
+ * In particular, the guide's return time is computed from its position,
+ * and once on that path the free solver will never see it. Repair at the
+ * table boundary, including sleepers, held things and things on paths.
+ * Compact only broken entries; leave live references and order intact.
+ */
+export const repairTableThings = (list: Thing[]): void => {
+  let kept = 0;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || typeof t.id !== "string" || !t.id || !hasKind(t.kind)) continue;
+    if (!t.data || typeof t.data !== "object" || Array.isArray(t.data)) t.data = {};
+    const fill = t.data.fill;
+    if (typeof fill === "number" && !(fill >= 0 && fill <= 1)) t.data.fill = Number.isFinite(fill) && fill > 1 ? 1 : 0;
+    if (isBadPos(t.p)) t.p = keepOut(t.p, halfOf(t), radiusOf(t));
+    if (isBadQuat(t.q)) t.q = qUnit(t.q);
+    if (isBadVec3(t.v)) t.v = clampVelocity(t.v);
+    if (isBadVec3(t.w)) t.w = sanitizeSpin(t.w);
+    if (kept !== i) list[kept] = t;
+    kept++;
+  }
+  if (kept !== list.length) list.length = kept;
+};
+
+/**
  * How far a flat thing reaches from its middle along a way on the table (nx, nz, of length one), as it
  * is turned: half of its own rectangle's breadth that way.
  */
