@@ -40,7 +40,7 @@ import { freshDeck } from "../src/game/cards";
 import type { Card } from "../src/game/events";
 import { REACH } from "../src/scenes/men/reach";
 import type { HandMove } from "../src/scenes/table/handsteps";
-import { kindOf } from "../src/scenes/table/kinds";
+import { kindOf, qLying } from "../src/scenes/table/kinds";
 import { moneySpots, TABLE } from "../src/scenes/table/layout";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
@@ -85,6 +85,8 @@ const PUSHES: readonly { action: string; kind: HandMove["kind"]; keys: boolean }
 ];
 /** The two piles' counts: pile 0 one higher (fresh), pile 1 one higher, and level. */
 const PILES: readonly (readonly [number, number])[] = [[8, 7], [7, 8], [7, 7]];
+/** The control with nothing under the money: his one stack, on the felt. */
+const BARE: readonly [number, number] = [1, 0];
 
 /** The stacks of one push as the table takes them: from the higher pile, a tie from pile 0; `top` the first's. */
 const pushOf = (man: Man, action: string, kind: HandMove["kind"], variant: number, piles: readonly [number, number], of: number): (HandMove & { pile: number })[] => {
@@ -111,24 +113,33 @@ describe("the stacks of one pile under one pad", () => {
       const seated = await seatMen(tier);
       try {
         let read = 0, named = 0, liftMost = 0;
-        const far: string[] = [], under: string[] = [], lone: string[] = [], closer: string[] = [], control: string[] = [];
+        const far: string[] = [], under: string[] = [], lone: string[] = [], closer: string[] = [], control: string[] = [], inLying: string[] = [];
+        let bareIn = 0, clear = 0, bare = 0;
+        const loneBare: string[] = [];
         for (const man of MEN) {
           let keys = 0, others = 0;
           const { giver, namer } = seated.reach[man];
           for (const push of PUSHES) for (let variant = 0; variant < 4; variant++) {
             if (!giver(pushOf(man, push.action, push.kind, variant, [7, 7], 1)[0]!)) continue;
             if (push.keys) keys++; else others++;
-            for (const piles of PILES) for (let of = 1; of <= 5; of++) {
+            for (const piles of [...PILES, BARE]) for (let of = 1; of <= (piles === BARE ? 1 : 5); of++) {
               const moves = pushOf(man, push.action, push.kind, variant, piles, of);
               const name = `${man} ${push.action}.${variant} ${piles[0]} and ${piles[1]}, ${of} stacks`;
               const short = `${man} ${push.keys ? "keys" : "ordinary"} ${piles[0]} and ${piles[1]} of ${of}`;
               read++;
               // The made world: the move's stacks, stamped as the table stamps them.
+              const spots = moneySpots(man).stacks;
+              const turned = (pile: number) => qLying(spots[pile]!.yaw);
+              // What the push leaves on his two piles.
+              const lying: { id: string; kind: string; owner: Man; heldBy: null; where: string; p: number[]; q: number[]; data: Record<string, unknown> }[] = [];
+              for (const pile of [0, 1]) for (let n = 0; n < piles[pile]! - moves.filter((m) => m.pile === pile).length; n++) {
+                lying.push({ id: `stack.${man}.lying.${pile}.${n}`, kind: "stack", owner: man, heldBy: null, where: "table", p: [spots[pile]!.at[0], TABLE.feltY + REACH.stackM * (n + 0.5), spots[pile]!.at[1]], q: [...turned(pile)], data: { spot: "pile", pile } });
+              }
               const list = moves.map((m) => ({
-                id: m.thing, kind: "stack", heldBy: null, where: "table", p: [...m.from], q: [0, 0, 0, 1],
-                data: { mvSeat: man, mvKind: m.kind, mvFirst: m.first, mvSince: m.actionSince, mvNth: m.nth, mvOf: m.of, mvFx: m.from[0], mvFy: m.from[1], mvFz: m.from[2], mvTx: moves[0]!.from[0], mvTy: moves[0]!.from[1], mvTz: moves[0]!.from[2] },
+                id: m.thing, kind: "stack", owner: man, heldBy: null, where: "table", p: [...m.from], q: [...turned(m.pile)],
+                data: { mvSeat: man, mvKind: m.kind, mvFirst: m.first, mvSince: m.actionSince, mvAction: m.action, mvVariant: m.variant, mvNth: m.nth, mvOf: m.of, mvFx: m.from[0], mvFy: m.from[1], mvFz: m.from[2], mvTx: moves[0]!.from[0], mvTy: moves[0]!.from[1], mvTz: moves[0]!.from[2] },
               }));
-              const world = { tick: 1000, things: { list }, men: {} } as never;
+              const world = { tick: 1000, things: { list: [...list, ...lying] }, men: {} } as never;
               const own = moves.map((m) => giver(m));
               own.forEach((o, n) => expect(o, `${name}: the giver's steps for nth ${n}`).not.toBeNull());
               const names = moves.map((m) => namer(m, 1000, world));
@@ -142,8 +153,36 @@ describe("the stacks of one pile under one pad", () => {
               let wad = false;
               for (let a = 0; a < of; a++) for (let b = a + 1; b < of; b++) if (moves[a]!.pile === moves[b]!.pile && sameGrab(a, b)) wad = true;
               if (names.some((a) => a !== null)) named++;
-              if (!wad && names.some((a) => a !== null)) control.push(`${name}: no pile gives a grab two stacks and the namer names ${JSON.stringify(names.map((a) => a === null ? null : typeof a))}`);
               const rideY = (n: number, t: number): number => moves[n]!.from[1] + hold[n]!(t)[1] - hold[n]!(own[n]!.touch)[1];
+              // (e) A stack in his hand in a stack that lies on his piles (what the push leaves, and the stacks a
+              // later grab of it has not yet touched): on the hold the table rides it on, and on the giver's alone.
+              const deepIn = (by: (n: number) => (t: number) => readonly number[]): { deep: number; ticks: number } => {
+                let deep = 0, ticks = 0;
+                for (let a = 0; a < of; a++) for (let t = own[a]!.touch; t <= own[a]!.letGo; t++) {
+                  const h = by(a)(t), h0 = by(a)(own[a]!.touch);
+                  const at = new THREE.Vector3(moves[a]!.from[0] + h[0]! - h0[0]!, moves[a]!.from[1] + h[1]! - h0[1]!, moves[a]!.from[2] + h[2]! - h0[2]!);
+                  const qa = new THREE.Quaternion(...turned(moves[a]!.pile));
+                  let worst = 0;
+                  const against = (p: readonly number[], q: readonly number[]): void => {
+                    const b = new THREE.Vector3(p[0], p[1], p[2]), qb = new THREE.Quaternion(q[0], q[1], q[2], q[3]);
+                    worst = Math.max(worst, boxes(at, qa, b, qb), boxes(b, qb, at, qa));
+                  };
+                  for (const o of lying) against(o.p, o.q);
+                  for (let b = 0; b < of; b++) if (b !== a && t < own[b]!.touch) against(moves[b]!.from, turned(moves[b]!.pile));
+                  if (worst > 1e-6) ticks++;
+                  deep = Math.max(deep, worst);
+                }
+                return { deep, ticks };
+              };
+              const ridden = deepIn((n) => hold[n]!), alone = deepIn((n) => own[n]!.holdAt);
+              if (ridden.ticks) inLying.push(`${short}: ${push.action}.${variant}, ${ridden.ticks} stack ticks, deepest ${mm(ridden.deep)} mm`);
+              if (alone.ticks) bareIn++;
+              // (d) The control: with no wad and nothing in the giver's own way, the namer names nothing.
+              if (!wad && !alone.ticks) {
+                clear++;
+                if (piles === BARE) bare++;
+                if (names.some((a) => a !== null)) control.push(`${name}: no pile gives a grab two stacks, nothing lies in the giver's way, and the namer names ${JSON.stringify(names.map((a) => a === null ? null : typeof a))}`);
+              }
               for (let a = 0; a < of; a++) {
                 let low = Infinity;
                 for (let t = own[a]!.touch; t <= own[a]!.letGo; t++) {
@@ -153,7 +192,7 @@ describe("the stacks of one pile under one pad", () => {
                 // (a stack of a wad: asserted. The one stack its pile gives the grab is under its pad as the clip's
                 // own pose has it, this change's only where the hand stands higher for the other pile: printed.)
                 const inWad = moves.some((m, b) => b !== a && sameGrab(a, b) && m.pile === moves[a]!.pile);
-                if (low < -0.00005) (inWad ? under : lone).push(`${short}: ${push.action}.${variant} nth ${a} ${mm(-low)} mm under`);
+                if (low < -0.00005) (inWad ? under : piles === BARE ? loneBare : lone).push(`${short}: ${push.action}.${variant} nth ${a} ${mm(-low)} mm under`);
                 for (let b = a + 1; b < of; b++) {
                   if (moves[a]!.pile !== moves[b]!.pile || !sameGrab(a, b)) continue;
                   let apart = 0, least = Infinity;
@@ -174,12 +213,15 @@ describe("the stacks of one pile under one pad", () => {
         const kinds = (rows: readonly string[]): string => [...new Set(rows.map((l) => l.split(":")[0]!))].join("; ");
         console.log(`PILEWAD ${tier} giver and namer: ${read} pushes read, the namer names a hold on ${named}, the hold at most ${mm(liftMost)} mm over the giver's; ` +
           `(a) one pile's stacks on different holds: ${far.length}${far.length ? ` (${kinds(far)})` : ""}; (b) stacks under the felt's top: ${under.length}${under.length ? ` (${kinds(under)})` : ""}; ` +
-          `(c) two of one pile closer than ${mm(REACH.stackM)} mm: ${closer.length}; (d) named with no wad: ${control.length}; ` +
-          `MEASURED, not asserted, the one stack of its pile in a grab under the felt's top (the clip's own pose): ${lone.length}${lone.length ? ` (${[...new Set(lone.map((l) => l.split(": ")[1]!.replace(/ nth \d+/, "")))].join("; ")})` : ""}`);
+          `(c) two of one pile closer than ${mm(REACH.stackM)} mm: ${closer.length}; (d) pushes with no wad and nothing in the giver's way: ${clear} (${bare} of his one stack on the felt), named of them: ${control.length}; ` +
+          `(e) pushes with a stack in his hand in one that lies on his piles: ${inLying.length} (on the giver's hold alone: ${bareIn})${inLying.length ? ` (${kinds(inLying)})` : ""}; ` +
+          `MEASURED, not asserted, the one stack of its pile in a grab under the felt's top (the clip's own pose): ${lone.length}${lone.length ? ` (${[...new Set(lone.map((l) => l.split(": ")[1]!.replace(/ nth \d+/, "")))].join("; ")})` : ""}; his one stack on the felt (nothing under it, the giver's own hold) under the felt's top: ${loneBare.length}${loneBare.length ? ` (${[...new Set(loneBare.map((l) => l.split(": ")[1]!.replace(/ nth \d+/, "")))].join("; ")})` : ""}`);
         expect(far, `(a) two stacks of one pile in one grab, the giver's holds apart by more than 0.05 mm (${read} pushes read)`).toEqual([]);
         expect(under, `(b) a stack under the felt's top in his hand (${read} pushes read)`).toEqual([]);
         expect(closer, `(c) two stacks of one pile in one grab closer in height than they stood`).toEqual([]);
-        expect(control, `(d) the control: a push with no wad is the giver's own`).toEqual([]);
+        expect(control, `(d) the control: a push with no wad and nothing in its way is the giver's own`).toEqual([]);
+        expect(bare, `(d) the control is read: his one stack on the felt, both men, every push with a clip`).toBeGreaterThanOrEqual(8);
+        expect(inLying, `(e) a stack in his hand in a stack that lies on his piles (${read} pushes read)`).toEqual([]);
       } finally {
         seated.leave();
       }
