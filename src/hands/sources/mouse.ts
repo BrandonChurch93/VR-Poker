@@ -66,6 +66,8 @@ interface Phase {
   then?: Mode;
   /** Last phase of a normal put-down, naming the only grip W may wait out. */
   putDownEnd?: string;
+  /** A canceled reach stops above this label. Only a fresh matching key may press it. */
+  aboveWatch?: "seat" | "leave";
   /** The hand closes here naming no thing (a peanut out of the bowl). */
   nut?: boolean;
   /** Once this phase is over the hand takes the cigar the table made beside the box (CIGAR_OUT). */
@@ -2814,7 +2816,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     ];
     h.stay = on;
     h.mode = "reach";
-    play(h, stays ? to : [...to, { ticks: ticks(0.2) }, ...away(item)]);
+    if (h.line[0]?.aboveWatch === item) play(h, to.slice(-1)); // same label: only the descent remains
+    else play(h, stays ? to : [...to, { ticks: ticks(0.2) }, ...away(item)]);
   };
   const away = (item: "watch" | "seat" | "leave"): Phase[] => {
     const wrist: Pose = { p: s.left.p, q: s.left.q };
@@ -2831,15 +2834,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     delete s.watchKey;
     const h = s.right;
     if (!what || (h.mode !== "press" && !h.line.some(p => p.then === "press"))) return;
-    // Clear the contact radius on key-up, not several ticks into the eased
-    // withdrawal: a near-complete hold canceled on blur must not finish.
-    const rest: Phase[] = h.mode === "press"
-      ? [{ to: pressPose(c, s.left, what, 0.014), ticks: 1 }]
-      : h.line.map(p => ({ ...p, then: undefined }));
     s.watchAway = true;
     h.mode = "reach";
+    const on = h.stay;
     h.stay = null;
-    play(h, [...rest, ...away(what)]);
+    const clear = pressPose(c, s.left, what, 0.014);
+    const back = away(what);
+    if (h.line.length > 1) {
+      // Keep the safe approach and its clock, not the final press. Finishing
+      // that press after key-up flashes hold progress and delays a retry.
+      const last = h.line.length - 1;
+      h.line[last] = { ...h.line[last], to: clear, then: undefined, aboveWatch: what };
+      h.line.push(...back);
+    } else {
+      // Contact can begin before the last descent tick. Clear its radius
+      // immediately on release or blur, but never move closer to do so.
+      if (on && dist(h.p, on.p) < dist(clear.p, on.p)) back.unshift({ to: clear, ticks: 1 });
+      play(h, back);
+    }
   };
   const latch = (h: Hand) => {
     h.stay = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
@@ -3632,7 +3644,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (!s.watchUp) {
         if (!s.watchWaits) s.helpWaits = false;
         delete s.watchKey;
-      } else if (s.watchKey && watchReady()) {
+      } else if (s.watchKey && (watchReady() || s.right.line[0]?.aboveWatch === s.watchKey)) {
         if (world.ui.helpOpen && !s.button && s.right.holds === null) press(s.watchKey, true);
         else delete s.watchKey;
       } else if (s.helpWaits && watchReady() &&

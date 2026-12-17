@@ -203,6 +203,44 @@ it("a fresh look during the watch seat return takes over without a later snap", 
 
 for (const code of ["KeyL", "KeyR"]) {
   const action = code === "KeyL" ? "watch.leave" : "watch.seat";
+  it(`${code} released during reach never starts a hold after key-up`, () => {
+    const { w, key, step, presses } = atWatch();
+    // Release on the way to ready, over the label, descending, and just at contact.
+    for (const ticks of [1, 36, 48, 52, 54]) {
+      step(130);
+      key(code, true);
+      step(ticks);
+      key(code, false);
+      for (let i = 1; i <= 100; i++) {
+        step(1);
+        expect(w.ui.hold, `released after ${ticks}, up +${i}`).toBeNull();
+        expect(moreOf(w).watch.touching).toBeNull();
+      }
+    }
+    expect(presses).toEqual(["watch.help"]);
+    expect(w.game.view?.nightOver).toBe(false);
+  }, 90_000);
+  it(`${code} retried immediately after a tap has one continuous full-second hold`, () => {
+    const { w, key, step, presses } = atWatch();
+    step(130);
+    key(code, true);
+    step(1);
+    key(code, false);
+    key(code, true);
+    for (let i = 0; i < 80 && !w.ui.hold; i++) step(1);
+    const item = code === "KeyL" ? "leave" : "setSeat";
+    const start = w.tick - 1;
+    for (let i = 0; i < config.clock.tickHz; i++) {
+      expect(w.ui.hold).toEqual({ item, fromTick: start });
+      expect(presses).toEqual(["watch.help"]);
+      step(1);
+    }
+    expect(presses).toEqual(["watch.help", action]);
+    key(code, false);
+    step(90);
+    expect(presses).toEqual(["watch.help", action]);
+    expect(w.game.view?.nightOver).toBe(code === "KeyL");
+  }, 90_000);
   it(`${code} held as soon as help opens reaches the item once, after the tap`, () => {
     const { w, key, presses, step, lines } = atWatch(true);
     key(code, true);
