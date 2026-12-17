@@ -13,6 +13,7 @@
 // beside the hands. Every bar is by ticks; metres and millimetres are printed as measures.
 // (bought, lookAtIt and take are those of tests/hands.mouse-boombox.test.ts, word for word.)
 import { beforeAll, describe, expect, it } from "vitest";
+import { waitForBoombox } from "./helpers/wait-for-boombox";
 import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
@@ -104,8 +105,7 @@ const bought = () => {
   };
   const uses = (): string[] => night.set.shop.dispatchedEvents().map((d) => d.event).filter((e) => e.startsWith("use."));
   const sounds = (): string[] => world.sound.events.filter((e) => e.action === "play").map((e) => e.id);
-  // it is bought and comes out by the floor
-  step(400);
+  waitForBoombox(world, step);
   return { world, mouse, step, go, key, top, box, inPicture, uses, sounds, read, down: () => mouse.push(world.tick, { type: "down" }), up: () => mouse.push(world.tick, { type: "up" }) };
 };
 
