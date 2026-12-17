@@ -4,8 +4,10 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
+import { scriptedSource } from "../src/core/inputs";
 import type { SpokenLine } from "../src/core/world";
 import { MARK_HOLD, MARK_MOMENTS, markHeldStep, newMarkHeld } from "../src/shop/markhold";
+import { readTheList, silentLengths } from "../src/sound/testing/listread";
 
 const use = (a: Record<string, unknown>): string => `shop.use:${JSON.stringify(a)}`;
 const line = (momentId: string, startTick: number, endTick: number, speaker: SpokenLine["speaker"] = "Vince", cutTick: number | null = null): SpokenLine => ({ lineId: "x", speaker, what: "line", startTick, endTick, cutTick, momentId });
@@ -50,15 +52,33 @@ describe("markHeldStep (no night)", () => {
 });
 
 describe("a real night: the extinguisher at Vince", () => {
-  it("his frost (world.shop.marks.Vince.frostUntil) stands on every tick of his line G4.23 and at its end has the fade's whole length still to go; it is gone that length after the line; played twice, the same", () => {
+  it.each(["silent lengths", "the list read"])("%s: his frost stands on every tick of G4.23, then thaws over the whole fade; played twice, the same", async (timing) => {
+    const times = timing === "the list read" ? await readTheList() : silentLengths();
+    console.log(times.said);
+    const fade = Math.round(config.shop.frostThawSeconds * config.clock.tickHz);
     const play = () => {
-      const night = startNight({ preset: "night.later", seed: 1987, script: [{ tick: 30, presses: ["shop.buy:extinguisher"] }, { tick: 400, presses: [use({ item: "extinguisher", kind: "pull_pin" })] }, { tick: 413, presses: [use({ item: "extinguisher", kind: "blast", men: ["Vince"] })] }, { tick: 415, presses: [use({ item: "extinguisher", kind: "release" })] }] });
+      const night = startNight({ preset: "night.later", seed: 1987, script: [{ tick: 30, presses: ["shop.buy:extinguisher"] }] });
       const w = night.engine.world;
+      // A press on Buy is not a delivery. Keep the two intervals of the old
+      // gesture, but start only once this order has finished sliding across.
+      const stop = night.startTick + 20 * config.clock.tickHz;
+      while (!w.shop.bought.length && w.tick < stop) night.engine.step(1);
+      expect(w.shop.bought.map(b => b.item)).toEqual(["extinguisher"]);
+      const delivery = w.shop.bought[0]!;
+      expect(w.things.list.some(t => t.kind === delivery.item && t.data.bought === delivery.uid)).toBe(true);
+      expect(w.shop.marks.Vince.frostUntil).toBeNull();
+      const pin = w.tick + 1;
+      night.setSource(scriptedSource([
+        { tick: pin, presses: [use({ item: "extinguisher", kind: "pull_pin" })] },
+        { tick: pin + 13, presses: [use({ item: "extinguisher", kind: "blast", men: ["Vince"] })] },
+        { tick: pin + 15, presses: [use({ item: "extinguisher", kind: "release" })] },
+      ], config));
       let on = -1;
       let off = -1;
       let said: { startTick: number; endTick: number } | null = null;
       const during: (number | null)[] = [];
-      for (let i = 0; i < 1300; i++) {
+      const latest = pin + 15 + MARK_HOLD.waitTicks + MARK_HOLD.maxLineTicks + fade + 2;
+      while (w.tick < latest) {
         night.engine.step(1);
         const until = w.shop.marks.Vince.frostUntil;
         if (until !== null && on < 0) on = w.tick;
@@ -69,11 +89,13 @@ describe("a real night: the extinguisher at Vince", () => {
           during.push(until);
         }
       }
-      return { on, off, said, during };
+      return { delivered: delivery.tick, pin, on, off, said, during };
     };
     const got = play();
-    const fade = Math.round(config.shop.frostThawSeconds * config.clock.tickHz);
+    expect(got.pin).toBeGreaterThan(got.delivered);
+    expect(got.on).toBe(got.pin + 14);
     expect(got.said).not.toBeNull();
+    expect(got.said!.startTick).toBeGreaterThanOrEqual(got.on - 1);
     expect(got.during.length).toBeGreaterThan(0);
     // From the first tick the shop sees the line on, the mark's end is the line's end + the fade.
     for (const until of got.during.slice(1)) expect(until).toBe(got.said!.endTick + fade);
