@@ -881,3 +881,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED on RK2 68f2fc8995 + an uncommitted probe (removed): made world, Vince's raise of 6 (5 of his roll + 1 rail stack), arms NONE / SHAPE / HAND, exit 0, 5 s, 3 passed: his 6 -> 0, pot +6, change_out stamps 0, heldChange lists and closes nothing, others unchanged.
 - Seen, not asserted: registered, his raise is variant 2; in HAND the own mark stays on the 7 pieces (4-stack shapes not compared, UNKNOWN). Mail 2259; men_builder has the file.
 - B10697: RK-vs-ABC src/tests diff (54 files, 10 of src) sent to sal_scene_second. Old g1920 group stopped at 317 s (exit 143, log kept), requeued behind B10683.
+
+### Dec 17, 12:54 PM MT — B10683 first reads, B10703 (private; nothing MET; a real headset UNKNOWN)
+- New additive file tests/men.own-break-contract.seed1-anchored.test.ts; private RK3 6a6d6f7016 = RK2 + it (tsc exit 0). MEASURED RK3: exit 1, 160 s, Vince passed (1 qualifying exchange, start 24200, pin +4), Donnie bound (start 28016, pin -60) then my own written-twice control failed (cause not yet measured).
+- MEASURED on DR3 4db67f3724 (the Q39 clock), same file copied in and removed: exit 0, 156 s, 2 passed, both starts on the pins (+0), 25 frames each.
+- Second form RK3c 1703fccf70 (controls on a free tick, exchange printed whole) and probe (c) (close on every tick with the break tick; the 4-stack path beside the 6) queued. Mails 2260, 2261.
+- Old queue: IT3-shop on IT4 exit 1, shop.nomoney 5 failed (seeds 166, 22, 52), visible, untouched; SFA2 family rest exit 0, 36 passed.
