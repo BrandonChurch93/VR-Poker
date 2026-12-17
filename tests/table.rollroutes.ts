@@ -62,8 +62,21 @@ export type RouteRow = {
  * ONE such tick is the rule's own: the tick the roll came to rest, read after the step; the table reads the roll
  * lying on its next tick and stamps all six anew on it. So one is passed only as the hold's LAST tick with the
  * later sending on the very next tick; any other, or a second, is a fault.
+ * LET GO OUT OF THE DEALER'S REACH, BOUNDED (the lead's B9380 and B9504, Dec 16, 2026: "bounded proof with positive
+ * and negative controls"; rollways.ts, B9355: the roll that comes to lie out of his reach is marked once,
+ * `handOffBack`, and slides to its owner's roll place before it is stamped anew). Read off the roll of the break on
+ * every tick the stack is held back: `outAt` the table's mark (`handOffBack`, its tick), `outLetGo` the tick the
+ * table read it in no hand (`handOffLetGo`); of the `pastFree` ticks, `pastOut` those on which the roll had that
+ * mark, and `pastBareAt` the last one on which it had not. With the mark: the roll may lie at rest in no hand on
+ * marked ticks (it waits LET_GO.restTicks, and lies again at its place), and on ONE unmarked tick, the tick before
+ * the mark (it came to rest after the table's step); the hold's last tick is followed by the later sending on the
+ * very next tick; and from `outLetGo` to that sending is no more than OUT_OF_REACH_MOST_TICKS. Past that it is a
+ * fault and is named (a roll that lies locked out of his reach, or with no reading of his reach registered, never
+ * passes). With no mark every word above stands as it was.
  */
-export type Held = { broke: number; ticks: number; missed?: number; missedMm?: number; owner?: string | null; unheld?: number; onWay?: number; bound?: number; from?: number; to?: number; out?: number; seen?: number; past?: number; pastHeld?: number; pastFall?: number; pastFree?: number; pastFreeAt?: number; after?: HeldAfter };
+/** The hard cap, in ticks, from the roll let go out of the dealer's reach to all six stamped anew. MEASURED 62 (seed 1987, LAY_AT 400,200). */
+export const OUT_OF_REACH_MOST_TICKS = 90;
+export type Held = { broke: number; ticks: number; missed?: number; missedMm?: number; owner?: string | null; unheld?: number; onWay?: number; bound?: number; from?: number; to?: number; out?: number; seen?: number; past?: number; pastHeld?: number; pastFall?: number; pastFree?: number; pastFreeAt?: number; pastOut?: number; pastBareAt?: number; outAt?: number; outLetGo?: number; after?: HeldAfter };
 /**
  * What a stack of the change did when the table's hold on it ended and no later sending took it (the lead's B8982:
  * "report explicitly what a holder sees if he outwaits it"; his mail of 3:43 PM, Dec 16: "test late releases after
@@ -153,7 +166,18 @@ export const heldBackLacks = <R extends RouteRow>(r: R, rows: readonly R[], deal
       if (typeof h.past !== "number" || typeof h.pastFree !== "number") out.push(`held back to tick ${h.to}, at or past its limit ${h.bound}`);
       else if (h.past !== h.to - h.bound + 1 || (h.pastHeld ?? 0) + (h.pastFall ?? 0) + h.pastFree !== h.past) out.push(`held back to tick ${h.to}, at or past its limit ${h.bound}: its roll was read on ${(h.pastHeld ?? 0) + (h.pastFall ?? 0) + h.pastFree} of those ${h.to - h.bound + 1} ticks (counted ${h.past})`);
       else if (h.pastFree === 1 && h.pastFreeAt === h.to && rows.some((x) => x.id === r.id && x.sent === h.to! + 1 && x.again?.broke === h.broke)) { /* the tick the roll came to rest: stamped anew on the next */ }
+      else if (h.pastFree > 0 && typeof h.outAt === "number") {
+        // OUT OF THE DEALER'S REACH (B9380): free ticks with the table's mark on the roll, and the one before the mark.
+        const bare = h.pastFree - (h.pastOut ?? 0);
+        if (bare > 1 || (bare === 1 && h.pastBareAt !== h.outAt - 1)) out.push(`held back to tick ${h.to}, past its limit ${h.bound}, on ${bare} of ${h.past} ticks with its roll in no hand of the player's, not falling and with no mark of lying out of the dealer's reach (the mark ${h.outAt}, the last such tick ${String(h.pastBareAt)})`);
+        if (h.pastFreeAt !== h.to || !rows.some((x) => x.id === r.id && x.sent === h.to! + 1 && x.again?.broke === h.broke)) out.push(`held back to tick ${h.to}, past its limit ${h.bound}: its roll lay out of the dealer's reach (the mark ${h.outAt}) and no sending is stamped anew on the tick after the roll last lay in no hand (${String(h.pastFreeAt)})`);
+      }
       else if (h.pastFree > 0) out.push(`held back to tick ${h.to}, past its limit ${h.bound}, on ${h.pastFree} of ${h.past} ticks with its roll in no hand of the player's and not falling`);
+    }
+    // THE HARD CAP (B9380), before the limit or past it: from the roll let go to the last tick it was held back.
+    if (typeof h.outAt === "number" && typeof h.to === "number") {
+      if (typeof h.outLetGo !== "number") out.push(`its roll is marked out of the dealer's reach (${h.outAt}) with no tick of its let go written`);
+      else if (h.to + 1 - h.outLetGo > OUT_OF_REACH_MOST_TICKS) out.push(`its roll was let go out of the dealer's reach on tick ${h.outLetGo} (the mark ${h.outAt}) and the change was still held back ${h.to + 1 - h.outLetGo} ticks after: over the hard cap ${OUT_OF_REACH_MOST_TICKS}`);
     }
     // THE HOLD ENDED WITH NO LATER SENDING (the holder outwaited it): what the stack did then is named. Never a pass.
     if (h.after) out.push(`its hold ended on tick ${h.after.tick} (+${h.after.tick - h.broke} from the break) with the roll not handed over: ${h.after.alone ? "written with NO hand at it" : "written with a hand's action"}, out of the dealer's hand and not lying on ${h.after.air} ticks, ${h.after.mm.toFixed(0)} mm, ${h.after.rest === undefined ? "not read to its rest" : `lying +${h.after.rest - h.broke}`}`);

@@ -208,6 +208,36 @@ describe("a sending the table withdrew is no break the dealer carried, by the ta
     expect(of(late({ past: 135, pastHeld: 135, pastFall: 0, pastFree: 0 }).filter((r) => !r.again))).toEqual(["no later sending of it (it is still withdrawn at the end of the read: OPEN, not a pass)"]);
   });
 
+  // LET GO OUT OF THE DEALER'S REACH, BOUNDED (the lead's B9380, B9504: "bounded proof with positive and negative
+  // controls"). CONSTRUCTED on the numbers MEASURED in the played run (seed 1987, LAY_AT 400,200; ticks moved so the
+  // break is 500): the roll let go 1172, lying 1189 (one tick unmarked), marked 1190, leaves 1196, lies again 1233,
+  // all six stamped anew 1234: 54 falling, 8 free (7 marked, 1 not, the tick before the mark), 62 from the let go.
+  it("OUT OF THE DEALER'S REACH, CONSTRUCTED: marked free ticks and the one before the mark lack nothing within the cap; RED: no mark, two unmarked, an unmarked tick elsewhere, no sending on the next tick, no let go written, one tick over the cap (before the limit too)", () => {
+    const out = (past: Partial<NonNullable<RouteRow["held"]>>, anew = 1234): RouteRow[] =>
+      [wRoll({ held: { ...wRoll().held!, missed: 620 } }), ...IDS.map((id) => wChange(id, { held: { ...wChange(id).held!, ticks: 614, to: 1233, past: 134, pastHeld: 72, pastFall: 54, pastFree: 8, pastFreeAt: 1233, pastOut: 7, pastBareAt: 1189, outAt: 1190, outLetGo: 1172, ...past } })), aRoll({ sent: anew, letGo: anew + 165 }), ...IDS.map((id) => aChange(id, { sent: anew, letGo: anew + 205 }))];
+    const of = (rows: RouteRow[]) => heldBackLacks(rows.find((r) => r.id === "stack.You.15" && r.sent === 500)!, rows, "Sal", MEN, 5, 600, dealerLacks);
+    // POSITIVE
+    expect(lacksIn(out({}))).toEqual(["roll.You.0: whole", ...IDS.map((id) => `${id}: whole`)]);
+    expect(of(out({ pastOut: 8, pastBareAt: undefined }))).toEqual([]);
+    // at the cap exactly: let go 1144, 90 ticks to the sending
+    expect(of(out({ outLetGo: 1144, past: 134, pastHeld: 44, pastFall: 82 }))).toEqual([]);
+    // NEGATIVE
+    // no mark of the table's on the roll (no reading of his reach, REACH_OFF): as it always was
+    expect(of(out({ outAt: undefined, outLetGo: undefined, pastOut: undefined, pastBareAt: undefined }))).toEqual(["held back to tick 1233, past its limit 1100, on 8 of 134 ticks with its roll in no hand of the player's and not falling"]);
+    expect(of(out({ pastOut: 6 }))[0]).toContain("on 2 of 134 ticks with its roll in no hand of the player's, not falling and with no mark of lying out of the dealer's reach");
+    expect(of(out({ pastBareAt: 1180 }))[0]).toContain("on 1 of 134 ticks with its roll in no hand of the player's, not falling and with no mark of lying out of the dealer's reach (the mark 1190, the last such tick 1180)");
+    expect(of(out({}, 1240))[0]).toContain("no sending is stamped anew on the tick after the roll last lay in no hand (1233)");
+    expect(of(out({ pastFreeAt: 1230 }))[0]).toContain("no sending is stamped anew on the tick after the roll last lay in no hand (1230)");
+    expect(of(out({ outLetGo: undefined }))).toEqual(["its roll is marked out of the dealer's reach (1190) with no tick of its let go written"]);
+    expect(of(out({ outLetGo: 1143, pastHeld: 43, pastFall: 83 }))).toEqual(["its roll was let go out of the dealer's reach on tick 1143 (the mark 1190) and the change was still held back 91 ticks after: over the hard cap 90"]);
+    // locked out of his reach (sent once, still not reached): free and marked for 300 ticks, never whole
+    expect(of(out({ outLetGo: 934, pastHeld: 0, pastFall: 54, pastFree: 80, pastOut: 79 }))).toEqual(["its roll was let go out of the dealer's reach on tick 934 (the mark 1190) and the change was still held back 300 ticks after: over the hard cap 90"]);
+    // BEFORE THE LIMIT the cap holds too: held to 899, nothing past 1100, let go 700
+    const early = [wRoll({ held: { ...wRoll().held!, missed: 620 } }), ...IDS.map((id) => wChange(id, { held: { ...wChange(id).held!, ticks: 280, to: 899, outAt: 720, outLetGo: 700 } })), aRoll({ sent: 900, letGo: 1065 }), ...IDS.map((id) => aChange(id, { sent: 900, letGo: 1105 }))];
+    expect(of(early)).toEqual(["its roll was let go out of the dealer's reach on tick 700 (the mark 720) and the change was still held back 200 ticks after: over the hard cap 90"]);
+    expect(of(early.map((r) => (r.held && r.kind !== "roll_in" ? { ...r, held: { ...r.held, outLetGo: 810 } } : r)))).toEqual([]);
+  });
+
   it("the roll withdrawn with none of its change (some of it was out already, rollways.ts `missed`) is asked for the roll alone; a mark on a man's own piece, or on the dealer's piece with an own mark, is UNCLASSIFIED", () => {
     const rows = [wRoll(), aRoll(), ...IDS.map((id) => aChange(id, { sent: 500, again: undefined }))];
     expect(routesOf(rows, "Sal", MEN).heldback.map((r) => r.id)).toEqual(["roll.You.0"]);
