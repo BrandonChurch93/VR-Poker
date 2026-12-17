@@ -1,4 +1,4 @@
-// B9668: A THING THAT GOES BY THE FLOOR: HIS HAND GOES UNDER THE TABLE, IT DOES NOT STEP THERE
+// B9668, B9747: BOTH WRISTS AT EVERY HANDOFF, WHETHER THE THING IS CARRIED OR GOES BY THE FLOOR.
 // (src/scenes/sal/built/serve.ts, the by-floor leg of `servePlanAt` and `sideOut` of `serveLeanAt`; man.ts
 // where the arm that reached is eased out). Tests only: nothing here is read by the build.
 //
@@ -116,23 +116,27 @@ const most = (w: Walk, from: number, to: number, hand: "R" | "L"): { m: number; 
   for (let t = from; t <= to; t++) { const d = step(w, t, hand); if (d > m) [m, at] = [d, t]; }
   return { m, at };
 };
-/** The last two steps of his body in the reach, before the slide: did the reach itself end within the bar? */
-const reachEndedClean = (w: Walk, s: Slide): boolean =>
-  most(w, s.first - 2 * K, s.first - 1, "L").m <= STEPS.stepMostM && most(w, s.first - 2 * K, s.first - 1, "R").m <= STEPS.stepMostM;
-
 /**
- * The checks of one by-floor slide: no wrist steps over the table's bar from the slide's first tick to its
- * last, and the shove is still a shove under the table (at the middle of the slide the hand on the thing's
- * side is below the felt: a hand kept up over the rail would pass the bar and fail this).
+ * Both hands on every order, including a change of side and an order whose reach itself
+ * ended over the bar before B9747. Start a whole arm ease before the slide, not at creation.
+ * Include the release as well as the trip out. Never filter the orders by how the pose did.
  */
 const checkSlide = (w: Walk, s: Slide, where: string): string => {
-  const R = most(w, s.first, s.last, "R"), L = most(w, s.first, s.last, "L");
-  expect(R.m, `${where}: right wrist, ${s.item} by the floor, largest step (tick ${R.at}, ${R.at - s.first} into the slide)`).toBeLessThanOrEqual(STEPS.stepMostM);
-  expect(L.m, `${where}: left wrist, ${s.item} by the floor, largest step (tick ${L.at}, ${L.at - s.first} into the slide)`).toBeLessThanOrEqual(STEPS.stepMostM);
+  const steps = (["L", "R"] as const).map((hand) => {
+    const reach = most(w, s.first - Math.max(SERVE_ARM_EASE_TICKS, 2 * K), s.first - 1, hand);
+    const slide = most(w, s.first, s.last, hand);
+    for (const { m, at } of [reach, slide]) {
+      expect(m, `${where}: ${s.item}, wrist ${hand}, tick ${at}, ${at - s.first} from slide start`).toBeLessThanOrEqual(STEPS.stepMostM);
+    }
+    return `${hand} ${mm(reach.m)}/${mm(slide.m)}`;
+  });
+  const summary = `${s.item} (${s.side}) ${steps.join(", ")}`;
+  if (!s.byFloor) return summary;
+  // A hand kept up over the rail would pass the step bar but would never make the shove.
   const mid = s.first + Math.floor((s.last - s.first) / 2);
   const hand = w.drawn.get(mid)![s.side!];
   expect(hand[1], `${where}: ${s.item}: his ${s.side} wrist at the middle of the slide (tick ${mid}) is under the felt`).toBeLessThan(TABLE.feltY);
-  return `${s.item} (${s.side}) R ${mm(R.m)} at +${R.at - s.first}, L ${mm(L.m)} at +${L.at - s.first}, wrist at the middle ${mm(TABLE.feltY - hand[1])} mm under the felt`;
+  return `${summary}, ${mm(TABLE.feltY - hand[1])} mm under the felt`;
 };
 
 const NIGHTS: readonly { name: string; opts: NightOptions; buys: Buys }[] = [
@@ -140,23 +144,24 @@ const NIGHTS: readonly { name: string; opts: NightOptions; buys: Buys }[] = [
   { name: "night.first, five buys", opts: { preset: "night.first", mode: "live", seed: 1, byHands: true, autoplay: false }, buys: FIVE },
 ];
 
-describe("B9668: a thing that goes by the floor: his hand goes under the table within the table's bar", () => {
+describe("B9668, B9747: both wrists through the reach, carry or shove, and release", () => {
   for (const tier of ["rough", "film"] as const) {
     for (const n of NIGHTS) {
-      it(`${tier}: ${n.name}: every slide by the floor whose reach ended within the bar: no wrist over the bar through the slide, on his left and on his right, and the shove is under the felt`, async () => {
+      it(`${tier}: ${n.name}: neither wrist steps over the bar; every floor shove goes below the felt; every carry rides the hand`, async () => {
         const { seats, leave } = await seated(tier);
         try {
           const w = walk(seats, n.opts, n.buys);
-          expect(w.slides.length, "slides").toBe(n.buys.length);
+          expect(w.slides.map((s) => s.item), "all orders, in order").toEqual(n.buys.map(([, item]) => item));
           expect(w.slides.every((s) => s.byFloor !== null), "every slide's thing was made and its way read").toBe(true);
-          const floor = w.slides.filter((s) => s.byFloor && reachEndedClean(w, s));
+          const floor = w.slides.filter((s) => s.byFloor);
           // Witnessed: by the floor on his left and on his right (the arm that reached is not the arm that shoves).
           expect(floor.filter((s) => s.side === "L").length, "by the floor, on his left").toBeGreaterThan(0);
           expect(floor.filter((s) => s.side === "R").length, "by the floor, on his right").toBeGreaterThan(0);
-          const said = floor.map((s) => checkSlide(w, s, `${tier}, ${n.name}`));
+          const said = w.slides.map((s) => checkSlide(w, s, `${tier}, ${n.name}`));
           // The hand that carries keeps its hold: a thing carried on his right while the arm that reached goes
           // home, and a thing carried on his left, ride his hand as rigidly as ever on the slide's first ticks.
           const carried = w.slides.filter((x) => x.byFloor === false);
+          expect(carried.filter((x) => x.side === "L").length, "carried on his left").toBeGreaterThan(0);
           expect(carried.filter((x) => x.side === "R").length, "carried on his right").toBeGreaterThan(0);
           const rode = carried.map((x) => {
             const g = [...x.gaps.entries()].filter(([t]) => t <= x.first + SERVE_ARM_EASE_TICKS).map(([, v]) => v);
@@ -165,29 +170,9 @@ describe("B9668: a thing that goes by the floor: his hand goes under the table w
             expect(play, `${tier}, ${n.name}: ${x.item} carried on his ${x.side}: his hold against the thing over the slide's first ${SERVE_ARM_EASE_TICKS} ticks`).toBeLessThanOrEqual(HOLD_RIDES_M);
             return `${x.item} (${x.side}) ${mm(play)}`;
           });
-          console.log(`MEASURED ${tier}, ${n.name}: slides ${w.slides.map((s) => `${s.item} ${s.byFloor ? "floor" : "carried"}/${s.side}`).join(", ")}. By the floor: ${said.join("; ")}. Carried, the play of his hold against the thing over the first ${SERVE_ARM_EASE_TICKS} ticks, mm: ${rode.join(", ")}`);
+          console.log(`MEASURED ${tier}, ${n.name}: reach/slide wrist maxima (mm): ${said.join("; ")}. Carry play over the first ${SERVE_ARM_EASE_TICKS} ticks (mm): ${rode.join(", ")}`);
         } finally { leave(); }
       }, 300_000);
     }
-
-    // OPEN, NOT SOLVED BY B9668 (reported to the lead). The extinguisher's start over the rail is beside his
-    // left shoulder: his elbow turns over on the way up there in the reach (MEASURED his left wrist 166.1 mm on
-    // the reach's last tick, before and after B9668) and again on the way back out (516.3 mm before B9668,
-    // 105.6 mm after). `it.fails` holds while the fault stands and goes red on the day it is mended, so this
-    // marker cannot outlive the fault. The slides are chosen by what the pose does (the reach itself ended
-    // over the bar), not by name.
-    it.fails(`${tier}: OPEN: a slide by the floor whose reach itself ended over the bar (the extinguisher) is within the bar too`, async () => {
-      const { seats, leave } = await seated(tier);
-      try {
-        const n = NIGHTS[0];
-        const w = walk(seats, n.opts, n.buys);
-        const open = w.slides.filter((s) => s.byFloor && !reachEndedClean(w, s));
-        console.log(`MEASURED ${tier}, ${n.name}, OPEN: ${open.map((s) => `${s.item}: reach's last steps L ${mm(most(w, s.first - 2 * K, s.first - 1, "L").m)} mm, slide L ${mm(most(w, s.first, s.last, "L").m)} mm at +${most(w, s.first, s.last, "L").at - s.first}`).join("; ") || "none"}`);
-        for (const s of w.slides.filter((x) => x.byFloor)) {
-          expect(reachEndedClean(w, s), `${s.item}: the reach ended within the bar`).toBe(true);
-          checkSlide(w, s, `${tier}, ${n.name}`);
-        }
-      } finally { leave(); }
-    }, 300_000);
   }
 });

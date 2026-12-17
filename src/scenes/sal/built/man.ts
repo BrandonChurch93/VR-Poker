@@ -686,10 +686,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
   /** How much of the lift over his money there is on this draw (B2905 (A); `moneyLiftShare`): 1 with money standing in his place. */
   let salMoneyShare = 1;
-  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false, railSink = 0): void => {
+  const _beforeRelease = new THREE.Quaternion();
+  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false, railSink = 0, share = 1): void => {
     root.updateMatrixWorld(true);
     for (const { side, arm, probes, tips, skin } of blendArms) {
       if (!arm || (onlySide && side !== onlySide)) continue;
+      if (share < 1) _beforeRelease.copy(arm.quaternion);
       for (let iter = 0; iter < 5; iter++) {
         let maxDip = 0;
         let worstX = 0;
@@ -764,6 +766,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (arm.parent) arm.parent.getWorldQuaternion(_parent);
         else _parent.identity();
         arm.quaternion.copy(_parent.invert()).multiply(_want);
+        arm.updateMatrixWorld(true);
+      }
+      // Ease the whole correction, not each iteration (that would apply the share up to five times).
+      if (share < 1) {
+        arm.quaternion.slerp(_beforeRelease, 1 - share);
         arm.updateMatrixWorld(true);
       }
     }
@@ -2960,8 +2967,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (!fineStep && mayPlayLine && linePlay(world, tick)) order.push("line");
     else if (!fineStep && mayPlayLine && cashReach(world, tick)) order.push("cash");
     if (servePlan) {
-      // B9668: the thing of his serve went to the side his reach was not on: the arm that reached goes home over
-      // the arm's ease while his other arm serves, and does not step. Laid BEFORE the serving arm, which is
+      // B9747: both hands get ready, then the spare goes home. Laid BEFORE the serving arm, which is
       // solved last as it always was (MEASURED laid after it: the wrist's guard, asked once more, turned the
       // hand that holds the thing, up to 37.0 mm into it on the slide's first ticks; tests/scene.sal.serve 8, 9).
       if (serveSideOut && serveSideOut.side !== servePlan.side) {
@@ -3027,8 +3033,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
       liftBlendClearance(offSide, 0, 0, 1, true);
-      if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
-        liftBlendClearance(servePlan.side, 0, 0, 1, true);
+      if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable) {
+        // B9747: do not snap from a locked carry to full lift on the second tick of the push.
+        const lift = servePlan.releaseLift ?? (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99) ? 1 : 0);
+        if (lift > 0) liftBlendClearance(servePlan.side, 0, 0, 1, true, 0, lift);
       }
       order.push(isSlidePlan ? "slide" : "serve");
     }

@@ -540,8 +540,7 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
         stageRoot.getObjectByName("table (plain shapes, no browser)");
       expect(tableGroup, "table root must be mounted on stage").toBeDefined();
       if (tableGroup) {
-        tableGroup.traverse((o) => {
-          if (!o.visible) return;
+        tableGroup.traverseVisible((o) => {
           if (o instanceof THREE.InstancedMesh) {
             const rows = o.userData?.rows as string[] | undefined;
             if (Array.isArray(rows)) {
@@ -552,6 +551,11 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
                 }
               }
             }
+          } else if (o.parent?.name === "table.thing.lighter.hinged" && o.userData.thingId === uid) {
+            // One visible slot is one lighter, with a separate case and hinged lid.
+            const parts = o.children.filter((part) => part.visible && part instanceof THREE.Mesh);
+            expect(parts.map((part) => part.name)).toEqual(["lighter.body", "lighter.lid"]);
+            table += 1;
           } else if (o.name === uid || o.name.startsWith(`${uid}.`)) {
             table += 1;
           }
@@ -621,6 +625,7 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
           for (const ownId of ownIds) {
             const ownCounts = countDrawnCopies(stage.root, ownId);
             expect(ownCounts.table, `${tier}/${item} tick=${tick} non-bought ${ownId}`).toBeGreaterThanOrEqual(1);
+            if (ownId === "table.own.lighter") expect(ownCounts.table).toBe(1);
           }
 
           const primary = world.things.list.find((t) => t && t.id === uid);
