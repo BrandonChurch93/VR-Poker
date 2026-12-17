@@ -580,7 +580,7 @@ export const system: System = {
     warmFreePlace(world.things, ctx.clock);
   },
 
-  step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
+  step(world: World, inputs: Inputs, tick: number, ctx: Ctx) {
     const things = world.things;
     repairTableThings(things.list);
     const clock = ctx.clock;
@@ -683,7 +683,8 @@ export const system: System = {
           const lost = more !== undefined && more !== null && hand.tracked === false;
           if (!went) {
             const fromHand = !lost && !sent && more?.lastHeld === was.holds && more.letGoAt === safeTick;
-            release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined);
+            const returnLook = fromHand && hand.holds === null && inputs.hands[side]?.intoFan === was.holds;
+            release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined, returnLook);
           }
           dieLetGo(things, was.holds, mate, went ? sent : null, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, safeTick);
         }
