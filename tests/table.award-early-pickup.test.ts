@@ -1635,7 +1635,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
       const topTop = top.p[1] + halfOf(top);
       // the hand's grip point: its palm (HAND.palmBelowM under it) at the upper stack's middle height, over the lower's top
       const gy = top.p[1] + HAND.palmBelowM;
-      const g = (alongMm: number, y = gy): V3 => [top.p[0] + long[0] * alongMm / 1000, y, top.p[2] + long[2] * alongMm / 1000];
+      const g = (alongMm: number, y = gy): V3 => [lay[0] + long[0] * alongMm / 1000, y, lay[2] + long[2] * alongMm / 1000];
       const set = (side: "left" | "right", at: V3) => { world.hands[side].wrist.p = [point[0], topTop + 0.03, point[2] + 0.09]; world.things.handWas[side] = { p: at, holds: null }; };
       set("left", g(-76)); set("right", [0.4, gy, 0.4]);
       /** one tick: the hands unit's asking for a hand that moved, then the table's shove as it is, then the solver stood in for */
@@ -1693,7 +1693,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const negatives: [string, (m: ReturnType<typeof made>) => void, ("left" | "right")?][] = [
       ["the hand went away across the felt and came back", (m) => { const here = m.world.things.handWas.left.p as V3; m.tick("left", m.g(-400)); m.tick("left", here); }],
       ["the hand went back up 1 mm and came down again", (m) => { const here = m.world.things.handWas.left.p as V3; m.tick("left", [here[0], m.gy + 0.001, here[2]]); m.tick("left", here); }],
-      ["the other hand shoved the upper 2 ticks across its short side", (m) => { const side = (k: number): V3 => [m.top.p[0] - shortSide[0] * (0.07 - 0.004 * k), m.gy, m.top.p[2] - shortSide[2] * (0.07 - 0.004 * k)]; m.set("right", side(0)); m.tick("right", side(1)); m.tick("right", side(2)); for (let k = 0; k < 8; k++) m.tick("right", null); m.set("right", [0.4, m.gy, 0.4]); }],
+      ["the other hand shoved the upper 2 ticks across its short side", (m) => { const c = at3(m.top.p); const side = (k: number): V3 => [c[0] - shortSide[0] * (0.07 - 0.004 * k), m.gy, c[2] - shortSide[2] * (0.07 - 0.004 * k)]; m.set("right", side(0)); m.tick("right", side(1)); m.tick("right", side(2)); for (let k = 0; k < 8; k++) m.tick("right", null); m.set("right", [0.4, m.gy, 0.4]); }],
       ["the upper left the pile (lies 200 mm off, at rest)", (m) => { m.top.p[0] += long[0] * 0.2; m.top.p[2] += long[2] * 0.2; m.top.p[1] = m.low.p[1]; }],
       ["the upper changed owner (the pot's)", (m) => { m.top.owner = null as never; }],
       ["the upper is a man's", (m) => { m.top.owner = "Vince" as never; }],
