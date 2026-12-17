@@ -105,6 +105,16 @@ interface AbortRewind {
   snapshot: TakeOffSnapshot;
   abortAge: number;
   abortTick: number;
+  /**
+   * B9711 (the lead): where his holds stood in his performance on the tick of the call. The reach runs back on
+   * the way it came: its rest end is this, and not the hold of the action he is in by then. MEASURED in
+   * tests/scene.sal.takeoff-draw.test.ts (the draw sent at age 45: called off at 46, "deal the draw" from 48):
+   * with the live hold for the rest end the way back took a share of every whole step of his deal (the hold
+   * about 55 and 53 mm into ages 64 and 68) and the wrist stepped 60.4 and 134.7 mm there; with this the wrist
+   * steps at most 57.8 mm (into age 85) on the whole run back, rough and film. His arm comes to the action he
+   * is in over the run back's last 16 ticks, by the reach's own arm weight, as the rig lays it (./serve.ts).
+   */
+  restHold: Record<ServeSide, Vec3>;
 }
 
 /**
@@ -539,6 +549,7 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
           snapshot: active,
           abortAge: active.lastAge,
           abortTick: tick,
+          restHold: { L: [restHold.L[0], restHold.L[1], restHold.L[2]], R: [restHold.R[0], restHold.R[1], restHold.R[2]] },
         };
       }
       active = null;
@@ -550,7 +561,7 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
           return null;
         }
         const effectiveAge = rewind.abortAge - elapsed;
-        return takeOffPlanAtAge(rewind.snapshot, null, effectiveAge, restShoulder, restHold, palmReachM);
+        return takeOffPlanAtAge(rewind.snapshot, null, effectiveAge, restShoulder, rewind.restHold, palmReachM);
       }
 
       return null;
