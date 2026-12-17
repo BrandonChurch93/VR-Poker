@@ -3371,9 +3371,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         riseLeft(riseM);
       }
     }
+    // The deal builds its empty reach from the old clip, not the live shop
+    // pose. On its first moving step it would overwrite the entire outgoing
+    // arm (321.8 mm in one tick). Ease that arm from the computed reach
+    // instead. Only the empty left hand can be deferred, never a held deck.
+    const emptyDeal = dealKeys && !servePlan && !fineStep && !carryingCutSip && !cutSipEase &&
+      now.as === "PLAYS" && !now.stroke && now.name === rawNow.name && now.step < dealKeys.still;
+    const dealExit = emptyDeal && !glassCarriedNow
+      ? serveArmOut?.side === "L" ? serveArmOut : serveSpareOut?.side === "L" ? serveSpareOut : null
+      : null;
     // B9815: his spare arm under the action that cut the serve (above): laid as the serving arm's is just below
     // and BEFORE it, as under a plan; then kept out of his standing glass. Not with his glass in a hand.
-    if (serveSpareOut && !servePlan && !glassCarriedNow) {
+    if (serveSpareOut && serveSpareOut !== dealExit && !servePlan && !glassCarriedNow) {
       serveRig.applyArm(serveSpareOut, () => wristGuard.apply());
       spareGlassClear(serveSpareOut.side, safeWorld, safeTick);
       order.push("serveSpareOut");
@@ -3382,7 +3391,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // does not step (it was that action's at once: his left wrist went 281 mm in the tick his ante cut a reach
     // under the table). Laid on his arm as that action and its layers above have it, by the share the plan
     // gives; his pay and the clear of his money below keep the last word. Not with his glass in that hand.
-    if (serveArmOut && !servePlan && !glassCarriedNow) {
+    if (serveArmOut && serveArmOut !== dealExit && !servePlan && !glassCarriedNow) {
       serveRig.applyArm(serveArmOut, () => wristGuard.apply());
       // The purchase can still be crossing the rail when play interrupts. Use the
       // same clearance as the uninterrupted pose, fading with the serving arm.
@@ -3711,6 +3720,44 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       if (!straightWay) {
         const held = dealRideHeld(now.name, now.step, dealKeys.still);
         if (held > 0) rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), held);
+      }
+      if (dealExit) {
+        const t = dealExit.armIn ?? 1;
+        // From below the rim, first come up outside it (the second half
+        // of seamShares). Once clear, walk the wrist from that crest to
+        // the moving empty deal hand in room space. Blending three bone
+        // rotations instead overshoots the deck and doubles back.
+        if (dealExit.underTable && dealExit.phase === "reaching_under" && t < 0.5 &&
+            arm.upper && arm.fore && arm.hand?.parent && collar) {
+          arm.hand.getWorldPosition(_drWrist);
+          arm.hand.getWorldQuaternion(_drWant);
+          _drQU.copy(arm.upper.quaternion);
+          _drQF.copy(arm.fore.quaternion);
+          _drQH.copy(arm.hand.quaternion);
+          _drNC.copy(collar.quaternion);
+          serveRig.applyArm({ ...dealExit, armIn: 0.5 }, () => wristGuard.apply());
+          const towardRim = t + 0.5 * smoothstep01(2 * t);
+          _drWrist.lerp(arm.hand.getWorldPosition(_drB), towardRim);
+          // His fingers sweep over his tumbler. Climb one glass height
+          // through the crossing, zero at either end. A level path makes
+          // the glass guard pull him back and release him in one tick.
+          _drWrist.y += GLASS_SOLID[1] * 4 * towardRim * (1 - towardRim);
+          _drWant.slerp(arm.hand.getWorldQuaternion(_drStep), towardRim);
+          collar.quaternion.slerp(_drNC, 1 - towardRim);
+          arm.upper.quaternion.slerp(_drQU, 1 - towardRim);
+          arm.fore.quaternion.slerp(_drQF, 1 - towardRim);
+          arm.hand.quaternion.slerp(_drQH, 1 - towardRim);
+          reachWrist(arm, _drWrist);
+          arm.hand.quaternion.copy(arm.hand.parent.getWorldQuaternion(_drStep).invert()).multiply(_drWant);
+          wristGuard.apply();
+          liftBlendClearance("L");
+          spareGlassClear("L", safeWorld, safeTick);
+        } else {
+          serveRig.applyArm(dealExit, () => wristGuard.apply());
+        }
+        if (dealExit === serveSpareOut) spareGlassClear("L", safeWorld, safeTick);
+        if (dealExit.overRail) clearCarryElbows(dealExit.overRail * (dealExit.armIn ?? 1), "L");
+        order.push(dealExit === serveSpareOut ? "serveSpareOut" : "serveOut");
       }
     }
     // First plant both arms on the moving body. A physical catch on the
