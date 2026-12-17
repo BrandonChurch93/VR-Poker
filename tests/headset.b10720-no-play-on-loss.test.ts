@@ -6,9 +6,9 @@ import { config } from "../src/core/config";
 import { headsetSource, noHeadsetHand, type HeadsetFrame } from "../src/core/headset";
 import { createRandom } from "../src/core/random";
 import { stillInputs, type HandSide, type Inputs } from "../src/core/world";
-import { add, scale, sub } from "../src/hands/math";
+import { add, qSlerp, scale, sub } from "../src/hands/math";
 import { scriptFor } from "../src/hands/player-script";
-import { CURLS } from "../src/hands/poses";
+import { carryPose, CURLS } from "../src/hands/poses";
 import { jointsOf } from "../src/hands/skeleton";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { moreOf } from "../src/hands/system";
@@ -23,20 +23,22 @@ for (const kind of ["controller", "tracked"] as const) it(kind + ": tracking los
   const n = startNight({ preset: "night.later", seed, mode: "live", byHands: true, autoplay: false });
   const w = n.engine.world;
   let current: HeadsetFrame | null = null;
-  const src = headsetSource(() => current, stillInputs(0, config));
+  const source = () => headsetSource(() => current, stillInputs(0, config));
+  let src = source();
   n.setSource(src);
   const log: string[] = [], reads: string[] = [];
   const prompt = () => w.game.pending?.actor === "You" ? w.game.pending.what : null;
   const thing = (id: string) => w.things.list.find(t => t.id === id)!;
   const mine = () => tablePort.playerCards(w).map(c => c.id).sort();
-  const tick = (x: Inputs, lost?: HandSide | "both") => {
+  let mode = kind;
+  const tick = (x: Inputs, lost?: HandSide | "both" | "gap") => {
     const hand = (s: HandSide) => {
       const h = x.hands[s];
       if (s === lost || lost === "both") return noHeadsetHand();
-      if (kind === "tracked") return { ...noHeadsetHand(), joints: jointsOf(s, h.wrist, h.pinch, h.curl) };
+      if (mode === "tracked") return { ...noHeadsetHand(), joints: jointsOf(s, h.wrist, h.pinch, h.curl) };
       return { ...emulatedController(h), joints: null };
     };
-    current = { head: x.head, left: hand("left"), right: hand("right") };
+    current = lost === "gap" ? null : { head: x.head, left: hand("left"), right: hand("right") };
     n.engine.step(1);
     const v = w.game.view!, cards = w.things.list.filter(t => t.kind === "card");
     if (cards.length !== 52 || new Set(cards.map(c => c.id)).size !== 52 || new Set(cards.map(c => c.data.index)).size !== 52) throw Error("deck " + w.tick);
@@ -71,20 +73,23 @@ for (const kind of ["controller", "tracked"] as const) it(kind + ": tracking los
     return pose;
   };
   const take = (hand: HandSide, thing: string): ScriptStep => ({ do: "take", hand, thing });
-  const carry = (x: Inputs, side: HandSide, id: string, z: number) => {
+  const carry = (x: Inputs, side: HandSide, id: string, z: number, low = false) => {
     expect(w.hands[side].holds, id + " pickup at " + w.tick).toBe(id);
     const center = () => id === "fan.You" ? tablePort.rowOfFan!(w)!.mid : thing(id).p;
-    const delta = sub([0, .854, z], center());
+    const y = low ? .78 : .854;
+    const lay = low && thing(id).kind === "card" ? carryPose(side, config, tablePort.shape(w, id)!, [0, y, z]) : null;
+    const delta = lay ? sub(lay.p, x.hands[side].wrist.p) : sub([0, y, z], center());
     let at = x;
     for (let i = 1; i <= 60; i++) {
       const u = Math.min(1, i / 48);
       at = structuredClone(x);
       at.hands[side].wrist.p = add(x.hands[side].wrist.p, scale(delta, u*u*(3-2*u)));
+      if (lay) at.hands[side].wrist.q = qSlerp(x.hands[side].wrist.q, lay.q, u*u*(3-2*u));
       tick(at);
     }
-    for (let i = 0; i < 18; i++) {
-      const [cx,,cz] = center();
-      at.hands[side].wrist.p = add(at.hands[side].wrist.p, [-cx / 2, 0, (z-cz) / 2]);
+    for (let i = 0; i < (low ? 48 : 18); i++) {
+      const [cx,cy,cz] = center();
+      at.hands[side].wrist.p = add(at.hands[side].wrist.p, [-cx / 2, low && i < 24 ? (y-cy) / 2 : 0, (z-cz) / 2]);
       tick(at);
     }
     for (let i = 0; i < 10; i++) tick(at);
@@ -125,9 +130,61 @@ for (const kind of ["controller", "tracked"] as const) it(kind + ": tracking los
       }
     }
   };
+  // No good frame anywhere between losing the grip and replacing the source.
+  // During draw, drop the pulled single first, then lose its remaining fan.
+  const gap = (closed: Inputs, id: string, past: boolean) => {
+    const t = thing(id), single = t.kind === "card", was = mine();
+    const pending = prompt(), cash = w.game.view!.seats.You.dollars;
+    const sent = reads.length, paid = log.length;
+    const other = mode === "controller" ? "tracked" : "controller";
+    const unchanged = () => {
+      if (prompt() !== pending || w.game.view!.seats.You.dollars !== cash ||
+          reads.length !== sent || log.length !== paid) throw Error("gap changed play at " + w.tick);
+    };
+    expect(pending).toBe(single ? "draw" : "ante");
+    expect(src.kinds().left).toBe(mode);
+    if (!past) expect(t.p[1] - config.seat.tableHeightM).toBeLessThan(.06);
+    expect(isPastLineOf("You", [t.p[0], t.p[2]])).toBe(past);
+    if (single) {
+      tick(closed, "left");
+      unchanged();
+      expect([t.heldBy, t.data.path, w.hands.right.holds]).toEqual([null, true, "fan.You"]);
+    }
+    for (let i = 0; i < (past ? 120 : 4); i++) {
+      if (i === 2) {
+        expect(t.data.path).toBe(true);
+        src = source();
+        n.setSource(src);
+      }
+      const k = Number(t.data.homeK);
+      tick(closed, "gap");
+      unchanged();
+      expect(src.kinds()).toEqual({ left: "lost", right: "lost" });
+      if (i === 2) expect([t.data.path, t.data.homeK]).toEqual([true, k + 1]);
+      for (const side of ["left", "right"] as const) {
+        const h = w.hands[side], m = moreOf(w)[side];
+        expect([h.tracked, h.holds, h.grip, m.v, m.w]).toEqual([false, null, null, [0,0,0], [0,0,0]]);
+      }
+    }
+    expect(!!t.data.path).toBe(!past);
+    mode = other;
+    for (let i = 0; i < 200; i++) {
+      tick(i < 15 ? closed : rest);
+      unchanged();
+      if (w.hands.left.holds || w.hands.right.holds) throw Error("regrab " + w.tick);
+      if (!i) expect(src.kinds()).toEqual({ left: other, right: other });
+    }
+    expect(mine()).toEqual(was);
+    for (const j of single ? was : [id]) {
+      const a = thing(j);
+      expect([a.where, a.heldBy, a.asleep, !!a.data.path, isPastLineOf("You", [a.p[0], a.p[2]])]).toEqual(["table", null, true, false, false]);
+      if (single) expect([a.data.spot, a.data.faceUp]).toEqual(["row", false]);
+    }
+  };
   wait(() => prompt() === "ante");
   const stack = () => [...tablePort.playerMoney(w)].filter(m => m.units === 1).sort((a,b) => b.p[1] - a.p[1])[0].id;
   const pay = stack();
+  for (const z of [.245, .085]) gap(carry(act(take("left", pay)), "left", pay, z, z === .245), pay, z === .085);
   release(carry(act(take("left", pay)), "left", pay, .04), "left", false);
   expect(log).toEqual(["ante_paid"]);
   wait(() => prompt() === "turn");
@@ -146,6 +203,11 @@ for (const kind of ["controller", "tracked"] as const) it(kind + ": tracking los
   }
   expect(prompt()).toBe("draw");
   const pullOne = () => act(take("right", "fan.You"), { do: "look", hand: "right" }, { do: "pull", hand: "left", card: 0 });
+  for (const z of [.245, .085]) {
+    const pair = pullOne(), single = w.hands.left.holds!;
+    expect(single).toMatch(/^card\./);
+    gap(carry(pair, "left", single, z, z === .245), single, z === .085);
+  }
   const pull = pullOne();
   const card = w.hands.left.holds!;
   expect(card).toMatch(/^card\./);
