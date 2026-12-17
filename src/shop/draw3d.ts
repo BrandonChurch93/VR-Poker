@@ -2114,6 +2114,10 @@ export const buildShopScene = (
 
   let tex: THREE.CanvasTexture | null = null;
   if (canvas) {
+    // B10098: keep the same raster path from the first upload. Otherwise Chromium
+    // may switch after reading the texture and round the grid's fractional rule
+    // differently on the next repaint. The canvas is still reused.
+    canvas.getContext?.("2d", { willReadFrequently: true });
     tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = stage.tier === "rough" ? 2 : 8;
@@ -2369,7 +2373,7 @@ export const buildShopScene = (
       const again = document.createElement("canvas");
       again.width = canvas.width;
       again.height = canvas.height;
-      const ctx = again.getContext("2d")!;
+      const ctx = again.getContext("2d", { willReadFrequently: true })!;
       const words: Array<{ how: "fill" | "stroke"; text: string; x: number; y: number; font: string; align: string; baseline: string; lineWidth: number; most: number | null; moved: boolean; edges: number[] }> = [];
       const keep = (how: "fill" | "stroke") => {
         const real = (how === "fill" ? ctx.fillText : ctx.strokeText).bind(ctx);

@@ -79,6 +79,34 @@ const seenUp = (eye: Vec3, x: number, y: number, w: number, h: number): number =
 
 interface Glyph { ch: string; word: string; rows: number; seen: number; at: [number, number] }
 
+it("repainting the preview house card matches a fresh canvas byte for byte (B10098)", async () => {
+  // The card itself is 1024 x 674 on preview, independent of the viewport.
+  const { page, close } = await openPage({ width: 320, height: 180, tier: "preview", seed: 1987, query: { preset: "night.later" } });
+  try {
+    const rows = await page.evaluate(async () => {
+      const { vrPoker, vrPokerShop } = window as unknown as {
+        vrPoker: { still(view: string, frame: number): Promise<string> };
+        vrPokerShop: { plateForStill(p: null): void; canvas(): { width: number; height: number; rgba: string; again: string } };
+      };
+      await vrPoker.still("eyes", 0);
+      const first = vrPokerShop.canvas();
+      // Forget just the print key, not its canvas. A fresh first draw alone misses the stale rule.
+      vrPokerShop.plateForStill(null);
+      await vrPoker.still("eyes", 0);
+      const { width, height, rgba, again } = vrPokerShop.canvas();
+      const a = atob(rgba), b = atob(again), c = atob(first.rgba);
+      let different = 0;
+      for (let i = 0; i < a.length; i += 4) {
+        if (a.slice(i, i + 4) !== b.slice(i, i + 4) || a.slice(i, i + 4) !== c.slice(i, i + 4)) different++;
+      }
+      return { width, height, different };
+    });
+    expect(rows).toEqual({ width: 1024, height: 674, different: 0 });
+  } finally {
+    await close();
+  }
+}, 180_000);
+
 describe("the card's own canvas in the real browser: the rows of ink of a plain price's $, 1 and 0 (B2078, 1)", () => {
   let got: CardCanvas;
   let glyphs: Glyph[] = [];
