@@ -663,3 +663,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - STATED: the lead's B9725 puts Sal's ante out of his roll (seed 9, tick 22929) before the first pile. First-pile trial edits kept off-tree as a patch, uncommitted.
 - MEASURED (probe, d0e431a6e6, night.first seed 9): break on 22929 for an ante; shape stacks 1, worth 5, lying 0, loose 0; his action ante.2 22932 to 22984; four change (Sal.16 to .19) go alone from his hold point to piles 1, 0, 1, 0; nothing stamped his hand's.
 - UNKNOWN: a way of his hand for it; a headset.
+
+### Dec 16, 10:25 PM MT, B9725 Sal's ante out of his roll (mail 2129)
+- STATED: branch scratch/whole_game_joiner-b9725-salante-ownroll-on-d0e431a6e6 = e93d277d4c7e (8f8971cbea, f27d51a7d5 source; e93d277d4c tests), on d0e431a6e6, separate from 42cd92969325.
+- MEASURED: awardride SEED=9 base exit 1, 3 rows (Sal 22929, Donnie 24761 twice); tip exit 1, 2 rows, both Donnie's. Sal's break registered, judged 1, faults 0, roll bone 58.5 mm, pairs 0. Witness: base exit 1, tip 5 tests passed.
+- MEASURED: 8f8971cbea alone (roll on step 4) has one awardride row (no bone within 64.6 mm of the roll); f27d51a7d5 (step 6) has not.
+- UNKNOWN: ante variants 0 and 1, an ante with one lying, men.salpay SEED=9 (no baseline), a headset.
