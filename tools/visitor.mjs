@@ -550,6 +550,9 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown, farewellTicks, gameOver: left.over, seated: left.seated };
     console.log(`  tick ${String(left.tick).padStart(6)}  after the leaving: ${farewellTicks} ticks of farewell stepped; game.over ${left.over}, the page seated: ${left.seated}`);
     console.log(`  tick ${String(left.tick).padStart(6)}  leaving: L held for 2.2 s with the help open: ${left.nightOver ? `the night is over (${left.reason})` : "the night did NOT end"}; the page ${left.sitShown ? 'shows "Sit down" again' : 'does not show "Sit down"'}`);
+    // The --moves recorder is installed on the first page only. Keep its final lines, including
+    // the farewell, before --again starts a different night and reloads that page.
+    if (movesAsked.length) await takeHeard();
     // ---- --again (the lead's B8314): the visitor who left presses "Sit down" again in the same page, and then
     // loads the page anew in the same browser and sits once more. What was kept, the night's number and the first
     // line said are read each time; againFaults (tools/lib/visitor-plan.mjs) says what is wrong with them. ----
@@ -615,7 +618,6 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     const played = steps.filter((x) => x.plan).map((x) => x.plan);
     record.played = played;
     if (movesAsked.length) {
-      await takeHeard();
       record.movesWithNoChance = movesLeft;
       const words = new Map(JSON.parse(readFileSync(join(root, "script", "lines.json"), "utf8")).map((r) => [r.id, r]));
       record.cues = cuesOf(askings, (id) => words.get(id) ?? null);
