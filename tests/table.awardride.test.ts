@@ -77,6 +77,7 @@ import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes
 import { owedStacksOf } from "../src/scenes/table/owed";
 import { blockedPaymentOf, ghostAtNightEnd, newOwedEnd, owedAtNightEnd, readOwedEnd, type Piece } from "./table.owedend";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { heldChangeOf } from "../src/scenes/table/rollways";
 import { readTheList } from "../src/sound/testing/listread";
 
 vi.setConfig({ testTimeout: 1_500_000 });
@@ -169,7 +170,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // the game, the shop or the table is written: the fold is a move of his, the orders are presses, the rest are
     // his hands. No tick and no seed is written here.
     const HOLDHAND = process.env.HOLDHAND ?? "";
-    const holdHand = { phase: "before" as "before" | "folded" | "taking" | "buying" | "broken" | "held" | "ended" | "ante" | "laying" | "laid", foldTick: -1, tookTick: -1, presses: [] as number[], spentSeen: 0, nextPress: -1, broke: -1, lookAt: -1, lookTick: -1, handEnded: -1, nextAnte: -1, nextAnteKind: "", layTick: -1, laidTick: -1, from: null as [number, number] | null, roll: "", heldAtEnd: "", heldAtAnte: "", lines: [] as string[], back: { marked: -1, left: -1, lay: -1, again: -1, ticks: 0, inHand: 0, stepMost: 0, at: null as Vec3 | null, rule: "" } };
+    const holdHand = { phase: "before" as "before" | "folded" | "taking" | "buying" | "broken" | "held" | "ended" | "ante" | "laying" | "laid", foldTick: -1, tookTick: -1, presses: [] as number[], spentSeen: 0, nextPress: -1, broke: -1, lookAt: -1, lookTick: -1, handEnded: -1, nextAnte: -1, nextAnteKind: "", layTick: -1, laidTick: -1, from: null as [number, number] | null, roll: "", heldAtEnd: "", heldAtAnte: "", lines: [] as string[], leaveTick: -1, leaveSaid: false, overTick: -1, lostTick: -1, back: { marked: -1, left: -1, lay: -1, again: -1, ticks: 0, inHand: 0, stepMost: 0, at: null as Vec3 | null, rule: "" } };
     const byHandsHold = (): ReturnType<typeof createEngine> => {
       const e = createEngine({ seed, systems: makeSystems({ playerByHands: true }).systems });
       const w = e.world as World;
@@ -179,7 +180,15 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       // back, for a place out of the dealer's reach. Left out: where it took it from.
       const layAt = process.env.LAY_AT ? (process.env.LAY_AT.split(",").map((v) => Number(v) / 1000) as [number, number]) : null;
       const ph = playerHands(config, tablePort, e.ctx.random, {
-        override: (step, view) => {
+        override: (step, view, tries) => {
+          // HOLD_LEAVE=<n> (the lead's B9370, Dec 16, 2026: "Test a real leave with a roll still gripped into terminal"):
+          // at the ante of the hand that begins with the roll still in his left hand, once his hands have been refused
+          // <n> times there, HE CHOOSES TO LEAVE. The script's own lines for a leave are played (player-script.ts: the
+          // left wrist is raised, the right finger presses the watch and then "leave"); nothing is pressed by name here.
+          if (process.env.HOLD_LEAVE !== undefined && H.phase === "ante" && step.what === "ante" && tries >= Number(process.env.HOLD_LEAVE)) {
+            if (H.leaveTick < 0) H.leaveTick = w.tick;
+            return { do: "leave" };
+          }
           if (H.phase !== "before" || step.what !== "turn" || view.handNumber < FROM) return undefined;
           if (H.foldTick < 0) H.foldTick = w.tick;
           return { do: "cards_past_line", cards: [] };
@@ -245,6 +254,17 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
               H.back.at = [r.p[0], r.p[1], r.p[2]];
             }
             if (r && H.back.again < 0 && typeof r.data.handOffAgain === "number") { H.back.again = tick; say(`the roll is stamped anew at ${mm(r)}`); }
+          }
+          // THE LEAVE WITH THE ROLL IN HIS HAND (HOLD_LEAVE): read, never written.
+          if (H.leaveTick >= 0) {
+            const r = w.things.list.find((t) => t && t.id === H.roll);
+            const inSal = w.things.list.filter((t) => t && t.kind === "stack" && t.where === "man" && t.data.mvKind === "change_out").length;
+            const lamp = (w as unknown as { room?: { lamp?: { level?: number } } }).room?.lamp?.level;
+            const more = () => `change in the dealer's hand ${inSal}; held change listed ${heldChangeOf(w).map((x) => `${x.state} ${x.roll} break ${x.brokeAt} [${x.stacks.length}]`).join(", ") || "none"}; owed rows ${owedStacksOf(w.things)} stacks; watch up ${String(w.ui.watchUp)}, help open ${String(w.ui.helpOpen)}, night over ${String(w.game.view?.nightOver)} (${String(w.game.view?.nightEndReason)}); lamp ${String(lamp)}`;
+            if (!H.leaveSaid) { H.leaveSaid = true; say(`he chooses to leave at the ante; ${more()}`); }
+            if (H.lostTick < 0 && r && (w.hands.left.holds !== H.roll || r.heldBy === null)) { H.lostTick = tick; say(`THE ROLL IS NO LONGER IN HIS LEFT HAND; ${more()}`); }
+            if (H.overTick < 0 && (w.game as { over?: boolean }).over === true) { H.overTick = tick; say(`the game is over; ${more()}`); }
+            if (H.overTick >= 0 && (tick === H.overTick + 1 || tick === H.overTick + 40 || tick === H.overTick + 120)) say(`+${tick - H.overTick} after the game was over; ${more()}`);
           }
           const inputs = ph.at(tick, world2);
           if (H.phase === "buying" && tick >= H.nextPress && H.spentSeen === H.presses.length && H.presses.length < Number(process.env.HOLD_BUYS ?? 8)) {
