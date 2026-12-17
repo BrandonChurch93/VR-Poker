@@ -25,7 +25,7 @@ import { poseClayHand } from "../src/hands/clay-pose";
 import { dist } from "../src/hands/math";
 import { BOUND } from "../src/hands/reach";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
-import { BOOM_CLEAR, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { BOOM_CLEAR, BOOM_TURN, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { KINDS } from "../src/scenes/table/kinds";
@@ -354,6 +354,65 @@ describe("Shift and T on a served boombox carried as it lay: the pressing hand o
       expect(again.comings).toBe(1);
       expect(n.world.shop?.tapeDoorOpen).toBe(true);
       expect(again.otherSkin, "the pressing hand's skin, the second press").toBe(0);
+    }, 240_000);
+  }
+});
+
+// F ALONE (the lead's B9790, Dec 16, 2026: "If the F path by itself cuts into the free hand, please own that
+// move-before-turn"). F turns the carried boombox to him; three more bring it round to as it was carried.
+// MEASURED before any mend (a scratch run, night.later, seed 1987): the first boombox in the right hand turned
+// through the resting hand, 52 points of its skin inside on 1 tick; the third in the right hand 309 points on
+// 8 ticks, 24.9 mm deep.
+/** The least a boombox is turned by one F in these rows, degrees. OWN NUMBER: a turn that was not made reads 0; MEASURED, the least of the twenty turns is 17.2 (the second boombox in the left hand, to him; the number stood at 20 for one run and was wrong). */
+const TURNED_LEAST_DEG = 5;
+describe("F alone on a served boombox, sat back: the resting hand out of it (B9790)", () => {
+  for (const [nth, hand] of [[0, "right"], [1, "right"], [2, "right"], [0, "left"], [1, "left"]] as const) {
+    it(`boombox ${nth + 1} of 3 in the ${hand} hand: F turns it to him and F three times more brings it round, no skin of the resting hand in it on any tick`, () => {
+      const n = bought(nth);
+      if (hand === "left") {
+        tab(n);
+        n.step(10);
+      }
+      lookAtIt(n);
+      expect(take(n)).toBe(hand);
+      sitBack(n);
+      const rest = seen(n, 30);
+      expect(rest.otherAll, "the resting hand, every point, before F").toBe(0);
+      const f = (i: number) => {
+        if (i === 0) n.key("turn", true);
+        if (i === 4) n.key("turn", false);
+      };
+      // (the boombox as it stands, and how far it is turned from a pose, degrees)
+      const pose = (): Pose => {
+        const t = thingNow(n, hand)!;
+        return { p: [...t.p] as Vec3, q: [...t.q] as Pose["q"] };
+      };
+      const degBetween = (a: Pose, b: Pose) => (2 * Math.acos(Math.min(1, Math.abs(a.q[0] * b.q[0] + a.q[1] * b.q[1] + a.q[2] * b.q[2] + a.q[3] * b.q[3]))) * 180) / Math.PI;
+      const first = pose();
+      const turns: { r: ReturnType<typeof seen>; deg: number; began: number }[] = [];
+      for (const to of ["to him", "to the men", "up", "as it was carried"]) {
+        const before = pose();
+        let began = -1;
+        const r = seen(n, 150, (i) => {
+          f(i);
+          if (began < 0 && degBetween(before, pose()) > 1) began = i;
+        });
+        const deg = degBetween(before, pose());
+        turns.push({ r, deg, began });
+        console.log(`MEASURED boombox ${nth + 1} of 3, ${hand} hand, F (${to}): the boombox turned ${deg.toFixed(1)} degrees, its turn begun by tick ${began} after F; the resting hand's skin ${r.otherSkin} points inside (on ${r.skinTicks} ticks), all ${r.otherAll} (on ${r.otherTicks} ticks, ticks ${r.firstTick} to ${r.lastTick}, ${r.endOther} at the end; ${r.parts || "none"}), deepest ${(r.otherDeep * 1000).toFixed(1)} mm; the carrying hand's skin ${r.heldSkin}, all ${r.heldAll}; held by ${r.held}`);
+      }
+      const last = pose();
+      console.log(`MEASURED boombox ${nth + 1} of 3, ${hand} hand, after F four times: the boombox ${(dist(first.p, last.p) * 1000).toFixed(2)} mm and ${degBetween(first, last).toFixed(2)} degrees from where it was carried`);
+      for (const [i, t] of turns.entries()) {
+        expect(t.r.otherSkin, `F number ${i + 1}: the resting hand's skin`).toBe(0);
+        expect(t.r.held, `F number ${i + 1}: still in the hand`).toBe(hand);
+        // (F is not lost: the boombox is turned by each, begun no later than the wait's most and a tick)
+        expect(t.deg, `F number ${i + 1}: the boombox turned, degrees`).toBeGreaterThan(TURNED_LEAST_DEG);
+        expect(t.began, `F number ${i + 1}: the tick its turn began by`).toBeGreaterThanOrEqual(0);
+        expect(t.began, `F number ${i + 1}: the tick its turn began by`).toBeLessThanOrEqual(BOOM_TURN.waitTicks + 2);
+      }
+      expect(dist(first.p, last.p), "round again: the boombox where it was carried").toBeLessThan(0.001);
+      expect(degBetween(first, last), "round again: turned as it was carried, degrees").toBeLessThan(0.5);
     }, 240_000);
   }
 });
