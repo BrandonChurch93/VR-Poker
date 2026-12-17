@@ -118,7 +118,12 @@ describe("a loose quarter out of the cracked roll, thrown at Donnie with the han
     };
     const take = (t: Thing): boolean => {
       pinch = 0;
-      go([t.p[0], t.p[1] + 0.12, t.p[2]], 90, 1.0);
+      // B10219: at 90 ticks the empty hand waited so long that Donnie had
+      // finished betting before the seventh coin left the hand. Keep the same
+      // speed and target, shorten only B's wait over the object before pinching.
+      const above: Vec3 = [t.p[0], t.p[1] + 0.12, t.p[2]];
+      go(above, setName === "B" ? 68 : 90, 1.0);
+      expect(far(pinchAt(), above), "the empty hand reached its mark").toBeLessThan(1e-6);
       go([t.p[0], t.p[1], t.p[2]], 40, 0.3);
       step(6);
       pinch = 1;
@@ -223,6 +228,10 @@ describe("a loose quarter out of the cracked roll, thrown at Donnie with the han
       const hit = rows.find(r => r.what === "hit" && r.on === "Donnie" && r.id === observed)!;
       const cut = frames.find(frame => frame.men.Donnie.action === "push a bet" && frame.men.Donnie.coinFrom);
       expect(cut, "the bet must actually interrupt the first reach").toBeDefined();
+      const first = frames.find(frame => frame.shop.coinReach?.ids.includes(observed))!.shop.coinReach!;
+      console.log("MEASURED interrupted coin reach", { first: first.since, due: first.touch, cut: cut!.tick, share: cut!.men.Donnie.coinFrom!.share, since, touch, taken });
+      expect(first.since).toBeLessThan(cut!.tick);
+      expect(cut!.tick).toBeLessThan(first.touch);
       expect(cut!.tick).toBeLessThan(since);
       expect(cut!.shop.coinReach).toBeUndefined();
       expect(cut!.shop.coinsTaken?.some(row => row.ids.includes(observed))).not.toBe(true);
