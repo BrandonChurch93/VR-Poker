@@ -461,7 +461,7 @@ export interface WorkMemory {
   on: Set<string>;
   /** The clippers that run, by id: when no hand holds them any more they are off and their voice ends. */
   buzzing: Set<string>;
-  /** The lighter a hand held with its flame up, by id: when no hand holds it any more its lid is shut. */
+  /** The lighter a hand flicked, by id. The shop confirms the flame on the next tick. */
   litHeld: string | null;
   /** The clippers whose cut was heard and that have not left his hair since, by id: when they leave it the cut's voice ends (the use `left_hair`; the lead's B3537 (3)). */
   cutting: Set<string>;
@@ -660,9 +660,13 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
   }
   // THE LIGHTER LET GO OF WITH ITS FLAME UP: the lid shuts (put down, dropped, thrown or gone, as the clippers stop).
   // Only a lighter a HAND held lit: a flame a script raised with no hand on a lighter is not shut by this.
-  if (mem.litHeld !== null && !SIDES.some((side) => world.hands?.[side]?.holds === mem.litHeld)) {
+  if (world.shop?.lighterLit !== true) mem.litHeld = null; // missed flick or extinguished
+  else if (mem.litHeld === null) {
+    // An already-lit lighter (no hand flick observed). Do not let a second hold steal the first one's flame.
+    mem.litHeld = SIDES.map(heldBy).find(t => t?.kind === "lighter")?.id ?? null;
+  } else if (!SIDES.some((side) => world.hands?.[side]?.holds === mem.litHeld)) {
     mem.litHeld = null;
-    if (world.shop?.lighterLit === true) out.push({ item: "lighter", kind: "shut" });
+    out.push({ item: "lighter", kind: "shut" });
   }
   for (const side of SIDES) {
     const thing = heldBy(side);
@@ -705,9 +709,11 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     };
     switch (thing.kind) {
       case "lighter":
-        if (world.shop?.lighterLit === true) mem.litHeld = id;
-        if (worked && world.shop?.lighterLit !== true) out.push({ item: "lighter", kind: "flick" });
-        else if (man !== null && world.shop?.lighterLit === true && (worked || came)) out.push({ item: "lighter", kind: "flame_at_man", man });
+        if (worked && world.shop?.lighterLit !== true) {
+          // It can leave the hand before the first tick on which the flame is reported.
+          mem.litHeld ??= id;
+          out.push({ item: "lighter", kind: "flick" });
+        } else if (man !== null && world.shop?.lighterLit === true && mem.litHeld === id && (worked || came)) out.push({ item: "lighter", kind: "flame_at_man", man });
         // NOT a second closing of the index finger: the hands close it twice to flick (tests/shop.by-hands.test.ts),
         // so a closing on the lit lighter shuts nothing. The lid shuts when the hand lets go (above).
         break;
