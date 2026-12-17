@@ -810,14 +810,37 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return x === at[0] && z === at[2] ? at : [x, at[1], z];
   };
+  // Bringing a boombox off the floor (B9773). The solid hand cannot step straight up
+  // the side of the table. Follow the outside of the rail while lifting, then cross
+  // at the same speed. Use the grip he actually took, not the generic fist's turn.
+  const liftAtRail = (world: Readonly<World>, side: HandSide, h: Hand, box: ThingShape, next: Vec3, q: Quat, top: number): Vec3 => {
+    const inHand = world.hands.more[side].thingInHand;
+    if (!inHand || world.hands[side].holds !== box.id) return next;
+    const layout = port.layout(world);
+    const d = rot(q, inHand.p);
+    const centre = add(next, d);
+    const clearY = layout.feltY + (layout.railRise ?? 0) + box.halfHeight + 1e-5;
+    const r = Math.hypot(centre[0], centre[2]);
+    if (centre[1] >= clearY || r > layout.tableRadius + 1e-5) return next;
+    const was = add(h.p, rot(h.q, inHand.p));
+    if (Math.hypot(was[0], was[2]) <= layout.tableRadius) return next;
+    const up = clearY - d[1];
+    if (dist(h.p, [next[0], up, next[2]]) <= top) return [next[0], up, next[2]];
+    // Spend the rest of this step going up, without increasing the wrist's speed.
+    const out = (layout.tableRadius + 1e-5) / Math.max(r, 1e-9);
+    const x = centre[0] * out - d[0], z = centre[2] * out - d[2];
+    const rise = Math.sqrt(Math.max(0, top * top - (x - h.p[0]) ** 2 - (z - h.p[2]) ** 2));
+    return [x, Math.min(up, h.p[1] + rise), z];
+  };
   /**
    * THE WAY TOO: the wrist's place for this tick, `next` turned `q`, with the held thing kept out of what stands.
    * A step that would put the thing inside goes round that thing's circle instead (roundTo), no longer than the
    * step it was. A thing that is inside already (taken from beside the standing thing) is put no deeper.
    */
-  const heldClear = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, q: Quat): Vec3 => {
+  const heldClear = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, q: Quat, top: number): Vec3 => {
     const shape = held(world, h);
     if (!shape) return next;
+    if (shape.kind === "boombox") next = liftAtRail(world, side, h, shape, next, q, top);
     const inHand = carriedAt(gripFor(side, shape));
     const was = add(h.p, rot(h.q, inHand));
     const now = add(next, rot(q, inHand));
@@ -3462,7 +3485,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // not yet room for the stroke: the hand goes on to its waiting place, where there is
       }
     }
-    if (h.mode === "carry" && h.holds !== null) next = heldClear(world, side, h, next, qSlerp(h.q, to.q, 0.22));
+    if (h.mode === "carry" && h.holds !== null) next = heldClear(world, side, h, next, qSlerp(h.q, to.q, 0.22), top);
     // (a tool brought to a head gives way to the head at once: broughtAway)
     if (h.mode === "carry" && h.holds !== null) next = broughtAway(world, side, h, next, qSlerp(h.q, to.q, 0.22), top);
     // A THING SAL SERVED, OR CARDS OR CASH CARRIED TOWARD A MAN, STAYS ON THE ARM: the wrist no farther from its shoulder than the arm as drawn,

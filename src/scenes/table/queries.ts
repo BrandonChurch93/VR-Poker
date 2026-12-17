@@ -914,7 +914,8 @@ export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: nu
  * Faster than a tracked hand can move (HAND.jumpSpeed) it is a jump of the tracking: no row.
  * None on the tick the thing is taken, none while it stays at the rail, none again from the same thing
  * sooner than a knock may come again from the same hand (`againTicks`), none for a card or the fan.
- * Where it was a tick ago is read off the thing itself (it is where the hand had it, kept out of the solids).
+ * Follow the same point of the thing back one tick, to where the hand had it, kept out of the solids.
+ * On crossing level the lowest corner can change by the whole width of the box with almost no motion.
  */
 export const STRUCK = {
   /** The lowest point of a held thing this near over the rail's top has met it, metres (the knock's own: KNOCK.nearM). */
@@ -941,15 +942,20 @@ export const readStruck = (things: ThingsSlice, id: string, grip: Pose, tick: nu
   if (id === FAN_ID) return null;
   const t = thingById(things, id);
   if (!t || t.heldBy === null || isCard(t)) return null;
-  const now = lowPointOf(kindOf(t.kind), grip.p, qUnit(grip.q));
-  const was = lowPointOf(kindOf(t.kind), t.p, qUnit(t.q));
-  if (!now.every(Number.isFinite) || !was.every(Number.isFinite)) return null;
+  const q = qUnit(grip.q);
+  const now = lowPointOf(kindOf(t.kind), grip.p, q);
+  if (!now.every(Number.isFinite) || !t.p.every(Number.isFinite)) return null;
   const top = TABLE.feltY + TABLE.railRise;
   const d1 = hyp2(now[0], now[2]);
   const at = d1 > TABLE.feltRadius && d1 <= TABLE.radius && now[1] <= top + STRUCK.nearM && now[1] >= top - SIM.dipM;
   const wasAt = t.data.atRail === true;
   t.data.atRail = at;
   if (taken || !at || wasAt) return null;
+  // B9748: undo the new pose at contact and apply the previous pose. Comparing two independent
+  // low points counted the jump from the boombox's corner to the centre of its base as 14.35 m/s.
+  const local = qTurn([-q[0], -q[1], -q[2], q[3]], [now[0] - grip.p[0], now[1] - grip.p[1], now[2] - grip.p[2]]);
+  const offset = qTurn(qUnit(t.q), local);
+  const was: Vec3 = [t.p[0] + offset[0], t.p[1] + offset[1], t.p[2] + offset[2]];
   const d0 = hyp2(was[0], was[2]);
   // Down onto its top; or, lower than its top, out of the felt into its inner face or in from outside into its outer one.
   const speed = was[1] > top + STRUCK.nearM ? (was[1] - now[1]) * tickHz : now[1] < top ? (d0 <= TABLE.feltRadius ? (d1 - d0) * tickHz : d0 > TABLE.radius ? (d0 - d1) * tickHz : 0) : 0;
