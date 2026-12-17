@@ -38,7 +38,7 @@ Brandon designed and approved the three fictional voices on Dec 1, 2026. All voi
 
 | File | What it is | Made by |
 | --- | --- | --- |
-| `script/VR Poker - Script.md`, `script/lines.json` | The script: 498 spoken lines, 47 wordless sounds, 10 cues | The planner, with Brandon, Nov 30 and Dec 1, 2026 |
+| `script/VR Poker - Script.md`, `script/lines.json` | Current script data including the additions: 598 spoken lines, 47 wordless sounds and 12 cues | The planner, with Brandon; additions in `kit/addenda/` |
 | `script/moments.json`, `script/make_moments.py`, `script/review_set.json` | How the lines group and play; the eight review pieces | The planner, by program |
 | `script/shop_events.json`, `script/VR Poker - Buy Menu Lines.md` | The buy menu's lines: the 100 lines of parts G and H and their 125 events (`kit/addenda/001-shop-lines.md`) | The planner, Dec 1, 2026; not yet read by Brandon |
 | `sound/sounds.json`, `sound/SOUNDS.md`, `sound/build_sounds.py` | Every sound that is not a voice, with its spec and prompt | The planner, Dec 1, 2026 |
@@ -50,11 +50,13 @@ Filled in at Phase 0, one row per tool that makes a picture, a sound, a voice or
 
 | Tool | Terms | Read on | What they allow |
 | --- | --- | --- | --- |
-| none yet | | | |
+| ElevenLabs, speech and effects | [Publishing and permitted use](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) | Dec 16, 2026 | Paid-plan output can be used commercially subject to the product terms, rights and policy requirements. Beta services are excluded. Free output requires attribution and is not licensed for commercial use. The ledger by itself does not verify subscription or beta status. |
 
 ## Generated sounds and voices
 
 Use the shipped manifest, not the number of API calls, to count playable sounds. One request can yield multiple edits, and a paid take can be rejected.
+
+The manifest has 772 items: 635 script recordings, 119 effects (292 pieces), 13 loops and 5 supplied music tracks. The 22 unrecorded script rows are wordless. [Missing takes and in-game behavior](src/sound/UNBUILT.md) also covers the missing cassette-load sound.
 
 | Record | What it contains |
 | --- | --- |
