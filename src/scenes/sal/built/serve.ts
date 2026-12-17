@@ -190,6 +190,8 @@ export const thingOutwardDir = (
 
 export interface ServeGrip {
   family: GripFamily;
+  /** A delivery onto the felt, not a take-off. Pinch these low pieces from above. */
+  fromAbove?: boolean;
   /** Held thing's `kind` key (e.g. `"glass"`, `"firecrackers"`, `"lighter"`). */
   thingKind: string;
   /** 0..1 grip closure weight (1 during carry, eases 1 -> 0 after set-down). */
@@ -204,8 +206,10 @@ export interface ServeGrip {
 }
 
 /** Direction only: turning an open hand must not start a grip or a finger-contact solve. */
-type PalmAim = Pick<ServeGrip, "thingKind" | "thingSize" | "palm">;
+type PalmAim = Pick<ServeGrip, "thingKind" | "thingSize" | "palm" | "fromAbove">;
 type PalmTurn = PalmAim & { weight: number };
+const pinchUnder = (g: PalmAim): boolean => !g.fromAbove && isTopBottomPinch(g.thingKind);
+const pinchOver = (kind: string): boolean => kind === "die" || kind === "dart";
 
 /** Maximum forward lean on spine_1 during a serve, matching `sal.action.push-a-bet.3` (25 deg; B368). */
 export const MAX_SERVE_LEAN_DEG = 25;
@@ -251,9 +255,9 @@ const readyHold = (item: string, side: ServeSide): Vec3 => {
   const [x, y, z] = serveStart(kind, sgn);
   const flat = isTopBottomPinch(row.kind);
   const halfWidth = Math.min(kind.size[0], kind.size[2]) / 2;
-  // The steep side pinch has its wrist below the knuckles. Bring the knuckles up, not the wrist
-  // down through the rail. Neither the future landing nor the chosen die is needed to aim it.
-  if (row.kind === "die") return [x + sgn * (halfWidth + 0.016), y + 0.018, z];
+  // Let both open hands approach from above before the table assigns the order to a side.
+  if (row.kind === "die") return [x + sgn * 0.024, y + 0.065, z - 0.019];
+  if (row.kind === "dart") return [x + sgn * 0.034, y + 0.065, z - 0.005];
   const across = flat ? -0.015 : kind.shape === "disc" ? halfWidth - 0.077 : halfWidth - 0.026;
   const up = flat ? 0.026 : kind.size[1] >= 0.09 ? 0.027 : 0;
   const back = flat ? Math.min(0.055, kind.size[2] / 2) : 0.018;
@@ -285,6 +289,8 @@ export interface ServePlan {
   carrying: boolean;
   /** True while the hand is under the table (`reaching_under` dip or `byFloor` shove): skip above-felt lift. */
   underTable: boolean;
+  /** Elbows over the rail on a real tabletop delivery only. Includes the push and the way back. */
+  overRail?: number;
   /** Active grip specification for closed finger posing and palm orientation (B408 #3). */
   grip?: ServeGrip;
   /** The palm can turn before an order is made, but his fingers are still free. */
@@ -515,6 +521,7 @@ export const servePlanAt = (
     // rather than saturating early and forcing the elbow to snap straight on the last ticks.
     const thingKind = kindOf(thing.kind);
     const gripFamily = serveGripFamily(thing.kind);
+    const fromAbove = pinchOver(thing.kind);
     const palm = way.palm ?? [0, 0, 0];
     // Compute the exact hold target offset from `thingCenter` for real physical grips (B474 #4):
     // - Vessels & wraps: side-held at mid-height (`rim` stays completely free), palm on the Sal-side wall.
@@ -575,7 +582,9 @@ export const servePlanAt = (
             best = [nx, nz];
           }
         }
-        return best;
+        // With the palm down the long axis of the dart points forward and the fingers
+        // close across the narrow faces. An underneath grip went through the felt.
+        return thing.kind === "dart" ? [-best[0], -best[1]] as const : best;
       }
       if (thingKind.shape === "box") {
         // Pick a horizontal box face normal on Sal's outer/near side whose tangent finger axis points forward (`+Z`).
@@ -613,6 +622,17 @@ export const servePlanAt = (
     })();
     const tangXZ: readonly [number, number] = [-sgn * outSideXZ[1], sgn * outSideXZ[0]];
     const holdOffsetFor = (quat: Quat): Vec3 => {
+      // B9802: the actual target is the middle knuckle. Leave a finger's reach above
+      // either tiny piece; for the ball and lighter lift the existing side grasp.
+      if (fromAbove || thing.kind === "ball" || thing.kind === "lighter") {
+        const [across, along, up] = thing.kind === "die" ? [0.024, -0.019, 0.065]
+          : thing.kind === "dart" ? [-0.005, -0.034, 0.065]
+          : thing.kind === "ball" ? [0.047, -0.020, 0.028] : [0.027, -0.010, 0.032];
+        return [
+          outSideXZ[0] * across + tangXZ[0] * along, up,
+          outSideXZ[1] * across + tangXZ[1] * along,
+        ];
+      }
       const [, sy] = thingKind.size;
       const hy = sy * 0.5;
       const rHalf = supportRadiusXZ(outSideXZ[0], outSideXZ[1], quat);
@@ -639,10 +659,9 @@ export const servePlanAt = (
           outSideXZ[1] * rOff + tangXZ[1] * tFwd,
         ];
       }
-      // Narrow/small side-held items (hairspray, ball, bottle_rocket, flare, quarters, dice, lighter, darts):
-      let tFwd = Math.min(0.002, Math.max(-0.016, rHalf * 0.25 - 0.015));
+      // The remaining narrow side-held items (hairspray, bottle_rocket, flare, quarters).
+      const tFwd = Math.min(0.002, Math.max(-0.016, rHalf * 0.25 - 0.015));
       const rOff = rHalf + 0.016;
-      if (thing.kind === "die") tFwd -= 0.0078;
       return [
         outSideXZ[0] * rOff + tangXZ[0] * tFwd,
         0,
@@ -695,12 +714,14 @@ export const servePlanAt = (
         phase,
         side,
         target,
+        overRail: smoothstep01((tick - way.fromTick) / 12),
         armWeight: 1,
         leanRad,
         carrying: true,
         underTable: false,
         grip: {
           family: gripFamily,
+          fromAbove,
           thingKind: thing.kind,
           weight: 1,
           thingCenter: pose.p,
@@ -734,13 +755,17 @@ export const servePlanAt = (
         phase,
         side,
         target,
-        releaseLift: pv,
+        // The little finger opens past the lighter as soon as it starts sliding.
+        // Ease its clearance in over the first half of the push, still zero at set-down.
+        releaseLift: thing.kind === "lighter" ? smoothstep01(2 * dt / pushTicks) : pv,
+        overRail: 1,
         armWeight: 1,
         leanRad: downLeanRad,
         carrying: true,
         underTable: false,
         grip: {
           family: gripFamily,
+          fromAbove,
           thingKind: thing.kind,
           weight: 1 - 0.15 * pv,
           thingCenter: poseNow.p,
@@ -769,12 +794,14 @@ export const servePlanAt = (
       side,
       target: retTarget,
       armWeight,
+      overRail: armWeight,
       leanRad: downLeanRad * (1 - easeRv),
       carrying: rv < 0.35,
       underTable: false,
       grip: releaseW > 1e-4
         ? {
             family: gripFamily,
+            fromAbove,
             thingKind: thing.kind,
             weight: releaseW,
             thingCenter: poseNow.p,
@@ -1089,9 +1116,11 @@ export const serveLeanAt = (
         phase: plan.phase, side, target: readyHold(serve.item, side), armWeight: 1,
         leanRad, carrying: false, underTable: false, armIn: ready,
       };
-      if (BOUGHT[serve.item]?.kind === "die") {
+      const kind = BOUGHT[serve.item]?.kind;
+      if (kind && pinchOver(kind)) {
         const turn = (hand: ServeSide): PalmTurn => ({
-          thingKind: "die", thingSize: kindOf("die").size, palm: [hand === "L" ? 1 : -1, 0, 0],
+          thingKind: kind, thingSize: kindOf(kind).size, fromAbove: true,
+          palm: kind === "dart" ? [0, 0, 1] : [hand === "L" ? 1 : -1, 0, 0],
           weight: smoothstep01(ready),
         });
         lean.sideOut.readyPalm = turn(side);
@@ -1826,7 +1855,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
 
   /** Computes the outward surface normal at the grip contact point (unit vector pointing away from the thing). */
   const gripOutwardNormal = (grip: Readonly<PalmAim>, side: ServeSide, out: THREE.Vector3): THREE.Vector3 => {
-    if (isTopBottomPinch(grip.thingKind)) {
+    if (pinchUnder(grip)) {
       return out.set(0, -1, 0);
     }
     const px = grip.palm[0];
@@ -1861,7 +1890,17 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     const gw = clamp(weight, 0, 1);
 
     // Build exact desired world-space hand orthonormal basis (_basisX, _basisY, _basisZ).
-    if (isTopBottomPinch(grip.thingKind)) {
+    if (grip.fromAbove) {
+      // Palm down, fingers turned in towards the piece across the table plane.
+      const n = gripOutwardNormal(grip, side, _palmWant);
+      // Keep the wrist behind the longer piece as it lands. At 35 degrees the elbow
+      // straightened at 413 degrees/s on the last tick even with a locked grip.
+      const turn = (grip.thingKind === "dart" ? 40 : 18) * Math.PI / 180;
+      const c = Math.cos(turn), s = Math.sin(turn);
+      _basisZ.set(0, -1, 0);
+      _basisY.set(-sgn * n.z * c + n.x * s, 0, sgn * n.x * c + n.z * s);
+      _basisX.crossVectors(_basisY, _basisZ).normalize();
+    } else if (pinchUnder(grip)) {
       const px = grip.palm[0];
       const pz = grip.palm[2];
       const hLen = Math.hypot(px, pz);
@@ -1963,7 +2002,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     if (gw <= 1e-4) return;
     const base = GRIP_BASE_CURLS[grip.family];
     const sgn = side === "L" ? 1 : -1;
-    const isFirecrackers = isTopBottomPinch(grip.thingKind);
+    const isFirecrackers = pinchUnder(grip);
     const isVessel = VESSEL_KINDS.has(grip.thingKind);
     const vesselRimY = grip.thingCenter[1] + grip.thingSize[1] * 0.5;
     const maxPenM = 0.00065; // +0.65 mm ceiling on exact 4-bone LBS skinned vertices (strictly <= 1.0 mm)
@@ -2565,7 +2604,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
 
     const sidePush =
       plan.grip &&
-      !isTopBottomPinch(plan.grip.thingKind) &&
+      !pinchUnder(plan.grip) &&
       plan.grip.family === "wrap" &&
       plan.grip.thingSize[1] >= 0.075
         ? (plan.grip.thingShape === "disc" ? 0.35 : 0.7) * gw
@@ -2583,7 +2622,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         _wantVec.subVectors(_tgt, _el);
         if (plan.grip && gw > 1e-4 && _wantVec.lengthSq() > 1e-8) {
           const sgn = plan.side === "L" ? 1 : -1;
-          if (isTopBottomPinch(plan.grip.thingKind)) {
+          if (pinchUnder(plan.grip)) {
             // Aim hand -> middle_1 horizontally inward across the pack/rod so fingers slide underneath (-Y).
             const px = plan.grip.palm[0];
             const pz = plan.grip.palm[2];
@@ -2694,7 +2733,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
               if (d + kRad > worstNeed) worstNeed = d + kRad;
             }
             if (worstNeed <= 1e-4) break;
-            if (isTopBottomPinch(plan.grip.thingKind)) {
+            if (pinchUnder(plan.grip)) {
               _palmWant.set(0, -1, 0);
               _tgt.addScaledVector(_palmWant, Math.min(0.008, worstNeed) * gw);
             } else {
@@ -2732,7 +2771,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         if (worstDip > 0 && plan.grip && plan.grip.weight > 1e-4) {
           const maxLift = VESSEL_KINDS.has(plan.grip.thingKind)
             ? Math.max(0, plan.grip.thingCenter[1] + plan.grip.thingSize[1] * 0.5 - 0.016 - _tgt.y)
-            : isTopBottomPinch(plan.grip.thingKind)
+            : pinchUnder(plan.grip)
               ? 0.004
               : Math.min(0.018, Math.max(0, plan.grip.thingCenter[1] + plan.grip.thingSize[1] * 0.5 - 0.004 - _tgt.y));
           const lift = Math.min(maxLift, worstDip + 0.002);
