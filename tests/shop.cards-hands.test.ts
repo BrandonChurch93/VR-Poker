@@ -73,6 +73,19 @@ describe("no reach begins in front of his shuffle or deal (src/shop/buying.ts ca
     expect(k.order.phase).toBe("reaching_under");
   });
 
+  it("variant O2: paid, his shuffle or deal stands past its tick (cardsLate): no reach begins, the price is still asked, and it begins on the tick the step is gone", () => {
+    const k = setup();
+    expect(k.step(2, { ...free, cardsLate: true }).spends).toEqual([{ to: "house", stacks: 4, what: "camera" }]);
+    k.step(3, { ...paidGate, cardsLate: true });
+    expect([k.order.phase, k.order.paid]).toEqual(["taking_payment", true]);
+    for (let tick = 4; tick < 4 + 400; tick++) {
+      const out = k.step(tick, { ...free, cardsLate: true });
+      expect([out.sounds, out.spends, out.events, k.order.phase, k.order.paid, k.buying.queue.length], `tick ${tick}`).toEqual([[], [], [], "taking_payment", true, 1]);
+    }
+    expect(k.step(404, { ...free, cardsLate: false }).sounds.map((s) => s.id)).toEqual(["shop.under"]);
+    expect(k.order.phase).toBe("reaching_under");
+  });
+
   it("paid, far or none in wait: the reach begins as it did", () => {
     for (const gate of [{}, { cardsDueInTicks: null }, { cardsDueInTicks: 5_000 }, { salShuffles: false }] as Partial<ServeGate>[]) {
       const k = setup();
