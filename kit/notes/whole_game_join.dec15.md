@@ -763,3 +763,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - Dec 17 ~5:47 AM MT. Private Q12 69050246d494 (B10213 3309e9f525 on Q11), Q13 d28a2bba8bd6 (B10204 2ba9f3433f). MEASURED: tsc exit 0 on both; table.broken-draw 9/9 (Q12); men.physicals 20/20 (Q13); Q11 cash-b 6 files 50/50, 360 s.
   MEASURED: shop.onestill 21/21 at fb1b8efe867f, 1 red (8353 for 8513) at adad64a06503. Shop wire v3 patch on Q13 is a try (77ad1c901ca6), under test. Not pushed. A headset: UNKNOWN.
+
+- Dec 17 ~6:03 AM MT. Private line past Q13 (Q13 untouched): Q14 57bb999ed923 shop wire v3 tests, Q15 fd675563207c B10219, Q16 5123ce39bed4 B10217, Q17 146c786ef6f6 B10232, Q18 8b369d3a57f1 B10227, Q19 b0b78fd59e4a onestill test, Q20 60efdb486c19 B10231, Q21 a614a2cb3285 B10215. No conflicts.
+  MEASURED: tsc exit 0 on Q14-Q18; Q15 3 files 45/45; Q16 award-early 21/21; Q17 5 files 39/39. On Q13 the six red files of Q0's g_10 are red with the same counts. Not pushed. A headset: UNKNOWN.
