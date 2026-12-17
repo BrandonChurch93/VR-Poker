@@ -119,13 +119,31 @@ const run = (variant: number) => {
     for (let k = b.letGo; k >= b.touch; k--) differs = Math.max(differs, far(a.holdAt(k), b.holdAt(k)));
     return { id: t.id, touch: a.touch - F, letGo: a.letGo - F, differs, carried: far(a.holdAt(a.touch), a.holdAt(a.letGo)) };
   });
+  // AT REST (the lead's B9616: "the total of its five components at rest must equal five: only unspent change belongs
+  // in that man's pile; the ones paid are owner null in the pot, including all five in this call of six. Prove that
+  // along with the existing loose one"): where each of the five and the stack that lay has come to.
+  const restOf = (t: Thing) => ({ id: t.id, owner: t.owner, spot: String(t.data.spot), onWay: t.data.path === true });
+  const rest = { five: five.map(restOf), lies: restOf(lies), roll: { owner: roll.owner, spot: String(roll.data.spot), where: roll.where } };
   // Where his two hold points go on the performance his body plays for this call (printed only).
   const tracks = bakeSalHoldTracks(seated.men.Sal as never);
   const name = playedFor("call", variant, new Set(tracks.keys())).name;
   const track = name ? tracks.get(name) : undefined;
   const near = (pts: readonly Vec3[] | undefined, to: Vec3) => (pts && pts.length ? Math.min(...pts.map((p) => far(p, to))) : NaN);
   const reach = { clip: name, steps: track ? track.R.length : 0, rollR: near(track?.R, lay), rollL: near(track?.L, lay), liesR: near(track?.R, liesAt), liesL: near(track?.L, liesAt) };
-  return { hands, rollMark: roll.data.mvOwn, F, lay, liesAt, before, after, took, atBreak, off, alone, withSteps: [...withSteps].sort(), stepless: [...stepless].sort(), counted: [...noSteps].filter(([k]) => k.startsWith(`${MAN} `)).sort(), reach, rollEnd: { where: roll.where, alone: roll.data.mvAlone === true } };
+  return { rest, hands, rollMark: roll.data.mvOwn, F, lay, liesAt, before, after, took, atBreak, off, alone, withSteps: [...withSteps].sort(), stepless: [...stepless].sort(), counted: [...noSteps].filter(([k]) => k.startsWith(`${MAN} `)).sort(), reach, rollEnd: { where: roll.where, alone: roll.data.mvAlone === true } };
+};
+
+/** B9616: of the roll's five, the paid lie in the pot with no owner and the unspent in his pile, five in all; here all five are paid, and the one that lay with them. */
+const atRest = (r: ReturnType<typeof run>) => {
+  const paid = r.rest.five.filter((t) => t.owner === null && t.spot === "pot" && !t.onWay);
+  const kept = r.rest.five.filter((t) => t.owner === MAN && t.spot === "pile" && !t.onWay);
+  console.log(`SAL OWN ROLL AT REST: of the roll's ${r.rest.five.length}: in the pot with no owner ${paid.length}, in his pile as his ${kept.length}, neither ${r.rest.five.length - paid.length - kept.length}; the stack that lay: owner ${String(r.rest.lies.owner)}, spot ${r.rest.lies.spot}; the roll: owner ${String(r.rest.roll.owner)}, spot ${r.rest.roll.spot}, ${r.rest.roll.where}.`);
+  expect(paid.length + kept.length, "the roll's five at rest: paid into the pot or unspent in his pile").toBe(WORTH);
+  expect(r.rest.five.filter((t) => !paid.includes(t) && !kept.includes(t)), "of the five, neither in the pot with no owner nor in his pile as his").toEqual([]);
+  expect(paid, "a call of six takes all five of the roll").toHaveLength(WORTH);
+  expect(kept, "none is left as change in his pile").toHaveLength(0);
+  expect(r.rest.lies, "the stack that lay is paid with them").toEqual({ id: r.rest.lies.id, owner: null, spot: "pot", onWay: false });
+  expect({ spot: r.rest.roll.spot, where: r.rest.roll.where }, "the roll is spent").toEqual({ spot: "gone", where: "away" });
 };
 
 describe("Sal's own roll, broken for a call of six, is his hand's move (B9582)", () => {
@@ -172,6 +190,7 @@ describe("Sal's own roll, broken for a call of six, is his hand's move (B9582)",
         expect(h.touch, `${h.id}: his from the tick after the roll's let go`).toBe(rollH!.letGo + 1);
         expect(h.letGo, `${h.id}: let go with the stack that lies`).toBe(liesH!.letGo);
       }
+      atRest(r);
       expect(rollH!.touch, "his fingers on the roll before its let go").toBeLessThan(rollH!.letGo);
       expect(liesH!.touch, "the stack that lies is his after the five").toBeGreaterThan(fiveH[0]!.touch);
       expect(liesH!.letGo, "and is let go after its touch").toBeGreaterThan(liesH!.touch);
@@ -191,6 +210,7 @@ describe("Sal's own roll, broken for a call of six, is his hand's move (B9582)",
       expect(r.rollMark, "and took the break back: no mark is left on the roll").toBeUndefined();
       expect(r.withSteps, "the roll has no hand's steps").not.toContain(`roll.${MAN}.0`);
       expect(r.stepless, "pieces on a way with no hand's steps").toEqual([]);
+      atRest(r);
     });
   }
 });
