@@ -428,6 +428,19 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const tr = releaseTrace();
     const rec = await once("J", () => play(null, { on: 520, pile: row.lies, drive: (T, w, mouse) => {
       tr.step(T, w, mouse);
+      // (READ ONLY, the lead's "get J's pre-arrival case isolated": tick by tick from the take until after the last of the
+      // award is drawn off its place, the wrist, the stack in his hand and each lying stack of the world it is inside by
+      // the 0.5 mm of the HELD rows, with whether that lying stack is drawn where the world has it. MEASURED, seed 7,
+      // src/hands/sources/mouse.ts as at Q5 5e0e4eadbe against 537d82659a: +55..+80 the same on both, no lying stack
+      // drawn there; +81..+84 drawn there on 4 ticks (6 stack-ticks, 4.7 mm at the deepest) against 3 (6, 4.9 mm).)
+      if (T >= P + 50 && T <= P + 92) {
+        const hd = (w.things.list as Thing[]).find((t) => t && t.kind === "stack" && (t.heldBy === "left" || t.heldBy === "right"));
+        if (hd) {
+          const side = hd.heldBy as "left" | "right";
+          const ins = (w.things.list as Thing[]).filter((y) => y && y.id !== hd.id && y.kind === "stack" && y.where === "table" && y.heldBy === null && (y.data as Record<string, unknown>).path !== true && Math.hypot(hd.p[0] - y.p[0], hd.p[2] - y.p[2]) < radiusOf(hd) + radiusOf(y) - 0.0005 && Math.abs(hd.p[1] - y.p[1]) < halfOf(hd) + halfOf(y) - 0.0005).map((y) => { const d = drawnOnMove(w, y, T); const deep = Math.min(radiusOf(hd) + radiusOf(y) - Math.hypot(hd.p[0] - y.p[0], hd.p[2] - y.p[2]), halfOf(hd) + halfOf(y) - Math.abs(hd.p[1] - y.p[1])) * 1000; return `${short(y.id)} ${deep.toFixed(1)} mm deep, world ${mm(at3(y.p))} ${d === null ? "DRAWN THERE" : d.hidden === true ? "hidden" : far(at3(d.p), at3(y.p)) > 0.001 ? "drawn at " + mm(at3(d.p)) : "DRAWN THERE(d)"}${y.asleep ? "" : " moving"}`; });
+          console.log(`EARLYPICK J PRE +${T - P} ${side} wrist ${mm(at3(w.hands[side].wrist.p))} held ${mm(at3(hd.p))}${ins.length ? " IN " + ins.join("; ") : ""}`);
+        }
+      }
       const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
       const id = w.hands.left.holds ?? w.hands.right.holds ?? "";
       if (st.phase === 0) { if (T === P + 2) to(mouse, T, row.lies); if (T === tick) { mouse.push(T, { type: "down" }); st.phase = 1; } }
