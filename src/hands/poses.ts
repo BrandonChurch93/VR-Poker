@@ -206,7 +206,7 @@ export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Ve
     const middle: Vec3 = [eyes[0] + sideX(side) * 0.075, eyes[1] - 0.09, eyes[2] - 0.31];
     const normal = norm(sub(eyes, middle));
     const top = norm(cross(normal, cross([0, 1, 0], normal)));
-    const q = qMul(qFacing(top, normal), qConj(grip.thingInHand.q));
+    const q = qMul(qFacing(top, scale(normal, -1)), qConj(grip.thingInHand.q));
     return { p: wristFor(q, grip.thingInHand.p, middle), q, ...closedFor(grip) };
   }
   if (kind === "ranking_card") {

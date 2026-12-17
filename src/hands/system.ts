@@ -708,8 +708,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const byOutline = wrap || pads || level || fist || pinched;
       m.levelHeld = level;
       m.openFrom = undefined;
-      // The four fingers hide a picture held under them. In a lifted print the thumb is on its picture side.
-      const levelTurn = level && heldShape.kind === "print" ? qMul(as.thingInHand.q, qAxis([0, 0, 1], Math.PI)) : null;
+      // Read a print upright. Turn it in its plane under the open hand, never through the thumb.
+      const levelTurn = level && heldShape.kind === "print" ? as.thingInHand.q : null;
       const turn = level ? qSlerp(from.q, levelTurn ?? flatTurnInto(from.q, as.thingInHand.q, flatMidY(heldShape) !== 0), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? (readCard ? readCardTurn(from.q, as.thingInHand.q, st.gripBlend) : qSlerp(from.q, as.thingInHand.q, k)) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : pinched ? qSlerp(from.q, bodyTurnInto(heldShape, from.q, as.thingInHand.q), kPads) : aimedQ ? qSlerp(from.q, aimedQ, k) : from.q;
       // (how far up into the level hold the thing is: LEVEL_LAID; what is under it: the felt or the rail, and every thing of the table its outline lies over)
       let levelUp = 1;
@@ -761,7 +761,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
       // (a thing lying level in the room under a hand that is not: each finger stops at its skin where it lies now)
-      const lyingAs = onWay && turnAs !== turn ? closeLimitsHeld(side, m.thingInHand, heldShape, 0) : null;
+      // The edge pinch sweeps past the ring finger between samples of the level path on set-down.
+      const lyingAs = onWay && (turnAs !== turn || heldShape.kind === "print") ? closeLimitsHeld(side, m.thingInHand, heldShape, 0) : null;
       const want = onWay ? (lyingAs ? (onWay.curl.map((c, i) => Math.min(c, Math.max(lyingAs[i]!, 0))) as FiveFingers) : onWay.curl) : as.curl;
       const limit = st.gripBlend < 1 ? (readCard ? closeOnReadCard(side, m.thingInHand, heldShape, want) : byOutline ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : want;
       st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, want[i]), want[i], k), Math.max(limit[i], 0)))) as FiveFingers;

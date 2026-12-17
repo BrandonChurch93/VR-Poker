@@ -1444,9 +1444,25 @@ export const levelSearch = (side: HandSide, shape: FlatShape): Vec3 | null => {
       if (roundOff(side, 1, at.curl[1], thing, shape) > LEVEL_PAD_M) return;
       onTop = [1, 2, 3, 4].filter((f) => at.curl[f]! < 1 && roundOff(side, f, at.curl[f]!, thing, shape) <= LEVEL_PAD_M).length;
     }
+    // Only the print must be read through the fingers. Keep the index and thumb on opposite faces,
+    // then maximise the clear radius around the portrait instead of covering it with all four fingers.
+    if (shape.kind === "print") {
+      let clear = Infinity;
+      for (let f = 1; f <= 4; f++) {
+        const curl = at.curl[f]!;
+        for (const point of skinPoints(side, f, curl >= 1 ? PINCH_REST : curl, 0)) {
+          const d = sub(point.at, thing.p);
+          clear = Math.min(clear, Math.hypot(d[0], d[2]) - point.skin);
+        }
+      }
+      if (clear > furthest + 1e-9) (furthest = clear), (best = [across, thing.p[1], thing.p[2]]);
+      return;
+    }
     if (onTop > most || (onTop === most && inside > furthest + 1e-9)) (most = onTop), (furthest = inside), (best = [across, thing.p[1], thing.p[2]]);
   };
-  for (const under of LEVEL_UNDER_Y) for (const across of LEVEL_ACROSS_M) for (const along of LEVEL_ALONG_M) tryAt(under, across, along);
+  const acrossGrid = shape.kind === "print" ? Array.from({ length: 33 }, (_, i) => (24 + 2 * i) / 1000) : LEVEL_ACROSS_M;
+  const alongGrid = shape.kind === "print" ? Array.from({ length: 37 }, (_, i) => (100 + 2 * i) / 1000) : LEVEL_ALONG_M;
+  for (const under of LEVEL_UNDER_Y) for (const across of acrossGrid) for (const along of alongGrid) tryAt(under, across, along);
   if (best) {
     // the places a millimetre round the best of the grid
     const [across, y, z] = best as Vec3;
@@ -1462,7 +1478,7 @@ export const levelSearch = (side: HandSide, shape: FlatShape): Vec3 | null => {
  */
 export const LEVEL_FOUND: Readonly<Record<string, { half: Vec3; at: Vec3 }>> = {
   bill: { half: [0.067, 0.00005, 0.0315], at: [0.038, -0.01795, -0.116] },
-  print: { half: [0.044, 0.00025, 0.0535], at: [0.008, -0.01775, -0.126] },
+  print: { half: [0.044, 0.00025, 0.0535], at: [0.061, -0.01775, -0.151] },
   matchbook: { half: [0.02, 0.0025, 0.025], at: [0.032, -0.0155, -0.106] },
   cap: { half: [0.013, 0.003, 0.013], at: [0.044, -0.015, -0.098] },
   quarter: { half: [0.01215, 0.000875, 0.01215], at: [0.043, -0.017125, -0.097] },
@@ -1533,7 +1549,8 @@ export const flatTurnInto = (from: Quat, to: Quat, upKept = false): Quat => {
 export const carriedAt = (grip: Grip): Vec3 => grip.takeAt ?? grip.thingInHand.p;
 const flatTaken = new Map<string, Grip>();
 /** Where a flat thing lies in the hand as the pinch takes it from the felt and lays it: its near edge at the pinch point, 0.6 of its radius out past the fingertips. */
-const flatTakeAt = (side: HandSide, shape: Pick<ThingShape, "radius">): Vec3 => add(pinchPointLocal(side), [0, 0, -shape.radius * 0.6]);
+// A print turns upright before it rises. Leave its corner a millimetre below the open thumb.
+const flatTakeAt = (side: HandSide, shape: Pick<ThingShape, "kind" | "radius">): Vec3 => add(pinchPointLocal(side), [0, shape.kind === "print" ? -0.001 : 0, -shape.radius * 0.6]);
 /**
  * THE WAY OF A FLAT THING BETWEEN THE PLACE IT IS TAKEN AT AND ITS LEVEL HOLD. The thumb is under a thing held level
  * and stays on its seat; the thing lies lower in the hand as it is taken and laid (takeAt). Straight up from the one
