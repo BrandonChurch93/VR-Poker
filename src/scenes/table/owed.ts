@@ -201,6 +201,21 @@ const stepKept = (world: World, rows: OwedRow[], tick: number): void => {
 type HandedSlice = ThingsSlice & { owedHanded?: NonNullable<ThingsSlice["owedTakes"]> };
 /** SCRATCH TRIAL: the prices settled hand to hand out of a roll, most recent (current only when `tick` is this step). */
 export const owedHandedOf = (things: Readonly<ThingsSlice>): NonNullable<ThingsSlice["owedTakes"]> => (things as HandedSlice).owedHanded ?? [];
+/**
+ * SCRATCH TRIAL (the lead's B9890, Dec 17, 2026: "one canonical total/count of hands plus felt for reconciliation,
+ * separate from actual takes/sound"). WHAT THE HOUSE OR A MAN CAME TO HOLD FOR AN OWED ROW ON `tick`, however it got
+ * there: the rows of the take off the felt said on that tick (`owedTakes`; `by` "felt"), then the rows settled hand
+ * to hand out of a roll on it (`owedHanded`; `by` "hand"). Each entry is the list's own, unchanged. FOR COUNTING
+ * MONEY ONLY: a reader that asks what a hand touched on the felt, or what is heard, reads `owedTakes` and the cue
+ * and never this. It keeps nothing: it is read from the two lists as they stand.
+ */
+export type OwedIntake = NonNullable<ThingsSlice["owedTaken"]> & { by: "felt" | "hand" };
+export const owedIntakeOf = (things: Readonly<ThingsSlice>, tick: number): OwedIntake[] => [
+  ...(things.owedTakes ?? []).filter((r) => r.tick === tick).map((r) => ({ ...r, by: "felt" as const })),
+  ...owedHandedOf(things).filter((r) => r.tick === tick).map((r) => ({ ...r, by: "hand" as const })),
+];
+/** SCRATCH TRIAL: the stacks of `owedIntakeOf`, counted. */
+export const owedIntakeStacksOf = (things: Readonly<ThingsSlice>, tick: number): number => owedIntakeOf(things, tick).reduce((n, r) => n + r.things.length, 0);
 /** SCRATCH TRIAL: a new night keeps none. */
 export const forgetHanded = (things: ThingsSlice): void => { delete (things as HandedSlice).owedHanded; };
 
