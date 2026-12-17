@@ -18,6 +18,7 @@ import { touchedSpot } from "./watch";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
 import { BOUND, REACH, STROKE_BACK, isBodied } from "./reach";
+import { headLean, shoulderOf, SLEEVE } from "./sleeve";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
@@ -447,8 +448,20 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         tidy(clamp01(st.curl?.[4] ?? 0)),
       ];
       const offsets = handColliderOffsets(side, safeQ, st.pinch, st.curl, null, null);
-      const kept = keepOut(baseP, offsets, layout.feltY, layout.tableRadius, port.solids(world), rail);
-      if (kept.moved || !wristWasValid) st.wrist = { p: tidy3(kept.p), q: tidyQ(safeQ) };
+      const solids = port.solids(world);
+      const clear = (p: Vec3) => keepOut(p, offsets, layout.feltY, layout.tableRadius, solids, rail);
+      // If the player sits back while a hand is missing at floor level, the old wrist can
+      // fall outside the arm. Only move it by that excess. The table still gets last say.
+      const shoulder = add(shoulderOf(side, ctx.config), headLean(world, ctx.config) ?? [0, 0, 0]);
+      const reach = SLEEVE.upperArmM + SLEEVE.forearmM;
+      let kept = clear(baseP);
+      for (let i = 0; i < 4; i++) {
+        const d = dist(kept.p, shoulder);
+        if (d <= reach) break;
+        // Leave room for tidy3 rounding. Never convert this correction into momentum.
+        kept = clear(lerp3(shoulder, kept.p, (reach - 2e-7) / d));
+      }
+      if (kept.p !== baseP || !wristWasValid) st.wrist = { p: tidy3(kept.p), q: tidyQ(safeQ) };
       return false;
     }
     const inPinch = clamp01(input.pinch);

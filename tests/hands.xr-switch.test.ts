@@ -11,12 +11,13 @@ import { setPictureTOnce } from "./hands.helpers";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { createRandom } from "../src/core/random";
-import { headsetHand, noHeadsetHand } from "../src/core/headset";
+import { headsetHand, headsetSource, noHeadsetHand } from "../src/core/headset";
 import { stillInputs, type FiveFingers, type HandInput, type HandSide, type Inputs, type InputSource, type Pose, type Quat, type Vec3, type World } from "../src/core/world";
 import { DRAWN } from "../src/hands/draw";
-import { add, qAxis, rot, sub } from "../src/hands/math";
+import { add, dist, qAxis, rot, sub } from "../src/hands/math";
 import { CURLS, graspPose, reachTurn, restPose, type HandPose } from "../src/hands/poses";
 import { HAND, handPoints, jointsOf } from "../src/hands/skeleton";
+import { shoulderOf, SLEEVE } from "../src/hands/sleeve";
 import { GRIP_TO_WRIST, controllerHand, controllerHands, type ControllerState } from "../src/hands/sources/controllers";
 import { mouseHands } from "../src/hands/sources/mouse";
 import { scriptedHands } from "../src/hands/sources/scripted";
@@ -86,6 +87,63 @@ const topChipStackId = (world: Readonly<World>): string =>
   [...tablePort.playerMoney(world)].sort((a, b) => b.p[1] - a.p[1])[0]!.id;
 
 describe("WebXR tracking-loss mid-grab release", () => {
+  // B10879: at the floor a wrist can be close to a lowered shoulder but out of reach once
+  // the player sits back. Measure from the real shoulder, not the sleeve's drawn extension.
+  for (const road of ["controllers", "tracked"] as const) {
+    it(`${road}: both lost wrists stay in reach as the head rises, without dragging a live hand`, () => {
+      const low = (side: HandSide): Pose => ({
+        p: [side === "left" ? -0.335 : 0.349, side === "left" ? 0.394 : 0.439, 0.95],
+        q: qAxis([1, 0, 0], 0.15),
+      });
+      let lost = false;
+      let lean: Vec3 = [0.068, -0.4, -0.018];
+      const hand = (side: HandSide) => {
+        if (lost) return noHeadsetHand();
+        const wrist = low(side);
+        return road === "controllers"
+          ? { ...noHeadsetHand(), grip: gripForWrist(wrist) }
+          : { ...noHeadsetHand(), joints: jointsOf(side, wrist, 0, CURLS.open) };
+      };
+      const source = headsetSource(() => ({
+        head: { ...HEAD_POSE, p: add(HEAD_POSE.p, lean) }, left: hand("left"), right: hand("right"),
+      }), stillInputs(0, config));
+      const engine = createEngine({ seed: 1987, config, systems: [handsSystem(tablePort), tableSystem], source });
+      const { world } = engine;
+      const sides = ["left", "right"] as const;
+      const reach = SLEEVE.upperArmM + SLEEVE.forearmM;
+      engine.step(18);
+      for (const side of sides) expect(dist(world.hands[side].wrist.p, low(side).p)).toBeLessThan(1e-6);
+      lost = true;
+      for (let i = 0; i <= 132; i++) {
+        const k = Math.max(0, 1 - i / 120);
+        lean = [0.068 * k, -0.4 * k, -0.018 * k];
+        engine.step(1);
+        for (const side of sides) {
+          const { tracked, wrist, holds } = world.hands[side];
+          const shoulder = add(shoulderOf(side, config), lean);
+          expect(tracked).toBe(false);
+          expect(holds).toBeNull();
+          expect(moreOf(world)[side].v).toEqual([0, 0, 0]);
+          expect(moreOf(world)[side].w).toEqual([0, 0, 0]);
+          expect(dist(wrist.p, shoulder), `${side} on missing tick ${i}`).toBeLessThanOrEqual(reach + 1e-6);
+          if (dist(low(side).p, shoulder) < reach - 1e-6) expect(dist(wrist.p, low(side).p)).toBeLessThan(1e-6);
+          assertHandClearsTable(`untracked ${i}`, side, wrist, world.hands[side].pinch, world.hands[side].curl);
+        }
+        expect(moreOf(world).knocks).toEqual([]);
+      }
+      lost = false;
+      engine.step(1);
+      for (const side of sides) {
+        expect(world.hands[side].tracked).toBe(true);
+        expect(world.hands[side].holds).toBeNull();
+        expect(dist(world.hands[side].wrist.p, low(side).p)).toBeLessThan(1e-6);
+        expect(moreOf(world)[side].v).toEqual([0, 0, 0]);
+        expect(moreOf(world)[side].w).toEqual([0, 0, 0]);
+      }
+      expect(moreOf(world).knocks).toEqual([]);
+    });
+  }
+
   it("cleanly releases a held fan/card, chip stack, and house card on tracking loss with zero throw velocity and no spurious re-grab or knock on recovery", () => {
     const propKinds = ["fan", "chip", "house_card"] as const;
 

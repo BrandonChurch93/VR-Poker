@@ -5,13 +5,14 @@
 // it hid; those balls are no longer built in a browser (B441): where a file does not load the build FAILS, by name,
 // and nothing is drawn in the hands' place. With no browser (a test) there is nothing to load and null comes back.
 import { loadGlb } from "../core/prefetch";
-import { config, type ShowcaseConfig } from "../core/config";
-import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type Vec3, type World } from "../core/world";
+import { config } from "../core/config";
+import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type World } from "../core/world";
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
 import { clamp01 } from "./math";
-import { BODY, REACH } from "./reach";
-import { SLEEVE_SHUTTER, sleeveSampleShare, type ArmPose } from "./sleeve";
+import { headLean, SLEEVE_SHUTTER, sleeveSampleShare, type ArmPose } from "./sleeve";
 import { pageWatchDrawn } from "./watch-seat";
+
+export { headLean };
 
 export interface BuiltHands {
   /** Poses both hands from the world; the frame, if given, names the wrists of the ticks before (the sleeve's ease). */
@@ -27,18 +28,6 @@ export const builtHandFile = (base: string, side: HandSide, tier: Stage["tier"])
  * thing). `around` is passed on as the hands' own drawing of the bones does (draw.ts), so the clay thumb closes where
  * the grip was worked out (the lead, 4:22 PM MT, Dec 4, 2026). No browser needed: tests/join.hands.test.ts reads it.
  */
-/**
- * How far the player's head stands from its place over the seat, for the shoulders that go with it (./reach.ts); null
- * off that flag on a tick whose hands no real body gave (world.hands.more.bodyWithHead), and where the world gives
- * no head.
- */
-export const headLean = (world: Readonly<World>, c: ShowcaseConfig = config): Vec3 | null => {
-  const p = world.hands?.head?.p;
-  const body = (world.hands as { more?: { bodyWithHead?: boolean } } | undefined)?.more?.bodyWithHead === true;
-  if (!(REACH.on || BODY.withHead || body) || !p || p.length !== 3 || !p.every(Number.isFinite)) return null;
-  return [p[0], p[1] - c.seat.eyeHeightM, p[2] - (c.seat.tableDiameterM / 2 + 0.3)];
-};
-
 export const builtHandPose = (world: Readonly<World>, side: HandSide): { wrist: Pose; pinch: number; curl: FiveFingers; around: number } => {
   const hand = world.hands[side];
   const curl: FiveFingers = [clamp01(hand?.curl?.[0] ?? 0), clamp01(hand?.curl?.[1] ?? 0), clamp01(hand?.curl?.[2] ?? 0), clamp01(hand?.curl?.[3] ?? 0), clamp01(hand?.curl?.[4] ?? 0)];

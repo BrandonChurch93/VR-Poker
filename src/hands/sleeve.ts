@@ -6,7 +6,7 @@
 // farthest knock and with the watch raised (tests/hands.sleeve-end.test.ts).
 // No three.js: plain numbers, the hand's own frame (wrist 0, fingers at minus z, the arm at plus z).
 import { config, type ShowcaseConfig } from "../core/config";
-import type { HandSide, Pose, Quat, Vec3 } from "../core/world";
+import type { HandSide, Pose, Quat, Vec3, World } from "../core/world";
 import { cross, dot, len, norm, qAxis, qConj, rot, sub } from "./math";
 import { BODY, BOUND, REACH, boundLean, shoulderPull } from "./reach";
 
@@ -113,6 +113,15 @@ export const elbowOf = (side: HandSide, c: ShowcaseConfig = config): Vec3 => [
 
 /** Where the player's shoulder is taken to be, in the room (the place `poses.ts` reaches from). */
 export const shoulderOf = (side: HandSide, c: ShowcaseConfig = config): Vec3 => [(side === "left" ? -1 : 1) * 0.2, c.seat.tableHeightM + 0.3, c.seat.tableDiameterM / 2 + 0.3];
+
+/** Both the live sleeve and a missing wrist use the same head relative to the seat.
+ * No shoulder pull here: a lost hand cannot lead the body into a reach. */
+export const headLean = (world: Readonly<World>, c: ShowcaseConfig = config): Vec3 | null => {
+  const p = world.hands?.head?.p;
+  const body = world.hands?.more?.bodyWithHead === true;
+  if (!(REACH.on || BODY.withHead || body) || !p || p.length !== 3 || !p.every(Number.isFinite)) return null;
+  return [p[0], p[1] - c.seat.eyeHeightM, p[2] - (c.seat.tableDiameterM / 2 + 0.3)];
+};
 
 /** The sleeve running straight on from the hand (a studio picture of a hand alone asks for it by name). */
 /**
