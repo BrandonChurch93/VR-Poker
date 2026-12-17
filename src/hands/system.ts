@@ -979,7 +979,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     m.blockedBy = man ? { man: man.man, part: man.part, speed: tidy(dist(m.real.p, before.p) * hz), hand: isFist({ curl: inCurl }) ? "fist" : "open" } : null;
     if (st.holds !== null && m.thingInHand) m.thing = { p: tidy3(toRoom(st.wrist, m.thingInHand.p)), q: tidyQ(qMul(st.wrist.q, m.thingInHand.q)) };
 
-    m.wasClosed = closed;
+    // A restored grip easing into the dead band has not opened, even across a source switch.
+    if (!wasTracked || m.awaitingOpen) {
+      if (isOpen({ pinch: inPinch, curl: inCurl })) delete m.awaitingOpen;
+      else m.awaitingOpen = true;
+    }
+    m.wasClosed = closed || m.awaitingOpen === true;
 
     // ---- a knock: the real, empty hand meets the felt on the player's side ----
     if (!teleported && st.holds === null && !letGo && overTable && height <= 0 && heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
