@@ -16,6 +16,7 @@
 //   Until tidied between hands, brokendraw.ts draws the pieces, even for purchases.
 import type { ClockNumbers } from "../../core/tick";
 import type { Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import { hyp4 } from "./hyp";
 import { kindOf, qTurn, qUnit } from "./kinds";
 import { wetRadiusOf, wetSpotsOf } from "./pour";
 import { comeBack, isMans } from "./queries";
@@ -54,7 +55,8 @@ export const BROKEN = {
  * A missing/bad sample can leave a plausible fallback on the hands. Require both readings. */
 const unseen = (things: ThingsSlice, t: Thing, head: Pose | undefined): boolean => {
   if (!head || !Array.isArray(head.p) || !Array.isArray(head.q) || head.p.length !== 3 || head.q.length !== 4 ||
-      !head.p.every(Number.isFinite) || !head.q.every(Number.isFinite) || !(Math.abs(Math.hypot(...head.q) - 1) < 0.01)) return false;
+      !head.p.every(Number.isFinite) || !head.q.every(Number.isFinite) ||
+      !(Math.abs(hyp4(head.q[0], head.q[1], head.q[2], head.q[3]) - 1) < 0.01)) return false;
   const [a, b, c] = qTurn(qUnit(head.q), [0, 0, 1]);
   const behind = (x: number, y: number, z: number, r: number) =>
     a * (x - head.p[0]) + b * (y - head.p[1]) + c * (z - head.p[2]) > r + 0.06;
