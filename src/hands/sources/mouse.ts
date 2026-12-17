@@ -70,6 +70,10 @@ interface Phase {
   /** Last phase of a normal put-down, naming the only grip W may wait out. */
   putDownEnd?: string;
   floorPlace?: Vec3;
+  /** Cross the rim before descending beside the front corner of the seat. */
+  outsideFirst?: boolean;
+  /** Horizontal progress on an empty-hand approach, only if the descent needs a head start. */
+  acrossEase?: number[];
   /** The held thing's middle in the hand's own frame. Where given, the phase turns the hand ABOUT that point: the point goes the straight way from where it is to where `to` has it, and the wrist goes around it. Set by the floor return's turn alone (putDown). */
   about?: Vec3;
   /** A canceled reach stops above this label. Only a fresh matching key may press it. */
@@ -214,6 +218,41 @@ export interface MouseOptions {
 
 const doOf = (code: string): MouseDo | null => (keys.keys.find((k) => k.codes.includes(code))?.do as MouseDo | undefined) ?? null;
 const easeBoth = (u: number) => u * u * u * (u * (u * 6 - 15) + 10);
+// Leave the height, turn and arrival tick alone. Work back from the grab's
+// overhead point: each vertical step leaves only this much of 2.2 m/s for
+// travel across. Move that share earlier only where the normal ease needs it.
+const planAcross = (from: Vec3, to: Vec3, phase: Phase, hz: number, pastRim: boolean) => {
+  const across = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  if (!across) return;
+  const step = 2.2 / hz - 2e-7; // room for both ends rounded by tidy3
+  const height = (e: number) => lerp(from[1], to[1], e) + (phase.lift ?? 0) * Math.sin(Math.PI * e);
+  const schedule: number[] = [];
+  let next = 1, y = to[1], changed = false;
+  for (let i = phase.ticks - 1; i >= 0; i--) {
+    const e = easeBoth(i / phase.ticks), at = height(e);
+    const room = step * step - (y - at) ** 2;
+    if (room < 0) return;
+    // On the deep drop, cross before the fingers reach the leather. The
+    // horizontal ease has slope (2 - 6e)^2, joining the normal one halfway.
+    const ahead = pastRim && e < 0.5 ? 3 * e * (1 - 2 * e) ** 2 : 0;
+    next = Math.max(e + ahead, next - Math.sqrt(room) / across);
+    if (next > e) changed = true;
+    schedule[i] = next;
+    y = at;
+  }
+  if (changed && next === 0) phase.acrossEase = schedule;
+};
+// Carry the empty wrist out first. Leave the last 25 mm toward the player
+// for after the cuff has passed the seat. No axis doubles back.
+const outsidePoint = (from: Vec3, to: Vec3, lift: number, u: number): Vec3 => {
+  const smooth = (s: number) => { const v = clamp01(s); return v * v * (3 - 2 * v); };
+  const x = smooth(u / 0.55), y = smooth(u);
+  return tidy3([
+    lerp(from[0], to[0], x * (2 - x)),
+    lerp(from[1], to[1], y) + lift * Math.sin(Math.PI * y),
+    lerp(from[2], to[2] - 0.025, smooth(u / 0.35)) + 0.025 * smooth((u - 0.75) / 0.25),
+  ]);
+};
 /** easeBoth's steepest: how many times its mean speed it goes in the middle (15/8). */
 const EASE_BOTH_TOP = 1.875;
 /** The fastest a boombox is turned back to the turn it lay in on its way back to the floor, radians a second (half a turn a second; this unit's number). */
@@ -2233,6 +2272,25 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, lift, 0]) }, ticks: lift > 0.012 ? Math.max(ticks(0.35),reachTicks(pose.p, add(pose.p,[0,lift,0]))) : ticks(0.1), then: "carry" as Mode }]),
     ]);
+    let pastRim = false;
+    if (!back && shape.kind === "boombox" && shape.where === "floor" && over && !up && h.p[1] > feltY && over.p[1] < feltY && over.p[2] > h.p[2] + 0.025) {
+      const seat = port.furniture?.(world).find(o => o.name === "chair, seat");
+      pastRim = !!seat && over.p[1] < seat.top;
+      const layout = port.layout(world);
+      if (seat && (side === "right" ? shape.p[0] > seat.x1 : shape.p[0] < seat.x0) &&
+          shape.p[2] < seat.z0 + layout.tableRadius - (layout.feltRadius ?? layout.tableRadius)) {
+        const approach = h.line[0]!;
+        let previous = h.p;
+        for (let i = 1; i <= approach.ticks; i++) {
+          const point = outsidePoint(h.p, over.p, approach.lift ?? 0, i / approach.ticks);
+          if (dist(previous, point) > 2.2 / hz) return;
+          previous = point;
+        }
+        approach.outsideFirst = true;
+      }
+    }
+    if (!back && shape.kind === "boombox" && shape.where === "floor" && over && down && !up && !h.line[0]!.outsideFirst)
+      planAcross(h.p, over.p, h.line[0]!, hz, pastRim);
   };
   /** The wrist that puts the hand's grip point (the table's, PUSH.grip) on a thing a man holds. */
   const touchPose = (side: HandSide, shape: ThingShape): HandPose => {
@@ -4291,7 +4349,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const u = clamp01(h.lineTick / ph.ticks);
       if (ph.to && h.from) {
         const e = easeOf(ph.ease, u);
-        h.p = tidy3(add(lerp3(h.from.p, ph.to.p, e), [0, (ph.lift ?? 0) * Math.sin(Math.PI * e), 0]));
+        h.p = ph.outsideFirst ? outsidePoint(h.from.p, ph.to.p, ph.lift ?? 0, u)
+          : tidy3(add(lerp3(h.from.p, ph.to.p, e), [0, (ph.lift ?? 0) * Math.sin(Math.PI * e), 0]));
+        const across = ph.acrossEase?.[h.lineTick];
+        if (across !== undefined && across > e) {
+          h.p[0] = tidy(lerp(h.from.p[0], ph.to.p[0], across));
+          h.p[2] = tidy(lerp(h.from.p[2], ph.to.p[2], across));
+        }
         if (ph.bare) h.p = tidy3(onArm(side, h.p));
         h.q = tidyQ(qSlerp(h.from.q, ph.to.q, e));
         if (ph.about) h.p = tidy3(sub(lerp3(add(h.from.p, rot(h.from.q, ph.about)), add(ph.to.p, rot(ph.to.q, ph.about)), e), rot(h.q, ph.about)));
