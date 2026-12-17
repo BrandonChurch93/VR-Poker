@@ -526,14 +526,17 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const palmWas = toRoom(before, palmPointLocal(side));
     const carried = !teleported && Math.hypot(palmNow[0] - palmWas[0], palmNow[2] - palmWas[2]) * hz > T.carryMetresPerSecond;
     const blendTicks = ticksOf(ctx.config.hands.checks.blendInSeconds, ctx);
-    let letGo = false;
+    // A live fade repeats the final input, possibly a closed hand or named
+    // grip. Keep it through the farewell, then let go once before the table
+    // settles at lamp zero. The repeated pose cannot pick it up again.
+    let letGo = world.game.over && st.holds !== null;
     if (st.holds !== null) {
       const existing = port.shape(world, st.holds);
       if (input.holds === null || (input.holds === undefined && isOpen({ pinch: inPinch, curl: inCurl })) || (typeof input.holds === "string" && input.holds !== st.holds)) letGo = true;
       else if (!existing || !finiteBounded3(existing.p) || !Number.isFinite(existing.radius) || !Number.isFinite(existing.halfHeight)) letGo = true;
     }
     if (letGo) releaseHold(st, m, tick);
-    if (st.holds === null && !letGo) {
+    if (st.holds === null && !letGo && !world.game.over) {
       const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && !striking && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
       if (wants !== null) {
         const clay: Pose = { p: finiteBounded3(st.wrist?.p) ? st.wrist.p : nextReal.p, q: qSafe(st.wrist?.q ?? nextReal.q) };
