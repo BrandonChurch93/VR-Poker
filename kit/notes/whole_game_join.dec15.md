@@ -837,3 +837,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - K4's own run stopped by me after tsc 0, 2/2 new files, 3 of 17 money files passed; the rest is queued on CG.
 - STAGED, held, not run: CT 28f535a52e (CG + test braid T9), SL1 602e50f62d, L1 384ae010fb, M2 264919bc05, FW1/FW2, S29 8cf3d25fae (shop's fallback).
 - PLAYED.md, freeplace, hand-arrives and ante are the lead's; not touched here. A real headset: UNKNOWN.
+
+9:56 AM MT Dec 17. Heartbeat. Private only, nothing pushed but this note.
+- MEASURED on CG 0b247dee1c: tsc 0; 31 files 267 of 267 (joint 153, money 64, rolls 50). The lead's pin CGP c67d325801 = CG + PLAYED.md.
+- MEASURED: T9 cooloff 8/8; G1 (span, old test) 2 red, G2 (span + test v2) 4/4; CT 269b3f5e5b (CGP + T9) tsc 0, 11 shop braid files 132 passed + 1 expected fail.
+- STOPPED: 94f6a1ec1f not staged (lengthens a row's timeout 60_000 to 120_000); reported. STAGED: CU1/CU2 (spread tests) on CT, T10, M2, S29, ABC under an inspection ref only.
+- A real headset: UNKNOWN.
