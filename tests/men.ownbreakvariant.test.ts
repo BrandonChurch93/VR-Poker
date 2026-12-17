@@ -53,5 +53,9 @@ describe("a man's own roll's break and the variant of his push", () => {
     expect(vincePlayed("call", OWN_BREAK_VARIANT.Vince!.call!, names).name).toBe("vince.action.call.2");
     expect(PUSH_STEPS["vince.action.call.2"]).toEqual(PUSH_STEPS["vince.action.push-a-bet.2"]);
     expect(PUSH_STEPS["vince.action.push-a-bet.2"]).toEqual([[3, 15]]);
+    // Donnie's raise of three over one of his lying: the bet's exchange a step sooner on his raise.1 ([5, 12]).
+    expect(donniePlayed("raise", OWN_BREAK_VARIANT.Donnie!.raise!, names).name).toBe("donnie.action.raise.1");
+    expect(PUSH_STEPS["donnie.action.raise.1"]).toEqual([[5, 12]]);
+    expect(PUSH_STEPS["donnie.action.push-a-bet.3"]).toEqual([[6, 13]]);
   });
 });
