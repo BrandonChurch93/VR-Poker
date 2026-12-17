@@ -19,13 +19,23 @@ const past = (t: Thing) => isPastLineOf("You", [t.p[0], t.p[2]]);
 const ids = (ts: readonly Thing[]) => ts.map(t => t.id).sort();
 const play = (seed: number, watchReturn = false) => {
   const { systems } = makeSystems({ playerByHands: true });
+  const pushes: string[][] = [];
+  const positions = new Map<string, Vec3>();
+  // Observe the exact pieces the move reader counted, before the game
+  // accepts them. An accepted piece is no longer the player's after step().
+  systems.push({
+    name: "observe.offer", slot: "moves", init() {},
+    step(world) {
+      if (!world.hands.moves.some(m => m.do === "push_stacks")) return;
+      pushes.push(tablePort.pastTheLine(world).money.map(m => m.id).sort());
+      for (const t of world.things.list) positions.set(t.id, [...t.p]);
+    },
+  });
   const engine = createEngine({ seed, systems, mode: "live", autoplay: false });
   const w = engine.world;
   const mouse = mouseHands(config, tablePort);
   engine.setSource(mouse);
   const mine = () => moneyOf(w.things, "You");
-  const pushes: string[][] = [];
-  const positions = new Map<string, Vec3>();
   const returned = new Set<string>();
   // Follow the visible piece rather than the solver alone. It can be home
   // in the world while Sal's hand is still on it. Include that first frame
@@ -65,11 +75,13 @@ const play = (seed: number, watchReturn = false) => {
       }
       if (w.hands.moves.some(m => m.do === "push_stacks")) {
         const read = tablePort.pastTheLine(w).money;
-        // Table processing follows on the NEXT tick. Compare against the
-        // positions after his carry, not where the pieces lay before it.
-        for (const t of w.things.list) positions.set(t.id, [...t.p]);
-        pushes.push(read.map(m => m.id).sort());
         for (const e of w.game.happenings) {
+          if ((e.kind === "move" || e.kind === "ante_paid") && e.seat === "You" && e.stacks > 0) {
+            expect(read).toEqual([]);
+            expect(worthOf(mine())).toBe(w.game.view!.seats.You.stacks);
+            expect(worthOf(potOf(w.things))).toBe(w.game.view!.potStacks);
+          }
+          if (e.kind === "move_refused" && e.reason === "too_few") expect(read.map(m => m.id).sort()).toEqual(pushes.at(-1));
           if (e.kind === "move" && e.seat === "You") moves.push(e.move);
           if (e.kind === "ante_paid" && e.seat === "You") moves.push("ante");
           if (e.kind === "move_refused") moves.push(e.reason);

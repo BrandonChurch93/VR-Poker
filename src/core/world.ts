@@ -262,8 +262,8 @@ export interface ThingsSlice {
   /** What happened to the loose things THIS tick, in order. Emptied at the start of the things system's step. (Added by table_builder.) */
   happened: ThingHappening[];
   /**
-   * What the table has shown of the game's happenings on the game's own tick, ahead of its own step (a man's
-   * pushes alone): the tick they are shown as of (the tick after), how many of the head of that tick's list,
+   * What the table has shown of the game's happenings on the game's own tick, ahead of its own step (the men's
+   * pushes and the player's settled payments): the tick they are shown as of (the tick after), how many of the head of that tick's list,
    * and what the showing made happen to the things, kept back to be said on that tick as before.
    * (Added by table_builder_twenty, the lead's leave B3483 (2), Dec 8, 2026.)
    */

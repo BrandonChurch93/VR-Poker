@@ -82,7 +82,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     // game's and it stands before the game: after every system of the slot "moves", which it leaves as it was.
     shop.gives,
     game, //                                src/game (real)
-    tableShows, //                          src/scenes/table: a man's pushes shown on the game's own tick (the lead's B3421, B3483 (2))
+    tableShows, //                          src/scenes/table: men's pushes and accepted physical payments on the game's own tick
     sal, //                                  src/scenes/sal (real)
     vince, //                                src/scenes/vince (real)
     donnie, //                               src/scenes/donnie (real)

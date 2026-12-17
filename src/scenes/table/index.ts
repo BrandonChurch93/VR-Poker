@@ -410,13 +410,47 @@ const sentPlaceOf = (more: unknown, id: string, tick: number): [number, number] 
 // This second system stands in the game's slot after the game. It shows, as of the tick after (the tick the
 // table has always shown them on, so every stamp and every landing is the one it was), the pushes of a man
 // that stand at the head of the tick's list: his ante, his bet, call or raise, the keys matched, his top-up.
-// Only the head: a push behind another happening waits for the table's own step, so the order shown is the
-// game's. What the showing makes happen to the things is kept back and said on the tick after, as before.
+// Only the head, including any settled payment below. The order shown is the
+// game's. Keep any resulting activity for the table's next step, as before.
 const manPush = (e: GameEvent): boolean =>
   (e.kind === "ante_paid" && e.seat !== "You" && e.stacks > 0) ||
   (e.kind === "move" && e.move !== "fold" && e.seat !== "You" && e.stacks > 0) ||
   e.kind === "keys_matched" ||
   e.kind === "man_tops_up";
+
+// Test 25, night.later 1987: at the end of tick 1990 the game had taken
+// stack.You.12 ($180/$50), but for one tick the table still offered it to
+// the player's hand as his own ($190/$40). Show an ACCEPTED physical push
+// through the same ordered prefix as a man's. Do not promote a shortcut on
+// its own, a short offer, or an unrelated roll break (e.g. a shop spend).
+// A nudge or other notice may precede payment. Stop at any other table
+// action: never move a debit across it. Leave timing of paths and cues alone.
+const paidThrough = (world: World, from: number): number => {
+  const list = world.game.happenings;
+  const r = world.hands.more.reader;
+  if (!r.toldStacks || r.unsettledStacks || !world.hands.moves.some(m => m.do === "push_stacks")) return from;
+  for (let i = from; i < list.length; i++) {
+    const e = list[i]!;
+    switch (e.kind) {
+      case "roll_broken":
+      case "nudge_due":
+      case "line_said":
+      case "thing_done":
+      case "tell_shows":
+      case "tell_stops":
+        continue;
+      case "ante_paid":
+      case "move":
+        if (e.seat !== "You" || e.stacks <= 0 || (e.kind === "move" && (e.move === "fold" || e.move === "check"))) return from;
+        const offer = pastTheLine(world.things, "You");
+        return offer.stacks === r.toldStacks && offer.money.sort().join(",") === r.seenStacks ? i + 1 : from;
+      default:
+        return from;
+    }
+  }
+  return from;
+};
+
 export const showsSystem: System = {
   name: "things.shows",
   slot: "game",
@@ -425,6 +459,7 @@ export const showsSystem: System = {
     const list = world.game.happenings;
     let k = 0;
     while (k < list.length && manPush(list[k]!)) k++;
+    if (k < list.length) k = paidThrough(world, k);
     if (k === 0) return;
     const things = world.things;
     const next = (Number.isFinite(tick) ? tick : 0) + 1;
