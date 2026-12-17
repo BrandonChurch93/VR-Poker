@@ -26,10 +26,10 @@ import { readTheList } from "../src/sound/testing/listread";
 import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { stepToDelivery } from "./scene.sal.delivery";
 
 const WITHIN_M = 0.01;
 const BUY_ON_TICK = 30;
-const NAMED_AFTER_TICKS = 600;
 const TAKE_OFF_TICKS = 228;
 const AFTER_TICKS = 60;
 const mm = (m: number): string => (m * 1000).toFixed(1);
@@ -67,7 +67,7 @@ const said = (p: Part): string =>
   `${p.ticks} ticks, most ${mm(p.far)} mm (tick ${p.farTick}), mean ${mm(p.ticks ? p.sum / p.ticks : 0)} mm, over ${WITHIN_M * 1000} mm on ${p.over}`;
 
 describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
-  "B3174 (3): Sal's head as drawn carries the take-off's lean (night.later, seed 1987, the clippers bought on tick 30 and named for the take-off after 600 ticks)",
+  "B3174 (3): Sal's head as drawn carries the take-off's lean (night.later, seed 1987, the clippers bought on tick 30 and named for the take-off from the tick it lies asleep on the table)",
   () => {
     for (const tier of ["rough", "film"] as const) {
       it(`${tier}: within 10 mm of the drawn skin's middle on every tick of the take-off`, async () => {
@@ -96,9 +96,12 @@ describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
               return inputs;
             },
           } as unknown as InputSource);
-          for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
-          const thing = world.things.list.find(
-            (t) => typeof t.data?.bought === "string" && t.where === "table",
+          // B9600 (the lead, Dec 16, 2026): named from the tick the world itself has the bought thing down, asleep on
+          // the table (tests/scene.sal.delivery.ts): the first tick it can be named, and no later one.
+          const delivery = stepToDelivery(world, () => night.engine.step(1));
+          const thing = delivery?.thing;
+          console.log(
+            `MEASURED B9600: the bought thing lies asleep on the table at tick ${delivery?.tick} (the shop wrote it bought on ${delivery?.boughtAt}); the take-off is named from ${world.tick + 1}`,
           );
           expect(thing, "the bought thing lies on the table").toBeDefined();
           const since = world.tick + 1;
