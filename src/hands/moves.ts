@@ -169,9 +169,17 @@ export const movesSystem = (port: TablePort): System => {
       const laid = r.upByHand === true && cards.every((c) => c.onFelt && c.faceUp && c.atRest && c.heldBy === null);
       // every card of his hand is up in his hands (a card lying on its own on his side, taken back from past the line, is not of the fan)
       const turned = showing && held.length > 0 && cards.every((c) => c.heldBy !== null || !c.inFan) && seenNow.length >= 1;
+      // The game answers after the reader runs. An early turn of the wrist
+      // consumes just that gesture: don't submit it every tick or when the
+      // turn changes. A fresh show after withdrawal gets a full commit wait.
+      for (const e of world.game.happenings) {
+        if (e.kind === "move_refused" && e.tried === "show" && r.showGiven) r.showRefused = true;
+        if ((e.kind === "hand_shown" && e.seat === "You") || e.kind === "player_showed_after_win") r.showRefused = false;
+      }
       if (!laid && !turned) {
         r.showSince = -1;
-        if (!showing || cards.length === 0) r.showGiven = false;
+        if (!showing || cards.length === 0 || r.showRefused) r.showGiven = false;
+        r.showRefused = false;
       } else {
         if (r.showSince < 0) r.showSince = tick;
         // a show a script named this tick is the show: the reader does not tell it a second time

@@ -159,6 +159,8 @@ export interface ReaderMore {
   /** The fan faces the men, or the cards lie face up, since this tick; -1 when not. And whether it was given. */
   showSince: number;
   showGiven: boolean;
+  /** A refused show consumes the current gesture only, not the entire showdown. */
+  showRefused: boolean;
   /** Only an explicit keyboard reveal asks the table to lay down a held fan on our behalf. */
   shortcutShowTick?: number;
   /** A desktop fold, not the release of an individual card or a draw. */
@@ -230,6 +232,7 @@ export const emptyReader = (): ReaderMore => ({
   keysSince: -1,
   showSince: -1,
   showGiven: false,
+  showRefused: false,
   cardsHeldTick: -1,
   upSince: -1,
   upByHand: false,
