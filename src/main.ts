@@ -217,16 +217,20 @@ const makeStage = (): Api => {
       // of the mouse hands is let go here (a held lean sits back, a held tip rights itself).
       let pointer: number | null = null;
       // An up is a play (it can bet or fold). Losing the pointer is not.
-      const cancelPointer = () => {
-        if (pointer === null) return;
+      const cancelInput = () => {
         pointer = null;
         api.mouse({ type: "cancel" });
+      };
+      const cancelPointer = () => {
+        if (pointer !== null) cancelInput();
       };
       const letGoAll = () => {
         for (const code of held) api.mouse({ type: "key", code, down: false });
         held.clear();
         shiftedLean = null;
-        cancelPointer();
+        // A release can still be finishing and W or H can be queued after pointerup.
+        // Discard those requests on focus loss, never on normal loss of capture after up.
+        cancelInput();
       };
       window.addEventListener("blur", letGoAll);
       window.addEventListener("pagehide", letGoAll);
@@ -237,7 +241,7 @@ const makeStage = (): Api => {
           const box = canvas.getBoundingClientRect();
           if (box.width > 0 && box.height > 0) api.mouse({ type: "move", x: ((e.clientX - box.left) / box.width) * 2 - 1, y: 1 - ((e.clientY - box.top) / box.height) * 2 });
         };
-        canvas.addEventListener("webglcontextlost", cancelPointer);
+        canvas.addEventListener("webglcontextlost", letGoAll);
         canvas.addEventListener("pointermove", (e) => {
           if (pointer !== null && pointer !== e.pointerId) return;
           if (!(e.buttons & 1)) cancelPointer();

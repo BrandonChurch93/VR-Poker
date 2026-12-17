@@ -355,8 +355,39 @@ it("tab away holding money: the stack stays on this side until a fresh drag; a r
     const carried = await step(120);
     expect(carried.grips).toEqual(held.grips);
     expect(carried.position).not.toEqual(held.position);
-    await page.mouse.up();
-    expect(await step(180)).toMatchObject({ grips: [null, null], actor: "You", pot: 4, money: 800, transactions: 0, saved: null });
+    // Release is a real play. W/H can wait for its fingers, but that request must
+    // not outlive the tab losing focus just because the pointer is already up.
+    const releaseAndAsk = async (switchTab: boolean) => {
+      await page.evaluate(() => { delete document.body.dataset.blurred; });
+      await page.mouse.up();
+      await page.keyboard.press("w");
+      await page.keyboard.press("h");
+      if (switchTab) {
+        await other.bringToFront();
+        await page.waitForFunction(() => document.body.dataset.blurred === "yes", null, { polling: 50, timeout: 5000 });
+        await page.bringToFront();
+      }
+      const after = await step(180);
+      expect(after).toMatchObject({ grips: [null, null], actor: "You", pot: 4, money: 800, transactions: 0, saved: null });
+      expect(await page.evaluate(() => {
+        const w = (window as unknown as Desktop).vrPoker.state();
+        return [w.ui.watchUp, w.ui.helpOpen];
+      })).toEqual([!switchTab, !switchTab]);
+    };
+    await releaseAndAsk(true);
+    // Without a second blur the same two keys, sent in the release tick, work
+    // on the first try. Normal loss of pointer capture must not cancel them.
+    const again = await page.evaluate(id => {
+      const v = (window as unknown as Desktop).vrPoker;
+      const [x, y] = v.mouseAt(v.state().things.list.find(t => t.id === id)!.p)!;
+      const box = document.getElementById("view")!.getBoundingClientRect();
+      return { x: box.left + (x + 1) * box.width / 2, y: box.top + (1 - y) * box.height / 2 };
+    }, at.id);
+    await page.mouse.move(again.x, again.y);
+    await step(40);
+    await page.mouse.down();
+    expect((await step(100)).grips).toEqual(held.grips);
+    await releaseAndAsk(false);
     expect(errors).toEqual([]);
   } finally {
     await opened.close();
