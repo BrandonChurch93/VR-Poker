@@ -640,3 +640,10 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED on parent 6ffc7f5808: scene.sal.body-wholestep 5 of 27 failed, scene.sal.handsteps 2 of 10 timed out at 30000 ms (the same rows as on 91c6779daf: inherited).
 - NOT MEASURED yet: controls (OWN_NO_STEPS=Sal), base runs, seeds 3 and 4, late buy, the 17 unit files, tick-by-tick timing base against join.
 - OPEN: Sal's raise of four with one lying (seed 3, tick 56796) has no way of his hand; unregistered.
+
+## Dec 16, 9:20 PM MT: B9664 / B9680 witnesses on d0e431a6e6ac, the seed 3 raise in work
+- MEASURED on join d0e431a6e6ac, tests/table.awardride: default exit 0, SEED=5 exit 0, SEED=4 exit 0, LATEBUY=lighter SEED=2 exit 0; SEED=3 exit 1, one assertion (roll.Sal.0 56796 unregistered: his raise with one lying).
+- MEASURED before, base 63e5385a69: default exit 1 and SEED=5 exit 1, one assertion each (Sal's roll unregistered). Control OWN_NO_STEPS=Sal on the join: default exit 1 (6 assertions, faults 9), SEED=5 exit 1 (7 assertions, faults 9).
+- MEASURED timing probe (uncommitted), base against join, every tick: SEED=5 to 60000 and SEED=1987 to 70000, the rows of the men's actions and of the money's count by kind, owner, spot have the same md5.
+- MEASURED probe, SAL_OWN_RAISE.rollStep 4 and 3 on SEED=5: roll bone 59.1 mm on step 4, 62.8 mm on step 3 (bar 60).
+- IN WORK, not committed: SAL_OWN_RAISE_LYING in src/scenes/sal/built/ownroll.ts (roll step 4, three of the raise lowest, change over them, six let go on step 11). NOT MEASURED.
