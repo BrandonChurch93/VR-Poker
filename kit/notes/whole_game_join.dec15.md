@@ -831,3 +831,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - STAGED by index: A1 2dc632b4fd (Q41 + the lead's acts.ts change), candidate chain on Q42: CA db5f9e6f0c, CK 9df1d1f619, CP 976d0ad17f, CG 0b247dee1c (A1 + K1..K4 + B10268 + G1/G2). Not run yet.
 - SENT: Q42 browser manifest (124 files, tags) and reset point to stereo_replay_builder and the lead. MEASURED: Sal's four GLB blobs equal on O, Q39, Q42.
 - Lane order now: K4, CG, A1, PX2, G1/G2, rest of chg11, T9, probes, KY2, lists. A real headset: UNKNOWN.
+
+9:38 AM MT Dec 17. Heartbeat. Private only, nothing pushed but this note.
+- MEASURED on candidate CG 0b247dee1c (Q42 + A1 + K1..K4 + B10268 + G1/G2): tsc exit 0; joint set running, 10 of 14 files ended, 0 red so far.
+- K4's own run stopped by me after tsc 0, 2/2 new files, 3 of 17 money files passed; the rest is queued on CG.
+- STAGED, held, not run: CT 28f535a52e (CG + test braid T9), SL1 602e50f62d, L1 384ae010fb, M2 264919bc05, FW1/FW2, S29 8cf3d25fae (shop's fallback).
+- PLAYED.md, freeplace, hand-arrives and ante are the lead's; not touched here. A real headset: UNKNOWN.
