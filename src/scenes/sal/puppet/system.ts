@@ -26,6 +26,7 @@ import { DODGE_ARG, isRetreat, noteDodge, RETREAT_ACTION, retreatAsked, retreatM
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
 import { rollBreakStampWaits } from "../built/rollbreak";
+import { REFUND, rollBreakRefundWaits } from "../built/rollbreak";
 import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf, holdPointOf } from "../../table/cards";
@@ -823,6 +824,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
    */
   const standForRoll = (s: ManState, me: string, T: number, world: World, ctx: Ctx, k: number): void => {
     if (me !== "Sal" || s.action !== ROLL_BREAK_ACTION || s.actionSince !== T) return;
+    // A price handed back (below, REFUND) breaks no roll: he sits, and no roll at the player's place is its.
+    if (s.args[0] === REFUND) return;
     // IN PLAY TOO (the lead's B8953, Dec 16, 2026: "authorized to stand specifically for an unheld home roll out of
     // seated reach in play as well, not just when owed; actual grab at the roll, not an automatic flight. Keep
     // game busyUntil +52 in play"): the game waits the whole break only where money is owed to his hand, as before;
@@ -1045,6 +1048,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         retreatNow = true;
         continue;
       }
+      // His own asking for a price to hand back (below, REFUND) takes no other's turn: it is read anew below.
+      if (r.action === ROLL_BREAK_ACTION && r.args?.[0] === REFUND) continue;
       // A dart already caught by the free arm is not an answer to queue
       // for when he sits down. Keep the look, never replay the catch.
       if (me === "Sal" && s.action === TAKE_ACTION && r.action === "answer" &&
@@ -1127,6 +1132,21 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (me === "Sal" && !may && musts.length === 0 && rollBreakAgainWaits(world.things)) {
       const fr = frameOf(me, ctx.config);
       if (rollBreakAgainWaits(world.things, { at: fr.seat as Vec3, forward: fr.f as Vec3 })) may = { action: ROLL_BREAK_ACTION };
+    }
+    // A PRICE GIVEN BACK IS HANDED BACK (the lead's B9436 and B9442, Dec 16, 2026: "a visibly assisted refund ...
+    // cash out of a real hold, remaining in the dealer's named gesture, no duplicate, no new payment or poker
+    // timing"). MEASURED before on 4b9e17d140 with fc0e235d9c, seed 1987, a boombox paid and the leave 61 ticks
+    // after his take: the five stacks stood in his hand from tick 4202, he began nothing for them (in the take he
+    // stands for, to 4320), the table wrote them ALONE on 4206 and they went 60 ticks to the pile with no hand.
+    // No happening of the game says the way back, so he reads the stamp, as for a fresh reach: on each step it
+    // waits with no action written he would begin his "break a roll" for it (built/rollbreak.ts, REFUND), where
+    // no order of the game and no roll's break of his is on or waits. On a step he does not begin it (a take he
+    // stands for, a serve, a roll's break) it stands in his inbox, named by its argument (below): the table reads
+    // there that his action is still to come, and it is read anew on his next step; it takes no other reaction's
+    // turn (above). Nothing left to hand back: nothing is asked. No count, owner or tick of the game is touched.
+    const backWaits = me === "Sal" && rollBreakRefundWaits(world.things);
+    if (backWaits && !may && musts.length === 0 && !rollBreakStampWaits(world.things) && !rollBreakAgainWaits(world.things) && !(s.action === ROLL_BREAK_ACTION && T < s.actionUntil)) {
+      may = { action: ROLL_BREAK_ACTION, args: [REFUND], look: "You" };
     }
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
@@ -1263,6 +1283,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
     }
+    // The price to hand back (above) while his gesture for it has not begun: asked again on his next step, and the
+    // table reads the asking where it stands. Begun for it, the game waits for none of it.
+    const backBegun = s.action === ROLL_BREAK_ACTION && s.actionSince === T && s.args[0] === REFUND;
+    if (backWaits && !backBegun) s.inbox.push({ action: ROLL_BREAK_ACTION, args: [REFUND], look: "You" });
+    if (backBegun) s.busyUntil = null;
     // THE TAKE OF MONEY OWED (the lead's B8259, B8265, B8272 and B8285; src/scenes/table/owed.ts has the rows,
     // ../built/fine.ts the move). The game's `money_spent` starts nothing of his body (./respond.ts: he looks).
     // On a step on which nothing else of his is going or waiting, and no serve, he begins ONE take for the
