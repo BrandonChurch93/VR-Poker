@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean] [--silent-lengths]
+// node tools/phase7take.mjs [--call-through [--ranks]] [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean] [--silent-lengths]
 //
 // B8245: Separate reproducible Phase 7 whole-hand take using existing tools, shipped sound and banter,
 // real player hands, and several gags from a single seated night — with ZERO manufactured events
@@ -45,6 +45,9 @@
 //
 // Standard vr-poker-world-take output can be passed directly to unmodified:
 //   node tools/clip.mjs --take <FILE.take.json> --view eyes --tier preview --format preview --captions --shipped
+// --call-through: same game, different take inputs. The house card and all three gags
+// precede our first ante. Real scripted hands play to showdown, not the autoplay player.
+import { Euler, Quaternion } from "three";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { UsageError, main, parse, whole, sha256, shown, recordOf, writeJson } from "./lib/cli.mjs";
@@ -54,7 +57,7 @@ import { HANDWORK, handwork, reachFaultsOf } from "./lib/handwork.mjs";
 import { mixTake, roadsOf } from "./mix.mjs";
 
 export const USAGE =
-  "Usage: node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean] [--silent-lengths]";
+  "Usage: node tools/phase7take.mjs [--call-through [--ranks]] [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean] [--silent-lengths]";
 
 const PRESET = "hand.whole";
 const DISTURBING = [
@@ -341,7 +344,8 @@ export const phase7FaultsOf = (m) => {
  * build after the two gags before the ante (for a quick row of the gags alone: such a take is no whole hand).
  * `list` false is the other negative case (B8650): the sound's list is not read, every line lasts its silent length.
  */
-export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = true, stopBeforeHand = false, list = true } = {}) => {
+export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = true, stopBeforeHand = false, list = true, callThrough = false, ranks = false } = {}) => {
+  if (ranks && !callThrough) throw new UsageError("--ranks requires --call-through");
   const t0 = Date.now();
   const { startNight, TAKE_SLICES } = await fromSrc("capture", "worldtake.ts");
   const { clockNumbers, config } = await fromSrc("core", "config.ts");
@@ -363,11 +367,43 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   const clock = clockNumbers(config);
   const hz = clock.tickHz;
 
-  const night = startNight({ preset: PRESET, seed: useSeed, mode: "capture" });
+  // write(0) records the preset's initial hands before the first scripted step.
+  // Both call-through openings are manual there too. Leave the ordinary preset alone.
+  const night = startNight({ preset: PRESET, seed: useSeed, mode: "capture", ...(callThrough ? { autoplay: false } : {}) });
+  const intro = ranks ? 1150 : 0;
+  const approach = ranks ? 60 : 0;
+  const { watchSeat } = ranks ? await fromSrc("hands", "watch-seat.ts") : {};
+  const { qFacing } = ranks ? await fromSrc("hands", "skeleton.ts") : {};
+  const { norm, sub } = ranks ? await fromSrc("hands", "math.ts") : {};
   const { engine, set } = night;
   const world = engine.world;
   const ctrl = makeHandsController({ config, tablePort, random: engine.ctx.random, scriptedHands, cardHands, hw });
-  night.setSource(ctrl.source);
+  // Direct only the incoming head orientation. Follow the bowl, then frame the table at showdown.
+  const route = { actions: [], moves: [], gags: [], skipped: [], presses: 0, autoplayTicks: 0, refused: 0 };
+  const at = (tick, w) => {
+    const inputs = ctrl.source.at(tick, w);
+    route.presses += inputs.presses.length;
+    const t = tick - night.startTick + 1;
+    const n = t - intro;
+    // Eyes lead the reach. Keep following the bowl through the pinch, then return normally.
+    const bowl = smooth(Math.min((n - 360) / (127 + approach), (705 + 2 * approach - n) / 125));
+    const target = new Quaternion(...inputs.head.q).normalize();
+    if (ranks && t <= intro) {
+      // Follow the speakers, the cash, the rankings card and then the raised watch. No help press.
+      const look = t < 150 ? "Sal" : t < 300 ? "cash" : t < 428 ? "Vince" : t < 582 ? "Donnie"
+        : t < 795 ? "Sal" : t < 950 ? "ranks" : t < 1088 ? "dial" : "Sal";
+      const point = look === "cash" ? w.things.list.find(x => x.id === "stack.You.13")?.p
+        : look === "ranks" ? w.things.list.find(x => x.kind === "ranking_card")?.p
+        : look === "dial" ? watchSeat(w.hands.left.wrist).p : w.men[look].headDrawn?.p;
+      if (!point) throw new Error("Missing opening target: " + look);
+      target.fromArray(qFacing(norm(sub(point, inputs.head.p)), [0, -1, 0.0001])).normalize();
+    }
+    if (bowl > 0) target.slerp(new Quaternion().setFromEuler(new Euler(-0.475, -1.39, 0, "YXZ")), bowl).normalize();
+    if (["showdown", "pot", "none"].includes(w.game.view.stage)) target.setFromEuler(new Euler(-0.235, 0, 0, "YXZ"));
+    inputs.head = { ...inputs.head, q: new Quaternion(...w.hands.head.q).normalize().rotateTowards(target, Math.PI / 100).toArray() };
+    return inputs;
+  };
+  night.setSource(callThrough ? { ...ctrl.source, at } : ctrl.source);
   // B8393: the made-up player's own hands (the poker hand, autoplay on) stay within the arm as the tool's do.
   // On a tree whose script leans by itself (hw.scriptLeans: scripted.ts draws the body with the arm on the tick)
   // his head is left exactly as the game gives it and the take only measures him: a clip then shows what the
@@ -418,6 +454,16 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     }
     const n = world.sound.events.length;
     if (!soundCount.length || soundCount[soundCount.length - 1][1] !== n) soundCount.push([tick, n]);
+    if (tick > 0 && callThrough) {
+      if (world.hands.autoplay) route.autoplayTicks++;
+      for (const e of world.game.happenings) {
+        if (e.kind === "move_refused") route.refused++;
+        if (e.kind === "thing_done" && PHASE7_REQUIRED_GAGS.includes(e.name)) route.gags.push({ tick, name: e.name, hand: e.hand });
+        if (e.seat === "You" && ["ante_paid", "move", "cards_swapped", "hand_shown"].includes(e.kind)) {
+          route.moves.push({ tick, hand: e.hand, move: e.move ?? e.kind, pot: world.game.view.potDollars });
+        }
+      }
+    }
     if (tick > 0) {
       for (const s of world.talk.started) startedLines.push({ id: s.lineId, what: s.what, tick, worldTicks: s.endTick - s.startTick });
       for (const e of world.game.happenings) {
@@ -460,8 +506,14 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   const gags = { lighter: null, peanut: null, item: null };
 
   // --- GAG 1 (Pre-ante, real hands): pick up room lighter, flick it (lighter.flick), put it down ---
-  world.hands.autoplay = false;
+  if (!ranks) world.hands.autoplay = false;
   ctrl.useScript();
+  if (ranks) {
+    stepN(930);
+    ctrl.scripted.add([{ do: "watch", up: true }, { do: "wait", seconds: 1.8 }, { do: "watch", up: false }]);
+    stepN(intro - t);
+    if (!ctrl.scripted.idle()) throw new Error("Watch opening did not settle");
+  }
   stepN(60); // 1s settle
   {
     const lighter = world.things.list.find((x) => x.id === "lighter");
@@ -483,6 +535,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   // src/scenes/table/peanut.ts), and the hand brings it to the mouth (under the eyes, where the head is on that
   // tick). The body leans after the hand by the game's own rule; nothing else moves it.
   {
+    if (approach) stepN(approach); // Turn toward the bowl before reaching over it.
     const side = "right";
     const bowl = world.things.list.find((x) => x.kind === "peanut_bowl" && x.where === "table" && x.heldBy === null);
     const from = ctrl.lastIn()[side];
@@ -505,7 +558,9 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
         { k: 215, p: atMouth },
         { k: 275, p: () => from.p },
       ];
-      const pinchRows = [[0, 0], [84, 1], [215, 0]];
+      // Take a gentler path to the rim; the pinch, lift and hand-to-mouth motion stay unchanged.
+      for (const row of rows) if (row.k > 0) row.k += approach;
+      const pinchRows = [[0, 0], [84 + approach, 1], [215 + approach, 0]];
       ctrl.leadWrist(side, (w, k) => {
         let pinch = 0;
         for (const [at, v] of pinchRows) if (at <= k) pinch = v;
@@ -517,10 +572,10 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
         return { p: a.p(w), q: from.q, pinch };
       }, true);
       ledCounts = true;
-      for (let i = 0; i < 285; i++) {
+      for (let i = 0; i < 285 + approach; i++) {
         stepN(1);
         gag.mostLeanM = Math.max(gag.mostLeanM, +d3(world.hands.head.p, hw.seatHead).toFixed(4));
-        if (gag.closedTick === null && ctrl.ledTicks() > 84) gag.closedTick = t;
+        if (gag.closedTick === null && ctrl.ledTicks() > 84 + approach) gag.closedTick = t;
         if (gag.madeTick === null && world.things.list.some((x) => x.kind === "peanut" && x.where !== "away")) gag.madeTick = t;
         if (gag.eatenTick === null && (world.things.made?.["peanut.eaten"] ?? 0) > eatenBefore) gag.eatenTick = t;
       }
@@ -535,18 +590,18 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   }
 
   // --- POKER HAND (real player hands via autoplay=true, byHands=true) ---
-  world.hands.autoplay = true;
+  if (!ranks) world.hands.autoplay = !callThrough;
   const maxPokerTicks = stopBeforeHand ? 0 : 160 * hz;
-  for (let i = 0; i < maxPokerTicks; i++) {
+  for (let i = 0; !callThrough && i < maxPokerTicks; i++) {
     stepN(1);
     if (handEndedAt !== null) break;
   }
 
-  // --- GAG 3 (Post-settlement, real hands): fingertip-buy extinguisher, take it, aim the nozzle at Sal, blast ---
+  // --- GAG 3 (Pre-ante with --call-through; otherwise post-settlement, real hands): fingertip-buy extinguisher, take it, aim the nozzle at Sal, blast ---
   // The work is the same as tools/phase6takes.mjs (extinguisher-sal): from the settled grip the tool leads the
   // wrist to a working place within the arm, turns it by the least turn that puts the shop's own nozzle line on
-  // the middle of Sal's head as drawn, closes the index finger, and keeps the thing in the hand to the take's end.
-  world.hands.autoplay = false;
+  // the middle of Sal's head as drawn, closes the index finger, and holds until put down (--call-through) or the end.
+  if (!ranks) world.hands.autoplay = false;
   const beforeThings = new Set(world.things.list.map((x) => x.id));
   let boughtThingId = null;
   let servedTick = null;
@@ -590,7 +645,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
       }
       if (shopEvents().includes("use.extinguisher.blast.sal")) mark("blast");
     };
-    ctrl.useCardBuy(EXTINGUISHER_BUY_STEPS, world.tick);
+    const cardPilot = ctrl.useCardBuy(EXTINGUISHER_BUY_STEPS, world.tick);
     // No count of ticks decides when the hand goes in: the thing lies asleep, the money is away, and the dealer's
     // hands are off the buy. The most is a safety stop; reaching it is a fault that says what was waited for.
     for (let i = 0; i < buy.mostTicks; i++) {
@@ -605,6 +660,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
       }
       if (buyWaitsFor().length === 0) break;
     }
+    if (callThrough) route.skipped.push(...cardPilot.skipped);
     buy.waitedTicks = t - buy.fromTick;
     buy.waitingFor = buyWaitsFor();
     buy.capHit = buy.waitingFor.length > 0;
@@ -642,8 +698,23 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
       item.kept = plan.kept;
       item.turnDeg = plan.turnDeg;
       item.closings = [];
-      ctrl.leadWrist(side, (w, k) => hw.poseOf(w, plan, k));
-      // the eyes go to the man the thing is aimed at, and stay on him to the take's end
+      if (callThrough) {
+        // Carry above the dice. Come back above the player's glass, not through it.
+        const { shoulderOf } = await fromSrc("hands", "sleeve.ts");
+        plan.rows.at(-1).p[1] += 0.12;
+        item.kept.p = [...plan.rows.at(-1).p];
+        item.kept.fromShoulderM = d3(item.kept.p, shoulderOf(side, config));
+      }
+      ctrl.leadWrist(side, (w, k) => {
+        const pose = hw.poseOf(w, plan, k);
+        if (callThrough) {
+          const arc = (tick, span, h) => (tick > 0 && tick < span ? h * Math.sin((Math.PI * tick) / span) ** 2 : 0);
+          const rise = arc(k, HANDWORK.carryTicks, 0.055) + arc(k - plan.kEnd, HANDWORK.backTicks, 0.085);
+          if (rise) pose.p = [pose.p[0], pose.p[1] + rise, pose.p[2]];
+        }
+        return pose;
+      });
+      // Eyes follow the man while the index works.
       hw.lookAt(item.man);
       const closeAt = new Set(plan.closeAt);
       for (let i = 0; i < plan.ticks; i++) {
@@ -658,9 +729,72 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     }
   }
 
+  if (callThrough && !stopBeforeHand) {
+    if (!heldNow()) throw new Error("No held item to put back before paying the ante.");
+    hw.lookAt(null);
+    const { carryPose } = await fromSrc("hands", "poses.ts");
+    const a = world.hands[side].wrist;
+    const shape = tablePort.shape(world, boughtThingId);
+    const at = [0.35, 0.36];
+    const b = carryPose(side, config, shape, [at[0], config.seat.tableHeightM + shape.halfHeight + 0.002, at[1]]);
+    // Join the real scripted put from above. Hand the wrist back before the fingers open.
+    ctrl.leadWrist(side, (_, k) => {
+      const u = smooth(k / 78);
+      const p = lerp3(a.p, b.p, u);
+      p[1] = a.p[1] + (b.p[1] - a.p[1]) * smooth((k - 76) / 52);
+      return { p, q: new Quaternion(...a.q).normalize().slerp(new Quaternion(...b.q).normalize(), u).toArray(), pinch: 0 };
+    });
+    stepHeld(91);
+    ctrl.scripted.add([{ do: "put", hand: side, at }, { do: "rest", hand: side }]);
+    stepHeld(39);
+    ctrl.letGo();
+    ledCounts = false;
+    ctrl.useScript();
+    for (let i = 0; i < 360 && !ctrl.scripted.idle(); i++) stepN(1);
+    stepN(60);
+    const put = world.things.list.find((x) => x.id === boughtThingId);
+    if (!ctrl.scripted.idle() || heldNow() || put?.where !== "table" || !put.asleep) throw new Error("Item did not settle before poker.");
+
+    // Choose a gesture only on our turn. scriptFor generates wrist/finger steps, not game events.
+    const { scriptFor, FAN } = await fromSrc("hands", "player-script.ts");
+    const { playerDraw } = await fromSrc("game", "player.ts");
+    const { gameNumbers } = await fromSrc("game", "numbers.ts");
+    const rules = gameNumbers(config);
+    const laid = [];
+    let lastTurn = -1, ready = null;
+    for (let i = 0; i < maxPokerTicks && handEndedAt === null; i++) {
+      const { view, pending, stepNumber } = world.game;
+      if (pending?.actor === "You" && stepNumber !== lastTurn) {
+        ready ??= t + (pending.what === "ante" ? 10 : 65);
+        if (t >= ready && ctrl.scripted.idle()) {
+          let gesture;
+          if (pending.what === "ante") gesture = { do: "push_stacks", stacks: rules.anteStacks };
+          else if (pending.what === "turn") gesture = view.toCallStacks ? { do: "push_stacks", stacks: view.toCallStacks } : { do: "knock" };
+          else if (pending.what === "draw") {
+            const cards = playerDraw(view.seats.You.cards, rules.maxSwap);
+            gesture = cards.length ? { do: "cards_past_line", cards } : { do: "knock" };
+          } else if (pending.what === "show") gesture = { do: "show" };
+          else throw new Error("Unexpected player step: " + pending.what);
+          const held = ctrl.scripted.holding("right") === FAN;
+          const lines = scriptFor(config, tablePort, world, gesture, held, laid);
+          if (!lines) throw new Error("No legal hand script for " + pending.what);
+          if (pending.what === "turn" && !held && lines[0]?.thing !== FAN) lines.unshift({ do: "take", hand: "right", thing: FAN }, { do: "look", hand: "right" });
+          route.actions.push({ tick: t, what: pending.what, lines: structuredClone(lines) });
+          ctrl.scripted.add(lines);
+          lastTurn = stepNumber;
+          ready = null;
+        }
+      }
+      stepN(1);
+    }
+    if (ctrl.scripted.holding("right") === FAN) ctrl.scripted.add([{ do: "drop", hand: "right" }, { do: "rest", hand: "right" }]);
+    for (let i = 0; i < 1000 && world.game.view.handNumber < 2; i++) stepN(1);
+    route.skipped.push(...ctrl.scripted.skipped);
+  }
+  const tail = callThrough ? stepN : stepHeld;
   // Ensure take reaches at least PHASE7_MIN_SECONDS (120s) cleanly with a tail for reactions/audio decay.
   const minTicks = PHASE7_MIN_SECONDS * hz;
-  if (!stopBeforeHand && t < minTicks) stepHeld(minTicks - t);
+  if (!stopBeforeHand && t < minTicks) tail(minTicks - t);
   // B8667: the end by itself. What still sounds, in take ticks: the lines being said or set off (the world's own
   // ends, which are their files' with the list read) and the bought thing's own one-shots by their files' lengths
   // on the sound's list (the release: ext.end). Loops, beds, the radio and the room's small sounds are not waited for.
@@ -687,14 +821,14 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     // the latest end seen so far: a line that has ended is no longer among those being said, and its tail is still owed
     let until = soundingUntil();
     while (t - from < end.mostTicks && t < until + end.tailTicks) {
-      stepHeld(1);
+      tail(1);
       until = Math.max(until, soundingUntil());
     }
     end.waitedTicks = t - from;
   }
   // Round up to whole seconds so clip.mjs frame division is always clean.
   const rem = t % hz;
-  if (rem !== 0) stepHeld(hz - rem);
+  if (rem !== 0) tail(hz - rem);
   // the last of what was waited for: the item's one-shots still counted, and every line started in the take
   const lastLine = startedLines.reduce((a, l) => (a === null || l.tick + l.worldTicks > a.tick + a.worldTicks ? l : a), null);
   end.lastLine = lastLine ? { id: lastLine.id, endsTick: lastLine.tick + lastLine.worldTicks } : null;
@@ -713,7 +847,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     startTick: night.startTick,
     ticks: t,
     clock,
-    autoplay: true,
+    autoplay: !callThrough,
     cards: null,
     line: null,
     captions: world.ui.captionsOn,
@@ -758,7 +892,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     lines: world.talk.said - saidBefore,
     lineTiming: lineTimingOf(startedLines, (id) => sound.lineSeconds(id), hz, listRead),
     end,
-    pressesGiven: 0,
+    pressesGiven: route.presses,
     playGagCalls: 0,
     refusedPresses: set.shop.refusedPresses().length,
     soundEvents: world.sound.events.length,
@@ -768,24 +902,30 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     heapUsedMb: Math.round(mem.heapUsed / 1e6),
   };
   measures.faults = phase7FaultsOf(measures);
+  if (callThrough) {
+    measures.callThrough = { ...route, spoken: startedLines.filter((s) => s.what === "line").length, cues: startedLines };
+    if (route.autoplayTicks || route.refused || route.skipped.length) measures.faults.push("Autoplay, refusal or skipped input during call-through.");
+    if (!PHASE7_REQUIRED_GAGS.every((name) => route.gags.some((e) => e.hand === 1 && e.name === name))) measures.faults.push("Missing first-hand gag.");
+    if (!["ante_paid", "call", "hand_shown"].every((move) => route.moves.some((e) => e.hand === 1 && e.move === move))) measures.faults.push("Player did not call and show.");
+  }
   return { take, measures };
 };
 
 export const run = async (argv) => {
-  const o = parse(argv, { valued: ["seed", "out"], switches: ["no-write", "no-sound-check", "no-lean", "silent-lengths"] });
+  const o = parse(argv, { valued: ["seed", "out"], switches: ["call-through", "ranks", "no-write", "no-sound-check", "no-lean", "silent-lengths"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
   const { config } = await fromSrc("core", "config.ts");
   const seed = o.seed === undefined ? config.seed : whole(o.seed, "seed");
   const checkSound = !o["no-sound-check"];
   const writeOut = !o["no-write"];
 
-  const { take, measures: m } = await buildPhase7Take({ seed, checkSound, lean: !o["no-lean"], list: !o["silent-lengths"] });
+  const { take, measures: m } = await buildPhase7Take({ seed, checkSound, callThrough: !!o["call-through"], ranks: !!o.ranks, lean: !o["no-lean"], list: !o["silent-lengths"] });
   let outPath = null;
   let takeSha256 = null;
   let bytes = null;
 
   if (writeOut) {
-    outPath = o.out ?? join(workDir("takes"), `phase7.wholehand.s${seed}.take.json`);
+    outPath = o.out ?? join(workDir("takes"), `phase7.${o.ranks ? "ranks" : o["call-through"] ? "callthrough" : "wholehand"}.s${seed}.take.json`);
     mkdirSync(dirname(outPath), { recursive: true });
     const text = JSON.stringify(take) + "\n";
     bytes = text.length;
