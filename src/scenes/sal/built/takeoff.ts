@@ -135,6 +135,9 @@ const holdTargetFor = (p: readonly [number, number, number], kindName: string, s
   return [p[0] + sgn * rOff * 0.85, y, p[2] - rOff * 0.5];
 };
 
+/** Ticks after the thing is away over which the last sixth of the grip's weight goes out (B9626; see phase 5). */
+const LET_GO_TAIL = 6;
+
 /** Pure take-off `ServePlan` at a given `age` (`0 <= age < 228`) for a captured thing snapshot. */
 export const takeOffPlanAtAge = (
   snap: Readonly<TakeOffSnapshot>,
@@ -341,6 +344,34 @@ export const takeOffPlanAtAge = (
   }
 
   // 5. Return empty hand from under the rail back to rest (196 <= age < 228; at rest at 228).
+  //
+  // B9626 (the lead, Dec 16, 2026), THE HAND'S EXIT. MEASURED in the live night of
+  // tests/scene.sal.takeoff-exit.test.ts (seed 1, the take-offs the shop names with no deal begun in them,
+  // rough), the taking hand's wrist bone in one tick: 93.4, 91.2 and 82.6 mm into age 196, and 104.3 and
+  // 108.6 mm into age 223 (the left hand only). Neither was a step of this plan's target (B528's 60 mm holds
+  // on every tick of it); both were what the rig (./serve.ts, not changed) makes of what it is handed:
+  //  - 196: the letting go's six even ticks (B3714 (2c)) end on a grip of one sixth, and the rig turns the palm
+  //    by the grip's weight once in each of its passes, so a sixth still holds most of the palm's turn: the
+  //    last sixth let all of it go in one tick (16, 34, then 83 to 93 mm at ages 194, 195, 196). Here the last
+  //    sixth goes out over LET_GO_TAIL more ticks, eased, the fingers on the same kept hold: 14, 15 and 13 mm
+  //    into age 196, at most 27 mm from there to 206. The fingers' six even ticks are as they were.
+  //  - 223: on the way home the arm's weight goes out (216..228), and under a part weight the rig lifts a hand
+  //    whose plan is not `carrying` to 80 mm over glass.Sal's top on the tick its target comes within 148 mm of
+  //    the glass: the left hand's hold went up 87 mm in that one tick. The plans of the way home say
+  //    `carrying: true` (27 mm into age 223).
+  //
+  // WHAT `carrying: true` SAYS HERE, AND WHAT IT DOES NOT (the lead's B9643). It is a word to the arm's rig and
+  // to nothing else: the rig lays the hand along the forearm's line to its target and does not lift it over
+  // the glass. On a take-off's plan it is read in ./serve.ts `solveArm` and nowhere else (./man.ts on one line
+  // and `serveLeanAt` read it on plans that are not a take-off's). It does NOT say that he has the thing: from
+  // age 196 the hand is empty. Whose the thing is and where it is are the world's to say (`thing.where` is
+  // "away" from the tick after 196, the table's own stamp; ../../table/takeoff.ts), and nothing is drawn, heard
+  // or decided from this flag. The grip of the tail likewise is the fingers' pose on their way open, its weight
+  // under a sixth, not a hold on a thing: with `heldAs` the rig solves no finger against the thing and asks no
+  // place of it.
+  // MEASURED without the lift (tests/scene.sal.takeoff-exit.test.ts, both tiers): the nearest bone of the hand
+  // or its fingers to the solid of glass.Sal on the way home, swept, 43.8 and 40.0 mm, where his own rest after
+  // it has 52.6 and 47.5.
   const pFrom: Vec3 = snap.lastCarryTarget ?? pUnder;
   const leanFromRad = snap.lastCarryLeanRad ?? (10 * Math.PI) / 180;
   const pDropOut: Vec3 = [
@@ -351,14 +382,21 @@ export const takeOffPlanAtAge = (
   const leanDropRad = leanForTarget(pDropOut, (6 * Math.PI) / 180);
   if (age < 206) {
     const u = smoothstep01((age - 196) / 10);
+    const target = lerp3(pFrom, pDropOut, u);
+    // The grip's last sixth (its weight at age 195), out by the square of what is left of the tail.
+    const tailEnd = TAKE_OFF_TICKS.away + LET_GO_TAIL;
+    const tailW = age < tailEnd ? ((tailEnd - age) / (LET_GO_TAIL + 1)) ** 2 / 6 : 0;
+    // The thing as the world has it (where it went away, from 197 on); the kept hold does not ask where.
+    const center: Vec3 = liveThing ? [liveThing.p[0], liveThing.p[1], liveThing.p[2]] : target;
     return {
       phase: "reaching_under",
       side,
-      target: lerp3(pFrom, pDropOut, u),
+      target,
       armWeight: 1,
       leanRad: leanFromRad + (leanDropRad - leanFromRad) * u,
-      carrying: false,
+      carrying: true,
       underTable: true,
+      ...(tailW > 0 ? { grip: makeGrip(center, liveThing ? liveThing.q : snap.restQ, tailW), heldAs } : {}),
     };
   }
   if (age < 216) {
@@ -369,7 +407,7 @@ export const takeOffPlanAtAge = (
       target: lerp3(pDropOut, pOut, u),
       armWeight: 1,
       leanRad: leanDropRad + (((3 * Math.PI) / 180) - leanDropRad) * u,
-      carrying: false,
+      carrying: true,
       underTable: age < 211,
     };
   }
@@ -380,9 +418,36 @@ export const takeOffPlanAtAge = (
     target: lerp3(pOut, pRest, u),
     armWeight: 1 - u,
     leanRad: ((3 * (1 - u)) * Math.PI) / 180,
-    carrying: false,
+    carrying: true,
     underTable: false,
   };
+};
+
+/**
+ * THE LAST CARRY FROM THE WORLD ALONE (B9643): the plan of age 195 asked of the thing where the world has it now.
+ * The table leaves a thing that went away where it was on its last tick in the air (age 196), a tick further on
+ * its way than age 195 had it, so the hold goes on over the thing for that tick and the way back begins there.
+ * As `takeOffLeanAt` below reads it for the sum of his head. Null with no thing in the world (the way back then
+ * begins under the table's edge, as it always did without a last carry).
+ */
+const lastCarryIn = (
+  snap: Readonly<TakeOffSnapshot>,
+  live: Readonly<Thing> | null,
+  restShoulder: Record<ServeSide, Vec3>,
+  restHold: Record<ServeSide, Vec3>,
+  palmReachM: number,
+): { target: Vec3; leanRad: number } | null => {
+  if (!live) return null;
+  const gone = live.where === "away";
+  // A thing that is away is asked as where it was left.
+  const seen = gone ? ({ ...live, where: "table" } as Thing) : live;
+  // A snapshot first taken of a thing already away, with nothing kept on it of where it stood, has the thing's
+  // last place for where it stood: it is asked as a thing the table has moved, which it is.
+  const stood = Math.hypot(live.p[0] - snap.restP[0], live.p[1] - snap.restP[1], live.p[2] - snap.restP[2]) <= 0.005;
+  const moved: Readonly<TakeOffSnapshot> = { ...snap, restP: [live.p[0], live.p[1] + 1, live.p[2]] };
+  const from = gone && stood ? moved : snap;
+  const last = takeOffPlanAtAge(from, seen, TAKE_OFF_TICKS.away - 1, restShoulder, restHold, palmReachM);
+  return last ? { target: [last.target[0], last.target[1], last.target[2]], leanRad: last.leanRad } : null;
 };
 
 export interface TakeOffTracker {
@@ -449,12 +514,23 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
         } else {
           active.lastAge = age;
         }
-        const plan = takeOffPlanAtAge(active, liveThing, age, restShoulder, restHold, palmReachM);
-        if (plan && age < TAKE_OFF_TICKS.away) {
-          active.lastCarryTarget = [plan.target[0], plan.target[1], plan.target[2]];
-          active.lastCarryLeanRad = plan.leanRad;
+        // B9643 (the lead): the way back begins at the last carry, and the last carry is read from the world on
+        // every tick of the way back (`lastCarryIn`), not kept from the draw of age 195. Kept, a draw that had
+        // not drawn age 195 began the way back elsewhere: MEASURED in tests/scene.sal.takeoff-exit.test.ts, by
+        // a direct seek 20 of the 38 ticks from 190 on (ages 196 to 215) were drawn up to 7.3 mm apart from the
+        // night's own draw, and drawn every second tick from 190, up to 10 of 19 and 5.5 mm; rough and film
+        // alike.
+        if (age >= TAKE_OFF_TICKS.away) {
+          const last = lastCarryIn(active, liveThing, restShoulder, restHold, palmReachM);
+          if (last) {
+            active.lastCarryTarget = last.target;
+            active.lastCarryLeanRad = last.leanRad;
+          } else {
+            delete active.lastCarryTarget;
+            delete active.lastCarryLeanRad;
+          }
         }
-        return plan;
+        return takeOffPlanAtAge(active, liveThing, age, restShoulder, restHold, palmReachM);
       }
 
       // `world.shop.takeOff` is null: if we were in the pre-touch reach (age < 48), start reverse-reach rewind!
