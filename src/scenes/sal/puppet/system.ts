@@ -191,6 +191,27 @@ const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.cal
  * pushed too much back to the player (B5.01) is not one of these and goes as it did.
  */
 /**
+ * THE VARIANT A MAN'S PUSH IS DRAWN AS WHEN IT BREAKS A ROLL OF HIS OWN BY HIS OWN HAND (table/money.ts, `mvOwn`;
+ * the lead's B9038 and B9047). The table gives his hand the break by the push's shape, on the break's tick, before
+ * his action and its variant are known; his exchange at the roll is built on one clip only (men/reach.ts: Vince's
+ * "raise" on vince.action.raise.3, variant 2 here). Drawn as another variant his hand has no steps for the roll and
+ * the table takes the break back (table/rollways.ts, `revertOwnBreaksWithNoHand`): the roll goes alone.
+ * MEASURED before (tests/table.awardride, LATEBUY=lighter SEED=2, the raise sent 32675, variant 1 picked): "ACTION
+ * none was written on the roll", the five stacks first shown 224.9 to 233.6 mm from the roll, 112 rows of stacks
+ * drawn in one another, stack.Vince.1 carried with no bone at it. With this: his action written +1, steps hand,
+ * touch +21, his nearest bone 53.8 mm, the exchange exact; the night ends on the same tick, 70977.
+ */
+export const OWN_BREAK_VARIANT: Readonly<Record<string, Readonly<Record<string, number>>>> = { Vince: { raise: 2 } };
+
+/** Whether a roll of `seat`'s own waits for his hand to break it: the table's own-break mark on it, his own "roll_in", no action written on it yet, not gone alone. */
+export const ownBreakWaitsFor = (things: { readonly list?: readonly unknown[] } | undefined, seat: string): boolean =>
+  !!things &&
+  Array.isArray(things.list) &&
+  (things.list as readonly ({ kind?: unknown; where?: unknown; data?: Record<string, unknown> } | null | undefined)[]).some(
+    (t) => !!t && t.kind === "roll" && t.where !== "away" && !!t.data && typeof t.data.mvOwn === "number" && t.data.mvSeat === seat && t.data.mvKind === "roll_in" && t.data.mvAlone !== true && typeof t.data.mvSince !== "number",
+  );
+
+/**
  * A RETURN OF SEVERAL STACKS UNDER ONE HAND (the lead's B8528, B8542, B8553): his hand comes over each stack of
  * the return before it goes to the pile, so the action is longer than its seconds by 4 steps of his body a stack
  * after the first: 3 to come over it (built/back.ts, `BACK.hopSteps`) and 1 for its own let go, the first taken
@@ -703,6 +724,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // ticks. Only where the engine's ticks are the length of what is drawn: a man with `clipSteps` draws his
     // performance at its own length and is left his pick.
     if (ticks !== undefined && !options.clipSteps) v = pushVariantFor(name, v, Math.max(k, Math.floor(ticks / k) * k));
+    // A PUSH ON HIS OWN ROLL'S BREAK IS DRAWN AS THE VARIANT HIS EXCHANGE IS BUILT ON (`OWN_BREAK_VARIANT`; the
+    // lead's word of 4:09 PM MT, Dec 16, 2026: "the reproducible LATEBUY seed 2 pending roll without hand steps").
+    // The stream above is read as ever, so no other draw of the night moves; no tick of the game is touched.
+    const ownWay = OWN_BREAK_VARIANT[ch.name]?.[name];
+    if (ownWay !== undefined && ownWay < def.variants && ownBreakWaitsFor(world.things, ch.name)) v = ownWay;
     if (name !== "idle" && !retreat) s.lastVariant[name] = v;
     // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
     ch.flags.action(name, v);
