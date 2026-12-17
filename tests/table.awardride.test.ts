@@ -539,12 +539,19 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       held: world.things.list.filter((t) => t && t.heldBy !== null).map((t) => `${t.id} by ${String(t.heldBy)}`),
       onWay: moneyOf(world.things, "You").filter((t) => t.data.path === true).map((t) => t.id),
     });
-    const darkMoneyOf = () => JSON.stringify(moneyOf(world.things, "You").map((t) => [t.id, t.kind, t.where, t.heldBy, t.data.path === true, ...t.p.map((v) => Math.round(v * 10000))]).sort());
+    // (B9410: "identical typed location/ownership, physical seat and pot conservation": every seat's money and the pot's.)
+    const darkMoneyOf = () => JSON.stringify([...SEATS.flatMap((seat) => moneyOf(world.things, seat)), ...potOf(world.things)].map((t) => [t.id, t.kind, String(t.owner), String(moneySpotOf(t)), t.where, t.heldBy, t.data.path === true, ...t.p.map((v) => Math.round(v * 10000))]).sort());
+    // THE NIGHT'S SETTLEMENT'S OWN RECORD (terminal.ts, the joiner's): the ticks on which it is first written or changes.
+    type NightSettled = { tick: number; lit: boolean; rolls: string[]; change: { roll: string; brokeAt: number; state: string; stacks: string[] }[] };
+    const settledOf = (): NightSettled | null => (world.things as unknown as { terminal?: { settled?: NightSettled | null } }).terminal?.settled ?? null;
+    let settledWas = "null";
+    const settledWrites: number[] = [];
     let darkFirst: ReturnType<typeof darkRead> | null = null;
     let darkMoney = "";
     const darkChanged: number[] = [];
     let scopeEnd = -1;
     for (let n = 0; ; n++) {
+      { const st = JSON.stringify(settledOf()); if (st !== settledWas) { settledWrites.push(world.tick); settledWas = st; } }
       if (scopeEnd < 0 && (n >= MOST || (world.game as { over?: boolean }).over === true)) scopeEnd = world.tick;
       if (scopeEnd >= 0) {
         const waits = pots.some((p) => !p.checked) || [...rows.values()].some((r) => r.rest < 0);
@@ -744,7 +751,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         const less = table.You! - owedNow;
         // (A CONTROL that must be red on a night with a held roll at an ante: BLOCK_OFF=1 reads no row as blocked, so the
         // debt is one into the ante as before B9348.)
-        readOwedEnd(owedEnd, tick, (view as { handNumber?: number }).handNumber, world.game.happenings as { kind: string; seat?: string }[], (things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent })), (r) => (process.env.BLOCK_OFF === "1" ? null : blockedPaymentOf(things.list as unknown as Piece[], r.spent)), (things.owedTakes ?? []).filter((x) => x.tick === tick).map((x) => ({ n: x.n, left: x.left })));
+        readOwedEnd(owedEnd, tick, (view as { handNumber?: number }).handNumber, world.game.happenings as { kind: string; seat?: string }[], (things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent })), (r) => (process.env.BLOCK_OFF === "1" ? null : blockedPaymentOf(things.list as unknown as Piece[], r.spent)), (things.owedTakes ?? []).filter((x) => x.tick === tick).map((x) => ({ n: x.n, left: x.left })), { priceOf: (what) => Number((config.shop.items as readonly { id: string; price: number }[]).find((x) => x.id === what)?.price ?? NaN), handed: world.shop.bought.length, dollars: Number(view.seats.You.dollars) });
         const whole = less === now.You || (gameBefore !== null && less === gameBefore.You);
         {
           if (owedNow > 0 && !whole) owedWrong.push(`tick ${tick}: You table ${table.You}, owed ${owedNow}, game ${now.You}${gameBefore ? ` (the tick before ${gameBefore.You})` : ""}`);
@@ -753,7 +760,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             if (!whole) owedOpen.wrong++;
           } else if (owedOpen) {
             const took = things.owedTaken;
-            owedRuns.push({ ...owedOpen, to: tick - 1, ended: took && took.tick === tick ? `a take said on ${tick}: ${took.what} ${took.things.length} stacks (${took.things.join(", ")}), spent ${took.spent}` : `NO TAKE SAID on ${tick}` });
+            owedRuns.push({ ...owedOpen, to: tick - 1, ended: took && took.tick === tick ? `a take said on ${tick}: ${took.what} ${took.things.length} stacks (${took.things.join(", ")}), spent ${took.spent}` : owedEnd.givenBack.some((g) => g.tick === tick) && (things.owed ?? []).every((r) => !(r.stacks > 0)) ? `given back by the leave on ${tick}: ${owedEnd.givenBack.filter((g) => g.tick === tick).map((g) => `row ${g.n} "${g.what}" ${g.stacks} stacks, its price ${g.dollars} of the ${g.of} dollars player_left gave back`).join("; ")}` : `NO TAKE SAID on ${tick}` });
             owedOpen = undefined;
           }
         }
@@ -1096,7 +1103,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     console.log(`AWARDRIDE BLOCKED PAYMENTS, AFTER THE RETURN: rows once blocked, blocked no more and still owed at the end of the read ${lingering.length}${lingering.length ? `: ${lingering.join(" | ")}` : ""}; ${[...owedEnd.blockedTicks].map(([n, b]) => { const run = owedRuns.find((o) => o.rows.includes(`row ${n} `) && o.to >= b.to); return `row ${n}: blocked to ${b.to}, ${run ? `its run of owed ticks ends ${run.to} (${run.to - b.to} ticks on): ${run.ended}` : "its run of owed ticks is not ended in the read"}`; }).join("; ")}`);
     const ghosts = ghostAtNightEnd(nightOver, world.things.list as unknown as Piece[]);
     if (process.env.HOLD_LEAVE !== undefined) console.log(`AWARDRIDE HOLD_LEAVE, THE END OF THE READ: tick ${world.tick}; the lamp at 0 from tick ${darkAt}; the night's record ${JSON.stringify((world.things as unknown as { terminal?: unknown }).terminal ?? null)}; things held by a hand ${world.things.list.filter((t) => t && t.heldBy !== null).map((t) => `${t.id} by ${String(t.heldBy)}`).join(", ") || "none"}; hands hold left ${String(world.hands.left.holds)}, right ${String(world.hands.right.holds)}; the game's dollars of You ${String(world.game.view?.seats.You.dollars)}, his money on the felt ${worthOf(moneyOf(world.things, "You"))}`);
-    if (process.env.HOLD_LEAVE !== undefined) console.log(`AWARDRIDE HOLD_LEAVE, THE FIRST DARK TICK (B9401): ${darkAt < 0 ? "THE LAMP WAS NOT AT 0 IN THE READ" : `tick ${darkAt}; in a man's hand ${darkFirst!.inMan.join(", ") || "none"}; spent rolls not away ${darkFirst!.spentRolls.join(", ") || "none"}; held by a hand ${darkFirst!.held.join(", ") || "none"}; money of his on a way ${darkFirst!.onWay.join(", ") || "none"}; read ${world.tick - darkAt} ticks past it: ticks any piece of his money was not as on that tick ${darkChanged.length}${darkChanged.length ? ` (first ${darkChanged[0]}, last ${darkChanged[darkChanged.length - 1]})` : ""}`}`);
+    if (process.env.HOLD_LEAVE !== undefined) console.log(`AWARDRIDE HOLD_LEAVE, THE FIRST DARK TICK (B9401): ${darkAt < 0 ? "THE LAMP WAS NOT AT 0 IN THE READ" : `tick ${darkAt}; in a man's hand ${darkFirst!.inMan.join(", ") || "none"}; spent rolls not away ${darkFirst!.spentRolls.join(", ") || "none"}; held by a hand ${darkFirst!.held.join(", ") || "none"}; money of his on a way ${darkFirst!.onWay.join(", ") || "none"}; read ${world.tick - darkAt} ticks past it: ticks any piece of a seat's money or of the pot was not as on that tick ${darkChanged.length}${darkChanged.length ? ` (first ${darkChanged[0]}, last ${darkChanged[darkChanged.length - 1]})` : ""}`}`);
     console.log(`AWARDRIDE GHOSTS AT THE NIGHT'S END: ${nightOver ? `${ghosts.length}${ghosts.length ? `: ${ghosts.join("; ")}` : ""}` : "the game is NOT over at the end of the read (not asked)"}`);
     if (HOLDHAND && process.env.BYHANDS === "1") {
       // THE TWO-HANDED CASE WAS PLAYED (not a pass by a night in which it never came): he folded, the left hand held
@@ -1366,6 +1373,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     expect.soft(owedEnd.intoAnte, "antes of a hand with money still owed that was spent on or before the settlement of the hand before (B9257)").toEqual([]);
     expect.soft(owedAtEnd, "money still owed when the night is over (B9257)").toEqual([]);
     expect.soft(owedEnd.lockedBroken, "ticks a blocked payment's stacks changed with no take said for that row (B9348: it stays locked)").toEqual([]);
+    // GIVEN BACK BY THE LEAVE (B9326, B9410; tests/table.owedend.ts): listed apart, and nothing debited or served after it.
+    console.log(`AWARDRIDE BLOCKED PAYMENTS, GIVEN BACK BY THE LEAVE: ${owedEnd.givenBack.length}${owedEnd.givenBack.map((g) => `: tick ${g.tick} row ${g.n} "${g.what}" ${g.stacks} stacks owed, its price ${g.dollars} of the ${g.of} dollars player_left gave back`).join("")}; player_left said ${owedEnd.left ? `${owedEnd.left.times} time(s), on ${owedEnd.left.tick}, ${owedEnd.left.back} dollars given back` : "never"}; after the refund: ${owedEnd.afterRefund.length ? owedEnd.afterRefund.slice(0, 6).join("; ") : "no spend to the house, nothing handed over, his dollars never under the refund tick's"}`);
+    expect.soft(owedEnd.afterRefund, "a spend, a thing handed over, fewer dollars or a second leave after the refund of a blocked payment at the leave (B9410)").toEqual([]);
+    expect.soft(owedEnd.givenBack.length === 0 || (owedEnd.left?.times === 1 && nightOver), "a blocked payment is read as given back only on a night he left once and that is over (B9410)").toBe(true);
     expect.soft(lingering, "rows that were blocked, are blocked no more and are still owed when the read ends (B9348: no lingering after the return)").toEqual([]);
     expect.soft(ghosts, "a spent roll not away, or change still in the dealer's hand, when the night is over (B9348)").toEqual([]);
     // THE FIRST DARK TICK OF A NIGHT HE LEFT (the lead's B9401, B9408: "physical payment at first dark, no money in a
@@ -1373,10 +1384,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     if (process.env.HOLD_LEAVE !== undefined && nightOver) {
       expect.soft(darkAt, "HOLD_LEAVE: the lamp is read at 0 within 2,400 ticks of the night's end").toBeGreaterThanOrEqual(0);
       expect.soft(darkFirst, "HOLD_LEAVE, the first dark tick: nothing in a man's hand, no spent roll not away, nothing held by a hand, no money of his on a way (B9401)").toEqual({ inMan: [], spentRolls: [], held: [], onWay: [] });
-      expect.soft(darkChanged, "HOLD_LEAVE: ticks after the first dark tick on which a piece of his money is not as it was on it (B9401: no change comes back)").toEqual([]);
+      expect.soft(darkChanged, "HOLD_LEAVE: ticks after the first dark tick on which a piece of any seat's money or of the pot is not as it was on it: id, kind, owner, spot, where, holder, way, place (B9401, B9410: no change comes back)").toEqual([]);
       expect.soft(worthOf(moneyOf(world.things, "You")) * config.game.stackValue, "HOLD_LEAVE: his money on the table at the end of the read is the game's count").toBe(world.game.view?.seats.You.dollars);
     }
-    expect.soft(owedRuns.filter((o) => o.to >= 0 && !o.ended.startsWith("a take said")).map((o) => `${o.from} to ${o.to}: ${o.rows}; ${o.ended}`), "runs of money owed that end on a tick the table says no take").toEqual([]);
+    expect.soft(owedRuns.filter((o) => o.to >= 0 && !o.ended.startsWith("a take said") && !o.ended.startsWith("given back by the leave")).map((o) => `${o.from} to ${o.to}: ${o.rows}; ${o.ended}`), "runs of money owed that end on a tick the table says no take").toEqual([]);
     // THE RIDE: Vince's and Donnie's bones at the stack on the touch tick and on every tick it rides.
     expect.soft(rideFar.filter((r) => r.man !== "Sal").map(say), "stacks Vince and Donnie carry with no bone of a hand at them").toEqual([]);
     expect.soft(longStep.map(say), `stacks drawn over ${STEPS.stepMostM * 1000} mm in a tick`).toEqual([]);
@@ -1419,7 +1430,40 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const STACKS_OF_A_ROLL = Math.round(config.game.rollValue / config.game.stackValue);
     const judged = BACK_NO_RETRY ? rollRows.filter((r) => !r.again) : rollRows;
     const heldNotWhole = routes.heldback.map((r) => ({ r, lacks: heldBackLacks(r, judged, String(config.game.dealer), MENS, STACKS_OF_A_ROLL, Math.round(ROLL_WAIT_MOST_SECONDS * config.clock.tickHz), rollLacks) })).filter((x) => x.lacks.length > 0);
-    console.log(`AWARDRIDE ROLL ROUTES, WITHDRAWN BY THE TABLE ${routes.heldback.length}: ${sayIdsOf(routes.heldback)}; whole (never carried or sent, kept where the rule has it, one later sending of the dealer's stamped anew for the same break and whole) ${routes.heldback.length - heldNotWhole.length}; not whole ${heldNotWhole.length}`);
+    // CLOSED BY THE NIGHT'S SETTLEMENT (the lead's B9410, 5:25 PM MT Dec 16, 2026: "require all six exact IDs explicitly
+    // listed and settled exactly once, not merely time passed or general game.over"). A withdrawn piece that has no
+    // later sending because the night ended is read apart, NOT as whole, only where: the settlement's record was
+    // written on ONE tick and never changed; it lists that break ONCE; the ids it lists for it (the roll and its
+    // stacks) are exactly the pieces withdrawn for that break, the roll and its worth in stacks, each once and in no
+    // other entry. Two lacks only are then not counted: "no later sending", and the one tick past the limit on which
+    // the roll had come to rest (its stamp anew is after the read's scope) where the record's state says it was
+    // stamped anew ("again", "written"). Every other lack of such a piece is a fault as before.
+    const nightSettled = settledOf();
+    const closedByNight = (r: (typeof routes.heldback)[number]): { state: string } | null => {
+      const h = r.held;
+      if (!h || !nightSettled || settledWrites.length !== 1) return null;
+      const entries = nightSettled.change.filter((c) => c.brokeAt === h.broke);
+      if (entries.length !== 1) return null;
+      const ids = [entries[0]!.roll, ...entries[0]!.stacks];
+      const group = routes.heldback.filter((x) => x.held!.broke === h.broke).map((x) => x.id);
+      const elsewhere = nightSettled.change.filter((c) => c !== entries[0]).flatMap((c) => [c.roll, ...c.stacks]);
+      if (ids.length !== 1 + STACKS_OF_A_ROLL || new Set(ids).size !== ids.length || ids.some((id) => elsewhere.includes(id))) return null;
+      if ([...ids].sort().join(",") !== [...group].sort().join(",") || !ids.includes(r.id)) return null;
+      return { state: entries[0]!.state };
+    };
+    const heldClosed: string[] = [];
+    for (const x of heldNotWhole) {
+      const closed = closedByNight(x.r);
+      if (!closed) continue;
+      const h = x.r.held!;
+      const kept = x.lacks.filter((lack) => !(lack.startsWith("no later sending of it") || ((closed.state === "again" || closed.state === "written") && h.pastFree === 1 && h.pastFreeAt === h.to && /^held back to tick \d+, past its limit \d+, on 1 of \d+ ticks with its roll in no hand of the player's and not falling$/.test(lack))));
+      if (kept.length < x.lacks.length) heldClosed.push(`${x.r.id} (break ${h.broke}, "${closed.state}")`);
+      x.lacks = kept;
+    }
+    let heldClosedWhole = 0;
+    for (let i = heldNotWhole.length - 1; i >= 0; i--) if (heldNotWhole[i]!.lacks.length === 0) { heldNotWhole.splice(i, 1); heldClosedWhole++; }
+    console.log(`AWARDRIDE WITHDRAWN, CLOSED BY THE NIGHT'S SETTLEMENT (not whole; B9410): ${heldClosed.length}${heldClosed.length ? `: ${heldClosed.join(", ")}` : ""}; the settlement's record written on ticks ${settledWrites.join(", ") || "-"}${nightSettled ? `: tick ${nightSettled.tick}, lit ${nightSettled.lit}, rolls ${nightSettled.rolls.join(", ") || "-"}, change ${nightSettled.change.map((c) => `${c.state} break ${c.brokeAt} ${c.roll} + ${c.stacks.join(", ")}`).join(" | ") || "-"}` : ""}`);
+    console.log(`AWARDRIDE ROLL ROUTES, WITHDRAWN BY THE TABLE ${routes.heldback.length}: ${sayIdsOf(routes.heldback)}; whole (never carried or sent, kept where the rule has it, one later sending of the dealer's stamped anew for the same break and whole) ${routes.heldback.length - heldNotWhole.length - heldClosedWhole}; closed by the night's settlement with no other lack (NOT whole, read apart) ${heldClosedWhole}; not whole ${heldNotWhole.length}`);
     for (const r of routes.heldback) {
       const h = r.held!;
       const next = rollRows.filter((x) => x.id === r.id && x.sent > r.sent).sort((a, b) => a.sent - b.sent)[0];

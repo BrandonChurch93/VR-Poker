@@ -29,12 +29,24 @@
 //   LOCKED    while blocked, the row's stacks go down only by a take the table says for that row on that tick, to
 //             what that take says is left (`owedTakes`): any other change of them is a fault (`lockedBroken`).
 //   A NIGHT'S END  no spent roll that is not away, and no change still in the dealer's hand (`ghostAtNightEnd`).
+//   GIVEN BACK BY THE LEAVE (the lead's B9326: "cancel/refund any unserved order exactly once"; his B9410, 5:25 PM MT
+//             Dec 16, 2026: "require one matching actual refund of the exact price/order on the end-of-night event and
+//             no subsequent debit/service"). A blocked row that goes with no take said is NOT a broken lock, and is
+//             listed apart (`givenBack`), only where ALL of this holds; anything less is `lockedBroken` as before:
+//               - the game said `player_left` with money given back on that tick or the tick before (the table reads
+//                 the game's word the step after), and has said it ONCE in the night;
+//               - every row that goes on that tick with no take said is a purchase, and the prices of their things
+//                 (the caller's `priceOf`, the shop's own) add up to EXACTLY the dollars that event gave back;
+//             and after it (`afterRefund`, a fault each): no spend to the house, no thing handed over, the player's
+//             dollars never under what they were on that tick, no second `player_left`.
 export type OwedRow = { n: number; kind: string; what: string; stacks: number; spent: number };
-export type OwedEnd = { settledAt: number; antes: number; settlements: number; intoAnte: string[]; blockedIntoAnte: string[]; blockedTicks: Map<number, { from: number; to: number; ticks: number; how: Record<string, number> }>; lockedBroken: string[]; last: Map<number, { stacks: number; blocked: boolean }> };
+export type OwedEnd = { settledAt: number; antes: number; settlements: number; intoAnte: string[]; blockedIntoAnte: string[]; blockedTicks: Map<number, { from: number; to: number; ticks: number; how: Record<string, number> }>; lockedBroken: string[]; last: Map<number, { stacks: number; blocked: boolean; kind: string; what: string; seen: number }>; givenBack: { tick: number; n: number; what: string; stacks: number; dollars: number; of: number }[]; afterRefund: string[]; left: { tick: number; back: number; times: number } | null; refund: { tick: number; dollars: number; handed: number } | null };
+/** What the read of a refund at the leave needs beyond the rows (above): the shop's price of a thing in dollars, how many things the shop has handed over, the game's dollars of the player. Left out: no row is read as given back. */
+export type OwedShop = { priceOf: (what: string) => number; handed: number; dollars: number };
 /** What the read needs of a thing on the table (a roll, a stack). */
 export type Piece = { id: string; kind: string; where: string; heldBy?: string | null; data: Record<string, unknown> };
 
-export const newOwedEnd = (): OwedEnd => ({ settledAt: -1, antes: 0, settlements: 0, intoAnte: [], blockedIntoAnte: [], blockedTicks: new Map(), lockedBroken: [], last: new Map() });
+export const newOwedEnd = (): OwedEnd => ({ settledAt: -1, antes: 0, settlements: 0, intoAnte: [], blockedIntoAnte: [], blockedTicks: new Map(), lockedBroken: [], last: new Map(), givenBack: [], afterRefund: [], left: null, refund: null });
 
 /** How a row spent on `spent` is blocked on this tick by the roll of its own spend, or null (above). */
 export const blockedPaymentOf = (list: readonly (Piece | undefined | null)[], spent: number): string | null => {
@@ -56,14 +68,33 @@ export const readOwedEnd = (
   s: OwedEnd,
   tick: number,
   hand: unknown,
-  happenings: readonly { kind: string; seat?: string }[],
+  happenings: readonly { kind: string; seat?: string; givenBack?: number; to?: string; what?: string }[],
   rows: readonly OwedRow[],
   /** How a row is blocked on this tick (`blockedPaymentOf`), or null. Left out: no row is blocked. */
   blocked: (r: OwedRow) => string | null = () => null,
   /** The takes the table says on this tick (`owedTakes`): the row's n and what the take leaves owed of it. */
   takes: readonly { n: number; left: number }[] = [],
+  /** For a refund at the leave (above). Left out: a blocked row that goes with no take said is a broken lock. */
+  shop?: OwedShop,
 ): void => {
   const owed = rows.filter((r) => r.stacks > 0);
+  // AFTER A REFUND AT THE LEAVE: no debit, no service, no second leave.
+  if (s.refund && shop && tick > s.refund.tick) {
+    for (const h of happenings) {
+      if (h.kind === "money_spent" && h.to === "house") s.afterRefund.push(`tick ${tick}: a spend to the house (${String(h.what)}) after the refund of ${s.refund.tick}`);
+      if (h.kind === "player_left") s.afterRefund.push(`tick ${tick}: player_left said again after the refund of ${s.refund.tick}`);
+    }
+    if (shop.handed > s.refund.handed) { s.afterRefund.push(`tick ${tick}: a thing handed over after the refund of ${s.refund.tick} (${s.refund.handed} to ${shop.handed})`); s.refund.handed = shop.handed; }
+    if (shop.dollars < s.refund.dollars) { s.afterRefund.push(`tick ${tick}: the player's dollars ${shop.dollars}, under the ${s.refund.dollars} of the refund's tick ${s.refund.tick}`); s.refund.dollars = shop.dollars; }
+  }
+  for (const h of happenings) if (h.kind === "player_left") s.left = { tick, back: Number(h.givenBack ?? 0), times: (s.left?.times ?? 0) + 1 };
+  // The rows that go on this tick with no take said for them, and whether the leave's refund is exactly theirs.
+  const gone = [...s.last].filter(([n]) => !rows.some((r) => r.n === n && r.stacks > 0) && !takes.some((x) => x.n === n)).filter(([, was]) => was.stacks > 0 && was.seen >= tick - 1);
+  const refunded = !!shop && !!s.left && s.left.times === 1 && s.left.back > 0 && tick - s.left.tick <= 1 && gone.length > 0 && gone.every(([, was]) => was.kind === "purchase") && gone.reduce((sum, [, was]) => sum + shop.priceOf(was.what), 0) === s.left.back;
+  if (refunded && shop && s.left) {
+    for (const [n, was] of gone) if (was.blocked) { s.givenBack.push({ tick, n, what: was.what, stacks: was.stacks, dollars: shop.priceOf(was.what), of: s.left.back }); s.last.set(n, { ...was, blocked: false }); }
+    if (!s.refund) s.refund = { tick, dollars: shop.dollars, handed: shop.handed };
+  }
   const how = new Map(owed.map((r) => [r.n, blocked(r)] as const));
   // LOCKED: a row blocked on the tick before, and its stacks now: fewer only by this tick's takes of it.
   for (const r of rows) {
@@ -71,7 +102,7 @@ export const readOwedEnd = (
     const took = takes.filter((x) => x.n === r.n);
     const want = took.length > 0 ? Math.min(was?.stacks ?? Infinity, ...took.map((x) => x.left)) : was?.stacks;
     if (was && was.blocked && r.stacks !== want) s.lockedBroken.push(`tick ${tick}: ${say(r)}, ${was.stacks} the tick before while blocked, ${took.length > 0 ? `the take said for it leaves ${took.map((x) => x.left).join(", ")}` : "no take said for it"}`);
-    s.last.set(r.n, { stacks: r.stacks, blocked: r.stacks > 0 && !!how.get(r.n) });
+    s.last.set(r.n, { stacks: r.stacks, blocked: r.stacks > 0 && !!how.get(r.n), kind: r.kind, what: r.what, seen: tick });
   }
   for (const [n, was] of s.last) if (was.blocked && !rows.some((r) => r.n === n)) { s.lockedBroken.push(`tick ${tick}: row ${n} gone from the rows while blocked, ${was.stacks} stacks the tick before`); s.last.delete(n); }
   for (const r of owed) {
