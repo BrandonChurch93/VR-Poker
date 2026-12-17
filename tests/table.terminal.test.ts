@@ -10,6 +10,7 @@
 // THE CONTROLS: the same world with the night not over, over but not ended, ended with the lamp up (it waits, then
 // says `lit`), and a second step (nothing more). Ticks are counted; no wall time is read. MEASURED in Node.
 import { describe, expect, it } from "vitest";
+import { readyForLobby } from "../src/capture/remember";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { emptyWorld, stillInputs, type InputSource, type Thing, type World } from "../src/core/world";
@@ -103,12 +104,42 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     expect(w.things.list.length).toBe(all);
     // the roll: spent, still in his hand (the hand is not opened here), no stamp
     expect([roll.where, roll.heldBy, roll.data.spot, MV(roll)]).toEqual(["hand", "right", "gone", []]);
+    expect(s.rolls).toEqual([]);
     // ONCE: a second step, and a later one, change nothing
     const after = snap(w);
     stepTerminal(w, 9001);
     stepTerminal(w, 9700);
     expect(snap(w)).toBe(after);
     expect(w.things.terminal!.settled).toBe(s);
+    // LET GO AFTER THE SETTLEMENT (the hands open the grip at the game's end; either order must do): away on that tick
+    roll.heldBy = null;
+    roll.where = "air";
+    stepTerminal(w, 9701);
+    expect([roll.where, roll.heldBy, roll.data.spot]).toEqual(["away", null, "gone"]);
+    expect(s.rolls).toEqual([roll.id]);
+    const last = snap(w);
+    stepTerminal(w, 9702);
+    expect(snap(w)).toBe(last);
+    expect(s.rolls).toEqual([roll.id]);
+  });
+
+  it("a spent roll in no hand and in no break's list (its change long out), still in the air: put away at the settlement and said; a roll that is not spent is not touched", () => {
+    // MEASURED by the wrist guide's builder on 3ea6f867de (tracked hands, debit 6151, leave 6311, over 7037, let go
+    // 7038): on 7073 the spent roll was still in the air and the record's change was [].
+    const { w, roll } = made({ state: "none" });
+    roll.data.spot = "gone";
+    roll.where = "air";
+    roll.p = [roll.p[0], roll.p[1] + 0.2, roll.p[2]];
+    const other = made({ state: "none" });
+    other.roll.where = "air";
+    const before = snap(other.w);
+    expect(heldChangeOf(w)).toEqual([]);
+    stepTerminal(w, 9000);
+    stepTerminal(other.w, 9000);
+    expect(w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [roll.id], change: [], rows: [] });
+    expect([roll.where, roll.heldBy, roll.data.spot]).toEqual(["away", null, "gone"]);
+    expect(other.w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [], change: [], rows: [] });
+    expect(snap(other.w)).toBe(before);
   });
 
   it("a roll that lies, stamped anew, its five waiting: the five lie on his pile and the spent roll is put away", () => {
@@ -118,6 +149,7 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     const s = w.things.terminal!.settled!;
     expect(s.change.map((c) => [c.state, c.stacks.length, c.rollInHand])).toEqual([["again", 5, null]]);
     expect([roll.where, roll.data.spot, MV(roll)]).toEqual(["away", "gone", []]);
+    expect(s.rolls).toEqual([roll.id]);
     expect(five.map((t) => t.where)).toEqual(["table", "table", "table", "table", "table"]);
     expect(stacksOf(w, "You").length).toBe(11);
     expect(heldChangeOf(w)).toEqual([]);
@@ -151,24 +183,39 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
       const { w } = made({ state: "held", ended: false, lampOn: true });
       const before = snap(w);
       for (let t = 9000; t < 9000 + 2 * TERMINAL_DARK_MOST_TICKS; t += 50) stepTerminal(w, t);
-      expect(w.things.terminal).toEqual({ over: 9000, ended: null, settled: null });
+      expect(w.things.terminal).toEqual({ over: 9000, ended: null, lampWas: 1, settled: null });
       expect(snap(w)).toBe(before);
     });
-    it("ended with the lamp up: it waits for the lamp; down, it settles on that tick; never down, it settles at the limit and says lit", () => {
+    it("ended with the lamp up: it waits for the lamp; it settles on the tick the room's own step brings the lamp to 0 (the table steps before the room), not one tick after; never down, it settles at the limit and says lit", () => {
       const a = made({ state: "held", lampOn: true });
       expect(lampDown(a.w)).toBe(false);
       const before = snap(a.w);
       stepTerminal(a.w, 9000);
       stepTerminal(a.w, 9030);
-      expect(a.w.things.terminal).toEqual({ over: 9000, ended: 9000, settled: null });
+      expect(a.w.things.terminal).toEqual({ over: 9000, ended: 9000, lampWas: 1, settled: null });
       expect(snap(a.w)).toBe(before);
+      // The room's dim, as room.ts steps it: off, 1/36 a tick. The table on tick 9031 + k reads the level the room
+      // left on 9030 + k, (35 - k) / 36; the room's step on 9031 + k leaves (34 - k) / 36: 0 on tick 9065.
       a.w.room.lamp.on = false;
-      a.w.room.lamp.level = 0.5;
-      stepTerminal(a.w, 9031);
-      expect(a.w.things.terminal!.settled).toBeNull();
-      a.w.room.lamp.level = 0;
-      stepTerminal(a.w, 9036);
-      expect([a.w.things.terminal!.settled!.tick, a.w.things.terminal!.settled!.lit]).toEqual([9036, false]);
+      for (let k = 0; k < 34; k++) {
+        a.w.room.lamp.level = (35 - k) / 36;
+        stepTerminal(a.w, 9031 + k);
+        expect(a.w.things.terminal!.settled, `tick ${9031 + k}`).toBeNull();
+      }
+      a.w.room.lamp.level = 1 / 36;
+      stepTerminal(a.w, 9065);
+      expect([a.w.things.terminal!.settled!.tick, a.w.things.terminal!.settled!.lit]).toEqual([9065, false]);
+      // a lamp that stands part down and falls no further is not down: it waits
+      const c = made({ state: "held", lampOn: true });
+      stepTerminal(c.w, 9000);
+      c.w.room.lamp.on = false;
+      c.w.room.lamp.level = 0.9;
+      stepTerminal(c.w, 9001);
+      stepTerminal(c.w, 9002);
+      expect(c.w.things.terminal!.settled).toBeNull();
+      c.w.room.lamp.level = 0;
+      stepTerminal(c.w, 9003);
+      expect([c.w.things.terminal!.settled!.tick, c.w.things.terminal!.settled!.lit]).toEqual([9003, false]);
       const b = made({ state: "held", lampOn: true });
       stepTerminal(b.w, 9000);
       stepTerminal(b.w, 9000 + TERMINAL_DARK_MOST_TICKS - 1);
@@ -180,7 +227,7 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
       const { w } = made({ state: "none" });
       const before = snap(w);
       stepTerminal(w, 9000);
-      expect(w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, change: [], rows: [] });
+      expect(w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [], change: [], rows: [] });
       expect(snap(w)).toBe(before);
     });
   });
@@ -196,6 +243,8 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     let firstOver: number | null = null;
     let settledSeen: number | null = null;
     let levelAtSettle = -1;
+    let readyAt: number | null = null;
+    let settledAtReady: boolean | null = null;
     while (w.tick < 9000 && (ended === null || w.tick < ended + 400)) {
       if (w.tick === 3940) waiting.push("shop.buy:hairspray");
       if (w.tick === 4094) waiting.push('move:{"do":"leave"}');
@@ -204,15 +253,19 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
       if (firstOver === null && w.game.view?.nightOver) firstOver = w.tick - 1;
       if (ended === null && w.game.over) ended = w.tick - 1;
       if (settledSeen === null && w.things.terminal?.settled) { settledSeen = w.tick - 1; levelAtSettle = w.room.lamp.level; }
+      // the first tick the page may stop on (capture/remember.ts): what the table has settled by then
+      if (readyAt === null && readyForLobby(w, false)) { readyAt = w.tick - 1; settledAtReady = !!w.things.terminal?.settled; }
     }
     const term = w.things.terminal;
     const pile = worthOf(moneyOf(w.things, "You"));
     const game = (w.game.view as unknown as { seats: { You: { stacks: number } } }).seats.You.stacks;
-    console.log(`MEASURED terminal, played seed 1987: player_left ${left}, night over first seen ${firstOver}, ended ${ended}; the table's record ${JSON.stringify(term)}; the lamp's level on the tick it settled ${levelAtSettle}; his pile ${pile}, the game's count ${game}; rows left ${(w.things.owed ?? []).length}; run to ${w.tick}`);
+    console.log(`MEASURED terminal, played seed 1987: player_left ${left}, night over first seen ${firstOver}, ended ${ended}; the table's record ${JSON.stringify(term)}; the lamp's level on the tick it settled ${levelAtSettle}; first ready for the lobby ${readyAt}, settled then ${settledAtReady}, settled first seen ${settledSeen}; his pile ${pile}, the game's count ${game}; rows left ${(w.things.owed ?? []).length}; run to ${w.tick}`);
     expect(left).not.toBeNull();
     expect(ended).not.toBeNull();
-    expect(term?.settled).toEqual({ tick: term!.settled!.tick, lit: false, change: [], rows: [] });
+    expect(term?.settled).toEqual({ tick: term!.settled!.tick, lit: false, rolls: [], change: [], rows: [] });
     expect(term!.settled!.tick).toBeGreaterThan(ended!);
+    // ready for the lobby on the tick the lamp reaches 0: settled on that very tick, not one after
+    expect([readyAt, settledAtReady]).toEqual([settledSeen, true]);
     expect(term!.settled!.tick - ended!).toBeLessThan(TERMINAL_DARK_MOST_TICKS);
     expect(levelAtSettle).toBe(0);
     expect(pile).toBe(game);
