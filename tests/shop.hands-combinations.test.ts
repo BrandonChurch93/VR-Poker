@@ -809,3 +809,38 @@ describe("6. the boombox thrown at Sal by a wrist that lets go before it reaches
     expect(got.heard.filter(onAMan), got.says).toEqual(["hands.throw.sal"]);
   });
 });
+
+describe("6. a playing boombox carried into Sal by the hands' own toss and let go there (the lead's B9608)", () => {
+  // The scripted toss opens the hand with the boombox stopped at Sal (see item 6's first block). What the opening
+  // hand does to a boombox that PLAYS: src/shop/boomkeys.ts reads no key of the boombox a hand holds, so on the tick
+  // the hand lets go, a fingertip lying on a key "comes onto" it. This row passed the first time it ran. Its other
+  // arm is red and is not here: the same toss of a boombox that does NOT play is heard as "work boombox.stop" on
+  // the tick before the let-go (branch scratch/shop_wire_builder-red-witness-on-dead6fa2).
+  it("the hand that lets go of it presses none of its keys: the shop hears no boombox.stop by the hands and it still plays", () => {
+    const n = nightByHands();
+    const { world } = n;
+    n.night.engine.step(30);
+    const id = bought(n, "boombox");
+    taken(n, "left", id);
+    n.leadAndWorkOnce("left", world.hands.left.wrist.p, 2, 60);
+    play(n, 80);
+    const playedBefore = world.shop.boomboxPlaying;
+    const from = world.tick;
+    const eyes = tablePort.layout(world as World).menEyes.Sal;
+    n.hands.add([{ do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }]);
+    let stoppedOn: number | null = null;
+    let letGoOn: number | null = null;
+    for (let i = 0; i < 480; i++) {
+      play(n, 1);
+      if (letGoOn === null && world.hands.left.holds !== id) letGoOn = world.tick;
+      if (stoppedOn === null && world.shop.boomboxPlaying !== true) stoppedOn = world.tick;
+    }
+    const rows = byHandsSince(n, from);
+    const says = `the boombox ${id} played ${String(playedBefore)} before the toss from tick ${from}; let go on tick ${String(letGoOn)}; stopped on tick ${String(stoppedOn)}; plays at the end ${String(world.shop.boomboxPlaying)}; by the hands: ${rows.join(", ") || "nothing"}`;
+    console.log(`MEASURED playing boombox tossed at Sal: ${says}`);
+    expect(playedBefore, says).toBe(true);
+    expect(letGoOn, says).not.toBeNull();
+    expect(rows.filter((r) => r.startsWith("work boombox.")), says).toEqual([]);
+    expect(world.shop.boomboxPlaying, says).toBe(true);
+  });
+});
