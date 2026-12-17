@@ -34,6 +34,7 @@ import { BOOM_CLEAR, BOOM_TURN, mouseHands, mouseKeys, type MouseDo } from "../s
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { KINDS } from "../src/scenes/table/kinds";
+import { doorShareOf } from "../src/shop/boomdoor";
 import { BOOM_KEYS, keyUnder } from "../src/shop/boomkeys";
 import { buildShopKindMesh } from "../src/shop/props3d";
 import { readTheList } from "../src/sound/testing/listread";
@@ -537,7 +538,11 @@ describe("F, then T and Shift and T on a served boombox, sat back: one result ea
 // "record blocked cases honestly"). Sat back the same two press once (the rows above). The bars of the other
 // thirteen are those of the rows above: one press, no skin of either hand in it, the boombox where it was after.
 // Every point (cuff and the rest) is printed, not barred: the cuffs are apart (B9814).
-const LEANED_MISS = new Set(["2 right 1", "1 left 1"]);
+// JOINED WITH THE FLOOR LIFT KEPT OUT OF THE FURNITURE (gates_builder's 61b5e7bf; the lead's B10066 and B10106,
+// Dec 17, 2026): ONE OPEN MISS, the first in the left hand. The second in the right hand is pressed (the describe
+// at the foot of this file): the boombox comes up from the floor another way, the resting hand gives way to its
+// own side and waits out past the boombox's end, and its way from there is out of the boombox.
+const LEANED_MISS = new Set(["1 left 1"]);
 describe("Shift and T on a served boombox, leaned to it with E held: one press, no skin in it (B9887)", () => {
   for (const [nth, hand] of [[0, "right"], [1, "right"], [2, "right"], [0, "left"], [1, "left"]] as const) {
     for (const fs of [0, 1, 2] as const) {
@@ -594,8 +599,9 @@ describe("Shift and T on a served boombox, leaned to it with E held: one press, 
 // A MISSED EJECT IS RECOVERED FROM BY THE REAL MOUSE, AND LEAVES NOTHING BEHIND (the lead's B10039, Dec 17, 2026:
 // "separate whether bringing the box back, turning until upright, and pressing Eject actually recovers from the
 // leaned and upside-down misses. Verify the failed attempt doesn't leave a press behind or block a purchase/hand").
-// The two leaned misses (LEANED_MISS): E let go and Shift and T again; or F once more, still leaned, and Shift and
-// T. The five upside-down misses (F three times, sat back): F once more, as it was carried, and Shift and T.
+// The leaned miss (LEANED_MISS; two before the join with gates_builder's 61b5e7bf, where the second boombox in
+// the right hand has no miss to recover from): E let go and Shift and T again; or F once more, still leaned, and
+// Shift and T. The five upside-down misses (F three times, sat back): F once more, as it was carried, and Shift and T.
 // After the failed press, MISS_AFTER ticks: no fingertip on a key, no tape sound, the door shut, the free hand
 // where it was and free (the mouse's own state: mode free, no line, nothing held, no press waiting), and a buy
 // pressed then is in the shop's orders. Then the recovery: one press, the key heard once, the door open, no skin
@@ -605,9 +611,7 @@ const MISS_AFTER = 240;
 type MouseState = { ejecting?: unknown; left: { mode: string; line: unknown[]; holds: unknown }; right: { mode: string; line: unknown[]; holds: unknown } };
 describe("a missed Eject on a served boombox: nothing left behind, and the real mouse recovers it (B10039)", () => {
   const CASES = [
-    [1, "right", "leaned", "E let go"],
     [0, "left", "leaned", "E let go"],
-    [1, "right", "leaned", "F once more, still leaned"],
     [0, "left", "leaned", "F once more, still leaned"],
     [0, "right", "upside down", "F once more"],
     [1, "right", "upside down", "F once more"],
@@ -686,4 +690,87 @@ describe("a missed Eject on a served boombox: nothing left behind, and the real 
       expect(n.world.hands[hand].holds).toBe(n.box()!.id);
     }, 300_000);
   }
+});
+
+// THE SECOND BOOMBOX IN THE RIGHT HAND, LEANED, TURNED TO HIM: A MISS BEFORE THE JOIN, A PRESS AFTER IT (the lead's
+// B10106, Dec 17, 2026: "keep BOTH the original red and the clean success visible, including zero skin and cuff
+// clearance, no loss of grip, door travel, and no double press. An improved press must not be 'fixed' by breaking
+// the aim").
+// THE ORIGINAL RED (mouse.ts of baa74e4b): Shift and T pressed once and the pressing hand went through the boombox,
+// 6,471 points of its skin inside on 26 ticks, 66.1 mm. THE MISS (c80b40c5 to 42f101fb, without the join): nothing
+// pressed, nothing moved. MEASURED on both trees, the same input, a tick at a time: the carrying wrist and the
+// boombox end where they did to the millimetre, wrist (-0.182, 1.140, 0.648), boombox (-0.158, 0.985, 0.526), so
+// the aim is as it was. What differs is the way up from the floor (gates_builder's lift keeps the boombox out of the
+// furniture by the chair and turns it later): without the join the boombox came up through where the left hand
+// rests and the hand gave way to the table's side of it, 0.041 m along it and 0.148 m before its face, with no way
+// out past its end that is not through it; with the join the hand gives way to its own side and waits 0.330 m
+// along it, out past its end (0.225 m), and the way from there is out of the boombox.
+// SEEN RED on 42f101fb without the join: "the resting hand along the boombox, out past its end on its own side,
+// metres: expected -0.0408 to be less than -0.225".
+// The bars: the carrying wrist and the boombox within AIM_M of where they stood before the join; the resting hand
+// out past the boombox's end on its own side; one press, the key heard once, nothing used; no point of either hand
+// (skin, cuff or any other part) in the boombox on any tick; the boombox in the right hand on every tick and where
+// it was after; the pressing wrist back where it rested; the door's share from 0 to 1 once the key is touched and
+// not before; and over SETTLE ticks more with no key: no second fingertip on a key, no sound, the door still open.
+const AIM_M = 0.001;
+const SETTLE = 120;
+describe("the second served boombox in the right hand, leaned, turned to him: pressed once since the floor lift keeps out of the furniture (B10106)", () => {
+  it("the aim as it was; one press, no point of either hand in it, the grip kept, the door open to its full, and nothing after", () => {
+    const n = bought(1);
+    const w = n.world;
+    lookAtIt(n);
+    expect(take(n)).toBe("right");
+    n.step(120);
+    n.key("turn", true);
+    n.step(4);
+    n.key("turn", false);
+    n.step(146);
+    const id = n.box()!.id;
+    const was = thingNow(n, "right")!;
+    const rest: Vec3 = [...w.hands.left.wrist.p] as Vec3;
+    const along = new THREE.Vector3(rest[0] - was.p[0], rest[1] - was.p[1], rest[2] - was.p[2]).applyQuaternion(new THREE.Quaternion(was.q[0], was.q[1], was.q[2], was.q[3]).invert());
+    console.log(`MEASURED before the press: the carrying wrist ${w.hands.right.wrist.p.map((x) => x.toFixed(4))}, the boombox ${was.p.map((x) => x.toFixed(4))}, the resting wrist ${rest.map((x) => x.toFixed(4))}, in the boombox's own frame ${along.toArray().map((x) => x.toFixed(3))}`);
+    expect(dist(w.hands.right.wrist.p, [-0.1819, 1.14, 0.6482]), "the carrying wrist from where it stood before the join, metres").toBeLessThan(AIM_M);
+    expect(dist(was.p, [-0.158, 0.985, 0.5264]), "the boombox from where it stood before the join, metres").toBeLessThan(AIM_M);
+    expect(along.x, "the resting hand along the boombox, out past its end on its own side, metres").toBeLessThan(-KINDS.boombox.size[0]! / 2);
+    let lost = 0;
+    let byMost = 0;
+    let doorFrom = -1;
+    let doorFull = -1;
+    const press = tKey(n, true);
+    const e = seen(n, 300, (i) => {
+      press(i);
+      if (w.hands.right.holds !== id) lost++;
+      byMost = Math.max(byMost, dist(w.hands.left.wrist.p, rest));
+      const share = doorShareOf(w);
+      if (share > 0 && doorFrom < 0) doorFrom = i;
+      if (share >= 1 && doorFull < 0) doorFull = i;
+    });
+    const now = thingNow(n, "right")!;
+    say("MEASURED boombox 2 of 3, right hand, leaned, F once, joined: Shift and T", n, e);
+    console.log(`  the pressing hand's parts at the most: ${e.parts || "none"}; the carrying hand's: ${e.heldParts || "none"}; ticks not in the right hand ${lost}; the boombox ended ${(dist(was.p, now.p) * 1000).toFixed(2)} mm from where it was; the pressing wrist went ${(byMost * 1000).toFixed(1)} mm and ended ${(dist(w.hands.left.wrist.p, rest) * 1000).toFixed(2)} mm from where it rested; on the key from tick +${e.onTick}; the door's share over 0 from +${doorFrom}, 1 from +${doorFull}`);
+    expect(e.held).toBe("right");
+    expect(e.comings, "a fingertip onto a key").toBe(1);
+    expect([...e.keys]).toEqual(["eject"]);
+    expect(e.sounds).toEqual(["tape.buttons"]);
+    expect(e.uses).toEqual([]);
+    expect(e.otherAll, "the pressing hand in the boombox, every point (skin, cuff and the rest), any tick").toBe(0);
+    expect(e.heldAll, "the carrying hand in the boombox, every point, any tick").toBe(0);
+    expect(lost, "ticks the boombox was not in the right hand").toBe(0);
+    expect(dist(was.p, now.p), "the boombox from where it was, metres").toBeLessThan(0.0005);
+    expect(dist(w.hands.left.wrist.p, rest), "the pressing wrist from where it rested, metres").toBeLessThan(0.0005);
+    expect(doorFrom, "the door moves once the key is touched, not before").toBeGreaterThanOrEqual(e.onTick);
+    expect(doorFull, "the door's share comes to 1").toBeGreaterThan(doorFrom);
+    expect(w.shop?.tapeDoorOpen).toBe(true);
+    // and nothing after: one press, one result
+    const after = seen(n, SETTLE);
+    console.log(`  ${SETTLE} ticks more, no key: a fingertip onto a key ${after.comings} time(s), tape sounds ${after.sounds.join(",") || "none"}, uses ${after.uses.join(",") || "none"}, the pressing hand's points inside ${after.otherAll}, the door's share ${doorShareOf(w).toFixed(3)}`);
+    expect(after.comings, "a second fingertip onto a key").toBe(0);
+    expect(after.sounds).toEqual([]);
+    expect(after.uses).toEqual([]);
+    expect(after.otherAll).toBe(0);
+    expect(doorShareOf(w)).toBe(1);
+    expect(w.shop?.tapeDoorOpen).toBe(true);
+    expect(w.hands.right.holds).toBe(id);
+  }, 300_000);
 });
