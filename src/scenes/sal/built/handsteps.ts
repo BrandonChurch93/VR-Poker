@@ -19,6 +19,7 @@ import { capDrawHold } from "./drawheight";
 export { makeSalFineGiver };
 import { backStepsOf, bakeBackReach, type BackReach } from "./back";
 import { slideBackStepsOf } from "./slideback";
+import { keysStepsOf } from "./keys";
 import { CHANGE_OUT, ROLL_IN, makeSalRollHomeGiver, rollBreakStepsOf } from "./rollbreak";
 import { REFUND } from "./rollbreak";
 import recordData from "./record.seated.film.json";
@@ -210,6 +211,10 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
 
   return (move: Readonly<HandMove>): HandSteps | null => {
     if (move.seat !== "Sal") return null;
+
+    // The keys the player staked and lost (./keys.ts; the lead's B9509): his body has no performance of
+    // "take the keys", the hold is the plan's own closed form.
+    if (move.kind === "keys") return keysStepsOf(move);
 
     // 0. The take of money owed (`makeSalFineGiver`, below).
     if (move.kind === "fine" || move.kind === "purchase") return fineGiver ? fineGiver(move) : null;
