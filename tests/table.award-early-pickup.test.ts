@@ -26,6 +26,7 @@ import { mouseHands, pastHisLine } from "../src/hands/sources/mouse";
 import { scriptedHands, type ScriptedHands } from "../src/hands/sources/scripted";
 import { trackedHands } from "../src/hands/sources/tracked";
 import { tablePort } from "../src/hands/table-port";
+import { handsTuning } from "../src/hands/tuning";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { LINE, TABLE } from "../src/scenes/table/layout";
@@ -1390,13 +1391,32 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const { row } = targetOf(one, award);
     const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
     const hand = "left" as const;
-    const st = { phase: 0, id: "", under: "", from: [0, 0, 0] as V3, put: [0, 0] as [number, number], origin: null as V3 | null, byOrigin: null as [number, number] | null, took: -1, up: -1, rest: null as V3 | null, restAt: -1, restIn: [] as string[], at: 0, second: "", secondAt: -1, over: [] as string[], was: "", turned: "", pairs: [] as string[], pinch: "", under2: "", meant: "", top0: "", first: "", nears: [] as { T: number; text: string; first: string; meant: string }[] };
+    const st = { phase: 0, id: "", under: "", from: [0, 0, 0] as V3, put: [0, 0] as [number, number], origin: null as V3 | null, byOrigin: null as [number, number] | null, took: -1, up: -1, rest: null as V3 | null, restAt: -1, restIn: [] as string[], at: 0, second: "", secondAt: -1, over: [] as string[], was: "", turned: "", pairs: [] as string[], pinch: "", under2: "", meant: "", top0: "", first: "", nears: [] as { T: number; text: string; first: string; meant: string; proof: [boolean, boolean, boolean, boolean] | null }[] };
     const raise = { left: 0, right: 0 };
     // (B10440, "first genuine contact wins during one uninterrupted downward close": where each lying stack of his lay, and how it was turned, on the tick the way of a reach was given, the hand still far off; read by this file from the world, not from the port. MEASURED before it: the open hand, trigger 0.00, shoves the top stack 16.7 mm (YC0, second reach) and 28.6 mm (YE130, first reach) with its flat on its way down, 16 and 14 ticks before the trigger moves.)
     const lay0 = new Map<string, { p: V3; q: number[] }>();
-    const layNow = (w: World): void => { lay0.clear(); for (const g of w.things.list as Thing[]) if (g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path) lay0.set(g.id, { p: at3(g.p), q: [...g.q] }); };
+    const layNow = (w: World): void => { lay0.clear(); shovedByHim.clear(); for (const g of w.things.list as Thing[]) if (g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path) lay0.set(g.id, { p: at3(g.p), q: [...g.q] }); };
     const layHolds = (g: Thing, x: number, z: number): boolean => { const l = lay0.get(g.id); return l !== undefined && footprintHolds({ ...g, p: [l.p[0], g.p[1], l.p[2]], q: l.q } as Thing, x, z); };
     const shovedMm = (g: Thing): string => { const l = lay0.get(g.id); return l ? (Math.hypot(g.p[0] - l.p[0], g.p[2] - l.p[2]) * 1000).toFixed(1) : "?"; };
+    // (B10525, "independent proof of who pushed ... use world shove stamp/handWas, not the port's own choice": read by this file on every tick of a reach from the world alone: the stacks that carry the table's own mark of a shove (data.byX, byZ) at the very place the table has THIS hand at (things.handWas), the hand empty then, and the other hand not at that place. Emptied when the way of a reach is given and when the hand holds a thing.)
+    const shovedByHim = new Set<string>();
+    const seeShoves = (w: World): void => {
+      const hw = (w.things as unknown as { handWas: Record<"left" | "right", { p: number[]; holds: string | null }> }).handWas;
+      const me = hw[hand], other = hw[hand === "left" ? "right" : "left"];
+      if (me.holds !== null || w.hands[hand].holds !== null) { shovedByHim.clear(); return; }
+      for (const g of w.things.list as Thing[]) {
+        const d = g?.data as Record<string, unknown> | undefined;
+        if (!g || g.kind !== "stack" || !d || typeof d.byX !== "number" || typeof d.byZ !== "number") continue;
+        if (me.p[0] === d.byX && me.p[2] === d.byZ && !(other.p[0] === d.byX && other.p[2] === d.byZ)) shovedByHim.add(g.id);
+      }
+    };
+    /** Is `g` of the pile under the point as the stacks lie NOW: it rests, itself or through lying stacks of his under it (underside within 0.5 mm of a top, the outlines meeting as they are turned), on one whose own outline holds the point. */
+    const inPileUnder = (w: World, g: Thing, x: number, z: number): boolean => {
+      const his = (w.things.list as Thing[]).filter((o) => o && o.kind === "stack" && o.owner === "You" && o.where === "table" && o.heldBy === null && !(o.data as Record<string, unknown>).path);
+      const walk = [g];
+      for (let i = 0; i < walk.length; i++) for (const o of his) if (!walk.includes(o) && Math.abs(walk[i]!.p[1] - halfOf(walk[i]!) - (o.p[1] + halfOf(o))) <= 0.0005 && stacksMeet(walk[i]!.p[0], walk[i]!.p[2], yawOf(walk[i]!.q), o.p[0], o.p[2], yawOf(o.q))) walk.push(o);
+      return walk.some((o) => o !== g && footprintHolds(o, x, z));
+    };
     const tr = askTrace();
     // (what the port's reach offers the closing hand at the second pinch, as the hands unit asks it: the point it asks with, the wrist's height, the first stacks offered, each with its reach in its own frame as the hands unit measures it and whether it is at rest)
     const realNear = tablePort.near.bind(tablePort);
@@ -1406,8 +1426,12 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
         const W = w as World;
         const flatReach = (s: { p: readonly number[]; q: readonly number[]; radius: number; halfHeight: number }) => { const o = rot([-s.q[0]!, -s.q[1]!, -s.q[2]!, s.q[3]!] as never, sub(point as never, s.p as never)) as V3; return Math.max(Math.hypot(o[0], o[2]) - s.radius, Math.abs(o[1]) - s.halfHeight) * 1000; };
         // (the stack meant, by the point the hands unit asks with alone, no name: the highest lying stack of his under the wrist whose own outline, as it is turned, holds the point; B10419, the point in the pile or over it)
-        const meant = (W.things.list as Thing[]).filter((g) => g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && g.p[1] + halfOf(g) < W.hands[side].wrist.p[1] && (footprintHolds(g, point[0]!, point[2]!) || layHolds(g, point[0]!, point[2]!))).sort((a, b) => b.p[1] - a.p[1])[0]?.id ?? "";
-        st.nears.push({ T: W.tick, first: out[0]?.id ?? "", meant, text: (st.phase === 1 ? "FIRST PINCH, " : "SECOND PINCH, ") + `tick ${W.tick}: asked at ${mm(point as V3)}, wrist ${(W.hands[side].wrist.p[1] * 1000).toFixed(1)} up; offered ${out.filter((s) => s.kind === "stack").slice(0, 3).map((s) => `${short(s.id)} (top ${((s.p[1] + s.halfHeight) * 1000).toFixed(1)}, reach ${flatReach(s).toFixed(1)} mm, ${thingOf(W, s.id)?.asleep ? "at rest" : "moving"}, its outline under the point ${footprintHolds(thingOf(W, s.id)!, point[0]!, point[2]!)})`).join(", ")}; meant by the point ${meant ? short(meant) : "none"}; the top of his pile at the first (${short(st.top0)}) then: ${(() => { const g = thingOf(W, st.top0); return g ? `${g.where}, ${g.asleep ? "at rest" : "moving"}, held by ${g.heldBy ?? "none"}, at ${mm(at3(g.p))}, speed ${(Math.hypot(g.v[0], g.v[1], g.v[2]) * 1000).toFixed(1)} mm/s, its outline under the point ${footprintHolds(g, point[0]!, point[2]!)}, as it lay when this reach began ${layHolds(g, point[0]!, point[2]!)}, ${shovedMm(g)} mm from where it lay then` : "gone"; })()}` });
+        const meant = (W.things.list as Thing[]).filter((g) => g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && g.p[1] + halfOf(g) < W.hands[side].wrist.p[1] && (footprintHolds(g, point[0]!, point[2]!) || (layHolds(g, point[0]!, point[2]!) && shovedByHim.has(g.id)))).sort((a, b) => b.p[1] - a.p[1])[0]?.id ?? "";
+        // (B10525: where the stack offered first holds the point only by the outline it had when the reach began: did this still-empty hand shove this very stack on this reach, by the world's own marks; is it within the hands unit's own reach where it lies NOW; is it of the pile under the point as the stacks lie NOW)
+        const f = out[0] && out[0].kind === "stack" ? thingOf(W, out[0].id) : undefined;
+        const old = f !== undefined && !footprintHolds(f, point[0]!, point[2]!) && layHolds(f, point[0]!, point[2]!);
+        const proof: [boolean, boolean, boolean, boolean] | null = old && f && out[0] ? [shovedByHim.has(f.id), W.hands[side].holds === null, flatReach(out[0]) <= handsTuning.grabReachM * 1000, inPileUnder(W, f, point[0]!, point[2]!)] : null;
+        st.nears.push({ T: W.tick, first: out[0]?.id ?? "", meant, proof, text: (st.phase === 1 ? "FIRST PINCH, " : "SECOND PINCH, ") + `tick ${W.tick}: asked at ${mm(point as V3)}, wrist ${(W.hands[side].wrist.p[1] * 1000).toFixed(1)} up; offered ${out.filter((s) => s.kind === "stack").slice(0, 3).map((s) => `${short(s.id)} (top ${((s.p[1] + s.halfHeight) * 1000).toFixed(1)}, reach ${flatReach(s).toFixed(1)} mm, ${thingOf(W, s.id)?.asleep ? "at rest" : "moving"}, its outline under the point ${footprintHolds(thingOf(W, s.id)!, point[0]!, point[2]!)})`).join(", ")}; meant by the point ${meant ? short(meant) : "none"}; the top of his pile at the first (${short(st.top0)}) then: ${(() => { const g = thingOf(W, st.top0); return g ? `${g.where}, ${g.asleep ? "at rest" : "moving"}, held by ${g.heldBy ?? "none"}, at ${mm(at3(g.p))}, speed ${(Math.hypot(g.v[0], g.v[1], g.v[2]) * 1000).toFixed(1)} mm/s, its outline under the point ${footprintHolds(g, point[0]!, point[2]!)}, as it lay when this reach began ${layHolds(g, point[0]!, point[2]!)}, ${shovedMm(g)} mm from where it lay then` : "gone"; })()}` });
       }
       return out;
     });
@@ -1415,6 +1439,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     try {
       rec = await once(name, () => play(null, { on: 700, pile: row.lies, source: "controller", raise, script: (T, w, path) => {
         const holds = w.hands[hand].holds ?? "";
+        if (st.phase === 1 || st.phase === 5) seeShoves(w as World);
         if (st.phase === 0 && T === all + 3) {
           const pile = (w.things.list as Thing[]).filter((g) => g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && (g.data as Record<string, unknown>).path !== true && flat(at3(g.p), row.lies) < 0.02).sort((a, b) => b.p[1] - a.p[1]);
           const top = pile[0]!;
@@ -1474,6 +1499,10 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     expect(asked2.length, "the hands unit asked the port's reach in the second pinch (no id is given it)").toBeGreaterThan(0);
     // (B10440: meant by the point is the highest lying stack of his under the wrist whose own outline holds the point as it lies, or as it lay when this reach began, before this hand's flat shoved it on its way down.)
     expect(st.second, "the second pinch takes the stack meant by the point the hands unit asked with").toBe(asked2[asked2.length - 1]!.meant);
+    // (B10525: each pinch's last asking where the stack offered first holds the point only by its old outline: [this hand's own shove of this very stack on this reach by the world's marks, the hand still empty, within the hands unit's reach where it lies now, of the pile under the point as the stacks lie now])
+    const byOld = [st.nears.filter((n) => n.text.startsWith("FIRST")).pop(), asked2[asked2.length - 1]].filter((n) => n && n.proof !== null).map((n) => `${n!.text.split(",")[0]} ${short(n!.first)}: ${n!.proof!.join(", ")}`);
+    console.log(`EARLYPICK ${name} OLD OUTLINE (B10525): pinches whose stack offered first holds the point only by the outline it had when the reach began: ${byOld.length}${byOld.length ? " (" + byOld.join("; ") + ") [shoved by this hand on this reach, hand empty, within the hands unit's reach now, of the pile under the point now]" : ""}`);
+    expect(byOld.filter((r) => !r.endsWith(": true, true, true, true")), "A STACK OFFERED BY ITS OLD OUTLINE WITHOUT THIS HAND'S OWN SHOVE OF IT ON THIS REACH, WITHIN REACH AND OF THE PILE NOW").toEqual([]);
     if (sunk) expect([st.second, st.over], "NEXT PICKUP AFTER REMOVAL: the stack that was under the top one, with nothing lying on it").toEqual([st.under, []]);
     const end = rec.counts[rec.counts.length - 1]!;
     expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
@@ -1690,7 +1719,23 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
       expect(coldFirst, "CONTROL: with no shove of this hand's seen, the stack that used to be under the point is not offered first").toBe(m2.low.id);
     }
     // THE NEGATIVES: each after the same shove; the lower is offered first
-    const negatives: [string, (m: ReturnType<typeof made>) => void, ("left" | "right")?][] = [
+    // (B10525: "a rise after dropping another cm, even if below the first shove's Y, must release memory"; first its control: the hand goes on down and stays down, the upper is still offered first.)
+    {
+      const m = made();
+      m.shove();
+      const here = m.world.things.handWas.left.p as V3;
+      m.tick("left", [here[0], here[1] - 0.01, here[2]]);
+      for (let k = 0; k < 8; k++) m.tick("left", null);
+      const got = m.first();
+      rows.push(`CONTROL the hand goes on down 10 mm after the shove and stays: the upper at rest ${m.top.asleep}, resting on the lower ${m.rests()}, off the point ${!footprintHolds(m.top, m.point[0], m.point[2])}; offered first ${short(got)}`);
+      expect([m.top.asleep, m.rests(), footprintHolds(m.top, m.point[0], m.point[2]), got], "CONTROL: the hand goes on down and stays down: the upper it shoved is still offered first").toEqual([true, true, false, m.top.id]);
+    }
+    /** the same shove with the other hand's place, as the table has it, the very same on every tick: whose shove it was cannot be told */
+    const shoveBoth = (m: ReturnType<typeof made>): void => { for (let k = 1; k <= 4; k++) { m.tick("left", m.g(-76 + 6 * k)); m.world.things.handWas.right = { p: [...(m.world.things.handWas.left.p as V3)] as V3, holds: null }; } for (let k = 0; k < 8; k++) m.tick("left", null); };
+    const negatives: [string, (m: ReturnType<typeof made>) => void, ("left" | "right")?, ((m: ReturnType<typeof made>) => void)?][] = [
+      ["the hand went on down 10 mm, then back up 1 mm, still under where it first shoved (B10525)", (m) => { const here = m.world.things.handWas.left.p as V3; m.tick("left", [here[0], here[1] - 0.01, here[2]]); for (let k = 0; k < 8; k++) m.tick("left", null); m.tick("left", [here[0], here[1] - 0.009, here[2]]); for (let k = 0; k < 8; k++) m.tick("left", null); }],
+      ["both hands at the very same place while it was shoved, the left closes (B10525)", () => undefined, "left", shoveBoth],
+      ["both hands at the very same place while it was shoved, the right closes (B10525)", () => undefined, "right", shoveBoth],
       ["the hand went away across the felt and came back", (m) => { const here = m.world.things.handWas.left.p as V3; m.tick("left", m.g(-400)); m.tick("left", here); }],
       ["the hand went back up 1 mm and came down again", (m) => { const here = m.world.things.handWas.left.p as V3; m.tick("left", [here[0], m.gy + 0.001, here[2]]); m.tick("left", here); }],
       ["the other hand shoved the upper 2 ticks across its short side", (m) => { const c = at3(m.top.p); const side = (k: number): V3 => [c[0] - shortSide[0] * (0.07 - 0.004 * k), m.gy, c[2] - shortSide[2] * (0.07 - 0.004 * k)]; m.set("right", side(0)); m.tick("right", side(1)); m.tick("right", side(2)); for (let k = 0; k < 8; k++) m.tick("right", null); m.set("right", [0.4, m.gy, 0.4]); }],
@@ -1705,9 +1750,9 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
       ["a new night (the tick goes back)", (m) => { m.world.tick = 100; }],
     ];
     const wrong: string[] = [];
-    for (const [name, then, side] of negatives) {
+    for (const [name, then, side, ownShove] of negatives) {
       const m = made();
-      m.shove();
+      if (ownShove) ownShove(m); else m.shove();
       const armed = footprintHolds(m.top, m.point[0], m.point[2]) === false;
       then(m);
       if (side === "right") m.world.hands.right.wrist.p = [...m.world.hands.left.wrist.p] as V3;
