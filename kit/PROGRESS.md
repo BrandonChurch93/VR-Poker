@@ -13,7 +13,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
-- Held notifications (quiet hours): none.
+- Held notifications (quiet hours): Dec 16, Status 598 at 9:06 PM MT, routine. Public desktop leave and return, rankings card Test 28, all-in price protection on development, long shop waits and Sal's dealing conflict still open. Notify once with the first status after 7:00 AM MT.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
@@ -49,6 +49,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 598, Dec 16, 2026, 9:06:33 PM MT. Decision needed: None. Delivered in this chat: VR Poker - Working Look 1552 - Back in the lobby and 1553 - Sitting down again, both 1280x579 JPG, two further moments of the signed-out desktop M visit; 1554 - The table in the controller emulator (928x336 PNG, stereo, five cards, not hardware); 1555 - Reading the returned rankings (1280x720 JPG). VR Poker - Table Test 28 - Reading the Rankings - 1280x720.mp4, silent development recording 5c99c30fa, flick toward Donnie, auto-return, pick up again, read and release. MEASURED ffprobe: 300 frames, 30 fps, H.264, 10.000 s, 3691286 bytes; SHA256 0ce4b0b795d669153aeb1237795a30559f7eecd39b6ace144d378b829f624bcb. Reviewed all four stills and sampled the clip. Logged away tick 3902, back at 3947, held again at 4032, home at 4302. This is not a recording of the public hand or a headset.
 
 - Status 597, Dec 16, 2026, 8:49:34 PM MT. Decision needed: None. Delivered in the chat: VR Poker - Working Look 1548 - At the public table, 1549 - After the showdown, 1550 - Second ante paid and 1551 - Reading the wrist guide (1280x579 JPGs). Four different moments on signed-out public M, from the independent desktop visit. Attached the latest finished preview VR Poker - Table Test 27 - Keys back - 1280x720.mp4 again, a different hand on development 667ea71b1e. MEASURED: 540 frames, H.264 at 30 Hz, silent 18 seconds, 6439296 bytes, SHA256 16637ef4103ad60d04dd47591e915ed0cf9607d85e27881311640800e46875bb. Reviewed the four new pictures and sampled clip frames. Test 28 still being made.
 
@@ -692,13 +694,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 8:49 PM MT
+- Tick: Dec 16, 2026, 9:06 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 248 h 20 min (open); phase 4 248 h 20 min (open); phase 5 248 h 20 min (open); phase 6 23 h 35 min (open); phase 7 23 h 35 min (open).
-- Last status: Dec 16, 2026, 8:49 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 248 h 37 min (open); phase 4 248 h 37 min (open); phase 5 248 h 37 min (open); phase 6 23 h 52 min (open); phase 7 23 h 52 min (open).
+- Last status: Dec 16, 2026, 9:06 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2854,6 +2856,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - Dec 16, 8:29 to 8:49 PM MT, B9641 to B9662 grouped. B9598 keeps physical collection and the unpaid guard; reproduce the five red expectations on the parent, then check deadlines from actual payment and safe landing rather than treating a reserved price as cash in Sal's hand. Do not weaken the 90 s queue or 600-tick take-off limits. B9652: one development candidate 63e5385a6 for the returning guide, busy wrist, cash counts, Donnie betting two, keys, tape, crowded floor and interrupted collection. Compare the inputs to the actual contact and the release, not just the step that queues a gesture. B9653 to B9662: test the combined line, separate replay and live hands, keep later changes on follow-up branches. No shader work in this candidate. Keep M public pending verification.
 
+- Dec 16, 8:49 to 9:06 PM MT, B9663 to B9677 grouped. Require actual desktop interaction separately from capture and stepped public delivery. B9668: check the clippers after payment in both the hand and the slide. Reject the columns trial (17 over 5400 of 63 vs 19 of 69; longer worst wait, five partial-payment regressions); do not change the game to fit a clock. B9671: before contact, call off removal if an all-in took the price; paid orders stay covered, a newly funded order retries and costs one price. B9672/73: third tape pickup, physical uses of all eighteen, and the pictures on the prints as distinct from the camera. B9675 to B9677: exact night and physical limits for a deal and take-off together, plus fresh paid-but-not-collected work from 63e5385a6, not the slower columns trial. Prefer cancelling untouched removal, protect physical contact, keep the player's input immediate. No visual review or spend.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2981,6 +2985,8 @@ none
 none
 
 ## Open items
+
+- Dec 16, 9:06 PM MT. 1177 on B9671 in three nights with poker: 19/69 beyond 5400 ticks; 8456 max. The order_11 bet is protected but throughput still open. STATED by sal_scene_second on the ten-order fixture of B9675: hairspray named at 11648, deal from 11660; wrist step 120.3 mm against 60. Inspect the game request and protect both turns. Other work: physical tape pickup and repeat, change and three-stack holds, capture after a purchase, grips, all 18 uses and printed pictures. Public M: XR permission absent, physical Quest UNKNOWN. No separate address authorized. Sound purchases closed.
 
 - Dec 16, 8:49 PM MT. MEASURED on the development line: all five of the payment expectations also failed on the preceding code. The focused payment and capacity tests now pass, including separate no-room exits before and after payment. The ten-night queue trial (1151, not 1166) still has 25/134 over 5400 ticks, longest 8456. Check the dealer's time taking prices, overlapping business and where possible paying from one accessible pile without changing priority, requiring a player to wait to order or touching held cash. Other open work: combined controls verification, the hand cash follows through a change, high order volume, returned guide pickup, late tape eject, hands on prints. XR frame permission absent on M, physical Quest UNKNOWN. Same app only. No purchases authorized.
 
@@ -3152,6 +3158,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 9:06 PM MT. Complete: 1167 on 63e5385a6 123/123 in 16 files, 311.60 s. 1169-70 columns comparison, 1175 vs 1177 bet at 11589: before, bought.3 cleared at 11806; now called_off on 11589 and no later removal on the order. 1178 (B9671) four files 125/125, 96.72 s. 1179 dealer baseline 13/13, 36.74 s. Test 28 delivered. Next: B9675 focused night, expected under 3 min per replay, 6 min limit; skill client and combined gates on the joined candidate. No paid work.
+
 - Dec 16, 8:49 PM MT. 1155-58 parent comparison complete, 1158 reproduced 5/5 red, 41 filtered out. 1166 on fd4f69da8 complete 4 files, 75/75, duration 299.50 s, minima 5410 MiB disk, 2233 MiB RAM. Separate stress run inside it: 3000 served in 1087790 ticks, plus 9 unpaid expiries, max 8 active; longest counted wait 1799 ticks, not the full interleaved-poker test. 1167 on 63e5385a6 started 8:45:37 PM MT, expected 9 minutes, limit 18, 81 checks green in the first ten files at the status. Test 28 expected about 9:05 PM. No paid work.
 
 - Dec 16, 8:29 PM MT. MEASURED: 1148 interrupted serve 28/28 in 100.61 s; 1150 shop checks 69 green, five red in 345.45 s. 1151 ten-night sample re-summed: 115 served and 19 other exits, no waiting orders left, no forced drops, worst 8456 ticks vs 11677 earlier (1117). Not identical order lists. 1152/53/54 stopped by memory guard at 1595/1594/1595 MiB; use bounded split checks or another sandbox rather than lowering the guard. 1155 started 8:29 PM, exact prior shop code d0be46324c, five-case comparison, expect 3 min, allow 6. No paid jobs.
@@ -3250,6 +3258,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 9:06 PM MT. All ten confirmed running; heartbeat 20 min, limit 120 min per assignment. sal_scene_second (tests-only d426393dc, built wrist and exit), night_exit_builder (Test 28 complete, joined guide), wrist_guide_builder (emulated controllers, ante and exchange), gates_builder (independent 63e5385a6 gates and browser), whole_game_joiner (Sal's own change, raise), table_builder_twenty (physical hand read then paid collection), shop_builder (uses and prints), talk_builder (clippers and wrist), men_builder (three-stack bet), shop_wire_builder (tape pickup and turn). No quality judging.
 
 - Dec 16, 8:49 PM MT. Ten confirmed running, 20 min heartbeat and 120 min limit per assignment. sal_scene_second (keys grip and interrupted take-off), night_exit_builder (Test 28 and throw the returning guide), wrist_guide_builder (short vs held presses), gates_builder (types, parts, shaders, grips, deterministic night, build and independent desktop), whole_game_joiner (Sal's own change and raising four), table_builder_twenty (price and fine, full pile for collection), shop_builder (landing and use of all eighteen), talk_builder (serve after payment and wrist), men_builder (Vince and Donnie breaking a roll, betting three), shop_wire_builder (late Shift+T eject). All have the 63e5385a6 assignment. The 23-hand pair from gates is earlier 9dc0d4851f, not proof of the join.
 
@@ -5222,6 +5232,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 16, 9:06 PM MT. MEASURED development lead/b9671-price-at-contact at 4dafd70483b7133fa43fb691a674c05380de1672 by ls-remote. Two files; untouched removal and same-table controls. No deployment. Only the clock and journal to main.
+
 - Dec 16, 8:49 PM MT. MEASURED development origin/lead/b9652-table-controls 63e5385a69362796e6a9b83e8985ee7dd170d2fd over fd4f69da871cbeb7b1f669eae361d2fd4e1b68c6. Journal parent ea992ab18bc79bb93283ee6d3522852b63df2689. No gameplay pushed to main before Look lock; M still public.
 
 - Dec 16, 8:29 PM MT. Confirmed origin lead/b9624-serve-interrupt d0be46324c564798fef18bc1824015ece9c8c712. Journal parent b73a8368de9a11b4e1cfcdfa5483dffa2ec01dff. Public Build M, not the later gameplay line. That line stays off main before Look lock. B9598 is on a separate working branch.
@@ -5348,6 +5360,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 16, 2026, 9:06:33 PM MT. Status 598 directly to Brandon, with four stills and Table Test 28, no decision, quiet notice suppressed (confirmed), held above. Re-read journal, AGENTS, addenda, shared rules and phase inputs. Independent out/ copy: 14 keys, 15/15 hashes, 16 blobs equal HEAD, 63e5385a6 and origin/main; manifest SHA256 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83. Signed-out public M log: 127/127 HTTP 200, 126 identical, index host addition, Sal won $240, next ante, Help, Leave, new night and $800 at all 34 reads. Quality paused and unjudged: 0/36 h, 18 reserved. Ledger summed: 501 V4 charges 16909 and 341 effects 8498, total 25407 against 25000, 407 over, including 4162 on 117 unkept takes per audio/records/PHASE5-GATE.md. No paid calls. Gameplay continues.
 
 - Dec 16, 2026, 8:49:34 PM MT. Status 597 directly to Brandon with four screenshots and the latest finished clip. No decision, routine notification suppressed, none held. Repeated the independent out/ verification against 16 Git blobs, 14 configured names and 15/15 SHA256 rows; manifest SHA256 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83. Reread build instructions, addenda, shared files, current journal, running agents and jobs. Quality paused, unjudged, 0/36 h, 18 h reserved. MEASURED ledger 501 V4 rows 16909 and 341 effects 8498, total 25407 of 25000, 407 over. The sound record counts 4162 on 117 unkept takes. No new paid calls. Continue gameplay now.
 
