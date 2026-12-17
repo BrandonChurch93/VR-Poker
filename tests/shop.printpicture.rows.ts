@@ -10,6 +10,7 @@ import { openPage } from "../tools/lib/page.mjs";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { PRINT_PICTURE } from "../src/shop/printpicture";
+import { readTheList } from "../src/sound/testing/listread";
 
 export const PRESET = "night.later";
 export const SIZE = { width: 320, height: 180 } as const;
@@ -28,7 +29,15 @@ export const SNAP = `shop.use:${JSON.stringify({ item: "camera", kind: "snap", c
  * 2,400 ticks a thing (the bound of tests/shop.served.ts); the first use is on the next whole second at least 60
  * ticks after. (At rest in the room and not "on the felt": MEASURED, the flare served with the camera on the felt
  * comes to rest on the floor, tick 1477; the rows strike it by the press as they did.) State, and no count of ticks; every other tick of the rows is counted from it as it was from 600.
+ *
+ * THE LIST IS READ FIRST (src/sound/testing/listread.ts: "every tool and test that makes a night or a take in Node
+ * and wants the page's night calls it once, before `startNight`"). It was not: this night was Node's with silent
+ * lengths and the page's was another. MEASURED Dec 16, 2026 on 6ffc7f580, the flare's night of the spread's rows:
+ * here the camera was done on tick 828 and the flare on 1477, on the page on 851 and 1507 (Donnie's E3.04 ends on
+ * tick 130 there, 96 here), so the strike pressed on tick 1500 came before the flare lay and no flare burned at the snap.
  */
+const LIST = await readTheList();
+console.log(LIST.said);
 export const firstUseTick = (buys: readonly { tick: number; item: string }[]): number => {
   const night = startNight({ preset: PRESET, seed: config.seed, script: buys.map((b) => ({ tick: b.tick, presses: [`shop.buy:${b.item}`] })) });
   const w = night.engine.world;
