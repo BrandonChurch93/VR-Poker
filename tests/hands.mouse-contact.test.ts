@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { Vec3 } from "../src/core/world";
+import type { SpokenLine, Vec3 } from "../src/core/world";
 import { add, dist, rot, sub } from "../src/hands/math";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
 import { mouseHands } from "../src/hands/sources/mouse";
@@ -83,7 +83,7 @@ function tryTouch(man: Man, spot: Spot, mode: Mode = "normal") {
   if (mode === "look") m.push(w.tick, { type: "down" });
   m.push(w.tick, { type: "key", code: "KeyT", down: true, focused: mode === "focused", shift: mode.endsWith("fast") });
   key("KeyT", false);
-  const lines: string[] = [];
+  const lines: SpokenLine[] = [];
   let extent = 0;
   for (let i = 0; i < 200; i++) {
     if (i === (mode === "cancel" ? 2 : 110)) key("KeyE", false);
@@ -93,19 +93,50 @@ function tryTouch(man: Man, spot: Spot, mode: Mode = "normal") {
     if (state.s[side].line[0]?.bare) {
       extent = Math.max(extent, dist(shoulder(), w.hands[side].wrist.p), dist(shoulder(), w.hands.more[side].real.p));
     }
-    for (const line of w.talk.started) lines.push(line.lineId);
+    lines.push(...w.talk.started);
   }
   expect(extent).toBeLessThanOrEqual(arm + 0.000002);
   expect(w.game.view).toEqual({ ...before, tick: w.game.view!.tick });
   expect(w.game.pending).toEqual({ actor: "You", what: "ante" });
   expect([w.hands.left.holds, w.hands.right.holds]).toEqual([null, null]);
-  const events = n.set.shop.dispatchedEvents().map(d => d.event).filter(e => e.startsWith("hands."));
+  const contacts = () => n.set.shop.dispatchedEvents().filter(d => d.event.startsWith("hands."));
+  const events = contacts().map(d => d.event);
   const sounds = w.sound.events.slice(start).map(e => e.id).filter(id => /^(hit\.|hair\.ruffle)/.test(id));
+  const firstWindow = lines.map(l => l.lineId);
   if (mode.startsWith("serve")) {
-    for (let i = 0; i < 900 && !n.set.shop.dispatchedEvents().some(d => d.event === "buy.flare"); i++) engine.step(1);
-    expect(n.set.shop.dispatchedEvents().map(d => d.event)).toContain("buy.flare");
+    // These two contacts queue behind Sal's compulsory ante line (kit/11, rule 1).
+    // Keep the original 200-tick motion, event, sound and poker window. Listen
+    // through the existing delivery wait, not a longer timeout for the gesture.
+    const queued = spot === "crown" || mode === "serve fast";
+    expect(events).toHaveLength(1);
+    const contact = contacts()[0]!;
+    const ante = w.talk.speaking.find(l => l.lineId === "A1.11");
+    if (queued) {
+      expect(firstWindow).toEqual(["A1.11"]);
+      expect(ante?.speaker).toBe("Sal");
+      expect(ante!.startTick).toBeGreaterThan(contact.raisedTick);
+      expect(ante!.endTick).toBeGreaterThan(w.tick);
+    } else {
+      expect(firstWindow).toContain("H1.07");
+    }
+    for (let i = 0; i < 900 && !n.set.shop.dispatchedEvents().some(d => d.event === "buy.flare"); i++) {
+      engine.step(1);
+      lines.push(...w.talk.started);
+    }
+    const deliveries = n.set.shop.dispatchedEvents().filter(d => d.event === "buy.flare");
+    expect(deliveries).toHaveLength(1);
+    expect(contacts().map(d => d.event)).toEqual(events);
+    expect(w.game.pending).toEqual({ actor: "You", what: "ante" });
+    const reply = lines.filter(l => l.speaker === "Sal" && l.setOffTick === contact.raisedTick);
+    expect(reply).toHaveLength(1);
+    expect(reply[0]!.startTick).toBeLessThan(deliveries[0]!.dispatchedTick);
+    if (queued) {
+      expect(ante!.cutTick).toBeNull();
+      expect(reply[0]!.startTick).toBe(ante!.endTick);
+    }
+    return { events, lines: reply.map(l => l.lineId), sounds, extent };
   }
-  return { events, lines, sounds, extent };
+  return { events, lines: firstWindow, sounds, extent };
 }
 describe("empty-hand contact from the seat (kit/13 §6)", () => {
   for (const [man, spot, mode, event, line, sound] of [
