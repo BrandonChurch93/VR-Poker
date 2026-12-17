@@ -41,12 +41,12 @@ function controller(n: Night) {
     else squeeze = 1;
     return add(h.p, rot(h.q, pinchPointLocal("right")));
   };
-  return { move, close, fire: () => { trigger = 1; }, open: () => { trigger = squeeze = 0; } };
+  return { move, close, fire: () => { trigger = 1; }, resetTrigger: () => { trigger = 0; }, open: () => { trigger = squeeze = 0; } };
 }
 
 // Move the camera by controller before the second snap. No pose is
 // assigned to either print: each must reach the table by falling there.
-function setAside(n: Night, shift: number) {
+function setAside(n: Night, shift: number, thirdShift?: number) {
   const w = n.engine.world, h = controller(n);
   const camera = w.things.list.find(t => t.kind === "camera" && t.where === "table")!;
   const place = add(camera.p, [0, shift < 0.1 ? 0 : 0.13, shift]);
@@ -62,6 +62,13 @@ function setAside(n: Night, shift: number) {
   n.engine.step(30);
   h.fire();
   n.engine.step(50);
+  if (thirdShift !== undefined) {
+    h.resetTrigger();
+    h.move({ p: add(p, [0, 0.010, thirdShift - shift]), q }, 75);
+    n.engine.step(95);
+    h.fire();
+    n.engine.step(50);
+  }
   h.move({ p: add(p, [0.20, 0, 0]), q }, 75);
   n.engine.step(30);
   h.open();
@@ -141,6 +148,33 @@ function run(mode: Mode, count: number, lower: boolean, shift = 0) {
 }
 
 describe.each(["mouse", "trigger", "squeeze"] as const)("developed print by %s", mode => {
+  // B9805: #2 steps forward and #3 steps partway back. Neither reach
+  // touches #2, but #3 hides only one of the two points on #1.
+  for (const dz of [-0.032, -0.045]) it("selects the visible staircase layer at offset " + dz, () => {
+    const n = startNight({ preset: "night.later", seed: 1987, script: [
+      { tick: 30, presses: ["shop.buy:camera"] }, { tick: 960, presses: [snap] },
+    ] });
+    const e = n.engine, w = e.world;
+    e.step(1260);
+    setAside(n, 0.030, 0.014);
+    const pile = w.things.list.filter(t => t.kind === "print" && t.where === "table").sort((a, b) => a.p[1] - b.p[1]);
+    expect(pile.map(t => t.id)).toEqual(["made.1", "made.2", "made.3"]);
+    expect(pile.every(t => t.asleep && !t.heldBy)).toBe(true);
+    const [bottom, middle, top] = pile;
+    const want = dz === -0.032 ? top : bottom;
+    const target: Vec3 = [bottom.p[0], want.p[1] + 0.00025, bottom.p[2] + dz];
+    if (mode === "mouse") mouseDown(n, target);
+    const point = mode === "mouse" ? target : controller(n).close(bottom.id, mode, dz - 0.02625);
+    const covers = (p: Vec3) => Math.abs(p[0] - point[0]) < 0.044 && Math.abs(p[2] - point[2]) < 0.0535;
+    expect(covers(bottom.p)).toBe(true);
+    expect(covers(middle.p)).toBe(false);
+    expect(covers(top.p)).toBe(want === top);
+    const start = w.tick;
+    while (!w.hands.right.holds && !w.hands.left.holds && w.tick - start < 300) e.step(1);
+    const held = w.hands.right.holds ?? w.hands.left.holds;
+    console.log("[staircase]", { mode, dz, point, held, dt: w.tick - start });
+    expect(held).toBe(want.id);
+  }, 60_000);
   it("takes the only print", () => run(mode, 1, false), 60_000);
   for (const count of [2, 8]) {
     it("takes the top after " + count + " snaps", () => run(mode, count, false), 60_000);
