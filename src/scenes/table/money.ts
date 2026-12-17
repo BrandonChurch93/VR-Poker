@@ -446,7 +446,60 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   // of a roll he pushed: the game takes one, the roll is broken for it) keeps the dealer's stamp on its way to the
   // pot: it comes out of his hand with the others, and goes to the pot from there.
   const change = by ? [] : take.filter((t) => changeByOf(t));
+  // (SCRATCH, B10042: how each lay before it is sent, for the dealing of the places below.)
+  const lay = take.map((t) => ({ t, pile: Number(t.data.pile ?? -1), y: t.p[1], where: t.where, lies: t.where === "table" && t.heldBy === null && t.data.path !== true }));
   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : changeByOf(t)));
+  // TWO STACKS OF ONE PILE THAT COME TO ONE PLACE OF THE HEAP LIE THERE AS THEY LAY (SCRATCH; the lead's B10042,
+  // Dec 17, 2026: "the smallest safe landing-order fix ... assigning vertical slots for co-travellers in their
+  // in-flight physical order"; as the return's stacks are dealt their places, `backWhereItLies`, B8625). The push
+  // takes a pile from the top down and the heap gives each the next place as it is taken, and lays it on what has
+  // landed there: the top stack of a pile landed first and the one from under it ON it. MEASURED before
+  // (tests/table.release-crossing on a545ef52b4, the keys matched with four, seed 7, Vince sent 3816):
+  // stack.Vince.13 lay at 779 mm on stack.Vince.11 at 773 mm; .13 came to (-42.9, 755, -66.0) mm and .11 to
+  // (-43.0, 761, -67.6) mm, on it. Now, of a man's stacks that lay in one pile and whose places of the heap meet,
+  // the places and the ticks their ways start (each place with its tick) are dealt among them from the lowest
+  // that lay up. The places, the start ticks, which stacks go, each stack's stamp (its `nth`) and the counts are
+  // the same; no other piece's place is changed. Every way from the first one dealt anew is laid again in the
+  // order of its start, so each still lands after those it rests on (`lateForTheHeap`). Not the player's push,
+  // not a push that broke a roll of his own, not one that waits for a top up (returned above).
+  if (by && seat !== "You" && !ownLay) {
+    const slot = take.map((t) => ({ at: [Number(t.data.heapX), Number(t.data.heapZ)] as [number, number], yaw: Number(t.data.toYaw) }));
+    const meet = (a: number, b: number): boolean => stacksMeet(slot[a]!.at[0], slot[a]!.at[1], slot[a]!.yaw, slot[b]!.at[0], slot[b]!.at[1], slot[b]!.yaw);
+    const mates = (a: number, b: number): boolean => lay[a]!.lies && lay[b]!.lies && lay[a]!.pile >= 0 && lay[a]!.pile === lay[b]!.pile && meet(a, b);
+    const group = take.map((_, n) => n);
+    for (let a = 0; a < take.length; a++) for (let b = a + 1; b < take.length; b++) {
+      if (!mates(a, b) || group[a] === group[b]) continue;
+      const from = group[b]!;
+      for (let k = 0; k < take.length; k++) if (group[k] === from) group[k] = group[a]!;
+    }
+    const goes = take.map((_, n) => n);
+    for (let g = 0; g < take.length; g++) {
+      const slots = group.map((v, n) => (v === g ? n : -1)).filter((n) => n >= 0);
+      if (slots.length < 2) continue;
+      const up = [...slots].sort((a, b) => lay[a]!.y - lay[b]!.y || a - b);
+      slots.forEach((n, i) => (goes[n] = up[i]!));
+    }
+    const first = goes.findIndex((n, k) => n !== k);
+    if (first >= 0) {
+      for (let k = first; k < take.length; k++) {
+        take[k]!.data.path = false;
+        take[k]!.where = lay[k]!.where;
+      }
+      for (let k = first; k < take.length; k++) {
+        const n = goes[k]!;
+        const t = take[n]!;
+        const send = (delayTicks: number) => {
+          t.where = lay[n]!.where;
+          startPath(t, slot[k]!.at, qLying(slot[k]!.yaw), tick, clock, { slideOnly: true, delayTicks, by: { ...by, nth: n, of: take.length } });
+        };
+        t.data.heapX = slot[k]!.at[0];
+        t.data.heapZ = slot[k]!.at[1];
+        send(k * 3);
+        const late = lateForTheHeap(things, t);
+        if (late > 0) send(k * 3 + late);
+      }
+    }
+  }
   if (by) stampTop(take);
   // Every stack of a push that broke a roll of his own by his hand says so: the ones of the roll, and the ones that lie.
   if (by && ownLay) for (const t of take) markOwn(t, tick, ownLay, ownLying);
