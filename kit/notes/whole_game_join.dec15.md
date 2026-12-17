@@ -780,3 +780,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: Q31 men.test + men.walk 32/32 (Q29 before: 2 red of 32); Q32 fanlay 4/4; Q29 markhold 4/4; Q28 g_10 six files 13 red rows as on Q13.
 - B10245 side trial L1 d4c4a59012fb: file 4/4, halves 12.0 s and 57.0 s; Q32 before: the one row timed out at 60 s. Not on the line.
 - I stopped my own Q28 tip-b run at 6:55 to put the lead's three patches first; it is queued again on Q37. Nothing pushed but this note. A headset: UNKNOWN.
+
+### Dec 17, 7:12 AM MT — heartbeat (whole_game_joiner)
+- MEASURED Q37 9d135ff6cbd3 (private): tsc 0; 9 break files 55/55; mouse, cardtoss, fanrow, reach-two, table 66/66; readhand, hover, keystable 13/13; pile, heldaward, covered-stack 26/26; cash-a 4 files 21/21; award-early 20/20.
+- Built: Q38 4b475041e4ae (B10261 guide + seated-18), Q39 b6b2cce8a178 (B10245). Test braid off the candidate: T1 a3716ce9cbf6 (merge B10257 043d234b44), T2 447f858e8776 (B10263), T3 0a8c07687c5b (B10270).
+- CONFLICT, not resolved: 10a663f3f3 (B10266) against the line's tests/shop.drawnhead.test.ts (shop wire v3, Q14). Left out.
+- Queue: Q37 slidegrab + drawnhead, Q38, Q39, T3, Q0's other red files on Q37, g_19. Nothing pushed but this note. A headset: UNKNOWN.
