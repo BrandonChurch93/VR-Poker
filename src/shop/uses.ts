@@ -132,7 +132,12 @@ export const thingOfUse = (world: Readonly<World>, kind: string, near: Vec3 | nu
 };
 
 /** The lighter whose flame is up: world.shop.lighterLit says that one is; this says which is shown. */
-export const litLighterOf = (world: Readonly<World>): Thing | null => (world.shop?.lighterLit === true ? thingOfUse(world, "lighter", null) : null);
+export const litLighterOf = (world: Readonly<World>): Thing | null => {
+  if (world.shop?.lighterLit !== true) return null;
+  const id = world.shop.lighterThing;
+  return id === undefined ? thingOfUse(world, "lighter", null) :
+    world.things?.list?.find(t => inTheRoom(t) && t.kind === "lighter" && t.id === id) ?? null;
+};
 
 /** Where the lighter's flame stands (the top of the wick of the lit lighter), or null when no flame is up. */
 export const flameAtOf = (world: Readonly<World>): Vec3 | null => {

@@ -477,20 +477,20 @@ const comesBackAfterJolt = (t: Thing): boolean => {
  *     `data.lit` are the shop's. The cigar's own frame: the lit end at +z (0, 0, +half its length), the cut end,
  *     the mouth's, at -z.
  *   THE LIGHTER'S LID: `data.open` true on the lighter in the player's hand while `world.shop.lighterLit` is
- *     true (the first such in the list, as src/shop/uses.ts litLighterOf finds it); on no other, and gone when
- *     the flame is. The lighter's mesh is one piece with the lid built open: the flag is not drawn yet.
+ *     true (the named one, else the first held for a script); on no other, and gone when the flame is.
  * Written only when it changes.
  */
-const stepShopSaid = (world: World): void => {
+const stepShopSaid = (world: World, lidsOnly = false): void => {
   const shop = world.shop;
   if (!shop) return;
   const lit = shop.lighterLit === true;
-  const cigar = shop.cigar && typeof shop.cigar.thing === "string" ? shop.cigar : null;
+  const cigar = !lidsOnly && shop.cigar && typeof shop.cigar.thing === "string" ? shop.cigar : null;
   let open = false;
   for (const t of world.things.list) {
     if (!t || !t.data) continue;
     if (t.kind === "lighter") {
-      const mine = lit && !open && (t.heldBy === "left" || t.heldBy === "right") && t.where !== "away";
+      const mine = lit && !open && (shop.lighterThing === undefined || shop.lighterThing === t.id) &&
+        (t.heldBy === "left" || t.heldBy === "right") && t.where !== "away";
       if (mine) open = true;
       if (mine && t.data.open !== true) t.data.open = true;
       if (!mine && "open" in t.data) delete t.data.open;
@@ -502,6 +502,8 @@ const stepShopSaid = (world: World): void => {
     }
   }
 };
+/** On ignition or release after the table's step, keep the lid on the flame's tick. */
+export const syncLighterLids = (world: World): void => stepShopSaid(world, true);
 const stepJolts = (world: World, tick: number, clock: ClockNumbers): void => {
   const things = world.things;
   const jolts = (world.shop as { jolt?: readonly { p: Vec3; reachM: number; mps: number }[] }).jolt;

@@ -14,6 +14,7 @@ import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core
 import type { ManName, TableView } from "../game/events";
 import { MOMENT } from "../talk/data";
 import { priceRoomOf } from "../scenes/table/owed";
+import { syncLighterLids } from "../scenes/table/bought";
 import type { PlayerWallet, ServeGate } from "./buying";
 import {
   itemsInCategory,
@@ -322,13 +323,13 @@ const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
 
 /**
  * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
- * `named` is the thing the hands' launch of a rocket says the hand held to the flame (src/shop/hears.ts, WorkedUse;
- * the lead's B6023 (3)): the loose one of that name is the thing held where there is one, and the engine is told
- * the name. A press names nothing.
+ * `named` identifies a hand's launched rocket or flicked lighter. A press names nothing.
  */
 const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null, order?: string, scripted = false): void => {
   const mine = (l: { itemId: string; confiscatedByVince?: boolean }): boolean => l.itemId === action.item && l.confiscatedByVince !== true;
-  const loose = order !== undefined ? engine.buying.looseItems.find(l => l.uid === order && mine(l))
+  // A named table lighter has no order. Never substitute a bought spare for its opening sound.
+  const exact = order ?? (action.item === "lighter" ? named : null);
+  const loose = exact !== null ? engine.buying.looseItems.find(l => l.uid === exact && mine(l))
     : (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
   engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named);
 };
@@ -765,6 +766,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       takeLast = null;
       touch = createCardTouchReader(ctx.config);
       soundCursor = engine.syncWorld(world, soundCursor);
+      delete world.shop.lighterThing;
     },
     step(world: World, inputs: Inputs, tick: number): void {
       // Sync live player money from the game's real table pile every tick (kit/13-SHOP.md:39-40).
@@ -778,6 +780,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       if (world.shop.peanutReplies) delete world.shop.peanutReplies;
       if (world.shop.peanutHit) delete world.shop.peanutHit;
       let returnId: string | null = null;
+      let flameOwner = world.shop.lighterThing;
 
       // React to poker hand / night lifecycle happenings from this tick.
       let vinceGivesBack = false;
@@ -785,6 +788,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         if (h.kind === "night_started" && safeTick > 0) {
           answers.clear();
           engine.onNewNight();
+          flameOwner = undefined;
           coinMemory = newCoinMemory();
           vincePeanuts = 0;
         } else if (h.kind === "shuffle_started") {
@@ -818,6 +822,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
             handlePress(engine, p, refused, world);
+            if (!engine.recovery.room.lighterLit) flameOwner = undefined;
           }
         }
       }
@@ -890,7 +895,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
           note("work", use);
           if (usableNow(engine, use.item)) {
-            giveUse(engine, use, named, orders.get(heard));
+            const flick = use.item === "lighter" && use.kind === "flick";
+            const before = engine.recovery.room.lighterLit;
+            const source = flick ? workMemory.litHeld : named;
+            giveUse(engine, use, source, orders.get(heard));
+            if (flick && !before && engine.recovery.room.lighterLit) flameOwner = source ?? undefined;
             // THE SNAP'S OWN CAMERA AT THE FLASH (the lead's B9519): the pose the snap's man was read on, kept for the print's picture.
             if (use.item === "camera" && use.kind === "snap") {
               const at = cameraAtSnap(world, orders.get(heard));
@@ -1030,6 +1039,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
+      // The table already stepped. Mirror the hand's id only for a confirmed flame, including its first tick.
+      const previous = world.shop.lighterThing;
+      if (world.shop.lighterLit && flameOwner !== undefined) world.shop.lighterThing = flameOwner;
+      else if (previous !== undefined) delete world.shop.lighterThing;
+      if (previous !== world.shop.lighterThing) syncLighterLids(world);
       writeCoins(world.shop, coinMemory);
     },
     async build(stage: Stage, ctx: Ctx): Promise<void> {

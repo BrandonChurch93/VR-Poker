@@ -1043,6 +1043,8 @@ export interface ShopSlice {
   hair: ShopHair;
   /** True while the lighter's flame is up. */
   lighterLit: boolean;
+  /** Which held lighter owns that flame, when known. Absent for a script with no hand flick. */
+  lighterThing?: string;
   /** The extinguisher's blast, kept three seconds past its end while the cloud clears, or null. */
   blast: ShopBlast | null;
   /** The tick of the camera's last flash tonight, or null. */

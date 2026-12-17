@@ -199,6 +199,7 @@ export const cigarStep = (world: Readonly<World>, inputs: Readonly<Inputs> | und
   if (!state.lit && !doused && ends !== null && world.shop?.lighterLit === true) {
     for (const side of SIDES) {
       const lighter = heldOfKind(world, side, "lighter");
+      if (world.shop.lighterThing !== undefined && lighter?.id !== world.shop.lighterThing) continue;
       const at = lighter === null ? null : (poseOf(world, lighter)?.p ?? null);
       if (at === null || dist(at, ends.foot) > CIGAR.flameReachM) continue;
       state.lit = true;
