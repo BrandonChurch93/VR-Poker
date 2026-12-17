@@ -11,6 +11,11 @@
 // cloth while the hand is away; the hand's place at its most is over 100 mm from his resting hand;
 // (3) each stroke that begins with his lean: one play of his cloth within the hand's way up, the lean's own, on the
 // lean's own point, and the stroke adds none (without the lean's row it would have);
+// (3b) (the lead's B9330, Dec 16, 2026: the price is taken before the thing is served, so a thing comes later and
+// a stroke may find his hand held by a line's gesture) a stroke that begins late in a lean, the lean's cloth more
+// than the hand's way up behind it: the lean's own play on its own point as ever, and the stroke's one play on its
+// first drawn step, as the rule says of a hand drawn while his body sounds nothing. Which strokes are late follows
+// the night's timing and is read from the men's state, never from a list here; both cases are asserted whole.
 // (4) a look of the eyes alone draws no hand and sounds nothing.
 //
 // WHAT THIS DOES NOT SHOW: the built body's drawing (its own gates: a reach, a sip), the picture, how it sounds.
@@ -40,7 +45,7 @@ const STILL = [
   "hands.cards.donnie", "hands.cutter.vince", "hands.cutter.donnie", "hands.grab.toothpick.vince", "hands.grab.chain.donnie",
   "hands.grab.glass.vince", "hands.grab.glass.donnie", "hands.grab.money.vince", "hands.grab.money.donnie", "temper.donnie.2",
 ] as const;
-/** The strokes that begin with his lean. */
+/** The strokes that begin in his lean (with it, or late in it: the row reads which from the men's state). */
 const LEANING = [
   "use.lighter.flame.vince", "use.lighter.flame.donnie", "use.ball.hit.vince", "use.ball.hit.donnie", "use.quarters.hit.vince",
   "use.camera.shot.vince", "use.camera.shot.donnie", "use.hairspray.spray.vince", "use.hairspray.fire.donnie",
@@ -119,8 +124,9 @@ describe("a man's cloth as his hand answers a touch", () => {
     console.log(`MEASURED (night.later, seed 1987):\n  ${lines.join("\n  ")}`);
   }, 600000);
 
-  it(`the ${LEANING.length} strokes that begin with his lean: the lean's own cloth on its own point within the hand's way up, and the stroke adds none`, () => {
+  it(`the ${LEANING.length} strokes that begin in his lean: the lean's own cloth on its own point; with his lean the stroke adds none within the hand's way up, late in it the stroke's one play is its own`, () => {
     const lines: string[] = [];
+    const late: string[] = [];
     for (const gag of LEANING) {
       const a = play(gag);
       expect(a.since, gag).toBeGreaterThan(0);
@@ -128,12 +134,24 @@ describe("a man's cloth as his hand answers a touch", () => {
       expect(a.first, gag).toBe(a.since + k);
       const row = MARK_SOUNDS.find((r) => r.action === a.began.action && r.id === a.cloth && r.man === a.man)!;
       const due = a.began.since + Math.round(row.at! * (a.began.until - a.began.since));
-      expect(a.heard(a.since, a.since + a.way), gag).toEqual([due]);
-      expect(a.own, `${gag}: the stroke adds none`).toEqual([]);
       expect(a.bare, `${gag}: without the lean's row it would sound`).toEqual([a.cloth]);
-      lines.push(`${gag} (${a.id}, ${a.man}): stroke tick ${a.since}, ${a.began.action} tick ${a.began.since}, its ${a.cloth} tick ${due}`);
+      // The lean's own cloth, on the lean's own point, is the one play from the lean's first tick to that point.
+      expect(a.heard(a.began.since, due), `${gag}: the lean's own`).toEqual([due]);
+      if (due >= a.since - a.way) {
+        // with his lean: that one play is the only one within the hand's way up
+        expect(a.heard(a.since, a.since + a.way), gag).toEqual([due]);
+        expect(a.own, `${gag}: the stroke adds none`).toEqual([]);
+        lines.push(`${gag} (${a.id}, ${a.man}): stroke tick ${a.since}, ${a.began.action} tick ${a.began.since}, its ${a.cloth} tick ${due}`);
+      } else {
+        // late in his lean: the lean's play lies more than the way up behind, and the stroke's one play is its own
+        late.push(gag);
+        expect(a.since - a.began.since, `${gag}: the stroke begins within the lean`).toBeLessThan(a.began.until - a.began.since);
+        expect(a.own, `${gag}: the stroke's own play`).toEqual([a.cloth]);
+        expect(a.heard(a.since, a.since + a.way), gag).toEqual([a.since + k]);
+        lines.push(`${gag} (${a.id}, ${a.man}): LATE, stroke tick ${a.since}, ${a.began.action} tick ${a.began.since}, its ${a.cloth} tick ${due} (${a.since - due} ticks before the stroke, way up ${a.way}), the stroke's own tick ${a.since + k}`);
+      }
     }
-    console.log(`MEASURED (night.later, seed 1987):\n  ${lines.join("\n  ")}`);
+    console.log(`MEASURED (night.later, seed 1987): ${LEANING.length - late.length} with his lean, ${late.length} late in it${late.length ? ` (${late.join(", ")})` : ""}\n  ${lines.join("\n  ")}`);
   }, 600000);
 
   it("a look of the eyes alone: no hand is drawn and his cloth is not played for it", () => {

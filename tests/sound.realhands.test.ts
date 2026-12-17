@@ -25,6 +25,9 @@ type Step = Parameters<ReturnType<typeof scriptedHands>["add"]>[0][number];
 /** The sounds this file reads: every one a loose thing or the player's wrist makes. The men's and the room's own go on beside them. */
 const MINE = /^(drop\.|dice\.|cards\.floor|card\.ranking|glass\.|bottle\.|beer\.|pour\.|keys\.|peanut\.|watch\.|lamp\.)/;
 
+/** The most ticks a bought thing is waited for (40 s, as tools/phase7take.mjs waits for its buy): a safety stop, never the bar. */
+const CAMERA_MOST_TICKS = 2400;
+
 /** A wrist led to a place over so many ticks (the way of tests/shop.by-hands.test.ts): closed, pinched, or as the source has the fingers. */
 /** `letGo`: the source says the hand holds nothing (an open hand: what it held is let go at the hand's own speed). */
 interface Leg { side: "left" | "right"; to: [number, number, number]; ticks: number; close?: boolean; pinch?: number; letGo?: boolean }
@@ -247,17 +250,24 @@ describe("the things' sounds by the player's real hands, in the whole game (nigh
     const wall = a.said.filter((s) => s.what === "hit" && s.id === "lighter" && s.on === "wall" && s.speed > 0);
     expect(wall.length).toBeGreaterThan(0);
     expect(of(a.heard, "drop.wall").map((e) => e.tick)).toEqual([wall[0]!.tick]);
-    // The camera is bought in the game's own shop by a press on tick 30 and stands on the table when it has come.
+    // The camera is bought in the game's own shop by a press on tick 30. No count of ticks says when it has come
+    // (the lead's B9330, Dec 16, 2026: the price is taken before the dealer reaches under, so it comes later than
+    // it did): the night plays until it lies asleep on the table and the serve is over. The most is a safety stop.
     const n = nightByHands("shop.buy:camera");
-    n.play(600);
-    const camera = n.world.things.list.find((t: Thing) => t.kind === "camera" && t.where !== "away");
-    expect(camera, "no camera came").toBeDefined();
+    const lying = () => (n.world.shop.serve === null ? n.world.things.list.find((t: Thing) => t.kind === "camera" && t.where !== "away" && t.asleep) : undefined);
+    let waited = 0;
+    while (!lying() && waited < CAMERA_MOST_TICKS) {
+      n.play(1);
+      waited++;
+    }
+    const camera = lying();
+    expect(camera, `no camera lay served on the table within ${CAMERA_MOST_TICKS} ticks of the night`).toBeDefined();
     n.hands.add([{ do: "take", hand: "right", thing: camera!.id }, { do: "toss", hand: "right", toward: [1.6, 0.2] }]);
     const b = n.play(440);
     const floor = came(b.said, "landed", camera!.id, "floor");
     expect(floor.length).toBeGreaterThan(0);
     expect(of(b.heard, "drop.plastic_floor").map((e) => e.tick)).toEqual([floor[0]!.tick]);
-    console.log(`MEASURED: lighter hit the wall tick ${wall[0]!.tick} at ${wall[0]!.speed.toFixed(2)} m/s, heard ${told(a.heard)}; camera ${camera!.id} on the floor tick ${floor[0]!.tick} at ${floor[0]!.speed.toFixed(2)} m/s, heard ${told(b.heard)}`);
+    console.log(`MEASURED: lighter hit the wall tick ${wall[0]!.tick} at ${wall[0]!.speed.toFixed(2)} m/s, heard ${told(a.heard)}; camera ${camera!.id} served and still after ${waited} ticks of the night (${(waited / n.hz).toFixed(2)} s), on the floor tick ${floor[0]!.tick} at ${floor[0]!.speed.toFixed(2)} m/s, heard ${told(b.heard)}`);
   }, 180000);
 
   it("the lamp's chain pinched, pulled down and let go: lamp.chain at the pull, lamp.swing when the hand lets go", () => {

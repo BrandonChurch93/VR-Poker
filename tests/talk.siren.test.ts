@@ -142,11 +142,22 @@ const span = sirenSpanOfTheList();
 
 /**
  * world.game written as it was when the chains of STANDING, GAME_ALONE and STREET_ON were read: without the key
- * nextNudgeTick. Every other key, in its place.
+ * nextNudgeTick, and without the key showedAfterWin of view.player. Every other key, in its place.
+ * showedAfterWin (the lead's B9308, B9316; Dec 16, 2026): the chains failed again from 70d3ebb032 on, which gave
+ * view.player that key (src/game/events.ts, PlayerView). MEASURED by a bisect from cdcb9ed907 and a walk of both
+ * slices key by key: on the night's first step that key, false, is the whole difference, with no press or move
+ * made; and with it left out the whole nights of seeds 2, 3 and 1987 on 638c02e656 chain to GAME_ALONE and to
+ * STANDING. A key, not a moved night. It is left out of a copy of view.player; the world is not written to.
  */
 const gameAsPinned = (world: World): string => {
   const then: Record<string, unknown> = { ...world.game };
   delete then.nextNudgeTick;
+  const view = then.view as { player?: object } | null | undefined;
+  if (view?.player) {
+    const player: Record<string, unknown> = { ...view.player };
+    delete player.showedAfterWin;
+    then.view = { ...view, player };
+  }
   return JSON.stringify(then);
 };
 /**
