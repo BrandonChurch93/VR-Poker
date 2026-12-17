@@ -46,17 +46,20 @@ const overlap = (a: Box, b: Box): boolean => {
   });
 };
 
-it("Donnie's call on his own roll's break is his hand's: seed 2", async () => {
+// His bet of one stack that breaks his roll, none of his lying (night.first seed 1987, the roll out on tick 32316,
+// tests/table.awardride's roll.Donnie.0): the same reading, on the bet's own clip, the paid stack let go on step 13.
+for (const [name, label, seed, first, since, action, pay] of [["call", "CALL", 2, 41521, 41524, "call", 12], ["bet of one", "BET OF ONE", 1987, 32316, 32316, "push a bet", 13]] as const)
+it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async () => {
   const seated = await seatMen("rough");
   try {
     await readTheList();
-    const { engine } = startNight({ preset: "night.first", mode: "capture", seed: 2, autoplay: true });
+    const { engine } = startNight({ preset: "night.first", mode: "capture", seed, autoplay: true });
     const w = engine.world as World;
     const man = seated.men.Donnie;
     const wrist = man.root.getObjectByName("hand_R")!, skin = skinOf(man.root);
     let rollPad = Infinity, heldPad = 0, heldAt = "";
     const inOne: string[] = [];
-    const first = 41521, since = 41524, k = 4;
+    const k = 4;
     const ids = [15, 16, 17, 18, 19].map((i) => "stack.Donnie." + i);
     let start = 0, pot = 0, wristAt = 0, was: THREE.Vector3 | null = null, wristMost = 0, stackMost = 0, between = 0;
     const last = new Map<string, THREE.Vector3>();
@@ -72,16 +75,16 @@ it("Donnie's call on his own roll's break is his hand's: seed 2", async () => {
         expect([roll.where, roll.owner, roll.data.spot === "gone"]).toEqual(["table", "Donnie", false]);
         continue;
       }
-      // The game's counts: one stack to the pot, from the break's tick to his let go (step 12) and its slide.
+      // The game's counts: one stack to the pot, from the break's tick to his let go (step 12; the bet 13) and its slide.
       if (t <= since + 20 * k) expect([view.seats.Donnie.stacks, view.potStacks], "tick " + t).toEqual([start - 1, pot + 1]);
       if (t === first) expect([roll.data.mvOwn, roll.data.mvSeat, roll.data.mvKind]).toEqual([first, "Donnie", "roll_in"]);
       if (t < since + 1) continue;
       const s = w.men.Donnie;
-      if (t === since + 1) expect([s.action, s.variant, s.actionSince]).toEqual(["call", 2, since]);
+      if (t === since + 1) expect([s.action, s.variant, s.actionSince]).toEqual([action, 2, since]);
       man.drawAt(w, t);
       man.root.updateMatrixWorld(true);
       const hand = wrist.getWorldPosition(new THREE.Vector3());
-      if (was && t <= since + 13 * k) {
+      if (was && t <= since + (pay + 1) * k) {
         const step = hand.distanceTo(was);
         if ((t - since) % k) between = Math.max(between, step);
         else {
@@ -96,11 +99,11 @@ it("Donnie's call on his own roll's break is his hand's: seed 2", async () => {
         expect([on.alone ?? false, on.steps.touch, on.steps.letGo], "roll, tick " + t).toEqual([false, since + 2 * k, since + 3 * k - 1]);
       }
       expect(roll.where === "away", "roll away, tick " + t).toBe(t >= since + 3 * k);
-      const pads = t >= since + 2 * k && t <= since + 12 * k ? skin() : [];
+      const pads = t >= since + 2 * k && t <= since + pay * k ? skin() : [];
       const near = (p: THREE.Vector3): number => Math.min(...pads.map((v) => v.distanceTo(p)));
       if (t === since + 2 * k) rollPad = near(new THREE.Vector3(...(drawnOnMove(w, roll, t)?.p ?? roll.p)));
       const boxes: Box[] = [];
-      // The five stacks: each his hand's; the change let go on step 8, the paid stack on step 12.
+      // The five stacks: each his hand's; the change let go on step 8, the paid stack on step 12 (the bet 13).
       for (const [i, id] of ids.entries()) {
         const o = list.find((x) => x.id === id)!;
         const d = drawnOnMove(w, o, t);
@@ -110,21 +113,21 @@ it("Donnie's call on his own roll's break is his hand's: seed 2", async () => {
         last.set(id, at);
         if (o.where !== "away" && (d ? !d.hidden : o.where !== "man")) boxes.push({ id, center: at, turn: new THREE.Quaternion(...(d?.q ?? o.q)) });
         // In his hand: from the touch (step 3) to its let go, the skin of a finger tip of his no further than this.
-        if (t >= since + 3 * k && t <= since + (i === 0 ? 12 : 8) * k) {
+        if (t >= since + 3 * k && t <= since + (i === 0 ? pay : 8) * k) {
           const far = near(at);
           if (far > heldPad) { heldPad = far; heldAt = `${id} tick ${t}`; }
         }
         expect([o.owner, o.data.spot], id + " tick " + t).toEqual(i === 0 ? [null, "pot"] : ["Donnie", "pile"]);
         if (t <= since + 8 * k) {
           const on = stepsOnMove(list, o)!;
-          expect([on.alone ?? false, on.steps.touch, on.steps.letGo], id + " tick " + t).toEqual([false, since + 3 * k, since + (i === 0 ? 12 : 8) * k]);
+          expect([on.alone ?? false, on.steps.touch, on.steps.letGo], id + " tick " + t).toEqual([false, since + 3 * k, since + (i === 0 ? pay : 8) * k]);
         }
       }
       for (let a = 0; a < boxes.length; a++) for (let b = a + 1; b < boxes.length; b++)
         if (overlap(boxes[a]!, boxes[b]!)) inOne.push(`${boxes[a]!.id} and ${boxes[b]!.id} tick ${t}`);
     }
-    console.log(`MEN DONNIE CALL seed 2: at the roll's touch the nearest finger tip skin to the roll's middle ${(rollPad * 1000).toFixed(1)} mm; a held stack's middle to the nearest finger tip skin, most ${(heldPad * 1000).toFixed(1)} mm (${heldAt}); stacks in one another: ${inOne.length}${inOne.length ? ", first " + inOne[0] : ""}`);
-    console.log(`MEN DONNIE CALL seed 2: wrist's longest step of his body ${(wristMost * 1000).toFixed(1)} mm (tick ${wristAt}, his step ${(wristAt - since) / k}), between steps ${(between * 1000).toFixed(3)} mm; a stack's longest step in a tick ${(stackMost * 1000).toFixed(1)} mm`);
+    console.log(`MEN DONNIE ${label} seed ${seed}: at the roll's touch the nearest finger tip skin to the roll's middle ${(rollPad * 1000).toFixed(1)} mm; a held stack's middle to the nearest finger tip skin, most ${(heldPad * 1000).toFixed(1)} mm (${heldAt}); stacks in one another: ${inOne.length}${inOne.length ? ", first " + inOne[0] : ""}`);
+    console.log(`MEN DONNIE ${label} seed ${seed}: wrist's longest step of his body ${(wristMost * 1000).toFixed(1)} mm (tick ${wristAt}, his step ${(wristAt - since) / k}), between steps ${(between * 1000).toFixed(3)} mm; a stack's longest step in a tick ${(stackMost * 1000).toFixed(1)} mm`);
     for (const [i, id] of ids.entries()) {
       const o = w.things.list.find((x) => x.id === id)!;
       expect([o.where, o.data.path === true, o.owner], id + " at rest").toEqual(["table", false, i === 0 ? null : "Donnie"]);
