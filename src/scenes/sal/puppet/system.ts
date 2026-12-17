@@ -40,6 +40,7 @@ import { SERVE_PUSH_TICKS, serveAfterOf, servedThingOf } from "../built/serve";
 import { FINE, TAKE_ACTION, fineArgs, fineAskOf, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
 import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakAgainWaits, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
 import { rollBreakReachAt } from "../built/rollbreak";
+import { KEYS_TAKE, POT_PUSH, potPushFreeSteps } from "../built/potfree";
 
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
@@ -1241,7 +1242,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       }
       const answeringCards = s.cardOrderedAt !== undefined;
       const holdRun = carrying && run.some(q => q.cardOrderedAt !== undefined || dealsCards(q));
-      if (inRow || inTopUp || inTake || inBack || inBreak || (answeringCards && T < s.actionUntil) || holdFirst || holdRun) {
+      // THE POT PUSH TO ITS LET GO (B10021, below): an order that comes while the keys wait behind that push waits
+      // behind them. Neither the keys nor the order is dropped.
+      const inPush = me === "Sal" && s.action === POT_PUSH && s.queue[0]?.action === KEYS_TAKE && T < s.actionUntil;
+      if (inRow || inTopUp || inTake || inBack || inBreak || inPush || (answeringCards && T < s.actionUntil) || holdFirst || holdRun) {
         // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
         s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
@@ -1258,6 +1262,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         } else {
           s.queue = all.slice(1);
           start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks, all[0].cardOrderedAt);
+          // THE POT PUSH TO ITS LET GO (the lead's B10021 and B10035, Dec 17, 2026; ../built/potfree.ts): the run
+          // gave the push the seconds of "take the keys" and that began on the push's touch, the pot in his hands.
+          // The push is drawn to the step after its own let go, by the variant drawn, and the keys wait in his
+          // queue until then. What the game waits for (`busyUntil`) is not moved, and nothing but this pair.
+          const freeSteps = me === "Sal" && s.action === POT_PUSH && s.queue[0]?.action === KEYS_TAKE ? potPushFreeSteps(s.variant) : null;
+          if (freeSteps !== null) s.actionUntil = Math.max(s.actionUntil, T + freeSteps * k);
         }
       }
       if (cards) s.cards = cards;
