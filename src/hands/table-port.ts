@@ -230,6 +230,11 @@ const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
   return !k.flat && k.shape === "box" && k.size[0] !== k.size[2] ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] } : {};
 };
 
+// B10187: the closing hand can shift a resting stack sideways. In the
+// award replay the separation was 11.83 to 16.05 mm. Keep a neighbouring
+// pile 18 mm away independent. Thickness measures contact, not scatter.
+const STACK_COLUMN_M = 0.017;
+
 // B9759: at the seam between two stacks the nearer centre can be underneath.
 // The left pinch at 11017 was 18.956 mm from pot #11 and 18.993 mm from #8
 // resting directly on it. Resolve only the winning pile, not the distance
@@ -255,7 +260,7 @@ const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near:
   for (;;) {
     const next = near.find(s => s.kind === base.kind &&
       Math.abs(s.p[1] - s.halfHeight - (top.p[1] + top.halfHeight)) <= 1e-6 &&
-      Math.hypot(s.p[0] - base.p[0], s.p[2] - base.p[2]) <= base.halfHeight && lying(s));
+      Math.hypot(s.p[0] - base.p[0], s.p[2] - base.p[2]) <= STACK_COLUMN_M && lying(s));
     if (!next) break;
     top = next;
   }
