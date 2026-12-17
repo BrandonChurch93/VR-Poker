@@ -12,17 +12,18 @@
 import { describe, expect, it } from "vitest";
 import { readyForLobby } from "../src/capture/remember";
 import { startNight } from "../src/capture/worldtake";
-import { config } from "../src/core/config";
+import { clockNumbers, config } from "../src/core/config";
 import { emptyWorld, stillInputs, type InputSource, type Thing, type World } from "../src/core/world";
-import { holdPointOf } from "../src/scenes/table/cards";
+import { holdPointOf, pathEnd, startPath, stepPaths } from "../src/scenes/table/cards";
 import { qLying } from "../src/scenes/table/kinds";
-import { makeMoney, moneyOf, nextPilePlace, worthOf } from "../src/scenes/table/money";
+import { bringStacks, makeMoney, moneyOf, nextPilePlace, worthOf } from "../src/scenes/table/money";
 import { oweOf } from "../src/scenes/table/owed";
 import { heldChangeOf } from "../src/scenes/table/rollways";
 import { TERMINAL_DARK_MOST_TICKS, lampDown, stepTerminal } from "../src/scenes/table/terminal";
 import { makeThing } from "../src/scenes/table/things";
 
 const F = 5000;
+const clock = clockNumbers();
 const DEALER = config.game.dealer as "Sal";
 const MV = (t: Thing) => Object.keys(t.data).filter((k) => k.startsWith("mv") || k.startsWith("handOff") || k === "brokeAt");
 const stacksOf = (w: World, seat: "You" | "Sal" | "Vince" | "Donnie") => moneyOf(w.things, seat).filter((t) => t.kind === "stack");
@@ -146,9 +147,9 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     expect(heldChangeOf(w)).toEqual([]);
     stepTerminal(w, 9000);
     stepTerminal(other.w, 9000);
-    expect(w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [roll.id], change: [], rows: [] });
+    expect(w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [roll.id], change: [], rows: [], ways: [] });
     expect([roll.where, roll.heldBy, roll.data.spot]).toEqual(["away", null, "gone"]);
-    expect(other.w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [], change: [], rows: [] });
+    expect(other.w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [], change: [], rows: [], ways: [] });
     expect(snap(other.w)).toBe(before);
     // ON A WAY, written alone, as it was on the lobby's tick of his run (7072): away, no way, no stamp
     const way = made({ state: "none" });
@@ -226,6 +227,94 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     expect(lit.five.map((t) => t.where)).toEqual(["man", "man", "man", "man", "man"]);
   });
 
+  // B9420, B9430: MONEY ON A WAY. The ways are made by the table's own bringStacks and startPath (as breakRoll makes
+  // them) and stepped by its stepPaths; the places asked are those the SAME ways reach when they are left to run.
+  const STAMP = (t: Thing) => Object.keys(t.data).filter((k) => k.startsWith("mv"));
+  const mm = (t: Thing) => t.p.map((q) => Math.round(q * 1e4));
+  const lit = (w: World) => { w.room.lamp.on = true; w.room.lamp.level = 1; };
+  const dark = (w: World) => { w.room.lamp.on = false; w.room.lamp.level = 0; };
+
+  it("the change already let go of and on its way at the first dark tick, one stack of it not yet begun (B9420): each lies where its own way ends, in its pile's order, nothing in the air or in a hand; 520 ticks on nothing differs", () => {
+    const mk = () => {
+      const { w, roll } = made({ state: "none" });
+      roll.data.spot = "gone";
+      roll.data.brokeAt = 8900;
+      roll.where = "away";
+      const five = bringStacks(w.things, "You", DEALER, 5, 8900, clock, { seat: DEALER, kind: "change_out" });
+      for (const t of five) t.data.brokeAt = 8900;
+      for (let tick = 8901; tick <= 8916; tick++) stepPaths(w.things, tick);
+      return { w, five };
+    };
+    // left to run: where each comes to lie
+    const ran = mk();
+    for (let tick = 8917; tick <= 9100; tick++) stepPaths(ran.w.things, tick);
+    expect(ran.five.map((t) => [t.where, t.data.path === true])).toEqual(Array.from({ length: 5 }, () => ["table", false]));
+    // the shape on the first dark tick: some in the air on their ways, one still in his hand, its way not begun
+    const a = mk();
+    expect(a.five.map((t) => t.where)).toEqual(["air", "air", "air", "air", "man"]);
+    expect(a.five.every((t) => t.data.path === true)).toBe(true);
+    expect(heldChangeOf(a.w, { written: true })).toEqual([{ roll: a.w.things.list.find((t) => t.kind === "roll")!.id, owner: "You", brokeAt: 8900, state: "written", rollHeldBy: null, stacks: [a.five[4].id] }]);
+    stepTerminal(a.w, 8916);
+    const s = a.w.things.terminal!.settled!;
+    expect(s.change.map((c) => [c.state, c.stacks])).toEqual([["written", [a.five[4].id]]]);
+    expect(s.ways).toEqual(a.five.slice(0, 4).map((t) => t.id));
+    expect(a.five.map((t) => [t.where, t.data.path === true, t.heldBy, STAMP(t).length])).toEqual(Array.from({ length: 5 }, () => ["table", false, null, 0]));
+    expect(a.five.map(mm)).toEqual(ran.five.map(mm));
+    expect(stacksOf(a.w, "You").filter((t) => t.where === "table").length).toBe(11);
+    const before = snap(a.w);
+    for (let k = 1; k <= 520; k++) { stepPaths(a.w.things, 8916 + k); stepTerminal(a.w, 8916 + k); }
+    expect(snap(a.w)).toBe(before);
+    // LIT: the same ways with the lamp up are not touched
+    const b = mk();
+    lit(b.w);
+    b.w.things.terminal = undefined;
+    const was = snap(b.w);
+    stepTerminal(b.w, 8916);
+    expect(b.w.things.terminal!.settled).toBeNull();
+    expect(snap(b.w)).toBe(was);
+    dark(b.w);
+  });
+
+  it("a man's own break for a push still under way at the first dark tick (mvOwn, B9420; a MADE shape: no played night reaches it): no reading of a break lists it; his spent roll is away and each stack of his change lies on his pile where its way ends; 520 ticks on nothing differs", () => {
+    const mk = () => {
+      const w = emptyWorld(config, 1) as World;
+      const things = w.things;
+      makeMoney(things, "You", 6, 0);
+      makeMoney(things, "Vince", 2, 1);
+      const roll = moneyOf(things, "Vince").find((t) => t.kind === "roll")!;
+      const lay: [number, number, number] = [roll.p[0], roll.p[1], roll.p[2]];
+      const hold = holdPointOf("Vince");
+      // as money.ts, breakRoll, makes a registered own break: the roll his own "roll_in", the stacks from where it lay
+      roll.data.spot = "gone";
+      startPath(roll, [hold[0], hold[2]], qLying(0), 8900, clock, { then: "away", delayTicks: 30, by: { seat: "Vince", kind: "roll_in", nth: 0, of: 1 } });
+      const own = bringStacks(things, "Vince", "Vince", 5, 8900, clock, { seat: "Vince", kind: "change_out" }, lay);
+      for (const t of [roll, ...own]) Object.assign(t.data, { mvOwn: 8900, mvOwnX: lay[0], mvOwnY: lay[1], mvOwnZ: lay[2], mvOwnLying: 2, brokeAt: 8900 });
+      w.game.view = Object.freeze({ nightOver: true, seats: {}, totalDollars: 0, potDollars: 0 }) as never;
+      w.game.over = true;
+      dark(w);
+      for (let tick = 8901; tick <= 8912; tick++) stepPaths(things, tick);
+      return { w, roll, own };
+    };
+    const ran = mk();
+    for (let tick = 8913; tick <= 9100; tick++) stepPaths(ran.w.things, tick);
+    expect([ran.roll.where, ran.own.map((t) => t.where)]).toEqual(["away", ["table", "table", "table", "table", "table"]]);
+    const a = mk();
+    expect(a.own.filter((t) => t.where === "air").length).toBeGreaterThan(0);
+    expect(a.own.filter((t) => t.where === "man").length).toBeGreaterThan(0);
+    expect(a.roll.where).not.toBe("away");
+    expect(heldChangeOf(a.w, { written: true })).toEqual([]);
+    stepTerminal(a.w, 8912);
+    const s = a.w.things.terminal!.settled!;
+    expect([s.rolls, s.change, [...s.ways].sort()]).toEqual([[a.roll.id], [], a.own.map((t) => t.id).sort()]);
+    expect([a.roll.where, a.roll.data.path === true, MV(a.roll)]).toEqual(["away", false, ["brokeAt"]]);
+    expect(a.own.map((t) => [t.where, t.owner, t.data.spot, t.data.path === true, STAMP(t).length])).toEqual(Array.from({ length: 5 }, () => ["table", "Vince", "pile", false, 0]));
+    expect(a.own.map(mm)).toEqual(ran.own.map(mm));
+    expect(stacksOf(a.w, "Vince").filter((t) => t.where === "table").length).toBe(7);
+    const before = snap(a.w);
+    for (let k = 1; k <= 520; k++) { stepPaths(a.w.things, 8912 + k); stepTerminal(a.w, 8912 + k); }
+    expect(snap(a.w)).toBe(before);
+  });
+
   it("a fine still owed to a man: his stacks are the man's, laid on the man's pile; a row with too few lying stacks keeps the rest and says how many", () => {
     const { w } = made({ state: "none", lying: 2 });
     const fine = oweOf(w.things, { to: "Vince", stacks: 1, what: "fine", tick: 100 }, 100)!;
@@ -298,7 +387,7 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
       const { w } = made({ state: "none" });
       const before = snap(w);
       stepTerminal(w, 9000);
-      expect(w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [], change: [], rows: [] });
+      expect(w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [], change: [], rows: [], ways: [] });
       expect(snap(w)).toBe(before);
     });
   });
@@ -338,7 +427,7 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     console.log(`MEASURED terminal, played seed 1987: player_left ${left}, night over first seen ${firstOver}, ended ${ended}; the table's record ${JSON.stringify(term)}; the lamp's level on the tick it settled ${levelAtSettle}; first ready for the lobby ${readyAt}, settled then ${settledAtReady}, settled first seen ${settledSeen}; his pile ${pile}, the game's count ${game}; rows left ${(w.things.owed ?? []).length}; run to ${w.tick}`);
     expect(left).not.toBeNull();
     expect(ended).not.toBeNull();
-    expect(term?.settled).toEqual({ tick: term!.settled!.tick, lit: false, rolls: [], change: [], rows: [] });
+    expect(term?.settled).toEqual({ tick: term!.settled!.tick, lit: false, rolls: [], change: [], rows: [], ways: [] });
     expect(term!.settled!.tick).toBeGreaterThan(ended!);
     // ready for the lobby on the tick the lamp reaches 0: settled on that very tick, not one after
     expect([readyAt, settledAtReady]).toEqual([settledSeen, true]);
