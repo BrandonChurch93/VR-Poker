@@ -28,6 +28,7 @@ import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
+import { exposedPrint } from "./print-pile";
 
 /** The hands' fan thing lies this far below the middles of its cards (as in the hands' own fake table). */
 const FAN_OUT_M = FAN_PLATE_BELOW_MIDDLES_M;
@@ -234,7 +235,17 @@ const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
 // order of the other things. Keep all ids available to an explicitly named grip.
 const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near: ThingShape[]): ThingShape[] => {
   const base = near[0];
-  if (!base || base.kind !== "stack" || near.length < 2) return near;
+  if (!base || near.length < 2) return near;
+  if (base.kind === "print" && point[1] >= base.p[1] - base.halfHeight) {
+    // A pinch can close partway into a stack of half-millimetre sheets.
+    // Use its vertical projection only when the wrist is above the paper.
+    const from: Vec3 = [point[0], world.hands[hand].wrist.p[1], point[2]];
+    const print = exposedPrint(base, near, from, [0, -1, 0], s =>
+      (s.owner === "You" || s.owner === null) && world.things.list.some(t => t.id === s.id && lies(t) && t.asleep));
+    if (print !== base) near.unshift(...near.splice(near.indexOf(print), 1));
+    return near;
+  }
+  if (base.kind !== "stack") return near;
   const lying = (s: ThingShape) => s.where === "table" && (s.owner === "You" || s.owner === null) &&
     s.flatHalf && Math.hypot(point[0] - s.p[0], point[2] - s.p[2]) <= Math.min(...s.flatHalf) &&
     world.things.list.some(t => t.id === s.id && lies(t) && t.asleep);
