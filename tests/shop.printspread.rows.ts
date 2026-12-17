@@ -6,7 +6,7 @@
 // each, on the snap's frame and on the frames after it, of the world as it stood on the snap's tick; the paper's
 // picture is held at share 0 until every part is drawn.
 //
-// HOW THE ROWS READ. Four nights on the rough tier: the test's (the camera on the table, the snap on tick 600);
+// HOW THE ROWS READ. Four nights on the rough tier: the test's (the camera on the table, the snap on T0, the first whole second after the camera rests);
 // the held one (the right hand holds the camera, by the hands' own "take"; the snap on the first frame's tick after
 // it holds); the lamp-out one (the lamp's chain pulled on T + 3, after the snap's frame and before the next); the
 // flare's (a road flare struck on tick 540 burns at the snap). Each frame from the snap's (T + 2) to T + 12 is drawn
@@ -25,10 +25,13 @@ import type { Inputs, InputSource, World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { HAND_ROOT, PRINT_PICTURE } from "../src/shop/printpicture";
-import { DEVELOP, PER, PRESET, SIZE, SNAP, differing, differingBytes, frameOf, lensFrom, load, memoryOf, shot, targetRead } from "./shop.printpicture.rows";
+import { DEVELOP, PER, PRESET, SIZE, SNAP, T0, differing, differingBytes, firstUseTick, frameOf, lensFrom, load, memoryOf, shot, targetRead } from "./shop.printpicture.rows";
 import type { Ask, Page, Pictures, Script, Shot, Tier } from "./shop.printpicture.rows";
 
-const T0 = 600;
+// T0 IS THE PICTURE ROWS' (tests/shop.printpicture.rows.ts, firstUseTick; the lead's B9545): the first whole second
+// at least 60 ticks after the camera rests on the felt, where it was 600. The flare's night buys two things and has
+// its own: the first whole second after both rest, the flare struck 60 ticks before it as it was.
+const FLARE_T = firstUseTick([{ tick: 30, item: "camera" }, { tick: 40, item: "flare" }]);
 /** The snap's frame and the 5 after it: one more than the bar of 5 frames a whole draw may take. */
 const FRAMES = 6;
 const MOST_FRAMES = 5;
@@ -116,7 +119,7 @@ export const printSpreadRows = (tier: Tier): void => void describe(`the lens's d
   if (rough) {
     nights.push({ name: "the held night", T: -1, ticks: 0, script: [], asks: [], shots: [] });
     nights.push(plain("the lamp-out night", [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: T0, presses: [SNAP] }, { tick: T0 + 3, presses: ["lamp.chain"] }]));
-    nights.push(plain("the flare's night", [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: 40, presses: ["shop.buy:flare"] }, { tick: 540, presses: [STRIKE] }, { tick: T0, presses: [SNAP] }]));
+    nights.push({ name: "the flare's night", T: FLARE_T, ticks: FLARE_T + 200, script: [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: 40, presses: ["shop.buy:flare"] }, { tick: FLARE_T - 60, presses: [STRIKE] }, { tick: FLARE_T, presses: [SNAP] }], asks: asksOf(FLARE_T), shots: [] });
   }
   const closes: (() => Promise<void>)[] = [];
   const costs: string[] = [];
