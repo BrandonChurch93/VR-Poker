@@ -28,7 +28,7 @@ const MV = (t: Thing) => Object.keys(t.data).filter((k) => k.startsWith("mv") ||
 const stacksOf = (w: World, seat: "You" | "Sal" | "Vince" | "Donnie") => moneyOf(w.things, seat).filter((t) => t.kind === "stack");
 
 /** A world at a night's end: the player with `lying` stacks and one roll the game has broken, its five in the dealer's hand. */
-const made = (o: { state: "held" | "again" | "pending" | "none"; lying?: number; over?: boolean; ended?: boolean; lampOn?: boolean }) => {
+const made = (o: { state: "held" | "again" | "pending" | "written" | "none"; lying?: number; over?: boolean; ended?: boolean; lampOn?: boolean }) => {
   const w = emptyWorld(config, 1) as World;
   const things = w.things;
   makeMoney(things, "You", o.lying ?? 6, 1);
@@ -56,6 +56,10 @@ const made = (o: { state: "held" | "again" | "pending" | "none"; lying?: number;
       roll.heldBy = "left";
       roll.data.handOff = F;
       five.slice(0, 2).forEach((t) => Object.assign(t.data, { mvAction: "break a roll", mvSince: F + 3, mvFirst: F }));
+    } else if (o.state === "written") {
+      // let go, stamped anew, his action written on the roll and on all five (B9401): in his hand's move
+      Object.assign(roll.data, { mvKind: "roll_in", mvSeat: DEALER, mvFirst: F + 8, brokeAt: F, mvAction: "break a roll", mvSince: F + 11, mvUntil: F + 411 });
+      for (const t of five) Object.assign(t.data, { mvAction: "break a roll", mvSince: F + 11, mvUntil: F + 411, mvFirst: F + 8 });
     } else {
       roll.data.mvKind = "roll_in";
       roll.data.mvSeat = DEALER;
@@ -195,6 +199,31 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     const sb = b.w.things.terminal!.settled!;
     expect([sb.change.map((c) => [c.state, c.stacks.length, c.rollInHand]), sb.rolls, b.roll.where]).toEqual([[["pending", 5, null]], [b.roll.id], "away"]);
     expect(b.five.map((t) => t.where)).toEqual(["table", "table", "table", "table", "table"]);
+  });
+
+  it("a break the dealer's action is written on and not done at the first dark tick (B9401): not listed by the plain reading; the five lie on his pile, the roll is away, and 520 ticks on nothing of it has moved or is listed", () => {
+    const { w, roll, five } = made({ state: "written" });
+    expect(heldChangeOf(w)).toEqual([]);
+    expect(heldChangeOf(w, { written: true }).map((e) => [e.state, e.stacks.length, e.rollHeldBy])).toEqual([["written", 5, null]]);
+    stepTerminal(w, 9000);
+    const s = w.things.terminal!.settled!;
+    expect(s.change.map((c) => [c.state, c.stacks, c.rollInHand])).toEqual([["written", five.map((t) => t.id), null]]);
+    expect(s.rolls).toEqual([roll.id]);
+    expect([roll.where, roll.data.path === true, MV(roll)]).toEqual(["away", false, []]);
+    expect(five.map((t) => [t.where, t.data.path === true, MV(t).length])).toEqual(Array.from({ length: 5 }, () => ["table", false, 0]));
+    expect(stacksOf(w, "You").length).toBe(11);
+    expect(w.things.list.filter((t) => t.where === "man" && t.kind === "stack")).toEqual([]);
+    const before = snap(w);
+    for (let k = 1; k <= 520; k++) stepTerminal(w, 9000 + k);
+    expect(snap(w)).toBe(before);
+    expect(heldChangeOf(w, { written: true })).toEqual([]);
+    // LIT: the same break before the lamp is down is his hand's move; nothing of it is touched
+    const lit = made({ state: "written", lampOn: true });
+    const was = snap(lit.w);
+    stepTerminal(lit.w, 9000);
+    expect(lit.w.things.terminal!.settled).toBeNull();
+    expect(snap(lit.w)).toBe(was);
+    expect(lit.five.map((t) => t.where)).toEqual(["man", "man", "man", "man", "man"]);
   });
 
   it("a fine still owed to a man: his stacks are the man's, laid on the man's pile; a row with too few lying stacks keeps the rest and says how many", () => {
