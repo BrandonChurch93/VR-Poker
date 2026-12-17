@@ -67,6 +67,8 @@ import { performanceAt, type CigarStepsRow, type Now } from "./played";
 import { MAX_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineOnHead, fineRoom, fineStepAt } from "./fine";
 import { slideBackIn, slideBackLeanAt, type SlidingMan } from "./slideback";
+import { rollBreakIn } from "./rollbreak";
+import { keysTakeIn } from "./keys";
 import {
   TAKE_OFF_TICKS,
   takeOffLeanAt,
@@ -340,7 +342,9 @@ const leanAndYawOf = (
     };
     return made;
   };
-  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
+  // B9633: a "serve" that ended with its plan still leaning (./serve.ts, `leanOut`) is asked as well.
+  const ended = man.action !== "serve" && man.cutOf?.action !== "serve" && man.before?.action === "serve";
+  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff && !ended)
     return slideLean();
   const served = serveLeanAt(
     man,
@@ -371,7 +375,12 @@ const leanAndYawOf = (
       };
     }
   }
-  if (!served?.plan && !(leanRad > 0)) return slideLean();
+  if (!served?.plan && !(leanRad > 0)) {
+    // As the drawer: the lean of a serve that ended goes out only where no other plan has him.
+    const out = served?.leanOut ?? 0;
+    if (!(out > 0) || slideBackIn(things, safeTick) || rollBreakIn(things, safeTick) || keysTakeIn(things, safeTick, world.men.Sal)) return slideLean();
+    return { lean: Math.min(MAX_LEAN_RAD, out), yaw: 0 };
+  }
   return { lean: Math.max(0, Math.min(MAX_LEAN_RAD, leanRad)), yaw: 0 };
 };
 
