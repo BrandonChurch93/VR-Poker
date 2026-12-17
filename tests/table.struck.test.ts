@@ -12,6 +12,8 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import { handsSystem } from "../src/hands";
 import { tablePort } from "../src/hands/table-port";
+import { qAxis } from "../src/scenes/table/kinds";
+import { readStruck } from "../src/scenes/table/queries";
 import { HAND, KNOCK, SEATS, STRUCK, TABLE, gripPointOf, kindOf, lowPointOf, makeThing, system } from "../src/scenes/table";
 
 const clock = clockNumbers();
@@ -80,6 +82,68 @@ const rollOverRail = (over: number) => {
 };
 
 describe("a held thing struck on the rail (B2817, 6)", () => {
+  it("the third boombox makes no rail hit as the player lifts it and sits back (night.later, seed 1987)", () => {
+    // Actual held poses and grip requests. Keep the tiny pitch: rounding it to zero hides the bug.
+    const samples: [number, Vec3, Quat, Vec3, Quat, number?][] = [
+      [2512, [0.3194116, 0.901, 0.5023359], [1.0000000413476326e-7, 0.39017471613280014, 0, 0.9207408380704524], [0.3085889, 0.834, 0.5044067], [0, 0.3907427, 0, 0.9204998]],
+      [2576, [0.099984, 0.901, 0.5554378], [-1.000000099666465e-7, 0.5457522543931925, 0, 0.8379465835151656], [0.0965153, 0.8968776, 0.5557296], [0, 0.5497016, 0, 0.835361], 2552],
+      [2596, [0.057251, 0.901, 0.5568963], [1.0000000841614756e-7, 0.5917055497988081, 0, 0.8061541678471187], [0.0569914, 0.8968776, 0.5569007], [0, 0.5919722, 0, 0.8059584], 2576],
+    ];
+    for (const [tick, p, q, next, turn, previous] of samples) {
+      const n = night();
+      const box = n.lay("bought.3", "boombox", p[0], p[2]);
+      box.p = p;
+      box.q = q;
+      box.heldBy = "right";
+      box.data.atRail = false;
+      if (previous !== undefined) box.data.struckAt = previous;
+      const hit = readStruck(n.world.things, box.id, { p: next, q: turn }, tick, hz, 10, false);
+      expect.soft(hit, "tick " + tick).toBeNull();
+      expect(box.data.atRail).toBe(true);
+      expect.soft(box.data.struckAt).toBe(previous);
+    }
+  });
+
+  // B9748. The boombox's bottom switches from an edge to the middle and back on a tiny change
+  // of tilt. The point that meets the leather has not travelled the distance BETWEEN those points.
+  it("levelling the boombox beside the rail does not count the change of supporting edge as a blow", () => {
+    const y = railTop + kindOf("boombox").size[1] / 2 - 0.004;
+    const half = kindOf("boombox").size[2] / 2;
+    for (const sign of [-1, 1]) {
+      const tilt = qAxis([1, 0, 0], sign * 1e-6);
+      for (const [before, after, z] of [[tilt, NO_TURN, RAIL_Z], [NO_TURN, tilt, RAIL_Z - sign * half]] as const) {
+        const n = night();
+        const box = n.lay("bought.3", "boombox", 0, z);
+        box.p = [0, y, z];
+        box.q = before;
+        box.heldBy = "right";
+        const hit = readStruck(n.world.things, box.id, { p: [...box.p], q: after }, 2577, hz, 10, false);
+        expect(box.data.atRail).toBe(true);
+        expect(hit).toBeNull();
+        expect(box.data.struckAt).toBeUndefined();
+        expect(n.world.things.happened.some(h => h.what === "struck")).toBe(false);
+      }
+    }
+  });
+
+  it("a real side hit as the box levels measures the speed of the point meeting the leather", () => {
+    const y = railTop + kindOf("boombox").size[1] / 2 - 0.004;
+    for (const sign of [-1, 1]) {
+      const edge = sign === 1 ? TABLE.feltRadius : TABLE.radius;
+      const n = night();
+      const box = n.lay("bought.3", "boombox", 0, edge);
+      box.p = [0, y, edge - sign * 0.01];
+      box.q = qAxis([1, 0, 0], -sign * 1e-6);
+      box.heldBy = "right";
+      const grip = { p: [0, y, edge + sign * 0.01] as Vec3, q: NO_TURN };
+      const hit = readStruck(n.world.things, box.id, grip, 2577, hz, 10, false);
+      expect(hit?.speed).toBeCloseTo(hz * 0.02, 4);
+      expect(hit?.on).toBe("rail");
+      expect(readStruck(n.world.things, box.id, grip, 2578, hz, 10, false)).toBeNull();
+      expect(n.world.things.happened.filter(h => h.what === "struck")).toHaveLength(1);
+    }
+  });
+
   it("a roll of quarters brought down on the rail at 0.6, 1, 2 and 4 m/s: one struck row each, naming the roll, on the rail, its speed the hand's own, its place the roll's lowest point on the rail's top; nothing else writes one", () => {
     const lines: string[] = [];
     for (const speed of [0.6, 1, 2, 4]) {

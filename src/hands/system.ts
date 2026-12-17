@@ -41,7 +41,7 @@ const CATCH_UP_SHORTER = 0.98;
 /** What the catch-up's step is held under its bar by, metres: the wrist is written in rounded numbers (math.ts, tidy). */
 const CATCH_UP_ROOM_M = 1e-6;
 
-type HandOffset = { d: Vec3; r: number; floorOnly?: true };
+type HandOffset = { d: Vec3; r: number; floorOnly?: true; below?: number };
 
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
@@ -68,12 +68,13 @@ export const keepOut = (
     for (const o of offsets) {
       if (!Number.isFinite(o.d[0]) || !Number.isFinite(o.d[1]) || !Number.isFinite(o.d[2]) || !Number.isFinite(o.r)) continue;
       const c = add(p, o.d);
+      const below = o.below ?? o.r;
       const r = Math.hypot(c[0], c[2]);
       // the table: a round slab under the felt, plus the raised leather rail ring (feltRadius < r <= tableRadius)
       if (r <= tableRadius) {
         const surfaceY = rail && r > rail.feltRadius ? feltY + rail.railRise : feltY;
-        if (c[1] - o.r < surfaceY) {
-          const depth = surfaceY - (c[1] - o.r);
+        if (c[1] - below < surfaceY) {
+          const depth = surfaceY - (c[1] - below);
           if (depth > deepest) {
             deepest = depth;
             push = [0, depth, 0];
@@ -106,7 +107,7 @@ export const keepOut = (
         } else {
           for (let a = 0; a < 3; a++) {
             if (!Number.isFinite(s.min[a]) || !Number.isFinite(s.max[a])) continue;
-            const low = s.min[a] + o.r - c[a];
+            const low = s.min[a] + (a === 1 ? below : o.r) - c[a];
             const high = c[a] + o.r - s.max[a];
             if (low > deepest) {
               deepest = low;
@@ -259,7 +260,11 @@ const handColliderOffsets = (
     for (const wc of HAND.watchColliders) offsets.push({ d: rot(q, wc.at), r: wc.r });
   }
   if (heldShape && thingInHand) {
-    offsets.push({ d: rot(q, thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
+    // Match the underside used by the table both while closing the fingers at
+    // floor level and when carrying a box over the rail. Its narrow side is
+    // still the clearance against people and walls (B9773).
+    const held = { d: rot(q, thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) };
+    offsets.push(heldShape.kind === "boombox" ? { ...held, below: heldShape.halfHeight } : held);
     // Lift the wrist WITH the fan as the outside card nears the felt or rail. The table still owns
     // the separate route around a man's head. A small allowance covers rounding of the wrist pose.
     if (heldShape.floorCorners) {
