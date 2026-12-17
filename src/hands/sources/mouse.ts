@@ -2116,16 +2116,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /**
    * Is the way of hand `by` from `a` to `b` out of the boombox at `box`, and its joints EJECT.clearM from the
    * carrying hand's? Read at BOOM_CLEAR.wayParts parts, the joints as balls as where a hand gives way
-   * (BOOM_CLEAR.jointM). (The sleeve's line is not read: MEASURED with it read too, the right hand has no way at
+   * (BOOM_CLEAR.jointM) or of `jointM`. (The sleeve's line is not read: MEASURED with it read too, the right hand has no way at
    * all to the key of a boombox the left hand carries at the picture's middle, its elbow 41 mm from the boombox's end.)
    */
-  const ejectWayClear = (by: HandSide, box: EjectBox, half: Vec3, a: HandPose, b: HandPose, lift: number): boolean => {
+  const ejectWayClear = (by: HandSide, box: EjectBox, half: Vec3, a: HandPose, b: HandPose, lift: number, jointM: number = BOOM_CLEAR.jointM): boolean => {
     const back = qConj(box.q);
     const solids = boomSolids(half);
     for (let k = 1; k < BOOM_CLEAR.wayParts; k++) {
       const e = k / BOOM_CLEAR.wayParts;
       const at: HandPose = { p: add(lerp3(a.p, b.p, e), [0, lift * Math.sin(Math.PI * e), 0]), q: qSlerp(a.q, b.q, e), pinch: lerp(a.pinch, b.pinch, e), curl: e < 0.5 ? a.curl : b.curl };
-      if (ballsIn(handBalls(by, at, BOOM_CLEAR.jointM, null), box.p, back, solids) > 0) return false;
+      if (ballsIn(handBalls(by, at, jointM, null), box.p, back, solids) > 0) return false;
       if (jointsApart(jointsOf(by, at, at.pinch, at.curl), box.joints) < EJECT.clearM) return false;
     }
     return true;
@@ -2254,6 +2254,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       bring = { to, from, ticks: Math.max(reachTicks(from.p, to.p), Math.ceil((turned * 180 * hz) / (Math.PI * EJECT.bringDegPerS))) };
     }
     if (!way) return;
+    // (ONE ALREADY TURNED TO HIM: the way from where the hand rests to where it waits out past the boombox's end is
+    // out of the boombox too. MEASURED before this, leaned with E held, night.later, seed 1987, turned to him by F
+    // once in the hand across from where it lay: the hand went there straight through the boombox, the second of
+    // three in the right hand 6,471 points of the pressing hand's skin inside on 26 ticks, 66.1 mm; the first in
+    // the left hand 3,652 points on 20 ticks. Straight up to that height first where the straight way is not clear;
+    // neither clear: nothing moves, AN OPEN MISS. The joints are read here as at the key itself, a joint's middle
+    // BOOM_CLEAR.pressJointM from the boombox, not as where a hand gives way: MEASURED with that size and its
+    // margin (26 mm), sat back, the first, second and third boombox in the right hand had no way and Shift and T
+    // pressed nothing, where the hand goes out with no skin in the boombox, its joints' middles 16.8 mm from it at
+    // the least (it rests 26 mm from it); in the two leaned cases a joint's middle is inside it.)
+    const outM = BOOM_CLEAR.pressJointM - BOOM_CLEAR.marginM;
+    if (!bring && way.start !== was && !ejectWayClear(by, box, half, was, way.start, 0, outM)) {
+      const over: HandPose = { ...was, p: [was.p[0], Math.max(was.p[1], way.start.p[1]), was.p[2]] };
+      if (!ejectWayClear(by, box, half, was, over, 0, outM) || !ejectWayClear(by, box, half, over, way.start, 0, outM)) return;
+      rise = over;
+    }
     // The pressing hand's way there, a place at a time, and the same places back.
     const there: { to: HandPose; ticks: number; lift?: number }[] = [];
     if (rise) there.push({ to: rise, ticks: reachTicks(was.p, rise.p) }, { to: way.start, ticks: reachTicks(rise.p, way.start.p) });

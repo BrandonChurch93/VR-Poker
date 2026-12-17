@@ -522,3 +522,69 @@ describe("F, then T and Shift and T on a served boombox, sat back: one result ea
     }
   }
 });
+
+// LEANED TO IT, E still held after the take (the lead's B9887: "the next open normal-use control or obstruction").
+// The rows above all sit back first. MEASURED before the mend of Dec 17, 2026 (mouse.ts of baa74e4b), leaned, the
+// boombox turned to him by F once and in the hand across from where it lay: Shift and T pressed Eject once, and
+// the pressing hand went from where it rested to where it waits out past the boombox's end straight through the
+// boombox: the second in the right hand, 6,471 points of its skin inside on 26 ticks, 66.1 mm deep; the first in
+// the left hand, 3,652 points on 20 ticks, 66.1 mm. That way was read for a boombox brought to him and not for
+// one already turned to him. It is read now, and in those two there is no way that is out of the boombox, straight
+// or straight up first: Shift and T presses nothing and nothing moves, TWO OPEN MISSES (LEANED_MISS), a real missed
+// press kept rather than a hand through the metal (the lead's B9898: "no passing through metal or other hand",
+// "record blocked cases honestly"). Sat back the same two press once (the rows above). The bars of the other
+// thirteen are those of the rows above: one press, no skin of either hand in it, the boombox where it was after.
+// Every point (cuff and the rest) is printed, not barred: the cuffs are apart (B9814).
+const LEANED_MISS = new Set(["2 right 1", "1 left 1"]);
+describe("Shift and T on a served boombox, leaned to it with E held: one press, no skin in it (B9887)", () => {
+  for (const [nth, hand] of [[0, "right"], [1, "right"], [2, "right"], [0, "left"], [1, "left"]] as const) {
+    for (const fs of [0, 1, 2] as const) {
+      const miss = LEANED_MISS.has(`${nth + 1} ${hand} ${fs}`);
+      it(`boombox ${nth + 1} of 3 in the ${hand} hand, leaned, ${fs === 0 ? "as it lay" : fs === 1 ? "F once (to him)" : "F twice (to the men)"}: ${miss ? "AN OPEN MISS, Shift and T presses nothing, nothing heard, the door shut, no skin in it, nothing moved" : "Shift and T presses Eject once with no skin in it, the boombox where it was after"}`, () => {
+        const n = bought(nth);
+        if (hand === "left") {
+          tab(n);
+          n.step(10);
+        }
+        lookAtIt(n);
+        expect(take(n)).toBe(hand);
+        n.step(120);
+        for (let k = 0; k < fs; k++) {
+          n.key("turn", true);
+          n.step(4);
+          n.key("turn", false);
+          n.step(146);
+        }
+        expect(n.read.headMost, "leaned: the head from the seat, metres").toBeGreaterThan(0.3);
+        const was = thingNow(n, hand)!;
+        const by0: Vec3 = [...n.world.hands[otherOf(hand)].wrist.p] as Vec3;
+        let byMost = 0;
+        const press = tKey(n, true);
+        const e = seen(n, 300, (i) => {
+          press(i);
+          byMost = Math.max(byMost, dist(n.world.hands[otherOf(hand)].wrist.p, by0));
+        });
+        const now = thingNow(n, hand)!;
+        say(`MEASURED boombox ${nth + 1} of 3, ${hand} hand, leaned (the head ${(n.read.headMost * 1000).toFixed(0)} mm from the seat), F ${fs} time(s), Shift and T`, n, e);
+        console.log(`  the pressing hand's parts at the most: ${e.parts || "none"}; the carrying hand's: ${e.heldParts || "none"}; the boombox ended ${(dist(was.p, now.p) * 1000).toFixed(2)} mm from where it was; the pressing wrist went ${(byMost * 1000).toFixed(1)} mm at the most`);
+        expect(e.held).toBe(hand);
+        expect(e.uses).toEqual([]);
+        if (miss) {
+          expect(e.comings, "a fingertip onto a key").toBe(0);
+          expect(e.sounds).toEqual([]);
+          expect(n.world.shop?.tapeDoorOpen ?? false).toBe(false);
+          expect(e.otherAll, "the pressing hand, every point, any tick").toBe(0);
+          expect(byMost, "the pressing wrist moved, metres").toBeLessThan(0.0005);
+        } else {
+          expect(e.comings, "a fingertip onto a key").toBe(1);
+          expect([...e.keys]).toEqual(["eject"]);
+          expect(e.sounds).toEqual(["tape.buttons"]);
+          expect(n.world.shop?.tapeDoorOpen).toBe(true);
+        }
+        expect(e.otherSkin, "the pressing hand's skin in the boombox, points, any tick").toBe(0);
+        expect(e.heldSkin, "the carrying hand's skin in the boombox, points, any tick").toBe(0);
+        expect(dist(was.p, now.p), "the boombox from where it was, metres").toBeLessThan(0.0005);
+      }, 300_000);
+    }
+  }
+});
