@@ -61,8 +61,6 @@ interface Case {
   tieFirst?: boolean;
   /** An order of the game is put in his inbox this many ticks into his "take the keys". */
   cutAtAge?: number;
-  /** NOT MET, MEASURED Dec 16, 2026: the place is past his reach; the hold is at the ring only some ticks after the touch. Contact is asked from `touch + reachShort`. */
-  reachShort?: number;
 }
 interface Row { now: string; tick: number; age: number; hold: number[]; ring: number[]; world: number[]; far: number; flat: number; step: number; bone: number; part: string }
 interface Read {
@@ -234,10 +232,10 @@ const D = E * Math.SQRT1_2;
 const CASES: Case[] = [
   { name: "the key's own place" },
   { name: "mouse: his far right, at the line", place: [-E, 0] },
-  { name: "mouse: his far left, at the line", place: [E, 0], reachShort: 1 },
+  { name: "mouse: his far left, at the line", place: [E, 0] },
   { name: "mouse: toward the player, at the line", place: [0, E] },
   { name: "mouse: the player's left corner", place: [-D, D] },
-  { name: "mouse: the player's right corner", place: [D, D], reachShort: 4 },
+  { name: "mouse: the player's right corner", place: [D, D] },
   { name: "mouse: toward Sal, at the line", place: [0, -E] },
   // The lead's B9537: where the ring lay on the mouse night of seed 38139 (night_exit_builder's trace, t26922).
   { name: "mouse: the place of seed 38139", place: [-0.0075412, 0.0576006] },
@@ -258,8 +256,8 @@ describe.skipIf(!TIERS.every((t) => builtOnDisk(t)))("Sal takes the keys the pla
         expect(r.touch, T).toBe(r.grab - KEYS_TAKE.touchBeforeGrabTicks);
         // The let go is the release mark, or the action's last tick where the way is too long for the mark (./keys.ts `keysLetGoTick`).
         expect([r.release, Math.max(r.release, r.until)], T).toContain(r.letGo);
-        const carry = r.rows.filter((x) => x.tick >= r.touch + (c.reachShort ?? 0) && x.tick <= r.letGo);
-        expect(carry.length, T).toBe(r.letGo - r.touch - (c.reachShort ?? 0) + 1);
+        const carry = r.rows.filter((x) => x.tick >= r.touch && x.tick <= r.letGo);
+        expect(carry.length, T).toBe(r.letGo - r.touch + 1);
         for (const x of carry) expect(x.far, `${T} tick ${x.tick} (age ${x.age}): the hold ${mm(x.far)} mm from the ring's middle`).toBeLessThanOrEqual(STEPS.touchMostM);
         // No step of the hold over the table's most for a hand, on any tick the plan has him and the tick after it.
         stepsHeld(r, T);
