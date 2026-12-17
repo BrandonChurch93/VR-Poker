@@ -792,3 +792,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED red on Q39: faces.head.vince 10 of 47 rows (toothpick rows, film and rough; same test blob and public as O; an O control is queued).
 - Test braid on Q39, off the candidate: T1..T8 49645b1ac4d5 (B10257, B10263, B10270, B10253, B10273, B10278 asks and takeoff-night, the lead's B10266). Queued.
 - Not run on the line: build, pack, visitor, browser list, shaders. Nothing pushed but this note. A headset: UNKNOWN.
+
+### Dec 17, 7:53 AM MT — heartbeat (whole_game_joiner)
+- MEASURED on the braid tip T8 49645b1ac4d5 (tests only, off the candidate): tsc 0; stream 11/11; relay 1/1; rockets 7 files 45/45; drawnhead-asks 11 + 1 expected fail; takeoff-night 12/12; drawnhead 34/34; nomoney 32/32; take-off 5 files 1 red of 14 (takeoff-slide film 2.2 mm at age 61, kept red by its author).
+- MEASURED RED on the candidate Q39 b6b2cce8a178: tests/table.takeoff.test.ts 1 of 71 (a card on a touched flat thing: -119.9 mm), found by shop_builder; red on Q29, Q32, Q36, Q37 too, 71/71 on Q5. A search of the first-parent line Q5..Q29 is running.
+- MEASURED: faces.head.vince 10 red rows are the same rows on O 759601b5bdb0. PLAYED.md check exit 1 on Q39 and on O; on Q39 the 6 lines that differ are line numbers of acts.ts only.
+- g_19 and g_20 queued on Q39 (I stopped g_19 twice under 30 s to put the take-off search first). A headset: UNKNOWN.
