@@ -11,6 +11,7 @@ import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { places as roomPlaces, shell as roomShell } from "../../scenes/room/layout";
 import { bareSpotNear } from "../bare";
+import { offOutline, outlineOf, outlinesMeet } from "../felt-outline";
 import { READ_CARD_HOLDS, carriedAt, chainGripFor, facesOut, gripFor, isAimed, isBrought, isFlatCore, workedBy } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
@@ -140,6 +141,8 @@ interface Hand extends HandPose {
   turnOwed?: boolean;
   /** Last pointer motion while carrying cash in this hand; survives a save and replay. */
   cashMove?: number;
+  /** Screen point at the start of a stack pickup, including its reach, before 'carry'. */
+  stackPress?: [number, number];
 }
 interface State {
   tick: number;
@@ -666,14 +669,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return [dot(d, cam.right) / z / (tanHalf * aspect), dot(d, cam.up) / z / tanHalf];
   };
   /** Where the pointer meets the felt (kept on the table and on the player's reach). */
-  const aim = (): Vec3 => {
+  const aim = (planeY = feltY): Vec3 => {
     const d = ray();
-    const t = d[1] < -1e-6 ? (feltY - headAt[1]) / d[1] : 3;
+    const t = d[1] < -1e-6 ? (planeY - headAt[1]) / d[1] : 3;
     const p = add(headAt, scale(d, Math.min(t, 3)));
     const r = Math.hypot(p[0], p[2]);
     const max = c.seat.tableDiameterM / 2 - 0.03;
     const k = r > max ? max / r : 1;
-    return [p[0] * k, feltY, Math.min(p[2] * k, 0.56)];
+    return [p[0] * k, planeY, Math.min(p[2] * k, 0.56)];
   };
   /** The thing the pointer is on, nearest the eyes first. */
   const pointed = (world: Readonly<World>, side: HandSide): ThingShape | null => {
@@ -934,23 +937,37 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return out;
   };
-  /** Do the outlines of two flat boxes lying on the felt meet (half across and half deep each, turned as `q` turns them)? Outlines that only touch do not. */
-  const flatsMeet = (a: [number, number], ap: Vec3, aq: Quat, b: [number, number], bp: Vec3, bq: Quat): boolean => {
-    const way = (q: Quat): [number, number] => {
-      const x = rot(q, [1, 0, 0]);
-      const n = Math.hypot(x[0], x[2]) || 1;
-      return [x[0] / n, x[2] / n];
-    };
-    const ax = way(aq);
-    const bx = way(bq);
-    const dx = bp[0] - ap[0];
-    const dz = bp[2] - ap[2];
-    for (const [ux, uz] of [ax, [-ax[1], ax[0]], bx, [-bx[1], bx[0]]] as [number, number][]) {
-      const ra = a[0] * Math.abs(ux * ax[0] + uz * ax[1]) + a[1] * Math.abs(-ux * ax[1] + uz * ax[0]);
-      const rb = b[0] * Math.abs(ux * bx[0] + uz * bx[1]) + b[1] * Math.abs(-ux * bx[1] + uz * bx[0]);
-      if (Math.abs(dx * ux + dz * uz) >= ra + rb - 1e-9) return false;
+  /** An edge touching is not a second resting layer. */
+  const flatsMeet = (a: [number, number], ap: Vec3, aq: Quat, b: [number, number], bp: Vec3, bq: Quat): boolean =>
+    outlinesMeet(outlineOf(ap, aq, { flatHalf: a, radius: 0 }), outlineOf(bp, bq, { flatHalf: b, radius: 0 }), -1e-9);
+  /** Aiming beside a roll with a stack: the round grab targets can be
+   * clear while the long edge would still hit. Move the wrist goal, not
+   * the held stack, so the normal reach and speed limits still apply.
+   * Aiming directly over money still lifts the stack over it. */
+  const besideRoll = (world: Readonly<World>, side: HandSide, stack: ThingShape, at: Vec3, pose: HandPose): HandPose => {
+    const hand = world.hands[side];
+    if (!stack.flatHalf || hand.holds !== stack.id || hand.gripBlend !== 1) return pose;
+    const layout = port.layout(world);
+    if (pastHisLine(layout.lineRadius, at[0], at[2])) return pose;
+    const all = everything(world);
+    const rolls = all.filter(o => o.kind === "roll" && o.where === "table" && o.rollHalf && o.p[1] + o.halfHeight > at[1] - stack.halfHeight);
+    if (!rolls.length) return pose;
+    const turn = qMul(pose.q, qMul(qConj(hand.wrist.q), stack.q));
+    const band = outlineOf(at, turn, stack);
+    for (const roll of rolls) {
+      const distance = Math.hypot(at[0] - roll.p[0], at[2] - roll.p[2]);
+      if (distance < stack.radius + roll.radius) return pose;
+      const shift = offOutline(band, outlineOf(roll.p, roll.q, roll), HELD_CLEAR_M);
+      if (!shift) continue;
+      const to = add(at, shift);
+      if (pastHisLine(layout.lineRadius, to[0], to[2]) || Math.hypot(to[0], to[2]) + band.far > (layout.feltRadius ?? layout.tableRadius)) continue;
+      if (clearOfStanding(world, stack, to, to[1] - stack.halfHeight) !== to) continue;
+      const moved = outlineOf(to, turn, stack);
+      if (all.some(o => o.id !== stack.id && o.where === "table" && isCash(o) && o.p[1] + o.halfHeight > to[1] - stack.halfHeight &&
+        outlinesMeet(moved, outlineOf(o.p, o.q, o), 0))) continue;
+      return { ...pose, p: add(pose.p, shift) };
     }
-    return true;
+    return pose;
   };
   const wayOverMoney = (world: Readonly<World>, side: HandSide, h: Hand, goal: Vec3, q: Quat): Vec3 => {
     const cash = held(world, h);
@@ -1478,6 +1495,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const q = tidyQ(qMul(upright, qConj(relative)));
     return { p: tidy3(onArm(side, wristFor(q, local, mid))), q, ...closedFor(grip) };
   };
+  const CARRY_ABOVE_FELT_M = 0.03;
   const carryPlain = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
@@ -1506,7 +1524,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const met = meetPose(world, side, shape);
       if (met) return met;
     }
-    const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : 0.03 + h.lift + (turn === "up" ? 0.03 : 0));
+    const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : CARRY_ABOVE_FELT_M + h.lift + (turn === "up" ? 0.03 : 0));
     const asked = over ?? h.sendTo ?? aim();
     // (the pointer's own place, not the table's answer nor a place over the felt, is kept out of what stands)
     const a = !onFelt && over === null && h.sendTo == null ? clearOfStanding(world, shape, asked, y - shape.halfHeight) : asked;
@@ -1521,6 +1539,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // tipped over the place the pointer is on (the key, poses.ts USE): what it leans past falls there
     if (!onFelt && h.tip > 1e-6 && !shape.flat) return pourPose(side, c, shape, a, y + shape.halfHeight, h.tip);
     const pose = carryPose(side, c, shape, [a[0], y, a[2]], turn);
+    if (shape.kind === "stack" && !onFelt && !over && h.sendTo == null && turn === "down" && h.lift <= 1e-6)
+      return besideRoll(world, side, shape, [a[0], y, a[2]], pose);
     if (!onFelt || shape.kind !== "house_card" || turn !== "down") return pose;
     // THE HOUSE CARD IS LAID SQUARE TO HIS SEAT. The hand's turn is along the line from its shoulder to the place, and
     // the card lies as the hand is turned. MEASURED before this (tests/hands.house-card.test.ts): the right hand
@@ -2115,6 +2135,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.upWaiting = false;
     h.tookAt = [shape.p[0], shape.p[1], shape.p[2]];
     delete h.cashMove;
+    if (shape.kind === "stack") h.stackPress = [s.x, s.y];
+    else delete h.stackPress;
     h.mode = "reach";
     play(h, [
       ...(up ? [{ to: up, ticks: reachTicks(h.p, up.p) }] : []),
@@ -2979,7 +3001,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // bound's flag off the wrist went 0.7641 m from its shoulder; his roll, held 39.4 mm from where it had lain, was
     // answered 32 mm off.)
     if ((shape.kind === "house_card" || shape.kind === "roll") && h.tookAt && Math.hypot(lets[0] - h.tookAt[0], lets[2] - h.tookAt[2]) < OWN_PLACE_M) return null;
-    const free = port.freePlace(world, shape.id, [lets[0], lets[2]]);
+    // A stack dragged and then parked is aimed at its carry height, with the
+    // same running clearance as it gets over cash. Projecting all the way to
+    // the felt can select a different gap in the award. Leave the
+    // legacy ask alone for a click, a flick, lifted money and either reading of a bet.
+    let ask = lets;
+    if (shape.kind === "stack" && shape.owner === "You" && h.stackPress && h.mode === "carry" &&
+        h.turn === 0 && h.lift <= 1e-6 && h.sendTo == null && s.moved !== undefined &&
+        s.tick - s.moved >= ticks(FOLLOW_S) && Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) > 0.02) {
+      const hover = aim(feltY + shape.halfHeight + CARRY_ABOVE_FELT_M + OVER_MONEY_M);
+      const layout = port.layout(world);
+      if ([lets, aim(), hover].every(p => !pastHisLine(layout.lineRadius, p[0], p[2]) &&
+          Math.hypot(p[0], p[2]) < (layout.feltRadius ?? layout.tableRadius))) ask = hover;
+    }
+    const free = port.freePlace(world, shape.id, [ask[0], ask[2]]);
     askedNow = { id: shape.id, gave: free };
     if (!free || Math.hypot(free[0] - lets[0], free[1] - lets[2]) < 1e-4) return null;
     // The pose is read anew for the free place, as for a pointer that stood there (its height too: MEASURED with
@@ -3400,11 +3435,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const laidQ = qMul(downOnFelt.q, qMul(qConj(now.q), cash.q));
         const meets = (at: Vec3, o: ThingShape): boolean => flatsMeet(cash.flatHalf!, at, laidQ, o.flatHalf!, o.p, o.q);
         const levelWith = (at: Vec3, o: ThingShape): boolean => Math.abs(o.p[1] - at[1]) < cash.halfHeight + o.halfHeight - 5e-4 && meets(at, o);
-        if (own.some((o) => levelWith(rest, o))) {
+        // The table may have already found a clear place beside the asked
+        // one. Check the *hand's* descent there too. Otherwise it catches
+        // the adjacent layer and opens high, making a second trip in air.
+        const underHand: Vec3 = [mid[0], rest[1], mid[2]];
+        const carryBy = Math.hypot(rest[0] - mid[0], rest[2] - mid[2]);
+        const line = port.layout(world).lineRadius;
+        const blocked = (p: Vec3) => all.some((o) => o.id !== cash.id && o.kind === "stack" &&
+          o.where === "table" && o.flatHalf !== undefined && levelWith(p, o));
+        if (onMoney > 0 && carryBy > 1e-4 && carryBy <= Math.min(...cash.flatHalf!) &&
+            !pastHisLine(line, mid[0], mid[2]) && !pastHisLine(line, rest[0], rest[2]) &&
+            own.some((o) => levelWith(underHand, o)) && !blocked(rest)) {
+          const check = port.restOf(world, cash.id, rest, [0, 0, 0]);
+          if (check && dist(check, rest) < 1e-4 && !blocked(check)) shift = sub(rest, underHand);
+        } else if (own.some((o) => levelWith(rest, o))) {
           const top = own.filter((o) => meets(rest, o)).sort((x, y) => y.p[1] - x.p[1])[0]!;
           const far = Math.hypot(top.p[0] - rest[0], top.p[2] - rest[2]);
           const go = far - Math.min(...top.flatHalf!) + ON_ANOTHER_M;
-          const line = port.layout(world).lineRadius;
           if (go > 0 && go <= Math.min(...cash.flatHalf!)) {
             const by: Vec3 = [((top.p[0] - rest[0]) / far) * go, 0, ((top.p[2] - rest[2]) / far) * go];
             const there = add(mid, by);
@@ -3412,7 +3459,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
               ? port.restOf(world, cash.id, [there[0], Math.max(there[1], top.p[1] + top.halfHeight + cash.halfHeight + ON_ANOTHER_M), there[2]], [0, 0, 0])
               : null;
             if (again && Math.hypot(again[0] - there[0], again[2] - there[2]) < ON_ANOTHER_M && again[1] - low > ON_ANOTHER_M &&
-              !all.some((o) => o.id !== cash.id && o.kind === "stack" && o.where === "table" && o.flatHalf !== undefined && levelWith(again, o))) {
+              !blocked(again)) {
               shift = by;
               onMoney = again[1] - low;
             }

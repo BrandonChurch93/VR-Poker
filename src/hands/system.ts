@@ -7,6 +7,7 @@
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { eggDepth } from "./egg";
+import { outlineOf, outlinesMeet, type Outline } from "./felt-outline";
 import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
@@ -41,7 +42,8 @@ const CATCH_UP_SHORTER = 0.98;
 /** What the catch-up's step is held under its bar by, metres: the wrist is written in rounded numbers (math.ts, tidy). */
 const CATCH_UP_ROOM_M = 1e-6;
 
-type HandOffset = { d: Vec3; r: number; floorOnly?: true; below?: number };
+type StackClearance = { turn: Quat; shape: ThingShape; supports: readonly ThingShape[] };
+type HandOffset = { d: Vec3; r: number; floorOnly?: true; below?: number; stack?: StackClearance };
 
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
@@ -80,6 +82,17 @@ export const keepOut = (
             push = [0, depth, 0];
             pusher = undefined;
           }
+        }
+      }
+      // During a pinch the actual stack is between its pickup pose and the grip.
+      // The point used to choose a grip is not its centre. Recheck the support
+      // after each sideways correction, lifting the clay wrist and cash together.
+      if (o.stack) {
+        const depth = stackLift(c, o.stack);
+        if (depth > deepest) {
+          deepest = depth;
+          push = [0, depth, 0];
+          pusher = undefined;
         }
       }
       if (o.floorOnly) continue;
@@ -248,6 +261,7 @@ const handColliderOffsets = (
   heldShape: ThingShape | null,
   thingInHand: Pose | null,
   around = 0,
+  supports?: readonly ThingShape[],
 ): HandOffset[] => {
   const local = handPoints(side, { p: [0, 0, 0], q }, pinch, curl, around);
   const offsets: HandOffset[] = [
@@ -264,7 +278,9 @@ const handColliderOffsets = (
     // floor level and when carrying a box over the rail. Its narrow side is
     // still the clearance against people and walls (B9773).
     const held = { d: rot(q, thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) };
-    offsets.push(heldShape.kind === "boombox" ? { ...held, below: heldShape.halfHeight } : held);
+    if (supports?.length && heldShape.kind === "stack") {
+      offsets.push({ ...held, stack: { turn: qMul(q, thingInHand.q), shape: heldShape, supports } });
+    } else offsets.push(heldShape.kind === "boombox" ? { ...held, below: heldShape.halfHeight } : held);
     // Lift the wrist WITH the fan as the outside card nears the felt or rail. The table still owns
     // the separate route around a man's head. A small allowance covers rounding of the wrist pose.
     if (heldShape.floorCorners) {
@@ -365,23 +381,28 @@ const LEVEL_TURNED_BY = 0.5;
  * its place and 10 tests were red (a stack 3.09 mm from its aim, stacks lying into each other).
  */
 const LEVEL_LAID = { fromM: 0.002, overM: 0.026, besideM: 0.005 } as const;
-/** A thing's outline seen from above: its middle, its half sizes along its own two level lines, and those lines (a round thing: a square about its circle). */
-type Outline = { c: [number, number]; half: [number, number]; x: [number, number]; z: [number, number]; far: number };
-const outlineOf = (p: Vec3, q: Quat, shape: Pick<ThingShape, "radius" | "flatHalf">): Outline => {
-  const a = rot(q, [1, 0, 0]);
-  const n = Math.hypot(a[0], a[2]);
-  const x: [number, number] = shape.flatHalf && n > 1e-6 ? [a[0] / n, a[2] / n] : [1, 0];
-  const half: [number, number] = shape.flatHalf ? [shape.flatHalf[0], shape.flatHalf[1]] : [shape.radius, shape.radius];
-  return { c: [p[0], p[2]], half, x, z: [-x[1], x[0]], far: Math.hypot(half[0], half[1]) };
-};
-/** Whether two outlines lie over each other, or within `beside` of it (no line of either's parts them). */
-const outlinesMeet = (a: Outline, b: Outline, beside: number): boolean => {
-  const d: [number, number] = [b.c[0] - a.c[0], b.c[1] - a.c[1]];
-  for (const l of [a.x, a.z, b.x, b.z]) {
-    const span = (o: Outline) => o.half[0] * Math.abs(o.x[0] * l[0] + o.x[1] * l[1]) + o.half[1] * Math.abs(o.z[0] * l[0] + o.z[1] * l[1]);
-    if (Math.abs(d[0] * l[0] + d[1] * l[1]) > span(a) + span(b) + beside) return false;
+/** A stack is supported by its turned outline, including the ends of a
+ * sideways bill roll. A port without the roll dimensions supplies a disc. */
+const stackLift = (centre: Vec3, { turn, shape, supports }: StackClearance): number => {
+  let floor = centre[1] - shape.halfHeight;
+  let band: Outline | undefined;
+  for (const t of supports) {
+    const top = t.p[1] + t.halfHeight;
+    if (top <= floor) continue;
+    band ??= outlineOf(centre, turn, shape);
+    const dx = t.p[0] - centre[0], dz = t.p[2] - centre[2];
+    if (t.kind === "roll" && !t.rollHalf) {
+      const x = Math.max(0, Math.abs(dx * band.x[0] + dz * band.x[1]) - band.half[0]);
+      const z = Math.max(0, Math.abs(dx * band.z[0] + dz * band.z[1]) - band.half[1]);
+      if (x * x + z * z >= t.radius * t.radius) continue;
+    } else {
+      const half = t.flatHalf ?? t.rollHalf;
+      const reach = band.far + (half ? Math.hypot(half[0], half[1]) : Math.SQRT2 * t.radius);
+      if (dx * dx + dz * dz > reach * reach || !outlinesMeet(band, outlineOf(t.p, t.q, t), 0)) continue;
+    }
+    floor = top;
   }
-  return true;
+  return floor - (centre[1] - shape.halfHeight);
 };
 const PRESHAPE_FROM = 0.14;
 const PRESHAPE_FULL = 0.04;
@@ -793,6 +814,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // ---- the clay hand: solid, and catching up ----
     // (a thing on its way to the hand by the stroke in reverse is not yet in it: the hand is not kept out of the table by it)
     const coming = m.byStroke === true && tick + 1 - m.grabbedAt < STROKE_BACK.ticks;
+    const supports = heldShape?.kind === "stack"
+      ? port.all(world).filter(t => t.where === "table" && t.id !== heldShape.id && (t.kind === "stack" || t.kind === "roll"))
+      : undefined;
     const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
     // BY THE STROKE IN REVERSE THE FINGERS CLOSE AS THE THING COMES, AND THE HAND COMES UP EVENLY (the lead's B1366, 4).
     // MEASURED before this: the fingers closed at once on a stack that was not yet under them (the middle finger to
@@ -806,7 +830,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const share = clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks);
       const at = (u: number) => from.map((c, i) => tidy(lerp(c, to.curl[i], u))) as FiveFingers;
       const up = (curl: FiveFingers, held: boolean) =>
-        keepOut(m.real.p, handColliderOffsets(side, m.real.q, st.pinch, curl, held ? heldShape : null, to.thingInHand, m.around ?? 0), layout.feltY, layout.tableRadius, solids, rail).p[1] - m.real.p[1];
+        keepOut(m.real.p, handColliderOffsets(side, m.real.q, st.pinch, curl, held ? heldShape : null, to.thingInHand, m.around ?? 0, supports), layout.feltY, layout.tableRadius, solids, rail).p[1] - m.real.p[1];
       const most = up(to.curl, true) * share;
       let u = 1;
       if (share < 1 && up(at(1), false) > most + 1e-6) {
@@ -821,7 +845,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       }
       st.curl = at(u);
     }
-    const offsetsOf = (curl: FiveFingers) => handColliderOffsets(side, m.real.q, st.pinch, curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0);
+    const offsetsOf = (curl: FiveFingers) => handColliderOffsets(side, m.real.q, st.pinch, curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0, supports);
     let offsets = offsetsOf(st.curl);
     // toward the real hand, no faster than the catch-up speed once it has been held back
     const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;

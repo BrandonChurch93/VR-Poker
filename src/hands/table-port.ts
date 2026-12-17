@@ -225,9 +225,10 @@ const fanCorners = (count: number): readonly Vec3[] => {
   return points;
 };
 
-/** A box that is not flat and whose across and deep differ: its own half sizes, as the kind says them (port.ts, boxHalf). */
-const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
+/** Read the true dimensions of non-square things without changing how the hand grips them. */
+const nonFlatSizeOf = (t: Thing): Pick<ThingShape, "boxHalf" | "rollHalf"> => {
   const k = kindOf(t.kind);
+  if (t.kind === "roll") return { rollHalf: [k.size[0] / 2, k.size[2] / 2] };
   return !k.flat && k.shape === "box" && k.size[0] !== k.size[2] ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] } : {};
 };
 
@@ -292,7 +293,7 @@ const FURNITURE: readonly Upright[] = Object.freeze(
   ].map((one) => Object.freeze(one)),
 );
 export const realTablePort = (): TablePort => {
-  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), ...boxHalfOf(t), flat: isFlat(t), where: t.where, owner: t.owner });
+  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), ...nonFlatSizeOf(t), flat: isFlat(t), where: t.where, owner: t.owner });
   // One pose per glass. Its rest is not a second target while he sips.
   const seenShapeOf = (world: Readonly<World>, t: Thing): ThingShape => {
     const carried = t.kind === "glass" ? carriedGlassOf(world, t, world.tick) : null;
