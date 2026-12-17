@@ -154,6 +154,13 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
         const m = { wrist: 0, wristAt: 0, head: 0, headAt: 0, holdLeft: 0, ankle: 0, table: 0, tableAt: "", slice: 0, sliceAt: 0, stack: 0, ride: 0, rideAt: 0, atTouch: -1, atLetGo: -1, hips: 0, lastRide: -1 };
         let prev: { wrist: Vec3; head: Vec3; stack: Vec3 | null } | null = null;
         let stood: Vec3[] | null = null;
+        // THE MONEY, TICK BY TICK (the lead's B10211, Dec 17, 2026). The row runs 300 ticks past his take, and on the
+        // joined game the hand's ante falls inside them (MEASURED Q0 and Q5: Sal's own ante_paid read on tick 1135,
+        // his take 676 to 976): the piles at the row's END are no longer the fine's alone. So every change of the two
+        // piles is kept with the tick it was read on, and each game's `ante_paid` of the two seats with its tick.
+        const moves: { tick: number; you: number; sal: number }[] = [];
+        const antes: { tick: number; seat: string; stacks: number }[] = [];
+        let piles = { you: you(), sal: his() };
         const seat = { at: wp(root), forward: [0, 0, 1] as Vec3 };
         const rest = fineRoom(FINE_PIVOTS.holdRest, seat.at, seat.forward);
         let end = spentAt + 3000;
@@ -166,6 +173,10 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
             was = s.actionSince;
           }
           for (const h of world.things.happened) if (h.what === "activity" && (h.cue === "money.fine" || h.cue === "money.price")) heard.push(tick - 1);
+          if (n > 0) for (const e of world.game.happenings) if (e.kind === "ante_paid" && (e.seat === "You" || e.seat === "Sal")) antes.push({ tick, seat: e.seat, stacks: e.stacks });
+          const now = { you: you(), sal: his() };
+          if (now.you !== piles.you || now.sal !== piles.sal) moves.push({ tick, you: now.you - piles.you, sal: now.sal - piles.sal });
+          piles = now;
           if (!take && s.action === TAKE_ACTION) {
             const before = starts.length > 1 ? starts[starts.length - 2]!.action : "";
             take = { since: s.actionSince, until: s.actionUntil, ask: fineAskOf(s.args)!, before };
@@ -235,7 +246,8 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
             `the stack drawn ${mm(m.ride)} mm from his hold at the most while it rides (tick ${m.rideAt}), its longest step ${mm(m.stack)} mm; ` +
             `his wrist's longest step ${mm(m.wrist)} mm (tick ${m.wristAt}), his head's ${mm(m.head)} mm (tick ${m.headAt}); hold from its step's place ${mm(m.holdLeft)} mm; an ankle ${mm(m.ankle)} mm; ` +
             `into the table ${mm(m.table)} mm (${m.tableAt}); the head's slice from the drawn head ${mm(m.slice)} mm at the most (tick ${m.sliceAt}); out of the take his pelvis ${mm(m.hips)} mm from its seat; ` +
-            `the player ${had.you} stacks before and ${you()} after, Sal ${had.sal} and ${his()}.`,
+            `the player ${had.you} stacks before and ${you()} after, Sal ${had.sal} and ${his()}; ` +
+            `every change of the two piles (tick read, the player's, Sal's): ${JSON.stringify(moves.map((x) => [x.tick, x.you, x.sal]))}; the game's ante_paid of the two: ${JSON.stringify(antes.map((x) => [x.tick, x.seat, x.stacks]))}.`,
         );
         // One take, begun after what he was doing, played whole.
         expect(starts.filter((x) => x.action === TAKE_ACTION).length).toBe(1);
@@ -245,7 +257,20 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
         expect(taken!.tick).toBe(take!.since + st.touch * K);
         expect(heard).toEqual([taken!.tick]);
         expect(world.things.owed ?? []).toEqual([]);
-        expect([you(), his()]).toEqual([had.you - 1, had.sal + 1]);
+        // THE ORDER: the game's word, then his take begun, then his touch, and only after his take is over an ante.
+        expect(spentAt).toBeLessThan(take!.since);
+        expect(take!.since).toBeLessThan(taken!.tick);
+        expect(taken!.tick).toBeLessThan(take!.until);
+        for (const a of antes) expect(a.tick, `the ante of ${a.seat}, after his take is over`).toBeGreaterThanOrEqual(take!.until);
+        // THE MONEY AT THE EVENT: the first change of the two piles after the game's word is the fine's, read on the
+        // tick after his touch (the table's row holds the tick of the touch): one stack from the player's to his.
+        // No pile moved before it, and none moves again before an ante.
+        expect(moves[0]).toEqual({ tick: taken!.tick + 1, you: -1, sal: 1 });
+        // Every later change is an ante of the game's, read on that very tick, of that seat, by its stacks; and
+        // every such ante is a change. Nothing else touches the two piles to the row's end.
+        const paid = (who: string, tick?: number): number => antes.filter((a) => a.seat === who && (tick === undefined || a.tick === tick)).reduce((sum, a) => sum + a.stacks, 0);
+        expect(moves.slice(1).map((x) => [x.tick, 0 - x.you, 0 - x.sal])).toEqual([...new Set(antes.map((a) => a.tick))].map((tick) => [tick, paid("You", tick), paid("Sal", tick)]));
+        expect([you(), his()]).toEqual([had.you - 1 - paid("You"), had.sal + 1 - paid("Sal")]);
         expect(taken!.thing.owner).toBe("Sal");
         // His palm is there.
         expect(m.atTouch).toBeLessThanOrEqual(STEPS.touchMostM);
