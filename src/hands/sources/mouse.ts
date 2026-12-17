@@ -11,7 +11,7 @@ import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { places as roomPlaces, shell as roomShell } from "../../scenes/room/layout";
 import { bareSpotNear } from "../bare";
-import { offOutline, outlineOf, outlinesMeet } from "../felt-outline";
+import { offOutline, outlineOf, outlinesMeet, stackLift, supportsStack } from "../felt-outline";
 import { READ_CARD_HOLDS, carriedAt, chainGripFor, facesOut, gripFor, isAimed, isBrought, isFlatCore, workedBy } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
@@ -911,6 +911,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // stack carried over money stays in its seat. A thing with no low seat is read where it is in the hand.)
   const lowSeat = (side: HandSide, cash: ThingShape, now: { p: Vec3; q: Quat }): Vec3 =>
     (isFlatCore(cash) ? gripFor(side, cash).takeAt : undefined) ?? rot(qConj(now.q), sub(cash.p, now.p));
+  // A stack's grab circle misses the tips of the notes. Use the grip's turn,
+  // not the turn of a resting stack, when looking a tick ahead (B10726).
+  const cashOver = (cash: ThingShape, p: Vec3, turn: Quat, o: ThingShape, beside = 0): boolean =>
+    cash.kind === "stack" && cash.flatHalf
+      ? supportsStack(outlineOf(p, turn, cash), o, beside)
+      : Math.hypot(p[0] - o.p[0], p[2] - o.p[2]) < cash.radius + o.radius + beside;
   const overLyingMoney = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, q: Quat): Vec3 => {
     const cash = held(world, h);
     if (!cash || !isCash(cash)) return next;
@@ -919,26 +925,31 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const now = world.hands[side].wrist;
     const inHand = lowSeat(side, cash, now);
     const low = add(now.p, rot(now.q, inHand));
+    const local = world.hands.more[side].thingInHand?.q ?? qMul(qConj(now.q), cash.q);
+    const turn = qMul(q, local);
+    const before = qMul(now.q, local);
     let out = next;
     for (let pass = 0; pass < 3; pass++) {
       let changed = false;
       for (const o of lying) {
         const at = add(out, rot(q, inHand));
-        const reach = cash.radius + o.radius;
         const high = cash.halfHeight + o.halfHeight;
-        if (Math.hypot(cash.p[0] - o.p[0], cash.p[2] - o.p[2]) < reach && Math.abs(cash.p[1] - o.p[1]) < high) continue;
-        const flatNow = Math.hypot(low[0] - o.p[0], low[2] - o.p[2]);
         const need = o.p[1] + high + OVER_MONEY_M;
-        if (at[1] >= need - 1e-9 || Math.hypot(at[0] - o.p[0], at[2] - o.p[2]) >= reach) continue;
-        if (flatNow < reach && low[1] < o.p[1]) continue;
+        if (at[1] >= need - 1e-9 || !cashOver(cash, at, turn, o)) continue;
+        if (Math.abs(cash.p[1] - o.p[1]) < high && cashOver(cash, cash.p, cash.q, o)) continue;
+        const over = cashOver(cash, low, before, o);
+        if (over && low[1] < o.p[1]) continue;
         // (within half a millimetre of that height it is over: the wrist's place is kept to a rounded number)
-        if (flatNow < reach || low[1] >= need - 5e-4) out = [out[0], out[1] + (need - at[1]), out[2]];
-        else out = [h.p[0], h.p[1] + Math.min(need - low[1], OVER_MONEY_RISE_M), h.p[2]];
+        if (over || low[1] >= need - 5e-4) out = [out[0], out[1] + (need - at[1]), out[2]];
+        else out = [now.p[0], now.p[1] + Math.min(need - low[1], OVER_MONEY_RISE_M), now.p[2]];
         changed = true;
       }
       if (!changed) break;
     }
-    return out;
+    // The solid wrist, not the old aim below the pile, is the start of
+    // this step. Spend its length on the rise first, then the horizontal.
+    if (cash.kind !== "stack") return out;
+    return offStep(now.p, [out[0], Math.max(out[1], now.p[1] - 2.2 / hz), out[2]]);
   };
   /** An edge touching is not a second resting layer. */
   const flatsMeet = (a: [number, number], ap: Vec3, aq: Quat, b: [number, number], bp: Vec3, bq: Quat): boolean =>
@@ -979,19 +990,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const inHand = lowSeat(side, cash, now);
     const low = add(now.p, rot(now.q, inHand));
     const end = add(goal, rot(q, inHand));
+    const local = world.hands.more[side].thingInHand?.q ?? qMul(qConj(now.q), cash.q);
+    const before = qMul(now.q, local), turn = qMul(q, local);
     const dx = end[0] - low[0];
     const dz = end[2] - low[2];
     const long = dx * dx + dz * dz;
     let need = end[1];
     for (const o of everything(world)) {
       if (o.id === cash.id || o.where !== "table" || !isCash(o)) continue;
-      const reach = cash.radius + o.radius;
       const high = cash.halfHeight + o.halfHeight;
-      if (Math.hypot(cash.p[0] - o.p[0], cash.p[2] - o.p[2]) < reach && Math.abs(cash.p[1] - o.p[1]) < high) continue;
-      if (Math.hypot(low[0] - o.p[0], low[2] - o.p[2]) < reach && low[1] < o.p[1]) continue;
+      if (Math.abs(cash.p[1] - o.p[1]) < high && cashOver(cash, cash.p, cash.q, o)) continue;
+      if (low[1] < o.p[1] && cashOver(cash, low, before, o)) continue;
       const t = long > 1e-12 ? clamp(((o.p[0] - low[0]) * dx + (o.p[2] - low[2]) * dz) / long, 0, 1) : 0;
       // (the margin is for a way that goes by it: none where the hand is at its place, beside it)
-      if (Math.hypot(low[0] + dx * t - o.p[0], low[2] + dz * t - o.p[2]) >= reach + Math.min(OVER_MONEY_WAY_M, Math.sqrt(long))) continue;
+      const near: Vec3 = [low[0] + dx * t, low[1], low[2] + dz * t];
+      if (!cashOver(cash, near, turn, o, Math.min(OVER_MONEY_WAY_M, Math.sqrt(long))) &&
+          !cashOver(cash, end, turn, o)) continue;
       need = Math.max(need, o.p[1] + high + OVER_MONEY_M);
     }
     return need > end[1] ? [goal[0], goal[1] + (need - end[1]), goal[2]] : goal;
@@ -4232,6 +4246,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           back += wants - roomTo(side, goal, along) + 0.002;
           goal = add(edge, scale(along, -back));
         }
+        // Backing away from the edge replaces the earlier carry goal. The
+        // place where the hand actually waits may itself be over a pile.
+        if (sent.kind === "stack") goal = wayOverMoney(world, side, h, goal, to.q);
         wait = { id: sent.id, from: sent.p, at: goal, u, D };
       } else wait = { id: sent.id, from: sent.p, at: h.p, u: null, D: 0 };
     }
@@ -4340,7 +4357,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const v = stood ? Math.min(full, (room * hz) / (STROKE.ticks + 1)) : full;
         const needs = ((STROKE.ticks + 1) * v) / hz;
         if (needs <= room + 1e-9) {
-          h.stroke = { step: tidy3([(wait.u[0] * v) / hz, rise / STROKE.ticks, (wait.u[2] * v) / hz]), left: STROKE.ticks };
+          const stride = tidy3([(wait.u[0] * v) / hz, rise / STROKE.ticks, (wait.u[2] * v) / hz]);
+          if (sentAs?.kind === "stack" && sentLaid && takesPlace()) {
+            // The table uses the last four steps at release. Clear their
+            // supports BEFORE step one, never change speed mid-stroke.
+            const wrist = world.hands[side].wrist;
+            const supports = everything(world).filter(t => t.where === "table" && t.id !== sentAs.id && isCash(t));
+            const floor = { shape: sentAs, turn: qMul(wrist.q, world.hands.more[side].thingInHand?.q ?? qMul(qConj(wrist.q), sentAs.q)), supports };
+            const start = add(wrist.p, rot(wrist.q, sentLaid));
+            start[1] -= OVER_MONEY_M;
+            let up = 0;
+            for (let i = 0; i <= STROKE.ticks; ++i) up = Math.max(up, stackLift(add(start, scale(stride, i)), floor));
+            h.p = wrist.p;
+            if (up > 1e-6) {
+              h.p = tidy3(add(wrist.p, [0, Math.min(OVER_MONEY_RISE_M, up), 0]));
+              return;
+            }
+          }
+          h.stroke = { step: stride, left: STROKE.ticks };
           strokeOn(h);
           return;
         }

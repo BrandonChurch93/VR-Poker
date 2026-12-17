@@ -42,3 +42,32 @@ export const offOutline = (a: Outline, b: Outline, gap: number): Vec3 | null => 
   }
   return out;
 };
+
+/** Same horizontal test for planning a carry and keeping the solid wrist clear. */
+export const supportsStack = (band: Outline, t: ThingShape, beside = 0): boolean => {
+  const dx = t.p[0] - band.c[0], dz = t.p[2] - band.c[1];
+  if (t.kind === "roll" && !t.rollHalf) {
+    const x = Math.max(0, Math.abs(dx * band.x[0] + dz * band.x[1]) - band.half[0]);
+    const z = Math.max(0, Math.abs(dx * band.z[0] + dz * band.z[1]) - band.half[1]);
+    return x * x + z * z < (t.radius + beside) ** 2;
+  }
+  const half = t.flatHalf ?? t.rollHalf;
+  const reach = band.far + (half ? Math.hypot(half[0], half[1]) : Math.SQRT2 * t.radius) + Math.SQRT2 * beside;
+  return dx * dx + dz * dz <= reach * reach && outlinesMeet(band, outlineOf(t.p, t.q, t), beside);
+};
+
+/** A stack is supported by its turned outline, including the ends of a
+ * sideways bill roll. A port without the roll dimensions supplies a disc. */
+export type StackClearance = { turn: Quat; shape: ThingShape; supports: readonly ThingShape[] };
+export const stackLift = (centre: Vec3, { turn, shape, supports }: StackClearance): number => {
+  let floor = centre[1] - shape.halfHeight;
+  let band: Outline | undefined;
+  for (const t of supports) {
+    const top = t.p[1] + t.halfHeight;
+    if (top <= floor) continue;
+    band ??= outlineOf(centre, turn, shape);
+    if (!supportsStack(band, t)) continue;
+    floor = top;
+  }
+  return floor - (centre[1] - shape.halfHeight);
+};

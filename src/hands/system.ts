@@ -7,7 +7,7 @@
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { eggDepth } from "./egg";
-import { outlineOf, outlinesMeet, type Outline } from "./felt-outline";
+import { outlineOf, outlinesMeet, stackLift, type StackClearance } from "./felt-outline";
 import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
@@ -42,7 +42,6 @@ const CATCH_UP_SHORTER = 0.98;
 /** What the catch-up's step is held under its bar by, metres: the wrist is written in rounded numbers (math.ts, tidy). */
 const CATCH_UP_ROOM_M = 1e-6;
 
-type StackClearance = { turn: Quat; shape: ThingShape; supports: readonly ThingShape[] };
 type HandOffset = { d: Vec3; r: number; floorOnly?: true; below?: number; stack?: StackClearance };
 
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
@@ -381,29 +380,6 @@ const LEVEL_TURNED_BY = 0.5;
  * its place and 10 tests were red (a stack 3.09 mm from its aim, stacks lying into each other).
  */
 const LEVEL_LAID = { fromM: 0.002, overM: 0.026, besideM: 0.005 } as const;
-/** A stack is supported by its turned outline, including the ends of a
- * sideways bill roll. A port without the roll dimensions supplies a disc. */
-const stackLift = (centre: Vec3, { turn, shape, supports }: StackClearance): number => {
-  let floor = centre[1] - shape.halfHeight;
-  let band: Outline | undefined;
-  for (const t of supports) {
-    const top = t.p[1] + t.halfHeight;
-    if (top <= floor) continue;
-    band ??= outlineOf(centre, turn, shape);
-    const dx = t.p[0] - centre[0], dz = t.p[2] - centre[2];
-    if (t.kind === "roll" && !t.rollHalf) {
-      const x = Math.max(0, Math.abs(dx * band.x[0] + dz * band.x[1]) - band.half[0]);
-      const z = Math.max(0, Math.abs(dx * band.z[0] + dz * band.z[1]) - band.half[1]);
-      if (x * x + z * z >= t.radius * t.radius) continue;
-    } else {
-      const half = t.flatHalf ?? t.rollHalf;
-      const reach = band.far + (half ? Math.hypot(half[0], half[1]) : Math.SQRT2 * t.radius);
-      if (dx * dx + dz * dz > reach * reach || !outlinesMeet(band, outlineOf(t.p, t.q, t), 0)) continue;
-    }
-    floor = top;
-  }
-  return floor - (centre[1] - shape.halfHeight);
-};
 const PRESHAPE_FROM = 0.14;
 const PRESHAPE_FULL = 0.04;
 
