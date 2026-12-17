@@ -15,6 +15,10 @@ interface ShaderCheckResult {
   compiledCount: number;
   linkedCount: number;
   printSlots: number;
+  snap: Pick<Pictures, "lensTicks" | "prints">;
+  lensTicks: number[];
+  partTicks: number[];
+  late: string[];
   developed: Pictures["prints"];
   glErrors: string[];
   shaderErrors: string[];
@@ -121,23 +125,32 @@ const checkTier = async (tier: Tier): Promise<ShaderCheckResult> => {
 
     // The room alone does not exercise the print material. Use the same served camera, clock
     // and take as the picture tests. Rough draws the lens in parts; don't seek past those frames.
+    // Film renders the entire lens after the first eye sample. Check that it really did so
+    // before seeking to the developed photo: the intervening frames add no shader program.
     const finalTick = T0 + DEVELOP + config.clock.tickHz;
     await load(page, [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: T0, presses: [SNAP] }], finalTick + PER);
-    const frames = Array.from({ length: 6 }, (_, i) => frameOf(T0 + (i + 1) * PER));
+    const frames = Array.from({ length: tier === "rough" ? 6 : 1 }, (_, i) => frameOf(T0 + (i + 1) * PER));
     frames.push(frameOf(finalTick));
     const result = await page.evaluate(async (plan: number[]) => {
       /* eslint-disable @typescript-eslint/no-explicit-any */
       const w = window as any;
       const audit = w.__shaderAudit;
+      let snap: Pictures | undefined;
       for (const frame of plan) {
         await w.vrPoker.still("eyes", frame);
         audit.check("print frame " + frame);
+        if (!snap) snap = w.vrPokerShop.printPictures();
       }
+      if (!snap) throw new Error("No camera frame drawn");
       const pictures: Pictures = w.vrPokerShop.printPictures();
       return {
         compiledCount: audit.compiled() as number,
         linkedCount: audit.linked() as number,
         printSlots: audit.printSlots() as number,
+        snap: { lensTicks: snap.lensTicks, prints: snap.prints },
+        lensTicks: pictures.lensTicks,
+        partTicks: (pictures.parts ?? []).map((part) => part.tick),
+        late: pictures.late,
         developed: pictures.prints,
         glErrors: audit.check("developed") as string[],
         shaderErrors: [...audit.errors] as string[],
@@ -163,7 +176,7 @@ describe("room WebGL2 shader compile and link check (M178)", () => {
       const r = await checkTier(tier);
       console.log(
         `[room.shaders] tier=${r.tier} compiled=${r.compiledCount} linked=${r.linkedCount} shaderErrors=${r.shaderErrors.length} consoleShaderErrors=${r.consoleShaderErrors.length} wallRgb=[${r.wallSampleRgb.join(",")}]`,
-        `${PRESET} printSlots=${r.printSlots} glErrors=${r.glErrors.length} developed=${JSON.stringify(r.developed)}`,
+        `${PRESET} printSlots=${r.printSlots} glErrors=${r.glErrors.length} parts=[${r.partTicks.join(",")}] developed=${JSON.stringify(r.developed)}`,
       );
       expect(r.compiledCount).toBeGreaterThan(0);
       expect(r.linkedCount).toBeGreaterThan(0);
@@ -171,6 +184,16 @@ describe("room WebGL2 shader compile and link check (M178)", () => {
       expect(r.consoleShaderErrors).toEqual([]);
       expect(r.glErrors).toEqual([]);
       expect(r.printSlots).toBe(config.shop.printsKept);
+      expect(r.snap.lensTicks).toEqual([T0 + PER]);
+      expect(r.snap.prints).toHaveLength(1);
+      expect(r.snap.prints[0]?.share).toBeCloseTo(PER / DEVELOP, 9);
+      expect(r.lensTicks).toEqual(r.snap.lensTicks);
+      expect(r.late).toEqual([]);
+      expect(r.partTicks[0]).toBe(T0 + PER);
+      if (tier === "film") {
+        expect(r.snap.prints[0]?.picture).toBe(true);
+        expect(r.partTicks).toEqual([T0 + PER]);
+      }
       expect(r.developed).toMatchObject([{ picture: true, share: 1, drawn: 1 }]);
       // Back wall above phone must not be black (uncompiled wall shader drops it to [0..3, 0..1, 0])
       expect(Math.max(...r.wallSampleRgb)).toBeGreaterThan(30);
