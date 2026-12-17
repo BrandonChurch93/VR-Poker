@@ -43,6 +43,16 @@
 //     named, on every one of those ticks.
 // Printed beside, no bar: the hand's own steps and his deal's on the same ticks, the ticks before the call, and
 // how far the wrist stands from his deal alone on the last tick read.
+//
+// B9618, B9626 (the lead, Dec 16, 2026), ON THE LEAD'S 9700a804 (the dealer's priority, B9675, in the shop's
+// gate): MEASURED there, this night has NO such take-off any more: the shop names four (the lighter, the glass,
+// the beer bottle, the hairspray), each runs whole to age 227, and he begins no deal under any reach. The live
+// meeting is unreachable, so it is proved on the gate itself and the calls are kept apart as forced:
+//   THE SHOP'S GATE, LIVE (its own case, no man drawn): on the whole night the shop names a take-off and he
+//     begins no deal under a reach before the touch. Red wherever the meeting comes back.
+//   THE CALLS, FORCED: where the night has no live meeting they are played on the first take-off the shop
+//     names, by this file's hand, and are printed FORCED. A forced call is not a live player's failure; no age
+//     of a call, no bar and no row is moved. "His deal alone" then reads as HIS ACTION ALONE (call 0).
 import { describe, expect, it, vi } from "vitest";
 import * as THREE from "three";
 import { startNight } from "../src/capture/worldtake";
@@ -116,29 +126,54 @@ interface Met {
   p: number[];
   dealAge: number;
   was: string;
+  /** True: he begins a deal under this take-off's reach in the live night. False: the calls on it are forced. */
+  live: boolean;
+}
+interface Scan {
+  /** The first take-off of the night through whose reach (before the touch) he begins a deal, or null. */
+  live: Met | null;
+  /** The first take-off the shop names in the night, or null. */
+  first: Met | null;
+  /** Each take-off the shop names until `live`: since, thing, kind, his action when named, the last age named. */
+  named: string[];
 }
 
-/** The first take-off of the night through whose reach (before the touch) he begins a deal. No man is drawn. */
-const findMet = (): Met | null => {
+/** The night's take-offs as the shop names them, read to the first live meeting or the night's end. No man is drawn. */
+const scan = (): Scan => {
   const n = nightOf();
+  const named: string[] = [];
+  let first: Met | null = null;
   let open: Met | null = null;
+  let lastAge = 0;
+  const close = (): void => {
+    if (open) named.push(`${open.since} ${open.thing} (${open.kind}) "${open.was}" to age ${lastAge}`);
+    open = null;
+  };
   while (n.more()) {
     n.step();
     const field = n.w.shop.takeOff;
     if (!field) {
-      open = null;
+      close();
       continue;
     }
     const sal = n.w.men.Sal!;
     if (!open || open.since !== field.since || open.thing !== field.thing) {
+      close();
       const thing = n.w.things.list.find((t) => t.id === field.thing)!;
-      open = { since: field.since, thing: field.thing, kind: thing.kind, side: thing.p[0] < 0 ? "R" : "L", p: [...thing.p], dealAge: -1, was: sal.action };
+      open = { since: field.since, thing: field.thing, kind: thing.kind, side: thing.p[0] < 0 ? "R" : "L", p: [...thing.p], dealAge: -1, was: sal.action, live: false };
+      first ??= open;
     }
     const age = n.w.tick - field.since;
+    lastAge = age;
     if (age >= TAKE_OFF_TICKS.touch) continue;
-    if (sal.action === "deal" && open.was !== "deal") return { ...open, dealAge: age };
+    if (sal.action === "deal" && open.was !== "deal") {
+      const live = { ...open, dealAge: age, live: true };
+      close();
+      return { live, first, named };
+    }
   }
-  return null;
+  close();
+  return { live: null, first, named };
 };
 
 interface Read {
@@ -217,6 +252,8 @@ const playCall = (met: Met, call: number, men: Record<Tier, BuiltSal>): Night =>
 };
 
 interface All {
+  scan: Scan;
+  /** The live meeting where the night has one; else the first take-off named, its calls forced. */
   met: Met | null;
   nights: Map<number, Night>;
 }
@@ -224,9 +261,10 @@ let all: Promise<All> | null = null;
 const played = (): Promise<All> =>
   (all ??= (async () => {
     await readTheList();
-    const met = findMet();
+    const seen = scan();
+    const met = seen.live ?? seen.first;
     const nights = new Map<number, Night>();
-    if (!met) return { met, nights };
+    if (!met) return { scan: seen, met, nights };
     const men = {} as Record<Tier, BuiltSal>;
     for (const tier of TIERS) {
       men[tier] = await joinFromDisk(tier);
@@ -235,7 +273,7 @@ const played = (): Promise<All> =>
     }
     for (const call of [0, ...CALLS]) nights.set(call, playCall(met, call, men));
     for (const tier of TIERS) men[tier].dispose();
-    return { met, nights };
+    return { scan: seen, met, nights };
   })());
 
 /** The largest of `xs` over ages `from` to `to`, and its age. */
@@ -255,19 +293,28 @@ const over = (xs: number[], from: number, to: number, bar: number): string => {
   return out.length ? out.join(", ") : "none";
 };
 
-describe.each(TIERS)("%s: a take-off called off before the touch where he begins a deal (B9675, B9677)", (tier) => {
-  it("the night has such a take-off", async () => {
+describe("the shop's gate, live: no take-off stands named before its touch where he begins a deal (B9618, B9626)", () => {
+  it("on the whole night the shop names a take-off and he begins no deal under a reach", async () => {
+    const { scan: seen } = await played();
+    console.log(`B9626 THE GATE, LIVE: named ${seen.named.length}: ${seen.named.join("; ") || "none"}. A deal begun under a reach before the touch: ${seen.live ? `${seen.live.thing} named on tick ${seen.live.since}, the deal from age ${seen.live.dealAge}` : "none"}`);
+    expect(seen.named.length, "take-offs the shop names in the night").toBeGreaterThan(0);
+    expect(seen.live, "a take-off through whose reach he begins a deal").toBeNull();
+  });
+});
+
+describe.each(TIERS)("%s: a take-off called off before the touch where he begins a deal (B9675, B9677); FORCED where the night has no such meeting", (tier) => {
+  it("the night has a take-off to call off", async () => {
     const { met, nights } = await played();
-    expect(met, "a take-off the shop names through whose reach he begins a deal").not.toBeNull();
+    expect(met, "a take-off the shop names in the night").not.toBeNull();
     const alone = nights.get(0)!;
     console.log(
-      `B9675 ${tier}: ${met!.thing} (${met!.kind}) named on tick ${met!.since}, hand_${met!.side}, his action "${met!.was}", the deal from age ${met!.dealAge}. HIS DEAL ALONE (never drawn named), ages 1 to ${alone.last}: wrist ${mm(most(alone.reads[tier].wrist, 1, alone.last).m)} mm into age ${most(alone.reads[tier].wrist, 1, alone.last).age}, over 60: ${over(alone.reads[tier].wrist, 1, alone.last, WRIST_STEP_M)}; fingertip ${mm(most(alone.reads[tier].tip, 1, alone.last).m)} mm into age ${most(alone.reads[tier].tip, 1, alone.last).age}, over 20: ${over(alone.reads[tier].tip, 1, alone.last, TIP_STEP_M)}; his action by age: ${alone.acts.join(", ")}`,
+      `B9675 ${tier} ${met!.live ? "LIVE" : "FORCED (no live meeting; the first take-off named)"}: ${met!.thing} (${met!.kind}) named on tick ${met!.since}, hand_${met!.side}, his action "${met!.was}", the deal from age ${met!.live ? met!.dealAge : "none"}. HIS DEAL ALONE (never drawn named), ages 1 to ${alone.last}: wrist ${mm(most(alone.reads[tier].wrist, 1, alone.last).m)} mm into age ${most(alone.reads[tier].wrist, 1, alone.last).age}, over 60: ${over(alone.reads[tier].wrist, 1, alone.last, WRIST_STEP_M)}; fingertip ${mm(most(alone.reads[tier].tip, 1, alone.last).m)} mm into age ${most(alone.reads[tier].tip, 1, alone.last).age}, over 20: ${over(alone.reads[tier].tip, 1, alone.last, TIP_STEP_M)}; his action by age: ${alone.acts.join(", ")}`,
     );
   });
 
   it.each(CALLS)("called off from age %i: what it adds to his deal at the wrist and the fingertips, and the old prop remains", async (call) => {
     const { met, nights } = await played();
-    if (!met) throw new Error("no take-off of this night meets a deal before its touch");
+    if (!met) throw new Error("the shop names no take-off in this night");
     const night = nights.get(call)!, alone = nights.get(0)!;
     const r = night.reads[tier], a = alone.reads[tier];
     const to = night.last;
@@ -286,7 +333,7 @@ describe.each(TIERS)("%s: a take-off called off before the touch where he begins
     let lastOff = -1;
     for (let age = call; age <= to; age++) if (offAt(age) > PROP_M) lastOff = age;
     console.log(
-      `B9675 ${tier} called off from age ${call}, read to age ${to}: ADDED TO HIS DEAL from the call: wrist ${mm(aw.m)} mm into age ${aw.age}, over 60: ${over(addWrist, call, to, WRIST_STEP_M)}; fingertip ${mm(at.m)} mm into age ${at.age}, over 20: ${over(addTip, call, to, TIP_STEP_M)}; the wrist stands ${mm(offAt(call))} mm from his deal alone on the call, ${mm(offAt(to))} mm on age ${to}, the last age over 1 mm from it ${lastOff < 0 ? "none" : lastOff}. THE HAND ITSELF, no bar here: wrist ${mm(wrist.m)} mm into age ${wrist.age} (his deal alone on the same ticks ${mm(wristAlone.m)} into ${wristAlone.age}), over 60: ${over(r.wrist, call, to, WRIST_STEP_M)} (alone: ${over(a.wrist, call, to, WRIST_STEP_M)}); fingertip ${mm(tip.m)} mm into age ${tip.age} (alone ${mm(tipAlone.m)} into ${tipAlone.age}), over 20: ${over(r.tip, call, to, TIP_STEP_M)} (alone: ${over(a.tip, call, to, TIP_STEP_M)}). BEFORE THE CALL, no bar: wrist ${mm(wristBefore.m)} into ${wristBefore.age}, fingertip ${mm(tipBefore.m)} into ${tipBefore.age}. THE PROP: ${night.prop.where.join("/")}, moved ${mm(night.prop.moved)} mm, named again on ages ${night.prop.named.length ? night.prop.named.join(",") : "none"}; his action by age: ${night.acts.join(", ")}`,
+      `B9675 ${tier} ${met.live ? "LIVE" : "FORCED"} called off from age ${call}, read to age ${to}: ADDED TO HIS DEAL from the call: wrist ${mm(aw.m)} mm into age ${aw.age}, over 60: ${over(addWrist, call, to, WRIST_STEP_M)}; fingertip ${mm(at.m)} mm into age ${at.age}, over 20: ${over(addTip, call, to, TIP_STEP_M)}; the wrist stands ${mm(offAt(call))} mm from his deal alone on the call, ${mm(offAt(to))} mm on age ${to}, the last age over 1 mm from it ${lastOff < 0 ? "none" : lastOff}. THE HAND ITSELF, no bar here: wrist ${mm(wrist.m)} mm into age ${wrist.age} (his deal alone on the same ticks ${mm(wristAlone.m)} into ${wristAlone.age}), over 60: ${over(r.wrist, call, to, WRIST_STEP_M)} (alone: ${over(a.wrist, call, to, WRIST_STEP_M)}); fingertip ${mm(tip.m)} mm into age ${tip.age} (alone ${mm(tipAlone.m)} into ${tipAlone.age}), over 20: ${over(r.tip, call, to, TIP_STEP_M)} (alone: ${over(a.tip, call, to, TIP_STEP_M)}). BEFORE THE CALL, no bar: wrist ${mm(wristBefore.m)} into ${wristBefore.age}, fingertip ${mm(tipBefore.m)} into ${tipBefore.age}. THE PROP: ${night.prop.where.join("/")}, moved ${mm(night.prop.moved)} mm, named again on ages ${night.prop.named.length ? night.prop.named.join(",") : "none"}; his action by age: ${night.acts.join(", ")}`,
     );
     const fails: string[] = [];
     if (aw.m > WRIST_STEP_M) fails.push(`row 1: added at the wrist ${mm(aw.m)} mm into age ${aw.age} (bar ${mm(WRIST_STEP_M)}); over: ${over(addWrist, call, to, WRIST_STEP_M)}`);
