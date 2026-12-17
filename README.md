@@ -32,9 +32,9 @@ The moves, by your two hands:
 | Look | Pick up your five cards. They come up as a fan. |
 | Check | Knock on the table. |
 | Bet, call or raise | Push stacks past the line. To call, match what you owe. Short? Add more. To raise, add one more bet before the call settles. |
-| Fold | Toss your cards past the line, or lay them face down there. |
+| Fold | During betting, put all five cards face down across the line. Cards thrown at a man come back. |
 | Draw | Slide the cards you do not want, face down, toward Sal. To keep all five, knock. |
-| Show | Lay your cards face up, or turn the fan to the men. |
+| Show | On your turn, lay your cards face up or turn the fan to the men. Too early? Turn them back toward you and show again. |
 
 At a desktop, the mouse hands:
 
@@ -74,9 +74,13 @@ At a desktop, the mouse hands:
 1. **Ante.** Hold the mouse button on a stack, carry it past the stitched line and let go. If the lower edge of the table is out of view, drag on empty space to look down.
 2. **Look.** Hold your five cards and press `F` once to see the fan. Press `Tab` or `Q`, then release the mouse button to keep the fan in one hand and use the other.
 3. **Bet.** If you owe nothing, knock with `Space` to check or push a bet past the line. A bet is one $10 stack before the draw and two after.
-4. **Call or raise.** Against an opening bet after the draw, carry two stacks past the line to call. If you put down just one, it stays there. Add the second. To raise instead, put four across in all, before the call settles. The game counts the stacks after 1.2 seconds at rest. Instead of dragging, use `A` to call or `B` to raise. Releasing your whole fan past the line during betting folds.
+4. **Call or raise.** Against an opening bet after the draw, carry two stacks past the line to call. If you put down just one, it stays there. Add the second. To raise instead, put four across in all, before the call settles. The game counts the stacks after 1.2 seconds at rest. Instead of dragging, use `A` to call or `B` to raise. To fold, lay all five cards face down on the felt past the line, or press `X`. Throwing them at someone brings them back.
 5. **Draw.** With the free hand, drag up to three unwanted cards out of the fan, one at a time, past the line toward Sal. Knock to keep all five. Switch back to the fan, press and release over your side of the felt to put it down.
-6. **Show.** Pick up the fan and press `F` twice to face the men. To leave, press `W`, then `H`, then hold `L` for a second.
+6. **Show.** Wait for your turn at showdown. Press `S`, or pick up the fan and press `F` twice to face the men. If you turned it too early, face the cards toward yourself again before showing. Holding the original pose does not count as another try.
+
+To read your hand, bring up the watch with `W` and open Help with `H` before taking the fan in your right hand. Turn the cards toward you. The name of your hand appears below them. Lower the watch with `W` to free your left hand for a check.
+
+To reset your seat, hold `R` with Help open. To leave, hold `L` instead. Either action takes one second; let go early to cancel. Wait for the farewell and the light to fade, then choose **Sit down** to play another night.
 
 Switching browser tabs is different from pressing the game's `Tab` key. If you return still holding something, press and hold again to move it. Release slowly on your own side of the felt to set it down.
 
@@ -127,8 +131,10 @@ npm run still -- --preset night.first --view room.v1 --tier film --format 1920x1
 npm run seq   -- --preset hand.whole --every 6 --tier preview --sheet
 npm run clip  -- --preset hand.whole --seconds 8 --tier preview --format preview
 npm run mix   -- --take out/work/takes/hand.whole.s1987.take.json
-node tools/wholehand.mjs              # the take of Preview 01: one whole hand with banter and five gags of the shop
-node tools/previewcheck.mjs --file F   # the preview by kit/09's words: frames, H.264 with AAC, captions, the mix of its take, the gags; a phone is NOT MEASURED
+T=out/work/takes/preview01.wholehand.take.json
+node tools/phase7take.mjs --seed 1987 --out "$T"   # actual hand inputs, three gags, shipped sound
+npm run clip -- --take "$T" --view eyes --tier preview --format preview --captions --shipped --name preview01.wholehand
+node tools/previewcheck.mjs --file out/work/clips/preview01.wholehand.mp4 --take-record "$T.record.json"
 npm run compare -- --frame FRAME.png --key V1
 npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
@@ -178,11 +184,15 @@ Besides the kit's nine, the page reads `mode` (`?mode=capture`, also `live` and 
 ## Credits
 
 - Music: the radio plays four finished recordings and Donnie's tape a fifth, all by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. The five lines are in `CREDITS.md` and on the game's Credits page.
-- Voices: Sal, Vince and Donnie are made-up men. Their voices and the game's sounds were made with ElevenLabs; the ledger of credits is `audio/LEDGER.csv`.
+- Voices: Sal, Vince and Donnie are fictional. Their recorded lines use ElevenLabs v4. The shipped sounds are listed in `public/audio/manifest.json`; `audio/LEDGER.csv` counts calls, including unsuccessful takes. Some reactions are silent.
 - Models, textures, fonts and code that ship with the game, each with its licence and address: `ASSETS.md`.
 - Built on three.js and Meta's Immersive Web SDK (`@iwsdk/core`); the headset emulator of the tests is Meta's Immersive Web Emulation Runtime (`iwer`). Versions: `package.json`.
 
 ## What is MEASURED and what is UNKNOWN
+
+MEASURED Dec 16 on the gameplay branch. Build L (`f610d3857`) passed 14 hosting checks on its own page: 127 files, 146.37 MB total, 6.98 MB to the first view. At `77c7e3e69` the seated browser checks and both room shader checks passed; 23 of 1,838 registered parts remained stand-ins, all sound. They are the cassette loading sound and 22 wordless reactions, not missing poker commands. The physical headset experience is UNKNOWN.
+
+The notes that follow describe individual runs on earlier commits, including failures. They are not a list of defects in the current build.
 
 MEASURED on the gameplay branch at `dce74c8b3`, Dec 16: the core grip check passed all 17 grips across 3,887 simulated ticks. This includes the five-card fan, individual cards, lamp chain, house card and cigar cutter. The older grip failures below describe earlier commits. This check uses scripted hands, not headset hardware, and does not test the three opponents' arms.
 
@@ -213,7 +223,7 @@ MEASURED on the joined top 08d54891 (this branch's merge of it, 73a18e351, and t
 - `npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989`: exit 1. Seeds 1987 and 1988 pass; in 1989 a caption lies over the player's cards for 59 ticks from tick 7,325. STATED by the lead: mended on his branch after this run.
 - `node tools/controls.mjs`: exit 0, 0 page errors, a build of ee91b2026, seed 1987, 11 doings by real pointer and keys while the game waits on the ante: `tools/lib/gate-runs/ee91b2026/controls/`. The hand took the player's glass (it rose 0.379 m), turned it over (the table said spill, 62 ticks) and took the ranking card; a press on the peanut bowl, the bottle, a die, the lighter, Vince's glass and Sal's roll took nothing (the mouse hand is not sent past the arm's length: `src/hands/sources/mouse.ts`); W and H opened the help, the second H did not close it; a drag turned the head. After none of the 11 did the game hear anything of the player: the only happenings were the men's lines and nudges.
 - `node tools/lib/men-read.mjs`: exit 0. The page names all three men, each drawn from his built files; with one man's file refused in the browser (`--block vince-body`, `--block donnie-head`: exit 0 each) it says that man fell back to the stand-in and why.
-- What is still a stand-in, as the page itself now says (`vrPoker.info().standInStatus`): 357 of the register's 1,838 rows (Sal 88, Vince 88, Donnie 74, the hands 6, the sound 101). The game is not whole: Phase 7's "no stand-in path left" is not reached.
+- At that commit, `vrPoker.info().standInStatus` reported 357 of 1,838 rows as stand-ins (Sal 88, Vince 88, Donnie 74, the hands 6, the sound 101).
 - `npx vitest run --project unit tests/shop.by-hands.test.ts`: exit 0, 88 passed and 4 expected failures (a hand on Sal's cigar, Vince's toothpick, Donnie's chain and Vince's jacket are not heard).
 - Everything else below was last run on 68f01c26 and not again on 08d54891.
 

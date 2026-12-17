@@ -32,7 +32,7 @@ Brandon may swap any piece for a file he supplies (`music.swap`).
 
 ## Voices
 
-Three voices designed by Brandon in his own ElevenLabs account on Dec 1, 2026 from the planner's prompts, and approved by him on Eleven v4 the same day. Names and ids: `elevenlabs.voices`. No voice line has been made yet.
+Brandon designed and approved the three fictional voices on Dec 1, 2026. All voice calls recorded in `audio/LEDGER.csv` used Eleven v4 (`eleven_v4`). The retained edits are under `audio/voice/cuts/`.
 
 ## Words and lists written at planning
 
@@ -54,11 +54,16 @@ Filled in at Phase 0, one row per tool that makes a picture, a sound, a voice or
 
 ## Generated sounds and voices
 
-One row per kept file, added when it is kept. The full record is in `audio/records/`.
+Use the shipped manifest, not the number of API calls, to count playable sounds. One request can yield multiple edits, and a paid take can be rejected.
 
-| Id | File | Tool and model | Credits | Date | Listening |
-| --- | --- | --- | --- | --- | --- |
-| none yet | | | | | |
+| Record | What it contains |
+| --- | --- |
+| [Shipped audio](public/audio/manifest.json) | Item IDs, lengths and encoded files for the Opus and MP3 playback paths |
+| [Voice edits](audio/voice/cuts/) and [sound edits](audio/sfx/cuts/) | Retained files before browser encoding |
+| [Production notes](audio/records/) | Per-item evidence, alignment, listening notes and missing takes |
+| [Credit ledger](audio/LEDGER.csv) | Date, item, tool model, charge and running total for each request |
+
+MEASURED Dec 16: 501 voice entries (`eleven_v4`, 16,909 credits) and 341 effects entries (`eleven_text_to_sound_v3`, 8,498 credits). The cumulative 25,407 credits exceed the authorized 25,000 by 407. No additional spending is authorized.
 
 ## Third-party files
 

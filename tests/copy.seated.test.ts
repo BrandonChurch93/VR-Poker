@@ -17,8 +17,8 @@ import { LINE } from "../src/talk/data";
 
 const BEFORE = {
   gameNote: "VR Poker: Phase 2. The whole game on plain stand-in shapes.",
-  // Updated for prompt-bound desktop keys and the optional reveal before the gather.
-  keys: "Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+  // B9239: X folds on a betting turn only. hands.shortcuts.test.ts checks the move and its limits.
+  keys: "Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
   noSession: "The headset session did not start; the game plays on the page.",
   autopilot: "A made-up player is playing.",
   stub: "mode=film is not built yet (it comes in a later phase). Showing the game instead.",

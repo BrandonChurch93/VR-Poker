@@ -155,6 +155,7 @@ describe("the lettering", () => {
     const card = helpCard({ capPx: 30 });
     expect(copy.world.help.setSeat).toBe("Set my seat again");
     expect(copy.world.help.leave).toBe("Leave the table");
+    expect(copy.world.help.lines).toContain("Fold: lay past line");
     expect(Object.keys(card.spots).sort()).toEqual(["leave", "setSeat"]);
     for (const spot of Object.values(card.spots)) {
       expect(spot.x0).toBeGreaterThan(0);
