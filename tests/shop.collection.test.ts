@@ -188,3 +188,64 @@ describe("the thing slides only with his hand at it: three nights where it does 
     }, 120_000);
   }
 });
+
+// A THING LET GO ON THE FELT COASTS TO ITS PLACE (the lead's B9798 a, B9799 and B9810, Dec 16, 2026: "A released
+// prop already on the felt can coast to the same landing; do not move the landing, drop an order, or
+// double-charge"; "the safe unheld post-release controls"). The table's way of a served thing is a carry to its
+// come-down (the way's downTick: there his hand lets it go) and a push from there to its place. A step of the
+// game's with no date that takes his body AFTER the come-down holds nothing: the thing is on the felt, it slows to
+// the place that way was given before the cut, and it is the player's on the slide's own tick. These rows hold that
+// as shipped (no line of the shop, the table or the men is changed for them): they are the control beside the three
+// rows above, which stay as they are (RED: every tick of the slide not his is a fault there, the carry's and the
+// coast's alike), and beside what the men's side does for a carry that is cut (sal_scene_second, B9809).
+const PUSH_TICKS = secondsToTicks(config.table.serve.pushSeconds, config);
+/** What is wrong with a slide whose only ticks without his hand are its coast; none on a night that holds. */
+const coastFaultsOf = (s: Stages): string[] => {
+  const out: string[] = [];
+  if (s.release < 0 || !s.restPlanned) out.push("no way of the thing was seen");
+  if (s.carryNotHis.length > 0) out.push(`the thing is carried with his hand not at it on ${s.carryNotHis.length} ticks, ${s.carryNotHis[0]} to ${s.carryNotHis[s.carryNotHis.length - 1]}, before its come-down on ${s.release}`);
+  if (s.coastNotHis.length > PUSH_TICKS) out.push(`${s.coastNotHis.length} ticks of coast, over the push's ${PUSH_TICKS}`);
+  if (s.coastOff.length > 0) out.push(`the thing is off the felt, in a hand or gone on ${s.coastOff.join(",")} of its coast`);
+  for (let n = 0; n < s.coastSteps.length; n++) {
+    const d = s.coastSteps[n]!;
+    // It only slows: no tick of the coast is longer than the one before (the push stops like paper on felt), and none stands before the last.
+    if (!(d > 0) || (n > 0 && d > s.coastSteps[n - 1]! + 1e-12)) out.push(`the coast's tick ${s.coastNotHis[n]} moves it ${(d * 1000).toFixed(2)} mm after ${n > 0 ? (s.coastSteps[n - 1]! * 1000).toFixed(2) : "none"}`);
+  }
+  if (s.bought - s.slide !== SLIDE_TICKS) out.push(`the slide ${s.bought - s.slide} ticks, not ${SLIDE_TICKS}`);
+  if (!s.restAt || !s.restPlanned || Math.hypot(s.restAt[0] - s.restPlanned[0], s.restAt[1] - s.restPlanned[1]) > 1e-9 || s.restWhere !== "table") out.push(`it lies at ${s.restAt ? s.restAt.map((v) => (v * 1000).toFixed(2)).join(",") : "nowhere"} (${s.restWhere}), not at the ${s.restPlanned ? s.restPlanned.map((v) => (v * 1000).toFixed(2)).join(",") : "?"} its way was given`);
+  if (s.spent.length !== 1 || s.debits !== 1) out.push(`the price spent ${s.spent.length} times, ${s.debits} debits to that tick`);
+  if (s.bought - s.pressed > SERVED_BY_TICKS) out.push(`his ${s.bought - s.pressed} ticks after the press, over ${SERVED_BY_TICKS}`);
+  return out;
+};
+
+describe("a thing let go on the felt coasts to its place with his hand gone: the safe unheld controls (B9798 a, B9810)", () => {
+  it("seed 18, the lighter pressed on tick 1830: his body goes to a fold after the come-down; the thing coasts on the felt, slowing, to the place its way was given, his on the slide's own tick, one debit", () => {
+    const s = oneBuy(18, "lighter", 1830);
+    console.log(`MEASURED: seed 18, the lighter pressed on 1830: the slide ${s.slide}, the come-down ${s.release}, his on ${s.bought}; the hand ${s.side === 1 ? "his left" : s.side === -1 ? "his right" : "none"}; ticks not his in the carry ${s.carryNotHis.length}, in the coast ${s.coastNotHis.length} (${s.coastNotHis.join(",")}), moving ${s.coastSteps.map((d) => (d * 1000).toFixed(2)).join(", ")} mm; his body in ${JSON.stringify(s.slideBy)}; it lies at ${s.restAt?.map((v) => (v * 1000).toFixed(1)).join(",")} (${s.restWhere}), planned ${s.restPlanned?.map((v) => (v * 1000).toFixed(1)).join(",")}.`);
+    expect(s.coastNotHis.length, "the night is the case: his hand goes in the coast").toBeGreaterThan(0);
+    expect(s.coastNotHis.every((t) => t >= s.release && t < s.bought), "each such tick is after the come-down and in the slide").toBe(true);
+    expect(s.slideNotHis, "and they are all the slide's ticks not his").toEqual(s.coastNotHis);
+    expect(coastFaultsOf(s)).toEqual([]);
+  }, 120_000);
+
+  it("the control, a slide that is not cut: no tick of it without his hand, the same come-down and place, nothing to coast", () => {
+    const s = oneBuy(18, "flare", 30);
+    expect([s.slideNotHis, s.carryNotHis, s.coastNotHis]).toEqual([[], [], []]);
+    expect(s.release - s.slide, "the come-down: the slide less its push").toBe(SLIDE_TICKS - PUSH_TICKS);
+    expect(coastFaultsOf(s)).toEqual([]);
+  }, 120_000);
+
+  it("the control, the measure bites: a tick of the carry not his, a coast off the felt, a coast that speeds up or stands, a place moved, a late tick, a second debit: each is a fault", () => {
+    const s = oneBuy(18, "lighter", 1830);
+    expect(coastFaultsOf(s), "the night as it is").toEqual([]);
+    expect(coastFaultsOf({ ...s, carryNotHis: [s.release - 1] }), "a tick of the carry with his hand elsewhere").toHaveLength(1);
+    expect(coastFaultsOf({ ...s, coastOff: [s.coastNotHis[0]!] }), "a tick of the coast in the air").toHaveLength(1);
+    expect(coastFaultsOf({ ...s, coastSteps: [...s.coastSteps].reverse() }).length, "a coast that speeds up").toBeGreaterThan(0);
+    expect(coastFaultsOf({ ...s, coastSteps: s.coastSteps.map((d, n) => (n === 0 ? 0 : d)) }).length, "a coast that stands on a tick").toBeGreaterThan(0);
+    expect(coastFaultsOf({ ...s, restAt: [s.restAt![0] + 0.001, s.restAt![1]] }), "the landing a millimetre off").toHaveLength(1);
+    expect(coastFaultsOf({ ...s, restWhere: "air, on a way" }), "a thing left on a way").toHaveLength(1);
+    expect(coastFaultsOf({ ...s, bought: s.bought + 1 }), "the thing a tick late").toHaveLength(1);
+    expect(coastFaultsOf({ ...s, debits: 2 }), "a second debit").toHaveLength(1);
+    expect(coastFaultsOf({ ...s, coastNotHis: Array.from({ length: PUSH_TICKS + 1 }, (_, n) => s.release + n), coastSteps: [] }), "a coast longer than the push").toHaveLength(1);
+  }, 120_000);
+});

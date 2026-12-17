@@ -4,6 +4,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { stillInputs } from "../src/core/world";
 import { TAKE_ACTION } from "../src/scenes/sal/built/fine";
+import { serveWayOf } from "../src/scenes/table/bought";
 import { SERVE_HAND_COMES_TICKS } from "../src/shop/buying";
 import type { ShopItemId } from "../src/shop/catalog";
 import { computeServeGate } from "../src/shop/system";
@@ -22,6 +23,16 @@ export interface Stages {
   ownLines: { id: string; from: number; to: number; ticks: number; outside: number[] }[];
   /** THE REACH, from his body alone (B9767). His hand is at the order while his action is "serve" for it. `comes`: ticks not at it in the reach's first SERVE_HAND_COMES_TICKS (the clock counts them). `away`: later ticks not at it, by the live action his body is in; `awayIdle`: those with his body idle or its action over; `awayRuns`: how many times it left. `stepHeld`: the shop's own count of ticks held for a dated step. `slideNotHis`: ticks of the slide with his hand not at the order. */
   comes: number; away: Record<string, number>; awayTicks: number; awayIdle: number[]; awayRuns: number; stepHeld: number; slideNotHis: number[]; /** What his body does on those ticks, by its action. */ slideBy: Record<string, number>;
+  /**
+   * THE THING ON THE SLIDE (the lead's B9798 a, B9810), from the table's own way of it (serveWayOf, read on the tick
+   * it is made, before any cut). `release`: the tick it comes down on the felt and is let go to its push (the way's
+   * downTick), -1 with none seen. `side`: the hand that carries it, 1 his left, -1 his right, 0 by the floor.
+   * `restPlanned`: where that way ends. Of the slide's ticks with his hand not at the order: `carryNotHis` those
+   * before `release`, `coastNotHis` those from it on; `coastOff` the coast ticks on which the thing is not on the felt
+   * at its own resting height, is in a hand or is gone; `coastSteps` what it moved on each coast tick, in metres.
+   * `restAt`, `restWhere`: where it is two ticks after it is his (the table reads the shop a tick late).
+   */
+  release: number; side: number; restPlanned: [number, number] | null; carryNotHis: number[]; coastNotHis: number[]; coastOff: number[]; coastSteps: number[]; restAt: [number, number] | null; restWhere: string;
 }
 
 /** One Buy of `item` on `pressTick` (ticks of the night) in seed's autoplayed night, stepped until the thing is his or the bound is past. */
@@ -30,7 +41,10 @@ export const oneBuy = (seed: number, item: ShopItemId, pressTick: number): Stage
   const w = night.engine.world;
   const shop = night.set.shop.engine();
   night.setSource({ name: "scripted", at: (tick) => { const inputs = stillInputs(tick, config); if (tick - night.startTick === pressTick) inputs.presses.push(`shop.buy:${item}`); return inputs; } });
-  const s: Stages = { pressed: pressTick, ordered: -1, spent: [], reach: -1, slide: -1, bought: -1, takes: [], takeTicks: 0, hisSteps: {}, lines: [], dealTicks: 0, residual: [], ordersBefore: 0, debits: 0, residualWhy: {}, handAway: 0, ownLines: [], comes: 0, away: {}, awayTicks: 0, awayIdle: [], awayRuns: 0, stepHeld: 0, slideNotHis: [], slideBy: {} };
+  const s: Stages = { pressed: pressTick, ordered: -1, spent: [], reach: -1, slide: -1, bought: -1, takes: [], takeTicks: 0, hisSteps: {}, lines: [], dealTicks: 0, residual: [], ordersBefore: 0, debits: 0, residualWhy: {}, handAway: 0, ownLines: [], comes: 0, away: {}, awayTicks: 0, awayIdle: [], awayRuns: 0, stepHeld: 0, slideNotHis: [], slideBy: {}, release: -1, side: 0, restPlanned: null, carryNotHis: [], coastNotHis: [], coastOff: [], coastSteps: [], restAt: null, restWhere: "" };
+  let uid = "";
+  let restY = 0;
+  let thingWas: readonly number[] | null = null;
   let wasAway = false;
   while (s.bought < 0 && w.tick - night.startTick < pressTick + SERVED_BY_TICKS + 2 && !w.game.over) {
     night.engine.step(1);
@@ -57,6 +71,22 @@ export const oneBuy = (seed: number, item: ShopItemId, pressTick: number): Stage
     }
     if (s.slide < 0 && o?.phase === "sliding") s.slide = now;
     if (o?.phase === "sliding" && !(w.men.Sal.action === "serve" && w.men.Sal.args[0] === o.uid)) { s.slideNotHis.push(now); s.slideBy[w.men.Sal.action] = (s.slideBy[w.men.Sal.action] ?? 0) + 1; }
+    if (o?.phase === "sliding") {
+      uid = o.uid;
+      const thing = w.things.list.find((t) => t && (t.id === o.uid || t.data?.bought === o.uid));
+      const way = thing ? serveWayOf(w.things.list, thing) : null;
+      if (way && s.release < 0) { s.release = way.downTick - night.startTick; s.side = way.side; s.restPlanned = [way.rest[0], way.rest[2]]; restY = way.down[1]; }
+      const at = thing ? [thing.p[0], thing.p[1], thing.p[2]] : null;
+      if (!(w.men.Sal.action === "serve" && w.men.Sal.args[0] === o.uid)) {
+        if (s.release < 0 || now < s.release) s.carryNotHis.push(now);
+        else {
+          s.coastNotHis.push(now);
+          s.coastSteps.push(at && thingWas ? Math.hypot(at[0] - thingWas[0], at[1] - thingWas[1], at[2] - thingWas[2]) : Number.NaN);
+          if (!thing || thing.heldBy !== null || thing.where === "away" || Math.abs(thing.p[1] - restY) > 1e-9) s.coastOff.push(now);
+        }
+      }
+      thingWas = at;
+    }
     if (w.shop.bought.some((b) => b.item === item)) s.bought = now;
     if (s.spent.length > 0 && s.reach < 0) {
       const sal = w.men.Sal;
@@ -88,6 +118,12 @@ export const oneBuy = (seed: number, item: ShopItemId, pressTick: number): Stage
         s.residualWhy[why] = (s.residualWhy[why] ?? 0) + 1;
       }
     }
+  }
+  if (s.bought >= 0 && uid) {
+    // Every number above is taken; the table lays the thing a tick after the shop calls it his.
+    night.engine.step(2);
+    const thing = w.things.list.find((t) => t && (t.id === uid || t.data?.bought === uid));
+    if (thing) { s.restAt = [thing.p[0], thing.p[2]]; s.restWhere = `${thing.where}${thing.data.path === true ? ", on a way" : ""}${thing.heldBy !== null ? ", in a hand" : ""}`; }
   }
   return s;
 };
