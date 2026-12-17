@@ -2470,6 +2470,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let serveArmOut: ServePlan | null = null;
     // B9633: the lean of a serve that ended is going out on this tick (./serve.ts, `leanOut`).
     let serveLeanOut = false;
+    // B9668: the arm that reached under going home while his other arm serves (./serve.ts, `sideOut`).
+    let serveSideOut: ServePlan | null = null;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -2482,6 +2484,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         servePlan = served.plan;
         leanRad = served.leanRad;
         payBesideServe = served.plan.side === "L";
+        serveSideOut = served.sideOut ?? null;
       } else {
         serveArmOut = served?.armOut ?? null;
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
@@ -2957,6 +2960,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (!fineStep && mayPlayLine && linePlay(world, tick)) order.push("line");
     else if (!fineStep && mayPlayLine && cashReach(world, tick)) order.push("cash");
     if (servePlan) {
+      // B9668: the thing of his serve went to the side his reach was not on: the arm that reached goes home over
+      // the arm's ease while his other arm serves, and does not step. Laid BEFORE the serving arm, which is
+      // solved last as it always was (MEASURED laid after it: the wrist's guard, asked once more, turned the
+      // hand that holds the thing, up to 37.0 mm into it on the slide's first ticks; tests/scene.sal.serve 8, 9).
+      if (serveSideOut && serveSideOut.side !== servePlan.side) {
+        serveRig.applyArm(serveSideOut, () => wristGuard.apply());
+        order.push("serveSideOut");
+      }
       // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
       // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
       const otherCollar = isSlidePlan ? slideCollar[servePlan.side === "L" ? "R" : "L"] : null;

@@ -224,6 +224,15 @@ export const SERVE_PUSH_TICKS = 8;
 export const SERVE_RETURN_TICKS = 68;
 /** Degrees of lean the reach under the table ends on: the carry and the one tick before the thing is made start from it (B3114). */
 const REACH_END_LEAN_DEG = 6;
+/**
+ * B9668: a thing that goes by the floor: the shares of the slide's ticks by which his hand is out past the rail
+ * and then under the table, before it shoves. NOT IN config/showcase.json AND NOT IN THE KIT: the two shares
+ * are the reach's own for the same two stretches of its way down (`servePlanAt`, "reaching_under": 0.2 and
+ * 0.42), kept here in one place.
+ */
+const FLOOR_WAY_IN: readonly [number, number] = [0.2, 0.42];
+/** The hand that reaches under the table: the side a serve has before its thing is made (`serveSideOf`). */
+const REACH_SIDE: ServeSide = "L";
 /** Ticks the lean takes to come in from the start of his "serve" and to go out under an action that cuts it (B3114). */
 export const SERVE_LEAN_EASE_TICKS = 16;
 /**
@@ -740,15 +749,26 @@ export const servePlanAt = (
     const pShove: Vec3 = [sgn * 0.32, TABLE.feltY - 0.16, -0.41];
     const pOut: Vec3 = [sgn * 0.42, TABLE.feltY + 0.03, -0.58];
     if (u < 0.5) {
+      // B9668: the reach under the table ends with his hand up over the rail (`defaultStart`, where a carried
+      // thing starts), and a thing that goes by the floor is made only on the slide's first tick. The shove
+      // began under the table at once: MEASURED his wrist 214 to 516 mm in that one tick. His hand now goes
+      // from where the reach ended out past the rail, down, and under, and shoves from there: the same shove,
+      // ended on the same tick at the same place. The lean goes from the reach's last to the shove's 12
+      // degrees (it began at 8: a step of 2 degrees, his other wrist 17 mm).
       const sv = smoothstep01(u / 0.5);
+      const [out, under] = FLOOR_WAY_IN;
+      const target =
+        u < out ? lerp3(defaultStart, pOut, smoothstep01(u / out))
+        : u < under ? lerp3(pOut, pUnder, smoothstep01((u - out) / (under - out)))
+        : lerp3(pUnder, pShove, smoothstep01((u - under) / (0.5 - under)));
       return {
         phase,
         side,
-        target: lerp3(pUnder, pShove, sv),
+        target,
         armWeight: 1,
-        leanRad: ((8 + 4 * sv) * Math.PI) / 180,
+        leanRad: ((REACH_END_LEAN_DEG + (12 - REACH_END_LEAN_DEG) * sv) * Math.PI) / 180,
         carrying: false,
-        underTable: true,
+        underTable: u >= out,
       };
     }
     if (u < 0.72) {
@@ -853,6 +873,13 @@ export interface ServeLean {
    * (MEASURED with the clear on: his right hand lifted 155 mm at once).
    */
   leanOut?: number;
+  /**
+   * B9668: on the first ticks of a slide whose thing went to the side his reach was not on (his right hand
+   * serves it; his left reached under): the reach's last plan with `armIn` going out over
+   * SERVE_ARM_EASE_TICKS, for the arm that reached. It was his performance's at once (MEASURED his left wrist
+   * 143 to 165 mm in that tick). Given beside `plan`, which is his other arm's.
+   */
+  sideOut?: ServePlan;
 }
 /**
  * B3114: THE SERVE'S LEAN ON A TICK, with no step in it at the serve's seams. A function of the world and the tick
@@ -909,8 +936,21 @@ export const serveLeanAt = (
     // B9557: his serving arm comes in from the tick his "serve" began (it was the plan's at once: his wrist
     // stepped 162 mm where the serve began and 256 mm where it was taken up again after his ante). The shop
     // keeps the reach until the arm is whole (src/shop/buying.ts, SERVE_REGRIP_TICKS).
-    const armIn = free ? clamp((tick - since) / SERVE_ARM_EASE_TICKS, 0, 1) : 1;
-    return { plan: armIn < 1 ? atSeam(armIn) : plan, leanRad: plan.leanRad * smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS) };
+    let armIn = free ? clamp((tick - since) / SERVE_ARM_EASE_TICKS, 0, 1) : 1;
+    const leanRad = plan.leanRad * smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS);
+    // B9668: the slide's thing is made on the side his reach was not on. The arm that reached goes home over
+    // the arm's ease (`sideOut`); and where the other arm has no thing in it (a thing that goes by the floor)
+    // it comes in over the same ticks. A thing he carries is in his hand from its first tick as it always was.
+    const turned = plan.phase === "sliding" && plan.side !== REACH_SIDE ? clamp((tick - serve.since) / SERVE_ARM_EASE_TICKS, 0, 1) : 1;
+    if (turned < 1) {
+      const reachTicks = Math.max(1, Math.round(c.shop.reachUnderSeconds * clockNumbers(c).tickHz));
+      const reached = servePlanAt({ ...serve, phase: "reaching_under", since: serve.since - reachTicks }, undefined, serve.since, c, shoulders(), palmReachM);
+      if (!plan.carrying && !plan.grip) armIn = Math.min(armIn, turned);
+      const lean: ServeLean = { plan: armIn < 1 ? atSeam(armIn) : plan, leanRad };
+      if (reached) lean.sideOut = { ...reached, armIn: 1 - turned };
+      return lean;
+    }
+    return { plan: armIn < 1 ? atSeam(armIn) : plan, leanRad };
   }
   const cutSince = Number.isFinite(cut!.since) ? cut!.since : since;
   const wasIn = smoothstep01((since - cutSince) / SERVE_LEAN_EASE_TICKS);
