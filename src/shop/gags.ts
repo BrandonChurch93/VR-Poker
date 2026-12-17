@@ -3,6 +3,7 @@
 // presses, the same presses a script gives a night (src/shop/system.ts): a thing is bought, Sal serves it,
 // and then it is used on the room or on a man, or a hand is laid on a man. Nothing here draws or decides:
 // what a press does is the shop engine's.
+import { config } from "../core/config";
 import type { ManName } from "../game/events";
 import { SHOP_EVENTS } from "../talk/data";
 import { SHOP_ITEM_BY_ID, SHOP_ITEMS, type ShopItemId } from "./catalog";
@@ -128,7 +129,11 @@ export interface ShopGag {
   steps: GagStep[];
 }
 
-const SERVE = 5; // seconds a served thing takes from the buy to the felt, rounded up (shop.reachUnderSeconds + shop.slideAcrossSeconds)
+const SERVE = 5; // nominal reach and slide, also the spacing between repeated orders
+// A take starts before the dealer has called for the ante or collected the price.
+// At seed 1987 the first order is at tick 30, on the felt at 826 (13.27 s later).
+// Budget that opening once; never use this allowance to decide when an item is ready.
+const FIRST_DELIVERY_SECONDS = 14;
 const ANSWER = 13; // seconds left after the last step for the men's answer: Sal's words on the card and on the thing come first
 /** Seconds more for the answers that run long (the men speak one at a time, and these are rows of two or three lines). */
 const LONG_ANSWER: Readonly<Record<string, number>> = {
@@ -156,7 +161,9 @@ const stepsOf = (event: string): { steps: GagStep[]; autoplay?: boolean; extra?:
   if (p[0] === "buy") {
     if (p[1] === "card") return { steps: [{ wait: 0.5, press: "shop.card.pick" }] };
     // The player sits down with 15 stacks and a roll (game.startStacks, game.startRolls): the fifth boombox is one too many.
-    if (p[1] === "short") return { steps: [buy("boombox"), buy("boombox", 0.5, "boombox"), buy("boombox", SERVE), buy("boombox", SERVE), buy("boombox", SERVE)], extra: 4 };
+    // The fourth price empties the wallet. Keep the take open through the keys decision
+    // and the final delivery or refund. This is a capture allowance, not a delay between buys.
+    if (p[1] === "short") return { steps: [buy("boombox"), buy("boombox", 0.5, "boombox"), buy("boombox", SERVE), buy("boombox", SERVE), buy("boombox", SERVE)], extra: config.game.keysHoldSeconds + 4 };
     if (p[1] === "again") return { steps: [buy("lighter"), buy("lighter", 1, "lighter")], extra: SERVE };
     return { steps: [buy(p[1] as ShopItemId)] };
   }
@@ -285,7 +292,8 @@ for (const row of SHOP_EVENTS) {
   }
   const buys = made.steps.filter((st) => st.press.startsWith("shop.buy:")).length;
   const waits = made.steps.reduce((sum, st) => sum + st.wait, 0);
-  gags[row.event] = { what: row.when, seconds: Math.ceil(waits + Math.min(buys, 2) * SERVE + ANSWER + (made.extra ?? 0) + (LONG_ANSWER[row.event] ?? 0)), ...(made.autoplay ? { autoplay: true } : {}), steps: made.steps };
+  const delivery = buys === 0 ? 0 : FIRST_DELIVERY_SECONDS + (buys > 1 ? SERVE : 0);
+  gags[row.event] = { what: row.when, seconds: Math.ceil(waits + delivery + ANSWER + (made.extra ?? 0) + (LONG_ANSWER[row.event] ?? 0)), ...(made.autoplay ? { autoplay: true } : {}), steps: made.steps };
 }
 
 /** Every gag by name: the 125 events of script/shop_events.json. */

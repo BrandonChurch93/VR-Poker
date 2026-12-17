@@ -6,6 +6,7 @@ import { gamePresets } from "../src/capture/presets";
 import { makeWorldTake, startNight, worldAt } from "../src/capture/worldtake";
 import { readAddress, type Known } from "../src/core/address";
 import { config } from "../src/core/config";
+import { scriptedSource } from "../src/core/inputs";
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { EVENTS_WITH_NO_GAG, gagNames, handsOfPress, handsPress, isGag, presetOfGag, SHOP_GAGS, useOfPress, usePress } from "../src/shop/gags";
 import { SHOP_EVENTS } from "../src/talk/data";
@@ -97,12 +98,13 @@ describe("the shop's gags", () => {
   });
 
   it("a take of a gag holds the gag's name only when one was asked for, and plays back to the same world", () => {
-    const take = makeWorldTake({ preset: "night.later", seed: config.seed, ticks: 420, gag: "buy.flare" });
+    const ticks = gamePresets["shop.flare"].seconds * hz;
+    const take = makeWorldTake({ preset: "night.later", seed: config.seed, ticks, gag: "buy.flare" });
     expect(take.gag).toBe("buy.flare");
-    expect(worldAt(take, 419).shop.bought.map((b) => b.item)).toEqual(["flare"]);
-    const plain = makeWorldTake({ preset: "shop.flare", seed: config.seed, ticks: 420 });
+    expect(worldAt(take, ticks - 1).shop.bought.map((b) => b.item)).toEqual(["flare"]);
+    const plain = makeWorldTake({ preset: "shop.flare", seed: config.seed, ticks });
     expect("gag" in plain).toBe(false);
-    expect(worldAt(plain, 419).shop.bought.map((b) => b.item)).toEqual(["flare"]);
+    expect(worldAt(plain, ticks - 1).shop.bought.map((b) => b.item)).toEqual(["flare"]);
   });
 
   // Each gag, in a night of its own: every press is taken, the event it is named for is raised, and where the event
@@ -120,13 +122,51 @@ describe("the shop's gags", () => {
       expect(saidUntil.has(row.moment), `no line of ${row.moment} was said`).toBe(true);
       expect(saidUntil.get(row.moment)!).toBeLessThanOrEqual(endTick);
     }
-    // what was paid for is on the table
+    // Delivery history, not the number of items still in the room. The last price
+    // in buy.short can instead be refunded when the player keeps the keys.
     const bought = gag.steps.filter((st) => st.press.startsWith("shop.buy:")).map((st) => st.press.slice("shop.buy:".length));
     if (name !== "buy.short") expect(night.engine.world.shop.bought.map((b) => b.item)).toEqual(bought);
   });
 
-  it("buy.short: the player's money runs out at the fifth boombox, and four are on the table", () => {
-    const { night } = play("buy.short");
-    expect(night.engine.world.shop.bought.map((b) => b.item)).toEqual(["boombox", "boombox", "boombox", "boombox"]);
+  it.each(["stake", "keep"] as const)("buy.short: four prices, one refusal, then %s the keys", (choice) => {
+    const night = startNight({ preset: presetOfGag("buy.short") });
+    const w = night.engine.world;
+    const price = SHOP_ITEMS.find((i) => i.id === "boombox")!.price;
+    const finish = w.tick + SHOP_GAGS["buy.short"].seconds * hz;
+    let fourth: string | undefined;
+    while (w.tick < finish && !w.game.over) {
+      if (!fourth && w.game.pending?.actor === "You" && w.game.pending.what === "stake_keys") {
+        expect(w.game.view?.seats.You.dollars).toBe(0);
+        expect(w.shop.bought.map((b) => b.item)).toEqual(["boombox", "boombox", "boombox"]);
+        expect(w.shop.held).toMatchObject([{ item: "boombox", stacks: price / config.game.stackValue }]);
+        fourth = w.shop.held[0].uid;
+        if (choice === "stake") night.setSource(scriptedSource([{ tick: w.tick, moves: [{ do: "stake_keys" }] }], config));
+      }
+      night.engine.step(1);
+    }
+
+    expect(fourth).toBeTruthy();
+    expect(night.set.shop.gag()).toEqual({ name: "buy.short", done: 5, steps: 5 });
+    const events = night.set.game.night()!.events;
+    expect(events.filter((e) => e.kind === "thing_done" && e.name === "buy.short")).toHaveLength(1);
+    expect(events.filter((e) => e.kind === "money_spent")).toMatchObject(
+      Array.from({ length: 4 }, () => ({ to: "house", what: "boombox", dollars: price, stacks: price / config.game.stackValue })),
+    );
+    expect(w.shop.orders).toEqual([]);
+    expect(w.shop.held).toEqual([]);
+    const returned = night.set.shop.engine().givenBack;
+    if (choice === "stake") {
+      expect(events.filter((e) => e.kind === "keys_staked")).toHaveLength(1);
+      expect(w.shop.bought.map((b) => b.item)).toEqual(["boombox", "boombox", "boombox", "boombox"]);
+      expect(w.shop.bought[3].uid).toBe(fourth);
+      expect(returned).toEqual([]);
+    } else {
+      expect(events.filter((e) => e.kind === "keys_kept")).toHaveLength(1);
+      expect(w.shop.bought.map((b) => b.item)).toEqual(["boombox", "boombox", "boombox"]);
+      expect(returned).toMatchObject([{ uid: fourth, item: "boombox", dollars: price }]);
+      expect(w.game.over).toBe(true);
+      expect(events.filter((e) => e.kind === "night_ended")).toMatchObject([{ reason: "kept_keys", givenBack: price, playerDollars: price }]);
+      expect(w.game.view?.seats.You.dollars).toBe(price);
+    }
   });
 });

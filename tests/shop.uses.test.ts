@@ -11,7 +11,7 @@ import { TABLE } from "../src/scenes/table/layout";
 import { makeThing } from "../src/scenes/table/things";
 import { buildShopScene } from "../src/shop/draw3d";
 import { BLAST_CLOUD_CLEAR_SECONDS } from "../src/shop/flare";
-import { presetOfGag } from "../src/shop/gags";
+import { presetOfGag, SHOP_GAGS } from "../src/shop/gags";
 import type { HouseCardState } from "../src/shop/menu";
 import { pointInThingMesh } from "../src/shop/props3d";
 import { WORKING_END, workingEnd } from "../src/shop/things";
@@ -40,8 +40,9 @@ const named = (pieces: Piece[], start: string): Piece[] => pieces.filter((p) => 
 const far = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 /** A gag's night stepped tick by tick; `each` sees the world after every step. */
-const play = (gag: string, ticks: number, each: (world: Readonly<World>) => void): Readonly<World> => {
+const play = (gag: string, each: (world: Readonly<World>) => void): Readonly<World> => {
   const night = startNight({ preset: presetOfGag(gag) });
+  const ticks = SHOP_GAGS[gag].seconds * HZ;
   for (let i = 0; i < ticks; i++) {
     night.engine.step(1);
     each(night.engine.world);
@@ -124,7 +125,7 @@ describe("what a used thing shows, played through the game by its gag", () => {
   it("the lighter: no flame before it is lit; from the tick world.shop.lighterLit is true a flame stands on the wick of the lighter, and it goes with the lighter", () => {
     let before = 0;
     let lit = 0;
-    const world = play("use.lighter.flame.sal", 600, (w) => {
+    const world = play("use.lighter.flame.sal", (w) => {
       const { pieces, shown } = piecesAt(w);
       const flame = named(pieces, "shop.lighter.");
       if (!w.shop.lighterLit) {
@@ -160,7 +161,7 @@ describe("what a used thing shows, played through the game by its gag", () => {
 
   it("the hairspray: a burst's mist leaves the nozzle on the tick after its sound row and is gone within burstSeconds, counted in ticks", () => {
     const seen: number[] = [];
-    const world = play("use.hairspray.spray.sal", 600, (w) => {
+    const world = play("use.hairspray.spray.sal", (w) => {
       const { pieces, shown } = piecesAt(w);
       const mist = named(pieces, "shop.hairspray.mist.");
       expect(shown.spray).toBe(mist.length > 0);
@@ -183,7 +184,7 @@ describe("what a used thing shows, played through the game by its gag", () => {
     const fire: number[] = [];
     const smoke: number[] = [];
     let widest = 0;
-    const world = play("use.hairspray.fire.sal", 700, (w) => {
+    const world = play("use.hairspray.fire.sal", (w) => {
       const { pieces, shown } = piecesAt(w);
       const ball = named(pieces, "shop.hairspray.fire.");
       const burning = ball.filter((p) => !p.name.endsWith(".smoke"));
@@ -211,7 +212,7 @@ describe("what a used thing shows, played through the game by its gag", () => {
 
   it("the camera: the flash is at the camera's window from world.shop.flashTick, whole for flashSeconds, then falls and is gone", () => {
     const seen: { tick: number; level: number }[] = [];
-    const world = play("use.camera.shot.sal", 600, (w) => {
+    const world = play("use.camera.shot.sal", (w) => {
       const { pieces, shown } = piecesAt(w);
       const flash = named(pieces, "shop.camera.flash.");
       expect(shown.flash > 0).toBe(flash.length > 0);
@@ -234,7 +235,7 @@ describe("what a used thing shows, played through the game by its gag", () => {
   it("the string of firecrackers: stringPops crackers go off where the string lies, each on its own tick after the row, unevenly, and their smoke clears", () => {
     const first = new Map<string, number>();
     let last = 0;
-    const world = play("use.firecrackers.string", 900, (w) => {
+    const world = play("use.firecrackers.string", (w) => {
       const { pieces } = piecesAt(w);
       const pops = named(pieces, "shop.firecrackers.pop.");
       if (pops.length === 0) return;
@@ -264,7 +265,7 @@ describe("what a used thing shows, played through the game by its gag", () => {
   it("one firecracker: one pop on the tick after its row, its light popSeconds long, its puff gone by popPuffSeconds", () => {
     const light: number[] = [];
     const puff: number[] = [];
-    const world = play("use.firecrackers.single.sal", 600, (w) => {
+    const world = play("use.firecrackers.single.sal", (w) => {
       const pops = named(piecesAt(w).pieces, "shop.firecracker.pop.");
       if (pops.some((p) => p.name.endsWith(".light"))) light.push(w.tick);
       if (pops.some((p) => p.name.endsWith(".puff"))) puff.push(w.tick);
@@ -280,7 +281,7 @@ describe("what a used thing shows, played through the game by its gag", () => {
     const cloud: { tick: number; level: number }[] = [];
     let until = -1;
     let since = -1;
-    play("use.extinguisher.blast.sal", 900, (w) => {
+    play("use.extinguisher.blast.sal", (w) => {
       const { pieces, shown } = piecesAt(w);
       const ext = named(pieces, "shop.extinguisher.");
       if (!w.shop.blast) {
