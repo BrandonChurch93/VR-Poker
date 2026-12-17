@@ -466,11 +466,24 @@ export const rollBreakHomeHolds = (things: ThingsSlice | undefined, args: readon
  * Whether a roll the table stamped anew for a fresh reach of his waits for his "break a roll" (table/rollways.ts,
  * `handOffAgain` and `mvAgain`; the lead's B8982: the player carried it away from his touch, let it go, and it
  * lies): stamped for his hand, no action written on it, not gone alone.
+ * WITH `seat` (his root's place and the way it faces): only one HIS HAND REACHES AS IT LIES (the lead's B9348, Dec
+ * 16, 2026: "own the actual dealer reach when released/outside standing reach ... must be collected once
+ * physically available ... without putting a roll across the room in a tick"): within his seated reach
+ * (`rollBreakReaches`), or one he stands for (`rollBreakHomeArgs`). A roll that lies out of both is asked no
+ * action: nothing is written on it, it lies where it lies and the change stays in his hand; the read is made anew
+ * on each step of his, so the action is asked once the roll lies where his hand reaches.
  */
-export const rollBreakAgainWaits = (things: ThingsSlice | undefined): boolean =>
-  !!things &&
-  Array.isArray(things.list) &&
-  things.list.some((t) => !!t && t.kind === "roll" && t.where !== "away" && !!t.data && t.data.mvAgain === true && typeof t.data.handOffAgain === "number" && t.data.mvSeat === "Sal" && t.data.mvKind === ROLL_IN && t.data.mvAlone !== true && typeof t.data.mvSince !== "number");
+export const rollBreakAgainWaits = (things: ThingsSlice | undefined, seat?: { at: Vec3; forward: Vec3 }): boolean => {
+  if (!things || !Array.isArray(things.list)) return false;
+  const waits = things.list.filter((t) => !!t && t.kind === "roll" && t.where !== "away" && !!t.data && t.data.mvAgain === true && typeof t.data.handOffAgain === "number" && t.data.mvSeat === "Sal" && t.data.mvKind === ROLL_IN && t.data.mvAlone !== true && typeof t.data.mvSince !== "number");
+  if (waits.length === 0) return false;
+  if (!seat) return true;
+  const layOf = (t: Thing): Vec3 => {
+    const from: Vec3 = [num(t.data.mvFx), num(t.data.mvFy), num(t.data.mvFz)];
+    return from.every((v) => Number.isFinite(v)) ? from : [t.p[0], t.p[1], t.p[2]];
+  };
+  return waits.some((t) => rollBreakReaches(layOf(t))) || rollBreakHomeArgs(things, seat) !== null;
+};
 
 /** Whether the table has given his hand any stack of a broken roll's change that no action is written on yet, or that his action of `since` is written on. */
 export const rollBreakChangeIsHis = (things: ThingsSlice | undefined, since: number): boolean =>
