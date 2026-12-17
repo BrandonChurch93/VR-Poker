@@ -454,6 +454,8 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     console.log(`EARLYPICK J LOG: ${st.log.join("; ")} (phase ${st.phase})`);
     console.log(`EARLYPICK J PILE: ${st.id ? pileText(rec, st.id) : "no take"}`);
     console.log(`EARLYPICK J RELEASE:\n  ${tr.rows.join("\n  ")}`);
+    const jHeldIn = [...rec.heldIn].map(([k, e]) => `${k} +${e.first - P}..+${e.last - P} (${e.last - e.first + 1} ticks; lying one drawn there ${e.seen}, not drawn there ${e.unseen})`);
+    console.log(`EARLYPICK J HELD (B10217, read only): the stack in his hand inside a lying stack of the world: ${jHeldIn.length}${jHeldIn.length ? ":\n  " + jHeldIn.join("\n  ") : ""}`);
     const column = [...rec.last].filter(([, e]) => e.where === "table" && flat(e.p, row.lies) < 0.02).sort((a, b) => a[1].p[1] - b[1].p[1]).map(([id, e]) => `${short(id)} ${(e.p[1] * 1000).toFixed(1)}`);
     console.log(`EARLYPICK J END (+${[...rec.holds.keys()].pop()! - P}): ${st.id ? endOf(rec, st.id) : ""}; the pile low to high: ${column.join(", ")}; pairs of lying stacks inside one another: ${rec.inside.size}${rec.inside.size ? " (" + [...rec.inside].slice(0, 6).map(([k, T]) => `${k} +${T - P}`).join(", ") + ")" : ""}; ${rec.counts.join(" | ")}`);
     expect(rec.pushed, "the same night").toBe(P);
@@ -774,6 +776,68 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     expect(award.map((m) => m.id), "the stack his hand took is one of the award").toContain(st.id);
     expect(st.phase, "the button was let up in the flick").toBe(5);
     expect(tr.s.air, "THE FLICK THROWS IT: it leaves his hand in the air").toBeGreaterThan(0);
+    const end = rec.counts[rec.counts.length - 1]!;
+    expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
+  });
+
+  // B10217 (the lead, 5:13 AM MT, Dec 17: "trace which of 12 stacks at 745 ... verify real mouse no flick release vs
+  // slow"). MEASURED on the parked-pointer mend, J, seed 7, let-go 2: the table's free place for the pointer's place
+  // (-100, 340) is (-252.8, 358.9); the hand lowered the held stack there to 745.0 mm for 5 ticks and on the let-go
+  // it stood at 815.0 mm. Here the same let-go from a hand at rest: no flick, the pointer brought there over 0.7 s
+  // and still 60 ticks before the up.
+  it("T. A STACK OF THE AWARD LAID BY A HAND AT REST AT THE LEFT CLEAR PLACE (B10217): it is not lowered into the stacks that lie at the table's free place", async () => {
+    const one = await first();
+    const P = one.pushed;
+    const award = awardOf(one);
+    const { row } = targetOf(one, award);
+    const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
+    const B = clearOf(one, row.lies[1], false);
+    const st = { phase: 0, at: 0, id: "", side: "", log: [] as string[], under: [] as string[], low: Infinity, lowAt: 0, speedAtUp: "" };
+    const ptr = pointer();
+    const tr = releaseTrace();
+    const rec = await once("T", () => play(null, { on: 520, pile: row.lies, drive: (T, w, mouse) => {
+      tr.step(T, w, mouse);
+      ptr.step(mouse, T);
+      const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
+      const id = w.hands.left.holds ?? w.hands.right.holds ?? "";
+      if (st.phase === 0) {
+        if (T === all + 3) {
+          const top = topOf(w, row.lies);
+          if (!top) throw Error("no stack of his on the pile");
+          st.at = T; st.phase = 1;
+          ptr.go(mouse, T, at3(top.p), 0.3);
+        }
+      } else if (st.phase === 1) {
+        if (ptr.done(T) && T >= st.at + Math.round(0.3 * hz) + 12) { mouse.push(T, { type: "down" }); st.phase = 2; }
+      } else if (st.phase === 2) {
+        if (holds && id.startsWith("stack.")) { st.id = id; st.side = holds; st.at = T; st.phase = 3; st.log.push(`${holds} holds ${short(id)} +${T - P}`); tr.watch(P, id, holds, B); }
+      } else if (st.phase === 3) {
+        if (T === st.at + 10) { ptr.go(mouse, T, B, 0.7); tr.say(T, `the pointer goes to ${mm(B)} over 0.7 s, then stays 60 ticks`); }
+        if (T === st.at + 10 + Math.round(0.7 * hz) + 60) {
+          mouse.push(T, { type: "up" }); tr.begin(T, w); st.at = T; st.phase = 4;
+          const m = w.hands.more[st.side as "left" | "right"];
+          st.speedAtUp = `${(Math.hypot(m.v[0], m.v[1], m.v[2]) * 1000).toFixed(0)} mm/s`;
+          st.log.push(`let up, his hand at rest (wrist ${st.speedAtUp}) +${T - P}`);
+          const f = tr.s.free;
+          if (f) st.under = (w.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.where === "table" && t.heldBy === null && Math.hypot(t.p[0] - f[0], t.p[2] - f[1]) < 0.03)
+            .sort((a, b) => a.p[1] - b.p[1]).map((t) => `${short(t.id)} ${(t.p[1] * 1000).toFixed(1)} (${(Math.hypot(t.p[0] - f[0], t.p[2] - f[1]) * 1000).toFixed(1)} mm flat off, owner ${String(t.owner)})`);
+        }
+      } else if (st.phase === 4) {
+        const x = thingOf(w, st.id);
+        if (x && x.heldBy !== null && x.p[1] < st.low) { st.low = x.p[1]; st.lowAt = T; }
+      }
+    } }));
+    const heldIn = [...rec.heldIn].map(([k, e]) => `${k} +${e.first - P}..+${e.last - P} (${e.last - e.first + 1} ticks; lying one drawn there ${e.seen}, not drawn there ${e.unseen})`);
+    const afterUp = [...rec.heldIn].filter(([, e]) => e.last >= st.at && st.phase === 4).map(([k]) => k);
+    console.log(`EARLYPICK T: the award is drawn arrived +${all + 1 - P}; the place ${mm(B)}; ${st.log.join("; ")} (phase ${st.phase}); stacks lying within 30 mm flat of the table's free place at the up, low to high: ${st.under.length ? st.under.join(", ") : "none"}`);
+    console.log(`EARLYPICK T LOWEST: in his hand after the up the stack is lowest at ${(st.low * 1000).toFixed(1)} mm (+${st.lowAt - P}); at rest: ${tr.done.map((r) => `${r.air} ticks in the air, ${r.mmFromFree.toFixed(1)} mm from the free place`).join("; ") || "not at rest"}`);
+    console.log(`EARLYPICK T HELD: the stack in his hand inside a lying stack of the world: ${heldIn.length}${heldIn.length ? ":\n  " + heldIn.join("\n  ") : ""}`);
+    console.log(`EARLYPICK T RELEASE:\n  ${tr.rows.join("\n  ")}`);
+    console.log(`EARLYPICK T END (+${[...rec.holds.keys()].pop()! - P}): ${st.id ? endOf(rec, st.id) : "no take"}; pairs of lying stacks inside one another: ${rec.inside.size}; ${rec.counts.join(" | ")}`);
+    expect(rec.pushed, "the same night").toBe(P);
+    expect(st.phase, "the button was let up").toBe(4);
+    expect(tr.done.map((r) => r.air), "laid, not thrown").toEqual([0]);
+    expect(afterUp, "HELD INSIDE A LYING STACK ON THE WAY DOWN (after the button's up)").toEqual([]);
     const end = rec.counts[rec.counts.length - 1]!;
     expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
   });
