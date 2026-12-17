@@ -1,0 +1,68 @@
+import {readTheList} from "../../../src/sound/testing/listread";
+import {startNight} from "../../../src/capture/worldtake";
+import {config} from "../../../src/core/config";
+import {openPage,pngOf} from "../../../tools/lib/page.mjs";
+import {needDisk,recordOf} from "../../../tools/lib/cli.mjs";
+import {createHash} from "node:crypto";
+import {execFileSync} from "node:child_process";
+import {writeFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import assert from "node:assert/strict";
+const full="298506c84a9260700571516857abf21774fb94bc";
+const clean=()=>{
+  assert.equal(execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),full);
+  assert.equal(execFileSync("git",["status","--porcelain"],{encoding:"utf8"}).trim(),"");
+  assert.ok(process.env.VRPOKER_REFERENCE_COPY?.startsWith(process.cwd()+"/out/"));
+};
+clean();const free=needDisk();
+const digest=(b:any)=>createHash("sha256").update(b).digest("hex");
+const hear=(await readTheList()).said;
+const preset="night.later",seed=config.seed,tier="film",view="eyes";
+const HZ=config.clock.tickHz,PER=HZ/config.clock.captureFps,DEVELOP=Math.round(config.shop.printDevelopSeconds*HZ);
+const order={tick:30,presses:["shop.buy:camera"]};
+const night=startNight({preset,seed,script:[order]});
+const w=night.engine.world;
+const served=()=>w.things.list.find(t=>t.kind==="camera"&&t.owner==="You"&&t.asleep&&t.where!=="away"&&t.where!=="air");
+while(!served()&&w.tick-night.startTick<2400)night.engine.step(1);
+assert.ok(served());
+const rest=w.tick-night.startTick,T0=Math.ceil((rest+60)/HZ)*HZ;
+const snap="shop.use:"+JSON.stringify({item:"camera",kind:"snap",centerMan:null});
+const final=T0+DEVELOP+HZ,frames=[(T0+PER)/PER,final/PER];
+const retreat=Array.from({length:90},(_,i)=>{
+  const t=(i+1)/90,u=t*t*(3-2*t);
+  return {tick:T0+30+i,right:{wrist:{p:[0.18+0.203*u, config.seat.tableHeightM+0.03+0.05*Math.sin(Math.PI*u), 0.42+0.119*u],q:[0,0,0,1]}}};
+});
+const recipe={preset,seed,script:[order,{tick:T0,presses:[snap]},...retreat],ticks:final+PER};
+const width=2720,height=1530;
+const file=fileURLToPath(new URL("../../../../B9742/open-hand.png",import.meta.url));
+console.log(hear,JSON.stringify({rest,T0,DEVELOP,recipe,frames}));
+const {page,close,site,consoleLines,missing}=await openPage({width,height,tier,seed,query:{preset},timeoutMs:600000});
+try{
+  const meta=await page.evaluate(async recipe=>{
+    const v=window.vrPoker, made=await v.makeTake(recipe);await v.loadTake(made.text);
+    const i=v.info();return {hashes:i.hashes,tier:i.tier,sceneTier:i.sceneTier,format:i.format,text:made.text};
+  },recipe);
+  const {text,...info}=meta;console.log("page",info);const takeSha256=digest(text);
+  const evidence=[];let bytes;
+  for(const frame of frames){
+    const result=await page.evaluate(async ({frame,view})=>{
+      const v=window.vrPoker,png=await v.still(view,frame),s=v.state();
+      const pictures=window.vrPokerShop.printPictures();
+      const things=s.things.list.filter(t=>["camera","print"].includes(t.kind)&&t.where!=="away").map(({id,p,q,where,heldBy})=>({id,p,q,where,heldBy}));
+      const rows=s.shop.prints.map(({id,tick,developedAt})=>({id,tick,developedAt}));
+      const gl=document.querySelector("#view").getContext("webgl2");
+      return {png,frame,right:s.hands.right.wrist,tick:s.tick,rows,things,pictures,contextLost:gl.isContextLost(),glError:gl.getError()};
+    },{frame,view});
+    const {png,...state}=result;bytes=pngOf(png);evidence.push(state);console.log(JSON.stringify(state));
+    assert.equal(bytes.readUInt32BE(16),width);assert.equal(bytes.readUInt32BE(20),height);
+    assert.equal(state.rows.length,1);assert.deepEqual(state.pictures.late,[]);assert.equal(state.glError,0);assert.equal(state.contextLost,false);
+  }
+  const last=evidence.at(-1),print=last.pictures.prints[0];
+  assert.ok(print.picture&&print.drawn===1&&print.share===1);assert.equal(last.tick-last.rows[0].developedAt,HZ);
+  const errors=consoleLines.filter(l=>/^pageerror:|THREE\.WebGLProgram|Shader Error|Failed to link|WebGL: INVALID_|GL_INVALID_|GL_OUT_OF_MEMORY/i.test(l));assert.deepEqual(errors,[]);
+  clean();needDisk();
+  const command='export VRPOKER_REFERENCE_COPY="$PWD/out/work/b8778/ref" VRPOKER_AGENT=night_exit_builder TMPDIR=/dev/shm; node out/work/b8778/guard.mjs node_modules/.bin/tsx out/work/b9742/clear.ts';
+  const record=await recordOf(import.meta.url,{commitFull:full,command,freeBeforeGiB:free,view,width,height,tier,recipe,frames,rest,T0,DEVELOP,PER,hear,info,takeSha256,siteSha256:site.sha256,evidence,errors,missing,file:"open-hand.png",sha256:digest(bytes)},{browser:true});
+  assert.ok(full.startsWith(record.commit));writeFileSync(file,bytes);writeFileSync(file+".record.json",JSON.stringify(record,null,2)+"\n");clean();console.log("saved",record.commit,record.sha256);
+}finally{await close()}
+    64

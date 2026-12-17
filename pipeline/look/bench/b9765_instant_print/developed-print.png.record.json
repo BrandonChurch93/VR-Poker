@@ -1,0 +1,262 @@
+{
+  "made": "Dec 16, 2026, 10:46 PM MT",
+  "agent": "night_exit_builder",
+  "commit": "298506c84",
+  "code": {
+    "out/work/b9742/proof.ts": "7abce6e8f70d38f24ed0f40a253ea9cc23dc47fbcd30c38edf47e1209f9dcf30",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "commitFull": "298506c84a9260700571516857abf21774fb94bc",
+  "command": "export VRPOKER_REFERENCE_COPY=\"$PWD/out/work/b8778/ref\" VRPOKER_AGENT=night_exit_builder TMPDIR=/dev/shm; node out/work/b8778/guard.mjs node_modules/.bin/tsx out/work/b9742/proof.ts",
+  "freeBeforeGiB": 5.374935150146484,
+  "view": "eyes",
+  "width": 2720,
+  "height": 1530,
+  "tier": "film",
+  "recipe": {
+    "preset": "night.later",
+    "seed": 1987,
+    "script": [
+      {
+        "tick": 30,
+        "presses": [
+          "shop.buy:camera"
+        ]
+      },
+      {
+        "tick": 960,
+        "presses": [
+          "shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"
+        ]
+      }
+    ],
+    "ticks": 1262
+  },
+  "frames": [
+    481,
+    630
+  ],
+  "rest": 851,
+  "T0": 960,
+  "DEVELOP": 240,
+  "PER": 2,
+  "hear": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+  "info": {
+    "hashes": {
+      "commit": "298506c84",
+      "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+      "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+    },
+    "tier": "film",
+    "sceneTier": "film",
+    "format": {
+      "width": 2720,
+      "height": 1530
+    }
+  },
+  "takeSha256": "c6073a3476a2762b1dec2c7f1bd6029273d0926027184bb0b39450cb7ab1bcd7",
+  "siteSha256": "e670b1ed476831cde9e4f765c0cae484dc3da04abf14cbca4ea5f6fd6a6e044d",
+  "evidence": [
+    {
+      "frame": 481,
+      "tick": 962,
+      "rows": [
+        {
+          "id": "print_1",
+          "tick": 960,
+          "developedAt": 1200
+        }
+      ],
+      "things": [
+        {
+          "id": "bought.1",
+          "p": [
+            0.21,
+            0.7875,
+            0.13
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "where": "table",
+          "heldBy": null
+        },
+        {
+          "id": "made.1",
+          "p": [
+            0.21,
+            0.78552394921875,
+            0.2555
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "where": "air",
+          "heldBy": null
+        }
+      ],
+      "pictures": {
+        "targets": 1,
+        "lensDraws": 1,
+        "lensTicks": [
+          962
+        ],
+        "lensCost": {
+          "calls": 57,
+          "triangles": 523953
+        },
+        "parts": [
+          {
+            "row": "print_1",
+            "tick": 962,
+            "calls": 57,
+            "triangles": 523953,
+            "shapes": 53,
+            "ms": 18.5,
+            "room": null,
+            "over": false
+          }
+        ],
+        "kept": null,
+        "lensGone": 0,
+        "lensView": {
+          "leftOut": 79,
+          "ms": 1.7000000029802322
+        },
+        "made": {
+          "targets": 1,
+          "textures": 2,
+          "materials": 1,
+          "shapes": 1,
+          "maps": 0
+        },
+        "late": [],
+        "prints": [
+          {
+            "row": "print_1",
+            "thing": "made.1",
+            "picture": true,
+            "share": 0.008333333333333333,
+            "drawn": 0
+          }
+        ]
+      },
+      "contextLost": false,
+      "glError": 0
+    },
+    {
+      "frame": 630,
+      "tick": 1260,
+      "rows": [
+        {
+          "id": "print_1",
+          "tick": 960,
+          "developedAt": 1200
+        }
+      ],
+      "things": [
+        {
+          "id": "bought.1",
+          "p": [
+            0.21,
+            0.7875,
+            0.13
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "where": "table",
+          "heldBy": null
+        },
+        {
+          "id": "made.1",
+          "p": [
+            0.21,
+            0.74025,
+            0.2555
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "where": "table",
+          "heldBy": null
+        }
+      ],
+      "pictures": {
+        "targets": 1,
+        "lensDraws": 1,
+        "lensTicks": [
+          962
+        ],
+        "lensCost": {
+          "calls": 57,
+          "triangles": 523953
+        },
+        "parts": [
+          {
+            "row": "print_1",
+            "tick": 962,
+            "calls": 57,
+            "triangles": 523953,
+            "shapes": 53,
+            "ms": 18.5,
+            "room": null,
+            "over": false
+          }
+        ],
+        "kept": null,
+        "lensGone": 0,
+        "lensView": {
+          "leftOut": 79,
+          "ms": 1.7000000029802322
+        },
+        "made": {
+          "targets": 1,
+          "textures": 2,
+          "materials": 1,
+          "shapes": 1,
+          "maps": 0
+        },
+        "late": [],
+        "prints": [
+          {
+            "row": "print_1",
+            "thing": "made.1",
+            "picture": true,
+            "share": 1,
+            "drawn": 1
+          }
+        ]
+      },
+      "contextLost": false,
+      "glError": 0
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "file": "developed-print.png",
+  "sha256": "b034fbfe5277a4e912af16c5cf1c43a5871209c8d6da529a28410435b491b8c6"
+}
