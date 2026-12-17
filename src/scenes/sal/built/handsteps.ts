@@ -8,11 +8,12 @@
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { Vec3 } from "../../../core/world";
-import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
+import { registerHandSteps, registerOwnBreak, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
 import type { BuiltSal } from "./man";
 import { HOME_PERFORMANCE, playedFor, stepTicksOf } from "./played";
 import { makeSalFineGiver } from "./fine";
-import { payStepsOf } from "./pay";
+import { paidTrack, payStepsOf } from "./pay";
+import { ownCallStepsOf, takesOwnCall } from "./owncall";
 import { DRAW_PICK, DRAW_UP, DRAW_SELF, DRAW_TO, drawOf, drawPacket, drawVariant } from "../draw";
 import { capDrawHold } from "./drawheight";
 
@@ -218,6 +219,22 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
 
     // 0. The take of money owed (`makeSalFineGiver`, below).
     if (move.kind === "fine" || move.kind === "purchase") return fineGiver ? fineGiver(move) : null;
+
+    // His own roll belongs to his call, never to the dealer's change gesture.
+    // A variant we do not perform must also decline the roll, not just its stacks.
+    if (move.ownBreak !== undefined) {
+      if (move.action !== "call" || move.variant !== 0) return null;
+      const name = playedFor(move.action, move.variant, clipNames).name;
+      if (name !== "sal.action.call.1") return null;
+      const keys = PERF_KEYS.get(name), track = tracks.get(name);
+      if (!keys || !track) return null;
+      const grab = heldIndexOf(keys, p => p === "chips_grab");
+      if (grab < 0) return null;
+      const release = heldStepOf(keys, p => p === "call_set", grab + 1);
+      if (release <= keys.held[grab]!) return null;
+      const base = makeSteps(track, "R", move, keys.held[grab]!, release);
+      return ownCallStepsOf(move, k, { ...base, holdAt: paidTrack(base) });
+    }
 
     // 0b. A roll of the player's he breaks and the stacks of its change (./rollbreak.ts): his body has no clip
     // for it, his arm is laid by that plan, and the steps are the plan's.
@@ -477,5 +494,7 @@ export const registerSalHandSteps = (man: BuiltSal, cfg: ShowcaseConfig): (() =>
     man.pose(HOME_PERFORMANCE, 0);
     man.root.updateMatrixWorld(true);
   }
-  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }, backReach));
+  const offSteps = registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }, backReach));
+  const offCall = tracks.has("sal.action.call.1") ? registerOwnBreak("Sal", "call", takesOwnCall) : null;
+  return () => { offCall?.(); offSteps(); };
 };

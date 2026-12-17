@@ -11,9 +11,9 @@
 // THE SPLIT is by the man whose registered giver the table asked for the piece's steps: the stamp's man (`mvSeat`,
 // the row's `man`). It is not by the roll's owner, not by a seed or a tick, and not by what fails:
 //   "dealer"  the stamp's man is the dealer and the piece carries NO mark of an own break;
-//   "own"     the stamp's man is a seated man who is not the dealer and the piece carries the table's mark of an own
-//             break (`mvOwn`);
-//   anything else is UNCLASSIFIED (the dealer's stamp with an own mark; a man's stamp of a roll kind with no mark;
+//   "own"     a non-dealer breaks his own roll, or the dealer is the caller paying from his own roll (B10317).
+//             In both cases the table must say so; the latter must also have the matching original call stamp.
+//   anything else is UNCLASSIFIED (a dealer's conflicting own mark; a man's stamp of a roll kind with no mark;
 //   a stamp's man who is no seated man) and is a fault by itself.
 //
 // A SENDING THE TABLE WITHDREW IS NO BREAK THE DEALER CARRIED (the lead's B9243, Dec 16, 2026: "the six
@@ -34,6 +34,7 @@
 // the limit: OPEN, not a pass).
 export type RouteRow = {
   id: string; man: string; kind: string; sent: number; letGo: number;
+  first?: number; ownAct?: string; withdrawn?: boolean;
   steps: "none" | "alone" | "hand";
   /** A giver was registered for the stamp's man on the tick the stamp was first read. */
   giver?: boolean;
@@ -86,8 +87,17 @@ export type Held = { broke: number; ticks: number; missed?: number; missedMm?: n
 export type HeldAfter = { tick: number; alone: boolean; air: number; mm: number; rest?: number };
 export type Route = "dealer" | "heldback" | "own" | "unclassified";
 
+// Identity is independent of outcome. A missing giver, bad grip or unfinished
+// ride on a genuine call stays in the own audit and fails it, never drops out.
+export const isDealerOwnCall = (r: RouteRow, dealer: string): boolean =>
+  dealer === "Sal" && r.man === dealer && r.kind === "roll_in" && /^roll\.Sal\.[0-9]+$/.test(r.id) &&
+  r.own?.owner === dealer && r.own.fromHand === false && r.ownAct === "call" &&
+  Number.isSafeInteger(r.sent) && r.sent >= 0 && r.first === r.sent + 1 && r.own.tick === r.first &&
+  !r.held && !r.again && !r.withdrawn;
+
 export const routeOf = (r: RouteRow, dealer: string, men: readonly string[]): Route => {
   if (!men.includes(r.man)) return "unclassified";
+  if (isDealerOwnCall(r, dealer)) return "own";
   if (r.man === dealer) return r.own ? "unclassified" : r.held ? "heldback" : "dealer";
   return r.own && !r.held ? "own" : "unclassified";
 };

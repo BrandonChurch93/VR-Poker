@@ -57,6 +57,25 @@ describe("a broken roll is the dealer's or a man's own by whose giver was asked,
     expect(one(ownRoll({ own: undefined }))).toEqual(["no mark of an own break"]);
   });
 
+  it("Sal the caller pays his own roll, not a roll he is changing for the table", () => {
+    const own = { tick: 101, owner: "Sal", fromHand: false, lay: LAY };
+    const r = ownRoll({ id: "roll.Sal.0", man: "Sal", first: 101, ownAct: "call", own, restOwner: "Sal" });
+    expect(routeOf(r, "Sal", MEN)).toBe("own");
+    expect(ownLacks(r, 60)).toEqual([]);
+    const missing = { ...r, giver: false };
+    expect(routeOf(missing, "Sal", MEN)).toBe("own");
+    expect(ownLacks(missing, 60)).toContain("no giver registered for Sal");
+    const bad: Partial<RouteRow>[] = [
+      { id: "roll.You.0" }, { id: "roll.Sal.fake" }, { kind: "change_out" }, { ownAct: "break a roll" },
+      { ownAct: undefined }, { first: 102 }, { sent: 99 }, { own: { ...own, tick: 99 } },
+      { own: { ...own, owner: "You" } }, { own: { ...own, owner: null } }, { own: { ...own, fromHand: true } },
+      { held: { broke: 101, ticks: 1 } }, { withdrawn: true }, { again: { broke: 101, unheld: true } },
+    ];
+    for (const change of bad) expect(routeOf({ ...r, ...change }, "Sal", MEN), JSON.stringify(change)).toBe("unclassified");
+    expect(routeOf({ ...r, own: undefined }, "Sal", MEN)).toBe("dealer");
+    expect(routeOf(r, "Sal", ["Donnie", "Vince"])).toBe("unclassified");
+  });
+
   it("THE SPLIT IS BY THE STAMP'S MAN AND THE TABLE'S MARK, NOT BY THE OWNER OR BY WHAT FAILS: the unclassified are named, none is lost, none is twice", () => {
     // The dealer serving Vince: Vince's roll, the dealer's stamp, no mark: the dealer's route, though the owner is a man.
     expect(routeOf(dealerRoll({ id: "roll.Vince.0" }), "Sal", MEN)).toBe("dealer");
