@@ -562,6 +562,8 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
     for (const t of things.list) {
       // `gone` names an order (every thing of it goes) or a row of `made` (every thing it made goes).
       if (!t || (t.data?.bought !== uid && t.data?.made !== uid) || t.where === "away") continue;
+      // An evicted order can leave a visible spill and shards; stepBroken owns their cleanup.
+      if (t.data.broken === true) continue;
       // A thing in a hand is never taken out of it: the shop's rule sends away only what is out of view.
       // But what a use was made out of on this tick is used up, in a hand or not (a roll of quarters cracked),
       // and so is a thing the shop names in `usedUp` on this tick (a launched rocket: nothing is made of it).

@@ -13,7 +13,7 @@ One rule over all of it: **the state changes only at a tick, from the seed and t
 | Slice | Owner folder (the only writer) | Holds |
 | --- | --- | --- |
 | `world.game` | `src/game` | `view` (the `TableView` of `src/game/events.ts`: night, hand, stage, whose turn, every seat's money, the pot, the player's cards), `pending` (what the game waits for, from whom), `happenings` (this tick's `GameEvent`s), `waitingSince` |
-| `world.things` | `src/scenes/table` | `list` of every loose thing: `id`, `kind`, `p`, `q`, `v`, `w`, `asleep`, `heldBy`, `where` (`table`, `floor`, `hand`, `man`, `air`, `away`), `owner`, `data` |
+| `world.things` | `src/scenes/table` | `list` of every loose thing: `id`, `kind`, `p`, `q`, `v`, `w`, `asleep`, `heldBy`, `where` (`table`, `floor`, `hand`, `man`, `air`, `shards` for visible settled debris, `away`), `owner`, `data` |
 | `world.hands` | `src/hands` | `left`, `right` (wrist, pinch, curl, `holds`, `grip`, `gripBlend`), `head`, `reading` (moves inside the commit wait), `moves` (moves that commit this tick), `presses`, `cardsTapped` (for one tick: the side of an open hand that tapped his own lying cards while a check would be legal; no move goes with it) |
 | `world.men` | `src/scenes/sal`, `vince`, `donnie` (each writes only `world.men.<its man>`) | `action`, `variant`, `actionSince`, `busyUntil`, `lookAt`, `lineId`, `lineSince`, `temper`, `tells`, `tellSince`, `tellUntil` (section M); at a cut `cut`, `cutOf`, `before`, `befores`, `beforesLong`, `carried`, and the optional `homing` (section K) |
 | `world.room` | `src/scenes/room` | `lamp`, `fan`, `beads`, `neon`, `radio`, `marks` |

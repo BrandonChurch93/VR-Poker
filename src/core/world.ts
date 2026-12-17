@@ -127,7 +127,8 @@ export interface GameSlice {
   over: boolean;
 }
 
-export type ThingPlace = "table" | "floor" | "hand" | "man" | "air" | "away";
+/** Shards retain their landing pose and ground but no longer support, collide or move as an intact vessel. */
+export type ThingPlace = "table" | "floor" | "hand" | "man" | "air" | "shards" | "away";
 /** One loose thing. world.things, owned by src/scenes/table. */
 export interface Thing {
   /** Unique for the night: "card.3", "stack.You.4", "roll.You.1", "glass.1", "keys", "lighter.1". */

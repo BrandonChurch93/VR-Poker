@@ -348,7 +348,7 @@ export const realTablePort = (): TablePort => {
   // A named reverse stroke and an ordinary reach must agree. A surrendered
   // roll, staked keys and money still on its way are not available to either.
   const unavailable = (world: Readonly<World>, t: Thing): boolean =>
-    isBrokenRoll(t) || stakedKeys(world, t) || notYetThere(world, t);
+    t.data?.broken === true || isBrokenRoll(t) || stakedKeys(world, t) || notYetThere(world, t);
   const grabbableBy = (world: Readonly<World>, hand: HandSide | null): ThingShape[] => {
     const other: HandSide | null = hand === null ? null : hand === "left" ? "right" : "left";
     const out: ThingShape[] = [];
@@ -387,7 +387,7 @@ export const realTablePort = (): TablePort => {
       // (isBrokenRoll; the lead's B8733, B8758). While the table still has it held by the player (the lead's B8953
       // and B8958, Dec 16, 2026: "no detaching cash from someone still holding it"; rollways.ts, handOffHeldRolls)
       // the hand keeps it: it leaves that hand by the dealer's hand at it or by the player's own let go.
-      return t && t.where !== "away" && t.where !== "man" && (!isBrokenRoll(t) || t.heldBy !== null) && !stakedKeys(world, t) && !reclaimedHold(world, t) ? seenShapeOf(world, t) : null;
+      return t && t.data?.broken !== true && t.where !== "away" && t.where !== "man" && (!isBrokenRoll(t) || t.heldBy !== null) && !stakedKeys(world, t) && !reclaimedHold(world, t) ? seenShapeOf(world, t) : null;
     },
     near: (world, point, reach, hand) =>
       exposedFirst(world, hand, point, grabbableBy(world, hand)

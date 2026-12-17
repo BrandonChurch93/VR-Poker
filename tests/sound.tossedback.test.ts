@@ -11,7 +11,7 @@
 // list's own sound of that thing coming down on that top.
 //
 // The nights are the joined game (startNight). The bottle goes the whole real way: the scripted hand takes it and
-// tosses it off the table, it breaks on the floor, the table brings it back whole. The keys and the ranking card are
+// tosses it off the table, it breaks on the floor, it cannot return for free. The keys and the ranking card are
 // laid on the floor by the test (the state a stray has) and the table's own bringBackStrays does the rest.
 // The bars are ticks and places. Seconds are printed as measures. A real headset is UNKNOWN.
 import { describe, expect, it } from "vitest";
@@ -79,21 +79,14 @@ describe("a thing a man tosses back to its place", () => {
     }
   });
 
-  it("the whiskey bottle the player breaks on the floor comes back whole from a man's hand and is heard set down at its place, once", () => {
+  it("the whiskey bottle the player breaks on the floor sounds once and does not come back (B10256)", () => {
     const r = back("whiskey_bottle", [{ do: "take", hand: "right", thing: "whiskey_bottle" }, { do: "wait", seconds: 0.5 }, { do: "toss", hand: "right", toward: [0.9, 1.6] }]);
-    expect(r.cameBack).toBeGreaterThan(0);
-    expect(["Sal", "Vince", "Donnie"]).toContain(r.by);
-    expect(r.leftHand).toBeGreaterThan(r.cameBack);
-    expect(r.atRest).toBeGreaterThan(r.leftHand);
-    expect(r.landedZero).toBe(r.atRest);
-    expect(r.t.data.broken).not.toBe(true);
-    const downs = r.heard.filter((e) => e.id === "bottle.down");
-    expect(downs.length).toBe(1);
-    expect(downs[0]!.tick).toBe(r.atRest);
-    expect(off(downs[0]!, r.t)).toBeLessThan(0.01);
-    // In his hand and in the air it makes no sound of a bottle.
-    expect(r.heard.filter((e) => e.id.startsWith("bottle.") && e.tick < r.atRest).map((e) => `${e.tick} ${e.id}`)).toEqual([]);
-    console.log(`the bottle: back by ${r.by} at tick ${r.cameBack}, out of his hand ${r.leftHand}, at rest ${r.atRest} (${((r.atRest - r.cameBack) / r.hz).toFixed(2)} s, measure), bottle.down at ${downs[0]!.tick}, ${(off(downs[0]!, r.t) * 1000).toFixed(0)} mm from it`);
+    expect(r.cameBack).toBe(-1);
+    expect(r.t.where).toBe("shards");
+    expect(r.t.data.broken).toBe(true);
+    const played = r.world.sound.events.filter(e => e.action === "play" && e.id.startsWith("bottle."));
+    expect(played.map(e => e.id)).toEqual(["bottle.smash"]);
+    expect(played[0]!.tick).toBe(r.t.data.brokeTick);
   }, 120000);
 
   it("the car keys and the ranking card that lie on the floor come back and are heard at their place, once each", () => {

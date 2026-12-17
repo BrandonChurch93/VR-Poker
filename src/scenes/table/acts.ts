@@ -12,15 +12,13 @@
 //
 // BROKEN (things.ts, breakOn, says the row and sets `data.broken`; stepBroken here does the rest):
 //   cue "glass.smash" | "bottle.smash" | "beer.smash"   on the tick of the hit or landing that broke it.
-//   A broken thing is no thing to take or pour: it lies where it broke, in no hand's reach (queries.ts,
-//   grabbable), and BROKEN.cleanSeconds later it is cleared: one that has a place of its own on the table (a
-//   man's glass, the player's glass, the house's whiskey bottle) comes back whole from the nearest man's hand as
-//   a stray does (`came_back`), a glass empty, the bottle full; a bought one is away and stays broken (the
-//   shop reads `data.broken`). One that broke on the floor and always comes back is brought by the strays' own
-//   rule on the tick it lies still, as before. Until cleared, brokendraw.ts draws the pieces, even for purchases.
+//   Kit 13 §§5–7: a new player vessel is a purchase, not a stray. A man's own glass is his to replace.
+//   Until tidied between hands, brokendraw.ts draws the pieces, even for purchases.
 import type { ClockNumbers } from "../../core/tick";
-import type { Thing, ThingsSlice, Vec3 } from "../../core/world";
-import { comeBack } from "./queries";
+import type { Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import { qTurn, qUnit } from "./kinds";
+import { wetRadiusOf, wetSpotsOf } from "./pour";
+import { comeBack, isMans } from "./queries";
 
 const at3 = (t: Thing): Vec3 => [t.p[0], t.p[1], t.p[2]];
 const byId = (things: ThingsSlice, id: string): Thing | undefined => things.list.find((t) => t && t.id === id);
@@ -45,36 +43,52 @@ export const sayTaken = (things: ThingsSlice, id: string, tick: number): void =>
 };
 
 export const BROKEN = {
-  /** A broken thing is cleared this long after it broke, seconds. */
+  /** Earliest cleanup, seconds after impact. */
   cleanSeconds: 3,
   /** What a thing that comes back whole holds. */
-  fill: { glass: 0, whiskey_bottle: 1 } as Record<string, number>,
+  fill: { glass: 0 },
 } as const;
 
+/** Require the entire debris field behind the eyes, not just a centre outside a guessed field of view.
+ * brokendraw.ts: spread <= 185 mm + scaled shard < 40 mm; include lift, stereo and pose margin.
+ * A missing/bad sample can leave a plausible fallback on the hands. Require both readings. */
+const unseen = (things: ThingsSlice, t: Thing, head: Pose | undefined): boolean => {
+  if (!head || !Array.isArray(head.p) || !Array.isArray(head.q) || head.p.length !== 3 || head.q.length !== 4 ||
+      !head.p.every(Number.isFinite) || !head.q.every(Number.isFinite) || !(Math.abs(Math.hypot(...head.q) - 1) < 0.01)) return false;
+  const [a, b, c] = qTurn(qUnit(head.q), [0, 0, 1]);
+  const behind = (x: number, y: number, z: number, r: number) =>
+    a * (x - head.p[0]) + b * (y - head.p[1]) + c * (z - head.p[2]) > r + 0.06;
+  if (!behind(t.p[0], t.p[1], t.p[2], 0.24)) return false;
+  // Setting the vessel away also removes any earlier pours it recorded, possibly across the room.
+  let clear = true;
+  if (typeof t.data.wet0L === "number") wetSpotsOf(things, (x, y, z, l, _tick, _on, from) => {
+    if (from === t && !behind(x, y, z, wetRadiusOf(l))) clear = false;
+  });
+  return clear;
+};
+
 /** One tick of what is broken, after the free things have stepped and before the strays are brought back. */
-export const stepBroken = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {
+export const stepBroken = (world: World, head: Pose | undefined, tick: number, clock: ClockNumbers): void => {
+  const things = world.things;
   for (const t of things.list) {
     if (!t || !t.data || t.data.broken !== true) continue;
-    if (t.data.path !== true) {
-      // A broken one holds nothing (the pours pass it over, glass.ts stepLiquids).
-      if ("fill" in t.data && t.data.fill !== 0) t.data.fill = 0;
-      if (t.where === "away" || t.where === "man" || t.heldBy !== null) continue;
-      const since = typeof t.data.brokeTick === "number" ? tick - t.data.brokeTick : Infinity;
-      if (since < Math.round(BROKEN.cleanSeconds * clock.tickHz)) continue;
-      if (!comeBack(things, t, tick, clock)) {
-        // No house replacement for a purchase. The shop still needs its broken flag.
-        t.where = "away";
-        t.v = [0, 0, 0];
-        t.w = [0, 0, 0];
-        t.asleep = true;
-        continue;
-      }
+    if ("fill" in t.data && t.data.fill !== 0) t.data.fill = 0;
+    if (t.where === "away" || t.where === "man" || t.heldBy !== null || t.data.path === true) continue;
+    // Preserve every physical landing and the final ground. At rest no invisible upright collider remains.
+    if (t.asleep && (t.where === "table" || t.where === "floor")) t.where = "shards";
+    const since = typeof t.data.brokeTick === "number" ? tick - t.data.brokeTick : Infinity;
+    if (since < Math.round(BROKEN.cleanSeconds * clock.tickHz)) continue;
+    if (t.kind !== "glass" || !isMans(t)) {
+      const view = world.game.view;
+      if (t.where === "shards" && view?.stage === "none" && view.handNumber > 0 &&
+          unseen(things, t, head) && unseen(things, t, world.hands?.head)) t.where = "away";
+      continue;
     }
-    // Clear on the release tick itself. Otherwise the man's launch point draws a frame of shards.
+    if (!comeBack(things, t, tick, clock)) continue;
     delete t.data.broken;
     delete t.data.brokeTick;
     delete t.data.brokeOn;
     delete t.data.brokeFill;
-    if (t.kind in BROKEN.fill) t.data.fill = BROKEN.fill[t.kind]!;
+    t.data.fill = BROKEN.fill.glass;
   }
 };

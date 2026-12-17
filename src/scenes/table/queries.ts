@@ -286,7 +286,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
     return poseFan(things, "You", grip, side).length > 0;
   }
   const t = thingById(things, id);
-  if (!t || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t)) return false;
+  if (!t || t.data.broken === true || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t)) return false;
   if (isCard(t)) {
     // B9872: provenance belongs to this grip, never to a normal pull from the fan.
     if (t.data.rowPickup) delete t.data.rowPickup;
@@ -1094,6 +1094,7 @@ export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | n
  * hand along a computed path. (The man's reach for it and his look are the men's units' acting.)
  */
 export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, by?: ManName): boolean => {
+  if (t.data.broken === true && !(t.kind === "glass" && isMans(t))) return false;
   const home = homeOf(things, t);
   if (!home) return false;
   const from = clampInRoom(t.p);

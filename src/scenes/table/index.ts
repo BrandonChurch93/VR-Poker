@@ -580,7 +580,7 @@ export const system: System = {
     warmFreePlace(world.things, ctx.clock);
   },
 
-  step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
+  step(world: World, inputs: Inputs, tick: number, ctx: Ctx) {
     const things = world.things;
     repairTableThings(things.list);
     const clock = ctx.clock;
@@ -764,8 +764,8 @@ export const system: System = {
     stepPours(things, safeTick, clock.tickHz, world);
     // A glass held up, a clink, a man's sip out of his own glass (drinks.ts; B8051).
     stepDrinks(world, safeTick, clock.tickHz);
-    // What broke is cleared and comes back whole (acts.ts; B8053, batch 5).
-    stepBroken(things, safeTick, clock);
+    // Settled debris waits for a safe gap, never holding up the next hand.
+    stepBroken(world, inputs?.head, safeTick, clock);
     bringBackStrays(things, safeTick, clock, "floor");
   },
 
