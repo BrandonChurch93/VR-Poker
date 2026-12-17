@@ -684,3 +684,25 @@ describe("5. a bought dart thrown at the dartboard by a led wrist, nothing playe
     expect(got.heard.filter((h) => onAMan(h) && !h.startsWith("use.darts.bull ")), got.says).toEqual([]);
   });
 });
+
+describe("RED WITNESS (the lead's B9605, B9608): one flick of the lighter stands once in the shop's own list of what the hands did", () => {
+  // SEEN RED Dec 16, 2026 on dead6fa2 (d7e3ad5e4 with this file): night.set.shop.heardByHands() holds the row
+  // "work lighter.flick" TWICE on the one tick of one flick. STATED by reading src/shop/system.ts: the row is
+  // written by `note("work", use)` for the use the hands gave, and again three lines on, beside
+  // engine.raiseTableName("lighter.flick"). The lighter is lit once; only the list has two rows.
+  it("the room's lighter taken by the left hand and its wheel worked by the led index finger: the lighter is lit, and the list holds `work lighter.flick` once for the tick of the flick", () => {
+    const n = nightByHands();
+    const { world } = n;
+    n.night.engine.step(30);
+    const from = world.tick;
+    taken(n, "left", "lighter");
+    n.leadAndWork("left", world.hands.left.wrist.p, 2, 60);
+    play(n, 80);
+    const rows = byHandsSince(n, from);
+    const flicks = rows.filter((r) => r.startsWith("work lighter.flick on tick "));
+    console.log(`MEASURED lighter flick: lit ${String(world.shop.lighterLit)}; by the hands since tick ${from}: ${rows.join(", ") || "nothing"}`);
+    expect(world.shop.lighterLit, rows.join(", ")).toBe(true);
+    expect(flicks.length, rows.join(", ")).toBeGreaterThanOrEqual(1);
+    expect(flicks, "the same flick is written more than once").toEqual([...new Set(flicks)]);
+  });
+});
