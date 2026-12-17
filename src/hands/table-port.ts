@@ -30,7 +30,7 @@ import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape, Upright } from "./port";
 import { moreOf } from "./system";
 import { exposedPrint } from "./print-pile";
-import { exposedStack } from "./stack-pile";
+import { exposedStack, pileFloor } from "./stack-pile";
 
 /** The hands' fan thing lies this far below the middles of its cards (as in the hands' own fake table). */
 const FAN_OUT_M = FAN_PLATE_BELOW_MIDDLES_M;
@@ -253,9 +253,13 @@ const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near:
   // closing hand had shifted a resting stack 11.83 to 16.05 mm; MEASURED since, the table's pile rule lays a stack
   // on another up to 67 mm off along its long side and 31.5 mm along its short, and from 17 mm on the reach
   // offered the stack under it). The pinch's point is carried straight down from the wrist's height, as for the
-  // photographs above: a reach from the side or from below the lower stack's top keeps its own order, a stack
-  // that moves or is a man's is not promoted, and nothing is read from the things' names.
-  if (point[1] < base.p[1] + base.halfHeight) return near;
+  // photographs above. B10419: a hand that comes from above sinks its pinch into a pile as easily as it stops on
+  // it (MEASURED, a controller in the night: asked 5.8 mm under the top of the stack under the upper, 11.8 mm
+  // under the pile's top, the wrist 29.6 mm over the point; it took the stack from under), so a point anywhere
+  // in the pile, down to the underside of the lowest stack the reached one rests on, takes the top over it. A
+  // point under the whole pile, a wrist not over the tops, a point beside the outlines, a stack that moves or
+  // is a man's keep the reach's own order, and nothing is read from the things' names.
+  if (point[1] < pileFloor(base, near)) return near;
   const from: Vec3 = [point[0], world.hands[hand].wrist.p[1], point[2]];
   const top = exposedStack(base, near, from, [0, -1, 0], s =>
     (s.owner === "You" || s.owner === null) && world.things.list.some(t => t.id === s.id && lies(t) && t.asleep));

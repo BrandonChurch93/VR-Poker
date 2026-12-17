@@ -20,6 +20,31 @@ const restsOn = (a: Banded, b: Banded): boolean => {
   return true;
 };
 
+// Only a stack that lies flat on the table, turned about the upright as it may be.
+const lyingFlat = (s: ThingShape): s is Banded => {
+  if (s.kind !== "stack" || s.where !== "table" || !s.flatHalf) return false;
+  const tilt = s.q[0] ** 2 + s.q[2] ** 2;
+  return Math.min(tilt, 1 - tilt) <= 1e-6;
+};
+
+/**
+ * THE UNDERSIDE OF THE PILE A LYING STACK IS OF (the lead's B10419, Dec 17, 2026: "inside a continuous supported
+ * pile"; "a point genuinely below the whole pile ... is still a negative"): the lowest underside of the lying
+ * stacks `base` rests on, directly or through others (its own where it rests on none). Whose the stacks are is
+ * not asked: a pile is what rests on what.
+ */
+export const pileFloor = (base: ThingShape, shapes: readonly ThingShape[]): number => {
+  let floor = base.p[1] - base.halfHeight;
+  if (!lyingFlat(base)) return floor;
+  const pile = [base];
+  for (const s of shapes.filter(lyingFlat).sort((a, b) => b.p[1] - a.p[1])) {
+    if (s === base || !pile.some(upper => restsOn(s, upper))) continue;
+    pile.push(s);
+    floor = Math.min(floor, s.p[1] - s.halfHeight);
+  }
+  return floor;
+};
+
 /**
  * THE STACK A HAND COMES DOWN ON (the lead's B10380, Dec 17, 2026: "shared oriented-outline, topmost-supported
  * selection for both hands, using genuine projected grip/ray, not object name"). One question for the fingers'
@@ -42,12 +67,7 @@ export const exposedStack = (
   eligible: (s: ThingShape) => boolean,
 ): ThingShape => {
   if (base.kind !== "stack" || ray[1] >= -1e-6) return base;
-  const banded = (s: ThingShape): s is Banded => {
-    if (s.kind !== "stack" || s.where !== "table" || !s.flatHalf || !eligible(s)) return false;
-    // Only a stack that lies flat, turned about the upright as it may be.
-    const tilt = s.q[0] ** 2 + s.q[2] ** 2;
-    return Math.min(tilt, 1 - tilt) <= 1e-6;
-  };
+  const banded = (s: ThingShape): s is Banded => lyingFlat(s) && eligible(s);
   const covers = (s: Banded) => {
     const t = (s.p[1] + s.halfHeight - from[1]) / ray[1];
     if (t <= 0) return false;
