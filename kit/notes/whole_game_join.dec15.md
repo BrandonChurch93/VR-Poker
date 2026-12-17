@@ -863,3 +863,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED IT6 efcde7d2f1ab: headset.b10137-last-ante 1, shop.slidegrab 11: 2 files / 12 tests passed, 84 s.
 - STATED: lead's B10564 trial d1ff6cff2ba9 (32bee25b13d8 runtime 7 files, d1ff6cff2ba9 tests 7 files) staged as its own ref on join-C1; bundle sha256 54fc448d…f0d2 checked; queued after the fan job. It changes tests/table.awardride.test.ts too. Not run yet.
 - UNKNOWN: SFB2/SFA2 fan readings (running), g_19/g_20 on IT6, a headset.
+
+### 11:20 AM MT Dec 17 — fan controls, B10587 composition staged (private; nothing MET)
+- MEASURED SFB2 9f6111ee57e0 (IT4 + B, A2 off): fancarry row 7 red seed 5, 48 ticks over 28 mm (most 128.8); row 8 red on its trigger, seed 35 deal 25848 "outside a cut sip's ease" (pin: inside), cards 19.7 mm at most. SFA2 c5812e075c5f (A2 on): row 7 passes (26.3 mm), row 8 same trigger red; fansteps 6 passed; stock fanaim rough seed 1987 still red (Sal most 135.5 mm, 99.73% inside 70); fanclear row 16 red (origin UNKNOWN). Family still running.
+- STATED by the lead (B10587): men's Donnie raise 4db67f3724 goes over the Sal raise/ante trial, not V2. C1SD d29c9a926aa1 = d1ff6cff2ba9 + the change 6711baf305..4db67f3724 (three-way, no conflict, no file in common, V2's reach.ts lines absent). Not run yet.
+- MEASURED: config/showcase.json blob b2077195d72d on ABC, IT6, C1SD ("cap": 26400, authorizedCredits 25000, paidCallsOpen false); main 3c37b7bf0c has blob 9358a1cd165e ("cap": 25000).
+- UNKNOWN: C1S and C1SD nights; a headset.
