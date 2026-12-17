@@ -33,6 +33,7 @@ import {
   shapeAt, system, thingById, type Landing,
 } from "../src/scenes/table";
 import { startNight } from "../src/capture/worldtake";
+import { SHOP_WAIT_LIMIT_SECONDS } from "../src/shop/cap";
 
 const clock = clockNumbers();
 const reachTicks = Math.max(1, Math.round(config.shop.reachUnderSeconds * clock.tickHz));
@@ -316,8 +317,27 @@ describe("a played night", () => {
     const want: Record<string, Landing[]> = {};
     /** The things seen on their way into the pot while Sal took the price or reached under, by order. */
     const bets: Record<string, Set<string>> = {};
-    for (let t = 1; t <= 30 * clock.tickHz; t++) {
+    // Played until the three orders are bought, not for a number of seconds (the lead's B10415). The search ends
+    // at the most the shop's own guard lets three orders take: each may wait SHOP_WAIT_LIMIT_SECONDS for Sal, then
+    // his reach under and the slide. Every tick to the last order's landing is read as before; none is passed over.
+    const UIDS = script.map((_, i) => `bought.${i + 1}`);
+    const PLAYED_MOST = UIDS.length * (Math.round(SHOP_WAIT_LIMIT_SECONDS * clock.tickHz) + reachTicks + slideTicks);
+    /** Each order by the world's own ticks: ordered, its price held, Sal reaching under, the slide begun, bought. */
+    const when: Record<string, { item: string; ordered: number; paid: number; reach: number; slide: number; bought: number }> = {};
+    /** The orders the shop let go unserved (TABLE'S FULL, NO MONEY), by item and tick. */
+    const denied: string[] = [];
+    let allBoughtAt = -1;
+    for (let t = 1; t <= PLAYED_MOST && allBoughtAt < 0; t++) {
       played.engine.step(1);
+      for (const o of w.shop.orders) when[o.uid] ??= { item: o.item, ordered: o.tick, paid: -1, reach: -1, slide: -1, bought: -1 };
+      for (const h of w.shop.held) if (when[h.uid] && when[h.uid].paid < 0) when[h.uid].paid = t;
+      if (w.shop.serve && when[w.shop.serve.uid]) {
+        const o = when[w.shop.serve.uid];
+        if (w.shop.serve.phase === "reaching_under" && o.reach < 0) o.reach = t;
+        if (w.shop.serve.phase === "sliding" && o.slide < 0) o.slide = t;
+      }
+      for (const b of w.shop.bought) if (when[b.uid] && when[b.uid].bought < 0) when[b.uid].bought = t;
+      for (const d of [...w.shop.full.map((x) => `${x.item} left for want of room on tick ${x.tick}`), ...w.shop.short.map((x) => `${x.item} left for want of dollars on tick ${x.tick}`)]) if (!denied.includes(d)) denied.push(d);
       const s = w.shop.serve;
       if (s && s.phase !== "sliding") {
         for (const th of w.things.list) if (th.data.path === true && Math.hypot(Number(th.data.toX), Number(th.data.toZ)) < 0.1) (bets[s.uid] ??= new Set()).add(th.id);
@@ -340,8 +360,16 @@ describe("a played night", () => {
         }
         seen[uid].made = made.length;
       }
+      if (UIDS.every((uid) => (when[uid]?.bought ?? -1) > 0)) allBoughtAt = t;
     }
-    console.log(`MEASURED, a played night's serves: ${JSON.stringify(seen)}`);
+    console.log(`MEASURED, a played night's serves: ${JSON.stringify(seen)}; by tick ${JSON.stringify(when)}; all bought on tick ${allBoughtAt} of at most ${PLAYED_MOST}`);
+    expect(denied, "orders the shop let go unserved").toEqual([]);
+    expect(UIDS.map((uid) => `${uid} ${when[uid]?.item}`), "the three orders, as pressed").toEqual(script.map((line, i) => `bought.${i + 1} ${line.presses[0].slice("shop.buy:".length)}`));
+    for (const uid of UIDS) {
+      const o = when[uid];
+      expect([o.paid > o.ordered, o.reach > o.paid, o.slide > o.reach, o.bought > o.slide], `${uid} (${o.item}): ordered ${o.ordered}, price held ${o.paid}, reach ${o.reach}, slide ${o.slide}, bought ${o.bought}`).toEqual([true, true, true, true]);
+    }
+    expect(allBoughtAt, `the three were not all bought by tick ${PLAYED_MOST}: ${JSON.stringify(when)}`).toBeGreaterThan(0);
     expect(Object.keys(seen).sort()).toEqual(["bought.1", "bought.2", "bought.3"]);
     expect(seen["bought.1"].made).toBe(1);
     expect(seen["bought.2"].made).toBe(3);
