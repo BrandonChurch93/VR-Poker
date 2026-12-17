@@ -569,6 +569,27 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
    * grasp stays. No draw from the stream.
    */
   const takenOff = (world: Readonly<World>, hand: HandSide, shape: ThingShape, pose: HandPose): HandPose => {
+    // On the floor beside the chair the usual palm-down pinch can put the wrist below the
+    // end of the arm even at full lean. Point the hand along the reach and stop the wrist
+    // inside the two bones. The ordinary contact test still decides whether it can close.
+    if (REACH.on && shape.where === "floor" && !shape.flat && shape.boxHalf) {
+      const shoulder = shoulderOf(hand, c);
+      const limit = BOUND.armM + REACH.leanMostM - 0.002;
+      const grip = gripFor(hand, shape);
+      if (grip.name === "pinch" && dist(pose.p, shoulder) > limit) {
+        const offset = carriedAt(grip);
+        // Start with the grip at the turn the thing already has. Roll about its long
+        // edge only: tilting a long thing down drives one end through the floor.
+        const square = qMul(shape.q, qConj(grip.thingInHand.q));
+        const axis = rot(shape.q, shape.boxHalf[0] >= shape.boxHalf[2] ? [1, 0, 0] : [0, 0, 1]);
+        const from = cross(axis, rot(square, offset));
+        const aim = cross(axis, sub(shape.p, shoulder));
+        const angle = Math.atan2(dot(axis, cross(from, aim)), dot(from, aim));
+        const q = tidyQ(qMul(qAxis(axis, angle), square));
+        const arm = sub(wristFor(q, offset, shape.p), shoulder);
+        return { ...pose, q, p: tidy3(add(shoulder, scale(arm, limit / Math.max(limit, far(arm))))) };
+      }
+    }
     if (shape.kind !== "stack" || shape.where !== "table") return pose;
     const ok = (to: HandPose): boolean => solidClear(world, hand, to, shape.id) >= KEEP_OFF_M + 0.001;
     if (ok(pose)) return pose;

@@ -13,12 +13,16 @@ import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import type { Inputs, Thing, Vec3, World } from "../src/core/world";
-import { dist } from "../src/hands/math";
+import { depthInHeld, gripFor, heldAs } from "../src/hands/grips";
+import { add, dist, qConj, rot, sub } from "../src/hands/math";
 import { BOUND, REACH } from "../src/hands/reach";
+import { HAND, handPoints, shownCurls, thumbChain } from "../src/hands/skeleton";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
 import { MOUSE_LEAN, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { scriptedHands } from "../src/hands/sources/scripted";
+import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
+import { handsTuning } from "../src/hands/tuning";
 import { kindOf } from "../src/scenes/table/kinds";
 import { FLOOR, LANDING } from "../src/scenes/table/landing";
 import { CRATE, SIDE_TABLE } from "../src/scenes/table/layout";
@@ -33,11 +37,12 @@ const xyz = (p: readonly number[]) => `(${p.map((v) => v.toFixed(3)).join(", ")}
 
 /** What is bought, in order from tick 30 ten ticks apart, and which of them (from 0) the hand goes for. */
 interface Case { name: string; buys: string[]; nth: number }
+const lowPinch: Case = { name: "a flare after a camera", buys: ["camera", "flare"], nth: 1 };
 const CASES: Case[] = [
   { name: "the first boombox", buys: ["boombox"], nth: 0 },
   { name: "the second boombox", buys: ["boombox", "boombox"], nth: 1 },
   { name: "the third boombox", buys: ["boombox", "boombox", "boombox"], nth: 2 },
-  { name: "a flare after a camera", buys: ["camera", "flare"], nth: 1 },
+  lowPinch,
   { name: "a camera after a camera", buys: ["camera", "camera"], nth: 1 },
   { name: "the third camera", buys: ["camera", "camera", "camera"], nth: 2 },
   { name: "a lighter after a camera", buys: ["camera", "lighter"], nth: 1 },
@@ -162,19 +167,58 @@ afterAll(() => {
   REACH.on = wasReach;
 });
 
+/** Follow the actual low box and the pads through the approach, closing and lift (B9696).
+ * A wrist near the floor is not a pickup, and the centre alone misses a buried end. */
+const watchPinch = (world: World, thing: Thing, hand: Side) => {
+  const shape = tablePort.shape(world, thing.id)!;
+  const half = shape.boxHalf!;
+  const grip = gripFor(hand, shape);
+  const startY = thing.p[1];
+  const firstTick = world.tick;
+  const seen = {
+    first: 0, full: 0, pickup: Infinity, skin: 0, thumb: 0, bottom: Infinity,
+    tips: Infinity, wrist: 0, rise: 0, where: shape.where, grip: grip.name,
+  };
+  const step = () => {
+    const h = world.hands[hand];
+    const m = moreOf(world)[hand];
+    const shoulder = add(shoulderOf(hand, config), sub(world.hands.head.p, seatHead));
+    seen.wrist = Math.max(seen.wrist, dist(h.wrist.p, shoulder));
+    const up = rot(qConj(thing.q), [0, 1, 0]);
+    const height = Math.abs(up[0]) * half[0] + Math.abs(up[1]) * half[1] + Math.abs(up[2]) * half[2];
+    seen.bottom = Math.min(seen.bottom, thing.p[1] - height);
+    const fingers = handPoints(hand, h.wrist, h.pinch, h.curl, m.around ?? 0);
+    for (const tip of fingers.tips) seen.tips = Math.min(seen.tips, tip[1] - HAND.tipRadius);
+    if (h.holds !== thing.id) return;
+    if (!seen.first) {
+      seen.first = world.tick - firstTick;
+      seen.pickup = dist(fingers.pinchPoint, thing.p);
+    }
+    seen.rise = Math.max(seen.rise, thing.p[1] - startY);
+    if (!m.thingInHand) throw new Error("a held box has no pose in the hand");
+    seen.skin = Math.max(seen.skin, depthInHeld(hand, shownCurls(h.pinch, h.curl), m.thingInHand, shape, m.wrapped === true, m.around ?? 0));
+    if (h.gripBlend >= 1) {
+      seen.full++;
+      const tip = thumbChain(hand, h.curl[0], m.around ?? 0)[3];
+      seen.thumb = Math.max(seen.thumb, dist(tip, heldAs(grip, h.wrist.q).thumbSeat) - HAND.tipRadius);
+    }
+  };
+  return { seen, step };
+};
+
 /** The made-up player's night: the same buys under the scripted hands, the bound and the lean on. */
-const scripted = (c: Case, hand: Side) => {
+const scripted = (c: Case, hand: Side, fingersOnly = false) => {
   BOUND.on = true;
   REACH.on = true;
   const night = startNight({ preset: "night.later", seed: config.seed });
   const world = night.engine.world;
-  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, [], { fingersOnly });
   let n = 0;
   night.setSource({
     name: "scripted",
     gripBlend: 1,
     at(tick: number, w: Readonly<World>): Inputs {
-      const i = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      const i = hands.at(tick, w);
       const k = (n - 30) / 10;
       if (n >= 30 && Number.isInteger(k) && k < c.buys.length) i.presses.push(`shop.buy:${c.buys[k]}`);
       n++;
@@ -190,23 +234,24 @@ const scripted = (c: Case, hand: Side) => {
   const thing = mine()[c.nth]!;
   const lay: Vec3 = [thing.p[0], thing.p[1], thing.p[2]];
   const where = thing.where;
-  hands.add([{ do: "take", hand, thing: thing.id }] as Parameters<typeof hands.add>[0]);
+  const watch = c === lowPinch ? watchPinch(world, thing, hand) : null;
+  hands.add([{ do: "take", hand, thing: thing.id }]);
+  if (watch) hands.add([{ do: "look", hand }]);
   let held = 0;
   let wristMost = 0;
   let headMost = 0;
-  let lifted = 0;
   for (let k = 0; k < 400; k++) {
     night.engine.step(1);
+    watch?.step();
     const head = world.hands.head.p;
     headMost = Math.max(headMost, dist(head, seatHead));
     if (world.hands[hand].holds !== thing.id) continue;
     held++;
     const S = shoulderOf(hand, config);
     wristMost = Math.max(wristMost, dist(world.hands[hand].wrist.p, [S[0] + head[0] - seatHead[0], S[1] + head[1] - seatHead[1], S[2] + head[2] - seatHead[2]]));
-    lifted = Math.max(lifted, dist(world.hands[hand].wrist.p, lay));
   }
   const told = `${c.name} by the made-up ${hand} hand (bound and lean on): it lay at ${xyz(lay)} (${where}); held ${held} of 400 ticks; wrist at most ${wristMost.toFixed(3)} m from the leaned shoulder (arm ${ARM_M} m); eyes at most ${headMost.toFixed(3)} m from the seat (lean at the most ${REACH.leanMostM} m)`;
-  return { held, wristMost, headMost, told, lay };
+  return { held, wristMost, headMost, told, lay, pinch: watch?.seen };
 };
 
 /** The hand on the thing's own side: the right for a thing right of the seat's middle. */
@@ -255,6 +300,27 @@ describe("what Sal serves can be taken from the seat, the first thing and the on
         expect(own.held, "the hand on its side held it").toBeGreaterThan(0);
         expect(own.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
         expect(own.headMost).toBeLessThanOrEqual(REACH.leanMostM + 0.001);
+        if (c === lowPinch) {
+          const checks = config.hands.checks;
+          for (const run of [own, scripted(c, ownSide(own.lay), true)]) {
+            const p = run.pinch!;
+            console.log(run === own ? "named" : "fingers alone", p);
+            expect(p.where).toBe("floor");
+            expect(p.grip).toBe("pinch");
+            expect(p.first).toBeGreaterThan(0);
+            expect(run.held, "stays in hand until the end").toBe(401 - p.first);
+            expect(p.full).toBeGreaterThan(0);
+            expect(run.held - p.full).toBeLessThanOrEqual(Math.round(checks.blendInSeconds * config.clock.tickHz));
+            expect(p.pickup).toBeLessThanOrEqual(handsTuning.grabReachM);
+            expect(p.wrist).toBeLessThanOrEqual(ARM_M + 0.002);
+            expect(run.headMost).toBeLessThanOrEqual(REACH.leanMostM + 0.001);
+            expect(p.rise, "brought up from the floor above the felt").toBeGreaterThan(config.seat.tableHeightM);
+            expect(p.bottom).toBeGreaterThanOrEqual(-1e-6);
+            expect(p.tips).toBeGreaterThanOrEqual(0);
+            expect(p.skin * 1000).toBeLessThanOrEqual(checks.skinDeepMm);
+            expect(p.thumb * 1000).toBeLessThanOrEqual(checks.thumbSeatMm);
+          }
+        }
       } finally {
         BOUND.on = wasBound;
         REACH.on = wasReach;
