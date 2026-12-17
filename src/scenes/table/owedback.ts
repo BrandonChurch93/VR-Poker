@@ -71,6 +71,11 @@ export const stepOwedBack = (world: World, tick: number, clock: ClockNumbers): v
   if (back.length === 0 || back.some((t) => t.where !== "away" || t.data.path === true)) return;
   const hand = config.game.dealer as ManName;
   const hold = holdPointOf(hand);
+  // No way of theirs begins before the table knows whether his gesture for them is to come (handsteps.ts, stampMen:
+  // one step of his from the stamp; NAMED.refund, the lead's B9457): until then every one is in his hand.
+  // MEASURED before, with his gesture waited for (tests/table.owedbooks BOOKS=hand, seed 1987): the first stack was
+  // 2 ticks on its way with no hand before the wait was known and it was put back.
+  const step = Math.round(clock.tickHz / clock.puppetStepHz);
   // The oldest of them first: it was the lowest of the column he took.
   back.reverse();
   back.forEach((t, k) => {
@@ -83,7 +88,7 @@ export const stepOwedBack = (world: World, tick: number, clock: ClockNumbers): v
     t.data.pile = place.pile;
     t.data.owedBack = tick;
     t.where = "man";
-    startPath(t, place.at, qLying(place.yaw), tick, clock, { delayTicks: 1 + k * 4, waitsWith: "man", by: { seat: hand, kind: "refund", to: "You", nth: k, of: back.length } });
+    startPath(t, place.at, qLying(place.yaw), tick, clock, { delayTicks: 1 + step + k * 4, waitsWith: "man", by: { seat: hand, kind: "refund", to: "You", nth: k, of: back.length } });
   });
   stampTop(back);
   things.owedBack = { tick, hand, to: "You", things: back.map((t) => t.id), stacks: back.length };
