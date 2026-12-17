@@ -64,6 +64,8 @@ export interface PendingServe {
   clockTick: number;
   /** Set when the price was asked before the room was made (ServeGate.priceBeforeRoomFor): the tick it first waited for room. */
   roomWaitSinceTick?: number;
+  /** A bet left this waiting order short. Recheck the price at Sal's next gap, even if the table is full. */
+  betLeftShort?: boolean;
   /**
    * THE PRICE BEFORE THE REACH (B9264): the tick the game took the price while the dealer's hand could come to it
    * (`ServeGate.handTakes`). The order stays `taking_payment`, paid, until his hand has taken the stacks; absent
@@ -145,6 +147,11 @@ export interface ServeGate {
    * ante called 588 ticks before the naming; two things went by Sal's hand and the order left for want of dollars).
    */
   readonly anteOwedDollars?: number;
+  /** What the player can still put in this round. Only guards a take-off for an unpaid order:
+   * it never holds money, changes a price or prevents the player putting his stacks in. */
+  readonly clearingBetDollars?: number;
+  /** Actual nonzero dollars the player put into the pot with a move this tick, excluding the ante. */
+  readonly playerBetDollars?: number;
   /**
    * The order whose price is asked on this tick though the cap has no room for it yet (src/shop/takeoff.ts,
    * "price"; the lead's B8838): a thing would be taken off the table for it now, and a called ante may yet take
@@ -644,6 +651,7 @@ export const stepServeQueue = (
   // order stays in the queue, unpaid, and its guard's clock stands (above: he is kept from it).
   const handNotHome = typeof gate.salServes === "string" && !buying.queue.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding");
   const salKept = gate.level1TalkActive === true || gate.salDealing === true || gate.salTakesMoney === true || gate.tableWaitsOnSal === true || handNotHome;
+  const bet = gate.playerBetDollars ?? 0;
   let earlier = false;
   for (const o of buying.queue) {
     if (o.phase === "delivered") continue;
@@ -651,6 +659,12 @@ export const stepServeQueue = (
     // collection, beginReach can return THIS order to waiting. Don't charge the whole take (and any
     // break for change) to the room guard when it does. The unpaid request tick still counts.
     const collecting = o.phase === "taking_payment" && o.paid && o.priceDueSince !== undefined;
+    // Spending at cards takes priority. Only a real bet that crossed the price while
+    // this order waited for space can end that wait early, not a predicted bet or ante.
+    if (!earlier && !o.paid && o.phase === "waiting" && wallet && bet > 0) {
+      const now = nonPotDollars(wallet, c);
+      if (now < o.paidDollars && now + bet >= o.paidDollars) o.betLeftShort = true;
+    }
     if (o.phase === "queued" || o.phase === "waiting" || collecting) {
       const behind = collecting || earlier || salKept || (gate.takeOffRuns === true && typeof gate.takeOffFor === "string" && gate.takeOffFor !== o.orderId);
       if (behind) o.behindTicks += Math.max(0, safeTick - o.clockTick);
@@ -677,6 +691,15 @@ export const stepServeQueue = (
       const nextIdx = buying.queue.findIndex((o) => o.phase === "queued" || o.phase === "waiting");
       if (nextIdx < 0) break;
       const next = buying.queue[nextIdx];
+      if (next.betLeftShort && !next.paid && wallet) {
+        delete next.betLeftShort;
+        if (nonPotDollars(wallet, c) < next.paidDollars) {
+          buying.queue.splice(nextIdx, 1);
+          events.push("buy.short");
+          short.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
+          continue;
+        }
+      }
       // The cap (B813; B851, 1), asked before the money and before the reach: while no order may go to make
       // room, this order waits: unpaid, no serve, Sal in his rest. No later order passes it. What goes is named
       // only after confirmation: an order he cannot pay for when its wait ends is dropped as

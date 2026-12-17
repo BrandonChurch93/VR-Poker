@@ -184,6 +184,21 @@ const SAL_BODY_FOLLOWS_TICKS = 4;
 /** His action while his hand breaks a roll of the player's: the men's own name for it (src/scenes/sal/built/rollbreak.ts, ROLL_BREAK_ACTION; held equal by tests/shop.breakguard.test.ts). */
 export const SAL_BREAKS_A_ROLL = "break a roll";
 
+/**
+ * An unpaid order must not cost the player an old purchase while he is deciding a bet.
+ * The irreversible part of Sal's reach can straddle turns. Use the public betting limit
+ * for the round, not the current actor's call or the made-up player's next move (B9940).
+ * Chips already in the pot are not part of either the player's wallet or this exposure.
+ */
+export const clearingBetDollars = (view: TableView | null | undefined, c: ShowcaseConfig = defaultConfig): number => {
+  if (!view?.round || !view.turn || view.keysHand || view.player?.allIn || !view.seats?.You?.inHand) return 0;
+  const you = view.seats.You;
+  const level = view.seats[view.turn].putInThisRoundStacks + view.toCallStacks;
+  const behind = Math.max(0, level - you.putInThisRoundStacks);
+  const betsLeft = (view.lastBetOrRaiseBy === null ? 1 : 0) + view.raisesLeftThisRound;
+  return Math.min(you.dollars, (behind + betsLeft * view.betStacks) * c.game.stackValue);
+};
+
 /** The gate of one tick, read from the world alone. Exported for its rows (tests/shop.breakguard.test.ts). */
 export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => {
   // The view can already say before_draw while the order for his next
@@ -196,7 +211,9 @@ export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = def
   );
   const gameMoneySpent: { readonly to: string; readonly stacks: number; readonly what: string }[] = [];
   let gameSpendRefused = false;
+  let playerBetDollars = 0;
   for (const h of world.game.happenings) {
+    if (h.kind === "move" && h.seat === "You" && h.dollars > 0) playerBetDollars += h.dollars;
     if (h.kind === "deal_started" || h.kind === "deal_done" || (h.kind === "cards_swapped" && h.count > 0)) salDealing = true;
     if (h.kind === "money_spent") {
       gameMoneySpent.push({ to: h.to, stacks: h.stacks, what: h.what });
@@ -241,6 +258,7 @@ export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = def
   // An ante called and not yet put in by the player: the game's step in wait is an ante (the men ante first, the
   // player last: src/game/game.ts nextAnte), never in a keys hand (its step is "match_keys").
   const anteOwedDollars = next !== null && next.what === "ante" ? Math.min(c.game.anteStacks * c.game.stackValue, sanitizeSafeDollars(world.game.view?.seats?.You?.dollars, 0)) : 0;
+  const atRisk = clearingBetDollars(world.game.view, c);
   return {
     level1TalkActive,
     salDealing,
@@ -252,6 +270,8 @@ export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = def
     ...(sal.action === "take the money" && sal.args[0] === "purchase" && world.tick < sal.actionUntil ? { collectingPrice: true } : {}),
     tableWaitsOnSal,
     anteOwedDollars,
+    ...(atRisk > 0 ? { clearingBetDollars: atRisk } : {}),
+    ...(playerBetDollars > 0 ? { playerBetDollars } : {}),
     // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view
     // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
     nightOver: world.game.over || world.game.view?.nightOver === true,
