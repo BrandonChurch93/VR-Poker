@@ -32,7 +32,10 @@
 // kept; nothing is spent or handed over after a Leave; no row is left; the felt's count of every seat and the pot
 // is the game's at the end; from the debit on the felt, less what is owed, plus what is on its way back, is the
 // game's on every tick but the debit's and (with the row still open) the Leave's own.
-// NOT HELD: the hand's pose while the kept stacks are in his keeping (they are not drawn), another seed, a headset.
+// SEED 2 (B9768; t0 = 4309), the same case, each pinned as MEASURED: debited 8039, made 8040, the roll away 8260,
+// settled 8261 with no "take the money", the two lying 8369, handed over 9102 (ordinary path: 9434 for a boombox);
+// the Leaves as above, the player ending with 6, or 3 after the handover.
+// NOT HELD: the hand's pose while the kept stacks are in his keeping (they are not drawn), a third seed, a headset.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { forgetNoSteps } from "../src/scenes/table/handsteps";
 import { night, type Night, type Plan } from "./table.rollpay.fixture";
@@ -66,6 +69,23 @@ const PLANS: [string, Plan, Night][] = [
     { item: "clippers", last: 6180, ticks: 8400 },
     { ...BASE, debit: ["clippers", 3, 10589], rollBroken: [10589], made: madeAt(10590), rollAway: 10812, takes: [[10813, KEPT]], changeLying: 10921, handed: ["bought.4", 11830], off: [10589], end: { you: 1, whole: true, rows: 0, over: false } }],
 ];
+
+const BASE2: Night = {
+  ...BASE, debit: ["clippers", 3, 8039], rollBroken: [8039], made: madeAt(8040), rollAway: 8260, takes: [[8261, KEPT]], changeLying: 8369,
+  handed: ["bought.4", 9102], off: [8039], end: { you: 3, whole: true, rows: 0, over: false },
+};
+PLANS.push(
+  ["seed 2, the player stays: three kept, two brought out, settled as the roll goes away, no second take", { item: "clippers", seed: 2 }, BASE2],
+  ["seed 2, left on the debit: the three kept stacks come back, once",
+    { item: "clippers", seed: 2, leave: (s) => s.rowLeft === 3 },
+    { ...BASE2, takes: [], handed: null, left: [8041, 30], backs: [[8042, KEPT]], off: [8039, 8041], end: { you: 6, whole: true, rows: 0, over: true } }],
+  ["seed 2, left as the roll goes away and the row is settled: the same three come back, once",
+    { item: "clippers", seed: 2, leave: (s) => s.rollAway && s.handed === 3 },
+    { ...BASE2, handed: null, left: [8261, 30], backs: [[8262, KEPT]], end: { you: 6, whole: true, rows: 0, over: true } }],
+  ["seed 2, left after the clippers are handed over: nothing comes back",
+    { item: "clippers", seed: 2, ticks: 6200, leave: (s) => s.handed === 4 },
+    { ...BASE2, left: [9103, null], end: { you: 3, whole: true, rows: 0, over: true } }],
+);
 
 describe("scratch trial: a price smaller than the roll is paid out of the roll in the dealer's hand", () => {
   it.each(PLANS)("%s", async (_name, plan, want) => {
