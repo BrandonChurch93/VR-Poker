@@ -500,6 +500,178 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
   it("L. CONTROLLERS BEFORE IT IS DRAWN ARRIVED: his left hand closes at the stack of his own seen on top; it takes no stack from where none is drawn, lays it clear, it lies his", handPass("L", "controller", "left", "before"));
   it("M. TRACKED HANDS AFTER IT IS DRAWN ARRIVED: his right hand closes at the top stack of the award on his pile, takes a stack, lays it clear, it lies his", handPass("M", "tracked", "right", "after"));
   it("N. CONTROLLERS AFTER IT IS DRAWN ARRIVED: his left hand closes at the top stack of the award on his pile, takes a stack, lays it clear, it lies his", handPass("N", "controller", "left", "after"));
+  // AFTER IT IS DRAWN ARRIVED THE JUST-WON STACK IS USED AT THE TABLE (the lead's B10184, Dec 17, 2026: "after a dollar
+  // arrives actually use the just-won stack as a legal ante or bet by hand, identify the +2 pot, and check losing focus
+  // while holding an awarded stack"). The mouse is moved as tests/hands.bet moves it (a way of small steps to the place).
+  const hz = config.clock.tickHz;
+  const SAID = new Set(["hand_ended", "hand_started", "ante_called", "ante_paid", "turn_started", "move", "move_refused", "nudge_due", "man_tops_up", "stacks_returned", "roll_broken", "deal_started"]);
+  const hear = (w: World, T: number, P: number, seen: WeakSet<object>, out: string[]): void => {
+    for (const e of w.game.happenings) {
+      if (seen.has(e)) continue;
+      seen.add(e);
+      const x = e as unknown as Record<string, unknown>;
+      if (SAID.has(String(x.kind))) out.push(`+${T - P} ${String(x.kind)}${x.seat ? " " + String(x.seat) : ""}${x.move ? " " + String(x.move) : ""}${x.stacks !== undefined ? " " + String(x.stacks) + " stack(s)" : ""}${x.why ? " (" + String(x.why) + ")" : ""}`);
+    }
+  };
+  /** The pointer on a way of small steps: `go` sets the way, `step` is called every tick. */
+  const pointer = () => {
+    const s = { x: 0, y: -0.2, x0: 0, y0: 0, x1: 0, y1: 0, from: -1, n: 0 };
+    return {
+      go(mouse: Mouse, T: number, p: V3, seconds: number): void {
+        const sc = mouse.screenOf(p);
+        if (!sc || Math.abs(sc[0]) > 1 || Math.abs(sc[1]) > 1) throw Error("the place is not on his screen");
+        s.x0 = s.x; s.y0 = s.y; s.x1 = sc[0]; s.y1 = sc[1]; s.from = T; s.n = Math.max(1, Math.round(seconds * hz));
+      },
+      step(mouse: Mouse, T: number): void {
+        if (s.from < 0 || T < s.from || T >= s.from + s.n) return;
+        const u = (T - s.from + 1) / s.n;
+        s.x = s.x0 + (s.x1 - s.x0) * u; s.y = s.y0 + (s.y1 - s.y0) * u;
+        mouse.push(T, { type: "move", x: s.x, y: s.y });
+      },
+      done: (T: number): boolean => s.from >= 0 && T >= s.from + s.n,
+    };
+  };
+  const thingOf = (w: World, id: string): Thing | undefined => (w.things.list as Thing[]).find((g) => g && g.id === id);
+  /** The highest lying stack of the player's on the pile at `at`, as the world has it now. */
+  const topOf = (w: World, at: V3): Thing | undefined => (w.things.list as Thing[])
+    .filter((t) => t && t.kind === "stack" && t.owner === "You" && t.where === "table" && t.heldBy === null && (t.data as Record<string, unknown>).path !== true && Math.hypot(t.p[0] - at[0], t.p[2] - at[2]) < 0.02)
+    .sort((a, b) => b.p[1] - a.p[1])[0];
+  const BET_AT: V3 = [0, config.seat.tableHeightM, 0.09];
+
+  it("Q. THE POT AFTER THE AWARD, no hand (read only): what the game says from the push to +521, and what one asking of the port costs", async () => {
+    const one = await first();
+    const P = one.pushed;
+    const said: string[] = [], cost: string[] = [];
+    const seen = new WeakSet<object>();
+    const rec = await once("Q", () => play(null, { on: 520, drive: (T, w) => {
+      hear(w, T, P, seen, said);
+      if (T === P + 40 || T === P + 300) {
+        const n = 2000;
+        const t0 = performance.now();
+        let got = 0;
+        for (let i = 0; i < n; i++) got += tablePort.all(w).length;
+        const ms = performance.now() - t0;
+        const onMove = (w.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && typeof (t.data as Record<string, unknown>)?.mvSeat === "string").length;
+        cost.push(`+${T - P}: ${n} askings of the port's whole list, ${(ms / n * 1000).toFixed(1)} microseconds each, ${got / n} things offered, ${onMove} stacks or rolls stamped with a man's move`);
+      }
+    } }));
+    console.log(`EARLYPICK Q SAID: ${said.join("; ")}`);
+    console.log(`EARLYPICK Q COST: ${cost.join(" | ")}`);
+    console.log(`EARLYPICK Q END: ${rec.counts.join(" | ")}`);
+    expect(rec.pushed, "the same night").toBe(P);
+    const end = rec.counts[rec.counts.length - 1]!;
+    expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
+  });
+
+  it("O. THE JUST-WON STACK PAYS HIS NEXT ANTE BY HIS HAND: once the award is drawn arrived and his ante is asked, the mouse takes the top stack of the award and lays it past the line", async () => {
+    const one = await first();
+    const P = one.pushed;
+    const award = awardOf(one);
+    const { row } = targetOf(one, award);
+    const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
+    const said: string[] = [];
+    const seen = new WeakSet<object>();
+    const st = { phase: 0, at: 0, id: "", side: "", asked: -1, laid: -1, paid: -1, log: [] as string[] };
+    const ptr = pointer();
+    const rec = await once("O", () => play(null, { on: 1500, pile: row.lies, drive: (T, w, mouse) => {
+      hear(w, T, P, seen, said);
+      ptr.step(mouse, T);
+      const p = w.game.pending as { actor?: string; what?: unknown } | null;
+      const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
+      const id = w.hands.left.holds ?? w.hands.right.holds ?? "";
+      if (st.phase === 0) {
+        if (T > all + 3 && p?.actor === "You" && String(p.what) === "ante") {
+          const top = topOf(w, row.lies);
+          if (!top) throw Error("no stack of his on the pile");
+          st.asked = T; st.at = T; st.phase = 1;
+          st.log.push(`his ante is asked +${T - P}; the top of his pile is ${short(top.id)} ${mm(at3(top.p))}, stamp ${String((top.data as Record<string, unknown>).mvKind)}`);
+          ptr.go(mouse, T, at3(top.p), 0.3);
+        }
+      } else if (st.phase === 1) {
+        if (ptr.done(T) && T >= st.at + Math.round(0.3 * hz) + 12) { mouse.push(T, { type: "down" }); st.phase = 2; }
+      } else if (st.phase === 2) {
+        if (holds && id.startsWith("stack.")) { st.id = id; st.side = holds; st.at = T; st.phase = 3; st.log.push(`${holds} holds ${short(id)} +${T - P}`); }
+      } else if (st.phase === 3) {
+        if (T === st.at + 30) ptr.go(mouse, T, BET_AT, 0.7);
+        if (T === st.at + 30 + Math.round(0.7 * hz) + 30) { mouse.push(T, { type: "up" }); st.at = T; st.phase = 4; }
+      } else if (st.phase === 4) {
+        const x = thingOf(w, st.id);
+        if (!holds && x && st.laid < 0 && T > st.at + 5 && (x.data as Record<string, unknown>).path !== true && x.heldBy === null) { st.laid = T; st.log.push(`let go and lying +${T - P} at ${mm(at3(x.p))}, owner ${String(x.owner)}`); }
+        if (st.paid < 0 && said.some((s) => s.includes("ante_paid You"))) { st.paid = T; st.log.push(`the game says his ante is paid +${T - P}`); }
+      }
+    } }));
+    const x = rec.last.get(st.id);
+    console.log(`EARLYPICK O: the award is drawn arrived +${all + 1 - P}; ${st.log.join("; ")} (phase ${st.phase})`);
+    console.log(`EARLYPICK O SAID: ${said.join("; ")}`);
+    console.log(`EARLYPICK O END (+${[...rec.holds.keys()].pop()! - P}): ${st.id ? `${short(st.id)} ${x ? `${mm(x.p)} ${x.where}, owner ${x.owner}` : "gone"}` : "no take"}; hands ${JSON.stringify([...rec.holds.values()].pop())}; pairs of lying stacks inside one another: ${rec.inside.size}${rec.inside.size ? " (" + [...rec.inside].slice(0, 6).map(([k, T]) => `${k} +${T - P}`).join(", ") + ")" : ""}; ${rec.counts.join(" | ")}`);
+    expect(rec.pushed, "the same night").toBe(P);
+    expect(st.asked, "his next ante is asked of him after the award is drawn arrived").toBeGreaterThan(all);
+    expect(award.map((m) => m.id), "the stack his hand took is one of the award").toContain(st.id);
+    expect(st.laid, "he let it go and it lay").toBeGreaterThan(0);
+    expect(st.paid, "THE GAME TAKES IT AS HIS ANTE").toBeGreaterThan(0);
+    expect([...rec.holds.values()].pop(), "no hand holds anything at the end").toEqual([null, null]);
+    const end = rec.counts[rec.counts.length - 1]!;
+    expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
+    expect([...rec.inside.keys()], "no lying stacks inside one another").toEqual([]);
+  });
+
+  it("R. THE POINTER IS LOST WHILE HE HOLDS A STACK OF THE AWARD: his hand keeps it (no throw, no lay-down, no play); a new press and a release lay it clear; it lies his", async () => {
+    const one = await first();
+    const P = one.pushed;
+    const award = awardOf(one);
+    const { row } = targetOf(one, award);
+    const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
+    const A = clearOf(one, row.lies[1], true);
+    const said: string[] = [];
+    const seen = new WeakSet<object>();
+    const st = { phase: 0, at: 0, id: "", side: "", lost: -1, kept: [] as string[], laid: -1, log: [] as string[] };
+    const ptr = pointer();
+    const rec = await once("R", () => play(null, { on: 520, pile: row.lies, drive: (T, w, mouse) => {
+      hear(w, T, P, seen, said);
+      ptr.step(mouse, T);
+      const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
+      const id = w.hands.left.holds ?? w.hands.right.holds ?? "";
+      if (st.phase === 0) {
+        if (T === all + 3) {
+          const top = topOf(w, row.lies);
+          if (!top) throw Error("no stack of his on the pile");
+          st.at = T; st.phase = 1;
+          st.log.push(`the top of his pile +${T - P} is ${short(top.id)} ${mm(at3(top.p))}, stamp ${String((top.data as Record<string, unknown>).mvKind)}`);
+          ptr.go(mouse, T, at3(top.p), 0.3);
+        }
+      } else if (st.phase === 1) {
+        if (ptr.done(T) && T >= st.at + Math.round(0.3 * hz) + 12) { mouse.push(T, { type: "down" }); st.phase = 2; }
+      } else if (st.phase === 2) {
+        if (holds && id.startsWith("stack.")) { st.id = id; st.side = holds; st.at = T; st.phase = 3; st.log.push(`${holds} holds ${short(id)} +${T - P}`); }
+      } else if (st.phase === 3) {
+        if (T === st.at + 30) { mouse.push(T, { type: "cancel" }); st.lost = T; st.log.push(`the pointer is lost +${T - P}`); }
+        if (st.lost > 0 && (T === st.lost + 1 || T === st.lost + 60 || T === st.lost + 120)) { const x = thingOf(w, st.id); st.kept.push(`+${T - st.lost}: ${holds || "no hand"} holds ${id ? short(id) : "nothing"}, the stack ${x ? `${x.where} held ${String(x.heldBy)} owner ${String(x.owner)}` : "gone"}`); }
+        if (st.lost > 0 && T === st.lost + 121) { mouse.push(T, { type: "down" }); st.at = T; st.phase = 4; st.log.push(`a new press +${T - P}`); }
+      } else if (st.phase === 4) {
+        if (T === st.at + 10) ptr.go(mouse, T, A, 0.7);
+        if (T === st.at + 10 + Math.round(0.7 * hz) + 30) { mouse.push(T, { type: "up" }); st.at = T; st.phase = 5; st.log.push(`let up +${T - P}`); }
+      } else if (st.phase === 5) {
+        const x = thingOf(w, st.id);
+        if (!holds && x && st.laid < 0 && T > st.at + 5 && x.where === "table" && x.heldBy === null && (x.data as Record<string, unknown>).path !== true && x.asleep === true) { st.laid = T; st.log.push(`lies at rest +${T - P} at ${mm(at3(x.p))}, owner ${String(x.owner)}`); }
+      }
+    } }));
+    console.log(`EARLYPICK R: the award is drawn arrived +${all + 1 - P}; clear place ${mm(A)}; ${st.log.join("; ")} (phase ${st.phase})`);
+    console.log(`EARLYPICK R KEPT: ${st.kept.join(" | ")}`);
+    console.log(`EARLYPICK R HANDS: ${holdsText(rec)}`);
+    console.log(`EARLYPICK R SAID: ${said.join("; ")}`);
+    console.log(`EARLYPICK R END (+${[...rec.holds.keys()].pop()! - P}): ${st.id ? endOf(rec, st.id) : "no take"}; pairs of lying stacks inside one another: ${rec.inside.size}; ${rec.counts.join(" | ")}`);
+    expect(rec.pushed, "the same night").toBe(P);
+    expect(award.map((m) => m.id), "the stack his hand took is one of the award").toContain(st.id);
+    expect(st.kept.length, "read three times after the pointer was lost").toBe(3);
+    for (const k of st.kept) expect(k, "HIS HAND KEEPS IT WHILE THE POINTER IS LOST").toContain(`${st.side} holds ${short(st.id)}`);
+    expect(st.laid, "after a new press and a release it lies at rest").toBeGreaterThan(0);
+    const x = rec.last.get(st.id)!;
+    expect([x.where, x.held, x.owner, x.offered], "it lies, his, offered to a hand").toEqual(["table", null, "You", true]);
+    const end = rec.counts[rec.counts.length - 1]!;
+    expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
+    expect([...rec.inside.keys()], "no lying stacks inside one another").toEqual([]);
+  });
+
 
   // THE PORT ITSELF (tablePort.all, what any hand of the player's is offered: the mouse's and a tracked hand's alike;
   // no reach and no hand in it). Read on PASS ONE, every tick. F: the award. G: the men's own pushes. H: what must stay.
