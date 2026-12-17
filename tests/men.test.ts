@@ -9,6 +9,8 @@ import { clockNumbers, config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import type { ManState, World } from "../src/core/world";
+import { ACT_SECONDS } from "../src/faces/acts";
+import { liveOf } from "../src/faces/live";
 import { laughSpanOf } from "../src/scenes/men/laughs";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../src/game/events";
 import { paceSeconds } from "../src/game/gaps";
@@ -81,6 +83,7 @@ interface Read {
   changesOffStep: number;
   /** Changes of his face's row (faceLineId, faceLineSince, faceLineUntil) between two puppet steps. */
   faceRowOffStep: number;
+  witnessOffStep: number;
   posesOffStep: number;
   ticksComparedEach: number;
   digest: string;
@@ -112,7 +115,9 @@ const signature = (p: ManPose): string => JSON.stringify({ ...p, step: 0, faceSt
 // (His face's row is not his pose either: the lead's B2279 (2), Dec 7, 2026, "the face's take-up of a row leaves the
 // every-fourth-tick gate for all three men; the body's step keeps its gate". The three fields of it are left out
 // here and counted on their own; tests/men.linewait holds the take-up.)
-const stateOf = (s: ManState): string => JSON.stringify({ ...s, inbox: 0, faceLineId: 0, faceLineSince: 0, faceLineUntil: 0 });
+// stepWitness clocks the upper face after the body step (src/faces/witness.ts). Check the pose even
+// outside the usual sampling windows whenever that clock starts, is cut or expires between steps.
+const stateOf = (s: ManState): string => JSON.stringify({ ...s, inbox: 0, faceLineId: 0, faceLineSince: 0, faceLineUntil: 0, witness: undefined });
 const faceRowOf = (s: ManState): string => `${s.faceLineId} ${s.faceLineSince} ${s.faceLineUntil}`;
 
 const readNight = (seed: number): Read => {
@@ -128,6 +133,7 @@ const readNight = (seed: number): Read => {
     stillMost: { Sal: 0, Vince: 0, Donnie: 0 },
     changesOffStep: 0,
     faceRowOffStep: 0,
+    witnessOffStep: 0,
     posesOffStep: 0,
     ticksComparedEach: 0,
     digest: "",
@@ -142,6 +148,7 @@ const readNight = (seed: number): Read => {
   };
   const lastState: Partial<Record<ManName, string>> = {};
   const lastFaceRow: Partial<Record<ManName, string>> = {};
+  const lastWitness: Partial<Record<ManName, ManState["witness"]>> = {};
   const lastSig: Partial<Record<ManName, string>> = {};
   const stepSig: Partial<Record<ManName, string>> = {};
   const still: Record<ManName, number> = { Sal: 0, Vince: 0, Donnie: 0 };
@@ -201,6 +208,27 @@ const readNight = (seed: number): Read => {
         lastState[man] = state;
         const faceRow = faceRowOf(s);
         if (!onStep && lastFaceRow[man] !== undefined && faceRow !== lastFaceRow[man]) r.faceRowOffStep++;
+        const before = lastWitness[man], now = s.witness;
+        const witnessChanged = JSON.stringify(now) !== JSON.stringify(before);
+        if (!onStep && witnessChanged) {
+          // In these paper nights only a raise against him starts a face clock between steps.
+          const at = `night ${seed}, ${man} witness at ${tick}`;
+          if (!before) {
+            expect(happenings.some(e => e.kind === "move" && e.tick === tick - 1 && e.move === "raise" && e.raisedWhose === man), at).toBe(true);
+            expect(now, at).toStrictEqual({ id: { Sal: "F1.07", Donnie: "F1.43", Vince: null }[man], since: tick });
+          } else if (now) {
+            expect(before.cut, at).toBeUndefined();
+            expect(now, at).toStrictEqual({ ...before, cut: tick });
+            expect(s.faceLineId && faceRow !== lastFaceRow[man], at).toBe(true);
+          } else {
+            const end = before.since + Math.round(ACT_SECONDS * clock.tickHz);
+            const faded = before.cut === undefined ? Infinity : before.cut + Math.round(liveOf(config).lineEaseSeconds * clock.tickHz);
+            expect(tick, at).toBe(Math.min(end, faded));
+          }
+          r.witnessOffStep++;
+        }
+        // The face marks a cut in place. Keep the prior tick, not a reference to the live clock.
+        if (witnessChanged) lastWitness[man] = now && { ...now };
         lastFaceRow[man] = faceRow;
         const key = `${s.action}|${s.actionSince}`;
         if (key !== lastStart[man]) {
@@ -285,7 +313,7 @@ const readNight = (seed: number): Read => {
             if (solids.length < 8 || solids.some((x) => !(x.radius > 0))) r.apiProblems.push(`${man} at ${tick}: his solid is not whole`);
             if (JSON.stringify(JSON.parse(JSON.stringify(world.men[man]))) !== JSON.stringify(world.men[man])) r.jsonSafe = false;
           }
-        } else if (tick < everyTickUntil) {
+        } else if (tick < everyTickUntil || witnessChanged) {
           // Between two puppet steps the pose is the pose of the step, number for number.
           const sig = signature(poseOf(underRide(s as ManState), tick, world.seed, CHARACTERS[man]));
           // (The ticks before the first step of the night are held against each other.)
@@ -616,7 +644,8 @@ describe("the men: stepped like a puppet, and never still", () => {
     for (const night of all()) {
       expect(night.ticks).toBeGreaterThan(10_000);
       expect(night.changesOffStep, `night ${night.seed}`).toBe(0);
-      console.log(`MEASURED night ${night.seed}, ${night.ticks} ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, ${night.changesOffStep}; changes of his face's row between two puppet steps ${night.faceRowOffStep}`);
+      expect(night.witnessOffStep, `night ${night.seed}`).toBeGreaterThan(0);
+      console.log(`MEASURED night ${night.seed}, ${night.ticks} ticks, the three men: changes of state between two puppet steps, his inbox and his face's row and witness clock left out, ${night.changesOffStep}; changes of his face's row between two puppet steps ${night.faceRowOffStep}; witness clock changes ${night.witnessOffStep}`);
     }
   });
 
