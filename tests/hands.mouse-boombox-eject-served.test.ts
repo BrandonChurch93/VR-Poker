@@ -851,3 +851,110 @@ describe("Shift and T on a served boombox turned to the men by F twice: pressed 
     expect(n.world.hands[r.by].holds).toBeNull();
   }, 120_000);
 });
+
+// A BOOMBOX IN EACH HAND (the lead's B9790: "Guard against release, different IDs, a second tap, leaving or
+// resetting, and occupied hands; no stale surprise"). The first of three latched in the right hand by Tab, the
+// second taken by the left. Eject is the other hand's finger, and the other hand is not empty: Shift and T presses
+// nothing, moves nothing, and nothing of it waits for the hand to come empty. PASSED AS WRITTEN, NOT SEEN RED: with
+// the stop on the other hand's hold and mode taken out of `ejectBox` for one run (Dec 17, 2026) it passed still,
+// another stop holds it too; which one is UNKNOWN. Plain T, the carrying hand's own, is not
+// pressed here: the shop keeps one playing and one door for all three boomboxes (src/shop/system.ts, the lead's),
+// and a play would stand over the Eject at the row's end.
+describe("a served boombox in each hand (B9790, occupied hands): Shift and T presses nothing and nothing waits", () => {
+  it("the first latched in the right hand, the second in the left: Shift and T is no key, no sound, nothing moved; the left's let go, nothing comes of it; the right's taken again, Shift and T presses once", () => {
+    const n = bought(0);
+    const w = n.world;
+    lookAtIt(n);
+    expect(take(n)).toBe("right");
+    sitBack(n);
+    const first = n.box()!.id;
+    const second = w.shop.bought.map((row) => w.things.list.find((t) => t.data?.bought === row.uid)!)[1]!;
+    tab(n);
+    n.step(10);
+    // (the look to the left, as lookAtIt makes it for one lying there; then the take, as `take` makes it)
+    n.go(0.9, 0.95, 5);
+    n.down();
+    n.step(2);
+    n.go(-0.9, -0.95, 20);
+    n.up();
+    n.step(5);
+    const top = (): Vec3 => [second.p[0], second.p[1] + 0.149, second.p[2]];
+    const s = n.mouse.screenOf(top())!;
+    n.go(s[0], s[1], 20);
+    n.step(10);
+    n.key("lean", true);
+    n.step(60);
+    const leaned = n.mouse.screenOf(top());
+    if (leaned) n.go(leaned[0], leaned[1], 6);
+    n.step(20);
+    n.down();
+    n.step(120);
+    sitBack(n);
+    expect([w.hands.left.holds, w.hands.right.holds], "a boombox in each hand").toEqual([second.id, first]);
+    const seen = (label: string, ticks: number, each?: (i: number) => void) => {
+      const s0 = n.sounds().length;
+      const u0 = n.uses().length;
+      const at = (side: HandSide): Vec3 | null => {
+        const t = moreOf(w)[side].thing;
+        return t ? [t.p[0], t.p[1], t.p[2]] : null;
+      };
+      const t0 = { left: at("left"), right: at("right") };
+      const w0 = { left: [...w.hands.left.wrist.p] as Vec3, right: [...w.hands.right.wrist.p] as Vec3 };
+      const r = { comings: 0, keys: new Set<string>(), thingM: { left: 0, right: 0 }, wristM: { left: 0, right: 0 }, tape: [] as string[], uses: [] as string[] };
+      let was = false;
+      for (let i = 0; i < ticks; i++) {
+        each?.(i);
+        n.step(1);
+        let on = false;
+        for (const side of ["left", "right"] as const) {
+          const k = keyUnder(w, side);
+          if (k) r.keys.add(`${side}:${k.key}`);
+          on ||= !!k;
+          const t = at(side);
+          if (t && t0[side]) r.thingM[side] = Math.max(r.thingM[side], dist(t, t0[side]!));
+          r.wristM[side] = Math.max(r.wristM[side], dist(w.hands[side].wrist.p, w0[side]));
+        }
+        if (on && !was) r.comings++;
+        was = on;
+      }
+      r.tape = tapeSounds(n, s0);
+      r.uses = n.uses().slice(u0);
+      console.log(`MEASURED a boombox in each hand, ${label}: comings ${r.comings}, keys [${[...r.keys].join(" ")}], tape sounds [${r.tape.join(" ")}], uses [${r.uses.join(" ")}], door ${w.shop?.tapeDoorOpen ? "open" : "shut"}; the left's went ${(r.thingM.left * 1000).toFixed(2)} mm, the right's ${(r.thingM.right * 1000).toFixed(2)} mm; the wrists left ${(r.wristM.left * 1000).toFixed(2)} mm, right ${(r.wristM.right * 1000).toFixed(2)} mm; holds left ${w.hands.left.holds}, right ${w.hands.right.holds}`);
+      return r;
+    };
+    const press = (i: number) => {
+      if (i === 0) shiftT(n, true);
+      if (i === 20) shiftT(n, false);
+    };
+    const none = (r: ReturnType<typeof seen>, what: string) => {
+      expect(r.comings, `${what}: a fingertip onto a key`).toBe(0);
+      expect(r.tape, `${what}: heard`).toEqual([]);
+      expect(r.uses, `${what}: used`).toEqual([]);
+      expect(w.shop?.tapeDoorOpen ?? false, `${what}: the door`).toBe(false);
+    };
+    // (300 ticks: past the 240 a brought press takes, BROUGHT_TICKS)
+    const both = seen("Shift and T", 300, press);
+    none(both, "a boombox in each hand");
+    for (const side of ["left", "right"] as const) {
+      expect(both.thingM[side], `the ${side} hand's boombox moved, metres`).toBeLessThan(0.0005);
+      expect(both.wristM[side], `the ${side} wrist moved, metres`).toBeLessThan(0.0005);
+    }
+    expect([w.hands.left.holds, w.hands.right.holds]).toEqual([second.id, first]);
+    n.up();
+    const after = seen("the left's let go, 300 ticks on", 300);
+    none(after, "the left's let go");
+    expect(after.thingM.right, "the right hand's boombox moved, the left's let go, metres").toBeLessThan(0.0005);
+    expect([w.hands.left.holds, w.hands.right.holds]).toEqual([null, first]);
+    tab(n);
+    n.step(5);
+    n.down();
+    seen("Tab and the button, the right's taken again", 150);
+    const once = seen("Shift and T, the left hand empty", 300, press);
+    expect(once.comings).toBe(1);
+    expect([...once.keys]).toEqual(["left:eject"]);
+    expect(once.tape).toEqual(["tape.buttons"]);
+    expect(once.uses).toEqual([]);
+    expect(w.shop?.tapeDoorOpen).toBe(true);
+    expect(w.hands.right.holds).toBe(first);
+  }, 120_000);
+});
