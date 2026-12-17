@@ -939,3 +939,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: shop.nomoney whole file: CT + 2dbd30005 and CT + 84a51fc44 32 passed; CT + 9aef0d7da 5 failed, text as RK4/HAND. men.reserve-payment Donnie first check: O, T8, CT, CT + 2dbd30005, CT + 84a51fc44 passed; CT + 9aef0d7da, ABC, RK4, HAND, 39021f5312 failed "Donnie at 62317: expected +0 to be 2". First change for both: 9aef0d7da19a.
 - MEASURED: 515ea8524c whole nights by table.awardride unchanged: seeds 1987, 9, 3, 5 exit 0; seed 22 exit 1 (roll.Sal.0 25401 and roll.Vince.0 41989 no move registered; counts Sal 34358, Donnie 34931). Reported before any fix; control on HAND and CT running.
 - B10892 built privately as cd24528b0e6d (515ea + reach.patch, src tree c323b55c15a7); checkpoint queued. A real headset: UNKNOWN.
+
+### 3:42 PM MT, seed 22 cause and the talk candidate (private, nothing MET)
+- MEASURED: night.first seed 22 by table.awardride exits 1 the same on CT 269b3f5e5b, HAND and 515ea: inherited. Read-only probe on 515ea: Sal raise of 2 with one lying and Vince call of 4 from his roll are asked and NOT TAKEN by any own-break registration; Donnie's bet taken. Seed 3: all three taken and kept.
+- MEASURED: talk's turn-call patch on 515ea = private TC 6d90bee09bb5: tsc 0, talk.turncall 8 passed, seed 3 exit 0, seed 22 same shapes with earlier ticks, shop.nomoney the same 5.
+- UNKNOWN: the two one-tick count runs of seed 22 (probe queued). men_builder's two bundles not fetched (the lead's word). A real headset: UNKNOWN.
