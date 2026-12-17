@@ -458,6 +458,15 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     console.log(`EARLYPICK J END (+${[...rec.holds.keys()].pop()! - P}): ${st.id ? endOf(rec, st.id) : ""}; the pile low to high: ${column.join(", ")}; pairs of lying stacks inside one another: ${rec.inside.size}${rec.inside.size ? " (" + [...rec.inside].slice(0, 6).map(([k, T]) => `${k} +${T - P}`).join(", ") + ")" : ""}; ${rec.counts.join(" | ")}`);
     expect(rec.pushed, "the same night").toBe(P);
     expect(f.early, "TAKEN FROM WHERE IT IS NOT DRAWN").toEqual([]);
+    // THE LEAD'S B10209: "A parked desktop pointer shouldn't turn travel of the automatic reach into a throw." In this case
+    // the pointer is set once, 2 ticks after the take, and stands 43 ticks until the up, on all three let-gos. MEASURED
+    // before any mend (seed 7): let-gos 1 and 2 were throws (23 and 45 ticks in the air with no hand, at rest 58.9 mm
+    // and farther from the table's free place); let-go 3 was laid (0 ticks, 0.6 mm). The 1 mm is the bar of
+    // tests/table.freeplace.test.ts ("laid at each answer it lies there to 1 mm").
+    console.log(`EARLYPICK J LET-GOS: ${tr.done.map((r, i) => `${i + 1}: ${r.air} ticks in the air, at rest ${r.mmFromFree.toFixed(1)} mm from the free place`).join("; ")}`);
+    expect(tr.done.length, "three let-gos came to rest").toBe(3);
+    expect(tr.done.map((r) => r.air), "THROWN WITH THE POINTER PARKED: ticks in the air with no hand, each let-go").toEqual([0, 0, 0]);
+    for (const [i, r] of tr.done.entries()) expect(r.mmFromFree, `let-go ${i + 1} lies at the table's free place, to 1 mm`).toBeLessThanOrEqual(1);
     const takes = holdsOf(rec).filter((e) => e.does === "takes" && e.id === st.id);
     expect(takes.length, "the stack is taken, let go and taken again").toBeGreaterThanOrEqual(2);
     expect(new Set(takes.map((e) => e.side)).size, "by his left hand and by his right").toBe(2);
@@ -544,10 +553,12 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
   // save() (a copy): the pointer on the screen, the button, the hand's mode, its line, stroke and sending.
   const releaseTrace = () => {
     const rows: string[] = [];
+    /** One for each let-go that came to rest: ticks in the air with no hand, and how far from the table's free place asked at the up (mm; -1 where it gave none). */
+    const done: { air: number; mmFromFree: number }[] = [];
     const s = { until: -1, id: "", side: "left" as "left" | "right", aim: [0, 0, 0] as V3, P: 0, free: null as [number, number] | null, rest: false, on: false, air: 0, airFirst: "" };
     const v3 = (v: readonly number[]): string => `${(Math.hypot(v[0]!, v[1]!, v[2]!) * 1000).toFixed(0)} mm/s`;
     return {
-      rows, s,
+      rows, s, done,
       /** From the take on: every tick is kept. */
       watch(P: number, id: string, side: string, aim: V3): void {
         s.until = -1; s.id = id; s.side = side as "left" | "right"; s.aim = aim; s.P = P; s.rest = false; s.free = null; s.on = true; s.air = 0; s.airFirst = "";
@@ -573,7 +584,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
         const own = `pointer (${Number(ms.x).toFixed(3)}, ${Number(ms.y).toFixed(3)}) button ${ms.button ? "down" : "up"}; mode ${mh.mode}, line ${mh.line.length}${mh.stroke ? `, stroke ${mh.stroke.left} left${mh.stroke.thrown ? " thrown" : ""}` : ""}${mh.sendTo ? `, sending to (${(mh.sendTo[0]! * 1000).toFixed(1)}, ${(mh.sendTo[2]! * 1000).toFixed(1)})` : ""}${mh.upWaiting ? ", up waiting" : ""}, still ${mh.still}, carried ${mh.carried}`;
         rows.push(`+${T - s.P}: ${own}; wrist ${mm(at3(h.wrist.p))} ${v3(m.v)}; grip point ${mm(grip)}, ${off(grip)} mm flat from the pointer's; stack ${mm(at3(x.p))} ${v3(x.v)}, ${off(at3(x.p))} mm flat from the pointer's${s.free ? `, ${(Math.hypot(x.p[0] - s.free[0], x.p[2] - s.free[1]) * 1000).toFixed(1)} from the free place` : ""}; ${x.where}, held ${String(x.heldBy)}, ${d.path === true ? "on a way" : "on no way"}, ${x.asleep === true ? "asleep" : "awake"}; hand holds ${h.holds ? short(h.holds) : "nothing"}${m.byStroke ? ", by a stroke" : ""}`);
         if (s.until >= 0 && x.where === "air" && x.heldBy === null) { s.air++; if (!s.airFirst) s.airFirst = `+${T - s.P} at ${mm(at3(x.p))}, ${v3(x.v)}, ${((x.p[1] - halfOf(x) - config.seat.tableHeightM) * 1000).toFixed(0)} mm over the felt's height`; }
-        if (s.until >= 0 && x.where === "table" && x.heldBy === null && d.path !== true && x.asleep === true && !h.holds) { s.rest = true; rows.push(`AT REST +${T - s.P}: ${mm(at3(x.p))}; ticks in the air with no hand: ${s.air}${s.airFirst ? `, first ${s.airFirst}` : ""}`); }
+        if (s.until >= 0 && x.where === "table" && x.heldBy === null && d.path !== true && x.asleep === true && !h.holds) { s.rest = true; done.push({ air: s.air, mmFromFree: s.free ? Math.hypot(x.p[0] - s.free[0], x.p[2] - s.free[1]) * 1000 : -1 }); rows.push(`AT REST +${T - s.P}: ${mm(at3(x.p))}; ticks in the air with no hand: ${s.air}${s.airFirst ? `, first ${s.airFirst}` : ""}`); }
       },
     };
   };
