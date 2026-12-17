@@ -53,6 +53,8 @@ interface Bought {
   notHeld: number[];
   /** Ticks, reach to lying, on which his body was in a take or a break. */
   handElsewhere: number[];
+  /** His body's action on the tick the price was asked (the tick before the game's debit; the shop's gate reads that tick's body). */
+  askedIn: string;
 }
 
 /** One walk through a night: what each debit of the house's came to. */
@@ -64,10 +66,12 @@ const readNight = (presses: readonly (readonly [number, string])[], ticks: numbe
   let debits = 0;
   let lastTouch = -1;
   let last: World | null = null;
+  const acts: string[] = [];
   for (let t = 0; t <= ticks; t++) {
     const w = worldAt(take, t) as World;
     last = w;
     const sal = w.men.Sal;
+    acts.push(sal.action);
     const inTake = (sal.action === TAKE || sal.action === BREAK) && t < sal.actionUntil;
     if (sal.action === BREAK && !breaks.some(([a]) => a === sal.actionSince)) breaks.push([sal.actionSince, sal.actionUntil]);
     else if (sal.action === BREAK) breaks.find(([a]) => a === sal.actionSince)![1] = sal.actionUntil;
@@ -76,7 +80,7 @@ const readNight = (presses: readonly (readonly [number, string])[], ticks: numbe
       if (h.kind !== "money_spent" || h.to !== "house") continue;
       debits++;
       const held = (w.shop.held ?? []).find((o) => o.item === h.what && !bought.some((b) => b.uid === o.uid));
-      bought.push({ uid: held?.uid ?? "", what: String(h.what), stacks: Number(h.stacks), debit: t, touches: [], reach: null, slide: null, lies: null, notHeld: [], handElsewhere: [] });
+      bought.push({ uid: held?.uid ?? "", what: String(h.what), stacks: Number(h.stacks), debit: t, touches: [], reach: null, slide: null, lies: null, notHeld: [], handElsewhere: [], askedIn: acts[t - 1] ?? "" });
     }
     // A touch is said on its own tick only; the oldest price of that thing not yet taken whole is the one it pays.
     for (const taken of w.things.owedTakes ?? []) {
@@ -104,6 +108,7 @@ const readNight = (presses: readonly (readonly [number, string])[], ticks: numbe
 
 const sayOf = (b: Bought): string =>
   `${b.what} (${b.uid}): debit ${b.debit}, touches ${b.touches.map((x) => `${x.tick} (${x.n}, ${x.left} left)`).join(", ") || "none"}, reach ${b.reach}, slide ${b.slide}, lies ${b.lies}` +
+  `, asked with his body in "${b.askedIn}"` +
   (b.lies !== null ? ` (${((b.lies - b.debit) / config.clock.tickHz).toFixed(2)} s after the debit, a measure)` : "");
 
 const paidBeforeReach = (b: Bought): void => {
@@ -117,6 +122,8 @@ const paidBeforeReach = (b: Bought): void => {
   expect(b.lies, `${b.what}: it is the player's`).not.toBeNull();
   expect(b.notHeld, `${b.what}: from the debit to the reach it is held and an order still (the plate's ORDERED), in no serve`).toEqual([]);
   expect(b.handElsewhere, `${b.what}: no tick of the reach or the slide has his body in a take or a break`).toEqual([]);
+  // B9375: no price is asked while his body is still in the "serve" of the thing before.
+  expect(b.askedIn, `${b.what}: asked with his body out of any serve: ${sayOf(b)}`).not.toBe("serve");
 };
 
 describe("shop.pricefirst-hand: a night, one thing bought from the seat (night.first, seed 1987, the hairspray on tick 3940)", () => {
@@ -148,8 +155,11 @@ describe("shop.pricefirst-hand: a night, four things, the last paid out of a bro
     const last = night.bought[3]!;
     expect(night.rollBroken, "the roll is broken for the last price, on its debit's tick").toContain(last.debit);
     expect(last.touches.length, "the stack that lay and the change that came were two touches, both before the reach").toBeGreaterThanOrEqual(2);
-    // A break of his with ticks of its own (a built body's standing break; none in this night, no body is built
-    // here: the shop-alone row holds that rule) has no tick of any reach or slide in it.
+    // B9375: his "break a roll" is made for the roll the game broke (BEFORE, MEASURED on 13440104: the last price was
+    // asked with his body still in the serve of the thing before, roll broken on 5970, "his breaks none").
+    expect(night.breaks.length, "his body breaks the roll: one break of his, begun after the game's").toBe(1);
+    expect(night.breaks[0]![0]).toBeGreaterThanOrEqual(last.debit);
+    // That break has no tick of any reach or slide in it.
     for (const [a, b] of night.breaks) for (const x of night.bought) expect(x.reach! >= b || x.lies! <= a, `${x.what}: reach ${x.reach} to ${x.lies} against his break ${a} to ${b}`).toBe(true);
     expect(night.owedLeft).toBe(0);
     expect(night.out).toBe(night.bought.reduce((n, b) => n + b.stacks, 0));
