@@ -31,6 +31,9 @@ import puffSteps from "./puff.json";
 import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
 import { makeServeRig, MAX_LEAN_RAD, serveAfterOf, serveLeanAt, servePlanAt, type ServePlan } from "./serve";
+import { kindOf } from "../../table/kinds";
+import { tiltOf } from "../../table/glass";
+import { carriedGlassOf, type GlassHoldWorld } from "../../table/glasshold";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
 import { backHoldAt } from "./back";
 import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
@@ -651,6 +654,97 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const _clearWas = [0, 0, 0, 0, 0, 0];
   const _clearNow = [0, 0, 0, 0, 0, 0];
   const _clearMix = [0, 0, 0, 0, 0, 0];
+  /**
+   * B9815 (the lead, Dec 16, 2026): HIS SPARE ARM KEEPS OUT OF HIS OWN STANDING GLASS on its way to its ready
+   * hold and home (./serve.ts `sideOut`; `readyHold` itself is not touched). MEASURED before, on the lead's
+   * 37a573629 with B9808 (tests/talk.glassserve.test.ts, rough, night.first with five buys, the dice): the tips
+   * of his left middle and ring fingers come down in front of the glass 12.3, 10.1, 1.5 and 8.1 mm from its
+   * solid on ticks 2652 to 2655, his spare hand's last four ticks home (the bar is 20).
+   *
+   * THE GLASS IS READ WHERE IT STANDS: the thing glass.Sal of this draw's world, its own place and its kind's
+   * size (src/scenes/table/kinds.ts). Not asked while it is off the table, in a hand, carried by his sip or
+   * gone over (SPARE_GLASS.uprightRad): then nothing moves.
+   *
+   * THE RULE, from this draw's pose alone, nothing kept: the points are his wrist, the fifteen bones of his
+   * fingers, his five fingertips and three points along his forearm. A point nearer the solid than `clearM`
+   * (beside it, or over its rim by less than that) asks his wrist back, level, ALONG ONE LINE: from the
+   * glass's axis toward his own shoulder, by just what brings that point `clearM` from the solid. The wrist
+   * goes by the most any point asks (`reachWrist`), his hand's turn in the room kept; asked again `passes`
+   * times at the most (his forearm's points do not go by as much as his wrist). The line does not turn with
+   * his hand (MEASURED with a push straight out from the axis instead: his hand slid round the glass and his
+   * wrist stepped 62.3, 95.6 and 85.3 mm). What a point asks is 0 where it is clear and grows as it comes in
+   * from his side of the glass, so the pull comes on and goes with his hand's own way.
+   * NOT COVERED, said plainly: a point that comes in from the far side of the glass, or straight down onto its
+   * top, is asked across the whole glass at once. No tick of the three nights of the test has that.
+   *
+   * NUMBER THE KIT AND config/showcase.json DO NOT HOLD (the gap is named in the report), kept here only:
+   * `clearM` is the bar of the take-off's own glass rule (./takeoff.ts CLEAR_M, 20 mm) with 2 mm over it, for
+   * the way between two ticks.
+   */
+  const SPARE_GLASS = { clearM: 0.022, uprightRad: 0.25, passes: 3, forearmAt: [0.25, 0.5, 0.75] } as const;
+  const GLASS_SOLID = kindOf("glass").size;
+  const spareGlassArms = (["L", "R"] as const).map((side) => ({
+    side,
+    points: bones.filter((b) => new RegExp(`^(?:hand|(?:thumb|index|middle|ring|little)_[123])_${side}$`).test(b.name)),
+    tips: bones.filter((b) => new RegExp(`^(?:thumb|index|middle|ring|little)_3_${side}$`).test(b.name)),
+  }));
+  const _sgP = new THREE.Vector3();
+  const _sgEl = new THREE.Vector3();
+  const _sgWr = new THREE.Vector3();
+  const _sgQ = new THREE.Quaternion();
+  const _sgParent = new THREE.Quaternion();
+  /** Returns how far it moved his wrist in all (m): 0 where nothing asked. Names nothing in the draw's `order`. */
+  const spareGlassClear = (side: "L" | "R", world: unknown, tick: number): number => {
+    const arm = reachArms[side === "L" ? 0 : 1]!;
+    const set = spareGlassArms[side === "L" ? 0 : 1]!;
+    const things = (world as { things?: { list?: readonly Thing[] } } | null | undefined)?.things?.list;
+    if (!things || !arm.upper || !arm.fore || !arm.hand?.parent) return 0;
+    let glass: Thing | undefined;
+    for (const t of things) if (t && t.id === "glass.Sal") { glass = t; break; }
+    if (!glass || glass.where !== "table" || glass.heldBy !== null) return 0;
+    if (carriedGlassOf(world as GlassHoldWorld, glass, tick) !== null || tiltOf(glass) >= SPARE_GLASS.uprightRad) return 0;
+    const gx = glass.p[0], gz = glass.p[2];
+    const top = glass.p[1] + GLASS_SOLID[1] / 2, bottom = glass.p[1] - GLASS_SOLID[1] / 2;
+    const r = GLASS_SOLID[0] / 2, clear = SPARE_GLASS.clearM;
+    root.updateMatrixWorld(true);
+    // The one line: from the glass's axis toward his shoulder, level.
+    arm.upper.getWorldPosition(_sgP);
+    let lx = _sgP.x - gx, lz = _sgP.z - gz;
+    const ll = Math.hypot(lx, lz);
+    if (ll < 1e-6) return 0;
+    lx /= ll; lz /= ll;
+    let moved = 0;
+    for (let pass = 0; pass < SPARE_GLASS.passes; pass++) {
+      if (pass > 0) root.updateMatrixWorld(true);
+      let most = 0;
+      const ask = (p: THREE.Vector3): void => {
+        const off = Math.max(0, p.y - top, bottom - p.y);
+        if (off >= clear) return;
+        const need = r + Math.sqrt(clear * clear - off * off);
+        const dx = p.x - gx, dz = p.z - gz;
+        const d2 = dx * dx + dz * dz;
+        if (d2 >= need * need) return;
+        const along = dx * lx + dz * lz;
+        const want = -along + Math.sqrt(along * along + need * need - d2);
+        if (want > most) most = want;
+      };
+      for (const b of set.points) ask(b.getWorldPosition(_sgP));
+      for (const t of set.tips) ask(_sgP.set(0, 0.035, 0).applyMatrix4(t.matrixWorld));
+      arm.fore.getWorldPosition(_sgEl);
+      arm.hand.getWorldPosition(_sgWr);
+      for (const at of SPARE_GLASS.forearmAt) ask(_sgP.lerpVectors(_sgEl, _sgWr, at));
+      if (most < 1e-4) break;
+      arm.hand.getWorldQuaternion(_sgQ);
+      _sgWr.x += lx * most;
+      _sgWr.z += lz * most;
+      reachWrist(arm, _sgWr);
+      arm.hand.parent.getWorldQuaternion(_sgParent);
+      arm.hand.quaternion.copy(_sgParent.invert()).multiply(_sgQ);
+      arm.hand.updateMatrixWorld(true);
+      moved += most;
+    }
+    return moved;
+  };
   /**
    * Brings a wrist to `target` with the least change of the arm: the elbow is bent or opened in its own
    * plane until the wrist is as far from the shoulder as the target, then the whole arm is swung about the
@@ -3122,6 +3216,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
       liftBlendClearance(offSide, 0, 0, 1, true);
+      // B9815: the spare arm on its way to its ready hold and home, out of his own standing glass. Last on that
+      // arm: after the clear of the felt and rail, which it leaves as it is (it moves the wrist level).
+      if (serveSideOut && serveSideOut.side === offSide) spareGlassClear(offSide, safeWorld, safeTick);
       if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable) {
         // B9747: do not snap from a locked carry to full lift on the second tick of the push.
         const lift = servePlan.releaseLift ?? (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99) ? 1 : 0);
