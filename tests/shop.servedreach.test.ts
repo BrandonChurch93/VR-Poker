@@ -20,6 +20,8 @@ import { MOUSE_LEAN, mouseHands, mouseKeys, type MouseDo } from "../src/hands/so
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { kindOf } from "../src/scenes/table/kinds";
+import { FLOOR, LANDING } from "../src/scenes/table/landing";
+import { CRATE, SIDE_TABLE } from "../src/scenes/table/layout";
 
 type Side = "left" | "right";
 const ARM_M = SLEEVE.upperArmM + SLEEVE.forearmM;
@@ -211,6 +213,20 @@ const scripted = (c: Case, hand: Side) => {
 const ownSide = (lay: Vec3): Side => (lay[0] < 0 ? "left" : "right");
 
 describe("what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572)", () => {
+  it("the two floor places beside the chair are the middles of their strips, to the mm, and a boombox laid along either stands 10 mm clear of both sides", () => {
+    const half = kindOf("boombox").size[2] / 2;
+    const strips = [
+      { at: LANDING.floorAt, x0: FLOOR.chair.x1, x1: SIDE_TABLE.x0 },
+      { at: LANDING.floorLeftAt, x0: CRATE.x1, x1: FLOOR.chair.x0 },
+    ];
+    for (const s of strips) {
+      expect(Math.abs(s.at[0] - (s.x0 + s.x1) / 2), `the place ${xyz(s.at)} in the strip x ${s.x0} to ${s.x1}`).toBeLessThanOrEqual(0.0005 + 1e-9);
+      expect(s.at[0] - half - s.x0).toBeGreaterThanOrEqual(0.01);
+      expect(s.x1 - (s.at[0] + half)).toBeGreaterThanOrEqual(0.01);
+    }
+    expect(LANDING.floorLeftAt[1], "beside the chair as the first place is").toBe(LANDING.floorAt[1]);
+  });
+
   for (const c of CASES) {
     it(`${c.name}: the mouse player's hand on its side takes it, the wrist on the arm (the hand across is printed)`, () => {
       BOUND.on = wasBound;
