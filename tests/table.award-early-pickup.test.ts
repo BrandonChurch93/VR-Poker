@@ -819,6 +819,15 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
           st.speedAtUp = `${(Math.hypot(m.v[0], m.v[1], m.v[2]) * 1000).toFixed(0)} mm/s`;
           st.log.push(`let up, his hand at rest (wrist ${st.speedAtUp}) +${T - P}`);
           const f = tr.s.free;
+          // what one asking of the table's rest for a let-go there costs (the hand asks once, on the up)
+          const held0 = thingOf(w, st.id);
+          if (f && held0 && tablePort.restOf) {
+            const from: V3 = [f[0], config.seat.tableHeightM + halfOf(held0) + 0.002, f[1]];
+            const t0 = performance.now();
+            let got: readonly number[] | null = null;
+            for (let i = 0; i < 200; i++) got = tablePort.restOf(w, st.id, from, [0, 0, 0]);
+            st.log.push(`200 askings of the table's rest for a let-go at the free place: ${(((performance.now() - t0) / 200) * 1000).toFixed(1)} microseconds each, answer ${got ? mm(at3(got as never)) : "none"}`);
+          }
           if (f) st.under = (w.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.where === "table" && t.heldBy === null && Math.hypot(t.p[0] - f[0], t.p[2] - f[1]) < 0.03)
             .sort((a, b) => a.p[1] - b.p[1]).map((t) => `${short(t.id)} ${(t.p[1] * 1000).toFixed(1)} (${(Math.hypot(t.p[0] - f[0], t.p[2] - f[1]) * 1000).toFixed(1)} mm flat off, owner ${String(t.owner)})`);
         }
