@@ -57,7 +57,7 @@ import type { ClockNumbers } from "../../core/tick";
 import type { ManState, OwedRow, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
 import { config } from "../../core/config";
-import { holdPointOf, startPath } from "./cards";
+import { holdPointOf, pathEnd, startPath } from "./cards";
 import { thrownCashOf } from "./cashkept";
 import { STEPS, TAKE_ACTIONS, handStepsOf, stampTop, type HandMove, type HandMoveKind } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
@@ -341,6 +341,11 @@ const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | und
     if (row.to === "house") {
       t.data.spot = "gone";
       startPath(t, to.at, qLying(0), tick, clock, { delayTicks: k * 3, then: "away", by: { seat: row.hand, kind, nth: k, of: column.length } });
+      // B10294: draw.ts omits "away" even while the price rides Sal's hand. The verified touch
+      // pays now; keep the path alive through the last drawn grip (step letGo publishes letGo + 1).
+      // Single lighter: touch 900, away 944 before this, release 1020 (table.price-grip).
+      const short = take.letGo - pathEnd(t);
+      if (short > 0 && take.letGo < Number.MAX_SAFE_INTEGER) t.data.pathFly = Number(t.data.pathFly) + short;
     } else {
       t.owner = row.to;
       t.data.pile = to.pile;
