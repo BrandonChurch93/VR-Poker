@@ -157,6 +157,14 @@ describe("10,000 ticks of scripted knocking, throwing and dropping", () => {
       if (t.where === "away" || t.where === "man") continue;
       expect(t.asleep, `${t.id} asleep (${t.where}, v ${t.v})`).toBe(true);
       expect(Math.abs(undersideOf(t) - supportOf(things.list, t)), `${t.id} on something`).toBeLessThan(1e-6);
+      // A broken vessel at rest lies as its shards on its ground (ThingPlace "shards", B10256A). Only a breakable vessel
+      // (a glass, a whiskey bottle, a beer bottle: things.ts BREAK_CUE) that is broken may; it was asked asleep and on
+      // something above like every other thing (B10291, B10297).
+      if (t.where === "shards") {
+        expect(["glass", "whiskey_bottle", "beer_bottle"], `${t.id} lies as shards`).toContain(t.kind);
+        expect(t.data.broken, `${t.id} lies as shards, so it is broken`).toBe(true);
+        continue;
+      }
       expect(["table", "floor"], t.id).toContain(t.where);
     }
   });
