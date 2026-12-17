@@ -248,6 +248,23 @@ describe("the ranking card let go near its place lies at its place (queries.ts, 
     expect(card.asleep).toBe(true);
     expect("homeN" in card.data || "goN" in card.data).toBe(false);
     expect(Math.hypot(card.p[0], card.p[2])).toBeLessThan(TABLE.feltRadius);
+    // The throw settles beyond the reach line. Follow the pickup AND the toss back:
+    // a single step to a man's holding point used to move the card 330 mm.
+    const landed = [...card.p];
+    let back = 0, lifted = 0, longest = 0;
+    for (let i = 0; i < config.shop.returnSeconds * clock.tickHz; i++) {
+      const [x, y, z] = card.p;
+      made.step();
+      longest = Math.max(longest, 1000 * Math.hypot(card.p[0] - x, card.p[1] - y, card.p[2] - z));
+      back += things.happened.filter(e => e.id === card.id && e.what === "came_back").length;
+      if (card.where === "man") lifted++;
+      if (card.asleep && !card.data.path && card.p[0] === HOME[0] && card.p[2] === HOME[1]) break;
+    }
+    expect(landed[2]).toBeLessThan(0);
+    expect(longest, "the full return, mm per tick").toBeLessThanOrEqual(60);
+    expect(lifted).toBeGreaterThan(1);
+    expect(back).toBe(1);
+    expect([card.where, card.asleep, card.p[0], card.p[2]]).toEqual(["table", true, ...HOME]);
     // Thrown at 2.1 m/s toward the player's right, at the whiskey and his glass: MEASURED no share is let fall
     // (the last, with no speed: "its outline would come within 2 mm of dice.0, which stands"). It is not asleep
     // and not on the near-place rule's way home, and it is no free thing: it goes a let-go's computed way

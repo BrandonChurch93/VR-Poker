@@ -13,7 +13,7 @@ import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, insideReach, placeOf, rowPlace,
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, pileAt, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
-import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
+import { FAN, cardsOf, dropHomeWay, fanCardPose, guideLiftTicks, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isBrokenRoll, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
 import { moneySpots, pileSpots } from "./layout";
 import { dieSnap } from "./dieface";
@@ -1073,20 +1073,19 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   let man = by ?? MEN[0];
   if (!by) for (const m of MEN) if (hyp2(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < hyp2(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
   const hold = holdPointOf(man);
-  t.p = [hold[0], hold[1], hold[2]];
+  const guide = t.where === "table" && (t.kind === "ranking_card" || t.kind === "house_card");
+  if (!guide) t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;
   t.data.tip = false;
   if ("leftTable" in t.data) delete t.data.leftTable;
   if (isCard(t) && t.data.seat !== "" && (spotOf(t) === "loose" || spotOf(t) === "fan")) t.data.spot = "row";
-  startPath(t, home.at, home.q, tick, clock, { waitsWith: "man" });
+  startPath(t, home.at, home.q, tick, clock, guide ? { waitsWith: "man", from: hold } : { waitsWith: "man" });
   // It leaves his hand as late as still lands it inside the time allowed.
   const most = Math.round(config.shop.returnSeconds * clock.tickHz);
   const takes = pathEnd(t) - tick;
-  // A guide can spend part of its three seconds skidding along the far felt.
-  // Deduct that time from the wait in the man's hand, never from the flight.
-  const since = typeof t.data.outOfReachSince === "number" ? t.data.outOfReachSince : tick;
-  delete t.data.outOfReachSince;
-  t.data.pathT0 = Math.max(tick + 1, since + most - takes);
+  // A guide may have spent part of its three seconds skidding. Pick it up
+  // from where it stopped and toss it as soon as it reaches the hand.
+  t.data.pathT0 = guide ? tick + guideLiftTicks(t.p, hold) : Math.max(tick + 1, tick + most - takes);
   things.happened.push({ what: "came_back", id: t.id, at: from, speed: 0, on: man });
   return true;
 };
@@ -1099,18 +1098,14 @@ export const placeBack = (things: ThingsSlice, id: string, tick: number, clock: 
 /** A settled guide beyond the player's reach is as lost as one on the floor.
  * Deliberately not a distance rule for other things on the felt: cards, money
  * and keys can all be valid plays, and seats across the table own pieces too. */
-export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers): string[] => {
+export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers, sweep: "felt" | "floor" | "both" = "both"): string[] => {
   const back: string[] = [];
   for (const t of things.list) {
     if (!t) continue;
-    if (t.kind === "house_card" || t.kind === "ranking_card") {
-      if (t.where === "table" && t.owner === "You" && isFree(t) && !insideReach([t.p[0], t.p[2]])) {
-        t.data.outOfReachSince ??= tick;
-      } else {
-        delete t.data.outOfReachSince;
-        if (t.where !== "floor") continue;
-      }
-    } else if (t.where !== "floor") continue;
+    if (t.where === "floor") {
+      if (sweep === "felt") continue;
+    } else if (sweep === "floor" || t.where !== "table" || (t.kind !== "house_card" && t.kind !== "ranking_card")
+      || t.owner !== "You" || !t.asleep || insideReach([t.p[0], t.p[2]])) continue;
     if (!t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
     if (comeBack(things, t, tick, clock)) back.push(t.id);
   }

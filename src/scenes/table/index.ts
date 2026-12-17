@@ -680,6 +680,9 @@ export const system: System = {
     }
 
     // 3 and 4. Paths, then the free things.
+    // A guide's last skid must first come to rest on the felt. Pick it up
+    // on the following tick, after the player's hands had a chance to take it.
+    bringBackStrays(things, safeTick, clock, "felt");
     stepPaths(things, safeTick);
     stepGoWays(things);
     // A man's body steps on the ticks that are whole puppet steps from his action's start (src/scenes/men/drawn.ts).
@@ -726,7 +729,7 @@ export const system: System = {
     stepDrinks(world, safeTick, clock.tickHz);
     // What broke is cleared and comes back whole (acts.ts; B8053, batch 5).
     stepBroken(things, safeTick, clock);
-    bringBackStrays(things, safeTick, clock);
+    bringBackStrays(things, safeTick, clock, "floor");
   },
 
   async build(stage: Stage, ctx: Ctx) {
