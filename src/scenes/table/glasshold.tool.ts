@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import * as THREE from "three";
 import { startNight } from "../../capture/worldtake";
 import { config } from "../../core/config";
+import { hyp3 } from "./hyp";
 import type { Pose, World } from "../../core/world";
 import { seatThree } from "../men/nightwrists.tool";
 import { headDrawnOf, headPlanAt, sipLipsWeightOf } from "../sal/built/headdrawn";
@@ -90,7 +91,7 @@ const make = async (): Promise<Record<Man, string>> => {
         const size = kindOf("glass").size;
         const u = qTurn(drawn.q, [0, 1, 0]);
         const h = [u[0] * u[1], u[1] * u[1] - 1, u[2] * u[1]];
-        const hl = Math.hypot(h[0]!, h[1]!, h[2]!);
+        const hl = hyp3(h[0]!, h[1]!, h[2]!);
         if (!(hl > 1e-6)) throw new Error("Sal: the glass at his lips stands upright");
         const head = headDrawnOf(world as never, world.tick);
         const d = [0, 1, 2].map((c) => drawn.p[c]! + (u[c]! * size[1]) / 2 + (h[c]! / hl) * (size[0] / 2) - head.p[c]!) as [number, number, number];

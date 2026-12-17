@@ -36,6 +36,7 @@
 // replace the invisible one ONLY where the drawn fan and the man exist, keep the absent-body fallback");
 // where it has none, the card's own place stands.
 import { config } from "../../core/config";
+import { hyp2, hyp3, hyp4 } from "./hyp";
 import type { ManState, Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
 import { HEAD_SUM as DONNIE_SUM } from "../donnie/built/headdrawn";
@@ -100,7 +101,7 @@ export const holdLAt = (table: FanHoldTable, drawn: Readonly<Drawn>, arm: ArmRea
   // (a going-over laid on his bones, where his arm's file is given and has every step of it)
   const gone = arm ? armGoneOver(arm, table, drawn) : null;
   if (gone) return gone;
-  const l = n.length >= 7 ? Math.hypot(n[3]!, n[4]!, n[5]!, n[6]!) : 0;
+  const l = n.length >= 7 ? hyp4(n[3]!, n[4]!, n[5]!, n[6]!) : 0;
   const q: Quat = l > 1e-9 ? [n[3]! / l, n[4]! / l, n[5]! / l, n[6]! / l] : [0, 0, 0, 1];
   return { p: [n[0]! / 1000, n[1]! / 1000, n[2]! / 1000], q };
 };
@@ -138,7 +139,7 @@ interface ArmFile {
 }
 type Q4 = [number, number, number, number];
 const qUnit = (x: number, y: number, z: number, w: number): Q4 => {
-  const l = Math.hypot(x, y, z, w);
+  const l = hyp4(x, y, z, w);
   return l > 1e-9 ? [x / l, y / l, z / l, w / l] : [0, 0, 0, 1];
 };
 /** The file read once as the module is read, and never written after: the rows of unit turns, null where the file is not as the tool makes it. */
@@ -253,7 +254,7 @@ const SAL_FOREARM = "forearm_L";
 type SalArm = { hold: Vec3; wrist: Vec3; turn: Quat; shoulder: Vec3 | null; elbow: Vec3 | null };
 const vSub = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const vAdd = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const vLen = (a: Readonly<Vec3>): number => Math.hypot(a[0], a[1], a[2]);
+const vLen = (a: Readonly<Vec3>): number => hyp3(a[0], a[1], a[2]);
 const vDot = (a: Readonly<Vec3>, b: Readonly<Vec3>): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const vUnit = (a: Readonly<Vec3>): Vec3 => {
   const l = vLen(a);
@@ -501,7 +502,7 @@ const salGlassCleared = (arm: SalArm, clear: Readonly<{ weight: number; eased?: 
   if (!glass || glass.where !== "table" || glass.data.on !== "felt") return arm;
   const dx = arm.hold[0] - glass.p[0];
   const dz = arm.hold[2] - glass.p[2];
-  const distXZ = Math.hypot(dx, dz);
+  const distXZ = hyp2(dx, dz);
   const minClearR = 0.115;
   const minClearY = TABLE.feltY + SAL_GLASS_TALL_M + 0.095;
   const unit = (v: number): number => Math.max(0, Math.min(1, v));
@@ -620,7 +621,7 @@ const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number
   const w = wristAt;
   const sip = salSipGlassRow(plan.now);
   const fromGlass = !sip ? 1 : plan.now.step < sip.grab ? (sip.grab - plan.now.step) / Math.min(SAL_GLASS_EASE_STEPS, Math.max(1, sip.grab)) : plan.now.step > sip.back ? (plan.now.step - sip.back) / SAL_GLASS_EASE_STEPS : 0;
-  const riseM = SAL_REST_RISE_M * smooth01((Math.hypot(w[0], w[2]) - TABLE.feltRadius) / SAL_REST_RISE_RAMP_M) * smooth01(Math.min(1, fromGlass));
+  const riseM = SAL_REST_RISE_M * smooth01((hyp2(w[0], w[2]) - TABLE.feltRadius) / SAL_REST_RISE_RAMP_M) * smooth01(Math.min(1, fromGlass));
   return [at[0], at[1] + riseM, at[2]];
 };
 
@@ -651,7 +652,7 @@ const salHoldTurnAt = (table: FanHoldTable, state: Readonly<ManState>, tick: num
       for (let c = 0; c < v.length; c += 1) v[c] = v[c]! + (side * over[c]! - v[c]!) * seg.weight;
     }
   }
-  const l = v.length >= 4 ? Math.hypot(v[0]!, v[1]!, v[2]!, v[3]!) : 0;
+  const l = v.length >= 4 ? hyp4(v[0]!, v[1]!, v[2]!, v[3]!) : 0;
   if (!(l > 1e-9) || !Number.isFinite(l)) return null;
   const mixed: Quat = [v[0]! / l, v[1]! / l, v[2]! / l, v[3]! / l];
   // (with a mix: the hold's turn from the bones mixed as his drawer mixes them, `salArmAt`, on the table's side

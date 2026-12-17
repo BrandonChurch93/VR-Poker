@@ -21,7 +21,7 @@
 // is over, for a still). It reads the move, not the world of the moment.
 import type { ManName } from "../../game/events";
 import type { ManState, Thing, ThingsSlice, Vec3, World } from "../../core/world";
-import { hyp3 } from "./hyp";
+import { hyp2, hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
 export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "fine" | "purchase" | "roll_in" | "change_out" | "refund" | "keys";
@@ -197,7 +197,7 @@ export const STEPS = {
    */
   groupClearM: 0.1,
   /** Two stacks whose middles are this far apart in the flat have no part of one over the other however they are turned: a stack's corner to corner (134 by 63 mm), metres. */
-  groupApartM: Math.hypot(0.134, 0.063),
+  groupApartM: hyp2(0.134, 0.063),
   /** And it changes its height by no more than this in a tick, metres (four stacks' heights; with the go's first step still under `stepMostM`). */
   groupHeightStepM: 0.024,
 } as const;
