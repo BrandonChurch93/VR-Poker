@@ -16,6 +16,7 @@ import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
+import { exposedPrint } from "../print-pile";
 import { BODY, BOUND, STROKE_BACK } from "../reach";
 import { HAND, handPoints, jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
@@ -685,6 +686,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
         return top;
       }
+    }
+    // A mouse take names one id, so resolve paper under the actual viewing
+    // ray before the grip. An exposed corner still belongs to the lower print.
+    if (best?.shape.kind === "print") {
+      return exposedPrint(best.shape, everything(world), headAt, d, s =>
+        (s.owner === "You" || s.owner === null) && world.hands.left.holds !== s.id && world.hands.right.holds !== s.id);
     }
     return best ? best.shape : null;
   };
