@@ -294,9 +294,11 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
         const since = Number(own?.data.mvSince), k = config.clock.tickHz / config.clock.puppetStepHz;
         // (Vince's ante and his call out of his roll: the same steps of its clip, the clip's 2 late steps later)
         const ante = who === "Vince" && live.some(t => typeof t.data.mvOwn === "number" && (t.data.mvKind === "ante" || t.data.mvKind === "call"));
-        const take = who === "Donnie" ? 2 : ante ? 7 : 5;
+        // (Donnie's raise of three over his lying stack: a step sooner, the change let go on its step's last tick)
+        const three = who === "Donnie" && live.some(t => typeof t.data.mvOwn === "number" && t.data.mvKind === "raise");
+        const take = three ? 1 : who === "Donnie" ? 2 : ante ? 7 : 5;
         const release = who === "Donnie" ? 8 : ante ? 13 : own?.data.mvOwnLying === 3 ? 11 : 10;
-        if (w.tick >= since + take * k && w.tick <= since + release * k) {
+        if (w.tick >= since + take * k && w.tick <= since + release * k - (three ? 1 : 0)) {
           (out.exchanges ??= []).push(observeBreak(w, who, Number(own?.data.mvFirst), since, shown.drawn.step, now.name, pts));
         }
       }
