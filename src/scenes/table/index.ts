@@ -15,14 +15,14 @@ import { indexOf } from "../../game/cards";
 import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsBusy, dealerHandsWaitForTest } from "../../game/dealerhands";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, repairTableThings, sanitizeSpin, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, startHomeWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
-import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, returnRefusedStacks, stacksWorth, stepPotWaits, takeWhereItLies } from "./money";
+import { backWhereItLies, breakRoll, bringStacks, isMoney, moneySpotOf, potOf, potTo, pushToPot, returnRefusedStacks, stacksWorth, stepPotWaits, takeWhereItLies } from "./money";
 import { loseKeys, stakeKeys, stepKeysTaken, winKeys } from "./keysend";
-import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, returnLostPlay, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
@@ -688,14 +688,20 @@ export const system: System = {
           // (The bowl of peanuts let go over its seat by a hand that stood until this tick is put, not thrown: queries.ts, putAtSeat.)
           // (The die held beside a die is asked before the let-go and let go with it: dice.ts; B8056.)
           const mate = mateToLetGo(things, was.holds, side);
-          const went = Boolean(sent && releaseTo(things, was.holds, sent, heads));
           // (A hand the source has lost throws nothing: what it held is let go with no speed. B8064: "guard
           // against accidental tracking loss". The hands unit says so by `tracked`; a hand nobody steps is not read.)
           const lost = more !== undefined && more !== null && hand.tracked === false;
+          const went = lost ? returnLostPlay(things, was.holds, side) : Boolean(sent && releaseTo(things, was.holds, sent, heads));
           if (!went) {
             const fromHand = !lost && !sent && more?.lastHeld === was.holds && more.letGoAt === safeTick;
             const returnLook = fromHand && hand.holds === null && inputs.hands[side]?.intoFan === was.holds;
-            release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined, returnLook);
+            // A lost grip is not a payment. Zero-speed drops can still slide into
+            // the pot. Return only this player's held stake, not played money.
+            const stake = lost && things.list.find(t => t.id === was.holds && t.heldBy === side && t.owner === "You" &&
+              (t.kind === "keys" || (isMoney(t) && moneySpotOf(t) === "pile")));
+            const home = stake && homeOf(things, stake);
+            if (stake && home) startHomeWay(things, stake, home.at, home.q);
+            else release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined, returnLook);
           }
           dieLetGo(things, was.holds, mate, went ? sent : null, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, safeTick);
         }

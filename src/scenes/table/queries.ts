@@ -784,6 +784,27 @@ export const stepCardThrows = (things: ThingsSlice, now: number, clock: ClockNum
   if (!things.cardThrows.length) delete things.cardThrows;
 };
 
+/** Tracking loss is not a play. A zero-speed drop can still slide over the line, or
+ * spread a five-card fan into three discards. Return just this grip, never the
+ * other hand or anything already played, on the ordinary eased way home. */
+export const returnLostPlay = (things: ThingsSlice, id: string, side: HandSide): boolean => {
+  const held = id === FAN_ID ? playersFan(things) : [thingById(things, id)];
+  const back = held.flatMap(t => {
+    if (!t || t.heldBy !== side) return [];
+    if (!isCard(t) || t.data.seat !== "You") return [];
+    const home = homeOf(things, t);
+    return home ? [{ t, home }] : [];
+  });
+  const ticks = Math.max(0, ...back.map(({ t, home }) => homeWayTicks(things, t, home.at, home.q)));
+  for (const { t, home } of back) {
+    delete t.data.rowPickup;
+    t.data.spot = "row";
+    t.data.faceUp = false;
+    startHomeWay(things, t, home.at, home.q, ticks);
+  }
+  return back.length > 0;
+};
+
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid, releaseTick?: number, returnLook = false): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
