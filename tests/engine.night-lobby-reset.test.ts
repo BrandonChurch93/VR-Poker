@@ -226,7 +226,7 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
     expect(salMat.roughness).toBeCloseTo(0.7, 6);
   });
 
-  it("B8456: holds ui.screen === 'seated' through farewell and final bust lines, then saves memory before 'over'", () => {
+  it("B8456: holds ui.screen === 'seated' through farewell, then saves memory before 'over'", () => {
     // Case A: player leaves mid-night via watch.leave — farewell lines E9.03/E9.04/E9.05 finish uncut and memory saves.
     {
       const bag = new Map<string, string>();
@@ -282,6 +282,9 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
       expect(saved.lastNightBust).toBe(false);
     }
 
+  }, 60_000);
+
+  it("B8456: holds ui.screen === 'seated' through final bust lines, then saves memory before 'over'", () => {
     // Case B: final bust (lost_keys_hand) — Donnie's closing B12.16 finishes uncut, memory saves lastNightBust=true,
     // and Night 2 opens with B12.m06 instead of first-night E1.m01.
     {
