@@ -22,8 +22,10 @@
 // clearances"):
 //  1. no probed point in the slab on any draw;
 //  2. no point of the forearm's line in the slab on any draw.
-// Printed, no bar: the same of the carried orders of the night (not this file's to hold), and the wrists' longest
-// step from draw to draw (half ticks; the step bar is tests/talk.servefloor.test.ts's, by whole ticks).
+// Printed, no bar: the same of the carried orders of the night (not this file's to hold; the lead's B9787: "the
+// ball's trace as a carried control suffices. I own the carried forearm"), the wrists' longest step from draw to
+// draw (half ticks; the step bar is tests/talk.servefloor.test.ts's, by whole ticks), and on the slide HOW NEAR
+// the shoving side's probed points come to the slab (the same least of three, from outside).
 // FLOOR_CLEAR_OUT=1 prints every draw of a floor order that has a point in the slab.
 import { Vector3, type Object3D } from "three";
 import { describe, expect, it } from "vitest";
@@ -81,6 +83,8 @@ interface Order {
   draws: number;
   bad: Draw[];
   step: { m: number; side: string; at: number };
+  /** On the slide, the shoving side's probed point nearest the slab from outside (m clear), and where. */
+  near: { m: number; name: string; at: number; p: string } | null;
 }
 
 const walk = (seats: SeatedMen, opts: NightOptions, buys: Buys): Order[] => {
@@ -105,7 +109,7 @@ const walk = (seats: SeatedMen, opts: NightOptions, buys: Buys): Order[] => {
       continue;
     }
     let o = orders.get(serve.uid);
-    if (!o) orders.set(serve.uid, (o = { item: serve.item, uid: serve.uid, byFloor: null, side: null, slideFirst: -1, slideLast: -1, draws: 0, bad: [], step: { m: 0, side: "", at: 0 } }));
+    if (!o) orders.set(serve.uid, (o = { item: serve.item, uid: serve.uid, byFloor: null, side: null, slideFirst: -1, slideLast: -1, draws: 0, bad: [], step: { m: 0, side: "", at: 0 }, near: null }));
     if (serve.phase === "sliding") {
       if (o.slideFirst < 0) o.slideFirst = tick;
       o.slideLast = tick;
@@ -128,6 +132,7 @@ const walk = (seats: SeatedMen, opts: NightOptions, buys: Buys): Order[] => {
         p.setFromMatrixPosition(bone.matrixWorld);
         const d = inSlab(p);
         if (d > 0 && (!point || d > point.m)) point = { name: bone.name, m: d, p: f(p) };
+        if (d <= 0 && serve.phase === "sliding" && o.side && bone.name.endsWith(`_${o.side}`) && (!o.near || -d < o.near.m)) o.near = { m: -d, name: bone.name, at, p: f(p) };
       }
       for (const arm of arms) {
         a.setFromMatrixPosition(arm.elbow.matrixWorld);
@@ -188,7 +193,7 @@ describe("B9776: Sal's hand and forearm and the table's slab on a shove by the f
         expect(floor.filter((o) => o.side === "L").length, "by the floor, on his left").toBeGreaterThan(0);
         expect(floor.filter((o) => o.side === "R").length, "by the floor, on his right").toBeGreaterThan(0);
         console.log(
-          `B9776 ${tier}, ${n.name}. BY THE FLOOR: ${floor.map((o) => `${o.item} (${o.side}, ${o.draws} draws): POINTS ${deepest(o, "point")}; FOREARM'S LINE ${deepest(o, "line")}; wrist's longest step ${mm(o.step.m)} mm (${o.step.side}, draw ${o.step.at})`).join(" | ")}. CARRIED (no bar here): ${carried.map((o) => `${o.item} (${o.side}): POINTS ${deepest(o, "point")}; FOREARM'S LINE ${deepest(o, "line")}; wrist's longest step ${mm(o.step.m)} mm (${o.step.side}, draw ${o.step.at})`).join(" | ")}`,
+          `B9776 ${tier}, ${n.name}. BY THE FLOOR: ${floor.map((o) => `${o.item} (${o.side}, ${o.draws} draws): POINTS ${deepest(o, "point")}; FOREARM'S LINE ${deepest(o, "line")}; nearest from outside ${o.near ? `${mm(o.near.m)} mm (${o.near.name} at ${o.near.p}, draw ${o.near.at}, ${o.near.at - o.slideFirst} from the slide's first tick)` : "not read"}; wrist's longest step ${mm(o.step.m)} mm (${o.step.side}, draw ${o.step.at})`).join(" | ")}. CARRIED (no bar here): ${carried.map((o) => `${o.item} (${o.side}): POINTS ${deepest(o, "point")}; FOREARM'S LINE ${deepest(o, "line")}; wrist's longest step ${mm(o.step.m)} mm (${o.step.side}, draw ${o.step.at})`).join(" | ")}`,
         );
         if (process.env.FLOOR_CLEAR_OUT === "1") {
           for (const o of floor) console.log(`B9776 ${tier}, ${n.name}, ${o.item} (${o.side}), slide ${o.slideFirst} to ${o.slideLast}, BY DRAW: ${o.bad.map((d) => `${d.at} ${d.phase === "sliding" ? "s" : "r"} ${d.point ? `${d.point.name} ${mm(d.point.m)}` : "-"} / ${d.line ? `${d.line.side} ${mm(d.line.m)}` : "-"}`).join("; ")}`);

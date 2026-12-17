@@ -383,6 +383,27 @@ const lerp3 = (a: readonly [number, number, number], b: readonly [number, number
   a[2] + (b[2] - a[2]) * t,
 ];
 
+/**
+ * B9776: a way along several points, by its length: `s` 0 at the first, 1 at the last, the same share of the
+ * whole length gone at every `s` (one ease laid over all of it, no stop at a point between).
+ */
+const alongWay = (points: readonly Vec3[], s: number): Vec3 => {
+  const lens: number[] = [];
+  let whole = 0;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1]!, b = points[i]!;
+    lens.push(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
+    whole += lens[i - 1]!;
+  }
+  let left = clamp(s, 0, 1) * whole;
+  for (let i = 1; i < points.length; i++) {
+    const len = lens[i - 1]!;
+    if (left <= len || i === points.length - 1) return lerp3(points[i - 1]!, points[i]!, len > 0 ? clamp(left / len, 0, 1) : 1);
+    left -= len;
+  }
+  return points[points.length - 1]!;
+};
+
 /** Nudges an above-table waypoint clear of Sal's glass cylinder in XZ when below glass top + margin. */
 const clearSalGlass = (p: Vec3): Vec3 => {
   if (p[1] >= SAL_GLASS_TOP_Y + 0.055) return p;
@@ -772,6 +793,16 @@ export const servePlanAt = (
     const pUnder: Vec3 = [sgn * 0.28, TABLE.feltY - 0.17, -0.48];
     const pShove: Vec3 = [sgn * 0.32, TABLE.feltY - 0.16, -0.41];
     const pOut: Vec3 = [sgn * 0.42, TABLE.feltY + 0.03, -0.58];
+    // B9776 (the lead): THE HAND GOES ROUND THE RIM, NOT THROUGH IT. The hold went straight from `pOut` (over
+    // the rail, outside the table) to `pUnder`, and straight back from `pShove` to `pOut`: the hold itself
+    // passed under the slab, his fingers ahead of it did not. MEASURED (tests/scene.sal.floor-clear.test.ts,
+    // both tiers): the last bone of his middle finger 42.7 mm in the slab on the way down and on the way back
+    // (boombox, extinguisher, clippers, his left hand), the last of his thumb 13.1 mm on the way back (clippers,
+    // quarters, his right). Both ways now go by `pDrop`, the reach's own point for it (`servePlanAt`,
+    // "reaching_under": outside the table's radius, r 0.738 m, and under the slab): down outside the radius,
+    // in under the felt, and out the same way. The shares of the slide, the shove's end and its place, the
+    // lean, the weights and the grips are as they were.
+    const pDrop: Vec3 = [sgn * 0.43, TABLE.feltY - 0.17, -0.6];
     if (u < 0.5) {
       // B9668: the reach under the table ends with his hand up over the rail (`defaultStart`, where a carried
       // thing starts), and a thing that goes by the floor is made only on the slide's first tick. The shove
@@ -783,7 +814,7 @@ export const servePlanAt = (
       const [out, under] = FLOOR_WAY_IN;
       const target =
         u < out ? lerp3(defaultStart, pOut, smoothstep01(u / out))
-        : u < under ? lerp3(pOut, pUnder, smoothstep01((u - out) / (under - out)))
+        : u < under ? alongWay([pOut, pDrop, pUnder], smoothstep01((u - out) / (under - out)))
         : lerp3(pUnder, pShove, smoothstep01((u - under) / (0.5 - under)));
       return {
         phase,
@@ -800,7 +831,7 @@ export const servePlanAt = (
       return {
         phase,
         side,
-        target: lerp3(pShove, pOut, ov),
+        target: alongWay([pShove, pDrop, pOut], ov),
         armWeight: 1,
         leanRad: ((12 * (1 - ov)) * Math.PI) / 180,
         carrying: false,
