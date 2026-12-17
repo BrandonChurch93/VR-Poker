@@ -386,6 +386,10 @@ export const pressReachesAsNow = (port: TablePort, world: Readonly<World>, shape
  * key's going up lets nothing go.
  */
 export const AIM = { outM: 0.38, asideOf: 0.6, overM: 0.06, nearM: 0.45, farM: 3, turns: 4 };
+// Only inside the centre of a head. Sal can move 87 mm in the 20 ticks after the last pointer move
+// (left extinguisher, night.later seed 1987, 1744–1764). Ease the stream part way toward the moving
+// centre, fading to zero at the edge. The much wider AIM.nearM is for depth, not target acquisition.
+const STREAM_CENTRE = { fullM: 0.06, edgeM: 0.10, share: 0.6 };
 /**
  * A TOOL IS BROUGHT TO A MAN'S HEAD (the lead's B8499: "the held-tool reach ... with E and aimed pointer tracking to
  * a target within the game's allowed lean. Preserve physical bounds and grip, no bypass of actual item contact").
@@ -950,7 +954,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the thing in the hand as the hands' system has it now: its middle and its turn, in the wrist's own frame
     const inHand = rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p));
     const turned = qMul(qConj(now.wrist.q), shape.q);
-    const to = aimedAt(world);
+    let to = aimedAt(world);
+    if (shape.kind === "extinguisher" && aimSeen.man) {
+      const head = port.headOf?.(world, aimSeen.man);
+      if (head) {
+        const { fullM, edgeM, share } = STREAM_CENTRE;
+        const weight = clamp((edgeM - dist(to, head)) / (edgeM - fullM), 0, 1);
+        if (weight > 0) to = lerp3(to, head, share * weight * weight * (3 - 2 * weight));
+      }
+    }
     // the thing's turn in the room: the line out of its nozzle (the port's aimOf; its middle and its own +z where the
     // port has none) through the place, its up as near the room's as that leaves it. Twice: the nozzle moves with the turn.
     const end = port.aimOf?.(world, shape.id) ?? null;
