@@ -732,3 +732,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: Q0 g_05 25/25; g_06 24/25, new red tests/shop.ballback row (5) line 523; g_07 running. One lane; disk 1,096 MB; no pack, no film here.
 - STATED by stereo_replay_builder: Q3s pack built, 127 files, 146,439,127 bytes.
 - UNKNOWN: ballback on Q3s, P6, O (queued in the gap after g_07); the livesound.played files on Q3s.
+
+## Dec 17, 4:37 AM MT — heartbeat (B10163 to B10184)
+- MEASURED: Q0 g_07 21 of 25 files, 11 red rows (shop.by-hands 1, shop.disposal 2, shop.drawnhead-asks 4, shop.drawnhead 4). shop.ballback row (5) red with equal text on O, P6, Q3s, Q0. Last-ante file (blob 0b5dedc33555) on Q3s: 1 of 1.
+- MEASURED: Q4 04ef4fbf55fc (Q3s + six patches, private, local) tsc 0, 15 + 36 unit rows, shop.canvas.browser 7 of 7. Q4b d6331c42174f (Q4 + B10167 test patch) tsc 0, ballback 13 of 13.
+- Bundles handed to the lead, whole_hand_renderer, table_builder_twenty. g_08 restarted 4:36; g_11 to g_13 handed back to the lead.
+- UNKNOWN: room.shaders on Q4 (held here by disk), pack and visitor on Q4, g_08 to g_10.
