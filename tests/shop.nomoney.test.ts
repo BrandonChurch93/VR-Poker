@@ -276,6 +276,9 @@ const nightName = (night: { set: NightSet; seed: number }): string =>
   night.set === "ten" || night.set === "thirteen" ? `seed ${night.seed} of the ${night.set} nights` : `seed ${night.seed} of the forty further, the head ${night.set === "further, round" ? "looking round" : "still"}`;
 type NightPins = { set: NightSet; seed: number; left: { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; g102: number }[] }[];
 /** The pins of the whole nights: tests/shop.nomoney.pins.json, a made file (npx tsx tests/shop.nomoney.pins.tool.ts --write); never edited by hand. */
+// B10890: after the ante reminder, 166's rejected darts press (tested separately)
+// no longer witnesses a queued order silently running short. 198's hairspray
+// does. 22 still loses two orders inside the same spoken-line lockout.
 const NIGHTS = pinsRaw.nights as NightPins;
 
 /** A night of the list is played once for the file: the plate's row and the ear's row read the same play. */
@@ -296,7 +299,7 @@ describe("the ten orders that left for want of dollars, by their seeds: the plat
 
   it("the list holds ten orders in eight nights: three of the ten, two of the thirteen, and three of the forty further, one with the head still and two with it looking round", () => {
     expect(NIGHTS.flatMap((n) => n.left).length).toBe(10);
-    expect(NIGHTS.map((n) => `${n.seed} ${n.set}`)).toEqual(["18 thirteen", "41 further, still", "166 thirteen", "35 further, round", "22 further, round", "6 ten", "7 ten", "9 ten"]);
+    expect(NIGHTS.map((n) => `${n.seed} ${n.set}`)).toEqual(["18 thirteen", "41 further, still", "198 thirteen", "35 further, round", "22 further, round", "6 ten", "7 ten", "9 ten"]);
     expect(NIGHTS.map((n) => looksRound(n.set))).toEqual([false, false, false, true, true, true, true, true]);
   });
 
