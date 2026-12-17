@@ -849,3 +849,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: integration target IT2 be3b4e6f36 (the lead's: CGP + ante runtime + five test links); early group a on 0e9dd7162f 17 files 177 of 177. ITV2 2c9e17a9b1 = IT2 + men's 6711baf305 staged for a diagnostic read.
 - MEASURED: topupland on CGP 2 red as on O; first counted stack is a change stack of Sal's roll break riding a drawn move. All others: UNKNOWN.
 - Static reading of 338 not-run files: 76 name no changed branch, 56 early, 206 rest. A real headset: UNKNOWN.
+- 10:28 AM MT Dec 17. Private, nothing pushed but this note. STATED: IT5 32dd4e23e157 = merge(IT4 d56b18c236, 5696104763 topupland test); only tests/table.topupland.test.ts differs from IT4, src tree equal (7f9b700eba). Not yet run here.
+- MEASURED: L1 384ae010fb scene.sal.loading 7 of 7, tsc 0; control Q42 1 failed | 6 passed. Trials staged apart on IT4, not joined: SFB 66bd6be115, SFA 04719852cd, TR e7111e155f; queued.
+- MEASURED by reading: awardride:1377 roll.Sal.0 tick 61363 is unregistered on IT2 as on O 759601b5bd (Dec 17 12:09 AM note); no file registers Sal's own break on Q39/CGP/IT2 (src/scenes/sal/built/ownroll.ts is on the Sal line only). CGP and Q39 controls queued.
+- A real headset: UNKNOWN. Nothing is called MET.
