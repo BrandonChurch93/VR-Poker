@@ -124,6 +124,8 @@ describe("the shop's models at the pose of their things", () => {
     drawer.draw(world, frame(0), closed, 500);
     expect(drawer.activePropsGroup.children).toHaveLength(0);
     tableStandIn(world);
+    // The kind's envelope and its middle are measured with the lid open.
+    for (const t of world.things.list) if (t.kind === "lighter") t.data.open = true;
     drawer.draw(world, frame(1), closed, 500);
     expect(drawer.activePropsGroup.children).toHaveLength(21);
     expect(drawer.activePropsGroup.children.map((m) => m.userData.thing)).toEqual(world.things.list.filter((t) => t.data.bought).map((t) => t.id));
@@ -155,6 +157,7 @@ describe("the shop's models at the pose of their things", () => {
       const place = testPlaceOf(i, kind);
       makeThing(world.things, kind, place.p, { id: `bought.${i + 1}`, owner: "You", data: { bought: `bought.${i + 1}` } });
     });
+    for (const t of world.things.list) if (t.kind === "lighter") t.data.open = true;
     drawer.draw(world, frame(1), closed, 500);
     // B421, point 3: one thing of each of the eighteen kinds here, so eighteen models.
     expect(drawer.activePropsGroup.children).toHaveLength(18);
@@ -210,6 +213,7 @@ describe("the shop's models at the pose of their things", () => {
         const kind = BOUGHT[item].kind;
         makeThing(world.things, kind, testPlaceOf(i, kind).p, { id: `bought.${i + 1}`, owner: "You", data: { bought: `bought.${i + 1}` } });
       });
+      for (const t of world.things.list) if (t.kind === "lighter") t.data.open = true;
       drawer.draw(world, frame(1), closed, 500);
       expect(drawer.activePropsGroup.children).toHaveLength(18);
       const seen: string[] = [];

@@ -728,7 +728,7 @@ const buildBottleRocket = (): THREE.Group => {
  * case is 12 deep where the card's is 16, and its lid is swung open to 2.1345 where the card's is at 1.85,
  * which is what makes it as wide as it is tall. The card's picture is the model as it was made.
  */
-const buildLighter = (asThing = false): THREE.Group => {
+const buildLighter = (asThing = false, shut = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.lighter";
   const brass = mat(0xc89a38, 0.36, 0.62);
@@ -746,17 +746,23 @@ const buildLighter = (asThing = false): THREE.Group => {
   // Hinged flip-top lid swung open to the left
   const lidPivot = new THREE.Group();
   lidPivot.position.set(-0.018, 0.038, 0);
-  lidPivot.rotation.z = lidTurn;
+  lidPivot.rotation.z = shut ? 0 : lidTurn;
   addMesh(lidPivot, new THREE.BoxGeometry(0.036, 0.014, d), brass, [0.018, 0.007, 0]);
   g.add(lidPivot);
 
   // Chimney windguard, flint wheel, and unlit cotton wick (zero emissive)
+  const insert = g.children.length;
   addMesh(g, new THREE.BoxGeometry(0.016, 0.017, d - 0.0036), steel, [0.003, 0.0465, 0]);
   addMesh(g, new THREE.BoxGeometry(0.012, 0.003, d - 0.006), darkRecess, [0.003, 0.054, 0]);
   addMesh(g, new THREE.CylinderGeometry(0.005, 0.005, 0.004, 12), steel, [-0.008, 0.047, 0], [Math.PI / 2, 0, 0]);
   addMesh(g, new THREE.CylinderGeometry(0.0018, 0.0018, 0.007, 8), wick, [0.004, 0.057, 0]);
+  // Stow the insert inside the brass, not through the closed cap (52 mm top, 60.5 mm wick).
+  if (shut) for (const part of g.children.slice(insert)) part.position.y -= 0.010;
   return mergeByMaterial(g);
 };
+
+/** Upright, like the bought model after its table turn is undone. Fit both poses from the open one. */
+export const shutBoughtLighter = (): THREE.Group => buildLighter(true, true);
 
 /** Square-shouldered amber whiskey bottle (dark cork cap, brass collar, cream "OLD SAL / BOURBON" label). Base at y = 0. */
 const buildWhiskeyBottle = (): THREE.Group => {

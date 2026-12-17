@@ -25,7 +25,7 @@ import {
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
 import { isBrokenVessel } from "../scenes/table/brokendraw";
-import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
+import { buildShopPropMesh, buildShopKindMesh, disposeObject3D, shutBoughtLighter } from "./props3d";
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { buildPrintPictures } from "./printpicture3d";
@@ -2443,6 +2443,13 @@ export const buildShopScene = (
     if (stillSheet === undefined) stillSheet = oneStill !== "off" ? makeStillSheet() : null;
     return stillSheet;
   };
+  // Both merges bake the hinge. Keep two fitted poses per lighter, only one in the scene.
+  const lighterPoses = new WeakMap<THREE.Group, { open: THREE.Group; shut: THREE.Group }>();
+  const disposeThingModel = (holder: THREE.Group): void => {
+    const poses = lighterPoses.get(holder);
+    if (poses) disposeObject3D(holder === poses.open ? poses.shut : poses.open);
+    disposeObject3D(holder);
+  };
   const buildThingModel = (t: Thing): THREE.Group | null => {
     const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
     const row = KINDS[t.kind];
@@ -2483,6 +2490,18 @@ export const buildShopScene = (
     model.userData.item = item;
     model.userData.scale = k;
     model.userData.middle = [centre.x * k, box.min.y * k + want[1] / 2, centre.z * k];
+    if (t.kind === "lighter") {
+      const shut = shutBoughtLighter();
+      shut.scale.copy(model.scale);
+      shut.userData = { ...model.userData };
+      const poses = { open: finishModel(model), shut: finishModel(shut) };
+      lighterPoses.set(model, poses);
+      lighterPoses.set(shut, poses);
+      return t.data.open === true ? model : shut;
+    }
+    return finishModel(model);
+  };
+  const finishModel = (model: THREE.Group): THREE.Group => {
     // The rough tier (B605, B656): the thing's solid shapes are one shape with one material, and whether it is
     // drawn in the lamp's shadow pass is read from the one flag of src/shop/roughthing.ts. The film tier keeps
     // the model as it was made, shape for shape.
@@ -2641,7 +2660,7 @@ export const buildShopScene = (
         if (holder.userData.inShadowShape === true) leftShadowShape = true;
         if (holder.userData.inStillShape === true) leftStillShape = true;
         activePropsGroup.remove(holder);
-        disposeObject3D(holder);
+        disposeThingModel(holder);
         thingModels.delete(t.id);
         holder = undefined;
       }
@@ -2650,6 +2669,20 @@ export const buildShopScene = (
         if (!holder) continue;
         activePropsGroup.add(holder);
         thingModels.set(t.id, holder);
+      }
+      const poses = t.kind === "lighter" ? lighterPoses.get(holder) : undefined;
+      if (poses) {
+        const next = t.data.open === true ? poses.open : poses.shut;
+        if (next !== holder) {
+          // A resting batch can change its vertices even when the thing's pose hasn't moved.
+          if (holder.userData.inShadowShape || next.userData.inShadowShape) leftShadowShape = true;
+          if (holder.userData.inStillShape || next.userData.inStillShape) leftStillShape = true;
+          next.userData.poseWas = holder.userData.poseWas;
+          activePropsGroup.remove(holder);
+          activePropsGroup.add(next);
+          thingModels.set(t.id, next);
+          holder = next;
+        }
       }
       const safeQ = sanitizeQuaternionTuple4(t.q);
       const middle = holder.userData.middle as [number, number, number];
@@ -2664,7 +2697,7 @@ export const buildShopScene = (
         if (holder.userData.inShadowShape === true) leftShadowShape = true;
         if (holder.userData.inStillShape === true) leftStillShape = true;
         activePropsGroup.remove(holder);
-        disposeObject3D(holder);
+        disposeThingModel(holder);
         thingModels.delete(id);
       }
     }
@@ -2884,7 +2917,7 @@ export const buildShopScene = (
       syncStandInCardVisibility(false);
       for (const holder of thingModels.values()) {
         activePropsGroup.remove(holder);
-        disposeObject3D(holder);
+        disposeThingModel(holder);
       }
       thingModels.clear();
       if (shadowShape) shadowShape.dispose();
