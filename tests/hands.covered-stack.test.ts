@@ -74,11 +74,22 @@ describe("a grip from above a stacked pile", () => {
     world.hands.left.wrist.p[1] = 0.74;
     expect(picks()[0]).toBe(low.id);
     world.hands.left.wrist.p[1] = 0.81;
-    top.p[0] = 0.018;
-    expect(picks()[0]).toBe(low.id);
-    top.p[0] = 0;
     top.p[1] += 0.002;
     expect(picks()[0]).toBe(low.id);
+  });
+  // B10380, B10393: the upper lying on the lower 18 mm off is what the fingers come down on wherever the pinch
+  // is over the upper's own outline; past that outline the pinch is on the lower. The edge is the port's own
+  // word of the stack's half length, no number of this test.
+  it("takes the upper lying 18 mm off when the pinch lands on its outline, and the lower past the upper's edge", () => {
+    const { world, low, top, picks } = replay();
+    top.p[0] = 0.018;
+    expect(picks()).toEqual([top.id, low.id]);
+    const half = tablePort.shape(world, top.id)!.flatHalf![0];
+    top.p[0] = pinch[0] + half - 0.001;
+    expect(picks()[0], "the pinch 1 mm inside the upper's edge").toBe(top.id);
+    top.p[0] = pinch[0] + half + 0.001;
+    expect(Math.abs(top.p[0] - low.p[0]), "the upper still rests on the lower").toBeLessThan(2 * half);
+    expect(picks()[0], "the pinch 1 mm outside the upper's edge").toBe(low.id);
   });
   it("does not promote a moving stack or a man's money", () => {
     const { low, top, picks } = replay();
