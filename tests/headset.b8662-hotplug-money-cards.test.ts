@@ -16,6 +16,9 @@ import { stillInputs, type Pose, type Vec3, type World } from "../src/core/world
 import type { GameEvent } from "../src/game/events";
 import { GRIP_TO_WRIST } from "../src/hands/sources/controllers";
 import { gripPointOf } from "../src/scenes/table/queries";
+import { graspPose } from "../src/hands/poses";
+import { tablePort } from "../src/hands/table-port";
+import { LINE } from "../src/scenes/table/layout";
 
 const totalDollars = (w: Readonly<World>) => w.game.view?.totalDollars ?? 0;
 
@@ -154,7 +157,7 @@ describe("B8662 hot-plug, controller loss carrying money, and session end/re-ent
     );
   }, 60_000);
 
-  it("2b. loss of controller while carrying money OVER THE POT: exactly one ante paid, zero duplicates on closed reconnect, totalDollars=800", () => {
+  it("2b. OVER THE POT: loss pays zero, closed reconnect pays zero, deliberate regrip and release pays one ante", () => {
     const { engine, setSource } = startNight({ preset: "night.later", seed: 2, autoplay: false, byHands: true });
     const w = engine.world;
     for (let i = 0; i < 600 && w.game.view?.stage !== "ante"; i++) engine.step(1);
@@ -192,20 +195,51 @@ describe("B8662 hot-plug, controller loss carrying money, and session end/re-ent
       stepCollect(engine, 1, log);
     }
 
+    const cash = w.game.view!.seats.You.dollars;
+    const antes = () => log.filter(e => e.kind === "ante_paid" && isYouEvent(e));
+    expect(w.hands.right.holds).toBe(heldMoneyId);
+    const stack = w.things.list.find(t => t.id === heldMoneyId)!;
+    expect(Math.hypot(stack.p[0], stack.p[2])).toBeLessThan(LINE.radius);
     // Drop tracking right over the pot!
     current = { ...current, right: noHeadsetHand() };
     stepCollect(engine, 90, log);
     expect(w.hands.right.holds).toBeNull();
     expect(totalDollars(w)).toBe(dollarsBefore);
+    expect(antes()).toHaveLength(0);
+    expect(w.game.view!.seats.You.dollars).toBe(cash);
 
     // Reconnect closed over the pot: must NEVER fire a duplicate ante/bet.
     const eventsBeforeReconnect = log.filter(isYouEvent).length;
     current = { ...current, right: { joints: null, grip: gripForTarget(potP, [0, 0, 0, 1]), trigger: 1, squeeze: 1 } };
-    stepCollect(engine, 30, log);
-    const youAntes = log.filter((e) => e.kind === "ante_paid" && isYouEvent(e));
+    for (let i = 0; i < 120; i++) {
+      stepCollect(engine, 1, log);
+      expect(w.hands.right.holds).toBeNull();
+    }
     const eventsAfterReconnect = log.filter(isYouEvent).length;
-    expect(youAntes.length).toBe(1);
+    expect(antes()).toHaveLength(0);
     expect(eventsAfterReconnect).toBe(eventsBeforeReconnect);
+    expect(w.game.view!.seats.You.dollars).toBe(cash);
+    expect(w.game.pending?.what).toBe("ante");
+    expect(stack.where).toBe("table");
+    const back = gripPointOf(graspPose("right", config, tablePort.shape(w, heldMoneyId)!, [0, 0, 0, 1]));
+    const grip = (p: Vec3, pressure: number, ticks: number) => {
+      current = { ...current, right: { joints: null, grip: gripForTarget(p, [0, 0, 0, 1]), trigger: pressure, squeeze: pressure } };
+      stepCollect(engine, ticks, log);
+    };
+    // The trigger must open before a fresh squeeze can take the returned stack.
+    grip(back, 1, 8);
+    expect(w.hands.right.holds).toBeNull();
+    grip(back, 0, 10);
+    grip(back, 1, 12);
+    expect(w.hands.right.holds).toBe(heldMoneyId);
+    for (let i = 1; i <= 25; i++) grip(back.map((v,j) => v + (potP[j]-v)*i/25) as Vec3, 1, 1);
+    grip(potP, 1, 12);
+    expect(w.hands.right.holds).toBe(heldMoneyId);
+    expect(antes()).toHaveLength(0);
+    grip(potP, 0, 210);
+    const youAntes = antes();
+    expect(youAntes).toHaveLength(1);
+    expect(w.game.view!.seats.You.dollars).toBe(cash - config.game.stackValue);
     expect(totalDollars(w)).toBe(800);
     console.log(
       `MEASURED B8662 pot-drop: id=${heldMoneyId} youAntes=${youAntes.length} potStacks=${w.game.view?.potStacks} eventsAfterReconnect=${eventsAfterReconnect - eventsBeforeReconnect} totalDollars=${totalDollars(w)}`,
