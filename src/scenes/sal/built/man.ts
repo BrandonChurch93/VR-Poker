@@ -30,7 +30,10 @@ import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
 import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
-import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
+import { makeServeRig, MAX_LEAN_RAD, SERVE_ARM_EASE_TICKS, serveAfterOf, serveLeanAt, servePlanAt, type ServePlan } from "./serve";
+import { kindOf } from "../../table/kinds";
+import { tiltOf } from "../../table/glass";
+import { carriedGlassOf, type GlassHoldWorld } from "../../table/glasshold";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
 import { backHoldAt } from "./back";
 import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
@@ -560,6 +563,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const _slideCollarQ2 = new THREE.Quaternion();
   const _slideOtherP = new THREE.Vector3();
   const _slideOtherQ = new THREE.Quaternion();
+  // B9808: his free hand under a serve's lean, where it stood in the room before the lean and how it was turned.
+  // Kept by no draw: written and read in one.
+  const _serveFreeP = new THREE.Vector3();
+  const _serveFreeQ = new THREE.Quaternion();
   const restHoldV = new THREE.Vector3();
   // The keys (./keys.ts): nothing of one draw is kept for the next (the lead's B9620).
   // Whether this draw's plan is the keys' (its hold is asked more often, below), and the bones of each arm the
@@ -647,6 +654,97 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const _clearWas = [0, 0, 0, 0, 0, 0];
   const _clearNow = [0, 0, 0, 0, 0, 0];
   const _clearMix = [0, 0, 0, 0, 0, 0];
+  /**
+   * B9815 (the lead, Dec 16, 2026): HIS SPARE ARM KEEPS OUT OF HIS OWN STANDING GLASS on its way to its ready
+   * hold and home (./serve.ts `sideOut`; `readyHold` itself is not touched). MEASURED before, on the lead's
+   * 37a573629 with B9808 (tests/talk.glassserve.test.ts, rough, night.first with five buys, the dice): the tips
+   * of his left middle and ring fingers come down in front of the glass 12.3, 10.1, 1.5 and 8.1 mm from its
+   * solid on ticks 2652 to 2655, his spare hand's last four ticks home (the bar is 20).
+   *
+   * THE GLASS IS READ WHERE IT STANDS: the thing glass.Sal of this draw's world, its own place and its kind's
+   * size (src/scenes/table/kinds.ts). Not asked while it is off the table, in a hand, carried by his sip or
+   * gone over (SPARE_GLASS.uprightRad): then nothing moves.
+   *
+   * THE RULE, from this draw's pose alone, nothing kept: the points are his wrist, the fifteen bones of his
+   * fingers, his five fingertips and three points along his forearm. A point nearer the solid than `clearM`
+   * (beside it, or over its rim by less than that) asks his wrist back, level, ALONG ONE LINE: from the
+   * glass's axis toward his own shoulder, by just what brings that point `clearM` from the solid. The wrist
+   * goes by the most any point asks (`reachWrist`), his hand's turn in the room kept; asked again `passes`
+   * times at the most (his forearm's points do not go by as much as his wrist). The line does not turn with
+   * his hand (MEASURED with a push straight out from the axis instead: his hand slid round the glass and his
+   * wrist stepped 62.3, 95.6 and 85.3 mm). What a point asks is 0 where it is clear and grows as it comes in
+   * from his side of the glass, so the pull comes on and goes with his hand's own way.
+   * NOT COVERED, said plainly: a point that comes in from the far side of the glass, or straight down onto its
+   * top, is asked across the whole glass at once. No tick of the three nights of the test has that.
+   *
+   * NUMBER THE KIT AND config/showcase.json DO NOT HOLD (the gap is named in the report), kept here only:
+   * `clearM` is the bar of the take-off's own glass rule (./takeoff.ts CLEAR_M, 20 mm) with 2 mm over it, for
+   * the way between two ticks.
+   */
+  const SPARE_GLASS = { clearM: 0.022, uprightRad: 0.25, passes: 3, forearmAt: [0.25, 0.5, 0.75] } as const;
+  const GLASS_SOLID = kindOf("glass").size;
+  const spareGlassArms = (["L", "R"] as const).map((side) => ({
+    side,
+    points: bones.filter((b) => new RegExp(`^(?:hand|(?:thumb|index|middle|ring|little)_[123])_${side}$`).test(b.name)),
+    tips: bones.filter((b) => new RegExp(`^(?:thumb|index|middle|ring|little)_3_${side}$`).test(b.name)),
+  }));
+  const _sgP = new THREE.Vector3();
+  const _sgEl = new THREE.Vector3();
+  const _sgWr = new THREE.Vector3();
+  const _sgQ = new THREE.Quaternion();
+  const _sgParent = new THREE.Quaternion();
+  /** Returns how far it moved his wrist in all (m): 0 where nothing asked. Names nothing in the draw's `order`. */
+  const spareGlassClear = (side: "L" | "R", world: unknown, tick: number): number => {
+    const arm = reachArms[side === "L" ? 0 : 1]!;
+    const set = spareGlassArms[side === "L" ? 0 : 1]!;
+    const things = (world as { things?: { list?: readonly Thing[] } } | null | undefined)?.things?.list;
+    if (!things || !arm.upper || !arm.fore || !arm.hand?.parent) return 0;
+    let glass: Thing | undefined;
+    for (const t of things) if (t && t.id === "glass.Sal") { glass = t; break; }
+    if (!glass || glass.where !== "table" || glass.heldBy !== null) return 0;
+    if (carriedGlassOf(world as GlassHoldWorld, glass, tick) !== null || tiltOf(glass) >= SPARE_GLASS.uprightRad) return 0;
+    const gx = glass.p[0], gz = glass.p[2];
+    const top = glass.p[1] + GLASS_SOLID[1] / 2, bottom = glass.p[1] - GLASS_SOLID[1] / 2;
+    const r = GLASS_SOLID[0] / 2, clear = SPARE_GLASS.clearM;
+    root.updateMatrixWorld(true);
+    // The one line: from the glass's axis toward his shoulder, level.
+    arm.upper.getWorldPosition(_sgP);
+    let lx = _sgP.x - gx, lz = _sgP.z - gz;
+    const ll = Math.hypot(lx, lz);
+    if (ll < 1e-6) return 0;
+    lx /= ll; lz /= ll;
+    let moved = 0;
+    for (let pass = 0; pass < SPARE_GLASS.passes; pass++) {
+      if (pass > 0) root.updateMatrixWorld(true);
+      let most = 0;
+      const ask = (p: THREE.Vector3): void => {
+        const off = Math.max(0, p.y - top, bottom - p.y);
+        if (off >= clear) return;
+        const need = r + Math.sqrt(clear * clear - off * off);
+        const dx = p.x - gx, dz = p.z - gz;
+        const d2 = dx * dx + dz * dz;
+        if (d2 >= need * need) return;
+        const along = dx * lx + dz * lz;
+        const want = -along + Math.sqrt(along * along + need * need - d2);
+        if (want > most) most = want;
+      };
+      for (const b of set.points) ask(b.getWorldPosition(_sgP));
+      for (const t of set.tips) ask(_sgP.set(0, 0.035, 0).applyMatrix4(t.matrixWorld));
+      arm.fore.getWorldPosition(_sgEl);
+      arm.hand.getWorldPosition(_sgWr);
+      for (const at of SPARE_GLASS.forearmAt) ask(_sgP.lerpVectors(_sgEl, _sgWr, at));
+      if (most < 1e-4) break;
+      arm.hand.getWorldQuaternion(_sgQ);
+      _sgWr.x += lx * most;
+      _sgWr.z += lz * most;
+      reachWrist(arm, _sgWr);
+      arm.hand.parent.getWorldQuaternion(_sgParent);
+      arm.hand.quaternion.copy(_sgParent.invert()).multiply(_sgQ);
+      arm.hand.updateMatrixWorld(true);
+      moved += most;
+    }
+    return moved;
+  };
   /**
    * Brings a wrist to `target` with the least change of the arm: the elbow is bent or opened in its own
    * plane until the wrist is as far from the shoulder as the target, then the whole arm is swung about the
@@ -2525,6 +2623,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let serveLeanOut = false;
     // B9668: the arm that reached under going home while his other arm serves (./serve.ts, `sideOut`).
     let serveSideOut: ServePlan | null = null;
+    // B9815: the spare arm's ready hold going out under an action that has cut the serve (below, where it is laid).
+    let serveSpareOut: ServePlan | null = null;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -2540,6 +2640,25 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         serveSideOut = served.sideOut ?? null;
       } else {
         serveArmOut = served?.armOut ?? null;
+        // B9815, B9864: HIS SPARE HAND DOES NOT JUMP WHERE AN ACTION CUTS A SERVE. Both hands come up ready and the
+        // spare one goes home over the slide's first ticks (./serve.ts `sideOut`); a cut serve has no plan and so
+        // had no `sideOut`: MEASURED (tests/talk.sparecut.test.ts, sal_scene_second's P3) his left wrist 99.5 mm
+        // in the tick "take a fold" cut a right-hand carry on its 8th tick. The serve is asked once more as if
+        // it were still his action, for the spare arm's share alone (nothing else of that answer is used), and
+        // that share goes out by the cut's own ease (SERVE_ARM_EASE_TICKS from the tick the action began): the
+        // same share as the tick before on the cut's first tick, 0 at the latest when the ease is over.
+        const cutServe = s.action !== "serve" && s.cutOf?.action === "serve" ? s.cutOf : null;
+        if (cutServe && served) {
+          const began = Number.isFinite(s.actionSince) ? s.actionSince : safeTick;
+          const out = 1 - Math.min(1, Math.max(0, (safeTick - began) / SERVE_ARM_EASE_TICKS));
+          const spare = out > 0
+            ? serveLeanAt({ action: "serve", actionSince: Number.isFinite(cutServe.since) ? cutServe.since : began }, liveServe, worldThings, safeTick, c, () => serveRig.measureRestShoulders(), serveRig.palmReachM)?.sideOut
+            : null;
+          const share = (spare?.armIn ?? 0) * out;
+          if (spare && share > 0) {
+            serveSpareOut = { ...spare, armIn: share, readyPalm: spare.readyPalm ? { ...spare.readyPalm, weight: smoothstep01(share) } : undefined };
+          }
+        }
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
         // B3291 (2): asked also on a tick the shop names nothing, while the tracker holds the run back of a take-off
         // called off before the touch (`held`): the shop's field is null from the call on, the reach runs back.
@@ -2620,7 +2739,46 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         leanRad = leanOut;
         serveLeanOut = true;
       }
+      // B9808 (the lead, Dec 16, 2026): HIS FREE HAND DOES NOT RIDE A SERVE'S LEAN INTO HIS OWN GLASS.
+      // The serve's lean turns his trunk, and the arm that does not serve, his action's own, rode it: MEASURED
+      // (tests/talk.glassserve.test.ts, rough, three nights) the base of his left little finger 20.6 to 23.5 mm
+      // INSIDE the solid of glass.Sal while his right hand served the tonic and the dice, on 11 to 19 ticks of the
+      // way out and again of the way home, and on 35 of 40 ticks of every shove by the floor. As the slide back,
+      // the keys and the roll already have it for their other hand (above): where that wrist stands in the room
+      // before the lean is kept, with the hand's turn, and laid there again right after the lean, before every
+      // layer that follows (the spare arm's ready hold, the serving arm, the clear of the felt and rail), which
+      // go on from there as they did. No share of its own: with no lean nothing is kept and nothing moves, and
+      // the lean has its own ease in and out.
+      // WHICH HAND: the other one than the serve's plan has, on the ticks an action has cut the serve too (there
+      // the plan is asked once more for its side; `armOut` has it only while the serving arm is on its way out).
+      // Not under a take-off's, a slide back's, a roll's or the keys' plan: those are their own.
+      let serveFreeArm: (typeof reachArms)[number] | null = null;
+      if (leanRad > 0 && served && !isTakeOffPlan && !isSlidePlan) {
+        let side = served.plan?.side ?? served.armOut?.side ?? null;
+        if (!side && !servePlan) {
+          const after = liveServe ?? serveAfterOf(worldThings, safeTick);
+          side = after ? (servePlanAt(after, worldThings, safeTick, c, serveRig.measureRestShoulders(), serveRig.palmReachM)?.side ?? null) : null;
+        }
+        // ONLY HIS LEFT HAND, the one his glass stands by (./serve.ts SAL_GLASS_XZ, x over 0): where his left arm
+        // serves, his right hand rides the lean as it always did (MEASURED with both kept: tests/talk.servelean,
+        // shop list night, his right wrist on the tick 2092 of his call's way to the ante after a serve of his
+        // left hand had ended, 59.57 mm with the lean under it and 62.13 mm without; the table's bar is 60).
+        const arm = side === "R" ? reachArms[0]! : null;
+        if (arm?.hand?.parent) {
+          root.updateMatrixWorld(true);
+          arm.hand.getWorldPosition(_serveFreeP);
+          arm.hand.getWorldQuaternion(_serveFreeQ);
+          serveFreeArm = arm;
+        }
+      }
       if (leanRad > 0) serveRig.applyLean(leanRad);
+      if (serveFreeArm?.hand?.parent) {
+        root.updateMatrixWorld(true);
+        reachWrist(serveFreeArm, _serveFreeP);
+        serveFreeArm.hand.parent.getWorldQuaternion(_riseP);
+        serveFreeArm.hand.quaternion.copy(_riseP.invert()).multiply(_serveFreeQ);
+        serveFreeArm.hand.updateMatrixWorld(true);
+      }
     }
     // 1c. His take of money owed (the lead's B8265): the pelvis up and to the rail, the spine's bend, the legs
     // solved to his feet, before the face is asked so his head and eyes go from the body as it stands. The
@@ -3079,6 +3237,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
       liftBlendClearance(offSide, 0, 0, 1, true);
+      // B9815: the spare arm on its way to its ready hold and home, out of his own standing glass. Last on that
+      // arm: after the clear of the felt and rail, which it leaves as it is (it moves the wrist level).
+      if (serveSideOut && serveSideOut.side === offSide) spareGlassClear(offSide, safeWorld, safeTick);
       if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable) {
         // B9747: do not snap from a locked carry to full lift on the second tick of the push.
         const lift = servePlan.releaseLift ?? (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99) ? 1 : 0);
@@ -3209,6 +3370,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         liftBlendClearance("L", 0, 0, 1, true, riseM + (1 - share) * GLASS_SINK_M);
         riseLeft(riseM);
       }
+    }
+    // B9815: his spare arm under the action that cut the serve (above): laid as the serving arm's is just below
+    // and BEFORE it, as under a plan; then kept out of his standing glass. Not with his glass in a hand.
+    if (serveSpareOut && !servePlan && !glassCarriedNow) {
+      serveRig.applyArm(serveSpareOut, () => wristGuard.apply());
+      spareGlassClear(serveSpareOut.side, safeWorld, safeTick);
+      order.push("serveSpareOut");
     }
     // B9557: another action has cut his "serve": his serving arm leaves the reach over the serve's own ease and
     // does not step (it was that action's at once: his left wrist went 281 mm in the tick his ante cut a reach
