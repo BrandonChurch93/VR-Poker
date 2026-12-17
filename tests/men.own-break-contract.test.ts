@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { theOneExchange } from "./men.own-break.anchor";
 import { measureNight, seatMen, sumOf, type NightMeasure } from "./men.reach.helpers";
 
 for (const tier of ["rough", "film"] as const) it("mixed raise: only the witnessed exchange admits an extra touch, " + tier, async () => {
@@ -66,11 +67,14 @@ for (const tier of ["rough", "film"] as const) it("mixed raise: only the witness
   } finally { seated.leave(); }
 }, 300_000);
 
-for (const [man, seed, since, open, count] of [["Vince", 4, 21656, 21680, 4], ["Donnie", 1, 28076, 28088, 2], ["Donnie", 2, 41524, 41536, 1], ["Donnie", 1987, 32316, 32328, 1], ["Vince", 1, 24196, 24228, 1], ["Vince", 5, 48176, 48208, 1]] as const)
+// (Seed 1's two are found by what the exchange is, not by a tick written here: men.own-break.anchor.ts. On the Q39
+// clock they began on 28076 and 24196; MEASURED Dec 17 on a later join, on 28016 and 24200, the exchange whole.)
+for (const [man, seed, at, count] of [["Vince", 4, [21656, 21680], 4], ["Donnie", 1, { kind: "bet", lying: 1 }, 2], ["Donnie", 2, [41524, 41536], 1], ["Donnie", 1987, [32316, 32328], 1], ["Vince", 1, { kind: "ante", lying: 0 }, 1], ["Vince", 5, [48176, 48208], 1]] as const)
 it(man + " pays with one of five only when the whole exchange is witnessed" + (count === 1 ? (man === "Vince" ? (seed === 5 ? ": his call, none of his lying" : ": an ante, none of his lying") : seed === 2 ? ": a call, none of his lying" : ": a bet of one, none of his lying") : ""), async () => {
   const seated = await seatMen("rough");
   try {
     const night = await measureNight(seated, "night.first", seed);
+    const [since, open] = "kind" in at ? theOneExchange(night, man, at.kind, count, at.lying) : at;
     const sample = {
       ...night,
       rows: night.rows.filter(r => r.man === man && r.since === since),
