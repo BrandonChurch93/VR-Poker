@@ -816,3 +816,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: Q40 711f2366b2 (table.sim test, shards only for a broken vessel), Q41 99c697c711 (table.takeoff F2b), Q42 fd973bf2ae (PLAYED.md, 6 line numbers) on Q39 b6b2cce8a1. 3 files, no runtime file. Private, not pushed, not on T.
 - Q42 checks queued behind g_20 (running). B10294 (owed.ts) received and HELD for the lead's word.
 - Mail 2216 to the lead: inputs, open red rows and tests not run for the next freeze candidate. Nothing is called MET. A real headset: UNKNOWN.
+
+### 8:51 AM MT Dec 17: B10301, B10302, B10314 private refs
+- MEASURED (index only, not run): PX1 3e2db537b3 = T8 + Q42 (proof index, no conflict); PX2 6b233382d4 = PX1 + the lead's B10268; K1 to K4 b7bf7854a9 = Q41 + B10304 sibling, B10308, two regression test files.
+- g_20 on Q39 still running (3 of 25 files ended after 17 min). Queue behind it: Q42 checks, 11 changed files, K4, PX2, boombox probe, rest of g_08/03/11/07, g_00.
+- Lists by the lead's B10315: g_09/10 shop, g_12/13 talk, g_01/02 table, g_04/05 men, g_06 the lead, g_16 to 18 stereo. Nothing pushed but notes. Nothing is called MET.
