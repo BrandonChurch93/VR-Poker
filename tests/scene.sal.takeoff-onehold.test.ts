@@ -6,7 +6,7 @@
 // each fingertip at the same place in the hand's frame.
 //
 // THE STAGE: that of tests/scene.sal.takeoff-fingers.test.ts (night.later seed 1987, the clippers bought on tick
-// 30, named for the take-off after 600 ticks). THE TICKS READ: the ages he carries with the whole grip, over the
+// 30, named for the take-off from the tick it lies asleep on the table). THE TICKS READ: the ages he carries with the whole grip, over the
 // table and under it (60, 61, 66, 76, 100, 162, 189). The ticks on which the grip's weight is under 1 are not
 // read: there the fingers are part the clip's curl, which is the drawer's and not the hold's.
 //
@@ -28,9 +28,9 @@ import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { stepToDelivery } from "./scene.sal.delivery";
 
 const BUY_ON_TICK = 30;
-const NAMED_AFTER_TICKS = 600;
 const AGES = [60, 61, 66, 76, 100, 162, 189] as const;
 const FINGERS = ["thumb", "index", "middle", "ring", "little"] as const;
 // Two draws of one tick by one arithmetic: nothing between them but the order of the sums.
@@ -67,9 +67,12 @@ const stage = () => {
       return inputs;
     },
   } as unknown as InputSource);
-  for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
-  const thing = world.things.list.find(
-    (t) => typeof t.data?.bought === "string" && t.where === "table",
+  // B9600 (the lead, Dec 16, 2026): named from the tick the world itself has the bought thing down, asleep on
+  // the table (tests/scene.sal.delivery.ts): the first tick it can be named, and no later one.
+  const delivery = stepToDelivery(world, () => night.engine.step(1));
+  const thing = delivery?.thing;
+  console.log(
+    `MEASURED B9600: the bought thing lies asleep on the table at tick ${delivery?.tick} (the shop wrote it bought on ${delivery?.boughtAt}); the take-off is named from ${world.tick + 1}`,
   );
   expect(
     thing,
