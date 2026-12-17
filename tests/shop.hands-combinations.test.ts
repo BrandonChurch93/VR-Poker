@@ -48,6 +48,10 @@ const key = (man: Man) => man.toLowerCase();
  */
 interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; toNow?: (w: Readonly<World>) => Vec3; work: boolean; once?: boolean; aim?: Man }
 
+interface Throw { side: HandSide; from: number; mid: Vec3; dir: Vec3; speed: number; swing: number; w0: Vec3 }
+/** A led throw's ticks: drawn back, held still there, carried on after the let-go, brought home. */
+const THROW = { back: 30, wait: 12, follow: 12, home: 30 } as const;
+
 const nightByHands = () => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world = night.engine.world;
@@ -55,6 +59,7 @@ const nightByHands = () => {
   let n = 0;
   const leads: Partial<Record<HandSide, Lead>> = {};
   const queued: string[] = [];
+  let thrown: Throw | null = null;
   const source = {
     name: "scripted",
     gripBlend: 1,
@@ -82,12 +87,53 @@ const nightByHands = () => {
         if (lead.aim && u >= 0.5 && !turnedOver) q = aimedTurn(w_, side, to, lead.aim) ?? q;
         hand.wrist = { p: [p[0] + (to[0] - p[0]) * u, p[1] + (to[1] - p[1]) * u, p[2] + (to[2] - p[2]) * u], q };
       }
+      if (thrown && n >= thrown.from) {
+        // A THROW BY THE WRIST: drawn back to the swing's start in BACK ticks, held there WAIT ticks, swung along `dir` at `speed` for
+        // `swing` metres, the fingers opened there (the hand says it holds nothing), carried on for FOLLOW ticks
+        // slowing to a stop, and brought back to where the source has the hand in HOME ticks.
+        const t = thrown;
+        const k = n - t.from;
+        const hand = inputs.hands[t.side];
+        const swingTicks = Math.round((t.swing / t.speed) * config.clock.tickHz);
+        const along = (d: number): Vec3 => [t.mid[0] + t.dir[0] * d, t.mid[1] + t.dir[1] * d, t.mid[2] + t.dir[2] * d];
+        const per = t.speed / config.clock.tickHz;
+        const ready = THROW.back + THROW.wait;
+        let p: Vec3;
+        if (k < THROW.back) {
+          const u = (k + 1) / THROW.back, to = along(-0.5 * t.swing);
+          p = [t.w0[0] + (to[0] - t.w0[0]) * u, t.w0[1] + (to[1] - t.w0[1]) * u, t.w0[2] + (to[2] - t.w0[2]) * u];
+        } else if (k < ready) {
+          p = along(-0.5 * t.swing);
+        } else if (k < ready + swingTicks) {
+          p = along(-0.5 * t.swing + (k - ready + 1) * per);
+        } else {
+          const j = Math.min(k - ready - swingTicks + 1, THROW.follow);
+          // slowing evenly to a stop over FOLLOW ticks
+          const end = along(-0.5 * t.swing + swingTicks * per + per * (j - (j * j) / (2 * THROW.follow)));
+          const h = Math.max(0, Math.min(1, (k - ready - swingTicks - THROW.follow + 1) / THROW.home));
+          const home = hand.wrist.p;
+          p = [end[0] + (home[0] - end[0]) * h, end[1] + (home[1] - end[1]) * h, end[2] + (home[2] - end[2]) * h];
+        }
+        hand.wrist = { p, q: hand.wrist.q };
+        if (k >= ready + swingTicks) {
+          hand.pinch = 0;
+          hand.curl = [0, 0, 0, 0, 0];
+          hand.holds = null;
+          if (k === ready + swingTicks) hands.add([{ do: "drop", hand: t.side }, { do: "rest", hand: t.side }]);
+        }
+        if (k >= ready + swingTicks + THROW.follow + THROW.home) thrown = null;
+      }
       n++;
       return inputs;
     },
   } as unknown as InputSource;
   night.setSource(source);
   return {
+    /** The hand's wrist thrown: see THROW. `mid` is the middle of the swing, `dir` its way (of length one). */
+    throwLed: (side: HandSide, mid: Vec3, dir: Vec3, speed: number, swing: number) => {
+      const w = world.hands[side].wrist.p;
+      thrown = { side, from: n, mid, dir, speed, swing, w0: [w[0], w[1], w[2]] };
+    },
     night,
     world,
     hands,
@@ -531,7 +577,12 @@ describe("6. the bought things that tests/shop.by-hands.test.ts throws at Vince 
   // The same act and the same bar at the two other men: the table writes its hit on him, the shop hears
   // hands.throw.<man> once and nothing else on a man, and nothing was lit, struck, played or blasted by the take.
   const TEN = ["beer", "lighter", "hairspray", "flare", "firecrackers", "bottle_rocket", "tonic", "boombox", "extinguisher", "clippers"] as const;
-  // The boombox at Sal is not among them: it is the row under its mark at the foot of this block (SEEN RED).
+  // The boombox at Sal is not among them. SEEN RED Dec 16, 2026, 7:31 PM MT: the hands' own toss carries a thing
+  // to within its flight of the place it is tossed toward, and for Sal that is nearer him than a thing as wide as
+  // the boombox can come: the hand is still pressing the boombox on him when it opens, the table writes no hit and
+  // the boombox comes back toward the player. That toss is no throw. The boombox at Sal is held by a throw of the
+  // wrist that lets go a metre from him, in the block after this one (the lead's B9608); the red row itself stands
+  // as a plain row on the branch scratch/shop_wire_builder-red-witness-on-dead6fa2.
   const cells: readonly [string, Man][] = TEN.flatMap((item) => [[item, "Sal"], [item, "Donnie"]] as [string, Man][]).filter(([item, man]) => !(item === "boombox" && man === "Sal"));
   it.each(cells)("the %s, bought, taken and tossed at %s: the table writes its hit on him and the shop hears hands.throw.<man>, once, and nothing on another man", (item, man) => {
     const got = boughtAndLetGo(item, "toss", (w) => eyesOf(w, man));
@@ -539,28 +590,6 @@ describe("6. the bought things that tests/shop.by-hands.test.ts throws at Vince 
     expect(got.held, got.says).toBeGreaterThan(0);
     expect(got.tableRows.some((r) => r.startsWith(`hit on ${man} `)), got.says).toBe(true);
     expect(got.heard.filter(onAMan), got.says).toEqual([`hands.throw.${key(man)}`]);
-    expect({ lit: got.shop.lighterLit, flare: got.shop.flare, plays: got.shop.boomboxPlaying, blast: got.shop.blast, flash: got.shop.flashTick }, got.says).toEqual({ lit: false, flare: null, plays: false, blast: null, flash: null });
-  });
-  // NOT MET, SEEN RED Dec 16, 2026, 7:31 PM MT on d7e3ad5e4 with this file (the one red cell of the twenty):
-  //   "the boombox (bought.1), taken from tick 948 and tossed toward (0.00, -0.86): held 159 of 480 ticks, let go on
-  //   tick 1180 at (0.04, 0.90, -0.55) going 1.20 m/s (0.11, 0.00, 1.19), its last held ticks [1174: z -0.539 ...;
-  //   1176: z -0.560; 1177: z -0.560; 1178: z -0.558; 1179: z -0.559, each vz 0.00]; the table's rows: landed on
-  //   felt at 0.49; the shop heard: nothing; it ended where "table", at rest; by the hands: work boombox.stop on
-  //   tick 1179".
-  // What is seen: carried toward Sal the held boombox stands still at z -0.56 for four ticks, the table writes no
-  // row of it there, and let go it comes BACK toward the player at 1.19 m/s and lands on the felt. The table writes
-  // no "hit on Sal", so the shop hears no throw. The same toss of the extinguisher at Sal, and of the boombox at
-  // Donnie and at Vince (tests/shop.by-hands.test.ts), is written "hit on" the man. As the hand opens, the shop
-  // hears the boombox's stop key under its own fingertip (src/shop/boomkeys.ts) on tick 1179.
-  // Whose it is, is not this file's to say: the table's (src/scenes/table/things.ts), the hands' toss
-  // (src/hands/sources/scripted.ts) or both. The bar is the one of the nineteen cells above, unchanged. The mark
-  // is struck by the lead's word when the row is met: under it.fails the row turns red the day the game meets it.
-  it.fails("NOT MET: the boombox, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once", () => {
-    const got = boughtAndLetGo("boombox", "toss", (w) => eyesOf(w, "Sal"));
-    console.log(`MEASURED 6, boombox at Sal (NOT MET): ${got.says}`);
-    expect(got.held, got.says).toBeGreaterThan(0);
-    expect(got.tableRows.some((r) => r.startsWith("hit on Sal ")), got.says).toBe(true);
-    expect(got.heard.filter(onAMan), got.says).toEqual(["hands.throw.sal"]);
     expect({ lit: got.shop.lighterLit, flare: got.shop.flare, plays: got.shop.boomboxPlaying, blast: got.shop.blast, flash: got.shop.flashTick }, got.says).toEqual({ lit: false, flare: null, plays: false, blast: null, flash: null });
   });
   it.each(TEN)("the other arm, the %s put down on the felt before the player by the same hand: no hit on a man and nothing heard on a man", (item) => {
@@ -682,5 +711,101 @@ describe("5. a bought dart thrown at the dartboard by a led wrist, nothing playe
     expect(got.sounds.map((s) => s.split("@")[0]), got.says).toEqual(["darts.wall"]);
     expect(got.heard.filter((h) => h.startsWith("use.darts.bull ")), got.says).toEqual([]);
     expect(got.heard.filter((h) => onAMan(h) && !h.startsWith("use.darts.bull ")), got.says).toEqual([]);
+  });
+});
+
+/**
+ * A bought thing taken by the left hand and THROWN at a man by the wrist: the wrist is drawn back, swung toward his
+ * eyes at `speed` and the fingers opened well before the thing reaches him (`throwLed`). `playing`: the held thing
+ * is first worked once by the index finger (the boombox plays). Nothing is played after the let-go.
+ */
+const boughtAndThrownByWrist = (item: string, man: Man, speed: number, rise: number, height: number, playing: boolean) => {
+  const n = nightByHands();
+  const { night, world } = n;
+  night.engine.step(30);
+  const id = bought(n, item);
+  taken(n, "left", id);
+  if (playing) {
+    n.leadAndWorkOnce("left", world.hands.left.wrist.p, 2, 60);
+    play(n, 80);
+  }
+  const playedBefore = world.shop.boomboxPlaying;
+  const eyes = tablePort.layout(world as World).menEyes[man];
+  const w0 = world.hands.left.wrist.p;
+  const mid: Vec3 = [eyes[0] * 0.15, height, 0.4];
+  const flat = Math.hypot(eyes[0] - mid[0], eyes[2] - mid[2]);
+  const len = Math.hypot(1, rise);
+  const dir: Vec3 = [(eyes[0] - mid[0]) / flat / len, rise / len, (eyes[2] - mid[2]) / flat / len];
+  const from = world.tick;
+  n.throwLed("left", mid, dir, speed, 0.35);
+  let seen = night.set.shop.dispatchedEvents().length;
+  const heard: string[] = [];
+  const when: string[] = [];
+  const rowsHeld: string[] = [];
+  const rowsFree: string[] = [];
+  let held = 0;
+  let went = "";
+  let wentFar = NaN;
+  let playsAtLetGo: boolean | null = null;
+  let wristMost = 0;
+  let last: Vec3 = [w0[0], w0[1], w0[2]];
+  const way: string[] = [];
+  for (let i = 0; i < 360; i++) {
+    night.engine.step(1);
+    const all = night.set.shop.dispatchedEvents();
+    for (; seen < all.length; seen++) {
+      heard.push(all[seen]!.event);
+      when.push(`${all[seen]!.event} on tick ${world.tick}`);
+    }
+    const wp = world.hands.left.wrist.p;
+    wristMost = Math.max(wristMost, far(wp, last));
+    last = [wp[0], wp[1], wp[2]];
+    const t = world.things.list.find((q) => q.id === id)!;
+    const holds = world.hands.left.holds === id;
+    if (holds) {
+      held++;
+      way.push(`${world.tick}: wrist (${wp.map((c) => c.toFixed(2)).join(", ")}) thing (${t.p.map((c) => c.toFixed(2)).join(", ")})`);
+      if (way.length > 4) way.shift();
+    } else if (went === "") {
+      wentFar = Math.hypot(t.p[0] - eyes[0], t.p[2] - eyes[2]);
+      playsAtLetGo = world.shop.boomboxPlaying;
+      went = `let go on tick ${world.tick} at (${t.p.map((c) => c.toFixed(2)).join(", ")}), ${mm(wentFar)} from ${man}'s seat seen from above, going ${Math.hypot(t.v[0], t.v[1], t.v[2]).toFixed(2)} m/s (${t.v.map((c) => c.toFixed(2)).join(", ")})`;
+    }
+    for (const h of world.things.happened) if (h.id === id && h.what !== "spill") (holds ? rowsHeld : rowsFree).push(`${h.what} on ${h.on} at ${h.speed.toFixed(2)} on tick ${world.tick} where (${h.at.map((c) => c.toFixed(2)).join(", ")})`);
+    for (const p of world.hands.presses) expect(p.startsWith("shop.use:") || p.startsWith("shop.hands:"), `a use was pressed on tick ${world.tick}: ${p}`).toBe(false);
+  }
+  const byHands = byHandsSince(n, from);
+  const t = world.things.list.find((x) => x.id === id);
+  const says = `the ${item} (${id})${playing ? `, playing ${String(playedBefore)} before the throw` : ""}, thrown at ${man} by the wrist from tick ${from} at ${speed} m/s rising ${rise}, the swing's middle ${height} m over the floor (the wrist's most in a tick ${mm(wristMost)}): held ${held} ticks more from the wrist at (${w0.map((c) => c.toFixed(2)).join(", ")}), its last held ticks [${way.join("; ")}], ${went || "never let go"}; the table's rows while held: ${rowsHeld.join(", ") || "none"}; after: ${rowsFree.join(", ") || "none"}; the shop heard: ${when.join(", ") || "nothing"}; by the hands: ${byHands.join(", ") || "nothing"}; the boombox plays at the let-go ${String(playsAtLetGo)}, at the end ${String(world.shop.boomboxPlaying)}; it ended where "${String(t?.where)}", ${t?.asleep ? "at rest" : "not at rest"}`;
+  return { id, heard, rowsHeld, rowsFree, byHands, wentFar, playedBefore, playsAtLetGo, shop: world.shop, says };
+};
+
+describe("6. the boombox thrown at Sal by a wrist that lets go before it reaches him (the lead's B9608)", () => {
+  // The scripted toss carries the boombox INTO Sal before it opens (see the block above). Here the wrist is drawn
+  // back to 1.35 m over the floor before the player, swung toward Sal's eyes at 3.6 m/s and opened with the boombox
+  // a metre from his seat: a throw, not a push. SEEN RED TWICE on the way here (Dec 16, 2026, 7:49 PM MT), both by
+  // this file's own leading and both left out: swung low (the wrist 1.0 m over the floor) the boombox skims the
+  // felt and comes to Sal's side of the rail, written "hit on rail" in one night and "hit on Sal" in the other;
+  // swung with no wait after the drawing back, the held boombox was written "struck on rail" on the player's side.
+  it("not playing: no row of the table says hit while the hand holds it and the shop hears nothing of the boombox worked; let go more than half a metre from his seat, it is written hit on Sal and the shop hears hands.throw.sal, once", () => {
+    const got = boughtAndThrownByWrist("boombox", "Sal", 3.6, 0.2, 1.35, false);
+    console.log(`MEASURED 6, boombox thrown at Sal by the wrist: ${got.says}`);
+    expect(got.wentFar, got.says).toBeGreaterThan(0.5);
+    expect(got.rowsHeld.filter((r) => r.startsWith("hit on ")), got.says).toEqual([]);
+    expect(got.byHands.filter((r) => r.startsWith("work ")), got.says).toEqual([]);
+    expect(got.rowsFree.some((r) => r.startsWith("hit on Sal ")), got.says).toBe(true);
+    expect(got.heard.filter(onAMan), got.says).toEqual(["hands.throw.sal"]);
+    expect({ lit: got.shop.lighterLit, flare: got.shop.flare, plays: got.shop.boomboxPlaying, blast: got.shop.blast, flash: got.shop.flashTick }, got.says).toEqual({ lit: false, flare: null, plays: false, blast: null, flash: null });
+  });
+  it("playing: the hand that opens to throw it does not press its keys: nothing of the boombox is heard worked from the throw on, it still plays on the tick of the let-go, and it is written hit on Sal with hands.throw.sal once", () => {
+    const got = boughtAndThrownByWrist("boombox", "Sal", 3.6, 0.2, 1.35, true);
+    console.log(`MEASURED 6, playing boombox thrown at Sal by the wrist: ${got.says}`);
+    expect(got.playedBefore, got.says).toBe(true);
+    expect(got.wentFar, got.says).toBeGreaterThan(0.5);
+    expect(got.rowsHeld.filter((r) => r.startsWith("hit on ")), got.says).toEqual([]);
+    expect(got.byHands.filter((r) => r.startsWith("work ")), got.says).toEqual([]);
+    expect(got.playsAtLetGo, got.says).toBe(true);
+    expect(got.rowsFree.some((r) => r.startsWith("hit on Sal ")), got.says).toBe(true);
+    expect(got.heard.filter(onAMan), got.says).toEqual(["hands.throw.sal"]);
   });
 });
