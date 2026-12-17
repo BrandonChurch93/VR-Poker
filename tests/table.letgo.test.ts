@@ -179,10 +179,14 @@ const readLetGoes = (id: string, name: string, places: readonly Place[], overs: 
         setHand(n.world, "right", at(5), null, speed.q);
         const liftedBefore = Number(t.data.letGoLifted ?? 0);
         let ticks = 0;
+        let returned = 0;
+        let fromHand = 0;
         let onAWay = false;
         for (; ticks < 900; ) {
           n.step();
           ticks++;
+          returned += things.happened.filter(e => e.what === "came_back" && e.id === id).length;
+          if (t.where === "man") fromHand++;
           if (ticks === 1) setHand(n.world, "right", at(5), null, speed.q);
           expect(t.heldBy, `${what}: in no hand, tick ${ticks}`).toBe(null);
           const stepMm = Math.hypot(t.p[0] - was[0], t.p[1] - was[1], t.p[2] - was[2]) * 1000;
@@ -218,6 +222,16 @@ const readLetGoes = (id: string, name: string, places: readonly Place[], overs: 
         for (const p of outline) expect(Math.hypot(p[0], p[1]), `${what}: every point of its outline lies on the felt, m from the middle`).toBeLessThanOrEqual(TABLE.feltRadius + 1e-6);
         const home = homeOf(things, t);
         const atHome = home !== null && Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]) < 1e-4;
+        // B10219: these throws finish beyond reach. The collisions used to be on the
+        // return itself (Vince's roll during pickup, ashtray and dice during landing).
+        if ((id === "house_card" && place === PLACES[2] && over === 0.42 && speed === SPEEDS_ALL[2]) ||
+            (id === "ranking_card" && place === PLACES[3] && over === 0.28 && speed === SPEEDS_ALL[1])) {
+          expect(returned, what).toBe(1);
+          expect(fromHand, what).toBeGreaterThan(1);
+          expect(atHome, what).toBe(true);
+          expect(ticks, what).toBeLessThanOrEqual(config.shop.returnSeconds * clock.tickHz);
+          console.log("MEASURED guide back", what, { ticks, fromHand, returned, atHome });
+        }
         const hisMove = (t.kind === "roll" || t.kind === "keys") && isPastLineOf("You", [t.p[0], t.p[2]]);
         let gap = Infinity;
         let nearest = "";

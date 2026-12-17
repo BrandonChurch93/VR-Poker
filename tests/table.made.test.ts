@@ -6,6 +6,8 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../src/core/world";
 import { startNight } from "../src/capture/worldtake";
+import { scriptedSource } from "../src/core/inputs";
+import { deliveredFaults, stepToDelivered } from "./shop.delivered-helper";
 import { MADE, TABLE, footprintOf, gapBetween, kindOf, madeIds, makeThing, system, thingById } from "../src/scenes/table";
 
 const clock = clockNumbers();
@@ -173,15 +175,34 @@ describe("what a use of a bought thing makes", () => {
 
   it("in a night the shop's own engine plays: a roll bought, served and cracked leaves loose quarters in world.things and no roll", () => {
     const use = (action: Record<string, unknown>): string => `shop.use:${JSON.stringify(action)}`;
-    const play = startNight({ preset: "night.later", script: [{ tick: 30, presses: ["shop.buy:quarters"] }, { tick: 600, presses: [use({ item: "quarters", kind: "crack_roll" })] }] });
+    // B10219: keep the old press as a negative control. Sal is still reaching
+    // under the table at 600; use the actual roll the first tick it lies there.
+    const crack = use({ item: "quarters", kind: "crack_roll" });
+    const play = startNight({ preset: "night.later", script: [{ tick: 30, presses: ["shop.buy:quarters"] }, { tick: 600, presses: [crack] }] });
     const w = play.engine.world;
+    const early: number[] = [];
+    const delivery = stepToDelivered(w, () => play.engine.step(1), "quarters", () => {
+      if (w.shop.made.length || w.things.list.some(t => t.kind === "quarter")) early.push(w.tick);
+    });
+    console.log("MEASURED quarters delivery", delivery);
+    expect(deliveredFaults(delivery)).toEqual([]);
+    expect(early).toEqual([]);
+    expect(play.set.shop.refusedPresses()).toContainEqual({ tick: play.startTick + 600, press: crack, why: "not served tonight" });
+    play.setSource(scriptedSource([{ tick: w.tick, presses: [crack] }], config));
     let madeTick = -1;
     let row: { id: string; kind: string; count: number; from: string } | null = null;
-    for (let i = 0; i < 12 * config.clock.tickHz; i++) {
+    // Keep the original two seconds of observation after the crack.
+    for (let i = 0; i < 2 * config.clock.tickHz; i++) {
       play.engine.step(1);
+      if (w.shop.made.length) {
+        expect(w.shop.made, "one made row in the tick").toHaveLength(1);
+        expect(madeTick, "only one made tick").toBe(-1);
+      }
       if (w.shop.made.length > 0 && madeTick < 0) { madeTick = w.tick; row = { ...w.shop.made[0] }; }
     }
     expect(row).not.toBe(null);
+    expect(madeTick).toBe(delivery.lyingTick + 1);
+    expect(row).toMatchObject({ from: delivery.uid, kind: "quarter", count: MADE.countMost });
     const quarters = w.things.list.filter((t) => t.data?.made === row!.id);
     console.log(`MEASURED in night.later: the shop named ${JSON.stringify(row)} on tick ${madeTick}; ${quarters.length} quarter(s) in world.things after, ${quarters.filter((t) => t.where !== "away").length} in view; the roll is ${thingById(w.things, row!.from)?.where}`);
     expect(quarters).toHaveLength(row!.count);

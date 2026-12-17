@@ -200,11 +200,21 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
   const toYaw = rawToYaw + fin(t.data.turns, 0) * Math.PI * 2;
   const safeTick = Number.isFinite(tick) ? tick : t0 + fly + slide;
   const n = safeTick - t0;
+  const guide = "waitX" in t.data && (t.kind === "ranking_card" || t.kind === "house_card");
   if (n <= 0) {
     const waitP: Vec3 = "waitX" in t.data ? [fin(t.data.waitX, from[0]), fin(t.data.waitY, from[1]), fin(t.data.waitZ, from[2])] : from;
-    if ("waitX" in t.data && (t.kind === "ranking_card" || t.kind === "house_card")) {
-      const u = easeHome(Math.max(0, 1 + n / guideLiftTicks(waitP, from)));
-      const p: Vec3 = [waitP[0] + (from[0] - waitP[0]) * u, waitP[1] + (from[1] - waitP[1]) * u, waitP[2] + (from[2] - waitP[2]) * u];
+    if (guide) {
+      // A diagonal pickup cuts through the roll beside the card. Lift in place before crossing
+      // to the hand. The two legs total at most sqrt(2) times the diagonal; with 1/6 ramps
+      // the peak speed is 6/5 of the mean, under 57 mm/tick on the original lift clock.
+      const s = Math.max(0, 1 + n / guideLiftTicks(waitP, from));
+      const u = s < 1 / 6 ? 3.6 * s * s : s > 5 / 6 ? 1 - 3.6 * (1 - s) * (1 - s) : 1.2 * s - 0.1;
+      const up = Math.abs(from[1] - waitP[1]);
+      const across = hyp2(from[0] - waitP[0], from[2] - waitP[2]);
+      const d = (up + across) * u;
+      const a = across ? Math.max(0, (d - up) / across) : 1;
+      const b = up ? Math.min(1, d / up) : 1;
+      const p: Vec3 = [waitP[0] + (from[0] - waitP[0]) * a, waitP[1] + (from[1] - waitP[1]) * b, waitP[2] + (from[2] - waitP[2]) * a];
       return { p, q: qUnit(t.q), done: false };
     }
     return { p: waitP, q: qUnit(t.q), done: false };
@@ -216,6 +226,14 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
   // joiner's probe on seeds 2, 5, 9: 466 such steps, to 234 mm). The pile is read from the world each tick.
   const pile = Math.min(pileAt(list, t, to[0], to[1]), 1);
   const topY = restY(to[0], to[1]) + pile;
+  // The wide guides have no clear run-in past the ashtray. Finish the toss above home,
+  // already turned, then use the same slide ticks for the descent instead of a skid.
+  if (guide && fly > 0 && slide > 0 && n < fly + slide) {
+    const s = Math.min(1, n / fly);
+    const down = easeHome(Math.max(0, (n - fly) / slide));
+    const y = from[1] + (topY - from[1]) * down + fin(t.data.arc, 0) * 4 * s * (1 - s);
+    return { p: [from[0] + (to[0] - from[0]) * s, y, from[2] + (to[1] - from[2]) * s], q: qLying(fromYaw + (toYaw - fromYaw) * s, true), done: false };
+  }
   if (fly > 0 && n < fly) {
     const s = n / fly;
     const x = from[0] + (land[0] - from[0]) * s;
