@@ -680,3 +680,10 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED actions (probe, 75000 ticks, seed 9): 692 written on J and on D; one differs: Donnie 24764 raise.1 on J, raise.0 on D. Sal 22932 ante.2 on both.
 - AWARDRIDE lines default / 3 / 5 byte-identical J and D. Seeds 1987, 3, 5 actions, men lanes, film tier, forced negative: running or queued.
 - UNKNOWN: a headset; film tier; men.own-break-contract on D.
+
+### 11:22 PM Dec 16 MT — B9791/B9797/B9800/B9806 candidate chain on the lead's 88d5283055 (N+1)
+- X 89206e3f167c = 88d5283055 + D 11350429d1 + first pile 4030f7f287. MEASURED: tsc exit 0; awardride default, 3, 5, 9 exit 0, lines byte-identical to D's.
+- C c1182ef5d254 = X + 880a009bfe + 3a7e4f744b (line to 298506c84a) + a56e76fe41. MEASURED: six merges no conflict; tsc exit 0; 13 changed-file test files / 168 tests passed; awardride SEED=9 exit 0, lines identical to X's. Other nights and group A running.
+- C2 52e9358d3fe4 = C + rail 1bb5a879f5 -> 51597a3a48, + buy end 94c7482316 -> 43cfc3cb09, + stair 9badf8abff. Merges no conflict (mouse.ts merged by git). UNKNOWN: tsc and every test on C2 (queued).
+- D men lanes (wrists60, wriststeps, followhand): 3 files / 17 tests passed. Film tier seed 9 on D exit 0. Forced negative 4030f7f287: 5 tests passed.
+- Not joined: shop's d4f769cfd0 (carries 3 red rows by the lead's word). UNKNOWN: a headset.
