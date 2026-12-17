@@ -146,6 +146,37 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 // sha256: "82338a7e643c19c77fefcbfd3936a6166312a61d40634a3887b85f07ad15ea76" } (old pin 62959476 kept in record).
 const BEFORE = { faces: 32400, bytes: 62961524, sha256: "82338a7e643c19c77fefcbfd3936a6166312a61d40634a3887b85f07ad15ea76" };
 
+// B10196 (70c4da918): Sal's brow lift now starts before the first laugh beat. The B5653
+// record still holds when just those three weights on the 38 earlier faces are put back.
+const WITH_ARCH = { faces: 32400, bytes: 62962100, sha256: "3bb89825426e1bfae1a2cb2b134998e51837799f1d6ebfb1f52fcce170eac090" };
+const beforeArch = (faces: Face[]): string => {
+  const old = { browInnerUp: 0.51, browOuterUpLeft: 0.6, browOuterUpRight: 0.522 };
+  const restored = faces.slice();
+  let changed = 0;
+  // broad: for each seed, stepped then smooth, Sal first of three men, A then B (1800 + 900).
+  const block = 3 * (1800 + 900);
+  for (const start of [0, 2 * block]) {
+    for (const [base, first, last] of [[start, 262, 269], [start + block, 261, 271]]) {
+      for (let tick = first - 1; tick <= last + 1; tick++) {
+        const i = base + tick;
+        const face = faces[i]!;
+        expect([face.man, face.tick]).toEqual(["Sal", tick]);
+        if (tick === first - 1 || tick === last + 1) {
+          expect(face.shapes).toMatchObject(tick < first ? old : { browInnerUp: 1, browOuterUpLeft: 1, browOuterUpRight: 1 });
+          continue;
+        }
+        for (const [key, was] of Object.entries(old)) {
+          expect(face.shapes[key], `Sal row ${i}, tick ${tick}: ${key}`).toBeGreaterThan(was);
+        }
+        restored[i] = { ...face, shapes: { ...face.shapes, ...old } };
+        changed++;
+      }
+    }
+  }
+  expect(changed).toBe(38);
+  return JSON.stringify(restored);
+};
+
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {
     const faces = broad(withLive(LIVE_OF_DEC_2), [1947, 20261202], 1800);
@@ -155,7 +186,9 @@ describe("the live layer's numbers come from config.faces.live", () => {
       writeFileSync(process.env.FACES_LIVE_DUMP, text);
       console.log(`FACES_LIVE_DUMP ${faces.length} faces, ${text.length} bytes, sha256 ${sha(text)}`);
     }
-    expect({ faces: faces.length, bytes: text.length, sha256: sha(text) }).toEqual(BEFORE);
+    const prior = beforeArch(faces);
+    expect.soft({ faces: faces.length, bytes: prior.length, sha256: sha(prior) }).toEqual(BEFORE);
+    expect({ faces: faces.length, bytes: text.length, sha256: sha(text) }).toEqual(WITH_ARCH);
   });
 
   it("the config of today holds every one of the 37 names", () => {
