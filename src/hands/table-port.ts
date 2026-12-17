@@ -612,9 +612,13 @@ export const realTablePort = (): TablePort => {
           },
         }
       : {}),
-    restOf: (world, id, from, v) => {
+    restOf: (world, id, from, v, turn) => {
       if (typeof tableRestOfLetGo === "function") {
-        const r = tableRestOfLetGo(world.things as World["things"], id, from, v, world.tick);
+        // Forecast a placement at its planned turn. The table runs its
+        // own simulation on a copy; never turn the real held thing here.
+        const things = turn ? { ...world.things, list: world.things.list.map(t =>
+          t?.id === id ? { ...t, q: turn } : t) } : world.things;
+        const r = tableRestOfLetGo(things as World["things"], id, from, v, world.tick);
         return r ? [r.at[0], r.at[1], r.at[2]] : null;
       }
       // a tree whose table has no such call: the let-go's fall and slide by the free things' step alone
@@ -622,6 +626,7 @@ export const realTablePort = (): TablePort => {
       const copy = structuredClone(world.things);
       const t = copy.list.find((x) => x.id === id)!;
       t.p = [from[0], from[1], from[2]];
+      if (turn) t.q = [...turn];
       table.release(copy, id, [v[0], v[1], v[2]]);
       const clock = clockNumbers();
       let still = 0;

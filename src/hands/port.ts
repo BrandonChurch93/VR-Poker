@@ -155,7 +155,7 @@ export interface TablePort {
    * on a copy. Writes nothing. Null where the table cannot say (no such thing). For the hand that lets a thing go
    * at its reach's bound toward a place past it (src/hands/sources/mouse.ts, the last stroke; ruling B1319, 2 c).
    */
-  restOf?(world: Readonly<World>, id: string, from: Vec3, v: Vec3): Vec3 | null;
+  restOf?(world: Readonly<World>, id: string, from: Vec3, v: Vec3, turn?: Quat): Vec3 | null;
   /**
    * The same let-go played ahead by the table's own steps in the table's own order, where the table in this tree
    * has the call (src/scenes/table, restOfLetGo; the lead's B1408, 3): where the thing lies at rest, and whether

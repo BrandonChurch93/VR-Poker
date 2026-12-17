@@ -1587,6 +1587,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return { p: tidy3(onArm(side, wristFor(q, local, mid))), q, ...closedFor(grip) };
   };
   const CARRY_ABOVE_FELT_M = 0.03;
+  // The ray through the top bundle can hit bare felt a hand's width
+  // behind it. With no drag, carry and release must both use the pickup
+  // coordinates. The table still decides what can safely rest there.
+  const stationaryStack = (h: Hand, shape: ThingShape): Vec3 | null =>
+    shape.kind === "stack" && shape.owner === "You" && h.tookAt && h.stackPress &&
+    h.sendTo == null && TURNS[h.turn] === "down" && h.lift <= 1e-6 &&
+    h.tookAt[1] > feltY + shape.halfHeight + CARRY_ABOVE_FELT_M &&
+    Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) < 1e-6 ? h.tookAt : null;
   const carryPlain = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
@@ -1615,7 +1623,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const met = meetPose(world, side, shape);
       if (met) return met;
     }
-    const asked = over ?? h.sendTo ?? aim();
+    const asked = over ?? h.sendTo ?? stationaryStack(h, shape) ?? aim();
     const rise = !onFelt && shape.kind === "boombox" && h.tookAt && turn === "down" &&
       (h.tookAt[1] >= feltY || Math.hypot(asked[0], asked[2]) <= (port.layout(world).feltRadius ?? port.layout(world).tableRadius))
       ? boomLift(world) : CARRY_ABOVE_FELT_M;
@@ -3099,22 +3107,37 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // bound's flag off the wrist went 0.7641 m from its shoulder; his roll, held 39.4 mm from where it had lain, was
     // answered 32 mm off.)
     if ((shape.kind === "house_card" || shape.kind === "roll") && h.tookAt && Math.hypot(lets[0] - h.tookAt[0], lets[2] - h.tookAt[2]) < OWN_PLACE_M) return null;
-    // A stack dragged and then parked is aimed at its carry height, with the
-    // same running clearance as it gets over cash. Projecting all the way to
-    // the felt can select a different gap in the award. Leave the
-    // legacy ask alone for a click, a flick, lifted money and either reading of a bet.
-    let ask = lets;
+    // The same ray can hit a different gap at the bottom of an award.
+    // Use the raised intersection only over the player's cash. On bare felt,
+    // or beside a standing prop, raising the ray can move the request by
+    // several centimetres and even turn a stroke into a short placement.
+    const origin = stationaryStack(h, shape);
+    let ask = origin ?? lets;
     if (shape.kind === "stack" && shape.owner === "You" && h.stackPress && h.mode === "carry" &&
         h.turn === 0 && h.lift <= 1e-6 && h.sendTo == null && s.moved !== undefined &&
         s.tick - s.moved >= ticks(FOLLOW_S) && Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) > 0.02) {
-      const hover = aim(feltY + shape.halfHeight + CARRY_ABOVE_FELT_M + OVER_MONEY_M);
+      // An elevated bundle travels clear of the money supporting it. A
+      // low pickup approaches from below the carry plane instead. Use
+      // the original pickup height: the last obstacle crossed must not
+      // change which gap a parked pointer names at release.
+      const base = feltY + CARRY_ABOVE_FELT_M;
+      const fromPile = h.tookAt && h.tookAt[1] > base + shape.halfHeight;
+      const hover = aim(fromPile ? base + shape.halfHeight + OVER_MONEY_M : base - shape.halfHeight);
       const layout = port.layout(world);
+      const local = world.hands.more[side].thingInHand?.q ?? qMul(qConj(now.q), shape.q);
+      const turn = qMul(plain.q, local);
       if ([lets, aim(), hover].every(p => !pastHisLine(layout.lineRadius, p[0], p[2]) &&
-          Math.hypot(p[0], p[2]) < (layout.feltRadius ?? layout.tableRadius))) ask = hover;
+          Math.hypot(p[0], p[2]) < (layout.feltRadius ?? layout.tableRadius)) &&
+          everything(world).some(o => o.id !== shape.id && o.owner === "You" && o.where === "table" && isCash(o) &&
+            (cashOver(shape, hover, turn, o) || cashOver(shape, lets, turn, o))) &&
+          clearOfStanding(world, shape, lets, feltY) === lets &&
+          clearOfStanding(world, shape, hover, feltY) === hover) ask = hover;
     }
     const free = port.freePlace(world, shape.id, [ask[0], ask[2]]);
     askedNow = { id: shape.id, gave: free };
-    if (!free || Math.hypot(free[0] - lets[0], free[1] - lets[2]) < 1e-4) return null;
+    // Even a matching answer at the top of a pile needs the laid grip,
+    // not the offset of a stack still pinched for travel.
+    if (!free || (!origin && Math.hypot(free[0] - lets[0], free[1] - lets[2]) < 1e-4)) return null;
     // The pose is read anew for the free place, as for a pointer that stood there (its height too: MEASURED with
     // the pose only moved across, the table of 5014ca3f, the keys laid at (0.3, 0.2), 28 mm from the whiskey
     // bottle's axis: the pose there is one that hovers over the bottle, the keys were let go 54 mm over the felt
@@ -3625,7 +3648,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const inHand = rot(qConj(now.q), sub(cash.p, now.p));
       const lies = (isFlatCore(cash) ? gripFor(side, cash).takeAt : undefined) ?? inHand;
       const mid = add(downOnFelt.p, rot(downOnFelt.q, lies));
-      const rest = port.restOf(world, cash.id, mid, [0, 0, 0]);
+      const laidQ = qMul(downOnFelt.q, world.hands.more[side].thingInHand?.q ?? qMul(qConj(now.q), cash.q));
+      const projected = cash.kind === "stack" && !pastHisLine(port.layout(world).lineRadius, mid[0], mid[2]) ? laidQ : undefined;
+      const rest = port.restOf(world, cash.id, mid, [0, 0, 0], projected);
       const low = feltY + cash.halfHeight;
       if (rest && Math.hypot(rest[0] - mid[0], rest[2] - mid[2]) < cash.radius && rest[1] - low > ON_ANOTHER_M) onMoney = rest[1] - low;
       // A STACK IS NOT LAID INTO THE EDGE OF A HIGHER LAYER OF HIS PILE (the lead's B10281: "a narrow mouse-only cash
@@ -3645,7 +3670,6 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (rest && mine.length > 0) {
         const all = everything(world);
         const own = all.filter((o) => o.kind === "stack" && o.where === "table" && o.flatHalf !== undefined && mine.some((m) => m.id === o.id));
-        const laidQ = qMul(downOnFelt.q, qMul(qConj(now.q), cash.q));
         const meets = (at: Vec3, o: ThingShape): boolean => flatsMeet(cash.flatHalf!, at, laidQ, o.flatHalf!, o.p, o.q);
         const levelWith = (at: Vec3, o: ThingShape): boolean => Math.abs(o.p[1] - at[1]) < cash.halfHeight + o.halfHeight - 5e-4 && meets(at, o);
         // The table may have already found a clear place beside the asked
@@ -3656,12 +3680,36 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const line = port.layout(world).lineRadius;
         const blocked = (p: Vec3) => all.some((o) => o.id !== cash.id && o.kind === "stack" &&
           o.where === "table" && o.flatHalf !== undefined && levelWith(p, o));
-        if (onMoney > 0 && carryBy > 1e-4 && carryBy <= Math.min(...cash.flatHalf!) &&
+        // A bundle can miss the landing layer but catch the corner of a
+        // higher one on the way down. After a pickup with no drag, clear
+        // that edge with the hand, not a second trip after letting go.
+        // Use the table's upright yaw and leave room for wrist rounding.
+        if (projected && onMoney > 0 && stationaryStack(h, cash)) {
+          const f = rot(projected, [0, 0, 1]);
+          const flat = qAxis([0, 1, 0], Math.atan2(f[0], f[2]));
+          const band = outlineOf(underHand, flat, cash);
+          const higher = all.filter(o => o.id !== cash.id && o.kind === "stack" && o.where === "table" &&
+            o.flatHalf && o.p[1] + o.halfHeight > rest[1] - cash.halfHeight + 5e-4);
+          for (const o of higher) {
+            const by = offOutline(band, outlineOf(o.p, o.q, o), 1e-5);
+            if (!by || len(by) > Math.min(...cash.flatHalf!)) continue;
+            const to = add(underHand, by);
+            if (pastHisLine(line, to[0], to[2]) || clearOfStanding(world, cash, to, to[1] - cash.halfHeight) !== to) continue;
+            const moved = outlineOf(to, flat, cash);
+            if (higher.some(g => outlinesMeet(moved, outlineOf(g.p, g.q, g), 0))) continue;
+            const check = port.restOf(world, cash.id, to, [0, 0, 0], projected);
+            if (check && dist(check, to) < 1e-5) {
+              shift = by;
+              break;
+            }
+          }
+        }
+        if (!shift && onMoney > 0 && carryBy > 1e-4 && carryBy <= Math.min(...cash.flatHalf!) &&
             !pastHisLine(line, mid[0], mid[2]) && !pastHisLine(line, rest[0], rest[2]) &&
             own.some((o) => levelWith(underHand, o)) && !blocked(rest)) {
-          const check = port.restOf(world, cash.id, rest, [0, 0, 0]);
+          const check = port.restOf(world, cash.id, rest, [0, 0, 0], projected);
           if (check && dist(check, rest) < 1e-4 && !blocked(check)) shift = sub(rest, underHand);
-        } else if (own.some((o) => levelWith(rest, o))) {
+        } else if (!shift && own.some((o) => levelWith(rest, o))) {
           const top = own.filter((o) => meets(rest, o)).sort((x, y) => y.p[1] - x.p[1])[0]!;
           const far = Math.hypot(top.p[0] - rest[0], top.p[2] - rest[2]);
           const go = far - Math.min(...top.flatHalf!) + ON_ANOTHER_M;
@@ -3669,7 +3717,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             const by: Vec3 = [((top.p[0] - rest[0]) / far) * go, 0, ((top.p[2] - rest[2]) / far) * go];
             const there = add(mid, by);
             const again = !pastHisLine(line, mid[0], mid[2]) && !pastHisLine(line, there[0], there[2])
-              ? port.restOf(world, cash.id, [there[0], Math.max(there[1], top.p[1] + top.halfHeight + cash.halfHeight + ON_ANOTHER_M), there[2]], [0, 0, 0])
+              ? port.restOf(world, cash.id, [there[0], Math.max(there[1], top.p[1] + top.halfHeight + cash.halfHeight + ON_ANOTHER_M), there[2]], [0, 0, 0], projected)
               : null;
             if (again && Math.hypot(again[0] - there[0], again[2] - there[2]) < ON_ANOTHER_M && again[1] - low > ON_ANOTHER_M &&
               !blocked(again)) {
@@ -3678,6 +3726,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             }
           }
         }
+      }
+      if (projected && cash.flatHalf) {
+        // The wrist must stay above even a corner of a bundle until
+        // the fingers open. A midpoint-only support disappears in one
+        // tick on release and the empty hand snaps through the pile.
+        const supports = everything(world).filter(o => o.id !== cash.id && o.where === "table" && isCash(o));
+        const centre = shift ? add(mid, shift) : mid;
+        const lift = stackLift(centre, { shape: cash, turn: projected, supports });
+        onMoney = Math.max(onMoney, lift);
       }
     }
     const down = onMoney > 0 || shift ? { ...downOnFelt, p: add(downOnFelt.p, [shift ? shift[0] : 0, onMoney, shift ? shift[2] : 0]) } : downOnFelt;
