@@ -24,6 +24,29 @@ const night = () => {
 };
 
 describe("a glass or a bottle that comes down hard breaks (B8053, batch 5)", () => {
+  it("uses the drink left at impact, not the previous break of the same glass (B10190)", () => {
+    const n = night();
+    n.step(5);
+    const glass = thingById(n.things, "glass.You")!;
+    for (const fill of [0.5, 0]) {
+      expect(glass.data.brokeFill).toBeUndefined();
+      glass.data.fill = fill;
+      glass.p = [0, TABLE.feltY + kindOf("glass").size[1] / 2 + 0.05, 0.3];
+      letFly(glass, [0, -6, 0]);
+      n.step(60);
+      expect(glass.data.broken).toBe(true);
+      expect(glass.data.brokeFill).toBe(fill);
+      expect(glass.data.fill).toBe(0);
+      n.step(400);
+      expect(glass.where).toBe("table");
+      expect(glass.data.broken).toBeUndefined();
+      expect(glass.data.brokeFill).toBeUndefined();
+      expect(glass.data.fill).toBe(0);
+    }
+    expect(n.rows.filter(r => r.id === glass.id && r.cue === "glass.smash")).toHaveLength(2);
+    expect(n.rows.filter(r => r.id === glass.id && r.what === "spill")).toEqual([]);
+  });
+
   it("the player's glass let fall from the felt's height beside the table: on the tick it lands on the floor one glass.smash row at the landing's own place, after the landed row; broken, empty, no spill row, no hand can take it; a whole empty glass is back at its place afterwards", () => {
     const n = night();
     n.step(5);
@@ -79,6 +102,7 @@ describe("a glass or a bottle that comes down hard breaks (B8053, batch 5)", () 
     n.step(5);
     const bottle = thingById(n.things, "whiskey_bottle")!;
     const home = [bottle.p[0], bottle.p[2]];
+    bottle.data.fill = 0.25;
     bottle.p = [1.2, 1.2, 0.3];
     letFly(bottle, [6, 0.5, 0]);
     n.step(90);
@@ -86,8 +110,10 @@ describe("a glass or a bottle that comes down hard breaks (B8053, batch 5)", () 
     expect(smashed.length).toBe(1);
     console.log(`[breaks] the whiskey bottle: bottle.smash at ${smashed[0]!.speed.toFixed(2)} m/s on ${smashed[0]!.on} on tick ${smashed[0]!.tick}`);
     expect(smashed[0]!.on).toBe("wall");
+    expect(bottle.data.brokeFill).toBe(0.25);
     n.step(500);
     expect(bottle.data.broken).toBeUndefined();
+    expect(bottle.data.brokeFill).toBeUndefined();
     expect(bottle.where).toBe("table");
     expect(bottle.data.fill).toBe(1);
     expect(Math.hypot(bottle.p[0] - home[0]!, bottle.p[2] - home[1]!) * 1000).toBeLessThan(1);
@@ -103,6 +129,7 @@ describe("a glass or a bottle that comes down hard breaks (B8053, batch 5)", () 
     const smashed = n.rows.filter((r) => r.what === "activity" && r.cue === "beer.smash");
     expect(smashed.length).toBe(1);
     expect(beer.data.broken).toBe(true);
+    expect(beer.data.brokeFill).toBe(1);
     expect(beer.where).not.toBe("away");
     n.step(200);
     expect(beer.where).toBe("away");

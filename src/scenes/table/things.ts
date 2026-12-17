@@ -1549,7 +1549,7 @@ const splashOn = (things: ThingsSlice, t: Thing, at: Vec3, speed: number, on: st
  * bottle breaks on the floor or a wall"). A glass, a whiskey bottle or a beer bottle that is said to have hit
  * or landed at `hardMps` or faster on what is hard (the floor, a wall, the side table, the crate, another
  * thing), or at `softMps` or faster on the felt or the rail, is broken: `data.broken` true, `data.brokeTick`,
- * its drink gone (`data.fill` 0, and no "spill" row), and one row on that tick, after the hit's or landing's
+ * its drink gone (`data.fill` 0, the level at impact in `data.brokeFill`, and no "spill" row), and one row on that tick, after the hit's or landing's
  * own row and at its place: what "activity", cue "glass.smash" for a glass, "bottle.smash" for the whiskey
  * bottle, "beer.smash" for a beer bottle, `on` what it broke on. On a man nothing breaks (it goes off him and
  * breaks where it comes down, if it comes down hard). What is done with a broken thing: acts.ts, stepBroken.
@@ -1573,6 +1573,10 @@ const breakOn = (things: ThingsSlice, t: Thing, at: Vec3, speed: number, on: str
   t.data.broken = true;
   if (tick !== undefined && Number.isFinite(tick)) t.data.brokeTick = tick;
   t.data.brokeOn = on;
+  // The broken vessel holds nothing. Only what was still in it at the
+  // impact can leave a puddle; a prior sip, pour or hit may have emptied it.
+  const fill = t.data.fill;
+  t.data.brokeFill = typeof fill === "number" && Number.isFinite(fill) ? Math.max(0, Math.min(1, fill)) : 0;
   t.data.fill = 0;
   say(things, { what: "activity", cue, id: t.id, at: [at[0], at[1], at[2]], speed, on });
 };
