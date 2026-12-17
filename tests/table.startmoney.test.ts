@@ -10,7 +10,7 @@
 // WHAT IS HELD, for the shipped numbers and for each changed set
 //   1. AT THE START (tick 0, after the engine's init): each seat's stacks and rolls on the felt are worth what the
 //      game counts for that seat; the player has exactly the rolls and the loose stacks the night's config names.
-//      A man: the player's split when it is worth his own money, else 15 stacks and the one roll (setup.ts).
+//      A man: the shipped 15 stacks and 1 roll in every night (no split is configured for a man; B9750).
 //   2. ON EVERY TICK from there to the first quiet tick of the first hand's draw: each seat's money on the felt
 //      and the pot's are the game's, with no tick off (ante, a roll broken for it, and the first bets included).
 //   3. EVERY ROLL LIES IN A PLACE: inside the felt and clear of every other thing on the table that is not money
@@ -60,7 +60,7 @@ const MEN = config.game.menStartMoney / config.game.stackValue;
 describe("the money on the felt at the start is the night's own (B9736)", () => {
   it.each([
     ["the shipped numbers", config.game.startRolls, config.game.startStacks, [15, 1]],
-    ["no roll, 20 loose stacks", 0, 20, [20, 0]],
+    ["no roll, 20 loose stacks", 0, 20, [15, 1]],
     ["one roll and no loose stack", 1, 0, [15, 1]],
     ["one roll and 30 loose stacks", 1, 30, [15, 1]],
   ] as const)("%s: every seat's felt is the game's count at the start and on every tick to the first draw", (_name, rolls, stacks, man) => {
