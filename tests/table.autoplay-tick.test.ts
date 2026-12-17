@@ -78,11 +78,17 @@ describe("the engine's own payment of the player's seat (B9586)", () => {
     expect(w.hands.autoplay).toBe(true);
     const off: string[] = [];
     const paid: { tick: number; stacks: number; ids: string[]; his: Set<string>; all: Set<string>; begun: number; lies: number }[] = [];
+    // (the lead's B9599: what a payment is MORE than its push by is the game's own count, on the tick before, of
+    // stacks past the line it kept of a push too short. The table has no copy of that count on the game's tick:
+    // `world.game.view` is made again after the move and says 0 by then, so it is held here, from outside.)
+    const more: string[] = [];
+    const notTheCredit: string[] = [];
     let change: string[] = [];
     for (let i = 0; i < TICKS && !w.game.over; i++) {
       // (his before the step, whatever seat's name is on the stack: he pays with what he has won too)
       const his = new Set(moneyOf(w.things, "You").map((t) => t.id));
       const all = new Set(w.things.list.map((t) => t.id));
+      const credit = w.game.view?.player.stacksPastTheLine ?? 0;
       engine.step(1);
       const c = counts();
       if (c.table[0] !== c.game[0] || c.table[1] !== c.game[1]) off.push(`t${w.tick} table You ${c.table[0]} pot ${c.table[1]}, game ${c.game[0]} and ${c.game[1]}`);
@@ -99,6 +105,13 @@ describe("the engine's own payment of the player's seat (B9586)", () => {
       }
       const pay = w.game.happenings.find(paidByYou);
       if (pay && w.hands.moves.some((m) => m.do === "push_stacks")) paid.push({ tick: w.tick, stacks: (pay as { stacks: number }).stacks, ids: [], his, all, begun: -1, lies: -1 });
+      const pushed = w.hands.moves.find((m) => m.do === "push_stacks");
+      if (pay && pushed && pushed.do === "push_stacks") {
+        const over = (pay as { stacks: number }).stacks - pushed.stacks;
+        const row = `t${w.tick} push ${pushed.stacks}, paid ${(pay as { stacks: number }).stacks}, kept past the line the tick before ${credit}, after ${w.game.view!.player.stacksPastTheLine}`;
+        if (over !== 0) more.push(row);
+        if (over !== credit) notTheCredit.push(row);
+      }
       if (w.tick === ROLL_TICK) {
         change = w.things.list
           .filter((t) => t.kind === "stack" && t.data.mvKind === "change_out" && Number(t.data.mvFirst) === ROLL_TICK)
@@ -109,6 +122,9 @@ describe("the engine's own payment of the player's seat (B9586)", () => {
     console.log(`B9586 night: ${w.tick} ticks; payments the engine made for him ${paid.length}; ticks off ${off.length}${off.length ? ":\n" + off.join("\n") : ""}`);
     console.log(`B9586 calendar ${JSON.stringify(calendar)}`);
     console.log(`B9586 the roll's change in things at the end of tick ${ROLL_TICK}: ${change.join(", ") || "NONE"}`);
+    console.log(`B9599 payments of another count than their push ${more.length}: ${more.join("; ") || "none"}; of all ${paid.length}, those whose difference is not the game's stacks past the line of the tick before: ${notTheCredit.length}`);
+    expect(more.length, "payments of more than their push on this night").toBe(1);
+    expect(notTheCredit, "a payment is more than its push by just what the game kept past the line, and by nothing else").toEqual([]);
     expect(paid.length).toBe(18);
     expect(paid.map((r) => r.stacks)).toEqual(paid.map((r) => r.ids.length));
     expect(calendar).toEqual(CALENDAR);

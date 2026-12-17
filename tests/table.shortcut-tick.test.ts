@@ -245,7 +245,8 @@ describe("an accepted keyboard payment (B9543)", () => {
     const rows = [
       tried("a roll break and no payment", [push], [broken], [sent]),
       tried("a refusal", [push], [refused], [sent]),
-      tried("a payment of another count than the key asked", [push], [ante(2)], [sent]),
+      tried("a payment of MORE stacks than the key asked (too large)", [push], [ante(2)], [sent]),
+      tried("a payment of FEWER stacks than the key asked (too small)", [{ do: "push_stacks", stacks: 2 }], [ante(1)], [sent]),
       tried("a push and no key press", [push], [ante(1)], []),
       tried("a press that is no poker key", [push], [ante(1)], ["watch.leave"]),
       tried("a second move beside the push", [push, { do: "leave" }], [ante(1)], [sent]),
