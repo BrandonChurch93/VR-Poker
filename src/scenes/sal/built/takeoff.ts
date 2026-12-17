@@ -81,6 +81,29 @@ const clearSalGlass = (p: Vec3): Vec3 => {
   return [p[0], p[1] + (liftY - p[1]) * yW * rW, p[2]];
 };
 
+/**
+ * B9745 (the lead): THE HAND OVER HIS GLASS, not the hold alone. `clearSalGlass` keeps the hold's own target
+ * over the glass; the rest of the hand hangs under the hold (the base of the little finger 54 mm, the wrist
+ * 35 mm) and went through the glass at the whole arm weight (MEASURED, tests/scene.sal.takeoff-glass.test.ts, a
+ * dart in line with the glass: little_1_L 9.9 mm inside at age 17, hand_L 9.8 mm inside at age 150 of the
+ * second reach). Within TAKE_GLASS_OVER_R_M of the glass the target stands no lower than the height the rig
+ * itself lifts a hold to there at a part weight (./serve.ts: the top and 80 mm, within 148 mm), so the two are
+ * one height where the weight becomes whole; outside it the lift is out over TAKE_GLASS_OVER_FADE_M. A thing
+ * that itself lies by the glass is still come down to: `share` is none at the touch (the caller's, by how far
+ * the target still is from it), so the target is the touch's own on the touch.
+ */
+const TAKE_GLASS_OVER_Y = SAL_GLASS_TOP_Y + 0.08;
+const TAKE_GLASS_OVER_R_M = SAL_GLASS_CLEAR_R + 0.06;
+const TAKE_GLASS_OVER_FADE_M = 0.06;
+/** How far from the touch the lift over the glass is whole; none at the touch. */
+const TAKE_GLASS_OVER_LAND_M = 0.15;
+const overSalGlass = (p: Vec3, share: number): Vec3 => {
+  if (p[1] >= TAKE_GLASS_OVER_Y || share <= 0) return p;
+  const d = Math.hypot(p[0] - SAL_GLASS_XZ[0], p[2] - SAL_GLASS_XZ[1]);
+  const rW = (1 - smoothstep01((d - TAKE_GLASS_OVER_R_M) / TAKE_GLASS_OVER_FADE_M)) * share;
+  return rW <= 0 ? p : [p[0], p[1] + (TAKE_GLASS_OVER_Y - p[1]) * rW, p[2]];
+};
+
 const findThing = (things: readonly Thing[] | undefined, id: string): Thing | null => {
   if (!things) return null;
   for (const t of things) {
@@ -232,7 +255,7 @@ export const takeOffPlanAtAge = (
       pRest[1] + (pTouch[1] - pRest[1]) * u + arcY,
       pRest[2] + (pTouch[2] - pRest[2]) * u,
     ];
-    const cleared = clearSalGlass(raw);
+    const cleared = overSalGlass(clearSalGlass(raw), smoothstep01(Math.hypot(raw[0] - pTouch[0], raw[1] - pTouch[1], raw[2] - pTouch[2]) / TAKE_GLASS_OVER_LAND_M));
     const clearW = smoothstep01(age / 16);
     const target = lerp3(raw, cleared, clearW);
     const armWeight = smoothstep01(age / 16);
