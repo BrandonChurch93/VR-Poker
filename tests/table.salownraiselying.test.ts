@@ -10,10 +10,10 @@
 // A MADE WORLD (no seed or tick of the night is written here): of his stacks one lies, the lowest of his SECOND pile
 // (as in the night read: his first pile's place is empty), and one roll; a raise takes the lying one and breaks the
 // roll. The giver is HIS REAL ONE (registerSalHandSteps), on the rough men seated from the files on disk.
-// HIS FIRST PILE'S PLACE IS FURTHER FROM THE ROLL THAN HIS CARRY HAS STEPS FOR (SAL_OWN_RAISE_LYING.carrySteps): a
-// stack lying there has no way of his hand. MEASURED before the reach was asked (d37aef8a63): the break taken, the
-// roll and his change with no hand's steps. Held here: that break is not taken as his hand's (as it was before
-// B9680), and the money is the same.
+// HIS FIRST PILE'S PLACE IS FURTHER FROM THE ROLL THAN THREE WHOLE STEPS OF HIS CARRY (SAL_OWN_RAISE_LYING.carrySteps):
+// THE FAR WAY (the lead's B9708: "the 160 mm first pile ... without an extra payout or a missing cash hop"). Held
+// before it (42cd929693): that break not taken as his hand's, the money the same. Held now: the same witness as his
+// second pile's, with his stack in his first pile, for a raise of four and of five.
 // AT REST (the lead's B9616, B9680): the lying one and three of the roll's five are no one's, in the pot; the two
 // unspent are his, in his piles. Nothing here says his real hand reaches any of it, or that no stack is drawn in
 // another: tests/table.awardride SEED=3 reads the bones and the drawing.
@@ -27,6 +27,8 @@ import { moneyOf, potOf, pushToPot, worthOf } from "../src/scenes/table/money";
 import { forgetNoSteps, noSteps, type HandSteps } from "../src/scenes/table/handsteps";
 import { stepsOnMove } from "../src/scenes/table/onmove";
 import { bakeSalHoldTracks, registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { SAL_OWN_RAISE_LYING } from "../src/scenes/sal/built/ownroll";
+import { PAY } from "../src/scenes/sal/built/pay";
 import { playedFor } from "../src/scenes/sal/built/played";
 import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
 import { readTheList } from "../src/sound/testing/listread";
@@ -53,7 +55,7 @@ afterEach(() => {
   forgetNoSteps();
 });
 
-const run = (variant: number, raise: number, pile: number) => {
+const run = (variant: number, raise: number, pile: number, horizontalGap?: number) => {
   const world: World = emptyWorld(config, config.seed);
   const ctx: Ctx = { config, random: createRandom(config.seed), clock };
   system.init(world, ctx);
@@ -71,6 +73,13 @@ const run = (variant: number, raise: number, pile: number) => {
   const rolls = moneyOf(world.things, MAN).filter((t) => t.kind === "roll");
   const roll = rolls[0]!;
   for (const t of rolls.slice(1)) { t.owner = null; t.data.spot = "gone"; t.where = "away"; }
+  if (horizontalGap !== undefined) {
+    // Only the loose stack moves in this control. Leave it on the felt on its original bearing.
+    const dx = lies.p[0] - roll.p[0], dz = lies.p[2] - roll.p[2];
+    const scale = horizontalGap / Math.hypot(dx, dz);
+    lies.p[0] = roll.p[0] + dx * scale;
+    lies.p[2] = roll.p[2] + dz * scale;
+  }
   const counts = () => ({ his: worthOf(moneyOf(world.things, MAN)), pot: worthOf(potOf(world.things)) });
   const man = (action: string, v: number, since: number, until: number) => {
     (world.men as Record<string, unknown>)[MAN] = { action, variant: v, actionSince: since, actionUntil: until, args: [], queue: [] };
@@ -129,9 +138,9 @@ const run = (variant: number, raise: number, pile: number) => {
 
 describe("Sal's own roll, broken for a raise of four with one of his stacks lying, is his hand's move (B9680)", () => {
   // THE PERFORMANCE OF THE NIGHT READ ABOVE: raise variant 2. `raise`: the stacks of the raise, his lying one among them.
-  const judge = (raise: number) => {
+  const judge = (raise: number, pile = 1) => {
     const OUT_OF_ROLL = raise - 1;
-    const r = run(2, raise, 1);
+    const r = run(2, raise, pile);
     console.log(
       `SAL OWN RAISE LYING of ${raise}, variant 2, performance ${r.clip}: the push on tick ${r.F}, his action "raise" from it, ${LEN} ticks. His roll lay at ${mm(r.lay)} mm, his stack at ${mm(r.lieAt)} mm, ${(far(r.lay, r.lieAt) * 1000).toFixed(0)} mm apart. ` +
         `His money ${r.before.his} -> ${r.after.his}, the pot ${r.before.pot} -> ${r.after.pot}; ticks the money differs after: ${r.off}. ` +
@@ -200,23 +209,28 @@ describe("Sal's own roll, broken for a raise of four with one of his stacks lyin
   it("raise of four, variant 2: his lying stack and three of his roll's five paid, two his change", () => judge(RAISE));
   // ONE OF CHANGE (the lead's B9680: "one-change branch coverage"): no night read has it.
   it("raise of five, variant 2: his lying stack and four of his roll's five paid, one his change", () => judge(RAISE + 1));
-  // HIS FIRST PILE'S PLACE: out of his carry's steps. Not taken as his hand's move; the money as ever.
-  it("raise of four, variant 2, his stack lying in his first pile: further than his carry, the break is not his hand's", () => {
-    const r = run(2, RAISE, 0);
-    console.log(
-      `SAL OWN RAISE LYING, FIRST PILE: his roll lay at ${mm(r.lay)} mm, his stack at ${mm(r.lieAt)} mm, ${(far(r.lay, r.lieAt) * 1000).toFixed(0)} mm apart. His money ${r.before.his} -> ${r.after.his} -> ${r.atRest.his}, the pot ${r.before.pot} -> ${r.after.pot} -> ${r.atRest.pot}; ticks the money differs after: ${r.off}. ` +
-        `ON THE BREAK'S TICK the roll: seat ${String(r.atBreak.roll.seat)} kind ${String(r.atBreak.roll.kind)} own mark ${String(r.atBreak.roll.own)}; his stack that lay: ${String(r.atBreak.lies.kind)} ${String(r.atBreak.lies.nth)}/${String(r.atBreak.lies.of)} own ${String(r.atBreak.lies.own)}; the ${r.atBreak.five.length} made: ` +
-        r.atBreak.five.map((t) => `${t.id.replace("stack.", "")} ${String(t.kind)} ${String(t.nth)}/${String(t.of)} own ${String(t.own)}`).join("; ") +
-        `. Pieces with a hand's steps: ${r.withSteps.join(", ") || "none"}; on a way with none (id, ticks): ${r.stepless.map(([id, n]) => `${id} ${n}`).join(", ") || "none"}; ticks the roll is marked gone alone: ${r.alone}. ` +
-        `AT REST: his stack that lay owner ${String(r.rest.lies.owner)} spot ${r.rest.lies.spot}; ${r.rest.five.map((t) => `${t.id.replace("stack.", "")} owner ${String(t.owner)} spot ${t.spot}${t.onWay ? " ON A WAY" : ""}`).join("; ")}; the roll: spot ${r.rest.roll.spot}, ${r.rest.roll.where}.`,
-    );
-    expect(r.atBreak.roll.own, "the roll carries no mark of his own hand's break").toBeUndefined();
-    for (const t of [r.atBreak.lies, ...r.atBreak.five]) expect(t.own, `${t.id}: no mark of his own hand's break`).toBeUndefined();
-    expect(r.took, "stacks the push took").toHaveLength(RAISE);
-    expect(r.off, "ticks the money differs after the push").toBe(0);
-    expect(r.atRest.his + r.atRest.pot, "his money and the pot at rest").toBe(r.before.his + r.before.pot);
-    expect(r.atRest.pot - r.before.pot, "the pot's gain at rest, stacks").toBe(RAISE);
+  // HIS FIRST PILE'S PLACE (B9708): the far way, the same witness.
+  it("raise of four, variant 2, his stack lying in his first pile: the far way, his hand's move", () => judge(RAISE, 0));
+  it("raise of five, variant 2, his stack lying in his first pile: the far way, one his change", () => judge(RAISE + 1, 0));
+  // Keep the unsupported three-change shape as an independent negative, on the normal near pile.
+  it.each([RAISE - 1, RAISE, RAISE + 1])("raise of %i: too much change or just past the far carry, no borrowed grip and still only one payment", (raise) => {
+    const k = Math.max(1, Math.round(config.clock.tickHz / config.clock.puppetStepHz));
+    const reach = SAL_OWN_RAISE_LYING.carrySteps * k * PAY.carryPerTickM + SAL_OWN_RAISE_LYING.slowReachM;
+    const r = raise < RAISE ? run(2, raise, 1) : run(2, raise, 0, reach + 0.0005);
+    const gap = Math.hypot(r.lieAt[0] - r.lay[0], r.lieAt[2] - r.lay[2]);
+    if (raise < RAISE) expect(gap).toBeLessThan(reach);
+    else expect(gap).toBeCloseTo(reach + 0.0005, 8);
+    expect(r.atBreak.roll.own).toBeUndefined();
+    for (const t of [r.atBreak.lies, ...r.atBreak.five]) expect(t.own, t.id).toBeUndefined();
+    expect(r.atBreak.five).toHaveLength(WORTH);
+    expect(r.took).toHaveLength(raise);
+    expect(new Set(r.took.map((t) => t.id)).size).toBe(raise);
+    expect(r.off).toBe(0);
+    expect(r.atRest).toEqual({ his: r.before.his - raise, pot: r.before.pot + raise });
+    expect(r.rest.roll).toMatchObject({ spot: "gone", where: "away" });
+    const pieces = [r.rest.lies, ...r.rest.five];
+    expect(pieces.filter((t) => t.owner === null && t.spot === "pot" && !t.onWay).map((t) => t.id).sort()).toEqual(r.took.map((t) => t.id).sort());
+    expect(pieces.filter((t) => t.owner === MAN && t.spot === "pile" && !t.onWay && t.where === "table")).toHaveLength(WORTH + 1 - raise);
   });
-  // NOT COVERED, SAID SO: his raise variants 0 and 1; a shape with more than two of change (no way of his hand for
-  // it: it stays unregistered); what is drawn and what his bones reach (tests/table.awardride SEED=3, two of change).
+  // NOT COVERED: his raise variants 0 and 1; what is drawn and what his bones reach (tests/table.awardride SEED=3).
 });
