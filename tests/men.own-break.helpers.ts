@@ -60,8 +60,12 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
   const lay = [rx, TABLE.feltY + r, rz];
   const lying = frames[0]!.pieces.find(p => p.kind === "roll")?.lying;
   if (lying !== 0 && lying !== 1 && lying !== 3) return false;
-  if (none ? lying !== 0 : lying === 0 || bet && lying === 3) return false;
-  const meet = bet ? 6 : 9, open = meet - 3, backAt = meet + (count - lying === 1 ? 2 : 1);
+  // His bet of two stacks out of his roll, none of his lying (night.first seed 4, since 21508, the break on
+  // 21505): the two lowest of the five are the pot's, on the bet's own clip and steps, the three of change let
+  // go on step 8 as the four are.
+  const both = bet && !none && paid[0]!.kind === "bet" && paid[0]!.of === 2 && lying === 0;
+  if (none ? lying !== 0 : !both && lying === 0 || bet && lying === 3) return false;
+  const meet = bet ? 6 : 9, open = meet - 3, backAt = meet + (count - lying === 1 || both ? 2 : 1);
   const payAt = call ? 12 : ante ? 15 : meet + 7;
   const total = lying + 5;
   if (paid.length !== count || frames.length !== (backAt - open + 1) * k + 1 ||

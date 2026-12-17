@@ -116,3 +116,55 @@ it(man + " pays with one of five only when the whole exchange is witnessed" + (c
     expect(observed().notAtTouchStep).toBe(0);
   } finally { seated.leave(); }
 }, 300_000);
+
+// Donnie's bet of two stacks out of his roll, none of his lying (night.first seed 4: the break on tick 21505, his
+// push since 21508): both paid stacks are the roll's, his hand's from step 3 to step 13, the three of change to step 8.
+it("Donnie pays with two of five only when the whole exchange is witnessed: a bet of two, none of his lying", async () => {
+  const seated = await seatMen("rough");
+  try {
+    const man = "Donnie", since = 21508, open = 21520;
+    const night = await measureNight(seated, "night.first", 4);
+    const sample = {
+      ...night,
+      rows: night.rows.filter(r => r.man === man && r.since === since),
+      exchanges: night.exchanges!.filter(f => f.man === man && f.since === since),
+    };
+    const observed = () => sumOf(man, [sample]).sum;
+    console.log(man, "two paid", observed(), sample.rows.map(r => [r.id, r.nth, r.touch, r.letGo, r.padTouch, r.padMost, r.holdMost, r.stepMost]));
+    expect(sample.exchanges.length).toBe(25);
+    expect(sample.rows.map(r => [r.nth, r.of, r.first, r.touch, r.letGo])).toEqual([[0, 2, 21505, open, since + 52], [1, 2, 21505, open, since + 52]]);
+    expect(observed()).toMatchObject({ seen: 2, rawNotAtTouchStep: 2, notAtTouchStep: 0, touchNotSeen: 0, alone: 0, over60: 0, movedBefore: 0 });
+    // (read before the misses below: they change the night's own rows and frames)
+    expect(sumOf(man, [night]).sum.notAtTouchStep, "the whole night").toBe(0);
+    const miss = (what: string, change: () => void) => {
+      const saved = structuredClone({ rows: sample.rows, exchanges: sample.exchanges });
+      change();
+      expect(observed().notAtTouchStep, what).toBeGreaterThan(0);
+      Object.assign(sample, saved);
+    };
+    const back = () => sample.exchanges.find(f => f.tick === open + 3)!.pieces.filter(p => p.move === "change_out");
+    expect(back().map(p => [p.nth, p.of])).toEqual([[2, 5], [3, 5], [4, 5]]);
+    miss("third stack of change owned by player", () => { back()[2]!.owner = "You"; });
+    miss("second and third returns merged", () => { back()[2]!.id = back()[1]!.id; });
+    miss("wrong count on stamp", () => { back()[0]!.lying = 2; });
+    miss("return without hand", () => { back()[0]!.hand = false; });
+    miss("fourth tick drifts across the roll", () => { back()[1]!.pos[2]! += 0.001; });
+    miss("lower paid stack early", () => { sample.rows.find(r => r.nth === 0)!.touch -= 4; });
+    miss("upper paid stack let go with the change", () => { sample.rows.find(r => r.nth === 1)!.letGo = open + 20; });
+    miss("upper paid stack let go a step early", () => { sample.rows.find(r => r.nth === 1)!.letGo -= 4; });
+    miss("one stack paid", () => { sample.rows = sample.rows.filter(r => r.nth === 0); });
+    miss("the upper paid stack under the lower in the column", () => {
+      const pieces = sample.exchanges.find(f => f.tick === open + 1)!.pieces.filter(p => p.move === "bet");
+      [pieces[0]!.pos, pieces[1]!.pos] = [pieces[1]!.pos, pieces[0]!.pos];
+    });
+    miss("a paid stack not out of the roll", () => { sample.exchanges[0]!.pieces.find(p => p.move === "bet" && p.nth === 1)!.fromHand = false; });
+    miss("a stack of his counted lying", () => { for (const f of sample.exchanges) for (const p of f.pieces) p.lying = 1; });
+    miss("roll with no hand before the break", () => { sample.exchanges[0]!.pieces.find(p => p.kind === "roll")!.hand = false; });
+    miss("roll still there after the break", () => { sample.exchanges[4]!.pieces.find(p => p.kind === "roll")!.away = false; });
+    miss("a pad further than 30 mm from a held stack", () => { sample.exchanges[8]!.pieces.find(p => p.move === "change_out")!.pad = 0.031; });
+    miss("a pad further than 30 mm from a paid stack on its way", () => { sample.rows.find(r => r.nth === 0)!.holdMost = 0.031; });
+    miss("drawn as another bet", () => { sample.rows[0]!.drawnAtTouch = "donnie.action.push-a-bet.2@3"; });
+    miss("no handoff", () => { sample.exchanges = []; });
+    expect(observed().notAtTouchStep).toBe(0);
+  } finally { seated.leave(); }
+}, 300_000);

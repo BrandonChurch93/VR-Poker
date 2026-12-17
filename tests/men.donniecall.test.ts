@@ -48,7 +48,10 @@ const overlap = (a: Box, b: Box): boolean => {
 
 // His bet of one stack that breaks his roll, none of his lying (night.first seed 1987, the roll out on tick 32316,
 // tests/table.awardride's roll.Donnie.0): the same reading, on the bet's own clip, the paid stack let go on step 13.
-for (const [name, label, seed, first, since, action, pay] of [["call", "CALL", 2, 41521, 41524, "call", 12], ["bet of one", "BET OF ONE", 1987, 32316, 32316, "push a bet", 13]] as const)
+// His bet of two stacks that breaks his roll, none of his lying (night.first seed 4, the roll out on tick 21505):
+// the two lowest of the five are the pot's, let go on step 13, the three of change on step 8.
+for (const [name, label, seed, first, since, action, pay, n] of [["call", "CALL", 2, 41521, 41524, "call", 12, 1], ["bet of one", "BET OF ONE", 1987, 32316, 32316, "push a bet", 13, 1],
+  ["bet of two", "BET OF TWO", 4, 21505, 21508, "push a bet", 13, 2]] as const)
 it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async () => {
   const seated = await seatMen("rough");
   try {
@@ -76,7 +79,7 @@ it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async
         continue;
       }
       // The game's counts: one stack to the pot, from the break's tick to his let go (step 12; the bet 13) and its slide.
-      if (t <= since + 20 * k) expect([view.seats.Donnie.stacks, view.potStacks], "tick " + t).toEqual([start - 1, pot + 1]);
+      if (t <= since + 20 * k) expect([view.seats.Donnie.stacks, view.potStacks], "tick " + t).toEqual([start - n, pot + n]);
       if (t === first) expect([roll.data.mvOwn, roll.data.mvSeat, roll.data.mvKind]).toEqual([first, "Donnie", "roll_in"]);
       if (t < since + 1) continue;
       const s = w.men.Donnie;
@@ -113,14 +116,14 @@ it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async
         last.set(id, at);
         if (o.where !== "away" && (d ? !d.hidden : o.where !== "man")) boxes.push({ id, center: at, turn: new THREE.Quaternion(...(d?.q ?? o.q)) });
         // In his hand: from the touch (step 3) to its let go, the skin of a finger tip of his no further than this.
-        if (t >= since + 3 * k && t <= since + (i === 0 ? pay : 8) * k) {
+        if (t >= since + 3 * k && t <= since + (i < n ? pay : 8) * k) {
           const far = near(at);
           if (far > heldPad) { heldPad = far; heldAt = `${id} tick ${t}`; }
         }
-        expect([o.owner, o.data.spot], id + " tick " + t).toEqual(i === 0 ? [null, "pot"] : ["Donnie", "pile"]);
+        expect([o.owner, o.data.spot], id + " tick " + t).toEqual(i < n ? [null, "pot"] : ["Donnie", "pile"]);
         if (t <= since + 8 * k) {
           const on = stepsOnMove(list, o)!;
-          expect([on.alone ?? false, on.steps.touch, on.steps.letGo], id + " tick " + t).toEqual([false, since + 3 * k, since + (i === 0 ? pay : 8) * k]);
+          expect([on.alone ?? false, on.steps.touch, on.steps.letGo], id + " tick " + t).toEqual([false, since + 3 * k, since + (i < n ? pay : 8) * k]);
         }
       }
       for (let a = 0; a < boxes.length; a++) for (let b = a + 1; b < boxes.length; b++)
@@ -130,7 +133,7 @@ it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async
     console.log(`MEN DONNIE ${label} seed ${seed}: wrist's longest step of his body ${(wristMost * 1000).toFixed(1)} mm (tick ${wristAt}, his step ${(wristAt - since) / k}), between steps ${(between * 1000).toFixed(3)} mm; a stack's longest step in a tick ${(stackMost * 1000).toFixed(1)} mm`);
     for (const [i, id] of ids.entries()) {
       const o = w.things.list.find((x) => x.id === id)!;
-      expect([o.where, o.data.path === true, o.owner], id + " at rest").toEqual(["table", false, i === 0 ? null : "Donnie"]);
+      expect([o.where, o.data.path === true, o.owner], id + " at rest").toEqual(["table", false, i < n ? null : "Donnie"]);
     }
     expect(rollPad, "a finger tip at the roll on its touch").toBeLessThanOrEqual(0.060);
     expect(heldPad, "a finger tip at every stack he holds").toBeLessThanOrEqual(0.060);
