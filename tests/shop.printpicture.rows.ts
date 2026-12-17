@@ -7,6 +7,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helpers shared with the tools
 import { openPage } from "../tools/lib/page.mjs";
+import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { PRINT_PICTURE } from "../src/shop/printpicture";
 
@@ -18,8 +19,27 @@ export const DEVELOP = Math.round(config.shop.printDevelopSeconds * HZ);
 const RECHARGE = Math.round(config.shop.cameraRechargeSeconds * HZ);
 const KEPT = config.shop.printsKept;
 export const SNAP = `shop.use:${JSON.stringify({ item: "camera", kind: "snap", centerMan: null })}`;
+/**
+ * THE TICK OF A NIGHT'S FIRST USE, FROM THE THINGS' OWN REST (the lead's B9545, Dec 16, 2026). Sal now takes each
+ * price at the table before he serves (pay first, B9264), so a use timed from the order can come before the thing:
+ * MEASURED on 372b0bac8 with the camera bought on tick 30, it rests on the felt on tick 828, and the snap these
+ * rows pressed on tick 600 made no row. The night is played here once with its buys alone (the take's own night,
+ * src/capture/worldtake.ts: the page's `makeTake` plays the same) until every thing bought lies at rest in the room, bound
+ * 2,400 ticks a thing (the bound of tests/shop.served.ts); the first use is on the next whole second at least 60
+ * ticks after. (At rest in the room and not "on the felt": MEASURED, the flare served with the camera on the felt
+ * comes to rest on the floor, tick 1477; the rows strike it by the press as they did.) State, and no count of ticks; every other tick of the rows is counted from it as it was from 600.
+ */
+export const firstUseTick = (buys: readonly { tick: number; item: string }[]): number => {
+  const night = startNight({ preset: PRESET, seed: config.seed, script: buys.map((b) => ({ tick: b.tick, presses: [`shop.buy:${b.item}`] })) });
+  const w = night.engine.world;
+  const rest = (): boolean => buys.every((b) => w.things.list.some((t) => t && t.kind === b.item && t.owner === "You" && t.where !== "away" && t.where !== "air" && t.asleep === true));
+  const by = buys.length * 2_400;
+  while (w.tick - night.startTick < by && !rest()) night.engine.step(1);
+  if (!rest()) throw new Error(`${buys.map((b) => b.item).join(" and ")}: not at rest in the room within ${by} ticks of the night's start`);
+  return Math.ceil((w.tick - night.startTick + 60) / HZ) * HZ;
+};
 /** The first snap, alone until it has come up and 60 ticks more; then 7 more, each a recharge and 20 ticks after the last; then one that is met late. */
-const T0 = 600;
+export const T0 = firstUseTick([{ tick: 30, item: "camera" }]);
 const SNAPS = 8;
 const snapTick = (k: number): number => (k === 0 ? T0 : T0 + DEVELOP + 160 + (k - 1) * (RECHARGE + 20));
 /** A snap pressed inside the first one's recharge: it is to make no row and no lens's draw. */
