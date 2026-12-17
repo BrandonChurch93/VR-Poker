@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { afterEach, describe, expect, it } from "vitest";
 import { BOUGHT, KINDS } from "../src/scenes/table/kinds";
-import { buildShopKindMesh, buildShopPropMesh } from "../src/shop/props3d";
+import { buildShopKindMesh, buildShopPropMesh, buildShopThingMesh } from "../src/shop/props3d";
 import type { ShopItemId } from "../src/shop/catalog";
 import { loadShopFaces, SHOP_FACES, type FaceScope } from "../src/shop/type";
 
@@ -50,6 +50,24 @@ const labelsOf = (g: THREE.Object3D): THREE.Texture[] => {
   });
   return maps;
 };
+/**
+ * The label's own face in the room (the lead's B10205): the piece that carries the label's picture, measured with
+ * its world transform applied. `across` is the wider of its two flat sides, `high` its height.
+ */
+const labelFaceOf = (g: THREE.Object3D): { mesh: THREE.Mesh; across: number; high: number } => {
+  g.updateMatrixWorld(true);
+  const faces: THREE.Mesh[] = [];
+  g.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      if ((m as THREE.MeshStandardMaterial).map?.userData?.shopLabel && !faces.includes(mesh)) faces.push(mesh);
+    }
+  });
+  expect(faces, "one piece carries the label").toHaveLength(1);
+  const size = new THREE.Box3().setFromObject(faces[0]).getSize(new THREE.Vector3());
+  return { mesh: faces[0], across: Math.max(size.x, size.z), high: size.y };
+};
 const thingOf = (item: ShopItemId): THREE.Group => {
   const kind = BOUGHT[item].kind;
   const row = KINDS[kind];
@@ -68,16 +86,31 @@ afterEach(async () => {
 });
 
 describe("the letters of a label on a bottle made narrower (B831, 2)", () => {
-  const cases: readonly { item: ShopItemId; lines: readonly string[]; narrowed: number }[] = [
+  // `capM` (the lead's B10205): the menu's card pictures the beer sealed; the beer the house serves stands open,
+  // with no cap, and is that much lower as made (0.124 m sealed, 0.118 m open). The whiskey is one model.
+  const cases: readonly { item: ShopItemId; lines: readonly string[]; narrowed: number; capM: number }[] = [
     // the shares as measured on the models (B803's line): 117.6 mm made 92, 70.5 mm made 60
-    { item: "whiskey_bottle", lines: ["OLD SAL", "BOURBON"], narrowed: 0.782 },
-    { item: "beer", lines: ["HOUSE", "LAGER"], narrowed: 0.851 },
+    { item: "whiskey_bottle", lines: ["OLD SAL", "BOURBON"], narrowed: 0.782, capM: 0 },
+    { item: "beer", lines: ["HOUSE", "LAGER"], narrowed: 0.851, capM: 0.006 },
   ];
   for (const c of cases) {
     it(`${c.item}: on the thing the letters are drawn wider by the share its face was narrowed, as high as before, inside the border; on the card as made; the bottle's box is its kind's`, () => {
       // the model as it was made, with no canvas: its sides
       const made = sizeOf(buildShopPropMesh(c.item));
       const bare = sizeOf(thingOf(c.item));
+      // THE TWO MODELS, EACH BY ITSELF (B10205). The card's (sealed) and the served thing's before it is fitted to
+      // its kind: the served one is lower by the cap and by nothing else, as wide across and along; and the label's
+      // face is the same piece on both, as wide and as high.
+      const served = sizeOf(buildShopThingMesh(c.item));
+      expect(made[1] - served[1], "the served model is lower by its cap, and never higher").toBeCloseTo(c.capM, 6);
+      expect(served[0]).toBeCloseTo(made[0], 9);
+      expect(served[2]).toBeCloseTo(made[2], 9);
+      // (a label's picture needs a canvas: these two are built on a stand-in of their own, not the one counted below)
+      withDocument([]);
+      const madeFace = labelFaceOf(buildShopPropMesh(c.item));
+      const servedFace = labelFaceOf(buildShopThingMesh(c.item));
+      expect(servedFace.across, "the label's face as made, served against the card's").toBeCloseTo(madeFace.across, 9);
+      expect(servedFace.high).toBeCloseTo(madeFace.high, 9);
       const pictures: Picture[] = [];
       withDocument(pictures);
       const card = buildShopPropMesh(c.item);
@@ -87,6 +120,10 @@ describe("the letters of a label on a bottle made narrower (B831, 2)", () => {
       for (const d of pictures[0].drawn) expect(d.wide, `${d.text} on the card`).toBe(1);
       expect(labelsOf(card)).toHaveLength(1);
       expect(labelsOf(card)[0].userData.lettersWide).toBe(1);
+      // the card against its own model: its label's face is the model's as made, so its letters, drawn as made, are as made on it
+      const cardFace = labelFaceOf(card);
+      expect(cardFace.across).toBeCloseTo(madeFace.across, 12);
+      expect(cardFace.high).toBeCloseTo(madeFace.high, 12);
 
       pictures.length = 0;
       const thing = thingOf(c.item);
@@ -108,9 +145,21 @@ describe("the letters of a label on a bottle made narrower (B831, 2)", () => {
       expect(pictures[0].grounds).toBe(2);
       expect(pictures[0].drawn.map((d) => d.text)).toEqual(c.lines);
       const map = labelsOf(thing)[0];
+      // THE LABEL'S FACE ON THE THING, its world transform applied (B10205): the share its own face was narrowed,
+      // across over height against the same face as made. The letters are on that face and on nothing else.
+      const face = labelFaceOf(thing);
+      const faceShare = face.across / face.high / (madeFace.across / madeFace.high);
+      // The whole box against the card's whole box (`share`, above) is that same share only where the two models are
+      // as high: the open beer's box is lower by its cap, so against the sealed box the share reads too large by
+      // sealed height over open height.
+      expect(share / faceShare, "the whole box against the label's face").toBeCloseTo(made[1] / served[1], 6);
       for (const [i, d] of pictures[0].drawn.entries()) {
-        // on the thing: letters' width over height, against the model as made, is 1
-        expect(d.wide * share, `${d.text}: width over height against the model as made`).toBeCloseTo(1, 6);
+        // on the thing: letters' width over height, against the label's face as made, is 1
+        expect(d.wide * faceShare, `${d.text}: width over height against the label's face as made`).toBeCloseTo(1, 6);
+        // THE WRONG GEOMETRY (control): measured against the card's whole box, the number is 1 only for a model as
+        // high as the card's; for the open beer it is the sealed height over the open one (0.124 / 0.118), not 1.
+        expect(d.wide * share, `${d.text}: against the card's whole box`).toBeCloseTo(made[1] / served[1], 6);
+        if (c.capM > 0) expect(Math.abs(d.wide * share - 1), `${d.text}: the sealed box is not the open thing's measure`).toBeGreaterThan(0.05);
         // at the label's middle, on the line it was on
         expect(d.at[0]).toBeCloseTo(128, 9);
         expect(d.at[1]).toBe(82 + i * 32);
@@ -118,7 +167,18 @@ describe("the letters of a label on a bottle made narrower (B831, 2)", () => {
         const px = d.text.length * 0.6 * Number(/(\d+)px/.exec(d.font)![1]) * d.wide;
         expect(px, `${d.text}: texels across`).toBeLessThanOrEqual(216);
       }
-      expect(map.userData.lettersWide * share).toBeCloseTo(1, 6);
+      expect(map.userData.lettersWide * faceShare).toBeCloseTo(1, 6);
+      // THE WRONG GEOMETRY (control), on the thing itself: the same letters on a face made a tenth narrower once more
+      // are not as made; the measure reads 0.9, and reads 1 again on the face as it was.
+      const kept = face.mesh.geometry;
+      face.mesh.geometry = kept.clone().applyMatrix4(new THREE.Matrix4().makeScale(0.9, 1, 0.9));
+      const wrong = labelFaceOf(thing);
+      expect(map.userData.lettersWide * (wrong.across / wrong.high / (madeFace.across / madeFace.high)), "letters on a face narrowed once more").toBeCloseTo(0.9, 5);
+      face.mesh.geometry = kept;
+      const again = labelFaceOf(thing);
+      expect(map.userData.lettersWide * (again.across / again.high / (madeFace.across / madeFace.high))).toBeCloseTo(1, 6);
+      // In the room, drawn at the kind's height: the label's face in mm, beside the card's model as made.
+      console.log(`MEASURED ${c.item} (B10205): served model ${(served[1] * 1000).toFixed(1)} mm high as made, the card's ${(made[1] * 1000).toFixed(1)}; label's face as made ${(madeFace.across * 1000).toFixed(2)} by ${(madeFace.high * 1000).toFixed(2)} mm on both; on the thing at the kind's height ${(face.across * scale * 1000).toFixed(2)} by ${(face.high * scale * 1000).toFixed(2)} mm, drawn ${scale.toFixed(4)} times the model (a sealed model fitted to the same kind would be drawn ${(want[1] / made[1]).toFixed(4)} times); the face narrowed to ${faceShare.toFixed(6)}, letters ${map.userData.lettersWide.toFixed(6)} times as wide, width over height on the face ${(map.userData.lettersWide * faceShare).toFixed(6)}; against the card's whole box ${(map.userData.lettersWide * share).toFixed(6)}`);
       console.log(`MEASURED ${c.item}: the face narrowed to ${share.toFixed(4)} of the model as made; letters drawn ${pictures[0].drawn[0].wide.toFixed(4)} times as wide; width over height against the model as made ${(pictures[0].drawn[0].wide * share).toFixed(6)}; along it is narrowed to ${along.toFixed(4)}; widest line ${Math.max(...pictures[0].drawn.map((d) => d.text.length * 0.6 * Number(/(\d+)px/.exec(d.font)![1]) * d.wide)).toFixed(1)} of 256 texels`);
     });
   }
