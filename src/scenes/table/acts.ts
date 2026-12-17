@@ -62,6 +62,7 @@ export const stepBroken = (things: ThingsSlice, tick: number, clock: ClockNumber
       delete t.data.broken;
       delete t.data.brokeTick;
       delete t.data.brokeOn;
+      delete t.data.brokeFill;
       if (t.kind in BROKEN.fill) t.data.fill = BROKEN.fill[t.kind]!;
       continue;
     }

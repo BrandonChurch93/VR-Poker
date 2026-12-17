@@ -287,9 +287,13 @@ export const makeBrokenDraw = (
     slot.base.position.set((rng() - 0.5) * 0.015, 0, (rng() - 0.5) * 0.015);
     write(batch.base, slot.root, slot.base, thing.id);
 
+    // Consume the same three random values even when dry: the shards must
+    // not change their flight. Old takes predate the impact-level field.
+    const level = thing.data.brokeFill;
+    slot.spill.visible = level === undefined || (typeof level === "number" && Number.isFinite(level) && level > 0);
     slot.spill.scale.set(spillScale * (0.9 + 0.2 * rng()), 1, spillScale * (0.9 + 0.2 * rng()));
     slot.spill.rotation.y = rng() * Math.PI * 2;
-    write(batch.spill, slot.root, slot.spill, thing.id);
+    if (slot.spill.visible) write(batch.spill, slot.root, slot.spill, thing.id);
 
     for (let s = 0; s < MAX_SHARDS; s++) {
       const shard = slot.shards[s]!;
