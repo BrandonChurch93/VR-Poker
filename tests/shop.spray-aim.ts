@@ -1,6 +1,7 @@
 import type { HandSide, Quat, Vec3, World } from "../src/core/world";
 import type { ManName as Man } from "../src/game/events";
 import { qAxis, qConj, qMul, rot } from "../src/hands/math";
+import { lensOf } from "../src/shop/printpicture";
 import { nozzleOf } from "../src/shop/stream";
 
 // THE AIM (the lead's B8380, B8388, Dec 16, 2026). The hairspray and the extinguisher are heard at the man their
@@ -16,7 +17,12 @@ export const aimedTurn = (w: Readonly<World>, side: HandSide, at: Vec3, man: Man
   const head = w.men[man].headDrawn?.p;
   if (!thing || !head) return null;
   const pose = (w.hands as unknown as { more?: Record<HandSide, { thing?: { p: Vec3; q: Quat } }> }).more?.[side]?.thing ?? thing;
-  const nozzle = nozzleOf({ kind: thing.kind, p: pose.p as Vec3, q: pose.q as Quat });
+  // THE CAMERA IS AIMED TOO (the lead's B9510, Dec 16, 2026: the picture is of the man in the lens, and no longer of
+  // the man the camera stands near). Its line is its lens's: from the front of the glass (src/shop/printpicture.ts,
+  // lensOf), along the thing's own +z. SEEN FAILING on that rule, 6:35 PM MT: the three camera cells of
+  // tests/shop.by-hands.test.ts that worked it near a man with the hand as the take left it.
+  const lens = thing.kind === "camera" ? lensOf({ p: pose.p as Vec3, q: pose.q as Quat }) : null;
+  const nozzle = lens ? { from: lens.p, along: rot(pose.q as Quat, [0, 0, 1]) } : nozzleOf({ kind: thing.kind, p: pose.p as Vec3, q: pose.q as Quat });
   if (nozzle === null) return null;
   const sub3 = (a: readonly number[], b: readonly number[]): Vec3 => [a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!];
   const unit3 = (a: readonly number[]): Vec3 => {
