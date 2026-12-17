@@ -17,19 +17,14 @@
 // thing (src/scenes/table/takeoff.ts), and the drawer and the sum read the same world.
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import { startNight } from "../src/capture/worldtake";
+import { deliveredClippers } from "./scene.sal.takeoff.helpers";
 import { config } from "../src/core/config";
-import type { Inputs, InputSource, World } from "../src/core/world";
-import { scriptedHands } from "../src/hands/sources/scripted";
-import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 
 const WITHIN_M = 0.01;
-const BUY_ON_TICK = 30;
-const NAMED_AFTER_TICKS = 600;
 const TAKE_OFF_TICKS = 228;
 const AFTER_TICKS = 60;
 const mm = (m: number): string => (m * 1000).toFixed(1);
@@ -67,7 +62,7 @@ const said = (p: Part): string =>
   `${p.ticks} ticks, most ${mm(p.far)} mm (tick ${p.farTick}), mean ${mm(p.ticks ? p.sum / p.ticks : 0)} mm, over ${WITHIN_M * 1000} mm on ${p.over}`;
 
 describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
-  "B3174 (3): Sal's head as drawn carries the take-off's lean (night.later, seed 1987, the clippers bought on tick 30 and named for the take-off after 600 ticks)",
+  "B3174 (3): Sal's head as drawn carries the take-off's lean (night.later, seed 1987, the clippers bought on tick 30 and named for the take-off when delivered)",
   () => {
     for (const tier of ["rough", "film"] as const) {
       it(`${tier}: within 10 mm of the drawn skin's middle on every tick of the take-off`, async () => {
@@ -77,32 +72,9 @@ describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
           // The game's draw.
           man.stepped = false;
           const own = boxMiddleOf(man);
-          const night = startNight({ preset: "night.later", seed: 1987 });
-          const world = night.engine.world as World;
-          const hands = scriptedHands(
-            config,
-            tablePort,
-            night.engine.ctx.random,
-            [],
-          ) as unknown as { at(tick: number, w: Readonly<World>): Inputs };
-          let n = 0;
-          night.setSource({
-            name: "scripted",
-            gripBlend: 1,
-            at(tick: number, w: Readonly<World>): Inputs {
-              const inputs = hands.at(tick, w);
-              if (n === BUY_ON_TICK) inputs.presses.push("shop.buy:clippers");
-              n++;
-              return inputs;
-            },
-          } as unknown as InputSource);
-          for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
-          const thing = world.things.list.find(
-            (t) => typeof t.data?.bought === "string" && t.where === "table",
-          );
-          expect(thing, "the bought thing lies on the table").toBeDefined();
+          const { night, world, thing } = deliveredClippers();
           const since = world.tick + 1;
-          const named = { thing: thing!.id, since };
+          const named = { thing: thing.id, since };
           const inTake = part();
           const after = part();
           const nextOf = part();
@@ -114,7 +86,7 @@ describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
             const age = world.tick - since;
             (world.shop as { takeOff: unknown }).takeOff =
               age < TAKE_OFF_TICKS - 1 ? { ...named } : null;
-            if (goneOn < 0 && thing!.where === "away") goneOn = age;
+            if (goneOn < 0 && thing.where === "away") goneOn = age;
             man.drawAt(world as never, world.tick);
             man.root.updateMatrixWorld(true);
             drawn.copy(own).applyMatrix4(man.head.root.matrixWorld);

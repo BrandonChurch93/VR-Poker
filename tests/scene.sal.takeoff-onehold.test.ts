@@ -6,7 +6,7 @@
 // each fingertip at the same place in the hand's frame.
 //
 // THE STAGE: that of tests/scene.sal.takeoff-fingers.test.ts (night.later seed 1987, the clippers bought on tick
-// 30, named for the take-off after 600 ticks). THE TICKS READ: the ages he carries with the whole grip, over the
+// 30, named for the take-off when delivered). THE TICKS READ: the ages he carries with the whole grip, over the
 // table and under it (60, 61, 66, 76, 100, 162, 189). The ticks on which the grip's weight is under 1 are not
 // read: there the fingers are part the clip's curl, which is the drawer's and not the hold's.
 //
@@ -20,17 +20,12 @@
 // gives a run the fingers of an earlier tick where a tick alone solves from nothing.
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import { startNight } from "../src/capture/worldtake";
+import { deliveredClippers } from "./scene.sal.takeoff.helpers";
 import { config } from "../src/core/config";
-import type { Inputs, InputSource, World } from "../src/core/world";
-import { scriptedHands } from "../src/hands/sources/scripted";
-import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 
-const BUY_ON_TICK = 30;
-const NAMED_AFTER_TICKS = 600;
 const AGES = [60, 61, 66, 76, 100, 162, 189] as const;
 const FINGERS = ["thumb", "index", "middle", "ring", "little"] as const;
 // Two draws of one tick by one arithmetic: nothing between them but the order of the sums.
@@ -46,37 +41,9 @@ interface Hold {
 
 /** The night up to the tick before the take-off is named, and what to name. */
 const stage = () => {
-  const night = startNight({ preset: "night.later", seed: 1987 });
-  const world = night.engine.world as World;
-  const hands = scriptedHands(
-    config,
-    tablePort,
-    night.engine.ctx.random,
-    [],
-  ) as unknown as {
-    at(tick: number, w: Readonly<World>): Inputs;
-  };
-  let n = 0;
-  night.setSource({
-    name: "scripted",
-    gripBlend: 1,
-    at(tick: number, w: Readonly<World>): Inputs {
-      const inputs = hands.at(tick, w);
-      if (n === BUY_ON_TICK) inputs.presses.push("shop.buy:clippers");
-      n++;
-      return inputs;
-    },
-  } as unknown as InputSource);
-  for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
-  const thing = world.things.list.find(
-    (t) => typeof t.data?.bought === "string" && t.where === "table",
-  );
-  expect(
-    thing,
-    `a bought thing lies on the table at tick ${world.tick}`,
-  ).toBeDefined();
-  const named = { thing: thing!.id, since: world.tick + 1 };
-  const side: "L" | "R" = thing!.p[0] < 0 ? "R" : "L";
+  const { night, world, thing } = deliveredClippers();
+  const named = { thing: thing.id, since: world.tick + 1 };
+  const side: "L" | "R" = thing.p[0] < 0 ? "R" : "L";
   const step = (): number => {
     night.engine.step(1);
     (world.shop as { takeOff: unknown }).takeOff = { ...named };

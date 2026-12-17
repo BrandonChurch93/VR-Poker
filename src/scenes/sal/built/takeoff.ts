@@ -252,17 +252,20 @@ export const takeOffPlanAtAge = (
     };
   }
 
+  // The table claims the thing at touch, before it moves. Follow that exact pose
+  // from the first lift tick, including a tick at rest and sub-5 mm movements.
+  // A standalone clip without the table's stamp can still supply a moving prop.
+  const followTable =
+    liveThing && liveThing.where !== "away" &&
+    (liveThing.data?.takeSince === snap.since ||
+      Math.hypot(liveThing.p[0] - snap.restP[0], liveThing.p[1] - snap.restP[1], liveThing.p[2] - snap.restP[2]) > 0.005);
+
   // 3. Lift & carry backward to outside the table rail (60 <= age < 156).
   if (age < TAKE_OFF_TICKS.railOut) {
     let target: Vec3;
     let thingCenter: Vec3;
     let thingQuat: Quat = snap.restQ;
-    const tableMoved =
-      liveThing &&
-      liveThing.where !== "away" &&
-      Math.hypot(liveThing.p[0] - snap.restP[0], liveThing.p[1] - snap.restP[1], liveThing.p[2] - snap.restP[2]) > 0.005;
-
-    if (tableMoved && liveThing) {
+    if (followTable) {
       thingCenter = [liveThing.p[0], liveThing.p[1], liveThing.p[2]];
       thingQuat = liveThing.q;
       target = holdTargetFor(thingCenter, snap.kindName, side, liftM);
@@ -301,10 +304,6 @@ export const takeOffPlanAtAge = (
     let thingCenter: Vec3;
     let thingQuat: Quat = snap.restQ;
     let leanDeg: number;
-    const tableMoved =
-      liveThing &&
-      liveThing.where !== "away" &&
-      Math.hypot(liveThing.p[0] - snap.restP[0], liveThing.p[1] - snap.restP[1], liveThing.p[2] - snap.restP[2]) > 0.005;
 
     if (age < 176) {
       const u = smoothstep01((age - 156) / 20);
@@ -316,7 +315,7 @@ export const takeOffPlanAtAge = (
       target = lerp3(pDrop, pUnder, u);
     }
 
-    if (tableMoved && liveThing) {
+    if (followTable) {
       thingCenter = [liveThing.p[0], liveThing.p[1], liveThing.p[2]];
       thingQuat = liveThing.q;
       target = holdTargetFor(thingCenter, snap.kindName, side, liftM);
