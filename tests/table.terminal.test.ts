@@ -18,6 +18,7 @@ import { holdPointOf, pathEnd, startPath, stepPaths } from "../src/scenes/table/
 import { qLying } from "../src/scenes/table/kinds";
 import { bringStacks, makeMoney, moneyOf, nextPilePlace, worthOf } from "../src/scenes/table/money";
 import { oweOf } from "../src/scenes/table/owed";
+import { stepOwedBack } from "../src/scenes/table/owedback";
 import { heldChangeOf } from "../src/scenes/table/rollways";
 import { TERMINAL_DARK_MOST_TICKS, lampDown, stepTerminal } from "../src/scenes/table/terminal";
 import { makeThing } from "../src/scenes/table/things";
@@ -313,6 +314,50 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     const before = snap(a.w);
     for (let k = 1; k <= 520; k++) { stepPaths(a.w.things, 8912 + k); stepTerminal(a.w, 8912 + k); }
     expect(snap(a.w)).toBe(before);
+  });
+
+  it.each([[1, ["man", "man", "man"]], [3, ["air", "man", "man"]], [8, ["air", "air", "man"]], [46, ["table", "air", "air"]], [50, ["table", "table", "air"]]] as const)("a collected price given back, three stacks, %i ticks into its way back on the first dark tick (B9453; a MADE shape): said once; each lies on his pile where its way ends; 520 ticks on nothing differs and nothing is said again", (into, shape) => {
+    const T = 8900;
+    const mk = () => {
+      const { w } = made({ state: "none" });
+      const hold = holdPointOf(DEALER);
+      const price = [0, 1, 2].map((k) => makeThing(w.things, "stack", [hold[0], hold[1], hold[2]], { id: `stack.You.price.${k}`, owner: "house", where: "away", data: { spot: "gone", owedKind: "purchase", owedRow: 1, owedSpent: T - 300, owedTick: T - 200 + k } }));
+      // the game's count: the house keeps none of it (every dollar is a seat's), so all three are given back
+      w.game.view = Object.freeze({ nightOver: true, seats: { You: { dollars: 190 } }, totalDollars: 190, potDollars: 0 }) as never;
+      const step = (tick: number) => { stepOwedBack(w, tick, clock); stepTerminal(w, tick); stepPaths(w.things, tick); };
+      return { w, price, step };
+    };
+    // left to run with the lamp up: said once, where each comes to lie
+    const ran = mk();
+    lit(ran.w);
+    for (let tick = T; tick <= T + 300; tick++) ran.step(tick);
+    expect(ran.w.things.owedBack).toEqual({ tick: T, hand: DEALER, to: "You", things: ran.w.things.owedBack!.things, stacks: 3 });
+    expect(ran.w.things.terminal!.settled).toBeNull();
+    expect(ran.price.map((t) => [t.owner, t.where, t.data.path === true, t.data.spot])).toEqual(Array.from({ length: 3 }, () => ["You", "table", false, "pile"]));
+    // the same, the lamp down `into` ticks after it was said
+    const a = mk();
+    lit(a.w);
+    for (let tick = T; tick < T + into; tick++) a.step(tick);
+    const byWay = a.w.things.owedBack!.things.map((id) => a.price.find((t) => t.id === id)!);
+    expect(byWay.map((t) => t.where)).toEqual(shape);
+    expect(a.w.things.terminal!.settled).toBeNull();
+    const onWay = byWay.filter((t) => t.data.path === true).map((t) => t.id);
+    dark(a.w);
+    a.step(T + into);
+    const s = a.w.things.terminal!.settled!;
+    expect([s.tick, s.lit, s.rolls, s.change, s.rows]).toEqual([T + into, false, [], [], []]);
+    expect([...s.ways].sort()).toEqual([...onWay].sort());
+    expect(a.price.map((t) => [t.owner, t.where, t.data.path === true, t.heldBy, t.data.spot])).toEqual(Array.from({ length: 3 }, () => ["You", "table", false, null, "pile"]));
+    // the stamp is taken off the ones the settlement laid (one that had landed lit keeps its own, as on any tick)
+    expect(a.price.filter((t) => onWay.includes(t.id)).map((t) => STAMP(t).length)).toEqual(onWay.map(() => 0));
+    expect(a.price.map(mm)).toEqual(ran.price.map(mm));
+    expect(stacksOf(a.w, "You").filter((t) => t.where === "table").length).toBe(9);
+    const said = JSON.stringify([a.w.things.owedBack, a.w.things.terminal]);
+    const before = snap(a.w);
+    let differ = 0;
+    for (let k = 1; k <= 520; k++) { a.step(T + into + k); if (snap(a.w) !== before || JSON.stringify([a.w.things.owedBack, a.w.things.terminal]) !== said) differ++; }
+    expect(differ).toBe(0);
+    expect(a.w.things.owedBack!.tick).toBe(T);
   });
 
   it("a fine still owed to a man: his stacks are the man's, laid on the man's pile; a row with too few lying stacks keeps the rest and says how many", () => {
