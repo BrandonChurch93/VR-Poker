@@ -483,8 +483,10 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         // since the material names them (src/shop/roughthing.ts makeStillShape).
         expect(picturesOf(drawer.group)).toEqual(picturesWithAllBought(tier));
         expect(snap.textures.size).toBe(picturesWithAllBought(tier).length);
-        expect(PICTURES_WITH_ALL_BOUGHT.length).toBe(9);
-        expect(picturesWithAllBought("rough")).toEqual([...PICTURES_WITH_ALL_BOUGHT.slice(0, 3), "shop.rough-table", "shop.things.still.faces", "shop.things.still.labels", ...PICTURES_WITH_ALL_BOUGHT.slice(3)]);
+        // B9631, named in the list by B10194 (Dec 17, 2026): one more on every tier, the kept prints' 1 px blank
+        // (`shop.print.field.blank`, src/shop/printpicture3d.ts): 10 on the film tier, 13 on the rough.
+        expect(PICTURES_WITH_ALL_BOUGHT.length).toBe(10);
+        expect(picturesWithAllBought("rough")).toEqual([...PICTURES_WITH_ALL_BOUGHT.slice(0, 4), "shop.rough-table", "shop.things.still.faces", "shop.things.still.labels", ...PICTURES_WITH_ALL_BOUGHT.slice(4)]);
         expect([...snap.textures].map((t) => t.name).filter((n) => n.startsWith("shop.flare.")).sort()).toEqual(["shop.flare.smoke", "shop.flare.spot"]);
 
         // Teardown this cycle

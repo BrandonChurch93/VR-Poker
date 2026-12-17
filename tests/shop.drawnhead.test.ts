@@ -495,20 +495,63 @@ describe("the touch zone on Sal's head as drawn WHILE HE SERVES (the lead's B309
   // out on tick 56, so it comes to rest on tick 226 and rests SERVE_REST_TICKS ticks. That is where he holds the lean
   // nearly still: MEASURED 7:33 PM MT, on ticks 224 to 243 the drawn crown moves 3.2 mm a tick at the most (0 on 15
   // of the 20), where it moves 4 to 10 mm a tick on ticks 190 to 222 and 38.5 mm on tick 244.
+  //
+  // WHERE THE REST IS, Dec 17, 2026 (the lead's B10183 and B10194: "do not change timings to get a green ... use the
+  // actual delivered marker ... retain the deadline the kit actually sets"). The serve no longer begins on the tick
+  // after the press: Sal takes the price first and serves at the next gap in the game (kit/13-SHOP.md, lines 37 and
+  // 39). MEASURED on bd89d6ab, this night and buy: the order on tick 31, his reach from tick 547, his slide from tick
+  // 748, the bought row on tick 827; the hand of these rows, set out on tick 56 as before, rested on ticks 226 to 241
+  // with no serve in the world ("0 of 16 in the serve", all four rows red). The rows were always of the hold of the
+  // lean near the end of his slide: the serve stood on ticks 31 to 259 then (above), his reach is 149 ticks and his
+  // slide 79 (149 + 79 = 228 = 259 - 31), so his slide began on tick 180 and the rest, from tick 226, began 46 ticks
+  // into it. So the hand is placed from the slide and from nothing else: the night is played once with no hand led,
+  // to read the tick his slide begins; the hand sets out SLIDE_LEAD_TICKS before it (the old 180 less the old 56) and
+  // comes to rest 46 ticks into it. The night the rows read must begin its slide on that same tick, or the row says
+  // so. No bar is changed: 16 of 16 ticks of the rest in the serve, the skin 5 to 35 mm from the resting hand, the
+  // touch said once.
   const SERVE_REST_TICKS = 16;
-  const play = async (set: FileSet) => {
+  /** The hand's way to its rest: 70, 50 and 50 ticks. */
+  const LEAD_TICKS = [70, 50, 50];
+  /** The rest begins this many ticks into his slide: 226 less 180, as it stood when the rows were written. */
+  const REST_INTO_SLIDE = 46;
+  const SLIDE_LEAD_TICKS = LEAD_TICKS.reduce((a, b) => a + b, 0) - REST_INTO_SLIDE;
+  /** The tick of the night his slide begins on (world.shop.serve: phase "sliding", since), with no hand led; -1 where he never slides within the shop's own wait and a serve's length. */
+  const slideBegins = new Map<FileSet, number>();
+  const slideOf = async (set: FileSet): Promise<number> => {
+    const known = slideBegins.get(set);
+    if (known !== undefined) return known;
     const n = await nightWithSalDrawn(set, "shop.buy:clippers");
     n.night.engine.step(30);
     n.draw();
+    let at = -1;
+    for (let i = 0; i < 2_400 && at < 0; i++) {
+      n.skip(1);
+      const serve = n.world.shop.serve as { phase?: string; since?: number } | null;
+      if (serve !== null && serve.phase === "sliding" && typeof serve.since === "number") at = serve.since - n.night.startTick;
+    }
+    slideBegins.set(set, at);
+    return at;
+  };
+  const play = async (set: FileSet) => {
+    const slide = await slideOf(set);
+    expect(slide, `${set}: Sal's slide of the clippers begins within 2400 ticks of the buy`).toBeGreaterThan(30 + SLIDE_LEAD_TICKS);
+    /** The tick of the night the hand sets out on (it was 56). */
+    const OUT = slide - SLIDE_LEAD_TICKS;
+    const n = await nightWithSalDrawn(set, "shop.buy:clippers");
+    n.night.engine.step(30);
+    n.draw();
+    n.skip(OUT - 1 - 30 - 25);
     n.play(25);
+    expect(n.world.tick - n.night.startTick, `${set}: the hand sets out on tick ${OUT}`).toBe(OUT - 1);
     const ticks = n.leadByPath(
       [() => { const m = n.head().middle; return [m[0], m[1] + 0.5, m[2]]; }, () => n.head().off(n.head().places.crown, 0.02, 0.25), () => n.head().off(n.head().places.crown, 0.02)],
-      [70, 50, 50],
+      LEAD_TICKS,
       SERVE_REST_TICKS,
     );
     const said: { event: string; tick: number; mm: number }[] = [];
     const mms: number[] = [];
     const serving: boolean[] = [];
+    let slidFrom = -1;
     const acts: string[] = [];
     let heldBack = 0;
     for (let i = 0; i < ticks + 60; i++) {
@@ -518,21 +561,25 @@ describe("the touch zone on Sal's head as drawn WHILE HE SERVES (the lead's B309
       acts.push(got.acts[0]!);
       heldBack += got.heldBack;
       serving.push(n.world.shop.serve !== null);
+      const serve = n.world.shop.serve as { phase?: string; since?: number } | null;
+      if (slidFrom < 0 && serve !== null && serve.phase === "sliding" && typeof serve.since === "number") slidFrom = serve.since - n.night.startTick;
     }
+    // The night read is the night the hand was placed by: his slide began on the tick the hand was timed from.
+    expect(slidFrom, `${set}: with the hand led, his slide begins on the tick it began on with no hand led`).toBe(slide);
     const rest = mms.slice(170, 170 + SERVE_REST_TICKS);
     const restMm = { least: Math.min(...rest), most: Math.max(...rest) };
     const servedInRest = serving.slice(170, 170 + SERVE_REST_TICKS).filter(Boolean).length;
     const last = serving.lastIndexOf(true);
-    const told = `${set}, the serve under way ${last < 0 ? "on no tick of the lead" : `to tick ${last + 56} of the night`}, the hand at rest on ticks 226 to ${225 + SERVE_REST_TICKS} (${servedInRest} of ${SERVE_REST_TICKS} in the serve): while it rested the drawn skin stood ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm from it; the led wrist's largest step ${(n.mostStep() * 1000).toFixed(1)} mm a tick; held back by Sal (blockedBy.man) on ${heldBack} ticks; the shop said: ${said.map((x) => `${x.event} on tick ${x.tick}, the hand ${x.mm.toFixed(0)} mm from the drawn skin`).join("; ") || "nothing"}`;
+    const told = `${set}, the serve under way ${last < 0 ? "on no tick of the lead" : `to tick ${last + OUT} of the night`}, the hand at rest on ticks ${OUT + 170} to ${OUT + 169 + SERVE_REST_TICKS}, ${REST_INTO_SLIDE} ticks into his slide from tick ${slide} (${servedInRest} of ${SERVE_REST_TICKS} in the serve): while it rested the drawn skin stood ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm from it; the led wrist's largest step ${(n.mostStep() * 1000).toFixed(1)} mm a tick; held back by Sal (blockedBy.man) on ${heldBack} ticks; the shop said: ${said.map((x) => `${x.event} on tick ${x.tick}, the hand ${x.mm.toFixed(0)} mm from the drawn skin`).join("; ") || "nothing"}`;
     console.log(`MEASURED ${told}`);
     // To the tick the touch is said, and through the whole rest (each tick: the night's tick, the skin's mm from the hand, his action).
     const onSal = said.filter((x) => x.event.endsWith(".sal"));
-    const saidAt = onSal[0] ? onSal[0].tick - 56 : -1;
+    const saidAt = onSal[0] ? onSal[0].tick - OUT : -1;
     const before = saidAt >= 170 ? mms.slice(170, saidAt + 1) : rest;
     const toSaid = { least: Math.min(...before), most: Math.max(...before) };
     let jump = { mm: 0, tick: -1 };
-    for (let i = 171; i < 170 + SERVE_REST_TICKS; i++) if (Math.abs(mms[i]! - mms[i - 1]!) > jump.mm) jump = { mm: Math.abs(mms[i]! - mms[i - 1]!), tick: i + 56 };
-    console.log(`MEASURED ${set}, the serve: the touch said on tick ${saidAt + 56}; the skin from the resting hand to that tick ${toSaid.least.toFixed(0)} to ${toSaid.most.toFixed(0)} mm; its largest change in one tick of the rest ${jump.mm.toFixed(0)} mm on tick ${jump.tick}; the rest: ${mms.slice(170, 170 + SERVE_REST_TICKS).map((v, i) => `${170 + i + 56}:${v.toFixed(0)}:${acts[170 + i]}`).join(" ")}`);
+    for (let i = 171; i < 170 + SERVE_REST_TICKS; i++) if (Math.abs(mms[i]! - mms[i - 1]!) > jump.mm) jump = { mm: Math.abs(mms[i]! - mms[i - 1]!), tick: i + OUT };
+    console.log(`MEASURED ${set}, the serve: the touch said on tick ${saidAt + OUT}; the skin from the resting hand to that tick ${toSaid.least.toFixed(0)} to ${toSaid.most.toFixed(0)} mm; its largest change in one tick of the rest ${jump.mm.toFixed(0)} mm on tick ${jump.tick}; the rest: ${mms.slice(170, 170 + SERVE_REST_TICKS).map((v, i) => `${170 + i + OUT}:${v.toFixed(0)}:${acts[170 + i]}`).join(" ")}`);
     return { said, onSal, told, restMm, toSaid, servedInRest };
   };
   // RED, both tiers, Dec 7, 2026, 7:34 PM MT, on the shop's b7bb779a (the zones aimed at world.men.Sal.head): the

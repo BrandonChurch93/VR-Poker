@@ -172,8 +172,14 @@ export const picturesOf = (root: Drawn): string[] => {
  * the eighteen and two of them wore a label (the extinguisher, the tonic). It now draws all eighteen, and four
  * more pictures come with the seven second copies, each named here: the beer's label, the whiskey bottle's
  * label, and the pips of the two dice (each die is a thing of its own and has its own).
+ *
+ * One more since B9631 (commit 1e6cd93da4; named here by the lead's B10194, Dec 17, 2026): the kept prints' fields
+ * are one instanced shape (src/shop/printpicture3d.ts), and its material's `map` is a 1 px picture of the scene's
+ * own, `shop.print.field.blank`, on every tier, with or without a print bought. It is made once a build and let go
+ * once by the scene's teardown: tests/shop.disposal.test.ts reads that by name, through repaints and rebuilds
+ * (SEEN RED with its `dispose()` taken out), and that row was read before this name was put in the list.
  */
-export const PICTURES_WITH_ALL_BOUGHT: readonly string[] = ["shop.flare.smoke", "shop.flare.spot", "shop.house-card.lit", "thing.beer", "thing.dice", "thing.dice", "thing.extinguisher", "thing.tonic", "thing.whiskey_bottle"];
+export const PICTURES_WITH_ALL_BOUGHT: readonly string[] = ["shop.flare.smoke", "shop.flare.spot", "shop.house-card.lit", "shop.print.field.blank", "thing.beer", "thing.dice", "thing.dice", "thing.extinguisher", "thing.tonic", "thing.whiskey_bottle"];
 
 /**
  * The same by tier (the lead's B605 and B656, Dec 5): on the rough tier a bought thing is one shape with one

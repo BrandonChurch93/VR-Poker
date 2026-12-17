@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import * as THREE from "three";
+import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "../src/core/world";
 import { restPose } from "../src/hands/poses";
@@ -158,6 +159,7 @@ describe("Pass 23 — 360-degree VR frustum-culling bounding-sphere safety", () 
       const worldSphere = new THREE.Sphere();
       const worldBox = new THREE.Box3();
       const corner = new THREE.Vector3();
+      let emptyFields = 0;
 
       for (const mesh of meshes) {
         const geo = mesh.geometry;
@@ -207,12 +209,25 @@ describe("Pass 23 — 360-degree VR frustum-culling bounding-sphere safety", () 
         worldSphere.copy(bs).applyMatrix4(mesh.matrixWorld);
         expect(Number.isFinite(worldSphere.radius)).toBe(true);
         expect(worldSphere.radius).toBeGreaterThan(0);
+        // The prints' one field (src/shop/printpicture3d.ts, `shop.print.field.all`) is one instanced mesh for every
+        // kept print: with no print laid its count is 0 and it is hidden, so it has nothing in the world to box (the
+        // lead's B10194, Dec 17: "trace instanced field at count zero"). It is the only mesh let off the box here, by
+        // its name, its count and its being hidden; what it is once it carries a print is the row at the foot of
+        // this file. three.js keeps the first box it makes for an instanced mesh, so none is asked of it here.
+        const many = mesh as THREE.InstancedMesh;
+        if (many.isInstancedMesh === true && many.count === 0) {
+          expect(`${mesh.parent?.name}/${mesh.name}`, `${label}: the only mesh with nothing to draw`).toBe("shop.print.pictures/shop.print.field.all");
+          expect(mesh.visible, `${label} at count zero is hidden`).toBe(false);
+          emptyFields += 1;
+          continue;
+        }
         worldBox.setFromObject(mesh);
-        expect(worldBox.isEmpty()).toBe(false);
+        expect(worldBox.isEmpty(), `${label} (${mesh.name || "no name"}; instanced ${many.isInstancedMesh === true}, count ${many.count}, visible ${mesh.visible}) has a box in the world`).toBe(false);
         // Check world box center is strictly inside worldSphere
         worldBox.getCenter(corner);
         expect(corner.distanceTo(worldSphere.center)).toBeLessThanOrEqual(worldSphere.radius + 1e-4);
       }
+      expect(emptyFields, `${tier}: one field for the prints, and no other mesh with nothing to draw`).toBe(1);
 
       drawer.dispose();
     });
@@ -703,6 +718,178 @@ describe("Pass 23 — WebXR & Desktop pointer/raycast edge-case resilience", () 
       expect(state.hoveredItemId).toBe(tile.id);
 
       rebuilt.dispose();
+    });
+  }
+});
+
+// THE PRINTS' FIELD ONCE IT CARRIES A PRINT (the lead's B10194, Dec 17, 2026: "which mesh on 211? trace instanced field
+// at count zero; prove its actual box once carrying prints ... hold counts to exact ownership"). The mesh the row
+// above met with no box is `shop.print.field.all`: one instanced mesh for every kept print's picture, made with a
+// count of 0 and hidden (src/shop/printpicture3d.ts). Here it is carried through a real night: the camera bought on
+// tick 30, served by Sal, the shutter pressed once it lies. The lens's draw wants a renderer, and the unit project
+// has none, so the renderer is the stand-in tests/shop.lensview.test.ts uses (it counts its draws and draws nothing):
+// what is read here is the field's count, its places, its box and its sphere, none of which is a picture's px.
+const SNAP = `shop.use:${JSON.stringify({ item: "camera", kind: "snap", centerMan: null })}`;
+let snapAt = -1;
+/** The first whole second 60 ticks or more after the bought camera lies at rest, in ticks from the night's start (as tests/shop.printpicture.rows.ts `firstUseTick`). */
+const firstSnapTick = (): number => {
+  if (snapAt >= 0) return snapAt;
+  const hz = config.clock.tickHz;
+  const night = startNight({ preset: "night.later", seed: config.seed, script: [{ tick: 30, presses: ["shop.buy:camera"] }] });
+  const w = night.engine.world;
+  const lies = (): boolean => w.things.list.some((t) => t && t.kind === "camera" && t.owner === "You" && t.where !== "away" && t.where !== "air" && t.asleep === true);
+  while (w.tick - night.startTick < 2_400 && !lies()) night.engine.step(1);
+  if (!lies()) throw new Error("the camera: not at rest in the room within 2400 ticks of the night's start");
+  snapAt = Math.ceil((w.tick - night.startTick + 60) / hz) * hz;
+  return snapAt;
+};
+
+describe("the prints' field (shop.print.field.all): nothing to box at count zero, its own box and sphere once it carries a print", () => {
+  for (const tier of TIERS) {
+    it(`[${tier}] one field; count 0 and hidden before the snap; count 1 with the print's place inside its box and sphere after; never culled where the print is in a VR eye's view; let go once`, () => {
+      const T = firstSnapTick();
+      const night = startNight({ preset: "night.later", seed: config.seed, script: [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: T, presses: [SNAP] }] });
+      const w = night.engine.world;
+      const stage = makeStage(tier);
+      const scene = stage.scene as unknown as THREE.Scene;
+      const drawer = buildShopScene(stage, makeCtx(), { createCanvas: () => null });
+      const state = createHouseCardState(config);
+      const fields: THREE.InstancedMesh[] = [];
+      drawer.group.traverse((o) => {
+        if ((o as THREE.InstancedMesh).isInstancedMesh === true) fields.push(o as THREE.InstancedMesh);
+      });
+      expect(fields.map((f) => `${f.parent?.name}/${f.name}`), "the shop's instanced meshes").toEqual(["shop.print.pictures/shop.print.field.all"]);
+      const field = fields[0]!;
+      const let_go = { mesh: 0, shape: 0, material: 0 };
+      field.addEventListener("dispose", () => void (let_go.mesh += 1));
+      field.geometry.addEventListener("dispose", () => void (let_go.shape += 1));
+      (field.material as THREE.Material).addEventListener("dispose", () => void (let_go.material += 1));
+
+      let draws = 0;
+      const renderer = {
+        info: { autoReset: true, render: { calls: 0, triangles: 0, points: 0, lines: 0, frame: 0 } },
+        xr: { enabled: false },
+        shadowMap: { autoUpdate: true },
+        autoClear: true,
+        getRenderTarget: () => null, getActiveCubeFace: () => 0, getActiveMipmapLevel: () => 0,
+        setRenderTarget: () => undefined, clear: () => undefined,
+        render: () => void (draws += 1),
+      };
+      const eye = new THREE.PerspectiveCamera(60, 16 / 9, 0.05, 20);
+      const frame = (rel: number): void => {
+        drawer.draw(w, makeFrame(rel), state, 200);
+        scene.updateMatrixWorld(true);
+        (scene.onAfterRender as unknown as (...a: unknown[]) => void)(renderer, scene, eye);
+      };
+      const rel = (): number => w.tick - night.startTick;
+      const prints = () => w.things.list.filter((t) => t.kind === "print" && t.where !== "away");
+
+      // Before the snap: no row, no print, nothing laid.
+      while (rel() < T - 1) night.engine.step(1);
+      frame(rel());
+      expect(w.shop.prints.length, "before the snap: the world's print rows").toBe(0);
+      expect([field.count, field.visible], "before the snap: the field's count and whether it is shown").toEqual([0, false]);
+      // Why line 211 above cannot be asked of it: at count zero three.js boxes nothing.
+      expect(new THREE.Box3().setFromObject(field).isEmpty(), "before the snap: three.js's box of the field is empty").toBe(true);
+
+      // The snap, and on till its print lies at rest: the field is read on every tick.
+      const counts: string[] = [];
+      let laidOn = -1;
+      while (rel() < T + 240) {
+        night.engine.step(1);
+        frame(rel());
+        const now = `${field.count}${field.visible ? " shown" : " hidden"}`;
+        if (counts[counts.length - 1] !== now) counts.push(now);
+        if (laidOn < 0 && field.count > 0) laidOn = rel();
+        if (laidOn >= 0 && prints().length === 1 && prints()[0]!.asleep && prints()[0]!.where !== "air") break;
+      }
+      const told = `the snap on tick ${T}, the field first laid on tick ${laidOn}, read to tick ${rel()}; counts ${counts.join(" -> ")}; the lens's draws ${draws}; rows ${w.shop.prints.length}; prints ${prints().map((t) => `${t.where} ${t.p.map((v) => v.toFixed(3)).join(" ")}`).join("; ")}`;
+      console.log(`FIELD ${tier}: ${told}`);
+      expect(w.shop.prints.length, `one row for the one snap (${told})`).toBe(1);
+      expect(prints().length, `one print in the room (${told})`).toBe(1);
+      expect(draws, `the lens drew once (${told})`).toBe(1);
+      // Exact ownership: one kept print, one place in the field; never two, and none once laid goes back to none.
+      expect(counts, `the field's counts, in order (${told})`).toEqual(["0 hidden", "1 shown"]);
+      expect(laidOn, `laid after the snap's tick (${told})`).toBeGreaterThan(T);
+      const print = prints()[0]!;
+      expect(print.asleep && print.where !== "air", `the print lies at rest (${told})`).toBe(true);
+
+      // Its box: three.js keeps the empty one it made at count zero until it is made again.
+      expect(new THREE.Box3().setFromObject(field).isEmpty(), "with a print laid: the box three.js kept from count zero is still the empty one").toBe(true);
+      field.computeBoundingBox();
+      const box = new THREE.Box3().setFromObject(field);
+      expect(box.isEmpty(), `with a print laid and its box made again: a box in the world (${told})`).toBe(false);
+      for (const c of [...box.min.toArray(), ...box.max.toArray()]) expect(Number.isFinite(c), "the box is finite").toBe(true);
+      const at = new THREE.Vector3(print.p[0], print.p[1], print.p[2]);
+      // The field lies on the print's face, a sheet with no height of its own: the print's middle is under it, inside its sides.
+      const lift = box.min.y - at.y;
+      console.log(`FIELD ${tier}: the box ${box.min.toArray().map((v) => v.toFixed(4)).join(" ")} to ${box.max.toArray().map((v) => v.toFixed(4)).join(" ")}; the print's middle ${at.toArray().map((v) => v.toFixed(4)).join(" ")}; the field ${(lift * 1000).toFixed(2)} mm over it`);
+      expect(at.x > box.min.x && at.x < box.max.x && at.z > box.min.z && at.z < box.max.z, `the print's middle ${at.toArray().map((v) => v.toFixed(3)).join(" ")} is inside the sides of the field's box ${box.min.toArray().map((v) => v.toFixed(3)).join(" ")} to ${box.max.toArray().map((v) => v.toFixed(3)).join(" ")}`).toBe(true);
+      expect(lift, "the field is over the print's middle, m").toBeGreaterThan(0);
+      expect(lift, "the field is on the print, not above it: within 3 mm of its middle, m").toBeLessThan(0.003);
+      const size = box.getSize(new THREE.Vector3());
+      // One print's field is of the print's own size: no side of the box is longer than the shape's own sphere across, and a little.
+      const across = 2 * field.geometry.boundingSphere!.radius;
+      expect(Math.max(size.x, size.y, size.z), `the box of one print is one print's (sides ${size.toArray().map((v) => v.toFixed(4)).join(" ")} m; the shape's sphere ${across.toFixed(4)} m across)`).toBeLessThanOrEqual(across + 1e-6);
+
+      // Its sphere: the drawer's own, written each frame; every corner of every laid place is inside it and inside the box.
+      const ball = field.boundingSphere!.clone().applyMatrix4(field.matrixWorld);
+      expect(Number.isFinite(ball.radius) && ball.radius > 0, `the field's sphere, radius ${ball.radius}`).toBe(true);
+      const place = new THREE.Matrix4();
+      const corner = new THREE.Vector3();
+      const pos = field.geometry.attributes.position!;
+      let outside = 0, read = 0;
+      const wide = box.clone().expandByScalar(1e-5);
+      for (let i = 0; i < field.count; i++) {
+        field.getMatrixAt(i, place);
+        place.premultiply(field.matrixWorld);
+        for (let k = 0; k < pos.count; k++) {
+          corner.fromBufferAttribute(pos, k).applyMatrix4(place);
+          read += 1;
+          if (!wide.containsPoint(corner) || corner.distanceTo(ball.center) > ball.radius + 1e-5) outside += 1;
+        }
+      }
+      expect(read, "corners read").toBe(pos.count);
+      expect(outside, `corners of the laid field outside its box or its sphere, of ${read}`).toBe(0);
+
+      // A VR eye at the player's seat, 72 headings: wherever the print's place is in view the field is not culled.
+      const vrCam = new THREE.PerspectiveCamera(90, 1.0, 0.05, 20);
+      vrCam.position.set(0, config.seat.eyeHeightM, SEATS.You.at[1]);
+      vrCam.rotation.order = "YXZ";
+      const projScreen = new THREE.Matrix4();
+      const frustum = new THREE.Frustum();
+      const ndc = new THREE.Vector3();
+      let inView = 0, culled = 0, culledAway = 0, unlaidCulled = 0;
+      // The control: the sphere the field holds with no place laid (the drawer's own, as it is made: no middle, radius -1).
+      const unlaid = new THREE.Sphere();
+      for (let yi = 0; yi < 24; yi++) {
+        for (const pitchDeg of [-35, 0, 25]) {
+          vrCam.rotation.set(THREE.MathUtils.degToRad(pitchDeg), THREE.MathUtils.degToRad(yi * 15), 0);
+          vrCam.updateMatrixWorld(true);
+          vrCam.updateProjectionMatrix();
+          projScreen.multiplyMatrices(vrCam.projectionMatrix, vrCam.matrixWorldInverse);
+          frustum.setFromProjectionMatrix(projScreen);
+          const seen = isPointInsideClipVolume(at, projScreen, ndc);
+          const drawn = frustum.intersectsObject(field);
+          if (seen) inView += 1;
+          if (seen && !drawn) culled += 1;
+          if (!seen && !drawn) culledAway += 1;
+          if (seen && !frustum.intersectsSphere(unlaid)) unlaidCulled += 1;
+        }
+      }
+      console.log(`FIELD ${tier}: of 72 headings the print's place is in view on ${inView}, culled there on ${culled}; culled on ${culledAway} of the headings that do not see it; the sphere of no places would be culled on ${unlaidCulled} of the ${inView}`);
+      expect(inView, "headings that see the print's place").toBeGreaterThan(0);
+      expect(culled, "headings that see the print's place and cull its field").toBe(0);
+      expect(unlaidCulled, "the control: headings that see the print's place and would cull a field left with the sphere of no places").toBeGreaterThan(0);
+      // The sphere is the print's own, not the room's: looking away it is culled.
+      expect(culledAway, "headings that look away from the print and cull its field").toBeGreaterThan(0);
+
+      // Let go once, with the drawer; a second teardown lets nothing go again.
+      drawer.dispose();
+      expect(let_go, "teardown: what of the field was let go").toEqual({ mesh: 1, shape: 1, material: 1 });
+      expect(field.parent?.parent ?? null, "teardown: the field is out of the scene").toBeNull();
+      drawer.dispose();
+      expect(let_go, "a second teardown: nothing let go twice").toEqual({ mesh: 1, shape: 1, material: 1 });
     });
   }
 });

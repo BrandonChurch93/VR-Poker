@@ -295,6 +295,78 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
     expect(drawer.activePropsGroup.children.length).toBe(0);
   });
 
+  // THE PRINTS' 1 PX BLANK IS THE SCENE'S OWN, LET GO ONCE (the lead's B10194, Dec 17, 2026: "check the owned blank
+  // field is disposed exactly once, including restart or canvas repaints, before changing the list"). The kept
+  // prints' fields are one instanced shape since B9631 (src/shop/printpicture3d.ts): its material's `map`, and every
+  // place of its run of samplers with no whole picture, is one 1 px picture, `shop.print.field.blank`. This row is of
+  // that one picture alone, by name: one a build; the same one after repaints of the house card and after things
+  // come and go; let go by the scene's own teardown, once, not again by a second teardown or a draw after it; and
+  // one each, each let go once, across rebuilds of the tier and the system's own end.
+  // SEEN RED Dec 17, 2026 on Q0 bd89d6ab with `blank.dispose()` taken out of printpicture3d.ts for the run:
+  // "teardown: the blank's dispose count: expected 0 to be 1"; the source put back and compared after.
+  it("the prints' 1 px blank (shop.print.field.blank): one a build, the same through repaints and things coming and going, let go exactly once at teardown and at each rebuild (B10194)", async () => {
+    const blanksOf = (root: THREE.Object3D): THREE.Texture[] => [...collectResources(root).textures].filter((t) => t.name === "shop.print.field.blank");
+    const let_go = (t: THREE.Texture): number => tracker.texCounts.get(t) ?? 0;
+    const all = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 10 + i }));
+
+    // One scene: draws, repaints of the card, things going and coming, the teardown.
+    const stage = makeStage("film");
+    const drawer = buildShopScene(stage, makeCtx(), { createCanvas: (w, h) => makeMockCanvas(w, h) });
+    const engine = createShopEngine({ config });
+    const world = makeWorldWithHouseCard();
+    world.shop.bought = [...all];
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    const first = blanksOf(drawer.group);
+    expect(first.length, "blanks in the scene after its first draw").toBe(1);
+    const blank = first[0]!;
+    const paintsBefore = drawer.canvasRedrawCount;
+    for (const dollars of [engine.availableDollars + 10, engine.availableDollars + 20, engine.availableDollars]) drawer.draw(world, makeFrame(), engine.menu, dollars);
+    world.shop.bought = all.slice(0, 9);
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    world.shop.bought = [];
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    expect(blanksOf(drawer.group), "the blank with nothing bought: the same one").toEqual([blank]);
+    world.shop.bought = [...all];
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    // The repaints were real ones, or this says nothing of them.
+    expect(drawer.canvasRedrawCount - paintsBefore, "repaints of the house card in these draws").toBeGreaterThanOrEqual(3);
+    expect(blanksOf(drawer.group), "the blank after the repaints and the things' going and coming: the same one").toEqual([blank]);
+    expect(let_go(blank), "the blank's dispose count before the teardown").toBe(0);
+    drawer.dispose();
+    expect(let_go(blank), "teardown: the blank's dispose count").toBe(1);
+    drawer.dispose();
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    expect(let_go(blank), "a second teardown and a draw after it: the blank's dispose count").toBe(1);
+    expect(blanksOf(drawer.group), "blanks in the scene after its teardown").toEqual([]);
+
+    // A restart: the system builds again, tier after tier, and ends.
+    const sys = shopSystem({ config });
+    const ctx = makeCtx();
+    const again = makeWorldWithHouseCard();
+    sys.init(again, ctx);
+    again.shop.bought = [...all];
+    const tiers: Stage["tier"][] = ["rough", "film", "rough", "film"];
+    const stage2 = makeStage("rough");
+    const seen: THREE.Texture[] = [];
+    for (let i = 0; i < tiers.length; i++) {
+      (stage2 as { tier: Stage["tier"] }).tier = tiers[i];
+      await sys.build!(stage2, ctx);
+      tableStandIn(again);
+      sys.draw!(again, makeFrame());
+      sys.draw!(again, makeFrame());
+      const now = blanksOf(stage2.root.children.filter((c) => c.name === "shop.scene")[0]!);
+      expect(now.length, `blanks in build ${i} (${tiers[i]})`).toBe(1);
+      expect(seen, `build ${i} (${tiers[i]}): a blank of its own, not an earlier build's`).not.toContain(now[0]);
+      seen.forEach((t, k) => expect(let_go(t), `build ${k}'s blank after build ${i}: dispose count`).toBe(1));
+      expect(let_go(now[0]!), `build ${i}'s blank while it stands: dispose count`).toBe(0);
+      seen.push(now[0]!);
+    }
+    sys.dispose();
+    sys.dispose();
+    seen.forEach((t, k) => expect(let_go(t), `build ${k}'s blank after the system's end: dispose count`).toBe(1));
+    expect(let_go(blank), "the first scene's blank, at the end: dispose count").toBe(1);
+  });
+
   it("releases 100% of removed prop GPU resources on prop toggle, removal, and re-mount", () => {
     const stage = makeStage("film");
     const drawer = buildShopScene(stage, makeCtx(), {
