@@ -6,9 +6,14 @@ import type { World } from "../src/core/world";
 import { gestureAt } from "../src/scenes/men/gesture";
 import { linePoseAt } from "../src/scenes/men/lineplay";
 import { BAR_MM, seatThree } from "../src/scenes/men/nightwrists.tool";
+import { SHOP_GAGS } from "../src/shop/gags";
 import { readTheList } from "../src/sound/testing/listread";
 
 const k = clockNumbers().tickHz / clockNumbers().puppetStepHz;
+// The tick every row was written against, and the ticks that left after
+// 1932, the tick this file then gave for the start of the tonic growth.
+const WRITTEN = 2100, AFTER_GROWTH = WRITTEN - 1932;
+const TONIC_GROWTH: ReadonlySet<string> = new Set(["use.tonic.grow.donnie", "use.tonic.grow.vince"]);
 // Trigger the shop, not the script. A pose on its own cannot prove that a
 // purchase, third hit, short line or delayed reaction actually reaches it.
 const routes = [
@@ -75,13 +80,38 @@ for (const tier of ["rough", "film"] as const) {
         let started = -1, spoke = -1, contact = 0, maxError = 0, worst = 0, when = 0, finished = false;
         let prev: Vector3[] | undefined, seek: { w: World; p: Vector3[] } | undefined;
         // Both the response and any words must still arrive by tick 2100.
-        // Tonic growth starts at 1932 and has up to 56 puppet steps of
-        // motion. Follow that same act all the way back to a free hand.
-        const deadline = 2100;
-        for (let t = 0; t < deadline + 56 * k + 1; ++t) {
-          if (t >= deadline && (started < 0 || finished || (!silent && spoke < 0))) break;
+        // An act has up to 56 puppet steps of motion. Follow that same act
+        // all the way back to a free hand.
+        // The two tonic growth rows (G5.11, G5.12) alone are judged from
+        // their own growth (B10300). 2100 was written for them when this file
+        // gave 1932 for the growth. The shop has since come to serve a thing
+        // only after its price is taken, so the growth is done later. They
+        // keep the same 168 ticks, counted from the tick their own growth is
+        // done (printed with the row). The wait for the growth ends with the
+        // gag's own take (src/shop/gags.ts). A tonic never served, a growth
+        // never done, a response or words before the growth or with no
+        // growth, and no response or no words in the 168 ticks each fail by
+        // name below.
+        const keyed = TONIC_GROWTH.has(gag);
+        const cap = keyed ? Math.round(SHOP_GAGS[gag]!.seconds * clockNumbers().tickHz) : 0;
+        let deadline = keyed ? -1 : WRITTEN;
+        const servings: number[] = [], growths: number[] = [], strays: string[] = [];
+        for (let t = 0; deadline < 0 ? t < cap : t < deadline + 56 * k + 1; ++t) {
+          if (deadline >= 0 && t >= deadline && (started < 0 || finished || (!silent && spoke < 0))) break;
           e.step(1);
           for (const h of w.game.happenings) if (h.kind === "thing_done" && h.name === gag && h.man === man) stamp = h.happenedTick!;
+          if (keyed) {
+            // world.game.happenings holds this tick's happenings only, so each is read here once.
+            for (const h of w.game.happenings) if (h.kind === "thing_done") {
+              const on = h.happenedTick!;
+              if (h.name === "buy.tonic") servings.push(on);
+              if (h.name === gag && h.man === man) growths.push(on);
+              if (h.name === gag && h.man !== man) strays.push(h.man + " on " + on);
+            }
+            // The first growth is the one the row is judged from. A second of the same name is its own error.
+            stamp = growths[0] ?? -1;
+            if (stamp >= 0 && deadline < 0) deadline = stamp + AFTER_GROWTH;
+          }
           const said = w.talk.started.find(l => l.lineId === id);
           if (said) spoke = said.startTick;
           if (finished && (silent || spoke >= 0)) break;
@@ -148,6 +178,26 @@ for (const tier of ["rough", "film"] as const) {
         const log = [id, started, spoke, contact, "miss mm", (maxError * 1000).toFixed(3),
           "wrist mm", (worst * 1000).toFixed(3), "at", when].join(" ");
         console.log("MEASURED", tier, log);
+        if (keyed) {
+          const served = servings[0] ?? -1;
+          console.log("MEASURED", tier, id, "tonic served", served, "growth done", stamp, "deadline", deadline, "wait cap", cap, "stopped", w.tick);
+          const row = id + " (" + gag + ")";
+          if (servings.length > 1) errors.push(row + " the tonic was served " + servings.length + " times (" + servings.join(", ") + ")");
+          if (growths.length > 1) errors.push(row + " the growth was done " + growths.length + " times (" + growths.join(", ") + ")");
+          if (strays.length) errors.push(row + " a growth of this name was done on another man (" + strays.join(", ") + ")");
+          if (stamp < 0) {
+            errors.push(row + (served < 0 ? " the tonic was never served" : " the tonic was served on " + served + " and the growth was never done") +
+              " in the gag's take of " + cap + " ticks");
+            if (started >= 0) errors.push(row + " a response began on " + started + " with no growth done");
+            if (spoke >= 0) errors.push(row + " words began on " + spoke + " with no growth done");
+          } else {
+            if (served < 0 || served >= stamp) errors.push(row + " the growth was done on " + stamp + (served < 0 ? " with no tonic served" : ", not after the tonic was served on " + served));
+            if (started >= 0 && started <= stamp) errors.push(row + " the response began on " + started + ", not after the growth on " + stamp);
+            if (spoke >= 0 && spoke < stamp) errors.push(row + " words began on " + spoke + ", before the growth on " + stamp);
+            if (started < 0) errors.push(row + " no response by " + deadline + ", " + AFTER_GROWTH + " ticks after the growth on " + stamp);
+            if (spoke < 0) errors.push(row + " no words by " + deadline + ", " + AFTER_GROWTH + " ticks after the growth on " + stamp);
+          }
+        }
         if (started < 0 || (silent ? spoke >= 0 : spoke < 0) || !finished || contact < 6 * k || maxError >= 0.012 || worst * 1000 > BAR_MM) errors.push(log);
         if (batch === touches && (stamp < 0 || stamp >= started || s.replies?.seen[id] !== stamp))
           errors.push(id + " no earlier touch at " + stamp);
