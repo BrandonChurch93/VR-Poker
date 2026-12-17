@@ -16,7 +16,7 @@
 //   Until tidied between hands, brokendraw.ts draws the pieces, even for purchases.
 import type { ClockNumbers } from "../../core/tick";
 import type { Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
-import { qTurn, qUnit } from "./kinds";
+import { kindOf, qTurn, qUnit } from "./kinds";
 import { wetRadiusOf, wetSpotsOf } from "./pour";
 import { comeBack, isMans } from "./queries";
 
@@ -58,7 +58,8 @@ const unseen = (things: ThingsSlice, t: Thing, head: Pose | undefined): boolean 
   const [a, b, c] = qTurn(qUnit(head.q), [0, 0, 1]);
   const behind = (x: number, y: number, z: number, r: number) =>
     a * (x - head.p[0]) + b * (y - head.p[1]) + c * (z - head.p[2]) > r + 0.06;
-  if (!behind(t.p[0], t.p[1], t.p[2], 0.24)) return false;
+  const ground = t.p[1] - kindOf(t.kind).size[t.data.tip === true ? 0 : 1] / 2;
+  if (!behind(t.p[0], ground, t.p[2], 0.24)) return false;
   // Setting the vessel away also removes any earlier pours it recorded, possibly across the room.
   let clear = true;
   if (typeof t.data.wet0L === "number") wetSpotsOf(things, (x, y, z, l, _tick, _on, from) => {

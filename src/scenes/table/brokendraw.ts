@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { Quat, Thing, Vec3 } from "../../core/world";
+import { kindOf } from "./kinds";
 
 export type BrokenVesselKind = "glass" | "whiskey_bottle" | "beer_bottle";
 
@@ -181,7 +182,6 @@ export const makeBrokenDraw = (
     };
     const base = part("broken.base");
     const spill = part("broken.spill");
-    spill.position.y = 0.0012;
     const shards = Array.from({ length: MAX_SHARDS }, (_, s) => part(`broken.shard.${s}`));
     const slot = { root, base, spill, shards };
     pool.push(slot);
@@ -275,6 +275,9 @@ export const makeBrokenDraw = (
     slot.root.visible = true;
     slot.root.position.set(pos[0], pos[1], pos[2]);
     slot.root.updateMatrix();
+    // The solver carries the vessel centre. Keep that anchor for restore/diagnostics,
+    // but seat the fragments at its underside (including a bottle on its side).
+    const ground = -kindOf(kind).size[thing.data.tip === true ? 0 : 1] / 2;
 
     // The initial room is not a gameplay limit. Keep any overflow page
     // for subsequent frames, just as we keep the original cluster poses.
@@ -287,12 +290,13 @@ export const makeBrokenDraw = (
     }
     slot.base.scale.set(spec.baseRadius, spec.baseHeight, spec.baseRadius);
     slot.base.rotation.set(0.18 * (rng() - 0.5), rng() * Math.PI * 2, 0.22 * (rng() - 0.5));
-    slot.base.position.set((rng() - 0.5) * 0.015, 0, (rng() - 0.5) * 0.015);
+    slot.base.position.set((rng() - 0.5) * 0.015, ground, (rng() - 0.5) * 0.015);
     write(batch.base, slot.root, slot.base, thing.id);
 
     // Consume the same three random values even when dry: the shards must
     // not change their flight. Old takes predate the impact-level field.
     const level = thing.data.brokeFill;
+    slot.spill.position.y = ground + 0.0002; // wet felt, below a card lying on it
     slot.spill.visible = level === undefined || (typeof level === "number" && Number.isFinite(level) && level > 0);
     slot.spill.scale.set(spillScale * (0.9 + 0.2 * rng()), 1, spillScale * (0.9 + 0.2 * rng()));
     slot.spill.rotation.y = rng() * Math.PI * 2;
@@ -308,9 +312,9 @@ export const makeBrokenDraw = (
       const angle = (s / spec.shardCount) * Math.PI * 2 + (rng() - 0.5) * 0.45;
       const dist = (0.25 + 0.75 * rng()) * spec.spreadRadius * spread;
       const lift = (1 - settle) * (0.012 + 0.025 * rng());
-      shard.position.set(Math.cos(angle) * dist, 0.0025 + lift, Math.sin(angle) * dist);
       shard.rotation.set((rng() - 0.5) * 0.35 * (1 - settle), rng() * Math.PI * 2, (rng() - 0.5) * 0.35 * (1 - settle));
       const sc = 0.65 + 0.9 * rng();
+      shard.position.set(Math.cos(angle) * dist, ground + 0.0011 * sc + lift, Math.sin(angle) * dist);
       shard.scale.set(sc, sc, sc * (0.75 + 0.5 * rng()));
       write(batch.shards, slot.root, shard, thing.id);
     }

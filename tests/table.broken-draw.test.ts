@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import type { Thing, Vec3 } from "../src/core/world";
+import { halfOf } from "../src/scenes/table/things";
 import {
   BROKEN_SETTLE_TICKS,
   hashBrokenSeed,
@@ -44,6 +45,43 @@ const makeVessel = (
 };
 
 describe("broken glass, whiskey, and beer smash draw (B8141 / B8163)", () => {
+  it("seats wet and dry fragments on their support, with the wet layer below a flat house card (B10259)", () => {
+    const draw = makeBrokenDraw();
+    const mesh = (part: string) => draw.group.getObjectByName(`broken.${v.kind}.${part}`) as THREE.InstancedMesh;
+    const v = makeVessel("glass.You", "glass", { broken: true, where: "shards" });
+    const m = new THREE.Matrix4();
+    try {
+      for (const kind of ["glass", "whiskey_bottle", "beer_bottle"]) for (const tip of [false, true]) {
+        v.kind = kind;
+        v.data.tip = tip;
+        v.p = [0.04, 0.74 + halfOf(v), 0.391];
+        for (const fill of [0.5, 0]) {
+          v.data.brokeFill = fill;
+          draw.begin();
+          draw.put(v, v.p, v.q, 150);
+          draw.end();
+          expect(mesh("spill").count).toBe(fill ? 1 : 0);
+          if (fill) {
+            mesh("spill").getMatrixAt(0, m);
+            expect(m.elements[13]).toBeGreaterThan(0.74);
+            expect(m.elements[13]).toBeLessThan(0.7413);
+          }
+          mesh("base").getMatrixAt(0, m);
+          expect(m.elements[13]).toBeCloseTo(0.74, 6);
+          const shards = mesh("shards");
+          expect(shards.count).toBeGreaterThan(0);
+          for (let i = 0; i < shards.count; i++) {
+            shards.getMatrixAt(i, m);
+            expect(new THREE.Box3().setFromBufferAttribute(shards.geometry.getAttribute("position") as THREE.BufferAttribute)
+              .applyMatrix4(m).min.y).toBeCloseTo(0.74, 6);
+          }
+        }
+      }
+    } finally {
+      draw.dispose();
+    }
+  });
+
   it("keeps the spill and shards finite on a missing clock and recovers on the next draw", () => {
     const drawer = makeBrokenDraw();
     const t = makeVessel("glass.you", "glass", { broken: true, brokeTick: 100 });
