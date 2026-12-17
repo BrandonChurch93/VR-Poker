@@ -26,15 +26,16 @@
 // in hand: a draw inside the eye's own would leave the lens's rows in it). What the renderer held is put back: its
 // target, its headset flag, its shadow flag and its counts; the lens's draws and triangles are kept apart
 // (`lensCost`, `parts`). A film still draws the room 16 times: the lens's draw follows the first.
-// The field is one flat shape of two triangles on the print's face (`shop.print.field.N`): the paper's own
+// The field is a flat square of two triangles on the print's face; the laid fields are the instances of one
+// shape (`shop.print.field.all`, one draw: see where it is made): the paper's own
 // material numbers (src/shop/props3d.ts, the plain piece: roughness 0.7, metalness 0), its colour the plain
 // colour times (1 - m) plus the picture times m, m by the row's two ticks (developShare). It is laid on the
 // table's thing of the print (thingOfPrint); the table draws the plain print under it (the lead's B5282).
-// UNTIL THE PICTURE IS WHOLE THE FIELD IS LAID WITH m AT 0, through the frame of the last part, however often
-// that frame is drawn: the target is not whole when the eye's draw of that frame is made. From the next frame it
-// is laid with the row's own m (`prints[].drawn` tells the m it is laid with). The field's program is made in the
-// snap's frame and not in a later one (bar P8). The print's own field is left out of its own lens's draw: its
-// target is drawn into.
+// UNTIL THE PICTURE IS WHOLE NO FIELD IS LAID FOR IT (`prints[].drawn` 0), through the frame of the last part,
+// however often that frame is drawn: the target is not whole when the eye's draw of that frame is made. From the
+// next frame it is laid with the row's own m (`prints[].drawn` tells the m it is laid with). The fields' program
+// is made in the first snap's frame and not in a later one (bar P8). A print's field is not in its own lens's
+// draw, and its target is not among the fields' samplers while it is drawn into.
 // THE HAND THAT HOLDS THE CAMERA IS LEFT OUT OF THE LENS'S DRAW BY ITS OWN NAME (the lead's B5561 (6)): the root
 // the hands name `hands.built.<side>` (the hand, its cuff and its sleeve) of the side that holds the camera's
 // thing on the tick the draw is asked for is not shown while the lens's draw is made, and is shown again as it was
@@ -133,31 +134,67 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   fieldShape.computeBoundingBox();
   fieldShape.computeBoundingSphere();
   made.shapes++;
-  const fields: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial>[] = [];
-  const shares: { value: number }[] = [];
-  for (let i = 0; i < cap; i++) {
-    const share = { value: 0 };
-    const material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, metalness: 0 });
-    material.name = `shop.print.field.${i}`;
-    material.onBeforeCompile = (shader) => {
-      shader.uniforms.uPrintShare = share;
-      shader.uniforms.uPrintPaper = { value: paper };
-      shader.uniforms.uPrintFilmRough = filmRough;
-      shader.fragmentShader = shader.fragmentShader
-        .replace("#include <common>", "#include <common>\nuniform float uPrintShare;\nuniform vec3 uPrintPaper;\nuniform float uPrintFilmRough;")
-        .replace("#include <map_fragment>", "#include <map_fragment>\n\tdiffuseColor.rgb = mix( uPrintPaper, diffuseColor.rgb, uPrintShare );")
-        .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n\troughnessFactor = mix( uPrintFilmRough, roughnessFactor, uPrintShare );");
-    };
-    made.materials++;
-    const field = new THREE.Mesh(fieldShape, material);
-    field.name = `shop.print.field.${i}`;
-    field.visible = false;
-    field.castShadow = false;
-    field.receiveShadow = true;
-    group.add(field);
-    fields.push(field);
-    shares.push(share);
-  }
+  // THE FIELDS ARE ONE DRAW (the lead's B9631, Dec 16, 2026). Each kept print's field was a shape of its own with a
+  // material of its own: one draw each in the eye's draw of every frame. With 6 prints kept the room left under
+  // budgets.rough for a part of the lens's draw fell to 3 to 5 draws, and the 6th to 8th snaps' pictures took 6 and
+  // 7 frames (MEASURED Dec 16, 2026, the rough tier). They are one instanced shape now, one material, one draw: an
+  // instance for each field that is laid (its place; `aPrint`: the number of its target and its m), and the targets
+  // as one run of samplers. A target stands in that run only from the frame after its picture is whole: till then
+  // its place holds the 1 px blank, so no draw reads a target that is drawn into. What a field takes from its target
+  // is as before: the same uv, the same target, its levels by the uv's own slopes (read once, outside the choice of
+  // the sampler: textureGrad).
+  const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
+  blank.name = "shop.print.field.blank";
+  blank.colorSpace = THREE.SRGBColorSpace;
+  blank.needsUpdate = true;
+  made.textures++;
+  const fieldCap = Math.max(1, cap);
+  const maps: { value: THREE.Texture[] } = { value: Array.from({ length: fieldCap }, () => blank) };
+  /** Each laid field's two numbers: the number of its target, and the m it is laid with. */
+  const laidRows = new THREE.InstancedBufferAttribute(new Float32Array(fieldCap * 2), 2);
+  laidRows.setUsage(THREE.DynamicDrawUsage);
+  fieldShape.setAttribute("aPrint", laidRows);
+  const fieldMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, metalness: 0, map: blank });
+  fieldMaterial.name = "shop.print.field";
+  const pick = Array.from({ length: fieldCap }, (_, i) => `${i > 0 ? "else " : ""}${i < fieldCap - 1 ? `if ( printSlot == ${i} ) ` : ""}printTexel = textureGrad( uPrintMaps[ ${i} ], vMapUv, printDx, printDy );`).join("\n\t\t");
+  fieldMaterial.onBeforeCompile = (shader) => {
+    shader.uniforms.uPrintMaps = maps;
+    shader.uniforms.uPrintPaper = { value: paper };
+    shader.uniforms.uPrintFilmRough = filmRough;
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute vec2 aPrint;\nvarying vec2 vPrint;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\n\tvPrint = aPrint;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", `#include <common>\nuniform sampler2D uPrintMaps[ ${fieldCap} ];\nuniform vec3 uPrintPaper;\nuniform float uPrintFilmRough;\nvarying vec2 vPrint;`)
+      .replace("#include <map_fragment>", `\t{\n\t\tvec2 printDx = dFdx( vMapUv );\n\t\tvec2 printDy = dFdy( vMapUv );\n\t\tint printSlot = int( vPrint.x + 0.5 );\n\t\tvec4 printTexel = vec4( 1.0 );\n\t\t${pick}\n\t\tdiffuseColor *= printTexel;\n\t}\n\tdiffuseColor.rgb = mix( uPrintPaper, diffuseColor.rgb, vPrint.y );`)
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n\troughnessFactor = mix( uPrintFilmRough, roughnessFactor, vPrint.y );");
+  };
+  fieldMaterial.customProgramCacheKey = () => `shop.print.field.${fieldCap}`;
+  made.materials++;
+  const field = new THREE.InstancedMesh(fieldShape, fieldMaterial, fieldCap);
+  field.name = "shop.print.field.all";
+  field.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  field.count = 0;
+  field.visible = false;
+  field.castShadow = false;
+  field.receiveShadow = true;
+  // Its sphere is the laid fields' own, written each frame (three.js would make it once, on the first frame that sees it).
+  const fieldBall = new THREE.Sphere();
+  field.boundingSphere = fieldBall;
+  const fieldReach = fieldShape.boundingSphere!.center.length() + fieldShape.boundingSphere!.radius;
+  group.add(field);
+  const place = new THREE.Matrix4();
+  const placeAt = new THREE.Vector3();
+  const placeTurn = new THREE.Quaternion();
+  const placeSize = new THREE.Vector3(1, 1, 1);
+  /** Whether the frame in hand draws the field for its program alone (no colour, no depth): a snap's frame with no field laid. */
+  let warming = false;
+  const layField = (at: number, thing: Readonly<Thing>, slot: number, share: number): void => {
+    placeAt.set(thing.p[0], thing.p[1], thing.p[2]);
+    placeTurn.set(thing.q[0], thing.q[1], thing.q[2], thing.q[3]);
+    field.setMatrixAt(at, place.compose(placeAt, placeTurn, placeSize));
+    laidRows.setXY(at, slot, share);
+  };
   const lensCamera = new THREE.PerspectiveCamera(PRINT_PICTURE.lensDegrees, 1, PRINT_PICTURE.nearM, 100);
 
   // What the drawer knows of each kept row: made when the row is first met, let go when the row is no longer kept.
@@ -455,7 +492,6 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
     const from = performance.now();
     const count = r.info.render;
     const keep = { target: r.getRenderTarget(), face: r.getActiveCubeFace(), level: r.getActiveMipmapLevel(), xr: r.xr.enabled, shadows: r.shadowMap.autoUpdate, reset: r.info.autoReset, calls: count.calls, triangles: count.triangles, points: count.points, lines: count.lines, clear: r.autoClear, back: scene.background, walk: scene.matrixWorldAutoUpdate, hook: scene.onBeforeRender };
-    const field = fields[job.slot];
     const shown = field.visible;
     const hand = first && pendingHand ? (scene.getObjectByName(HAND_ROOT[pendingHand]) ?? null) : null;
     const handShown = hand ? hand.visible : false;
@@ -467,7 +503,8 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       r.shadowMap.autoUpdate = false;
       r.info.autoReset = false;
       if (first) {
-        field.visible = false;
+        // The field drawn for its program alone holds the snap's own print: not in its own picture.
+        if (warming) field.visible = false;
         if (hand) hand.visible = false;
         if (ownPrint) ownPrint.visible = false;
         const far = (eye as THREE.PerspectiveCamera).far;
@@ -662,7 +699,10 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         if (pending === e) pending = null;
         known.splice(k, 1);
       }
-      for (let i = 0; i < fields.length; i++) fields[i].visible = false;
+      let laidCount = 0;
+      let warmThing: Thing | null = null;
+      let warmSlot = 0;
+      warming = false;
       lastCount = 0;
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
@@ -679,6 +719,8 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
             e.slot = took.slot;
             e.late = false;
             targetOf(e.slot);
+            // Its target is drawn into from here on: out of the fields' run till its picture is whole.
+            maps.value[e.slot] = blank;
             lensCamera.position.set(at.p[0], at.p[1], at.p[2]);
             lensCamera.quaternion.set(at.q[0], at.q[1], at.q[2], at.q[3]);
             pending = e;
@@ -693,23 +735,16 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         const share = developShare(world.tick, row);
         let laid = 0;
         if ((e.pictured || pending === e) && e.slot >= 0 && thing) {
-          const field = fields[e.slot];
-          const target = targets[e.slot]!;
-          field.position.set(thing.p[0], thing.p[1], thing.p[2]);
-          field.quaternion.set(thing.q[0], thing.q[1], thing.q[2], thing.q[3]);
-          if (field.material.map !== target.texture) {
-            field.material.map = target.texture;
-            field.material.needsUpdate = true;
-          }
-          // Until the frame after the target is whole the paper is the plain paper: no field is laid over it. On the
-          // frame the row is met, before the lens's first part, the field is drawn once and writes no colour and no
-          // depth: three.js makes its program and sends its lists on the snap's frame, not on the frame it is first seen.
+          // Until the frame after the target is whole the paper is the plain paper: no field is laid over it.
           const whole = e.pictured && world.tick > e.wholeTick;
           laid = whole ? share : 0;
-          shares[e.slot].value = laid;
-          field.material.colorWrite = whole;
-          field.material.depthWrite = whole;
-          field.visible = whole || (pending === e && !begun);
+          if (whole && laidCount < fieldCap) {
+            maps.value[e.slot] = targets[e.slot]!.texture;
+            layField(laidCount++, thing, e.slot, laid);
+          } else if (pending === e && !begun) {
+            warmThing = thing;
+            warmSlot = e.slot;
+          }
         }
         let rec = lastPrints[lastCount];
         if (!rec) {
@@ -722,6 +757,33 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         rec.share = share;
         rec.drawn = laid;
         lastCount++;
+      }
+      // On the frame a row is met, before the lens's first part, with no field laid, the field is drawn once at the
+      // row's own print and writes no colour and no depth: three.js makes its program and sends its lists on the snap's
+      // frame, not on the frame a picture is first seen (bar P8). A snap's frame with a field laid has them already.
+      if (laidCount === 0 && warmThing !== null) {
+        layField(laidCount++, warmThing, warmSlot, 0);
+        warming = true;
+      }
+      field.count = laidCount;
+      field.visible = laidCount > 0;
+      if (laidCount > 0) {
+        fieldBall.center.set(0, 0, 0);
+        for (let i = 0; i < laidCount; i++) {
+          field.getMatrixAt(i, place);
+          fieldBall.center.add(placeAt.setFromMatrixPosition(place));
+        }
+        fieldBall.center.multiplyScalar(1 / laidCount);
+        let reach = 0;
+        for (let i = 0; i < laidCount; i++) {
+          field.getMatrixAt(i, place);
+          reach = Math.max(reach, placeAt.setFromMatrixPosition(place).distanceTo(fieldBall.center));
+        }
+        fieldBall.radius = reach + fieldReach;
+        field.instanceMatrix.needsUpdate = true;
+        laidRows.needsUpdate = true;
+        fieldMaterial.colorWrite = !warming;
+        fieldMaterial.depthWrite = !warming;
       }
       // A part waits for this frame: the first of a draw asked for on this tick (the same frame drawn again before it
       // is made keeps the one hook), or the next of a draw in parts on a tick that holds none yet.
@@ -773,7 +835,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       targets.length = 0;
       depth?.dispose();
       depth = null;
-      for (const field of fields) field.material.dispose();
+      fieldMaterial.dispose();
+      blank.dispose();
+      field.dispose();
       fieldShape.dispose();
       group.removeFromParent();
     },
