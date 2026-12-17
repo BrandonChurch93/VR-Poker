@@ -2090,6 +2090,40 @@ export const makeReach = (
     return { share: shares.abs, shortM, late };
   };
 
+  /**
+   * HOW MANY STACKS OF ITS OWN PILE GO BEFORE A STACK IN ITS GRAB (the lead's B10027, B10035 and B10049, Dec 17,
+   * 2026: "per-pile fix"). The giver counted on the two piles taken in turn (every other stack of a grab one
+   * pile's). The table takes from the higher pile, a tie from pile 0: with pile 0 one stack higher (8 and 7, the
+   * fresh piles) its two top stacks go first, nth 0 and nth 1 of ONE pile. Each then got its own height for the
+   * pad and the two came to one height by the let go. MEASURED on a545ef52b4, seed 7, the keys matched with five
+   * from fresh piles: Donnie.14 and .12 in one another on all 25 ticks in his hand, Vince.14 and .12 on 25.
+   * Read off the move alone, as all of the giver: the table's order is played from the move's highest stack
+   * (`top`, the first to go) for each number of stacks the other pile may stand lower, and the one that has this
+   * stack at its `nth`, on its pile, at its height, says which stacks went before it. Null (the old count
+   * stands): no `top`, a `top` on neither pile, or no such order (a stack that is not of the two piles' order).
+   */
+  const aboveInGrab = (move: Readonly<HandMove>, pile: number, first: number): number | null => {
+    const high = topOfMove(move);
+    if (!high || elsewhere(high[0], high[2]) || !Number.isInteger(move.nth) || move.nth < 0) return null;
+    const highPile = Math.hypot(high[0] - spots[0]![0], high[2] - spots[0]![1]) <= Math.hypot(high[0] - spots[1]![0], high[2] - spots[1]![1]) ? 0 : 1;
+    for (let lower = 0; lower <= move.nth + 1; lower++) {
+      const tall = [high[1], high[1]];
+      tall[1 - highPile] -= REACH.stackM * lower;
+      let above = 0;
+      for (let n = 0; n <= move.nth; n++) {
+        const from = tall[0]! >= tall[1]! - 1e-6 ? 0 : 1;
+        if (n === 0 && from !== highPile) break;
+        if (n === move.nth) {
+          if (from === pile && Math.abs(tall[from]! - move.from[1]) < REACH.stackM / 4) return above;
+          break;
+        }
+        if (from === pile && n >= first) above++;
+        tall[from]! -= REACH.stackM;
+      }
+    }
+    return null;
+  };
+
   const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
     if ((bet || seat === "Vince") && move.seat === seat && move.action === (bet ? "push a bet" : "raise") &&
         clipOf(move.action, move.variant) === ownClip && move.ownLying === (bet ? 1 : 3) &&
@@ -2164,7 +2198,10 @@ export const makeReach = (
     const grab = track.grabs[pair]!;
     const pile = Math.hypot(move.from[0] - spots[0]![0], move.from[2] - spots[0]![1]) <= Math.hypot(move.from[0] - spots[1]![0], move.from[2] - spots[1]![1]) ? 0 : 1;
     const where = elsewhere(move.from[0], move.from[2]);
-    const top = where ? move.from[1] : move.from[1] + REACH.stackM * Math.floor((move.nth - firstOf(pair, move.of)) / 2);
+    // The pad stands over the top of the stack's own pile among the stacks of its grab: as many stacks higher as
+    // stacks of that pile go before it in the grab (`aboveInGrab`; where the piles are taken in turn, every other one).
+    const above = where ? 0 : aboveInGrab(move, pile, firstOf(pair, move.of)) ?? Math.floor((move.nth - firstOf(pair, move.of)) / 2);
+    const top = move.from[1] + REACH.stackM * above;
     // Rule (a): the first touch later by the steps the way to the highest stack of the move needs, and all after it with it.
     const late = lateOn(track, topOfMove(move)).late;
     const column = topOfMove(move);
