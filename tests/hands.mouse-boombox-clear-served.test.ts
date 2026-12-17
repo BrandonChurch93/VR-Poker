@@ -52,11 +52,13 @@ const bought = (nth = 0) => {
   const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
   const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead });
   let n = 0;
+  let buyNow = false;
   night.setSource({
     name: mouse.name,
     at(tick, w) {
       const i = mouse.at(tick, w);
-      if (n === 30 || n === 40 || n === 50) i.presses.push("shop.buy:boombox");
+      if (n === 30 || n === 40 || n === 50 || buyNow) i.presses.push("shop.buy:boombox");
+      buyNow = false;
       n++;
       return i;
     },
@@ -120,7 +122,7 @@ const bought = (nth = 0) => {
   while (world.tick < SERVE_MOST && !ready()) step(1);
   if (!ready()) throw new Error(`three boomboxes not at rest by the floor by tick ${SERVE_MOST}`);
   step(60);
-  return { world, mouse, step, go, key, top, box, inPicture, uses, sounds, read, down: () => mouse.push(world.tick, { type: "down" }), up: () => mouse.push(world.tick, { type: "up" }) };
+  return { buy: () => { buyNow = true; }, world, mouse, step, go, key, top, box, inPicture, uses, sounds, read, down: () => mouse.push(world.tick, { type: "down" }), up: () => mouse.push(world.tick, { type: "up" }) };
 };
 
 /** The look: a drag on empty space from the picture's upper left to its lower right, to the look's own limits. */
@@ -586,5 +588,102 @@ describe("Shift and T on a served boombox, leaned to it with E held: one press, 
         expect(dist(was.p, now.p), "the boombox from where it was, metres").toBeLessThan(0.0005);
       }, 300_000);
     }
+  }
+});
+
+// A MISSED EJECT IS RECOVERED FROM BY THE REAL MOUSE, AND LEAVES NOTHING BEHIND (the lead's B10039, Dec 17, 2026:
+// "separate whether bringing the box back, turning until upright, and pressing Eject actually recovers from the
+// leaned and upside-down misses. Verify the failed attempt doesn't leave a press behind or block a purchase/hand").
+// The two leaned misses (LEANED_MISS): E let go and Shift and T again; or F once more, still leaned, and Shift and
+// T. The five upside-down misses (F three times, sat back): F once more, as it was carried, and Shift and T.
+// After the failed press, MISS_AFTER ticks: no fingertip on a key, no tape sound, the door shut, the free hand
+// where it was and free (the mouse's own state: mode free, no line, nothing held, no press waiting), and a buy
+// pressed then is in the shop's orders. Then the recovery: one press, the key heard once, the door open, no skin
+// of either hand in the boombox, the boombox still in the hand.
+// NOT SEEN RED: written on c80b40c5 where all nine hold as written (a scratch printed them first).
+const MISS_AFTER = 240;
+type MouseState = { ejecting?: unknown; left: { mode: string; line: unknown[]; holds: unknown }; right: { mode: string; line: unknown[]; holds: unknown } };
+describe("a missed Eject on a served boombox: nothing left behind, and the real mouse recovers it (B10039)", () => {
+  const CASES = [
+    [1, "right", "leaned", "E let go"],
+    [0, "left", "leaned", "E let go"],
+    [1, "right", "leaned", "F once more, still leaned"],
+    [0, "left", "leaned", "F once more, still leaned"],
+    [0, "right", "upside down", "F once more"],
+    [1, "right", "upside down", "F once more"],
+    [2, "right", "upside down", "F once more"],
+    [0, "left", "upside down", "F once more"],
+    [1, "left", "upside down", "F once more"],
+  ] as const;
+  const f = (n: Night) => {
+    n.key("turn", true);
+    n.step(4);
+    n.key("turn", false);
+    n.step(146);
+  };
+  for (const [nth, hand, miss, how] of CASES) {
+    it(`boombox ${nth + 1} of 3 in the ${hand} hand, the ${miss} miss, then ${how}: nothing after the miss, a buy still taken, Shift and T then presses Eject once with no skin in it`, () => {
+      const n = bought(nth);
+      const by = otherOf(hand);
+      if (hand === "left") {
+        tab(n);
+        n.step(10);
+      }
+      lookAtIt(n);
+      expect(take(n)).toBe(hand);
+      if (miss === "leaned") {
+        n.step(120);
+        f(n);
+      } else {
+        sitBack(n);
+        f(n);
+        f(n);
+        f(n);
+      }
+      const at: Vec3 = [...n.world.hands[by].wrist.p] as Vec3;
+      const m = seen(n, 200, tKey(n, true));
+      say(`MEASURED boombox ${nth + 1} of 3, ${hand} hand, the ${miss} miss, Shift and T`, n, m);
+      expect(m.held).toBe(hand);
+      expect(m.comings, "the miss: a fingertip onto a key").toBe(0);
+      expect(m.sounds).toEqual([]);
+      expect(m.uses).toEqual([]);
+      expect(m.otherAll, "the miss: the free hand, every point, any tick").toBe(0);
+      // nothing left behind
+      const s0 = n.sounds().length;
+      const orders0 = n.world.shop.orders.length;
+      let onKey = 0;
+      let moved = 0;
+      for (let i = 0; i < MISS_AFTER; i++) {
+        if (i === 5) n.buy();
+        n.step(1);
+        if (keyUnder(n.world, by) || keyUnder(n.world, hand)) onKey++;
+        moved = Math.max(moved, dist(at, n.world.hands[by].wrist.p));
+      }
+      const st = (n.mouse.save() as { s: MouseState }).s;
+      const orders = n.world.shop.orders.slice(orders0).map((o) => o.item);
+      console.log(`  ${MISS_AFTER} ticks after the failed press: ticks with a fingertip on a key ${onKey}; tape sounds ${n.sounds().slice(s0).filter((id) => id.startsWith("tape.")).join(",") || "none"}; the free hand moved ${(moved * 1000).toFixed(2)} mm, mode ${st[by].mode}, line ${st[by].line.length}, holds ${st[by].holds}; a press waiting ${st.ejecting ? "yes" : "no"}; door open ${n.world.shop?.tapeDoorOpen ?? false}; orders since ${orders.join(",") || "none"}`);
+      expect(onKey, "after the miss: ticks with a fingertip on a key").toBe(0);
+      expect(n.sounds().slice(s0).filter((id) => id.startsWith("tape."))).toEqual([]);
+      expect(moved, "after the miss: the free hand moved, metres").toBeLessThan(0.0005);
+      expect([st[by].mode, st[by].line.length, st[by].holds], "after the miss: the free hand's mode, line and what it holds").toEqual(["free", 0, null]);
+      expect(st.ejecting ?? null, "after the miss: a press waiting").toBeNull();
+      expect(n.world.shop?.tapeDoorOpen ?? false).toBe(false);
+      expect(orders, "a buy pressed after the miss is in the shop's orders").toEqual(["boombox"]);
+      expect(n.world.hands[hand].holds).toBe(n.box()!.id);
+      // the recovery
+      if (how === "E let go") sitBack(n);
+      else f(n);
+      const r = seen(n, 300, tKey(n, true));
+      say(`MEASURED boombox ${nth + 1} of 3, ${hand} hand: ${how}, then Shift and T`, n, r);
+      expect(r.held).toBe(hand);
+      expect(r.comings, "the recovery: a fingertip onto a key").toBe(1);
+      expect([...r.keys]).toEqual(["eject"]);
+      expect(r.sounds).toEqual(["tape.buttons"]);
+      expect(r.uses).toEqual([]);
+      expect(n.world.shop?.tapeDoorOpen).toBe(true);
+      expect(r.otherSkin, "the recovery: the pressing hand's skin in the boombox, points, any tick").toBe(0);
+      expect(r.heldSkin, "the recovery: the carrying hand's skin in the boombox, points, any tick").toBe(0);
+      expect(n.world.hands[hand].holds).toBe(n.box()!.id);
+    }, 300_000);
   }
 });
