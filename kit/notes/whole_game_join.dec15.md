@@ -752,3 +752,11 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: old shop.labels red on Q5, P6, O with 1.0508474194609976 (0.124 / 0.118, sealed card box against open served model). On the label's own face the letters read 1.000000. The open beer is drawn 1.9492 times its model, a sealed one at the same kind 1.8548: reported, no runtime change.
 - MEASURED: Q5 sound:played --check and --shop-music --check exit 0. Q0 g_09 exit 1, 486 s, 22 of 25 files, 24 red rows (shop.nomoney 22, shop.markhold 1, shop.onestill 1). g_10 running.
 - UNKNOWN: build, pack, visitor, browser list, room.shaders on Q6; S1 tests; a real GPU; a headset.
+
+### Dec 17, 5:26 AM MT: Q7 to Q10 (private, no push), Q0 batches 00 to 10 through, B10216 first finding
+- MEASURED: Q0 g_10 exit 1, 303 s, 19 of 25 files, 13 red rows (rocketfire 6, rocketflight 2, rocketrelease 1, rockettwo 1, section7-joined 2, stream 1). g_06 to g_10: 53 red rows in 16 files, named in /tmp/Q0/Q0.g06-g10.red.txt.
+- MEASURED: Q7 2fa7aa1fc81b = Q6 + B10207 (3a49d422bd49): typecheck 0, men.counter 2/2, shop.laststep 15/15; men.gestures 2 of 4 red, and red with the same three entries on Q6.
+- MEASURED: Q8 21303c6c31c8 = Q7 + B10208 (2a0f3bdb7808, tests): typecheck 0, shop.engine-integration 4/4, 65 s.
+- Built, runs queued: Q9a 2a51545c702c (B10218 listread), Q9 4aaf0f18b921 (B10220 restcast), Q10 b0ef6969bb93 (B10212 syncworld-alloc, B10211 salturns and salserveanswer as patches, salfine left out). B10209 not joined: its base 025b588fb067 is not held.
+- MEASURED: shop.nomoney, markhold, onestill red on Q5, P6 and O with Q0's count (24 of 56). Seed 6 on Q5: the firecrackers order is made on 2131 and still stands on 2729; each order ahead stands about 540 ticks in taking_payment. No pin changed. The commit that slowed the line: UNKNOWN, search queued.
+- UNKNOWN: build, pack, visitor, browser list on Q6 to Q10; a real GPU; a headset.
