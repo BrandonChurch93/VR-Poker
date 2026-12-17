@@ -515,7 +515,7 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
       let shop = 0;
       let shopPos: THREE.Vector3 | null = null;
       const shopGroup = stageRoot.getObjectByName("shop.scene");
-      if (shopGroup) {
+      if (shopGroup?.visible) {
         const active = shopGroup.getObjectByName("shop.active.props");
         if (active && active.visible) {
           for (const child of active.children) {
@@ -540,8 +540,7 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
         stageRoot.getObjectByName("table (plain shapes, no browser)");
       expect(tableGroup, "table root must be mounted on stage").toBeDefined();
       if (tableGroup) {
-        tableGroup.traverse((o) => {
-          if (!o.visible) return;
+        tableGroup.traverseVisible((o) => {
           if (o instanceof THREE.InstancedMesh) {
             const rows = o.userData?.rows as string[] | undefined;
             if (Array.isArray(rows)) {
@@ -552,6 +551,11 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
                 }
               }
             }
+          } else if (o.parent?.name === "table.thing.lighter.hinged" && o.userData.thingId === uid) {
+            // The moving lid and body share one visible slot, not an instance row (B8141).
+            expect(o.children.filter(c => c.visible && c instanceof THREE.Mesh).map(c => c.name).sort())
+              .toEqual(["lighter.body", "lighter.lid"]);
+            table += 1;
           } else if (o.name === uid || o.name.startsWith(`${uid}.`)) {
             table += 1;
           }
@@ -621,6 +625,8 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
           for (const ownId of ownIds) {
             const ownCounts = countDrawnCopies(stage.root, ownId);
             expect(ownCounts.table, `${tier}/${item} tick=${tick} non-bought ${ownId}`).toBeGreaterThanOrEqual(1);
+            if (ownId === "table.own.lighter") expect(ownCounts.table).toBe(1);
+            expect(ownCounts.shop, `${tier}/${item} tick=${tick} duplicate ${ownId}`).toBe(0);
           }
 
           const primary = world.things.list.find((t) => t && t.id === uid);
