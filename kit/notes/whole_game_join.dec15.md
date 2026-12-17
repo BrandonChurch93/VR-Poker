@@ -786,3 +786,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - Built: Q38 4b475041e4ae (B10261 guide + seated-18), Q39 b6b2cce8a178 (B10245). Test braid off the candidate: T1 a3716ce9cbf6 (merge B10257 043d234b44), T2 447f858e8776 (B10263), T3 0a8c07687c5b (B10270).
 - CONFLICT, not resolved: 10a663f3f3 (B10266) against the line's tests/shop.drawnhead.test.ts (shop wire v3, Q14). Left out.
 - Queue: Q37 slidegrab + drawnhead, Q38, Q39, T3, Q0's other red files on Q37, g_19. Nothing pushed but this note. A headset: UNKNOWN.
+
+### Dec 17, 7:32 AM MT — heartbeat (whole_game_joiner)
+- Candidate (private) Q39 b6b2cce8a178 = Q37 + B10261 + B10245. MEASURED: Q37 246 rows in 27 files 0 red (I first wrote 26 files: corrected); Q38 seated-18 45/45; Q39 tsc 0, lobby file 4/4 twice, ballback 12/12, edge-cases + engine-integration + heldback + labels 32/32, by-hands 162/162.
+- MEASURED red on Q39: faces.head.vince 10 of 47 rows (toothpick rows, film and rough; same test blob and public as O; an O control is queued).
+- Test braid on Q39, off the candidate: T1..T8 49645b1ac4d5 (B10257, B10263, B10270, B10253, B10273, B10278 asks and takeoff-night, the lead's B10266). Queued.
+- Not run on the line: build, pack, visitor, browser list, shaders. Nothing pushed but this note. A headset: UNKNOWN.
