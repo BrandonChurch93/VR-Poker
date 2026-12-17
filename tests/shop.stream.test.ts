@@ -268,6 +268,7 @@ interface Played {
 const play = (n: Night, ticks: number, id: string, side: HandSide, man: Man, q0: Quat): Played => {
   const { night, world } = n;
   const out: Played = { events: [], sounds: [], closings: [], held: 0 };
+  const blocked: number[] = [];
   let seen = night.set.shop.dispatchedEvents().length;
   const soundsOf = (): { id: string; tick: number; action?: string; source?: string }[] => ((world as unknown as { sound?: { events?: { id: string; tick: number; action?: string; source?: string }[] } }).sound?.events ?? []);
   let heard = soundsOf().length;
@@ -285,6 +286,7 @@ const play = (n: Night, ticks: number, id: string, side: HandSide, man: Man, q0:
       if (s.id.startsWith("spray.") || s.id.startsWith("ext.")) out.sounds.push(`${s.id}${s.action && s.action !== "play" ? `:${s.action}` : ""}@${s.tick}`);
     }
     if (world.hands[side].holds === id) out.held += 1;
+    if (world.hands.more[side].blocked) blocked.push(tick);
     const pinch = n.said[side];
     if (pinch >= 0.5 && was < 0.5 && world.hands[side].holds === id) {
       const more = (world.hands as unknown as { more?: Record<HandSide, { thing?: { p: Vec3; q: Quat }; blocked?: boolean }> }).more?.[side];
@@ -306,6 +308,7 @@ const play = (n: Night, ticks: number, id: string, side: HandSide, man: Man, q0:
     }
     was = pinch;
   }
+  expect(blocked, "the wrist clears the table throughout the lead and aim, even between closings").toEqual([]);
   return out;
 };
 const dot4 = (a: Quat, b: Quat): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
@@ -343,7 +346,10 @@ const worked = (item: Kind, man: Man, offDeg: number | null, closed: readonly (r
   const nLocal = rot(inv, sub(nozzle.from, w.p)), aLocal = rot(inv, nozzle.along);
   const head = world.men[man].headDrawn!.p as Vec3;
   const shoulder = shoulderOf(side);
-  const p = add(shoulder, mul(unit(sub(head, shoulder)), REACH_M));
+  // Straight across the felt at Sal, the extinguisher's bottom rim would go 20 mm into it.
+  // Lead the arm one cylinder width above his head, still at REACH_M; aim the nozzle at the head itself.
+  const lead = item === "extinguisher" && man === "Sal" ? add(head, [0, KINDS[item]!.size[0], 0]) : head;
+  const p = add(shoulder, mul(unit(sub(lead, shoulder)), REACH_M));
   let q: Quat = [...(w.q as Quat)] as Quat;
   for (let i = 0; i < 12; i++) {
     const from = add(p, rot(q, nLocal));

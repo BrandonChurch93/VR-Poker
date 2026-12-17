@@ -45,6 +45,7 @@ interface Played {
   at: Seen | null;
   after: Seen | null;
   later: Seen | null;
+  geometry: ReturnType<typeof contactGeometry> | null;
   /** From the launch's step on, to the end of the play: steps at whose end a hand holds the thing or the thing says a hand. */
   held: number;
   steps: number;
@@ -52,14 +53,34 @@ interface Played {
 
 const plain = (v: unknown): Plain => JSON.parse(JSON.stringify(v)) as Plain;
 
+// Read the actual contact shapes going into the step, independently of either hand's
+// skip cache. The port reuses its shapes, so keep numbers, not references to the balls.
+const contactGeometry = (world: World) => {
+  let sum = 0, weight = 1;
+  let headY: number | undefined;
+  for (const s of tablePort.solids(world)) {
+    for (const x of s.kind === "ball" ? [...s.c, s.r] : [...s.min, ...s.max]) {
+      weight += 0.61803398875;
+      sum += weight * x;
+    }
+    if (s.kind !== "ball") continue;
+    if (s.name === "Donnie.head") headY = s.c[1];
+    if (s.q && s.half) {
+      const shape = [...s.q, ...s.half].reduce((v, x, i) => v + x * (i + 1), 0);
+      sum += shape * (weight + 0.5);
+    }
+  }
+  return { sum, headY, dip: world.men.Donnie.dip?.id };
+};
+
 /** `launchStep` null: the night with the launch. A number: the same night with no flame, the right hand opened from the step after that one. */
-const play = (launchStep: number | null): Played => {
+const play = (launchStep: number | null, manualDelay: 0 | 1 = 1): Played => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world: World = night.engine.world;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
   let n = 0;
   let lead: Lead | null = null;
-  let openFrom = launchStep === null ? Infinity : launchStep + 1;
+  let openFrom = launchStep === null ? Infinity : launchStep + manualDelay;
   night.setSource({
     name: "scripted",
     gripBlend: 1,
@@ -105,11 +126,13 @@ const play = (launchStep: number | null): Played => {
   const wrist = world.hands.right.wrist.p;
   lead = { side: "right", from: n, ticks: 40, hold: 90, to: [wrist[0] + flame[0] - lay[0], wrist[1] + flame[1] - lay[1] + 0.05, wrist[2] + flame[2] - lay[2]], work: false };
   const see = (): Seen => ({ tick: world.tick, hand: plain(world.hands.right), more: plain(world.hands.more.right), thing: plain(thing()) });
-  const got: Played = { id, launch: -1, step: -1, before: null, at: null, after: null, later: null, held: 0, steps: 0 };
+  const got: Played = { id, launch: -1, step: -1, before: null, at: null, after: null, later: null, geometry: null, held: 0, steps: 0 };
   let last: Seen = see();
   for (let k = 0; k < 400; k++) {
     const step = n;
+    if (got.at && step === got.step + 60) got.geometry = contactGeometry(world);
     night.engine.step(1);
+    if (launchStep !== null && shopRocketOf(world)) throw new Error("unexpected launch without the flick");
     const here = launchStep === null ? shopRocketOf(world) !== null : step >= launchStep;
     if (got.at === null && here) {
       got.launch = world.tick - 1;
@@ -142,9 +165,10 @@ const differences = (a: unknown, b: unknown, path: string, out: string[]): strin
 const names = (rows: readonly string[]): string[] => rows.map((r) => r.slice(0, r.indexOf(":")));
 // ONE PLACE IS SET ASIDE BY NAME where the two nights are held against each other close to the launch:
 // `more.seen.solids`, the hand's one number for where the solids around it are (src/hands/system.ts, solidsSum;
-// the hands' own skip of a tick that changes nothing reads it). It is no part of a hold. The two nights differ in
-// it on the step BEFORE the launch's already (MEASURED by the third row, which prints both numbers): the night with
-// no launch is the night with no flick of the lighter. 60 ticks on nothing is set aside.
+// the hands' own skip of a tick that changes nothing reads it). It is no part of a hold. The two nights can differ in
+// it on the step BEFORE the launch's already (the third row prints any difference): the night with
+// no launch is the night with no flick of the lighter. 60 ticks on nothing is set aside:
+// the actual head solids and both cached numbers are checked below.
 const SURROUNDINGS = "more.seen.solids";
 const withoutSurroundings = (rows: readonly string[]): string[] => rows.filter((r) => !r.startsWith(`${SURROUNDINGS}:`));
 
@@ -204,7 +228,7 @@ describe("the rocket launched out of a hand: the hand and the thing on the launc
     expect(withoutSurroundings(rows)).toEqual([]);
   });
 
-  it("against the player's own let-go on the tick after: after that tick, and 60 ticks on, the right hand and its whole memory are the same in both nights but for the tick of the let-go, one earlier where the shop launched (and, on the tick after, the hand's number for the solids around it)", () => {
+  it("against the player's own let-go on the tick after: only the release times and contact geometry differ; 60 ticks on Donnie ducks only in the launch night", () => {
     const a = withLaunch();
     const b = withNone();
     // The night with none: the hand still holds at the end of the launch's step, and lets go by itself on the next.
@@ -215,9 +239,31 @@ describe("the rocket launched out of a hand: the hand and the thing on the launc
     const late = [...differences(a.later!.hand, b.later!.hand, "hand", []), ...differences(a.later!.more, b.later!.more, "more", [])];
     console.log(`MEASURED the shop's let-go on tick ${a.launch} against the player's own on tick ${a.launch + 1}: at the end of tick ${a.launch + 1} the right hand and its memory differ in ${soon.length} places${soon.length ? `: ${soon.slice(0, 16).join("; ")}` : ""}; 60 ticks on in ${late.length} places${late.length ? `: ${late.slice(0, 16).join("; ")}` : ""}`);
     expect(names(withoutSurroundings(soon)).sort()).toEqual(["more.letGoAt", "more.stageSince"]);
-    expect(names(late).sort()).toEqual(["more.letGoAt", "more.stageSince"]);
+    expect(names(late).sort()).toEqual(["more.letGoAt", "more.seen.solids", "more.stageSince"]);
+    expect(a.geometry!.dip).toBe("G4.18");
+    console.log("MEASURED contact geometry at +60, launch and manual release", a.geometry, b.geometry);
+    expect(b.geometry!.dip).toBeUndefined();
+    expect(a.geometry!.headY).toBeLessThan(b.geometry!.headY!);
+    for (const g of [a, b]) expect(g.later!.more.seen).toMatchObject({ solids: g.geometry!.sum });
     expect(a.after!.more.letGoAt).toBe(a.launch);
     expect(a.after!.more.stageSince).toBe(a.launch);
     expect(b.after!.more.stageSince).toBe(a.launch + 1);
+  });
+
+  it("with matched surroundings, opening by hand one tick apart changes only the two release times 60 ticks on", () => {
+    const b = withNone();
+    const a = play(b.step, 0);
+    expect(a.before!.hand.holds).toBe(a.id);
+    expect(a.at!.hand.holds).toBeNull();
+    expect(b.at!.hand.holds).toBe(b.id);
+    expect(b.after!.hand.holds).toBeNull();
+    expect(a.geometry).toEqual(b.geometry);
+    for (const g of [a, b]) expect(g.later!.more.seen).toMatchObject({ solids: g.geometry!.sum });
+    const late = [...differences(a.later!.hand, b.later!.hand, "hand", []), ...differences(a.later!.more, b.later!.more, "more", [])];
+    expect(names(late).sort()).toEqual(["more.letGoAt", "more.stageSince"]);
+    expect(a.later!.more.letGoAt).toBe(a.launch);
+    expect(b.later!.more.letGoAt).toBe(a.launch + 1);
+    expect(a.later!.more.stageSince).toBe(a.launch);
+    expect(b.later!.more.stageSince).toBe(a.launch + 1);
   });
 });

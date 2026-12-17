@@ -10,7 +10,7 @@
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { makeWorldTake, startNight, worldAt } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Ctx, FrameInfo, Stage, Thing, Vec3, World } from "../src/core/world";
 import { headDrawnAt as donnieHeadAt } from "../src/scenes/donnie/built/headdrawn";
@@ -417,6 +417,26 @@ describe("the bottle rocket's axis turns no more than 10 degrees in a tick as it
 // the rocket sleeps on the floor from tick 1526 at the same 0.352, 0.020, 0.860 (MEASURED on 1e7038e8 and on
 // ad36203b5). On tick 899 no rocket was in the room, so both rows stopped on their first line. The press is now
 // on tick 1700 in both rows; the night, the floor delivery and every line that is asserted are as they were.
+// On Q37 the flare is delivered on 827 and the rocket settles on 2022. Find the first
+// settled tick without a use press, then replay the same purchases with a press after it.
+const floorOrders = [{ tick: 40, presses: ["shop.buy:darts"] }, { tick: 100, presses: ["shop.buy:bottle_rocket"] }];
+const floorPress = (): number => {
+  const night = startNight({ preset: "shop.flare", script: floorOrders });
+  const w = night.engine.world;
+  // Bound setup and the wait behind the flare separately. Never wait for a particular
+  // placement: a delivery to the table must fail the floor assertion in both rows.
+  const wait = 1700;
+  for (let i = 0; i < wait && !w.shop.bought.some((b) => b.item === "flare"); i++) night.engine.step(1);
+  expect(w.shop.bought.some((b) => b.item === "flare"), "the flare is served").toBe(true);
+  for (let i = 0; i < wait; i++) {
+    night.engine.step(1);
+    const bought = w.shop.bought.find((b) => b.item === "bottle_rocket");
+    if (bought && w.things.list.some((t) => t.id === bought.uid && t.asleep)) return w.tick - night.startTick + 1;
+  }
+  throw new Error("the rocket did not settle within 1700 ticks of the flare's delivery");
+};
+const floorTake = (press: number) => makeWorldTake({ preset: "shop.flare", ticks: press + 260, script: [...floorOrders, { tick: press, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
+
 describe("the bottle rocket launched from the floor never goes under the table's top", () => {
   type Q4 = readonly [number, number, number, number];
   const turned = (q: Q4, v: Vec3): Vec3 => {
@@ -427,9 +447,8 @@ describe("the bottle rocket launched from the floor never goes under the table's
     return [v[0] + 2 * (w * cx + y * cz - z * cy), v[1] + 2 * (w * cy + z * cx - x * cz), v[2] + 2 * (w * cz + x * cy - y * cx)];
   };
   it("in a night that has the flare on the felt, a rocket bought, served to the floor and the launch pressed there: from the press to a flight's length after it no point of the rocket's solid that is over the felt or the rail is under that top", () => {
-    /** The press of the launch: well after Sal has served the rocket (it sleeps on the floor from tick 1526 of this take, MEASURED). */
-    const PRESS = 1700;
-    const take = makeWorldTake({ preset: "shop.flare", ticks: PRESS + 260, script: [{ tick: 40, presses: ["shop.buy:darts"] }, { tick: 100, presses: ["shop.buy:bottle_rocket"] }, { tick: PRESS, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
+    const PRESS = floorPress();
+    const take = floorTake(PRESS);
     const lay = worldAt(take, PRESS - 1).things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away");
     expect(lay, "the rocket is in the room before the press").toBeTruthy();
     // Since the guard (B4028 (1)) the press is not taken there; the row reads the rocket as it is drawn either way:
@@ -475,9 +494,9 @@ describe("the bottle rocket launched from the floor never goes under the table's
 // darts have the felt, Sal serves the rocket to the floor by the seat, and the launch is pressed there.
 describe("a launch pressed on a bottle rocket that does not lie on the felt (B4028 (1))", () => {
   it("in a night that has the flare on the felt, a rocket bought and served to the floor: the press raises no launch and no sound, and the rocket stays where it lay", () => {
-    const PRESS = 1700;
+    const PRESS = floorPress();
     const TICKS = PRESS + 260;
-    const take = makeWorldTake({ preset: "shop.flare", ticks: TICKS, script: [{ tick: 40, presses: ["shop.buy:darts"] }, { tick: 100, presses: ["shop.buy:bottle_rocket"] }, { tick: PRESS, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
+    const take = floorTake(PRESS);
     const rocketOf = (t: number): Thing | undefined => worldAt(take, t).things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away");
     const lay = rocketOf(PRESS - 1);
     expect(lay, "the rocket is in the room before the press").toBeTruthy();

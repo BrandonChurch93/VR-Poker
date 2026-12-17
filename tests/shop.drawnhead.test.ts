@@ -526,8 +526,8 @@ describe("the touch zone on Sal's head as drawn WHILE HE SERVES (the lead's B309
     let at = -1;
     for (let i = 0; i < 2_400 && at < 0; i++) {
       n.skip(1);
-      const serve = n.world.shop.serve as { phase?: string; since?: number } | null;
-      if (serve !== null && serve.phase === "sliding" && typeof serve.since === "number") at = serve.since - n.night.startTick;
+      const serve = n.world.shop.serve;
+      if (serve?.item === "clippers" && serve.phase === "sliding") at = serve.since - n.night.startTick;
     }
     slideBegins.set(set, at);
     return at;
@@ -560,9 +560,10 @@ describe("the touch zone on Sal's head as drawn WHILE HE SERVES (the lead's B309
       mms.push(got.mms[0]!);
       acts.push(got.acts[0]!);
       heldBack += got.heldBack;
-      serving.push(n.world.shop.serve !== null);
-      const serve = n.world.shop.serve as { phase?: string; since?: number } | null;
-      if (slidFrom < 0 && serve !== null && serve.phase === "sliding" && typeof serve.since === "number") slidFrom = serve.since - n.night.startTick;
+      const serve = n.world.shop.serve;
+      const slidingClippers = serve?.item === "clippers" && serve.phase === "sliding";
+      serving.push(slidingClippers && serve.since - n.night.startTick === slide);
+      if (slidFrom < 0 && slidingClippers) slidFrom = serve.since - n.night.startTick;
     }
     // The night read is the night the hand was placed by: his slide began on the tick the hand was timed from.
     expect(slidFrom, `${set}: with the hand led, his slide begins on the tick it began on with no hand led`).toBe(slide);

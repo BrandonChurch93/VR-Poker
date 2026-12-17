@@ -1,6 +1,6 @@
 {
  "what": "The pins of the whole nights of tests/shop.nomoney.test.ts: ticks of autoplayed nights, which move whenever a night's length moves (a voice file's length, a place on the table). A made file: made again by `npx tsx tests/shop.nomoney.pins.tool.ts --write`, never edited by hand. The tool plays each night whole, prints old and new for every pin, and writes nothing while an order, a word or a plate's kind differs from this file in a night that is not named with --accept.",
- "thinnest": "THE THINNEST MARGIN BY EAR: seed 41's dice pressed on 10531 leave on 11663, 8847 ticks after the last G1.02 began (2816): 153 ticks inside the lockout of 9000. If the lockout shortens by 153 ticks or more, or that G1.02 begins 153 ticks or more earlier, or the order leaves that much later, the order is outside the lockout, G1.02 is said again, and the seed's row by ear turns red: that is the case lost in this seed, not a fault of the plate. The next thinnest: seed 22's hairspray 1048, seed 166's ball 1779. Made by the tool on every write (the lead's B4365 (1)).",
+ "thinnest": "THE THINNEST MARGIN BY EAR: seed 6's firecrackers pressed on 2131 leave on 8416, 5974 ticks after the last G1.02 began (2442): 3026 ticks inside the lockout of 9000. If the lockout shortens by 3026 ticks or more, or that G1.02 begins 3026 ticks or more earlier, or the order leaves that much later, the order is outside the lockout, G1.02 is said again, and the seed's row by ear turns red: that is the case lost in this seed, not a fault of the plate. The next thinnest: seed 35's quarters 3702, seed 35's camera 3702. Made by the tool on every write (the lead's B4365 (1)).",
  "nights": [
   {
    "set": "thirteen",
@@ -9,10 +9,10 @@
     {
      "item": "hairspray",
      "pressed": 8731,
-     "left": 10144,
-     "dollars": 10,
+     "left": 13524,
+     "dollars": 0,
      "price": 20,
-     "g102": 3641
+     "g102": 12342
     }
    ]
   },
@@ -21,12 +21,12 @@
    "seed": 41,
    "left": [
     {
-     "item": "dice",
-     "pressed": 10531,
-     "left": 11663,
-     "dollars": 0,
-     "price": 10,
-     "g102": 2816
+     "item": "boombox",
+     "pressed": 1531,
+     "left": 5705,
+     "dollars": 40,
+     "price": 50,
+     "g102": 2632
     }
    ]
   },
@@ -35,20 +35,12 @@
    "seed": 166,
    "left": [
     {
-     "item": "ball",
-     "pressed": 17131,
-     "left": 20027,
-     "dollars": 0,
-     "price": 10,
-     "g102": 12806
-    },
-    {
-     "item": "quarters",
-     "pressed": 17431,
-     "left": 20027,
-     "dollars": 0,
-     "price": 10,
-     "g102": 12806
+     "item": "clippers",
+     "pressed": 19831,
+     "left": 22364,
+     "dollars": 20,
+     "price": 30,
+     "g102": 21449
     }
    ]
   },
@@ -57,12 +49,20 @@
    "seed": 35,
    "left": [
     {
+     "item": "quarters",
+     "pressed": 2731,
+     "left": 8640,
+     "dollars": 0,
+     "price": 10,
+     "g102": 3342
+    },
+    {
      "item": "camera",
      "pressed": 3031,
-     "left": 5534,
-     "dollars": 30,
+     "left": 8640,
+     "dollars": 0,
      "price": 40,
-     "g102": 3521
+     "g102": 3342
     }
    ]
   },
@@ -72,19 +72,19 @@
    "left": [
     {
      "item": "flare",
-     "pressed": 2431,
-     "left": 4160,
-     "dollars": 0,
-     "price": 20,
-     "g102": 2803
-    },
-    {
-     "item": "hairspray",
-     "pressed": 7531,
-     "left": 10755,
+     "pressed": 18631,
+     "left": 22696,
      "dollars": 10,
      "price": 20,
-     "g102": 2803
+     "g102": 21424
+    },
+    {
+     "item": "firecrackers",
+     "pressed": 18931,
+     "left": 23137,
+     "dollars": 10,
+     "price": 20,
+     "g102": 21424
     }
    ]
   },
@@ -95,10 +95,10 @@
     {
      "item": "firecrackers",
      "pressed": 2131,
-     "left": 2729,
-     "dollars": 10,
+     "left": 8416,
+     "dollars": 0,
      "price": 20,
-     "g102": 2491
+     "g102": 2442
     }
    ]
   },
@@ -107,12 +107,12 @@
    "seed": 7,
    "left": [
     {
-     "item": "bottle_rocket",
-     "pressed": 2131,
-     "left": 4891,
+     "item": "lighter",
+     "pressed": 3331,
+     "left": 6988,
      "dollars": 0,
-     "price": 30,
-     "g102": 2445
+     "price": 10,
+     "g102": 2184
     }
    ]
   },
@@ -121,53 +121,54 @@
    "seed": 9,
    "left": [
     {
-     "item": "ball",
-     "pressed": 21031,
-     "left": 23860,
+     "item": "glass",
+     "pressed": 8731,
+     "left": 11869,
      "dollars": 0,
      "price": 10,
-     "g102": 21701
+     "g102": 11238
     }
    ]
   }
  ],
  "seed93": {
-  "served": 16,
+  "served": 14,
   "byTheGuard": 0,
-  "lastTick": 19025,
+  "lastTick": 19565,
   "over": true,
   "darts": [
    {
     "item": "darts",
     "pressed": 931,
-    "served": 1173
-   },
-   {
-    "item": "darts",
-    "pressed": 11731,
-    "served": 14730
+    "served": 3476
    }
   ],
-  "pressedOn26131": [],
-  "unserved": [
-   {
-    "item": "hairspray",
-    "pressed": 13231,
-    "left": 15432,
-    "dollars": 0,
-    "price": 20,
-    "by": "short"
-   }
-  ]
+  "pressedOn26131": []
  },
  "guard": [
   {
-   "seed": 24,
+   "seed": 30,
    "left": [
     {
+     "item": "lighter",
+     "pressed": 1831,
+     "left": 5732,
+     "dollars": 0,
+     "price": 10,
+     "by": "short"
+    },
+    {
+     "item": "glass",
+     "pressed": 2431,
+     "left": 5732,
+     "dollars": 0,
+     "price": 10,
+     "by": "short"
+    },
+    {
      "item": "darts",
-     "pressed": 5431,
-     "left": 10258,
+     "pressed": 9031,
+     "left": 17839,
      "dollars": 0,
      "price": 20,
      "by": "guard"
@@ -175,34 +176,58 @@
    ]
   },
   {
-   "seed": 168,
+   "seed": 51,
    "left": [
     {
      "item": "darts",
-     "pressed": 5431,
-     "left": 9542,
+     "pressed": 8131,
+     "left": 18367,
      "dollars": 0,
      "price": 20,
      "by": "guard"
+    },
+    {
+     "item": "ball",
+     "pressed": 8431,
+     "left": 18367,
+     "dollars": 0,
+     "price": 10,
+     "by": "short"
     }
    ]
   },
   {
-   "seed": 163,
+   "seed": 52,
    "left": [
     {
      "item": "darts",
-     "pressed": 6931,
-     "left": 10852,
+     "pressed": 7831,
+     "left": 18865,
      "dollars": 0,
      "price": 20,
      "by": "guard"
+    },
+    {
+     "item": "ball",
+     "pressed": 8131,
+     "left": 18865,
+     "dollars": 0,
+     "price": 10,
+     "by": "short"
+    },
+    {
+     "item": "quarters",
+     "pressed": 8431,
+     "left": 18865,
+     "dollars": 0,
+     "price": 10,
+     "by": "short"
     }
    ]
   }
  ],
  "made": {
-  "lighterLeft": 1181,
-  "g102": 1384
+  "lighterLeft": 5000,
+  "g102": 5297
  }
 }
