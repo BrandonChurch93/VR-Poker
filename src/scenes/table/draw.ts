@@ -1804,7 +1804,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   });
   root.add(lighterDraw.group);
   // Deterministic broken glass / whiskey / beer smash clusters driven by data.broken === true (brokendraw.ts; B8141 / B8163).
-  const brokenDraw = makeBrokenDraw({ receiveShadow: Boolean(glb) });
+  const brokenDraw = makeBrokenDraw({ receiveShadow: Boolean(glb), plain: !glb });
   root.add(brokenDraw.group);
   // A stream that pours, what runs over a full glass and the wet places (pourdraw.ts; the lead's B8072): the liquid's own material.
   const poured = makePourDraw(carriedMaterial);

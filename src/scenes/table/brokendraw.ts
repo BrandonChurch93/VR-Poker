@@ -72,6 +72,9 @@ const VESSEL_SPECS: Record<BrokenVesselKind, VesselSpec> = {
 };
 
 const MAX_SHARDS = 10;
+// Match the table's initial room for glasses, whiskey bottles and beer bottles.
+// A slot follows draw order, not vessel id: a restored glass frees its slot.
+const CLUSTER_ROOM = 8 + 8 + 16;
 
 export const isBrokenVessel = (
   thing: Pick<Thing, "kind" | "where" | "data"> | null | undefined,
@@ -137,13 +140,15 @@ const makeShardGeometry = (): THREE.BufferGeometry => {
 
 interface BrokenSlot {
   readonly root: THREE.Group;
-  readonly base: THREE.Mesh;
-  readonly spill: THREE.Mesh;
-  readonly shards: THREE.Mesh[];
+  readonly base: THREE.Object3D;
+  readonly spill: THREE.Object3D;
+  readonly shards: THREE.Object3D[];
 }
 
+type Batches = Record<"base" | "spill" | "shards", THREE.InstancedMesh>;
+
 export const makeBrokenDraw = (
-  opts: { receiveShadow?: boolean } = {},
+  opts: { receiveShadow?: boolean; plain?: boolean } = {},
 ): BrokenDraw => {
   const group = new THREE.Group();
   group.name = "table.thing.broken.clusters";
@@ -153,75 +158,94 @@ export const makeBrokenDraw = (
   const shardGeom = makeShardGeometry();
   const spillGeom = new THREE.CircleGeometry(1, 16);
   spillGeom.rotateX(-Math.PI * 0.5);
-
-  const glassMats = new Map<BrokenVesselKind, THREE.MeshStandardMaterial>();
-  const spillMats = new Map<BrokenVesselKind, THREE.MeshStandardMaterial>();
-  for (const kind of Object.keys(VESSEL_SPECS) as BrokenVesselKind[]) {
-    const spec = VESSEL_SPECS[kind];
-    glassMats.set(
-      kind,
-      new THREE.MeshStandardMaterial({
-        color: spec.glassColor,
-        roughness: 0.16,
-        metalness: 0.05,
-        transparent: true,
-        opacity: kind === "glass" ? 0.58 : 0.78,
-      }),
-    );
-    spillMats.set(
-      kind,
-      new THREE.MeshStandardMaterial({
-        color: spec.spillColor,
-        roughness: 0.12,
-        metalness: 0.02,
-        transparent: true,
-        opacity: 0.42,
-        depthWrite: false,
-      }),
-    );
+  for (const geom of [baseGeom, shardGeom, spillGeom]) {
+    geom.computeBoundingBox();
+    geom.computeBoundingSphere();
   }
 
-  const receiveShadow = opts.receiveShadow ?? false;
+  // Keep the local pose of each remnant in its named cluster. Submit those
+  // poses together: three draws per broken kind, not twelve per bottle.
   const pool: BrokenSlot[] = [];
+  const addSlot = (): BrokenSlot => {
+    const root = new THREE.Group();
+    root.name = `broken.${pool.length}`;
+    root.matrixAutoUpdate = false;
+    root.visible = false;
+    group.add(root);
+    const part = (name: string) => {
+      const pose = new THREE.Object3D();
+      pose.name = name;
+      pose.matrixAutoUpdate = false;
+      root.add(pose);
+      return pose;
+    };
+    const base = part("broken.base");
+    const spill = part("broken.spill");
+    spill.position.y = 0.0012;
+    const shards = Array.from({ length: MAX_SHARDS }, (_, s) => part(`broken.shard.${s}`));
+    const slot = { root, base, spill, shards };
+    pool.push(slot);
+    return slot;
+  };
+  for (let i = 0; i < CLUSTER_ROOM; i++) addSlot();
+
+  const byKind = new Map<BrokenVesselKind, Batches[]>();
+  const batches: THREE.InstancedMesh[] = [];
+  const materials: THREE.Material[] = [];
+  const makeBatches = (kind: BrokenVesselKind, glass: THREE.Material, liquid: THREE.Material): Batches => {
+    const batch = (part: string, geom: THREE.BufferGeometry, mat: THREE.Material, perSlot = 1) => {
+      const mesh = new THREE.InstancedMesh(geom, mat, CLUSTER_ROOM * perSlot);
+      mesh.name = `broken.${kind}.${part}`;
+      mesh.userData.rows = [] as string[];
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      mesh.receiveShadow = opts.receiveShadow ?? false;
+      mesh.renderOrder = 2;
+      mesh.frustumCulled = false;
+      mesh.visible = false;
+      mesh.count = 0;
+      group.add(mesh);
+      batches.push(mesh);
+      return mesh;
+    };
+    return {
+      base: batch("base", baseGeom, glass),
+      spill: batch("spill", spillGeom, liquid),
+      shards: batch("shards", shardGeom, glass, MAX_SHARDS),
+    };
+  };
+  // Match the rest of the table: unlit on the plain path, lit glass with
+  // no light of its own on the loaded table. Both use the same transforms.
+  const surface = (color: number, opacity: number, spill = false) => {
+    const common = { color, transparent: true, opacity, depthWrite: !spill };
+    if (opts.plain) return new THREE.MeshBasicMaterial(common);
+    return new THREE.MeshStandardMaterial({
+      ...common, roughness: spill ? 0.12 : 0.16, metalness: spill ? 0.02 : 0.05, emissiveIntensity: 0,
+    });
+  };
+  for (const kind of Object.keys(VESSEL_SPECS) as BrokenVesselKind[]) {
+    const spec = VESSEL_SPECS[kind];
+    const glass = surface(spec.glassColor, kind === "glass" ? 0.58 : 0.78);
+    const liquid = surface(spec.spillColor, 0.42, true);
+    materials.push(glass, liquid);
+    byKind.set(kind, [makeBatches(kind, glass, liquid)]);
+  }
+
   let used = 0;
   let disposed = false;
 
-  const ensureSlot = (index: number): BrokenSlot => {
-    while (pool.length <= index) {
-      const root = new THREE.Group();
-      root.name = `broken.${pool.length}`;
-      root.visible = false;
-
-      const base = new THREE.Mesh(baseGeom, glassMats.get("glass")!);
-      base.name = "broken.base";
-      base.receiveShadow = receiveShadow;
-      root.add(base);
-
-      const spill = new THREE.Mesh(spillGeom, spillMats.get("glass")!);
-      spill.name = "broken.spill";
-      spill.position.y = 0.0012;
-      spill.receiveShadow = receiveShadow;
-      root.add(spill);
-
-      const shards: THREE.Mesh[] = [];
-      for (let s = 0; s < MAX_SHARDS; s++) {
-        const shard = new THREE.Mesh(shardGeom, glassMats.get("glass")!);
-        shard.name = `broken.shard.${s}`;
-        shard.receiveShadow = receiveShadow;
-        shard.visible = false;
-        root.add(shard);
-        shards.push(shard);
-      }
-
-      group.add(root);
-      pool.push({ root, base, spill, shards });
-    }
-    return pool[index]!;
+  const matrix = new THREE.Matrix4();
+  const write = (mesh: THREE.InstancedMesh, root: THREE.Group, part: THREE.Object3D, id: string) => {
+    part.updateMatrix();
+    matrix.multiplyMatrices(root.matrix, part.matrix);
+    // One source id per instance, including each individual shard.
+    mesh.userData.rows[mesh.count] = id;
+    mesh.setMatrixAt(mesh.count++, matrix);
   };
 
   const begin = (): void => {
     if (disposed) return;
     used = 0;
+    for (const mesh of batches) mesh.count = 0;
     (group.userData.rows as BrokenDrawRow[]).length = 0;
   };
 
@@ -244,21 +268,28 @@ export const makeBrokenDraw = (
     const spread = 0.35 + 0.65 * settle;
     const spillScale = spec.spillRadius * (0.28 + 0.72 * settle);
 
-    const slot = ensureSlot(used++);
+    const slot = pool[used++] ?? addSlot();
     slot.root.visible = true;
     slot.root.position.set(pos[0], pos[1], pos[2]);
+    slot.root.updateMatrix();
 
-    const glassMat = glassMats.get(kind)!;
-    const spillMat = spillMats.get(kind)!;
-
-    slot.base.material = glassMat;
+    // The initial room is not a gameplay limit. Keep any overflow page
+    // for subsequent frames, just as we keep the original cluster poses.
+    const pages = byKind.get(kind)!;
+    let batch = pages.find(page => page.base.count < CLUSTER_ROOM);
+    if (!batch) {
+      const first = pages[0]!;
+      batch = makeBatches(kind, first.base.material as THREE.Material, first.spill.material as THREE.Material);
+      pages.push(batch);
+    }
     slot.base.scale.set(spec.baseRadius, spec.baseHeight, spec.baseRadius);
     slot.base.rotation.set(0.18 * (rng() - 0.5), rng() * Math.PI * 2, 0.22 * (rng() - 0.5));
     slot.base.position.set((rng() - 0.5) * 0.015, 0, (rng() - 0.5) * 0.015);
+    write(batch.base, slot.root, slot.base, thing.id);
 
-    slot.spill.material = spillMat;
     slot.spill.scale.set(spillScale * (0.9 + 0.2 * rng()), 1, spillScale * (0.9 + 0.2 * rng()));
     slot.spill.rotation.y = rng() * Math.PI * 2;
+    write(batch.spill, slot.root, slot.spill, thing.id);
 
     for (let s = 0; s < MAX_SHARDS; s++) {
       const shard = slot.shards[s]!;
@@ -267,7 +298,6 @@ export const makeBrokenDraw = (
         continue;
       }
       shard.visible = true;
-      shard.material = glassMat;
       const angle = (s / spec.shardCount) * Math.PI * 2 + (rng() - 0.5) * 0.45;
       const dist = (0.25 + 0.75 * rng()) * spec.spreadRadius * spread;
       const lift = (1 - settle) * (0.012 + 0.025 * rng());
@@ -275,6 +305,7 @@ export const makeBrokenDraw = (
       shard.rotation.set((rng() - 0.5) * 0.35 * (1 - settle), rng() * Math.PI * 2, (rng() - 0.5) * 0.35 * (1 - settle));
       const sc = 0.65 + 0.9 * rng();
       shard.scale.set(sc, sc, sc * (0.75 + 0.5 * rng()));
+      write(batch.shards, slot.root, shard, thing.id);
     }
 
     (group.userData.rows as BrokenDrawRow[]).push({
@@ -295,22 +326,29 @@ export const makeBrokenDraw = (
     for (let i = used; i < pool.length; i++) {
       pool[i]!.root.visible = false;
     }
+    for (const mesh of batches) {
+      mesh.userData.rows.length = mesh.count;
+      mesh.visible = mesh.count > 0;
+      if (!mesh.visible) continue;
+      mesh.instanceMatrix.needsUpdate = true;
+      // The renderer sorts transparent batches by the cached sphere center.
+      mesh.computeBoundingSphere();
+    }
   };
 
   const dispose = (): void => {
     if (disposed) return;
     disposed = true;
-    for (const slot of pool) {
-      group.remove(slot.root);
-    }
+    group.clear();
     pool.length = 0;
+    for (const mesh of batches) mesh.dispose();
+    batches.length = 0;
     baseGeom.dispose();
     shardGeom.dispose();
     spillGeom.dispose();
-    for (const mat of glassMats.values()) mat.dispose();
-    for (const mat of spillMats.values()) mat.dispose();
-    glassMats.clear();
-    spillMats.clear();
+    for (const mat of materials) mat.dispose();
+    materials.length = 0;
+    byKind.clear();
     (group.userData.rows as BrokenDrawRow[]).length = 0;
   };
 

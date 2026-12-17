@@ -116,6 +116,111 @@ describe("broken glass, whiskey, and beer smash draw (B8141 / B8163)", () => {
     drawerB.dispose();
   });
 
+  it("reuses the mounted batches for a full table, a seek and the next hand (B10142)", () => {
+    const drawer = makeBrokenDraw({ receiveShadow: true });
+    const root = drawer.group;
+    const meshes = () => root.children.filter((o): o is THREE.InstancedMesh => o instanceof THREE.InstancedMesh);
+    const original = meshes();
+    const geometries = new Set(original.map(m => m.geometry));
+    const materials = new Set(original.flatMap(m => m.material));
+    const buffers = original.map(m => m.instanceMatrix);
+    expect(geometries.size).toBe(3);
+    expect(materials.size).toBe(6);
+    expect(original).toHaveLength(9);
+    expect(original.every(m => !m.visible && !m.count && !m.frustumCulled && m.receiveShadow)).toBe(true);
+    expect(original.every(m => m.renderOrder === 2 && !m.castShadow && !m.userData.rows.length)).toBe(true);
+    for (const mat of materials) {
+      expect(mat).toBeInstanceOf(THREE.MeshStandardMaterial);
+      expect((mat as THREE.MeshStandardMaterial).emissiveIntensity).toBe(0);
+    }
+    const kinds = ["glass", "whiskey_bottle", "beer_bottle"] as const;
+    const drinks = kinds.flatMap((kind, index) =>
+      Array.from({ length: [8, 8, 16][index]! }, (_, i) =>
+        makeVessel(`${kind}.${i}`, kind, { broken: true, p: [0.1 * i, 0, -0.3 * index] })));
+    const draw = (drinks: Thing[], tick: number) => {
+      drawer.begin();
+      for (const v of drinks) drawer.put(v, v.p, v.q, tick);
+      drawer.end();
+      expect(meshes().every((m, i) => m === original[i] && m.instanceMatrix === buffers[i])).toBe(true);
+      expect(root.userData.rows.map((r: BrokenDrawRow) => r.id)).toEqual(drinks.map(v => v.id));
+    };
+    const shards = (kind: BrokenVesselKind) => root.getObjectByName(`broken.${kind}.shards`) as THREE.InstancedMesh;
+    draw(drinks, 100);
+    expect(kinds.map(k => shards(k).count)).toEqual([64, 80, 144]);
+    const whiskey = shards("whiskey_bottle");
+    const first = whiskey.instanceMatrix.array.slice(0, 16);
+    const pose = root.children[8]!.getObjectByName("broken.shard.0")!;
+    const placed = new THREE.Matrix4().multiplyMatrices(pose.parent!.matrix, pose.matrix);
+    expect(Array.from(first)).toEqual(placed.elements.map(Math.fround));
+    draw([drinks[8]!], 120);
+    expect(original.filter(m => m.visible)).toHaveLength(3);
+    expect(whiskey.count).toBe(10);
+    expect(whiskey.instanceMatrix.array.slice(0, 16)).not.toEqual(first);
+    const center = whiskey.boundingSphere!.center.clone();
+    whiskey.computeBoundingSphere();
+    expect(whiskey.boundingSphere!.center).toEqual(center);
+    draw(drinks, 100);
+    expect(whiskey.instanceMatrix.array.slice(0, 16)).toEqual(first);
+    draw([], 0);
+    expect(original.every(m => !m.visible && m.count === 0)).toBe(true);
+    const disposed: string[] = [];
+    for (const mesh of original) mesh.addEventListener("dispose", () => disposed.push(mesh.uuid));
+    for (const geom of geometries) geom.addEventListener("dispose", () => disposed.push(geom.uuid));
+    for (const mat of materials) mat.addEventListener("dispose", () => disposed.push(mat.uuid));
+    drawer.dispose();
+    drawer.dispose();
+    expect(disposed).toHaveLength(9 + 3 + 6);
+    expect(new Set(disposed).size).toBe(disposed.length);
+    expect(root.children).toHaveLength(0);
+  });
+
+  it("pages repeated purchases, reuses the overflow and clears old shards when kinds change (B10142)", () => {
+    const drawer = makeBrokenDraw({ plain: true });
+    const root = drawer.group;
+    const meshes = () => root.children.filter((o): o is THREE.InstancedMesh => o instanceof THREE.InstancedMesh);
+    const whiskey = Array.from({ length: 33 }, (_, i) =>
+      makeVessel(`shop.whiskey.${i}`, "whiskey_bottle", { broken: true, p: [i * 0.1, 0, -0.3] }));
+    const glass = makeVessel("glass.sal", "glass", { broken: true });
+    const draw = (drinks: Thing[]) => {
+      drawer.begin();
+      for (const v of drinks) drawer.put(v, v.p, v.q, 120);
+      drawer.end();
+      expect(root.userData.rows.map((r: BrokenDrawRow) => r.id)).toEqual(drinks.map(v => v.id));
+      expect(meshes().every(m => m.count <= m.instanceMatrix.count && m.visible === (m.count > 0))).toBe(true);
+      for (const m of meshes()) {
+        expect(m.material).toBeInstanceOf(THREE.MeshBasicMaterial);
+        expect(m.userData.rows).toHaveLength(m.count);
+      }
+      const owners = (part: string) => meshes().filter(m => m.name === `broken.whiskey_bottle.${part}`).flatMap(m => m.userData.rows as string[]);
+      const ids = drinks.filter(v => v.kind === "whiskey_bottle").map(v => v.id);
+      expect(owners("base")).toEqual(ids);
+      expect(owners("spill")).toEqual(ids);
+      expect(owners("shards")).toEqual(ids.flatMap(id => Array(10).fill(id)));
+    };
+    draw(whiskey);
+    const grown = meshes();
+    const pages = grown.filter(m => m.name === "broken.whiskey_bottle.shards");
+    expect(grown).toHaveLength(12);
+    expect(pages.map(m => m.count)).toEqual([320, 10]);
+    expect(pages[1]!.geometry).toBe(pages[0]!.geometry);
+    expect(pages[1]!.material).toBe(pages[0]!.material);
+    const last = pages[1]!.instanceMatrix.array.slice(0, 160);
+    draw([glass, whiskey[32]!]);
+    expect(pages.map(m => m.count)).toEqual([10, 0]);
+    expect(pages[0]!.instanceMatrix.array.slice(0, 160)).toEqual(last);
+    expect(root.children[0]!.getObjectByName("broken.shard.8")!.visible).toBe(false);
+    expect(root.children[0]!.getObjectByName("broken.shard.9")!.visible).toBe(false);
+    expect(meshes().find(m => m.name === "broken.glass.shards")!.count).toBe(8);
+    draw([glass, ...whiskey]);
+    expect(meshes()).toHaveLength(grown.length);
+    expect(meshes().every((m, i) => m === grown[i])).toBe(true);
+    expect(pages.map(m => m.count)).toEqual([320, 10]);
+    expect(pages[1]!.instanceMatrix.array.slice(0, 160)).toEqual(last);
+    draw([]);
+    expect(root.children.every(o => !o.visible)).toBe(true);
+    drawer.dispose();
+  });
+
   it("handles loss, house restoration, repeat break at a new tick/place, and night reset with zero stale remnants", () => {
     const drawer = makeBrokenDraw();
 
