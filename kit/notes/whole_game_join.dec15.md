@@ -922,3 +922,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED on 7996ecdd0a29: seed 22, the watch's leave pressed inside each all-unreachable window: the price is given back, the row dropped, terminal step dark 35 ticks after the end with no row; nine seeds, no window open at an end.
 - MEASURED: padgrips + keys-grip 35 passed, men 5 files 35 passed, own-break guards 19 passed. Running: the lead's 11 changed test files.
 - B10832: bundle 37b17225… verified, 515ea8524c06 fetched to a private ref. Free: disk 964 MiB, RAM disk 2,007 MiB: no browser, no build here (the lead's B10842 agrees). Queued: tsc, parts, gate-hands, gate-night capture seeds 1987,1988,1989.
+
+### 2:53 PM MT, Dec 17: B10832/B10857/B10863 on the lead's private 515ea8524c06 (held; sparse RAM tree, no browser)
+- MEASURED: tsc 0; parts exit 1 (1815 of 1838; 23 sound rows in state stand-in, register same as Q0's); gate-hands 17 of 17, json same bytes as on 7996ecdd0; gate-night capture seeds 1987,1988,1989 exit 0.
+- MEASURED: award-early-pickup J, V, V6, V8 failed on 7996ecdd0 (whole file: 4 failed | 39 passed) and pass by name on 515ea (4 passed | 39 skipped). Whole file on 515ea running.
+- MEASURED: shop.nomoney 5 failed | 27 passed on RL as on 7996ecdd0, same text; the lead owns the pins (B10864). Queued: the file on ABC, RK4, men's bfeaa41f47; whole nights on 515ea.
+- The tools' records say "+changes" in the sparse tree (3,899 tracked files not laid out): told to the lead. A real headset: UNKNOWN.
