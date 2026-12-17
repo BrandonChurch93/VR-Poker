@@ -16,6 +16,7 @@ import { SHOP_ITEMS } from "../src/shop/catalog";
 import { buildShopScene, type ShopSceneDrawer } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
 import { makeRoughTable, makeStillShape, makeStillSheet, oneStillShapeAsked, STILL_NO_PICTURE, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_STILL_SHAPE, SHADOW_SHAPE_NAME, STILL_MATRIX_TEXELS, STILL_SHAPE_ATTRIBUTES, STILL_SHAPE_NAME, STILL_SHEET, stillPartOf, type OneShadowShape, type OneStillShape, type StillSheet } from "../src/shop/roughthing";
+import { buildShopPropMesh, buildShopThingMesh } from "../src/shop/props3d";
 import { tableStandIn } from "./shop.things-helper";
 
 const makeStage = (tier: "rough" | "film" = "rough"): Stage => {
@@ -67,9 +68,47 @@ const plain = (m: THREE.Mesh): boolean => (m.material as THREE.MeshStandardMater
  * to read for the thing's other parts, `flatTexelOf`): so, as on the page, a thing with a label is ONE joined shape
  * that carries its picture.
  */
-/** The one shape's corners and triangles with all 21 things in it (the sheet there). */
-const CORNERS_WITH_SHEET = 8513;
+/**
+ * The one shape's corners and triangles with all 21 things in it (the sheet there), AS COUNTED WITH THE BEER SEALED.
+ * The beer the house serves is built open now (src/shop/props3d.ts, buildBeer: "The menu pictures a sealed beer. A
+ * beer served by the house arrives open"): no disc across its neck and no top to its foil, the same triangles (the
+ * foil's are spent on the well). So the one shape has fewer corners than this by what the open beer has fewer than
+ * the sealed one, and that is read from the two models themselves in the row (SEALED_OVER_OPEN_CORNERS holds the
+ * number so a change to either model is told). MEASURED on bd89d6ab before the row read it: 8,353 against 8,513.
+ */
+const CORNERS_WITH_SHEET_BEER_SEALED = 8513;
 const TRIANGLES_WITH_SHEET = 7254;
+const SEALED_OVER_OPEN_CORNERS = 160;
+/** The corners and triangles of every shape of a model. */
+const modelCount = (g: THREE.Object3D): { corners: number; triangles: number } => {
+  const n = { corners: 0, triangles: 0 };
+  g.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    n.corners += m.geometry.attributes.position.count;
+    n.triangles += trianglesOf(m);
+  });
+  return n;
+};
+/**
+ * How near its upright axis a model has a corner in its top part (over 78% of its height: above the beer's shoulder),
+ * as a share of its greatest radius. A disc across the neck or a foil's top has a corner ON the axis: 0. An open
+ * neck has none nearer than its well's wall.
+ */
+const nearestAxisAtTop = (g: THREE.Object3D): number => {
+  g.updateMatrixWorld(true);
+  const all: THREE.Vector3[] = [];
+  g.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const at = m.geometry.attributes.position;
+    for (let i = 0; i < at.count; i++) all.push(new THREE.Vector3().fromBufferAttribute(at, i).applyMatrix4(m.matrixWorld));
+  });
+  const low = Math.min(...all.map((v) => v.y));
+  const high = Math.max(...all.map((v) => v.y));
+  const wide = Math.max(...all.map((v) => Math.hypot(v.x, v.z)));
+  return Math.min(...all.filter((v) => v.y > low + 0.78 * (high - low)).map((v) => Math.hypot(v.x, v.z))) / wide;
+};
 const withPaintedLabels = <T,>(run: () => T): T => {
   const before = Object.getOwnPropertyDescriptor(globalThis, "document");
   const pen = new Proxy({} as Record<string, unknown>, {
@@ -372,8 +411,28 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       expect(withPicture).toEqual({ "shop.prop.whiskey_bottle": [0], "shop.prop.beer": [1], "shop.thing.die": [4], "shop.prop.extinguisher": [2], "shop.prop.tonic": [3] });
       expect(Object.values(said).every((v) => v.length === 1)).toBe(true);
       expect(shape.userData.triangles).toBe(triangles);
-      expect(at.position.count).toBe(CORNERS_WITH_SHEET);
+      // THE BEER IN THE SHAPE IS THE OPEN ONE, and the shape's corners are the sealed count less what the open beer
+      // has fewer. The cap's state is read from the models: the sealed one (the menu's) has a corner on its axis at
+      // its top, the served one has none nearer the axis than its well's wall.
+      const sealed = buildShopPropMesh("beer");
+      const served = buildShopThingMesh("beer", true);
+      const [sealedCount, servedCount] = [modelCount(sealed), modelCount(served)];
+      const [sealedTop, servedTop] = [nearestAxisAtTop(sealed), nearestAxisAtTop(served)];
+      expect(sealedTop, "the menu's beer is sealed: a corner on its axis at the top").toBeLessThan(0.01);
+      expect(servedTop, "the served beer is open: no corner near its axis at the top").toBeGreaterThan(0.25);
+      const beerInShape = joinedOff.filter((x) => x.parent?.name === "shop.prop.beer");
+      expect(beerInShape, "the beer is one joined shape").toHaveLength(1);
+      expect(beerInShape[0]!.geometry.attributes.position.count, "the beer in the shape has the served model's corners").toBe(servedCount.corners);
+      expect(trianglesOf(beerInShape[0]!), "and its triangles").toBe(servedCount.triangles);
+      expect(servedCount.triangles, "the open beer has the sealed one's triangles").toBe(sealedCount.triangles);
+      expect(sealedCount.corners - servedCount.corners, "what the open beer has fewer corners than the sealed one").toBe(SEALED_OVER_OPEN_CORNERS);
+      expect(at.position.count).toBe(CORNERS_WITH_SHEET_BEER_SEALED - (sealedCount.corners - servedCount.corners));
       expect(triangles).toBe(TRIANGLES_WITH_SHEET);
+      console.log(
+        `MEASURED the beer in the one shape: the menu's sealed model ${sealedCount.corners} corners, ${sealedCount.triangles} triangles, nearest corner to its axis at the top ${sealedTop.toFixed(3)} of its radius; ` +
+          `the served model ${servedCount.corners} corners, ${servedCount.triangles} triangles, ${servedTop.toFixed(3)}; in the shape ${beerInShape[0]!.geometry.attributes.position.count} corners; ` +
+          `the shape ${at.position.count} = ${CORNERS_WITH_SHEET_BEER_SEALED} - ${sealedCount.corners - servedCount.corners}`,
+      );
       console.log(
         `MEASURED one still shape, labels' pictures there, 21 resting things: shapes drawn in the frame for the bought things ${drawsOff} without it, ${drawsOn} with it (${joinedOff.length} joined shapes as 1; ${at.position.count} corners, ${triangles} triangles, ` +
           `${cornersWithPicture} corners of 6 things read one of the shop's pictures); still drawn by themselves: ${drawnIn(on.drawer).map(nameOf).join(", ")}; pictures in ${sheet.used()} of ${STILL_SHEET.labels.count + 1}`,
