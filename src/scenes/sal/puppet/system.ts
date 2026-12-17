@@ -36,7 +36,7 @@ import { kindOf } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
 import { moneyOf, nextPilePlace } from "../../table/money";
 import { serveWayOf } from "../../table/bought";
-import { serveAfterOf, servedThingOf } from "../built/serve";
+import { SERVE_PUSH_TICKS, serveAfterOf, servedThingOf } from "../built/serve";
 import { FINE, TAKE_ACTION, fineArgs, fineAskOf, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
 import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakAgainWaits, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
 import { rollBreakReachAt } from "../built/rollbreak";
@@ -1042,6 +1042,20 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const inbox: Response[] = s.inbox;
     s.inbox = [];
     const clearing = me === "Sal" && clearingAt(world.shop?.takeOff, T);
+    // B9869: a player's draw can arrive while a purchase is already in
+    // Sal's hand. Finish the carry and the push, not the whole recovery.
+    // During the first step the path may not exist yet. A floor delivery
+    // has no felt contact; let the shop finish that shove under the table.
+    const shopServe = me === "Sal" ? world.shop?.serve : null;
+    const sliding = shopServe?.phase === "sliding";
+    const served = sliding ? servedThingOf(world.things.list, shopServe) : null;
+    const way = served ? serveWayOf(world.things.list, served) : null;
+    const dealWaits = clearing || (sliding && (!way || way.byFloor || T <= way.downTick + SERVE_PUSH_TICKS));
+    const player = view?.seats?.You;
+    const playerOut = me === "Sal" && view && (view.nightOver || player?.folded || !player?.inHand);
+    if (playerOut && s.queue.length) {
+      s.queue = s.queue.filter(q => !(q.action === "deal the draw" && q.args[0] === "You" && dealsCards(q)));
+    }
     const musts: Response[] = [];
     let may: Response | null = null;
     let lookTo: string | null | undefined;
@@ -1052,13 +1066,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     let retreatNow = false;
     for (const r of inbox) {
       // The player's own exchange is accepted immediately, even during
-      // a committed removal. Keep its order for the first free puppet
+      // a committed removal or delivery. Keep its order for the first free puppet
       // step, not the end of an idle clip. The table keeps the new cards
       // in the deck until this same action starts (swapWaiting).
       if (me === "Sal" && dealsCards(r)) {
-        if (r.action === "deal the draw" && r.args?.[0] === "You" && view &&
-            (view.nightOver || view.seats.You.folded || !view.seats.You.inHand)) continue;
-        if (clearing) {
+        if (playerOut && r.action === "deal the draw" && r.args?.[0] === "You") continue;
+        if (dealWaits) {
           s.inbox.push(r);
           continue;
         }
@@ -1220,13 +1233,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         }
       }
       const pickingUp = s.foldOrderedAt !== undefined;
-      if (inRow || inTopUp || inTake || inBack || inBreak || (pickingUp && T < s.actionUntil)) {
+      const dealFirst = me === "Sal" && s.queue.length > 0 && dealsCards(s.queue[0]);
+      if (inRow || inTopUp || inTake || inBack || inBreak || (pickingUp && T < s.actionUntil) || (dealFirst && dealWaits)) {
         // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
         s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
         // A new order on the exact step the hands free up must not
-        // displace either the fold or the order waiting behind it.
-        const all = keeps || pickingUp || s.queue.some(q => q.foldOrderedAt !== undefined) ? [...s.queue, ...run] : run;
+        // displace a waiting deal, the fold or the order waiting behind it.
+        const all = keeps || pickingUp || dealFirst || s.queue.some(q => q.foldOrderedAt !== undefined) ? [...s.queue, ...run] : run;
         const lead = carry(all[0]) ? backLeadTicks(s, T, k, ch.homing) : 0;
         if (lead > 0) {
           // THE CARRY AFTER A CUT SIP (`backLeadTicks`): he rests while his hands walk home, the run waits.
@@ -1240,7 +1254,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         }
       }
       if (cards) s.cards = cards;
-    } else if (T >= orderedUntil(s) && s.queue.length > 0 && !(clearing && dealsCards(s.queue[0])) && !pushWaits(s, world, T)) {
+    } else if (T >= orderedUntil(s) && s.queue.length > 0 && !(dealWaits && dealsCards(s.queue[0])) && !pushWaits(s, world, T)) {
       const next = s.queue[0];
       const lead = me === "Sal" && carriesBack(next.action, next.args) ? backLeadTicks(s, T, k, ch.homing) : 0;
       if (lead > 0) {
@@ -1366,11 +1380,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         }
       }
     }
-    // Sal's shop serve (B368): keyed on `world.shop.serve`. Game actions (`musts`) always take precedence
-    // and can cut `"serve"` at any tick; when Sal is free and a serve is active, he runs `"serve"` until
-    // `world.shop.serve` clears.
+    // Sal's shop serve (B368): game actions take precedence, except that
+    // a deal waits for release above. His empty hand can come home later.
     if (me === "Sal") {
-      const shopServe = world.shop?.serve ?? null;
       if (shopServe) {
         if (s.action === "serve") {
           if (s.actionUntil <= T) s.actionUntil = T + k;
@@ -1380,8 +1392,6 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           // B385 2(d) & B388 #5: during the last third of the slide up to set-down (`downTick`),
           // Sal's eyes go to the served thing's place on the felt, then return to the player as his hand lets go.
           if (shopServe.phase === "sliding") {
-            const thing = servedThingOf(world.things.list, shopServe);
-            const way = thing ? serveWayOf(world.things.list, thing) : null;
             if (way && !way.byFloor) {
               const lastThirdStart = way.fromTick + Math.floor((way.downTick - way.fromTick) * (2 / 3));
               if (T >= lastThirdStart && T <= way.downTick) {
