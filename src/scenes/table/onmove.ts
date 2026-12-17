@@ -1161,7 +1161,7 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
       !(move.seat === "Donnie" && hyp2(move.from[0], move.from[2]) > TABLE.feltRadius)) {
     const size = kindOf(t.kind).size;
     const seen = memo ?? new Map<string, DrawnOnMove | null>();
-    const before: { g: Readonly<Thing>; layUnder: boolean }[] = [];
+    const before: { g: Readonly<Thing>; layUnder: boolean; under: Thing }[] = [];
     for (const under of list) {
       if (!under || under === t || under.kind !== "stack" || under.data.mvSeat !== move.seat || under.data.mvKind !== move.kind ||
           under.data.mvFirst !== move.first || under.data.mvSince !== move.actionSince ||
@@ -1174,13 +1174,38 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
       const was = drawnSeen(world, under, tick, seen);
       if (was?.hidden || (!was && under.where === "man")) continue;
       if (!layUnder && was && was.part !== "goes" && was.part !== "landed") continue;
-      before.push({ g: was ? { ...under, p: was.p, q: was.q } : under, layUnder });
+      before.push({ g: was ? { ...under, p: was.p, q: was.q } : under, layUnder, under });
     }
     // The lowest first: one it is put on may bring it under the next.
     before.sort((a, b) => a.g.p[1] - b.g.p[1] || (a.g.id < b.g.id ? -1 : 1));
-    for (const { g, layUnder } of before) {
+    const own = at.p[1];
+    const onto: { g: Readonly<Thing>; under: Thing }[] = [];
+    for (const { g, layUnder, under } of before) {
       if (!meets(at.p[0], at.p[2], yawOnWay, g, 0, size)) continue;
-      if (layUnder || (at.p[1] < g.p[1] + size[1] && at.p[1] > g.p[1] - size[1])) at.p[1] = Math.max(at.p[1], g.p[1] + size[1]);
+      if ((layUnder || (at.p[1] < g.p[1] + size[1] && at.p[1] > g.p[1] - size[1])) && g.p[1] + size[1] > at.p[1]) {
+        at.p[1] = g.p[1] + size[1];
+        onto.push({ g, under });
+      }
+    }
+    // It comes up onto its mate with no longer a step than they have: this makes its step from where it was drawn
+    // the tick before no longer than its own way's step there, than the step of the one it is put on, or than a
+    // thing's first step alone (`STEPS.goFirstStepM`) where those are shorter. So two a hand had a stack's height
+    // apart go on so, and of two it had at one height the upper is as its own way has it on the tick after the
+    // let go and on the other's top a tick later. MEASURED before this line (tests/table.awardride, night.first of
+    // seed 6, Donnie's call sent on tick 66548, his hand's hold of stack.Donnie.28 and stack.Sal.19 both at 750.7 mm
+    // on his let go): stack.Sal.19 was drawn 63.6 mm from the tick before (59.1 as its own way has it). Its own
+    // way is never lowered by this.
+    if (at.p[1] > own) {
+      const last = drawnSeen(world, t as Thing, tick - 1, seen);
+      if (last && !last.hidden) {
+        const across = hyp2(at.p[0] - last.p[0], at.p[2] - last.p[2]);
+        let most = Math.max(STEPS.goFirstStepM, Math.hypot(across, own - last.p[1]));
+        for (const { g, under } of onto) {
+          const gLast = drawnSeen(world, under, tick - 1, seen);
+          if (gLast && !gLast.hidden) most = Math.max(most, Math.hypot(g.p[0] - gLast.p[0], g.p[1] - gLast.p[1], g.p[2] - gLast.p[2]));
+        }
+        at.p[1] = Math.max(own, Math.min(at.p[1], last.p[1] + Math.sqrt(Math.max(0, most * most - across * across))));
+      }
     }
   }
   // Donnie slides a reserve pile off the rail in one grip, top stack first
