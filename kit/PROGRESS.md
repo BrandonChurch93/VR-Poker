@@ -50,6 +50,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 597, Dec 16, 2026, 8:49:34 PM MT. Decision needed: None. Delivered in the chat: VR Poker - Working Look 1548 - At the public table, 1549 - After the showdown, 1550 - Second ante paid and 1551 - Reading the wrist guide (1280x579 JPGs). Four different moments on signed-out public M, from the independent desktop visit. Attached the latest finished preview VR Poker - Table Test 27 - Keys back - 1280x720.mp4 again, a different hand on development 667ea71b1e. MEASURED: 540 frames, H.264 at 30 Hz, silent 18 seconds, 6439296 bytes, SHA256 16637ef4103ad60d04dd47591e915ed0cf9607d85e27881311640800e46875bb. Reviewed the four new pictures and sampled clip frames. Test 28 still being made.
+
 - Status 596, Dec 16, 2026, 8:29:34 PM MT. Decision needed: None. Attached VR Poker - Working Look 1544 - Pair at showdown (1280x791 JPG), 1545 - Leave on the wrist guide and 1546 - A new night without a reload (1280x720 PNGs), from the signed-out desktop visit to M. 1547 - Reaching for the rankings (1280x720 JPG) is a development view from before the pickup correction. VR Poker - Table Test 27 - Keys back - 1280x720.mp4, development 667ea71b1e, silent, 540 frames at 30 fps, 18 s, 6439296 bytes, SHA256 16637ef4103ad60d04dd47591e915ed0cf9607d85e27881311640800e46875bb. Checked the stills, the clip's contact sheet and the file. The clip is not a recording of the public hand.
 
 - Status 595. Dec 16, 2026, 8:04:59 PM MT. Decision needed: None. Direct to Brandon: VR Poker - Working Look 1540 - The keys at showdown, 1541 - Winning the keys back, 1542 - Back at your seat (1280x720 PNGs from Test 27 at 21326, 21342 and 21360), and 1543 - Sal takes the keys after a loss (1280x720 JPG, different mouse night 38139, 26928). Development pictures, not the public app. Attached the newest finished preview: VR Poker - Table Test 26 - Raising to the cap - 1280x720.mp4, 424 frames, 30 Hz, silent, 14.133 s, SHA256 14edc2abf77f9e005551939dd7a994874e4a2ac57d514ec852d9a2e43b845f32. Test 27 in progress.
@@ -690,13 +692,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 8:29 PM MT
+- Tick: Dec 16, 2026, 8:49 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 247 h 60 min (open); phase 4 247 h 60 min (open); phase 5 247 h 60 min (open); phase 6 23 h 15 min (open); phase 7 23 h 15 min (open).
-- Last status: Dec 16, 2026, 8:29 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 248 h 20 min (open); phase 4 248 h 20 min (open); phase 5 248 h 20 min (open); phase 6 23 h 35 min (open); phase 7 23 h 35 min (open).
+- Last status: Dec 16, 2026, 8:49 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2850,6 +2852,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - Dec 16, 8:05 to 8:29 PM MT, B9626 to B9640. B9626/27: compare direct seek to consecutive draws of the lost keys. Separate the one-tick ledger entry from physically reaching for an order's debit. B9628/29: keep shop collection and the signed-out visit independent. Test B9598 against ten nights with the same control cadence as before, no weakened order checks. B9630 to B9633: separate the hands fixtures, investigate the print delay and floor reach, keep the throw and tape tests apart, and follow the wrist back after a take. B9634 to B9637: check M independently on the public app; do not count stacks already leaving Sal's roll as available blockers; make the rankings card a real pickup and verify the men's reaches. B9638: explain the keyboard travel as well as the one-second contact and only change behavior for a reproduced bug. B9639/40: test a whole night through the capture path and separately check the transfer between two seated players after a debit. Keep the established timing unless there is a product failure.
 
+- Dec 16, 8:29 to 8:49 PM MT, B9641 to B9662 grouped. B9598 keeps physical collection and the unpaid guard; reproduce the five red expectations on the parent, then check deadlines from actual payment and safe landing rather than treating a reserved price as cash in Sal's hand. Do not weaken the 90 s queue or 600-tick take-off limits. B9652: one development candidate 63e5385a6 for the returning guide, busy wrist, cash counts, Donnie betting two, keys, tape, crowded floor and interrupted collection. Compare the inputs to the actual contact and the release, not just the step that queues a gesture. B9653 to B9662: test the combined line, separate replay and live hands, keep later changes on follow-up branches. No shader work in this candidate. Keep M public pending verification.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2977,6 +2981,8 @@ none
 none
 
 ## Open items
+
+- Dec 16, 8:49 PM MT. MEASURED on the development line: all five of the payment expectations also failed on the preceding code. The focused payment and capacity tests now pass, including separate no-room exits before and after payment. The ten-night queue trial (1151, not 1166) still has 25/134 over 5400 ticks, longest 8456. Check the dealer's time taking prices, overlapping business and where possible paying from one accessible pile without changing priority, requiring a player to wait to order or touching held cash. Other open work: combined controls verification, the hand cash follows through a change, high order volume, returned guide pickup, late tape eject, hands on prints. XR frame permission absent on M, physical Quest UNKNOWN. Same app only. No purchases authorized.
 
 - Dec 16, 8:29 PM MT. B9598: physical collection and the cap. Baseline 28 of 126 orders beyond 5400 ticks; development 25 of 134, still long. Five red tests on the latter, including four in shop.cap and one in shop.pricebeforeroom; compare the prior branch before deciding what is a fault in the game and what is a stale expectation. B9638: L needs travel then 60 ticks of contact; a brief released tap may still put up a strip of progress, not a leave. Open: rank card pickup, Sal's take and release, hands on the men's cash, two crowded floor cases, camera prints. Public wrapper does not grant XR; hardware UNKNOWN. Audio: 23 stand-ins last reported. No additional public address or spend authorized.
 
@@ -3146,6 +3152,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 8:49 PM MT. 1155-58 parent comparison complete, 1158 reproduced 5/5 red, 41 filtered out. 1166 on fd4f69da8 complete 4 files, 75/75, duration 299.50 s, minima 5410 MiB disk, 2233 MiB RAM. Separate stress run inside it: 3000 served in 1087790 ticks, plus 9 unpaid expiries, max 8 active; longest counted wait 1799 ticks, not the full interleaved-poker test. 1167 on 63e5385a6 started 8:45:37 PM MT, expected 9 minutes, limit 18, 81 checks green in the first ten files at the status. Test 28 expected about 9:05 PM. No paid work.
+
 - Dec 16, 8:29 PM MT. MEASURED: 1148 interrupted serve 28/28 in 100.61 s; 1150 shop checks 69 green, five red in 345.45 s. 1151 ten-night sample re-summed: 115 served and 19 other exits, no waiting orders left, no forced drops, worst 8456 ticks vs 11677 earlier (1117). Not identical order lists. 1152/53/54 stopped by memory guard at 1595/1594/1595 MiB; use bounded split checks or another sandbox rather than lowering the guard. 1155 started 8:29 PM, exact prior shop code d0be46324c, five-case comparison, expect 3 min, allow 6. No paid jobs.
 
 - Dec 16, 8:05 PM MT. MEASURED: 1143 and 1144 done; 1144 on the payment branch, 6/6, 16413 keyboard ticks, 40000 automatic ticks, no divergence. 1145 got through rough shaders (130 compiled, 65 linked, zero errors) before the 1559 MiB reserve stop. 1146 keys: 6 files 33/33, 150.13 seconds; outer command exit 1, cause not established. 1147 same clean code and six files, 33/33, 151.41 s, guarded exit 0. One ring at the reproduced mouse place of seed 38139; greatest separation during hold 18.6 mm, longest step 44.9 mm. 1148 started 8:04 PM on a new branch, 5 files around a purchase, the ante and service (estimate 5 min, allow 10). Test 27 and M checks continue.
@@ -3242,6 +3250,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 8:49 PM MT. Ten confirmed running, 20 min heartbeat and 120 min limit per assignment. sal_scene_second (keys grip and interrupted take-off), night_exit_builder (Test 28 and throw the returning guide), wrist_guide_builder (short vs held presses), gates_builder (types, parts, shaders, grips, deterministic night, build and independent desktop), whole_game_joiner (Sal's own change and raising four), table_builder_twenty (price and fine, full pile for collection), shop_builder (landing and use of all eighteen), talk_builder (serve after payment and wrist), men_builder (Vince and Donnie breaking a roll, betting three), shop_wire_builder (late Shift+T eject). All have the 63e5385a6 assignment. The 23-hand pair from gates is earlier 9dc0d4851f, not proof of the join.
 
 - Dec 16, 8:29 PM MT. Ten jobs: sal_scene_second (keys on direct seek, exit after removing a thing), night_exit_builder (ranking card, Test 28), wrist_guide_builder (released L, controls), gates_builder (independent M visit, continuous night), whole_game_joiner (Sal's own roll and leaving stacks), table_builder_twenty (debit on one tick; resumed, no time change), shop_builder (print hand and floor reach), talk_builder (after collection), men_builder (Donnie betting two, three), shop_wire_builder (tape controls). Each has a 20 min heartbeat and 120 min limit. No visual judging.
 
@@ -5212,6 +5222,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 16, 8:49 PM MT. MEASURED development origin/lead/b9652-table-controls 63e5385a69362796e6a9b83e8985ee7dd170d2fd over fd4f69da871cbeb7b1f669eae361d2fd4e1b68c6. Journal parent ea992ab18bc79bb93283ee6d3522852b63df2689. No gameplay pushed to main before Look lock; M still public.
+
 - Dec 16, 8:29 PM MT. Confirmed origin lead/b9624-serve-interrupt d0be46324c564798fef18bc1824015ece9c8c712. Journal parent b73a8368de9a11b4e1cfcdfa5483dffa2ec01dff. Public Build M, not the later gameplay line. That line stays off main before Look lock. B9598 is on a separate working branch.
 
 - Dec 16, 8:05 PM MT. MEASURED origin lead/b9599-pot-timing c460c20be7b8cdb07b2aaf52cfbde256a061e2e9 and lead/b9620-keys-grasp 9dc0d4851f0cb7153988182d925d802948efa80b. Journal parent 365679c4b6041b8a5a0e62da1ed60970e2764fc7. The public app has not changed.
@@ -5336,6 +5348,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 16, 2026, 8:49:34 PM MT. Status 597 directly to Brandon with four screenshots and the latest finished clip. No decision, routine notification suppressed, none held. Repeated the independent out/ verification against 16 Git blobs, 14 configured names and 15/15 SHA256 rows; manifest SHA256 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83. Reread build instructions, addenda, shared files, current journal, running agents and jobs. Quality paused, unjudged, 0/36 h, 18 h reserved. MEASURED ledger 501 V4 rows 16909 and 341 effects 8498, total 25407 of 25000, 407 over. The sound record counts 4162 on 117 unkept takes. No new paid calls. Continue gameplay now.
 
 - Dec 16, 2026, 8:29:34 PM MT. Status 596. Report directly, not through the former manager. No decision, routine notification suppressed, none held. This task checked the independent out/ copy against 16 Git blobs, 14 configured names, 15/15 SHA256 checks and manifest SHA256 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83. Reread active sections of the journal, build rules, addenda and shared files, ticked the clock and checked the workers. M files 127/127 exact on the local staged site; the desktop pictures show the pair, the guide and a new night. Keep desktop and hardware claims separate. No score, 0/36 h of quality used, 18 reserved. Ledger 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc: 501 eleven_v4 = 16909; 341 effects = 8498. Of the 25407 spent, 4162 on 117 takes not kept, 407 over the 25000 cap overall. No calls.
 
