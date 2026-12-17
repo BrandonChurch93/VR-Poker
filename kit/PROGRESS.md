@@ -53,6 +53,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 685, Dec 17, 2026, 1:53:41.682 PM MT. Direct to Brandon, Decision needed: None. Working Looks 1866 Keeping four hearts, 1867 Sliding the discard to Sal, 1868 One replacement face down. Originals in play/out/work/lead/Status685/original. Table Test 39 Trading the two of spades in Status685/draw/B10730-RanksDraw.mp4, 1280x720, 30 fps, 156 frames, 5.2 s stereo, SHA-256 1f2a1c8ed2a7685a9bd8c063ebdfef97511f00d0bb20d3493c6927c01c25b565. Four disposable copies shared. Private 3ccedd1b15303686c0f03b0cdd1430e4977f9333. Replacement arrives face down; return to the fan is after this clip. Caption partly covered. Routine notice suppressed. Held none.
+
 - Status 684, Dec 17, 2026, 1:43:35.256 PM MT. Delivered directly, Decision needed: None. Working Looks 1863 Choosing two to trade, 1864 The hundred-dollar pot, 1865 Wrist guide on hand two (896x504). Originals in play/out/work/lead/Status684/original, private f12c18fcc. Separate Table Test 38 Three antes before yours, 1280x720, 165 frames, stereo, 5.5 s, SHA-256 0cac17ce967320f9b8c2d9aa1210df42df98bf511107e2803d36902caaa96ac3. Four disposable copies shared. Routine notice suppressed. Held none.
 
 - Status 683, Dec 17, 2026, 1:30:59.323 PM MT. Direct to Brandon, Decision needed: None. Working Looks 1859 Five cards in hand, 1860 Cards back after tracking loss, 1861 Picking out one card, 1862 Drawing a replacement (704x396, private B10735 browser2 at 4968, 7414, 7612, 8519). MEASURED all four bytes and SHA-256 match the log before sharing copies. Table Test 38 Three antes before yours rebuilt from the three preserved parts, 0cac17ce967320f9b8c2d9aa1210df42df98bf511107e2803d36902caaa96ac3, 165 frames 30/s stereo, separate from this replay. All five delivered. Originals ABC10735-* in play/out/work/lead/Status683. Rebuild the movie from the parts before any reshare. Routine notice suppressed, held none.
@@ -848,13 +850,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 17, 2026, 1:44 PM MT
+- Tick: Dec 17, 2026, 1:54 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 265 h 15 min (open); phase 4 265 h 15 min (open); phase 5 265 h 15 min (open); phase 6 40 h 30 min (open); phase 7 40 h 30 min (open).
-- Last status: Dec 17, 2026, 1:43 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 265 h 25 min (open); phase 4 265 h 25 min (open); phase 5 265 h 25 min (open); phase 6 40 h 40 min (open); phase 7 40 h 40 min (open).
+- Last status: Dec 17, 2026, 1:53 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -3241,6 +3243,12 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - B10757 through B10763. MEASURED carryM B10726: 183/185 money, 10/11 selected rail, 3/4 floor. B10757 restrict use of the higher pointer intersection to actual money, never beside a standing prop. With that change the free-place bench went to 3/4 but left release missed by 13.0037 mm, worst step 40 vs 36.67667; T and U passed but J missed by 2.39 mm. V third pickup is separate. Do not raise the limits. B10758 test a fixed-end wrist rotation separately from M; reject any worsening seat contact. B10760 check RL with late-payment OR1 on 3, 5, 9, 22 and 1987. B10762 compare event-driven presses rather than a grace timer; STATED 17/22 to 22/22, verify on joined code. B10763 only consider a per-world cache with identity, reset and interleaved replay equality proven. Nothing here approves a picture, deploys the trial or authorizes spending.
 
+- B10764 through B10767, Dec 17, 1:44 to 1:54 PM MT. Follow Vince's paid raise through the wrist change and count the money, keep the fourth cassette player as well as the third in coverage, exercise interrupted rolls and the staked keys. B10767 MEASURED on the returned clean 3ccedd1b1 records, capture seed 1987: ended by leaving, 23 hands, 121452 card-count ticks without a fault, 647 lines with no repeats reported, all 17 core grip rows measured and passing. This checks a script, not a visitor and not Stop 3.
+
+- B10768 to B10770. MEASURED carryM/out/work/B10768: typecheck clean, 7 selected rows passed, 1 failed. High pickups with no drag must not slide to a new place. Forecast the stack's actual laid rotation on a copy and raise the wrist before the solid supports intervene. Left freeplace still missed by 13.05216 mm. B10769 keep the outward path separate: STATED first cuff still touches the seat, and the late lateral change worsens the neighbor; require a live body history. B10770 take the slide-press patches on the actual ABC history, not the artificial parent. Keep 166, 52 and 22, exercise 163 separately. No timer-based press.
+
+- B10771 and B10772. MEASURED official capture record 6b998d5acf7253620d16dcf041f30463a052384655bb8e6ed11562e19d827b02 at 3ccedd1b1, 10020 ticks, one deal, two betting rounds, no presses injected, 44/44 cues with file timing. The sound check in this record is null: five separate checks against matching earlier program statistics returned true. The 156-frame extract fails the full-hand preview check as expected. No full render. B10772 limit the raised mouse intersection to the player's own money; never let the other piles change the named place. MEASURED the original reach-boundary case now asks once on up and lands 0.00 mm off the given place with a 36.67 mm maximum wrist step and no glass movement. Check the pairs, then the broader suite without moving a limit.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3368,6 +3376,8 @@ none
 none
 
 ## Open items
+
+- Dec 17, 1:55 PM MT. Verify high, stationary and overlapping cash grips and shop deliveries before the next private join. Combine the controller recovery, cash and payment work, keep the real-time visitor separate from the stepped and scripted runs. Repeat the whole-night, hands, parts, host, shader and repeatability checks there. Recheck draw captions. Evidence for a full uncut preview does not yet exist. Keep O live; no extra public address, no more spending, no quality pass or sign-off.
 
 - Dec 17, 1:44 PM MT. B10745 stepped desktop and controller runs checked. Follow up with an unstepped visit, and preserve the non-preset second night. Correct cash release on the left, J and stationary V; verify the neighboring glass, reach, payout and chair cases. Validate the interrupted payments, repeated deliveries, stack paths, wrists, card and sound triggers on the same integrated version before replacing O. Hosting for immersive mode and physical Quest remain unverified. No extra paid calls or new public address.
 
@@ -3693,6 +3703,8 @@ none
 
 ## Running jobs
 
+- Dec 17, 1:55 PM MT. 73659 complete 1:53:55; 97766 started 1:54:11 on carryM, trace and reach-boundary finished, V/W 6 and 8 including paired cases next, estimate 3.5 minutes, hard limit 7 for that batch. Broad regression estimate 9 min, limit 18, single worker. About 906 MiB free locally, no local renders. B10730, B10767, B10771 finished on separate machine; no full render. B10754 unstepped visitor in progress.
+
 - Dec 17, 1:44 PM MT. 98653 completed, money and rail logs in carryM/out/work/B10726. Private B10745 packaged browser comparisons complete. Left release trace 73560 finished: isolated bench wrist discontinuity on 3685; ordinary freeplace reports 3830. About 1.1 GiB free on the lead, no rendering here. Separate machines: B10730 draw (156 frames, estimate 1:46 to 1:48); B10754 unstepped visitor begun 1:40:27. Local release work, targeted tests expected 3 minutes per batch (limit 6), broader money 9 (limit 18).
 
 - Dec 17, 1:31 PM MT. Local 98653 started 1:28:30 PM; planned 12 min, hard limit 24. Floor 3/4, typecheck clean, money underway, rail next. No renders in this workspace (816 MiB free). B10730 draw clip STATED 78/156, ETA 1:46 to 1:48, and talk siren ETA 1:38 on separate machines. Private B10745 sent for controller pack and replay; checks by 2:15.
@@ -3946,6 +3958,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 17, 1:55 PM MT. All ten processes checked running at 1:54. PM MT deadlines: table_builder_twenty 2:25 slide controls; men_builder 2:28 Vince; stereo_replay_builder 2:31 unstepped visitor; talk_builder 2:32 siren, fold, wordless; whole_game_joiner 2:33 RL and OR1; shop_builder 2:33 multiple deliveries; sal_scene_second 2:39 grips and interrupted rolls; shop_wire_builder 2:45 late G1.02 response; puppet_state_investigator 2:49 seated clearance; whole_hand_renderer 3:10 official replay, reported finished and available at 1:55. Check again by 2:14.
 
 - Dec 17, 1:44 PM MT. Ten active, check by 2:03. PM MT limits: sal_scene_second 1:55 interrupted roll and keys; table_builder_twenty 2:25 takeoff and slide controls; whole_hand_renderer 2:25 draw; men_builder 2:28 Vince; stereo_replay_builder 2:31 real visitor; talk_builder 2:32 siren, fold, wordless; whole_game_joiner 2:33 RL, OR1 nights; shop_builder 2:33 repeated boomboxes; puppet_state_investigator 2:37 wrists and seat; shop_wire_builder 2:45 slide versus price press. No idle quality team counted.
 
@@ -6065,6 +6079,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 17, 1:55 PM MT. Status 685 journal and clock, fetched main 1cb55682a6ba83a4b13e2055c29dc7c8d4702e9f. Game changes still on private test branches. No Sal join on main.
+
 - Dec 17, 1:44 PM MT. Status 684 journal and clock only, fetched main d4c4d9ccc746f0c1738670bc3debb1bcb7db715a. Cash, people and packaging trials remain separate.
 
 - Dec 17, 1:31 PM MT. Fetched and checked main 8a885720dba760e911d2d9275c84b0caedc2ee1e. Status 683 journal and clock only, no trial gameplay or Sal files to main. Private branches hold the new work.
@@ -6330,6 +6346,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 17, 1:44 to 1:55 PM MT. Status 685 delivered at 1:53 PM MT, next ordinary window 2:03:41.682 to 2:23:41.682 PM MT. After compaction read the current progress, AGENTS, kit rules, shared files, addenda and running work. Rechecked only copies: 15 hashes, 16 blobs at 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 and all 14 keys. Re-summed private f12c18fcc ledger: 842 rows, every running total correct, 501 V4 rows for 16909 plus 341 effects for 8498, total 25407, 407 over 25000. No purchase. Direct reports only. Continue the playable game, not a quality round.
 
 - Dec 17, 1:31 to 1:44 PM MT. Status 684 delivered at 1:43 MT. Rechecked the copy against all 15 manifest entries, 16 blobs at 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798, and 14 config entries. Ticked clock, reviewed the current AGENTS, kit, addenda and job roster. Direct reports only. Public O unchanged. Next regular window 1:53:35 to 2:13:35 PM MT. Continue building the playable game, no quality clock running.
 
