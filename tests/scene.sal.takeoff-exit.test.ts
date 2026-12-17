@@ -60,6 +60,7 @@ interface Naming {
   side: "L" | "R";
   wrist: { age: number; m: number };
   wristExit: { age: number; m: number };
+  tipExit: { age: number; m: number };
   tip: { age: number; m: number };
   clear: { age: number; m: number; bone: string };
   restClear: number;
@@ -88,6 +89,9 @@ interface Naming {
   /** Row 4 as measured, and every row that failed. */
   seek: string[];
   fails: string[];
+  /** The rows on ages 190 to 228 alone (the exit), and rows 1 and 2 on the ages before them. */
+  failsExit: string[];
+  failsBefore: string[];
 }
 
 /** How far a point stands from the solid of a standing disc (under 0: inside it). */
@@ -231,6 +235,7 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
           side: thing.p[0] < 0 ? "R" : "L",
           wrist: { age: -1, m: 0 },
           wristExit: { age: -1, m: 0 },
+          tipExit: { age: -1, m: 0 },
           tip: { age: -1, m: 0 },
           clear: { age: -1, m: Infinity, bone: "" },
           restClear: Infinity,
@@ -253,6 +258,8 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
           offEnd: -1,
           seek: [],
           fails: [],
+          failsExit: [],
+          failsBefore: [],
         };
         namings.push(open);
       }
@@ -283,6 +290,7 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
       }
       if (age >= EXIT_FROM) {
         if (step[s] > open.wristExit.m) open.wristExit = { age, m: step[s] };
+        if (tipStep[s] > open.tipExit.m) open.tipExit = { age, m: tipStep[s] };
         open.warm.set(age, placesOf());
         open.snaps.set(age, structuredClone(w));
         const sw = age >= TAKE_OFF_TICKS.away ? sweptOf(s) : { m: Infinity, bone: "" };
@@ -300,6 +308,7 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
         if (tipStep[s] > n.tip.m) n.tip = { age, m: tipStep[s] };
         if (step[s] > n.wrist.m) n.wrist = { age, m: step[s] };
         if (step[s] > n.wristExit.m) n.wristExit = { age, m: step[s] };
+        if (tipStep[s] > n.tipExit.m) n.tipExit = { age, m: tipStep[s] };
         if (step[s] > WRIST_STEP_M) n.over.push(`${age} wrist ${mm(step[s])}`);
         if (tipStep[s] > TIP_STEP_M) n.over.push(`${age} tip ${mm(tipStep[s])}`);
         if (relStep[s] > n.rel.m) n.rel = { age, m: relStep[s] };
@@ -352,18 +361,27 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
       }
     }
     n.seek.push(`${how}: ${count} of ${ages.length} ticks differ, most ${mm(worst)} mm${count ? ` (${worstBone}, age ${worstAge})` : ""}`);
+    if (count) n.failsExit.push(`${tier} ${n.thing} ${how}: ${count} of ${ages.length} ticks drawn otherwise than the night drew them; most ${mm(worst)} mm (${worstBone}) at age ${worstAge}`);
     if (count) n.fails.push(`${tier} ${n.thing} ${how}: ${count} of ${ages.length} ticks drawn otherwise than the night drew them; most ${mm(worst)} mm (${worstBone}) at age ${worstAge}`);
   };
   for (const n of namings) {
     const at = `${tier} named on ${n.tick} ${n.thing} hand_${n.side}`;
     // Row 1.
     if (n.wrist.m > WRIST_STEP_M) n.fails.push(`${at}: the wrist's longest step, ${mm(n.wrist.m)} mm into age ${n.wrist.age} (bar ${mm(WRIST_STEP_M)})`);
+    // Rows 1 and 2 again, apart: on the exit's ages alone, and on the ages before them.
+    const exitAges = `ages ${EXIT_FROM} to ${TAKE_OFF_TICKS.rest}`;
+    if (n.wristExit.m > WRIST_STEP_M) n.failsExit.push(`${at}, ${exitAges}: the wrist's longest step, ${mm(n.wristExit.m)} mm into age ${n.wristExit.age} (bar ${mm(WRIST_STEP_M)})`);
+    if (n.tipExit.m > TIP_STEP_M) n.failsExit.push(`${at}, ${exitAges}: largest fingertip step, ${mm(n.tipExit.m)} mm into age ${n.tipExit.age} (bar ${mm(TIP_STEP_M)})`);
+    const before = n.over.filter((o) => Number(o.split(" ")[0]) < EXIT_FROM);
+    if (before.length) n.failsBefore.push(`${at}, ages 1 to ${EXIT_FROM - 1}: over a bar (60 mm the wrist, 20 mm a fingertip): ${before.join(", ")}`);
     // Row 2.
     if (n.tip.m > TIP_STEP_M) n.fails.push(`${at}: largest fingertip step, ${mm(n.tip.m)} mm into age ${n.tip.age} (bar ${mm(TIP_STEP_M)})`);
     // Row 3.
+    if (!(n.clear.m >= CLEAR_M)) n.failsExit.push(`${at}: nearest bone to glass.Sal on the way home, ${mm(n.clear.m)} mm (${n.clear.bone}, age ${n.clear.age}; bar ${mm(CLEAR_M)})`);
     if (!(n.clear.m >= CLEAR_M)) n.fails.push(`${at}: nearest bone to glass.Sal on the way home, ${mm(n.clear.m)} mm (${n.clear.bone}, age ${n.clear.age}; bar ${mm(CLEAR_M)})`);
     // Row 4.
     const ages = [...n.snaps.keys()].sort((a, b) => a - b);
+    if (ages.length !== TAKE_OFF_TICKS.rest - EXIT_FROM + 1 || !n.quiet) n.failsExit.push(`${at}: ${ages.length} ticks copied of ${TAKE_OFF_TICKS.rest - EXIT_FROM + 1}`);
     if (ages.length !== TAKE_OFF_TICKS.rest - EXIT_FROM + 1 || !n.quiet) n.fails.push(`${at}: ${ages.length} ticks copied of ${TAKE_OFF_TICKS.rest - EXIT_FROM + 1}, a tick after it on which the shop names nothing ${n.quiet ? "found" : "NOT found"}`);
     else {
       differ(n, ages, "each tick by a direct seek", true);
@@ -401,6 +419,27 @@ const nightOf = (tier: "rough" | "film"): Promise<Naming[]> => {
 const meetsDeal = (n: Naming): boolean => n.acts.some((a) => a.split(" ")[1] === "deal");
 
 describe.each(["rough", "film"] as const)("%s: the taking hand's exit from a take-off the shop names (B9626, B9643)", (tier) => {
+  // B9697 (the lead): THE EXIT APART FROM WHAT COMES BEFORE IT. Rows 1 to 4 on ages 190 to 228 alone, of every
+  // take-off the shop names in the night, whatever he does through it. No bar moved: 60 mm, 20 mm, 20 mm from
+  // glass.Sal, every copy as the night drew it.
+  it("THE EXIT ALONE, ages 190 to 228 of every take-off: rows 1 to 4", async () => {
+    const all = await nightOf(tier);
+    expect(all.length, "things the shop named in the night").toBeGreaterThanOrEqual(3);
+    expect(all.some((n) => n.side === "L") && all.some((n) => n.side === "R"), "a take-off by each hand").toBe(true);
+    const fails = all.flatMap((n) => n.failsExit);
+    expect(fails, `${fails.length} rows failed`).toEqual([]);
+  });
+
+  // THE AGES BEFORE THE EXIT, 1 to 189, rows 1 and 2 at the same bars. RED as MEASURED on the lead's 2dded612
+  // (B9675), both tiers, with and without the change of takeoff.ts: the hairspray named on tick 11948, by his
+  // right hand, his action "look at his cards" from age 12: the wrist 86.6, 141.9 and 77.1 mm into ages 45, 51
+  // and 54. The same take-off drawn as if his idle had gone on: 25.6 mm at most from age 44 (a scratch man;
+  // the grip is laid on from age 40). KEPT RED: no bar moved, the case not taken out.
+  it("BEFORE THE EXIT, ages 1 to 189 of every take-off: rows 1 and 2", async () => {
+    const fails = (await nightOf(tier)).flatMap((n) => n.failsBefore);
+    expect(fails, `${fails.length} take-offs over a bar`).toEqual([]);
+  });
+
   it("through which he begins no deal: rows 1 to 4", async () => {
     const mine = (await nightOf(tier)).filter((n) => !meetsDeal(n));
     expect(mine.length, "things the shop named in the night, no deal begun in their take-off").toBeGreaterThanOrEqual(3);
