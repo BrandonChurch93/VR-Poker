@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { OWN_BREAK_VARIANT, ownBreakWaitsFor } from "../src/scenes/sal/puppet/system";
 import { PUSH_STEPS } from "../src/scenes/men/pushsteps";
+import { playedFor as donniePlayed } from "../src/scenes/donnie/built/played";
+import { playedFor as vincePlayed } from "../src/scenes/vince/built/played";
 
 const roll = (data: Record<string, unknown>, where = "table") => ({ id: "roll.Vince.0", kind: "roll", where, data });
 const own = { mvOwn: 100, mvSeat: "Vince", mvKind: "roll_in" };
@@ -33,8 +35,17 @@ describe("a man's own roll's break and the variant of his push", () => {
         const def = ACTIONS[action];
         expect(def, `${man} ${action}`).toBeDefined();
         expect(Number.isInteger(v) && v >= 0 && v < def!.variants, `${man} ${action} variant ${v} of ${def!.variants}`).toBe(true);
-        expect(PUSH_STEPS[`${man.toLowerCase()}.action.${action}.${v + 1}`], `${man} ${action} ${v + 1}`).toBeDefined();
+        // The clip his body plays for it, by his own played.ts (an action's name is not its clip's: "push a bet").
+        const names = new Set(Object.keys(PUSH_STEPS));
+        const clip = (man === "Donnie" ? donniePlayed : vincePlayed)(action, v, names).name;
+        expect(clip, `${man} ${action} ${v + 1}`).not.toBeNull();
+        expect(PUSH_STEPS[clip ?? ""], `${man} ${action} ${v + 1}: ${clip}`).toBeDefined();
       }
     }
+  });
+  it("the clips the exchanges are built on (men/reach.ts): Vince's raise.3, Donnie's push-a-bet.3", () => {
+    const names = new Set(Object.keys(PUSH_STEPS));
+    expect(vincePlayed("raise", OWN_BREAK_VARIANT.Vince!.raise!, names).name).toBe("vince.action.raise.3");
+    expect(donniePlayed("push a bet", OWN_BREAK_VARIANT.Donnie!["push a bet"]!, names).name).toBe("donnie.action.push-a-bet.3");
   });
 });
