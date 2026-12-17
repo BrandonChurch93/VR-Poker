@@ -25,6 +25,7 @@ import type { HandMove, HandSteps } from "../../table/handsteps";
 import { kindOf } from "../../table/kinds";
 import { stepsOnMove } from "../../table/onmove";
 import { RIGHT_CLEAR_CUSHION_M } from "./sip";
+import { salOwnRollHand } from "./ownroll";
 
 /** TUNING. */
 export const PAY = {
@@ -134,6 +135,18 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
     const isTop = d.mvFx === d.mvTx && d.mvFy === d.mvTy && d.mvFz === d.mvTz;
     if (!top || d.mvSince > Number(top.data.mvSince) || (d.mvSince === top.data.mvSince && isTop && !(top.data.mvFx === top.data.mvTx && top.data.mvFy === top.data.mvTy && top.data.mvFz === top.data.mvTz))) top = t;
   }
+  // HIS RAISE OUT OF HIS OWN ROLL WITH NONE OF HIS LYING (./ownroll.ts; the lead's B9616): every stack of it is out of
+  // his hand, so the loop above finds none of it; the lowest of the raise stands for the payment, if it is the latest begun.
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    const d = t?.data;
+    if (!t || !d || t.kind !== "stack" || d.mvSeat !== "Sal" || typeof d.mvSince !== "number" || d.mvSince > tick || t.heldBy !== null) continue;
+    // (His ante out of his own roll, the lead's B9725: the same, its one stack.)
+    // (His call of two out of his own roll, the lead's B9885 and B9903: the same, the lower of its two. A call that is
+    // not of his own roll's break has no `mvOwn` and is not found here, as before.)
+    if ((d.mvKind !== "raise" && d.mvKind !== "ante" && d.mvKind !== "call") || d.mvFromHand !== true || typeof d.mvOwn !== "number" || d.mvOwnLying !== 0 || d.mvNth !== 0) continue;
+    if (!top || d.mvSince > Number(top.data.mvSince)) top = t;
+  }
   if (!top) return null;
   const sm = stepsOnMove(list, top);
   if (!sm || sm.alone) return null;
@@ -141,11 +154,17 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
   const a = move.actionSince;
   // His hand is off the stack on the let go, or on the cut if that is first, and no later than his action's last tick
   // (a let go the clip has after its action's end is the table's to cut; his body is the next action's by then).
-  const off = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
+  // HIS OWN ROLL, BROKEN FOR THIS CALL (./ownroll.ts; the lead's B9582 and B9595): his fingers are on the roll first,
+  // then on the stacks out of it, and on this stack that lies after those. Null for every other payment.
+  const own = salOwnRollHand(move, steps, k);
+  // (`until`: his raise with one lying, the far way, B9708: his hand is kept at the place while the last of his change
+  // stands in his fingers, past this stack's let go. Absent for every other payment: as before.)
+  const off = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : Math.max(steps.letGo, own?.until ?? steps.letGo);
   const end = Math.max(steps.touch, Math.min(off, (move.actionUntil ?? off + 1) - 1));
   if (tick < a || tick > end + PAY.outTicks) return null;
+  const first = own ? own.since : steps.touch;
   // In: from the action's first step, on the stack a step before the touch and still on it at the touch.
-  const arrive = Math.max(a + 1, steps.touch - k);
+  const arrive = Math.max(a + 1, first - k);
   // The short ante reach has only four body steps. A full ease puts 69% of
   // the travel into the middle pair (67 mm in a step from "call the ante").
   // Blend toward even travel, keeping the start, touch and release unchanged.
@@ -157,7 +176,8 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
   if (!(share > 0)) return null;
   // The place on his body's last whole step of the action, from the touch on (before it: the place at the touch).
   const on = Math.min(tick, end);
-  const hold = steps.holdAt(Math.max(steps.touch, a + Math.floor((on - a) / k) * k));
+  const step = Math.max(first, a + Math.floor((on - a) / k) * k);
+  const hold = own ? own.at(step) : steps.holdAt(step);
   if (!hold.every(Number.isFinite)) return null;
   // Stacks of the one payment from more than one pile of his (MEASURED: call.2 since 7624, night.first, seed 1987,
   // two stacks 75 mm apart): his fingers are over the middle of where they lie, at the highest.

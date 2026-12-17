@@ -13,8 +13,9 @@
 //   "dealer"  the stamp's man is the dealer and the piece carries NO mark of an own break;
 //   "own"     the stamp's man is a seated man who is not the dealer and the piece carries the table's mark of an own
 //             break (`mvOwn`);
-//   anything else is UNCLASSIFIED (the dealer's stamp with an own mark; a man's stamp of a roll kind with no mark;
-//   a stamp's man who is no seated man) and is a fault by itself.
+//   anything else is UNCLASSIFIED (the dealer's stamp with an own mark on what is not his own roll; a man's stamp
+//   of a roll kind with no mark; a stamp's man who is no seated man) and is a fault by itself. (The dealer's own
+//   roll, B9617: see `routeOf`.)
 //
 // A SENDING THE TABLE WITHDREW IS NO BREAK THE DEALER CARRIED (the lead's B9243, Dec 16, 2026: "the six
 // replaced-sending 6145 rows ... diagnose and fix the gameplay faults or stale tests ... Do not relax any test gate";
@@ -86,10 +87,77 @@ export type Held = { broke: number; ticks: number; missed?: number; missedMm?: n
 export type HeldAfter = { tick: number; alone: boolean; air: number; mm: number; rest?: number };
 export type Route = "dealer" | "heldback" | "own" | "unclassified";
 
+// THE DEALER'S OWN ROLL (the lead's B9601, B9616 and B9617, Dec 16, 2026: "the tests-only audit for the dealer's own
+// roll ... Preserve own-break, touch, exclusion of others and change verification, no skipped tests"). The dealer is
+// a seated man with money of his own; a roll of HIS that he breaks for a push of his is his own break and is asked
+// all the own route asks, by the same numbers. It is on the own route ONLY where the table's mark is on it, no
+// withdrawn sending is, the piece is his by its id (`roll.<dealer>.N`, `stack.<dealer>.N`) AND its owner as first
+// read with the mark is the dealer himself (null is not taken). The dealer's stamp with an own mark on anything else
+// (another man's roll, a roll with no owner read, a piece of another seat) stays UNCLASSIFIED, a fault by itself, as
+// it was. A dealer's piece with NO mark is the dealer's route as it was, whoever owns it: nothing of that route is
+// changed here.
 export const routeOf = (r: RouteRow, dealer: string, men: readonly string[]): Route => {
   if (!men.includes(r.man)) return "unclassified";
-  if (r.man === dealer) return r.own ? "unclassified" : r.held ? "heldback" : "dealer";
+  if (r.man === dealer) {
+    if (!r.own) return r.held ? "heldback" : "dealer";
+    return !r.held && r.own.owner === dealer && r.id.split(".")[1] === dealer ? "own" : "unclassified";
+  }
   return r.own && !r.held ? "own" : "unclassified";
+};
+
+/** OWNER, of an own break with the table's mark (tests/table.awardride.test.ts, the stationary exchange, B9160): the
+ *  stamp's man is the roll's owner and the roll is his by its id. For a man who is not the dealer the two lines are
+ *  what they were (an owner not read, null, is not named). For the DEALER the owner must be read and be he himself
+ *  (B9617): his stamp with a mark on a roll that is not his own is a fault. */
+export const ownOwnerFaults = (man: string, dealer: string, rollId: string, owner: string | null): string[] => {
+  const out: string[] = [];
+  if (owner !== null && owner !== man) out.push(`OWNER the stamp's man ${man}, the roll's owner ${String(owner)}`);
+  if (man === dealer && owner !== man) out.push(`OWNER the stamp's man is the dealer and the roll's owner is ${String(owner)}: the dealer's own break is of his own roll alone`);
+  if (!rollId.startsWith(`roll.${man}.`)) out.push(`OWNER ${rollId} is not a roll of ${man}'s`);
+  return out;
+};
+
+/** A stamped piece of an own break with what its touch was read as (the row of tests/table.awardride.test.ts). */
+export type OwnPiece = RouteRow & { boneMm: number; rideBoneMm: number };
+/**
+ * THE MONEY AND THE TOUCH OF EVERY STACK OF AN OWN BREAK (the lead's B9616: "For roll change, the total of its five
+ * components at rest must equal five: only unspent change belongs in that man's pile; the ones paid are owner null
+ * in the pot, including all five in this call of six. Prove that along with the existing loose one, without
+ * weakening change or touch checks elsewhere"; B9617: "Only unspent residual change goes back to its owner/spot
+ * pile. Paid stacks rest owner null/spot pot; in the call of six that's all five opened plus the separate loose one.
+ * Check every one").
+ * `mates`: every other stamped piece that carries the mark of the roll's break (same man, same tick). Of them the
+ * stacks OUT OF THE ROLL are the "change_out" ones (unspent: not of his push) and the ones his push took out of his
+ * hand (`fromHand`: paid); the rest LAY in his piles and are of his push (paid).
+ *   COUNT  the stacks out of the roll, paid and unspent together, are as many as the roll is worth;
+ *   REST   each unspent one rests the man's, in his piles; each paid one, out of the roll or lying before, rests
+ *          no one's (owner null), in the pot; one not read to its rest is named and is no pass;
+ *   TOUCH  each of them, out of the roll or lying before, has his hand's steps, and a bone of his hand within the
+ *          bar at its touch and on every tick of its ride (the bar and the two readings are those asked of every
+ *          stack Vince and Donnie carry; the dealer's own are asked here because that question leaves him out).
+ * `ownLacks` above still asks each "change_out" row what it asked; nothing here stands in for it.
+ */
+export const ownMoneyLacks = (roll: RouteRow, mates: readonly OwnPiece[], worth: number, boneMostMm: number): string[] => {
+  const out: string[] = [];
+  const outOf = mates.filter((x) => x.kind === "change_out" || x.own?.fromHand === true);
+  const lay = mates.filter((x) => !outOf.includes(x));
+  const change = outOf.filter((x) => x.kind === "change_out");
+  const paid = outOf.filter((x) => x.kind !== "change_out");
+  if (outOf.length !== worth) out.push(`COUNT ${outOf.length} stacks out of the roll (paid ${paid.length}, unspent ${change.length}) for a roll worth ${worth}`);
+  for (const x of change) {
+    if (x.restOwner === undefined) out.push(`REST ${x.id} (unspent change) is not read to its rest`);
+    else if (x.restOwner !== roll.man || x.restSpot !== "pile") out.push(`REST ${x.id} (unspent change) rests owner ${x.restOwner}, spot ${String(x.restSpot)}: unspent change is ${roll.man}'s, in his piles`);
+  }
+  for (const x of [...paid, ...lay]) {
+    const what = lay.includes(x) ? "paid, it lay" : "paid, out of the roll";
+    if (x.restOwner === undefined) out.push(`REST ${x.id} (${what}) is not read to its rest`);
+    else if (x.restOwner !== "null" || x.restSpot !== "pot") out.push(`REST ${x.id} (${what}) rests owner ${x.restOwner}, spot ${String(x.restSpot)}: a paid stack is no one's, in the pot`);
+  }
+  for (const x of [...outOf, ...lay]) {
+    if (x.steps !== "hand") out.push(`TOUCH ${x.id} has no hand's steps (${x.steps})`);
+    else if (!(x.boneMm <= boneMostMm) || !(x.rideBoneMm <= boneMostMm)) out.push(`TOUCH ${x.id} no bone of ${roll.man}'s within ${boneMostMm} mm: at its touch ${x.boneMm.toFixed(1)} mm, on its ride most ${x.rideBoneMm.toFixed(1)} mm`);
+  }
+  return out;
 };
 
 /** Every row once, in exactly one list; `missing` and `twice` say what the split lost or doubled (by `id@sent`). */

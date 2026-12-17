@@ -686,10 +686,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
   /** How much of the lift over his money there is on this draw (B2905 (A); `moneyLiftShare`): 1 with money standing in his place. */
   let salMoneyShare = 1;
-  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false, railSink = 0): void => {
+  const _beforeRelease = new THREE.Quaternion();
+  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false, railSink = 0, share = 1): void => {
     root.updateMatrixWorld(true);
     for (const { side, arm, probes, tips, skin } of blendArms) {
       if (!arm || (onlySide && side !== onlySide)) continue;
+      if (share < 1) _beforeRelease.copy(arm.quaternion);
       for (let iter = 0; iter < 5; iter++) {
         let maxDip = 0;
         let worstX = 0;
@@ -764,6 +766,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (arm.parent) arm.parent.getWorldQuaternion(_parent);
         else _parent.identity();
         arm.quaternion.copy(_parent.invert()).multiply(_want);
+        arm.updateMatrixWorld(true);
+      }
+      // Ease the whole correction, not each iteration (that would apply the share up to five times).
+      if (share < 1) {
+        arm.quaternion.slerp(_beforeRelease, 1 - share);
         arm.updateMatrixWorld(true);
       }
     }
@@ -2470,6 +2477,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let serveArmOut: ServePlan | null = null;
     // B9633: the lean of a serve that ended is going out on this tick (./serve.ts, `leanOut`).
     let serveLeanOut = false;
+    // B9668: the arm that reached under going home while his other arm serves (./serve.ts, `sideOut`).
+    let serveSideOut: ServePlan | null = null;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -2482,6 +2491,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         servePlan = served.plan;
         leanRad = served.leanRad;
         payBesideServe = served.plan.side === "L";
+        serveSideOut = served.sideOut ?? null;
       } else {
         serveArmOut = served?.armOut ?? null;
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
@@ -2957,6 +2967,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (!fineStep && mayPlayLine && linePlay(world, tick)) order.push("line");
     else if (!fineStep && mayPlayLine && cashReach(world, tick)) order.push("cash");
     if (servePlan) {
+      // B9747: both hands get ready, then the spare goes home. Laid BEFORE the serving arm, which is
+      // solved last as it always was (MEASURED laid after it: the wrist's guard, asked once more, turned the
+      // hand that holds the thing, up to 37.0 mm into it on the slide's first ticks; tests/scene.sal.serve 8, 9).
+      if (serveSideOut && serveSideOut.side !== servePlan.side) {
+        serveRig.applyArm(serveSideOut, () => wristGuard.apply());
+        order.push("serveSideOut");
+      }
       // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
       // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
       const otherCollar = isSlidePlan ? slideCollar[servePlan.side === "L" ? "R" : "L"] : null;
@@ -3016,8 +3033,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
       liftBlendClearance(offSide, 0, 0, 1, true);
-      if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
-        liftBlendClearance(servePlan.side, 0, 0, 1, true);
+      if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable) {
+        // B9747: do not snap from a locked carry to full lift on the second tick of the push.
+        const lift = servePlan.releaseLift ?? (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99) ? 1 : 0);
+        if (lift > 0) liftBlendClearance(servePlan.side, 0, 0, 1, true, 0, lift);
       }
       order.push(isSlidePlan ? "slide" : "serve");
     }

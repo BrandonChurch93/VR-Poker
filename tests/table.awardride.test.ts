@@ -72,7 +72,7 @@ import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { ROLL_WAIT_MOST_SECONDS, STEPS, hasGiver, registerHandSteps, registerRollReach, waitingForHisAction } from "../src/scenes/table/handsteps";
 import { rollBreakReachAt } from "../src/scenes/sal/built/rollbreak";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
-import { OUT_OF_REACH_MOST_TICKS, heldBackLacks, ownLacks, routesOf, type Held } from "./table.rollroutes";
+import { OUT_OF_REACH_MOST_TICKS, heldBackLacks, ownLacks, ownMoneyLacks, ownOwnerFaults, routesOf, type Held } from "./table.rollroutes";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { owedStacksOf } from "../src/scenes/table/owed";
 import { blockedPaymentOf, ghostAtNightEnd, newOwedEnd, owedAtNightEnd, readOwedEnd, type Piece } from "./table.owedend";
@@ -1211,15 +1211,29 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // below are still in the dealer's assertion as they were. An own break is read from the table's own mark alone
     // (`mvOwn`, written by money.ts on the break's tick), never from a seed or a tick.
     const ownRolls = all.filter((r) => r.kind === "roll_in" && r.own);
+    // THE MONEY AND THE TOUCH OF EVERY STACK OF AN OWN BREAK (the lead's B9616 and B9617, Dec 16, 2026: "Only unspent
+    // residual change goes back to its owner/spot pile. Paid stacks rest owner null/spot pot; in the call of six
+    // that's all five opened plus the separate loose one. Check every one"; tests/table.rollroutes.ts,
+    // `ownMoneyLacks`). Asked softly below, with the exchange, of EVERY roll with the table's mark, the dealer's own
+    // and a man's alike; the dealer's route reads none of it.
+    const ownMoney: string[] = [];
     for (const r of ownRolls) {
       const o = r.own!;
       const held = (r.grip ?? []).filter((x) => x.part === "rides");
       const mates = all.filter((x) => x !== r && x.own && x.man === r.man && x.own.tick === o.tick);
+      {
+        const worthNow = Math.round(config.game.rollValue / config.game.stackValue);
+        const lacksNow = ownMoneyLacks(r, mates, worthNow, BONE_MOST_M * 1000);
+        for (const f of lacksNow) ownMoney.push(`${r.man}'s own break on ${o.tick} (${r.id}): ${f}`);
+        const sayM = (x: Row) => `${x.id.replace("stack.", "")} ${x.kind}${x.kind === "change_out" ? " (unspent)" : x.own!.fromHand ? " (paid, out of the roll)" : " (paid, it lay)"}: steps ${x.steps}, bone at the touch ${x.boneMm.toFixed(1)}, on its ride most ${x.rideBoneMm.toFixed(1)} mm; rest ${x.rest < 0 ? "NOT READ" : `+${x.rest - x.sent}`} owner ${String(x.restOwner)}, spot ${String(x.restSpot)}`;
+        const inPot = mates.filter((x) => x.restOwner === "null" && x.restSpot === "pot").length, inPile = mates.filter((x) => x.restOwner === r.man && x.restSpot === "pile").length;
+        console.log(`AWARDRIDE OWN BREAK MONEY ${r.id} (${r.man}'s own break on ${o.tick}), EVERY STACK WITH ITS MARK ${mates.length}: ${mates.map(sayM).join("; ") || "-"}. At rest no one's in the pot ${inPot}, ${r.man}'s in his piles ${inPile}, neither ${mates.length - inPot - inPile}; the roll worth ${worthNow}; the bar ${BONE_MOST_M * 1000} mm: ${lacksNow.length ? `FAULTS ${lacksNow.length}: ${lacksNow.join(" | ")}` : "whole"}`);
+      }
       const out = mates.filter((x) => x.kind === "change_out" || x.own!.fromHand);
       const lay = mates.filter((x) => !out.includes(x));
       const worth = Math.round(config.game.rollValue / config.game.stackValue);
       const mostOf = (xs: number[]) => (xs.length ? Math.max(...xs).toFixed(1) : "-");
-      console.log(`AWARDRIDE OWN BREAK ${r.id} sent ${r.sent} (the table's mark: broken on ${o.tick}): OWNERSHIP the stamp's man ${r.man}, the roll's owner ${String(o.owner)}, the dealer ${r.man === "Sal" ? "YES" : "no"}: ${r.man === o.owner && r.man !== "Sal" ? "his own" : "NOT HIS OWN"}; ACTION ${r.stampAlone ? "ALONE (he did not begin it)" : `his own, written +${r.stampKnown === undefined ? "-" : r.stampKnown - r.sent}, since +${Number(r.stampSince) - r.sent}`}, steps ${r.steps}; TOUCH +${r.touch - r.sent}, bone at the touch ${r.boneMm.toFixed(1)} mm (${r.boneAt}), let go +${r.letGo - r.sent}, in the grip ${held.length} ticks, bone most ${mostOf(held.map((x) => x.boneMm))} mm (the bar ${BONE_MOST_M * 1000}); IN PLACE: the stamp's from to where the mark says it lay ${(dist(r.from, o.lay) * 1000).toFixed(1)} mm, carried in the grip ${held.length >= 2 ? (dist(held[0]!.at, held.at(-1)!.at) * 1000).toFixed(1) : "-"} mm, its longest drawn step ${r.stepMm.toFixed(1)} mm; EXCHANGE: stacks out of it ${out.length} (change_out ${out.filter((x) => x.kind === "change_out").length}, of his push ${out.filter((x) => x.kind !== "change_out").length}), the roll's worth ${worth}: ${out.length === worth ? "exact" : "NOT EXACT"}; other stacks of the push that lay ${lay.length}; rest: owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
+      console.log(`AWARDRIDE OWN BREAK ${r.id} sent ${r.sent} (the table's mark: broken on ${o.tick}): OWNERSHIP the stamp's man ${r.man}, the roll's owner ${String(o.owner)}, the dealer ${r.man === "Sal" ? "YES" : "no"}: ${r.man === o.owner && r.id.startsWith(`roll.${r.man}.`) ? (r.man === "Sal" ? "his own (the dealer's own roll)" : "his own") : "NOT HIS OWN"}; ACTION ${r.stampAlone ? "ALONE (he did not begin it)" : `his own, written +${r.stampKnown === undefined ? "-" : r.stampKnown - r.sent}, since +${Number(r.stampSince) - r.sent}`}, steps ${r.steps}; TOUCH +${r.touch - r.sent}, bone at the touch ${r.boneMm.toFixed(1)} mm (${r.boneAt}), let go +${r.letGo - r.sent}, in the grip ${held.length} ticks, bone most ${mostOf(held.map((x) => x.boneMm))} mm (the bar ${BONE_MOST_M * 1000}); IN PLACE: the stamp's from to where the mark says it lay ${(dist(r.from, o.lay) * 1000).toFixed(1)} mm, carried in the grip ${held.length >= 2 ? (dist(held[0]!.at, held.at(-1)!.at) * 1000).toFixed(1) : "-"} mm, its longest drawn step ${r.stepMm.toFixed(1)} mm; EXCHANGE: stacks out of it ${out.length} (change_out ${out.filter((x) => x.kind === "change_out").length}, of his push ${out.filter((x) => x.kind !== "change_out").length}), the roll's worth ${worth}: ${out.length === worth ? "exact" : "NOT EXACT"}; other stacks of the push that lay ${lay.length}; rest: owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
       // THE RAW TRACE of the roll (the lead's B9139: "the raw trace for the 53.8 mm nearest point, its neighboring ticks and how it relates to the grip"): each tick his gesture comes to it and each tick it is drawn in his grip.
       const mmOf = (a: readonly number[]) => `(${a.map((q) => (q * 1000).toFixed(1)).join(", ")})`;
       console.log(`AWARDRIDE OWN BREAK TRACE ${r.id}, EVERY TICK FROM 10 BEFORE THE TOUCH TO 6 PAST THE LET GO (tick: part, his nearest bone mm and which, off where it lay mm${""}): ${(r.ownTrace ?? []).filter((x) => x.tick >= r.touch - 10 && x.tick <= r.letGo + 6).map((x) => `+${x.tick - r.sent}: ${x.hidden ? "NOT DRAWN" : x.part}, ${x.boneMm.toFixed(1)} ${x.boneAt}, ${(dist(x.at, o.lay) * 1000).toFixed(1)}`).join("; ") || "-"}`);
@@ -1276,7 +1290,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // roll with the table's mark, read from the table's own state (`ownPieces`, `ownSeen`); the dealer's assertions
     // below still read the same rows as they did and are not changed. What is asked here is the TABLE's part (the
     // wrist's builder's tests ask the hand's: the ticks it stands, the corner it stands on, the pad's pressure):
-    //   OWNER   the stamp's man is the roll's owner and is not the dealer;
+    //   OWNER   the stamp's man is the roll's owner; where he is the dealer, the roll is read as HIS (B9617: the
+    //           dealer's own roll. Before it, "and is not the dealer": his stamp on another's roll is still a fault);
     //   ACTION  the action written on the roll is the action he is drawn in on every tick the roll is shown from its
     //           writing on, and each piece carries that same action;
     //   EXACT   the stacks out of the roll are as many as the roll is worth, each stamped out of his hand;
@@ -1314,9 +1329,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         const outSeen = outE.map(([key, o]) => ({ o, seen: seenOf(key).filter((y) => !y.x.hidden) }));
         const outFirst = Math.min(...outSeen.map((x) => x.seen[0]?.tick ?? Infinity));
         // OWNER
-        if (roll.owner !== null && roll.owner !== man) ownFaults.push(`${tag}: OWNER the stamp's man ${man}, the roll's owner ${String(roll.owner)}`);
-        if (man === String(config.game.dealer)) ownFaults.push(`${tag}: OWNER the stamp's man is the dealer`);
-        if (!roll.id.startsWith(`roll.${man}.`)) ownFaults.push(`${tag}: OWNER ${roll.id} is not a roll of ${man}'s`);
+        // (B9617: the dealer's own roll is his own break; his stamp with the mark on any other roll is the fault it
+        // was. tests/table.rollroutes.ts, `ownOwnerFaults`: a man's two lines are word for word what they were.)
+        for (const f of ownOwnerFaults(man, String(config.game.dealer), roll.id, roll.owner)) ownFaults.push(`${tag}: ${f}`);
         // ACTION
         const actTicks = rollSeen.filter((y) => roll.act !== "" && y.x.act !== roll.act && y.tick > own + 1);
         if (roll.act === "") ownFaults.push(`${tag}: ACTION none was written on the roll`);
@@ -1376,6 +1391,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // route above: it is red here until a giver's owner registers its shape, or the lead rules it otherwise.
     expect.soft(ownGone.filter((g) => !g.marked).map((g) => `${g.id} out of ${g.seat}'s money on tick ${g.tick}: ${g.made.length} stacks made, no hand's move registered for it`), "rolls a man breaks himself that the table has no hand's move for (unregistered: OPEN, B9172, B9212)").toEqual([]);
     expect.soft(ownFaults, "a man's own break with the table's mark that is not the owner's own stationary, exact exchange (B9160)").toEqual([]);
+    expect.soft(ownMoney, "stacks of an own break that do not rest where the money is (unspent change his, in his piles; paid, no one's, in the pot), are not as many as the roll is worth, or have no bone of his hand at them (B9616, B9617)").toEqual([]);
     expect.soft(ownPairsFree, "stacks of one own break drawn in one another after a let go or before a touch (B9172)").toEqual([]);
     expect.soft(cutOff.map((p) => `pushed ${p.tick} to ${p.to.join(",")}`), "pots of the run not judged when its tail ends").toEqual([]);
     if (!TIE.length) expect(unrested.map(say), "stacks of the run not at rest when its tail ends").toEqual([]);

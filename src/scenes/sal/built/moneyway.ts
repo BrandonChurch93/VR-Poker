@@ -45,6 +45,17 @@ export interface MoneyOnWay {
 }
 
 const num = (v: unknown): number => (typeof v === "number" ? v : Number.NaN);
+/**
+ * A STACK OUT OF HIS HAND OF A ROLL OF HIS OWN HE BROKE FOR A PUSH (./ownroll.ts; the lead's B9635, Dec 16, 2026:
+ * "the one narrowly guarded own-break exclusion ... Preserve holds and real moved stacks"). The table makes it in
+ * the world where the roll lay, which is in his place, and its world way to the pot begins on a tick of its own; it
+ * STOOD nowhere (the table draws it in his hand from his hand's touch), so it does not leave his place and is not
+ * read where its way begins. The roll, and a stack of his that lay (not out of his hand), are read as they were.
+ * MEASURED before (tests/scene.sal.body-wholestep, night.first seed 1987, his call since 61364 on 89ca93237e): his
+ * right hold 5.63 mm in the off-step tick 61373 (the bar 5), on which a fifth such stack began its way.
+ */
+const outOfHisOwnRoll = (t: Readonly<Thing>): boolean =>
+  t.kind === "stack" && t.data.mvSeat === "Sal" && t.data.mvFromHand === true && typeof t.data.mvOwn === "number";
 const NONE: readonly MoneyOnWay[] = [];
 
 /**
@@ -63,6 +74,7 @@ export const moneyOnWay = (list: readonly Thing[] | undefined, tick: number): re
     const end = pathEnd(t);
     if (!(end > t0) || tick < t0 || tick > end) continue;
     if (inPlace(num(t.data.toX), num(t.data.toZ)) && t.data.pathThen !== "away") (coming ??= []).push(t);
+    else if (outOfHisOwnRoll(t)) continue;
     else if (t.where !== "table" && inPlace(num(t.data.fromX), num(t.data.fromZ)) && Number.isFinite(num(t.data.fromY))) {
       const yaw = t.kind === "roll" ? 0 : Number.isFinite(num(t.data.fromYaw)) ? num(t.data.fromYaw) : 0;
       (out ??= []).push({
