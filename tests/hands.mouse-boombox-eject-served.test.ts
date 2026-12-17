@@ -456,6 +456,47 @@ describe("Shift and T on each of three served boomboxes, first take (B9701, B970
     }, 120_000);
   }
 
+  // LEAVE (the lead's B9829: "Add Leave during press in your currently owned input tests"). The watch's keys as the
+  // mouse has them: W raises the watch, H opens its help, L held on the help leaves the night. Pressed at tick 30 of a
+  // brought press and L held through it and four seconds on (OWN NUMBER, past the help's own hold).
+  it("W, H and a held L at tick 30 of a brought press: the press is made once, the boombox is taken back and stays in the hand, no watch comes up, nothing of the watch is pressed, the night goes on", () => {
+    const { n, side } = takenOnce(1, "own");
+    const id = n.box()!.id;
+    const seen = { presses: [] as string[], watchUp: 0, hold: 0 };
+    const look = () => {
+      seen.presses.push(...n.world.hands.presses.filter((p) => p.startsWith("watch")));
+      if (n.world.ui.watchUp) seen.watchUp++;
+      if (n.world.ui.hold) seen.hold++;
+    };
+    const r = eject(n, side, BROUGHT_TICKS, (i) => {
+      look();
+      if (i === 30) n.key("watch", true);
+      if (i === 31) n.key("watch", false);
+      if (i === 32) n.key("help", true);
+      if (i === 33) n.key("help", false);
+      if (i === 34) n.key("leave", true);
+    });
+    const ended = r.read.endM;
+    const box0: Vec3 = [...moreOf(n.world)[side].thing!.p] as Vec3;
+    for (let i = 0; i < 240; i++) {
+      n.step(1);
+      look();
+    }
+    n.key("leave", false);
+    n.step(30);
+    look();
+    const after = dist(moreOf(n.world)[side].thing!.p as Vec3, box0);
+    console.log(`MEASURED W, H and a held L at tick 30 of a brought press: comings ${r.read.comings}, keys [${[...r.read.keys].join(" ")}], tape sounds [${r.tape.join(" ")}], door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"}; the boombox went ${(r.read.movedM * 1000).toFixed(1)} mm at the most, ended ${(ended * 1000).toFixed(2)} mm from where it was and went ${(after * 1000).toFixed(2)} mm in the four seconds after; the watch's presses [${seen.presses.join(" ")}], ticks with the watch up ${seen.watchUp}, ticks with a hold on the help ${seen.hold}, the night over ${n.world.game.view?.nightOver}; the ${side} hand holds ${n.world.hands[side].holds === id ? "the boombox" : n.world.hands[side].holds}`);
+    holdsThePress(n, side, r, "W, H and a held L", true);
+    expect(n.world.shop?.tapeDoorOpen).toBe(true);
+    expect(after, "the boombox still, L held on").toBeLessThan(0.001);
+    expect(seen.presses, "nothing of the watch pressed").toEqual([]);
+    expect(seen.watchUp, "ticks with the watch up").toBe(0);
+    expect(seen.hold, "ticks with a hold on the help").toBe(0);
+    expect(n.world.game.view?.nightOver ?? false, "the night goes on").toBe(false);
+    expect(n.world.hands[side].holds, "still in the hand").toBe(id);
+  }, 120_000);
+
   it("the button let go with the finger on the key (tick 66 of a brought press): heard once, no second coming onto a key, the door open, both hands come away", () => {
     const { n, side } = takenOnce(1, "own");
     const r = eject(n, side, BROUGHT_TICKS, (i) => {
