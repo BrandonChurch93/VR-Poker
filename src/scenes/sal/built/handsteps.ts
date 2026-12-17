@@ -20,6 +20,7 @@ export { makeSalFineGiver };
 import { backStepsOf, bakeBackReach, type BackReach } from "./back";
 import { slideBackStepsOf } from "./slideback";
 import { CHANGE_OUT, ROLL_IN, makeSalRollHomeGiver, rollBreakStepsOf } from "./rollbreak";
+import { REFUND } from "./rollbreak";
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -216,6 +217,8 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
     // 0b. A roll of the player's he breaks and the stacks of its change (./rollbreak.ts): his body has no clip
     // for it, his arm is laid by that plan, and the steps are the plan's.
     if ((move.kind as string) === ROLL_IN || (move.kind as string) === CHANGE_OUT) return rollHomeGiver?.(move) ?? rollBreakStepsOf(move);
+    // A price given back out of his hand (table/owedback.ts): his seated "break a roll" with no roll (./rollbreak.ts, REFUND).
+    if ((move.kind as string) === REFUND) return rollBreakStepsOf(move);
 
     // Resolve the clip that Sal's body actually plays for `move.action` / `move.variant`.
     const played = playedFor(move.action, move.variant, clipNames);

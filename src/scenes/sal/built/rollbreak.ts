@@ -44,6 +44,29 @@ export const ROLL_BREAK_ACTION = "break a roll";
 /** The table's kinds for the roll and for a stack of its change (table/handsteps.ts, `HandMoveKind`). */
 export const ROLL_IN = "roll_in";
 export const CHANGE_OUT = "change_out";
+/**
+ * A COLLECTED PRICE GIVEN BACK (table/owedback.ts; the lead's B9436 and B9442, Dec 16, 2026: "cash out of a real
+ * hold, remaining in the dealer's named gesture, no duplicate, no new payment or poker timing"). The table has the
+ * stacks in his hand (where "man") as his move "refund" to the player's pile. His hand for it is this file's
+ * "break a roll" with no roll: it goes to where the change is in it, carries the stacks out as a change's and lets
+ * them go before the player. Only the action he began FOR it is its (its argument is `REFUND`, and it began no
+ * earlier than the tick before the stamp's first), and that action is no roll's: a roll's break takes no stack
+ * of a refund and a refund's gesture no piece of a roll (the lead's B9457: "an ordinary break cannot be consumed
+ * as a refund or vice versa"). What the other is written on goes alone, as before this.
+ */
+export const REFUND = "refund";
+const freshFor = (since: unknown, first: unknown): boolean => typeof since === "number" && typeof first === "number" && since >= first - 1;
+/** Whether an action's arguments (a list, or the list as the stamp writes it) say the gesture that hands a price back. */
+const isBackAsk = (args: unknown): boolean => {
+  if (Array.isArray(args)) return args[0] === REFUND;
+  if (typeof args !== "string" || args.length < 4) return false;
+  try {
+    const a: unknown = JSON.parse(args);
+    return Array.isArray(a) && a[0] === REFUND;
+  } catch {
+    return false;
+  }
+};
 
 /** Shares of the action, ticks and metres of the plan. The three shares are his script's; the rest a design choice of this file. */
 export const ROLL_BREAK = {
@@ -252,8 +275,9 @@ export const rollBreakHoldAt = (b: Readonly<Way>, tick: number): Vec3 => {
  */
 export const rollBreakStepsOf = (move: Readonly<HandMove>): HandSteps | null => {
   const kind = move.kind as string;
-  if ((kind !== ROLL_IN && kind !== CHANGE_OUT) || move.action !== ROLL_BREAK_ACTION) return null;
+  if ((kind !== ROLL_IN && kind !== CHANGE_OUT && kind !== REFUND) || move.action !== ROLL_BREAK_ACTION) return null;
   const since = move.actionSince;
+  if ((kind === REFUND) !== isBackAsk(move.args) || (kind === REFUND && !freshFor(since, move.first))) return null;
   const until = move.actionUntil;
   if (typeof until !== "number" || !Number.isFinite(since) || !(until > since)) return null;
   // A break he stands for is laid by his standing body (`makeSalRollHomeGiver`): this seated plan has no step of it.
@@ -510,6 +534,16 @@ export const rollBreakChangeIsHis = (things: ThingsSlice | undefined, since: num
   things.list.some((t) => !!t && t.kind === "stack" && !!t.data && t.data.mvSeat === "Sal" && t.data.mvKind === CHANGE_OUT && t.data.mvAlone !== true && (typeof t.data.mvSince !== "number" || t.data.mvSince === since));
 
 /**
+ * Whether a price given back stands in his hand, its way not ended, with no action written on it yet (`REFUND`):
+ * what he reads on each step to begin the gesture that hands it back (system.ts). False once the table has written
+ * the stamp (with his action or alone), once it has left his hand, and once its way is ended (a night settled).
+ */
+export const rollBreakRefundWaits = (things: ThingsSlice | undefined): boolean =>
+  !!things &&
+  Array.isArray(things.list) &&
+  things.list.some((t) => !!t && t.kind === "stack" && t.where === "man" && !!t.data && t.data.path === true && t.data.mvSeat === "Sal" && t.data.mvKind === REFUND && t.data.mvAlone !== true && typeof t.data.mvSince !== "number");
+
+/**
  * Whether a broken roll stamped for his hand still waits for his action: no action is written on it, the table has
  * not sent it alone and it is not away. What he reads to keep a "break a roll" he could not begin (system.ts: one
  * asked while he serves).
@@ -595,7 +629,9 @@ export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forw
 const isPiece = (t: Readonly<Thing>): boolean => {
   const d = t.data;
   if (!d || d.mvSeat !== "Sal" || d.mvAction !== ROLL_BREAK_ACTION || d.mvAlone === true || standsFor(d.mvArgs)) return false;
-  if (!((d.mvKind === ROLL_IN && t.kind === "roll") || (d.mvKind === CHANGE_OUT && t.kind === "stack"))) return false;
+  const back = d.mvKind === REFUND && t.kind === "stack" && freshFor(d.mvSince, d.mvFirst);
+  if (back !== isBackAsk(d.mvArgs)) return false;
+  if (!back && !((d.mvKind === ROLL_IN && t.kind === "roll") || (d.mvKind === CHANGE_OUT && t.kind === "stack"))) return false;
   return Number.isFinite(num(d.mvSince)) && Number.isFinite(num(d.mvUntil)) && num(d.mvUntil) > num(d.mvSince);
 };
 
