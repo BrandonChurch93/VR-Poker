@@ -1,34 +1,83 @@
 // B9001: three real Buy taps, then W / H / hold L as Sal serves the second order.
 // No game state changes, injected moves, skipped service or synthetic hand steps.
+//
+// MIGRATED to the payment-first timeline (the lead's B9386, B9401, B9421, B9455, B9463; Dec 16, 2026). What
+// changed in the product: a price is charged, then the dealer takes its stacks off the player's pile, and only
+// then is the thing handed over (the shop names the order whose price is due, world.shop.priceDue; the table's
+// row is aimed at once: src/scenes/table/owed.ts). A price taken and then given back by the game (a leave, the
+// night's end) comes back off the dealer as the very stacks he took (src/scenes/table/owedback.ts, said once in
+// world.things.owedBack). Each expectation that changed, and why:
+//  1. At a take the order is NOT yet handed over (it was: handed first). It must still be the shop's (in its
+//     queue, held by the cap, or in its serve).
+//  2. The leave is pressed at a state of the night (a milestone read off the world), not at a counted delay
+//     (B9463): "in the reach", "taken", "handed" for the lighters; "first of four", "all four", "due lapsed"
+//     for the full table. The ticks are logged, not asserted.
+//  3. "A refunded second lighter stays unpaid" is now two cases: left in the dealer's reach (never touched: no
+//     stack leaves the pile) and left after the take (the taken stack comes back, once).
+//  4. The full table: the ninth price is due at once (the old "Premature collection" throw named the pay-first
+//     rule itself). The guard kept: its row keeps its spend and its date, never grows, and is aimed or reached
+//     only while the shop names it due. Its stacks are taken 1 then 3 (1, 2, 1 with the refused ante), and
+//     every one taken comes back on the leave.
+//  5. NOT REACHED in this script any more, stated not hidden: the ninth thing handed over. Paid for and held by
+//     the cap (src/shop/cap.ts: it waits for room, to the night's end, where its price is given back), it is
+//     not handed over before the keys offer ends the night; the old "delivered" branches (delay 750, 650, and
+//     the no-leave case) are replaced by what is measured: given back in full, once, the stacks back.
+//  6. The drift guard: the dollars are exact on every tick after the night's end (bank, card); the stacks are
+//     counted with those due back (owedBackOf); once the pile is shown whole it stays whole.
+// Every case: charged once per order, each order handed over or given back and never both, each stack taken
+// at most once, each stack that comes back one that was taken for a price given back, said once.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
-import { emptyWorld, type Vec3, type World } from "../src/core/world";
+import { emptyWorld, type Thing, type Vec3, type World } from "../src/core/world";
 import { mouseHands } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { getHouseCardLayout } from "../src/shop/card";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../src/shop/touch";
-import { isPastLineOf, moneyOf, potOf, stacksWorth } from "../src/scenes/table/money";
+import { isPastLineOf, moneyOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { drawnOnMove } from "../src/scenes/table/onmove";
 import { oweOf, stepOwed, takeNowOf } from "../src/scenes/table/owed";
+import { owedBackOf } from "../src/scenes/table/owedback";
 import { makeThing } from "../src/scenes/table/things";
 import { stepPaths } from "../src/scenes/table/cards";
 
-const leave = (delay: number | "refused", full = false, afterRefusal?: number) => {
+/** What a milestone reads: the world, and what the run has seen so far. */
+type Seen = { w: World; spends: number[]; takes: number[]; taken: Map<number, string[]> };
+type Plan = {
+  full?: boolean;
+  /** Try to ante a stack during the keys offer first (refused by the game). */
+  refusedAnte?: boolean;
+  /** The watch and its help are opened when this is first so (default: when `at` is). */
+  open?: (s: Seen) => boolean;
+  /** Leave is held from the first tick this is so, the help open. Absent: the player never leaves. */
+  at?: (s: Seen) => boolean;
+  /** Ticks stood after the last tap before anything else (the lighters; default 55). */
+  settle?: number;
+};
+
+/** The order whose price the shop names due (written by src/shop/engine.ts; read by src/scenes/table/owed.ts). */
+const dueOf = (w: World): string | undefined => (w.shop as { priceDue?: string }).priceDue;
+
+const leave = (plan: Plan) => {
+  const full = plan.full === true;
   const { systems } = makeSystems({ playerByHands: true });
   const engine = createEngine({ seed: 5, mode: "live", systems, autoplay: false });
   const w = engine.world;
   const mouse = mouseHands(config, tablePort);
   engine.setSource(mouse);
   const spends: number[] = [], takes: number[] = [], refunds: number[] = [], ended: number[] = [];
-  const drift: number[] = [];
+  const drift: number[] = [], miscount: number[] = [], banks = new Set<number>();
   const paid = new Set<string>();
+  const taken = new Map<number, string[]>();
+  const backs: { tick: number; things: string[]; stacks: number }[] = [];
   const lastPrice: number[] = [];
   const refused: string[] = [];
+  const seen: Seen = { w, spends, takes, taken };
   let kept = false;
   let offered = false;
-  let reached = false, left = -1;
+  let reached = false, left = -1, over = -1, landed = -1, dueBefore = 0, nineDue = false;
+  let boughtAtOver: string[] | null = null;
   const step = (n: number, until?: () => boolean) => {
     for (let i = 0; i < n && !w.game.over; i++) {
       engine.step(1);
@@ -46,28 +95,49 @@ const leave = (delay: number | "refused", full = false, afterRefusal?: number) =
       if (receipt?.tick === w.tick - 1) {
         takes.push(receipt.tick);
         for (const r of w.things.owedTakes!) {
+          const uid = "bought." + r.n;
           expect(r.spent).toBe(spends[r.n - 1]);
-          expect(w.shop.bought.some(o => o.uid === "bought." + r.n)).toBe(true);
+          // Pay first (1): taken before it is handed over, and for an order the shop still has.
+          expect(w.shop.bought.some(o => o.uid === uid)).toBe(false);
+          expect([...w.shop.orders, ...w.shop.held].some(o => o.uid === uid) || w.shop.serve?.uid === uid).toBe(true);
           if (r.n === 9) lastPrice.push(r.things.length);
           for (const id of r.things) {
             expect(paid.has(id)).toBe(false);
             paid.add(id);
           }
+          taken.set(r.n, [...(taken.get(r.n) ?? []), ...r.things]);
         }
       }
+      const back = w.things.owedBack;
+      if (back && back.tick !== backs[backs.length - 1]?.tick) backs.push({ tick: back.tick, things: [...back.things], stacks: back.stacks });
       if (full && w.shop.held.some(o => o.uid === "bought.9")) {
+        // (4) The ninth price's row: its spend and date kept, never more than its four stacks, never fewer than
+        // those not yet taken; aimed or reached only while the shop names it due (read a step behind).
         const row = w.things.owed?.find(r => r.n === 9);
-        if (w.tick > spends[8]! + 1 && (!row || row.aim || row.take || row.stacks !== 4 ||
-            row.spent !== spends[8] || row.since !== spends[8]! + 1)) throw Error("Premature collection at " + w.tick);
+        const got = taken.get(9)?.length ?? 0;
+        if (row && (row.spent !== spends[8] || row.since !== spends[8]! + 1 || row.stacks !== 4 - got))
+          throw Error("The ninth price's row changed at " + w.tick + ": " + JSON.stringify([row.spent, row.since, row.stacks, got]));
+        if (!row && got !== 4 && w.tick > spends[8]! + 1) throw Error("The ninth price's row lost at " + w.tick + " with " + got + " taken");
+        const due = dueOf(w) === "bought.9";
+        if (row && (row.aim || row.take) && !due && !nineDue) throw Error("Reached for a price not due at " + w.tick);
+        nineDue = due;
       }
       if (!v.nightOver && w.things.owed?.some(r => r.n === 2 && r.take)) reached = true;
-      if (v.nightOver && refunds[0]) {
-        const pile = moneyOf(w.things, "You");
-        const shown = pile.filter(t => t.where === "table" && !drawnOnMove(w, t, w.tick)?.hidden);
-        const expected = full ? 40 : 190;
-        if (v.seats.You.dollars !== expected || w.shop.card.dollars !== expected ||
-            shown.reduce((sum, t) => sum + stacksWorth(t), 0) * config.game.stackValue !== expected ||
-            w.hands.left.holds || w.hands.right.holds) drift.push(w.tick);
+      if (v.nightOver) {
+        if (over < 0) { over = w.tick; boughtAtOver = w.shop.bought.map(o => o.uid); }
+        // (6) Dollars exact; stacks counted with those due back; the pile once shown whole stays whole.
+        const bank = v.seats.You.dollars;
+        banks.add(bank);
+        if (w.shop.card.dollars !== bank) drift.push(w.tick);
+        const mine = moneyOf(w.things, "You");
+        const due = worthOf(owedBackOf(w) as Thing[]);
+        const count = worthOf(mine);
+        if ((count + due) * config.game.stackValue !== bank && (count + dueBefore) * config.game.stackValue !== bank) miscount.push(w.tick);
+        dueBefore = due;
+        const shown = mine.filter(t => t.where === "table" && t.data.path !== true && !drawnOnMove(w, t, w.tick)?.hidden);
+        const whole = worthOf(shown) * config.game.stackValue === bank && !w.hands.left.holds && !w.hands.right.holds;
+        if (whole && landed < 0) landed = w.tick;
+        if (!whole && landed >= 0) drift.push(w.tick);
       }
       if (until?.()) break;
     }
@@ -126,11 +196,11 @@ const leave = (delay: number | "refused", full = false, afterRefusal?: number) =
     expect(w.shop.serve).toBeNull();
     expect(offered).toBe(true);
     expect(w.game.view!.seats.You.dollars).toBe(0);
-  } else step(55);
+  } else step(plan.settle ?? 55);
   let refusedStack: string | undefined;
-  if (delay === "refused") {
-    // The nine taps exhausted the bank, but four physical stacks are still
-    // waiting for the last delivery. Try to ante one during the keys offer.
+  if (plan.refusedAnte) {
+    // The nine taps exhausted the bank, but physical stacks of the last price are still
+    // in the pile. Try to ante one during the keys offer.
     expect(w.game.pending?.what).toBe("stake_keys");
     const pot = () => potOf(w.things).map(t => t.id);
     const initial = pot();
@@ -152,17 +222,24 @@ const leave = (delay: number | "refused", full = false, afterRefusal?: number) =
     expect(w.shop.held.map(o => o.uid)).toEqual(["bought.9"]);
     expect(pot()).toEqual(initial);
     refusedStack = cash.id;
-    if (afterRefusal === undefined) {
+    if (!plan.at) {
       step(2700);
       expect(kept).toBe(true);
     }
   }
-  const exitDelay = delay === "refused" ? afterRefusal : delay;
-  if (exitDelay !== undefined) {
-    step(exitDelay);
+  const when = { open: -1, pressed: -1 };
+  if (plan.at) {
+    const first = plan.open ?? plan.at;
+    if (!first(seen)) step(8000, () => first(seen));
+    expect(first(seen)).toBe(true);
+    when.open = w.tick;
     key("KeyW", 60);
     key("KeyH", 90);
     expect(w.ui.helpOpen).toBe(true);
+    if (!plan.at(seen)) step(8000, () => plan.at!(seen));
+    expect(plan.at(seen)).toBe(true);
+    expect(w.game.view?.nightOver).toBeFalsy(); // the milestone is one of the night, not of its end
+    when.pressed = w.tick;
     mouse.push(w.tick, { type: "key", code: "KeyL", down: true });
     step(350, () => !!w.game.view?.nightOver);
     mouse.push(w.tick, { type: "key", code: "KeyL", down: false });
@@ -170,64 +247,98 @@ const leave = (delay: number | "refused", full = false, afterRefusal?: number) =
   step(5000);
   const bought = w.shop.bought.map(o => o.uid);
   const pile = moneyOf(w.things, "You").reduce((s, t) => s + stacksWorth(t), 0);
-  console.log({ delay, left, reached, spends, takes, refunds, ended, pile, bought, firstDrift: drift[0], end: w.tick });
+  const back = backs.flatMap(b => b.things);
+  console.log(JSON.stringify({ when, left, over, reached, spends, takes, refunds, ended, pile, bought, lastPrice, paid: paid.size,
+    backs: backs.map(b => [b.tick, b.things.length]), landed, firstDrift: drift[0], miscount: [miscount[0], miscount.length], end: w.tick }));
   expect(w.game.over).toBe(true);
   expect(w.shop.held).toEqual([]);
   expect(w.shop.orders).toEqual([]);
   expect(w.shop.serve).toBeNull();
+  expect(w.things.owed ?? []).toEqual([]);
+  // Once each: an order is handed over or its price is given back, never both; nothing is handed over after the
+  // night's end; each stack that came back was taken, for an order not handed over, and came back once.
+  expect(bought).toEqual(boughtAtOver);
+  expect(backs.length).toBeLessThanOrEqual(1);
+  expect(new Set(back).size).toBe(back.length);
+  const notHanded = [...taken.entries()].filter(([n]) => !bought.includes("bought." + n)).flatMap(([, ids]) => ids);
+  expect(back.slice().sort()).toEqual(notHanded.slice().sort());
+  for (const id of back) expect(moneyOf(w.things, "You").filter(t => t.id === id && t.where === "table")).toHaveLength(1);
+  // The stacks the house keeps are the dollars the player is down, exactly.
+  const start = config.game.startMoney / config.game.stackValue;
+  expect(paid.size - back.length).toBe(start - pile);
+  expect(pile * config.game.stackValue).toBe(w.game.view!.seats.You.dollars);
+  expect([...banks]).toEqual([w.game.view!.seats.You.dollars]);
+  expect(miscount).toEqual([]);
+  expect(landed).toBeGreaterThanOrEqual(0);
   if (refusedStack !== undefined) {
     expect(refused).toEqual(["push_stacks:not_now"]);
-    expect(w.things.owed ?? []).toEqual([]);
-    const wasRefunded = refunds[0] === 40;
-    expect(paid.has(refusedStack)).toBe(!wasRefunded);
-    const inPile = moneyOf(w.things, "You").filter(t => t.id === refusedStack && t.where === "table");
-    expect(inPile).toHaveLength(wasRefunded ? 1 : 0);
+    // The refused stack: the last of the four the dealer takes. Taken or not, it ends in the pile (5).
+    expect(paid.has(refusedStack)).toBe(lastPrice.reduce((sum, n) => sum + n, 0) === 4);
+    expect(back.includes(refusedStack)).toBe(paid.has(refusedStack));
+    expect(moneyOf(w.things, "You").filter(t => t.id === refusedStack && t.where === "table")).toHaveLength(1);
   }
-  return { left, reached, spends, takes, refunds, ended, pile, bought, firstDrift: drift[0], bank: w.game.view!.seats.You.dollars,
-    paid: paid.size, lastPrice };
+  return { left, reached, spends: spends.length, takes: takes.length, refunds, ended, pile, bought, firstDrift: drift[0],
+    bank: w.game.view!.seats.You.dollars, paid: paid.size, back: back.length, lastPrice, kept };
 };
 
+const lighterTaken = (s: Seen): boolean => s.takes.length >= 2;
+const ninth = (s: Seen): number => s.taken.get(9)?.length ?? 0;
+
 describe("the dealer collects only the prices still charged at goodbye", () => {
-  it.each([115, 210])("a refunded second lighter stays unpaid (watch delay %i)", delay => {
-    const result = leave(delay);
-    expect(result).toMatchObject({ reached: false, refunds: [10], ended: [10], bank: 190,
-      bought: ["bought.1"], pile: 19, firstDrift: undefined, takes: [4244], spends: [3832, 4534] });
+  it("a second lighter given back in the dealer's reach is never touched", () => {
+    // The watch is up before the second price is charged (no settle), so that Leave, held about 95 ticks, ends
+    // inside the dealer's reach of 119.
+    const result = leave({ settle: 0, open: s => s.takes.length >= 1, at: s => !!s.w.things.owed?.some(r => r.n === 2 && r.take) });
+    expect(result).toMatchObject({ reached: true, spends: 2, takes: 1, refunds: [10], ended: [10], bank: 190,
+      bought: ["bought.1"], pile: 19, paid: 1, back: 0, firstDrift: undefined });
+  }, 120_000);
+
+  it("a second lighter paid for and then given back comes back off the dealer, once", () => {
+    const result = leave({ at: lighterTaken });
+    expect(result).toMatchObject({ reached: true, spends: 2, takes: 2, refunds: [10], ended: [10], bank: 190,
+      bought: ["bought.1"], pile: 19, paid: 2, back: 1, firstDrift: undefined });
   }, 120_000);
 
   it("if delivered just before leaving, the second lighter is still collected", () => {
-    expect(leave(320)).toMatchObject({ reached: true, refunds: [0], ended: [0], bank: 180,
-      bought: ["bought.1", "bought.2"], pile: 18, takes: [4244, 4948], spends: [3832, 4534] });
+    // Leave is held from the tick the second lighter begins to slide: the hold ends after it is handed over and
+    // before the third is charged.
+    const result = leave({ open: lighterTaken, at: s => s.w.shop.serve?.uid === "bought.2" && s.w.shop.serve.phase === "sliding" });
+    expect(result).toMatchObject({ reached: true, spends: 2, takes: 2, refunds: [0], ended: [0], bank: 180,
+      bought: ["bought.1", "bought.2"], pile: 18, paid: 2, back: 0, firstDrift: undefined });
   }, 120_000);
 
-  it("returns the refused ante for collection after delivery and keeps the keys on timeout", () => {
-    const result = leave("refused", true);
-    expect(result.spends).toHaveLength(9);
-    expect(result.bought).toHaveLength(9);
-    expect(result.lastPrice.reduce((sum, n) => sum + n, 0)).toBe(4);
-    expect(result).toMatchObject({ refunds: [], bank: 0, pile: 0, paid: 20, firstDrift: undefined });
+  it("left as the third is charged: the second stays collected, the third is given back untouched", () => {
+    const result = leave({ open: lighterTaken, at: s => s.w.shop.bought.some(o => o.uid === "bought.2") });
+    expect(result).toMatchObject({ reached: true, spends: 3, takes: 2, refunds: [10], ended: [10], bank: 180,
+      bought: ["bought.1", "bought.2"], pile: 18, paid: 2, back: 0, firstDrift: undefined });
   }, 120_000);
 
-  it.each([110, 650])("follows the same refused stack through goodbye (delay %i after return)", delay => {
-    const result = leave("refused", true, delay);
-    const delivered = delay === 650;
-    const back = delivered ? 0 : 40;
-    expect(result.spends).toHaveLength(9);
-    expect(result.bought).toHaveLength(delivered ? 9 : 8);
-    expect(result).toMatchObject({ refunds: [back], ended: [back], bank: back, pile: back / 10,
-      paid: delivered ? 20 : 16, firstDrift: undefined, lastPrice: delivered ? [2, 2] : [] });
+  it("the refused ante is taken last for the ninth price; the keys time out and all four come back", () => {
+    const result = leave({ full: true, refusedAnte: true });
+    expect(result).toMatchObject({ spends: 9, refunds: [], ended: [40], bank: 40, pile: 4, paid: 20, back: 4,
+      lastPrice: [1, 2, 1], kept: true, firstDrift: undefined });
+    expect(result.bought).toHaveLength(8);
   }, 120_000);
 
-  // With the ante still due the shop charges the last dollars BEFORE it
-  // makes room. Previously Sal collected one stack at 9524 and three more
-  // at 9824 for a purchase refunded in full on either of the first exits.
-  it.each([145, 340, 750])("last four stacks, full table and keys offer (exit delay %i)", delay => {
-    const result = leave(delay, true);
-    expect(result.spends).toHaveLength(9);
-    const delivered = delay === 750;
-    expect(result.bought).toHaveLength(delivered ? 9 : 8);
-    const back = delivered ? 0 : 40;
-    expect(result).toMatchObject({ refunds: [back], ended: [back], bank: back, pile: back / 10,
-      paid: delivered ? 20 : 16, firstDrift: undefined, lastPrice: delivered ? [1, 3] : [] });
+  it.each([["at once", 19, 3, [1, 2]], ["after the fourth stack is taken", 20, 4, [1, 2, 1]]] as const)(
+    "follows the same refused stack through goodbye (%s)", (name, paid, back, lastPrice) => {
+      const result = leave({ full: true, refusedAnte: true, at: name === "at once" ? () => true : s => ninth(s) === 4 });
+      expect(result.bought).toHaveLength(8);
+      expect(result).toMatchObject({ spends: 9, refunds: [40], ended: [40], bank: 40, pile: 4, paid, back,
+        lastPrice: [...lastPrice], firstDrift: undefined });
+    }, 120_000);
+
+  // With the ante still due the shop charges the last dollars and names the price due BEFORE it makes room:
+  // Sal takes one stack, then three, while the thing waits under the table. Every exit gives all 40 back.
+  it.each([
+    ["first of four", (s: Seen) => ninth(s) >= 1, 17, 1, [1]],
+    ["all four", (s: Seen) => ninth(s) === 4, 20, 4, [1, 3]],
+    ["due lapsed", (s: Seen) => ninth(s) === 4 && dueOf(s.w) === undefined, 20, 4, [1, 3]],
+  ] as const)("last four stacks, full table and keys offer (left: %s)", (name, at, paid, back, lastPrice) => {
+    const result = leave({ full: true, at, ...(name === "due lapsed" ? { open: (s: Seen) => ninth(s) === 4 } : {}) });
+    expect(result.bought).toHaveLength(8);
+    expect(result).toMatchObject({ spends: 9, refunds: [40], ended: [40], bank: 40, pile: 4, paid, back,
+      lastPrice: [...lastPrice], firstDrift: undefined });
   }, 120_000);
 });
 
