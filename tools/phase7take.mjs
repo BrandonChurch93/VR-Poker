@@ -367,7 +367,9 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   const clock = clockNumbers(config);
   const hz = clock.tickHz;
 
-  const night = startNight({ preset: PRESET, seed: useSeed, mode: "capture", autoplay: ranks ? false : undefined });
+  // write(0) records the preset's initial hands before the first scripted step.
+  // Both call-through openings are manual there too. Leave the ordinary preset alone.
+  const night = startNight({ preset: PRESET, seed: useSeed, mode: "capture", ...(callThrough ? { autoplay: false } : {}) });
   const intro = ranks ? 1150 : 0;
   const approach = ranks ? 60 : 0;
   const { watchSeat } = ranks ? await fromSrc("hands", "watch-seat.ts") : {};
