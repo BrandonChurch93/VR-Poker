@@ -153,31 +153,35 @@ const steps = (label: string, r: ReturnType<typeof lift>) => {
   return by;
 };
 
-describe("a thing lifted from the floor goes up without a jump (B10081)", () => {
-  it("the extinguisher by the floor on the right, lifted by the right hand: no step in a tick past the bound", () => {
-    const r = lift(["whiskey_bottle", "extinguisher"], 1, "own", tablePort, "middle");
-    expect(r.took, "the right hand took it").toBe("right");
-    const by = steps("extinguisher right floor, right hand", r);
-    expect(by[0]!.mm / 1000, "the longest step of its middle in a tick, metres").toBeLessThanOrEqual(STEP_MOST_M);
-  }, 600_000);
-  it("the extinguisher by the floor on the right, lifted by the left hand: no step in a tick past the bound", () => {
-    const r = lift(["whiskey_bottle", "extinguisher"], 1, "across", tablePort, "middle");
-    expect(r.took, "the left hand took it").toBe("left");
-    const by = steps("extinguisher right floor, left hand", r);
-    expect(by[0]!.mm / 1000, "the longest step of its middle in a tick, metres").toBeLessThanOrEqual(STEP_MOST_M);
-  }, 600_000);
-  it("the camera by the floor on the right, lifted by the right hand: no step in a tick past the bound", () => {
-    const r = lift(["whiskey_bottle", "camera"], 1, "own");
-    expect(r.took, "the right hand took it").toBe("right");
-    const by = steps("camera right floor, right hand", r);
-    expect(by[0]!.mm / 1000, "the longest step of its middle in a tick, metres").toBeLessThanOrEqual(STEP_MOST_M);
-  }, 600_000);
-  it("the boombox by the floor, lifted by the right hand and by the left: no step in a tick past the bound", () => {
-    for (const which of ["own", "across"] as const) {
-      const r = lift(["boombox"], 0, which, tablePort, "middle");
-      expect(r.took, "a hand took it").not.toBeNull();
-      const by = steps(`boombox floor, ${which} hand`, r);
+describe("a thing lifted from the floor goes up without a jump (B10081, B10119)", () => {
+  for (const [kind, which] of [
+    ["extinguisher", "own"], ["extinguisher", "across"], ["camera", "own"],
+    ["boombox", "own"], ["boombox", "across"],
+  ] as const) {
+    const label = `${kind} floor, ${which} hand`;
+    let result: ReturnType<typeof lift> | undefined;
+    const read = () => {
+      const box = kind === "boombox";
+      const r = result ??= lift(box ? [kind] : ["whiskey_bottle", kind], box ? 0 : 1, which, tablePort, kind === "camera" ? "top" : "middle");
+      expect(r.where).toBe("floor");
+      if (!box) expect(r.lay[0]).toBeGreaterThan(0);
+      expect(r.took).toBe(r.hand);
+      expect(r.holds).toBe(r.thing);
+      expect(r.held.length).toBeGreaterThan(340);
+      expect(r.held.length).toBe(r.leanUpTick + 340 - r.held[0]!.tick + 1);
+      return r;
+    };
+    it(`${label}: no jump of the solid wrist`, () => {
+      const { held } = read();
+      const over = Math.max(...held.map((v) => dist(v.wrist, v.real)));
+      const wrist = Math.max(...held.slice(1).map((v, i) => dist(v.wrist, held[i]!.wrist)));
+      console.log(`B10119 ${label}: largest wrist error ${(1000 * over).toFixed(2)} mm, step ${(1000 * wrist).toFixed(2)} mm`);
+      expect.soft(over).toBeLessThanOrEqual(0.005);
+      expect(wrist).toBeLessThanOrEqual(0.04);
+    }, 600_000);
+    it(`${label}: no swing past the bound`, () => {
+      const by = steps(label, read());
       expect(by[0]!.mm / 1000, "the longest step of its middle in a tick, metres").toBeLessThanOrEqual(STEP_MOST_M);
-    }
-  }, 600_000);
+    }, 600_000);
+  }
 });
