@@ -3,7 +3,8 @@
 // system makes the things on the next. The cracked roll itself is named in world.shop.gone on the same tick.
 // The names were settled with the table's builder (Dec 4, 2026): `made: { id, kind, count, from }[]`.
 import { describe, expect, it } from "vitest";
-import { startNight } from "../src/capture/worldtake";
+import { startNight, type StartedNight } from "../src/capture/worldtake";
+import { servedPurchase } from "./shop.served";
 import { config } from "../src/core/config";
 import type { ShopMade } from "../src/core/world";
 import { KINDS } from "../src/scenes/table/kinds";
@@ -13,8 +14,7 @@ const HZ = config.clock.tickHz;
 const use = (action: Record<string, unknown>): string => `shop.use:${JSON.stringify(action)}`;
 
 /** Runs a night with a script and gives back every tick on which the shop named something made or sent away. */
-const run = (script: { tick: number; presses: string[] }[], ticks: number) => {
-  const night = startNight({ preset: "night.later", script });
+const run = (night: StartedNight, ticks: number) => {
   const w = night.engine.world;
   const made: { tick: number; rows: ShopMade[] }[] = [];
   const gone: { tick: number; ids: string[] }[] = [];
@@ -31,31 +31,27 @@ const run = (script: { tick: number; presses: string[] }[], ticks: number) => {
 
 describe("what a use makes (world.shop.made)", () => {
   it("is empty in a new world and on every tick of a night in which nothing is used", () => {
-    const r = run([{ tick: 30, presses: ["shop.buy:quarters"] }], 12 * HZ);
+    const r = run(servedPurchase("quarters", []).night, 12 * HZ);
     expect(r.world.shop.bought.map((b) => b.item)).toEqual(["quarters"]);
     expect(r.made).toEqual([]);
     expect(r.gone).toEqual([]);
   });
 
   it("a roll cracked: for one tick, loose quarters out of the roll and the roll itself sent away; a quarter can still be thrown after", () => {
-    const r = run(
-      [
-        { tick: 30, presses: ["shop.buy:quarters"] },
-        { tick: 600, presses: [use({ item: "quarters", kind: "crack_roll" })] },
-        { tick: 720, presses: [use({ item: "quarters", kind: "throw_at_man", man: "Donnie" })] },
-        // a second crack: there is no roll left to crack, so nothing more is made
-        { tick: 840, presses: [use({ item: "quarters", kind: "crack_roll" })] },
-      ],
-      16 * HZ,
-    );
+    const { night, ready } = servedPurchase("quarters", [
+      { tick: 0, presses: [use({ item: "quarters", kind: "crack_roll" })] },
+      { tick: 120, presses: [use({ item: "quarters", kind: "throw_at_man", man: "Donnie" })] },
+      // a second crack: there is no roll left to crack, so nothing more is made
+      { tick: 240, presses: [use({ item: "quarters", kind: "crack_roll" })] },
+    ]);
+    const r = run(night, 16 * HZ);
     const count = Math.min(QUARTERS_OUT_OF_A_ROLL, config.shop.maxLooseOfAKind);
     expect(count).toBeGreaterThan(0);
     expect(r.made).toHaveLength(1);
     expect(r.made[0].rows).toEqual([{ id: "made.1", kind: "quarter", count, from: "bought.1" }]);
     // the roll is named in `gone` on the same tick, and only then
     expect(r.gone).toEqual([{ tick: r.made[0].tick, ids: ["bought.1"] }]);
-    expect(r.made[0].tick).toBeGreaterThanOrEqual(600);
-    expect(r.made[0].tick).toBeLessThanOrEqual(602);
+    expect(r.made[0].tick).toBe(ready + 1);
     // the kind is a row of the table's list
     expect(Object.prototype.hasOwnProperty.call(KINDS, "quarter")).toBe(true);
     // the throw after the crack was not refused: its sound was made
@@ -66,9 +62,11 @@ describe("what a use makes (world.shop.made)", () => {
   it("the camera: each shot makes one print out of the camera, and a print no longer kept is sent away by its made name", () => {
     const every = Math.round(config.shop.cameraRechargeSeconds * HZ) + 30;
     const shots = config.shop.printsKept + 1;
-    const script = [{ tick: 30, presses: ["shop.buy:camera"] }];
-    for (let i = 0; i < shots; i++) script.push({ tick: 600 + i * every, presses: [use({ item: "camera", kind: "snap", centerMan: null })] });
-    const r = run(script, 600 + shots * every + 60);
+    const { night, ready } = servedPurchase("camera", Array.from({ length: shots }, (_, i) => ({
+      tick: i * every, presses: [use({ item: "camera", kind: "snap", centerMan: null })],
+    })));
+    const r = run(night, shots * every + 60);
+    expect(r.made.map(m => m.tick)).toEqual(Array.from({ length: shots }, (_, i) => ready + i * every + 1));
     expect(r.made.map((m) => m.rows)).toEqual(Array.from({ length: shots }, (_, i) => [{ id: `made.${i + 1}`, kind: "print", count: 1, from: "bought.1" }]));
     // the first print is the one dropped when the one past shop.printsKept comes out; the camera stays
     expect(r.gone).toEqual([{ tick: r.made[shots - 1].tick, ids: ["made.1"] }]);
@@ -77,26 +75,22 @@ describe("what a use makes (world.shop.made)", () => {
   });
 
   it("a shot while the flash recharges makes nothing", () => {
-    const r = run(
-      [
-        { tick: 30, presses: ["shop.buy:camera"] },
-        { tick: 600, presses: [use({ item: "camera", kind: "snap", centerMan: null })] },
-        { tick: 620, presses: [use({ item: "camera", kind: "snap", centerMan: null })] },
-      ],
-      12 * HZ,
-    );
+    const { night, ready } = servedPurchase("camera", [
+      { tick: 0, presses: [use({ item: "camera", kind: "snap", centerMan: null })] },
+      { tick: 20, presses: [use({ item: "camera", kind: "snap", centerMan: null })] },
+    ]);
+    const r = run(night, 12 * HZ);
+    expect(r.made.map(m => m.tick)).toEqual([ready + 1]);
     expect(r.made.map((m) => m.rows.map((x) => x.id))).toEqual([["made.1"]]);
   });
 
   it("one cracker pulled off the string and thrown: one firecracker out of the string, and the string stays", () => {
-    const r = run(
-      [
-        { tick: 30, presses: ["shop.buy:firecrackers"] },
-        { tick: 600, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Sal" })] },
-        { tick: 700, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Sal" })] },
-      ],
-      13 * HZ,
-    );
+    const { night, ready } = servedPurchase("firecrackers", [
+      { tick: 0, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Sal" })] },
+      { tick: 100, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Sal" })] },
+    ]);
+    const r = run(night, 13 * HZ);
+    expect(r.made.map(m => m.tick)).toEqual([ready + 1, ready + 101]);
     expect(r.made.map((m) => m.rows)).toEqual([[{ id: "made.1", kind: "firecracker", count: 1, from: "bought.1" }], [{ id: "made.2", kind: "firecracker", count: 1, from: "bought.1" }]]);
     expect(r.gone).toEqual([]);
     expect(Object.prototype.hasOwnProperty.call(KINDS, "firecracker")).toBe(true);
@@ -120,8 +114,8 @@ describe("what a use makes (world.shop.made)", () => {
       { tick: handed + 60, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Vince" })] },
       { tick: handed + 120, presses: [use({ item: "quarters", kind: "crack_roll" })] },
     ];
-    const a = run(script, handed + 120 + 10 * HZ);
-    const b = run(script, handed + 120 + 10 * HZ);
+    const a = run(startNight({ preset: "night.later", script }), handed + 120 + 10 * HZ);
+    const b = run(startNight({ preset: "night.later", script }), handed + 120 + 10 * HZ);
     expect(a.made.length).toBe(2);
     expect(b.made).toEqual(a.made);
     expect(b.gone).toEqual(a.gone);

@@ -52,6 +52,7 @@ At a desktop, the mouse hands:
 | Drag on empty space | Looks around from the seat. |
 | Hold E and T with the clippers or tonic | Point at the hair and lean in until the tool reaches it. Aim alone is not enough. Sal is too far away in his chair; catch him leaning over the table to serve another order. |
 | Roll the dice | Hold E and press on a die to take both. Let go of E but keep the mouse button down. Aim at open felt and press T to roll. Letting go of the button first just puts them down. |
+| Take a picture | Hold E to reach if needed. Press and hold the mouse button on the camera, then let go of E. Aim at a face and tap T. Set the camera aside. Let the picture develop, then pick it up and press F to look at it. |
 | Open a beer | Switch to your left hand with Tab. Hold E and press on a bottle in the open case. Bring it back and set it upright on the felt. Take the opener from the crate and point at the bottle until the cap pops. |
 | Light a cigar | Press on the open box and set a cigar on the felt. Point the cutter at it and press T. Put the cutter down, take the lighter, press T and hold the flame to the cigar. Pick it up and press F to take a puff. |
 | Crack the roll of quarters | Pick up the roll. Hold it over the padded rail on your right and press T to break it open. Over the felt it stays in one piece. |

@@ -2,7 +2,7 @@
 // camera"). Pure sums, and one real night: night.later, the camera bought by the card's press and served by Sal, the
 // shot the use the hands' own press gives. Asserted by ticks.
 import { describe, expect, it } from "vitest";
-import { startNight } from "../src/capture/worldtake";
+import { servedPurchase } from "./shop.served";
 import type { Thing, Vec3 } from "../src/core/world";
 import { KINDS } from "../src/scenes/table/kinds";
 import { PRINT_OUT, placePrintsOutInList, printOutAt, printsOutOf, type PrintOut } from "../src/shop/printout";
@@ -52,12 +52,12 @@ describe("printOutAt and the drawer's list (no night)", () => {
 describe("a real night: the camera bought, served, and one shot", () => {
   it("on the tick of the flash one row stands in world.shop.printOut for the print the table makes on its next step; it stands through outTick and is gone the tick after; drawn, the print leaves the camera's slot and is where the table has it at the end; played twice, the same", () => {
     const play = () => {
-      const night = startNight({ preset: "night.later", script: [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: 600, presses: [use({ item: "camera", kind: "snap", centerMan: null })] }] });
+      const { night, ready } = servedPurchase("camera", [{ tick: 0, presses: [use({ item: "camera", kind: "snap", centerMan: null })] }]);
       const w = night.engine.world;
       const rows: { tick: number; row: PrintOut }[] = [];
       const drawn: { tick: number; p: Vec3; real: Vec3; camera: Vec3 }[] = [];
       let madeTick = -1;
-      for (let i = 0; i < 760; i++) {
+      for (let i = 0; i < 160; i++) {
         night.engine.step(1);
         if (w.shop.made.some((m) => m.kind === "print")) madeTick = w.tick;
         const out = printsOutOf(w);
@@ -72,12 +72,12 @@ describe("a real night: the camera bought, served, and one shot", () => {
           if (print && real && camera) drawn.push({ tick: w.tick, p: [...print.p] as Vec3, real: [...real.p] as Vec3, camera: [...camera.p] as Vec3 });
         }
       }
-      return { rows, drawn, madeTick };
+      return { rows, drawn, madeTick, ready };
     };
     const got = play();
     expect(got.rows.length).toBeGreaterThan(0);
     const row = got.rows[0]!.row;
-    expect(row).toEqual({ id: "made.1", from: "bought.1", since: row.since, outTick: row.since + PRINT_OUT.ticks });
+    expect(row).toEqual({ id: "made.1", from: "bought.1", since: got.ready, outTick: got.ready + PRINT_OUT.ticks });
     // The row is written on the step of the flash (world.tick is one on from the step's own tick) and stands while
     // world.tick is no more than outTick: PRINT_OUT.ticks readings.
     console.log(`MEASURE row since ${row.since} outTick ${row.outTick}; first seen with world.tick ${got.rows[0]!.tick}, last ${got.rows[got.rows.length - 1]!.tick}; made seen ${got.madeTick}; drawn ${got.drawn.length}`);
