@@ -260,7 +260,7 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
 
   // THE TAKE-OFF'S LEAN (Sal's second's a12e5c7c carries it in his sum; MEASURED Dec 7, 2026, 10:12 PM MT): staged as
   // his tests/scene.sal.head-takeoff.test.ts stages it (Buy for the clippers on tick 30, world.shop.takeOff named
-  // for the bought thing from tick 601, 228 ticks). On every tick a thing is put 0.39 m from the middle of his head
+  // for the bought thing from tick 601, 228 ticks; since B10257 from the tick after the stage below is come to). On every tick a thing is put 0.39 m from the middle of his head
   // as drawn (within the shop's reach of 0.4 m of it), on the side away from his eyes of the layout.
   // RED Dec 7, 2026, 10:12 PM MT with DRAWN_HEAD_ASK_M 0.76: not at Sal on 58 ticks (642 to 699), the thing up to
   // 795.5 mm from his eyes of the layout. Passes at 0.80 and at 0.82 (10:13 PM MT).
@@ -274,7 +274,7 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     const far = h.halfM[1] + past;
     return [h.p[0] + up[0] * far, h.p[1] + up[1] * far, h.p[2] + up[2] * far];
   };
-  /** The staged serve is read no longer than to this tick of the night (B10257). */
+  /** The staged serve is stepped no more than this many times (B10257). */
   const STAGE_ENDS_BY_TICKS = 2400;
   /** The staged serve and take-off, read once for the rows under it. */
   let stagedRead: { stepped: number; ticks: number; missed: number; firstMissed: number; lastMissed: number; farEyes: number; farEyesTick: number; farNearer: number; farNearerTick: number; outTicks: number; outFirst: number; outLast: number; outActions: string[]; farStandIn: number; thingFarEyes: number; cuts: string[]; offHair: number; firstOffHair: number; lastOffHair: number; clearCuts: string[]; clearAtHair: number; halfUp: number; since: number } | undefined;
@@ -302,7 +302,6 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     const clearMem = newWorkMemory();
     clearMem.on.add(CLIPPERS_ID);
     const look = (): void => {
-      read.stepped += 1;
       const p = world.men.Sal.headDrawn?.p;
       if (!p) return;
       read.ticks += 1;
@@ -330,25 +329,45 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
       if (clearMem.zoneAt.has(CLIPPERS_ID)) read.clearAtHair += 1;
       if (!hairMem.zoneAt.has(CLIPPERS_ID)) { read.offHair += 1; if (read.firstOffHair < 0) read.firstOffHair = world.tick; read.lastOffHair = world.tick; }
     };
-    for (let i = 0; i < 600; i++) { night.engine.step(1); look(); }
+    // One step of the night, counted here and nowhere else, then the read.
+    const startedOn = world.tick;
+    let servedUid = "";
+    const stepOne = (): void => {
+      night.engine.step(1);
+      read.stepped += 1;
+      if (world.shop.serve?.item === "clippers") servedUid = world.shop.serve.uid;
+      look();
+    };
+    for (let i = 0; i < 600; i++) stepOne();
     // B10257 (the lead, Dec 17, 2026), the stage of tests/scene.sal.head-takeoff.test.ts: since Sal takes the price
     // by hand before he serves and the first serve waits for the first hand to begin, the clippers bought on tick 30
     // do not lie on the table after 600 ticks. The stage goes on, tick by tick and read on every tick as before, to
     // the first tick the game's own rule could name a thing (src/shop/takeoff.ts: no serve runs, Sal not dealing):
-    // the bought thing on the table, world.shop.serve null, Sal idle. It stops at STAGE_ENDS_BY_TICKS whatever the
-    // night does, and the row below then says the thing does not lie. The rows asked 888 ticks read, the old stage's
-    // 600 + 228 + 60: they ask now that his head as drawn was given on every tick stepped (`stepped`), as many as the
-    // stage has (MEASURED on Q5 5e0e4eadbe: the thing named from tick 889, 1,176 stepped and 1,176 read).
-    const lies = () => world.things.list.find((t) => typeof t.data?.bought === "string" && t.where === "table");
-    while (world.tick < STAGE_ENDS_BY_TICKS && !(world.shop.serve === null && world.men.Sal.action === "idle" && lies())) { night.engine.step(1); look(); }
+    // the clippers of that serve on the table, the player's, in no hand and asleep; world.shop.serve null; Sal idle.
+    // It stops at STAGE_ENDS_BY_TICKS steps whatever the night does, and each part of the stage is then asked by
+    // name. The rows asked 888 ticks read, the old stage's 600 + 228 + 60: they ask now that his head as drawn was
+    // given on every step counted, as many as the stage has (MEASURED on Q5 5e0e4eadbe: the thing named from tick
+    // 889, 1,176 stepped and 1,176 read).
+    const lies = () => world.things.list.find((t) => servedUid !== "" && t.data?.bought === servedUid && t.data?.item === "clippers" && t.kind === "clippers" && t.owner === "You" && t.where === "table" && t.heldBy === null && t.asleep === true);
+    const atStage = (): boolean => world.shop.serve === null && world.men.Sal.action === "idle" && lies() !== undefined;
+    while (read.stepped < STAGE_ENDS_BY_TICKS && !atStage()) stepOne();
+    const stageSteps = read.stepped;
+    expect(stageSteps, `the stage is come to within ${STAGE_ENDS_BY_TICKS} steps`).toBeLessThan(STAGE_ENDS_BY_TICKS);
+    expect(world.tick - startedOn, "every step counted is a tick of the world, to the stage").toBe(stageSteps);
+    expect(servedUid, "a serve of the clippers was seen").not.toBe("");
+    expect(world.shop.serve, `no serve runs at the stage's end (step ${stageSteps})`).toBeNull();
+    expect(world.men.Sal.action, `Sal is idle at the stage's end (step ${stageSteps})`).toBe("idle");
     const bought = lies();
-    expect(bought, "the bought thing lies on the table on tick 600").toBeDefined();
+    expect(bought, `the clippers of serve ${servedUid}, the player's, lie asleep on the table in no hand at the stage's end (step ${stageSteps})`).toBeDefined();
     const since = world.tick + 1;
     for (let i = 0; i < 228 + 60; i++) {
       night.engine.step(1);
+      read.stepped += 1;
       (world.shop as { takeOff: unknown }).takeOff = world.tick - since < 227 ? { thing: bought!.id, since } : null;
       look();
     }
+    expect(read.stepped - stageSteps, "the take-off's 228 ticks and 60 after are stepped whole").toBe(228 + 60);
+    expect(world.tick - startedOn, "every step counted is a tick of the world, to the end").toBe(read.stepped);
     stagedRead = { ...read, since };
     return stagedRead;
   };
