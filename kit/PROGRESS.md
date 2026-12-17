@@ -53,6 +53,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 655, Dec 17, 2026, 7:28:07 AM MT. Decision needed: None. Attached copies from VR-Poker-play/out/work/lead/Status655 at 1280x720. VR Poker - Working Look 1756 - Choosing the first discard, 1757 - Taking the second card, 1758 - Two replacements on the felt, 1759 - Showing a pair of tens. Private Q37 mouse play, not public O. VR Poker - Table Test 35 - A new glass before the ante: earlier free replacement fault, not the paid fix. SHA-256 4046b7bb7b8c, cfcf96ec8a2b, ee61c3b85dbd, 52d461ed6b3e, 7e27ea08d863.
+
 - Status 654, Dec 17, 2026, 7:17:40 AM MT. Decision needed: None. Attached five 1280x720 copies from VR-Poker-play/out/work/lead/Status654. VR Poker - Working Look 1752 - After Vince wins with tens, 1753 - Wrist guide between hands, 1754 - Leaving the table, 1755 - A second night without storage. Private Q37 visitor, not the live site. VR Poker - Table Test 35 - A new glass before the ante, 150 frames in 5 s with AAC, earlier free replacement bug, not the fix. SHA-256 before attachment 99d70829a6ae, dde6640f7d0d, e5cd46206838, 739b0f41feb5, 7e27ea08d863.
 
 - Status 653, Dec 17, 2026, 7:06:30 AM MT. Decision needed: None. Attached from VR-Poker-play/out/work/lead/Status653/ at 1280x720: VR Poker - Working Look 1748 - Reaching across the fan, 1749 - Lifting the three of hearts, 1750 - One card clear of the fan, 1751 - Donnie welcomes the player. The sleeve crosses the view. VR Poker - Table Test 35 - A new glass before the ante, five seconds of the old fault, not the new fix. SHA-256 prefixes 56d95fa5b31d, db6b3c6add4a, 431d42446142, 0c6c7981ad3d, 7e27ea08d863.
@@ -796,13 +798,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 17, 2026, 7:17 AM MT
+- Tick: Dec 17, 2026, 7:28 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 258 h 48 min (open); phase 4 258 h 48 min (open); phase 5 258 h 48 min (open); phase 6 34 h 03 min (open); phase 7 34 h 03 min (open).
-- Last status: Dec 17, 2026, 7:17 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 258 h 59 min (open); phase 4 258 h 59 min (open); phase 5 258 h 59 min (open); phase 6 34 h 14 min (open); phase 7 34 h 14 min (open).
+- Last status: Dec 17, 2026, 7:28 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -3083,6 +3085,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - Dec 17, 7:17 AM MT. B10268 reverse only a blocked scripted hand's bow on its way to rest, without taking another random number or changing timing. Prove the whiskey undisturbed over all 420 ticks. Preserve the quick sequence as its own pickup test and get a separate genuine missed grip through hand input. Do not mutate the table or reduce the return test. B10273 accept only an independently recomputed geometry cache and the full exact path list in the manual vs launched comparison. B10241 do not conflate Vince's stack movement with Sal's missing move.
 
+- Dec 17, 7:28 to 7:29 AM MT. B10266 count the same clippers slide throughout the hand's 16 ticks on Sal, separate private test commit a22511ac6243845b5ad15e860e94e536ca461b32 to the joiner. B10278 preserve the shot-specific timing checks on the test braid. B10279 measure the real service queue before any scheduling change. No cancellation of untouched or committed purchases to satisfy the burst limit. B10280 test the pending ante guard without the talk timing trial. B10281 measure the cash pile's upper-layer rejection without changing the general release rule. B10268 the fast throw is a pickup; add an unheld wrist sweep instead of relying on a stuck hand.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3210,6 +3214,8 @@ none
 none
 
 ## Open items
+
+- Dec 17, 7:28 AM MT. MEASURED clean private Q37 9d135ff6cbd3e7c41158b0d1b50957827bc1c74b, Status655/proof/trace.json: seed 1987, 23 desktop inputs, $10 ante, check, traded card.10 and card.6, got 33 and 34, called $20, tens over nines and fives, won $100, $270 for the player, $800 held through hand 2 at 10085. No page errors. B10268 keys release 1942 home 1981, ranking 2192/2243, house 2442/2491; missed grip still to prove. B10241 trial 43/48 (Sal break and four missing film asset reads, supplied for rerun). Private Q39 b6b2cce8a178f4eb644718705596b2bd78d17590 tree a4aa577e9dc269928b7eff89e404ddeb3846daf9, 1815 built rows and 23 sound stand-ins, not a percentage of the work. Full sweep not run. Build O remains public; immersive session denied in the host frame, real Quest UNKNOWN.
 
 - Dec 17, 7:17 AM MT. Private Q37 visitor 9d135ff6c, measured from visitor.json with the four images: ante, check, keep five, call two stacks, show; Vince tens over Sal nines, Donnie fives, You seven high; 12-stack pot, money 800 before and after; next ante 9826, Help 10008, left 10770, no page errors, storage refused zero writes night two, reload first night. B10263 separate 39/39. B10268 red-before returning hand wakes whiskey at 1529; trial keeps it upright and keys home 1981 vs release 1942. Both quick and spaced sequences now hold the house card; no missed-grip proof yet. B10241 both Q37 and plus 607018ec2c leave roll.Sal.0 unregistered at 61363, 5 stacks. No new public deployment. Physical headset UNKNOWN.
 
@@ -3477,6 +3483,8 @@ none
 
 ## Running jobs
 
+- Dec 17, 7:28 to 7:29 AM MT. ReturnsQ 65042 drawnQ37.log done 34/34, 98764 typecheck exit 0. Ancillary 97/98 followed by clean 6/6 dice file. 76166 wrist sweep probes done, no accepted miss yet. StackQ 29841 done, next Sal path trial plus money checks. STATED Test 36 rendering 160 of 210, expected about 7:39. Free space lead 3421 MiB, no lead capture below 5120.
+
 - Dec 17, 7:17 AM MT. GuardQ 16834 done 39/39. ReturnsQ 82975 ancillary tests since 7:11, estimate 16 min, others.log. StackQ 29841 trialQ37.log since 7:14:24, expect 25 min including men.reach. ReturnsQ 52094, 70901, 22586 done, next input probe 1 min. Whole-hand renderer STATED Test 36 in progress 103/210 at 7:15, expect about 7:39. No lead capture below 5120 MiB free.
 
 - Dec 17, 7:06 AM MT. 64254 B10263 generated refusal schedule reverified; 83048 B10261 seated set and type check done. 16834 guardQ 7:06:10 AM MT, expect 10 min: targeted 3/3, type check complete, refusal and settle set in lead-proof63.log. returnsQ out/work/B10268/keys-probe.ts 1 min per probe. Whole-hand Test 36 210 frames due about 7:38, visitor and private combined guards in other workspaces. No lead capture while disk under 5120 MiB.
@@ -3683,6 +3691,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 17, 7:28 AM MT. Ten active by list. Limits AM MT: whole_game_joiner 9:05 Q39 and T, whole_hand_renderer 8:10 paid glass, stereo_replay_builder 9:25 Q39 desktop and emulator, shop_wire_builder 8:35 bottle, shop_builder 8:25 orders, talk_builder 8:35 ante, table_builder_twenty 8:48 cash placement, men_builder 8:50 Vince and Donnie, sal_scene_second 8:40 keys (no Git on damaged checkout), puppet_state_investigator 8:48 service timing. No manager.
 
 - Dec 17, 7:17 AM MT. Ten verified active. AM MT limits: whole_game_joiner through 9:05, combined Q and T, no publication rights; whole_hand_renderer 8:10 paid glass; stereo_replay_builder 8:25 Q37 framed swap; shop_wire_builder 8:35 floor bottle; shop_builder 8:25 drawnhead and takeoff; talk_builder 8:35 reminder; table_builder_twenty 8:30 player cash; men_builder 8:50 Vince cash and Donnie sip; sal_scene_second 8:40 keys and Sal break, no Git in damaged checkout; puppet_state_investigator 8:48 B10270 and B10273 checks. No manager.
 
@@ -5755,6 +5765,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 17 after 7:28:07 AM MT. Status 655 on 95d1fb4e545c98f970448689144e36b21c6ec3bf. Journal and clock only.
+
 - Dec 17 after 7:17:40 AM MT. Status 654 on e823f743329fd06342649676018a2bfa8ec0f56e. Journal and clock only.
 
 - Dec 17 after 7:06:30 AM MT. First morning Status 653 on c38674784dbe9172118a2d2addb57c618c048d64. Journal and clock only.
@@ -5973,6 +5985,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 17, 2026, 7:28:07 AM MT. Status 655 directly delivered, four screenshots and the latest finished clip, routine notification suppressed. Held none. Verified /tmp/vr-check655.4J30Wrs2/out/pictures, 14 keys, 15 hashes and 16 blobs against 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Q39 ledger df6b06200d52472d181840dd50b4418dd5252f08, 501 V4 entries (500 billed) 16909 plus 341 effects 8498 = 25407 of 25000, 407 over, no new spend. Quality paused 0 of 36, 18 reserved, no scores. Next: genuine missed sweep, Sal's own cash, joined regressions and browser gate.
 
 - Dec 17, 2026, 7:17:40 AM MT. Status 654 directly delivered with all five attachments, routine suppression confirmed. No notification held. Verified working copies /tmp/poker654.lPkkCff0/out/pictures, 14 keys, 15 hashes, 16 blobs against 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Offline ledger df6b06200d52472d181840dd50b4418dd5252f08: 501 voice rows (500 billed), V4 16909 plus 341 effects 8498 = 25407, authorized 25000, 407 over. Ship list and ledger: 4162 credits in 117 rows not kept. No purchase. Quality paused 0 of 36 with 18 held, no scores. Public O still the address, local Q37 distinct. Continue B10268 and stack, then next clean combined build.
 
