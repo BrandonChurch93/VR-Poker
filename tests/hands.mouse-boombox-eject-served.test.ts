@@ -20,12 +20,13 @@ import type { HandSide, Thing, Vec3 } from "../src/core/world";
 import { dist } from "../src/hands/math";
 import { BOUND } from "../src/hands/reach";
 import { jointsOf } from "../src/hands/skeleton";
-import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
-import { EJECT, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { builtHandPose, headLean } from "../src/hands/built";
+import { SLEEVE, elbowFor, shoulderOf } from "../src/hands/sleeve";
+import { BOOM_CLEAR, EJECT, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { BOOM_DOOR, doorShareOf } from "../src/shop/boomdoor";
-import { keyUnder } from "../src/shop/boomkeys";
+import { BOOM_KEYS, keyUnder } from "../src/shop/boomkeys";
 import { readTheList } from "../src/sound/testing/listread";
 
 const seatHead: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
@@ -957,4 +958,143 @@ describe("a served boombox in each hand (B9790, occupied hands): Shift and T pre
     expect(w.shop?.tapeDoorOpen).toBe(true);
     expect(w.hands.right.holds).toBe(first);
   }, 120_000);
+});
+
+// WHAT THE EYES HAVE OF THE PRESS (the lead's B9995, Dec 17, 2026: "Shift+T crosses the arms like an X across the
+// cassette, so the player cannot see it work", "keep a reproducible test of existing obstruction"). The look is
+// turned back to the boombox by the real controls, as in the lead's own take: Tab (the carrying hand stays), a
+// drag on empty space, Tab, the button again. Read on the first tick the fingertip is on Eject, the hands as
+// src/hands/built.ts draws them, the elbows where src/hands/sleeve.ts has them (elbowFor), the eyes at the head:
+//   the cassette's side toward the eyes (the cosine between its way out and the line to them);
+//   CROSSED: the pressing wrist past the carrying wrist, on the carrying hand's side of it, metres across;
+//   COVERED: the line from the eyes to the middle of the tape door within EYES_CLEAR_M of the middle line of a
+//   forearm (wrist to elbow). EYES_CLEAR_M is MY OWN BAR, not the lead's: the sleeve's half width at the wrist
+//   as mouse.ts reads it (BOOM_CLEAR.sleeveM[0], 40 mm), its narrowest.
+// The line to the Eject key itself is printed, not barred: the finger is on it.
+// SEEN RED as it stands (c80b40c5), every row barred: 7 failed, 3 passed. The three right-hand carries, as they
+// lay and turned to the men, are crossed and covered (the pressing wrist 35, 159 and 97 mm past the carrying one;
+// a forearm's middle line 37, 16 and 6 mm from the line to the tape door); the left-hand carries are neither; and
+// the first boombox in the hand across, as it lay, is pressed as it is carried with the cassette's side AWAY from
+// the eyes (cosine -0.84). Those seven are held here AS THEY ARE, AN OPEN OBSTRUCTION (EYES_OBSTRUCTED,
+// EYES_AWAY), so a mend shows in this row; nothing here says the picture is right.
+const EYES_CLEAR_M = BOOM_CLEAR.sleeveM[0];
+const EYES_OBSTRUCTED = new Set<string>(["1 own 0", "1 own 2", "3 own 0", "3 own 2", "2 across 0", "2 across 2"]);
+const EYES_AWAY = new Set<string>(["1 across 0"]);
+const sub3 = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot3 = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** The least way between two straight pieces, metres. */
+const piecesApart = (p1: Vec3, q1: Vec3, p2: Vec3, q2: Vec3): number => {
+  const d1 = sub3(q1, p1);
+  const d2 = sub3(q2, p2);
+  const r = sub3(p1, p2);
+  const a = dot3(d1, d1);
+  const e = dot3(d2, d2);
+  const f = dot3(d2, r);
+  const c = dot3(d1, r);
+  const b = dot3(d1, d2);
+  const den = a * e - b * b;
+  let s = den > 1e-12 ? Math.max(0, Math.min(1, (b * f - c * e) / den)) : 0;
+  let t = (b * s + f) / e;
+  if (t < 0) {
+    t = 0;
+    s = Math.max(0, Math.min(1, -c / a));
+  } else if (t > 1) {
+    t = 1;
+    s = Math.max(0, Math.min(1, (b - c) / a));
+  }
+  return Math.hypot(p1[0] + d1[0] * s - p2[0] - d2[0] * t, p1[1] + d1[1] * s - p2[1] - d2[1] * t, p1[2] + d1[2] * s - p2[2] - d2[2] * t);
+};
+const turned = (q: readonly number[], v: Vec3): Vec3 => {
+  const [x, y, z, w] = q as [number, number, number, number];
+  const tx = 2 * (y * v[2] - z * v[1]);
+  const ty = 2 * (z * v[0] - x * v[2]);
+  const tz = 2 * (x * v[1] - y * v[0]);
+  return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+};
+describe("what the eyes have of the Eject press on a served boombox, the look turned back to it (B9995): the arms crossed over the cassette, AN OPEN OBSTRUCTION", () => {
+  for (const [nth, which] of ROWS) {
+    for (const fs of [0, 2] as const) {
+      const name = `${nth + 1} ${which} ${fs}`;
+      const open = EYES_OBSTRUCTED.has(name);
+      const away = EYES_AWAY.has(name);
+      it(`boombox ${nth + 1} of 3, the hand ${which === "own" ? "on its side" : "across"}, ${fs === 0 ? "as it lay" : "F twice (to the men)"}: ${open ? "OPEN, the pressing wrist past the carrying one and a forearm over the tape door" : away ? "OPEN, the cassette's side away from the eyes" : "the pressing hand on its own side and the tape door clear of both forearms"}`, () => {
+        const { n, side } = takenOnce(nth, which);
+        const w = n.world;
+        const by = otherOf(side);
+        const sgn = n.box()!.p[0] < 0 ? -1 : 1;
+        tab(n);
+        n.step(2);
+        n.up();
+        n.step(3);
+        n.go(0.91 * sgn, -0.9, 1);
+        n.step(2);
+        n.down();
+        n.step(2);
+        n.go(0.01 * sgn, 0.44, 38);
+        n.step(2);
+        n.up();
+        n.step(6);
+        tab(n);
+        n.step(4);
+        n.go(0, -0.4444, 1);
+        n.step(2);
+        n.down();
+        n.step(20);
+        expect(w.hands[side].holds, "still in the hand, the look turned back").toBe(n.box()!.id);
+        for (let k = 0; k < fs; k++) {
+          n.key("turn", true);
+          n.step(4);
+          n.key("turn", false);
+          n.step(146);
+        }
+        const look = (n.mouse.save() as { s: { yaw: number; pitch: number } }).s;
+        let read: { facing: number; crossedM: number; doorM: [number, number]; keyM: [number, number]; armsM: number; inPicture: boolean } | null = null;
+        for (let i = 0; i < 300; i++) {
+          if (i === 0) shiftT(n, true);
+          if (i === 8) shiftT(n, false);
+          n.step(1);
+          if (read || !keyUnder(w, by)) continue;
+          const t = moreOf(w)[side].thing!;
+          const eye = w.hands.head.p as Vec3;
+          const at = (v: Vec3): Vec3 => {
+            const r = turned(t.q as number[], v);
+            return [t.p[0] + r[0], t.p[1] + r[1], t.p[2] + r[2]];
+          };
+          const key = at([BOOM_KEYS.x.eject, BOOM_KEYS.topY + BOOM_KEYS.upM, BOOM_KEYS.z]);
+          const door = at([0, BOOM_DOOR.hingeY + BOOM_DOOR.highM / 2, BOOM_DOOR.hingeZ + 0.0065]);
+          const toEye = sub3(eye, t.p as Vec3);
+          const lean = headLean(w);
+          const arm = (hs: HandSide) => {
+            const g = builtHandPose(w, hs);
+            return { wrist: g.wrist.p as Vec3, elbow: elbowFor(hs, (lean ? { ...g.wrist, lean, withHead: true } : g.wrist) as never).elbow };
+          };
+          const P = arm(by);
+          const C = arm(side);
+          read = {
+            facing: dot3(turned(t.q as number[], [0, 0, 1]), toEye) / Math.hypot(toEye[0], toEye[1], toEye[2]),
+            crossedM: by === "left" ? P.wrist[0] - C.wrist[0] : C.wrist[0] - P.wrist[0],
+            doorM: [piecesApart(eye, door, P.wrist, P.elbow), piecesApart(eye, door, C.wrist, C.elbow)],
+            keyM: [piecesApart(eye, key, P.wrist, P.elbow), piecesApart(eye, key, C.wrist, C.elbow)],
+            armsM: piecesApart(P.wrist, P.elbow, C.wrist, C.elbow),
+            inPicture: n.inPicture(key) && n.inPicture(door),
+          };
+        }
+        expect(read, "a fingertip came onto Eject").not.toBeNull();
+        const r = read!;
+        const mm = (v: number) => (v * 1000).toFixed(0);
+        console.log(`MEASURED boombox ${nth + 1} of 3, the ${side} hand carries, F ${fs} time(s), look yaw ${((look.yaw * 180) / Math.PI).toFixed(1)} pitch ${((look.pitch * 180) / Math.PI).toFixed(1)} degrees, at the press: the cassette's side to the eyes cos ${r.facing.toFixed(2)}; the key and the door in the picture ${r.inPicture}; the pressing wrist past the carrying one by ${mm(r.crossedM)} mm (under 0: on its own side); the eyes' line to the tape door's middle from the pressing forearm ${mm(r.doorM[0])} mm, from the carrying forearm ${mm(r.doorM[1])} mm; to the Eject key ${mm(r.keyM[0])} and ${mm(r.keyM[1])} mm; the two forearms' middle lines ${mm(r.armsM)} mm apart`);
+        expect(r.inPicture, "the key and the door in the picture").toBe(true);
+        if (open) {
+          expect(r.crossedM, "OPEN: the pressing wrist past the carrying wrist, metres").toBeGreaterThan(0);
+          expect(Math.min(...r.doorM), "OPEN: a forearm over the line to the tape door, metres").toBeLessThan(EYES_CLEAR_M);
+        } else if (away) {
+          expect(r.facing, "OPEN: the cassette's side away from the eyes").toBeLessThan(0);
+        } else {
+          expect(r.facing, "the cassette's side toward the eyes").toBeGreaterThan(0);
+          expect(r.crossedM, "the pressing wrist past the carrying wrist, metres").toBeLessThanOrEqual(0);
+          expect(Math.min(...r.doorM), "the eyes' line to the tape door from the nearer forearm, metres").toBeGreaterThanOrEqual(EYES_CLEAR_M);
+        }
+      }, 120_000);
+    }
+  }
 });
