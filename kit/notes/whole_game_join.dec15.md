@@ -917,3 +917,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED from the clean commit: `tsx tools/lib/gate-hands.ts` exit 0, 17 rows, 17 measured, 17 with the tool's pass true; json sha256 a6c37232….
 - MEASURED: men.owedfirst 1 failed (the control reads 0, the text RL gave); seeds 166, 52, 23, 24 to their ends: no window with no free top inside his reach is open at the end.
 - Running: 4 more seeds; then seed 22 with the watch's leave pressed inside each such window, to the terminal step. A real headset: UNKNOWN.
+
+### 2:43 PM MT, Dec 17: B10805 sent (2271), B10832/B10842 taken up (all private, held)
+- MEASURED on 7996ecdd0a29: seed 22, the watch's leave pressed inside each all-unreachable window: the price is given back, the row dropped, terminal step dark 35 ticks after the end with no row; nine seeds, no window open at an end.
+- MEASURED: padgrips + keys-grip 35 passed, men 5 files 35 passed, own-break guards 19 passed. Running: the lead's 11 changed test files.
+- B10832: bundle 37b17225… verified, 515ea8524c06 fetched to a private ref. Free: disk 964 MiB, RAM disk 2,007 MiB: no browser, no build here (the lead's B10842 agrees). Queued: tsc, parts, gate-hands, gate-night capture seeds 1987,1988,1989.
