@@ -18,6 +18,8 @@
 //     still owed, more what is owed back = his book; each man's and the pot's the same);
 //   - no stack is lifted or settled twice; what is lifted for a price and what is settled for it are its stacks;
 //   - a cue "money.price" is said on the tick of a take off the felt and on no other tick;
+//   - a stack settled hand to hand was never on the table, from the tick it was made; its settle is in no "take
+//     the money" of the dealer's;
 //   - every play of money.handle is on the tick of a take off the felt, or inside a "break a roll" of the dealer's
 //     (his grab of the roll: one for a break), and nowhere else.
 import { expect } from "vitest";
@@ -53,6 +55,13 @@ export interface Witness {
   cues: number[];
   /** plays of money.handle: on a take's tick, inside a break, and any other (none) */
   sound: { onTake: number[]; inBreak: number[]; other: number[] };
+  /**
+   * Of the stacks settled hand to hand (none without a trial): every `where` any of them was seen at from the tick
+   * it was made, in the order first seen, and the dealer's action on each settle's tick. The lead's B9878: "prove no
+   * felt contact appears at hand-to-hand payout": never "table", and no "take the money".
+   */
+  handedWhere: string[];
+  handedIn: string[];
   /** ticks, after the first debit, on which the felt's money is not the game's */
   off: number[];
   over: number;
@@ -63,10 +72,11 @@ export const witness = async (last: string, ticks: number): Promise<Witness> => 
   await readTheList();
   const names = [...FIRST_FOUR, last];
   const take = makeWorldTake({ preset: "night.first", seed: SEED, ticks, script: names.map((id, i) => ({ tick: 3940 + i, presses: [`shop.buy:${id}`] })) } as Parameters<typeof makeWorldTake>[0]);
-  const n: Witness = { prices: [], rollBroken: [], breaks: [], cues: [], sound: { onTake: [], inBreak: [], other: [] }, off: [], over: -1, end: { book: -1, lying: [], owed: -1, back: -1, out: -1, got: -1 } };
+  const n: Witness = { prices: [], rollBroken: [], breaks: [], cues: [], sound: { onTake: [], inBreak: [], other: [] }, handedWhere: [], handedIn: [], off: [], over: -1, end: { book: -1, lying: [], owed: -1, back: -1, out: -1, got: -1 } };
   const uids: string[] = [];
   const seen = new Set<string>();
   let lastTake = -1, lastHanded = -1;
+  const wheres = new Map<string, string[]>();
   let w = worldAt(take, 0) as World;
   for (let t = 0; t <= ticks; t++) {
     w = worldAt(take, t) as World;
@@ -98,6 +108,12 @@ export const witness = async (last: string, ticks: number): Promise<Witness> => 
     for (const r of w.things.owedTakes ?? []) if (r.kind === "purchase" && r.tick > lastTake) pay(r, "felt");
     for (const r of w.things.owedTakes ?? []) lastTake = Math.max(lastTake, r.tick);
     const handed = (w.things as { owedHanded?: NonNullable<World["things"]["owedTakes"]> }).owedHanded ?? [];
+    for (const x of w.things.list) {
+      if (!x || x.kind !== "stack" || !x.id.startsWith("stack.You.")) continue;
+      const was = wheres.get(x.id) ?? [];
+      if (!was.includes(x.where)) wheres.set(x.id, [...was, x.where]);
+    }
+    for (const r of handed) if (r.tick > lastHanded) n.handedIn.push(sal.action);
     for (const r of handed) if (r.tick > lastHanded) pay(r, "handed");
     for (const r of handed) lastHanded = Math.max(lastHanded, r.tick);
     for (const h of w.things.happened as readonly { what?: string; cue?: string }[]) if (h.what === "activity" && h.cue === "money.price") n.cues.push(t - 1);
@@ -128,7 +144,10 @@ export const witness = async (last: string, ticks: number): Promise<Witness> => 
     out: w.things.list.filter((x) => x.kind === "stack" && x.data.owedKind === "purchase").length,
     got: (w.shop.bought ?? []).length,
   };
+  for (const id of n.prices.flatMap((p) => p.handed.flatMap((h) => h[1]))) for (const at of wheres.get("stack.You" + id) ?? ["unseen"]) if (!n.handedWhere.includes(at)) n.handedWhere.push(at);
   // THE CHECKS OF ANY LINE.
+  expect(n.handedWhere.includes("table"), "a stack settled hand to hand never lay on the table").toBe(false);
+  expect(n.handedIn.includes("take the money"), "no settle hand to hand in a take of the dealer's").toBe(false);
   expect(n.cues, "a cue money.price on the tick of a take off the felt and on no other").toEqual(takeTicks);
   expect(n.sound.onTake, "one play of money.handle for a take off the felt, on its tick").toEqual(takeTicks);
   expect(n.sound.other, "no play of money.handle outside a take off the felt and a break of a roll").toEqual([]);
