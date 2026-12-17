@@ -177,10 +177,12 @@ export interface ServeGate {
    * pressed on 3940): debit 3942, slide 4091 to 4170, his take begun 4236, his touch 4356, after the thing lay.
    *   owed        money owed to his hand has a stack lying free for it (the table's aim, src/scenes/table/owed.ts).
    *   room        a stack lies free that his next touch could take for a NEW price (the table's priceRoomOf).
+   *               Read by no step here: said by the snapshot computeServeGate alone, absent in the gate the
+   *               system steps with (B10033: its sum is not made on every tick).
    *   busy        his body is in an action the game waits for, or in his break of a roll, to its own end.
    *   rollBroken  the game broke a roll on this tick: change is on its way to the player's pile.
    */
-  readonly handTakes?: { readonly owed: boolean; readonly room: boolean; readonly busy: boolean; readonly rollBroken: boolean; /** A price owed the dealer has stacks not yet taken, lying or not (B9348). */ readonly priceOwed?: boolean };
+  readonly handTakes?: { readonly owed: boolean; readonly room?: boolean; readonly busy: boolean; readonly rollBroken: boolean; /** A price owed the dealer has stacks not yet taken, lying or not (B9348). */ readonly priceOwed?: boolean };
   /**
    * HIS HAND AND THIS ORDER (the lead's B9290, Dec 16, 2026: "pair real serve action to order, refuse to make
    * progress without the matching hand"). The uid of the order his body's "serve" is for (the men's own action

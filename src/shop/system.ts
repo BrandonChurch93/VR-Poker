@@ -200,7 +200,15 @@ export const clearingBetDollars = (view: TableView | null | undefined, c: Showca
 };
 
 /** The gate of one tick, read from the world alone. Exported for its rows (tests/shop.breakguard.test.ts). */
-export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => {
+export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => serveGateOf(world, c, true);
+
+/**
+ * The gate, with `handTakes.room` only when asked (B10033). No step of the shop reads `room` (src/shop/buying.ts
+ * reads priceOwed, owed, busy and rollBroken), and its sum is the table's priceRoomOf: every free top of the
+ * player's piles against every thing that could lie on it. The system's own step asks without it; the exported
+ * snapshot above asks with it, summed on that call.
+ */
+const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolean): ServeGate => {
   // The view can already say before_draw while the order for his next
   // puppet step is still in the inbox. Reserve the hands across that gap.
   const sal = world.men.Sal;
@@ -288,7 +296,7 @@ export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = def
     gameStepDueInTicks: next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS ? 0 : next !== null && typeof dueTick === "number" && world.tick - dueTick < SAL_BODY_FOLLOWS_TICKS ? Math.max(0, dueTick - world.tick) : null,
     handTakes: {
       owed: (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null),
-      room: priceRoomOf(world.things, "Sal") > 0,
+      ...(withRoom ? { room: priceRoomOf(world.things, "Sal") > 0 } : {}),
       priceOwed: (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.kind === "purchase" && row.stacks > 0),
       busy: (sal.busyUntil !== null && world.tick < sal.busyUntil) || salBreaksARoll,
       rollBroken: world.game.happenings.some((h) => h.kind === "roll_broken"),
@@ -789,7 +797,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Settle any pending `taking_payment` order against this tick's `game.happenings` BEFORE
       // processing new shop presses so `netAvailableDollars` never double-deducts an order
       // that `game` already took money for on this tick.
-      const gate = computeServeGate(world, engine.config);
+      const gate = serveGateOf(world, engine.config, false);
       engine.settlePendingPayment(gate, world);
 
       // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).
