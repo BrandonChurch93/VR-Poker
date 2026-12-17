@@ -7,6 +7,9 @@
 // 0.533, z 0.600 to 0.644, the floor to 0.710): 5 ticks, up to 9.9 mm deep. The table reports no contact: the
 // side table is no solid of the hands' (src/hands/port.ts, solids), and the table's own block for it is the
 // landing's.
+// The same measure found the other four lifts a hand can make in something too (759601b5bd): the two boxes that
+// lie beside the player's chair went 17.9 mm into the chair's leg, 16 mm into its seat, 34.2 mm into the crate's
+// body and 6.2 mm into the side table's low rail. The mend is pastFurniture (src/hands/sources/mouse.ts).
 //
 // What is measured here is what is DRAWN, not a stand-in:
 //   the side table, the crate and the chairs as public/models/table/table.<tier>.glb has them (parts
@@ -25,9 +28,11 @@ import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import type { Quat, Thing, Vec3, World, Inputs } from "../src/core/world";
-import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { LIFT_SOLIDS, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { KINDS } from "../src/scenes/table/kinds";
+import { FLOOR } from "../src/scenes/table/landing";
+import { CRATE, SIDE_TABLE } from "../src/scenes/table/layout";
 import { buildShopKindMesh } from "../src/shop/props3d";
 import { SHOP_MODEL_OF_KIND } from "../src/shop/things";
 
@@ -307,6 +312,28 @@ describe("a boombox lifted from the floor passes no leg or rail of the side tabl
       expect(table.length).toBe(16);
       expect(table.every((p) => p.plain)).toBe(true);
       expect(chairs.every((p) => p.plain)).toBe(true);
+    }
+  });
+  it("the solids the lift keeps out of are the table's own numbers, and every drawn piece of the side table, the crate and the player's chair is inside one", () => {
+    const flat = (name: string) => {
+      const s = LIFT_SOLIDS.find((one) => one.name === name)!;
+      return { x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1 };
+    };
+    const top = (name: string) => LIFT_SOLIDS.find((one) => one.name === name)!.top;
+    expect(flat("side table")).toEqual({ x0: SIDE_TABLE.x0, x1: SIDE_TABLE.x1, z0: SIDE_TABLE.z0, z1: SIDE_TABLE.z1 });
+    expect(top("side table")).toBe(SIDE_TABLE.top);
+    expect(flat("crate")).toEqual({ x0: CRATE.x0, x1: CRATE.x1, z0: CRATE.z0, z1: CRATE.z1 });
+    expect(top("crate")).toBe(CRATE.top);
+    expect(flat("chair, seat")).toEqual({ ...FLOOR.chairBuilt });
+    // the back is its own thin solid: nothing stands over the seat higher than the seat's board
+    expect(flat("chair, back").z0).toBeGreaterThan(FLOOR.chairBuilt.z1 - 0.05);
+    expect(top("chair, seat")).toBeLessThan(0.47);
+    for (const tier of ["rough", "film"] as const) {
+      const c = FLOOR.chairBuilt;
+      const mine = pieces[tier].filter((p) => p.part !== "table.chairs" || (p.min[0] >= c.x0 - 0.05 && p.max[0] <= c.x1 + 0.05 && p.min[2] >= c.z0 - 0.05 && p.max[2] <= c.z1 + 0.05));
+      expect(mine.filter((p) => p.part === "table.chairs").length).toBe(13);
+      const out = mine.filter((p) => !LIFT_SOLIDS.some((s) => p.min[0] >= s.x0 - 1e-4 && p.max[0] <= s.x1 + 1e-4 && p.min[2] >= s.z0 - 1e-4 && p.max[2] <= s.z1 + 1e-4 && p.max[1] <= s.top + 1e-4));
+      expect(out.map(named), `${tier}: drawn pieces inside no solid`).toEqual([]);
     }
   });
   for (const [nth, which] of [[2, "own"], [0, "own"], [1, "own"], [0, "across"], [1, "across"]] as const) {
