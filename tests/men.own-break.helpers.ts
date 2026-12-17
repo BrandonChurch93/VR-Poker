@@ -45,17 +45,22 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
   const call = man === "Donnie" && paid[0]!.kind === "call";
   // His bet of one stack out of his roll, none of his lying (night.first seed 1987, since 32316): the call's
   // exchange on the bet's own clip, the paid one let go on the bet's step 13.
-  const none = call || man === "Donnie" && paid[0]!.kind === "bet" && paid[0]!.of === 1;
+  // Vince's ante of one stack out of his roll, none of his lying (night.first seed 1, since 24196): the raise's
+  // exchange on vince.action.push-a-bet.2 (variant 1), every tick the clip's 2 late steps later (rule (a): the
+  // way from his home to his roll), the clip's steps as the raise's; the paid one let go on the clip's step 15.
+  const ante = man === "Vince" && paid[0]!.kind === "ante";
+  const none = ante || call || man === "Donnie" && paid[0]!.kind === "bet" && paid[0]!.of === 1;
   const bet = man === "Donnie", count = none ? 1 : bet ? 2 : 4;
-  const move = call ? "call" : bet ? "bet" : "raise", action = call ? "call" : bet ? "push a bet" : "raise";
-  const clip = call ? "donnie.action.call.3" : bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
+  const move = ante ? "ante" : call ? "call" : bet ? "bet" : "raise", action = ante ? "ante" : call ? "call" : bet ? "push a bet" : "raise";
+  const clip = ante ? "vince.action.push-a-bet.2" : call ? "donnie.action.call.3" : bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
+  const variant = ante ? 1 : 2, at = since + (ante ? 2 : 0) * k;
   const places = moneySpots(man), [rx, rz] = places.roll.at;
   const lay = [rx, TABLE.feltY + r, rz];
   const lying = frames[0]!.pieces.find(p => p.kind === "roll")?.lying;
   if (lying !== 0 && lying !== 1 && lying !== 3) return false;
   if (none ? lying !== 0 : lying === 0 || bet && lying === 3) return false;
   const meet = bet ? 6 : 9, open = meet - 3, backAt = meet + (count - lying === 1 ? 2 : 1);
-  const payAt = call ? 12 : meet + 7;
+  const payAt = call ? 12 : ante ? 15 : meet + 7;
   const total = lying + 5;
   if (paid.length !== count || frames.length !== (backAt - open + 1) * k + 1 ||
       stamp > since || since - stamp >= k || count - lying === 3 && since !== stamp) return false;
@@ -76,25 +81,25 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
   for (const [i, stack] of pot.entries()) {
     const row = paid.find(p => p.id === stack.id);
     const take = i < lying ? meet : open;
-    if (!row || row.man !== man || row.kind !== move || row.action !== action || row.variant !== 2 ||
+    if (!row || row.man !== man || row.kind !== move || row.action !== action || row.variant !== variant ||
         row.since !== since || row.first !== stamp || row.nth !== i || row.of !== count || row.steps !== "hand" ||
-        row.drawnAtTouch !== clip + "@" + take || row.touch !== since + take * k ||
-        row.letGo !== since + payAt * k || row.cutAt !== null || row.movedBefore !== 0 || row.padTouch < 0 ||
+        row.drawnAtTouch !== clip + "@" + take || row.touch !== at + take * k ||
+        row.letGo !== at + payAt * k || row.cutAt !== null || row.movedBefore !== 0 || row.padTouch < 0 ||
         row.padMost > 0.03 || row.holdMost > 0.03 || row.stepMost > 0.06 ||
         distance(row.from, i < lying ? stack.from : lay) > 1e-6) return false;
   }
   return frames.every((frame, n) => {
     const t = (open - 1) * k + n, broken = t >= open * k;
-    if (frame.since !== since || frame.tick !== since + t || frame.step !== Math.floor(t / k) ||
+    if (frame.since !== since || frame.tick !== at + t || frame.step !== Math.floor(t / k) ||
         frame.man !== man || frame.first !== stamp || frame.clip !== clip || frame.pieces.length !== total + 1 ||
         new Set(frame.pieces.map(p => p.id)).size !== total + 1) return false;
     const same = (p: typeof roll) => p.stamp === stamp && p.lying === lying && p.since === since && p.action === action &&
-      p.variant === 2 && p.hand && distance(p.source, lay) < 1e-6;
+      p.variant === variant && p.hand && distance(p.source, lay) < 1e-6;
     const held = frame.pieces.find(p => p.id === roll.id);
     if (!held || held.kind !== "roll" || held.visible === broken || held.away !== broken) return false;
     if (!broken && (!same(held) || held.owner !== man || held.spot !== "gone" ||
         held.move !== "roll_in" || held.part !== "rides" || held.pad > 0.03 ||
-        held.touch !== since + (open - 1) * k || held.release !== since + open * k - 1 ||
+        held.touch !== at + (open - 1) * k || held.release !== at + open * k - 1 ||
         distance(held.pos, lay) > 1e-6 || distance(held.from, lay) > 1e-6)) return false;
     return stacks.every((stack, i) => {
       const p = frame.pieces.find(o => o.id === stack.id);
@@ -102,11 +107,11 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
       if (!p || !same(p) || p.kind !== "stack" || p.move !== (back ? "change_out" : move) ||
           p.nth !== (back ? i - lying : i) || p.of !== (back ? 5 : count) || p.fromHand !== (i >= lying) ||
           p.owner !== (back ? man : null) || p.spot !== (back ? "pile" : "pot") ||
-          back && p.pile !== (none ? i : i - count) % 2 || p.touch !== since + take * k || p.release !== since + (back ? backAt : payAt) * k ||
+          back && p.pile !== (none ? i : i - count) % 2 || p.touch !== at + take * k || p.release !== at + (back ? backAt : payAt) * k ||
           p.visible !== (i < lying || broken) || p.part !== (riding ? "rides" : "stands") ||
           riding && p.pad > 0.03 || distance(p.from, i < lying ? stack.from : lay) > 1e-6) return false;
       if (!riding || i < lying && t === meet * k) return distance(p.pos, p.from) < 1e-6;
-      if (t < (open + 1) * k) return distance(p.pos, [rx, TABLE.feltY + height * (i - lying + (lying === 3 ? 2 : 1) + 0.5), rz]) < 1e-6;
+      if (t < (open + 1) * k) return distance(p.pos, [rx, TABLE.feltY + height * (i - lying + (lying === 3 || ante ? 2 : 1) + 0.5), rz]) < 1e-6;
       return true;
     });
   });

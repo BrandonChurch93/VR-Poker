@@ -47,5 +47,8 @@ describe("a man's own roll's break and the variant of his push", () => {
     const names = new Set(Object.keys(PUSH_STEPS));
     expect(vincePlayed("raise", OWN_BREAK_VARIANT.Vince!.raise!, names).name).toBe("vince.action.raise.3");
     expect(donniePlayed("push a bet", OWN_BREAK_VARIANT.Donnie!["push a bet"]!, names).name).toBe("donnie.action.push-a-bet.3");
+    // Vince's ante of one out of his roll: the raise's exchange on his push-a-bet.2 (its let go is step 15).
+    expect(vincePlayed("ante", OWN_BREAK_VARIANT.Vince!.ante!, names).name).toBe("vince.action.push-a-bet.2");
+    expect(PUSH_STEPS["vince.action.push-a-bet.2"]).toEqual([[3, 15]]);
   });
 });
