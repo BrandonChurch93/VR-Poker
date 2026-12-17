@@ -325,7 +325,7 @@ describe("Shift and T on a served boombox carried as it lay: the pressing hand o
   // (the third lies past the reach of the hand across. The second in the LEFT hand is the OPEN DEFECT of
   // tests/hands.mouse-boombox-eject-served.test.ts: no way to the key, so its row is red at the key.)
   for (const [nth, hand] of [[0, "right"], [1, "right"], [2, "right"], [0, "left"], [1, "left"]] as const) {
-    it(`boombox ${nth + 1} of 3 in the ${hand} hand, sat back${nth === 1 && hand === "left" ? " (OPEN DEFECT, B9724)" : ""}: Shift and T presses Eject once with no skin in it, twice`, () => {
+    it(`boombox ${nth + 1} of 3 in the ${hand} hand, sat back${nth === 1 && hand === "left" ? " (the open defect of B9724)" : ""}: Shift and T presses Eject once with no skin in it, twice`, () => {
       const n = bought(nth);
       if (hand === "left") {
         tab(n);

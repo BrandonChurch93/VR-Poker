@@ -461,6 +461,20 @@ export const EJECT = {
   frontDeg: [60, 90, 120, -60, -90, -120], pastM: 0.145, upM: 0.09, backM: 0.19,
 };
 /**
+ * THE BOOMBOX'S HANDLE TAKEN FROM THE SIDE AWAY FROM ITS KEYS (the lead's B9724, B9738 and B9748, Dec 16, 2026:
+ * "bounded handle approach on non-key side from early in the actual take, preserve aim/holding wrist within
+ * reach and avoid a per-frame search"; `grab`, below). The fist keeps the turn it picked the handle up at, and
+ * the grasp pointed the fingers from the shoulder to the thing however the boombox lay. MEASURED before this,
+ * night.later, seed 1987, the wrist's turn about the way up in the boombox's own frame at the take: -165 and
+ * -176 degrees with the first of three served boomboxes (the cuff over the back of the top: Shift and T presses
+ * Eject), -4 and -17 with the second and -50 with the third (the cuff over the keys' side: every way the finger
+ * has to the key is in the carrying hand or in the boombox). The grasp is turned ONCE, where the hand is sent,
+ * about the way up, to `yawDeg` in the boombox's own frame; the reach's own phases carry the turn. It is left as
+ * it was where it is within `leaveDeg` of that already, where the boombox does not stand (`upLeast`: its own up
+ * against the room's), and where the turned wrist is past the reach's bound from the leaned shoulder.
+ */
+export const BOOM_TAKE = { on: true, yawDeg: 180, leaveDeg: 30, upLeast: 0.95 };
+/**
  * AN EMPTY HAND KEEPS OUT OF THE BOOMBOX THE OTHER HAND HAS (the lead's B9229; `clearOfBoom` and `eject`, below).
  * The hand is read as balls: one about each of its joints and a row of them down the sleeve's line toward the elbow
  * (their sizes at the wrist and at the sleeve's end), each kept `marginM` from the boombox's own box as the kind
@@ -1561,6 +1575,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const closed = closedFor(grip);
     const inFan = port.playerCards(world).find((k) => k.id === shape.id)?.inFan === true;
     let pose = graspPose(side, c, shape);
+    // THE BOOMBOX'S HANDLE FROM THE SIDE AWAY FROM ITS KEYS (BOOM_TAKE, above): read once here, no search.
+    if (!back && BOOM_TAKE.on && shape.kind === "boombox" && rot(shape.q, [0, 1, 0])[1] >= BOOM_TAKE.upLeast) {
+      const inBox = qMul(qConj(shape.q), pose.q);
+      const off = (BOOM_TAKE.yawDeg * Math.PI) / 180 - 2 * Math.atan2(inBox[1], inBox[3]);
+      const by = Math.atan2(Math.sin(off), Math.cos(off));
+      const q = tidyQ(qMul(qAxis([0, 1, 0], by), pose.q));
+      const p = tidy3(wristFor(q, carriedAt(grip), shape.p));
+      if (Math.abs(by) > (BOOM_TAKE.leaveDeg * Math.PI) / 180 && dist(p, shoulderNow(side, c)) <= BOUND_FULL_M) pose = { ...pose, p, q };
+    }
     // THE STROKE IN REVERSE (the lead's B1347, 1): the thing lies past the reach, so the hand goes to its waiting
     // place, the grasp brought back onto the bound on its own line from the shoulder, and closes there; the hands'
     // system gives it the hold from that far and the thing comes into the grip in the stroke's ticks (reach.ts,

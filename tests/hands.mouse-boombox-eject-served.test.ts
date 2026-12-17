@@ -21,7 +21,7 @@ import { dist } from "../src/hands/math";
 import { BOUND } from "../src/hands/reach";
 import { jointsOf } from "../src/hands/skeleton";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
-import { EJECT, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { BOOM_TAKE, EJECT, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { BOOM_DOOR, doorShareOf } from "../src/shop/boomdoor";
@@ -269,18 +269,19 @@ const takenOnce = (nth: number, which: "own" | "across") => {
 };
 
 /**
- * The rows. OPEN DEFECT (the lead's B9724: "keep that one on the red branch and name it as an open defect"): the
- * second boombox in the LEFT hand, the hand on its side. MEASURED with the mend of `eject`: of the poses tried all
- * round the key, every one out of the boombox is 14.5 mm at the most from the carrying hand's joints
- * (EJECT.clearM 30 mm); the carrying fingers lie by the key at that grip (graspPose, src/hands/poses.ts). Its row
- * is red until the grip is mended; what the press does meanwhile is held by the row at the foot.
+ * The rows. The second boombox in the LEFT hand, the hand on its side, was the OPEN DEFECT of the lead's B9724
+ * ("keep that one on the red branch and name it as an open defect"): red on
+ * scratch/shop_wire_builder-eject-served-on-8c9525d1 (28d19b9), where the grasp put the cuff over the keys' side
+ * and every pose of the finger out of the boombox was 14.5 mm at the most from the carrying hand's joints
+ * (EJECT.clearM 30 mm). With the handle taken from the side away from the keys (BOOM_TAKE, `grab`) it is a row as
+ * the others are; what a press does at a grip that leaves no way is held by the row at the foot.
  */
 const ROWS: readonly (readonly [number, "own" | "across"])[] = [[0, "own"], [1, "own"], [2, "own"], [0, "across"], [1, "across"]];
 
 describe("Shift and T on each of three served boomboxes, first take (B9701, B9709)", () => {
   // (the third lies past the reach of the hand across: tests/hands.mouse-boombox-top.test.ts prints that take)
   for (const [nth, which] of ROWS) {
-    it(`boombox ${nth + 1} of 3, the hand ${which === "own" ? "on its side" : "across"}${nth === 1 && which === "own" ? " (OPEN DEFECT, B9724)" : ""}: Shift and T opens the door, T seats the tape and plays, T stops, Shift and T opens it again`, () => {
+    it(`boombox ${nth + 1} of 3, the hand ${which === "own" ? "on its side" : "across"}${nth === 1 && which === "own" ? " (the open defect of B9724)" : ""}: Shift and T opens the door, T seats the tape and plays, T stops, Shift and T opens it again`, () => {
       const { n, side } = takenOnce(nth, which);
       const yaw = yawOf(n, side);
       expect(n.world.shop?.tapeDoorOpen).toBe(false);
@@ -307,11 +308,18 @@ describe("Shift and T on each of three served boomboxes, first take (B9701, B970
     }, 120_000);
   }
 
-  // THE CONTROL (B9724): a grip that leaves the finger no free way. FIXTURE: the second boombox taken by the left
-  // hand, the hand on its side, as Sal serves it (-6 degrees round in the hand) - the open defect above. When
-  // that grip is mended this row needs another fixture.
-  it("a grip that leaves no free way to the key (boombox 2 of 3 in the left hand): Shift and T opens nothing, nothing is heard, the other hand stays where it rests; T plays and stops", () => {
-    const { n, side } = takenOnce(1, "own");
+  // THE CONTROL (B9724): a grip that leaves the finger no free way. FIXTURE, MADE UP: the second boombox taken by
+  // the left hand, the hand on its side, with the turn of the take switched off for that take (BOOM_TAKE.on), so
+  // the grasp is the one that was: -6 degrees round in the hand, the cuff over the keys' side.
+  it("a grip that leaves no free way to the key (boombox 2 of 3 in the left hand, taken as it was before BOOM_TAKE): Shift and T opens nothing, nothing is heard, the other hand stays where it rests; T plays and stops", () => {
+    BOOM_TAKE.on = false;
+    let taken: ReturnType<typeof takenOnce>;
+    try {
+      taken = takenOnce(1, "own");
+    } finally {
+      BOOM_TAKE.on = true;
+    }
+    const { n, side } = taken;
     expect(side).toBe("left");
     const u0 = n.uses().length;
     const r = eject(n, side);
