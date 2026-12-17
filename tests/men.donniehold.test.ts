@@ -109,6 +109,34 @@ describe("Donnie's sip kept past his swap: the night beside today's (the control
     console.log(`MEASURED seed 1987, ${ticks} ticks: steps of his rest that are a swap's ${hold.owed.length}; picks kept 0; ticks unlike 0; his starts ${hold.starts.length}.`);
   }, 240000);
 
+  // THE SIP THAT HAS NO TIME (the lead's B10753, Dec 17, 2026: "The optional sip should be skipped if there isn't
+  // time to finish it before the next real action. No forced drink or retiming of play"). Seed 1987, his ask's end
+  // on 98504: today the sip begins there, on his swap's first step, and cuts it. With the hold the swap is drawn
+  // whole and the pick is kept to 98624; a sip begun past the swap would run into his turn (98680), so the game's
+  // own gate for a business (src/scenes/men/known.ts, `businessGate`) does not begin it. It is not taken: one start
+  // of his fewer in that time, nothing forced, and his bet is on its own tick.
+  it("seed 1987, the sip picked on 98504 has no time after his swap before his turn: it is kept, not begun and gone; the control begins it on the swap; his bet on 98820 and the game are the control's", () => {
+    const ticks = 98_900, PICKED = 98504, KEPT_TO = 98624, BET = 98820;
+    const control = run(1987, ticks, 0);
+    const hold = run(1987, ticks, STEPS);
+    const between = (r: Read): Start[] => r.starts.filter((x) => x.since >= PICKED && x.since < BET);
+    expect(between(control), "the control: the sip on the ask's end, over the swap").toEqual([{ action: "sip", variant: 0, since: PICKED, until: 98648 }]);
+    expect(between(hold), "with the hold nothing of his begins from the pick to his bet").toEqual([]);
+    const kept = hold.held.filter((x) => x.at === PICKED);
+    expect(kept[0], "the pick is kept from its own tick").toEqual({ tick: PICKED, at: PICKED, action: "sip", until: KEPT_TO });
+    expect(kept.map((x) => x.tick), "kept on every tick, the same pick").toEqual(Array.from({ length: kept.length }, (_, i) => PICKED + i));
+    const last = kept[kept.length - 1]!.tick;
+    expect(last >= KEPT_TO && last < KEPT_TO + k, `the pick's last tick ${last}: its last step, then off his slice`).toBe(true);
+    expect(hold.held.filter((x) => x.tick > last && x.tick < BET), "nothing is kept after it before his bet").toEqual([]);
+    const swap = hold.owed.filter((t) => t >= PICKED && t < BET);
+    expect([swap[0], swap.length > 0 && swap[swap.length - 1]! < KEPT_TO], "the swap's steps are from the pick's tick and end before the pick's last step").toEqual([PICKED, true]);
+    const bet = (r: Read): Start | undefined => r.starts.find((x) => x.since >= BET);
+    expect([bet(control), bet(hold)], "his bet, the game's order, on its own tick in both").toEqual([{ action: "push a bet", variant: 0, since: BET, until: 98912 }, { action: "push a bet", variant: 0, since: BET, until: 98912 }]);
+    const eventsUnlike = unlike(hold.events, control.events, control.first), othersUnlike = unlike(hold.others, control.others, control.first);
+    expect(eventsUnlike, "the game's happenings are the control's on every tick").toEqual([]);
+    console.log(`MEASURED seed 1987, ${ticks} ticks: the pick on ${PICKED} kept ticks ${kept[0]!.tick} to ${last}; the swap's steps ${swap[0]} to ${swap[swap.length - 1]}; the control's sip ${PICKED}..98648; his starts with the hold ${hold.starts.length}, the control ${control.starts.length}; his sips ${hold.starts.filter((x) => x.action === "sip").length}, the control ${control.starts.filter((x) => x.action === "sip").length}; ticks the game's happenings are unlike ${eventsUnlike.length}; ticks the other two men are unlike ${othersUnlike.length}${othersUnlike.length ? ` (first ${othersUnlike[0]})` : ""}.`);
+  }, 600000);
+
   // A THING OF THE GAME COMES FIRST. The same night, seed 2, the same pick on 12352, read only as far as each row
   // needs. The kept pick is taken off his slice on the step his rest ends, and it is gone: he rests again inside
   // its time and nothing begins; his next sip is a pick of its own, begun on the tick it is picked.
