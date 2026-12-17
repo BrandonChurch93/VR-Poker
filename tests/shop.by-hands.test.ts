@@ -1392,7 +1392,8 @@ describe("the held can and the blast on Donnie, by the hands (the lead's B8269, 
     const short: Vec3 = AIMED.has(item) ? standOff(world, man) : [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
     // The clippers and the tonic are worked on his head: at the top of his head as drawn (the rows at Vince above).
     const led = world.tick;
-    n.leadAndWork("left", item === "clippers" || item === "tonic" ? onDrawnHead(world, man, [0, 0, 0], "top", 0) : short, 40, 90, AIMED.has(item) ? man : undefined);
+    // The camera's lens is turned on him where it was always led (B9510: its picture is of the man in the lens).
+    n.leadAndWork("left", item === "clippers" || item === "tonic" ? onDrawnHead(world, man, [0, 0, 0], "top", 0) : short, 40, 90, AIMED.has(item) || item === "camera" ? man : undefined);
     const heard: string[] = [...taken.heard];
     let held = 0;
     let nearDrawn = Infinity;
