@@ -4,7 +4,7 @@
 // the thing he takes.
 //
 // THE STAGE (that of tests/scene.sal.takeoff-fingers.test.ts): night.later seed 1987, the clippers bought on
-// tick 30, the bought thing named for the take-off after 600 ticks and kept named; Sal on his seat, drawn as the
+// tick 30, the bought thing named for the take-off when delivered and kept named; Sal on his seat, drawn as the
 // game draws, the field written after each step of the night as the shop writes it.
 //
 // THE MEASURE (that of tests/scene.sal.serve.test.ts row 8): every skinned vertex of the man with 0.25 or more
@@ -19,11 +19,8 @@
 // lean's cap, does not reach the hold's target (22.5 mm short on rough, 28.4 mm on film).
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import { startNight } from "../src/capture/worldtake";
+import { deliveredClippers } from "./scene.sal.takeoff.helpers";
 import { config } from "../src/core/config";
-import type { Inputs, InputSource, World } from "../src/core/world";
-import { scriptedHands } from "../src/hands/sources/scripted";
-import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { thingSignedDepth } from "../src/scenes/sal/built/serve";
@@ -35,8 +32,6 @@ const IN_THING_M = 0.002;
 const FIRST_AGE = 60;
 const LAST_AGE = 67;
 const LAST_AGE_READ = 190;
-const BUY_ON_TICK = 30;
-const NAMED_AFTER_TICKS = 600;
 const mm = (m: number): string => (m * 1000).toFixed(1);
 
 interface Read {
@@ -56,38 +51,10 @@ const readTakeOff = async (tier: "rough" | "film"): Promise<Read> => {
   seatSal(man, config);
   try {
     man.stepped = false;
-    const night = startNight({ preset: "night.later", seed: 1987 });
-    const world = night.engine.world as World;
-    const hands = scriptedHands(
-      config,
-      tablePort,
-      night.engine.ctx.random,
-      [],
-    ) as unknown as {
-      at(tick: number, w: Readonly<World>): Inputs;
-    };
-    let n = 0;
-    night.setSource({
-      name: "scripted",
-      gripBlend: 1,
-      at(tick: number, w: Readonly<World>): Inputs {
-        const inputs = hands.at(tick, w);
-        if (n === BUY_ON_TICK) inputs.presses.push("shop.buy:clippers");
-        n++;
-        return inputs;
-      },
-    } as unknown as InputSource);
-    for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
-    const thing = world.things.list.find(
-      (t) => typeof t.data?.bought === "string" && t.where === "table",
-    );
-    expect(
-      thing,
-      `${tier}: a bought thing lies on the table at tick ${world.tick}`,
-    ).toBeDefined();
-    const named = { thing: thing!.id, since: world.tick + 1 };
-    const side = thing!.p[0] < 0 ? "R" : "L";
-    const kind = kindOf(thing!.kind);
+    const { night, world, thing } = deliveredClippers();
+    const named = { thing: thing.id, since: world.tick + 1 };
+    const side = thing.p[0] < 0 ? "R" : "L";
+    const kind = kindOf(thing.kind);
     const FINGER = new RegExp(
       `^(thumb|index|middle|ring|little)_[123]_${side}$`,
     );
@@ -126,7 +93,7 @@ const readTakeOff = async (tier: "rough" | "film"): Promise<Read> => {
       (world.shop as { takeOff: unknown }).takeOff = { ...named };
       man.drawAt(world as never, world.tick);
       const age = world.tick - named.since;
-      const live = world.things.list.find((t) => t.id === thing!.id);
+      const live = world.things.list.find((t) => t.id === thing.id);
       if (!live || (live.where !== "table" && live.where !== "air")) continue;
       man.root.updateMatrixWorld(true);
       let deep = -Infinity;

@@ -13,7 +13,7 @@
 // (src/scenes/sal/index.ts, headdrawn.ts `takeOffRunBackOf`), from which it finds the same run back.
 //
 // THE STAGE: night.later seed 1987, the clippers bought on tick 30, the bought thing named for the take-off
-// after 600 ticks and the take-off called off at its age CALLED_OFF_AGE (before the touch at 48); both tiers,
+// when delivered and the take-off called off at its age CALLED_OFF_AGE (before the touch at 48); both tiers,
 // drawn as the game draws. The field is written after each step of the night, as the shop writes it: the shop
 // steps after the men (src/core/world.ts, SYSTEM_ORDER).
 //
@@ -33,11 +33,8 @@
 // The ticks before the call and the 60 ticks after the run back are read beside row 1, no bar.
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import { startNight } from "../src/capture/worldtake";
+import { deliveredClippers } from "./scene.sal.takeoff.helpers";
 import { config } from "../src/core/config";
-import type { Inputs, InputSource, World } from "../src/core/world";
-import { scriptedHands } from "../src/hands/sources/scripted";
-import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
@@ -46,8 +43,6 @@ import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 const WITHIN_M = 0.01;
 // src/scenes/sal/built/takeoff.ts, makeTakeOffTracker: "runs the reach curve backward ... at <= 60 mm/tick".
 const HAND_STEP_M = 0.06;
-const BUY_ON_TICK = 30;
-const NAMED_AFTER_TICKS = 600;
 const CALLED_OFF_AGE = 40;
 const AFTER_TICKS = 60;
 const mm = (m: number): string => (m * 1000).toFixed(1);
@@ -118,34 +113,11 @@ const stage = async (tier: "rough" | "film"): Promise<Staged> => {
     man.stepped = false;
     const own = boxMiddleOf(man);
     const crownOwn = crownOf(man);
-    const night = startNight({ preset: "night.later", seed: 1987 });
-    const world = night.engine.world as World;
-    const hands = scriptedHands(
-      config,
-      tablePort,
-      night.engine.ctx.random,
-      [],
-    ) as unknown as { at(tick: number, w: Readonly<World>): Inputs };
-    let n = 0;
-    night.setSource({
-      name: "scripted",
-      gripBlend: 1,
-      at(tick: number, w: Readonly<World>): Inputs {
-        const inputs = hands.at(tick, w);
-        if (n === BUY_ON_TICK) inputs.presses.push("shop.buy:clippers");
-        n++;
-        return inputs;
-      },
-    } as unknown as InputSource);
-    for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
-    const thing = world.things.list.find(
-      (t) => typeof t.data?.bought === "string" && t.where === "table",
-    );
-    expect(thing, "the bought thing lies on the table").toBeDefined();
+    const { night, world, thing } = deliveredClippers();
     const since = world.tick + 1;
-    const named = { thing: thing!.id, since };
+    const named = { thing: thing.id, since };
     // His reaching hand: the side takeoff.ts takes (the thing's side of the table).
-    const hold = thing!.p[0] < 0 ? man.body.holds.R : man.body.holds.L;
+    const hold = thing.p[0] < 0 ? man.body.holds.R : man.body.holds.L;
     const out: Staged = {
       thingWhere: "",
       since,
@@ -201,7 +173,7 @@ const stage = async (tier: "rough" | "film"): Promise<Staged> => {
         if (d > WITHIN_M) into.over++;
       }
     }
-    out.thingWhere = thing!.where;
+    out.thingWhere = thing.where;
     console.log(
       `B3208 (3) ${tier} (ticks said by their age; the thing named on tick ${since}, the take-off called off at age ${CALLED_OFF_AGE}, the thing ${out.thingWhere === "table" ? "still on the table" : `"${out.thingWhere}"`}): THE READ, world.men.Sal.headDrawn.p from the drawn skin's middle: before the call ${said(out.before)}; from the call, ${CALLED_OFF_AGE} ticks: ${said(out.back)}; on the ${AFTER_TICKS} ticks after: ${said(out.after)}. HIS REACHING HAND's largest step in one tick: on the reach out ${mm(out.handOut[0])} mm (into age ${out.handOut[1]}), from the call on ${mm(out.handBack[0])} mm (into age ${out.handBack[1]}). HIS DRAWN CROWN's largest step in one tick: on the reach out ${mm(out.crownOut[0])} mm (into age ${out.crownOut[1]}), from the call on ${mm(out.crownBack[0])} mm (into age ${out.crownBack[1]})`,
     );
@@ -212,7 +184,7 @@ const stage = async (tier: "rough" | "film"): Promise<Staged> => {
 };
 
 describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
-  "B3208 (3): Sal as drawn when a take-off is called off before the touch (night.later, seed 1987, the clippers bought on tick 30, named for the take-off after 600 ticks, called off at age 40)",
+  "B3208 (3): Sal as drawn when a take-off is called off before the touch (night.later, seed 1987, the clippers bought on tick 30, named for the take-off when delivered, called off at age 40)",
   () => {
     const staged = new Map<string, Promise<Staged>>();
     const of = (tier: "rough" | "film"): Promise<Staged> => {
