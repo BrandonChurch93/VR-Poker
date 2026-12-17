@@ -153,18 +153,46 @@ export const SAL_OWN_RAISE_LYING = {
    */
   carrySteps: 3,
   /**
+   * THE FAR WAY (the lead's B9708, Dec 16, 2026: "tackle the 160 mm first pile failure in ownroll.ts without an extra
+   * payout or a missing cash hop"): his one stack in his FIRST pile, 158.2 mm on the felt from where the five stand
+   * (a made world, tests/table.salownraiselying). Where the whole steps do not reach, the five go on ALSO on a step
+   * his hand is turned on that has a length here (`slow` of the performance), no further than this, metres.
+   * MEASURED in a made world with his real body (probes, never committed; the bar 60 mm): his wrist on step 9 of
+   * raise.3 with what he holds standing still 28.2 mm (step 8: 55.2 to 56.1, no length for it). TRIED AND NOT TAKEN:
+   * one whole step more (the let go on step 12): no bone of his hand within 70.0 mm of his stack that lay, 64.3 of
+   * the lowest of the five, 89.3 of the highest of his change; three steps of 53.6 mm: 62.5 mm from the lowest of the
+   * five on its ride, his wrist 64.6 mm on step 13; the roll on step 3: his wrist 65.9 mm on step 13.
+   */
+  slowReachM: 0.029,
+  /**
+   * THE FAR WAY: the steps of his body, after the four of the raise are let go, his hand is kept at the place (the
+   * highest of his change is let go there: `changeAfter` of the performance). ./pay.ts reads it from `salOwnRollHand`.
+   * MEASURED before (the same probes, the roll on step 3, his hand off from the four's let go): his wrist 65.9 mm on
+   * step 13.
+   */
+  farHandSteps: 1,
+  /**
+   * THE FAR WAY: the ticks after the four the lower of his change is let go (his first pile's place, where his stack
+   * lay, is one step back from there). MEASURED before (the same probes, let go with the four): on the tick after,
+   * drawn 61.7 mm in the flat from his stack that lay and 2.0 mm over it (4.0 mm deep in it).
+   */
+  farLowerAfterTicks: 1,
+  /**
    * The performances this way is measured on: the steps his hand is turned on, the last step the four of the raise
    * may be let go on, and how many steps after that the highest of his change is let go (it stands in his fingers
    * that long, carried no further).
    */
-  clips: { "sal.action.raise.3": { still: [8, 9], letGoBy: 11, changeAfter: 1 } } as Readonly<Record<string, { still: readonly number[]; letGoBy: number; changeAfter: number }>>,
+  clips: { "sal.action.raise.3": { still: [8, 9], slow: { 9: 0.029 }, letGoBy: 11, changeAfter: 1 } } as Readonly<Record<string, { still: readonly number[]; slow: Readonly<Record<number, number>>; letGoBy: number; changeAfter: number }>>,
 } as const;
 
 /** How many stacks a roll is worth (table/money.ts, `stacksWorth`). */
 const rollWorth = (): number => config.game.rollValue / config.game.stackValue;
 
-/** How far his stack that lies may be from where the five stand under his fingers, metres: `carrySteps` steps of his body at his carry's speed (./pay.ts). */
-const lyingReachM = (): number => SAL_OWN_RAISE_LYING.carrySteps * PAY.carryPerTickM * Math.max(1, Math.round(config.clock.tickHz / config.clock.puppetStepHz));
+/** How far `carrySteps` whole steps of his body carry at his carry's speed (./pay.ts), metres: his stack that lies further has the far way. */
+const nearReachM = (k: number): number => SAL_OWN_RAISE_LYING.carrySteps * PAY.carryPerTickM * k;
+
+/** How far his stack that lies may be from where the five stand under his fingers, metres: the whole steps and the short one (`slowReachM`). */
+const lyingReachM = (): number => nearReachM(Math.max(1, Math.round(config.clock.tickHz / config.clock.puppetStepHz))) + SAL_OWN_RAISE_LYING.slowReachM;
 
 /**
  * The shape of his raise with one lying this file has a way for: his one stack that lies, within his carry of the
@@ -411,7 +439,7 @@ const raiseStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null
 };
 
 /** The ticks and the places of his raise with one lying (SAL_OWN_RAISE_LYING), the same from every piece of it. */
-const raiseLyingPlanOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null, k: number, clip: string): (Plan & { changeGo: number }) | null => {
+const raiseLyingPlanOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null, k: number, clip: string): (Plan & { changeGo: number; farWay: boolean }) | null => {
   const measured = Object.prototype.hasOwnProperty.call(SAL_OWN_RAISE_LYING.clips, clip) ? SAL_OWN_RAISE_LYING.clips[clip] : undefined;
   const out = base ? outOf(base) : null;
   if (!measured || !out || !isSalOwnRollMove(move) || !isOwnRaiseLying(move) || !Number.isInteger(k) || !(k >= 1)) return null;
@@ -442,20 +470,48 @@ const raiseLyingPlanOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | 
     }
     return gone === steps * k && (t - a) % k === 0 ? t : NaN;
   };
-  const need = Math.max(1, Math.ceil(far(atRoll, lies) / perStep - 1e-9));
-  const liesTouch = stepsOn(five, need);
-  const last = stepsOn(liesTouch, 1);
+  const toLies = far(atRoll, lies);
+  const need = Math.max(1, Math.ceil(toLies / perStep - 1e-9));
+  let liesTouch = stepsOn(five, need);
+  let last = stepsOn(liesTouch, 1);
+  // How much of the way to his stack that lies the five have gone on a tick of (five, liesTouch].
+  let along = (tick: number): number => going(five, tick) / (need * k);
+  let farWay = false;
+  if (!Number.isFinite(liesTouch) || !Number.isFinite(last)) {
+    // THE FAR WAY (SAL_OWN_RAISE_LYING.slowReachM): step by step from the five's, each its own length (a whole step
+    // his carry's, a step his hand is turned on its `slow` or none), until they reach; one whole step is left for the
+    // step out. Every step goes the same share of its length, so the last is not a stub.
+    const lens: number[] = [];
+    let sum = 0;
+    let s = Math.round((five - a) / k);
+    while (sum < toLies - 1e-9) {
+      s++;
+      if (a + s * k >= most) return null;
+      const len = measured.still.includes(s) ? (Object.prototype.hasOwnProperty.call(measured.slow, s) ? measured.slow[s]! : 0) : perStep;
+      lens.push(len);
+      sum += len;
+    }
+    liesTouch = a + s * k;
+    last = stepsOn(liesTouch, 1);
+    along = (tick: number): number => {
+      const i = Math.min(lens.length - 1, Math.max(0, Math.ceil((tick - five) / k) - 1));
+      let gone = (lens[i]! * Math.min(k, Math.max(0, tick - five - i * k))) / k;
+      for (let j = 0; j < i; j++) gone += lens[j]!;
+      return gone / sum;
+    };
+    farWay = true;
+  }
   const way = far([0, 0, 0], out);
   if (!Number.isFinite(liesTouch) || !Number.isFinite(last) || !(way > 1e-6)) return null;
   const end: Vec3 = [lies[0] + (out[0] / way) * perStep, lies[1] + (out[1] / way) * perStep, lies[2] + (out[2] / way) * perStep];
   const lowest = (tick: number): Vec3 => {
     if (tick <= five) return atRoll;
-    if (tick <= liesTouch) return lerp(atRoll, lies, going(five, tick) / (need * k));
+    if (tick <= liesTouch) return lerp(atRoll, lies, along(tick));
     return lerp(lies, end, going(liesTouch, Math.min(tick, last)) / k);
   };
   const changeGo = last + measured.changeAfter * k;
   if (changeGo > a + Math.floor((until - 1 - a) / k) * k) return null;
-  return { rollTouch, five, liesTouch, last, overRoll, lowest, changeGo };
+  return { rollTouch, five, liesTouch, last, overRoll, lowest, changeGo, farWay };
 };
 
 const raiseLyingStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null, k: number, clip: string): HandSteps | null => {
@@ -481,6 +537,8 @@ const raiseLyingStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> |
     over = move.nth + 1;
     // The highest of his change stands in his fingers one step longer (`changeAfter`); one under it goes with the four.
     if (move.nth === move.of - 1) letGo = plan.changeGo;
+    // THE FAR WAY: the lower of his change a tick after the four (`farLowerAfterTicks`), his hand still at the place.
+    else if (plan.farWay) letGo = Math.min(plan.changeGo, plan.last + SAL_OWN_RAISE_LYING.farLowerAfterTicks);
   } else if (move.kind === "raise") {
     if (move.nth < 1 || move.nth >= move.of || move.of - 1 >= rollWorth()) return null;
     over = move.nth;
@@ -535,7 +593,7 @@ export const salOwnRollStepsOf = (move: Readonly<HandMove>, base: Readonly<HandS
  * his, from the steps his giver gave for its stack that lies (`steps`), or null for every other move. `since`: the
  * tick his fingers are on the roll.
  */
-export const salOwnRollHand = (move: Readonly<HandMove>, steps: Readonly<HandSteps>, k: number): { since: number; at(tick: number): Vec3 } | null => {
+export const salOwnRollHand = (move: Readonly<HandMove>, steps: Readonly<HandSteps>, k: number): { since: number; at(tick: number): Vec3; until?: number } | null => {
   if (!isSalOwnRollMove(move) || move.thingKind !== "stack" || !(k >= 1)) return null;
   const roll = move.ownRoll as Vec3;
   if (isOwnNoneLying(move)) {
@@ -560,8 +618,11 @@ export const salOwnRollHand = (move: Readonly<HandMove>, steps: Readonly<HandSte
     if (!(steps.touch > fiveL)) return null;
     const topL: Vec3 = [roll[0], roll[1] + ROLL_HALF_HIGH + SAL_OWN_ROLL.overRollM, roll[2]];
     const upL = STACK_HIGH * rollWorth() + PAY.cupM - SAL_OWN_RAISE_LYING.gripDownM;
+    // THE FAR WAY (the same asking as the plan's): his hand is kept at the place past this stack's let go.
+    const farL = far([roll[0], roll[1] - ROLL_HALF_HIGH + STACK_HIGH / 2, roll[2]], move.ownLieAt as Vec3) > nearReachM(k) + 1e-9;
     return {
       since: sinceL,
+      ...(farL ? { until: steps.letGo + SAL_OWN_RAISE_LYING.farHandSteps * k } : {}),
       at: (tick: number): Vec3 => {
         if (tick < fiveL) return topL;
         const p = steps.holdAt(tick);

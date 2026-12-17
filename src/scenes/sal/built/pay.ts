@@ -152,12 +152,14 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
   const a = move.actionSince;
   // His hand is off the stack on the let go, or on the cut if that is first, and no later than his action's last tick
   // (a let go the clip has after its action's end is the table's to cut; his body is the next action's by then).
-  const off = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
-  const end = Math.max(steps.touch, Math.min(off, (move.actionUntil ?? off + 1) - 1));
-  if (tick < a || tick > end + PAY.outTicks) return null;
   // HIS OWN ROLL, BROKEN FOR THIS CALL (./ownroll.ts; the lead's B9582 and B9595): his fingers are on the roll first,
   // then on the stacks out of it, and on this stack that lies after those. Null for every other payment.
   const own = salOwnRollHand(move, steps, k);
+  // (`until`: his raise with one lying, the far way, B9708: his hand is kept at the place while the last of his change
+  // stands in his fingers, past this stack's let go. Absent for every other payment: as before.)
+  const off = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : Math.max(steps.letGo, own?.until ?? steps.letGo);
+  const end = Math.max(steps.touch, Math.min(off, (move.actionUntil ?? off + 1) - 1));
+  if (tick < a || tick > end + PAY.outTicks) return null;
   const first = own ? own.since : steps.touch;
   // In: from the action's first step, on the stack a step before the touch and still on it at the touch.
   const arrive = Math.max(a + 1, first - k);
