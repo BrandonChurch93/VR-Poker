@@ -129,19 +129,20 @@ export const salOwnRaiseTakes = (shape: Readonly<OwnBreakShape>): boolean =>
 export const SAL_OWN_ANTE = {
   /**
    * The step of his body, from his action's first, his fingers are on the roll's top (his performance's own grab is
-   * on the step after). MEASURED in a made world with his real body (probes, never committed; the bar 60 mm; step 13,
-   * where the made world ends his action, left out): on step 5 his wrist 63.1 mm on step 2; on step 6, 71.4 mm on
-   * step 2; on step 4 with nothing held still, 61.4 mm on step 11; on step 4 with step 6 still (below), 55.3 mm the
-   * most (step 2), no bone of his further than 57.1 mm from the roll, 50.0 mm from a stack of his change, 29.1 mm
-   * from the ante's, no stack 46.6 mm or more in a tick, none drawn in another.
+   * the step before). MEASURED IN THE NIGHT (probes, never committed; night.first seed 9, the break on 22929, his
+   * ante.2 from 22932; the bar 60 mm): on step 4 (step 6 still) no bone of his hand within 64.6 mm of the roll on the
+   * 4 ticks of its grip (tests/table.awardride SEED=9 on 8f8971cbea: the one row of this break); on step 5, 60.0 mm;
+   * on step 6, 58.5 mm, his wrist 51.6 mm the most in a step from his action's first to its last (step 12), 47.7
+   * and 24.4 mm on the two steps after it, his fingers' ends on the place asked from step 5 to step 9. On step 6 with
+   * step 8 still: his wrist 85.5 mm on step 9.
    */
-  rollStep: 4,
+  rollStep: 6,
   /** How far under the top of the ante's stack his fingers' ends are, metres (the raise's). */
   gripDownM: 0.012,
   /** How far from a pile's place of his the table may lay a stack of his change for this way to be given, metres (the raise's). */
   pileNearM: 0.012,
-  /** The performances this way is measured on: the steps nothing is carried on (step 6: the five stand a step where the roll lay), and the last step the ante may be let go on (his performance's own let go). */
-  clips: { "sal.action.push-a-bet.3": { still: [6], letGoBy: 12 } } as Readonly<Record<string, { still: readonly number[]; letGoBy: number }>>,
+  /** The performances this way is measured on: the steps nothing is carried on (none: his change is let go on step 8, the ante on step 9), and the last step the ante may be let go on (his performance's own let go). */
+  clips: { "sal.action.push-a-bet.3": { still: [], letGoBy: 12 } } as Readonly<Record<string, { still: readonly number[]; letGoBy: number }>>,
 } as const;
 
 /** The shape of his ante this file has a way for: one of his roll's stacks, none of his lying or on a way. */
