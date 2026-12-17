@@ -68,10 +68,11 @@ export interface Witness {
   end: { book: number; lying: string[]; owed: number; back: number; out: number; got: number };
 }
 
-export const witness = async (last: string, ticks: number): Promise<Witness> => {
+/** `seed`: the night's seed (1987 unless asked; the same presses on the same ticks). */
+export const witness = async (last: string, ticks: number, seed: number = SEED): Promise<Witness> => {
   await readTheList();
   const names = [...FIRST_FOUR, last];
-  const take = makeWorldTake({ preset: "night.first", seed: SEED, ticks, script: names.map((id, i) => ({ tick: 3940 + i, presses: [`shop.buy:${id}`] })) } as Parameters<typeof makeWorldTake>[0]);
+  const take = makeWorldTake({ preset: "night.first", seed, ticks, script: names.map((id, i) => ({ tick: 3940 + i, presses: [`shop.buy:${id}`] })) } as Parameters<typeof makeWorldTake>[0]);
   const n: Witness = { prices: [], rollBroken: [], breaks: [], cues: [], sound: { onTake: [], inBreak: [], other: [] }, handedWhere: [], handedIn: [], off: [], over: -1, end: { book: -1, lying: [], owed: -1, back: -1, out: -1, got: -1 } };
   const uids: string[] = [];
   const seen = new Set<string>();
