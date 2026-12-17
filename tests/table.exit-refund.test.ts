@@ -37,7 +37,7 @@ import { getHouseCardLayout } from "../src/shop/card";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../src/shop/touch";
 import { isPastLineOf, moneyOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { drawnOnMove } from "../src/scenes/table/onmove";
-import { oweOf, stepOwed, takeNowOf } from "../src/scenes/table/owed";
+import { oweOf, owedIntakeOf, stepOwed, takeNowOf } from "../src/scenes/table/owed";
 import { owedBackOf } from "../src/scenes/table/owedback";
 import { makeThing } from "../src/scenes/table/things";
 import { stepPaths } from "../src/scenes/table/cards";
@@ -91,22 +91,27 @@ const leave = (plan: Plan) => {
         if (e.kind === "player_left") { left = w.tick; refunds.push(e.givenBack ?? 0); }
         if (e.kind === "night_ended") ended.push(e.givenBack ?? 0);
       }
+      // SCRATCH TRIAL ONLY (the lead's B9890, Dec 17, 2026: "update your six exit-refund cases on scratch if and
+      // only if they check real house intake, keep actual felt contact assertions"). WHAT THE HOUSE CAME TO HOLD
+      // (`paid`, `taken`, each row's spend, before the handover, no stack twice) is read from the table's one total
+      // of felt and hand (owedIntakeOf): a price kept out of a roll is the house's with no take off the felt.
+      // BEFORE, on this line: only the takes off the felt were counted and "the stacks the house keeps are the
+      // dollars the player is down" read 14 against 16. A TAKE is as it was: `takes` are the ticks of a receipt
+      // off the felt, `lastPrice` the stacks each touch on the felt lifted for the ninth price. No pin is changed.
       const receipt = w.things.owedTaken;
-      if (receipt?.tick === w.tick - 1) {
-        takes.push(receipt.tick);
-        for (const r of w.things.owedTakes!) {
-          const uid = "bought." + r.n;
-          expect(r.spent).toBe(spends[r.n - 1]);
-          // Pay first (1): taken before it is handed over, and for an order the shop still has.
-          expect(w.shop.bought.some(o => o.uid === uid)).toBe(false);
-          expect([...w.shop.orders, ...w.shop.held].some(o => o.uid === uid) || w.shop.serve?.uid === uid).toBe(true);
-          if (r.n === 9) lastPrice.push(r.things.length);
-          for (const id of r.things) {
-            expect(paid.has(id)).toBe(false);
-            paid.add(id);
-          }
-          taken.set(r.n, [...(taken.get(r.n) ?? []), ...r.things]);
+      if (receipt?.tick === w.tick - 1) takes.push(receipt.tick);
+      for (const r of owedIntakeOf(w.things, w.tick - 1)) {
+        const uid = "bought." + r.n;
+        expect(r.spent).toBe(spends[r.n - 1]);
+        // Pay first (1): taken before it is handed over, and for an order the shop still has.
+        expect(w.shop.bought.some(o => o.uid === uid)).toBe(false);
+        expect([...w.shop.orders, ...w.shop.held].some(o => o.uid === uid) || w.shop.serve?.uid === uid).toBe(true);
+        if (r.n === 9 && r.by === "felt") lastPrice.push(r.things.length);
+        for (const id of r.things) {
+          expect(paid.has(id)).toBe(false);
+          paid.add(id);
         }
+        taken.set(r.n, [...(taken.get(r.n) ?? []), ...r.things]);
       }
       const back = w.things.owedBack;
       if (back && back.tick !== backs[backs.length - 1]?.tick) backs.push({ tick: back.tick, things: [...back.things], stacks: back.stacks });
