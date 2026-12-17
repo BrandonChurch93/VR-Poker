@@ -928,3 +928,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: award-early-pickup J, V, V6, V8 failed on 7996ecdd0 (whole file: 4 failed | 39 passed) and pass by name on 515ea (4 passed | 39 skipped). Whole file on 515ea running.
 - MEASURED: shop.nomoney 5 failed | 27 passed on RL as on 7996ecdd0, same text; the lead owns the pins (B10864). Queued: the file on ABC, RK4, men's bfeaa41f47; whole nights on 515ea.
 - The tools' records say "+changes" in the sparse tree (3,899 tracked files not laid out): told to the lead. A real headset: UNKNOWN.
+
+### 3:09 PM MT, B10878 no-money ancestry and reserve-payment (private, nothing MET)
+- MEASURED: shop.nomoney (blob bb6b02120a) CT 269b3f5e5b 32 passed, T8 49645b1ac4 32 passed; IT4 d56b18c236 and RK4 6ff0c9b33f 5 failed with the same text. ABC 85f9888bd and bfeaa41f47 carry the older file (6a99f0d7e1): 22 failed.
+- STATED from ancestry: the 5 came in with one of 2dbd30005, 84a51fc44, 9aef0d7da (the only src commits between). Probe merges NM1..NM3 queued, never pushed.
+- MEASURED: men.reserve-payment on 515ea8524c 3 failed | 3 passed (Donnie 62317 "expected +0 to be 2" twice; Vince "every stack of 78636: expected +0 to be 1").
+- A real headset: UNKNOWN.
