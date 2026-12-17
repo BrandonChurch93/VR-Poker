@@ -141,7 +141,8 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
     const t = list[i];
     const d = t?.data;
     if (!t || !d || t.kind !== "stack" || d.mvSeat !== "Sal" || typeof d.mvSince !== "number" || d.mvSince > tick || t.heldBy !== null) continue;
-    if (d.mvKind !== "raise" || d.mvFromHand !== true || typeof d.mvOwn !== "number" || d.mvOwnLying !== 0 || d.mvNth !== 0) continue;
+    // (His ante out of his own roll, the lead's B9725: the same, its one stack.)
+    if ((d.mvKind !== "raise" && d.mvKind !== "ante") || d.mvFromHand !== true || typeof d.mvOwn !== "number" || d.mvOwnLying !== 0 || d.mvNth !== 0) continue;
     if (!top || d.mvSince > Number(top.data.mvSince)) top = t;
   }
   if (!top) return null;
