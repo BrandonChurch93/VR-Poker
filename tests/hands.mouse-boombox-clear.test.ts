@@ -30,7 +30,7 @@ import { poseClayHand } from "../src/hands/clay-pose";
 import { dist } from "../src/hands/math";
 import { BOUND } from "../src/hands/reach";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
-import { BOOM_CLEAR, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { BOOM_CLEAR, EJECT, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { KINDS } from "../src/scenes/table/kinds";
@@ -495,7 +495,7 @@ describe("an empty hand keeps out of the boombox the other hand has, by the mous
     expect(world.shop?.tapeDoorOpen).toBe(true);
   }, 300_000);
 
-  it("the stops: with the watch up, and with no way onto the Eject key that has every joint out of the boombox (carried far to the carrying hand's side, sat back), Shift and T is no press, no sound and no reach begun; plain T still plays", () => {
+  it("the stops: with the watch up, and with no way onto the Eject key that has every joint out of the boombox (carried far to the carrying hand's side, sat back, the ways onto a boombox brought to him MADE UP none), Shift and T is no press, no sound and no reach begun; the ways as they are, it is brought and pressed once there; plain T still plays", () => {
     // the watch up, then the right hand takes it
     {
       const n = bought();
@@ -524,7 +524,14 @@ describe("an empty hand keeps out of the boombox the other hand has, by the mous
     // too far: the boombox carried away to the carrying hand's side, sat back. MEASURED before the stop (the way
     // farthest from the carrying hand taken for want of a clear one): one press at each of these four places with
     // 1,030 to 1,076 points of the pressing hand's skin inside the boombox, 12.2 mm, on 40 ticks.
-    {
+    // SINCE THE BOOMBOX IS BROUGHT TO HIM FOR THE PRESS (the lead's B9783 and B9790, Dec 16, 2026; mouse.ts, `eject`)
+    // there is a way at each of these four places: MEASURED 4 pressed, 0 stopped, the pressing hand's skin 0 points
+    // inside, and this row red on its count of stops. The stop is kept by a MADE-UP want of ways: one night with
+    // the ways onto a boombox turned to him taken away for each press (EJECT.frontDeg emptied, the control of
+    // tests/hands.mouse-boombox-eject-served.test.ts), where every line of the row as it was holds; then a night
+    // with the ways as they are, where each place is pressed once. (Plain T after presses is heard with tape.load:
+    // the door has been open, src/shop/items.ts.)
+    for (const madeUp of [true, false]) {
       const n = bought();
       const { world } = n;
       lookAtIt(n);
@@ -540,12 +547,18 @@ describe("an empty hand keeps out of the boombox the other hand has, by the mous
         const box = thingNow(n, "right")!;
         const at: Vec3 = [world.hands.left.wrist.p[0], world.hands.left.wrist.p[1], world.hands.left.wrist.p[2]];
         let moved = 0;
-        const e = seen(n, 160, (i) => {
-          tKey(n, true)(i);
-          moved = Math.max(moved, dist(at, world.hands.left.wrist.p));
-        });
+        const ways = madeUp ? EJECT.frontDeg.splice(0) : [];
+        let e: ReturnType<typeof seen>;
+        try {
+          e = seen(n, 160, (i) => {
+            tKey(n, true)(i);
+            moved = Math.max(moved, dist(at, world.hands.left.wrist.p));
+          });
+        } finally {
+          EJECT.frontDeg.push(...ways);
+        }
         moved = Math.max(moved, dist(at, world.hands.left.wrist.p));
-        say(`the pointer at x ${x}: the boombox at ${box.p.map((v) => v.toFixed(3))}, Shift and T`, n, e);
+        say(`the pointer at x ${x}${madeUp ? ", the ways onto a boombox brought to him MADE UP none" : ", the ways as they are"}: the boombox at ${box.p.map((v) => v.toFixed(3))}, Shift and T`, n, e);
         console.log(`  the left wrist went at most ${(moved * 1000).toFixed(1)} mm from where it rested; it rests ${fromShoulder(n, "left").toFixed(3)} m from its shoulder (bound ${BOUND_M.toFixed(2)} m)`);
         if (e.comings === 0) {
           // no press: nothing heard, nothing used, and no reach begun
@@ -561,12 +574,13 @@ describe("an empty hand keeps out of the boombox the other hand has, by the mous
         }
         expect(world.hands.right.holds).toBe(n.box()!.id);
       }
-      console.log(`  ${presses} place(s) pressed, ${stops} stopped`);
-      expect(stops, "a place with no clear way onto the key was tried").toBeGreaterThan(0);
+      console.log(`  ${madeUp ? "the ways MADE UP none" : "the ways as they are"}: ${presses} place(s) pressed, ${stops} stopped`);
+      if (madeUp) expect(stops, "a place with no clear way onto the key was tried").toBeGreaterThan(0);
+      else expect([presses, stops], "the ways as they are: each place pressed, none stopped").toEqual([4, 0]);
       // and plain T there, the carrying finger's: it plays
       const t = seen(n, 80, tKey(n, false));
       expect(t.uses).toEqual(["use.boombox.play"]);
-      expect(t.sounds).toEqual(["tape.buttons", "tape.hiss", TAPE]);
+      expect(t.sounds).toEqual(madeUp ? ["tape.buttons", "tape.hiss", TAPE] : ["tape.buttons", "tape.load", "tape.hiss", TAPE]);
       expect(t.otherAll).toBe(0);
     }
   }, 300_000);
