@@ -15,6 +15,8 @@ export interface TalkOptions {
   seed: number;
   /** The read-only facts of the table. Left out, nobody holds cards. */
   view?: TableView;
+  /** A counted price waits for Sal's reach. Absent for nights on paper. */
+  paidOrderWaits?: () => boolean;
   /** What is remembered from earlier nights. Left out, this is a first night. */
   memory?: TalkMemory;
   config?: ShowcaseConfig;
@@ -222,6 +224,8 @@ export interface Talk {
   vinceSawCards(): boolean;
   /** Is anything of level 1 or 2 waiting or being said? */
   busy(): boolean;
+  /** On keeping the keys, only Sal's farewell holds the end, not all queued reactions. */
+  keptKeysPending(): boolean;
   /** Read only. A shop act waits for its own voice, never for unrelated talk or a silent direction. */
   shopMomentPending(event: string, tick: number): boolean;
   /** What to keep for the next night. */
@@ -345,8 +349,11 @@ export const createTalk = (options: TalkOptions): Talk => {
   let nudgeHeld = false;
   /** The player's keys are past the line (keys.in) and the hand for them is not yet decided (B1454, 5). */
   let keysIn = false;
+  // B9416: remember only the last tick the game tried to move a speaker and found him talking.
+  const heldByOwnVoice = new Map<Seat, number>();
 
   const resetNight = () => {
+    heldByOwnVoice.clear();
     silentNow = [];
     saidTonight = new Set();
     reserved = new Set();
@@ -991,9 +998,18 @@ export const createTalk = (options: TalkOptions): Talk => {
     siren = null;
   };
   const sirenDue = (): boolean => {
-    if (!inNight || sirenDueFrom !== null || siren) return false;
+    if (!inNight || nightLeaving || sirenDueFrom !== null || siren) return false;
     sirenDueFrom = now;
     return true;
+  };
+
+  // While a paid order waits, a remark about a purchase gives way to the speaker's due step.
+  // Never interrupt a line or hold a poker call. A silent speaker won't renew the hold, so
+  // the remark can start after his step on this tick or on the next (B9416).
+  const stepFirst = (play: Play, item: Planned): boolean => {
+    if (!play.givesWay || play.level < 2 || !options.paidOrderWaits?.()) return false;
+    const speaker = LINE.get(item.lineId)?.speaker as Seat | undefined;
+    return speaker !== undefined && heldByOwnVoice.get(speaker) === now - 1;
   };
 
   /** The next entry of the play at the head of the queue starts, if its time has come and the floor is free. */
@@ -1097,6 +1113,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         head.idx++;
         continue;
       }
+      if (stepFirst(head, item)) return;
       if (head.level >= 3) {
         // A "starts it" line of level 3 or 4, and a story going on after a break, wait for a calm table.
         const needsCalm = !head.started || head.paused || head.kind === "filler";
@@ -1364,7 +1381,16 @@ export const createTalk = (options: TalkOptions): Talk => {
         cancel("keys");
         break;
       case "keys.kept":
-        cancel("keys");
+        // B9464: the decision is final. Keep the offer and its answer (the
+        // hold timer may already have raised it). Never cut a voice in
+        // progress, but don't start the next purchase line as the room fades.
+        nightLeaving = true;
+        for (const p of [...queue]) {
+          if (p.moment.id !== "B12.m01" && p.moment.id !== "B12.m05")
+            drop(p, "the player kept his keys before this began");
+        }
+        timers = [];
+        sirenDueFrom = null;
         break;
       case "keys.lost":
         keysIn = false;
@@ -1657,7 +1683,11 @@ export const createTalk = (options: TalkOptions): Talk => {
     },
     mayMove: (seat, isTurn = true) => {
       if (isTurn && seat !== "You") waitsFor(seat);
-      if (liveVoices().some((v) => v.speaker === seat && !v.under)) return false;
+      if (liveVoices().some((v) => v.speaker === seat && !v.under)) {
+        heldByOwnVoice.set(seat, now);
+        return false;
+      }
+      heldByOwnVoice.delete(seat);
       if (seat === "You") return true;
       // The game's own calls are said before the game goes on.
       if (queue.some((p) => p.level === 1) || liveVoices().some((v) => v.level === 1)) return false;
@@ -1680,6 +1710,8 @@ export const createTalk = (options: TalkOptions): Talk => {
     nextLineTick,
     vinceSawCards: () => vinceSaw,
     busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),
+    keptKeysPending: () => queue.some(p => p.moment.id === "B12.m05")
+      || liveVoices().some(v => v.play.moment.id === "B12.m05"),
     shopMomentPending: (event, tick) => {
       const own = (p: Play) => p.event === event && p.raised === tick;
       return queue.some(p => own(p) && p.items.some((item, i) => i >= p.idx && !item.actOnly))

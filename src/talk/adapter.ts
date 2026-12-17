@@ -20,6 +20,8 @@ export interface NightTalkOptions {
   picks?: TalkPicks;
   /** Where a shipped sound sounds (the sound's `soundingSpanOf`): how long the siren sounds. See TalkOptions. */
   soundingSpan?: TalkOptions["soundingSpan"];
+  /** A paid order is waiting, as seen by the live or recorded table. */
+  paidOrderWaits?: TalkOptions["paidOrderWaits"];
   /** Talk condition `sal=bald` from the live ShopEngine (defaults to true when no shop is wired). */
   salBald?: () => boolean;
   /** Talk condition `donnie_mustache=whole` from the live ShopEngine (defaults to true when no shop is wired). */
@@ -197,6 +199,7 @@ export const talkForANight = (options: NightTalkOptions): NightTalk => {
     lineReady: options.lineReady,
     picks: options.picks,
     soundingSpan: options.soundingSpan,
+    paidOrderWaits: options.paidOrderWaits,
     view: factsFrom(() => view, {
       salBald: options.salBald,
       donnieMustacheWhole: options.donnieMustacheWhole,
@@ -234,6 +237,9 @@ export const talkForANight = (options: NightTalkOptions): NightTalk => {
       view = v;
       // What comes due on the way to this tick is kept and handed over with the next answer.
       waiting.push(...talk.step(Math.max(tick, talk.tick)));
+      // B9464: the choice has already expired. Don't end the night while
+      // Donnie is finishing the offer and Sal is still waiting to say good night.
+      if (v.nightEndReason === "kept_keys" && talk.keptKeysPending()) return false;
       // A man who is talking is nudged only when it is his own turn, not when Sal is asked as the dealer.
       return talk.mayMove(seat, v.turn === seat);
     },

@@ -198,6 +198,8 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         // The picked rows of a review piece are for a take alone: a live night never has them.
         picks: world.mode === "capture" ? options.picks : undefined,
         soundingSpan: options.soundingSpan,
+        // The shop publishes this only between counting a price and reaching for that order.
+        paidOrderWaits: () => typeof (world.shop as { priceDue?: string } | undefined)?.priceDue === "string",
         salBald: options.salBald,
         donnieMustacheWhole: options.donnieMustacheWhole,
       });

@@ -341,7 +341,9 @@ const TABLE: TriggerRow[] = [
   row("B12.m02", ["keys.in"], "The player puts the keys past the line"),
   row("B12.m03", ["keys.won"], "The player wins the hand played for the keys"),
   row("B12.m04", ["keys.lost"], "The player loses the hand played for the keys"),
-  row("B12.m05", ["talk.keys_hold", "keys.kept"], "game.keysHoldSeconds have passed since Sal offered the hand for the keys, and the keys are not in. Once a night", (c) => c.times("B12.m05") === 0),
+  // The offer and the answer have the same precedence. Let Donnie finish his
+  // answer, then Sal closes the night before any waiting remarks on purchases.
+  row("B12.m05", ["talk.keys_hold", "keys.kept"], "game.keysHoldSeconds have passed since Sal offered the hand for the keys, and the keys are not in. Once a night, ahead of waiting purchase remarks", (c) => c.times("B12.m05") === 0 && { ahead: true }),
   row("E9.m01", ["player.leaves"], "The player leaves with more money on the table than game.startMoney", (c) => (c.h.money ?? 0) > c.game.startMoney),
   row("E9.m02", ["player.leaves"], "The player leaves, from the help on his wrist"),
 
