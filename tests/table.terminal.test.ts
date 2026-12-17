@@ -28,7 +28,7 @@ const MV = (t: Thing) => Object.keys(t.data).filter((k) => k.startsWith("mv") ||
 const stacksOf = (w: World, seat: "You" | "Sal" | "Vince" | "Donnie") => moneyOf(w.things, seat).filter((t) => t.kind === "stack");
 
 /** A world at a night's end: the player with `lying` stacks and one roll the game has broken, its five in the dealer's hand. */
-const made = (o: { state: "held" | "again" | "none"; lying?: number; over?: boolean; ended?: boolean; lampOn?: boolean }) => {
+const made = (o: { state: "held" | "again" | "pending" | "none"; lying?: number; over?: boolean; ended?: boolean; lampOn?: boolean }) => {
   const w = emptyWorld(config, 1) as World;
   const things = w.things;
   makeMoney(things, "You", o.lying ?? 6, 1);
@@ -50,6 +50,12 @@ const made = (o: { state: "held" | "again" | "none"; lying?: number; over?: bool
       roll.data.handOff = F;
       roll.data.handOffMissed = F + 12;
       for (const t of five) t.data.mvHold = F;
+    } else if (o.state === "pending") {
+      // broken in his hand, the dealer's touch not come (no `handOffMissed`); two of the five are written on
+      roll.where = "hand";
+      roll.heldBy = "left";
+      roll.data.handOff = F;
+      five.slice(0, 2).forEach((t) => Object.assign(t.data, { mvAction: "break a roll", mvSince: F + 3, mvFirst: F }));
     } else {
       roll.data.mvKind = "roll_in";
       roll.data.mvSeat = DEALER;
@@ -140,6 +146,13 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     expect([roll.where, roll.heldBy, roll.data.spot]).toEqual(["away", null, "gone"]);
     expect(other.w.things.terminal!.settled).toEqual({ tick: 9000, lit: false, rolls: [], change: [], rows: [] });
     expect(snap(other.w)).toBe(before);
+    // ON A WAY, written alone, as it was on the lobby's tick of his run (7072): away, no way, no stamp
+    const way = made({ state: "none" });
+    Object.assign(way.roll.data, { spot: "gone", path: true, pathT0: 8990, pathFly: 29, pathSlide: 17, pathThen: "away", mvSeat: DEALER, mvKind: "roll_in", mvFirst: 8985, mvSince: 8985, mvAlone: true });
+    way.roll.where = "air";
+    stepTerminal(way.w, 9000);
+    expect(way.w.things.terminal!.settled!.rolls).toEqual([way.roll.id]);
+    expect([way.roll.where, way.roll.data.path, way.roll.data.spot, MV(way.roll)]).toEqual(["away", false, "gone", []]);
   });
 
   it("a roll that lies, stamped anew, its five waiting: the five lie on his pile and the spent roll is put away", () => {
@@ -153,6 +166,35 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     expect(five.map((t) => t.where)).toEqual(["table", "table", "table", "table", "table"]);
     expect(stacksOf(w, "You").length).toBe(11);
     expect(heldChangeOf(w)).toEqual([]);
+  });
+
+  it("a roll broken in his hand that the dealer's hand never came to (pending), two of its five written on: all five lie on his pile once; the roll in his hand is left to it, and is put away on the tick it is let go", () => {
+    const { w, roll, five } = made({ state: "pending" });
+    expect(heldChangeOf(w).map((e) => [e.state, e.stacks.length, e.rollHeldBy])).toEqual([["pending", 5, "left"]]);
+    stepTerminal(w, 9000);
+    const s = w.things.terminal!.settled!;
+    expect(s.change.map((c) => [c.state, c.stacks, c.rollInHand])).toEqual([["pending", five.map((t) => t.id), "left"]]);
+    expect(five.map((t) => [t.where, t.data.path === true, MV(t).length])).toEqual(Array.from({ length: 5 }, () => ["table", false, 0]));
+    expect(stacksOf(w, "You").length).toBe(11);
+    expect([roll.where, roll.heldBy, s.rolls]).toEqual(["hand", "left", []]);
+    expect(heldChangeOf(w)).toEqual([]);
+    const before = five.map((t) => t.p.join());
+    stepTerminal(w, 9001);
+    expect(five.map((t) => t.p.join())).toEqual(before);
+    expect(stacksOf(w, "You").length).toBe(11);
+    // let go (the hands' release after the game's end): away on that tick, said once
+    roll.heldBy = null;
+    roll.where = "air";
+    stepTerminal(w, 9002);
+    expect([roll.where, w.things.terminal!.settled!.rolls]).toEqual(["away", [roll.id]]);
+    // let go BEFORE the settlement, as on the lead's 77c7e3e698: closed and away on the settlement's tick
+    const b = made({ state: "pending" });
+    b.roll.heldBy = null;
+    b.roll.where = "air";
+    stepTerminal(b.w, 9000);
+    const sb = b.w.things.terminal!.settled!;
+    expect([sb.change.map((c) => [c.state, c.stacks.length, c.rollInHand]), sb.rolls, b.roll.where]).toEqual([[["pending", 5, null]], [b.roll.id], "away"]);
+    expect(b.five.map((t) => t.where)).toEqual(["table", "table", "table", "table", "table"]);
   });
 
   it("a fine still owed to a man: his stacks are the man's, laid on the man's pile; a row with too few lying stacks keeps the rest and says how many", () => {
@@ -254,7 +296,12 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
       if (ended === null && w.game.over) ended = w.tick - 1;
       if (settledSeen === null && w.things.terminal?.settled) { settledSeen = w.tick - 1; levelAtSettle = w.room.lamp.level; }
       // the first tick the page may stop on (capture/remember.ts): what the table has settled by then
-      if (readyAt === null && readyForLobby(w, false)) { readyAt = w.tick - 1; settledAtReady = !!w.things.terminal?.settled; }
+      if (readyAt === null && readyForLobby(w, false)) {
+        readyAt = w.tick - 1;
+        settledAtReady = !!w.things.terminal?.settled;
+        const going = w.things.list.filter((t) => t.where !== "away" && (t.data.path === true || t.where === "air" || t.heldBy !== null || t.where === "man"));
+        console.log(`MEASURED terminal, played seed 1987, on the lobby's tick ${readyAt}: things on a way, in the air, in a hand or in a man's hand ${going.length}: ${going.map((t) => `${t.id} ${t.where}${t.data.path === true ? " way" : ""}${t.heldBy ? " " + t.heldBy : ""}`).join("; ") || "-"}`);
+      }
     }
     const term = w.things.terminal;
     const pile = worthOf(moneyOf(w.things, "You"));
