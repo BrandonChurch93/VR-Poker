@@ -9,8 +9,12 @@
 // COUNTED each night: every happening at most once, the game's stacks whole on every tick, the table's money against
 // the game's at the end, all $800 on the table, the night's end settled once (things.terminal.settled), and in the
 // pot_ended night a grip closed on a stack in the farewell and kept down: open in the dark, no new grip after it.
-// NOT HERE: a Leave that lands within a tick or two of pot_ended (no tick is aimed at), a pot won without a
-// showdown, a split pot, the headset, anything seen or heard. MEASURED in Node.
+// THE TICK ITSELF (the lead's B9467), seed 9: the night with L down on pot_ended gives the tick of pot_ended and how
+// long the wrist takes; three more nights put L down so that the Leave lands one tick before, on, and one tick after.
+// NO SHOWDOWN, seed 268: he bets one stack before the draw and the three men fold. A SPLIT, seed 299101: he and
+// Donnie hold the same hand; the pot of 7 is 3 and 3 and one stack stays in the middle. The seeds were found with the
+// game alone (hand 1 of 1,000,000 seeds, the same moves) and are played whole here.
+// NOT HERE: the headset, anything seen or heard. MEASURED in Node, with the sound's list read (readTheList).
 import { beforeAll, describe, expect, it } from "vitest";
 import { readyForLobby } from "../src/capture/remember";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
@@ -27,10 +31,11 @@ import { readTheList } from "../src/sound/testing/listread";
 beforeAll(async () => { await readTheList(); });
 
 const SEATS: SeatName[] = ["Donnie", "You", "Vince", "Sal"];
-type When = "never" | "shown" | "won" | "pushed";
+/** "ready": L down as soon as the wrist is up. "aimed": L down on the tick `aim`. */
+type When = "never" | "ready" | "won" | "pushed" | "aimed";
 
-/** One night played by the mouse to the end of hand 1, the Leave pressed at `when`. */
-const play = (seed: number, when: When) => {
+/** One night played by the mouse to the end of hand 1, the Leave pressed at `when`. With `bet` he bets when nothing is owed. */
+const play = (seed: number, when: When, o: { bet?: boolean; aim?: number } = {}) => {
   const n = startNight({ preset: "night.later", seed, byHands: true, autoplay: false });
   const w = n.engine.world;
   const game = n.set.game.night()!.game;
@@ -87,12 +92,13 @@ const play = (seed: number, when: When) => {
   move(-0.1, 0.95); down(); step(2); move(-0.1, 0.74); up(); step(15);
 
   // Hand 1: he knocks when nothing is owed, calls what is, and lays his cards face up when his show is asked.
-  let laid = false, wrist = false, left = false, stacksAtResult = -1;
+  let laid = false, wrist = false, left = false, stacksAtResult = -1, downOn = -1;
   for (let i = 0; i < 12000 && !left && w.game.view!.handNumber === 1 && !w.game.view!.nightOver; i++) {
     const owed = w.game.view!.toCallStacks;
     if (asked("turn") || asked("draw")) {
       step(120);
-      if (asked("draw") || owed === 0) { point([0.1, feltY(), 0.3]); tap("KeyK"); } else pay(owed);
+      if (asked("turn") && owed === 0 && o.bet) pay(w.game.view!.betStacks);
+      else if (asked("draw") || owed === 0) { point([0.1, feltY(), 0.3]); tap("KeyK"); } else pay(owed);
       step(60);
     } else if (asked("show") && !laid) {
       laid = true;
@@ -100,14 +106,15 @@ const play = (seed: number, when: When) => {
       for (const wait of [12, 12, 40]) { tap("KeyF"); step(wait); }
       point([0.05, feltY(), 0.32]);
       up();
-    } else if (laid && !wrist && when !== "never" && seen("hand_shown").some((e) => e.seat === "You")) {
-      // The wrist: W, then H, with both hands empty.
+    } else if (!wrist && when !== "never" && (o.bet ? seen("move").some((e) => e.seat === "You" && e.move === "bet") : laid && seen("hand_shown").some((e) => e.seat === "You"))) {
+      // The wrist: W, then H, with both hands empty (his cards laid and shown, or his bet in).
       wrist = true;
       for (let tries = 0; tries < 40 && !w.ui.watchUp; tries++) { tap("KeyW"); until(() => w.ui.watchUp, 12); }
       tap("KeyH");
       expect(until(() => w.ui.watchUp && w.ui.helpOpen, 200)).toBe(true);
-    } else if ((when === "shown" && wrist) || (when === "won" && seen("pot_ended").length > 0) || (when === "pushed" && seen("pot_pushed").length > 0)) {
+    } else if ((when === "ready" && wrist) || (when === "won" && seen("pot_ended").length > 0) || (when === "pushed" && seen("pot_pushed").length > 0) || (when === "aimed" && w.tick >= o.aim!)) {
       stacksAtResult = w.game.view!.seats.You.stacks;
+      downOn = w.tick;
       expect(wrist).toBe(true);
       expect(leave()).toBe(true);
       left = true;
@@ -140,7 +147,7 @@ const play = (seed: number, when: When) => {
   }
   const count = (kind: GameEvent["kind"]) => seen(kind).length;
   return {
-    w, game, events, seen, stacksAtResult, grip, notWhole, table: table(),
+    w, game, events, seen, stacksAtResult, downOn, grip, notWhole, table: table(),
     counts: { pot_ended: count("pot_ended"), pot_pushed: count("pot_pushed"), hand_ended: count("hand_ended"), player_left: count("player_left"), night_ended: count("night_ended"), hand_started: count("hand_started") },
     settledOn: [...settledOn],
     holds: [w.hands.left.holds, w.hands.right.holds],
@@ -175,7 +182,7 @@ describe.each([[9, 10, 17], [12, 13, 16]])("a pot he has won and the Leave, by t
   }, 120_000);
 
   it("L down with his winning cards shown and no result yet: he folds, the pot stays in the middle, nothing is named or pushed", () => {
-    const r = play(seed, "shown");
+    const r = play(seed, "ready");
     expect(r.counts).toEqual({ pot_ended: 0, pot_pushed: 0, hand_ended: 0, player_left: 1, night_ended: 1, hand_started: 1 });
     expect(r.stacksAtResult).toBe(own);
     expect(r.seen("player_left")[0]).toMatchObject({ midHand: true, dollars: own * VALUE });
@@ -217,4 +224,109 @@ describe.each([[9, 10, 17], [12, 13, 16]])("a pot he has won and the Leave, by t
     expect([r.settledOn.length, r.holds]).toEqual([1, [null, null]]);
     whole(r);
   }, 120_000);
+});
+
+describe("the tick of pot_ended itself, by the mouse and the wrist: seed 9", () => {
+  it("a Leave that lands one tick before pot_ended, or on the tick it would have been named, folds; one tick after it the pot is his, pushed once", () => {
+    const [pot, own] = [10, 17];
+    // The measure: L down on the tick pot_ended is read gives the tick of pot_ended and how long the wrist takes.
+    const first = play(9, "won");
+    const ended = first.seen("pot_ended")[0]!.tick;
+    const takes = first.seen("player_left")[0]!.tick - first.downOn;
+    expect(takes).toBeGreaterThan(60);
+    const landed = [-1, 0, 1].map((d) => {
+      const r = play(9, "aimed", { aim: ended + d - takes });
+      whole(r);
+      expect([r.counts.player_left, r.counts.night_ended, r.counts.hand_ended, r.settledOn.length, r.holds]).toEqual([1, 1, 0, 1, [null, null]]);
+      const left = r.seen("player_left")[0]!;
+      expect(r.seen("night_ended")[0]).toMatchObject({ reason: "left", playerDollars: left.dollars });
+      return { on: left.tick - ended, midHand: left.midHand, dollars: left.dollars, named: r.counts.pot_ended, pushed: r.counts.pot_pushed, pot: r.table.pot };
+    });
+    expect(landed).toEqual([
+      { on: -1, midHand: true, dollars: own * VALUE, named: 0, pushed: 0, pot },
+      // MEASURED: the Leave is taken before the game's step of the same tick, so the result is never named in that night.
+      { on: 0, midHand: true, dollars: own * VALUE, named: 0, pushed: 0, pot },
+      { on: 1, midHand: false, dollars: (own + pot) * VALUE, named: 1, pushed: 1, pot: 0 },
+    ]);
+  }, 300_000);
+});
+
+describe("a pot won with no showdown and the Leave, by the mouse and the wrist: seed 268, a pot of 5 stacks, 18 of his own", () => {
+  const [seed, pot, own] = [268, 5, 18];
+  const bet = { bet: true };
+
+  it("no Leave: his bet of one stack, the three men fold, the pot is his once and hand 2 asks his ante", () => {
+    const r = play(seed, "never", bet);
+    const won = r.seen("pot_ended")[0]!;
+    expect([won.winners, won.endedBy, won.potStacks, r.stacksAtResult]).toEqual([["You"], "everyone_folded", pot, own]);
+    expect(r.counts).toEqual({ pot_ended: 1, pot_pushed: 1, hand_ended: 1, player_left: 0, night_ended: 0, hand_started: 2 });
+    expect(r.w.game.view!.seats.You.stacks).toBe(own + pot);
+    expect(r.settledOn).toEqual([]);
+    whole(r);
+  }, 120_000);
+
+  it("L down with his bet in and the men still to answer: he folds, his bet stays in the pot, nothing is named or pushed", () => {
+    const r = play(seed, "ready", bet);
+    expect(r.counts).toEqual({ pot_ended: 0, pot_pushed: 0, hand_ended: 0, player_left: 1, night_ended: 1, hand_started: 1 });
+    expect(r.seen("player_left")[0]).toMatchObject({ midHand: true, dollars: own * VALUE });
+    expect(r.seen("night_ended")[0]).toMatchObject({ reason: "left", playerDollars: own * VALUE });
+    expect(r.table.pot).toBeGreaterThanOrEqual(pot);
+    expect([r.settledOn.length, r.holds]).toEqual([1, [null, null]]);
+    whole(r);
+  }, 120_000);
+
+  it("L down on the tick of pot_ended, and on the tick of pot_pushed: one push, and he leaves with the pot", () => {
+    for (const when of ["won", "pushed"] as const) {
+      const r = play(seed, when, bet);
+      const won = r.seen("pot_ended")[0]!;
+      expect([won.winners, won.endedBy, won.potStacks]).toEqual([["You"], "everyone_folded", pot]);
+      expect(r.counts).toEqual({ pot_ended: 1, pot_pushed: 1, hand_ended: 0, player_left: 1, night_ended: 1, hand_started: 1 });
+      expect(r.seen("player_left")[0]).toMatchObject({ midHand: false, dollars: (own + pot) * VALUE });
+      expect(r.seen("night_ended")[0]).toMatchObject({ reason: "left", playerDollars: (own + pot) * VALUE });
+      expect(r.table.pot).toBe(0);
+      if (when === "won") expect([r.grip!.held !== null, r.grip!.atEnd === r.grip!.held, r.grip!.inDark, r.grip!.again]).toEqual([true, true, [null, null], null]);
+      expect([r.settledOn.length, r.holds]).toEqual([1, [null, null]]);
+      whole(r);
+    }
+  }, 240_000);
+});
+
+describe("a split pot and the Leave, by the mouse and the wrist: seed 299101, a pot of 7 stacks, 18 of his own", () => {
+  const [seed, pot, own, share, odd] = [299101, 7, 18, 3, 1];
+
+  it("no Leave: he and Donnie are named, one push gives each 3, and the odd stack is carried into hand 2", () => {
+    const r = play(seed, "never");
+    const won = r.seen("pot_ended")[0]!;
+    expect([won.winners, won.endedBy, won.potStacks, won.shares, won.oddStacksLeft, r.stacksAtResult]).toEqual([["Donnie", "You"], "showdown", pot, { Donnie: share, You: share }, odd, own]);
+    expect(r.counts).toEqual({ pot_ended: 1, pot_pushed: 1, hand_ended: 1, player_left: 0, night_ended: 0, hand_started: 2 });
+    expect(r.seen("pot_pushed")[0]!.to).toEqual(["Donnie", "You"]);
+    expect(r.seen("hand_started")[1]).toMatchObject({ carriedStacks: odd });
+    expect(r.w.game.view!.seats.You.stacks).toBe(own + share);
+    whole(r);
+  }, 120_000);
+
+  it("L down with his cards shown and no result yet: he folds, the whole pot stays in the middle", () => {
+    const r = play(seed, "ready");
+    expect(r.counts).toEqual({ pot_ended: 0, pot_pushed: 0, hand_ended: 0, player_left: 1, night_ended: 1, hand_started: 1 });
+    expect(r.seen("player_left")[0]).toMatchObject({ midHand: true, dollars: own * VALUE });
+    expect(r.seen("night_ended")[0]).toMatchObject({ reason: "left", playerDollars: own * VALUE });
+    expect(r.table.pot).toBe(pot);
+    expect([r.settledOn.length, r.holds]).toEqual([1, [null, null]]);
+    whole(r);
+  }, 120_000);
+
+  it("L down on the tick of pot_ended, and on the tick of pot_pushed: one push to the two of them, he leaves with his share, the odd stack stays", () => {
+    for (const when of ["won", "pushed"] as const) {
+      const r = play(seed, when);
+      const v = r.w.game.view!;
+      expect(r.counts).toEqual({ pot_ended: 1, pot_pushed: 1, hand_ended: 0, player_left: 1, night_ended: 1, hand_started: 1 });
+      expect(r.seen("pot_pushed")[0]!.to).toEqual(["Donnie", "You"]);
+      expect(r.seen("player_left")[0]).toMatchObject({ midHand: false, dollars: (own + share) * VALUE });
+      expect(r.seen("night_ended")[0]).toMatchObject({ reason: "left", playerDollars: (own + share) * VALUE });
+      expect([v.seats.You.stacks, v.potStacks, r.table.pot]).toEqual([own + share, odd, odd]);
+      if (when === "won") expect([r.grip!.held !== null, r.grip!.atEnd === r.grip!.held, r.grip!.inDark, r.grip!.again]).toEqual([true, true, [null, null], null]);
+      expect([r.settledOn.length, r.holds]).toEqual([1, [null, null]]);
+      whole(r);
+    }
+  }, 240_000);
 });
