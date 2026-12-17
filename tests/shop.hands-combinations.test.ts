@@ -540,6 +540,28 @@ describe("6. the bought things that tests/shop.by-hands.test.ts throws at Vince 
     expect(got.heard.filter(onAMan), got.says).toEqual([`hands.throw.${key(man)}`]);
     expect({ lit: got.shop.lighterLit, flare: got.shop.flare, plays: got.shop.boomboxPlaying, blast: got.shop.blast, flash: got.shop.flashTick }, got.says).toEqual({ lit: false, flare: null, plays: false, blast: null, flash: null });
   });
+  // NOT MET, SEEN RED Dec 16, 2026, 7:31 PM MT on d7e3ad5e4 with this file (the one red cell of the twenty):
+  //   "the boombox (bought.1), taken from tick 948 and tossed toward (0.00, -0.86): held 159 of 480 ticks, let go on
+  //   tick 1180 at (0.04, 0.90, -0.55) going 1.20 m/s (0.11, 0.00, 1.19), its last held ticks [1174: z -0.539 ...;
+  //   1176: z -0.560; 1177: z -0.560; 1178: z -0.558; 1179: z -0.559, each vz 0.00]; the table's rows: landed on
+  //   felt at 0.49; the shop heard: nothing; it ended where "table", at rest; by the hands: work boombox.stop on
+  //   tick 1179".
+  // What is seen: carried toward Sal the held boombox stands still at z -0.56 for four ticks, the table writes no
+  // row of it there, and let go it comes BACK toward the player at 1.19 m/s and lands on the felt. The table writes
+  // no "hit on Sal", so the shop hears no throw. The same toss of the extinguisher at Sal, and of the boombox at
+  // Donnie and at Vince (tests/shop.by-hands.test.ts), is written "hit on" the man. As the hand opens, the shop
+  // hears the boombox's stop key under its own fingertip (src/shop/boomkeys.ts) on tick 1179.
+  // Whose it is, is not this file's to say: the table's (src/scenes/table/things.ts), the hands' toss
+  // (src/hands/sources/scripted.ts) or both. The bar is the one of the nineteen cells above, unchanged. The mark
+  // is struck by the lead's word when the row is met: under it.fails the row turns red the day the game meets it.
+  it.fails("NOT MET: the boombox, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once", () => {
+    const got = boughtAndLetGo("boombox", "toss", (w) => eyesOf(w, "Sal"));
+    console.log(`MEASURED 6, boombox at Sal (NOT MET): ${got.says}`);
+    expect(got.held, got.says).toBeGreaterThan(0);
+    expect(got.tableRows.some((r) => r.startsWith("hit on Sal ")), got.says).toBe(true);
+    expect(got.heard.filter(onAMan), got.says).toEqual(["hands.throw.sal"]);
+    expect({ lit: got.shop.lighterLit, flare: got.shop.flare, plays: got.shop.boomboxPlaying, blast: got.shop.blast, flash: got.shop.flashTick }, got.says).toEqual({ lit: false, flare: null, plays: false, blast: null, flash: null });
+  });
   it.each(TEN)("the other arm, the %s put down on the felt before the player by the same hand: no hit on a man and nothing heard on a man", (item) => {
     const got = boughtAndLetGo(item, "put", () => [0, 0.25]);
     console.log(`MEASURED 6, ${item} put down: ${got.says}`);
