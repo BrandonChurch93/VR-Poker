@@ -20,6 +20,7 @@ import * as table from "../scenes/table";
 import { fanAimIn } from "../scenes/table/fanhold";
 import { carriedGlassOf } from "../scenes/table/glasshold";
 import { workingEnd } from "../shop/things";
+import { PRINT_PICTURE } from "../shop/printpicture";
 import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_LEAN, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
 import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../shop/touch";
 import { timing as roomTiming } from "../scenes/room/layout";
@@ -507,6 +508,7 @@ export const realTablePort = (): TablePort => {
     },
     aimOf: (world, id) => {
       const t = world.things.list.find((x) => x.id === id);
+      if (t?.kind === "camera") return { from: PRINT_PICTURE.lensAt, along: [0, 0, 1] };
       const end = t ? workingEnd({ ...t, p: [0, 0, 0], q: [0, 0, 0, 1] }) : null;
       return end ? { from: end.at, along: end.toward } : null;
     },

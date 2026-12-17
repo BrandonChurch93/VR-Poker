@@ -7,7 +7,7 @@
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { eggDepth } from "./egg";
-import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
+import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -691,8 +691,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
       // (a thing in the generic fist keeps the turn it was taken at: its place under the hand and the curls are that turn's: grips.ts, fistOn)
       const fist = grip.core === undefined && grip.name === "fist" && isFistOutlined(heldShape);
-      // (an aimed thing comes to the turn at which its nozzle is away from the forearm: grips.ts, aimedTurn)
-      const aimedQ = fist && isAimed(heldShape) ? aimedTurn(from.q) : null;
+      // Set the lens or nozzle outward once relative to the fist. A tracked wrist remains free to turn it away.
+      const aimedQ = fist && facesOut(heldShape) ? aimedTurn(from.q) : null;
       const as = aimedQ ? fistOf(side, heldShape, aimedQ) : fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)

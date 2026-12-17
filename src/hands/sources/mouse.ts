@@ -11,7 +11,7 @@ import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { places as roomPlaces, shell as roomShell } from "../../scenes/room/layout";
 import { bareSpotNear } from "../bare";
-import { READ_CARD_HOLDS, carriedAt, chainGripFor, gripFor, isAimed, isBrought, isFlatCore, workedBy } from "../grips";
+import { READ_CARD_HOLDS, carriedAt, chainGripFor, facesOut, gripFor, isAimed, isBrought, isFlatCore, workedBy } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -979,7 +979,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const aimedTurnAt = (world: Readonly<World>, side: HandSide, h: Hand, p: Vec3, q: Quat): Quat | null => {
     if (h.mode !== "carry" || h.sendTo != null || TURNS[h.turn] !== "down") return null;
     const shape = held(world, h);
-    const hold = shape && isAimed(shape) ? aimedHold(world, side, shape) : null;
+    const hold = shape && facesOut(shape) ? aimedHold(world, side, shape) : null;
     if (!hold) return null;
     let turn = q;
     for (let i = 0; i < AIM.turns; i++) {
@@ -1031,7 +1031,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const u = norm([to[0] - S[0], 0, to[2] - S[2]]);
     // ahead of the shoulder and aside from the place, so the hand and the thing are not between his eyes and it
     const w = norm([u[0] * (side === "left" ? -1 : 1) > 0 ? -u[0] * AIM.asideOf : 0, 0, -1]);
-    const at: Vec3 = [S[0] + w[0] * AIM.outM, feltY + shape.halfHeight + AIM.overM + Math.max(0, h.lift), S[2] + w[2] * AIM.outM];
+    // Unlike a nozzle, the camera ejects a loose print on the player's side. Hold it over the felt,
+    // ahead of the shoulder, not back by the rail. onArm below still bounds the wrist, not the glass.
+    const at: Vec3 = shape.kind === "camera"
+      ? [S[0] - (side === "left" ? -0.05 : 0.05), feltY + 0.21 + Math.max(0, h.lift), S[2] - 0.61]
+      : [S[0] + w[0] * AIM.outM, feltY + shape.halfHeight + AIM.overM + Math.max(0, h.lift), S[2] + w[2] * AIM.outM];
     if (dist(to, at) < 1e-6) return null;
     // BEHIND THE FLAME (FLAME): the lit lighter in his other hand, the spray can (and no other aimed thing: the
     // lead's B8673) is held on the far side of it from
@@ -1119,7 +1123,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
     // a thing that is aimed: held on the arm, its nozzle at what the pointer is on (AIM)
-    if (!onFelt && over === null && h.sendTo == null && turn === "down" && isAimed(shape)) {
+    if (!onFelt && over === null && h.sendTo == null && turn === "down" && facesOut(shape)) {
       const aimed = aimedPose(world, side, h, shape);
       if (aimed) return { ...aimed, ...closedFor(grip) };
     }

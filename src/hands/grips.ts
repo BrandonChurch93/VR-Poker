@@ -626,6 +626,8 @@ export const fistOn = (side: HandSide, shape: BodyShape, q: Quat): { thingInHand
 /** The kinds whose nozzle the fist turns away from the forearm. */
 export const AIMED_KINDS: readonly string[] = ["hairspray", "extinguisher"];
 export const isAimed = (shape: Pick<ThingShape, "kind">): boolean => AIMED_KINDS.includes(shape.kind);
+/** Lens and nozzles face out of the fist. Only the nozzles require the spray-specific trigger and clearance. */
+export const facesOut = (shape: Pick<ThingShape, "kind">): boolean => shape.kind === "camera" || isAimed(shape);
 /**
  * THE KINDS THE SHOP WORKS BY THE FINGER and that are not aimed (src/shop/hears.ts, "worked": the hand's pinch at or
  * under releasePinch on a settled hold, then at or over grabPinch). `tips`: the key that tips it tips it as well
