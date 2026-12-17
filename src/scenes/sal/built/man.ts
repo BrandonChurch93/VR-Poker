@@ -38,7 +38,7 @@ import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
-import { KEYS_TAKE, keysLeanAt, keysMendAt, keysPlanAt, keysTakeIn } from "./keys";
+import { KEYS_TAKE, keysLeanAt, keysMendAt, keysPlanAt, keysTakeIn, keysTurnAt } from "./keys";
 import { rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt, rollBreakSquareAt } from "./rollbreak";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
@@ -566,6 +566,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const keysDrawn = { tick: NaN, L: new THREE.Vector3(), R: new THREE.Vector3() };
   let keysKept: { since: number; at: [number, number, number]; tick: number } | null = null;
   let keysLeft: { since: number; at: [number, number, number]; cut: number } | null = null;
+  // Whether this draw's plan is the keys' (its hold is asked more often, below), and the bones of each arm the
+  // rig turns, with a place to keep them as the nearest asking left them.
+  let keysMendMore = false;
+  const keysArmBones = (["L", "R"] as const).reduce(
+    (o, side) => {
+      o[side] = [`shoulder_${side}`, `upper_arm_${side}`, `forearm_${side}`, `hand_${side}`].map((n) => root.getObjectByName(n)).filter((b): b is THREE.Object3D => !!b);
+      return o;
+    },
+    { L: [] as THREE.Object3D[], R: [] as THREE.Object3D[] },
+  );
+  const keysArmQ = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
   root.getWorldQuaternion(_man);
@@ -1642,6 +1653,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       body.holds.R.getWorldPosition(keysDrawn.R);
     }
     keysDrawn.tick = safeTick;
+    keysMendMore = false;
     // What the shop's things have left on him (frost, soot, wet): laid on his materials, nothing else read or moved.
     marks.paint(world as never, tick, c);
     // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): taken up on the tick his step first reads
@@ -2531,6 +2543,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           leanRad = took ? keysLeanAt(took, safeTick, restShoulders, serveRig.palmReachM, s) : broke ? rollBreakLeanAt(broke, safeTick, restShoulders, serveRig.palmReachM, s) : slideBackLeanAt(slid, safeTick, restShoulders, serveRig.palmReachM, s);
           servePlan = took ? keysPlanAt(took, safeTick, { L: holdL, R: holdR }, leanRad, s, keysKept, keysLeft) : broke ? rollBreakPlanAt(broke, safeTick, { L: holdL, R: holdR }, leanRad, s) : slideBackPlanAt(slid, safeTick, { L: holdL, R: holdR }, leanRad, s);
           isSlidePlan = servePlan !== null;
+          // The keys past his arm and his lean: his chest turns, the reaching shoulder forward (./keys.ts `keysTurnAt`).
+          if (took && servePlan) takeYaw = keysTurnAt(took, safeTick, restShoulders, serveRig.palmReachM, s);
+          keysMendMore = took !== null && servePlan !== null;
           slideMend = !isSlidePlan ? 0 : took ? keysMendAt(took, safeTick, s, keysKept) : broke ? rollBreakMendAt(broke, safeTick, s) : slideBackMendAt(slid, safeTick, s);
           rollSquare = broke && servePlan ? rollBreakSquareAt(broke, safeTick, s) : 0;
           // His other arm: toward its rest in his idle by the plan's own weight, so it plays no part of the
@@ -2964,6 +2979,28 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           body.holds[servePlan.side].getWorldPosition(restHoldV);
           aim = [aim[0] + (want[0] - restHoldV.x) * slideMend, aim[1] + (want[1] - restHoldV.y) * slideMend, aim[2] + (want[2] - restHoldV.z) * slideMend];
           serveRig.applyArm({ ...servePlan, target: aim }, () => wristGuard.apply());
+        }
+        // The keys (./keys.ts): asked again while the hold still stands off its place, by less each time, and the
+        // nearest of the askings is the one drawn (his arm's bones as that asking left them, laid back).
+        if (keysMendMore && slideMend >= 1) {
+          const bones = keysArmBones[servePlan.side];
+          let bestOn = false;
+          let best = Infinity;
+          for (let pass = 0; pass <= KEYS_TAKE.mendMore; pass++) {
+            root.updateMatrixWorld(true);
+            body.holds[servePlan.side].getWorldPosition(restHoldV);
+            const mx = want[0] - restHoldV.x, my = want[1] - restHoldV.y, mz = want[2] - restHoldV.z;
+            const miss = Math.hypot(mx, my, mz);
+            bestOn = miss < best;
+            if (bestOn) {
+              best = miss;
+              for (let b = 0; b < bones.length; b++) keysArmQ[b]!.copy(bones[b]!.quaternion);
+            }
+            if (miss <= KEYS_TAKE.mendNearM || pass === KEYS_TAKE.mendMore) break;
+            aim = [aim[0] + mx * KEYS_TAKE.mendMoreGain, aim[1] + my * KEYS_TAKE.mendMoreGain, aim[2] + mz * KEYS_TAKE.mendMoreGain];
+            serveRig.applyArm({ ...servePlan, target: aim }, () => wristGuard.apply());
+          }
+          if (!bestOn) for (let b = 0; b < bones.length; b++) bones[b]!.quaternion.copy(keysArmQ[b]!);
         }
       }
       if (otherCollar) otherCollar.quaternion.copy(_slideCollarQ);

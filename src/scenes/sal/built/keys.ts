@@ -63,6 +63,8 @@ export const KEYS_TAKE = {
   carryRiseM: 0.04,
   /** On the reach the hold comes over the ring from above: an arc this high at its middle, none at the touch. */
   reachRiseM: 0.03,
+  /** The share of the reach over which its pace comes in, and goes out. */
+  reachEaseShare: 0.2,
   /** The lean, as the slide back's (./slideback.ts `SLIDE_BACK`, the same body): none within the palm's reach, all of `leanMostRad` at `leanSpanM` further. */
   leanSpanM: 0.175,
   shoulderForwardM: 0.11,
@@ -75,6 +77,22 @@ export const KEYS_TAKE = {
    */
   carryLeanM: 0.05,
   carryLeanTicks: 3,
+  /**
+   * The turn of his chest about his own up, his reaching shoulder forward: none until the place is `turnFromM`
+   * past where the lean began, all of `turnMostRad` at `turnSpanM` further (the lead's B9551, B9566). MEASURED
+   * Dec 16, 2026 without it, rough, the hold from the ring's middle on the touch's tick: the player's right
+   * corner of the line 48.3 mm (42.1 on the felt's plane), his far left at the line 31.7 (22.3).
+   */
+  turnFromM: 0.08,
+  turnSpanM: 0.13,
+  turnMostRad: (36 * Math.PI) / 180,
+  /**
+   * What the hold misses after the slide back's two askings is asked again up to `mendMore` times, by
+   * `mendMoreGain` of the miss, until it is within `mendNearM`; the nearest asking is the one drawn (./man.ts).
+   */
+  mendMore: 4,
+  mendMoreGain: 0.7,
+  mendNearM: 0.002,
   /** His other wrist on its way to rest goes over an arc this high at the most (the slide back's). */
   otherLiftM: 0.06,
 } as const;
@@ -308,7 +326,13 @@ const usable = (k: Readonly<KeysTake>, a: Readonly<KeysFrom> | null | undefined)
 /** The reach's share counted from the kept place's tick: none there, whole at the touch. */
 const reachFrom = (k: Readonly<KeysTake>, a: Readonly<KeysFrom>, tick: number): number => {
   const touch = reachEnd(k, KEYS_ACTION_TICKS);
-  const at = (t: number): number => smooth((t - k.since) / Math.max(1, touch - k.since));
+  // Even pace through its middle (a fifth of the way in and a fifth out), so the reach's longest step is a quarter
+  // over its mean, not a half (MEASURED Dec 16, 2026 with the smooth share, the player's right corner: 62.1 mm).
+  const A = KEYS_TAKE.reachEaseShare;
+  const at = (t: number): number => {
+    const x = clamp((t - k.since) / Math.max(1, touch - k.since), 0, 1);
+    return x < A ? (x * x) / (2 * A * (1 - A)) : x <= 1 - A ? (x - A / 2) / (1 - A) : 1 - ((1 - x) * (1 - x)) / (2 * A * (1 - A));
+  };
   const a0 = at(a.tick);
   return a0 >= 1 ? 1 : clamp((at(tick) - a0) / (1 - a0), 0, 1);
 };
@@ -337,6 +361,32 @@ export const keysLeanAt = (k: Readonly<KeysTake> | null, tick: number, shoulder:
   const far = Math.hypot(on[0] - sh[0], on[1] - sh[1], on[2] - sh[2]);
   const more = k.touch < Number.MAX_SAFE_INTEGER && tick > k.touch ? KEYS_TAKE.carryLeanM * smooth((tick - k.touch) / KEYS_TAKE.carryLeanTicks) : 0;
   return clamp((far + more - palmReachM - KEYS_TAKE.shoulderForwardM) / KEYS_TAKE.leanSpanM, 0, 1) * KEYS_TAKE.leanMostRad * share;
+};
+
+/**
+ * The turn of his chest on a tick, radians about his own up: over 0 his right shoulder comes forward, under 0
+ * his left (./man.ts lays it on his chest with the turn of his performance). Counted as the lean is, from the
+ * shoulder as his performance has it, by the plan's share: most at the ring, none where his arm and the lean
+ * reach the place.
+ */
+export const keysTurnAt = (k: Readonly<KeysTake> | null, tick: number, shoulder: Record<ServeSide, Vec3>, palmReachM: number, man?: Readonly<KeysMan> | null): number => {
+  if (!k) return 0;
+  const share = keysShare(k, tick, man);
+  if (share <= 0) return 0;
+  const sh = shoulder[k.side];
+  const most = KEYS_TAKE.turnMostRad;
+  const by = (on: Readonly<Vec3>): number => {
+    const far = Math.hypot(on[0] - sh[0], on[1] - sh[1], on[2] - sh[2]);
+    return smooth(clamp((far - palmReachM - KEYS_TAKE.shoulderForwardM - KEYS_TAKE.turnFromM) / KEYS_TAKE.turnSpanM, 0, 1)) * most;
+  };
+  let turn = by(keysPlaceAt(k, tick));
+  // On the carry it comes back over the whole of the carry and no sooner than the place asks.
+  if (k.touch < Number.MAX_SAFE_INTEGER && tick > k.touch) {
+    const last = k.cut !== null && k.cut < k.letGo ? Math.max(k.touch, k.cut) : k.letGo;
+    turn = Math.max(turn, by(keysPlaceAt(k, k.touch)) * (1 - smooth((tick - k.touch) / Math.max(1, last - k.touch))));
+  }
+  turn *= share;
+  return k.side === "L" ? -turn : turn;
 };
 
 /**
