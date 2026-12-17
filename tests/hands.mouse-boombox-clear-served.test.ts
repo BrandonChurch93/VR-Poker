@@ -422,3 +422,103 @@ describe("F alone on a served boombox, sat back: the resting hand out of it (B97
     }, 240_000);
   }
 });
+
+// F, THEN THE KEYS (the lead's B9887, Dec 17, 2026: "then move to the next open normal-use control or
+// obstruction"). The rows above press the keys of a boombox carried as it lay, and turn it with no key pressed.
+// Here it is turned first (F once: to him; twice: to the men; three times: up) and then used: T plays, Shift and T
+// opens the door, T seats the tape and plays again. One result each, no skin of either hand in it, the boombox
+// left turned as it was before the press.
+// MEASURED before the mend (mouse.ts of 06ab0c38, night.later, seed 1987), 9 of 15 red: turned to the men Shift and
+// T did nothing in four of the five pairs (every way of the finger has a joint in the boombox); turned up, upside
+// down, nothing in all five. NOW a boombox turned to the men is brought to him for the press as one carried as it
+// lay is, and taken back. UPSIDE DOWN IT STAYS A MISS, its rows say so: brought, it came round through the
+// pressing hand in one pair (3,449 points of skin inside on 20 ticks) and had no way in three. SEEN RED, 1 of the
+// 5 rows of the miss, before nothing moved upside down: the first boombox in the left hand, the pressing hand
+// went out and came back with nothing pressed and 44 points of its skin in the boombox on 19 ticks, 0.6 mm (and
+// in the right hand out and back, its cuff 18 points). Upside down neither hand moves now.
+describe("F, then T and Shift and T on a served boombox, sat back: one result each, no skin in it (B9887)", () => {
+  for (const [nth, hand] of [[0, "right"], [1, "right"], [2, "right"], [0, "left"], [1, "left"]] as const) {
+    for (const fs of [1, 2, 3] as const) {
+      const name = fs === 3 ? "F three times (up, upside down), AN OPEN MISS (B9898): T plays, Shift and T presses nothing, nothing heard, the door shut, no skin in it, the boombox not moved, T stops" : `F ${fs === 1 ? "once (to him)" : "twice (to the men)"}: T plays, Shift and T presses Eject once, T plays again, no skin in it, the boombox left as it was turned`;
+      it(`boombox ${nth + 1} of 3 in the ${hand} hand, ${name}`, () => {
+        const n = bought(nth);
+        if (hand === "left") {
+          tab(n);
+          n.step(10);
+        }
+        lookAtIt(n);
+        expect(take(n)).toBe(hand);
+        sitBack(n);
+        const pose = (): Pose => {
+          const t = thingNow(n, hand)!;
+          return { p: [...t.p] as Vec3, q: [...t.q] as Pose["q"] };
+        };
+        const degBetween = (a: Pose, b: Pose) => (2 * Math.acos(Math.min(1, Math.abs(a.q[0] * b.q[0] + a.q[1] * b.q[1] + a.q[2] * b.q[2] + a.q[3] * b.q[3]))) * 180) / Math.PI;
+        const carried = pose();
+        for (let k = 0; k < fs; k++) {
+          n.key("turn", true);
+          n.step(4);
+          n.key("turn", false);
+          n.step(146);
+        }
+        const turned = pose();
+        const what = `MEASURED boombox ${nth + 1} of 3, ${hand} hand, F ${fs} time(s) (${degBetween(carried, turned).toFixed(1)} degrees from as it was carried)`;
+        const rest = seen(n, 30);
+        console.log(`${what}, AT REST: the carrying hand's skin ${rest.heldSkin}, all ${rest.heldAll} (${rest.heldParts || "none"}); the other hand's skin ${rest.otherSkin}, all ${rest.otherAll} (${rest.parts || "none"})`);
+        const play = seen(n, 80, tKey(n, false));
+        say(`${what}, T`, n, play);
+        const eject = seen(n, 270, tKey(n, true));
+        say(`${what}, Shift and T`, n, eject);
+        console.log(`  THE PRESS: the pressing hand's parts at the most: ${eject.parts || "none"}; inside from tick ${eject.firstTick} to ${eject.lastTick} of the press, on the key at tick ${eject.onTick}; the carrying hand's meanwhile: ${eject.heldParts || "none"}`);
+        const after = pose();
+        console.log(`  AFTER THE PRESS: the boombox ${(dist(turned.p, after.p) * 1000).toFixed(2)} mm and ${degBetween(turned, after).toFixed(2)} degrees from where it was turned to; door open ${n.world.shop?.tapeDoorOpen}`);
+        const again = seen(n, 80, tKey(n, false));
+        say(`${what}, T after it`, n, again);
+        expect(degBetween(carried, turned), "the boombox turned by F, degrees").toBeGreaterThan(TURNED_LEAST_DEG);
+        expect(rest.otherSkin, "at rest, turned: the resting hand's skin").toBe(0);
+        // plain T: it plays, once, and no skin is in it
+        expect(play.uses, "T").toEqual(["use.boombox.play"]);
+        expect(play.sounds, "T").toEqual(["tape.buttons", "tape.hiss", TAPE]);
+        expect(play.otherSkin, "T: the other hand's skin").toBe(0);
+        expect(play.held, "T: still in the hand").toBe(hand);
+        if (fs === 3) {
+          // UPSIDE DOWN: THE MISS AS IT IS (the lead's B9898: "record blocked cases honestly"). Nothing is pressed,
+          // nothing heard, the door stays shut, no skin is in the boombox, it is not moved, and T after it stops.
+          expect([...eject.keys], "Shift and T, upside down").toEqual([]);
+          expect(eject.comings, "Shift and T, upside down: comings onto a key").toBe(0);
+          expect(eject.sounds, "Shift and T, upside down").toEqual([]);
+          expect(eject.uses, "Shift and T, upside down").toEqual([]);
+          expect(n.world.shop?.tapeDoorOpen, "Shift and T, upside down: the door").toBe(false);
+          expect(eject.otherSkin, "Shift and T, upside down: the other hand's skin").toBe(0);
+          expect(eject.heldSkin, "Shift and T, upside down: the carrying hand's skin").toBe(0);
+          expect(eject.held, "Shift and T, upside down: still in the hand").toBe(hand);
+          expect(eject.otherAll, "Shift and T, upside down: the other hand, every point").toBe(0);
+          expect(dist(turned.p, after.p), "upside down, after: the boombox where it was, metres").toBeLessThan(0.001);
+          expect(degBetween(turned, after), "upside down, after: turned as it was, degrees").toBeLessThan(0.5);
+          expect(again.uses, "T after it, upside down").toEqual(["use.boombox.stop"]);
+          expect(again.sounds, "T after it, upside down").toEqual(["tape.buttons"]);
+          expect(again.otherSkin, "T after it, upside down: the other hand's skin").toBe(0);
+          expect(again.held, "T after it, upside down: still in the hand").toBe(hand);
+          return;
+        }
+        // Shift and T: one press of Eject, heard once, the door open, no skin in the boombox on any tick
+        expect([...eject.keys], "Shift and T").toEqual(["eject"]);
+        expect(eject.comings, "Shift and T: comings onto a key").toBe(1);
+        expect(eject.sounds, "Shift and T").toEqual(["tape.buttons"]);
+        expect(eject.uses, "Shift and T").toEqual(["use.boombox.stop"]);
+        expect(eject.otherSkin, "Shift and T: the pressing hand's skin").toBe(0);
+        expect(eject.heldSkin, "Shift and T: the carrying hand's skin").toBe(0);
+        expect(eject.held, "Shift and T: still in the hand").toBe(hand);
+        // the boombox is left turned as it was before the press
+        expect(dist(turned.p, after.p), "after the press: the boombox where it was, metres").toBeLessThan(0.001);
+        expect(degBetween(turned, after), "after the press: turned as it was, degrees").toBeLessThan(0.5);
+        // T after it: seated, shut, playing, once
+        expect(again.uses, "T after it").toEqual(["use.boombox.play"]);
+        expect(again.sounds, "T after it").toEqual(["tape.buttons", "tape.load", "tape.hiss", TAPE]);
+        expect(n.world.shop?.tapeDoorOpen, "T after it: the door").toBe(false);
+        expect(again.otherSkin, "T after it: the other hand's skin").toBe(0);
+        expect(again.held, "T after it: still in the hand").toBe(hand);
+      }, 240_000);
+    }
+  }
+});
