@@ -110,7 +110,7 @@ export interface ServeGate {
   readonly level1TalkActive: boolean;
   /** True while Sal is actively dealing cards. Sal never serves while dealing. */
   readonly salDealing: boolean;
-  /** A dated deal before he could touch a new item. Do not begin clearing yet. */
+  /** A deal before he could touch a new item, or the committed keys shuffle/deal. Do not begin clearing yet. */
   readonly dealImminent?: boolean;
   /** True when the night is over (`src/game/system.ts:119` skips spends). */
   readonly nightOver?: boolean;
