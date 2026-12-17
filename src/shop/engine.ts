@@ -2,7 +2,7 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
+import type { HandSide, Quat, ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
 import { addSound, HAND_SIDES } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
@@ -984,6 +984,22 @@ export class ShopEngine {
    */
   get rocketLaunchedTonight(): boolean {
     return this.rocketShown !== null;
+  }
+
+  /**
+   * The camera a snap was worked on, as the hand held it on the snap's tick (src/shop/printpicture.ts, cameraAtSnap;
+   * the lead's B9519): kept on the row of the print that snap made on this tick (world.shop.printOut), for the
+   * print's picture. A snap that made no print (the flash recharging, no loose camera) has no row and keeps nothing.
+   */
+  noteSnapLens(at: Readonly<{ order: string | null; p: Vec3; q: Quat; hand: HandSide }>): void {
+    const tick = this.ensureValidTick();
+    for (let i = this.printsOut.length - 1; i >= 0; i--) {
+      const row = this.printsOut[i]!;
+      if (row.since !== tick || row.lens !== undefined || (at.order !== null && row.from !== at.order)) continue;
+      row.lens = { p: [at.p[0], at.p[1], at.p[2]], q: [at.q[0], at.q[1], at.q[2], at.q[3]], hand: at.hand };
+      this.printsOutChanged = true;
+      return;
+    }
   }
 
   /**
