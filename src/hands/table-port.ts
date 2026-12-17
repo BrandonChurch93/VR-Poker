@@ -30,6 +30,7 @@ import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape, Upright } from "./port";
 import { moreOf } from "./system";
 import { exposedPrint } from "./print-pile";
+import { exposedStack, pileFloor, type LainAt } from "./stack-pile";
 
 /** The hands' fan thing lies this far below the middles of its cards (as in the hands' own fake table). */
 const FAN_OUT_M = FAN_PLATE_BELOW_MIDDLES_M;
@@ -230,16 +231,11 @@ const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
   return !k.flat && k.shape === "box" && k.size[0] !== k.size[2] ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] } : {};
 };
 
-// B10187: the closing hand can shift a resting stack sideways. In the
-// award replay the separation was 11.83 to 16.05 mm. Keep a neighbouring
-// pile 18 mm away independent. Thickness measures contact, not scatter.
-const STACK_COLUMN_M = 0.017;
-
 // B9759: at the seam between two stacks the nearer centre can be underneath.
 // The left pinch at 11017 was 18.956 mm from pot #11 and 18.993 mm from #8
 // resting directly on it. Resolve only the winning pile, not the distance
 // order of the other things. Keep all ids available to an explicitly named grip.
-const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near: ThingShape[]): ThingShape[] => {
+const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near: ThingShape[], lain?: (s: ThingShape) => LainAt | undefined): ThingShape[] => {
   const base = near[0];
   if (!base || near.length < 2) return near;
   if (base.kind === "print" && point[1] >= base.p[1] - base.halfHeight) {
@@ -252,19 +248,24 @@ const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near:
     return near;
   }
   if (base.kind !== "stack") return near;
-  const lying = (s: ThingShape) => s.where === "table" && (s.owner === "You" || s.owner === null) &&
-    s.flatHalf && Math.hypot(point[0] - s.p[0], point[2] - s.p[2]) <= Math.min(...s.flatHalf) &&
-    world.things.list.some(t => t.id === s.id && lies(t) && t.asleep);
-  if (!lying(base) || point[1] < base.p[1] + base.halfHeight) return near;
-  let top = base;
-  for (;;) {
-    const next = near.find(s => s.kind === base.kind &&
-      Math.abs(s.p[1] - s.halfHeight - (top.p[1] + top.halfHeight)) <= 1e-6 &&
-      Math.hypot(s.p[0] - base.p[0], s.p[2] - base.p[2]) <= STACK_COLUMN_M && lying(s));
-    if (!next) break;
-    top = next;
-  }
-  if (top !== base && world.hands[hand].wrist.p[1] > top.p[1] + top.halfHeight) {
+  // B10380 (Dec 17, 2026): the stack the pinch comes down on, by the stacks' own outlines as they are turned and
+  // by what rests on what (stack-pile.ts), not by a 17 mm column about the lower stack's middle (B10187: there the
+  // closing hand had shifted a resting stack 11.83 to 16.05 mm; MEASURED since, the table's pile rule lays a stack
+  // on another up to 67 mm off along its long side and 31.5 mm along its short, and from 17 mm on the reach
+  // offered the stack under it). The pinch's point is carried straight down from the wrist's height, as for the
+  // photographs above. B10419: a hand that comes from above sinks its pinch into a pile as easily as it stops on
+  // it (MEASURED, a controller in the night: asked 5.8 mm under the top of the stack under the upper, 11.8 mm
+  // under the pile's top, the wrist 29.6 mm over the point; it took the stack from under), so a point anywhere
+  // in the pile, down to the underside of the lowest stack the reached one rests on, takes the top over it. A
+  // point under the whole pile, a wrist not over the tops, a point beside the outlines, a stack that moves or
+  // is a man's keep the reach's own order, and nothing is read from the things' names.
+  if (point[1] < pileFloor(base, near)) return near;
+  const from: Vec3 = [point[0], world.hands[hand].wrist.p[1], point[2]];
+  // B10440, B10483: a stack this same hand's flat shoved on its way down is asked by the outline it had before
+  // the shove as well (`lain`, the port's own memory below; stack-pile.ts).
+  const top = exposedStack(base, near, from, [0, -1, 0], s =>
+    (s.owner === "You" || s.owner === null) && world.things.list.some(t => t.id === s.id && lies(t) && t.asleep), lain);
+  if (top !== base) {
     near.splice(near.indexOf(top), 1);
     near.unshift(top);
   }
@@ -337,6 +338,88 @@ export const realTablePort = (): TablePort => {
   let leans: ({ action: string; at: Vec3 } | null)[] | null = null;
   let seenWorld: WeakRef<object> | null = null;
   let seenTick = 0;
+  // ---- THE STACK A HAND'S OWN FLAT SHOVED ASIDE ON ITS WAY DOWN (the lead's B10440, B10483, Dec 17, 2026) ----
+  // "First genuine contact wins during one uninterrupted downward close." MEASURED (tests/table.award-early-pickup,
+  // YC0 and YE130, a controller in the night): the open hand, trigger 0.00, still travelling in and down, shoved
+  // the top stack of his pile 16.7 and 28.6 mm with its flat (queries.ts, pushWith) four and five ticks before
+  // it stopped and 16 and 14 ticks before the trigger moved; the pinch then closed where the top stack had lain,
+  // 4 mm beside its outline as it lay by then, and the reach gave the stack from under it.
+  //
+  // What is kept, per hand: where a lying stack at rest lay on the tick before this hand's flat shoved it (the
+  // table's own mark of the shove on the stack, data.byX and byZ, is the place the table had this hand at:
+  // things.handWas). Nothing is measured anew and no number is new. At the pinch that stack is asked by the
+  // outline it had there as well as by its own (exposedFirst); it must lie at rest in the pile under the pinch
+  // as the stacks lie NOW, and the hands unit measures its reach to it where it lies NOW.
+  //
+  // It is forgotten as soon as any of these is seen (each asking of the reach looks, once a tick, for both hands):
+  // the hand is not tracked, holds or has let go a thing; the hand's grip point is higher than it was when last
+  // looked at on this reach (it goes back up, B10525); the hand is no longer at the stack by the table's own shove
+  // (pushWith's circle and heights); the other hand shoves it, or the mark is at the place of both hands (B10525:
+  // which of them shoved it is not known); it does not lie, or is another's; the fingers close a second
+  // time (the first closing took nothing); another world, or a tick before the last (a new night, a reset).
+  interface Shoved extends LainAt { owner: string | null; gripY: number; closedAt: number; close: number | null }
+  const lay = new Map<string, LainAt & { owner: string | null; tick: number }>();
+  const shoved: Record<HandSide, Map<string, Shoved>> = { left: new Map(), right: new Map() };
+  let shovedWorld: WeakRef<object> | null = null;
+  let shovedTick = -1;
+  const handAt = (g: Readonly<Vec3>, t: Thing): boolean => {
+    const size = kindOf(t.kind).size;
+    const half = halfOf(t);
+    return Math.hypot(t.p[0] - g[0], t.p[2] - g[2]) <= TABLE_HAND.pushRadiusM + Math.min(size[0], size[2]) / 2
+      && t.p[1] + half >= g[1] - TABLE_HAND.palmBelowM && t.p[1] - half <= g[1] + TABLE_HAND.palmBelowM;
+  };
+  const followShoves = (world: Readonly<World>): void => {
+    const tick = world.tick;
+    if (shovedWorld?.deref() !== world || tick < shovedTick) {
+      shovedWorld = new WeakRef(world as object);
+      lay.clear();
+      shoved.left.clear();
+      shoved.right.clear();
+      shovedTick = -1;
+    }
+    if (tick === shovedTick) return;
+    const more = world.hands.more;
+    for (const hand of HAND_SIDES) {
+      if (shoved[hand].size === 0) continue;
+      const h = world.hands[hand];
+      const m = more?.[hand];
+      if (!m || h.tracked === false || h.holds !== null || world.things.handWas[hand].holds !== null || m.letGoAt >= shovedTick) shoved[hand].clear();
+    }
+    for (const t of world.things.list) {
+      if (!t || t.kind !== "stack") continue;
+      const bx = t.data.byX, bz = t.data.byZ;
+      // (B10525: the mark at the place of BOTH hands says which of them shoved it to neither: "both". No hand is
+      // chosen by the order they are read in; neither is given it, and a hand that had it loses it.)
+      let by: HandSide | "both" | null = null;
+      if (typeof bx === "number" && typeof bz === "number") for (const hand of HAND_SIDES) {
+        const was = world.things.handWas[hand];
+        if (was.holds === null && was.p[0] === bx && was.p[2] === bz) by = by === null ? hand : "both";
+      }
+      const l = lay.get(t.id);
+      for (const hand of HAND_SIDES) {
+        const g = world.things.handWas[hand].p;
+        const m = more?.[hand];
+        const e = shoved[hand].get(t.id);
+        if (!e) {
+          // first seen shoved by this hand: where it lay at rest on the tick before, if the reach was asked then
+          if (by === hand && m && l && l.tick === tick - 1 && l.owner === t.owner && lies(t) && world.hands[hand].tracked !== false && world.hands[hand].holds === null)
+            shoved[hand].set(t.id, { x: l.x, z: l.z, q: [l.q[0], l.q[1], l.q[2], l.q[3]], owner: t.owner, gripY: g[1], closedAt: m.closedAt, close: null });
+          continue;
+        }
+        if (m && m.closedAt !== e.closedAt && e.close === null) e.close = m.closedAt;
+        if (!m || (by !== null && by !== hand) || !lies(t) || t.owner !== e.owner || g[1] > e.gripY || !handAt(g, t) || (e.close !== null && m.closedAt !== e.close)) shoved[hand].delete(t.id);
+        // (B10525: "compare to the last sampled grip height on that reach": any rise ends it, also one that stays
+        // under where the shove was first seen.)
+        else e.gripY = g[1];
+      }
+      if (by === null && lies(t) && t.asleep) {
+        if (l) { l.x = t.p[0]; l.z = t.p[2]; l.q[0] = t.q[0]; l.q[1] = t.q[1]; l.q[2] = t.q[2]; l.q[3] = t.q[3]; l.owner = t.owner; l.tick = tick; }
+        else lay.set(t.id, { x: t.p[0], z: t.p[2], q: [t.q[0], t.q[1], t.q[2], t.q[3]], owner: t.owner, tick });
+      } else if (l) lay.delete(t.id);
+    }
+    shovedTick = tick;
+  };
+  const lainFor: Record<HandSide, (s: ThingShape) => LainAt | undefined> = { left: (s) => shoved.left.get(s.id), right: (s) => shoved.right.get(s.id) };
   const read: HeadRead = { kind: null, p: undefined, q: undefined, halfM: undefined, radiusM: NaN };
   const near = (wrist: Readonly<Vec3> | undefined, e: Readonly<Vec3>): boolean => {
     if (!wrist) return false;
@@ -389,12 +472,14 @@ export const realTablePort = (): TablePort => {
       // the hand keeps it: it leaves that hand by the dealer's hand at it or by the player's own let go.
       return t && t.data?.broken !== true && t.where !== "away" && t.where !== "man" && (!isBrokenRoll(t) || t.heldBy !== null) && !stakedKeys(world, t) && !reclaimedHold(world, t) ? seenShapeOf(world, t) : null;
     },
-    near: (world, point, reach, hand) =>
-      exposedFirst(world, hand, point, grabbableBy(world, hand)
+    near: (world, point, reach, hand) => {
+      followShoves(world);
+      return exposedFirst(world, hand, point, grabbableBy(world, hand)
         .map((s) => ({ s, d: dist(point, s.p) - s.radius }))
         .filter((x) => x.d <= reach)
         .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
-        .map((x) => x.s)),
+        .map((x) => x.s), lainFor[hand]);
+    },
     all: (world) => grabbableBy(world, null),
     theirs: (world) => {
       const out: ThingShape[] = [];

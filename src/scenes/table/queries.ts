@@ -19,6 +19,7 @@ import { moneySpots, pileSpots } from "./layout";
 import { dieSnap } from "./dieface";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
+import { wholeFreeNear } from "./putplace";
 
 /**
  * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
@@ -735,6 +736,26 @@ const letFallToFreePlace = (things: ThingsSlice, t: Thing, v: Vec3, heads?: Head
 };
 
 /**
+ * A STACK LET GO WITH ITS OUTLINE IN A STACK THAT LIES BESIDE IT (the lead's B10419, B10525, Dec 17, 2026; a
+ * PROPOSAL of the table's first builder in the lead's file, three lines and this call). The rule of rest and
+ * layOnWhatLies read what lies under the stack's MIDDLE, so a stack let go turned as the hand had it came to rest
+ * with a corner in a stack beside it (putplace.ts has the measurement). Now: a stack let go slower than
+ * LAY_DOWN_SPEED over the felt on his side of his line, whose outline as it is turned would meet a lying stack in
+ * the layer it would lie in, goes to the nearest place where its whole outline is clear (putplace.ts,
+ * wholeFreeNear), as a put-down does (letgo.ts, sendTo), turned about the upright as the hand had it. Nothing
+ * else is moved. Where its outline is clear at the place it is over, where there is no such place, thrown
+ * faster, or past his line: as before, to the last bit.
+ */
+const letFallClearOfStacks = (things: ThingsSlice, t: Thing, v: Vec3, heads?: HeadsSaid): boolean => {
+  if (t.kind !== "stack" || !(hyp3(v[0], v[1], v[2]) < LAY_DOWN_SPEED)) return false;
+  if (groundAt(t.p[0], t.p[2]).name !== "felt") return false;
+  const yaw = yawOf(t.q);
+  const free = wholeFreeNear(things.list, t, t.p[0], t.p[2], yaw);
+  if (!free || free.moved <= OWN_PLACE_M) return false;
+  return sendTo(things, t, free.at, qLying(yaw, true), heads);
+};
+
+/**
  * A STACK LET GO IN WHAT LIES THERE IS LAID ON IT (Dec 15, 2026). A hand holds a stack where it will: the
  * mouse's lays it 2 mm over the bare felt, so in whatever lies at the place. Let go there, the rule of rest
  * read only what lay lower than the stack was, and laid it level with a stack that lay higher at the place;
@@ -842,6 +863,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
   if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads)) return;
   if (letFallToFreePlace(things, t, sv, heads)) return;
+  if (letFallClearOfStacks(things, t, sv, heads)) return;
   layOnWhatLies(things, t);
   rememberToss(things, t, id, sv, releaseTick);
   dropFree(t, sv, sw);

@@ -70,15 +70,42 @@ describe("a grip from above a stacked pile", () => {
   it("leaves side, underside and separate reaches in their own order", () => {
     const { world, low, top, picks } = replay();
     expect(picks([0, 0.767, 0.092])[0]).toBe(low.id);
-    expect(picks([0, 0.765, 0.04])[0]).toBe(low.id);
+    // B10419: genuinely under the whole pile (the lower's underside is 764 mm up, the point 763), the wrist over it.
+    expect(picks([0, 0.763, 0.04])[0]).toBe(low.id);
+    // Coming from under: the wrist (740) under both tops.
     world.hands.left.wrist.p[1] = 0.74;
     expect(picks()[0]).toBe(low.id);
+    expect(picks([0, 0.765, 0.04])[0]).toBe(low.id);
     world.hands.left.wrist.p[1] = 0.81;
-    top.p[0] = 0.018;
-    expect(picks()[0]).toBe(low.id);
-    top.p[0] = 0;
     top.p[1] += 0.002;
     expect(picks()[0]).toBe(low.id);
+  });
+  // B10380, B10393: the upper lying on the lower 18 mm off is what the fingers come down on wherever the pinch
+  // is over the upper's own outline; past that outline the pinch is on the lower. The edge is the port's own
+  // word of the stack's half length, no number of this test.
+  it("takes the upper lying 18 mm off when the pinch lands on its outline, and the lower past the upper's edge", () => {
+    const { world, low, top, picks } = replay();
+    top.p[0] = 0.018;
+    expect(picks()).toEqual([top.id, low.id]);
+    const half = tablePort.shape(world, top.id)!.flatHalf![0];
+    top.p[0] = pinch[0] + half - 0.001;
+    expect(picks()[0], "the pinch 1 mm inside the upper's edge").toBe(top.id);
+    top.p[0] = pinch[0] + half + 0.001;
+    expect(Math.abs(top.p[0] - low.p[0]), "the upper still rests on the lower").toBeLessThan(2 * half);
+    expect(picks()[0], "the pinch 1 mm outside the upper's edge").toBe(low.id);
+  });
+  // B10419, the old 765/810 row with its bounds: the lower spans 764 to 770 mm up and the upper 770 to 776; the
+  // point at 765 is INSIDE the lower's body, 1 mm over the pile's underside and 11 mm under its top; the wrist is
+  // at 810, over both; the upper's outline (67 by 31.5 mm about (0.005, 39.905)) holds the point (0, 40). A hand
+  // from above sunk into the pile takes the top over its pinch. It was a negative (the lower) to this ruling.
+  it("takes the top over a pinch sunk into the pile from above (the 765/810 row)", () => {
+    const { world, low, top, picks } = replay();
+    expect(world.hands.left.wrist.p[1]).toBe(0.81);
+    expect(low.p[1] - 0.003).toBeCloseTo(0.764, 9);
+    expect(top.p[1] + 0.003).toBeCloseTo(0.776, 9);
+    expect(picks([0, 0.765, 0.04])).toEqual([top.id, low.id]);
+    expect(picks([0, 0.7641, 0.04])[0], "0.1 mm over the pile's underside").toBe(top.id);
+    expect(picks([0, 0.7639, 0.04])[0], "0.1 mm under it").toBe(low.id);
   });
   it("does not promote a moving stack or a man's money", () => {
     const { low, top, picks } = replay();
