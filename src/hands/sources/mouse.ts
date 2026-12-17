@@ -130,7 +130,7 @@ interface Hand extends HandPose {
   squeeze: boolean;
   /** The carried thing was held back on the arm this tick: the pointer asks a place past it (SERVED, below). */
   pastArm: boolean;
-  /** The hand's turn was held, or made smaller, to keep a boombox out of the furniture and is not yet caught up (pastFurniture). */
+  /** The hand's turn was held, or made smaller, to keep a boombox (or a thing lifted from the floor) out of the furniture and is not yet caught up (pastFurniture). */
   turnOwed?: boolean;
   /** Last pointer motion while carrying cash in this hand; survives a save and replay. */
   cashMove?: number;
@@ -973,10 +973,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       return least;
     });
   };
-  /** The wrist's place for this tick and the part of its usual turn it makes: null when the step asked, turned as usual, puts the box in nothing (and for any other thing). */
+  /** The wrist's place for this tick and the part of its usual turn it makes: null when the step asked, turned as usual, puts the box in nothing (and for a thing that is no boombox and was taken from the felt). */
   const pastFurniture = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, toQ: Quat, top: number): { p: Vec3; turn: number } | null => {
     const box = held(world, h);
-    const inHand = box?.kind === "boombox" ? world.hands.more[side].thingInHand : null;
+    // B10013: a boombox, and any other thing whose lift began under the felt's height (tookAt, as backToFloor reads it):
+    // the camera by the floor went through the chair's seat. A thing taken from the felt is kept out of nothing, as before.
+    const fromFloor = h.tookAt !== null && h.tookAt[1] < port.layout(world).feltY - FLOOR_UNDER_M;
+    const inHand = box && (box.kind === "boombox" || fromFloor) ? world.hands.more[side].thingInHand : null;
     if (!box || !inHand || world.hands[side].holds !== box.id) {
       h.turnOwed = false;
       return null;
