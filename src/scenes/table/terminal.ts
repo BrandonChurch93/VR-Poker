@@ -26,13 +26,18 @@
 //            on its last tick and settles on the tick the room's own step will reach 0: what is drawn of that
 //            tick is dark and settled.
 //   ROLLS    every spent roll (`spot` "gone": no money, no count reads it) that no hand has is put away, whether
-//            or not a break of it is listed below; one let go after the settlement is put away on that tick
-//            (MEASURED by him, same run: a spent roll let go on 7038, its change long out, in no list, still
-//            in the air on 7073).
+//            or not a break of it is listed below, and whether it lies, falls or is on a way; one let go after
+//            the settlement is put away on that tick. MEASURED by him, same run, and again on 35463503a6 with
+//            the hands' let go at the game's end (77c7e3e698): the spent roll let go on 7038 came to lie on 7055,
+//            was stamped anew, was written alone (no man built there) and set out on 7060 on a way of 46 ticks:
+//            in the air, in no list, on the lobby's tick 7072.
 //   CHANGE   every break rollways.ts lists (heldChangeOf): closed by the table's own closeHeldChange (its stamps
 //            and ways off; nothing of this file deletes one), then each of its stacks is laid at rest where its
 //            own way was to end, on the owner's pile: no way, no flight, no hand. The roll, spent, is put away if
 //            no hand has it; one still in the player's hand is left to that hand (the hands are not this file's).
+//            A "pending" break (the table's 023592d5ed: the roll broken in his hand, the dealer's touch not yet
+//            come) is closed the same way with every stack of it still in the dealer's hand, written on or not:
+//            the lamp is down, the page may stop on this tick, and no hand of his comes after it.
 //   ROWS     each row still owed, the oldest first: that many of the payer's stacks that lie on his pile, the
 //            highest first, are the house's (out of the game, as a take leaves them) or the man's (laid on his
 //            pile) with what they paid written on them as a take writes it. The game's count is not touched: it
@@ -40,9 +45,10 @@
 //   SAID     `world.things.terminal.settled`: the tick, the breaks and their stacks, the rows and their stacks,
 //            what could not be settled. No `owedTaken`, no sound's cue: nothing is shown or heard of it.
 // WHAT IT DOES NOT DO. It opens no hand and asks the dealer for no gesture; it makes and removes no stack; it
-// charges nothing; a break his action is already written on is his hand's move and is left to end on its own.
+// charges nothing; the stacks of a break his action is already written on are his hand's move and are left to it.
 import type { OwedRow, Thing, World } from "../../core/world";
 import type { SeatName } from "../../game/events";
+import { unstampMove } from "./handsteps";
 import { qLying } from "./kinds";
 import { moneyOf, nextPilePlace } from "./money";
 import { closeHeldChange, heldChangeOf } from "./rollways";
@@ -57,7 +63,7 @@ export interface TerminalSettled {
   lit: boolean;
   /** The spent rolls put away, at the settlement and after it. */
   rolls: string[];
-  change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again"; stacks: string[]; rollInHand: string | null }[];
+  change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again" | "pending"; stacks: string[]; rollInHand: string | null }[];
   rows: { n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; what: string; things: string[]; short: number }[];
 }
 
@@ -70,12 +76,14 @@ export const lampDown = (world: Readonly<World>): boolean => {
 };
 
 /**
- * Every spent roll no hand has and that is on no way of a hand's is put away; its id is added to `said`. A roll
- * his action is written on and that is going with his hand (`path`) is his hand's move and ends away on its own.
+ * Every spent roll no hand of the player's has is put away, lying, falling or on a way (its stamp and its way are
+ * taken off: the page may stop on this tick, and a way's end would never come); its id is added to `said`.
  */
 const putSpentRollsAway = (list: readonly Thing[], said: string[]): void => {
   for (const t of list) {
-    if (!t?.data || t.kind !== "roll" || t.data.spot !== "gone" || t.heldBy !== null || t.where === "away" || t.data.path === true) continue;
+    if (!t?.data || t.kind !== "roll" || t.data.spot !== "gone" || t.heldBy !== null || t.where === "away") continue;
+    unstampMove(t);
+    if (t.data.path === true) t.data.path = false;
     t.where = "away";
     t.v = [0, 0, 0];
     t.w = [0, 0, 0];
