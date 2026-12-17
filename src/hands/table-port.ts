@@ -26,7 +26,7 @@ import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../
 import { timing as roomTiming } from "../scenes/room/layout";
 import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
-import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
+import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape, Upright } from "./port";
 import { moreOf } from "./system";
 import { exposedPrint } from "./print-pile";
 
@@ -265,6 +265,25 @@ const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near:
   return near;
 };
 
+/**
+ * THE FURNITURE BY THE PLAYER'S CHAIR (the lead's B9891, B9918; port.ts, Upright), from the table's own numbers:
+ * SIDE_TABLE and CRATE (layout.ts) and the chair as it is built (landing.ts, FLOOR.chairBuilt). Three numbers are
+ * the build's, measured from the model and held by tests/hands.mouse-boombox-legs.test.ts with every drawn piece:
+ * the crate's two lips (30 mm wide, 12 mm over its top), the seat's board (its top 10 mm over SEAT_HEIGHT_M) and
+ * the chair's back (the last 43 mm of the chair, to 0.896). The back is its own solid: nothing stands over the
+ * seat, or before the chair where his legs are (FLOOR.chair is not read). Made once, frozen, never written.
+ */
+const BUILT = { crateLipWideM: 0.03, crateLipRiseM: 0.012, seatBoardRiseM: 0.01, chairBackDeepM: 0.043, chairBackTopM: 0.896 } as const;
+const FURNITURE: readonly Upright[] = Object.freeze(
+  [
+    { name: "side table", x0: table.SIDE_TABLE.x0, x1: table.SIDE_TABLE.x1, z0: table.SIDE_TABLE.z0, z1: table.SIDE_TABLE.z1, top: table.SIDE_TABLE.top },
+    { name: "crate", x0: table.CRATE.x0, x1: table.CRATE.x1, z0: table.CRATE.z0, z1: table.CRATE.z1, top: table.CRATE.top },
+    { name: "crate, far lip", x0: table.CRATE.x0, x1: table.CRATE.x0 + BUILT.crateLipWideM, z0: table.CRATE.z0, z1: table.CRATE.z1, top: table.CRATE.top + BUILT.crateLipRiseM },
+    { name: "crate, near lip", x0: table.CRATE.x1 - BUILT.crateLipWideM, x1: table.CRATE.x1, z0: table.CRATE.z0, z1: table.CRATE.z1, top: table.CRATE.top + BUILT.crateLipRiseM },
+    { name: "chair, seat", ...table.FLOOR.chairBuilt, top: table.SEAT_HEIGHT_M + BUILT.seatBoardRiseM },
+    { name: "chair, back", x0: table.FLOOR.chairBuilt.x0, x1: table.FLOOR.chairBuilt.x1, z0: table.FLOOR.chairBuilt.z1 - BUILT.chairBackDeepM, z1: table.FLOOR.chairBuilt.z1, top: BUILT.chairBackTopM },
+  ].map((one) => Object.freeze(one)),
+);
 export const realTablePort = (): TablePort => {
   const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), ...boxHalfOf(t), flat: isFlat(t), where: t.where, owner: t.owner });
   // One pose per glass. Its rest is not a second target while he sips.
@@ -658,6 +677,7 @@ export const realTablePort = (): TablePort => {
       }
       return solid;
     },
+    furniture: () => FURNITURE,
   };
   return port;
 };

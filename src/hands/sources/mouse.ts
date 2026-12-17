@@ -15,7 +15,7 @@ import { READ_CARD_HOLDS, carriedAt, chainGripFor, facesOut, gripFor, isAimed, i
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
-import type { TablePort, ThingShape } from "../port";
+import type { TablePort, ThingShape, Upright } from "../port";
 import { exposedPrint } from "../print-pile";
 import { BODY, BOUND, STROKE_BACK } from "../reach";
 import { HAND, handPoints, jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
@@ -130,6 +130,8 @@ interface Hand extends HandPose {
   squeeze: boolean;
   /** The carried thing was held back on the arm this tick: the pointer asks a place past it (SERVED, below). */
   pastArm: boolean;
+  /** The hand's turn was held, or made smaller, to keep a boombox out of the furniture and is not yet caught up (pastFurniture). */
+  turnOwed?: boolean;
   /** Last pointer motion while carrying cash in this hand; survives a save and replay. */
   cashMove?: number;
 }
@@ -896,6 +898,129 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (d < o.radius + shape.radius + HELD_CLEAR_M - 1e-4 && d < dist(from, flat(o.p)) - 1e-6) to = from;
     }
     return [next[0] + to[0] - now[0], next[1], next[2] + to[2] - now[2]];
+  };
+  /**
+   * A BOOMBOX IN THE HAND PASSES THROUGH NO FURNITURE BY THE PLAYER'S CHAIR (the lead's B9891 and B9900). MEASURED
+   * before this on 759601b5bd (tests/hands.mouse-boombox-legs.test.ts, the boombox and the furniture as they are
+   * drawn): all five lifts a hand can make from the floor went through something. The third box's speaker stood
+   * 9.66 mm inside the side table's near leg on 5 ticks; the two boxes that lie beside the chair went 17.9 mm into
+   * the chair's leg, 16 mm into its seat, 34.2 mm into the crate's body and 6.2 mm into the side table's low rail.
+   * The box turned (up to 43 degrees) and went across while it was still below their tops; the slots it lies in
+   * are 254 and 217 mm wide and the box is 164 by 450.
+   *
+   * The box's own turned box, seen from above, may not stand over a piece of the table's furniture (port.furniture:
+   * the real table's side table, crate and chair) while its underside is below that piece's top. A step that would put it there is made, in this order, without the turn; along one side
+   * only; straight up; not at all. No step is longer than the one asked, the wrist goes no farther from its
+   * shoulder than the step asked would have put it (or the arm), and a box that is inside already (taken from
+   * against a thing) is put no deeper. The place and turn the hand is going to are not changed: once the box is
+   * over the top, or past the thing, the hand turns and goes as it did.
+   *
+   * A TURN THAT WAS HELD IS GIVEN BACK NO FASTER THAN THE BOX WENT BEFORE. MEASURED with the turn simply let go
+   * again (tests/hands.mouse-boombox-top.test.ts, B9773): the boxes beside the chair made a step of 59.8 mm in a
+   * tick (the bar: 55; before this 44.2 and 44.5), all the turn they were owed at once on top of the wrist's
+   * step. Until the hand's turn has caught up (LIFT_TURN.caughtRad), a tick's turn is the largest of LIFT_TURN.parts
+   * of the usual one that lets the box's middle go no farther than LIFT_TURN.boxStep of the wrist's top step.
+   *
+   * THE FURNITURE IS THE PORT'S (B9918): nothing of it is written here, and a table that names none (a test's, the
+   * fake) keeps a boombox out of nothing: the hand goes exactly as it went. tests/hands.mouse-boombox-legs.test.ts
+   * holds the real table's solids to the table's numbers and to every drawn piece, and lifts once with none.
+   */
+  const LIFT_CLEAR_M = 0.002;
+  const LIFT_TURN = { parts: [1, 0.5, 0.25, 0.125, 0], boxStep: 1.2, caughtRad: 0.02 } as const;
+  const boxOver = (centre: Vec3, q: Quat, half: Vec3): { under: number; flat: [number, number][]; axes: [number, number][] } => {
+    const ex = rot(q, [half[0], 0, 0]);
+    const ey = rot(q, [0, half[1], 0]);
+    const ez = rot(q, [0, 0, half[2]]);
+    const flat: [number, number][] = [];
+    let under = Infinity;
+    for (const a of [-1, 1]) for (const b of [-1, 1]) for (const d of [-1, 1]) {
+      flat.push([centre[0] + a * ex[0] + b * ey[0] + d * ez[0], centre[2] + a * ex[2] + b * ey[2] + d * ez[2]]);
+      under = Math.min(under, centre[1] + a * ex[1] + b * ey[1] + d * ez[1]);
+    }
+    // the outline of a box seen from above has its sides along its three edges: those, and the solid's own two
+    const axes: [number, number][] = [[1, 0], [0, 1]];
+    for (const e of [ex, ey, ez]) {
+      const l = Math.hypot(e[0], e[2]);
+      if (l > 1e-9) axes.push([-e[2] / l, e[0] / l]);
+    }
+    return { under, flat, axes };
+  };
+  /** How deep the box stands in each piece of furniture, seen from above (0: beside it by LIFT_CLEAR_M, or over its top). */
+  const inSolids = (solids: readonly Upright[], centre: Vec3, q: Quat, half: Vec3): number[] => {
+    const box = boxOver(centre, q, half);
+    return solids.map((s) => {
+      if (box.under >= s.top - 1e-6) return 0;
+      let least = Infinity;
+      for (const [ax, az] of box.axes) {
+        let b0 = Infinity;
+        let b1 = -Infinity;
+        for (const [x, z] of box.flat) {
+          const t = x * ax + z * az;
+          b0 = Math.min(b0, t);
+          b1 = Math.max(b1, t);
+        }
+        let s0 = Infinity;
+        let s1 = -Infinity;
+        for (const x of [s.x0 - LIFT_CLEAR_M, s.x1 + LIFT_CLEAR_M]) for (const z of [s.z0 - LIFT_CLEAR_M, s.z1 + LIFT_CLEAR_M]) {
+          const t = x * ax + z * az;
+          s0 = Math.min(s0, t);
+          s1 = Math.max(s1, t);
+        }
+        const over = Math.min(b1, s1) - Math.max(b0, s0);
+        if (over <= 0) return 0;
+        least = Math.min(least, over);
+      }
+      return least;
+    });
+  };
+  /** The wrist's place for this tick and the part of its usual turn it makes: null when the step asked, turned as usual, puts the box in nothing (and for any other thing). */
+  const pastFurniture = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, toQ: Quat, top: number): { p: Vec3; turn: number } | null => {
+    const box = held(world, h);
+    const inHand = box?.kind === "boombox" ? world.hands.more[side].thingInHand : null;
+    if (!box || !inHand || world.hands[side].holds !== box.id) {
+      h.turnOwed = false;
+      return null;
+    }
+    const solids = port.furniture?.(world);
+    if (!solids || solids.length === 0) {
+      h.turnOwed = false;
+      return null;
+    }
+    const half: Vec3 = box.boxHalf ?? [box.radius, box.halfHeight, box.radius];
+    const middle = (p: Vec3, turn: Quat): Vec3 => add(p, rot(turn, inHand.p));
+    const at = (p: Vec3, turn: Quat): number[] => inSolids(solids, middle(p, turn), qMul(turn, inHand.q), half);
+    const was = middle(h.p, h.q);
+    const now = at(h.p, h.q);
+    const free = (p: Vec3, turn: Quat): boolean => at(p, turn).every((d, i) => d <= now[i]! + 1e-9);
+    const turned = (part: number): Quat => (part === 0 ? h.q : qSlerp(h.q, toQ, 0.22 * part));
+    if (h.turnOwed && Math.abs(h.q[0] * toQ[0] + h.q[1] * toQ[1] + h.q[2] * toQ[2] + h.q[3] * toQ[3]) >= Math.cos(LIFT_TURN.caughtRad / 2)) h.turnOwed = false;
+    if (!h.turnOwed && free(next, turned(1))) return null;
+    const S = shoulderNow(side, c);
+    const far = Math.max(ARM_FULL_M, dist(next, S)) + 1e-9;
+    const places: Vec3[] = [next, [next[0], next[1], h.p[2]], [h.p[0], next[1], next[2]]];
+    // straight up, as far as the step asked is long, when the step asked goes up: no higher than over what is in the way
+    if (next[1] > h.p[1] + 1e-9) {
+      const under = boxOver(was, qMul(h.q, inHand.q), half).under;
+      const blocked = at(next, h.q);
+      let need = 0;
+      solids.forEach((s, i) => {
+        if (blocked[i]! > now[i]! + 1e-9) need = Math.max(need, s.top + 1e-5 - under);
+      });
+      if (need > 0) places.push([h.p[0], h.p[1] + Math.min(top, dist(h.p, next), need), h.p[2]]);
+    }
+    places.push([h.p[0], next[1], h.p[2]], h.p);
+    for (const p of places) {
+      if (p !== h.p && dist(p, S) > far) continue;
+      for (const part of LIFT_TURN.parts) {
+        const turn = turned(part);
+        if (part > 0 && dist(middle(p, turn), was) > LIFT_TURN.boxStep * top) continue;
+        if (!free(p, turn)) continue;
+        if (part < 1) h.turnOwed = true;
+        return { p, turn: part };
+      }
+    }
+    h.turnOwed = true;
+    return { p: h.p, turn: 0 };
   };
   /**
    * THE POUR INTO A GLASS. The table's stream falls straight down from the lowest point of the vessel's mouth, and a
@@ -3692,9 +3817,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const kept = aside(side, next, o.p);
       if (kept !== next && dist(kept, h.p) <= top + 1e-9) next = kept;
     }
+    // (a boombox in the hand passes through no furniture by the chair, B9891: the last word on this tick's step, after the arm's)
+    const past = h.mode === "carry" && h.holds !== null && !opened ? pastFurniture(world, side, h, next, to.q, top) : null;
+    if (past) next = past.p;
     h.p = tidy3(next);
     // (an aimed thing is turned for the place the wrist is put at on this tick, not for the place asked: aimedTurnAt)
-    h.q = tidyQ(qSlerp(h.q, (opened ? null : aimedTurnAt(world, side, h, h.p, to.q)) ?? to.q, 0.22));
+    if (!past || past.turn > 0) h.q = tidyQ(qSlerp(h.q, (opened ? null : aimedTurnAt(world, side, h, h.p, to.q)) ?? to.q, 0.22 * (past?.turn ?? 1)));
     h.pinch = opened ? 0 : tidy(lerp(h.pinch, to.pinch, 0.3));
     h.curl = opened ? CURLS.open : (h.curl.map((v, i) => tidy(lerp(v, to.curl[i], 0.3))) as FiveFingers);
   };
