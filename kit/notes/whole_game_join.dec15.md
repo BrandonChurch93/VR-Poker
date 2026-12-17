@@ -934,3 +934,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - STATED from ancestry: the 5 came in with one of 2dbd30005, 84a51fc44, 9aef0d7da (the only src commits between). Probe merges NM1..NM3 queued, never pushed.
 - MEASURED: men.reserve-payment on 515ea8524c 3 failed | 3 passed (Donnie 62317 "expected +0 to be 2" twice; Vince "every stack of 78636: expected +0 to be 1").
 - A real headset: UNKNOWN.
+
+### 3:32 PM MT, B10878 first change found; 515ea whole nights (private, nothing MET)
+- MEASURED: shop.nomoney whole file: CT + 2dbd30005 and CT + 84a51fc44 32 passed; CT + 9aef0d7da 5 failed, text as RK4/HAND. men.reserve-payment Donnie first check: O, T8, CT, CT + 2dbd30005, CT + 84a51fc44 passed; CT + 9aef0d7da, ABC, RK4, HAND, 39021f5312 failed "Donnie at 62317: expected +0 to be 2". First change for both: 9aef0d7da19a.
+- MEASURED: 515ea8524c whole nights by table.awardride unchanged: seeds 1987, 9, 3, 5 exit 0; seed 22 exit 1 (roll.Sal.0 25401 and roll.Vince.0 41989 no move registered; counts Sal 34358, Donnie 34931). Reported before any fix; control on HAND and CT running.
+- B10892 built privately as cd24528b0e6d (515ea + reach.patch, src tree c323b55c15a7); checkpoint queued. A real headset: UNKNOWN.
