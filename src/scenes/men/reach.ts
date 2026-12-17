@@ -1038,7 +1038,8 @@ export const makeReach = (
       if (callClips.has(String(d.mvKind)) && d.mvOf === 1 && d.mvFromHand === true && typeof d.mvOwn === "number" &&
           d.mvOwn === d.mvFirst && d.mvOwnLying === 0 && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) { own = single = true; call = String(d.mvKind); }
       // His bet of one stack out of his roll, none of his lying: the call's way on the bet's own clip and steps.
-      if (bet && d.mvKind === "bet" && d.mvOf === 1 && d.mvFromHand === true && typeof d.mvOwn === "number" &&
+      // (his ante of one stack the same: his ante is drawn on his bet's clips, played.ts, `PART_OF`)
+      if (bet && (d.mvKind === "bet" || d.mvKind === "ante") && d.mvOf === 1 && d.mvFromHand === true && typeof d.mvOwn === "number" &&
           d.mvOwn === d.mvFirst && d.mvOwnLying === 0 && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) own = single = bare = true;
       // His bet of two stacks out of his roll, none of his lying: both out of his hand, on the same clip and steps.
       if (bet && d.mvKind === "bet" && d.mvOf === 2 && d.mvFromHand === true && typeof d.mvOwn === "number" &&
@@ -2136,7 +2137,9 @@ export const makeReach = (
     // (his bet of one stack with none lying: the same pieces on the bet's own clip, its steps and its let go)
     const callClip = callClips.get(move.action);
     const asCall = callClip !== undefined && clipOf(move.action, move.variant) === callClip;
-    const asBet = bet && move.action === "push a bet" && clipOf(move.action, move.variant) === ownClip;
+    // (his ante of one stack with none lying: his bet of one's pieces, clip, steps and let go)
+    const asAnte = bet && move.action === "ante";
+    const asBet = bet && (move.action === "push a bet" || asAnte) && clipOf(move.action, move.variant) === ownClip;
     // (his raise of three with one lying, on his raise's clip: the lying one his hand's from the meeting step)
     if (bet && move.seat === seat && asCall && move.action === "raise" && move.ownLying === 1 &&
         move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll) && Number.isInteger(move.nth)) {
@@ -2163,8 +2166,8 @@ export const makeReach = (
       if (move.kind === "roll_in" && move.thingKind === "roll" && !move.fromHand && move.nth === 0 && move.of === 1) piece = -1;
       else if (move.thingKind !== "stack" || !move.fromHand) return null;
       else if (move.kind === "change_out" && move.of === 5 && move.nth >= 1 && move.nth <= 4) piece = move.nth + 3;
-      else if (move.kind === (asCall ? move.action : "bet") && move.of === 1 && move.nth === 0) piece = 3;
-      else if (asBet && move.kind === "bet" && move.of === 2 && (move.nth === 0 || move.nth === 1)) { piece = 3 + move.nth; paid = 2; }
+      else if (move.kind === (asCall ? move.action : asAnte ? "ante" : "bet") && move.of === 1 && move.nth === 0) piece = 3;
+      else if (asBet && !asAnte && move.kind === "bet" && move.of === 2 && (move.nth === 0 || move.nth === 1)) { piece = 3 + move.nth; paid = 2; }
       else return null;
       // (rule (a): the clip's late steps for the way to his roll, as his body is drawn; Donnie's call has none)
       const lateBy = asCall ? lateOn(tracks.get(callClip!)!, [move.ownRoll[0], move.ownRoll[1], move.ownRoll[2]]).late : 0;
@@ -2369,8 +2372,8 @@ export const registerReach = (reach: Reach): (() => void) => {
     }) : null;
   // B9404: Donnie's call of one stack on his roll, none of his lying, the roll in its place.
   // Vince's ante of one stack on his roll, none of his lying, the roll in its place: the same.
-  // His call of one stack the same.
-  const offCall = (bet ? ["call"] as const : reach.seat === "Vince" ? ["ante", "call"] as const : []).map((kind) => registerOwnBreak(reach.seat, kind, ({ stacks, worth, lying, loose, lyingAt, rollAt }) => {
+  // His call of one stack the same. Donnie's ante of one stack the same (night.first seed 6, tick 18352).
+  const offCall = (bet ? ["ante", "call"] as const : reach.seat === "Vince" ? ["ante", "call"] as const : []).map((kind) => registerOwnBreak(reach.seat, kind, ({ stacks, worth, lying, loose, lyingAt, rollAt }) => {
     const [u, v] = places.roll.at;
     return stacks === 1 && worth === 5 && lying === 0 && loose === 0 && lyingAt.length === 0 &&
       Math.hypot(rollAt[0] - u, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - v) < 1e-5;
