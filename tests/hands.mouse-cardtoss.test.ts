@@ -15,7 +15,7 @@ import { emulatedController } from "../tools/emulator/controllers-map";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
 import { mouseHands } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
-import { cardsOf, handOf, stepPaths } from "../src/scenes/table/cards";
+import { cardIdOf, cardsOf, handOf, stepPaths } from "../src/scenes/table/cards";
 import { rowPlace } from "../src/scenes/table/layout";
 import { moneyOf } from "../src/scenes/table/money";
 import { FAN_ID, hold, release, stepCardThrows } from "../src/scenes/table/queries";
@@ -66,11 +66,14 @@ function atTurn() {
     step(90);
     expect(w.hands[mouse.active()].holds, `in ${mouse.active()} hand`).toBe(id);
   };
+  const ante = () => {
+    take(moneyOf(w.things, "You").filter(t => t.kind === "stack").sort((a, b) => b.p[1] - a.p[1])[0]!.id);
+    point([-0.04, tablePort.layout(w).feltY, 0.09]);
+    up();
+    waitFor("turn");
+  };
   waitFor("ante");
-  take(moneyOf(w.things, "You").filter(t => t.kind === "stack").sort((a, b) => b.p[1] - a.p[1])[0]!.id);
-  point([-0.04, tablePort.layout(w).feltY, 0.09]);
-  up();
-  waitFor("turn");
+  ante();
   // The near edge is just out of picture on the page. Drag on the empty wall to see it.
   move(-0.1, 0.95);
   mouse.push(w.tick, { type: "down" });
@@ -95,7 +98,7 @@ function atTurn() {
     take(before[2]);
   };
   const face = (man: ManName) => point(w.men[man].headDrawn!.p);
-  return { w, n, step, key, takeCards, face, up, mouse, mine, hand, before, heard, waitFor, point, take };
+  return { w, n, step, key, takeCards, face, up, mouse, mine, hand, before, heard, waitFor, point, take, ante };
 }
 
 function follow(t: ReturnType<typeof atTurn>, id: string) {
@@ -202,6 +205,65 @@ describe("real cards at a man", () => {
     expect(r.throws).toEqual([]);
     expect(t.heard()).toEqual([]);
     expect(t.w.things.cardThrows).toBeUndefined();
+  }, 90_000);
+  it("B10867: folding one card keeps the other grip until gather, never into the next deal", () => {
+    const t = atTurn();
+    const { w, before } = t;
+    const wallet = w.game.view!.seats.You.dollars;
+    const pack = cardsOf(w.things).map(c => c.id).sort();
+    expect(new Set(pack).size).toBe(52);
+    t.takeCards(true);
+    const fan = t.mouse.active() === "left" ? "right" : "left";
+    const kept = before.filter(id => id !== before[2]);
+    expect(w.hands[fan].holds).toBe(FAN_ID);
+    t.point([-0.07, tablePort.layout(w).feltY, 0.085]);
+    t.up();
+
+    // No X, second release, input source change or artificial progress of the game.
+    // The other four are still physically available, but they can't win or bet.
+    const events: GameEvent[] = [];
+    let fold = -1, end = -1, firstMissing = -1;
+    for (let i = 0; i < 4800 && end < 0; i++) {
+      t.step(1);
+      for (const e of w.game.happenings) {
+        events.push(e);
+        if (e.kind === "move" && e.seat === "You" && e.move === "fold") fold = w.tick;
+        if (e.kind === "hand_ended") end = w.tick;
+      }
+      if (fold < 0 || firstMissing >= 0) continue;
+      const held = t.mine().filter(c => c.heldBy === fan && c.data.spot === "fan").map(c => c.id);
+      if (w.hands[fan].holds !== FAN_ID || held.join() !== kept.join()) firstMissing = w.tick;
+    }
+    expect(fold).toBeGreaterThan(0);
+    expect(end).toBeGreaterThan(fold);
+    expect(firstMissing, "the free hand must not take the other hand's cards").toBe(-1);
+    expect(events.filter(e => e.kind === "move" && e.seat === "You")).toMatchObject([{ move: "fold", stacks: 0 }]);
+    expect(events.filter(e => e.kind === "move_refused" || e.kind === "money_spent" ||
+      e.kind === "player_showed_after_win" || ((e.kind === "hand_shown" || e.kind === "cards_swapped") && e.seat === "You"))).toEqual([]);
+    expect(events.filter(e => e.kind === "pot_pushed")).toHaveLength(1);
+    expect(events.filter(e => e.kind === "hand_ended")).toMatchObject([{ dollarsAfter: { You: wallet } }]);
+
+    // The table reads hand_ended on the next step, then the hands see its empty fan.
+    t.step(1);
+    expect(t.hand()).toEqual([]);
+    expect(cardsOf(w.things).every(c => c.heldBy === null && c.data.spot === "deck")).toBe(true);
+    t.step(1);
+    expect([w.hands.left.holds, w.hands.right.holds]).toEqual([null, null]);
+    t.waitFor("ante");
+    expect(w.game.view!.handNumber).toBe(2);
+    expect(w.game.view!.seats.You.dollars).toBe(wallet);
+    expect(t.hand()).toEqual([]);
+    expect(w.things.cardThrows).toBeUndefined();
+    expect(t.heard()).toEqual([]);
+    t.ante();
+    expect(w.game.view!.seats.You.dollars).toBe(wallet - config.game.anteStacks * config.game.stackValue);
+    expect(cardsOf(w.things).map(c => c.id).sort()).toEqual(pack);
+    expect(t.hand()).toHaveLength(5);
+    expect(t.hand()).toEqual(w.game.view!.seats.You.cards.map(cardIdOf));
+    expect(t.mine().every(c => c.heldBy === null && !c.data.path && c.data.spot === "row" && !c.data.faceUp)).toBe(true);
+    t.take(FAN_ID);
+    expect(t.mine().filter(c => c.heldBy === t.mouse.active())).toHaveLength(5);
+    console.log("MEASURED physical fold", fold, "hand ended", end, "hand two picked up", w.tick);
   }, 90_000);
   it("B9835: gathering the hand cancels a folded player's four cards still in flight", () => {
     const t = atTurn();
