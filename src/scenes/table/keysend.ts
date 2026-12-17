@@ -72,7 +72,8 @@ export const loseKeys = (things: ThingsSlice, dealer: ManName, tick: number) => 
 };
 
 export const stepKeysTaken = (world: World, dealer: ManName, tick: number, clock: ClockNumbers) => {
-  if (world.game.view?.player.hasKeys !== false) return;
+  // A stage-only view can identify a keys hand, but cannot confirm a loss.
+  if (world.game.view?.player?.hasKeys !== false) return;
   const t = ringOf(world.things);
   if (!t || t.owner !== dealer || typeof t.data.keysLostAt !== "number"
     || typeof t.data.keysToX !== "number" || typeof t.data.keysToZ !== "number") return;

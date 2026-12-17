@@ -86,6 +86,24 @@ describe("the one car key ring", () => {
     expect(Math.hypot(ring.p[0] - home[0], ring.p[2] - home[2])).toBeLessThan(0.15);
   });
 
+  it("does not move a pending ring until the player's loss is explicit", () => {
+    const { world, things, ring, putIn, finish } = table();
+    putIn();
+    loseKeys(things, "Sal", start);
+    const lost = world.game.view!;
+    const before = structuredClone(ring);
+    // The hands bench can supply the stage but not the player's stake.
+    const stageOnly = { stage: "keys_offer", keysHand: true } as typeof lost;
+    let tick = start + 6 * clock.tickHz;
+    for (const view of [null, stageOnly, { ...lost, player: { ...lost.player, hasKeys: true } }]) {
+      world.game.view = view;
+      stepKeysTaken(world, "Sal", tick++, clock);
+      expect(ring).toEqual(before);
+    }
+    world.game.view = lost;
+    finish(tick, "Sal");
+  });
+
   it.each(["missing", "queued", "interrupted"])("settles once without inventing a grab when Sal's take is %s", how => {
     const { world, things, Sal, ring, putIn, finish } = table();
     putIn();
