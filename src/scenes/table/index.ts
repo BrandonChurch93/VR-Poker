@@ -428,10 +428,24 @@ const manPush = (e: GameEvent): boolean =>
 // its own, a short offer, or an unrelated roll break (e.g. a shop spend).
 // A nudge or other notice may precede payment. Stop at any other table
 // action: never move a debit across it. Leave timing of paths and cues alone.
-const paidThrough = (world: World, from: number): number => {
+//
+// AN ACCEPTED KEYBOARD PAYMENT ON ITS OWN GOES THE SAME ROAD (the lead's B9543, Dec 16, 2026). MEASURED before,
+// 9a1f0cfa71, night.first of seed 96 played by the desktop keys (tests/table.shortcut-tick.test.ts): on each of
+// the 10 ticks the game took a keyed ante, bet, call or raise (first tick 3566: the game You 19 and pot 4, the
+// table You 20 and pot 3) the table had the stacks his own for that one tick; no other tick of the night.
+// Only all of this at once: a `shortcut:` press among this tick's inputs; that push the tick's one move; nothing
+// of his told, unsettled or lying past his line (so no physical offer, whole or short, goes with it: that is
+// the road above, as it was); and the game's payment is of just the stacks the key asked for. Shown as of the
+// tick after, like the rest: every stamp, way, landing and cue is the one it was. A key the hands did not read
+// (his money in a hand or moving; moves.ts) is no move, and one the game refused is no payment: neither is shown.
+const paidThrough = (world: World, from: number, presses: readonly string[]): number => {
   const list = world.game.happenings;
   const r = world.hands.more.reader;
-  if (!r.toldStacks || r.unsettledStacks || !world.hands.moves.some(m => m.do === "push_stacks")) return from;
+  const moves = world.hands.moves;
+  if (r.unsettledStacks || !moves.some(m => m.do === "push_stacks")) return from;
+  const only = moves.length === 1 ? moves[0]! : undefined;
+  const keyed = !r.toldStacks && only && only.do === "push_stacks" && presses.some(p => p.startsWith("shortcut:")) ? only.stacks : 0;
+  if (!r.toldStacks && !keyed) return from;
   for (let i = from; i < list.length; i++) {
     const e = list[i]!;
     switch (e.kind) {
@@ -446,6 +460,7 @@ const paidThrough = (world: World, from: number): number => {
       case "move":
         if (e.seat !== "You" || e.stacks <= 0 || (e.kind === "move" && (e.move === "fold" || e.move === "check"))) return from;
         const offer = pastTheLine(world.things, "You");
+        if (keyed) return offer.stacks === 0 && offer.money.length === 0 && e.stacks === keyed ? i + 1 : from;
         return offer.stacks === r.toldStacks && offer.money.sort().join(",") === r.seenStacks ? i + 1 : from;
       default:
         return from;
@@ -478,11 +493,11 @@ export const showsSystem: System = {
   name: "things.shows",
   slot: "game",
   init() {},
-  step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
+  step(world: World, inputs: Inputs, tick: number, ctx: Ctx) {
     const list = world.game.happenings;
     let k = 0;
     while (k < list.length && manPush(list[k]!)) k++;
-    if (k < list.length) k = paidThrough(world, k);
+    if (k < list.length) k = paidThrough(world, k, inputs.presses);
     if (k < list.length) k = paidOutThrough(list, k);
     if (k === 0) return;
     const things = world.things;
