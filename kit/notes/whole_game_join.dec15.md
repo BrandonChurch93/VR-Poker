@@ -798,3 +798,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED RED on the candidate Q39 b6b2cce8a178: tests/table.takeoff.test.ts 1 of 71 (a card on a touched flat thing: -119.9 mm), found by shop_builder; red on Q29, Q32, Q36, Q37 too, 71/71 on Q5. A search of the first-parent line Q5..Q29 is running.
 - MEASURED: faces.head.vince 10 red rows are the same rows on O 759601b5bdb0. PLAYED.md check exit 1 on Q39 and on O; on Q39 the 6 lines that differ are line numbers of acts.ts only.
 - g_19 and g_20 queued on Q39 (I stopped g_19 twice under 30 s to put the take-off search first). A headset: UNKNOWN.
+
+### Dec 17, 8:07 AM MT — heartbeat (whole_game_joiner)
+- MEASURED: the red take-off row on Q39 (tests/table.takeoff.test.ts line 336) is 71/71 on O, Q5, Q14 and first red at Q15 fd675563207c = merge of B10219 975073c40c (table/cards.ts). Reported; no mend.
+- MEASURED g_19 on Q39 b6b2cce8a178 (21 files, 4 Sal-line files absent): 4 failed, 396 passed, 3 todo of 403 in 483 s. Red: table.salfan (seed 5 discard closings 8 against 12), table.shopdraws (boombox, rough), table.sim (glass.You 'shards'), table.takeoff (the row above). All four test files are O's blobs.
+- Controls of the first three on O, Q29, Q34, Q36 running; g_20 on Q39 after them (stopped once at 22 s to put the controls first).
+- MEASURED on Q39: section7-joined 2 red (keys 240.9 mm, 244.1 mm), men.gestures 2 red, disposal + onestill 28/28. A headset: UNKNOWN.
