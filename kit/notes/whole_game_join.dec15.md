@@ -900,3 +900,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - RL dabb0d353721 = merge(RK4, bfeaa41f47); reach.ts conflict (3 hunks, onMove) resolved as both fields kept (accepted by the lead B10746, confirmed by men_builder). MEASURED: tsc 0; awardride seed 9 to the night's end exit 0, unregistered 0, far stacks 0. Bundles of RK4 and RL sent to the lead.
 - MEASURED B10736 (probe on RK4, night.later seed 22): stack.Vince.14 came to the player's pile 2 (z 0.445) by Sal's pot push on tick 7211; the dealer's take reach (fineBendOf) is null from z 0.40 at that x; piles 0 and 1 are inside. Trial OR1 a26834c901af = RL + owed.ts aim rule + system.ts reach seam, running; not accepted.
 - men's ad7dbab0ea (tests only, cut rows) received, not joined. Mails 2264 to 2267.
+
+### Dec 17, 1:50 PM MT — OR1 trial first rows; RL seed 22 control (private; nothing MET; a real headset UNKNOWN)
+- OR1 a26834c901af = RL + owed.ts (reach reading handed in per night's things, asked by topFor) + 5 lines of sal/puppet/system.ts. Bundle and diff sent to the lead (2268). Not accepted.
+- MEASURED seed 22 (night.later, a press every 300 ticks): RL to tick 45000 not over, 19 charges, still owed 2 stacks, aimed out with a free top inside 20,203 ticks, longest a row stood 16,440; OR1 game over on 42445, 22 charges, still owed 0, longest a row stood 1,646. Windows with no free top inside his reach on RL: 3 (1,058, 5 and 8 ticks).
+- MEASURED OR1 owed group of 12 files: 9 passed, 3 failed (men.owedfirst 1, men.salfine 2, table.debit-tick 1); the same 3 on RL running as the control: inherited or the trial's is UNKNOWN until read.
+- RL: awardride seed 9 to the night's end exit 0; men's 5 files 35 passed. A new test file for the reading (two nights at once, a later night, things never replaced, books) is written, not yet run.
