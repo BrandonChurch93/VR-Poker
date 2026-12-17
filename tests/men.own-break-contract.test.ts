@@ -66,8 +66,8 @@ for (const tier of ["rough", "film"] as const) it("mixed raise: only the witness
   } finally { seated.leave(); }
 }, 300_000);
 
-for (const [man, seed, since, open, count] of [["Vince", 4, 21656, 21680, 4], ["Donnie", 1, 28076, 28088, 2], ["Donnie", 2, 41524, 41536, 1]] as const)
-it(man + " pays with one of five only when the whole exchange is witnessed" + (count === 1 ? ": a call, none of his lying" : ""), async () => {
+for (const [man, seed, since, open, count] of [["Vince", 4, 21656, 21680, 4], ["Donnie", 1, 28076, 28088, 2], ["Donnie", 2, 41524, 41536, 1], ["Donnie", 1987, 32316, 32328, 1]] as const)
+it(man + " pays with one of five only when the whole exchange is witnessed" + (count === 1 ? (seed === 2 ? ": a call, none of his lying" : ": a bet of one, none of his lying") : ""), async () => {
   const seated = await seatMen("rough");
   try {
     const night = await measureNight(seated, "night.first", seed);
@@ -97,13 +97,15 @@ it(man + " pays with one of five only when the whole exchange is witnessed" + (c
     miss("lying stack early", () => { sample.rows.find(r => r.nth === 0)!.touch -= 4; });
     if (count === 1) {
       // The call's own: the paid stack is the roll's (no stack of his lies), let go on step 12; the roll his hand's.
+      const pay = seed === 2 ? "call" : "bet";
       miss("paid stack let go with the change", () => { sample.rows[0]!.letGo = since + 32; });
-      miss("paid stack not out of the roll", () => { sample.exchanges[0]!.pieces.find(p => p.move === "call")!.fromHand = false; });
+      if (pay === "bet") miss("paid stack let go on the call's step", () => { sample.rows[0]!.letGo = since + 48; });
+      miss("paid stack not out of the roll", () => { sample.exchanges[0]!.pieces.find(p => p.move === pay)!.fromHand = false; });
       miss("a stack of his counted lying", () => { for (const f of sample.exchanges) for (const p of f.pieces) p.lying = 1; });
       miss("roll with no hand before the break", () => { sample.exchanges[0]!.pieces.find(p => p.kind === "roll")!.hand = false; });
       miss("roll still there after the break", () => { sample.exchanges[4]!.pieces.find(p => p.kind === "roll")!.away = false; });
       miss("a pad further than 30 mm from a held stack", () => { sample.exchanges[8]!.pieces.find(p => p.move === "change_out")!.pad = 0.031; });
-      miss("drawn as another call", () => { sample.rows[0]!.drawnAtTouch = "donnie.action.call.2@3"; });
+      miss("drawn as another " + pay, () => { sample.rows[0]!.drawnAtTouch = (pay === "call" ? "donnie.action.call.2" : "donnie.action.push-a-bet.2") + "@3"; });
     }
     miss("no handoff", () => { sample.exchanges = []; });
     expect(observed().notAtTouchStep).toBe(0);
