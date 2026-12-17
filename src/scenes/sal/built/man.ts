@@ -37,7 +37,7 @@ import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachS
 import { makePayArm, payHoldAt } from "./pay";
 import { fineSeamOf, makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
-import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
+import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt, slideBackShare } from "./slideback";
 import { KEYS_TAKE, keysLeanAt, keysMendAt, keysPlanAt, keysTakeIn, keysTurnAt } from "./keys";
 import { rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt, rollBreakSquareAt } from "./rollbreak";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -2534,7 +2534,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           if (took && servePlan) takeYaw = keysTurnAt(took, safeTick, restShoulders, serveRig.palmReachM, s);
           keysMendMore = took !== null && servePlan !== null;
           slideMend = !isSlidePlan ? 0 : took ? keysMendAt(took, safeTick, s) : broke ? rollBreakMendAt(broke, safeTick, s) : slideBackMendAt(slid, safeTick, s);
-          rollSquare = broke && servePlan ? rollBreakSquareAt(broke, safeTick, s) : 0;
+          // The slide back squares his chest as the roll break does, by its own share (./slideback.ts `slideBackShare`):
+          // MEASURED from his idle, seed 1: his look had his shoulders 10.9 degrees away from the arm at the touch, his
+          // right shoulder 69 mm back, his hold 35.5 to 40.4 mm short of the stacks. A turn toward that arm stands.
+          rollSquare = !servePlan ? 0 : broke ? rollBreakSquareAt(broke, safeTick, s) : slid ? slideBackShare(slid, safeTick, s) : 0;
           // His other arm: toward its rest in his idle by the plan's own weight, so it plays no part of the
           // stand-in performance beside the hand on the stacks (the lead's B8391).
           // Where that wrist then stands in the room, before any lean of the plan's, is kept: it is laid there

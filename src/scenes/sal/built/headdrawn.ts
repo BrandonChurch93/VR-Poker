@@ -67,7 +67,8 @@ import { performanceAt, type CigarStepsRow, type Now } from "./played";
 import { MAX_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineOnHead, fineRoom, fineStepAt } from "./fine";
 import { slideBackIn, slideBackLeanAt, type SlidingMan } from "./slideback";
-import { rollBreakIn } from "./rollbreak";
+import { rollBreakIn, rollBreakLeanAt } from "./rollbreak";
+import { chestSquareAt, NO_CHEST_SQUARE, squaredYawOf, type ChestSquare } from "./chestsquare";
 import { keysTakeIn } from "./keys";
 import {
   TAKE_OFF_TICKS,
@@ -296,7 +297,9 @@ export const serveLeanOf = (
   toRoom: (v: Vec3) => Vec3,
   seen?: Readonly<TakeOffSeen> | null,
 ): number => leanAndYawOf(world, tick, c, plan, toRoom, seen).lean;
-const NO_LEAN = { lean: 0, yaw: 0 };
+/** `square`: the square of his chest under the slide back's or the roll break's plan, as the drawer lays it (./chestsquare.ts). */
+type LeanAndYaw = { lean: number; yaw: number; square: Readonly<ChestSquare> };
+const NO_LEAN: LeanAndYaw = { lean: 0, yaw: 0, square: NO_CHEST_SQUARE };
 /**
  * The lean, and with it the turn of his chest that a take-off's lean brings (C, a trial, the lead's B3795 (3);
  * ./takeoff.ts `takeOffTrunkYawRad`): the drawer lays it with the shoulders' yaw, and so does the sum.
@@ -308,7 +311,7 @@ const leanAndYawOf = (
   plan: Plan,
   toRoom: (v: Vec3) => Vec3,
   seen?: Readonly<TakeOffSeen> | null,
-): { lean: number; yaw: number } => {
+): LeanAndYaw => {
   const man: ServingMan = world.men.Sal;
   // B3291 (2): with no take-off named, the one his reach runs back from, as the drawer's tracker holds it.
   const takeOff = world.shop?.takeOff ?? takeOffRunBackOf(seen, tick);
@@ -318,11 +321,19 @@ const leanAndYawOf = (
   const things = world.things?.list as readonly Thing[] | undefined;
   // The extra he slides back (./slideback.ts, B5.01), as the drawer lays it: where no serve and no take-off
   // leans him, the lean his hand's way to the stacks asks. From the things' stamps and the tick alone.
-  const slideLean = (): { lean: number; yaw: number } => {
+  const slideLean = (): LeanAndYaw => {
+    // As the drawer (./man.ts): the slide back before a roll of the player's he breaks, one plan at the most.
     const back = slideBackIn(things, safeTick);
-    if (!back) return NO_LEAN;
-    const lean = slideBackLeanAt(back, safeTick, shoulders(), headSteps.palmReachM, world.men.Sal as unknown as SlidingMan);
-    return lean > 0 ? { lean: Math.min(MAX_LEAN_RAD, lean), yaw: 0 } : NO_LEAN;
+    const broke = back ? null : rollBreakIn(things, safeTick);
+    if (!back && !broke) return NO_LEAN;
+    const sal = world.men.Sal as unknown as SlidingMan;
+    // The drawer squares his chest by the plan's share, and so does the sum (./chestsquare.ts).
+    const square = chestSquareAt(back, broke, safeTick, sal);
+    // The lean of his trunk for the plan, as the drawer lays it (./slideback.ts `slideBackLeanAt`, ./rollbreak.ts `rollBreakLeanAt`).
+    const lean = back
+      ? slideBackLeanAt(back, safeTick, shoulders(), headSteps.palmReachM, sal)
+      : rollBreakLeanAt(broke!, safeTick, shoulders(), headSteps.palmReachM, sal);
+    return lean > 0 || square.square > 0 ? { lean: lean > 0 ? Math.min(MAX_LEAN_RAD, lean) : 0, yaw: 0, square } : NO_LEAN;
   };
   let made: { L: Vec3; R: Vec3 } | undefined;
   const shoulders = (): { L: Vec3; R: Vec3 } => {
@@ -372,6 +383,7 @@ const leanAndYawOf = (
       return {
         lean,
         yaw: takeOffTrunkYawRad(lean, takeOffSideOf(takeOff, things)),
+        square: NO_CHEST_SQUARE,
       };
     }
   }
@@ -379,9 +391,9 @@ const leanAndYawOf = (
     // As the drawer: the lean of a serve that ended goes out only where no other plan has him.
     const out = served?.leanOut ?? 0;
     if (!(out > 0) || slideBackIn(things, safeTick) || rollBreakIn(things, safeTick) || keysTakeIn(things, safeTick, world.men.Sal)) return slideLean();
-    return { lean: Math.min(MAX_LEAN_RAD, out), yaw: 0 };
+    return { lean: Math.min(MAX_LEAN_RAD, out), yaw: 0, square: NO_CHEST_SQUARE };
   }
-  return { lean: Math.max(0, Math.min(MAX_LEAN_RAD, leanRad)), yaw: 0 };
+  return { lean: Math.max(0, Math.min(MAX_LEAN_RAD, leanRad)), yaw: 0, square: NO_CHEST_SQUARE };
 };
 
 const FIRST = headSteps.poses.first as Readonly<Record<string, number>>;
@@ -624,6 +636,8 @@ type Laid = {
   shoulderLook: number;
   /** The turn of his chest a take-off's lean brings, radians (C, a trial). */
   takeYaw: number;
+  /** The square of his chest under the slide back's or the roll break's plan (./chestsquare.ts). */
+  square: Readonly<ChestSquare>;
   seatTurn: Q;
   toRoom: (v: Vec3) => Vec3;
   seat: Seat;
@@ -665,7 +679,7 @@ const laidAt = (
   const toRoom = (v: Vec3): Vec3 =>
     add(qTurn(seatTurn, v), [fr.seat[0], fr.seat[1], fr.seat[2]]);
   // The serve's lean, before the face player is asked (see above): about spine_1, about the room's +x.
-  const { lean, yaw: takeYaw } = leanAndYawOf(
+  const { lean, yaw: takeYaw, square } = leanAndYawOf(
     world,
     tick,
     c,
@@ -712,6 +726,7 @@ const laidAt = (
     look,
     shoulderLook,
     takeYaw,
+    square,
     seatTurn,
     toRoom,
     seat,
@@ -1046,7 +1061,7 @@ const drawnSumAt = (
         );
   const headAt = add(N, qTurn(part, sub(H, N)));
   const middle = add(headAt, qTurn(qMul(turn, Qh), MIDDLE));
-  const yawRad = face.shoulders.yaw * shoulderLook + laid.takeYaw;
+  const yawRad = squaredYawOf(face.shoulders.yaw * shoulderLook, laid.square) + laid.takeYaw;
   const yaw = qAbout(UP, yawRad);
   const rise =
     SAL.idle.breathM *
