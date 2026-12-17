@@ -380,6 +380,8 @@ export const ROLL_HOME = {
   knuckles: [-0.0055, 0.0375] as readonly [number, number],
   downM: 0.03,
   apartMostM: 0.09,
+  /** A wad with the pot's part on it (`rollHomeHoldOut`): how far in the highest stack of the pillar his hold stands. */
+  wadInM: 0.002,
 };
 
 /**
@@ -388,7 +390,7 @@ export const ROLL_HOME = {
  * game's own tick): by the table's rule (table/money.ts `nextPile`: the lower of the player's two piles, the
  * first when they are level), counted on the stacks that lie at his two spots.
  */
-const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean): Vec3 | null => {
+const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean): { at: Vec3; wad: number | null } | null => {
   const lands: Vec3[] = [];
   if (sent) {
     for (const t of things.list) {
@@ -408,15 +410,44 @@ const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean): Vec3 | 
     }
   }
   if (lands.length === 0) return null;
-  let x = 0;
-  let z = 0;
-  let top = -Infinity;
-  for (const p of lands) {
-    x += p[0] / lands.length;
-    z += p[2] / lands.length;
-    top = Math.max(top, p[1] + STACK_HIGH * 0.5);
+  const middle = (of: readonly Vec3[]): [number, number, number] => {
+    let x = 0;
+    let z = 0;
+    let top = -Infinity;
+    for (const p of of) {
+      x += p[0] / of.length;
+      z += p[2] / of.length;
+      top = Math.max(top, p[1] + STACK_HIGH * 0.5);
+    }
+    return [x, top, z];
+  };
+  const [x, top, z] = middle(lands);
+  // A CHANGE MOST OF WHICH IS THE POT'S (a bet of 4 out of a roll of 5; the lead's B9425 and B9442, the case found by
+  // its input: tests/table.awardride LATEBUY=lighter SEED=2, the break of tick 67342). MEASURED before: the middle
+  // of all five landings stood by the pot, 1 part in 5 toward the player; his one stack of change landed far from
+  // it, the giver answered nothing for it and the table laid it in his pile 45 ticks after the break, 76 ticks
+  // before his hand touched the roll; the four of the pot were let go on four ticks, three pairs drawn through
+  // one another, one with no bone within 60 mm (69.8 mm). NOW, where a stack of the player's lands further from
+  // that middle than his hand holds (`apartMostM`), his hold goes out to the player's stacks alone: they are the
+  // wad he sets down (`wad`, their number, written last in the action's arguments), the pot's part rides on
+  // them under his hold and is let go on the way (the giver below). The wad's top is counted by the table's rule
+  // (the stacks that lie where it lands) and his hold stands the pot's part over it, `wadInM` in the highest
+  // stack, so that five stacks hang within his hand (the pot's part is counted from the roll's worth: MEASURED
+  // in the case, four of the five landings were written when he began). Every other change (all of it within
+  // his hand of the one middle) is as it was.
+  const pot = placeOf("pot").at;
+  const his = lands.filter((p) => Math.hypot(p[0] - pot[0], p[2] - pot[1]) > LINE.potDiscRadius);
+  if (his.length > 0 && his.length < lands.length && his.some((p) => Math.hypot(p[0] - x, p[2] - z) > ROLL_HOME.apartMostM)) {
+    const [hx, , hz] = middle(his);
+    let high = -Infinity;
+    his.forEach((p, i) => {
+      const lie = things.list.filter((t) => t && t.kind === "stack" && t.where === "table" && t.data?.path !== true && Math.hypot(t.p[0] - p[0], t.p[2] - p[2]) <= 0.03).length;
+      const before = his.slice(0, i).filter((q) => Math.hypot(q[0] - p[0], q[2] - p[2]) <= 0.03).length;
+      high = Math.max(high, TABLE.feltY + (lie + before + 1) * STACK_HIGH);
+    });
+    return { at: [hx - ROLL_HOME.knuckles[0], high + (Math.max(n, lands.length) - his.length) * STACK_HIGH - ROLL_HOME.wadInM, hz - ROLL_HOME.knuckles[1]], wad: his.length };
   }
-  return [x - ROLL_HOME.knuckles[0], top + ROLL_HOME.overM, z - ROLL_HOME.knuckles[1]];
+  return { at: [x - ROLL_HOME.knuckles[0], top + ROLL_HOME.overM, z - ROLL_HOME.knuckles[1]], wad: null };
 };
 
 /**
@@ -461,10 +492,12 @@ export const rollBreakHomeArgs = (things: ThingsSlice | undefined, seat: { at: V
     const at = rollBreakHoldIn();
     return fineRollArgs(n, on, at, at, at) as (string | number)[];
   }
-  const out = rollHomeHoldOut(things, n, roll !== null);
-  if (!out || fineBendFor(fineOwn(out, seat.at, seat.forward), 1, 1) === null) return null;
+  const held = rollHomeHoldOut(things, n, roll !== null);
+  if (!held || fineBendFor(fineOwn(held.at, seat.at, seat.forward), 1, 1) === null) return null;
+  const out = held.at;
   const out0: Vec3 = [out[0], out[1] + ROLL_HOME.downM, out[2]];
-  return fineRollArgs(n, on, rollBreakHoldIn(), out0, out) as (string | number)[];
+  const args = fineRollArgs(n, on, rollBreakHoldIn(), out0, out) as (string | number)[];
+  return held.wad === null ? args : [...args, held.wad];
 };
 
 /**
@@ -524,7 +557,7 @@ export const rollBreakReachAt = (things: ThingsSlice | undefined, lay: Readonly<
   if (fineBendFor(fineOwn(rollBreakHoldOnRoll(at), seat.at, seat.forward), 1, 1) === null) return false;
   if (!rollBreakChangeIsHis(things, NaN)) return true;
   const out = rollHomeHoldOut(things, 1, true);
-  return !!out && fineBendFor(fineOwn(out, seat.at, seat.forward), 1, 1) !== null;
+  return !!out && fineBendFor(fineOwn(out.at, seat.at, seat.forward), 1, 1) !== null;
 };
 
 /** Whether the table has given his hand any stack of a broken roll's change that no action is written on yet, or that his action of `since` is written on. */
@@ -597,17 +630,27 @@ export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forw
       // the carry on which his hand is the nearest its landing, flat: up to there his hand closes on it, after it
       // it goes away. (Not `rollBreakLetGoOf`: MEASURED with it, seed 1987, the stack was carried 399.4 mm to the
       // player's place and let go on +326, the short push there being the tick his hand closed the most.)
+      // THE POT'S PART ON A WAD OF THE PLAYER'S (`rollHomeHoldOut`: the wad's number is the arguments' last): it
+      // rides on the wad under his hold in the table's order, the last of the move the highest (the table draws a
+      // stack let go over the ones before it and over what is still held), and all of it is let go on ONE step,
+      // the one on which his hand is the nearest the pot's middle. MEASURED with each let go by its own landing
+      // and the last the lowest (the case above): let go on +265, +289, +321 and +329; with one let go and the
+      // last the lowest, all six pairs turned over on the tick after it; with the pot's part under the wad, the
+      // wad and each of the four. With no wad written: by its own landing, the last the lowest, as before.
+      const wad = Array.isArray(move.args) && typeof move.args[14] === "number" && Number.isFinite(move.args[14]) ? move.args[14] : null;
       const over = Math.max(0, move.of - 1 - move.nth);
       const at = (tick: number): Vec3 => {
         const h = hold(clamp(tick, touch, letGo));
-        return [h[0] + ROLL_HOME.knuckles[0], h[1] - ROLL_HOME.overM + (over + 0.5) * STACK_HIGH, h[2] + ROLL_HOME.knuckles[1]];
+        const y = wad === null ? h[1] - ROLL_HOME.overM + (over + 0.5) * STACK_HIGH : h[1] + ROLL_HOME.wadInM - (over + 0.5) * STACK_HIGH;
+        return [h[0] + ROLL_HOME.knuckles[0], y, h[2] + ROLL_HOME.knuckles[1]];
       };
+      const toward: readonly [number, number] = wad === null ? [to[0], to[2]] : [pot[0], pot[1]];
       let far = letGo;
       let least = Infinity;
       for (let t = touch + 1; t <= letGo; t++) {
         if ((t - since) % k !== 0) continue;
         const p = at(t);
-        const d = Math.hypot(p[0] - to[0], p[2] - to[2]);
+        const d = Math.hypot(p[0] - toward[0], p[2] - toward[1]);
         if (d < least - 1e-9) {
           least = d;
           far = t;
