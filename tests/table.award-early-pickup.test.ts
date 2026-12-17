@@ -210,11 +210,14 @@ const play = async (aim: Aim, opt: Opt = {}): Promise<Rec> => {
       }
       for (const h of w.things.list as Thing[]) {
         if (!h || h.kind !== "stack" || (h.heldBy !== "left" && h.heldBy !== "right")) continue;
-        for (const y of lying) {
+        // (and a roll that stands on the table, the lead's B10234 "held carry and roll": MEASURED before the mend, T, the
+        // stack went through his roll, 27 mm half height, which the hand's keep-out of what stands tall does not read)
+        const rolls = (w.things.list as Thing[]).filter((t) => t && t.kind === "roll" && t.where === "table" && t.heldBy === null);
+        for (const y of [...lying, ...rolls]) {
           if (!(Math.hypot(h.p[0] - y.p[0], h.p[2] - y.p[2]) < radiusOf(h) + radiusOf(y) - 0.0005 && Math.abs(h.p[1] - y.p[1]) < halfOf(h) + halfOf(y) - 0.0005)) continue;
           const d = drawnOnMove(w, y, T);
           const unseen = d !== null && (d.hidden === true || far(at3(d.p), at3(y.p)) > 0.001);
-          const k = `${short(h.id)} in ${short(y.id)}`;
+          const k = y.kind === "roll" ? `${short(h.id)} in the roll ${y.id}` : `${short(h.id)} in ${short(y.id)}`;
           const e = rec.heldIn.get(k) ?? { first: T, last: T, seen: 0, unseen: 0 };
           e.last = T;
           if (unseen) e.unseen++; else e.seen++;
@@ -797,7 +800,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const { row } = targetOf(one, award);
     const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
     const B = clearOf(one, row.lies[1], false);
-    const st = { phase: 0, at: 0, id: "", side: "", log: [] as string[], under: [] as string[], low: Infinity, lowAt: 0, speedAtUp: "" };
+    const st = { phase: 0, at: 0, id: "", side: "", log: [] as string[], under: [] as string[], low: Infinity, lowAt: 0, speedAtUp: "", atB: null as V3 | null, atUp: null as V3 | null, overAtUp: NaN, high: -Infinity, highAt: 0, lies: NaN, inHand: 0, inHandAt: 0, was: null as { w: V3; x: V3 } | null };
     const ptr = pointer();
     const tr = releaseTrace();
     const rec = await once("T", () => play(null, { on: 520, pile: row.lies, drive: (T, w, mouse) => {
@@ -820,6 +823,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
         if (T === st.at + 10) { ptr.go(mouse, T, B, 0.7); tr.say(T, `the pointer goes to ${mm(B)} over 0.7 s, then stays 60 ticks`); }
         if (T === st.at + 10 + Math.round(0.7 * hz) + 60) {
           mouse.push(T, { type: "up" }); tr.begin(T, w); st.at = T; st.phase = 4;
+          { const x = thingOf(w, st.id); st.atB = x ? at3(x.p) : null; }
           const m = w.hands.more[st.side as "left" | "right"];
           st.speedAtUp = `${(Math.hypot(m.v[0], m.v[1], m.v[2]) * 1000).toFixed(0)} mm/s`;
           st.log.push(`let up, his hand at rest (wrist ${st.speedAtUp}) +${T - P}`);
@@ -839,6 +843,15 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
       } else if (st.phase === 4) {
         const x = thingOf(w, st.id);
         if (x && x.heldBy !== null && x.p[1] < st.low) { st.low = x.p[1]; st.lowAt = T; }
+        if (x) st.lies = x.p[1];
+        if (x && x.heldBy !== null) {
+          const now = { w: at3(w.hands[st.side as "left" | "right"].wrist.p), x: at3(x.p) };
+          if (x.p[1] > st.high) { st.high = x.p[1]; st.highAt = T; }
+          // how far it moved in the hand in this tick: its own step less the wrist's
+          const d = st.was ? Math.hypot(now.x[0] - st.was.x[0] - (now.w[0] - st.was.w[0]), now.x[1] - st.was.x[1] - (now.w[1] - st.was.w[1]), now.x[2] - st.was.x[2] - (now.w[2] - st.was.w[2])) : 0;
+          if (d > st.inHand) { st.inHand = d; st.inHandAt = T; }
+          st.was = now;
+        }
       }
     } }));
     const heldIn = [...rec.heldIn].map(([k, e]) => `${k} +${e.first - P}..+${e.last - P} (${e.last - e.first + 1} ticks; lying one drawn there ${e.seen}, not drawn there ${e.unseen})`);
@@ -857,6 +870,28 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     // inside Donnie.13, You.13 and Sal.13 of the pile it was taken from, +176..+178, as it was carried off sideways and down.
     const offPile = [...rec.heldIn].filter(([, e]) => e.first < st.at).map(([k, e]) => `${k} +${e.first - P}..+${e.last - P}`);
     expect(offPile, "HELD INSIDE A LYING STACK ON THE WAY OFF THE PILE (from the take to the button's up)").toEqual([]);
+    // THE CARRY COMES TO THE POINTER'S PLACE AS BEFORE (the lead, B10234: "Baseline and trace drift against the pointer are
+    // important too; add a regression that fails on the former snag"). MEASURED on Q5 before the mend, the pointer 60
+    // ticks at rest on the clear place: the stack stood at (-106.2, 773.0, 305.1), 35.5 mm across the felt from the
+    // place asked of the pointer (the pointer's line meets the felt farther out), at the carry's own height, 30 mm
+    // over the felt. THE FORMER SNAG, MEASURED on a first try of the mend: it stood at (-224.6, 799.0, 281.2), 26 mm
+    // too high and 138 mm short, beside the pile it had passed, and did not move again. No money lies under it at the
+    // clear place (his roll is 59 mm beside it), so the height asked is the carry's own. The 1 mm is the bar of
+    // tests/table.freeplace.test.ts; nothing is pinned to this night but the 35.5.
+    console.log(`EARLYPICK T AT THE CLEAR PLACE: the stack in his hand, the pointer at rest there: ${st.atB ? mm(st.atB) : "none"}, ${st.atB ? (flat(st.atB, B) * 1000).toFixed(1) : "?"} mm across the felt from the place asked`);
+    expect(st.atB, "the stack is in his hand at the clear place").not.toBeNull();
+    expect(Math.abs(st.atB![1] - (config.seat.tableHeightM + 0.003 + 0.03)) * 1000, "AT REST AT THE CLEAR PLACE IT IS AT THE CARRY'S HEIGHT (mm off it)").toBeLessThan(1);
+    expect(flat(st.atB!, B) * 1000, "AT REST AT THE CLEAR PLACE IT IS WHERE IT WAS BEFORE THE MEND (mm across the felt from the place asked, 35.5 before)").toBeLessThan(36.5);
+    // THE LET-GO'S OWN MOTION IS BOUNDED (the lead, 6:14 AM MT, Dec 17, 2026: "Please bound the extra motion"). After the
+    // button's up the stack is never more than 32 mm over where it comes to lie, and it moves no more than 32 mm in
+    // the hand in one tick (its own step less the wrist's). The 32 mm is what an ordinary hold does: the level hold
+    // (src/hands/system.ts, LEVEL_LAID) takes a held stack 29.4 mm up in the hand and down again by what lies under
+    // it; MEASURED on Q5 before any mend, J, an ordinary carry and lay-down on the felt: 31.3 mm in the hand in one
+    // tick (+209), 28.8 (+359). MEASURED on a try that rose 28 mm over the pile's top first: 57 mm over where it came
+    // to lie.
+    console.log(`EARLYPICK T MOTION AFTER THE UP: in his hand the stack is highest at ${(st.high * 1000).toFixed(1)} mm (+${st.highAt - P}), ${((st.high - st.lies) * 1000).toFixed(1)} mm over where it comes to lie (${(st.lies * 1000).toFixed(1)}); the most it moves in the hand in one tick: ${(st.inHand * 1000).toFixed(1)} mm (+${st.inHandAt - P})`);
+    expect((st.high - st.lies) * 1000, "AFTER THE UP IT IS NEVER MORE THAN 32 mm OVER WHERE IT COMES TO LIE (mm)").toBeLessThan(32);
+    expect(st.inHand * 1000, "AFTER THE UP IT MOVES IN THE HAND NO MORE THAN AN ORDINARY HOLD DOES IN ONE TICK (mm)").toBeLessThan(32);
     const end = rec.counts[rec.counts.length - 1]!;
     expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
   });
@@ -870,7 +905,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const B = clearOf(one, row.lies[1], false);
     // (the pile's own place across the felt, at the height the clear place is asked at)
     const over: V3 = [row.lies[0], B[1], row.lies[2]];
-    const st = { phase: 0, at: 0, id: "", side: "", log: [] as string[], under: [] as string[], low: Infinity, lowAt: 0, speedAtUp: "" };
+    const st = { phase: 0, at: 0, id: "", side: "", log: [] as string[], under: [] as string[], low: Infinity, lowAt: 0, speedAtUp: "", atB: null as V3 | null, atUp: null as V3 | null, overAtUp: NaN, high: -Infinity, highAt: 0, lies: NaN, inHand: 0, inHandAt: 0, was: null as { w: V3; x: V3 } | null };
     const ptr = pointer();
     const tr = releaseTrace();
     const rec = await once("U", () => play(null, { on: 520, pile: row.lies, drive: (T, w, mouse) => {
@@ -888,12 +923,20 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
       } else if (st.phase === 1) {
         if (ptr.done(T) && T >= st.at + Math.round(0.3 * hz) + 12) { mouse.push(T, { type: "down" }); st.phase = 2; }
       } else if (st.phase === 2) {
-        if (holds && id.startsWith("stack.")) { st.id = id; st.side = holds; st.at = T; st.phase = 3; st.log.push(`${holds} holds ${short(id)} +${T - P}`); tr.watch(P, id, holds, B); }
+        if (holds && id.startsWith("stack.")) { st.id = id; st.side = holds; st.at = T; st.phase = 3; st.log.push(`${holds} holds ${short(id)} +${T - P}`); tr.watch(P, id, holds, over); }
       } else if (st.phase === 3) {
-        if (T === st.at + 10) { ptr.go(mouse, T, B, 0.7); tr.say(T, `the pointer goes to ${mm(B)} over 0.7 s, then stays 30 ticks`); }
-        if (T === st.at + 10 + Math.round(0.7 * hz) + 30) { ptr.go(mouse, T, over, 0.7); tr.say(T, `the pointer goes back to ${mm(over)}, over the pile, over 0.7 s, then stays 60 ticks`); }
-        if (T === st.at + 10 + 2 * Math.round(0.7 * hz) + 90) {
+        if (T === st.at + 10) { ptr.go(mouse, T, B, 0.7); tr.say(T, `the pointer goes to ${mm(B)} over 0.7 s, then stays 60 ticks`); }
+        if (T === st.at + 10 + Math.round(0.7 * hz) + 60) { const x = thingOf(w, st.id); st.atB = x ? at3(x.p) : null; }
+        if (T === st.at + 10 + Math.round(0.7 * hz) + 60) { ptr.go(mouse, T, over, 0.7); tr.say(T, `the pointer goes back to ${mm(over)}, over the pile, over 0.7 s, then stays 60 ticks`); }
+        if (T === st.at + 10 + 2 * Math.round(0.7 * hz) + 120) {
           mouse.push(T, { type: "up" }); tr.begin(T, w); st.at = T; st.phase = 4;
+          {
+            const x = thingOf(w, st.id);
+            st.atUp = x ? at3(x.p) : null;
+            // how far its under face is over the highest lying stack or roll its circle is over (NaN: over none)
+            const under = x ? (w.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.where === "table" && t.heldBy === null && t.id !== x.id && Math.hypot(t.p[0] - x.p[0], t.p[2] - x.p[2]) < radiusOf(x) + radiusOf(t)) : [];
+            st.overAtUp = x && under.length ? x.p[1] - halfOf(x) - Math.max(...under.map((t) => t.p[1] + halfOf(t))) : NaN;
+          }
           const m = w.hands.more[st.side as "left" | "right"];
           st.speedAtUp = `${(Math.hypot(m.v[0], m.v[1], m.v[2]) * 1000).toFixed(0)} mm/s`;
           st.log.push(`let up, his hand at rest (wrist ${st.speedAtUp}) +${T - P}`);
@@ -913,6 +956,15 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
       } else if (st.phase === 4) {
         const x = thingOf(w, st.id);
         if (x && x.heldBy !== null && x.p[1] < st.low) { st.low = x.p[1]; st.lowAt = T; }
+        if (x) st.lies = x.p[1];
+        if (x && x.heldBy !== null) {
+          const now = { w: at3(w.hands[st.side as "left" | "right"].wrist.p), x: at3(x.p) };
+          if (x.p[1] > st.high) { st.high = x.p[1]; st.highAt = T; }
+          // how far it moved in the hand in this tick: its own step less the wrist's
+          const d = st.was ? Math.hypot(now.x[0] - st.was.x[0] - (now.w[0] - st.was.w[0]), now.x[1] - st.was.x[1] - (now.w[1] - st.was.w[1]), now.x[2] - st.was.x[2] - (now.w[2] - st.was.w[2])) : 0;
+          if (d > st.inHand) { st.inHand = d; st.inHandAt = T; }
+          st.was = now;
+        }
       }
     } }));
     const heldIn = [...rec.heldIn].map(([k, e]) => `${k} +${e.first - P}..+${e.last - P} (${e.last - e.first + 1} ticks; lying one drawn there ${e.seen}, not drawn there ${e.unseen})`);
@@ -930,6 +982,34 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     // with the pointer at rest over the pile; after the up it went down through You.11 and Sal.11 (to +338) and the
     // table stood it on top again at 809.0 mm. The carry's height is the felt's (30 mm over it) wherever money lies.
     expect(heldIn, "HELD INSIDE A LYING STACK (from the take to the end)").toEqual([]);
+    // THE CARRY COMES TO THE POINTER'S PLACE AS BEFORE (the lead, B10234: "Baseline and trace drift against the pointer are
+    // important too; add a regression that fails on the former snag"). MEASURED on Q5 before the mend, the pointer 60
+    // ticks at rest on the clear place: the stack stood at (-106.2, 773.0, 305.1), 35.5 mm across the felt from the
+    // place asked of the pointer (the pointer's line meets the felt farther out), at the carry's own height, 30 mm
+    // over the felt. THE FORMER SNAG, MEASURED on a first try of the mend: it stood at (-224.6, 799.0, 281.2), 26 mm
+    // too high and 138 mm short, beside the pile it had passed, and did not move again. No money lies under it at the
+    // clear place (his roll is 59 mm beside it), so the height asked is the carry's own. The 1 mm is the bar of
+    // tests/table.freeplace.test.ts; nothing is pinned to this night but the 35.5.
+    console.log(`EARLYPICK U AT THE CLEAR PLACE: the stack in his hand, the pointer at rest there: ${st.atB ? mm(st.atB) : "none"}, ${st.atB ? (flat(st.atB, B) * 1000).toFixed(1) : "?"} mm across the felt from the place asked`);
+    expect(st.atB, "the stack is in his hand at the clear place").not.toBeNull();
+    expect(Math.abs(st.atB![1] - (config.seat.tableHeightM + 0.003 + 0.03)) * 1000, "AT REST AT THE CLEAR PLACE IT IS AT THE CARRY'S HEIGHT (mm off it)").toBeLessThan(1);
+    expect(flat(st.atB!, B) * 1000, "AT REST AT THE CLEAR PLACE IT IS WHERE IT WAS BEFORE THE MEND (mm across the felt from the place asked, 35.5 before)").toBeLessThan(36.5);
+    // OVER THE PILE IT STANDS JUST OVER IT ("avoid overshoot and clipping"): at the up, the pointer 60 ticks at rest over
+    // the pile, its under face is over the highest lying stack its circle is over by no less than nothing and no
+    // more than 5 mm (the hand's own 2 mm, OVER_MONEY_M in src/hands/sources/mouse.ts).
+    console.log(`EARLYPICK U OVER THE PILE: at the up the stack is at ${st.atUp ? mm(st.atUp) : "none"}, its under face ${(st.overAtUp * 1000).toFixed(1)} mm over the highest lying stack or roll under it`);
+    expect(st.overAtUp * 1000, "OVER THE PILE AT THE UP: mm over the highest lying stack under it").toBeGreaterThanOrEqual(-0.01);
+    expect(st.overAtUp * 1000, "OVER THE PILE AT THE UP: mm over the highest lying stack under it").toBeLessThan(5);
+    // THE LET-GO'S OWN MOTION IS BOUNDED (the lead, 6:14 AM MT, Dec 17, 2026: "Please bound the extra motion"). After the
+    // button's up the stack is never more than 32 mm over where it comes to lie, and it moves no more than 32 mm in
+    // the hand in one tick (its own step less the wrist's). The 32 mm is what an ordinary hold does: the level hold
+    // (src/hands/system.ts, LEVEL_LAID) takes a held stack 29.4 mm up in the hand and down again by what lies under
+    // it; MEASURED on Q5 before any mend, J, an ordinary carry and lay-down on the felt: 31.3 mm in the hand in one
+    // tick (+209), 28.8 (+359). MEASURED on a try that rose 28 mm over the pile's top first: 57 mm over where it came
+    // to lie.
+    console.log(`EARLYPICK U MOTION AFTER THE UP: in his hand the stack is highest at ${(st.high * 1000).toFixed(1)} mm (+${st.highAt - P}), ${((st.high - st.lies) * 1000).toFixed(1)} mm over where it comes to lie (${(st.lies * 1000).toFixed(1)}); the most it moves in the hand in one tick: ${(st.inHand * 1000).toFixed(1)} mm (+${st.inHandAt - P})`);
+    expect((st.high - st.lies) * 1000, "AFTER THE UP IT IS NEVER MORE THAN 32 mm OVER WHERE IT COMES TO LIE (mm)").toBeLessThan(32);
+    expect(st.inHand * 1000, "AFTER THE UP IT MOVES IN THE HAND NO MORE THAN AN ORDINARY HOLD DOES IN ONE TICK (mm)").toBeLessThan(32);
     const end = rec.counts[rec.counts.length - 1]!;
     expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
   });
