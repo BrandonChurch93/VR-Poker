@@ -22,6 +22,7 @@ import {
 } from "../src/scenes/table";
 import { hyp2 } from "../src/scenes/table/hyp";
 import { cornerBeyond, farthestCorner } from "../src/scenes/table/letgo";
+import { checkSettledGuide } from "./helpers/guide-return";
 
 const clock = clockNumbers();
 type Flat = [number, number];
@@ -493,8 +494,8 @@ const LET_GO_IDS = (things: ThingsSlice): { name: string; id: string }[] => [
 const allBut = (things: ThingsSlice, t: Thing): Thing[] => things.list.filter((g) => g !== t && hasKind(g.kind) && g.where === "table" && g.heldBy === null);
 /**
  * The hand takes the thing up over its own place, asks the call for `at` with the thing in the hand, and lays
- * it at the answer: how far the answer is from `at`, how far the thing lies from the answer in the end, and
- * what else moved (mm).
+ * it at the answer. Measure a guide on its first rest, before a man brings it
+ * back. Keep watching the other things through the return as well.
  */
 const laidAtAnswer = (seed: number, name: string, at: Flat) => {
   const n = makeWorld(seed);
@@ -504,9 +505,21 @@ const laidAtAnswer = (seed: number, name: string, at: Flat) => {
   const turned = takeUp(n, id, [t.p[0], t.p[2]]);
   const answer = freePlaceNear(n.things, id, at);
   expect(answer, `${name} asked for (${at[0]}, ${at[1]}), seed ${seed}: an answer`).not.toBeNull();
-  setDown(n, id, answer!, turned);
+  const guide = LOW.includes(t.kind);
+  setDown(n, id, answer!, turned, guide ? 0 : 240);
+  if (guide) {
+    for (let k = 0; !t.asleep && k < 240; k++) {
+      const [x, y, z] = t.p;
+      n.step();
+      expect(n.things.happened.some(e => e.id === id && e.what === "came_back"), "no pickup before rest").toBe(false);
+      expect(Math.hypot(t.p[0] - x, t.p[1] - y, t.p[2] - z) * 1000, "mm per tick to first rest").toBeLessThanOrEqual(60);
+    }
+  }
   const moved = mostMoved(allBut(n.things, t), before);
-  return { answer: answer!, far: Math.hypot(answer![0] - at[0], answer![1] - at[1]) * 1000, off: Math.hypot(t.p[0] - answer![0], t.p[2] - answer![1]) * 1000, moved, where: t.where };
+  const landing = { answer: answer!, far: Math.hypot(answer![0] - at[0], answer![1] - at[1]) * 1000, off: Math.hypot(t.p[0] - answer![0], t.p[2] - answer![1]) * 1000, moved, where: t.where };
+  const returned = guide ? checkSettledGuide(n.things, t, n.step) : null;
+  if (guide) expect(mostMoved(allBut(n.things, t), before).mm, "other things after return").toBe(0);
+  return { ...landing, returned };
 };
 const ASKED: { what: string; name: string; at: Flat }[] = [
   { what: "the player's glass over the middle of his row", name: "the player's glass", at: [ROWS.You.at[0], ROWS.You.at[1]] },
@@ -534,12 +547,18 @@ describe("the call says where release lays the five let-go things (B1658, 1)", (
       let most = { mm: 0, at: "", id: "" };
       let farthest = 0;
       let count = 0;
+      let returns = 0, latest = 0, longest = 0;
       for (let i = 0; i < 16; i++) {
         // Two rings of eight: 0.25 m and 0.42 m from the middle.
         const a = (2 * Math.PI * (i >> 1)) / 8 + (i & 1) * 0.3;
         const d = i & 1 ? 0.42 : 0.25;
         const at: Flat = [d * Math.cos(a), d * Math.sin(a)];
         const r = laidAtAnswer(1987, name, at);
+        if (r.returned) {
+          returns += r.returned.back;
+          latest = Math.max(latest, r.returned.arrival);
+          longest = Math.max(longest, r.returned.longest);
+        }
         const label = `(${at[0].toFixed(3)}, ${at[1].toFixed(3)})`;
         count++;
         farthest = Math.max(farthest, r.far);
@@ -550,6 +569,11 @@ describe("the call says where release lays the five let-go things (B1658, 1)", (
       console.log(`${name}, ${count} asked places: the answer lies ${farthest.toFixed(2)} mm from the asked place at the most; laid at the answer it lies ${worst.off.toFixed(2)} mm from it at the most${worst.at ? " (asked " + worst.at + ")" : ""}; another thing moved ${most.mm.toFixed(3)} mm at the most${most.id ? " (" + most.id + ", asked " + most.at + ")" : ""}`);
       expect(worst.off, `it lies at the answer, to 1 mm (asked ${worst.at})`).toBeLessThanOrEqual(1);
       expect(most.mm, `${most.id} moved (asked ${most.at})`).toBe(0);
+      if (name === "the house card" || name === "the ranking card") {
+        expect(returns).toBeGreaterThan(0);
+        expect(returns).toBeLessThan(count);
+        console.log(`${name}: ${returns} returns, ${count - returns} kept in place; latest arrival ${latest} ticks after rest, greatest step ${longest.toFixed(3)} mm`);
+      }
     });
   }
 

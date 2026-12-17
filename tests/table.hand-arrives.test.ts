@@ -27,6 +27,7 @@
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
+import { checkSettledGuide } from "./helpers/guide-return";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Thing, type Vec3, type World } from "../src/core/world";
 import { HAND, SIM, TABLE, footprintOf, gapBetween, halfOf, hold, isFlat, isFree, kindOf, layAt, letFly, makeThing, placeOf, qLying, qTurn, radiusOf, release, slipOffRail, system, thingById, tipped } from "../src/scenes/table";
 
@@ -243,28 +244,33 @@ describe("the house card and the hands' two one-tick steps", () => {
     expect(Math.hypot(t.p[0] - home[0], t.p[2] - home[1])).toBeLessThan(0.12);
   });
 
-  it("step 2 of the hands' test: 0.96 m onto the card lying on the far rail gave 17.84 m/s and sent it to the wall; now it stays on the table", () => {
+  it("step 2 of the hands' test: 0.96 m onto the far rail card, not a 17.84 m/s launch; it settles on the felt before coming back", () => {
     const { world, things, step } = makeWorld();
     const t = thingById(things, "house_card")!;
+    // Prime the previous hand pose while the card is still at home. Otherwise
+    // the far card is already in a man's hand on the intended contact tick.
+    const y = TABLE.feltY + TABLE.railRise + 2 * halfOf(t) + 0.005;
+    setHand(world, "left", [1.5, 1.2, 1.5]);
+    setHand(world, "right", [0.239 - 0.07, y, 0.515 - 0.09]);
+    step(1);
     // Where the card lay at tick 199 of the hands' test on the join: on the rail by Sal, asleep.
     // No rule lays it there any more (layAt keeps it on the felt, see below), so it is set there by hand.
     layAt(things, t, -0.341, -0.407, qLying(0.4, true));
     t.p = [-0.341, TABLE.feltY + TABLE.railRise + halfOf(t), -0.407];
     t.data.on = "rail";
     expect(t.asleep).toBe(true);
-    const y = t.p[1] + halfOf(t) + 0.005;
-    setHand(world, "left", [1.5, 1.2, 1.5]);
-    setHand(world, "right", [0.239 - 0.07, y, 0.515 - 0.09]);
-    step(1);
     setHand(world, "right", [-0.341 + 0.02, y, -0.407 + 0.025]);
     let most = 0;
     let mostFlat = 0;
     for (let k = 0; k < 120; k++) {
       step(1);
+      if (k === 0) expect(flatSpeed(t), "the hand actually pushed the loose guide").toBeGreaterThan(0.1);
+      expect(things.happened.some(e => e.id === t.id && e.what === "came_back"), `pickup before rest at ${k}`).toBe(false);
       most = Math.max(most, Math.hypot(t.v[0], t.v[1], t.v[2]));
       mostFlat = Math.max(mostFlat, flatSpeed(t));
       expect(t.where === "table" || t.where === "air", `tick ${k}: ${t.where}`).toBe(true);
       expect(Math.hypot(t.p[0], t.p[2]), `tick ${k}`).toBeLessThanOrEqual(TABLE.radius);
+      if (t.asleep) break;
     }
     expect(mostFlat).toBeGreaterThan(0.1);
     expect(mostFlat).toBeLessThanOrEqual(HAND.easeMostSpeed);
@@ -273,6 +279,9 @@ describe("the house card and the hands' two one-tick steps", () => {
     expect(t.asleep).toBe(true);
     expect(t.where).toBe("table");
     expect(t.data.on).toBe("felt");
+    const returned = checkSettledGuide(things, t, step);
+    expect(returned.back).toBe(1);
+    console.log("Far rail contact and return", { mostFlat, most, ...returned });
   });
 });
 
