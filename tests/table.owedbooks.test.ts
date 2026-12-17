@@ -40,13 +40,16 @@
 // no steps for the stamp kind "refund"). One case of its own per seed asks it; it is not folded into the others.
 // What it does not show: the look of anything.
 // Ticks are counted; no wall time is read. Env: SEEDS (1987,2,5), BOOKS (night,before,paid,handed,part,hand), BOOKS_SAY=1 prints every spend. MEASURED in Node. Headset: UNKNOWN.
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { stillInputs, type InputSource, type Thing, type World } from "../src/core/world";
 import { SHOP_ITEMS } from "../src/shop";
 import { moneyOf, worthOf } from "../src/scenes/table/money";
-import { stepsOnMove } from "../src/scenes/table/onmove";
+import { seatThree } from "../src/scenes/men/nightwrists.tool";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
 import { owedBackOf } from "../src/scenes/table/owedback";
 import { lampDown } from "../src/scenes/table/terminal";
 
@@ -73,7 +76,7 @@ interface Books {
   /** The table's saying of a collected price come back (things.owedBack): each tick it was said. */
   backSaid: { tick: number; stacks: number; things: string[] }[];
   /** Stack ticks on the way back (data.owedBack, on a way): with a giver's steps, alone, and alone with the lamp on. */
-  backWay: { withHand: number; alone: number; aloneLit: number; lit: number; from: number; to: number; room: boolean };
+  backWay: { withHand: number; alone: number; aloneLit: number; lit: number; from: number; to: number; room: boolean; waits: number; waitsSeen: number; afterLetGo: number; written: number; lying: number };
   /** After the leave: spends to the house and things handed over. */
   afterLeft: string[];
   handed: { tick: number; item: string }[];
@@ -88,7 +91,7 @@ const run = (o: { seed: number; buys: Record<number, string>; leaveOn?: (w: Worl
   const waiting: string[] = [];
   const source: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: waiting.splice(0) }) };
   night.setSource(source);
-  const b: Books = { ticks: 0, late: { You: 0, Sal: 0, Vince: 0, Donnie: 0 }, open: [], pileOff: 0, rows: [], bad: [], spends: [], left: null, early: [], backSaid: [], backWay: { withHand: 0, alone: 0, aloneLit: 0, lit: 0, from: -1, to: -1, room: false }, afterLeft: [], handed: [], backMost: 0, backCame: [], end: { tick: 0, pile: 0, game: 0, owed: 0, back: 0, short: 0, over: false } };
+  const b: Books = { ticks: 0, late: { You: 0, Sal: 0, Vince: 0, Donnie: 0 }, open: [], pileOff: 0, rows: [], bad: [], spends: [], left: null, early: [], backSaid: [], backWay: { withHand: 0, alone: 0, aloneLit: 0, lit: 0, from: -1, to: -1, room: false, waits: 0, waitsSeen: 0, afterLetGo: 0, written: -1, lying: -1 }, afterLeft: [], handed: [], backMost: 0, backCame: [], end: { tick: 0, pile: 0, game: 0, owed: 0, back: 0, short: 0, over: false } };
   const rowOf = new Map<number, RowSeen>();
   let gameBefore: Record<Seat, number> | null = null;
   let backBefore = 0;
@@ -127,10 +130,19 @@ const run = (o: { seed: number; buys: Record<number, string>; leaveOn?: (w: Worl
         if (b.backWay.from < 0) b.backWay.from = tick;
         b.backWay.to = tick;
         if (lit) b.backWay.lit++;
+        // IN HIS HAND, ITS STAMP NOT WRITTEN YET (handsteps.ts, NAMED.refund: it waits for his own gesture): not on
+        // its way. Counted apart, and counted again if it is drawn at all: a stack that waits is not seen.
+        if (t.where === "man" && typeof t.data.mvSince !== "number" && t.data.mvAlone !== true) {
+          b.backWay.waits++;
+          if (drawnOnMove(w, t, tick)?.hidden !== true) b.backWay.waitsSeen++;
+          continue;
+        }
+        if (b.backWay.written < 0) b.backWay.written = tick;
         const on = stepsOnMove(w.things.list, t);
-        if (on && !on.alone) b.backWay.withHand++;
+        if (on && !on.alone) { b.backWay.withHand++; if (tick > on.steps.letGo) b.backWay.afterLetGo++; }
         else { b.backWay.alone++; if (lit) b.backWay.aloneLit++; }
       }
+      if (b.backWay.from >= 0 && b.backWay.lying < 0 && b.backSaid.length > 0 && !(w.things.list as Thing[]).some((t) => typeof t.data.owedBack === "number" && t.data.path === true)) b.backWay.lying = tick;
     }
     // The game gave a price back on this tick or the tick before (the table reads the game's word the step after).
     const gaveBack = tick - gaveBackOn <= 1;
@@ -223,6 +235,15 @@ const nightOf = (key: string, make: () => Books): Books => {
 describe("the books of a price not yet taken: the pile less what is still owed is the game's count on every tick", () => {
   const BUYS = { 4000: "boombox", 4128: "boombox", 4700: "camera", 5300: "extinguisher" };
   const which = (process.env.BOOKS ?? "night,before,paid,handed,part,hand").split(",");
+  // The PHYSICAL case reads a real hand: Sal's seated body and his giver, registered for the whole file when that
+  // case is asked (the nights are shared between the cases). No book reads a hand; the ways' ends follow his hand.
+  beforeAll(async () => {
+    if (!which.includes("hand")) return;
+    await readTheList();
+    const seated = await seatThree("rough");
+    const off = registerSalHandSteps(seated.men.Sal as never, config);
+    return () => off();
+  });
   const stacksOf = (item: string) => SHOP_ITEMS.find((x) => x.id === item)!.price / config.game.stackValue;
   const houseSpends = (b: Books) => b.spends.filter((x) => x.endsWith(" to house")).map((x) => x.split(" ").slice(1, 3).join(" "));
   for (const seed of (process.env.SEEDS ?? "1987,2,5").split(",").map(Number)) {
@@ -288,12 +309,18 @@ describe("the books of a price not yet taken: the pile less what is still owed i
       expect(b.rows.filter((r) => r !== row).map((r) => r.steps.map((x) => `${x.by} ${x.how} ${x.tick > b.left!.tick ? "after" : "before"}`).join(","))).toEqual([`${stacksOf("boombox")} take before`]);
       expect([b.handed.length, b.end.over]).toEqual([1, true]);
     });
-    // RED, KEPT RED (B9326): the stacks that come back are on a lit table with no hand's steps (the men's scene has
-    // no steps for the stamp kind "refund" yet). Asked apart so the books' cases above say only what they say.
+    // PHYSICAL (B9326), asked apart so the books' cases above say only what they say. RED where no hand has steps
+    // for the stamp kind "refund" or the table does not wait for his gesture.
+    // THE HAND IS THE REAL ONE: Sal's seated body and his scene's giver are registered for this case (as
+    // tests/men.refund does). Before, this file registered no giver at all, so this case could never be other than
+    // red whatever the men's scene did: a fault of this harness, mended here; the assertion is the one it was.
+    // A stack that waits in his hand with no stamp written is counted apart and must not be drawn (`waitsSeen`).
     it.runIf(which.includes("hand"))(`PHYSICAL (B9326), seed ${seed}: the stacks of a price given back come back with a hand's steps on every tick the lamp is on`, () => {
       for (const [name, b] of [["paid", paid()], ["part", part()]] as const) {
         expect(b.backWay.room, `${name}: a lamp was read`).toBe(true);
         expect(b.backWay.withHand + b.backWay.alone, `${name}: stack ticks on the way back`).toBeGreaterThan(0);
+        console.log(`OWEDBOOKS ${name} PHYSICAL: said ${b.backSaid.map((x) => x.tick).join(",")}; in his hand unwritten ${b.backWay.waits} stack ticks (drawn on ${b.backWay.waitsSeen}); stamp written ${b.backWay.written}; with a hand's steps ${b.backWay.withHand} (of them after his let go ${b.backWay.afterLetGo}); alone ${b.backWay.alone} (lit ${b.backWay.aloneLit}); all lying ${b.backWay.lying}; ticks ${b.backWay.from} to ${b.backWay.to}`);
+        expect.soft(b.backWay.waitsSeen, `${name}: stack ticks drawn while it waits in his hand with no stamp written`).toBe(0);
         expect.soft(b.backWay.aloneLit, `${name}: stack ticks on the way back with the lamp on and no hand's steps (ticks ${b.backWay.from} to ${b.backWay.to}; with steps ${b.backWay.withHand}, alone ${b.backWay.alone})`).toBe(0);
       }
     });
