@@ -876,3 +876,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 12:22 PM MT Dec 17. MEASURED, private: RK2 68f2fc8995b6 tsc 0, salownante 4 passed; awardride SEED=9 to the night's end (tick 144548, game over): exit 1, 2 assertions, both Vince's raise sent 120819 (roll.Vince.0 with no hand's move; stack.Vince.14 bone 347 mm). Owed 0, ghosts 0. Inherited or not: UNKNOWN, RJ and ABC controls queued.
 - Seed 1 contract reds (0 for 25) are on plain RJ too. Probe on RJ and RK, byte identical: Vince's ante since 24200 (pin 24196), Donnie's bet since 28016 (pin 28076), 25 frames each. No pin changed. Mails 2255 to 2257.
+
+### Dec 17, 12:38 PM MT — B10691 table read, B10697 (private; nothing MET; a real headset UNKNOWN)
+- MEASURED on RK2 68f2fc8995 + an uncommitted probe (removed): made world, Vince's raise of 6 (5 of his roll + 1 rail stack), arms NONE / SHAPE / HAND, exit 0, 5 s, 3 passed: his 6 -> 0, pot +6, change_out stamps 0, heldChange lists and closes nothing, others unchanged.
+- Seen, not asserted: registered, his raise is variant 2; in HAND the own mark stays on the 7 pieces (4-stack shapes not compared, UNKNOWN). Mail 2259; men_builder has the file.
+- B10697: RK-vs-ABC src/tests diff (54 files, 10 of src) sent to sal_scene_second. Old g1920 group stopped at 317 s (exit 143, log kept), requeued behind B10683.
