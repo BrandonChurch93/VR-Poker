@@ -352,9 +352,10 @@ export const realTablePort = (): TablePort => {
   // as the stacks lie NOW, and the hands unit measures its reach to it where it lies NOW.
   //
   // It is forgotten as soon as any of these is seen (each asking of the reach looks, once a tick, for both hands):
-  // the hand is not tracked, holds or has let go a thing; the hand's grip point is higher than when the shove
-  // was first seen (it goes back up); the hand is no longer at the stack by the table's own shove (pushWith's
-  // circle and heights); the other hand shoves it; it does not lie, or is another's; the fingers close a second
+  // the hand is not tracked, holds or has let go a thing; the hand's grip point is higher than it was when last
+  // looked at on this reach (it goes back up, B10525); the hand is no longer at the stack by the table's own shove
+  // (pushWith's circle and heights); the other hand shoves it, or the mark is at the place of both hands (B10525:
+  // which of them shoved it is not known); it does not lie, or is another's; the fingers close a second
   // time (the first closing took nothing); another world, or a tick before the last (a new night, a reset).
   interface Shoved extends LainAt { owner: string | null; gripY: number; closedAt: number; close: number | null }
   const lay = new Map<string, LainAt & { owner: string | null; tick: number }>();
@@ -387,10 +388,12 @@ export const realTablePort = (): TablePort => {
     for (const t of world.things.list) {
       if (!t || t.kind !== "stack") continue;
       const bx = t.data.byX, bz = t.data.byZ;
-      let by: HandSide | null = null;
+      // (B10525: the mark at the place of BOTH hands says which of them shoved it to neither: "both". No hand is
+      // chosen by the order they are read in; neither is given it, and a hand that had it loses it.)
+      let by: HandSide | "both" | null = null;
       if (typeof bx === "number" && typeof bz === "number") for (const hand of HAND_SIDES) {
         const was = world.things.handWas[hand];
-        if (was.holds === null && was.p[0] === bx && was.p[2] === bz) by = hand;
+        if (was.holds === null && was.p[0] === bx && was.p[2] === bz) by = by === null ? hand : "both";
       }
       const l = lay.get(t.id);
       for (const hand of HAND_SIDES) {
@@ -405,6 +408,9 @@ export const realTablePort = (): TablePort => {
         }
         if (m && m.closedAt !== e.closedAt && e.close === null) e.close = m.closedAt;
         if (!m || (by !== null && by !== hand) || !lies(t) || t.owner !== e.owner || g[1] > e.gripY || !handAt(g, t) || (e.close !== null && m.closedAt !== e.close)) shoved[hand].delete(t.id);
+        // (B10525: "compare to the last sampled grip height on that reach": any rise ends it, also one that stays
+        // under where the shove was first seen.)
+        else e.gripY = g[1];
       }
       if (by === null && lies(t) && t.asleep) {
         if (l) { l.x = t.p[0]; l.z = t.p[2]; l.q[0] = t.q[0]; l.q[1] = t.q[1]; l.q[2] = t.q[2]; l.q[3] = t.q[3]; l.owner = t.owner; l.tick = tick; }
