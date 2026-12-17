@@ -189,7 +189,25 @@ const askOf = (rec: Rec, kind: "call" | "pot") => {
       if (near && Math.abs(d1) > DEEP && Math.abs(d2) > DEEP && d1 * d2 < 0) through.push(`${key} +${tick - A.sent} to +${tick + 1 - A.sent}: ${(d1 * 1000).toFixed(1)} to ${(d2 * 1000).toFixed(1)} mm`);
     }
   }
+  // PATH (the ledger only): each pair named above, tick by tick while both are drawn on a move, as drawn.
+  const named = new Set<string>();
+  for (const k of inAnother.keys()) named.add(k);
+  for (const l of through) named.add(l.split(" +")[0]!);
+  for (const l of turned) named.add(l.split(":")[0]!);
+  const paths: string[] = [];
+  const mmOf = (v: V3): string => `(${v.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
+  for (const [tick, row] of poses) {
+    for (let i = 0; i < row.length; i++) for (let j = i + 1; j < row.length; j++) {
+      const A = row[i]!, B = row[j]!;
+      if (A.sent !== B.sent || A.man !== B.man) continue;
+      const key = `${A.man} sent ${A.sent} ${short(A.id)}/${short(B.id)}`;
+      if (!named.has(key)) continue;
+      const apart = flat(A.at, B.at), dy = A.at[1] - B.at[1];
+      paths.push(`${key} +${tick - A.sent}: ${A.part} ${mmOf(A.at)} | ${B.part} ${mmOf(B.at)}; flat ${(apart * 1000).toFixed(1)} mm, height ${(dy * 1000).toFixed(1)} mm${apart < WIDE && HIGH - Math.abs(dy) > DEEP ? `, IN ANOTHER ${((HIGH - Math.abs(dy)) * 1000).toFixed(1)} mm` : ""}`);
+    }
+  }
   return {
+    paths,
     moves: [...moves.values()],
     parts: [...new Set(poses.flatMap(([, row]) => row.map((p) => p.part)))].sort(),
     mates,
@@ -213,6 +231,7 @@ const say = (rec: Rec, kind: "call" | "pot", a: ReturnType<typeof askOf>): void 
     ...a.inAnother.map((l) => `RELEASE ${rec.which} ${kind} IN ANOTHER ${l}`),
     ...a.through.map((l) => `RELEASE ${rec.which} ${kind} THROUGH ${l}`),
     ...a.turned.map((l) => `RELEASE ${rec.which} ${kind} TURNED OVER ${l}`),
+    ...a.paths.map((l) => `RELEASE ${rec.which} ${kind} PATH ${l}`),
   ];
   if (process.env.RC_OUT) writeFileSync(`${process.env.RC_OUT}.${rec.which}.${kind}.txt`, lines.join("\n") + "\n");
   console.log(lines[0]);
