@@ -4,6 +4,7 @@ import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type FrameInfo, type Inputs, type Stage, type World } from "../src/core/world";
 import { restPose } from "../src/hands/poses";
 import { TABLE } from "../src/scenes/table/layout";
+import { oweOf } from "../src/scenes/table/owed";
 import {
   applyHouseCardHoverHit,
   applyHouseCardNav,
@@ -575,10 +576,21 @@ describe("Shop Pass 16: audio/event wiring & VR/keyboard edge-case regressions",
     const ctx = makeCtx();
     sys.init(liveWorld, ctx);
 
+    // Same as core/engine.one: the system reads the old tick and its results
+    // belong to the next world. Start at zero; do not skip the first step.
+    const stepShop = (presses: string[] = []) => {
+      sys.step(liveWorld, makeInputs(presses), liveWorld.tick, ctx);
+      liveWorld.tick++;
+      expect(sys.engine().tick).toBe(liveWorld.tick);
+    };
+
     // Tick 1: buy $10 lighter -> enqueues spend for game
-    sys.step(liveWorld, makeInputs(["shop.buy:lighter"]), 1, ctx);
+    stepShop(["shop.buy:lighter"]);
     expect(liveWorld.shop.spends).toEqual([{ stacks: 1, to: "house", what: "lighter" }]);
     expect(sys.engine().availableDollars).toBe(0);
+    expect(sys.engine().buying.queue[0]).toMatchObject({ uid: "bought.1", phase: "taking_payment", paid: false });
+    expect(liveWorld.shop.held).toEqual([]);
+    expect(liveWorld.shop.serve).toBeNull();
 
     // Tick 2: game confirms money_spent and wallet is now $0 -> settles cleanly without negative balance
     liveWorld.game.view = {
@@ -588,19 +600,54 @@ describe("Shop Pass 16: audio/event wiring & VR/keyboard edge-case regressions",
       player: { looseStacks: 0, rolls: 0 },
       seats: { You: { dollars: 0 } },
     } as unknown as World["game"]["view"];
-    liveWorld.game.happenings = [
-      { kind: "money_spent", to: "house", stacks: 1, what: "lighter" } as unknown as World["game"]["happenings"][number],
-    ];
-    sys.step(liveWorld, makeInputs(), 2, ctx);
+    const debit = { kind: "money_spent", tick: 2, hand: 1, to: "house", stacks: 1, dollars: 10, what: "lighter" } as const;
+    liveWorld.game.happenings = [debit];
+    stepShop();
     liveWorld.game.happenings = [];
-    expect(sys.engine().buying.queue[0]?.paid).toBe(true);
-    expect(sys.engine().buying.queue[0]?.phase).toBe("reaching_under");
-    expect(sys.engine().availableDollars).toBe(0);
+    // B10200: the game has debited the stack but the table reports it only on
+    // the next tick. No reach on that gap, nor with the price still on the felt.
+    const held = [{ uid: "bought.1", item: "lighter", stacks: 1 }];
+    const expectCollecting = () => {
+      expect(sys.engine().buying.queue[0]).toMatchObject({ paid: true, priceDueSince: 2, phase: "taking_payment" });
+      expect(liveWorld.shop.serve).toBeNull();
+      expect(liveWorld.shop).toHaveProperty("priceDue", "bought.1");
+      expect(liveWorld.shop.held).toEqual(held);
+      expect(liveWorld.shop.bought).toEqual([]);
+      expect(liveWorld.shop.spends).toEqual([]);
+      expect(sys.engine().availableDollars).toBe(0);
+    };
+    expectCollecting();
+    expect(oweOf(liveWorld.things, debit, 3)).toMatchObject({ hand: "Sal", kind: "purchase", stacks: 1 });
+    stepShop();
+    expectCollecting();
 
-    for (let t = 3; t < 3 + serveTicks; t++) {
-      sys.step(liveWorld, makeInputs(), t, ctx);
+    // The first free tick after collection must start the actual reach. Keep
+    // tracking the paid order until delivery, not just until it leaves the queue.
+    liveWorld.things.owed = [];
+    const reach = 4;
+    const slide = reach + secondsToTicks(REACH_UNDER_SECONDS, config);
+    const delivery = slide + secondsToTicks(SLIDE_ACROSS_SECONDS, config);
+    for (let t = reach; t <= delivery + 1; t++) {
+      stepShop();
+      expect(liveWorld.tick).toBe(t);
+      expect(liveWorld.shop).not.toHaveProperty("priceDue");
+      expect(liveWorld.shop.spends, `no second charge at ${t}`).toEqual([]);
+      expect(sys.engine().availableDollars).toBe(0);
+      expect(sys.engine().wallet.potDollars).toBe(100);
+      expect(liveWorld.shop.card.dollars).toBe(0);
+      if (t < delivery) {
+        const phase = t < slide ? "reaching_under" : "sliding";
+        expect(liveWorld.shop.serve).toEqual({ uid: "bought.1", item: "lighter", phase, since: t < slide ? reach : slide });
+        expect(liveWorld.shop.held).toEqual(held);
+        expect(liveWorld.shop.bought).toEqual([]);
+      } else {
+        expect(liveWorld.shop.serve).toBeNull();
+        expect(liveWorld.shop.held).toEqual([]);
+        expect(sys.engine().buying.queue).toEqual([]);
+        expect(liveWorld.shop.bought).toEqual([{ uid: "bought.1", item: "lighter", tick: delivery }]);
+      }
     }
-    expect(liveWorld.shop.bought.some((b) => b.item === "lighter")).toBe(true);
-    expect(sys.engine().availableDollars).toBe(0);
+    expect(sys.engine().sounds.filter((e) => e.id === "shop.under" || e.id === "shop.slide")
+      .map((e) => [e.id, e.tick])).toEqual([["shop.under", reach], ["shop.slide", slide]]);
   });
 });

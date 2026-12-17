@@ -15,12 +15,13 @@
 // THE NIGHT OF ROW B is the one sent to the lead tick by tick (B1365, 7a): seed 1, live, a still player; five things
 // for $190 pressed at ticks 200 to 204, the lighter ($10, his last stack) pressed at 1,598, its price taken at 1,600,
 // the leave pressed 60 ticks later, in the reach.
+import { Quaternion, Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { stillInputs, type HandInput, type InputSource, type World } from "../src/core/world";
-import { standingOrders } from "../src/shop/cap";
+import { SHOP_CAP_VIEW_DEGREES, standingOrders } from "../src/shop/cap";
 import { palmPointLocal } from "../src/hands/skeleton";
 import type { ShopEngine } from "../src/shop/engine";
 import type { GameEvent } from "../src/game/events";
@@ -299,12 +300,13 @@ describe("what the shop holds is given back by the game itself at the night's en
   // at the reach (src/shop/cap.ts: the order is then paid for and waits, up to 30 s, longer than the 20 s the keys
   // are on offer). Five orders make eight things ($160); the head sees all eight; a camera ($40, his last four
   // stacks) is pressed at 1,599 and, the five handed over, stands unpaid with no room. The head then turns, 8 degrees
-  // a tick, to the first turn at which the oldest order may go: the price is asked on that tick and counted on the
+  // a tick, to the first turn at which an order may go: the price is asked on that tick and counted on the
   // next. With the price asked the head turns back to the table, and it sees all eight again long before his hand
   // has taken the price (B9264): at the reach there is no room, and the order waits, paid for.
   it("the keys kept with a price still held, the shop and the game together: the room full, the ninth thing paid for with his last four stacks while the head is turned away, the head back before the reach; at the keys kept the game gives the 40 back, night_ended says 40 with 40 given back, the card and the game read 40, and the thing is never handed over", () => {
     /** The head's turn on the tick the price was asked, and the tick it was seen asked. */
     const turn = { out: 0, asked: -1 };
+    const sight: { yaw: number; nearest: Record<string, number>; free: string[] }[] = [];
     const waited: string[] = [];
     const head: HeadWants = ({ w, shop, yaw }) => {
       const sixth = shop.buying.queue.find((o) => o.uid === "bought.6");
@@ -313,6 +315,23 @@ describe("what the shop holds is given back by the game itself at the night's en
       if (sixth.phase === "taking_payment" || sixth.paid) {
         turn.asked = w.tick;
         turn.out = yaw;
+        // Independently measure the nearest member of each order in the
+        // arrangement at the request. All of a multi-part order must be hidden.
+        const things = w.things.list.filter((t) => t.where !== "away" && typeof t.data.bought === "string");
+        expect(things).toHaveLength(8);
+        for (let deg = 0; deg >= yaw; deg -= HEAD_DEGREES_A_TICK) {
+          const head = headAt(deg);
+          const front = new Vector3(0, 0, -1).applyQuaternion(new Quaternion(...head.q));
+          const nearest: Record<string, number> = {};
+          for (const thing of things) {
+            const uid = String(thing.data.bought);
+            const delta = new Vector3(...thing.p).sub(new Vector3(...head.p));
+            const angle = front.angleTo(delta) * 180 / Math.PI;
+            nearest[uid] = Math.min(nearest[uid] ?? Infinity, angle);
+          }
+          const free = standingOrders(things, head).filter((o) => o.mayGo).map((o) => o.uid);
+          sight.push({ yaw: deg, nearest, free });
+        }
         return 0;
       }
       if (waited.length === 0 || waited[waited.length - 1] !== sixth.phase) waited.push(sixth.phase);
@@ -348,7 +367,17 @@ describe("what the shop holds is given back by the game itself at the night's en
     expect(tickOf(k.seen, / night_ended /)).toBeGreaterThan(kept);
     // the head: still until the five are handed over, then out in steps of 8 to the first turn at which an order may
     // go, the price asked on that tick, and back to the table in steps of 8
-    expect(turn.out).toBe(-48);
+    // B10200: the original camera is still 69.39 degrees from the gaze at
+    // -32 and reaches 72.82 at -40. Nothing else is out of sight there.
+    expect(sight.map((sample) => sample.yaw)).toEqual([0, -8, -16, -24, -32, -40]);
+    for (const sample of sight) {
+      expect(Object.keys(sample.nearest)).toHaveLength(5);
+      const hidden = Object.keys(sample.nearest).filter((id) => sample.nearest[id] > SHOP_CAP_VIEW_DEGREES);
+      expect(sample.free).toEqual(hidden);
+      if (sample.yaw === turn.out) expect(hidden).toEqual(["bought.4"]);
+      else expect(hidden).toEqual([]);
+    }
+    expect(turn.out).toBe(-40);
     expect(turn.asked).toBe(paid - 1);
     const steps = Math.abs(turn.out) / HEAD_DEGREES_A_TICK;
     const first = paid - steps;
