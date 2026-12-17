@@ -16,7 +16,7 @@ import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import { createRandom } from "../src/core/random";
-import { stillInputs, type HandInput, type Thing, type World } from "../src/core/world";
+import { emptyWorld, stillInputs, type HandInput, type Thing, type World } from "../src/core/world";
 import { freshDeck } from "../src/game/cards";
 import type { Card } from "../src/game/events";
 import type { PlayerInput } from "../src/game/game";
@@ -30,10 +30,10 @@ import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { LINE, TABLE } from "../src/scenes/table/layout";
 import { isPastLineOf, moneyOf, potOf, worthOf } from "../src/scenes/table/money";
-import { HAND } from "../src/scenes/table/queries";
+import { HAND, freePlaceNear } from "../src/scenes/table/queries";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { yawOf } from "../src/scenes/table/kinds";
-import { footprintHolds, halfOf, radiusOf, stacksMeet } from "../src/scenes/table/things";
+import { footprintHolds, halfOf, pileAt, radiusOf, stacksMeet } from "../src/scenes/table/things";
 import { readTheList } from "../src/sound/testing/listread";
 
 vi.setConfig({ testTimeout: 600_000 });
@@ -1147,7 +1147,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const realFree = tablePort.freePlace!.bind(tablePort);
     // (the hand's own askings of the table's free place, as it makes them: where and what the table answers)
     const asks: string[] = [];
-    const spy = vi.spyOn(tablePort, "freePlace").mockImplementation((w, id, at) => { const r = realFree(w, id, at); const text = `${short(id)} at (${(at[0] * 1000).toFixed(1)}, ${(at[1] * 1000).toFixed(1)}): ${r ? `(${(r[0] * 1000).toFixed(1)}, ${(r[1] * 1000).toFixed(1)})` : "none"}`; if (asks[asks.length - 1] !== text) asks.push(text); return r; });
+    const spy = vi.spyOn(tablePort, "freePlace").mockImplementation((w, id, at) => { const r = realFree(w, id, at); const me = thingOf(w as World, id); const under = r && me ? TABLE.feltY + pileAt((w as World).things.list as Thing[], me, r[0], r[1]) : NaN; const text = `${short(id)} at (${(at[0] * 1000).toFixed(1)}, ${(at[1] * 1000).toFixed(1)}): ${r ? `(${(r[0] * 1000).toFixed(1)}, ${(r[1] * 1000).toFixed(1)})` : "none"}${r && me ? ` [owner ${String(me.owner)}, underside there ${(under * 1000).toFixed(1)}; lying stacks whose outline it meets there with their top over that: ${((w as World).things.list as Thing[]).filter((g) => g && g !== me && g.kind === "stack" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && g.p[1] + halfOf(g) > under + 0.0005 && stacksMeet(r[0], r[1], yawOf(me.q), g.p[0], g.p[2], yawOf(g.q))).map((g) => `${short(g.id)} ${(g.p[1] * 1000).toFixed(1)}`).join(", ") || "none"}]` : ""}`; if (asks[asks.length - 1] !== text) asks.push(text); return r; });
     const rec = await once(name, () => play(null, { ...(seed === 7 ? {} : { seed }), on: 640, pile: row.lies, drive: (T, w, mouse) => {
       tr.step(T, w, mouse);
       ptr.step(mouse, T);
@@ -1222,6 +1222,274 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     expect(rec.inside.size, "no lying stacks inside one another").toBe(0);
     const end = rec.counts[rec.counts.length - 1]!;
     expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
+  });
+
+  /**
+   * THE PAIRED CONTROL (the lead's B10290, 8:16 AM, and B10298, 8:29 AM, Dec 17, 2026: "held stack's true
+   * requested release origin, not pointer, must be used for the exact free answer. Add an independent paired
+   * control tracing actual tablePort asks and comparing with the unmodified query incl overlap & layer; preserve
+   * pointer numbers as separate diagnostics"; "with real controller release and mouse unclamped"). Cases of their
+   * own: V, W and the seeds' cases above are as they were and keep their bar by the pointer's place.
+   * Every asking of the table's free place the hand itself makes is kept as it is made (the port's call, passed
+   * on unchanged) and asked again of the table's own call (queries.ts, freePlaceNear) on the same tick for the
+   * same stack and place: the two are one answer. For each answer: the underside the stack would have there
+   * (the table's pile rule, pileAt) and every lying stack whose outline it would meet there (stacksMeet) with
+   * its top over that underside (overlap and layer): such an answer would lay it inside a stack.
+   * For each let-go: the hand's last asking for the stack it has; where the stack came to rest; whether it rests
+   * inside a lying stack (never); and, where the table's answer was sound, that it rests there to 1 mm.
+   * The pointer's numbers (the old comparison) are printed and held to nothing here.
+   */
+  type Ask = { T: number; id: string; at: [number, number]; gave: [number, number] | null; stock: [number, number] | null; under: number; meets: string[] };
+  /** The lying stacks a stack `me` with its underside at `under` and its middle at (x, z) would be inside: outline met, top over the underside by more than 0.5 mm. */
+  const insideAt = (w: World, me: Thing, x: number, z: number, under: number): string[] => (w.things.list as Thing[])
+    .filter((g) => g && g.id !== me.id && g.kind === "stack" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && g.p[1] + halfOf(g) > under + 0.0005 && stacksMeet(x, z, yawOf(me.q), g.p[0], g.p[2], yawOf(g.q)))
+    .map((g) => `${short(g.id)} (top ${((g.p[1] + halfOf(g)) * 1000).toFixed(1)}, ${(Math.hypot(g.p[0] - x, g.p[2] - z) * 1000).toFixed(1)} mm off)`);
+  /** The lying stacks that lie ON the lying stack `u` (by the world as it is): underside within 0.5 mm of its top, the two outlines meeting as they are turned (stacksMeet). */
+  const lyingOn = (w: World, u: Thing): string[] => (w.things.list as Thing[])
+    .filter((g) => g && g.id !== u.id && g.kind === "stack" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && Math.abs(g.p[1] - halfOf(g) - (u.p[1] + halfOf(u))) <= 0.0005 && stacksMeet(g.p[0], g.p[2], yawOf(g.q), u.p[0], u.p[2], yawOf(u.q)))
+    .map((g) => `${short(g.id)} (its middle ${(Math.hypot(g.p[0] - u.p[0], g.p[2] - u.p[2]) * 1000).toFixed(1)} mm off, the lower's outline holds it ${footprintHolds(u, g.p[0], g.p[2])})`);
+  /** Pairs of lying stacks of the heap within 0.2 m of `at` that are level with one another (nearer in height than a stack's thickness less 0.5 mm) and whose outlines meet as they are turned. */
+  const levelPairs = (w: World, at: V3): string[] => {
+    const all = (w.things.list as Thing[]).filter((g) => g && g.kind === "stack" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && flat(at3(g.p), at) < 0.2);
+    const out: string[] = [];
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+      const a = all[i]!, b = all[j]!;
+      if (Math.abs(a.p[1] - b.p[1]) < halfOf(a) + halfOf(b) - 0.0005 && stacksMeet(a.p[0], a.p[2], yawOf(a.q), b.p[0], b.p[2], yawOf(b.q))) out.push(`${short(a.id)}/${short(b.id)} (${(a.p[1] * 1000).toFixed(1)}/${(b.p[1] * 1000).toFixed(1)}, ${(Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) * 1000).toFixed(1)} mm apart)`);
+    }
+    return out;
+  };
+  const deg = (q: readonly number[]): string => (yawOf(q as never) * 180 / Math.PI).toFixed(1);
+  const askTrace = () => {
+    const asks: Ask[] = [];
+    const realFree = tablePort.freePlace!.bind(tablePort);
+    const spy = vi.spyOn(tablePort, "freePlace").mockImplementation((w, id, at) => {
+      const gave = realFree(w, id, at);
+      const W = w as World;
+      const me = thingOf(W, id);
+      const stock = freePlaceNear(W.things, id, [at[0], at[1]]);
+      const under = gave && me ? TABLE.feltY + pileAt(W.things.list as Thing[], me, gave[0], gave[1]) : NaN;
+      asks.push({ T: W.tick, id, at: [at[0], at[1]], gave, stock, under, meets: gave && me ? insideAt(W, me, gave[0], gave[1], under) : [] });
+      return gave;
+    });
+    return { asks, end: () => spy.mockRestore() };
+  };
+  const p2 = (p: readonly number[] | null): string => (p ? `(${(p[0]! * 1000).toFixed(1)}, ${(p[1]! * 1000).toFixed(1)})` : "none");
+  const same2 = (a: readonly number[] | null, b: readonly number[] | null): boolean => (a === null || b === null ? a === b : a[0] === b[0] && a[1] === b[1]);
+  type Go = { id: string; side: string; took: number; from: V3; up: number; origin: V3 | null; pointer: [number, number] | null; byPointer: [number, number] | null; byOrigin: [number, number] | null; rest: V3 | null; restAt: number; restIn: string[]; over: string[]; was: string; turned: string };
+  const pairedText = (name: string, P: number, gos: Go[], asks: Ask[]): { last: (Ask | null)[] } => {
+    const last = gos.map((g) => asks.filter((a) => a.id === g.id && a.T >= g.took && a.T <= g.restAt).pop() ?? null);
+    const differ = asks.filter((a) => !same2(a.gave, a.stock));
+    console.log(`EARLYPICK ${name} PAIRED: the hand asked the table's free place ${asks.length} times; the port's answer differs from the table's own call for the same asking at ${differ.length}${differ.length ? ": " + differ.slice(0, 4).map((a) => `+${a.T - P} ${short(a.id)} at ${p2(a.at)}: ${p2(a.gave)} against ${p2(a.stock)}`).join("; ") : ""}`);
+    for (const [i, g] of gos.entries()) {
+      const a = last[i]!;
+      const d = (q: readonly number[] | null): string => (q && g.rest ? (Math.hypot(q[0]! - g.rest[0], q[1]! - g.rest[2]) * 1000).toFixed(1) + " mm" : "none");
+      console.log(`EARLYPICK ${name} PAIRED LET-GO ${i + 1}: ${g.side} took ${short(g.id)} from ${mm(g.from)} +${g.took - P} (the tick before: ${g.was}; lying on it: ${g.over.length ? g.over.join(", ") : "nothing"}), let go +${g.up - P} with the stack at ${g.origin ? mm(g.origin) : "?"}; `
+        + (a ? `THE HAND'S LAST ASKING +${a.T - P} at ${p2(a.at)} (${g.origin ? (Math.hypot(a.at[0] - g.origin[0], a.at[1] - g.origin[2]) * 1000).toFixed(1) : "?"} mm from the stack): the table answers ${p2(a.gave)}, underside there ${(a.under * 1000).toFixed(1)}, lying stacks it would be inside there: ${a.meets.length ? a.meets.join(", ") : "none"}; ` : "THE HAND MADE NO ASKING for it; ")
+        + `AT REST ${g.rest ? mm(g.rest) : "not"} +${g.restAt - P} turned ${g.turned} deg, underside ${g.rest ? ((g.rest[1] - 0.003) * 1000).toFixed(1) : "?"}, inside: ${g.restIn.length ? g.restIn.join(", ") : "none"}; from the hand's answer ${d(a?.gave ?? null)}; `
+        + `the table's own call asked at the stack's own place on the let-go ${p2(g.byOrigin)}, the rest from it ${d(g.byOrigin)}; `
+        + `POINTER (printed only): on ${p2(g.pointer)}, the table's call asked there ${p2(g.byPointer)}, the rest from it ${d(g.byPointer)}`);
+    }
+    return { last };
+  };
+  for (const [name, ways, seed, stockInside] of [
+    ["YV", ["slow", "once", "stay"], 7, null],
+    // (the control of the table's call as it is. MEASURED before this, W: on the second let-go the hand asked 98 mm
+    // from the stack and the table's answer was half over his pile, level with its two top stacks. The third's
+    // answer follows where the second came to rest, so it is printed and held to nothing: MEASURED sound (underside
+    // 800.0, in nothing) on the first run of these cases with the second at rest on top.)
+    ["YW", ["slow", "stay", "stay"], 7, [false, true]],
+    ["YV6", ["slow", "once", "stay"], 6, null],
+    ["YW6", ["slow", "stay", "stay"], 6, [false, true]],
+    ["YV8", ["slow", "once", "stay"], 8, null],
+    ["YW8", ["slow", "stay", "stay"], 8, [false, true]],
+  ] as [string, ("slow" | "once" | "stay")[], number, boolean[] | null][]) it(`${name}. PAIRED CONTROL, THE MOUSE (B10290), the night of seed ${seed}, three stacks ${ways.join(", ")}: every asking the hand makes of the table's free place is the table's own answer; no stack comes to rest inside a lying stack; where the table's answer is sound it rests there to 1 mm`, async () => {
+    const one = await first(seed);
+    const P = one.pushed;
+    const award = awardOf(one);
+    const { row } = targetOf(one, award);
+    const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
+    const B = clearOf(one, row.lies[1], false);
+    const ptr = pointer();
+    const st = { phase: 0, at: all + 3, id: "", side: "left" as "left" | "right", aim: [0, 0, 0] as V3, over: new Map<string, string[]>(), was: new Map<string, string>(), pairs: [] as string[] };
+    const gos: Go[] = [];
+    const tr = askTrace();
+    let rec: Rec;
+    try {
+      rec = await once(name, () => play(null, { ...(seed === 7 ? {} : { seed }), on: 640, pile: row.lies, drive: (T, w, mouse) => {
+        ptr.step(mouse, T);
+        const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
+        const id = w.hands.left.holds ?? w.hands.right.holds ?? "";
+        const g = gos[gos.length - 1];
+        if (st.phase === 0) {
+          if (T === st.at) { const top = topOf(w, row.lies); if (!top) throw Error("no stack of his on the pile"); st.aim = at3(top.p); ptr.go(mouse, T, st.aim, 0.2); st.phase = 1; }
+        } else if (st.phase === 1) {
+          if (ptr.done(T) && T >= st.at + Math.round(0.2 * hz) + 8) { mouse.push(T, { type: "down" }); st.phase = 2; }
+        } else if (st.phase === 2) {
+          // (before the hold: what lies on each lying stack of his near the pile, as the world has it on this tick)
+          if (!holds) { st.over.clear(); st.was.clear(); for (const u of w.things.list as Thing[]) if (u && u.kind === "stack" && u.where === "table" && u.heldBy === null && flat(at3(u.p), row.lies) < 0.15) { st.over.set(u.id, lyingOn(w, u)); st.was.set(u.id, `turned ${deg(u.q)} deg, inside as it lay: ${insideAt(w, u, u.p[0], u.p[2], u.p[1] - halfOf(u)).join(", ") || "none"}`); } if (gos.length === 0) st.pairs = levelPairs(w, row.lies); }
+          if (holds && id.startsWith("stack.")) {
+            const x = thingOf(w, id)!;
+            st.id = id; st.side = holds; st.at = T; st.phase = 3;
+            gos.push({ id, side: holds, took: T, from: at3(x.p), up: -1, origin: null, pointer: null, byPointer: null, byOrigin: null, rest: null, restAt: -1, restIn: [], over: st.over.get(id) ?? [], was: st.was.get(id) ?? "?", turned: "?" });
+          }
+        } else if (st.phase === 3 && g) {
+          const way = ways[gos.length - 1];
+          if (way === "slow" && T === st.at + 30) { st.aim = B; ptr.go(mouse, T, B, 0.5); }
+          if (way === "once" && T === st.at + 2) { const sc = mouse.screenOf(B); if (!sc) throw Error("the place is not on his screen"); st.aim = B; mouse.push(T, { type: "move", x: sc[0], y: sc[1] }); }
+          if (T === st.at + 30 + Math.round(0.5 * hz) + 30) {
+            const x = thingOf(w, st.id)!;
+            mouse.push(T, { type: "up" });
+            g.up = T; g.origin = at3(x.p); g.pointer = [st.aim[0], st.aim[2]];
+            g.byPointer = freePlaceNear(w.things, st.id, [st.aim[0], st.aim[2]]);
+            g.byOrigin = freePlaceNear(w.things, st.id, [x.p[0], x.p[2]]);
+            st.at = T; st.phase = 4;
+          }
+        } else if (st.phase === 4 && g) {
+          const x = thingOf(w, st.id);
+          if (x && !holds && T > st.at + 5 && x.where === "table" && x.heldBy === null && (x.data as Record<string, unknown>).path !== true && x.asleep === true) {
+            g.rest = at3(x.p); g.restAt = T; g.restIn = insideAt(w, x, x.p[0], x.p[2], x.p[1] - halfOf(x)); g.turned = deg(x.q);
+            st.at = T + 6; st.phase = gos.length < 3 ? 0 : 9;
+          }
+        }
+      } }));
+    } finally { tr.end(); }
+    const { last } = pairedText(name, P, gos, tr.asks);
+    console.log(`EARLYPICK ${name} PAIRED BEFORE ANY HAND: lying stacks of the heap level with one another whose outlines meet: ${st.pairs.length}${st.pairs.length ? " (" + st.pairs.slice(0, 8).join(", ") + ")" : ""}`);
+    console.log(`EARLYPICK ${name} PAIRED END: held inside a lying stack ${rec.heldIn.size}; pairs of lying stacks inside one another ${rec.inside.size}; ${rec.counts[rec.counts.length - 1]}`);
+    expect(rec.pushed, "the same night").toBe(P);
+    expect([gos.length, st.phase], "three stacks were taken and the third lies at rest").toEqual([3, 9]);
+    expect(tr.asks.length, "the hand asked the table's free place").toBeGreaterThan(0);
+    expect(tr.asks.filter((a) => !same2(a.gave, a.stock)).length, "THE PORT'S ANSWER IS NOT THE TABLE'S OWN CALL'S").toBe(0);
+    expect(last.map((a) => a !== null), "the hand asked for each stack it let go").toEqual([true, true, true]);
+    if (stockInside) expect(last.slice(0, stockInside.length).map((a) => a!.meets.length > 0), "the table's own answer as the hand asked it: would it lay the stack inside a lying stack (the control of the table's call as it is)").toEqual(stockInside);
+    expect(gos.map((g) => g.restIn), "AT REST INSIDE A LYING STACK").toEqual([[], [], []]);
+    expect(gos.map((g) => g.over), "A STACK TAKEN OUT FROM UNDER ONE THAT LAY ON IT").toEqual([[], [], []]);
+    for (const [i, g] of gos.entries()) if (last[i]!.meets.length === 0) expect(Math.hypot(last[i]!.gave![0] - g.rest![0], last[i]!.gave![1] - g.rest![2]) * 1000, `let-go ${i + 1}: THE TABLE'S ANSWER TO THE HAND'S OWN ASKING IS SOUND, AND IT RESTS THERE TO 1 mm (mm)`).toBeLessThanOrEqual(1);
+    expect([...rec.heldIn.keys()], "HELD INSIDE A LYING STACK").toEqual([]);
+    expect(rec.inside.size, "no lying stacks inside one another").toBe(0);
+    const end = rec.counts[rec.counts.length - 1]!;
+    expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
+  });
+
+  /**
+   * THE SAME BY A CONTROLLER (B10298: "real controller release"; "Trace picking a buried stack as a separate
+   * issue, whether it affects controller too"). The scripted way, given as controllers, fingers only: his hand
+   * takes the top stack of his pile once the award is drawn arrived, puts it down `off` mm from where it lay,
+   * toward him (0: back where it was taken), rests, and then closes again at the stack that was under it.
+   * Fingers name no place: the hand's askings of the port are counted and printed, none is asked for. The stack
+   * is not to come to rest inside a lying stack, and the second pinch is not to take a stack out from under one.
+   */
+  for (const [name, off] of [["YC0", 0], ["YC36", 36]] as [string, number][]) it(`${name}. PAIRED CONTROL, A CONTROLLER (B10298): his left hand takes the top stack of his pile, puts it down ${off} mm toward him from where it lay, then closes at the stack that was under it: nothing at rest inside a lying stack, no stack taken from under another`, async () => {
+    const one = await first();
+    const P = one.pushed;
+    const award = awardOf(one);
+    const { row } = targetOf(one, award);
+    const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
+    const hand = "left" as const;
+    const st = { phase: 0, id: "", under: "", from: [0, 0, 0] as V3, put: [0, 0] as [number, number], origin: null as V3 | null, byOrigin: null as [number, number] | null, took: -1, up: -1, rest: null as V3 | null, restAt: -1, restIn: [] as string[], at: 0, second: "", secondAt: -1, over: [] as string[], was: "", turned: "", pairs: [] as string[], pinch: "" };
+    const tr = askTrace();
+    let rec: Rec;
+    try {
+      rec = await once(name, () => play(null, { on: 700, pile: row.lies, source: "controller", script: (T, w, path) => {
+        const holds = w.hands[hand].holds ?? "";
+        if (st.phase === 0 && T === all + 3) {
+          const pile = (w.things.list as Thing[]).filter((g) => g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && (g.data as Record<string, unknown>).path !== true && flat(at3(g.p), row.lies) < 0.02).sort((a, b) => b.p[1] - a.p[1]);
+          const top = pile[0]!;
+          st.id = top.id; st.under = pile[1]?.id ?? ""; st.from = at3(top.p);
+          st.was = `turned ${deg(top.q)} deg, inside as it lay: ${insideAt(w, top, top.p[0], top.p[2], top.p[1] - halfOf(top)).join(", ") || "none"}`; st.pairs = levelPairs(w, row.lies);
+          const far = Math.hypot(top.p[0], top.p[2]);
+          st.put = [top.p[0] * (1 + off / 1000 / far), top.p[2] * (1 + off / 1000 / far)];
+          path.add([{ do: "take", hand, thing: top.id }, { do: "put", hand, at: st.put }, { do: "rest", hand }]);
+          st.phase = 1;
+        } else if (st.phase === 1) {
+          if (holds) { st.took = T; st.phase = 2; if (holds !== st.id) st.id = holds; }
+        } else if (st.phase === 2) {
+          const x = thingOf(w, st.id)!;
+          if (holds) { st.origin = at3(x.p); st.byOrigin = freePlaceNear(w.things, st.id, [x.p[0], x.p[2]]); }
+          else { st.up = T; st.phase = 3; }
+        } else if (st.phase === 3) {
+          const x = thingOf(w, st.id);
+          if (x && T > st.up + 5 && x.where === "table" && x.heldBy === null && (x.data as Record<string, unknown>).path !== true && x.asleep === true) {
+            st.rest = at3(x.p); st.restAt = T; st.restIn = insideAt(w, x, x.p[0], x.p[2], x.p[1] - halfOf(x)); st.turned = deg(x.q);
+            st.at = T + 60; st.phase = 4;
+          }
+        } else if (st.phase === 4 && T === st.at) {
+          const u = thingOf(w, st.under);
+          if (u) {
+            // (what lies on the stack the second pinch closes at, kept to the tick before the hold)
+            st.over = lyingOn(w, u);
+            path.add([{ do: "take", hand, thing: u.id }, { do: "rest", hand }]);
+            st.phase = 5;
+          } else st.phase = 9;
+        } else if (st.phase === 5) {
+          const u = thingOf(w, st.under);
+          if (holds) { st.second = holds; st.secondAt = T; st.phase = 9; }
+          else if (u && u.where === "table" && u.heldBy === null) { st.over = lyingOn(w, u); const h = w.hands[hand]; const grip = add(at3(h.wrist.p), rot(h.wrist.q, HAND.gripOffset as never)); st.pinch = `the hand's grip point ${mm(grip as V3)}, ${(Math.hypot(grip[0] - u.p[0], grip[2] - u.p[2]) * 1000).toFixed(1)} mm from its middle across the felt, ${((grip[1] - u.p[1] - halfOf(u)) * 1000).toFixed(1)} mm over its top; the stack at ${mm(at3(u.p))}`; }
+        }
+      } }));
+    } finally { tr.end(); }
+    const d = (q: readonly number[] | null): string => (q && st.rest ? (Math.hypot(q[0]! - st.rest[0], q[1]! - st.rest[2]) * 1000).toFixed(1) + " mm" : "none");
+    console.log(`EARLYPICK ${name} PAIRED: controllers, his ${hand} takes ${short(st.id)} from ${mm(st.from)} +${st.took - P} (before: ${st.was}; under it ${short(st.under)}), is to put it at ${p2(st.put)}; let go +${st.up - P} with the stack at ${st.origin ? mm(st.origin) : "?"}; the hand's askings of the table's free place: ${tr.asks.length}${tr.asks.length ? " (" + tr.asks.slice(-3).map((a) => `+${a.T - P} ${short(a.id)} at ${p2(a.at)}: ${p2(a.gave)}, inside there: ${a.meets.join(", ") || "none"}`).join("; ") + ")" : ""}; the table's own call asked at the stack's own place on the let-go ${p2(st.byOrigin)}; AT REST ${st.rest ? mm(st.rest) : "not"} +${st.restAt - P} turned ${st.turned} deg, inside: ${st.restIn.length ? st.restIn.join(", ") : "none"}; the rest from the table's call ${d(st.byOrigin)}, from the place put ${d(st.put)}`);
+    console.log(`EARLYPICK ${name} PAIRED BEFORE ANY HAND: lying stacks of the heap level with one another whose outlines meet: ${st.pairs.length}${st.pairs.length ? " (" + st.pairs.slice(0, 8).join(", ") + ")" : ""}`);
+    console.log(`EARLYPICK ${name} PAIRED SECOND PINCH: closes at ${short(st.under)}; the tick before the hold: ${st.pinch}; lying on it then: ${st.over.length ? st.over.join(", ") : "nothing"}; it took ${st.second ? short(st.second) : "nothing"} +${st.secondAt - P}${st.second && st.second === st.under && st.over.length ? " (FROM UNDER WHAT LAY ON IT)" : ""}`);
+    console.log(`EARLYPICK ${name} PAIRED END: held inside a lying stack ${rec.heldIn.size}${rec.heldIn.size ? " (" + [...rec.heldIn].slice(0, 4).map(([k, e]) => `${k} +${e.first - P}..+${e.last - P}`).join(", ") + ")" : ""}; pairs of lying stacks inside one another ${rec.inside.size}; ${rec.counts[rec.counts.length - 1]}`);
+    expect(rec.pushed, "the same night").toBe(P);
+    expect(st.rest !== null, "the stack he put down lies at rest").toBe(true);
+    expect(tr.asks.filter((a) => !same2(a.gave, a.stock)).length, "THE PORT'S ANSWER IS NOT THE TABLE'S OWN CALL'S").toBe(0);
+    expect(st.restIn, "AT REST INSIDE A LYING STACK").toEqual([]);
+    expect([...rec.heldIn.keys()], "HELD INSIDE A LYING STACK").toEqual([]);
+    expect(st.second !== "" && st.second === st.under && st.over.length > 0, "A STACK TAKEN OUT FROM UNDER ONE THAT LAY ON IT").toBe(false);
+    expect(rec.inside.size, "no lying stacks inside one another").toBe(0);
+    const end = rec.counts[rec.counts.length - 1]!;
+    expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
+  });
+
+  /**
+   * THE COVERED STACK BY A HAND THAT IS NOT THE MOUSE'S (B10298: "Trace picking a buried stack as a separate
+   * issue, whether it affects controller too"; B10320, 8:49 AM: "use the real stack's yaw and actual overlap
+   * instead of an invented disc radius, plus 17/31.5/67 mm controls"). The two top stacks of his pile are taken
+   * as the night has them once the award is drawn arrived (place, turn, owner, data: copies), into a world with
+   * nothing else. The upper is set with its underside on the lower's top and its middle `off` mm from the
+   * lower's along the lower's own long side or its short side, turned as the night has it. A pinch comes down
+   * over the lower's middle, 0.5 mm over the upper's top, the wrist above. The port's reach (tablePort.near,
+   * what fingers and controllers take by) is asked what it offers first. Read against the table's own rules:
+   * the lower's outline holds the upper's middle (the pile rule, footprintHolds: there the table lays it ON the
+   * lower), the outlines meet as they are turned (stacksMeet), the upper's outline is over the pinch.
+   */
+  const realPile: { low: Thing | null; top: Thing | null } = { low: null, top: null };
+  it("Z. THE PORT'S REACH FROM ABOVE A STACK OF HIS WITH ANOTHER LYING ON IT (B10298, B10320), the night's own two top stacks as they are turned: where the table's pile rule has the upper lie on the lower and the upper is over the pinch, the reach offers the upper first, not the stack under it", async () => {
+    const one = await first();
+    const P = one.pushed;
+    const award = awardOf(one);
+    const { row } = targetOf(one, award);
+    const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
+    await once("Z.real", () => play(null, { on: all + 6 - P, pile: row.lies, drive: (T, w) => {
+      if (T !== all + 3) return;
+      const pile = (w.things.list as Thing[]).filter((g) => g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && (g.data as Record<string, unknown>).path !== true && flat(at3(g.p), row.lies) < 0.02).sort((a, b) => b.p[1] - a.p[1]);
+      const copy = (g: Thing): Thing => ({ ...g, p: [...g.p], q: [...g.q], v: [0, 0, 0], w: [0, 0, 0], data: { ...g.data } }) as Thing;
+      realPile.top = copy(pile[0]!); realPile.low = copy(pile[1]!);
+    } }));
+    const { low: L, top: U } = realPile;
+    if (!L || !U) throw Error("the night's two top stacks were not read");
+    const long = rot(L.q as never, [1, 0, 0]) as V3, shortSide = rot(L.q as never, [0, 0, 1]) as V3;
+    const rows: string[] = [];
+    const under: string[] = [];
+    for (const [axis, dir, offs] of [["long", long, [0, 10, 17, 18, 25, 31.5, 36, 50, 60, 67, 68]], ["short", shortSide, [0, 10, 17, 18, 25, 31.5, 32]]] as [string, V3, number[]][]) for (const off of offs) {
+      const world = emptyWorld(config, 7, "live");
+      const low = { ...L, p: [...L.p], q: [...L.q], data: { ...L.data } } as Thing;
+      const top = { ...U, p: [L.p[0] + dir[0] * off / 1000, L.p[1] + halfOf(L) + halfOf(U), L.p[2] + dir[2] * off / 1000], q: [...U.q], data: { ...U.data } } as Thing;
+      world.things.list.push(low, top);
+      const point: V3 = [low.p[0], top.p[1] + halfOf(top) + 0.0005, low.p[2]];
+      world.hands.left.wrist.p = [low.p[0], top.p[1] + 0.04, low.p[2] + 0.09];
+      const lies = footprintHolds(low, top.p[0], top.p[2]);
+      const overPinch = footprintHolds(top, low.p[0], low.p[2]);
+      const meet = stacksMeet(top.p[0], top.p[2], yawOf(top.q), low.p[0], low.p[2], yawOf(low.q));
+      const got = tablePort.near(world, point, 0.2, "left").map((s) => s.id)[0] ?? "";
+      rows.push(`${axis} side ${off} mm: the lower's outline holds the upper's middle ${lies}, the outlines meet ${meet}, the upper is over the pinch ${overPinch}; offered first ${got ? short(got) : "nothing"}${lies && overPinch && got === low.id ? " (THE STACK UNDER IT)" : ""}`);
+      if (lies && overPinch && got !== top.id) under.push(`${axis} ${off}`);
+    }
+    console.log(`EARLYPICK Z: the night's lower ${short(L.id)} at ${mm(at3(L.p))} turned ${(yawOf(L.q) * 180 / Math.PI).toFixed(2)} deg, upper ${short(U.id)} (in the night ${(flat(at3(U.p), at3(L.p)) * 1000).toFixed(1)} mm off it, turned ${(yawOf(U.q) * 180 / Math.PI).toFixed(2)} deg); the lower's long side by the world (${long[0].toFixed(3)}, ${long[2].toFixed(3)}); the pinch over the lower's middle, 0.5 mm over the upper's top:\n  ${rows.join("\n  ")}`);
+    expect(under, "THE REACH OFFERS FIRST THE STACK UNDER THE ONE THAT LIES ON IT (the upper's middle off the lower's, mm)").toEqual([]);
   });
 
   it("F. THE PORT, THE AWARD: no stack of the award is offered to a hand while it is not drawn where the world has it", async () => {
