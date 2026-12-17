@@ -673,3 +673,10 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 10:56 PM Dec 16 MT, B9764/B9771. STATED: first pile branch scratch/whole_game_joiner-b9741-firstpile-on-90ea86bdd7 = 1afd97287b8f (8b2c5b82b4 source, 1afd97287b tests), on J. Join D = 11350429d12b, branch scratch/whole_game_joiner-b9764-sal-men9-on-90ea86bdd7 = J + men's 42e08a66eb (over 17d5382ff9), no collided file, tsc exit 0.
 - MEASURED: first-pile tip awardride default, 3, 5 exit 0, 9 exit 1 (2 Donnie rows); AWARDRIDE lines of the four nights byte-identical to J's; witness 4 files / 9 tests passed; made world first pile bones at most 59.9 mm, wrist 55.5 (56.7 raise of five), cash sum differs 0 ticks. In a night the far way is UNKNOWN.
 - MEASURED: Vince 121028 seed 9 is an own break with no registered way; its hand's steps come from src/scenes/men/reach.ts (men_builder's). Checks on D running. A headset: UNKNOWN.
+
+### 11:03 PM Dec 16 MT — B9771, join D 11350429d12b (J 90ea86bdd7 + men's 42e08a66eb over 17d5382ff9)
+- MEASURED on D: awardride default, SEED=3, SEED=5, SEED=9 each exit 0 (1 test); group A 19 files / 109 tests passed (men.ownbreakvariant in it).
+- MEASURED seed 9 on D: Donnie 24761 roll.Donnie.0 now with the table's mark, his hand's steps, bone at the touch 52.4 mm, pieces most 52.9 mm, longest drawn step 55.3 mm; own breaks judged 2, faults 0; Sal 22929 lines (32) the same as on J.
+- MEASURED actions (probe, 75000 ticks, seed 9): 692 written on J and on D; one differs: Donnie 24764 raise.1 on J, raise.0 on D. Sal 22932 ante.2 on both.
+- AWARDRIDE lines default / 3 / 5 byte-identical J and D. Seeds 1987, 3, 5 actions, men lanes, film tier, forced negative: running or queued.
+- UNKNOWN: a headset; film tier; men.own-break-contract on D.
