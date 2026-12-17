@@ -144,6 +144,13 @@ export const SAL_OWN_RAISE_LYING = {
   /** How far under the top of the highest of the six his fingers' ends are, metres (his call's, SAL_OWN_ROLL.gripDownM: the same six). */
   gripDownM: 0.009,
   /**
+   * The steps of his body the five are carried on to his stack that lies (raise.3: 6, 7 and 10; 11 is the step out).
+   * A stack that lies further than these steps of his carry from where the five stand has no way here. MEASURED
+   * before on d37aef8a63 in a made world (his one stack in his first pile, 158 mm from there; three steps of his
+   * carry are 132 mm): the break was taken and its way came to nothing, the roll and his change with no hand's steps.
+   */
+  carrySteps: 3,
+  /**
    * The performances this way is measured on: the steps his hand is turned on, the last step the four of the raise
    * may be let go on, and how many steps after that the highest of his change is let go (it stands in his fingers
    * that long, carried no further).
@@ -154,9 +161,19 @@ export const SAL_OWN_RAISE_LYING = {
 /** How many stacks a roll is worth (table/money.ts, `stacksWorth`). */
 const rollWorth = (): number => config.game.rollValue / config.game.stackValue;
 
-/** The shape of his raise with one lying this file has a way for: his one stack that lies and all but one or two of his roll's stacks; no other of his on a way. */
-export const salOwnRaiseLyingTakes = (shape: Readonly<OwnBreakShape>): boolean =>
-  shape.stacks >= shape.worth - 1 && shape.stacks <= shape.worth && shape.lying === 1 && shape.loose === 1 && shape.lyingAt.length === 1 && finite(shape.rollAt) && finite(shape.lyingAt[0]);
+/** How far his stack that lies may be from where the five stand under his fingers, metres: `carrySteps` steps of his body at his carry's speed (./pay.ts). */
+const lyingReachM = (): number => SAL_OWN_RAISE_LYING.carrySteps * PAY.carryPerTickM * Math.max(1, Math.round(config.clock.tickHz / config.clock.puppetStepHz));
+
+/**
+ * The shape of his raise with one lying this file has a way for: his one stack that lies, within his carry of the
+ * roll, and all but one or two of his roll's stacks; no other of his on a way.
+ */
+export const salOwnRaiseLyingTakes = (shape: Readonly<OwnBreakShape>): boolean => {
+  if (!(shape.stacks >= shape.worth - 1 && shape.stacks <= shape.worth && shape.lying === 1 && shape.loose === 1 && shape.lyingAt.length === 1)) return false;
+  const roll = shape.rollAt, lies = shape.lyingAt[0];
+  if (!finite(roll) || !finite(lies)) return false;
+  return far([roll[0], roll[1] - ROLL_HALF_HIGH + STACK_HIGH / 2, roll[2]], lies) <= lyingReachM() + 1e-9;
+};
 
 /** Registers his own breaks with the table (the scene registers it with his giver, ./handsteps.ts). Returns the function that takes them off. */
 export const registerSalOwnRoll = (): (() => void) => {
