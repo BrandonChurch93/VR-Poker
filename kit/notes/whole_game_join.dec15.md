@@ -887,3 +887,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED on DR3 4db67f3724 (the Q39 clock), same file copied in and removed: exit 0, 156 s, 2 passed, both starts on the pins (+0), 25 frames each.
 - Second form RK3c 1703fccf70 (controls on a free tick, exchange printed whole) and probe (c) (close on every tick with the break tick; the 4-stack path beside the 6) queued. Mails 2260, 2261.
 - Old queue: IT3-shop on IT4 exit 1, shop.nomoney 5 failed (seeds 166, 22, 52), visible, untouched; SFA2 family rest exit 0, 36 passed.
+
+### Dec 17, 1:11 PM MT — B10721 contract by the exchange, B10725 staged (private; nothing MET; a real headset UNKNOWN)
+- STATED from git: RK4 6ff0c9b33fad = RK2 68f2fc8995b6 + tests/men.own-break.anchor.ts (new, 127 lines) + 6 changed lines in tests/men.own-break-contract.test.ts (the two seed 1 rows take start and open tick from the one qualifying exchange; no assertion changed). Patch 12,721 bytes, sha256 c8860dc5…6d09; applies to ABC's contract blob (git apply --check 0).
+- RUNNING: all 10 contract tests on RK4, then the two seed 1 rows on DR3 4db67f3724 (the Q39 clock). Not read yet.
+- B10725: men_builder's Vince raise-of-six candidate bfeaa41f47 (ABC 85f9888bdb + reach.ts, puppet/system.ts, one new test) fetched as a private ref, approved tree 4af43bbc unchanged. Queued, one run: tsc, awardride seed 9 to the night's end, his test, my tick trace on it and on stock ABC, probe 6c.
+- Old groups parked in queue.hold (g1920, IT-early-b2/c, FW1, KY2, IT-chg6, TR). Nothing pushed but this note.
