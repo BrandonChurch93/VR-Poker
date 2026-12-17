@@ -893,3 +893,10 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - RUNNING: all 10 contract tests on RK4, then the two seed 1 rows on DR3 4db67f3724 (the Q39 clock). Not read yet.
 - B10725: men_builder's Vince raise-of-six candidate bfeaa41f47 (ABC 85f9888bdb + reach.ts, puppet/system.ts, one new test) fetched as a private ref, approved tree 4af43bbc unchanged. Queued, one run: tsc, awardride seed 9 to the night's end, his test, my tick trace on it and on stock ABC, probe 6c.
 - Old groups parked in queue.hold (g1920, IT-early-b2/c, FW1, KY2, IT-chg6, TR). Nothing pushed but this note.
+
+### Dec 17, 1:35 PM MT — B10721 read, B10725 read, RL staged, B10736 origin (private; nothing MET; a real headset UNKNOWN)
+- MEASURED B10721: contract file on RK4 6ff0c9b33fad 10 passed of 10 (829 s); the two seed 1 rows on the Q39 clock (DR3) 2 passed. Exchanges: Donnie 28016 / 28076, Vince 24200 / 24196.
+- MEASURED B10725, seed 9 to the game's end, ABC against men's bfeaa41f47: earliest difference tick 120819 (ask ownBreakIsByHand Vince raise false to true); things differ on 72 ticks (120820 to 120891); game events and men's actions differ on 0 lines; no interruption of that raise in the night.
+- RL dabb0d353721 = merge(RK4, bfeaa41f47); reach.ts conflict (3 hunks, onMove) resolved as both fields kept (accepted by the lead B10746, confirmed by men_builder). MEASURED: tsc 0; awardride seed 9 to the night's end exit 0, unregistered 0, far stacks 0. Bundles of RK4 and RL sent to the lead.
+- MEASURED B10736 (probe on RK4, night.later seed 22): stack.Vince.14 came to the player's pile 2 (z 0.445) by Sal's pot push on tick 7211; the dealer's take reach (fineBendOf) is null from z 0.40 at that x; piles 0 and 1 are inside. Trial OR1 a26834c901af = RL + owed.ts aim rule + system.ts reach seam, running; not accepted.
+- men's ad7dbab0ea (tests only, cut rows) received, not joined. Mails 2264 to 2267.
