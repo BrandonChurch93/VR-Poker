@@ -375,7 +375,7 @@ export interface KeysOffered extends Base {
 export interface KeysStaked extends Base {
   readonly kind: "keys_staked";
 }
-/** A man puts his stacks in the middle against the keys. */
+/** Only the stacks moved now against the keys. Any ante already in the pot stays there and counts once. */
 export interface KeysMatched extends Base {
   readonly kind: "keys_matched";
   readonly man: ManName;

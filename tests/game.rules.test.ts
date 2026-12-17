@@ -702,6 +702,97 @@ describe("Running out: the car keys", () => {
     }
   };
 
+  // A sale can empty the player's wallet after Sal called the ordinary ante and before
+  // the player paid it. Some men may already have money in this very pot.
+  const spentDuringAnte = (paid: number, decks: Record<string, Card[]>, numbers = tight) => {
+    const t = table({ numbers, decks });
+    t.until("ante_called");
+    for (let i = 0; i < paid; i++) t.until("ante_paid");
+    expect(t.of("ante_paid").map((e) => e.seat)).toEqual(MEN.slice(0, paid));
+    expect(t.now(spend(numbers.startTotalStacks))).toBe(true);
+    expect(t.game.pending()).toEqual({ actor: "You", what: "stake_keys" });
+    expect(t.game.view().potStacks).toBe(paid * numbers.anteStacks);
+    expect(t.of("keys_matched")).toEqual([]);
+    return t;
+  };
+
+  it.each([0, 1, 2, 3])("last purchase after %i ordinary antes: count each ante once toward the keys, even on a loss", (paid) => {
+    const t = spentDuringAnte(paid, { "*": deckOf(LOSE, DRAWS) });
+    expect(t.now(stakeKeys)).toBe(true);
+    expect(t.now(stakeKeys)).toBe(false);
+    expect(t.run()).toEqual({ actor: "You", what: "draw" });
+    const each = n.keysMatchStacks;
+    expect(t.game.view().potStacks).toBe(3 * each);
+    expect(t.of("keys_matched").map(({ man, stacks, dollars }) => [man, stacks, dollars])).toEqual(
+      MEN.map((man, i) => {
+        const due = each - (i < paid ? n.anteStacks : 0);
+        return [man, due, due * n.stackValue];
+      }),
+    );
+    for (const man of MEN) expect(stacksOf(t, man)).toBe(n.menStartStacks - each);
+    playKeysHand(t);
+    expect(t.last("pot_ended")).toMatchObject({
+      putInStacks: { Donnie: each, Vince: each, Sal: each, You: 0 },
+      shares: { Donnie: 3 * each }, potDollars: 3 * each * n.stackValue,
+    });
+    expect(t.of("turn_started")).toEqual([]);
+    expect(t.of("money_spent")).toHaveLength(1);
+    expect(t.of("keys_lost")).toHaveLength(1);
+    expect(t.last("night_ended").reason).toBe("lost_keys_hand");
+    expect(t.referee.problems).toEqual([]);
+  });
+
+  it("last purchase after three ordinary antes: top up for the balance and never charge twice on a tie", () => {
+    const numbers = { ...tight, menStartStacks: n.anteStacks };
+    const t = spentDuringAnte(3, { "*.1": deckOf(TIE, DRAWS), "*.2": deckOf(WIN, DRAWS) }, numbers);
+    expect(t.of("man_tops_up")).toEqual([]);
+    expect(t.now(stakeKeys)).toBe(true);
+    playKeysHand(t);
+    expect(t.of("man_tops_up").map((e) => e.man)).toEqual(MEN);
+    expect(t.of("keys_matched").map((e) => e.man)).toEqual(MEN);
+    expect(t.of("keys_hand_tied")).toHaveLength(1);
+    expect(t.of("deal_done")).toHaveLength(2);
+    expect(t.last("keys_won").stacks).toBe(3 * n.keysMatchStacks);
+    expect(t.game.view().player.hasKeys).toBe(true);
+    expect(t.game.pending()).toEqual({ actor: "You", what: "ante" });
+    expect(t.referee.problems).toEqual([]);
+  });
+
+  it("last purchase after two ordinary antes: keeping the keys costs the men no further money", () => {
+    const t = spentDuringAnte(2, {});
+    t.game.tick += ticksOf(n, n.keysHoldSeconds);
+    t.game.keysHoldRanOut();
+    t.run();
+    expect(t.last("night_ended").reason).toBe("kept_keys");
+    expect(t.game.view().potStacks).toBe(2 * n.anteStacks);
+    expect(t.of("keys_matched")).toEqual([]);
+    expect(t.of("deal_done")).toEqual([]);
+    expect(t.referee.problems).toEqual([]);
+  });
+
+  it("the referee catches a keys deal for only the antes, an extra full match and a repeat payment", () => {
+    const t = spentDuringAnte(3, { "*": deckOf(LOSE, DRAWS) });
+    t.now(stakeKeys);
+    t.until("deal_done");
+    const check = (events: GameEvent[]) => {
+      const r = new Referee(tight);
+      for (const e of events) r.see(e);
+      return r.problems.join("\n");
+    };
+    expect(check(t.events.filter((e) => e.kind !== "keys_matched"))).toMatch(/deal_done: .*keys/);
+    const i = t.events.findIndex((e) => e.kind === "keys_matched");
+    const first = t.events[i];
+    if (first?.kind !== "keys_matched") throw Error("No keys payment");
+    const prefix = t.events.slice(0, i);
+    expect(check([...prefix, { ...first, stacks: n.keysMatchStacks, dollars: n.keysMatchStacks * n.stackValue }])).toMatch(/keys_matched: .*stacks/);
+    expect(check([...prefix, { ...first, dollars: first.dollars + n.stackValue }])).toMatch(/keys_matched: .*dollars/);
+    expect(check([...prefix, first, first])).toMatch(/matched the keys twice/);
+    expect(check([...prefix.filter((e) => e.kind !== "keys_staked"), first])).toMatch(/not staked/);
+    const ante = t.of("ante_paid")[0];
+    expect(check([...prefix.filter((e) => e.kind !== "keys_staked"),
+      { ...ante, seat: "You", stacks: 0, dollars: 0, allIn: true }, first])).toMatch(/keys_matched: .*not staked/);
+  });
+
   it("rule: out of money: when an ante comes and the player cannot pay it, Sal offers one last hand for the car keys", () => {
     const t = broke({ "*": deckOf(WIN, DRAWS) });
     expect(t.kinds().slice(-3)).toEqual(["hand_started", "out_of_money", "keys_offered"]);

@@ -149,6 +149,7 @@ export class Referee {
         break;
       case "ante_paid": {
         this.actions++;
+        if (this.keysOffered) this.wrong(e, "a regular ante was paid after the keys were offered");
         if (this.anted.has(e.seat)) this.wrong(e, `${e.seat} paid the ante twice`);
         const due = e.seat === "You" ? Math.min(this.n.anteStacks, this.stacks.You) : this.n.anteStacks;
         if (e.stacks !== due) this.wrong(e, `${e.seat} paid ${e.stacks} stacks for an ante of ${due}`);
@@ -163,25 +164,32 @@ export class Referee {
         break;
       case "keys_offered":
         this.keysOffered = true;
-        this.keysHand = true;
+        if (this.stacks.You !== 0) this.wrong(e, "the keys were offered while the player still had money");
         if (e.holdSeconds !== this.n.keysHoldSeconds) this.wrong(e, "the hold is not game.keysHoldSeconds");
         break;
       case "keys_staked":
         this.actions++;
         if (!this.keysOffered) this.wrong(e, "the keys were staked without being asked for: they can only be staked when he is out of money");
+        if (this.inHand.has("You")) this.wrong(e, "the player was already in when he staked the keys");
+        this.keysHand = true;
         this.inHand.add("You");
         break;
-      case "keys_matched":
+      case "keys_matched": {
         this.actions++;
         if (!this.keysHand) this.wrong(e, "a man matched keys that are not staked");
-        if (e.stacks !== this.n.keysMatchStacks) this.wrong(e, "a man did not put game.keysMatchStacks against the keys");
-        if (this.anted.has(e.man)) this.wrong(e, `${e.man} matched the keys twice`);
+        const paid = this.putIn[e.man];
+        if (paid >= this.n.keysMatchStacks) this.wrong(e, `${e.man} matched the keys twice`);
+        if (e.stacks <= 0 || paid + e.stacks !== this.n.keysMatchStacks) {
+          this.wrong(e, `${e.man} put ${paid} + ${e.stacks} stacks against the keys instead of ${this.n.keysMatchStacks}`);
+        }
+        if (e.dollars !== e.stacks * this.n.stackValue) this.wrong(e, "the dollars do not match the stacks moved against the keys");
         this.move(e.man, e.stacks);
-        this.anted.add(e.man);
         this.inHand.add(e.man);
         break;
+      }
       case "keys_kept":
         if (!this.keysOffered) this.wrong(e, "the keys were kept without being asked for");
+        if (this.keysHand) this.wrong(e, "the keys were kept after being staked");
         this.handOpen = false;
         break;
       case "man_tops_up": {
@@ -192,7 +200,15 @@ export class Referee {
         break;
       }
       case "deal_done":
+        if (this.keysOffered && !this.keysHand) this.wrong(e, "the keys were offered but not staked before the deal");
         if (this.keysHand ? this.inHand.size !== 4 : this.anted.size !== 4) this.wrong(e, "cards were dealt before all four were in");
+        if (this.keysHand) {
+          // All three men can be in from a regular ante without having matched the keys.
+          // Count their contributions, not the size of a pot that may include an odd stack.
+          for (const man of this.n.menInOrder) {
+            if (this.putIn[man] !== this.n.keysMatchStacks) this.wrong(e, `${man} has ${this.putIn[man]} stacks against the keys, expected ${this.n.keysMatchStacks}`);
+          }
+        }
         // A hand dealt again on the keys hand starts its draw and its rounds afresh.
         this.drew = new Set();
         this.roundsSeen = [];

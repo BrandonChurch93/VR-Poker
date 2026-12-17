@@ -459,7 +459,11 @@ export class Game {
   }
 
   private nextAnte(): void {
-    const man = this.n.menInOrder.find((m) => !this.seats[m].anted);
+    // A purchase can turn the ordinary ante into a keys hand partway round the table.
+    // An earlier ante counts toward that man's stake, not as his whole match.
+    const man = this.n.menInOrder.find((m) =>
+      this.keysHand ? this.seats[m].handIn < this.n.keysMatchStacks : !this.seats[m].anted,
+    );
     if (man) this.next = { actor: man, what: this.keysHand ? "match_keys" : "ante" };
     else if (!this.keysHand && !this.seats.You.anted) this.next = { actor: "You", what: "ante" };
     else this.next = { actor: this.n.dealer, what: "shuffle" };
@@ -476,10 +480,11 @@ export class Game {
 
   private manMatchesKeys(man: ManName): void {
     const seat = this.seats[man];
-    this.pay(seat, this.n.keysMatchStacks);
+    const stacks = this.n.keysMatchStacks - seat.handIn;
+    this.pay(seat, stacks);
     seat.anted = true;
     seat.inHand = true;
-    this.emit({ kind: "keys_matched", man, stacks: this.n.keysMatchStacks, dollars: this.dollars(this.n.keysMatchStacks) });
+    this.emit({ kind: "keys_matched", man, stacks, dollars: this.dollars(stacks) });
     this.nextAnte();
   }
 
