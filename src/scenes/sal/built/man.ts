@@ -39,7 +39,8 @@ import { fineSeamOf, makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
 import { KEYS_TAKE, keysLeanAt, keysMendAt, keysPlanAt, keysTakeIn, keysTurnAt } from "./keys";
-import { rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt, rollBreakSquareAt } from "./rollbreak";
+import { rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt } from "./rollbreak";
+import { chestSquareAt, NO_CHEST_SQUARE, squaredYawOf, type ChestSquare } from "./chestsquare";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
@@ -2458,7 +2459,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let isSlidePlan = false;
     let slideMend = 0;
     // The roll break (./rollbreak.ts): how much of a turn of his chest away from the arm that is out is taken off.
-    let rollSquare = 0;
+    let chestSq: Readonly<ChestSquare> = NO_CHEST_SQUARE;
     let slideOtherKept = false;
     // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
     let takeYaw = 0;
@@ -2534,7 +2535,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           if (took && servePlan) takeYaw = keysTurnAt(took, safeTick, restShoulders, serveRig.palmReachM, s);
           keysMendMore = took !== null && servePlan !== null;
           slideMend = !isSlidePlan ? 0 : took ? keysMendAt(took, safeTick, s) : broke ? rollBreakMendAt(broke, safeTick, s) : slideBackMendAt(slid, safeTick, s);
-          rollSquare = broke && servePlan ? rollBreakSquareAt(broke, safeTick, s) : 0;
+          // The slide back squares his chest as the roll break does, by its own share (./slideback.ts `slideBackShare`):
+          // MEASURED from his idle, seed 1: his look had his shoulders 10.9 degrees away from the arm at the touch, his
+          // right shoulder 69 mm back, his hold 35.5 to 40.4 mm short of the stacks. A turn toward that arm stands.
+          // One rule for the drawer and the sum of where his head is drawn (./chestsquare.ts, ./headdrawn.ts).
+          chestSq = servePlan ? chestSquareAt(slid, broke, safeTick, s) : NO_CHEST_SQUARE;
           // His other arm: toward its rest in his idle by the plan's own weight, so it plays no part of the
           // stand-in performance beside the hand on the stacks (the lead's B8391).
           // Where that wrist then stands in the room, before any lean of the plan's, is kept: it is laid there
@@ -2880,9 +2885,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // roll (MEASURED seed 5, his look at Vince: 9 to 17 degrees, his right shoulder about 100 mm back, the roll
     // not reached) is eased out over the reach and in again on the way home; his eyes carry what the chest does
     // not turn, as under his sip's hold. A turn toward that arm stands. No tick and no look of his is changed.
-    if (rollSquare > 0 && servePlan) {
-      const yaw = face.shoulders.yaw;
-      if (servePlan.side === "R" ? yaw < 0 : yaw > 0) face = withShouldersHeld(face, yaw * (1 - rollSquare), head.numbers, c);
+    if (chestSq.square > 0 && servePlan) {
+      const yaw = squaredYawOf(face.shoulders.yaw, chestSq);
+      if (yaw !== face.shoulders.yaw) face = withShouldersHeld(face, yaw, head.numbers, c);
     }
     // 3 and 4.
     if (own && own.mouthExtraTurnZRad) {
