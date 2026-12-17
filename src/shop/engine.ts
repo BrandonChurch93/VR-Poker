@@ -328,6 +328,14 @@ export class ShopEngine {
   private readonly nowHair: ShopHair = { salBald: false, salSidesCut: false, salNewHairCut: false, donnieMulletCut: false, donnieMustacheWhole: false, vinceHairCut: false };
   private readonly nowPrints: ShopPrint[] = [];
   private readonly nowServe: ShopServe = { uid: "", item: "", phase: "taking_payment", since: 0 };
+  /**
+   * THE REACH AS IT IS SHOWN (the lead's B10078). A hand called away from a reach sets the order's clock back to a
+   * re-grip from its end (`stepServeQueue`, B9290); drawn from that clock his arm would step on the cut's own tick.
+   * `world.shop.serve.since` therefore shows the reach where it stood on the tick before, for as long as the clock
+   * stands; it shows the order's clock again on the tick that clock runs. Shown only: the order's clock, the price,
+   * the queue and the saved state are untouched (a night restored inside such a cut shows the order's clock).
+   */
+  private readonly reachShown = { uid: "", clock: -1, stood: -1 };
   /** The list `plateRow` fills, how many rows of it are this tick's, and how long a plate stands. */
   private plateRows: PlateRow[] = this.nowFull;
   private plateCount = 0;
@@ -1237,6 +1245,7 @@ export class ShopEngine {
     this.crackersPulled.clear();
     this.printThings.clear();
     this.lastBuyShortTick = null;
+    this.reachShown.uid = "";
     this.fullAt.clear();
     this.fullOrders.length = 0;
     this.shortAt.clear();
@@ -1369,6 +1378,7 @@ export class ShopEngine {
     this.afterAsked = null;
     this.givenBack.length = 0;
     this.lastBuyShortTick = null;
+    this.reachShown.uid = "";
     this.fullAt.clear();
     this.fullOrders.length = 0;
     this.shortAt.clear();
@@ -1719,9 +1729,24 @@ export class ShopEngine {
       serve.item = serving.itemId;
       serve.phase = serving.phase as ShopServe["phase"];
       serve.since = serving.phaseSinceTick;
+      const shown = this.reachShown;
+      if (serving.phase !== "reaching_under") {
+        shown.uid = "";
+      } else {
+        const clock = this.tick - serving.phaseSinceTick;
+        // Another order's reach, or a clock that runs: the order's own clock is shown.
+        if (shown.uid !== serving.uid || clock > shown.clock) shown.stood = -1;
+        // Set back on this tick (the same order, a clock under the one of the tick before): shown where it stood.
+        else if (clock < shown.clock && shown.stood < 0) shown.stood = shown.clock;
+        // (A clock that stands where it stood keeps what is shown.)
+        if (shown.stood >= 0) serve.since = this.tick - shown.stood;
+        shown.uid = serving.uid;
+        shown.clock = clock;
+      }
       shop.serve = keptRecord(serve, shop.serve);
     } else {
       shop.serve = null;
+      this.reachShown.uid = "";
     }
     shop.spends = keptEmpty(this.pendingSpends, shop.spends);
     for (let i = fromSoundIndex; i < this.sounds.length; i++) {
