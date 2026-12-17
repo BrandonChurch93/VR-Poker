@@ -687,3 +687,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - C2 52e9358d3fe4 = C + rail 1bb5a879f5 -> 51597a3a48, + buy end 94c7482316 -> 43cfc3cb09, + stair 9badf8abff. Merges no conflict (mouse.ts merged by git). UNKNOWN: tsc and every test on C2 (queued).
 - D men lanes (wrists60, wriststeps, followhand): 3 files / 17 tests passed. Film tier seed 9 on D exit 0. Forced negative 4030f7f287: 5 tests passed.
 - Not joined: shop's d4f769cfd0 (carries 3 red rows by the lead's word). UNKNOWN: a headset.
+
+### 11:37 PM Dec 16 MT — C2 52e9358d3fe4 checks (B9814: target not moved)
+- MEASURED on C2: tsc exit 0; awardride default, 3, 5, 9 exit 0, lines byte-identical to C, X, D; changed-file tests 10 files / 144 tests exit 0. On C: group A 19 files / 111 tests, 13 files / 168 tests, exit 0.
+- Proof: user-view still night.first f450 film from C2's clean tree, record commit 52e9358d3 without +changes (needs VRPOKER_REFERENCE_COPY, a checked copy under an out/ folder in RAM). Not committed.
+- Reserved for C3, not joined: men's 1ff0df0c55 (Vince raise of six); merge-tree onto C2 clean. Not joined: shop's d4f769cfd0.
+- Open, mine: Sal call of two on one lying (seeds 6, 7, 8 by men's stamps), no registered way. UNKNOWN: whole lanes, shader checks, hostcheck, a headset.
