@@ -55,24 +55,26 @@ export const BROKEN = {
 export const stepBroken = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {
   for (const t of things.list) {
     if (!t || !t.data || t.data.broken !== true) continue;
-    // A broken one holds nothing (the pours pass it over, glass.ts stepLiquids): whatever was written there is 0.
-    if ("fill" in t.data && t.data.fill !== 0 && t.data.path !== true) t.data.fill = 0;
-    // On its way back from a man's hand it is a whole one.
-    if (t.data.path === true) {
-      delete t.data.broken;
-      delete t.data.brokeTick;
-      delete t.data.brokeOn;
-      delete t.data.brokeFill;
-      if (t.kind in BROKEN.fill) t.data.fill = BROKEN.fill[t.kind]!;
-      continue;
+    if (t.data.path !== true) {
+      // A broken one holds nothing (the pours pass it over, glass.ts stepLiquids).
+      if ("fill" in t.data && t.data.fill !== 0) t.data.fill = 0;
+      if (t.where === "away" || t.where === "man" || t.heldBy !== null) continue;
+      const since = typeof t.data.brokeTick === "number" ? tick - t.data.brokeTick : Infinity;
+      if (since < Math.round(BROKEN.cleanSeconds * clock.tickHz)) continue;
+      if (!comeBack(things, t, tick, clock)) {
+        // No house replacement for a purchase. The shop still needs its broken flag.
+        t.where = "away";
+        t.v = [0, 0, 0];
+        t.w = [0, 0, 0];
+        t.asleep = true;
+        continue;
+      }
     }
-    if (t.where === "away" || t.where === "man" || t.heldBy !== null) continue;
-    const since = typeof t.data.brokeTick === "number" ? tick - t.data.brokeTick : Infinity;
-    if (since < Math.round(BROKEN.cleanSeconds * clock.tickHz)) continue;
-    if (comeBack(things, t, tick, clock)) continue;
-    t.where = "away";
-    t.v = [0, 0, 0];
-    t.w = [0, 0, 0];
-    t.asleep = true;
+    // Clear on the release tick itself. Otherwise the man's launch point draws a frame of shards.
+    delete t.data.broken;
+    delete t.data.brokeTick;
+    delete t.data.brokeOn;
+    delete t.data.brokeFill;
+    if (t.kind in BROKEN.fill) t.data.fill = BROKEN.fill[t.kind]!;
   }
 };
