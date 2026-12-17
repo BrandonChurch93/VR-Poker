@@ -536,3 +536,203 @@ describe("Shift and T on each of three served boomboxes, first take (B9701, B970
     expect(n.world.shop?.tapeDoorOpen).toBe(true);
   }, 120_000);
 });
+
+// F ON A CARRIED BOOMBOX WAITS FOR THE RESTING HAND (the lead's B9790: "own that move-before-turn"; mouse.ts,
+// BOOM_TURN). The first boombox in the right hand, sat back: MEASURED, its turn to him begins by tick 17 after F.
+// The mesh rows are tests/hands.mouse-boombox-clear-served.test.ts; these hold what the wait does with the keys.
+describe("F on a served boombox, the turn waiting for the resting hand (B9790): no F lost, no turn made late", () => {
+  type Saved = { s: { turning?: unknown; right: { turn: number; mode: string } } };
+  const boxAt = (n: Night, side: HandSide) => {
+    const t = moreOf(n.world)[side].thing!;
+    return { p: [...t.p] as Vec3, q: [...t.q] as number[] };
+  };
+  const degBetween = (a: { q: number[] }, b: { q: number[] }) => (2 * Math.acos(Math.min(1, Math.abs(a.q[0] * b.q[0] + a.q[1] * b.q[1] + a.q[2] * b.q[2] + a.q[3] * b.q[3]))) * 180) / Math.PI;
+  const f = (n: Night) => {
+    n.key("turn", true);
+    n.step(2);
+    n.key("turn", false);
+  };
+
+  it("F and F again 3 ticks later, in the wait: two turns, and F twice more at leisure brings the boombox round to as it was carried", () => {
+    const { n, side } = takenOnce(0, "own");
+    const before = boxAt(n, side);
+    f(n);
+    n.step(1);
+    const waiting = (n.mouse.save() as Saved).s.turning != null && (n.mouse.save() as Saved).s.right.turn === 0;
+    f(n);
+    n.step(200);
+    const turn = (n.mouse.save() as Saved).s.right.turn;
+    const quick = boxAt(n, side);
+    // (two turns of the four are made: two more, at leisure, and it is round. SEEN RED with the waiting turn not
+    // counted on from: the source's turn 1, and the boombox not round after two more)
+    for (let i = 0; i < 2; i++) {
+      f(n);
+      n.step(150);
+    }
+    const round = boxAt(n, side);
+    console.log(`MEASURED F at tick 0 and at tick 3: the turn waiting at tick 3 ${waiting}; the source's turn after them ${turn}, the boombox then ${degBetween(before, quick).toFixed(1)} degrees from as it was carried; after F twice more at leisure ${(dist(before.p, round.p) * 1000).toFixed(2)} mm and ${degBetween(before, round).toFixed(2)} degrees from it`);
+    expect(waiting, "the first turn was waiting when the second F came").toBe(true);
+    expect(turn, "the source's turn: to the men").toBe(2);
+    expect(dist(before.p, round.p), "round again: the boombox where it was carried").toBeLessThan(0.001);
+    expect(degBetween(before, round), "round again: turned as it was carried, degrees").toBeLessThan(0.5);
+    expect(n.world.hands[side].holds).toBe(n.box()!.id);
+  }, 120_000);
+
+  // THE BUTTON LET GO, A SECOND GRIP, AND L, WITH F WAITING (the lead's B9887, Dec 17, 2026: "release, Tab, L and a
+  // second grip must never turn a dropped or different item"). What the source keeps is read each tick: its turn
+  // of the right hand (0 as carried) and whether a turn waits.
+  const kept = (n: Night) => (n.mouse.save() as Saved).s;
+  /** Over `ticks` ticks: the most the source's turn of the right hand was, and the ticks a turn was kept on. */
+  const watched = (n: Night, ticks: number, each?: (i: number) => void) => {
+    const r = { turnMost: 0, keptTicks: 0 };
+    for (let i = 0; i < ticks; i++) {
+      each?.(i);
+      n.step(1);
+      const k = kept(n);
+      r.turnMost = Math.max(r.turnMost, k.right.turn);
+      if (k.turning != null) r.keptTicks++;
+    }
+    return r;
+  };
+  /** Where a boombox let go comes to rest: its place and its turn. */
+  const lies = (n: Night) => {
+    const t = n.box()!;
+    return { p: [...t.p] as Vec3, q: [...t.q] as number[] };
+  };
+
+  it("F, then the button let go 3 ticks later, in the wait: no turn made or kept, the boombox lies where one let go with no F lies", () => {
+    const laid = (withF: boolean) => {
+      const { n, side } = takenOnce(0, "own");
+      if (withF) n.key("turn", true);
+      n.step(2);
+      if (withF) n.key("turn", false);
+      n.step(1);
+      const waiting = kept(n).turning != null;
+      n.up();
+      n.step(1);
+      const w = watched(n, 240);
+      return { n, side, waiting, w, at: lies(n), holds: n.world.hands[side].holds };
+    };
+    const plain = laid(false);
+    const f = laid(true);
+    console.log(`MEASURED F, the button let go at tick 3: the turn waiting at tick 3 ${f.waiting}; after it the source's turn ${f.w.turnMost} at the most, a turn kept on ${f.w.keptTicks} ticks; the boombox lies ${(dist(f.at.p, plain.at.p) * 1000).toFixed(2)} mm and ${degBetween(f.at, plain.at).toFixed(2)} degrees from where one let go with no F lies; the hand holds ${f.holds}`);
+    expect(f.waiting, "the turn was waiting when the button came up").toBe(true);
+    expect(plain.waiting).toBe(false);
+    expect(f.w.turnMost, "the source's turn after the let-go").toBe(0);
+    expect(f.w.keptTicks, "ticks a turn was kept on after the let-go").toBe(0);
+    expect(f.holds, "let go").toBeNull();
+    expect(dist(f.at.p, plain.at.p), "where it lies, from where one let go with no F lies").toBeLessThan(0.001);
+    expect(degBetween(f.at, plain.at), "how it lies, degrees from that one").toBeLessThan(0.5);
+  }, 120_000);
+
+  it("F, the button let go at tick 3 and pressed again at tick 5 (a second grip at once): no turn made or kept, whatever the hand has", () => {
+    const { n, side } = takenOnce(0, "own");
+    f(n);
+    n.step(1);
+    const waiting = kept(n).turning != null;
+    n.up();
+    n.step(2);
+    n.down();
+    const w = watched(n, 240);
+    console.log(`MEASURED F, the button up at tick 3 and down at tick 5: the turn waiting at tick 3 ${waiting}; after it the source's turn ${w.turnMost} at the most, a turn kept on ${w.keptTicks} ticks; the ${side} hand holds ${n.world.hands[side].holds === n.box()!.id ? "the boombox" : n.world.hands[side].holds}`);
+    expect(waiting, "the turn was waiting when the button came up").toBe(true);
+    expect(w.turnMost, "the source's turn after the second press").toBe(0);
+    expect(w.keptTicks, "ticks a turn was kept on").toBe(0);
+  }, 120_000);
+
+  it("F, the button let go at tick 3, then the third boombox taken by the same hand: it is not turned, no turn kept", () => {
+    const { n, side } = takenOnce(0, "own");
+    const third = n.world.shop.bought.map((row) => n.world.things.list.find((t) => t.data?.bought === row.uid))[2]!;
+    f(n);
+    n.step(1);
+    const waiting = kept(n).turning != null;
+    n.up();
+    const all = { turnMost: 0, keptTicks: 0 };
+    const on = (ticks: number) => {
+      const w = watched(n, ticks);
+      all.turnMost = Math.max(all.turnMost, w.turnMost);
+      all.keptTicks += w.keptTicks;
+    };
+    on(120);
+    // the pointer on the third, E, the press (as `take`, for a thing named)
+    const top = (): Vec3 => [third.p[0], third.p[1] + 0.149, third.p[2]];
+    const s0 = n.mouse.screenOf(top())!;
+    n.go(s0[0], s0[1], 20);
+    on(10);
+    n.key("lean", true);
+    on(60);
+    const leaned = n.mouse.screenOf(top());
+    if (leaned) n.go(leaned[0], leaned[1], 6);
+    on(20);
+    n.down();
+    on(120);
+    const has = n.world.hands[side].holds;
+    sitBack(n);
+    on(60);
+    const was = moreOf(n.world)[side].thing ? boxAt(n, side) : null;
+    on(120);
+    const turned = was && moreOf(n.world)[side].thing ? degBetween(was, boxAt(n, side)) : -1;
+    console.log(`MEASURED F, the button up at tick 3, then the third boombox taken: the turn waiting at tick 3 ${waiting}; the ${side} hand has ${has === third.id ? "the third boombox" : has}; from the let-go on the source's turn ${all.turnMost} at the most, a turn kept on ${all.keptTicks} ticks; sat back, the third turned ${turned.toFixed(2)} degrees in 120 ticks`);
+    expect(waiting, "the turn was waiting when the button came up").toBe(true);
+    expect(has, "the third boombox in the hand").toBe(third.id);
+    expect(all.turnMost, "the source's turn from the let-go on").toBe(0);
+    expect(all.keptTicks, "ticks a turn was kept on").toBe(0);
+    expect(turned, "the third, sat back: its turn in 120 ticks, degrees").toBeGreaterThanOrEqual(0);
+    expect(turned, "the third, sat back: its turn in 120 ticks, degrees").toBeLessThan(0.5);
+  }, 120_000);
+
+  it("F, then W, H and a held L 3 ticks later, in the wait: the turn is made once, nothing of the watch is pressed, the night goes on", () => {
+    const { n, side } = takenOnce(0, "own");
+    const before = boxAt(n, side);
+    f(n);
+    n.step(1);
+    const waiting = kept(n).turning != null;
+    const presses: string[] = [];
+    let watchUp = 0;
+    const w = watched(n, 300, (i) => {
+      presses.push(...n.world.hands.presses.filter((p) => p.startsWith("watch")));
+      if (n.world.ui.watchUp) watchUp++;
+      if (i === 0) n.key("watch", true);
+      if (i === 1) n.key("watch", false);
+      if (i === 2) n.key("help", true);
+      if (i === 3) n.key("help", false);
+      if (i === 4) n.key("leave", true);
+    });
+    n.key("leave", false);
+    n.step(30);
+    const turned = degBetween(before, boxAt(n, side));
+    console.log(`MEASURED F, then W, H and a held L from tick 3: the turn waiting at tick 3 ${waiting}; the source's turn ${w.turnMost} at the most and ${kept(n).right.turn} at the end, the boombox ${turned.toFixed(1)} degrees from as it was carried; the watch's presses [${presses.join(" ")}], ticks with the watch up ${watchUp}, the night over ${n.world.game.view?.nightOver}`);
+    expect(waiting, "the turn was waiting when the keys came").toBe(true);
+    expect([w.turnMost, kept(n).right.turn], "the source's turn: one, to him").toEqual([1, 1]);
+    expect(turned, "the boombox turned, degrees").toBeGreaterThan(5);
+    expect(presses, "nothing of the watch pressed").toEqual([]);
+    expect(watchUp, "ticks with the watch up").toBe(0);
+    expect(n.world.game.view?.nightOver ?? false, "the night goes on").toBe(false);
+    expect(n.world.hands[side].holds).toBe(n.box()!.id);
+  }, 120_000);
+
+  it("F, then Tab 3 ticks later, in the wait: the turn is not made, then or later; the boombox stays as it was carried, latched", () => {
+    const { n, side } = takenOnce(0, "own");
+    const before = boxAt(n, side);
+    f(n);
+    n.step(1);
+    const waiting = (n.mouse.save() as Saved).s.turning != null;
+    n.key("switch", true);
+    n.step(2);
+    n.key("switch", false);
+    let most = 0;
+    for (let i = 0; i < 150; i++) {
+      n.step(1);
+      most = Math.max(most, degBetween(before, boxAt(n, side)));
+    }
+    const after = (n.mouse.save() as Saved).s;
+    console.log(`MEASURED F, Tab at tick 3: the turn waiting at tick 3 ${waiting}; the boombox turned ${most.toFixed(2)} degrees at the most in 150 ticks and ended ${(dist(before.p, boxAt(n, side).p) * 1000).toFixed(2)} mm from where it was; the source's turn ${after.right.turn}, the carrying hand ${after.right.mode}, a turn kept ${after.turning != null}`);
+    expect(waiting, "the turn was waiting when Tab came").toBe(true);
+    expect(most, "the boombox's turn after Tab, degrees").toBeLessThan(0.5);
+    expect(dist(before.p, boxAt(n, side).p), "the boombox where it was").toBeLessThan(0.001);
+    expect(after.right.turn, "the source's turn: as it was carried").toBe(0);
+    expect(after.turning ?? null, "no turn kept for later").toBeNull();
+    expect(after.right.mode).toBe("latched");
+    expect(n.world.hands[side].holds).toBe(n.box()!.id);
+  }, 120_000);
+});

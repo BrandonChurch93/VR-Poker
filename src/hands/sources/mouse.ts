@@ -155,6 +155,8 @@ interface State {
   recline?: "back" | "return";
   /** The Eject press that is on (`eject`, `ejectHeld`): the hand that carries the boombox, the boombox, the pressing hand's whole way back, and where the carrying hand had the boombox if it is brought to him. */
   ejecting?: { side: HandSide; id: string; back: Phase[]; home: HandPose | null } | null;
+  /** The turn of a carried boombox that is on (BOOM_TURN): the hand that carries it, the boombox, the turn asked, where the other hand keeps meanwhile, the boombox's half sizes and the places it will pass (its middle and its turn, seven numbers each), the ticks waited, and the ticks left once the turn is made (null before it). */
+  turning?: { side: HandSide; id: string; to: number; aside: Vec3; half: Vec3; boxes: number[]; waited: number; left: number | null } | null;
   watchUp: boolean;
   watchWaits?: boolean;
   /**
@@ -499,6 +501,19 @@ export const BOOM_TAKE = { on: false, yawDeg: 180, leaveDeg: 30, upLeast: 0.95 }
  * (tests/hands.mouse-boombox-clear.test.ts holds these to the model): the pressing finger's hand keeps out of it
  * and out of the body under the keys.
  */
+/**
+ * F ON A CARRIED BOOMBOX, THE OTHER HAND EMPTY (the lead's B9790, Dec 16, 2026: "If the F path by itself cuts into
+ * the free hand, please own that move-before-turn"; `boomTurn`, `turnHeld`). MEASURED before this (night.later,
+ * seed 1987, the hands as drawn against the boombox as drawn, tests/hands.mouse-boombox-clear-served.test.ts): the
+ * boombox turned through the hand at rest on 5 of 5 carries; the most, the first boombox in the left hand turned
+ * to the men, 2,180 points of the resting hand's skin inside on 2 ticks, 35.4 mm deep. So the turn waits: the way
+ * the boombox will take is reckoned once, as F is pressed (the carry's own lag, a tick at a time, `mostSteps` at
+ * the most, to `nearM` of its end); where the other hand is in that way a place out of all of it is looked for
+ * once (`clearOfBoom`) and the hand goes there; the turn is made when the hand is out of the way, or after
+ * `waitTicks`; the hand keeps its place until the boombox has come round and `settleTicks` more. Each tick of the
+ * wait reads the hand against the places reckoned; nothing is looked for. OWN NUMBERS, all four.
+ */
+export const BOOM_TURN = { mostSteps: 40, nearM: 0.001, waitTicks: 45, settleTicks: 2 };
 export const BOOM_CLEAR = { jointM: 0.022, sleeveM: [0.04, 0.066], sleeveStepM: 0.04, marginM: 0.004, stepM: 0.02, mostM: 0.5, ways: 16, acrossCost: 2, wayParts: 6, handle: { halfX: 0.16, z: [-0.028, 0.004] }, pressJointM: 0.013 } as const;
 /**
  * A CIGAR OUT OF THE BOX BY THE MOUSE (the lead's B8645 and B8665, Dec 16, 2026: "fix missing playable desktop
@@ -1621,6 +1636,80 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     if (side === s.active && !s.looking) return hover(side);
     return restPose(side, c);
+  };
+  /** Whether a hand, as `at` has it, is out of every place a turning boombox will pass (BOOM_TURN; the balls of BOOM_CLEAR). */
+  const turnClear = (side: HandSide, at: HandPose, half: Vec3, boxes: readonly number[]): boolean => {
+    const balls = handBalls(side, at, BOOM_CLEAR.jointM, BOOM_CLEAR.sleeveM);
+    const box = [[scale(half, -1), half]] as const;
+    for (let i = 0; i + 6 < boxes.length; i += 7) {
+      if (ballsIn(balls, [boxes[i], boxes[i + 1], boxes[i + 2]], qConj([boxes[i + 3], boxes[i + 4], boxes[i + 5], boxes[i + 6]]), box) > 0) return false;
+    }
+    return true;
+  };
+  /**
+   * F on a boombox carried by `side`, the other hand empty and at rest (BOOM_TURN): the way the boombox takes to
+   * the turn `to` is reckoned here, once, and kept. True where the turn waits for the other hand to be out of
+   * that way; false where it is made at once (the hand already out of it and kept where it is, or no boombox,
+   * the other hand not free, or no place out of the way within the hand's reach: the turn as it was).
+   */
+  const boomTurn = (world: Readonly<World>, side: HandSide, to: number): boolean => {
+    const h = s[side];
+    const o = s[other(side)];
+    if (h.mode !== "carry" || h.holds === null || h.line.length > 0 || o.holds !== null || o.mode !== "free" || o.line.length > 0) return false;
+    const shape = held(world, h);
+    const hand = world.hands[side];
+    const box = world.hands.more?.[side]?.thing;
+    if (shape?.kind !== "boombox" || hand.holds !== h.holds || !box) return false;
+    const dest = carry(world, side, { ...h, turn: to });
+    if (!dest) return false;
+    const back = qConj(hand.wrist.q);
+    const local = rot(back, sub(box.p as Vec3, hand.wrist.p));
+    const relative = qMul(back, box.q as Quat);
+    const half: Vec3 = shape.boxHalf ?? [shape.radius, shape.halfHeight, shape.radius];
+    // (the carry's own lag, below in `follow`: 0.22 of the way left a tick, no more than 2.2 m/s; the turn 0.22 of what is left)
+    const boxes: number[] = [];
+    const top = 2.2 / hz;
+    let p: Vec3 = h.p;
+    let q: Quat = h.q;
+    for (let i = 0; i < BOOM_TURN.mostSteps; i++) {
+      const step = scale(sub(dest.p, p), 0.22);
+      const far = len(step);
+      p = add(p, far > top ? scale(step, top / far) : step);
+      q = qSlerp(q, dest.q, 0.22);
+      boxes.push(...add(p, rot(q, local)), ...qMul(q, relative));
+      if (dist(p, dest.p) < BOOM_TURN.nearM && Math.abs(q[0] * dest.q[0] + q[1] * dest.q[1] + q[2] * dest.q[2] + q[3] * dest.q[3]) > 1 - 1e-7) break;
+    }
+    const ticksRound = boxes.length / 7 + BOOM_TURN.settleTicks;
+    if (turnClear(other(side), { p: o.p, q: o.q, pinch: o.pinch, curl: o.curl }, half, boxes)) {
+      s.turning = { side, id: h.holds, to, aside: o.p, half, boxes, waited: 0, left: ticksRound };
+      return false;
+    }
+    const rest = target(world, other(side));
+    const aside = clearOfBoom(other(side), o.p, (at) => turnClear(other(side), { ...rest, p: at }, half, boxes));
+    if (aside === o.p) return false;
+    s.turning = { side, id: h.holds, to, aside, half, boxes, waited: 0, left: null };
+    return true;
+  };
+  /**
+   * EACH TICK OF A BOOMBOX'S TURN (BOOM_TURN): dropped, with a turn not yet made, where the carrying hand no
+   * longer carries that boombox by the pointer or the other hand is no longer empty and at rest (let go, Tab, the
+   * pointer lost, a reach begun: no turn comes later); the turn made when the other hand is out of the way.
+   */
+  const turnHeld = (world: Readonly<World>): void => {
+    const t = s.turning;
+    if (!t) return;
+    const h = s[t.side];
+    const o = s[other(t.side)];
+    if (h.holds !== t.id || h.mode !== "carry" || world.hands[t.side].holds !== t.id || s.active !== t.side || o.holds !== null || o.mode !== "free" || o.line.length > 0) {
+      s.turning = null;
+      return;
+    }
+    if (t.left === null) {
+      t.waited++;
+      if (t.waited <= BOOM_TURN.waitTicks && !turnClear(other(t.side), { p: o.p, q: o.q, pinch: o.pinch, curl: o.curl }, t.half, t.boxes)) return;
+      h.turn = t.to;
+      t.left = t.boxes.length / 7 + BOOM_TURN.settleTicks;
+    } else if (--t.left <= 0) s.turning = null;
   };
   const reachTicks = (from: Vec3, to: Vec3) => Math.max(ticks(0.2), ticks(dist(from, to) * c.hands.motion.reachSecondsPerMetre[0]));
   const play = (h: Hand, line: Phase[]) => {
@@ -3397,7 +3486,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     } else if (event.type === "wheel") {
       if (!Number.isFinite(event.dy)) return;
       const notches = -event.dy / N.wheelUnitsPerNotch;
-      if (event.shift) turn(side, notches >= 0 ? 1 : -1);
+      if (event.shift) turn(world, side, notches >= 0 ? 1 : -1);
       else lift(side, notches * N.wheelMetresPerNotch);
     } else if (event.type === "key") {
       const what = doOf(event.code);
@@ -3431,7 +3520,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       } else if (what === "knock") {
         const free = h.holds === null && h.mode === "free" && h.line.length === 0 ? side : s[other(side)].holds === null && s[other(side)].mode === "free" && s[other(side)].line.length === 0 ? other(side) : null;
         if (free) knock(world, free);
-      } else if (what === "turn") turn(side, 1);
+      } else if (what === "turn") turn(world, side, 1);
       else if (what === "lift") lift(side, N.wheelMetresPerNotch);
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
       else if (what === "tip") {
@@ -3499,9 +3588,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (what === "help" && s.watchUp && s.right.holds === null) s.helpWaits = true;
     }
   };
-  const turn = (side: HandSide, by: number) => {
+  const turn = (world: Readonly<World>, side: HandSide, by: number) => {
     const h = s[side];
-    if (h.holds !== null && h.mode !== "latched") h.turn = (h.turn + by + TURNS.length) % TURNS.length;
+    if (h.holds === null || h.mode === "latched") return;
+    // (a turn that waits, BOOM_TURN, is counted on from, not lost: F twice is two turns)
+    const waits = s.turning && s.turning.side === side && s.turning.id === h.holds && s.turning.left === null ? s.turning.to : h.turn;
+    const to = (waits + by + TURNS.length) % TURNS.length;
+    s.turning = null;
+    if (!boomTurn(world, side, to)) h.turn = to;
   };
   const lift = (side: HandSide, by: number) => {
     const h = s[side];
@@ -3607,7 +3701,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (empty && !hovering) for (const ph of o.line) if (ph.to) goal = aside(side, goal, ph.to.p);
     // AND OUT OF THE BOOMBOX THE OTHER HAND HAS (the lead's B9229; clearOfBoom, above): the place asked, not a step,
     // so the hand comes there by its own lag and top speed
-    const boomAt = empty ? boomDepth(world, side) : null;
+    // (WHILE THAT BOOMBOX IS TURNED, BOOM_TURN: the place reckoned as F was pressed, out of the whole of its way)
+    const turned = empty && s.turning && s.turning.side === other(side) ? s.turning : null;
+    if (turned) goal = turned.aside;
+    const boomAt = empty && !turned ? boomDepth(world, side) : null;
     if (boomAt) {
       const free = (p: Vec3) => boomAt({ ...to, p }) <= 0;
       goal = clearOfBoom(side, goal, free);
@@ -3928,6 +4025,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       // (an Eject press that a hand has left, by this tick's keys and button too, is called off before either moves)
       ejectHeld(world);
+      turnHeld(world);
       // The engine advanced without this source (e.g. tracked hands). An R/L
       // key-up in the headset never reaches the mouse. Retire its old hold
       // on the skipped tick, before reading the headset's last contact.
