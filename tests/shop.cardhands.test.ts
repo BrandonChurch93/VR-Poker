@@ -14,6 +14,7 @@ import { handPoints } from "../src/hands/skeleton";
 import { getHouseCardLayout, hitTestHouseCardUv, type UvBox } from "../src/shop/card";
 import { CARD_HANDS_GAZE_TICKS, CARD_HANDS_REST_SECONDS, CARD_PLAYS, cardHands, cardPlayNames, presetOfCardPlay, tapPose } from "../src/shop/cardhands";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld, createCardTouchReader, fingerOnCard, TOUCH } from "../src/shop/touch";
+import { SERVED_BY_TICKS } from "./shop.collection-helper";
 
 const HZ = config.clock.tickHz;
 const EYES: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
@@ -21,16 +22,35 @@ const cardOf = (w: World) => w.things.list.find((t) => t.kind === "house_card")!
 const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 /** Plays a preset of the card by hands and writes down, tick by tick, what the shop read and what the script itself pressed. */
-const play = (name: string) => {
+const play = (name: "in-hand" | "where-it-lies", item: string, dollars: number) => {
   const preset = presetOfCardPlay(name);
   const night = startNight({ preset });
   const w = night.engine.world;
   const lay = { p: [...cardOf(w).p], q: [...cardOf(w).q] };
   const read: { tick: number; press: string }[] = [];
   const held: { tick: number; side: HandSide; facing: number; fromEyes: number; drawnOff: number; grip: string | null }[] = [];
-  for (let i = 0; i < gamePresets[preset].seconds * HZ; i++) {
+  const spends: { tick: number; what: string; to: string; dollars: number }[] = [];
+  const end = w.tick + gamePresets[preset].seconds * HZ;
+  let boughtAt = -1;
+  // Play every gesture, including Back and putting the card down, even on an early
+  // delivery. For a late one keep watching the same night, bounded from the first
+  // real fingertip press, not from the end of the camera preset (B9792).
+  let buyTick: number | undefined;
+  // The table runs before the shop: it seats the delivered object the tick
+  // after the shop closes the order. That tick is NOT extra time to sell it.
+  const awaitingDelivery = () => boughtAt >= 0
+    ? w.tick === boughtAt
+    : buyTick !== undefined && w.tick - buyTick < SERVED_BY_TICKS && !w.game.over;
+  while (w.tick < end || awaitingDelivery()) {
     night.engine.step(1);
-    for (const press of night.set.shop.cardTouch().presses) if (!press.startsWith("shop.hover:")) read.push({ tick: w.tick, press });
+    for (const press of night.set.shop.cardTouch().presses) {
+      if (press === "shop.buy") buyTick ??= w.tick;
+      if (!press.startsWith("shop.hover:")) read.push({ tick: w.tick, press });
+    }
+    for (const h of w.game.happenings) {
+      if (h.kind === "money_spent") spends.push({ tick: w.tick, what: h.what, to: h.to, dollars: h.dollars });
+    }
+    if (boughtAt < 0 && w.shop.bought.length) boughtAt = w.tick;
     const hc = cardOf(w);
     const pose = cardPoseOfWorld(w);
     if (pose?.how === "held" && hc.heldBy) {
@@ -40,6 +60,21 @@ const play = (name: string) => {
       held.push({ tick: w.tick, side: hc.heldBy, facing: (normal[0] * toEyes[0] + normal[1] * toEyes[1] + normal[2] * toEyes[2]) / d, fromEyes: d, drawnOff: far(pose.p, hc.p), grip: w.hands[hc.heldBy].grip });
     }
   }
+  console.log("B9792", name, { buyTick, spends, end, boughtAt, observedThrough: w.tick });
+  expect(buyTick, "Buy was tapped during the preset").toBeDefined();
+  expect(buyTick!).toBeLessThanOrEqual(end);
+  expect(spends.map(({ what, to, dollars }) => ({ what, to, dollars }))).toEqual([{ what: item, to: "house", dollars }]);
+  expect(spends[0].tick).toBeGreaterThanOrEqual(buyTick!);
+  expect(boughtAt, `${name}: not served within ${SERVED_BY_TICKS} ticks of Buy`).toBeGreaterThan(spends[0].tick);
+  expect(boughtAt - buyTick!).toBeLessThanOrEqual(SERVED_BY_TICKS);
+  expect(w.shop.bought).toHaveLength(1);
+  expect(w.shop.bought[0]).toMatchObject({ tick: boughtAt, item });
+  const delivered = w.things.list.filter((t) => t.id === w.shop.bought[0].uid);
+  expect(delivered).toHaveLength(1);
+  expect(delivered[0]).toMatchObject({ where: "table", heldBy: null });
+  expect(w.shop.orders).toEqual([]);
+  expect(w.shop.serve).toBeNull();
+  expect(w.shop.held).toEqual([]);
   return { night, w, lay, read, held };
 };
 
@@ -56,7 +91,7 @@ describe("the house card under the player's hands", () => {
   });
 
   it("picked up in one hand: the card opens, the other index taps a tag, a tile, Buy and Back, the thing is served, and the card is laid down shut where it lay", () => {
-    const { night, w, lay, read, held } = play("in-hand");
+    const { night, w, lay, read, held } = play("in-hand", "flare", 20);
     expect(read.map((r) => r.press)).toEqual(["shop.card.pick", "shop.category:Bad ideas", "shop.tile:flare", "shop.buy", "shop.back", "shop.card.put"]);
     expect(night.set.shop.refusedPresses()).toEqual([]);
     expect(night.set.shop.dispatchedEvents().map((e) => e.event)).toEqual(["buy.card", "buy.flare"]);
@@ -82,18 +117,11 @@ describe("the house card under the player's hands", () => {
   });
 
   it("tapped where it lies: the card opens under the finger, a tile, Buy and Back are tapped, and the thing is served", () => {
-    const { night, w, read, held } = play("where-it-lies");
+    const { night, w, read, held } = play("where-it-lies", "lighter", 10);
     expect(read.map((r) => r.press)).toEqual(["shop.card.pick", "shop.tile:lighter", "shop.buy", "shop.back"]);
     expect(held).toEqual([]);
     expect(night.set.shop.refusedPresses()).toEqual([]);
     expect(w.shop.bought.map((b) => b.item)).toEqual(["lighter"]);
-    const [lighter] = w.shop.bought;
-    const delivered = w.things.list.filter(t => t.id === lighter!.uid);
-    expect(delivered).toHaveLength(1);
-    expect(delivered[0]).toMatchObject({ where: "table", heldBy: null });
-    expect(w.shop.orders).toEqual([]);
-    expect(w.shop.serve).toBeNull();
-    expect(w.shop.held).toEqual([]);
     expect(w.shop.card.dollars).toBe(config.game.startStacks * config.game.stackValue + config.game.startRolls * config.game.rollValue - 10);
     expect(night.set.shop.dispatchedEvents().map(e => e.event)).toEqual(["buy.card", "buy.lighter"]);
     expect(w.shop.cardOpen).toBe(true);
