@@ -30,6 +30,7 @@ import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape, Upright } from "./port";
 import { moreOf } from "./system";
 import { exposedPrint } from "./print-pile";
+import { exposedStack } from "./stack-pile";
 
 /** The hands' fan thing lies this far below the middles of its cards (as in the hands' own fake table). */
 const FAN_OUT_M = FAN_PLATE_BELOW_MIDDLES_M;
@@ -230,11 +231,6 @@ const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
   return !k.flat && k.shape === "box" && k.size[0] !== k.size[2] ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] } : {};
 };
 
-// B10187: the closing hand can shift a resting stack sideways. In the
-// award replay the separation was 11.83 to 16.05 mm. Keep a neighbouring
-// pile 18 mm away independent. Thickness measures contact, not scatter.
-const STACK_COLUMN_M = 0.017;
-
 // B9759: at the seam between two stacks the nearer centre can be underneath.
 // The left pinch at 11017 was 18.956 mm from pot #11 and 18.993 mm from #8
 // resting directly on it. Resolve only the winning pile, not the distance
@@ -252,19 +248,18 @@ const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near:
     return near;
   }
   if (base.kind !== "stack") return near;
-  const lying = (s: ThingShape) => s.where === "table" && (s.owner === "You" || s.owner === null) &&
-    s.flatHalf && Math.hypot(point[0] - s.p[0], point[2] - s.p[2]) <= Math.min(...s.flatHalf) &&
-    world.things.list.some(t => t.id === s.id && lies(t) && t.asleep);
-  if (!lying(base) || point[1] < base.p[1] + base.halfHeight) return near;
-  let top = base;
-  for (;;) {
-    const next = near.find(s => s.kind === base.kind &&
-      Math.abs(s.p[1] - s.halfHeight - (top.p[1] + top.halfHeight)) <= 1e-6 &&
-      Math.hypot(s.p[0] - base.p[0], s.p[2] - base.p[2]) <= STACK_COLUMN_M && lying(s));
-    if (!next) break;
-    top = next;
-  }
-  if (top !== base && world.hands[hand].wrist.p[1] > top.p[1] + top.halfHeight) {
+  // B10380 (Dec 17, 2026): the stack the pinch comes down on, by the stacks' own outlines as they are turned and
+  // by what rests on what (stack-pile.ts), not by a 17 mm column about the lower stack's middle (B10187: there the
+  // closing hand had shifted a resting stack 11.83 to 16.05 mm; MEASURED since, the table's pile rule lays a stack
+  // on another up to 67 mm off along its long side and 31.5 mm along its short, and from 17 mm on the reach
+  // offered the stack under it). The pinch's point is carried straight down from the wrist's height, as for the
+  // photographs above: a reach from the side or from below the lower stack's top keeps its own order, a stack
+  // that moves or is a man's is not promoted, and nothing is read from the things' names.
+  if (point[1] < base.p[1] + base.halfHeight) return near;
+  const from: Vec3 = [point[0], world.hands[hand].wrist.p[1], point[2]];
+  const top = exposedStack(base, near, from, [0, -1, 0], s =>
+    (s.owner === "You" || s.owner === null) && world.things.list.some(t => t.id === s.id && lies(t) && t.asleep));
+  if (top !== base) {
     near.splice(near.indexOf(top), 1);
     near.unshift(top);
   }
