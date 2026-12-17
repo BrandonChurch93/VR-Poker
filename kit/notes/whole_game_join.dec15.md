@@ -811,3 +811,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED on Q39 b6b2cce8a178: the 7 unit files in no list 36/36 (4 files 29, 3 files 7).
 - B10291 (lead): private test proposals built off Q39, tests only, not on Q39 or T: F1-sim 5e8dd0d6c070, F2-takeoff ab7b55a8dc31 (control on O f70b4c7da374), F3-played 1914226c1820 (PLAYED.md, 6 line numbers). Running.
 - g_20 on Q39 is queued behind them (stopped twice at 22 s for order). A headset: UNKNOWN.
+
+### 8:32 AM MT Dec 17: B10297, next private links
+- MEASURED: Q40 711f2366b2 (table.sim test, shards only for a broken vessel), Q41 99c697c711 (table.takeoff F2b), Q42 fd973bf2ae (PLAYED.md, 6 line numbers) on Q39 b6b2cce8a1. 3 files, no runtime file. Private, not pushed, not on T.
+- Q42 checks queued behind g_20 (running). B10294 (owed.ts) received and HELD for the lead's word.
+- Mail 2216 to the lead: inputs, open red rows and tests not run for the next freeze candidate. Nothing is called MET. A real headset: UNKNOWN.
