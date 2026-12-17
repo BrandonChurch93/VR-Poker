@@ -33,6 +33,7 @@ import { qAxis, qMul, rot } from "../src/hands/math";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { FLAME_REACH_M, HEAD_REACH_M } from "../src/shop/hears";
+import { DARTBOARD, stuckDartsOf } from "../src/shop/stuck";
 import { aimedTurn } from "./shop.spray-aim";
 
 type Man = "Sal" | "Vince" | "Donnie";
@@ -568,5 +569,118 @@ describe("6. the bought things that tests/shop.by-hands.test.ts throws at Vince 
     expect(got.held, got.says).toBeGreaterThan(0);
     expect(got.tableRows.filter((r) => r.startsWith("hit on ")), got.says).toEqual([]);
     expect(got.heard.filter(onAMan), got.says).toEqual([]);
+  });
+});
+
+/**
+ * A bought dart taken by the left hand, the wrist then led back and forward through the room at 9 m/s on a line from
+ * over the felt before the player toward the place (x, y) of the back wall, and the fingers opened at the end of the
+ * swing (the wrist's own leading of tests/shop.stuck.test.ts, row 7). NOTHING is played by this row after the let-go:
+ * what the table and the shop then do is the game's.
+ */
+const dartLedAndLetGo = (aimX: number, up: number) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world as World;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  const hz = config.clock.tickHz;
+  const SPEED = 9, SWING = 0.5, BACK = 30;
+  const start: Vec3 = [-0.17, 1.35, 0.45];
+  let n = 0;
+  let swing: { from: number; dir: Vec3; ticks: number; w0: Vec3; q0: [number, number, number, number] | null } | null = null;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      if (n === 30) inputs.presses.push("shop.buy:darts");
+      if (swing && n >= swing.from) {
+        const k = n - swing.from;
+        const hand = inputs.hands.left;
+        if (swing.q0 === null) swing.q0 = [...hand.wrist.q] as [number, number, number, number];
+        const u = Math.min(1, (k + 1) / BACK);
+        const d = -0.5 * SWING + (k < BACK ? 0 : Math.min(k - BACK + 1, swing.ticks) * (SPEED / hz));
+        const to: Vec3 = [start[0] + swing.dir[0] * d, start[1] + swing.dir[1] * d, start[2] + swing.dir[2] * d];
+        hand.wrist = { p: [swing.w0[0] + (to[0] - swing.w0[0]) * u, swing.w0[1] + (to[1] - swing.w0[1]) * u, swing.w0[2] + (to[2] - swing.w0[2]) * u], q: qMul(qAxis([0, 1, 0], Math.PI * u), swing.q0) };
+        if (k >= BACK + swing.ticks) {
+          hand.pinch = 0;
+          hand.curl = [0, 0, 0, 0, 0];
+          hand.holds = null;
+        }
+        if (k > BACK + swing.ticks + 30) swing = null;
+      }
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  const before = new Set(world.things.list.map((t) => t.id));
+  let id: string | null = null;
+  for (let i = 0; i < 2400 && id === null; i++) {
+    night.engine.step(1);
+    const t = world.things.list.find((x) => !before.has(x.id) && x.kind === "dart");
+    if (t && t.asleep) id = t.id;
+  }
+  if (id === null) throw new Error("the darts were not served in 2,400 ticks");
+  night.engine.step(120);
+  hands.add([{ do: "take", hand: "left", thing: id }]);
+  night.engine.step(240);
+  expect(world.hands.left.holds, "the left hand did not take the dart").toBe(id);
+  const w0 = world.hands.left.wrist.p;
+  const far = Math.hypot(aimX - start[0], DARTBOARD.faceZ - start[2]);
+  const dn = Math.hypot(1, up);
+  swing = { from: n, dir: [(aimX - start[0]) / far / dn, up / dn, (DARTBOARD.faceZ - start[2]) / far / dn], ticks: Math.round((SWING / SPEED) * hz), w0: [w0[0], w0[1], w0[2]], q0: null };
+  const from = world.tick;
+  const soundsFrom = world.sound.events.length;
+  let seen = night.set.shop.dispatchedEvents().length;
+  const heard: string[] = [];
+  const tableRows: string[] = [];
+  let letGo = "never let go";
+  for (let i = 0; i < 300; i++) {
+    night.engine.step(1);
+    const all = night.set.shop.dispatchedEvents();
+    for (; seen < all.length; seen++) heard.push(`${all[seen]!.event} on tick ${world.tick}`);
+    const t = world.things.list.find((x) => x.id === id)!;
+    if (letGo === "never let go" && t.heldBy === null) letGo = `let go on tick ${world.tick} at ${Math.hypot(t.v[0], t.v[1], t.v[2]).toFixed(2)} m/s (${t.v.map((c) => c.toFixed(2)).join(", ")})`;
+    for (const h of world.things.happened) if (h.id === id) tableRows.push(`${h.what} on ${h.on} at ${h.speed.toFixed(2)} on tick ${world.tick}`);
+    for (const p of world.hands.presses) expect(p.startsWith("shop.use:") || p.startsWith("shop.hands:"), `a use was pressed on tick ${world.tick}: ${p}`).toBe(false);
+  }
+  const stuck = stuckDartsOf(world).filter((r) => r.id === id);
+  const sounds = world.sound.events.slice(soundsFrom).filter((r) => r.id.startsWith("darts.")).map((r) => `${r.id}@${r.tick}`);
+  const t = world.things.list.find((x) => x.id === id);
+  const row = stuck[0];
+  const off = row ? Math.hypot(row.p[0] - DARTBOARD.at[0], row.p[1] - DARTBOARD.at[1]) : NaN;
+  const says = `the dart ${id}, swung from tick ${from} toward x ${aimX.toFixed(2)} of the back wall, rising ${up}: ${letGo}; the table's rows: ${tableRows.join(", ") || "none"}; world.shop.stuck holds: ${stuck.map((r) => `${r.id} in ${r.on}${r.bull === true ? ", bull" : ""} at (${r.p.map((c) => c.toFixed(3)).join(", ")})`).join("; ") || "nothing of it"}${row ? `, its middle ${mm(off)} from the board's middle seen from the front (radius ${mm(DARTBOARD.radius)})` : ""}; dart sounds: ${sounds.join(", ") || "none"}; the shop heard: ${heard.join(", ") || "nothing"}; the dart ended where "${String(t?.where)}"`;
+  return { id, stuck, sounds, heard, says };
+};
+
+describe("5. a bought dart thrown at the dartboard by a led wrist, nothing played after the let-go (kit/13-SHOP.md, section 5, darts: \"They stick in the dartboard, the plaster, a crate or the rail\")", () => {
+  // tests/shop.stuck.test.ts, row 7, leads the same wrist and then plays the table's half itself (it sends the dart
+  // away). tests/hands.mouse-dartboard.test.ts throws by the mouse's own aimed let-go. Here the wrist is led, the
+  // fingers open, and the row plays nothing more.
+  // The two lines of the wrist were found by trying nine (Dec 16, 2026, 7:41 PM MT): aimed straight at the board's
+  // middle and rising 0.47 the dart stands 5 cm left of it; aimed 55 mm right of it and rising 0.462 it stands in
+  // the bull.
+  it("thrown into the bull: it stands in the dartboard in world.shop.stuck with its bull said, darts.board is asked for once, darts.wall never, and use.darts.bull is raised once", () => {
+    const got = dartLedAndLetGo(DARTBOARD.at[0] + 0.055, 0.462);
+    console.log(`MEASURED 5, dart in the bull: ${got.says}`);
+    expect(got.stuck.map((r) => `${r.on} ${String(r.bull)}`), got.says).toEqual(["dartboard true"]);
+    expect(got.sounds.map((s) => s.split("@")[0]), got.says).toEqual(["darts.board"]);
+    expect(got.heard.filter((h) => h.startsWith("use.darts.bull ")).length, got.says).toBe(1);
+    expect(got.heard.filter((h) => onAMan(h) && !h.startsWith("use.darts.bull ")), got.says).toEqual([]);
+  });
+  it("thrown at the board off the bull: it stands in the dartboard with no bull said, darts.board is asked for once, darts.wall never, and use.darts.bull is not raised", () => {
+    const got = dartLedAndLetGo(DARTBOARD.at[0], 0.47);
+    console.log(`MEASURED 5, dart at the board: ${got.says}`);
+    expect(got.stuck.map((r) => `${r.on} ${String(r.bull)}`), got.says).toEqual(["dartboard undefined"]);
+    expect(got.sounds.map((s) => s.split("@")[0]), got.says).toEqual(["darts.board"]);
+    expect(got.heard.filter((h) => h.startsWith("use.darts.bull ")), got.says).toEqual([]);
+    expect(got.heard.filter((h) => onAMan(h) && !h.startsWith("use.darts.bull ")), got.says).toEqual([]);
+  });
+  it("the other arm, thrown at the bare back wall a metre to the right of the board's middle: it stands in the wall, darts.wall is asked for once, darts.board never, and no bull", () => {
+    const got = dartLedAndLetGo(DARTBOARD.at[0] + 1.0, 0.47);
+    console.log(`MEASURED 5, dart at the wall: ${got.says}`);
+    expect(got.stuck.map((r) => r.on), got.says).toEqual(["wall"]);
+    expect(got.sounds.map((s) => s.split("@")[0]), got.says).toEqual(["darts.wall"]);
+    expect(got.heard.filter((h) => h.startsWith("use.darts.bull ")), got.says).toEqual([]);
+    expect(got.heard.filter((h) => onAMan(h) && !h.startsWith("use.darts.bull ")), got.says).toEqual([]);
   });
 });
