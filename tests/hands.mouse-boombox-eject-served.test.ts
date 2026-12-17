@@ -269,10 +269,13 @@ const takenOnce = (nth: number, which: "own" | "across") => {
 };
 
 /**
- * The rows. Not among them: the second boombox in the LEFT hand, the hand on its side. That one is an OPEN DEFECT
- * (the lead's B9724) and its row is kept apart from these.
+ * The rows. OPEN DEFECT (the lead's B9724: "keep that one on the red branch and name it as an open defect"): the
+ * second boombox in the LEFT hand, the hand on its side. MEASURED with the mend of `eject`: of the poses tried all
+ * round the key, every one out of the boombox is 14.5 mm at the most from the carrying hand's joints
+ * (EJECT.clearM 30 mm); the carrying fingers lie by the key at that grip (graspPose, src/hands/poses.ts). Its row
+ * is red until the grip is mended; what the press does meanwhile is held by the row at the foot.
  */
-const ROWS: readonly (readonly [number, "own" | "across"])[] = [[0, "own"], [2, "own"], [0, "across"], [1, "across"]];
+const ROWS: readonly (readonly [number, "own" | "across"])[] = [[0, "own"], [1, "own"], [2, "own"], [0, "across"], [1, "across"]];
 
 describe("Shift and T on each of three served boomboxes, first take (B9701, B9709)", () => {
   // (the third lies past the reach of the hand across: tests/hands.mouse-boombox-top.test.ts prints that take)
