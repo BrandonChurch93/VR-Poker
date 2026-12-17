@@ -190,7 +190,8 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
           ...(s.rolls !== undefined ? { rolls: s.rolls } : {}),
         }));
         const inputs = spends.length > 0 ? [...world.hands.moves, ...spends] : world.hands.moves;
-        night.step(inputs);
+        // B10269 (trial): the night is told what the reader holds and has not committed, for the ante's nudge alone.
+        night.step(inputs, world.hands.reading);
         if (night.over || night.stepNumber !== prompt) physicalShort = 0;
         else if (added > 0 && world.hands.moves.some(m => m.do === "push_stacks" && m.stacks === added) &&
           night.events.slice(shown).some(e => e.kind === "move_refused" && e.tried === "push_stacks" && e.reason === "too_few")) {

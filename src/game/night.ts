@@ -80,13 +80,50 @@ export interface Night {
   readonly nextStepTick: number | null;
   /** The tick the next nudge of a slow player comes due on (nudge_due is recorded on it while he still has
    * not moved), by the nudge times of the step he is waited on at. Null when the table waits on a man, on a
-   * step with no nudges, or when every nudge of this wait has been said. Read only: nothing is counted or moved. */
+   * step with no nudges, or when every nudge of this wait has been said. Read only: nothing is counted or moved.
+   * B10269 (trial): while an ante nudge is held it stays the tick the wait ran out on, a tick that is past: the
+   * nudge may then be told on any tick up to the hold's last (lastNudgeHold.untilTick). */
   readonly nextNudgeTick: number | null;
   /** A number that goes up each time the thing waited for changes. */
   readonly stepNumber: number;
-  /** Steps one tick. `given` are the player's moves that commit on this tick (only read when the night has no player of its own). */
-  step(given?: readonly PlayerInput[]): void;
+  /**
+   * Steps one tick. `given` are the player's moves that commit on this tick (only read when the night has no player of its own).
+   * `reading` (B10269, trial) are the moves his hands have made that the reader has not committed yet: what
+   * `world.hands.reading` holds on this tick. Left out, nothing is ever held.
+   */
+  step(given?: readonly PlayerInput[], reading?: readonly PendingRead[]): void;
+  /**
+   * B10269 (trial): the last ante nudge that was held back, or null when none has been, so that no hold is silent:
+   * which nudge, the tick its wait ran out, the tick it could be held to at the longest, and how the hold ended.
+   * One record, the last: no list of them is kept.
+   */
+  readonly lastNudgeHold: NudgeHold | null;
   result(): NightResult;
+}
+
+/** B10269 (trial): a move of the player's hands that the reader holds and has not committed yet (world.hands.reading). */
+export interface PendingRead {
+  readonly sinceTick: number;
+  readonly commitTick: number;
+  readonly input: PlayerInput;
+}
+/** B10269 (trial): one ante nudge held back for a stack of the player's that lies past his line and is not yet read. */
+export interface NudgeHold {
+  readonly hand: number;
+  readonly which: number;
+  /** The tick the game's wait ran out on: nudge_due stood on it before B10269. */
+  readonly dueTick: number;
+  /** The last tick of the hold at the longest: the tick the reader said it commits on, as said on dueTick. Never moved later. */
+  readonly untilTick: number;
+  /** The tick the hold ended on, or -1 while it lasts. */
+  endTick: number;
+  /**
+   * "wait_over": the wait on his ante ended while the nudge was held (the ante was taken, or he left the table or
+   * the night ended), and no nudge was told. Else the nudge was told on endTick: "not_pending" (the reader no
+   * longer held an ante that would pay: the stack was taken back, or its push was refused), or "time_ran_out"
+   * (untilTick came and the ante was not taken).
+   */
+  ended: "" | "wait_over" | "not_pending" | "time_ran_out";
 }
 
 /** Plays one whole night and gives out its list. */
@@ -253,6 +290,9 @@ export const createNight = (options: NightOptions = {}): Night => {
   let planWhy: Why | null = null;
   let refusedTries = 0;
   let nudgesSaid = 0;
+  // B10269 (trial): the ante nudge that is held back now, or null; and the last hold there was (the same one while it lasts).
+  let nudgeHold: NudgeHold | null = null;
+  let lastNudgeHold: NudgeHold | null = null;
   const thingsLeft = [...(options.things ?? [])];
 
   const nudgeTimes = (s: Step): { about: NudgeDue["about"]; at: readonly number[] } | null => {
@@ -283,6 +323,13 @@ export const createNight = (options: NightOptions = {}): Night => {
     meanwhileAsked = false;
     refusedTries = 0;
     nudgesSaid = 0;
+    if (nudgeHold) {
+      // The step that was waited on is over while its nudge was held (the ante was taken, he left, the night
+      // ended): the hold ends with it, so no hold of one ante is carried to another step or another hand.
+      nudgeHold.endTick = clock.tick;
+      nudgeHold.ended = "wait_over";
+      nudgeHold = null;
+    }
     planInput = null;
     planWhy = null;
     if (!step) return;
@@ -301,7 +348,7 @@ export const createNight = (options: NightOptions = {}): Night => {
   look();
 
   let closed = false;
-  const tickOnce = (given: readonly PlayerInput[]): void => {
+  const tickOnce = (given: readonly PlayerInput[], reading: readonly PendingRead[]): void => {
     if (game.over) return;
     if (clock.tick > maxTicks) throw new Error(`The night with seed ${seed} did not end in ${maxTicks} ticks.`);
     game.tick = clock.tick;
@@ -362,7 +409,36 @@ export const createNight = (options: NightOptions = {}): Night => {
           }
         }
         // B10269 (trial): the ante is still waited for after this tick's moves, and its wait has run out.
-        if (anteNudge && !game.over && stillAt(current) && nudgeIsDue()) tellNudge();
+        if (anteNudge && !game.over && stillAt(current) && nudgeIsDue()) {
+          // A stack of his that lies past his line, let go, and that the reader will tell as an ante that pays:
+          // the nudge is held for it, ONCE and for no longer than the reader's own commit time. It is held from
+          // the tick the wait ran out to the tick the reader said then that it commits on, and that tick is never
+          // moved later: a stack taken up and laid again does not hold the nudge longer. An idle player, a stack
+          // taken back and a push that would not pay are nudged as before. The later nudges keep their own times.
+          const need = Math.min(n.anteStacks, view.seats.You.stacks);
+          const commitTicks = ticksOf(n, n.commitSeconds);
+          // A reading that is not whole (no move, ticks that are no whole numbers, a let-go that is still to come, a
+          // commit that is past or further off than one commit time) holds nothing. Nothing here pays an ante or
+          // tells the game a move: only the game's own taking of a committed move ends the wait.
+          const pays = (Array.isArray(reading) ? reading : []).find((r) =>
+            !!r && !!r.input && r.input.do === "push_stacks" && Number.isInteger(r.input.stacks) && r.input.stacks >= need && need > 0 &&
+            Number.isInteger(r.sinceTick) && Number.isInteger(r.commitTick) &&
+            r.sinceTick <= clock.tick && r.commitTick > clock.tick && r.commitTick - clock.tick <= commitTicks);
+          const which = nudgesSaid + 1;
+          if (!nudgeHold && pays) {
+            nudgeHold = { hand: view.handNumber, which, dueTick: clock.tick, untilTick: pays.commitTick, endTick: -1, ended: "" };
+            lastNudgeHold = nudgeHold;
+          } else if (nudgeHold && pays && clock.tick < nudgeHold.untilTick) {
+            // still held
+          } else {
+            if (nudgeHold) {
+              nudgeHold.endTick = clock.tick;
+              nudgeHold.ended = pays ? "time_ran_out" : "not_pending";
+              nudgeHold = null;
+            }
+            tellNudge();
+          }
+        }
       } else if (!player) {
         // What he does while a man's or the dealer's step is waited on (getting up between hands included).
         for (const input of given) if (!game.over) tryInput(input);
@@ -450,7 +526,10 @@ export const createNight = (options: NightOptions = {}): Night => {
     get stepNumber() {
       return stepNumber;
     },
-    step: (given = []) => tickOnce(given),
+    step: (given = [], reading = []) => tickOnce(given, reading),
+    get lastNudgeHold() {
+      return lastNudgeHold;
+    },
     result,
   };
 };
