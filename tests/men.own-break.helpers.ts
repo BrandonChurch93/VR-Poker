@@ -38,14 +38,21 @@ export type ExchangeFrame = ReturnType<typeof observeBreak>;
 export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeFrame[]): boolean => {
   if (!paid.length || !frames.length) return false;
   const { since, man, first: stamp } = paid[0]!;
-  const bet = man === "Donnie", count = bet ? 2 : 4;
-  const move = bet ? "bet" : "raise", action = bet ? "push a bet" : "raise";
-  const clip = bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
+  // B9529: Donnie's call of one stack out of his own roll, none of his lying (B9404; night.first seed 2, since
+  // 41524). The same exchange as his bet's, read as strictly: the roll his hand's on step 2 and away on step 3,
+  // the five stacks touched on step 3 in one column over where it lay, the four of change let go on step 8, the
+  // paid one on step 12. Every other shape is read as it was.
+  const call = man === "Donnie" && paid[0]!.kind === "call";
+  const bet = man === "Donnie", count = call ? 1 : bet ? 2 : 4;
+  const move = call ? "call" : bet ? "bet" : "raise", action = call ? "call" : bet ? "push a bet" : "raise";
+  const clip = call ? "donnie.action.call.3" : bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
   const places = moneySpots(man), [rx, rz] = places.roll.at;
   const lay = [rx, TABLE.feltY + r, rz];
   const lying = frames[0]!.pieces.find(p => p.kind === "roll")?.lying;
-  if (lying !== 1 && (bet || lying !== 3)) return false;
+  if (lying !== 0 && lying !== 1 && lying !== 3) return false;
+  if (call ? lying !== 0 : lying === 0 || bet && lying === 3) return false;
   const meet = bet ? 6 : 9, open = meet - 3, backAt = meet + (count - lying === 1 ? 2 : 1);
+  const payAt = call ? 12 : meet + 7;
   const total = lying + 5;
   if (paid.length !== count || frames.length !== (backAt - open + 1) * k + 1 ||
       stamp > since || since - stamp >= k || count - lying === 3 && since !== stamp) return false;
@@ -61,15 +68,15 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
     const [x, z] = places.stacks[pile]!.at, from = stacks[i]!.from;
     return Math.hypot(from[0]! - x, from[2]! - z) <= 0.005 && Math.abs(from[1]! - TABLE.feltY - height * (layer + 0.5)) <= 1e-6;
   };
-  if (lying === 1 ? !near(0, 1, 0) : !near(0, 1, 1) ||
-      !(near(1, 0, 0) && near(2, 1, 0) || near(2, 0, 0) && near(1, 1, 0))) return false;
+  if (lying !== 0 && (lying === 1 ? !near(0, 1, 0) : !near(0, 1, 1) ||
+      !(near(1, 0, 0) && near(2, 1, 0) || near(2, 0, 0) && near(1, 1, 0)))) return false;
   for (const [i, stack] of pot.entries()) {
     const row = paid.find(p => p.id === stack.id);
     const take = i < lying ? meet : open;
     if (!row || row.man !== man || row.kind !== move || row.action !== action || row.variant !== 2 ||
         row.since !== since || row.first !== stamp || row.nth !== i || row.of !== count || row.steps !== "hand" ||
         row.drawnAtTouch !== clip + "@" + take || row.touch !== since + take * k ||
-        row.letGo !== since + (meet + 7) * k || row.cutAt !== null || row.movedBefore !== 0 || row.padTouch < 0 ||
+        row.letGo !== since + payAt * k || row.cutAt !== null || row.movedBefore !== 0 || row.padTouch < 0 ||
         row.padMost > 0.03 || row.holdMost > 0.03 || row.stepMost > 0.06 ||
         distance(row.from, i < lying ? stack.from : lay) > 1e-6) return false;
   }
@@ -92,7 +99,7 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
       if (!p || !same(p) || p.kind !== "stack" || p.move !== (back ? "change_out" : move) ||
           p.nth !== (back ? i - lying : i) || p.of !== (back ? 5 : count) || p.fromHand !== (i >= lying) ||
           p.owner !== (back ? man : null) || p.spot !== (back ? "pile" : "pot") ||
-          back && p.pile !== (i - count) % 2 || p.touch !== since + take * k || p.release !== since + (back ? backAt : meet + 7) * k ||
+          back && p.pile !== (call ? i : i - count) % 2 || p.touch !== since + take * k || p.release !== since + (back ? backAt : payAt) * k ||
           p.visible !== (i < lying || broken) || p.part !== (riding ? "rides" : "stands") ||
           riding && p.pad > 0.03 || distance(p.from, i < lying ? stack.from : lay) > 1e-6) return false;
       if (!riding || i < lying && t === meet * k) return distance(p.pos, p.from) < 1e-6;
