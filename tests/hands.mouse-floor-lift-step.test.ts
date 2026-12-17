@@ -12,7 +12,8 @@
 // longest steps is printed (its saved state, as text read back): which stage of the hand's line the step is in.
 // The hand the source asked for (hands.more.real) and the solid hand that is shown (hands.wrist) are printed too.
 //
-// RED as committed (this tree, f424871323): 2 failed, 3 passed.
+// RED as committed (this tree, f424871323): 2 failed, 2 passed of 4 (the boombox row makes both of its lifts).
+// (The message of e4312914df says "3 passed": that count is wrong, 2 is right.)
 //   - right hand: 366.70 mm at tick 1693. The source asked a step of 36.67 mm (its top step); the solid hand was put
 //     327.00 mm over the asked one on that tick (blocked false to true, lag 0 to 327.00 mm). The mouse's stage is the
 //     carry (carried 8 to 9, no line, lift 0, pastArm false, pastFurniture null), 56 ticks before E goes up: not a
