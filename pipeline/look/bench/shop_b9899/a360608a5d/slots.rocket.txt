@@ -1,0 +1,32 @@
+night.later seed 1987, autoplay; buys ["bottle_rocket","darts","darts","lighter","lighter","lighter","lighter","lighter"]; the first piece taken and laid back; the head stays on the table; read to tick 11553; the cap 8 things, 3 orders by the floor
+  order 1 bottle_rocket: pressed 1 (standing 0), paid 6, row 850, lies 851 (+850)
+  order 2 darts: pressed 1331 (standing 1), paid 1533, row 2192, lies 2193 (+862)
+  order 3 darts: pressed 2222 (standing 4), paid 2298, row 2964, lies 2965 (+743)
+  order 4 lighter: pressed 2994 (standing 7), paid 3025, row 3743, lies 3744 (+750)
+  order 5 lighter: pressed 3773 (standing 8), paid 4750, row 5436, lies 5437 (+1664)
+  order 6 lighter: pressed 5466 (standing 8), paid 6509, row 7228, lies 7229 (+1763)
+  order 7 lighter: pressed 7258 (standing 8), paid 8345, row 8904, lies 8905 (+1647)
+  order 8 lighter: pressed 8934 (standing 8), paid 10015, row 10952, lies 10953 (+2019)
+  debits 8; the player's dollars 50; most bought things standing at once 8; standing at the end bought.1 table, bought.2 floor, bought.2.2 floor, bought.2.3 floor, bought.5 table, bought.6 table, bought.7 table, bought.8 table; in line []; the night over false
+  1 event buy.card; standing 0
+  850 event buy.bottle_rocket; standing 1
+  911 the right hand is asked to take bought.1 (yaw 90, palm 655 of 747 mm)
+  1061 the right hand holds bought.1
+  1161 mayTakeOff(bought.1) false since 1101: stack.Donnie.6 (stack, where table, y 0.761 over 0.760) is on it or over its outline; yaw 32, palm 665 of 747 mm; the cap sees it true, 13 degrees off
+  1301 laid back: bought.1 where table, held by null, at rest, yaw 32, palm 665 of 747 mm, mayTakeOff false: stack.Donnie.6 (stack, where table, y 0.761 over 0.760) is on it or over its outline
+  2192 event buy.darts; standing 4
+  2964 event buy.again; standing 7
+  3743 event buy.lighter; standing 8
+  4404 Sal's hand is named bought.3 (since 4404); standing 8; in line ["lighter"]
+  4632 the naming ends; bought.3 is away
+  5436 event buy.again; standing 8
+  6158 Sal's hand is named bought.3.2 (since 6158); standing 8; in line ["lighter"]
+  6386 the naming ends; bought.3.2 is away
+  7228 event buy.again; standing 8
+  8116 Sal's hand is named bought.3.3 (since 8116); standing 8; in line ["lighter"]
+  8344 the naming ends; bought.3.3 is away
+  8904 event buy.again; standing 8
+  9786 Sal's hand is named bought.4 (since 9786); standing 8; in line ["lighter"]
+  9914 mayTakeOff(bought.1) true again, after 8813 ticks
+  10014 the naming ends; bought.4 is away
+  10952 event buy.again; standing 8

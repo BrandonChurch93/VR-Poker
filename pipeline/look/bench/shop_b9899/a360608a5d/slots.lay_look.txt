@@ -1,0 +1,25 @@
+night.later seed 1987, autoplay; buys ["darts","darts","darts","darts","lighter","lighter"]; the first piece taken and laid back; the head looks round; read to tick 6298; the cap 8 things, 3 orders by the floor
+  order 1 darts: pressed 1 (standing 0), paid 6, row 850, lies 851 (+850)
+  order 2 darts: pressed 1331 (standing 3), paid 1509, row 2168, lies 2169 (+838)
+  order 3 darts: pressed 2198 (standing 6), paid 2721, row 3388, lies 3389 (+1191)
+  order 4 darts: pressed 3418 (standing 6), paid 3492, row 4103, lies 4104 (+686)
+  order 5 lighter: pressed 4133 (standing 6), paid 4210, row 4899, lies 4900 (+767)
+  order 6 lighter: pressed 4929 (standing 7), paid 4961, row 5697, lies 5698 (+769)
+  debits 6; the player's dollars 80; most bought things standing at once 8; standing at the end bought.3 table, bought.3.2 table, bought.3.3 table, bought.4 table, bought.4.2 table, bought.4.3 table, bought.5 table, bought.6 table; in line []; the night over false
+  1 event buy.card; standing 0
+  850 event buy.darts; standing 3
+  911 the right hand is asked to take bought.1 (yaw 0, palm 728 of 747 mm)
+  1008 mayTakeOff(bought.1.2) false since 948: yaw 0, palm 724 of 747 mm; the cap sees it true, 1 degrees off
+  1008 mayTakeOff(bought.1.3) false since 948: yaw 0, palm 722 of 747 mm; the cap sees it true, 2 degrees off
+  1061 the right hand holds bought.1
+  1090 mayTakeOff(bought.1.2) true again, after 142 ticks
+  1090 mayTakeOff(bought.1.3) true again, after 142 ticks
+  1156 mayTakeOff(bought.1) false since 1096: yaw -63, palm 752 of 747 mm; the cap sees it true, 13 degrees off
+  1301 laid back: bought.1 where table, held by null, at rest, yaw -63, palm 752 of 747 mm, mayTakeOff false
+  2168 event buy.again; standing 6
+  2724 the cap names order bought.1 to go: bought.1 99 degrees off, bought.1.2 101 degrees off, bought.1.3 102 degrees off
+  3388 event buy.again; standing 6
+  3496 the cap names order bought.2 to go: bought.2 152 degrees off, bought.2.2 152 degrees off, bought.2.3 152 degrees off
+  4103 event buy.again; standing 6
+  4899 event buy.lighter; standing 7
+  5697 event buy.again; standing 8

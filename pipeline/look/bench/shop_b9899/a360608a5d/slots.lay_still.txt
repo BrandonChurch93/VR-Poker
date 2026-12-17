@@ -1,0 +1,35 @@
+night.later seed 1987, autoplay; buys ["darts","darts","darts","darts","lighter","lighter"]; the first piece taken and laid back; the head stays on the table; read to tick 10444; the cap 8 things, 3 orders by the floor
+  order 1 darts: pressed 1 (standing 0), paid 6, row 850, lies 851 (+850)
+  order 2 darts: pressed 1331 (standing 3), paid 1509, row 2168, lies 2169 (+838)
+  order 3 darts: pressed 2198 (standing 6), paid 3121, row 3731, lies 3732 (+1534)
+  order 4 darts: pressed 3761 (standing 8), paid 5326, row 6283, lies 6284 (+2523)
+  order 5 lighter: pressed 6313 (standing 8), paid 7185, row 8101, lies 8102 (+1789)
+  order 6 lighter: pressed 8131 (standing 8), paid 9026, row 9843, lies 9844 (+1713)
+  debits 6; the player's dollars 70; most bought things standing at once 8; standing at the end bought.1 table, bought.3.2 table, bought.3.3 table, bought.4 floor, bought.4.2 floor, bought.4.3 floor, bought.5 table, bought.6 table; in line []; the night over false
+  1 event buy.card; standing 0
+  850 event buy.darts; standing 3
+  911 the right hand is asked to take bought.1 (yaw 0, palm 728 of 747 mm)
+  1008 mayTakeOff(bought.1.2) false since 948: yaw 0, palm 724 of 747 mm; the cap sees it true, 1 degrees off
+  1008 mayTakeOff(bought.1.3) false since 948: yaw 0, palm 722 of 747 mm; the cap sees it true, 2 degrees off
+  1061 the right hand holds bought.1
+  1090 mayTakeOff(bought.1.2) true again, after 142 ticks
+  1090 mayTakeOff(bought.1.3) true again, after 142 ticks
+  1156 mayTakeOff(bought.1) false since 1096: yaw -63, palm 752 of 747 mm; the cap sees it true, 13 degrees off
+  1301 laid back: bought.1 where table, held by null, at rest, yaw -63, palm 752 of 747 mm, mayTakeOff false
+  2168 event buy.again; standing 6
+  2873 Sal's hand is named bought.1.2 (since 2873); standing 6; in line ["darts"]
+  3101 the naming ends; bought.1.2 is away
+  3731 event buy.again; standing 8
+  4515 Sal's hand is named bought.1.3 (since 4515); standing 8; in line ["darts"]
+  4743 the naming ends; bought.1.3 is away
+  4791 Sal's hand is named bought.2 (since 4791); standing 7; in line ["darts"]
+  5019 the naming ends; bought.2 is away
+  5020 Sal's hand is named bought.2.2 (since 5020); standing 6; in line ["darts"]
+  5248 the naming ends; bought.2.2 is away
+  6283 event buy.again; standing 8
+  6956 Sal's hand is named bought.2.3 (since 6956); standing 8; in line ["lighter"]
+  7184 the naming ends; bought.2.3 is away
+  8101 event buy.lighter; standing 8
+  8797 Sal's hand is named bought.3 (since 8797); standing 8; in line ["lighter"]
+  9025 the naming ends; bought.3 is away
+  9843 event buy.again; standing 8

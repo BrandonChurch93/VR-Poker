@@ -1,0 +1,27 @@
+night.later seed 1987, autoplay; buys ["darts","darts","darts","darts","lighter","lighter"]; the first piece left as served; the head stays on the table; read to tick 10328; the cap 8 things, 3 orders by the floor
+  order 1 darts: pressed 1 (standing 0), paid 6, row 850, lies 851 (+850)
+  order 2 darts: pressed 880 (standing 3), paid 1081, row 2042, lies 2043 (+1163)
+  order 3 darts: pressed 2072 (standing 6), paid 2995, row 3615, lies 3616 (+1544)
+  order 4 darts: pressed 3645 (standing 8), paid 5210, row 6167, lies 6168 (+2523)
+  order 5 lighter: pressed 6197 (standing 8), paid 7069, row 7985, lies 7986 (+1789)
+  order 6 lighter: pressed 8015 (standing 8), paid 8910, row 9727, lies 9728 (+1713)
+  debits 6; the player's dollars 70; most bought things standing at once 8; standing at the end bought.3 table, bought.3.2 table, bought.3.3 table, bought.4 table, bought.4.2 table, bought.4.3 table, bought.5 table, bought.6 table; in line []; the night over false
+  1 event buy.card; standing 0
+  850 event buy.darts; standing 3
+  2042 event buy.again; standing 6
+  2747 Sal's hand is named bought.1 (since 2747); standing 6; in line ["darts"]
+  2975 the naming ends; bought.1 is away
+  3615 event buy.again; standing 8
+  4399 Sal's hand is named bought.1.2 (since 4399); standing 8; in line ["darts"]
+  4627 the naming ends; bought.1.2 is away
+  4675 Sal's hand is named bought.1.3 (since 4675); standing 7; in line ["darts"]
+  4903 the naming ends; bought.1.3 is away
+  4904 Sal's hand is named bought.2 (since 4904); standing 6; in line ["darts"]
+  5132 the naming ends; bought.2 is away
+  6167 event buy.again; standing 8
+  6840 Sal's hand is named bought.2.2 (since 6840); standing 8; in line ["lighter"]
+  7068 the naming ends; bought.2.2 is away
+  7985 event buy.lighter; standing 8
+  8681 Sal's hand is named bought.2.3 (since 8681); standing 8; in line ["lighter"]
+  8909 the naming ends; bought.2.3 is away
+  9727 event buy.again; standing 8

@@ -1,0 +1,54 @@
+order 7 camera: head 5723 to debit 6942 = 1219 ticks; by class {'serve': 61, 'talk': 310, 'gameflag': 172, 'must': 436, 'open': 240}
+   5723-5783 (61) serve [queued] pending push_pot/Sal
+   5784-6090 (307) talk [queued] pending push_pot/Sal
+   6091-6255 (165) gameflag:W [queued] pending push_pot/Sal
+   6256-6391 (136) must:push the pot [queued] pending end_hand/Sal
+   6396-6503 (108) must:gather the cards [queued] pending start_hand/Sal
+   6516-6655 (140) must:call the ante [waiting] pending ante/Donnie
+   6656-6707 (52) must:ante [waiting] pending ante/You
+   6708-6900 (193) open [waiting] pending ante/You
+   6904-6940 (37) open [waiting] pending shuffle/Sal
+   windows with no must of his body: [(5723, 533), (6392, 4), (6504, 12), (6708, 234)]
+order 8 boombox: head 8111 to debit 8350 = 239 ticks; by class {'serve': 1, 'open': 103, 'talk': 81, 'gameflag': 2, 'must': 52}
+   8130-8188 (59) talk [waiting] pending turn/You
+   8189-8213 (25) open [waiting] pending turn/You
+   8216-8267 (52) must:take a fold [waiting] pending turn/Vince
+   8268-8289 (22) talk [waiting] pending turn/Vince
+   8290-8348 (59) open [waiting] pending turn/Vince
+   windows with no must of his body: [(8111, 105), (8268, 82)]
+order 9 hairspray: head 9915 to debit 10541 = 626 ticks; by class {'serve': 1, 'talk': 153, 'gameflag': 191, 'must': 160, 'open': 121}
+   9916-9960 (45) talk [queued] pending draw/Vince
+   9964-10043 (80) must:deal the draw [queued] pending draw/Sal
+   10044-10162 (119) open [waiting] pending draw/Sal
+   10163-10214 (52) talk [waiting] pending draw/Sal
+   10216-10295 (80) must:dealer draws [waiting] pending open_round/Sal
+   10296-10351 (56) talk [waiting] pending open_round/Sal
+   10352-10538 (187) gameflag:W [waiting] pending open_round/Sal
+   windows with no must of his body: [(9915, 49), (10044, 172), (10296, 245)]
+order 6 quarters: head 4715 to debit 4830 = 115 ticks; by class {'serve': 61, 'talk': 12, 'gameflag': 3, 'open': 39}
+   4715-4775 (61) serve [queued] pending turn/Vince
+   4792-4828 (37) open [waiting] pending turn/Sal
+   windows with no must of his body: [(4715, 115)]
+order 3 peanuts: head 2236 to debit 2297 = 61 ticks; by class {'serve': 60, 'open': 1}
+   2236-2295 (60) serve [queued] pending turn/Donnie
+   windows with no must of his body: [(2236, 61)]
+order_6 quarters queued 77 {'serve': 61, 'talk': 12, 'flag': 3, 'open': 1} {}
+order_6 quarters waiting 37 {'open': 37} {}
+order_6 quarters taking_payment 550 {'open': 3, 'flag': 7, 'take': 300, 'must': 100, 'talk': 140} {'fold': 48, 'call for the cards': 52}
+order_6 quarters reaching_under 265 {'open': 1, 'serve': 160, 'must': 104} {'read a hand': 104}
+order_6 quarters sliding 79 {'serve': 79} {}
+order_7 camera queued 781 {'serve': 61, 'talk': 307, 'flag': 169, 'must': 244} {'push the pot': 136, 'gather the cards': 108}
+order_7 camera waiting 437 {'open': 239, 'talk': 3, 'must': 192, 'flag': 3} {'call the ante': 140, 'ante': 52}
+order_7 camera taking_payment 535 {'open': 2, 'flag': 2, 'take': 300, 'talk': 3, 'must': 228} {'shuffle': 228}
+order_7 camera reaching_under 556 {'flag': 4, 'serve': 184, 'must': 368} {'deal': 288, 'look at his cards': 80}
+order_7 camera sliding 79 {'serve': 79} {}
+order_8 boombox queued 1 {'serve': 1} {}
+order_8 boombox waiting 237 {'open': 102, 'talk': 81, 'flag': 2, 'must': 52} {'take a fold': 52}
+order_8 boombox taking_payment 1244 {'open': 3, 'flag': 8, 'must': 452, 'take': 600, 'talk': 181} {'break a roll': 400, 'call': 52}
+order_8 boombox reaching_under 243 {'open': 3, 'serve': 160, 'must': 80} {'deal the draw': 80}
+order_8 boombox sliding 79 {'serve': 79} {}
+order_9 hairspray queued 129 {'serve': 1, 'talk': 45, 'flag': 3, 'must': 80} {'deal the draw': 80}
+order_9 hairspray waiting 496 {'open': 120, 'talk': 108, 'flag': 188, 'must': 80} {'dealer draws': 80}
+order_9 hairspray taking_payment 304 {'open': 2, 'flag': 2, 'take': 300} {}
+order_9 hairspray reaching_under 348 {'open': 4, 'serve': 244, 'must': 100} {'fold': 48, 'call for the cards': 52}
+order_9 hairspray sliding 79 {'serve': 27, 'must': 52} {'read a hand': 52}

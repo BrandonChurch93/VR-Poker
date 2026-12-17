@@ -1,0 +1,90 @@
+lighter (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.230, 0.775, 0.130); debits 1
+  TAKEN by the right hand: held 113 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1088; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.775
+  CLEARED: every piece away on tick 4676; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4479; named by the cap: none of it; bought ["lighter","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 120; the night over false; events none; pieces at the end bought.1 away
+whiskey_bottle (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.220, 0.880, 0.130); debits 1
+  TAKEN by the right hand: held 87 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1093; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.880
+  CLEARED: every piece away on tick 4545; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4348; named by the cap: none of it; bought ["whiskey_bottle","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 110; the night over false; events none; pieces at the end bought.1 away
+glass (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.220, 0.782, 0.130); debits 1
+  TAKEN by the right hand: held 95 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1092; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.782
+  CLEARED: every piece away on tick 4597; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4400; named by the cap: none of it; bought ["glass","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 120; the night over false; events none; pieces at the end bought.1 away
+beer (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.220, 0.855, 0.130); debits 1
+  TAKEN by the right hand: held 90 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1092; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.855
+  CLEARED: every piece away on tick 4441; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4244; named by the cap: none of it; bought ["beer","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 120; the night over false; events none; pieces at the end bought.1 away
+dice (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 2 piece(s), bought.1 table (0.186, 0.748, 0.100); bought.1.2 table (0.174, 0.748, 0.080); debits 1
+  TAKEN by the right hand: held 113 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1088; 240 ticks on: where table, held by null, at rest, 1 mm from where it was served, y 0.748
+  CLEARED: every piece away on tick 5535; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@3604, bought.1.2@5338; named by the cap: none of it; bought ["dice","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 120; the night over false; events none; pieces at the end bought.1 away, bought.1.2 away
+peanuts (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.220, 0.765, 0.130); debits 1
+  TAKEN by the right hand: held 113 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1088; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.765
+  CLEARED: every piece away on tick 4441; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4244; named by the cap: none of it; bought ["peanuts","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 120; the night over false; events none; pieces at the end bought.1 away
+darts (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 3 piece(s), bought.1 table (0.200, 0.746, 0.150); bought.1.2 table (0.220, 0.746, 0.150); bought.1.3 table (0.240, 0.746, 0.150); debits 1
+  TAKEN by the right hand: held 116 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1088; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.746
+  CLEARED: NOT CLEARED by tick 16000; 9 more orders pressed (darts, darts, lighter, lighter, lighter, lighter, lighter, lighter, lighter); named for Sal's hand: bought.1.2@2873, bought.1.3@4515 (others named: bought.2@6437, bought.2.2@8116, bought.2.3@9804, bought.3@11324, bought.3.2@13346, bought.3.3@15693); named by the cap: none of it; bought ["darts","darts","darts","lighter","lighter","lighter","lighter","lighter","lighter"]; in line ["lighter"]; debits 9; the player's dollars 10; the night over false; events none; pieces at the end bought.1 table, bought.1.2 away, bought.1.3 away
+ball (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.210, 0.770, 0.120); debits 1
+  TAKEN by the right hand: held 96 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1092; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.770
+  CLEARED: every piece away on tick 4441; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4244; named by the cap: none of it; bought ["ball","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 120; the night over false; events none; pieces at the end bought.1 away
+quarters (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.200, 0.752, 0.110); debits 1
+  TAKEN by the right hand: held 114 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1088; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.752
+  CLEARED: every piece away on tick 5057; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4860; named by the cap: none of it; bought ["quarters","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 120; the night over false; events none; pieces at the end bought.1 away
+camera (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.210, 0.787, 0.130); debits 1
+  TAKEN by the right hand: held 94 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1092; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.787
+  CLEARED: every piece away on tick 4629; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4432; named by the cap: none of it; bought ["camera","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 90; the night over false; events none; pieces at the end bought.1 away
+boombox (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 floor (0.352, 0.149, 0.860); debits 1
+  TAKEN by the right hand: held 89 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1097; 240 ticks on: where floor, held by null, at rest, 0 mm from where it was served, y 0.149
+  CLEARED: NOT CLEARED by tick 16000; 10 more orders pressed (darts, darts, lighter, lighter, lighter, lighter, lighter, lighter, lighter, lighter); named for Sal's hand: none of it (others named: bought.2@4906, bought.2.2@6527, bought.2.3@8484, bought.3@10587, bought.3.2@12104, bought.3.3@14126); named by the cap: none of it; bought ["boombox","darts","darts","lighter","lighter","lighter","lighter","lighter","lighter","lighter"]; in line []; debits 10; the player's dollars 0; the night over false; events 15514 buy.short; pieces at the end bought.1 floor
+hairspray (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.220, 0.828, 0.130); debits 1
+  TAKEN by the right hand: held 88 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1092; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.828
+  CLEARED: every piece away on tick 4441; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4244; named by the cap: none of it; bought ["hairspray","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 110; the night over false; events none; pieces at the end bought.1 away
+flare (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.250, 0.759, 0.160); debits 1
+  TAKEN by the right hand: held 116 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1088; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.759
+  CLEARED: every piece away on tick 9997; 7 more orders pressed (darts, darts, lighter, lighter, lighter, lighter, lighter); named for Sal's hand: bought.1@9800 (others named: bought.2@4236, bought.2.2@6388, bought.2.3@8222); named by the cap: none of it; bought ["flare","darts","darts","lighter","lighter","lighter","lighter"]; in line ["lighter"]; debits 7; the player's dollars 70; the night over false; events none; pieces at the end bought.1 away
+firecrackers (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.210, 0.747, 0.150); debits 1
+  TAKEN by the right hand: held 99 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1092; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.747
+  CLEARED: every piece away on tick 4601; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4404; named by the cap: none of it; bought ["firecrackers","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 110; the night over false; events none; pieces at the end bought.1 away
+bottle_rocket (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.180, 0.760, 0.150); debits 1
+  TAKEN by the right hand: held 117 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1088; 240 ticks on: where table, held by null, at rest, 36 mm from where it was served, y 0.760
+  CLEARED: every piece away on tick 11829; 8 more orders pressed (darts, darts, lighter, lighter, lighter, lighter, lighter, lighter); named for Sal's hand: bought.1@11632 (others named: bought.3@4404, bought.3.2@6158, bought.3.3@8116, bought.4@9786); named by the cap: none of it; bought ["bottle_rocket","darts","darts","lighter","lighter","lighter","lighter","lighter"]; in line ["lighter"]; debits 8; the player's dollars 50; the night over false; events none; pieces at the end bought.1 away
+extinguisher (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.220, 0.930, 0.130); debits 1
+  TAKEN by the right hand: held 54 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1098; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.930
+  CLEARED: every piece away on tick 4577; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4380; named by the cap: none of it; bought ["extinguisher","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 90; the night over false; events none; pieces at the end bought.1 away
+clippers (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.220, 0.756, 0.160); debits 1
+  TAKEN by the right hand: held 99 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1092; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.756
+  CLEARED: every piece away on tick 4557; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4360; named by the cap: none of it; bought ["clippers","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 100; the night over false; events none; pieces at the end bought.1 away
+tonic (seed 1987, the made-up player plays):
+  RECEIVED tick 851: 1 piece(s), bought.1 table (0.220, 0.820, 0.140); debits 1
+  TAKEN by the right hand: held 89 of 150 ticks, in the hand at the end (where hand)
+  SET DOWN: let go tick 1092; 240 ticks on: where table, held by null, at rest, 0 mm from where it was served, y 0.820
+  CLEARED: every piece away on tick 4641; 4 more orders pressed (darts, darts, lighter, lighter); named for Sal's hand: bought.1@4444; named by the cap: none of it; bought ["tonic","darts","darts","lighter"]; in line ["lighter"]; debits 4; the player's dollars 100; the night over false; events none; pieces at the end bought.1 away
