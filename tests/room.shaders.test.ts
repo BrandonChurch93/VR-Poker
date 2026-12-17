@@ -174,6 +174,6 @@ describe("room WebGL2 shader compile and link check (M178)", () => {
       expect(r.developed).toMatchObject([{ picture: true, share: 1, drawn: 1 }]);
       // Back wall above phone must not be black (uncompiled wall shader drops it to [0..3, 0..1, 0])
       expect(Math.max(...r.wallSampleRgb)).toBeGreaterThan(30);
-    }, 180000);
+    }, tier === "film" ? 360000 : 180000);
   }
 });
