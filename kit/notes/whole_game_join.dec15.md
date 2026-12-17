@@ -653,3 +653,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED, uncommitted ownroll.ts on the join, tests/table.awardride SEED=3: first way (six let go on step 11) exit 1, 2 assertions; second way (change let go a step later) exit 1, 1 assertion: Sal.18/Sal.19 +54 to +55, -6.0 to 8.6 mm; third way (no step out) exit 1, 2 assertions.
 - MEASURED cause of the one left, a draw probe: both change let go on +52; Sal.19 (the higher, to his second pile, the short way) lands on +55 at 743 mm while Sal.18 (the lower, to his first pile) still goes over that place at 751.6 mm, 57.7 mm apart in the flat.
 - IN WORK: the lower change let go with the four, the higher one step later. NOT MEASURED.
+
+### Dec 16, 9:55 PM MT — B9680/B9704, mail 2126
+- Tip 42cd92969325 (d37aef8a63 way, 44cb72c779 reach guard, 42cd929693 tests). MEASURED: witness 7 passed; awardride SEED=3 exit 0; base 63e5385a69 SEED=3 exit 1 (roll.Sal.0 56796 unregistered).
+- Order pressed 56794 beside Sal's raise 56797: order spent once, taken 56976, owed ticks off 0; exit 1 on one row: Sal pot 111347 stack.Donnie.10 step 60.7 mm (bar 60), owner UNKNOWN, base run queued.
+- A headset: UNKNOWN. Nothing MET.
