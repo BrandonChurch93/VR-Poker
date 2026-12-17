@@ -90,16 +90,18 @@ describe("WebXR tracking-loss mid-grab release", () => {
   // B10879: at the floor a wrist can be close to a lowered shoulder but out of reach once
   // the player sits back. Measure from the real shoulder, not the sleeve's drawn extension.
   for (const road of ["controllers", "tracked"] as const) {
-    it(`${road}: both lost wrists stay in reach as the head rises, without dragging a live hand`, () => {
+    it(`${road}: both lost wrists stay in reach as the head rises, then catch up without dragging a live hand`, () => {
       const low = (side: HandSide): Pose => ({
         p: [side === "left" ? -0.335 : 0.349, side === "left" ? 0.394 : 0.439, 0.95],
         q: qAxis([1, 0, 0], 0.15),
       });
       let lost = false;
+      let lift = 0;
       let lean: Vec3 = [0.068, -0.4, -0.018];
       const hand = (side: HandSide) => {
         if (lost) return noHeadsetHand();
         const wrist = low(side);
+        wrist.p = add(wrist.p, [0, lift, 0]);
         return road === "controllers"
           ? { ...noHeadsetHand(), grip: gripForWrist(wrist) }
           : { ...noHeadsetHand(), joints: jointsOf(side, wrist, 0, CURLS.open) };
@@ -132,13 +134,34 @@ describe("WebXR tracking-loss mid-grab release", () => {
         expect(moreOf(world).knocks).toEqual([]);
       }
       lost = false;
+      const step = 2.2 / config.clock.tickHz;
+      const start = sides.map((side) => dist(world.hands[side].wrist.p, low(side).p));
+      expect(Math.min(...start)).toBeGreaterThan(step);
+      const ticks = Math.ceil(Math.max(...start) / step) + 1;
+      for (let i = 0; i < ticks; i++) {
+        const last = sides.map((side) => world.hands[side].wrist.p);
+        engine.step(1);
+        for (const [j, side] of sides.entries()) {
+          const { tracked, holds, wrist, pinch, curl } = world.hands[side];
+          const m = moreOf(world)[side];
+          expect(tracked).toBe(true);
+          expect(holds).toBeNull();
+          expect(dist(m.real.p, low(side).p)).toBeLessThan(1e-6);
+          expect(m.v).toEqual([0, 0, 0]);
+          expect(m.w).toEqual([0, 0, 0]);
+          expect(dist(wrist.p, last[j]!), `${side} on recovery tick ${i}`).toBeLessThanOrEqual(step + 1e-6);
+          assertHandClearsTable(`restored ${i}`, side, wrist, pinch, curl);
+        }
+        expect(moreOf(world).knocks).toEqual([]);
+      }
+      for (const side of sides) expect(dist(world.hands[side].wrist.p, low(side).p)).toBeLessThan(1e-6);
+
+      // A fresh flick after the two wrists coincide is not a tracking gap.
+      lift = 0.09;
       engine.step(1);
       for (const side of sides) {
-        expect(world.hands[side].tracked).toBe(true);
-        expect(world.hands[side].holds).toBeNull();
-        expect(dist(world.hands[side].wrist.p, low(side).p)).toBeLessThan(1e-6);
-        expect(moreOf(world)[side].v).toEqual([0, 0, 0]);
-        expect(moreOf(world)[side].w).toEqual([0, 0, 0]);
+        expect(dist(world.hands[side].wrist.p, add(low(side).p, [0, lift, 0]))).toBeLessThan(1e-6);
+        expect(moreOf(world)[side].v[1]).toBeCloseTo(lift * config.clock.tickHz, 4);
       }
       expect(moreOf(world).knocks).toEqual([]);
     });

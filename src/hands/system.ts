@@ -839,12 +839,15 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // toward the real hand, no faster than the catch-up speed once it has been held back
     const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
     const gap = sub(m.real.p, curWristP);
-    const most = T.catchUpMetresPerSecond / hz;
+    // There is no measured stroke across a tracking gap. Walk the clay wrist back at
+    // reach speed; keep the actual new sample for grips, knocks and the next velocity.
+    const recovering = !wasTracked || m.recovering === true;
+    const most = (recovering ? T.recoveryMetresPerSecond : T.catchUpMetresPerSecond) / hz;
     // AND ITS LAST STEP BACK (B8337): a tick behind by the catch-up's step or less it stood on the real hand at once,
     // by what it was behind and the real hand's own step together (MEASURED 66.5 mm in a tick at a script's 19.9,
     // out of Donnie's head). While the real hand's own step is under the catch-up's, that step too is the catch-up's
     // at the most; a real hand that goes faster than the catch-up is stood on at once, as before.
-    const behind = m.blocked || m.lag > most || (m.lag > 0 && len(gap) > most && dist(m.real.p, was.real.p) < most);
+    const behind = recovering || m.blocked || m.lag > most || (m.lag > 0 && len(gap) > most && dist(m.real.p, before.p) < most);
     const toward = behind ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
     let kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     // THE FINGERS CLOSE ON A THING NO FASTER THAN KEEPS THE SOLID HAND'S RISE TO CLOSE_RISE_M A TICK (the lead's
@@ -889,6 +892,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     }
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
+    if (recovering) {
+      // Once within one step, any remaining obstruction is ordinary collision lag.
+      if (len(gap) > most && m.lag > CATCH_UP_ROOM_M) m.recovering = true;
+      else delete m.recovering;
+    }
     // THE LAMP'S CHAIN IN THE HAND (config hands.coreGrips, "lamp chain"; the lead's B8045 and his mail of Dec 15,
     // 2026, 11:57 PM MT). The room gives its chain to an empty hand that pinches with its wrist within `grabM` of the
     // handle and reads the pull from that wrist's height (src/scenes/room/room.ts); it names no hold. Before this the
@@ -947,7 +955,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     m.blocked = kept.moved;
     // by whom, on a tick a man holds it back (B2816, 2): the source's wrist's speed over this tick, and its fingers
     const man = kept.moved ? heldBackBy(kept.by, solids) : null;
-    m.blockedBy = man ? { man: man.man, part: man.part, speed: tidy(dist(m.real.p, was.real.p) * hz), hand: isFist({ curl: inCurl }) ? "fist" : "open" } : null;
+    m.blockedBy = man ? { man: man.man, part: man.part, speed: tidy(dist(m.real.p, before.p) * hz), hand: isFist({ curl: inCurl }) ? "fist" : "open" } : null;
     if (st.holds !== null && m.thingInHand) m.thing = { p: tidy3(toRoom(st.wrist, m.thingInHand.p)), q: tidyQ(qMul(st.wrist.q, m.thingInHand.q)) };
 
     m.wasClosed = closed;

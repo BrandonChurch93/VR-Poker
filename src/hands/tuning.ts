@@ -15,6 +15,8 @@ export const handsTuning = {
   closeWindowSeconds: 0.25,
   /** The fastest the clay hand catches up with the real one after it was held back, metres a second. */
   catchUpMetresPerSecond: 3,
+  /** Cross a tracking gap at the speed of an ordinary reach, not as a throw. */
+  recoveryMetresPerSecond: 2.2,
   /** A knock: the real hand meets the felt at least this fast, and not again inside the second number. */
   knockMetresPerSecond: 0.3,
   knockAgainSeconds: 0.3,

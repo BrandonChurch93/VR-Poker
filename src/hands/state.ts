@@ -74,6 +74,8 @@ export interface HandMore {
   blockedBy: HeldBackBy | null;
   /** How far the clay hand is from the real one, metres. */
   lag: number;
+  /** Closing the gap left by missing samples, not the lag from an ordinary collision. */
+  recovering?: true;
   /** The fingers were closed the tick before (so a grab needs a fresh close, not a hand that arrives closed). */
   wasClosed: boolean;
   /** The lowest point of the real hand above the felt the tick before, metres (for the knock). */
