@@ -173,7 +173,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       break;
     }
     case "keys_matched":
-      pushToPot(things, e.man, e.stacks, tick, clock, { seat: e.man, kind: "call" });
+      pushToPot(things, e.man, e.stacks, tick, clock, { seat: e.man, kind: "call" }, { forKeys: true });
       break;
     case "stacks_returned":
       potTo(things, e.seat, e.stacks, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });

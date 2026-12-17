@@ -669,6 +669,8 @@ export const TAKE_ACTIONS: readonly string[] = ["take the money"];
  * registration may take only some shapes. (The man's action and its variant are not known on that tick.)
  */
 export interface OwnBreakShape {
+  /** A keys match also uses "call", but can be queued behind the dealer's own ante. Absent on ordinary pushes. */
+  forKeys?: true;
   stacks: number;
   worth: number;
   lying: number;

@@ -346,7 +346,8 @@ const changeByOf = (t: Readonly<Thing>): MoveBy | undefined =>
  * the middle along a computed path. If he has too few loose stacks a roll of his is broken first, and if
  * he still has too few he pulls out more: the table shows what the game says, it does not decide it.
  */
-export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
+export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers,
+  by?: Pick<MoveBy, "seat" | "kind">, match?: { forKeys: true }): Thing[] => {
   const loose = () => moneyOf(things, seat).filter((t) => t.kind === "stack");
   // (A man's own break for this push may be his hand's move: breakRoll, `forPush`; B9047. `ownLay`: where that roll lay.)
   let ownLay: [number, number, number] | null = null;
@@ -354,7 +355,10 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) {
     const has = loose();
     const lying = has.filter((t) => !onItsWay(t));
-    const made = breakRoll(things, seat, tick, clock, by ? { ...by, shape: { stacks, lying: lying.length, loose: has.length, lyingAt: lying.map((t) => [t.p[0], t.p[1], t.p[2]]) } } : undefined);
+    // Match only the break predicate. Don't add anything to the move stamped on the money.
+    const made = breakRoll(things, seat, tick, clock, by ? { ...by, shape: {
+      ...match, stacks, lying: lying.length, loose: has.length, lyingAt: lying.map((t) => [t.p[0], t.p[1], t.p[2]]),
+    } } : undefined);
     if (made[0] && made[0].data.mvOwn === tick) {
       // (With two rolls broken for one push, of the last, as the roll's place is.)
       ownLay = [Number(made[0].data.mvOwnX), Number(made[0].data.mvOwnY), Number(made[0].data.mvOwnZ)];
