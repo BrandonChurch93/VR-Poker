@@ -137,7 +137,36 @@ describe("the nine bought things the shop has built are the shop's to draw", () 
       expect(root.userData.shopDrawsBought).toBeUndefined();
     });
 
-  it("with no drawer of the shop's on the stage, a bought thing of each of the nine makes the table's draw fail by the part's name, and no shape is made for it", { timeout: 60_000 }, async () => {
+  /**
+   * What one reading without the shop's drawer is faulted for, or null (the lead's B10415). `inTheRoomAt` is the
+   * first tick of the world on which a bought thing of the item's kind is in the room, `failedAt` the first tick
+   * the table's draw failed (each -1 with none by the search's end); the search ends on the first of the two.
+   */
+  const faultOf = (item: string, r: { inTheRoomAt: number; failedAt: number; said: string; shapes: string[] }): string | null => {
+    if (r.failedAt > 0 && r.failedAt !== r.inTheRoomAt) return `the draw failed on tick ${r.failedAt} with no bought ${item} in the room`;
+    if (r.inTheRoomAt < 0) return `no bought ${item} came into the room by tick ${PLAYED_TO}`;
+    if (r.inTheRoomAt <= FIRST_ORDER) return `a bought ${item} was in the room on tick ${r.inTheRoomAt}, no later than its order on tick ${FIRST_ORDER}`;
+    if (r.failedAt !== r.inTheRoomAt) return `a bought ${item} was in the room on tick ${r.inTheRoomAt} and the draw did not fail on it`;
+    if (!r.said.includes(NINE[item])) return `the failure does not name ${NINE[item]}: ${r.said}`;
+    const others = PARTS.filter((p) => p !== NINE[item] && r.said.includes(p));
+    if (others.length > 0) return `the failure names another part: ${others.join(", ")}`;
+    if (r.shapes.length > 0) return `the table made a shape for it: ${r.shapes.join("; ")}`;
+    return null;
+  };
+
+  it("the reading faults a failure before the thing is in the room, none on its first tick there, a thing that never comes, another part's name and a shape of the table's", () => {
+    const good = { inTheRoomAt: 940, failedAt: 940, said: `the part ${NINE.boombox}.`, shapes: [] as string[] };
+    expect(faultOf("boombox", good)).toBeNull();
+    expect(faultOf("boombox", { ...good, inTheRoomAt: -1, failedAt: 939 })).toContain("with no bought boombox in the room");
+    expect(faultOf("boombox", { ...good, failedAt: -1 })).toContain("did not fail on it");
+    expect(faultOf("boombox", { ...good, inTheRoomAt: -1, failedAt: -1 })).toContain(`by tick ${PLAYED_TO}`);
+    expect(faultOf("boombox", { ...good, inTheRoomAt: FIRST_ORDER, failedAt: FIRST_ORDER })).toContain("no later than its order");
+    expect(faultOf("boombox", { ...good, said: `the part ${NINE.ball}.` })).toContain("does not name");
+    expect(faultOf("boombox", { ...good, said: `the part ${NINE.boombox}. the part ${NINE.ball}.` })).toContain("another part");
+    expect(faultOf("boombox", { ...good, shapes: ["the table's shape every boombox"] })).toContain("made a shape");
+  });
+
+  it("with no drawer of the shop's on the stage, a bought thing of each of the nine makes the table's draw fail by the part's name on the first tick it is in the room, and no shape is made for it", { timeout: 60_000 }, async () => {
     for (const tier of ["rough", "film"] as const) {
       const { root } = await build(tier, false);
       expect(root.userData.shopDrawsBought).toBeUndefined();
@@ -145,10 +174,15 @@ describe("the nine bought things the shop has built are the shop's to draw", () 
       for (const [index, item] of ITEMS.entries()) {
         const night = startNight({ preset: PLAYED_NIGHTS.preset, seed: PLAYED_NIGHTS.seeds[index], autoplay: PLAYED_NIGHTS.autoplay, script: [{ tick: FIRST_ORDER, presses: [`shop.buy:${item}`] }] });
         const world = night.engine.world;
+        // Counted from the world, not from a number of ticks after the press (the lead's B10415): the tick is the
+        // first on which the bought thing is in the room, looked for no further than the played nights' own end.
+        // This says when the table is first asked for it, and nothing of where the thing was before that tick.
+        let inTheRoomAt = -1;
         let failedAt = -1;
         let said = "";
-        for (let tick = 1; tick <= 900 && failedAt < 0; tick++) {
+        for (let tick = 1; tick <= PLAYED_TO && inTheRoomAt < 0 && failedAt < 0; tick++) {
           night.engine.step(1);
+          if (world.things.list.some((t) => t.kind === BOUGHT[item].kind && t.where !== "away" && typeof t.data?.bought === "string" && t.data.bought.length > 0)) inTheRoomAt = tick;
           try {
             tableSystem.draw!(world, frame(tick, tier));
           } catch (e) {
@@ -156,9 +190,7 @@ describe("the nine bought things the shop has built are the shop's to draw", () 
             said = (e as Error).message;
           }
         }
-        expect(failedAt, `${item}, ${tier}: the draw failed while the thing was in the room`).toBeGreaterThan(FIRST_ORDER);
-        expect(said, item).toContain(NINE[item]);
-        expect(tableShapesOfTheNine(root, world), `${item}, ${tier}`).toEqual([]);
+        expect(faultOf(item, { inTheRoomAt, failedAt, said, shapes: tableShapesOfTheNine(root, world) }), `${item}, ${tier}, seed ${PLAYED_NIGHTS.seeds[index]}`).toBeNull();
       }
     }
   });
