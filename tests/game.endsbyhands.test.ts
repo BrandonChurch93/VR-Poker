@@ -1,13 +1,14 @@
 // THE NIGHT'S ENDINGS BY THE PLAYER'S OWN HANDS AND PRESSES (the lead's B8279 and B8280, Dec 16, 2026: "cover
 // all-in/bust/keys from actual player presses ... all mixed with shop purchases, cash, returns, hand over and
-// another night"). Five nights in one process, each on the real engine and the real systems, the player's every
+// another night"). Six nights in one process, each on the real engine and the real systems, the player's every
 // move made by the hand scripts of src/hands/player-script.ts (the wrists and grips a controller gives, read by
 // the real move reader) and every purchase by a press of the menu ("shop.buy:"). No move is given to the game
 // by name. Every reading is in ticks or counts.
 //   CALL    seed 1987: three things bought, four stacks thrown at Vince, two thrown off the table, three stacks
 //           pushed too many, hands over, all in, out of money, the keys offered and staked by his left hand.
 //   OVERLAP Same, but Sal takes the price of the ball before the fourth grip of the push.
-//   SHOP    seed 7, with the memory CALL left: five things bought until he has nothing, two more refused, all in
+//   EARLY   seed 7, with the memory CALL left: he calls before the tonic is charged; the tonic leaves short.
+//   SHOP    Same presses, waits to call while orders are outstanding: five things bought, two more refused, all in
 //           by spending, out of money, the keys kept until the hold runs out.
 //   LEAVE   seed 3, with the memory SHOP left: one thing bought, his roll thrown at Sal, then the watch and its
 //           "leave" pressed after the first hand is over.
@@ -52,6 +53,7 @@ interface Plan {
   memory?: Memory;
   /** Presses of the menu by tick. */
   buys: Record<number, string>;
+  waitForOrders?: boolean;
   /** Where each throw of a stack goes, in order: at a man, or off the table. */
   throws: (Man | "off")[];
   /** The roll is thrown at this man once the stacks are thrown. */
@@ -71,6 +73,10 @@ interface Plan {
   leavesAfter?: number;
 }
 interface Played {
+  tonic?: { uid: string; tick: number };
+  short: { uid: string; item: string; tick: number; before: number[]; after: number[] }[];
+  refusals: number[];
+  delivered: string[];
   /** Actual new left-hand grips between the overbet decision and its first refund, not the plan. */
   grips: string[];
   beforePush?: { game: number; felt: number };
@@ -141,7 +147,7 @@ const play = (p: Plan): Played => {
   } as unknown as InputSource);
   const referee = new Referee(gameNumbers(config));
   const events: GameEvent[] = [];
-  const out: Played = { events, grips: [], endTick: -1, over: false, apart: 0, apartRun: 0, notWhole: 0, thrown: [], shop: [], plans: [], notScripted: [], owedLeft: 0, takes: [], takenBack: [], refund: null, spentAfter: 0, memoryAfter: world.talk.memory, problems: referee.problems, last: { game: [], table: [] }, stakedByTest: -1, leftAt: -1 };
+  const out: Played = { events, short: [], refusals: [], delivered: [], grips: [], endTick: -1, over: false, apart: 0, apartRun: 0, notWhole: 0, thrown: [], shop: [], plans: [], notScripted: [], owedLeft: 0, takes: [], takenBack: [], refund: null, spentAfter: 0, memoryAfter: world.talk.memory, problems: referee.problems, last: { game: [], table: [] }, stakedByTest: -1, leftAt: -1 };
   const eyes = tablePort.layout(world).menEyes;
   let whole = -1;
   let run = 0;
@@ -218,6 +224,13 @@ const play = (p: Plan): Played => {
     }
     pastWas = tablePort.pastTheLine(world).money.map((m) => ({ id: m.id, units: m.units }));
     if (all(table) !== whole + toppedUp - houseTook) out.notWhole++;
+    const tonic = world.shop.orders.find((row) => row.item === "tonic");
+    if (tonic && !out.tonic) out.tonic = { uid: tonic.uid, tick: tonic.tick };
+    const short = n.set.shop.engine().shortOrders;
+    while (out.short.length < short.length) {
+      const row = short[out.short.length];
+      out.short.push({ uid: row.uid, item: row.itemId, tick: row.tick, before: [out.last.game[0], out.last.table[0]], after: [game[0], table[0]] });
+    }
     out.last = { game, table };
   };
   const freeTop = (kind: "stack" | "roll") => {
@@ -232,6 +245,12 @@ const play = (p: Plan): Played => {
   for (let i = 0; i < MOST_TICKS && !world.game.over; i++) {
     const view = world.game.view;
     const hisTurn = world.game.pending?.actor === "You";
+    // A choice by this player, not a hold on the game. Keep serving and taking menu presses.
+    // Never delay the ante, a draw, a show or a move his hands have already begun.
+    if (p.waitForOrders && hisTurn && world.game.pending?.what === "turn" && view && view.toCallStacks > 0 &&
+        hands.idle() && (world.shop.orders.length > 0 || world.shop.serve !== null)) {
+      hands.add([{ do: "wait", seconds: 1 / config.clock.tickHz }]);
+    }
     const free = !!view && !view.nightOver && hands.idle() && !hisTurn && world.tick >= THROW_FROM && world.tick % THROW_EVERY < 5;
     if (free && view!.seats.You.stacks > 0) {
       const next = p.throws[out.thrown.filter((t) => !t.id.startsWith("roll.")).length];
@@ -272,6 +291,8 @@ const play = (p: Plan): Played => {
   }
   out.spentAfter = events.filter((e) => e.kind === "money_spent").length - spentAtEnd;
   out.shop = n.set.shop.dispatchedEvents().map((e) => e.event);
+  out.refusals = n.set.shop.dispatchedEvents().filter((e) => e.event === "buy.short").map((e) => e.raisedTick);
+  out.delivered = world.shop.bought.map((row) => row.item);
   out.plans = hands.plans.map((pl) => (typeof pl.input === "string" ? pl.input : pl.input.do));
   out.notScripted = hands.notScripted;
   out.owedLeft = owedOf(world);
@@ -289,7 +310,7 @@ const say = (name: string, o: Played) =>
     `MEASURED ${name}: ended on tick ${o.endTick} (${of(o, "night_ended")[0]?.reason ?? "not ended"}), hands over ${of(o, "hand_ended").length}; spends ${spends(o).join(", ")}; all in ${of(o, "player_all_in").map((e) => `${e.by} at ${e.tick}`).join(", ") || "none"}; keys offered ${of(o, "keys_offered").map((e) => e.tick).join(", ") || "never"}, staked ${of(o, "keys_staked").map((e) => e.tick).join(", ") || "never"}${o.stakedByTest >= 0 ? ` (his hand set out on ${o.stakedByTest})` : ""}, won ${of(o, "keys_won").length}, lost ${of(o, "keys_lost").length}, kept ${of(o, "keys_kept").length}; felt apart from the game's count and what is owed on ${o.apart} ticks, the longest run ${o.apartRun}; ticks the felt's money was not whole ${o.notWhole}; owed at the end ${o.owedLeft}; at the end the game ${o.last.game.join("/")}, the felt ${o.last.table.join("/")}; throws ${o.thrown.map((t) => `${t.id} at ${t.to} +${t.tick}: ${t.hit ? `hit ${t.hit.on} ${t.hit.tick}` : "no hit"}${t.spend !== null ? `, spend ${t.spend}` : ""}${t.back !== null ? `, back ${t.back}` : ""}`).join("; ") || "none"}; refused moves ${of(o, "move_refused").map((e) => `${e.tried} ${e.reason}`).join(", ") || "none"}; referee ${o.problems.length}`,
   );
 
-const nights: { call?: Played; overlap?: Played; shop?: Played; leave?: Played; again?: Played } = {};
+const nights: { call?: Played; overlap?: Played; early?: Played; shop?: Played; leave?: Played; again?: Played } = {};
 const callWithBallAt = (tick: number) => play({ seed: 1987, buys: { 200: "shop.buy:beer", [tick]: "shop.buy:ball", 4000: "shop.buy:darts" }, throws: ["Vince", "Vince", "off", "Vince", "Vince", "off"], stakes: true, over: 3 });
 const SHOP_BUYS = { 200: "shop.buy:boombox", 700: "shop.buy:camera", 1200: "shop.buy:extinguisher", 1700: "shop.buy:clippers", 2200: "shop.buy:tonic", 2700: "shop.buy:beer", 3200: "shop.buy:dice" };
 
@@ -297,16 +318,18 @@ beforeAll(() => {
   // At 2500 the price takes the fourth intended stack; at 3200 all four have crossed and the three are home.
   nights.call = callWithBallAt(3200);
   nights.overlap = callWithBallAt(2500);
-  nights.shop = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [], keeps: true });
+  nights.early = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [], keeps: true });
+  nights.shop = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [], keeps: true, waitForOrders: true });
   nights.leave = play({ seed: 3, memory: nights.shop.memoryAfter, buys: { 200: "shop.buy:peanuts" }, throws: [], roll: "Sal", leavesAfter: 1 });
-  nights.again = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [], keeps: true });
+  nights.again = play({ seed: 7, memory: nights.call.memoryAfter, buys: SHOP_BUYS, throws: [], keeps: true, waitForOrders: true });
+  say("EARLY", nights.early);
   say("CALL", nights.call);
   say("SHOP", nights.shop);
   say("LEAVE", nights.leave);
 }, 900_000);
 
 describe("every night here: the hands had a script for every move, the game's rules held, the felt kept the money", () => {
-  for (const name of ["call", "overlap", "shop", "leave", "again"] as const) {
+  for (const name of ["call", "overlap", "early", "shop", "leave", "again"] as const) {
     test(name, () => {
       const o = nights[name]!;
       expect(o.over, "the night is over").toBe(true);
@@ -434,11 +457,30 @@ describe("CALL: purchases, cash thrown, returns, hands over, all in by a call, t
   });
 });
 
+test("EARLY: a real call outranks the queued tonic; its one refusal takes and delivers nothing", () => {
+  const o = nights.early!;
+  expect(o.tonic?.tick).toBe(2200);
+  expect(o.short).toHaveLength(1);
+  const short = o.short[0];
+  expect([short.uid, short.item]).toEqual([o.tonic!.uid, "tonic"]);
+  expect(o.refusals).toEqual([2700, 3200, short.tick]);
+  expect(of(o, "move").some((e) => e.seat === "You" && e.move === "call" && e.stacks === 1 &&
+    e.tick > o.tonic!.tick && e.tick < short.tick)).toBe(true);
+  expect([short.before, short.after]).toEqual([[2, 2], [2, 2]]);
+  expect(spends(o)).toEqual(["boombox house 5", "camera house 4", "extinguisher house 4", "clippers house 3"]);
+  expect(o.delivered).toEqual(["boombox", "camera", "extinguisher", "clippers"]);
+  expect(o.takes.some((t) => t.what === "tonic")).toBe(false);
+  expect(of(o, "player_all_in").map((e) => e.by)).toEqual(["call"]);
+});
+
 describe("SHOP: bust by purchases alone", () => {
   test("five purchases take all he has; he is all in by spending; the two after are refused and spend nothing", () => {
     const o = nights.shop!;
     expect(spends(o)).toEqual(["boombox house 5", "camera house 4", "extinguisher house 4", "clippers house 3", "tonic house 3"]);
     expect(of(o, "player_all_in").map((e) => e.by)).toEqual(["spending"]);
+    expect(o.short).toEqual([]);
+    expect(o.refusals).toEqual([2700, 3200]);
+    expect(o.delivered).toEqual(["boombox", "camera", "extinguisher", "clippers", "tonic"]);
     expect(o.shop.filter((e) => e === "buy.short").length, "purchases refused for too little money").toBe(2);
     expect(of(o, "roll_broken").length, "his roll broken for a price").toBe(1);
   });
