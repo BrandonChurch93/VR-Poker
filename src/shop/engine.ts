@@ -1751,6 +1751,12 @@ export class ShopEngine {
     const q = this.buying.queue;
     const next = q.find((o) => o.phase === "queued" || o.phase === "waiting") ?? null;
     const running = this.takeOff.field;
+    // Before Sal commits his hand, leave enough for the player's possible call and raises.
+    // Unlike the called ante this must NOT take the price early: the bet comes first. A
+    // paid order needs no second price, and a free place needs no take-off (B9940).
+    const unpaid = next !== null && !next.paid;
+    const free = unpaid ? nonPotDollars(this.spendable(), this.config) : 0;
+    const afterBet = free - Math.max(0, gate.clearingBetDollars ?? 0);
     // The cap is asked only on a tick a thing could be named: the order has waited and nothing else stops it.
     const asks = !running && this.mayTakeOff !== null && next !== null && next.phase === "waiting" && this.tick - next.phaseSinceTick >= TAKE_OFF.waitTicks;
     const did = stepTakeOff<Thing>(this.takeOff, {
@@ -1759,8 +1765,8 @@ export class ShopEngine {
       cap: asks && next ? this.capOf(next.itemId) : { waits: false },
       capWithout: (gone) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => !gone.includes(t)), next.itemId) : { waits: false }),
       serveRuns: q.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding"),
-      covered: next === null || next.paid || nonPotDollars(this.spendable(), this.config) - Math.max(0, gate.anteOwedDollars ?? 0) >= next.paidDollars,
-      coveredButForAnte: next !== null && !next.paid && nonPotDollars(this.spendable(), this.config) >= next.paidDollars,
+      covered: !unpaid || afterBet - Math.max(0, gate.anteOwedDollars ?? 0) >= next.paidDollars,
+      coveredButForAnte: unpaid && afterBet >= next.paidDollars,
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.dealImminent && !gate.nightOver,
       dealing: gate.salDealing,
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),

@@ -66,7 +66,16 @@ const sweepYaw = (tick: number): number => {
   return Math.max(0, SWEEP.yaw - (t - SWEEP.rest - turn - SWEEP.away + 1) * SWEEP.step);
 };
 
-interface Row { orderId: string; item: string; from: number; lastPhase: string; left: number | null; served: boolean; byGuard: boolean }
+interface Row {
+  orderId: string;
+  uid: string;
+  item: string;
+  from: number;
+  first: number | null;
+  left: number | null;
+  served: boolean;
+  byGuard: boolean;
+}
 
 const playNight = (seed: number) => {
   const items = SHOP_ITEMS.map((i) => i.id);
@@ -95,14 +104,19 @@ const playNight = (seed: number) => {
     stands.after(tick);
     for (const o of shop.buying.queue) {
       let row = orders.get(o.orderId);
-      if (!row) { row = { orderId: o.orderId, item: o.itemId, from: tick, lastPhase: o.phase, left: null, served: false, byGuard: false }; orders.set(o.orderId, row); }
-      row.lastPhase = o.phase;
+      if (!row) {
+        row = { orderId: o.orderId, uid: o.uid, item: o.itemId, from: tick, first: null, left: null, served: false, byGuard: false };
+        orders.set(o.orderId, row);
+      }
+      if (row.first === null && o === shop.buying.queue[0]) row.first = tick;
     }
     const inLine = new Set(shop.buying.queue.map((o) => o.orderId));
     for (const row of orders.values()) {
       if (row.left !== null || inLine.has(row.orderId)) continue;
       row.left = tick;
-      row.served = row.lastPhase === "sliding";
+      // A slide cut by Leave is refunded, not delivered. Check the receipt on departure,
+      // before a later order can take the name of an order that was never handed over.
+      row.served = shop.buying.purchaseHistory.some((p) => p.uid === row.uid && p.itemId === row.item);
     }
   }
   const byGuard = new Set(shop.fullOrders.map((f) => String(f.orderId)));
@@ -762,7 +776,8 @@ describe("the still-head night of seed 1 on the table's own answer (B1454, 1), t
 
 // ---- the ten nights ----
 
-const tenNights: { seed: number; ticks: number; orders: number; served: number; unserved: number; byGuard: number; named: number; calledOff: number; done: number; longest: number }[] = [];
+const nightSeeds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const tenNights: { seed: number; ticks: number; orders: number; served: number; unserved: number; byGuard: number; named: number; calledOff: number; done: number; longest: number; late: number; lateBeforeFirst: number }[] = [];
 
 describe("the ten nights, the head looking round, the table's own mayTakeOff (B1070 as kept by B1421)", () => {
   let said = "";
@@ -770,31 +785,46 @@ describe("the ten nights, the head looking round, the table's own mayTakeOff (B1
     said = (await readTheList()).said;
   });
 
-  for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+  for (const seed of nightSeeds) {
     it(`seed ${seed}'s night to its end, the table's own mayTakeOff asked: no order is over ${WAIT_BOUND} ticks from the queue to its end, no thing is taken off for an order that leaves unserved, and no take-off is given up`, () => {
       expect(said, "list read").toMatch(/THE LIST READ/);
       const own = (tableScene as { mayTakeOff?: unknown }).mayTakeOff;
       expect(typeof own, "src/scenes/table exports mayTakeOff").toBe("function");
       const { tick, over, orders, asked, askedStill, log, startTick, stand } = playNight(seed);
       console.log(stand);
+      // Record every night BEFORE checking it (B9919). A failing order used to remove the
+      // whole night from the totals and prevent the independent removal checks from running.
+      const took = (o: Row): number => (o.left ?? tick) - o.from;
+      const behind = (o: Row): number => (o.first ?? o.left ?? tick) - o.from;
+      const how = (o: Row): string => (o.served ? "served" : o.left === null ? "still in the queue on the last tick" : o.byGuard ? "dropped by the guard" : "gone unserved");
+      const done = log.filter((l) => l.did === "done");
+      const named = log.filter((l) => l.did === "named");
+      const calledOff = log.filter((l) => l.did === "called_off");
+      const longest = orders.reduce((a, o) => (took(o) > took(a) ? o : a), orders[0]);
+      const late = orders.filter((o) => took(o) > WAIT_BOUND);
+      const row = {
+        seed, ticks: tick, orders: orders.length, served: orders.filter((o) => o.served).length,
+        unserved: orders.filter((o) => !o.served).length, byGuard: orders.filter((o) => o.byGuard).length,
+        named: named.length, calledOff: calledOff.length, done: done.length, longest: longest ? took(longest) : 0,
+        late: late.length, lateBeforeFirst: late.filter((o) => behind(o) > WAIT_BOUND).length,
+      };
+      tenNights.push(row);
+      console.log("MEASURED removal night", JSON.stringify(row));
       // (a)
       expect(asked === own && askedStill === own, "the engine asks the table's own mayTakeOff, at the night's start and at its end").toBe(true);
       // (b)
       expect(over, `the night ends before tick ${NIGHT_BOUND} (it stood at ${tick})`).toBe(true);
       // (c)
-      const took = (o: Row): number => (o.left ?? tick) - o.from;
-      const how = (o: Row): string => (o.served ? "served" : o.left === null ? "still in the queue on the last tick" : o.byGuard ? "dropped by the guard" : "gone unserved");
-      for (const o of orders) expect(took(o), `${o.item} (${o.orderId}): in the queue from tick ${o.from}, ${how(o)} on tick ${o.left ?? tick}`).toBeLessThanOrEqual(WAIT_BOUND);
+      for (const o of orders) {
+        expect.soft(took(o), `${o.item} (${o.orderId}): from ${o.from}, ${behind(o)} behind others, ${took(o) - behind(o)} first, ${how(o)} at ${o.left ?? tick}`).toBeLessThanOrEqual(WAIT_BOUND);
+      }
       // (d)
-      const done = log.filter((l) => l.did === "done");
       for (const l of done) {
         const o = orders.find((r) => r.orderId === String(l.orderId));
         expect(o !== undefined && !(o.left !== null && !o.served), `${l.thing}, taken off by tick ${l.tick - startTick} for ${l.orderId} (${o?.item}), which left the queue on tick ${o?.left} served ${o?.served}`).toBe(true);
       }
       // (e)
       // B1470 (2a): a naming may also be called off, before Sal's touch, when the cap makes room without it.
-      const named = log.filter((l) => l.did === "named");
-      const calledOff = log.filter((l) => l.did === "called_off");
       for (const l of calledOff) {
         const was = [...named].reverse().find((n) => n.thing === l.thing && n.tick <= l.tick);
         expect(was !== undefined && l.tick - was.tick < TAKE_OFF.touchTicks, `${l.thing}: called off on tick ${l.tick - startTick}, named on tick ${was ? was.tick - startTick : "never"}; called off only before the touch`).toBe(true);
@@ -802,17 +832,14 @@ describe("the ten nights, the head looking round, the table's own mayTakeOff (B1
       const gaveUp = log.filter((l) => l.did !== "named" && l.did !== "done" && l.did !== "called_off");
       expect(gaveUp.map((l) => `${l.did} ${l.thing} tick ${l.tick - startTick}`), "take-offs that ended any way but done or called off before the touch").toEqual([]);
       expect(done.length + calledOff.length, "things taken off and namings called off against things named").toBe(named.length);
-      const longest = orders.reduce((a, o) => (took(o) > took(a) ? o : a), orders[0]);
-      const row = { seed, ticks: tick, orders: orders.length, served: orders.filter((o) => o.served).length, unserved: orders.filter((o) => !o.served).length, byGuard: orders.filter((o) => o.byGuard).length, named: named.length, calledOff: calledOff.length, done: done.length, longest: longest ? took(longest) : 0 };
-      tenNights.push(row);
-      console.log(`MEASURED seed ${seed}, ${tick} ticks, the table's own mayTakeOff: ${row.orders} orders, served ${row.served}, not served ${row.unserved} (by the guard ${row.byGuard}); things named to go ${row.named}, called off before the touch ${row.calledOff}, taken off ${row.done}; the longest from the queue to its end ${row.longest} ticks (${longest ? `${longest.item}, from tick ${longest.from}, ${how(longest)}` : "no order"}).`);
     }, 60_000);
   }
 
   it(`over the nights played above: no order over ${WAIT_BOUND} ticks, and every thing named was taken off or its naming called off before the touch`, () => {
-    expect(tenNights.length, "nights played in this run of the file").toBeGreaterThan(0);
+    expect(tenNights.map((r) => r.seed).sort((a, b) => a - b), "each scheduled night must be present once").toEqual(nightSeeds);
     const sum = (pick: (r: (typeof tenNights)[number]) => number): number => tenNights.reduce((a, r) => a + pick(r), 0);
-    expect(Math.max(...tenNights.map((r) => r.longest))).toBeLessThanOrEqual(WAIT_BOUND);
+    console.log(`MEASURED over ${WAIT_BOUND} ticks: ${sum((r) => r.late)} of ${sum((r) => r.orders)} orders; ${sum((r) => r.lateBeforeFirst)} already late behind other orders.`);
+    expect.soft(Math.max(...tenNights.map((r) => r.longest))).toBeLessThanOrEqual(WAIT_BOUND);
     expect(sum((r) => r.done) + sum((r) => r.calledOff)).toBe(sum((r) => r.named));
     console.log(`MEASURED over ${tenNights.length} nights (seeds ${tenNights.map((r) => r.seed).join(", ")}), the table's own mayTakeOff: orders ${sum((r) => r.orders)}, served ${sum((r) => r.served)}, not served ${sum((r) => r.unserved)} (by the guard ${sum((r) => r.byGuard)}); things named to go ${sum((r) => r.named)} (a night: ${tenNights.map((r) => r.named).join(", ")}), called off before the touch ${sum((r) => r.calledOff)} (a night: ${tenNights.map((r) => r.calledOff).join(", ")}), taken off ${sum((r) => r.done)}; the longest from the queue to its end, a night: ${tenNights.map((r) => r.longest).join(", ")} ticks.`);
   });
