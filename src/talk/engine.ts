@@ -341,12 +341,21 @@ export const createTalk = (options: TalkOptions): Talk => {
   let lastTriedCalm = -1;
   let antePaid = false;
   /**
-   * The men who still owe their ante in this hand, where the game has said that it takes the player's ante only
-   * after theirs (hand.start with menFirst; the lead's B8919 and B8932). Empty: the player may pay.
+   * The men who still owe their ante in this hand, where the game has said that it waits on the player's ante only
+   * after theirs (hand.start with menFirst; the lead's B8919 and B8932). Empty: the game is waiting on the player.
    */
   let menOwe = new Set<Man>();
-  /** An ante nudge came due while a man still owed his ante. It was not said: the player could not pay then. */
+  /** An ante nudge came due while a man still owed his ante. It was not said: the game was not waiting on the player then. */
   let nudgeHeld = false;
+  /**
+   * The game tells this hand's ante nudges itself (hand.start with nudgesTold, then ante.nudge). They are counted
+   * by the game from the tick the turn to pay came to the player, and no timer of the talk's own is armed.
+   */
+  let nudgesTold = false;
+  /** The ante is still being waited for: the hand's nudges may be told. Shut by the player's ante and by the shuffle. */
+  let nudgesOpen = false;
+  /** The nudges of this hand that were raised on the game's word (1 and 2): none is raised a second time. */
+  let nudgesRaised = new Set<number>();
   /** The player's keys are past the line (keys.in) and the hand for them is not yet decided (B1454, 5). */
   let keysIn = false;
   // B9416: remember only the last tick the game tried to move a speaker and found him talking.
@@ -763,9 +772,11 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (play.kind === "story") nextStoryHand = hand + T.storyEveryHands[0] + rng.int(T.storyEveryHands[1] - T.storyEveryHands[0] + 1);
       }
     }
-    // The ante nudges count from the end of Sal's ante call. On the first hand of the first night the
-    // call is E1.23 and E2.01 follows it and tells the player how to pay: they count from the end of E2.01.
-    if (ante) armAnteNudges(end - now);
+    // Where the game tells the nudges itself (nudgesTold), nothing is armed here: they come as ante.nudge.
+    // Told nothing of them (the bench, a night on paper), the talk counts them itself from the end of Sal's ante
+    // call. On the first hand of the first night the call is E1.23 and E2.01 follows it and tells the player how
+    // to pay: they count from the end of E2.01.
+    if (ante && !nudgesTold) armAnteNudges(end - now);
     afterSaid(play, item);
     // A line of another play has the floor now: an exchange that had started is cut and dropped for
     // the night; a story pauses between its entries (kit/11-TALK.md, section 4, Interruption).
@@ -1226,7 +1237,10 @@ export const createTalk = (options: TalkOptions): Talk => {
     timers = timers.filter((t) => t.key !== key);
     timers.push({ at: now + ticks(seconds), kind, key, ...extra });
   };
-  /** The ante nudges count from the end of the ante call (the last line of the house rules on a first night). */
+  /**
+   * The talk's own clock for the ante nudges, for a hand whose nudges the game does not tell: they count from the
+   * end of the ante call (the last line of the house rules on a first night).
+   */
   const armAnteNudges = (afterTicks: number) => {
     G.anteNudgeSeconds.forEach((seconds, i) => timer(`ante.${i}`, seconds + afterTicks / hz, "talk.ante_nudge", { count: i + 1 }));
   };
@@ -1251,6 +1265,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       case "night.end":
         inNight = false;
         timers = [];
+        nudgesOpen = false;
         break;
       case "hand.start": {
         hand = h.hand ?? hand + 1;
@@ -1277,13 +1292,17 @@ export const createTalk = (options: TalkOptions): Talk => {
         // A new ante call starts clean: who owes is told anew, and no held nudge of the hand before is kept.
         menOwe = new Set(h.menFirst && !h.keysHand ? MEN : []);
         nudgeHeld = false;
-        // The nudges are counted from the end of the ante call, when it has been said (see start()).
+        nudgesTold = !!h.nudgesTold && !h.keysHand;
+        nudgesOpen = nudgesTold;
+        nudgesRaised = new Set();
+        // Clear the previous hand's timers. Only a feeder without game nudges arms new timers in start().
         cancel("ante.");
         break;
       }
       case "ante.paid":
         antePaid = true;
         nudgeHeld = false;
+        nudgesOpen = false;
         cancel("ante.");
         dropWaiting(["A1.m02", "A1.m03"], "the player has paid");
         break;
@@ -1291,6 +1310,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         cancel("ante.");
         menOwe.clear();
         nudgeHeld = false;
+        nudgesOpen = false;
         const waiting = story();
         if (waiting) waiting.held = false;
         break;
@@ -1533,6 +1553,34 @@ export const createTalk = (options: TalkOptions): Talk => {
       }
       return;
     }
+    if (h.kind === "ante.nudge") {
+      // The game's own wait on the player's ante has come due (game.anteNudgeSeconds, counted by the game from the
+      // tick the turn to pay came to him). It is the one cause of A1.m02 and A1.m03 in a hand whose nudges the game
+      // tells. It is raised once for each count in a hand, and never for a player who has paid, after the shuffle
+      // has begun, or while a man still owes (the game is not waiting on the player then, and tells none).
+      const count = h.count ?? 0;
+      const moment = `A1.m0${count + 1}`;
+      if (!nudgesTold) {
+        note("", `ante.nudge ${count} was told in a hand whose hand.start did not say nudgesTold: the talk counts this hand's nudges itself, and nothing was done`);
+        return;
+      }
+      if (!Number.isInteger(count) || count < 1 || count > G.anteNudgeSeconds.length) {
+        note("", `ante.nudge was told with count ${count}: game.anteNudgeSeconds has ${G.anteNudgeSeconds.length} times, and nothing was done`);
+        return;
+      }
+      if (!nudgesOpen || antePaid) return;
+      if (nudgesRaised.has(count)) {
+        note(moment, `not raised again: the game told ante nudge ${count} a second time in this hand`);
+        return;
+      }
+      if (menOwe.size) {
+        note(moment, `not raised now: ${[...menOwe].join(" and ")} still owe${menOwe.size === 1 ? "s" : ""} the ante, so the game is not waiting on the player yet`);
+        return;
+      }
+      nudgesRaised.add(count);
+      internal("talk.ante_nudge", { count });
+      return;
+    }
     current = h;
     before(h);
     const rows = ROWS_BY_KIND.get(h.kind) ?? [];
@@ -1603,10 +1651,10 @@ export const createTalk = (options: TalkOptions): Talk => {
       if (due.length) {
         timers = timers.filter((t) => t.at > now);
         for (const t of due) {
-          // "One stack past the line" is not said to a player whose ante the game cannot take yet (B8919).
+          // "One stack past the line" is not said to a player the game is not waiting on yet (B8919).
           if (t.kind === "talk.ante_nudge" && menOwe.size) {
             nudgeHeld = true;
-            note(`A1.m0${(t.count ?? 0) + 1}`, `not raised now: ${[...menOwe].join(" and ")} still owe${menOwe.size === 1 ? "s" : ""} the ante, so the game cannot take the player's yet; the nudges are counted again from the tick it can`);
+            note(`A1.m0${(t.count ?? 0) + 1}`, `not raised now: ${[...menOwe].join(" and ")} still owe${menOwe.size === 1 ? "s" : ""} the ante, so the game is not waiting on the player yet; the nudges are counted again from the tick it is`);
             continue;
           }
           internal(t.kind, { man: t.man, count: t.count });

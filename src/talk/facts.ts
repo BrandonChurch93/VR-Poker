@@ -29,6 +29,7 @@ export const TABLE_KINDS = [
   "hand.start", // hand (1 is the first of the night). The ante is now due from the player
   "ante.paid", // the player paid
   "ante.man", // who: a man paid his ante (told where hand.start said menFirst)
+  "ante.nudge", // count: the game's own wait on the player's ante came due (told where hand.start said nudgesTold)
   "shuffle.start", // Sal starts to shuffle
   "deal.done",
   "round.start", // round: "before_draw" or "after_draw"; playerIn
@@ -111,8 +112,14 @@ export interface Happening {
   hand?: number;
   /** hand.start: this is the one hand played for the keys. No ante is called. */
   keysHand?: boolean;
-  /** hand.start: the game takes the player's ante only when every man has paid his own; each is told as ante.man. */
+  /** hand.start: the game waits on the player's ante only when every man has paid his own; each is told as ante.man. */
   menFirst?: boolean;
+  /**
+   * hand.start: the game tells each ante nudge itself, as ante.nudge, on the tick its own wait comes due. The wait
+   * is counted from the tick the turn to pay came to the player (src/game/night.ts). The talk then arms no
+   * timer of its own for this hand: one clock, the game's.
+   */
+  nudgesTold?: boolean;
   round?: "before_draw" | "after_draw";
   /** round.start after the draw: the player is still in the hand. */
   playerIn?: boolean;

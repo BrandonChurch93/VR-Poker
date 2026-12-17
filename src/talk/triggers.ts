@@ -196,8 +196,8 @@ const TABLE: TriggerRow[] = [
   row("E1.m02", ["hand.start"], "The first hand of the first night. Its last line, E1.23, is the ante call of that hand", firstHandEver),
   row("E2.m01", ["hand.start"], "The first hand of the first night, after the house rules", firstHandEver),
   row("A1.m01", ["hand.start"], "Every hand but the first hand of the first night and the hand played for the keys", (c) => !firstHandEver(c) && !c.h.keysHand),
-  row("A1.m02", ["talk.ante_nudge"], "The first time of game.anteNudgeSeconds has passed since the ante was called, and the player has not paid", (c) => c.h.count === 1),
-  row("A1.m03", ["talk.ante_nudge"], "The second time of game.anteNudgeSeconds has passed, and the player has still not paid", (c) => c.h.count === 2),
+  row("A1.m02", ["talk.ante_nudge"], "The first time of game.anteNudgeSeconds has passed since the turn to pay the ante came to the player, and he has not paid", (c) => c.h.count === 1),
+  row("A1.m03", ["talk.ante_nudge"], "The second time of game.anteNudgeSeconds has passed since then, and the player has still not paid", (c) => c.h.count === 2),
 
   // The shuffle.
   row("A2.m01", ["shuffle.start"], "A draw of the seeded generator with talk.chances.shuffleLine. Not on the hand where line G5.15 is said in its place", (c) => !c.shuffleLineThisHand && c.chance("shuffleLine")),
@@ -542,7 +542,7 @@ export const LOU_LINES: readonly string[] = ["D1.19", "D1.20", "B9.05", "B9.06",
 
 /** The engine's own happenings, in plain words, for the trigger list. */
 export const OWN_KINDS: Record<string, string> = {
-  "talk.ante_nudge": "the engine's own timer: game.anteNudgeSeconds after the hand started, while the ante is unpaid",
+  "talk.ante_nudge": "the game's nudge_due for the ante (ante.nudge): game.anteNudgeSeconds after the turn to pay came to the player, while the ante is unpaid. Told nothing of the game's nudges, the engine's own timer, counted from the end of the ante call",
   "talk.turn_nudge": "the engine's own timer: game.turnNudgeSeconds into the player's turn, while he has not moved",
   "talk.keys_hold": "the engine's own timer: game.keysHoldSeconds after Sal's offer, while the keys are not in",
   "talk.stare": "the engine's own timer: game.stareSeconds after the player started to stare at the man",

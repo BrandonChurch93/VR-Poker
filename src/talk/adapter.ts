@@ -73,8 +73,11 @@ export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackVa
       // The talk's hand starts at Sal's ante call. The hand for the keys has none, so it starts here.
       return e.keysHand ? [{ kind: "hand.start", hand: e.hand, keysHand: true }] : [];
     case "ante_called":
-      // The game takes the player's ante only when the three men have paid theirs (src/game/game.ts, nextAnte).
-      return [{ kind: "hand.start", hand: e.hand, menFirst: true }];
+      // The game waits on the player's ante only when the three men have paid theirs (src/game/game.ts, nextAnte).
+      // It takes his push earlier if he makes one (MEASURED night.later seed 93, tick 850; tests/talk.antenudge).
+      // The game counts the ante nudges itself, from the tick the turn to pay comes to the player, and tells each
+      // as nudge_due (below). The talk says them on the game's word and keeps no second clock for them.
+      return [{ kind: "hand.start", hand: e.hand, menFirst: true, nudgesTold: true }];
     case "ante_paid":
       return e.seat === "You" ? [{ kind: "ante.paid" }] : [{ kind: "ante.man", who: e.seat }];
     case "shuffle_started":
@@ -164,9 +167,13 @@ export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackVa
         ...(e.answerTo ? { answerTo: e.answerTo } : {}),
       }];
     }
+    case "nudge_due":
+      // The ante's nudges are the game's: game.anteNudgeSeconds after the turn to pay came to the player. Sal's
+      // knock on the felt hangs on the same word, so the knock and the line have one cause and one tick.
+      // The nudges of a slow turn, draw or show are still timed by the talk itself (talk.turn_nudge).
+      return e.about === "ante" ? [{ kind: "ante.nudge", count: e.which }] : [];
     default:
-      // nudge_due (the talk times its own nudges from the same config keys), tells, rolls, money and
-      // the game's own notes carry nothing the talk answers.
+      // Tells, rolls, money and the game's own notes carry nothing the talk answers.
       return [];
   }
 };
