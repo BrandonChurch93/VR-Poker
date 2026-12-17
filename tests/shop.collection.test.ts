@@ -17,21 +17,55 @@
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { FINE } from "../src/scenes/sal/built/fine";
-import { SERVE_STEP_HOLD_MOST_TICKS } from "../src/shop/buying";
+import { SERVE_REGRIP_TICKS, SERVE_STEP_HOLD_MOST_TICKS } from "../src/shop/buying";
 import { secondsToTicks, SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
-import { oneBuy, SERVED_BY_TICKS } from "./shop.collection-helper";
+import { oneBuy, SERVED_BY_TICKS, type Stages } from "./shop.collection-helper";
 
 /** His body begins the take within 4 ticks of the price's row and the table's step is waited 4 ticks after it (src/shop/system.ts SAL_BODY_FOLLOWS_TICKS, not exported: STATED there); the spend's tick and the tick before the reach. */
 const RESIDUAL_MOST_TICKS = 2 * 4 + 2;
+const REACH_TICKS = secondsToTicks(config.shop.reachUnderSeconds, config);
 const REACH_AND_SLIDE_TICKS = secondsToTicks(config.shop.reachUnderSeconds, config) + secondsToTicks(config.shop.slideAcrossSeconds, config);
 const REACH_ON_MOST_TICKS = REACH_AND_SLIDE_TICKS + SERVE_STEP_HOLD_MOST_TICKS;
+
+const SLIDE_TICKS = secondsToTicks(config.shop.slideAcrossSeconds, config);
+
+/**
+ * THE PAID ORDER, BOUNDED BY ITS OWN INTERRUPTIONS (the lead's B9767, Dec 16, 2026), read from the men's bodies and
+ * the talk alone. Every fault found, in words; none on a night that holds.
+ *   before the reach   one take of FINE.ticks; lines (level 1, or his own with a step of his to do) with no tick
+ *                      outside their own lives; his deal; other live actions of his body; RESIDUAL_MOST_TICKS besides
+ *   the reach          its own length, the shop's counted hold for a dated step (SERVE_STEP_HOLD_MOST_TICKS at the
+ *                      most), each tick his hand is away IN A LIVE ACTION of his body (never idle), and one re-grip
+ *                      at the most for each time it left: to the tick, nothing else
+ *   the slide          its own length, and on every tick of it his hand is at the order
+ */
+const faultsOf = (s: Stages): string[] => {
+  const out: string[] = [];
+  if (s.spent.length !== 1 || s.debits !== 1) out.push(`the price spent ${s.spent.length} times, ${s.debits} debits to that tick`);
+  if (s.takes.length !== 1 || s.takeTicks !== FINE.ticks) out.push(`${s.takes.length} takes of ${s.takeTicks} ticks, not one of ${FINE.ticks}`);
+  for (const l of [...s.lines, ...s.ownLines]) if (l.outside.length > 0 || l.ticks > l.to - l.from + 1) out.push(`${l.id}: ${l.ticks} ticks counted to it, ${l.outside.length} outside its life ${l.from} to ${l.to}`);
+  if (s.residual.length > RESIDUAL_MOST_TICKS) out.push(`${s.residual.length} ticks before the reach in no take, line or action of his, over ${RESIDUAL_MOST_TICKS}`);
+  if (s.awayIdle.length > 0) out.push(`his hand away from the order with his body idle on ${s.awayIdle.join(",")}`);
+  if (s.stepHeld > SERVE_STEP_HOLD_MOST_TICKS) out.push(`held ${s.stepHeld} ticks for a dated step, over ${SERVE_STEP_HOLD_MOST_TICKS}`);
+  const besides = s.slide - s.reach - REACH_TICKS - s.stepHeld - s.awayTicks;
+  // MEASURED over 84 nights (seeds 18, 41, 6, 166, a flare pressed every 300 ticks from 30 to 6,030): 0 on 75, -1 on 3
+  // (each with a leave: this file reads his body after the step, the shop's clock in it), 2 to 16 on 6.
+  if (besides < -s.awayRuns || besides > SERVE_REGRIP_TICKS * s.awayRuns) out.push(`the reach ${s.slide - s.reach} ticks: ${besides} besides its ${REACH_TICKS}, the hold ${s.stepHeld} and the ${s.awayTicks} away, against a re-grip of ${SERVE_REGRIP_TICKS} for each of ${s.awayRuns} leaves`);
+  if (s.bought - s.slide !== SLIDE_TICKS) out.push(`the slide ${s.bought - s.slide} ticks, not ${SLIDE_TICKS}`);
+  if (s.slideNotHis.length > 0) out.push(`the thing slides with his hand not at it on ${s.slideNotHis.length} ticks, ${s.slideNotHis[0]} to ${s.slideNotHis[s.slideNotHis.length - 1]}: his body is in ${JSON.stringify(s.slideBy)}`);
+  return out;
+};
+/** The finite end to end, from the spend to the thing: the sum of what was seen, each part held by faultsOf. */
+const ceilingOf = (s: Stages): number =>
+  FINE.ticks + [...s.lines, ...s.ownLines].reduce((a, l) => a + l.ticks, 0) + s.dealTicks + Object.values(s.hisSteps).reduce((a, b) => a + b, 0) + RESIDUAL_MOST_TICKS +
+  REACH_TICKS + s.stepHeld + s.awayTicks + SERVE_REGRIP_TICKS * s.awayRuns + SLIDE_TICKS;
 
 const price = (item: ShopItemId): number => SHOP_ITEMS.find((i) => i.id === item)!.price;
 
 describe("the collection of one price with no order before it: the take, one line at the most, the rest, the reach on (B9744)", () => {
   // Pinned nights: a seed, a thing, the tick of the one Buy. No order stands and none was served before it.
   const CASES: readonly { seed: number; item: ShopItemId; press: number }[] = [
-    { seed: 18, item: "lighter", press: 1830 },
+    { seed: 166, item: "lighter", press: 4830 },
     { seed: 41, item: "flare", press: 3030 },
     { seed: 166, item: "clippers", press: 1830 },
     { seed: 41, item: "boombox", press: 4830 },
@@ -71,27 +105,38 @@ describe("the collection of one price with no order before it: the take, one lin
       expect(s.bought - s.spent[0]!, "from the spend to the thing").toBeLessThanOrEqual(ceiling);
       // the old comparison, as it now stands: the spend is no longer the reach's first tick
       expect(s.bought - s.spent[0]!, "the old comparison: the thing is not 228 ticks after the spend, the take is between").toBeGreaterThanOrEqual(REACH_AND_SLIDE_TICKS + FINE.ticks);
+      expect(faultsOf(s), "the paid order by its own interruptions (B9767): no fault").toEqual([]);
+      expect(s.awayTicks, "a simple night: his hand never leaves the order").toBe(0);
     }, 120_000);
   }
 });
 
-// THE SAME ONE BUY ON A BUSY TICK OF THE GAME'S: MEASURED, AND HELD ONLY TO WHAT HOLDS ON EVERY NIGHT. The rows
-// above are the simple nights. Here a step of the game's falls between the spend and the thing (the pot pushed and
-// the cards gathered, a shuffle and a deal, a line of Sal's own): the take is still one and whole, the price is
-// spent once, a line's ticks lie inside its own life and the thing is his inside the shop's bound from the press.
-// What else these nights give is PRINTED with the gate's own word for it and has NO bar here: it is reported to
-// the lead as measured (the ticks the table waits on him with his body idle; the reach held with his hand away).
-describe("one Buy on a busy tick of the game's: what holds on every night is asserted, the rest is printed (B9744)", () => {
+// THE SAME ONE BUY ON A BUSY TICK OF THE GAME'S: BOUNDED BY THE SUM OF ITS OWN INTERRUPTIONS (B9767). The rows above
+// are the simple nights. Here steps of the game's fall between the spend and the thing. MEASURED on these nights,
+// tick by tick (the shop's builder, Dec 16, 2026): before the reach, his own reply to the Buy (G1.01, 368 ticks)
+// holds a step of his that is due, and the reach waits behind that step (the pot pushed, the cards gathered); in
+// the reach, his hand leaves the order for a shuffle (228), a deal (288), a look at his cards (80), an ante (52),
+// a draw dealt (80) and comes back, and the reach's clock stands for exactly those ticks. No tick was found with
+// his hand away and his body idle. The rows hold that to the tick (faultsOf), so an idle wait fails; the take is
+// one and whole, the price is spent once, the slide is its own length with his hand at the thing on every tick,
+// and the thing is his inside the shop's bound from the press. The gate's own word is printed, never asserted.
+describe("one Buy on a busy tick of the game's: the paid order is bounded by the sum of its own interruptions (B9744, B9767)", () => {
   const BUSY: readonly { seed: number; item: ShopItemId; press: number }[] = [
     { seed: 166, item: "flare", press: 3930 },
     { seed: 18, item: "flare", press: 2130 },
     { seed: 18, item: "flare", press: 6030 },
     { seed: 6, item: "flare", press: 4830 },
+    { seed: 166, item: "flare", press: 5430 },
+    { seed: 41, item: "flare", press: 2130 },
+    { seed: 18, item: "flare", press: 30 },
+    { seed: 41, item: "flare", press: 4230 },
+    { seed: 18, item: "flare", press: 330 },
+    { seed: 41, item: "flare", press: 3630 },
   ];
   for (const c of BUSY) {
     it(`seed ${c.seed}, the ${c.item} pressed on tick ${c.press}, the one Buy of the night`, () => {
       const s = oneBuy(c.seed, c.item, c.press);
-      console.log(`MEASURED, no bar set: seed ${c.seed}, the ${c.item} pressed on ${s.pressed}: spent on ${s.spent.join(",")}, the reach ${s.reach}, the slide ${s.slide}, his on ${s.bought} (+${s.bought - s.pressed} from the press, ${((s.bought - s.pressed) / config.clock.tickHz).toFixed(2)} s). From the spend to the reach ${s.reach - s.spent[0]!}: ${s.takes.length} take of ${s.takeTicks}; level 1 lines ${s.lines.map((l) => `${l.id} ${l.from} to ${l.to}, ${l.ticks} ticks`).join("; ") || "none"}; his deal ${s.dealTicks}; other actions of his ${JSON.stringify(s.hisSteps)}; in none of these ${s.residual.length} ticks, by the gate's word ${JSON.stringify(s.residualWhy)}. From the reach to the thing ${s.bought - s.reach} against ${REACH_AND_SLIDE_TICKS} (the most with the counted hold ${REACH_ON_MOST_TICKS}): his hand away from the order ${s.handAway} ticks, held for a dated step ${s.stepHeld}. THE OLD COMPARISON: from the spend to the thing ${s.bought - s.spent[0]!} against ${REACH_AND_SLIDE_TICKS}.`);
+      console.log(`MEASURED: seed ${c.seed}, the ${c.item} pressed on ${s.pressed}: spent on ${s.spent.join(",")}, the reach ${s.reach}, the slide ${s.slide}, his on ${s.bought} (+${s.bought - s.pressed} from the press, ${((s.bought - s.pressed) / config.clock.tickHz).toFixed(2)} s). From the spend to the reach ${s.reach - s.spent[0]!}: ${s.takes.length} take of ${s.takeTicks}; level 1 lines ${s.lines.map((l) => `${l.id} ${l.from} to ${l.to}, ${l.ticks} ticks`).join("; ") || "none"}; his deal ${s.dealTicks}; other actions of his ${JSON.stringify(s.hisSteps)}; in none of these ${s.residual.length} ticks, by the gate's word ${JSON.stringify(s.residualWhy)}. From the reach to the thing ${s.bought - s.reach} against ${REACH_AND_SLIDE_TICKS} (the most with the counted hold ${REACH_ON_MOST_TICKS}): his hand away from the order ${s.handAway} ticks, held for a dated step ${s.stepHeld}. BY HIS BODY: his own lines before a step of his ${s.ownLines.map((l) => `${l.id} ${l.from} to ${l.to}, ${l.ticks} ticks`).join("; ") || "none"}; in the reach his hand comes in ${s.comes} ticks, is away ${s.awayTicks} ticks in ${s.awayRuns} runs ${JSON.stringify(s.away)}, idle and away on ${s.awayIdle.join(",") || "none"}; the reach ${s.slide - s.reach} = ${REACH_TICKS} + held ${s.stepHeld} + away ${s.awayTicks} + ${s.slide - s.reach - REACH_TICKS - s.stepHeld - s.awayTicks}; the slide ${s.bought - s.slide}, not his on ${s.slideNotHis.join(",") || "none"}. THE OLD COMPARISON: from the spend to the thing ${s.bought - s.spent[0]!} against ${REACH_AND_SLIDE_TICKS}.`);
       expect(s.ordersBefore, "no order stood and none was served before the press").toBe(0);
       expect(s.bought, `the thing is his within ${SERVED_BY_TICKS} ticks of the press`).toBeGreaterThan(0);
       expect(s.bought - s.pressed, "from the press, the shop's bound for a served order").toBeLessThanOrEqual(SERVED_BY_TICKS);
@@ -102,6 +147,44 @@ describe("one Buy on a busy tick of the game's: what holds on every night is ass
       expect(s.takeTicks, "one whole take").toBe(FINE.ticks);
       for (const l of s.lines) expect(l.outside, `${l.id}: ticks counted to it outside its own life (${l.from} to ${l.to})`).toEqual([]);
       expect(s.bought - s.reach, "from the reach to the thing, at the least the reach and the slide").toBeGreaterThanOrEqual(REACH_AND_SLIDE_TICKS);
+      expect(faultsOf(s), "the paid order by its own interruptions: no fault").toEqual([]);
+      expect(s.bought - s.spent[0]!, "from the spend to the thing, the finite sum of what interrupted it").toBeLessThanOrEqual(ceilingOf(s));
+    }, 120_000);
+  }
+
+  it("the control: the measure bites. One tick of the reach unexplained, his hand away with his body idle, a tick of the slide not his, a line's tick outside its life, a second take: each is a fault", () => {
+    const s = oneBuy(18, "flare", 6030);
+    expect(faultsOf(s), "the night as it is").toEqual([]);
+    expect(faultsOf({ ...s, slide: s.slide + SERVE_REGRIP_TICKS * s.awayRuns + 1, bought: s.bought + SERVE_REGRIP_TICKS * s.awayRuns + 1 }), "the reach longer than its interruptions").toHaveLength(1);
+    expect(faultsOf({ ...s, slide: s.slide - s.awayRuns - 1, bought: s.bought - s.awayRuns - 1 }), "the reach shorter than its own length and its interruptions").toHaveLength(1);
+    expect(faultsOf({ ...s, awayTicks: s.awayTicks - 1, awayIdle: [s.reach + 80] }).some((f) => f.includes("idle")), "one tick away and idle").toBe(true);
+    expect(faultsOf({ ...s, awayTicks: s.awayTicks - SERVE_REGRIP_TICKS * s.awayRuns - 1 }), "more unexplained than the re-grips").toHaveLength(1);
+    expect(faultsOf({ ...s, slideNotHis: [s.slide + 3] }), "a tick of the slide with his hand elsewhere").toHaveLength(1);
+    expect(faultsOf({ ...s, bought: s.bought + 1 }), "the slide a tick long").toHaveLength(1);
+    expect(faultsOf({ ...s, ownLines: [{ id: "G1.01", from: 10, to: 20, ticks: 12, outside: [21] }] }), "a line's tick outside its life").toHaveLength(1);
+    expect(faultsOf({ ...s, takes: [...s.takes, s.takes[0]! + 400], takeTicks: 2 * FINE.ticks }), "a second take").toHaveLength(1);
+    expect(faultsOf({ ...s, residual: Array.from({ length: RESIDUAL_MOST_TICKS + 1 }, (_, n) => n) }), "an idle wait before the reach").toHaveLength(1);
+    expect(faultsOf({ ...s, stepHeld: SERVE_STEP_HOLD_MOST_TICKS + 1, slide: s.slide + SERVE_STEP_HOLD_MOST_TICKS + 1 - s.stepHeld, bought: s.bought + SERVE_STEP_HOLD_MOST_TICKS + 1 - s.stepHeld }), "the counted hold over its most").toHaveLength(1);
+  }, 120_000);
+});
+
+// A FAULT FOUND, KEPT RED (the lead's B9767: "never slide when the hand isn't his"). MEASURED in the same 84 nights:
+// on 3 of them the thing slides while his body has gone to a step of the game's that had no date (a fold to take,
+// a step held past its tick), for 4, 47 and 52 of the slide's 79 ticks. The shop holds the slide only for a DATED
+// step (src/shop/buying.ts, the counted hold); a step with no date takes his body mid-slide. These rows read the
+// same faultsOf as every row above and are RED on 7487d5beca: no bar is moved for them and nothing is skipped.
+describe("the thing slides only with his hand at it: three nights where it does not (a fault as shipped, RED; B9767)", () => {
+  const FAULTS: readonly { seed: number; item: ShopItemId; press: number }[] = [
+    { seed: 18, item: "lighter", press: 1830 },
+    { seed: 18, item: "flare", press: 3630 },
+    { seed: 6, item: "flare", press: 1830 },
+  ];
+  for (const c of FAULTS) {
+    it(`seed ${c.seed}, the ${c.item} pressed on tick ${c.press}, the one Buy of the night`, () => {
+      const s = oneBuy(c.seed, c.item, c.press);
+      console.log(`MEASURED: seed ${c.seed}, the ${c.item} pressed on ${s.pressed}: the reach ${s.reach}, the slide ${s.slide}, his on ${s.bought}; the slide's ticks with his hand not at the thing ${s.slideNotHis.length} (${s.slideNotHis[0] ?? "none"} to ${s.slideNotHis[s.slideNotHis.length - 1] ?? "none"}), his body in ${JSON.stringify(s.slideBy)}; faults: ${faultsOf(s).join(" | ") || "none"}.`);
+      expect(s.bought, "the thing is his").toBeGreaterThan(0);
+      expect(faultsOf(s), "the paid order by its own interruptions: no fault").toEqual([]);
     }, 120_000);
   }
 });
