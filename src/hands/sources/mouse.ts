@@ -142,6 +142,8 @@ interface State {
   active: HandSide;
   x: number;
   y: number;
+  /** The tick of the last pointer event that changed the pointer's place (PARKED, at the button's up); none yet, or an older save: absent. */
+  moved?: number;
   button: boolean;
   /** Wrist sent by the current pointer down, even if Tab later selects the other hand. */
   buttonHand?: HandSide;
@@ -3178,7 +3180,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const open: HandPose = { p: h.p, q: h.q, pinch: 0, curl: CURLS.open };
     // (a thing Sal served, the pointer past the arm: nothing is thrown, it is laid where the arm reaches: SERVED)
     const servedPast = HOVER.onArm && !BOUND.on && servedHeld(world, h) !== null ? laidOnArm(world, side, h) : null;
-    if (speed >= T.putDownMetresPerSecond && servedPast === null && !h.pastArm) {
+    // A PARKED POINTER DOES NOT THROW HIS CASH (PARKED; the lead's B10209: "A parked desktop pointer shouldn't turn travel
+    // of the automatic reach into a throw"). MEASURED before this, tests/table.award-early-pickup.test.ts, J, seed 7: a
+    // stack of the award taken, the pointer set once on a clear place 2 ticks on and not moved again, the button's up
+    // 43 ticks after that: the hand was still on its own way to the pointer's place (1057 and 447 mm/s), so the stack
+    // was thrown (23 and 45 ticks in the air, at rest 58.9 and 478.6 mm from the table's free place). The hand's speed
+    // there is the reach's and not his: a stack or a roll is thrown only where the pointer itself moved within the
+    // follow-through's time before the up; else it is laid by the line below, as from a hand at rest. Every other
+    // thing, and every hand that is not the mouse's, is as it was.
+    const cash = held(world, h);
+    const parked = (cash?.kind === "stack" || cash?.kind === "roll") && (s.moved === undefined || s.tick - s.moved >= ticks(FOLLOW_S));
+    if (speed >= T.putDownMetresPerSecond && servedPast === null && !h.pastArm && !parked) {
       // thrown: let go now, the hand's own speed carries the thing
       // (no line is played: the hand goes on moving after the mouse, as a throwing hand follows through)
       h.holds = null;
@@ -3368,6 +3380,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.yaw = clamp(s.yaw - (event.x - s.x) * ((N.lookYawDegrees * Math.PI) / 180), (-N.lookYawDegrees * Math.PI) / 180, (N.lookYawDegrees * Math.PI) / 180);
         s.pitch = clamp(s.pitch + (event.y - s.y) * ((N.lookPitchDegrees * Math.PI) / 180), (-N.lookPitchDegrees * Math.PI) / 180, (N.lookPitchDegrees * Math.PI) / 180);
       }
+      if (event.x !== s.x || event.y !== s.y) s.moved = s.tick;
       if ((event.x !== s.x || event.y !== s.y) && h.mode === "carry" && h.holds !== null) {
         const item = held(world, h);
         if (item?.kind === "stack" || item?.kind === "roll") h.cashMove = s.tick;
