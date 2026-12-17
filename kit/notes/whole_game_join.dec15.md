@@ -955,3 +955,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED, trial S2DT ae663d49d81f (515ea8524c06 + ownroll.ts + the one awardride clause), SEED=22 to 27000: exit 0; roll.Sal.0 registered, touch bone 59.0 mm (bar 60), pieces' bones most 57.1 mm, drawn steps most 45.4 mm, in one another 0 ticks. Whole nights 22, 3, 5, 9, 1987 on the lane now: not yet read.
 - MEASURED, trial TU1 73b9dabc5a09 (new tests/table.topupshown.test.ts only): 1 passed, 99 s; seed 22 top-ups 3 (both now 1, top-up first 2), seed 3 top-ups 2 (both now 2); faults 0.
 - Test-only awardride clause diff sent to the lead (mail 2287). Not joined to any line. A real headset is UNKNOWN.
+
+### Dec 17, 4:35 PM MT: B10963, the lead's current game rebuilt privately (CG aa251b706522 = 39021f5312 + his patch f20c806a57ee)
+- CORRECTION: my earlier awardride runs named whole nights for S2A, S2B, TS1 stopped at the test's default 75000 ticks. MEASURED from each log's own row.
+- MEASURED, CGS 110849b0097f (CG + ownroll.ts + the one awardride clause), seed 22 whole night to 91788: exit 1, 2 assertions (Vince 41544 unregistered, the 2 top-up ticks 34074 and 34647); Sal 25098 has no row; touch bone 59.0 mm, pieces' bones most 57.1 mm, drawn steps most 45.4 mm. tsc 0; Sal's two fixtures 10 passed.
+- MEASURED, S2DT ae663d49d81f (515ea + both), whole nights: 22 exit 1 (Vince 41989 and the 2 top-up ticks), 3 exit 0, 9 exit 0.
+- Not joined to any line, nothing pushed but this note. A real headset is UNKNOWN.
