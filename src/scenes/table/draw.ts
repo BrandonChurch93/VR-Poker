@@ -2303,7 +2303,15 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       }
       sendIfChanged(frontAttr);
     }
-    for (const m of many.values()) m.mesh.visible = m.count() > 0;
+    for (const m of many.values()) {
+      const mesh = m.mesh;
+      mesh.visible = m.count() > 0;
+      // B10079: three sorts even uncullable transparent batches by the cached sphere center.
+      // The rows were just rebuilt. A first draw with a raised glass must not set the order
+      // of the glasses and bottle for every later draw (or vice versa).
+      const mat = mesh.material;
+      if (mesh.visible && (Array.isArray(mat) ? mat.some((part) => part.transparent) : mat.transparent)) mesh.computeBoundingSphere();
+    }
     if (oneCaster) {
       // B1295 (2), step (b): a kind drawn in instances casts through the caster while every thing drawn from its
       // shape lies at rest; with one of them in a hand, in the air, with a man or moved, the shape casts by itself.

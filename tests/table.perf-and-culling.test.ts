@@ -588,6 +588,38 @@ describe("Table & Props Pass 14 — 1,000-tick zero-GPU-allocation, draw-call st
     vi.unstubAllGlobals();
   });
 
+  it("uses the current transparent sort centers after a sip, a seek and a repeated draw (B10079)", async () => {
+    mountRealGlbLoader("preview");
+    const world = emptyWorld(config, 1987);
+    const ctx: Ctx = { config, random: createRandom(1987), clock };
+    system.init(world, ctx);
+    const stage = makeStage("preview");
+    await buildTable(stage, ctx);
+    const glass = thingById(world.things, "glass.You")!;
+    const bottle = thingById(world.things, "whiskey_bottle")!;
+    const batches = ["every glass", "every whiskey_bottle"].map((name) => stage.root.getObjectByName(name) as THREE.InstancedMesh);
+    const draw = (tick: number) => {
+      glass.p = tick === 400 ? [0.238, 0.7825, 0.328] : [0, 1.0905284, 0.8424522];
+      bottle.p = tick === 400 ? [0.328, 0.88, 0.199] : [0.327919, 0.88, 0.198285];
+      system.draw!(world, { ...FRAME, tick, tier: "preview", shutter: 0, next: null });
+      return batches.map((mesh) => {
+        expect(mesh.count).toBeGreaterThan(0);
+        // WebGLRenderer calculates this only once, even with frustumCulled off. Compare
+        // the center it will sort by with what a first draw at this tick would have used.
+        if (!mesh.boundingSphere) mesh.computeBoundingSphere();
+        const sorted = mesh.boundingSphere!.center.clone();
+        mesh.computeBoundingSphere();
+        expect(sorted, mesh.name).toEqual(mesh.boundingSphere!.center);
+        return sorted;
+      });
+    };
+    const rest = draw(400);
+    const sip = draw(6370);
+    expect(sip).not.toEqual(rest);
+    expect(draw(6370)).toEqual(sip);
+    expect(draw(400)).toEqual(rest);
+  });
+
   for (const tier of TIERS) {
     it(`[${tier}][GLB] 1,000-tick live gameplay: zero GPU allocations, bounded draw calls & 72-heading VR frustum culling`, async () => {
       const { stage } = await runThousandTickAudit(tier, true);
