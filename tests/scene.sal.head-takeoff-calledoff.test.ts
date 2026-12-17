@@ -13,7 +13,7 @@
 // (src/scenes/sal/index.ts, headdrawn.ts `takeOffRunBackOf`), from which it finds the same run back.
 //
 // THE STAGE: night.later seed 1987, the clippers bought on tick 30, the bought thing named for the take-off
-// after 600 ticks and the take-off called off at its age CALLED_OFF_AGE (before the touch at 48); both tiers,
+// from the tick it lies asleep on the table and the take-off called off at its age CALLED_OFF_AGE (before the touch at 48); both tiers,
 // drawn as the game draws. The field is written after each step of the night, as the shop writes it: the shop
 // steps after the men (src/core/world.ts, SYSTEM_ORDER).
 //
@@ -42,12 +42,12 @@ import { readTheList } from "../src/sound/testing/listread";
 import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { stepToDelivery } from "./scene.sal.delivery";
 
 const WITHIN_M = 0.01;
 // src/scenes/sal/built/takeoff.ts, makeTakeOffTracker: "runs the reach curve backward ... at <= 60 mm/tick".
 const HAND_STEP_M = 0.06;
 const BUY_ON_TICK = 30;
-const NAMED_AFTER_TICKS = 600;
 const CALLED_OFF_AGE = 40;
 const AFTER_TICKS = 60;
 const mm = (m: number): string => (m * 1000).toFixed(1);
@@ -137,9 +137,12 @@ const stage = async (tier: "rough" | "film"): Promise<Staged> => {
         return inputs;
       },
     } as unknown as InputSource);
-    for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
-    const thing = world.things.list.find(
-      (t) => typeof t.data?.bought === "string" && t.where === "table",
+    // B9600 (the lead, Dec 16, 2026): named from the tick the world itself has the bought thing down, asleep on
+    // the table (tests/scene.sal.delivery.ts): the first tick it can be named, and no later one.
+    const delivery = stepToDelivery(world, () => night.engine.step(1));
+    const thing = delivery?.thing;
+    console.log(
+      `MEASURED B9600: the bought thing lies asleep on the table at tick ${delivery?.tick} (the shop wrote it bought on ${delivery?.boughtAt}); the take-off is named from ${world.tick + 1}`,
     );
     expect(thing, "the bought thing lies on the table").toBeDefined();
     const since = world.tick + 1;
@@ -212,7 +215,7 @@ const stage = async (tier: "rough" | "film"): Promise<Staged> => {
 };
 
 describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
-  "B3208 (3): Sal as drawn when a take-off is called off before the touch (night.later, seed 1987, the clippers bought on tick 30, named for the take-off after 600 ticks, called off at age 40)",
+  "B3208 (3): Sal as drawn when a take-off is called off before the touch (night.later, seed 1987, the clippers bought on tick 30, named for the take-off from the tick it lies asleep on the table, called off at age 40)",
   () => {
     const staged = new Map<string, Promise<Staged>>();
     const of = (tier: "rough" | "film"): Promise<Staged> => {
