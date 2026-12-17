@@ -81,6 +81,62 @@ const lyingStack = (g: Thing, self: Thing): boolean =>
   g !== undefined && g.id !== self.id && g.kind === "stack" && g.where === "table" && g.heldBy === null && g.data.path !== true;
 
 /**
+ * The most places one call reads (B10568: "Bound time/search under a crowded scene"; B10576). A place read costs
+ * one pass over the list; a call is made once, at a let-go. Past it there is no answer and the caller does what
+ * it did. A count of work, not a distance, a clearance or a delay.
+ */
+export const MOST_PLACES_READ = 64;
+/** What a call did, for a caller that asks: the places it read, and the carries left out as the same as one it had (a way or a place, to the last bit). */
+export type Work = { read: number; same: number };
+
+/**
+ * The carries that take the stack at `at`, turned `yaw`, clear of ALL of `hits` at once: along each side of its
+ * own and of each of them, both ways, the least way at which it has parted from every one of them (two turned
+ * rectangles part when they are apart along a side of either; no clearance is added, they end up touching).
+ * One carry a direction, whatever the number of stacks: a tower of ten at one place gives the carries of one.
+ */
+const carriesClearOf = (at: Flat, yaw: number, hits: readonly Thing[], work?: Work): Flat[] => {
+  const hx = KINDS.stack!.size[0] / 2, hz = KINDS.stack!.size[2] / 2;
+  const [al, as] = sides(yaw);
+  const pairs = hits.map((g) => {
+    const [bl, bs] = sides(yawOf(g.q));
+    const dx = at[0] - g.p[0], dz = at[1] - g.p[2];
+    const axes = [al, as, bl, bs].map((m) => ({
+      m,
+      reach: hx * (Math.abs(m[0] * al[0] + m[1] * al[1]) + Math.abs(m[0] * bl[0] + m[1] * bl[1])) + hz * (Math.abs(m[0] * as[0] + m[1] * as[1]) + Math.abs(m[0] * bs[0] + m[1] * bs[1])),
+      along: dx * m[0] + dz * m[1],
+    }));
+    return { bl, bs, axes };
+  });
+  const ways: Flat[] = [];
+  const seen = new Set<string>();
+  const way = (n: Flat): void => {
+    const key = `${n[0]},${n[1]}`;
+    if (seen.has(key)) { if (work) work.same++; return; }
+    seen.add(key);
+    ways.push(n);
+  };
+  for (const n of [al, as]) { way(n); way([-n[0], -n[1]]); }
+  for (const q of pairs) for (const n of [q.bl, q.bs]) { way(n); way([-n[0], -n[1]]); }
+  const out: Flat[] = [];
+  for (const n of ways) {
+    let most = 0;
+    for (const q of pairs) {
+      let least = Infinity;
+      for (const a of q.axes) {
+        const c = n[0] * a.m[0] + n[1] * a.m[1];
+        if (c > 1e-12) least = Math.min(least, (a.reach - a.along) / c);
+        else if (c < -1e-12) least = Math.min(least, (a.reach + a.along) / -c);
+      }
+      most = Math.max(most, least);
+    }
+    // (a hair past touching, one part in a thousand million of the carry, so that the sum's last bits do not read as meeting)
+    if (Number.isFinite(most) && most > 0) out.push([at[0] + n[0] * most * (1 + 1e-9), at[1] + n[1] * most * (1 + 1e-9)]);
+  }
+  return out;
+};
+
+/**
  * The lying stacks that reach higher than the underside `self` would have at (x, z), turned `yaw`, and whose
  * outlines meet its own: those it would lie in, and those of the same heap that would hang over it (a hand from
  * above lays nothing under one).
@@ -118,12 +174,15 @@ const mayLie = (list: readonly Thing[], self: Thing, at: Flat, yaw: number, unde
  * way along each side of the two) to three carries deep, and no farther from the asked place than the stack is
  * long: farther than that it is not put back there, and the caller does what it did.
  */
-export const wholeFreeNear = (list: readonly Thing[], self: Thing, x: number, z: number, yaw: number): { at: Flat; moved: number; under: number; tried: number } | null => {
+export const wholeFreeNear = (list: readonly Thing[], self: Thing, x: number, z: number, yaw: number, out?: Work): { at: Flat; moved: number; under: number; tried: number } | null => {
   if (self.kind !== "stack" || !Number.isFinite(x) || !Number.isFinite(z) || !Number.isFinite(yaw) || isPastLineOf("You", [x, z])) return null;
   const under = TABLE.feltY + pileAt(list, self, x, z);
   const far = KINDS.stack!.size[0];
   const edge = Math.max(TABLE.feltRadius, reachesOut([x, z], yaw));
   const open: { at: Flat; d: number; deep: number }[] = [{ at: [x, z], d: 0, deep: 0 }];
+  // (a place is read once: stacks lying at one place, turned alike, give the same carries to the last bit, and
+  // a tower of ten of them would otherwise put each carry in the list ten times at every depth; B10576)
+  const seen = new Set<string>([`${x},${z}`]);
   let tried = 0;
   while (open.length > 0) {
     let k = 0;
@@ -131,7 +190,9 @@ export const wholeFreeNear = (list: readonly Thing[], self: Thing, x: number, z:
     const c = open[k]!;
     open[k] = open[open.length - 1]!;
     open.pop();
+    if (tried === MOST_PLACES_READ) return null;
     tried++;
+    if (out) out.read = tried;
     const at = c.at;
     // never onto a higher thing than at the asked place
     const top = TABLE.feltY + pileAt(list, self, at[0], at[1]);
@@ -144,15 +205,13 @@ export const wholeFreeNear = (list: readonly Thing[], self: Thing, x: number, z:
       continue;
     }
     if (c.deep === 3) continue;
-    for (const g of hit) {
-      const pushes = outlineOverlap(at[0], at[1], yaw, g.p[0], g.p[2], yawOf(g.q)).pushes;
-      // (the short way along each side; a hair past touching, one part in a thousand million of the carry, so that the sum's last bits do not read as meeting)
-      for (let i = 0; i < pushes.length; i += 2) {
-        const p = pushes[i]!;
-        const n: Flat = [at[0] + p[0] * (1 + 1e-9), at[1] + p[1] * (1 + 1e-9)];
-        const d = Math.hypot(n[0] - x, n[1] - z);
-        if (d <= far) open.push({ at: n, d, deep: c.deep + 1 });
-      }
+    for (const n of carriesClearOf(at, yaw, hit, out)) {
+      const d = Math.hypot(n[0] - x, n[1] - z);
+      if (d > far) continue;
+      const key = `${n[0]},${n[1]}`;
+      if (seen.has(key)) { if (out) out.same++; continue; }
+      seen.add(key);
+      open.push({ at: n, d, deep: c.deep + 1 });
     }
   }
   return null;
