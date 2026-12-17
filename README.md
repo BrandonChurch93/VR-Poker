@@ -51,11 +51,12 @@ At a desktop, the mouse hands:
 | Wheel | Lifts and lowers what the hand holds. |
 | Shift and wheel | Turns what the hand holds: face down, facing you, facing the men, face up. |
 | Drag on empty space | Looks around from the seat. |
-| Hold E and T with the clippers or tonic | Point at the hair and lean in until the tool reaches it. Aim alone is not enough. Sal is too far away in his chair; catch him leaning over the table to serve another order. |
+| Hold E and T with the clippers or tonic | Point at the hair and lean in until the tool reaches it. Aim alone is not enough. The clippers reach with the hand on his side: the right for Donnie, the left for Vince. Sal is too far away in his chair; catch him leaning over the table to serve another order. |
 | Roll the dice | Hold E and press on a die to take both. Let go of E but keep the mouse button down. Aim at open felt and press T to roll. Letting go of the button first just puts them down. |
 | Take a picture | Hold E to reach if needed. Press and hold the mouse button on the camera, then let go of E. Aim at a face and tap T. Set the camera aside. Let the picture develop, then pick it up and press F to look at it. |
 | Open a beer | Switch to your left hand with Tab. Hold E and press on a bottle in the open case. Bring it back and set it upright on the felt. Take the opener from the crate and point at the bottle until the cap pops. |
 | Light a cigar | Press on the open box and set a cigar on the felt. Point the cutter at it and press T. Put the cutter down, take the lighter, press T and hold the flame to the cigar. Pick it up and press F to take a puff. |
+| Light a fuse | For the bottle rocket or the firecrackers. Hold E, press on it with the right hand and let go of E. Switch to your left hand with Tab and release the button. Hold E, press on the lighter and let go of E. Press T to light it. Point at the fuse. The bottle rocket goes off. For the firecrackers, Tab back, release the button and press again. Point at your left hand until the string catches. |
 | Crack the roll of quarters | Pick up the roll. Hold it over the padded rail on your right and press T to break it open. Over the felt it stays in one piece. |
 | Drop a quarter or peanut into a glass | Pick up a loose quarter or a peanut. Point at the opening of an upright glass within reach and release the mouse button. No T needed. To toss a peanut into a glass beyond reach, point at the glass, hold E to lean in, aim again inside the rim and release the mouse button while still holding E. |
 | Tab or Q | Switch hands without passing the item. To buy, hold the house card, press F, then Tab, release and click a price. With both hands full, switch hands, release the button and press again to carry what that hand holds. |
