@@ -96,6 +96,7 @@ function atTurn() {
 function follow(t: ReturnType<typeof atTurn>, id: string) {
   const { w } = t;
   const flights = new Set<string>();
+  const throws = new Set<string>();
   const hits: string[] = [];
   const lines: string[] = [];
   const events: GameEvent[] = [];
@@ -107,6 +108,7 @@ function follow(t: ReturnType<typeof atTurn>, id: string) {
     const held = h.holds === id;
     const was = [...h.wrist.p] as Vec3;
     t.step(1);
+    for (const flight of w.things.cardThrows ?? []) throws.add(flight.id);
     if (held) {
       peak = Math.max(peak, dist(shoulderOf(side, config), h.wrist.p));
       stepM = Math.max(stepM, dist(h.wrist.p, was));
@@ -126,7 +128,7 @@ function follow(t: ReturnType<typeof atTurn>, id: string) {
     for (const r of w.talk.started) if (r.lineId.startsWith("C10.")) lines.push(r.lineId);
     events.push(...w.game.happenings);
   }
-  return { flights: [...flights], release, firstHit, back, peak, stepM, lost, hits, lines, events };
+  return { flights: [...flights], throws: [...throws], release, firstHit, back, peak, stepM, lost, hits, lines, events };
 }
 
 describe("real cards at a man", () => {
@@ -143,6 +145,7 @@ describe("real cards at a man", () => {
       const r = follow(t, id);
       console.log(id, man, "ticks to first hit and home", r.firstHit - r.release, r.back - r.release);
       expect(r.flights.sort()).toEqual(single ? [id] : [...t.before].sort());
+      expect(r.throws.sort()).toEqual(r.flights);
       expect(r.release).toBeGreaterThan(0);
       expect(r.firstHit).toBeGreaterThan(r.release);
       expect([...new Set(r.hits)]).toEqual([man]);
@@ -191,8 +194,37 @@ describe("real cards at a man", () => {
     t.up();
     const r = follow(t, FAN_ID);
     expect(r.events.filter(e => e.kind === "move" && e.seat === "You")).toMatchObject([{ move: "fold" }]);
+    expect(r.throws).toEqual([]);
     expect(t.heard()).toEqual([]);
     expect(t.w.things.cardThrows).toBeUndefined();
+  }, 90_000);
+  it("B9835: gathering the hand cancels a folded player's four cards still in flight", () => {
+    const t = atTurn();
+    const { w } = t;
+    t.takeCards(true);
+    t.point([-0.07, tablePort.layout(w).feltY, 0.085]);
+    t.up();
+    t.point([-0.25, tablePort.layout(w).feltY, 0.42]);
+    for (let i = 0; i < 300 && !w.game.view!.seats.You.folded; i++) t.step(1);
+    expect(w.game.view!.seats.You.folded).toBe(true);
+    // Seed 1987: the other players finish 3018 ticks after the fold. Start the
+    // mouse gesture late enough to overlap the gather, not a normal return.
+    t.step(2933);
+    t.key("Tab");
+    t.mouse.push(w.tick, { type: "down" });
+    t.face("Vince");
+    t.key("KeyT", true);
+    t.up();
+    const remaining = t.before.filter(id => id !== t.before[2]);
+    for (let i = 0; i < 100 && !w.game.happenings.some(e => e.kind === "hand_ended"); i++) t.step(1);
+    expect(w.game.happenings.some(e => e.kind === "hand_ended")).toBe(true);
+    expect(w.things.cardThrows?.map(f => f.id).sort()).toEqual(remaining.sort());
+    t.step(1);
+    expect(w.things.cardThrows).toBeUndefined();
+    t.waitFor("ante");
+    expect(w.game.view!.handNumber).toBe(2);
+    expect(t.hand()).toEqual([]);
+    expect(cardsOf(w.things)).toHaveLength(52);
   }, 90_000);
   it("at the draw, a toss trades nothing but a deliberate put-down exchanges one", () => {
     const t = atTurn();
@@ -205,6 +237,7 @@ describe("real cards at a man", () => {
     t.key("KeyT", true);
     t.up();
     const r = follow(t, FAN_ID);
+    expect(r.throws.sort()).toEqual([...t.before].sort());
     expect(r.hits).toContain("Vince");
     expect(t.heard()).toEqual(["hands.cards.vince"]);
     expect(r.lost).toBe(false);
@@ -217,6 +250,7 @@ describe("real cards at a man", () => {
     const events: GameEvent[] = [];
     for (let i = 0; i < 660; i++) {
       t.step(1);
+      expect(t.w.things.cardThrows).toBeUndefined();
       events.push(...t.w.game.happenings);
     }
     expect(events.filter(e => e.kind === "cards_swapped" && e.seat === "You")).toMatchObject([{ count: 1 }]);
