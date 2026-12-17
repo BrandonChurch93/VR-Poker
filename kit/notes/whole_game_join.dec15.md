@@ -853,3 +853,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: L1 384ae010fb scene.sal.loading 7 of 7, tsc 0; control Q42 1 failed | 6 passed. Trials staged apart on IT4, not joined: SFB 66bd6be115, SFA 04719852cd, TR e7111e155f; queued.
 - MEASURED by reading: awardride:1377 roll.Sal.0 tick 61363 is unregistered on IT2 as on O 759601b5bd (Dec 17 12:09 AM note); no file registers Sal's own break on Q39/CGP/IT2 (src/scenes/sal/built/ownroll.ts is on the Sal line only). CGP and Q39 controls queued.
 - A real headset: UNKNOWN. Nothing is called MET.
+- 10:45 AM MT Dec 17. Private, nothing pushed but this note. MEASURED: IT6 efcde7d2f1ab (IT5 + men's event-anchored tests d6b449ba84, tests only) tsc 0; men.own-break 7, men.vinceante 2, table.topupland 2: 11 of 11, 251 s. ITS d9a02a02a899 (IT5 + SL1 602e50f62d) tsc 0; awardride 1987 exit 0, roll.Sal.0 at 61363 registered (on IT2 unregistered, :1377).
+- MEASURED on IT2 be3b4e6f36: scene.sal.walkhome-seeds 11 failed of 11. STATED by sal_scene_second: the same on plain Q39, same lines. My CGP control stopped unread; early b stopped at 4 of 28 files for the lead's order, 24 requeued.
+- STATED from git: C1 342cfe05f895 = IT6 + SL1; C2 915692cfe3d6 = C1 + V2 6711baf305. TR e7111e155f rejected by the lead, control only. 26ec95166 is an ancestor of ABC and IT6.
+- A real headset: UNKNOWN. Nothing is called MET.
