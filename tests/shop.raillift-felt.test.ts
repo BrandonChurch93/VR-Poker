@@ -166,7 +166,7 @@ describe("a boombox let go by a hand at rest is laid in no standing thing", () =
     for (const t of things()) { const p = stood.get(t.id); if (!p || t.where !== "table") continue; const far = Math.hypot(t.p[0] - p[0], t.p[1] - p[1], t.p[2] - p[2]); if (far >= 0.001) moved.push(`${t.id} ${(far * 1000).toFixed(0)} mm`); }
     const at = (p: Vec3) => `(${p.map((v) => v.toFixed(3)).join(", ")})`;
     console.log(`MEASURED ${way}, the first button held ${hold} ticks: box ${kindOf(b.kind).size.join(" x ")} m lay at ${at(lay)}; first button down ${down1}, taken ${took1}${way === "floor" ? "" : `, out of the hand on tick ${outTick} going ${(speedOut * 1000).toFixed(1)} mm a tick; at rest ${thrown.where} at ${at(thrown.p)} turned ${(thrown.yaw * DEG).toFixed(1)} deg`}\n  button up ${up} (in the hand ${heldAtUp}, the night over ${over}), the box at ${at(atUp.p)} turned ${(atUp.yaw * DEG).toFixed(1)} deg; out of the hand on tick ${wayIn.out} going ${(wayIn.speed * 1000).toFixed(1)} mm a tick, ${wayIn.ticks} ticks in the hand\n  in the hand: most ${(wayIn.step * 1000).toFixed(1)} mm a tick (tick ${wayIn.stepTick}), ${(wayIn.turn * DEG).toFixed(2)} deg a tick (tick ${wayIn.turnTick}), wrist from the shoulder ${(wayIn.arm * 1000).toFixed(1)} mm (tick ${wayIn.armTick}); met: ${wayIn.met.join("; ") || "none"}\n  at rest ${b.where} at ${at(b.p)} turned ${(yawOf(b.q) * DEG).toFixed(1)} deg, asleep ${b.asleep}, ${(Math.hypot(b.p[0] - thrown.p[0], b.p[2] - thrown.p[2]) * 1000).toFixed(1)} mm and ${(turnBetween(yawOf(b.q), thrown.yaw) * DEG).toFixed(2)} deg from where it lay before the press\n  at rest its outline meets: ${meets.join("; ") || "none"}\n  things of the table that stood still, moved 1 mm or more since the button's up: ${moved.join("; ") || "none"}`);
-    return { took1, speedOut, thrown, heldAtUp, over, up, wayIn, meets, moved, holds: holds(), asleep: b.asleep };
+    return { took1, speedOut, thrown, heldAtUp, over, up, wayIn, meets, moved, holds: holds(), asleep: b.asleep, where: b.where };
   };
   /** The night with the first hold length whose throw leaves the box on the table. */
   const thrownOnTable = (way: Way) => {
@@ -203,5 +203,7 @@ describe("a boombox let go by a hand at rest is laid in no standing thing", () =
     const r = run("floor")!;
     expect(r.took1, "the hand took the box from the floor").toBe(true);
     laid(r);
+    // (B10811: a support he reaches comes before the floor)
+    expect(r.where, "where the box is at rest").toBe("table");
   });
 });
