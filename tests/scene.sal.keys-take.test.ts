@@ -67,6 +67,10 @@ interface Read {
   name: string; tier: Tier; side: "L" | "R"; from: number[]; to: number[]; since: number; until: number; grab: number; release: number;
   lostAt: number; worldMoved: number; drawnMoved: number; down: number; drawnDown: number; cues: number[]; cutAt: number; stamped: boolean;
   tiedReach: number; tiedMoved: boolean; touch: number; letGo: number; rows: Row[]; owner: string | null; planFirst: number; planLast: number;
+  /** B9600: each count of things of the kind "keys" the world held on a tick of the night (every tick stepped), and their ids. */
+  rings: number[]; ringIds: string[];
+  /** B9600: each count of objects in his drawn rig, read after every tick drawn: a ring of his own would be one more. */
+  rigObjects: number[];
 }
 
 /**
@@ -83,6 +87,16 @@ const reachStepMost = (r: Read): number => {
 const stepsHeld = (r: Read, T: string): void => {
   const reach = reachStepMost(r);
   for (const x of planned(r)) expect(x.step, `${T} tick ${x.tick} (age ${x.age}): the hold's step ${mm(x.step)} mm`).toBeLessThanOrEqual(x.tick <= r.touch ? reach : STEPS.stepMostM);
+};
+/**
+ * ONE ring, by count (the lead's B9600): on every tick of the night the world holds exactly one thing of the kind
+ * "keys", the same one, and his drawn rig holds the same number of objects on every tick drawn: he is given no
+ * ring of his own to carry, the one the table draws is the one he takes.
+ */
+const oneRing = (r: Read, T: string): void => {
+  expect(r.rings, `${T}: the counts of rings in the world over the night`).toEqual([1]);
+  expect(r.ringIds.length, `${T}: the rings' ids ${r.ringIds.join(",")}`).toBe(1);
+  expect(r.rigObjects.length, `${T}: the counts of objects in his rig ${r.rigObjects.join(",")}`).toBe(1);
 };
 /** No step of the drawn ring over the table's most, on any tick drawn. */
 const ringSteps = (r: Read, T: string): void => {
@@ -118,7 +132,7 @@ const play = async (c: Case): Promise<Read[]> => {
   const ring = w.things.list.find((t) => t.kind === "keys")! as Thing;
   const offs = [...men.values()].map((m) => registerSalHandSteps(m, cfg));
   const out = new Map<Tier, Read>();
-  for (const tier of men.keys()) out.set(tier, { name: c.name, tier, side: "R", from: [], to: [], since: -1, until: -1, grab: -1, release: -1, lostAt: -1, worldMoved: -1, drawnMoved: -1, down: -1, drawnDown: -1, cues: [], cutAt: -1, stamped: false, tiedReach: 0, tiedMoved: false, touch: -1, letGo: -1, rows: [], owner: null, planFirst: -1, planLast: -1 });
+  for (const tier of men.keys()) out.set(tier, { name: c.name, tier, side: "R", from: [], to: [], since: -1, until: -1, grab: -1, release: -1, lostAt: -1, worldMoved: -1, drawnMoved: -1, down: -1, drawnDown: -1, cues: [], cutAt: -1, stamped: false, tiedReach: 0, tiedMoved: false, touch: -1, letGo: -1, rows: [], owner: null, planFirst: -1, planLast: -1, rings: [], ringIds: [], rigObjects: [] });
   const last = new Map<Tier, THREE.Vector3>();
   let staked = false, laid = false, lostAt = -1, since = -1, until = -1, grab = -1, release = -1, cutAt = -1, tiedAt: number[] | null = null;
   let from: number[] = [];
@@ -127,6 +141,12 @@ const play = async (c: Case): Promise<Read[]> => {
     for (let i = 0; i < 60_000 && !w.game.over; i++) {
       engine.step(1);
       const sal = w.men.Sal!;
+      // ONE ring by count (the lead's B9600): on every tick of the night, the take and the cut among them.
+      const rings = w.things.list.filter((t) => t.kind === "keys");
+      for (const r of out.values()) {
+        if (!r.rings.includes(rings.length)) r.rings.push(rings.length);
+        for (const t of rings) if (!r.ringIds.includes(t.id)) r.ringIds.push(t.id);
+      }
       for (const e of w.game.happenings as unknown as { kind: string }[]) {
         if (e.kind === "keys_offered" && !staked) {
           staked = true;
@@ -171,6 +191,9 @@ const play = async (c: Case): Promise<Read[]> => {
         const shown = man.drawAt(w, w.tick);
         man.root.updateMatrixWorld(true);
         const hold = man.body.holds[side].getWorldPosition(new THREE.Vector3());
+        let objects = 0;
+        man.root.traverse(() => objects++);
+        if (!r.rigObjects.includes(objects)) r.rigObjects.push(objects);
         const drawn = drawnOnMove(w, ring, w.tick);
         const at = drawn ? drawn.p : ring.p;
         let bone = Infinity;
@@ -211,7 +234,7 @@ const play = async (c: Case): Promise<Read[]> => {
     console.log(
       `KEYS ${r.tier} "${r.name}": side ${r.side}; ring from ${r.from.map(mm).join(",")} to ${r.to.map(mm).join(",")} owner ${r.owner}; lost ${r.lostAt}; action ${r.since}..${r.until}; grab ${r.grab} release ${r.release}; ` +
         `touch ${r.touch} letGo ${r.letGo}; cut ${r.cutAt}; world first moved ${r.worldMoved} down ${r.down}; drawn first moved ${r.drawnMoved} down ${r.drawnDown}; cues ${r.cues.join(",")}; plan ${r.planFirst}..${r.planLast}; ` +
-        `hold to ring from touch to let go: most ${mm(most((x) => x.far, carry))} mm (flat ${mm(most((x) => x.flat, carry))}), at touch ${carry[0] ? mm(carry[0].far) : "-"} at let go ${carry.length ? mm(carry[carry.length - 1]!.far) : "-"}; nearest bone of the hand most ${mm(most((x) => x.bone, carry))} mm; ` +
+        `rings in the world ${r.rings.join(",")} (${r.ringIds.join(",")}), objects in his rig ${r.rigObjects.join(",")}; hold to ring from touch to let go: most ${mm(most((x) => x.far, carry))} mm (flat ${mm(most((x) => x.flat, carry))}), at touch ${carry[0] ? mm(carry[0].far) : "-"} at let go ${carry.length ? mm(carry[carry.length - 1]!.far) : "-"}; nearest bone of the hand most ${mm(most((x) => x.bone, carry))} mm; ` +
         `hold's longest step while the plan has him ${mm(most((x) => x.step, planned(r)))} mm at age ${planned(r).reduce((b, x) => (x.step > b.step ? x : b), planned(r)[0] ?? r.rows[0]!).age} (on the reach ${mm(most((x) => x.step, planned(r).filter((x) => x.tick <= r.touch)))}); tied: takes ${r.tiedReach}, moved ${r.tiedMoved}`,
     );
   }
@@ -247,6 +270,7 @@ describe.skipIf(!TIERS.every((t) => builtOnDisk(t)))("Sal takes the keys the pla
       for (const r of await play(c)) {
         const T = `${r.tier} ${r.name}`;
         // The engine's side is as it was: the world's ring first moves on the grab, the one cue is on the grab, the ring is his and lies before him.
+        oneRing(r, T);
         expect(r.worldMoved, T).toBe(r.grab);
         expect(r.cues, T).toEqual([r.grab]);
         expect(r.owner, T).toBe("Sal");
@@ -277,6 +301,7 @@ describe.skipIf(!TIERS.every((t) => builtOnDisk(t)))("Sal takes the keys the pla
   it("a tied keys hand: no take and the ring where it lay; lost on the deal after, he takes it", async () => {
     for (const r of await play({ name: "tied, then lost", tieFirst: true })) {
       const T = `${r.tier} ${r.name}`;
+      oneRing(r, T);
       expect(r.tiedReach, T).toBe(0);
       expect(r.tiedMoved, T).toBe(false);
       expect(r.worldMoved, T).toBe(r.grab);
@@ -289,6 +314,7 @@ describe.skipIf(!TIERS.every((t) => builtOnDisk(t)))("Sal takes the keys the pla
   it("cut before the grab: the table sends the ring alone, with no cue, and his hand goes out with no step", async () => {
     for (const r of await play({ name: "cut at age 3", cutAtAge: 3 })) {
       const T = `${r.tier} ${r.name}`;
+      oneRing(r, T);
       expect(r.stamped, T).toBe(false);
       expect(r.cues, T).toEqual([]);
       expect(r.owner, T).toBe("Sal");
@@ -301,6 +327,7 @@ describe.skipIf(!TIERS.every((t) => builtOnDisk(t)))("Sal takes the keys the pla
   it("cut while he carries it: the ring leaves his hold on the cut and goes on alone; no step of the hold", async () => {
     for (const r of await play({ name: "cut at age 12", cutAtAge: 12 })) {
       const T = `${r.tier} ${r.name}`;
+      oneRing(r, T);
       expect(r.stamped, T).toBe(true);
       expect(r.cues, T).toEqual([r.grab]);
       expect(r.owner, T).toBe("Sal");
