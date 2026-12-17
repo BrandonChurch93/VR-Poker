@@ -84,11 +84,12 @@ const drawnOf = (world: World, t: Thing, tick: number): { p: Vec3; q: readonly n
 
 const LEN = 80;
 /** The made-up giver (above). `seen` keeps every move it was asked for. */
-const giverOf = (five: number, lying: Vec3, seen: HandMove[]): StepsGiver => (move) => {
+const giverOf = (five: number, lying: Vec3, seen: HandMove[], late = 0): StepsGiver => (move) => {
   if (move.action !== "raise") return null;
   if (!seen.some((m) => m.thing === move.thing && m.kind === move.kind)) seen.push({ ...move });
   if (typeof move.ownBreak !== "number" || !move.ownRoll) return null;
-  const S = move.actionSince;
+  // (B10792) `late`: the same hand, every tick of it that many ticks later (0: as it always was).
+  const S = move.actionSince + late;
   const R = move.ownRoll;
   const POT: Vec3 = [R[0] * 0.3, R[1] + 0.03, R[2] * 0.3];
   // One hand: at the roll until the five are had, to the lying stack by +36, there until +40, to the pot by +64.
@@ -107,11 +108,11 @@ const giverOf = (five: number, lying: Vec3, seen: HandMove[]): StepsGiver => (mo
   return { touch: S + 36, letGo: S + 64, holdAt: layer(0) };
 };
 
-const run = (five: number, register: "yes" | "no" | "other shape", noGiver = false, alt = false) => {
+const run = (five: number, register: "yes" | "no" | "other shape", noGiver = false, alt = false, cutAt = -1, late = 0) => {
   const { world, step, lies, roll, counts, man, now } = night(alt);
   const seen: HandMove[] = [];
   const shapes: OwnBreakShape[] = [];
-  const giver = giverOf(five, [lies.p[0], lies.p[1], lies.p[2]], seen);
+  const giver = giverOf(five, [lies.p[0], lies.p[1], lies.p[2]], seen, late);
   takeAway.push(registerHandSteps(MAN, noGiver ? (move) => (giver(move), null) : giver));
   if (register !== "no") takeAway.push(registerOwnBreak(MAN, "raise", (shape) => { shapes.push({ ...shape }); return register === "yes" && shape.stacks === RAISE && shape.worth === WORTH && shape.lying === 1 && shape.loose === 1 && far(shape.rollAt, roll.p) === 0 && shape.lyingAt.length === 1 && far(shape.lyingAt[0]!, lies.p) === 0; }));
   const before = counts();
@@ -119,7 +120,7 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
   const liesAt: Vec3 = [lies.p[0], lies.p[1], lies.p[2]];
   const madeBefore = world.things.list.filter((t) => t && t.kind === "stack" && t.id.startsWith(`stack.${MAN}.`)).length;
   const F = now();
-  man("raise", F, F + LEN);
+  man("raise", F, F + LEN + late);
   const took = pushToPot(world.things, MAN, RAISE, F, clock, { seat: MAN, kind: "raise" });
   const after = counts();
   const five5 = world.things.list.filter((t) => t && t.kind === "stack" && t.id.startsWith(`stack.${MAN}.`)).slice(madeBefore);
@@ -138,9 +139,13 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
   let liesWas: Vec3 | null = null;
   let liesLongest = 0;
   let stampAt = -1;
+  const bothAt: number[] = [];
+  const neitherAt: number[] = [];
   let atStamp = { roll: {} as Record<string, unknown>, five: [] as { id: string; where: string; p: Vec3; kind: unknown; own: unknown; fromHand: boolean; spot: string; t0: number }[], lies: {} as Record<string, unknown>, ownLeft: 0 };
   for (let k = 0; k < 160; k++) {
-    if (now() === F + LEN) man("idle", F + LEN, F + LEN + 6000);
+    if (now() === F + LEN + late) man("idle", F + LEN + late, F + LEN + late + 6000);
+    // (B10792) His raise cut: from this tick he does another action.
+    if (cutAt >= 0 && now() === F + cutAt) man("lean in", F + cutAt, F + cutAt + 6000);
     const written = typeof lies.data.mvSince === "number";
     step();
     if (stampAt < 0 && !written && typeof lies.data.mvSince === "number") {
@@ -170,6 +175,8 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
       if (!drawnLies.has(t.id) && d.part !== "rides" && d.part !== "stands" && far(d.p, [t.p[0], t.p[1], t.p[2]]) < 1e-4 && t.where === "table" && t.data.path !== true) drawnLies.set(t.id, tick);
     }
     if (rollSeen && fiveSeen > 0) both++;
+    if (rollSeen && fiveSeen > 0) bothAt.push(tick - F);
+    if (!rollSeen && fiveSeen === 0) neitherAt.push(tick - F);
     // Every stack of the push and of the change, as drawn on this tick: the pairs one in another.
     const all = [lies, ...five5].map((t) => ({ id: t.id.slice(t.id.lastIndexOf(".") + 1), ...drawnOf(world, t, tick) })).filter((x) => !x.hidden);
     for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (inOneAnother(all[i]!, all[j]!)) inOne.push(`+${tick - F} ${all[i]!.id}/${all[j]!.id}`);
@@ -182,7 +189,7 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
       if (far(d.p, liesAt) > 1e-6) liesMovedBeforeTouch++;
     }
   }
-  return { world, roll, lies, took, five5, before, after, atBreak, off, both, rollMovedLying, rollAwayAt, rollLastSeen, liesMovedBeforeTouch, liesHiddenBeforeTouch, firstSeen, worldLies, drawnLies, worldOut, longest, lay, liesAt, F, seen, shapes, stampAt, atStamp, inOne, liesLongest, ownAtBreak, ownLyingLeftAtStamp, end: counts() };
+  return { bothAt, neitherAt, world, roll, lies, took, five5, before, after, atBreak, off, both, rollMovedLying, rollAwayAt, rollLastSeen, liesMovedBeforeTouch, liesHiddenBeforeTouch, firstSeen, worldLies, drawnLies, worldOut, longest, lay, liesAt, F, seen, shapes, stampAt, atStamp, inOne, liesLongest, ownAtBreak, ownLyingLeftAtStamp, end: counts() };
 };
 
 describe("a man's own roll, broken for a raise of his, is his hand's move where a giver's owner has registered it (B9038, B9047)", () => {
@@ -200,6 +207,19 @@ describe("a man's own roll, broken for a raise of his, is his hand's move where 
       expect(r.off).toBe(0);
     });
   }
+
+  it("HIS RAISE CUT WHILE THE BREAK IS DRAWN (B10792; men_builder's Vince six, +69 to +72): on every tick the roll or stacks of its five are seen, never both and never neither; the counts are the game's", () => {
+    const rows: string[] = [];
+    const bad: string[] = [];
+    for (const [late, cutAt] of [[0, -1], [0, 4], [0, 16], [0, 28], [0, 56], [48, -1], [48, 4], [48, 16], [48, 28], [48, 40], [48, 52], [48, 56], [48, 60], [48, 66], [48, 70]] as const) {
+      const r = run(24, "yes", false, false, cutAt, late);
+      const row = `his hand ${late} ticks later, cut ${cutAt < 0 ? "never" : "+" + cutAt}: both seen on ${JSON.stringify(r.bothAt)}, neither on ${JSON.stringify(r.neitherAt)}; the roll away +${r.rollAwayAt - r.F}, last seen +${r.rollLastSeen - r.F}; the roll's cut ${typeof r.roll.data.mvCut === "number" ? "+" + (r.roll.data.mvCut - r.F) : String(r.roll.data.mvCut)}; the five first seen ${r.five5.map((x) => { const f = r.firstSeen.get(x.id); return f ? `+${f.tick - r.F} ${f.part}` : "never"; }).join(", ")}; counts off on ${r.off} ticks, his ${r.before.his} to ${r.after.his}, pot ${r.before.pot} to ${r.after.pot}`;
+      rows.push(row);
+      if (r.bothAt.length || r.neitherAt.length || r.off !== 0 || r.after.his !== r.before.his - RAISE || r.after.pot !== r.before.pot + RAISE) bad.push(row);
+    }
+    console.log(`OWNBREAK cut:\n  ${rows.join("\n  ")}`);
+    expect(bad).toEqual([]);
+  });
 
   it("FALLBACK AT THE STAMP (B9069), registered and the giver has NO steps for his action (another variant): on the tick his action is written every piece is put as the unregistered break has it: the roll unstamped, the five at his hold point, the push's three with the push's stamp, the pile's two with none, nothing of an own break left; the places at the end and the counts are the control's", () => {
     const c = run(24, "no", true);
