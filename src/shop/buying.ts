@@ -632,6 +632,13 @@ export const stepServeQueue = (
       const behind = earlier || salKept || (gate.takeOffRuns === true && typeof gate.takeOffFor === "string" && gate.takeOffFor !== o.orderId);
       if (behind) o.behindTicks += Math.max(0, safeTick - o.clockTick);
       o.clockTick = Math.max(o.clockTick, safeTick);
+    } else if (o.phase === "taking_payment") {
+      // Paid, his hand at its price (B9264): no tick of the take is a tick Sal was free to serve it, so none
+      // counts on the guard's clock. BEFORE (MEASURED, tests/shop.pricebeforeroom, live seed 1): a price 1,235
+      // ticks in the taking brought the order back past the limit, and a thing went with the head looking and
+      // no take-off (B907, 2a), where the take-off had run.
+      if (o.paid) o.behindTicks += Math.max(0, safeTick - o.clockTick);
+      o.clockTick = Math.max(o.clockTick, safeTick);
     }
     earlier = true;
   }
