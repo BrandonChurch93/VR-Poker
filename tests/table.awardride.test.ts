@@ -528,12 +528,36 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // TAIL_MOST ticks at most, until every pot pushed and every stack stamped in those ticks is judged; a pot pushed
     // and a stack stamped in the tail are not this run's. None of the run's is left out.
     const TAIL_MOST = LANDED + 400;
+    let darkAt = -1;
+    // THE FIRST DARK TICK AND AFTER IT (the lead's B9401: "close at FIRST dark regardless. The page stops immediately
+    // ... Confirm no resurrected change later"): what is still in a man's hand, spent and not away, or in a hand of
+    // the player's on the first tick the lamp is read at 0; and every later tick of the read on which any piece of the
+    // player's money is not exactly as it was on that tick (id, where, holder, way, place to 0.1 mm).
+    const darkRead = () => ({
+      inMan: world.things.list.filter((t) => t && t.where === "man").map((t) => t.id),
+      spentRolls: world.things.list.filter((t) => t && t.kind === "roll" && t.data.spot === "gone" && t.where !== "away").map((t) => `${t.id} ${t.where}`),
+      held: world.things.list.filter((t) => t && t.heldBy !== null).map((t) => `${t.id} by ${String(t.heldBy)}`),
+      onWay: moneyOf(world.things, "You").filter((t) => t.data.path === true).map((t) => t.id),
+    });
+    const darkMoneyOf = () => JSON.stringify(moneyOf(world.things, "You").map((t) => [t.id, t.kind, t.where, t.heldBy, t.data.path === true, ...t.p.map((v) => Math.round(v * 10000))]).sort());
+    let darkFirst: ReturnType<typeof darkRead> | null = null;
+    let darkMoney = "";
+    const darkChanged: number[] = [];
     let scopeEnd = -1;
     for (let n = 0; ; n++) {
       if (scopeEnd < 0 && (n >= MOST || (world.game as { over?: boolean }).over === true)) scopeEnd = world.tick;
       if (scopeEnd >= 0) {
         const waits = pots.some((p) => !p.checked) || [...rows.values()].some((r) => r.rest < 0);
-        if (!waits || world.tick >= scopeEnd + TAIL_MOST) break;
+        // HOLD_LEAVE: the ended night is read on, to the first tick the lamp is at 0 and 60 ticks past it (the night's
+        // settlement is made in the dark), 2,400 ticks after the end at the most.
+        const lampNow = Number((world as unknown as { room?: { lamp?: { level?: number } } }).room?.lamp?.level ?? 0);
+        if (process.env.HOLD_LEAVE !== undefined && darkAt < 0 && lampNow <= 0) {
+          darkAt = world.tick;
+          darkFirst = darkRead();
+          darkMoney = darkMoneyOf();
+        } else if (darkAt >= 0 && darkMoneyOf() !== darkMoney) darkChanged.push(world.tick);
+        const toDark = process.env.HOLD_LEAVE !== undefined && world.tick < scopeEnd + 2400 && (darkAt < 0 || world.tick < darkAt + Number(process.env.TAIL_DARK ?? 60));
+        if ((!waits && !toDark) || (!toDark && world.tick >= scopeEnd + TAIL_MOST)) break;
       }
       if (mouseSteps) (mouseSteps as Generator<void, void, void>).next();
       // A CONTROL RUN, NEVER A NIGHT OF THE GAME (the lead's B9212: "Include a red negative control on missing giver"):
@@ -1071,6 +1095,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const lingering = (world.things.owed ?? []).filter((r) => r.stacks > 0 && owedEnd.blockedTicks.has(r.n) && !blockedPaymentOf(world.things.list as unknown as Piece[], r.spent)).map((r) => `row ${r.n} ${String(r.kind)} "${String(r.what)}" ${r.stacks} stacks spent ${r.spent}: blocked to ${owedEnd.blockedTicks.get(r.n)!.to}, still owed on ${world.tick} (${world.tick - owedEnd.blockedTicks.get(r.n)!.to} ticks on)`);
     console.log(`AWARDRIDE BLOCKED PAYMENTS, AFTER THE RETURN: rows once blocked, blocked no more and still owed at the end of the read ${lingering.length}${lingering.length ? `: ${lingering.join(" | ")}` : ""}; ${[...owedEnd.blockedTicks].map(([n, b]) => { const run = owedRuns.find((o) => o.rows.includes(`row ${n} `) && o.to >= b.to); return `row ${n}: blocked to ${b.to}, ${run ? `its run of owed ticks ends ${run.to} (${run.to - b.to} ticks on): ${run.ended}` : "its run of owed ticks is not ended in the read"}`; }).join("; ")}`);
     const ghosts = ghostAtNightEnd(nightOver, world.things.list as unknown as Piece[]);
+    if (process.env.HOLD_LEAVE !== undefined) console.log(`AWARDRIDE HOLD_LEAVE, THE END OF THE READ: tick ${world.tick}; the lamp at 0 from tick ${darkAt}; the night's record ${JSON.stringify((world.things as unknown as { terminal?: unknown }).terminal ?? null)}; things held by a hand ${world.things.list.filter((t) => t && t.heldBy !== null).map((t) => `${t.id} by ${String(t.heldBy)}`).join(", ") || "none"}; hands hold left ${String(world.hands.left.holds)}, right ${String(world.hands.right.holds)}; the game's dollars of You ${String(world.game.view?.seats.You.dollars)}, his money on the felt ${worthOf(moneyOf(world.things, "You"))}`);
+    if (process.env.HOLD_LEAVE !== undefined) console.log(`AWARDRIDE HOLD_LEAVE, THE FIRST DARK TICK (B9401): ${darkAt < 0 ? "THE LAMP WAS NOT AT 0 IN THE READ" : `tick ${darkAt}; in a man's hand ${darkFirst!.inMan.join(", ") || "none"}; spent rolls not away ${darkFirst!.spentRolls.join(", ") || "none"}; held by a hand ${darkFirst!.held.join(", ") || "none"}; money of his on a way ${darkFirst!.onWay.join(", ") || "none"}; read ${world.tick - darkAt} ticks past it: ticks any piece of his money was not as on that tick ${darkChanged.length}${darkChanged.length ? ` (first ${darkChanged[0]}, last ${darkChanged[darkChanged.length - 1]})` : ""}`}`);
     console.log(`AWARDRIDE GHOSTS AT THE NIGHT'S END: ${nightOver ? `${ghosts.length}${ghosts.length ? `: ${ghosts.join("; ")}` : ""}` : "the game is NOT over at the end of the read (not asked)"}`);
     if (HOLDHAND && process.env.BYHANDS === "1") {
       // THE TWO-HANDED CASE WAS PLAYED (not a pass by a night in which it never came): he folded, the left hand held
@@ -1342,6 +1368,14 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     expect.soft(owedEnd.lockedBroken, "ticks a blocked payment's stacks changed with no take said for that row (B9348: it stays locked)").toEqual([]);
     expect.soft(lingering, "rows that were blocked, are blocked no more and are still owed when the read ends (B9348: no lingering after the return)").toEqual([]);
     expect.soft(ghosts, "a spent roll not away, or change still in the dealer's hand, when the night is over (B9348)").toEqual([]);
+    // THE FIRST DARK TICK OF A NIGHT HE LEFT (the lead's B9401, B9408: "physical payment at first dark, no money in a
+    // hand/path after Leave"; the page stops there). Asked only where the leave is scripted and the night is over.
+    if (process.env.HOLD_LEAVE !== undefined && nightOver) {
+      expect.soft(darkAt, "HOLD_LEAVE: the lamp is read at 0 within 2,400 ticks of the night's end").toBeGreaterThanOrEqual(0);
+      expect.soft(darkFirst, "HOLD_LEAVE, the first dark tick: nothing in a man's hand, no spent roll not away, nothing held by a hand, no money of his on a way (B9401)").toEqual({ inMan: [], spentRolls: [], held: [], onWay: [] });
+      expect.soft(darkChanged, "HOLD_LEAVE: ticks after the first dark tick on which a piece of his money is not as it was on it (B9401: no change comes back)").toEqual([]);
+      expect.soft(worthOf(moneyOf(world.things, "You")) * config.game.stackValue, "HOLD_LEAVE: his money on the table at the end of the read is the game's count").toBe(world.game.view?.seats.You.dollars);
+    }
     expect.soft(owedRuns.filter((o) => o.to >= 0 && !o.ended.startsWith("a take said")).map((o) => `${o.from} to ${o.to}: ${o.rows}; ${o.ended}`), "runs of money owed that end on a tick the table says no take").toEqual([]);
     // THE RIDE: Vince's and Donnie's bones at the stack on the touch tick and on every tick it rides.
     expect.soft(rideFar.filter((r) => r.man !== "Sal").map(say), "stacks Vince and Donnie carry with no bone of a hand at them").toEqual([]);
