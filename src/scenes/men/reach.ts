@@ -48,7 +48,7 @@ import { TABLE_GUARD_ROWS } from "./tableguard.rows";
 import { registerHandSteps, registerOwnBreak, registerTouchTick, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver, type TouchNamer } from "../table/handsteps";
 import { pathEnd } from "../table/cards";
 import { moneySpots, pileSpots, placeOf, TABLE } from "../table/layout";
-import { kindOf } from "../table/kinds";
+import { kindOf, qLying } from "../table/kinds";
 import { OVER } from "../table/onmove";
 import type { Drawn } from "./drawn";
 import { jacketReachAt } from "./jacketreach";
@@ -295,6 +295,8 @@ export interface Reach {
   clipStepOf(clip: string, step: number, late: number): number;
   /** The wrist of his home pose in the room: where the count of late steps takes the hand to start from. */
   homeWrist: Readonly<Vec3>;
+  /** Whether his raise of six on his roll's break, one of his lying at `lie`, is his hand's (Vince's two columns). */
+  sixTakes(lie: Readonly<Vec3>): boolean;
   giver: StepsGiver;
   /**
    * The giver for the stacks he tops up with (kind "top_up", and a push's own stacks that are of his top up): they
@@ -1010,14 +1012,98 @@ export const makeReach = (
     const first = track.pairs[0]![0];
     return late <= 0 ? step : step <= first + late ? Math.round((step * first) / (first + late)) : step - late;
   };
+  // VINCE'S RAISE OF SIX, ONE OF HIS LYING ON A RESERVE PILE, FIVE OUT OF HIS ROLL (the lead's B9875, Dec 17,
+  // 2026: "try the two columns in scratch, no per-seed hand-tuned solution. Keep the finger/roll and continuity
+  // controls"). His hand comes to the lying stack as his reach to a lying stack has it (the main pad over its
+  // middle), holds it where it lies for the four ticks of that step and lets it go there: it goes to the pot
+  // first, as the lowest of the six is. The hand stands there the step after, while the stack goes out from
+  // under it, and then goes to his roll in equal steps: on step 14 that pad is on the roll, which is the five
+  // from step 15, one column in its place under the pad, let go on the clip's own step 16. The touch is the
+  // latest step, the clip's own (9) or sooner, from which the way to the roll is made in steps under the step's
+  // most (`sixTouch`). No tick of the game is moved.
+  // MEASURED before, two trials not kept (seed 9, 121028, as drawn): the lying stack held beside the five to
+  // step 16 was over their outline, the table drew the five over it on their first tick alone, a step of 60.1
+  // (rough) and 60.2 mm (film); let go beside the roll on step 14 it left under the ring's tip, 26 points of
+  // skin 2.8 mm in it on one tick; let go where it lies with the hand gone on the same tick, 9 points of the
+  // index's tip 2.4 mm in it on that tick.
+  const SIX = { roll: 14, five: 15, letGo: 16, main: "middle",
+    // (the five's column on the let go, the place his raise of four out of his roll lets go at; the pad from its middle there)
+    letGoAt: [-0.222, 0.046] as const, padAtLetGo: [0.006, -0.006] as const,
+    // (what a step may be for the shape to be taken: the wrist's under the step's most by what the reading of
+    // the skin may add; the five's own, set where the plan has them, a tenth of a millimetre under it)
+    stepM: REACH.stepMostM - 0.004, stackStepM: REACH.stepMostM - 0.0001 } as const;
+  const sixTurn = new THREE.Quaternion();
+  const sixA = new THREE.Vector3();
+  const sixG = new THREE.Vector3();
+  /** The hand's turn on a step as his reach to the lying stack has it (`sixTurn`), and the main pad's middle from the wrist in that turn (`sixA`). */
+  const sixPads = (track: Track, lie: Readonly<Vec3>, s: number): void => {
+    wantAt(track, s, track.pairs.map((_, q) => (q === 0 ? lie[1] : NaN)), track.pairs.map((_, q) => (q === 0 ? elsewhere(lie[0], lie[2]) : null)), sixG, sixTurn);
+    m.copy(track.hand[s]!).decompose(_c, qClip, _scale);
+    sixA.copy(track.pad.get(SIX.main)![s]!).multiply(_scale).applyQuaternion(sixTurn);
+  };
+  /** Where the main pad's middle goes over, on the top of what it is on: the lying stack (`at`: the steps before the roll's), the roll (14), the five (15), the five on the let go (16). */
+  const sixMain = (lie: Readonly<Vec3>, at: number, out: THREE.Vector3): THREE.Vector3 =>
+    at < SIX.roll ? out.set(lie[0], lie[1] + REACH.stackM / 2, lie[2]) :
+    at === SIX.roll ? out.set(rollSpot[0], TABLE.feltY + 2 * radius, rollSpot[1]) :
+    at === SIX.five ? out.set(rollSpot[0], TABLE.feltY + 5 * REACH.stackM, rollSpot[1]) :
+    out.set(SIX.letGoAt[0] + SIX.padAtLetGo[0], TABLE.feltY + 5 * REACH.stackM, SIX.letGoAt[1] + SIX.padAtLetGo[1]);
+  /** One of the five on a step: the column in the roll's place, on the let go at its let go's place. `layer` 0 the lowest. */
+  const sixFive = (s: number, layer: number, out: THREE.Vector3): THREE.Vector3 =>
+    s < SIX.letGo ? out.set(rollSpot[0], TABLE.feltY + (layer + 0.5) * REACH.stackM, rollSpot[1]) :
+    out.set(SIX.letGoAt[0], TABLE.feltY + (layer + 0.5) * REACH.stackM, SIX.letGoAt[1]);
+  /**
+   * The wrist of the plan with the main pad on what step `at` has under it, in the pose of step `s`, before the
+   * skin is read: the pad's middle over it, as high over it as the pad's lowest point hangs under its middle.
+   * Leaves that step's turn in `sixTurn`.
+   */
+  const sixWrist = (track: Track, lie: Readonly<Vec3>, at: number, s: number, out: THREE.Vector3): THREE.Vector3 => {
+    sixPads(track, lie, s);
+    sixMain(lie, at, out).sub(sixA);
+    out.y += track.depth.get(SIX.main)![s]! + REACH.clearM;
+    return out;
+  };
+  const sixW = new THREE.Vector3();
+  const sixQ = new THREE.Quaternion();
+  const sixV = new THREE.Vector3();
+  const sixTouches = new Map<string, number>();
+  /**
+   * The step of his touch of a stack lying there, -1 where the shape is not his hand's: the stack on a reserve
+   * pile of his; the latest step, the clip's own touch or sooner, from which, the hand standing the step after
+   * it, the wrist's way to the roll's step is made in equal steps of `SIX.stepM` at most, the way in from his home made in the clip's own steps before
+   * it (rule (a), no late step); and the steps from the roll to the five's let go under the same. No place is
+   * named: any that fits.
+   */
+  const sixTouch = (lie: Readonly<Vec3>): number => {
+    const key = lie.map((v) => v.toFixed(5)).join(",");
+    const known = sixTouches.get(key);
+    if (known !== undefined) return known;
+    let found = -1;
+    const track = tracks.get(ownClip);
+    if (seat === "Vince" && track && track.pad.has(SIX.main) && track.pairs[0]![0] < SIX.roll && track.pairs[0]![1] === SIX.letGo &&
+        lie.every(Number.isFinite) && elsewhere(lie[0], lie[2]) && reserves.some((p) => Math.hypot(p.at[0] - lie[0], p.at[1] - lie[2]) <= REACH.pileM)) {
+      let fits = sixFive(SIX.letGo, 0, sixV).distanceTo(sixFive(SIX.five, 0, sixW)) <= SIX.stackStepM;
+      for (let s = SIX.roll; fits && s < SIX.letGo; s++)
+        fits = sixWrist(track, lie, s + 1, s + 1, sixV).distanceTo(sixWrist(track, lie, s, s, sixW)) <= SIX.stepM;
+      sixWrist(track, lie, SIX.roll, SIX.roll, sixV);
+      for (let s = track.pairs[0]![0]; fits && found < 0 && s >= 1; s--) {
+        sixWrist(track, lie, s, s, sixW);
+        if (sixV.distanceTo(sixW) <= (SIX.roll - s - 1) * SIX.stepM && Math.ceil((sixW.distanceTo(homeAt) + REACH.startM) / REACH.stepMostM - 1e-9) <= s + 1) found = s;
+      }
+    }
+    sixTouches.set(key, found);
+    return found;
+  };
+  /** Whether his raise of six on his roll's break, one of his lying there, is his hand's. */
+  const sixTakes = (lie: Readonly<Vec3>): boolean => sixTouch(lie) >= 0;
   /** His stacks on the move of the action he is doing: the top one of each grab, and the place of the highest of the move as the stamps have it. Null: none. */
-  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean; call: string; bare: boolean; two: boolean; under: number } | null => {
+  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean; call: string; bare: boolean; two: boolean; under: number; six: { at: Vec3; yaw: number } | null } | null => {
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
     const lain: boolean[] = track.pairs.map(() => false);
     let top: Vec3 | null = null;
     let any = false, separated = false;
     let own = false, single = false, call = "", bare = false, two = false, under = 0;
+    let six: { at: Vec3; yaw: number } | null = null;
     // The last grab of the move that takes a stack, as the stamps count the move's stacks (-1: none read).
     let last = -1;
     const firstTick = world.tick === s.actionSince;
@@ -1047,6 +1133,11 @@ export const makeReach = (
       // His raise of three with one of his lying: two out of his roll over the lying one, on his raise's clip.
       if (bet && d.mvKind === "raise" && d.mvOf === 3 && typeof d.mvOwn === "number" &&
           d.mvOwn === d.mvFirst && d.mvOwnLying === 1 && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) { own = single = two = true; call = "raise"; under = 1; }
+      // His raise of six, one of his lying on a reserve pile, five out of his roll: the two columns (`SIX`).
+      if (!bet && seat === "Vince" && d.mvKind === "raise" && d.mvOf === 6 && d.mvNth === 0 && d.mvFromHand !== true && typeof d.mvOwn === "number" &&
+          d.mvOwn === d.mvFirst && d.mvOwnLying === 1 && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ) &&
+          typeof d.mvOwnLieX === "number" && typeof d.mvOwnLieY === "number" && typeof d.mvOwnLieZ === "number" && elsewhere(d.mvOwnLieX, d.mvOwnLieZ))
+        six = { at: [d.mvOwnLieX, d.mvOwnLieY, d.mvOwnLieZ], yaw: typeof d.fromYaw === "number" && Number.isFinite(d.fromYaw) ? d.fromYaw : 0 };
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       if (d.mvNth === 0) separated = splitRail(track, String(d.mvKind), Number(d.mvOf), top);
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
@@ -1063,7 +1154,7 @@ export const makeReach = (
       tops[pair] = Number(d.mvFy);
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
-    return any ? { tops, wheres, top, last, own, single, separated, call, bare, two, under } : null;
+    return any ? { tops, wheres, top, last, own, single, separated, call, bare, two, under, six } : null;
   };
   /**
    * THE SLICE OF THE START WHOSE CLIP IS DRAWN (the lead's B2813 (2), Dec 7, 2026). A push that cut a sip is drawn
@@ -1870,6 +1961,65 @@ export const makeReach = (
     // (on the call's and the ante's clip the exchange's steps are the clip's own after its late steps, rule (a))
     const ahead = asCall && on.under > 0 ? 1 : 0;
     const st = asCall ? now.step - late + ahead : step;
+    const sixAt = on.six && now.name === ownClip && now.step <= SIX.letGo ? sixTouch(on.six.at) : -1;
+    if (on.six && sixAt >= 0) {
+      // His raise of six on his roll's break, one lying on a reserve pile (`SIX`): his hand on the plan's own steps.
+      const lie = on.six.at, T = sixAt;
+      const c0 = entered && poseBefore && now.step <= T ? entered() : null;
+      const cameIn = c0 && joinedLate(s) ? { ...c0, step: 0 } : c0;
+      if (cameIn && now.step >= cameIn.step && T > cameIn.step) cameAt(cameIn, poseBefore!);
+      const part = cameIn && now.step < T ? Math.min(1, (now.step - cameIn.step + 1) / (T - cameIn.step + 1)) : 1;
+      if (now.step <= T + 1) {
+        sixWrist(track, lie, T, T, wrist);
+        t0.copy(sixTurn);
+        if (now.step < T && cameIn) {
+          wrist.lerpVectors(cameWrist, wrist, part);
+          t0.copy(qNow.copy(cameTurn).slerp(t0, part));
+        }
+      } else if (now.step < SIX.roll) {
+        // (from the lying stack to the roll: straight, in equal steps)
+        const u = (now.step - T - 1) / (SIX.roll - T - 1);
+        sixWrist(track, lie, T, T, sixW);
+        sixQ.copy(sixTurn);
+        sixWrist(track, lie, SIX.roll, SIX.roll, wrist);
+        wrist.lerpVectors(sixW, wrist, u);
+        t0.copy(sixQ.slerp(sixTurn, u));
+      } else {
+        sixWrist(track, lie, now.step, now.step, wrist);
+        t0.copy(sixTurn);
+      }
+      brace(wrist, 1);
+      let shortM = solveArm(upper, fore, hand, wrist, t0);
+      // Read the posed skin. On his touch's step the pads over the lying stack, in its own turn (it is drawn
+      // lying as it lay, the table's `qLying` of its own yaw), come onto its top; on the roll's step the pads over
+      // the roll (a lying cylinder) come onto it, then onto the five's top. On the steps between no pad comes
+      // into the stack (his way in) or the roll (his way to it): the hand is only ever lifted off them there.
+      const qLie = new THREE.Quaternion(...qLying(on.six.yaw)).invert();
+      const onStack = now.step <= T + 1, onRoll = !onStack && now.step <= SIX.roll;
+      const liftOnly = now.step !== T && now.step < SIX.roll;
+      const top = sixMain(lie, now.step, sixV).y;
+      const mx = onRoll || now.step === SIX.five ? rollSpot[0] : SIX.letGoAt[0], mz = onRoll || now.step === SIX.five ? rollSpot[1] : SIX.letGoAt[1];
+      for (let pass = 0; pass < 8; pass++) {
+        const seen = new Set<THREE.Skeleton>();
+        let y = Infinity;
+        for (const p of padsOfHand) {
+          if (!seen.has(p.mesh.skeleton)) { p.mesh.skeleton.update(); seen.add(p.mesh.skeleton); }
+          p.mesh.getVertexPosition(p.i, padAt).applyMatrix4(p.mesh.matrixWorld);
+          if (onStack) {
+            _a.set(padAt.x - lie[0], 0, padAt.z - lie[2]).applyQuaternion(qLie);
+            if (Math.abs(_a.x) <= stackWidth / 2 && Math.abs(_a.z) <= stackDepth / 2) y = Math.min(y, padAt.y - lie[1] - REACH.stackM / 2 - REACH.clearM);
+          } else if (onRoll) {
+            const dz = padAt.z - mz, r = radius + REACH.clearM;
+            if (Math.abs(padAt.x - mx) <= rollWidth / 2 && Math.abs(dz) <= radius) y = Math.min(y, padAt.y - (TABLE.feltY + radius) - Math.sqrt(Math.max(0, r * r - dz * dz)));
+          } else if (Math.abs(padAt.x - mx) <= stackWidth / 2 && Math.abs(padAt.z - mz) <= stackDepth / 2) y = Math.min(y, padAt.y - top - REACH.clearM);
+        }
+        if (!Number.isFinite(y) || (liftOnly ? y > -1e-6 : Math.abs(y) < 1e-6)) break;
+        wrist.y -= y;
+        brace(wrist, 1);
+        shortM = solveArm(upper, fore, hand, wrist, t0);
+      }
+      return { share: part, shortM, late: 0, ...(cameIn ? { from: [cameWrist.x, cameWrist.y, cameWrist.z] as Vec3 } : {}) };
+    }
     if ((bet || seat === "Vince") && (asCall || now.name === ownClip && !on.call) && on.own && st <= meet + (asCall && !ahead ? 6 : 7)) {
       // (the call: the bet's clip's hand and pads on the bet's steps, the call's own body and fingers)
       const touch = meet - 4, change = on.single ? 7 : 5;
@@ -2207,6 +2357,21 @@ export const makeReach = (
         holdAt: tick => onePaid(keyOf(Math.floor((tick - move.actionSince) / k)), piece, true, paid).toArray(),
       };
     }
+    // (his raise of six, one lying on a reserve pile, five out of his roll: `SIX`)
+    if (seat === "Vince" && move.seat === seat && move.ownLying === 1 && move.action === "raise" && clipOf(move.action, move.variant) === ownClip &&
+        move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll) && move.ownLieAt && elsewhere(move.ownLieAt[0], move.ownLieAt[2])) {
+      const lie = move.ownLieAt, at = sixTouch(lie);
+      if (at < 0) return null;
+      if (move.kind === "roll_in" && move.thingKind === "roll" && move.nth === 0 && move.of === 1 && atRoll(...move.from))
+        return { touch: move.actionSince + SIX.roll * k, letGo: move.actionSince + SIX.five * k - 1, holdAt: () => [rollSpot[0], TABLE.feltY + radius, rollSpot[1]] };
+      if (move.kind !== "raise" || move.thingKind !== "stack" || move.of !== 6 || !Number.isInteger(move.nth)) return null;
+      // (the lying stack: held where it lies for the four ticks of his touch's step, let go there)
+      if (move.nth === 0 && !move.fromHand)
+        return { touch: move.actionSince + at * k, letGo: move.actionSince + (at + 1) * k - 1, holdAt: () => [lie[0], lie[1], lie[2]] };
+      if (move.nth >= 1 && move.nth <= 5 && move.fromHand && atRoll(...move.from))
+        return { touch: move.actionSince + SIX.five * k, letGo: move.actionSince + SIX.letGo * k, holdAt: (tick) => sixFive(Math.floor((tick - move.actionSince) / k), move.nth - 1, new THREE.Vector3()).toArray() };
+      return null;
+    }
     if (seat === "Vince" && move.seat === seat && move.ownLying === 1 && move.action === "raise" && clipOf(move.action, move.variant) === "vince.action.raise.3" &&
         move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll) &&
         (move.kind === "raise" && move.nth === 0 || atRoll(...move.from)) && (
@@ -2383,7 +2548,7 @@ export const makeReach = (
       const steps = (p: readonly THREE.Vector3[]): number[] => p.slice(1).map((q, i) => q.distanceTo(p[i]!));
       return { n: way.n, stepsM: steps(way.pts), todayM: steps(way.at), aheadM: way.by.slice(1).map((b) => b.length()), underM: Math.max(0, way.underM) };
     },
-    apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver, bringer, broughtAt, namer, lateTable };
+    apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], sixTakes, giver, bringer, broughtAt, namer, lateTable };
 };
 
 /** Registers a reach's giver and its namer of the touch with the table. Returns what takes both away again. */
@@ -2396,6 +2561,9 @@ export const registerReach = (reach: Reach): (() => void) => {
     ({ stacks, worth, lying, loose, lyingAt, rollAt }) => {
       // Donnie's bet of one stack, or of two, on his roll, none of his lying, the roll in its place (as his call below).
       const [p, q] = places.roll.at;
+      // Vince's raise of six, one of his lying on a reserve pile his hand comes to and from there to his roll (`SIX`).
+      if (!bet && stacks === 6 && worth === 5 && lying === 1 && loose === 1 && lyingAt.length === 1 && reach.sixTakes(lyingAt[0]!))
+        return Math.hypot(rollAt[0] - p, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - q) < 1e-5;
       if (bet && (stacks === 1 || stacks === 2) && worth === 5 && lying === 0 && loose === 0 && lyingAt.length === 0)
         return Math.hypot(rollAt[0] - p, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - q) < 1e-5;
       if (stacks !== (bet ? 2 : 4) || worth !== 5 || (lying !== 1 && (bet || lying !== 3)) ||
