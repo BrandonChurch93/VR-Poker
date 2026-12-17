@@ -27,7 +27,7 @@ import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf, holdPointOf } from "../../table/cards";
-import { hasGiver, registerHandSteps } from "../../table/handsteps";
+import { hasGiver, registerHandSteps, registerRollReach } from "../../table/handsteps";
 import { kindOf } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
 import { moneyOf, nextPilePlace } from "../../table/money";
@@ -35,6 +35,7 @@ import { serveWayOf } from "../../table/bought";
 import { serveAfterOf, servedThingOf } from "../built/serve";
 import { FINE, TAKE_ACTION, fineArgs, fineAskOf, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
 import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakAgainWaits, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
+import { rollBreakReachAt } from "../built/rollbreak";
 
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
@@ -817,6 +818,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     delete s.coinFrom;
     delete s.dip;
     delete s.startledBefore;
+    // HIS REACH OF A BROKEN ROLL, READ BY THE TABLE BEFORE IT STAMPS ONE ANEW (the lead's B9355, Dec 16, 2026: "ensure
+    // the two sides agree on the reachable target"; table/handsteps.ts `registerRollReach`): his own reading by
+    // place (../built/rollbreak.ts `rollBreakReachAt`), from his seat's frame. One a seat: a night begun again
+    // takes the first's place.
+    if (me === "Sal") {
+      const fr = frameOf(me, ctx.config);
+      registerRollReach(me, (things, lay) => rollBreakReachAt(things, lay, { at: fr.seat as Vec3, forward: fr.f as Vec3 }));
+    }
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);
