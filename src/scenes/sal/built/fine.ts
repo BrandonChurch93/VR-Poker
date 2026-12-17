@@ -184,6 +184,12 @@ export interface FineStep {
   hold: Vec3;
   /** How much the arm is the take's: 0 the pose's own, 1 the hold above. */
   arm: number;
+  /**
+   * B9591. Written by the drawer alone (./finerig.ts `fineSeamOf`) where the take began on an action cut short:
+   * the share, 0 to 1, of both arms' way from where they are drawn to the take's places. Left out: the take's
+   * places whole, as before the key was. The table's steps of his hand (`fineHoldAt`) do not read it.
+   */
+  seam?: number;
 }
 
 const lifted = (p: Vec3, share: number, lift: number): Vec3 => [p[0], p[1] + lift * Math.sin(Math.PI * clamp01(share)), p[2]];

@@ -500,6 +500,33 @@ const paidOutThrough = (list: readonly GameEvent[], from: number): number => {
   return k;
 };
 
+// NOTICES BEFORE ONE MAN'S PUSH (the lead's B9614, Dec 16, 2026: "implement the narrow fix to let pure notices
+// before a single man's push pass. Explicitly exclude changes to ownership/card/stack/game state and competing
+// moves"). MEASURED before, 0c2ddfacda, the engine's night of seed 3 with a lighter bought late (awardride's
+// LATEBUY): on tick 11124 the game said "thing_done" (the shop's list buying it) and THEN Vince's call of 2, and
+// the road above took nothing, its head being no push: for that tick the table had Vince 14 and the pot 9, the
+// game 12 and 11. A notice moves nothing on the table (`show` has no case for one), so the push after it is the
+// first thing of the tick the table shows, as at the head. Kept narrow:
+//   - before the push only notices (NOTICES below: a nudge, a line, a thing done, a tell). A roll broken, money
+//     spent, a deal, cards, a turn, a hand begun or ended before it stop it, as they did;
+//   - ONE push, and no other thing of that tick that moves money: a second man's push, a payment of the
+//     player's, a pot pushed, keys staked, won or lost, stacks returned, a roll broken, a top-up, money spent, a
+//     refusal. With one of those anywhere in the tick's list nothing is taken by this road;
+//   - nothing after the push is shown early with it, and the two roads below are not asked on such a tick.
+// Shown as of the tick after, like the head's: every stamp, way and landing is the one it was.
+const MOVES_MONEY: ReadonlySet<GameEvent["kind"]> = new Set<GameEvent["kind"]>(["ante_paid", "move", "keys_matched", "man_tops_up", "pot_pushed", "keys_staked", "keys_won", "keys_lost", "stacks_returned", "roll_broken", "money_spent", "move_refused"]);
+const noticedPush = (list: readonly GameEvent[]): number => {
+  let i = 0;
+  while (i < list.length && NOTICES.has(list[i]!.kind)) i++;
+  if (i === 0 || i >= list.length || !manPush(list[i]!)) return 0;
+  for (let j = i + 1; j < list.length; j++) {
+    const e = list[j]!;
+    // (a check or a fold of another seat later in the tick moves no money and is not shown early: it does not compete)
+    if (MOVES_MONEY.has(e.kind) && !(e.kind === "move" && e.stacks <= 0)) return 0;
+  }
+  return i + 1;
+};
+
 export const showsSystem: System = {
   name: "things.shows",
   slot: "game",
@@ -508,8 +535,12 @@ export const showsSystem: System = {
     const list = world.game.happenings;
     let k = 0;
     while (k < list.length && manPush(list[k]!)) k++;
-    if (k < list.length) k = paidThrough(world, k, inputs.presses);
-    if (k < list.length) k = paidOutThrough(list, k);
+    const noticed = k === 0 ? noticedPush(list) : 0;
+    if (noticed > 0) k = noticed;
+    else {
+      if (k < list.length) k = paidThrough(world, k, inputs.presses);
+      if (k < list.length) k = paidOutThrough(list, k);
+    }
     if (k === 0) return;
     const things = world.things;
     const next = (Number.isFinite(tick) ? tick : 0) + 1;
@@ -680,6 +711,9 @@ export const system: System = {
     }
 
     // 3 and 4. Paths, then the free things.
+    // A guide's last skid must first come to rest on the felt. Pick it up
+    // on the following tick, after the player's hands had a chance to take it.
+    bringBackStrays(things, safeTick, clock, "felt");
     stepPaths(things, safeTick);
     stepGoWays(things);
     // A man's body steps on the ticks that are whole puppet steps from his action's start (src/scenes/men/drawn.ts).
@@ -726,7 +760,7 @@ export const system: System = {
     stepDrinks(world, safeTick, clock.tickHz);
     // What broke is cleared and comes back whole (acts.ts; B8053, batch 5).
     stepBroken(things, safeTick, clock);
-    bringBackStrays(things, safeTick, clock);
+    bringBackStrays(things, safeTick, clock, "floor");
   },
 
   async build(stage: Stage, ctx: Ctx) {

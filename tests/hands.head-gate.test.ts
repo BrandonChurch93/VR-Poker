@@ -32,7 +32,7 @@
 //   0.76 m: the serve 0.6220 m with the hand 0.7768 m (tick 247), the take-off 0.6106 m with the hand 0.7654 m
 //   (tick 649). It is 0.84 m. Row 6 keeps a far and a near case at the serve's extreme: 1 micrometre outside the
 //   gate nothing is read and the fingertip is clear of the drawn head; 2 mm in its skin the hand is pushed out.
-//   6. THE SERVE (night.later, seed 1987, Buy for the clippers pressed on tick 30, 600 ticks): Sal leans to the
+//   6. THE SERVE (night.later, seed 1987, Buy for the clippers pressed on tick 30, through settled delivery): Sal leans to the
 //      felt, and the solid the hands hold for his head goes with him where his row carries headDrawn. The solid is
 //      taken the long way from his row on every tick (the ellipsoid at headDrawn.next, else at headDrawn; the ball for
 //      p and radiusM alone; the ball at his head with neither). MEASURED on a tree with Sal's second's 80f8c892:
@@ -40,7 +40,7 @@
 //      his head and the row says so in its print. With the hair's box of places.json (half sizes 0.1643, 0.2471,
 //      0.2041 m) in place of headDrawn's halfM (0.1643, 0.2429, 0.1821 m) the same serve gives 0.75999 m: 0.01 mm of
 //      room under 0.76 m (MEASURED on 80f8c892; the lead's B3173 (2): said in the row's name, the bar not moved).
-//   7. THE LEAN AT THE TAKE-OFF (world.shop.takeOff named for the clippers on the tick after those 600, 260 ticks):
+//   7. THE LEAN AT THE TAKE-OFF (world.shop.takeOff named for the clippers after a full second at rest, 260 ticks):
 //      Sal is drawn from the files on disk on every tick, and the ellipsoid of his head's box (places.json, hair and
 //      all) is taken at the drawn head. headDrawn does not carry this lean (Sal's second: his take-off's plan keeps a
 //      state of its own from draw to draw), so the row holds the reach against the head as it is drawn.
@@ -51,6 +51,7 @@ import { existsSync, readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import type { Inputs, InputSource, Quat, Vec3, World } from "../src/core/world";
 import { eggDepth } from "../src/hands/egg";
@@ -66,6 +67,7 @@ import salPlaces from "../src/scenes/sal/built/places.json";
 import { placesOf } from "../src/scenes/sal/built/places.tool";
 import { builtOnDisk, joinFromDisk, repoPath } from "../src/scenes/sal/built/testing";
 import { eyesOf } from "../src/scenes/table/layout";
+import { KINDS } from "../src/scenes/table/kinds";
 import { readTheList } from "../src/sound/testing/listread";
 
 type Man = (typeof HEAD_BALL_MEN)[number];
@@ -391,7 +393,41 @@ const serveNight = async () => {
   } as unknown as InputSource);
   return night;
 };
-const SERVE_TICKS = 600;
+// B9630: the first order includes payment and the ante. At 600 Sal is still serving.
+// Step the witness on EVERY tick, including payment and the uninterrupted second of rest.
+const REST_TICKS = config.clock.tickHz;
+function* throughServe(night: Awaited<ReturnType<typeof serveNight>>) {
+  const world = night.engine.world;
+  const deadline = 30 + 14 * config.clock.tickHz;
+  let landed = 0, rested = 0, serving = 0;
+  while (world.tick < deadline + 4 * REST_TICKS && rested < REST_TICKS) {
+    night.engine.step(1);
+    const action = (world.men.Sal as unknown as Row).action;
+    if (action === "serve") serving++;
+    const uid = world.shop.bought[0]?.uid;
+    const tool = uid && world.things.list.find(t => t.id === uid);
+    const settled = tool && tool.kind === "clippers" && tool.where === "table" && tool.asleep && !tool.heldBy;
+    if (settled && !landed) {
+      landed = world.tick;
+      expect(landed, "the first order lands within 14 seconds of Buy").toBeLessThanOrEqual(deadline);
+      expect(tool.p[1], "the clippers lie on the felt").toBeCloseTo(tablePort.layout(world).feltY + KINDS.clippers!.size[1] / 2, 5);
+      const view = gameViews["room.v1"]!;
+      const camera = new THREE.PerspectiveCamera(eyesFovDegrees(config, 16 / 9), 16 / 9, 0.01, 10);
+      camera.position.set(...view.from);
+      camera.lookAt(...view.aim);
+      camera.updateMatrixWorld();
+      const p = new THREE.Vector3(...tool.p).project(camera);
+      expect(Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)), "the delivered tool is in the seated view").toBeLessThan(1);
+    }
+    rested = settled && action === "idle" ? rested + 1 : 0;
+    yield rested;
+  }
+  expect(world.shop.bought.map(b => b.item)).toEqual(["clippers"]);
+  expect(serving, "Sal actually served the tool").toBeGreaterThan(0);
+  expect(landed, "a real, released tool settled on the table").toBeGreaterThan(0);
+  expect(rested, "the tool settled and Sal rested for a full second").toBe(REST_TICKS);
+  console.log(`[head-gate] clippers settled ${landed}, serve ${serving} ticks, idle through ${world.tick}`);
+}
 const TAKE_OFF_TICKS = 260;
 /** Sal's take-off is on the tree (the join has it; the hands' own branch stands before it). */
 const TAKE_OFF_ON_TREE = existsSync(repoPath("src", "scenes", "sal", "built", "takeoff.ts"));
@@ -422,8 +458,7 @@ describe("the gate reaches as far as a hand can touch Sal's head (the lead's B31
     let outLean = 0;
     let outSum = 0;
     let outExtreme: { c: Vec3; q: Quat; half: Vec3; at: Vec3; far: number } | null = null;
-    for (let t = 0; t < SERVE_TICKS; t++) {
-      night.engine.step(1);
+    for (const _rested of throughServe(night)) {
       const row = world.men.Sal as unknown as Row;
       const drawn = headDrawnOf(row);
       const kind = headDrawnKind(drawn);
@@ -463,7 +498,7 @@ describe("the gate reaches as far as a hand can touch Sal's head (the lead's B31
     }
     expect(world.shop.bought.map((b) => b.item), "the clippers were served").toEqual(["clippers"]);
     console.log(
-      `[head-gate] the serve, ${SERVE_TICKS} ticks: the solid is ${[...forms].join(", ")}; its farthest point from Sal's eyes of the layout ${far.toFixed(4)} m on tick ${farTick}; ` +
+      `[head-gate] the serve, ${world.tick} ticks: the solid is ${[...forms].join(", ")}; its farthest point from Sal's eyes of the layout ${far.toFixed(4)} m on tick ${farTick}; ` +
         `the open hand's reach ${reach.toFixed(4)} m; together ${(far + reach).toFixed(4)} m against the gate's ${HEAD_GATE_M} m`,
     );
     expect(far + reach, "the solid's farthest point from his eyes plus the open hand's reach, metres").toBeLessThanOrEqual(HEAD_GATE_M);
@@ -581,8 +616,8 @@ describe("the gate reaches as far as a hand can touch Sal's head (the lead's B31
     );
   });
 
-  it.skipIf(!builtOnDisk("rough") || !TAKE_OFF_ON_TREE)("the lean at the take-off: on every tick the farthest point of his head as it is drawn, with the open hand's reach, lies inside the gate", async () => {
-    const sal = await joinFromDisk("rough");
+  for (const tier of ["rough", "film"] as const) it.skipIf(!builtOnDisk(tier) || !TAKE_OFF_ON_TREE)(`${tier}: the lean at the take-off: on every tick the farthest point of his head as it is drawn, with the open hand's reach, lies inside the gate`, async () => {
+    const sal = await joinFromDisk(tier);
     placesOf(sal, { body: "", head: "" });
     sal.root.updateMatrixWorld(true);
     const own = sal.head.root.worldToLocal(new THREE.Vector3(salPlaces.head.centre[0], salPlaces.head.centre[1], salPlaces.head.centre[2]));
@@ -607,10 +642,9 @@ describe("the gate reaches as far as a hand can touch Sal's head (the lead's B31
       return farOf(eyes, [c.x, c.y, c.z], [q.x, q.y, q.z, q.w], half);
     };
     let rest = 0;
-    for (let t = 0; t < SERVE_TICKS; t++) {
-      night.engine.step(1);
+    for (const rested of throughServe(night)) {
       const f = drawnFar();
-      if (t >= SERVE_TICKS - 60) rest = Math.max(rest, f);
+      rest = rested ? Math.max(rest, f) : 0;
     }
     const thing = world.shop.bought[0]?.uid;
     expect(thing, "the clippers were served and stand on the table").toBeDefined();

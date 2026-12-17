@@ -66,8 +66,8 @@ At a desktop, the mouse hands:
 | Hold E or Shift+E | Hold E to lean up to 0.45 m toward the pointer. Reach for the bottle, the pot or things near Vince and Donnie. Let go of E to sit back with what you took. If you try to set something down beyond reach, your hand puts it on the felt within reach. With E held and the pointer on Vince or Donnie, a bottle in your hand is brought over his head, and T pours it on him. Sal is too far for that: throw a glass at him. To lean back, start with both hands empty and the mouse button up. Hold Shift, then hold E. Release either key to return before reaching again. |
 | W | Brings the watch up, and down again. W, then H, opens the help; with it open, hold L to leave the table. |
 | H | Opens or closes help with the watch up. To see what your hand is called, press W then H with both hands empty. Pick up your five cards with the right hand and press F. Press W to lower the watch. You can now check with Space or K while holding the cards. |
-| Hold R | With the help open: Set my seat again. Hold for a second. |
-| Hold L | With the help open: Leave the table. Hold for a second. |
+| Hold R | With help open, hold R until your finger touches Set my seat again, then keep holding for one second. |
+| Hold L | With help open, hold L until your finger touches Leave the table, then keep holding for one second. |
 <!-- keys:end -->
 
 ### Your first hand at a desktop

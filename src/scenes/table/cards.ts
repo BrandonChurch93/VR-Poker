@@ -175,6 +175,11 @@ export const startPath = (
 };
 export const pathEnd = (t: Thing): number => Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide);
 
+// The guide on the far felt must reach the man's hand before his throw.
+// Use the same bound as the eased way home, including the vertical lift.
+export const guideLiftTicks = (at: Vec3, hand: Vec3): number =>
+  Math.max(HOME_WAY.leastTicks, Math.ceil(1.5 * hyp3(hand[0] - at[0], hand[1] - at[1], hand[2] - at[2]) / HOME_WAY.stepM));
+
 const fin = (v: unknown, fallback = 0): number => {
   const n = Number(v);
   return Number.isFinite(n) ? n : fallback;
@@ -197,6 +202,11 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
   const n = safeTick - t0;
   if (n <= 0) {
     const waitP: Vec3 = "waitX" in t.data ? [fin(t.data.waitX, from[0]), fin(t.data.waitY, from[1]), fin(t.data.waitZ, from[2])] : from;
+    if ("waitX" in t.data && (t.kind === "ranking_card" || t.kind === "house_card")) {
+      const u = easeHome(Math.max(0, 1 + n / guideLiftTicks(waitP, from)));
+      const p: Vec3 = [waitP[0] + (from[0] - waitP[0]) * u, waitP[1] + (from[1] - waitP[1]) * u, waitP[2] + (from[2] - waitP[2]) * u];
+      return { p, q: qUnit(t.q), done: false };
+    }
     return { p: waitP, q: qUnit(t.q), done: false };
   }
   const restY = (x: number, z: number) => groundAt(x, z).y + half;

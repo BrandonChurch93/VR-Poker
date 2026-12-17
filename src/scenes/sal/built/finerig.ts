@@ -8,7 +8,35 @@
 import * as THREE from "three";
 import type { Vec3 } from "../../../core/world";
 import { solveArm } from "../../men/reach";
-import { FINE, fineAnglesOf, type FineStep } from "./fine";
+import { CASH_IN_STEPS_AFTER_CUT } from "./cashreach";
+import { FINE, TAKE_ACTION, fineAnglesOf, fineStepsOf, type FineStep } from "./fine";
+
+/**
+ * B9591. THE TAKE BEGUN ON AN ACTION CUT SHORT. The take's arm is whole on its second step (./fine.ts, `arm`),
+ * and from its first step the rig lays his left wrist where the pose had it before his face, body and shoulders
+ * were laid. Out of an idle that is a short way. Where the take cut an action his hands were far from both.
+ * MEASURED (night.later, seed 1987, a ball bought on tick 150: the take cuts his call of the antes 72 ticks in),
+ * rough, in one step: his right wrist 233.8 and then 151.3 mm, his left 78.7 mm.
+ *
+ * So there both arms come to the take's places over the take's first steps: the share of that way on step `j`,
+ * or nothing where the take's places are whole. The rule of a cut is the one ./cashreach.ts reads (the state's
+ * own `before`: an action, not an idle, whose span had not run out when the take began), and the steps are that
+ * file's for the same hand after a cut (CASH_IN_STEPS_AFTER_CUT), never more than the take has before the step
+ * that lays his hold on the stack (the step before its touch), so a take of fewer ticks is eased in its own
+ * share. No memory: his state and the step alone. The roll ("break a roll") is not read here.
+ */
+export const fineSeamOf = (
+  s: { readonly action: string; readonly actionSince: number; readonly before?: { readonly action: string; readonly since: number; readonly span?: number } | null },
+  j: number,
+  ticks: number,
+  k: number,
+): number | undefined => {
+  if (s.action !== TAKE_ACTION || !(j > 0)) return undefined;
+  const b = s.before;
+  if (!b || b.action === "idle" || typeof b.span !== "number" || !(b.since + b.span > s.actionSince)) return undefined;
+  const steps = Math.min(CASH_IN_STEPS_AFTER_CUT, fineStepsOf(ticks, k).touch - 1);
+  return steps > 2 && j < steps ? j / steps : undefined;
+};
 
 export interface FineRig {
   /** The body's part. Returns how far an ankle is left from its place, metres. */
@@ -26,6 +54,8 @@ const _v = new THREE.Vector3();
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
 const _m = new THREE.Matrix4();
+const _seamP = [new THREE.Vector3(), new THREE.Vector3()];
+const _seamQ = [new THREE.Quaternion(), new THREE.Quaternion()];
 
 /** Turns a bone by `d`, a turn in the room. */
 const turn = (bone: THREE.Object3D, d: THREE.Quaternion): void => {
@@ -106,6 +136,22 @@ export const makeFineRig = (root: THREE.Object3D, holdR: THREE.Object3D): FineRi
 
   const arm = (step: Readonly<FineStep>): number => {
     if (step.arm <= 0 && step.up <= 0 && step.forward <= 0 && step.bend <= 0) return 0;
+    const seam = step.seam === undefined ? 1 : step.seam <= 0 ? 0 : step.seam >= 1 ? 1 : step.seam;
+    if (seam < 1) {
+      // B9591, a take begun on an action cut short (`fineSeamOf`): each wrist and each hand's turn from where
+      // it is drawn on this tick, with everything laid since the note, to the take's by the share, straight.
+      // The share is the one blend here: the two steps of `step.arm` below are for a take from rest.
+      root.updateMatrixWorld(true);
+      for (let i = 0; i < 2; i++) {
+        arms[i]!.hand!.getWorldPosition(_seamP[i]!);
+        arms[i]!.hand!.getWorldQuaternion(_seamQ[i]!);
+      }
+      solveArm(arms[0]!.upper!, arms[0]!.fore!, arms[0]!.hand!, _seamP[0]!.lerp(wrist[0]!, seam), _seamQ[0]!.slerp(handTurn[0]!, seam));
+      _v.set(step.hold[0], step.hold[1], step.hold[2]).sub(holdFromWrist);
+      solveArm(arms[1]!.upper!, arms[1]!.fore!, arms[1]!.hand!, _seamP[1]!.lerp(_v, seam), _seamQ[1]!.slerp(handTurn[1]!, seam));
+      root.updateMatrixWorld(true);
+      return 0;
+    }
     // The left wrist where the pose had it.
     solveArm(arms[0]!.upper!, arms[0]!.fore!, arms[0]!.hand!, wrist[0]!, handTurn[0]!);
     // The right: the hold on the step's place, the hand turned as it rests; by the arm's share from the pose's own.

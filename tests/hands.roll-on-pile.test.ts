@@ -28,6 +28,7 @@ import { dist } from "../src/hands/math";
 import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
+import { KINDS } from "../src/scenes/table/kinds";
 import { readTheList } from "../src/sound/testing/listread";
 
 const SEED = 1987;
@@ -128,7 +129,7 @@ beforeAll(async () => {
 });
 
 describe("a roll laid on a pile of his stacks lies on its top and stays there (B8739, B8746)", () => {
-  it("SCRIPTED: three stacks laid as his pile past the line, the roll taken and put on it, the hand comes away: the roll lies on the pile's top and is not taken along", { timeout: 240_000 }, () => {
+  const layThree = (at: [number, number]) => {
     const night = startNight({ preset: "night.later", seed: SEED });
     const world = night.engine.world;
     const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
@@ -137,19 +138,55 @@ describe("a roll laid on a pile of his stacks lies on its top and stays there (B
     const home = tallest(world);
     const three = [home[home.length - 1]!, home[home.length - 2]!, home[home.length - 3]!];
     const homeY = world.things.list.find((t) => t.id === ROLL)!.p[1];
-    hands.add(three.flatMap((s, k): ScriptStep[] => [{ do: "take", hand: "left", thing: s.id }, k === 0 ? { do: "put", hand: "left", at: BET } : { do: "put", hand: "left", at: BET, on: three[0]!.id }]));
+    hands.add(three.flatMap((s, k): ScriptStep[] => [{ do: "take", hand: "left", thing: s.id }, k === 0 ? { do: "put", hand: "left", at } : { do: "put", hand: "left", at, on: three[0]!.id }]));
     for (let i = 0; i < 6000 && !hands.idle(); i++) night.engine.step(1);
-    night.engine.step(60);
+    expect(hands.idle()).toBe(true);
     const pile = [...three].sort((a, b) => a.p[1] - b.p[1]);
-    for (const s of pile) expect(flat(s.p, [BET[0], 0, BET[1]]), `${s.id} lies in the pile past his line`).toBeLessThan(0.02);
+    return { night, world, hands, pile, homeY, bottom: three[0]!.id };
+  };
+
+  // B9630: after the old pause, the ante has taken one stack. Two fly home while
+  // the hand reaches for the roll. Coincident x/z at tick 523 did not prove a pile.
+  it("the paused offer is no longer three free stacks when the left hand takes the roll", () => {
+    const { night, world, hands, pile } = layThree(BET);
+    night.engine.step(60);
+    hands.add([{ do: "take", hand: "left", thing: ROLL }]);
+    for (let i = 0; i < 2000 && world.hands.left.holds !== ROLL; i++) night.engine.step(1);
+    expect(world.hands.left.holds).toBe(ROLL);
+    expect(pile.filter(s => s.data.spot === "pot")).toHaveLength(1);
+    expect(pile.filter(s => s.data.spot === "pile" && flat(s.p, [BET[0], 0, BET[1]]) > 0.1)).toHaveLength(2);
+  }, 240_000);
+
+  const places: [number, number][] = [BET, [0.04, 0.05]];
+  for (const at of places) it(`SCRIPTED: three stacks laid as his pile past the line, the roll taken and put on it, the hand comes away: the roll lies on the pile's top and is not taken along (at ${at})`, { timeout: 240_000 }, () => {
+    const { night, world, hands, pile, homeY, bottom } = layThree(at);
+    // Complete one continuous offer, not two separate bets. Neither money nor game state is staged.
+    for (let i = 0; i < 60 && !pile.every(s => s.asleep && s.where === "table"); i++) night.engine.step(1);
+    const thickness = KINDS.stack!.size[1];
+    const checkPile = () => {
+      expect(new Set(pile.map(s => s.id)).size).toBe(3);
+      const offered = tablePort.pastTheLine(world).money.map(m => m.id);
+      pile.forEach((s, k) => {
+        expect(offered).toContain(s.id);
+        expect(s).toMatchObject({ owner: "You", kind: "stack", heldBy: null, where: "table", asleep: true, data: { spot: "pile" } });
+        expect(s.data.path).toBeFalsy();
+        expect(flat(s.p, [at[0], 0, at[1]]), `${s.id} lies in the pile past his line`).toBeLessThan(MOVED_M);
+        expect(s.p[1]).toBeCloseTo(tablePort.layout(world).feltY + (k + 0.5) * thickness, 5);
+      });
+    };
+    checkPile();
     hands.add([
       { do: "take", hand: "left", thing: ROLL },
-      { do: "put", hand: "left", at: BET, on: three[0]!.id },
+      { do: "put", hand: "left", at, on: bottom },
     ]);
     for (let i = 0; i < 2000 && world.hands.left.holds !== ROLL; i++) night.engine.step(1);
     expect(world.hands.left.holds, "the left hand took the roll").toBe(ROLL);
-    const r = read(world, pile, () => night.engine.step(1), () => {}, () => hands.idle());
-    say("scripted", r);
+    checkPile();
+    const r = read(world, pile, () => night.engine.step(1), i => { if (i === 0) checkPile(); }, () => hands.idle());
+    checkPile();
+    expect(r.high).toBeCloseTo(3 * thickness, 5);
+    expect(hands.idle()).toBe(true);
+    say(`scripted at ${at}`, r);
     expect([...(hands as unknown as { skipped: string[] }).skipped], "no line is skipped").toEqual([]);
     bars("scripted", r, homeY, false);
   });

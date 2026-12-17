@@ -81,6 +81,14 @@ export const LANDING = {
    */
   chairSideX: 0.235,
   floorAt: [0.352, 0.86] as Flat,
+  /**
+   * The floor place on his other side, tried next after `floorAt` (the lead's B9564, B9572: a reachable landing for
+   * the second thing by the floor): the middle of the strip of boards between the crate (`CRATE.x1`, -0.432) and
+   * the chair's left side (-chairSideX), beside the chair, where a seated left hand reaches down. The strip is
+   * 0.197 m wide and the floor's grid (0.03 m) has no node a boombox stands clear on in it. MEASURED before, on
+   * 372b0bac8: the second boombox went on to (0.700, 0.480), which no hand of the mouse player takes.
+   */
+  floorLeftAt: [-0.334, 0.86] as Flat,
 } as const;
 
 type Poly = Flat[];
@@ -1167,7 +1175,7 @@ const wayMeets = (a: Flat, b: Flat, hx: number, hz: number, r: Rect, clear: numb
 };
 
 let floorNodes: readonly Flat[] | null = null;
-/** The nodes of the floor's grid, nearest `LANDING.floorAt` first, with `LANDING.floorAt` itself before them. Made once. */
+/** The nodes of the floor's grid, nearest `LANDING.floorAt` first, with `LANDING.floorAt` itself and then `LANDING.floorLeftAt` before them. Made once. */
 const nodesOfFloor = (): readonly Flat[] => {
   if (floorNodes) return floorNodes;
   const nodes: Flat[] = [];
@@ -1176,7 +1184,7 @@ const nodesOfFloor = (): readonly Flat[] => {
   for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) nodes.push([Math.round((FLOOR.x0 + i * FLOOR.gridM) * 1000) / 1000, Math.round((FLOOR.z0 + j * FLOOR.gridM) * 1000) / 1000]);
   const far = (p: Flat) => hyp2(p[0] - LANDING.floorAt[0], p[1] - LANDING.floorAt[1]);
   nodes.sort((a, b) => far(a) - far(b) || a[0] - b[0] || a[1] - b[1]);
-  floorNodes = [[LANDING.floorAt[0], LANDING.floorAt[1]], ...nodes];
+  floorNodes = [[LANDING.floorAt[0], LANDING.floorAt[1]], [LANDING.floorLeftAt[0], LANDING.floorLeftAt[1]], ...nodes];
   return floorNodes;
 };
 
