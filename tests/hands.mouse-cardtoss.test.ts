@@ -4,9 +4,14 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
-import type { Vec3 } from "../src/core/world";
+import { headsetSource } from "../src/core/headset";
+import { createRandom } from "../src/core/random";
+import { stillInputs, type Vec3 } from "../src/core/world";
 import type { GameEvent, ManName } from "../src/game/events";
-import { dist } from "../src/hands/math";
+import { add, dist, lerp3, sub } from "../src/hands/math";
+import { scriptFor } from "../src/hands/player-script";
+import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
+import { emulatedController } from "../tools/emulator/controllers-map";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
 import { mouseHands } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
@@ -256,6 +261,164 @@ describe("real cards at a man", () => {
     expect(events.filter(e => e.kind === "cards_swapped" && e.seat === "You")).toMatchObject([{ count: 1 }]);
     expect(t.heard()).toEqual(["hands.cards.vince"]);
     expect(cardsOf(t.w.things)).toHaveLength(52);
+  }, 90_000);
+});
+
+describe("B9872: one settled row card beside four held cards", () => {
+  it("holding a guide leaves the returned fifth on the felt and out of both hands' targets", () => {
+    const t = atTurn();
+    const id = t.before[2];
+    t.takeCards(true);
+    t.face("Vince");
+    t.key("KeyT", true);
+    t.up();
+    expect(follow(t, id).throws).toEqual([id]);
+    expect(tablePort.all(t.w).some(s => s.id === id)).toBe(true);
+    const guide = t.w.things.list.find(s => s.kind === "ranking_card" && s.where === "table")!;
+    t.take(guide.id);
+    expect(t.w.hands.left.holds).toBe(guide.id);
+    expect(t.w.hands.right.holds).toBe(FAN_ID);
+    expect(tablePort.all(t.w).some(s => s.id === id)).toBe(false);
+    expect(t.mine()[2]).toMatchObject({ id, heldBy: null, where: "table", data: { spot: "row" } });
+    expect(t.hand()).toEqual(t.before);
+  }, 90_000);
+
+  it("a mouse press takes only the returned card; releasing on the other hand's cards joins it", () => {
+    const t = atTurn();
+    const id = t.before[2];
+    t.takeCards(true);
+    t.face("Vince");
+    t.key("KeyT", true);
+    t.up();
+    const r = follow(t, id);
+    expect(r.throws).toEqual([id]);
+    expect(r.back).toBeGreaterThan(r.release);
+    const p = tablePort.shape(t.w, id)!.p;
+    expect(tablePort.near(t.w, p, 0.01, "right").some(s => s.id === id)).toBe(false);
+    t.take(id);
+    expect(t.w.hands.right.holds).toBe(FAN_ID);
+    expect(t.mine().filter(c => c.heldBy === "right")).toHaveLength(4);
+    t.point(tablePort.shape(t.w, t.before[1])!.p);
+    t.up();
+    t.step(100);
+    expect(t.w.hands.left.holds).toBeNull();
+    expect(t.mine().filter(c => c.heldBy === "right" && c.data.spot === "fan")).toHaveLength(5);
+    expect(t.hand()).toEqual(t.before);
+    expect(t.w.game.pending).toMatchObject({ actor: "You", what: "turn" });
+
+    // Pull another card normally. A put over the line at draw must still trade it.
+    const felt = tablePort.layout(t.w).feltY;
+    const put = () => {
+      t.point([-0.07, felt, 0.085]);
+      t.up();
+      t.point([-0.25, felt, 0.42]);
+      t.step(250);
+    };
+    t.point([0.1, felt, 0.3]);
+    t.key("KeyK");
+    t.waitFor("draw");
+    t.take(t.before[1]);
+    put();
+    t.waitFor("turn");
+    expect(t.w.game.view!.stage).toBe("after_draw");
+    const replacement = t.hand()[1];
+    expect(replacement).not.toBe(t.before[1]);
+    expect(t.hand()).toEqual([t.before[0], replacement, ...t.before.slice(2)]);
+    // The newly dealt card can be picked up after landing, not before.
+    t.take(replacement);
+    expect(t.w.hands.right.holds).toBe(FAN_ID);
+    put();
+    expect(t.w.game.view!.seats.You.folded).toBe(true);
+    t.waitFor("ante");
+    expect(t.w.game.view!.handNumber).toBe(2);
+    expect(t.hand()).toEqual([]);
+    expect(t.w.things.cardThrows).toBeUndefined();
+    expect(cardsOf(t.w.things)).toHaveLength(52);
+  }, 90_000);
+
+  it.each(["left", "right"] as const)("%s controller pinch retrieves a landed fifth card without dropping the four", side => {
+    const fan = side === "left" ? "right" : "left";
+    const n = startNight({ preset: "night.later", seed: 1987, byHands: true, autoplay: false });
+    const w = n.engine.world;
+    const hands = scriptedHands(config, tablePort, createRandom(w.seed), [], { fingersOnly: true });
+    let flick = -1, offset: Vec3 = [0, 0, 0], open = false;
+    // Only poses, trigger and squeeze cross the headset boundary, never object ids or game commands.
+    n.setSource(headsetSource((tick, world) => {
+      const a = hands.at(tick, world);
+      const left = emulatedController(a.hands.left), right = emulatedController(a.hands.right);
+      const single = side === "left" ? left : right;
+      if (flick >= 0) {
+        const i = flick++;
+        offset = [0, 0.115 * Math.max(0, Math.min(1, i / 22, (78 - i) / 22)), -0.15 * Math.max(0, Math.min(1, (i - 44) / 8, (78 - i) / 24))];
+      }
+      single.grip.p = add(single.grip.p, offset);
+      if (open) single.trigger = single.squeeze = 0;
+      return { head: a.head, left: { ...left, joints: null }, right: { ...right, joints: null } };
+    }, stillInputs(0, config)));
+    const wait = (test: () => boolean) => {
+      for (let i = 0; i < 2400 && !test(); i++) n.engine.step(1);
+      expect(test()).toBe(true);
+    };
+    const play = (...steps: ScriptStep[]) => {
+      hands.add(steps);
+      n.engine.step(1);
+      wait(() => hands.idle());
+    };
+    wait(() => w.game.pending?.actor === "You" && w.game.pending.what === "ante");
+    play(...scriptFor(config, tablePort, w, { do: "push_stacks", stacks: config.game.anteStacks }, false)!);
+    wait(() => w.game.pending?.actor === "You" && w.game.pending.what === "turn");
+    play({ do: "take", hand: fan, thing: FAN_ID }, { do: "look", hand: fan });
+    // Check, then toss a card while another seat acts. It is not another play.
+    play({ do: "knock", hand: side }, { do: "rest", hand: side });
+    const mine = () => handOf(w.things, "You");
+    const card = mine()[2];
+    play({ do: "pull", hand: side, card: 2 });
+    expect(w.hands[side].holds).toBe(card.id);
+    flick = 0;
+    hands.add([{ do: "toss", hand: side, toward: [0.18, 0.02] }, { do: "rest", hand: side }]);
+    wait(() => !!w.things.cardThrows?.some(f => f.id === card.id));
+    expect(w.game.pending?.actor).not.toBe("You");
+    wait(() => card.data.spot === "row" && !!card.data.path);
+    expect(tablePort.all(w).some(s => s.id === card.id)).toBe(false);
+    wait(() => hands.idle() && card.asleep && !card.data.path);
+    flick = -1;
+    play({ do: "take", hand: side, thing: card.id });
+    expect(w.hands[side].holds).toBe(card.id);
+    expect(w.hands[fan].holds).toBe(FAN_ID);
+    expect(tablePort.all(w).some(s => s.id === card.id)).toBe(false);
+    const to = sub(mine()[1].p, card.p);
+    for (let i = 1; i <= 30; i++) {
+      offset = lerp3([0, 0, 0], to, i / 30);
+      n.engine.step(1);
+    }
+    n.engine.step(12);
+    open = true;
+    n.engine.step(20);
+    expect(w.hands[side].holds).toBeNull();
+    expect(mine().filter(c => c.heldBy === fan && c.data.spot === "fan")).toHaveLength(5);
+    expect(cardsOf(w.things)).toHaveLength(52);
+    wait(() => w.game.pending?.actor === "You");
+    expect(w.game.pending).toMatchObject({ actor: "You", what: "draw" });
+
+    // Finish opening, withdraw and trade a different card. End of the
+    // gesture is not end of the quiet period: no retry or extra button.
+    hands.add([{ do: "drop", hand: side }, { do: "rest", hand: side }]);
+    for (let i = 1; i <= 32; i++) {
+      offset = lerp3(to, [0, 0, 0], i / 32);
+      n.engine.step(1);
+    }
+    open = false;
+    wait(() => hands.idle());
+    const trade = mine()[1];
+    play({ do: "pull", hand: side, card: 1 });
+    expect(w.hands[side].holds).toBe(trade.id);
+    play({ do: "put", hand: side, at: [-0.07, 0.085] }, { do: "rest", hand: side });
+    expect(w.hands.reading.some(r => r.input.do === "cards_past_line")).toBe(true);
+    wait(() => w.game.happenings.some(e => e.kind === "cards_swapped" && e.seat === "You" && e.count === 1));
+    wait(() => w.game.view?.stage === "after_draw" && mine().length === 5);
+    expect(mine()[1].id).not.toBe(trade.id);
+    expect(mine()[2].id).toBe(card.id);
+    expect(new Set(cardsOf(w.things).map(c => c.id)).size).toBe(52);
   }, 90_000);
 });
 

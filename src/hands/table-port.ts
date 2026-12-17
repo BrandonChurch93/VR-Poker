@@ -344,10 +344,18 @@ export const realTablePort = (): TablePort => {
     const out: ThingShape[] = [];
     const fan = fanShape(world);
     if (fan && fan.where === "table") out.push(fan);
+    // B9872: only a settled fifth card beside a held four is a separate target.
+    // Do not expose the rest of a deal, a discarded card or a second fan.
+    const view = world.game.view;
+    const empty = world.hands.left.holds === FAN_ID ? "right" : world.hands.right.holds === FAN_ID ? "left" : null;
+    const split = empty !== null && (hand === null || hand === empty) && world.hands[empty].holds === null &&
+      fan?.where === "hand" && fan.count === 4 && view?.seats.You.inHand && !view.seats.You.folded &&
+      (view.stage === "before_draw" || view.stage === "draw" || view.stage === "after_draw");
     for (const t of world.things.list) {
       if (mine(t) && (spotOf(t) === "row" || spotOf(t) === "fan")) {
         // a single card is pinched out of a fan the other hand holds; the row lying down is the fan above
         if (spotOf(t) === "fan" && side(t) !== null && (other === null || side(t) === other)) out.push(shapeOf(t));
+        if (split && spotOf(t) === "row" && lies(t) && t.asleep && !pastLine(t)) out.push(shapeOf(t));
         continue;
       }
       // A roll the game has broken is no hand's to take until it is away (the table's money.ts, isBrokenRoll; the lead's B8733, B8740).
