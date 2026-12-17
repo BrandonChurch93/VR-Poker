@@ -19,12 +19,13 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
-import type { World } from "../src/core/world";
+import type { SoundEvent, World } from "../src/core/world";
 import { performanceAt, playedFor } from "../src/scenes/sal/built/played";
 import seconds from "../src/scenes/sal/built/seconds.json";
 import { ACTIONS, TURN_MAN_WAYS, TURN_PLAYER_WAYS, TURN_TO_MAN, TURN_TO_PLAYER } from "../src/scenes/sal/puppet/actions";
 import { RESPONSES } from "../src/scenes/sal/puppet/respond";
 import { ridesForTest } from "../src/scenes/sal/puppet/system";
+import { MARK_SOUNDS, SAL_ANTE_RAP } from "../src/sound/system";
 import { readTheList } from "../src/sound/testing/listread";
 
 const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
@@ -162,7 +163,7 @@ describe("Sal's body turns to the seat whose turn begins", () => {
     console.log(`24,000 ticks of seed 1987: ${asked.length} turns the rule is for, his body turned at ${turns.length} (${lost} came while something of his was going); to their last step ${whole}; to You/Vince/Donnie ${["You", "Vince", "Donnie"].map((x) => turns.filter((t) => t.seat === x).length).join("/")}`);
   }, 180_000);
 
-  it("the same night with what rides his rest and without (his turns; the end of his call of the ante; seed 1987, 28,000 ticks): the other men, the game, the talk, the things, the sounds and everything of his but the ride itself are the same on every tick", async () => {
+  it("the same night with what rides his rest and without (his turns; the end of his call of the ante; seed 1987, 28,000 ticks): the other men, the game, the talk, the things and everything of his but the ride itself are the same on every tick; the sounds are the same rows in the same order, with the ride's own between them: one cloth.wool at his seat at the mark of each turn, one table.knock at the rap of each call it carries", async () => {
     await readTheList();
     const fnv = (t: string): number => {
       let h = 2166136261;
@@ -173,33 +174,41 @@ describe("Sal's body turns to the seat whose turn begins", () => {
     const START = ["action", "variant", "args", "actionSince", "actionUntil", "from", "carried", "cutOf", "cut", "before", "befores", "beforesLong", "lineAtStart", "lineSinceAtStart", "homing"];
     const HEAD = START.slice(0, 5);
     const TICKS = 28_000;
-    type Row = { others: number; rest: number; head: number; whole: number; action: string; since: number; until: number };
-    const run = (on: boolean): Row[] => {
+    type Row = { others: number; rest: number; head: number; whole: number; action: string; variant: number; since: number; until: number };
+    const run = (on: boolean): { rows: Row[]; sounds: SoundEvent[] } => {
       ridesForTest.enabled = on;
       const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
       const w = night.engine.world as World;
       const rows: Row[] = [];
+      // The sound's log, row by row as it is written (a copy of each: nothing later can change what is compared).
+      const sounds: SoundEvent[] = [];
       for (let i = 0; i < TICKS; i += 1) {
         night.engine.step(1);
+        for (let n = sounds.length; n < w.sound.events.length; n += 1) sounds.push(JSON.parse(JSON.stringify(w.sound.events[n])) as SoundEvent);
         const s = w.men.Sal as unknown as Record<string, unknown>;
         const { lastVariant: _own, ...slice } = s;
         rows.push({
-          others: fnv(JSON.stringify([w.men.Vince, w.men.Donnie, w.game.happenings, w.game.view, w.talk, w.things.happened, w.things.list.length, w.sound.events.length, w.shop.temper])),
+          others: fnv(JSON.stringify([w.men.Vince, w.men.Donnie, w.game.happenings, w.game.view, w.talk, w.things.happened, w.things.list.length, w.shop.temper])),
           rest: fnv(JSON.stringify(Object.entries(slice).filter(([key]) => !START.includes(key)))),
           head: fnv(JSON.stringify(HEAD.map((key) => s[key]))),
           whole: fnv(JSON.stringify(slice)),
           action: String(s.action),
+          variant: Number(s.variant),
           since: Number(s.actionSince),
           until: Number(s.actionUntil),
         });
       }
-      return rows;
+      // The log is never cut in the night: the copies are the whole of it.
+      expect(sounds.length).toBe(w.sound.events.length);
+      return { rows, sounds };
     };
     let off: Row[];
     let on: Row[];
+    let heardOff: SoundEvent[];
+    let heardOn: SoundEvent[];
     try {
-      off = run(false);
-      on = run(true);
+      ({ rows: off, sounds: heardOff } = run(false));
+      ({ rows: on, sounds: heardOn } = run(true));
     } finally {
       ridesForTest.enabled = true;
     }
@@ -238,5 +247,64 @@ describe("Sal's body turns to the seat whose turn begins", () => {
     expect(count.ranOut).toBeGreaterThanOrEqual(1);
     expect(count.ended).toBeGreaterThanOrEqual(1);
     expect(differ).toEqual({ others: 0, rest: 0, head: 0, wholeAfterOne: 0 });
+
+    // THE SOUNDS (the lead's B10211, Dec 17, 2026: a turn's own cloth.wool is meant; src/sound/system.ts, MARK_SOUNDS,
+    // and src/sound/SEED2-ROWS-ON-D.md). What a ride is heard as is the sound's own two rules and nothing else:
+    //   a turn of his body      cloth.wool at his seat on since + round(at x length), `at` the row's own (0.05), if the turn is still going
+    //   the call's carried end  table.knock at his seat on since + SAL_ANTE_RAP.step puppet steps, its second way alone
+    //                           (without the ride he is at rest before that step: the knuckles never come down)
+    // Every other row of the night with the rides is the night's without, one for one, in order.
+    const WOOL = MARK_SOUNDS.filter((row) => TURNS.includes(row.action));
+    expect(WOOL).toEqual([
+      { action: TURN_TO_MAN, at: 0.05, id: "cloth.wool", man: "Sal" },
+      { action: TURN_TO_PLAYER, at: 0.05, id: "cloth.wool", man: "Sal" },
+    ]);
+    expect([SAL_ANTE_RAP.action, SAL_ANTE_RAP.id]).toEqual([ANTE, "table.knock"]);
+    // A row of the log is written on the world's tick before its step ends: after step i that is tick i.
+    const due: { tick: number; id: string }[] = [];
+    for (let i = 0; i < TICKS; i += 1) {
+      const b = on[i]!;
+      if (!rides(i)) continue;
+      if (TURNS.includes(b.action)) {
+        const row = WOOL.find((x) => x.action === b.action)!;
+        if (i === b.since + Math.round(row.at! * (b.until - b.since))) due.push({ tick: i, id: row.id });
+      } else if (b.variant === SAL_ANTE_RAP.variant && i === b.since + SAL_ANTE_RAP.step * k) due.push({ tick: i, id: SAL_ANTE_RAP.id });
+    }
+    const AT_SAL = "seat:Sal";
+    const isDue = (e: SoundEvent): boolean => e.action === "play" && e.source === AT_SAL && due.some((d) => d.tick === e.tick && d.id === e.id);
+    // The night without has no such row on any of those ticks (so which rows are the ride's own is not a choice).
+    expect(heardOff.filter(isDue)).toEqual([]);
+    const own = heardOn.filter(isDue);
+    const others = heardOn.filter((e) => !isDue(e));
+    // Exactly one each, at its mark, in the order of the night; whole rows but the two numbers the piece is drawn by.
+    const place = heardOn.find((e) => e.source === AT_SAL)?.at ?? null;
+    expect(own.map(({ gain: _g, take: _t, ...row }) => row)).toEqual(
+      due.map((d) => ({ tick: d.tick, action: "play", id: d.id, kind: "sound", at: place, source: AT_SAL, rate: 1, loop: false, key: null, offsetTicks: 0, fadeTicks: 0 })),
+    );
+    expect(due.filter((d) => d.id === "cloth.wool").length).toBe(count.turns);
+    expect(due.filter((d) => d.id === SAL_ANTE_RAP.id).length).toBeGreaterThanOrEqual(1);
+    // The other rows: the same count, and each the night's without in its place. `gain` and `take` are drawn a row
+    // at a time from the id's own two streams (src/sound/log.ts, `sounding`: sound.piece.<id> and sound.level.<id>),
+    // so a ride's row takes the draw the id's next row would have had: MEASURED on Q0 and Q5, the later rows of
+    // cloth.wool and table.knock, and of no other id, differ in those two numbers and in nothing else.
+    const bare = ({ gain: _g, take: _t, ...row }: SoundEvent): string => JSON.stringify(row);
+    expect(others.length).toBe(heardOff.length);
+    const moved: number[] = [];
+    const drawn: string[] = [];
+    for (let n = 0; n < heardOff.length; n += 1) {
+      if (bare(others[n]!) !== bare(heardOff[n]!)) moved.push(n);
+      else if (others[n]!.gain !== heardOff[n]!.gain || others[n]!.take !== heardOff[n]!.take) drawn.push(others[n]!.id);
+    }
+    expect(moved, "rows of the other sounds that are not the night's without (their place in the list)").toEqual([]);
+    expect([...new Set(drawn)].sort()).toEqual([...new Set(due.map((d) => d.id))].sort());
+    // And those two numbers are not new ones: the n-th row of an id has the n-th draw of that id in both nights.
+    const draws = (rows: readonly SoundEvent[]): Map<string, string[]> => {
+      const by = new Map<string, string[]>();
+      for (const e of rows) by.set(e.id, [...(by.get(e.id) ?? []), `${e.gain}/${e.take}`]);
+      return by;
+    };
+    const drawsOn = draws(heardOn);
+    for (const [id, list] of draws(heardOff)) expect(drawsOn.get(id)?.slice(0, list.length), `the draws of ${id}`).toEqual(list);
+    console.log(`MEASURED the sounds of the two nights: ${heardOff.length} rows without, ${heardOn.length} with; the ride's own ${own.length} (cloth.wool at ${due.filter((d) => d.id === "cloth.wool").map((d) => d.tick).join(", ")}; ${SAL_ANTE_RAP.id} at ${due.filter((d) => d.id === SAL_ANTE_RAP.id).map((d) => d.tick).join(", ")}); the other ${others.length} in order, ${moved.length} not the same row; ${drawn.length} of them with the id's next draw of gain and take (${[...new Set(drawn)].sort().join(", ")})`);
   }, 300_000);
 });
