@@ -226,6 +226,12 @@ export const SERVE_RETURN_TICKS = 68;
 const REACH_END_LEAN_DEG = 6;
 /** Ticks the lean takes to come in from the start of his "serve" and to go out under an action that cuts it (B3114). */
 export const SERVE_LEAN_EASE_TICKS = 16;
+/**
+ * B9557: the ticks his serving arm takes to come in to the serve's plan from where his performance has it, and to
+ * go out to his performance again. The same count as the lean's, and as what the shop keeps of a reach for his
+ * hand to come back to it (src/shop/buying.ts, SERVE_REGRIP_TICKS): the arm is whole in the plan before a slide.
+ */
+export const SERVE_ARM_EASE_TICKS = SERVE_LEAN_EASE_TICKS;
 const smoothstep01 = (t: number): number => {
   const x = clamp(t, 0, 1);
   return x * x * (3 - 2 * x);
@@ -246,6 +252,13 @@ export interface ServePlan {
   underTable: boolean;
   /** Active grip specification for closed finger posing and palm orientation (B408 #3). */
   grip?: ServeGrip;
+  /**
+   * B9557: how far his serving arm is in the plan at a seam of his "serve", as a share of SERVE_ARM_EASE_TICKS:
+   * 0 = the arm as his performance has it, 1 or absent = the plan's (as it always was). In between the hold goes
+   * from his performance's place to the plan's target by `seamShares`: straight to a target over the table, out
+   * over the rail first and down after to a target under it. Set by `serveLeanAt` alone.
+   */
+  armIn?: number;
   /**
    * The one hold of a take-off (B3714 (2b), (2c)): a place and turn of the thing, the hold's target for it and a
    * lean, the same on every tick. Given on every tick with a grip, the hold is solved once there, in the pose
@@ -788,16 +801,49 @@ export const servePlanAt = (
   };
 };
 
+/**
+ * B9557: THE WAY OF HIS HOLD AT A SEAM. `t` is the share of the ease's ticks (0..1), `targetY` the plan's target
+ * height. Gives how much of the way across (x, z) and how much of the way in height the hold has gone from his
+ * performance's place to the plan's target.
+ *
+ *  - Target over the table's top: both go together, eased (a straight way).
+ *  - Target under the table's top: across in the first half, in height in the second, each eased: his hand goes
+ *    out past the rail before it goes down, and comes up before it comes in. (A straight way from the felt to a
+ *    place under the table goes through the rim.)
+ *  - Between the two, over SEAM_UNDER_BAND_M of height about the felt, the two rules are mixed by the height:
+ *    no step where a reach's target passes the table's top during an ease.
+ */
+const SEAM_UNDER_BAND_M = 0.08;
+const SEAM_TURN_SHARE = 0.25;
+export const seamShares = (t: number, targetY: number): { across: number; height: number } => {
+  const x = clamp(t, 0, 1);
+  const straight = smoothstep01(x);
+  const under = smoothstep01((TABLE.feltY + SEAM_UNDER_BAND_M / 2 - targetY) / SEAM_UNDER_BAND_M);
+  return {
+    across: straight + (smoothstep01(x / 0.5) - straight) * under,
+    height: straight + (smoothstep01((x - 0.5) / 0.5) - straight) * under,
+  };
+};
+
 /** What of his row the serve's lean is read from (world.men.Sal). */
 export interface ServingMan {
   action: string;
   actionSince: number;
   cutOf?: { action: string; since: number } | null;
+  /** What he did before the action he does now (written at every start): a "serve" that ended with his hand not yet home is read from it. */
+  before?: { action: string; since: number } | null;
 }
 /** The serve on a tick: the plan his arm follows (null where only his trunk still leans) and the lean, radians. */
 export interface ServeLean {
   plan: ServePlan | null;
   leanRad: number;
+  /**
+   * B9557: on the ticks another action has cut his "serve": the serve's plan with `armIn` going out, for the
+   * drawer to lay his serving arm by AFTER that action's own layers (his serving arm leaves the reach over
+   * SERVE_ARM_EASE_TICKS and does not step). Absent once the arm is his performance's again. The drawer's own
+   * plan stays null on these ticks: the cutting action's line, cash, pay and rise are drawn as without a serve.
+   */
+  armOut?: ServePlan;
 }
 /**
  * B3114: THE SERVE'S LEAN ON A TICK, with no step in it at the serve's seams. A function of the world and the tick
@@ -809,6 +855,9 @@ export interface ServeLean {
  *    crown stepped 72.5 mm).
  *  - Another action has cut his "serve" (world.men.Sal.cutOf names it): his arms are that action's, and the
  *    plan's lean goes out over SERVE_LEAN_EASE_TICKS from the tick that action began (it went at once: 108.3 mm).
+ *    His serving arm goes out with it (`armOut`, B9557).
+ *  - Another action has begun on a "serve" that ended with his hand not yet home (world.men.Sal.before names
+ *    it; B9557): no lean, as it always was, and his serving arm goes out (`armOut`).
  *  - Else null: he does not lean for a serve.
  *
  * `shoulders` is asked only where a plan is made.
@@ -824,8 +873,14 @@ export const serveLeanAt = (
 ): ServeLean | null => {
   if (!Number.isFinite(tick)) return null;
   const serving = man.action === "serve";
-  const cut = serving ? null : (man.cutOf ?? null);
-  if (!serving && (!cut || cut.action !== "serve")) return null;
+  const cutOf = serving ? null : man.cutOf?.action === "serve" ? man.cutOf : null;
+  // B9557: a "serve" that ended with his hand not yet home and the next action begun on it (`before`; no cut is
+  // written then. MEASURED: his call of the ante 27 ticks after the shop ended a serve, his serving wrist went
+  // 194 mm in that tick). For his ARM alone: the lean ends with such a serve as it always did (eased out there,
+  // the clear of his standing money, which a plan holds off, lifted his other hand 155 mm at once).
+  const ended = serving || cutOf ? null : man.before?.action === "serve" ? man.before : null;
+  const cut = cutOf ?? ended;
+  if (!serving && !cut) return null;
   const since = Number.isFinite(man.actionSince) ? man.actionSince : tick;
   const out = serving ? 1 : 1 - smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS);
   if (!(out > 0)) return null;
@@ -833,9 +888,27 @@ export const serveLeanAt = (
   if (!serve) return null;
   const plan = servePlanAt(serve, things, tick, c, shoulders(), palmReachM);
   if (!plan) return null;
-  if (serving) return { plan, leanRad: plan.leanRad * smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS) };
-  const wasIn = smoothstep01((since - (Number.isFinite(cut!.since) ? cut!.since : since)) / SERVE_LEAN_EASE_TICKS);
-  return { plan: null, leanRad: plan.leanRad * wasIn * out };
+  // B9557: his hand is free of the thing: in the reach, and in a slide once it has let the thing go over the
+  // table. Only there does the arm ease at a seam; with the thing in his hand, or shoved under the table, the
+  // plan's hold is whole at once as it always was.
+  const free = plan.phase !== "sliding" || (!plan.carrying && !plan.underTable);
+  // The plan at a seam: the share of the arm's ease, and what is left of a letting-go by the same eased share.
+  const atSeam = (armIn: number): ServePlan => ({ ...plan, armIn, grip: plan.grip ? { ...plan.grip, weight: plan.grip.weight * smoothstep01(armIn) } : undefined });
+  if (serving) {
+    // B9557: his serving arm comes in from the tick his "serve" began (it was the plan's at once: his wrist
+    // stepped 162 mm where the serve began and 256 mm where it was taken up again after his ante). The shop
+    // keeps the reach until the arm is whole (src/shop/buying.ts, SERVE_REGRIP_TICKS).
+    const armIn = free ? clamp((tick - since) / SERVE_ARM_EASE_TICKS, 0, 1) : 1;
+    return { plan: armIn < 1 ? atSeam(armIn) : plan, leanRad: plan.leanRad * smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS) };
+  }
+  const cutSince = Number.isFinite(cut!.since) ? cut!.since : since;
+  const wasIn = smoothstep01((since - cutSince) / SERVE_LEAN_EASE_TICKS);
+  // B9557: the arm goes out the way it came in, from as far in as it was on the tick the next action began.
+  const armWas = clamp((since - cutSince) / SERVE_ARM_EASE_TICKS, 0, 1);
+  const armIn = free ? armWas * (1 - clamp((tick - since) / SERVE_ARM_EASE_TICKS, 0, 1)) : 0;
+  const lean: ServeLean = { plan: null, leanRad: cutOf ? plan.leanRad * wasIn * out : 0 };
+  if (armIn > 0) lean.armOut = atSeam(armIn);
+  return cutOf || lean.armOut ? lean : null;
 };
 
 // Scratch math objects for zero-alloc per-frame IK.
@@ -858,6 +931,8 @@ const _savedUpper = new THREE.Quaternion();
 const _savedFore = new THREE.Quaternion();
 const _savedHand = new THREE.Quaternion();
 const _savedHold = new THREE.Vector3();
+const _keptClavL = new THREE.Quaternion();
+const _keptClavR = new THREE.Quaternion();
 const _axisX = new THREE.Vector3(1, 0, 0);
 const _axisY = new THREE.Vector3(0, 1, 0);
 const _axisZ = new THREE.Vector3(0, 0, 1);
@@ -1248,6 +1323,9 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
   const measureRestShoulders = (): Record<ServeSide, Vec3> => {
     // Restore clavicles before measuring rest shoulders so `shoulder_{L|R}` (which has no idle clip track)
     // never carries previous-tick protraction into `servePlanAt`.
+    // B9557: and both are given back as they stood: a measure moves nothing of his.
+    if (arms.L.clavicle) _keptClavL.copy(arms.L.clavicle.quaternion);
+    if (arms.R.clavicle) _keptClavR.copy(arms.R.clavicle.quaternion);
     if (arms.L.clavicle && arms.L.clavicleRest) arms.L.clavicle.quaternion.copy(arms.L.clavicleRest);
     if (arms.R.clavicle && arms.R.clavicleRest) arms.R.clavicle.quaternion.copy(arms.R.clavicleRest);
     root.updateMatrixWorld(true);
@@ -1255,6 +1333,9 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     const L: Vec3 = [l.x, l.y, l.z];
     const r = arms.R.upper ? arms.R.upper.getWorldPosition(_el) : _el.set(-0.33, 1.01, -0.82);
     const R: Vec3 = [r.x, r.y, r.z];
+    if (arms.L.clavicle) arms.L.clavicle.quaternion.copy(_keptClavL);
+    if (arms.R.clavicle) arms.R.clavicle.quaternion.copy(_keptClavR);
+    root.updateMatrixWorld(true);
     return { L, R };
   };
 
@@ -2210,12 +2291,20 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     // take-off (61.7 mm at a fingertip in the hand's frame) and shut again in its last.
     warmCache.clear();
     refreshFrom = root;
-    for (const s of ["L", "R"] as const) {
-      const a = arms[s];
-      if (a.clavicle && a.clavicleRest) a.clavicle.quaternion.copy(a.clavicleRest);
+    // B9557: only the collarbone of the arm that serves. His other arm is his performance's, collarbone and all
+    // (set to rest with it, his other wrist stepped 117 mm on the tick a serve cut his call of the ante). And at
+    // a seam (`armIn`) the serving arm's goes to rest by the share the arm is in: none of it at 0.
+    const seamT = plan.armIn === undefined ? 1 : clamp(plan.armIn, 0, 1);
+    const seam = seamT < 1;
+    {
+      const a = arms[plan.side];
+      if (a.clavicle && a.clavicleRest) {
+        if (seam) a.clavicle.quaternion.slerp(a.clavicleRest, smoothstep01(seamT));
+        else a.clavicle.quaternion.copy(a.clavicleRest);
+      }
     }
     const w = clamp(plan.armWeight, 0, 1);
-    if (w <= 1e-4) return;
+    if (w <= 1e-4 || seamT <= 0) return;
     const arm = arms[plan.side];
     if (!arm.upper || !arm.fore || !arm.hand) return;
 
@@ -2242,6 +2331,11 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
           _tgt.y = SAL_GLASS_TOP_Y + 0.08;
         }
       }
+    }
+    if (seam) {
+      // B9557: at a seam the hold is on its way from his performance's place to the target (`seamShares`).
+      const sh = seamShares(seamT, _tgt.y);
+      _tgt.set(_savedHold.x + (_tgt.x - _savedHold.x) * sh.across, _savedHold.y + (_tgt.y - _savedHold.y) * sh.height, _savedHold.z + (_tgt.z - _savedHold.z) * sh.across);
     }
 
     // Smooth, stateless scapular protraction on `shoulder_{L|R}` when reaching across the table,
@@ -2657,8 +2751,12 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     }
 
     refreshFrom = root;
-    if (w < 0.15) {
-      const qBlend = clamp(w / 0.15, 0, 1);
+    // B9557: at a seam the same turn of the three bones from his performance's, over the first SEAM_TURN_SHARE
+    // of the ease (MEASURED over the shares 0.25, 0.375, 0.5: the most his wrist went in a tick where the serve
+    // was taken up again was 49.09, 55.02, 50.51 mm).
+    const wq = seam ? Math.min(w, 0.15 * smoothstep01(seamT / SEAM_TURN_SHARE)) : w;
+    if (wq < 0.15) {
+      const qBlend = clamp(wq / 0.15, 0, 1);
       arm.upper.quaternion.slerpQuaternions(_savedUpper, arm.upper.quaternion.clone(), qBlend);
       arm.fore.quaternion.slerpQuaternions(_savedFore, arm.fore.quaternion.clone(), qBlend);
       arm.hand.quaternion.slerpQuaternions(_savedHand, arm.hand.quaternion.clone(), qBlend);

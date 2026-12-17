@@ -1,6 +1,12 @@
 // B9254: with an early purchase, Sal finishes taking payment on the very
 // tick the game asks for his ante. Before the fix the stack ran by itself,
 // tagged "answer" (a hit) or "idle" (no hit) from tick 624, not "ante" from 628.
+// B9329: where the shop takes the price by his hand before the reach (pay-first), the game's ante falls one tick
+// later (626, not 625) and the ball lies later (after tick 900), so the hit is later too. The two pins that this
+// moved are read from what happens instead: the ante's first tick is the tick the world stands on when the game's
+// step that paid Sal's ante is over (its ante_paid for Sal, plus one; 249 and 250 with nothing bought), and the
+// throw route runs on until the ball it bought has lain, been thrown and hit him. The tick his ante
+// begins (628; 252 with nothing bought), the no-purchase first tick (250) and every other check stand as written.
 import { Vector3, type Object3D } from "three";
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -15,7 +21,6 @@ import { payHoldAt } from "../src/scenes/sal/built/pay";
 import { stampMen, STEPS } from "../src/scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
-import { gameThrow } from "./men.gamethrow";
 
 const K = config.clock.tickHz / config.clock.puppetStepHz;
 const point = (o: Object3D) => o.getWorldPosition(new Vector3());
@@ -33,8 +38,10 @@ function control(buy: boolean) {
     },
   };
   night.setSource(source);
-  return night;
+  return { night, hands };
 }
+/** The throw route gives up here if no hit has come. A cap, not a pin: the buy, the wait for the ball and the throw are tests/men.gamethrow.ts's (2400 ticks for the ball, 120 before the throw), with room for the flight. */
+const THROW_MOST = 2400 + 120 + 480;
 
 describe("the hand that pays after an early purchase", () => {
   let seats: SeatedMen;
@@ -47,19 +54,40 @@ describe("the hand that pays after an early purchase", () => {
     return () => { off(); seats.leave(); };
   }, 120_000);
 
-  for (const [route, first, since] of [["throw", 625, 628], ["buy", 625, 628], ["neither", 250, 252]] as const) {
+  // `pinned` null: the ante's first tick is read as it happens, from the game's own ante_paid for Sal.
+  for (const [route, pinned, since] of [["throw", null, 628], ["buy", null, 628], ["neither", 250, 252]] as const) {
     it(route + ": the stack waits for the hand, then travels with it on the original game clock", () => {
-      const night = route === "throw" ? gameThrow("Sal", "ball").night : control(route === "buy");
+      const { night, hands } = control(route !== "neither");
       const w = night.engine.world;
+      const before = new Set(w.things.list.map(t => t.id));
+      // The wrist is read from one puppet step before the ante's first tick. Unpinned, that tick is not known
+      // ahead: it is in the puppet step that ends on `since`, so the earliest it can be is since - K + 1.
+      const from = (pinned ?? since - K + 1) - K;
+      let first: number = pinned ?? -1, gameFirst = -1, lain = -1, tossAt = -1, hitAt = -1;
       const hand = seats.bones.Sal.R;
       const paid = new Set<number>(), touched = new Set<string>(), stacks = new Set<string>();
       let previous: Vector3 | undefined;
       let peak = 0, at = -1, gap = Infinity, led = -1, waited = 0, carried = 0;
-      while (w.tick < 900) {
+      // The throw route waits on what happens: the ball he bought lies, 120 ticks on it is thrown at Sal
+      // (tests/men.gamethrow.ts, done here so the ante is read whichever comes first), and the night runs
+      // until the table reports the hit. The other routes, and a throw whose hit is in by then, end on 900.
+      while (w.tick < 900 || (route === "throw" && hitAt < 0 && w.tick < THROW_MOST)) {
         night.engine.step(1);
         const tick = w.tick, sal = w.men.Sal;
+        for (const e of w.game.happenings) if (gameFirst < 0 && e.kind === "ante_paid" && e.seat === "Sal") gameFirst = e.tick;
+        // The game stepped the tick it names; the engine moved the clock on after it. The stamp is of this tick.
+        if (first < 0 && gameFirst >= 0) first = gameFirst + 1;
+        if (route === "throw") {
+          const ball = w.things.list.find(t => t.kind === "ball" && !before.has(t.id));
+          if (lain < 0 && ball?.asleep) { lain = tick; tossAt = tick + 120; }
+          if (tick === tossAt) {
+            const [x, , z] = tablePort.layout(w).menEyes.Sal;
+            hands.add([{ do: "take", hand: "left", thing: ball!.id }, { do: "toss", hand: "left", toward: [x, z] }, { do: "rest", hand: "left" }]);
+          }
+          if (hitAt < 0 && night.set.shop.dispatchedEvents().some(a => a.event === "use.ball.hit.sal")) hitAt = tick;
+        }
         if (sal.action === "take the money") paid.add(sal.actionSince);
-        if (tick >= first - K && tick <= since + 80) {
+        if (tick >= from && tick <= since + 80) {
           seats.men.Sal.drawAt(w, tick);
           const wrist = point(hand);
           const mm = previous ? 1000 * wrist.distanceTo(previous) : 0;
@@ -99,7 +127,11 @@ describe("the hand that pays after an early purchase", () => {
         }
       }
       const hits = night.set.shop.dispatchedEvents().filter(a => a.event === "use.ball.hit.sal");
-      console.log("MEASURED early ante", { route, first, since, waited, led, gap, carried, peak, at });
+      console.log("MEASURED early ante", { route, first, gameFirst, since, waited, led, gap, carried, peak, at, lain, tossAt, hitAt, lastTick: w.tick });
+      // The first tick is the game's own, pinned or not, and his ante begins on his next puppet step after it.
+      expect(first).toBe(gameFirst + 1);
+      expect(first).toBeGreaterThan(since - K);
+      expect(first).toBeLessThanOrEqual(since);
       expect(hits).toHaveLength(route === "throw" ? 1 : 0);
       expect(paid.size).toBe(route === "neither" ? 0 : 1);
       expect(stacks.size).toBe(1);
@@ -137,7 +169,7 @@ describe("the hand that pays after an early purchase", () => {
   }, 120_000);
 
   it("unread moves wait at most one puppet step; unrelated orders do not delay them", () => {
-    const w = control(false).engine.world;
+    const w = control(false).night.engine.world;
     const man = { ...w.men.Sal, action: "idle", actionSince: 200 };
     for (const [kind, action] of [
       ["ante", "ante"], ["bet", "push a bet"], ["call", "call"], ["raise", "raise"], ["fold", "fold"],

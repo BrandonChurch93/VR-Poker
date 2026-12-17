@@ -2473,6 +2473,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let slideOtherKept = false;
     // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
     let takeYaw = 0;
+    // B9557: true where the plan is the shop serve's and his left arm serves: his right hand's way to and from
+    // the money he pays with goes on beside it (it was dropped under every plan: his right wrist stepped
+    // 82 mm on the tick his serve was taken up again after his ante, his hand still on its way back).
+    let payBesideServe = false;
+    // B9557: the serve's plan going out on the ticks another action has cut his "serve" (./serve.ts, `armOut`).
+    let serveArmOut: ServePlan | null = null;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -2484,7 +2490,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         takeOffTracker.reset();
         servePlan = served.plan;
         leanRad = served.leanRad;
+        payBesideServe = served.plan.side === "L";
       } else {
+        serveArmOut = served?.armOut ?? null;
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
         // B3291 (2): asked also on a tick the shop names nothing, while the tracker holds the run back of a take-off
         // called off before the touch (`held`): the shop's field is null from the call on, the reach runs back.
@@ -3147,11 +3155,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         riseLeft(riseM);
       }
     }
+    // B9557: another action has cut his "serve": his serving arm leaves the reach over the serve's own ease and
+    // does not step (it was that action's at once: his left wrist went 281 mm in the tick his ante cut a reach
+    // under the table). Laid on his arm as that action and its layers above have it, by the share the plan
+    // gives; his pay and the clear of his money below keep the last word. Not with his glass in that hand.
+    if (serveArmOut && !servePlan && !glassCarriedNow) {
+      serveRig.applyArm(serveArmOut, () => wristGuard.apply());
+      order.push("serveOut");
+    }
     // His hand to the money he pays with (./pay.ts; the lead's B8339): the right arm alone, at its own length,
     // on his body's whole steps: with his chest still the step's own (his arms ride the live chest from the next
     // lines on, as they did), and BEFORE the clear of his standing money, which has the last word.
     let payIds: readonly string[] | null = null;
-    if (!play && !servePlan && !fineStep && payArm && payNow) {
+    if (!play && (!servePlan || payBesideServe) && !fineStep && payArm && payNow) {
       payArm(payNow);
       payIds = payNow.ids;
     }
