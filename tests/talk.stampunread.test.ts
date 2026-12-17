@@ -143,30 +143,78 @@ describe("the hand that pays after an early purchase", () => {
     }, 120_000);
   }
 
-  it("a fold ordered just as the dealer goes idle belongs to his next gesture, all five cards together", () => {
-    const night = startNight({ preset: "night.later", seed: 2, mode: "capture", autoplay: true });
-    const w = night.engine.world;
-    night.engine.step(10673);
-    const ids = new Set<string>();
-    // The systems process w.tick; the engine advances the clock after the step.
-    while (w.tick < 10680) {
-      const tick = w.tick;
-      night.engine.step(1);
-      const cards = w.things.list.filter(t => t.data.mvSeat === "Sal" && t.data.mvFirst === 10673 && t.data.mvKind === "fold");
-      expect(cards.length, `cards in Sal's fold at ${tick}`).toBe(5);
-      for (const card of cards) {
-        ids.add(card.id);
-        if (tick < 10676) {
-          expect(typeof card.data.mvSince).not.toBe("number");
-          expect(drawnOnMove(w, card, tick)?.part).toBe("stands");
-        } else {
-          expect(card.data).toMatchObject({ mvAction: "fold", mvSince: 10676, mvKnown: 10676, mvUntil: 10724 });
-          expect(w.men.Sal.action).toBe("fold");
+  // B10961: Sal's fold is read from the night as it is played, not from pinned ticks. The night is read tick by
+  // tick until the game's own happening says Sal folded; F is the tick the world then stands on (the tick his five
+  // cards are stamped with), S is his first puppet step at or after F, and every check the pinned test made is kept,
+  // said from F and S. The old pins were F 10673, S 10676, until 10724 on seed 2: the wait of 3 is now S - F and the
+  // fold's length of 48 is FOLD_TICKS. With the dropped stale call (the turn-call mend) the same night is 134 ticks
+  // sooner by then and its first fold of Sal's is ordered on 10539, one tick before his step, so seed 2 alone no
+  // longer shows a wait of 3: seed 52's first fold of Sal's (2141 with the mend) does, and is read the same way.
+  // Each row names the wait it must find, so a night that orders the fold on a puppet step (no wait) fails its row.
+  // NOT KEPT from the old title: "just as the dealer goes idle". Before the mend Sal ended a puff on 10672 and the
+  // fold was ordered on 10673, inside the puppet step he went idle on. With the mend he has been idle since 9836,
+  // and no fold of Sal's in seeds 1, 2, 3, 4, 5, 6, 7, 8, 9, 22, 52, 166, 1987 (to tick 45000; seed 2 to 40000) is
+  // ordered inside the step he went idle on. That shape stays in the bench test below (idle since 200, ordered 201).
+  /** The length of Sal's fold in ticks: the old pins' 10724 - 10676. */
+  const FOLD_TICKS = 10724 - 10676;
+  /** The read gives up here if Sal has not folded. A cap, not a pin: seed 2's first fold of his is near 10600, seed 52's near 2100. */
+  const READ_MOST = 45_000;
+  for (const [seed, wait, pinnedIds] of [
+    [2, null, ["card.18", "card.21", "card.24", "card.37", "card.43"]],
+    [52, K - 1, null],
+  ] as const) {
+    it(`seed ${seed}: a fold ordered between two of the idle dealer's puppet steps belongs to his next gesture, all five cards together`, () => {
+      const night = startNight({ preset: "night.later", seed, mode: "capture", autoplay: true });
+      const w = night.engine.world;
+      // The game steps the tick it names; the engine moves the clock on after it. The stamp is of the tick after.
+      let told = -1;
+      while (told < 0 && !w.game.over && w.tick < READ_MOST) {
+        night.engine.step(1);
+        for (const e of w.game.happenings) if (told < 0 && e.kind === "move" && e.seat === "Sal" && e.move === "fold") told = e.tick;
+      }
+      expect(told, `Sal folds in this night before tick ${READ_MOST}`).toBeGreaterThanOrEqual(0);
+      const F = told + 1;
+      expect(w.tick).toBe(F);
+      const S = Math.ceil(F / K) * K;
+      // The wait is not empty: the order falls between two puppet steps.
+      expect(S - F, `the fold ordered on ${F} waits for his puppet step`).toBeGreaterThan(0);
+      expect(S - F).toBeLessThan(K);
+      if (wait !== null) expect(S - F, `the fold ordered on ${F} waits the longest it can`).toBe(wait);
+      const ids = new Set<string>();
+      let stood = 0, moved = 0;
+      // The dealer is idle when the fold is ordered.
+      expect(w.men.Sal.action).toBe("idle");
+      const idleSince = w.men.Sal.actionSince;
+      // The systems process w.tick; the engine advances the clock after the step.
+      while (w.tick < S + K) {
+        const tick = w.tick;
+        night.engine.step(1);
+        const cards = w.things.list.filter(t => t.data.mvSeat === "Sal" && t.data.mvFirst === F && t.data.mvKind === "fold");
+        expect(cards.length, `cards in Sal's fold at ${tick}`).toBe(5);
+        for (const card of cards) {
+          ids.add(card.id);
+          if (tick < S) {
+            expect(typeof card.data.mvSince).not.toBe("number");
+            expect(drawnOnMove(w, card, tick)?.part).toBe("stands");
+            // Once the world stands on S his record already names the fold, from S; before that he is idle.
+            if (w.tick < S) expect(w.men.Sal.action).toBe("idle");
+            else expect(w.men.Sal).toMatchObject({ action: "fold", actionSince: S });
+            stood++;
+          } else {
+            expect(card.data).toMatchObject({ mvAction: "fold", mvSince: S, mvKnown: S, mvUntil: S + FOLD_TICKS });
+            expect(w.men.Sal.action).toBe("fold");
+            expect(w.men.Sal.actionSince).toBe(S);
+            moved++;
+          }
         }
       }
-    }
-    expect(ids).toEqual(new Set(["card.18", "card.21", "card.24", "card.37", "card.43"]));
-  }, 120_000);
+      expect(stood).toBe(5 * (S - F));
+      expect(moved).toBe(5 * K);
+      expect(ids.size).toBe(5);
+      if (pinnedIds) expect(ids).toEqual(new Set(pinnedIds));
+      console.log(`MEASURED Sal's fold, seed ${seed}: the game says it on tick ${told}, ordered on ${F}, his gesture and the five cards (${[...ids].sort().join(", ")}) since ${S} until ${S + FOLD_TICKS}; wait ${S - F}; idle since ${idleSince} (${idleSince === Math.floor(F / K) * K ? "the puppet step the order falls in" : "an earlier step"})`);
+    }, 120_000);
+  }
 
   it("unread moves wait at most one puppet step; unrelated orders do not delay them", () => {
     const w = control(false).night.engine.world;
