@@ -744,3 +744,11 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: Q0 g_08 21 of 25 files, 4 red rows (shop.edge-cases, shop.engine-integration time-out, shop.heldback, shop.labels). g_09 running.
 - Reading: shop.labels beer row's 1.0508474 equals 0.124 / 0.118, the sealed against the opened bottle's height (adad64a06, in O, P6, Q0); runs on Q5, P6, O queued.
 - UNKNOWN: build, pack, visitor, room.shaders on Q5; g_09, g_10.
+
+### Dec 17, 5:12 AM MT: B10196, B10200, B10205, B10206; Q6 named (private, no push)
+- MEASURED: S1 9f5e7cd40d19 = one merge of B10196's four commits (tip daf677e5cc) onto Q0 bd89d6abae, tree 53c21de2e2b1 equal to the tip's tree. Sal line only, local ref. Not tested here.
+- MEASURED: Q6t 70da07a38ae4 = Q5 5e0e4eadbee5 + f9faf8a4e49b (B10200 tests) + label test (B10205), tests only. Q6 f58045a55321, tree 9f81a59444bb = Q6t merged with 71f60ca8e7a3 (B10206, 7 files of src/scenes/table). Q5 frozen.
+- MEASURED on Q6: typecheck exit 0; table.hyp, shop.labels, shop.edge-cases, shop.heldback 31/31; table.fanholdmade, hands.table-port-alloc, hands.makers-alloc 7/7. table.hyp on f9faf8a4e49b: exit 1 (the no-Math.hypot row), control before B10206.
+- MEASURED: old shop.labels red on Q5, P6, O with 1.0508474194609976 (0.124 / 0.118, sealed card box against open served model). On the label's own face the letters read 1.000000. The open beer is drawn 1.9492 times its model, a sealed one at the same kind 1.8548: reported, no runtime change.
+- MEASURED: Q5 sound:played --check and --shop-music --check exit 0. Q0 g_09 exit 1, 486 s, 22 of 25 files, 24 red rows (shop.nomoney 22, shop.markhold 1, shop.onestill 1). g_10 running.
+- UNKNOWN: build, pack, visitor, browser list, room.shaders on Q6; S1 tests; a real GPU; a headset.
