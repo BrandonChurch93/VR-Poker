@@ -2401,7 +2401,7 @@ const slideHomeOf = (list: readonly Thing[], t: Thing, goal: { at: Flat; q: Quat
   return slideWay(st, [t.p[0], t.p[2]], goal.at, r);
 };
 const forget = (t: Thing) => {
-  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoPlan", "letGoStamp", "letGoOwed", "letGoOwedV", "letGoOwedNew", "letGoAside"]) if (key in t.data) delete t.data[key];
+  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoBack", "letGoPlan", "letGoStamp", "letGoOwed", "letGoOwedV", "letGoOwedNew", "letGoAside"]) if (key in t.data) delete t.data[key];
 };
 /**
  * The game refused what lies past the player's line (B1370, 1): each of his rolls (`what` "roll") or the keys
@@ -2422,6 +2422,26 @@ export const sendRefusedHome = (things: ThingsSlice, what: "roll" | "keys"): str
   }
   return marked;
 };
+/**
+ * A BROKEN ROLL THAT LIES OUT OF THE DEALER'S REACH GOES BACK TO THE PLAYER'S ROLL PLACE (the lead's B9355, Dec 16,
+ * 2026: "ordinary player roll home or nearest legitimately free collectable place visible to player, then actual
+ * collection and change. No warping in grip, no teleport or forced release"). rollways.ts (`handOffHeldRolls`)
+ * names it: a roll the game has broken, let go by the player after the dealer's hand missed it, come to lie at
+ * rest in no hand where the dealer's scene says his hand does not reach. It is marked as a let-go thing that may
+ * not stay where it lies (as the roll the game refused past his line is, `sendRefusedHome`), and `stepLetGoRest`
+ * sends it on after LET_GO.restTicks by the let-go things' own way: a slide on the felt, or over what stands
+ * between, to the roll place of its owner (queries.ts, homeOf) or, with that taken, to the free place nearest it.
+ * It is no money and no move of his wherever it lies (money.ts, isBrokenRoll). False where it is in a hand, on a
+ * way or not on the table: nothing is marked.
+ */
+export const sendBrokenRollBack = (t: Thing): boolean => {
+  if (t.kind !== "roll" || t.where !== "table" || t.heldBy !== null || t.data.path || GO_WAY_KEYS.some((key) => key in t.data)) return false;
+  forget(t);
+  t.data.letGo = true;
+  t.data.letGoBack = true;
+  return true;
+};
+
 /** A hand takes the thing again: it is no longer a thing let go. */
 export const forgetLetGo = (t: Thing): void => forget(t);
 
@@ -2492,9 +2512,11 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     const pastHisLine = (t.kind === "roll" || t.kind === "keys") && isPastLineOf("You", [t.p[0], t.p[2]]);
     // Past his line it is his move, and stays; refused by the game (sendRefusedHome) it may not stay there.
     const refused = pastHisLine && t.data.letGoRefused === true;
-    const hisMove = pastHisLine && !refused;
+    // A broken roll out of the dealer's reach (sendBrokenRollBack) is no move of his and may not stay where it lies.
+    const back = t.data.letGoBack === true;
+    const hisMove = pastHisLine && !refused && !back;
     const tries = Number(t.data.letGoTries ?? 0);
-    if (atHome || hisMove || tries >= LET_GO.tries || (!refused && liesFree(things.list, t))) { forget(t); continue; }
+    if (atHome || hisMove || tries >= LET_GO.tries || (!refused && !back && liesFree(things.list, t))) { forget(t); continue; }
     const tipsUp = kindOf(t.kind).tips && t.data.tip === true;
     const rested = Number(t.data.letGoRest ?? 0);
     const list = things.list;
@@ -2524,7 +2546,7 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     const goal = plan ? plan.goal : goalOf(list, t, home);
     if (!goal) { forget(t); continue; }
     t.data.letGoTries = tries + 1;
-    t.data.letGoRule = refused ? "the game refused it past the player's line" : `it may not stay where it lay: ${whyNotFree(list, t) ?? "it lies free"}`;
+    t.data.letGoRule = back ? "a broken roll lies out of the dealer's reach" : refused ? "the game refused it past the player's line" : `it may not stay where it lay: ${whyNotFree(list, t) ?? "it lies free"}`;
     if (isFlat(t)) {
       // The two cards: the way home of cards.ts, where it passes under no standing thing; else over them.
       const r = Math.max(reachOf(t), reachOf(ghostAt(t, goal.at, goal.q)));

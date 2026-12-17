@@ -4,6 +4,7 @@
 // night's hook, exactly as on paper, so a night in the engine is the night on paper, happening for happening.
 import { ROWS_WHOLE_MEN, type Ctx, type System, type World } from "../core/world";
 import type { Card, ManName, NightHook, NightHookObject, SeatName } from "./events";
+import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsHeld, dealerHandsWaitForTest, needsDealerHands, type DealerHandsWaits } from "./dealerhands";
 import { createNight, type Night } from "./night";
 import { gameNumbers, type GameNumbers } from "./numbers";
 
@@ -26,10 +27,14 @@ export interface GateWaits {
   bySeat: Partial<Record<SeatName, number>>;
 }
 
-export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | null; gateWaits(): GateWaits } => {
+export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | null; gateWaits(): GateWaits; dealerHandsWaits(): DealerHandsWaits } => {
   let night: Night | null = null;
   let rowsWhole = false;
   let gate: GateWaits = { rows: {}, bySeat: {} };
+  // The wait for the dealer's hands (./dealerhands.ts): what it held, and the step it holds now.
+  let handsWaits: DealerHandsWaits = { take: 0, serve: 0, swap: 0, bySeat: {}, longest: 0, let: 0 };
+  let handsStep = -1;
+  let handsTicks = 0;
   let seenStep = -1;
   // The reader's toldStacks rises only on a physical commit and falls
   // only after the player's money settles. Named pushes never change it.
@@ -58,12 +63,17 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
     slot: "game",
     night: () => night,
     gateWaits: () => gate,
+    dealerHandsWaits: () => handsWaits,
     init(world, ctx) {
       const base = gameNumbers(ctx.config);
       const hook = setup.hook?.(world, ctx) ?? null;
       const told: NightHookObject | null = !hook ? null : typeof hook === "function" ? { tell: hook } : hook;
       rowsWhole = ctx.config.game.orderedRowsWhole === true;
       gate = { rows: {}, bySeat: {} };
+      handsWaits = { take: 0, serve: 0, swap: 0, bySeat: {}, longest: 0, let: 0 };
+      handsStep = -1;
+      handsTicks = 0;
+      const dealer = ctx.config.game.dealer as ManName;
       // One tick a step that was due waited at the gate of the rows, counted by the row that held it.
       const waitedAt = (seat: SeatName, holder: ManName) => {
         const his = world.men[holder];
@@ -101,6 +111,30 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
                       waitedAt(seat, m);
                       return false;
                     }
+                  }
+                }
+                // THE DEALER'S HANDS (./dealerhands.ts; the lead's B9287 and B9290 (b)): a step done with his hands
+                // (any step of his, a man's exchange in the draw) waits while they are in his take of money owed
+                // or in the slide of a thing bought, at most DEALER_HANDS_WAIT_MOST_TICKS at one step. The
+                // player's step is never asked about here; a man's ante, bet, call and fold do not wait.
+                const at = night;
+                const what = at?.pending()?.what ?? null;
+                if (at && dealerHandsWaitForTest.enabled && seat !== "You" && needsDealerHands(seat, what, dealer)) {
+                  if (handsStep !== at.stepNumber) {
+                    handsStep = at.stepNumber;
+                    handsTicks = 0;
+                  }
+                  const held = dealerHandsHeld(world, dealer, tick);
+                  if (held && handsTicks < DEALER_HANDS_WAIT_MOST_TICKS) {
+                    handsTicks++;
+                    handsWaits[held.by]++;
+                    handsWaits.bySeat[seat] = (handsWaits.bySeat[seat] ?? 0) + 1;
+                    if (handsTicks > handsWaits.longest) handsWaits.longest = handsTicks;
+                    return false;
+                  }
+                  if (held && handsTicks === DEALER_HANDS_WAIT_MOST_TICKS) {
+                    handsTicks++;
+                    handsWaits.let++;
                   }
                 }
                 return told?.mayMove ? told.mayMove(seat, tick, v) : true;

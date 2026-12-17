@@ -25,17 +25,19 @@ import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePeanut, no
 import { DODGE_ARG, isRetreat, noteDodge, RETREAT_ACTION, retreatAsked, retreatMayBegin } from "../../men/dodge";
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
+import { rollBreakStampWaits } from "../built/rollbreak";
 import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf, holdPointOf } from "../../table/cards";
-import { hasGiver, registerHandSteps } from "../../table/handsteps";
+import { hasGiver, registerHandSteps, registerRollReach } from "../../table/handsteps";
 import { kindOf } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
 import { moneyOf, nextPilePlace } from "../../table/money";
 import { serveWayOf } from "../../table/bought";
 import { serveAfterOf, servedThingOf } from "../built/serve";
 import { FINE, TAKE_ACTION, fineArgs, fineAskOf, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
-import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
+import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakAgainWaits, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
+import { rollBreakReachAt } from "../built/rollbreak";
 
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
@@ -189,6 +191,27 @@ const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.cal
  * as behind a top up. The cause is the carry and the time is the action's own. The slide of what the player
  * pushed too much back to the player (B5.01) is not one of these and goes as it did.
  */
+/**
+ * THE VARIANT A MAN'S PUSH IS DRAWN AS WHEN IT BREAKS A ROLL OF HIS OWN BY HIS OWN HAND (table/money.ts, `mvOwn`;
+ * the lead's B9038 and B9047). The table gives his hand the break by the push's shape, on the break's tick, before
+ * his action and its variant are known; his exchange at the roll is built on one clip only (men/reach.ts: Vince's
+ * "raise" on vince.action.raise.3, variant 2 here). Drawn as another variant his hand has no steps for the roll and
+ * the table takes the break back (table/rollways.ts, `revertOwnBreaksWithNoHand`): the roll goes alone.
+ * MEASURED before (tests/table.awardride, LATEBUY=lighter SEED=2, the raise sent 32675, variant 1 picked): "ACTION
+ * none was written on the roll", the five stacks first shown 224.9 to 233.6 mm from the roll, 112 rows of stacks
+ * drawn in one another, stack.Vince.1 carried with no bone at it. With this: his action written +1, steps hand,
+ * touch +21, his nearest bone 53.8 mm, the exchange exact; the night ends on the same tick, 70977.
+ */
+export const OWN_BREAK_VARIANT: Readonly<Record<string, Readonly<Record<string, number>>>> = { Vince: { raise: 2 } };
+
+/** Whether a roll of `seat`'s own waits for his hand to break it: the table's own-break mark on it, his own "roll_in", no action written on it yet, not gone alone. */
+export const ownBreakWaitsFor = (things: { readonly list?: readonly unknown[] } | undefined, seat: string): boolean =>
+  !!things &&
+  Array.isArray(things.list) &&
+  (things.list as readonly ({ kind?: unknown; where?: unknown; data?: Record<string, unknown> } | null | undefined)[]).some(
+    (t) => !!t && t.kind === "roll" && t.where !== "away" && !!t.data && typeof t.data.mvOwn === "number" && t.data.mvSeat === seat && t.data.mvKind === "roll_in" && t.data.mvAlone !== true && typeof t.data.mvSince !== "number",
+  );
+
 /**
  * A RETURN OF SEVERAL STACKS UNDER ONE HAND (the lead's B8528, B8542, B8553): his hand comes over each stack of
  * the return before it goes to the pile, so the action is longer than its seconds by 4 steps of his body a stack
@@ -702,6 +725,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // ticks. Only where the engine's ticks are the length of what is drawn: a man with `clipSteps` draws his
     // performance at its own length and is left his pick.
     if (ticks !== undefined && !options.clipSteps) v = pushVariantFor(name, v, Math.max(k, Math.floor(ticks / k) * k));
+    // A PUSH ON HIS OWN ROLL'S BREAK IS DRAWN AS THE VARIANT HIS EXCHANGE IS BUILT ON (`OWN_BREAK_VARIANT`; the
+    // lead's word of 4:09 PM MT, Dec 16, 2026: "the reproducible LATEBUY seed 2 pending roll without hand steps").
+    // The stream above is read as ever, so no other draw of the night moves; no tick of the game is touched.
+    const ownWay = OWN_BREAK_VARIANT[ch.name]?.[name];
+    if (ownWay !== undefined && ownWay < def.variants && ownBreakWaitsFor(world.things, ch.name)) v = ownWay;
     if (name !== "idle" && !retreat) s.lastVariant[name] = v;
     // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
     ch.flags.action(name, v);
@@ -786,15 +814,22 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
    */
   const standForRoll = (s: ManState, me: string, T: number, world: World, ctx: Ctx, k: number): void => {
     if (me !== "Sal" || s.action !== ROLL_BREAK_ACTION || s.actionSince !== T) return;
+    // IN PLAY TOO (the lead's B8953, Dec 16, 2026: "authorized to stand specifically for an unheld home roll out of
+    // seated reach in play as well, not just when owed; actual grab at the roll, not an automatic flight. Keep
+    // game busyUntil +52 in play"): the game waits the whole break only where money is owed to his hand, as before;
+    // in play it waits its 52 ticks and an order of its waits in his queue to the break's end (`inTake`).
     const owed = (world.things.owed ?? []).some((r) => r.hand === me && r.stacks > 0) || (world.game.happenings as readonly { kind: string }[]).some((e) => e.kind === "money_spent");
-    if (!owed) return;
+    // A FRESH REACH (above, `rollBreakAgainWaits`) is no order of the game's: the game waits for none of it
+    // (the lead's B8982: "never delay the game itself"); an order of its waits in his queue behind it (`inBreak`).
+    if (rollBreakAgainWaits(world.things)) s.busyUntil = null;
+    const fresh = s.busyUntil === null;
     const fr = frameOf(me, ctx.config);
     const seat = { at: fr.seat as Vec3, forward: fr.f as Vec3 };
     const args = rollBreakHomeArgs(world.things, seat);
     if (!args) return;
     s.args = args;
     s.actionUntil = T + Math.max(k, Math.floor(FINE.rollTicks / k) * k);
-    s.busyUntil = s.actionUntil;
+    if (owed && !fresh) s.busyUntil = s.actionUntil;
     if (!hasGiver(me)) bodilessTake = registerHandSteps(me, makeSalRollHomeGiver(ctx.config, seat));
     look(s, "You", T, s.actionUntil - T, world, ctx, k);
   };
@@ -834,6 +869,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     delete s.coinFrom;
     delete s.dip;
     delete s.startledBefore;
+    // HIS REACH OF A BROKEN ROLL, READ BY THE TABLE BEFORE IT STAMPS ONE ANEW (the lead's B9355, Dec 16, 2026: "ensure
+    // the two sides agree on the reachable target"; table/handsteps.ts `registerRollReach`): his own reading by
+    // place (../built/rollbreak.ts `rollBreakReachAt`), from his seat's frame. One a seat: a night begun again
+    // takes the first's place.
+    if (me === "Sal") {
+      const fr = frameOf(me, ctx.config);
+      registerRollReach(me, (things, lay) => rollBreakReachAt(things, lay, { at: fr.seat as Vec3, forward: fr.f as Vec3 }));
+    }
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);
@@ -1037,6 +1080,17 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         else if (!may || (may.action === "answer" && r.action === "take the money")) may = r;
       } else if (r.look !== undefined) lookTo = r.look;
     }
+    // A BREAK ASKED WHILE HE SERVES IS NOT LOST (the lead's B9368, Dec 16, 2026: "preventing composite debit/serve
+    // overlapped break ... no autonomous moving money, no queue loss"). MEASURED by the joiner on 9a396f0539, mouse
+    // night 1987, four buys: the fourth buy's debit broke the roll on tick 6149 while he was still in "serve" (since
+    // 5924, his hand on its way home after the thing lay); a reaction does not begin in a serve (below), so his
+    // "break a roll" was dropped, the table saw it in nothing he had still to do and wrote the roll and its five
+    // stacks ALONE at +4. Now, while the roll's stamp still waits for his action, the reaction is asked again on
+    // his next step: it stands in his inbox on every tick (the table waits for it: handsteps.ts,
+    // `rollActionToCome`) and he begins it on the first step the serve is over. The serve is not cut.
+    if (me === "Sal" && s.action === "serve" && musts.length === 0 && inbox.some((r) => r.action === ROLL_BREAK_ACTION && !r.must) && rollBreakStampWaits(world.things)) {
+      s.inbox.push({ action: ROLL_BREAK_ACTION, look: "You" });
+    }
     // His cards have landed and no action of the game of his is going (the dealer's deal): what waited for
     // them is his to do now, as an action of the game.
     const midGame = musts.length > 0 || s.queue.length > 0 || (T < orderedUntil(s) && safeActionOf(s.action).kind === "game");
@@ -1053,6 +1107,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const act = s.lineId !== null && s.lineId !== wasSaying &&
       !alreadyAnswered(s, s.lineId, mine?.setOffTick) ? ch.flags.acts[s.lineId] : undefined;
     if (act && !may) may = { action: act.action };
+    // A ROLL STAMPED ANEW FOR A FRESH REACH (the lead's B8982, B9009 and B9018, Dec 16, 2026: "After a miss require
+    // release, settle, re-stamp for a fresh reach, no lone flight"; "a fresh real Sal action at table builder's new
+    // released-roll stamp"). The player carried the broken roll away from his touch, let it go, and it lies: the
+    // table stamps it for his hand again (table/rollways.ts, `handOffAgain`) and holds the change back. No
+    // happening of the game says so, so he reads the stamp: on each step it waits with no action written on it
+    // he would break it, as he does on the game's `roll_broken`, and begins on the first step he is free.
+    // ONLY WHERE HIS HAND REACHES IT AS IT LIES (the lead's B9348): a roll out of his seated and his standing reach
+    // is asked nothing; it lies, the change stays in his hand, and this read is made again on his next step.
+    if (me === "Sal" && !may && musts.length === 0 && rollBreakAgainWaits(world.things)) {
+      const fr = frameOf(me, ctx.config);
+      if (rollBreakAgainWaits(world.things, { at: fr.seat as Vec3, forward: fr.f as Vec3 })) may = { action: ROLL_BREAK_ACTION };
+    }
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
     // A laugh of his said in a moment counts among his laughs of the night and is the row he said last, under the
@@ -1091,7 +1157,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const inTake = me === "Sal" && standsOver(s) && T < s.actionUntil;
       // THE RETURN WHOLE (`carriesBack`): and behind a return of money that is going.
       const inBack = me === "Sal" && carriesBack(s.action, s.args) && T < s.actionUntil;
-      if (inRow || inTopUp || inTake || inBack) {
+      // THE ROLL BREAK WHOLE (the lead's B8927 and B8982, Dec 16, 2026: "let the next order draw at earliest hands-free
+      // step without dropping it"; "never delay the game itself"): and behind a break of his that the game does not
+      // wait for to its end (a fresh reach, `busyUntil` null): the order waits in his queue, the break is not cut.
+      const inBreak = me === "Sal" && s.action === ROLL_BREAK_ACTION && T < s.actionUntil;
+      if (inRow || inTopUp || inTake || inBack || inBreak) {
         // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
         s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
@@ -1255,7 +1325,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
               }
             }
           }
-        } else if (musts.length === 0 && free && !(standsOver(s) && T < s.actionUntil)) {
+        } else if (musts.length === 0 && free && !(standsOver(s) && T < s.actionUntil) && !(s.action === ROLL_BREAK_ACTION && T < s.actionUntil)) {
+          // (A roll break is whole before a serve begins: `free` was read before this step began it. MEASURED
+          // without, mouse night 1987 with the roll in the player's hand, the table's builder's HOLDROLL: "break a
+          // roll" and "serve" began on the one step 6148, the serve stood, the five stacks of change went alone.)
           start(s, "serve", [shopServe.uid, shopServe.phase], T, world, ctx, k);
         }
       } else if (s.action === "serve") {
