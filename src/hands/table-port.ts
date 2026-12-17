@@ -345,6 +345,10 @@ export const realTablePort = (): TablePort => {
     const dz = wrist[2] - e[2];
     return dx * dx + dy * dy + dz * dz <= HEAD_GATE_M * HEAD_GATE_M;
   };
+  // A named reverse stroke and an ordinary reach must agree. A surrendered
+  // roll, staked keys and money still on its way are not available to either.
+  const unavailable = (world: Readonly<World>, t: Thing): boolean =>
+    isBrokenRoll(t) || stakedKeys(world, t) || notYetThere(world, t);
   const grabbableBy = (world: Readonly<World>, hand: HandSide | null): ThingShape[] => {
     const other: HandSide | null = hand === null ? null : hand === "left" ? "right" : "left";
     const out: ThingShape[] = [];
@@ -364,10 +368,7 @@ export const realTablePort = (): TablePort => {
         if (split && spotOf(t) === "row" && lies(t) && t.asleep && !pastLine(t)) out.push(shapeOf(t));
         continue;
       }
-      // A roll the game has broken is no hand's to take until it is away (the table's money.ts, isBrokenRoll; the lead's B8733, B8740).
-      if (isBrokenRoll(t) || stakedKeys(world, t)) continue;
-      // A piece of money a man's hand is drawn bringing is not there for a hand until it is drawn where the world has it (the table's notyet.ts; the lead's B10123).
-      if (notYetThere(world, t)) continue;
+      if (unavailable(world, t)) continue;
       if (isFree(t) || (t.data.path && t.where === "air")) out.push(seenShapeOf(world, t));
     }
     return out;
@@ -515,7 +516,7 @@ export const realTablePort = (): TablePort => {
       return { own: [ROWS.You.at[0], ROWS.You.at[1]], mid, past: (x, z) => isPastLineOf("You", [x, z]) };
     },
     playersLying: (world, id) =>
-      world.things.list.some((t) => t.id === id && lies(t) && !stakedKeys(world, t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
+      world.things.list.some((t) => t.id === id && lies(t) && !unavailable(world, t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
     // the table's own play ahead where this tree's table has it (B1408, 3): none of the table's steps are kept here
     ...(typeof tableRestOfLetGo === "function"
       ? {
