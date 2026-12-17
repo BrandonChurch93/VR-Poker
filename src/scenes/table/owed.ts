@@ -211,20 +211,59 @@ const owes = (batch: readonly OwedRow[]): number => batch.reduce((sum, r) => sum
 /** The most stacks one take of that batch takes: what it owes, one column of OWED.columnMost at the most. */
 const most = (batch: readonly OwedRow[]): number => Math.max(1, Math.min(owes(batch), OWED.columnMost));
 
-/** The top a row is aimed at: the one it has while that stack is still a free top, else the free top nearest the man's seat. */
-const topFor = (things: ThingsSlice, row: Pick<OwedRow, "aim" | "hand">): Thing | undefined => {
+/** What one take of a row's batch needs of one column: a price, what the batch owes (OWED.columnMost at the most); a fine, no more than its top (as it was). */
+const needOf = (row: Pick<OwedRow, "kind">, batch: readonly OwedRow[]): number => (row.kind === "purchase" ? most(batch) : 1);
+
+/** The stacks another hand's row already reaches for: its take's, or the column under its aim. Not counted again for a price. */
+const reachedByOthers = (things: ThingsSlice, hand: ManName): Set<string> => {
+  const out = new Set<string>();
+  for (const r of things.owed ?? []) {
+    if (r.hand === hand || r.stacks <= 0) continue;
+    if (r.take) for (const id of r.take.things) out.add(id);
+    else if (r.aim) {
+      const top = things.list.find((t) => t && t.id === r.aim!.thing);
+      if (top) for (const t of columnFrom(things, top, r.aim.of)) out.add(t.id);
+    }
+  }
+  return out;
+};
+
+/**
+ * The top a row is aimed at: the one it has while that stack is still a free top, else the free top nearest the man's seat.
+ *
+ * A PRICE OF SEVERAL STACKS TAKES ONE COLUMN THAT IS HIGH ENOUGH, WHEN ONE LIES FREE (the lead's B9662 and B9666,
+ * Dec 16, 2026: "take one column of sufficient height rather than start at a top of 1-2 stacks if a tall enough
+ * column lies free"; "not when moving, pending, a fine or counted twice ... No change to held/owned piles or
+ * collection timing/wager priority"). BEFORE: the nearest free top whatever lay under it, so a price of four could
+ * begin at a top with one stack under it and need a second action of his for the rest while seven lay in the next
+ * pile. NOW, only where a top is chosen anew and `need` (what one take of a price's batch takes) is more than one:
+ * the nearest free top with `need` free stacks in its column, none of them reached for by another hand's row (so
+ * no stack is counted twice); no such column, the nearest top as before. Unchanged: an aim that is kept (his hand
+ * may be on its way to it), a fine (need 1), a row that waits for its order (never aimed), which stacks count as
+ * lying free (none on a way, held, moving, past the line or covered), the take, its tick and what it may take.
+ */
+const topFor = (things: ThingsSlice, row: Pick<OwedRow, "aim" | "hand">, need = 1): Thing | undefined => {
   const tops = freeTopsOf(things);
   if (tops.length === 0) return undefined;
   const kept = row.aim ? tops.find((t) => t.id === row.aim!.thing) : undefined;
   if (kept) return kept;
   const seat = SEATS[row.hand].at;
   const far = (t: Thing) => hyp2(t.p[0] - seat[0], t.p[2] - seat[1]);
-  return tops.slice().sort((a, b) => far(a) - far(b) || (a.id < b.id ? -1 : 1))[0]!;
+  const near = tops.slice().sort((a, b) => far(a) - far(b) || (a.id < b.id ? -1 : 1));
+  if (need > 1) {
+    const reached = reachedByOthers(things, row.hand);
+    const whole = near.find((t) => {
+      const column = columnFrom(things, t, need);
+      return column.length >= need && !column.some((c) => reached.has(c.id));
+    });
+    if (whole) return whole;
+  }
+  return near[0]!;
 };
 
 /** The aim of a hand's oldest row: that top, and how many stacks of its column one take of the row's batch takes. */
 const aimOf = (things: ThingsSlice, row: OwedRow, batch: readonly OwedRow[]): OwedRow["aim"] => {
-  const top = topFor(things, row);
+  const top = topFor(things, row, needOf(row, batch));
   if (!top) return null;
   return { thing: top.id, at: [top.p[0], top.p[1], top.p[2]], of: columnFrom(things, top, most(batch)).length };
 };
@@ -239,8 +278,9 @@ export const takeNowOf = (things: Readonly<ThingsSlice>, hand: ManName): number 
   const first = oldestOf(things, hand);
   if (!first || first.pendingOrder !== undefined) return 0;
   if (first.take) return first.take.things.length;
-  const top = topFor(things as ThingsSlice, first);
-  return top ? columnFrom(things as ThingsSlice, top, most(batchOf(things.owed ?? [], first))).length : 0;
+  const batch = batchOf(things.owed ?? [], first);
+  const top = topFor(things as ThingsSlice, first, needOf(first, batch));
+  return top ? columnFrom(things as ThingsSlice, top, most(batch)).length : 0;
 };
 
 /**
@@ -255,7 +295,7 @@ export const priceRoomOf = (things: Readonly<ThingsSlice>, hand: ManName): numbe
   if (rows.some((r: PriceRow) => (r.kind === "fine" || r.pendingOrder !== undefined) && r.stacks > 0)) return 0;
   const first = oldestOf(things, hand);
   if (first && (first.kind !== "purchase" || first.take)) return 0;
-  const top = topFor(things as ThingsSlice, first ?? { aim: null, hand });
+  const top = first ? topFor(things as ThingsSlice, first, needOf(first, batchOf(rows, first))) : topFor(things as ThingsSlice, { aim: null, hand });
   if (!top) return 0;
   const reach = columnFrom(things as ThingsSlice, top, OWED.columnMost).length;
   return Math.max(0, reach - (first ? owes(batchOf(rows, first)) : 0));
