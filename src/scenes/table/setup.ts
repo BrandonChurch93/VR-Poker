@@ -18,8 +18,26 @@ export const START_FILL = { glass: 0.5, whiskey_bottle: 0.4 } as const;
 /** Places whose things are made by their own rule (the deck, the money) or that hold nothing at the start. */
 const BY_RULE = new Set(["cards.You", "deck", "discards", "pot", ...SEAT_NAMES.map((s) => `money.${s}`)]);
 
-/** The start of a night: every thing of T's key at its place, the 52 cards in the deck, the money in front of each seat. */
-export const setTable = (things: ThingsSlice): void => {
+/** The numbers a night's money is set by (config key game): the night's own on a real night, the module's otherwise. */
+export type StartNumbers = Pick<typeof game, "startStacks" | "startRolls">;
+
+/**
+ * What a seat has in front of it at the start. The player: the rolls and loose stacks the night's numbers name,
+ * worth what the game gives him (game/numbers.ts). A man: the SHIPPED split, the module's startStacks and
+ * startRolls (15 stacks and 1 roll), whatever the night's numbers say: the config names no split for a man, and
+ * no rule for one is made here (the lead's B9750: "If men's split isn't configured, preserve the shipped split
+ * until we inspect the rule"). It is worth the shipped menStartMoney; a night that changes menStartMoney is not
+ * followed on the felt.
+ */
+export const startMoneyOf = (seat: SeatName, n: StartNumbers = game): { stacks: number; rolls: number } =>
+  seat === "You" ? { stacks: n.startStacks, rolls: n.startRolls } : { stacks: game.startStacks, rolls: game.startRolls };
+
+/**
+ * The start of a night: every thing of T's key at its place, the 52 cards in the deck, the money in front of each
+ * seat. `numbers`: the night's own config on a real night (index.ts init, ctx.config.game), so the felt holds
+ * what the game counts; a caller that names none (setPictureT, the tools, warm.ts) has the module's, as before.
+ */
+export const setTable = (things: ThingsSlice, numbers: StartNumbers = game): void => {
   for (const place of PLACES) {
     if (place.madeBy !== "table" || BY_RULE.has(place.id)) continue;
     place.parts.forEach((part, n) => {
@@ -32,7 +50,10 @@ export const setTable = (things: ThingsSlice): void => {
     });
   }
   makeDeck(things);
-  for (const seat of SEAT_NAMES) makeMoney(things, seat, game.startStacks, game.startRolls);
+  for (const seat of SEAT_NAMES) {
+    const start = startMoneyOf(seat, numbers);
+    makeMoney(things, seat, start.stacks, start.rolls);
+  }
   settlePiles(things);
 };
 
