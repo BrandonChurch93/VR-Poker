@@ -706,3 +706,18 @@ describe("RED WITNESS (the lead's B9605, B9608): one flick of the lighter stands
     expect(flicks, "the same flick is written more than once").toEqual([...new Set(flicks)]);
   });
 });
+
+describe("RED WITNESS (the lead's B9608): the hand that lets go of the boombox presses none of its keys", () => {
+  // SEEN RED Dec 16, 2026 on dead6fa2: the boombox (not playing) carried into Sal by the hands' own toss and let go
+  // there is heard as "work boombox.stop" on tick 1179, the tick before the table has the hand holding nothing.
+  // STATED by reading src/shop/boomkeys.ts: keyUnder reads no key of the boombox a hand holds, so on the tick the
+  // hand says it holds nothing, a fingertip that lies on a key "came onto a key it was not on the tick before"
+  // (keysPressed) and one use is given. The boombox did not play, so nothing stopped. With the boombox PLAYING the
+  // same toss gave no such row (MEASURED, the green branch's row "a playing boombox carried into Sal").
+  it("the boombox, bought, taken and tossed at Sal by the hands' own toss: nothing of the boombox is heard worked by the hands", () => {
+    const got = boughtAndLetGo("boombox", "toss", (w) => eyesOf(w, "Sal"));
+    console.log(`MEASURED boombox let go at Sal, its keys: ${got.says}`);
+    expect(got.held, got.says).toBeGreaterThan(0);
+    expect(got.says.split("by the hands: ")[1]!.split(", ").filter((r) => r.startsWith("work boombox.")), got.says).toEqual([]);
+  });
+});
