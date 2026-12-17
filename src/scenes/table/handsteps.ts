@@ -24,7 +24,7 @@ import type { ManState, Thing, ThingsSlice, Vec3, World } from "../../core/world
 import { hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
-export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "fine" | "purchase" | "roll_in" | "change_out" | "refund";
+export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "fine" | "purchase" | "roll_in" | "change_out" | "refund" | "keys";
 
 /** One move of one thing by a man's hand, as the table knows it on the tick the thing's way begins. */
 export interface HandMove {
@@ -702,6 +702,7 @@ const moveOrders: Partial<Record<HandMoveKind, readonly string[]>> = {
 };
 const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]; own?: readonly string[]; fresh?: true }>> = {
   gather: { name: "gather the cards", his: ["gather the cards"] },
+  keys: { name: "take the keys", his: ["take the keys"] },
   pot: { name: "pull in the pot", his: ["pull in the pot", "gather the cards", "push the pot"], own: ["push the pot"] },
   // Money the game took from the player that his hand takes out of the player's pile (owed.ts; B8259): the
   // stamp is written on the tick of his touch, inside the action, so it is written at once and by its own name.

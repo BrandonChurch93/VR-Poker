@@ -20,7 +20,8 @@ import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap"
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
-import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, returnRefusedStacks, stacksWorth, stepPotWaits, takeWhereItLies, toPot } from "./money";
+import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, returnRefusedStacks, stacksWorth, stepPotWaits, takeWhereItLies } from "./money";
+import { loseKeys, stakeKeys, stepKeysTaken, winKeys } from "./keysend";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -255,13 +256,15 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       for (const seat of e.to) potTo(things, seat, share, tick, clock, byOf(seat, "pot"));
       break;
     }
-    case "keys_staked": {
-      const keys = things.list.find((t) => t.kind === "keys");
-      // Y can stake straight from either hand. The pot path clears heldBy, so the
-      // hand's release below cannot throw the keys as well. Leave a physical stake where it lies.
-      if (keys && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
+    case "keys_staked":
+      stakeKeys(things, tick, clock);
       break;
-    }
+    case "keys_won":
+      winKeys(things, tick, clock);
+      break;
+    case "keys_lost":
+      loseKeys(things, config.game.dealer as ManName, tick);
+      break;
     case "money_spent":
       // Money thrown at a man that the game took as his (the lead's B8217; cashkept.ts): any other spend is not shown here.
       keepThrownCash(things, e, tick, clock);
@@ -543,6 +546,8 @@ export const system: System = {
     stepOwed(world, safeTick, clock);
     // A collected price the game has given back comes back onto the player's pile (owedback.ts; B9280).
     stepOwedBack(world, safeTick, clock);
+    // The dealer's take is stamped with his action, not the cash winner's.
+    stepKeysTaken(world, config.game.dealer as ManName, safeTick, clock);
     // What still stands at the night's end is settled to the game's count, once, in the dark (terminal.ts; B9326).
     stepTerminal(world, safeTick);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.

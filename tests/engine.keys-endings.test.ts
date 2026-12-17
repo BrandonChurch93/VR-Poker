@@ -5,6 +5,7 @@ import { scriptedSource } from "../src/core/inputs";
 import { makeSystems } from "../src/core/systems";
 import { freshDeck } from "../src/game/cards";
 import type { Card } from "../src/game/events";
+import { marksOf } from "../src/scenes/sal/puppet/api";
 import { readTheList } from "../src/sound/testing/listread";
 
 const RANKS: Record<string, Card["rank"]> = {
@@ -132,6 +133,11 @@ describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
     const w = engine.world;
     const events: string[] = [];
     const started: string[] = [];
+    const ring = w.things.list.find(t => t.kind === "keys")!;
+    const home = [...ring.p];
+    let tiedAt: number[] | undefined;
+    let wonAt = -1;
+    let returnedAt = -1;
     let staked = false;
     let left = false;
     let nightOverTick = -1;
@@ -140,6 +146,16 @@ describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
 
     for (let i = 0; i < 40000 && !w.game.over; i++) {
       engine.step(1);
+      if (tiedAt && wonAt < 0 && !w.game.happenings.some(h => h.kind === "keys_won")) {
+        if (ring.owner !== null || ring.data.spot !== "pot" || ring.p.some((n, j) => n !== tiedAt![j])) {
+          throw Error("A tied hand moved or returned the stake at " + w.tick);
+        }
+      }
+      if (wonAt >= 0 && returnedAt < 0 && ring.owner === "You" && !ring.data.path && ring.asleep) {
+        returnedAt = w.tick;
+        expect(ring.p).toEqual(home);
+        expect(ring.data.spot).toBeUndefined();
+      }
       if (nightOverTick < 0 && w.game.view?.nightOver) nightOverTick = w.tick;
       if (overScreenTick < 0 && w.ui.screen === "over") overScreenTick = w.tick;
       if (gameOverTick < 0 && w.game.over) gameOverTick = w.tick;
@@ -157,10 +173,13 @@ describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
           w.hands.autoplay = true;
         }
         if (h.kind === "keys_hand_tied") {
+          expect(ring).toMatchObject({ owner: null, where: "table", heldBy: null, data: { spot: "pot" } });
+          tiedAt = [...ring.p];
           expect(w.game.view?.nightOver).toBe(false);
           expect(w.game.over).toBe(false);
           expect(w.ui.screen).toBe("seated");
         }
+        if (h.kind === "keys_won") wonAt = w.tick;
         if (h.kind === "hand_started" && h.hand === 3 && !left) {
           left = true;
           w.hands.autoplay = false;
@@ -179,6 +198,10 @@ describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
     }
 
     expect(keysDeals).toBe(2);
+    expect(wonAt).toBeGreaterThan(0);
+    expect(returnedAt).toBeGreaterThan(wonAt);
+    expect(returnedAt - wonAt).toBeLessThanOrEqual(config.clock.tickHz);
+    expect(w.things.list.filter(t => t.kind === "keys")).toEqual([ring]);
     expect(events).toEqual(["keys_offered", "keys_staked", "keys_hand_tied", "keys_won", "player_left", "night_ended"]);
     expect(started).toContain("Sal:B12.12");
     expect(started).toContain("Sal:E9.03");
@@ -190,6 +213,57 @@ describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
     expect(w.talk.memory.nightsPlayed).toBe(1);
     expect(w.talk.memory.lastNightBust).toBe(false);
     expect(w.room.lamp.on).toBe(false);
+  });
+
+  it("losing pays the cash winner but Sal takes the single staked ring on his grab before the light goes down", async () => {
+    await readTheList();
+    const cfg = shortBrokeConfig();
+    const set = makeSystems({ config: cfg, playerByHands: false, stackedDeck: () => LOSE_H1 });
+    const engine = createEngine({ seed: 7, mode: "live", config: cfg, systems: set.systems, autoplay: true });
+    const w = engine.world;
+    const ring = w.things.list.find(t => t.kind === "keys")!;
+    const events: string[] = [];
+    let lostAt = -1, grab = -1, moved = -1, down = -1;
+    let from: number[] = [];
+    for (let i = 0; i < 30000 && !w.game.over; i++) {
+      engine.step(1);
+      for (const e of w.game.happenings) {
+        if (e.kind.startsWith("keys_") || e.kind === "night_ended") events.push(e.kind);
+        if (e.kind === "keys_offered") {
+          w.hands.autoplay = false;
+          engine.setSource(scriptedSource([{ tick: w.tick + 10, presses: ['move:{"do":"stake_keys"}'] }], cfg));
+        }
+        if (e.kind === "keys_staked") w.hands.autoplay = true;
+        if (e.kind === "keys_lost") {
+          lostAt = w.tick;
+          from = [...ring.p];
+          expect(w.game.happenings).toContainEqual(expect.objectContaining({ kind: "pot_pushed", to: ["Donnie"] }));
+        }
+      }
+      if (lostAt < 0) continue;
+      if (w.men.Sal.action === "take the keys" && grab < 0) {
+        grab = marksOf(w.men.Sal, "Sal").find(m => m.mark === "grab")!.tick;
+      }
+      if (moved < 0 && ring.p.some((n, j) => Math.abs(n - from[j]!) > 1e-6)) moved = w.tick;
+      if (moved >= 0 && down < 0 && ring.asleep && !ring.data.path && ring.where === "table") down = w.tick;
+    }
+    console.log("keys loss", { lostAt, grab, moved, down, end: w.tick, from, to: ring.p, owner: ring.owner,
+      cues: w.sound.events.filter(e => e.action === "play" && e.id === "keys.handle").map(e => e.tick) });
+    expect(events.filter(e => e !== "keys_matched")).toEqual(["keys_offered", "keys_staked", "keys_lost", "night_ended"]);
+    expect(grab).toBeGreaterThan(lostAt);
+    expect(moved).toBe(grab);
+    expect(down).toBeGreaterThan(moved);
+    expect(down).toBeLessThan(w.tick);
+    expect(w.things.list.filter(t => t.kind === "keys")).toEqual([ring]);
+    expect(ring).toMatchObject({ owner: "Sal", where: "table", heldBy: null, asleep: true });
+    expect(ring.data.spot).toBeUndefined();
+    expect(ring.p[2]).toBeLessThan(-0.2);
+    expect(w.game.view?.player.hasKeys).toBe(false);
+    expect(w.game.over).toBe(true);
+    expect(w.talk.memory.nightsPlayed).toBe(1);
+    expect(w.talk.memory.lastNightBust).toBe(true);
+    expect(w.sound.events.filter(e => e.action === "play" && e.id === "keys.handle" && e.tick >= lostAt)
+      .map(e => e.tick)).toEqual([grab]);
   });
 
   it("watch.leave during keys_offer ends cleanly without keys_kept, plays farewell uncut, and marks lastNightBust", async () => {
