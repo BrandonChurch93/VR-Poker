@@ -69,7 +69,7 @@ import { FINE_PIVOTS, fineOn, fineOnHead, fineRoom, fineStepAt } from "./fine";
 import { slideBackIn, slideBackLeanAt, type SlidingMan } from "./slideback";
 import { rollBreakIn, rollBreakLeanAt } from "./rollbreak";
 import { chestSquareAt, NO_CHEST_SQUARE, squaredYawOf, type ChestSquare } from "./chestsquare";
-import { keysTakeIn } from "./keys";
+import { keysLeanAt, keysTakeIn, keysTurnAt } from "./keys";
 import {
   TAKE_OFF_TICKS,
   takeOffLeanAt,
@@ -325,7 +325,15 @@ const leanAndYawOf = (
     // As the drawer (./man.ts): the slide back before a roll of the player's he breaks, one plan at the most.
     const back = slideBackIn(things, safeTick);
     const broke = back ? null : rollBreakIn(things, safeTick);
-    if (!back && !broke) return NO_LEAN;
+    if (!back && !broke) {
+      // The keys he takes (./keys.ts): as the drawer, where neither of the two has him: the lean of his trunk and
+      // the turn of his chest the take asks (`keysLeanAt`, `keysTurnAt`), laid as a take-off's turn is.
+      const took = keysTakeIn(things, safeTick, world.men.Sal);
+      if (!took) return NO_LEAN;
+      const lean = keysLeanAt(took, safeTick, shoulders(), headSteps.palmReachM, world.men.Sal);
+      const yaw = keysTurnAt(took, safeTick, shoulders(), headSteps.palmReachM, world.men.Sal);
+      return lean > 0 || yaw !== 0 ? { lean: lean > 0 ? Math.min(MAX_LEAN_RAD, lean) : 0, yaw, square: NO_CHEST_SQUARE } : NO_LEAN;
+    }
     const sal = world.men.Sal as unknown as SlidingMan;
     // The drawer squares his chest by the plan's share, and so does the sum (./chestsquare.ts).
     const square = chestSquareAt(back, broke, safeTick, sal);
