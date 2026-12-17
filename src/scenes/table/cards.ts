@@ -3,6 +3,7 @@
 // here: a closed form of the tick, so it never relies on the step to stay out of the table, and it is laid
 // to rest by rule at the end. The player's five lie in a row and pick up as one fan, faces to the holder
 // (settled S7); a single card can be pinched out of the fan.
+import { config } from "../../core/config";
 import type { ClockNumbers } from "../../core/tick";
 import type { ManState, Pose, Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import type { Card, GameEvent, SeatName } from "../../game/events";
@@ -1239,24 +1240,23 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
   // The things the card's reach could come to anywhere on the way (its half diagonal about its middle and
   // the thing's about its own): each is then asked with the card's outline as it is turned at each place.
   const cands: WayThing[] = [];
-  for (const g of things) {
-    if (!g || g.kind === "card" || g.where !== "table" || g.heldBy !== null || g.data?.path) continue;
+  const footprint = (g: Thing, x: number, z: number, fall: number): void => {
     const kind = kindOf(g.kind);
     // A bill, a card of words: a card lies on those, it does not go over them.
-    if (kind.flat && kind.size[1] < 0.002) continue;
+    if (kind.flat && kind.size[1] < 0.002) return;
     const round = kind.shape === "disc" && g.data?.tip !== true;
     const out = round ? kind.size[0] / 2 : hyp2(kind.size[0], kind.size[2]) / 2;
     const wide = out + CARD_OUT_M + m;
-    const along = (g.p[0] - row.p[0]) * ux + (g.p[2] - row.p[2]) * uz;
-    const off = Math.abs((g.p[0] - row.p[0]) * uz - (g.p[2] - row.p[2]) * ux);
-    if (!(off < wide) || along < -wide || along > across + wide) continue;
+    const along = (x - row.p[0]) * ux + (z - row.p[2]) * uz;
+    const off = Math.abs((x - row.p[0]) * uz - (z - row.p[2]) * ux);
+    if (!(off < wide) || along < -wide || along > across + wide) return;
     const span = Math.sqrt(wide * wide - off * off);
     const a0 = Math.max(0, along - span);
     const b0 = Math.min(across, along + span);
-    if (!(b0 > a0)) continue;
-    const top = g.p[1] + halfOf(g) + FAN_OVER.clearM;
+    if (!(b0 > a0)) return;
+    const top = g.p[1] + halfOf(g) + FAN_OVER.clearM - fall;
     // With the most a card can hang under its middle: how much it does there is asked place by place below.
-    if (!(top + CARD_OUT_M > Math.min(lineAt(a0), lineAt(b0)))) continue;
+    if (!(top + CARD_OUT_M > Math.min(lineAt(a0), lineAt(b0)))) return;
     // A box that stands: its long side's line on the felt. A round thing, and a thing that has gone over
     // (asked as round, by its reach): none.
     let ax = 0;
@@ -1268,7 +1268,18 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
       ax = len > 1e-6 ? ax / len : 0;
       az = len > 1e-6 ? az / len : 0;
     }
-    cands.push({ x: g.p[0], z: g.p[2], a0, b0, top, r: out, ax, az, h1: kind.size[0] / 2, h2: kind.size[2] / 2 });
+    cands.push({ x, z, a0, b0, top, r: out, ax, az, h1: kind.size[0] / 2, h2: kind.size[2] / 2 });
+  };
+  for (const g of things) {
+    if (!g || g.kind === "card" || g.where !== "table" || g.heldBy !== null || g.data?.path) continue;
+    footprint(g, g.p[0], g.p[2], 0);
+    // A tipped glass can slide clear of the row in a single tick. Keep a lower shoulder
+    // over the near end of that sweep so the card comes down over two steps, not one.
+    // Use only this tick's velocity: the touch target and a seek draw the same arc.
+    if (g.data?.tip === true && !g.asleep && g.v && (g.v[0] || g.v[2])) {
+      const hz = config.clock.tickHz;
+      footprint(g, g.p[0] - g.v[0] / hz, g.p[2] - g.v[2] / hz, FAN_OVER.stepM / 2);
+    }
   }
   if (cands.length === 0) return null;
   // The card's outline on the floor and how far it hangs under its middle, turned as it is at each of
