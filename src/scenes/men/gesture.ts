@@ -142,8 +142,12 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
   // A cut is not an invitation to play the rest of the line later.
   if (!g.event && g.id !== "H1.05" && tick < g.until && (s.lineId !== g.id || s.lineSince !== g.cue)) g.done = true;
   if (!g.done) {
+    // Vince can finish reacting to a flash as he takes the camera. The
+    // catch blends from the live hand pose; deleting that pose on its
+    // second step snaps the wrist back to rest. Don't start a new one.
+    const counterFree = !s.counter || (s.counter.man === "Vince" && g.since != null);
     const free = gestureFree(s, tick) && !world.things.peanutActs?.some(a => a.man === man) &&
-      (!g.event || (!s.counter && !s.catchMotion && !s.dip && !s.homing &&
+      (!g.event || (counterFree && !s.catchMotion && !s.dip && !s.homing &&
         !(man === "Donnie" && (world.shop.coinReach || coinStepAt(world.shop, tick, k))) &&
         !world.shop.dartHeld?.some(d => d.man === man))) &&
       (g.id !== "E5.04" || (man === "Sal" && !s.carried?.length && !!coverOf(world.things)));

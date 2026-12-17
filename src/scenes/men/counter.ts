@@ -46,8 +46,11 @@ const contactShare = (since: number, impact: number, tick: number, k: number) =>
   // acceleration over the first three poses; still land on the sound.
   if (step > 0 && step < out) {
     const u = step / out;
-    return u < 0.1875 ? u * u / (0.375 * 0.875)
+    const travel = u < 0.1875 ? u * u / (0.375 * 0.875)
       : u < 0.9375 ? (u - 0.09375) / 0.875 : 1 - (1 - u) ** 2 / (0.125 * 0.875);
+    // Leaning back adds to the first part of the reach. Move a little
+    // of that travel to the far half, keeping both endpoints and clocks.
+    return travel - 0.05 * travel * (1 - travel);
   }
   return step <= 0 ? 0 : stroke((out + recovery - step) / recovery);
 };

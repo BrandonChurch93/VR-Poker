@@ -31,8 +31,21 @@ describe("the answer between the incident and the words of the last step", () =>
           let word = -1, finished = -1, back = -1, first = -1, held = 0;
           const id = man === "Vince" ? "H2.05" : "H2.07";
           const camera = "use.camera.shot.vince";
-          for (let frame = 0; frame < 340; frame++) {
-            engine.step(4);
+          let lastWarning = -1, firstFree = -1;
+          // Vince's actual flash and its line can now follow the first deal.
+          for (let frame = 0; frame < (man === "Vince" ? 490 : 340); frame++) {
+            for (let t = 0; t < 4; t++) {
+              const shopTick = w.tick;
+              engine.step(1);
+              if (man !== "Donnie" || firstFree >= 0) continue;
+              // Observe the step-two warning independently of the return.
+              // The men pose before the shop runs, on the same engine tick.
+              const g = w.men.Donnie.gesture;
+              if (g?.id === "H2.06" && g.since != null && !g.done) {
+                lastWarning = shopTick;
+                expect(w.shop.returns?.length ?? 0).toBe(0);
+              } else if (lastWarning >= 0) firstFree = shopTick;
+            }
             const s = w.men[man], r = s.counter;
             for (const l of w.talk.speaking) {
               if (l.lineId === id) word = l.startTick;
@@ -92,7 +105,11 @@ describe("the answer between the incident and the words of the last step", () =>
             expect(finished).toBeGreaterThan(cause.dispatchedTick);
             expect(started).toBe(finished);
             expect(held).toBeGreaterThanOrEqual(17);
-          } else expect(started).toBe(cause.dispatchedTick + 1);
+          } else {
+            expect(lastWarning).toBeGreaterThan(cause.dispatchedTick);
+            expect(firstFree).toBe(lastWarning + 1);
+            expect(started).toBe(firstFree);
+          }
           expect(seen).toBeGreaterThan(24);
           expect(back).toBeGreaterThan(impact);
           expect.soft(worst, man + " at " + at).toBeLessThanOrEqual(BAR_MM);
