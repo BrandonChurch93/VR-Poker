@@ -21,14 +21,20 @@
 //      hand with the real press): a key with the player's money in a hand is not read at all; a roll break with
 //      no payment; a refusal; a payment of another count than the key asked; a push with no key press; a second
 //      move beside it; an offer of his lying past the line untold; a stack of an offer still unsettled.
-//      And the same world with nothing in the way does go (the control: red before).
+//      And the same world with nothing in the way does go (the control: red before). MEASURED with the mend
+//      in place: taking out, one at a time, its need of the press, of the one move, of nothing lying past the
+//      line, of the same count, each makes this test fail.
+//   4. A SHORT OFFER AND THEN THE KEY FOR THE REST (a made step: his own top stack laid past the line at a bet of
+//      2; then the real reader, game and table): the game refuses the 1 (too_few), the key B pushes the other 1,
+//      the game takes 2. That went the old road on the game's tick before the mend and does after: MEASURED on
+//      both, shown early 1 as of the next tick, the table's count the game's on every tick from the laying on.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import { stillInputs, type Inputs, type World } from "../src/core/world";
 import type { GameEvent } from "../src/game/events";
-import { pokerKeys } from "../src/hands/shortcuts";
+import { pokerKeys, readShortcut } from "../src/hands/shortcuts";
 import { showsSystem } from "../src/scenes/table";
 import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { pastTheLine } from "../src/scenes/table/queries";
@@ -139,6 +145,61 @@ describe("an accepted keyboard payment (B9543)", () => {
     expect(w.game.pending?.what).toBe("ante");
   }, 120_000);
 
+  it("a short offer of his own stack and then the key for the rest: the old road, as it was, and the count is the game's on every tick", () => {
+    const { engine, w, press, counts, toPrompt } = seated();
+    const off: string[] = [];
+    const step = (ticks = 1) => {
+      for (let i = 0; i < ticks; i++) {
+        engine.step(1);
+        const c = counts();
+        if (c.table[0] !== c.game[0] || c.table[1] !== c.game[1]) off.push(`t${w.tick} table You ${c.table[0]} pot ${c.table[1]}, game ${c.game[0]} and ${c.game[1]}`);
+      }
+    };
+    const until = (what: string) => {
+      for (let i = 0; i < 12000 && !(w.game.pending?.actor === "You" && w.game.pending.what === what); i++) step();
+      expect(w.game.pending?.what).toBe(what);
+    };
+    toPrompt("ante");
+    expect(press("a")).toBeTruthy();
+    step(2);
+    until("turn");
+    expect(press("b")).toBeTruthy();
+    step(2);
+    until("turn");
+    // THE MADE STEP: the highest stack that lies in his pile is laid past his line, clear of the pot's heap; the
+    // hands' reader, the game and the table take it from there by themselves.
+    const cost = readShortcut(w, pokerKeys().press(w, "b") ?? "", config.game.anteStacks);
+    const laid = moneyOf(w.things, "You").filter((t) => t.kind === "stack" && t.where === "table" && t.data.path !== true).sort((a, b) => b.p[1] - a.p[1])[0]!;
+    const low = Math.min(...moneyOf(w.things, "You").filter((t) => t.kind === "stack").map((t) => t.p[1]));
+    laid.p = [-0.13, low, 0.08];
+    laid.v = [0, 0, 0];
+    laid.asleep = false;
+    expect(pastTheLine(w.things, "You").money).toEqual([laid.id]);
+    off.length = 0; // (the two keyed payments before this are the first test's)
+    let told = -1;
+    for (let i = 0; i < 600 && told < 0; i++) {
+      step();
+      if (w.hands.moves.some((m) => m.do === "push_stacks")) told = w.tick;
+    }
+    const refusal = w.game.happenings.filter((e) => e.kind === "move_refused").map((e) => (e as { reason: string }).reason);
+    console.log(`B9543 mixed: the key B would push ${JSON.stringify(cost)}; ${laid.id} laid past the line, told on tick ${told} as ${JSON.stringify(w.hands.moves)}, the game: ${JSON.stringify(w.game.happenings.map((e) => e.kind))} ${refusal.join()}; past the line by the game ${w.game.view!.player.stacksPastTheLine}`);
+    step(20);
+    expect(w.game.pending?.what).toBe("turn");
+    expect(press("b")).toBeTruthy();
+    step();
+    const pay = w.game.happenings.find(paidByYou) as { stacks: number } | undefined;
+    const keyed = w.tick;
+    const shown = [w.things.shownEarly?.n, w.things.shownEarly?.tick];
+    console.log(`B9543 mixed: the key on tick ${w.tick}: moves ${JSON.stringify(w.hands.moves)}, the game ${JSON.stringify(w.game.happenings.map((e) => e.kind))} of ${pay?.stacks}, shown early ${w.things.shownEarly?.n} as of ${w.things.shownEarly?.tick}; ${laid.id} now ${laid.data.spot}; table ${JSON.stringify(counts().table)} game ${JSON.stringify(counts().game)}`);
+    step(120);
+    console.log(`B9543 mixed: ticks off ${off.length}${off.length ? ":\n" + off.join("\n") : ""}`);
+    expect(refusal).toEqual(["too_few"]);
+    expect(pay?.stacks).toBe(2);
+    expect(laid.data.spot).toBe("pot");
+    expect(shown).toEqual([1, keyed]);
+    expect(off).toEqual([]);
+  }, 120_000);
+
   it("what is not an accepted key payment on its own is not shown on the game's tick; the same world with nothing in the way is", () => {
     const { engine, w, counts, toPrompt } = seated();
     toPrompt("ante");
@@ -167,6 +228,7 @@ describe("an accepted keyboard payment (B9543)", () => {
       showsSystem.step(w, inputs(presses), tick, engine.ctx);
       const n = w.things.shownEarly?.n ?? 0;
       undo?.();
+      if (name !== "the control") expect(n, name).toBe(0);
       return [name, n];
     };
     const offer = moneyOf(w.things, "You").filter((t) => t.kind === "stack").sort((a, b) => b.p[1] - a.p[1])[0]!;
