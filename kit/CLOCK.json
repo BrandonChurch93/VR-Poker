@@ -10,454 +10,9 @@
     "buildTeamDone": false,
     "check": "not reached"
   },
-  "lastTickAt": "2026-12-16T06:00:59.123Z",
-  "lastStatusAt": "2026-12-16T06:00:59.123Z",
+  "lastTickAt": "2026-12-17T09:58:23.400Z",
+  "lastStatusAt": "2026-12-17T09:58:23.400Z",
   "log": [
-    {
-      "at": "2026-12-06T05:08:40.932Z",
-      "mt": "Dec 5, 2026, 10:08 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T05:30:42.627Z",
-      "mt": "Dec 5, 2026, 10:30 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T05:58:46.247Z",
-      "mt": "Dec 5, 2026, 10:58 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T06:21:48.279Z",
-      "mt": "Dec 5, 2026, 11:21 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T06:54:41.120Z",
-      "mt": "Dec 5, 2026, 11:54 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T07:33:00.777Z",
-      "mt": "Dec 6, 2026, 12:33 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T08:03:48.475Z",
-      "mt": "Dec 6, 2026, 1:03 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T08:25:46.045Z",
-      "mt": "Dec 6, 2026, 1:25 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T08:54:53.545Z",
-      "mt": "Dec 6, 2026, 1:54 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T09:42:18.702Z",
-      "mt": "Dec 6, 2026, 2:42 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T10:39:03.463Z",
-      "mt": "Dec 6, 2026, 3:39 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T11:01:14.475Z",
-      "mt": "Dec 6, 2026, 4:01 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T11:28:22.667Z",
-      "mt": "Dec 6, 2026, 4:28 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T11:45:58.616Z",
-      "mt": "Dec 6, 2026, 4:45 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T13:23:34.121Z",
-      "mt": "Dec 6, 2026, 6:23 AM MT",
-      "what": "tick after 72 minutes with no tick: counted as a restart, no time added"
-    },
-    {
-      "at": "2026-12-06T14:23:10.332Z",
-      "mt": "Dec 6, 2026, 7:23 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T14:45:54.993Z",
-      "mt": "Dec 6, 2026, 7:45 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T15:08:06.173Z",
-      "mt": "Dec 6, 2026, 8:08 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T15:36:11.590Z",
-      "mt": "Dec 6, 2026, 8:36 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T16:05:23.553Z",
-      "mt": "Dec 6, 2026, 9:05 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T16:30:07.234Z",
-      "mt": "Dec 6, 2026, 9:30 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T16:52:53.361Z",
-      "mt": "Dec 6, 2026, 9:52 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T17:14:28.461Z",
-      "mt": "Dec 6, 2026, 10:14 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T17:38:58.817Z",
-      "mt": "Dec 6, 2026, 10:38 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T17:56:52.818Z",
-      "mt": "Dec 6, 2026, 10:56 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T18:23:21.462Z",
-      "mt": "Dec 6, 2026, 11:23 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T18:50:48.815Z",
-      "mt": "Dec 6, 2026, 11:50 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T19:13:42.169Z",
-      "mt": "Dec 6, 2026, 12:13 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T19:47:31.279Z",
-      "mt": "Dec 6, 2026, 12:47 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T20:07:52.157Z",
-      "mt": "Dec 6, 2026, 1:07 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T20:21:10.486Z",
-      "mt": "Dec 6, 2026, 1:21 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T20:39:20.381Z",
-      "mt": "Dec 6, 2026, 1:39 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T21:04:38.217Z",
-      "mt": "Dec 6, 2026, 2:04 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T21:26:50.806Z",
-      "mt": "Dec 6, 2026, 2:26 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T21:51:57.944Z",
-      "mt": "Dec 6, 2026, 2:51 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T22:18:02.895Z",
-      "mt": "Dec 6, 2026, 3:18 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T22:45:46.394Z",
-      "mt": "Dec 6, 2026, 3:45 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T23:12:38.249Z",
-      "mt": "Dec 6, 2026, 4:12 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T23:29:48.238Z",
-      "mt": "Dec 6, 2026, 4:29 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T23:45:09.315Z",
-      "mt": "Dec 6, 2026, 4:45 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-06T23:57:30.659Z",
-      "mt": "Dec 6, 2026, 4:57 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T00:12:35.152Z",
-      "mt": "Dec 6, 2026, 5:12 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T00:28:41.032Z",
-      "mt": "Dec 6, 2026, 5:28 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T00:46:04.429Z",
-      "mt": "Dec 6, 2026, 5:46 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T01:06:17.049Z",
-      "mt": "Dec 6, 2026, 6:06 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T01:30:35.413Z",
-      "mt": "Dec 6, 2026, 6:30 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T01:49:38.555Z",
-      "mt": "Dec 6, 2026, 6:49 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T02:12:39.737Z",
-      "mt": "Dec 6, 2026, 7:12 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T02:29:31.153Z",
-      "mt": "Dec 6, 2026, 7:29 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T02:51:25.270Z",
-      "mt": "Dec 6, 2026, 7:51 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T03:17:59.966Z",
-      "mt": "Dec 6, 2026, 8:17 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T03:45:09.188Z",
-      "mt": "Dec 6, 2026, 8:45 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T04:06:00.716Z",
-      "mt": "Dec 6, 2026, 9:06 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T04:30:35.030Z",
-      "mt": "Dec 6, 2026, 9:30 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T04:48:53.439Z",
-      "mt": "Dec 6, 2026, 9:48 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T05:07:04.752Z",
-      "mt": "Dec 6, 2026, 10:07 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T05:24:59.688Z",
-      "mt": "Dec 6, 2026, 10:24 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T05:44:06.728Z",
-      "mt": "Dec 6, 2026, 10:44 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T06:10:08.418Z",
-      "mt": "Dec 6, 2026, 11:10 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T06:30:26.144Z",
-      "mt": "Dec 6, 2026, 11:30 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T06:48:32.042Z",
-      "mt": "Dec 6, 2026, 11:48 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T07:08:10.469Z",
-      "mt": "Dec 7, 2026, 12:08 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T07:29:54.966Z",
-      "mt": "Dec 7, 2026, 12:29 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T07:51:13.115Z",
-      "mt": "Dec 7, 2026, 12:51 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T08:13:17.398Z",
-      "mt": "Dec 7, 2026, 1:13 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T08:32:30.682Z",
-      "mt": "Dec 7, 2026, 1:32 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T08:52:45.874Z",
-      "mt": "Dec 7, 2026, 1:52 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T09:16:23.768Z",
-      "mt": "Dec 7, 2026, 2:16 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T09:43:26.473Z",
-      "mt": "Dec 7, 2026, 2:43 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T09:59:39.950Z",
-      "mt": "Dec 7, 2026, 2:59 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T10:20:37.814Z",
-      "mt": "Dec 7, 2026, 3:20 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T10:38:48.424Z",
-      "mt": "Dec 7, 2026, 3:38 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T10:57:09.987Z",
-      "mt": "Dec 7, 2026, 3:57 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T11:23:26.818Z",
-      "mt": "Dec 7, 2026, 4:23 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T11:42:44.732Z",
-      "mt": "Dec 7, 2026, 4:42 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T11:54:57.534Z",
-      "mt": "Dec 7, 2026, 4:54 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T12:11:33.691Z",
-      "mt": "Dec 7, 2026, 5:11 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T12:27:56.291Z",
-      "mt": "Dec 7, 2026, 5:27 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T12:46:50.177Z",
-      "mt": "Dec 7, 2026, 5:46 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T13:05:39.597Z",
-      "mt": "Dec 7, 2026, 6:05 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T13:30:21.949Z",
-      "mt": "Dec 7, 2026, 6:30 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T13:51:23.223Z",
-      "mt": "Dec 7, 2026, 6:51 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T14:09:51.266Z",
-      "mt": "Dec 7, 2026, 7:09 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T14:32:45.891Z",
-      "mt": "Dec 7, 2026, 7:32 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T14:57:09.339Z",
-      "mt": "Dec 7, 2026, 7:57 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T15:20:36.916Z",
-      "mt": "Dec 7, 2026, 8:20 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T15:37:40.185Z",
-      "mt": "Dec 7, 2026, 8:37 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T15:52:39.582Z",
-      "mt": "Dec 7, 2026, 8:52 AM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-07T16:16:24.640Z",
-      "mt": "Dec 7, 2026, 9:16 AM MT",
-      "what": "status delivered"
-    },
     {
       "at": "2026-12-07T16:47:28.404Z",
       "mt": "Dec 7, 2026, 9:47 AM MT",
@@ -2012,6 +1567,451 @@
       "at": "2026-12-16T06:00:59.123Z",
       "mt": "Dec 15, 2026, 11:00 PM MT",
       "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T06:27:37.647Z",
+      "mt": "Dec 15, 2026, 11:27 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T06:50:44.258Z",
+      "mt": "Dec 15, 2026, 11:50 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T07:16:10.700Z",
+      "mt": "Dec 16, 2026, 12:16 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T07:43:37.810Z",
+      "mt": "Dec 16, 2026, 12:43 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T08:09:53.210Z",
+      "mt": "Dec 16, 2026, 1:09 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T08:14:51.510Z",
+      "mt": "Dec 16, 2026, 1:14 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T08:34:18.614Z",
+      "mt": "Dec 16, 2026, 1:34 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T08:55:42.777Z",
+      "mt": "Dec 16, 2026, 1:55 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T09:08:27.155Z",
+      "mt": "Dec 16, 2026, 2:08 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T09:25:21.649Z",
+      "mt": "Dec 16, 2026, 2:25 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T09:38:51.556Z",
+      "mt": "Dec 16, 2026, 2:38 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T09:54:08.490Z",
+      "mt": "Dec 16, 2026, 2:54 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T10:20:53.393Z",
+      "mt": "Dec 16, 2026, 3:20 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T10:31:52.994Z",
+      "mt": "Dec 16, 2026, 3:31 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T10:49:08.993Z",
+      "mt": "Dec 16, 2026, 3:49 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T11:16:03.017Z",
+      "mt": "Dec 16, 2026, 4:16 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T11:41:03.425Z",
+      "mt": "Dec 16, 2026, 4:41 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T12:06:10.279Z",
+      "mt": "Dec 16, 2026, 5:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T13:00:35.930Z",
+      "mt": "Dec 16, 2026, 6:00 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T14:06:11.170Z",
+      "mt": "Dec 16, 2026, 7:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T14:28:59.111Z",
+      "mt": "Dec 16, 2026, 7:28 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T14:54:33.252Z",
+      "mt": "Dec 16, 2026, 7:54 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T15:18:27.635Z",
+      "mt": "Dec 16, 2026, 8:18 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T15:41:09.884Z",
+      "mt": "Dec 16, 2026, 8:41 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T16:06:32.049Z",
+      "mt": "Dec 16, 2026, 9:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T16:35:05.465Z",
+      "mt": "Dec 16, 2026, 9:35 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T16:47:52.809Z",
+      "mt": "Dec 16, 2026, 9:47 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T17:15:19.981Z",
+      "mt": "Dec 16, 2026, 10:15 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T17:42:24.795Z",
+      "mt": "Dec 16, 2026, 10:42 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T18:06:47.984Z",
+      "mt": "Dec 16, 2026, 11:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T18:30:38.143Z",
+      "mt": "Dec 16, 2026, 11:30 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T18:56:15.422Z",
+      "mt": "Dec 16, 2026, 11:56 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T19:20:19.787Z",
+      "mt": "Dec 16, 2026, 12:20 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T19:47:52.427Z",
+      "mt": "Dec 16, 2026, 12:47 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T20:15:31.001Z",
+      "mt": "Dec 16, 2026, 1:15 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T20:43:01.006Z",
+      "mt": "Dec 16, 2026, 1:43 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T21:10:20.570Z",
+      "mt": "Dec 16, 2026, 2:10 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T21:36:07.728Z",
+      "mt": "Dec 16, 2026, 2:36 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T22:04:29.586Z",
+      "mt": "Dec 16, 2026, 3:04 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T22:30:49.762Z",
+      "mt": "Dec 16, 2026, 3:30 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T22:59:38.185Z",
+      "mt": "Dec 16, 2026, 3:59 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T23:03:59.993Z",
+      "mt": "Dec 16, 2026, 4:03 PM MT",
+      "what": "poll (status flag entered by mistake, no delivery)"
+    },
+    {
+      "at": "2026-12-16T23:15:21.212Z",
+      "mt": "Dec 16, 2026, 4:15 PM MT",
+      "what": "poll (status flag entered by mistake, no delivery)"
+    },
+    {
+      "at": "2026-12-16T23:26:38.807Z",
+      "mt": "Dec 16, 2026, 4:26 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-16T23:50:09.767Z",
+      "mt": "Dec 16, 2026, 4:50 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T00:15:20.051Z",
+      "mt": "Dec 16, 2026, 5:15 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T00:34:57.250Z",
+      "mt": "Dec 16, 2026, 5:34 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T01:00:16.222Z",
+      "mt": "Dec 16, 2026, 6:00 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T01:14:21.909Z",
+      "mt": "Dec 16, 2026, 6:14 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T01:39:17.375Z",
+      "mt": "Dec 16, 2026, 6:39 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T01:59:15.306Z",
+      "mt": "Dec 16, 2026, 6:59 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T02:24:59.551Z",
+      "mt": "Dec 16, 2026, 7:24 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T02:46:05.384Z",
+      "mt": "Dec 16, 2026, 7:46 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T03:04:59.935Z",
+      "mt": "Dec 16, 2026, 8:04 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T03:29:34.834Z",
+      "mt": "Dec 16, 2026, 8:29 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T03:49:34.086Z",
+      "mt": "Dec 16, 2026, 8:49 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T04:06:33.578Z",
+      "mt": "Dec 16, 2026, 9:06 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T04:16:37.629Z",
+      "mt": "Dec 16, 2026, 9:16 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T04:27:06.397Z",
+      "mt": "Dec 16, 2026, 9:27 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T04:38:30.585Z",
+      "mt": "Dec 16, 2026, 9:38 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T04:51:56.119Z",
+      "mt": "Dec 16, 2026, 9:51 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T05:02:02.123Z",
+      "mt": "Dec 16, 2026, 10:02 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T05:18:28.105Z",
+      "mt": "Dec 16, 2026, 10:18 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T05:30:47.457Z",
+      "mt": "Dec 16, 2026, 10:30 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T05:41:49.389Z",
+      "mt": "Dec 16, 2026, 10:41 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T05:51:59.872Z",
+      "mt": "Dec 16, 2026, 10:51 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T06:02:05.920Z",
+      "mt": "Dec 16, 2026, 11:02 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T06:12:19.188Z",
+      "mt": "Dec 16, 2026, 11:12 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T06:22:22.513Z",
+      "mt": "Dec 16, 2026, 11:22 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T06:32:27.415Z",
+      "mt": "Dec 16, 2026, 11:32 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T06:44:04.899Z",
+      "mt": "Dec 16, 2026, 11:44 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T06:54:43.906Z",
+      "mt": "Dec 16, 2026, 11:54 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T07:05:09.915Z",
+      "mt": "Dec 17, 2026, 12:05 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T07:17:39.271Z",
+      "mt": "Dec 17, 2026, 12:17 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T07:27:41.227Z",
+      "mt": "Dec 17, 2026, 12:27 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T07:38:00.655Z",
+      "mt": "Dec 17, 2026, 12:38 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T07:48:55.091Z",
+      "mt": "Dec 17, 2026, 12:48 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T07:59:14.437Z",
+      "mt": "Dec 17, 2026, 12:59 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T08:09:26.956Z",
+      "mt": "Dec 17, 2026, 1:09 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T08:22:29.716Z",
+      "mt": "Dec 17, 2026, 1:22 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T08:32:36.991Z",
+      "mt": "Dec 17, 2026, 1:32 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T08:42:53.285Z",
+      "mt": "Dec 17, 2026, 1:42 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T08:53:05.989Z",
+      "mt": "Dec 17, 2026, 1:53 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T09:03:11.658Z",
+      "mt": "Dec 17, 2026, 2:03 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T09:14:47.435Z",
+      "mt": "Dec 17, 2026, 2:14 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T09:25:00.567Z",
+      "mt": "Dec 17, 2026, 2:25 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T09:35:35.850Z",
+      "mt": "Dec 17, 2026, 2:35 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T09:47:05.963Z",
+      "mt": "Dec 17, 2026, 2:47 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-17T09:58:23.400Z",
+      "mt": "Dec 17, 2026, 2:58 AM MT",
+      "what": "status delivered"
     }
   ],
   "build": {
@@ -2025,11 +2025,11 @@
     "phaseHours": {
       "0": 3.82089861111111,
       "2": 3.082846388888889,
-      "3": 226.52201222222232,
-      "4": 226.52201222222232,
-      "5": 226.52201222222232,
-      "6": 1.7752152777777777,
-      "7": 1.7752152777777777
+      "3": 254.47875583333368,
+      "4": 254.47875583333368,
+      "5": 254.47875583333368,
+      "6": 29.731958888888883,
+      "7": 29.731958888888883
     },
     "taskStartedAt": "2026-12-16T04:14:28.348Z",
     "tasks": 2
