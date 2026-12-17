@@ -44,20 +44,44 @@ describe("Sal's puppet step: a serve is not begun again by a thing done to him, 
 
   it("a thing done to him while he serves starts nothing: his action stays \"serve\" with the actionSince it had, and the night after the serve has his answer to the same thing", async () => {
     await readTheList();
-    const run = (thingAt: number): { rows: string[]; servedFrom: number; servedTo: number } => {
+    type Money = { tick: number; what: string; you: number; others: number; owed: string };
+    const run = (thingAt: number): { rows: string[]; servedFrom: number; servedTo: number; money: Money[] } => {
       // The shop's own gag of a buy (its preset and seed); the thing is said by the script on its tick.
       const night = startNight({ preset: presetOfGag("buy.clippers"), script: [{ tick: thingAt, moves: [{ do: "thing", name: "hands.head.sal", man: "Sal" }] }] } as never);
       const world = night.engine.world as World;
       const rows: string[] = [];
       let servedFrom = -1, servedTo = -1;
+      // THE MONEY AT EACH EVENT (the lead's B10211, Dec 17, 2026): the tick it is read on, the player's piles on the
+      // felt, the three men's, and the table's rows of what is owed, as they are after that very step.
+      const money: Money[] = [];
+      const piles = (who: readonly string[]): number => world.things.list.filter((t) => t && t.kind === "stack" && who.includes(String(t.owner)) && t.where !== "away").length;
+      const note = (what: string): void => { money.push({ tick: world.tick, what, you: piles(["You"]), others: piles(["Sal", "Vince", "Donnie"]), owed: JSON.stringify((world.things.owed ?? []).map((r) => [r.hand, r.kind, r.stacks])) }); };
+      note("start");
+      let was = "";
+      let takenAt = -1;
+      let owedWas = "[]";
+      let youWas = piles(["You"]);
       for (let n = 0; n < 1000; n += 1) {
         night.engine.step(1);
         const s = world.men.Sal;
+        for (const e of world.game.happenings) {
+          if (e.kind === "money_spent") note(`spent ${e.what} ${e.stacks} to ${e.to}`);
+          if (e.kind === "ante_called") note("ante called");
+        }
+        const owed = JSON.stringify((world.things.owed ?? []).map((r) => [r.hand, r.kind, r.stacks]));
+        if (owed !== owedWas) note(owed === "[]" ? "owed no more" : "owed");
+        owedWas = owed;
+        const o = world.things.owedTaken;
+        if (o && o.tick !== takenAt) { takenAt = o.tick; note(`taken ${o.kind} ${o.things.length} of the touch on ${o.tick}, left ${o.left}`); }
+        if (piles(["You"]) !== youWas) note("the player's piles");
+        youWas = piles(["You"]);
+        if (`${s.action}@${s.actionSince}` !== was && (s.action === "take the money" || s.action === "serve" || was.startsWith("take the money@") || was.startsWith("serve@"))) note(`Sal ${s.action}`);
+        was = `${s.action}@${s.actionSince}`;
         // The last serve of the take (an action of the game may cut a serve, and he begins it again after it).
         if (s.action === "serve") { if (servedFrom !== s.actionSince) servedFrom = s.actionSince; servedTo = world.tick; }
         rows.push(`${s.action}@${s.actionSince}`);
       }
-      return { rows, servedFrom, servedTo };
+      return { rows, servedFrom, servedTo, money };
     };
     // The same night with the thing said after the take's 1,000 ticks: nothing is done to him.
     const quiet = run(100000);
@@ -68,11 +92,49 @@ describe("Sal's puppet step: a serve is not begun again by a thing done to him, 
     // His action and its first tick, tick by tick, are the quiet night's through the serve: it is not begun again.
     expect(touched.rows.slice(0, quiet.servedTo)).toEqual(quiet.rows.slice(0, quiet.servedTo));
     expect(touched.rows.some((x) => x.startsWith("answer@")), "no answer begun by the thing in the serve").toBe(false);
-    // After the serve he takes the price with his own hand (B8272), and a thing done to him in that take starts
-    // nothing either: he is standing over the felt with the stack.
+    // He takes the price with his own hand (B8272), and a thing done to him in that take starts nothing either: he
+    // is standing over the felt with the stack.
+    // THE ORDER (B10211; MEASURED Q0 and Q5, the gag's own night: the game's money_spent read on tick 32, his take
+    // ticks 36 to 336, the hand's ante called on 507, his serve from 572): THE PRICE IS TAKEN FIRST. The row said
+    // "after the serve" and was red at this line on the joined game; what is held now is the order as it is, event
+    // by event, with all the money read on the tick of each.
     const takeFrom = quiet.rows.findIndex((x) => x.startsWith("take the money@"));
     const takeTo = quiet.rows.length - [...quiet.rows].reverse().findIndex((x) => x.startsWith("take the money@"));
-    expect(takeFrom, "he takes the price after the serve").toBeGreaterThanOrEqual(quiet.servedTo);
+    const serveFrom = quiet.rows.findIndex((x) => x.startsWith("serve@"));
+    const at = (what: string): Money[] => quiet.money.filter((m) => m.what.startsWith(what));
+    const start = quiet.money[0]!;
+    const spent = at("spent");
+    // One word of the game for the price: three stacks to the house, and on its tick nothing has moved on the felt.
+    expect(spent.map((m) => [m.what, m.you, m.others, m.owed])).toEqual([["spent clippers 3 to house", start.you, start.others, "[]"]]);
+    // The table's row of it, the tick after: his hand is owed the three; still nothing has moved.
+    expect(at("owed").filter((m) => m.what === "owed").map((m) => [m.tick, m.you, m.others, m.owed])).toEqual([[spent[0]!.tick + 1, start.you, start.others, JSON.stringify([["Sal", "purchase", 3]])]]);
+    // He begins the take after the word, and no serve before it is over.
+    expect(takeFrom + 1, "his take begins after the game's word").toBeGreaterThan(spent[0]!.tick);
+    expect(serveFrom, "he serves after he has taken the price").toBeGreaterThanOrEqual(takeTo);
+    expect(quiet.servedTo).toBeGreaterThan(takeTo);
+    // His touch is inside the take: one take of the table's, the three stacks at once, nothing left owed; on the
+    // tick it is read the piles on the felt are still the start's (the three ride his hand).
+    const taken = at("taken");
+    expect(taken.map((m) => [m.what.replace(/ on \d+,/, ","), m.you, m.others, m.owed])).toEqual([["taken purchase 3 of the touch, left 0", start.you, start.others, "[]"]]);
+    expect(taken[0]!.tick).toBeGreaterThan(takeFrom + 1);
+    expect(taken[0]!.tick).toBeLessThanOrEqual(takeTo);
+    expect(at("owed no more").map((m) => m.tick)).toEqual([taken[0]!.tick]);
+    // The player's piles on the felt go down by the three, one at a time, after the touch and before the take is
+    // over; the men's piles do not move in it. On the tick the take is over: three fewer, nothing owed.
+    const down = at("the player's piles");
+    expect(down.slice(0, 3).map((m) => [m.you, m.others])).toEqual([1, 2, 3].map((n) => [start.you - n, start.others]));
+    expect(down[0]!.tick).toBeGreaterThan(taken[0]!.tick);
+    expect(down[2]!.tick).toBeLessThanOrEqual(takeTo);
+    const over = quiet.money.find((m) => m.what.startsWith("Sal ") && m.tick === takeTo + 1)!;
+    expect([over.you, over.others, over.owed]).toEqual([start.you - 3, start.others, "[]"]);
+    // All of it before the hand's ante is called, and the player's piles are those three fewer from then to the
+    // end of the 1,000 ticks (he pays no ante in this night): the price is paid once.
+    const ante = at("ante called");
+    expect(ante.length).toBeGreaterThanOrEqual(1);
+    expect(ante[0]!.tick, "the ante is called after his take is over").toBeGreaterThan(takeTo);
+    expect([ante[0]!.you, ante[0]!.others, ante[0]!.owed]).toEqual([start.you - 3, start.others, "[]"]);
+    expect(down.length).toBe(3);
+    expect(spent.length + taken.length).toBe(2);
     // One take (no body is seated in this night: his state's own steps are the hand's, B8329).
     expect(takeTo - takeFrom).toBe(300);
     expect(takeTo).toBeLessThan(quiet.rows.length - 60);
@@ -81,7 +143,8 @@ describe("Sal's puppet step: a serve is not begun again by a thing done to him, 
     // The same thing after the take: he answers it.
     const after = run(takeTo + 40);
     const answered = after.rows.find((x) => x.startsWith("answer@"));
-    expect(answered, "after the serve he answers").toBeDefined();
+    expect(answered, "after the take he answers").toBeDefined();
+    console.log(`MEASURED the order and the money (tick read: what; the player's piles, the men's, owed): ${quiet.money.map((m) => `${m.tick}: ${m.what}; ${m.you}, ${m.others}, ${m.owed}`).join(" | ")}`);
     console.log(`MEASURED (the gag buy.clippers, its own preset and seed): his last serve is ticks ${quiet.servedFrom} to ${quiet.servedTo}; hands.head.sal said on tick ${mid}: his action and actionSince are the quiet night's on each of the ${quiet.servedTo} ticks, no answer; said on tick ${quiet.servedTo + 40}: ${answered}`);
   });
 });
