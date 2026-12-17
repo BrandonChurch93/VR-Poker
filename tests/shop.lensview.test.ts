@@ -26,6 +26,14 @@
 //        corners all the same: wholly beyond a plane by that sphere, it is left out though its box's corners cut
 //        the plane; and no sphere and no box is left on its geometry.
 //
+//   LV7 (the lead's B9681, 9:11 PM MT, Dec 16, 2026: "Exempt only the shape(s) where the written bounds do not
+//        describe the visible geometry, avoid a general culling change"; found by the held print's 268 px: the
+//        room's smoke threads, a plain shape of an instanced geometry whose shader places its instances, read by
+//        a flat box at the room's middle and left out of the lens's draw). A PLAIN SHAPE OF AN INSTANCED GEOMETRY
+//        IS NOT READ AND IS NEVER LEFT OUT, wherever its geometry's sphere and box lie; a plain shape of a plain
+//        geometry at the same place is left out as before, and so is an instanced shape all of whose instances
+//        are outside.
+//
 // LV1, LV4 and LV5 are the picture's own page rows (tests/shop.printpicture.browser.test.ts: P1, P12, P8, P14).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -35,6 +43,8 @@ import { lensOf } from "../src/shop/printpicture";
 import { buildPrintPictures } from "../src/shop/printpicture3d";
 import { tableStandIn } from "./shop.things-helper";
 
+const OWN_PLACED = "a plain shape of an instanced geometry (its shader places its instances), its box behind the lens";
+const PLAIN_THERE = "a plain shape of a plain geometry at the same place behind the lens";
 const BALL = "a ball that holds no sphere (outside by its corners' sphere, its box cuts the near plane)";
 interface Laid { name: string; o: THREE.Object3D; want: boolean; before: boolean }
 
@@ -138,6 +148,25 @@ const lay = (s: ReturnType<typeof stand>) => {
   };
   instanced("instanced, both outside", false, [s.at(0, 0, -1), s.at(-3, 0, 1)]);
   instanced("instanced, one inside", true, [s.at(0, 0, -1), s.at(0.1, -0.1, 1)]);
+  // LV7: the same flat sheet twice at one place behind the lens, wholly outside by sphere and by box: once as an
+  // instanced geometry on a plain shape (three instances, as the room's smoke threads), once as a plain geometry.
+  {
+    const sheet = new THREE.PlaneGeometry(1, 1);
+    const many = new THREE.InstancedBufferGeometry();
+    many.index = sheet.index;
+    many.setAttribute("position", sheet.attributes.position);
+    many.setAttribute("offset", new THREE.InstancedBufferAttribute(new Float32Array(9), 3));
+    many.instanceCount = 3;
+    for (const [name, geometry, want] of [[OWN_PLACED, many, true], [PLAIN_THERE, sheet, false]] as [string, THREE.BufferGeometry, boolean][]) {
+      const mesh = new THREE.Mesh(geometry, s.material);
+      mesh.name = name;
+      mesh.frustumCulled = false;
+      mesh.position.copy(s.at(0, 0, -2));
+      mesh.quaternion.copy(s.q);
+      s.root.add(mesh);
+      s.laid.push({ name, o: mesh, want, before: true });
+    }
+  }
   // Skinned: one bone carries every corner. At rest inside and drawn outside; at rest outside and drawn inside.
   const skinned = (name: string, want: boolean, rest: THREE.Vector3, drawn: THREE.Vector3): THREE.SkinnedMesh => {
     const geometry = new THREE.BoxGeometry(0.1, 0.1, 0.1);
@@ -217,6 +246,35 @@ describe("the lens's view: what stands outside it is left out of the lens's draw
     console.log(`MEASURED: the skinned shapes left out of the lens's draw: ${leftOut.length} (${leftOut.join("; ") || "none"}); walks of a skinned shape's corners made in it: ${walks}`);
     expect(leftOut, "skinned shapes left out").toEqual([]);
     expect(walks, "walks of a skinned shape's corners").toBe(0);
+  });
+
+  it("LV7: a plain shape of an instanced geometry, whose shader places its instances, is not read and is never left out; a plain shape of a plain geometry at the same place is left out", () => {
+    const s = stand();
+    lay(s);
+    const own = s.laid.find((l) => l.name === OWN_PLACED)!.o as THREE.Mesh;
+    const plain = s.laid.find((l) => l.name === PLAIN_THERE)!.o as THREE.Mesh;
+    // The row is not on nothing: by three's own reading both shapes' boxes lie wholly behind the lens.
+    const back = new THREE.Quaternion().copy(s.q).invert();
+    const ahead = (v: THREE.Vector3): number => -v.clone().sub(s.lensAt).applyQuaternion(back).z;
+    const farthest = (m: THREE.Mesh): number => {
+      const g = m.geometry.clone();
+      g.computeBoundingBox();
+      const b = g.boundingBox!;
+      m.updateMatrixWorld(true);
+      const most = Math.max(...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => ahead(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(m.matrixWorld))));
+      g.dispose();
+      return most;
+    };
+    const far = [farthest(own), farthest(plain)];
+    const r = s.run();
+    s.dispose();
+    console.log(`MEASURED: the farthest corner of the box ahead of the lens: instanced geometry on a plain shape ${(far[0] * 1000).toFixed(1)} mm, plain geometry ${(far[1] * 1000).toFixed(1)} mm (the near plane at 50.0); in the lens's draw: the first ${r.seen[OWN_PLACED] ? "drawn" : "LEFT OUT"}, the second ${r.seen[PLAIN_THERE] ? "DRAWN" : "left out"}, instanced with both outside ${r.seen["instanced, both outside"] ? "DRAWN" : "left out"}`);
+    expect(far[0], "the instanced geometry's box lies behind the near plane").toBeLessThan(0.05);
+    expect(far[1], "the plain geometry's box lies behind the near plane").toBeLessThan(0.05);
+    expect(r.seen[OWN_PLACED], "the plain shape of an instanced geometry is drawn").toBe(true);
+    expect(r.seen[PLAIN_THERE], "the plain shape of a plain geometry is drawn").toBe(false);
+    expect(r.seen["instanced, both outside"], "an instanced shape with every instance outside is drawn").toBe(false);
+    expect(r.after[OWN_PLACED], "shown after the draw as before").toBe(true);
   });
 
   it("LV3: when the lens's draw has ended every shape is shown as it was before it and a skinned shape's own sphere is what it was; so too when the draw throws", () => {
