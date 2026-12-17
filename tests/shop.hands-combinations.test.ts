@@ -553,9 +553,9 @@ describe("6. the bought things that tests/shop.by-hands.test.ts throws at Vince 
   // Donnie and at Vince (tests/shop.by-hands.test.ts), is written "hit on" the man. As the hand opens, the shop
   // hears the boombox's stop key under its own fingertip (src/shop/boomkeys.ts) on tick 1179.
   // Whose it is, is not this file's to say: the table's (src/scenes/table/things.ts), the hands' toss
-  // (src/hands/sources/scripted.ts) or both. The bar is the one of the nineteen cells above, unchanged. The mark
-  // is struck by the lead's word when the row is met: under it.fails the row turns red the day the game meets it.
-  it.fails("NOT MET: the boombox, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once", () => {
+  // (src/hands/sources/scripted.ts) or both. The bar is the one of the nineteen cells above, unchanged. On this
+  // branch the row is a plain row and is RED (the lead's B9608: "a genuine non-inverted test on a separate branch").
+  it("RED WITNESS, NOT MET: the boombox, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once", () => {
     const got = boughtAndLetGo("boombox", "toss", (w) => eyesOf(w, "Sal"));
     console.log(`MEASURED 6, boombox at Sal (NOT MET): ${got.says}`);
     expect(got.held, got.says).toBeGreaterThan(0);
