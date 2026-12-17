@@ -454,6 +454,26 @@ const paidThrough = (world: World, from: number): number => {
   return from;
 };
 
+// THE POT AND THE KEYS ARE THE WINNER'S ON THE GAME'S OWN TICK (the lead's B9475 and B9484, Dec 16, 2026:
+// "Change the player's cash, pot and key's ownership in the same published step AND preserve the paid-out
+// stacks' visual journey/hand path, carry rules and calendar"). MEASURED before, by the mouse on 1ee901f5e2
+// (seeds 9, 268 and 299101 of night.later): after the step of `pot_pushed` the game had 27 stacks his and the
+// pot 0, the table 17 his and 10 in the pot, for that one tick of the night. The same road as a man's push:
+// shown here as of the tick after, so every stamp, way and landing is the one it was. Only when it stands at
+// the head of what is left of the list, after notices that move nothing on the table; anything else stops it.
+// `keys_won` and `keys_lost` are said by the game right after the push of the keys hand's pot: they go with it,
+// in the game's order (on this base the table shows nothing for them; the lead's B9502 gives them their cases).
+const NOTICES: ReadonlySet<GameEvent["kind"]> = new Set<GameEvent["kind"]>(["nudge_due", "line_said", "thing_done", "tell_shows", "tell_stops"]);
+const paidOutThrough = (list: readonly GameEvent[], from: number): number => {
+  let k = from;
+  for (let i = from; i < list.length; i++) {
+    const kind = list[i]!.kind;
+    if (kind === "pot_pushed" || kind === "keys_staked" || kind === "keys_won" || kind === "keys_lost") k = i + 1;
+    else if (!NOTICES.has(kind)) break;
+  }
+  return k;
+};
+
 export const showsSystem: System = {
   name: "things.shows",
   slot: "game",
@@ -463,6 +483,7 @@ export const showsSystem: System = {
     let k = 0;
     while (k < list.length && manPush(list[k]!)) k++;
     if (k < list.length) k = paidThrough(world, k);
+    if (k < list.length) k = paidOutThrough(list, k);
     if (k === 0) return;
     const things = world.things;
     const next = (Number.isFinite(tick) ? tick : 0) + 1;
