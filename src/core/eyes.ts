@@ -34,7 +34,7 @@ export function commonField(head: Pose, views: XRViewerLike["views"]): HeadsetFi
     }
   }
   // The axial depth of an image-parallel card is shortest at the furthest
-  // corner of the untrimmed cone. Translation costs most there or at infinity.
+  // corner of the full view cone. Translation costs most there or at infinity.
   if (!Number.isFinite(tx + ty)) return;
   const minDepthM = CLOSEST_PLATE_M / Math.hypot(1, tx, ty);
   for (const p of planes) {
