@@ -170,6 +170,29 @@ describe("B1428 (3): Sal's take-off palm keeps to the thing from +156 to away", 
     expect(worstStepMm).toBeLessThanOrEqual(60);
   });
 
+  it("follows the table's current take-off even before the first five millimetres of lift", () => {
+    const kind = "clippers";
+    const rest: Vec3 = [0.21, TABLE.feltY + kindOf(kind).size[1] / 2, 0.13];
+    const since = 913;
+    const thing: Thing = {
+      id: "bought.1", kind, where: "table", p: [...rest], q: [0, 0, 0, 1],
+      v: [0, 0, 0], w: [0, 0, 0], asleep: false, heldBy: null, owner: null,
+      data: { takeSince: since, takeX: rest[0], takeY: rest[1], takeZ: rest[2] },
+    };
+    const tracker = makeTakeOffTracker();
+    const planAt = (age: number) => tracker.planAt(
+      { thing: thing.id, since }, [thing], since + age, REST_SHOULDER, REST_HOLD, PALM_REACH_M,
+    )!;
+    const atTouch = planAt(59).target;
+    for (const [step, rise] of [0, 0, 0.001, 0.0048, 0.006].entries()) {
+      thing.where = rise === 0 ? "table" : "air";
+      thing.p = [rest[0], rest[1] + rise, rest[2]];
+      const plan = planAt(60 + step);
+      expect(plan.grip?.thingCenter).toEqual(thing.p);
+      expect(plan.target[1] - atTouch[1]).toBeCloseTo(rise, 10);
+    }
+  });
+
   it("preserves standalone fallback places (out, drop, under) when liveThing is null", () => {
     const snap = {
       thingId: "x",
