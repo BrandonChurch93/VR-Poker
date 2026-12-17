@@ -8,7 +8,7 @@ import { jointsOf } from "../src/hands/skeleton";
 import { trackedHands } from "../src/hands/sources/tracked";
 import { mouseHands } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
-import { moneyOf } from "../src/scenes/table/money";
+import { isMoney, moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { readTheList } from "../src/sound/testing/listread";
 import { lerp3, qSlerp } from "../src/hands/math";
 import { getHouseCardLayout } from "../src/shop/card";
@@ -74,7 +74,7 @@ it("tracked fingers leave with a spent roll in the watch hand; no grip survives 
   step(5);
   const roll = moneyOf(w.things, "You").find(t => t.kind === "roll")!;
   const id = roll.id;
-  console.log("buy", w.tick, w.shop.bought.length, w.shop.orders.length, w.shop.held.length, id, w.game.view!.seats.You.dollars);
+
   const pose = graspPose("left", config, tablePort.shape(w, id)!);
   left = { ...pose, pinch: 0, curl: CURLS.open };
   step(25);
@@ -82,7 +82,7 @@ it("tracked fingers leave with a spent roll in the watch hand; no grip survives 
   step(30);
   expect(w.hands.left.holds).toBe(id);
   for (let i=0;i<4000 && roll.data.spot !== "gone";i++) step(1);
-  console.log("debit", w.tick, roll.data.spot, roll.heldBy, w.shop.held, w.game.view!.seats.You.dollars);
+
   expect(roll.data.spot).toBe("gone");
   expect(roll.heldBy).toBe("left");
   expect(w.game.view!.seats.You.dollars).toBe(20);
@@ -107,13 +107,12 @@ it("tracked fingers leave with a spent roll in the watch hand; no grip survives 
   expect(presses.filter(p => p.startsWith("watch."))).toEqual(["watch.help", "watch.leave"]);
   expect(w.game.view?.nightEndReason).toBe("left");
   expect(w.hands.left.holds).toBe(id);
-  const read = () => [w.tick, w.game.over, w.room.lamp.level, w.hands.left.holds, w.things.handWas.left.holds];
-  console.log("commit", read());
+
   for (let i = 0; i < 2400 && !w.game.over; i++) {
     step(1);
     expect(w.hands.left.holds).toBe(id);
   }
-  console.log("over", read());
+
   expect(w.game.over).toBe(true);
   const last = n.engine.lastInputs!;
   n.setSource({ name: "tracked", at: tick => ({ ...last, tick, presses: [] }) });
@@ -136,16 +135,55 @@ it("tracked fingers leave with a spent roll in the watch hand; no grip survives 
   expect(w.game.view!.seats.You.dollars).toBe(60);
   expect(w.room.lamp.level).toBe(0);
   expect([w.hands.left.holds,w.things.handWas.left.holds]).toEqual([null,null]);
-  console.log("before dark",beforeDark,"lamp path",spent.data.path);
-  console.log("lamp", read(), roll.where, w.things.terminal?.settled, w.game.view!.seats.You.dollars);
+  // moneyOf counts stacks credited to a player even if the dealer is still holding them.
+  // Check positions and identities as well as dollars on the very first lobby-ready tick.
+  const auditMoney = () => {
+    const money = w.things.list.filter(isMoney);
+    const onTable = (t: (typeof money)[number]) => t.where === "table" && t.heldBy === null && t.data.path !== true;
+    const misplaced = money.filter(t => t.data.spot === "pile" || t.data.spot === "pot"
+      ? !onTable(t)
+      : t.data.spot !== "gone" || t.where !== "away" || t.heldBy !== null || t.data.path === true);
+    expect(misplaced.map(t => [t.id, t.where, t.data.spot, t.data.mvKind])).toEqual([]);
+    expect(w.things.owed ?? []).toEqual([]);
+    const changed = w.things.terminal!.settled!.change.flatMap(row => row.stacks).sort();
+    expect(changed).toEqual([15, 16, 17, 18, 19].map(i => "stack.You." + i));
+    const free = moneyOf(w.things, "You").filter(onTable);
+    expect(free).toHaveLength(6);
+    expect(free.every(t => t.kind === "stack")).toBe(true);
+    const mine = free.map(t => t.id);
+    expect(new Set(mine).size).toBe(6);
+    expect(mine).toEqual(expect.arrayContaining(changed));
+    const dollars = (items: typeof money) => worthOf(items) * config.game.stackValue;
+    const pot = potOf(w.things);
+    const paid = money.filter(t => t.kind === "stack" && t.where === "away" && t.data.spot === "gone");
+    const physical = dollars(money.filter(onTable));
+    expect(paid).toHaveLength(14);
+    expect(physical).toBe(660);
+    expect(physical + dollars(paid)).toBe(w.game.view!.totalDollars);
+    expect(w.game.view!.totalDollars).toBe(800);
+    expect(dollars(pot)).toBe(30);
+    expect(dollars(pot)).toBe(w.game.view!.potDollars);
+    const seats = (["You", "Sal", "Vince", "Donnie"] as const).map(seat => {
+      const pile = moneyOf(w.things, seat);
+      const lying = pile.filter(onTable);
+      const bank = w.game.view!.seats[seat].dollars;
+      expect(bank, seat).toBe(seat === "You" ? 60 : 190);
+      expect([dollars(lying), dollars(pile)], seat).toEqual([bank, bank]);
+      return lying.map(t => t.id).sort();
+    });
+    return [...seats, pot.map(t => t.id).sort(), paid.map(t => t.id).sort()];
+  };
+  const atDark = auditMoney();
   step(1);
-  console.log("dark", read(), roll.where, w.things.terminal?.settled);
+  expect(auditMoney()).toEqual(atDark);
   expect(w.things.terminal?.settled?.rolls).toEqual([id]);
   expect(roll.where).toBe("away");
   expect(roll.data.path).toBe(false);
   expect(w.game.view!.seats.You.dollars).toBe(60);
   expect(w.game.over).toBe(true);
   expect(w.room.lamp.level).toBe(0);
+  step(519);
+  expect(auditMoney()).toEqual(atDark);
   expect(keeper.keep(w)).toBe(true);
   const next = sit();
   next.engine.step(5);
