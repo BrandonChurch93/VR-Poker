@@ -22,13 +22,14 @@ import type { Card } from "../src/game/events";
 import type { PlayerInput } from "../src/game/game";
 import { add, rot, sub } from "../src/hands/math";
 import { controllerHands, GRIP_TO_WRIST } from "../src/hands/sources/controllers";
-import { mouseHands } from "../src/hands/sources/mouse";
+import { mouseHands, pastHisLine } from "../src/hands/sources/mouse";
 import { scriptedHands, type ScriptedHands } from "../src/hands/sources/scripted";
 import { trackedHands } from "../src/hands/sources/tracked";
 import { tablePort } from "../src/hands/table-port";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
-import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
+import { LINE, TABLE } from "../src/scenes/table/layout";
+import { isPastLineOf, moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { HAND } from "../src/scenes/table/queries";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { yawOf } from "../src/scenes/table/kinds";
@@ -65,6 +66,8 @@ type One = { key: string; id: string; man: string; kind: string; sent: number; n
 type Row = { id: string; key: string; drawn: V3 | null; lies: V3; part: string; held: string | null; path: boolean };
 type Rec = {
   pushed: number;
+  /** the radius of his line as the hands are given it (tablePort.layout) */
+  lineRadius: number;
   to: string[];
   /** the felt against the game on the push and at the end */
   counts: string[];
@@ -92,6 +95,8 @@ type Rec = {
 };
 type Mouse = ReturnType<typeof mouseHands>;
 type Opt = {
+  /** the night's seed (7 if not given) */
+  seed?: number;
   /** ticks after the push the night is played on (140 if not given) */
   on?: number;
   /** the world's place of the pile to watch */
@@ -116,7 +121,7 @@ const play = async (aim: Aim, opt: Opt = {}): Promise<Rec> => {
   const inner = !path ? mouse
     : opt.source === "tracked" ? trackedHands((tick, wd) => { const i = path.at(tick, wd); return { head: i.head, left: i.hands.left.joints, right: i.hands.right.joints }; }, stillInputs(0, config))
     : controllerHands((tick, wd) => { const i = path.at(tick, wd); return { head: i.head, left: controller(i.hands.left), right: controller(i.hands.right) }; }, stillInputs(0, config));
-  const engine = createEngine({ seed: 7, mode: "live", config, systems: set.systems,
+  const engine = createEngine({ seed: opt.seed ?? 7, mode: "live", config, systems: set.systems,
     source: { name: inner.name, at(tick: number, world: World) {
       const input = inner.at(tick, world);
       if (press) input.presses.push("move:" + JSON.stringify(press));
@@ -126,7 +131,7 @@ const play = async (aim: Aim, opt: Opt = {}): Promise<Rec> => {
   const w = engine.world as World;
   const seated = await seatThree("rough");
   const offSal = registerSalHandSteps(seated.men.Sal as never, config);
-  const rec: Rec = { pushed: -1, to: [], counts: [], moves: [], rows: new Map(), own: new Map(), holds: new Map(), screen: null, inside: new Map(), heldIn: new Map(), last: new Map(), snap: [], pile: new Map(), skipped: [] };
+  const rec: Rec = { pushed: -1, lineRadius: NaN, to: [], counts: [], moves: [], rows: new Map(), own: new Map(), holds: new Map(), screen: null, inside: new Map(), heldIn: new Map(), last: new Map(), snap: [], pile: new Map(), skipped: [] };
   const moves = new Map<string, One>();
   const was = new Map<string, V3>();
   let pressedAt = -100;
@@ -230,6 +235,7 @@ const play = async (aim: Aim, opt: Opt = {}): Promise<Rec> => {
   const offeredLast = new Set(tablePort.all(w).map((x) => x.id));
   for (const t of w.things.list as Thing[]) if (t && t.kind === "stack") rec.last.set(t.id, { p: at3(t.p), where: t.where, held: t.heldBy, owner: String(t.owner), offered: offeredLast.has(t.id), asleep: t.asleep === true });
   if (path) rec.skipped = path.skipped.slice();
+  rec.lineRadius = tablePort.layout(w).lineRadius;
   count("the end");
   offSal();
   seated.leave();
@@ -239,7 +245,7 @@ const play = async (aim: Aim, opt: Opt = {}): Promise<Rec> => {
 
 const held = new Map<string, Promise<Rec>>();
 const once = (name: string, f: () => Promise<Rec>): Promise<Rec> => { if (!held.has(name)) held.set(name, f()); return held.get(name)!; };
-const first = (): Promise<Rec> => once("first", () => play(null));
+const first = (seed = 7): Promise<Rec> => (seed === 7 ? once("first", () => play(null)) : once(`first.${seed}`, () => play(null, { seed })));
 const flat = (a: V3, b: V3): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
 const awardOf = (rec: Rec): One[] => rec.moves.filter((m) => m.kind === "pot" && m.sent >= rec.pushed).sort((a, b) => a.nth - b.nth);
 /** The men's own pushes before the award: Donnie's and Vince's stacks that go to the pot under their hands. */
@@ -1053,11 +1059,39 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
   // at that answer; on the let-go the world had Donnie.13 inside Sal.13 and then stood Sal.13 at 803.0. On the Q5
   // route (src/hands/sources/mouse.ts as 5e0e4eadbe) W has 33 rows and V 29. W IS RED on 537d82659a. So the pile taken from gets lower, what lies at
   // the table's free place for that let-go gets higher, and the second and third are let go over what was laid before.
-  for (const [name, ways, title] of [
-    ["V", ["slow", "once", "stay"], "V. THREE STACKS OF THE AWARD TAKEN ONE AFTER ANOTHER FROM HIS PILE, TWO LAID AT THE LEFT CLEAR PLACE AND THE THIRD LET GO WHERE IT WAS TAKEN (B10234): on the lift and the turn, on the way and on each let-go the stack in his hand is in no lying stack; each is laid, not thrown"],
-    ["W", ["slow", "stay", "stay"], "W. THE SECOND AND THE THIRD STACK LET GO WHERE THEY WERE TAKEN, THE POINTER NOT MOVED (B10234): on the way down the stack in his hand is in no lying stack; each is laid, not thrown"],
-  ] as const) it(title, async () => {
+  // THE HAND'S OWN SAYING OF HIS LINE IS THE TABLE'S (the lead's B10281, 7:41 AM: "Check the line predicate explicitly
+  // against the actual table implementation in the test (including equality, either side and limits); avoid a second,
+  // divergent rule"). pastHisLine (src/hands/sources/mouse.ts) against isPastLineOf("You") (src/scenes/table/money.ts)
+  // with the radius the hand is given (tablePort.layout): on the ring at 3600 turns, 1e-12 to 10 mm inside and outside
+  // it, on z = 0 and a hair either side of it, on a 5 mm grid out to 100 mm past the felt's edge.
+  it("X. THE HAND'S RULE FOR A PLACE PAST HIS LINE IS THE TABLE'S OWN (B10281): on the ring, either side of it, on z = 0 and out past the felt's edge the two never differ", async () => {
     const one = await first();
+    expect(one.lineRadius).toBe(LINE.radius);
+    const R = one.lineRadius;
+    const places: [number, number][] = [[0, 0], [R, 0], [-R, 0], [0, R], [0, -R], [R, -0], [0, -0], [-0, 0]];
+    for (let i = 0; i < 3600; i++) {
+      const a = (i / 3600) * 2 * Math.PI;
+      for (const d of [0, 1e-12, -1e-12, 1e-9, -1e-9, 1e-6, -1e-6, 0.001, -0.001, 0.01, -0.01]) places.push([(R + d) * Math.cos(a), (R + d) * Math.sin(a)]);
+    }
+    for (let x = -TABLE.radius - 0.1; x <= TABLE.radius + 0.1; x += 0.005) {
+      for (const z of [0, -0, 1e-12, -1e-12, 1e-9, -1e-9, 0.001, -0.001]) places.push([x, z]);
+      for (let z = -TABLE.radius - 0.1; z <= TABLE.radius + 0.1; z += 0.005) places.push([x, z]);
+    }
+    const differ = places.filter(([x, z]) => pastHisLine(R, x, z) !== isPastLineOf("You", [x, z]));
+    const past = places.filter(([x, z]) => isPastLineOf("You", [x, z])).length;
+    console.log(`EARLYPICK X: ${places.length} places, ${past} past his line by the table, ${places.length - past} not; the hand's rule differs at ${differ.length}${differ.length ? ": " + differ.slice(0, 6).map(([x, z]) => `(${x}, ${z})`).join(", ") : ""}; on the ring exactly (R, 0): table ${isPastLineOf("You", [R, 0])}, hand ${pastHisLine(R, R, 0)}; (0, R): ${isPastLineOf("You", [0, R])}, ${pastHisLine(R, 0, R)}; (0, -R): ${isPastLineOf("You", [0, -R])}, ${pastHisLine(R, 0, -R)}`);
+    expect(differ).toEqual([]);
+  }, 120000);
+  for (const [name, ways, title, seed] of [
+    ["V", ["slow", "once", "stay"], "V. THREE STACKS OF THE AWARD TAKEN ONE AFTER ANOTHER FROM HIS PILE, TWO LAID AT THE LEFT CLEAR PLACE AND THE THIRD LET GO WHERE IT WAS TAKEN (B10234): on the lift and the turn, on the way and on each let-go the stack in his hand is in no lying stack; each is laid, not thrown", 7],
+    ["W", ["slow", "stay", "stay"], "W. THE SECOND AND THE THIRD STACK LET GO WHERE THEY WERE TAKEN, THE POINTER NOT MOVED (B10234): on the way down the stack in his hand is in no lying stack; each is laid, not thrown", 7],
+    // (the lead's B10281, 7:41 AM: "controls and nearby seeds": the same two cases on the nights of seeds 6 and 8, by the same bars)
+    ...[6, 8].flatMap((n) => [
+      [`V${n}`, ["slow", "once", "stay"], `V${n}. AS V, THE NIGHT OF SEED ${n} (B10281): on the lift and the turn, on the way and on each let-go the stack in his hand is in no lying stack`, n],
+      [`W${n}`, ["slow", "stay", "stay"], `W${n}. AS W, THE NIGHT OF SEED ${n} (B10281): on the way down the stack in his hand is in no lying stack; each is laid, not thrown`, n],
+    ] as [string, ("slow" | "once" | "stay")[], string, number][]),
+  ] as [string, ("slow" | "once" | "stay")[], string, number][]) it(title, async () => {
+    const one = await first(seed);
     const P = one.pushed;
     const award = awardOf(one);
     const { row } = targetOf(one, award);
@@ -1110,7 +1144,11 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
         k.asked = `+${T - P}, the stack at ${mm(now.x)}: let go there it rests at ${ask(x.p[1])}; from the felt's height under it ${ask(config.seat.tableHeightM + halfOf(x) + 0.002)}; from 12 mm higher ${ask(x.p[1] + 0.012)}`;
       }
     };
-    const rec = await once(name, () => play(null, { on: 640, pile: row.lies, drive: (T, w, mouse) => {
+    const realFree = tablePort.freePlace!.bind(tablePort);
+    // (the hand's own askings of the table's free place, as it makes them: where and what the table answers)
+    const asks: string[] = [];
+    const spy = vi.spyOn(tablePort, "freePlace").mockImplementation((w, id, at) => { const r = realFree(w, id, at); const text = `${short(id)} at (${(at[0] * 1000).toFixed(1)}, ${(at[1] * 1000).toFixed(1)}): ${r ? `(${(r[0] * 1000).toFixed(1)}, ${(r[1] * 1000).toFixed(1)})` : "none"}`; if (asks[asks.length - 1] !== text) asks.push(text); return r; });
+    const rec = await once(name, () => play(null, { ...(seed === 7 ? {} : { seed }), on: 640, pile: row.lies, drive: (T, w, mouse) => {
       tr.step(T, w, mouse);
       ptr.step(mouse, T);
       const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
@@ -1165,6 +1203,8 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     console.log(`EARLYPICK ${name} LIFT AND TURN, ticks 19 to 40 of each take:\n  ${st.rows.join("\n  ")}`);
     for (const [i, k] of st.takes.entries()) console.log(`EARLYPICK ${name} TAKE ${i + 1}: ${k.side} holds ${short(k.id)} from ${mm(k.from)} +${k.at - P}; in the first 40 ticks it is lifted ${(k.lift * 1000).toFixed(1)} mm and goes ${(k.swing * 1000).toFixed(1)} mm across the felt in the hand (the most in one tick ${(k.swingMost * 1000).toFixed(1)} mm, +${k.swingAt - P}); from the take to the let-go's end the least gap to lying money ${(k.near * 1000).toFixed(1)} mm (+${k.nearAt - P}, ${k.nearText}); the most it moves in the hand in one tick ${(k.inHand * 1000).toFixed(1)} mm (+${k.inHandAt - P}); let up +${k.up - P}, after it highest ${(k.high * 1000).toFixed(1)}, at rest ${k.rest ? mm(k.rest) : "not"}; lying money on the up with its circle over that place's, low to high: ${k.beside || "none"}; THE TABLE'S REST ASKED on its last tick in the hand: ${k.asked || "not asked"}`);
     console.log(`EARLYPICK ${name} HELD: the stack in his hand inside a lying stack of the world: ${heldIn.length}${heldIn.length ? ":\n  " + heldIn.join("\n  ") : ""}`);
+    spy.mockRestore();
+    console.log(`EARLYPICK ${name} FREE PLACE ASKED (the hand's askings and the test's, in order, repeats left out): ${asks.join("; ")}`);
     console.log(`EARLYPICK ${name} LET-GOS: ${tr.done.map((r, i) => `${i + 1}: ${r.air} ticks in the air, at rest ${r.mmFromFree.toFixed(1)} mm from the free place`).join("; ")}`);
     console.log(`EARLYPICK ${name} RELEASE:\n  ${tr.rows.join("\n  ")}`);
     console.log(`EARLYPICK ${name} END (+${[...rec.holds.keys()].pop()! - P}): pairs of lying stacks inside one another: ${rec.inside.size}${rec.inside.size ? " (" + [...rec.inside].slice(0, 6).map(([k, T]) => `${k} +${T - P}`).join(", ") + ")" : ""}; ${rec.counts.join(" | ")}`);
