@@ -30,6 +30,7 @@
 import type { Vec3 } from "../../../core/world";
 import { registerOwnBreak, type HandMove, type HandSteps, type OwnBreakShape } from "../../table/handsteps";
 import { kindOf } from "../../table/kinds";
+import { pileSpots } from "../../table/layout";
 import { PAY } from "./pay";
 
 /** TUNING. */
@@ -72,12 +73,46 @@ const STACK_HIGH = kindOf("stack").size[1];
 export const salOwnRollTakes = (shape: Readonly<OwnBreakShape>): boolean =>
   shape.worth >= 1 && shape.stacks === shape.worth + 1 && shape.lying === 1 && shape.loose === 1 && shape.lyingAt.length === 1 && finite(shape.rollAt) && finite(shape.lyingAt[0]);
 
-/** Registers his own break with the table (the scene registers it with his giver, ./handsteps.ts). Returns the function that takes it off. */
-export const registerSalOwnRoll = (): (() => void) => registerOwnBreak("Sal", "call", salOwnRollTakes);
+/**
+ * HIS RAISE OUT OF HIS ROLL WITH NONE OF HIS LYING (the lead's B9616 and B9635, Dec 16, 2026: "take Sal raise of four").
+ * MEASURED before (tests/table.awardride SEED=5 on 89ca93237e, night.first): roll.Sal.0 out of his money on tick
+ * 42863 for a raise of four, none of his stacks lying or on a way, his action "raise" variant 2 (raise.3) from 42864
+ * to 42920; four of the five stamped for the raise, the fifth his change for his first pile; nothing of the break
+ * his hand's move.
+ * THE WAY: the roll first, his fingers on its top for one step of his body (his performance's own grab step); the
+ * five from the next step where the roll lay, THE CHANGE THE LOWEST, on the felt, the four of the raise over it;
+ * all five carried to his first pile's place, where the change is let go (it is his, in his pile: B9616); the four
+ * carried on from there by as far and the way his performance's let go is from its grab, let go on his action's
+ * last whole step. Where the ticks do not reach, or the change is not for his first pile, the giver says nothing
+ * and the table takes the break back.
+ */
+export const SAL_OWN_RAISE = {
+  /** How far from his first pile's place the table may lay his change for this way to be given, metres (the table turns a pile's stacks a few millimetres about its place). */
+  pileNearM: 0.012,
+  /** The performances this way is measured on, as SAL_OWN_ROLL.clips. */
+  clips: { "sal.action.raise.3": { still: [] } } as Readonly<Record<string, { still: readonly number[] }>>,
+} as const;
+
+/** The shape of his raise this file has a way for: all but one of his roll's stacks, none of his lying or on a way. */
+export const salOwnRaiseTakes = (shape: Readonly<OwnBreakShape>): boolean =>
+  shape.worth >= 2 && shape.stacks === shape.worth - 1 && shape.lying === 0 && shape.loose === 0 && shape.lyingAt.length === 0 && finite(shape.rollAt);
+
+/** Registers his own breaks with the table (the scene registers it with his giver, ./handsteps.ts). Returns the function that takes them off. */
+export const registerSalOwnRoll = (): (() => void) => {
+  const offCall = registerOwnBreak("Sal", "call", salOwnRollTakes);
+  const offRaise = registerOwnBreak("Sal", "raise", salOwnRaiseTakes);
+  return () => {
+    offCall();
+    offRaise();
+  };
+};
+
+const isOwnCall = (move: Readonly<HandMove>): boolean => move.action === "call" && move.ownLying === 1 && finite(move.ownLieAt);
+const isOwnRaise = (move: Readonly<HandMove>): boolean => move.action === "raise" && move.ownLying === 0;
 
 /** Whether a move is a piece of an own break of his that this file gives the steps of. */
 export const isSalOwnRollMove = (move: Readonly<HandMove>): boolean =>
-  move.seat === "Sal" && move.action === "call" && typeof move.ownBreak === "number" && move.ownBreak === move.first && move.ownLying === 1 && finite(move.ownRoll) && finite(move.ownLieAt);
+  move.seat === "Sal" && typeof move.ownBreak === "number" && move.ownBreak === move.first && finite(move.ownRoll) && (isOwnCall(move) || isOwnRaise(move));
 
 /** The ticks and the places of the exchange, the same from every piece of it. `out`: how far, and which way, his call's let go is from its grab. */
 interface Plan {
@@ -92,7 +127,7 @@ interface Plan {
 
 const planOf = (move: Readonly<HandMove>, out: Readonly<Vec3>, k: number, clip: string): Plan | null => {
   const measured = Object.prototype.hasOwnProperty.call(SAL_OWN_ROLL.clips, clip) ? SAL_OWN_ROLL.clips[clip] : undefined;
-  if (!measured || !isSalOwnRollMove(move) || !Number.isInteger(k) || !(k >= 1) || !finite(out)) return null;
+  if (!measured || !isSalOwnRollMove(move) || !isOwnCall(move) || !Number.isInteger(k) || !(k >= 1) || !finite(out)) return null;
   const a = move.actionSince;
   const until = typeof move.actionUntil === "number" ? move.actionUntil : null;
   if (until === null) return null;
@@ -134,6 +169,90 @@ const outOf = (base: Readonly<HandSteps>): Vec3 | null => {
   return finite(grab) && finite(set) ? [set[0] - grab[0], set[1] - grab[1], set[2] - grab[2]] : null;
 };
 
+/** The ticks and the places of his raise out of his roll, the same from every piece of it. */
+interface RaisePlan {
+  rollTouch: number;
+  five: number;
+  /** The tick his change is let go, at his first pile's place. */
+  drop: number;
+  last: number;
+  overRoll: Vec3;
+  /** His first pile's place on the felt: where the change is let go. */
+  pile: Vec3;
+  /** Where the lowest of the five is (the change; after its let go, the place under the four). */
+  lowest(tick: number): Vec3;
+}
+
+const raisePlanOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null, k: number, clip: string): RaisePlan | null => {
+  const measured = Object.prototype.hasOwnProperty.call(SAL_OWN_RAISE.clips, clip) ? SAL_OWN_RAISE.clips[clip] : undefined;
+  const out = base ? outOf(base) : null;
+  if (!measured || !base || !out || !isSalOwnRollMove(move) || !isOwnRaise(move) || !Number.isInteger(k) || !(k >= 1)) return null;
+  const a = move.actionSince;
+  const until = typeof move.actionUntil === "number" ? move.actionUntil : null;
+  if (until === null) return null;
+  // His fingers are on the roll on the step his performance grabs.
+  const rollTouch = base.touch;
+  if (!(rollTouch > a) || (rollTouch - a) % k !== 0) return null;
+  const roll = move.ownRoll as Vec3;
+  const spot = pileSpots("Sal")[0];
+  if (!spot) return null;
+  const felt = roll[1] - ROLL_HALF_HIGH;
+  const overRoll: Vec3 = [roll[0], roll[1] + ROLL_HALF_HIGH + SAL_OWN_ROLL.overRollM, roll[2]];
+  const atRoll: Vec3 = [roll[0], felt + STACK_HIGH / 2, roll[2]];
+  const pile: Vec3 = [spot.at[0], felt + STACK_HIGH / 2, spot.at[1]];
+  const five = rollTouch + k;
+  const last = a + Math.floor((until - 1 - a) / k) * k;
+  const still = (tick: number): boolean => measured.still.includes(Math.ceil((tick - a) / k));
+  const going = (from: number, to: number): number => {
+    let n = 0;
+    for (let t = from + 1; t <= to; t++) if (!still(t)) n++;
+    return n;
+  };
+  const perStep = PAY.carryPerTickM * k;
+  const need = Math.max(1, Math.ceil(far(atRoll, pile) / perStep - 1e-9)) * k;
+  let drop = five, gone = 0;
+  while (gone < need && drop < last) {
+    drop++;
+    if (!still(drop)) gone++;
+  }
+  // The four go on from over the change: `out` from there, in whole steps of his body, to his action's last whole step.
+  const way = far([0, 0, 0], out);
+  const after = Math.max(1, Math.ceil(way / perStep - 1e-9)) * k;
+  if (gone < need || (drop - a) % k !== 0 || going(drop, last) < after) return null;
+  const end: Vec3 = [pile[0] + out[0], pile[1] + out[1], pile[2] + out[2]];
+  const lowest = (tick: number): Vec3 => {
+    if (tick <= five) return atRoll;
+    if (tick <= drop) return lerp(atRoll, pile, going(five, tick) / need);
+    return lerp(pile, end, going(drop, Math.min(tick, last)) / after);
+  };
+  return { rollTouch, five, drop, last, overRoll, pile, lowest };
+};
+
+const raiseStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null, k: number, clip: string): HandSteps | null => {
+  const plan = raisePlanOf(move, base, k, clip);
+  if (!plan) return null;
+  if (move.thingKind === "roll") {
+    if (move.kind !== "roll_in" || move.fromHand === true || move.nth !== 0 || move.of !== 1) return null;
+    return { touch: plan.rollTouch, letGo: plan.five - 1, holdAt: (): Vec3 => plan.overRoll };
+  }
+  if (move.thingKind !== "stack" || move.fromHand !== true || !Number.isInteger(move.nth) || far(move.from, move.ownRoll as Vec3) > 1e-6) return null;
+  if ((move.kind as string) === "change_out") {
+    // His change: the lowest of the five, let go at his first pile's place, where the table lays it.
+    if (Math.hypot(move.to[0] - plan.pile[0], move.to[2] - plan.pile[2]) > SAL_OWN_RAISE.pileNearM) return null;
+    return { touch: plan.five, letGo: plan.drop, holdAt: (tick: number): Vec3 => plan.lowest(Math.min(tick, plan.drop)) };
+  }
+  if (move.kind !== "raise" || move.nth < 0 || move.nth >= move.of) return null;
+  const up = STACK_HIGH * (move.nth + 1);
+  return {
+    touch: plan.five,
+    letGo: plan.last,
+    holdAt: (tick: number): Vec3 => {
+      const p = plan.lowest(tick);
+      return [p[0], p[1] + up, p[2]];
+    },
+  };
+};
+
 /**
  * The steps of his hand for a piece of his own break, or null: `base` is his performance's own steps for a payment
  * (its grab and its let go, ./handsteps.ts), `k` the ticks of a step of his body, `clip` the name of the
@@ -141,6 +260,7 @@ const outOf = (base: Readonly<HandSteps>): Vec3 | null => {
  * place (the roll's: the place over its top, where it does not move from).
  */
 export const salOwnRollStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null, k: number, clip: string): HandSteps | null => {
+  if (isOwnRaise(move)) return raiseStepsOf(move, base, k, clip);
   const out = base ? outOf(base) : null;
   const plan = out ? planOf(move, out, k, clip) : null;
   if (!plan) return null;
@@ -172,8 +292,23 @@ export const salOwnRollStepsOf = (move: Readonly<HandMove>, base: Readonly<HandS
  * tick his fingers are on the roll.
  */
 export const salOwnRollHand = (move: Readonly<HandMove>, steps: Readonly<HandSteps>, k: number): { since: number; at(tick: number): Vec3 } | null => {
-  if (!isSalOwnRollMove(move) || move.thingKind !== "stack" || move.fromHand === true || !(k >= 1)) return null;
+  if (!isSalOwnRollMove(move) || move.thingKind !== "stack" || !(k >= 1)) return null;
   const roll = move.ownRoll as Vec3;
+  if (isOwnRaise(move)) {
+    // His raise with none lying: from the steps of a stack of the raise out of his hand (./pay.ts gives the lowest).
+    if (move.fromHand !== true || move.kind !== "raise") return null;
+    const top: Vec3 = [roll[0], roll[1] + ROLL_HALF_HIGH + SAL_OWN_ROLL.overRollM, roll[2]];
+    const over = STACK_HIGH * (move.of - 1 - move.nth) + PAY.cupM - SAL_OWN_ROLL.gripDownM;
+    return {
+      since: steps.touch - k,
+      at: (tick: number): Vec3 => {
+        if (tick < steps.touch) return top;
+        const p = steps.holdAt(tick);
+        return [p[0], p[1] + over, p[2]];
+      },
+    };
+  }
+  if (move.fromHand === true) return null;
   const since = move.actionSince + SAL_OWN_ROLL.rollStep * k;
   const five = since + k;
   if (!(steps.touch > five)) return null;

@@ -135,6 +135,15 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
     const isTop = d.mvFx === d.mvTx && d.mvFy === d.mvTy && d.mvFz === d.mvTz;
     if (!top || d.mvSince > Number(top.data.mvSince) || (d.mvSince === top.data.mvSince && isTop && !(top.data.mvFx === top.data.mvTx && top.data.mvFy === top.data.mvTy && top.data.mvFz === top.data.mvTz))) top = t;
   }
+  // HIS RAISE OUT OF HIS OWN ROLL WITH NONE OF HIS LYING (./ownroll.ts; the lead's B9616): every stack of it is out of
+  // his hand, so the loop above finds none of it; the lowest of the raise stands for the payment, if it is the latest begun.
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    const d = t?.data;
+    if (!t || !d || t.kind !== "stack" || d.mvSeat !== "Sal" || typeof d.mvSince !== "number" || d.mvSince > tick || t.heldBy !== null) continue;
+    if (d.mvKind !== "raise" || d.mvFromHand !== true || typeof d.mvOwn !== "number" || d.mvOwnLying !== 0 || d.mvNth !== 0) continue;
+    if (!top || d.mvSince > Number(top.data.mvSince)) top = t;
+  }
   if (!top) return null;
   const sm = stepsOnMove(list, top);
   if (!sm || sm.alone) return null;
