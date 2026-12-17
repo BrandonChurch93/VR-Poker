@@ -438,13 +438,24 @@ const manPush = (e: GameEvent): boolean =>
 // the road above, as it was); and the game's payment is of just the stacks the key asked for. Shown as of the
 // tick after, like the rest: every stamp, way, landing and cue is the one it was. A key the hands did not read
 // (his money in a hand or moving; moves.ts) is no move, and one the game refused is no payment: neither is shown.
+//
+// AND SO DOES THE ENGINE'S OWN PAYMENT OF THE PLAYER'S SEAT (autoplay: the film's night; the lead's B9586, Dec 16,
+// 2026: "must follow accepted cash on the same tick just as the keyboard"). MEASURED before, 7187d58318, capture
+// nights of night.first: seed 96, 17 ticks of 40,000, seed 3, 18, each a payment the engine made for him; on seed
+// 3's tick 29797 with a roll broken for it, so the roll's change was made a tick after the dealer began to break
+// it (men_builder's seed 3 row of awardride, the pot's part passing through the player's). The same needs, with
+// `world.hands.autoplay` where the key's press is. One more thing is the engine's alone: a push it made too short
+// is kept by the game as stacks past the line that never lay on the felt (src/game/player.ts takes them off its
+// next push), so the payment may be MORE than this tick's push, never less (MEASURED, seed 3 tick 36554: a push
+// of 1, a call of 2). A keyed payment is of just the key's count, as above.
 const paidThrough = (world: World, from: number, presses: readonly string[]): number => {
   const list = world.game.happenings;
   const r = world.hands.more.reader;
   const moves = world.hands.moves;
   if (r.unsettledStacks || !moves.some(m => m.do === "push_stacks")) return from;
   const only = moves.length === 1 ? moves[0]! : undefined;
-  const keyed = !r.toldStacks && only && only.do === "push_stacks" && presses.some(p => p.startsWith("shortcut:")) ? only.stacks : 0;
+  const auto = world.hands.autoplay === true;
+  const keyed = !r.toldStacks && only && only.do === "push_stacks" && (auto || presses.some(p => p.startsWith("shortcut:"))) ? only.stacks : 0;
   if (!r.toldStacks && !keyed) return from;
   for (let i = from; i < list.length; i++) {
     const e = list[i]!;
@@ -460,7 +471,7 @@ const paidThrough = (world: World, from: number, presses: readonly string[]): nu
       case "move":
         if (e.seat !== "You" || e.stacks <= 0 || (e.kind === "move" && (e.move === "fold" || e.move === "check"))) return from;
         const offer = pastTheLine(world.things, "You");
-        if (keyed) return offer.stacks === 0 && offer.money.length === 0 && e.stacks === keyed ? i + 1 : from;
+        if (keyed) return offer.stacks === 0 && offer.money.length === 0 && (e.stacks === keyed || (auto && e.stacks > keyed)) ? i + 1 : from;
         return offer.stacks === r.toldStacks && offer.money.sort().join(",") === r.seenStacks ? i + 1 : from;
       default:
         return from;
