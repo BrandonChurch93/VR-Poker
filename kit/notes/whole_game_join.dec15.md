@@ -633,3 +633,10 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED 2d21957: rollsplit 8, changelands 3, rollbreak 6, rollqueue 8, guard 13, heldaward 16, handsteps 17, men.rollbreak 9, scene.sal.headsteps 2 passed, tsc 0; BYHANDS 2 night passed.
 - STILL RED there: roll.You.0 roll_in "no hand's steps" at 27090 (seed 1987) and 32056 (seed 3). Bare 1052dd0cc: men.reach Vince 273.58 mm; old guard 1 of 5; bare ad36203b5: headsteps 2 of 2 failed.
 - Scratch E1 560432789b36 (+men's 6b357eb457), E2 69b352e3a1d1 (+ac0edfeb71 test hunk): not yet run.
+
+## Dec 16, 9:02 PM MT: B9664, Sal's own roll on the lead's base
+- Join scratch/whole_game_joiner-b9661-sal-on-63e5385a69 = d0e431a6e6ac (parent 1 63e5385a69 lead/b9652-table-controls, parent 2 e897cfce49).
+- MEASURED on d0e431a6e6ac: tsc exit 0; tests/table.awardride default exit 0 (judged 3, faults 0) and SEED=5 exit 0 (judged 2, faults 0); group of 17 files, 104 tests passed.
+- MEASURED on parent 6ffc7f5808: scene.sal.body-wholestep 5 of 27 failed, scene.sal.handsteps 2 of 10 timed out at 30000 ms (the same rows as on 91c6779daf: inherited).
+- NOT MEASURED yet: controls (OWN_NO_STEPS=Sal), base runs, seeds 3 and 4, late buy, the 17 unit files, tick-by-tick timing base against join.
+- OPEN: Sal's raise of four with one lying (seed 3, tick 56796) has no way of his hand; unregistered.
