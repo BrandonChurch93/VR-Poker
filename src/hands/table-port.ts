@@ -26,8 +26,9 @@ import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../
 import { timing as roomTiming } from "../scenes/room/layout";
 import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
-import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
+import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape, Upright } from "./port";
 import { moreOf } from "./system";
+import { exposedPrint } from "./print-pile";
 
 /** The hands' fan thing lies this far below the middles of its cards (as in the hands' own fake table). */
 const FAN_OUT_M = FAN_PLATE_BELOW_MIDDLES_M;
@@ -228,6 +229,61 @@ const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
   return !k.flat && k.shape === "box" && k.size[0] !== k.size[2] ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] } : {};
 };
 
+// B9759: at the seam between two stacks the nearer centre can be underneath.
+// The left pinch at 11017 was 18.956 mm from pot #11 and 18.993 mm from #8
+// resting directly on it. Resolve only the winning pile, not the distance
+// order of the other things. Keep all ids available to an explicitly named grip.
+const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near: ThingShape[]): ThingShape[] => {
+  const base = near[0];
+  if (!base || near.length < 2) return near;
+  if (base.kind === "print" && point[1] >= base.p[1] - base.halfHeight) {
+    // A pinch can close partway into a stack of half-millimetre sheets.
+    // Use its vertical projection only when the wrist is above the paper.
+    const from: Vec3 = [point[0], world.hands[hand].wrist.p[1], point[2]];
+    const print = exposedPrint(base, near, from, [0, -1, 0], s =>
+      (s.owner === "You" || s.owner === null) && world.things.list.some(t => t.id === s.id && lies(t) && t.asleep));
+    if (print !== base) near.unshift(...near.splice(near.indexOf(print), 1));
+    return near;
+  }
+  if (base.kind !== "stack") return near;
+  const lying = (s: ThingShape) => s.where === "table" && (s.owner === "You" || s.owner === null) &&
+    s.flatHalf && Math.hypot(point[0] - s.p[0], point[2] - s.p[2]) <= Math.min(...s.flatHalf) &&
+    world.things.list.some(t => t.id === s.id && lies(t) && t.asleep);
+  if (!lying(base) || point[1] < base.p[1] + base.halfHeight) return near;
+  let top = base;
+  for (;;) {
+    const next = near.find(s => s.kind === base.kind &&
+      Math.abs(s.p[1] - s.halfHeight - (top.p[1] + top.halfHeight)) <= 1e-6 &&
+      Math.hypot(s.p[0] - base.p[0], s.p[2] - base.p[2]) <= base.halfHeight && lying(s));
+    if (!next) break;
+    top = next;
+  }
+  if (top !== base && world.hands[hand].wrist.p[1] > top.p[1] + top.halfHeight) {
+    near.splice(near.indexOf(top), 1);
+    near.unshift(top);
+  }
+  return near;
+};
+
+/**
+ * THE FURNITURE BY THE PLAYER'S CHAIR (the lead's B9891, B9918; port.ts, Upright), from the table's own numbers:
+ * SIDE_TABLE and CRATE (layout.ts) and the chair as it is built (landing.ts, FLOOR.chairBuilt). Three numbers are
+ * the build's, measured from the model and held by tests/hands.mouse-boombox-legs.test.ts with every drawn piece:
+ * the crate's two lips (30 mm wide, 12 mm over its top), the seat's board (its top 10 mm over SEAT_HEIGHT_M) and
+ * the chair's back (the last 43 mm of the chair, to 0.896). The back is its own solid: nothing stands over the
+ * seat, or before the chair where his legs are (FLOOR.chair is not read). Made once, frozen, never written.
+ */
+const BUILT = { crateLipWideM: 0.03, crateLipRiseM: 0.012, seatBoardRiseM: 0.01, chairBackDeepM: 0.043, chairBackTopM: 0.896 } as const;
+const FURNITURE: readonly Upright[] = Object.freeze(
+  [
+    { name: "side table", x0: table.SIDE_TABLE.x0, x1: table.SIDE_TABLE.x1, z0: table.SIDE_TABLE.z0, z1: table.SIDE_TABLE.z1, top: table.SIDE_TABLE.top },
+    { name: "crate", x0: table.CRATE.x0, x1: table.CRATE.x1, z0: table.CRATE.z0, z1: table.CRATE.z1, top: table.CRATE.top },
+    { name: "crate, far lip", x0: table.CRATE.x0, x1: table.CRATE.x0 + BUILT.crateLipWideM, z0: table.CRATE.z0, z1: table.CRATE.z1, top: table.CRATE.top + BUILT.crateLipRiseM },
+    { name: "crate, near lip", x0: table.CRATE.x1 - BUILT.crateLipWideM, x1: table.CRATE.x1, z0: table.CRATE.z0, z1: table.CRATE.z1, top: table.CRATE.top + BUILT.crateLipRiseM },
+    { name: "chair, seat", ...table.FLOOR.chairBuilt, top: table.SEAT_HEIGHT_M + BUILT.seatBoardRiseM },
+    { name: "chair, back", x0: table.FLOOR.chairBuilt.x0, x1: table.FLOOR.chairBuilt.x1, z0: table.FLOOR.chairBuilt.z1 - BUILT.chairBackDeepM, z1: table.FLOOR.chairBuilt.z1, top: BUILT.chairBackTopM },
+  ].map((one) => Object.freeze(one)),
+);
 export const realTablePort = (): TablePort => {
   const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), ...boxHalfOf(t), flat: isFlat(t), where: t.where, owner: t.owner });
   // One pose per glass. Its rest is not a second target while he sips.
@@ -317,11 +373,11 @@ export const realTablePort = (): TablePort => {
       return t && t.where !== "away" && t.where !== "man" && (!isBrokenRoll(t) || t.heldBy !== null) && !stakedKeys(world, t) && !reclaimedHold(world, t) ? seenShapeOf(world, t) : null;
     },
     near: (world, point, reach, hand) =>
-      grabbableBy(world, hand)
+      exposedFirst(world, hand, point, grabbableBy(world, hand)
         .map((s) => ({ s, d: dist(point, s.p) - s.radius }))
         .filter((x) => x.d <= reach)
         .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
-        .map((x) => x.s),
+        .map((x) => x.s)),
     all: (world) => grabbableBy(world, null),
     theirs: (world) => {
       const out: ThingShape[] = [];
@@ -621,6 +677,7 @@ export const realTablePort = (): TablePort => {
       }
       return solid;
     },
+    furniture: () => FURNITURE,
   };
   return port;
 };

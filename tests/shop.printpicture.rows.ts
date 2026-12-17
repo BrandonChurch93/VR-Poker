@@ -7,8 +7,10 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helpers shared with the tools
 import { openPage } from "../tools/lib/page.mjs";
+import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { PRINT_PICTURE } from "../src/shop/printpicture";
+import { readTheList } from "../src/sound/testing/listread";
 
 export const PRESET = "night.later";
 export const SIZE = { width: 320, height: 180 } as const;
@@ -18,8 +20,35 @@ export const DEVELOP = Math.round(config.shop.printDevelopSeconds * HZ);
 const RECHARGE = Math.round(config.shop.cameraRechargeSeconds * HZ);
 const KEPT = config.shop.printsKept;
 export const SNAP = `shop.use:${JSON.stringify({ item: "camera", kind: "snap", centerMan: null })}`;
+/**
+ * THE TICK OF A NIGHT'S FIRST USE, FROM THE THINGS' OWN REST (the lead's B9545, Dec 16, 2026). Sal now takes each
+ * price at the table before he serves (pay first, B9264), so a use timed from the order can come before the thing:
+ * MEASURED on 372b0bac8 with the camera bought on tick 30, it rests on the felt on tick 828, and the snap these
+ * rows pressed on tick 600 made no row. The night is played here once with its buys alone (the take's own night,
+ * src/capture/worldtake.ts: the page's `makeTake` plays the same) until every thing bought lies at rest in the room, bound
+ * 2,400 ticks a thing (the bound of tests/shop.served.ts); the first use is on the next whole second at least 60
+ * ticks after. (At rest in the room and not "on the felt": MEASURED, the flare served with the camera on the felt
+ * comes to rest on the floor, tick 1477; the rows strike it by the press as they did.) State, and no count of ticks; every other tick of the rows is counted from it as it was from 600.
+ *
+ * THE LIST IS READ FIRST (src/sound/testing/listread.ts: "every tool and test that makes a night or a take in Node
+ * and wants the page's night calls it once, before `startNight`"). It was not: this night was Node's with silent
+ * lengths and the page's was another. MEASURED Dec 16, 2026 on 6ffc7f580, the flare's night of the spread's rows:
+ * here the camera was done on tick 828 and the flare on 1477, on the page on 851 and 1507 (Donnie's E3.04 ends on
+ * tick 130 there, 96 here), so the strike pressed on tick 1500 came before the flare lay and no flare burned at the snap.
+ */
+const LIST = await readTheList();
+console.log(LIST.said);
+export const firstUseTick = (buys: readonly { tick: number; item: string }[]): number => {
+  const night = startNight({ preset: PRESET, seed: config.seed, script: buys.map((b) => ({ tick: b.tick, presses: [`shop.buy:${b.item}`] })) });
+  const w = night.engine.world;
+  const rest = (): boolean => buys.every((b) => w.things.list.some((t) => t && t.kind === b.item && t.owner === "You" && t.where !== "away" && t.where !== "air" && t.asleep === true));
+  const by = buys.length * 2_400;
+  while (w.tick - night.startTick < by && !rest()) night.engine.step(1);
+  if (!rest()) throw new Error(`${buys.map((b) => b.item).join(" and ")}: not at rest in the room within ${by} ticks of the night's start`);
+  return Math.ceil((w.tick - night.startTick + 60) / HZ) * HZ;
+};
 /** The first snap, alone until it has come up and 60 ticks more; then 7 more, each a recharge and 20 ticks after the last; then one that is met late. */
-const T0 = 600;
+export const T0 = firstUseTick([{ tick: 30, item: "camera" }]);
 const SNAPS = 8;
 const snapTick = (k: number): number => (k === 0 ? T0 : T0 + DEVELOP + 160 + (k - 1) * (RECHARGE + 20));
 /** A snap pressed inside the first one's recharge: it is to make no row and no lens's draw. */
@@ -458,7 +487,10 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
   if (part === "page") plan.push({ frame: frameOf(T0 + DEVELOP + 60), px: T0 });
   else {
     for (const [j, t] of AFTER_TICKS.entries()) {
-      plan.push({ frame: frameOf(t), px: t === T0 + DEVELOP + 60 ? T0 : undefined }, { frame: frameOf(t), out: true });
+      // Three stills of the tick (B9650): its first drawing, the same with the fields left out, and the same with the
+      // fields in again. The last two are of one layout: a print come to rest is drawn alone on the first drawing
+      // after it stops and in the room's one still shape from the next, so the first is not the fields' measure.
+      plan.push({ frame: frameOf(t), px: t === T0 + DEVELOP + 60 ? T0 : undefined }, { frame: frameOf(t), out: true }, { frame: frameOf(t) });
       // After T + 4 and its twin: the 3rd, 4th and 5th frames from the first snap's, the target read at the 5th.
       if (j === 0) for (let f = 2; f <= SPREAD; f++) plan.push({ frame: snapFrame(0) + f, px: f === SPREAD ? T0 : undefined });
     }
@@ -466,7 +498,9 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
   const AFTER_AT = 3;
   /** The stills put in after T + 4 and its twin: the 3rd to the 5th frame from the first snap's (rough), none on film. */
   const SPREAD_STILLS = Math.max(0, SPREAD - 1);
-  const SNAPS_AT = AFTER_AT + AFTER_TICKS.length * 2 + SPREAD_STILLS;
+  /** The stills of each tick after the snap: the first drawing, the fields left out, the fields in again. */
+  const AFTER_STILLS = 3;
+  const SNAPS_AT = AFTER_AT + AFTER_TICKS.length * AFTER_STILLS + SPREAD_STILLS;
   /** Each later snap on the rough tier: its frame and the 4 after it. */
   const SNAP_STILLS = 1 + SPREAD;
   if (tier === "rough" && part === "whole") {
@@ -492,12 +526,14 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
     expect(shots[i], `still ${i} of ${plan.length} (frame ${plan[i]?.frame}) was drawn`).toBeDefined();
     return shots[i];
   };
-  const after = (j: number): Shot => at(AFTER_AT + j * 2 + (j > 0 ? SPREAD_STILLS : 0));
-  const afterOut = (j: number): Shot => at(AFTER_AT + j * 2 + 1 + (j > 0 ? SPREAD_STILLS : 0));
+  const after = (j: number): Shot => at(AFTER_AT + j * AFTER_STILLS + (j > 0 ? SPREAD_STILLS : 0));
+  const afterOut = (j: number): Shot => at(AFTER_AT + j * AFTER_STILLS + 1 + (j > 0 ? SPREAD_STILLS : 0));
+  /** The tick's third still: the fields in again, the layout the still with the fields out had. */
+  const afterIn = (j: number): Shot => at(AFTER_AT + j * AFTER_STILLS + 2 + (j > 0 ? SPREAD_STILLS : 0));
   /** The still of snap k's own frame (k from 1, the rough tier's later snaps). */
   const snapAt = (k: number): Shot => at(SNAPS_AT + (k - 1) * SNAP_STILLS);
   /** The still at which snap k's target is whole: the 5th frame from the snap's on the rough tier; on film the snap's frame's own still. */
-  const wholeOf = (k: number): Shot => (SPREAD === 0 ? at(1) : k === 0 ? at(AFTER_AT + 2 + SPREAD_STILLS - 1) : at(SNAPS_AT + (k - 1) * SNAP_STILLS + SPREAD));
+  const wholeOf = (k: number): Shot => (SPREAD === 0 ? at(1) : k === 0 ? at(AFTER_AT + AFTER_STILLS + SPREAD_STILLS - 1) : at(SNAPS_AT + (k - 1) * SNAP_STILLS + SPREAD));
   /** The same still of the fresh page and of the night with the lamp out. */
   const wholeAgain = (): Shot => agains[1 + SPREAD];
   const wholeDark = (): Shot => (SPREAD === 0 ? darks[0] : darks[1 + SPREAD]);
@@ -701,14 +737,24 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
     const told: string[] = [];
     const over: string[] = [];
     const dear: string[] = [];
+    const firsts: number[] = [];
     for (const [j, t] of AFTER_TICKS.entries()) {
       const s = after(j);
       const o = afterOut(j);
       const pictured = pictures(s).prints.filter((q) => q.picture).length;
-      const calls = (s.calls - o.calls) / s.renders;
-      const triangles = (s.triangles - o.triangles) / s.renders;
-      told.push(`tick ${t}: ${s.calls / s.renders} draws and ${s.triangles / s.renders} triangles a draw of the scene (${s.renders}), the fields ${calls} and ${triangles} for ${pictured} pictured`);
-      if (s.renders !== o.renders) dear.push(`tick ${t}: ${s.renders} draws of the scene against ${o.renders} with the fields left out`);
+      // The fields' cost (B9650): the still with the fields in again against the one with them out, one layout on both sides.
+      const n = afterIn(j);
+      const calls = (n.calls - o.calls) / n.renders;
+      const triangles = (n.triangles - o.triangles) / n.renders;
+      // The first drawing of the tick against the same tick drawn again: what the first drawing alone cost.
+      const firstCalls = s.calls / s.renders - n.calls / n.renders;
+      const firstTriangles = s.triangles / s.renders - n.triangles / n.renders;
+      told.push(`tick ${t}: ${s.calls / s.renders} draws and ${s.triangles / s.renders} triangles a draw of the scene (${s.renders}) at its first drawing, ${firstCalls} draws and ${firstTriangles} triangles more than drawn again, the fields ${calls} and ${triangles} for ${pictured} pictured`);
+      if (s.renders !== o.renders || n.renders !== o.renders) dear.push(`tick ${t}: ${s.renders} and ${n.renders} draws of the scene against ${o.renders} with the fields left out`);
+      // The first drawing may cost one draw more for each print in the room (a print come to rest, drawn alone once)
+      // and no triangle more; a draw past that, or one fewer than drawn again, is a new draw and fails here.
+      if (firstCalls < 0 || firstCalls > s.printThings.length || firstTriangles !== 0) dear.push(`tick ${t}: the first drawing cost ${firstCalls} draws and ${firstTriangles} triangles more than the same tick drawn again, with ${s.printThings.length} print in the room`);
+      firsts.push(firstCalls);
       if (calls > pictured || triangles > 2 * pictured) dear.push(`tick ${t}: the fields cost ${calls} draws and ${triangles} triangles for ${pictured} pictured`);
       if (tier === "rough" && t - T0 <= RECHARGE && (s.calls / s.renders > budget.drawCalls || s.triangles / s.renders > budget.triangles)) over.push(`tick ${t}: ${s.calls / s.renders} draws and ${s.triangles / s.renders} triangles`);
       // The spread: a part of the lens's draw that falls on this still is of its frame's count too.
@@ -733,6 +779,10 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
     expect(pictures(after(1)).lensDraws, "the lens's draws after a snap pressed 90 ticks after the first").toBe(1);
     expect(pictures(after(3)).lensDraws, "the lens's draws by D + 60").toBe(1);
     expect(dear, "stills where the fields cost more than 1 draw and 2 triangles a pictured print").toEqual([]);
+    // The first drawings' own cost, pinned as measured (B9650, Dec 16, 2026): on the rough tier the print has come
+    // to rest by T + 120 and is drawn alone at that tick's first drawing, 1 draw; film has no still shape, 0.
+    console.log(`MEASURED ${tier}: draws the first drawing of ticks ${AFTER_TICKS.join(" ")} cost more than the same tick drawn again: ${firsts.join(" ")}`);
+    expect(firsts, `draws the first drawing of ticks ${AFTER_TICKS.join(" ")} cost more than the same tick drawn again`).toEqual(tier === "rough" ? [0, 1, 0, 0] : [0, 0, 0, 0]);
     expect(over, `rough stills in the ${RECHARGE} ticks after the snap over budgets.rough (${budget.drawCalls} draws, ${budget.triangles} triangles)`).toEqual([]);
   });
 
