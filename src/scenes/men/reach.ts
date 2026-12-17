@@ -847,7 +847,13 @@ export const makeReach = (
   const bet = seat === "Donnie";
   const meet = bet ? 6 : 9;
   const ownClip = bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
-  const onePaid = (step: number, piece: number): THREE.Vector3 => {
+  // B9404: Donnie's call of one stack with none lying, on donnie.action.call.3 (its touch is step 6 as the bet's;
+  // its let go is step 12, one before the bet's). The bet's way with the bet's step 9 left out; the paid stack is
+  // carried in his hand at the bet's own heights and is set on the felt at the let go (no lying stack under it).
+  // MEASURED seed 2, the wrist's step 7 to 8: the stack slid on the felt on steps 6 and 7, 69.4 mm; carried, 55.8 mm.
+  const callClip = "donnie.action.call.3";
+  const callKey = (step: number): number => (step > meet + 2 ? step + 1 : step);
+  const onePaid = (step: number, piece: number, call = false): THREE.Vector3 => {
     const pos = (x: number, layer: number, z: number) =>
       new THREE.Vector3(x / 1000, TABLE.feltY + (layer + 0.5) * REACH.stackM, z / 1000);
     if (piece < 0) return new THREE.Vector3(rollSpot[0], TABLE.feltY + radius, rollSpot[1]);
@@ -866,7 +872,7 @@ export const makeReach = (
       if (j === 0) return pos(407, y, 84);
       if (j === 1) return pos(357, y, 88);
       if (j === 2) return pos(310, y + 4, 90);
-      if (j === 7) return pos(226, y, 45);
+      if (j === 7) return pos(226, call ? 0 : y, 45);
       return pos(293 - (j - 3) * 4, y + 2, 72 - (j - 3) * 6);
     }
     if (j === 0) return piece === 2 ? pos(-411.5, 0, 30.5) : pos(-325, piece === 3 ? 2 : piece, 88);
@@ -983,12 +989,12 @@ export const makeReach = (
     return late <= 0 ? step : step <= first + late ? Math.round((step * first) / (first + late)) : step - late;
   };
   /** His stacks on the move of the action he is doing: the top one of each grab, and the place of the highest of the move as the stamps have it. Null: none. */
-  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean } | null => {
+  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean; call: boolean } | null => {
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
     let top: Vec3 | null = null;
     let any = false, separated = false;
-    let own = false, single = false;
+    let own = false, single = false, call = false;
     // The last grab of the move that takes a stack, as the stamps count the move's stacks (-1: none read).
     let last = -1;
     const firstTick = world.tick === s.actionSince;
@@ -1007,6 +1013,8 @@ export const makeReach = (
         single = d.mvOwnLying === (bet ? 1 : 3);
         own = single || !bet && d.mvOwnLying === 1;
       }
+      if (bet && d.mvKind === "call" && d.mvOf === 1 && d.mvFromHand === true && typeof d.mvOwn === "number" &&
+          d.mvOwn === d.mvFirst && d.mvOwnLying === 0 && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) own = single = call = true;
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       if (d.mvNth === 0) separated = splitRail(track, String(d.mvKind), Number(d.mvOf), top);
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
@@ -1015,7 +1023,7 @@ export const makeReach = (
       tops[pair] = Number(d.mvFy);
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
-    return any ? { tops, wheres, top, last, own, single, separated } : null;
+    return any ? { tops, wheres, top, last, own, single, separated, call } : null;
   };
   /**
    * THE SLICE OF THE START WHOSE CLIP IS DRAWN (the lead's B2813 (2), Dec 7, 2026). A push that cut a sip is drawn
@@ -1817,17 +1825,21 @@ export const makeReach = (
     // (`came.before`) and from the clip's step 0; `came.step` is there the walk's length on the action's clock.
     const came = came0 && joinedLate(s) ? { ...came0, step: 0 } : came0;
     const paced = came !== null && now.step >= came.step && first > came.step;
-    if ((bet || seat === "Vince") && now.name === ownClip && on.own && step <= meet + 7) {
+    const asCall = on.call && now.name === callClip;
+    if ((bet || seat === "Vince") && (asCall || now.name === ownClip && !on.call) && on.own && step <= meet + (asCall ? 6 : 7)) {
+      // (the call: the bet's clip's hand and pads on the bet's steps, the call's own body and fingers)
       const touch = meet - 4, change = on.single ? 7 : 5;
-      const path = on.single ? onePaid : fromBreak;
-      const key = Math.max(touch, step);
+      const path = asCall ? (st: number, piece: number) => onePaid(st, piece, true) : on.single ? onePaid : fromBreak;
+      const key = asCall ? callKey(Math.max(touch, step)) : Math.max(touch, step);
+      const ownTrack = asCall ? tracks.get(ownClip)! : track;
+      const ownTo = asCall ? sharesAt(ownTrack, key).to : shares.to;
       const roll = key === touch;
       const target = path(key, roll ? -1 : key < meet - 1 ? change : 3);
       target.y += (roll ? radius : REACH.stackM / 2) + REACH.clearM;
-      const finger = track.grabs[0]!.fingers[1];
+      const finger = ownTrack.grabs[0]!.fingers[1];
       if (paced && came) cameAt(came, poseBefore!);
-      reachAt(track, Math.max(meet, key), 0, key <= meet ? 1 : shares.to, target.y, spots[1]!, g0, t0);
-      wrist.copy(target).sub(_a.copy(track.pad.get(finger)![key]!).multiply(_scale).applyQuaternion(t0));
+      reachAt(ownTrack, Math.max(meet, key), 0, key <= meet ? 1 : ownTo, target.y, spots[1]!, g0, t0);
+      wrist.copy(target).sub(_a.copy(ownTrack.pad.get(finger)![key]!).multiply(_scale).applyQuaternion(t0));
       if (key === 8) wrist.x += 0.008;
       wrist.y += 0.01;
       const offset = on.single && spreadGrip[key];
@@ -2077,6 +2089,20 @@ export const makeReach = (
         holdAt: tick => onePaid(Math.floor((tick - move.actionSince) / k), piece).toArray(),
       };
     }
+    if (bet && move.seat === seat && move.action === "call" && clipOf(move.action, move.variant) === callClip && move.ownLying === 0 &&
+        move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll) && atRoll(...move.from) && Number.isInteger(move.nth)) {
+      let piece: number;
+      if (move.kind === "roll_in" && move.thingKind === "roll" && !move.fromHand && move.nth === 0 && move.of === 1) piece = -1;
+      else if (move.thingKind !== "stack" || !move.fromHand) return null;
+      else if (move.kind === "change_out" && move.of === 5 && move.nth >= 1 && move.nth <= 4) piece = move.nth + 3;
+      else if (move.kind === "call" && move.of === 1 && move.nth === 0) piece = 3;
+      else return null;
+      return {
+        touch: move.actionSince + (piece < 0 ? meet - 4 : meet - 3) * k,
+        letGo: move.actionSince + (piece < 0 ? (meet - 3) * k - 1 : (piece >= 4 ? meet + 2 : meet + 6) * k),
+        holdAt: tick => onePaid(callKey(Math.floor((tick - move.actionSince) / k)), piece, true).toArray(),
+      };
+    }
     if (seat === "Vince" && move.seat === seat && move.ownLying === 1 && move.action === "raise" && clipOf(move.action, move.variant) === "vince.action.raise.3" &&
         move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll) &&
         (move.kind === "raise" && move.nth === 0 || atRoll(...move.from)) && (
@@ -2265,7 +2291,14 @@ export const registerReach = (reach: Reach): (() => void) => {
       return at(1, 0) && (lying === 1 || at(0, 0) && at(1, 1)) &&
         Math.hypot(rollAt[0] - u, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - v) < 1e-5;
     }) : null;
+  // B9404: Donnie's call of one stack on his roll, none of his lying, the roll in its place.
+  const offCall = bet ? registerOwnBreak(reach.seat, "call", ({ stacks, worth, lying, loose, lyingAt, rollAt }) => {
+    const [u, v] = places.roll.at;
+    return stacks === 1 && worth === 5 && lying === 0 && loose === 0 && lyingAt.length === 0 &&
+      Math.hypot(rollAt[0] - u, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - v) < 1e-5;
+  }) : null;
   return () => {
+    offCall?.();
     offOwn?.();
     offSteps();
     offTouch();
