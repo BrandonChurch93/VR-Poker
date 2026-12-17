@@ -1391,7 +1391,7 @@ describe("the held can and the blast on Donnie, by the hands (the lead's B8269, 
     const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
     // THE CAMERA STANDS OFF AS THE TWO CANS DO (tests/shop.spray-aim.ts, standOff): the hands now hold it lens out of
     // the fist (9a1f0cfa7), and 0.25 m short of Sal's eyes the hand is kept out of his drawn head with the lens off
-    // him. SEEN FAILING on 372b0bac8, 7:05 PM MT: the cell at Sal heard nothing, the flash on tick 1153.
+    // him. SEEN FAILING on 372b0bac8, 7:03 PM MT: the cell at Sal heard nothing, the flash on tick 1153.
     const short: Vec3 = AIMED.has(item) || item === "camera" ? standOff(world, man) : [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
     // The clippers and the tonic are worked on his head: at the top of his head as drawn (the rows at Vince above).
     const led = world.tick;

@@ -39,8 +39,8 @@ describe("the print's picture: what the drawer stands on, from the world alone",
   it("a print's row is given its own thing from the newest back, on every tick of 8 shots with quarters cracked between", () => {
     const SHOTS = 8;
     // PAY FIRST (the lead's B9264, B9321, Dec 16, 2026): Sal collects each price at the table before he serves, one
-    // collection an order, so a use timed from the order can come before the thing. SEEN FAILING on 1ee901f5e2,
-    // 6:20 PM MT: the camera lay on the felt on tick 828 and the 8 shots flashed, but the roll bought on tick 60 was
+    // collection an order, so a use timed from the order can come before the thing. SEEN FAILING on 372b0bac8,
+    // 7:02 PM MT: the camera lay on the felt on tick 828 and the 8 shots flashed, but the roll bought on tick 60 was
     // not yet served when it was cracked on tick 1210 ("loose quarters in the room at the most 0"). The shots and
     // the crack are now timed from the first tick BOTH things rest on the felt (state, not a count; the wait is
     // bounded by 5,400 ticks from the later order, the bound tests/shop.takeoff-table.test.ts holds a served order
