@@ -25,11 +25,16 @@ describe("scene --rest: the lines without a voice, before any call", () => {
   const lastTotal = () => Math.max(...(now.ledger as { running_total: string }[]).map((r) => Number(r.running_total)).filter((n) => Number.isFinite(n)));
   const walk = restWalk(now.units.filter((u: { key: string }) => !mine(u.key)), REST9.ceiling, rest9Charged(now.ledger));
 
-  it("a real call is refused outside the saved credential's wrapper, and the ledger is not written", () => {
+  it("both generation commands refuse spending before any service access or ledger write", () => {
     const before = ledgerBytes();
     const r = run("--rest", "no.such.unit");
-    expect(r.code).not.toBe(0);
-    expect(r.out).toContain("Run it through the saved credential");
+    expect(r.code).toBe(7);
+    expect(r.out).toContain("Paid generation is disabled for VR Poker.");
+    const fx = spawnSync(process.execPath, ["pipeline/sound/sound.mjs", "buy", "--id", "no.such.sound"], {
+      cwd: root, encoding: "utf8", timeout: 60000, env: { PATH: process.env.PATH }
+    });
+    expect(fx.status).toBe(7);
+    expect(fx.stderr).toContain("Paid generation is disabled for VR Poker.");
     expect(ledgerBytes()).toBe(before);
   });
 
@@ -131,7 +136,7 @@ describe("scene --rest: the lines without a voice, before any call", () => {
     expect(off.out).toContain("is not a row bought alone by the rule");
     const call = run("--rest", file.aloneRule.rows[0], "--b4173");
     expect(call.code).not.toBe(0);
-    expect(call.out).toContain("Run it through the saved credential");
+    expect(call.out).toContain("Paid generation is disabled for VR Poker.");
     expect(ledgerBytes()).toBe(before);
   });
 });

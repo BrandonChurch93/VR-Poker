@@ -14,6 +14,8 @@ describe("the ledger's check on the tree", () => {
     const faults = run.stdout.split("\n").filter((l) => l.includes("FAULT:"));
     expect(faults, faults.join("\n")).toEqual([]);
     expect(run.stdout).toContain("The ledger adds up.");
+    expect(run.stdout).toContain("842 rows, 25407 of 25000 credits");
+    expect(run.stdout).toContain("407 over.");
     expect(run.status).toBe(0);
   });
 });

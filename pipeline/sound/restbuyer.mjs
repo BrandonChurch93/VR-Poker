@@ -24,11 +24,14 @@ import { spawnSync } from "node:child_process";
 import { readLedger, runningTotal, num } from "./lib/ledger.mjs";
 import { REST9, isRest9Row, rest9Charged, restWalk, secondWhy, secondWhySetting, secondWhyKit, secondNowOrder, firstShips, kitRemakeOf, secondWhyKitNow, tagWordsHeard, OWN_GATE, ownGateDue } from "./lib/rest.mjs";
 import { restNow } from "./restplan.mjs";
+import { requirePaidCalls } from "./lib/spending.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
 const flag = (name, fallback = null) => (args.indexOf(`--${name}`) >= 0 ? args[args.indexOf(`--${name}`) + 1] ?? true : fallback);
 const dryDir = typeof flag("dry-dir") === "string" ? path.resolve(flag("dry-dir")) : null;
+const policy = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")).elevenlabs;
+if (!dryDir) requirePaidCalls(policy);
 const dryPlan = dryDir ? JSON.parse(fs.readFileSync(path.join(dryDir, "dry.json"), "utf8")) : null;
 const handle = process.env.SOUND_CREDENTIAL;
 if (!handle && !dryDir) {
@@ -43,7 +46,7 @@ const untilCredits = flag("until") ? Number(flag("until")) : Infinity;
 const markCredits = flag("mark") ? Number(flag("mark")) : Infinity;
 const secondPass = flag("second") === true;
 const branch = "agent/pipeline-sound";
-const cap = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")).elevenlabs.cap;
+const cap = policy.cap;
 const ledgerFile = path.join(dryDir ?? root, "audio/LEDGER.csv");
 const logFile = dryDir ? path.join(dryDir, "restbuyer.log") : path.join(root, "out/work/sound/restbuyer.log");
 const dryArgs = (key) => (dryDir ? ["--dry", path.resolve(dryDir, dryPlan.answers?.[key] ?? "no-answer"), "--dry-dir", dryDir, "--dry-unvoiced", (dryPlan.unvoiced ?? []).join(","), ...(dryPlan.charge?.[key] !== undefined ? ["--dry-charge", String(dryPlan.charge[key])] : [])] : []);

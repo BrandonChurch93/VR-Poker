@@ -73,6 +73,8 @@
   "formats.sheetStill.height",
   "formats.seatFovDegrees",
   "elevenlabs.cap",
+  "elevenlabs.authorizedCredits",
+  "elevenlabs.paidCallsOpen",
   "elevenlabs.voiceModel",
   "elevenlabs.soundModel",
   "elevenlabs.voices.Sal",

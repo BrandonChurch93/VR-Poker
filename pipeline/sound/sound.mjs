@@ -35,6 +35,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, closeRow, checkLedger, measuredPrice, num } from "./lib/ledger.mjs";
+import { requirePaidCalls } from "./lib/spending.mjs";
 import { checkSound, cutPerf, clipRuns, peak, rms, db, NOT_SILENT_MIN_DB, marksLaugh } from "../../tools/lib/audiochecks.mjs";
 import { hearFiles, hearCuts, readData as readHeard, writeData as writeHeard, sameWords, toolThere, MODELS as STT_MODELS, TOOL as STT_TOOL, SETUP as STT_SETUP } from "./hear.mjs";
 import { rowsInScene } from "./lib/words.mjs";
@@ -95,6 +96,16 @@ const API = "https://api.elevenlabs.io";
 const fail = (message, code = 1) => {
   console.error(message);
   process.exit(code);
+};
+
+// Offline work (reading, planning, recutting, shipping and local fixtures) remains available.
+// Older spending plans are evidence, not permission to generate anything. No command-line override.
+const requireSpendingApproval = () => {
+  if (!dry) requirePaidCalls(E);
+};
+const reportBudget = total => {
+  const over = Math.max(0, total - E.authorizedCredits);
+  console.log(`ElevenLabs credits spent: ${total} of ${E.authorizedCredits} explicitly authorized; ${over} over. Historical planning ceiling: ${E.cap}.`);
 };
 const mtNow = () =>
   new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }).format(new Date()) + " MT";
@@ -157,6 +168,8 @@ const getJson = (route) => {
   return { status, json, curlExit: r.status, curlError: (r.stderr || "").trim().slice(0, 200) };
 };
 const post = (route, body, outFile) => {
+  if (dry) fail("Offline fixtures cannot make a service request.", 7);
+  requirePaidCalls(E);
   const bodyFile = path.join(tmpDir, `body-${Date.now()}.json`);
   const headFile = path.join(tmpDir, `head-${Date.now()}.txt`);
   fs.writeFileSync(bodyFile, JSON.stringify(body));
@@ -224,7 +237,7 @@ const cmdAccount = () => {
   const rows = readLedger(P.ledger);
   const last = rows.filter((r) => num(r.account_remaining) !== null).pop();
   console.log(`Account, ${mtNow()}: tier ${a.tier}; ${a.used} used of ${a.limit}; ${a.left} credits left.`);
-  console.log(`This project: ${runningTotal(rows)} of ${E.cap} credits spent in ${rows.length} ledger rows.`);
+  reportBudget(runningTotal(rows));
   if (last) console.log(`The last ledger row left the account at ${last.account_remaining}; it has moved by ${a.left - num(last.account_remaining)} since (a cross-check only: other projects spend from the same account).`);
 };
 
@@ -245,7 +258,7 @@ const cmdLedger = () => {
   const rows = readLedger(P.ledger);
   if (!rows.length) console.log("The ledger is empty: no paid call has been made.");
   for (const r of rows) console.log(`${r.time_mt} | ${r.row_id} | ${r.kind} | ${r.model} | ${r.seconds_or_characters} | planned ${r.planned_credits} | charged ${r.credits_charged === "" ? "OPEN" : r.credits_charged} | total ${r.running_total} | account ${r.account_remaining} | ${r.note}`);
-  console.log(`ElevenLabs credits spent: ${runningTotal(rows)} of ${E.cap}`);
+  reportBudget(runningTotal(rows));
 };
 
 const cmdCheck = () => {
@@ -265,7 +278,8 @@ const cmdCheck = () => {
     const id = keptFileId(name);
     if (!rows.some((r) => r.row_id === id && num(r.credits_charged) !== null)) faults.push(`the kept file ${name} has no closed row in the ledger`);
   }
-  console.log(`Ledger: ${rows.length} rows, ${total} of ${E.cap} credits, ${kept.length} kept files.`);
+  console.log(`Ledger: ${rows.length} rows, ${total} of ${E.authorizedCredits} credits, ${kept.length} kept files.`);
+  reportBudget(total);
   for (const x of faults) console.log(`  FAULT: ${x}`);
   console.log(faults.length ? "The ledger does not add up." : "The ledger adds up.");
   // The list's levels (Decision B152): a band row with `lufs` and no `lufsAfterBand` fails the check, the row named.
@@ -318,6 +332,7 @@ const cmdBuy = () => {
   // kit/addenda/013 (M61 to M63): the pieces Brandon named are cut from the takes already bought. No new take of
   // a sound is bought on the note any more; the road stays only for the tests' dry runs.
   if (flag("note") === true && !dry) fail("No new take of a sound is bought on Brandon's note any more: kit/addenda/013 (M61 to M63) cuts the pieces from the takes already bought. Nothing was bought.", 7);
+  requireSpendingApproval();
   needWrapper();
   const id = flag("id");
   const baseRow = sounds().find((s) => s.id === id);
@@ -1445,7 +1460,10 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
 };
 
 const cmdScene = () => {
-  if (!flag("recut") && !((flag("note") || flag("rest")) && (flag("measure") || flag("plan")))) needWrapper();
+  if (!flag("recut") && !((flag("note") || flag("rest")) && (flag("measure") || flag("plan")))) {
+    requireSpendingApproval();
+    needWrapper();
+  }
   let key = flag("piece");
   let all = JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8"));
   // The ninth owner's brief, Job 3: `--rest <unit>` buys one unit of the lines without a voice (lib/rest.mjs): a
@@ -1637,6 +1655,8 @@ const cmdScene = () => {
     return recutScene({ key, sceneRows, inputs, reason: recut });
   }
 
+  // Fail closed if a malformed combination of planning flags did not take an offline return.
+  requireSpendingApproval();
   let rows = closeCutOff(readLedger(P.ledger));
   const bought = (rowId) => rows.some((r) => r.row_id === rowId && num(r.credits_charged) > 0 && !/failed|refused|cut off|thrown away/i.test(r.note));
   if (!bought(E.priceTest.sound)) fail(`The order (elevenlabs.order): the price test, the sound ${E.priceTest.sound}, is bought first. Nothing was bought.`);

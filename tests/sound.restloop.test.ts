@@ -242,7 +242,7 @@ describe("the loop of the lines without a voice, end to end, with no call (B524 
     expect(repoState()).toBe(before);
   }, 120000);
 
-  it("a dry loop with no made-up answer for the order's next unit stops before anything, and a real loop refuses to start without the saved credential's handle", () => {
+  it("a dry loop with no answer stops before anything, and both paid queues stop before credential lookup", () => {
     const { dry, ledgerFile } = prepare("no-answer");
     const [first] = orderOf(ledgerFile).buy;
     writeFileSync(join(dry, "dry.json"), JSON.stringify({ unvoiced: PLAYED, answers: {}, charge: {} }));
@@ -251,9 +251,13 @@ describe("the loop of the lines without a voice, end to end, with no call (B524 
     expect(r.code).toBe(19);
     expect(r.out).toContain(`no made-up answer for the order's next unit ${first.key}`);
     expect(readFileSync(ledgerFile, "utf8")).toBe(csv);
-    const real = node(["pipeline/sound/restbuyer.mjs", "--calls", "1"]);
-    expect(real.code).toBe(1);
-    expect(real.out).toContain("SOUND_CREDENTIAL is not set");
+    const before = repoState();
+    for (const entry of ["restbuyer", "buyer"]) {
+      const real = node([`pipeline/sound/${entry}.mjs`, "--calls", "1"]);
+      expect(real.code).toBe(7);
+      expect(real.out).toContain("Paid generation is disabled for VR Poker.");
+    }
+    expect(repoState()).toBe(before);
   }, 60000);
 
   // The lead's ruling B559 (3), Dec 5, 2026, 2:34 AM MT: a one-word take that holds its word more than once counts as

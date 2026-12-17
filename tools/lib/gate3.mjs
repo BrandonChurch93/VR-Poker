@@ -28,6 +28,17 @@ const r3 = (status, detail) => ({ status, detail });
 // ---------------------------------------------------------------------------------------------------------
 // Pure line functions: text or data in, { status, detail } out.
 
+// An internally consistent ledger can still exceed the amount the player authorized.
+// Never accept an older report against a larger planning ceiling as a budget pass.
+export const creditLimitLine = (ledger, limit) => {
+  const m = /^Ledger: (\d+) rows, (\d+) of (\d+) credits, (\d+) kept files\.$/m.exec(ledger.out || "");
+  if (!m || ledger.exit !== 0) return r3(FAIL, `Ledger check exit ${ledger.exit}. ${short(ledger.tail || "", 120)}`);
+  if (!Number.isSafeInteger(limit) || limit <= 0 || Number(m[3]) !== limit)
+    return r3(FAIL, `Ledger reports a limit of ${m[3]}, explicit authorization is ${limit ?? "unknown"}.`);
+  const over = Number(m[2]) - limit;
+  return r3(over > 0 ? FAIL : PASS, `${m[1]} rows, ${m[2]} of ${limit} credits explicitly authorized; ${Math.max(0, over)} over. ${m[4]} kept files checked.`);
+};
+
 /** A name pattern of `export.files` as a test of a file's name without its extension. `fill`: { Unit: "Sal" }. */
 export const namePattern = (pattern, fill = {}) => {
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -644,8 +655,7 @@ export const laterPhase = (phase, ctx) => {
     const unlogged = shortIds.filter((id) => !notShipped.includes(id));
     ctx.say(!!none && !!talkNone && Number(none[2]) === 0 && Number(talkNone[2]) === 0 && !unlogged.length, "every row above the stop ships a file, and a row that ships fewer than it asks is named with its reason", none && talkNone ? `sounds with no shipped file ${none[2]}, short ${none[1]}; review talking with none ${talkNone[2]}, short ${talkNone[1]}${shortIds.length ? `; short: ${shortIds.join(", ")}${unlogged.length ? `, not named in the manifest's notShipped: ${unlogged.join(", ")}` : ", each named in the manifest's notShipped with its reason"}` : ""}` : "the sound's gate table has no rows of section 1");
     const ledger = sh("node", ["pipeline/sound/sound.mjs", "check"]);
-    const sums = /Ledger: (\d+) rows, (\d+) of (\d+) credits, (\d+) kept files/.exec(ledger.out);
-    ctx.say(ledger.exit === 0 && !!sums && Number(sums[2]) <= Number(cfg.elevenlabs.cap) && Number(sums[3]) === Number(cfg.elevenlabs.cap), "`audio/LEDGER.csv` adds up: every kept file has a row, the rows sum to the total, the total is at or under `elevenlabs.cap`", `\`node pipeline/sound/sound.mjs check\` exit ${ledger.exit}. ${sums ? `${sums[1]} rows, ${sums[2]} of ${sums[3]} credits (elevenlabs.cap ${cfg.elevenlabs.cap}), ${sums[4]} kept files. ` : ""}${short(ledger.tail, 120)}`);
+    put("`audio/LEDGER.csv` reconciles and does not exceed the explicitly authorized credits", creditLimitLine(ledger, cfg.elevenlabs.authorizedCredits));
     const f = facts();
     put("`CREDITS.md` carries the music lines", musicLinesLine(text(at("CREDITS.md")), f.musicCredits, "CREDITS.md"));
     put("the Credits page carries the music lines", musicLinesLine(f.creditsPage.join("\n"), f.musicCredits, "the Credits page's own lines (src/copy.ts, copy.credits.lines, drawn by src/ui/page/page.ts)"));

@@ -7,6 +7,24 @@ import * as g from "../tools/lib/gate3.mjs";
 type Line = { status: "pass" | "fail" | "none"; detail: string };
 const cfg = { export: { files: { unitStill: "VR Poker - <Unit> Beside Its Picture <NN> - <Resolution>", previewWholeHand: "VR Poker - Preview <NN> - One Whole Hand - <Resolution>" } } };
 
+describe("gate3: authorization is independent of the historical planning ceiling", () => {
+  const report = (credits: number, limit = 25000, exit = 0) => ({
+    exit, out: `Ledger: 842 rows, ${credits} of ${limit} credits, 628 kept files.\nThe ledger adds up.\n`,
+  });
+  it("reports the excess even if the ledger adds up", () => {
+    const line: Line = g.creditLimitLine(report(25407), 25000);
+    expect(line.status).toBe("fail");
+    expect(line.detail).toContain("407 over.");
+    expect(g.creditLimitLine(report(25000), 25000).status).toBe("pass");
+  });
+  it("rejects historical or missing authority, a failed check, and missing output", () => {
+    expect(g.creditLimitLine(report(25407, 26400), 25000).status).toBe("fail");
+    expect(g.creditLimitLine(report(24000), undefined).status).toBe("fail");
+    expect(g.creditLimitLine(report(24000, 25000, 1), 25000).status).toBe("fail");
+    expect(g.creditLimitLine({ exit: 0, out: "" }, 25000).status).toBe("fail");
+  });
+});
+
 describe("gate3: asked-for files by their names in export.files", () => {
   it("a name pattern takes any number and any resolution, and only the unit asked for", () => {
     const re: RegExp = g.namePattern(cfg.export.files.unitStill, { Unit: "Sal" });

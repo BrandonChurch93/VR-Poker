@@ -181,7 +181,7 @@ describe("the Phase 5 gate's table, counted again", () => {
       expect(Number(p[3])).toBe(ledger.charged);
       expect(Number(p[4])).toBe(Number(p[2]));
       expect(Number(p[5])).toBe(ledger.charged + Number(p[2]));
-      expect(Number(p[6])).toBe(config.elevenlabs.cap);
+      expect(Number(p[6])).toBe(config.elevenlabs.authorizedCredits);
     }
     // It names the hour of the manager's call M7, and that the lead's written word is needed.
     expect(run.out).toContain("Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.");
@@ -212,8 +212,10 @@ describe("the Phase 5 gate's table, counted again", () => {
     expect(ledger.charged).toBe(ledger.last);
     expect(run.out).toContain("They agree.");
     expect(run.out).not.toContain("THEY DIFFER");
-    expect(ledger.charged).toBeLessThanOrEqual(config.elevenlabs.cap);
-    expect(run.out).not.toContain("OVER IT");
+    expect(config.elevenlabs.authorizedCredits).toBe(25000);
+    expect(ledger.charged - config.elevenlabs.authorizedCredits).toBe(407);
+    expect(run.out).toContain("Explicitly authorized: 25000; OVER IT by 407.");
+    expect(run.out).toContain("Paid generation: closed.");
     const notKept = run.out.match(/by the buying command's own count: (\d+) of the (\d+) spent, in (\d+) ledger rows\./);
     expect(notKept).toBeTruthy();
     expect(Number(notKept![2])).toBe(ledger.charged);

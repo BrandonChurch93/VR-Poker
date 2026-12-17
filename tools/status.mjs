@@ -105,7 +105,7 @@ const text = [
   "Open items: ",
   ...clockLines,
   `Live address: ${live}`,
-  `ElevenLabs credits spent: ${spent.toLocaleString("en-US")} of ${cfg.elevenlabs.cap.toLocaleString("en-US")}`,
+  `ElevenLabs credits spent: ${spent.toLocaleString("en-US")} of ${cfg.elevenlabs.authorizedCredits.toLocaleString("en-US")} explicitly authorized; ${Math.max(0, spent - cfg.elevenlabs.authorizedCredits)} over.`,
 ].join("\n");
 writeFileSync(checkDestination(join(workDir("status"), "status.txt")), text + "\n");
 console.log(made.length ? `Pictures for the status, in deliver/ (${made.length}):` : "No pictures gathered.");
