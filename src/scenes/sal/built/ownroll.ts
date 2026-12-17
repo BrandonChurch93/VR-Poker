@@ -69,6 +69,8 @@ const lerp = (a: Readonly<Vec3>, b: Readonly<Vec3>, u: number): Vec3 => {
 };
 
 const STACK_HIGH = kindOf("stack").size[1];
+/** How many stacks a roll is worth (the game's two numbers). */
+const ROLL_WORTH = Math.round(config.game.rollValue / config.game.stackValue);
 
 /** The shapes of his push this file has a way for: a call of his roll's stacks and the one stack of his that lies, no other of his on a way. */
 export const salOwnRollTakes = (shape: Readonly<OwnBreakShape>): boolean =>
@@ -175,23 +177,65 @@ export const salOwnRaiseLyingTakes = (shape: Readonly<OwnBreakShape>): boolean =
   return far([roll[0], roll[1] - ROLL_HALF_HIGH + STACK_HIGH / 2, roll[2]], lies) <= lyingReachM() + 1e-9;
 };
 
+/**
+ * HIS ANTE OUT OF HIS ROLL WITH NONE OF HIS LYING (the lead's B9725, Dec 16, 2026: "prioritize seed 9 ante at 22929 ...
+ * Start with the real unregistered sequence there").
+ * MEASURED before (a probe, night.first seed 9 on d0e431a6e6): roll.Sal.0 out of his money on tick 22929 for an ante
+ * of one, none of his stacks lying or on a way (the table's shape: stacks 1, worth 5, lying 0, loose 0); five stacks
+ * made on that tick at his hold point, one stamped "ante 0/1 from his hand", the four his change with no stamp, on
+ * ways of their own from +5, +9, +13, +17 to his second, first, second and first pile; his action "ante" variant 2
+ * (push-a-bet.3) from 22932 to 22984; nothing of the break his hand's move.
+ * THE WAY (the raise's above, the counts the other way round): the roll first, his fingers on its top for one step
+ * of his body; the five from the next step where the roll lay, THE FOUR OF HIS CHANGE THE LOWEST, on the felt, the
+ * one of the ante over them; all five carried one step of his body toward his first pile's place and the four let go
+ * there (they are his, for his piles; the table takes each on to its place by its own way); the one carried one
+ * step more, the way his performance's let go is from its grab, and let go.
+ */
+export const SAL_OWN_ANTE = {
+  /**
+   * The step of his body, from his action's first, his fingers are on the roll's top (his performance's own grab is
+   * the step before). MEASURED IN THE NIGHT (probes, never committed; night.first seed 9, the break on 22929, his
+   * ante.2 from 22932; the bar 60 mm): on step 4 (step 6 still) no bone of his hand within 64.6 mm of the roll on the
+   * 4 ticks of its grip (tests/table.awardride SEED=9 on 8f8971cbea: the one row of this break); on step 5, 60.0 mm;
+   * on step 6, 58.5 mm, his wrist 51.6 mm the most in a step from his action's first to its last (step 12), 47.7
+   * and 24.4 mm on the two steps after it, his fingers' ends on the place asked from step 5 to step 9. On step 6 with
+   * step 8 still: his wrist 85.5 mm on step 9.
+   */
+  rollStep: 6,
+  /** How far under the top of the ante's stack his fingers' ends are, metres (the raise's). */
+  gripDownM: 0.012,
+  /** How far from a pile's place of his the table may lay a stack of his change for this way to be given, metres (the raise's). */
+  pileNearM: 0.012,
+  /** The performances this way is measured on: the steps nothing is carried on (none: his change is let go on step 8, the ante on step 9), and the last step the ante may be let go on (his performance's own let go). */
+  clips: { "sal.action.push-a-bet.3": { still: [], letGoBy: 12 } } as Readonly<Record<string, { still: readonly number[]; letGoBy: number }>>,
+} as const;
+
+/** The shape of his ante this file has a way for: one of his roll's stacks, none of his lying or on a way. */
+export const salOwnAnteTakes = (shape: Readonly<OwnBreakShape>): boolean =>
+  shape.worth >= 2 && shape.stacks === 1 && shape.lying === 0 && shape.loose === 0 && shape.lyingAt.length === 0 && finite(shape.rollAt);
+
 /** Registers his own breaks with the table (the scene registers it with his giver, ./handsteps.ts). Returns the function that takes them off. */
 export const registerSalOwnRoll = (): (() => void) => {
   const offCall = registerOwnBreak("Sal", "call", salOwnRollTakes);
   const offRaise = registerOwnBreak("Sal", "raise", (shape) => salOwnRaiseTakes(shape) || salOwnRaiseLyingTakes(shape));
+  const offAnte = registerOwnBreak("Sal", "ante", salOwnAnteTakes);
   return () => {
     offCall();
     offRaise();
+    offAnte();
   };
 };
 
 const isOwnCall = (move: Readonly<HandMove>): boolean => move.action === "call" && move.ownLying === 1 && finite(move.ownLieAt);
 const isOwnRaise = (move: Readonly<HandMove>): boolean => move.action === "raise" && move.ownLying === 0;
 const isOwnRaiseLying = (move: Readonly<HandMove>): boolean => move.action === "raise" && move.ownLying === 1 && finite(move.ownLieAt);
+const isOwnAnte = (move: Readonly<HandMove>): boolean => move.action === "ante" && move.ownLying === 0;
+/** His push with none of his lying: the roll's stacks alone, the change the lowest (his raise, his ante). */
+const isOwnNoneLying = (move: Readonly<HandMove>): boolean => isOwnRaise(move) || isOwnAnte(move);
 
 /** Whether a move is a piece of an own break of his that this file gives the steps of. */
 export const isSalOwnRollMove = (move: Readonly<HandMove>): boolean =>
-  move.seat === "Sal" && typeof move.ownBreak === "number" && move.ownBreak === move.first && finite(move.ownRoll) && (isOwnCall(move) || isOwnRaise(move) || isOwnRaiseLying(move));
+  move.seat === "Sal" && typeof move.ownBreak === "number" && move.ownBreak === move.first && finite(move.ownRoll) && (isOwnCall(move) || isOwnNoneLying(move) || isOwnRaiseLying(move));
 
 /** The ticks and the places of the exchange, the same from every piece of it. `out`: how far, and which way, his call's let go is from its grab. */
 interface Plan {
@@ -264,9 +308,10 @@ interface RaisePlan {
 }
 
 const raisePlanOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null, k: number, clip: string): RaisePlan | null => {
-  const measured = Object.prototype.hasOwnProperty.call(SAL_OWN_RAISE.clips, clip) ? SAL_OWN_RAISE.clips[clip] : undefined;
+  const set = isOwnAnte(move) ? SAL_OWN_ANTE : SAL_OWN_RAISE;
+  const measured = Object.prototype.hasOwnProperty.call(set.clips, clip) ? set.clips[clip] : undefined;
   const out = base ? outOf(base) : null;
-  if (!measured || !out || !isSalOwnRollMove(move) || !isOwnRaise(move) || !Number.isInteger(k) || !(k >= 1)) return null;
+  if (!measured || !out || !isSalOwnRollMove(move) || !isOwnNoneLying(move) || !Number.isInteger(k) || !(k >= 1)) return null;
   const a = move.actionSince;
   const until = typeof move.actionUntil === "number" ? move.actionUntil : null;
   if (until === null) return null;
@@ -277,7 +322,7 @@ const raisePlanOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null,
   const overRoll: Vec3 = [roll[0], roll[1] + ROLL_HALF_HIGH + SAL_OWN_ROLL.overRollM, roll[2]];
   const atRoll: Vec3 = [roll[0], felt + STACK_HIGH / 2, roll[2]];
   const pile: Vec3 = [spot.at[0], felt + STACK_HIGH / 2, spot.at[1]];
-  const rollTouch = a + SAL_OWN_RAISE.rollStep * k;
+  const rollTouch = a + set.rollStep * k;
   const five = rollTouch + k;
   // The ticks of (from, to] on which what he carries goes on: all but those of a step his hand is turned on.
   const still = (tick: number): boolean => measured.still.includes(Math.ceil((tick - a) / k));
@@ -320,6 +365,34 @@ const raiseStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null
     return { touch: plan.rollTouch, letGo: plan.five - 1, holdAt: (): Vec3 => plan.overRoll };
   }
   if (move.thingKind !== "stack" || move.fromHand !== true || !Number.isInteger(move.nth) || far(move.from, move.ownRoll as Vec3) > 1e-6) return null;
+  if (isOwnAnte(move)) {
+    // HIS ANTE (SAL_OWN_ANTE): the four of his change the lowest, in the order the table made them (the first made is
+    // the ante's, `nth` 0 of the roll's); each for a pile's place of his; the one of the ante over them.
+    const worth = ROLL_WORTH;
+    if ((move.kind as string) === "change_out") {
+      if (move.of !== worth || move.nth < 1 || move.nth >= worth) return null;
+      if (!pileSpots("Sal").some((sp) => Math.hypot(move.to[0] - sp.at[0], move.to[2] - sp.at[1]) <= SAL_OWN_ANTE.pileNearM)) return null;
+      const upC = STACK_HIGH * (move.nth - 1);
+      return {
+        touch: plan.five,
+        letGo: plan.drop,
+        holdAt: (tick: number): Vec3 => {
+          const p = plan.lowest(Math.min(tick, plan.drop));
+          return [p[0], p[1] + upC, p[2]];
+        },
+      };
+    }
+    if (move.kind !== "ante" || move.nth !== 0 || move.of !== 1) return null;
+    const upA = STACK_HIGH * (worth - 1);
+    return {
+      touch: plan.five,
+      letGo: plan.last,
+      holdAt: (tick: number): Vec3 => {
+        const p = plan.lowest(tick);
+        return [p[0], p[1] + upA, p[2]];
+      },
+    };
+  }
   if ((move.kind as string) === "change_out") {
     // His change: the lowest of the five, let go a step toward his first pile's place, where the table lays it.
     if (Math.hypot(move.to[0] - plan.pile[0], move.to[2] - plan.pile[2]) > SAL_OWN_RAISE.pileNearM) return null;
@@ -430,7 +503,7 @@ const raiseLyingStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> |
  * place (the roll's: the place over its top, where it does not move from).
  */
 export const salOwnRollStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null, k: number, clip: string): HandSteps | null => {
-  if (isOwnRaise(move)) return raiseStepsOf(move, base, k, clip);
+  if (isOwnNoneLying(move)) return raiseStepsOf(move, base, k, clip);
   if (isOwnRaiseLying(move)) return raiseLyingStepsOf(move, base, k, clip);
   const out = base ? outOf(base) : null;
   const plan = out ? planOf(move, out, k, clip) : null;
@@ -465,11 +538,11 @@ export const salOwnRollStepsOf = (move: Readonly<HandMove>, base: Readonly<HandS
 export const salOwnRollHand = (move: Readonly<HandMove>, steps: Readonly<HandSteps>, k: number): { since: number; at(tick: number): Vec3 } | null => {
   if (!isSalOwnRollMove(move) || move.thingKind !== "stack" || !(k >= 1)) return null;
   const roll = move.ownRoll as Vec3;
-  if (isOwnRaise(move)) {
-    // His raise with none lying: from the steps of a stack of the raise out of his hand (./pay.ts gives the lowest).
-    if (move.fromHand !== true || move.kind !== "raise") return null;
+  if (isOwnNoneLying(move)) {
+    // His raise (his ante) with none lying: from the steps of a stack of the push out of his hand (./pay.ts gives the lowest).
+    if (move.fromHand !== true || move.kind !== (isOwnAnte(move) ? "ante" : "raise")) return null;
     const top: Vec3 = [roll[0], roll[1] + ROLL_HALF_HIGH + SAL_OWN_ROLL.overRollM, roll[2]];
-    const over = STACK_HIGH * (move.of - 1 - move.nth) + PAY.cupM - SAL_OWN_RAISE.gripDownM;
+    const over = STACK_HIGH * (move.of - 1 - move.nth) + PAY.cupM - (isOwnAnte(move) ? SAL_OWN_ANTE.gripDownM : SAL_OWN_RAISE.gripDownM);
     return {
       since: steps.touch - k,
       at: (tick: number): Vec3 => {
