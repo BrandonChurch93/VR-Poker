@@ -11,8 +11,9 @@ import { carriedAt, gripFor } from "../grips";
 import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
+import { exposedPrint } from "../print-pile";
 import { BOUND, REACH, leanFor, rideShare, shoulderPull } from "../reach";
-import { HAND, handPoints, jointsOf, qFacing } from "../skeleton";
+import { HAND, handPoints, jointsOf, pinchPointLocal, qFacing } from "../skeleton";
 import { elbowFor, shoulderOf } from "../sleeve";
 
 /** One line of a script. Places on the table are [x, z] in room metres. */
@@ -137,7 +138,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const shape = port.shape(world, step.thing);
         if (!shape) return skip(step);
         const pose = graspPose(step.hand, c, shape);
-        const phases = take(step.hand, shape, pose, fromOver(step.hand, shape), takenOff(world, step.hand, shape, pose));
+        const phases = take(world, step.hand, shape, pose, fromOver(step.hand, shape), takenOff(world, step.hand, shape, pose));
         // (phases[1] is the reach to the grip: see overWhatStands)
         if (phases[1]) phases[1] = overWhatStands(world, step.hand, phases[1], shape.id);
         return fromPastIt(world, step.hand, shape, phases);
@@ -364,16 +365,22 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     return [];
   };
   /** A take. `turned`: the pose takenOff turned the grasp to; the reach keeps the time and the arc of the way to the pose not turned. */
-  const take = (hand: HandSide, shape: ThingShape, asked: HandPose, from?: Vec3, turned?: HandPose): Phase[] => {
-    const pose = turned ?? asked;
+  const take = (world: Readonly<World>, hand: HandSide, shape: ThingShape, asked: HandPose, from?: Vec3, turned?: HandPose): Phase[] => {
+    let pose = turned ?? asked;
     const over: HandPose | null = from ? { ...pose, p: add(pose.p, from) } : null;
     const grip = gripFor(hand, shape);
     const closed = closedFor(grip);
     const settle = stream.range(0.004, 0.008);
     const up: Vec3 = [0, 1, 0];
+    const eyes = eyesFirst(hand, shape.p);
+    const way = over ? [reach(hand, s[hand].p, over), reach(hand, over.p, pose, { lift: 0.002, bow: [0, 0, 0] })] : [{ ...reach(hand, s[hand].p, asked), to: pose }];
+    if (!over && shape.kind === "print") {
+      way[0] = printReach(world, hand, shape, way[0]!);
+      pose = way[0]!.to!;
+    }
     const out: Phase[] = [
-      eyesFirst(hand, shape.p),
-      ...(over ? [reach(hand, s[hand].p, over), reach(hand, over.p, pose, { lift: 0.002, bow: [0, 0, 0] })] : [{ ...reach(hand, s[hand].p, asked), to: pose }]),
+      eyes,
+      ...way,
       pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1])),
       { hand, ticks: ticks(0.1), to: { ...pose, ...closed }, holds: shape.id, ease: "both" },
       pause(hand, c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)),
@@ -624,7 +631,9 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   const REST_OVER_LIFTS_M = [0.01, 0.02, 0.03, 0.045, 0.06, 0.08];
   /** The solid hand follows the asked one a little behind (system.ts): the way read ahead is kept this much clearer, metres. */
   const REST_OVER_MORE_M = 0.004;
-  const overWhatStands = (world: Readonly<World>, hand: HandSide, ph: Phase, but = ""): Phase => {
+  const overWhatStands = (world: Readonly<World>, hand: HandSide, ph: Phase, but = ""): Phase =>
+    clearReach(world, hand, ph, but) ?? ph;
+  const clearReach = (world: Readonly<World>, hand: HandSide, ph: Phase, but: string): Phase | null => {
     const to = ph.to;
     if (!to || s[hand].holds !== null) return ph;
     const from = s[hand];
@@ -643,7 +652,52 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     const lift = ph.lift ?? 0;
     if (least(lift) >= KEEP_OFF_M + REST_OVER_MORE_M) return ph;
     for (const more of REST_OVER_LIFTS_M) if (least(lift + more) >= KEEP_OFF_M + REST_OVER_MORE_M) return { ...ph, lift: lift + more };
-    return ph;
+    return null;
+  };
+  // B9858: the middle of a developed print can put the wrist straight through
+  // the player's drink. Use a free edge of the same sheet instead. Test the
+  // real approach, not just the final wrist. Keep the reach's original time,
+  // bow and random draws, including the following reach (s.turned in take).
+  const printReach = (world: Readonly<World>, hand: HandSide, shape: ThingShape, way: Phase): Phase => {
+    const pose = way.to, half = shape.flatHalf;
+    if (!pose || !half || shape.where !== "table" || s[hand].holds !== null) return way;
+    const tilt = shape.q[0] ** 2 + shape.q[2] ** 2;
+    if (Math.min(tilt, 1 - tilt) > 1e-6) return way;
+    const grip = gripFor(hand, shape), closed = closedFor(grip);
+    const clear = (at: HandPose) => [0, 0.25, 0.5, 0.75, 1].every(k =>
+      solidClear(world, hand, at, shape.id, lerp(at.pinch, closed.pinch, k),
+        at.curl.map((v, i) => lerp(v, closed.curl[i]!, k)) as FiveFingers) >= KEEP_OFF_M + REST_OVER_MORE_M);
+    if (clear(pose)) return way;
+    const papers = port.all(world).filter(o => o.kind === "print");
+    const free = (p: ThingShape) => (p.owner === "You" || p.owner == null) &&
+      world.things.list.some(t => t.id === p.id && t.asleep && !t.data.path && t.heldBy === null);
+    if (!free(shape)) return way;
+    const pinch = pinchPointLocal(hand), shoulder = shoulderOf(hand, c);
+    const limit = Math.min(dist(pose.p, shoulder) + KEEP_OFF_FARTHER_M, BOUND.armM + REACH.leanMostM);
+    const offset = carriedAt(grip);
+    // Inside each edge, never extend a grip through a sheet above it.
+    for (const side of [1, -1]) for (const along of [0, 0.2, -0.2]) {
+      for (const [x, z] of [[along, side * 0.85], [side * 0.85, along]] as const) {
+        const point = add(add(shape.p, rot(shape.q, [x * half[0], 0, z * half[1]])), [0, 0.014, 0]);
+        if (exposedPrint(shape, papers, point, [0, -1, 0], free).id !== shape.id) continue;
+        for (const deg of [0, ...KEEP_OFF_TURNS_DEG]) for (const sign of deg ? [1, -1] : [1]) {
+          const yaw = qMul(qAxis([0, 1, 0], sign * deg * Math.PI / 180), pose.q);
+          const out = scale(rot(yaw, offset), -1);
+          for (const tip of KEEP_OFF_TIPS_DEG) {
+            const q = tidyQ(qMul(qAxis([out[2], 0, -out[0]], -tip * Math.PI / 180), yaw));
+            const p = tidy3(wristFor(q, pinch, point));
+            if (dist(p, shoulder) > limit) continue;
+            const bend = dot(rot(q, [0, 0, 1]), norm(sub(elbowFor(hand, { p, q }).elbow, p)));
+            if (bend < Math.cos(KEEP_OFF_BEND_DEG * Math.PI / 180)) continue;
+            const to = { ...pose, p, q };
+            if (!clear(to)) continue;
+            const path = clearReach(world, hand, { ...way, to }, shape.id);
+            if (path) return path;
+          }
+        }
+      }
+    }
+    return way;
   };
   // UP FIRST, THEN BACK (the lead's B1692, 3, Dec 6, 2026: "the put comes away upward before it travels"). MEASURED
   // before this: the hand that had let go rose 0.035 m and went back 0.03 m in one line, both at once. The line's
