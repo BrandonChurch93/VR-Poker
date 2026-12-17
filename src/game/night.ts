@@ -325,10 +325,16 @@ export const createNight = (options: NightOptions = {}): Night => {
       if (current.actor === "You") {
         // The nudges for a slow player. The game never moves for him.
         const nudges = nudgeTimes(current);
-        if (nudges && nudgesSaid < nudges.at.length && clock.tick - stepCameTick >= ticksOf(n, nudges.at[nudgesSaid])) {
-          record({ kind: "nudge_due", tick: clock.tick, hand: view.handNumber, about: nudges.about, which: nudgesSaid + 1, seconds: nudges.at[nudgesSaid] });
+        const nudgeIsDue = (): boolean => !!nudges && nudgesSaid < nudges.at.length && clock.tick - stepCameTick >= ticksOf(n, nudges.at[nudgesSaid]);
+        const tellNudge = (): void => {
+          record({ kind: "nudge_due", tick: clock.tick, hand: view.handNumber, about: nudges!.about, which: nudgesSaid + 1, seconds: nudges!.at[nudgesSaid] });
           nudgesSaid++;
-        }
+        };
+        // B10269 (trial): the ante's nudge is told after this tick's own moves have been tried (below), so an ante
+        // taken on the very tick the wait runs out is not nudged. The nudges of a turn, a draw and a show keep
+        // their place: they are told first, as before.
+        const anteNudge = nudges?.about === "ante";
+        if (!anteNudge && nudgeIsDue()) tellNudge();
         if (!player) {
           // His moves come from outside, on the tick each commits.
           for (const input of given) if (!game.over) tryInput(input);
@@ -355,6 +361,8 @@ export const createNight = (options: NightOptions = {}): Night => {
             }
           }
         }
+        // B10269 (trial): the ante is still waited for after this tick's moves, and its wait has run out.
+        if (anteNudge && !game.over && stillAt(current) && nudgeIsDue()) tellNudge();
       } else if (!player) {
         // What he does while a man's or the dealer's step is waited on (getting up between hands included).
         for (const input of given) if (!game.over) tryInput(input);
