@@ -53,6 +53,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 663, Dec 17, 2026, 9:22:55 AM MT. Decision needed: None. Four attachments from VR-Poker-play/out/work/lead/Status663. VR Poker - Working Look 1787 - Delivery beside the chair - 1280x360 and Working Look 1788 - Looking under the table - 1280x360 (JPG); Working Look 1789 - Boombox clearance map - 1280x691 (PNG, diagnostic, not game art). The latest finished clip remains VR Poker - Table Test 37 - Fives against nines - 1280x720, 165 frames ending before the $80 award. SHA-256 of the retained original in Status661 verified again: 3b789a677c2504ade7f818acb4463e655a37c52507bd3e171fab18831d3b20c0. No new video claimed.
+
 - Status 662, Dec 17, 2026, 9:10:22 AM MT. Decision needed: None. Five attachments from VR-Poker-play/out/work/lead/Status662. VR Poker - Working Looks 1783 to 1786: Reaching past Donnie (650x366), Fingers over the bowl, Turning with the peanut, Peanut at the fingertips (640x360 each), all JPG, plus the latest finished VR Poker - Table Test 37 - Fives against nines - 1280x720. Source copy stays in Status661/TT37.original.mp4; SHA-256 3b789a677c2504ade7f818acb4463e655a37c52507bd3e171fab18831d3b20c0. Five and a half seconds of the Q39 showdown, not the whole-hand video.
 
 - Status 661, Dec 17, 2026, 8:58:41 AM MT. Decision needed: None. Sent five attachments from VR-Poker-play/out/work/lead/Status661. New VR Poker - Table Test 37 - Fives against nines - 1280x720, private Q39 b6b2cce8a178, SHA-256 3b789a677c2504ade7f818acb4463e655a37c52507bd3e171fab18831d3b20c0. MEASURED 3,685,181 bytes, 165 frames, 30 fps, 5.5 s, 1280x720 H264, stereo AAC 48 kHz, 264000 samples per channel on its presented clock. Ends before the $80 award. VR Poker - Working Look 1779 - Show your cards, 1780 - Donnie shows fives and 1781 - Sal shows nines at 1280x720; frame 14 / 80 / 140; original prefixes 022eba865e10, eb21a06efd7c, e704e82067b8. Fourth: 1782 - Boombox delivery under the table - 1280x360, 1e67b5cf7486. Q39 fault, not the fix. Public O unchanged.
@@ -812,13 +814,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 17, 2026, 9:12 AM MT
+- Tick: Dec 17, 2026, 9:24 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 260 h 43 min (open); phase 4 260 h 43 min (open); phase 5 260 h 43 min (open); phase 6 35 h 58 min (open); phase 7 35 h 58 min (open).
-- Last status: Dec 17, 2026, 9:10 AM MT, 3 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 260 h 54 min (open); phase 4 260 h 54 min (open); phase 5 260 h 54 min (open); phase 6 36 h 10 min (open); phase 7 36 h 10 min (open).
+- Last status: Dec 17, 2026, 9:22 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -3118,6 +3120,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - Dec 17, 9:00 to 9:14 AM MT. B10332 to B10355 work: restore absent tracked sound and config inputs before counting failures; separate the two Sal mouth byte rows from gameplay. Keep the six-stack call distinct from making change; test the signed transfer, continuity, real grip and every piece to rest, apart from Vince's first step. B10349 compare O to Q39 in isolation, not an aggregate browser failure. B10350 independently replay the normal hand path on the clean pin before any recording. B10353 measure the available space before another lane. B10355 sent the three original Q39 saved nights to the payment tester, no replacement deals. No paid work, address change or quality iteration.
 - Dec 17, 9:12 to 9:14 AM MT. B10356 sent B10329 552023bf6 to the private join only; B10357 keep the third reach subject to the heights run; B10358 require a source for the boombox under a lean and keep s29 as fallback. B10359 measure hand and watch clipping, first-hand actions and distributed timing before recording. B10360 stereo takes the next browser checks serially with memory stops; B10361 separate ante patches and read queued replies; B10362 time the gag responses and measure the resource plan; B10363 coordinate the next browser pin. B10364 run Sal plus Vince v3 in an isolated Q39 copy and explicitly require one own call and all six stacks there. Keep the existing Q37 staged predecessor undisturbed.
 
+- Dec 17, 9:14 to 9:25 AM MT. B10365 to B10372, grouped from work on disk and the builders' reports: checked Sal's own roll on Q39 beside Vince v3, withheld Vince on the film grip, ran the missing-hand control, kept Sal only in 3cf14742cf0dd7294beec40b77cabf9aed26879b. Keep the candidate joins private and separate from his revision. B10373 to B10376: two optional full-hand input routes, compare the original take first; check the actual sound stops, not just lines started. B10377 get the clean Q39 assignments; B10378 vary the player's natural timing, not the audio or script; B10379 classify the interruption; B10380 use the real upper stack's outline for both mouse and controller and test putting stacks back. B10381 lead takes g40, do not duplicate g19/20; hold the red floor delivery tests and check the Sal loading test's negative cases. B10382 compare the interruption rule to the shipped words, not letter count. No release, no audio order.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3245,6 +3249,9 @@ none
 none
 
 ## Open items
+
+- Dec 17, 9:25 AM MT. MEASURED third-rough 15/15 and third-film 14/15, seed 1987, 75,000 ticks. Sal breaks his roll at 61364, pays $60 in six stacks once; first the roll, then the five plus the sixth existing stack. Film fails on stack.Vince.16 at 63292+48, the nearest finger just outside the line printed as 60.0 mm. Removing Sal's hand makes the control fail. Logs in VR-Poker-normalQ/out/work/B10317. Sal's own six-file tree matches the joiner's SL1. Retry both tiers after the correction, no looser distance.
+- MEASURED Q39 call-through over 8,820 ticks in VR-Poker-takeQ/out/work/replay/call.json: Sal wins $100 at 7286, receives the pot at 8312, second hand at 8552, balances agree at every count, no stop. Longer route B10374 report has 42 spoken starts and one stop at absolute 3836 on D4.05, before Florida. No recording or Quest proof. STATED by table: 15/18 releases matched the resting position, not 16; three unsupported. STATED by shop: s29 comes into view too late seen low. STATED by the investigator: split/change overlaps 109 to zero and Leave refunds 36 to zero; MEASURED archive digest 963cc19c509871758edb93604a527245eb11234027457ccff8234a054b9e9852. Rerun on the successor. CG bundle verified, 11 files vs Q42, tree 40391a90b9e5045eead5743ead25e5a3d8c71636, no combined pass yet. Still open: clippers, fan, keys, heights, controller pickup, browser inventory and sound interruptions. Build O unchanged; immersive headset UNKNOWN.
 
 - Dec 17, 9:14 AM MT. MEASURED independent simulation on clean Q39 b6b2cce8a178f4eb644718705596b2bd78d17590: hand.whole seed 1987, 8,820 stepped ticks, 147 s, hands digest e5ab819148c1ad9ed573e04936b932e95721885abbaf721a0251a8f64b93c527. All 18 compared fields matched, 13 hand-reader results, zero bad money, skipped cards, stand-ins or tracking misses. The lighter t222, peanut t594, buy t1661 and spray t1961 now precede hand one's ante. Sal wins the $100 pot at t7286; ten stacks his at t8312, hand two starts t8552. 40 spoken cues and one sound over the run. A scripted input rehearsal, not a recorded take or a headset visit. Check cue delay, real pictures and exact joined build before freezing. MEASURED Q39 to Q42 changes two test files and src/sound/PLAYED.md only. MEASURED restored re39 53/53; re35 192 passed, five failed, restored sound/config subset 52/52; Sal's two GLB checks still open. No full gate claimed.
 - Dec 17, 9:11 AM MT. MEASURED VR-Poker-stackQ/out/work/B10241/ride662.log: seed 1987, 75,000 ticks, one $60 debit at the 61364 exchange. roll.Sal.0 at +15, new stacks .15 to .19 at +16 and stack.Sal.1; seven pieces for 240 ticks, neither a gap nor a duplicate; three own exchanges, zero faults. Routes 14/14. Earlier reach variant in this scratch copy; do not join it. MEASURED in the two supplied G5.12 logs only two rows change, wrist 60.894 to 59.629 mm on both tiers. STATED the tonic checks pass with the span; retest on the private successor. Still open: fan carry, keys, buried money, order origin and interruptions, full combined tests, headset hardware.
@@ -3529,6 +3536,8 @@ none
 
 ## Running jobs
 
+- Dec 17, 9:25 AM MT. Lead 58967 finished both tiers, separate control and typecheck finished. 80503 complete, baseline 164 s. 44090 started 9:23:50 in VR-Poker-takeQ; serial default, call, ranks, under 200 s per job, estimate 45 s each. Original and patched default take hashes match at 2ea199057bca7a537b1f41f50197951898541bf8248ddf5a450e9470d26f3007; --ranks alone exits 2. No shipped mix or clip here. Next g40 in VR-Poker-play/out/work/lead/B10285/source with one worker. One lead test or compiler, no local captures below 5120 MiB.
+
 - Dec 17, 9:14 AM MT. Earlier 76288 finished, see Open items. Lead B10329 tests 25/25, commit 552023bf6d487ce0fa4068b1d89a528b5dbb8be4; 82338 independent Q39 hand rehearsal finished 9:12:27, JSON in VR-Poker-normalQ/out/work/phase7proof/independent.json. 58967 started 9:14:12 in VR-Poker-normalQ, one worker, film then rough, test + route group, 90 to 150 s each, logs out/work/B10317/third-*.log. Follow with a missing-hand control and isolated tsc. Do not capture here below 5120 MiB; no purchased work.
 
 - Dec 17, 8:58 AM MT. MEASURED Table Test 37 done, verified and delivered. 76288 one local worker still running g39 audio after re36-38, then interrupted g35; bound 10:05 AM MT, split if needed. g06 transferred. Logs VR-Poker-play/out/work/lead/B10285/re*-659.log. Lead next on VR-Poker-stackQ (Sal on 9d135ff6c, separate staged onmove.ts) and B10329 on Q39. One lead worker OR compiler, no lead capture below 5120 MiB; only 2.3 GiB free. Do not touch the shared browser, a buyer or protected sources.
@@ -3751,6 +3760,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 17, 9:24 AM MT. MEASURED ten active. Return limits AM MT: whole_game_joiner 11:09 K4 then CG and roster; whole_hand_renderer 11:08 alternate approach and word timing; stereo_replay_builder 11:10 physics and visitors; shop_wire_builder 11:05 seated menu, clippers and delivery; shop_builder 10:30 floor path and pickup; talk_builder 11:05 ante and D4.05; table_builder_twenty 10:56 upper stack, fan and release; men_builder 11:10 Vince's return grip, posture; sal_scene_second 11:08 fan and keys; puppet_state_investigator 10:40 refund controls then g00 and browsers. No manager.
 
 - Dec 17, 9:14 AM MT. MEASURED ten running. AM MT return limits: whole_game_joiner 11:09 private pin and browser roster; whole_hand_renderer 11:08 input/clearance and tooling; stereo_replay_builder 11:10 physics and guarded browser lane; shop_wire_builder 11:05 seated 18 and mouse; shop_builder 10:30 boombox; talk_builder 11:05 g13 then ante and queued replies; table_builder_twenty 10:56 stack and fan; men_builder 11:10 heights, wrists and g23/04/05; sal_scene_second 10:10 keys and fan; puppet_state_investigator 10:40 saved nights, refund and change. No manager.
 
@@ -5839,6 +5850,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 17 after 9:22:55 AM MT. Status 663 record and clock on f51feecd493e5b771acbdd191a67bc0770e13d85. Gameplay work stays private. No deploy.
+
 - Dec 17 after 9:10:22 AM MT. Status 662 journal and clock on 5e41836185c87195b96aa026351fa22f83b6eb55. Private gameplay stays off main, no deployment.
 
 - Dec 17 after 8:58:41 AM MT. Status 661 on aa13c4ba74de4025bc0149f9da406a694f12730c. Clock and journal only to main, no gameplay or deployment change.
@@ -6073,6 +6086,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 17, 2026, 9:22:55 AM MT. Status 663 delivered directly with looks 1787 to 1789 and Table Test 37, routine notification suppressed, no held items. At 9:24 verified the files in /tmp/vr-proof662.g8OsLYxc/out/pictures: 15 hashes, 16 independent blobs against Git, 14 configured keys. Clock 0/36 quality hours, 18 reserved; no judgments or lowest unit. MEASURED Q39 ledger: 501 eleven_v4 rows 16,909 and 341 effects 8,498, total 25,407 of 25,000 (407 over), no new spend. Next routine window 9:32:55 to 9:52:55 AM MT.
 
 - Dec 17, 2026, 9:10:22 AM MT. Status 662 delivered directly with Working Looks 1783 to 1786 and Table Test 37. Routine notification suppressed; held notifications none. MEASURED copies /tmp/vr-proof662.g8OsLYxc/out/pictures verified again 9:12 AM MT: 15 hashes, 16 independent blobs and all 14 keys in tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Ten active builders. MEASURED Q39 ledger exactly matches the counted copy: 501 V4 rows 16,909, 341 effects 8,498, total 25,407 of 25,000, 407 over. No new call. Phases 0 to 2 done, quality paused at 0/36 h, 18 reserved, scores not set. Status 663 window 9:20:23 to 9:40:22 AM MT.
 
