@@ -774,3 +774,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED Q28 70c4da9185d5 (private): gestures 2 rows red of 4 (rough and film "acts seen on the actual route"), faces 2 files 99/99; before-control Q27 7fb789a6b759 faces 2 red of 95 (F1.12, spoken handoff).
 - B10245 (tests/engine.night-lobby-reset.test.ts only) built as side trial L1 d4c4a59012fb on Q32, not on the line; queued with a Q32 before-control.
 - Queue running: Q28 g_10 six + markhold, then Q29, Q31, Q32, L1, tip-b, Q13 ballback/by-hands, g_19. Nothing pushed but this note. A headset: UNKNOWN.
+
+### Dec 17, 6:57 AM MT — heartbeat (whole_game_joiner)
+- Private line past Q29 730cb4f45c0a: Q32 2ad05f5b9a1f (B10242), Q33/Q34 b6ad71f6914f (B10237 pair), Q35 6002070dd8c6 (B10256A), Q36 f3526e9e6c2d (B10259), Q37 9d135ff6cbd3 (merge of B10247 built on Q29; three-way, no hand edit). MEASURED tsc 0 on Q32, Q35, Q36, Q37.
+- MEASURED: Q31 men.test + men.walk 32/32 (Q29 before: 2 red of 32); Q32 fanlay 4/4; Q29 markhold 4/4; Q28 g_10 six files 13 red rows as on Q13.
+- B10245 side trial L1 d4c4a59012fb: file 4/4, halves 12.0 s and 57.0 s; Q32 before: the one row timed out at 60 s. Not on the line.
+- I stopped my own Q28 tip-b run at 6:55 to put the lead's three patches first; it is queued again on Q37. Nothing pushed but this note. A headset: UNKNOWN.
