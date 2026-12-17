@@ -44,6 +44,47 @@ const makeVessel = (
 };
 
 describe("broken glass, whiskey, and beer smash draw (B8141 / B8163)", () => {
+  it.each(["glass", "whiskey_bottle", "beer_bottle"] as const)(
+    "draws no puddle for an empty %s without moving its shards, even on reuse (B10190)", (kind) => {
+      const drawer = makeBrokenDraw();
+      const dry = makeVessel("first", kind, { broken: true });
+      const wet = makeVessel("second", kind, { broken: true, p: [-0.2, 0, 0.3] });
+      const batch = (part: string) => drawer.group.getObjectByName(`broken.${kind}.${part}`) as THREE.InstancedMesh;
+      const frame = (tick: number, ...things: Thing[]) => {
+        drawer.begin();
+        for (const t of things) drawer.put(t, t.p, t.q, tick);
+        drawer.end();
+        const m = batch("shards");
+        return [...m.instanceMatrix.array.slice(0, 16 * m.count)];
+      };
+      try {
+        // Old captures had no pre-impact level and always showed a puddle.
+        const before = frame(104, dry, wet);
+        expect(before.length).toBeGreaterThan(0);
+        expect(batch("spill").userData.rows).toEqual(["first", "second"]);
+        dry.data.brokeFill = 0;
+        wet.data.brokeFill = 0.25;
+        expect(frame(104, dry, wet)).toEqual(before);
+        expect(batch("base").userData.rows).toEqual(["first", "second"]);
+        expect(batch("spill").userData.rows).toEqual(["second"]);
+        expect(batch("spill").count).toBe(1);
+        frame(180, dry);
+        expect(batch("spill").count).toBe(0);
+        expect(batch("spill").visible).toBe(false);
+        expect(batch("spill").userData.rows).toEqual([]);
+        expect(batch("base").count).toBe(1);
+        expect(batch("shards").count).toBe(before.length / 32);
+        frame(100, wet);
+        expect(batch("spill").visible).toBe(true);
+        expect(batch("spill").userData.rows).toEqual(["second"]);
+        frame(200);
+        expect(batch("spill").count).toBe(0);
+      } finally {
+        drawer.dispose();
+      }
+    },
+  );
+
   it("distinguishes held intact drinks from released smashed drinks and ignores away or non-vessel kinds", () => {
     const heldGlass = makeVessel("glass.you", "glass", { where: "hand", heldBy: "right" });
     const releasedBrokenGlass = makeVessel("glass.you", "glass", {
