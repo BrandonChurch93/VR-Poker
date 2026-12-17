@@ -30,7 +30,7 @@ import { poseClayHand } from "../src/hands/clay-pose";
 import { dist } from "../src/hands/math";
 import { BOUND } from "../src/hands/reach";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
-import { BOOM_CLEAR, EJECT, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { BOOM_CLEAR, EJECT, TURNS, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { KINDS } from "../src/scenes/table/kinds";
@@ -583,5 +583,65 @@ describe("an empty hand keeps out of the boombox the other hand has, by the mous
       expect(t.sounds).toEqual(madeUp ? ["tape.buttons", "tape.hiss", TAPE] : ["tape.buttons", "tape.load", "tape.hiss", TAPE]);
       expect(t.otherAll).toBe(0);
     }
+  }, 300_000);
+
+  // A REAL STOP, the source and its ways untouched (the lead's B10066, Dec 17, 2026: "keep a real negative control,
+  // not a weaker assertion"). The four far places of the row above have had a way since the boombox is brought to
+  // him, so nothing real is refused there and its stop is a made-up one. Here one is refused as the source stands:
+  // the left hand carries it, leaned to it with E held, turned to him by F once, and the way from where the right
+  // hand rests out past the boombox's end goes through the boombox (mouse.ts, `eject`, "ONE ALREADY TURNED TO HIM").
+  // SEEN RED with that refusal taken out of `eject` for the run (see the commit). AN OPEN MISS, and recovered by
+  // sitting back: the same boombox turned the same way, one press.
+  it("a real stop, nothing made up: the left hand carries it leaned to it, turned to him by F once, and the right hand's way out past its end goes through it: Shift and T is no press, no sound, no reach begun, no point of the hand in it and nothing left waiting; sat back, turned the same way, it is pressed once with no skin in it", () => {
+    const n = bought();
+    const { world } = n;
+    lookAtIt(n);
+    tab(n);
+    n.step(10);
+    expect(take(n)).toBe("left");
+    n.key("turn", true);
+    n.step(2);
+    n.key("turn", false);
+    n.step(100);
+    const state = () => {
+      const st = (n.mouse.save() as { s: { ejecting?: unknown; left: { turn: number }; right: { mode: string; line: unknown[]; holds: unknown } } }).s;
+      return { waiting: st.ejecting ?? null, turn: TURNS[st.left.turn], mode: st.right.mode, line: st.right.line.length, holds: st.right.holds ?? null };
+    };
+    const before = state();
+    expect(before.turn).toBe("you");
+    expect(before.waiting).toBeNull();
+    const rest = seen(n, 30);
+    expect(rest.otherAll, "the resting hand, every point").toBe(0);
+    const at: Vec3 = [world.hands.right.wrist.p[0], world.hands.right.wrist.p[1], world.hands.right.wrist.p[2]];
+    let moved = 0;
+    const e = seen(n, 200, (i) => {
+      tKey(n, true)(i);
+      moved = Math.max(moved, dist(at, world.hands.right.wrist.p));
+    });
+    moved = Math.max(moved, dist(at, world.hands.right.wrist.p));
+    say("the left hand carries, leaned, turned to him, the source as it is: Shift and T", n, e);
+    console.log(`  the right wrist went at most ${(moved * 1000).toFixed(1)} mm from where it rested; the mouse has ${JSON.stringify(state())}`);
+    expect(e.comings, "a fingertip came onto a key").toBe(0);
+    expect(e.otherSkin, "the pressing hand's skin").toBe(0);
+    expect(e.otherAll, "the pressing hand, every point, every tick").toBe(0);
+    expect(e.sounds).toEqual([]);
+    expect(e.uses).toEqual([]);
+    expect(moved, "a reach begun").toBeLessThan(0.001);
+    expect(world.shop?.tapeDoorOpen).toBe(false);
+    expect(state(), "the mouse's own state after the miss").toEqual(before);
+    expect(world.hands.left.holds).toBe(n.box()!.id);
+    // sat back, turned the same way: the same key, once
+    n.key("lean", false);
+    n.step(150);
+    expect(state().turn).toBe("you");
+    const r = seen(n, 200, tKey(n, true));
+    say("  sat back, turned the same way: Shift and T", n, r);
+    expect([...r.keys]).toEqual(["eject"]);
+    expect(r.comings).toBe(1);
+    expect(r.sounds).toEqual(["tape.buttons"]);
+    expect(r.otherSkin, "the pressing hand's skin").toBe(0);
+    expect(r.heldSkin, "the carrying hand's skin").toBe(0);
+    expect(world.shop?.tapeDoorOpen).toBe(true);
+    expect(world.hands.left.holds).toBe(n.box()!.id);
   }, 300_000);
 });
