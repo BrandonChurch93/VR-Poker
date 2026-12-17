@@ -717,17 +717,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     boxes.sort((a, b) => a.enter - b.enter || (a.shape.id < b.shape.id ? -1 : 1));
     const box = boxes[0];
     if (box && (!best || best.t - Math.max(best.shape.radius, best.shape.halfHeight, best.shape.halfLength ?? 0) > box.enter)) best = { shape: box.shape, t: box.t, off: box.off };
-    // From the seat a small thing behind an empty bowl can be closer to this
-    // ray than the bowl's center. A press through the opening cannot name a
-    // thing below the rim beyond its wall. Keep direct presses beside it.
-    if (best && best.shape.where === "table" && best.shape.kind !== "peanut_bowl" && d[1] < -1e-6 && port.emptyBowlAt) {
+    // B9930: the whole rim disk hides low objects beyond the bowl, full or
+    // empty. The smaller nutPointed circle still decides peanut vs bowl.
+    if (best && best.shape.where === "table" && best.shape.kind !== "peanut_bowl" && d[1] < -1e-6) {
       const picked = best.shape;
       for (const bowl of everything(world)) {
         if (bowl.kind !== "peanut_bowl" || bowl.where !== "table") continue;
         const rim = bowl.p[1] + bowl.halfHeight;
-        if (picked.p[1] + picked.halfHeight >= rim || best.t <= (rim - headAt[1]) / d[1]) continue;
+        const enter = (rim - headAt[1]) / d[1];
+        if (enter <= 0 || best.t <= enter || picked.p[1] + picked.halfHeight >= rim) continue;
         if (Math.hypot(picked.p[0] - bowl.p[0], picked.p[2] - bowl.p[2]) <= bowl.radius) continue;
-        if (nutPointed(world, side, bowl) && port.emptyBowlAt(world, bowl.p, side) === bowl.id) return bowl;
+        if (Math.hypot(headAt[0] + d[0] * enter - bowl.p[0], headAt[2] + d[2] * enter - bowl.p[2]) <= bowl.radius) return bowl;
       }
     }
     // A STACK OF HIS THAT LIES UNDER ANOTHER IS NOT TAKEN OUT FROM UNDER IT: THE PRESS TAKES THE TOP STACK OF THAT PILE
