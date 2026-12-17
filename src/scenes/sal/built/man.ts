@@ -38,7 +38,7 @@ import { makePayArm, payHoldAt } from "./pay";
 import { fineSeamOf, makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
-import { KEYS_TAKE, keysLeanAt, keysMendAt, keysPlanAt, keysTakeIn, keysTurnAt } from "./keys";
+import { KEYS_TAKE, keysLeanAt, keysMendAt, keysOtherAt, keysOtherLiftAt, keysPlanAt, keysTakeIn, keysTurnAt, type KeysGame } from "./keys";
 import { rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt, rollBreakSquareAt } from "./rollbreak";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
@@ -2513,7 +2513,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         // A roll of the player's he breaks (./rollbreak.ts): the same rig and the same rules, another way of the hold.
         const broke = slid ? null : rollBreakIn(worldThings, safeTick);
         // The keys the player staked and lost (./keys.ts; the lead's B9509): the same rig and the same rules again.
-        const took = slid || broke ? null : keysTakeIn(worldThings, safeTick, s);
+        const took = slid || broke ? null : keysTakeIn(worldThings, safeTick, s, (safeWorld as { game?: KeysGame | null }).game ?? null);
         const back = slid ?? broke ?? took;
         if (back) {
           body.holds.L.getWorldPosition(restHoldV);
@@ -2543,14 +2543,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           if (servePlan) {
             const otherSide = servePlan.side === "L" ? "R" : "L";
             const other = slideRest[otherSide];
-            for (let i = 0; i < other.bones.length; i++) other.bones[i]!.quaternion.slerp(other.q[i]!, servePlan.armWeight);
+            // The keys: by the take's own ease (./keys.ts `keysOtherAt`, the lead's B10020: the plan's weight is whole
+            // from the take's second tick, and his left wrist went 242.0 mm in that tick).
+            const otherIn = took ? keysOtherAt(took, safeTick, s) : servePlan.armWeight;
+            for (let i = 0; i < other.bones.length; i++) other.bones[i]!.quaternion.slerp(other.q[i]!, otherIn);
             const hand = reachArms[otherSide === "L" ? 0 : 1]!.hand;
             if (hand) {
               root.updateMatrixWorld(true);
               hand.getWorldPosition(_slideOtherP);
               // On the way to its rest it goes over an arc, none at either end (MEASURED without, seed 1: a
               // bone of a finger 14.5 mm inside the glass's wall under its rim on 5 ticks of the way).
-              if (safeTick < back.touch) _slideOtherP.y += (took ? KEYS_TAKE.otherLiftM : SLIDE_BACK.otherLiftM) * Math.sin(Math.PI * servePlan.armWeight);
+              if (took) _slideOtherP.y += KEYS_TAKE.otherLiftM * keysOtherLiftAt(took, safeTick, s);
+              else if (safeTick < back.touch) _slideOtherP.y += SLIDE_BACK.otherLiftM * Math.sin(Math.PI * servePlan.armWeight);
               hand.getWorldQuaternion(_slideOtherQ);
               slideOtherKept = true;
             }

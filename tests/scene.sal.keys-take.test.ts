@@ -14,6 +14,18 @@
 //
 // THE MEASURE: his hold of the plan's side (`body.holds`, the middle of his grip) as drawn, against the ring's
 // middle as the table draws it on that tick (`drawnOnMove`, else where the world has it).
+//
+// THE WAY HOME IN THE GAP BEFORE THE HAND'S END (the lead's B10048 and B10072, Dec 17, 2026: "use the full gap but
+// finish before the gather"; "yes to passing w.game in both test reads, only if the test still covers every
+// original frame as well as the new join and checks both edges with an unchanged bar. On the later gather frames
+// compare the actual wrist against the unmodified gather, not a shorter observation window"). The plan is read as
+// the man reads it, with the game (`keysTakeIn`'s fourth); the plan as it was read before, without the game, is
+// read beside it (`wasLast`). On every frame the first has and the tick after its last: the hold's step under the
+// table's most, the bar as it was (the new join). On every frame after that to the tick after the last of the
+// plan as it was (THE ORIGINAL FRAMES, none dropped): his hold is drawn a second time from the same world and
+// tick with the ring taken out of the list, so no take of his is on, and the two are the same place: nothing of
+// the take is on his hand there. The hold's own step on those frames is read against the same bar in a case of
+// its own, the last of this file.
 import { mkdirSync, writeFileSync } from "node:fs";
 import * as THREE from "three";
 import { afterAll, describe, expect, it } from "vitest";
@@ -62,11 +74,19 @@ interface Case {
   /** An order of the game is put in his inbox this many ticks into his "take the keys". */
   cutAtAge?: number;
 }
-interface Row { now: string; tick: number; age: number; hold: number[]; ring: number[]; world: number[]; far: number; flat: number; step: number; bone: number; part: string }
+interface Row {
+  now: string; tick: number; age: number; hold: number[]; ring: number[]; world: number[]; far: number; flat: number; step: number; bone: number; part: string;
+  /** His hold drawn of the same world and tick with no ring in the list (no take of his), on the original frames after the plan's last; else absent. */
+  bare?: number[];
+  /** His other wrist (the bone `hand_` of the side the plan does not have) in the room, and its step from the tick before (B10020). */
+  other: number[]; otherStep: number;
+}
 interface Read {
   name: string; tier: Tier; side: "L" | "R"; from: number[]; to: number[]; since: number; until: number; grab: number; release: number;
   lostAt: number; worldMoved: number; drawnMoved: number; down: number; drawnDown: number; cues: number[]; cutAt: number; stamped: boolean;
   tiedReach: number; tiedMoved: boolean; touch: number; letGo: number; rows: Row[]; owner: string | null; planFirst: number; planLast: number;
+  /** The last tick the plan had him as it was read before B10048, without the game (`letGo + homeTicks`, or sooner under an action that cut it); -1: none. */
+  wasLast: number;
   /** B9600: each count of things of the kind "keys" the world held on a tick of the night (every tick stepped), and their ids. */
   rings: number[]; ringIds: string[];
   /** B9600: each count of objects in his drawn rig, read after every tick drawn: a ring of his own would be one more. */
@@ -89,6 +109,14 @@ const stepsHeld = (r: Read, T: string): void => {
   for (const x of planned(r)) expect(x.step, `${T} tick ${x.tick} (age ${x.age}): the hold's step ${mm(x.step)} mm`).toBeLessThanOrEqual(x.tick <= r.touch ? reach : STEPS.stepMostM);
 };
 /**
+ * HIS OTHER WRIST (the lead's B10020, Dec 17, 2026: "no wrist teleport"): no step of it over the table's most for
+ * a hand, on any tick the plan has him and the tick after it. MEASURED before ./keys.ts `keysOtherAt`, seed 7, the
+ * five night, both tiers: 242.0 mm into the take's second tick.
+ */
+const otherSteps = (r: Read, T: string): void => {
+  for (const x of planned(r)) expect(x.otherStep, `${T} tick ${x.tick} (age ${x.age}): his other wrist's step ${mm(x.otherStep)} mm`).toBeLessThanOrEqual(STEPS.stepMostM);
+};
+/**
  * ONE ring, by count (the lead's B9600): on every tick of the night the world holds exactly one thing of the kind
  * "keys", the same one, and his drawn rig holds the same number of objects on every tick drawn: he is given no
  * ring of his own to carry, the one the table draws is the one he takes.
@@ -107,6 +135,21 @@ const ringSteps = (r: Read, T: string): void => {
 };
 /** The rows of the ticks the plan has him, and the one after its last. */
 const planned = (r: Read): Row[] => r.rows.filter((x) => r.planFirst >= 0 && x.tick >= r.planFirst && x.tick <= r.planLast + 1);
+/** THE ORIGINAL FRAMES the plan no longer has: after the tick after its last, to the tick after the last of the plan as it was read without the game. */
+const original = (r: Read): Row[] => r.rows.filter((x) => r.planFirst >= 0 && x.tick > r.planLast + 1 && x.tick <= r.wasLast + 1);
+/**
+ * On every original frame: a second draw was made, and his hold is where it is drawn with no ring in the list
+ * (no take of his): the actual hold against the unmodified performance, the gather among them (B10072).
+ */
+const originalBare = (r: Read, T: string): void => {
+  expect(r.wasLast, `${T}: the plan as it was read lasts no less than the plan`).toBeGreaterThanOrEqual(r.planLast);
+  const rows = original(r);
+  expect(rows.length, `${T}: every original frame is read (plan to ${r.planLast}, as it was to ${r.wasLast})`).toBe(Math.max(0, r.wasLast - r.planLast));
+  for (const x of rows) {
+    expect(x.bare, `${T} tick ${x.tick} (age ${x.age}): no second draw`).toBeDefined();
+    expect(Math.hypot(x.hold[0]! - x.bare![0]!, x.hold[1]! - x.bare![1]!, x.hold[2]! - x.bare![2]!), `${T} tick ${x.tick} (age ${x.age}, ${x.now}): the hold from where it is with no take`).toBeLessThan(1e-6);
+  }
+};
 const men = new Map<Tier, BuiltSal>();
 const reads: Read[] = [];
 const kept = new Map<string, Read[]>();
@@ -132,8 +175,9 @@ const play = async (c: Case): Promise<Read[]> => {
   const ring = w.things.list.find((t) => t.kind === "keys")! as Thing;
   const offs = [...men.values()].map((m) => registerSalHandSteps(m, cfg));
   const out = new Map<Tier, Read>();
-  for (const tier of men.keys()) out.set(tier, { name: c.name, tier, side: "R", from: [], to: [], since: -1, until: -1, grab: -1, release: -1, lostAt: -1, worldMoved: -1, drawnMoved: -1, down: -1, drawnDown: -1, cues: [], cutAt: -1, stamped: false, tiedReach: 0, tiedMoved: false, touch: -1, letGo: -1, rows: [], owner: null, planFirst: -1, planLast: -1, rings: [], ringIds: [], rigObjects: [] });
+  for (const tier of men.keys()) out.set(tier, { name: c.name, tier, side: "R", from: [], to: [], since: -1, until: -1, grab: -1, release: -1, lostAt: -1, worldMoved: -1, drawnMoved: -1, down: -1, drawnDown: -1, cues: [], cutAt: -1, stamped: false, tiedReach: 0, tiedMoved: false, touch: -1, letGo: -1, rows: [], owner: null, planFirst: -1, planLast: -1, wasLast: -1, rings: [], ringIds: [], rigObjects: [] });
   const last = new Map<Tier, THREE.Vector3>();
+  const lastOther = new Map<Tier, THREE.Vector3>();
   let staked = false, laid = false, lostAt = -1, since = -1, until = -1, grab = -1, release = -1, cutAt = -1, tiedAt: number[] | null = null;
   let from: number[] = [];
   const v = new THREE.Vector3();
@@ -167,7 +211,7 @@ const play = async (c: Case): Promise<Read[]> => {
       }
       // A tied keys hand: no take of his, and the ring where it lay, until the hand is lost.
       if (tiedAt && lostAt < 0) {
-        const take = keysTakeIn(w.things.list, w.tick, sal as never);
+        const take = keysTakeIn(w.things.list, w.tick, sal as never, w.game as never);
         for (const r of out.values()) {
           if (take) r.tiedReach++;
           if (ring.p.some((n, j) => Math.abs(n - tiedAt![j]!) > 1e-9)) r.tiedMoved = true;
@@ -184,10 +228,21 @@ const play = async (c: Case): Promise<Read[]> => {
         cutAt = w.tick;
         sal.inbox.push({ action: "nod", must: true });
       }
-      const take = keysTakeIn(w.things.list, w.tick, sal as never);
+      const take = keysTakeIn(w.things.list, w.tick, sal as never, w.game as never);
+      // The plan as it was read before B10048 (no game): its frames are read still (the original frames).
+      const takeWas = keysTakeIn(w.things.list, w.tick, sal as never);
       const side = keysSideOf(from as [number, number, number]);
       for (const [tier, man] of men) {
         const r = out.get(tier)!;
+        // An original frame the plan no longer has, and the tick after the last of them: his hold with no ring in
+        // the list, drawn first (the draw the rows are read from is the last of the tick, as it was).
+        let bare: number[] | undefined;
+        if (since >= 0 && !take && (takeWas || (r.wasLast >= 0 && w.tick === r.wasLast + 1))) {
+          man.drawAt({ ...w, things: { ...w.things, list: w.things.list.filter((t) => t.kind !== "keys") } } as World, w.tick);
+          man.root.updateMatrixWorld(true);
+          const b = man.body.holds[side].getWorldPosition(new THREE.Vector3());
+          bare = [b.x, b.y, b.z];
+        }
         const shown = man.drawAt(w, w.tick);
         man.root.updateMatrixWorld(true);
         const hold = man.body.holds[side].getWorldPosition(new THREE.Vector3());
@@ -201,8 +256,12 @@ const play = async (c: Case): Promise<Read[]> => {
           bone = Math.min(bone, o.getWorldPosition(v).distanceTo(new THREE.Vector3(at[0], at[1], at[2])));
         });
         const was = last.get(tier);
-        r.rows.push({ now: `${shown.now.name}#${shown.now.step} ${shown.now.as} | ${sal.action}`, tick: w.tick, age: since < 0 ? NaN : w.tick - since, hold: [hold.x, hold.y, hold.z], ring: [at[0], at[1], at[2]], world: [...ring.p], far: Math.hypot(hold.x - at[0], hold.y - at[1], hold.z - at[2]), flat: Math.hypot(hold.x - at[0], hold.z - at[2]), step: was ? hold.distanceTo(was) : 0, bone, part: drawn ? drawn.part : "world" });
+        const otherNow = man.root.getObjectByName(`hand_${side === "R" ? "L" : "R"}`)!.getWorldPosition(new THREE.Vector3());
+        const otherWas = lastOther.get(tier);
+        lastOther.set(tier, otherNow);
+        r.rows.push({ now: `${shown.now.name}#${shown.now.step} ${shown.now.as} | ${sal.action}`, tick: w.tick, age: since < 0 ? NaN : w.tick - since, hold: [hold.x, hold.y, hold.z], ring: [at[0], at[1], at[2]], world: [...ring.p], far: Math.hypot(hold.x - at[0], hold.y - at[1], hold.z - at[2]), flat: Math.hypot(hold.x - at[0], hold.z - at[2]), step: was ? hold.distanceTo(was) : 0, bone, part: drawn ? drawn.part : "world" , ...(bare ? { bare } : {}), other: [otherNow.x, otherNow.y, otherNow.z], otherStep: otherWas ? otherNow.distanceTo(otherWas) : 0 });
         last.set(tier, hold);
+        if (takeWas) r.wasLast = w.tick;
         if (take) {
           if (r.planFirst < 0) r.planFirst = w.tick;
           r.planLast = w.tick;
@@ -233,10 +292,13 @@ const play = async (c: Case): Promise<Read[]> => {
     const most = (f: (x: Row) => number, rows = r.rows): number => rows.reduce((m, x) => Math.max(m, f(x)), 0);
     console.log(
       `KEYS ${r.tier} "${r.name}": side ${r.side}; ring from ${r.from.map(mm).join(",")} to ${r.to.map(mm).join(",")} owner ${r.owner}; lost ${r.lostAt}; action ${r.since}..${r.until}; grab ${r.grab} release ${r.release}; ` +
-        `touch ${r.touch} letGo ${r.letGo}; cut ${r.cutAt}; world first moved ${r.worldMoved} down ${r.down}; drawn first moved ${r.drawnMoved} down ${r.drawnDown}; cues ${r.cues.join(",")}; plan ${r.planFirst}..${r.planLast}; ` +
+        `touch ${r.touch} letGo ${r.letGo}; cut ${r.cutAt}; world first moved ${r.worldMoved} down ${r.down}; drawn first moved ${r.drawnMoved} down ${r.drawnDown}; cues ${r.cues.join(",")}; plan ${r.planFirst}..${r.planLast} (as it was read, to ${r.wasLast}); ` +
         `rings in the world ${r.rings.join(",")} (${r.ringIds.join(",")}), objects in his rig ${r.rigObjects.join(",")}; hold to ring from touch to let go: most ${mm(most((x) => x.far, carry))} mm (flat ${mm(most((x) => x.flat, carry))}), at touch ${carry[0] ? mm(carry[0].far) : "-"} at let go ${carry.length ? mm(carry[carry.length - 1]!.far) : "-"}; nearest bone of the hand most ${mm(most((x) => x.bone, carry))} mm; ` +
-        `hold's longest step while the plan has him ${mm(most((x) => x.step, planned(r)))} mm at age ${planned(r).reduce((b, x) => (x.step > b.step ? x : b), planned(r)[0] ?? r.rows[0]!).age} (on the reach ${mm(most((x) => x.step, planned(r).filter((x) => x.tick <= r.touch)))}); tied: takes ${r.tiedReach}, moved ${r.tiedMoved}`,
+        `hold's longest step while the plan has him ${mm(most((x) => x.step, planned(r)))} mm at age ${planned(r).reduce((b, x) => (x.step > b.step ? x : b), planned(r)[0] ?? r.rows[0]!).age} (on the reach ${mm(most((x) => x.step, planned(r).filter((x) => x.tick <= r.touch)))}); his other wrist's longest ${mm(most((x) => x.otherStep, planned(r)))} mm at age ${planned(r).reduce((b, x) => (x.otherStep > b.otherStep ? x : b), planned(r)[0] ?? r.rows[0]!).age}; tied: takes ${r.tiedReach}, moved ${r.tiedMoved}`,
     );
+  }
+  if (process.env.KEYS_TAKE_ROWS && c.name.includes(process.env.KEYS_TAKE_ROWS)) {
+    for (const r of list) console.log(`ROWS ${r.tier} "${r.name}" since ${r.since} touch ${r.touch} letGo ${r.letGo} plan ${r.planFirst}..${r.planLast} as it was to ${r.wasLast}\n` + r.rows.filter((x) => x.tick >= r.since - 6).map((x) => `  ${x.tick} age ${x.age} step ${mm(x.step)} other ${mm(x.otherStep)} hold (${x.hold.map((n) => (n * 1000).toFixed(0)).join(", ")})${x.bare ? ` bare (${x.bare.map((n) => (n * 1000).toFixed(0)).join(", ")})` : ""} ${x.part} | ${x.now}`).join("\n"));
   }
   kept.set(c.name, list);
   return list;
@@ -285,6 +347,9 @@ describe.skipIf(!TIERS.every((t) => builtOnDisk(t)))("Sal takes the keys the pla
         for (const x of carry) expect(x.far, `${T} tick ${x.tick} (age ${x.age}): the hold ${mm(x.far)} mm from the ring's middle`).toBeLessThanOrEqual(STEPS.touchMostM);
         // No step of the hold over the table's most for a hand, on any tick the plan has him and the tick after it.
         stepsHeld(r, T);
+        otherSteps(r, T);
+        // The original frames after it: nothing of the take on his hand (their own steps: the last case of this file).
+        originalBare(r, T);
         // ONE ring (the lead's B9551): from the tick after the let go it lies drawn at its place and does not move again,
         // while his action ends, his hand goes home and the world's ring comes to rest; no step of it over the table's most.
         for (const x of r.rows.filter((y) => y.tick > r.letGo)) expect(Math.hypot(x.ring[0]! - r.to[0]!, x.ring[1]! - r.to[1]!, x.ring[2]! - r.to[2]!), `${T} tick ${x.tick}: the drawn ring off its place after the let go`).toBeLessThan(1e-6);
@@ -321,6 +386,8 @@ describe.skipIf(!TIERS.every((t) => builtOnDisk(t)))("Sal takes the keys the pla
       expect(r.down, T).toBeGreaterThan(r.worldMoved);
       ringSteps(r, T);
       stepsHeld(r, T);
+      otherSteps(r, T);
+      originalBare(r, T);
     }
   }, 240_000);
 
@@ -333,6 +400,28 @@ describe.skipIf(!TIERS.every((t) => builtOnDisk(t)))("Sal takes the keys the pla
       expect(r.owner, T).toBe("Sal");
       ringSteps(r, T);
       stepsHeld(r, T);
+      otherSteps(r, T);
+      originalBare(r, T);
     }
   }, 240_000);
+
+  // OPEN, AND KEPT RED (the lead's B10072: "report remaining >60 mm there as a separate open motion issue"). The
+  // bar is the one it was, on the frames it was read on. MEASURED Dec 17, 2026 on men_builder's 155de99fcb with the
+  // way home in the gap, seed 7, rough and film: the take's plan ends on 13233, the hand's end is 13234, "gather
+  // the cards" begins 13236, and on 13248 (the tick after the last of the plan as it was) the hold goes 65.6 mm:
+  // the fourth pose of sal.action.pull-in-the-pot.1, the same place with no ring in the list (`originalBare`).
+  it("OPEN: the hold's own step on the original frames after the take, the gather's poses among them, the bar as it was", async () => {
+    const over: string[] = [];
+    let read = 0;
+    for (const c of CASES) {
+      for (const r of await play(c)) {
+        for (const x of original(r)) {
+          read++;
+          if (x.step > STEPS.stepMostM) over.push(`${r.tier} ${r.name} tick ${x.tick} (age ${x.age}, ${x.now}): ${mm(x.step)} mm`);
+        }
+      }
+    }
+    expect(read, "original frames read").toBeGreaterThan(0);
+    expect(over, `steps of the hold over ${mm(STEPS.stepMostM)} mm on ${read} original frames, with no take on them`).toEqual([]);
+  }, 600_000);
 });

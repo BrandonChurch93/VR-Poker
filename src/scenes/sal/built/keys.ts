@@ -116,7 +116,40 @@ export interface KeysTake {
   stamped: boolean;
   /** A take cut before the stamp: the ticks his action was given at its start (his state's `before.span`), where the world says them. */
   given?: number;
+  /** The ticks of the way home where the game's next scheduled step is the hand's end and comes sooner than `homeTicks` (`keysHomeTicks`); left out, `homeTicks`. */
+  home?: number;
 }
+
+/** What the plan reads of the game (world.game): what it waits for, the tick that step is due, the tick the present wait began on. */
+export interface KeysGame {
+  pending?: { what?: string } | null;
+  nextStepTick?: number | null;
+  waitingSince?: number;
+}
+
+/**
+ * THE WAY HOME IN THE GAP BEFORE THE HAND'S END (the lead's B10048, Dec 17, 2026: "use the full gap but finish
+ * before the gather"). The dealer gathers the cards on the hand's end, a must. MEASURED Dec 17, 2026 on men_builder's
+ * 155de99fcb (the pot's push runs to its let go, the take is +72..+95 of the pot, the hand's end +120 as it
+ * was), seed 7, rough: let go 13212, the hand's end 13234, the gather 13236, and `homeTicks` (36) ended the plan
+ * on 13247 under the gather's yield: the tick after the plan's last was the gather's own fourth pose (the hold
+ * 65.6 mm on 13248, with no plan of this file's on it).
+ *
+ * So the way home takes the ticks there are: from the let go to the tick the game has the hand's end due
+ * (`pending.what` "end_hand", `nextStepTick`), where that is sooner than `homeTicks` and no sooner than a yield
+ * takes (`yieldTicks`). After that step the game says the tick it came on (`waitingSince`, the present wait's
+ * first): the same tick, so the same world and tick give the same plan before it and after it (B9620). A wait
+ * that began later than `homeTicks` after the let go changes nothing (the way home was over). Nothing of the
+ * game's is changed and none of its ticks: read only.
+ */
+export const keysHomeTicks = (letGo: number, game?: Readonly<KeysGame> | null): number => {
+  if (!game || !Number.isFinite(letGo) || letGo >= Number.MAX_SAFE_INTEGER) return KEYS_TAKE.homeTicks;
+  const due = game.pending && game.pending.what === "end_hand" ? num(game.nextStepTick) : NaN;
+  const by = Number.isFinite(due) ? due : num(game.waitingSince);
+  const gap = by - letGo;
+  return Number.isFinite(gap) && gap >= KEYS_TAKE.yieldTicks && gap < KEYS_TAKE.homeTicks ? gap : KEYS_TAKE.homeTicks;
+};
+const homeOf = (k: Readonly<Pick<KeysTake, "home">>): number => k.home ?? KEYS_TAKE.homeTicks;
 
 const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
 const smooth = (t: number): number => {
@@ -202,7 +235,7 @@ export interface KeysMan {
 }
 
 /** The plan's last tick (exclusive). */
-export const keysTakeEnd = (k: Readonly<KeysTake>): number => (k.cut !== null && k.cut <= k.letGo ? k.cut + KEYS_TAKE.yieldTicks : k.letGo + KEYS_TAKE.homeTicks);
+export const keysTakeEnd = (k: Readonly<KeysTake>): number => (k.cut !== null && k.cut <= k.letGo ? k.cut + KEYS_TAKE.yieldTicks : k.letGo + homeOf(k));
 
 const ringOf = (things: readonly Thing[]): Thing | null => {
   for (const t of things) if (t && t.kind === "keys") return t;
@@ -218,7 +251,7 @@ const ringOf = (things: readonly Thing[]): Thing | null => {
  *     doing before (`before`: its first tick and the ticks it was given, `span`) and the way the ring is on, for
  *     `yieldTicks` from the cut.
  */
-export const keysTakeIn = (things: readonly Thing[] | undefined, tick: number, man?: Readonly<KeysMan> | null): KeysTake | null => {
+export const keysTakeIn = (things: readonly Thing[] | undefined, tick: number, man?: Readonly<KeysMan> | null, game?: Readonly<KeysGame> | null): KeysTake | null => {
   if (!things || !Number.isFinite(tick)) return null;
   const ring = ringOf(things);
   if (!ring || !ring.data) return null;
@@ -261,6 +294,9 @@ export const keysTakeIn = (things: readonly Thing[] | undefined, tick: number, m
     k = { since, until: cut, touch: Number.MAX_SAFE_INTEGER, letGo: Number.MAX_SAFE_INTEGER, cut, from, to: from, side: keysSideOf(from), stamped: false, ...(Number.isFinite(span) && span > 0 ? { given: span } : {}) };
   }
   if (!k) return null;
+  // The way home in the gap before the hand's end, where the game says one (`keysHomeTicks`).
+  const home = keysHomeTicks(k.letGo, game);
+  if (home !== KEYS_TAKE.homeTicks) k.home = home;
   return tick >= k.since && tick < keysTakeEnd(k) ? k : null;
 };
 
@@ -278,7 +314,7 @@ export const KEYS_ACTION_TICKS = 72;
 export const keysShare = (k: Readonly<KeysTake>, tick: number, man?: Readonly<KeysMan> | null): number => {
   if (tick < k.since || tick >= keysTakeEnd(k)) return 0;
   const touch = reachEnd(k, KEYS_ACTION_TICKS);
-  const whole = (at: number): number => (at < touch ? smooth((at - k.since) / Math.max(1, touch - k.since)) : at < k.letGo ? 1 : 1 - smooth((at - k.letGo) / KEYS_TAKE.homeTicks));
+  const whole = (at: number): number => (at < touch ? smooth((at - k.since) / Math.max(1, touch - k.since)) : at < k.letGo ? 1 : 1 - smooth((at - k.letGo) / homeOf(k)));
   if (k.cut !== null && k.cut <= k.letGo) {
     // From the cut the share it had come to goes out; no more of the reach is made.
     if (tick >= k.cut) return clamp(whole(k.cut - 1) * (1 - smooth((tick - k.cut + 1) / KEYS_TAKE.yieldTicks)), 0, 1);
@@ -393,9 +429,45 @@ export const keysPlanAt = (k: Readonly<KeysTake> | null, tick: number, holdNow: 
   }
   if (tick <= k.letGo) return plan(laid(tick));
   // The way home; sooner where an action of the game starts after the let go.
-  let go = outAt(tick - k.letGo, KEYS_TAKE.homeTicks);
+  let go = outAt(tick - k.letGo, homeOf(k));
   if (man && man.busyUntil !== null && man.action !== KEYS_ACTION && man.actionSince >= k.letGo) go = Math.max(go, outAt(tick - man.actionSince + 1, KEYS_TAKE.yieldTicks));
   return go >= 1 ? null : plan(mix(keysPlaceAt(k, k.letGo), now, go));
+};
+
+/**
+ * HIS OTHER ARM ON A TICK OF THE TAKE: how far it is on its way to its rest in his idle, 0 (where his
+ * performance has it) to 1 (./man.ts lays it). The lead's B10020, Dec 17, 2026: "no wrist teleport". It was the
+ * plan's arm weight, which is whole from the tick after the action's first: MEASURED Dec 17, 2026 on men_builder's
+ * 155de99fcb, seed 7, the five night, both tiers: his left wrist 242.0 mm into the take's second tick (+73 of the
+ * pot; his hands are out over the pot he has just let go), and 278.0 on a545ef52b4 (+45).
+ *   in     over the action's own ticks (`until`, the same before the table's stamp and after it; a take cut
+ *          before the stamp: the ticks its action was given);
+ *   a cut  from as far as it had come on the tick before, out with the plan (`yieldTicks`);
+ *   after  out over the way home as the hold goes (`keysPlanAt`), and with the plan under an action of the game
+ *          that starts after the let go: none of it is left on the plan's last tick. MEASURED Dec 17, 2026 with it
+ *          whole to that tick, the way home in the gap (22 ticks): his left wrist 55.6 mm into the tick after
+ *          the plan's last, where his performance still has that arm on its way from the push.
+ */
+const otherInAt = (k: Readonly<KeysTake>, at: number): number => {
+  const end = k.touch >= Number.MAX_SAFE_INTEGER ? k.since + (k.given ?? KEYS_ACTION_TICKS) : k.until;
+  return smooth((at - k.since) / Math.max(1, end - k.since));
+};
+/**
+ * The arc of his other wrist on its way in (`otherLiftM` by this, 0 to 1): none at either end of the way in,
+ * and none on the way home, where the arm goes back by the same turns it came. Under a cut: by what is left.
+ */
+export const keysOtherLiftAt = (k: Readonly<KeysTake> | null, tick: number, man?: Readonly<KeysMan> | null): number => {
+  if (!k || tick <= k.since || tick >= keysTakeEnd(k)) return 0;
+  return Math.sin(Math.PI * (k.cut !== null && k.cut <= k.letGo && tick >= k.cut ? keysOtherAt(k, tick, man) : otherInAt(k, tick)));
+};
+export const keysOtherAt = (k: Readonly<KeysTake> | null, tick: number, man?: Readonly<KeysMan> | null): number => {
+  if (!k || tick <= k.since || tick >= keysTakeEnd(k)) return 0;
+  const inAt = (at: number): number => otherInAt(k, at);
+  if (k.cut !== null && k.cut <= k.letGo) return tick >= k.cut ? clamp(inAt(k.cut - 1) * (1 - outAt(tick - k.cut + 1, KEYS_TAKE.yieldTicks)), 0, 1) : inAt(tick);
+  let other = inAt(tick);
+  if (tick > k.letGo) other = Math.min(other, 1 - outAt(tick - k.letGo, homeOf(k)));
+  if (man && man.busyUntil !== null && man.action !== KEYS_ACTION && man.actionSince >= k.letGo) other = Math.min(other, 1 - outAt(tick - man.actionSince + 1, KEYS_TAKE.yieldTicks));
+  return clamp(other, 0, 1);
 };
 
 /** The ring's own height: for a reader that wants the hold's height over its top. */
