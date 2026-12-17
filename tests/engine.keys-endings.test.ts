@@ -6,6 +6,7 @@ import { makeSystems } from "../src/core/systems";
 import { freshDeck } from "../src/game/cards";
 import type { Card } from "../src/game/events";
 import { marksOf } from "../src/scenes/sal/puppet/api";
+import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { readTheList } from "../src/sound/testing/listread";
 
 const RANKS: Record<string, Card["rank"]> = {
@@ -71,6 +72,64 @@ const shortBrokeConfig = () => {
 };
 
 describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
+  it("the last lighter at the ante: the three original stacks stay on the felt, and the winner gets all fifteen", async () => {
+    await readTheList();
+    const cfg = shortBrokeConfig();
+    const set = makeSystems({ config: cfg, playerByHands: false, stackedDeck: () => LOSE_H1 });
+    const engine = createEngine({ seed: 7, mode: "live", config: cfg, systems: set.systems, autoplay: false });
+    const w = engine.world;
+    const men = ["Donnie", "Vince", "Sal"] as const;
+    const stake = cfg.game.keysMatchStacks;
+    const start = cfg.game.menStartMoney / cfg.game.stackValue;
+    const full = stake * men.length;
+    const matches: string[] = [];
+    const antes = new Set<string>();
+    const atDeal = new Set<string>();
+    let purchases = 0, pushes = 0;
+    for (let i = 0; i < 20000 && !w.game.over; i++) {
+      engine.step(1);
+      if (antes.size === 0 && w.game.pending?.actor === "You" && w.game.pending.what === "ante") {
+        for (const t of potOf(w.things)) antes.add(t.id);
+        expect(antes.size).toBe(men.length);
+        engine.setSource(scriptedSource([{ tick: w.tick + 1, presses: ["shop.buy:lighter"] }], cfg));
+      }
+      for (const e of w.game.happenings) {
+        if (e.kind === "money_spent") {
+          expect(e).toMatchObject({ what: "lighter", to: "house", stacks: 1 });
+          purchases++;
+        }
+        if (e.kind === "keys_offered") {
+          expect(purchases).toBe(1);
+          engine.setSource(scriptedSource([{ tick: w.tick + 10, moves: [{ do: "stake_keys" }] }], cfg));
+        }
+        if (e.kind === "keys_staked") w.hands.autoplay = true;
+        if (e.kind === "keys_matched") {
+          expect(e.stacks).toBe(stake - cfg.game.anteStacks);
+          matches.push(e.man);
+          expect(worthOf(moneyOf(w.things, e.man))).toBe(start - stake);
+          expect(worthOf(potOf(w.things))).toBe(antes.size + matches.length * (stake - cfg.game.anteStacks));
+        }
+        if (e.kind === "deal_done") {
+          expect(matches).toEqual(men);
+          for (const t of potOf(w.things)) atDeal.add(t.id);
+          expect(atDeal.size).toBe(full);
+          for (const id of antes) expect(atDeal.has(id)).toBe(true);
+        }
+        if (e.kind === "pot_pushed") {
+          expect(e.to).toEqual(["Donnie"]);
+          expect(potOf(w.things)).toHaveLength(0);
+          pushes++;
+        }
+      }
+    }
+    expect(w.game.over).toBe(true);
+    expect({ purchases, pushes, inPot: atDeal.size }).toEqual({ purchases: 1, pushes: 1, inPot: full });
+    const won = moneyOf(w.things, "Donnie");
+    expect(won.filter(t => atDeal.has(t.id))).toHaveLength(full);
+    for (const seat of men) expect(worthOf(moneyOf(w.things, seat))).toBe(start - stake + (seat === "Donnie" ? full : 0));
+    expect(worthOf(moneyOf(w.things, "You"))).toBe(0);
+  });
+
   it("kept keys plays B12.19 uncut, flips ui.screen only on game.over, dims lamp, and marks lastNightBust", async () => {
     await readTheList();
     const cfg = shortBrokeConfig();

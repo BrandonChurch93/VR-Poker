@@ -785,8 +785,12 @@ describe("Running out: the car keys", () => {
     if (first?.kind !== "keys_matched") throw Error("No keys payment");
     const prefix = t.events.slice(0, i);
     expect(check([...prefix, { ...first, stacks: n.keysMatchStacks, dollars: n.keysMatchStacks * n.stackValue }])).toMatch(/keys_matched: .*stacks/);
+    expect(check([...prefix, { ...first, dollars: first.dollars + n.stackValue }])).toMatch(/keys_matched: .*dollars/);
     expect(check([...prefix, first, first])).toMatch(/matched the keys twice/);
     expect(check([...prefix.filter((e) => e.kind !== "keys_staked"), first])).toMatch(/not staked/);
+    const ante = t.of("ante_paid")[0];
+    expect(check([...prefix.filter((e) => e.kind !== "keys_staked"),
+      { ...ante, seat: "You", stacks: 0, dollars: 0, allIn: true }, first])).toMatch(/keys_matched: .*not staked/);
   });
 
   it("rule: out of money: when an ante comes and the player cannot pay it, Sal offers one last hand for the car keys", () => {
