@@ -22,7 +22,10 @@
 // felt's count of every seat and of the pot is the game's at the end, and from the debit on the felt, less what
 // is owed, plus what is on its way back, is the game's on every tick but the debit's and (with a row still open)
 // the Leave's own.
-// NOT HELD: the picture (no frame is drawn), another seed, a headset.
+// SEED 2 (the lead's B9768 "check ... seed 2"; t0 = 4309), the same case, each pinned as MEASURED: debited 8039, five
+// brought out 8040, the roll away 8260, lying 8369, "take the money" begun 8439, three taken 8560 (stack.You.18,
+// .16, .15), two 8860 (.19, .17), handed over 9434; the Leaves as above, the player ending with 6 (1 if he stays).
+// NOT HELD: the picture (no frame is drawn), a third seed, a headset.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { forgetNoSteps } from "../src/scenes/table/handsteps";
 import { night, type Night, type Plan } from "./table.rollpay.fixture";
@@ -54,6 +57,26 @@ const PLANS: [string, Plan, Night][] = [
     { item: "boombox", leave: (s) => s.handed === 4 },
     { ...BASE, left: [8717, null], end: { you: 0, whole: true, rows: 0, over: true } }],
 ];
+
+const FIVE2: Night["made"] = [15, 16, 17, 18, 19].map((i) => [`stack.You.${i}`, 8040, "change"]);
+const FIRST2: [number, string[]] = [8560, ["stack.You.18", "stack.You.16", "stack.You.15"]];
+const SECOND2: [number, string[]] = [8860, ["stack.You.19", "stack.You.17"]];
+const BASE2: Night = {
+  debit: ["boombox", 5, 8039], rollBroken: [8039], made: FIVE2, rollAway: 8260, takes: [FIRST2, SECOND2], takeActions: [8439], changeLying: 8369,
+  handed: ["bought.4", 9434], potAwarded: -1, left: null, backs: [], afterLeave: [], keptBad: [], off: [8039], end: { you: 1, whole: true, rows: 0, over: false },
+};
+PLANS.push(
+  ["seed 2, the player stays: five brought out, three and two taken, the boombox handed over", { item: "boombox", seed: 2 }, BASE2],
+  ["seed 2, left on the debit, nothing taken: the price given back, no stack said back",
+    { item: "boombox", seed: 2, leave: (s) => s.rowLeft === 5 },
+    { ...BASE2, takes: [], takeActions: [], handed: null, left: [8041, 50], off: [8039, 8041], end: { you: 6, whole: true, rows: 0, over: true } }],
+  ["seed 2, left with three of five taken: those three come back, once",
+    { item: "boombox", seed: 2, leave: (s) => s.rowLeft === 2 },
+    { ...BASE2, takes: [FIRST2], handed: null, left: [8561, 50], backs: [[8610, ["stack.You.15", "stack.You.16", "stack.You.18"]]], off: [8039, 8561], end: { you: 6, whole: true, rows: 0, over: true } }],
+  ["seed 2, left with all five taken and the boombox not handed over: the five come back, once",
+    { item: "boombox", seed: 2, leave: (s) => s.taken === 5 && s.handed === 3 },
+    { ...BASE2, handed: null, left: [8861, 50], backs: [[8908, ["stack.You.15", "stack.You.16", "stack.You.18", "stack.You.17", "stack.You.19"]]], end: { you: 6, whole: true, rows: 0, over: true } }],
+);
 
 describe("a price of the roll's whole worth: the ordinary path with the dealer's hand, no stack kept back", () => {
   it.each(PLANS)("%s", async (_name, plan, want) => {

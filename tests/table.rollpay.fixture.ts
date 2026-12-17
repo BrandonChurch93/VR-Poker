@@ -1,7 +1,7 @@
 // THE FIXTURE of tests/table.roll-whole.test.ts and tests/table.roll-keep.test.ts (not a test itself): one night in
 // which a price is debited on the tick the player's roll is broken for it, read tick by tick.
 //
-// THE NIGHT: the engine's own night (preset night.first, seed 1987, the game's autoplay, the dealer's built hand
+// THE NIGHT: the engine's own night (preset night.first, seed 1987 or, asked for, seed 2 with t0 = 4309; the game's autoplay, the dealer's built hand
 // registered as the film has it), stepped to the first quiet tick of the first hand's draw (t0 = 4408). Three
 // things are pressed 30, 40 and 50 ticks on (boombox 5, camera 4, extinguisher 4: the player's loose stacks are
 // then all spent and he has his one roll), and a fourth thing `last` ticks after t0. CONSTRUCTED: the presses are
@@ -23,7 +23,7 @@ const quiet = (w: World): boolean =>
   w.men.Sal.action === "idle" && w.things.waitingDeal === null && !w.things.list.some((t) => t && (t.kind === "card" || t.kind === "stack") && t.data.path === true);
 
 export type Seen = { w: World; taken: number; handed: number; rowLeft: number | null; keptOpen: number; rollAway: boolean };
-export type Plan = { item: string; last?: number; leave?: (s: Seen) => boolean; ticks?: number };
+export type Plan = { item: string; last?: number; leave?: (s: Seen) => boolean; ticks?: number; seed?: 1987 | 2 };
 
 /** What one night showed. Every tick is the tick stepped. */
 export type Night = {
@@ -64,12 +64,13 @@ export const night = async (plan: Plan, takeAway: (() => void)[]): Promise<Night
   const seated = await seatThree("rough");
   takeAway.push(registerSalHandSteps(seated.men.Sal as never, config));
   const set = makeSystems();
-  const engine = createEngine({ seed: 1987, mode: "capture", preset: "night.first", config, systems: set.systems, autoplay: true });
+  const engine = createEngine({ seed: plan.seed ?? 1987, mode: "capture", preset: "night.first", config, systems: set.systems, autoplay: true });
   const w = engine.world as World;
   for (let i = 0; i < 15000 && w.game.view?.stage !== "before_draw"; i++) engine.step(1);
   for (let i = 0; i < 3000 && !quiet(w); i++) engine.step(1);
   const t0 = w.tick;
-  if (t0 !== 4408) throw Error(`the quiet tick is ${t0}, not 4408`);
+  const quietAt = plan.seed === 2 ? 4309 : 4408;
+  if (t0 !== quietAt) throw Error(`the quiet tick is ${t0}, not ${quietAt}`);
   const money0 = new Set(w.things.list.filter((t) => t && (t.kind === "stack" || t.kind === "roll")).map((t) => t.id));
   const due = new Map<number, string[]>([[t0 + 30, ["shop.buy:boombox"]], [t0 + 40, ["shop.buy:camera"]], [t0 + 50, ["shop.buy:extinguisher"]], [t0 + (plan.last ?? 60), [`shop.buy:${plan.item}`]]]);
   let leaveNow = false;
