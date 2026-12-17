@@ -714,3 +714,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: P6 standalone dist visitor --again exit 0, 472 s, memory written 1 time, reload night 2 (E3.04), page errors 0.
 - MEASURED: Q0 unit g_02 25/25 files 157 rows. Q2 8dd21d3446 local only, trial only, not pushed; its checks are running.
 - UNKNOWN: Q2 check results; a headset.
+
+## Dec 17, 3:43 AM MT — heartbeat (B10086 to B10105)
+- MEASURED: Q0 lane capped at g_13 (g_14..g_43 lists held, handed to the lead for other machines); g_03 25/25 files 183 rows; g_04 running.
+- MEASURED: Q2 8dd21d3446 (local, trial only): tsc exit 0; paths 5/5 files 71 rows; price 6/8 files, failed shop.pricebeforeroom ten-orders (known from P5) and shop.takeoff-table 12 of 18 rows.
+- UNKNOWN: whether the takeoff-table rows come with Q2 or stand on P6/O (controls next); Q2 crossed and film rows.
+- MEASURED: lead's e422e3d461 (B10090) trial-merges clean onto Q2 (3 files); not built into a commit yet. g_40..g_43 not picked up: disk 1,056 MB.
