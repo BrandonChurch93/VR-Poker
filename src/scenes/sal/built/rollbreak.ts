@@ -510,6 +510,16 @@ export const rollBreakChangeIsHis = (things: ThingsSlice | undefined, since: num
   things.list.some((t) => !!t && t.kind === "stack" && !!t.data && t.data.mvSeat === "Sal" && t.data.mvKind === CHANGE_OUT && t.data.mvAlone !== true && (typeof t.data.mvSince !== "number" || t.data.mvSince === since));
 
 /**
+ * Whether a broken roll stamped for his hand still waits for his action: no action is written on it, the table has
+ * not sent it alone and it is not away. What he reads to keep a "break a roll" he could not begin (system.ts: one
+ * asked while he serves).
+ */
+export const rollBreakStampWaits = (things: ThingsSlice | undefined): boolean =>
+  !!things &&
+  Array.isArray(things.list) &&
+  things.list.some((t) => !!t && t.kind === "roll" && t.where !== "away" && !!t.data && t.data.mvSeat === "Sal" && t.data.mvKind === ROLL_IN && t.data.mvAlone !== true && typeof t.data.mvSince !== "number");
+
+/**
  * THE GIVER OF A BREAK HE STANDS FOR: the roll from the touch to the step it is at his in place, riding as it lay
  * under his hold; a stack of the change from that step to the let go, where it will lie, carried by his hold (ROLL_HOME).
  * The hold is the one his body is drawn with (./fine.ts `fineHoldAt`, on his puppet's steps). Null: another
