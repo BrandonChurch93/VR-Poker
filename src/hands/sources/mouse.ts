@@ -106,6 +106,8 @@ interface Hand extends HandPose {
   nut: boolean;
   /** Where the thing in the hand lay when the hand was sent for it. */
   tookAt: Vec3 | null;
+  /** The hand's own turn where it closed on a thing, with that thing's name and where it lay: of that take alone (gone when the hand is empty and free; believed only for the thing in the hand and tookAt as it stands). Read only by the way back to the floor (backToFloor, B10032, B10045). */
+  tookQ?: { id: string; at: Vec3; q: Quat };
   /** Ticks left of a throw's follow-through: the hand goes on after the pointer before the idle hover brings it back onto the arm. */
   follow: number;
   /** Ticks since a line gave the hand to the carry (CARRY_EASE_TICKS, below). */
@@ -1899,6 +1901,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.turn = 0;
     h.upWaiting = false;
     h.tookAt = [shape.p[0], shape.p[1], shape.p[2]];
+    h.tookQ = { id: shape.id, at: h.tookAt, q: pose.q };
     delete h.cashMove;
     h.mode = "reach";
     play(h, [
@@ -2781,7 +2784,25 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * the arm does not reach that (he has sat back), as far toward it as the arm goes, and the thing is let go there
    * and falls the rest by the table's own fall. It is laid on the felt as any thing only where the pointer is over
    * the felt and the place the table gives is within the arm.
+   *
+   * AND IT GOES BACK AS IT WAS TAKEN (the lead's B10032). MEASURED before this, tests/hands.mouse-floor-putback-
+   * furniture.test.ts, 0318dfee81 and d9e5e64c51 alike: the hand kept the turn it carried the thing with, so the
+   * extinguisher (0.38 m tall, its axis 0.77 up) came down askew between the chair and the side table: by the right
+   * hand 14.99 mm inside the side table's top, by the left 16.00 mm inside the chair's seat; let go askew it stood
+   * up in one tick, 39.85 degrees; and let go after he had sat back, the place drawn in toward the shoulder, it came
+   * down through the seat and lay in the chair's rungs 150.37 mm from its place. Now the hand comes back to the turn
+   * it closed on the thing with (tookQ), so the thing is over its place as it stood there and comes straight down;
+   * and where the arm does not reach that low, the hand stays OVER the place as low as the arm goes (overOnArm) and
+   * lets it go there. No reach is longer than it was: every place is within the same arm.
    */
+  const overOnArm = (side: HandSide, p: Vec3, y: number): Vec3 | null => {
+    const S = shoulderNow(side, c);
+    const ARM_M = ARM_FULL_M - 1e-6;
+    const flat = Math.hypot(p[0] - S[0], p[2] - S[2]);
+    if (!(flat < ARM_M)) return null;
+    const dy = Math.sqrt(ARM_M * ARM_M - flat * flat);
+    return [p[0], clamp(y, S[1] - dy, S[1] + dy), p[2]];
+  };
   const backToFloor = (world: Readonly<World>, side: HandSide, h: Hand, onFelt: HandPose): HandPose | null => {
     if (!HOVER.onArm || h.holds === null || !h.holds.startsWith(SERVED.id) || h.tookAt === null) return null;
     const layout = port.layout(world);
@@ -2790,10 +2811,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!shape) return null;
     const a = aim();
     if (Math.hypot(a[0], a[2]) <= (layout.feltRadius ?? layout.tableRadius) && dist(onFelt.p, shoulderNow(side, c)) <= ARM_FULL_M) return null;
+    const inHand = world.hands[side].holds === shape.id ? world.hands.more[side].thingInHand : null;
+    const tookQ = h.tookQ && h.tookQ.id === shape.id && dist(h.tookQ.at, h.tookAt) === 0 ? h.tookQ.q : null;
+    const asTaken = tookQ && inHand ? sub(h.tookAt, rot(tookQ, inHand.p)) : null;
+    if (tookQ && asTaken) return { ...onFelt, q: tookQ, p: tidy3(overOnArm(side, asTaken, asTaken[1]) ?? onArm(side, asTaken)) };
     return { ...onFelt, q: h.q, p: tidy3(onArm(side, add(h.p, sub(h.tookAt, shape.p)))) };
   };
   /** How far under the felt's top a thing lay to have been taken from the floor, metres. */
   const FLOOR_UNDER_M = 0.1;
+  /** The hand's turn back to the turn it took a thing from the floor with, radians a tick over the way across (B10032: MEASURED without it, 146 degrees in 12 ticks, 22.44 in one). */
+  const BACK_TURN_RAD = 0.1;
   /**
    * A THROW AT A MAN (the lead's B8530: "finish firecracker throw"; B8047: the mouse does the gags the script does).
    * MEASURED before this (mouse and keys only): a cracker pulled off the string (T) and let go with the fastest
@@ -3094,9 +3121,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // inside a standing thing"). MEASURED before this, the table of 5014ca3f, the keys held at (0.2, 0.3), 47 mm from
     // his glass's axis, the answer 51.00 mm off: on the straight way down to it the keys were under the glass's top
     // with their circle over the glass's on 3 ticks, 12.26 mm at the deepest.
-    const across: HandPose | null = back !== null && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: onArm(side, [down.p[0], h.p[1], down.p[2]]) } : freed && laid === freed && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: [down.p[0], h.p[1], down.p[2]] } : null;
+    const across: HandPose | null = back !== null && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: overOnArm(side, down.p, h.p[1]) ?? onArm(side, [down.p[0], h.p[1], down.p[2]]) } : freed && laid === freed && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: [down.p[0], h.p[1], down.p[2]] } : null;
     play(h, [
-      ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(h.p, across.p)) }] : []),
+      ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(h.p, across.p), back !== null ? Math.ceil((2 * Math.acos(Math.min(1, Math.abs(h.q[0] * across.q[0] + h.q[1] * across.q[1] + h.q[2] * across.q[2] + h.q[3] * across.q[3])))) / BACK_TURN_RAD) : 0) }] : []),
       { to: down, ticks: Math.max(ticks(0.15), reachTicks(across ? across.p : h.p, down.p)) },
       { ticks: ticks(0.05) },
       { to: { ...down, pinch: 0, curl: CURLS.open }, ticks: ticks(0.1), holds: null },
@@ -3584,6 +3611,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // over where it stood before, 0.2000 m from the left wrist: the way straight down to its place ran inside the
     // keep-off and each step was put over the other wrist again.)
     const empty = h.mode === "free" && h.holds === null;
+    if (empty) delete h.tookQ;
     if (empty) goal = aside(side, goal, o.p);
     else if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(goal, o.p) < apart) {
       const away = sub(goal, o.p);

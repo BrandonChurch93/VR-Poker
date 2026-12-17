@@ -154,9 +154,10 @@ const up = (q: Quat): number => 1 - 2 * (q[0] * q[0] + q[2] * q[2]);
  * by the hand on its side (or the one across), and held `heldTicks` ticks (120: the lift is over; -15: until 15
  * ticks after the hand has it, the lift not over);
  * then the button is let go (still leaned, as the page's survey lets go; or, `sat`, after he has sat back) and
- * every tick is seen until the thing lies at rest.
+ * every tick is seen until the thing lies at rest. `reload`: on the tick of the button's up the mouse's whole
+ * state is saved, made text, read back and loaded (its save and load, as a replay does).
  */
-const putBack = (buys: string[], nth: number, which: "own" | "across", sat = false, heldTicks = 120, port: TablePort = tablePort) => {
+const putBack = (buys: string[], nth: number, which: "own" | "across", sat = false, heldTicks = 120, port: TablePort = tablePort, reload = false) => {
   const v1 = gameViews["room.v1"];
   const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
   const mouse = mouseHands(config, port, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead });
@@ -249,6 +250,10 @@ const putBack = (buys: string[], nth: number, which: "own" | "across", sat = fal
   }
   const before: Held = { tick: world.tick, p: [...thing.p] as Vec3, q: [...thing.q] as Quat };
   watched = thing;
+  /** What the mouse remembers of the hand's turn at the take (its saved state, as text read back). */
+  const remembered = (): { id?: string } | null => (JSON.parse(JSON.stringify(mouse.save())) as { s: Record<Side, { tookQ?: { id?: string } }> }).s[hand].tookQ ?? null;
+  const memoryUp = remembered();
+  if (reload) mouse.load(JSON.parse(JSON.stringify(mouse.save())));
   mouse.push(world.tick, { type: "up" });
   const upTick = world.tick;
   step(1);
@@ -258,7 +263,33 @@ const putBack = (buys: string[], nth: number, which: "own" | "across", sat = fal
     key("lean", false);
     step(120);
   }
-  return { lies, lay, layQ, where, kind: thing.kind, hand, own, took, sat, thing: thing.id, before, upTick, seen, end: { p: [...thing.p] as Vec3, q: [...thing.q] as Quat, where: String(thing.where), asleep: thing.asleep, holds: world.hands[hand].holds } };
+  const memoryDown = remembered();
+  // A DIFFERENT THING NEXT: the first thing bought (on the felt), leaned, one press on it by the same hand, held 120 ticks.
+  let memoryNext: { id?: string } | null = null;
+  let nextId: string | null = null;
+  if (nth > 0 && mine()[0]!.where === "table") {
+    const other = mine()[0]!;
+    nextId = other.id;
+    const at: Vec3 = [other.p[0], other.p[1], other.p[2]];
+    let t = mouse.screenOf(at);
+    if (t) {
+      watched = null;
+      go(t[0], t[1], 20);
+      step(10);
+      key("lean", true);
+      step(60);
+      t = mouse.screenOf(at);
+      if (t) go(t[0], t[1], 6);
+      step(20);
+      mouse.push(world.tick, { type: "down" });
+      step(120);
+      memoryNext = world.hands[hand].holds === other.id ? remembered() : null;
+      mouse.push(world.tick, { type: "up" });
+      key("lean", false);
+      step(120);
+    }
+  }
+  return { memoryUp, memoryDown, memoryNext, nextId, lies, lay, layQ, where, kind: thing.kind, hand, own, took, sat, thing: thing.id, before, upTick, seen, end: { p: [...thing.p] as Vec3, q: [...thing.q] as Quat, where: String(thing.where), asleep: thing.asleep, holds: world.hands[hand].holds } };
 };
 
 type Row = { piece: Piece; ticks: number[]; deepest: number; deepestTick: number; least: number; leastTick: number };
@@ -333,7 +364,7 @@ const read = (label: string, r: ReturnType<typeof putBack>) => {
   const mostTurn = Math.max(...turns);
   console.log(`  MEASURED let go: the tick after, the thing moves ${(stepAtLetGo * 1000).toFixed(2)} mm and turns ${((turnAtLetGo * 180) / Math.PI).toFixed(2)} deg; the longest step of any tick ${(mostStep * 1000).toFixed(2)} mm (tick ${[r.before, ...r.seen][steps.indexOf(mostStep)]!.tick}), the widest turn ${((mostTurn * 180) / Math.PI).toFixed(2)} deg (tick ${[r.before, ...r.seen][turns.indexOf(mostTurn)]!.tick}); at rest ${rest < 0 ? "NEVER" : `${rest - letGoAt} ticks after`}`);
   const off = Math.hypot(r.end.p[0] - r.lay[0], r.end.p[1] - r.lay[1], r.end.p[2] - r.lay[2]);
-  console.log(`  MEASURED the end: ${r.end.where}, asleep ${r.end.asleep}, (${r.end.p.map(f4).join(", ")}), ${(off * 1000).toFixed(2)} mm from where it lay; its axis up ${up(r.end.q).toFixed(4)} (it lay ${up(r.layQ).toFixed(4)}); the hand holds ${r.end.holds}`);
+  console.log(`  MEASURED the end: ${r.end.where}, asleep ${r.end.asleep}, (${r.end.p.map(f4).join(", ")}), ${(off * 1000).toFixed(2)} mm from where it lay; its axis up ${up(r.end.q).toFixed(4)} (it lay ${up(r.layQ).toFixed(4)}), turned ${((2 * Math.acos(Math.min(1, Math.abs(r.end.q[0] * r.layQ[0] + r.end.q[1] * r.layQ[1] + r.end.q[2] * r.layQ[2] + r.end.q[3] * r.layQ[3]))) * 180) / Math.PI).toFixed(2)} deg from how it lay; the hand holds ${r.end.holds}`);
   const inside: string[] = [];
   const points = kindPoints(r.kind);
   for (const tier of ["rough", "film"] as const) {
@@ -409,6 +440,45 @@ describe("a thing taken from the floor by the player's chair is put back through
       expect(m.mostTurnDeg, `${label}: the widest turn of a tick, degrees`).toBeLessThan(15);
     }
   }, 600_000);
+
+  // THE TURN REMEMBERED (the lead's B10045) is of this take alone: it is in the mouse's saved state while the thing
+  // is in the hand, gone once the hand is empty, and names the next thing when the hand takes another.
+  it("the turn remembered names the thing in the hand, is gone when the hand is empty, and names another thing taken next", () => {
+    const r = putBack(["whiskey_bottle", "extinguisher"], 1, "own");
+    console.log(`MEASURED B10045 memory: in the hand ${JSON.stringify(r.memoryUp?.id ?? null)} (the thing ${r.thing}); put back ${JSON.stringify(r.memoryDown)}; the next thing ${r.nextId} in the hand: ${JSON.stringify(r.memoryNext?.id ?? null)}`);
+    expect(r.memoryUp?.id, "in the hand: the thing's own name").toBe(r.thing);
+    expect(r.memoryDown, "put back, the hand empty").toBeNull();
+    expect(r.nextId, "another thing lies on the felt").not.toBeNull();
+    expect(r.memoryNext?.id, "the next thing in the hand").toBe(r.nextId);
+  }, 600_000);
+
+  // THE STATE SAVED AND LOADED IN THE CARRY (B10045): every tick of the way back is the same.
+  it("the mouse's state saved, made text and loaded on the tick of the button's up: every tick of the way back is equal, each hand", () => {
+    for (const which of ["own", "across"] as const) {
+      const a = putBack(["whiskey_bottle", "extinguisher"], 1, which);
+      const b = putBack(["whiskey_bottle", "extinguisher"], 1, which, false, 120, tablePort, true);
+      console.log(`MEASURED B10045 save and load, the ${a.hand} hand: ${a.seen.length} ticks seen plain, ${b.seen.length} loaded; equal ${JSON.stringify(a.seen) === JSON.stringify(b.seen)}`);
+      expect(a.took, "the hand took it").toBe(a.hand);
+      expect(a.seen.length, "ticks seen").toBeGreaterThan(60);
+      expect(JSON.stringify(b.seen), `${a.hand} hand: every tick's pose`).toBe(JSON.stringify(a.seen));
+      expect(JSON.stringify(b.end), "the end").toBe(JSON.stringify(a.end));
+    }
+  }, 600_000);
+
+  // THE BOOMBOX, which goes by the floor of itself, by each hand (B10045: the boombox, the camera and both hands).
+  // MEASURED on d9e5e64c51, these two rows: put back by either hand it went through the side table's top (14.99,
+  // 14.94 mm), the chair's seat (15.93, 15.94 mm) and more, and lay AT REST at its place turned from how it had
+  // lain, inside a rung of the side table and of the chair (own hand) and a leg of each (across), to the run's end.
+  it("the boombox by the floor, put back by the hand of its side, is inside nothing and lies where it lay", () => {
+    const r = putBack(["boombox"], 0, "own");
+    holds(`boombox floor, ${r.hand} hand`, r, r.own);
+  }, 600_000);
+  it("the boombox by the floor, put back by the hand across, is inside nothing and lies where it lay", () => {
+    const r = putBack(["boombox"], 0, "across");
+    holds(`boombox floor, ${r.hand} hand (across)`, r, r.own === "left" ? "right" : "left");
+  }, 600_000);
+  // (The camera by the floor on the right is not taken by the left hand at all, leaned: MEASURED took null. That is
+  // the arm's reach, which this file does not hold; so the camera has no way back by the hand across to measure.)
 
   // THE CONTROLS: the camera by the floor, both sides, each by the hand of its side (MEASURED on the page of
   // d9e5e64c51: its way back is inside nothing).
