@@ -1,9 +1,14 @@
 // B9047: a natural mixed raise. Follow physical identities, including their
 // coordinates before they emerge. Never substitute a constructed game move.
+// B10486: no tick of the night is written here. The game's own happenings are read as it steps: his turn's
+// call (`turn_started`: seat, round, hand), then his move (`move`: seat, round, hand, move, stacks, dollars),
+// due within DUE ticks of that call, the call itself by tick `by`. Every tick below is counted from the tick
+// his move is seen on, in his body's four-tick steps.
 import * as THREE from "three";
 import { it, expect } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import type { World } from "../src/core/world";
+import type { GameEvent, MoveKind, RoundName } from "../src/game/events";
 import { REACH } from "../src/scenes/men/reach";
 import { kindOf } from "../src/scenes/table/kinds";
 import { ownBreakIsByHand, type OwnBreakShape } from "../src/scenes/table/handsteps";
@@ -82,15 +87,33 @@ const pressure = (pads: THREE.Vector3[], b: Box, roll: boolean) => {
   return Math.min(...above.map(v => roll ? Math.hypot(v.y, v.z) : v.y)) - h / 2;
 };
 
+/** The move asked for, as the game names it. */
+type Want = { seat: string; round: RoundName; hand: number; move: MoveKind; stacks: number; dollars: number };
+/** This happening is that move: every name and every amount, and no tick. */
+const isHis = (e: GameEvent, want: Want): boolean => e.kind === "move" && e.seat === want.seat && e.round === want.round
+  && e.hand === want.hand && e.move === want.move && e.stacks === want.stacks && e.dollars === want.dollars;
+/** His move is due no later than this many ticks after his turn is called (MEASURED 140 to 150 on these three). */
+const DUE = 240;
+
+// `steps`: his clip's steps of the exchange, the payment, the paid stacks' release and the change's way back.
+// `by`: the night has called his turn by this tick, or the row fails without reading further.
 const shapes = [
-  { man: "Vince", seed: 2, first: 32284, since: 32284, exchange: 32308, payment: 32320, release: 32348, back: 32324, pot: 12, lying: [1] },
-  { man: "Vince", seed: 4, first: 21653, since: 21656, exchange: 21680, payment: 21692, release: 21720, back: 21700, pot: 9, lying: [3, 0, 1] },
-  { man: "Donnie", seed: 1, first: 28074, since: 28076, exchange: 28088, payment: 28100, release: 28128, back: 28108, pot: 16, lying: [1] },
+  { man: "Vince", seed: 2, hand: 5, round: "after_draw", by: 32800, steps: [6, 9, 16, 10], pot: 12, lying: [1] },
+  { man: "Vince", seed: 4, hand: 4, round: "after_draw", by: 22200, steps: [6, 9, 16, 11], pot: 9, lying: [3, 0, 1] },
+  { man: "Donnie", seed: 1, hand: 4, round: "after_draw", by: 28600, steps: [3, 6, 13, 8], pot: 16, lying: [1] },
 ] as const;
 for (const tier of ["rough", "film"] as const) for (const shape of shapes)
 it(shape.man + " breaks his own roll, seed " + shape.seed + ", " + tier, async () => {
-  const { man: who, seed, first, since, exchange, payment, release, back, pot, lying } = shape;
+  const { man: who, seed, hand: handNumber, round, by, steps, pot, lying } = shape;
   const paid = who === "Vince" ? 4 : 2, move = who === "Vince" ? "raise" : "bet";
+  const action = who === "Vince" ? "raise" : "push a bet";
+  const want: Want = { seat: who, round, hand: handNumber, move, stacks: paid, dollars: paid * 10 };
+  // Negative control: the same reading asked for a move that is not his finds nothing in this night.
+  const never: Want[] = [
+    { ...want, seat: who === "Vince" ? "Donnie" : "Vince" }, { ...want, move: who === "Vince" ? "bet" : "raise" },
+    { ...want, stacks: paid - 1, dollars: (paid - 1) * 10 }, { ...want, stacks: paid + 1, dollars: (paid + 1) * 10 },
+    { ...want, round: "before_draw" }, { ...want, hand: handNumber - 1 }, { ...want, hand: handNumber + 1 },
+  ];
   const clip = who === "Vince" ? "vince.action.raise.3" : "donnie.action.push-a-bet.3";
   const ids = [...lying, 15, 16, 17, 18, 19].map(i => "stack." + who + "." + i);
   const rollId = "roll." + who + ".0";
@@ -104,16 +127,72 @@ it(shape.man + " breaks his own roll, seed " + shape.seed + ", " + tier, async (
     const history: THREE.Vector3[] = [], last = new Map<string, THREE.Vector3>(), landed = new Set<string>();
     const stride = new Map<string, number>(), ends = new Map<string, THREE.Vector3>();
     let start = 0, player = 0, armWas: THREE.Vector3 | undefined;
+    // His turn's call and his move as the night has them; the rest counted from his move.
+    let turnAt = 0, first = 0, since = 0, exchange = 0, payment = 0, release = 0, back = 0, others = 0;
+    const lead: { hand: THREE.Vector3; joint: THREE.Vector3 }[] = [];
+    let before: { start: number; player: number; pot: number; roll: unknown[]; rollAt: THREE.Vector3; cash: { id: string; is: unknown[]; at: THREE.Vector3 }[] } | undefined;
     const postPairs: string[] = [];
     let maxWrist = 0, maxFour = 0, maxJoint = 0, maxStack = 0, maxPad = 0, post = 0, maxHidden = 0;
-    while (w.tick < since + 116 && !w.game.over) {
+    while (w.tick < (first ? since + 116 : by) && !w.game.over) {
       engine.step(1);
       const t = w.tick;
-      if (t < first - 4) continue;
+      for (const e of w.game.happenings) {
+        if (!first && e.kind === "turn_started" && e.seat === who && e.round === round && e.hand === handNumber) turnAt = t;
+        for (const wrong of never) expect(isHis(e, wrong), "tick " + t + ": a move that is not his: " + JSON.stringify(wrong)).toBe(false);
+        if (e.kind !== "move") continue;
+        if (!isHis(e, want)) { others++; continue; }
+        expect(first, "his move, once in the night").toBe(0);
+        expect(turnAt, "his turn was called before his move").toBeGreaterThan(0);
+        expect(t - turnAt, "his move's ticks after his turn's call").toBeGreaterThanOrEqual(4);
+        expect(t - turnAt, "his move's ticks after his turn's call").toBeLessThanOrEqual(DUE);
+        expect(others, "the night's other moves, read and not taken for his").toBeGreaterThan(0);
+        first = t;
+        since = Math.ceil(t / 4) * 4;
+        [exchange, payment, release, back] = steps.map(n => since + 4 * n) as [number, number, number, number];
+        console.log(tier, `seed ${seed}: ${who}'s turn called on tick ${turnAt}, his ${move} of ${paid} seen on tick ${first} (${first - turnAt} after), his body's step on ${since}`);
+      }
+      if (!turnAt) continue;
       const at = tier + " " + t, view = w.game.view!;
       const shown = man.drawAt(w, t) as { now: { name: string; step: number; as: string }; drawn: { step: number } };
       man.root.updateMatrixWorld(true);
       const hand = wrist.getWorldPosition(new THREE.Vector3()), joint = arm.getWorldPosition(new THREE.Vector3());
+      const list = w.things.list;
+      const roll = list.find(o => o.id === rollId)!;
+      if (!first) {
+        // His turn is on and his move is not seen yet: the last four ticks' wrist and arm are kept, and this
+        // tick's money, pot, roll and lying stacks (the tick before his move, when it comes).
+        lead.push({ hand, joint });
+        if (lead.length > 4) lead.shift();
+        before = {
+          start: view.seats[who].stacks, player: view.seats.You.stacks, pot: view.potStacks,
+          roll: [roll.where, roll.owner], rollAt: new THREE.Vector3(...roll.p),
+          cash: ids.slice(0, lying.length).map(id => {
+            const cash = list.find(o => o.id === id)!;
+            return { id, is: [cash.where, cash.owner], at: new THREE.Vector3(...cash.p) };
+          }),
+        };
+        continue;
+      }
+      if (t === first) {
+        // The four ticks before his move, and the tick before it.
+        expect(lead.length, at).toBe(4);
+        for (const [i, l] of lead.entries()) {
+          if (i) maxJoint = Math.max(maxJoint, l.joint.distanceTo(lead[i - 1]!.joint));
+          history.push(l.hand);
+        }
+        armWas = lead[3]!.joint;
+        start = before!.start;
+        player = before!.player;
+        expect(before!.pot).toBe(pot);
+        expect(before!.roll).toEqual(["table", who]);
+        for (const cash of before!.cash) {
+          expect(cash.is).toEqual(["table", who]);
+          last.set(cash.id, cash.at);
+        }
+        last.set(roll.id, before!.rollAt);
+      }
+      // His hand's action is the move's, begun on his body's first step at or after the move.
+      if (t === since) expect([w.men[who].action, w.men[who].variant, w.men[who].actionSince], at).toEqual([action, 2, since]);
       if (armWas) maxJoint = Math.max(maxJoint, joint.distanceTo(armWas));
       armWas = joint;
       if (history.length >= 4) {
@@ -123,21 +202,7 @@ it(shape.man + " breaks his own roll, seed " + shape.seed + ", " + tier, async (
         if (t % 4 && t <= release + 47) expect(step, at).toBeLessThan(1e-6);
       }
       history.push(hand);
-      const list = w.things.list;
-      const roll = list.find(o => o.id === rollId)!;
-      if (t === first - 1) {
-        start = view.seats[who].stacks;
-        player = view.seats.You.stacks;
-        expect(view.potStacks).toBe(pot);
-        expect([roll.where, roll.owner]).toEqual(["table", who]);
-        for (const id of ids.slice(0, lying.length)) {
-          const cash = list.find(o => o.id === id)!;
-          expect([cash.where, cash.owner]).toEqual(["table", who]);
-          last.set(cash.id, new THREE.Vector3(...cash.p));
-        }
-        last.set(roll.id, new THREE.Vector3(...roll.p));
-      }
-      if (t < first || landed.size === ids.length) continue;
+      if (landed.size === ids.length) continue;
       expect([view.seats[who].stacks, view.seats.You.stacks, view.potStacks], at).toEqual([start - paid, player, pot + paid]);
       expect(view.lastMove, at).toMatchObject({ seat: who, move, stacks: paid });
       const pads = t >= exchange - 4 && t <= release ? skin() : [];
@@ -250,6 +315,7 @@ it(shape.man + " breaks his own roll, seed " + shape.seed + ", " + tier, async (
         post++;
       }
     }
+    if (!first) throw Error(`${tier} seed ${seed}: ${who}'s ${move} of ${paid} stacks (hand ${handNumber}, ${round}) is not seen by tick ${w.tick}; his turn ${turnAt ? "called on tick " + turnAt : "not called by tick " + by}`);
     console.log(tier, { maxWrist, maxFour, maxJoint, maxStack, maxHidden, maxPad, post });
     console.log(tier, "post-release only", postPairs.join("; "));
     expect(landed.size).toBe(ids.length);
