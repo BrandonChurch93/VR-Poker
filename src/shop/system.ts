@@ -857,7 +857,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
             }
             // ONE ACTUAL FLICK (the lead's B8051): the hand that holds a lighter lit it on this tick. The talk's own
             // name `lighter.flick` (C9.m01) is raised once, as `peanut.eat` is, and goes to the game by the giver.
-            if (use.item === "lighter" && use.kind === "flick" && engine.raiseTableName("lighter.flick")) byHands.push({ tick: safeTick, by: "work", what: "lighter.flick" });
+            // The hand action was already counted by note("work", use) above.
+            if (use.item === "lighter" && use.kind === "flick") engine.raiseTableName("lighter.flick");
           }
         }
         // A roll of quarters the hand brought down on the table's rail: the table's own row "struck" on "rail".

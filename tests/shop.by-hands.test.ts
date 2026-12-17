@@ -2001,6 +2001,7 @@ describe("ONE ACTUAL FLICK (the lead's B8051, Dec 15, 2026; script C9.m01, \"You
     expect(id, "no lighter to take in 2,400 ticks").not.toBeNull();
     night.engine.step(120);
     const eventsBefore = night.set.shop.dispatchedEvents().length;
+    const handsBefore = night.set.shop.heardByHands().length;
     const told: { tick: number; man: string }[] = [];
     const lit: number[] = [];
     let was = world.shop.lighterLit === true;
@@ -2027,8 +2028,10 @@ describe("ONE ACTUAL FLICK (the lead's B8051, Dec 15, 2026; script C9.m01, \"You
     hands.add([{ do: "drop", hand: "left" }, { do: "rest", hand: "left" }]);
     run(240);
     const events = night.set.shop.dispatchedEvents().slice(eventsBefore).filter((e) => e.event === "lighter.flick");
+    const worked = night.set.shop.heardByHands().slice(handsBefore)
+      .filter((h) => h.by === "work" && h.what === "lighter.flick").map((h) => h.tick);
     const said = `the left hand held ${id} ${taken} of 150 ticks at the take and ${held} of 120 while it worked; lit on ticks ${lit.join(", ") || "none"}; the shop gave lighter.flick ${events.length} time(s), raised on ${events.map((e) => e.raisedTick).join(", ") || "none"}; the game's thing_done named lighter.flick: ${told.map((t) => `@${t.tick} man ${t.man}`).join(", ") || "none"}`;
-    return { world, lit, told, events, litAfterWork, said };
+    return { world, lit, told, events, worked, litAfterWork, said };
   };
 
   it.each([
@@ -2038,6 +2041,7 @@ describe("ONE ACTUAL FLICK (the lead's B8051, Dec 15, 2026; script C9.m01, \"You
     const got = flicked(press, pick as (w: World, before: Set<string>) => string | null);
     console.log(`MEASURED ${got.said}`);
     expect(got.lit.length, got.said).toBe(1);
+    expect(got.worked, "one hand action on the tick the flame lights: " + got.said).toEqual(got.lit);
     expect(got.litAfterWork, got.said).toBe(true);
     expect(got.events.length, got.said).toBe(1);
     expect(got.events[0]!.raisedTick, got.said).toBe(got.lit[0]);
