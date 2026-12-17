@@ -691,6 +691,29 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     expect(got.heldAgain).toBe(0);
   });
 
+  it("5d4. PENDING (the wrist guide's builder's run, Dec 16, 2026: a leave with the spent roll gripped before any touch of the dealer's): MADE, the roll in his hand on the ticks after the break, no action of the dealer's begun; the night's end reads it as pending with its five in his hand; closeHeldChange closes it once", () => {
+    const h = heldBreak();
+    const { world, roll, heldAt, F, counts } = h;
+    takeAway.push(registerHandSteps(DEALER, inTheBreak));
+    // One tick: in this made world no action of the dealer's is to come, and the change's own ways begin 4 ticks after the break (case 5).
+    const got = follow(h, 1, () => ({ at: heldAt, holds: true }), () => {});
+    const six = [roll, ...got.change];
+    const want = counts();
+    // No miss is written: the dealer's hand has not been at it.
+    expect([roll.heldBy, roll.where, moneySpotOf(roll), roll.data.handOff, roll.data.handOffMissed]).toEqual(["right", "hand", "gone", F, undefined]);
+    expect(got.change.map((t) => [t.where, t.data.mvKind, t.data.mvHold])).toEqual(got.change.map(() => ["man", "change_out", undefined]));
+    expect(heldChangeOf(world)).toEqual([{ roll: roll.id, owner: "You", brokeAt: F, state: "pending", rollHeldBy: "right", stacks: got.change.map((t) => t.id) }]);
+    const seen = () => six.map((t) => [t.id, t.owner, t.where, t.heldBy, moneySpotOf(t), t.data.count, t.p[0], t.p[1], t.p[2]]);
+    const before = seen();
+    expect(closeHeldChange(world, F)).toEqual(six.map((t) => t.id));
+    expect(seen()).toEqual(before);
+    expect(counts()).toEqual(want);
+    expect(heldChangeOf(world)).toEqual([]);
+    expect(closeHeldChange(world, F)).toEqual([]);
+    const marks = (t: Thing) => Object.keys(t.data).filter((key) => key.startsWith("mv") || key.startsWith("handOff") || key === "brokeAt");
+    expect(six.map(marks)).toEqual(six.map(() => []));
+  });
+
   it("5d3. the night's end closes a settled break (closeHeldChange; the joiner's call, B9326: the terminal is his): MADE, held and waiting anew; it returns the roll and the five, moves nothing, changes no owner, count, spot or place; a second call does nothing; in 700 ticks after it no rule of the table stamps, holds or moves any of the six, and the spent roll is no hand's to take", () => {
     for (const AGAIN of [false, true]) {
       const h = heldBreak();
