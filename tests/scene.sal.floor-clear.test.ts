@@ -22,8 +22,11 @@
 // clearances"):
 //  1. no probed point in the slab on any draw;
 //  2. no point of the forearm's line in the slab on any draw.
-// Printed, no bar: the same of the carried orders of the night (not this file's to hold; the lead's B9787: "the
-// ball's trace as a carried control suffices. I own the carried forearm"), the wrists' longest step from draw to
+// B9802: the two rows also apply to the six carried orders. Check that the intended items did not silently
+// turn into shoves, and inspect BOTH arms: even with the grip exact the free forearm can cross the rim.
+// B9830: follow the serving elbow at half ticks through the whole slide. A flip of the swivel circle
+// can miss the table at both ends and still sweep his forearm straight through the glass between them.
+// Printed, no bar here: the wrists' longest step from draw to
 // draw (half ticks; the step bar is tests/talk.servefloor.test.ts's, by whole ticks), and on the slide HOW NEAR
 // the shoving side's probed points come to the slab (the same least of three, from outside).
 // FLOOR_CLEAR_OUT=1 prints every draw of a floor order that has a point in the slab.
@@ -52,9 +55,9 @@ const PROBED = /^(?:forearm|hand|index_[23]|middle_[23]|ring_[23]|little_[23]|th
 type Buys = readonly (readonly [number, string])[];
 const SHOP_LIST: Buys = [[200, "boombox"], [201, "camera"], [202, "extinguisher"], [203, "clippers"], [204, "tonic"], [1598, "lighter"]];
 const FIVE: Buys = [[200, "ball"], [201, "darts"], [202, "dice"], [203, "clippers"], [204, "quarters"]];
-const NIGHTS: readonly { name: string; opts: NightOptions; buys: Buys }[] = [
-  { name: "the shop list night", opts: { mode: "live", seed: 1, byHands: true }, buys: SHOP_LIST },
-  { name: "night.first, five buys", opts: { preset: "night.first", mode: "live", seed: 1, byHands: true, autoplay: false }, buys: FIVE },
+const NIGHTS: readonly { name: string; opts: NightOptions; buys: Buys; carried: readonly string[] }[] = [
+  { name: "the shop list night", opts: { mode: "live", seed: 1, byHands: true }, buys: SHOP_LIST, carried: ["camera", "tonic", "lighter"] },
+  { name: "night.first, five buys", opts: { preset: "night.first", mode: "live", seed: 1, byHands: true, autoplay: false }, buys: FIVE, carried: ["ball", "darts", "dice"] },
 ];
 
 /** How far a point is in the slab (over 0: in it), m. */
@@ -83,6 +86,8 @@ interface Order {
   draws: number;
   bad: Draw[];
   step: { m: number; side: string; at: number };
+  elbowStep: { m: number; at: number };
+  lastElbow: Vector3 | null;
   /** On the slide, the shoving side's probed point nearest the slab from outside (m clear), and where. */
   near: { m: number; name: string; at: number; p: string } | null;
 }
@@ -109,7 +114,7 @@ const walk = (seats: SeatedMen, opts: NightOptions, buys: Buys): Order[] => {
       continue;
     }
     let o = orders.get(serve.uid);
-    if (!o) orders.set(serve.uid, (o = { item: serve.item, uid: serve.uid, byFloor: null, side: null, slideFirst: -1, slideLast: -1, draws: 0, bad: [], step: { m: 0, side: "", at: 0 }, near: null }));
+    if (!o) orders.set(serve.uid, (o = { item: serve.item, uid: serve.uid, byFloor: null, side: null, slideFirst: -1, slideLast: -1, draws: 0, bad: [], step: { m: 0, side: "", at: 0 }, elbowStep: { m: 0, at: 0 }, lastElbow: null, near: null }));
     if (serve.phase === "sliding") {
       if (o.slideFirst < 0) o.slideFirst = tick;
       o.slideLast = tick;
@@ -137,6 +142,12 @@ const walk = (seats: SeatedMen, opts: NightOptions, buys: Buys): Order[] => {
       for (const arm of arms) {
         a.setFromMatrixPosition(arm.elbow.matrixWorld);
         b.setFromMatrixPosition(arm.wrist.matrixWorld);
+        if (serve.phase === "sliding" && arm.s === o.side) {
+          if (!o.lastElbow) o.lastElbow = a.clone();
+          const step = a.distanceTo(o.lastElbow);
+          if (step > o.elbowStep.m) o.elbowStep = { m: step, at };
+          o.lastElbow.copy(a);
+        }
         for (let k = 0; k <= LINE_PARTS; k++) {
           p.lerpVectors(a, b, k / LINE_PARTS);
           const d = inSlab(p);
@@ -179,7 +190,7 @@ const deepest = (o: Order, kind: "point" | "line"): string => {
   return `${of.length} draws (${of[0]!.at} to ${of[of.length - 1]!.at}), deepest ${mm(d[kind]!.m)} mm, ${what}, draw ${d.at}, ${d.phase}${d.fromSlide === null ? "" : `, ${d.fromSlide} from the slide's first tick (the slide ${o.slideFirst} to ${o.slideLast})`}`;
 };
 
-describe("B9776: Sal's hand and forearm and the table's slab on a shove by the floor", () => {
+describe("B9776: Sal's hands and forearms at the table during delivery", () => {
   for (const tier of ["rough", "film"] as const) {
     for (const n of NIGHTS) {
       const read = async (): Promise<{ floor: Order[]; carried: Order[] }> => {
@@ -193,7 +204,7 @@ describe("B9776: Sal's hand and forearm and the table's slab on a shove by the f
         expect(floor.filter((o) => o.side === "L").length, "by the floor, on his left").toBeGreaterThan(0);
         expect(floor.filter((o) => o.side === "R").length, "by the floor, on his right").toBeGreaterThan(0);
         console.log(
-          `B9776 ${tier}, ${n.name}. BY THE FLOOR: ${floor.map((o) => `${o.item} (${o.side}, ${o.draws} draws): POINTS ${deepest(o, "point")}; FOREARM'S LINE ${deepest(o, "line")}; nearest from outside ${o.near ? `${mm(o.near.m)} mm (${o.near.name} at ${o.near.p}, draw ${o.near.at}, ${o.near.at - o.slideFirst} from the slide's first tick)` : "not read"}; wrist's longest step ${mm(o.step.m)} mm (${o.step.side}, draw ${o.step.at})`).join(" | ")}. CARRIED (no bar here): ${carried.map((o) => `${o.item} (${o.side}): POINTS ${deepest(o, "point")}; FOREARM'S LINE ${deepest(o, "line")}; wrist's longest step ${mm(o.step.m)} mm (${o.step.side}, draw ${o.step.at})`).join(" | ")}`,
+          `B9776 ${tier}, ${n.name}. BY THE FLOOR: ${floor.map((o) => `${o.item} (${o.side}, ${o.draws} draws): POINTS ${deepest(o, "point")}; FOREARM'S LINE ${deepest(o, "line")}; nearest from outside ${o.near ? `${mm(o.near.m)} mm (${o.near.name} at ${o.near.p}, draw ${o.near.at}, ${o.near.at - o.slideFirst} from the slide's first tick)` : "not read"}; wrist's longest step ${mm(o.step.m)} mm (${o.step.side}, draw ${o.step.at})`).join(" | ")}. CARRIED (B9802): ${carried.map((o) => `${o.item} (${o.side}): POINTS ${deepest(o, "point")}; FOREARM'S LINE ${deepest(o, "line")}; wrist's longest step ${mm(o.step.m)} mm (${o.step.side}, draw ${o.step.at})`).join(" | ")}`,
         );
         if (process.env.FLOOR_CLEAR_OUT === "1") {
           for (const o of floor) console.log(`B9776 ${tier}, ${n.name}, ${o.item} (${o.side}), slide ${o.slideFirst} to ${o.slideLast}, BY DRAW: ${o.bad.map((d) => `${d.at} ${d.phase === "sliding" ? "s" : "r"} ${d.point ? `${d.point.name} ${mm(d.point.m)}` : "-"} / ${d.line ? `${d.line.side} ${mm(d.line.m)}` : "-"}`).join("; ")}`);
@@ -206,6 +217,28 @@ describe("B9776: Sal's hand and forearm and the table's slab on a shove by the f
         const bad = floor.filter((o) => o.bad.some((d) => d.line)).map((o) => `${o.item} (${o.side}): ${deepest(o, "line")}`);
         expect(bad, `${tier}, ${n.name}: orders by the floor with a point of a forearm's line in the slab`).toEqual([]);
       }, 600_000);
+      it(`B9830 ${tier}: ${n.name}: no elbow flip during a carried delivery`, async () => {
+        const { carried } = await read();
+        expect(carried.map((o) => o.item)).toEqual(n.carried);
+        const steps = carried.map((o) => `${o.item} (${o.side}) ${mm(o.elbowStep.m)} mm at ${o.elbowStep.at}`);
+        console.log(`B9830 ${tier} largest half-tick elbow step: ${steps.join("; ")}`);
+        for (const o of carried) {
+          expect(o.elbowStep.m, o.item).toBeGreaterThan(0);
+          expect(o.elbowStep.m, steps.join("; ")).toBeLessThanOrEqual(0.060);
+        }
+      }, 600_000);
+      for (const kind of ["point", "line"] as const) {
+        it(`B9802 ${tier}: ${n.name}: neither arm enters the table on a carried order (${kind})`, async () => {
+          const { carried } = await read();
+          expect(carried.map((o) => o.item)).toEqual(n.carried);
+          for (const o of carried) {
+            expect(o.slideLast, o.item).toBeGreaterThan(o.slideFirst);
+            expect(o.draws, o.item).toBeGreaterThanOrEqual(2 * (o.slideLast - o.slideFirst + 1));
+          }
+          const bad = carried.filter((o) => o.bad.some((d) => d[kind])).map((o) => `${o.item} (${o.side}): ${deepest(o, kind)}`);
+          expect(bad).toEqual([]);
+        }, 600_000);
+      }
     }
   }
 });

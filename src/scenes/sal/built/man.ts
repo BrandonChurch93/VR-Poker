@@ -684,6 +684,52 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     upper.quaternion.copy(_rParent.invert()).multiply(_rQ).multiply(_rNow);
     upper.updateWorldMatrix(false, true);
   };
+  // B9802: with a purchase on its way over the rail either elbow can go through the table, even
+  // when both hands are clear. Swing the elbow on its shoulder-to-wrist circle. Rotate the hand
+  // back in the room, keeping the actual finger contacts, wrist path, bone lengths and elbow bend.
+  const _carryTurn = new THREE.Quaternion();
+  const _carryHand = new THREE.Quaternion();
+  const clearCarryElbows = (share: number, carrying: ServePlan["side"]): void => {
+    for (let i = 0; i < reachArms.length; i++) {
+      const { upper, fore, hand } = reachArms[i]!;
+      if (!upper?.parent || !fore || !hand?.parent) continue;
+      fore.getWorldPosition(_rEl);
+      const height = railY + 0.024;
+      // A height test alone alternates between the two sides of the swivel
+      // circle as the wrist passes his glass. Stay on the outside throughout
+      // the carry. The spare arm only needs its existing clearance.
+      const active = i === (carrying === "L" ? 0 : 1);
+      if (!active && _rEl.y >= height) continue;
+      upper.getWorldPosition(_rSh);
+      hand.getWorldPosition(_rWr);
+      _rA.subVectors(_rWr, _rSh).normalize();
+      _rB.subVectors(_rEl, _rSh);
+      const side = i === 0 ? 1 : -1;
+      const centre = _rSh.y + _rA.y * _rB.dot(_rA);
+      // Height after turning outward by t: centre + a*cos(t) + b*sin(t).
+      const a = _rEl.y - centre;
+      const b = side * (_rA.z * _rB.x - _rA.x * _rB.z);
+      const r = Math.hypot(a, b);
+      if (r < 1e-6) continue;
+      const summit = Math.atan2(b, a);
+      // On the outside keep the elbow within about 19 degrees below
+      // horizontal even when the rail is lower. Choose the short arc for
+      // the blend on entry, release and interruption, not a full revolution.
+      const cos = Math.min(1, Math.max(active ? -0.32 : -1, (height - centre) / r));
+      const angle = summit - Math.acos(cos);
+      const turn = angle < -Math.PI ? angle + 2 * Math.PI : angle;
+      if (!active && turn <= 0) continue;
+      hand.getWorldQuaternion(_carryHand);
+      _carryTurn.setFromAxisAngle(_rA, side * turn * share);
+      upper.parent.getWorldQuaternion(_rParent);
+      upper.getWorldQuaternion(_rNow);
+      upper.quaternion.copy(_rParent.invert()).multiply(_carryTurn).multiply(_rNow);
+      upper.updateWorldMatrix(false, true);
+      hand.parent.getWorldQuaternion(_rParent);
+      hand.quaternion.copy(_rParent.invert()).multiply(_carryHand);
+      hand.updateMatrixWorld(true);
+    }
+  };
   /** How much of the lift over his money there is on this draw (B2905 (A); `moneyLiftShare`): 1 with money standing in his place. */
   let salMoneyShare = 1;
   const _beforeRelease = new THREE.Quaternion();
@@ -3037,6 +3083,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         // B9747: do not snap from a locked carry to full lift on the second tick of the push.
         const lift = servePlan.releaseLift ?? (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99) ? 1 : 0);
         if (lift > 0) liftBlendClearance(servePlan.side, 0, 0, 1, true, 0, lift);
+        if (servePlan.overRail) clearCarryElbows(servePlan.overRail * (servePlan.armIn ?? 1), servePlan.side);
       }
       order.push(isSlidePlan ? "slide" : "serve");
     }
@@ -3169,6 +3216,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // gives; his pay and the clear of his money below keep the last word. Not with his glass in that hand.
     if (serveArmOut && !servePlan && !glassCarriedNow) {
       serveRig.applyArm(serveArmOut, () => wristGuard.apply());
+      // The purchase can still be crossing the rail when play interrupts. Use the
+      // same clearance as the uninterrupted pose, fading with the serving arm.
+      if (serveArmOut.overRail) clearCarryElbows(serveArmOut.overRail * (serveArmOut.armIn ?? 1), serveArmOut.side);
       order.push("serveOut");
     }
     // His hand to the money he pays with (./pay.ts; the lead's B8339): the right arm alone, at its own length,
