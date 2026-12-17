@@ -14,7 +14,7 @@ import { bareSpotNear } from "../bare";
 import { offOutline, outlineOf, outlinesMeet, stackLift, supportsStack } from "../felt-outline";
 import { READ_CARD_HOLDS, carriedAt, chainGripFor, facesOut, gripFor, isAimed, isBrought, isFlatCore, workedBy } from "../grips";
 import keys from "../mouse-keys.json";
-import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAngle, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, readPaperPose, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape, Upright } from "../port";
 import { exposedPrint } from "../print-pile";
@@ -70,6 +70,8 @@ interface Phase {
   /** Last phase of a normal put-down, naming the only grip W may wait out. */
   putDownEnd?: string;
   floorPlace?: Vec3;
+  /** The held thing's middle in the hand's own frame. Where given, the phase turns the hand ABOUT that point: the point goes the straight way from where it is to where `to` has it, and the wrist goes around it. Set by the floor return's turn alone (putDown). */
+  about?: Vec3;
   /** A canceled reach stops above this label. Only a fresh matching key may press it. */
   aboveWatch?: "seat" | "leave";
   /** The hand closes here naming no thing (a peanut out of the bowl). */
@@ -114,6 +116,8 @@ interface Hand extends HandPose {
   nut: boolean;
   /** Where the thing in the hand lay when the hand was sent for it. */
   tookAt: Vec3 | null;
+  /** The turn about the upright it lay in then, radians (yawAbout, below); null where no return asks it. Read by backToFloor alone. */
+  tookTurn: number | null;
   /** Ticks left of a throw's follow-through: the hand goes on after the pointer before the idle hover brings it back onto the arm. */
   follow: number;
   /** Ticks since a line gave the hand to the carry (CARRY_EASE_TICKS, below). */
@@ -210,6 +214,14 @@ export interface MouseOptions {
 
 const doOf = (code: string): MouseDo | null => (keys.keys.find((k) => k.codes.includes(code))?.do as MouseDo | undefined) ?? null;
 const easeBoth = (u: number) => u * u * u * (u * (u * 6 - 15) + 10);
+/** easeBoth's steepest: how many times its mean speed it goes in the middle (15/8). */
+const EASE_BOTH_TOP = 1.875;
+/** The fastest a boombox is turned back to the turn it lay in on its way back to the floor, radians a second (half a turn a second; this unit's number). */
+const RETURN_TURN_RAD_S = Math.PI;
+/** easeBoth's hardest pull: how many times (its whole way over its time squared) its speed changes at the most (10 over the root of 3). */
+const EASE_BOTH_PULL = 10 / Math.sqrt(3);
+/** The fastest that turn's speed changes, radians a second a second (0.3 degrees a tick from one tick to the next at 60; this unit's number). */
+const RETURN_TURN_RAD_S2 = 6 * Math.PI;
 const easeOf = (kind: Phase["ease"], u: number) => (kind === "in" ? u * u : kind === "out" ? 1 - (1 - u) * (1 - u) : easeBoth(u));
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
@@ -262,6 +274,21 @@ const RANKING_HOME_M = 0.15;
  * tests/table.award-early-pickup.test.ts (on the radius, either side of it, z = 0, out past the felt's edge).
  */
 export const pastHisLine = (lineRadius: number, x: number, z: number): boolean => Math.hypot(x, z) < lineRadius || z < 0;
+/** A thing's turn about the upright, radians: where its own x axis points, seen from above (the turn landingQ gives, src/scenes/table/landing.ts). */
+export const yawAbout = (q: Quat): number => { const x = rot(q, [1, 0, 0]); return Math.atan2(-x[2], x[0]); };
+/** The turn from `has` to `want` about the upright, the short way, radians; 0 where they are the same to a billionth. */
+export const turnOff = (want: number, has: number): number => {
+  let d = (want - has) % (2 * Math.PI);
+  if (d > Math.PI) d -= 2 * Math.PI;
+  else if (d <= -Math.PI) d += 2 * Math.PI;
+  return Math.abs(d) < 1e-9 ? 0 : d;
+};
+/** Where the middle of the held thing (now at `thing`) is with the hand at `down`, at the height `y`: carried by the hand's move and by its turn. With no turn it is the move alone, as it was reckoned before the turn was asked. */
+const floorPlaceOf = (h: { p: Vec3; q: Quat }, down: { p: Vec3; q: Quat }, thing: Readonly<Vec3>, y: number): Vec3 => {
+  if (down.q[0] === h.q[0] && down.q[1] === h.q[1] && down.q[2] === h.q[2] && down.q[3] === h.q[3]) return [thing[0] + down.p[0] - h.p[0], y, thing[2] + down.p[2] - h.p[2]];
+  const at = add(down.p, rot(qMul(down.q, qConj(h.q)), sub(thing as Vec3, h.p)));
+  return [at[0], y, at[2]];
+};
 export const hasWay = (shape: ThingShape, tookAt: Vec3 | null): boolean =>
   shape.kind === "stack" || shape.kind === "card" || shape.kind === "fan" || (shape.kind === "ranking_card" && tookAt !== null && Math.hypot(shape.p[0] - tookAt[0], shape.p[2] - tookAt[2]) <= RANKING_HOME_M);
 /**
@@ -635,7 +662,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, tip: 0, tipping: false, nut: false, pourInto: null, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null, squeeze: false, pastArm: false });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, tip: 0, tipping: false, nut: false, pourInto: null, upWaiting: false, tookAt: null, tookTurn: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null, squeeze: false, pastArm: false });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -2192,6 +2219,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.turn = 0;
     h.upWaiting = false;
     h.tookAt = [shape.p[0], shape.p[1], shape.p[2]];
+    h.tookTurn = shape.kind === "boombox" ? yawAbout(shape.q) : null;
     const lift = shape.kind === "boombox" && shape.where === "table" ? boomLift(world) : 0.012;
     delete h.cashMove;
     if (shape.kind === "stack") h.stackPress = [s.x, s.y];
@@ -2259,6 +2287,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.turn = 0;
     h.upWaiting = false;
     h.tookAt = null;
+    h.tookTurn = null;
     h.mode = "reach";
     play(h, [
       { to: over, ticks: reachTicks(h.p, over.p), lift: 0.03 },
@@ -2365,6 +2394,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.turn = 0;
     h.upWaiting = false;
     h.tookAt = null;
+    h.tookTurn = null;
     h.mode = "reach";
     play(h, [
       { to: over, ticks: reachTicks(h.p, over.p), lift: 0.03 },
@@ -3118,20 +3148,51 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (shape.kind === "boombox") {
       // Reach down above the actual floor place, not straight below the shoulder.
       let place = checking ?? h.tookAt;
+      let around: readonly Upright[] = port.furniture?.(world) ?? [];
       if (shape.boxHalf) {
         const half = shape.boxHalf;
         const occupied: Upright[] = [];
+        const outlines: (ReturnType<typeof boxOver> | null)[] = [];
         for (const o of everything(world)) {
           if (o.id === shape.id || o.p[1] - o.halfHeight >= feltY || o.where === "hand") continue;
           const span = o.boxHalf ? Math.hypot(o.boxHalf[0],o.boxHalf[2]) : o.radius;
           occupied.push({name:o.id, x0:o.p[0]-span, x1:o.p[0]+span, z0:o.p[2]-span, z1:o.p[2]+span, top:o.p[1]+o.halfHeight});
+          outlines.push(o.boxHalf ? boxOver(o.p, o.q, o.boxHalf) : null);
         }
+        // THE PLACE IT LAY IS ASKED AGAINST A BOX'S OWN OUTLINE AS IT IS TURNED, not the square about its longest
+        // reach: the table places an order clear of the outline the lifted box lay in (LANDING.clearM), and the
+        // square of a box lying beside it reaches into that. MEASURED (the compact box at (0.352, 0.860) lying along
+        // z, the fourth order placed at (0.340, 0.720) along x, 30 mm between their outlines): the square reached
+        // 10.6 mm past the lying box's end, the place read taken, and the box was brought back 165.2 mm off it.
+        const atPlace = (centre: Vec3, q: Quat): number[] => {
+          const rough = inSolids(occupied, centre, q, half), box = boxOver(centre, q, half);
+          return rough.map((deep, j) => {
+            const o = outlines[j];
+            if (!o || deep <= 0) return deep;
+            let least = deep;
+            for (const [ax, az] of box.axes.concat(o.axes)) {
+              let b0 = Infinity, b1 = -Infinity, o0 = Infinity, o1 = -Infinity;
+              for (const [x, z] of box.flat) { const t = x * ax + z * az; b0 = Math.min(b0, t); b1 = Math.max(b1, t); }
+              for (const [x, z] of o.flat) { const t = x * ax + z * az; o0 = Math.min(o0, t); o1 = Math.max(o1, t); }
+              const over = Math.min(b1, o1 + LIFT_CLEAR_M) - Math.max(b0, o0 - LIFT_CLEAR_M);
+              if (over <= 0) return 0;
+              least = Math.min(least, over);
+            }
+            return least;
+          });
+        };
         // A further delivery can occupy the old place. Stay beside the
         // same chair, on the same side, with a clear column to the floor.
-        const blocks = inSolids(occupied,place,shape.q,half);
+        // The place it lay is asked in the turn it lay in (the turn it is brought back in, below), not in the turn of the
+        // hand this tick: on the way back the box is turning, and half turned it would read a neighbour the table had
+        // placed clear of where it lay (MEASURED, the compact box, the fourth order made while it was held: the way
+        // back was sent 165.2 mm off its place on a tick of the turn).
+        const lies = h.tookTurn !== null && Math.hypot(place[0] - h.tookAt[0], place[2] - h.tookAt[2]) < 1e-3 ? turnOff(h.tookTurn, yawAbout(shape.q)) : 0;
+        const blocks = atPlace(place, lies !== 0 ? qMul(qAxis([0, 1, 0], lies), shape.q) : shape.q);
         if (checking && !blocks.some(d=>d>0)) return null;
         const span = Math.hypot(half[0],half[2]);
         const solids = occupied.concat(port.furniture?.(world) ?? []);
+        around = solids;
         for (let j=0; j<blocks.length; j++) {
           if (!blocks[j]) continue;
           const o = occupied[j]!;
@@ -3149,16 +3210,41 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
       }
       if (checking && place === checking) return null;
-      const target = add(h.p, sub(place, shape.p));
       const S = shoulderNow(side,c);
-      const spare = (ARM_FULL_M - 1e-6) ** 2 - (target[0]-S[0])**2 - (target[2]-S[2])**2;
       // Keep the place within the seated arm when sitting back. While
       // leaning to the floor, use the actual shoulder to lay it there.
       const seat = s.leanTo ? S : shoulderOf(side,c);
-      const room = (ARM_FULL_M - 1e-6) ** 2 - (target[0]-seat[0])**2 - (target[2]-seat[2])**2;
-      if (spare >= 0 && room >= 0) {
-        const p: Vec3 = [target[0], Math.max(target[1],S[1]-Math.sqrt(spare),seat[1]-Math.sqrt(room)), target[2]];
-        if (dist(p,S) <= ARM_FULL_M) return { ...onFelt, q: h.q, p: tidy3(p) };
+      // BACK IN THE TURN IT LAY IN (the lead's B10752). MEASURED before this, the stock boombox, night.later, seed
+      // 1987: a box a throw had left at (0.140, 0.739) turned 75.75 degrees was lifted again and brought back to the
+      // same point as the wrist then held it, 70.89 degrees; its outline reached 16 mm farther and stood 2.4 mm in
+      // the order the table had placed 13 mm clear of where it lay. To its own place the hand now turns about the
+      // upright by what the box is off the turn it lay in, about the box's middle, and the wrist goes where that
+      // puts it: over the same line as before (across at its height, where the turn is made, then straight down).
+      // Tried first; where the arm does not reach that wrist, as it holds it, as before. Any other place: as before.
+      const off = place === h.tookAt && h.tookTurn !== null ? turnOff(h.tookTurn, yawAbout(shape.q)) : 0;
+      for (const by of off !== 0 ? [off, 0] : [0]) {
+        const about = by !== 0 ? qAxis([0, 1, 0], by) : null;
+        const target = about ? add(place, rot(about, sub(h.p, shape.p))) : add(h.p, sub(place, shape.p));
+        // The turn is made at the hand's height on the way across (putDown): asked there in eight steps. A step
+        // where the turned box stands deeper in a solid than the box as it is held would, or the wrist past the arm,
+        // and the turn is not made.
+        if (about && shape.boxHalf) {
+          let clear = true;
+          for (let k = 1; k <= 8 && clear; k++) {
+            const part = qAxis([0, 1, 0], (by * k) / 8);
+            const mid: Vec3 = [shape.p[0] + ((place[0] - shape.p[0]) * k) / 8, shape.p[1], shape.p[2] + ((place[2] - shape.p[2]) * k) / 8];
+            if (dist(add(mid, rot(part, sub(h.p, shape.p))), S) > ARM_FULL_M + 1e-9) clear = false;
+            const turned = inSolids(around, mid, qMul(part, shape.q), shape.boxHalf), plain = inSolids(around, mid, shape.q, shape.boxHalf);
+            if (turned.some((d, i) => d > plain[i]! + 1e-9)) clear = false;
+          }
+          if (!clear) continue;
+        }
+        const spare = (ARM_FULL_M - 1e-6) ** 2 - (target[0]-S[0])**2 - (target[2]-S[2])**2;
+        const room = (ARM_FULL_M - 1e-6) ** 2 - (target[0]-seat[0])**2 - (target[2]-seat[2])**2;
+        if (spare >= 0 && room >= 0) {
+          const p: Vec3 = [target[0], Math.max(target[1],S[1]-Math.sqrt(spare),seat[1]-Math.sqrt(room)), target[2]];
+          if (dist(p,S) <= ARM_FULL_M) return { ...onFelt, q: about ? tidyQ(qMul(about, h.q)) : h.q, p: tidy3(p) };
+        }
       }
     }
     return { ...onFelt, q: h.q, p: tidy3(onArm(side, add(h.p, sub(h.tookAt, shape.p)))) };
@@ -3616,6 +3702,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       across = { ...down, p };
     }
+    // THE TURN BACK IS MADE ABOUT THE BOX (the lead's B10752, B10765: "without teleport", "the descent is smooth"). Where
+    // backToFloor asks the turn it lay in, the first phase of the way (across at the hand's height; the way down where
+    // there is none across) turns the hand about the box's own middle, so the box goes the same straight way as before
+    // and turns on it; and that phase is given the ticks for it: no tick of it turns the box over RETURN_TURN_RAD_S,
+    // and the turn of one tick differs from the tick before by no more than RETURN_TURN_RAD_S2 allows (MEASURED on the
+    // compact box, 16.65 degrees owed in 10 ticks: 0.64 degrees from one tick to the next).
+    // MEASURED with the turn on the plain phase (the stock boombox back to its served place, 81.51 degrees owed): 10.77
+    // degrees and 50.4 mm in one tick, the box's middle swung off its line by the wrist's straight way.
+    const owed = back && floorLift && laidThing ? qAngle(h.q, down.q) : 0;
+    const about: Vec3 | null = owed > 1e-9 && laidThing ? rot(qConj(h.q), sub(laidThing.p, h.p)) : null;
+    const turnTicks = about ? Math.ceil(Math.max((EASE_BOTH_TOP * owed) / RETURN_TURN_RAD_S, Math.sqrt((EASE_BOTH_PULL * owed) / RETURN_TURN_RAD_S2)) * hz) : 0;
     // (onto money with no way across given above: up where the hand is to the height it lays at, if it is under
     // that, then across at that height, then down; so the held thing does not come at the pile from its side)
     // (UP WITH THE TURN THE HAND HAS, the turn to the lay-down's on the way across. MEASURED with the lay-down's turn
@@ -3628,10 +3725,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const overMoney: HandPose | null = !across && onMoney > 0 ? { ...down, p: [down.p[0], Math.max(h.p[1], down.p[1]), down.p[2]] } : null;
     const from = across ? across.p : overMoney ? overMoney.p : h.p;
     play(h, [
-      ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(h.p, across.p)) }] : []),
+      ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(h.p, across.p), turnTicks), ...(about ? { about } : {}) }] : []),
       ...(upFirst ? [{ to: upFirst, ticks: Math.max(1, reachTicks(h.p, upFirst.p)) }] : []),
       ...(overMoney ? [{ to: overMoney, ticks: Math.max(1, reachTicks(upFirst ? upFirst.p : h.p, overMoney.p)) }] : []),
-      { to: down, ticks: Math.max(ticks(0.15), reachTicks(from, down.p)) },
+      { to: down, ticks: Math.max(ticks(0.15), reachTicks(from, down.p), across ? 0 : turnTicks), ...(about && !across ? { about } : {}) },
       { ticks: ticks(0.05) },
       { to: { ...down, pinch: 0, curl: CURLS.open }, ticks: ticks(0.1), holds: null },
       // UP FIRST, THEN BACK (the lead's B1382, 6: a bet moves no other thing over 5 mm). MEASURED before this, real
@@ -3648,7 +3745,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // speed as before, and goes back only then.
       { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0]) }, ticks: Math.max(ticks(0.12), Math.ceil((putUp / PUT_UP_M) * ticks(0.12))) },
       { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0.03]) }, ticks: ticks(0.08), lift: 0.006, then: "free", putDownEnd: h.holds,
-        ...(floorLift && back && h.tookAt && laidThing ? {floorPlace: [laidThing.p[0]+down.p[0]-h.p[0],h.tookAt[1],laidThing.p[2]+down.p[2]-h.p[2]] as Vec3} : {}) },
+        ...(floorLift && back && h.tookAt && laidThing ? {floorPlace: floorPlaceOf(h, down, laidThing.p, h.tookAt[1])} : {}) },
     ]);
   };
   /** The ticks over which a carry that a line has just begun comes up to its lag (0.2 s). */
@@ -4095,6 +4192,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         h.p = tidy3(add(lerp3(h.from.p, ph.to.p, e), [0, (ph.lift ?? 0) * Math.sin(Math.PI * e), 0]));
         if (ph.bare) h.p = tidy3(onArm(side, h.p));
         h.q = tidyQ(qSlerp(h.from.q, ph.to.q, e));
+        if (ph.about) h.p = tidy3(sub(lerp3(add(h.from.p, rot(h.from.q, ph.about)), add(ph.to.p, rot(ph.to.q, ph.about)), e), rot(h.q, ph.about)));
         const f = easeBoth(clamp01(u * 1.5));
         h.pinch = tidy(lerp(h.from.pinch, ph.to.pinch, f));
         h.curl = h.from.curl.map((v, i) => tidy(lerp(v, ph.to!.curl[i], f))) as FiveFingers;
@@ -4482,6 +4580,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const closed = closedFor(gripFor(side, got));
         const at: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
         h.tookAt = [got.p[0], h.calls.y, got.p[2]];
+        h.tookTurn = null;
         h.calls = null;
         play(h, [
           { to: { ...at, ...closed }, ticks: ticks(0.1), holds: got.id },
