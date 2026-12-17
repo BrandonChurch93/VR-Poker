@@ -446,47 +446,54 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   // of a roll he pushed: the game takes one, the roll is broken for it) keeps the dealer's stamp on its way to the
   // pot: it comes out of his hand with the others, and goes to the pot from there.
   const change = by ? [] : take.filter((t) => changeByOf(t));
-  // (SCRATCH, B10042: how each lay before it is sent, for the dealing of the places below.)
-  const lay = take.map((t) => ({ t, pile: Number(t.data.pile ?? -1), y: t.p[1], where: t.where, lies: t.where === "table" && t.heldBy === null && t.data.path !== true }));
+  // (SCRATCH, B10042: how each lay before it is sent, for the places below.)
+  const lay = take.map((t) => ({ pile: Number(t.data.pile ?? -1), where: t.where, lies: t.where === "table" && t.heldBy === null && t.data.path !== true }));
   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : changeByOf(t)));
-  // TWO STACKS OF ONE PILE THAT COME TO ONE PLACE OF THE HEAP LIE THERE AS THEY LAY (SCRATCH; the lead's B10042,
-  // Dec 17, 2026: "the smallest safe landing-order fix ... assigning vertical slots for co-travellers in their
-  // in-flight physical order"; as the return's stacks are dealt their places, `backWhereItLies`, B8625). The push
-  // takes a pile from the top down and the heap gives each the next place as it is taken, and lays it on what has
-  // landed there: the top stack of a pile landed first and the one from under it ON it. MEASURED before
-  // (tests/table.release-crossing on a545ef52b4, the keys matched with four, seed 7, Vince sent 3816):
-  // stack.Vince.13 lay at 779 mm on stack.Vince.11 at 773 mm; .13 came to (-42.9, 755, -66.0) mm and .11 to
-  // (-43.0, 761, -67.6) mm, on it. Now, of a man's stacks that lay in one pile and whose places of the heap meet,
-  // the places and the ticks their ways start (each place with its tick) are dealt among them from the lowest
-  // that lay up. The places, the start ticks, which stacks go, each stack's stamp (its `nth`) and the counts are
-  // the same; no other piece's place is changed. Every way from the first one dealt anew is laid again in the
-  // order of its start, so each still lands after those it rests on (`lateForTheHeap`). Not the player's push,
-  // not a push that broke a roll of his own, not one that waits for a top up (returned above).
+  // NO TWO STACKS OF ONE PILE COME TO ONE PLACE OF THE HEAP (SCRATCH; the lead's B10042 and B10060, Dec 17, 2026:
+  // "the smallest safe landing-order fix", "confirm no pulling from underneath", "make the change narrower").
+  // The push takes a pile from the top down and the heap gives each the next place as it is taken, and lays it
+  // on what has landed there: where the heap gave the one from under the very place of the one that lay on it
+  // (the loose heap's "squarely on a piece"), the top stack landed first and the one from under it ON it.
+  // MEASURED before (tests/table.release-crossing on a545ef52b4, the keys matched with four, seed 7, Vince sent
+  // 3816): stack.Vince.13 lay at 779 mm on stack.Vince.11 at 773 mm; .13 came to (-42.9, 755, -66.0) mm and .11
+  // to (-43.0, 761, -67.6) mm, on it. Now the one from under changes places with the nearest stack of the same
+  // push that lay in another of his piles and is taken after the upper one, where that leaves no two of one
+  // pile at one place; with none such, nothing is changed. Every stack starts on the tick it did (the top of a
+  // pile before the one under it: none is drawn from under another), which stacks go, each stack's stamp (its
+  // `nth`), the places as a set and the counts are the same; no other piece's place is changed. The ways from
+  // the first place changed are laid again in the order of the places, so each lands after those it rests on
+  // (`lateForTheHeap`). Not the player's push, not a push that broke a roll of his own, not one that waits for
+  // a top up (returned above).
   if (by && seat !== "You" && !ownLay) {
     const slot = take.map((t) => ({ at: [Number(t.data.heapX), Number(t.data.heapZ)] as [number, number], yaw: Number(t.data.toYaw) }));
-    const meet = (a: number, b: number): boolean => stacksMeet(slot[a]!.at[0], slot[a]!.at[1], slot[a]!.yaw, slot[b]!.at[0], slot[b]!.at[1], slot[b]!.yaw);
-    const mates = (a: number, b: number): boolean => lay[a]!.lies && lay[b]!.lies && lay[a]!.pile >= 0 && lay[a]!.pile === lay[b]!.pile && meet(a, b);
-    const group = take.map((_, n) => n);
-    for (let a = 0; a < take.length; a++) for (let b = a + 1; b < take.length; b++) {
-      if (!mates(a, b) || group[a] === group[b]) continue;
-      const from = group[b]!;
-      for (let k = 0; k < take.length; k++) if (group[k] === from) group[k] = group[a]!;
-    }
-    const goes = take.map((_, n) => n);
-    for (let g = 0; g < take.length; g++) {
-      const slots = group.map((v, n) => (v === g ? n : -1)).filter((n) => n >= 0);
-      if (slots.length < 2) continue;
-      const up = [...slots].sort((a, b) => lay[a]!.y - lay[b]!.y || a - b);
-      slots.forEach((n, i) => (goes[n] = up[i]!));
-    }
-    const first = goes.findIndex((n, k) => n !== k);
-    if (first >= 0) {
-      for (let k = first; k < take.length; k++) {
-        take[k]!.data.path = false;
-        take[k]!.where = lay[k]!.where;
+    // (One place: the middle of the one is over the other, nearer than half a stack's short side.)
+    const size = kindOf("stack").size;
+    const same = (a: number, b: number): boolean => hyp2(slot[a]!.at[0] - slot[b]!.at[0], slot[a]!.at[1] - slot[b]!.at[1]) < Math.min(size[0], size[2]) / 2;
+    const mates = (a: number, b: number): boolean => a !== b && lay[a]!.lies && lay[b]!.lies && lay[a]!.pile >= 0 && lay[a]!.pile === lay[b]!.pile;
+    // which place each stack gets (the n-th taken: the n-th place, until changed)
+    const at = take.map((_, n) => n);
+    const withMate = (n: number): boolean => take.some((_, m) => mates(n, m) && same(at[n]!, at[m]!));
+    for (let b = 1; b < take.length; b++) {
+      let upper = -1;
+      for (let a = 0; a < b && upper < 0; a++) if (mates(a, b) && same(at[a]!, at[b]!)) upper = a;
+      if (upper < 0) continue;
+      const others = take.map((_, c) => c).filter((c) => c > upper && c !== b && lay[c]!.lies && lay[c]!.pile >= 0 && !mates(b, c))
+        .sort((x, y) => Math.abs(x - b) - Math.abs(y - b) || x - y);
+      for (const c of others) {
+        [at[b], at[c]] = [at[c]!, at[b]!];
+        if (!withMate(b) && !withMate(c)) break;
+        [at[b], at[c]] = [at[c]!, at[b]!];
       }
-      for (let k = first; k < take.length; k++) {
-        const n = goes[k]!;
+    }
+    const changed = at.filter((k, n) => k !== n);
+    if (changed.length > 0) {
+      const first = Math.min(...changed);
+      const order = at.map((k, n) => ({ k, n })).filter(({ k }) => k >= first).sort((x, y) => x.k - y.k);
+      for (const { n } of order) {
+        take[n]!.data.path = false;
+        take[n]!.where = lay[n]!.where;
+      }
+      for (const { k, n } of order) {
         const t = take[n]!;
         const send = (delayTicks: number) => {
           t.where = lay[n]!.where;
@@ -494,9 +501,9 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
         };
         t.data.heapX = slot[k]!.at[0];
         t.data.heapZ = slot[k]!.at[1];
-        send(k * 3);
+        send(n * 3);
         const late = lateForTheHeap(things, t);
-        if (late > 0) send(k * 3 + late);
+        if (late > 0) send(n * 3 + late);
       }
     }
   }
