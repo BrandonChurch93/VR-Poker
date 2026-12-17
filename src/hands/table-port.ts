@@ -19,6 +19,7 @@ import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND
 import * as table from "../scenes/table";
 import { fanAimIn } from "../scenes/table/fanhold";
 import { carriedGlassOf } from "../scenes/table/glasshold";
+import { notYetThere } from "../scenes/table/notyet";
 import { workingEnd } from "../shop/things";
 import { PRINT_PICTURE } from "../shop/printpicture";
 import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_LEAN, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
@@ -360,6 +361,8 @@ export const realTablePort = (): TablePort => {
       }
       // A roll the game has broken is no hand's to take until it is away (the table's money.ts, isBrokenRoll; the lead's B8733, B8740).
       if (isBrokenRoll(t) || stakedKeys(world, t)) continue;
+      // A piece of money a man's hand is drawn bringing is not there for a hand until it is drawn where the world has it (the table's notyet.ts; the lead's B10123).
+      if (notYetThere(world, t)) continue;
       if (isFree(t) || (t.data.path && t.where === "air")) out.push(seenShapeOf(world, t));
     }
     return out;
