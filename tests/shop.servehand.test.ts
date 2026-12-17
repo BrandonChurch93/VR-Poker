@@ -226,6 +226,31 @@ describe("shop.servehand: the shop alone (controls)", () => {
     expect(at(1000, null, 0).gameStepDueInTicks, "the player's own step, no tick").toBeNull();
   });
 
+  it("B9375, his body still in the serve of the thing before and no order in hand: the next order is not asked, for any length, and stays in the queue unpaid; it is asked on the first tick his body is out of it; no body at his seat, at once", () => {
+    for (const away of [1, 59, 5 * 1800]) {
+      const shop = createShopEngine({ wallet: { looseStacks: 5, rolls: 0, potDollars: 0 } });
+      shop.buyDirect("glass");
+      const spends: number[] = [];
+      const step = (tick: number, gate: Partial<ServeGate>) => { if (shop.step({ ...idle(tick), ...gate }).serve.spends.length > 0) spends.push(tick); };
+      let t = 1;
+      for (; t <= away; t++) {
+        step(t, { salServes: "bought.99" });
+        expect([shop.buying.queue.map((o) => [o.itemId, o.phase, o.paid === true]), spends], `tick ${t} of ${away}`).toEqual([[["glass", "queued", false]], []]);
+      }
+      step(t, { salServes: null });
+      expect([shop.buying.queue[0]!.phase, spends], `his body home on ${t}`).toEqual(["taking_payment", [t]]);
+    }
+    const shop = createShopEngine({ wallet: { looseStacks: 5, rolls: 0, potDollars: 0 } });
+    shop.buyDirect("glass");
+    expect(shop.step(idle(1)).serve.spends.length, "no body: asked on the first tick").toBe(1);
+  });
+
+  it("B9375, an order in hand is not kept by it: his body in this order's serve, the reach and the slide go on", () => {
+    const { order, step } = reaching();
+    for (let t = 3; t <= 2 + REACH + SLIDE; t++) step(t, { salServes: order.uid });
+    expect(order.phase).toBe("delivered");
+  });
+
   it("a slide once begun is never held: his hand away and a step due, it lies on its own tick", () => {
     const { shop, order, step } = reaching();
     let t = 3;
