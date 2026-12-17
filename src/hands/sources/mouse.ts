@@ -175,6 +175,15 @@ interface State {
   helpWaits?: boolean | "putDown";
   /** The key still down on an open help card. Only its own release ends the hold. */
   watchKey?: "seat" | "leave";
+  /**
+   * THE PRESS HELD OVER THE SLIDE (the lead's B10681, B10700): the bought thing Sal still slides, pressed, with the
+   * button still down. It is his word on that one thing while it moves, the pointer still or not: on the first tick
+   * his slide of it is over the press is made on it where it lies, if it is in the picture with nothing before it
+   * and within the ordinary press's reach, and on that tick only; a handoff that fails is not tried again. The
+   * button's up, a cancel, another press, a pointer he moves onto another thing, Tab or a key of the watch ends it
+   * with nothing done; so does the thing being gone. Absent: none.
+   */
+  slidePress?: string;
   watchAway?: boolean;
   /** The hand the mouse was on when a nearer hand was lent it for one of his own things (B1286, 1); a press on any other thing goes back to it. */
   lent: HandSide | null;
@@ -3408,8 +3417,32 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     delete s.watchWaits;
     if (s.helpWaits === "putDown") s.helpWaits = false;
   };
+  /**
+   * THE ORDER SAL STILL SLIDES (the lead's B10681; world.shop.serve, the shop's own word, read and never written):
+   * the tick his slide of this thing ends, or 0 for any other thing and for one he has let go. MEASURED before this,
+   * night.later seed 1987, clippers, tests/shop.slidepress.test.ts: leaned, the thing inside the arm, a press 25 or
+   * 20 ticks before it was served sent the hand to where the thing was on that tick, 171 or 114 mm from where it
+   * came to rest; the hand closed on nothing and went free, and the button held on took nothing.
+   */
+  const slideEnds = (world: Readonly<World>, id: string): number => {
+    const serve = (world as { shop?: { serve?: { uid: string; phase: string; since: number } | null } }).shop?.serve;
+    if (!serve || serve.phase !== "sliding" || (id !== serve.uid && !id.startsWith(`${serve.uid}.`))) return 0;
+    return serve.since + ticks(c.shop.slideAcrossSeconds);
+  };
+  /** The tick the hand sent for this thing now would name its hold on: grab's own line read, and the hand put back as it was. */
+  const holdNamedOn = (world: Readonly<World>, side: HandSide, shape: ThingShape): number => {
+    const h = s[side];
+    const was = { ...h };
+    grab(world, side, shape);
+    const at = h.line.findIndex((ph) => ph.holds === shape.id);
+    const on = at < 0 ? -1 : world.tick + 1 + h.line.slice(0, at).reduce((n, ph) => n + ph.ticks, 0);
+    for (const k of Object.keys(h) as (keyof Hand)[]) if (!(k in was)) delete h[k];
+    Object.assign(h, was);
+    return on;
+  };
   const take = (world: Readonly<World>, event: MouseEvent) => {
     if (event.type === "down" || event.type === "cancel" || event.type === "wheel") cancelWait();
+    if (event.type === "down" || event.type === "cancel" || event.type === "up") delete s.slidePress;
     const side = event.type === "cancel" ? s.buttonHand ?? s.active : s.active;
     const h = s[side];
     // Both hands are at rest through the return; don't reach from behind
@@ -3422,6 +3455,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.pitch = clamp(s.pitch + (event.y - s.y) * ((N.lookPitchDegrees * Math.PI) / 180), (-N.lookPitchDegrees * Math.PI) / 180, (N.lookPitchDegrees * Math.PI) / 180);
       }
       if (event.x !== s.x || event.y !== s.y) s.moved = s.tick;
+      // THE PRESS HELD OVER THE SLIDE (State.slidePress) ends where he moves the pointer onto another thing: one that
+      // was not under it before this move (a thing the slide left under a still pointer is not his aim).
+      if (s.slidePress !== undefined && (event.x !== s.x || event.y !== s.y)) {
+        const aimed = () => pullPointed(world)?.id ?? theirsPointed(world)?.id ?? pointed(world, side)?.id ?? null;
+        const [x, y] = [s.x, s.y];
+        const was = aimed();
+        s.x = clamp(event.x, -1, 1);
+        s.y = clamp(event.y, -1, 1);
+        const now = aimed();
+        s.x = x;
+        s.y = y;
+        if (now !== null && now !== s.slidePress && now !== was) delete s.slidePress;
+      }
       if ((event.x !== s.x || event.y !== s.y) && h.mode === "carry" && h.holds !== null) {
         const item = held(world, h);
         if (item?.kind === "stack" || item?.kind === "roll") h.cashMove = s.tick;
@@ -3519,6 +3565,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // what is in the box, not the box: one cigar, where the arm of the leaned shoulder reaches over it; past it nothing is done
         if (atEase(side) && dist(boxPose(side, shape, CIGAR_OUT.overM).p, shoulderNow(side, c)) <= ARM_FULL_M) cigarOut(side, shape);
       }
+      // THE ORDER SAL STILL SLIDES (slideEnds, above): a hand whose hold would be named before his slide ends is not
+      // sent to close on where the thing was. The press is held over while the button is down (State.slidePress)
+      // and made on the thing where it lies on the first tick the slide is over, the pointer still or not. A hold
+      // named on that tick or after goes as it always did.
+      else if (slideEnds(world, shape.id) > 0 && atEase(by) && holdNamedOn(world, by, shape) < slideEnds(world, shape.id)) s.slidePress = shape.id;
       // past the bound the hand is not sent (B1275, 1; B1286, 2): it stays on its arm, toward the pointer
       else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, by) || from(by, shape) <= (BOUND.on ? BOUND_FULL_M : ARM_FULL_M)) {
         if (by !== side && s.lent === null) s.lent = side;
@@ -3610,6 +3661,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (what !== "watch" && what !== "help" && what !== "seat" && what !== "leave") cancelWait();
       // (an H that waits for the hand is his last word on the watch only until he presses another of its keys)
       if (what === "watch" || what === "seat" || what === "leave") s.helpWaits = false;
+      if (what === "switch" || what === "watch" || what === "help" || what === "seat" || what === "leave") delete s.slidePress;
       if (what === "switch") {
         if (s.watchUp) return; // the left hand is showing the watch
         if (h.holds !== null && h.line.length === 0) latch(h);
@@ -4125,6 +4177,35 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // A down may lend the pointer to the nearer hand. Remember it after that choice.
         if (event.type === "down" && s.button) s.buttonHand = s.active;
         if (event.type === "up" || event.type === "cancel") delete s.buttonHand;
+      }
+      // THE PRESS HELD OVER THE SLIDE (State.slidePress): made on the first tick his slide of the thing is over, and
+      // on that tick only, where the thing lies in the picture with nothing before it (the pointer's own pick, read
+      // at the thing's place in the picture, is that thing, and no chain and no man's thing is under that place)
+      // and a hand of his that is empty and on no line has it
+      // within the ordinary press's reach. The pointer need not be on it: the press was on that thing, and it moved.
+      // It is one press, made as a press on the thing on this tick is: the same choice of hand, the same way in, the
+      // same bound. A thing that is hidden, out of the picture or past the reach on that tick is not gone for, then
+      // or when it comes back into the picture or the reach (B10700: no grab on re-entry after a failed handoff).
+      if (s.slidePress !== undefined) {
+        const lies = port.shape(world, s.slidePress);
+        if (!s.button || s.looking || s.watchUp || s.recline || !lies) delete s.slidePress;
+        else if (slideEnds(world, lies.id) === 0) {
+          delete s.slidePress;
+          const at = screenOf(lies.p);
+          if (at && Math.abs(at[0]) <= 1 && Math.abs(at[1]) <= 1) {
+            const [x, y] = [s.x, s.y];
+            s.x = at[0];
+            s.y = at[1];
+            const reaches = (side: HandSide) => s[side].holds === null && s[side].mode === "free" && s[side].line.length === 0 && s[side].follow === 0 &&
+              (!HOVER.onArm || pressReachesAsNow(port, world, lies, side) || dist(graspPose(side, c, lies).p, shoulderNow(side, c)) <= (BOUND.on ? BOUND_FULL_M : ARM_FULL_M));
+            if (!pullPointed(world) && !theirsPointed(world) && pointed(world, s.active)?.id === lies.id && (reaches(s.active) || (playersOwn(port, world, lies) && reaches(other(s.active))))) {
+              take(world, { type: "down" });
+              if (s.button) s.buttonHand = s.active;
+            }
+            s.x = x;
+            s.y = y;
+          }
+        }
       }
       // (an Eject press that a hand has left, by this tick's keys and button too, is called off before either moves)
       ejectHeld(world);
