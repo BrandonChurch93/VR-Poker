@@ -912,3 +912,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED on HAND: tsc exit 0; awardride seed 1987 to the night's end (tick 121452, game over) exit 0, still owed 0; hands.grips 4 passed; my owedreach test (copy) 6 passed; shop_wire's pricereach (copy) 2 failed | 1 passed (1 tick and 1,057 ticks); seed 22 to its end as OR1: 22 charges, 52 charged, 52 taken, twice 0, owed 0.
 - MEASURED controls: men.salfine 2, table.debit-tick 1, men.owedfirst 1 fail on RL with the same text as on OR1: inherited on RL, no pin touched. OR2 3807a7e34434 = OR1 + tests/table.owedreach.test.ts (tests only): tsc 0, 6 passed from the commit.
 - RL: awardride seed 3 to the night's end (tick 101267) exit 0. Long nights parked by the lead's order; HAND's owed files, shop.nomoney, keys ends and a seed scan for a debt at the night's end are running or queued.
+
+### 2:18 PM MT, Dec 17: B10805 on the lead's private hand line 7996ecdd0a29 (held, nothing pushed of it)
+- MEASURED from the clean commit: `tsx tools/lib/gate-hands.ts` exit 0, 17 rows, 17 measured, 17 with the tool's pass true; json sha256 a6c37232….
+- MEASURED: men.owedfirst 1 failed (the control reads 0, the text RL gave); seeds 166, 52, 23, 24 to their ends: no window with no free top inside his reach is open at the end.
+- Running: 4 more seeds; then seed 22 with the watch's leave pressed inside each such window, to the terminal step. A real headset: UNKNOWN.
