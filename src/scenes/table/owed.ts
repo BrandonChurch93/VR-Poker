@@ -53,6 +53,25 @@
 //              as it was. No stack is made, none goes twice: a row is counted down only by stacks that left.
 //   takeNowOf, priceRoomOf   for the shop: what his next touch would collect, and how many stacks of a NEW
 //              price that same touch could still take (0 with any fine waiting or his take already on its way).
+//
+// THE AIM IS A TOP HIS TAKE COMES TO, WHERE ONE LIES FREE (the lead's B10736 and B10743, Dec 17, 2026: "keep
+// active reaches locked, stable aim if reachable, permit accessible alternative before action only; respect
+// physics, no invented cash or skips"; "check target when first chosen and before still-free aim is retained").
+//   BEFORE     the aim was the free top nearest his seat, kept while it lay free, his reach never asked. MEASURED
+//              (a probe, night.later seed 22, the head looking round, a press every 300 ticks): the player's pile 2
+//              lies at z 0.445, where the dealer's take does not come (his own reading, sal/built/fine.ts); a row
+//              aimed at its top on tick 17666 kept that aim to 22793 while tops of piles 0 and 1, inside his
+//              reach, lay free from 18723. He begins no take for an aim out of his reach (sal/puppet/system.ts),
+//              so the row and every row behind it stood.
+//   NOW        the man's scene hands the table its own reading of his take's reach for THIS night's things
+//              (`supplyOwedReach`; the table imports nothing of a man and keeps no number of his reach). With a
+//              reading, `topFor` asks it of the kept aim before it is kept again and of every top it would choose:
+//              the kept aim stays while it lies free and inside his reach; else the free top inside his reach
+//              nearest his seat; with none inside his reach, as before (the kept one, else the nearest: the row
+//              waits where it is, nothing is taken that his hand does not come to). With no reading: as before.
+//   UNCHANGED  the aim is not chosen anew from his action's first tick to the touch (`row.take`), a row held
+//              back for its order (`pendingOrder`) or behind an older row has no aim, the take is on the tick of
+//              his touch or not at all, rows, stacks, counts and what is said are as they were.
 import type { ClockNumbers } from "../../core/tick";
 import type { ManState, OwedRow, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
@@ -211,15 +230,37 @@ const owes = (batch: readonly OwedRow[]): number => batch.reduce((sum, r) => sum
 /** The most stacks one take of that batch takes: what it owes, one column of OWED.columnMost at the most. */
 const most = (batch: readonly OwedRow[]): number => Math.max(1, Math.min(owes(batch), OWED.columnMost));
 
-/** The top a row is aimed at: the one it has while that stack is still a free top, else the free top nearest the man's seat. */
+/**
+ * A MAN'S OWN READING OF HIS TAKE'S REACH (B10736, B10743): whether his take of money owed comes to a top stack
+ * lying with its middle at `top` (room metres). The reading is his scene's (the table imports nothing of a man and
+ * holds no number of his reach); it is handed in for one night's things and asked only by `topFor`.
+ */
+export type OwedReach = (top: Readonly<Vec3>) => boolean;
+const reaches = new WeakMap<ThingsSlice, Map<ManName, OwedReach>>();
+/** A man's scene hands in its reading for this night's things. One a hand a night; a second takes the first's place. */
+export const supplyOwedReach = (things: ThingsSlice, hand: ManName, reads: OwedReach): void => {
+  let mine = reaches.get(things);
+  if (!mine) reaches.set(things, (mine = new Map()));
+  mine.set(hand, reads);
+};
+
+/**
+ * The top a row is aimed at. With no reading of the hand's reach: the one it has while that stack is still a free
+ * top, else the free top nearest the man's seat. With a reading: the one it has while that stack is still a free
+ * top AND his take comes to it; else the free top inside his reach nearest his seat; with none inside his reach,
+ * as with no reading.
+ */
 const topFor = (things: ThingsSlice, row: Pick<OwedRow, "aim" | "hand">): Thing | undefined => {
   const tops = freeTopsOf(things);
   if (tops.length === 0) return undefined;
+  const reads = reaches.get(things)?.get(row.hand);
+  const comes = (t: Thing): boolean => !reads || reads([t.p[0], t.p[1], t.p[2]]) === true;
   const kept = row.aim ? tops.find((t) => t.id === row.aim!.thing) : undefined;
-  if (kept) return kept;
+  if (kept && comes(kept)) return kept;
   const seat = SEATS[row.hand].at;
   const far = (t: Thing) => hyp2(t.p[0] - seat[0], t.p[2] - seat[1]);
-  return tops.slice().sort((a, b) => far(a) - far(b) || (a.id < b.id ? -1 : 1))[0]!;
+  const nearest = (of: readonly Thing[]): Thing | undefined => of.slice().sort((a, b) => far(a) - far(b) || (a.id < b.id ? -1 : 1))[0];
+  return nearest(tops.filter(comes)) ?? kept ?? nearest(tops)!;
 };
 
 /** The aim of a hand's oldest row: that top, and how many stacks of its column one take of the row's batch takes. */

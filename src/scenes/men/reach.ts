@@ -603,6 +603,15 @@ export const makeReach = (
     seat === "Vince" && kind === "raise" && count === 6 && track === tracks.get("vince.action.raise.2") && !!top &&
     Math.abs(top[1] - TABLE.feltY - TABLE.railRise - 5.5 * REACH.stackM) < 1e-6 &&
     Math.hypot(top[0] - reserves[0]!.at[0], top[2] - reserves[0]!.at[1]) <= REACH.pileM;
+  // VINCE'S RAISE OF SIX ON HIS ROLL AND HIS ONE RAIL STACK (the lead's B10691, Dec 17, 2026: "Vince raise 6, all 5
+  // from roll in place, 1 lying loose rail stack on pile 2. Legacy single grip tries to touch points 384 mm apart.
+  // Prefer separate roll and rail touches, no retiming of play"). MEASURED before, night.first seed 9, the raise
+  // sent 120819: no hand's move for the roll, the rail stack touched with no bone nearer than 347.3 mm. Its way is
+  // the clip of two grabs' own (vince.action.raise.1): the first grab takes the rail stack alone, the second is at
+  // his roll: the roll his hand's on the step before that grab's touch, the five out of it from the touch, in one
+  // column where it lay. Nothing of the general reach is changed for any other move.
+  const sixClip = "vince.action.raise.1";
+  const sixRail: Vec3 = [reserves[0]!.at[0], TABLE.feltY + TABLE.railRise + REACH.stackM / 2, reserves[0]!.at[1]];
   const inward = new THREE.Vector3(-reserves[0]!.at[0], 0, -reserves[0]!.at[1]).normalize();
   const tangent = new THREE.Vector3(inward.z, 0, -inward.x);
   const [stackWidth, , stackDepth] = kindOf("stack").size;
@@ -1011,12 +1020,14 @@ export const makeReach = (
     return late <= 0 ? step : step <= first + late ? Math.round((step * first) / (first + late)) : step - late;
   };
   /** His stacks on the move of the action he is doing: the top one of each grab, and the place of the highest of the move as the stamps have it. Null: none. */
-  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean; call: string; bare: boolean; two: boolean; under: number } | null => {
+  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean; call: string; bare: boolean; two: boolean; under: number; six: boolean } | null => {
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
     let top: Vec3 | null = null;
     let any = false, separated = false;
     let own = false, single = false, call = "", bare = false, two = false, under = 0;
+    // (his raise of six on his roll and his one rail stack, B10691: the rail stack the first grab's, the five the second's)
+    let six = false;
     // The last grab of the move that takes a stack, as the stamps count the move's stacks (-1: none read).
     let last = -1;
     const firstTick = world.tick === s.actionSince;
@@ -1048,13 +1059,18 @@ export const makeReach = (
           d.mvOwn === d.mvFirst && d.mvOwnLying === 1 && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) { own = single = two = true; call = "raise"; under = 1; }
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       if (d.mvNth === 0) separated = splitRail(track, String(d.mvKind), Number(d.mvOf), top);
-      const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
-      last = Math.max(last, pairOf(Number(d.mvOf) - 1, Number(d.mvOf), track.pairs.length));
+      const ofSix = seat === "Vince" && track === tracks.get(sixClip) && d.mvKind === "raise" && d.mvOf === 6 && typeof d.mvOwn === "number" &&
+        d.mvOwn === d.mvFirst && d.mvOwnLying === 1 && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ);
+      six = six || ofSix;
+      const pair = ofSix ? (d.mvFromHand === true ? 1 : 0) : pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
+      last = Math.max(last, ofSix ? 1 : pairOf(Number(d.mvOf) - 1, Number(d.mvOf), track.pairs.length));
       if (Number(d.mvFy) <= tops[pair]!) continue;
       tops[pair] = Number(d.mvFy);
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
-    return any ? { tops, wheres, top, last, own, single, separated, call, bare, two, under } : null;
+    // (the six: the way in is to the rail stack, the first touch, whatever the table has as the move's highest)
+    if (six) top = [sixRail[0], sixRail[1], sixRail[2]];
+    return any ? { tops, wheres, top, last, own, single, separated, call, bare, two, under, six } : null;
   };
   /**
    * THE SLICE OF THE START WHOSE CLIP IS DRAWN (the lead's B2813 (2), Dec 7, 2026). A push that cut a sip is drawn
@@ -2080,6 +2096,13 @@ export const makeReach = (
       wrist.x += offset * share(1 - (step - end) / REACH.easeSteps);
     }
     let shortM = solveArm(upper, fore, hand, wrist, t0);
+    // (the six's second grab, B10691: his roll lies beyond his two-bone arm from where he sits. MEASURED without
+    // this, both tiers: short from the step after the first let go, 67.3 mm at the second touch, the five 70.7 to
+    // 87.1 mm from a bone. The shoulder's swing, as on his reserve pile: the least that puts the wrist in range.)
+    if (seat === "Vince" && on.six && step > track.pairs[0]![1] && shortM > 1e-6) {
+      brace(wrist, 1);
+      shortM = solveArm(upper, fore, hand, wrist, t0);
+    }
     if (seat === "Vince" && pacedReserve(track, wheres[0]) && step > track.pairs[0]![0] && step <= track.pairs[0]![1]) {
       const top = world.things?.list.find(o => o.data.mvSeat === seat && o.data.mvSince === s.actionSince && o.data.mvFy === tops[0]);
       const yaw = Number(top?.data.fromYaw ?? 0);
@@ -2191,24 +2214,42 @@ export const makeReach = (
         holdAt: tick => fromBreak(Math.floor((tick - move.actionSince) / k), piece).toArray(),
       };
     }
+    // The six's roll (B10691): his hand's on the step before the second grab's touch, to the tick before that touch,
+    // where it lies. A let go is inclusive: the five stand in its place from the tick after.
+    if (seat === "Vince" && move.seat === seat && move.action === "raise" && clipOf(move.action, move.variant) === sixClip && move.kind === "roll_in" &&
+        move.thingKind === "roll" && !move.fromHand && move.nth === 0 && move.of === 1 && move.ownLying === 1 && move.ownBreak === move.first &&
+        move.ownRoll && atRoll(...move.ownRoll) && atRoll(...move.from)) {
+      const sixTrack = tracks.get(sixClip);
+      if (!sixTrack || sixTrack.pairs.length < 2) return null;
+      const at = sixTrack.pairs[1]![0] + lateOn(sixTrack, sixRail).late;
+      const lay: Vec3 = [move.from[0], move.from[1], move.from[2]];
+      return { touch: move.actionSince + (at - 1) * k, letGo: move.actionSince + at * k - 1, holdAt: () => lay };
+    }
     if (move.seat !== seat || !PUSH_KINDS.has(move.kind)) return null;
     const name = clipOf(move.action, move.variant);
     const track = name ? tracks.get(name) : undefined;
     if (!track) return null;
-    const pair = pairOf(move.nth, move.of, track.pairs.length);
+    // His raise of six on his roll and his one rail stack (B10691): the pieces the table gives for that shape alone.
+    const six = seat === "Vince" && name === sixClip && move.action === "raise" && move.kind === "raise" && move.of === 6 && move.ownLying === 1 &&
+      move.ownBreak === move.first && !!move.ownRoll && atRoll(...move.ownRoll) && Number.isInteger(move.nth) &&
+      (move.nth === 0 ? !move.fromHand && Math.hypot(move.from[0] - sixRail[0], move.from[2] - sixRail[2]) <= 0.005 && Math.abs(move.from[1] - sixRail[1]) < 1e-5
+        : move.nth >= 1 && move.nth <= 5 && !!move.fromHand && atRoll(...move.from));
+    const pair = six ? (move.fromHand ? 1 : 0) : pairOf(move.nth, move.of, track.pairs.length);
     const [touchStep, letGoStep] = track.pairs[pair]!;
     const grab = track.grabs[pair]!;
     const pile = Math.hypot(move.from[0] - spots[0]![0], move.from[2] - spots[0]![1]) <= Math.hypot(move.from[0] - spots[1]![0], move.from[2] - spots[1]![1]) ? 0 : 1;
     const where = elsewhere(move.from[0], move.from[2]);
-    const top = where ? move.from[1] : move.from[1] + REACH.stackM * Math.floor((move.nth - firstOf(pair, move.of)) / 2);
+    // (the six's five: the reach is to the top of their one column where the roll lay: its top one's middle is the roll's)
+    const top = six && move.fromHand ? TABLE.feltY + REACH.stackM * 4.5 : where ? move.from[1] : move.from[1] + REACH.stackM * Math.floor((move.nth - firstOf(pair, move.of)) / 2);
     // Rule (a): the first touch later by the steps the way to the highest stack of the move needs, and all after it with it.
-    const late = lateOn(track, topOfMove(move)).late;
-    const column = topOfMove(move);
+    // (the six: the way to the rail stack, the first touch)
+    const late = lateOn(track, six ? sixRail : topOfMove(move)).late;
+    const column = six ? (move.fromHand ? null : sixRail) : topOfMove(move);
     const split = splitRail(track, move.kind, move.of, column);
     const outer = move.nth < 3;
     const touch = Math.max(move.first, move.actionSince + (touchStep + late + (split && !outer ? 2 : 0)) * k);
     const letGo = Math.max(touch, move.actionSince + (letGoStep + late) * k);
-    const stamp = pacedReserve(track, where) ? topOfMove(move) : null;
+    const stamp = pacedReserve(track, where) ? column : null;
     const tops = track.pairs.map((_, q) => (q === pair ? stamp?.[1] ?? top : NaN));
     const wheres = track.pairs.map((_, q) => (q === pair ? stamp ? elsewhere(stamp[0], stamp[2]) : where : null));
     /** The pad over the stack's pile on a whole step, the reach whole. */
@@ -2242,6 +2283,14 @@ export const makeReach = (
         }
         padAt(step, pa);
         if (seat === "Vince" && stamp && pair === 0) pa.y = laidHeight(track, step, stamp[1], move.of);
+        // The six's five (B10691): a thing out of his hand is at the hold itself (the table's `inHold`), so each
+        // has its own: one column under the pad, the first made the lowest, as high over the felt as the pad has
+        // gone since the touch (at the touch it stands on the felt where the roll lay), and never under the felt.
+        if (six && move.fromHand) {
+          const y = pa.y;
+          const stands = TABLE.feltY + REACH.stackM * (move.nth - 0.5);
+          pa.y = Math.max(stands, stands + y - padAt(touchStep, new THREE.Vector3()).y);
+        }
         return [pa.x, pa.y, pa.z];
       },
     };
@@ -2356,6 +2405,14 @@ export const registerReach = (reach: Reach): (() => void) => {
       const [p, q] = places.roll.at;
       if (bet && (stacks === 1 || stacks === 2) && worth === 5 && lying === 0 && loose === 0 && lyingAt.length === 0)
         return Math.hypot(rollAt[0] - p, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - q) < 1e-5;
+      // Vince's raise of six: all five of his roll and his one stack, on the lowest place of his rail pile on his
+      // right (B10691; `giver`, the six), the roll in its place.
+      if (!bet && stacks === 6 && worth === 5 && lying === 1 && loose === 1 && lyingAt.length === 1) {
+        const [a, b] = pileSpots(reach.seat)[places.stacks.length]!.at;
+        const [x, y, z] = lyingAt[0]!;
+        return Math.hypot(x - a, z - b) <= 0.005 && Math.abs(y - TABLE.feltY - TABLE.railRise - REACH.stackM / 2) < 1e-5 &&
+          Math.hypot(rollAt[0] - p, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - q) < 1e-5;
+      }
       if (stacks !== (bet ? 2 : 4) || worth !== 5 || (lying !== 1 && (bet || lying !== 3)) ||
           loose !== lying || lyingAt.length !== lying) return false;
       const at = (pile: number, layer: number) => {
