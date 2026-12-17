@@ -13,6 +13,7 @@ import { freePort } from "../tools/lib/page.mjs";
 type Live = Window & {
   vrPoker: { ready: Promise<unknown>; seated(): boolean; state(): World; step(n: number): World; mouseAt(p: [number, number, number]): [number, number] };
   record(w: World): void; events: string[]; writes: number;
+  lostAt?: number; dealerHasRingAt?: number;
 };
 let server: ViteDevServer;
 let port: number;
@@ -42,10 +43,13 @@ const next = (page: Page, until: "decision" | "settlement" | "end" = "decision")
       const { view, pending, over } = w.game;
       if (!view || w.hands.autoplay || !api.seated() || w.mode !== "live") throw Error("Lost the player's live seat");
       if (over || (until !== "end" && view.nightOver) || (until === "decision" && pending?.actor === "You")) {
+        const ring = w.things.list.find(t => t.kind === "keys")!;
+        const { lostAt, dealerHasRingAt } = window as unknown as Live;
         return {
           tick: w.tick, hand: view.handNumber, bank: view.seats.You.dollars, keys: view.player.hasKeys,
           what: pending?.what, keysHand: view.keysHand, reason: view.nightEndReason, over,
           nights: w.talk.memory.nightsPlayed, bust: w.talk.memory.lastNightBust,
+          ring: { owner: ring.owner, p: ring.p, spot: ring.data.spot ?? null, lostAt, dealerHasRingAt },
         };
       }
     }
@@ -76,15 +80,21 @@ const watchKeys = (page: Page, ticks: number) => page.evaluate((ticks) => {
   let w = api.state();
   let stakes = 0;
   let tookKeys = false;
+  let firstRest: number[] | undefined;
   for (let i = 0; i < ticks; i++) {
     w = api.step(1);
     (window as unknown as Live).record(w);
     if (w.hands.autoplay || !api.seated()) throw Error("Lost human control");
     if (w.hands.moves.some(m => m.do === "stake_keys")) stakes++;
     if (w.hands.left.holds === "keys" || w.hands.right.holds === "keys") tookKeys = true;
+    if (!firstRest && w.game.view?.stage === "keys_offer") {
+      const ring = w.things.list.find(t => t.kind === "keys")!;
+      if (ring.where === "table" && !ring.heldBy && !ring.data.path && ring.asleep) firstRest = [...ring.p];
+    }
   }
   const k = w.things.list.find(t => t.kind === "keys")!;
   return { tick: w.tick, held: k.heldBy, tookKeys, asleep: k.asleep, radius: Math.hypot(k.p[0], k.p[2]), stakes,
+    firstRest, p: k.p, owner: k.owner, spot: k.data.spot ?? null,
     grips: [w.hands.left.holds, w.hands.right.holds], pot: w.game.view!.potDollars,
     stage: w.game.view!.stage, keys: w.game.view!.player.hasKeys, pending: w.hands.reading.some(m => m.input.do === "stake_keys") };
 }, ticks);
@@ -98,7 +108,13 @@ const carryKeys = async (page: Page) => {
   expect(await watchKeys(page, 135)).toMatchObject({ held: "left", stakes: 0 });
 };
 
-// B8974: same pointer press on the keys in the middle, first staked and then won back.
+const expectRingHome = async (page: Page) => {
+  const ring = await watchKeys(page, 0);
+  expect(ring).toMatchObject({ owner: "You", held: null, asleep: true, keys: true, spot: null });
+  expect(Math.hypot(ring.p[0] + 0.39, ring.p[2] - 0.2)).toBeLessThan(0.001);
+};
+
+// B8974: same pointer press on the ring, first staked in the middle, then won back at home.
 const pressKeys = async (page: Page) => {
   await aim(page, "keys");
   await watchKeys(page, 20);
@@ -131,12 +147,19 @@ const play = async (seed: number, choice: (page: Page, offerTick: number) => Pro
         const view = w.game.view!;
         if (night !== view.nightNumber) { night = view.nightNumber; total = 800; }
         for (const e of w.game.happenings) {
+          if (e.kind === "keys_lost") live.lostAt = w.tick;
           if (e.kind === "man_tops_up") {
             total += e.dollars;
             live.events.push(e.man + " adds " + e.dollars);
           } else if (e.kind === "ante_paid" && night === 2 && e.seat === "You") live.events.push("ante " + e.dollars);
           else if (e.kind === "keys_matched") live.events.push(e.man + " matches " + e.dollars);
           else if (e.kind.startsWith("keys_") || e.kind === "night_ended" || e.kind === "move_refused") live.events.push(e.kind);
+        }
+        if (live.lostAt !== undefined && live.dealerHasRingAt === undefined) {
+          const ring = w.things.list.find(t => t.kind === "keys")!;
+          if (ring.owner === "Sal" && !ring.data.path && ring.asleep && ring.where === "table" && ring.p[2] < -0.2) {
+            live.dealerHasRingAt = w.tick;
+          }
         }
         if (view.totalDollars !== total) throw Error("Money changed without a top-up at " + w.tick);
       };
@@ -182,10 +205,14 @@ describe("a natural bust at the desktop table", () => {
       await carryKeys(page);
       expect(await watchKeys(page, 75)).toMatchObject({ held: "left", keys: true, stakes: 0, pending: false });
       await page.mouse.up();
-      expect(await watchKeys(page, 198)).toMatchObject({ held: null, keys: false, stakes: 1 });
+      const stake = await watchKeys(page, 198);
+      expect(stake).toMatchObject({ held: null, keys: false, owner: null, spot: "pot", stakes: 1 });
+      // The second release is the stake, not any earlier destination saved on the object.
+      expect(stake.firstRest).toEqual(stake.p);
       for (let deal = 0; deal < 2; deal++) {
-        expect(await next(page)).toMatchObject({ hand: 4, what: "draw", keysHand: true, keys: false, bank: 0 });
-        expect(await pressKeys(page)).toMatchObject({ held: null, tookKeys: false, keys: false, stakes: 0, pot: 150 });
+        expect(await next(page)).toMatchObject({ hand: 4, what: "draw", keysHand: true, keys: false, bank: 0,
+          ring: { p: stake.p, owner: null, spot: "pot" } });
+        expect(await pressKeys(page)).toMatchObject({ held: null, tookKeys: false, keys: false, stakes: 0, pot: 150, p: stake.p });
         await page.keyboard.press("Space");
         await watchKeys(page, 120);
         expect(await next(page)).toMatchObject({ hand: 4, what: "show", keysHand: true, keys: false });
@@ -201,7 +228,12 @@ describe("a natural bust at the desktop table", () => {
         await watchKeys(page, 100);
       }
       expect(await next(page)).toMatchObject({ reason: "lost_keys_hand", keys: false, over: false, bank: 0, nights: 1, bust: true });
-      expect(await next(page, "end")).toMatchObject({ reason: "lost_keys_hand", over: true, nights: 1 });
+      const end = await next(page, "end");
+      expect(end).toMatchObject({ reason: "lost_keys_hand", over: true, nights: 1, ring: { owner: "Sal", spot: null } });
+      expect(end.ring.dealerHasRingAt).toBeGreaterThan(end.ring.lostAt!);
+      expect(end.ring.dealerHasRingAt).toBeLessThan(end.tick);
+      expect(end.ring.p[2]).toBeLessThan(-0.2);
+      console.log("mouse keys, tie then loss", { stake: stake.p, end: end.tick, ...end.ring });
       await page.waitForFunction(() => !(window as unknown as Live).vrPoker.seated() && document.body.dataset.page === "first");
       await sit(page);
       const fresh = await page.evaluate(() => {
@@ -216,6 +248,7 @@ describe("a natural bust at the desktop table", () => {
         events: ["keys_offered", "keys_staked", "Donnie matches 50", "Vince matches 50", "Sal matches 50",
           "keys_hand_tied", "keys_lost", "night_ended"] });
       expect(await next(page)).toMatchObject({ hand: 1, what: "ante", bank: 200, keys: true, nights: 1 });
+      await expectRingHome(page);
       await aim(page, "stack");
       await watchKeys(page, 20);
       await page.mouse.down();
@@ -313,7 +346,8 @@ describe("a natural bust at the desktop table", () => {
       expect(handoff).toMatchObject({ staked: 1, paths: 1, spot: "pot", owner: null, asleep: true });
       expect(Math.hypot(handoff.p[0], handoff.p[2])).toBeLessThan(0.16);
       await page.mouse.up();
-      expect(await watchKeys(page, 180)).toMatchObject({ held: null, tookKeys: false, stakes: 0, keys: false });
+      expect(await watchKeys(page, 180)).toMatchObject({ held: null, tookKeys: false, stakes: 0, keys: false,
+        owner: null, spot: "pot", p: handoff.p });
       expect(await next(page)).toMatchObject({ hand: 3, what: "draw", keysHand: true, keys: false, bank: 0 });
       const matches = await page.evaluate(() => (window as unknown as Live).events);
       expect(matches).toEqual(["keys_offered", "keys_staked", "Donnie matches 50", "Vince matches 50",
@@ -325,6 +359,7 @@ describe("a natural bust at the desktop table", () => {
         expect(await next(page)).toMatchObject({ what: "show" });
         await page.keyboard.press("s");
         expect(await next(page)).toMatchObject({ what: "ante", keys: true, bank: 150 });
+        await expectRingHome(page);
         expect(await pressKeys(page)).toMatchObject({ tookKeys: true, keys: true, stakes: 0 });
       }
     });
@@ -339,6 +374,7 @@ describe("a natural bust at the desktop table", () => {
       expect(await next(page)).toMatchObject({ hand: 3, what: "show", keysHand: true, keys: false });
       await page.keyboard.press("s");
       expect(await next(page)).toMatchObject({ hand: 4, what: "ante", bank: 150, keys: true, keysHand: false, nights: 0, over: false });
+      await expectRingHome(page);
       expect(await pressKeys(page)).toMatchObject({ held: "left", tookKeys: true, keys: true, stakes: 0 });
       await page.keyboard.press("a");
       expect(await next(page)).toMatchObject({ hand: 4, what: "turn", bank: 140, keys: true, nights: 0, over: false });

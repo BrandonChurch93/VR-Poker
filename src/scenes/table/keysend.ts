@@ -15,6 +15,8 @@ import { freePlaceNear, homeOf, pastTheLine } from "./queries";
 // freePlaceNear, not a second ring or a change to the player's home.
 const DEALER_KEYS = [-0.0359, -0.4657] as const;
 const ringOf = (things: ThingsSlice) => things.list.find(t => t.kind === "keys");
+const dealerLanding = (things: ThingsSlice, t: Thing, near: readonly [number, number]): [number, number] =>
+  freePlaceNear(things, t.id, near, REST_CLEAR_M) ?? freePlaceNear(things, t.id, near) ?? [near[0], near[1]];
 
 const leavePot = (t: Thing) => {
   delete t.data.spot;
@@ -62,8 +64,7 @@ export const winKeys = (things: ThingsSlice, tick: number, clock: ClockNumbers) 
 export const loseKeys = (things: ThingsSlice, dealer: ManName, tick: number) => {
   const t = ringOf(things);
   if (!t || t.data.spot !== "pot" || typeof t.data.keysLostAt === "number") return;
-  const to = freePlaceNear(things, t.id, DEALER_KEYS, REST_CLEAR_M)
-    ?? freePlaceNear(things, t.id, DEALER_KEYS) ?? DEALER_KEYS;
+  const to = dealerLanding(things, t, DEALER_KEYS);
   t.owner = dealer;
   t.data.keysToX = to[0];
   t.data.keysToZ = to[1];
@@ -91,7 +92,10 @@ export const stepKeysTaken = (world: World, dealer: ManName, tick: number, clock
     const grace = queued ? 5 * clock.tickHz : 2 * clock.tickHz / clock.puppetStepHz;
     if (typeof t.data.keysSince !== "number" && tick - t.data.keysLostAt < grace) return;
   }
-  const to: [number, number] = [t.data.keysToX, t.data.keysToZ];
+  // A pot push or the player's other hand can occupy the intended
+  // landing between the loss and contact. Check once at pickup, then
+  // commit to this path; the ring and hand must not steer mid-slide.
+  const to = dealerLanding(world.things, t, [t.data.keysToX, t.data.keysToZ]);
   leavePot(t);
   forgetLetGo(t);
   startPath(t, to, qLying(yawOf(t.q)), tick, clock, {
