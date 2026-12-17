@@ -784,7 +784,7 @@ export const stepCardThrows = (things: ThingsSlice, now: number, clock: ClockNum
   if (!things.cardThrows.length) delete things.cardThrows;
 };
 
-export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid, releaseTick?: number): void => {
+export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid, releaseTick?: number, returnLook = false): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
   if (id === FAN_ID) {
@@ -821,15 +821,15 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
     return;
   }
   const t = thingById(things, id);
-  if (t?.data.rowPickup) {
+  if (t && isCard(t) && (t.data.rowPickup || returnLook)) {
     delete t.data.rowPickup;
-    // A real, quiet opening against the four cards (the mouse's 0.35 m/s
-    // put-down speed). A throw, lost tracking or play over the line never joins.
+    // A recovered fifth needs all four. A look can end after earlier discards.
+    // Neither a throw, lost tracking nor a play over the line can join.
     if (releaseTick !== undefined && t.heldBy !== null && spotOf(t) === "loose" && t.data.seat === "You" &&
         hyp3(...sv) < 0.35 && !isPastLineOf("You", [t.p[0], t.p[2]])) {
       const fan = playersFan(things);
       const other = t.heldBy === "left" ? "right" : "left";
-      if (fan.length === 4 && fan.every(c => c.heldBy === other) &&
+      if ((fan.length === 4 || (returnLook && fan.length > 0 && fan.length < 4)) && fan.every(c => c.heldBy === other) &&
           fan.some(c => hyp3(c.p[0] - t.p[0], c.p[1] - t.p[1], c.p[2] - t.p[2]) <= radiusOf(t))) {
         t.data.spot = "fan";
         t.heldBy = other;

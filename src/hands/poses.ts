@@ -215,6 +215,13 @@ export const RANK_READ = { out: 0.021, above: 0.237, z: 0.717, tiltDeg: 47 };
  * 34.7 degrees off and the cuff's band does not ride back.
  */
 export const WATCH_READ = { off: [0.07, -0.14, -0.232] as Vec3, tiltDeg: 8 };
+/** Front (+Y) toward the eyes, top (-Z) upright regardless of which edge the hand pinches. */
+export const readPaperPose = (grip: Grip, eyes: Vec3, middle: Vec3): HandPose => {
+  const normal = norm(sub(eyes, middle));
+  const top = norm(cross(normal, cross([0, 1, 0], normal)));
+  const q = qMul(qFacing(top, scale(normal, -1)), qConj(grip.thingInHand.q));
+  return { p: wristFor(q, grip.thingInHand.p, middle), q, ...closedFor(grip) };
+};
 /**
  * A thing held up to look. The card fan: seen from its thumb side, the thumb's pad on the top card's face, the fingers
  * behind, the faces to the player's eyes and tipped back a little, the forearm coming in from the lower corner. Any
@@ -224,10 +231,7 @@ export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Ve
   if (kind === "print") {
     // The picture is the paper's +Y, the narrow border its -Z. Face the paper, not the palm, to the eyes.
     const middle: Vec3 = [eyes[0] + sideX(side) * 0.075, eyes[1] - 0.09, eyes[2] - 0.31];
-    const normal = norm(sub(eyes, middle));
-    const top = norm(cross(normal, cross([0, 1, 0], normal)));
-    const q = qMul(qFacing(top, scale(normal, -1)), qConj(grip.thingInHand.q));
-    return { p: wristFor(q, grip.thingInHand.p, middle), q, ...closedFor(grip) };
+    return readPaperPose(grip, eyes, middle);
   }
   if (kind === "ranking_card") {
     // B397 (a): Held lower under the overhead lamp cone and tilted 47 deg upward so the card face

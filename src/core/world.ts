@@ -64,6 +64,9 @@ export interface HandInput {
    * sets it only on the tick on which the hand lets go; a source that names no place leaves it out.
    */
   sentTo?: [number, number];
+  /** Desktop inspection: the card offered back to the other hand on this opening tick only.
+   * The table still requires a real release, contact with the held fan and a quiet wrist. */
+  intoFan?: string;
 }
 
 /** A centred cone in the viewer's axes that fits all the headset's views. */

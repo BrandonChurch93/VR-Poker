@@ -6,7 +6,7 @@ import { config } from "../src/core/config";
 import type { Vec3, World } from "../src/core/world";
 import type { PlayerInput } from "../src/game/game";
 import { clearances, handsBench, underFelt, type Bench } from "../src/hands/bench";
-import { dist } from "../src/hands/math";
+import { dist, dot, norm, sub } from "../src/hands/math";
 import { mouseHands, mouseKeys, mouseTakesKey, type MouseDo, type MouseHands } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 
@@ -320,6 +320,56 @@ describe("the moves of kit/02, by mouse hands", () => {
     d.down();
     d.putAt(0.1, 0.4);
     expect(d.world.hands.right.holds).toBe(null);
+  });
+
+  it.each(["right", "left"] as const)("B10247: inspecting a second card with the fan in the %s hand is not a discard", (fan) => {
+    const free = fan === "right" ? "left" : "right";
+    const d = drive(cards);
+    if (d.mouse.active() !== fan) d.key("switch");
+    fanUp(d);
+    d.key("switch");
+    d.up();
+    d.grab("card.You.2");
+    d.putAt(-0.05, 0.08);
+    const id = "card.You.4";
+    d.grab(id);
+    // Small pointer noise over the picked edge is not a drag.
+    const { x, y } = (d.mouse.save!() as { s: { x: number; y: number } }).s;
+    d.mouse.push(d.world.tick, { type: "move", x: x + 0.002, y: y - 0.003 });
+    d.run(1);
+    const { port } = d.bench.table;
+    const card = port.playerCards(d.world).find(k => k.id === id)!;
+    const p = port.shape(d.world, id)!.p;
+    expect(card.heldBy).toBe(free);
+    expect(dot(card.faceNormal, norm(sub(d.world.hands.head.p, p)))).toBeGreaterThan(0.9);
+    expect(d.mouse.screenOf(p)!.every(x => Math.abs(x) < 0.9)).toBe(true);
+    expect(p[0] * (free === "left" ? -1 : 1)).toBeGreaterThan(0.05);
+    for (const eye of Object.values(port.layout(d.world).menEyes))
+      expect(dot(card.faceNormal, norm(sub(eye, p)))).toBeLessThan(0.2);
+    d.up();
+    // Clear toward the picking hand. Parking on the fan side still means choosing.
+    d.to([free === "left" ? -0.25 : 0.25, feltY, 0.45], 0.4);
+    d.run(config.game.commitSeconds + 0.6);
+    expect(d.world.hands[free].holds).toBeNull();
+    expect(d.world.hands[fan].holds).toBe("fan.You");
+    expect(only(d)).toEqual([{ do: "cards_past_line", cards: [1] }]);
+    sane(d);
+  });
+
+  it.each(["up", "cancel"] as const)("B10247: %s before contact abandons the look, not the fan", type => {
+    const d = drive(cards);
+    fanUp(d);
+    d.key("switch");
+    d.up();
+    d.to("card.You.3");
+    d.down();
+    d.mouse.push(d.world.tick, { type });
+    d.run(1);
+    expect(d.world.hands.left.holds).toBeNull();
+    expect(d.world.hands.right.holds).toBe("fan.You");
+    expect(d.bench.table.port.playerCards(d.world).filter(k => k.inFan)).toHaveLength(5);
+    expect(only(d)).toEqual([]);
+    sane(d);
   });
 
   it("draw, keeping all five: the knock key knocks with the free hand while the other holds the fan", () => {

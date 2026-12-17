@@ -14,7 +14,7 @@ import { bareSpotNear } from "../bare";
 import { READ_CARD_HOLDS, carriedAt, chainGripFor, facesOut, gripFor, isAimed, isBrought, isFlatCore, workedBy } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
-import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
+import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, readPaperPose, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape, Upright } from "../port";
 import { exposedPrint } from "../print-pile";
 import { BODY, BOUND, STROKE_BACK } from "../reach";
@@ -61,6 +61,7 @@ interface Phase {
   to?: HandPose;
   ticks: number;
   holds?: string | null;
+  intoFan?: string;
   ease?: "in" | "out" | "both";
   lift?: number;
   /** What the hand is doing once this phase is over. */
@@ -89,6 +90,9 @@ interface Hand extends HandPose {
   holds: string | null;
   /** The loose fifth card taken from beside the four still held (B9872). */
   rowPickup?: string;
+  /** A press on a held card is a look, not an aim at the felt behind it (B10247). */
+  inspect?: { id: string; x: number; y: number };
+  intoFan?: string;
   mode: Mode;
   line: Phase[];
   lineTick: number;
@@ -1370,6 +1374,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const shape = held(world, h);
     if (!shape) return null;
     const grip = gripFor(side, shape);
+    if (!onFelt && !over && h.inspect?.id === shape.id && h.turn === 0) {
+      // Turning or raising the card changes the view, not the intention to
+      // put it back. Only a drag or a successful toss commits to another aim.
+      return readPaperPose(grip, headAt, add(headAt, [side === "left" ? -0.10 : 0.10, h.lift - 0.125, -0.36]));
+    }
     const turn = onFelt ? (TURNS[h.turn] === "up" ? "up" : "down") : TURNS[h.turn];
     // turned to him: a thing that is drunk from, eaten or smoked is at his mouth, tipped as far as the key has tipped it
     if (turn === "you" && goesToMouth(shape.kind)) return mouthPose(side, c, shape, { p: headAt, q: headTurn() }, h.tip);
@@ -1843,6 +1852,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const member = port.playerCards(world).find((k) => k.id === shape.id)?.inFan === true;
     const inFan = member && shape.where !== "table";
     h.rowPickup = member && shape.where === "table" ? shape.id : undefined;
+    if (inFan) h.inspect = { id: shape.id, x: s.x, y: s.y };
+    else delete h.inspect;
     let pose = graspPose(side, c, shape);
     // THE BOOMBOX'S HANDLE FROM THE SIDE AWAY FROM ITS KEYS (BOOM_TAKE, above): read once here, no search.
     if (!back && BOOM_TAKE.on && shape.kind === "boombox" && rot(shape.q, [0, 1, 0])[1] >= BOOM_TAKE.upLeast) {
@@ -2585,7 +2596,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const takesPlace = (): boolean => port.letGoTakesPlace === true;
   /** The thing in a carrying hand, if it is one the last stroke sends on (the bound's flag on, and a table that can say where it would rest). */
   const strokes = (world: Readonly<World>, h: Hand): ThingShape | null => {
-    if (!HOVER.onArm || !BOUND.on || (!port.restOf && !takesPlace()) || h.mode !== "carry") return null;
+    if (!HOVER.onArm || !BOUND.on || (!port.restOf && !takesPlace()) || h.mode !== "carry" || h.inspect) return null;
     const shape = held(world, h);
     return shape && goesByStroke(shape) && (TURNS[h.turn] === "down" || TURNS[h.turn] === "up") ? shape : null;
   };
@@ -3106,9 +3117,44 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (h.mode !== "carry" || h.stroke || h.sendTo || h.holds !== shape.id) return false;
     const thrown = thrownAt(world, side, h, shape);
     if (!thrown) return false;
+    delete h.inspect;
     h.mode = "reach";
     play(h, [{ to: thrown.back, ticks: Math.max(ticks(0.2), reachTicks(h.p, thrown.back.p)), ease: "both" }, { ticks: ticks(0.05), throws: thrown.step }]);
     return true;
+  };
+  const openAtRest = (h: Hand, to: HandPose, intoFan?: string) => {
+    h.mode = "reach";
+    play(h, [
+      { to, ticks: reachTicks(h.p, to.p), ease: "both" },
+      { ticks: ticks(0.1) },
+      { to: { ...to, pinch: 0, curl: CURLS.open }, ticks: ticks(0.1), holds: null, then: "free", ...(intoFan ? { intoFan } : {}) },
+    ]);
+  };
+  const endLook = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape) => {
+    delete h.inspect;
+    // Offer the card to the near edge of the remaining fan. Its size and position
+    // may have changed since pickup. Never aim through the fan at the felt behind it.
+    const sign = side === "left" ? -1 : 1;
+    const peers = port.playerCards(world).filter(k => k.inFan && k.heldBy === other(side));
+    const peer = peers.map(k => port.shape(world, k.id)).filter((p): p is ThingShape => !!p)
+      .sort((a, b) => sign * (b.p[0] - a.p[0]))[0];
+    if (peer && s[other(side)].mode === "latched") {
+      const grip = gripFor(side, shape);
+      // Pinch the top edge as on pickup. Approach the near card diagonally
+      // over the fan, clear of the fingertips that curl under its outside edge.
+      const face = rot(peer.q, [0, 1, 0]);
+      const out = rot(peer.q, norm([-sign * 0.5, 0, -1]));
+      const q = qFacing(scale(out, -1), face);
+      const at = add(peer.p, add(scale(out, 0.028), scale(face, 0.003)));
+      const p = wristFor(q, grip.thingInHand.p, at);
+      if (dist(p, shoulderNow(side, c)) <= BOUND_FULL_M) {
+        openAtRest(h, { p, q, ...closedFor(grip) }, shape.id);
+        return;
+      }
+    }
+    // No remaining fan in reach: a gentle, face-down put on the player's side.
+    const [x, z] = port.rowOfFan?.(world)?.own ?? [0, 0.4];
+    openAtRest(h, carryPose(side, c, shape, [x, feltY + shape.halfHeight + 0.002, z]));
   };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
@@ -3117,6 +3163,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the pose over the table's free place, where that is another than the pointer's (laidAtFree, above)
     askedNow = null;
     const shape = held(world, h);
+    if (shape && h.inspect?.id === shape.id) return endLook(world, side, h, shape);
     if (shape && isThrown(shape) && toss(world, side, h, shape)) return;
     // Letting the recovered card go *on* the held fan brings it to the fan
     // before the fingers open. The table checks actual contact at release.
@@ -3125,13 +3172,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (peer?.kind === "card" && port.playerCards(world).some(k => k.id === peer.id && k.inFan && k.heldBy === other(side))) {
         const grip = gripFor(side, shape);
         const p = wristFor(h.q, carriedAt(grip), peer.p);
-        const to = { p, q: h.q, ...closedFor(grip) };
-        h.mode = "reach";
-        play(h, [
-          { to, ticks: reachTicks(h.p, p), ease: "both" },
-          { ticks: ticks(0.1) },
-          { to: { ...to, pinch: 0, curl: CURLS.open }, ticks: ticks(0.1), holds: null, then: "free" },
-        ]);
+        openAtRest(h, { p, q: h.q, ...closedFor(grip) });
         return;
       }
     }
@@ -3387,6 +3428,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       s.x = clamp(event.x, -1, 1);
       s.y = clamp(event.y, -1, 1);
+      // Distance from the press, in picture-height units. Count a drag during
+      // the reach too, but not pointer drift after an early button-up.
+      if (h.inspect && h.mode !== "latched" && s.button && Math.hypot((s.x - h.inspect.x) * aspect, s.y - h.inspect.y) > 0.02)
+        delete h.inspect;
     } else if (event.type === "down") {
       s.button = true;
       // a hand that is only coming away from a put-down may be sent again at once (a fumble taken back)
@@ -3403,6 +3448,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // A new aim or look belongs to the picture the player actually pressed.
       delete s.seatReturn;
       if (h.holds !== null) {
+        if (h.inspect?.id === h.holds) h.inspect = { id: h.holds, x: s.x, y: s.y };
         h.mode = "carry"; // a latched hand follows the mouse again
         return;
       }
@@ -3503,6 +3549,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
     } else if (event.type === "cancel") {
       if (!s.button) return;
+      if (h.holds === null) delete h.inspect;
       s.button = false;
       s.looking = false;
       // Like switching hands, but keep this hand active. Do not start a
@@ -3529,6 +3576,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (h.mode === "reach" && h.line.some((p) => p.then === "carry")) {
         if (h.holds === null) {
           // let go of the button before the hand had it: the reach is called off
+          delete h.inspect;
           play(h, []);
           h.mode = "free";
         } else h.upWaiting = true;
@@ -3671,6 +3719,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (h.lineTick === 0) {
         h.from = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
         if (ph.holds !== undefined) h.holds = ph.holds;
+        if (ph.intoFan) h.intoFan = ph.intoFan;
         if (ph.nut) h.nut = true;
       }
       h.lineTick++;
@@ -3980,6 +4029,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const gone = !port.shape(world, h.holds);
       const dropped = h.line.length === 0 && (h.mode === "carry" || h.mode === "latched") && world.hands[side].holds !== h.holds;
       if (gone || dropped) {
+        delete h.inspect;
         h.stroke = null;
         h.sendTo = null;
         h.sendTurn = 0;
@@ -3996,6 +4046,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     } else if (h.mode === "reach") {
       const target = h.line.find((p) => typeof p.holds === "string")?.holds;
       if (target && !port.shape(world, target)) {
+        delete h.inspect;
         h.mode = "free";
         h.upWaiting = false;
         play(h, []);
@@ -4056,6 +4107,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // (a place named for a let-go is the one tick's)
     s.left.named = null;
     s.right.named = null;
+    delete s.left.intoFan;
+    delete s.right.intoFan;
     try {
       clearStaleHold(world, "left");
       clearStaleHold(world, "right");
@@ -4176,7 +4229,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // B8966: button-up is the player's choice. The fingers may stay closed for the rest
     // of a reach, a laying or a stroke. A latched grip (Tab or blur) is NOT a release.
     const releasing = h.holds !== null && (h.upWaiting || h.sendTo !== null || h.stroke !== null || h.line.some(p => p.holds === null));
-    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(releasing ? { releasing: true } : {}), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}) };
+    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(releasing ? { releasing: true } : {}), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}), ...(h.intoFan ? { intoFan: h.intoFan } : {}) };
   };
   const headTurn = (): Quat => {
     const cam = camera();

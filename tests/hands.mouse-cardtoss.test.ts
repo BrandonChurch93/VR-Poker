@@ -264,6 +264,73 @@ describe("real cards at a man", () => {
   }, 90_000);
 });
 
+describe("B10247: a look at a card is not a play behind it", () => {
+  it.each(["right", "left"] as const)("keeps the inspected card with three others in the %s hand, trades only the drag", fan => {
+    const t = atTurn();
+    const { w, mouse, before } = t;
+    const free = fan === "right" ? "left" : "right";
+    const y = tablePort.layout(w).feltY;
+    t.point([0.1, y, 0.3]);
+    t.key("KeyK");
+    t.waitFor("draw");
+    if (fan === "left") {
+      // The nearer hand can be on loan from having paid the ante.
+      for (let i = 0; i < 2; i++) {
+        t.key("Tab");
+        t.step(4);
+        if (mouse.active() === fan) break;
+      }
+    }
+    t.takeCards(false);
+    expect(w.hands[fan].holds).toBe(FAN_ID);
+    t.key("KeyF");
+    t.step(50);
+    t.key("Tab");
+    t.step(4);
+    t.up();
+    t.step(2);
+    t.take(before[1]);
+    t.point([-0.05, y, 0.08]);
+    t.up();
+    for (let i = 0; i < 90 && w.hands[free].holds; i++) t.step(1);
+    t.take(before[3]);
+    expect(t.mine().filter(c => c.heldBy === fan)).toHaveLength(3);
+    expect(w.hands[free].holds).toBe(before[3]);
+    t.up();
+    t.step(60);
+    expect(w.hands[free].holds).toBeNull();
+    const kept = before.filter((_, i) => i !== 1);
+    expect(t.mine().filter(c => c.heldBy === fan && c.data.spot === "fan").map(c => c.id)).toEqual(kept);
+    expect(w.things.cardThrows).toBeUndefined();
+    t.point([free === "left" ? -0.25 : 0.25, y, 0.38]);
+    t.waitFor("turn");
+    expect(w.game.view!.stage).toBe("after_draw");
+    expect(t.hand().filter(id => before.includes(id))).toEqual(kept);
+    expect(t.hand()).toHaveLength(5);
+    expect(cardsOf(w.things)).toHaveLength(52);
+    expect(w.game.view!.totalDollars).toBe(800);
+  }, 90_000);
+
+  it("keeps a picked card through focus loss, a turn and a quiet release", () => {
+    const t = atTurn();
+    t.takeCards(true);
+    const { w, mouse } = t;
+    mouse.push(w.tick, { type: "cancel" });
+    t.point([-0.1, tablePort.layout(w).feltY, 0.08]);
+    expect(w.hands.left.holds).toBe(t.before[2]);
+    mouse.push(w.tick, { type: "down" });
+    t.step(2);
+    t.key("KeyF");
+    t.step(45);
+    t.up();
+    t.step(150);
+    expect(t.mine().filter(c => c.heldBy === "right" && c.data.spot === "fan").map(c => c.id)).toEqual(t.before);
+    expect(w.hands.left.holds).toBeNull();
+    expect(w.game.pending).toMatchObject({ actor: "You", what: "turn" });
+    expect(w.game.view!.seats.You.folded).toBe(false);
+  }, 90_000);
+});
+
 describe("B9872: one settled row card beside four held cards", () => {
   it("holding a guide leaves the returned fifth on the felt and out of both hands' targets", () => {
     const t = atTurn();
