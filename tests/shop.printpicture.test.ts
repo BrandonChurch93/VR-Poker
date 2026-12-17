@@ -21,6 +21,7 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
+import { scriptedSource } from "../src/core/inputs";
 import type { Quat, Vec3 } from "../src/core/world";
 import { PRINT_PICTURE, PictureSlots, developShare, lensOf, snapInTime, thingOfPrint } from "../src/shop/printpicture";
 
@@ -37,13 +38,20 @@ const turn = (q: Quat, v: Vec3): Vec3 => {
 describe("the print's picture: what the drawer stands on, from the world alone", () => {
   it("a print's row is given its own thing from the newest back, on every tick of 8 shots with quarters cracked between", () => {
     const SHOTS = 8;
-    const script: { tick: number; presses: string[] }[] = [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: 60, presses: ["shop.buy:quarters"] }];
-    for (let i = 0; i < SHOTS; i++) script.push({ tick: 900 + i * EVERY, presses: [SNAP] });
-    script.push({ tick: 900 + EVERY + 100, presses: [use({ item: "quarters", kind: "crack_roll" })] });
-    script.sort((a, b) => a.tick - b.tick);
-    const n = startNight({ preset: "night.later", script });
+    // PAY FIRST (the lead's B9264, B9321, Dec 16, 2026): Sal collects each price at the table before he serves, one
+    // collection an order, so a use timed from the order can come before the thing. SEEN FAILING on 372b0bac8,
+    // 7:02 PM MT: the camera lay on the felt on tick 828 and the 8 shots flashed, but the roll bought on tick 60 was
+    // not yet served when it was cracked on tick 1210 ("loose quarters in the room at the most 0"). The shots and
+    // the crack are now timed from the first tick BOTH things rest on the felt (state, not a count; the wait is
+    // bounded by 5,400 ticks from the later order, the bound tests/shop.takeoff-table.test.ts holds a served order
+    // to), with the spacing they had. Every tick of the night is still watched from its first, and what is asked
+    // below is what it was.
+    const SERVED_BY = 60 + 5_400;
+    const n = startNight({ preset: "night.later", script: [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: 60, presses: ["shop.buy:quarters"] }] });
     const w = n.engine.world;
-    const END = 900 + SHOTS * EVERY + 120;
+    const rests = (kind: string): boolean => w.things.list.some((th) => th && th.kind === kind && th.owner === "You" && th.where === "table" && th.asleep === true);
+    let ready: number | null = null;
+    let END = SERVED_BY;
     const firstSeen = new Map<string, number>();
     // The row's own truth: snap tick -> the id of the print thing first seen in the room after the row was.
     const truth = new Map<number, string>();
@@ -55,6 +63,15 @@ describe("the print's picture: what the drawer stands on, from the world alone",
     while (w.tick < END) {
       n.engine.step(1);
       const t = w.tick;
+      if (ready === null && rests("camera") && rests("quarters")) {
+        ready = t;
+        const script: { tick: number; presses: string[] }[] = [];
+        for (let i = 0; i < SHOTS; i++) script.push({ tick: ready + 60 + i * EVERY, presses: [SNAP] });
+        script.push({ tick: ready + 60 + EVERY + 100, presses: [use({ item: "quarters", kind: "crack_roll" })] });
+        script.sort((a, b) => a.tick - b.tick);
+        n.setSource(scriptedSource(script, config));
+        END = ready + 60 + SHOTS * EVERY + 120;
+      }
       if (w.shop.flashTick !== lastFlash) { lastFlash = w.shop.flashTick; if (lastFlash !== null) snaps++; }
       quarters = Math.max(quarters, w.things.list.filter((th) => th && th.kind === "quarter" && th.where !== "away").length);
       const printThings = w.things.list.filter((th) => th && th.kind === "print" && th.where !== "away");
@@ -83,7 +100,8 @@ describe("the print's picture: what the drawer stands on, from the world alone",
       pairedMost = Math.max(pairedMost, paired);
     }
     const told = `shots that flashed ${snaps}; loose quarters in the room at the most ${quarters}; rows at the end ${w.shop.prints.map((p) => `${p.id}@${p.tick}`).join(" ")}; print things in the room ${w.things.list.filter((th) => th && th.kind === "print" && th.where !== "away").map((th) => th.id).join(" ")}; ticks from each snap to its thing ${lateBy.join(" ")}; rows paired at the most ${pairedMost}; faults ${faults.length}: ${faults.slice(0, 4).join(" | ")}`;
-    console.log(`PRINT the rows and their things: ${told}`);
+    console.log(`PRINT the rows and their things: both things rested on the felt on tick ${String(ready)}; ${told}`);
+    expect(ready, `the camera and the roll both rest on the felt within ${SERVED_BY} ticks; ${told}`).not.toBeNull();
     // Not on nothing: the 8 shots flashed, the roll was cracked (so a print's number and its thing's differ), 6 are kept.
     expect(snaps, told).toBe(SHOTS);
     expect(quarters, told).toBeGreaterThan(0);
