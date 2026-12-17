@@ -267,13 +267,17 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
   // player last: src/game/game.ts nextAnte), never in a keys hand (its step is "match_keys").
   const anteOwedDollars = next !== null && next.what === "ante" ? Math.min(c.game.anteStacks * c.game.stackValue, sanitizeSafeDollars(world.game.view?.seats?.You?.dollars, 0)) : 0;
   const atRisk = clearingBetDollars(world.game.view, c);
+  // Once all three men have matched the keys, the shuffle and the deal are
+  // one job. His match can finish a few ticks before the shuffle, and his
+  // shuffle before the deal. Neither gap is time to start clearing (B10090).
+  // Once the deal starts, salDealing covers the request through the last card.
+  const keysDeal = world.game.view?.keysHand === true && (next?.what === "shuffle" || next?.what === "deal");
   return {
     level1TalkActive,
     salDealing,
-    // Don't start a reach just to reverse it after the shuffle (B9675).
-    // A missed date, e.g. held by talk, is not a permanent reservation.
-    dealImminent: next?.what === "deal" && typeof dueTick === "number" &&
-      dueTick >= world.tick && dueTick - world.tick < CLEARING.touchTicks,
+    // In an ordinary hand, leave a missed date (e.g. held by talk) open as before (B9675).
+    dealImminent: keysDeal || (next?.what === "deal" && typeof dueTick === "number" &&
+      dueTick >= world.tick && dueTick - world.tick < CLEARING.touchTicks),
     salTakesMoney,
     ...(sal.action === "take the money" && sal.args[0] === "purchase" && world.tick < sal.actionUntil ? { collectingPrice: true } : {}),
     tableWaitsOnSal,
