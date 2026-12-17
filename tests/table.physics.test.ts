@@ -154,8 +154,8 @@ const AUDIT_PROP_IDS = (world: World): string[] => {
 
 describe("Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit", () => {
   it("drops and throws all loose prop kinds from high, low, and off-rail positions at extreme velocities with zero tunneling and clean convergence", () => {
-    const { world, things, step } = makeWorld(42);
-    const propIds = AUDIT_PROP_IDS(world);
+    const audit = makeWorld(42);
+    const propIds = AUDIT_PROP_IDS(audit.world);
     expect(propIds.length).toBe(8);
 
     const dropSites: { label: string; at: Vec3; v: Vec3; w: Vec3 }[] = [
@@ -175,8 +175,15 @@ describe("Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit", (
 
     const violations: string[] = [];
     for (const id of propIds) {
-      const t = thingById(things, id)!;
-      for (const site of dropSites) {
+      for (const [index, site] of dropSites.entries()) {
+        // The overflow ashtray has already smashed glass.You in this shared world.
+        // Start each glass throw intact: a player cannot pick up or throw shards.
+        const glass = id === "glass.You";
+        const { world, things, step } = glass ? makeWorld(42) : audit;
+        const t = thingById(things, id)!;
+        if (glass) expect(t.data.broken).not.toBe(true);
+        const lands: number[] = [];
+        const smashes: number[] = [];
         t.p = keepOut(site.at, halfOf(t), radiusOf(t));
         letFly(t, site.v, site.w);
 
@@ -190,13 +197,28 @@ describe("Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit", (
         while ((!t.asleep || t.data.path) && ticks < 600) {
           step(1);
           ticks++;
+          if (glass) for (const event of things.happened) {
+            if (event.id !== id) continue;
+            if (event.what === "landed") lands.push(event.speed);
+            if (event.cue === "glass.smash") smashes.push(event.speed);
+          }
           if (ticks % 5 === 0 || ticks <= 10) {
             scanWorldViolations(world, `${id} ${site.label} tick ${ticks}`, violations);
           }
         }
         scanWorldViolations(world, `${id} ${site.label} converged`, violations);
         expect(t.asleep, `${id} ${site.label} converged to sleep within 600 ticks`).toBe(true);
-        expect(["table", "floor"]).toContain(t.where);
+        if (glass) {
+          // O, seed 42 with one intact glass per site. The low release does not break.
+          const impact = [18, 0, 13.054258622415523, 12.253497178866903, 15.731656510552428, 10.502894724498997][index]!;
+          expect(lands, site.label).toHaveLength([3, 0, 2, 2, 2, 3][index]!);
+          expect(smashes, site.label).toHaveLength(impact ? 1 : 0);
+          if (impact) expect(smashes[0]).toBeCloseTo(impact, 9);
+          expect(t.data.broken === true).toBe(impact !== 0);
+          expect(t.where).toBe(impact ? "shards" : "table");
+          expect(undersideOf(t)).toBeCloseTo(supportOf(things.list, t), 6);
+          expect(thingById(things, id)).toBe(t);
+        } else expect(["table", "floor"]).toContain(t.where);
         expect(t.v).toEqual([0, 0, 0]);
       }
     }
