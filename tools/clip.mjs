@@ -3,6 +3,13 @@
 //                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions | --no-captions] [--sounds DIR] [--shipped] [--chunk N]
 //                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]
 //                 --status NAME
+// Whole, kept preview only: --chunk-plan prints a shared planSha. Then use
+// --plan-sha SHA with --chunk-range FIRST:END (exclusive, absolute chunk
+// indices) on workers or --assemble-chunks INBOX on the coordinator. Copy
+// only the workers' parts/*.vpc into a new inbox under out/work, no clobber.
+// Always --attached --chunk 15 --view eyes --tier preview --format preview
+// --shipped --captions --take FILE --name NAME. No --fresh. Unique local
+// names; use the same worker name when resuming. No clock or format changes.
 // Run it as: node tools/clip.mjs --preset phase0.throw --seconds 4
 // A video drawn frame by frame from a take, with its mixed sound (kit/05-ARCHITECTURE.md, The helper
 // commands; Previews and clips):
@@ -37,11 +44,12 @@ import { mountainTime } from "./lib/paths.mjs";
 import { mixTake, roadsOf } from "./mix.mjs";
 import { RATE } from "./lib/mixer.mjs";
 import { holdPeak } from "./lib/cardvideo.mjs";
+import { chunkMode, withJobLock, prepareChunks, saveState, exportPart, checkMedia, cleanHead, verifyImported } from "./lib/clip-chunks.mjs";
 
 // The name under which a kept take is served to the page, beside the site.
 export const HANDED_TAKE = "clip-take.json";
 
-export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--shipped] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
+export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--shipped] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]\n       node tools/clip.mjs --take FILE --name NAME --attached --chunk 15 --view eyes --tier preview --format preview --captions --shipped (--chunk-plan | --plan-sha SHA --chunk-range FIRST:END | --plan-sha SHA --assemble-chunks INBOX)\n       FIRST:END are absolute, zero-based chunk indices, end exclusive. Assign disjoint ranges. Resume by repeating the same command. Never --fresh.";
 
 /** The chunks of a run of frames. Pure. */
 export const chunksOf = (from, frames, chunk) => {
@@ -445,9 +453,40 @@ const status = (name) => {
   return 0;
 };
 
+// Check the page's actual readings against the recorded slices, not a second
+// simulation. Only geometry and visibility come from the worker's plate boxes.
+export function expectedReadings(take, plan, spansOf) {
+  const track = rows => {
+    let at = 0;
+    return tick => {
+      while (at+1 < rows.length && rows[at+1][0] <= tick) at++;
+      if (rows[at][0] > tick) throw new Error("Incomplete take timeline.");
+      return rows[at][1];
+    };
+  };
+  const talk = track(take.slices.talk), ui = track(take.slices.ui);
+  return Array.from({length:plan.frames},(_,frame) => {
+    const t = frame*plan.ticksPerFrame, lines = talk(t).speaking;
+    const hung = ui(t).captions.filter(c=>c.place);
+    const read = {lines, speaking:lines.length, hung, speakers:hung.map(c=>c.speaker), tick:take.startTick+t};
+    return {sounds:lines.length, plates:hung.length,
+      word: boxes => wordsRowOf(frame,{...read,boxes},{spansOf,ticksPerFrame:plan.ticksPerFrame})};
+  });
+}
+
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "no-captions", "attached", "detached", "fresh", "shipped"] });
+  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir", "chunk-range", "assemble-chunks", "plan-sha"], switches: ["captions", "no-captions", "attached", "detached", "fresh", "shipped", "chunk-plan"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
+  const mode = chunkMode(o);
+  if (mode) {
+    const flags = argv.filter(a=>a.startsWith("--")).map(a=>a.split("=")[0]);
+    if (new Set(flags).size !== flags.length) throw new UsageError("Never repeat a distributed clip option.");
+  }
+  if (mode && mode !== "chunk-plan") return withJobLock(join(clipsDir(),o.name), () => recordClip(argv,o,mode));
+  return recordClip(argv,o,mode);
+};
+
+const recordClip = async (argv,o,mode) => {
   // --dir: another folder than out/work/clips for the clip and its working folder (never an approved one).
   if (o.dir) clipsAt = dirname(safeOutput(join(resolve(o.dir), "x")));
   if (o.status) return status(o.status);
@@ -497,6 +536,8 @@ const run = async (argv) => {
   const dir = join(clipsDir(), name);
   const out = join(clipsDir(), `${name}.mp4`);
   const site = join(dir, "site");
+  if (!mode && (readState(dir)?.distributed || existsSync(dir + ".worker.lock") || existsSync(join(dir,"clip.plan.sha256")) || existsSync(join(dir,"parts"))))
+    throw new Error("This name belongs to a distributed clip; resume with its original chunk options.");
   if (o.detached) return sendOff(name, dir, "--detached was given");
 
   const started = now();
@@ -507,12 +548,37 @@ const run = async (argv) => {
   // it began with; what the pictures are made of is the built site, kept by its hash.
   const request = signatureOf({ take: takeText ? sha256(takeText) : null, preset: o.take ? null : preset, seed: o.take ? null : o.seed ? seed : null, view, tier, width: format.width, height: format.height, captions: !!o.captions, ...(captionsAskedOf(o) === "off" ? { captionsOff: true } : {}), ...(o.shipped ? { shipped: true } : {}), from, seconds: secondsAsked, chunk, code, browser: base.browser });
   let state = readState(dir);
-  const save = () => writeJson(join(dir, "clip.state.json"), state);
+  const save = () => mode ? saveState(dir,state) : writeJson(join(dir, "clip.state.json"), state);
   if (state && !state.finished && state.pid && state.pid !== process.pid && alive(state.pid)) throw new Error(`Clip ${name} is being made by process ${state.pid}; ask with --status ${name}.`);
   // No more clips at once on one machine than work.renderProcessesPerMachine.
   const others = busyClips(clipsDir(), name);
   if (others.length >= cfg.work.renderProcessesPerMachine) throw new Error(`${others.length} clips are being made on this machine already (${others.join(", ")}); work.renderProcessesPerMachine is ${cfg.work.renderProcessesPerMachine}. This one carries on with the same command once one of them is done.`);
-  const resumed = !!state && !o.fresh && !state.finished && state.request === request && !!state.plan && existsSync(join(dir, "take.json")) && existsSync(site) && siteHash(site).sha256 === state.site?.sha256;
+  let transfer = null, sharedTake = null;
+  if (mode) {
+    if (mode !== "chunk-plan" && !existsSync(dir) && (existsSync(out) || existsSync(out+".record.json")))
+      throw new Error("Choose a new name; this output already exists.");
+    const t = sharedTake = JSON.parse(takeText);
+    const plan = planOf({ ticks:t.ticks,tickHz:t.clock.tickHz,fps:t.clock.captureFps,width:format.width,height:format.height,chunk });
+    const spans = wordSpansReader(JSON.parse(readFileSync(at("script/lines.json"),"utf8")),
+      JSON.parse(readFileSync(at("public/audio/manifest.json"),"utf8")),t.clock.tickHz);
+    const expected = expectedReadings(t,plan,spans);
+    transfer = await prepareChunks({mode,o,name,dir,root,base,request,takeText,take:t,expected,plan,buildSite,siteHash,width:format.width,height:format.height,samples:cfg.tiers[tier].samples,sha256Of});
+    if (!transfer) return 0;
+    state = transfer.state;
+    if (state.finished) {
+      if (sha256Of(out) !== state.outputSha256 || sha256Of(out+".record.json") !== state.recordSha256)
+        throw new Error("Finished clip or evidence record changed.");
+      console.log(`Clip ${name}: already assembled and verified.`);
+      return 0;
+    }
+    if (transfer.worker && plan.chunks.slice(transfer.range.first,transfer.range.end).every(c=>state.done.some(d=>d.index===c.index))) {
+      Object.assign(state,{pid:null,failed:null,now:null});
+      save();
+      console.log(`Clip ${name}: all requested packets already present. No draw.`);
+      return 0;
+    }
+  }
+  const resumed = !!transfer || (!!state && !o.fresh && !state.finished && state.request === request && !!state.plan && existsSync(join(dir, "take.json")) && existsSync(site) && siteHash(site).sha256 === state.site?.sha256);
   if (!resumed) {
     mkdirSync(dir, { recursive: true });
     const fresh = join(dir, "site.new");
@@ -541,7 +607,7 @@ const run = async (argv) => {
   };
   try {
     // A clip that carries on draws the take it began with, whatever the code would make of the preset now.
-    const kept = resumed ? readFileSync(join(dir, "take.json"), "utf8") : takeText;
+    const kept = resumed && !transfer ? readFileSync(join(dir, "take.json"), "utf8") : takeText;
     // A kept take is big: the whole hand is 182 MB of text. Handed to the page as an argument it closed
     // the browser after about 37 s (MEASURED three times, Dec 2, 2026). So the page reads it as a file,
     // served beside the site, and says how long the text it read is.
@@ -563,12 +629,12 @@ const run = async (argv) => {
     rmSync(handed, { recursive: true, force: true });
     if (kept !== null && made.length !== kept.length) throw new Error(`The page read ${made.length} characters of the take; the take has ${kept.length}.`);
     const madeText = kept ?? made.text;
-    const take = JSON.parse(madeText);
+    const take = sharedTake ?? JSON.parse(madeText);
     const takeSha256 = sha256(madeText);
     const fps = take.clock.captureFps;
     const plan = planOf({ ticks: take.ticks, tickHz: take.clock.tickHz, fps, from, seconds: secondsAsked, chunk, width: format.width, height: format.height });
     if (plan.from + plan.frames > made.frames) throw new Error(`The page has ${made.frames} frames of this take; frames ${plan.from} to ${plan.from + plan.frames - 1} are not all there.`);
-    if (resumed && JSON.stringify(state.plan) !== JSON.stringify(plan)) throw new Error("The clip that was begun has another plan than this asking gives; run it with --fresh to start over.");
+    if (resumed && JSON.stringify(state.plan) !== JSON.stringify(plan)) throw new Error("The clip that was begun has another plan than this asking gives.");
     state.plan = plan;
     // B1870 (i): the words the script gives each row, and their checked times (script/lines.json and
     // public/audio/manifest.json of this tree). A tree without one of them: the words are not read.
@@ -585,7 +651,9 @@ const run = async (argv) => {
     }
     state.take = { preset: take.preset, seed: take.seed, sha256: takeSha256 };
     // A chunk counts as done only while its file is there as it was written.
-    state.done = state.done.filter((d) => existsSync(join(dir, d.file)) && sha256Of(join(dir, d.file)) === d.sha256);
+    if (!transfer) state.done = state.done.filter((d) => existsSync(join(dir, d.file)) && sha256Of(join(dir, d.file)) === d.sha256);
+    if (transfer && (!spansOf || !spokenOf || info.samples !== transfer.contract.binding.samples || !info.renderer?.includes("SwiftShader")))
+      throw new Error("Missing script timing or unexpected capture settings.");
     if (!resumed) writeFileSync(join(dir, "take.json"), madeText);
     save();
     const usedAgain = state.done.length;
@@ -599,6 +667,8 @@ const run = async (argv) => {
     let drawnNow = 0;
     for (const c of plan.chunks) {
       if (state.done.some((d) => d.index === c.index)) continue;
+      if (transfer && !transfer.worker) throw new Error("A coordinator never fills missing frames.");
+      if (transfer && (c.index < transfer.range.first || c.index >= transfer.range.end)) continue;
       if (maxChunks !== null && drawnNow >= maxChunks) {
         state.pid = null;
         save();
@@ -616,6 +686,7 @@ const run = async (argv) => {
       let wordsRows = [];
       // B1856 (4): the jaw of the drawn mesh in each frame; null once the page gives no reading.
       let mouthRows = [];
+      const readings = [];
       for (let k = 0; k < c.count; k++) {
         const f0 = now();
         const frameIdx = c.from + k;
@@ -626,7 +697,7 @@ const run = async (argv) => {
           const world = window.vrPoker.state?.();
           const speaking = world?.talk?.speaking;
           const said = world?.ui?.captions;
-          return { mouths: i.mouths, plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null, hung: Array.isArray(said) ? said.filter((c) => c.place).map((c) => ({ lineId: c.lineId, speaker: c.speaker, text: c.text, fromTick: c.fromTick })) : null, tick: world?.tick, lines: Array.isArray(speaking) ? speaking.map((l) => ({ lineId: l.lineId, speaker: l.speaker, startTick: l.startTick, endTick: l.endTick })) : null };
+          return { captions: i.captions, mouths: i.mouths, plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null, hung: Array.isArray(said) ? said.filter((c) => c.place).map((c) => ({ lineId: c.lineId, speaker: c.speaker, text: c.text, fromTick: c.fromTick })) : null, tick: world?.tick, lines: Array.isArray(speaking) ? speaking.map((l) => ({ lineId: l.lineId, speaker: l.speaker, startTick: l.startTick, endTick: l.endTick })) : null };
         });
         const mouthRow = mouthsRowOf(frameIdx, seenNow.mouths);
         if (mouthRow === null) mouthRows = null;
@@ -656,12 +727,17 @@ const run = async (argv) => {
             return i.standInUnits ?? i.standIns;
           });
         }
+        if (transfer) readings.push({ frame:frameIdx, tick:seenNow.tick, captions:seenNow.captions, plates, sounds:seenNow.speaking,
+          men:seenNow.mouths?.length, png:sha256(bytes), ...(frameIdx===0 ? {standIns:state.standInsFirst} :
+            frameIdx===plan.frames-1 ? {standIns:state.standInsLast} : {}) });
         state.now = { chunk: c.index, frames: k + 1, of: c.count };
-        save();
+        if (!transfer) save();
         if (where === null && k === Math.min(1, c.count - 1)) {
           // The second frame drawn says how long the rest will take (the first one also warms the page up).
           frameSeconds = seconds(f0);
-          const left = plan.frames - state.done.reduce((a, d) => a + d.frames, 0);
+          const left = transfer ? plan.chunks.slice(transfer.range.first,transfer.range.end)
+            .reduce((sum,p)=>sum+(state.done.some(d=>d.index===p.index)?0:p.count),0)
+            : plan.frames - state.done.reduce((a, d) => a + d.frames, 0);
           const estimateSeconds = seconds(started) + frameSeconds * left * 1.2;
           where = whereOf({ estimateSeconds, stepMinutes: cfg.work.stepMinutes, attached: o.attached, detached: o.detached });
           state.estimateSeconds = Number(estimateSeconds.toFixed(1));
@@ -680,18 +756,35 @@ const run = async (argv) => {
       if (!got || got.frames !== c.count) throw new Error(`Chunk ${c.index} was encoded with ${got?.frames ?? 0} frames, not ${c.count}; its frames are kept in ${shown(frames)}.`);
       rmSync(frames, { recursive: true, force: true });
       state.now = null;
-      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)), plates: withPlate, words: wordsRows, mouths: mouthRows });
+      const row = { index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)), plates: withPlate, words: wordsRows, mouths: mouthRows };
+      if (transfer) {
+        if (cleanHead() !== transfer.contract.binding.commit) throw new Error("Checkout changed during recording.");
+        const receipt = exportPart(dir,transfer.contract,{...row,readings,drawSeconds:seconds(t0)});
+        state.done.push(receipt);
+        console.log(`  packet ${file.replace(".mp4",".vpc")} SHA-256 ${receipt.packetSha256}`);
+      } else state.done.push(row);
       state.done.sort((a, b) => a.index - b.index);
       state.drawSeconds = Number((state.drawSeconds + seconds(t0)).toFixed(2));
       save();
       console.log(`  chunk ${c.index + 1} of ${plan.chunks.length}: frames ${c.from} to ${c.from + c.count - 1}, ${seconds(t0).toFixed(1)} s`);
     }
+    if (transfer?.worker) {
+      state.pid = null;
+      save();
+      console.log(`Clip ${name}: requested range complete in ${shown(join(dir,"parts"))}; no worker mix or mux.`);
+      return 0;
+    }
+    // The coordinator has imported every frame. Recheck both boundary PNGs
+    // using stillOf in true last-then-first order, not two arbitrary frames.
+    if (transfer && sha256(await draw(plan.frames-1)) !== state.lastFrameSha256)
+      throw new Error("The assembled last frame does not reproduce its worker's PNG.");
     const stats = await page.evaluate(() => window.vrPoker.stats()).catch(() => null);
     const endInfo = await page.evaluate(() => window.vrPoker.info()).catch(() => info);
     // Measure drawnAlone (B1337 (4)): re-draw the clip's first frame after its last frame via window.vrPoker.still and compare PNG sha256 byte-for-byte.
     const firstFrameSha256 = state.firstFrameSha256 ?? sha256(await draw(plan.from));
     const recheckSha256 = sha256(await draw(plan.from));
     const drawnAlone = recheckSha256 === firstFrameSha256;
+    if (transfer && !drawnAlone) throw new Error("The assembled first frame does not reproduce its worker's PNG.");
     const drawnAloneMeasured = {
       what: "MEASURED by the recorder: re-drew the clip's first frame after its last frame via window.vrPoker.still(view, from) and compared PNG sha256 byte-for-byte",
       frame: plan.from,
@@ -708,6 +801,8 @@ const run = async (argv) => {
 
     // The sound: the mix of the same stretch of the same take.
     const m = mixTake(take, cfg, { sounds, fromTick: plan.fromTick, ticks: plan.ticks, shipped: !!o.shipped });
+    if (transfer && (m.skipped.length || m.stats.silent || !Object.keys(m.used).length || roadsOf(m.used).shipped !== Object.keys(m.used).length))
+      throw new Error("The coordinator requires a complete shipped mix.");
     const wav = join(dir, "sound.wav");
     // The limit is the finished file's (Decision B49): the sound is tried through the coder and the one gain of
     // the whole clip lowered until the true peak read back holds. No limiter.
@@ -715,8 +810,10 @@ const run = async (argv) => {
     if (m.left.length !== (plan.frames * RATE) / fps) throw new Error(`The mix is ${m.left.length} samples; ${plan.frames} frames at ${fps} a second are ${(plan.frames * RATE) / fps}.`);
     const list = join(dir, "chunks.txt");
     writeFileSync(list, state.done.map((d) => `file '${d.file}'\n`).join(""));
-    ffmpeg(["-f", "concat", "-safe", "0", "-i", list, "-i", wav, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", String(RATE), "-ac", "2", "-movflags", "+faststart", out], { cwd: dir });
-    const p = probe(out);
+    const mux = transfer ? join(dir,"assembling.mp4") : out;
+    if (transfer) verifyImported(dir,state.done);
+    ffmpeg(["-f", "concat", "-safe", "0", "-i", list, "-i", wav, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", String(RATE), "-ac", "2", "-movflags", "+faststart", mux], { cwd: dir });
+    const p = probe(mux);
     const faults = [];
     if (!p.video || p.video.frames !== plan.frames) faults.push(`${p.video?.frames ?? 0} frames, not ${plan.frames}`);
     if (p.video?.codec !== "h264") faults.push(`video ${p.video?.codec}, not h264`);
@@ -726,20 +823,32 @@ const run = async (argv) => {
     if (p.audio?.codec !== "aac") faults.push(`sound ${p.audio?.codec ?? "missing"}, not aac`);
     if (!/mp4/.test(p.format)) faults.push(`container ${p.format}, not mp4`);
     if (faults.length) throw new Error(`The clip is not what was asked: ${faults.join("; ")}.`);
-    for (const d of state.done) rmSync(join(dir, d.file), { force: true });
+    if (transfer) {
+      checkMedia(mux,transfer.contract,plan.frames,true);
+      if (cleanHead() !== transfer.contract.binding.commit) throw new Error("Checkout changed during assembly.");
+    } else for (const d of state.done) rmSync(join(dir, d.file), { force: true });
     rmSync(list, { force: true });
-    rmSync(site, { recursive: true, force: true }); // its hash stays in the record
-    const outSha256 = sha256Of(out);
-    writeJson(`${out}.record.json`, {
+    if (!transfer) rmSync(site, { recursive: true, force: true }); // coordinator keeps verified inputs for restart
+    const outSha256 = sha256Of(mux);
+    const report = {
       ...base, what: "clip", name,
+      ...(transfer ? {distributed:{...state.distributed,lastFrameSha256:state.lastFrameSha256,packets:state.done.map(d=>d.packetSha256)}} : {}),
       take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
       view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done), words: wordsSeenOf(state.done), letters: plateWordsOf(state.done, spokenOf) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
       drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
       renderer: endInfo.renderer, standIns, stats, mouths: mouthsRecordOf(state.done),
       sound: { mixCode, mixedFrom: m.mixedFrom, roads: roadsOf(m.used), mix: cfg.mix, stats: m.stats, levelRule: m.rule,
         finished: { what: "MEASURED on the sound read back out of the AAC coder at 192 kb/s, the coder of this clip (Decision B49); trimDb is what the one gain of the whole clip was lowered by to hold mix.truePeakMaxDb; stats above are of the mix before the coder and before the trim", truePeakMaxDb: cfg.mix.truePeakMaxDb, trimDb: held.trimDb, marginDb: held.marginDb, tries: held.tries, readBack: { lufs: Number(held.readBack.lufs.toFixed(2)), truePeakDb: Number(held.readBack.truePeakDb.toFixed(3)) } }, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
-      output: { path: shown(out), bytes: statSync(out).size, sha256: outSha256, probe: p },
-    });
+      output: { path: shown(out), bytes: statSync(mux).size, sha256: outSha256, probe: p },
+    };
+    writeJson(`${mux}.record.json`, report);
+    if (transfer) {
+      if (report.captions !== true || report.mouths.frames !== plan.frames)
+        throw new Error("Incomplete caption or jaw proof; inputs and failed record retained.");
+      renameSync(mux+".record.json",out+".record.json");
+      renameSync(mux,out); // publish the verified movie last
+      state.recordSha256 = sha256Of(out+".record.json");
+    }
     Object.assign(state, { pid: null, finished: base.made, finishedAt: mountainTime(statSync(out).mtime), output: shown(out), outputSha256: outSha256 });
     save();
     const missing = new Set(m.skipped.map((k) => `${k.kind} ${k.id}`)).size;

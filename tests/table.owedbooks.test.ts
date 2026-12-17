@@ -6,33 +6,53 @@
 // On every tick of a live night with things bought by presses (the game, the shop, the table and the three men as
 // the page makes them; the made-up player plays the cards):
 //   the player:  his pile on the felt (money.ts moneyOf) - the stacks his rows still owe (things.owed, owed.ts)
-//                + the stacks of a given-back price still to come out of the dealer's hand (data.owedBackDue)
+//                + the stacks of a collected price the game gave back that are not yet his again (owedback.ts,
+//                owedBackOf: out of the game, on their way to the dealer's hold or due there)
 //                = the game's count of his stacks, of that tick or of the tick before (the one step the table is
-//                behind the game, the same step tests/table.awardride allows, and no more);
+//                behind the game, the same step tests/table.awardride allows, and no more; against the count of
+//                the tick before, what is to come back is the tick before's too);
 //   each man:    his pile + the fines still owed to him = the game's count of his stacks, by the same rule;
 //   the rows:    one row a spend to the house, of the spend's own stacks, seen from the tick after its spend; it never
 //                grows and is counted down only on a tick the table says a take of that many stacks
 //                (things.owedTakes) or the tick after the game gave the price back; none is left at the end.
-// The cases: a night of four things bought; he leaves with a price spent and nothing handed over or taken (the game
-// gives it back); he leaves with the thing handed over and its price not taken (the hand still takes it); he leaves
-// with a price taken in part (the hand takes the rest).
-// What it does not show: a price ALREADY TAKEN that the game gives back (the stacks that come back out of the
-// dealer's hand): no live case here reaches it (the thing is handed over before the take); it is counted
-// (to come back) and tests/table.priceback cases 4 and 5 make it by hand. The look of anything.
-// Ticks are counted; no wall time is read. Env: SEEDS (1987,2,5), BOOKS (night,before,handed,part), BOOKS_SAY=1 prints every spend. MEASURED in Node. Headset: UNKNOWN.
+// THE PAYMENT-FIRST TIMELINE (the shop's order, joined on the whole-game branch; the lead's B9386, B9401, B9421,
+// Dec 16, 2026: "fixture exit-refund / owedbooks under the payment-first timeline. Keep all guards, separately test
+// cancellation"). The dealer's hand takes the whole price BEFORE the thing is handed over. MEASURED on 53c334b2ba,
+// seed 1987: spent 4264, 5 taken 4388, handed over 4835. So:
+//   EVERY TICK, every case: no thing is handed over while a stack of its row is still owed (`early`).
+//   The cases: a night of four things bought; he leaves with a price spent and nothing handed over or taken (the
+//   game gives it back, the row is struck); he leaves with the price TAKEN WHOLE and the thing not handed over
+//   (the game gives it back; the same stacks come back, said once: owedback.ts); he leaves with the thing handed
+//   over (nothing is given back, nothing comes back); he leaves with a price taken IN PART (the game gives the whole
+//   price back: the rest of the row is struck the tick after, the part taken comes back, said once).
+//   CANCELLATION, read apart in each leave case: the game's givenBack is exactly the price of the thing not handed
+//   over, said by player_left once; the stacks that come back are the very stacks his hand took for that row; after
+//   it no spend to the house and nothing handed over.
+// WHAT THIS REPLACES, SAID AND NOT DROPPED: the cases "the thing handed over and its price not taken: the hand still
+// takes the whole price after he left" and "taken in part: the hand takes the rest after he left" have NO LIVE
+// NIGHT under payment-first (MEASURED: the leave condition never came in 9,000 ticks on seeds 1987, 2, 5; a part
+// taken with the thing not handed over is given back whole, 50 dollars). The rule they held (a price still charged
+// is still taken after he left) is held where it can be made: tests/table.exit-refund ("keeps the reach until the
+// refund ... never cancels an unpaid fine", made) and tests/table.terminal (rows). Here `early` shows why no live
+// night reaches it.
+// What it does not show: the look of anything.
+// Ticks are counted; no wall time is read. Env: SEEDS (1987,2,5), BOOKS (night,before,paid,handed,part), BOOKS_SAY=1 prints every spend. MEASURED in Node. Headset: UNKNOWN.
 import { describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { stillInputs, type InputSource, type Thing, type World } from "../src/core/world";
 import { SHOP_ITEMS } from "../src/shop";
 import { moneyOf, worthOf } from "../src/scenes/table/money";
+import { stepsOnMove } from "../src/scenes/table/onmove";
+import { owedBackOf } from "../src/scenes/table/owedback";
+import { lampDown } from "../src/scenes/table/terminal";
 
 vi.setConfig({ testTimeout: 300_000 });
 
 const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
 type Seat = (typeof SEATS)[number];
 const MEN = ["Sal", "Vince", "Donnie"] as const;
-interface RowSeen { n: number; kind: string; to: string; what: string; spent: number; seen: number; first: number; left: number; steps: { tick: number; by: number; how: string }[] }
+interface RowSeen { n: number; kind: string; to: string; what: string; spent: number; seen: number; first: number; left: number; steps: { tick: number; by: number; how: string }[]; took: string[] }
 interface Books {
   ticks: number;
   /** Ticks the books do not close by the game's count of that tick, but do by the count of the tick before. */
@@ -44,7 +64,15 @@ interface Books {
   rows: RowSeen[];
   bad: string[];
   spends: string[];
-  left: { tick: number; givenBack: number; midHand: boolean } | null;
+  left: { tick: number; givenBack: number; midHand: boolean; times: number } | null;
+  /** Payment-first: a thing handed over while a stack of its row was still owed, or with no row seen. */
+  early: string[];
+  /** The table's saying of a collected price come back (things.owedBack): each tick it was said. */
+  backSaid: { tick: number; stacks: number; things: string[] }[];
+  /** Stack ticks on the way back (data.owedBack, on a way): with a giver's steps, alone, and alone with the lamp on. */
+  backWay: { withHand: number; alone: number; aloneLit: number; lit: number; from: number; to: number; room: boolean };
+  /** After the leave: spends to the house and things handed over. */
+  afterLeft: string[];
   handed: { tick: number; item: string }[];
   backMost: number;
   backCame: { tick: number; stacks: number }[];
@@ -57,13 +85,14 @@ const run = (o: { seed: number; buys: Record<number, string>; leaveOn?: (w: Worl
   const waiting: string[] = [];
   const source: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: waiting.splice(0) }) };
   night.setSource(source);
-  const b: Books = { ticks: 0, late: { You: 0, Sal: 0, Vince: 0, Donnie: 0 }, open: [], pileOff: 0, rows: [], bad: [], spends: [], left: null, handed: [], backMost: 0, backCame: [], end: { tick: 0, pile: 0, game: 0, owed: 0, back: 0, short: 0, over: false } };
+  const b: Books = { ticks: 0, late: { You: 0, Sal: 0, Vince: 0, Donnie: 0 }, open: [], pileOff: 0, rows: [], bad: [], spends: [], left: null, early: [], backSaid: [], backWay: { withHand: 0, alone: 0, aloneLit: 0, lit: 0, from: -1, to: -1, room: false }, afterLeft: [], handed: [], backMost: 0, backCame: [], end: { tick: 0, pile: 0, game: 0, owed: 0, back: 0, short: 0, over: false } };
   const rowOf = new Map<number, RowSeen>();
   let gameBefore: Record<Seat, number> | null = null;
   let backBefore = 0;
   let gaveBackOn = -9;
   let stopAt = Infinity;
-  const backDue = (): number => worthOf((w.things.list as Thing[]).filter((t) => t && t.kind === "stack" && t.data.owedBackDue === true));
+  // A collected price the game gave back, not yet the player's again (owedback.ts): out of the game still.
+  const backDue = (): number => worthOf(owedBackOf(w) as Thing[]);
   while (w.tick < o.most && w.tick < stopAt) {
     if (o.buys[w.tick]) waiting.push(`shop.buy:${o.buys[w.tick]!}`);
     if (!b.left && stopAt === Infinity && o.leaveOn?.(w, b)) waiting.push('move:{"do":"leave"}');
@@ -72,11 +101,34 @@ const run = (o: { seed: number; buys: Record<number, string>; leaveOn?: (w: Worl
     const tick = w.tick - 1;
     b.ticks++;
     for (const h of w.game.happenings as readonly { kind: string; to?: string; what?: string; stacks?: number; givenBack?: number; midHand?: boolean }[]) {
-      if (h.kind === "money_spent") b.spends.push(`${tick} ${String(h.what)} ${String(h.stacks)} to ${String(h.to)}`);
-      if (h.kind === "player_left") { b.left = { tick, givenBack: Number(h.givenBack ?? 0), midHand: h.midHand === true }; stopAt = tick + (o.after ?? 1500); }
+      if (h.kind === "money_spent") { b.spends.push(`${tick} ${String(h.what)} ${String(h.stacks)} to ${String(h.to)}`); if (b.left && h.to === "house") b.afterLeft.push(`${tick}: a spend to the house (${String(h.what)})`); }
+      if (h.kind === "player_left") { b.left = { tick, givenBack: b.left ? b.left.givenBack : Number(h.givenBack ?? 0), midHand: h.midHand === true, times: (b.left?.times ?? 0) + 1 }; if (stopAt === Infinity) stopAt = tick + (o.after ?? 1500); }
       if ((h.kind === "player_left" || h.kind === "night_ended") && Number(h.givenBack ?? 0) > 0) gaveBackOn = tick;
     }
-    while (b.handed.length < w.shop.bought.length) b.handed.push({ tick, item: String(w.shop.bought[b.handed.length]!.item) });
+    while (b.handed.length < w.shop.bought.length) {
+      const o = w.shop.bought[b.handed.length]!;
+      b.handed.push({ tick, item: String(o.item) });
+      if (b.left && tick > b.left.tick) b.afterLeft.push(`${tick}: ${String(o.item)} handed over`);
+      // PAYMENT-FIRST: the order `bought.<k>` is the k-th price of the night; its row owes nothing by now.
+      const k = Number(String(o.uid).slice("bought.".length));
+      const price = b.rows.filter((r) => r.kind === "purchase")[k - 1];
+      const owes = price ? ((w.things.owed ?? []).find((r) => r.n === price.n)?.stacks ?? 0) : -1;
+      if (!price || price.what !== String(o.item) || owes > 0) b.early.push(`${tick}: ${String(o.uid)} ${String(o.item)} handed over ${price ? `with ${owes} of ${price.first} stacks of row ${price.n} (${price.what}) still owed` : "with no row seen for it"}`);
+    }
+    if (w.things.owedBack && w.things.owedBack.tick === tick) b.backSaid.push({ tick, stacks: w.things.owedBack.stacks, things: [...w.things.owedBack.things] });
+    {
+      const lit = !!w.room?.lamp && !lampDown(w);
+      if (w.room?.lamp) b.backWay.room = true;
+      for (const t of w.things.list as Thing[]) {
+        if (typeof t.data.owedBack !== "number" || t.data.path !== true) continue;
+        if (b.backWay.from < 0) b.backWay.from = tick;
+        b.backWay.to = tick;
+        if (lit) b.backWay.lit++;
+        const on = stepsOnMove(w.things.list, t);
+        if (on && !on.alone) b.backWay.withHand++;
+        else { b.backWay.alone++; if (lit) b.backWay.aloneLit++; }
+      }
+    }
     // The game gave a price back on this tick or the tick before (the table reads the game's word the step after).
     const gaveBack = tick - gaveBackOn <= 1;
     const view = w.game.view as { seats: Record<Seat, { stacks: number }> } | null;
@@ -84,11 +136,12 @@ const run = (o: { seed: number; buys: Record<number, string>; leaveOn?: (w: Worl
     const game = Object.fromEntries(SEATS.map((s) => [s, view.seats[s].stacks])) as Record<Seat, number>;
     const rows = w.things.owed ?? [];
     const takes = (w.things.owedTakes ?? []).filter((t) => t.tick === tick);
+    for (const t of takes) rowOf.get(t.n)?.took.push(...t.things);
     // THE ROWS: seen, never growing, counted down only by a take said on that tick or by money given back.
     for (const r of rows) {
       let s = rowOf.get(r.n);
       if (!s) {
-        s = { n: r.n, kind: r.kind, to: r.to, what: r.what, spent: r.spent, seen: tick, first: r.stacks, left: r.stacks, steps: [] };
+        s = { n: r.n, kind: r.kind, to: r.to, what: r.what, spent: r.spent, seen: tick, first: r.stacks, left: r.stacks, steps: [], took: [] };
         rowOf.set(r.n, s);
         b.rows.push(s);
       }
@@ -114,6 +167,9 @@ const run = (o: { seed: number; buys: Record<number, string>; leaveOn?: (w: Worl
     const back = backDue();
     if (back > b.backMost) b.backMost = back;
     if (back < backBefore) b.backCame.push({ tick, stacks: backBefore - back });
+    // What was to come back as the tick before read it: the table is one step behind the game, and on the tick of
+    // the leave the game's word (the price given back) is read here at once while the row is struck the tick after.
+    const backWas = backBefore;
     backBefore = back;
     const owedYou = rows.reduce((sum, r) => sum + Math.max(0, r.stacks), 0);
     const pile = Object.fromEntries(SEATS.map((s) => [s, worthOf(moneyOf(w.things, s))])) as Record<Seat, number>;
@@ -121,7 +177,7 @@ const run = (o: { seed: number; buys: Record<number, string>; leaveOn?: (w: Worl
     for (const m of MEN) books[m] = pile[m] + rows.filter((r) => r.kind === "fine" && r.to === m).reduce((sum, r) => sum + Math.max(0, r.stacks), 0);
     for (const s of SEATS) {
       if (books[s] === game[s]) continue;
-      if (gameBefore && books[s] === gameBefore[s]) b.late[s]++;
+      if (gameBefore && (s === "You" ? pile.You - owedYou + backWas : books[s]) === gameBefore[s]) b.late[s]++;
       else b.open.push(`${s} ${tick}: pile ${pile[s]}, owed ${s === "You" ? owedYou : books[s] - pile[s]}, to come back ${s === "You" ? back : 0}, game ${game[s]}${gameBefore ? `, game before ${gameBefore[s]}` : ""}`);
     }
     if (pile.You !== game.You && !(gameBefore && pile.You === gameBefore.You)) b.pileOff++;
@@ -133,6 +189,8 @@ const run = (o: { seed: number; buys: Record<number, string>; leaveOn?: (w: Worl
 
 const say = (name: string, b: Books) => {
   console.log(`OWEDBOOKS ${name}: ticks ${b.ticks}; rows ${b.rows.length}, stacks deferred in all ${b.rows.reduce((s, r) => s + r.first, 0)}; ticks the pile alone is not the game's ${b.pileOff}; ticks the books close only by the game's count of the tick before You ${b.late.You}, Sal ${b.late.Sal}, Vince ${b.late.Vince}, Donnie ${b.late.Donnie}; ticks they do not close ${b.open.length}; rows wrong ${b.bad.length}; left ${b.left ? `on ${b.left.tick}${b.left.midHand ? " in a hand" : ""}, given back ${b.left.givenBack} dollars` : "no"}; stacks to come back at the most ${b.backMost}, came back ${b.backCame.map((c) => `${c.stacks} on ${c.tick}`).join(", ") || "-"}; handed over ${b.handed.map((h) => `${h.item} on ${h.tick}`).join(", ") || "-"}; end tick ${b.end.tick}: pile ${b.end.pile}, game ${b.end.game}, owed ${b.end.owed}, to come back ${b.end.back}, short ${b.end.short}, night over ${b.end.over}`);
+  console.log(`OWEDBOOKS ${name} PAYMENT FIRST: handed over with a stack of its row still owed ${b.early.length}; player_left said ${b.left?.times ?? 0} time(s); come back said ${b.backSaid.length ? b.backSaid.map((x) => `on ${x.tick}: ${x.stacks} (${x.things.join(", ")})`).join("; ") : "never"}; on the way back ${b.backWay.from < 0 ? "no tick" : `ticks ${b.backWay.from} to ${b.backWay.to}`}: stack ticks with a hand's steps ${b.backWay.withHand}, alone ${b.backWay.alone}, alone with the lamp on ${b.backWay.aloneLit} (a lamp read ${b.backWay.room ? "yes" : "NO"}); after the leave ${b.afterLeft.length ? b.afterLeft.join("; ") : "no spend to the house, nothing handed over"}`);
+  for (const line of b.early.slice(0, 6)) console.log(`OWEDBOOKS ${name} EARLY ${line}`);
   for (const r of b.rows) console.log(`OWEDBOOKS ${name} ROW ${r.n} ${r.kind} ${r.what} to ${r.to}: ${r.first} stacks, the game spent it on ${r.spent}, the table's row from ${r.seen}; ${r.steps.map((s) => `${s.by} ${s.how} on ${s.tick} (+${s.tick - r.spent})`).join(", ") || "never counted down"}; left ${r.left}`);
   for (const line of b.open.slice(0, 12)) console.log(`OWEDBOOKS ${name} OPEN ${line}`);
   for (const line of b.bad.slice(0, 12)) console.log(`OWEDBOOKS ${name} WRONG ${line}`);
@@ -145,11 +203,23 @@ const held = (b: Books) => {
   expect(b.rows.filter((r) => r.left !== 0).map((r) => `${r.n} ${r.what} ${r.left}`), "rows still owed at the end").toEqual([]);
   expect([b.end.owed, b.end.back, b.end.short], "owed, to come back and short at the end").toEqual([0, 0, 0]);
   expect(b.end.pile, "his pile at the end is the game's count").toBe(b.end.game);
+  // PAYMENT FIRST, every tick of every case; and a leave is said once, with nothing bought or handed over after it.
+  expect(b.early, "things handed over with a stack of their row still owed").toEqual([]);
+  expect(b.left ? b.left.times : 1, "player_left said once").toBe(1);
+  expect(b.afterLeft, "a spend to the house or a thing handed over after the leave").toEqual([]);
+  expect(b.backSaid.length, "a price come back is said once at the most").toBeLessThanOrEqual(1);
+};
+
+/** One night for one case and seed, run once: the cases that ask the books and the case that asks the hand share it. */
+const nights = new Map<string, Books>();
+const nightOf = (key: string, make: () => Books): Books => {
+  if (!nights.has(key)) nights.set(key, make());
+  return nights.get(key)!;
 };
 
 describe("the books of a price not yet taken: the pile less what is still owed is the game's count on every tick", () => {
   const BUYS = { 4000: "boombox", 4128: "boombox", 4700: "camera", 5300: "extinguisher" };
-  const which = (process.env.BOOKS ?? "night,before,handed,part").split(",");
+  const which = (process.env.BOOKS ?? "night,before,paid,handed,part").split(",");
   const stacksOf = (item: string) => SHOP_ITEMS.find((x) => x.id === item)!.price / config.game.stackValue;
   const houseSpends = (b: Books) => b.spends.filter((x) => x.endsWith(" to house")).map((x) => x.split(" ").slice(1, 3).join(" "));
   for (const seed of (process.env.SEEDS ?? "1987,2,5").split(",").map(Number)) {
@@ -163,6 +233,10 @@ describe("the books of a price not yet taken: the pile less what is still owed i
       expect(houseSpends(b)).toEqual(Object.values(BUYS).map((item) => `${item} ${stacksOf(item)}`).slice(0, houseSpends(b).length));
       expect(b.rows.flatMap((r) => r.steps.map((x) => x.how)).filter((how) => how !== "take"), "counted down by anything but a take").toEqual([]);
       expect(b.left).toBeNull();
+      expect(b.backSaid, "nothing comes back on a night he stays").toEqual([]);
+      // Payment first, read by the ticks themselves: each thing handed over after the last take of its row.
+      const prices = b.rows.filter((r) => r.kind === "purchase");
+      expect(b.handed.map((h, k) => h.tick > prices[k]!.steps[prices[k]!.steps.length - 1]!.tick), "each thing handed over after its price's last take").toEqual(b.handed.map(() => true));
     });
     it.runIf(which.includes("before"))(`he leaves with a price spent, nothing handed over, nothing taken, seed ${seed}: the game gives it back, the row is struck the tick after, no hand takes it`, () => {
       const b = run({ seed, buys: BUYS, most: 9000, leaveOn: (_w, k) => k.rows.length === 1 && k.rows[0]!.left === k.rows[0]!.first && k.handed.length === 0 && k.ticks > k.rows[0]!.seen + 100 });
@@ -170,25 +244,46 @@ describe("the books of a price not yet taken: the pile less what is still owed i
       held(b);
       expect(b.left?.givenBack, "given back by the game").toBe(SHOP_ITEMS.find((x) => x.id === "boombox")!.price);
       expect(b.rows.map((r) => r.steps.map((x) => `${x.by} ${x.how} +${x.tick - b.left!.tick}`).join(","))).toEqual([`${stacksOf("boombox")} given back +1`]);
-      expect([b.handed.length, b.backMost, b.end.over]).toEqual([0, 0, true]);
+      expect([b.handed.length, b.backMost, b.backSaid.length, b.end.over]).toEqual([0, 0, 0, true]);
     });
-    it.runIf(which.includes("handed"))(`he leaves with the thing handed over and its price not taken, seed ${seed}: nothing is given back, the dealer's hand still takes the whole price after he left`, () => {
-      const b = run({ seed, buys: BUYS, most: 9000, leaveOn: (_w, k) => k.rows.length === 1 && k.rows[0]!.left === k.rows[0]!.first && k.handed.length === 1 && k.ticks > k.handed[0]!.tick + 40 });
+    const priceOf = (item: string) => SHOP_ITEMS.find((x) => x.id === item)!.price;
+    const sorted = (ids: readonly string[]) => [...ids].sort();
+    // PAID: the price taken whole, the thing not handed over, he leaves: CANCELLATION AFTER PAYMENT.
+    const paid = () => nightOf(`paid ${seed}`, () => run({ seed, buys: { 4000: "boombox" }, most: 9000, leaveOn: (_w, k) => k.rows.length === 1 && k.rows[0]!.left === 0 && k.handed.length === 0 && k.ticks > k.rows[0]!.steps[k.rows[0]!.steps.length - 1]!.tick + 60 }));
+    it.runIf(which.includes("paid"))(`he leaves with the price taken whole and the thing not handed over, seed ${seed}: the game gives it back once, the very stacks his hand took come back, said once, and nothing is handed over`, () => {
+      const b = paid();
+      say("paid", b);
+      held(b);
+      expect(b.left?.givenBack, "given back by the game: the price").toBe(priceOf("boombox"));
+      expect(b.rows.map((r) => r.steps.map((x) => `${x.by} ${x.how} ${x.tick > b.left!.tick ? "after" : "before"}`).join(","))).toEqual([`${stacksOf("boombox")} take before`]);
+      expect(b.backSaid.map((x) => [x.stacks, sorted(x.things)]), "come back: the row's own stacks, once").toEqual([[stacksOf("boombox"), sorted(b.rows[0]!.took)]]);
+      expect(b.backSaid[0]!.tick, "come back on or after the leave's tick").toBeGreaterThanOrEqual(b.left!.tick);
+      expect([b.handed.length, b.end.over]).toEqual([0, true]);
+    });
+    // HANDED: the price taken whole, the thing handed over, he leaves: nothing to cancel.
+    it.runIf(which.includes("handed"))(`he leaves with the thing handed over (its price taken before it), seed ${seed}: nothing is given back, nothing comes back, the price stays the house's`, () => {
+      const b = run({ seed, buys: { 4000: "boombox" }, most: 9000, leaveOn: (_w, k) => k.rows.length === 1 && k.handed.length === 1 && k.ticks > k.handed[0]!.tick + 40 });
       say("handed", b);
       held(b);
       expect(b.left?.givenBack).toBe(0);
-      expect(b.rows.map((r) => r.steps.map((x) => `${x.by} ${x.how} ${x.tick > b.left!.tick ? "after" : "before"}`).join(","))).toEqual([`${stacksOf("boombox")} take after`]);
-      expect([b.handed.length, b.end.over]).toEqual([1, true]);
+      expect(b.rows.map((r) => r.steps.map((x) => `${x.by} ${x.how} ${x.tick > b.left!.tick ? "after" : "before"}`).join(","))).toEqual([`${stacksOf("boombox")} take before`]);
+      expect(b.rows[0]!.steps[0]!.tick, "the price was taken before the thing was handed over").toBeLessThan(b.handed[0]!.tick);
+      expect([b.handed.length, b.backSaid.length, b.backMost, b.end.over]).toEqual([1, 0, 0, true]);
     });
-    it.runIf(which.includes("part"))(`he leaves with a price taken in part, seed ${seed}: nothing is given back, the hand takes the rest after he left`, () => {
-      const b = run({ seed, buys: BUYS, most: 9000, leaveOn: (_w, k) => k.rows.some((r) => r.left > 0 && r.left < r.first && k.ticks > r.steps[0]!.tick + 60) });
+    // PART: a price taken in part, the thing not handed over, he leaves: CANCELLATION IN THE MIDDLE OF THE PAYMENT.
+    const part = () => nightOf(`part ${seed}`, () => run({ seed, buys: BUYS, most: 9000, leaveOn: (_w, k) => k.rows.some((r) => r.left > 0 && r.left < r.first && k.ticks > r.steps[0]!.tick + 60) }));
+    it.runIf(which.includes("part"))(`he leaves with a price taken in part, seed ${seed}: the game gives the whole price back once, the rest of the row is struck the tick after, the part taken comes back, said once`, () => {
+      const b = part();
       say("part", b);
       held(b);
-      expect(b.left?.givenBack).toBe(0);
-      const part = b.rows.find((r) => r.steps.length > 1)!;
-      expect(part.steps.map((x) => `${x.how} ${x.tick > b.left!.tick ? "after" : "before"}`)).toEqual(["take before", "take after"]);
-      expect(part.steps.reduce((sum, x) => sum + x.by, 0)).toBe(part.first);
-      expect(b.end.over).toBe(true);
+      const row = b.rows.find((r) => r.steps.length > 1)!;
+      expect(b.left?.givenBack, "given back by the game: the whole price of the thing not handed over").toBe(priceOf(row.what));
+      expect(row.steps.map((x) => `${x.how} ${x.tick > b.left!.tick ? `+${x.tick - b.left!.tick}` : "before"}`)).toEqual(["take before", "given back +1"]);
+      expect(row.steps.reduce((sum, x) => sum + x.by, 0)).toBe(row.first);
+      expect(b.backSaid.map((x) => [x.stacks, sorted(x.things)]), "come back: the part his hand took of that row, once").toEqual([[row.steps[0]!.by, sorted(row.took)]]);
+      // The thing before it, handed over and paid, is not touched: its row was taken whole before the leave.
+      expect(b.rows.filter((r) => r !== row).map((r) => r.steps.map((x) => `${x.by} ${x.how} ${x.tick > b.left!.tick ? "after" : "before"}`).join(","))).toEqual([`${stacksOf("boombox")} take before`]);
+      expect([b.handed.length, b.end.over]).toEqual([1, true]);
     });
   }
 });
