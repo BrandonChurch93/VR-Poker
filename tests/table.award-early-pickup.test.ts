@@ -106,8 +106,10 @@ type Opt = {
   /** a hand that is not the mouse's: a scripted way given as a headset's tracked hands or as controllers, fingers only (the hands unit decides what is taken) */
   source?: "tracked" | "controller";
   script?: (T: number, w: World, path: ScriptedHands) => void;
+  /** metres each controller is carried higher than the scripted way has it (the script sets them as the night goes): the way's place and turn, trigger and squeeze are the way's own */
+  raise?: { left: number; right: number };
 };
-const controller = ({ wrist, pinch, curl }: HandInput) => ({ grip: { p: sub(wrist.p, rot(wrist.q, GRIP_TO_WRIST)), q: wrist.q }, trigger: pinch, squeeze: curl[3] });
+const controller = ({ wrist, pinch, curl }: HandInput, up = 0) => { const p = sub(wrist.p, rot(wrist.q, GRIP_TO_WRIST)); return { grip: { p: [p[0], p[1] + up, p[2]] as typeof p, q: wrist.q }, trigger: pinch, squeeze: curl[3] }; };
 /** The mouse, by the night's own ticks: moved to the screen place of `at`, pressed, let up. */
 type Aim = { at: V3; moveAt: number; downAt: number; upAt: number } | null;
 const PUSHES = new Set(["pot", "ante", "bet", "call", "raise"]);
@@ -120,7 +122,7 @@ const play = async (aim: Aim, opt: Opt = {}): Promise<Rec> => {
   const path = opt.source ? scriptedHands(config, tablePort, createRandom(5), [], { fingersOnly: true }) : null;
   const inner = !path ? mouse
     : opt.source === "tracked" ? trackedHands((tick, wd) => { const i = path.at(tick, wd); return { head: i.head, left: i.hands.left.joints, right: i.hands.right.joints }; }, stillInputs(0, config))
-    : controllerHands((tick, wd) => { const i = path.at(tick, wd); return { head: i.head, left: controller(i.hands.left), right: controller(i.hands.right) }; }, stillInputs(0, config));
+    : controllerHands((tick, wd) => { const i = path.at(tick, wd); return { head: i.head, left: controller(i.hands.left, opt.raise?.left), right: controller(i.hands.right, opt.raise?.right) }; }, stillInputs(0, config));
   const engine = createEngine({ seed: opt.seed ?? 7, mode: "live", config, systems: set.systems,
     source: { name: inner.name, at(tick: number, world: World) {
       const input = inner.at(tick, world);
@@ -1379,30 +1381,46 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
    * Fingers name no place: the hand's askings of the port are counted and printed, none is asked for. The stack
    * is not to come to rest inside a lying stack, and the second pinch is not to take a stack out from under one.
    */
-  for (const [name, off] of [["YC0", 0], ["YC36", 36]] as [string, number][]) it(`${name}. PAIRED CONTROL, A CONTROLLER (B10298): his left hand takes the top stack of his pile, puts it down ${off} mm toward him from where it lay, then closes at the stack that was under it: nothing at rest inside a lying stack, no stack taken from under another`, async () => {
+  // (B10380, "intended selection on controller without forced ID": YC as before, the scripted way's pinch at the level of the stack named to the way, which is INSIDE the pile; YD, the same way with the controller carried higher by the thickness of what lies on that stack, so the pinch closes on the pile's top as the way closes on a top stack. No id is given to the hands unit in either.)
+  // (B10419, "first contact, next pickup after removal, and paid stack count": YE, the way is given the stack UNDER the top from the first, so the first pinch is sunk into the pile; the stack it takes is put 130 mm toward him; the second pinch closes at the same stack, now with nothing on it.)
+  for (const [name, off, down, sunk] of [["YC0", 0, false, false], ["YC36", 36, false, false], ["YD0", 0, true, false], ["YD36", 36, true, false], ["YE130", 130, false, true]] as [string, number, boolean, boolean][]) it(`${name}. PAIRED CONTROL, A CONTROLLER (${sunk ? "B10419" : down ? "B10380" : "B10298"}): his left hand ${sunk ? "closes in his pile at the stack under the top one and takes the top one" : "takes the top stack of his pile"}, puts it down ${off} mm toward him from where it lay, then closes ${down ? "over the stack that was under it, at the top of what lies on it" : "at the stack that was under it"}: the top over the pinch is taken each time, nothing at rest inside a lying stack, no stack taken from under another`, async () => {
     const one = await first();
     const P = one.pushed;
     const award = awardOf(one);
     const { row } = targetOf(one, award);
     const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
     const hand = "left" as const;
-    const st = { phase: 0, id: "", under: "", from: [0, 0, 0] as V3, put: [0, 0] as [number, number], origin: null as V3 | null, byOrigin: null as [number, number] | null, took: -1, up: -1, rest: null as V3 | null, restAt: -1, restIn: [] as string[], at: 0, second: "", secondAt: -1, over: [] as string[], was: "", turned: "", pairs: [] as string[], pinch: "", under2: "", meant: "" };
+    const st = { phase: 0, id: "", under: "", from: [0, 0, 0] as V3, put: [0, 0] as [number, number], origin: null as V3 | null, byOrigin: null as [number, number] | null, took: -1, up: -1, rest: null as V3 | null, restAt: -1, restIn: [] as string[], at: 0, second: "", secondAt: -1, over: [] as string[], was: "", turned: "", pairs: [] as string[], pinch: "", under2: "", meant: "", top0: "", first: "", nears: [] as { T: number; text: string; first: string; meant: string }[] };
+    const raise = { left: 0, right: 0 };
     const tr = askTrace();
+    // (what the port's reach offers the closing hand at the second pinch, as the hands unit asks it: the point it asks with, the wrist's height, the first stacks offered, each with its reach in its own frame as the hands unit measures it and whether it is at rest)
+    const realNear = tablePort.near.bind(tablePort);
+    const nearSpy = vi.spyOn(tablePort, "near").mockImplementation((w, point, reach, side) => {
+      const out = realNear(w, point, reach, side);
+      if ((st.phase === 5 || st.phase === 1) && side === hand && reach === 0.2) {
+        const W = w as World;
+        const flatReach = (s: { p: readonly number[]; q: readonly number[]; radius: number; halfHeight: number }) => { const o = rot([-s.q[0]!, -s.q[1]!, -s.q[2]!, s.q[3]!] as never, sub(point as never, s.p as never)) as V3; return Math.max(Math.hypot(o[0], o[2]) - s.radius, Math.abs(o[1]) - s.halfHeight) * 1000; };
+        // (the stack meant, by the point the hands unit asks with alone, no name: the highest lying stack of his under the wrist whose own outline, as it is turned, holds the point; B10419, the point in the pile or over it)
+        const meant = (W.things.list as Thing[]).filter((g) => g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && g.p[1] + halfOf(g) < W.hands[side].wrist.p[1] && footprintHolds(g, point[0]!, point[2]!)).sort((a, b) => b.p[1] - a.p[1])[0]?.id ?? "";
+        st.nears.push({ T: W.tick, first: out[0]?.id ?? "", meant, text: (st.phase === 1 ? "FIRST PINCH, " : "SECOND PINCH, ") + `tick ${W.tick}: asked at ${mm(point as V3)}, wrist ${(W.hands[side].wrist.p[1] * 1000).toFixed(1)} up; offered ${out.filter((s) => s.kind === "stack").slice(0, 3).map((s) => `${short(s.id)} (top ${((s.p[1] + s.halfHeight) * 1000).toFixed(1)}, reach ${flatReach(s).toFixed(1)} mm, ${thingOf(W, s.id)?.asleep ? "at rest" : "moving"}, its outline under the point ${footprintHolds(thingOf(W, s.id)!, point[0]!, point[2]!)})`).join(", ")}; meant by the point ${meant ? short(meant) : "none"}; the top of his pile at the first (${short(st.top0)}) then: ${(() => { const g = thingOf(W, st.top0); return g ? `${g.where}, ${g.asleep ? "at rest" : "moving"}, held by ${g.heldBy ?? "none"}, at ${mm(at3(g.p))}, speed ${(Math.hypot(g.v[0], g.v[1], g.v[2]) * 1000).toFixed(1)} mm/s, its outline under the point ${footprintHolds(g, point[0]!, point[2]!)}` : "gone"; })()}` });
+      }
+      return out;
+    });
     let rec: Rec;
     try {
-      rec = await once(name, () => play(null, { on: 700, pile: row.lies, source: "controller", script: (T, w, path) => {
+      rec = await once(name, () => play(null, { on: 700, pile: row.lies, source: "controller", raise, script: (T, w, path) => {
         const holds = w.hands[hand].holds ?? "";
         if (st.phase === 0 && T === all + 3) {
           const pile = (w.things.list as Thing[]).filter((g) => g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && (g.data as Record<string, unknown>).path !== true && flat(at3(g.p), row.lies) < 0.02).sort((a, b) => b.p[1] - a.p[1]);
           const top = pile[0]!;
-          st.id = top.id; st.under = pile[1]?.id ?? ""; st.from = at3(top.p);
+          st.id = top.id; st.top0 = top.id; st.under = pile[1]?.id ?? ""; st.from = at3(top.p);
           st.was = `turned ${deg(top.q)} deg, inside as it lay: ${insideAt(w, top, top.p[0], top.p[2], top.p[1] - halfOf(top)).join(", ") || "none"}`; st.pairs = levelPairs(w, row.lies);
           const far = Math.hypot(top.p[0], top.p[2]);
           st.put = [top.p[0] * (1 + off / 1000 / far), top.p[2] * (1 + off / 1000 / far)];
-          path.add([{ do: "take", hand, thing: top.id }, { do: "put", hand, at: st.put }, { do: "rest", hand }]);
+          path.add([{ do: "take", hand, thing: sunk && pile[1] ? pile[1].id : top.id }, { do: "put", hand, at: st.put }, { do: "rest", hand }]);
           st.phase = 1;
         } else if (st.phase === 1) {
-          if (holds) { st.took = T; st.phase = 2; if (holds !== st.id) st.id = holds; }
+          if (holds) { st.took = T; st.phase = 2; st.first = holds; if (holds !== st.id) st.id = holds; }
         } else if (st.phase === 2) {
           const x = thingOf(w, st.id)!;
           if (holds) { st.origin = at3(x.p); st.byOrigin = freePlaceNear(w.things, st.id, [x.p[0], x.p[2]]); }
@@ -1418,19 +1436,22 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
           if (u) {
             // (what lies on the stack the second pinch closes at, kept to the tick before the hold)
             st.over = lyingOn(w, u);
+            // (YD: carried higher by what lies on it, by the world as it is: the highest top of the lying stacks of his whose underside is on its top and whose outline meets its own, less its own top)
+            if (down) raise[hand] = Math.max(0, ...(w.things.list as Thing[]).filter((g) => g && g.id !== u.id && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && Math.abs(g.p[1] - halfOf(g) - (u.p[1] + halfOf(u))) <= 0.0005 && stacksMeet(g.p[0], g.p[2], yawOf(g.q), u.p[0], u.p[2], yawOf(u.q))).map((g) => g.p[1] + halfOf(g) - (u.p[1] + halfOf(u))));
             path.add([{ do: "take", hand, thing: u.id }, { do: "rest", hand }]);
             st.phase = 5;
           } else st.phase = 9;
         } else if (st.phase === 5) {
           const u = thingOf(w, st.under);
-          if (holds) { st.second = holds; st.secondAt = T; st.phase = 9; }
+          if (holds) { st.second = holds; st.secondAt = T; st.phase = 9; raise[hand] = 0; }
           else if (u && u.where === "table" && u.heldBy === null) { st.over = lyingOn(w, u); const h = w.hands[hand]; const grip = add(at3(h.wrist.p), rot(h.wrist.q, HAND.gripOffset as never));
             // (the stack meant, by the grip point alone, no name: the highest lying stack of his whose own outline, as it is turned, is under the grip point)
             const below = (w.things.list as Thing[]).filter((g) => g && g.kind === "stack" && g.owner === "You" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && g.p[1] + halfOf(g) <= grip[1] + 0.0005 && footprintHolds(g, grip[0], grip[2])).sort((a, b) => b.p[1] - a.p[1]);
             st.meant = below[0]?.id ?? ""; st.under2 = below.slice(0, 3).map((g) => `${short(g.id)} (top ${((g.p[1] + halfOf(g)) * 1000).toFixed(1)}, ${g.asleep ? "at rest" : "moving"})`).join(", "); st.pinch = `the hand's grip point ${mm(grip as V3)}, ${(Math.hypot(grip[0] - u.p[0], grip[2] - u.p[2]) * 1000).toFixed(1)} mm from its middle across the felt, ${((grip[1] - u.p[1] - halfOf(u)) * 1000).toFixed(1)} mm over its top; the stack at ${mm(at3(u.p))}`; }
         }
       } }));
-    } finally { tr.end(); }
+    } finally { tr.end(); nearSpy.mockRestore(); }
+    console.log(`EARLYPICK ${name} NEAR: the controller carried ${(raise[hand] * 1000).toFixed(1)} mm higher than the way at the end; ${rec.counts.join(" | ")}; the first pinch took ${st.first ? short(st.first) : "nothing"} (the top of his pile then: ${short(st.top0)}); the port's reach as the hands unit asked it in the two pinches, ${st.nears.length} askings, the last four:\n  ${st.nears.slice(-4).map((n) => n.text).join("\n  ")}`);
     const d = (q: readonly number[] | null): string => (q && st.rest ? (Math.hypot(q[0]! - st.rest[0], q[1]! - st.rest[2]) * 1000).toFixed(1) + " mm" : "none");
     console.log(`EARLYPICK ${name} PAIRED: controllers, his ${hand} takes ${short(st.id)} from ${mm(st.from)} +${st.took - P} (before: ${st.was}; under it ${short(st.under)}), is to put it at ${p2(st.put)}; let go +${st.up - P} with the stack at ${st.origin ? mm(st.origin) : "?"}; the hand's askings of the table's free place: ${tr.asks.length}${tr.asks.length ? " (" + tr.asks.slice(-3).map((a) => `+${a.T - P} ${short(a.id)} at ${p2(a.at)}: ${p2(a.gave)}, inside there: ${a.meets.join(", ") || "none"}`).join("; ") + ")" : ""}; the table's own call asked at the stack's own place on the let-go ${p2(st.byOrigin)}; AT REST ${st.rest ? mm(st.rest) : "not"} +${st.restAt - P} turned ${st.turned} deg, inside: ${st.restIn.length ? st.restIn.join(", ") : "none"}; the rest from the table's call ${d(st.byOrigin)}, from the place put ${d(st.put)}`);
     console.log(`EARLYPICK ${name} PAIRED BEFORE ANY HAND: lying stacks of the heap level with one another whose outlines meet: ${st.pairs.length}${st.pairs.length ? " (" + st.pairs.slice(0, 8).join(", ") + ")" : ""}`);
@@ -1439,14 +1460,19 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     expect(rec.pushed, "the same night").toBe(P);
     expect(st.rest !== null, "the stack he put down lies at rest").toBe(true);
     expect(tr.asks.filter((a) => !same2(a.gave, a.stock)).length, "THE PORT'S ANSWER IS NOT THE TABLE'S OWN CALL'S").toBe(0);
-    expect(st.restIn, "AT REST INSIDE A LYING STACK").toEqual([]);
-    expect([...rec.heldIn.keys()], "HELD INSIDE A LYING STACK").toEqual([]);
+    // THE SELECTION (B10380: "intended selection on controller without forced ID"; B10419: "first contact, next pickup after removal, and paid stack count"). The way only steers the hand; the hands unit asks the port's reach and is given no id.
+    expect(st.first, "FIRST CONTACT: the first pinch takes the top stack of his pile").toBe(st.top0);
     expect(st.second !== "" && st.second === st.under && st.over.length > 0, "A STACK TAKEN OUT FROM UNDER ONE THAT LAY ON IT").toBe(false);
-    // (B10380: "intended selection on controller without forced ID": the way only steers the hand over the pile; what is taken is the top stack under the grip point)
-    expect(st.second, "the second pinch takes the highest lying stack of his under the grip point").toBe(st.meant);
-    expect(rec.inside.size, "no lying stacks inside one another").toBe(0);
+    const asked2 = st.nears.filter((n) => n.text.startsWith("SECOND"));
+    expect(asked2.length, "the hands unit asked the port's reach in the second pinch (no id is given it)").toBeGreaterThan(0);
+    expect(st.second, "the second pinch takes the stack meant by the point the hands unit asked with").toBe(asked2[asked2.length - 1]!.meant);
+    if (sunk) expect([st.second, st.over], "NEXT PICKUP AFTER REMOVAL: the stack that was under the top one, with nothing lying on it").toEqual([st.under, []]);
     const end = rec.counts[rec.counts.length - 1]!;
     expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
+    // THE PUT-BACK (1a; all three as before, after the selection so that each is read)
+    expect(st.restIn, "AT REST INSIDE A LYING STACK").toEqual([]);
+    expect([...rec.heldIn.keys()], "HELD INSIDE A LYING STACK").toEqual([]);
+    expect(rec.inside.size, "no lying stacks inside one another").toBe(0);
   });
 
   /**
@@ -1505,7 +1531,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
    * including rotated edges, side/below controls and off-pile controls"). The night's own two top stacks again.
    * What is wanted first is said by the table's own shapes on each row, by no number of this test: the upper,
    * where it rests on the lower (underside on its top, outlines meeting as turned), is at rest and the player's
-   * or no man's, the pinch is not under the lower's top, the wrist is over the upper's top, and the pinch's
+   * or no man's, the pinch is not under the lower's underside (the pile's, B10419), the wrist is over the upper's top, and the pinch's
    * place is inside the upper's own outline (footprintHolds); in every other row the reach's ordinary order, the
    * stack whose middle is nearer the pinch (the fallback kept, B10298). Each CONTROL must want the lower.
    */
@@ -1529,7 +1555,10 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     list.push({ name: "the upper 20 mm off, the pinch over the lower's middle 0.2 mm over its top (the controls' own place, no control)", off: [20, 0], at: overLow });
     // from the side and from below
     list.push({ name: "CONTROL from the side: the pinch level with the lower's middle, 5 mm past its short edge", control: true, off: [20, 0], at: (low) => { const p = along(low, shortSide, 36.5); return [p[0], low.p[1], p[2]]; } });
-    list.push({ name: "CONTROL from below the lower's top: the pinch over its middle, 1 mm under its top", control: true, off: [20, 0], at: (low) => [low.p[0], low.p[1] + halfOf(low) - 0.001, low.p[2]] });
+    // (B10419: a pinch sunk into the pile from above takes the top over it; under the whole pile it does not)
+    list.push({ name: "the pinch sunk into the pile: over the lower's middle, 1 mm under its top", off: [20, 0], at: (low) => [low.p[0], low.p[1] + halfOf(low) - 0.001, low.p[2]] });
+    list.push({ name: "the pinch sunk into the pile: over the lower's middle, 0.1 mm over its underside", off: [20, 0], at: (low) => [low.p[0], low.p[1] - halfOf(low) + 0.0001, low.p[2]] });
+    list.push({ name: "CONTROL under the whole pile: the pinch over the lower's middle, 0.1 mm under its underside", control: true, off: [20, 0], at: (low) => [low.p[0], low.p[1] - halfOf(low) - 0.0001, low.p[2]] });
     list.push({ name: "CONTROL the wrist 1 mm under the upper's top", control: true, off: [20, 0], wrist: -0.001, at: overLow });
     // off the pile
     list.push({ name: "CONTROL off the upper: it lies 60 mm off along the long side, the pinch over the lower's far end 50 mm the other way", control: true, off: [60, 0], at: (low) => { const p = along(low, long, -50); return [p[0], low.p[1] + halfOf(low) + 0.0002, p[2]]; } });
@@ -1551,7 +1580,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
       const rests = Math.abs(top.p[1] - halfOf(top) - (low.p[1] + halfOf(low))) <= 0.000001 && stacksMeet(top.p[0], top.p[2], yawOf(top.q), low.p[0], low.p[2], yawOf(low.q));
       const inLow = footprintHolds(low, point[0], point[2]), inTop = footprintHolds(top, point[0], point[2]);
       const free = top.asleep === true && (top.owner === "You" || top.owner === null);
-      const onUpper = rests && free && inTop && point[1] >= low.p[1] + halfOf(low) && world.hands.left.wrist.p[1] > top.p[1] + halfOf(top);
+      const onUpper = rests && free && inTop && point[1] >= low.p[1] - halfOf(low) && world.hands.left.wrist.p[1] > top.p[1] + halfOf(top);
       const nearer = Math.hypot(point[0] - top.p[0], point[1] - top.p[1], point[2] - top.p[2]) < Math.hypot(point[0] - low.p[0], point[1] - low.p[1], point[2] - low.p[2]) ? top.id : low.id;
       const want = onUpper ? top.id : nearer;
       const got = tablePort.near(world, point, 0.2, "left").map((s) => s.id)[0] ?? "";
