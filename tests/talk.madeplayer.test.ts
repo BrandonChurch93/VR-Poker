@@ -4,21 +4,31 @@
 // untrue before its first entry is not played; it goes back among the stories that may be chosen that night.
 // On the paper nights of seeds 1 to 300 that path is never taken: a story set off at the player's turn begins 14
 // or 18 ticks later, before anyone can move. A live player can move on any tick, so this row makes one:
-// on three seeds the player's own move is laid on each tick of that wait in turn (0 to 18 ticks after the story
+// on five seeds the player's own move is laid on each tick of that wait in turn (0 to 18 ticks after the story
 // is set off), and the men after him take the shortest waits the game has (src/talk/madeplay.ts).
-// THE THREE SEEDS are 17, 67 and 124: of seeds 1 to 300 they are the three on which, with the move made inside
-// the wait, Donnie's next move is a bluff while the story has still not begun. They are the nearest a made play
-// comes to the path, and on them it is NOT REACHED: the story has gone stale and been dropped (rule 1, 4 seconds)
-// before Donnie's move comes round. So this row binds what it can see and names the rest:
+// THE SEEDS are 17, 31, 67, 208 and 257 (the lead's B10938, Dec 17, 2026): of seeds 1 to 300 they are the five on
+// which the seed's own night holds such a story and, with the move made inside the wait, Donnie's next move
+// leaves him bluffing. Every one of them must reach that: the story found, its wait inside the sweep, a bluff
+// seen. They are the nearest a made play comes to the path, and on them it is NOT REACHED: the story has begun
+// or gone stale (rule 1, 4 seconds) before Donnie's move comes round. So this row binds what it can see and names
+// the rest:
 //   bound: the made move lands on its tick; no story begins while Donnie is bluffing; a story that is still
 //          waiting unbegun when Donnie's move leaves him bluffing is dropped as "not played" and is not begun.
 //   named, not bound: the last of these is true of no run here (the path is not reached), so it holds emptily.
 // The table is printed per tick of the wait.
+// SEED 124 stood here with 17 and 67 until Dec 17, 2026. Which story the table tells on a night is the seed's
+// choice, and it moves when an earlier line of the night comes or goes (the ante reminder is no longer said to a
+// player who has paid): seed 124's night now tells other stories of the table's and neither D2.m01 nor D2.m02. It
+// has its own row at the foot, apart from the five: if its night holds no such story the row says why and asks
+// that neither of the two is told at all and the night still tells stories; if it holds one again it is held to everything the five are held to.
+// It is never counted among the five, and it cannot pass in their place.
 import { describe, expect, it } from "vitest";
 import { MOMENT } from "../src/talk/data";
 import { madeNight } from "../src/talk/madeplay";
 
-const SEEDS = [17, 67, 124];
+const SEEDS = [17, 31, 67, 208, 257];
+/** Stood here once; its night no longer tells either story. Asked apart, at the foot. */
+const ONCE_STOOD = [124];
 const STORIES = ["D2.m01", "D2.m02"];
 const WAIT_TICKS = 18;
 /** How far past the set-off a made night is read: the rest of the hand and more. */
@@ -37,8 +47,7 @@ interface Run {
 }
 
 /** The first story of Donnie's on the seed's own night that was set off at the player's turn and had to wait. */
-const storyOf = (seed: number) => {
-  const base = madeNight(seed);
+const storyOf = (seed: number, base = madeNight(seed)) => {
   for (const line of base.said) {
     if (line.what !== "line" || !STORIES.includes(line.moment ?? "")) continue;
     if (line.lineId !== MOMENT.get(line.moment as string)?.entries[0]?.id || line.tick === line.setOffTick) continue;
@@ -88,6 +97,8 @@ describe("a made player moves on each tick of a story's wait (kit/02-SUBJECT.md,
       const runs: Run[] = [];
       for (let k = 0; k <= WAIT_TICKS; k++) runs.push(runOf(seed, story, k));
       for (const r of runs) all.push({ seed, run: r });
+      // The seed reaches what it is here for: on some tick of the wait Donnie's next move leaves him bluffing.
+      expect(runs.filter((r) => r.donnieBluffsAfterMove).length, `seed ${seed}: made nights on which Donnie's next move leaves him bluffing`).toBeGreaterThan(0);
       // The made move lands on the tick named, every time.
       expect(runs.map((r) => r.playerMove)).toEqual(runs.map((r) => r.k));
       // The story is accounted for on every run: begun, or dropped with a note that says why.
@@ -108,7 +119,7 @@ describe("a made player moves on each tick of a story's wait (kit/02-SUBJECT.md,
       );
     }, 600_000);
   }
-  it("the three seeds together, per tick of the wait", () => {
+  it("the five seeds together, per tick of the wait", () => {
     expect(all.length).toBe(SEEDS.length * (WAIT_TICKS + 1));
     const rows: string[] = [];
     for (let k = 0; k <= WAIT_TICKS; k++) {
@@ -126,4 +137,42 @@ describe("a made player moves on each tick of a story's wait (kit/02-SUBJECT.md,
     expect(bluffs).toBeGreaterThan(0);
     expect(all.filter((x) => x.run.begunUntrue).length).toBe(0);
   });
+});
+
+describe("a seed that stood here once, asked apart and never counted among the five (the lead's B10938)", () => {
+  for (const seed of ONCE_STOOD) {
+    it(`seed ${seed}: its night holds no such story and still tells stories; or it holds one again and is held to all of it`, () => {
+      const base = madeNight(seed);
+      const story = storyOf(seed, base);
+      const told = (moment: string) => base.said.some((x) => x.what === "line" && x.moment === moment);
+      if (!story) {
+        // No such story, so there is no wait to sweep. Neither of the two is told on the night at all: one told
+        // some other way (not at the player's turn, or with no wait) is not this branch, and the row goes red.
+        expect(STORIES.filter(told), `seed ${seed}: stories of ${STORIES.join(", ")} told on its own night`).toEqual([]);
+        // The night is not a dead one: it tells stories, and none of them was begun with a condition untrue.
+        const others = [...new Set(base.said.filter((x) => x.what === "line" && Boolean(MOMENT.get(x.moment ?? "")?.teller)).map((x) => x.moment as string))];
+        expect(others.length, `seed ${seed}: stories told on its own night`).toBeGreaterThan(0);
+        expect(base.said.filter((x) => x.needsUntrue !== undefined).map((x) => x.lineId)).toEqual([]);
+        const held = others.filter((m) => (MOMENT.get(m)?.needs ?? []).includes("donnie_not_bluffing"));
+        console.log(`MEASURED seed ${seed}, asked apart: no story of ${STORIES.join(" or ")} is told on its own night (last tick ${base.lastTick}); stories told: ${others.join(", ")}; of them with the condition that Donnie is not bluffing: ${held.length === 0 ? "none" : held.join(", ")}`);
+        return;
+      }
+      // It holds one again: everything the five are held to, but for the bluff (that is the five's own reason to be here).
+      expect(story.begun - story.setOff, `seed ${seed}: the story's own wait is inside the ticks this row sweeps`).toBeLessThanOrEqual(WAIT_TICKS);
+      const runs: Run[] = [];
+      for (let k = 0; k <= WAIT_TICKS; k++) runs.push(runOf(seed, story, k));
+      // The made move lands on the tick named, every time.
+      expect(runs.map((r) => r.playerMove)).toEqual(runs.map((r) => r.k));
+      // The story is accounted for on every run: begun, or dropped with a note that says why.
+      expect(runs.filter((r) => r.begun === null && r.stale === null && r.notPlayed === null).map((r) => r.k)).toEqual([]);
+      // The lead's count: none begun untrue.
+      expect(runs.filter((r) => r.begunUntrue).map((r) => `k ${r.k}: begun ${r.begun} ticks after set-off while Donnie was bluffing`)).toEqual([]);
+      // Where the path is needed it is taken: the story is not begun, and it is dropped as not played.
+      for (const r of runs.filter(pathNeeded)) {
+        expect(r.begun, `seed ${seed}, k ${r.k}: Donnie bluffed at ${r.donnieMove} with the story unbegun; it must not begin`).toBeNull();
+        expect(r.notPlayed, `seed ${seed}, k ${r.k}: the story is dropped as not played`).not.toBeNull();
+      }
+      console.log(`MEASURED seed ${seed}, asked apart: ${story.moment} set off at tick ${story.setOff}; made nights on which Donnie's next move leaves him bluffing ${runs.filter((r) => r.donnieBluffsAfterMove).length} of ${runs.length}`);
+    }, 600_000);
+  }
 });
