@@ -22,6 +22,12 @@
 //  2. no fingertip steps more than 20 mm in one tick in the hand's own frame (the lead's B3714 (1)).
 // Printed beside, no bar: the same less his action alone on the same tick, his action alone, his action by age,
 // and the shop's own log of the take-off.
+//
+// B9711 (the lead, Dec 16, 2026): THE RUN BACK ALONE is its own case, apart from the whole case above. The draw
+// sent at age 45: the shop's call stands from age 46 and the built reach runs backward for as many ticks as the
+// call's age (to age 92). Rows 1 and 2 on those ages alone, the same 60 and 20 mm of the hand itself. The whole
+// case is kept as it was and is red while the second reach of the same thing (named again at age 134) is: the
+// two are not one failure.
 import { describe, expect, it, vi } from "vitest";
 import * as THREE from "three";
 import { startNight } from "../src/capture/worldtake";
@@ -30,6 +36,7 @@ import { stillInputs, type World } from "../src/core/world";
 import type { PlayerInput } from "../src/game/game";
 import { readTheList } from "../src/sound/testing/listread";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
+import { TAKE_OFF_TICKS } from "../src/scenes/sal/built/takeoff";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 
 vi.setConfig({ testTimeout: 1_500_000 });
@@ -39,6 +46,8 @@ const SAME_M = 0.001;
 const DRAWN_BEFORE = 200;
 const READ_TO = 320;
 const AGES = [45, 47] as const;
+/** The case of AGES whose draw the shop answers by calling the take-off off before the touch. */
+const CALLED_OFF_AGE = 45;
 const TIERS = ["rough", "film"] as const;
 type Tier = (typeof TIERS)[number];
 const FINGERS = ["thumb", "index", "middle", "ring", "little"] as const;
@@ -229,5 +238,26 @@ describe.each(TIERS)("%s: the player's draw on both sides of Sal's clearing touc
     if (wrist.m > WRIST_STEP_M) fails.push(`row 1: wrist ${mm(wrist.m)} mm into age ${wrist.age} (bar ${mm(WRIST_STEP_M)}); over: ${over(r.wrist, 1, to, WRIST_STEP_M)}; his action alone: ${over(r.aloneWrist, 1, to, WRIST_STEP_M)}`);
     if (tip.m > TIP_STEP_M) fails.push(`row 2: fingertip ${mm(tip.m)} mm into age ${tip.age} (bar ${mm(TIP_STEP_M)}); over: ${over(r.tip, 1, to, TIP_STEP_M)}; his action alone: ${over(r.aloneTip, 1, to, TIP_STEP_M)}`);
     expect(fails, `${tier} draw sent at age ${sendAge}`).toEqual([]);
+  });
+
+  it(`the draw sent at age ${CALLED_OFF_AGE}: THE RUN BACK ALONE, from the shop's call for as many ticks as the call's age`, async () => {
+    const nights = await played();
+    expect(nights, "a take-off named in the night").not.toBeNull();
+    const night = nights!.get(CALLED_OFF_AGE)!;
+    expect(night.sent, "the draw was sent on the age of the case").toBe(night.since + CALLED_OFF_AGE);
+    const from = night.nullFrom;
+    expect(from, "the shop calls the take-off off before the touch").toBeGreaterThan(0);
+    expect(from, "the shop calls the take-off off before the touch").toBeLessThan(TAKE_OFF_TICKS.touch);
+    const to = Math.min(2 * from, READ_TO - 1);
+    const r = night.reads[tier];
+    const wrist = most(r.wrist, from, to), tip = most(r.tip, from, to);
+    const aw = most(r.aloneWrist, from, to);
+    console.log(
+      `B9711 ${tier} draw sent at age ${CALLED_OFF_AGE}, THE RUN BACK ALONE, ages ${from} to ${to}: wrist ${mm(wrist.m)} mm into age ${wrist.age}, over 60: ${over(r.wrist, from, to, WRIST_STEP_M)}; fingertip ${mm(tip.m)} mm into age ${tip.age}, over 20: ${over(r.tip, from, to, TIP_STEP_M)}. HIS ACTION ALONE on those ticks, no bar: wrist ${mm(aw.m)} into ${aw.age}, over 60: ${over(r.aloneWrist, from, to, WRIST_STEP_M)}. The wrist stands ${mm(r.off[from] ?? 0)} mm from his action alone on age ${from}, ${mm(r.off[to] ?? 0)} mm on age ${to}`,
+    );
+    const fails: string[] = [];
+    if (wrist.m > WRIST_STEP_M) fails.push(`row 1: wrist ${mm(wrist.m)} mm into age ${wrist.age} (bar ${mm(WRIST_STEP_M)}); over: ${over(r.wrist, from, to, WRIST_STEP_M)}`);
+    if (tip.m > TIP_STEP_M) fails.push(`row 2: fingertip ${mm(tip.m)} mm into age ${tip.age} (bar ${mm(TIP_STEP_M)}); over: ${over(r.tip, from, to, TIP_STEP_M)}`);
+    expect(fails, `${tier} the run back alone`).toEqual([]);
   });
 });
