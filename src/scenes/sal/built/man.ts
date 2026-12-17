@@ -30,7 +30,7 @@ import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
 import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
-import { makeServeRig, MAX_LEAN_RAD, serveAfterOf, serveLeanAt, servePlanAt, type ServePlan } from "./serve";
+import { makeServeRig, MAX_LEAN_RAD, SERVE_ARM_EASE_TICKS, serveAfterOf, serveLeanAt, servePlanAt, type ServePlan } from "./serve";
 import { kindOf } from "../../table/kinds";
 import { tiltOf } from "../../table/glass";
 import { carriedGlassOf, type GlassHoldWorld } from "../../table/glasshold";
@@ -2623,6 +2623,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let serveLeanOut = false;
     // B9668: the arm that reached under going home while his other arm serves (./serve.ts, `sideOut`).
     let serveSideOut: ServePlan | null = null;
+    // B9815: the spare arm's ready hold going out under an action that has cut the serve (below, where it is laid).
+    let serveSpareOut: ServePlan | null = null;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -2638,6 +2640,25 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         serveSideOut = served.sideOut ?? null;
       } else {
         serveArmOut = served?.armOut ?? null;
+        // B9815, B9864: HIS SPARE HAND DOES NOT JUMP WHERE AN ACTION CUTS A SERVE. Both hands come up ready and the
+        // spare one goes home over the slide's first ticks (./serve.ts `sideOut`); a cut serve has no plan and so
+        // had no `sideOut`: MEASURED (tests/talk.sparecut.test.ts, sal_scene_second's P3) his left wrist 99.5 mm
+        // in the tick "take a fold" cut a right-hand carry on its 8th tick. The serve is asked once more as if
+        // it were still his action, for the spare arm's share alone (nothing else of that answer is used), and
+        // that share goes out by the cut's own ease (SERVE_ARM_EASE_TICKS from the tick the action began): the
+        // same share as the tick before on the cut's first tick, 0 at the latest when the ease is over.
+        const cutServe = s.action !== "serve" && s.cutOf?.action === "serve" ? s.cutOf : null;
+        if (cutServe && served) {
+          const began = Number.isFinite(s.actionSince) ? s.actionSince : safeTick;
+          const out = 1 - Math.min(1, Math.max(0, (safeTick - began) / SERVE_ARM_EASE_TICKS));
+          const spare = out > 0
+            ? serveLeanAt({ action: "serve", actionSince: Number.isFinite(cutServe.since) ? cutServe.since : began }, liveServe, worldThings, safeTick, c, () => serveRig.measureRestShoulders(), serveRig.palmReachM)?.sideOut
+            : null;
+          const share = (spare?.armIn ?? 0) * out;
+          if (spare && share > 0) {
+            serveSpareOut = { ...spare, armIn: share, readyPalm: spare.readyPalm ? { ...spare.readyPalm, weight: smoothstep01(share) } : undefined };
+          }
+        }
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
         // B3291 (2): asked also on a tick the shop names nothing, while the tracker holds the run back of a take-off
         // called off before the touch (`held`): the shop's field is null from the call on, the reach runs back.
@@ -3349,6 +3370,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         liftBlendClearance("L", 0, 0, 1, true, riseM + (1 - share) * GLASS_SINK_M);
         riseLeft(riseM);
       }
+    }
+    // B9815: his spare arm under the action that cut the serve (above): laid as the serving arm's is just below
+    // and BEFORE it, as under a plan; then kept out of his standing glass. Not with his glass in a hand.
+    if (serveSpareOut && !servePlan && !glassCarriedNow) {
+      serveRig.applyArm(serveSpareOut, () => wristGuard.apply());
+      spareGlassClear(serveSpareOut.side, safeWorld, safeTick);
+      order.push("serveSpareOut");
     }
     // B9557: another action has cut his "serve": his serving arm leaves the reach over the serve's own ease and
     // does not step (it was that action's at once: his left wrist went 281 mm in the tick his ante cut a reach
