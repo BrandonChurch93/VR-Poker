@@ -22,7 +22,7 @@ import type { Thing } from "../../core/world";
 import { KINDS, yawOf } from "./kinds";
 import { TABLE } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
-import { halfOf, isFlat, pileAt, stacksMeet } from "./things";
+import { groundYAt, halfOf, isFlat, pileAt, stacksMeet } from "./things";
 import { isPastLineOf } from "./money";
 
 type Flat = [number, number];
@@ -142,7 +142,7 @@ const carriesClearOf = (at: Flat, yaw: number, hits: readonly Thing[], work?: Wo
  * above lays nothing under one).
  */
 export const inItsLayer = (list: readonly Thing[], self: Thing, x: number, z: number, yaw: number): Thing[] => {
-  const under = TABLE.feltY + pileAt(list, self, x, z);
+  const under = groundYAt(x, z) + pileAt(list, self, x, z);
   return list.filter((g) => lyingStack(g, self) && g.p[1] + halfOf(g) > under + 1e-6 && stacksMeet(x, z, yaw, g.p[0], g.p[2], yawOf(g.q)));
 };
 
@@ -166,6 +166,53 @@ const mayLie = (list: readonly Thing[], self: Thing, at: Flat, yaw: number, unde
     if (gapBetween(mine, footprintOf(g)) <= 0) return false;
   }
   return true;
+};
+
+/**
+ * A controller can open on the raised rail with the far end of the stack over
+ * the award (YE130). The centre is not over the pile. A straight fall there
+ * cuts through it. Only for that conflict, try nearby places along the rail,
+ * alternating directions, nearest first. Keep at least the short half-width
+ * supported on either side of the centre, and never increase the overhang.
+ * This is not a request to send money to an arbitrary point on the rail.
+ */
+export const railFreeNear = (
+  list: readonly Thing[], self: Thing, yaw: number, clearAbove: (at: Flat) => boolean, work?: Work,
+): Flat | null => {
+  const [x, , z] = self.p;
+  const r = Math.hypot(x, z);
+  if (self.kind !== "stack" || self.owner !== "You" || self.heldBy === null ||
+      !(r > TABLE.feltRadius && r <= TABLE.radius) || !Number.isFinite(yaw) || isPastLineOf("You", [x, z])) return null;
+  if (work) work.read = 1;
+  if (inItsLayer(list, self, x, z, yaw).length === 0) return null;
+  const [length, , width] = KINDS.stack!.size;
+  const hx = length / 2, hz = width / 2;
+  const inner = TABLE.feltRadius + hz;
+  const lane = Math.max(inner, Math.min(r, TABLE.radius - hz));
+  const edge = Math.max(TABLE.radius, reachesOut([x, z], yaw));
+  const base = TABLE.feltY + TABLE.railRise;
+  const under = base + pileAt(list, self, x, z);
+  const start = Math.atan2(z, x);
+  const increment = length / (Math.ceil(MOST_PLACES_READ / 2) * lane);
+  for (let i = 1; i < MOST_PLACES_READ; i++) {
+    // If the centre needs bringing onto the lane, first try that move alone.
+    const k = lane === r ? i : i - 1;
+    const angle = start + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * increment;
+    // At a different angle a corner can hang farther out even at the same
+    // radius. Its squared distance is d² + 2dh + hx² + hz², where h is
+    // its radial projection. Slide inward just enough to keep it in bounds.
+    const h = hx * Math.abs(Math.cos(angle + yaw)) + hz * Math.abs(Math.sin(angle + yaw));
+    const limit = Math.sqrt(edge * edge - hx * hx - hz * hz + h * h) - h;
+    const d = Math.min(lane, limit - 1e-9);
+    if (d < inner) continue;
+    const at: Flat = [d * Math.cos(angle), d * Math.sin(angle)];
+    if (Math.hypot(at[0] - x, at[1] - z) > length) continue;
+    if (work) work.read = i + 1;
+    const top = base + pileAt(list, self, at[0], at[1]);
+    if (top > under + 1e-6 || !mayLie(list, self, at, yaw, top, edge)) continue;
+    if (!inItsLayer(list, self, at[0], at[1], yaw).length && clearAbove(at)) return at;
+  }
+  return null;
 };
 
 /**

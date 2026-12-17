@@ -17,7 +17,7 @@ import { FAN, cardsOf, dropHomeWay, fanCardPose, guideLiftTicks, holdPointOf, ho
 import { dollarsWorth, isBrokenRoll, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
 import { moneySpots, pileSpots } from "./layout";
 import { dieSnap } from "./dieface";
-import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
+import { SHORT_UNREAD, clearRailDrop, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
 import { wholeFreeNear } from "./putplace";
 
@@ -748,7 +748,9 @@ const letFallToFreePlace = (things: ThingsSlice, t: Thing, v: Vec3, heads?: Head
  */
 const letFallClearOfStacks = (things: ThingsSlice, t: Thing, v: Vec3, heads?: HeadsSaid): boolean => {
   if (t.kind !== "stack" || !(hyp3(v[0], v[1], v[2]) < LAY_DOWN_SPEED)) return false;
-  if (groundAt(t.p[0], t.p[2]).name !== "felt") return false;
+  const ground = groundAt(t.p[0], t.p[2]).name;
+  if (ground === "rail") return clearRailDrop(things, t, heads);
+  if (ground !== "felt") return false;
   const yaw = yawOf(t.q);
   const free = wholeFreeNear(things.list, t, t.p[0], t.p[2], yaw);
   if (!free || free.moved <= OWN_PLACE_M) return false;

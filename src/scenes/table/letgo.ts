@@ -52,6 +52,7 @@ import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
 import { rollTossedAt } from "./rolltoss";
+import { railFreeNear } from "./putplace";
 
 export const LET_GO = {
   /** The shares of the hand's speed tried, in order: the first that keeps the thing on the felt and off every standing thing is taken. */
@@ -2206,13 +2207,28 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
  */
 export const sendTo = (things: ThingsSlice, t: Thing, asked: Flat, q: Quat, heads?: HeadsSaid): boolean => {
   if (!t || !hasKind(t.kind) || !Number.isFinite(asked[0]) || !Number.isFinite(asked[1]) || groundAt(asked[0], asked[1]).name !== "felt") return false;
+  return sendAlong(things, t, asked, q, heads, false);
+};
+
+/** Only the table may choose a correction along the rail. Never substitute a
+ * different felt destination, which can change the meaning of a release. */
+export const clearRailDrop = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): boolean => {
+  const yaw = yawOf(t.q);
+  const q = qLying(yaw, true);
+  const size = kindOf("stack").size;
+  const reach = hyp3(size[0], size[1], size[2]) / 2;
+  const at = railFreeNear(things.list, t, yaw, ([x, z]) => !isUnderAHead(heads, x, z, reach, size[1] / 2));
+  return at !== null && sendAlong(things, t, at, q, heads, true);
+};
+
+const sendAlong = (things: ThingsSlice, t: Thing, asked: Flat, q: Quat, heads: HeadsSaid | undefined, rail: boolean): boolean => {
   const list = things.list;
   const endQ = qUnit(q);
   // THE LEG DOWN ONTO A PLACE UNDER A HEAD (the lead's B3172 (6), Dec 7, 2026). The leg straight down onto a place
   // under a man's drawn head goes through his head. As your glass is not stood under one (glassDown): the thing
   // is sent to the nearest free place that is not under a head. With no such place, to the place asked.
   let to: Flat = asked;
-  if (heads) {
+  if (heads && !rail) {
     const lying = ghostAt(t, asked, endQ);
     const wide = turnBetween(qUnit(t.q), endQ) > 1 ? hyp3(kindOf(t.kind).size[0], kindOf(t.kind).size[1], kindOf(t.kind).size[2]) / 2 : Math.max(reachOf(t), reachOf(lying));
     const tall = halfOf(lying);
@@ -2327,6 +2343,7 @@ export const sendTo = (things: ThingsSlice, t: Thing, asked: Flat, q: Quat, head
       }
     }
   }
+  if (rail && way.meets) return false;
   const pts = way.pts;
   const turnOn = way.turnOn;
   if (isLetGoThing(t)) {

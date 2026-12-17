@@ -9,10 +9,13 @@
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type Thing } from "../src/core/world";
-import { qLying, yawOf } from "../src/scenes/table/kinds";
+import { KINDS, qLying, yawOf } from "../src/scenes/table/kinds";
+import { shapeAt } from "../src/scenes/table/landing";
 import { TABLE } from "../src/scenes/table/layout";
 import { isPastLineOf } from "../src/scenes/table/money";
-import { inItsLayer, MOST_PLACES_READ, outlineOverlap, wholeFreeNear } from "../src/scenes/table/putplace";
+import { inItsLayer, MOST_PLACES_READ, outlineOverlap, railFreeNear, wholeFreeNear } from "../src/scenes/table/putplace";
+import { sendTo, stepGoWays } from "../src/scenes/table/letgo";
+import { release } from "../src/scenes/table/queries";
 import { halfOf, makeThing, pileAt, stacksMeet } from "../src/scenes/table/things";
 
 const RAD = Math.PI / 180;
@@ -26,6 +29,76 @@ const BESIDE: [number, number] = [-0.2677, 0.3445];
 const BESIDE_YAW = -165.1 * RAD;
 const PUTS: [string, [number, number], number][] = [["YC0, put back where it lay, turned -142.9", AT, -142.9 * RAD], ["YC36, put 36 mm toward him, turned -139.9", [-0.3571, 0.3074], -139.9 * RAD]];
 const mm = (n: number): string => (n * 1000).toFixed(2);
+
+describe("a player's slow release at the rail, beside a won pile (YE130)", () => {
+  const turn = -131.5 * RAD;
+  const at: [number, number] = [-0.4283, 0.3687];
+  const replay = (crowded: boolean) => {
+    const things = emptyWorld(config, 7, "live").things;
+    // Measured centres and turns, from the bottom up. Keep the two low
+    // layers: they are below the raised rail and must not count as hits.
+    const pile = [
+      [-330.2, 285.3, -164.3], [-326.6, 283.1, -166.5], [-327.5, 284.3, -166.5],
+      [-327.6, 285.8, -165.3], [-328.4, 284.0, -163.9], [-326.3, 284.7, -165.2],
+      [-325.7, 284.1, -163.6], [-329.3, 284.1, -163.8], [-326.9, 285.4, -166],
+      [-327.8, 284.6, -164.4], [-336.7, 278.1, -162.8],
+    ] as const;
+    const others = pile.map(([x, z, yaw], i) => makeThing(things, "stack",
+      [x / 1000, TABLE.feltY + 0.003 + i * 0.006, z / 1000], { q: qLying(yaw * RAD), owner: "You" }));
+    // In the full hand a short pile on the rail occupies the nearer exit.
+    if (crowded) {
+      const rail = [[-332.6, 449.4, -34.2], [-333.1, 449.5, -37.5], [-328.1, 448, -37.8], [-333.4, 447.6, -36.6]] as const;
+      rail.forEach(([x, z, yaw], i) => others.push(makeThing(things, "stack",
+        [x / 1000, TABLE.feltY + TABLE.railRise + 0.003 + i * 0.006, z / 1000], { q: qLying(yaw * RAD), owner: "You" })));
+    }
+    const self = makeThing(things, "stack", [at[0], 0.809, at[1]], { q: qLying(turn), owner: "You", where: "hand" });
+    self.heldBy = "left";
+    self.asleep = false;
+    return { things, self, others };
+  };
+
+  it.each([false, true])("clears nine ends without moving the pile, changing the bet or losing support (crowded: %s)", (crowded) => {
+    const { things, self, others } = replay(crowded);
+    const before = JSON.stringify(others);
+    expect(inItsLayer(things.list, self, ...at, turn)).toHaveLength(9);
+    expect(sendTo(things, self, at, self.q)).toBe(false);
+    const work = { read: 0, same: 0 };
+    const goal = railFreeNear(things.list, self, turn, () => true, work);
+    expect(work.read).toBeLessThanOrEqual(MOST_PLACES_READ);
+    expect(goal).not.toBeNull();
+    const far = (p: [number, number]) => Math.max(...shapeAt(KINDS.stack!, ...p, turn).map(([x, z]) => Math.hypot(x, z)));
+    expect(far(goal!)).toBeLessThanOrEqual(far(at) + 1e-9);
+    expect(Math.hypot(at[0] - goal![0], at[1] - goal![1])).toBeLessThanOrEqual(KINDS.stack!.size[0]);
+    expect(isPastLineOf("You", goal!)).toBe(false);
+    expect(Math.hypot(...goal!)).toBeGreaterThanOrEqual(TABLE.feltRadius + 0.0315 - 1e-9);
+    expect(Math.hypot(...goal!)).toBeLessThanOrEqual(TABLE.radius - 0.0315 + 1e-9);
+    release(things, self.id, [0, 0, 0]);
+    for (let i = 0; i < 48; i++) stepGoWays(things);
+    expect(self.where).toBe("table");
+    expect(self.heldBy).toBeNull();
+    expect(self.p[0]).toBeCloseTo(goal![0], 6);
+    expect(self.p[2]).toBeCloseTo(goal![1], 6);
+    expect(self.p[1]).toBeCloseTo(TABLE.feltY + TABLE.railRise + halfOf(self), 6);
+    expect(yawOf(self.q)).toBeCloseTo(turn, 6);
+    expect(inItsLayer(things.list, self, self.p[0], self.p[2], yawOf(self.q))).toHaveLength(0);
+    expect(JSON.stringify(others)).toBe(before);
+  });
+
+  it("does not redirect a throw, a clear drop, an obstructed route or a wager", () => {
+    const { things, self } = replay(true);
+    const before = JSON.stringify(things);
+    expect(railFreeNear(things.list, self, turn, () => false)).toBeNull();
+    expect(railFreeNear([self], self, turn, () => true)).toBeNull();
+    expect(JSON.stringify(things)).toBe(before);
+    self.p[2] = -at[1];
+    expect(isPastLineOf("You", [self.p[0], self.p[2]])).toBe(true);
+    expect(railFreeNear(things.list, self, turn, () => true)).toBeNull();
+    self.p[2] = at[1];
+    release(things, self.id, [2, 0, 0]);
+    expect(self.v).toEqual([2, 0, 0]);
+    expect(self.where).toBe("air");
+  });
+});
 
 describe("a stack put back turned lies with its whole outline clear (B10419, B10525)", () => {
   const made = (besideUp = 0, beside: [number, number] = BESIDE) => {
