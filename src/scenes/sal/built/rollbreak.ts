@@ -35,7 +35,7 @@ import { pathAt, pathEnd } from "../../table/cards";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { HandMove, HandSteps, StepsGiver } from "../../table/handsteps";
 import { FINE_PIVOTS, fineAskOf, fineBendFor, fineHoldAt, fineOwn, fineRollArgs, fineRollStepsOf, fineRoom } from "./fine";
-import { SEAT_NAMES, TABLE, pileSpots, placeOf } from "../../table/layout";
+import { LINE, SEAT_NAMES, TABLE, pileSpots, placeOf } from "../../table/layout";
 import { isPastLineOf, moneyOf, stacksWorth } from "../../table/money";
 import { MAX_LEAN_RAD, type ServePlan } from "./serve";
 import { SLIDE_BACK, slideBackEnd, slideBackShare, type SlideBack, type SlidingMan } from "./slideback";
@@ -256,6 +256,8 @@ export const rollBreakStepsOf = (move: Readonly<HandMove>): HandSteps | null => 
   const since = move.actionSince;
   const until = move.actionUntil;
   if (typeof until !== "number" || !Number.isFinite(since) || !(until > since)) return null;
+  // A break he stands for is laid by his standing body (`makeSalRollHomeGiver`): this seated plan has no step of it.
+  if (fineAskOf(move.args)?.kind === "roll") return null;
   const { grab, money, release } = rollBreakTicks(since, until);
   const road = rollBreakRoad(null);
   if (kind === ROLL_IN) {
@@ -427,6 +429,14 @@ export const rollBreakHomeArgs = (things: ThingsSlice | undefined, seat: { at: V
   const on = rollBreakHoldOnRoll(lay);
   if (fineBendFor(fineOwn(on, seat.at, seat.forward), 1, 1) === null) return null;
   const n = Math.max(1, Math.round(Number.isFinite(of) ? of : 1));
+  // A TAKE ONLY: a roll stamped anew for a fresh reach (`rollBreakAgainWaits`) whose change is not waiting on
+  // his hand (it is out already) has nothing to carry to the player: his hold stays at his in place to the let
+  // go's step and goes home from there.
+  const takeOnly = roll !== null && roll.data.mvAgain === true && typeof roll.data.handOffAgain === "number" && !rollBreakChangeIsHis(things, NaN);
+  if (takeOnly) {
+    const at = rollBreakHoldIn();
+    return fineRollArgs(n, on, at, at, at) as (string | number)[];
+  }
   const out = rollHomeHoldOut(things, n, roll !== null);
   if (!out || fineBendFor(fineOwn(out, seat.at, seat.forward), 1, 1) === null) return null;
   const out0: Vec3 = [out[0], out[1] + ROLL_HOME.downM, out[2]];
@@ -450,6 +460,47 @@ export const rollBreakHomeHolds = (things: ThingsSlice | undefined, args: readon
     if (Math.hypot(on[0] - ask.top[0], on[1] - ask.top[1], on[2] - ask.top[2]) <= 0.001) return true;
   }
   return false;
+};
+
+/**
+ * Whether a roll the table stamped anew for a fresh reach of his waits for his "break a roll" (table/rollways.ts,
+ * `handOffAgain` and `mvAgain`; the lead's B8982: the player carried it away from his touch, let it go, and it
+ * lies): stamped for his hand, no action written on it, not gone alone.
+ * WITH `seat` (his root's place and the way it faces): only one HIS HAND REACHES AS IT LIES (the lead's B9348, Dec
+ * 16, 2026: "own the actual dealer reach when released/outside standing reach ... must be collected once
+ * physically available ... without putting a roll across the room in a tick"): within his seated reach
+ * (`rollBreakReaches`), or one he stands for (`rollBreakHomeArgs`). A roll that lies out of both is asked no
+ * action: nothing is written on it, it lies where it lies and the change stays in his hand; the read is made anew
+ * on each step of his, so the action is asked once the roll lies where his hand reaches.
+ */
+export const rollBreakAgainWaits = (things: ThingsSlice | undefined, seat?: { at: Vec3; forward: Vec3 }): boolean => {
+  if (!things || !Array.isArray(things.list)) return false;
+  const waits = things.list.filter((t) => !!t && t.kind === "roll" && t.where !== "away" && !!t.data && t.data.mvAgain === true && typeof t.data.handOffAgain === "number" && t.data.mvSeat === "Sal" && t.data.mvKind === ROLL_IN && t.data.mvAlone !== true && typeof t.data.mvSince !== "number");
+  if (waits.length === 0) return false;
+  if (!seat) return true;
+  const layOf = (t: Thing): Vec3 => {
+    const from: Vec3 = [num(t.data.mvFx), num(t.data.mvFy), num(t.data.mvFz)];
+    return from.every((v) => Number.isFinite(v)) ? from : [t.p[0], t.p[1], t.p[2]];
+  };
+  return waits.some((t) => rollBreakReaches(layOf(t))) || rollBreakHomeArgs(things, seat) !== null;
+};
+
+/**
+ * THE SAME READING BY PLACE, for the table to ask before it stamps a roll anew (asked for by the table's builder,
+ * Dec 16, 2026, 4:52 PM MT, on the lead's B9355: "ensure the two sides agree on the reachable target"): whether his
+ * fresh "break a roll" would take a roll that lies at rest with its middle at `lay` (room metres): within his
+ * seated reach, or where he stands for it (his hold on the roll there, and, while the change is still his hand's,
+ * his hold at its let go over the player's piles). As `rollBreakAgainWaits` with `seat` answers for a roll stamped
+ * there. Nothing is written.
+ */
+export const rollBreakReachAt = (things: ThingsSlice | undefined, lay: Readonly<Vec3>, seat: { at: Vec3; forward: Vec3 }): boolean => {
+  if (!things || !Array.isArray(things.list) || !lay.every((v) => Number.isFinite(v))) return false;
+  const at: Vec3 = [lay[0], lay[1], lay[2]];
+  if (rollBreakReaches(at)) return true;
+  if (fineBendFor(fineOwn(rollBreakHoldOnRoll(at), seat.at, seat.forward), 1, 1) === null) return false;
+  if (!rollBreakChangeIsHis(things, NaN)) return true;
+  const out = rollHomeHoldOut(things, 1, true);
+  return !!out && fineBendFor(fineOwn(out, seat.at, seat.forward), 1, 1) !== null;
 };
 
 /** Whether the table has given his hand any stack of a broken roll's change that no action is written on yet, or that his action of `since` is written on. */
@@ -492,7 +543,34 @@ export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forw
     // THE WAD: each stack rides where it will lie, carried by how far his hold is from its place at the let go.
     const out = ask.out ?? ask.to;
     const to = move.to;
-    if (Math.hypot(to[0] - (out[0] + ROLL_HOME.knuckles[0]), to[2] - (out[2] + ROLL_HOME.knuckles[1])) > ROLL_HOME.apartMostM) return null;
+    if (Math.hypot(to[0] - (out[0] + ROLL_HOME.knuckles[0]), to[2] - (out[2] + ROLL_HOME.knuckles[1])) > ROLL_HOME.apartMostM) {
+      // A stack that lands off his hand and not on the pot's disc (a reserve pile on the rail) is not his hand's.
+      const pot = placeOf("pot").at;
+      if (Math.hypot(to[0] - pot[0], to[2] - pot[1]) > LINE.potDiscRadius) return null;
+      // A STACK OF THE CHANGE THAT LANDS ELSEWHERE (the pot's part of a bet the roll was broken for, in play: the
+      // lead's B8953 and B8845, "the paid piles move directly toward the pot ... supported until actual let-go"):
+      // it rides over the wad under his hold, the last of the move the lowest, and is let go on the whole step of
+      // the carry on which his hand is the nearest its landing, flat: up to there his hand closes on it, after it
+      // it goes away. (Not `rollBreakLetGoOf`: MEASURED with it, seed 1987, the stack was carried 399.4 mm to the
+      // player's place and let go on +326, the short push there being the tick his hand closed the most.)
+      const over = Math.max(0, move.of - 1 - move.nth);
+      const at = (tick: number): Vec3 => {
+        const h = hold(clamp(tick, touch, letGo));
+        return [h[0] + ROLL_HOME.knuckles[0], h[1] - ROLL_HOME.overM + (over + 0.5) * STACK_HIGH, h[2] + ROLL_HOME.knuckles[1]];
+      };
+      let far = letGo;
+      let least = Infinity;
+      for (let t = touch + 1; t <= letGo; t++) {
+        if ((t - since) % k !== 0) continue;
+        const p = at(t);
+        const d = Math.hypot(p[0] - to[0], p[2] - to[2]);
+        if (d < least - 1e-9) {
+          least = d;
+          far = t;
+        }
+      }
+      return { touch, letGo: far, holdAt: (tick: number) => at(Math.min(tick, far)) };
+    }
     return {
       touch,
       letGo,
