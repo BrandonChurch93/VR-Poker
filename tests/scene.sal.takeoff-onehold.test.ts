@@ -31,6 +31,13 @@ import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 
 const BUY_ON_TICK = 30;
 const NAMED_AFTER_TICKS = 600;
+// B10257 (the lead, Dec 17, 2026): since Sal takes the price by hand before he serves and the first serve
+// waits for the first hand to begin, the clippers bought on tick 30 do not lie on the table after 600 ticks
+// (MEASURED on Q5 5e0e4eadbe: order read 31, his take 36..336, serve from 572, cut by his own ante, the thing
+// on the table on tick 851, his serve over 912). The stage goes on, tick by tick, to the first tick the game's
+// own rule could name a thing (src/shop/takeoff.ts: no serve runs, Sal not dealing): the bought thing on the
+// table, world.shop.serve null, Sal idle. It stops at this many ticks whatever the night does.
+const STAGE_ENDS_BY_TICKS = 2400;
 const AGES = [60, 61, 66, 76, 100, 162, 189] as const;
 const FINGERS = ["thumb", "index", "middle", "ring", "little"] as const;
 // Two draws of one tick by one arithmetic: nothing between them but the order of the sums.
@@ -68,6 +75,17 @@ const stage = () => {
     },
   } as unknown as InputSource);
   for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
+  while (
+    world.tick < STAGE_ENDS_BY_TICKS &&
+    !(
+      world.shop.serve === null &&
+      world.men.Sal.action === "idle" &&
+      world.things.list.some(
+        (t) => typeof t.data?.bought === "string" && t.where === "table",
+      )
+    )
+  )
+    night.engine.step(1);
   const thing = world.things.list.find(
     (t) => typeof t.data?.bought === "string" && t.where === "table",
   );

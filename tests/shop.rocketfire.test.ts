@@ -61,9 +61,14 @@ const played = (): Played => {
   const shown = new Map<number, number>();
   let said: ShopRocket | null = null;
   let most = 0;
-  for (let i = 0; i < 900; i++) {
+  // The gag waits for delivery before its use timer runs. Keep every pre-delivery frame
+  // and cap the wait for delivery separately from the 900 ticks watching the effect.
+  const WINDOW = 900;
+  let bought: number | null = null;
+  for (let i = 0; i < (bought ?? 0) + WINDOW; i++) {
     night.engine.step(1);
     const world = night.engine.world;
+    if (bought === null && world.shop.bought.some((b) => b.item === "bottle_rocket")) bought = i + 1;
     const got = piecesAt(world);
     names.set(world.tick, got.pieces.map((p) => p.name));
     pieces.set(world.tick, got.pieces);
@@ -72,7 +77,9 @@ const played = (): Played => {
     const r = shopRocketOf(world);
     if (r && !said) said = JSON.parse(JSON.stringify(r)) as ShopRocket;
   }
-  if (!said) throw new Error("the gag launched no rocket in 900 ticks");
+  if (bought === null) throw new Error("the gag received no rocket in 900 ticks");
+  if (!said) throw new Error("the gag launched no rocket in 900 ticks after delivery");
+  expect(said.since).toBeGreaterThanOrEqual(night.startTick + bought);
   memo = { said, names, pieces, shown, last: night.engine.world.tick, most };
   return memo;
 };

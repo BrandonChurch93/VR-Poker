@@ -69,6 +69,24 @@ export const LOCKOUT_TICKS = secondsToTicks(config.talk.lockoutSeconds, config);
 export const EAR_LINE = "G1.02";
 export const EAR_MOMENT = "G1.m02";
 
+/** B10263. This order of six valid presses spends the entire starting wallet. On the
+ * current table seed 18 runs short on the tonic, not the lighter. Keep seed 18 in
+ * the ordinary rotating-menu suite; seed 4 keeps this separate, first-refusal case. */
+export const MADE_SEED = 4;
+export const MADE_EAR_TICKS = 1200;
+export const MADE = [
+  { tick: 30, item: "boombox" }, { tick: 60, item: "camera" },
+  { tick: 90, item: "extinguisher" }, { tick: 120, item: "bottle_rocket" },
+  { tick: 150, item: "tonic" }, { tick: 180, item: "lighter" },
+] as const satisfies readonly { tick: number; item: ShopItemId }[];
+
+interface Bill {
+  offers: string[];
+  debits: { item: string; dollars: number; tick: number }[];
+  antes: { dollars: number; tick: number }[];
+  deliveries: { item: string; dollars: number }[];
+}
+
 /**
  * An autoplay night with the whole menu pressed round, one press every 300 ticks from tick 30, played to `upTo`:
  * every order that left unserved. With `only`, those presses of Buy and no other. `earTicks`: for how many ticks
@@ -76,6 +94,8 @@ export const EAR_MOMENT = "G1.m02";
  */
 /** What else a night gave, for a row that asks: the orders served, the guard's orders, the last tick, whether it was over. */
 export interface Tally {
+  /** Optional cross-check of the queue against the prices, the game and the delivery history. */
+  bill?: Bill;
   served: { item: ShopItemId; pressed: number; served: number }[];
   byTheGuard: number;
   lastTick: number;
@@ -99,7 +119,10 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
       }
       const n = (now - 30) / 300;
       if (only) {
-        for (const press of only) if (now === press.tick) inputs.presses.push(`shop.buy:${press.item}`);
+        for (const press of only) if (now === press.tick) {
+          tally?.bill?.offers.push(plateText(plateFromWorld(w.shop, press.item)));
+          inputs.presses.push(`shop.buy:${press.item}`);
+        }
       } else if (n >= 0 && Number.isInteger(n)) inputs.presses.push(`shop.buy:${items[(n + seed) % items.length]}`);
       return inputs;
     },
@@ -112,6 +135,10 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
   while (w.tick - night.startTick < upTo && !w.game.over) {
     night.engine.step(1);
     const tick = w.tick - night.startTick;
+    if (tally?.bill) for (const ev of w.game.happenings) {
+      if (ev.kind === "money_spent" && ev.to === "house") tally.bill.debits.push({ item: ev.what, dollars: ev.dollars, tick });
+      if (ev.kind === "ante_paid" && ev.seat === "You") tally.bill.antes.push({ dollars: ev.dollars, tick });
+    }
     stands.after(tick);
     const begun = w.talk.started.filter((s) => s.lineId === EAR_LINE || s.momentId === EAR_MOMENT);
     const standing = seen.size;
@@ -176,6 +203,7 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
     }
   }
   if (tally) {
+    if (tally.bill) tally.bill.deliveries = shop.buying.purchaseHistory.map(o => ({ item: o.itemId, dollars: o.priceDollars }));
     tally.byTheGuard = shop.fullOrders.length;
     tally.lastTick = w.tick - night.startTick;
     tally.over = Boolean(w.game.over);
@@ -184,3 +212,26 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
   return out;
 };
 
+/** Same preconditions in the pin finder and the test. The queue losing a sliding
+ * row does not by itself prove that Sal delivered it, or that it was paid for. */
+export const playMadeNight = (upTo: number, from?: string) => {
+  const bill: Bill = { offers: [], debits: [], antes: [], deliveries: [] };
+  const tally: Tally = { served: [], byTheGuard: -1, lastTick: -1, over: false, noOrder: [], bill };
+  const got = playNight(MADE_SEED, false, upTo, MADE, MADE_EAR_TICKS, tally, from);
+  const left = got[0]?.left;
+  const firstFive = MADE.slice(0, -1);
+  const problem =
+    left === undefined || tally.lastTick < left + MADE_EAR_TICKS ? "did not observe the entire first-refusal window" :
+    bill.offers.length !== MADE.length || bill.offers.some(p => p !== "BUY") || tally.noOrder!.length ? "not all six presses made orders from BUY" :
+    tally.byTheGuard !== 0 || tally.served.length !== firstFive.length || bill.debits.length !== firstFive.length ||
+      bill.deliveries.length !== firstFive.length ? "not exactly five charges, deliveries and serves with no guard drop" :
+    firstFive.some(({ item, tick }, i) => {
+      const s = tally.served[i], d = bill.debits[i], h = bill.deliveries[i];
+      const price = SHOP_ITEMS.find(row => row.id === item)!.price;
+      return s.item !== item || s.pressed !== tick + 1 || s.served >= left || d.item !== item ||
+        d.tick < s.pressed || d.tick > s.served || d.dollars !== price || h.item !== item || h.dollars !== price;
+    }) ? "the first five presses, charges and deliveries do not agree before the refusal" :
+    !bill.antes.some(a => a.tick > MADE[5].tick + 1 && a.tick < left && a.dollars === 10) ? "no $10 ante while the lighter waited" :
+    null;
+  return { got, tally, bill, problem };
+};
