@@ -12,6 +12,11 @@
 // MEASURED WITH that stage (52af699, held by the lead's B9738), 2 of 5 red: the second in the right hand, skin 209
 // points on 8 ticks (at the most clay 40 with cuff 1,038; every point 1,078 on 122 ticks, 65.9 mm deep); the
 // third, skin 0, cuff 514 on 106 ticks, 64.7 mm; the second in the left hand, no key (the open defect).
+// AS IT IS NOW (the lead's B9783 and B9790: the old grasp, the direct way where there is one, else the boombox
+// brought to him for the press and taken back; that stage and the turned grasp, BOOM_TAKE, are out), 5 of 5 pass:
+// the pressing hand's skin 0 on all five; its cuff 0, 126, 126, 128 and 112 points, 20.9 to 35.6 mm deep, AN OPEN
+// ISSUE kept apart (B9814: "Keep the cuffs listed as a separate open issue"), printed, not barred.
+// F ALONE, the resting hand out of the turning boombox (B9790), is the second describe, at the foot.
 import * as THREE from "three";
 import { MeshBVH } from "three-mesh-bvh";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -322,8 +327,9 @@ const sitBack = (n: Night) => {
 };
 
 describe("Shift and T on a served boombox carried as it lay: the pressing hand out of it (B9709, B9734, B9738)", () => {
-  // (the third lies past the reach of the hand across. The second in the LEFT hand is the OPEN DEFECT of
-  // tests/hands.mouse-boombox-eject-served.test.ts: no way to the key, so its row is red at the key.)
+  // (the third lies past the reach of the hand across. The second in the LEFT hand was the OPEN DEFECT of
+  // tests/hands.mouse-boombox-eject-served.test.ts, no way to the key as it is carried: it is brought to him now
+  // and its row passes; the row keeps its name.)
   for (const [nth, hand] of [[0, "right"], [1, "right"], [2, "right"], [0, "left"], [1, "left"]] as const) {
     it(`boombox ${nth + 1} of 3 in the ${hand} hand, sat back${nth === 1 && hand === "left" ? " (the open defect of B9724)" : ""}: Shift and T presses Eject once with no skin in it, twice`, () => {
       const n = bought(nth);
