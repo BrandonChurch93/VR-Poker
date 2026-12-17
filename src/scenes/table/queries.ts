@@ -288,6 +288,10 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   const t = thingById(things, id);
   if (!t || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t)) return false;
   if (isCard(t)) {
+    // B9872: provenance belongs to this grip, never to a normal pull from the fan.
+    if (t.data.rowPickup) delete t.data.rowPickup;
+    if (spotOf(t) === "row" && t.data.seat === "You" && !t.data.path && t.asleep && t.where === "table" &&
+        !isPastLineOf("You", [t.p[0], t.p[2]]) && playersFan(things).length === 4) t.data.rowPickup = true;
     if (spotOf(t) === "fan") pinchOut(things, id);
     else if (spotOf(t) === "row" || spotOf(t) === "flying") t.data.spot = "loose";
     else if (spotOf(t) === "deck" || spotOf(t) === "discards") { t.data.spot = "loose"; t.data.seat = ""; }
@@ -683,6 +687,7 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
   if (!t || t.heldBy === null) return false;
   const place = letGoPlace(things, id, [at[0], at[1]]);
   if (!place) return false;
+  if (t.data.rowPickup) delete t.data.rowPickup;
   const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
   // (A die is laid on the face the hand had nearest down: dieface.ts.)
   return sendTo(things, t, place, t.kind === "die" ? dieSnap(t.q) : qLying(yawOf(t.q), faceUp), heads);
@@ -816,6 +821,22 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
     return;
   }
   const t = thingById(things, id);
+  if (t?.data.rowPickup) {
+    delete t.data.rowPickup;
+    // A real, quiet opening against the four cards (the mouse's 0.35 m/s
+    // put-down speed). A throw, lost tracking or play over the line never joins.
+    if (releaseTick !== undefined && t.heldBy !== null && spotOf(t) === "loose" && t.data.seat === "You" &&
+        hyp3(...sv) < 0.35 && !isPastLineOf("You", [t.p[0], t.p[2]])) {
+      const fan = playersFan(things);
+      const other = t.heldBy === "left" ? "right" : "left";
+      if (fan.length === 4 && fan.every(c => c.heldBy === other) &&
+          fan.some(c => hyp3(c.p[0] - t.p[0], c.p[1] - t.p[1], c.p[2] - t.p[2]) <= radiusOf(t))) {
+        t.data.spot = "fan";
+        t.heldBy = other;
+        return;
+      }
+    }
+  }
   if (!t || t.heldBy === null) return;
   if (layRankingHome(things, t, sv)) return;
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.

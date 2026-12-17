@@ -87,6 +87,8 @@ type Mode = "free" | "reach" | "carry" | "latched" | "watch" | "press";
 export const TURNS = ["down", "you", "men", "up"] as const;
 interface Hand extends HandPose {
   holds: string | null;
+  /** The loose fifth card taken from beside the four still held (B9872). */
+  rowPickup?: string;
   mode: Mode;
   line: Phase[];
   lineTick: number;
@@ -695,8 +697,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const card = cards.find((k) => k.id === shape.id);
       const held = world.hands.left.holds === shape.id ? "left" : world.hands.right.holds === shape.id ? "right" : null;
       if (held !== null) continue;
-      // a card still in a fan is taken only out of a fan the other hand holds
-      if (card?.inFan && card.heldBy !== other(side)) continue;
+      // The port also offers a settled fifth card beside a fan in the other hand.
+      if (card?.inFan && card.heldBy !== other(side) &&
+          !(card.onFelt && card.atRest && !card.pastLine && cards.some(c => c.inFan && c.heldBy === other(side)))) continue;
       const to = sub(shape.p, headAt);
       const t = dot(to, d);
       if (t <= 0) continue;
@@ -1618,7 +1621,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     let shape = lies;
     const grip = gripFor(side, shape);
     const closed = closedFor(grip);
-    const inFan = port.playerCards(world).find((k) => k.id === shape.id)?.inFan === true;
+    const member = port.playerCards(world).find((k) => k.id === shape.id)?.inFan === true;
+    const inFan = member && shape.where !== "table";
+    h.rowPickup = member && shape.where === "table" ? shape.id : undefined;
     let pose = graspPose(side, c, shape);
     // THE BOOMBOX'S HANDLE FROM THE SIDE AWAY FROM ITS KEYS (BOOM_TAKE, above): read once here, no search.
     if (!back && BOOM_TAKE.on && shape.kind === "boombox" && rot(shape.q, [0, 1, 0])[1] >= BOOM_TAKE.upLeast) {
@@ -2882,6 +2887,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     askedNow = null;
     const shape = held(world, h);
     if (shape && isThrown(shape) && toss(world, side, h, shape)) return;
+    // Letting the recovered card go *on* the held fan brings it to the fan
+    // before the fingers open. The table checks actual contact at release.
+    if (shape && h.rowPickup === shape.id && h.mode === "carry" && len(world.hands.more[side].v) < T.putDownMetresPerSecond) {
+      const peer = pointed(world, side);
+      if (peer?.kind === "card" && port.playerCards(world).some(k => k.id === peer.id && k.inFan && k.heldBy === other(side))) {
+        const grip = gripFor(side, shape);
+        const p = wristFor(h.q, carriedAt(grip), peer.p);
+        const to = { p, q: h.q, ...closedFor(grip) };
+        h.mode = "reach";
+        play(h, [
+          { to, ticks: reachTicks(h.p, p), ease: "both" },
+          { ticks: ticks(0.1) },
+          { to: { ...to, pinch: 0, curl: CURLS.open }, ticks: ticks(0.1), holds: null, then: "free" },
+        ]);
+        return;
+      }
+    }
     if (droppedIn(world, side, h)) return;
     // ON A TABLE WHOSE LET-GO TAKES THE PLACE THE HAND NAMES (the lead's B1950, 1: "the hand names the pointer's
     // place bare and makes no freePlace call; the table's let-go finds the free place"): a thing that goes by the
