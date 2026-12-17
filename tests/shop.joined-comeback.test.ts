@@ -75,12 +75,17 @@ function play(item: ShopItemId, stage: Stage) {
   const w = night.engine.world;
   const shop = night.set.shop;
   const steps = uses(item);
+  const lastUse = Math.max(...steps.map(s => s.at));
   const due = new Map<number, string>();
   const sent = new Map<string, number>();
   const done: string[] = [];
   const lines = new Map<string, number>();
   const gestures = new Set<string>();
   const shots = new Set<number>();
+  // B10231: source.at sees the input tick. After step(1), w.tick is already tick + 1,
+  // so shots.has(w.tick) could never check a shot. Record the actual input, including
+  // preparation/release presses that have no named event, before any system advances.
+  const inputs: { tick: number; press: string; hand: number | undefined; stage: string | undefined }[] = [];
   const seen = new Set<string>();
   let served = -1, start = -1, end = -1, ended = -1, deal = -1;
   let paid = 0;
@@ -103,18 +108,25 @@ function play(item: ShopItemId, stage: Stage) {
           shots.add(tick);
         }
       }
+      for (const press of input.presses) {
+        inputs.push({ tick, press, hand: world.game.view?.handNumber, stage: world.game.view?.stage });
+      }
       return input;
     },
   });
   // Let the dealer finish. No test-side advances of a queue, line, stage or recovery timer.
   for (let i = 0; i < 40_000; i++) {
+    // Use the item before paying. Otherwise the scripted player's short ante wait
+    // can put the last presses in before_draw. Only the player's input waits:
+    // service, talk, dealer and other seats keep running on every tick.
+    if (stage === "ante" && w.game.view?.handNumber === 1 &&
+        w.game.pending?.what === "ante" && w.game.pending.actor === "You") {
+      w.hands.autoplay = start >= 0 && w.tick > start + lastUse;
+    }
     night.engine.step(1);
     const view = w.game.view;
     if (served < 0 && w.shop.bought.some(b => b.item === item)) served = w.tick;
     if (view?.handNumber === 1) seen.add(view.stage);
-    if (shots.has(w.tick)) {
-      expect([view?.handNumber, view?.stage], `use on tick ${w.tick}`).toEqual([1, stage]);
-    }
     for (const line of w.talk.speaking) {
       if (line.momentId && line.setOffTick != null && shots.has(line.setOffTick)) {
         lines.set(`${line.momentId}:${line.setOffTick}`, line.endTick);
@@ -181,6 +193,15 @@ function play(item: ShopItemId, stage: Stage) {
     expect(w.things.list.filter(t => t.kind === "card" && t.owner === seat), seat).toHaveLength(5);
   }
   expect(w.things.list.filter(t => t.kind === "card" && t.owner === "You" && t.asleep && t.data.spot === "row" && !t.data.path)).toHaveLength(5);
+  // Compare against the full plan, not the map of due ticks: a collision or missing use
+  // must fail. The buy precedes hand one. Every use must be in the requested first-hand
+  // stage, not just the first use or the tick when its schedule was set.
+  expect(steps.length).toBeGreaterThan(0);
+  expect(inputs).toHaveLength(1 + steps.length);
+  expect(inputs).toEqual([
+    { tick: buy, press: `shop.buy:${item}`, hand: 0, stage: "none" },
+    ...steps.map(s => ({ tick: start + s.at, press: usePress(s.action), hand: 1, stage })),
+  ]);
 }
 
 describe("section 7: a paid use through end_hand and the next deal", () => {
