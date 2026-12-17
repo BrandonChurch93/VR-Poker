@@ -186,12 +186,35 @@ describe("shop.pricefirst-hand: the shop alone (controls)", () => {
     expect(idle(5).handTakes).toEqual({ owed: false, room: false, busy: false, rollBroken: false, priceOwed: false });
   });
 
-  it("no hand at the table, or nothing his hand can come to: the reach begins on the debit's own tick, as before", () => {
-    for (const handTakes of [undefined, hand({}), hand({ busy: true })]) {
-      const { shop, step, paid } = asked();
-      step(2, { ...paid, handTakes });
-      expect([shop.buying.queue[0]!.phase, shop.buying.queue[0]!.paid, shop.buying.queue[0]!.priceDueSince], JSON.stringify(handTakes)).toEqual(["reaching_under", true, undefined]);
+  it("no table at all (a bench): the reach begins on the debit's own tick, as before", () => {
+    const { shop, step, paid } = asked();
+    step(2, { ...paid, handTakes: undefined });
+    expect([shop.buying.queue[0]!.phase, shop.buying.queue[0]!.paid, shop.buying.queue[0]!.priceDueSince]).toEqual(["reaching_under", true, undefined]);
+  });
+
+  it("B9353, a table with no room for the price on the debit's tick (nothing aimed, no room, no roll broken, his body free or not): no reach on that tick; the reach waits for the row the table writes, for as long as a stack of it is owed, and begins on the first tick none is; one debit", () => {
+    for (const first of [hand({}), hand({ busy: true }), hand({ priceOwed: false })]) {
+      const { shop, spends, step, paid } = asked();
+      const order = shop.buying.queue[0]!;
+      step(2, { ...paid, handTakes: first });
+      expect([order.phase, order.paid, order.priceDueSince], `the debit's tick, ${JSON.stringify(first)}`).toEqual(["taking_payment", true, 2]);
+      expect(shop.buying.queue.some((o) => o.phase === "reaching_under" || o.phase === "sliding"), "nothing is reached for").toBe(false);
+      // The table's row of the next tick: no aim, no room (a fine before it, a plate of things on his money).
+      let t = 3;
+      for (; t < 3 + 2 * LIMIT; t++) {
+        step(t, { handTakes: hand({ priceOwed: true }) });
+        if (order.phase !== "taking_payment") break;
+      }
+      expect([t, order.phase, order.paid], "held past any count while a stack of the price is owed").toEqual([3 + 2 * LIMIT, "taking_payment", true]);
+      step(t, { handTakes: hand({}) });
+      expect([order.phase, order.phaseSinceTick], "his hand has it: the reach, on that tick").toEqual(["reaching_under", t]);
+      expect(spends).toEqual(["glass"]);
     }
+    // No row of a price at all on the next tick (a bench with a table and nothing on it): one tick, then the reach.
+    const { shop, step, paid } = asked();
+    step(2, { ...paid, handTakes: hand({}) });
+    step(3, { handTakes: hand({}) });
+    expect([shop.buying.queue[0]!.phase, shop.buying.queue[0]!.phaseSinceTick]).toEqual(["reaching_under", 3]);
   });
 
   it("a stack lies free for it: paid once, no reach while it is owed, while his body is at work, while a line is said or he deals; then the reach, and never a second debit", () => {
