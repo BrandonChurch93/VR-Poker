@@ -5,6 +5,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type ThingHappening } from "../src/core/world";
 import { BREAK, TABLE, grabbable, kindOf, letFly, makeThing, system, thingById } from "../src/scenes/table";
+import { BROKEN } from "../src/scenes/table/acts";
 
 const clock = clockNumbers();
 const night = () => {
@@ -24,6 +25,39 @@ const night = () => {
 };
 
 describe("a glass or a bottle that comes down hard breaks (B8053, batch 5)", () => {
+  it.each(["glass.You", "whiskey_bottle"])("clears %s once and starts a whole replacement moving without a second wait (B10232)", (id) => {
+    const n = night();
+    n.step(5);
+    const t = thingById(n.things, id)!;
+    const home = [t.p[0], t.p[2]];
+    t.p = [0.04, TABLE.feltY + kindOf(t.kind).size[1] / 2 + 0.05, 0.37];
+    letFly(t, [0, -6, 0]);
+    n.step(12);
+    expect(t.data.broken).toBe(true);
+    const clear = Number(t.data.brokeTick) + Math.round(BROKEN.cleanSeconds * clock.tickHz);
+    n.step(clear - n.tick());
+    expect(t.data.broken).toBe(true);
+    expect(t.data.path).not.toBe(true);
+    n.step();
+    expect(n.rows.filter(r => r.id === id && r.what === "came_back").map(r => r.tick)).toEqual([clear]);
+    // No frame of shards at the man's toss point and no hovering intact glass.
+    expect(t.data.broken).toBeUndefined();
+    expect(t.data.brokeFill).toBeUndefined();
+    expect(t.data.fill).toBe(id === "glass.You" ? 0 : 1);
+    const release = [...t.p];
+    n.step();
+    expect(t.where).toBe("air");
+    expect(t.p).not.toEqual(release);
+    const travel = Number(t.data.pathFly) + Number(t.data.pathSlide);
+    expect(travel).toBeLessThan(clock.tickHz);
+    n.step(travel - 1);
+    expect(t.where).toBe("table");
+    expect(Math.hypot(t.p[0] - home[0]!, t.p[2] - home[1]!)).toBeLessThan(0.001);
+    n.step(Math.round(config.shop.returnSeconds * clock.tickHz));
+    expect(n.rows.filter(r => r.id === id && r.what === "came_back")).toHaveLength(1);
+    expect(n.rows.filter(r => r.id === id && r.what === "landed" && r.tick >= clear).map(r => r.tick)).toEqual([clear + travel]);
+  });
+
   it("uses the drink left at impact, not the previous break of the same glass (B10190)", () => {
     const n = night();
     n.step(5);

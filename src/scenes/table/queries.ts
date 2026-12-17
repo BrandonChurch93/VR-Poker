@@ -1107,12 +1107,17 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   if ("leftTable" in t.data) delete t.data.leftTable;
   if (isCard(t) && t.data.seat !== "" && (spotOf(t) === "loose" || spotOf(t) === "fan")) t.data.spot = "row";
   startPath(t, home.at, home.q, tick, clock, guide ? { waitsWith: "man", from: hold } : { waitsWith: "man" });
-  // It leaves his hand as late as still lands it inside the time allowed.
-  const most = Math.round(config.shop.returnSeconds * clock.tickHz);
-  const takes = pathEnd(t) - tick;
-  // A guide may have spent part of its three seconds skidding. Pick it up
-  // from where it stopped and toss it as soon as it reaches the hand.
-  t.data.pathT0 = guide ? tick + guideLiftTicks(t.p, hold) : Math.max(tick + 1, tick + most - takes);
+  if (guide) {
+    // It may have spent part of its three seconds skidding. Toss as soon as the lift finishes.
+    t.data.pathT0 = tick + guideLiftTicks(t.p, hold);
+  } else if (t.data.broken !== true) {
+    // Ordinary strays leave the hand as late as still lands them inside the time allowed.
+    // A replacement has already waited for cleanup (stepBroken). Keep startPath's immediate
+    // release, or it hangs above the table into the next hand (B10232).
+    const most = Math.round(config.shop.returnSeconds * clock.tickHz);
+    const takes = pathEnd(t) - tick;
+    t.data.pathT0 = Math.max(tick + 1, tick + most - takes);
+  }
   things.happened.push({ what: "came_back", id: t.id, at: from, speed: 0, on: man });
   return true;
 };
