@@ -36,7 +36,7 @@ interface TwoRockets {
   thing: string;
   since: number;
   from: Vec3;
-  /** What the right hand held, and where the first rocket was, on that step. */
+  /** What the right hand held going into that step, and the first rocket's position on it. */
   held: string | null;
   firstAt: Vec3;
   heard: string[];
@@ -108,6 +108,8 @@ const play = (): TwoRockets => {
   const eventsBefore = night.set.shop.dispatchedEvents().length;
   const got: TwoRockets = { first, second, secondLay, saidAt: -1, thing: "", since: -1, from: [0, 0, 0], held: null, firstAt: [0, 0, 0], heard: [] };
   for (let k = 0; k < 700 && got.saidAt < 0; k++) {
+    // The shop clears the hold on this very step (B9158). Read it before stepping.
+    const held = world.hands.right.holds;
     night.engine.step(1);
     const said = shopRocketOf(world);
     if (!said) continue;
@@ -115,7 +117,13 @@ const play = (): TwoRockets => {
     got.thing = said.thing;
     got.since = said.since;
     got.from = [...said.from.p] as Vec3;
-    got.held = world.hands.right.holds ?? null;
+    got.held = held ?? null;
+    expect(world.hands.right.holds, "the launch releases the right hand").toBeNull();
+    expect(world.hands.more.right.lastHeld).toBe(first);
+    expect(world.hands.more.right.letGoAt).toBe(said.since);
+    expect(thingOf(first).where).toBe("away");
+    expect(thingOf(second).where).toBe(secondLay.where);
+    expect(thingOf(second).p).toEqual(secondLay.p);
     got.firstAt = [...thingOf(first).p] as Vec3;
   }
   got.heard = night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => e.event);
@@ -125,7 +133,7 @@ const play = (): TwoRockets => {
 describe("two bottle rockets in the room, the first held to the lit lighter in the other hand", () => {
   it("the rocket the shop says launched from the hand is the one the hand held to the flame", () => {
     const g = play();
-    const told = `the shop heard ${g.heard.join(", ") || "nothing"}; the first rocket ${g.first}, the second ${g.second} at rest ${g.secondLay.where} at ${xyz(g.secondLay.p)}; the shop first says a launched rocket with the world at tick ${g.saidAt}: the thing ${g.thing || "none"}, since ${g.since}, from ${xyz(g.from)}; on that step the right hand holds ${g.held ?? "nothing"} and the first rocket is at ${xyz(g.firstAt)}`;
+    const told = `the shop heard ${g.heard.join(", ") || "nothing"}; the first rocket ${g.first}, the second ${g.second} at rest ${g.secondLay.where} at ${xyz(g.secondLay.p)}; the shop first says a launched rocket with the world at tick ${g.saidAt}: the thing ${g.thing || "none"}, since ${g.since}, from ${xyz(g.from)}; going into that step the right hand held ${g.held ?? "nothing"} and at its end the first rocket is at ${xyz(g.firstAt)}`;
     console.log(`MEASURED ${told}`);
     expect(g.heard.filter((e) => e === "use.bottle_rocket.launch"), told).toEqual(["use.bottle_rocket.launch"]);
     expect(g.held, told).toBe(g.first);
