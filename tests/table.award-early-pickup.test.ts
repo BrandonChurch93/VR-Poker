@@ -25,6 +25,7 @@ import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { halfOf, radiusOf } from "../src/scenes/table/things";
 import { readTheList } from "../src/sound/testing/listread";
 
 vi.setConfig({ testTimeout: 600_000 });
@@ -65,6 +66,12 @@ type Rec = {
   /** by tick: what each of the player's hands holds */
   holds: Map<number, [string | null, string | null]>;
   screen: [number, number] | null;
+  /** from the push on: pairs of lying stacks the world has inside one another (more than half a millimetre both ways), by first tick */
+  inside: Map<string, number>;
+  /** from the push on: a stack in his hand the world has inside a lying stack: first and last tick, ticks the lying one is drawn there (seen) or not (unseen) */
+  heldIn: Map<string, { first: number; last: number; seen: number; unseen: number }>;
+  /** every stack at the end: where the world has it */
+  last: Map<string, { p: V3; where: string; held: string | null }>;
 };
 /** The mouse, by the night's own ticks: moved to the screen place of `at`, pressed, let up. */
 type Aim = { at: V3; moveAt: number; downAt: number; upAt: number } | null;
@@ -85,7 +92,7 @@ const play = async (aim: Aim): Promise<Rec> => {
   const w = engine.world as World;
   const seated = await seatThree("rough");
   const offSal = registerSalHandSteps(seated.men.Sal as never, config);
-  const rec: Rec = { pushed: -1, to: [], counts: [], moves: [], rows: new Map(), own: new Map(), holds: new Map(), screen: null };
+  const rec: Rec = { pushed: -1, to: [], counts: [], moves: [], rows: new Map(), own: new Map(), holds: new Map(), screen: null, inside: new Map(), heldIn: new Map(), last: new Map() };
   const moves = new Map<string, One>();
   const was = new Map<string, V3>();
   let pressedAt = -100;
@@ -143,7 +150,31 @@ const play = async (aim: Aim): Promise<Rec> => {
     rec.rows.set(T, row);
     rec.own.set(T, own);
     rec.holds.set(T, [w.hands.left.holds, w.hands.right.holds]);
+    if (rec.pushed >= 0) {
+      const lying = (w.things.list as Thing[]).filter((t) => t && t.kind === "stack" && t.where === "table" && t.heldBy === null && (t.data as Record<string, unknown>).path !== true);
+      for (let a = 0; a < lying.length; a++) for (let b = a + 1; b < lying.length; b++) {
+        const x = lying[a]!, y = lying[b]!;
+        if (Math.hypot(x.p[0] - y.p[0], x.p[2] - y.p[2]) < radiusOf(x) + radiusOf(y) - 0.0005 && Math.abs(x.p[1] - y.p[1]) < halfOf(x) + halfOf(y) - 0.0005) {
+          const k = `${short(x.id)}/${short(y.id)}`;
+          if (!rec.inside.has(k)) rec.inside.set(k, T);
+        }
+      }
+      for (const h of w.things.list as Thing[]) {
+        if (!h || h.kind !== "stack" || (h.heldBy !== "left" && h.heldBy !== "right")) continue;
+        for (const y of lying) {
+          if (!(Math.hypot(h.p[0] - y.p[0], h.p[2] - y.p[2]) < radiusOf(h) + radiusOf(y) - 0.0005 && Math.abs(h.p[1] - y.p[1]) < halfOf(h) + halfOf(y) - 0.0005)) continue;
+          const d = drawnOnMove(w, y, T);
+          const unseen = d !== null && (d.hidden === true || far(at3(d.p), at3(y.p)) > 0.001);
+          const k = `${short(h.id)} in ${short(y.id)}`;
+          const e = rec.heldIn.get(k) ?? { first: T, last: T, seen: 0, unseen: 0 };
+          e.last = T;
+          if (unseen) e.unseen++; else e.seen++;
+          rec.heldIn.set(k, e);
+        }
+      }
+    }
   }
+  for (const t of w.things.list as Thing[]) if (t && t.kind === "stack") rec.last.set(t.id, { p: at3(t.p), where: t.where, held: t.heldBy });
   count("the end");
   offSal();
   seated.leave();
@@ -261,6 +292,30 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const f = foundOf(rec, one.pushed);
     console.log(`EARLYPICK E: the stack seen on top of his pile under ${short(t.id)}'s place on tick ${tick}: ${short(seen!.id)} ${mm(seen!.p)}; ${f.text}`);
     expect(f.got?.id, "his hand takes the stack that is seen there").toBe(seen!.id);
+  });
+
+  it("I. AFTER HIS HAND IS AT THAT PLACE (read only): where the world has the undrawn stack after, and stacks the world has inside one another", async () => {
+    const one = await first();
+    const { t, tick, row } = targetOf(one, awardOf(one));
+    const rec = await once("A", () => play({ at: row.lies, moveAt: one.pushed + 2, downAt: tick, upAt: one.pushed + 135 }));
+    const got = firstHold(rec, one.pushed);
+    const places: string[] = [];
+    let was: V3 | null = null, n = 0, lastTick = tick;
+    for (const [T, rows] of rec.rows) {
+      if (T < tick) continue;
+      const r = rows.find((x) => x.key === t.key);
+      if (!r) continue;
+      lastTick = T;
+      if (!was || far(was, r.lies) > 1e-6) { n++; if (places.length < 8) places.push(`+${T - rec.pushed} ${mm(r.lies)}${r.held ? " held " + r.held : ""}`); was = r.lies; }
+    }
+    const end = (id: string): string => { const e = rec.last.get(id); return e ? `${short(id)} ${mm(e.p)} ${e.where}${e.held ? " held " + e.held : ""}` : `${short(id)} gone`; };
+    const ins = (r: Rec): string => `${r.inside.size}${r.inside.size ? " (" + [...r.inside].slice(0, 6).map(([k, T]) => `${k} +${T - r.pushed}`).join(", ") + ")" : ""}`;
+    console.log(`EARLYPICK I: his hand holds ${got ? short(got.id) + " from +" + (got.tick - rec.pushed) : "nothing"}; the world's place of ${short(t.id)} from +${tick - rec.pushed}: ${n} places: ${places.join(" -> ")} (rows to +${lastTick - rec.pushed}); at the end (+${[...rec.holds.keys()].pop()! - rec.pushed}): ${end(t.id)}${got ? "; " + end(got.id) : ""}; pairs of lying stacks inside one another from the push on: no hand ${ins(one)}, with his hand ${ins(rec)}; ${rec.counts.join(" | ")}`);
+    const column = [...rec.last].filter(([, e]) => e.where === "table" && flat(e.p, row.lies) < 0.02).sort((a, b) => a[1].p[1] - b[1].p[1]).map(([id, e]) => `${short(id)} ${(e.p[1] * 1000).toFixed(1)}`);
+    const heldIn = [...rec.heldIn].map(([k, e]) => `${k} +${e.first - rec.pushed}..+${e.last - rec.pushed} (lying one drawn there ${e.seen} ticks, not drawn there ${e.unseen})`);
+    console.log(`EARLYPICK I PILE at the end, low to high: ${column.join(", ")}`);
+    console.log(`EARLYPICK I HELD: the stack in his hand inside a lying stack of the world: ${heldIn.length}${heldIn.length ? ":\n  " + heldIn.join("\n  ") : ""}`);
+    expect(rec.pushed, "the same night").toBe(one.pushed);
   });
 
   // THE PORT ITSELF (tablePort.all, what any hand of the player's is offered: the mouse's and a tracked hand's alike;
