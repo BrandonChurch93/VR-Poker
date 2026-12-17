@@ -48,6 +48,8 @@ interface Receipt {
   /** Stack things on the table the tick before the press and two ticks after the thing is his; those of the price, by their spot. */
   stacksBefore: number; stacksAfter: number; priceStacks: Record<string, number>;
   history: { priceDollars: number }[]; boughtRows: number;
+  /** The game's hand_ended and hand_started from the debit to the thing, by tick. */
+  handEnds: number[]; handStarts: number[];
 }
 
 const priceOf = (item: ShopItemId): number => SHOP_ITEMS.find((i) => i.id === item)!.price;
@@ -57,7 +59,7 @@ const receiptOf = (seed: number, item: ShopItemId, press: number): Receipt => {
   const w = night.engine.world;
   const shop = night.set.shop.engine();
   night.setSource({ name: "scripted", at: (tick) => { const inputs = stillInputs(tick, config); if (tick - night.startTick === press) inputs.presses.push(`shop.buy:${item}`); return inputs; } });
-  const r: Receipt = { press, asked: -1, debit: -1, reach: -1, bought: -1, spends: [], otherDebits: 0, before: {}, after: {}, takes: [], touches: [], rowStacks: -1, noHand: 0, rowLast: -1, money: [], totalFirst: -1, totalLast: -1, toppedUp: 0, stacksBefore: -1, stacksAfter: -1, priceStacks: {}, history: [], boughtRows: 0 };
+  const r: Receipt = { press, asked: -1, debit: -1, reach: -1, bought: -1, spends: [], otherDebits: 0, before: {}, after: {}, takes: [], touches: [], rowStacks: -1, noHand: 0, rowLast: -1, money: [], totalFirst: -1, totalLast: -1, toppedUp: 0, stacksBefore: -1, stacksAfter: -1, priceStacks: {}, history: [], boughtRows: 0, handEnds: [], handStarts: [] };
   const stacks = () => w.things.list.filter((t) => t && t.kind === "stack");
   const price = priceOf(item);
   let lastTouch = -1;
@@ -71,6 +73,8 @@ const receiptOf = (seed: number, item: ShopItemId, press: number): Receipt => {
       if (h.kind === "money_spent" && h.what === item) { r.spends.push({ tick: now, dollars: Number(h.dollars), stacks: Number(h.stacks), to: String(h.to) }); if (r.debit < 0) r.debit = now; }
       else if (h.kind === "money_spent") r.otherDebits += 1;
       if (h.kind === "man_tops_up") r.toppedUp += Number(h.dollars);
+      if (r.debit >= 0 && h.kind === "hand_ended") r.handEnds.push(now);
+      if (r.debit >= 0 && h.kind === "hand_started") r.handStarts.push(now);
     }
     if (v.totalDollars !== r.totalFirst + r.toppedUp) r.money.push(`${now}: the table's total ${v.totalDollars}, not the ${r.totalFirst} of the first tick and the ${r.toppedUp} topped up`);
     const due = r.debit >= 0 && now >= r.debit ? price : 0;
@@ -155,6 +159,19 @@ describe("one receipt for one price, his body taken before the debit, after it, 
       console.log(`MEASURED: seed ${c.seed}, the flare pressed on ${r.press}: asked ${r.asked}, the debit ${r.debit} (${r.spends.map((s) => `${s.dollars} dollars, ${s.stacks} stacks, to ${s.to}`).join("; ")}), the reach ${r.reach}, his on ${r.bought}; his body before the debit ${JSON.stringify(r.before)}, from the debit to the reach ${JSON.stringify(r.after)}; takes ${r.takes.map((t) => `${t.since} to ${t.until}, ${t.seen} seen`).join("; ")}; touches ${r.touches.map((t) => `${t.tick}: ${t.n}, ${t.left} left`).join("; ")}; the table's total ${r.totalFirst} on the first tick, ${r.totalLast} on the last, ${r.toppedUp} topped up; stacks ${r.stacksBefore} before, ${r.stacksAfter} after, the price's ${JSON.stringify(r.priceStacks)}; history ${r.history.length}, bought ${r.boughtRows}; faults: ${faultsOf(r, "flare").join(" | ") || "none"}.`);
       expect(sum(r.before, TAKE) > 0, "the night is the case: his body is in a step of the game's before the debit, or is not").toBe(c.before);
       expect(sum(r.after, TAKE) > 0, "and between the debit and the reach").toBe(c.after);
+      expect(faultsOf(r, "flare"), "one receipt, every dollar, every stack").toEqual([]);
+    }, 120_000);
+  }
+
+  // THE HAND'S END between the payment and the thing (the lead's B9834, "hand end"): the paid order is the next
+  // hand's too. Found by a scan of 84 silent nights (seeds 18, 6, 41, 166, a press every 300 ticks from 30): 4.
+  const HAND_ENDS: readonly { seed: number; press: number }[] = [{ seed: 18, press: 4530 }, { seed: 6, press: 4230 }, { seed: 41, press: 3930 }, { seed: 166, press: 3930 }];
+  for (const c of HAND_ENDS) {
+    it(`seed ${c.seed}, the flare pressed on tick ${c.press}: the hand ends between the debit and the thing; one receipt, every dollar, every stack`, () => {
+      const r = receiptOf(c.seed, "flare", c.press);
+      console.log(`MEASURED: seed ${c.seed}, the flare pressed on ${r.press}: the debit ${r.debit}, hand_ended ${r.handEnds.join(",")}, hand_started ${r.handStarts.join(",") || "none before the thing"}, the reach ${r.reach}, his on ${r.bought}; debits ${r.spends.length}, money faults ${r.money.length}, stacks ${r.stacksBefore} before and ${r.stacksAfter} after.`);
+      expect(r.handEnds.length, "the night is the case: one hand ends after the debit and before the thing").toBe(1);
+      expect(r.handEnds[0]! > r.debit && r.handEnds[0]! < r.bought, "between them").toBe(true);
       expect(faultsOf(r, "flare"), "one receipt, every dollar, every stack").toEqual([]);
     }, 120_000);
   }
