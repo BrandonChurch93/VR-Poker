@@ -760,3 +760,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - Built, runs queued: Q9a 2a51545c702c (B10218 listread), Q9 4aaf0f18b921 (B10220 restcast), Q10 b0ef6969bb93 (B10212 syncworld-alloc, B10211 salturns and salserveanswer as patches, salfine left out). B10209 not joined: its base 025b588fb067 is not held.
 - MEASURED: shop.nomoney, markhold, onestill red on Q5, P6 and O with Q0's count (24 of 56). Seed 6 on Q5: the firecrackers order is made on 2131 and still stands on 2729; each order ahead stands about 540 ticks in taking_payment. No pin changed. The commit that slowed the line: UNKNOWN, search queued.
 - UNKNOWN: build, pack, visitor, browser list on Q6 to Q10; a real GPU; a headset.
+
+- Dec 17 ~5:47 AM MT. Private Q12 69050246d494 (B10213 3309e9f525 on Q11), Q13 d28a2bba8bd6 (B10204 2ba9f3433f). MEASURED: tsc exit 0 on both; table.broken-draw 9/9 (Q12); men.physicals 20/20 (Q13); Q11 cash-b 6 files 50/50, 360 s.
+  MEASURED: shop.onestill 21/21 at fb1b8efe867f, 1 red (8353 for 8513) at adad64a06503. Shop wire v3 patch on Q13 is a try (77ad1c901ca6), under test. Not pushed. A headset: UNKNOWN.
