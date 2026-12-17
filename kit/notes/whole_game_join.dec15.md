@@ -647,3 +647,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED timing probe (uncommitted), base against join, every tick: SEED=5 to 60000 and SEED=1987 to 70000, the rows of the men's actions and of the money's count by kind, owner, spot have the same md5.
 - MEASURED probe, SAL_OWN_RAISE.rollStep 4 and 3 on SEED=5: roll bone 59.1 mm on step 4, 62.8 mm on step 3 (bar 60).
 - IN WORK, not committed: SAL_OWN_RAISE_LYING in src/scenes/sal/built/ownroll.ts (roll step 4, three of the raise lowest, change over them, six let go on step 11). NOT MEASURED.
+
+### 9:35 PM MT Dec 16, B9680 (Sal's raise with one lying, seed 3; nothing committed, not for join)
+- MEASURED on join d0e431a6e6ac: scene.sal.body-wholestep 11 of 27 failed (parent 6ffc7f5808: 5); six more rows, all night.first seed 3, ticks 100949-100951, "take the keys". Origin NOT MEASURED (base run in work). 17 unit files (TABLE_WAIT=real): 2 files failed, 6 tests failed, 139 passed (resilience 4, private 2).
+- MEASURED, uncommitted ownroll.ts on the join, tests/table.awardride SEED=3: first way (six let go on step 11) exit 1, 2 assertions; second way (change let go a step later) exit 1, 1 assertion: Sal.18/Sal.19 +54 to +55, -6.0 to 8.6 mm; third way (no step out) exit 1, 2 assertions.
+- MEASURED cause of the one left, a draw probe: both change let go on +52; Sal.19 (the higher, to his second pile, the short way) lands on +55 at 743 mm while Sal.18 (the lower, to his first pile) still goes over that place at 751.6 mm, 57.7 mm apart in the flat.
+- IN WORK: the lower change let go with the four, the higher one step later. NOT MEASURED.
