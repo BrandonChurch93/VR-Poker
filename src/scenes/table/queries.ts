@@ -1039,7 +1039,13 @@ export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | n
     return { at: placeOf("deck").at, q: qLying(0, false) };
   }
   if (isMoney(t)) {
-    if (moneySpotOf(t) === "gone") return null;
+    // A broken roll has no home, but the one sent back from out of the dealer's reach (letgo.ts, sendBrokenRollBack;
+    // the lead's B9355): the roll place of the seat it was the roll of.
+    if (moneySpotOf(t) === "gone") {
+      if (t.kind !== "roll" || t.data.letGoBack !== true || t.owner === null) return null;
+      const spot = moneySpots(t.owner as SeatName).roll;
+      return { at: spot.at, q: qLying(spot.yaw) };
+    }
     if (moneySpotOf(t) === "pot" || t.owner === null) {
       const place = potPlace(Number(t.data.potPlace ?? 0));
       return { at: place.at, q: qLying(place.yaw) };
