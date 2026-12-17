@@ -25,6 +25,7 @@ import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePeanut, no
 import { DODGE_ARG, isRetreat, noteDodge, RETREAT_ACTION, retreatAsked, retreatMayBegin } from "../../men/dodge";
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
+import { rollBreakStampWaits } from "../built/rollbreak";
 import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf, holdPointOf } from "../../table/cards";
@@ -1036,6 +1037,17 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         // money" never came, so the fine lay untaken and the stack's sound was not written).
         else if (!may || (may.action === "answer" && r.action === "take the money")) may = r;
       } else if (r.look !== undefined) lookTo = r.look;
+    }
+    // A BREAK ASKED WHILE HE SERVES IS NOT LOST (the lead's B9368, Dec 16, 2026: "preventing composite debit/serve
+    // overlapped break ... no autonomous moving money, no queue loss"). MEASURED by the joiner on 9a396f0539, mouse
+    // night 1987, four buys: the fourth buy's debit broke the roll on tick 6149 while he was still in "serve" (since
+    // 5924, his hand on its way home after the thing lay); a reaction does not begin in a serve (below), so his
+    // "break a roll" was dropped, the table saw it in nothing he had still to do and wrote the roll and its five
+    // stacks ALONE at +4. Now, while the roll's stamp still waits for his action, the reaction is asked again on
+    // his next step: it stands in his inbox on every tick (the table waits for it: handsteps.ts,
+    // `rollActionToCome`) and he begins it on the first step the serve is over. The serve is not cut.
+    if (me === "Sal" && s.action === "serve" && musts.length === 0 && inbox.some((r) => r.action === ROLL_BREAK_ACTION && !r.must) && rollBreakStampWaits(world.things)) {
+      s.inbox.push({ action: ROLL_BREAK_ACTION, look: "You" });
     }
     // His cards have landed and no action of the game of his is going (the dealer's deal): what waited for
     // them is his to do now, as an action of the game.
