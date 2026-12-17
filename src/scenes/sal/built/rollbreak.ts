@@ -382,6 +382,46 @@ export const ROLL_HOME = {
   apartMostM: 0.09,
   /** A wad with the pot's part on it (`rollHomeHoldOut`): how far in the highest stack of the pillar his hold stands. */
   wadInM: 0.002,
+  /**
+   * A STACK OF THE PLAYER'S THAT RIDES OUT OF HIS GRIP (the lead's B9942, Dec 17, 2026: "the lonely fifth stack in
+   * column two of change stack.You.16, seed 6, 61.2 vs 60 mm ... a fit without disturbing any other stack or the
+   * existing two-in-column case ... no bar changes"). MEASURED (night seed 6, the break of tick 68928, rough,
+   * every tick of its 109 in his hand): two of the player's three stacks land in one pile, the third alone in the
+   * other; that one rode 45.6 mm under the tip of his ring finger and 40.9 mm from it flat, 61.2 mm from the
+   * nearest bone. `bones`: the bones of his right hand from his hold on that carry, the same on every tick of it.
+   * A stack whose middle rides further than `barM` from every one of them (the table's own bar,
+   * tests/table.awardride) rides flat toward the one that needs the least, as far as brings it within `gripM` of
+   * it (5.0 mm that one), and goes from there to its place when he lets it go. None that rides within the bar is
+   * moved. (Lifted to him instead, MEASURED: the table's way of the pot's two stacks went that much higher over it.)
+   */
+  barM: 0.06,
+  gripM: 0.058,
+  bones: [
+    [-0.0289, 0.0056, -0.0702], [0.0366, 0.0588, 0.0181], [0.0534, 0.0636, 0.0561], [0.0685, 0.0584, 0.0812],
+    [-0.0486, 0.0168, 0.0499], [-0.041, 0.0175, 0.0843], [-0.0324, 0.011, 0.1072], [0.0082, 0.0448, 0.0287],
+    [0.0242, 0.0488, 0.0719], [0.0392, 0.0422, 0.1005], [-0.0202, 0.0308, 0.0393], [-0.0078, 0.0333, 0.0803],
+    [0.0042, 0.0266, 0.1066], [0.03, 0.0322, -0.0503], [0.0633, 0.0442, -0.0331], [0.0893, 0.0508, -0.016],
+  ] as readonly (readonly [number, number, number])[],
+};
+/**
+ * How far, flat (x, z), a stack of the player's rides from its place under his hold toward a bone of his hand
+ * (`ROLL_HOME.bones`): `from` is its middle from his hold. [0, 0] for one within the bar, and for one no bone is over.
+ */
+export const rollHomeIn = (from: Readonly<Vec3>): readonly [number, number] => {
+  let near = Infinity;
+  let least = Infinity;
+  let by: readonly [number, number] = [0, 0];
+  for (const b of ROLL_HOME.bones) {
+    const flat = Math.hypot(b[0] - from[0], b[2] - from[2]);
+    const up = Math.abs(b[1] - from[1]);
+    near = Math.min(near, Math.hypot(flat, up));
+    if (up >= ROLL_HOME.gripM || flat <= 0) continue;
+    const shift = Math.max(0, flat - Math.sqrt(ROLL_HOME.gripM * ROLL_HOME.gripM - up * up));
+    if (shift >= least) continue;
+    least = shift;
+    by = [((b[0] - from[0]) / flat) * shift, ((b[2] - from[2]) / flat) * shift];
+  }
+  return near <= ROLL_HOME.barM ? [0, 0] : by;
 };
 
 /**
@@ -658,12 +698,14 @@ export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forw
       }
       return { touch, letGo: far, holdAt: (tick: number) => at(Math.min(tick, far)) };
     }
+    // (one that would ride out of his grip rides that much nearer a bone of his hand, flat: `ROLL_HOME.bones`)
+    const side = rollHomeIn([to[0] - out[0], to[1] - out[1], to[2] - out[2]]);
     return {
       touch,
       letGo,
       holdAt: (tick: number) => {
         const h = hold(clamp(tick, touch, letGo));
-        return [to[0] + h[0] - out[0], to[1] + h[1] - out[1], to[2] + h[2] - out[2]];
+        return [to[0] + side[0] + h[0] - out[0], to[1] + h[1] - out[1], to[2] + side[1] + h[2] - out[2]];
       },
     };
   };
