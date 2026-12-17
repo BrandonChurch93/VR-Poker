@@ -524,9 +524,11 @@ export const settleTakingPayment = (
       // is `waiting`, paid, Sal in his rest, and its reach begins when room is made.
       taking.paid = true;
       const h = gate.handTakes;
-      if (h && (h.owed || h.room || h.rollBroken)) {
-        // His hand can come to this price, or change is on its way: it is taken before the reach (above, from the
-        // next tick: the table sees the spend then).
+      if (h) {
+        // A table is there (B9353): no reach on the tick of the debit, room for the price or none. The table writes
+        // the price's row on the next tick and the wait above reads it (`priceOwed`): the reach begins when no
+        // stack of a price is left to take, never before. With no table at all (a bench with no `handTakes`) there
+        // is no price to take and the reach begins here, as it did.
         taking.priceDueSince = safeTick;
         if (h.rollBroken) taking.changeDue = true;
       } else beginReach();
