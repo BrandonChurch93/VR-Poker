@@ -15,6 +15,7 @@ import { setPictureTOnce } from "./hands.helpers";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { stillInputs, type FiveFingers, type HandInput, type HandSide, type Inputs, type InputSource, type Pose, type Vec3 } from "../src/core/world";
+import { Game } from "../src/game/game";
 import { gripFor } from "../src/hands/grips";
 import { dist, lerp, lerp3, qAxis, qConj, qMul, qSlerp, rot, sub } from "../src/hands/math";
 import { movesSystem } from "../src/hands/moves";
@@ -89,9 +90,10 @@ const seat = (side: HandSide, give: (hp: HandPose) => HandInput = toInput) => {
   const engine = createEngine({ seed: 14, config, systems: [handsSystem(tablePort), movesSystem(tablePort), tableSystem], source });
   setPictureTOnce(engine.world);
   if (GAME) {
-    // only what the hands read of the game: whose turn it is and what it costs him (no game system runs here)
+    // No game system runs here, but the table also reads the view (including player.hasKeys).
+    // Start with a complete view and set the two facts the hands read for this turn.
     engine.world.game.pending = { actor: GAME.actor, what: "turn" };
-    engine.world.game.view = { turn: GAME.actor, toCallStacks: GAME.toCallStacks } as unknown as typeof engine.world.game.view;
+    engine.world.game.view = { ...new Game({ seed: engine.world.seed }).view(), turn: GAME.actor, toCallStacks: GAME.toCallStacks };
   }
   let knocks = 0;
   let tick = 0;
@@ -813,13 +815,15 @@ describe("an open hand's tap on his own lying cards", () => {
       return st !== undefined && st.landedOn !== null && cards.has(st.landedOn);
     });
   };
-  const SPOTS: Record<HandSide, Vec3[]> = { left: [], right: [] };
+  // A filtered run must not depend on another test having measured the grid first.
+  const measured: Partial<Record<HandSide, Vec3[]>> = {};
+  const spotsFor = (side: HandSide) => (measured[side] ??= onHisCards(side));
 
   for (const side of ["left", "right"] as const) {
     it(`while a check would be legal, names the hand for one tick, on the lift, and sends no move: every spot of the ${side} box that lands on a card of his`, () => {
-      SPOTS[side] = onHisCards(side);
-      expect(SPOTS[side].length, `${side}: spots of the grid on his cards`).toBe(25);
-      for (const spot of SPOTS[side]) {
+      const spots = spotsFor(side);
+      expect(spots.length, `${side}: spots of the grid on his cards`).toBe(25);
+      for (const spot of spots) {
         const label = `${side} ${spot[0]}, ${spot[2]}`;
         const r = withGame(CHECK, () => tapAt(side, spot));
         expect(r.strikes.length, `${label}: one strike`).toBe(1);
@@ -833,9 +837,10 @@ describe("an open hand's tap on his own lying cards", () => {
   it("raises nothing while no check is legal: a bet to answer, another man's turn, no turn at all", () => {
     let runs = 0;
     for (const side of ["left", "right"] as const) {
-      expect(SPOTS[side].length).toBe(25);
+      const spots = spotsFor(side);
+      expect(spots.length).toBe(25);
       for (const game of [{ actor: "You", toCallStacks: 1 }, { actor: "Sal", toCallStacks: 0 }, null] as const) {
-        for (const spot of SPOTS[side]) {
+        for (const spot of spots) {
           const r = withGame(game, () => tapAt(side, spot));
           runs++;
           expect(r.strikes.length).toBe(1);
@@ -894,8 +899,9 @@ describe("an open hand's tap on his own lying cards", () => {
 
   it("a hand that stays down on his cards, comes up late or closes there is not named; a fist's rap there still sends its one move and is not named", () => {
     for (const side of ["left", "right"] as const) {
-      expect(SPOTS[side].length).toBe(25);
-      for (const spot of SPOTS[side].filter((_, i) => i % 6 === 0)) {
+      const spots = spotsFor(side);
+      expect(spots.length).toBe(25);
+      for (const spot of spots.filter((_, i) => i % 6 === 0)) {
         const label = `${side} ${spot[0]}, ${spot[2]}`;
         for (const way of ["stay", "late lift", "closes at once"] as const) {
           const r = withGame(CHECK, () => tapAt(side, spot, way));
