@@ -21,6 +21,16 @@ const replay = () => {
 };
 
 describe("a grip from above a stacked pile", () => {
+  it("does not offer a surrendered roll by name or by reach (B10191)", () => {
+    const { world, top, picks } = replay();
+    top.kind = "roll";
+    expect(tablePort.playersLying?.(world, top.id)).toBe(true);
+    expect(picks()).toContain(top.id);
+    top.data.spot = "gone";
+    expect(tablePort.playersLying?.(world, top.id)).toBe(false);
+    expect(picks()).not.toContain(top.id);
+  });
+
   // B10187: first closing points from the seed-7 award, before and
   // after the dealer's hand leaves. No hit id is supplied by the source.
   const closes: [number, "left" | "right", Vec3, Vec3, Vec3, Vec3][] = [

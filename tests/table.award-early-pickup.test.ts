@@ -56,6 +56,8 @@ type One = { key: string; id: string; man: string; kind: string; sent: number; n
   mine?: number;
   /** THE PORT: ticks it is offered to a hand (tablePort.all) while it is not drawn where the world has it; the first and last such tick */
   early?: number; earlyFirst?: number; earlyLast?: number;
+  /** B10191: an explicit name can ask the hand to slide a distant stack back. */
+  namedEarly?: number; namedThere?: number;
   /** THE PORT: the first tick it is offered at rest and drawn where the world has it */
   there?: number };
 type Row = { id: string; key: string; drawn: V3 | null; lies: V3; part: string; held: string | null; path: boolean };
@@ -174,6 +176,10 @@ const play = async (aim: Aim, opt: Opt = {}): Promise<Rec> => {
         if (seen && far(seen, at3(t.p)) > 1e-6) m.drawnLast = T;
         const notThere = drawn !== null && (drawn.hidden === true || (seen !== null && far(seen, at3(t.p)) > 0.001));
         if (offered.has(t.id) && notThere) { m.early = (m.early ?? 0) + 1; m.earlyFirst ??= T; m.earlyLast = T; }
+        if (t.owner === "You" && t.where === "table" && t.heldBy === null && !d.path && tablePort.playersLying?.(w, t.id)) {
+          if (notThere) m.namedEarly ??= T;
+          else if (m.rest !== undefined) m.namedThere ??= T;
+        }
         if (offered.has(t.id) && !notThere && m.rest !== undefined && t.heldBy === null && m.there === undefined) m.there = T;
         if (drawn || t.heldBy !== null) row.push({ id: t.id, key, drawn: seen, lies: at3(t.p), part: drawn ? String(drawn.part) : "", held: t.heldBy, path: d.path === true });
       } else if (t.owner === "You" && t.where === "table" && t.heldBy === null && d.path !== true) own.push({ id: t.id, p: at3(t.p), offered: offered.has(t.id) });
@@ -504,6 +510,16 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const rows = earlyRows(awardOf(rec));
     console.log(`EARLYPICK F: ${rows.length} of ${awardOf(rec).length} stacks of the award offered while not drawn there${rows.length ? ":\n  " + rows.join("\n  ") : ""}`);
     expect(rows, "OFFERED WHERE IT IS NOT DRAWN").toEqual([]);
+  });
+  it("P. NAMED RETURN: the reverse stroke cannot take an award before the same stack can be touched (B10191)", async () => {
+    const award = awardOf(await first());
+    expect(award.length).toBeGreaterThan(0);
+    const early = award.filter(m => m.namedEarly !== undefined).map(m => [short(m.id), m.namedEarly! - m.sent]);
+    expect(early, "a named return was allowed while the dealer was still moving the money").toEqual([]);
+    for (const m of award) {
+      expect(m.there, m.id).toBeDefined();
+      expect(m.namedThere, m.id).toBe(m.there);
+    }
   });
   it("G. THE PORT, THE MEN'S OWN PUSHES: no stack a man pushes to the pot is offered to a hand while it is not drawn where the world has it", async () => {
     const rec = await first();
