@@ -1137,6 +1137,52 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
       if (meets(at.p[0], at.p[2], yawOnWay, g, 0, kindOf(t.kind).size)) at.p[1] = Math.max(at.p[1], g.p[1] + halfOf(under) + halfOf(t));
     }
   }
+  // A STACK OF A MAN'S PUSH THAT GOES ON FROM HIS HAND STAYS OVER THE ONE IT LAY ON (the lead's B10009 and B10017,
+  // Dec 17, 2026: "the after-release pile crossings ... narrowly address stack identity/path"). A man takes the top
+  // stacks of his felt piles in one grip; they ride his hand a stack's height apart, and from the tick after his
+  // let go each goes on alone at the height its own way asks. From one pile they ask the same. MEASURED before
+  // (tests/table.release-crossing on a545ef52b4, the keys matched with four stacks a man, seed 7, the three men
+  // drawn): Donnie.10/.12 were drawn a whole stack (6.0 mm) in one another for 9 ticks, Donnie.11/.13 for 5,
+  // Vince.10/.12 for 4, Vince.11/.13 for 5 and Sal.10/.12 for 15, each pair one that lay on the other; and two of
+  // his two piles whose ways cross, Vince.10/.13, a whole stack deep for 3 ticks. Now, as it goes:
+  //   - while its outline is over a stack of its own push that lay under it where it was taken (as that one is
+  //     drawn on the tick), it is no lower than on that one's top: what the return's stacks are asked above, and
+  //     Donnie's rail pile below;
+  //   - while its outline is over another stack of its own push, of his other pile, that is drawn going or landed
+  //     and is less than a stack's height from it in height, it is on that one's top. Of the two, the one that lay
+  //     the higher where it was taken gives way (of two as high, the later taken): one order for the whole push,
+  //     so each asks only those before it and it cannot cycle.
+  // Drawn only: no place on the felt, no tick, no owner and no count is touched, and one that rides is the hand's
+  // (the men's givers'). Not asked of the rail pile Donnie slides (its own lines below, as before), of a stack out
+  // of a hand or of a man's own break.
+  if (!bare && at.part === "goes" && t.kind === "stack" && move.of > 1 &&
+      (move.kind === "ante" || move.kind === "bet" || move.kind === "raise" || move.kind === "call") &&
+      !on.alone && !move.fromHand && typeof t.data.mvOwn !== "number" && hadIt === steps.letGo &&
+      !(move.seat === "Donnie" && hyp2(move.from[0], move.from[2]) > TABLE.feltRadius)) {
+    const size = kindOf(t.kind).size;
+    const seen = memo ?? new Map<string, DrawnOnMove | null>();
+    const before: { g: Readonly<Thing>; layUnder: boolean }[] = [];
+    for (const under of list) {
+      if (!under || under === t || under.kind !== "stack" || under.data.mvSeat !== move.seat || under.data.mvKind !== move.kind ||
+          under.data.mvFirst !== move.first || under.data.mvSince !== move.actionSince ||
+          under.data.mvFromHand === true || typeof under.data.mvOwn === "number" || under.where === "away") continue;
+      const fy = Number(under.data.mvFy);
+      const lower = fy < move.from[1] - 1e-6 || (Math.abs(fy - move.from[1]) <= 1e-6 && Number(under.data.mvNth) < Number(t.data.mvNth));
+      if (!lower) continue;
+      const layUnder = fy < move.from[1] - 1e-6 &&
+          stacksMeet(move.from[0], move.from[2], fromYaw, Number(under.data.mvFx), Number(under.data.mvFz), fin(under.data.fromYaw, 0));
+      const was = drawnSeen(world, under, tick, seen);
+      if (was?.hidden || (!was && under.where === "man")) continue;
+      if (!layUnder && was && was.part !== "goes" && was.part !== "landed") continue;
+      before.push({ g: was ? { ...under, p: was.p, q: was.q } : under, layUnder });
+    }
+    // The lowest first: one it is put on may bring it under the next.
+    before.sort((a, b) => a.g.p[1] - b.g.p[1] || (a.g.id < b.g.id ? -1 : 1));
+    for (const { g, layUnder } of before) {
+      if (!meets(at.p[0], at.p[2], yawOnWay, g, 0, size)) continue;
+      if (layUnder || (at.p[1] < g.p[1] + size[1] && at.p[1] > g.p[1] - size[1])) at.p[1] = Math.max(at.p[1], g.p[1] + size[1]);
+    }
+  }
   // Donnie slides a reserve pile off the rail in one grip, top stack first
   // in the move's list. Keep its physical order while the outlines still
   // meet. Only ask lower layers, so the support chain cannot cycle.
