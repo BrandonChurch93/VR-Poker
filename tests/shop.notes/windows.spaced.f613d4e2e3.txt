@@ -1,0 +1,98 @@
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+SEED 2, series spaced: the night 23521 ticks, 15 orders in the line.
+  n item | press, head (+ticks from the press), debit, reach, slide, end | press to end | the whole stand by his body: take + serve + must = sum; free in talk, behind a game flag, in a take-off, open | the slide cut
+  1 glass | 30, 31 (+1), 32, 705, 906, 985 | 955, served | 300 + 225 + 184 = 709; 62, 177, 0, 6 | no
+  2 beer | 985, 986 (+1), 1493, 2189, 2338, 2417 | 1432, served | 300 + 283 + 596 = 1179; 0, 248, 0, 4 | no
+  3 dice | 2417, 2418 (+1), 2743, 3120, 3424, 3503 | 1086, served | 300 + 357 + 120 = 777; 293, 7, 0, 8 | no
+  4 peanuts | 3503, 3504 (+1), 3701, 4004, 4350, 4429 | 926, served | 300 + 321 + 240 = 861; 55, 5, 0, 4 | no
+  5 darts | 4429, 4430 (+1), 4448, 4804, 4953, 5032 | 603, served | 300 + 226 + 0 = 526; 22, 47, 0, 7 | no
+  6 ball | 5032, 5033 (+1), 5596, 6009, 6277, 6356 | 1324, served | 300 + 275 + 232 = 807; 259, 232, 0, 25 | no
+  7 quarters | 6356, 6357 (+1), 6942, 7476, 7625, 7704 | 1348, served | 300 + 227 + 656 = 1183; 0, 18, 0, 146 | no
+  8 camera | 7704, 7705 (+1), 8390, 8692, 8920, 8999 | 1295, served | 300 + 306 + 424 = 1030; 42, 135, 0, 87 | no
+  9 boombox | 8999, 9000 (+1), 9064, 10173, 10460, 10539 | 1540, served | 600 + 283 + 584 = 1467; 45, 7, 0, 20 | no
+  10 whiskey_bottle | 12939, 12940 (+1), 13288, 13784, 14580, 14659 | 1720, served | 300 + 275 + 984 = 1559; 135, 12, 0, 13 | no
+  11 glass | 14659, 14660 (+1), 14793, 15096, 15349, 15428 | 769, served | 300 + 224 + 104 = 628; 131, 2, 0, 7 | no
+  12 beer | 15428, 15429 (+1), 16093, 16396, 16704, 16783 | 1355, served | 300 + 282 + 212 = 794; 273, 220, 0, 67 | no
+  13 dice | 16783, 16784 (+1), 16821, 17180, 17549, 17628 | 845, served | 300 + 268 + 228 = 796; 35, 6, 0, 7 | no
+  14 peanuts | 17628, 17629 (+1), 17689, 18373, 18522, 18601 | 973, served | 300 + 284 + 0 = 584; 380, 2, 0, 6 | no
+  15 ball | 18901, 18902 (+1), 18952, 19652, 20445, 20524 | 1623, served | 300 + 272 + 698 = 1270; 0, 78, 0, 274 | no
+  PRESS TO END (ticks): n 15, least 603, median 1295, 9 in 10 under 1623, most 1720; over 5400: 0 (late at the head 0; take + serve + must alone over 5400: 0).
+  AT THE HEAD, mean of 15 served: head to debit 282, debit to reach 507, reach to slide 317, slide 79 (uncut: 2 + 300 + 149 + 79).
+  WINDOWS between his musts: 67; of 79 ticks and more 43, of 228 and more 24, of 528 and more 10; n 67, least 4, median 120, 9 in 10 under 648, most 1164.
+  MUSTS begun: 69; dated under 79 ticks ahead: 38 {"call the ante":1,"ante":3,"shuffle":3,"knock":2,"deal the draw":6,"call for the cards":1,"read a hand":6,"pull in the pot":1,"deal":2,"break a roll":1,"slide stacks back":1,"take stacks back":1,"push the pot":3,"gather the cards":3,"take a fold":1,"call":2,"show his cards":1}.
+  A STEP OF THE GAME'S PAST ITS TICK: 2468 ticks under his take, 866 under his serve.
+  THE GAME'S OWN COUNTS of a due step held: for his hands {"take":574,"serve":237,"swap":0,"clear":0,"longest":289,"let":0,"bySeat":{"Vince":285,"Sal":237,"Donnie":289}}; at the gate of the rows by his take 0 ticks, by seat {}; with no press: for his hands {"take":0,"serve":0,"swap":0,"clear":0,"longest":0,"let":0,"bySeat":{}}, by his take 0, by seat {}.
+  THE PLAYER'S TURN: the two nights wait for the same things for 46 waits of 348 (no press) and 111; in them 8 waits for the player; begun later than with no press: 0, earlier: 0; n 8, least 0, median 0, 9 in 10 under 0, most 0.
+
+SEED 1, series spaced: the night 47162 ticks, 26 orders in the line.
+  n item | press, head (+ticks from the press), debit, reach, slide, end | press to end | the whole stand by his body: take + serve + must = sum; free in talk, behind a game flag, in a take-off, open | the slide cut
+  1 whiskey_bottle | 30, 31 (+1), 32, 765, 966, 1045 | 1015, served | 300 + 225 + 140 = 665; 1, 346, 0, 2 | no
+  2 glass | 1045, 1046 (+1), 1277, 1872, 2101, 2180 | 1135, served | 300 + 226 + 596 = 1122; 0, 8, 0, 4 | no
+  3 beer | 2180, 2181 (+1), 2245, 2756, 2998, 3077 | 897, served | 300 + 324 + 104 = 728; 155, 5, 0, 8 | no
+  4 dice | 3077, 3078 (+1), 3145, 3448, 3920, 3999 | 922, served | 300 + 365 + 240 = 905; 4, 8, 0, 4 | no
+  5 peanuts | 3999, 4000 (+1), 4142, 4492, 5144, 5223 | 1224, served | 300 + 507 + 280 = 1087; 124, 4, 0, 8 | no
+  6 darts | 5223, 5224 (+1), 6238, 6772, 6921, 7000 | 1777, served | 300 + 224 + 656 = 1180; 397, 77, 0, 122 | no
+  7 ball | 7000, 7001 (+1), 7010, 7604, 7856, 7935 | 935, served | 300 + 250 + 368 = 918; 0, 9, 0, 7 | no
+  8 quarters | 7935, 7936 (+1), 8350, 8739, 8888, 8967 | 1032, served | 300 + 227 + 48 = 575; 316, 8, 0, 132 | no
+  9 camera | 8967, 8968 (+1), 9055, 9758, 9907, 9986 | 1019, served | 300 + 226 + 400 = 926; 28, 0, 0, 64 | no
+  10 hairspray | 10286, 10287 (+1), 10463, 10764, 10913, 10992 | 706, served | 300 + 224 + 0 = 524; 0, 0, 0, 181 | no
+  11 lighter | 12792, 12793 (+1), 13279, 14704, 14853, 14932 | 2140, served | 300 + 224 + 975 = 1499; 193, 140, 0, 307 | no
+  12 whiskey_bottle | 14932, 14933 (+1), 15858, 16312, 16461, 16540 | 1608, served | 300 + 283 + 52 = 635; 332, 315, 169, 156 | no
+  13 glass | 16540, 16541 (+1), 16797, 17100, 17249, 17328 | 788, served | 300 + 175 + 52 = 527; 0, 4, 0, 256 | by "take a fold" 7 ticks in
+  14 beer | 17328, 17329 (+1), 17501, 18075, 18226, 18305 | 977, served | 300 + 232 + 240 = 772; 150, 16, 0, 38 | no
+  15 dice | 18305, 18306 (+1), 19625, 20004, 20154, 20233 | 1928, served | 300 + 283 + 280 = 863; 572, 13, 167, 312 | no
+  16 darts | 20533, 20534 (+1), 21045, 21435, 21636, 21715 | 1182, served | 300 + 227 + 362 = 889; 3, 287, 0, 2 | no
+  17 ball | 21715, 21716 (+1), 21729, 22264, 22817, 22896 | 1181, served | 300 + 260 + 596 = 1156; 3, 10, 0, 11 | no
+  18 quarters | 22896, 22897 (+1), 23135, 23436, 23717, 23796 | 900, served | 300 + 363 + 52 = 715; 110, 0, 0, 74 | no
+  19 camera | 23796, 23797 (+1), 23873, 24584, 25028, 25107 | 1311, served | 600 + 418 + 264 = 1282; 15, 6, 0, 7 | no
+  20 hairspray | 25407, 25408 (+1), 26038, 26396, 26695, 26774 | 1367, served | 300 + 270 + 260 = 830; 149, 13, 0, 374 | no
+  21 flare | 32174, 32175 (+1), 33641, 33944, 34093, 34172 | 1998, served | 300 + 224 + 965 = 1489; 1, 126, 140, 241 | no
+  22 firecrackers | 34172, 34173 (+1), 34398, 34831, 34980, 35059 | 887, served | 300 + 230 + 0 = 530; 237, 22, 0, 97 | no
+  23 bottle_rocket | 35059, 35060 (+1), 35113, 35816, 36032, 36111 | 1052, served | 300 + 239 + 156 = 695; 37, 171, 0, 148 | no
+  24 extinguisher | 36111, 36112 (+1), 37210, 37692, 38140, 38219 | 2108, served | 300 + 283 + 668 = 1251; 368, 20, 258, 210 | no
+  25 clippers | 38219, 38220 (+1), -1, -1, -1, 39372 | 1153, left in "waiting" | 0 + 60 + 648 = 708; 143, 212, 0, 89 | -
+  26 lighter | 39672, 39673 (+1), 39674, 40084, 40233, 40312 | 640, served | 300 + 224 + 104 = 628; 0, 5, 0, 6 | no
+  PRESS TO END (ticks): n 26, least 640, median 1135, 9 in 10 under 1998, most 2140; over 5400: 0 (late at the head 0; take + serve + must alone over 5400: 0).
+  AT THE HEAD, mean of 25 served: head to debit 387, debit to reach 511, reach to slide 251, slide 79 (uncut: 2 + 300 + 149 + 79).
+  WINDOWS between his musts: 132; of 79 ticks and more 86, of 228 and more 49, of 528 and more 20; n 132, least 4, median 128, 9 in 10 under 604, most 1852.
+  MUSTS begun: 132; dated under 79 ticks ahead: 75 {"call the ante":2,"ante":6,"shuffle":7,"deal":6,"take a fold":5,"deal the draw":10,"pull in the pot":2,"fold":1,"break a roll":1,"read a hand":11,"push the pot":5,"gather the cards":4,"push a bet":1,"dealer draws":2,"call for the cards":2,"show his cards":4,"call":4,"knock":1,"match the keys":1}.
+  A STEP OF THE GAME'S PAST ITS TICK: 3889 ticks under his take, 1517 under his serve.
+  THE GAME'S OWN COUNTS of a due step held: for his hands {"take":141,"serve":486,"swap":0,"clear":578,"longest":181,"let":0,"bySeat":{"Sal":1064,"Donnie":141}}; at the gate of the rows by his take 0 ticks, by seat {}; with no press: for his hands {"take":0,"serve":0,"swap":0,"clear":0,"longest":0,"let":0,"bySeat":{}}, by his take 0, by seat {}.
+  THE PLAYER'S TURN: the two nights wait for the same things for 44 waits of 322 (no press) and 224; in them 5 waits for the player; begun later than with no press: 1, earlier: 0; n 5, least 0, median 0, 9 in 10 under 56, most 56; the most, 56 ticks, before tick 6137 (ante/Sal then ante/You), his body in it {"open":27,"game":59}.
+
+SEED 4, series spaced: the night 43791 ticks, 24 orders in the line.
+  n item | press, head (+ticks from the press), debit, reach, slide, end | press to end | the whole stand by his body: take + serve + must = sum; free in talk, behind a game flag, in a take-off, open | the slide cut
+  1 dice | 30, 31 (+1), 32, 426, 575, 654 | 624, served | 300 + 226 + 88 = 614; 0, 7, 0, 2 | no
+  2 peanuts | 654, 655 (+1), 1065, 1600, 2117, 2196 | 1542, served | 300 + 285 + 648 = 1233; 0, 306, 0, 2 | no
+  3 darts | 2196, 2197 (+1), 2201, 2512, 2661, 2740 | 544, served | 300 + 227 + 0 = 527; 5, 5, 0, 6 | no
+  4 ball | 2740, 2741 (+1), 2909, 3348, 3668, 3747 | 1007, served | 300 + 374 + 184 = 858; 54, 88, 0, 6 | no
+  5 quarters | 3747, 3748 (+1), 3849, 4268, 4417, 4496 | 749, served | 300 + 228 + 160 = 688; 43, 9, 0, 8 | no
+  6 camera | 4496, 4497 (+1), 4830, 5642, 5915, 5994 | 1498, served | 600 + 285 + 284 = 1169; 116, 104, 0, 108 | no
+  7 boombox | 5994, 5995 (+1), 6828, 7508, 7657, 7736 | 1742, served | 600 + 225 + 292 = 1117; 166, 281, 151, 26 | no
+  8 hairspray | 7736, 7737 (+1), 9081, 9384, 9600, 9679 | 1943, served | 300 + 242 + 648 = 1190; 451, 203, 0, 98 | no
+  9 beer | 12379, 12380 (+1), 14141, 14829, 14978, 15057 | 2678, served | 300 + 225 + 760 = 1285; 472, 42, 562, 316 | no
+  10 dice | 15057, 15058 (+1), 15117, 15512, 15661, 15740 | 683, served | 300 + 282 + 52 = 634; 39, 2, 0, 7 | no
+  11 peanuts | 15740, 15741 (+1), 16867, 17284, 17433, 17512 | 1772, served | 300 + 227 + 292 = 819; 400, 272, 0, 280 | no
+  12 darts | 17512, 17513 (+1), 17517, 18098, 18399, 18478 | 966, served | 300 + 257 + 296 = 853; 98, 10, 0, 4 | no
+  13 camera | 19078, 19079 (+1), 19616, 20860, 21054, 21133 | 2055, served | 600 + 269 + 865 = 1734; 3, 51, 0, 266 | no
+  14 hairspray | 21433, 21434 (+1), -1, -1, -1, 21725 | 292, left in "waiting" | 0 + 0 + 0 = 0; 138, 6, 0, 147 | -
+  15 peanuts | 25033, 25034 (+1), 25246, 26653, 26916, 26995 | 1962, served | 300 + 287 + 790 = 1377; 107, 107, 0, 370 | no
+  16 darts | 26995, 26996 (+1), 27405, 27713, 27976, 28055 | 1060, served | 300 + 259 + 136 = 695; 191, 36, 0, 137 | no
+  17 ball | 28055, 28056 (+1), 28189, 28599, 28748, 28827 | 772, served | 300 + 267 + 160 = 727; 30, 9, 0, 5 | no
+  18 quarters | 28827, 28828 (+1), 29543, 29972, 30141, 30220 | 1393, served | 300 + 304 + 280 = 884; 183, 14, 0, 311 | no
+  19 hairspray | 30820, 30821 (+1), 31013, 31403, 31604, 31683 | 863, served | 300 + 227 + 323 = 850; 3, 7, 0, 2 | no
+  20 flare | 31683, 31684 (+1), 31917, 32613, 32762, 32841 | 1158, served | 300 + 229 + 596 = 1125; 0, 28, 0, 4 | no
+  21 firecrackers | 32841, 32842 (+1), 33005, 33424, 33594, 33673 | 832, served | 300 + 247 + 0 = 547; 207, 61, 0, 16 | no
+  22 bottle_rocket | 33673, 33674 (+1), 33759, 34212, 34363, 34442 | 769, served | 300 + 228 + 56 = 584; 81, 96, 0, 7 | no
+  23 extinguisher | 34442, 34443 (+1), 34733, 35324, 35473, 35552 | 1110, served | 300 + 285 + 52 = 637; 227, 238, 0, 7 | no
+  24 lighter | 36152, 36153 (+1), 36154, 36741, 37016, 37095 | 943, served | 300 + 240 + 191 = 731; 22, 183, 0, 6 | by "read a hand" 72 ticks in
+  PRESS TO END (ticks): n 24, least 292, median 1060, 9 in 10 under 1962, most 2678; over 5400: 0 (late at the head 0; take + serve + must alone over 5400: 0).
+  AT THE HEAD, mean of 23 served: head to debit 396, debit to reach 561, reach to slide 209, slide 79 (uncut: 2 + 300 + 149 + 79).
+  WINDOWS between his musts: 118; of 79 ticks and more 78, of 228 and more 55, of 528 and more 23; n 118, least 4, median 172, 9 in 10 under 668, most 1848.
+  MUSTS begun: 119; dated under 79 ticks ahead: 74 {"call the ante":3,"ante":6,"shuffle":6,"deal":6,"call":3,"take a fold":3,"dealer draws":4,"raise":3,"call for the cards":2,"read a hand":12,"pull in the pot":2,"deal the draw":8,"show his cards":3,"push the pot":5,"gather the cards":6,"slide stacks back":2}.
+  A STEP OF THE GAME'S PAST ITS TICK: 5109 ticks under his take, 1122 under his serve.
+  THE GAME'S OWN COUNTS of a due step held: for his hands {"take":0,"serve":410,"swap":0,"clear":305,"longest":165,"let":0,"bySeat":{"Sal":715}}; at the gate of the rows by his take 0 ticks, by seat {}; with no press: for his hands {"take":0,"serve":0,"swap":0,"clear":0,"longest":0,"let":0,"bySeat":{}}, by his take 0, by seat {}.
+  THE PLAYER'S TURN: the two nights wait for the same things for 53 waits of 341 (no press) and 204; in them 7 waits for the player; begun later than with no press: 2, earlier: 0; n 7, least 0, median 0, 9 in 10 under 528, most 528; the most, 528 ticks, before tick 1009 (ante/Sal then ante/You), his body in it {"serve":265,"game":293}.
+
+ALL SEEDS, series spaced: PRESS TO END (ticks): n 65, least 292, median 1086, 9 in 10 under 1943, most 2678; over 5400: 0 of 65; served 63.
