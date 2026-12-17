@@ -36,7 +36,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ShopItemId } from "../src/shop/catalog";
 import { readTheList } from "../src/sound/testing/listread";
-import { LOCKOUT_TICKS, PLATE_TICKS, playNight, type Left, type Tally } from "./shop.nomoney-nights";
+import { LOCKOUT_TICKS, MADE_EAR_TICKS, MADE_SEED, PLATE_TICKS, playMadeNight, playNight, type Left, type Tally } from "./shop.nomoney-nights";
 
 const FILE = join(dirname(fileURLToPath(import.meta.url)), "shop.nomoney.pins.json");
 const ME = "tests/shop.nomoney.pins.tool.ts";
@@ -225,20 +225,20 @@ const main = async (): Promise<void> => {
     else if (taken) refused.push(`${key} (${offeredBroken})`);
   }
 
-  // The made night of seed 18: six presses, the lighter leaves, G1.02 begins once.
+  // Do not truncate the first refusal's observation at a time derived from the old pins.
   {
-    const MADE: readonly { tick: number; item: ShopItemId }[] = [{ tick: 30, item: "boombox" }, { tick: 60, item: "camera" }, { tick: 90, item: "extinguisher" }, { tick: 120, item: "bottle_rocket" }, { tick: 150, item: "tonic" }, { tick: 180, item: "lighter" }];
-    const got = playNight(18, false, pins.made.lighterLeft + 4000, MADE, 1200, undefined, ME);
+    const { got, tally, problem } = playMadeNight(WHOLE, ME);
+    const name = `the made night of seed ${MADE_SEED}`;
     const o = got[0];
-    const holds = o !== undefined && o.item === "lighter" && o.pressed === 181 && o.dollars === 0 && o.price === 10 && shortHolds(o, false) === null && o.shortsBefore === 0 && o.lastG102 === null && o.earLines.length === 1 && o.earLines[0].startsWith("G1.02@") && got.filter((g) => g.left <= o.left + 1200).length === 1;
+    const holds = problem === null && tally.over && o !== undefined && o.item === "lighter" && o.pressed === 181 && o.dollars === 0 && o.price === 10 && shortHolds(o, false) === null && o.shortsBefore === 0 && o.lastG102 === null && o.earLines.length === 1 && o.earLines[0].startsWith("G1.02@") && got.filter((g) => g.left <= o.left + MADE_EAR_TICKS).length === 1;
     if (holds) {
       const fresh = { lighterLeft: o.left, g102: Number(o.earLines[0].slice("G1.02@".length)) };
       const changed = fresh.lighterLeft !== pins.made.lighterLeft || fresh.g102 !== pins.made.g102;
       if (changed) moved += 1;
-      lines.push(`the made night of seed 18: ${changed ? "TICKS MOVED" : "as pinned"}: ${move("the lighter left", pins.made.lighterLeft, fresh.lighterLeft)}, ${move("G1.02 began", pins.made.g102, fresh.g102)}`);
+      lines.push(`${name}: ${changed ? "TICKS MOVED" : "as pinned"}: ${move("the lighter left", pins.made.lighterLeft, fresh.lighterLeft)}, ${move("G1.02 began", pins.made.g102, fresh.g102)}; five served; observed to ${tally.lastTick}`);
       next.made = fresh;
     } else {
-      differs("made", "the made night of seed 18", "the lighter does not leave as the row has it, or G1.02 does not begin once after it", JSON.stringify(pins.made), got.map((g) => `${shown(g)}; buy.short before ${g.shortsBefore}; lines of G1.m02 in 1,200 ticks [${g.earLines.join(",")}]`).join(" | ") || "none", []);
+      differs("made", name, problem ?? "the night did not end, the lighter did not leave as pinned, or G1.02 did not begin once", JSON.stringify(pins.made), got.map((g) => `${shown(g)}; buy.short before ${g.shortsBefore}; lines of G1.m02 in 1,200 ticks [${g.earLines.join(",")}]`).join(" | ") || "none", []);
       if (accept.has("made")) refused.push("made (it holds no case to take: the row is to be looked at by hand)");
     }
   }
