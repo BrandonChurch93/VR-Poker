@@ -3268,12 +3268,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * height; on the way (across at the hand's height turning about its own middle, then straight down: putDown) at
    * every `stepM` its outline `clearM` from every thing that stands over its underside, and the wrist within the
    * arm there and at the place. None clear: a box taken from the floor goes back to the floor (backToFloor); else
-   * it is lowered as before. A thrown box is let go before this is asked. On a table that has no freePlace call
+   * it is lowered as before. `seek` (release, B10811): the rail places are asked whatever the lowered place meets. A thrown box is let go before this is asked. On a table that has no freePlace call
    * (a fake) nothing is asked, and the hand goes as it went.
    */
   const ASIDE = { clearM: 0.005, stepM: 0.02, railStepRad: Math.PI / 36, railSteps: 18 } as const;
   /** Null: it is lowered as before (nothing asked, or the place is clear). Else the pose that lays it aside, or `to` null: none is clear. */
-  const asideOf = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape, laid: HandPose): { to: HandPose | null } | null => {
+  const asideOf = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape, laid: HandPose, seek = false): { to: HandPose | null } | null => {
     const told = askedNow as { id: string; gave: [number, number] | null } | null;
     if (shape.kind !== "boombox" || !shape.boxHalf || !HOVER.onArm || !told || told.id !== shape.id) return null;
     if (rot(shape.q, [0, 1, 0])[1] < 0.999) return null;
@@ -3291,8 +3291,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const wrist = BOUND.on ? onArm(side, laid.p, BOUND_FULL_M) : laid.p;
     const turned = qMul(laid.q, qConj(h.q));
     const lowered = add(wrist, rot(turned, sub(shape.p, h.p)));
-    if (told.gave && Math.hypot(lowered[0] - told.gave[0], lowered[2] - told.gave[1]) < 1e-3) return null;
-    if (!meets(lowered, qMul(turned, shape.q), -Infinity)) return null;
+    if (!seek && told.gave && Math.hypot(lowered[0] - told.gave[0], lowered[2] - told.gave[1]) < 1e-3) return null;
+    if (!seek && !meets(lowered, qMul(turned, shape.q), -Infinity)) return null;
     const S = shoulderNow(side, c);
     const full = Math.min(ARM_FULL_M, BOUND.on ? BOUND_FULL_M : Infinity) - 1e-6;
     const arm = sub(h.p, shape.p);
@@ -3679,7 +3679,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // (the boombox: not into what stands on the table. ASIDE, above)
     const aside = !back && cash?.kind === "boombox" ? asideOf(world, side, h, cash, laidOnFelt) : null;
     if (aside && !aside.to && floorLift) back = backToFloor(world, side, h, laidOnFelt, undefined, true);
-    putDown(world, side, h, laidOnFelt, freed, back, !!floorLift, back ? null : (aside?.to ?? null));
+    // A SUPPORT HE REACHES COMES BEFORE THE FLOOR (the lead's B10811: "prioritize a reachable support if one exists ...
+    // Keep the safe return when there genuinely is no supported placement"). MEASURED before this (the stock boombox,
+    // two orders, night.later, seed 1987): lifted from the floor, the pointer stood on the felt, let go at rest: the
+    // table's free place on the felt was 841 and 848 mm from the shoulder (the arm: 560), and the box went back to
+    // the floor. So where the floor is asked for a box lifted from it and the pointer is over the felt (backToFloor's
+    // own reading of it: the pointer left on the floor beside the chair is not), a clear rail place within the arm is
+    // sought first (asideOf, every check of it on this tick); none: the floor, as before.
+    let rail: HandPose | null = null;
+    if (back && !aside && floorLift && cash) {
+      const at = aim(), lay = port.layout(world);
+      if (Math.hypot(at[0], at[2]) <= (lay.feltRadius ?? lay.tableRadius)) rail = asideOf(world, side, h, cash, laidOnFelt, true)?.to ?? null;
+    }
+    if (rail) back = null;
+    putDown(world, side, h, laidOnFelt, freed, back, !!floorLift, back ? null : (rail ?? aside?.to ?? null));
   };
   const putDown = (world: Readonly<World>, side: HandSide, h: Hand, laidOnFelt: HandPose, freed: HandPose | null, back: HandPose | null, floorLift: boolean, aside: HandPose | null = null) => {
     if (h.holds === null) return;
