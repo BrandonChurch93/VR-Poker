@@ -769,3 +769,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - Dec 17 ~6:22 AM MT. Q16-Q22 hold B10217's dd34386990 (held by the lead, B10234): not candidates. New private line on Q15 without it: Q23 aef9985ffb9a B10232, Q24 1b8bf4acb5a4 B10227, Q25 c7dc7bb4d316 onestill test, Q26 b3a90aad2e06 B10231, Q27 7fb789a6b759 B10215, Q28 70c4da9185d5 B10196 as four patches, Q29 730cb4f45c0a B10239 frost test; trial Q30/Q31 B10237 tests.
   MEASURED: Q18 cash controls 12 files 106/106; Q19 onestill 21/21, the patched file on fb1b8efe867f (sealed beer) 1 red of 21; Q20 joined-comeback 73/73; Q28 tsc exit 0. Not pushed. A headset: UNKNOWN.
+
+### Dec 17, 6:30 AM MT — heartbeat (whole_game_joiner)
+- MEASURED Q28 70c4da9185d5 (private): gestures 2 rows red of 4 (rough and film "acts seen on the actual route"), faces 2 files 99/99; before-control Q27 7fb789a6b759 faces 2 red of 95 (F1.12, spoken handoff).
+- B10245 (tests/engine.night-lobby-reset.test.ts only) built as side trial L1 d4c4a59012fb on Q32, not on the line; queued with a Q32 before-control.
+- Queue running: Q28 g_10 six + markhold, then Q29, Q31, Q32, L1, tip-b, Q13 ballback/by-hands, g_19. Nothing pushed but this note. A headset: UNKNOWN.
