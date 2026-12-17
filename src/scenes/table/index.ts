@@ -571,7 +571,8 @@ export const system: System = {
     delete world.things.owed;
     delete world.things.owedTaken;
     delete world.things.owedTakes;
-    setTable(world.things);
+    // The night's own starting money (ctx.config.game), so the felt holds what the game counts (the lead's B9736).
+    setTable(world.things, ctx.config.game);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
     for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };
