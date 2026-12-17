@@ -1,0 +1,145 @@
+// SAL'S OWN ROLL, BROKEN FOR A CALL OF HIS (the lead's B9582, Dec 16, 2026: "own Sal's call of six at 61363: supply a
+// deterministic failing witness and implement the missing Sal own roll path").
+//
+// WHAT WAS MEASURED IN THE NIGHT (tests/table.awardride, night.first, seed 1987, no flags): roll.Sal.0 out of Sal's
+// money on tick 61363, five stacks made on that tick at his hold point, stamped "call 1/6 .. 5/6 from his hand",
+// nothing of the break stamped as his hand's move: the roll goes to his hold point alone.
+//
+// A MADE WORLD (no seed or tick of the night is written here): Sal has one stack lying in his piles and one roll; a
+// call of six breaks the roll. The giver is HIS REAL ONE, registered as his scene registers it
+// (src/scenes/sal/built/index.ts: registerSalHandSteps), on the rough men seated from the files on disk.
+// The made world writes his action on the push's tick; the game writes it a tick later.
+// Nothing here says his real hand reaches any of it: the distances are printed, not judged.
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import type { ManName } from "../src/game/events";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { system } from "../src/scenes/table";
+import { moneyOf, potOf, pushToPot, worthOf } from "../src/scenes/table/money";
+import { forgetNoSteps, noSteps } from "../src/scenes/table/handsteps";
+import { stepsOnMove } from "../src/scenes/table/onmove";
+import { bakeSalHoldTracks, registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { playedFor } from "../src/scenes/sal/built/played";
+import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
+import { readTheList } from "../src/sound/testing/listread";
+
+const clock = clockNumbers(config);
+const MAN = "Sal" as ManName;
+const WORTH = Math.round(config.game.rollValue / config.game.stackValue);
+const CALL = WORTH + 1;
+const LEN = Math.round(clock.tickHz * 0.9);
+const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+const mm = (p: readonly number[]) => `(${p.map((q) => (q * 1000).toFixed(0)).join(", ")})`;
+
+let seated: SeatedMen;
+const takeAway: (() => void)[] = [];
+beforeAll(async () => {
+  await readTheList();
+  seated = await seatThree("rough");
+}, 120000);
+afterAll(() => seated?.leave());
+afterEach(() => {
+  while (takeAway.length) takeAway.pop()!();
+  forgetNoSteps();
+});
+
+const night = () => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = () => {
+    world.tick = tick;
+    system.step(world, stillInputs(tick, config), tick, ctx);
+    tick++;
+  };
+  for (let i = 0; i < 30; i++) step();
+  // Made: of his stacks only the first lies in his piles; his first roll lies where the table laid it.
+  const stacks = moneyOf(world.things, MAN).filter((t) => t.kind === "stack");
+  const lies = stacks[0]!;
+  for (const t of stacks.slice(1)) { t.owner = null; t.data.spot = "gone"; t.where = "away"; }
+  const rolls = moneyOf(world.things, MAN).filter((t) => t.kind === "roll");
+  const roll = rolls[0]!;
+  for (const t of rolls.slice(1)) { t.owner = null; t.data.spot = "gone"; t.where = "away"; }
+  const counts = () => ({ his: worthOf(moneyOf(world.things, MAN)), pot: worthOf(potOf(world.things)) });
+  const man = (action: string, variant: number, since: number, until: number) => {
+    (world.men as Record<string, unknown>)[MAN] = { action, variant, actionSince: since, actionUntil: until, args: [], queue: [] };
+  };
+  return { world, step, lies, roll, counts, man, now: () => tick };
+};
+
+const run = (variant: number) => {
+  const { world, step, lies, roll, counts, man, now } = night();
+  takeAway.push(registerSalHandSteps(seated.men.Sal as never, config));
+  const lay: Vec3 = [roll.p[0], roll.p[1], roll.p[2]];
+  const liesAt: Vec3 = [lies.p[0], lies.p[1], lies.p[2]];
+  const before = counts();
+  const madeBefore = world.things.list.filter((t) => t && t.kind === "stack" && t.id.startsWith(`stack.${MAN}.`)).length;
+  const F = now();
+  man("call", variant, F, F + LEN);
+  const took = pushToPot(world.things, MAN, CALL, F, clock, { seat: MAN, kind: "call" });
+  const after = counts();
+  const five = world.things.list.filter((t): t is Thing => !!t && t.kind === "stack" && t.id.startsWith(`stack.${MAN}.`)).slice(madeBefore);
+  const atBreak = {
+    roll: { seat: roll.data.mvSeat, kind: roll.data.mvKind, own: roll.data.mvOwn, spot: roll.data.spot },
+    five: five.map((t) => ({ id: t.id, at: [t.p[0], t.p[1], t.p[2]] as Vec3, seat: t.data.mvSeat, kind: t.data.mvKind, own: t.data.mvOwn, fromRoll: far([t.p[0], 0, t.p[2]], [lay[0], 0, lay[2]]) })),
+  };
+  // Every tick of his action and 60 after: the money, and whether each piece of the break that is on a move has a hand's steps.
+  let off = 0, alone = 0;
+  const withSteps = new Set<string>();
+  const stepless = new Map<string, number>();
+  for (let k = 0; k < LEN + 60; k++) {
+    if (now() === F + LEN) man("idle", 0, F + LEN, F + LEN + 6000);
+    step();
+    const tick = now();
+    const c = counts();
+    if (c.his !== after.his || c.pot !== after.pot) off++;
+    if (roll.data.mvAlone === true) alone++;
+    for (const t of [roll, lies, ...five]) {
+      if (typeof t.data.mvKind !== "string" || t.where === "away") continue;
+      if (stepsOnMove(world.things.list as Thing[], t)) withSteps.add(t.id);
+      else if (t.data.path === true) stepless.set(t.id, (stepless.get(t.id) ?? 0) + 1);
+    }
+  }
+  // Where his two hold points go on the performance his body plays for this call (printed only).
+  const tracks = bakeSalHoldTracks(seated.men.Sal as never);
+  const name = playedFor("call", variant, new Set(tracks.keys())).name;
+  const track = name ? tracks.get(name) : undefined;
+  const near = (pts: readonly Vec3[] | undefined, to: Vec3) => (pts && pts.length ? Math.min(...pts.map((p) => far(p, to))) : NaN);
+  const reach = { clip: name, steps: track ? track.R.length : 0, rollR: near(track?.R, lay), rollL: near(track?.L, lay), liesR: near(track?.R, liesAt), liesL: near(track?.L, liesAt) };
+  return { F, lay, liesAt, before, after, took, atBreak, off, alone, withSteps: [...withSteps].sort(), stepless: [...stepless].sort(), counted: [...noSteps].filter(([k]) => k.startsWith(`${MAN} `)).sort(), reach, rollEnd: { where: roll.where, alone: roll.data.mvAlone === true } };
+};
+
+describe("Sal's own roll, broken for a call of six, is his hand's move (B9582)", () => {
+  for (const variant of [0, 1, 2]) {
+    it(`call variant ${variant}: one lying stack and the five of his roll`, () => {
+      const r = run(variant);
+      console.log(
+        `SAL OWN ROLL call variant ${variant}, performance ${r.reach.clip} (${r.reach.steps} steps): the push on tick ${r.F}, his action "call" from it, ${LEN} ticks. ` +
+          `His roll lay at ${mm(r.lay)} mm, his one stack at ${mm(r.liesAt)} mm. His money ${r.before.his} -> ${r.after.his}, the pot ${r.before.pot} -> ${r.after.pot}; ticks the money differs after: ${r.off}. ` +
+          `ON THE BREAK'S TICK the roll: seat ${String(r.atBreak.roll.seat)} kind ${String(r.atBreak.roll.kind)} own mark ${String(r.atBreak.roll.own)}; the ${r.atBreak.five.length} made: ` +
+          r.atBreak.five.map((t) => `${t.id.replace("stack.", "")} at ${mm(t.at)} (${(t.fromRoll * 1000).toFixed(1)} mm flat from the roll) ${String(t.kind)} own ${String(t.own)}`).join("; ") +
+          `. OVER THE ACTION pieces with a hand's steps: ${r.withSteps.join(", ") || "none"}; on a way with none (id, ticks): ${r.stepless.map(([id, n]) => `${id} ${n}`).join(", ") || "none"}; ` +
+          `counted with no steps: ${r.counted.map(([k, n]) => `${k} ${n}`).join(", ") || "none"}; ticks the roll is marked gone alone: ${r.alone}; the roll at the end: ${r.rollEnd.where}. ` +
+          `NEAREST HIS HOLD POINTS COME on that performance (printed, not judged): to the roll right ${(r.reach.rollR * 1000).toFixed(1)} mm, left ${(r.reach.rollL * 1000).toFixed(1)} mm; to the lying stack right ${(r.reach.liesR * 1000).toFixed(1)} mm, left ${(r.reach.liesL * 1000).toFixed(1)} mm.`,
+      );
+      // The game's counts are as ever: six of his in the pot, none made or lost.
+      expect(r.took, "stacks the push took").toHaveLength(CALL);
+      expect(r.after.his + r.after.pot, "his money and the pot").toBe(r.before.his + r.before.pot);
+      expect(r.off, "ticks the money differs after the push").toBe(0);
+      // THE WITNESS: the break is written as his own hand's move on its tick.
+      expect({ seat: r.atBreak.roll.seat, kind: r.atBreak.roll.kind, own: r.atBreak.roll.own }, "the roll on the break's tick").toEqual({ seat: MAN, kind: "roll_in", own: r.F });
+      expect(r.atBreak.five, "the stacks made of the roll").toHaveLength(WORTH);
+      for (const t of r.atBreak.five) {
+        expect(t.own, `${t.id}: the break's mark`).toBe(r.F);
+        expect(t.fromRoll, `${t.id}: made at the roll's place, flat metres from it`).toBeLessThan(1e-6);
+      }
+      // And it stays his hand's: the roll is never sent alone, no piece of it is on a way with no hand's steps.
+      expect(r.alone, "ticks the roll is marked gone alone").toBe(0);
+      expect(r.stepless, "pieces on a way with no hand's steps").toEqual([]);
+      expect(r.counted, "moves of his counted with no steps").toEqual([]);
+      expect(r.withSteps, "the roll has a hand's steps").toContain(`roll.${MAN}.0`);
+    });
+  }
+});
