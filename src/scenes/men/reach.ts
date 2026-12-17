@@ -45,7 +45,7 @@ import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3, World } from "../../core/world";
 import { TABLE_GUARD_ROWS } from "./tableguard.rows";
-import { registerHandSteps, registerOwnBreak, registerTouchTick, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver, type TouchNamer } from "../table/handsteps";
+import { moveOf, registerHandSteps, registerOwnBreak, registerTouchTick, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver, type TouchNamer } from "../table/handsteps";
 import { pathEnd } from "../table/cards";
 import { moneySpots, pileSpots, placeOf, TABLE } from "../table/layout";
 import { kindOf } from "../table/kinds";
@@ -79,6 +79,9 @@ export const REACH = {
   wristOverM: 0.015,
   /** The hand's last step with a stack, toward the pot, to the clip's push pose: over the table's first step of a thing that goes on alone (0.05), under its most in a tick (0.06). Metres. */
   shoveM: 0.051,
+  /** Over what lies under the money in his hand (`liftsOn`): the most the grip rises ahead of a need in a step, and the most it comes down in one, metres. */
+  wadUpM: 0.018,
+  wadDownM: 0.012,
   /**
    * TRIAL, the fourth form of the follow (the lead's B5372 (4), Dec 9, 2026; bars in
    * kit/notes/men_follow_hand_bars4.txt): the hand goes on at once after its last let go, and what is DRAWN of it
@@ -209,8 +212,8 @@ export type ThingsOf = { readonly things?: Readonly<World["things"]>; readonly t
 
 /** Null: his two piles. Or the flat place of a stack that lies on neither. */
 type Where = readonly [number, number] | null;
-/** The stacks of one grab that lie on his two piles: by pile, the height of the highest and of the lowest (NaN: none). */
-interface Wad { top: [number, number]; low: [number, number] }
+/** By grab (null: none): on each whole step of the clip, how much higher the grip stands, metres (`liftsOn`). */
+type Lifts = readonly (Float64Array | null)[];
 
 /** One grab of a clip: the two fingers whose pads stand over pile 0 and pile 1 at its touch. */
 export interface Grab {
@@ -715,51 +718,135 @@ export const makeReach = (
   };
 
   /**
-   * THE HAND OVER A WAD (the lead's B10053, Dec 17, 2026: "fix the regression under Donnie's lowest bundle in the
-   * actual grip; use pad lift for all of a three-bundle hold ... Do not trade one overlap for another"). The
-   * clips' push poses have the pad one stack over the felt. Two or three stacks of one pile under one pad ride
-   * it as they stood, 6.0 mm apart: the lowest came down under the felt's top (MEASURED on a545ef52b4, seed 7:
-   * Donnie's match of the keys with five, two stacks 5.6 mm under on 5 ticks each; with four, one). The hand
-   * comes down no further than where the lowest stack of a pile it has lies on the felt: on such a step the
-   * grip stands that much higher, the pads and all it holds with it. `wadLift`: how much, on a step of a grab.
-   * It is the body's and the hold's alike (the body reads the wads off the stamps; the giver sees one move and
-   * has none: the namer, which has the world, says the hold with it).
+   * THE HAND OVER WHAT LIES UNDER THE MONEY IT HAS (the lead's B10053, Dec 17, 2026: "fix the regression under
+   * Donnie's lowest bundle in the actual grip; use pad lift for all of a three-bundle hold ... Do not trade one
+   * overlap for another"; and B10075, a TRIAL: "lifting the hand JUST while the held money would hit an existing
+   * pile, smoothly up and down before release. No retiming, shift of landing targets, impulses or change to
+   * money, moves or ordinary unobstructed pushes"). The clips' push poses bring the pad down to one stack over
+   * the felt, a few centimetres from where the stack lay. MEASURED on a545ef52b4, seed 7, a match of the keys
+   * with five from piles of 8 and 7: the lower stacks of a wad under one pad came 5.6 mm under the felt's top,
+   * and the held stacks went through the stacks left on his own pile (Donnie 336 pair ticks, Vince 224).
+   * `liftsOfMove`: by grab and by the clip's whole step, how much higher the grip stands, the pads and all it
+   * holds with it: (1) where a pile gives the grab two stacks or more, by what the lowest would be under the
+   * felt's top; (2) by what a held stack would be under the top of a stack of his own that lies under it (flat
+   * boxes that overlap, each as it is turned). The grip rises ahead of a need by no more than `wadUpM` a step
+   * and comes down by no more than `wadDownM`; on the touch's step it is the clip's (the stack lies there).
+   * After the let go the hand alone comes down, to nought before the next grab's touch. No tick, target or
+   * stack is changed; a push with nothing under it and no wad has no lift (null) and is as it was.
+   * IT IS READ OFF THE MOVE ALONE (the lead's B10125, Dec 17, 2026: "the lift inside the giver"): the table
+   * writes on every stack of a push where all of them lay and where his other stacks lay on that tick
+   * (handsteps.ts, `stampOver`: the move's `push` and `lying`). The giver's hold has the lift, so the table's
+   * steps, the namer's and the drawing are one; the drawn body reads the same two lists off a stack of the
+   * push in the world (`liftsOn`) and keeps them for the way down after the last has landed. A move with
+   * neither list (a made one, the player's) is as it was.
    */
-  const gW = new THREE.Vector3();
-  const tW = new THREE.Quaternion();
-  const vW = new THREE.Vector3();
-  const footOf = (track: Track, pair: number, pile: number, top: number, step: number): number => {
-    const s = Math.min(track.steps - 1, Math.max(0, step));
-    const grab = track.grabs[pair]!;
-    wantAt(track, s, track.pairs.map((_, q) => (q === pair ? top : NaN)), track.pairs.map(() => null), gW, tW);
-    track.hand[s]!.decompose(_c, qClip, _scale);
-    return vW.copy(track.pad.get(grab.fingers[pile]!)![s]!).sub(grab.grip).multiply(_scale).applyQuaternion(tW).add(gW).y - grab.underM;
-  };
-  const wadLift = (track: Track, pair: number, step: number, wad: Wad | undefined): number => {
-    if (!wad) return 0;
-    const [touch, letGo] = track.pairs[pair]!;
-    if (step <= touch || step > letGo) return 0;
-    let lift = 0;
-    for (let pile = 0; pile < 2; pile++) {
-      const top = wad.top[pile]!, low = wad.low[pile]!;
-      // (one stack of a pile: the clip's own pose has it on the felt)
-      if (!Number.isFinite(top) || !(top - low > 1e-6)) continue;
-      const lowAt = low + footOf(track, pair, pile, top, step) - footOf(track, pair, pile, top, touch);
-      lift = Math.max(lift, TABLE.feltY + REACH.stackM / 2 - lowAt);
+  const plainOf = new WeakMap<object, { track: Track; pair: number; pile: number; at: (step: number, out: THREE.Vector3) => THREE.Vector3 }>();
+  const liftsKept = new WeakMap<object, Map<number, { lifts: Lifts | null; tick: number }>>();
+  const [stackWide, stackHigh, stackDeep] = kindOf("stack").size;
+  /** Do two stacks' flat boxes overlap, seen from above? Each by its middle and its turn. */
+  const flatOver = (ax: number, az: number, ta: number, bx: number, bz: number, tb: number): boolean => {
+    const axes = [[Math.cos(ta), -Math.sin(ta)], [Math.sin(ta), Math.cos(ta)], [Math.cos(tb), -Math.sin(tb)], [Math.sin(tb), Math.cos(tb)]] as const;
+    for (const [ux, uz] of axes) {
+      const reach = (t: number) => Math.abs(ux * Math.cos(t) - uz * Math.sin(t)) * stackWide / 2 + Math.abs(ux * Math.sin(t) + uz * Math.cos(t)) * stackDeep / 2;
+      if (Math.abs((bx - ax) * ux + (bz - az) * uz) > reach(ta) + reach(tb) - 1e-6) return false;
     }
-    return lift;
+    return true;
   };
-  /** The wads of a move's grabs off its stacks' stamps (`from`, `nth`, `of`): his two piles' stacks only. */
-  const wadsOf = (track: Track, stacks: readonly { nth: number; of: number; from: Readonly<Vec3> }[]): Wad[] => {
-    const wads: Wad[] = track.pairs.map(() => ({ top: [NaN, NaN], low: [NaN, NaN] }));
-    for (const t of stacks) {
-      if (elsewhere(t.from[0], t.from[2])) continue;
-      const wad = wads[pairOf(t.nth, t.of, track.pairs.length)]!;
-      const pile = Math.hypot(t.from[0] - spots[0]![0], t.from[2] - spots[0]![1]) <= Math.hypot(t.from[0] - spots[1]![0], t.from[2] - spots[1]![1]) ? 0 : 1;
-      if (!(t.from[1] <= wad.top[pile]!)) wad.top[pile] = t.from[1];
-      if (!(t.from[1] >= wad.low[pile]!)) wad.low[pile] = t.from[1];
+  const liftA = new THREE.Vector3();
+  // (by the push's list, frozen and one for one text: handsteps.ts, `laysOf`)
+  const liftsRead = new WeakMap<object, { track: Track; lying: object; lifts: Lifts | null }[]>();
+  /** The lifts of the push `move` is a stack of, on `track`, off its two lists. Null: none. */
+  const liftsOfMove = (move: Readonly<HandMove>, track: Track): Lifts | null => {
+    const { push, lying } = move;
+    if (!push || !lying || push.length !== move.of || move.seat !== seat || move.thingKind !== "stack" || !PUSH_KINDS.has(move.kind) || move.ownBreak !== undefined || move.fromHand) return null;
+    let read = liftsRead.get(push);
+    if (!read) liftsRead.set(push, read = []);
+    const was = read.find((r) => r.track === track && r.lying === lying);
+    if (was) return was.lifts;
+    const held: { pair: number; pile: number; from: Vec3; yaw: number; at: (step: number, out: THREE.Vector3) => THREE.Vector3; at0: THREE.Vector3 }[] = [];
+    push.forEach((lay, nth) => {
+      // (each stack of the push as its own move has it, with no lift: its grab, its pile, its pad's way)
+      const from: Vec3 = [lay[0], lay[1], lay[2]];
+      const steps = stepsWith({ ...move, nth, from }, true);
+      const plain = steps ? plainOf.get(steps) : undefined;
+      if (!plain || plain.track !== track) return;
+      held.push({ pair: plain.pair, pile: plain.pile, from, yaw: lay[3], at: plain.at, at0: plain.at(track.pairs[plain.pair]![0], new THREE.Vector3()) });
+    });
+    let any = false;
+    const lifts = track.pairs.map(([touch, letGo], pair) => {
+      const mine = held.filter((h) => h.pair === pair);
+      if (!mine.length) return null;
+      const wad = [0, 1].map((pile) => mine.filter((h) => h.pile === pile).length > 1);
+      const lift = new Float64Array(track.steps);
+      let most = 0;
+      for (let step = touch + 1; step <= letGo; step++) {
+        let need = 0;
+        for (const h of mine) {
+          h.at(step, liftA);
+          const x = h.from[0] + liftA.x - h.at0.x, z = h.from[2] + liftA.z - h.at0.z;
+          const under = h.from[1] + liftA.y - h.at0.y - stackHigh / 2;
+          if (wad[h.pile]) need = Math.max(need, TABLE.feltY - under);
+          for (const o of lying) {
+            const over = o[1] + stackHigh / 2 - under;
+            if (over > need && over > 1e-6 && flatOver(x, z, h.yaw, o[0], o[2], o[3])) need = over;
+          }
+          // (the stacks a later grab of this push takes lie there until it does)
+          for (const o of held) {
+            const over = o.from[1] + stackHigh / 2 - under;
+            if (o.pair > pair && over > need && over > 1e-6 && flatOver(x, z, h.yaw, o.from[0], o.from[2], o.yaw)) need = over;
+          }
+        }
+        lift[step] = need;
+        most = Math.max(most, need);
+      }
+      if (!(most > 1e-9)) return null;
+      for (let step = letGo - 1; step > touch; step--) lift[step] = Math.max(lift[step]!, lift[step + 1]! - REACH.wadUpM);
+      for (let step = touch + 2; step <= letGo; step++) lift[step] = Math.max(lift[step]!, lift[step - 1]! - REACH.wadDownM);
+      // (after the let go: the hand alone, down to nought before the next grab's touch or the clip's end)
+      const end = pair + 1 < track.pairs.length ? track.pairs[pair + 1]![0] : track.steps;
+      const down = Math.max(REACH.wadDownM, end - letGo > 1 ? lift[letGo]! / (end - letGo - 1) : Infinity);
+      for (let step = letGo + 1; step < end; step++) lift[step] = Math.max(0, lift[step - 1]! - down);
+      any = true;
+      return lift;
+    });
+    const answer = any ? lifts : null;
+    read.push({ track, lying, lifts: answer });
+    return answer;
+  };
+  /**
+   * The drawn body's: the lifts of his push that began on `since`, read off the first stack of it in the world
+   * that still has its stamp (`liftsOfMove`: what the giver gave each of them). Kept by the world it was read
+   * in, for the hand's way down after the last of them has landed and lost its stamp.
+   */
+  const liftsOn = (world: ThingsOf, track: Track, since: number): Lifts | null => {
+    const things = world.things;
+    if (!things) return null;
+    const tick = world.tick ?? -1;
+    let kept = liftsKept.get(things);
+    if (!kept) liftsKept.set(things, kept = new Map());
+    let was = kept.get(since);
+    // (the same world gone back in time: read anew)
+    if (was && tick < was.tick) was = undefined;
+    if (was && was.tick === tick) return was.lifts;
+    for (const t of things.list) {
+      if (!t || t.kind !== "stack") continue;
+      const d = t.data;
+      if (!d || d.mvSeat !== seat || d.mvSince !== since || !PUSH_KINDS.has(d.mvKind as HandMoveKind) || typeof d.mvPush !== "string") continue;
+      const move = moveOf(t, [t.p[0], t.p[1], t.p[2]]);
+      const name = move ? clipOf(move.action, move.variant) : undefined;
+      if (!move || !name || tracks.get(name) !== track) continue;
+      const lifts = liftsOfMove(move, track);
+      if (kept.size > 64) kept.clear();
+      kept.set(since, { lifts, tick });
+      return lifts;
     }
-    return wads;
+    return was ? was.lifts : null;
+  };
+  /** The grip's lift on a step of the clip: the most of its grabs' (one grab's at a time: each is nought outside its own steps). */
+  const liftAt = (lifts: Lifts | null, step: number): number => {
+    let most = 0;
+    if (lifts) for (const lift of lifts) if (lift) most = Math.max(most, lift[Math.min(lift.length - 1, Math.max(0, step))]!);
+    return most;
   };
 
   /** A stack that lies on neither pile (one he was topping up with, still at the place it comes up from): its flat place. */
@@ -1052,8 +1139,7 @@ export const makeReach = (
     return late <= 0 ? step : step <= first + late ? Math.round((step * first) / (first + late)) : step - late;
   };
   /** His stacks on the move of the action he is doing: the top one of each grab, and the place of the highest of the move as the stamps have it. Null: none. */
-  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean; call: string; bare: boolean; two: boolean; wads: Wad[] } | null => {
-    const stacks: { nth: number; of: number; from: Vec3 }[] = [];
+  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean; call: string; bare: boolean; two: boolean; lifts: Lifts | null } | null => {
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
     let top: Vec3 | null = null;
@@ -1088,13 +1174,12 @@ export const makeReach = (
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       if (d.mvNth === 0) separated = splitRail(track, String(d.mvKind), Number(d.mvOf), top);
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
-      if (t.kind === "stack" && d.mvFromHand !== true && typeof d.mvOwn !== "number") stacks.push({ nth: Number(d.mvNth), of: Number(d.mvOf), from: [Number(d.mvFx), Number(d.mvFy), Number(d.mvFz)] });
       last = Math.max(last, pairOf(Number(d.mvOf) - 1, Number(d.mvOf), track.pairs.length));
       if (Number(d.mvFy) <= tops[pair]!) continue;
       tops[pair] = Number(d.mvFy);
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
-    return any ? { tops, wheres, top, last, own, single, separated, call, bare, two, wads: wadsOf(track, stacks) } : null;
+    return any ? { tops, wheres, top, last, own, single, separated, call, bare, two, lifts: liftsOn(world, track, s.actionSince) } : null;
   };
   /**
    * THE SLICE OF THE START WHOSE CLIP IS DRAWN (the lead's B2813 (2), Dec 7, 2026). A push that cut a sip is drawn
@@ -2056,10 +2141,9 @@ export const makeReach = (
       }
       return { share: shares.abs, shortM, late };
     }
-    // (over a wad the grip stands as much higher as its lowest stack would be under the felt's top: `wadLift`)
-    const lift = wadLift(track, shares.pair, step, on.wads[shares.pair]);
+    // (over what lies under the money in his hand the grip stands higher: `liftsOn`)
     wantAt(track, step, tops, wheres, g0, t0);
-    g0.y += lift;
+    g0.y += liftAt(on.lifts, step);
     man.root.updateMatrixWorld(true);
     hand.getWorldPosition(wNow);
     hand.getWorldQuaternion(qNow);
@@ -2180,8 +2264,8 @@ export const makeReach = (
   };
 
   const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => stepsWith(move);
-  /** The giver's answer; with `wad` (the namer's, off the world: the stacks of the move's grab) the hold stands over it (`wadLift`). */
-  const stepsWith = (move: Readonly<HandMove>, wad?: Wad): HandSteps | null => {
+  /** The giver's answer. `bare`: with no lift (what `liftsOfMove` asks of each stack of a push to read the lift off). */
+  const stepsWith = (move: Readonly<HandMove>, bare = false): HandSteps | null => {
     if ((bet || seat === "Vince") && move.seat === seat && move.action === (bet ? "push a bet" : "raise") &&
         clipOf(move.action, move.variant) === ownClip && move.ownLying === (bet ? 1 : 3) &&
         move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll)) {
@@ -2271,7 +2355,6 @@ export const makeReach = (
     const wheres = track.pairs.map((_, q) => (q === pair ? stamp ? elsewhere(stamp[0], stamp[2]) : where : null));
     /** The pad over the stack's pile on a whole step, the reach whole. */
     const padAt = (step: number, out: THREE.Vector3): THREE.Vector3 => {
-      const lift = wad && !where && !stamp ? wadLift(track, pair, step, wad) : 0;
       wantAt(track, step, tops, wheres, g1, t1);
       m.copy(track.hand[Math.min(track.steps - 1, Math.max(0, step))]!).decompose(_c, qClip, _scale);
       // The pad hangs on the grip as in the hand's own frame on this step, turned with the hand.
@@ -2284,11 +2367,13 @@ export const makeReach = (
       if (seat === "Donnie" && s === letGoStep - 1 && s > touchStep) {
         out.addScaledVector(shove, -padRollM / REACH.shoveM);
       }
-      out.y += lift;
       return out;
     };
     const pa = new THREE.Vector3();
-    return {
+    // (a stack of his piles under its own pad: the one the lift is read for and given to)
+    const plain = !where && !stamp && !(split && column);
+    const lift = plain && !bare ? liftsOfMove(move, track)?.[pair] : null;
+    const steps: HandSteps = {
       // The clock's touch, let go and hold: a closed form of the move, with nothing of a way home in it. Where a
       // sip's steps home are drawn before the clip, the namer says all three later (`namer` below).
       touch,
@@ -2302,46 +2387,18 @@ export const makeReach = (
         }
         padAt(step, pa);
         if (seat === "Vince" && stamp && pair === 0) pa.y = laidHeight(track, step, stamp[1], move.of);
+        if (lift && step > touchStep && step <= letGoStep) pa.y += lift[step]!;
         return [pa.x, pa.y, pa.z];
       },
     };
+    if (plain) plainOf.set(steps, { track, pair, pile, at: padAt });
+    return steps;
   };
 
   // What the namer last read off his slice for his action that began on a tick (the key): the drawn steps of the
   // sip's way home drawn before its clip, and the tick its drawn clip is cut. Read again only when his slice no
   // longer holds the start (the table: "Once it has named a tick that is past, it must go on naming that tick").
   const past = new Map<number, { steps: number; cutAt: number | null }>();
-
-  // The wad a stack of a push is of, off the stamps of the move's stacks in the world; kept by the move once all
-  // of its stacks were read (a stack that has landed may lose its stamp: the hold it was let go from stays).
-  // Undefined: not a push's stack off his piles, or on no step of its grab the hand would stand higher.
-  const wadsKept = new Map<string, Wad | null>();
-  const wadOn = (move: Readonly<HandMove>, world: ThingsOf): Wad | undefined => {
-    if (move.seat !== seat || move.thingKind !== "stack" || !PUSH_KINDS.has(move.kind) || move.ownBreak !== undefined || move.fromHand) return undefined;
-    const name = clipOf(move.action, move.variant);
-    const track = name ? tracks.get(name) : undefined;
-    if (!track || elsewhere(move.from[0], move.from[2])) return undefined;
-    const pair = pairOf(move.nth, move.of, track.pairs.length);
-    const key = `${name}:${move.first}:${move.actionSince}:${move.of}:${pair}:${topOfMove(move)?.join(",") ?? ""}`;
-    const kept = wadsKept.get(key);
-    if (kept !== undefined) return kept ?? undefined;
-    const stacks: { nth: number; of: number; from: Vec3 }[] = [];
-    for (const t of world.things?.list ?? []) {
-      const d = t?.data;
-      if (!d || t.kind !== "stack" || d.mvSeat !== seat || d.mvFirst !== move.first || d.mvKind !== move.kind || d.mvFromHand === true || typeof d.mvOwn === "number") continue;
-      stacks.push({ nth: Number(d.mvNth), of: Number(d.mvOf), from: [Number(d.mvFx), Number(d.mvFy), Number(d.mvFz)] });
-    }
-    const wad = wadsOf(track, stacks)[pair]!;
-    const [touch, letGo] = track.pairs[pair]!;
-    let most = 0;
-    for (let step = touch + 1; step <= letGo; step++) most = Math.max(most, wadLift(track, pair, step, wad));
-    const answer = most > 1e-9 ? wad : null;
-    if (stacks.length === move.of) {
-      if (wadsKept.size > 64) wadsKept.clear();
-      wadsKept.set(key, answer);
-    }
-    return answer ?? undefined;
-  };
 
   const namer: TouchNamer = (move, _tick, world) => {
     // A stack of his top up: his hand has it on the push's way in (`Brought`).
@@ -2360,12 +2417,9 @@ export const makeReach = (
         past.set(move.actionSince, { steps, cutAt });
       } else past.delete(move.actionSince);
     }
-    const wad = wadOn(move, world);
-    if (steps <= 0 && !wad) return null;
-    const own = stepsWith(move, wad);
+    if (steps <= 0) return null;
+    const own = giver(move);
     if (!own) return null;
-    // (on the clock: the giver's touch and let go, the hold over the wad)
-    if (steps <= 0) return { touch: own.touch, letGo: own.letGo, holdAt: own.holdAt };
     const late = steps * k;
     return { touch: own.touch + late, letGo: own.letGo + late, holdAt: (tick: number): Vec3 => own.holdAt(tick - late), cutAt };
   };
