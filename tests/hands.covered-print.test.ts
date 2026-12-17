@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type Thing, type Vec3 } from "../src/core/world";
 import { tablePort } from "../src/hands/table-port";
+import { exposedPrint } from "../src/hands/print-pile";
+import { qAxis } from "../src/hands/math";
+import type { ThingShape } from "../src/hands/port";
 
 // B9786: night.later, seed 1987, eight snaps, tick 2850, just before closing.
 const pinch: Vec3 = [0.2095927, 0.74076787, 0.28174987];
@@ -42,5 +45,55 @@ describe("camera prints at a controller pinch", () => {
     expect(picks()[0]).toBe("made.4");
     for (const p of pile.slice(2)) p.p[2] -= 0.12;
     expect(picks()[0]).toBe("made.4");
+  });
+});
+
+describe("staggered print support is not a distance search", () => {
+  const stair = () => {
+    const { world, pile } = fixture();
+    const [low, mid, high] = pile.slice(0, 3).map(t => tablePort.shape(world, t.id)!);
+    mid.p[2] += 0.030;
+    high.p[2] += 0.014;
+    const from: Vec3 = [0.210, 0.78, 0.2235];
+    const pick = (shapes: ThingShape[] = [high, low, mid], ray: Vec3 = [0, -1, 0]) =>
+      exposedPrint(low, shapes, from, ray, () => true);
+    return { low, mid, high, from, pick };
+  };
+  it("follows geometry with reversed list, reversed face and rotated middle", () => {
+    const { low, mid, high, pick } = stair();
+    expect(pick()).toBe(high);
+    high.q = qAxis([1, 0, 0], Math.PI);
+    mid.q = qAxis([0, 1, 0], Math.PI / 2);
+    expect(pick([mid, low, high])).toBe(high);
+    expect(pick([low, high, mid], [0, 1, 0])).toBe(low);
+  });
+  it("does not use an air gap, tilted, held or missing sheet as a bridge", () => {
+    const { low, mid, high, pick } = stair();
+    mid.p[1] += 0.0001;
+    expect(pick()).toBe(low);
+    mid.p[1] -= 0.0001;
+    mid.q = qAxis([1, 0, 0], 0.1);
+    expect(pick()).toBe(low);
+    mid.q = [0, 0, 0, 1];
+    mid.where = "hand";
+    expect(pick()).toBe(low);
+    expect(pick([low, high])).toBe(low);
+  });
+  it("cannot jump to a neighbouring pile, even at matching elevations", () => {
+    const { low, mid, high, pick } = stair();
+    mid.p[0] += 0.089;
+    const other = { ...low, id: "other", p: [mid.p[0], low.p[1], mid.p[2]] as Vec3 };
+    expect(pick([high, mid, other, low])).toBe(low);
+    mid.p[0] = low.p[0] + 0.088; // just an edge, no shared area
+    expect(pick()).toBe(low);
+    mid.p[0] -= 0.0001; // 0.1 mm of actual overlap
+    expect(pick()).toBe(high);
+  });
+  it("distinguishes either side of a 0.1 mm edge sliver", () => {
+    const { low, high, from, pick } = stair();
+    from[2] = high.p[2] - high.flatHalf![1] - 0.0001;
+    expect(pick()).toBe(low);
+    from[2] += 0.0002;
+    expect(pick()).toBe(high);
   });
 });
