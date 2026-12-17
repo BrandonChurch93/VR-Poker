@@ -229,13 +229,17 @@ export interface ThingsSlice {
   /**
    * The night's end at the table (terminal.ts; the lead's B9326): the tick the night was first seen over, the tick
    * it was seen ended, and what was settled to the game's count in the dark, once. Not there in a night that goes on.
+   * `lampWas`: the lamp's level as the table read it on its last tick. `rolls`: the spent rolls put away, at the
+   * settlement and after it (one let go later).
    */
   terminal?: {
     over: number;
     ended: number | null;
+    lampWas?: number;
     settled: {
       tick: number;
       lit: boolean;
+      rolls: string[];
       change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again"; stacks: string[]; rollInHand: string | null }[];
       rows: { n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; what: string; things: string[]; short: number }[];
     } | null;

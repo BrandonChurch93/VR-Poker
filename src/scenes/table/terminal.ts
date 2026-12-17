@@ -16,9 +16,19 @@
 //   2. A ROW STILL OWED that no take can reach (its stacks are those five; or no stack lies free for it).
 //
 // NOW, each tick, after owed.ts and owedback.ts and before the tick's stamps (index.ts):
-//   WHEN     only with the night over AND ended (`world.game.over`) AND the lamp down (off, level 0): one tick,
-//            once for the night (`things.terminal.settled`). Never at a hand's end. If the lamp is not down
-//            TERMINAL_DARK_MOST_TICKS after the end it is done then (no wait without end) and says so (`lit`).
+//   WHEN     only with the night over AND ended (`world.game.over`) AND the lamp down by the end of this tick:
+//            one tick, once for the night (`things.terminal.settled`). Never at a hand's end. If the lamp is not
+//            down TERMINAL_DARK_MOST_TICKS after the end it is done then (no wait without end) and says so (`lit`).
+//            THE TICK (the wrist guide's builder, 4:58 PM MT; the lead's B9375): the table steps before the room,
+//            and the page may stop on the very tick the room brings the lamp to 0 (capture/remember.ts,
+//            readyForLobby). MEASURED by him on 3ea6f867de: over 7037, lamp 0 on 7072 and ready for the lobby
+//            there, settled on 7073, one tick the page may never step. So the table reads how far the lamp fell
+//            on its last tick and settles on the tick the room's own step will reach 0: what is drawn of that
+//            tick is dark and settled.
+//   ROLLS    every spent roll (`spot` "gone": no money, no count reads it) that no hand has is put away, whether
+//            or not a break of it is listed below; one let go after the settlement is put away on that tick
+//            (MEASURED by him, same run: a spent roll let go on 7038, its change long out, in no list, still
+//            in the air on 7073).
 //   CHANGE   every break rollways.ts lists (heldChangeOf): closed by the table's own closeHeldChange (its stamps
 //            and ways off; nothing of this file deletes one), then each of its stacks is laid at rest where its
 //            own way was to end, on the owner's pile: no way, no flight, no hand. The roll, spent, is put away if
@@ -45,6 +55,8 @@ export interface TerminalSettled {
   tick: number;
   /** True when it was done with the lamp not down (the wait's limit): never expected. */
   lit: boolean;
+  /** The spent rolls put away, at the settlement and after it. */
+  rolls: string[];
   change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again"; stacks: string[]; rollInHand: string | null }[];
   rows: { n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; what: string; things: string[]; short: number }[];
 }
@@ -57,20 +69,43 @@ export const lampDown = (world: Readonly<World>): boolean => {
   return !lamp || (lamp.on !== true && !(lamp.level > 0));
 };
 
+/**
+ * Every spent roll no hand has and that is on no way of a hand's is put away; its id is added to `said`. A roll
+ * his action is written on and that is going with his hand (`path`) is his hand's move and ends away on its own.
+ */
+const putSpentRollsAway = (list: readonly Thing[], said: string[]): void => {
+  for (const t of list) {
+    if (!t?.data || t.kind !== "roll" || t.data.spot !== "gone" || t.heldBy !== null || t.where === "away" || t.data.path === true) continue;
+    t.where = "away";
+    t.v = [0, 0, 0];
+    t.w = [0, 0, 0];
+    said.push(t.id);
+  }
+};
+
 /** One tick of the night's end: see the head of this file. Called after stepOwedBack, before stampMen. */
 export const stepTerminal = (world: World, tick: number): void => {
   const things = world.things;
   const view = world.game.view;
   if (!view?.nightOver) return;
   const term = things.terminal ?? (things.terminal = { over: tick, ended: null, settled: null });
-  if (term.settled) return;
+  // How far the lamp fell on the table's last tick: the room's own step, as read here (the table steps first).
+  const lamp = world.room?.lamp;
+  const level = lamp ? lamp.level : 0;
+  const fell = typeof term.lampWas === "number" ? term.lampWas - level : 0;
+  term.lampWas = level;
+  if (term.settled) {
+    putSpentRollsAway(things.list, term.settled.rolls);
+    return;
+  }
   if (term.ended === null) {
     if (world.game.over !== true) return;
     term.ended = tick;
   }
-  const dark = lampDown(world);
+  // Down already, or down by the end of this tick: off, and one more step of the size it last fell reaches 0.
+  const dark = lampDown(world) || (!!lamp && lamp.on !== true && fell > 0 && level - fell < 1e-9);
   if (!dark && tick - term.ended < TERMINAL_DARK_MOST_TICKS) return;
-  const settled: TerminalSettled = { tick, lit: !dark, change: [], rows: [] };
+  const settled: TerminalSettled = { tick, lit: !dark, rolls: [], change: [], rows: [] };
   // 1. THE CHANGE STILL IN THE DEALER'S HAND: closed by the table, then laid where its own way was to end.
   for (const entry of heldChangeOf(world)) {
     const stacks = entry.stacks.map((id) => things.list.find((t) => t.id === id)).filter((t): t is Thing => !!t);
@@ -82,13 +117,10 @@ export const stepTerminal = (world: World, tick: number): void => {
       const z = fin(t.data.toZ, place.at[1]);
       layAt(things, t, x, z, qLying(fin(t.data.toYaw, place.yaw)));
     });
-    if (roll && roll.heldBy === null) {
-      roll.where = "away";
-      roll.v = [0, 0, 0];
-      roll.w = [0, 0, 0];
-    }
     settled.change.push({ roll: entry.roll, owner: entry.owner, brokeAt: entry.brokeAt, state: entry.state, stacks: stacks.map((t) => t.id), rollInHand: roll?.heldBy ?? null });
   }
+  // THE SPENT ROLLS NO HAND HAS: away (after the breaks are closed: none of them is on a way of the table's then).
+  putSpentRollsAway(things.list, settled.rolls);
   // 2. THE ROWS STILL OWED: the payer's lying stacks, the highest first, are whose the game says they are.
   const rows = things.owed ?? [];
   for (const row of rows) {
