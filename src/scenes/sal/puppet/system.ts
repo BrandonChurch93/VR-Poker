@@ -206,7 +206,13 @@ const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.cal
  */
 // Donnie's "push a bet" on donnie.action.push-a-bet.3, variant 2 (the lead's B9404, Dec 16, 2026; MEASURED before,
 // night.first seed 8: the bet that breaks his roll picked variant 1, no hand's steps for the roll).
-export const OWN_BREAK_VARIANT: Readonly<Record<string, Readonly<Record<string, number>>>> = { Vince: { raise: 2, ante: 1, call: 1 }, Donnie: { "push a bet": 2, call: 2 } };
+export const OWN_BREAK_VARIANT: Readonly<Record<string, Readonly<Record<string, number>>>> = {
+  Vince: { raise: 2, ante: 1, call: 1 },
+  Donnie: { "push a bet": 2, call: 2, raise: 0 },
+  // Sal's owncall.ts and ownroll.ts need call.1, raise.3 and push-a-bet.3 respectively.
+  // Without the last one, seed 9 picks ante variant 1 while his roll waits for him.
+  Sal: { call: 0, raise: 2, ante: 2 },
+};
 
 /** Whether a roll of `seat`'s own waits for his hand to break it: the table's own-break mark on it, his own "roll_in", no action written on it yet, not gone alone. */
 export const ownBreakWaitsFor = (things: { readonly list?: readonly unknown[] } | undefined, seat: string): boolean =>

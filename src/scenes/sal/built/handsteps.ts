@@ -8,11 +8,13 @@
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { Vec3 } from "../../../core/world";
-import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
+import { registerHandSteps, registerOwnBreak, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
 import type { BuiltSal } from "./man";
 import { HOME_PERFORMANCE, playedFor, stepTicksOf } from "./played";
 import { makeSalFineGiver } from "./fine";
-import { payStepsOf } from "./pay";
+import { paidTrack, payStepsOf } from "./pay";
+import { ownCallStepsOf, takesOwnCall } from "./owncall";
+import { isSalOwnRollMove, salOwnAnteTakes, salOwnRaiseLyingTakes, salOwnRaiseTakes, salOwnRollStepsOf } from "./ownroll";
 import { DRAW_PICK, DRAW_UP, DRAW_SELF, DRAW_TO, drawOf, drawPacket, drawVariant } from "../draw";
 import { capDrawHold } from "./drawheight";
 
@@ -219,9 +221,26 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
     // 0. The take of money owed (`makeSalFineGiver`, below).
     if (move.kind === "fine" || move.kind === "purchase") return fineGiver ? fineGiver(move) : null;
 
+    // His own roll belongs to the payment, never to the dealer's change gesture.
+    // A variant we do not perform must also decline the roll, not just its stacks.
+    const ownPush = isSalOwnRollMove(move);
+    if (move.ownBreak !== undefined && !ownPush) {
+      if (move.action !== "call" || move.variant !== 0) return null;
+      const name = playedFor(move.action, move.variant, clipNames).name;
+      if (name !== "sal.action.call.1") return null;
+      const keys = PERF_KEYS.get(name), track = tracks.get(name);
+      if (!keys || !track) return null;
+      const grab = heldIndexOf(keys, p => p === "chips_grab");
+      if (grab < 0) return null;
+      const release = heldStepOf(keys, p => p === "call_set", grab + 1);
+      if (release <= keys.held[grab]!) return null;
+      const base = makeSteps(track, "R", move, keys.held[grab]!, release);
+      return ownCallStepsOf(move, k, { ...base, holdAt: paidTrack(base) });
+    }
+
     // 0b. A roll of the player's he breaks and the stacks of its change (./rollbreak.ts): his body has no clip
     // for it, his arm is laid by that plan, and the steps are the plan's.
-    if ((move.kind as string) === ROLL_IN || (move.kind as string) === CHANGE_OUT) return rollHomeGiver?.(move) ?? rollBreakStepsOf(move);
+    if (!ownPush && (move.kind === ROLL_IN || move.kind === CHANGE_OUT)) return rollHomeGiver?.(move) ?? rollBreakStepsOf(move);
     // A price given back out of his hand (table/owedback.ts): his seated "break a roll" with no roll (./rollbreak.ts, REFUND).
     if ((move.kind as string) === REFUND) return rollBreakStepsOf(move);
 
@@ -326,7 +345,7 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
     }
 
     // 4. ANTE, BET, CALL, RAISE ("ante", "push a bet", "match the keys", "call", "raise")
-    if (move.kind === "ante" || move.kind === "bet" || move.kind === "call" || move.kind === "raise") {
+    if (ownPush || move.kind === "ante" || move.kind === "bet" || move.kind === "call" || move.kind === "raise") {
       if (
         !clipName.startsWith("sal.action.push-a-bet.") &&
         !clipName.startsWith("sal.action.call.") &&
@@ -344,6 +363,7 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       );
       if (letGoStep < touchStep) return null;
       const squeezeTicks = clipName === "sal.action.call.2" ? Math.max(1, Math.round(0.9 * clk.tickHz) - 2) : undefined;
+      if (ownPush) return salOwnRollStepsOf(move, makeSteps(track, "R", move, touchStep, letGoStep), k, clipName);
       // His hold is over the stack he takes up, where it lies (./pay.ts; the lead's B8339).
       return payStepsOf(makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), move);
     }
@@ -477,5 +497,13 @@ export const registerSalHandSteps = (man: BuiltSal, cfg: ShowcaseConfig): (() =>
     man.pose(HOME_PERFORMANCE, 0);
     man.root.updateMatrixWorld(true);
   }
-  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }, backReach));
+  const offSteps = registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }, backReach));
+  const offCall = tracks.has("sal.action.call.1") ? registerOwnBreak("Sal", "call", takesOwnCall) : null;
+  const offRaise = tracks.has("sal.action.raise.3")
+    ? registerOwnBreak("Sal", "raise", (s) => !s.forKeys && (salOwnRaiseTakes(s) || salOwnRaiseLyingTakes(s)))
+    : null;
+  const offAnte = tracks.has("sal.action.push-a-bet.3")
+    ? registerOwnBreak("Sal", "ante", (s) => !s.forKeys && salOwnAnteTakes(s))
+    : null;
+  return () => { offAnte?.(); offRaise?.(); offCall?.(); offSteps(); };
 };

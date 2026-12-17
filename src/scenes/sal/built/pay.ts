@@ -25,6 +25,8 @@ import type { HandMove, HandSteps } from "../../table/handsteps";
 import { kindOf } from "../../table/kinds";
 import { stepsOnMove } from "../../table/onmove";
 import { RIGHT_CLEAR_CUSHION_M } from "./sip";
+import { ownCallTouch } from "./owncall";
+import { salOwnRollHand } from "./ownroll";
 
 /** TUNING. */
 export const PAY = {
@@ -57,7 +59,7 @@ export const isPayMove = (move: Readonly<HandMove>): boolean => KINDS.has(move.k
 /** Re-time only carries with a leap. The keys are read once per registered move, never from the
  * live rig. Share the path by distance, not by how long the clip dwells in its grab and set poses.
  * Both the pile and the arm read this same path, including after seeking straight to a tick. */
-const paidTrack = (base: HandSteps): HandSteps["holdAt"] => {
+export const paidTrack = (base: HandSteps): HandSteps["holdAt"] => {
   const { touch, letGo, holdAt } = base;
   const span = letGo - touch;
   if (!Number.isSafeInteger(span) || span < 2 || span > 600) return holdAt;
@@ -130,7 +132,14 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
     const t = list[i];
     const d = t?.data;
     if (!t || !d || t.kind !== "stack" || d.mvSeat !== "Sal" || typeof d.mvSince !== "number" || d.mvSince > tick) continue;
-    if (!KINDS.has(String(d.mvKind)) || d.mvFromHand === true || t.heldBy !== null) continue;
+    if (!KINDS.has(String(d.mvKind)) || t.heldBy !== null) continue;
+    if (d.mvFromHand === true) {
+      // A push with no loose stack has no ordinary top to follow. The lowest paid stack
+      // supplies the track, not any of the change Sal is keeping.
+      if ((d.mvKind === "raise" || d.mvKind === "ante") && typeof d.mvOwn === "number" &&
+          d.mvOwnLying === 0 && d.mvNth === 0 && (!top || d.mvSince > Number(top.data.mvSince))) top = t;
+      continue;
+    }
     const isTop = d.mvFx === d.mvTx && d.mvFy === d.mvTy && d.mvFz === d.mvTz;
     if (!top || d.mvSince > Number(top.data.mvSince) || (d.mvSince === top.data.mvSince && isTop && !(top.data.mvFx === top.data.mvTx && top.data.mvFy === top.data.mvTy && top.data.mvFz === top.data.mvTz))) top = t;
   }
@@ -141,11 +150,18 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
   const a = move.actionSince;
   // His hand is off the stack on the let go, or on the cut if that is first, and no later than his action's last tick
   // (a let go the clip has after its action's end is the table's to cut; his body is the next action's by then).
-  const off = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
+  // A far raise can leave the change in Sal's fingers for one more step.
+  // Respect a cut during that step, as well as cuts before the stack is released.
+  const own = salOwnRollHand(move, steps, k);
+  const release = Math.max(steps.letGo, own?.until ?? steps.letGo);
+  const off = Math.min(move.cutAt ?? release, release);
   const end = Math.max(steps.touch, Math.min(off, (move.actionUntil ?? off + 1) - 1));
   if (tick < a || tick > end + PAY.outTicks) return null;
   // In: from the action's first step, on the stack a step before the touch and still on it at the touch.
-  const arrive = Math.max(a + 1, steps.touch - k);
+  // For an own call the only loose stack guides the arm even before it
+  // moves: first his fingers meet the roll, then bring its five to this one.
+  const ownCall = move.kind === "call" && move.ownBreak !== undefined;
+  const arrive = ownCall ? ownCallTouch(a, k) : Math.max(a + 1, (own?.since ?? steps.touch) - k);
   // The short ante reach has only four body steps. A full ease puts 69% of
   // the travel into the middle pair (67 mm in a step from "call the ante").
   // Blend toward even travel, keeping the start, touch and release unchanged.
@@ -157,7 +173,8 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
   if (!(share > 0)) return null;
   // The place on his body's last whole step of the action, from the touch on (before it: the place at the touch).
   const on = Math.min(tick, end);
-  const hold = steps.holdAt(Math.max(steps.touch, a + Math.floor((on - a) / k) * k));
+  const step = Math.max(ownCall ? arrive : (own?.since ?? steps.touch), a + Math.floor((on - a) / k) * k);
+  const hold = own ? own.at(step) : steps.holdAt(step);
   if (!hold.every(Number.isFinite)) return null;
   // Stacks of the one payment from more than one pile of his (MEASURED: call.2 since 7624, night.first, seed 1987,
   // two stacks 75 mm apart): his fingers are over the middle of where they lie, at the highest.
