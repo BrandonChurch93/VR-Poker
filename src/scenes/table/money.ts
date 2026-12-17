@@ -248,14 +248,24 @@ export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName,
 /**
  * Writes on a stamped piece that it is of a man's own break (handsteps.ts, HandMove `ownBreak`, `ownRoll`,
  * `ownLying`): the break's tick, where the roll lay, and how many stacks of his lay in his piles on that tick.
+ * `lieAt` (HandMove `ownLieAt`; the lead's B9601, Dec 16, 2026): where the first of those stacks lay, or null with
+ * none lying. Read by a giver alone; the table reads it nowhere.
  */
-const markOwn = (t: Thing, tick: number, lay: Readonly<[number, number, number]>, lying: number): void => {
+const markOwn = (t: Thing, tick: number, lay: Readonly<[number, number, number]>, lying: number, lieAt: Readonly<[number, number, number]> | null): void => {
   t.data.mvOwn = tick;
   t.data.mvOwnX = lay[0];
   t.data.mvOwnY = lay[1];
   t.data.mvOwnZ = lay[2];
   t.data.mvOwnLying = lying;
+  if (lieAt && lieAt.every((v) => Number.isFinite(v))) {
+    t.data.mvOwnLieX = lieAt[0];
+    t.data.mvOwnLieY = lieAt[1];
+    t.data.mvOwnLieZ = lieAt[2];
+  }
 };
+/** What `markOwn` wrote of where his first lying stack lay, read back off a piece (null: none was written). */
+const ownLieOf = (t: Readonly<Thing>): [number, number, number] | null =>
+  typeof t.data.mvOwnLieX === "number" && typeof t.data.mvOwnLieY === "number" && typeof t.data.mvOwnLieZ === "number" ? [t.data.mvOwnLieX, t.data.mvOwnLieY, t.data.mvOwnLieZ] : null;
 
 /** A roll is broken into stacks: the roll goes to the dealer's hand and out of the game, the stacks come from it. */
 export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers, forPush?: Pick<MoveBy, "seat" | "kind"> & { shape: Omit<OwnBreakShape, "worth" | "rollAt"> }): Thing[] => {
@@ -290,7 +300,7 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
     startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", delayTicks: rollInWaitTicks(clock), by: { seat: self, kind: "roll_in", nth: 0, of: 1 } });
     const own = bringStacks(things, seat, breaker, worth, tick, clock, { seat: self, kind: "change_out" }, lay);
     for (const t of [roll, ...own]) {
-      markOwn(t, tick, lay, forPush.shape.lying);
+      markOwn(t, tick, lay, forPush.shape.lying, forPush.shape.lyingAt[0] ?? null);
       t.data.brokeAt = tick;
     }
     return own;
@@ -351,6 +361,7 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   // (A man's own break for this push may be his hand's move: breakRoll, `forPush`; B9047. `ownLay`: where that roll lay.)
   let ownLay: [number, number, number] | null = null;
   let ownLying = 0;
+  let ownLie: [number, number, number] | null = null;
   while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) {
     const has = loose();
     const lying = has.filter((t) => !onItsWay(t));
@@ -359,6 +370,7 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
       // (With two rolls broken for one push, of the last, as the roll's place is.)
       ownLay = [Number(made[0].data.mvOwnX), Number(made[0].data.mvOwnY), Number(made[0].data.mvOwnZ)];
       ownLying = Number(made[0].data.mvOwnLying);
+      ownLie = ownLieOf(made[0]);
     }
   }
   // What he has too few of he pulls out, as before; the game's own top up of this step is in the world already.
@@ -449,7 +461,7 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : changeByOf(t)));
   if (by) stampTop(take);
   // Every stack of a push that broke a roll of his own by his hand says so: the ones of the roll, and the ones that lie.
-  if (by && ownLay) for (const t of take) markOwn(t, tick, ownLay, ownLying);
+  if (by && ownLay) for (const t of take) markOwn(t, tick, ownLay, ownLying, ownLie);
   if (!by && change.length > 0) {
     const first = change[0]!.data.mvFirst;
     stampTop(things.list.filter((t) => t && t.kind === "stack" && t.data.mvKind === "change_out" && t.data.mvFirst === first));

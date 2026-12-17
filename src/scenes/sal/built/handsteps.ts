@@ -22,6 +22,7 @@ import { slideBackStepsOf } from "./slideback";
 import { keysStepsOf } from "./keys";
 import { CHANGE_OUT, ROLL_IN, makeSalRollHomeGiver, rollBreakStepsOf } from "./rollbreak";
 import { REFUND } from "./rollbreak";
+import { isSalOwnRollMove, registerSalOwnRoll, salOwnRollStepsOf } from "./ownroll";
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -221,7 +222,9 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
 
     // 0b. A roll of the player's he breaks and the stacks of its change (./rollbreak.ts): his body has no clip
     // for it, his arm is laid by that plan, and the steps are the plan's.
-    if ((move.kind as string) === ROLL_IN || (move.kind as string) === CHANGE_OUT) return rollHomeGiver?.(move) ?? rollBreakStepsOf(move);
+    // (A roll of HIS OWN, broken for a call of his, is not the dealer's break: ./ownroll.ts, below at 4; B9582.)
+    const ownRoll = isSalOwnRollMove(move);
+    if (!ownRoll && ((move.kind as string) === ROLL_IN || (move.kind as string) === CHANGE_OUT)) return rollHomeGiver?.(move) ?? rollBreakStepsOf(move);
     // A price given back out of his hand (table/owedback.ts): his seated "break a roll" with no roll (./rollbreak.ts, REFUND).
     if ((move.kind as string) === REFUND) return rollBreakStepsOf(move);
 
@@ -326,7 +329,7 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
     }
 
     // 4. ANTE, BET, CALL, RAISE ("ante", "push a bet", "match the keys", "call", "raise")
-    if (move.kind === "ante" || move.kind === "bet" || move.kind === "call" || move.kind === "raise") {
+    if (ownRoll || move.kind === "ante" || move.kind === "bet" || move.kind === "call" || move.kind === "raise") {
       if (
         !clipName.startsWith("sal.action.push-a-bet.") &&
         !clipName.startsWith("sal.action.call.") &&
@@ -344,6 +347,8 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       );
       if (letGoStep < touchStep) return null;
       const squeezeTicks = clipName === "sal.action.call.2" ? Math.max(1, Math.round(0.9 * clk.tickHz) - 2) : undefined;
+      // His own roll, broken for this call: the roll, its five and the stack that lies are one exchange of his hand (./ownroll.ts; B9582).
+      if (ownRoll) return salOwnRollStepsOf(move, makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), k, clipName);
       // His hold is over the stack he takes up, where it lies (./pay.ts; the lead's B8339).
       return payStepsOf(makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), move);
     }
@@ -477,5 +482,11 @@ export const registerSalHandSteps = (man: BuiltSal, cfg: ShowcaseConfig): (() =>
     man.pose(HOME_PERFORMANCE, 0);
     man.root.updateMatrixWorld(true);
   }
-  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }, backReach));
+  // His own roll, broken for a call of his, is his hand's with this giver and with no other (./ownroll.ts; B9582).
+  const offOwnRoll = registerSalOwnRoll();
+  const offSteps = registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }, backReach));
+  return () => {
+    offSteps();
+    offOwnRoll();
+  };
 };
