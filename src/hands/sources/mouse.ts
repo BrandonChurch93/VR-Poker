@@ -864,6 +864,89 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return x === at[0] && z === at[2] ? at : [x, at[1], z];
   };
+  /**
+   * HIS CASH IN HIS HAND GOES OVER LYING MONEY, NOT THROUGH IT (the lead's B10234: "earlier lift moving over lying
+   * money"). The carry's height is the felt's (30 mm over it) and the keep-out above reads only what stands. MEASURED
+   * before this, tests/table.award-early-pickup.test.ts, seed 7. T: a stack taken from the top of his pile (809.0 mm,
+   * lifted to 821.1) was carried off sideways and down at once, and was inside the three stacks under it on ticks
+   * +176..+178. U: carried clear and back over that pile with the pointer at rest over it, it went through a stack of
+   * his other pile on 11 ticks and stood inside a stack of the pile on 73.
+   * So the step of a hand that carries a stack or a roll is read against every lying stack and roll the table offers,
+   * for where the held thing will be at the step's end (the wrist's turn at that step counted):
+   *   over one, it goes no lower than OVER_MONEY_M over its top; it comes down when it is off it;
+   *   beside one and under that height with the step ending over it, the hand makes no step across: it rises where
+   *   it is, OVER_MONEY_RISE_M a tick, and goes across when it is over.
+   * And the place the hand is asked to is no lower than that over every such stack that is under the held thing or
+   * within OVER_MONEY_WAY_M of its straight way across the felt to that place (wayOverMoney), so the hand does not
+   * come down between two stacks of a loose pile. (MEASURED with the step's rule alone: coming to a pile of 12 from
+   * the side the stack went up 10 mm, down 4.3, up 10, down 5.6, up 10 and up 8.3 on six ticks.)
+   * A lying stack the held one is already inside (one that came to lie where the hand has a stack: the early take)
+   * is not this rule's. The place asked across the felt, the lay-down and the throw are not changed.
+   */
+  const OVER_MONEY_WAY_M = 0.005;
+  const OVER_MONEY_M = 0.002;
+  const OVER_MONEY_RISE_M = 0.01;
+  const isCash = (shape: ThingShape): boolean => shape.kind === "stack" || shape.kind === "roll";
+  // (WHERE THE HELD THING IS READ: in its low seat in the hand, where it lies as it is taken and laid (grips.ts,
+  // takeAt), not where it is on this tick. Held level it is 29.4 mm higher in the hand, and the hand's system brings
+  // it down into the low seat in one tick as it comes over a thing (system.ts, LEVEL_LAID): read where it is, it
+  // would be over the pile on one tick and in it on the next. OVER_MONEY_M is that rule's own 2 mm (fromM), so a
+  // stack carried over money stays in its seat. A thing with no low seat is read where it is in the hand.)
+  const lowSeat = (side: HandSide, cash: ThingShape, now: { p: Vec3; q: Quat }): Vec3 =>
+    (isFlatCore(cash) ? gripFor(side, cash).takeAt : undefined) ?? rot(qConj(now.q), sub(cash.p, now.p));
+  const overLyingMoney = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, q: Quat): Vec3 => {
+    const cash = held(world, h);
+    if (!cash || !isCash(cash)) return next;
+    const lying = everything(world).filter((o) => o.id !== cash.id && o.where === "table" && isCash(o));
+    if (lying.length === 0) return next;
+    const now = world.hands[side].wrist;
+    const inHand = lowSeat(side, cash, now);
+    const low = add(now.p, rot(now.q, inHand));
+    let out = next;
+    for (let pass = 0; pass < 3; pass++) {
+      let changed = false;
+      for (const o of lying) {
+        const at = add(out, rot(q, inHand));
+        const reach = cash.radius + o.radius;
+        const high = cash.halfHeight + o.halfHeight;
+        if (Math.hypot(cash.p[0] - o.p[0], cash.p[2] - o.p[2]) < reach && Math.abs(cash.p[1] - o.p[1]) < high) continue;
+        const flatNow = Math.hypot(low[0] - o.p[0], low[2] - o.p[2]);
+        const need = o.p[1] + high + OVER_MONEY_M;
+        if (at[1] >= need - 1e-9 || Math.hypot(at[0] - o.p[0], at[2] - o.p[2]) >= reach) continue;
+        if (flatNow < reach && low[1] < o.p[1]) continue;
+        // (within half a millimetre of that height it is over: the wrist's place is kept to a rounded number)
+        if (flatNow < reach || low[1] >= need - 5e-4) out = [out[0], out[1] + (need - at[1]), out[2]];
+        else out = [h.p[0], h.p[1] + Math.min(need - low[1], OVER_MONEY_RISE_M), h.p[2]];
+        changed = true;
+      }
+      if (!changed) break;
+    }
+    return out;
+  };
+  const wayOverMoney = (world: Readonly<World>, side: HandSide, h: Hand, goal: Vec3, q: Quat): Vec3 => {
+    const cash = held(world, h);
+    if (!cash || !isCash(cash)) return goal;
+    const now = world.hands[side].wrist;
+    const inHand = lowSeat(side, cash, now);
+    const low = add(now.p, rot(now.q, inHand));
+    const end = add(goal, rot(q, inHand));
+    const dx = end[0] - low[0];
+    const dz = end[2] - low[2];
+    const long = dx * dx + dz * dz;
+    let need = end[1];
+    for (const o of everything(world)) {
+      if (o.id === cash.id || o.where !== "table" || !isCash(o)) continue;
+      const reach = cash.radius + o.radius;
+      const high = cash.halfHeight + o.halfHeight;
+      if (Math.hypot(cash.p[0] - o.p[0], cash.p[2] - o.p[2]) < reach && Math.abs(cash.p[1] - o.p[1]) < high) continue;
+      if (Math.hypot(low[0] - o.p[0], low[2] - o.p[2]) < reach && low[1] < o.p[1]) continue;
+      const t = long > 1e-12 ? clamp(((o.p[0] - low[0]) * dx + (o.p[2] - low[2]) * dz) / long, 0, 1) : 0;
+      // (the margin is for a way that goes by it: none where the hand is at its place, beside it)
+      if (Math.hypot(low[0] + dx * t - o.p[0], low[2] + dz * t - o.p[2]) >= reach + Math.min(OVER_MONEY_WAY_M, Math.sqrt(long))) continue;
+      need = Math.max(need, o.p[1] + high + OVER_MONEY_M);
+    }
+    return need > end[1] ? [goal[0], goal[1] + (need - end[1]), goal[2]] : goal;
+  };
   // Bringing a boombox off the floor (B9773). The solid hand cannot step straight up
   // the side of the table. Follow the outside of the rail while lifting, then cross
   // at the same speed. Use the grip he actually took, not the generic fist's turn.
@@ -3252,7 +3335,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const across: HandPose | null = back !== null && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: onArm(side, [down.p[0], h.p[1], down.p[2]]) } : freed && laid === freed && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: [down.p[0], h.p[1], down.p[2]] } : null;
     // (onto money with no way across given above: up where the hand is to the height it lays at, if it is under
     // that, then across at that height, then down; so the held thing does not come at the pile from its side)
-    const upFirst: HandPose | null = !across && onMoney > 0 && h.p[1] < down.p[1] - 1e-4 ? { ...down, p: [h.p[0], down.p[1], h.p[2]] } : null;
+    // (UP WITH THE TURN THE HAND HAS, the turn to the lay-down's on the way across. MEASURED with the lay-down's turn
+    // asked on the way up, tests/table.award-early-pickup.test.ts, T, his roll 1.7 mm beside the stack he holds:
+    // the turn swung the stack 28 mm across the felt as it rose, into the roll on 4 ticks (+260..+263, about 12 mm
+    // inside its circle, under its top). With the hand's own turn the stack's seat in the hand rises straight up.
+    // What the level hold does with it in the hand is its own (src/hands/system.ts, LEVEL_LAID): it comes up out
+    // of its low seat as the hand rises over the roll's top and down into it again over the pile.)
+    const upFirst: HandPose | null = !across && onMoney > 0 && h.p[1] < down.p[1] - 1e-4 ? { ...down, q: h.q, p: [h.p[0], down.p[1], h.p[2]] } : null;
     const overMoney: HandPose | null = !across && onMoney > 0 ? { ...down, p: [down.p[0], Math.max(h.p[1], down.p[1]), down.p[2]] } : null;
     const from = across ? across.p : overMoney ? overMoney.p : h.p;
     play(h, [
@@ -3743,6 +3832,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const to = target(world, side);
     const o = s[other(side)];
     let goal = to.p;
+    // (his cash is asked no lower than over the lying money under it or on its way: wayOverMoney, B10234)
+    // (the way is to where the hand will stand, not past its arm: a place past the bound, or past the arm for what
+    // stays on the arm, is drawn in first, by the rules of the step below. MEASURED before this,
+    // tests/hands.mouse.test.ts, "the wheel lifts what the hand holds, and lowers it": the place asked lay 88 mm
+    // past where the hand stood at its arm's length, by his roll; the hand stood 26 mm higher there, over a roll it
+    // does not come to, and the wheel's lift from there was 94.0 mm where that test asks over 100.)
+    if (h.mode === "carry" && h.holds !== null) {
+      const stands = !HOVER.onArm ? goal : BOUND.on ? onArm(side, goal, BOUND_FULL_M) : servedHeld(world, h) || windingUp(world, h) ? onArm(side, goal) : goal;
+      const over = wayOverMoney(world, side, h, stands, to.q)[1] - stands[1];
+      if (over > 0) goal = [goal[0], goal[1] + over, goal[2]];
+    }
     // keep the wrists apart: the hand the mouse moves goes round the other one
     const apart = APART_M;
     // (an empty hand across the felt at its own height, `aside` above. MEASURED before this, this tree's table,
@@ -3991,6 +4091,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const kept = aside(side, next, o.p);
       if (kept !== next && dist(kept, h.p) <= top + 1e-9) next = kept;
     }
+    // (his cash goes over lying money, not through it: overLyingMoney, B10234)
+    if (h.mode === "carry" && h.holds !== null && !opened) next = overLyingMoney(world, side, h, next, tidyQ(qSlerp(h.q, to.q, 0.22)));
     // (a boombox in the hand passes through no furniture by the chair, B9891: the last word on this tick's step, after the arm's)
     const past = h.mode === "carry" && h.holds !== null && !opened ? pastFurniture(world, side, h, next, to.q, top) : null;
     if (past) next = past.p;
