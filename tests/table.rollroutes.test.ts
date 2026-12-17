@@ -76,6 +76,27 @@ describe("a broken roll is the dealer's or a man's own by whose giver was asked,
     expect(routeOf(r, "Sal", ["Donnie", "Vince"])).toBe("unclassified");
   });
 
+  it.each(["raise", "ante"])("Sal's own %s and his retained change are not customer service", (ownAct) => {
+    const stamp = { man: "Sal", first: 101, ownAct, restOwner: "Sal" };
+    const own = { tick: 101, owner: "Sal", fromHand: false, lay: LAY };
+    const roll = ownRoll({ ...stamp, id: "roll.Sal.0", own });
+    const kept = ownChange({ ...stamp, id: "stack.Sal.18", own: { ...own, fromHand: true } });
+    for (const r of [roll, kept]) {
+      expect(routeOf(r, "Sal", MEN)).toBe("own");
+      expect(ownLacks(r, 60)).toEqual([]);
+      expect(routeOf({ ...r, giver: false, steps: "none" }, "Sal", MEN)).toBe("own");
+      expect(ownLacks({ ...r, giver: false, steps: "none" }, 60)).toContain("no hand's steps");
+      for (const change of [
+        { id: r.id.replace("Sal", "You") }, { id: r.id + "x" }, { sent: 102 }, { first: 100 },
+        { ownAct: "bet" }, { ownAct: "break a roll" }, { own: { ...r.own!, owner: "You" } },
+        { own: { ...r.own!, tick: 100 } }, { own: { ...r.own!, fromHand: !r.own!.fromHand } },
+        { held: { broke: 101, ticks: 1 } }, { withdrawn: true }, { again: { broke: 101, unheld: true } },
+      ]) expect(routeOf({ ...r, ...change }, "Sal", MEN)).toBe("unclassified");
+    }
+    expect(routeOf({ ...kept, ownAct: "call" }, "Sal", MEN)).toBe("unclassified");
+    expect(ownLacks({ ...kept, restOwner: "null", restSpot: "pot" }, 60)).not.toEqual([]);
+  });
+
   it("THE SPLIT IS BY THE STAMP'S MAN AND THE TABLE'S MARK, NOT BY THE OWNER OR BY WHAT FAILS: the unclassified are named, none is lost, none is twice", () => {
     // The dealer serving Vince: Vince's roll, the dealer's stamp, no mark: the dealer's route, though the owner is a man.
     expect(routeOf(dealerRoll({ id: "roll.Vince.0" }), "Sal", MEN)).toBe("dealer");

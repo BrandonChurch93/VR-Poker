@@ -95,9 +95,20 @@ export const isDealerOwnCall = (r: RouteRow, dealer: string): boolean =>
   Number.isSafeInteger(r.sent) && r.sent >= 0 && r.first === r.sent + 1 && r.own.tick === r.first &&
   !r.held && !r.again && !r.withdrawn;
 
+// A six-stack call has no change. An ante or raise can leave stacks with Sal.
+// Never infer the owner from successful animation, or from a name alone.
+export const isDealerOwnPiece = (r: RouteRow, dealer: string): boolean => {
+  if (r.ownAct === "call") return isDealerOwnCall(r, dealer);
+  if (dealer !== "Sal" || r.man !== dealer || (r.ownAct !== "ante" && r.ownAct !== "raise") ||
+      r.own?.owner !== dealer || !Number.isSafeInteger(r.sent) || r.sent < 0 ||
+      r.first !== r.sent + 1 || r.own.tick !== r.first || r.held || r.again || r.withdrawn) return false;
+  return (r.kind === "roll_in" && r.own.fromHand === false && /^roll\.Sal\.[0-9]+$/.test(r.id)) ||
+    (r.kind === "change_out" && r.own.fromHand === true && /^stack\.Sal\.[0-9]+$/.test(r.id));
+};
+
 export const routeOf = (r: RouteRow, dealer: string, men: readonly string[]): Route => {
   if (!men.includes(r.man)) return "unclassified";
-  if (isDealerOwnCall(r, dealer)) return "own";
+  if (isDealerOwnPiece(r, dealer)) return "own";
   if (r.man === dealer) return r.own ? "unclassified" : r.held ? "heldback" : "dealer";
   return r.own && !r.held ? "own" : "unclassified";
 };

@@ -74,7 +74,7 @@ import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { ROLL_WAIT_MOST_SECONDS, STEPS, hasGiver, registerHandSteps, registerRollReach, waitingForHisAction } from "../src/scenes/table/handsteps";
 import { rollBreakReachAt } from "../src/scenes/sal/built/rollbreak";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
-import { OUT_OF_REACH_MOST_TICKS, heldBackLacks, isDealerOwnCall, ownLacks, routesOf, type Held } from "./table.rollroutes";
+import { OUT_OF_REACH_MOST_TICKS, heldBackLacks, isDealerOwnPiece, ownLacks, routesOf, type Held } from "./table.rollroutes";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { owedStacksOf } from "../src/scenes/table/owed";
 import { blockedPaymentOf, ghostAtNightEnd, newOwedEnd, owedAtNightEnd, readOwedEnd, type Piece } from "./table.owedend";
@@ -514,10 +514,11 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // pot's push, one tick; a man's payment on the game's tick): a count is right if it is the game's of this tick or
     // of the tick before. The ticks it is the earlier one's are counted a seat.
     let gameBefore: Record<string, number> | null = null;
-    // The rules own the debit. Opening the caller's own roll is not a second purchase.
+    // The rules own the debit. Opening Sal's roll is not a second transfer.
     type SalCash = { game: number; pot: number; table: number; middle: number; ids: string[]; inPot: string[] };
     let cashBefore: SalCash | null = null;
-    const ownCalls = new Map<number, { before: SalCash; after: SalCash; fresh: string[]; debits: number[] }>();
+    type SalDebit = { action: string; amount: number };
+    const ownPayments = new Map<number, { before: SalCash; after: SalCash; fresh: string[]; debits: SalDebit[] }>();
     // THE NEXT ORDER (the lead's B8496, B8507, B8522: "the next real order"; "priority over sip and any new game
     // order"): what the game says, by its tick, and every action the dealer begins, by its first and last tick.
     const said: { kind: string; tick: number }[] = [];
@@ -771,12 +772,13 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         const cash: SalCash = { game: view.seats.Sal.stacks, pot: view.potStacks, table: table.Sal!, middle: table["the pot"]!,
           ids: salPile.map((x) => x.id), inPot: middle.map((x) => x.id) };
         if (salFresh && cashBefore) {
-          const debits: number[] = [];
+          const debits: SalDebit[] = [];
           for (const e of world.game.happenings) {
-            if (e.kind === "move" && e.seat === "Sal" && e.move === "call")
-              debits.push(e.dollars === e.stacks * config.game.stackValue ? e.dollars : NaN);
+            if ((e.kind === "move" || e.kind === "ante_paid") && e.seat === "Sal")
+              debits.push({ action: e.kind === "move" ? e.move : "ante",
+                amount: e.dollars === e.stacks * config.game.stackValue ? e.dollars : NaN });
           }
-          ownCalls.set(shown, { before: cashBefore, after: cash, fresh: salFresh, debits });
+          ownPayments.set(shown, { before: cashBefore, after: cash, fresh: salFresh, debits });
         }
         cashBefore = cash;
         const things = world.things;
@@ -942,7 +944,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           // A stack that comes back: THE APPROACH, from the first tick of the gesture written on it to the tick
           // before the touch (B8518: "the whole approach, carrying and exit"): his nearest bone to it, and how far
           // it is drawn from where it lay (it stands until the hand is on it).
-          const callerStack = r.man === dealerMan && r.kind === "call" && !!r.own;
+          const callerStack = r.man === dealerMan && (r.kind === "call" || r.kind === "raise" || r.kind === "ante") && !!r.own;
           if ((r.kind === "take_back" || (callerStack && !r.own!.fromHand)) && sm && !sm.alone && d && typeof t.data.mvSince === "number" && shown >= t.data.mvSince && shown < sm.steps.touch) {
             (r.appr ??= []).push({ tick: shown, boneMm: nearBone(r.man, at, shown).mm, movedMm: dist(at, r.from) * 1000 });
           }
@@ -1301,7 +1303,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // roll with the table's mark, read from the table's own state (`ownPieces`, `ownSeen`); the dealer's assertions
     // below still read the same rows as they did and are not changed. What is asked here is the TABLE's part (the
     // wrist's builder's tests ask the hand's: the ticks it stands, the corner it stands on, the pad's pressure):
-    //   OWNER   the stamp's man is the roll's owner. Sal needs the original stamp of his own call;
+    //   OWNER   the stamp's man is the roll's owner. Sal needs the original stamp and matching debit of his payment;
     //   ACTION  the action written on the roll is the action he is drawn in on every tick the roll is shown from its
     //           writing on, and each piece carries that same action;
     //   EXACT   the stacks out of the roll are as many as the roll is worth, each stamped out of his hand;
@@ -1342,25 +1344,33 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (roll.owner !== null && roll.owner !== man) ownFaults.push(`${tag}: OWNER the stamp's man ${man}, the roll's owner ${String(roll.owner)}`);
         if (man === dealerMan) {
           const stamp = rows.get(`${roll.id}@${own}`);
-          if (!stamp || !isDealerOwnCall(stamp, dealerMan) || roll.act !== "call" || roll.moveKind !== "roll_in") {
-            ownFaults.push(`${tag}: OWNER the dealer is not calling with his own original roll`);
+          if (!stamp || !isDealerOwnPiece(stamp, dealerMan) || stamp.ownAct !== roll.act || roll.moveKind !== "roll_in") {
+            ownFaults.push(`${tag}: OWNER not Sal's original roll and payment`);
           }
           const loose = mine.filter(([, o]) => o.kind === "stack" && !o.fromHand);
-          const paid = mine.filter(([, o]) => o.kind === "stack" && o.moveKind === "call").map(([, o]) => o.id);
-          const payment = ownCalls.get(own);
-          if (loose.length !== 1 || mine.length !== worth + 2 || paid.length !== worth + 1 || new Set(paid).size !== paid.length || !payment) {
-            ownFaults.push(`${tag}: PAYMENT expected one loose stack, ${worth} new stacks, one original roll and a matching cash transfer`);
+          const paid = mine.filter(([, o]) => o.kind === "stack" && o.moveKind === roll.act).map(([, o]) => o.id);
+          const kept = mine.filter(([, o]) => o.kind === "stack" && o.moveKind === "change_out").map(([, o]) => o.id);
+          const payment = ownPayments.get(own);
+          const shape = roll.act === "call" ? loose.length === 1 && paid.length === worth + 1 && !kept.length :
+            roll.act === "ante" ? !loose.length && paid.length === 1 && kept.length === worth - 1 :
+            roll.act === "raise" && loose.length <= 1 && (paid.length === worth - 1 || (loose.length === 1 && paid.length === worth));
+          const traces = all.filter((r) => r.own?.tick === own && r.man === man);
+          const tracked = (id: string, kind: string) => traces.filter((r) => r.id === id && r.kind === kind && r.ownAct === roll.act).length === 1;
+          if (!shape || !payment || mine.length !== worth + loose.length + 1 || traces.length !== mine.length ||
+              new Set([...paid, ...kept]).size !== worth + loose.length || paid.length + kept.length !== worth + loose.length ||
+              !loose.every(([, o]) => paid.includes(o.id)) || !paid.every((id) => tracked(id, roll.act)) || !kept.every((id) => tracked(id, "change_out"))) {
+            ownFaults.push(`${tag}: PAYMENT ${roll.act} loose ${loose.length}, paid ${paid}, kept ${kept}, stamps ${traces.length}, transfer ${!!payment}`);
           } else {
             const { before, after, fresh, debits } = payment;
             const same = (a: string[], b: string[]) => [...a].sort().join("|") === [...b].sort().join("|");
-            const amount = config.game.rollValue + config.game.stackValue;
-            const spent = [roll.id, loose[0]![1].id];
+            const amount = paid.length * config.game.stackValue;
+            const spent = [roll.id, ...loose.map(([, o]) => o.id)];
             const delta = [before.game - after.game, before.table - after.table, after.pot - before.pot, after.middle - before.middle];
-            if (debits.length !== 1 || debits[0] !== amount || delta.some((n) => n * config.game.stackValue !== amount) ||
+            if (debits.length !== 1 || debits[0]!.action !== roll.act || debits[0]!.amount !== amount || delta.some((n) => n * config.game.stackValue !== amount) ||
                 before.game !== before.table || before.pot !== before.middle ||
-                !same(before.ids, [...after.ids, ...spent]) || !same(after.inPot, [...before.inPot, ...paid]) ||
+                !same([...before.ids, ...kept], [...after.ids, ...spent]) || !same(after.inPot, [...before.inPot, ...paid]) ||
                 !same(fresh, outE.map(([, o]) => o.id))) ownFaults.push(`${tag}: PAYMENT ${JSON.stringify(payment)} paid ${paid.join(",")}`);
-            console.log(`AWARDRIDE SAL CALL ${own}: debit ${debits}, game/felt/pot/felt pot deltas ${delta}, spent ${spent}, paid ${paid}, new ${fresh}`);
+            console.log(`AWARDRIDE SAL ${roll.act.toUpperCase()} ${own}: debit ${debits.map((d) => d.amount)}, game/felt/pot/felt pot deltas ${delta}, spent ${spent}, paid ${paid}, kept ${kept}, new ${fresh}`);
           }
         }
         if (!roll.id.startsWith(`roll.${man}.`)) ownFaults.push(`${tag}: OWNER ${roll.id} is not a roll of ${man}'s`);
@@ -1491,23 +1501,27 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       if (r.cut !== undefined && r.cut < r.letGo) out.push(`his action cut +${r.cut - r.sent} before the let go +${r.letGo - r.sent}`);
       return out;
     };
-    const dealerPaid = all.filter((r) => r.own && r.kind === "call" && r.man === dealerMan);
+    const dealerPaid = all.filter((r) => r.own && (r.kind === "call" || r.kind === "ante" || r.kind === "raise") && r.man === dealerMan);
     if (process.env.EXPECT_SAL_OWN_CALLS !== undefined) {
       const expected = Number(process.env.EXPECT_SAL_OWN_CALLS);
       if (!Number.isSafeInteger(expected) || expected < 0) throw new Error("bad EXPECT_SAL_OWN_CALLS");
       const calls = ownRolls.filter((r) => r.man === dealerMan && r.ownAct === "call");
       expect.soft(calls.length, "dealer's own calls with an actual roll").toBe(expected);
-      expect.soft(dealerPaid.length, "all six paid stacks counted for each own call").toBe(expected * 6);
+      expect.soft(dealerPaid.filter((r) => r.kind === "call").length, "all six paid stacks counted for each own call").toBe(expected * 6);
     }
     const failedPayments: string[] = [];
     for (const r of dealerPaid) {
       const missing = lacks(r);
       if (!r.own!.fromHand && !r.appr?.length) missing.push("no approach to the loose stack");
-      if (r.first !== r.own!.tick || r.sent + 1 !== r.first || r.ownAct !== "call" || r.withdrawn) missing.push("not the original call");
+      if (r.first !== r.own!.tick || r.sent + 1 !== r.first || r.ownAct !== r.kind || r.withdrawn || r.again || r.held) missing.push("not the original payment");
+      if (r.giver !== true || r.own!.owner !== null) missing.push("no giver or paid stack still owned");
       if (r.restSpot !== "pot" || r.restOwner !== "null" || r.rest <= r.letGo) missing.push("not at rest in the pot");
       if (missing.length) failedPayments.push(`${r.id}@${r.first}: ${missing.join("; ")}`);
     }
-    expect.soft(failedPayments, "Sal's own call: carry all six stacks and release them into the pot").toEqual([]);
+    expect.soft(failedPayments, "Sal's own payment: carry each paid stack and release it into the pot").toEqual([]);
+    const keptChange = all.filter((r) => r.man === dealerMan && r.own && r.kind === "change_out");
+    expect.soft(keptChange.filter((r) => r.rest <= r.letGo || r.restOwner !== dealerMan || r.restSpot !== "pile")
+      .map((r) => r.id + "@" + r.first), "Sal's unspent change must come to rest in his piles").toEqual([]);
     const returned = all.filter((r) => r.kind === "take_back");
     const notWhole = returned.map((r) => ({ r, lacks: lacks(r) })).filter((x) => x.lacks.length > 0);
     console.log(`AWARDRIDE WHOLE: stacks that came back ${returned.length}; with a real grip and release ${returned.length - notWhole.length}; not whole ${notWhole.length}`);
