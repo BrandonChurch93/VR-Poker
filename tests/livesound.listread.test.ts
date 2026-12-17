@@ -206,7 +206,12 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // on step 7 of the performance drawn. Gone 8 (ticks 8865 8940 29157 29232 44117 44192 57949 58024; silent 8441 8516
   // 26525 26600 40917 40992 54901 54976), new 4 (8880 29172 44132 57964; silent 8456 26540 40932 54916).
   // tests/sound.anterap.test.ts holds the cause.
-  it("seed 2: the list read ends in tick 70,585 with 3,027 sound rows; silent lengths in tick 67,217 with 2,907; the tell draws three times, tell by tell; the cut sips' glasses are heard; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // THE PLAYER'S ROLL (B10218). B9192 a89faf3bb → Q5t 3cef3098f: in hand 12 Sal stands to reach the roll
+  // at the player's pile. At 66952 (silent 63844) the old 52-tick seated action becomes 400 ticks. The grab
+  // moves from +16 to +120, displacing a turn to the player. Both nights lose one cloth.wool and gain one
+  // cigar.draw. Only the list read adds a whole sip. No change to the audio list, end ticks or speech.
+  it("seed 2: the list read ends in tick 70,585 with 3,028 sound rows; silent lengths in tick 67,217 with 2,907; the tell draws three times, tell by tell; the cut sips' glasses are heard; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -220,7 +225,7 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: { kind: string; key: string | null; id: string; tick: number; action?: string; source?: string }[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 3027 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 3028 });
     expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2907 });
     const speech = (t: typeof a) => t.sound.filter(s => s.kind === "line" && !s.key?.startsWith("wordless:"));
     expect([speech(a).length, speech(b).length]).toEqual([396, 387]);
@@ -274,7 +279,47 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
       expect(new Set(rows).size).toBe(rows.length); // no glass doubled on a tick
       for (const row of cut) expect(rows, row).toContain(row);
     }
-    expect([bySeat(glasses(a)), bySeat(glasses(b))]).toEqual([[3 + 4, 4, 14], [2 + 2, 3 + 2, 8 + 1]]);
+    // The standing break's late actions. Starts and lengths are measured from the men's actionSince and
+    // actionUntil, not inferred from sound rows. Keep even the unchanged lean and Donnie's set-down.
+    const { FINE, fineRollStepsOf } = await import("../src/scenes/sal/built/fine");
+    const grab = fineRollStepsOf(FINE.rollTicks, STEP_TICKS).touch * STEP_TICKS;
+    expect([FINE.rollTicks, grab]).toEqual([400, 120]);
+    const ordinary = played.VARIANT_PERFORMANCES[played.TELL_ACTION]![2]!;
+    expect(ordinary).toBe("sal.action.idle-at-the-table.5");
+    expect(laterDrawsOf(ordinary)).toEqual([20]);
+    const again = 20 * STEP_TICKS;
+    const at = (start: number, length: number, share = 0.05) => start + Math.round(length * share);
+    const back = (man: string, variant: number) => {
+      const file = JSON.parse(readFileSync(join(root, "src/scenes", man, "built/glass.json"), "utf8"));
+      return Number(file.performances[`${man}.action.sip.${variant}`].back) * STEP_TICKS;
+    };
+    const wholeSip = 69648 + back("sal", 1);
+    expect([wholeSip, 70280 + back("donnie", 3)]).toEqual([69828, 70404]);
+    expect(glasses(a)).toContain("70404 seat:Donnie");
+    expect([bySeat(glasses(a)), bySeat(glasses(b))]).toEqual([[3 + 4 + 1, 4, 14], [2 + 2, 3 + 2, 8 + 1]]);
+    type Event = typeof a.sound[number];
+    const lateSal = (rows: readonly Event[], start: number) => rows
+      .filter(r => r.tick >= start && r.source === "seat:Sal" && ["money.handle", "cloth.wool", "chair.creak", "cigar.draw", "glass.down_felt"].includes(r.id))
+      .map(r => [r.tick, r.id, r.action, r.key]);
+    const play = (tick: number, id: string) => [tick, id, "play", null];
+    const lean = (start: number) => [play(at(start, 88), "cloth.wool"), play(at(start, 88, 0.10), "chair.creak")];
+    const listTail = [
+      play(66952 + grab, "money.handle"), play(at(67456, 176), "cigar.draw"), ...lean(68616),
+      play(wholeSip, "glass.down_felt"), play(at(70320, 184), "cigar.draw"),
+      // The ordinary two-puff action is cut at 70348, before its second draw at 70400.
+    ];
+    const silentTail = [
+      play(63844 + grab, "money.handle"), ...lean(65248), play(at(65900, 216), "cigar.draw"),
+      ...lean(66448), play(at(66864, 184), "cigar.draw"), play(66864 + again, "cigar.draw"),
+    ];
+    expect(lateSal(a.sound, 66952)).toEqual(listTail);
+    expect(lateSal(b.sound, 63844)).toEqual(silentTail);
+    // Same-count adverse controls on copies only: old grab, wrong seat, duplicated first puff instead of second.
+    const replace = (rows: readonly Event[], tick: number, id: string, change: Partial<Event>) =>
+      rows.map(r => r.tick === tick && r.id === id && r.source === "seat:Sal" ? { ...r, ...change } : r);
+    expect(lateSal(replace(a.sound, 67072, "money.handle", { tick: 66968 }), 66952)).not.toEqual(listTail);
+    expect(lateSal(replace(a.sound, wholeSip, "glass.down_felt", { source: "seat:Donnie" }), 66952)).not.toEqual(listTail);
+    expect(lateSal(replace(b.sound, 66944, "cigar.draw", { tick: 66873 }), 63844)).not.toEqual(silentTail);
     // THE ANTE'S RAP (B9192): each call of the second way is one table.knock at Sal's seat, 28 ticks after the action
     // began (step 7 drawn), where the takes before had two, 13 and 88 ticks after it: 4 rows fewer each way.
     const anteList = [8880, 29172, 44132, 57964];
@@ -283,7 +328,9 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
       const salKnocks = new Set(t.sound.filter(s => s.id === "table.knock" && s.action === "play" && s.source === "seat:Sal").map(s => s.tick));
       for (const tick of antes) expect([tick - 15, tick, tick + 60].map(at => salKnocks.has(at)), `the ante's rap of tick ${tick}`).toEqual([false, true, false]);
     }
-    expect([3038 - goneList.length + cutList.length - anteList.length, 2916 - goneSilent.length + cutSilent.length - anteSilent.length]).toEqual([a.sound.length, b.sound.length]);
-    expect([a.sound.filter(s => s.id === "cigar.draw").length, b.sound.filter(s => s.id === "cigar.draw").length]).toEqual([78 - goneList.length, 72 - goneSilent.length]);
+    const extraDraw = 1, lostTurn = 1, extraWholeSip = 1;
+    expect([3038 - goneList.length + cutList.length - anteList.length + extraDraw - lostTurn + extraWholeSip,
+      2916 - goneSilent.length + cutSilent.length - anteSilent.length + extraDraw - lostTurn]).toEqual([a.sound.length, b.sound.length]);
+    expect([a.sound.filter(s => s.id === "cigar.draw").length, b.sound.filter(s => s.id === "cigar.draw").length]).toEqual([78 - goneList.length + extraDraw, 72 - goneSilent.length + extraDraw]);
   }, 240_000);
 });
