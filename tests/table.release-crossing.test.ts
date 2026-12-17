@@ -19,6 +19,9 @@
 //   THROUGH      two of one move that lay in one pile: on two ticks running both are drawn over one another (nearer
 //                than 63 mm in the flat) and the one that was higher is the lower.
 //   TURNED OVER  two of one move that lay in one pile come to lie in one pile and the one that lay lower lies higher.
+// And tests/table.awardride's STEP, by its own bar (`STEPS.stepMostM`, 60 mm): no stack is drawn farther than that
+// from where it was drawn the tick before, its last step to where it lies too. Each stack's longest step and the
+// highest it is drawn are written to the ledger (RC_OUT), so a change of the way is seen in them.
 // THE MATCHES and THE AWARD are asked apart, and the four apart from the five.
 // What is NOT asked here: a hand's nearness to a stack (tests/table.awardride prints it), any count of money (the
 // felt is the game's count on every event of this night: read, tests/engine.keys-endings holds the game's side).
@@ -34,6 +37,7 @@ import { freshDeck } from "../src/game/cards";
 import type { Card } from "../src/game/events";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { STEPS } from "../src/scenes/table/handsteps";
 import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
@@ -140,6 +144,22 @@ const askOf = (rec: Rec, kind: "call" | "pot") => {
   const at = new Map(poses);
   const inAnother = new Map<string, { n: number; a: number; b: number; deepest: number; nearest: number; parts: Set<string> }>();
   const through: string[] = [];
+  // STEP: each stack's drawn places in a row, and where it lies after the last.
+  const steps = new Map<string, { last: V3; lastTick: number; most: number; at: number; high: number }>();
+  for (const [tick, row] of poses) for (const p of row) {
+    const k = `${p.id}@${p.sent}`;
+    const o = steps.get(k);
+    if (!o) { steps.set(k, { last: p.at, lastTick: tick, most: 0, at: tick, high: p.at[1] }); continue; }
+    const d = Math.hypot(p.at[0] - o.last[0], p.at[1] - o.last[1], p.at[2] - o.last[2]);
+    if (tick === o.lastTick + 1 && d > o.most) { o.most = d; o.at = tick; }
+    o.last = p.at; o.lastTick = tick; o.high = Math.max(o.high, p.at[1]);
+  }
+  for (const [k, o] of steps) {
+    const m = moves.get(k);
+    if (!m?.to) continue;
+    const d = Math.hypot(m.to[0] - o.last[0], m.to[1] - o.last[1], m.to[2] - o.last[2]);
+    if (d > o.most) { o.most = d; o.at = o.lastTick + 1; }
+  }
   const turned = new Set<string>();
   let mates = 0;
   const seen = new Set<string>();
@@ -176,6 +196,8 @@ const askOf = (rec: Rec, kind: "call" | "pot") => {
     inAnother: [...inAnother].map(([k, o]) => `${k}: ${o.n} ticks +${o.a} to +${o.b}, deepest ${(o.deepest * 1000).toFixed(1)} mm, nearest ${(o.nearest * 1000).toFixed(1)} mm in the flat, ${[...o.parts].join(" ")}`),
     through,
     turned: [...turned],
+    steps,
+    longStep: [...steps].filter(([, o]) => o.most > STEPS.stepMostM + 0.00005).map(([k, o]) => `${short(k)}: ${(o.most * 1000).toFixed(1)} mm at +${o.at - Number(k.split("@")[1])}`),
   };
 };
 
@@ -186,8 +208,8 @@ const night = (which: "four" | "five"): Promise<Rec> => {
 };
 const say = (rec: Rec, kind: "call" | "pot", a: ReturnType<typeof askOf>): void => {
   const lines = [
-    `RELEASE ${rec.which} ${kind}: ${a.moves.length} stacks; parts drawn ${a.parts.join(", ")}; pairs that lay in one pile ${a.mates}; IN ANOTHER ${a.inAnother.length} pairs; THROUGH ${a.through.length}; TURNED OVER ${a.turned.length}`,
-    ...a.moves.map((m) => `RELEASE ${rec.which} ${kind} MOVE ${short(m.id)} ${m.man} ${m.nth}/${m.of} sent ${m.sent} touch +${(m.touch ?? NaN) - m.sent} let go +${(m.letGo ?? NaN) - m.sent} world at rest +${(m.rest ?? NaN) - m.sent}; from (${m.from.map((v) => (v * 1000).toFixed(1)).join(", ")}) to (${(m.to ?? [NaN, NaN, NaN]).map((v) => (v * 1000).toFixed(1)).join(", ")})`),
+    `RELEASE ${rec.which} ${kind}: ${a.moves.length} stacks; parts drawn ${a.parts.join(", ")}; pairs that lay in one pile ${a.mates}; IN ANOTHER ${a.inAnother.length} pairs; THROUGH ${a.through.length}; TURNED OVER ${a.turned.length}; longest step ${(Math.max(0, ...[...a.steps.values()].map((o) => o.most)) * 1000).toFixed(1)} mm, over ${STEPS.stepMostM * 1000} mm: ${a.longStep.length}; highest drawn ${(Math.max(0, ...[...a.steps.values()].map((o) => o.high)) * 1000).toFixed(1)} mm`,
+    ...a.moves.map((m) => `RELEASE ${rec.which} ${kind} MOVE ${short(m.id)} ${m.man} ${m.nth}/${m.of} sent ${m.sent} touch +${(m.touch ?? NaN) - m.sent} let go +${(m.letGo ?? NaN) - m.sent} world at rest +${(m.rest ?? NaN) - m.sent}; from (${m.from.map((v) => (v * 1000).toFixed(1)).join(", ")}) to (${(m.to ?? [NaN, NaN, NaN]).map((v) => (v * 1000).toFixed(1)).join(", ")}); longest step ${((a.steps.get(`${m.id}@${m.sent}`)?.most ?? NaN) * 1000).toFixed(1)} mm at +${(a.steps.get(`${m.id}@${m.sent}`)?.at ?? NaN) - m.sent}, highest drawn ${((a.steps.get(`${m.id}@${m.sent}`)?.high ?? NaN) * 1000).toFixed(1)} mm`),
     ...a.inAnother.map((l) => `RELEASE ${rec.which} ${kind} IN ANOTHER ${l}`),
     ...a.through.map((l) => `RELEASE ${rec.which} ${kind} THROUGH ${l}`),
     ...a.turned.map((l) => `RELEASE ${rec.which} ${kind} TURNED OVER ${l}`),
@@ -216,6 +238,7 @@ describe.each([["four", 4], ["five", 5]] as const)("the keys matched with %s sta
     expect.soft(a.inAnother, "IN ANOTHER").toEqual([]);
     expect.soft(a.through, "THROUGH").toEqual([]);
     expect.soft(a.turned, "TURNED OVER").toEqual([]);
+    expect.soft(a.longStep, "STEP").toEqual([]);
   });
 
   it("THE AWARD: no stack of the pot the dealer pushes is drawn in another of it, through it, or turned over it", async () => {
@@ -226,5 +249,6 @@ describe.each([["four", 4], ["five", 5]] as const)("the keys matched with %s sta
     expect.soft(a.inAnother, "IN ANOTHER").toEqual([]);
     expect.soft(a.through, "THROUGH").toEqual([]);
     expect.soft(a.turned, "TURNED OVER").toEqual([]);
+    expect.soft(a.longStep, "STEP").toEqual([]);
   });
 });
