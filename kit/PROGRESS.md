@@ -53,6 +53,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 674, Dec 17, 2026, 11:30:32.788 AM MT. Decision needed: None. Attached copies in VR-Poker-play/out/work/lead/Status674. VR Poker - Working Look 1823 - Reaching to discard; 1824 - Reaching to discard with trial caption; 1825 - Returning to the cards; 1826 - Returning to the cards with trial caption. Four 1280x720 JPGs, two moments, before and private ddd0a750. This trial is NOT taken. Also VR Poker - Table Test 37 - Fives against nines - 1280x720.mp4, latest finished excerpt, not a whole hand or the caption test. Keep the unshared Status661/TT37.original.mp4, SHA256 3b789a677c2504ade7f818acb4463e655a37c52507bd3e171fab18831d3b20c0. Never re-use the attachment as the master. Public game still Build O.
+
 - Status 673, Dec 17, 2026, 11:20:08.892 AM MT. Decision needed: None. Four new pictures in VR-Poker-play/out/work/lead/Status673. VR Poker - Working Look 1819 - The last ante in hand and 1820 - Forty dollars in the pot (1280x720 PNGs) are ABC ticks 5766 and 6200, $30 and $40, frames 1844 and 2061, both file hashes checked. Separate draw: 1821 - Choosing the five of spades and 1822 - Four cards kept (960x540 PNGs), ticks 6388 and 6434. Both private desktop trials. VR Poker - Table Test 37 - Fives against nines - 1280x720.mp4, latest finished preview again, H264 (165 frames, 5.5 s) with AAC, SHA-256 3b789a677c2504ade7f818acb4463e655a37c52507bd3e171fab18831d3b20c0 of the kept copy. Neither payout nor the whole hand.
 
 - Status 672, Dec 17, 2026, 11:09:42.397 AM MT. Decision needed: None. VR-Poker-play/out/work/lead/Status672: VR Poker - Working Look 1817 - Sal brings it sideways and 1818 - Controls facing the player (1280x720 PNGs). Private desktop cassette trial, not a headset test or the public site. Also VR Poker - Table Test 37 - Fives against nines - 1280x720.mp4, newest finished preview, 5.5 s, 165 frames, AAC, before payment. The whole-hand rehearsal is not a finished recording.
@@ -828,13 +830,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 17, 2026, 11:21 AM MT
+- Tick: Dec 17, 2026, 11:31 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 262 h 52 min (open); phase 4 262 h 52 min (open); phase 5 262 h 52 min (open); phase 6 38 h 07 min (open); phase 7 38 h 07 min (open).
-- Last status: Dec 17, 2026, 11:20 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 263 h 02 min (open); phase 4 263 h 02 min (open); phase 5 263 h 02 min (open); phase 6 38 h 17 min (open); phase 7 38 h 17 min (open).
+- Last status: Dec 17, 2026, 11:30 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -3163,6 +3165,12 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - Dec 17, 11:16 to 11:21 AM MT. B10594: check each of the four orders and debits in the real stake and early departure cases, no refund after delivery, one if paid and still waiting. B10595: gave Sal's owner the ABC src archive without any approved master to trace the interruption. B10596: table owner to try 64 distinct tested places as a work limit, not a clearance or reach limit, exercise the fallback, and address YE130 separately: at the turn of this stack there is no nearby flat place on the rail. Keep the held-stack correction in hands/system.ts separate from the release in table/putplace.ts. Neither can resolve an overlap by calling a bet, moving the pile underneath or shifting the stack across the table. Private trials only.
 
+- Dec 17, 11:21 to 11:31 AM MT. B10597: Sal C1 35801cc569899eb8da98e26dd95a14ca8b069bd8 uses the same ownership predicate for the report as for judging the payment. B10598/10604: private cassette C2 on the felt needs both floor and felt pickup, set down and Eject, no less than the existing tests. B10599/10601/10605/10612: hold ddd0a750 (palm still in the way); test the separate active bettor proposal 44bf8b7d5af9. STATED 6/6, 72 padded frames removed on seed 2, 1987 unchanged; eight controls still due. B10600/10602/10611: require a real short purchase and paid-order refund controls; inspect shop-gags-short-on-ABC.v2.patch on the matching source, retain insufficient-funds and real stake paths. B10603: v1 tests for the bottom of the second pile on Sal's call, the first pile as the negative, both on a raise, exact payments, reach and the unchanged 5 mm guard, handed to the joiner. B10606/10607: wordless sounds and the ante prompt separated. STATED 49/49 and reminder 72 ticks earlier; keep positive and silent cases.
+
+- B10608/10610: private RJ 045598d91b3d715f52609b7ffb07c17fd1cd6f06 is C1 plus Donnie 4db67f3724 only. HOLD, no site pack or rendering. Joiner STATES 3, 5, 1987 exit 0, 9 exit 1, five failures on Sal's own ante. MEASURED in supplied trace: he lost his roll at 22929; the mark on 22930 did not last. Roll and stacks both visible on 26 ticks, four kept stacks without steps, payment cut at +55 before +71. The three ticks between payment and gesture are not in our made world. B10609: handed the rotated held stack diff to the table owner, who is responsible for the landing. No new money rule or tolerance.
+
+- Dec 17, 11:31 to 11:32 AM MT. B10613: joiner to isolate C1 and read the name, variant and queue BEFORE fallback at 22927 to 22938. Lead owns the repair, not a changed threshold. B10614: retain 72943b775f6cf0e222a0b10455433b1bfa088eab as a payment witness, including Donnie's hand 15 contact after release. B10615: renderer to check the recording and FILMING.md prerequisites, no rejected site or render. B10616: compare whose turn it is and what still covers the words, keeping the exact speech and input. B10617/10618: seated copy B643 failure to talk owner, distinguish wrong timing from a stale list before changing anything. B10619: MEASURED private, test only, no src change on 7f9b700eba1599b3291f7e1ff44d7005922e2340. 22dc6124a69d419332f318e0ddccc13e39501840 F1.12 hand 19 at 101016..101087, A3.01 to B1.01 on 101050, 90/90. 9525571bca738c207e484393089f085494c8412f wet glass and dry control, shards not usable again, 4/4. Both TypeScript runs exit 0. Bundle out/work/B10586/puff-glass-tests.bundle based on d81d751d2. Do not change the game to fit an obsolete absolute tick or give a broken glass back.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3290,6 +3298,8 @@ none
 none
 
 ## Open items
+
+- Dec 17, 11:32 AM MT. RJ seed 9 red, B10610. B10577 held cash: YC and YD clear on the 36 ticks read, YE130 held clear but 9 overlaps after release, 4/5 selected (38 not run); table owner to retest all 43 at 0.0005 m. Men reserve payments Q39 7/7, ABC 5/7, stack.Vince.14 on Donnie's ante after release 81692 contacts .29 on 81709..81711. B643: ABC A98engine 34/35 in ten files, the actual seated list has 37 rows instead of 38, A1.10 absent between A1.06 and A2.07. No copy or script edit. N39 exceeded 480 s, wordlessmore seed 8 red, not a pass for the rest. R28 elbow, B8585 left deal, interrupted sip, cassette, late purchases and caption/hand obstruction still open.
 
 - Dec 17, 11:20 AM MT. MEASURED by recount of ABC-receipts.json: 57 distinct test files, 916 passes, one expected failure and 8 unexpected across 4 files (4 shop.drawnhead-asks, 1 shop.wetglass, 2 hands.mouse-contact, 1 shop.gags). This is one selection, not the entire suite. N38 4 files and 15 passes confirmed; no green claim for short job 74685 which hit 240 s. Cash: baseline YC0/36, YD0/36, YE130 red. B10577 private held-stack change still needs those five followed by the full unchanged suite. New B10576 cost log records three passes after the earlier time-out. No rail hook accepted, YE130 still open. The table and hand follow-ups are independent.
 
@@ -3599,6 +3609,8 @@ none
 
 ## Running jobs
 
+- Dec 17, 11:32 AM MT. Lead 26328 done: N38 15/15, N39 code 124 at 480 s (split and coordinate with talk owner), N40 130/130. 14524 PID 13098 on VR-Poker-packCG out/work/B10586/progress (one worker): cashFive code 1 92 s, glass code 0 8 s, puff code 0 119 s, types and typeCash code 0 15 and 13 s. N04N05 nine files started 11:31:10 (270 s expected/540 s limit), N35 and N36 (120/240 each), N37 (270/540), R28 1987 and 3 (265/530 each) follow. No local render: free disk 1.9 GiB below 5 GB, shared memory 29 MiB free.
+
 - Dec 17, 11:21 AM MT. Lead 26328 (parent 18219) on VR-Poker-packCG out/work/B10547/progress: N38 code 0, 321 s by shell including the hold. N39 started 11:17:25, N40 next (240 s each expected, 480 s caps). 74685 code 124. Lead 14524 (PID 13098) waits on this exact parent then runs cashFive on VR-Poker-cashCG (120 s expected), glass and puff separately (75 and 220 s), two tsc (100 s each), then out/work/B10586/serial.sh rest as recorded below, each cap twice estimate. Check progress and individual logs before any further local worker. At 11:20, 1,013 MiB free on disk, 29 MiB on /dev/shm: no render on this machine under the 5 GB reserve.
 
 - Dec 17, 11:16 AM MT. Lead VR-Poker-packCG job 26328 out/work/B10547/progress, parent 18219, N38 completed (213.94 s), then N39 and N40 (240 s expected, cap 480 s apiece). Short job 74685 for B10573/74 between N38 and N39. A pidwait with a process-substitution file failed and the two overlapped briefly at startup; held short group only and resumed after N38, 77134 done. Inspect both logs and process states before more runs. Out/work/B10586/serial.sh rest: 9 missing hands files, N35..37 fixture reruns and R28 split seeds; 120 to 270 s expected per group, 240 to 540 s external caps. One active worker. Disk 1.1 GiB, no local render. VR-Poker-cashCG fd2111ea32 is private scratch only.
@@ -3836,6 +3848,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 17, 11:32 AM MT. Confirmed ten active. Checkpoints MT: table_builder_twenty 11:45 AM and 12:40 PM (release, rail), whole_game_joiner 12:05 PM (isolated Sal, RJ and guards), whole_hand_renderer 12:05 and 12:45 PM (recording readiness, pack held), stereo_replay_builder and men_builder 12:08 PM (active turn and captions; payment and swap), sal_scene_second 12:18 PM (interrupted sip, keys, cut and fan), shop_builder and shop_wire_builder 12:25 PM (lifts and nights; refunds and purchases), puppet_state_investigator 12:30 PM (cassette C2 and floor cases), talk_builder 12:46 PM (siren, wordless and valid reminder).
 
 - Dec 17, 11:20 AM MT. Ten running as listed at 11:15. B10596: table_builder_twenty checkpoint 11:45, extended to 12:40 PM MT on the same branch, private release tests. No slot open. Shop and Sal retain their separate lanes. All other checkpoints unchanged.
 
@@ -5939,6 +5953,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 17, after 11:30 AM MT. Status 674 journal and clock on 46d662de1465729a5b48fa88644f1b21b7a303d0, main fetched unchanged. Private test commits and the held RJ candidate are not joined on main.
+
 - Dec 17, after 11:20 AM MT. Status 673 clock and journal on 3c37b7bf0c7a0351ff5eebf92f21e34b0ee4be78. No private candidate folded into main.
 
 - Dec 17, after 11:16 AM MT. Status 672 clock and journal on cb775f96017f1550e21c0efec8008066c22f6798. Private gameplay and test changes not on main.
@@ -6188,6 +6204,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 17, 2026, 11:30:32.788 AM MT. Status 674 directly to Brandon with Working Looks 1823 to 1826, Table Test 37 and the public Build O address. Routine notice suppressed, held none. Next window 11:40:33 AM to 12:00:32 PM MT. Rechecked 15/15 SHA256 on out/pictures, the 14 configured keys and 16 Git blobs against tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798; clock, journal, jobs and owners read. No paid calls, script change or deployment. Gameplay first, quality paused with all 36 h left. Physical Quest UNKNOWN.
 
 - Dec 17, 2026, 11:20:08.892 AM MT. Status 673 directly to Brandon. Working Looks 1819 to 1822, Table Test 37 and the public Build O address. Routine notification suppressed, held none. Next window 11:30:09 to 11:50:08 AM MT. Rechecked all 15 hashes in out/pictures, 14 keys and all 16 Git blobs against approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798, unchanged on main. Fetched, read current journal, kit including shared and addenda, checked the ten owners and local jobs. Clock runs in the sparse journal, not the sparse scratch bench without kit/CLOCK.json. Current IT6 register 1815 built of 1838. Ledger df6b06200d: 501 V4 voice rows 16909, 341 effects 8498, all running subtotals reconcile, 25407 against 25000, 407 over. No new paid calls or address. Quality paused, 0/36 h used, no scores. Physical Quest UNKNOWN.
 
