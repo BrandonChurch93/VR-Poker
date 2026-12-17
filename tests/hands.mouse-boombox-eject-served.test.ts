@@ -536,3 +536,70 @@ describe("Shift and T on each of three served boomboxes, first take (B9701, B970
     expect(n.world.shop?.tapeDoorOpen).toBe(true);
   }, 120_000);
 });
+
+// F ON A CARRIED BOOMBOX WAITS FOR THE RESTING HAND (the lead's B9790: "own that move-before-turn"; mouse.ts,
+// BOOM_TURN). The first boombox in the right hand, sat back: MEASURED, its turn to him begins by tick 17 after F.
+// The mesh rows are tests/hands.mouse-boombox-clear-served.test.ts; these hold what the wait does with the keys.
+describe("F on a served boombox, the turn waiting for the resting hand (B9790): no F lost, no turn made late", () => {
+  type Saved = { s: { turning?: unknown; right: { turn: number; mode: string } } };
+  const boxAt = (n: Night, side: HandSide) => {
+    const t = moreOf(n.world)[side].thing!;
+    return { p: [...t.p] as Vec3, q: [...t.q] as number[] };
+  };
+  const degBetween = (a: { q: number[] }, b: { q: number[] }) => (2 * Math.acos(Math.min(1, Math.abs(a.q[0] * b.q[0] + a.q[1] * b.q[1] + a.q[2] * b.q[2] + a.q[3] * b.q[3]))) * 180) / Math.PI;
+  const f = (n: Night) => {
+    n.key("turn", true);
+    n.step(2);
+    n.key("turn", false);
+  };
+
+  it("F and F again 3 ticks later, in the wait: two turns, and F twice more at leisure brings the boombox round to as it was carried", () => {
+    const { n, side } = takenOnce(0, "own");
+    const before = boxAt(n, side);
+    f(n);
+    n.step(1);
+    const waiting = (n.mouse.save() as Saved).s.turning != null && (n.mouse.save() as Saved).s.right.turn === 0;
+    f(n);
+    n.step(200);
+    const turn = (n.mouse.save() as Saved).s.right.turn;
+    const quick = boxAt(n, side);
+    // (two turns of the four are made: two more, at leisure, and it is round. SEEN RED with the waiting turn not
+    // counted on from: the source's turn 1, and the boombox not round after two more)
+    for (let i = 0; i < 2; i++) {
+      f(n);
+      n.step(150);
+    }
+    const round = boxAt(n, side);
+    console.log(`MEASURED F at tick 0 and at tick 3: the turn waiting at tick 3 ${waiting}; the source's turn after them ${turn}, the boombox then ${degBetween(before, quick).toFixed(1)} degrees from as it was carried; after F twice more at leisure ${(dist(before.p, round.p) * 1000).toFixed(2)} mm and ${degBetween(before, round).toFixed(2)} degrees from it`);
+    expect(waiting, "the first turn was waiting when the second F came").toBe(true);
+    expect(turn, "the source's turn: to the men").toBe(2);
+    expect(dist(before.p, round.p), "round again: the boombox where it was carried").toBeLessThan(0.001);
+    expect(degBetween(before, round), "round again: turned as it was carried, degrees").toBeLessThan(0.5);
+    expect(n.world.hands[side].holds).toBe(n.box()!.id);
+  }, 120_000);
+
+  it("F, then Tab 3 ticks later, in the wait: the turn is not made, then or later; the boombox stays as it was carried, latched", () => {
+    const { n, side } = takenOnce(0, "own");
+    const before = boxAt(n, side);
+    f(n);
+    n.step(1);
+    const waiting = (n.mouse.save() as Saved).s.turning != null;
+    n.key("switch", true);
+    n.step(2);
+    n.key("switch", false);
+    let most = 0;
+    for (let i = 0; i < 150; i++) {
+      n.step(1);
+      most = Math.max(most, degBetween(before, boxAt(n, side)));
+    }
+    const after = (n.mouse.save() as Saved).s;
+    console.log(`MEASURED F, Tab at tick 3: the turn waiting at tick 3 ${waiting}; the boombox turned ${most.toFixed(2)} degrees at the most in 150 ticks and ended ${(dist(before.p, boxAt(n, side).p) * 1000).toFixed(2)} mm from where it was; the source's turn ${after.right.turn}, the carrying hand ${after.right.mode}, a turn kept ${after.turning != null}`);
+    expect(waiting, "the turn was waiting when Tab came").toBe(true);
+    expect(most, "the boombox's turn after Tab, degrees").toBeLessThan(0.5);
+    expect(dist(before.p, boxAt(n, side).p), "the boombox where it was").toBeLessThan(0.001);
+    expect(after.right.turn, "the source's turn: as it was carried").toBe(0);
+    expect(after.turning ?? null, "no turn kept for later").toBeNull();
+    expect(after.right.mode).toBe("latched");
+    expect(n.world.hands[side].holds).toBe(n.box()!.id);
+  }, 120_000);
+});
