@@ -382,6 +382,85 @@ describe("the moves of kit/02, by mouse hands", () => {
     expect(d.world.hands.left.holds ?? d.world.hands.right.holds).toBe(null);
   });
 
+  it("a latched fan ignores F and both Shift-wheel directions until the mouse takes it back", () => {
+    const d = drive(cards);
+    fanUp(d);
+    d.key("switch");
+    d.up();
+    const turn = () => (d.mouse.save() as { s: { right: { turn: number } } }).s.right.turn;
+    const original = turn();
+    for (const side of ["left", "right"]) {
+      expect(d.mouse.active()).toBe(side);
+      d.key("watch");
+      d.key("turn");
+      expect(turn()).toBe(original);
+      d.wheel(-1, true);
+      expect(turn()).toBe(original);
+      d.wheel(1, true);
+      expect(turn()).toBe(original);
+      if (side === "left") d.key("switch");
+    }
+    d.down();
+    d.key("turn");
+    expect(turn()).toBe(original + 1);
+    d.up();
+    d.run(2);
+    expect(moreOf(d.world).watch.up).toBe(false);
+  });
+
+  it("W during put-down waits for both hands; W again cancels, H can follow, L cannot", () => {
+    const release = () => {
+      const d = drive(cards, 5, w => {
+        if (w.hands.presses.includes("watch.help")) w.ui.helpOpen = true;
+      });
+      fanUp(d);
+      d.up();
+      expect(d.world.hands.right.holds).toBe("fan.You");
+      return d;
+    };
+    const idle = release();
+    const free = (d: Driver) => (d.mouse.save() as { s: { right: { mode: string } } }).s.right.mode === "free";
+    for (let i = 0; i < hz && !free(idle); i++) idle.run(1 / hz);
+    expect(free(idle)).toBe(true);
+    const returned = idle.poses.length;
+    idle.run(3);
+    for (const action of ["watch", "leave", "seat", "help"] as const) {
+      const d = release();
+      d.key("watch");
+      d.mouse.load(d.mouse.save());
+      if (action === "watch") d.key("help");
+      d.key(action, action === "leave" || action === "seat" ? 2.5 : 0.05);
+      d.run((idle.world.tick - d.world.tick) / hz);
+      sane(d);
+      expect(d.letGo).toBe(idle.letGo);
+      expect(d.poses.slice(0, returned)).toEqual(idle.poses.slice(0, returned));
+      if (action === "watch") expect(d.poses).toEqual(idle.poses);
+      expect(moreOf(d.world).watch.up).toBe(action !== "watch");
+      expect(d.presses).toEqual(action === "help" ? ["watch.help"] : []);
+      expect(only(d)).toEqual([]);
+    }
+    for (const action of ["down", "cancel", "occupied", "cancel-rising"] as const) {
+      const d = release();
+      d.key("watch");
+      d.key("help");
+      if (action === "occupied") {
+        // Present a newly occupied wrist for one source tick without changing the bench.
+        const { hands } = d.world;
+        d.mouse.at(d.world.tick, { ...d.world, hands: { ...hands, left: { ...hands.left, holds: "card.You.2" } } });
+      } else if (action === "down") {
+        d.down();
+        d.up();
+      } else {
+        if (action === "cancel-rising") d.run((returned - d.poses.length + 2) / hz);
+        d.mouse.push(d.world.tick, { type: "cancel" });
+      }
+      d.run(3);
+      expect(moreOf(d.world).watch.up).toBe(action === "cancel-rising");
+      expect(d.presses).toEqual([]);
+      expect(only(d)).toEqual([]);
+    }
+  });
+
   it("the watch: W raises it, H presses it (the help), R and L held for a second are the two items", () => {
     let up = 0;
     const d = drive(money, 5, (w) => {

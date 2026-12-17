@@ -244,7 +244,7 @@ export interface ThingsSlice {
       tick: number;
       lit: boolean;
       rolls: string[];
-      change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again" | "pending"; stacks: string[]; rollInHand: string | null }[];
+      change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again" | "pending" | "written"; stacks: string[]; rollInHand: string | null }[];
       rows: { n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; what: string; things: string[]; short: number }[];
     } | null;
   };

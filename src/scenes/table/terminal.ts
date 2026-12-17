@@ -38,6 +38,12 @@
 //            A "pending" break (the table's 023592d5ed: the roll broken in his hand, the dealer's touch not yet
 //            come) is closed the same way with every stack of it still in the dealer's hand, written on or not:
 //            the lamp is down, the page may stop on this tick, and no hand of his comes after it.
+//            A "written" break (the table's 15d25cc4f4, the lead's B9401: his action is written on the roll or
+//            on its change and is not done) is asked for here, `{ written: true }`, and closed the same way.
+//            MEASURED by the table's builder, seed 1987, a leave at the ante with the spent roll gripped, on
+//            b0f80993cf: over 16361, let go 16362, stamped anew 16369, written 16372, lamp 0 on 16395 with the
+//            five stacks in the dealer's hand; his hand brought them by +520 in the dark. A man's own break
+//            for a push (`mvOwn`) is listed by neither reading: NOT COVERED here.
 //   ROWS     each row still owed, the oldest first: that many of the payer's stacks that lie on his pile, the
 //            highest first, are the house's (out of the game, as a take leaves them) or the man's (laid on his
 //            pile) with what they paid written on them as a take writes it. The game's count is not touched: it
@@ -45,7 +51,8 @@
 //   SAID     `world.things.terminal.settled`: the tick, the breaks and their stacks, the rows and their stacks,
 //            what could not be settled. No `owedTaken`, no sound's cue: nothing is shown or heard of it.
 // WHAT IT DOES NOT DO. It opens no hand and asks the dealer for no gesture; it makes and removes no stack; it
-// charges nothing; the stacks of a break his action is already written on are his hand's move and are left to it.
+// charges nothing. Before the lamp is down it does nothing at all: a break his action is written on is his hand's
+// move for as long as the room is lit.
 import type { OwedRow, Thing, World } from "../../core/world";
 import type { SeatName } from "../../game/events";
 import { unstampMove } from "./handsteps";
@@ -63,7 +70,7 @@ export interface TerminalSettled {
   lit: boolean;
   /** The spent rolls put away, at the settlement and after it. */
   rolls: string[];
-  change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again" | "pending"; stacks: string[]; rollInHand: string | null }[];
+  change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again" | "pending" | "written"; stacks: string[]; rollInHand: string | null }[];
   rows: { n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; what: string; things: string[]; short: number }[];
 }
 
@@ -115,10 +122,10 @@ export const stepTerminal = (world: World, tick: number): void => {
   if (!dark && tick - term.ended < TERMINAL_DARK_MOST_TICKS) return;
   const settled: TerminalSettled = { tick, lit: !dark, rolls: [], change: [], rows: [] };
   // 1. THE CHANGE STILL IN THE DEALER'S HAND: closed by the table, then laid where its own way was to end.
-  for (const entry of heldChangeOf(world)) {
+  for (const entry of heldChangeOf(world, { written: true })) {
     const stacks = entry.stacks.map((id) => things.list.find((t) => t.id === id)).filter((t): t is Thing => !!t);
     const roll = things.list.find((t) => t.id === entry.roll);
-    closeHeldChange(world, entry.brokeAt);
+    closeHeldChange(world, entry.brokeAt, { written: true });
     stacks.forEach((t, k) => {
       const place = nextPilePlace(things, entry.owner, k);
       const x = fin(t.data.toX, place.at[0]);

@@ -64,6 +64,8 @@ interface Phase {
   lift?: number;
   /** What the hand is doing once this phase is over. */
   then?: Mode;
+  /** Last phase of a normal put-down, naming the only grip W may wait out. */
+  putDownEnd?: string;
   /** The hand closes here naming no thing (a peanut out of the bowl). */
   nut?: boolean;
   /** Once this phase is over the hand takes the cigar the table made beside the box (CIGAR_OUT). */
@@ -145,12 +147,13 @@ interface State {
   headCame?: { man: string; p: Vec3; by: Vec3; tick: number };
   recline?: "back" | "return";
   watchUp: boolean;
+  watchWaits?: boolean;
   /**
    * A press of the help key that came while the watch was up and the pressing hand not yet free (still on its way
    * to or from the watch, or the watch not yet raised): it is made on the first tick the hand is free. One key
    * press, one press of the watch (the lead's B8069, B8175: a second H did not close the help).
    */
-  helpWaits?: boolean;
+  helpWaits?: boolean | "putDown";
   /** The key still down on an open help card. Only its own release ends the hold. */
   watchKey?: "seat" | "leave";
   watchAway?: boolean;
@@ -2736,7 +2739,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // within its reach there and where it goes back to (hoverOver, the idle hover's own rule), at the same
       // speed as before, and goes back only then.
       { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0]) }, ticks: Math.max(ticks(0.12), Math.ceil((putUp / PUT_UP_M) * ticks(0.12))) },
-      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0.03]) }, ticks: ticks(0.08), lift: 0.006, then: "free" },
+      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0.03]) }, ticks: ticks(0.08), lift: 0.006, then: "free", putDownEnd: h.holds },
     ]);
   };
   /** The ticks over which a carry that a line has just begun comes up to its lag (0.2 s). */
@@ -2826,7 +2829,27 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.stay = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
     h.mode = "latched";
   };
+  const raiseWatch = () => {
+    s.watchUp = true;
+    s.left.mode = "watch";
+    s.active = "right";
+    s.lent = null;
+  };
+  // Only a committed put-down may finish on behalf of W, never a grab,
+  // latched grip, tool stroke or unrelated reach.
+  const freeOrReturning = (h: Hand, holds: string | null) => {
+    if (!h.line.length) return h.mode === "free" && h.holds === null && holds === null;
+    const id = h.line[h.line.length - 1]?.putDownEnd;
+    return id !== undefined && (holds === null || holds === id) && (h.holds === null || h.holds === id);
+  };
+  const canWait = (world: Readonly<World>) =>
+    freeOrReturning(s.left, world.hands.left.holds) && freeOrReturning(s.right, world.hands.right.holds);
+  const cancelWait = () => {
+    delete s.watchWaits;
+    if (s.helpWaits === "putDown") s.helpWaits = false;
+  };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    if (event.type === "down" || event.type === "cancel" || event.type === "wheel") cancelWait();
     const side = event.type === "cancel" ? s.buttonHand ?? s.active : s.active;
     const h = s[side];
     // Both hands are at rest through the return; don't reach from behind
@@ -3016,6 +3039,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       if (!mouseTakesKey(world, event.code, event.focused === true)) return;
+      if (what !== "watch" && what !== "help" && what !== "seat" && what !== "leave") cancelWait();
       // (an H that waits for the hand is his last word on the watch only until he presses another of its keys)
       if (what === "watch" || what === "seat" || what === "leave") s.helpWaits = false;
       if (what === "switch") {
@@ -3068,7 +3092,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (s.leanTo === null) s.leanTo = pullPointed(world)?.p ?? pointed(world, s.active)?.p ?? theirsPointed(world)?.p ?? aim();
       }
       else if (what === "watch") {
-        if (s.watchUp) {
+        if (s.watchWaits) delete s.watchWaits;
+        else if (s.watchUp) {
           // W moves only the watch wrist. Keep a confirmed grip in the other
           // hand, but never interrupt its reach, stroke, tool use or press.
           const r = s.right;
@@ -3079,10 +3104,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s.watchUp = false;
           s.left.mode = "free";
         } else if (s.left.holds === null && s.left.line.length === 0 && s.right.line.length === 0 && s.right.holds === null) {
-          s.watchUp = true;
-          s.left.mode = "watch";
-          s.active = "right";
-          s.lent = null;
+          raiseWatch();
+        } else if (!s.button && canWait(world)) {
+          s.watchWaits = true;
         }
       } else if (what === "seat" || what === "leave") {
         // Wait only for a previous watch finger to withdraw, never for a grip.
@@ -3090,12 +3114,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             (watchReady() || s.watchAway)) s.watchKey = what;
       } else if (watchReady()) {
         press("watch", false);
-      } else if (what === "help" && s.watchUp && s.right.holds === null) s.helpWaits = true;
+      } else if (what === "help" && s.watchWaits) s.helpWaits = "putDown";
+      else if (what === "help" && s.watchUp && s.right.holds === null) s.helpWaits = true;
     }
   };
   const turn = (side: HandSide, by: number) => {
     const h = s[side];
-    if (h.holds !== null) h.turn = (h.turn + by + TURNS.length) % TURNS.length;
+    if (h.holds !== null && h.mode !== "latched") h.turn = (h.turn + by + TURNS.length) % TURNS.length;
   };
   const lift = (side: HandSide, by: number) => {
     const h = s[side];
@@ -3578,15 +3603,25 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const back = TURNS[h.turn] === "you" ? USE.radPerSecond : POUR_BACK_RAD_PER_SECOND;
         h.tip = tidy(h.tip + clamp(to - h.tip, -back / hz, USE.radPerSecond / hz));
       }
+      if (s.watchWaits || s.helpWaits === "putDown") {
+        if (s.tick < world.tick || world.game.over || world.ui.screen !== "seated" || s.button ||
+            (s.watchWaits ? !canWait(world) : s.right.mode !== "free" || world.hands.right.holds !== null || world.hands.left.holds !== null)) cancelWait();
+        else if (s.watchWaits && !s.left.line.length && !s.right.line.length) {
+          delete s.watchWaits;
+          raiseWatch();
+        }
+      }
       // a help press that waited for the hand: made now that the watch is up and the hand is free
       if (s.watchAway && !s.right.line.length) delete s.watchAway;
       if (!s.watchUp) {
-        s.helpWaits = false;
+        if (!s.watchWaits) s.helpWaits = false;
         delete s.watchKey;
       } else if (s.watchKey && watchReady()) {
         if (world.ui.helpOpen && !s.button && s.right.holds === null) press(s.watchKey, true);
         else delete s.watchKey;
-      } else if (s.helpWaits && watchReady()) {
+      } else if (s.helpWaits && watchReady() &&
+          // A queued H aims at the settled wrist, not the edge of its rise.
+          (s.helpWaits !== "putDown" || dist(s.left.p, watchPose(c, headAt).p) < 0.001)) {
         s.helpWaits = false;
         press("watch", false);
       }

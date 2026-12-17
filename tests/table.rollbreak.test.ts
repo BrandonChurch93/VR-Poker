@@ -714,6 +714,101 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     expect(six.map(marks)).toEqual(six.map(() => []));
   });
 
+  // THE LEAD'S B9401 (5:17 PM MT Dec 16, 2026: "close at FIRST dark regardless. The page stops immediately. Implement
+  // the read-only explicit written option and closeHeldChange in rollways.ts without changing the normal reading").
+  // MEASURED before, seed 1987, a real leave with the spent roll gripped (awardride HOLD_LEAVE=0): the grip is opened
+  // the tick after the night's end, the roll lies and is stamped anew 8 ticks after it, the dealer's action is
+  // written 3 ticks later, the lamp is at 0 after 35: the normal reading lists nothing there (his hand's move), and
+  // the five stacks were in his hand until his hand had brought them, 520 ticks into the dark.
+  for (const AWAY of [false, true] as const) {
+    it(`5d5. WRITTEN, asked for only (B9401): MADE as 5g, he lets go +448 and the dealer begins his fresh action +704; ${AWAY ? "read the tick the roll is away with its five stacks still in his hand" : "read 5 ticks into that action, the roll lying on his way, his hand not at it yet"}: the normal reading lists NOTHING; with { written: true } the one break, "written", its five; the normal close closes nothing; the asked close returns the six, moves nothing, changes no count; 900 ticks on with the dealer's action left as it was nothing of the six moves, none comes out, none is listed or closed again`, () => {
+      const h = heldBreak();
+      const { world, man, roll, heldAt, F, step, counts, now, stack, up, s0 } = h;
+      takeAway.push(registerHandSteps(DEALER, inTheBreak));
+      const since = F + 3;
+      const LETS_GO = 448;
+      const BUSY_FROM = F + 404;
+      const BUSY_TO = F + 704;
+      const got = follow(
+        h,
+        AWAY ? 704 + SWAP + 1 : 704 + 5,
+        (stepped) => {
+          const u = Math.min(1, Math.max(0, (stepped - F - 7) / 5));
+          return { at: [heldAt[0] + 0.1 * u, heldAt[1], heldAt[2]], holds: stepped - F < LETS_GO };
+        },
+        (stepped) => {
+          if (stepped === since) man(ROLL_ACTION, since, since + LEN);
+          if (stepped === since + LEN) man("idle", since + LEN, BUSY_FROM);
+          if (stepped === BUSY_FROM) man("take the money", BUSY_FROM, BUSY_TO);
+          if (stepped === BUSY_TO) man(ROLL_ACTION, BUSY_TO, BUSY_TO + LEN);
+        },
+      );
+      const six = [roll, ...got.change];
+      const want = counts();
+      expect(got.change.length).toBe(WORTH);
+      // Where they are on that tick: his action written on all six; the stacks all still in his hand.
+      expect(six.map((t) => [typeof t.data.mvSince, t.data.mvAgain])).toEqual(six.map(() => ["number", true]));
+      expect(got.change.map((t) => t.where)).toEqual(got.change.map(() => "man"));
+      expect([roll.where === "away", roll.heldBy, got.awayFrom >= 0, got.changeOutFirst]).toEqual([AWAY, null, AWAY, -1]);
+      console.log(`ROLLBREAK 5d5 (${AWAY ? "the roll away" : "the roll on his way"}): read on +${now() - F}; lies and stamped anew +${got.liesAt - F}; his action since +${Number(roll.data.mvSince) - F}; the roll ${roll.where}, away from ${got.awayFrom < 0 ? "never" : `+${got.awayFrom - F}`}; stacks in his hand ${got.change.filter((t) => t.where === "man").length}; the normal reading lists ${heldChangeOf(world).length}, asked ${heldChangeOf(world, { written: true }).map((e) => `${e.state} ${e.stacks.length}`).join(", ")}`);
+      // THE NORMAL READING AND THE NORMAL CLOSE ARE AS BEFORE: nothing.
+      expect(heldChangeOf(world)).toEqual([]);
+      expect(heldChangeOf(world, {})).toEqual([]);
+      expect(closeHeldChange(world, F)).toEqual([]);
+      expect(six.map((t) => typeof t.data.mvSince)).toEqual(six.map(() => "number"));
+      // ASKED: the one break, read only.
+      const read = heldChangeOf(world, { written: true });
+      expect(read).toEqual([{ roll: roll.id, owner: "You", brokeAt: F, state: "written", rollHeldBy: null, stacks: got.change.map((t) => t.id) }]);
+      expect(heldChangeOf(world, { written: true })).toEqual(read);
+      const seen = () => six.map((t) => [t.id, t.owner, t.where, t.heldBy, moneySpotOf(t), t.data.count, t.p[0], t.p[1], t.p[2]]);
+      const before = seen();
+      expect(closeHeldChange(world, F + 1, { written: true })).toEqual([]);
+      expect(closeHeldChange(world, F, { written: true })).toEqual(six.map((t) => t.id));
+      expect(seen()).toEqual(before);
+      expect(counts()).toEqual(want);
+      expect(heldChangeOf(world, { written: true })).toEqual([]);
+      expect(closeHeldChange(world, F, { written: true })).toEqual([]);
+      const marks = (t: Thing) => Object.keys(t.data).filter((key) => key.startsWith("mv") || key.startsWith("handOff") || key === "brokeAt");
+      expect(six.map(marks)).toEqual(six.map(() => []));
+      expect(six.map((t) => t.data.path === true)).toEqual(six.map(() => false));
+      // NOTHING COMES BACK: 900 ticks on, the dealer's action left running as it was written and never ended by the
+      // test, no hand of the player's near. Not a piece moves, is stamped, is on a way, is listed or is closed again.
+      // THE ROLL ONLY, where the close found it on its way in the air (the made world's way had begun; in the played
+      // run it lay): it is a thing on no way from then and comes down to lie by the world's own fall. It is spent, no
+      // hand's to take, and stays in the game until the night's end's owner puts it away (terminal.ts, his).
+      const rollWasUp = roll.where === "air";
+      const stacksSeen = () => JSON.stringify(seen().slice(1));
+      const stacksBefore = stacksSeen();
+      let moved = 0;
+      let rollMoved = 0;
+      let stamped = 0;
+      let listed = 0;
+      let offered = 0;
+      let wasAt: Vec3 = [roll.p[0], roll.p[1], roll.p[2]];
+      for (let k = 0; k < 900; k++) {
+        setHand(world, "right", [heldAt[0] + 0.1, heldAt[1], heldAt[2]], null);
+        setHand(world, "left", up(s0, 25), stack.id);
+        step();
+        if (stacksSeen() !== stacksBefore) moved++;
+        if (far(roll.p, wasAt) > 1e-6) rollMoved++;
+        wasAt = [roll.p[0], roll.p[1], roll.p[2]];
+        if (six.some((t) => marks(t).length > 0 || t.data.path === true)) stamped++;
+        if (heldChangeOf(world, { written: true }).length > 0 || heldChangeOf(world).length > 0) listed++;
+        if (roll.where !== "away" && grabbable(world.things, roll.p, 0.2).some((g) => g.id === roll.id)) offered++;
+      }
+      console.log(`ROLLBREAK 5d5 (${AWAY ? "the roll away" : "the roll on his way"}), 900 ticks after the close: ticks a stack moved or left his hand ${moved}; ticks with a stamp or a way on any of the six ${stamped}; ticks listed again ${listed}; ticks the roll was offered to a hand ${offered}; the roll was ${rollWasUp ? "in the air" : roll.where === "away" ? "away" : "lying"} at the close, moved on ${rollMoved} ticks, is now ${roll.where}, held by ${String(roll.heldBy)}, spot ${moneySpotOf(roll)}`);
+      expect([moved, stamped, listed, offered]).toEqual([0, 0, 0, 0]);
+      // The roll: it does not move where it was away or lay; from the air it falls and lies within 60 ticks, once.
+      if (!rollWasUp) expect(rollMoved).toBe(0);
+      else expect(rollMoved).toBeLessThanOrEqual(60);
+      expect([roll.heldBy, moneySpotOf(roll), roll.where]).toEqual([null, "gone", AWAY ? "away" : "table"]);
+      expect(closeHeldChange(world, F, { written: true })).toEqual([]);
+      expect(counts()).toEqual(want);
+      expect([stack.heldBy, stack.where]).toEqual(["left", "hand"]);
+      expect(rollsLeft(world)[0]).toBe(1);
+    });
+  }
+
   it("5d3. the night's end closes a settled break (closeHeldChange; the joiner's call, B9326: the terminal is his): MADE, held and waiting anew; it returns the roll and the five, moves nothing, changes no owner, count, spot or place; a second call does nothing; in 700 ticks after it no rule of the table stamps, holds or moves any of the six, and the spent roll is no hand's to take", () => {
     for (const AGAIN of [false, true]) {
       const h = heldBreak();

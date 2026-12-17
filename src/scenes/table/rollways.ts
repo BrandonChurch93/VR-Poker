@@ -222,25 +222,47 @@ export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: Cl
  * `stacks`: the ids of the stacks of that break's change that are in his hand in that state (none where the change
  * was out before the miss). A break whose pieces his action is written on is in his hand's move and is not listed,
  * but as "pending".
+ * ONLY WHERE THE CALLER ASKS FOR IT (`{ written: true }`; the lead's B9401, 5:17 PM MT Dec 16, 2026: "close at FIRST
+ * dark regardless. The page stops immediately ... without changing the normal reading"): the breaks that are in the
+ * dealer's hand's move are listed too, AFTER the others, as
+ *   "written" the dealer's action is written on the roll or on its change and is not done: the roll is on his way
+ *           (stamped "roll_in", lying or going, not away yet), or it is away and stacks of its change are still in
+ *           his hand. Its stacks: every stack of that break and that owner still in his hand.
+ * On a lit table that move is his hand's and ends by itself (MEASURED, seed 1987, a leave with the spent roll
+ * gripped: stamped anew 8 ticks after the night's end, his action written 3 ticks later, the lamp at 0 after 35
+ * ticks, his five stacks in his hand until his hand had brought them 520 ticks into the dark); a page that stops at
+ * the first dark tick never steps it. Without the option nothing of this is listed and every reading is as before.
+ * A man's own break for a push (`mvOwn`; money.ts) is listed by neither reading.
  */
-export type HeldChange = { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again" | "pending"; rollHeldBy: string | null; stacks: string[] };
-export const heldChangeOf = (world: { readonly things: { readonly list: readonly Thing[] } }): HeldChange[] => {
+export type HeldChange = { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again" | "pending" | "written"; rollHeldBy: string | null; stacks: string[] };
+/** What `heldChangeOf` and `closeHeldChange` are asked for beyond the normal reading (above). */
+export type HeldChangeAsk = { readonly written?: boolean };
+export const heldChangeOf = (world: { readonly things: { readonly list: readonly Thing[] } }, ask?: HeldChangeAsk): HeldChange[] => {
   const out: HeldChange[] = [];
   const list = world.things.list;
+  const written: HeldChange[] = [];
   for (const t of list) {
     const d = t?.data;
-    if (!d || t.kind !== "roll" || t.where === "away") continue;
-    const held = typeof d.handOff === "number" && typeof d.handOffMissed === "number";
-    const pending = typeof d.handOff === "number" && !held;
-    const again = !held && !pending && d.mvAgain === true && typeof d.brokeAt === "number" && d.mvKind === "roll_in" && typeof d.mvSince !== "number";
-    if (!held && !again && !pending) continue;
+    if (!d || t.kind !== "roll") continue;
+    const held = t.where !== "away" && typeof d.handOff === "number" && typeof d.handOffMissed === "number";
+    const pending = t.where !== "away" && typeof d.handOff === "number" && !held;
+    const again = t.where !== "away" && !held && !pending && d.mvAgain === true && typeof d.brokeAt === "number" && d.mvKind === "roll_in" && typeof d.mvSince !== "number";
+    if (!held && !again && !pending) {
+      // In his hand's move (asked for only): the roll on his way, or away with its change still in his hand.
+      if (ask?.written !== true || typeof d.brokeAt !== "number" || typeof d.mvOwn === "number") continue;
+      const broke = d.brokeAt;
+      const inHand = list.filter((c) => !!c?.data && c.kind === "stack" && c.where === "man" && c.owner === t.owner && c.data.mvKind === "change_out" && c.data.brokeAt === broke).map((c) => c.id);
+      const onWay = t.where !== "away" && d.mvKind === "roll_in";
+      if (onWay || inHand.length > 0) written.push({ roll: t.id, owner: t.owner as SeatName, brokeAt: broke, state: "written", rollHeldBy: t.heldBy ?? null, stacks: inHand });
+      continue;
+    }
     const brokeAt = Number(held || pending ? d.handOff : d.brokeAt);
     const stacks = list
       .filter((c) => !!c?.data && c.kind === "stack" && c.where === "man" && c.data.mvKind === "change_out" && (held ? c.data.mvHold === brokeAt : pending ? c.data.brokeAt === brokeAt : c.data.brokeAt === brokeAt && c.data.mvAgain === true && typeof c.data.mvHold !== "number" && typeof c.data.mvSince !== "number"))
       .map((c) => c.id);
     out.push({ roll: t.id, owner: t.owner as SeatName, brokeAt, state: held ? "held" : pending ? "pending" : "again", rollHeldBy: t.heldBy ?? null, stacks });
   }
-  return out;
+  return ask?.written === true ? [...out, ...written] : out;
 };
 
 /** What the table keeps on a roll that is still to be handed over, and on the pieces of its break (above). */
@@ -254,11 +276,13 @@ const HELD_KEYS = ["handOff", "handOffBy", "handOffMissed", "handOffMissedM", "h
  * IT MOVES NOTHING and changes no owner, count, spot or place: a stack is left where and as the caller put it (one
  * he left in the dealer's hand stays there, on no way), the roll stays where it is, spent as before (`spot` "gone":
  * no money, no hand's to take; money.ts, isBrokenRoll). Returns the ids it closed, the roll first; [] where no
- * such break is listed, so a second call does nothing.
+ * such break is listed, so a second call does nothing. With `{ written: true }` the breaks that reading lists are
+ * closed as well (the lead's B9401): his action's stamp and way are off the roll and the stacks from then, so no
+ * later step of the table, of the hands' ways or of the world's ways moves them.
  */
-export const closeHeldChange = (world: { readonly things: { readonly list: readonly Thing[] } }, brokeAt: number): string[] => {
+export const closeHeldChange = (world: { readonly things: { readonly list: readonly Thing[] } }, brokeAt: number, ask?: HeldChangeAsk): string[] => {
   const closed: string[] = [];
-  for (const entry of heldChangeOf(world)) {
+  for (const entry of heldChangeOf(world, ask)) {
     if (entry.brokeAt !== brokeAt) continue;
     for (const id of [entry.roll, ...entry.stacks]) {
       const t = world.things.list.find((x) => x?.id === id);
