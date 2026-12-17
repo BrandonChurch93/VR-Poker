@@ -10,6 +10,7 @@ import { expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import type { World } from "../src/core/world";
 import { REACH } from "../src/scenes/men/reach";
+import { pathAt } from "../src/scenes/table/cards";
 import { kindOf } from "../src/scenes/table/kinds";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
@@ -64,6 +65,11 @@ it(`Vince's raise of six, one lying and five not out yet: his hand is at the lyi
     let touchPad = Infinity, heldPad = 0, heldAt = "", stackMost = 0, stackAt = "", wristMost = 0, wristAt = 0, between = 0;
     let was: THREE.Vector3 | null = null, lyingPad = Infinity, aloneMost = 0, aloneAt = "";
     const movedFar: string[] = [], inOne: string[] = [];
+    // AROUND THE FIRST FIVE (the lead's B9826, Dec 16, 2026: "regression measurements around the first five, no
+    // false pass by skipping first touch"): the roll's last tick shown and its place then, each of the five's first
+    // tick shown, its place then and the nearest finger tip skin to it on that tick.
+    let rollLast = -1, rollAt: THREE.Vector3 | null = null, fivePad = 0;
+    const shown = new Map<string, { tick: number; at: THREE.Vector3 }>();
     const last = new Map<string, THREE.Vector3>();
     while (w.tick < end && !w.game.over) {
       engine.step(1);
@@ -93,6 +99,12 @@ it(`Vince's raise of six, one lying and five not out yet: his hand is at the lyi
         expect([roll.owner, roll.data.spot], "his roll is the five's source and no money of his").toEqual(["Vince", "gone"]);
         expect(list.filter((o) => o && o.owner === "Vince" && o.kind === "stack").length, "no stack of his left").toBe(0);
         continue;
+      }
+      const roll = list.find((o) => o.id === "roll.Vince.0");
+      // (the roll has no stamp of a hand: it is drawn on its own way, src/scenes/table/cards.ts, `pathAt`)
+      if (roll && roll.where !== "away") {
+        rollLast = t;
+        rollAt = new THREE.Vector3(...(roll.data.path === true ? pathAt(list, roll, t).p : roll.p));
       }
       // His hand's steps for all six: one touch, one let go, as they were before (the push's own clock).
       const steps = six.map((o) => stepsOnMove(list, o)!);
@@ -129,11 +141,17 @@ it(`Vince's raise of six, one lying and five not out yet: his hand is at the lyi
             movedFar.push(`tick ${t}: it moved ${(at.distanceTo(prev) * 1000).toFixed(1)} mm from where the nearest finger tip was ${(lyingPad * 1000).toFixed(1)} mm from it`);
           lyingPad = pads.length ? near(at) : Infinity;
         } else if (t < touch) expect(d?.hidden === true || o.where === "man", o.id + " not out before his touch, tick " + t).toBe(true);
+        else if (!shown.has(o.id) && d && !d.hidden) {
+          shown.set(o.id, { tick: t, at: at.clone() });
+          fivePad = Math.max(fivePad, pads.length ? near(at) : Infinity);
+        }
         if (t >= touch && t <= letGo) {
           expect(d?.part, o.id + " in his hand, tick " + t).toBe("rides");
           const far = near(at);
           if (far > heldPad) { heldPad = far; heldAt = `${o.id} tick ${t} (+${t - FIRST})`; }
-          if (prev && t > touch && at.distanceTo(prev) > stackMost) { stackMost = at.distanceTo(prev); stackAt = `${o.id} tick ${t}`; }
+          // (the lying stack's step on the touch's own tick is read too; a stack not out before it has no step
+          // on that tick, its first showing is read apart, below)
+          if (prev && (t > touch || o.id === lyingId) && at.distanceTo(prev) > stackMost) { stackMost = at.distanceTo(prev); stackAt = `${o.id} tick ${t}`; }
           boxes.push({ id: o.id, center: at, turn: new THREE.Quaternion(...(d?.q ?? o.q)) });
         } else if (t > letGo && prev && at.distanceTo(prev) > aloneMost) { aloneMost = at.distanceTo(prev); aloneAt = `${o.id} tick ${t} (+${t - FIRST})`; }
       }
@@ -142,6 +160,18 @@ it(`Vince's raise of six, one lying and five not out yet: his hand is at the lyi
     }
     console.log(`MEN MIXED SIX seed ${SEED} ${tier}: touch +${touch - FIRST}, let go +${letGo - FIRST}; at the touch the nearest finger tip skin to the lying stack's middle ${(touchPad * 1000).toFixed(1)} mm; a held stack's middle to the nearest finger tip skin, most ${(heldPad * 1000).toFixed(1)} mm (${heldAt}); the lying stack moved from where no finger tip was: ${movedFar.length} ticks; pairs of stacks in one another in his hand: ${inOne.length}${inOne.length ? " (first " + inOne[0] + ")" : ""}`);
     console.log(`MEN MIXED SIX seed ${SEED} ${tier}: wrist's longest step of his body ${(wristMost * 1000).toFixed(1)} mm (tick ${wristAt}, +${wristAt - FIRST}), between steps ${(between * 1000).toFixed(3)} mm; a stack's longest step in a tick in his hand ${(stackMost * 1000).toFixed(1)} mm (${stackAt}), after his let go ${(aloneMost * 1000).toFixed(1)} mm (${aloneAt})`);
+    // The first five, read on their first tick shown. OPEN, not his hand's yet: the roll has no hand (the table's
+    // lone way, src/scenes/table/money.ts, `breakRoll`'s last branch), so the five show away from where it was last
+    // seen. These are measures kept from growing, not a bar passed: the 60 mm bar is not said of them.
+    const five = [15, 16, 17, 18, 19].map((i) => shown.get("stack.Vince." + i));
+    expect(five.map((f) => f?.tick), "each of the five first shown on his touch's tick, none sooner, none later").toEqual(five.map(() => touch));
+    const fromRoll = five.map((f) => f!.at.distanceTo(rollAt!)), fromLying = five.map((f, i) => Math.hypot(f!.at.x - lay!.x, f!.at.y - lay!.y - height * (i + 1), f!.at.z - lay!.z));
+    console.log(`MEN MIXED SIX seed ${SEED} ${tier}: OPEN, the first five: the roll last shown +${rollLast - FIRST} at ${rollAt!.toArray().map((v) => (v * 1000).toFixed(1)).join(", ")} mm; the five first shown +${five[0]!.tick - FIRST}, ${five[0]!.tick - rollLast} ticks after it, ${fromRoll.map((v) => (v * 1000).toFixed(1)).join(", ")} mm from there; on that tick the nearest finger tip skin to each, most ${(fivePad * 1000).toFixed(1)} mm; each over the lying stack by its own height, off by most ${(Math.max(...fromLying) * 1000).toFixed(3)} mm`);
+    // (MEASURED, both tiers: the roll last shown +30 at its way's end, the five first shown 6 ticks after it,
+    // 336.7 to 337.3 mm from there. Before 1ff0df0c55 they showed in the air over it, 173.7 mm, the lying one alone.)
+    expect([five[0]!.tick - rollLast, Math.max(...fromRoll) <= 0.3375], "OPEN, kept from growing: ticks from the roll's last showing to the five's first, and how far").toEqual([6, true]);
+    expect(fivePad, "a finger tip at each of the five on the tick it is first shown").toBeLessThanOrEqual(0.030);
+    expect(Math.max(...fromLying), "the five first shown as one column on the lying stack").toBeLessThanOrEqual(0.001);
     // At rest: the six in the pot, none made twice, none of his.
     const six = w.things.list.filter((o) => o && o.kind === "stack" && o.data.mvFirst === FIRST && o.data.mvSeat === "Vince");
     expect(six.length, "six stacks, no more").toBe(6);
