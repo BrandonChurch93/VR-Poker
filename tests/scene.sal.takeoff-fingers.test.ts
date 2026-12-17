@@ -4,7 +4,7 @@
 // frame. The bar's ground (the lead's): a whole curl moves a fingertip about 120 mm and takes at least 6 ticks.
 //
 // THE STAGE (that of tests/scene.sal.head-takeoff-calledoff.test.ts, not called off): night.later seed 1987, the
-// clippers bought on tick 30, the bought thing named for the take-off after 600 ticks and kept named for 220
+// clippers bought on tick 30, the bought thing named for the take-off from the tick it lies asleep on the table and kept named for 220
 // ticks (the thing on the table at age 0, in the air from 62, away from 197); Sal on his seat, drawn as the game
 // draws, the field written after each step of the night as the shop writes it.
 //
@@ -35,11 +35,11 @@ import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { stepToDelivery } from "./scene.sal.delivery";
 
 // The lead's B3714 (1).
 const TIP_STEP_M = 0.02;
 const BUY_ON_TICK = 30;
-const NAMED_AFTER_TICKS = 600;
 const TAKE_OFF_TICKS_READ = 220;
 const FINGERS = ["thumb", "index", "middle", "ring", "little"] as const;
 const mm = (m: number): string => (m * 1000).toFixed(1);
@@ -86,9 +86,12 @@ const readTakeOff = async (tier: "rough" | "film"): Promise<Read> => {
         return inputs;
       },
     } as unknown as InputSource);
-    for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
-    const thing = world.things.list.find(
-      (t) => typeof t.data?.bought === "string" && t.where === "table",
+    // B9600 (the lead, Dec 16, 2026): named from the tick the world itself has the bought thing down, asleep on
+    // the table (tests/scene.sal.delivery.ts): the first tick it can be named, and no later one.
+    const delivery = stepToDelivery(world, () => night.engine.step(1));
+    const thing = delivery?.thing;
+    console.log(
+      `MEASURED B9600: the bought thing lies asleep on the table at tick ${delivery?.tick} (the shop wrote it bought on ${delivery?.boughtAt}); the take-off is named from ${world.tick + 1}`,
     );
     expect(
       thing,
