@@ -14,10 +14,8 @@
 // THE BAR, said to the lead before the mend (7:14 AM MT, Dec 8, 2026) and not tuned after: NO DRAW WALKS MORE THAN
 // 10 STARTS FOR EACH START IN HIS LIST. The same bar is laid on the sum of his head.
 //
-// THE READ: night.first, seed 3 (list read), rough, from the night's first tick to tick 53,360, every 4th tick.
-// Donnie's list first stands at 16 on tick 52,120 of that night and through ticks 52,296 to 53,359 the wrist's rule
-// with no cap would hold more; the row asserts that his list reaches 16 in the read, so the bar is read at the most
-// the game lets a list be.
+// THE READ: night.first, seed 3 (list read), rough, every 4th tick. On Q13 the original window to tick
+// 53,360 peaks at 10. Keep that whole read and continue through the run at 16 starting at tick 87,844.
 //
 // MEASURED before the mend (b17daecd, rough, the whole night, every 4th tick, 25,542 draws a man; a scratch probe):
 // Donnie, the walks a draw, mean, by the list's length: 3.8 (1), 6.9 (2), 19.6 (4), 118.1 (8), 554.7 (12), 1,338.8
@@ -43,7 +41,7 @@ import { MEN, seatMen, type Man } from "./men.reach.helpers";
 /** The bar: the walks of a start in one draw, for each start in his list. */
 const WALKS_A_START_MOST = 10;
 const SEED = 3;
-const LAST_TICK = 53360;
+const LAST_TICK = 88480;
 const EVERY = 4;
 
 interface Read { draws: number; longest: number; at16: number; draw: Worst; sum: Worst; ms: Map<number, { n: number; ms: number }> }
@@ -105,7 +103,7 @@ const read = (): Promise<Record<Man, Read>> => (made ??= (async () => {
   return out;
 })());
 
-describe("the walk down his list of starts (rough, night.first seed 3 to tick 53,360, every 4th tick; the lead's B3686)", () => {
+describe(`the walk down his list of starts (rough, night.first seed ${SEED} to tick ${LAST_TICK}, every ${EVERY}th tick; the lead's B3686)`, () => {
   it(`the read is made at the most the game lets a list be: Donnie's list stands at ${BEFORES_MOST} on some of its draws`, async () => {
     const r = await read();
     expect(r.Donnie.draws).toBe(Math.floor(LAST_TICK / EVERY));
