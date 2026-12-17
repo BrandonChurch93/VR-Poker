@@ -869,3 +869,4 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - STATED by the lead (B10587): men's Donnie raise 4db67f3724 goes over the Sal raise/ante trial, not V2. C1SD d29c9a926aa1 = d1ff6cff2ba9 + the change 6711baf305..4db67f3724 (three-way, no conflict, no file in common, V2's reach.ts lines absent). Not run yet.
 - MEASURED: config/showcase.json blob b2077195d72d on ABC, IT6, C1SD ("cap": 26400, authorizedCredits 25000, paidCallsOpen false); main 3c37b7bf0c has blob 9358a1cd165e ("cap": 25000).
 - UNKNOWN: C1S and C1SD nights; a headset.
+- 11:35 AM MT Dec 17: B10613 probe ran on RJ 045598d91b3d and 35801cc569 (seed 9, ticks 22927-22938, uncommitted probe file, removed). MEASURED: Sal ante drawn variant 1, no Sal entry in OWN_BREAK_VARIANT, no mvOwn on any tick, ownBreakWaitsFor false. v1 overlay on RJ: 2 files 10 tests passed, tsc 0. RJ held, private.
