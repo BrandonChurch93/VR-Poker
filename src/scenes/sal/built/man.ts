@@ -30,7 +30,7 @@ import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
 import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
-import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
+import { makeServeRig, MAX_LEAN_RAD, serveAfterOf, serveLeanAt, servePlanAt, type ServePlan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
 import { backHoldAt } from "./back";
 import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
@@ -560,6 +560,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const _slideCollarQ2 = new THREE.Quaternion();
   const _slideOtherP = new THREE.Vector3();
   const _slideOtherQ = new THREE.Quaternion();
+  // B9808: his free hand under a serve's lean, where it stood in the room before the lean and how it was turned.
+  // Kept by no draw: written and read in one.
+  const _serveFreeP = new THREE.Vector3();
+  const _serveFreeQ = new THREE.Quaternion();
   const restHoldV = new THREE.Vector3();
   // The keys (./keys.ts): nothing of one draw is kept for the next (the lead's B9620).
   // Whether this draw's plan is the keys' (its hold is asked more often, below), and the bones of each arm the
@@ -2620,7 +2624,46 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         leanRad = leanOut;
         serveLeanOut = true;
       }
+      // B9808 (the lead, Dec 16, 2026): HIS FREE HAND DOES NOT RIDE A SERVE'S LEAN INTO HIS OWN GLASS.
+      // The serve's lean turns his trunk, and the arm that does not serve, his action's own, rode it: MEASURED
+      // (tests/talk.glassserve.test.ts, rough, three nights) the base of his left little finger 20.6 to 23.5 mm
+      // INSIDE the solid of glass.Sal while his right hand served the tonic and the dice, on 11 to 19 ticks of the
+      // way out and again of the way home, and on 35 of 40 ticks of every shove by the floor. As the slide back,
+      // the keys and the roll already have it for their other hand (above): where that wrist stands in the room
+      // before the lean is kept, with the hand's turn, and laid there again right after the lean, before every
+      // layer that follows (the spare arm's ready hold, the serving arm, the clear of the felt and rail), which
+      // go on from there as they did. No share of its own: with no lean nothing is kept and nothing moves, and
+      // the lean has its own ease in and out.
+      // WHICH HAND: the other one than the serve's plan has, on the ticks an action has cut the serve too (there
+      // the plan is asked once more for its side; `armOut` has it only while the serving arm is on its way out).
+      // Not under a take-off's, a slide back's, a roll's or the keys' plan: those are their own.
+      let serveFreeArm: (typeof reachArms)[number] | null = null;
+      if (leanRad > 0 && served && !isTakeOffPlan && !isSlidePlan) {
+        let side = served.plan?.side ?? served.armOut?.side ?? null;
+        if (!side && !servePlan) {
+          const after = liveServe ?? serveAfterOf(worldThings, safeTick);
+          side = after ? (servePlanAt(after, worldThings, safeTick, c, serveRig.measureRestShoulders(), serveRig.palmReachM)?.side ?? null) : null;
+        }
+        // ONLY HIS LEFT HAND, the one his glass stands by (./serve.ts SAL_GLASS_XZ, x over 0): where his left arm
+        // serves, his right hand rides the lean as it always did (MEASURED with both kept: tests/talk.servelean,
+        // shop list night, his right wrist on the tick 2092 of his call's way to the ante after a serve of his
+        // left hand had ended, 59.57 mm with the lean under it and 62.13 mm without; the table's bar is 60).
+        const arm = side === "R" ? reachArms[0]! : null;
+        if (arm?.hand?.parent) {
+          root.updateMatrixWorld(true);
+          arm.hand.getWorldPosition(_serveFreeP);
+          arm.hand.getWorldQuaternion(_serveFreeQ);
+          serveFreeArm = arm;
+        }
+      }
       if (leanRad > 0) serveRig.applyLean(leanRad);
+      if (serveFreeArm?.hand?.parent) {
+        root.updateMatrixWorld(true);
+        reachWrist(serveFreeArm, _serveFreeP);
+        serveFreeArm.hand.parent.getWorldQuaternion(_riseP);
+        serveFreeArm.hand.quaternion.copy(_riseP.invert()).multiply(_serveFreeQ);
+        serveFreeArm.hand.updateMatrixWorld(true);
+      }
     }
     // 1c. His take of money owed (the lead's B8265): the pelvis up and to the rail, the spine's bend, the legs
     // solved to his feet, before the face is asked so his head and eyes go from the body as it stands. The
