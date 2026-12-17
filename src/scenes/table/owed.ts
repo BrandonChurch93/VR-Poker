@@ -146,6 +146,57 @@ const trackOrders = (world: World, rows: PriceRow[], tick: number) => {
   }
 };
 
+// SCRATCH TRIAL (the lead's B9702, Dec 16, 2026; not an offer): THE PRICE THAT STAYS WITH THE ROLL.
+// money.ts (breakRoll, `keep`) makes the roll's whole worth on the debit's tick; the stacks of the price are in
+// the dealer's hand from then (`data.kept`: that tick, `data.keptOf`: the roll), the player's by count, on no
+// pile and no way. While one of a row's is open the row is held back: no aim, no "take the money" for it.
+// SETTLED AT REST: on the tick the roll is away (his hand let it go into his keeping; rollways.ts) each kept
+// stack is the house's as a take leaves it (`spot` "gone", away, what it paid written on it), the row is less
+// by them and the take is said once (`owedTakes`, the cue), as doTake says one. No stack is made or moved by it.
+// THE NIGHT OVER BEFORE THAT (a Leave): they are written the same way on that tick and the row is less by what
+// it still owes after settlePrices; what the game gave back of them owedback.ts brings back from his hand.
+const isKeptOpen = (t: Readonly<Thing>): boolean => t.kind === "stack" && typeof t.data.kept === "number" && typeof t.data.keptDone !== "number";
+const keptOf = (things: Readonly<ThingsSlice>, row: Readonly<OwedRow>): Thing[] => (row.kind === "purchase" ? things.list.filter((t) => isKeptOpen(t) && t.data.kept === row.since) : []);
+const stepKept = (world: World, rows: OwedRow[], tick: number): void => {
+  const things = world.things;
+  const open = things.list.filter(isKeptOpen);
+  if (open.length === 0) return;
+  const over = world.game.view?.nightOver === true;
+  const said: NonNullable<ThingsSlice["owedTakes"]> = [];
+  for (const since of [...new Set(open.map((t) => Number(t.data.kept)))].sort((a, b) => a - b)) {
+    const mine = open.filter((t) => t.data.kept === since);
+    const roll = things.list.find((t) => t.id === mine[0]!.data.keptOf);
+    if (!over && roll && roll.where !== "away") continue;
+    const row = rows.find((r) => r.kind === "purchase" && r.since === since);
+    const at: Vec3 = [mine[0]!.p[0], mine[0]!.p[1], mine[0]!.p[2]];
+    for (const t of mine) {
+      t.data.spot = "gone";
+      t.where = "away";
+      t.data.keptDone = tick;
+      t.data.owedKind = "purchase";
+      t.data.owedTick = tick;
+      if (row) {
+        t.data.owedRow = row.n;
+        t.data.owedSpent = row.spent;
+      }
+    }
+    if (!row) continue;
+    const n = Math.min(mine.length, Math.max(0, row.stacks));
+    if (n <= 0) continue;
+    row.stacks -= n;
+    row.takes += 1;
+    row.take = null;
+    row.aim = null;
+    if (over) continue;
+    things.happened.push({ what: "activity", cue: "money.price", id: mine[0]!.id, at, speed: 0, on: row.hand });
+    said.push({ tick, n: row.n, kind: row.kind, to: row.to, hand: row.hand, what: row.what, spent: row.spent, things: mine.slice(0, n).map((t) => t.id), at, left: row.stacks });
+  }
+  if (said.length > 0) {
+    things.owedTakes = said;
+    things.owedTaken = said[0]!;
+  }
+};
+
 /** A stack of the player's pile that lies where a hand may take it. Not: what is on it. */
 const liesFree = (t: Thing): boolean =>
   t.kind === "stack" &&
@@ -237,7 +288,7 @@ const oldestOf = (things: Readonly<ThingsSlice>, hand: ManName): PriceRow | unde
  */
 export const takeNowOf = (things: Readonly<ThingsSlice>, hand: ManName): number => {
   const first = oldestOf(things, hand);
-  if (!first || first.pendingOrder !== undefined) return 0;
+  if (!first || first.pendingOrder !== undefined || keptOf(things, first).length > 0) return 0;
   if (first.take) return first.take.things.length;
   const top = topFor(things as ThingsSlice, first);
   return top ? columnFrom(things as ThingsSlice, top, most(batchOf(things.owed ?? [], first))).length : 0;
@@ -252,7 +303,7 @@ export const takeNowOf = (things: Readonly<ThingsSlice>, hand: ManName): number 
  */
 export const priceRoomOf = (things: Readonly<ThingsSlice>, hand: ManName): number => {
   const rows = things.owed ?? [];
-  if (rows.some((r: PriceRow) => (r.kind === "fine" || r.pendingOrder !== undefined) && r.stacks > 0)) return 0;
+  if (rows.some((r: PriceRow) => (r.kind === "fine" || r.pendingOrder !== undefined || keptOf(things, r).length > 0) && r.stacks > 0)) return 0;
   const first = oldestOf(things, hand);
   if (first && (first.kind !== "purchase" || first.take)) return 0;
   const top = topFor(things as ThingsSlice, first ?? { aim: null, hand });
@@ -398,8 +449,9 @@ const settlePrices = (world: World, rows: OwedRow[]) => {
 export const stepOwed = (world: World, tick: number, clock: ClockNumbers) => {
   const things = world.things;
   const rows: PriceRow[] | undefined = things.owed;
-  if (!rows || rows.length === 0) return;
+  if (!rows || rows.length === 0) return stepKept(world, [], tick);
   settlePrices(world, rows);
+  stepKept(world, rows, tick);
   trackOrders(world, rows, tick);
   const busy = new Set<ManName>();
   for (const row of rows) {
@@ -409,7 +461,7 @@ export const stepOwed = (world: World, tick: number, clock: ClockNumbers) => {
     // A later aim behind an undelivered price would block its own service.
     const behind = busy.has(row.hand);
     busy.add(row.hand);
-    if (behind || row.pendingOrder !== undefined) {
+    if (behind || row.pendingOrder !== undefined || keptOf(things, row).length > 0) {
       row.aim = null;
       row.take = null;
       continue;

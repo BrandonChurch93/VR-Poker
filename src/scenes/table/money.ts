@@ -258,7 +258,7 @@ const markOwn = (t: Thing, tick: number, lay: Readonly<[number, number, number]>
 };
 
 /** A roll is broken into stacks: the roll goes to the dealer's hand and out of the game, the stacks come from it. */
-export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers, forPush?: Pick<MoveBy, "seat" | "kind"> & { shape: Omit<OwnBreakShape, "worth" | "rollAt"> }): Thing[] => {
+export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers, forPush?: Pick<MoveBy, "seat" | "kind"> & { shape: Omit<OwnBreakShape, "worth" | "rollAt"> }, keep = 0): Thing[] => {
   const rolls = moneyOf(things, seat).filter((t) => t.kind === "roll");
   // WHICH ROLL OF THE PLAYER'S (the game says only that one is broken): one that lies past his line (the one he
   // pushed) before one that lies at his place, and either before one in his hand or on a way (the lead's B8259:
@@ -322,7 +322,19 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
     // Whose hand it is for, kept through a stamp taken off (rollways.ts: a miss, and the stamp anew; B8982).
     if (by) roll.data.handOffBy = by;
   } else startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(by ? { delayTicks: rollInWaitTicks(clock), by: { seat: by, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
-  const change = bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
+  // SCRATCH TRIAL (the lead's B9702, Dec 16, 2026; not an offer): THE PRICE STAYS WITH THE ROLL. `keep`: stacks of
+  // a house price the game debited on the roll's own tick (index.ts, "roll_broken"). Only for the player's roll
+  // that LIES and that the dealer's hand breaks (one in the player's hand is as before: all of it out, then the
+  // take). The roll's worth is made as ever, on this tick, all of it (5 for 1): `worth - keep` are his change,
+  // as before; `keep` are made in the dealer's hand and STAY there (no way, no stamp, no pile): the player's by
+  // count until the roll is away (owed.ts, stepKept: the row is settled on that tick, at rest).
+  const kept = seat === "You" && by && !inHisHand && Number.isInteger(keep) ? Math.max(0, Math.min(worth, keep)) : 0;
+  const change = bringStacks(things, seat, breaker, worth - kept, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
+  for (let n = 0; n < kept; n++) {
+    const made = things.made[`stack.${seat}`] ?? 0;
+    things.made[`stack.${seat}`] = made + 1;
+    makeThing(things, "stack", [hold[0], hold[1], hold[2]], { id: `stack.${seat}.${made}`, owner: seat, where: "man", data: { spot: "pile", pile: -1, kept: tick, keptOf: roll.id } });
+  }
   // Which break each piece is of (handsteps.ts, breakOf: one "break a roll" of his is one roll's; B8788).
   if (by) for (const t of [roll, ...change]) t.data.brokeAt = tick;
   return change;
@@ -347,7 +359,8 @@ const changeByOf = (t: Readonly<Thing>): MoveBy | undefined =>
  * he still has too few he pulls out more: the table shows what the game says, it does not decide it.
  */
 export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
-  const loose = () => moneyOf(things, seat).filter((t) => t.kind === "stack");
+  // (SCRATCH TRIAL, B9702: a stack the dealer keeps of a roll for a price, `kept`, is no stack a push can take.)
+  const loose = () => moneyOf(things, seat).filter((t) => t.kind === "stack" && typeof t.data.kept !== "number");
   // (A man's own break for this push may be his hand's move: breakRoll, `forPush`; B9047. `ownLay`: where that roll lay.)
   let ownLay: [number, number, number] | null = null;
   let ownLying = 0;
