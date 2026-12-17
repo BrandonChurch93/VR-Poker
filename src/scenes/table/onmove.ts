@@ -877,6 +877,20 @@ const ownRollStillSeen = (list: readonly Thing[], t: Readonly<Thing>): boolean =
   return false;
 };
 /**
+ * Whether a stack out of his hand of the own break that `t` (its roll, or a stack of it) is of is drawn where the
+ * world has it: on the table, in no hand, with no drawing of a move left (B10792).
+ */
+const ownBreakLies = (world: Readonly<World>, t: Readonly<Thing>, tick: number): boolean => {
+  const d = t.data;
+  if (typeof d.mvOwn !== "number" || typeof d.mvSeat !== "string") return false;
+  for (const s of world.things.list) {
+    if (!s || s.kind !== "stack" || s.data.mvOwn !== d.mvOwn || s.data.mvSeat !== d.mvSeat || s.data.mvFromHand !== true) continue;
+    if (s.where === "man" || s.where === "away") continue;
+    if (onMoveOf(world, s, tick) === null) return true;
+  }
+  return false;
+};
+/**
  * Where a thing on a man's move is drawn on a tick, or null for a thing drawn where the world has it: one
  * with no stamp or no steps, one the player holds, and one that has landed and that the world has laid to
  * rest too.
@@ -887,7 +901,13 @@ export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): Dra
   // of his hand that is of his own break is not seen while that break's roll, written with his action, is not yet
   // away. MEASURED (tests/table.ownbreak, a made-up giver): with the stacks' touch on the roll's let go tick the
   // roll and the stacks were both seen for 1 tick. Seen or not only: no place, way or count is touched.
-  const drawn = first && !first.hidden && ownRollStillSeen(world.things.list, t) ? { ...first, hidden: true } : first;
+  // ONE OF THE TWO ON EVERY TICK, HIS RAISE CUT TOO (the lead's B10792, Dec 17, 2026). MEASURED on men_builder's
+  // Vince six (ad7dbab0ea) and with a made-up giver (tests/table.ownbreak): his raise cut before his hand is at
+  // the roll, the five went on alone and lay, drawn by the world, while the roll was not yet away: both seen on 4
+  // ticks (+69..+72), to 39 with an earlier cut. From the tick a stack of the break is drawn where the world
+  // has it the roll is not seen and every stack of the break is. Seen or not only, as above.
+  const lies = first && !first.hidden && (t.kind === "roll" ? t.data.mvKind === "roll_in" : ownRollStillSeen(world.things.list, t)) && ownBreakLies(world, t, tick);
+  const drawn = first && !first.hidden && (t.kind === "roll" ? lies : !lies && ownRollStillSeen(world.things.list, t)) ? { ...first, hidden: true } : first;
   // A card put on a path from a man's hand (a fold, a discard, a gather): it is not at the path's start at
   // once. What is left of its way from the hand rides on the place (cards.ts, wayLeftOf).
   const ride = drawn ? wayLeftOf(t) : null;
