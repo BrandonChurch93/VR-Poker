@@ -258,12 +258,15 @@ export const makeBrokenDraw = (
     if (disposed || !isBrokenVessel(thing)) return;
     const kind = thing.kind as BrokenVesselKind;
     const spec = VESSEL_SPECS[kind];
-    const brokeTick = typeof thing.data?.brokeTick === "number" ? thing.data.brokeTick : 0;
+    const at = thing.data?.brokeTick;
+    const brokeTick = typeof at === "number" && Number.isFinite(at) ? at : 0;
     const brokeOn = typeof thing.data?.brokeOn === "string" ? thing.data.brokeOn : "surface";
     const seed = hashBrokenSeed(thing.id, brokeTick);
     const rng = makeRng(seed);
 
-    const ageTicks = Math.max(0, tick - brokeTick);
+    // The first draw after restore may have no frame clock yet. Draw the
+    // impact pose rather than writing a NaN to the spill and shard batches.
+    const ageTicks = Number.isFinite(tick) ? Math.max(0, tick - brokeTick) : 0;
     const settle = Math.min(1, ageTicks / BROKEN_SETTLE_TICKS);
     const spread = 0.35 + 0.65 * settle;
     const spillScale = spec.spillRadius * (0.28 + 0.72 * settle);
