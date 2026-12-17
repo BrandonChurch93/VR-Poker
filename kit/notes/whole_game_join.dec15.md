@@ -804,3 +804,10 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED g_19 on Q39 b6b2cce8a178 (21 files, 4 Sal-line files absent): 4 failed, 396 passed, 3 todo of 403 in 483 s. Red: table.salfan (seed 5 discard closings 8 against 12), table.shopdraws (boombox, rough), table.sim (glass.You 'shards'), table.takeoff (the row above). All four test files are O's blobs.
 - Controls of the first three on O, Q29, Q34, Q36 running; g_20 on Q39 after them (stopped once at 22 s to put the controls first).
 - MEASURED on Q39: section7-joined 2 red (keys 240.9 mm, 244.1 mm), men.gestures 2 red, disposal + onestill 28/28. A headset: UNKNOWN.
+
+### Dec 17, 8:24 AM MT — heartbeat (whole_game_joiner)
+- Correction: the heading above reads 8:07 AM; the clock read 8:05 AM.
+- MEASURED: table.sim's red row (glass.You where 'shards') passes on O, Q29, Q34 and is red from Q35 6002070dd8c6 (B10256A, which adds the place "shards"). table.salfan and table.shopdraws rows are red on O the same.
+- MEASURED on Q39 b6b2cce8a178: the 7 unit files in no list 36/36 (4 files 29, 3 files 7).
+- B10291 (lead): private test proposals built off Q39, tests only, not on Q39 or T: F1-sim 5e8dd0d6c070, F2-takeoff ab7b55a8dc31 (control on O f70b4c7da374), F3-played 1914226c1820 (PLAYED.md, 6 line numbers). Running.
+- g_20 on Q39 is queued behind them (stopped twice at 22 s for order). A headset: UNKNOWN.
