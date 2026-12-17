@@ -6,7 +6,8 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { stillInputs, type HandSide, type Pose, type Vec3 } from "../src/core/world";
 import { add, cross, dist, dot, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub } from "../src/hands/math";
-import { graspPose, restPose } from "../src/hands/poses";
+import { gripFor } from "../src/hands/grips";
+import { graspPose, lookPose, restPose } from "../src/hands/poses";
 import { shoulderOf, SLEEVE } from "../src/hands/sleeve";
 import { controllerHands, GRIP_TO_WRIST, type ControllerState } from "../src/hands/sources/controllers";
 import { mouseHands } from "../src/hands/sources/mouse";
@@ -54,11 +55,71 @@ const served = (side: HandSide, xr: boolean) => {
     const forward = rot(lens.q, [0, 0, -1]);
     return { subject: manInLens(lens, heads), forward, lens };
   };
-  return { world, step, shape, mouse, aimed, controllers, head, grip };
+  return { world, step, shape, mouse, aimed, controllers, head, grip,
+    useControllers: () => night.setSource(controllerHands(() => ({ head, ...controllers }), stillInputs(world.tick, config))),
+  };
 };
 
 describe("instant camera: optical axis from the front glass", () => {
   for (const side of ["right", "left"] as const) {
+    for (const xr of [false, true]) it(side + (xr ? " controller" : " mouse") + ": take the developed paper, read the face upright and release it", () => {
+      const { world, step, shape, mouse, controllers, grip, useControllers } = served(side, false);
+      const key = (code: string, down: boolean) => mouse.push(world.tick, { type: "key", code, down });
+      const tap = (code: string) => { key(code, true); step(3); key(code, false); step(15); };
+      const point = (p: Vec3, n: number) => {
+        const [x, y] = mouse.screenOf(p)!;
+        expect(Math.max(Math.abs(x), Math.abs(y))).toBeLessThan(1);
+        mouse.push(world.tick, { type: "move", x, y }); step(n);
+      };
+      step(120);
+      if (side === "left") tap("Tab");
+      point(shape.p, 32); key("KeyE", true); step(65); point(shape.p, 26);
+      mouse.push(world.tick, { type: "down" }); step(96); key("KeyE", false); step(95);
+      point(world.men.Sal!.headDrawn!.p, 95); tap("KeyT");
+      point([side === "left" ? 0.18 : -0.18, config.seat.tableHeightM, 0.29], 68);
+      mouse.push(world.tick, { type: "up" }); step(260);
+      const paper = world.things.list.find(t => t.kind === "print")!;
+      expect(paper.where).toBe("table");
+      expect(world.shop.prints[0]!.developedAt).toBeLessThan(world.tick);
+      const where: Vec3 = [...paper.p];
+      const read = () => {
+        expect(world.hands[side].holds).toBe(paper.id);
+        const pose = moreOf(world)[side].thing!;
+        expect(dot(rot(pose.q, [0, 1, 0]), norm(sub(world.hands.head.p, pose.p)))).toBeGreaterThan(0.95);
+        expect(rot(pose.q, [0, 0, -1])[1]).toBeGreaterThan(0.8);
+        expect(dist(pose.p, world.hands.head.p)).toBeLessThan(0.42);
+      };
+      if (xr) {
+        // From here only grip poses, trigger and release. The paper must follow a mirrored physical grip.
+        useControllers();
+        const c = controllers[side];
+        const sheet = tablePort.shape(world, paper.id)!;
+        let prior = world.hands[side].wrist;
+        const go = (to: Pose) => {
+          const start = prior;
+          for (let i = 1; i <= 55; i++) {
+            c.grip = grip({ p: add(start.p, scale(sub(to.p, start.p), i / 55)), q: qSlerp(start.q, to.q, i / 55) });
+            step(1);
+          }
+          prior = to; step(10);
+        };
+        const pick = graspPose(side, config, sheet);
+        go({ p: add(pick.p, [0, 0.12, 0]), q: pick.q }); go(pick);
+        c.trigger = 1; step(70);
+        go(lookPose(side, config, gripFor(side, sheet), seat, "print")); read();
+        go({ p: add(pick.p, [0, 0.06, 0]), q: pick.q });
+        c.trigger = 0; step(160);
+      } else {
+        point(where, 35); mouse.push(world.tick, { type: "down" }); step(100);
+        tap("KeyF"); step(80); read();
+        point([0, config.seat.tableHeightM, 0.1], 22); key("KeyE", true); step(78); read();
+        key("KeyE", false); step(88); point(where, 24); mouse.push(world.tick, { type: "up" }); step(220);
+      }
+      expect(world.hands[side].holds).toBeNull();
+      expect(paper.where).toBe("table");
+      expect(paper.asleep).toBe(true);
+    });
+
     it(side + " mouse: both grip and shutter survive turning away and back; each man is inside the lens", () => {
       const { world, mouse, aimed, step, shape } = served(side, false);
       const key = (code: string, down: boolean) => mouse.push(world.tick, { type: "key", code, down });

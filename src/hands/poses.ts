@@ -201,6 +201,14 @@ export const WATCH_READ = { off: [0.07, -0.14, -0.232] as Vec3, tiltDeg: 8 };
  * other thing: fingers up, the palm (and the thing's face) to his eyes.
  */
 export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Vec3, kind?: string, near = false): HandPose => {
+  if (kind === "print") {
+    // The picture is the paper's +Y, the narrow border its -Z. Face the paper, not the palm, to the eyes.
+    const middle: Vec3 = [eyes[0] + sideX(side) * 0.075, eyes[1] - 0.09, eyes[2] - 0.31];
+    const normal = norm(sub(eyes, middle));
+    const top = norm(cross(normal, cross([0, 1, 0], normal)));
+    const q = qMul(qFacing(top, normal), qConj(grip.thingInHand.q));
+    return { p: wristFor(q, grip.thingInHand.p, middle), q, ...closedFor(grip) };
+  }
   if (kind === "ranking_card") {
     // B397 (a): Held lower under the overhead lamp cone and tilted 47 deg upward so the card face
     // catches the overhead lamp directly (~10 deg off square to the eye, 0 self-light).
