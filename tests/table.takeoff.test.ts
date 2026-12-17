@@ -322,10 +322,13 @@ describe("what comes down on the thing Sal has touched, before he lifts it (B142
     n.step(30);
     const g = n.world.things.list.find((x) => x.kind.startsWith("stack") && x.where === "table" && x.heldBy === null)!;
     const half = kindOf(g.kind).size[1] / 2;
-    const top = topOf(t);
     const since = n.name(t.id);
     n.step(TAKE_WAY.touchTicks + 2);
     expect(isTakenOff(t)).toBe(true);
+    // The table sends the moved house card home on a way of its own, so its top is read here, touched and lying on what is
+    // under it, not 50 ticks earlier while it may still be in the air on that way (B10291; B10219 ends the way above home).
+    expect(Math.abs(t.p[1] - kindOf(t.kind).size[1] / 2 - supportOf(n.world.things.list, t)) * 1000, "the touched card over what is under it when its top is read, mm").toBeLessThanOrEqual(0.001);
+    const top = topOf(t);
     g.p = [t.p[0], top + 0.01 + half, t.p[2]];
     g.v = [0, 0, 0];
     g.where = "air";
