@@ -22,10 +22,15 @@ import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { CLEARING, dealsCards } from "../src/core/dealerwork";
+import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type World } from "../src/core/world";
 import { indexOf } from "../src/game/cards";
 import type { PlayerInput } from "../src/game/game";
 import { DEALER_HANDS_WAIT_MOST_TICKS, DEALER_TAKE_ACTION, dealerHandsBusy, dealerHandsHeld, dealerHandsWaitForTest, needsDealerHands } from "../src/game/dealerhands";
+import { SERVE_PUSH_TICKS, servedThingOf } from "../src/scenes/sal/built/serve";
+import { CHARACTERS } from "../src/scenes/sal/puppet/api";
+import { makeManSystem } from "../src/scenes/sal/puppet/system";
+import { serveWayOf } from "../src/scenes/table/bought";
 import { cardId, handOf } from "../src/scenes/table/cards";
 import { TAKE_ACTIONS } from "../src/scenes/table/handsteps";
 import { swapWaiting } from "../src/scenes/table/index";
@@ -155,6 +160,144 @@ describe("the player's waiting exchange is forgotten when he is no longer in tha
 });
 
 const buy = (id: string, tick: number) => ({ tick, presses: [`shop.buy:${id}`] });
+
+describe("a replacement deal already first in Sal's queue", () => {
+  const setup = () => {
+    const clock = clockNumbers(config), k = clock.tickHz / clock.puppetStepHz;
+    const ctx = { config, clock, random: createRandom(18), mode: "capture" as const };
+    const w = emptyWorld(config, 18);
+    const sys = makeManSystem(CHARACTERS.Sal, { places: false, businessMayBegin: () => false });
+    sys.init(w, ctx);
+    const sal = w.men.Sal;
+    sal.actionUntil = k;
+    sal.queue.push({ action: "deal the draw", args: ["You", 3], ticks: 20 * k });
+    // The slide was announced; the table has not created its path yet.
+    w.shop.serve = { uid: "bought.1", item: "lighter", phase: "sliding", since: 0 };
+    const step = (at: number) => {
+      w.tick = at - 1;
+      sys.step(w, stillInputs(w.tick, config), w.tick, ctx);
+    };
+    return { w, sal, step, k };
+  };
+
+  it.each(["during", "at release"])("retains an order received %s without displacing the draw", when => {
+    const { w, sal, step, k } = setup();
+    const order = { action: "call for the cards", must: true };
+    if (when === "during") sal.inbox.push(order);
+    step(k);
+    expect(sal.action).not.toBe("deal the draw");
+    expect(sal.queue[0].action).toBe("deal the draw");
+    w.shop.serve = null;
+    if (when === "at release") sal.inbox.push(order);
+    step(2 * k);
+    expect([sal.action, sal.args, sal.actionSince]).toEqual(["deal the draw", ["You", 3], 2 * k]);
+    expect(sal.queue.map(r => r.action)).toEqual(["call for the cards"]);
+    step(sal.actionUntil);
+    expect([sal.action, sal.queue]).toEqual(["call for the cards", []]);
+  });
+
+  it("drops only the departed player's queued replacement, not the next order", () => {
+    const { w, sal, step, k } = setup();
+    sal.queue.push({ action: "call for the cards", args: [], ticks: 13 * k });
+    w.game.view = { order: [], seats: { You: { folded: true, inHand: false } } } as never;
+    step(k);
+    expect([sal.action, sal.queue]).toEqual(["call for the cards", []]);
+  });
+
+  it("does not need the visitor's seat to keep an unrelated order in a partial view", () => {
+    const { w, sal, step, k } = setup();
+    w.shop.serve = null;
+    w.game.view = { order: [], seats: {} } as never;
+    sal.queue = [{ action: "call for the cards", args: [], ticks: 13 * k }];
+    step(k);
+    expect([sal.action, sal.queue]).toEqual(["call for the cards", []]);
+  });
+});
+
+// B9869: the player can act during a purchase even when no man's move
+// would be allowed. In this hand the lighter is still in the air when
+// he changes three. The earlier take-off cases alone never exercise this.
+describe("a three-card draw while Sal slides the lighter", () => {
+  it.each(["stay", "leave"] as const)("%s after discarding during the carry", async (choice) => {
+    await readTheList();
+    const n = startNight({ preset: "night.later", seed: 18, autoplay: true });
+    const w = n.engine.world, first = n.startTick;
+    const onTable = () => handOf(w.things, "You").map(c => c.id).sort();
+    const inGame = () => w.game.view!.seats.You.cards.map(c => cardId(indexOf(c))).sort();
+    const k = config.clock.tickHz / config.clock.puppetStepHz;
+    let swap = -1, down = -1, slide = -1, due = -1, firstFive = -1;
+    let original: string[] = [], wanted: string[] = [];
+    const deals = new Set<number>(), told: number[] = [], left: number[] = [], ended: string[] = [];
+    const costs: string[] = [];
+    n.setSource({ name: "scripted", at(tick) {
+      const i = stillInputs(tick, config);
+      if (tick === first + 30) i.presses.push("shop.buy:glass");
+      if (tick === first + 3330) i.presses.push("shop.buy:lighter");
+      if (choice === "leave" && swap >= 0 && tick === swap + 10) i.presses.push('move:{"do":"leave"}');
+      return i;
+    } });
+    // Leaving folds at once; the night closes after Sal's goodbye.
+    while (!w.game.over && w.tick < first + (choice === "leave" ? 5700 : 4200)) {
+      const tick = w.tick;
+      n.engine.step(1);
+      const s = w.men.Sal;
+      for (const e of w.game.happenings) {
+        if (e.kind === "money_spent") costs.push(e.what);
+        if (e.kind === "player_left") left.push(tick);
+        if (e.kind === "night_ended") ended.push(e.reason);
+        if (e.kind !== "cards_swapped" || e.seat !== "You") continue;
+        told.push(e.count);
+        swap = tick;
+        original = onTable();
+        wanted = inGame();
+        expect(w.shop.serve).toMatchObject({ item: "lighter", phase: "sliding" });
+        const lighter = servedThingOf(w.things.list, w.shop.serve);
+        const way = lighter && serveWayOf(w.things.list, lighter);
+        if (!way || way.byFloor) throw Error("The lighter never crossed the table");
+        slide = way.fromTick;
+        down = way.downTick;
+        due = w.game.nextStepTick ?? -1;
+      }
+      if (swap < 0) continue;
+      const cards = w.things.list.filter(t => t.kind === "card");
+      if (cards.length !== 52 || new Set(cards.map(t => t.id)).size !== 52) throw Error(`Broken deck at ${tick}`);
+      if (s.action === "deal the draw" && s.args[0] === "You" && dealsCards(s)) deals.add(s.actionSince);
+      const have = onTable();
+      if (tick === swap + 1) {
+        expect(have).toEqual(original.filter(id => wanted.includes(id)));
+        expect(w.things.waitingSwap).toMatchObject({ since: tick, dealt: null });
+      }
+      if (firstFive < 0 && have.some(id => !original.includes(id))) {
+        firstFive = tick;
+        expect(have).toEqual(wanted);
+      }
+    }
+    expect(told).toEqual([3]);
+    expect(costs).toEqual(["glass", "lighter"]);
+    expect(original).toHaveLength(5);
+    expect(wanted.filter(id => !original.includes(id))).toHaveLength(3);
+    expect(slide).toBeLessThan(swap);
+    expect(swap + 10).toBeLessThan(down);
+    expect(w.things.waitingSwap == null).toBe(true);
+    expect(n.set.game.dealerHandsWaits().let).toBe(0);
+    const release = down + SERVE_PUSH_TICKS;
+    console.log("MEASURED draw during delivery", { choice, slide, swap, down, release, deals: [...deals], firstFive, due, left });
+    if (choice === "leave") {
+      expect(left).toEqual([swap + 10]);
+      expect(ended).toEqual(["left"]);
+      expect(w.game.over).toBe(true);
+      expect(deals.size).toBe(0);
+      expect(firstFive).toBe(-1);
+    } else {
+      expect(left).toEqual([]);
+      expect([...deals]).toEqual([Math.ceil((release + 1) / k) * k]);
+      expect(firstFive).toBe([...deals][0]);
+      expect(firstFive).toBeLessThan(due);
+      expect(onTable()).toEqual(wanted);
+      expect(w.shop.bought.map(b => b.item)).toEqual(costs);
+    }
+  }, 60_000);
+});
 
 // B9675: keep the live game at the player's draw while a seventh order needs
 // room. Send ordinary scripted moves, not a made hand or an injected take-off.

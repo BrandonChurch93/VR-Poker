@@ -684,12 +684,60 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     upper.quaternion.copy(_rParent.invert()).multiply(_rQ).multiply(_rNow);
     upper.updateWorldMatrix(false, true);
   };
+  // B9802: with a purchase on its way over the rail either elbow can go through the table, even
+  // when both hands are clear. Swing the elbow on its shoulder-to-wrist circle. Rotate the hand
+  // back in the room, keeping the actual finger contacts, wrist path, bone lengths and elbow bend.
+  const _carryTurn = new THREE.Quaternion();
+  const _carryHand = new THREE.Quaternion();
+  const clearCarryElbows = (share: number, carrying: ServePlan["side"]): void => {
+    for (let i = 0; i < reachArms.length; i++) {
+      const { upper, fore, hand } = reachArms[i]!;
+      if (!upper?.parent || !fore || !hand?.parent) continue;
+      fore.getWorldPosition(_rEl);
+      const height = railY + 0.024;
+      // A height test alone alternates between the two sides of the swivel
+      // circle as the wrist passes his glass. Stay on the outside throughout
+      // the carry. The spare arm only needs its existing clearance.
+      const active = i === (carrying === "L" ? 0 : 1);
+      if (!active && _rEl.y >= height) continue;
+      upper.getWorldPosition(_rSh);
+      hand.getWorldPosition(_rWr);
+      _rA.subVectors(_rWr, _rSh).normalize();
+      _rB.subVectors(_rEl, _rSh);
+      const side = i === 0 ? 1 : -1;
+      const centre = _rSh.y + _rA.y * _rB.dot(_rA);
+      // Height after turning outward by t: centre + a*cos(t) + b*sin(t).
+      const a = _rEl.y - centre;
+      const b = side * (_rA.z * _rB.x - _rA.x * _rB.z);
+      const r = Math.hypot(a, b);
+      if (r < 1e-6) continue;
+      const summit = Math.atan2(b, a);
+      // On the outside keep the elbow within about 19 degrees below
+      // horizontal even when the rail is lower. Choose the short arc for
+      // the blend on entry, release and interruption, not a full revolution.
+      const cos = Math.min(1, Math.max(active ? -0.32 : -1, (height - centre) / r));
+      const angle = summit - Math.acos(cos);
+      const turn = angle < -Math.PI ? angle + 2 * Math.PI : angle;
+      if (!active && turn <= 0) continue;
+      hand.getWorldQuaternion(_carryHand);
+      _carryTurn.setFromAxisAngle(_rA, side * turn * share);
+      upper.parent.getWorldQuaternion(_rParent);
+      upper.getWorldQuaternion(_rNow);
+      upper.quaternion.copy(_rParent.invert()).multiply(_carryTurn).multiply(_rNow);
+      upper.updateWorldMatrix(false, true);
+      hand.parent.getWorldQuaternion(_rParent);
+      hand.quaternion.copy(_rParent.invert()).multiply(_carryHand);
+      hand.updateMatrixWorld(true);
+    }
+  };
   /** How much of the lift over his money there is on this draw (B2905 (A); `moneyLiftShare`): 1 with money standing in his place. */
   let salMoneyShare = 1;
-  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false, railSink = 0): void => {
+  const _beforeRelease = new THREE.Quaternion();
+  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false, railSink = 0, share = 1): void => {
     root.updateMatrixWorld(true);
     for (const { side, arm, probes, tips, skin } of blendArms) {
       if (!arm || (onlySide && side !== onlySide)) continue;
+      if (share < 1) _beforeRelease.copy(arm.quaternion);
       for (let iter = 0; iter < 5; iter++) {
         let maxDip = 0;
         let worstX = 0;
@@ -764,6 +812,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (arm.parent) arm.parent.getWorldQuaternion(_parent);
         else _parent.identity();
         arm.quaternion.copy(_parent.invert()).multiply(_want);
+        arm.updateMatrixWorld(true);
+      }
+      // Ease the whole correction, not each iteration (that would apply the share up to five times).
+      if (share < 1) {
+        arm.quaternion.slerp(_beforeRelease, 1 - share);
         arm.updateMatrixWorld(true);
       }
     }
@@ -2470,6 +2523,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let serveArmOut: ServePlan | null = null;
     // B9633: the lean of a serve that ended is going out on this tick (./serve.ts, `leanOut`).
     let serveLeanOut = false;
+    // B9668: the arm that reached under going home while his other arm serves (./serve.ts, `sideOut`).
+    let serveSideOut: ServePlan | null = null;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -2482,6 +2537,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         servePlan = served.plan;
         leanRad = served.leanRad;
         payBesideServe = served.plan.side === "L";
+        serveSideOut = served.sideOut ?? null;
       } else {
         serveArmOut = served?.armOut ?? null;
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
@@ -2957,6 +3013,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (!fineStep && mayPlayLine && linePlay(world, tick)) order.push("line");
     else if (!fineStep && mayPlayLine && cashReach(world, tick)) order.push("cash");
     if (servePlan) {
+      // B9747: both hands get ready, then the spare goes home. Laid BEFORE the serving arm, which is
+      // solved last as it always was (MEASURED laid after it: the wrist's guard, asked once more, turned the
+      // hand that holds the thing, up to 37.0 mm into it on the slide's first ticks; tests/scene.sal.serve 8, 9).
+      if (serveSideOut && serveSideOut.side !== servePlan.side) {
+        serveRig.applyArm(serveSideOut, () => wristGuard.apply());
+        order.push("serveSideOut");
+      }
       // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
       // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
       const otherCollar = isSlidePlan ? slideCollar[servePlan.side === "L" ? "R" : "L"] : null;
@@ -3016,8 +3079,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
       liftBlendClearance(offSide, 0, 0, 1, true);
-      if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
-        liftBlendClearance(servePlan.side, 0, 0, 1, true);
+      if (!isTakeOffPlan && !isSlidePlan && !servePlan.underTable) {
+        // B9747: do not snap from a locked carry to full lift on the second tick of the push.
+        const lift = servePlan.releaseLift ?? (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99) ? 1 : 0);
+        if (lift > 0) liftBlendClearance(servePlan.side, 0, 0, 1, true, 0, lift);
+        if (servePlan.overRail) clearCarryElbows(servePlan.overRail * (servePlan.armIn ?? 1), servePlan.side);
       }
       order.push(isSlidePlan ? "slide" : "serve");
     }
@@ -3150,6 +3216,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // gives; his pay and the clear of his money below keep the last word. Not with his glass in that hand.
     if (serveArmOut && !servePlan && !glassCarriedNow) {
       serveRig.applyArm(serveArmOut, () => wristGuard.apply());
+      // The purchase can still be crossing the rail when play interrupts. Use the
+      // same clearance as the uninterrupted pose, fading with the serving arm.
+      if (serveArmOut.overRail) clearCarryElbows(serveArmOut.overRail * (serveArmOut.armIn ?? 1), serveArmOut.side);
       order.push("serveOut");
     }
     // His hand to the money he pays with (./pay.ts; the lead's B8339): the right arm alone, at its own length,
