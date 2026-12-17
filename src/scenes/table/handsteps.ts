@@ -22,11 +22,15 @@
 import type { ManName } from "../../game/events";
 import type { ManState, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { hyp3 } from "./hyp";
+import { yawOf } from "./kinds";
 
 /** The kinds of move a man's hand makes with the table's things. */
 export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "fine" | "purchase" | "roll_in" | "change_out" | "refund" | "keys";
 
 /** One move of one thing by a man's hand, as the table knows it on the tick the thing's way begins. */
+/** A stack where it lies: x, y, z of its middle and its turn about the upright, radians. */
+export type StackLay = readonly [number, number, number, number];
+
 export interface HandMove {
   /** Whose hand moves it. */
   seat: ManName;
@@ -117,6 +121,16 @@ export interface HandMove {
    * or owner follows it.
    */
   ownLying?: number;
+  /**
+   * WHAT A PUSH GOES OVER (the lead's B10125, Dec 17, 2026: "the lift inside the giver ... the minimal stamp
+   * extension"). `push`: every stack of this push that lay on the table when it was written, in the order they
+   * go, each as [x, y, z, turn about the upright]: where it lay and how it is drawn turned while it stands and
+   * rides. `lying`: the same four of every other stack of the mover's that lay on the table then. A giver reads
+   * the heights its hold must clear from them; with neither the move is as it was. The table reads them
+   * nowhere: no way, tick, count or owner follows them. `stampOver` writes them.
+   */
+  push?: readonly StackLay[];
+  lying?: readonly StackLay[];
   /** His action as world.men had it on `first`: its name, its variant and the tick it began. The giver finds its clip by these. */
   action: string;
   variant: number;
@@ -312,11 +326,21 @@ const asked = new Map<string, HandSteps | null>();
 // Everything of a move a giver may read but `cutAt` (it must answer the same after a cut): two moves of two
 // nights played in one process that share a thing, a tick and an action's start are still two moves when
 // his action, its variant or the places differ (the lead's B844, 1).
-const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.returnLift ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}|${m.ownBreak ?? ""}|${(m.ownRoll ?? []).join(",")}|${m.ownLying ?? ""}`;
+// (the two lists of `stampOver`, each one frozen list for one text: a number for each, so that a move with them and
+// the same move without are two moves)
+const LAYS_IDS = new WeakMap<object, number>();
+let laysIds = 0;
+const laysId = (list: object): number => {
+  let id = LAYS_IDS.get(list);
+  if (id === undefined) LAYS_IDS.set(list, (id = ++laysIds));
+  return id;
+};
+const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.returnLift ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}|${m.ownBreak ?? ""}|${(m.ownRoll ?? []).join(",")}|${m.ownLying ?? ""}|${m.push ? laysId(m.push) : ""}|${m.lying ? laysId(m.lying) : ""}`;
 /** A new night begins (the table's `init`): no answer of the night before is kept. The givers stay. */
 export const forgetSteps = () => {
   asked.clear();
   counted.clear();
+  LAYS_READ.clear();
 };
 const fine = (v: Vec3 | undefined): v is Vec3 => !!v && v.length === 3 && v.every(Number.isFinite);
 
@@ -502,7 +526,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvOwnLying", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued", "mvHold", "mvBound", "mvAgain"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvOwnLying", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvPush", "mvLying", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued", "mvHold", "mvBound", "mvAgain"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -571,6 +595,27 @@ export const stampTop = (things: readonly Thing[]) => {
     t.data.mvTx = top.data.mvFx;
     t.data.mvTy = top.data.mvFy;
     t.data.mvTz = top.data.mvFz;
+  }
+};
+
+/**
+ * The stacks of one push, all stamped and on their ways (after `stampTop`): each that lay on the table is given
+ * where all of them lay and how each is turned (`mvPush`, JSON text: thing.data holds no list; the order they
+ * go), and the same of every other stack of the mover's that lies on the table on this tick, on no way and
+ * under no stamp (`mvLying`). `moveOf` gives them as `push` and `lying`. Only read by a giver: nothing of the
+ * table follows them. Called where the table starts the stacks of one push (money.ts).
+ */
+export const stampOver = (things: readonly Thing[], list: readonly (Thing | null | undefined)[]) => {
+  const mine = things.filter((t) => t.kind === "stack" && typeof t.data.mvSeat === "string" && t.data.mvFromHand !== true).sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth));
+  if (mine.length === 0) return;
+  const seat = mine[0]!.data.mvSeat;
+  const push = JSON.stringify(mine.map((t) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz), typeof t.data.fromYaw === "number" && t.data.path === true ? t.data.fromYaw : yawOf(t.q)]));
+  const lying = JSON.stringify(
+    list.filter((t): t is Thing => !!t && t.kind === "stack" && t.owner === seat && t.where === "table" && t.heldBy === null && t.data.path !== true && typeof t.data.mvSeat !== "string").map((t) => [t.p[0], t.p[1], t.p[2], yawOf(t.q)]),
+  );
+  for (const t of mine) {
+    t.data.mvPush = push;
+    t.data.mvLying = lying;
   }
 };
 
@@ -1038,6 +1083,27 @@ const groupOf = (text: string): readonly Vec3[] | null => {
   return list.length >= 2 ? list : null;
 };
 
+const LAYS_READ = new Map<string, readonly StackLay[]>();
+/**
+ * The stacks a stamp names with their turns (`mvPush`, `mvLying`, JSON text): the same frozen list for the same
+ * text, kept for the night (`forgetSteps`): a move's key says its lists by which list they are (`laysId`).
+ */
+const laysOf = (text: string): readonly StackLay[] => {
+  let list = LAYS_READ.get(text);
+  if (!list) {
+    let read: unknown = [];
+    try {
+      read = JSON.parse(text);
+    } catch {
+      read = [];
+    }
+    const lays = Array.isArray(read) ? read.filter((a): a is [number, number, number, number] => Array.isArray(a) && a.length === 4 && a.every((x) => typeof x === "number" && Number.isFinite(x))) : [];
+    list = Object.freeze(lays.map((a) => Object.freeze([a[0], a[1], a[2], a[3]] as const)));
+    LAYS_READ.set(text, list);
+  }
+  return list;
+};
+
 const LANDS_READ = new Map<string, readonly (readonly [number, number])[]>();
 /** The landings of a group as the stamp holds them (`mvGroupLands`, JSON text), or null: the same frozen list for the same text. */
 const landsOf = (text: string): readonly (readonly [number, number])[] | null => {
@@ -1086,6 +1152,7 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     ...(d.mvFromHand === true || d.mvKind === "top_up" ? { fromHand: true as const } : {}),
     ...(typeof d.mvOwn === "number" ? { ownBreak: d.mvOwn, ownRoll: [Number(d.mvOwnX), Number(d.mvOwnY), Number(d.mvOwnZ)] as Vec3 } : {}),
     ...(typeof d.mvOwn === "number" && typeof d.mvOwnLying === "number" ? { ownLying: d.mvOwnLying } : {}),
+    ...(typeof d.mvPush === "string" && typeof d.mvLying === "string" ? { push: laysOf(d.mvPush), lying: laysOf(d.mvLying) } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) ? { group: groupOf(d.mvGroup)! } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupX === "number" && typeof d.mvGroupZ === "number" ? { groupTo: [d.mvGroupX, d.mvGroupZ] as const } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupLands === "string" && landsOf(d.mvGroupLands)?.length === groupOf(d.mvGroup)!.length ? { groupLands: landsOf(d.mvGroupLands)! } : {}),

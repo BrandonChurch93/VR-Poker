@@ -13,7 +13,7 @@ import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing, stacksMeet } from "./things";
 import { holdPointOf, startPath } from "./cards";
-import { ownBreakIsByHand, stampGroup, stampMove, stampTop, unstampMove, type MoveBy, type OwnBreakShape } from "./handsteps";
+import { ownBreakIsByHand, stampGroup, stampMove, stampOver, stampTop, unstampMove, type MoveBy, type OwnBreakShape } from "./handsteps";
 import { hyp2 } from "./hyp";
 import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, NO_KEYS_PLACE, inHeapRoom, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
 
@@ -448,6 +448,7 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   const change = by ? [] : take.filter((t) => changeByOf(t));
   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : changeByOf(t)));
   if (by) stampTop(take);
+  if (by) stampOver(take, things.list);
   // Every stack of a push that broke a roll of his own by his hand says so: the ones of the roll, and the ones that lie.
   if (by && ownLay) for (const t of take) markOwn(t, tick, ownLay, ownLying);
   if (!by && change.length > 0) {
@@ -634,6 +635,7 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
       toPot(things, t, tick, clock, n * 3, kind ? { seat, kind: kind as MoveBy["kind"], nth: n, of: pushes.length } : undefined);
     });
     if (kind) stampTop(pushes);
+    if (kind) stampOver(pushes, things.list);
   }
   // What became another seat's while it waited (`owedOn`): from the payer's pile to its owner's, the highest first, after the pushes.
   const owed = go.filter(owedOn).sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
