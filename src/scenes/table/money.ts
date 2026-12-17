@@ -328,7 +328,10 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
   // take). The roll's worth is made as ever, on this tick, all of it (5 for 1): `worth - keep` are his change,
   // as before; `keep` are made in the dealer's hand and STAY there (no way, no stamp, no pile): the player's by
   // count until the roll is away (owed.ts, stepKept: the row is settled on that tick, at rest).
-  const kept = seat === "You" && by && !inHisHand && Number.isInteger(keep) ? Math.max(0, Math.min(worth, keep)) : 0;
+  // NOT a price of the roll's whole worth (MEASURED on this trial, seed 1987, a second boombox with 0 loose: with no
+  // stack of change his "break a roll" has no steps for the roll and it went alone, 592.5 mm from his hold): that
+  // one is as before, all of it out and then the take.
+  const kept = seat === "You" && by && !inHisHand && Number.isInteger(keep) && keep > 0 && keep < worth ? keep : 0;
   const change = bringStacks(things, seat, breaker, worth - kept, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
   for (let n = 0; n < kept; n++) {
     const made = things.made[`stack.${seat}`] ?? 0;
