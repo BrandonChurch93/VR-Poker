@@ -1,4 +1,9 @@
 // B8963. Read Donnie's seated bones, not just the planner's arm tables.
+// B10652 (Dec 17, 2026; src/scenes/donnie/hold.ts): the night's own sip no longer cuts his swap. On seed 2 the
+// pick is made on 12352 as it was and kept on his slice; the swap is drawn through its last step; the same sip
+// (#1, donnie.action.sip.2) is 12396..12532 (MEASURED on ABC 85f9888b; before the hold 12352..12488). The night
+// is read through the sip's end. The 15 joins from inside the swap, their grabs, lifts, cuts and seeks are as
+// they were: a drawer must still take a sip begun on any of those steps.
 import * as THREE from "three";
 import { beforeAll, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -6,6 +11,7 @@ import { clockNumbers } from "../src/core/config";
 import type { Before, Pose, World } from "../src/core/world";
 import type { BuiltDonnie } from "../src/scenes/donnie/built/man";
 import { SWAP, SWAP_HALVES, ownDrawnAt } from "../src/scenes/donnie/built/played";
+import { SIP_HOLD } from "../src/scenes/donnie/hold";
 import type { Drawn } from "../src/scenes/men/drawn";
 import { FACE_BACK_DEGREES, faceToSeat, fanHoldOf, glassRowOf, holdsGlassAt } from "../src/scenes/men/holds";
 import { BAR_MM, seatThree } from "../src/scenes/men/nightwrists.tool";
@@ -20,6 +26,8 @@ const k = clock.tickHz / clock.puppetStepHz;
 const point = (o: THREE.Object3D) => o.getWorldPosition(new THREE.Vector3());
 const turn = (o: THREE.Object3D) => o.getWorldQuaternion(new THREE.Quaternion());
 const pose = (o: THREE.Object3D): Pose => ({ p: point(o).toArray(), q: turn(o).toArray() });
+/** Seed 2: the tick his sip is picked on, the tick it begins on (the first step past the swap), its ticks, the last tick read. */
+const PICK = 12352, BEGUN = 12396, LONG = 136, LAST = BEGUN + LONG + 8;
 // Step the actual night, including the swap and the glass lift. The same
 // entry below also supplies the look and start history for all 15 joins.
 const frames: World[] = [];
@@ -29,25 +37,30 @@ beforeAll(async () => {
   try {
     const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
     const world = night.engine.world as World;
-    while (world.tick < 12384 && !world.game.over) {
+    while (world.tick < LAST && !world.game.over) {
       night.engine.step(1);
       if (world.tick >= 12284) frames.push(structuredClone(world));
     }
-    expect(frames.at(-1)?.tick).toBe(12384);
+    expect(frames.at(-1)?.tick).toBe(LAST);
   } finally {
     seated.leave();
   }
 }, 120000);
 
 for (const tier of ["rough", "film"] as const) {
-  it(`${tier}: swap into a sip, through the glass grab and lift`, async () => {
+  it(`${tier}: the swap to its last step, then the kept sip through the glass grab and lift; and a sip joined from inside the swap`, async () => {
     const seated = await seatThree(tier, true);
     try {
       const man = seated.men.Donnie as BuiltDonnie;
       const bones = seated.bones.Donnie;
-      const world = frames.find(w => w.tick === 12352)!;
+      // The choice is made on 12352 as it was, and kept: he rests, the pick on his slice.
+      const kept = frames.find(w => w.tick === PICK)!.men.Donnie;
+      expect(kept).toMatchObject({ action: "idle", heldBusiness: { action: "sip", at: PICK, until: PICK + SIP_HOLD.steps * k } });
+      const world = frames.find(w => w.tick === BEGUN)!;
       const s = world.men.Donnie;
-      expect(s).toMatchObject({ action: "sip", actionSince: world.tick, variant: 1 });
+      expect(s).toMatchObject({ action: "sip", actionSince: BEGUN, actionUntil: BEGUN + LONG, variant: 1 });
+      expect(s.heldBusiness).toBeUndefined();
+      expect(frames.find(w => w.tick === BEGUN + LONG)!.men.Donnie).toMatchObject({ action: "idle", actionSince: BEGUN + LONG });
       const rest = s.before!;
       const glass = world.things.list.find(t => t.id === "glass.Donnie")!;
       const read = (w: World, tick: number) => {
@@ -81,17 +94,47 @@ for (const tier of ["rough", "film"] as const) {
       };
       let lastFrame: Frame | undefined;
       const joined: number[] = [];
+      const night: Frame[] = [];
+      const sip = "donnie.action.sip.2";
+      const sipSteps = seated.steps[sip]!;
+      const sipRow = glassRowOf("Donnie", { name: sip, as: "PLAYS", step: 0 }, sipSteps)!;
+      expect(sipSteps * k).toBe(LONG);
+      let nightGrab: Pose | undefined;
+      let lifted = 0;
       for (const w of frames) {
         const at = read(w, w.tick);
         if (lastFrame) check(lastFrame, at, `seed 2 tick ${w.tick}`);
         if (w.tick === 12351) expect(at.now).toMatchObject({ name: SWAP, step: 13 });
-        if (w.tick >= 12352) {
-          expect(at.now).toMatchObject({ name: "donnie.action.sip.2", step: Math.floor((w.tick - 12352) / k) });
-          if (w.tick < 12372 && w.tick % k === 0) joined.push(at.R.distanceTo(lastFrame!.R) * 1000);
+        // The swap goes on through the pick's tick to its last step: a step of the file each step of his, 14 on.
+        if (w.tick >= PICK && w.tick < BEGUN) {
+          expect(at.now).toMatchObject({ name: SWAP, as: "PLAYS", step: 14 + Math.floor((w.tick - PICK) / k) });
+          expect(holdsGlassAt("Donnie", at.now, sipSteps)).toBe(false);
         }
+        if (w.tick === BEGUN - 1) expect(at.now.step).toBe(seated.steps[SWAP]! - 1);
+        // The kept sip, from its first tick to its last: its own steps on the night's ticks.
+        if (w.tick >= BEGUN && w.tick < BEGUN + LONG) {
+          const j = Math.floor((w.tick - BEGUN) / k);
+          expect(at.now).toMatchObject({ name: sip, step: j });
+          if (w.tick < BEGUN + 5 * k && w.tick % k === 0) joined.push(at.R.distanceTo(lastFrame!.R) * 1000);
+          // The glass in the night itself: not in his hand to the grab's step, there on it, risen after it.
+          if (j <= sipRow.grab + 2) {
+            expect(holdsGlassAt("Donnie", at.now, sipSteps)).toBe(j > sipRow.grab);
+            if (j >= sipRow.grab) {
+              expect(at.now.from).toBeUndefined();
+              nightGrab ??= at.hold;
+              const g = salSipGlassPose(at.hold, nightGrab, glass, TABLE.feltY);
+              if (j === sipRow.grab) expect(g.p).toEqual(glass.p);
+              else { expect(g.p[1]).toBeGreaterThan(glass.p[1]); lifted += 1; }
+            }
+          }
+        }
+        night.push(at);
         lastFrame = at;
       }
       expect(joined).toHaveLength(5);
+      expect(lifted).toBe(2 * k);
+      // A seek: the same ticks read last to first are the frames read first to last.
+      for (let i = frames.length - 1; i >= 0; i--) expect(read(frames[i]!, frames[i]!.tick)).toEqual(night[i]);
       for (let file = 12; file <= 16; file++) for (let variant = 0; variant < 3; variant++) {
         const since = rest.since + (file + SWAP_HALVES.length + 1) * k;
         const name = `donnie.action.sip.${variant + 1}`;
