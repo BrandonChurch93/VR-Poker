@@ -31,7 +31,8 @@ import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { HAND } from "../src/scenes/table/queries";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
-import { halfOf, radiusOf } from "../src/scenes/table/things";
+import { yawOf } from "../src/scenes/table/kinds";
+import { footprintHolds, halfOf, radiusOf, stacksMeet } from "../src/scenes/table/things";
 import { readTheList } from "../src/sound/testing/listread";
 
 vi.setConfig({ testTimeout: 600_000 });
@@ -1152,7 +1153,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
           k.lies = x.p[1]; k.rest = at3(x.p);
           // (what lay, on the up, with its circle over the circle of the place it came to lie at: low to high, how far
           // across the felt, and where it is now)
-          k.beside = k.snap.filter((o) => flat(o.p, k.rest!) < o.r + radiusOf(x)).sort((a, b) => a.p[1] - b.p[1]).map((o) => { const n = thingOf(w, o.id); const level = Math.abs(o.p[1] - k.rest![1]) < o.half + halfOf(x) - 0.0005; return `${o.kind === "roll" ? "the roll " + o.id : short(o.id)} ${(o.p[1] * 1000).toFixed(1)} (${(flat(o.p, k.rest!) * 1000).toFixed(1)} mm off${level ? ", LEVEL WITH IT" : ""}${n && far(at3(n.p), o.p) > 0.0005 ? ", now at " + mm(at3(n.p)) : ""})`; }).join(", ");
+          k.beside = k.snap.filter((o) => flat(o.p, k.rest!) < o.r + radiusOf(x)).sort((a, b) => a.p[1] - b.p[1]).map((o) => { const n = thingOf(w, o.id); const level = Math.abs(o.p[1] - k.rest![1]) < o.half + halfOf(x) - 0.0005; return `${o.kind === "roll" ? "the roll " + o.id : short(o.id)} ${(o.p[1] * 1000).toFixed(1)} (${(flat(o.p, k.rest!) * 1000).toFixed(1)} mm off${level ? ", LEVEL WITH IT" : ""}${n && n.kind === "stack" ? `, turned ${(yawOf(n.q) * 180 / Math.PI).toFixed(1)}: the held one's middle ${footprintHolds({ ...n, p: [o.p[0], o.p[1], o.p[2]] } as Thing, k.rest![0], k.rest![2]) ? "IS OVER IT" : "is not over it"}, the outlines ${stacksMeet(k.rest![0], k.rest![2], yawOf(x.q), o.p[0], o.p[2], yawOf(n.q)) ? "MEET" : "are apart"}` : ""}${n && far(at3(n.p), o.p) > 0.0005 ? ", now at " + mm(at3(n.p)) : ""})`; }).join(", ");
           st.log.push(`lies at rest ${mm(at3(x.p))} +${T - P}`);
           st.at = T + 6;
           st.phase = st.takes.length < 3 ? 0 : 9;
