@@ -2244,7 +2244,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return least;
   };
   type EjectBox = { p: Vec3; q: Quat; joints: number[] };
-  type EjectWay = { start: HandPose; up: HandPose; ready: HandPose; over: HandPose; on: HandPose; straight: boolean };
+  type EjectWay = { start: HandPose; up: HandPose; ready: HandPose; over: HandPose; on: HandPose; straight: boolean; clear: boolean };
   /** The boombox's body under its keys and its handle over them, in its own space (BOOM_CLEAR). */
   const boomSolids = (half: Vec3): [Vec3, Vec3][] => [
     [scale(half, -1), [half[0], BOOM_KEYS.topY, half[2]]],
@@ -2316,7 +2316,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const up: HandPose = { ...start, p: [start.p[0], Math.max(start.p[1], best.ready.p[1]), start.p[2]] };
     const straight = ejectWayClear(by, box, half, start, best.ready, EJECT.wayLiftM);
     if (!straight && !(ejectWayClear(by, box, half, start, up, 0) && ejectWayClear(by, box, half, up, best.ready, 0))) return null;
-    return { start, up, ready: best.ready, over: best.over, on: best.on, straight };
+    return { start, up, ready: best.ready, over: best.over, on: best.on, straight, clear: best.clear };
   };
   /**
    * SHIFT AND T WITH THE BOOMBOX IN THE HAND: EJECT. The other hand's index fingertip comes down on the boombox's
@@ -2354,10 +2354,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // 1.205 m up, the straight way down to its place not clear)
     const was: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
     const facing = TURNS[s[side].turn] === "you";
-    let way = ejectWay(by, box, half, s[side].p, facing, was);
+    // (TURNED TO THE MEN, the lead's B9887 and B9898: brought to him too, and taken back to where it was turned.
+    // MEASURED before this, night.later, seed 1987, three served boomboxes turned to the men: every way of the
+    // finger over the key and on it has a joint in the boombox, in four of the five hand and boombox pairs, and
+    // Shift and T did nothing. TURNED UP, upside down, it is NOT brought, AN OPEN MISS: MEASURED with it brought,
+    // one pair of the five pressed with no skin in it, three had no way out past the boombox's end, and in one
+    // the boombox came round through the pressing hand, 3,449 points of its skin inside on 20 ticks, 58.1 mm.
+    // And upside down no way is reckoned, nothing moves: MEASURED with the ways as for one carried as it lay, no
+    // key in any of the five; in two the hand went out 313 and 149 mm, its fingertip stood 37.5 mm off the key
+    // and it came back with nothing pressed, in one of them 44 points of its skin in the boombox on 19 ticks.)
+    let way = TURNS[s[side].turn] === "up" ? null : ejectWay(by, box, half, s[side].p, facing, was);
+    // (and turned to the men a way that is not clear of the carrying hand is no way, it is brought: MEASURED with
+    // that way taken, the first boombox in the left hand, the two hands' joints came to 2.3 mm of each other.)
+    if (way && !way.clear && TURNS[s[side].turn] === "men") way = null;
     let bring: { to: HandPose; from: HandPose; ticks: number } | null = null;
     let rise: HandPose | null = null;
-    if (!way && TURNS[s[side].turn] === "down") {
+    if (!way && (TURNS[s[side].turn] === "down" || TURNS[s[side].turn] === "men")) {
       const to = boomToHim(world, side, shape, gripFor(side, shape));
       const hand = world.hands[side];
       const inHand = world.hands.more?.[side]?.thing;
