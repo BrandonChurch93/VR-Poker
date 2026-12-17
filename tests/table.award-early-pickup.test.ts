@@ -1032,6 +1032,157 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
   // no reach and no hand in it). Read on PASS ONE, every tick. F: the award. G: the men's own pushes. H: what must stay.
   const earlyRows = (list: One[]): string[] => list.filter((m) => (m.early ?? 0) > 0)
     .map((m) => `${m.kind} ${m.man} ${short(m.id)} sent ${m.sent}: offered ${m.early} ticks while not drawn there (+${m.earlyFirst! - m.sent}..+${m.earlyLast! - m.sent}; hand's let go +${(m.letGo ?? NaN) - m.sent})`);
+  // B10234 (the lead, 7:07 AM MT, Dec 17, 2026: "Verify normal unobstructed lift AND turn, then the arrival case, both
+  // stacks and the hand. If the turn sweeps an otherwise clear second pile on the normal route, limit the orientation
+  // during the initial rise"; 6:59 AM: "a release just over a second/third stack"). MEASURED, J, the early take, seed 7:
+  // as the carry begins the hand turns and the stack in it goes 55 mm across the felt in six ticks with the wrist
+  // where it was (16.7 mm on the first), toward his other pile, 85 mm beside the one it was taken from.
+  // Here the ordinary way, after the award is drawn arrived: three stacks are taken one after another from the top of
+  // that pile and let go with the pointer at rest. The first is held 30 ticks with the pointer at rest on the pile
+  // (the lift alone) and carried to the left clear place over 0.5 s; for the second the pointer is set on the clear
+  // place by one event 2 ticks after the take, as in J (the lift, then the far place's turn at once); for the third
+  // the pointer is not moved at all, and it is let go over the pile it was taken from.
+  // W, MEASURED on 537d82659a: with the first carried away and the second and the third let go where they were taken,
+  // on the let-go's way down the second was inside You.13 on 12 ticks (+424..+435) and Sal.13 on 8, 5.8 mm deep, and
+  // the third inside You.13 on 10 (+597..+606), 4.0 mm deep; each drawn where the world has it.
+  // THE TRACE, MEASURED there: the second came to lie at (-320.6, 791.0, 249.4), its circle over those of ten stacks
+  // of the pile it was taken from, 34.2 to 37.2 mm off their axes; Sal.13 lay at 791.0, level with it, and You.13
+  // at 797.0. The table, asked on the stack's last tick in the hand where it rests let go there (tablePort.restOf),
+  // answered 791.0 from where it was (793.0), from the felt's height and from 12 mm higher alike. The hand laid it
+  // at that answer; on the let-go the world had Donnie.13 inside Sal.13 and then stood Sal.13 at 803.0. On the Q5
+  // route (src/hands/sources/mouse.ts as 5e0e4eadbe) W has 33 rows and V 29. W IS RED on 537d82659a. So the pile taken from gets lower, what lies at
+  // the table's free place for that let-go gets higher, and the second and third are let go over what was laid before.
+  for (const [name, ways, title] of [
+    ["V", ["slow", "once", "stay"], "V. THREE STACKS OF THE AWARD TAKEN ONE AFTER ANOTHER FROM HIS PILE, TWO LAID AT THE LEFT CLEAR PLACE AND THE THIRD LET GO WHERE IT WAS TAKEN (B10234): on the lift and the turn, on the way and on each let-go the stack in his hand is in no lying stack; each is laid, not thrown"],
+    ["W", ["slow", "stay", "stay"], "W. THE SECOND AND THE THIRD STACK LET GO WHERE THEY WERE TAKEN, THE POINTER NOT MOVED (B10234): on the way down the stack in his hand is in no lying stack; each is laid, not thrown"],
+  ] as const) it(title, async () => {
+    const one = await first();
+    const P = one.pushed;
+    const award = awardOf(one);
+    const { row } = targetOf(one, award);
+    const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
+    const B = clearOf(one, row.lies[1], false);
+    type Take = { id: string; side: string; at: number; from: V3; lift: number; swing: number; swingMost: number; swingAt: number; near: number; nearAt: number; nearText: string; inHand: number; inHandAt: number; up: number; high: number; lies: number; rest: V3 | null; snap: { id: string; kind: string; p: V3; r: number; half: number }[]; beside: string; asked: string };
+    const st = { phase: 0, at: all + 3, id: "", side: "left" as "left" | "right", log: [] as string[], rows: [] as string[], was: null as { w: V3; x: V3 } | null, takes: [] as Take[] };
+    const ptr = pointer();
+    const tr = releaseTrace();
+    const lies = (w: World, id: string): Thing | null => { const x = thingOf(w, id); return x && x.where === "table" && x.heldBy === null && (x.data as Record<string, unknown>).path !== true && x.asleep === true ? x : null; };
+    /** The stack in his hand on this tick against every lying stack and roll: the least gap (mm; under 0 it is inside one). */
+    const measure = (T: number, w: World): void => {
+      const x = thingOf(w, st.id);
+      const k = st.takes[st.takes.length - 1];
+      if (!x || !k || x.heldBy === null) return;
+      const h = w.hands[st.side];
+      const now = { w: at3(h.wrist.p), x: at3(x.p) };
+      const was = st.was ?? now;
+      const across = Math.hypot(now.x[0] - was.x[0] - (now.w[0] - was.w[0]), now.x[2] - was.x[2] - (now.w[2] - was.w[2]));
+      const inHand = Math.hypot(now.x[0] - was.x[0] - (now.w[0] - was.w[0]), now.x[1] - was.x[1] - (now.w[1] - was.w[1]), now.x[2] - was.x[2] - (now.w[2] - was.w[2]));
+      st.was = now;
+      let gap = Infinity, text = "none";
+      const grip = add(now.w, rot(h.wrist.q, HAND.gripOffset as never));
+      let hand = Infinity, handText = "none";
+      for (const o of w.things.list as Thing[]) {
+        if (!o || o.id === x.id || (o.kind !== "stack" && o.kind !== "roll") || o.where !== "table" || o.heldBy !== null || (o.data as Record<string, unknown>).path === true) continue;
+        const f = Math.hypot(x.p[0] - o.p[0], x.p[2] - o.p[2]) - radiusOf(x) - radiusOf(o);
+        const u = Math.abs(x.p[1] - o.p[1]) - halfOf(x) - halfOf(o);
+        const g = Math.max(f, u);
+        if (g < gap) { gap = g; text = `${o.kind === "roll" ? "the roll " + o.id : short(o.id)} (${f < 0 ? "its circle over it" : (f * 1000).toFixed(1) + " mm beside it"}, ${u < 0 ? "level with it" : (u * 1000).toFixed(1) + " mm " + (x.p[1] > o.p[1] ? "over" : "under") + " it"})`; }
+        // (the hand: its grip point as a point against the same lying thing)
+        const hf = Math.hypot(grip[0] - o.p[0], grip[2] - o.p[2]) - radiusOf(o);
+        const hu = Math.abs(grip[1] - o.p[1]) - halfOf(o);
+        const hg = Math.max(hf, hu);
+        if (hg < hand) { hand = hg; handText = `${o.kind === "roll" ? "the roll " + o.id : short(o.id)} ${(hg * 1000).toFixed(1)} mm`; }
+      }
+      if (st.phase === 3 && T <= k.at + 40) {
+        k.lift = Math.max(k.lift, now.x[1] - k.from[1]);
+        k.swing += across;
+        if (across > k.swingMost) { k.swingMost = across; k.swingAt = T; }
+        if (T >= k.at + 19) st.rows.push(`take ${st.takes.length} +${T - P}: wrist ${mm(now.w)}; stack ${mm(now.x)}, ${(across * 1000).toFixed(1)} mm across the felt in the hand on this tick; nearest lying money to the stack ${text} ${(gap * 1000).toFixed(1)} mm; to the hand's grip point ${handText}`);
+      }
+      if (gap < k.near) { k.near = gap; k.nearAt = T; k.nearText = text; }
+      if (inHand > k.inHand) { k.inHand = inHand; k.inHandAt = T; }
+      if (st.phase === 4 && x.p[1] > k.high) k.high = x.p[1];
+      // (the table asked, on each tick after the up while his hand has it, where the stack let go right there comes to
+      // rest: from where it is, from the felt's own height under it, and from 12 mm higher. The last tick's is kept.)
+      if (st.phase === 4 && tablePort.restOf) {
+        const ask = (y: number): string => { const a = tablePort.restOf!(w, x.id, [x.p[0], y, x.p[2]], [0, 0, 0]); return a ? mm(at3(a as never)) : "none"; };
+        k.asked = `+${T - P}, the stack at ${mm(now.x)}: let go there it rests at ${ask(x.p[1])}; from the felt's height under it ${ask(config.seat.tableHeightM + halfOf(x) + 0.002)}; from 12 mm higher ${ask(x.p[1] + 0.012)}`;
+      }
+    };
+    const rec = await once(name, () => play(null, { on: 640, pile: row.lies, drive: (T, w, mouse) => {
+      tr.step(T, w, mouse);
+      ptr.step(mouse, T);
+      const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
+      const id = w.hands.left.holds ?? w.hands.right.holds ?? "";
+      if (st.phase === 0) {
+        if (T === st.at) {
+          const top = topOf(w, row.lies);
+          if (!top) throw Error("no stack of his on the pile");
+          ptr.go(mouse, T, at3(top.p), 0.2);
+          st.log.push(`the pointer goes to ${short(top.id)} ${mm(at3(top.p))} +${T - P}`);
+          st.phase = 1;
+        }
+      } else if (st.phase === 1) {
+        if (ptr.done(T) && T >= st.at + Math.round(0.2 * hz) + 8) { mouse.push(T, { type: "down" }); st.phase = 2; }
+      } else if (st.phase === 2) {
+        if (holds && id.startsWith("stack.")) {
+          const x = thingOf(w, id)!;
+          st.id = id; st.side = holds; st.at = T; st.phase = 3; st.was = null;
+          st.takes.push({ id, side: holds, at: T, from: at3(x.p), lift: 0, swing: 0, swingMost: 0, swingAt: T, near: Infinity, nearAt: T, nearText: "none", inHand: 0, inHandAt: T, up: -1, high: -Infinity, lies: NaN, rest: null, snap: [], beside: "", asked: "" });
+          st.log.push(`${holds} holds ${short(id)} ${mm(at3(x.p))} +${T - P}`);
+          tr.watch(P, id, holds, ways[st.takes.length - 1] === "stay" ? at3(x.p) : B);
+        }
+      } else if (st.phase === 3) {
+        measure(T, w);
+        // ("slow": the pointer at rest on the pile 30 ticks, then to the clear place over 0.5 s. "once": the pointer
+        // set on the clear place by one event 2 ticks after the take, as in J, so the carry begins with the far
+        // place's turn asked at once. "stay": the pointer is not moved; it is let go over the pile it came off)
+        if (ways[st.takes.length - 1] === "slow" && T === st.at + 30) { ptr.go(mouse, T, B, 0.5); tr.say(T, `the pointer goes to ${mm(B)} over 0.5 s, then stays 30 ticks`); }
+        if (ways[st.takes.length - 1] === "once" && T === st.at + 2) { const sc = mouse.screenOf(B); if (!sc) throw Error("the place is not on his screen"); mouse.push(T, { type: "move", x: sc[0], y: sc[1] }); tr.say(T, `the pointer is set on ${mm(B)} at once (one event); no other pointer event until the up`); }
+        if (ways[st.takes.length - 1] === "stay" && T === st.at + 2) tr.say(T, "the pointer stays where it took it; no pointer event until the up");
+        if (T === st.at + 30 + Math.round(0.5 * hz) + 30) { mouse.push(T, { type: "up" }); tr.begin(T, w); st.takes[st.takes.length - 1]!.up = T; st.at = T; st.phase = 4; st.log.push(`let up +${T - P}`);
+          // (the lying money as it is on the up, to read against where the stack comes to lie)
+          st.takes[st.takes.length - 1]!.snap = (w.things.list as Thing[]).filter((o) => o && o.id !== st.id && (o.kind === "stack" || o.kind === "roll") && o.where === "table" && o.heldBy === null && (o.data as Record<string, unknown>).path !== true).map((o) => ({ id: o.id, kind: o.kind, p: at3(o.p), r: radiusOf(o), half: halfOf(o) }));
+        }
+      } else if (st.phase === 4) {
+        measure(T, w);
+        const x = lies(w, st.id);
+        if (x && !holds && T > st.at + 5) {
+          const k = st.takes[st.takes.length - 1]!;
+          k.lies = x.p[1]; k.rest = at3(x.p);
+          // (what lay, on the up, with its circle over the circle of the place it came to lie at: low to high, how far
+          // across the felt, and where it is now)
+          k.beside = k.snap.filter((o) => flat(o.p, k.rest!) < o.r + radiusOf(x)).sort((a, b) => a.p[1] - b.p[1]).map((o) => { const n = thingOf(w, o.id); const level = Math.abs(o.p[1] - k.rest![1]) < o.half + halfOf(x) - 0.0005; return `${o.kind === "roll" ? "the roll " + o.id : short(o.id)} ${(o.p[1] * 1000).toFixed(1)} (${(flat(o.p, k.rest!) * 1000).toFixed(1)} mm off${level ? ", LEVEL WITH IT" : ""}${n && far(at3(n.p), o.p) > 0.0005 ? ", now at " + mm(at3(n.p)) : ""})`; }).join(", ");
+          st.log.push(`lies at rest ${mm(at3(x.p))} +${T - P}`);
+          st.at = T + 6;
+          st.phase = st.takes.length < 3 ? 0 : 9;
+        }
+      }
+    } }));
+    const heldIn = [...rec.heldIn].map(([k, e]) => `${k} +${e.first - P}..+${e.last - P} (${e.last - e.first + 1} ticks; lying one drawn there ${e.seen}, not drawn there ${e.unseen})`);
+    console.log(`EARLYPICK ${name}: the award is drawn arrived +${all + 1 - P}; the place ${mm(B)}; ${st.log.join("; ")} (phase ${st.phase})`);
+    console.log(`EARLYPICK ${name} LIFT AND TURN, ticks 19 to 40 of each take:\n  ${st.rows.join("\n  ")}`);
+    for (const [i, k] of st.takes.entries()) console.log(`EARLYPICK ${name} TAKE ${i + 1}: ${k.side} holds ${short(k.id)} from ${mm(k.from)} +${k.at - P}; in the first 40 ticks it is lifted ${(k.lift * 1000).toFixed(1)} mm and goes ${(k.swing * 1000).toFixed(1)} mm across the felt in the hand (the most in one tick ${(k.swingMost * 1000).toFixed(1)} mm, +${k.swingAt - P}); from the take to the let-go's end the least gap to lying money ${(k.near * 1000).toFixed(1)} mm (+${k.nearAt - P}, ${k.nearText}); the most it moves in the hand in one tick ${(k.inHand * 1000).toFixed(1)} mm (+${k.inHandAt - P}); let up +${k.up - P}, after it highest ${(k.high * 1000).toFixed(1)}, at rest ${k.rest ? mm(k.rest) : "not"}; lying money on the up with its circle over that place's, low to high: ${k.beside || "none"}; THE TABLE'S REST ASKED on its last tick in the hand: ${k.asked || "not asked"}`);
+    console.log(`EARLYPICK ${name} HELD: the stack in his hand inside a lying stack of the world: ${heldIn.length}${heldIn.length ? ":\n  " + heldIn.join("\n  ") : ""}`);
+    console.log(`EARLYPICK ${name} LET-GOS: ${tr.done.map((r, i) => `${i + 1}: ${r.air} ticks in the air, at rest ${r.mmFromFree.toFixed(1)} mm from the free place`).join("; ")}`);
+    console.log(`EARLYPICK ${name} RELEASE:\n  ${tr.rows.join("\n  ")}`);
+    console.log(`EARLYPICK ${name} END (+${[...rec.holds.keys()].pop()! - P}): pairs of lying stacks inside one another: ${rec.inside.size}${rec.inside.size ? " (" + [...rec.inside].slice(0, 6).map(([k, T]) => `${k} +${T - P}`).join(", ") + ")" : ""}; ${rec.counts.join(" | ")}`);
+    expect(rec.pushed, "the same night").toBe(P);
+    expect(st.takes.length, "three stacks were taken").toBe(3);
+    expect(st.phase, "and the third lies at rest").toBe(9);
+    expect(heldIn, "HELD INSIDE A LYING STACK (from the first take to the end)").toEqual([]);
+    expect(tr.done.map((r) => r.air), "each is laid, not thrown: ticks in the air with no hand").toEqual([0, 0, 0]);
+    // (let go where it was taken the place the hand asks of the table is the pointer's on the felt, which this test
+    // does not have: MEASURED 30.8 mm from the free place asked at the stack's own place, 35.1 on the Q5 route. It
+    // is printed above and not held to the 1 mm.)
+    for (const [i, r] of tr.done.entries()) if (ways[i] !== "stay") expect(r.mmFromFree, `let-go ${i + 1} lies at the table's free place, to 1 mm`).toBeLessThanOrEqual(1);
+    // (the bars of T and U: after the up never more than 32 mm over where it comes to lie)
+    for (const [i, k] of st.takes.entries()) expect((k.high - k.lies) * 1000, `let-go ${i + 1}: AFTER THE UP IT IS NEVER MORE THAN 32 mm OVER WHERE IT COMES TO LIE (mm)`).toBeLessThan(32);
+    expect(rec.inside.size, "no lying stacks inside one another").toBe(0);
+    const end = rec.counts[rec.counts.length - 1]!;
+    expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
+  });
+
   it("F. THE PORT, THE AWARD: no stack of the award is offered to a hand while it is not drawn where the world has it", async () => {
     const rec = await first();
     const rows = earlyRows(awardOf(rec));
