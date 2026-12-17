@@ -55,6 +55,9 @@ const loadCounted = async (without?: string): Promise<Counted> => {
   const real: Record<string, Record<string, unknown>> = {
     "../core/config": await import("../src/core/config"),
     "../core/world": await import("../src/core/world"),
+    // The hands' one place where a hold ends (the lead's B9158 and B9184: the shop calls it on the step it launches a
+    // rocket out of a hand). The real file, as every other the engine takes from; what it makes is not the engine's.
+    "../hands/release": await import("../src/hands/release"),
     "../scenes/room/index": await import("../src/scenes/room/index"),
     "../scenes/table/bought": await import("../src/scenes/table/bought"),
     "../scenes/table/kinds": await import("../src/scenes/table/kinds"),
