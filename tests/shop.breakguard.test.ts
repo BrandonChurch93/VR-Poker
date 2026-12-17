@@ -92,10 +92,15 @@ describe("shop.breakguard: an order in line through the break", () => {
     const { serve } = shop.step(computeServeGate(worldAt(t, "idle", null, SINCE + BODY), config));
     expect(serve.spends).toEqual([{ stacks: 1, to: "house", what: "glass" }]);
     expect(shop.buying.queue.map((o) => [o.itemId, o.phase])).toEqual([["glass", "taking_payment"], ["beer", "queued"]]);
-    // The game takes it: paid once, the reach begun; the second order still in line, nothing asked for it.
+    // The game takes it: paid once; the second order still in line, nothing asked for it. At a table no reach is
+    // begun on the tick of the debit (B9353): the price is his hand's to take first.
     const idle = computeServeGate(worldAt(t + 1, "idle", null, SINCE + BODY), config);
     const next = shop.step({ ...idle, gameMoneySpent: [{ to: "house", stacks: 1, what: "glass" }] });
     expect(next.serve.spends).toEqual([]);
+    expect(shop.buying.queue.map((o) => [o.itemId, o.phase, o.paid === true])).toEqual([["glass", "taking_payment", true], ["beer", "queued", false]]);
+    // The tick after, nothing of a price owed on this table: the reach begun, nothing asked again.
+    const after = shop.step(computeServeGate(worldAt(t + 2, "idle", null, SINCE + BODY), config));
+    expect(after.serve.spends).toEqual([]);
     expect(shop.buying.queue.map((o) => [o.itemId, o.phase, o.paid === true])).toEqual([["glass", "reaching_under", true], ["beer", "queued", false]]);
   });
 });
@@ -111,6 +116,12 @@ describe("shop.breakguard: a night in which an ante breaks the player's roll wit
   const AFTER = 1_500;
   /** The loop's own end where no break comes, not a bar. */
   const NIGHT = 9_000;
+  /**
+   * With the price taken by his hand before the reach (B9264) the glass comes after its take, not before: the loop
+   * goes on past AFTER, by state, until the glass is down, this many ticks more at the most (the shop's own limit
+   * on a wait, 30 s of ticks). The loop's end, not a bar: the bars are the rows below, as they were.
+   */
+  const GLASS_BY_MORE = 1_800;
 
   it("no order is paid for, reached for or slid in a tick of his break that it did not begin before; the glass's price is asked once, on or after the break's end; the glass comes", () => {
     const night = startNight({ preset: "night.later", seed: 93, autoplay: true });
@@ -133,7 +144,7 @@ describe("shop.breakguard: a night in which an ante breaks the player's roll wit
     let glassDown = -1;
     let glassSeen = false;
     const before = new Set<string>();
-    while (!w.game.over && w.tick - night.startTick < (brk ? brk.since + AFTER : NIGHT)) {
+    while (!w.game.over && w.tick - night.startTick < (brk ? brk.since + AFTER + (glassDown < 0 ? GLASS_BY_MORE : 0) : NIGHT)) {
       night.engine.step(1);
       const t = w.tick - night.startTick;
       const sal = w.men.Sal;
