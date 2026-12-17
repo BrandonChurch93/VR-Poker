@@ -120,6 +120,8 @@ export interface ServeGate {
    * (`cardsNear`): the price is asked as ever, the order keeps its place, and a reach once begun is not held by this.
    */
   readonly cardsDueInTicks?: number | null;
+  /** True while his shuffle or deal in wait stands past its tick (held, with no tick the shop can name; variant O2): no reach begins. */
+  readonly cardsLate?: boolean;
   /** True when the night is over (`src/game/system.ts:119` skips spends). */
   readonly nightOver?: boolean;
   /**
@@ -215,6 +217,7 @@ export interface ServeGate {
 /** His shuffle runs, or his shuffle or deal comes before a reach begun now could end its slide (B10047). Absent fields: false. */
 export const cardsNear = (gate: ServeGate, c: ShowcaseConfig = config): boolean =>
   gate.salShuffles === true ||
+  gate.cardsLate === true ||
   (typeof gate.cardsDueInTicks === "number" && gate.cardsDueInTicks <= secondsToTicks(c.shop.reachUnderSeconds, c) + secondsToTicks(c.shop.slideAcrossSeconds, c));
 
 /** The ticks his body has to begin "serve" from the tick a reach begins (his body steps every 4th tick; 4, MEASURED: reach 4244, his "serve" 4248). */

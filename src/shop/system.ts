@@ -267,11 +267,13 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
   // player last: src/game/game.ts nextAnte), never in a keys hand (its step is "match_keys").
   // HIS HANDS ARE THE CARDS' (the lead's B10047). His shuffle from the game's word for it to his body's end of it
   // (it deals no card: `salDealing` is false through it, MEASURED), and the ticks to his shuffle or deal in wait
-  // while its tick is still to come. One that stands past its tick has no date (held by the talk, B9675): none.
+  // while its tick is still to come. One that stands past its tick has no date (held by the talk, B9675): none;
+  // it is `cardsLate`: it goes on a tick the shop cannot name, so no reach begins in front of it (variant O2).
   const shuffles = (o: { action?: string }): boolean => o.action === "shuffle";
   const salShuffles = (shuffles(sal) && world.tick < sal.actionUntil) || sal.inbox.some(shuffles) || sal.queue.some(shuffles) ||
     world.game.happenings.some((h) => h.kind === "shuffle_started");
   const cardsDueInTicks = (next?.what === "shuffle" || next?.what === "deal") && typeof dueTick === "number" && dueTick >= world.tick ? dueTick - world.tick : null;
+  const cardsLate = (next?.what === "shuffle" || next?.what === "deal") && typeof dueTick === "number" && dueTick < world.tick;
   const anteOwedDollars = next !== null && next.what === "ante" ? Math.min(c.game.anteStacks * c.game.stackValue, sanitizeSafeDollars(world.game.view?.seats?.You?.dollars, 0)) : 0;
   const atRisk = clearingBetDollars(world.game.view, c);
   return {
@@ -282,6 +284,7 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
     dealImminent: cardsDueInTicks !== null && cardsDueInTicks < CLEARING.touchTicks,
     ...(salShuffles ? { salShuffles } : {}),
     ...(cardsDueInTicks !== null ? { cardsDueInTicks } : {}),
+    ...(cardsLate ? { cardsLate } : {}),
     salTakesMoney,
     ...(sal.action === "take the money" && sal.args[0] === "purchase" && world.tick < sal.actionUntil ? { collectingPrice: true } : {}),
     tableWaitsOnSal,
