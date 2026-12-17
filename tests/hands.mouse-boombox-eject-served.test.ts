@@ -303,4 +303,28 @@ describe("Shift and T on each of three served boomboxes, first take (B9701, B970
       expect(doorShareOf(n.world)).toBe(1);
     }, 120_000);
   }
+
+  // THE CONTROL (B9724): a grip that leaves the finger no free way. FIXTURE: the second boombox taken by the left
+  // hand, the hand on its side, as Sal serves it (-6 degrees round in the hand) - the open defect above. When
+  // that grip is mended this row needs another fixture.
+  it("a grip that leaves no free way to the key (boombox 2 of 3 in the left hand): Shift and T opens nothing, nothing is heard, the other hand stays where it rests; T plays and stops", () => {
+    const { n, side } = takenOnce(1, "own");
+    expect(side).toBe("left");
+    const u0 = n.uses().length;
+    const r = eject(n, side);
+    console.log(`MEASURED the control, boombox 2 of 3 in the left hand, ${yawOf(n, side)} degrees round: comings ${r.read.comings}, keys [${[...r.read.keys].join(" ")}], tape sounds [${r.tape.join(" ")}], the other wrist moved ${(r.read.byMovedM * 1000).toFixed(2)} mm, the boombox ${(r.read.movedM * 1000).toFixed(2)} mm, door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"} (share ${doorShareOf(n.world)})`);
+    expect(r.read.comings, "no fingertip comes onto a key").toBe(0);
+    expect(r.tape, "nothing of the tape is heard").toEqual([]);
+    expect(n.uses().slice(u0), "nothing is used").toEqual([]);
+    expect(n.world.shop?.tapeDoorOpen, "the door stays shut").toBe(false);
+    expect(doorShareOf(n.world)).toBe(0);
+    expect(r.read.byMovedM, "the other hand stays where it rests").toBeLessThan(0.001);
+    expect(r.read.movedM, "the boombox stays where it is").toBeLessThan(0.001);
+    expect(n.world.hands[side].holds, "still in the hand").toBe(n.box()!.id);
+    pressT(n);
+    n.step(BOOM_DOOR.shutTicks + 30);
+    expect(n.world.shop?.boomboxPlaying, "T plays").toBe(true);
+    pressT(n);
+    expect(n.world.shop?.boomboxPlaying, "T stops").toBe(false);
+  }, 120_000);
 });
