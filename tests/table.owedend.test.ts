@@ -128,6 +128,66 @@ describe("CONSTRUCTED: no debt survives a settlement into the next ante, or an e
     expect(s.lockedBroken).toEqual([]);
   });
 
+  it("CONSTRUCTED: given back by the leave (B9326, B9410): a blocked row that goes with no take said is listed apart ONLY with one player_left that gave back exactly the prices of the rows that go, on that tick or the tick before; RED CONTROLS: no leave, no shop handed in, another amount, a leave that gave nothing back, two leaves, a fine among the rows, the event two ticks before; and after it a spend, a thing handed over, fewer dollars or a second leave is a fault each", () => {
+    const PRICE = 50;
+    const shop = (handed = 0, dollars = 80) => ({ priceOf: (what: string) => (what === "boombox" ? PRICE : what === "camera" ? 40 : NaN), handed, dollars });
+    const GONE = ["tick 101: row 1 gone from the rows while blocked, 5 stacks the tick before"];
+    const run = (o: { left?: { kind: string; givenBack?: number }[]; leftBefore?: { kind: string; givenBack?: number }[]; leftLong?: { kind: string; givenBack?: number }[]; rows?: OwedRow[]; withShop?: boolean }) => {
+      const s = newOwedEnd();
+      const sh = o.withShop === false ? undefined : shop();
+      const first = o.rows ?? [row(1, SPENT, 5)];
+      readOwedEnd(s, 98, 1, o.leftLong ?? [], first, by(HELD), [], sh);
+      readOwedEnd(s, 99, 1, [], first, by(HELD), [], sh);
+      readOwedEnd(s, 100, 1, o.leftBefore ?? [], first, by(HELD), [], sh);
+      readOwedEnd(s, 101, 1, o.left ?? [], [], by(HELD), [], sh);
+      return s;
+    };
+    const LEFT = [{ kind: "player_left", givenBack: PRICE }];
+    // The event on the row's tick, and on the tick before it: given back, no lock broken.
+    for (const s of [run({ left: LEFT }), run({ leftBefore: LEFT })]) {
+      expect(s.lockedBroken).toEqual([]);
+      expect(s.givenBack).toEqual([{ tick: 101, n: 1, what: "boombox", stacks: 5, dollars: PRICE, of: PRICE }]);
+      expect(s.afterRefund).toEqual([]);
+    }
+    // A row taken in part before the leave: the whole price is the game's to give back; exact still.
+    expect(run({ left: LEFT, rows: [row(1, SPENT, 2)] }).givenBack.map((g) => [g.stacks, g.dollars])).toEqual([[2, PRICE]]);
+    // RED CONTROLS: each is the broken lock it was.
+    expect(run({}).lockedBroken).toEqual(GONE);
+    expect(run({ left: LEFT, withShop: false }).lockedBroken).toEqual(GONE);
+    expect(run({ left: [{ kind: "player_left", givenBack: PRICE - 10 }] }).lockedBroken).toEqual(GONE);
+    expect(run({ left: [{ kind: "player_left", givenBack: PRICE + 40 }] }).lockedBroken).toEqual(GONE);
+    expect(run({ left: [{ kind: "player_left" }] }).lockedBroken).toEqual(GONE);
+    expect(run({ left: [{ kind: "night_ended", givenBack: PRICE }] }).lockedBroken).toEqual(GONE);
+    expect(run({ leftLong: LEFT }).lockedBroken).toEqual(GONE);
+    expect(run({ leftLong: LEFT, left: LEFT }).lockedBroken).toEqual(GONE);
+    expect(run({ left: [{ kind: "player_left", givenBack: PRICE }], rows: [{ ...row(1, SPENT, 5), kind: "fine" }] }).lockedBroken.length).toBe(1);
+    for (const s of [run({}), run({ leftLong: LEFT }), run({ left: [{ kind: "player_left", givenBack: PRICE - 10 }] })]) expect(s.givenBack).toEqual([]);
+    // Two rows go on the leave's tick, one blocked: the refund must be exactly both prices.
+    const two = (back: number) => {
+      const s = newOwedEnd();
+      const blockedOne = (r: OwedRow) => (r.n === 1 ? by(HELD)(r) : null);
+      const rows = [row(1, SPENT, 5), { ...row(2, SPENT + 30, 4), what: "camera" }];
+      readOwedEnd(s, 100, 1, [], rows, blockedOne, [], shop());
+      readOwedEnd(s, 101, 1, [{ kind: "player_left", givenBack: back }], [], blockedOne, [], shop());
+      return s;
+    };
+    expect([two(90).givenBack.map((g) => [g.n, g.dollars, g.of]), two(90).lockedBroken]).toEqual([[[1, PRICE, 90]], []]);
+    expect([two(50).givenBack, two(50).lockedBroken.length]).toEqual([[], 1]);
+    // AFTER THE REFUND: a debit, a service, fewer dollars, a second leave.
+    const after = (happenings: { kind: string; to?: string; what?: string; givenBack?: number }[], handed: number, dollars: number) => {
+      const s = run({ left: LEFT });
+      readOwedEnd(s, 102, 1, happenings, [], by(HELD), [], shop(handed, dollars));
+      readOwedEnd(s, 103, 1, [], [], by(HELD), [], shop(handed, dollars));
+      return s.afterRefund;
+    };
+    expect(after([], 0, 80)).toEqual([]);
+    expect(after([], 0, 120)).toEqual([]);
+    expect(after([{ kind: "money_spent", to: "house", what: "boombox" }], 0, 80)).toEqual(["tick 102: a spend to the house (boombox) after the refund of 101"]);
+    expect(after([], 1, 80)).toEqual(["tick 102: a thing handed over after the refund of 101 (0 to 1)"]);
+    expect(after([], 0, 30)).toEqual(["tick 102: the player's dollars 30, under the 80 of the refund's tick 101"]);
+    expect(after([{ kind: "player_left", givenBack: 10 }], 0, 80)).toEqual(["tick 102: player_left said again after the refund of 101"]);
+  });
+
   it("CONSTRUCTED: a night's end: a spent roll not away and change in the dealer's hand are said (RED CONTROL); nothing is asked of a run that ends with the game not over; a night with the roll away and the change lying is clean", () => {
     expect(ghostAtNightEnd(false, HELD)).toEqual([]);
     expect(ghostAtNightEnd(true, HELD)).toEqual(["roll.You.0: a spent roll, where hand, held by left", ...[15, 16, 17, 18, 19].map((i) => `stack.You.${i}: change in the dealer's hand`)]);
