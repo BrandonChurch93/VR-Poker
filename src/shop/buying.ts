@@ -70,6 +70,8 @@ export interface PendingServe {
    * for an order whose reach began on the debit's own tick, as it always did where no hand takes a price.
    */
   priceDueSince?: number;
+  /** The cap already sent an unseen order away during this price's collection. The reach still checks the room. */
+  clearedForPrice?: boolean;
   /** A roll was broken for this price: the change has yet to lie free for his hand (B9264). */
   changeDue?: boolean;
   /** The ticks its slide was held at the reach's end for a dated step of the game's (`SERVE_STEP_HOLD_MOST_TICKS`); absent when none. */
@@ -131,6 +133,8 @@ export interface ServeGate {
    * own ante, due from tick 427, never came: no card dealt, 200 dollars gone in the shop by tick 2732.
    */
   readonly salTakesMoney?: boolean;
+  /** Sal's current physical take is for a purchase (not a fine, an ante, or a break for change). */
+  readonly collectingPrice?: boolean;
   /**
    * The dollars of an ante Sal has called and the player has not yet put in (the game's step in wait is an
    * ante): the game's money already, though it still lies before him. 0 or absent: none. The take-off counts
@@ -441,7 +445,7 @@ export interface SettlePaymentOutput {
   readonly events: string[];
   /** The prices given back on this tick, the night's end (B1345, 2). Each order is given back once: it leaves the queue. */
   readonly givenBack?: GivenBack[];
-  /** The orders the cap named to go as a paid-for order's reach began (src/shop/cap.ts). */
+  /** The orders the cap named to go while collecting a price or beginning a reach (src/shop/cap.ts). */
   readonly evictedUids?: string[];
   /** True if the order was paid for on this tick and the cap then let nothing go: it is `waiting`, paid. */
   readonly waits?: boolean;
@@ -449,7 +453,7 @@ export interface SettlePaymentOutput {
   readonly short?: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId }[];
 }
 
-/** Names what the cap says goes before an order, on the tick its reach begins: the loose things of those orders leave the list. */
+/** Names what the cap says goes before an order: the loose things of those orders leave the list. */
 const makeRoomFor = (buying: BuyingState, go: readonly string[], evictedUids: string[]): void => {
   if (go.length === 0) return;
   evictedUids.push(...go);
@@ -511,14 +515,27 @@ export const settleTakingPayment = (
       if (taking.changeDue && (h?.owed || priceLeft)) taking.changeDue = false;
       const comes = h !== undefined && (priceLeft || taking.changeDue === true || (h.owed && safeTick - since < secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, c)));
       const kept = h?.busy === true || comes || gate.tableWaitsOnSal === true || gate.level1TalkActive === true || gate.salDealing === true;
-      if (!gate.nightOver && safeTick > since && !kept) beginReach();
+      if (!gate.nightOver && safeTick > since) {
+        if (!kept) beginReach();
+        else if (gate.collectingPrice && h?.busy && !taking.clearedForPrice && cap) {
+          // B9598. A glance away can end before his take does. Only with this price confirmed and
+          // his hand actually taking it can we use that opening. No exception for the head here.
+          // Name a whole set once, even when pre-press settlement and the shop run on the same tick.
+          // If the room changes before the reach, beginReach asks the table afresh as always.
+          const call = cap(taking.itemId);
+          if (!call.waits && call.go.length > 0) {
+            makeRoomFor(buying, call.go, evictedUids);
+            taking.clearedForPrice = true;
+          }
+        }
+      }
     } else if (confirmed && gate.nightOver) {
       // The price was taken on the very tick the night ended. It is checked before the night's end, so that it is
       // never forfeited: the order is paid, no reach begins, and it is given back below with the others (B1345, 2).
       taking.paid = true;
     } else if (confirmed) {
       // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
-      // What goes to make room is named now, as the reach begins, and not when the money was asked for: a spend
+      // What goes to make room is named at collection or reach, not when the money was asked for: a spend
       // `game` refuses sends nothing away. The cap was asked before the money was (stepServeQueue) and is asked
       // again here; if on this tick it lets nothing go (the head turned back as the money was taken), the order
       // is `waiting`, paid, Sal in his rest, and its reach begins when room is made.
@@ -628,8 +645,12 @@ export const stepServeQueue = (
   let earlier = false;
   for (const o of buying.queue) {
     if (o.phase === "delivered") continue;
-    if (o.phase === "queued" || o.phase === "waiting") {
-      const behind = earlier || salKept || (gate.takeOffRuns === true && typeof gate.takeOffFor === "string" && gate.takeOffFor !== o.orderId);
+    // A confirmed price is not free time for clearing the table. If the head turns back during
+    // collection, beginReach can return THIS order to waiting. Don't charge the whole take (and any
+    // break for change) to the room guard when it does. The unpaid request tick still counts.
+    const collecting = o.phase === "taking_payment" && o.paid && o.priceDueSince !== undefined;
+    if (o.phase === "queued" || o.phase === "waiting" || collecting) {
+      const behind = collecting || earlier || salKept || (gate.takeOffRuns === true && typeof gate.takeOffFor === "string" && gate.takeOffFor !== o.orderId);
       if (behind) o.behindTicks += Math.max(0, safeTick - o.clockTick);
       o.clockTick = Math.max(o.clockTick, safeTick);
     }
@@ -656,7 +677,7 @@ export const stepServeQueue = (
       const next = buying.queue[nextIdx];
       // The cap (B813; B851, 1), asked before the money and before the reach: while no order may go to make
       // room, this order waits: unpaid, no serve, Sal in his rest. No later order passes it. What goes is named
-      // on the tick the reach begins, not before: an order he cannot pay for when its wait ends is dropped as
+      // only after confirmation: an order he cannot pay for when its wait ends is dropped as
       // any such order is (`buy.short`), and sends nothing away (B870, 2).
       // The guard (B907, 2a): an order paid for and held past the limit comes with the head where it is.
       const call = cap ? cap(next.itemId, next.paid && next.phase === "waiting" && pastLimit(next)) : { go: [], waits: false };

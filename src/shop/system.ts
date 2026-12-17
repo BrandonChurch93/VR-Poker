@@ -241,6 +241,7 @@ export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = def
     level1TalkActive,
     salDealing,
     salTakesMoney,
+    ...(sal.action === "take the money" && sal.args[0] === "purchase" && world.tick < sal.actionUntil ? { collectingPrice: true } : {}),
     tableWaitsOnSal,
     anteOwedDollars,
     // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view

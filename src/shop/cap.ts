@@ -74,6 +74,7 @@ export interface CapThing {
   readonly p: readonly number[];
   readonly where: string;
   readonly heldBy?: unknown;
+  readonly asleep?: boolean;
   readonly data?: Readonly<Record<string, unknown>> | null;
 }
 
@@ -109,7 +110,8 @@ export const standingOrders = (list: readonly CapThing[] | null | undefined, hea
     const held = (t.heldBy !== null && t.heldBy !== undefined) || t.where === "hand" || t.where === "man";
     // `viewCounts` false: the head's view holds nothing back (the guard's paid order, B907 2a). A thing in a
     // hand, with a man or on its way never goes.
-    if (held || t.data.path === true || (viewCounts && capSees(head, t.p))) row.mayGo = false;
+    const moving = t.where === "air" || t.asleep === false || t.data.path === true;
+    if (held || moving || (viewCounts && capSees(head, t.p))) row.mayGo = false;
     by.set(uid, row);
   }
   return [...by.entries()].map(([uid, row]) => ({ uid, n: orderNumber(uid), ...row })).sort((a, b) => a.n - b.n || (a.uid < b.uid ? -1 : 1));

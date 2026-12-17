@@ -17,11 +17,78 @@ import { config } from "../src/core/config";
 import { stillInputs, type HandInput, type InputSource, type World } from "../src/core/world";
 import { palmPointLocal } from "../src/hands/skeleton";
 import { SHOP_ITEMS } from "../src/shop";
-import { createBuyingState, placePurchaseOrder, stepServeQueue, type BuyingState, type PlayerWallet, type ServeCap, type ServeGate, type ServeStepOutput } from "../src/shop/buying";
+import { createBuyingState, guardClockTicks, placePurchaseOrder, settleTakingPayment, stepServeQueue, type BuyingState, type PlayerWallet, type ServeCap, type ServeGate, type ServeStepOutput } from "../src/shop/buying";
+import { capCall, standingOrders } from "../src/shop/cap";
+import { TAKE_OFF } from "../src/shop/takeoff";
 
 vi.setConfig({ testTimeout: 300_000 });
 
 const priceOf = (id: string): number => SHOP_ITEMS.find((i) => i.id === id)!.price;
+
+describe("a full table while Sal takes a price (B9598)", () => {
+  const setup = () => {
+    const buying = createBuyingState();
+    const wallet = { looseStacks: 8, rolls: 0, potDollars: 0 };
+    const order = placePurchaseOrder(buying, wallet, "camera", 1).order!;
+    const head = { p: [0, 1, 2], q: [0, 1, 0, 0] };
+    const room = Array.from({ length: 8 }, (_, i) => {
+      const id = "bought." + (i + 10);
+      return { id, data: { bought: id, path: i === 4 }, p: [0, 1, 0], heldBy: i === 0 ? "left" : null,
+        where: i === 1 ? "man" : i === 2 ? "air" : "table", asleep: i !== 3 };
+    });
+    const cap: ServeCap = (_, ignoreHead) => {
+      expect(ignoreHead).not.toBe(true);
+      return capCall(standingOrders(room, head), 1, () => false);
+    };
+    const handTakes = { busy: false, owed: false, room: true, rollBroken: false, priceOwed: false };
+    const free = { handTakes, salDealing: false, level1TalkActive: false, deferSpendToGame: true };
+    const paid = { ...free, gameMoneySpent: [{ to: "house", stacks: 4, what: "camera" }] };
+    const collecting = { ...free, collectingPrice: true, handTakes: { ...handTakes, busy: true, owed: true, priceOwed: true } };
+    const step = (tick: number, gate: ServeGate) => stepServeQueue(buying, tick, gate, config, wallet, cap);
+    const settle = (tick: number, gate: ServeGate) => settleTakingPayment(buying, tick, gate, cap);
+    const lookBack = () => { head.q = [0, 0, 0, 1]; };
+    expect(step(2, free).spends).toEqual([{ to: "house", stacks: 4, what: "camera" }]);
+    return { order, buying, paid, free, collecting, room, step, settle, lookBack };
+  };
+
+  it("only a live collection can clear space; two settlements in one tick name the oldest unseen resting order once, without reaching early", () => {
+    const k = setup();
+    expect(k.step(3, k.paid).evictedUids).toEqual([]);
+    expect(k.step(4, { ...k.collecting, collectingPrice: false }).evictedUids).toEqual([]);
+    expect(k.settle(5, k.collecting).evictedUids).toEqual(["bought.15"]);
+    const same = k.step(5, k.collecting);
+    expect([same.evictedUids, same.sounds, same.spends, k.order.phase]).toEqual([[], [], [], "taking_payment"]);
+    k.room.splice(5, 1); // the table acts on the one-tick gone row
+    k.lookBack();
+    expect(k.step(6, k.collecting).evictedUids).toEqual([]);
+    expect(k.step(7, { ...k.free, salDealing: true }).sounds).toEqual([]);
+    expect(k.step(8, { ...k.free, level1TalkActive: true }).sounds).toEqual([]);
+    expect(k.step(9, k.free).sounds.map(s => s.id)).toEqual(["shop.under"]);
+    expect(k.order.phase).toBe("reaching_under");
+  });
+
+  it("a glance at the price request cannot evict anything in view; the night refunds the $40 once", () => {
+    const k = setup();
+    k.lookBack();
+    expect(k.step(3, k.paid).evictedUids).toEqual([]);
+    expect(k.step(4, k.collecting).evictedUids).toEqual([]);
+    expect(k.step(5, k.free).evictedUids).toEqual([]);
+    expect([k.order.phase, k.order.paid]).toEqual(["waiting", true]);
+    const end = { ...k.free, nightOver: true };
+    expect(k.step(6, end).givenBack?.map(g => g.dollars)).toEqual([40]);
+    expect(k.step(7, end).givenBack ?? []).toEqual([]);
+    expect(k.buying.queue).toEqual([]);
+  });
+
+  it("a refused spend or a night ending with the debit never makes room", () => {
+    const refused = setup();
+    const no = refused.step(3, { ...refused.collecting, gameSpendRefused: true });
+    expect([no.evictedUids, no.events, refused.buying.queue]).toEqual([[], ["buy.short"], []]);
+    const last = setup();
+    const end = last.step(3, { ...last.paid, nightOver: true });
+    expect([end.evictedUids, end.givenBack?.map(g => g.dollars), last.buying.queue]).toEqual([[], [40], []]);
+  });
+});
 
 describe("shop.pricebeforeroom: the queue alone (src/shop/buying.ts), the gate and the cap given by hand", () => {
   const gate = (g: Partial<ServeGate> = {}): ServeGate => ({ level1TalkActive: false, salDealing: false, deferSpendToGame: true, anteOwedDollars: 10, ...g });
@@ -75,6 +142,25 @@ describe("shop.pricebeforeroom: the queue alone (src/shop/buying.ts), the gate a
     expect(delivered, "one thing handed over").toBe(1);
     expect(k.spends, "the price asked once").toEqual([{ stacks: 4, to: "house", what: "camera" }]);
     expect(k.gone, "nothing sent away").toEqual([]);
+  });
+
+  it("keeps the first room wait, but not the time Sal is collecting the price, on the 1,800-tick guard", () => {
+    const k = begin();
+    const order = k.buying.queue[0]!;
+    const handTakes = { busy: false, owed: false, room: true, rollBroken: false, priceOwed: false };
+    k.step(611, { priceBeforeRoomFor: k.orderId, handTakes });
+    expect(guardClockTicks(order, 611)).toBe(601);
+    k.step(612, { ...cameraSpent, handTakes });
+    for (let tick = 613; tick <= 2611; tick++) {
+      k.step(tick, { handTakes: { ...handTakes, priceOwed: true } });
+      expect(guardClockTicks(order, tick)).toBe(601);
+    }
+    expect(order.phase).toBe("taking_payment");
+    k.step(2612, { handTakes });
+    expect([order.phase, order.phaseSinceTick, order.paid]).toEqual(["waiting", 11, true]);
+    expect(guardClockTicks(order, 2612)).toBe(602);
+    expect(k.gone).toEqual([]);
+    expect(k.spends).toHaveLength(1);
   });
 
   it("the game refuses the spend (the ante took the dollars first): the order leaves with buy.short, not paid, nothing gone, nothing given back, and nothing is served after", () => {
@@ -173,9 +259,17 @@ describe("shop.pricebeforeroom: a live night, the table's own mayTakeOff (the ni
     let anteWas = 0;
     let namedWas = 0;
     let handed = -1;
+    let physicalPrice = 0, lastTouch = -1, reach = -1;
     while (w.tick < 16_000 && !w.game.over && handed < 0) {
       if (presses[w.tick]) waiting.push(presses[w.tick]!);
       night.engine.step(1);
+      for (const take of w.things.owedTakes ?? []) {
+        if (take.kind !== "purchase" || take.what !== "boombox" || take.tick <= lastTouch) continue;
+        expect(take.hand).toBe("Sal");
+        lastTouch = take.tick;
+        physicalPrice += take.things.length * config.game.stackValue;
+      }
+      if (w.shop.serve?.item === "boombox" && w.shop.serve.phase === "reaching_under" && reach < 0) reach = w.tick;
       for (const h of w.game.happenings as readonly { kind: string; to?: string; what?: string; dollars?: number }[]) {
         if (h.kind === "money_spent" && h.to === "house") {
           seen.push(`money_spent ${h.what}`);
@@ -197,7 +291,17 @@ describe("shop.pricebeforeroom: a live night, the table's own mayTakeOff (the ni
     expect(last.anteOwed, "the ante the game has called, not put in").toBe(config.game.anteStacks * config.game.stackValue);
     expect(last.dollarsBefore, "his dollars before the price").toBe(priceOf("boombox"));
     expect(last.standing, "all eight stand on the tick the price is taken: nothing went for an order not paid for").toBe(8);
-    expect(namedForIt.length, "a thing is named for it, on or after the tick of its price").toBeGreaterThanOrEqual(1);
+    expect(physicalPrice).toBe(priceOf("boombox"));
+    expect(lastTouch).toBeGreaterThan(last.tick);
+    expect(namedForIt, "one thing makes room for the paid order").toHaveLength(1);
+    const named = namedForIt[0]!;
+    expect(named.tick, "he takes the money before taking a thing off").toBeGreaterThan(lastTouch);
+    expect(named.thing, "the player keeps the dart").not.toBe(has);
+    expect(w.hands.left.holds).toBe(has);
+    const removed = shop.takeOffLog.find(l => l.did === "done" && l.thing === named.thing && l.orderId === named.orderId);
+    expect(removed?.tick, "a real take-off, not a visible disappearance").toBe(named.tick + TAKE_OFF.restTicks);
+    expect(reach).toBeGreaterThanOrEqual(removed!.tick);
+    expect(handed).toBeGreaterThan(reach);
     expect(shop.takeOffLog.filter((l) => l.did === "named").length - namedForIt.length, "things named before its price were named for the orders before it").toBe(last.named);
     expect(handed, "the boombox is handed over").toBeGreaterThan(last.tick);
     expect(w.shop.bought.map((b) => b.item)).toEqual(order);
