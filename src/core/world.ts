@@ -246,6 +246,7 @@ export interface ThingsSlice {
       rolls: string[];
       change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again" | "pending" | "written"; stacks: string[]; rollInHand: string | null }[];
       rows: { n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; what: string; things: string[]; short: number }[];
+      ways: string[];
     } | null;
   };
   /** The held peanut and fingertip for each return. The fingertip stays at the

@@ -53,8 +53,9 @@
 // WHAT IT DOES NOT DO. It opens no hand and asks the dealer for no gesture; it makes and removes no stack; it
 // charges nothing. Before the lamp is down it does nothing at all: a break his action is written on is his hand's
 // move for as long as the room is lit.
-import type { OwedRow, Thing, World } from "../../core/world";
+import type { OwedRow, Quat, Thing, World } from "../../core/world";
 import type { SeatName } from "../../game/events";
+import { pathAt, pathEnd } from "./cards";
 import { unstampMove } from "./handsteps";
 import { qLying } from "./kinds";
 import { moneyOf, nextPilePlace } from "./money";
@@ -72,6 +73,8 @@ export interface TerminalSettled {
   rolls: string[];
   change: { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again" | "pending" | "written"; stacks: string[]; rollInHand: string | null }[];
   rows: { n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; what: string; things: string[]; short: number }[];
+  /** The stacks that were on a way of the table's or in a man's hand, laid where that way was to end (B9420). */
+  ways: string[];
 }
 
 const fin = (v: unknown, or: number): number => (typeof v === "number" && Number.isFinite(v) ? v : or);
@@ -86,6 +89,46 @@ export const lampDown = (world: Readonly<World>): boolean => {
  * Every spent roll no hand of the player's has is put away, lying, falling or on a way (its stamp and its way are
  * taken off: the page may stop on this tick, and a way's end would never come); its id is added to `said`.
  */
+/**
+ * MONEY ON A WAY, OR IN A MAN'S HAND, THAT NO BREAK ABOVE LISTED (the lead's B9420, B9430): every stack on a way of
+ * the table's (cards.ts, startPath and stepPaths: let go of his hand and flying, sent alone, or waiting in a man's
+ * hand for its way to begin, a man's own break for a push among them, `mvOwn`) is laid where that way ends, by the
+ * way's own reading of its last tick (`pathAt` at `pathEnd`), the earliest to end first so that a pile is built in
+ * its order; one whose way ends away is away. Its stamp is taken off. No amount, owner or spot is touched: the
+ * game's count read them when the way began. NOT HERE: a way of letgo.ts (`goN`), a way home (`homeN`) and a thing
+ * being taken off the table (`takeSince`) are other files' ways and are left to them; nothing the player's hand has.
+ * MEASURED, seed 1987, live, a leave with the spent roll in the watch hand, the hand opened 345 ticks after the
+ * leave was taken, on 53c334b2ba: Sal's "break a roll" from 6756, the roll away 6977, the game over 7037, and on the
+ * first dark tick 7072 the five stacks of change in the air on their ways (1 of his 6 stacks lying); they came to
+ * lie in the dark after it.
+ */
+const moneyOnWays = (things: World["things"], said: string[]): Laying[] => {
+  const out: Laying[] = [];
+  for (const t of things.list) {
+    if (!t?.data || t.kind !== "stack" || t.where === "away" || t.heldBy !== null || t.data.path !== true) continue;
+    if (typeof t.data.goN === "number" || typeof t.data.homeN === "number" || typeof t.data.takeSince === "number") continue;
+    const end = pathAt(things.list, t, pathEnd(t));
+    out.push({ t, at: () => ({ x: end.p[0], z: end.p[2], q: end.q }), end: fin(pathEnd(t), LAST), away: t.data.pathThen === "away" });
+    unstampMove(t);
+    said.push(t.id);
+  }
+  return out;
+};
+
+/** One stack to lay at the settlement: where and turned how (read when it is laid, as it was before B9420: a stack
+ * with no place written reads the pile as the ones before it left it), and the tick its own way was to end. */
+type Laying = { t: Thing; at: () => { x: number; z: number; q: Quat }; end: number; away: boolean };
+/** The end of a way that has none it can say (held back in a hand with no start): after every way that has. */
+const LAST = 1e15;
+/** Lays them, the earliest way's end first (one pile is built in the order its stacks were to come; ties as listed). */
+const layAll = (things: World["things"], all: Laying[]): void => {
+  for (const l of [...all].sort((a, b) => a.end - b.end)) {
+    const at = l.at();
+    layAt(things, l.t, at.x, at.z, at.q);
+    if (l.away) l.t.where = "away";
+  }
+};
+
 const putSpentRollsAway = (list: readonly Thing[], said: string[]): void => {
   for (const t of list) {
     if (!t?.data || t.kind !== "roll" || t.data.spot !== "gone" || t.heldBy !== null || t.where === "away") continue;
@@ -120,22 +163,29 @@ export const stepTerminal = (world: World, tick: number): void => {
   // Down already, or down by the end of this tick: off, and one more step of the size it last fell reaches 0.
   const dark = lampDown(world) || (!!lamp && lamp.on !== true && fell > 0 && level - fell < 1e-9);
   if (!dark && tick - term.ended < TERMINAL_DARK_MOST_TICKS) return;
-  const settled: TerminalSettled = { tick, lit: !dark, rolls: [], change: [], rows: [] };
+  const settled: TerminalSettled = { tick, lit: !dark, rolls: [], change: [], rows: [], ways: [] };
   // 1. THE CHANGE STILL IN THE DEALER'S HAND: closed by the table, then laid where its own way was to end.
+  const laying: Laying[] = [];
   for (const entry of heldChangeOf(world, { written: true })) {
     const stacks = entry.stacks.map((id) => things.list.find((t) => t.id === id)).filter((t): t is Thing => !!t);
     const roll = things.list.find((t) => t.id === entry.roll);
+    const ends = stacks.map((t) => fin(pathEnd(t), LAST));
     closeHeldChange(world, entry.brokeAt, { written: true });
     stacks.forEach((t, k) => {
-      const place = nextPilePlace(things, entry.owner, k);
-      const x = fin(t.data.toX, place.at[0]);
-      const z = fin(t.data.toZ, place.at[1]);
-      layAt(things, t, x, z, qLying(fin(t.data.toYaw, place.yaw)));
+      const at = () => {
+        const place = nextPilePlace(things, entry.owner, k);
+        return { x: fin(t.data.toX, place.at[0]), z: fin(t.data.toZ, place.at[1]), q: qLying(fin(t.data.toYaw, place.yaw)) };
+      };
+      laying.push({ t, at, end: ends[k], away: false });
     });
     settled.change.push({ roll: entry.roll, owner: entry.owner, brokeAt: entry.brokeAt, state: entry.state, stacks: stacks.map((t) => t.id), rollInHand: roll?.heldBy ?? null });
   }
   // THE SPENT ROLLS NO HAND HAS: away (after the breaks are closed: none of them is on a way of the table's then).
   putSpentRollsAway(things.list, settled.rolls);
+  // THE MONEY STILL ON A WAY, and the change closed above: laid, each where its way ends, in the order the ways
+  // were to end (before the rows: a row is paid from what lies).
+  laying.push(...moneyOnWays(things, settled.ways));
+  layAll(things, laying);
   // 2. THE ROWS STILL OWED: the payer's lying stacks, the highest first, are whose the game says they are.
   const rows = things.owed ?? [];
   for (const row of rows) {
