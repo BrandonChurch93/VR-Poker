@@ -19,22 +19,18 @@ export const START_FILL = { glass: 0.5, whiskey_bottle: 0.4 } as const;
 const BY_RULE = new Set(["cards.You", "deck", "discards", "pot", ...SEAT_NAMES.map((s) => `money.${s}`)]);
 
 /** The numbers a night's money is set by (config key game): the night's own on a real night, the module's otherwise. */
-export type StartNumbers = Pick<typeof game, "stackValue" | "rollValue" | "startStacks" | "startRolls" | "menStartMoney">;
+export type StartNumbers = Pick<typeof game, "startStacks" | "startRolls">;
 
 /**
- * What a seat has in front of it at the start, worth what the game gives that seat (game/numbers.ts: the player
- * startRolls and startStacks, a man menStartMoney). The player: his rolls and loose stacks as the config names
- * them. A man: the same split when it is worth his money (the shipped numbers: 15 stacks and 1 roll for every
- * seat, as before); when the player's money is not a man's, the one roll T's key has a place for, if he has more
- * than a roll's worth, and the rest loose (20 stacks' worth: 15 and 1 again).
+ * What a seat has in front of it at the start. The player: the rolls and loose stacks the night's numbers name,
+ * worth what the game gives him (game/numbers.ts). A man: the SHIPPED split, the module's startStacks and
+ * startRolls (15 stacks and 1 roll), whatever the night's numbers say: the config names no split for a man, and
+ * no rule for one is made here (the lead's B9750: "If men's split isn't configured, preserve the shipped split
+ * until we inspect the rule"). It is worth the shipped menStartMoney; a night that changes menStartMoney is not
+ * followed on the felt.
  */
-export const startMoneyOf = (seat: SeatName, n: StartNumbers = game): { stacks: number; rolls: number } => {
-  const perRoll = n.rollValue / n.stackValue;
-  const all = n.menStartMoney / n.stackValue;
-  if (seat === "You" || n.startStacks + n.startRolls * perRoll === all) return { stacks: n.startStacks, rolls: n.startRolls };
-  const rolls = all > perRoll ? 1 : 0;
-  return { stacks: all - rolls * perRoll, rolls };
-};
+export const startMoneyOf = (seat: SeatName, n: StartNumbers = game): { stacks: number; rolls: number } =>
+  seat === "You" ? { stacks: n.startStacks, rolls: n.startRolls } : { stacks: game.startStacks, rolls: game.startRolls };
 
 /**
  * The start of a night: every thing of T's key at its place, the 52 cards in the deck, the money in front of each
