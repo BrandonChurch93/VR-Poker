@@ -31,9 +31,11 @@
 // 8 orders, has NO take-off (its firecrackers wait for room from tick 6,064 and room comes by itself on 6,237, 173
 // ticks, before any naming is due), so the row was red on its own bar as seed 2's was. Of the ten, seeds 1, 2, 4
 // and 9 hold a take-off by hand there. The row no longer writes a seed or a tick: it plays the ten nights in their
-// order, each until a thing has been taken off by hand and an order has left the line unserved with its plate's
-// 180 ticks over, or to the night's end, and reads (a) and (b) on the first night that came to that. The bars are
-// the same: things named > 0, (a), things taken off by hand > 0, (b), and the night ran past the order's end.
+// order, each until a thing has been taken off by hand, every order a thing was taken off for has left the line,
+// and an order has left the line unserved with its plate's 180 ticks over, or to the night's end, and reads (a)
+// and (b) on the first night that came to that. The bars are the same: things named > 0, (a), things taken off by
+// hand > 0, (b), and the night ran past the order's end; and each order a thing was taken off for is asked to have
+// left the line, so (b) is read on its end. The ten nights are played whole below as before.
 //
 // THE TEN NIGHTS (the lead's B1094, 2 and 3), each night one test, played to its end the same way (seeds 1 to 10):
 //   (c) every order that leaves the line unserved raises one event on that tick (`buy.short`), unless the guard
@@ -90,7 +92,7 @@ interface Naming { tick: number; thing: string; order: string; item: string; pai
 interface FirstNaming { order: string; item: string; tick: number; rule: string[]; oldestFirst: number; fewest: number; asks: number }
 
 /** One of the ten nights, the head looking round, a stand-in for the table's part of a take-off. */
-const playNight = (seed: number, to: number, cameTo?: (tick: number, orders: ReadonlyMap<string, Row>, byHand: number) => boolean) => {
+const playNight = (seed: number, to: number, cameTo?: (tick: number, orders: ReadonlyMap<string, Row>, takenFor: readonly string[]) => boolean) => {
   const items = SHOP_ITEMS.map((i) => i.id);
   const night = startNight({ preset: "night.later", seed, autoplay: true });
   const world = night.engine.world;
@@ -177,7 +179,7 @@ const playNight = (seed: number, to: number, cameTo?: (tick: number, orders: Rea
       expect(rule[0], `tick ${tick}: the thing named for ${l.orderId} is the oldest of the rule's set as this test reads the room`).toBe(l.thing);
       expect(ruleAsks, `tick ${tick}: asks of the cap for ${things.length} things that may go`).toBeLessThan(2 * Math.max(1, things.length));
     }
-    if (cameTo) came = cameTo(tick, orders, shop.takeOffLog.filter((l) => l.did === "done").length);
+    if (cameTo) came = cameTo(tick, orders, shop.takeOffLog.filter((l) => l.did === "done").map((l) => String(l.orderId)));
   }
   return { came, tick, over: world.game.over, orders, namings, firsts, done: shop.takeOffLog.filter((l) => l.did === "done"), startTick: night.startTick, stand: stands.say(`seed ${seed}'s night to tick ${to}, the head looking round, a stand-in table (tests/shop.takeoff-night.test.ts)`) };
 };
@@ -193,9 +195,12 @@ describe("the take-off and the price on the first of the ten nights that holds a
 
   it("over that night to the end of the plate of an order that left it unserved: on every tick a thing is newly named to go, the order it is named for is paid or the player's dollars cover its price; and no thing taken off by hand was taken off for an order that then left the line unserved", () => {
     expect(said, "list read").toMatch(/THE LIST READ/);
-    // the stage, by the room: a thing taken off by hand, and an order that left unserved with its plate's ticks over
-    const bothHalves = (at: number, line: ReadonlyMap<string, Row>, byHand: number): boolean =>
-      byHand > 0 && [...line.values()].some((o) => o.left !== null && !o.served && at >= o.left + PLATE_TICKS);
+    // the stage, by the room: a thing taken off by hand; every order a thing was taken off for gone from the line
+    // (so (b) is read on its end, not on an order still waiting); and an order that left unserved, its plate's ticks over
+    const bothHalves = (at: number, line: ReadonlyMap<string, Row>, takenFor: readonly string[]): boolean =>
+      takenFor.length > 0 &&
+      takenFor.every((id) => { const o = line.get(id); return o !== undefined && o.left !== null; }) &&
+      [...line.values()].some((o) => o.left !== null && !o.served && at >= o.left + PLATE_TICKS);
     let night = playNight(TEN[0], NIGHT_BOUND, bothHalves);
     let SEED: number = TEN[0];
     const tried: string[] = [`seed ${SEED} ${night.came ? "came to it on" : "did not, ended on"} tick ${night.tick}`];
@@ -215,6 +220,7 @@ describe("the take-off and the price on the first of the ten nights that holds a
     expect(done.length, "things taken off by hand on this night up to here").toBeGreaterThan(0);
     for (const l of done) {
       const o = orders.get(String(l.orderId));
+      expect(o?.left ?? null, `${l.thing} was taken off for ${l.orderId} (${o?.item}): that order has left the line by tick ${tick}, so its end is read`).not.toBeNull();
       expect(o !== undefined && !(o.left !== null && !o.served), `${l.thing}, taken off by tick ${l.tick - startTick} for ${l.orderId} (${o?.item}), which left the line on tick ${o?.left} served ${o?.served}`).toBe(true);
     }
     const unserved = [...orders.values()].filter((o) => o.left !== null && !o.served);
