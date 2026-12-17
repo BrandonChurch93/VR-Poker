@@ -316,7 +316,9 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     expect(snap(a.w)).toBe(before);
   });
 
-  it.each([[1, ["man", "man", "man"]], [3, ["air", "man", "man"]], [8, ["air", "air", "man"]], [46, ["table", "air", "air"]], [50, ["table", "table", "air"]]] as const)("a collected price given back, three stacks, %i ticks into its way back on the first dark tick (B9453; a MADE shape): said once; each lies on his pile where its way ends; 520 ticks on nothing differs and nothing is said again", (into, shape) => {
+  // The checkpoints are events of the way back, found in the lit run on the tick each first holds (the lead's
+  // B9514: "event-defined checkpoints (refund waits in hand, airborne, landed)"); no count of ticks is written here.
+  it.each([["all three wait in his hand", ["man", "man", "man"]], ["the first is in the air, two wait in his hand", ["air", "man", "man"]], ["two are in the air, the last waits in his hand", ["air", "air", "man"]], ["the first has landed, two are in the air", ["table", "air", "air"]], ["two have landed, the last is in the air", ["table", "table", "air"]]] as const)("a collected price given back, three stacks, %s on the first dark tick (B9453, B9514; a MADE shape): said once; each lies on his pile where its way ends; 520 ticks on nothing differs and nothing is said again", (_what, shape) => {
     const T = 8900;
     const mk = () => {
       const { w } = made({ state: "none" });
@@ -330,11 +332,18 @@ describe("the night's end settles what still stands, once, in the dark (B9326)",
     // left to run with the lamp up: said once, where each comes to lie
     const ran = mk();
     lit(ran.w);
-    for (let tick = T; tick <= T + 300; tick++) ran.step(tick);
+    // the first tick after whose step the three, in the order said, are as the checkpoint names them
+    let into = -1;
+    for (let tick = T; tick <= T + 300; tick++) {
+      ran.step(tick);
+      const said = ran.w.things.owedBack?.things.map((id) => ran.price.find((t) => t.id === id)!.where);
+      if (into < 0 && JSON.stringify(said) === JSON.stringify(shape)) into = tick - T + 1;
+    }
+    expect(into, "the lit way back comes to this checkpoint").toBeGreaterThan(0);
     expect(ran.w.things.owedBack).toEqual({ tick: T, hand: DEALER, to: "You", things: ran.w.things.owedBack!.things, stacks: 3 });
     expect(ran.w.things.terminal!.settled).toBeNull();
     expect(ran.price.map((t) => [t.owner, t.where, t.data.path === true, t.data.spot])).toEqual(Array.from({ length: 3 }, () => ["You", "table", false, "pile"]));
-    // the same, the lamp down `into` ticks after it was said
+    // the same, the lamp down on the tick after the one the checkpoint first held
     const a = mk();
     lit(a.w);
     for (let tick = T; tick < T + into; tick++) a.step(tick);
