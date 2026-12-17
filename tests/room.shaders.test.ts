@@ -15,6 +15,7 @@ interface ShaderCheckResult {
   compiledCount: number;
   linkedCount: number;
   printSlots: number;
+  initial: { frame: number; parts: number; prints: Pictures["prints"] } | null;
   developed: Pictures["prints"];
   glErrors: string[];
   shaderErrors: string[];
@@ -123,21 +124,29 @@ const checkTier = async (tier: Tier): Promise<ShaderCheckResult> => {
     // and take as the picture tests. Rough draws the lens in parts; don't seek past those frames.
     const finalTick = T0 + DEVELOP + config.clock.tickHz;
     await load(page, [{ tick: 30, presses: ["shop.buy:camera"] }, { tick: T0, presses: [SNAP] }], finalTick + PER);
-    const frames = Array.from({ length: 6 }, (_, i) => frameOf(T0 + (i + 1) * PER));
+    // Film has no per-frame lens budget (printpicture3d.ts, limited). Its first
+    // draw finishes the picture. Check that before relying on the jump to D + 60.
+    const frames = Array.from({ length: tier === "rough" ? 6 : 1 }, (_, i) => frameOf(T0 + (i + 1) * PER));
     frames.push(frameOf(finalTick));
     const result = await page.evaluate(async (plan: number[]) => {
       /* eslint-disable @typescript-eslint/no-explicit-any */
       const w = window as any;
       const audit = w.__shaderAudit;
+      let initial: ShaderCheckResult["initial"] = null;
       for (const frame of plan) {
         await w.vrPoker.still("eyes", frame);
         audit.check("print frame " + frame);
+        if (!initial) {
+          const snap: Pictures = w.vrPokerShop.printPictures();
+          initial = { frame, parts: snap.parts?.length ?? 0, prints: structuredClone(snap.prints) };
+        }
       }
       const pictures: Pictures = w.vrPokerShop.printPictures();
       return {
         compiledCount: audit.compiled() as number,
         linkedCount: audit.linked() as number,
         printSlots: audit.printSlots() as number,
+        initial,
         developed: pictures.prints,
         glErrors: audit.check("developed") as string[],
         shaderErrors: [...audit.errors] as string[],
@@ -164,6 +173,7 @@ describe("room WebGL2 shader compile and link check (M178)", () => {
       console.log(
         `[room.shaders] tier=${r.tier} compiled=${r.compiledCount} linked=${r.linkedCount} shaderErrors=${r.shaderErrors.length} consoleShaderErrors=${r.consoleShaderErrors.length} wallRgb=[${r.wallSampleRgb.join(",")}]`,
         `${PRESET} printSlots=${r.printSlots} glErrors=${r.glErrors.length} developed=${JSON.stringify(r.developed)}`,
+        `initial=${JSON.stringify(r.initial)}`,
       );
       expect(r.compiledCount).toBeGreaterThan(0);
       expect(r.linkedCount).toBeGreaterThan(0);
@@ -171,6 +181,7 @@ describe("room WebGL2 shader compile and link check (M178)", () => {
       expect(r.consoleShaderErrors).toEqual([]);
       expect(r.glErrors).toEqual([]);
       expect(r.printSlots).toBe(config.shop.printsKept);
+      if (tier === "film") expect(r.initial).toMatchObject({ parts: 1, prints: [{ picture: true, drawn: 0 }] });
       expect(r.developed).toMatchObject([{ picture: true, share: 1, drawn: 1 }]);
       // Back wall above phone must not be black (uncompiled wall shader drops it to [0..3, 0..1, 0])
       expect(Math.max(...r.wallSampleRgb)).toBeGreaterThan(30);
