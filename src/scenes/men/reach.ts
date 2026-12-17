@@ -1014,6 +1014,7 @@ export const makeReach = (
   const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number; own: boolean; single: boolean; separated: boolean; call: string; bare: boolean; two: boolean; under: number } | null => {
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
+    const lain: boolean[] = track.pairs.map(() => false);
     let top: Vec3 | null = null;
     let any = false, separated = false;
     let own = false, single = false, call = "", bare = false, two = false, under = 0;
@@ -1038,7 +1039,8 @@ export const makeReach = (
       if (callClips.has(String(d.mvKind)) && d.mvOf === 1 && d.mvFromHand === true && typeof d.mvOwn === "number" &&
           d.mvOwn === d.mvFirst && d.mvOwnLying === 0 && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) { own = single = true; call = String(d.mvKind); }
       // His bet of one stack out of his roll, none of his lying: the call's way on the bet's own clip and steps.
-      if (bet && d.mvKind === "bet" && d.mvOf === 1 && d.mvFromHand === true && typeof d.mvOwn === "number" &&
+      // (his ante of one stack the same: his ante is drawn on his bet's clips, played.ts, `PART_OF`)
+      if (bet && (d.mvKind === "bet" || d.mvKind === "ante") && d.mvOf === 1 && d.mvFromHand === true && typeof d.mvOwn === "number" &&
           d.mvOwn === d.mvFirst && d.mvOwnLying === 0 && atRoll(d.mvOwnX, d.mvOwnY, d.mvOwnZ)) own = single = bare = true;
       // His bet of two stacks out of his roll, none of his lying: both out of his hand, on the same clip and steps.
       if (bet && d.mvKind === "bet" && d.mvOf === 2 && d.mvFromHand === true && typeof d.mvOwn === "number" &&
@@ -1050,7 +1052,15 @@ export const makeReach = (
       if (d.mvNth === 0) separated = splitRail(track, String(d.mvKind), Number(d.mvOf), top);
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
       last = Math.max(last, pairOf(Number(d.mvOf) - 1, Number(d.mvOf), track.pairs.length));
-      if (Number(d.mvFy) <= tops[pair]!) continue;
+      // A GRAB OF STACKS THAT LIE AND STACKS NOT OUT YET (the lead's B9764, B9772, B9779, Dec 16, 2026: "need actual
+      // contact before it moves"; "hand reaching actual .14 on mixed real and in-hand six"). A stack he pulls out
+      // for the push with no break of his own registered (`mvFromHand`, no `mvOwn`) lay nowhere: its place is his
+      // hold point in the air, the highest of the move. Where the grab has a stack that lies, his hand goes to
+      // that one. MEASURED before (night.first seed 9, his raise of six on 121028, one lying): his hand drawn at
+      // the five's place; the lying one rode 335.8 mm from the nearest finger tip and slid to the hand alone.
+      const inHand = d.mvFromHand === true && typeof d.mvOwn !== "number";
+      if (inHand ? lain[pair]! || Number(d.mvFy) <= tops[pair]! : lain[pair]! && Number(d.mvFy) <= tops[pair]!) continue;
+      if (!inHand) lain[pair] = true;
       tops[pair] = Number(d.mvFy);
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
@@ -2106,7 +2116,30 @@ export const makeReach = (
     return { share: shares.abs, shortM, late };
   };
 
-  const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
+  const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => stepsOf(move, null);
+  /**
+   * The lying stack a stack not out yet rides over (`onMove`: the grab's lying stack his hand goes to), read off
+   * the world's stamps as `onMove` reads them, and how many of the grab's stacks not out yet it is over that one
+   * (1: the first). Null: the move is no such stack, or its grab has no stack that lies.
+   */
+  const lainUnder = (move: Readonly<HandMove>, world: Readonly<World>, track: Track): { at: Vec3; nth: number; over: number } | null => {
+    if (!move.fromHand || move.ownBreak !== undefined || move.thingKind !== "stack" || !PUSH_KINDS.has(move.kind)) return null;
+    const pair = pairOf(move.nth, move.of, track.pairs.length);
+    let at: Vec3 | null = null, nth = 0, over = 1;
+    for (const t of world.things?.list ?? []) {
+      const d = t?.data;
+      if (!d || d.mvSeat !== seat || d.mvKind !== move.kind || d.mvFirst !== move.first || d.mvOf !== move.of ||
+          pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length) !== pair) continue;
+      if (d.mvFromHand === true && typeof d.mvOwn !== "number") {
+        if (Number(d.mvNth) < move.nth) over++;
+      } else if (!at || Number(d.mvFy) > at[1]) {
+        at = [Number(d.mvFx), Number(d.mvFy), Number(d.mvFz)];
+        nth = Number(d.mvNth);
+      }
+    }
+    return at && at.every(Number.isFinite) ? { at, nth, over } : null;
+  };
+  const stepsOf = (move: Readonly<HandMove>, lies: { at: Vec3; nth: number; over: number } | null): HandSteps | null => {
     if ((bet || seat === "Vince") && move.seat === seat && move.action === (bet ? "push a bet" : "raise") &&
         clipOf(move.action, move.variant) === ownClip && move.ownLying === (bet ? 1 : 3) &&
         move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll)) {
@@ -2136,7 +2169,9 @@ export const makeReach = (
     // (his bet of one stack with none lying: the same pieces on the bet's own clip, its steps and its let go)
     const callClip = callClips.get(move.action);
     const asCall = callClip !== undefined && clipOf(move.action, move.variant) === callClip;
-    const asBet = bet && move.action === "push a bet" && clipOf(move.action, move.variant) === ownClip;
+    // (his ante of one stack with none lying: his bet of one's pieces, clip, steps and let go)
+    const asAnte = bet && move.action === "ante";
+    const asBet = bet && (move.action === "push a bet" || asAnte) && clipOf(move.action, move.variant) === ownClip;
     // (his raise of three with one lying, on his raise's clip: the lying one his hand's from the meeting step)
     if (bet && move.seat === seat && asCall && move.action === "raise" && move.ownLying === 1 &&
         move.ownBreak === move.first && move.ownRoll && atRoll(...move.ownRoll) && Number.isInteger(move.nth)) {
@@ -2163,8 +2198,8 @@ export const makeReach = (
       if (move.kind === "roll_in" && move.thingKind === "roll" && !move.fromHand && move.nth === 0 && move.of === 1) piece = -1;
       else if (move.thingKind !== "stack" || !move.fromHand) return null;
       else if (move.kind === "change_out" && move.of === 5 && move.nth >= 1 && move.nth <= 4) piece = move.nth + 3;
-      else if (move.kind === (asCall ? move.action : "bet") && move.of === 1 && move.nth === 0) piece = 3;
-      else if (asBet && move.kind === "bet" && move.of === 2 && (move.nth === 0 || move.nth === 1)) { piece = 3 + move.nth; paid = 2; }
+      else if (move.kind === (asCall ? move.action : asAnte ? "ante" : "bet") && move.of === 1 && move.nth === 0) piece = 3;
+      else if (asBet && !asAnte && move.kind === "bet" && move.of === 2 && (move.nth === 0 || move.nth === 1)) { piece = 3 + move.nth; paid = 2; }
       else return null;
       // (rule (a): the clip's late steps for the way to his roll, as his body is drawn; Donnie's call has none)
       const lateBy = asCall ? lateOn(tracks.get(callClip!)!, [move.ownRoll[0], move.ownRoll[1], move.ownRoll[2]]).late : 0;
@@ -2198,9 +2233,13 @@ export const makeReach = (
     const pair = pairOf(move.nth, move.of, track.pairs.length);
     const [touchStep, letGoStep] = track.pairs[pair]!;
     const grab = track.grabs[pair]!;
-    const pile = Math.hypot(move.from[0] - spots[0]![0], move.from[2] - spots[0]![1]) <= Math.hypot(move.from[0] - spots[1]![0], move.from[2] - spots[1]![1]) ? 0 : 1;
-    const where = elsewhere(move.from[0], move.from[2]);
-    const top = where ? move.from[1] : move.from[1] + REACH.stackM * Math.floor((move.nth - firstOf(pair, move.of)) / 2);
+    // A stack not out yet over a lying stack of its grab (`lainUnder`): his hand is at the lying one, as that
+    // one's own steps have it, and this one is in it a stack's height over the one before, the first on the lying
+    // one, from his touch to his let go (`holdAt`).
+    const from: Readonly<Vec3> = lies ? lies.at : move.from;
+    const pile = Math.hypot(from[0] - spots[0]![0], from[2] - spots[0]![1]) <= Math.hypot(from[0] - spots[1]![0], from[2] - spots[1]![1]) ? 0 : 1;
+    const where = elsewhere(from[0], from[2]);
+    const top = where ? from[1] : from[1] + REACH.stackM * Math.floor(((lies ? lies.nth : move.nth) - firstOf(pair, move.of)) / 2);
     // Rule (a): the first touch later by the steps the way to the highest stack of the move needs, and all after it with it.
     const late = lateOn(track, topOfMove(move)).late;
     const column = topOfMove(move);
@@ -2242,6 +2281,7 @@ export const makeReach = (
         }
         padAt(step, pa);
         if (seat === "Vince" && stamp && pair === 0) pa.y = laidHeight(track, step, stamp[1], move.of);
+        if (lies) pa.y += REACH.stackM * lies.over;
         return [pa.x, pa.y, pa.z];
       },
     };
@@ -2255,9 +2295,9 @@ export const makeReach = (
   const namer: TouchNamer = (move, _tick, world) => {
     // A stack of his top up: his hand has it on the push's way in (`Brought`).
     if (isTopUp(move)) return nameBrought(move, world);
-    if (!lateOfStart || move.seat !== seat || (move.ownBreak === undefined && (move.thingKind !== "stack" || !PUSH_KINDS.has(move.kind)))) return null;
+    if (move.seat !== seat || (move.ownBreak === undefined && (move.thingKind !== "stack" || !PUSH_KINDS.has(move.kind)))) return null;
     const s = world.men?.[seat];
-    const lateTicks = s ? lateOfStart(s, move.actionSince) : null;
+    const lateTicks = s && lateOfStart ? lateOfStart(s, move.actionSince) : null;
     const kept = past.get(move.actionSince);
     const steps = lateTicks === null ? (kept?.steps ?? 0) : Math.max(0, Math.round(lateTicks / k));
     // (null: the drawn clip plays to its last step)
@@ -2269,9 +2309,14 @@ export const makeReach = (
         past.set(move.actionSince, { steps, cutAt });
       } else past.delete(move.actionSince);
     }
-    if (steps <= 0) return null;
-    const own = giver(move);
+    // A stack not out yet over a lying stack of its grab: its hold is his hand's at the lying one (`lainUnder`).
+    const name = move.fromHand && move.ownBreak === undefined ? clipOf(move.action, move.variant) : null;
+    const track = name ? tracks.get(name) : undefined;
+    const lies = track ? lainUnder(move, world, track) : null;
+    if (steps <= 0 && !lies) return null;
+    const own = stepsOf(move, lies);
     if (!own) return null;
+    if (steps <= 0) return { touch: own.touch, holdAt: own.holdAt };
     const late = steps * k;
     return { touch: own.touch + late, letGo: own.letGo + late, holdAt: (tick: number): Vec3 => own.holdAt(tick - late), cutAt };
   };
@@ -2369,8 +2414,8 @@ export const registerReach = (reach: Reach): (() => void) => {
     }) : null;
   // B9404: Donnie's call of one stack on his roll, none of his lying, the roll in its place.
   // Vince's ante of one stack on his roll, none of his lying, the roll in its place: the same.
-  // His call of one stack the same.
-  const offCall = (bet ? ["call"] as const : reach.seat === "Vince" ? ["ante", "call"] as const : []).map((kind) => registerOwnBreak(reach.seat, kind, ({ stacks, worth, lying, loose, lyingAt, rollAt }) => {
+  // His call of one stack the same. Donnie's ante of one stack the same (night.first seed 6, tick 18352).
+  const offCall = (bet ? ["ante", "call"] as const : reach.seat === "Vince" ? ["ante", "call"] as const : []).map((kind) => registerOwnBreak(reach.seat, kind, ({ stacks, worth, lying, loose, lyingAt, rollAt }) => {
     const [u, v] = places.roll.at;
     return stacks === 1 && worth === 5 && lying === 0 && loose === 0 && lyingAt.length === 0 &&
       Math.hypot(rollAt[0] - u, rollAt[1] - TABLE.feltY - kindOf("roll").size[1] / 2, rollAt[2] - v) < 1e-5;

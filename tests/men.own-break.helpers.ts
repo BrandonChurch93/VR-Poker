@@ -51,14 +51,17 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
   // His call of one stack the same (night.first seed 5, since 48176), on vince.action.call.2 (variant 1).
   const vcall = man === "Vince" && paid[0]!.kind === "call";
   const ante = vcall || man === "Vince" && paid[0]!.kind === "ante";
-  const none = ante || call || man === "Donnie" && paid[0]!.kind === "bet" && paid[0]!.of === 1;
+  // Donnie's ante of one stack out of his roll, none of his lying (night.first seed 6, since 18352): his bet of
+  // one's exchange, clip and steps (his ante is drawn on his bet's clips), the move's kind and his action "ante".
+  const dante = man === "Donnie" && paid[0]!.kind === "ante";
+  const none = ante || call || dante || man === "Donnie" && paid[0]!.kind === "bet" && paid[0]!.of === 1;
   // Donnie's raise of three stacks, one of his lying (night.first seed 9, since 24764, the break on 24762): on
   // donnie.action.raise.1 (variant 0), the bet's steps one sooner (the clip's own, [5, 12]): his roll on step 1,
   // the five on step 2, his lying stack touched on step 5, the two lowest of the five over it, the three let go
   // on step 12; the three of change on the last tick of step 7, to his piles second pile first.
   const three = man === "Donnie" && paid[0]!.kind === "raise";
   const bet = man === "Donnie", count = none ? 1 : three ? 3 : bet ? 2 : 4;
-  const move = vcall ? "call" : ante ? "ante" : call ? "call" : bet && !three ? "bet" : "raise", action = vcall ? "call" : ante ? "ante" : call ? "call" : bet && !three ? "push a bet" : "raise";
+  const move = vcall ? "call" : ante || dante ? "ante" : call ? "call" : bet && !three ? "bet" : "raise", action = vcall ? "call" : ante || dante ? "ante" : call ? "call" : bet && !three ? "push a bet" : "raise";
   const clip = vcall ? "vince.action.call.2" : ante ? "vince.action.push-a-bet.2" : call ? "donnie.action.call.3" : three ? "donnie.action.raise.1" : bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
   const variant = three ? 0 : ante ? 1 : 2, at = since + (ante ? 2 : 0) * k;
   const places = moneySpots(man), [rx, rz] = places.roll.at;
