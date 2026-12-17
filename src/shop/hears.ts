@@ -599,11 +599,11 @@ const zoneOf = (man: ManName, world: Readonly<World>, at: Vec3): ClippersZone =>
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
 /**
- * The man before the lens of a camera held within reach of no head (the lead's B5321, B5338 (c)): the rule is
+ * The man before the lens of a held camera, near a head or far from all (the lead's B5321, B5338 (c), B9510): the rule is
  * `manInLens` (src/shop/printpicture.ts), on the lens of the camera as it is held and the middle of each man's head
  * as drawn where his system writes one, else his eyes of the layout. A camera held up from the seat is 0.83 to
  * 1.075 m from the heads (the hands' read), past HEAD_REACH_M, and named no one before this.
- * WHAT IT ASKS: the three heads as drawn, read once, on the tick a snap is worked with no man within reach, and on
+ * WHAT IT ASKS: the three heads as drawn, read once, on the tick a snap is worked, and on
  * no other tick (a snap is worked at most once in config shop.cameraRechargeSeconds).
  */
 const manBeforeLens = (world: Readonly<World>, camera: Readonly<Pick<Thing, "p" | "q">>): ManName | null => {
@@ -712,7 +712,10 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         // so a closing on the lit lighter shuts nothing. The lid shuts when the hand lets go (above).
         break;
       case "camera":
-        if (worked) out.push({ item: "camera", kind: "snap", centerMan: man ?? manBeforeLens(world, heldPose(side, thing)) });
+        // THE PICTURE IS OF THE MAN IN THE LENS (the lead's B9510, addendum 001: "One event a picture, for the man
+        // nearest the middle of it, and none when no man is in it"). The lens alone is asked, however near a head
+        // the camera is held: a camera beside Donnie looking away from him was named Donnie (manAt) before this.
+        if (worked) out.push({ item: "camera", kind: "snap", centerMan: manBeforeLens(world, heldPose(side, thing)) });
         break;
       case "boombox":
         if (worked) out.push({ item: "boombox", kind: world.shop?.boomboxPlaying === true ? "stop" : "play" });
