@@ -857,3 +857,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED on IT2 be3b4e6f36: scene.sal.walkhome-seeds 11 failed of 11. STATED by sal_scene_second: the same on plain Q39, same lines. My CGP control stopped unread; early b stopped at 4 of 28 files for the lead's order, 24 requeued.
 - STATED from git: C1 342cfe05f895 = IT6 + SL1; C2 915692cfe3d6 = C1 + V2 6711baf305. TR e7111e155f rejected by the lead, control only. 26ec95166 is an ancestor of ABC and IT6.
 - A real headset: UNKNOWN. Nothing is called MET.
+
+### 11:00 AM MT Dec 17 — join-C2 read, no-list on IT6, B10564 staged (private; nothing MET)
+- MEASURED join-C2 915692cfe3d6 (C1 + V2): tsc 0; awardride 1987 exit 0; SEED=3, 5, 9 exit 1, same unregistered rolls as join-C1 (Sal 56628; Sal 42863; Sal 22929 + Donnie 24761); own-break, vinceante, ownbreakvariant, rollroutes 27 of 27.
+- MEASURED IT6 efcde7d2f1ab: headset.b10137-last-ante 1, shop.slidegrab 11: 2 files / 12 tests passed, 84 s.
+- STATED: lead's B10564 trial d1ff6cff2ba9 (32bee25b13d8 runtime 7 files, d1ff6cff2ba9 tests 7 files) staged as its own ref on join-C1; bundle sha256 54fc448d…f0d2 checked; queued after the fan job. It changes tests/table.awardride.test.ts too. Not run yet.
+- UNKNOWN: SFB2/SFA2 fan readings (running), g_19/g_20 on IT6, a headset.
