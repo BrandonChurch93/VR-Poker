@@ -4,8 +4,9 @@
 // the thing he takes.
 //
 // THE STAGE (that of tests/scene.sal.takeoff-fingers.test.ts): night.later seed 1987, the clippers bought on
-// tick 30, the bought thing named for the take-off after 600 ticks and kept named; Sal on his seat, drawn as the
-// game draws, the field written after each step of the night as the shop writes it.
+// tick 30, the bought thing named for the take-off once it lies asleep on the table (B9566; never before 600
+// ticks) and kept named; Sal on his seat, drawn as the game draws, the field written after each step of the
+// night as the shop writes it.
 //
 // THE MEASURE (that of tests/scene.sal.serve.test.ts row 8): every skinned vertex of the man with 0.25 or more
 // of its weight on the reaching side's finger bones, skinned as the tick is drawn; how deep it stands in the
@@ -37,6 +38,8 @@ const LAST_AGE = 67;
 const LAST_AGE_READ = 190;
 const BUY_ON_TICK = 30;
 const NAMED_AFTER_TICKS = 600;
+// The latest tick by which the bought thing must lie on the table (B9566): a wait past it is a miss, not a wait.
+const SETTLED_BY_TICK = 3000;
 const mm = (m: number): string => (m * 1000).toFixed(1);
 
 interface Read {
@@ -77,14 +80,32 @@ const readTakeOff = async (tier: "rough" | "film"): Promise<Read> => {
         return inputs;
       },
     } as unknown as InputSource);
-    for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
-    const thing = world.things.list.find(
-      (t) => typeof t.data?.bought === "string" && t.where === "table",
-    );
+    // B9566 (the lead, Dec 16, 2026): the take-off is named from the tick the world itself has the bought
+    // thing down, asleep on the table, and not from a count of ticks; never before the stage's 600. MEASURED
+    // on b19ad7397 that day: the order of tick 30 is not served before tick 570, the thing first leaves his
+    // hand on 771 and lies asleep on the table on 851, so that at tick 600 there was no thing to name.
+    const lying = () =>
+      world.things.list.find(
+        (t) =>
+          typeof t.data?.bought === "string" &&
+          t.where === "table" &&
+          t.asleep === true,
+      );
+    let thing = lying();
+    while (
+      (!thing || world.tick < NAMED_AFTER_TICKS) &&
+      world.tick < SETTLED_BY_TICK
+    ) {
+      night.engine.step(1);
+      thing = lying();
+    }
     expect(
       thing,
-      `${tier}: a bought thing lies on the table at tick ${world.tick}`,
+      `${tier}: a bought thing lies asleep on the table by tick ${world.tick}`,
     ).toBeDefined();
+    console.log(
+      `MEASURED B9566 ${tier}: the bought ${thing!.kind} lies asleep on the table at tick ${world.tick}; the take-off is named from ${world.tick + 1}`,
+    );
     const named = { thing: thing!.id, since: world.tick + 1 };
     const side = thing!.p[0] < 0 ? "R" : "L";
     const kind = kindOf(thing!.kind);
