@@ -150,8 +150,8 @@ interface State {
   /** The head a tool is brought to (BROUGHT, broughtOut): its middle as last read, the tick it was last seen to move on, and how far it moved then. */
   headCame?: { man: string; p: Vec3; by: Vec3; tick: number };
   recline?: "back" | "return";
-  /** The Eject press that is on (`eject`, `ejectHeld`): the hand that carries the boombox, the boombox, and the pressing hand's whole way back. */
-  ejecting?: { side: HandSide; id: string; back: Phase[] } | null;
+  /** The Eject press that is on (`eject`, `ejectHeld`): the hand that carries the boombox, the boombox, the pressing hand's whole way back, and where the carrying hand had the boombox if it is brought to him. */
+  ejecting?: { side: HandSide; id: string; back: Phase[]; home: HandPose | null } | null;
   watchUp: boolean;
   watchWaits?: boolean;
   /**
@@ -2184,24 +2184,34 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const out = there.slice(0, outs).reduce((n, ph) => n + ph.ticks, 0);
       play(s[side], [{ ticks: out, eject: 1 }, { to: bring.to, ticks: wait, eject: 1 }, { ticks: whole - 2 * out - 2 * wait, eject: 1 }, { to: bring.from, ticks: wait, eject: 1 }, { ticks: out, eject: 1 }]);
     } else play(s[side], [{ ticks: whole, eject: 1 }]);
-    s.ejecting = { side, id: shape.id, back };
+    s.ejecting = { side, id: shape.id, back, home: bring ? bring.from : null };
   };
   /**
    * AN EJECT PRESS IS CALLED OFF WHERE EITHER HAND LEAVES IT (the lead's B9790: "guard against release, different
    * IDs, a second tap, leaving or resetting, and occupied hands; no stale surprise"). Each tick of a press: the
-   * carrying hand still carries that boombox on the press's own line and the other hand is still on its line,
+   * carrying hand still has that boombox on the press's own line and the other hand is still on its line,
    * empty. Where not, the pressing hand comes away by the places it has passed, as many as it has passed, and the
    * carrying hand's line ends (it carries by the pointer again, or does what took it off). A second Shift and T
    * during a press starts nothing (`ejectBox`: both hands at rest).
+   * TAB AND THE POINTER LOST DO NOT CALL IT OFF (the lead's B9814; "a press with exactly one result"): the press
+   * is made and the boombox taken back, and the carrying hand is left as Tab and a lost pointer leave a hand
+   * that carries, latched, where it had the boombox before the press. MEASURED before this: after Tab the
+   * boombox went on by the pointer, 187.8 mm with the pointer moved; the pointer lost at tick 30 of a brought
+   * press, no key and the boombox left 101.6 mm from where it was, turned to him.
    */
   const ejectHeld = (world: Readonly<World>): void => {
     const e = s.ejecting;
     if (!e) return;
     const h = s[e.side];
     const o = s[other(e.side)];
-    const carries = h.line[0]?.eject !== undefined && h.mode === "carry" && h.holds === e.id && world.hands[e.side].holds === e.id;
+    const has = (h.mode === "carry" || h.mode === "latched") && h.holds === e.id && world.hands[e.side].holds === e.id;
+    const carries = h.line[0]?.eject !== undefined && has;
     const presses = o.line[0]?.eject !== undefined && o.mode === "reach" && o.holds === null;
+    // (a hand latched on the way stays where it had the boombox before it was brought, not where the pointer was lost)
+    if (has && h.mode === "latched" && e.home) h.stay = e.home;
     if (carries && presses) return;
+    // (the press over, the pointer gone to the other hand meanwhile: Tab's latch, which the press's line held off)
+    if (has && h.mode === "carry" && h.line.length === 0 && o.line.length === 0 && s.active !== e.side) latch(h);
     if (presses) {
       const keep = o.line[0].eject ?? 0;
       play(o, keep > 0 ? e.back.slice(e.back.length - keep) : o.line.filter((ph) => ph.to !== undefined));

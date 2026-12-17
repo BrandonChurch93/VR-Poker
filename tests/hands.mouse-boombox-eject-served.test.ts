@@ -422,4 +422,76 @@ describe("Shift and T on each of three served boomboxes, first take (B9701, B970
     expect(n.world.hands[by].holds).toBeNull();
     expect(n.world.hands[side].holds, "the carrying hand let it go").toBeNull();
   }, 120_000);
+
+  // TAB, THE POINTER LOST, THE SOURCE PUT BACK, AND THE BUTTON LET GO UNDER THE FINGER (the lead's B9814: "Add Tab,
+  // blur, reset and active press release checks"; "a press with exactly one result"). The second boombox in the
+  // left hand, brought to him: the hand out by tick 15, the boombox at him by 30, the finger on the key 63 to 75.
+  for (const [what, at] of [["Tab", 5], ["Tab", 30], ["the pointer lost (blur)", 5], ["the pointer lost (blur)", 30]] as const) {
+    it(`${what} at tick ${at} of a brought press: the press is made once, the boombox is taken back and stays in the hand where it was, the pointer moved after`, () => {
+      const { n, side } = takenOnce(1, "own");
+      const id = n.box()!.id;
+      const box0: Vec3 = [...moreOf(n.world)[side].thing!.p] as Vec3;
+      const r = eject(n, side, BROUGHT_TICKS, (i) => {
+        if (i !== at) return;
+        if (what === "Tab") n.key("switch", true);
+        else n.mouse.push(n.world.tick, { type: "cancel" });
+      });
+      if (what === "Tab") n.key("switch", false);
+      const ended = r.read.endM;
+      // (the pointer moved after it: a hand that still carried by the pointer would take the boombox along)
+      n.go(0.4, 0.3, 20);
+      n.step(40);
+      const after = dist(moreOf(n.world)[side].thing!.p as Vec3, box0);
+      console.log(`MEASURED ${what} at tick ${at} of a brought press: comings ${r.read.comings}, keys [${[...r.read.keys].join(" ")}], tape sounds [${r.tape.join(" ")}], door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"}; the boombox went ${(r.read.movedM * 1000).toFixed(1)} mm at the most, ended ${(ended * 1000).toFixed(2)} mm from where it was and stood ${(after * 1000).toFixed(2)} mm from there after the pointer moved; the ${side} hand holds ${n.world.hands[side].holds === id ? "the boombox" : String(n.world.hands[side].holds)}; the carrying wrist's most turn in a tick ${r.read.heldTurnDeg.toFixed(2)} degrees`);
+      expect([...r.read.keys], "the key the fingertip came onto").toEqual([`${r.by}:eject`]);
+      expect(r.read.comings, "comings onto the key").toBe(1);
+      expect(r.tape.filter((s) => s === "tape.buttons"), "the key heard").toHaveLength(1);
+      expect(n.world.shop?.tapeDoorOpen).toBe(true);
+      expect(r.read.movedOnM, "the boombox under the finger").toBeLessThan(0.001);
+      expect(r.read.heldTurnDeg, "the carrying wrist's most turn in a tick, degrees").toBeLessThanOrEqual(BRING_DEG_A_TICK);
+      expect(ended, "the boombox where it was, the press over").toBeLessThan(0.001);
+      expect(after, "and there still, the pointer moved").toBeLessThan(0.001);
+      expect(n.world.hands[side].holds, "still in the hand").toBe(id);
+      expect(n.world.hands[r.by].holds).toBeNull();
+    }, 120_000);
+  }
+
+  it("the button let go with the finger on the key (tick 66 of a brought press): heard once, no second coming onto a key, the door open, both hands come away", () => {
+    const { n, side } = takenOnce(1, "own");
+    const r = eject(n, side, BROUGHT_TICKS, (i) => {
+      if (i === 66) n.up();
+    });
+    console.log(`MEASURED the button let go at tick 66 of a brought press, the finger on the key from tick ${r.read.firstOn}: comings ${r.read.comings}, keys [${[...r.read.keys].join(" ")}], on to tick ${r.read.lastOn}, tape sounds [${r.tape.join(" ")}], door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"}; the pressing wrist ${(r.read.farM * 1000).toFixed(0)} mm from its shoulder at the most; the ${side} hand holds ${String(n.world.hands[side].holds)}, the boombox is ${n.box()!.where}`);
+    expect(r.read.firstOn, "the finger was on the key at the let-go").toBeLessThanOrEqual(66);
+    expect([...r.read.keys], "the key the fingertip came onto").toEqual([`${r.by}:eject`]);
+    expect(r.read.comings, "comings onto the key").toBe(1);
+    expect(r.tape.filter((s) => s === "tape.buttons"), "the key heard").toHaveLength(1);
+    expect(n.world.shop?.tapeDoorOpen).toBe(true);
+    expect(r.read.farM, "the pressing wrist from its shoulder").toBeLessThanOrEqual(BOUND_M);
+    const at: Vec3 = [...n.world.hands[r.by].wrist.p] as Vec3;
+    n.step(30);
+    expect(dist(n.world.hands[r.by].wrist.p, at), "the pressing hand at rest").toBeLessThan(0.001);
+    expect(n.world.hands[r.by].holds).toBeNull();
+    expect(n.world.hands[side].holds, "the carrying hand let it go").toBeNull();
+  }, 120_000);
+
+  it("the source put back to what it was before the press (save, then load at tick 30 of a brought press): no key, nothing heard, the door shut, nothing left of the press; Shift and T after it presses once", () => {
+    const { n, side } = takenOnce(1, "own");
+    const saved = n.mouse.save();
+    const box0: Vec3 = [...moreOf(n.world)[side].thing!.p] as Vec3;
+    const r = eject(n, side, BROUGHT_TICKS, (i) => {
+      if (i === 30) n.mouse.load(saved);
+    });
+    const back = dist(moreOf(n.world)[side].thing!.p as Vec3, box0);
+    console.log(`MEASURED the source put back at tick 30 of a brought press: comings ${r.read.comings}, keys [${[...r.read.keys].join(" ")}], tape sounds [${r.tape.join(" ")}], door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"}; the boombox ${(back * 1000).toFixed(2)} mm from where it was at the end, the pressing hand ${(dist(n.world.hands[r.by].wrist.p, r.rest) * 1000).toFixed(2)} mm from its rest`);
+    expect(r.read.comings, "no fingertip comes onto a key").toBe(0);
+    expect(r.tape, "nothing of the tape is heard").toEqual([]);
+    expect(n.world.shop?.tapeDoorOpen, "the door stays shut").toBe(false);
+    expect(back, "the boombox where it was").toBeLessThan(0.001);
+    expect(dist(n.world.hands[r.by].wrist.p, r.rest), "the pressing hand at its rest").toBeLessThan(0.002);
+    expect(n.world.hands[side].holds, "still in the hand").toBe(n.box()!.id);
+    const again = eject(n, side, BROUGHT_TICKS);
+    holdsThePress(n, side, again, "Shift and T after the source was put back", true);
+    expect(n.world.shop?.tapeDoorOpen).toBe(true);
+  }, 120_000);
 });
