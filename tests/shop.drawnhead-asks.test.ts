@@ -274,8 +274,10 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     const far = h.halfM[1] + past;
     return [h.p[0] + up[0] * far, h.p[1] + up[1] * far, h.p[2] + up[2] * far];
   };
+  /** The staged serve is read no longer than to this tick of the night (B10257). */
+  const STAGE_ENDS_BY_TICKS = 2400;
   /** The staged serve and take-off, read once for the rows under it. */
-  let stagedRead: { ticks: number; missed: number; firstMissed: number; lastMissed: number; farEyes: number; farEyesTick: number; farNearer: number; farNearerTick: number; outTicks: number; outFirst: number; outLast: number; outActions: string[]; farStandIn: number; thingFarEyes: number; cuts: string[]; offHair: number; firstOffHair: number; lastOffHair: number; clearCuts: string[]; clearAtHair: number; halfUp: number; since: number } | undefined;
+  let stagedRead: { stepped: number; ticks: number; missed: number; firstMissed: number; lastMissed: number; farEyes: number; farEyesTick: number; farNearer: number; farNearerTick: number; outTicks: number; outFirst: number; outLast: number; outActions: string[]; farStandIn: number; thingFarEyes: number; cuts: string[]; offHair: number; firstOffHair: number; lastOffHair: number; clearCuts: string[]; clearAtHair: number; halfUp: number; since: number } | undefined;
   const staged = () => {
     if (stagedRead) return stagedRead;
     const night = startNight({ preset: "night.later", seed: 1987 });
@@ -293,13 +295,14 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
       },
     } as unknown as InputSource);
     const eyes = eyesOf("Sal") as Vec3;
-    const read = { ticks: 0, missed: 0, firstMissed: -1, lastMissed: -1, farEyes: 0, farEyesTick: -1, farNearer: 0, farNearerTick: -1, outTicks: 0, outFirst: -1, outLast: -1, outActions: [] as string[], farStandIn: 0, thingFarEyes: 0, cuts: [] as string[], offHair: 0, firstOffHair: -1, lastOffHair: -1, clearCuts: [] as string[], clearAtHair: 0, halfUp: 0 };
+    const read = { stepped: 0, ticks: 0, missed: 0, firstMissed: -1, lastMissed: -1, farEyes: 0, farEyesTick: -1, farNearer: 0, farNearerTick: -1, outTicks: 0, outFirst: -1, outLast: -1, outActions: [] as string[], farStandIn: 0, thingFarEyes: 0, cuts: [] as string[], offHair: 0, firstOffHair: -1, lastOffHair: -1, clearCuts: [] as string[], clearAtHair: 0, halfUp: 0 };
     // Running clippers (switched on before) held on his crown as drawn on every tick; and others held clear of it.
     const hairMem = newWorkMemory();
     hairMem.on.add(CLIPPERS_ID);
     const clearMem = newWorkMemory();
     clearMem.on.add(CLIPPERS_ID);
     const look = (): void => {
+      read.stepped += 1;
       const p = world.men.Sal.headDrawn?.p;
       if (!p) return;
       read.ticks += 1;
@@ -328,7 +331,17 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
       if (!hairMem.zoneAt.has(CLIPPERS_ID)) { read.offHair += 1; if (read.firstOffHair < 0) read.firstOffHair = world.tick; read.lastOffHair = world.tick; }
     };
     for (let i = 0; i < 600; i++) { night.engine.step(1); look(); }
-    const bought = world.things.list.find((t) => typeof t.data?.bought === "string" && t.where === "table");
+    // B10257 (the lead, Dec 17, 2026), the stage of tests/scene.sal.head-takeoff.test.ts: since Sal takes the price
+    // by hand before he serves and the first serve waits for the first hand to begin, the clippers bought on tick 30
+    // do not lie on the table after 600 ticks. The stage goes on, tick by tick and read on every tick as before, to
+    // the first tick the game's own rule could name a thing (src/shop/takeoff.ts: no serve runs, Sal not dealing):
+    // the bought thing on the table, world.shop.serve null, Sal idle. It stops at STAGE_ENDS_BY_TICKS whatever the
+    // night does, and the row below then says the thing does not lie. The rows asked 888 ticks read, the old stage's
+    // 600 + 228 + 60: they ask now that his head as drawn was given on every tick stepped (`stepped`), as many as the
+    // stage has (MEASURED on Q5 5e0e4eadbe: the thing named from tick 889, 1,176 stepped and 1,176 read).
+    const lies = () => world.things.list.find((t) => typeof t.data?.bought === "string" && t.where === "table");
+    while (world.tick < STAGE_ENDS_BY_TICKS && !(world.shop.serve === null && world.men.Sal.action === "idle" && lies())) { night.engine.step(1); look(); }
+    const bought = lies();
     expect(bought, "the bought thing lies on the table on tick 600").toBeDefined();
     const since = world.tick + 1;
     for (let i = 0; i < 228 + 60; i++) {
@@ -346,7 +359,7 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     const read = staged();
     const told = stagedTold(read);
     console.log(`MEASURED ${told}`);
-    expect(read.ticks, told).toBe(888);
+    expect(read.ticks, told).toBe(read.stepped);
     expect(read.missed, told).toBe(0);
   });
 
@@ -362,7 +375,7 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     const read = staged();
     const told = `${stagedTold(read)}; the clippers ${ON_CROWN_M} m past the top of his head as drawn (${(read.halfUp * 1000).toFixed(1)} mm over its middle), CLIPPERS_BLADE_M ${CLIPPERS_BLADE_M}: not at his hair on ${read.offHair} ticks${read.offHair > 0 ? ` (${read.firstOffHair} to ${read.lastOffHair})` : ""}; cuts heard: ${read.cuts.join("; ") || "none"}`;
     console.log(`MEASURED ${told}`);
-    expect(read.ticks, told).toBe(888);
+    expect(read.ticks, told).toBe(read.stepped);
     expect(read.offHair, told).toBe(0);
     expect(read.cuts.length, told).toBe(1);
   });
@@ -370,7 +383,7 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     const read = staged();
     const told = `${stagedTold(read)}; the clippers ${CLEAR_OF_CROWN_M} m past the top of his head as drawn (${(read.halfUp * 1000).toFixed(1)} mm over its middle), CLIPPERS_BLADE_M ${CLIPPERS_BLADE_M}: at his hair on ${read.clearAtHair} ticks; cuts heard: ${read.clearCuts.join("; ") || "none"}`;
     console.log(`MEASURED ${told}`);
-    expect(read.ticks, told).toBe(888);
+    expect(read.ticks, told).toBe(read.stepped);
     expect(read.clearAtHair, told).toBe(0);
     expect(read.clearCuts, told).toEqual([]);
   });
@@ -460,7 +473,7 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     const read = staged();
     const told = `THE LEAN'S BOUND (B3240): ${stagedTold(read)}; the bound ${LEAN_BOUND_BAR_M} m; DRAWN_HEAD_ASK_M ${DRAWN_HEAD_ASK_M} m, HEAD_REACH_M ${HEAD_REACH_M} m, DRAWN_HEAD_LEAN_M ${DRAWN_HEAD_LEAN_M} m`;
     console.log(`MEASURED ${told}`);
-    expect(read.ticks, told).toBe(888);
+    expect(read.ticks, told).toBe(read.stepped);
     expect(read.farNearer, `${told}. A MOVE OF HIS LEANS HIS HEAD FURTHER THAN THE BOUND: the shop's look shuts before its own reach ends`).toBeLessThanOrEqual(LEAN_BOUND_BAR_M);
     expect(read.outActions, `${told}. The second middle is one action's alone`).toEqual(["take the money"]);
     expect(read.outTicks, told).toBeGreaterThan(0);
