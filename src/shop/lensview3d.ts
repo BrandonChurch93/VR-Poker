@@ -15,6 +15,12 @@
 //                   snap's frame 11.6 ms before and 33.5 ms after, of which the reading 20.9 ms; so it is not
 //                   carried, and its sphere at rest says nothing of where it is drawn);
 //   an instanced    each drawn instance's sphere and box; outside when every one is.
+//   a plain shape of an instanced geometry
+//                   is NOT READ and never left out (the lead's B9681, Dec 16, 2026: "Exempt only the shape(s)
+//                   where the written bounds do not describe the visible geometry"): its instances are placed by
+//                   its own shader, so its geometry's sphere and box say nothing of where it is drawn. Found by
+//                   the held print: the room's smoke threads, read by a flat box at the room's middle, were left
+//                   out of the lens's draw and stood in the frame the player saw at the same tick.
 // A shape is outside only when it lies WHOLLY beyond one plane. Nothing is read by name, and nothing is left out
 // for standing behind another shape. A shape with a drawn thing or a light under it in the tree is not left out
 // (hiding it would hide them); bones and bare groups under it do not count.
@@ -84,6 +90,8 @@ const outside = (o: THREE.Mesh): boolean => {
   const g = o.geometry;
   if (!g) return false;
   if ((o as THREE.SkinnedMesh).isSkinnedMesh) return false;
+  // An instanced geometry on a plain shape: its own shader places its instances, its bounds do not describe it.
+  if ((g as THREE.InstancedBufferGeometry).isInstancedBufferGeometry && !(o as THREE.InstancedMesh).isInstancedMesh) return false;
   if ((o as THREE.InstancedMesh).isInstancedMesh) {
     const many = o as THREE.InstancedMesh;
     // None drawn: the draw makes nothing of it, and nothing is touched.
