@@ -49,6 +49,14 @@ import { chunkMode, withJobLock, prepareChunks, saveState, exportPart, checkMedi
 // The name under which a kept take is served to the page, beside the site.
 export const HANDED_TAKE = "clip-take.json";
 
+// MP4 edit lists use the movie clock. The default millisecond clock can
+// shorten 113 frames at 30 fps by 32 samples even with a sample-exact WAV.
+// A sample clock represents every duration admitted by the mix length check.
+export const muxClip = (dir, list, wav, mux) =>
+  ffmpeg(["-f", "concat", "-safe", "0", "-i", list, "-i", wav, "-map", "0:v:0", "-map", "1:a:0",
+    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", String(RATE), "-ac", "2",
+    "-movie_timescale", String(RATE), "-movflags", "+faststart", mux], { cwd: dir });
+
 export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--shipped] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]\n       node tools/clip.mjs --take FILE --name NAME --attached --chunk 15 --view eyes --tier preview --format preview --captions --shipped (--chunk-plan | --plan-sha SHA --chunk-range FIRST:END | --plan-sha SHA --assemble-chunks INBOX)\n       FIRST:END are absolute, zero-based chunk indices, end exclusive. Assign disjoint ranges. Resume by repeating the same command. Never --fresh.";
 
 /** The chunks of a run of frames. Pure. */
@@ -812,7 +820,7 @@ const recordClip = async (argv,o,mode) => {
     writeFileSync(list, state.done.map((d) => `file '${d.file}'\n`).join(""));
     const mux = transfer ? join(dir,"assembling.mp4") : out;
     if (transfer) verifyImported(dir,state.done);
-    ffmpeg(["-f", "concat", "-safe", "0", "-i", list, "-i", wav, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", String(RATE), "-ac", "2", "-movflags", "+faststart", mux], { cwd: dir });
+    muxClip(dir, list, wav, mux);
     const p = probe(mux);
     const faults = [];
     if (!p.video || p.video.frames !== plan.frames) faults.push(`${p.video?.frames ?? 0} frames, not ${plan.frames}`);
