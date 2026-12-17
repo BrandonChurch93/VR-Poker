@@ -527,6 +527,36 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const teleported = dist(m.real.p, before.p) > TELEPORT_STEP_M;
     const speed = Math.min((heightBefore - height) * hz, MAX_HAND_SPEED);
 
+    const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
+    // toward the real hand, no faster than the catch-up speed once it has been held back
+    const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
+    const gap = sub(m.real.p, curWristP);
+    // There is no measured stroke across a tracking gap. Walk the clay wrist back at
+    // reach speed; keep the actual new sample for grips, knocks and the next velocity.
+    const recovering = !wasTracked || m.recovering === true;
+    const most = (recovering ? T.recoveryMetresPerSecond : T.catchUpMetresPerSecond) / hz;
+    // AND ITS LAST STEP BACK (B8337): a tick behind by the catch-up's step or less it stood on the real hand at once,
+    // by what it was behind and the real hand's own step together (MEASURED 66.5 mm in a tick at a script's 19.9,
+    // out of Donnie's head). While the real hand's own step is under the catch-up's, that step too is the catch-up's
+    // at the most; a real hand that goes faster than the catch-up is stood on at once, as before.
+    const behind = recovering || m.blocked || m.lag > most || (m.lag > 0 && len(gap) > most && dist(m.real.p, before.p) < most);
+    const toward = behind ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
+    // ON ITS WAY BACK THE SOLID HAND'S OWN STEP IS THE CATCH-UP'S AT THE MOST (the lead's B8337, Dec 16, 2026). The
+    // step toward the real hand is the catch-up's, and where that end is in a man it is put out of him on top of it.
+    // MEASURED before this on the night's own tick, a fan carried at 20 mm a tick through the middle of a drawn head:
+    // 50.3 mm in a tick round Vince's and 51.2 mm round Donnie's, with the catch-up at 50.0. Now a step over it is
+    // made shorter along its own line and kept out again, three times at the most: the hand is in no solid after it.
+    const shorten = (kept: ReturnType<typeof keepOut>, offsets: HandOffset[]) => {
+      if (toward !== m.real.p) {
+        for (let again = 0; again < 3; again++) {
+          const went = dist(kept.p, curWristP);
+          if (went <= most - CATCH_UP_ROOM_M) break;
+          kept = keepOut(add(curWristP, scale(sub(kept.p, curWristP), (CATCH_UP_SHORTER * most) / went)), offsets, layout.feltY, layout.tableRadius, solids, rail);
+        }
+      }
+      return kept;
+    };
+
     // ---- what the hand holds ----
     const closed = isClosed({ pinch: inPinch, curl: inCurl });
     if (closed && !m.wasClosed) m.closedAt = tick;
@@ -541,6 +571,15 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const palmWas = toRoom(before, palmPointLocal(side));
     const carried = !teleported && Math.hypot(palmNow[0] - palmWas[0], palmNow[2] - palmWas[2]) * hz > T.carryMetresPerSecond;
     const blendTicks = ticksOf(ctx.config.hands.checks.blendInSeconds, ctx);
+    const shown = shownCurls(inPinch, inCurl);
+    // A brief dropout may leave a level grip still opening. Project those same fingers.
+    const emptyFingers = () => {
+      const from = m.openFrom;
+      const u = from ? smooth(clamp01((tick - from.at) / blendTicks)) : 1;
+      const curl = shown.map((c, i) => tidy(from ? lerp(from.curl[i], c, u) : c)) as FiveFingers;
+      const pinch = tidy(from ? lerp(from.pinch, inPinch, u) : inPinch);
+      return { curl, pinch, u };
+    };
     // A live fade repeats the final input, possibly a closed hand or named
     // grip. Keep it through the farewell, then let go once before the table
     // settles at lamp zero. The repeated pose cannot pick it up again.
@@ -554,7 +593,18 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (st.holds === null && !letGo && !world.game.over) {
       const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && !striking && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
       if (wants !== null) {
-        const clay: Pose = { p: finiteBounded3(st.wrist?.p) ? st.wrist.p : nextReal.p, q: qSafe(st.wrist?.q ?? nextReal.q) };
+        let clay: Pose = { p: curWristP, q: qSafe(st.wrist?.q ?? nextReal.q) };
+        let withinStep = true;
+        // While catching up, a new squeeze can reach a card and open again
+        // before the next tick. Use this step's solid hand, never the distant
+        // sample. A closed hand restored after loss has no close edge.
+        if (input.holds === undefined && recovering && wasTracked && seen && isOpen(seen)) {
+          const { pinch, curl } = emptyFingers();
+          const offsets = handColliderOffsets(side, nextReal.q, pinch, curl, null, null, m.around ?? 0);
+          const legal = shorten(keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail), offsets);
+          clay = { p: tidy3(legal.p), q: tidyQ(nextReal.q) };
+          withinStep = dist(curWristP, clay.p) <= most;
+        }
         const pinchAt = toRoom(clay, gp);
         const palmAt = toRoom(clay, palmPointLocal(side));
         const otherHolds = world.hands[side === "left" ? "right" : "left"].holds;
@@ -573,7 +623,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         // is still in play, but the fingertip reach must not cross the wall.
         const emptyBowl = wants === "" && (opening !== null || otherHolds !== null)
           && (port.emptyBowlAt?.(world, clay, side) || port.emptyBowlAt?.(world, nextReal, side));
-        const cands = port.near(world, pinchAt, 0.2, side).filter((s) => {
+        const cands = !withinStep ? [] : port.near(world, pinchAt, 0.2, side).filter((s) => {
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
@@ -678,7 +728,6 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     /** The fingers as they stood a tick ago, and how far the solid hand then stood over the real one (for closeRise, below). */
     const curlWas = [...st.curl] as FiveFingers;
     const liftWas = finiteBounded3(st.wrist?.p) ? Math.max(0, st.wrist.p[1] - before.p[1]) : 0;
-    const shown = shownCurls(inPinch, inCurl);
     const heldShape: ThingShape | null = st.holds !== null ? port.shape(world, st.holds) : null;
     /** By the stroke in reverse, in the stroke's ticks: the curls the thing in its place stops the fingers at, and that place. */
     let strokeTo: { curl: FiveFingers; thingInHand: Pose } | null = null;
@@ -786,19 +835,16 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         strokeTo = { curl: as.curl.map((c, i) => Math.min(c, Math.max(there[i], 0))) as FiveFingers, thingInHand: as.thingInHand };
       }
       st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));
-    } else if (m.openFrom) {
+    } else {
       // THE FINGERS LEAVE A LEVEL HOLD AS THEY CAME INTO IT, over the blend's ticks. They lie flat on a thing held
       // level; a source whose fingers stay closed as it lets go (the mouse's, the made-up player's) had them shown
       // closed on the tick of the let-go, under the low hand and in the felt. MEASURED before this (hand.whole, seed
       // 1987, the left hand lets stack.You.14 go at tick 3605): the solid hand was put up 21.0 mm in that one tick,
       // and the let-go's last step was 39.40 mm where the stroke's set speed makes 33.33.
-      const u = smooth(clamp01((tick - m.openFrom.at) / blendTicks));
-      st.curl = shown.map((c, i) => tidy(lerp(m.openFrom!.curl[i], c, u))) as FiveFingers;
-      st.pinch = tidy(lerp(m.openFrom.pinch, inPinch, u));
-      if (u >= 1) m.openFrom = undefined;
-    } else {
-      st.curl = shown.map(tidy) as FiveFingers;
-      st.pinch = tidy(inPinch);
+      const { curl, pinch, u } = emptyFingers();
+      st.curl = curl;
+      st.pinch = pinch;
+      if (m.openFrom && u >= 1) m.openFrom = undefined;
     }
     // ---- the clay hand: solid, and catching up ----
     // (a thing on its way to the hand by the stroke in reverse is not yet in it: the hand is not kept out of the table by it)
@@ -806,7 +852,6 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const supports = heldShape?.kind === "stack"
       ? port.all(world).filter(t => t.where === "table" && t.id !== heldShape.id && (t.kind === "stack" || t.kind === "roll"))
       : undefined;
-    const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
     // BY THE STROKE IN REVERSE THE FINGERS CLOSE AS THE THING COMES, AND THE HAND COMES UP EVENLY (the lead's B1366, 4).
     // MEASURED before this: the fingers closed at once on a stack that was not yet under them (the middle finger to
     // 0.50 where the stack stops it at 0.23), went into the felt, and the solid hand was put up 20.23 mm in one tick
@@ -836,19 +881,6 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     }
     const offsetsOf = (curl: FiveFingers) => handColliderOffsets(side, m.real.q, st.pinch, curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0, supports);
     let offsets = offsetsOf(st.curl);
-    // toward the real hand, no faster than the catch-up speed once it has been held back
-    const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
-    const gap = sub(m.real.p, curWristP);
-    // There is no measured stroke across a tracking gap. Walk the clay wrist back at
-    // reach speed; keep the actual new sample for grips, knocks and the next velocity.
-    const recovering = !wasTracked || m.recovering === true;
-    const most = (recovering ? T.recoveryMetresPerSecond : T.catchUpMetresPerSecond) / hz;
-    // AND ITS LAST STEP BACK (B8337): a tick behind by the catch-up's step or less it stood on the real hand at once,
-    // by what it was behind and the real hand's own step together (MEASURED 66.5 mm in a tick at a script's 19.9,
-    // out of Donnie's head). While the real hand's own step is under the catch-up's, that step too is the catch-up's
-    // at the most; a real hand that goes faster than the catch-up is stood on at once, as before.
-    const behind = recovering || m.blocked || m.lag > most || (m.lag > 0 && len(gap) > most && dist(m.real.p, before.p) < most);
-    const toward = behind ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
     let kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     // THE FINGERS CLOSE ON A THING NO FASTER THAN KEEPS THE SOLID HAND'S RISE TO CLOSE_RISE_M A TICK (the lead's
     // B1382, 7: 5 mm a tick on the hand that takes a stack it can reach). MEASURED before this, a stack on the felt
@@ -878,18 +910,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       offsets = offsetsOf(st.curl);
       kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     }
-    // ON ITS WAY BACK THE SOLID HAND'S OWN STEP IS THE CATCH-UP'S AT THE MOST (the lead's B8337, Dec 16, 2026). The
-    // step toward the real hand is the catch-up's, and where that end is in a man it is put out of him on top of it.
-    // MEASURED before this on the night's own tick, a fan carried at 20 mm a tick through the middle of a drawn head:
-    // 50.3 mm in a tick round Vince's and 51.2 mm round Donnie's, with the catch-up at 50.0. Now a step over it is
-    // made shorter along its own line and kept out again, three times at the most: the hand is in no solid after it.
-    if (toward !== m.real.p) {
-      for (let again = 0; again < 3; again++) {
-        const went = dist(kept.p, curWristP);
-        if (went <= most - CATCH_UP_ROOM_M) break;
-        kept = keepOut(add(curWristP, scale(sub(kept.p, curWristP), (CATCH_UP_SHORTER * most) / went)), offsets, layout.feltY, layout.tableRadius, solids, rail);
-      }
-    }
+    kept = shorten(kept, offsets);
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
     if (recovering) {
