@@ -25,7 +25,9 @@ const spans: Record<string, readonly [number, number, number]> = {
   "C14.07": [12, 8, 12], "toothpick.vince": [16, 8, 16],
   "E5.04": [13, 4, 13],
   "G3.07": [12, 18, 12], "G3.15": [24, 12, 14], "G3.16": [11, 12, 11],
-  "G4.03": [8, 22, 8], "G4.10": [17, 16, 17], "G4.24": [11, 16, 11],
+  // Donnie leans back on the same beat he raises his hand. Borrow one step
+  // from the hold for that rise; keep the recovery and its end tick (B10227).
+  "G4.03": [8, 22, 8], "G4.10": [18, 15, 17], "G4.24": [11, 16, 11],
   "G5.03": [17, 12, 17], "G5.05": [13, 19, 13], "G5.06": [8, 26, 8], "G5.07": [12, 12, 12],
   "cheek.vince": [13, 9, 13], "cheek.donnie": [13, 10, 13],
   "G5.11": [18, 20, 18], "G5.12": [24, 8, 18], "G5.16": [17, 17, 17], "G5.17": [16, 9, 16],
