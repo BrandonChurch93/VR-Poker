@@ -247,6 +247,13 @@ const RANKING_HOME_M = 0.15;
  * slide), a card or the cards in a fan (the toss), and the ranking card no farther than 0.15 m from where it lay
  * when it was taken. The roll, the keys, the house card, a glass and every other thing have none.
  */
+/**
+ * Is a place on the felt past the player's line? The table's own rule for his seat (src/scenes/table/money.ts,
+ * isPastLineOf): inside the ring (under its radius; on it is not past), or on the far half of the felt from him
+ * (z under 0). The hand has no port call for a place, so the rule is said here once and held to the table's by
+ * tests/table.award-early-pickup.test.ts (on the radius, either side of it, z = 0, out past the felt's edge).
+ */
+export const pastHisLine = (lineRadius: number, x: number, z: number): boolean => Math.hypot(x, z) < lineRadius || z < 0;
 export const hasWay = (shape: ThingShape, tookAt: Vec3 | null): boolean =>
   shape.kind === "stack" || shape.kind === "card" || shape.kind === "fan" || (shape.kind === "ranking_card" && tookAt !== null && Math.hypot(shape.p[0] - tookAt[0], shape.p[2] - tookAt[2]) <= RANKING_HOME_M);
 /**
@@ -922,6 +929,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (!changed) break;
     }
     return out;
+  };
+  /** Do the outlines of two flat boxes lying on the felt meet (half across and half deep each, turned as `q` turns them)? Outlines that only touch do not. */
+  const flatsMeet = (a: [number, number], ap: Vec3, aq: Quat, b: [number, number], bp: Vec3, bq: Quat): boolean => {
+    const way = (q: Quat): [number, number] => {
+      const x = rot(q, [1, 0, 0]);
+      const n = Math.hypot(x[0], x[2]) || 1;
+      return [x[0] / n, x[2] / n];
+    };
+    const ax = way(aq);
+    const bx = way(bq);
+    const dx = bp[0] - ap[0];
+    const dz = bp[2] - ap[2];
+    for (const [ux, uz] of [ax, [-ax[1], ax[0]], bx, [-bx[1], bx[0]]] as [number, number][]) {
+      const ra = a[0] * Math.abs(ux * ax[0] + uz * ax[1]) + a[1] * Math.abs(-ux * ax[1] + uz * ax[0]);
+      const rb = b[0] * Math.abs(ux * bx[0] + uz * bx[1]) + b[1] * Math.abs(-ux * bx[1] + uz * bx[0]);
+      if (Math.abs(dx * ux + dz * uz) >= ra + rb - 1e-9) return false;
+    }
+    return true;
   };
   const wayOverMoney = (world: Readonly<World>, side: HandSide, h: Hand, goal: Vec3, q: Quat): Vec3 => {
     const cash = held(world, h);
@@ -3305,6 +3330,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // play), once, on the up; where that is over the felt's own height and under the place itself, the hand lays
     // it that much higher: let go just over what it will lie on.
     let onMoney = 0;
+    let shift: Vec3 | null = null;
     if (port.restOf && back === null && cash && (cash.kind === "stack" || cash.kind === "roll")) {
       const now = world.hands[side].wrist;
       const inHand = rot(qConj(now.q), sub(cash.p, now.p));
@@ -3313,8 +3339,47 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const rest = port.restOf(world, cash.id, mid, [0, 0, 0]);
       const low = feltY + cash.halfHeight;
       if (rest && Math.hypot(rest[0] - mid[0], rest[2] - mid[2]) < cash.radius && rest[1] - low > ON_ANOTHER_M) onMoney = rest[1] - low;
+      // A STACK IS NOT LAID INTO THE EDGE OF A HIGHER LAYER OF HIS PILE (the lead's B10281: "a narrow mouse-only cash
+      // placement correction where a parked stack would overlap the adjacent layer's edge"). The table rests a stack
+      // on the lying stacks its MIDDLE is over (things.ts, footprintHolds), so a stack let go half a stack's depth
+      // beside his pile rests on the highest layer under its middle, level with the layers above that one, its outline
+      // in theirs. MEASURED before this, tests/table.award-early-pickup.test.ts, W, seed 7: let go 35.7 mm off the
+      // pile's axis the stack's middle was over the layer at 785.0 mm and not over the two above it (791.0, 797.0);
+      // the table's answer was 791.0, and the hand lowered it 5.8 mm deep into both over 12 ticks.
+      // So where the table's answer is level with a lying stack of his own (not past the line) whose outline meets
+      // the stack's there, the place is moved across the felt toward the middle of the highest of his stacks whose
+      // outline it meets, just as far as brings its middle over that one (the circle that fits in it, 1 mm in), no
+      // farther than the stack's own half depth, and only where the place asked and the place moved to are both on
+      // his side of his line (pastHisLine: a bet is never made or unmade by it); the table is asked once more there,
+      // and the place is taken only where that answer is level with no lying stack it meets. Else all is as it was.
+      const mine = isFlatCore(cash) && cash.kind === "stack" && rest && cash.flatHalf ? port.playerMoney(world).filter((m) => !m.pastLine && m.id !== cash.id) : [];
+      if (rest && mine.length > 0) {
+        const all = everything(world);
+        const own = all.filter((o) => o.kind === "stack" && o.where === "table" && o.flatHalf !== undefined && mine.some((m) => m.id === o.id));
+        const laidQ = qMul(downOnFelt.q, qMul(qConj(now.q), cash.q));
+        const meets = (at: Vec3, o: ThingShape): boolean => flatsMeet(cash.flatHalf!, at, laidQ, o.flatHalf!, o.p, o.q);
+        const levelWith = (at: Vec3, o: ThingShape): boolean => Math.abs(o.p[1] - at[1]) < cash.halfHeight + o.halfHeight - 5e-4 && meets(at, o);
+        if (own.some((o) => levelWith(rest, o))) {
+          const top = own.filter((o) => meets(rest, o)).sort((x, y) => y.p[1] - x.p[1])[0]!;
+          const far = Math.hypot(top.p[0] - rest[0], top.p[2] - rest[2]);
+          const go = far - Math.min(...top.flatHalf!) + ON_ANOTHER_M;
+          const line = port.layout(world).lineRadius;
+          if (go > 0 && go <= Math.min(...cash.flatHalf!)) {
+            const by: Vec3 = [((top.p[0] - rest[0]) / far) * go, 0, ((top.p[2] - rest[2]) / far) * go];
+            const there = add(mid, by);
+            const again = !pastHisLine(line, mid[0], mid[2]) && !pastHisLine(line, there[0], there[2])
+              ? port.restOf(world, cash.id, [there[0], Math.max(there[1], top.p[1] + top.halfHeight + cash.halfHeight + ON_ANOTHER_M), there[2]], [0, 0, 0])
+              : null;
+            if (again && Math.hypot(again[0] - there[0], again[2] - there[2]) < ON_ANOTHER_M && again[1] - low > ON_ANOTHER_M &&
+              !all.some((o) => o.id !== cash.id && o.kind === "stack" && o.where === "table" && o.flatHalf !== undefined && levelWith(again, o))) {
+              shift = by;
+              onMoney = again[1] - low;
+            }
+          }
+        }
+      }
     }
-    const down = onMoney > 0 ? { ...downOnFelt, p: add(downOnFelt.p, [0, onMoney, 0]) } : downOnFelt;
+    const down = onMoney > 0 || shift ? { ...downOnFelt, p: add(downOnFelt.p, [shift ? shift[0] : 0, onMoney, shift ? shift[2] : 0]) } : downOnFelt;
     h.mode = "reach";
     // how far the hand rises where it has laid the thing down: PUT_UP_M, or until it is over what stands there
     const upAt = add(down.p, [0, PUT_UP_M, 0]);
