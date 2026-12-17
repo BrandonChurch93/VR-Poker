@@ -5,13 +5,52 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { faceAt, readPerformance, valuesAt } from "../src/faces";
+import { faceActAdds, forgetActFiles, giveActFile } from "../src/faces/acts";
 import { SAL_SPEECH_JAW_SCALE } from "../src/faces/face";
-import { LAUGH_MIX_BY_MAN } from "../src/faces/live";
+import { LAUGH_MIX_BY_MAN, liveOf } from "../src/faces/live";
 import { worldWith } from "./faces.helpers";
 import { deformMesh, loadHeadPictureReader, measureBrowRidgeMeans } from "./faces.sheet-reader";
 
 const d210Raw = JSON.parse(readFileSync("public/faces/D2.10.json", "utf8")) as unknown;
 const d210 = readPerformance(d210Raw)!;
+
+it("B10172: the first laugh beat of D2.57 leaves room for the outgoing F1.12 puff", () => {
+  // Seed 1987: the shuffle interrupts a slow puff 16 ticks into its face-only performance.
+  const puff = readPerformance(JSON.parse(readFileSync("public/faces/F1.12.json", "utf8")))!;
+  const line = readPerformance(JSON.parse(readFileSync("public/faces/D2.57.json", "utf8")))!;
+  const since = 113140;
+  const world = worldWith(1987, "Sal", line, since);
+  const sal = world.men.Sal;
+  sal.action = "shuffle";
+  sal.actionSince = since;
+  sal.actionUntil = since + 228;
+  sal.before = { action: "puff his cigar", variant: 1, since: 112980, span: 216, line: "A1.01", lineSince: 112808 };
+  const ease = Math.round(liveOf(config).lineEaseSeconds * config.clock.tickHz);
+  const at = (offset: number, stepped = false) => faceAt({ man: "Sal", world, tick: since + offset, performance: line, stepped, config });
+  forgetActFiles();
+  const plain = Array.from({ length: ease + 1 }, (_, i) => at(i));
+  giveActFile(puff);
+  try {
+    const first = at(5);
+    expect(first.act?.id).toBe(puff.id);
+    expect(faceActAdds(world, "Sal", since + 5, config)!.values.browInnerUp).toBeGreaterThan(0.1);
+    for (let i = 0; i <= ease; i++) {
+      const f = at(i);
+      const add = faceActAdds(world, "Sal", since + i, config);
+      for (const name of ["browInnerUp", "browOuterUpLeft", "browOuterUpRight"]) {
+        // No clipping the silent gesture to fit the new line's extra brow lift.
+        expect(f.shapes[name]! - plain[i]!.shapes[name]!, `${name} at +${i}`).toBeCloseTo(add?.values[name] ?? 0, 8);
+      }
+      expect(f.shapes.jawOpen).toBe(plain[i]!.shapes.jawOpen);
+    }
+    expect(at(ease).shapes).toEqual(plain[ease]!.shapes);
+    expect(at(14).shapes).toMatchObject({ browInnerUp: 0.9, browOuterUpLeft: 0.65, browOuterUpRight: 0.65 });
+    expect(at(5, true).shapes).toEqual(at(7, true).shapes);
+    expect(at(5)).toEqual(first);
+  } finally {
+    forgetActFiles();
+  }
+});
 
 describe("B1580 (1), (3), (7)(b): laugh beat lower lids, between-beat floor, and Vince (b)", () => {
   it("B1580 (3): D2.10 floor holds between beats (tick 84), jaw shuts within 12 ticks after last beat (tick 124 <= 0.05) with closed-lip smile, and mouth is word's own from tick 140 (jaw <= 0.22)", () => {
