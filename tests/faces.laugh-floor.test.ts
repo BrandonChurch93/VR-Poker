@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { faceAt, readPerformance, valuesAt } from "../src/faces";
-import { faceActAdds, forgetActFiles, giveActFile } from "../src/faces/acts";
+import { aboveTheMouth, faceActAdds, forgetActFiles, giveActFile } from "../src/faces/acts";
 import { SAL_SPEECH_JAW_SCALE } from "../src/faces/face";
 import { LAUGH_MIX_BY_MAN, liveOf } from "../src/faces/live";
 import { worldWith } from "./faces.helpers";
@@ -47,6 +47,59 @@ it("B10172: the first laugh beat of D2.57 leaves room for the outgoing F1.12 puf
     expect(at(14).shapes).toMatchObject({ browInnerUp: 0.9, browOuterUpLeft: 0.65, browOuterUpRight: 0.65 });
     expect(at(5, true).shapes).toEqual(at(7, true).shapes);
     expect(at(5)).toEqual(first);
+  } finally {
+    forgetActFiles();
+  }
+});
+
+it.each([
+  ["A10.13", 1, "the first beat"],
+  ["B12.12", 61, "the first word"],
+  ["E5.04", 63, "a late beat cut by the word"],
+] as const)("B10196: %s starts %i ticks before a slow puff; no jump at %s", (id, lead) => {
+  const puff = readPerformance(JSON.parse(readFileSync("public/faces/F1.12.json", "utf8")))!;
+  const line = readPerformance(JSON.parse(readFileSync(`public/faces/${id}.json`, "utf8")))!;
+  const start = 113124;
+  const world = worldWith(1987, "Sal", line, start - lead);
+  const sal = world.men.Sal;
+  sal.action = "puff his cigar";
+  sal.variant = 1;
+  sal.actionSince = start - 144;
+  sal.actionUntil = start + 72;
+  // Same upper bound as the two-night test, from this file, not a rounded tolerance.
+  let peak = 0, step = 0;
+  let last: Record<string, number> = {};
+  for (let i = 0; i < puff.frames; i++) {
+    const values = aboveTheMouth(puff, i, "Sal", config);
+    for (const [name, value] of Object.entries(values)) {
+      peak = Math.max(peak, Math.abs(value));
+      if (i) step = Math.max(step, Math.abs(value - (last[name] ?? 0)));
+    }
+    last = values;
+  }
+  const ease = Math.round(liveOf(config).lineEaseSeconds * config.clock.tickHz);
+  const bound = step + (peak * 1.5) / ease;
+  const at = (i: number) => faceAt({ man: "Sal", world, tick: start + i, performance: line, stepped: false, config });
+  forgetActFiles();
+  const plain = Array.from({ length: sal.actionUntil - start + 1 }, (_, i) => at(i));
+  giveActFile(puff);
+  try {
+    const previous: Record<string, number> = {};
+    let seen = 0;
+    for (let i = 0; i < plain.length; i++) {
+      const f = at(i);
+      const none = plain[i]!;
+      for (const name of ["browInnerUp", "browOuterUpLeft", "browOuterUpRight"]) {
+        const diff = f.shapes[name]! - none.shapes[name]!;
+        expect(Math.abs(diff - (previous[name] ?? 0)), `${name} at frame ${i + lead}`).toBeLessThanOrEqual(bound + 1e-9);
+        previous[name] = diff;
+        seen = Math.max(seen, diff);
+      }
+      expect(f.shapes.jawOpen).toBe(none.shapes.jawOpen);
+      expect(f.line).toEqual(none.line);
+    }
+    expect(seen).toBeGreaterThan(0.05);
+    expect(at(plain.length - 1)).toEqual(plain[plain.length - 1]);
   } finally {
     forgetActFiles();
   }
