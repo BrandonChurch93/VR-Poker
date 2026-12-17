@@ -226,6 +226,52 @@ describe("the seated page at a desktop", () => {
 // but can keep visibilityState "visible".
 type Desktop = Visitor & { vrPoker: Pick<FrameInterface, "mouseAt" | "ready"> };
 
+it("W and H belong to the seated visitor before the first tick, never to the lobby or an editor", async () => {
+  const port = await freePort();
+  const server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false });
+  await server.listen();
+  const opened = await launch({ width: 1280, height: 720 });
+  const page: BrowserPage = opened.page;
+  try {
+    await page.goto(`http://127.0.0.1:${port}/?seed=2&w=384&h=216`);
+    await page.waitForFunction(() => (window as unknown as Desktop).vrPoker?.ready);
+    await page.evaluate(async () => {
+      const v = (window as unknown as Desktop).vrPoker;
+      await v.ready;
+      v.step(0); // Hold the real interval between Sit down and the first simulation tick.
+      window.addEventListener("keydown", e => {
+        if (e.isTrusted) document.body.dataset.lastKey = e.code + ":" + e.defaultPrevented;
+      });
+    });
+    const press = async (letter: string) => {
+      await page.keyboard.press(letter);
+      return page.evaluate(() => document.body.dataset.lastKey);
+    };
+    expect(await press("w")).toBe("KeyW:false");
+    await page.click("#sit");
+    await page.waitForFunction(() => document.body.dataset.page === "seated");
+    expect(await page.evaluate(() => (window as unknown as Desktop).vrPoker.state().tick)).toBe(0);
+    expect(await press("w")).toBe("KeyW:true");
+    expect(await press("h")).toBe("KeyH:true");
+    expect(await page.evaluate(() => {
+      const w = (window as unknown as Desktop).vrPoker.step(160);
+      return [w.ui.watchUp, w.ui.helpOpen];
+    })).toEqual([true, true]);
+    await page.evaluate(() => {
+      const editor = document.createElement("div");
+      editor.contentEditable = "true";
+      document.body.append(editor);
+      editor.focus();
+    });
+    expect(await press("h")).toBe("KeyH:false");
+    expect(await page.evaluate(() => document.activeElement?.textContent)).toBe("h");
+    expect(await page.evaluate(() => (window as unknown as Desktop).vrPoker.step(120).ui.helpOpen)).toBe(true);
+  } finally {
+    await opened.close();
+    await server.close();
+  }
+}, 180_000);
+
 it("tab away holding money: the stack stays on this side until a fresh drag; a real up still puts it down", async () => {
   const port = await freePort();
   const server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false });

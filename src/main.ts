@@ -179,7 +179,8 @@ const makeStage = (): Api => {
       // A control of the page (a button, a link, a field) has the keyboard's focus: the key is the page's then.
       const focused = () => {
         const a = document.activeElement;
-        return !!a && a !== document.body && a !== canvas && /^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(a.tagName);
+        return !!a && a !== document.body && a !== canvas &&
+          ((a as HTMLElement).isContentEditable || /^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(a.tagName));
       };
       const held = new Set<string>();
       const leanCodes = mouseKeys.keys.find(k => k.do === "lean")!.codes;
@@ -192,7 +193,7 @@ const makeStage = (): Api => {
           noteBox.hidden = !noteOpen;
           return;
         }
-        if (livePage && mouseTakesKey(world, e.code, focused())) {
+        if (livePage && !api.headset.state().on && mouseTakesKey(world, e.code, focused())) {
           // A key of the mouse hands: the page's own doing of it (Tab moving the focus, Space scrolling) is stopped.
           e.preventDefault();
           if (!e.repeat && api.mouse({ type: "key", code: e.code, down: true, shift: e.shiftKey })) {
@@ -469,6 +470,7 @@ const page: Page = {
       }
       api.sit();
       const w = api.state() as World;
+      world = w; // Accept input at the seated boundary, even before the first onDrawn.
       // When resuming a farewell, talk.memory already counts this night.
       const nightNumber = w.game.view?.nightNumber ?? (w.talk?.memory.nightsPlayed ?? 0) + 1;
       return { seed: w.seed, nightNumber, sessionRefused: refused };

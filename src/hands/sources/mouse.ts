@@ -43,11 +43,18 @@ export type MouseEvent =
 
 /**
  * Whether the mouse hands take a key going down: only a key of mouse-keys.json, only while the player is
- * seated (world.ui.screen), and never while a control of the page has the focus (Tab moves the focus and
+ * seated, and never while a control of the page has the focus (Tab moves the focus and
  * Space presses the focused control there). The page asks this before it stops the key's own doing.
  */
-export const mouseTakesKey = (world: Readonly<World>, code: string, focused: boolean): boolean =>
-  !focused && world.ui.screen === "seated" && keys.keys.some((k) => k.codes.includes(code));
+export const mouseTakesKey = (world: Readonly<World>, code: string, focused: boolean): boolean => {
+  if (focused) return false;
+  const action = doOf(code);
+  if (world.ui.screen === "seated") return action !== null;
+  // The page gates the event on a completed desktop sit. Only the watch
+  // can start before the first simulation step writes the seated UI state.
+  return world.mode === "live" && world.tick === 0 && world.ui.screen === "page" && world.game.started &&
+    !world.game.over && (action === "watch" || action === "help");
+};
 
 interface Phase {
   to?: HandPose;
