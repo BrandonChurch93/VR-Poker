@@ -26,6 +26,15 @@
 // (bought.1, bought.5) are named on tick 2,431 for the firecrackers and taken off by hand, and the bottle rocket
 // pressed on 2,131 leaves unserved on 4,891 (buy.short). (a) and (b) are read on it, the same bars; no bar is moved.
 //
+// THE NIGHT IS FOUND, NOT WRITTEN (Dec 17, 2026, the lead's order of 7:08 MT after B10266). A HISTORICAL NOTE, not
+// a promise that it is still so: MEASURED on bd89d6abae and on 5e0e4eadbe, seed 7's whole night, 14,016 ticks and
+// 8 orders, has NO take-off (its firecrackers wait for room from tick 6,064 and room comes by itself on 6,237, 173
+// ticks, before any naming is due), so the row was red on its own bar as seed 2's was. Of the ten, seeds 1, 2, 4
+// and 9 hold a take-off by hand there. The row no longer writes a seed or a tick: it plays the ten nights in their
+// order, each until a thing has been taken off by hand and an order has left the line unserved with its plate's
+// 180 ticks over, or to the night's end, and reads (a) and (b) on the first night that came to that. The bars are
+// the same: things named > 0, (a), things taken off by hand > 0, (b), and the night ran past the order's end.
+//
 // THE TEN NIGHTS (the lead's B1094, 2 and 3), each night one test, played to its end the same way (seeds 1 to 10):
 //   (c) every order that leaves the line unserved raises one event on that tick (`buy.short`), unless the guard
 //       dropped it (then the shop's `fullOrders` names it and its plate says TABLE'S FULL) or the night is over
@@ -50,7 +59,8 @@ import { TAKE_OFF, takeOffChoices, takeOffSet } from "../src/shop/takeoff";
 import { readTheList } from "../src/sound/testing/listread";
 import { readStands } from "./shop.stand-helper";
 
-const SEED = 7;
+/** The ten nights, in the order the row tries them. */
+const TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 const EVERY = 300;
 const FIRST = 30;
 const EYE = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
@@ -70,8 +80,8 @@ const sweepYaw = (tick: number): number => {
   return Math.max(0, SWEEP.yaw - (t - SWEEP.rest - turn - SWEEP.away + 1) * SWEEP.step);
 };
 
-/** The night is played to here: past seed 7's take-off (tick 2,431) and the order that leaves it unserved (4,891, its plate 180 ticks more). Seed 2's was 17,700. */
-const TO = 5_200;
+/** The plate of an order that left unserved stands this many ticks more (seed 7's was read to 4,891 + 180; seed 2's night to 17,700). */
+const PLATE_TICKS = 180;
 /** No night of the ten is this long (the longest measured: 33,124 ticks). */
 const NIGHT_BOUND = 60_000;
 
@@ -80,7 +90,7 @@ interface Naming { tick: number; thing: string; order: string; item: string; pai
 interface FirstNaming { order: string; item: string; tick: number; rule: string[]; oldestFirst: number; fewest: number; asks: number }
 
 /** One of the ten nights, the head looking round, a stand-in for the table's part of a take-off. */
-const playNight = (seed: number, to: number) => {
+const playNight = (seed: number, to: number, cameTo?: (tick: number, orders: ReadonlyMap<string, Row>, byHand: number) => boolean) => {
   const items = SHOP_ITEMS.map((i) => i.id);
   const night = startNight({ preset: "night.later", seed, autoplay: true });
   const world = night.engine.world;
@@ -107,7 +117,8 @@ const playNight = (seed: number, to: number) => {
   let logRead = 0;
   let tick = 0;
   const stands = readStands(shop);
-  while (tick < to && !world.game.over) {
+  let came = false;
+  while (tick < to && !world.game.over && !came) {
     night.engine.step(1);
     tick = world.tick - night.startTick;
     stands.after(tick);
@@ -166,23 +177,37 @@ const playNight = (seed: number, to: number) => {
       expect(rule[0], `tick ${tick}: the thing named for ${l.orderId} is the oldest of the rule's set as this test reads the room`).toBe(l.thing);
       expect(ruleAsks, `tick ${tick}: asks of the cap for ${things.length} things that may go`).toBeLessThan(2 * Math.max(1, things.length));
     }
+    if (cameTo) came = cameTo(tick, orders, shop.takeOffLog.filter((l) => l.did === "done").length);
   }
-  return { tick, over: world.game.over, orders, namings, firsts, done: shop.takeOffLog.filter((l) => l.did === "done"), startTick: night.startTick, stand: stands.say(`seed ${seed}'s night to tick ${to}, the head looking round, a stand-in table (tests/shop.takeoff-night.test.ts)`) };
+  return { came, tick, over: world.game.over, orders, namings, firsts, done: shop.takeOffLog.filter((l) => l.did === "done"), startTick: night.startTick, stand: stands.say(`seed ${seed}'s night to tick ${to}, the head looking round, a stand-in table (tests/shop.takeoff-night.test.ts)`) };
 };
 type TakeOffRow = Parameters<typeof takeOffChoices>[0] extends readonly (infer T)[] | null | undefined ? T : never;
 
 const tenNights: { seed: number; orders: number; unserved: Record<string, number>; taken: number; rule: number; oldestFirst: number; fewest: number }[] = [];
 
-describe(`the take-off and the price on seed ${SEED}'s night, the head looking round (B1077, 1)`, () => {
+describe("the take-off and the price on the first of the ten nights that holds a take-off by hand, the head looking round (B1077, 1)", () => {
   let said = "";
   beforeAll(async () => {
     said = (await readTheList()).said;
   });
 
-  it(`over the night to tick ${TO}: on every tick a thing is newly named to go, the order it is named for is paid or the player's dollars cover its price; and no thing taken off by hand was taken off for an order that then left the line unserved`, () => {
+  it("over that night to the end of the plate of an order that left it unserved: on every tick a thing is newly named to go, the order it is named for is paid or the player's dollars cover its price; and no thing taken off by hand was taken off for an order that then left the line unserved", () => {
     expect(said, "list read").toMatch(/THE LIST READ/);
-    const { tick, orders, namings, done, startTick } = playNight(SEED, TO);
-    expect(tick, "the night runs past the order's end").toBe(TO);
+    // the stage, by the room: a thing taken off by hand, and an order that left unserved with its plate's ticks over
+    const bothHalves = (at: number, line: ReadonlyMap<string, Row>, byHand: number): boolean =>
+      byHand > 0 && [...line.values()].some((o) => o.left !== null && !o.served && at >= o.left + PLATE_TICKS);
+    let night = playNight(TEN[0], NIGHT_BOUND, bothHalves);
+    let SEED: number = TEN[0];
+    const tried: string[] = [`seed ${SEED} ${night.came ? "came to it on" : "did not, ended on"} tick ${night.tick}`];
+    for (const seed of TEN.slice(1)) {
+      if (night.came) break;
+      night = playNight(seed, NIGHT_BOUND, bothHalves);
+      SEED = seed;
+      tried.push(`seed ${seed} ${night.came ? "came to it on" : "did not, ended on"} tick ${night.tick}`);
+    }
+    const { tick, orders, namings, done, startTick } = night;
+    const TO = tick;
+    expect(night.came, `the night runs past the order's end (${tried.join("; ")})`).toBe(true);
     expect(namings.length, "things named to go on this night up to here").toBeGreaterThan(0);
     // (a) nothing is named for an order whose price the player's dollars do not cover on that tick
     for (const n of namings) expect(n.paid || n.dollars >= n.price, `tick ${n.tick}: ${n.thing} named for ${n.order} (${n.item}, $${n.price}, paid ${n.paid}) with the player's dollars at ${n.dollars}`).toBe(true);
