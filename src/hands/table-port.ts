@@ -19,6 +19,7 @@ import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND
 import * as table from "../scenes/table";
 import { fanAimIn } from "../scenes/table/fanhold";
 import { carriedGlassOf } from "../scenes/table/glasshold";
+import { notYetThere } from "../scenes/table/notyet";
 import { workingEnd } from "../shop/things";
 import { PRINT_PICTURE } from "../shop/printpicture";
 import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_LEAN, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
@@ -229,6 +230,11 @@ const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
   return !k.flat && k.shape === "box" && k.size[0] !== k.size[2] ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] } : {};
 };
 
+// B10187: the closing hand can shift a resting stack sideways. In the
+// award replay the separation was 11.83 to 16.05 mm. Keep a neighbouring
+// pile 18 mm away independent. Thickness measures contact, not scatter.
+const STACK_COLUMN_M = 0.017;
+
 // B9759: at the seam between two stacks the nearer centre can be underneath.
 // The left pinch at 11017 was 18.956 mm from pot #11 and 18.993 mm from #8
 // resting directly on it. Resolve only the winning pile, not the distance
@@ -254,7 +260,7 @@ const exposedFirst = (world: Readonly<World>, hand: HandSide, point: Vec3, near:
   for (;;) {
     const next = near.find(s => s.kind === base.kind &&
       Math.abs(s.p[1] - s.halfHeight - (top.p[1] + top.halfHeight)) <= 1e-6 &&
-      Math.hypot(s.p[0] - base.p[0], s.p[2] - base.p[2]) <= base.halfHeight && lying(s));
+      Math.hypot(s.p[0] - base.p[0], s.p[2] - base.p[2]) <= STACK_COLUMN_M && lying(s));
     if (!next) break;
     top = next;
   }
@@ -360,6 +366,8 @@ export const realTablePort = (): TablePort => {
       }
       // A roll the game has broken is no hand's to take until it is away (the table's money.ts, isBrokenRoll; the lead's B8733, B8740).
       if (isBrokenRoll(t) || stakedKeys(world, t)) continue;
+      // A piece of money a man's hand is drawn bringing is not there for a hand until it is drawn where the world has it (the table's notyet.ts; the lead's B10123).
+      if (notYetThere(world, t)) continue;
       if (isFree(t) || (t.data.path && t.where === "air")) out.push(seenShapeOf(world, t));
     }
     return out;

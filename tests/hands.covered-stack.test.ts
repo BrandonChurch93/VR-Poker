@@ -21,6 +21,27 @@ const replay = () => {
 };
 
 describe("a grip from above a stacked pile", () => {
+  // B10187: first closing points from the seed-7 award, before and
+  // after the dealer's hand leaves. No hit id is supplied by the source.
+  const closes: [number, "left" | "right", Vec3, Vec3, Vec3, Vec3][] = [
+    [9545, "left", [-0.323826, 0.758176, 0.304050], [-0.334504, 0.787752, 0.398264],
+      [-0.327465, 0.755, 0.284253], [-0.338408, 0.761, 0.279771]],
+    [9546, "left", [-0.323826, 0.766671, 0.304050], [-0.334504, 0.796247, 0.398264],
+      [-0.327465, 0.755, 0.284253], [-0.338408, 0.761, 0.279771]],
+    [9633, "right", [-0.317605, 0.806176, 0.298061], [-0.236420, 0.835752, 0.347043],
+      [-0.328581, 0.803, 0.283276], [-0.341192, 0.809, 0.279871]],
+    [9626, "left", [-0.325937, 0.806176, 0.302178], [-0.336355, 0.835752, 0.396421],
+      [-0.325982, 0.803, 0.284191], [-0.340708, 0.809, 0.277803]],
+  ];
+  it.each(closes)("takes the exposed stack in the skewed pile at tick %i", (tick, hand, point, wrist, under, over) => {
+    const world = emptyWorld(config, 7, "live");
+    const low = stack("low", under, "You"), top = stack("top", over, "You");
+    world.tick = tick;
+    world.hands[hand].wrist.p = wrist;
+    world.things.list.push(low, top);
+    expect(dist(point, low.p)).toBeLessThan(dist(point, top.p));
+    expect(tablePort.near(world, point, 0.2, hand).map(s => s.id)).toEqual([top.id, low.id]);
+  });
   it("touches #8 before the concealed pot #11 even though #11's centre is 0.037 mm nearer", () => {
     const { world, low, top, picks } = replay();
     expect(dist(pinch, low.p)).toBeLessThan(dist(pinch, top.p));
