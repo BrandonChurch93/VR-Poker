@@ -28,20 +28,23 @@ export interface Stages {
    * it is made, before any cut). `release`: the tick it comes down on the felt and is let go to its push (the way's
    * downTick), -1 with none seen. `side`: the hand that carries it, 1 his left, -1 his right, 0 by the floor.
    * `restPlanned`: where that way ends. Of the slide's ticks with his hand not at the order: `carryNotHis` those
-   * before `release`, `coastNotHis` those from it on; `coastOff` the coast ticks on which the thing is not on the felt
+   * before `release` or with the thing still above the felt (the table lays it a tick after the way's own tick: on
+   * `release` it is read 6 mm up), `coastNotHis` those after, the thing on the felt; `coastOff` the coast ticks on which the thing is not on the felt
    * at its own resting height, is in a hand or is gone; `coastSteps` what it moved on each coast tick, in metres.
    * `restAt`, `restWhere`: where it is two ticks after it is his (the table reads the shop a tick late).
    */
   release: number; side: number; restPlanned: [number, number] | null; carryNotHis: number[]; coastNotHis: number[]; coastOff: number[]; coastSteps: number[]; restAt: [number, number] | null; restWhere: string;
+  /** Of `debits`, those of the Buys pressed `before` this one (oneBuy's fourth argument); 0 on a night of one Buy. */
+  debitsBefore: number;
 }
 
-/** One Buy of `item` on `pressTick` (ticks of the night) in seed's autoplayed night, stepped until the thing is his or the bound is past. */
-export const oneBuy = (seed: number, item: ShopItemId, pressTick: number): Stages => {
+/** One Buy of `item` on `pressTick` (ticks of the night) in seed's autoplayed night, stepped until the thing is his or the bound is past. `before`: other Buys pressed in the same night (other items, each on its own tick), so that this one is served to a later place. */
+export const oneBuy = (seed: number, item: ShopItemId, pressTick: number, before: readonly { item: ShopItemId; press: number }[] = []): Stages => {
   const night = startNight({ preset: "night.later", seed, autoplay: true });
   const w = night.engine.world;
   const shop = night.set.shop.engine();
-  night.setSource({ name: "scripted", at: (tick) => { const inputs = stillInputs(tick, config); if (tick - night.startTick === pressTick) inputs.presses.push(`shop.buy:${item}`); return inputs; } });
-  const s: Stages = { pressed: pressTick, ordered: -1, spent: [], reach: -1, slide: -1, bought: -1, takes: [], takeTicks: 0, hisSteps: {}, lines: [], dealTicks: 0, residual: [], ordersBefore: 0, debits: 0, residualWhy: {}, handAway: 0, ownLines: [], comes: 0, away: {}, awayTicks: 0, awayIdle: [], awayRuns: 0, stepHeld: 0, slideNotHis: [], slideBy: {}, release: -1, side: 0, restPlanned: null, carryNotHis: [], coastNotHis: [], coastOff: [], coastSteps: [], restAt: null, restWhere: "" };
+  night.setSource({ name: "scripted", at: (tick) => { const inputs = stillInputs(tick, config); if (tick - night.startTick === pressTick) inputs.presses.push(`shop.buy:${item}`); for (const b of before) if (tick - night.startTick === b.press) inputs.presses.push(`shop.buy:${b.item}`); return inputs; } });
+  const s: Stages = { pressed: pressTick, ordered: -1, spent: [], reach: -1, slide: -1, bought: -1, takes: [], takeTicks: 0, hisSteps: {}, lines: [], dealTicks: 0, residual: [], ordersBefore: 0, debits: 0, residualWhy: {}, handAway: 0, ownLines: [], comes: 0, away: {}, awayTicks: 0, awayIdle: [], awayRuns: 0, stepHeld: 0, slideNotHis: [], slideBy: {}, release: -1, side: 0, restPlanned: null, carryNotHis: [], coastNotHis: [], coastOff: [], coastSteps: [], restAt: null, restWhere: "", debitsBefore: 0 };
   let uid = "";
   let restY = 0;
   let thingWas: readonly number[] | null = null;
@@ -52,7 +55,7 @@ export const oneBuy = (seed: number, item: ShopItemId, pressTick: number): Stage
     const o = shop.buying.queue.find((q) => q.itemId === item);
     if (now <= pressTick) s.ordersBefore += shop.buying.queue.length + w.shop.bought.length;
     if (s.ordered < 0 && o) s.ordered = now;
-    for (const h of w.game.happenings) if (h.kind === "money_spent") { s.debits += 1; if (h.what === item) s.spent.push(now); }
+    for (const h of w.game.happenings) if (h.kind === "money_spent") { s.debits += 1; if (h.what === item) s.spent.push(now); else if (before.some((b) => b.item === h.what)) s.debitsBefore += 1; }
     if (s.reach < 0 && o?.phase === "reaching_under") s.reach = now;
     if (o?.phase === "reaching_under") {
       const g = computeServeGate(w);
@@ -78,7 +81,7 @@ export const oneBuy = (seed: number, item: ShopItemId, pressTick: number): Stage
       if (way && s.release < 0) { s.release = way.downTick - night.startTick; s.side = way.side; s.restPlanned = [way.rest[0], way.rest[2]]; restY = way.down[1]; }
       const at = thing ? [thing.p[0], thing.p[1], thing.p[2]] : null;
       if (!(w.men.Sal.action === "serve" && w.men.Sal.args[0] === o.uid)) {
-        if (s.release < 0 || now < s.release) s.carryNotHis.push(now);
+        if (s.release < 0 || now < s.release || !thing || thing.p[1] - restY > 1e-9) s.carryNotHis.push(now);
         else {
           s.coastNotHis.push(now);
           s.coastSteps.push(at && thingWas ? Math.hypot(at[0] - thingWas[0], at[1] - thingWas[1], at[2] - thingWas[2]) : Number.NaN);

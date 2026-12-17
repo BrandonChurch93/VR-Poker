@@ -228,6 +228,16 @@ describe("a thing let go on the felt coasts to its place with his hand gone: the
     expect(coastFaultsOf(s)).toEqual([]);
   }, 120_000);
 
+  it("the same from his right hand: seed 18, a glass pressed on tick 30 and the lighter on 3930, served to the player's left; his body goes to read a hand after the come-down and the thing coasts to its place", () => {
+    const s = oneBuy(18, "lighter", 3930, [{ item: "glass", press: 30 }]);
+    console.log(`MEASURED: seed 18, a glass on 30, the lighter on 3930: the slide ${s.slide}, the come-down ${s.release}, his on ${s.bought}; the hand ${s.side === 1 ? "his left" : s.side === -1 ? "his right" : "none"}; ticks not his in the carry ${s.carryNotHis.length}, in the coast ${s.coastNotHis.length} (${s.coastNotHis.join(",")}), moving ${s.coastSteps.map((d) => (d * 1000).toFixed(2)).join(", ")} mm; his body in ${JSON.stringify(s.slideBy)}; planned ${s.restPlanned?.map((v) => (v * 1000).toFixed(0)).join(",")}, lies ${s.restAt?.map((v) => (v * 1000).toFixed(0)).join(",")} (${s.restWhere}); debits ${s.debits}, ${s.debitsBefore} of them the glass's.`);
+    expect(s.side, "the hand that carries it: his right").toBe(-1);
+    expect(s.coastNotHis.length, "the night is the case: his hand goes in the coast").toBeGreaterThan(0);
+    expect(s.slideNotHis, "and they are all the slide's ticks not his").toEqual(s.coastNotHis);
+    expect(s.debitsBefore, "the glass paid for once").toBe(1);
+    expect(coastFaultsOf({ ...s, debits: s.debits - s.debitsBefore })).toEqual([]);
+  }, 120_000);
+
   it("the control, a slide that is not cut: no tick of it without his hand, the same come-down and place, nothing to coast", () => {
     const s = oneBuy(18, "flare", 30);
     expect([s.slideNotHis, s.carryNotHis, s.coastNotHis]).toEqual([[], [], []]);
@@ -248,4 +258,32 @@ describe("a thing let go on the felt coasts to its place with his hand gone: the
     expect(coastFaultsOf({ ...s, debits: 2 }), "a second debit").toHaveLength(1);
     expect(coastFaultsOf({ ...s, coastNotHis: Array.from({ length: PUSH_TICKS + 1 }, (_, n) => s.release + n), coastSteps: [] }), "a coast longer than the push").toHaveLength(1);
   }, 120_000);
+});
+
+// A RIGHT-HAND SERVE CUT IN ITS CARRY BY A MUST OF THE SAME HAND, KEPT RED (the lead's B9810 and B9813, Dec 16, 2026:
+// "test any right-hand serve against these musts with actual reachable right-hand landing seeds"). One Buy alone is
+// never served by his right hand (MEASURED: all 18 things at the three cut moments above go to the player's right,
+// his left hand; the boombox by the floor). A second Buy is: with a glass bought first the lighter's place is the
+// player's left (src/scenes/table/serve-places.json, its 2nd place), and the table gives it to his RIGHT hand.
+// MEASURED over 76 such nights (seeds 18, 6, 41, 166; a glass on tick 30, the lighter every 300 ticks from 630 to
+// 6,030): all 76 by his right hand, 3 cut by "read a hand" (the player's hand shown, a step with no date), 2 of them
+// in the carry, the thing in the air with no hand at it for 30 and 19 ticks. That must keys his right hand too
+// (STATED: src/scenes/sal/puppet/actions.ts, not this unit's): one hand cannot do both. No line is changed for
+// these rows and no bar is moved: a fault as shipped, beside the three above, apart from every clean row of this file.
+describe("a right-hand serve cut in its carry by a must of his right hand: two nights where the thing goes on unheld (a fault as shipped, RED; B9810)", () => {
+  const CUTS: readonly { seed: number; press: number }[] = [
+    { seed: 18, press: 4230 },
+    { seed: 41, press: 3630 },
+  ];
+  for (const c of CUTS) {
+    it(`seed ${c.seed}, a glass pressed on tick 30 and the lighter on tick ${c.press}`, () => {
+      const s = oneBuy(c.seed, "lighter", c.press, [{ item: "glass", press: 30 }]);
+      console.log(`MEASURED: seed ${c.seed}, a glass on 30, the lighter on ${c.press}: the reach ${s.reach}, the slide ${s.slide}, the come-down ${s.release}, his on ${s.bought}; the hand ${s.side === 1 ? "his left" : s.side === -1 ? "his right" : "none"}, to ${s.restPlanned?.map((v) => (v * 1000).toFixed(0)).join(",")}; ticks not his in the carry ${s.carryNotHis.length} (${s.carryNotHis[0] ?? "none"} to ${s.carryNotHis[s.carryNotHis.length - 1] ?? "none"}), in the coast ${s.coastNotHis.length}; his body in ${JSON.stringify(s.slideBy)}; debits ${s.debits}, ${s.debitsBefore} of them the glass's.`);
+      expect(s.bought, "the thing is his").toBeGreaterThan(0);
+      expect(s.side, "the hand that carries it: his right").toBe(-1);
+      expect([s.spent.length, s.debits - s.debitsBefore, s.debitsBefore], "each price spent once").toEqual([1, 1, 1]);
+      expect(Object.keys(s.slideBy), "what takes his body in the slide").toEqual(["read a hand"]);
+      expect(coastFaultsOf({ ...s, debits: s.debits - s.debitsBefore }), "no tick of the carry with his hand not at the thing").toEqual([]);
+    }, 120_000);
+  }
 });
