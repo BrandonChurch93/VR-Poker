@@ -738,6 +738,47 @@ describe("by ear: an order lost for dollars inside G1.02's lockout begins no lin
     }, 60_000);
   }
 
+  // A struck Buy and a queued order can both fail while Sal is waiting to speak.
+  // The tap uses the tick before the stepped world; an order leaving uses the
+  // shop's settlement tick. Do not count an earlier reply as a second refusal.
+  it("B10877: seed 166, Sal answers the darts tap once as the clippers leave unpaid", () => {
+    expect(said, "list read").toMatch(/THE LIST READ/);
+    const bill: NonNullable<Tally["bill"]> = { offers: [], debits: [], antes: [], deliveries: [] };
+    const tally: Tally = { bill, served: [], byTheGuard: -1, lastTick: -1, over: false, noOrder: [], replies: [], shortTicks: [] };
+    const got = playNight(166, false, 100_000, undefined, MADE_EAR_TICKS, tally);
+    expect([tally.over, tally.lastTick, tally.byTheGuard]).toEqual([true, 30566, 0]);
+    expect(tally.noOrder!.filter(p => p.pressed === 22231)).toEqual([{
+      item: "darts", pressed: 22231, events: ["buy.short"], dollars: 20, standing: 2,
+      free: 0, price: 20, nightOver: false,
+    }]);
+    expect(got).toHaveLength(1);
+    const order = got[0]!;
+    expect(order).toMatchObject({
+      item: "clippers", pressed: 19831, left: 22255, dollars: 20, price: 30, by: "short",
+      events: ["buy.short"], eventsBefore: [], shortsBefore: 59, shortsListed: 1,
+      word: "NO MONEY", ticksSaid: PLATE_TICKS, after: "BUY", apart: 0,
+      lastG102: 13017, earLines: ["G1.02@22254"], earComing: 0,
+    });
+    const tap = 22231 - 1;
+    expect(tally.shortTicks!.filter(t => t >= tap && t <= order.left)).toEqual([tap, order.left]);
+    expect(tap - order.lastG102!).toBeGreaterThanOrEqual(LOCKOUT_TICKS);
+    expect(tally.replies!.filter(r => r.observed >= tap)).toEqual([{
+      speaker: "Sal", line: EAR_LINE, moment: EAR_MOMENT, raised: tap, began: order.left - 1, observed: order.left,
+    }]);
+    expect(tally.lastTick - order.left).toBeGreaterThanOrEqual(MADE_EAR_TICKS);
+    expect(tally.served).toHaveLength(17);
+    expect(tally.served.filter(s => s.pressed === order.pressed || s.pressed === tap + 1)).toEqual([]);
+    const prices = tally.served.map(({ item }) => ({ item, dollars: SHOP_ITEMS.find(i => i.id === item)!.price }));
+    expect(bill.deliveries).toEqual(prices);
+    expect(bill.debits.map(({ item, dollars }) => ({ item, dollars }))).toEqual(prices);
+    expect(bill.debits.reduce((sum, d) => sum + d.dollars, 0)).toBe(390);
+    for (const [i, sale] of tally.served.entries()) {
+      const { tick } = bill.debits[i]!;
+      expect(tick).toBeGreaterThanOrEqual(sale.pressed);
+      expect(tick).toBeLessThanOrEqual(sale.served);
+    }
+  }, 60_000);
+
   // The other case, on a night made for it. No night of ONE press was found: the shop keeps the dollars of the
   // orders in line aside, so an order leaves for dollars only when the cards take them while it waits, and one
   // order alone is served before they do (MEASURED Dec 6: the eight nights of the list played 60,000 ticks with no

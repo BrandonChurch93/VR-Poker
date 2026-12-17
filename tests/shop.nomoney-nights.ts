@@ -96,6 +96,11 @@ interface Bill {
 export interface Tally {
   /** Optional cross-check of the queue against the prices, the game and the delivery history. */
   bill?: Bill;
+  /** A reply may belong to a previous rejected tap. Keep the cause as well as the first word.
+   * observed is the step after the engine ran; raised and began are on the script's clock. */
+  replies?: { speaker: string; line: string; moment: string | null; raised: number | null; began: number; observed: number }[];
+  /** Engine clock of every buy.short, including taps that never became orders. */
+  shortTicks?: number[];
   served: { item: ShopItemId; pressed: number; served: number }[];
   byTheGuard: number;
   lastTick: number;
@@ -141,6 +146,11 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
     }
     stands.after(tick);
     const begun = w.talk.started.filter((s) => s.lineId === EAR_LINE || s.momentId === EAR_MOMENT);
+    if (tally?.replies) for (const s of begun) tally.replies.push({
+      speaker: s.speaker, line: s.lineId, moment: s.momentId, observed: tick,
+      raised: s.setOffTick === undefined ? null : s.setOffTick - night.startTick,
+      began: s.startTick - night.startTick,
+    });
     const standing = seen.size;
     for (const o of shop.buying.queue) {
       const row = seen.get(o.orderId) ?? { item: o.itemId, pressed: tick, phase: o.phase };
@@ -203,6 +213,7 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
     }
   }
   if (tally) {
+    if (tally.shortTicks) tally.shortTicks = shop.raisedEvents.filter(e => e.event === "buy.short").map(e => e.tick - night.startTick);
     if (tally.bill) tally.bill.deliveries = shop.buying.purchaseHistory.map(o => ({ item: o.itemId, dollars: o.priceDollars }));
     tally.byTheGuard = shop.fullOrders.length;
     tally.lastTick = w.tick - night.startTick;
