@@ -658,3 +658,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - Tip 42cd92969325 (d37aef8a63 way, 44cb72c779 reach guard, 42cd929693 tests). MEASURED: witness 7 passed; awardride SEED=3 exit 0; base 63e5385a69 SEED=3 exit 1 (roll.Sal.0 56796 unregistered).
 - Order pressed 56794 beside Sal's raise 56797: order spent once, taken 56976, owed ticks off 0; exit 1 on one row: Sal pot 111347 stack.Donnie.10 step 60.7 mm (bar 60), owner UNKNOWN, base run queued.
 - A headset: UNKNOWN. Nothing MET.
+
+### Dec 16, 10:12 PM MT, B9725 (heartbeat)
+- STATED: the lead's B9725 puts Sal's ante out of his roll (seed 9, tick 22929) before the first pile. First-pile trial edits kept off-tree as a patch, uncommitted.
+- MEASURED (probe, d0e431a6e6, night.first seed 9): break on 22929 for an ante; shape stacks 1, worth 5, lying 0, loose 0; his action ante.2 22932 to 22984; four change (Sal.16 to .19) go alone from his hold point to piles 1, 0, 1, 0; nothing stamped his hand's.
+- UNKNOWN: a way of his hand for it; a headset.
