@@ -826,3 +826,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED g_20 on Q39 b6b2cce8a1: 24 of 25 files passed; table.topupland:154 2 rows red (136 and 270 stack-ticks), the same 2 rows on O 759601b5bd. 1,784 s.
 - MEASURED Q42 fd973bf2ae: tsc 0; table.sim + table.takeoff 82/82; both played checks exit 0.
 - Built by index, not run: T9 6bc0d7ff8d (shop.cooloff test), M1 4b95e7cd0a (men's reach patch, isolated, held), G1 e6df0e2378, G2 b5d83731f6. Mail 2219 to the lead. Nothing is called MET.
+
+9:22 AM MT Dec 17. Heartbeat. Private only, nothing pushed but this note.
+- STAGED by index: A1 2dc632b4fd (Q41 + the lead's acts.ts change), candidate chain on Q42: CA db5f9e6f0c, CK 9df1d1f619, CP 976d0ad17f, CG 0b247dee1c (A1 + K1..K4 + B10268 + G1/G2). Not run yet.
+- SENT: Q42 browser manifest (124 files, tags) and reset point to stereo_replay_builder and the lead. MEASURED: Sal's four GLB blobs equal on O, Q39, Q42.
+- Lane order now: K4, CG, A1, PX2, G1/G2, rest of chg11, T9, probes, KY2, lists. A real headset: UNKNOWN.
