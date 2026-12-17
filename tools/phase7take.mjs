@@ -37,8 +37,10 @@
 //      entering the hand (ante_paid, deal_done) -> Round 1 betting (move) -> draw/replacements (cards_swapped)
 //      -> Round 2 betting (move) -> show (showdown_started, hand_shown) -> settlement (pot_ended, pot_pushed, hand_ended).
 //   4. Post-settlement real-hand Gag 3: fingertip-tap house card to buy extinguisher (buy.card, buy.extinguisher),
-//      wait for Sal to slide it onto the felt, the right hand takes it, brings it to a working place within the
-//      arm, turns the wrist until the shop's own nozzle line (src/shop/stream.ts) is on Sal's head, closes the
+//      wait (on the world, not on a count of ticks: B9311) until the money is away, the thing lies asleep on the
+//      felt and the dealer's hands are off the buy; the eight events of the buy are marked on their ticks and
+//      a wrong order (pay first) is a fault that names both ticks. Then the right hand takes it, brings it to a
+//      working place within the arm, turns the wrist until the shop's own nozzle line (src/shop/stream.ts) is on Sal's head, closes the
 //      index finger (use.extinguisher.blast.sal + Sal.frostUntil) and keeps it in the hand to the take's end.
 //
 // Standard vr-poker-world-take output can be passed directly to unmodified:
@@ -72,6 +74,59 @@ export const PHASE7_MAX_SECONDS = 240;
 /** B8667: the most the take waits, after the item's work, for the talk and the item's release to end. */
 export const PHASE7_TAIL_MOST_SECONDS = 20;
 export const PHASE7_REQUIRED_GAGS = ["lighter.flick", "peanut.eat", "use.extinguisher.blast.sal"];
+/**
+ * THE BUY, PAY FIRST (the lead's B9311, Dec 16, 2026): its eight events in the order the table must show them.
+ * Each is read from the world on the tick it happens (never from a count of ticks): the order placed on the house
+ * card; a stack of the price changed seats at the dealer's touch (src/scenes/table/owed.ts); every stack of the
+ * price out of the game and no part of the price still owed; the dealer reaching under for the thing
+ * (world.shop.serve.phase "reaching_under"); the thing lying asleep; the grip settled on it; the index finger
+ * closed on it; the blast raised.
+ */
+export const PHASE7_BUY_ORDER = ["order", "moneyPickedUp", "moneyAway", "serve", "itemAsleep", "grip", "press", "blast"];
+export const PHASE7_BUY_SAID = {
+  order: "the order placed",
+  moneyPickedUp: "the money picked up",
+  moneyAway: "the money away",
+  serve: "the dealer's reach under for the thing",
+  itemAsleep: "the thing lying still on the felt",
+  grip: "the grip settled on the thing",
+  press: "the index finger closed on the thing",
+  blast: "the blast",
+};
+// The safety stop of the wait for the buy, counted from the hand's end, where the buy begins. MEASURED at
+// c398e78be (delivery before pickup), ticks from the hand's end to the dealer's hands at rest after both:
+// seed 1987: 1,237; seed 1: 1,237; seed 2: 1,101; seed 3: 927; seed 27: 1,103. About twice the slowest: 40 s (2,400 ticks).
+export const PHASE7_BUY_MOST_SECONDS = 40;
+/** The dealer's actions that are his hands on the buy: the take waits them out before the player's hand goes in. */
+export const PHASE7_DEALER_BUSY = ["serve", "take the money"];
+
+/**
+ * What is wrong with the buy's order, or nothing. `buy.marks` holds the take tick of each event of
+ * PHASE7_BUY_ORDER (null: it never happened). An event that happened before one the rule puts ahead of it is
+ * named with both ticks; an event that never happened is named; a wait that ran to its most says what it waited for.
+ * `buy.dealerBusy` holds each span of a man's "serve" or "take the money" (man, action, phase, from, to): a "serve"
+ * begun before the money is away is a fault as well (B9325).
+ */
+export const buyOrderFaultsOf = (buy) => {
+  if (!buy || !buy.marks) return ["the buy's order of events was not measured"];
+  const out = [];
+  const at = buy.marks;
+  const had = PHASE7_BUY_ORDER.filter((k) => Number.isInteger(at[k]));
+  for (const k of PHASE7_BUY_ORDER) if (!had.includes(k)) out.push(`the buy: ${PHASE7_BUY_SAID[k]} never happened in the take`);
+  for (let i = 0; i < had.length; i++) {
+    const late = had.slice(0, i).filter((k) => at[k] > at[had[i]]);
+    if (late.length) out.push(`pay-first order broken: ${PHASE7_BUY_SAID[had[i]]} (take tick ${at[had[i]]}) came before ${late.map((k) => `${PHASE7_BUY_SAID[k]} (take tick ${at[k]})`).join(" and ")}`);
+  }
+  // B9325: his body too. No man is in "serve" before the money is away: a span of "serve" that began before it (one
+  // step of his body is enough: by the men's plan a hand leaves the rail in it) is named with its ticks and its phase.
+  for (const d of buy.dealerBusy ?? []) {
+    if (d.action !== "serve" || (Number.isInteger(at.moneyAway) && d.from >= at.moneyAway)) continue;
+    out.push(`pay-first order broken: ${d.man}'s body was in "serve"${d.phase ? ` (${d.phase})` : ""} from take tick ${d.from} to ${d.to}, before ${PHASE7_BUY_SAID.moneyAway} (${Number.isInteger(at.moneyAway) ? `take tick ${at.moneyAway}` : "never"})`);
+  }
+  if (buy.capHit) out.push(`the buy waited its most, ${buy.mostTicks} ticks from take tick ${buy.fromTick}, and was still waiting for ${buy.waitingFor.join(", ")}`);
+  return out;
+};
+
 /** The extinguisher's work: the hand, the man, and the index finger's closings as [ticks after the settle, ticks closed] (as tools/phase6takes.mjs, extinguisher-sal). */
 export const PHASE7_ITEM_WORK = { hand: "right", man: "Sal", closings: [[0, 12], [32, 75]] };
 
@@ -259,6 +314,8 @@ export const phase7FaultsOf = (m) => {
     }
   }
   if (!m.bought.includes("extinguisher")) out.push("extinguisher was not bought via real fingertip tap");
+  // B9311: pay first. The eight events of the buy in their order, each read from the world.
+  out.push(...buyOrderFaultsOf(m.buy));
   if (m.salFrostUntil === null) out.push("Sal.frostUntil was not set by extinguisher blast");
   if (m.lines < 20) out.push(`only ${m.lines} banter lines said (expected >= 20)`);
   // B8650: the page's night, every line with a voice file as long as that file
@@ -386,11 +443,14 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     if (typeof fu === "number" && (salFrostUntil === null || fu > salFrostUntil)) salFrostUntil = fu;
   };
 
+  /** The buy's reader (B9311), set when the buy begins: called on every tick from then to the take's end. */
+  let buyRead = null;
   const stepN = (n) => {
     for (let i = 0; i < n; i++) {
       engine.step(1);
       t += 1;
       write(t);
+      if (buyRead) buyRead();
     }
   };
 
@@ -491,19 +551,64 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   let boughtThingId = null;
   let servedTick = null;
   const item = { ...PHASE7_ITEM_WORK, thing: null, heldFromTick: null, heldTicks: 0, notHeldTicks: 0, place: null, kept: null, turnDeg: null, closings: [], lowestOverFeltMm: null, lowestByShapeMm: null, lowestByShapeTick: null, ledMostM: null, aimedNozzle: hw.stream !== null };
+  // B9311: the buy's eight events, each marked on the tick the world shows it (take ticks), and what it waited.
+  const buy = { marks: Object.fromEntries(PHASE7_BUY_ORDER.map((k) => [k, null])), log: [], fromTick: null, mostTicks: PHASE7_BUY_MOST_SECONDS * hz, waitedTicks: null, capHit: false, waitingFor: [], phases: { taking_payment: null, reaching_under: null, sliding: null }, priceStacks: [], dealerBusy: [], dealerAtRestTick: null };
+  const mark = (k, tick = t) => {
+    if (buy.marks[k] !== null) return;
+    buy.marks[k] = tick;
+    buy.log.push([tick, k]);
+  };
+  const isPriceStack = (x) => x.kind === "stack" && x.data?.owedKind === "purchase";
+  const stacksBefore = new Set(world.things.list.filter(isPriceStack).map((x) => x.id));
+  const dealerBusyNow = () => Object.entries(world.men ?? {}).filter(([, man]) => PHASE7_DEALER_BUSY.includes(man?.action) && (man.action !== "take the money" || man.args?.[0] === "purchase")).map(([name, man]) => ({ what: `${name}: ${man.action}`, man: name, action: man.action, phase: man.action === "serve" && typeof man.args?.[1] === "string" ? man.args[1] : null }));
+  /** What the buy still waits for before the player's hand goes in: nothing is the go. */
+  const buyWaitsFor = () => [
+    ...(buy.marks.itemAsleep === null ? [PHASE7_BUY_SAID.itemAsleep] : []),
+    ...(buy.marks.moneyAway === null ? [PHASE7_BUY_SAID.moneyAway] : []),
+    ...dealerBusyNow().map((x) => `the dealer's hands at rest (${x.what})`),
+  ];
   if (!stopBeforeHand) {
+    buy.fromTick = t;
+    buyRead = () => {
+      const shop = world.shop;
+      if (shop.orders.some((o) => o.item === "extinguisher") || shop.serve?.item === "extinguisher" || shop.bought.some((b) => b.item === "extinguisher")) mark("order");
+      const phase = shop.serve?.item === "extinguisher" ? shop.serve.phase : null;
+      if (phase && phase in buy.phases && buy.phases[phase] === null) buy.phases[phase] = t;
+      if (phase === "reaching_under") mark("serve");
+      const stacks = world.things.list.filter((x) => isPriceStack(x) && !stacksBefore.has(x.id));
+      for (const x of stacks) if (!buy.priceStacks.includes(x.id)) buy.priceStacks.push(x.id);
+      if (stacks.length) mark("moneyPickedUp");
+      // away: the price was owed, no part of it is owed any more, and every stack that paid it is out of the game
+      const owed = (world.things.owed ?? []).some((r) => r.kind === "purchase" && r.what === "extinguisher" && r.stacks > 0);
+      if (buy.marks.moneyPickedUp !== null && !owed && stacks.every((x) => x.where === "away")) mark("moneyAway");
+      const busy = dealerBusyNow();
+      // each span of a man's action with its first and last tick (and, of a "serve", the phase it began in)
+      for (const b of busy) {
+        const going = buy.dealerBusy.find((d) => d.what === b.what && d.to === t - 1);
+        if (going) going.to = t;
+        else buy.dealerBusy.push({ ...b, from: t, to: t });
+      }
+      if (shopEvents().includes("use.extinguisher.blast.sal")) mark("blast");
+    };
     ctrl.useCardBuy(EXTINGUISHER_BUY_STEPS, world.tick);
-    for (let i = 0; i < 20 * hz; i++) {
+    // No count of ticks decides when the hand goes in: the thing lies asleep, the money is away, and the dealer's
+    // hands are off the buy. The most is a safety stop; reaching it is a fault that says what was waited for.
+    for (let i = 0; i < buy.mostTicks; i++) {
       stepN(1);
       if (boughtThingId === null) {
         const thing = world.things.list.find((x) => !beforeThings.has(x.id) && x.id.startsWith("bought") && x.asleep);
         if (thing) {
           boughtThingId = thing.id;
           servedTick = t;
+          mark("itemAsleep");
         }
       }
-      if (boughtThingId !== null && t >= servedTick + Math.round(2.5 * hz)) break;
+      if (buyWaitsFor().length === 0) break;
     }
+    buy.waitedTicks = t - buy.fromTick;
+    buy.waitingFor = buyWaitsFor();
+    buy.capHit = buy.waitingFor.length > 0;
+    if (!buy.capHit) buy.dealerAtRestTick = t;
   }
   const side = item.hand;
   const heldNow = () => boughtThingId !== null && world.hands[side].holds === boughtThingId;
@@ -531,6 +636,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     for (let i = 0; i < 300 && !(heldNow() && world.hands[side].gripBlend >= 1); i++) stepN(1);
     if (heldNow()) {
       item.heldFromTick = t;
+      mark("grip");
       const plan = hw.workPlan(world, { side, man: item.man, thingId: boughtThingId, from: ctrl.lastIn()[side], closings: item.closings.length ? item.closings : PHASE7_ITEM_WORK.closings });
       item.place = plan.place;
       item.kept = plan.kept;
@@ -543,7 +649,10 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
       for (let i = 0; i < plan.ticks; i++) {
         ledCounts = ctrl.ledTicks() > HANDWORK.carryTicks;
         // what the nozzle is on, read on the tick before the index finger closes (the engine reads the same pose)
-        if (closeAt.has(ctrl.ledTicks())) item.closings.push(hw.closingRead(world, { side, man: item.man, item: "extinguisher", t: t + 1 }));
+        if (closeAt.has(ctrl.ledTicks())) {
+          item.closings.push(hw.closingRead(world, { side, man: item.man, item: "extinguisher", t: t + 1 }));
+          mark("press", t + 1);
+        }
         stepHeld(1);
       }
     }
@@ -644,6 +753,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     salFrostUntil,
     gags,
     item,
+    buy,
     reach: { ...meter.measures(), pokerLeanBy: !lean ? "nobody" : hw.scriptLeans ? "the game's own script" : "the tool, by the game's rule" },
     lines: world.talk.said - saidBefore,
     lineTiming: lineTimingOf(startedLines, (id) => sound.lineSeconds(id), hz, listRead),
@@ -702,6 +812,7 @@ export const run = async (argv) => {
       `handMoves=${m.handSliceChanges}, lines=${m.lines} (${m.lineTiming.timed}: ${m.lineTiming.fromFiles} of ${m.lineTiming.rows} started last their files' lengths, ${m.lineTiming.noFile.length} with no file; the last sound waited for ends at tick ${m.end.lastSoundingTick}${m.end.lastLine ? ` (the last line ${m.end.lastLine.id} at ${m.end.lastLine.endsTick})` : ""}, the take waited ${m.end.waitedTicks} ticks for it, ${m.end.cut.length} cut by the end), presses=0, gags=[${m.events.join(", ")}], Sal.frostUntil=${m.salFrostUntil}, ${sc}, ` +
       `reach of the arm ${m.reach.armM} m: left ${m.reach.left.mostM} m (tick ${m.reach.left.tick}), right ${m.reach.right.mostM} m (tick ${m.reach.right.tick}), ticks past it ${m.reach.left.ticksPastArm} and ${m.reach.right.ticksPastArm}, lean ${m.reach.lean ? `${m.reach.eyesMovedM} m at the most` : "off"}, the poker hand's lean by ${m.reach.pokerLeanBy}, ` +
       `peanut eaten at tick ${m.gags.peanut?.eatenTick ?? "never"}, extinguisher: wrist turn ${m.item.turnDeg ?? "?"} degrees, ${m.item.lowestByShapeMm ?? "?"} mm over the felt at its lowest, ${m.item.notHeldTicks} ticks not held, ` +
+      `the buy (take ticks, in the order pay-first asks): ${PHASE7_BUY_ORDER.map((k) => `${k} ${m.buy.marks[k] ?? "never"}`).join(", ")}; waited ${m.buy.waitedTicks ?? 0} of ${m.buy.mostTicks} ticks for it, ` +
       `elapsed=${m.elapsedSec}s, rss=${m.rssMb}MB` +
       (outPath ? ` -> ${shown(outPath)} (${takeSha256.slice(0, 12)}, ${(bytes / 1e6).toFixed(1)} MB)` : " (no-write)"),
   );
