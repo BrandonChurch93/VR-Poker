@@ -622,6 +622,30 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const d = ray();
     const cards = port.playerCards(world);
     let best: { shape: ThingShape; t: number; off: number } | null = null;
+    // A BOOMBOX IS POINTED AT ON ANY FACE OF ITS OWN BOX THE EYES SEE (the lead's B9696). It is 45 cm wide and 30
+    // tall and its `radius` is half its depth, 8.2 cm: from the seat the third one's top lies 10 cm off the ball
+    // about its middle, so the pointer on it named nothing (MEASURED, tests/hands.mouse-boombox-top.test.ts).
+    // `enter` is how far along the ray its nearest face is met. No other kind's pick is made wider by this.
+    const boxes: { shape: ThingShape; t: number; off: number; enter: number }[] = [];
+    const boxEnter = (shape: ThingShape): number | null => {
+      const o = rot(qConj(shape.q), sub(headAt, shape.p));
+      const v = rot(qConj(shape.q), d);
+      let t0 = 0;
+      let t1 = Infinity;
+      for (let i = 0; i < 3; i++) {
+        const half = shape.boxHalf![i]!;
+        if (Math.abs(v[i]!) < 1e-9) {
+          if (Math.abs(o[i]!) > half) return null;
+          continue;
+        }
+        const a = (-half - o[i]!) / v[i]!;
+        const b = (half - o[i]!) / v[i]!;
+        t0 = Math.max(t0, Math.min(a, b));
+        t1 = Math.min(t1, Math.max(a, b));
+        if (t0 > t1) return null;
+      }
+      return t0 > 0 ? t0 : null; // (eyes inside a box point at nothing of it)
+    };
     for (const shape of everything(world)) {
       // The row lying on the felt is taken by a press on any of its cards (each card's own rectangle and
       // ROW_RIM_M around it), not by a press near the one point the hand closes on: the row is 36 cm wide.
@@ -651,10 +675,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const t = dot(to, d);
       if (t <= 0) continue;
       const off = len(sub(to, scale(d, t)));
+      if (shape.kind === "boombox" && shape.boxHalf) {
+        const enter = boxEnter(shape);
+        if (enter === null) continue;
+        boxes.push({ shape, t, off, enter });
+        continue;
+      }
       if (off > Math.max(shape.radius, 0.025)) continue;
       // the one the pointer is most squarely on (the cards of a fan overlap); then the nearer one
       if (!best || off < best.off - 1e-9 || (Math.abs(off - best.off) <= 1e-9 && (t < best.t - 1e-9 || (Math.abs(t - best.t) <= 1e-9 && shape.id < best.shape.id)))) best = { shape, t, off };
     }
+    // The boombox whose face the ray meets first. A thing the pointer is on in its own ring, any part of which is
+    // nearer the eyes than that face, keeps the press (a lighter on the floor before it); one wholly behind the
+    // face is not seen there, and the box is taken.
+    boxes.sort((a, b) => a.enter - b.enter || (a.shape.id < b.shape.id ? -1 : 1));
+    const box = boxes[0];
+    if (box && (!best || best.t - Math.max(best.shape.radius, best.shape.halfHeight, best.shape.halfLength ?? 0) > box.enter)) best = { shape: box.shape, t: box.t, off: box.off };
     // From the seat a small thing behind an empty bowl can be closer to this
     // ray than the bowl's center. A press through the opening cannot name a
     // thing below the rim beyond its wall. Keep direct presses beside it.
