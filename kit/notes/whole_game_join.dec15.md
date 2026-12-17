@@ -821,3 +821,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED (index only, not run): PX1 3e2db537b3 = T8 + Q42 (proof index, no conflict); PX2 6b233382d4 = PX1 + the lead's B10268; K1 to K4 b7bf7854a9 = Q41 + B10304 sibling, B10308, two regression test files.
 - g_20 on Q39 still running (3 of 25 files ended after 17 min). Queue behind it: Q42 checks, 11 changed files, K4, PX2, boombox probe, rest of g_08/03/11/07, g_00.
 - Lists by the lead's B10315: g_09/10 shop, g_12/13 talk, g_01/02 table, g_04/05 men, g_06 the lead, g_16 to 18 stereo. Nothing pushed but notes. Nothing is called MET.
+
+### 9:04 AM MT Dec 17: g_20 and Q42 read
+- MEASURED g_20 on Q39 b6b2cce8a1: 24 of 25 files passed; table.topupland:154 2 rows red (136 and 270 stack-ticks), the same 2 rows on O 759601b5bd. 1,784 s.
+- MEASURED Q42 fd973bf2ae: tsc 0; table.sim + table.takeoff 82/82; both played checks exit 0.
+- Built by index, not run: T9 6bc0d7ff8d (shop.cooloff test), M1 4b95e7cd0a (men's reach patch, isolated, held), G1 e6df0e2378, G2 b5d83731f6. Mail 2219 to the lead. Nothing is called MET.
