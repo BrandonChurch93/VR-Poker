@@ -75,6 +75,16 @@ interface Naming {
   /** His action through the take-off, each change by age. */
   acts: string[];
   act: string;
+  /** B9675 (the lead: "both absolute and relative"), no bar: the hand less HIS ACTION ALONE on the same tick. */
+  rel: { age: number; m: number };
+  relTip: { age: number; m: number };
+  relOver: string[];
+  /** His action alone on the take-off's ticks: its own steps, and how far the wrist stands from it. */
+  aloneWrist: { age: number; m: number };
+  aloneTip: { age: number; m: number };
+  aloneOver: string[];
+  offMost: { age: number; m: number };
+  offEnd: number;
   /** Row 4 as measured, and every row that failed. */
   seek: string[];
   fails: string[];
@@ -92,6 +102,11 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
   const man = await joinFromDisk(tier);
   seatSal(man, config);
   man.stepped = false;
+  // HIS ACTION ALONE (B9675): a second man of the tier on the same seat, drawn on every tick of the same world
+  // with nothing named by the shop. What he does where no take-off is drawn, on its whole steps as he draws it.
+  const alone = await joinFromDisk(tier);
+  seatSal(alone, config);
+  alone.stepped = false;
   const EYE = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
   const down = (-35 * Math.PI) / 360;
   const head = { p: EYE, q: [Math.sin(down), 0, 0, Math.cos(down)] };
@@ -143,6 +158,9 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
   const tips = { L: FINGERS.map((f) => man.root.getObjectByName(`${f}_3_L`)!), R: FINGERS.map((f) => man.root.getObjectByName(`${f}_3_R`)!) };
   const handBones = (s: "L" | "R"): THREE.Object3D[] => [bones[s], ...FINGERS.flatMap((f) => [1, 2, 3].map((j) => man.root.getObjectByName(`${f}_${j}_${s}`)!))];
   const hands = { L: handBones("L"), R: handBones("R") };
+  const bonesAlone = { L: alone.root.getObjectByName("hand_L")!, R: alone.root.getObjectByName("hand_R")! };
+  const tipsAlone = { L: FINGERS.map((f) => alone.root.getObjectByName(`${f}_3_L`)!), R: FINGERS.map((f) => alone.root.getObjectByName(`${f}_3_R`)!) };
+  const lastAlone: { L: { h: THREE.Vector3; t: THREE.Vector3[]; off: THREE.Vector3; offT: THREE.Vector3[] } | null; R: { h: THREE.Vector3; t: THREE.Vector3[]; off: THREE.Vector3; offT: THREE.Vector3[] } | null } = { L: null, R: null };
   const last: { L: THREE.Vector3 | null; R: THREE.Vector3 | null } = { L: null, R: null };
   const lastTips: { L: THREE.Vector3[] | null; R: THREE.Vector3[] | null } = { L: null, R: null };
   let lastHand: { L: THREE.Vector3[]; R: THREE.Vector3[] } | null = null;
@@ -155,7 +173,10 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
     night.engine.step(1);
     man.drawAt(w as never, w.tick);
     man.root.updateMatrixWorld(true);
+    alone.drawAt({ ...w, shop: { ...w.shop, takeOff: null } } as never, w.tick);
+    alone.root.updateMatrixWorld(true);
     const step = { L: 0, R: 0 }, tipStep = { L: 0, R: 0 };
+    const relStep = { L: 0, R: 0 }, relTipStep = { L: 0, R: 0 }, aloneStep = { L: 0, R: 0 }, aloneTipStep = { L: 0, R: 0 }, offNow = { L: 0, R: 0 };
     const handNow = { L: hands.L.map((b) => b.getWorldPosition(new THREE.Vector3())), R: hands.R.map((b) => b.getWorldPosition(new THREE.Vector3())) };
     for (const s of ["L", "R"] as const) {
       const h = handNow[s][0]!;
@@ -165,6 +186,20 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
       tipStep[s] = lastTips[s] ? Math.max(...t.map((p, k) => p.distanceTo(lastTips[s]![k]!))) : 0;
       last[s] = h;
       lastTips[s] = t;
+      const hA = bonesAlone[s].getWorldPosition(new THREE.Vector3());
+      const invA = bonesAlone[s].matrixWorld.clone().invert();
+      const tA = tipsAlone[s].map((b) => b.getWorldPosition(new THREE.Vector3()).applyMatrix4(invA));
+      const off = h.clone().sub(hA);
+      const offT = t.map((p, k) => p.clone().sub(tA[k]!));
+      const was = lastAlone[s];
+      if (was) {
+        relStep[s] = off.distanceTo(was.off);
+        relTipStep[s] = Math.max(...offT.map((p, k) => p.distanceTo(was.offT[k]!)));
+        aloneStep[s] = hA.distanceTo(was.h);
+        aloneTipStep[s] = Math.max(...tA.map((p, k) => p.distanceTo(was.t[k]!)));
+      }
+      offNow[s] = off.length();
+      lastAlone[s] = { h: hA, t: tA, off, offT };
     }
     const glass = w.things.list.find((t) => t.id === "glass.Sal");
     // The nearest any bone of a hand comes to his glass on the straight way from the tick before, in 8 parts.
@@ -208,6 +243,14 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
           at: `${thing.where} at [${thing.p.map((x) => x.toFixed(3)).join(", ")}]`,
           acts: [],
           act: "",
+          rel: { age: -1, m: 0 },
+          relTip: { age: -1, m: 0 },
+          relOver: [],
+          aloneWrist: { age: -1, m: 0 },
+          aloneTip: { age: -1, m: 0 },
+          aloneOver: [],
+          offMost: { age: -1, m: 0 },
+          offEnd: -1,
           seek: [],
           fails: [],
         };
@@ -227,6 +270,15 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
         if (step[s] > open.wrist.m) open.wrist = { age, m: step[s] };
         if (step[s] > WRIST_STEP_M) open.over.push(`${age} wrist ${mm(step[s])}`);
         if (tipStep[s] > TIP_STEP_M) open.over.push(`${age} tip ${mm(tipStep[s])}`);
+        if (relStep[s] > open.rel.m) open.rel = { age, m: relStep[s] };
+        if (relTipStep[s] > open.relTip.m) open.relTip = { age, m: relTipStep[s] };
+        if (relStep[s] > WRIST_STEP_M) open.relOver.push(`${age} wrist ${mm(relStep[s])}`);
+        if (relTipStep[s] > TIP_STEP_M) open.relOver.push(`${age} tip ${mm(relTipStep[s])}`);
+        if (aloneStep[s] > open.aloneWrist.m) open.aloneWrist = { age, m: aloneStep[s] };
+        if (aloneTipStep[s] > open.aloneTip.m) open.aloneTip = { age, m: aloneTipStep[s] };
+        if (aloneStep[s] > WRIST_STEP_M) open.aloneOver.push(`${age} wrist ${mm(aloneStep[s])}`);
+        if (aloneTipStep[s] > TIP_STEP_M) open.aloneOver.push(`${age} tip ${mm(aloneTipStep[s])}`);
+        if (offNow[s] > open.offMost.m) open.offMost = { age, m: offNow[s] };
         if (OUT) open.every.push(`${age} ${mm(step[s])}/${mm(tipStep[s])}`);
       }
       if (age >= EXIT_FROM) {
@@ -250,6 +302,16 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
         if (step[s] > n.wristExit.m) n.wristExit = { age, m: step[s] };
         if (step[s] > WRIST_STEP_M) n.over.push(`${age} wrist ${mm(step[s])}`);
         if (tipStep[s] > TIP_STEP_M) n.over.push(`${age} tip ${mm(tipStep[s])}`);
+        if (relStep[s] > n.rel.m) n.rel = { age, m: relStep[s] };
+        if (relTipStep[s] > n.relTip.m) n.relTip = { age, m: relTipStep[s] };
+        if (relStep[s] > WRIST_STEP_M) n.relOver.push(`${age} wrist ${mm(relStep[s])}`);
+        if (relTipStep[s] > TIP_STEP_M) n.relOver.push(`${age} tip ${mm(relTipStep[s])}`);
+        if (aloneStep[s] > n.aloneWrist.m) n.aloneWrist = { age, m: aloneStep[s] };
+        if (aloneTipStep[s] > n.aloneTip.m) n.aloneTip = { age, m: aloneTipStep[s] };
+        if (aloneStep[s] > WRIST_STEP_M) n.aloneOver.push(`${age} wrist ${mm(aloneStep[s])}`);
+        if (aloneTipStep[s] > TIP_STEP_M) n.aloneOver.push(`${age} tip ${mm(aloneTipStep[s])}`);
+        if (offNow[s] > n.offMost.m) n.offMost = { age, m: offNow[s] };
+        n.offEnd = offNow[s];
         if (sw.m < n.clear.m) n.clear = { age, m: sw.m, bone: sw.bone };
         if (!field) {
           n.warm.set(age, placesOf());
@@ -310,7 +372,11 @@ const nightOn = async (tier: "rough" | "film"): Promise<Naming[]> => {
     }
   }
   man.dispose();
+  alone.dispose();
   for (const n of namings) {
+    console.log(
+      `B9675 ${tier} named on ${n.tick} ${n.thing} hand_${n.side}, ages 1 to ${TAKE_OFF_TICKS.rest}. HIS ACTION BY AGE: ${n.acts.join(", ")}. ABSOLUTE (rows 1 and 2, bars 60 and 20 mm of the hand itself): wrist ${mm(n.wrist.m)} mm into age ${n.wrist.age}, fingertip ${mm(n.tip.m)} mm into age ${n.tip.age}, over: ${n.over.length ? n.over.join(", ") : "none"}. RELATIVE (the hand less his action alone on the same tick; no bar): wrist ${mm(n.rel.m)} mm into age ${n.rel.age}, fingertip ${mm(n.relTip.m)} mm into age ${n.relTip.age}, over 60 and 20: ${n.relOver.length ? n.relOver.join(", ") : "none"}. HIS ACTION ALONE on those ticks (no take-off drawn): wrist ${mm(n.aloneWrist.m)} mm into age ${n.aloneWrist.age}, fingertip ${mm(n.aloneTip.m)} mm into age ${n.aloneTip.age}, over 60 and 20: ${n.aloneOver.length ? n.aloneOver.join(", ") : "none"}. The wrist's farthest from his action alone ${mm(n.offMost.m)} mm at age ${n.offMost.age}, at age ${TAKE_OFF_TICKS.rest} ${mm(n.offEnd)} mm`,
+    );
     console.log(
       `B9626 ${tier} named on ${n.tick} ${n.thing} hand_${n.side}: wrist's longest step ${mm(n.wrist.m)} mm into age ${n.wrist.age} (ages ${EXIT_FROM}+: ${mm(n.wristExit.m)} into ${n.wristExit.age}); fingertip ${mm(n.tip.m)} mm into age ${n.tip.age}; nearest bone to glass.Sal on the way home ${Number.isFinite(n.clear.m) ? `${mm(n.clear.m)} mm (${n.clear.bone}, age ${n.clear.age})` : "-"}, in his rest after ${Number.isFinite(n.restClear) ? mm(n.restClear) : "-"}; ticks over a bar: ${n.over.length ? n.over.join(", ") : "none"}; his action by age: ${n.acts.join(", ")}`,
     );
