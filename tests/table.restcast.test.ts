@@ -24,6 +24,17 @@ type Tier = "rough" | "film";
 const FRAME = { diagnostic: "none" } as FrameInfo;
 /** Step (b)'s five kinds. */
 const KINDS = ["stack", "roll", "keys", "lighter", "die"];
+// THE LIGHTER SINCE ITS LID TURNS (B8141 / B8163, src/scenes/table/lighterdraw.ts; these rows by the lead's B10214,
+// Dec 17, 2026: "Verify active hinge and lamp support rather than dropping coverage"). A lighter is no longer a row
+// of the shape "every lighter": draw.ts hands each one to the hinged drawer, a slot `lighter.N` under
+// "table.thing.lighter.hinged" with a mesh "lighter.body" and a mesh "lighter.lid" turned about the hinge. The
+// four other kinds are read as before, row for row. The lighter is read where it is drawn now: one shown slot a
+// lighter under its own id, both meshes shown and casting into the lamp's pass by themselves on every frame, at
+// rest too (they are NOT in the caster: step (b)'s saving does not hold for this one kind, and the rows below
+// count its draws so), nothing of it drawn a second time from "every lighter", and the lid turned by `data.open`.
+const CAST_THROUGH = KINDS.filter((k) => k !== "lighter");
+const HINGED = "table.thing.lighter.hinged";
+const HINGED_MESHES = ["lighter.body", "lighter.lid"];
 const CASTER = "table.caster";
 
 const parseGlbFromDisk = async (relPath: string): Promise<{ scene: THREE.Group }> => {
@@ -136,6 +147,42 @@ const missing = (root: THREE.Object3D, m: THREE.InstancedMesh, corners: Set<stri
   }
   return { asked, missing: miss };
 };
+/** The hinged lighters as drawn: each shown slot with its two meshes. */
+const lightersOf = (root: THREE.Object3D): { slot: THREE.Object3D; body: THREE.Mesh; lid: THREE.Mesh }[] => {
+  const group = root.getObjectByName(HINGED);
+  if (!group) return [];
+  return group.children.filter((c) => shown(c)).map((slot) => ({ slot, body: slot.getObjectByName("lighter.body") as THREE.Mesh, lid: slot.getObjectByName("lighter.lid") as THREE.Mesh }));
+};
+/** The lamp's draws that are a hinged lighter's. */
+const hingedDraws = (draws: readonly string[]): string[] => draws.filter((n) => HINGED_MESHES.includes(n));
+/** The draws a mesh is in the lamp's pass, as `lampDraws` counts them. */
+const drawsOfMesh = (m: THREE.Mesh): number => (Array.isArray(m.material) ? Math.max(1, m.geometry.groups.length || m.material.length) : 1);
+/**
+ * The hinged lighter held to the world on this frame: one shown slot a lighter, under its id; both meshes shown,
+ * casting by themselves and not through the caster; in the lamp's pass once for each material; and none drawn
+ * from "every lighter" as well. Gives the lighter's draws in the lamp's pass.
+ */
+const holdLighters = (root: THREE.Object3D, world: World, draws: readonly string[], when: string): number => {
+  const things = thingsOf(world, "lighter");
+  const drawn = lightersOf(root);
+  expect(things.length, `${when}: lighters in the world`).toBeGreaterThan(0);
+  expect(drawn.map((d) => String(d.slot.userData.thingId)).sort(), `${when}: one shown slot a lighter, under its id`).toEqual(things.map((t) => String(t.id)).sort());
+  let asked = 0;
+  for (const d of drawn) for (const m of [d.body, d.lid]) {
+    expect(m, `${when}: ${d.slot.name}`).toBeInstanceOf(THREE.Mesh);
+    expect(shown(m), `${when}: ${m.name} is shown`).toBe(true);
+    expect(m.castShadow, `${when}: ${m.name} casts by itself`).toBe(true);
+    expect(m.userData.castsThrough, `${when}: ${m.name} is not the caster's`).toBeUndefined();
+    expect(m.geometry.getAttribute("position").count, `${when}: ${m.name} has a shape`).toBeGreaterThan(0);
+    asked += drawsOfMesh(m);
+  }
+  expect(hingedDraws(draws).length, `${when}: the lighter's draws of the lamp's pass`).toBe(asked);
+  expect(asked).toBeGreaterThan(0);
+  const every = root.getObjectByName("every lighter") as THREE.InstancedMesh | undefined;
+  expect(every ? every.count : 0, `${when}: no lighter is drawn from "every lighter" as well`).toBe(0);
+  expect(draws, `${when}: "every lighter" is no draw of the lamp's pass`).not.toContain("every lighter");
+  return asked;
+};
 const thingsOf = (world: World, kind: string) => world.things.list.filter((t) => t && typeof t === "object" && t.kind === kind && t.where !== "away");
 
 let dispose: (() => void) | null = null;
@@ -153,7 +200,7 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
     const draws = lampDraws(t.root);
     const said = through(t.root);
     const rows: string[] = [];
-    for (const kind of KINDS) {
+    for (const kind of CAST_THROUGH) {
       const m = shapeOf(t.root, kind);
       expect(m, `every ${kind}`).toBeTruthy();
       expect(m.count, `every ${kind}: the things drawn from it`).toBe(thingsOf(t.world, kind).length);
@@ -166,40 +213,45 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
     const caster = casterOf(t.root);
     expect(caster.castShadow && caster.visible, "the caster is seen and casts").toBe(true);
     expect(casterTriangles(t.root), `the caster's triangles against the sum of ${said.names.join(", ")}`).toBe(said.triangles);
-    console.log(`MEASURED rough, picture T at rest, no page: the lamp's pass of the table ${draws.length} draws: ${draws.join(", ")}; the caster ${casterTriangles(t.root)} triangles, of them ${KINDS.reduce((n, k) => n + trianglesOf(shapeOf(t.root, k)), 0)} of the five kinds (${rows.join("; ")})`);
+    // The lighter, where it is drawn now: by itself in the lamp's pass at rest, and not in the caster.
+    const own = holdLighters(t.root, t.world, draws, "at rest");
+    for (const name of HINGED_MESHES) expect(said.names, `${name} is not among the caster's`).not.toContain(name);
+    console.log(`MEASURED rough, picture T at rest, no page: the lamp's pass of the table ${draws.length} draws: ${draws.join(", ")}; the caster ${casterTriangles(t.root)} triangles, of them ${CAST_THROUGH.reduce((n, k) => n + trianglesOf(shapeOf(t.root, k)), 0)} of the four kinds drawn in instances (${rows.join("; ")}); the hinged lighter ${own} draws of its own at rest (step (b) had it in the caster: 0 draws)`);
   });
 
-  it("with the five asked off (?tableRestInCaster=none) the lamp's pass is 5 draws more: the count before the change", async () => {
+  it("with the five asked off (?tableRestInCaster=none) the lamp's pass is 4 draws more, one for each kind drawn in instances; the hinged lighter's own draws are the same either way", async () => {
     const now = await built("rough");
     const with5 = lampDraws(now.root);
     const trianglesNow = casterTriangles(now.root);
-    const five = KINDS.reduce((n, k) => n + trianglesOf(shapeOf(now.root, k)), 0);
+    const five = CAST_THROUGH.reduce((n, k) => n + trianglesOf(shapeOf(now.root, k)), 0);
+    const lighterWith = holdLighters(now.root, now.world, with5, "the five in the caster");
     now.dispose();
     const t = await built("rough", "?tableRestInCaster=none");
     dispose = t.dispose;
     const draws = lampDraws(t.root);
     console.log(`MEASURED rough, picture T at rest: the lamp's pass of the table ${with5.length} draws; with the five asked off ${draws.length}`);
-    expect(draws.length).toBe(with5.length + KINDS.length);
-    for (const kind of KINDS) {
+    expect(draws.length).toBe(with5.length + CAST_THROUGH.length);
+    for (const kind of CAST_THROUGH) {
       expect(draws).toContain(`every ${kind}`);
       expect(shapeOf(t.root, kind).userData.castsThrough).toBeUndefined();
     }
+    expect(holdLighters(t.root, t.world, draws, "the five asked off"), "the lighter's own draws with the five asked off").toBe(lighterWith);
     // The same triangles are drawn into the lamp's pass either way: what left the kinds' own draws is in the caster.
     expect(trianglesNow - casterTriangles(t.root)).toBe(five);
   });
 
-  it("every corner of every one of the five kinds is in the caster where the thing lies", async () => {
+  it("every corner of every one of the four kinds drawn in instances is in the caster where the thing lies", async () => {
     const t = await built("rough");
     dispose = t.dispose;
     const corners = cornersOf(t.root);
     const rows: string[] = [];
-    for (const kind of KINDS) {
+    for (const kind of CAST_THROUGH) {
       const read = missing(t.root, shapeOf(t.root, kind), corners);
       expect(read.asked).toBeGreaterThan(0);
       expect(read.missing, `every ${kind}: corners not in the caster within 0.01 mm, of ${read.asked}`).toBe(0);
       rows.push(`${kind} ${read.asked}`);
     }
-    console.log(`MEASURED rough: the corners of the five kinds found in the caster within 0.01 mm of where each thing lies: ${rows.join(", ")}; none missing`);
+    console.log(`MEASURED rough: the corners of the four kinds found in the caster within 0.01 mm of where each thing lies: ${rows.join(", ")}; none missing`);
   });
 
   it("one of a kind in a hand: the kind's shape casts by itself, one draw more, and is out of the caster; let lie again, it is back", async () => {
@@ -207,7 +259,7 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
     dispose = t.dispose;
     const before = lampDraws(t.root);
     const atRest = casterTriangles(t.root);
-    for (const kind of KINDS) {
+    for (const kind of CAST_THROUGH) {
       const m = shapeOf(t.root, kind);
       const thing = thingsOf(t.world, kind)[0]!;
       const own = trianglesOf(m);
@@ -221,7 +273,7 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
       expect(atRest - casterTriangles(t.root), `${kind} in a hand: the caster is less by the kind's triangles`).toBe(own);
       // The others are where they were, corner for corner.
       const corners = cornersOf(t.root);
-      for (const other of KINDS) if (other !== kind) expect(missing(t.root, shapeOf(t.root, other), corners).missing, `${kind} in a hand: ${other}'s corners`).toBe(0);
+      for (const other of CAST_THROUGH) if (other !== kind) expect(missing(t.root, shapeOf(t.root, other), corners).missing, `${kind} in a hand: ${other}'s corners`).toBe(0);
       thing.where = "table";
       thing.p = [thing.p[0], thing.p[1] - 0.2, thing.p[2]];
       t.draw();
@@ -229,6 +281,71 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
       expect(casterTriangles(t.root)).toBe(atRest);
       expect(missing(t.root, m, cornersOf(t.root)).missing, `${kind} let lie: its corners`).toBe(0);
     }
+    // The lighter in a hand: its slot goes with it, it casts by itself as at rest (no draw more, none less), and
+    // the caster and the four kinds in it are as they were.
+    const lighter = thingsOf(t.world, "lighter")[0]!;
+    const slot = (): THREE.Object3D => lightersOf(t.root).find((d) => d.slot.userData.thingId === lighter.id)!.slot;
+    const was = slot().getWorldPosition(new THREE.Vector3());
+    lighter.where = "hand";
+    lighter.p = [lighter.p[0], lighter.p[1] + 0.2, lighter.p[2]];
+    t.draw();
+    const up = slot().getWorldPosition(new THREE.Vector3());
+    expect(Math.abs(up.y - was.y - 0.2), "the lighter in a hand: its slot is 200 mm up with it").toBeLessThan(1e-6);
+    expect(Math.hypot(up.x - was.x, up.z - was.z), "the lighter in a hand: not moved aside").toBeLessThan(1e-6);
+    expect(lampDraws(t.root), "the lighter in a hand: the lamp's pass as at rest").toEqual(before);
+    holdLighters(t.root, t.world, lampDraws(t.root), "the lighter in a hand");
+    expect(casterTriangles(t.root), "the lighter in a hand: the caster as at rest").toBe(atRest);
+    for (const other of CAST_THROUGH) expect(missing(t.root, shapeOf(t.root, other), cornersOf(t.root)).missing, `the lighter in a hand: ${other}'s corners`).toBe(0);
+    lighter.where = "table";
+    lighter.p = [lighter.p[0], lighter.p[1] - 0.2, lighter.p[2]];
+    t.draw();
+    expect(slot().getWorldPosition(new THREE.Vector3()).distanceTo(was), "the lighter let lie: its slot is back").toBeLessThan(1e-6);
+    expect(lampDraws(t.root), "the lighter let lie").toEqual(before);
+    expect(casterTriangles(t.root)).toBe(atRest);
+  });
+
+  it("the lighter's lid is turned by data.open: shut at rest, open only on `true`, about the hinge, casting either way", async () => {
+    const t = await built("rough");
+    dispose = t.dispose;
+    const { LIGHTER_SHUT_RAD } = await import("../src/scenes/table/lighterdraw");
+    const lighter = thingsOf(t.world, "lighter")[0]! as { id: string; data?: Record<string, unknown> };
+    const drawn = () => lightersOf(t.root).find((d) => d.slot.userData.thingId === lighter.id)!;
+    const rowsOf = (): { id: string; open: boolean; lidRad: number }[] => t.root.getObjectByName(HINGED)!.userData.rows as { id: string; open: boolean; lidRad: number }[];
+    const boxOf = (m: THREE.Mesh): THREE.Box3 => { t.root.updateWorldMatrix(true, true); return new THREE.Box3().setFromObject(m); };
+    const before = lampDraws(t.root);
+    const atRest = casterTriangles(t.root);
+    // Shut: nothing says open.
+    expect(lighter.data?.open, "picture T's lighter says nothing of open").toBeUndefined();
+    expect(drawn().lid.rotation.z, "shut: the lid's turn about the hinge").toBeCloseTo(LIGHTER_SHUT_RAD, 9);
+    expect(LIGHTER_SHUT_RAD).toBeCloseTo((-116 * Math.PI) / 180, 12);
+    expect(drawn().slot.userData.open).toBe(false);
+    expect(rowsOf()).toEqual([{ id: lighter.id, open: false, lidRad: LIGHTER_SHUT_RAD }]);
+    const hinge = drawn().lid.position.clone();
+    const shutBox = boxOf(drawn().lid);
+    const bodyBox = boxOf(drawn().body);
+    // Open.
+    lighter.data = { ...(lighter.data ?? {}), open: true };
+    t.draw();
+    expect(drawn().lid.rotation.z, "open: the lid's turn").toBe(0);
+    expect(drawn().slot.userData.open).toBe(true);
+    expect(rowsOf()).toEqual([{ id: lighter.id, open: true, lidRad: 0 }]);
+    expect(drawn().lid.position.distanceTo(hinge), "the lid turns about the same hinge").toBe(0);
+    const openBox = boxOf(drawn().lid);
+    const moved = openBox.getCenter(new THREE.Vector3()).distanceTo(shutBox.getCenter(new THREE.Vector3()));
+    expect(moved * 1000, "the lid's middle moved between shut and open, mm").toBeGreaterThan(5);
+    expect(boxOf(drawn().body).equals(bodyBox), "the case does not move with the lid").toBe(true);
+    expect(lampDraws(t.root), "open: the lamp's pass as shut").toEqual(before);
+    holdLighters(t.root, t.world, lampDraws(t.root), "open");
+    expect(casterTriangles(t.root), "open: the caster as shut").toBe(atRest);
+    // Anything but `true` is shut.
+    for (const not of ["true", 1, null, false]) {
+      lighter.data = { ...(lighter.data ?? {}), open: not };
+      t.draw();
+      expect(drawn().lid.rotation.z, `data.open ${JSON.stringify(not)}: shut`).toBeCloseTo(LIGHTER_SHUT_RAD, 9);
+      expect(drawn().slot.userData.open).toBe(false);
+    }
+    expect(boxOf(drawn().lid).equals(shutBox), "shut again: the lid where it was").toBe(true);
+    console.log(`MEASURED rough, picture T: the lighter's lid shut at ${((LIGHTER_SHUT_RAD * 180) / Math.PI).toFixed(1)} degrees about the hinge at (${hinge.toArray().map((x) => (x * 1000).toFixed(1)).join(", ")}) mm of its case, open at 0; its middle moves ${(moved * 1000).toFixed(1)} mm between the two; ${hingedDraws(before).length} draws of the lamp's pass either way`);
   });
 
   it("a stack the world moves is out of the caster from its first moving tick to the tick it sleeps, and is in it again where it came to lie", async () => {
@@ -293,7 +410,7 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
     t.draw();
     expect(version(), "the keys put 36 mm away: written once").toBe(v0 + 1);
     expect(missing(t.root, shapeOf(t.root, "keys"), cornersOf(t.root)).missing).toBe(0);
-    for (const kind of KINDS) expect(missing(t.root, shapeOf(t.root, kind), cornersOf(t.root)).missing, `${kind} after the keys were put elsewhere`).toBe(0);
+    for (const kind of CAST_THROUGH) expect(missing(t.root, shapeOf(t.root, kind), cornersOf(t.root)).missing, `${kind} after the keys were put elsewhere`).toBe(0);
     // What one writing costs here, in Node on this machine (not a headset): 200 writings, the keys put to and fro.
     const started = performance.now();
     for (let i = 0; i < 200; i++) {
@@ -313,9 +430,10 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
     dispose = t.dispose;
     const draws = lampDraws(t.root);
     expect(t.root.getObjectByName(CASTER)).toBeUndefined();
-    for (const kind of KINDS) {
+    for (const kind of CAST_THROUGH) {
       expect(draws).toContain(`every ${kind}`);
       expect(shapeOf(t.root, kind).userData.castsThrough).toBeUndefined();
     }
+    holdLighters(t.root, t.world, draws, "film");
   });
 });
