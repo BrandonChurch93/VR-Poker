@@ -481,9 +481,10 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     console.log(`EARLYPICK ${name} END (+${[...rec.holds.keys()].pop()! - P}): ${got ? endOf(rec, got) : ""}; pairs of lying stacks inside one another: ${rec.inside.size}; ${rec.counts.join(" | ")}`);
     expect(rec.pushed, "the same night").toBe(P);
     expect(f.early, "TAKEN FROM WHERE IT IS NOT DRAWN").toEqual([]);
-    // Which stack of a seen pile a fingers-only hand closes on is not this file's (the wrist guide's top-of-stack selection): read only.
+    // B10187: fingers carry no target id. Before arrival #4 was nearer than #6;
+    // afterwards #13 was nearer than #12. Neither lower stack is exposed here.
     console.log(`EARLYPICK ${name} WHICH: reached for ${short(asked)}, took ${got ? short(got) : "nothing"}${got && got !== asked ? " (NOT the one reached for)" : ""}`);
-    expect(got, "his hand takes a stack").not.toBe("");
+    expect(got, "the pinch takes the visible top of the pile it approached").toBe(asked);
     const e = rec.last.get(got)!;
     expect([e.where, e.held, e.owner, e.offered], "at the end it lies, his, and a hand is offered it").toEqual(["table", null, "You", true]);
     expect(rec.inside.size, "no lying stacks inside one another").toBe(0);
