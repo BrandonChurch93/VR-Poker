@@ -34,6 +34,7 @@ import { isPastLineOf, moneyOf, potOf, worthOf } from "../src/scenes/table/money
 import { HAND, freePlaceNear, pushWith } from "../src/scenes/table/queries";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { yawOf } from "../src/scenes/table/kinds";
+import { outlineOverlap } from "../src/scenes/table/putplace";
 import { footprintHolds, halfOf, pileAt, radiusOf, stacksMeet } from "../src/scenes/table/things";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -1391,7 +1392,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const { row } = targetOf(one, award);
     const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
     const hand = "left" as const;
-    const st = { phase: 0, id: "", under: "", from: [0, 0, 0] as V3, put: [0, 0] as [number, number], origin: null as V3 | null, byOrigin: null as [number, number] | null, took: -1, up: -1, rest: null as V3 | null, restAt: -1, restIn: [] as string[], at: 0, second: "", secondAt: -1, over: [] as string[], was: "", turned: "", pairs: [] as string[], pinch: "", under2: "", meant: "", top0: "", first: "", nears: [] as { T: number; text: string; first: string; meant: string; proof: [boolean, boolean, boolean, boolean] | null }[] };
+    const st = { phase: 0, id: "", under: "", from: [0, 0, 0] as V3, put: [0, 0] as [number, number], origin: null as V3 | null, byOrigin: null as [number, number] | null, took: -1, up: -1, rest: null as V3 | null, restAt: -1, restIn: [] as string[], at: 0, second: "", secondAt: -1, over: [] as string[], was: "", turned: "", pairs: [] as string[], pinch: "", under2: "", meant: "", top0: "", first: "", wouldLie: [] as string[], others: new Map<string, string>(), nudged: [] as string[], nears: [] as { T: number; text: string; first: string; meant: string; proof: [boolean, boolean, boolean, boolean] | null }[] };
     const raise = { left: 0, right: 0 };
     // (B10440, "first genuine contact wins during one uninterrupted downward close": where each lying stack of his lay, and how it was turned, on the tick the way of a reach was given, the hand still far off; read by this file from the world, not from the port. MEASURED before it: the open hand, trigger 0.00, shoves the top stack 16.7 mm (YC0, second reach) and 28.6 mm (YE130, first reach) with its flat on its way down, 16 and 14 ticks before the trigger moves.)
     const lay0 = new Map<string, { p: V3; q: number[] }>();
@@ -1417,6 +1418,9 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
       for (let i = 0; i < walk.length; i++) for (const o of his) if (!walk.includes(o) && Math.abs(walk[i]!.p[1] - halfOf(walk[i]!) - (o.p[1] + halfOf(o))) <= 0.0005 && stacksMeet(walk[i]!.p[0], walk[i]!.p[2], yawOf(walk[i]!.q), o.p[0], o.p[2], yawOf(o.q))) walk.push(o);
       return walk.some((o) => o !== g && footprintHolds(o, x, z));
     };
+    // (B10380, "quantify overlap using real shapes": the stack in his hand on the last tick he holds it, laid where the table's rule of rest lays it under its middle (pileAt), turned as it is: each lying stack that reaches higher than its underside there and whose outline meets its own, with its place and turn, the area the two outlines share and how deep they are in one another (putplace.ts, outlineOverlap). And every other lying stack's place and turn then, to be compared with the tick the stack put down rests: "other pieces never nudged".)
+    const shapesIn = (w: World, x: Thing): string[] => { const under = TABLE.feltY + pileAt(w.things.list as Thing[], x, x.p[0], x.p[2]); return (w.things.list as Thing[]).filter((g) => g && g.id !== x.id && g.kind === "stack" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path && g.p[1] + halfOf(g) > under + 0.0005 && stacksMeet(x.p[0], x.p[2], yawOf(x.q), g.p[0], g.p[2], yawOf(g.q))).map((g) => { const o = outlineOverlap(x.p[0], x.p[2], yawOf(x.q), g.p[0], g.p[2], yawOf(g.q)); return `${short(g.id)} at ${p2([g.p[0], g.p[2]])} turned ${deg(g.q)} deg, top ${((g.p[1] + halfOf(g)) * 1000).toFixed(1)}: the outlines share ${(o.area * 1e6).toFixed(1)} mm2, ${(o.depth * 1000).toFixed(2)} mm deep`; }); };
+    const othersNow = (w: World): Map<string, string> => new Map((w.things.list as Thing[]).filter((g) => g && g.id !== st.id && g.kind === "stack" && g.where === "table" && g.heldBy === null && !(g.data as Record<string, unknown>).path).map((g) => [g.id, JSON.stringify([g.p, g.q])]));
     const tr = askTrace();
     // (what the port's reach offers the closing hand at the second pinch, as the hands unit asks it: the point it asks with, the wrist's height, the first stacks offered, each with its reach in its own frame as the hands unit measures it and whether it is at rest)
     const realNear = tablePort.near.bind(tablePort);
@@ -1454,12 +1458,13 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
           if (holds) { st.took = T; st.phase = 2; st.first = holds; if (holds !== st.id) st.id = holds; }
         } else if (st.phase === 2) {
           const x = thingOf(w, st.id)!;
-          if (holds) { st.origin = at3(x.p); st.byOrigin = freePlaceNear(w.things, st.id, [x.p[0], x.p[2]]); }
+          if (holds) { st.origin = at3(x.p); st.byOrigin = freePlaceNear(w.things, st.id, [x.p[0], x.p[2]]); st.wouldLie = shapesIn(w, x); st.others = othersNow(w); }
           else { st.up = T; st.phase = 3; }
         } else if (st.phase === 3) {
           const x = thingOf(w, st.id);
           if (x && T > st.up + 5 && x.where === "table" && x.heldBy === null && (x.data as Record<string, unknown>).path !== true && x.asleep === true) {
             st.rest = at3(x.p); st.restAt = T; st.restIn = insideAt(w, x, x.p[0], x.p[2], x.p[1] - halfOf(x)); st.turned = deg(x.q);
+            const now = othersNow(w); st.nudged = [...st.others].filter(([id, was]) => now.get(id) !== was).map(([id]) => short(id));
             st.at = T + 60; st.phase = 4;
           }
         } else if (st.phase === 4 && T === st.at) {
@@ -1486,6 +1491,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     console.log(`EARLYPICK ${name} NEAR: the controller carried ${(raise[hand] * 1000).toFixed(1)} mm higher than the way at the end; ${rec.counts.join(" | ")}; the first pinch took ${st.first ? short(st.first) : "nothing"} (the top of his pile then: ${short(st.top0)}); the port's reach as the hands unit asked it in the two pinches, ${st.nears.length} askings, the last four:\n  ${st.nears.slice(-4).map((n) => n.text).join("\n  ")}`);
     const d = (q: readonly number[] | null): string => (q && st.rest ? (Math.hypot(q[0]! - st.rest[0], q[1]! - st.rest[2]) * 1000).toFixed(1) + " mm" : "none");
     console.log(`EARLYPICK ${name} PAIRED: controllers, his ${hand} takes ${short(st.id)} from ${mm(st.from)} +${st.took - P} (before: ${st.was}; under it ${short(st.under)}), is to put it at ${p2(st.put)}; let go +${st.up - P} with the stack at ${st.origin ? mm(st.origin) : "?"}; the hand's askings of the table's free place: ${tr.asks.length}${tr.asks.length ? " (" + tr.asks.slice(-3).map((a) => `+${a.T - P} ${short(a.id)} at ${p2(a.at)}: ${p2(a.gave)}, inside there: ${a.meets.join(", ") || "none"}`).join("; ") + ")" : ""}; the table's own call asked at the stack's own place on the let-go ${p2(st.byOrigin)}; AT REST ${st.rest ? mm(st.rest) : "not"} +${st.restAt - P} turned ${st.turned} deg, inside: ${st.restIn.length ? st.restIn.join(", ") : "none"}; the rest from the table's call ${d(st.byOrigin)}, from the place put ${d(st.put)}`);
+    console.log(`EARLYPICK ${name} PUT-BACK BY THE REAL SHAPES (B10380, B10419): on the last tick in his hand, laid by the table's rule under its middle where it is, turned as it is, the stack would lie in ${st.wouldLie.length}${st.wouldLie.length ? ":\n    " + st.wouldLie.join("\n    ") : ""}\n  at rest it lies ${st.rest && st.origin ? (Math.hypot(st.rest[0] - st.origin[0], st.rest[2] - st.origin[2]) * 1000).toFixed(2) : "?"} mm across the felt from where the hand had it, turned ${st.turned} deg, in ${st.restIn.length}; other lying stacks whose place or turn changed between the let-go and its rest: ${st.nudged.length}${st.nudged.length ? " (" + st.nudged.join(", ") + ")" : ""}`);
     console.log(`EARLYPICK ${name} PAIRED BEFORE ANY HAND: lying stacks of the heap level with one another whose outlines meet: ${st.pairs.length}${st.pairs.length ? " (" + st.pairs.slice(0, 8).join(", ") + ")" : ""}`);
     console.log(`EARLYPICK ${name} PAIRED SECOND PINCH: closes at ${short(st.under)}; the tick before the hold: ${st.pinch}; lying on it then: ${st.over.length ? st.over.join(", ") : "nothing"}; lying stacks of his under the grip point, from the top: ${st.under2 || "none"}; it took ${st.second ? short(st.second) : "nothing"} +${st.secondAt - P}${st.second && st.second === st.under && st.over.length ? " (FROM UNDER WHAT LAY ON IT)" : ""}`);
     console.log(`EARLYPICK ${name} PAIRED END: held inside a lying stack ${rec.heldIn.size}${rec.heldIn.size ? " (" + [...rec.heldIn].slice(0, 4).map(([k, e]) => `${k} +${e.first - P}..+${e.last - P}`).join(", ") + ")" : ""}; pairs of lying stacks inside one another ${rec.inside.size}; ${rec.counts[rec.counts.length - 1]}`);
