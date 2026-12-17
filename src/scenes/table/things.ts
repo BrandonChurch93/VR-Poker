@@ -22,6 +22,7 @@ import { CRATE, LINE, REST_CLEAR_M, ROOM, SEATS, SIDE_TABLE, TABLE, placeOf, typ
 import { KINDS, hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { hyp2, hyp3 } from "./hyp";
 import { dieSnap } from "./dieface";
+import { forgetFloorPickup } from "./floor-pickup";
 import { door, shell } from "../room/layout";
 import { restUnder, solids, stopAtSolids } from "../room/solids";
 
@@ -1631,6 +1632,7 @@ export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Qu
   t.data.rest = 0;
   t.where = ground.name === "floor" ? "floor" : "table";
   t.data.on = ground.name;
+  forgetFloorPickup(t);
   if (ground.name !== "floor" && "leftTable" in t.data) delete t.data.leftTable;
   dropUp(t);
   t.p[1] = Math.min(ROOM.ceiling - halfOf(t), ground.y + pileUnder(things.list, t) + halfOf(t));
@@ -3176,7 +3178,10 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
       const on = undersideOf(t) <= restOf(list, t) + SIM.eps;
       const was = t.where;
       t.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";
-      if (on) t.data.on = ground.name;
+      if (on) {
+        t.data.on = ground.name;
+        forgetFloorPickup(t);
+      }
       if (t.where === "table" && "leftTable" in t.data) delete t.data.leftTable;
       if (t.where === "floor" && was !== "floor" && t.data.leftTable !== true) {
         t.data.leftTable = true;

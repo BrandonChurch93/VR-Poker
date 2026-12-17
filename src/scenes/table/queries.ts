@@ -10,7 +10,8 @@ import type { FanAim } from "./fanhold";
 import { carriedGlassOf, type GlassHoldWorld } from "./glasshold";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, insideReach, placeOf, rowPlace, type Flat } from "./layout";
-import { footprintOf, gapBetween, shapeAt } from "./landing";
+import { floorBoundsOf, footprintOf, gapBetween, shapeAt } from "./landing";
+import { forgetFloorPickup, rememberFloorPickup } from "./floor-pickup";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, pileAt, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, guideLiftTicks, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
@@ -297,6 +298,9 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
     else if (spotOf(t) === "row" || spotOf(t) === "flying") t.data.spot = "loose";
     else if (spotOf(t) === "deck" || spotOf(t) === "discards") { t.data.spot = "loose"; t.data.seat = ""; }
   }
+  // Only a new lift from the floor replaces the original outline. Catching
+  // the same thing again in mid-air must not move the reserved place.
+  if (t.where === "floor" && typeof t.data.bought === "string") rememberFloorPickup(t, floorBoundsOf(t));
   t.heldBy = side;
   t.where = "hand";
   t.data.path = false;
@@ -691,7 +695,9 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
   if (t.data.rowPickup) delete t.data.rowPickup;
   const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
   // (A die is laid on the face the hand had nearest down: dieface.ts.)
-  return sendTo(things, t, place, t.kind === "die" ? dieSnap(t.q) : qLying(yawOf(t.q), faceUp), heads);
+  const sent = sendTo(things, t, place, t.kind === "die" ? dieSnap(t.q) : qLying(yawOf(t.q), faceUp), heads);
+  if (sent) forgetFloorPickup(t);
+  return sent;
 };
 
 /**

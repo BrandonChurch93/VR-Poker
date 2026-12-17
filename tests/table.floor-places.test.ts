@@ -7,13 +7,16 @@
 // The boxes below are this file's own, MEASURED on the built room from above (rough tier, every shape lower
 // than 0.5 m, on a 1 cm grid, Dec 5, 2026), not read from landing.ts: so a number changed there is caught here.
 import { describe, expect, it } from "vitest";
-import { config } from "../src/core/config";
+import { clockNumbers, config } from "../src/core/config";
 import { emptyWorld, type Thing, type ThingsSlice } from "../src/core/world";
 import {
   BOUGHT, LANDING, SEATS, TABLE, comesOutAt, footprintOf, gapBetween, hullOf, kindOf, landingQ, makeThing, memberStep, orderChoice, orderKind, setPictureT, shapeAt,
   type Flat,
 } from "../src/scenes/table";
 import { FLOOR, floorLanding } from "../src/scenes/table/landing";
+import { hold, release, releaseTo } from "../src/scenes/table/queries";
+import { layAt, stepFreeThings } from "../src/scenes/table/things";
+import { takeAway } from "../src/scenes/table/bought";
 import { solids } from "../src/scenes/room/solids";
 
 const ITEMS = Object.keys(BOUGHT);
@@ -144,6 +147,80 @@ describe("the floor's places", () => {
     const second = floorLanding(kindOf("boombox"), things.list);
     expect(gapBetween(shapeAt(kindOf("boombox"), first.at[0], first.at[1], first.yaw), shapeAt(kindOf("boombox"), second.at[0], second.at[1], second.yaw))).toBeGreaterThanOrEqual(LANDING.clearM - 1e-9);
     expect(t.where).toBe("away");
+  });
+
+  it("a second delivery keeps clear through a turn, a drop and a mid-air regrip", () => {
+    const things = emptyThings();
+    const box = kindOf("boombox");
+    const first = floorLanding(box);
+    const [t] = byFloor(things, "boombox", "bought.1").made;
+    const original = footprintOf(t);
+    const next = floorLanding(box, things.list);
+    expect(next.at).not.toEqual(first.at);
+    const grip = { p: [first.at[0], 0.46, first.at[1]] as Thing["p"], q: landingQ(0) };
+    const check = () => {
+      const before = JSON.stringify(things.list);
+      expect(floorLanding(box, things.list)).toEqual(next);
+      expect(JSON.stringify(things.list)).toEqual(before);
+    };
+    expect(hold(things, t.id, "right", grip)).toBe(true);
+    check();
+    expect(releaseTo(things, t.id, [NaN, 0])).toBe(false);
+    check();
+    release(things, t.id, [0, 0, 0]);
+    expect(t.where).toBe("air");
+    check();
+    expect(hold(things, t.id, "left", { ...grip, q: landingQ(first.yaw) })).toBe(true);
+    check();
+    const [second] = byFloor(things, "boombox", "bought.2").made;
+    expect(gapBetween(original, footprintOf(second))).toBeGreaterThanOrEqual(LANDING.clearM - 1e-9);
+    release(things, t.id, [0, 0, 0]);
+    const clock = clockNumbers();
+    for (let tick = 0; tick < 180 && !t.asleep; tick++) stepFreeThings(things, clock, tick);
+    expect(t.where).toBe("floor");
+    expect(t.asleep).toBe(true);
+    expect(gapBetween(footprintOf(t), footprintOf(second))).toBeGreaterThan(0);
+    expect(t.data).not.toHaveProperty("floorFromX0");
+  });
+
+  it("saves the actual pickup outline, not the delivery target or the turn in the hand", () => {
+    const things = emptyThings();
+    const [t] = byFloor(things, "boombox", "bought.1").made;
+    // The box has been set down elsewhere since its delivery.
+    t.data.toX = t.p[0];
+    t.data.toZ = t.p[2];
+    t.p[0] = LANDING.floorLeftAt[0];
+    t.p[2] = LANDING.floorLeftAt[1];
+    t.q = landingQ(Math.PI / 2);
+    const actual = footprintOf(t);
+    const kind = kindOf("boombox");
+    const right = byFloor(things, "boombox", "bought.2").made[0];
+    expect(right.p[0]).toBe(LANDING.floorAt[0]);
+    const expected = floorLanding(kind, things.list);
+    expect(hold(things, t.id, "left", { p: [0, 1.1, 0.2], q: landingQ(0) })).toBe(true);
+    expect(floorLanding(kind, things.list)).toEqual(expected);
+    expect(t.data.floorFromX0).toBe(Math.min(...actual.map(p => p[0])));
+    expect(t.data.floorFromZ1).toBe(Math.max(...actual.map(p => p[1])));
+    expect(releaseTo(things, t.id, [0, 0.24])).toBe(true);
+    expect(t.data).not.toHaveProperty("floorFromX0");
+    expect(floorLanding(kind, things.list)).toEqual(floorLanding(kind, [right]));
+  });
+
+  it("a new landing or removal frees the old place and leaves no reservation behind", () => {
+    const things = emptyThings();
+    const [t] = byFloor(things, "boombox", "bought.1").made;
+    const box = kindOf("boombox");
+    const grip = { p: [0, 1, 0.3] as Thing["p"], q: landingQ(0) };
+    expect(hold(things, t.id, "right", grip)).toBe(true);
+    layAt(things, t, LANDING.floorLeftAt[0], LANDING.floorLeftAt[1], landingQ(Math.PI / 2));
+    expect(t.data).not.toHaveProperty("floorFromX0");
+    expect(floorLanding(box, things.list).at).toEqual(floorLanding(box).at);
+    expect(hold(things, t.id, "right", grip)).toBe(true);
+    expect(t.data).toHaveProperty("floorFromX0");
+    takeAway(t);
+    expect(t.where).toBe("away");
+    expect(Object.keys(t.data).filter(k => k.startsWith("floorFrom"))).toEqual([]);
+    expect(floorLanding(box, things.list)).toEqual(floorLanding(box));
   });
 
   it("the choice writes nothing and is the same for the same list", () => {

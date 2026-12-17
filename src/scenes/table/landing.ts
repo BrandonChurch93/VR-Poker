@@ -26,6 +26,7 @@ import { config } from "../../core/config";
 import { PATH, pathAt } from "./cards";
 import { CRATE, LINE, ROWS, SEATS, SEAT_NAMES, SIDE_TABLE, TABLE, insideReach, rowPlace, type Flat } from "./layout";
 import { hyp2, hyp3 } from "./hyp";
+import { floorPickupOf, type FloorRect as Rect } from "./floor-pickup";
 
 export const LANDING = {
   /**
@@ -1124,7 +1125,6 @@ export const comesOutAt = (kind: Kind, place: Flat): Flat => {
   return [from[0] + dx * s, from[1] + dz * s];
 };
 
-interface Rect { x0: number; x1: number; z0: number; z1: number }
 const rectPoly = (b: Rect): Poly => [[b.x0, b.z0], [b.x1, b.z0], [b.x1, b.z1], [b.x0, b.z1]];
 const rectOf = (poly: Poly): Rect => {
   const r = { x0: Infinity, x1: -Infinity, z0: Infinity, z1: -Infinity };
@@ -1188,12 +1188,17 @@ const nodesOfFloor = (): readonly Flat[] => {
   return floorNodes;
 };
 
-/** The boxes around the things that lie on the floor, and around those on their way to it by the floor (where each will lie). */
+export const floorBoundsOf = (t: Thing): Rect => rectOf(footprintOf(t));
+
+/** Current floor outlines, pending deliveries, and places reserved by a pickup until the next landing. */
 const onFloor = (list: readonly Thing[]): { what: string; rect: Rect }[] => {
   const out: { what: string; rect: Rect }[] = [];
   for (const t of list) {
-    if (!hasKind(t.kind) || t.heldBy !== null) continue;
-    if (t.where === "floor") out.push({ what: t.id, rect: rectOf(footprintOf(t)) });
+    if (!hasKind(t.kind)) continue;
+    const pickup = floorPickupOf(t);
+    if (pickup) out.push({ what: t.id, rect: pickup });
+    if (t.heldBy !== null) continue;
+    if (t.where === "floor") out.push({ what: t.id, rect: floorBoundsOf(t) });
     else if (t.where === "away" && t.data?.path === true && typeof t.data.bought === "string" && typeof t.data.toX === "number" && typeof t.data.toZ === "number") out.push({ what: t.id, rect: rectOf(footprintOf({ ...t, p: [t.data.toX, t.p[1], t.data.toZ] })) });
   }
   return out;

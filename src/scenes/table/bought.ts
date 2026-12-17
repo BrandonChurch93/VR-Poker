@@ -44,6 +44,7 @@ import { SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
 import { halfOf, letFly, makeThing, radiusOf, wake } from "./things";
 import { comeBack } from "./queries";
+import { forgetFloorPickup } from "./floor-pickup";
 import { START_FILL } from "./setup";
 import { comesOutAt, firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
@@ -540,6 +541,7 @@ const stepJolts = (world: World, tick: number, clock: ClockNumbers): void => {
  * steps after the table, and the table would take that thing only on its next step.
  */
 export const takeAway = (t: Thing): void => {
+  forgetFloorPickup(t);
   t.heldBy = null;
   t.where = "away";
   t.v = [0, 0, 0];
@@ -582,11 +584,7 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
     if (typeof id !== "string") continue;
     const t = things.list.find((x) => x && x.id === id);
     if (!t || t.where === "away" || t.heldBy !== null || (typeof t.data?.bought !== "string" && typeof t.data?.made !== "string")) continue;
-    t.where = "away";
-    t.v = [0, 0, 0];
-    t.w = [0, 0, 0];
-    if (t.data.path) t.data.path = false;
-    wake(t);
+    takeAway(t);
   }
   // A BOUGHT THING A MAN TAKES OUT OF THE PLAYER'S HAND AND KEEPS (the shop's builder's ask, Dec 15, 2026, 10:38 PM
   // MT, by the lead's B8161; kit/13: "Vince takes the thing out of the player's hand and keeps it until the hand
@@ -598,12 +596,7 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
     if (typeof id !== "string") continue;
     const t = things.list.find((x) => x && x.id === id);
     if (!t || t.where === "away" || typeof t.data?.bought !== "string") continue;
-    t.heldBy = null;
-    t.where = "away";
-    t.v = [0, 0, 0];
-    t.w = [0, 0, 0];
-    if (t.data.path) t.data.path = false;
-    wake(t);
+    takeAway(t);
   }
   // A BOUGHT THING THE SHOP GIVES BACK COMES BACK INTO THE WORLD (the shop's builder's ask, Dec 15, 2026, 1:17 and
   // 1:55 PM MT: the ball a man caught, src/shop/ballback.ts). `world.shop.back` is read as `usedUp` is, for one
