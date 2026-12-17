@@ -868,6 +868,53 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const rise = Math.sqrt(Math.max(0, top * top - (x - h.p[0]) ** 2 - (z - h.p[2]) ** 2));
     return [x, Math.min(up, h.p[1] + rise), z];
   };
+  // B10119: sample a kind's skin in its own frame. The port may return a new pose on every tick.
+  const skinCache = new Map<string, Vec3[]>();
+  const skinOf = (shape: ThingShape): Vec3[] => {
+    const half = shape.boxHalf;
+    const key = half ? "box:" + half.join(",") : "round:" + shape.radius + "," + shape.halfHeight;
+    const seen = skinCache.get(key);
+    if (seen) return seen;
+    const points: Vec3[] = [];
+    if (half) {
+      for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) {
+        if (x || y || z) points.push([x * half[0], y * half[1], z * half[2]]);
+      }
+    } else {
+      const height = shape.halfHeight;
+      const steps = Math.max(1, Math.ceil(2 * height / 0.05));
+      for (let i = 0; i <= steps; i++) for (let j = 0; j < 24; j++) {
+        const a = j * Math.PI / 12;
+        points.push([shape.radius * Math.cos(a), height * (2 * i / steps - 1), shape.radius * Math.sin(a)]);
+      }
+      points.push([0, height, 0], [0, -height, 0]);
+    }
+    skinCache.set(key, points);
+    return points;
+  };
+  // A floor lift must go up outside the table before crossing the rail. Otherwise the solid hand
+  // can be asked under the slab and then pushed up through it in one tick by the hands' system.
+  const underTable = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape, inHand: Pose, p: Vec3, q: Quat, all = false): number => {
+    const layout = port.layout(world);
+    const rail = layout.feltY + (layout.railRise ?? 0);
+    const felt = layout.feltRadius ?? layout.tableRadius;
+    let depth = 0;
+    const test = (v: Vec3, r = 0) => {
+      const radius = Math.hypot(v[0], v[2]);
+      if (!all && radius > layout.tableRadius + LIFT_CLEAR_M) return;
+      const top = all || radius >= felt - LIFT_CLEAR_M ? rail : layout.feltY;
+      depth = Math.max(depth, top + r - v[1]);
+    };
+    const hand = handPoints(side, { p, q }, h.pinch, h.curl);
+    test(p, HAND.wristRadius);
+    test(add(p, rot(q, HAND.palmCollider)), HAND.palmRadius);
+    for (const tip of hand.tips) test(tip, HAND.tipRadius);
+    for (const knuckle of hand.knuckles) test(knuckle, HAND.knuckleRadius);
+    const mid = add(p, rot(q, inHand.p));
+    const turn = qMul(q, inHand.q);
+    for (const point of skinOf(shape)) test(add(mid, rot(turn, point)));
+    return depth;
+  };
   /**
    * THE WAY TOO: the wrist's place for this tick, `next` turned `q`, with the held thing kept out of what stands.
    * A step that would put the thing inside goes round that thing's circle instead (roundTo), no longer than the
@@ -986,20 +1033,30 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       h.turnOwed = false;
       return null;
     }
-    const solids = port.furniture?.(world);
-    if (!solids || solids.length === 0) {
+    const solids = port.furniture?.(world) ?? [];
+    const table = fromFloor && box.kind !== "boombox";
+    if (!solids.length && !table) {
       h.turnOwed = false;
       return null;
     }
     const half: Vec3 = box.boxHalf ?? [box.radius, box.halfHeight, box.radius];
     const middle = (p: Vec3, turn: Quat): Vec3 => add(p, rot(turn, inHand.p));
-    const at = (p: Vec3, turn: Quat): number[] => inSolids(solids, middle(p, turn), qMul(turn, inHand.q), half);
+    const at = (p: Vec3, turn: Quat): number[] => {
+      const blocked = inSolids(solids, middle(p, turn), qMul(turn, inHand.q), half);
+      if (table) blocked.push(underTable(world, side, h, box, inHand, p, turn));
+      return blocked;
+    };
     const was = middle(h.p, h.q);
     const now = at(h.p, h.q);
     const free = (p: Vec3, turn: Quat): boolean => at(p, turn).every((d, i) => d <= now[i]! + 1e-9);
-    const turned = (part: number): Quat => (part === 0 ? h.q : qSlerp(h.q, toQ, 0.22 * part));
-    if (h.turnOwed && Math.abs(h.q[0] * toQ[0] + h.q[1] * toQ[1] + h.q[2] * toQ[2] + h.q[3] * toQ[3]) >= Math.cos(LIFT_TURN.caughtRad / 2)) h.turnOwed = false;
-    if (!h.turnOwed && free(next, turned(1))) return null;
+    const goal = (p: Vec3) => table ? aimedTurnAt(world, side, h, p, toQ) ?? toQ : toQ;
+    const target = goal(next);
+    const turned = (part: number, p = next): Quat => (part === 0 ? h.q : qSlerp(h.q, p === next ? target : goal(p), 0.22 * part));
+    if (h.turnOwed && Math.abs(h.q[0] * target[0] + h.q[1] * target[1] + h.q[2] * target[2] + h.q[3] * target[3]) >= Math.cos(LIFT_TURN.caughtRad / 2)) h.turnOwed = false;
+    // A floor pickup can swing around a nearly still wrist even before it meets anything.
+    // Give that first turn the same middle-step limit as a turn paid back after a detour.
+    const full = turned(1);
+    if (!h.turnOwed && (!table || dist(middle(next, full), was) <= LIFT_TURN.boxStep * top) && free(next, full)) return null;
     const S = shoulderNow(side, c);
     const far = Math.max(ARM_FULL_M, dist(next, S)) + 1e-9;
     const places: Vec3[] = [next, [next[0], next[1], h.p[2]], [h.p[0], next[1], next[2]]];
@@ -1011,13 +1068,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       solids.forEach((s, i) => {
         if (blocked[i]! > now[i]! + 1e-9) need = Math.max(need, s.top + 1e-5 - under);
       });
+      if (table && blocked[solids.length]! > now[solids.length]! + 1e-9) {
+        need = Math.max(need, underTable(world, side, h, box, inHand, h.p, h.q, true) + 1e-5);
+      }
       if (need > 0) places.push([h.p[0], h.p[1] + Math.min(top, dist(h.p, next), need), h.p[2]]);
     }
     places.push([h.p[0], next[1], h.p[2]], h.p);
     for (const p of places) {
       if (p !== h.p && dist(p, S) > far) continue;
       for (const part of LIFT_TURN.parts) {
-        const turn = turned(part);
+        const turn = turned(part, p);
         if (part > 0 && dist(middle(p, turn), was) > LIFT_TURN.boxStep * top) continue;
         if (!free(p, turn)) continue;
         if (part < 1) h.turnOwed = true;
