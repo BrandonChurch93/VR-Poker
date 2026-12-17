@@ -59,18 +59,20 @@
 //                 its wait runs on to the guard.
 // While the field is not null no serve begins.
 
+import { CLEARING } from "../core/dealerwork";
+
 /** The ticks of the take-off (B930, 2): all counted in ticks, as ruled. */
 export const TAKE_OFF = {
   /** How long the first order has waited for room before a thing is named. */
   waitTicks: 600,
   /** Sal's hand touches the thing at since + this. Before it the player's hands may take the thing. */
-  touchTicks: 48,
+  touchTicks: CLEARING.touchTicks,
   /** The thing does not move before since + this. */
   liftTicks: 60,
   /** The thing is away at since + this. */
   awayTicks: 196,
   /** Sal's hand is at rest at since + this. */
-  restTicks: 228,
+  restTicks: CLEARING.restTicks,
   /** A thing still standing at since + this is given up. */
   giveUpTicks: 600,
   /** After the player took the named thing, no thing is named for this long. */
@@ -132,6 +134,8 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
   readonly serveRuns: boolean;
   /** The serve's gate: no level-1 line spoken, Sal not dealing, the night not over. */
   readonly gateOpen: boolean;
+  /** A deal needs his hands now. A line alone closes the gate but does not interrupt an approach. */
+  readonly dealing?: boolean;
   /** The guard's limit, in ticks of the order's own clock: from its press, less the ticks it stood behind (B993, 3). */
   readonly limitTicks: number;
   /** The table's list as read on this tick, or null when no room was read. */
@@ -254,9 +258,9 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
         end();
         return "order_left";
       }
-      // Stop if the room is free (B1470, 2a) or the price is no longer covered (B9671).
-      // The order stays first; a newly called ante can take the price-first path on the next tick.
-      if (ask.roomWithoutIt === true || ask.covered === false) {
+      // Before contact, yield to an actual deal too (B9675). The item
+      // stays put and the same order, paid or not, keeps its place.
+      if (ask.roomWithoutIt === true || ask.covered === false || ask.dealing) {
         end();
         return "called_off";
       }
@@ -278,7 +282,7 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
   const first = ask.first;
   if (!first || !first.waiting || tick - first.waitingSinceTick < TAKE_OFF.waitTicks) return "none";
   if (!ask.cap.waits) return "none";
-  if (ask.serveRuns || !ask.gateOpen) return "none";
+  if (ask.serveRuns || !ask.gateOpen || ask.dealing) return "none";
   if (tick < state.notBefore || state.gaveUpFor === first.orderId) return "none";
   // An order he cannot pay for on this tick sends nothing off the felt (B1077, 1).
   if (ask.covered === false && ask.coveredButForAnte !== true) return "none";

@@ -9,6 +9,7 @@
 // reads every other happening, it is in the night's transcript, and the talk hears it there through its own
 // hook. The shop tells the talk nothing itself and calls no code of the game: one event, one happening, one moment.
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import { CLEARING, dealsCards } from "../core/dealerwork";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
 import { MOMENT } from "../talk/data";
@@ -185,14 +186,18 @@ export const SAL_BREAKS_A_ROLL = "break a roll";
 
 /** The gate of one tick, read from the world alone. Exported for its rows (tests/shop.breakguard.test.ts). */
 export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ServeGate => {
-  const salDealing =
-    world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
+  // The view can already say before_draw while the order for his next
+  // puppet step is still in the inbox. Reserve the hands across that gap.
+  const sal = world.men.Sal;
+  let salDealing = world.game.view?.stage === "deal" || dealsCards(sal) ||
+    sal.inbox.some(dealsCards) || sal.queue.some(dealsCards);
   const level1TalkActive = world.talk.speaking.some(
     (line) => line.momentId !== null && MOMENT.get(line.momentId)?.level === 1,
   );
   const gameMoneySpent: { readonly to: string; readonly stacks: number; readonly what: string }[] = [];
   let gameSpendRefused = false;
   for (const h of world.game.happenings) {
+    if (h.kind === "deal_started" || h.kind === "deal_done" || (h.kind === "cards_swapped" && h.count > 0)) salDealing = true;
     if (h.kind === "money_spent") {
       gameMoneySpent.push({ to: h.to, stacks: h.stacks, what: h.what });
     } else if (h.kind === "move_refused" && h.tried === "spend") {
@@ -202,7 +207,6 @@ export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = def
   // His body in an action of the game's (the men's busyUntil: his take of money owed is one), or money owed to
   // his hand that lies free for it (src/scenes/table/owed.ts: a row with an aim). A debt with no stack lying free
   // holds nothing: he cannot take it, and the shop goes on.
-  const sal = world.men.Sal;
   // HIS HAND IN A ROLL HE BREAKS (the lead's B8928, Dec 16, 2026). The seated break is 68 ticks of his body (the
   // change let go on +64) while the game waits for 52 of them (`busyUntil`, the game's, not moved). BEFORE, with
   // an order in line, its price was asked on +53 and its reach begun on +54, his hand still on the change
@@ -240,6 +244,10 @@ export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = def
   return {
     level1TalkActive,
     salDealing,
+    // Don't start a reach just to reverse it after the shuffle (B9675).
+    // A missed date, e.g. held by talk, is not a permanent reservation.
+    dealImminent: next?.what === "deal" && typeof dueTick === "number" &&
+      dueTick >= world.tick && dueTick - world.tick < CLEARING.touchTicks,
     salTakesMoney,
     ...(sal.action === "take the money" && sal.args[0] === "purchase" && world.tick < sal.actionUntil ? { collectingPrice: true } : {}),
     tableWaitsOnSal,

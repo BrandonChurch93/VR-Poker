@@ -14,6 +14,7 @@
 //            his hand; shop.slideAcrossSeconds). The reach under his side is not his hands' hold: the shop holds
 //            the reach itself and begins no slide in front of a dated step (src/shop/buying.ts, the shop's).
 //   "swap":  the player's own new cards wait at the table for his hands (world.things.waitingSwap, below).
+//   "clear": from touching a bought item until his arm is home. Before that the deal wins and the shop retries.
 // A step that needs his hands: every step of the dealer's (the deal, the shuffle, the pot, his own bet and
 // exchange) and a man's exchange in the draw. Nothing else waits here: a man's ante, bet, call or fold, and
 // every move of the player's (never held by the game), an order waiting in the shop's line, a price asked.
@@ -29,6 +30,7 @@
 // held goes on the tick the take ends, before he can begin another; a slide ends when the thing lies. And past
 // DEALER_HANDS_WAIT_MOST_TICKS at one step the game goes on as it did before (counted: `let`).
 import type { World } from "../core/world";
+import { clearingAt } from "../core/dealerwork";
 import type { ManName, SeatName } from "./events";
 import type { StepKind } from "./game";
 
@@ -41,7 +43,7 @@ export const DEALER_HANDS_WAIT_MOST_TICKS = 600;
 export const dealerHandsWaitForTest = { enabled: true };
 
 export interface DealerHandsHeld {
-  by: "take" | "serve" | "swap";
+  by: "take" | "serve" | "swap" | "clear";
   /** The tick the take or the slide began. */
   since: number;
 }
@@ -52,6 +54,8 @@ export const dealerHandsBusy = (world: World, dealer: ManName, tick: number): De
   if (his && his.action === DEALER_TAKE_ACTION && tick < his.actionUntil) return { by: "take", since: his.actionSince };
   const serve = world.shop?.serve ?? null;
   if (serve && serve.phase === "sliding") return { by: "serve", since: serve.since };
+  const clear = world.shop?.takeOff;
+  if (clear && clearingAt(clear, tick)) return { by: "clear", since: clear.since };
   return null;
 };
 
@@ -59,6 +63,10 @@ export const dealerHandsBusy = (world: World, dealer: ManName, tick: number): De
 export const dealerHandsHeld = (world: World, dealer: ManName, tick: number): DealerHandsHeld | null => {
   const busy = dealerHandsBusy(world, dealer, tick);
   if (busy) return busy;
+  // The game orders the next displayed tick. If that is the exact
+  // touch, the shop can no longer call it off when it steps after us.
+  const clear = world.shop?.takeOff;
+  if (clear && clearingAt(clear, tick + 1)) return { by: "clear", since: clear.since };
   const swap = world.things?.waitingSwap ?? null;
   return swap ? { by: "swap", since: swap.since } : null;
 };
@@ -71,6 +79,7 @@ export interface DealerHandsWaits {
   take: number;
   serve: number;
   swap: number;
+  clear: number;
   bySeat: Partial<Record<SeatName, number>>;
   longest: number;
   let: number;

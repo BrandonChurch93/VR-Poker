@@ -344,6 +344,26 @@ describe("the take-off (B930, 2): the rule", () => {
     expect(stepTakeOff(o, ask(710, { roomWithoutIt: true, first: null }))).toBe("order_left");
   });
 
+  it("B9675: only an actual deal before contact interrupts the reach; retry on the first free tick", () => {
+    for (const age of [1, 8, TOUCH - 1, TOUCH, TOUCH + 1, AWAY - 1]) {
+      const s = createTakeOffState();
+      expect(stepTakeOff(s, ask(700, { dealing: true }))).toBe("none");
+      expect(stepTakeOff(s, ask(701))).toBe("named");
+      const tick = 701 + age;
+      const result = stepTakeOff(s, ask(tick, { gateOpen: false, dealing: true }));
+      if (age < TOUCH) {
+        expect(result).toBe("called_off");
+        expect(s).toEqual(createTakeOffState());
+        expect(stepTakeOff(s, ask(tick + 1, { dealing: true }))).toBe("none");
+        expect(stepTakeOff(s, ask(tick + 2))).toBe("named");
+        expect(s.field).toEqual({ thing: "bought.1", since: tick + 2 });
+      } else {
+        expect(result).toBe("runs");
+        expect(s.field).toEqual({ thing: "bought.1", since: 701 });
+      }
+    }
+  });
+
   it("B9671: losing the price calls off only an untouched removal, with hand and order priority intact", () => {
     const reach = () => {
       const s = createTakeOffState();
@@ -621,7 +641,7 @@ describe("the take-off (B930, 2): through the shop's engine and the table's serv
     expect(shop.takeOffLog.map((l) => `${l.did}:${l.thing}`)).toEqual(["named:bought.1", "done:bought.1", "named:bought.2", "done:bought.2"]);
   }, 60_000);
 
-  it(`the serve's gate: while a level-1 line is spoken or Sal deals on the tick the wait is ${WAIT}, nothing is named; it is named on the first tick the gate is open, and once named a shut gate does not end it`, () => {
+  it(`at ${WAIT} the gate holds new removals; a line alone never stops one and a deal interrupts only before contact`, () => {
     for (const shut of [{ level1TalkActive: true, salDealing: false }, { level1TalkActive: false, salDealing: true }, { level1TalkActive: false, salDealing: false, nightOver: true }] as ServeGate[]) {
       const night = nightOfEight(yes);
       const { shop, w, step } = night;
@@ -633,10 +653,23 @@ describe("the take-off (B930, 2): through the shop's engine and the table's serv
       for (let i = 1; i < WAIT + 100; i++) { step(shut); expect(w.shop.takeOff, `tick ${night.tick}: the gate is shut`).toBeNull(); }
       if (shut.nightOver) continue;
       step();
-      const since = night.tick;
+      let since = night.tick;
       expect(since).toBe(waitFrom + WAIT + 100);
       expect(w.shop.takeOff).toEqual({ thing: "bought.1", since });
-      for (let age = 1; age < REST; age++) { step(shut); expect(w.shop.takeOff, `age ${age}, the gate shut`).toEqual({ thing: "bought.1", since }); }
+      if (shut.salDealing) {
+        step(shut);
+        expect(w.shop.takeOff).toBeNull();
+        expect(night.thing("bought.1").where).toBe("table");
+        expect(shop.takeOffLog.map(l => l.did)).toEqual(["named", "called_off"]);
+        expect(shop.buying.queue).toHaveLength(1);
+        step();
+        since = night.tick;
+        expect(w.shop.takeOff).toEqual({ thing: "bought.1", since });
+      }
+      for (let age = 1; age < REST; age++) {
+        step(shut.salDealing && age < TOUCH ? undefined : shut);
+        expect(w.shop.takeOff, `age ${age}`).toEqual({ thing: "bought.1", since });
+      }
       step(shut);
       expect(w.shop.takeOff).toBeNull();
       // the serve's own gate is shut: no reach yet; on the first open tick it begins
