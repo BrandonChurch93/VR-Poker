@@ -29,6 +29,7 @@
 // puts it down again. Where this file has a place for it, that place is the glass's for a closing hand and its
 // rest counts for nothing; where it has none (he carries nothing, no row of his in world.men), its own place stands.
 import { config } from "../../core/config";
+import { hyp2, hyp3, hyp4 } from "./hyp";
 import type { ManState, Pose, Quat, Thing, Vec3 } from "../../core/world";
 import type { ManName } from "../../game/events";
 import donnieGlass from "../donnie/built/glass.json";
@@ -73,7 +74,7 @@ const rowOf = (table: Readonly<{ home: number[]; clips: Record<string, number[][
 const sided = (a: readonly number[], b: readonly number[]): readonly number[] =>
   a[3]! * b[3]! + a[4]! * b[4]! + a[5]! * b[5]! + a[6]! * b[6]! < 0 ? [b[0]!, b[1]!, b[2]!, -b[3]!, -b[4]!, -b[5]!, -b[6]!] : b;
 const poseOf = (n: readonly number[]): Pose => {
-  const l = Math.hypot(n[3]!, n[4]!, n[5]!, n[6]!);
+  const l = hyp4(n[3]!, n[4]!, n[5]!, n[6]!);
   const q: Quat = l > 1e-9 ? [n[3]! / l, n[4]! / l, n[5]! / l, n[6]! / l] : [0, 0, 0, 1];
   return { p: [n[0]! / 1000, n[1]! / 1000, n[2]! / 1000], q };
 };
@@ -154,7 +155,7 @@ const salHoldsAt = (state: Readonly<ManState>, glass: Readonly<Thing>, head: Rea
   for (let c = 0; c < 3; c += 1) lips[c] = lips[c]! + head.p[c]!;
   // His head's forward, level; the glass's top leans to his mouth about the level axis across it.
   let fwd = qTurn(hq, [0, 0, 1]);
-  const fl = Math.hypot(fwd[0], fwd[2]);
+  const fl = hyp2(fwd[0], fwd[2]);
   fwd = fl > 1e-3 ? [fwd[0] / fl, 0, fwd[2] / fl] : [0, 0, 1];
   const rawFill = Number(glass.data?.fill);
   const theta = sipTiltOf(Number.isFinite(rawFill) ? rawFill : NaN);
@@ -162,7 +163,7 @@ const salHoldsAt = (state: Readonly<ManState>, glass: Readonly<Thing>, head: Rea
   const targetQ = qUnit(qMul(dq, glass.q));
   const u = qTurn(targetQ, [0, 1, 0]);
   let level: Vec3 = [u[0] * u[1], u[1] * u[1] - 1, u[2] * u[1]];
-  const ll = Math.hypot(level[0], level[1], level[2]);
+  const ll = hyp3(level[0], level[1], level[2]);
   level = ll > 1e-5 ? [level[0] / ll, level[1] / ll, level[2] / ll] : [-fwd[0], 0, -fwd[2]];
   const target: Vec3 = [0, 0, 0];
   for (let c = 0; c < 3; c += 1) target[c] = lips[c]! - (u[c]! * GLASS_SIZE[1]) / 2 - level[c]! * (GLASS_SIZE[0] / 2);

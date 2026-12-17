@@ -204,7 +204,7 @@ const uncappedBeer = (sealed: THREE.BufferGeometry): THREE.BufferGeometry => {
     const y = p.getY(i);
     if (y < 0.104) continue;
     const x = p.getX(i), z = p.getZ(i);
-    const r = Math.hypot(x, z);
+    const r = hyp2(x, z);
     const nx = r ? x / r : 0, nz = r ? z / r : 0;
     // Sample amber glass, not the metallic crown (GLB V < 0.10).
     // The floor has a separate UV island even at the coincident rim.

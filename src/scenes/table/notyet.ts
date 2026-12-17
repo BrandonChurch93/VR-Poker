@@ -12,11 +12,12 @@
 // id is read to change or written; it is not made takable where it is drawn (under the dealer's hand it is his).
 import type { Thing, World } from "../../core/world";
 import { drawnOnMove } from "./onmove";
+import { hyp3 } from "./hyp";
 
 /** Is `t` a stack or roll on a man's move that is drawn, on this tick, somewhere the world does not have it (or not drawn at all)? */
 export const notYetThere = (world: Readonly<World>, t: Thing): boolean => {
   if ((t.kind !== "stack" && t.kind !== "roll") || t.heldBy !== null || typeof t.data?.mvSeat !== "string") return false;
   const d = drawnOnMove(world, t, world.tick);
   if (!d) return false;
-  return d.hidden || Math.hypot(d.p[0] - t.p[0], d.p[1] - t.p[1], d.p[2] - t.p[2]) > 1e-6;
+  return d.hidden || hyp3(d.p[0] - t.p[0], d.p[1] - t.p[1], d.p[2] - t.p[2]) > 1e-6;
 };

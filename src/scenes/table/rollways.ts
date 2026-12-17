@@ -22,6 +22,7 @@ import type { ClockNumbers } from "../../core/tick";
 import type { ManName, SeatName } from "../../game/events";
 import { holdPointOf, pathEnd, startPath } from "./cards";
 import { config } from "../../core/config";
+import { hyp3 } from "./hyp";
 import { ROLL_WAIT_MOST_SECONDS, handStepsOf, keepStampThrough, landingTickOf, moveOf, rollReachOf, stampTop, unstampMove } from "./handsteps";
 import { forgetLetGo, sendBrokenRollBack } from "./letgo";
 import { rollInWaitTicks } from "./money";
@@ -190,7 +191,7 @@ export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: Cl
     const move = moveOf(t, hold);
     const steps = move ? handStepsOf(move) : null;
     if (!move || !steps || tick < steps.touch) continue;
-    const far = Math.hypot(t.p[0] - move.from[0], t.p[1] - move.from[1], t.p[2] - move.from[2]);
+    const far = hyp3(t.p[0] - move.from[0], t.p[1] - move.from[1], t.p[2] - move.from[2]);
     if (far > HAND_OFF_M || !(steps.letGo < Number.MAX_SAFE_INTEGER) || tick >= steps.letGo) {
       d.handOffMissedM = far;
       missed(list, t, tick, clock);
