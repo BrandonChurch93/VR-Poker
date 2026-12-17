@@ -110,8 +110,16 @@ export interface ServeGate {
   readonly level1TalkActive: boolean;
   /** True while Sal is actively dealing cards. Sal never serves while dealing. */
   readonly salDealing: boolean;
-  /** A dated deal before he could touch a new item. Do not begin clearing yet. */
+  /** A dated deal or shuffle before he could touch a new item. Do not begin clearing yet. */
   readonly dealImminent?: boolean;
+  /** True from the game's word for his shuffle to his body's end of it (B10047): no take-off is named and no reach begins. */
+  readonly salShuffles?: boolean;
+  /**
+   * The ticks to his shuffle or deal in wait, its tick still to come (B10047); absent with none in wait or with
+   * one that stands past its tick (no date). No reach begins that could not be slid and set down before it
+   * (`cardsNear`): the price is asked as ever, the order keeps its place, and a reach once begun is not held by this.
+   */
+  readonly cardsDueInTicks?: number | null;
   /** True when the night is over (`src/game/system.ts:119` skips spends). */
   readonly nightOver?: boolean;
   /**
@@ -203,6 +211,11 @@ export interface ServeGate {
    */
   readonly gameStepDueInTicks?: number | null;
 }
+
+/** His shuffle runs, or his shuffle or deal comes before a reach begun now could end its slide (B10047). Absent fields: false. */
+export const cardsNear = (gate: ServeGate, c: ShowcaseConfig = config): boolean =>
+  gate.salShuffles === true ||
+  (typeof gate.cardsDueInTicks === "number" && gate.cardsDueInTicks <= secondsToTicks(c.shop.reachUnderSeconds, c) + secondsToTicks(c.shop.slideAcrossSeconds, c));
 
 /** The ticks his body has to begin "serve" from the tick a reach begins (his body steps every 4th tick; 4, MEASURED: reach 4244, his "serve" 4248). */
 export const SERVE_HAND_COMES_TICKS = 4;
@@ -525,7 +538,7 @@ export const settleTakingPayment = (
       const priceLeft = h?.priceOwed === true;
       if (taking.changeDue && (h?.owed || priceLeft)) taking.changeDue = false;
       const comes = h !== undefined && (priceLeft || taking.changeDue === true || (h.owed && safeTick - since < secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, c)));
-      const kept = h?.busy === true || comes || gate.tableWaitsOnSal === true || gate.level1TalkActive === true || gate.salDealing === true;
+      const kept = h?.busy === true || comes || gate.tableWaitsOnSal === true || gate.level1TalkActive === true || gate.salDealing === true || cardsNear(gate, c);
       if (!gate.nightOver && safeTick > since) {
         if (!kept) beginReach();
         else if (gate.collectingPrice && h?.busy && !taking.clearedForPrice && cap) {
@@ -748,6 +761,8 @@ export const stepServeQueue = (
         }
         break;
       }
+      // Paid, the room there, his shuffle or deal near (B10047): its reach begins after the cards, in its place.
+      if (next.paid && cardsNear(gate, c)) break;
       const makeRoom = (): void => makeRoomFor(buying, call.go, evictedUids);
       if (!next.paid) {
         if (gate.deferSpendToGame) {

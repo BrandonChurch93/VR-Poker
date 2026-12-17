@@ -1768,7 +1768,8 @@ export class ShopEngine {
       covered: !unpaid || afterBet - Math.max(0, gate.anteOwedDollars ?? 0) >= next.paidDollars,
       coveredButForAnte: unpaid && afterBet >= next.paidDollars,
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.dealImminent && !gate.nightOver,
-      dealing: gate.salDealing,
+      // His shuffle is his hands' as his deal is (B10047): none named in it, and one not yet touched yields to it.
+      dealing: gate.salDealing || gate.salShuffles === true,
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),
       list: this.roomThings,
       mayTakeOff: this.mayTakeOff,
