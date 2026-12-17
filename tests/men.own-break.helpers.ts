@@ -48,11 +48,13 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
   // Vince's ante of one stack out of his roll, none of his lying (night.first seed 1, since 24196): the raise's
   // exchange on vince.action.push-a-bet.2 (variant 1), every tick the clip's 2 late steps later (rule (a): the
   // way from his home to his roll), the clip's steps as the raise's; the paid one let go on the clip's step 15.
-  const ante = man === "Vince" && paid[0]!.kind === "ante";
+  // His call of one stack the same (night.first seed 5, since 48176), on vince.action.call.2 (variant 1).
+  const vcall = man === "Vince" && paid[0]!.kind === "call";
+  const ante = vcall || man === "Vince" && paid[0]!.kind === "ante";
   const none = ante || call || man === "Donnie" && paid[0]!.kind === "bet" && paid[0]!.of === 1;
   const bet = man === "Donnie", count = none ? 1 : bet ? 2 : 4;
-  const move = ante ? "ante" : call ? "call" : bet ? "bet" : "raise", action = ante ? "ante" : call ? "call" : bet ? "push a bet" : "raise";
-  const clip = ante ? "vince.action.push-a-bet.2" : call ? "donnie.action.call.3" : bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
+  const move = vcall ? "call" : ante ? "ante" : call ? "call" : bet ? "bet" : "raise", action = vcall ? "call" : ante ? "ante" : call ? "call" : bet ? "push a bet" : "raise";
+  const clip = vcall ? "vince.action.call.2" : ante ? "vince.action.push-a-bet.2" : call ? "donnie.action.call.3" : bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
   const variant = ante ? 1 : 2, at = since + (ante ? 2 : 0) * k;
   const places = moneySpots(man), [rx, rz] = places.roll.at;
   const lay = [rx, TABLE.feltY + r, rz];

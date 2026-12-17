@@ -48,7 +48,9 @@ const overlap = (a: Box, b: Box): boolean => {
   });
 };
 
-for (const [name, label, seed, first, since, action, pay] of [["ante", "ANTE", 1, 24193, 24196, "ante", 17]] as const)
+// His call of one stack the same way (night.first seed 5, the roll out of his money on tick 48176, his call's first
+// tick), on vince.action.call.2 (variant 1), the same steps.
+for (const [name, label, seed, first, since, action, pay] of [["ante", "ANTE", 1, 24193, 24196, "ante", 17], ["call", "CALL", 5, 48176, 48176, "call", 17]] as const)
 it(`Vince's ${name} on his own roll's break is his hand's: seed ${seed}`, async () => {
   const seated = await seatMen("rough");
   try {

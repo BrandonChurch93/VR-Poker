@@ -66,8 +66,8 @@ for (const tier of ["rough", "film"] as const) it("mixed raise: only the witness
   } finally { seated.leave(); }
 }, 300_000);
 
-for (const [man, seed, since, open, count] of [["Vince", 4, 21656, 21680, 4], ["Donnie", 1, 28076, 28088, 2], ["Donnie", 2, 41524, 41536, 1], ["Donnie", 1987, 32316, 32328, 1], ["Vince", 1, 24196, 24228, 1]] as const)
-it(man + " pays with one of five only when the whole exchange is witnessed" + (count === 1 ? (man === "Vince" ? ": an ante, none of his lying" : seed === 2 ? ": a call, none of his lying" : ": a bet of one, none of his lying") : ""), async () => {
+for (const [man, seed, since, open, count] of [["Vince", 4, 21656, 21680, 4], ["Donnie", 1, 28076, 28088, 2], ["Donnie", 2, 41524, 41536, 1], ["Donnie", 1987, 32316, 32328, 1], ["Vince", 1, 24196, 24228, 1], ["Vince", 5, 48176, 48208, 1]] as const)
+it(man + " pays with one of five only when the whole exchange is witnessed" + (count === 1 ? (man === "Vince" ? (seed === 5 ? ": his call, none of his lying" : ": an ante, none of his lying") : seed === 2 ? ": a call, none of his lying" : ": a bet of one, none of his lying") : ""), async () => {
   const seated = await seatMen("rough");
   try {
     const night = await measureNight(seated, "night.first", seed);
@@ -99,17 +99,18 @@ it(man + " pays with one of five only when the whole exchange is witnessed" + (c
     miss("lying stack early", () => { sample.rows.find(r => r.nth === 0)!.touch -= 4; });
     if (count === 1) {
       // The call's own: the paid stack is the roll's (no stack of his lies), let go on step 12; the roll his hand's.
-      const pay = man === "Vince" ? "ante" : seed === 2 ? "call" : "bet";
+      const vince = man === "Vince";
+      const pay = vince ? (seed === 5 ? "call" : "ante") : seed === 2 ? "call" : "bet";
       miss("paid stack let go with the change", () => { sample.rows[0]!.letGo = open + 20; });
-      if (pay === "ante") miss("paid stack let go a step of the clip early", () => { sample.rows[0]!.letGo -= 4; });
-      if (pay === "ante") miss("the exchange on the clip's steps with no late step", () => { for (const f of sample.exchanges) f.tick -= 8; });
+      if (vince) miss("paid stack let go a step of the clip early", () => { sample.rows[0]!.letGo -= 4; });
+      if (vince) miss("the exchange on the clip's steps with no late step", () => { for (const f of sample.exchanges) f.tick -= 8; });
       if (pay === "bet") miss("paid stack let go on the call's step", () => { sample.rows[0]!.letGo = since + 48; });
       miss("paid stack not out of the roll", () => { sample.exchanges[0]!.pieces.find(p => p.move === pay)!.fromHand = false; });
       miss("a stack of his counted lying", () => { for (const f of sample.exchanges) for (const p of f.pieces) p.lying = 1; });
       miss("roll with no hand before the break", () => { sample.exchanges[0]!.pieces.find(p => p.kind === "roll")!.hand = false; });
       miss("roll still there after the break", () => { sample.exchanges[4]!.pieces.find(p => p.kind === "roll")!.away = false; });
       miss("a pad further than 30 mm from a held stack", () => { sample.exchanges[8]!.pieces.find(p => p.move === "change_out")!.pad = 0.031; });
-      miss("drawn as another " + pay, () => { sample.rows[0]!.drawnAtTouch = pay === "ante" ? "vince.action.push-a-bet.1@6" : (pay === "call" ? "donnie.action.call.2" : "donnie.action.push-a-bet.2") + "@3"; });
+      miss("drawn as another " + pay, () => { sample.rows[0]!.drawnAtTouch = vince ? (pay === "call" ? "vince.action.call.1@6" : "vince.action.push-a-bet.1@6") : (pay === "call" ? "donnie.action.call.2" : "donnie.action.push-a-bet.2") + "@3"; });
     }
     miss("no handoff", () => { sample.exchanges = []; });
     expect(observed().notAtTouchStep).toBe(0);

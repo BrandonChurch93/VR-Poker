@@ -292,8 +292,8 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
       {
         const own = live.find(t => typeof t.data.mvOwn === "number");
         const since = Number(own?.data.mvSince), k = config.clock.tickHz / config.clock.puppetStepHz;
-        // (Vince's ante out of his roll: the same steps of its clip, the clip's 2 late steps later)
-        const ante = who === "Vince" && live.some(t => typeof t.data.mvOwn === "number" && t.data.mvKind === "ante");
+        // (Vince's ante and his call out of his roll: the same steps of its clip, the clip's 2 late steps later)
+        const ante = who === "Vince" && live.some(t => typeof t.data.mvOwn === "number" && (t.data.mvKind === "ante" || t.data.mvKind === "call"));
         const take = who === "Donnie" ? 2 : ante ? 7 : 5;
         const release = who === "Donnie" ? 8 : ante ? 13 : own?.data.mvOwnLying === 3 ? 11 : 10;
         if (w.tick >= since + take * k && w.tick <= since + release * k) {
