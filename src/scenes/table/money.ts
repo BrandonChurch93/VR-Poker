@@ -228,12 +228,12 @@ export const potPlace = (n: number): { at: Flat; yaw: number } => {
 };
 
 /** New stacks for a seat, brought into the world through its own hand (a man pulls out more money; Sal breaks a roll). */
-export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName, count: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">, at?: Readonly<[number, number, number]>): Thing[] => {
+export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName, count: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">, at?: Readonly<[number, number, number]>, column?: number): Thing[] => {
   const out: Thing[] = [];
   // (`at`: where his hand has them from instead of his hold point: the place of a roll he breaks himself; B9047.)
   const hold = at ?? holdPointOf(from);
   for (let n = 0; n < count; n++) {
-    const pile = nextPile(things, seat);
+    const pile = column ?? nextPile(things, seat);
     const made = things.made[`stack.${seat}`] ?? 0;
     things.made[`stack.${seat}`] = made + 1;
     const spot = pileAt(seat, pile, made);
@@ -258,7 +258,7 @@ const markOwn = (t: Thing, tick: number, lay: Readonly<[number, number, number]>
 };
 
 /** A roll is broken into stacks: the roll goes to the dealer's hand and out of the game, the stacks come from it. */
-export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers, forPush?: Pick<MoveBy, "seat" | "kind"> & { shape: Omit<OwnBreakShape, "worth" | "rollAt"> }): Thing[] => {
+export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers, forPush?: Pick<MoveBy, "seat" | "kind"> & { shape: Omit<OwnBreakShape, "worth" | "rollAt"> }, wholePrice = false): Thing[] => {
   const rolls = moneyOf(things, seat).filter((t) => t.kind === "roll");
   // WHICH ROLL OF THE PLAYER'S (the game says only that one is broken): one that lies past his line (the one he
   // pushed) before one that lies at his place, and either before one in his hand or on a way (the lead's B8259:
@@ -322,7 +322,11 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
     // Whose hand it is for, kept through a stamp taken off (rollways.ts: a miss, and the stamp anew; B8982).
     if (by) roll.data.handOffBy = by;
   } else startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(by ? { delayTicks: rollInWaitTicks(clock), by: { seat: by, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
-  const change = bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
+  // A single physical column at the first clear pile; the normal stamp, scatter, timing and ownership apply.
+  const column = wholePrice && seat === "You" && by && rolls.length === 1 && !moneyOf(things, seat).length &&
+    roll.where === "table" && roll.heldBy === null && !isPastLineOf(seat, [roll.p[0], roll.p[2]]) &&
+    reserveFree(things, seat, 0) ? 0 : undefined;
+  const change = bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined, undefined, column);
   // Which break each piece is of (handsteps.ts, breakOf: one "break a roll" of his is one roll's; B8788).
   if (by) for (const t of [roll, ...change]) t.data.brokeAt = tick;
   return change;

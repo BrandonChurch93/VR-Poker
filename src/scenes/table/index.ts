@@ -178,9 +178,20 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "stacks_returned":
       potTo(things, e.seat, e.stacks, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
       break;
-    case "roll_broken":
-      breakRoll(things, "You", tick, clock);
+    case "roll_broken": {
+      // Only the player's last roll, spent whole on one current order. Never a bet, fine or mixed payment.
+      const held = world.shop?.held ?? [];
+      const price = held[0];
+      const moves = world.game.happenings.filter(h => MOVES_MONEY.has(h.kind));
+      const spend = moves.find(h => h.kind === "money_spent");
+      const whole = e.rollsLeft === 0 && e.looseStacks === config.game.rollValue / config.game.stackValue &&
+        moves.length === 2 && spend?.kind === "money_spent" && spend.tick === e.tick && spend.to === "house" &&
+        spend.dollars === config.game.rollValue && spend.stacks === e.looseStacks && !things.owed?.length &&
+        held.length === 1 && price?.item === spend.what && price.stacks === spend.stacks &&
+        world.shop.orders.length === 1 && world.shop.orders[0]?.uid === price.uid;
+      breakRoll(things, "You", tick, clock, undefined, whole);
       break;
+    }
     case "man_tops_up":
       bringStacks(things, e.man, e.man, Math.round(e.dollars / config.game.stackValue), tick, clock, { seat: e.man, kind: "top_up" });
       break;

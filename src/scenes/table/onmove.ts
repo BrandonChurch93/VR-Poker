@@ -1231,7 +1231,9 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   // lower ones of its own push (`ownPushMatesUnder`), and the fall of `CHANGE_FALL` for all of them (none goes to a pile).
   const ownPush = t.kind === "stack" && typeof t.data.mvOwn === "number" && move.kind !== "change_out" && move.kind !== "roll_in";
   // (`late` is of a change stack only: a stack of an own push is read here while it "goes", as before.)
-  if ((at.part === "goes" || late) && t.kind === "stack" && (move.kind === "change_out" || ownPush) && !bare) {
+  // A refund leaves his hand in the same layered grip as change. Keep upper stacks over the
+  // lower ones until their outlines separate, but never mix a refund with a roll's change.
+  if ((at.part === "goes" || late) && t.kind === "stack" && (move.kind === "change_out" || move.kind === "refund" || ownPush) && !bare) {
     const mates = ownPush ? ownPushMatesUnder(list, t) : changeMatesUnder(list, t);
     if (mates.length > 0) {
       const seen = memo ?? new Map<string, DrawnOnMove | null>();
@@ -1359,7 +1361,7 @@ const changeMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =
         !!g &&
         g !== t &&
         g.kind === "stack" &&
-        g.data.mvKind === "change_out" &&
+        g.data.mvKind === t.data.mvKind &&
         g.data.mvSeat === t.data.mvSeat &&
         g.data.mvFirst === t.data.mvFirst &&
         Number(g.data.mvNth) < Number(t.data.mvNth),
