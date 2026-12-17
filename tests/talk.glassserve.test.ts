@@ -164,7 +164,7 @@ const played = (name: string): Promise<Read> => {
         if (left === 0 && !now) tail--;
         n.step();
         const w = n.w;
-        man.drawAt(w as never, w.tick);
+        const drawn = man.drawAt(w as never, w.tick);
         man.root.updateMatrixWorld(true);
         alone.drawAt({ ...w, shop: { ...w.shop, serve: null } } as never, w.tick);
         alone.root.updateMatrixWorld(true);
@@ -203,19 +203,20 @@ const played = (name: string): Promise<Read> => {
                   : off > RIG_FROM_M
                     ? `his action's own arm, carried ${mm(off)} mm by the serve's lean`
                     : "his action's own pose") + `; drawn with no serve in the shop this hand is ${mm(aloneNear)} mm from the glass`;
-            let least = Infinity, which = "";
+            let least = Infinity, which = "", whichAt = pts[s][0]!;
             for (let i = 0; i < pts[s].length; i++) {
               for (let k = 1; k <= 8; k++) {
                 const d = fromDisc(v.lerpVectors(was[s][i]!, pts[s][i]!, k / 8), glass.p, GLASS_R, GLASS_H);
                 if (d < least) {
                   least = d;
                   which = NAMES[s][i]!;
+                  whichAt = pts[s][i]!;
                 }
               }
             }
             if (w.tick >= ROWS[0]! && w.tick <= ROWS[1]!) {
               const at = pts[s][0]!;
-              console.log(`B9777 row ${name} tick ${w.tick} ${serve ? `${serve.phase}@${w.tick - serve.since}` : "no serve in the shop"} ${w.men.Sal!.action} hand_${s}: nearest ${mm(least)} mm (${which}); wrist [${at.x.toFixed(4)}, ${at.y.toFixed(4)}, ${at.z.toFixed(4)}], ${mm(at.distanceTo(was[s][0]!))} mm from the tick before, ${mm(off)} mm from his action's, arm turned ${turned.toFixed(3)} rad from it; his action alone ${mm(aloneNear)} mm from the glass`);
+              console.log(`B9777 row ${name} tick ${w.tick} ${serve ? `${serve.phase}@${w.tick - serve.since}` : "no serve in the shop"} ${w.men.Sal!.action} (since ${w.men.Sal!.actionSince}${w.men.Sal!.cutOf ? `, cut ${w.men.Sal!.cutOf.action} of ${w.men.Sal!.cutOf.since}` : ""}${w.men.Sal!.before ? `, before ${w.men.Sal!.before.action} of ${w.men.Sal!.before.since}` : ""}) hand_${s}: nearest ${mm(least)} mm (${which} at [${whichAt.x.toFixed(4)}, ${whichAt.y.toFixed(4)}, ${whichAt.z.toFixed(4)}]); wrist [${at.x.toFixed(4)}, ${at.y.toFixed(4)}, ${at.z.toFixed(4)}], ${mm(at.distanceTo(was[s][0]!))} mm from the tick before, ${mm(off)} mm from his action's, arm turned ${turned.toFixed(3)} rad from it; his action alone ${mm(aloneNear)} mm from the glass; the draw's layers: ${drawn.order.join(" ")}`);
             }
             if (least < nearest[s].m) nearest[s] = { m: least, told: `${mm(least)} mm (${which}, tick ${w.tick}, ${now.item}, ${stretch}, ${whose})` };
             let run = open[s];
