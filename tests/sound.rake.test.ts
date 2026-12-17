@@ -276,7 +276,12 @@ interface PotRead {
   cutStood: boolean;
   cutGoes: boolean;
 }
-const inTheMiddle = (t: Thing): boolean => !!t && (t.kind === "stack" || t.kind === "roll") && t.data.spot === "pot";
+// Ownership can pass on pot_pushed while the cash is still at rest. Include
+// this push's newly assigned pieces as well as any waiting in the middle.
+// Compare their actual positions below, not the planned time of the move.
+const atPush = (t: Thing, tick: number): boolean =>
+  !!t && (t.kind === "stack" || t.kind === "roll") &&
+  (t.data.spot === "pot" || (t.data.mvKind === "pot" && t.data.mvFirst === tick + 1));
 /** Steps a night until `wanted` pots were said and read (each for `tail` ticks). What is read after a step is of tick world.tick - 1 (src/core/engine.ts). */
 const readPots = (world: World, step: () => void, wanted: number, tail = 300): PotRead[] => {
   const pots: PotRead[] = [];
@@ -289,7 +294,7 @@ const readPots = (world: World, step: () => void, wanted: number, tail = 300): P
     const e = (world.game.happenings ?? []).find((h) => h.kind === "pot_pushed") as { to: string[] } | undefined;
     if (e && pots.length < wanted) {
       open = { said: tick, to: e.to.join("+"), action: "", pieces: 0, touch: null, off: null, noHand: false, stoodBefore: false, ridesOn: false, cut: null, cutStood: false, cutGoes: false };
-      was = new Map(list.filter(inTheMiddle).map((t) => [t.id, [...t.p]]));
+      was = new Map(list.filter((t) => atPush(t, tick)).map((t) => [t.id, [...t.p]]));
       pots.push(open);
     }
     if (!open) continue;
