@@ -30,9 +30,31 @@ describe("the serve", () => {
     let boughtAt = -1;
     const soundAt: Record<string, number> = {};
     let heard = 0;
+    // The price first (the lead's B9264, B9325, B9353): the order is named in world.shop.priceDue while Sal takes
+    // its price, and world.shop.serve is null until he has it. The serve is the reach and the slide alone.
+    let dueTicks = 0;
+    // The reach's own clock (B9290): it stands on a tick his hand is at something else (a step of the game's that
+    // is his), and `since` moves on with it. `lastUnder` is the reach's `since` on its last tick; `stood` the ticks
+    // the clock stood, and on each of them his action was not the serve.
+    let lastUnder = -1;
+    let stood = 0;
     for (let i = 0; i < gamePresets[preset].seconds * HZ; i++) {
       night.engine.step(1);
       const s = w.shop.serve;
+      const due = (w.shop as { priceDue?: string }).priceDue;
+      if (due !== undefined) {
+        expect(due, `tick ${w.tick}`).toBe("bought.1");
+        expect(s, `tick ${w.tick}: no serve while the price is due`).toBeNull();
+        expect(seen.length, `tick ${w.tick}: the price is not due again after the reach began`).toBe(0);
+        dueTicks++;
+      }
+      if (s && s.phase === "reaching_under") {
+        if (lastUnder >= 0 && s.since !== lastUnder) {
+          stood += s.since - lastUnder;
+          expect(w.men.Sal.action, `tick ${w.tick}: the reach's clock stood`).not.toBe("serve");
+        }
+        lastUnder = s.since;
+      }
       if (s && (seen.length === 0 || seen[seen.length - 1].phase !== s.phase)) seen.push({ tick: w.tick, ...s });
       if (boughtAt < 0 && w.shop.bought.some((b) => b.item === "flare")) boughtAt = w.tick;
       for (; heard < w.sound.events.length; heard++) {
@@ -42,15 +64,19 @@ describe("the serve", () => {
       if (boughtAt >= 0 && !s) break;
     }
     const phases = seen.map((s) => s.phase);
-    expect(phases.slice(-2)).toEqual(["reaching_under", "sliding"]);
-    expect(phases.length === 2 || (phases.length === 3 && phases[0] === "taking_payment")).toBe(true);
+    expect(phases).toEqual(["reaching_under", "sliding"]);
+    expect(dueTicks, "the price was due before the reach").toBeGreaterThan(0);
     const under = seen[seen.length - 2];
     const slide = seen[seen.length - 1];
     expect(under.item).toBe("flare");
     expect(slide.item).toBe("flare");
     // one name from the first phase to the thing bought: the first order of the night
     expect(seen.map((x) => x.uid)).toEqual(seen.map(() => "bought.1"));
-    expect(slide.since - under.since).toBe(UNDER);
+    // the reach runs its own length on its own clock: from its last `since` to the slide, UNDER ticks; from its
+    // first tick, UNDER and the ticks the clock stood for a step of the game's that was his
+    expect(slide.since - lastUnder).toBe(UNDER);
+    expect(slide.since - under.since).toBe(UNDER + stood);
+    console.log(`MEASURED shop.flare: the price due ${dueTicks} ticks; reach from ${under.since}, its clock stood ${stood} ticks, slide ${slide.since}, bought ${boughtAt}`);
     // a sound's row carries the tick it was made in; the phase is counted from the state that tick leaves
     expect(under.since - soundAt["shop.under"]).toBeGreaterThanOrEqual(0);
     expect(under.since - soundAt["shop.under"]).toBeLessThanOrEqual(1);
@@ -79,8 +105,26 @@ describe("the serve in the world (B357)", () => {
     { tick: 31, presses: ["shop.buy:darts"] },
     { tick: 32, presses: ["shop.buy:ball"] },
   ];
-  const TICKS = 30 * HZ;
+  // The three were bought inside 30 seconds while no price was taken by hand. Now Sal takes each price in his
+  // hand before he reaches (B9264, B9353), a take of 300 ticks each (src/scenes/sal/built/PLAYED.md): the night
+  // is read until the third is bought, and that must be inside the old 30 seconds and the three takes.
+  const MOST = 30 * HZ + 3 * 300;
+  const boughtAll = (() => {
+    const night = startNight({ preset: "night.later", script });
+    let t = 0;
+    while (t < MOST && night.engine.world.shop.bought.length < 3) { night.engine.step(1); t++; }
+    return { ticks: t, bought: night.engine.world.shop.bought.length };
+  })();
+  const TICKS = boughtAll.ticks;
+  // world.shop.serve holds the reach and the slide; the paying is world.shop.priceDue with no serve (B9325)
   const PHASES = ["taking_payment", "reaching_under", "sliding"] as const;
+  const dueOf = (shop: unknown): string | undefined => (shop as { priceDue?: string }).priceDue;
+
+  it("the three are bought before the old 30 seconds and three takes of a price are over", () => {
+    console.log(`MEASURED night.later, three bought on 30, 31, 32: the third is bought after ${boughtAll.ticks} ticks (bar ${MOST})`);
+    expect(boughtAll.bought).toBe(3);
+    expect(boughtAll.ticks).toBeLessThan(MOST);
+  });
 
   it("a take cut in each of the three live phases gives the same serve back, with the orders that wait and the things bought", () => {
     const take = parseWorldTake(worldTakeText(makeWorldTake({ preset: "night.later", script, ticks: TICKS })));
@@ -92,8 +136,12 @@ describe("the serve in the world (B357)", () => {
     for (let t = 1; t <= TICKS; t++) {
       night.engine.step(1);
       const s = w.shop.serve;
-      if (!s) continue;
-      const key = `${s.uid} ${s.phase}`;
+      const due = dueOf(w.shop);
+      // never both: the price is due, or he serves
+      expect(s !== null && due !== undefined, `tick ${t}`).toBe(false);
+      if (s) expect(s.phase, `tick ${t}`).not.toBe("taking_payment");
+      if (!s && due === undefined) continue;
+      const key = s ? `${s.uid} ${s.phase}` : `${due} taking_payment`;
       if (!span[key]) span[key] = { first: t, last: t };
       span[key].last = t;
     }
@@ -105,16 +153,25 @@ describe("the serve in the world (B357)", () => {
     const live = again.engine.world;
     const cuts = new Set(cutAt);
     let checked = 0;
+    let paying = 0;
     for (let t = 1; t <= TICKS; t++) {
       again.engine.step(1);
       if (!cuts.has(t)) continue;
       const back = worldAt(take, t);
-      expect(live.shop.serve, `tick ${t}`).not.toBeNull();
       expect(back.shop.serve, `tick ${t}`).toEqual(live.shop.serve);
-      expect(Object.keys(back.shop.serve!).sort(), `tick ${t}`).toEqual(["item", "phase", "since", "uid"]);
+      expect(dueOf(back.shop), `tick ${t}`).toBe(dueOf(live.shop));
       expect(back.shop.orders, `tick ${t}`).toEqual(live.shop.orders);
       expect(back.shop.bought, `tick ${t}`).toEqual(live.shop.bought);
       expect(back.shop.gone, `tick ${t}`).toEqual(live.shop.gone);
+      if (live.shop.serve === null) {
+        // a cut in the paying: the order's name is given back, it still waits among the orders, no serve
+        expect(dueOf(back.shop), `tick ${t}`).toBeDefined();
+        expect(back.shop.orders.map((o) => o.uid), `tick ${t}`).toContain(dueOf(back.shop));
+        checked++;
+        paying++;
+        continue;
+      }
+      expect(Object.keys(back.shop.serve!).sort(), `tick ${t}`).toEqual(["item", "phase", "since", "uid"]);
       // From the row alone: which phase, since when, and so when it ends.
       const s = back.shop.serve!;
       expect(s.since, `tick ${t}`).toBeLessThanOrEqual(back.tick);
@@ -124,6 +181,8 @@ describe("the serve in the world (B357)", () => {
     }
     expect(checked).toBe(cuts.size);
     expect(checked).toBeGreaterThanOrEqual(9);
+    // a cut in the paying of each of the three, at the least
+    expect(paying).toBeGreaterThanOrEqual(3);
   });
 
   it("an order keeps one name from the Buy tap to the thing bought; the orders that wait are in the world, oldest first; no order is in two places", () => {
