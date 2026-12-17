@@ -519,7 +519,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026: "Fix the actual top-up timing; do not register a cut"):
     // the next order of the game waits in his queue until the money is on the table. MEASURED before on
     // night.first seed 1987: Vince's top up of tick 68,892 was ended by his ante 24 ticks into its 104.
-    s.action === "top up" || standsOver(s) || carriesBack(s.action, s.args) || s.foldOrderedAt !== undefined ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+    s.action === "top up" || standsOver(s) || carriesBack(s.action, s.args) || s.cardOrderedAt !== undefined ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
 
   /** The most ticks past his top up's end a queued order waits for the table to send its stacks. */
   const PUSH_WAIT_MOST_TICKS = 32;
@@ -596,7 +596,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   /** The rest a turn of his rides on (`ridesForTest` above), and, within one step of his, the turn his slice named when the step began. */
   // The rest itself is kept by his slice in rides.ts, where api.ts reads it too.
   let riding: RideSet | null = null;
-  const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number, foldOrderedAt?: number): void => {
+  const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number, cardOrderedAt?: number): void => {
     // The row he asked of the talk on this very step, for the laugh that begins with it (the record below).
     const askedNow = rawName === "laugh" ? askedRow : null;
     if (rawName === "laugh") {
@@ -773,11 +773,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         s.actionUntil = T + Math.max(holdTicks, builtTicks);
       }
     }
-    if (foldOrderedAt !== undefined) {
-      s.foldOrderedAt = foldOrderedAt;
-      s.busyUntil = Math.max(s.busyUntil ?? 0, foldOrderedAt + busyTicks);
+    if (cardOrderedAt !== undefined) {
+      s.cardOrderedAt = cardOrderedAt;
+      s.busyUntil = Math.max(s.busyUntil ?? 0, cardOrderedAt + busyTicks);
     } else {
-      if (s.foldOrderedAt !== undefined) delete s.foldOrderedAt;
+      if (s.cardOrderedAt !== undefined) delete s.cardOrderedAt;
       s.busyUntil = def.kind === "game" ? T + busyTicks : null;
     }
     if (options.clipSteps && name !== "idle") {
@@ -1045,7 +1045,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const sliding = shopServe?.phase === "sliding";
     const served = sliding ? servedThingOf(world.things.list, shopServe) : null;
     const way = served ? serveWayOf(world.things.list, served) : null;
-    const dealWaits = clearing || (sliding && (!way || way.byFloor || T <= way.downTick + SERVE_PUSH_TICKS));
+    const pushing = sliding && (!way || way.byFloor || T <= way.downTick + SERVE_PUSH_TICKS);
+    const dealWaits = clearing || pushing;
+    const carrying = pushing && s.action === "serve";
     const player = view?.seats?.You;
     const playerOut = me === "Sal" && view && (view.nightOver || player?.folded || !player?.inHand);
     if (playerOut && s.queue.length) {
@@ -1066,7 +1068,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // in the deck until this same action starts (swapWaiting).
       if (me === "Sal" && dealsCards(r)) {
         if (playerOut && r.action === "deal the draw" && r.args?.[0] === "You") continue;
-        if (dealWaits) {
+        // During a carry, deals go into the same ordered queue as folds
+        // and shows below. A later response must not pass an earlier deal.
+        if (dealWaits && !carrying) {
           s.inbox.push(r);
           continue;
         }
@@ -1193,6 +1197,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       lm.pendingLaugh = false;
       if (lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT) may = { action: "laugh" };
     }
+    const dealFirst = me === "Sal" && s.queue.length > 0 && dealsCards(s.queue[0]);
+    const responseFirst = s.queue[0]?.cardOrderedAt !== undefined;
+    const holdFirst = (dealFirst && dealWaits) || (responseFirst && carrying);
+    const handFree = s.action === "serve" && (dealFirst || responseFirst) && !holdFirst;
     if (musts.length > 0) {
       // An action of the game cuts what he is doing. Two of them on one step (he tops up, then he calls) are done one after the other.
       const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
@@ -1220,22 +1228,26 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // A FOLD DURING CHANGE (B9470). Only an in-play break can outlast
       // its own game wait. Charge the fold now, not again when the hand
       // is free. Fresh reaches have no wait and owed ones hold it to the end.
-      if (!keeps && inBreak && inTake && s.busyUntil !== null && s.busyUntil < s.actionUntil) {
+      const makingChange = !keeps && inBreak && inTake && s.busyUntil !== null && s.busyUntil < s.actionUntil;
+      // B9963: a different player folds or shows on time. Only the
+      // dealer's reach waits. Count the ordinary game wait once, here,
+      // and draw the whole response as soon as he lets go of the item.
+      if (makingChange || carrying) {
         for (const order of run) {
-          if (order.action !== "take a fold") continue;
-          order.foldOrderedAt = T;
-          s.busyUntil = Math.max(s.busyUntil, T + puppetTicks(order.ticks, k));
+          if (order.action !== "take a fold" && !(carrying && order.action === "read a hand")) continue;
+          order.cardOrderedAt = T;
+          s.busyUntil = Math.max(s.busyUntil ?? 0, T + puppetTicks(order.ticks, k));
         }
       }
-      const pickingUp = s.foldOrderedAt !== undefined;
-      const dealFirst = me === "Sal" && s.queue.length > 0 && dealsCards(s.queue[0]);
-      if (inRow || inTopUp || inTake || inBack || inBreak || (pickingUp && T < s.actionUntil) || (dealFirst && dealWaits)) {
+      const answeringCards = s.cardOrderedAt !== undefined;
+      const holdRun = carrying && run.some(q => q.cardOrderedAt !== undefined || dealsCards(q));
+      if (inRow || inTopUp || inTake || inBack || inBreak || (answeringCards && T < s.actionUntil) || holdFirst || holdRun) {
         // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
         s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
         // A new order on the exact step the hands free up must not
         // displace a waiting deal, the fold or the order waiting behind it.
-        const all = keeps || pickingUp || dealFirst || s.queue.some(q => q.foldOrderedAt !== undefined) ? [...s.queue, ...run] : run;
+        const all = keeps || answeringCards || dealFirst || s.queue.some(q => q.cardOrderedAt !== undefined) ? [...s.queue, ...run] : run;
         const lead = carry(all[0]) ? backLeadTicks(s, T, k, ch.homing) : 0;
         if (lead > 0) {
           // THE CARRY AFTER A CUT SIP (`backLeadTicks`): he rests while his hands walk home, the run waits.
@@ -1245,11 +1257,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           s.busyUntil = T + lead + k;
         } else {
           s.queue = all.slice(1);
-          start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks, all[0].foldOrderedAt);
+          start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks, all[0].cardOrderedAt);
         }
       }
       if (cards) s.cards = cards;
-    } else if (T >= orderedUntil(s) && s.queue.length > 0 && !(dealWaits && dealsCards(s.queue[0])) && !pushWaits(s, world, T)) {
+    } else if ((handFree || T >= orderedUntil(s)) && s.queue.length > 0 && !holdFirst && !pushWaits(s, world, T)) {
       const next = s.queue[0];
       const lead = me === "Sal" && carriesBack(next.action, next.args) ? backLeadTicks(s, T, k, ch.homing) : 0;
       if (lead > 0) {
@@ -1259,7 +1271,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         s.busyUntil = T + lead + k;
       } else {
         s.queue = s.queue.slice(1);
-        start(s, next.action, next.args, T, world, ctx, k, next.ticks, next.foldOrderedAt);
+        start(s, next.action, next.args, T, world, ctx, k, next.ticks, next.cardOrderedAt);
         standForRoll(s, me, T, world, ctx, k);
       }
       if (cards) s.cards = cards;
@@ -1376,7 +1388,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       }
     }
     // Sal's shop serve (B368): game actions take precedence, except that
-    // a deal waits for release above. His empty hand can come home later.
+    // a deal, fold or read waits for release above. His empty hand can come home later.
     if (me === "Sal") {
       if (shopServe) {
         if (s.action === "serve") {

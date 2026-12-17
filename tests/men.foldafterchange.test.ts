@@ -59,7 +59,7 @@ it.each([false, true])("takes the late fold once, at full length, with the on-ti
   }
   step(end);
   expect([sal.action, sal.actionSince, sal.queue]).toEqual(["call for the cards", end, []]);
-  expect(sal.foldOrderedAt).toBeUndefined();
+  expect(sal.cardOrderedAt).toBeUndefined();
   expect(sal.busyUntil).toBe(end + 52);
 });
 
@@ -87,7 +87,7 @@ it("keeps orders in sequence when another arrives on the pickup's last step", ()
   expect([sal.action, sal.busyUntil]).toEqual(["call for the cards", end + 52]);
   expect(sal.queue.map(q => [q.action, q.args])).toEqual([["read a hand", ["Vince"]]]);
   step(sal.actionUntil);
-  expect([sal.action, sal.queue, sal.foldOrderedAt]).toEqual(["read a hand", [], undefined]);
+  expect([sal.action, sal.queue, sal.cardOrderedAt]).toEqual(["read a hand", [], undefined]);
 });
 
 it("does not clear the separate wait for Sal's own cards or cut the pickup for a look", () => {
@@ -102,5 +102,5 @@ it("does not clear the separate wait for Sal's own cards or cut the pickup for a
   }
   step(end, { cards: "none" });
   expect(sal.awaits).toEqual([]);
-  expect(sal.foldOrderedAt).toBeUndefined();
+  expect(sal.cardOrderedAt).toBeUndefined();
 });

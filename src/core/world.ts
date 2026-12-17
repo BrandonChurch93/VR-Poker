@@ -428,8 +428,8 @@ export interface ManState {
   actionSince: number;
   /** The tick the action ends, or null for one that holds. While tick < busyUntil he may not start a move of the game. */
   busyUntil: number | null;
-  /** Sal is collecting cards after a standing roll break. Play counted the fold from the order, not this reach. */
-  foldOrderedAt?: number;
+  /** Sal is collecting or reading cards after making change or serving. The game counted from the order, not this reach. */
+  cardOrderedAt?: number;
   /** Where he looks: a seat name, a thing id, "cards", "table" or null. */
   lookAt: string | null;
   /** The line he is saying (a row of script/lines.json) and the tick it began, or null. Copied from world.talk. */
@@ -628,7 +628,7 @@ export interface ManState {
   /** What happened since the last puppet step and has not been answered yet. */
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string; when?: "cards" }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
-  queue: { action: string; args: (string | number)[]; ticks: number; foldOrderedAt?: number }[];
+  queue: { action: string; args: (string | number)[]; ticks: number; cardOrderedAt?: number }[];
   /**
    * Actions of the game that wait for his own cards to land at his place (rulings B159 and B161: he looks
    * at his cards when he has them), each with the tick it began to wait. While one waits he is busy for
