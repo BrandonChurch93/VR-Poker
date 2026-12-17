@@ -20,7 +20,7 @@ import { stillInputs, type HandInput, type Thing, type World } from "../src/core
 import { freshDeck } from "../src/game/cards";
 import type { Card } from "../src/game/events";
 import type { PlayerInput } from "../src/game/game";
-import { rot, sub } from "../src/hands/math";
+import { add, rot, sub } from "../src/hands/math";
 import { controllerHands, GRIP_TO_WRIST } from "../src/hands/sources/controllers";
 import { mouseHands } from "../src/hands/sources/mouse";
 import { scriptedHands, type ScriptedHands } from "../src/hands/sources/scripted";
@@ -29,6 +29,7 @@ import { tablePort } from "../src/hands/table-port";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
+import { HAND } from "../src/scenes/table/queries";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { halfOf, radiusOf } from "../src/scenes/table/things";
 import { readTheList } from "../src/sound/testing/listread";
@@ -421,18 +422,20 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const P = one.pushed;
     const lies = (w: World, id: string): Thing | null => { const x = (w.things.list as Thing[]).find((g) => g && g.id === id); return x && x.where === "table" && x.heldBy === null && (x.data as Record<string, unknown>).path !== true && x.asleep === true ? x : null; };
     const to = (mouse: Mouse, T: number, p: V3): void => { const sc = mouse.screenOf(p); if (!sc) throw Error("the place is not on his screen"); mouse.push(T, { type: "move", x: sc[0], y: sc[1] }); };
+    const tr = releaseTrace();
     const rec = await once("J", () => play(null, { on: 520, pile: row.lies, drive: (T, w, mouse) => {
+      tr.step(T, w, mouse);
       const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
       const id = w.hands.left.holds ?? w.hands.right.holds ?? "";
       if (st.phase === 0) { if (T === P + 2) to(mouse, T, row.lies); if (T === tick) { mouse.push(T, { type: "down" }); st.phase = 1; } }
       else if (st.phase === 1 || st.phase === 4 || st.phase === 7) {
         // the button is down: wait for a hand to hold a stack
-        if (holds && id.startsWith("stack.")) { st.id = st.id || id; st.at = T; st.side = holds; st.sides.push(holds); st.log.push(`${holds} holds ${short(id)} +${T - P}`); st.phase++; }
+        if (holds && id.startsWith("stack.")) { st.id = st.id || id; st.at = T; st.side = holds; st.sides.push(holds); st.log.push(`${holds} holds ${short(id)} +${T - P}`); tr.watch(P, st.id, holds, st.phase === 4 ? B : A); st.phase++; }
       } else if (st.phase === 2 || st.phase === 5 || st.phase === 8) {
         // carry it to a clear place (the right side first, then the left, then the right), let go 45 ticks on
         const place = st.phase === 5 ? B : A;
-        if (T === st.at + 2) to(mouse, T, place);
-        if (T === st.at + 45) { mouse.push(T, { type: "up" }); st.at = T; st.phase++; }
+        if (T === st.at + 2) { to(mouse, T, place); tr.say(T, `the pointer is set on ${mm(place)} at once (one event); no other pointer event until the up`); }
+        if (T === st.at + 45) { mouse.push(T, { type: "up" }); tr.begin(T, w); st.at = T; st.phase++; }
       } else if (st.phase === 3 || st.phase === 6 || st.phase === 9) {
         // wait until it lies at rest and no hand holds anything; then (not after the last) point at it and press
         const x = lies(w, st.id);
@@ -450,6 +453,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     console.log(`EARLYPICK J HANDS: ${holdsText(rec)}`);
     console.log(`EARLYPICK J LOG: ${st.log.join("; ")} (phase ${st.phase})`);
     console.log(`EARLYPICK J PILE: ${st.id ? pileText(rec, st.id) : "no take"}`);
+    console.log(`EARLYPICK J RELEASE:\n  ${tr.rows.join("\n  ")}`);
     const column = [...rec.last].filter(([, e]) => e.where === "table" && flat(e.p, row.lies) < 0.02).sort((a, b) => a[1].p[1] - b[1].p[1]).map(([id, e]) => `${short(id)} ${(e.p[1] * 1000).toFixed(1)}`);
     console.log(`EARLYPICK J END (+${[...rec.holds.keys()].pop()! - P}): ${st.id ? endOf(rec, st.id) : ""}; the pile low to high: ${column.join(", ")}; pairs of lying stacks inside one another: ${rec.inside.size}${rec.inside.size ? " (" + [...rec.inside].slice(0, 6).map(([k, T]) => `${k} +${T - P}`).join(", ") + ")" : ""}; ${rec.counts.join(" | ")}`);
     expect(rec.pushed, "the same night").toBe(P);
@@ -532,6 +536,47 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     };
   };
   const thingOf = (w: World, id: string): Thing | undefined => (w.things.list as Thing[]).find((g) => g && g.id === id);
+
+  // THE RELEASE, TICK BY TICK (the lead's B10198 and B10201, Dec 17, 2026: "the data around release at each tick for
+  // J/P: pointer target, hand reach, palm and stack center, velocity, snap/drop result and legal freeplace"; "trace
+  // through the input point, hold-to-let-go choice and movement history leading up to each release"). Read only. A
+  // row is the world as it stands when the tick begins (after the step before it); the mouse's own state is its
+  // save() (a copy): the pointer on the screen, the button, the hand's mode, its line, stroke and sending.
+  const releaseTrace = () => {
+    const rows: string[] = [];
+    const s = { until: -1, id: "", side: "left" as "left" | "right", aim: [0, 0, 0] as V3, P: 0, free: null as [number, number] | null, rest: false, on: false, air: 0, airFirst: "" };
+    const v3 = (v: readonly number[]): string => `${(Math.hypot(v[0]!, v[1]!, v[2]!) * 1000).toFixed(0)} mm/s`;
+    return {
+      rows, s,
+      /** From the take on: every tick is kept. */
+      watch(P: number, id: string, side: string, aim: V3): void {
+        s.until = -1; s.id = id; s.side = side as "left" | "right"; s.aim = aim; s.P = P; s.rest = false; s.free = null; s.on = true; s.air = 0; s.airFirst = "";
+        rows.push(`TAKEN by the ${side}: ${short(id)}; the pointer is to go to ${mm(aim)}`);
+      },
+      say(T: number, what: string): void { rows.push(`EVENT +${T - s.P}: ${what}`); },
+      /** On the tick the button is let up: the pointer's place, and the table's free place for the stack asked there on this tick. */
+      begin(T: number, w: World): void {
+        s.until = T + 90;
+        s.free = tablePort.freePlace?.(w, s.id, [s.aim[0], s.aim[2]]) ?? null;
+        rows.push(`EVENT +${T - s.P}: UP; the pointer is on ${mm(s.aim)}; the table's free place for ${short(s.id)} asked there: ${s.free ? `(${(s.free[0] * 1000).toFixed(1)}, ${(s.free[1] * 1000).toFixed(1)}), ${(Math.hypot(s.free[0] - s.aim[0], s.free[1] - s.aim[2]) * 1000).toFixed(1)} mm from the pointer's` : "none"}`);
+      },
+      step(T: number, w: World, mouse: Mouse): void {
+        if (!s.on || s.rest || !s.id || (s.until >= 0 && T > s.until)) return;
+        const h = w.hands[s.side], m = w.hands.more[s.side];
+        const x = thingOf(w, s.id);
+        if (!x) return;
+        const grip = add(at3(h.wrist.p), rot(h.wrist.q, HAND.gripOffset as never));
+        const d = x.data as Record<string, unknown>;
+        const off = (q: V3): string => `${(Math.hypot(q[0] - s.aim[0], q[2] - s.aim[2]) * 1000).toFixed(1)}`;
+        const ms = (mouse.save() as { s: Record<string, unknown> }).s;
+        const mh = ms[s.side] as { mode: string; line: unknown[]; stroke: { left: number; thrown?: boolean } | null; sendTo: number[] | null; upWaiting: boolean; still: number; carried: number };
+        const own = `pointer (${Number(ms.x).toFixed(3)}, ${Number(ms.y).toFixed(3)}) button ${ms.button ? "down" : "up"}; mode ${mh.mode}, line ${mh.line.length}${mh.stroke ? `, stroke ${mh.stroke.left} left${mh.stroke.thrown ? " thrown" : ""}` : ""}${mh.sendTo ? `, sending to (${(mh.sendTo[0]! * 1000).toFixed(1)}, ${(mh.sendTo[2]! * 1000).toFixed(1)})` : ""}${mh.upWaiting ? ", up waiting" : ""}, still ${mh.still}, carried ${mh.carried}`;
+        rows.push(`+${T - s.P}: ${own}; wrist ${mm(at3(h.wrist.p))} ${v3(m.v)}; grip point ${mm(grip)}, ${off(grip)} mm flat from the pointer's; stack ${mm(at3(x.p))} ${v3(x.v)}, ${off(at3(x.p))} mm flat from the pointer's${s.free ? `, ${(Math.hypot(x.p[0] - s.free[0], x.p[2] - s.free[1]) * 1000).toFixed(1)} from the free place` : ""}; ${x.where}, held ${String(x.heldBy)}, ${d.path === true ? "on a way" : "on no way"}, ${x.asleep === true ? "asleep" : "awake"}; hand holds ${h.holds ? short(h.holds) : "nothing"}${m.byStroke ? ", by a stroke" : ""}`);
+        if (s.until >= 0 && x.where === "air" && x.heldBy === null) { s.air++; if (!s.airFirst) s.airFirst = `+${T - s.P} at ${mm(at3(x.p))}, ${v3(x.v)}, ${((x.p[1] - halfOf(x) - config.seat.tableHeightM) * 1000).toFixed(0)} mm over the felt's height`; }
+        if (s.until >= 0 && x.where === "table" && x.heldBy === null && d.path !== true && x.asleep === true && !h.holds) { s.rest = true; rows.push(`AT REST +${T - s.P}: ${mm(at3(x.p))}; ticks in the air with no hand: ${s.air}${s.airFirst ? `, first ${s.airFirst}` : ""}`); }
+      },
+    };
+  };
   /** The highest lying stack of the player's on the pile at `at`, as the world has it now. */
   const topOf = (w: World, at: V3): Thing | undefined => (w.things.list as Thing[])
     .filter((t) => t && t.kind === "stack" && t.owner === "You" && t.where === "table" && t.heldBy === null && (t.data as Record<string, unknown>).path !== true && Math.hypot(t.p[0] - at[0], t.p[2] - at[2]) < 0.02)
@@ -626,8 +671,10 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const seen = new WeakSet<object>();
     const st = { phase: 0, at: 0, id: "", side: "", lost: -1, kept: [] as string[], laid: -1, log: [] as string[] };
     const ptr = pointer();
+    const tr = releaseTrace();
     const rec = await once("R", () => play(null, { on: 520, pile: row.lies, drive: (T, w, mouse) => {
       hear(w, T, P, seen, said);
+      tr.step(T, w, mouse);
       ptr.step(mouse, T);
       const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
       const id = w.hands.left.holds ?? w.hands.right.holds ?? "";
@@ -648,8 +695,8 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
         if (st.lost > 0 && (T === st.lost + 1 || T === st.lost + 60 || T === st.lost + 120)) { const x = thingOf(w, st.id); st.kept.push(`+${T - st.lost}: ${holds || "no hand"} holds ${id ? short(id) : "nothing"}, the stack ${x ? `${x.where} held ${String(x.heldBy)} owner ${String(x.owner)}` : "gone"}`); }
         if (st.lost > 0 && T === st.lost + 121) { mouse.push(T, { type: "down" }); st.at = T; st.phase = 4; st.log.push(`a new press +${T - P}`); }
       } else if (st.phase === 4) {
-        if (T === st.at + 10) ptr.go(mouse, T, A, 0.7);
-        if (T === st.at + 10 + Math.round(0.7 * hz) + 30) { mouse.push(T, { type: "up" }); st.at = T; st.phase = 5; st.log.push(`let up +${T - P}`); }
+        if (T === st.at + 10) { ptr.go(mouse, T, A, 0.7); tr.watch(P, st.id, holds, A); tr.say(T, `the pointer goes to ${mm(A)} over 0.7 s, then stays`); }
+        if (T === st.at + 10 + Math.round(0.7 * hz) + 30) { mouse.push(T, { type: "up" }); tr.begin(T, w); st.at = T; st.phase = 5; st.log.push(`let up +${T - P}`); }
       } else if (st.phase === 5) {
         const x = thingOf(w, st.id);
         if (!holds && x && st.laid < 0 && T > st.at + 5 && x.where === "table" && x.heldBy === null && (x.data as Record<string, unknown>).path !== true && x.asleep === true) { st.laid = T; st.log.push(`lies at rest +${T - P} at ${mm(at3(x.p))}, owner ${String(x.owner)}`); }
@@ -657,6 +704,7 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     } }));
     console.log(`EARLYPICK R: the award is drawn arrived +${all + 1 - P}; clear place ${mm(A)}; ${st.log.join("; ")} (phase ${st.phase})`);
     console.log(`EARLYPICK R KEPT: ${st.kept.join(" | ")}`);
+    console.log(`EARLYPICK R RELEASE:\n  ${tr.rows.join("\n  ")}`);
     console.log(`EARLYPICK R HANDS: ${holdsText(rec)}`);
     console.log(`EARLYPICK R SAID: ${said.join("; ")}`);
     console.log(`EARLYPICK R END (+${[...rec.holds.keys()].pop()! - P}): ${st.id ? endOf(rec, st.id) : "no take"}; pairs of lying stacks inside one another: ${rec.inside.size}; ${rec.counts.join(" | ")}`);
@@ -670,6 +718,53 @@ describe("the winner's hand and the award before it is seen to arrive (B10123)",
     const end = rec.counts[rec.counts.length - 1]!;
     expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
     expect([...rec.inside.keys()], "no lying stacks inside one another").toEqual([]);
+  });
+
+  it("S. A DELIBERATE SHORT FLICK AT THE SAME PLACE IS A THROW (a control, the lead's B10201): his hand at rest over the place, the pointer flicked and the button let up in the flick; the stack leaves his hand in the air", async () => {
+    const one = await first();
+    const P = one.pushed;
+    const award = awardOf(one);
+    const { row } = targetOf(one, award);
+    const all = Math.max(...award.map((m) => m.drawnLast ?? m.rest ?? 0));
+    const A = clearOf(one, row.lies[1], true);
+    // the flick: 108 mm of the felt toward the middle in 4 ticks, the button let up on its third tick
+    const F: V3 = [A[0] - 0.1, A[1], A[2] - 0.04];
+    const st = { phase: 0, at: 0, id: "", side: "", log: [] as string[] };
+    const ptr = pointer();
+    const tr = releaseTrace();
+    const rec = await once("S", () => play(null, { on: 520, pile: row.lies, drive: (T, w, mouse) => {
+      tr.step(T, w, mouse);
+      ptr.step(mouse, T);
+      const holds = w.hands.left.holds ? "left" : w.hands.right.holds ? "right" : "";
+      const id = w.hands.left.holds ?? w.hands.right.holds ?? "";
+      if (st.phase === 0) {
+        if (T === all + 3) {
+          const top = topOf(w, row.lies);
+          if (!top) throw Error("no stack of his on the pile");
+          st.at = T; st.phase = 1;
+          ptr.go(mouse, T, at3(top.p), 0.3);
+        }
+      } else if (st.phase === 1) {
+        if (ptr.done(T) && T >= st.at + Math.round(0.3 * hz) + 12) { mouse.push(T, { type: "down" }); st.phase = 2; }
+      } else if (st.phase === 2) {
+        if (holds && id.startsWith("stack.")) { st.id = id; st.side = holds; st.at = T; st.phase = 3; st.log.push(`${holds} holds ${short(id)} +${T - P}`); tr.watch(P, id, holds, A); }
+      } else if (st.phase === 3) {
+        if (T === st.at + 10) { ptr.go(mouse, T, A, 0.7); tr.say(T, `the pointer goes to ${mm(A)} over 0.7 s, then stays 30 ticks`); }
+        if (T === st.at + 10 + Math.round(0.7 * hz) + 30) { ptr.go(mouse, T, F, 4 / hz); tr.say(T, `THE FLICK: the pointer goes to ${mm(F)} over 4 ticks`); st.at = T; st.phase = 4; }
+      } else if (st.phase === 4) {
+        if (T === st.at + 2) { mouse.push(T, { type: "up" }); tr.begin(T, w); st.log.push(`let up in the flick +${T - P}`); st.phase = 5; }
+      }
+    } }));
+    console.log(`EARLYPICK S: the award is drawn arrived +${all + 1 - P}; the place ${mm(A)}, the flick to ${mm(F)}; ${st.log.join("; ")} (phase ${st.phase}); ticks in the air with no hand: ${tr.s.air}${tr.s.airFirst ? `, first ${tr.s.airFirst}` : ""}`);
+    console.log(`EARLYPICK S RELEASE:\n  ${tr.rows.join("\n  ")}`);
+    console.log(`EARLYPICK S HANDS: ${holdsText(rec)}`);
+    console.log(`EARLYPICK S END (+${[...rec.holds.keys()].pop()! - P}): ${st.id ? endOf(rec, st.id) : "no take"}; pairs of lying stacks inside one another: ${rec.inside.size}; ${rec.counts.join(" | ")}`);
+    expect(rec.pushed, "the same night").toBe(P);
+    expect(award.map((m) => m.id), "the stack his hand took is one of the award").toContain(st.id);
+    expect(st.phase, "the button was let up in the flick").toBe(5);
+    expect(tr.s.air, "THE FLICK THROWS IT: it leaves his hand in the air").toBeGreaterThan(0);
+    const end = rec.counts[rec.counts.length - 1]!;
+    expect(end.split("felt You,pot ")[1]!.split(";")[0], "the felt and the game count the same at the end: " + end).toBe(end.split("game ")[1]);
   });
 
 
