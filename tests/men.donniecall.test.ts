@@ -50,8 +50,13 @@ const overlap = (a: Box, b: Box): boolean => {
 // tests/table.awardride's roll.Donnie.0): the same reading, on the bet's own clip, the paid stack let go on step 13.
 // His bet of two stacks that breaks his roll, none of his lying (night.first seed 4, the roll out on tick 21505):
 // the two lowest of the five are the pot's, let go on step 13, the three of change on step 8.
-for (const [name, label, seed, first, since, action, pay, n] of [["call", "CALL", 2, 41521, 41524, "call", 12, 1], ["bet of one", "BET OF ONE", 1987, 32316, 32316, "push a bet", 13, 1],
-  ["bet of two", "BET OF TWO", 4, 21505, 21508, "push a bet", 13, 2]] as const)
+// His raise of three stacks that breaks his roll, one of his lying (night.first seed 9, the roll out on tick 24762):
+// on donnie.action.raise.1 (variant 0), every step one sooner than the bet's (`early`): the roll his hand's on step
+// 1, the five touched on step 2, his lying stack (stack.Donnie.1) his hand's from step 5, the two lowest of the five
+// over it, the three let go on step 12; the three of change set down on the felt beside them on step 7 and let go
+// on its last tick (the three paid stay on the felt that step and rise over the change on the next).
+for (const [name, label, seed, first, since, action, pay, n, variant, low, early] of [["call", "CALL", 2, 41521, 41524, "call", 12, 1, 2, 0, 0], ["bet of one", "BET OF ONE", 1987, 32316, 32316, "push a bet", 13, 1, 2, 0, 0],
+  ["bet of two", "BET OF TWO", 4, 21505, 21508, "push a bet", 13, 2, 2, 0, 0], ["raise of three", "RAISE OF THREE", 9, 24762, 24764, "raise", 12, 3, 0, 1, 1]] as const)
 it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async () => {
   const seated = await seatMen("rough");
   try {
@@ -63,7 +68,7 @@ it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async
     let rollPad = Infinity, heldPad = 0, heldAt = "";
     const inOne: string[] = [];
     const k = 4;
-    const ids = [15, 16, 17, 18, 19].map((i) => "stack.Donnie." + i);
+    const ids = [...(low ? [1] : []), 15, 16, 17, 18, 19].map((i) => "stack.Donnie." + i);
     let start = 0, pot = 0, wristAt = 0, was: THREE.Vector3 | null = null, wristMost = 0, stackMost = 0, between = 0;
     const last = new Map<string, THREE.Vector3>();
     while (w.tick < since + 30 * k && !w.game.over) {
@@ -83,7 +88,7 @@ it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async
       if (t === first) expect([roll.data.mvOwn, roll.data.mvSeat, roll.data.mvKind]).toEqual([first, "Donnie", "roll_in"]);
       if (t < since + 1) continue;
       const s = w.men.Donnie;
-      if (t === since + 1) expect([s.action, s.variant, s.actionSince]).toEqual([action, 2, since]);
+      if (t === since + 1) expect([s.action, s.variant, s.actionSince]).toEqual([action, variant, since]);
       man.drawAt(w, t);
       man.root.updateMatrixWorld(true);
       const hand = wrist.getWorldPosition(new THREE.Vector3());
@@ -97,14 +102,14 @@ it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async
       }
       was = hand;
       // The roll: his hand's from step 2 to the tick before step 3, where it lay until then, away after.
-      if (t <= since + 3 * k - 1) {
+      if (t <= since + (3 - early) * k - 1) {
         const on = stepsOnMove(list, roll)!;
-        expect([on.alone ?? false, on.steps.touch, on.steps.letGo], "roll, tick " + t).toEqual([false, since + 2 * k, since + 3 * k - 1]);
+        expect([on.alone ?? false, on.steps.touch, on.steps.letGo], "roll, tick " + t).toEqual([false, since + (2 - early) * k, since + (3 - early) * k - 1]);
       }
-      expect(roll.where === "away", "roll away, tick " + t).toBe(t >= since + 3 * k);
-      const pads = t >= since + 2 * k && t <= since + pay * k ? skin() : [];
+      expect(roll.where === "away", "roll away, tick " + t).toBe(t >= since + (3 - early) * k);
+      const pads = t >= since + (2 - early) * k && t <= since + pay * k ? skin() : [];
       const near = (p: THREE.Vector3): number => Math.min(...pads.map((v) => v.distanceTo(p)));
-      if (t === since + 2 * k) rollPad = near(new THREE.Vector3(...(drawnOnMove(w, roll, t)?.p ?? roll.p)));
+      if (t === since + (2 - early) * k) rollPad = near(new THREE.Vector3(...(drawnOnMove(w, roll, t)?.p ?? roll.p)));
       const boxes: Box[] = [];
       // The five stacks: each his hand's; the change let go on step 8, the paid stack on step 12 (the bet 13).
       for (const [i, id] of ids.entries()) {
@@ -112,18 +117,20 @@ it(`Donnie's ${name} on his own roll's break is his hand's: seed ${seed}`, async
         const d = drawnOnMove(w, o, t);
         const at = new THREE.Vector3(...(d?.p ?? o.p));
         const prev = last.get(id);
-        if (prev && t > since + 3 * k) stackMost = Math.max(stackMost, at.distanceTo(prev));
+        if (prev && t > since + (3 - early) * k) stackMost = Math.max(stackMost, at.distanceTo(prev));
         last.set(id, at);
         if (o.where !== "away" && (d ? !d.hidden : o.where !== "man")) boxes.push({ id, center: at, turn: new THREE.Quaternion(...(d?.q ?? o.q)) });
         // In his hand: from the touch (step 3) to its let go, the skin of a finger tip of his no further than this.
-        if (t >= since + 3 * k && t <= since + (i < n ? pay : 8) * k) {
+        if (t >= since + (i < low ? 6 : 3) * k - early * k && t <= since + (i < n ? pay * k : (8 - early) * k + (low ? k - 1 : 0))) {
           const far = near(at);
           if (far > heldPad) { heldPad = far; heldAt = `${id} tick ${t}`; }
         }
         expect([o.owner, o.data.spot], id + " tick " + t).toEqual(i < n ? [null, "pot"] : ["Donnie", "pile"]);
-        if (t <= since + 8 * k) {
+        if (t <= since + (8 - early) * k + (low ? k - 1 : 0)) {
           const on = stepsOnMove(list, o)!;
-          expect([on.alone ?? false, on.steps.touch, on.steps.letGo], id + " tick " + t).toEqual([false, since + 3 * k, since + (i < n ? pay : 8) * k]);
+          expect([on.alone ?? false, on.steps.touch, on.steps.letGo], id + " tick " + t).toEqual([false, since + (i < low ? 6 : 3) * k - early * k, since + (i < n ? pay * k : (8 - early) * k + (low ? k - 1 : 0))]);
+          // (his lying stack lies where it lay until his hand's touch)
+          if (i < low && t < since + (6 - early) * k) expect(at.distanceTo(new THREE.Vector3(Number(o.data.mvFx), Number(o.data.mvFy), Number(o.data.mvFz))), id + " tick " + t).toBeLessThan(1e-6);
         }
       }
       for (let a = 0; a < boxes.length; a++) for (let b = a + 1; b < boxes.length; b++)
