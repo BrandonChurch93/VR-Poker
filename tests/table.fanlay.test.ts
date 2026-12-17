@@ -73,6 +73,11 @@ const FANAIM: Record<Man, { p99: number; very: number }> = { Sal: { p99: 0.028, 
 /** tests/table.fancarry.test.ts, HOME_TURN_DEG: the most the port's turn may be from the picture's, degrees. */
 const HOME_TURN_DEG = 5;
 const TICKS = 30000;
+// B10242: the full 30,000-tick sample on 011889db9 has just four of Sal's five required
+// idle lays on seed 5. Its next two begin together at 73,999. Keep the original
+// sample and all its floors. Read through the entire next lay if needed, with a
+// cap even if the extra idle never comes. Never count a partial lay as evidence.
+const MOST_TICKS = TICKS * 3;
 const CARD = kindOf("card").size;
 const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const mm = (v: number): string => (v * 1000).toFixed(1);
@@ -165,7 +170,9 @@ describe("a man's cards on their way down to his row are touched where they are 
       const v3b = new THREE.Vector3();
       const qDrawn = new THREE.Quaternion();
       const stateOf = (t: Thing): string => JSON.stringify([t.p, t.q, t.where, t.heldBy, t.data]);
-      while (world.tick < TICKS) {
+      const needIdle = FLOORS[seed]!.Sal.began?.idle ?? 0;
+      while (world.tick < TICKS || (world.tick < MOST_TICKS && !world.game.over &&
+        ((got.Sal.lays.get("idle") ?? 0) < needIdle || wasDown.size > 0))) {
         night.engine.step(1);
         const tick = world.tick;
         const sets = MEN.map((man) => carried(world, man));
@@ -268,6 +275,8 @@ describe("a man's cards on their way down to his row are touched where they are 
         wasDown.clear();
         for (const d of downs) for (const t of d) wasDown.add(t.id);
       }
+      if (world.tick > TICKS) expect(wasDown.size, "extended sample ends after the last lay").toBe(0);
+      console.log(`MEASURED fan lay, seed ${seed}, read through tick ${world.tick}`);
     nights.set(seed, got);
     return got;
   };
