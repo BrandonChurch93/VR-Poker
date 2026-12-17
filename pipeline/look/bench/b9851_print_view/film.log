@@ -1,0 +1,19 @@
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept. {"rest":851,"T0":960,"DEVELOP":240,"recipe":{"preset":"night.later","seed":1987,"script":[{"tick":30,"presses":["shop.buy:camera"]},{"tick":960,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]}],"ticks":1262},"frames":[481,630]}
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+page {
+  hashes: {
+    commit: '759601b5b',
+    config: '3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591',
+    look: 'e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50'
+  },
+  tier: 'film',
+  sceneTier: 'film',
+  format: { width: 2720, height: 1530 }
+}
+{"audit":{"compiled":216,"linked":108,"slots":6,"errors":[],"gl":[]},"frame":481,"tick":962,"rows":[{"id":"print_1","tick":960,"developedAt":1200}],"things":[{"id":"bought.1","p":[0.21,0.7875,0.13],"q":[0,0,0,1],"where":"table","heldBy":null},{"id":"made.1","p":[0.21,0.78552394921875,0.2555],"q":[0,0,0,1],"where":"air","heldBy":null}],"pictures":{"targets":1,"lensDraws":1,"lensTicks":[962],"lensCost":{"calls":57,"triangles":523953},"parts":[{"row":"print_1","tick":962,"calls":57,"triangles":523953,"shapes":53,"ms":18.799999997019768,"room":null,"over":false}],"kept":null,"lensGone":0,"lensView":{"leftOut":79,"ms":0.9000000059604645},"made":{"targets":1,"textures":2,"materials":1,"shapes":1,"maps":0},"late":[],"prints":[{"row":"print_1","thing":"made.1","picture":true,"share":0.008333333333333333,"drawn":0}]},"contextLost":false,"glError":0}
+{"audit":{"compiled":216,"linked":108,"slots":6,"errors":[],"gl":[]},"frame":630,"tick":1260,"rows":[{"id":"print_1","tick":960,"developedAt":1200}],"things":[{"id":"bought.1","p":[0.21,0.7875,0.13],"q":[0,0,0,1],"where":"table","heldBy":null},{"id":"made.1","p":[0.21,0.74025,0.2555],"q":[0,0,0,1],"where":"table","heldBy":null}],"pictures":{"targets":1,"lensDraws":1,"lensTicks":[962],"lensCost":{"calls":57,"triangles":523953},"parts":[{"row":"print_1","tick":962,"calls":57,"triangles":523953,"shapes":53,"ms":18.799999997019768,"room":null,"over":false}],"kept":null,"lensGone":0,"lensView":{"leftOut":79,"ms":0.9000000059604645},"made":{"targets":1,"textures":2,"materials":1,"shapes":1,"maps":0},"late":[],"prints":[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]},"contextLost":false,"glError":0}
+{"consoleLines":[],"missing":[]}
+saved 759601b5b b034fbfe5277a4e912af16c5cf1c43a5871209c8d6da529a28410435b491b8c6
+{ minDisk: 5548, minMem: 3805 }
