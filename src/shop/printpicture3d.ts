@@ -54,7 +54,7 @@ import { KINDS } from "../scenes/table/kinds";
 import { buildLensKeep, type LensKeepTold } from "./lenskeep3d";
 import { leaveOutOfView, showAgain } from "./lensview3d";
 import { LENS_DRAW } from "./pieces3d";
-import { HAND_ROOT, PRINT_FILM, PRINT_PICTURE, PictureSlots, developShare, holdingHand, lensOf, snapInTime, thingOfPrint } from "./printpicture";
+import { HAND_ROOT, PRINT_FILM, PRINT_PICTURE, PictureSlots, developShare, pictureLensOf, snapInTime, thingOfPrint } from "./printpicture";
 
 export interface PrintPicturesLast {
   /** The targets alive. */
@@ -672,8 +672,8 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
           e = { id: row.id, tick: row.tick, key: `${row.id}@${row.tick}`, slot: -1, late: true, pictured: false, lensTick: world.tick, wholeTick: Infinity };
           known.push(e);
           // One lens's draw at a time: a row met while another's is still in parts stays plain.
-          const lens = scene && pending === null && snapInTime(world.tick, row.tick, live, cfg) ? cameraOf(world) : null;
-          const at = lens ? lensOf(lens) : null;
+          const through = scene && pending === null && snapInTime(world.tick, row.tick, live, cfg) ? pictureLensOf(world, row) : null;
+          const at = through ? through.lens : null;
           const took = at ? slots.take(e.key, known.filter((k) => k.slot >= 0).map((k) => k.key)) : null;
           if (at && took) {
             e.slot = took.slot;
@@ -683,7 +683,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
             lensCamera.quaternion.set(at.q[0], at.q[1], at.q[2], at.q[3]);
             pending = e;
             pendingTick = world.tick;
-            pendingHand = lens ? holdingHand(world, lens) : null;
+            pendingHand = through ? through.hand : null;
             begun = false;
             partTick = -1;
           }

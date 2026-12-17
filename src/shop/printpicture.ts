@@ -145,6 +145,24 @@ export const lensOf = (camera: Readonly<Pick<Thing, "p" | "q">>): { p: Vec3; q: 
 };
 
 /**
+ * THE LENS A PRINT'S PICTURE IS DRAWN THROUGH, asked once, on the drawn sample that first meets the print's row
+ * (src/shop/printpicture3d.ts): the lens, and the hand that holds the camera (left out of the draw). Null with no
+ * camera in the room. As it was in printpicture3d.ts until Dec 16, 2026, moved here so that a row with no page can
+ * ask it: the FIRST camera in the room that is not away, as it stands on the tick of the sample.
+ */
+export const pictureLensOf = (world: Readonly<World>, _row: Readonly<Pick<ShopPrint, "id" | "tick">>): { lens: { p: Vec3; q: Quat }; hand: HandSide | null } | null => {
+  const list = world.things?.list;
+  if (!Array.isArray(list)) return null;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || t.kind !== "camera" || t.where === "away") continue;
+    const lens = lensOf(t);
+    return lens === null ? null : { lens, hand: holdingHand(world, t) };
+  }
+  return null;
+};
+
+/**
  * The man a snap names when the camera is within reach of no head (the lead's B5321, B5338 (c): "a snap with no man
  * named names the man nearest the lens's line (22.5 degrees either way, 0.05 to 2.0 m ahead)"). Of the heads whose
  * middle is from `nearM` to `subjectFarM` ahead along the lens's line (its own -z) and no more than half the lens's
