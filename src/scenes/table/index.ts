@@ -39,7 +39,7 @@ import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanutReplies, stepPeanuts } from "./peanut";
-import { keepThrownCash } from "./cashkept";
+import { keepThrownCash, thrownCashOf } from "./cashkept";
 import { oweOf, stepOwed } from "./owed";
 import { stepOwedBack } from "./owedback";
 import { stepTerminal } from "./terminal";
@@ -178,9 +178,23 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "stacks_returned":
       potTo(things, e.seat, e.stacks, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
       break;
-    case "roll_broken":
-      breakRoll(things, "You", tick, clock);
+    case "roll_broken": {
+      // SCRATCH TRIAL (the lead's B9702; not an offer): a house price debited on the roll's own tick stays with
+      // the roll (money.ts, breakRoll `keep`). The game says the roll first, then the spend, on one tick.
+      const list = world.game.happenings;
+      const at = list.indexOf(e);
+      let before = 0;
+      while (at - before > 0 && list[at - before - 1]!.kind === "roll_broken") before++;
+      let spend: GameEvent | undefined;
+      for (let i = at + 1; at >= 0 && i < list.length; i++) {
+        if (list[i]!.kind === "roll_broken") continue;
+        spend = list[i]!;
+        break;
+      }
+      const price = spend && spend.kind === "money_spent" && spend.to === "house" && thrownCashOf(spend.what) === null ? spend.stacks : 0;
+      breakRoll(things, "You", tick, clock, undefined, Math.max(0, price - before * config.game.rollValue / config.game.stackValue));
       break;
+    }
     case "man_tops_up":
       bringStacks(things, e.man, e.man, Math.round(e.dollars / config.game.stackValue), tick, clock, { seat: e.man, kind: "top_up" });
       break;
