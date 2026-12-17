@@ -15,6 +15,14 @@
 // written by the shop. Since B1379 the game gives back itself what the shop holds (world.shop.held), so that count
 // reads the card's number: the two rows here that said 190 "as it stands today" say 200 (tests/shop.heldback.test.ts
 // holds that road's own rows).
+//
+// THE PRICE BEFORE THE REACH (the lead's B9264, B9321, B9325, B9348, B9353, Dec 16, 2026). The game counts the price
+// on tick 243 as it did; the reach no longer begins on that tick: Sal's hand takes the stacks first, and
+// world.shop.serve says nothing before the reach. So tick 260 of the page's row is now a leave in the wait for his
+// hand, and it is kept as that. The rows that have to be in the reach, in the slide or after the thing lies press
+// their leave by the night's own state: `timeline()` plays the same night with no leave, once, to the tick the
+// lighter lies (2,600 ticks at the most), and each leave is placed from the ticks it read. No tick of the serve
+// is written here but 243, the game's debit.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -70,19 +78,55 @@ const play = (presses: Record<number, string>, upTo: number) => {
   return { night, w, step, read, seen, gone, serve, end: () => endTick };
 };
 
+/** The most ticks the lighter pressed on 200 may take to lie (the file's own bound past the opening talk's end). */
+const LIES_BY = 2_600;
+let read0: { spent: number; reach: number; slide: number; lies: number; held: number[] } | null = null;
+/** The night with the buy and no leave, read once: the game's debit, the first tick of its reach and of its slide, the tick it lies. */
+const timeline = () => {
+  if (read0) return read0;
+  const n = play({ 200: "shop.buy:lighter" }, 200);
+  let reach = -1;
+  let slide = -1;
+  let lies = -1;
+  // Ticks from the debit to the reach on which the order was not held, an order still and named for his hand.
+  const held: number[] = [];
+  while (n.w.tick < LIES_BY && lies < 0) {
+    n.step(n.w.tick + 1);
+    const serve = n.w.shop.serve;
+    if (reach < 0 && serve?.phase === "reaching_under") reach = n.w.tick;
+    if (slide < 0 && serve?.phase === "sliding") slide = n.w.tick;
+    if (n.w.shop.bought.some((b) => b.uid === "bought.1")) lies = n.w.tick;
+    const spent = n.seen.find((x) => x.kind === "money_spent")?.tick ?? -1;
+    if (spent >= 0 && n.w.tick > spent && reach < 0) {
+      const ok = (n.w.shop.held ?? []).some((o) => o.uid === "bought.1") && n.w.shop.orders.some((o) => o.uid === "bought.1") && (n.w.shop as { priceDue?: string }).priceDue === "bought.1" && serve === null;
+      if (!ok) held.push(n.w.tick);
+    }
+  }
+  const spent = n.seen.find((x) => x.kind === "money_spent")?.tick ?? -1;
+  console.log(`MEASURED lighter pressed on 200, no leave: spent ${spent}, reach ${reach}, slide ${slide}, lies ${lies}`);
+  return (read0 = { spent, reach, slide, lies, held });
+};
+
 describe("the night's end and a price already taken (B1345, 2)", () => {
-  it("the row as it was measured on the page: the buy at tick 200, the price taken, the leave at 260 in the reach; at the page's last tick 200 dollars on the shop's card, no row in bought, no serve, and one giving back of $10; nothing comes after", () => {
+  it("the night with no leave: the price is counted on 243, his hand takes it before any reach, then the reach, the slide of its own length and the thing; from the debit to the reach the order is held, an order still, named for his hand, in no serve", () => {
+    const t = timeline();
+    expect(t.spent).toBe(243);
+    expect(t.reach, "the reach begins after the debit, never on its tick").toBeGreaterThan(t.spent);
+    expect(t.slide - t.reach, "the whole reach is made").toBeGreaterThanOrEqual(REACH);
+    expect(t.lies - t.slide, "the slide is its own length").toBe(SLIDE);
+    expect(t.lies, "inside the bound").toBeLessThan(LIES_BY);
+    expect(t.held, "ticks from the debit to the reach on which it was not held for his hand").toEqual([]);
+  });
+
+  it("the row as it was measured on the page: the buy at tick 200, the price taken, the leave at 260, his hand not yet come for the price; at the page's last tick 200 dollars on the shop's card, no row in bought, no serve, and one giving back of $10; nothing comes after", () => {
     const n = play({ 200: "shop.buy:lighter", 260: LEAVE }, 264);
-    // the night as the page had it: the order waits, the price is taken, the reach begins, the player leaves in it
+    // the night as the page had it: the order waits, the price is counted, the player leaves before any reach
     expect(n.seen).toEqual([
       { tick: 243, kind: "money_spent", dollars: 10 },
       { tick: 261, kind: "player_left", dollars: 200 },
     ]);
-    expect(n.serve.slice(0, 3)).toEqual([
-      { tick: 1, phase: "none" },
-      { tick: 242, phase: "taking_payment" },
-      { tick: 243, phase: "reaching_under" },
-    ]);
+    // no serve was said at any tick: his hand had not taken the price
+    expect(n.serve).toEqual([{ tick: 1, phase: "none" }]);
     // the night's end, by the view; the game's own `over` has not come (the step waited on is Sal's end_night)
     expect(n.end()).toBe(261);
     expect(n.w.game.view!.nightOver).toBe(true);
@@ -96,36 +140,59 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
     expect(at.orders).toBe(0);
     expect(at.queue).toBe(0);
     // given back on the tick the night ends, once
-    expect(at.givenBack).toEqual([{ uid: "bought.1", item: "lighter", stacks: 1, dollars: 10, tick: 261, phase: "reaching_under" }]);
-    // the serve's row went on that tick, and nothing was made to be taken away
-    expect(n.serve).toEqual([
-      { tick: 1, phase: "none" },
-      { tick: 242, phase: "taking_payment" },
-      { tick: 243, phase: "reaching_under" },
-      { tick: 261, phase: "none" },
-    ]);
+    expect(at.givenBack).toEqual([{ uid: "bought.1", item: "lighter", stacks: 1, dollars: 10, tick: 261, phase: "taking_payment" }]);
     expect(n.gone).toEqual([]);
     // the game's own count: given back by the game itself inside the leave (B1379), so it is the card's number
     expect(at.gameDollars).toBe(200);
-    // stepped on, as a headset's night may be: past the reach's and the slide's whole length nothing is served,
+    // stepped on, as a headset's night may be: past the tick the thing lay with no leave, nothing is served,
     // nothing is given back again
-    n.step(264 + REACH + SLIDE + 120);
+    n.step(timeline().lies + REACH + SLIDE + 120);
     const later = n.read();
     expect({ ...later, tick: 0 }).toEqual({ ...at, tick: 0 });
-    expect(n.serve.length).toBe(4);
+    expect(n.serve.length).toBe(1);
+    expect(n.seen.filter((s) => s.kind === "money_spent").length).toBe(1);
+  });
+
+  it("the leave in the reach, 17 ticks into it as the page's row was: the price is given back once on the tick the night ends, the serve's row goes on that tick, nothing was made, nothing comes after", () => {
+    const t = timeline();
+    const leave = t.reach + 17;
+    const n = play({ 200: "shop.buy:lighter", [leave]: LEAVE }, leave + 4);
+    expect(n.seen).toEqual([
+      { tick: 243, kind: "money_spent", dollars: 10 },
+      { tick: leave + 1, kind: "player_left", dollars: 200 },
+    ]);
+    expect(n.serve).toEqual([
+      { tick: 1, phase: "none" },
+      { tick: t.reach, phase: "reaching_under" },
+      { tick: leave + 1, phase: "none" },
+    ]);
+    expect(n.end()).toBe(leave + 1);
+    const at = n.read();
+    expect(at.cardDollars).toBe(200);
+    expect(at.gameDollars).toBe(200);
+    expect(at.bought).toEqual([]);
+    expect(at.serve).toBeNull();
+    expect(at.orders).toBe(0);
+    expect(at.queue).toBe(0);
+    expect(at.givenBack).toEqual([{ uid: "bought.1", item: "lighter", stacks: 1, dollars: 10, tick: leave + 1, phase: "reaching_under" }]);
+    expect(n.gone).toEqual([]);
+    n.step(leave + 4 + REACH + SLIDE + 120);
+    expect({ ...n.read(), tick: 0 }).toEqual({ ...at, tick: 0 });
+    expect(n.serve.length).toBe(3);
     expect(n.seen.filter((s) => s.kind === "money_spent").length).toBe(1);
   });
 
   it("the thing handed over before the leave: the price stays taken and the row stays in bought", () => {
-    const delivered = 243 + REACH + SLIDE;
+    const t = timeline();
+    const delivered = t.lies;
     const n = play({ 200: "shop.buy:lighter", [delivered + 10]: LEAVE }, delivered + 14);
     expect(n.serve).toEqual([
       { tick: 1, phase: "none" },
-      { tick: 242, phase: "taking_payment" },
-      { tick: 243, phase: "reaching_under" },
-      { tick: 243 + REACH, phase: "sliding" },
+      { tick: t.reach, phase: "reaching_under" },
+      { tick: t.slide, phase: "sliding" },
       { tick: delivered, phase: "none" },
     ]);
+    expect(n.seen.filter((x) => x.kind === "money_spent")).toEqual([{ tick: 243, kind: "money_spent", dollars: 10 }]);
     expect(n.end()).toBe(delivered + 11);
     const at = n.read();
     expect(at.cardDollars).toBe(190);
@@ -156,7 +223,7 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
   });
 
   it("the leave while the thing slides: the price is given back and the thing the table made is sent away on that tick", () => {
-    const slideFrom = 243 + REACH;
+    const slideFrom = timeline().slide;
     const n = play({ 200: "shop.buy:lighter", [slideFrom + 30]: LEAVE }, slideFrom + 34);
     expect(n.end()).toBe(slideFrom + 31);
     const at = n.read();
@@ -173,13 +240,16 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
   describe("leaving at the price or during the serve in the first night's opening talk (B8593)", () => {
     // The first night's opening talk holds the first hand to about tick 2,078 (MEASURED, tests/shop.buying-fair.test.ts);
     // the lighter pressed on 200 is taken in its gap on 242 and spent on 243. A leave is pressed on each tick from
-    // six before the taking to six after the spend (the spend asked and not yet counted is among them), in the
-    // reach, in the slide, and after the thing is down.
-    const delivered = 243 + REACH + SLIDE;
-    const leaves = [...Array.from({ length: 14 }, (_, i) => 236 + i), 260, 243 + REACH - 1, 243 + REACH, 243 + REACH + 30, delivered - 2, delivered - 1, delivered, delivered + 10];
+    // six before the taking to six after the spend (the spend asked and not yet counted is among them), on 260 and
+    // on 481 (both now in the wait for his hand), and, by the night's own ticks (timeline()): on the tick before
+    // the reach, on its first tick, 17 ticks into it, on its last tick, in the slide, and after the thing is down.
+    type When = number | readonly ["reach" | "slide" | "lies", number];
+    const leaves: When[] = [...Array.from({ length: 14 }, (_, i) => 236 + i), 260, 481, ["reach", -1], ["reach", 0], ["reach", 17], ["slide", -1], ["slide", 0], ["slide", 30], ["lies", -2], ["lies", -1], ["lies", 0], ["lies", 10]];
+    const nameOf = (when: When): string => (typeof when === "number" ? String(when) : `${when[0]}${when[1] < 0 ? "" : "+"}${when[1]}`);
     // Each night is independent. Report the exact failing press, and give
     // each run to tick 2,600 the ordinary single-test time limit.
-    it.each(leaves)("leaving at %i keeps the lighter or the price exactly once", (leave) => {
+    it.each(leaves.map((when) => [nameOf(when), when] as const))("leaving at %s keeps the lighter or the price exactly once", (_name, when) => {
+      const leave = typeof when === "number" ? when : timeline()[when[0]] + when[1];
       const n = play({ 200: "shop.buy:lighter", [leave]: LEAVE }, leave + 4);
       const at = n.read();
       const spends = n.seen.filter((x) => x.kind === "money_spent");
@@ -198,17 +268,23 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
       expect(has ? { dollars: 190, back: 0, spends: 1, thing: ["table"] } : { dollars: 200, back: spends.length, spends: spends.length, thing: at.thing }, say).toEqual({ dollars: at.gameDollars, back: at.givenBack.length, spends: spends.length, thing: at.thing });
       if (!has) expect(at.thing.every((where) => where === "away"), say).toBe(true);
       // past the opening talk's end: nothing is spent, served or given back after the night
-      n.step(2_600);
+      n.step(Math.max(2_600, leave + 4 + REACH + SLIDE + 120));
       expect({ ...n.read(), tick: 0 }, say).toEqual({ ...at, tick: 0 });
       expect(n.seen.filter((x) => x.kind === "money_spent").length, say).toBe(spends.length);
       // Check both endpoints against the actual state, not the log format.
-      if (leave === leaves[0]) {
+      // Well inside each stretch the answer is one: in the wait for his hand, in the reach and in the slide the
+      // price comes back, said with that phase; once the thing lies it is kept. (The ticks at the seams hold the
+      // rule above: the thing or the money, once.)
+      const inside: Record<string, readonly [number, number, number, string?]> = { "260": [0, 1, 200, "taking_payment"], "481": [0, 1, 200, "taking_payment"], "reach+17": [0, 1, 200, "reaching_under"], "slide+30": [0, 1, 200, "sliding"], "lies+10": [1, 0, 190] };
+      const want = inside[nameOf(when)];
+      if (want) expect([at.bought.length, at.givenBack.length, at.gameDollars, at.givenBack[0]?.phase], say).toEqual([want[0], want[1], want[2], want[3]]);
+      if (when === leaves[0]) {
         expect(spends, say).toHaveLength(0);
         expect(at.givenBack, say).toEqual([]);
         expect(at.bought, say).toEqual([]);
         expect(at.gameDollars, say).toBe(200);
       }
-      if (leave === leaves[leaves.length - 1]) {
+      if (when === leaves[leaves.length - 1]) {
         expect(at.bought, say).toEqual(["bought.1 lighter"]);
         expect(at.gameDollars, say).toBe(190);
       }
