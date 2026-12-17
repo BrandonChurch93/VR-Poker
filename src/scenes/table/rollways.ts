@@ -339,12 +339,14 @@ const missed = (list: readonly Thing[], roll: Thing, tick: number, clock: ClockN
 export const holdRollWaysWhileQueued = (list: readonly Thing[], tick: number): void => {
   for (const t of list) {
     const d = t?.data;
-    if (!d || d.path !== true || d.mvQueued !== tick || (d.mvKind !== "roll_in" && d.mvKind !== "change_out")) continue;
+    // A given-back price that waits for his gesture (handsteps.ts, NAMED.refund; the lead's B9457) is held as a
+    // change's stack is: in his hand, its way not begun; one that began before the wait was known is put back.
+    if (!d || d.path !== true || d.mvQueued !== tick || (d.mvKind !== "roll_in" && d.mvKind !== "change_out" && d.mvKind !== "refund")) continue;
     if (Number(d.pathT0) > tick) {
       d.pathT0 = Number(d.pathT0) + 1;
       continue;
     }
-    if (d.mvKind !== "change_out" || d.mvFromHand !== true) continue;
+    if ((d.mvKind !== "change_out" && d.mvKind !== "refund") || d.mvFromHand !== true) continue;
     t.p = [Number(d.fromX), Number(d.fromY), Number(d.fromZ)];
     t.v = [0, 0, 0];
     t.where = "man";
@@ -386,7 +388,8 @@ export const endChangeWaysWithHand = (list: readonly Thing[], tick: number, worl
     let changed = false;
     for (const t of list) {
       const d = t?.data;
-      if (!d || t.kind !== "stack" || d.mvKind !== "change_out" || d.mvFromHand !== true || d.path !== true) continue;
+      // A given-back price in his hand ("refund", B9457) is timed to his hand's landing by the same rule.
+      if (!d || t.kind !== "stack" || (d.mvKind !== "change_out" && d.mvKind !== "refund") || d.mvFromHand !== true || d.path !== true) continue;
       if (typeof d.mvSince !== "number" || d.mvAlone === true) continue;
       const begun = !(Number(d.pathT0) > tick);
       if (begun && d.mvKnown !== tick) continue;

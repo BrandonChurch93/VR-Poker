@@ -717,6 +717,14 @@ const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]
   // stamp; 6 of 6 went with no bone of his hand within 60 mm (the roll 127 mm at the least, the stacks 144 to 162).
   roll_in: { name: ROLL_ACTION, his: [ROLL_ACTION], fresh: true },
   change_out: { name: ROLL_ACTION, his: [ROLL_ACTION], fresh: true },
+  // A COLLECTED PRICE THE GAME GAVE BACK COMES BACK IN HIS HAND (owedback.ts, "refund"; the lead's B9457 and B9463,
+  // Dec 16, 2026: "own table/handsteps.ts and owedback.ts ONLY for Sal's collected refund"; agreed with the men's
+  // builder, 5:46 and 5:51 PM MT). His gesture for it is "break a roll" with "refund" first among its args
+  // (`REFUND_ARG`), asked by his own scene while the stacks stand in his hold. The stamp is written only with such
+  // an action, begun with or after the stamp (`fresh`); see `isRefundAction` and the wait in stampMen, below.
+  // MEASURED before (tests/table.owedbooks BOOKS=paid, seed 1987): said 4202 inside his "take the money" (4020 to
+  // 4320), the stamp written on +4 with that action, no giver: 5 stacks went 60 ticks each with no hand, lit.
+  refund: { name: ROLL_ACTION, his: [ROLL_ACTION], fresh: true },
 };
 
 /**
@@ -799,9 +807,18 @@ export const ROLL_WAIT_MOST_SECONDS = 10;
 const isRollPiece = (t: Readonly<Thing>): boolean => t.data.mvKind === "roll_in" || t.data.mvKind === "change_out";
 /** The break a piece is of: the tick the roll was broken (money.ts, breakRoll), kept through a new way of the piece. */
 const breakOf = (t: Readonly<Thing>): number => (typeof t.data.brokeAt === "number" ? t.data.brokeAt : Number(t.data.mvFirst));
-/** Whether "break a roll" is among what the man has still to do. */
-export const rollActionToCome = (man: Readonly<ManState>): boolean =>
-  [man.queue, man.inbox, man.awaits].some((l) => Array.isArray(l) && l.some((q) => q?.action === ROLL_ACTION));
+/** The first of the args of the "break a roll" that brings a given-back price back (NAMED.refund). */
+export const REFUND_ARG = "refund";
+/** Whether these are the args of the refund's gesture: an ordinary break of his has none, or the roll's own. */
+const isRefundArgs = (args: unknown): boolean => Array.isArray(args) && args[0] === REFUND_ARG;
+/** Whether the action he is in is the refund's gesture and no roll's break. */
+export const isRefundAction = (man: Readonly<ManState>): boolean => man.action === ROLL_ACTION && isRefundArgs(man.args);
+/**
+ * Whether "break a roll" is among what the man has still to do: for a roll (the default), one that is not the
+ * refund's gesture; for a refund (`refund` true), only that one. Neither is ever counted as the other's.
+ */
+export const rollActionToCome = (man: Readonly<ManState>, refund = false): boolean =>
+  [man.queue, man.inbox, man.awaits].some((l) => Array.isArray(l) && l.some((q) => q?.action === ROLL_ACTION && isRefundArgs(q.args) === refund));
 
 /** Whether the roll broken on `broke` is still the one the table left in the player's hand: not handed over, not stamped anew, not away. */
 const rollNotHandedOver = (list: readonly Thing[], broke: number): boolean =>
@@ -893,8 +910,27 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
           t.data.mvWaitOut = tick;
         }
         const mine = !roll || (breakOf(t) === rollOldest.get(seat) && (rollTook.get(`${seat}|${man.actionSince}`) ?? breakOf(t)) === breakOf(t));
-        const doing = named.his.includes(man.action) && (named.fresh !== true || man.actionSince >= first - 1) && mine;
+        // A roll's piece is never written with the refund's gesture, nor a refund with a roll's break, whichever
+        // comes first (the lead's B9463: "must not consume one another in either order").
+        const refund = t.data.mvKind === "refund";
+        const kindly = roll ? !isRefundAction(man) : refund ? isRefundAction(man) : true;
+        const doing = named.his.includes(man.action) && (named.fresh !== true || man.actionSince >= first - 1) && mine && kindly;
         if (!doing && tick - first < waitTicks) continue;
+        if (!doing && refund) {
+          // THE REFUND WAITS IN HIS HAND FOR HIS OWN GESTURE, as a roll's piece does and no longer: while his scene's
+          // ask for it stands in his queue, inbox or awaits (he is in a take, a serve, a break), to
+          // ROLL_WAIT_MOST_SECONDS from the stamp: the same limit, no new one. Marked `mvQueued` on each tick;
+          // rollways.ts keeps its world's way from beginning: in his hand, unseen, the player's by the count from
+          // the tick it was said. The ask gone, or never there: written alone at once, as before. The limit
+          // reached with the ask still standing: written alone, `mvWaitOut` the tick. A stack that goes alone is a
+          // fault the tests keep red; nothing here sends it by another way. The game waits for none of it.
+          const toCome = rollActionToCome(man, true);
+          if (toCome && tick < most) {
+            t.data.mvQueued = tick;
+            continue;
+          }
+          if (toCome) t.data.mvWaitOut = tick;
+        }
         if (!doing && roll) {
           // His "break a roll" is still to come: the piece waits (above, ROLL_WAIT_MOST_SECONDS).
           // (A piece stamped anew for a fresh reach, `mvAgain`, waits for it whether or not it stands in his
