@@ -35,8 +35,11 @@
 // is still taken after he left) is held where it can be made: tests/table.exit-refund ("keeps the reach until the
 // refund ... never cancels an unpaid fine", made) and tests/table.terminal (rows). Here `early` shows why no live
 // night reaches it.
+// RED, KEPT RED (B9326 "no dealerless visible money on a lit table"): the stacks that come back go from the dealer's
+// hold to the pile with NO HAND'S STEPS while the lamp is on (owedback.ts says so at its head: the men's scene has
+// no steps for the stamp kind "refund"). One case of its own per seed asks it; it is not folded into the others.
 // What it does not show: the look of anything.
-// Ticks are counted; no wall time is read. Env: SEEDS (1987,2,5), BOOKS (night,before,paid,handed,part), BOOKS_SAY=1 prints every spend. MEASURED in Node. Headset: UNKNOWN.
+// Ticks are counted; no wall time is read. Env: SEEDS (1987,2,5), BOOKS (night,before,paid,handed,part,hand), BOOKS_SAY=1 prints every spend. MEASURED in Node. Headset: UNKNOWN.
 import { describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -219,7 +222,7 @@ const nightOf = (key: string, make: () => Books): Books => {
 
 describe("the books of a price not yet taken: the pile less what is still owed is the game's count on every tick", () => {
   const BUYS = { 4000: "boombox", 4128: "boombox", 4700: "camera", 5300: "extinguisher" };
-  const which = (process.env.BOOKS ?? "night,before,paid,handed,part").split(",");
+  const which = (process.env.BOOKS ?? "night,before,paid,handed,part,hand").split(",");
   const stacksOf = (item: string) => SHOP_ITEMS.find((x) => x.id === item)!.price / config.game.stackValue;
   const houseSpends = (b: Books) => b.spends.filter((x) => x.endsWith(" to house")).map((x) => x.split(" ").slice(1, 3).join(" "));
   for (const seed of (process.env.SEEDS ?? "1987,2,5").split(",").map(Number)) {
@@ -284,6 +287,15 @@ describe("the books of a price not yet taken: the pile less what is still owed i
       // The thing before it, handed over and paid, is not touched: its row was taken whole before the leave.
       expect(b.rows.filter((r) => r !== row).map((r) => r.steps.map((x) => `${x.by} ${x.how} ${x.tick > b.left!.tick ? "after" : "before"}`).join(","))).toEqual([`${stacksOf("boombox")} take before`]);
       expect([b.handed.length, b.end.over]).toEqual([1, true]);
+    });
+    // RED, KEPT RED (B9326): the stacks that come back are on a lit table with no hand's steps (the men's scene has
+    // no steps for the stamp kind "refund" yet). Asked apart so the books' cases above say only what they say.
+    it.runIf(which.includes("hand"))(`PHYSICAL (B9326), seed ${seed}: the stacks of a price given back come back with a hand's steps on every tick the lamp is on`, () => {
+      for (const [name, b] of [["paid", paid()], ["part", part()]] as const) {
+        expect(b.backWay.room, `${name}: a lamp was read`).toBe(true);
+        expect(b.backWay.withHand + b.backWay.alone, `${name}: stack ticks on the way back`).toBeGreaterThan(0);
+        expect.soft(b.backWay.aloneLit, `${name}: stack ticks on the way back with the lamp on and no hand's steps (ticks ${b.backWay.from} to ${b.backWay.to}; with steps ${b.backWay.withHand}, alone ${b.backWay.alone})`).toBe(0);
+      }
     });
   }
 });
