@@ -14,6 +14,7 @@ import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import type { Thing, Vec3, World, Inputs } from "../src/core/world";
 import { dist, rot } from "../src/hands/math";
+import { TABLE } from "../src/scenes/table/layout";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
 import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
@@ -30,7 +31,7 @@ const code = (what: MouseDo) => mouseKeys.keys.find((k) => k.do === what)!.codes
 const xyz = (p: readonly number[]) => `(${p.map((v) => v.toFixed(3)).join(", ")})`;
 
 /** Three boomboxes at rest; the `nth` (from 0) is pointed at by the hand on its side or the one across; the press at the end is on `last`. */
-const night = (nth: number, which: "own" | "across", last: "top" | "side", lighter?: "before" | "behind") => {
+const night = (nth: number, which: "own" | "across", last: "top" | "side", lighter?: "before" | "behind", direct = false) => {
   const v1 = gameViews["room.v1"];
   const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
   const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead });
@@ -51,6 +52,8 @@ const night = (nth: number, which: "own" | "across", last: "top" | "side", light
   const mine = (): Thing[] => world.shop.bought.map((row) => world.things.list.find((t) => t.data?.bought === row.uid)).filter((t): t is Thing => !!t);
   let wristMost = 0;
   let watched: string | null = null;
+  const lift = { steps: 0, gap: 0, boxStep: 0, wristStep: 0, strikes: 0, lost: 0, crossed: false, below: 0 };
+  let lastBox: Vec3 | undefined, lastWrist: Vec3 | undefined;
   /** A thing this file keeps where it set it while no hand has it (the one before the box hangs in the air). */
   let pin: { t: Thing; at: Vec3 } | null = null;
   const step = (k: number) => {
@@ -63,6 +66,27 @@ const night = (nth: number, which: "own" | "across", last: "top" | "side", light
         pin.t.asleep = true;
       }
       if (!watched) continue;
+      if (direct) {
+        const box = mine()[nth]!;
+        const handNow = world.hands[hand];
+        const hold = world.hands.more[hand].thing;
+        // The table starts a new event list each tick, including consecutive contacts.
+        lift.strikes += world.things.happened.filter((e) => e.what === "struck").length;
+        if (handNow.holds === watched) {
+          if (!hold || box.heldBy !== hand) throw new Error("the hand and the table disagree on the hold");
+          lift.steps++;
+          lift.gap = Math.max(lift.gap, dist(box.p, hold.p as Vec3));
+          if (lastBox) lift.boxStep = Math.max(lift.boxStep, dist(box.p, lastBox));
+          if (lastWrist) lift.wristStep = Math.max(lift.wristStep, dist(handNow.wrist.p, lastWrist));
+          const r = Math.hypot(box.p[0], box.p[2]);
+          if (r <= TABLE.radius) {
+            lift.crossed = true;
+            lift.below = Math.max(lift.below, TABLE.feltY + (r > TABLE.feltRadius ? TABLE.railRise : 0) + half[1] - box.p[1]);
+          }
+        } else if (lift.steps) lift.lost++;
+        lastBox = [...box.p];
+        lastWrist = [...handNow.wrist.p];
+      }
       const head = world.hands.head.p;
       for (const x of ["left", "right"] as const) {
         if (world.hands[x].holds !== watched) continue;
@@ -164,32 +188,61 @@ const night = (nth: number, which: "own" | "across", last: "top" | "side", light
     step(10);
     return by;
   };
-  const drops = lighter ? { top: NaN, side: NaN, miss: NaN } : { top: inPicture.top ? drop(points.top) : NaN, side: inPicture.side ? drop(points.side) : NaN, miss: inPicture.miss ? drop(points.miss) : NaN };
+  const drops = lighter || direct ? { top: NaN, side: NaN, miss: NaN } : { top: inPicture.top ? drop(points.top) : NaN, side: inPicture.side ? drop(points.side) : NaN, miss: inPicture.miss ? drop(points.miss) : NaN };
   const smallStayed = small && smallAt ? dist(small.p, smallAt) : 0;
   const pressAt: Vec3 = smallAt ?? points[last];
   // the take: the pointer on it, E, the pointer on it again from where he leans, the press
   watched = thing.id;
   let s = mouse.screenOf(pressAt);
   if (s) {
-    go(s[0], s[1], 24);
+    go(s[0], s[1], direct ? 20 : 24);
     step(10);
     key("lean", true);
     step(60);
-    for (const k of [18, 6]) {
+    for (const k of direct ? [6] : [18, 6]) {
       s = mouse.screenOf(pressAt);
       if (s) go(s[0], s[1], k);
-      step(10);
+      step(direct ? 20 : 10);
     }
     mouse.push(world.tick, { type: "down" });
     step(120);
   }
   const took: Side | null = world.hands.right.holds === thing.id ? "right" : world.hands.left.holds === thing.id ? "left" : null;
+  if (direct) {
+    key("lean", false);
+    go(0, 1 - (520 / 720) * 2, 20);
+    step(320);
+  }
   const moved = others.map((o) => dist(world.things.list.find((t) => t.id === o.id)!.p, o.p));
   const told = `MEASURED boombox ${nth + 1} of 3 at ${xyz(lay)}, the ${hand} hand: in the picture top ${inPicture.top}, side ${inPicture.side} at ${xyz(points.side)}, near miss ${inPicture.miss}; eyes down with E on the top ${drops.top.toFixed(3)} m, on the side ${drops.side.toFixed(3)} m, ${NEAR_MISS_M} m past the top's far edge ${drops.miss.toFixed(3)} m; press on the ${last}: taken by ${took ?? "no hand"}, wrist at most ${wristMost.toFixed(3)} m from the leaned shoulder (arm ${ARM_M} m); the other two moved ${moved.map((m) => m.toFixed(4)).join(", ")} m`;
   const holds = world.hands[hand].holds;
   const toldSmall = small ? `MEASURED boombox ${nth + 1} of 3 at ${xyz(lay)}, the ${hand} hand, ${small.id} set ${lighter} it at ${xyz(smallAt!)} (lay still to ${smallStayed.toFixed(4)} m before the press), the pointer on the lighter: the hand holds ${holds ?? "nothing"}` : "";
-  return { lay, inPicture, drops, took, wristMost, moved, told, own, holds, small: small?.id ?? null, smallStayed, toldSmall, thing: thing.id };
+  return { lay, inPicture, drops, took, wristMost, moved, told, own, holds, small: small?.id ?? null, smallStayed, toldSmall, thing: thing.id, lift };
 };
+
+// The first press after looking down, without first leaning three times to check the outline.
+// Before B9773 the third box jumped from 0.6906 to 0.901 m at the rail. It stayed in the hand
+// by ID, but the table drew it 67 mm above the grip. Check each pose, not just the final hold.
+describe("bringing a purchase over the rail and sitting back (B9773)", () => {
+  for (const nth of [2, 0, 1]) {
+    it(`keeps boombox ${nth + 1} with the lifting hand without a jump or a bang`, () => {
+      const r = night(nth, "own", "top", undefined, true);
+      console.log("MEASURED B9773", nth + 1, r.lift, "reach", r.wristMost);
+      expect(r.took).toBe(r.own);
+      expect(r.holds).toBe(r.thing);
+      expect(r.lift.steps).toBeGreaterThanOrEqual(340);
+      expect(r.lift.lost).toBe(0);
+      expect(r.lift.crossed).toBe(true);
+      expect(r.lift.strikes).toBe(0);
+      expect(r.lift.below).toBeLessThan(0.00001);
+      expect.soft(r.lift.boxStep).toBeLessThanOrEqual(0.055);
+      expect.soft(r.lift.wristStep).toBeLessThanOrEqual(0.037);
+      expect.soft(r.lift.gap).toBeLessThan(0.00001);
+      expect(r.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
+      for (const m of r.moved) expect(m).toBeLessThan(0.005);
+    }, 120_000);
+  }
+});
 
 describe("the pointer on a boombox's top or side is on the boombox (B9692, B9696)", () => {
   for (const nth of [0, 1, 2]) {
