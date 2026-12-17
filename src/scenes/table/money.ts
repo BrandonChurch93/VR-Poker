@@ -477,12 +477,17 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
       let upper = -1;
       for (let a = 0; a < b && upper < 0; a++) if (mates(a, b) && same(at[a]!, at[b]!)) upper = a;
       if (upper < 0) continue;
-      const others = take.map((_, c) => c).filter((c) => c > upper && c !== b && lay[c]!.lies && lay[c]!.pile >= 0 && !mates(b, c))
-        .sort((x, y) => Math.abs(x - b) - Math.abs(y - b) || x - y);
-      for (const c of others) {
-        [at[b], at[c]] = [at[c]!, at[b]!];
-        if (!withMate(b) && !withMate(c)) break;
-        [at[b], at[c]] = [at[c]!, at[b]!];
+      // The upper one first, with one of his other pile taken before the under one (it is then under it there
+      // as it starts before it); else the under one, with one taken after the upper one.
+      const other = (c: number): boolean => c !== upper && c !== b && lay[c]!.lies && lay[c]!.pile >= 0 && !mates(b, c);
+      const tries: [number, number][] = [
+        ...take.map((_, c) => c).filter((c) => other(c) && c < b).sort((x, y) => Math.abs(x - upper) - Math.abs(y - upper) || x - y).map((c): [number, number] => [upper, c]),
+        ...take.map((_, c) => c).filter((c) => other(c) && c > upper).sort((x, y) => Math.abs(x - b) - Math.abs(y - b) || x - y).map((c): [number, number] => [b, c]),
+      ];
+      for (const [x, c] of tries) {
+        [at[x], at[c]] = [at[c]!, at[x]!];
+        if (!withMate(b) && !withMate(upper) && !withMate(c)) break;
+        [at[x], at[c]] = [at[c]!, at[x]!];
       }
     }
     const changed = at.filter((k, n) => k !== n);
