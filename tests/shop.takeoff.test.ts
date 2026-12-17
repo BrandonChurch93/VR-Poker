@@ -344,6 +344,35 @@ describe("the take-off (B930, 2): the rule", () => {
     expect(stepTakeOff(o, ask(710, { roomWithoutIt: true, first: null }))).toBe("order_left");
   });
 
+  it("B9671: losing the price calls off only an untouched removal, with hand and order priority intact", () => {
+    const reach = () => {
+      const s = createTakeOffState();
+      expect(stepTakeOff(s, ask(700, { covered: true }))).toBe("named");
+      return s;
+    };
+    for (const age of [1, 11, TOUCH - 1]) {
+      const s = reach();
+      expect(stepTakeOff(s, ask(700 + age, { covered: false }))).toBe("called_off");
+      expect(s).toEqual(createTakeOffState());
+      expect(stepTakeOff(s, ask(701 + age, { covered: false }))).toBe("none");
+      expect(stepTakeOff(s, ask(702 + age, { covered: true }))).toBe("named");
+      expect(s.field).toEqual({ thing: "bought.1", since: 702 + age });
+    }
+    for (const age of [TOUCH, LIFT, AWAY - 1]) {
+      const s = reach();
+      expect(stepTakeOff(s, ask(700 + age, { covered: false }))).toBe("runs");
+      expect(s.field).toEqual({ thing: "bought.1", since: 700 });
+    }
+    const a = reach();
+    const ante = { covered: false, coveredButForAnte: true };
+    expect(stepTakeOff(a, ask(711, ante))).toBe("called_off");
+    expect(stepTakeOff(a, ask(712, ante))).toBe("price");
+    expect(a.field).toBeNull();
+    expect(stepTakeOff(reach(), ask(711, { covered: false, first: null }))).toBe("order_left");
+    const held = [row(1, { heldBy: "R" }), ...eightRows().slice(1)];
+    expect(stepTakeOff(reach(), ask(711, { covered: false, list: held }))).toBe("taken_by_player");
+  });
+
   it(`a thing that still stands at ${GIVE_UP} ticks: the field is null on that tick, nothing more is named for that order, and a later order is served the rule again`, () => {
     const s = createTakeOffState();
     stepTakeOff(s, ask(700));
@@ -814,6 +843,45 @@ describe("the guard's clock (B993, 3): it counts the ticks in which an order is 
     expect(shop.wallet.looseStacks, "the price is taken once, at the reach").toBe(0);
     expect(had).toBeGreaterThan(priceStacks);
     expect(night.standingNow()).toEqual([...EIGHT.slice(1).map((_x, i) => `bought.${i + 2}`), order.uid]);
+  }, 60_000);
+
+  it("B9671: a bet 11 ticks into the reach leaves all eight things and the original order in place, then one payment if the money returns", () => {
+    // A glass may need more than one free place. Compare with the same crowded table, uninterrupted.
+    const control = nightOfEight(yes);
+    const straight = control.shop.buyDirect("glass").order!;
+    control.shop.wallet.looseStacks = straight.paidStacks;
+    for (let i = 0; i < 2_000 && control.shop.buying.queue.length; i++) control.step();
+    expect(control.shop.buying.purchaseHistory.filter((h) => h.uid === straight.uid)).toHaveLength(1);
+    expect(control.shop.wallet.looseStacks).toBe(0);
+    const night = nightOfEight(yes);
+    const { shop, w, step } = night;
+    const order = shop.buyDirect("glass").order!;
+    shop.wallet.looseStacks = order.paidStacks;
+    for (let i = 0; i <= WAIT; i++) step();
+    const since = night.tick;
+    const selected = w.shop.takeOff?.thing;
+    expect(night.standingNow()).toContain(selected);
+    expect(w.shop.takeOff?.since).toBe(since);
+    for (let age = 1; age < 11; age++) step();
+    shop.wallet.looseStacks = 0;
+    step();
+    expect(w.shop.takeOff).toBeNull();
+    expect(shop.takeOffLog.map((l) => [l.did, l.tick - since])).toEqual([["named", 0], ["called_off", 11]]);
+    while (night.tick <= since + REST) step();
+    expect(night.standingNow()).toEqual(EIGHT.map((_x, i) => `bought.${i + 1}`));
+    expect(shop.buying.queue.map((o) => [o.orderId, o.paid])).toEqual([[order.orderId, false]]);
+    shop.wallet.looseStacks = order.paidStacks;
+    step();
+    expect(w.shop.takeOff).toEqual({ thing: selected, since: night.tick });
+    for (let i = 0; i < 2_000 && shop.buying.queue.length; i++) step();
+    expect(shop.takeOffLog.slice(2).map((l) => [l.did, l.thing])).toEqual(
+      control.shop.takeOffLog.map((l) => [l.did, l.thing]),
+    );
+    expect(night.standingNow()).toEqual(control.standingNow());
+    expect(shop.buying.purchaseHistory.filter((h) => h.uid === order.uid)).toHaveLength(1);
+    expect(shop.wallet.looseStacks).toBe(0);
+    expect(shop.fullOrders).toEqual([]);
+    expect(shop.shortOrders).toEqual([]);
   }, 60_000);
 
   it(`the price (B1077, 1), the dollars never back: nothing is named, nothing leaves the felt, and the order is dropped by the guard ${LIMIT} ticks after its press as an order with no take-off is`, () => {

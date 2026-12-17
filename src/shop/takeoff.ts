@@ -18,6 +18,8 @@
 // with the player's dollars at 0 against $10, the order gone with `buy.short` 360 ticks later). The order keeps
 // its place in the line. If his dollars are at or over the price again on a later tick, a thing is named then,
 // as for any order. The price is not set aside: dollars that go between the naming and the reach are not held.
+// Repeat the check until Sal touches the thing (B9671). Otherwise a bet during the approach can leave the
+// player both short of the price and missing a thing. A paid order remains covered even at zero dollars.
 // WHICH THING: the oldest bought thing on the table for which the table's `mayTakeOff(list, thing)` is true (the
 // table's own function says no for a thing with a card or a stack on it). None passes: nothing is named.
 // A PIECE IN A HAND (the lead's B1470, 2c): a thing of an order of which one piece is in a hand (a dart of three,
@@ -114,7 +116,7 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
   readonly capWithout?: (gone: readonly T[]) => { readonly waits: boolean; readonly floor?: boolean };
   /**
    * The player's dollars are at or over the order's price on this tick, or the order is paid for (B1077, 1).
-   * False: nothing is named. Not given: taken as true.
+   * False: nothing is named and an untouched removal is called off. Not given: taken as true.
    */
   readonly covered?: boolean;
   /**
@@ -252,8 +254,9 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
         end();
         return "order_left";
       }
-      // The cap has room for the order without this thing (B1470, 2a): it stands, and the order may begin now.
-      if (ask.roomWithoutIt === true) {
+      // Stop if the room is free (B1470, 2a) or the price is no longer covered (B9671).
+      // The order stays first; a newly called ante can take the price-first path on the next tick.
+      if (ask.roomWithoutIt === true || ask.covered === false) {
         end();
         return "called_off";
       }
