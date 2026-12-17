@@ -10,6 +10,7 @@ import { startNight } from "../src/capture/worldtake";
 import { markPainter } from "../src/scenes/men/marks";
 import { readTheList } from "../src/sound/testing/listread";
 import { cardsFault, CEILING_TICKS, STUCK_TICKS } from "../tools/lib/gate-night";
+import { waitForBoombox } from "./helpers/wait-for-boombox";
 
 beforeAll(async () => {
   await readTheList();
@@ -75,9 +76,10 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
   it("dirty lobby exit clears menu, tips, tape, marks, and carried objects into the next night", () => {
     const n1 = startNight({ preset: "night.first", seed: 2, mode: "live", byHands: true, autoplay: true });
     const w1 = n1.engine.world;
-    while (!w1.game.over && !w1.game.happenings.some((h) => h.kind === "betting_round_started")) {
+    while (w1.tick < CEILING_TICKS && !w1.game.over && !w1.game.happenings.some((h) => h.kind === "betting_round_started")) {
       n1.engine.step(1);
     }
+    expect(w1.game.happenings.some((h) => h.kind === "betting_round_started")).toBe(true);
     w1.hands.autoplay = false;
 
     // 1. Open shop card to detail, buy boombox, open watch help menu.
@@ -91,14 +93,34 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
         config,
       ),
     );
-    for (let i = 0; i < 650 && !w1.game.over; i++) n1.engine.step(1);
+    // A price taken is not a delivery. Try Play during the reach, not after
+    // a fixed delay: it must neither start the tape nor queue a later start.
+    const play = `shop.use:${JSON.stringify({ item: "boombox", kind: "play" })}`;
+    const starts = () => w1.sound.events
+      .filter((e) => e.action === "play" && (e.key === "boombox.tape" || e.key === "boombox.hiss"))
+      .map((e) => e.key).sort();
+    const reachLimit = t0 + 20 * config.clock.tickHz;
+    while (w1.tick < reachLimit && !w1.game.over && w1.shop.serve?.phase !== "reaching_under") n1.engine.step(1);
+    expect(w1.shop.serve).toMatchObject({ uid: "bought.1", item: "boombox", phase: "reaching_under" });
+    n1.setSource(scriptedSource([{ tick: w1.tick + 1, presses: [play] }], config));
+    n1.engine.step(2);
+    expect(w1.shop.bought).toEqual([]);
+    expect(w1.shop.boomboxPlaying).toBe(false);
+
+    waitForBoombox(w1, (ticks) => n1.engine.step(ticks));
+    expect(w1.shop.bought).toMatchObject([{ uid: "bought.1", item: "boombox" }]);
+    expect(w1.things.list.find((t) => t.id === "bought.1")).toMatchObject({
+      kind: "boombox", owner: "You", where: "floor", asleep: true, heldBy: null,
+    });
+    expect(w1.shop.boomboxPlaying).toBe(false);
+    expect(starts()).toEqual([]);
 
     // 2. Start Donnie's tape playing and trigger a refusal tip (2 refused moves).
     const t1 = w1.tick;
     n1.setSource(
       scriptedSource(
         [
-          { tick: t1 + 1, presses: [`shop.use:${JSON.stringify({ item: "boombox", kind: "play" })}`] },
+          { tick: t1 + 1, presses: [play] },
           { tick: t1 + 2, presses: [`move:${JSON.stringify({ do: "show" })}`] },
           { tick: t1 + 3, presses: [`move:${JSON.stringify({ do: "show" })}`] },
         ],
@@ -127,6 +149,7 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
 
     // Confirm dirty state right before leaving.
     expect(w1.shop.boomboxPlaying).toBe(true);
+    expect(starts()).toEqual(["boombox.hiss", "boombox.tape"]);
     expect(w1.ui.helpOpen).toBe(true);
     expect(w1.ui.handName).not.toBeNull();
     expect((w1.ui as { refusalLine?: string | null }).refusalLine).not.toBeNull();
