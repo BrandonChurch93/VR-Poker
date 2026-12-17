@@ -161,7 +161,7 @@ const extractRenderedAnchors = (root: THREE.Object3D): Map<string, AnchorPose> =
   const quat = new THREE.Quaternion();
   const scale = new THREE.Vector3();
 
-  root.traverse((obj) => {
+  root.traverseVisible((obj) => {
     if (obj instanceof THREE.InstancedMesh) {
       const rows = obj.userData.rows as string[] | undefined;
       const place = obj.userData.place as ((row: number) => number[]) | undefined;
@@ -178,8 +178,19 @@ const extractRenderedAnchors = (root: THREE.Object3D): Map<string, AnchorPose> =
       }
       return;
     }
-    if (obj.name && isTrackedStaticAnchor(obj.name) && obj.visible) {
-      out.set(obj.name, {
+    // The hinged lighter's reusable slot is named lighter.0, not the
+    // thing it currently holds. Measure that root, not either local mesh.
+    const id = obj.userData.thingId ?? obj.name;
+    if (typeof id === "string" && isTrackedStaticAnchor(id)) {
+      if (id === "lighter") {
+        expect(out.has(id), "only one visible lighter").toBe(false);
+        for (const part of ["lighter.body", "lighter.lid"]) {
+          const mesh = obj.getObjectByName(part);
+          expect(mesh, part).toBeInstanceOf(THREE.Mesh);
+          expect(mesh!.visible, part).toBe(true);
+        }
+      }
+      out.set(id, {
         p: [obj.position.x, obj.position.y, obj.position.z],
         q: [obj.quaternion.x, obj.quaternion.y, obj.quaternion.z, obj.quaternion.w],
       });
