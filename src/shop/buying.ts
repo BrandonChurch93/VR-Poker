@@ -618,7 +618,13 @@ export const stepServeQueue = (
   // leaves on this tick, so an order is first in line from the tick after the one before it left or was delivered.
   // Nor does it age on a tick Sal is kept from it (B1650, 4): a level-1 line is being said or he deals, the two
   // things on which no serve begins. The guard does not take an order off the player for ticks Sal could not come.
-  const salKept = gate.level1TalkActive === true || gate.salDealing === true || gate.salTakesMoney === true || gate.tableWaitsOnSal === true;
+  // HIS HAND HOME FIRST (the lead's B9375; MEASURED in the table's 5c, night.first seed 1987: the third price was
+  // asked 2 ticks after the second thing lay, his body still in that "serve" coming home; his "break a roll" was
+  // dropped and the roll and its change went with no hand's steps). No order is in hand and his body is still in a
+  // "serve": no order is asked and none begun until it is out of it. By his body's state alone, no count: the
+  // order stays in the queue, unpaid, and its guard's clock stands (above: he is kept from it).
+  const handNotHome = typeof gate.salServes === "string" && !buying.queue.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding");
+  const salKept = gate.level1TalkActive === true || gate.salDealing === true || gate.salTakesMoney === true || gate.tableWaitsOnSal === true || handNotHome;
   let earlier = false;
   for (const o of buying.queue) {
     if (o.phase === "delivered") continue;
@@ -643,7 +649,7 @@ export const stepServeQueue = (
   // Nor while his hand is at money owed him, or a price owed him lies free and untaken (B8470): one price taken
   // before the next thing is sold, so no thing is served with his body elsewhere and no take follows a take.
   // Nor while the table waits on him (B8470): the table's step comes before the next thing sold.
-  if (!active && !gate.takeOffRuns && !gate.salTakesMoney && !gate.tableWaitsOnSal && !gate.level1TalkActive && !gate.salDealing && !gate.nightOver) {
+  if (!active && !handNotHome && !gate.takeOffRuns && !gate.salTakesMoney && !gate.tableWaitsOnSal && !gate.level1TalkActive && !gate.salDealing && !gate.nightOver) {
     while (true) {
       const nextIdx = buying.queue.findIndex((o) => o.phase === "queued" || o.phase === "waiting");
       if (nextIdx < 0) break;
