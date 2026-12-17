@@ -9,6 +9,7 @@
 import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { noteStare, staringBack } from "../../../core/stare";
+import { clearingAt, dealsCards } from "../../../core/dealerwork";
 import { lookFromNow } from "../../../faces/live";
 import { SILENT_REACTION } from "../../../faces/silent-reaction";
 import { HIT_WINDOW_SECONDS, HITS_KEPT_MOST } from "../../../faces/hit-window";
@@ -1035,6 +1036,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // The happenings, in the order they came. The last action of the game among them is the one he does.
     const inbox: Response[] = s.inbox;
     s.inbox = [];
+    const clearing = me === "Sal" && clearingAt(world.shop?.takeOff, T);
     const musts: Response[] = [];
     let may: Response | null = null;
     let lookTo: string | null | undefined;
@@ -1044,6 +1046,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // no other's turn on this step and begins last, below, if nothing else of his has.
     let retreatNow = false;
     for (const r of inbox) {
+      // The player's own exchange is accepted immediately, even during
+      // a committed removal. Keep its order for the first free puppet
+      // step, not the end of an idle clip. The table keeps the new cards
+      // in the deck until this same action starts (swapWaiting).
+      if (me === "Sal" && dealsCards(r)) {
+        if (r.action === "deal the draw" && r.args?.[0] === "You" && view &&
+            (view.nightOver || view.seats.You.folded || !view.seats.You.inHand)) continue;
+        if (clearing) {
+          s.inbox.push(r);
+          continue;
+        }
+      }
       if (isRetreat(r.action, r.args)) {
         retreatNow = true;
         continue;
@@ -1221,7 +1235,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         }
       }
       if (cards) s.cards = cards;
-    } else if (T >= orderedUntil(s) && s.queue.length > 0 && !pushWaits(s, world, T)) {
+    } else if (T >= orderedUntil(s) && s.queue.length > 0 && !(clearing && dealsCards(s.queue[0])) && !pushWaits(s, world, T)) {
       const next = s.queue[0];
       const lead = me === "Sal" && carriesBack(next.action, next.args) ? backLeadTicks(s, T, k, ch.homing) : 0;
       if (lead > 0) {
@@ -1311,7 +1325,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       bodilessTake();
       bodilessTake = null;
     }
-    if (me === "Sal" && !taking && !s.catchMotion && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0 && !world.shop?.serve && s.action !== "serve" && (s.action === "idle" || T >= s.actionUntil)) {
+    if (me === "Sal" && !taking && !clearing && !s.catchMotion && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0 && !world.shop?.serve && s.action !== "serve" && (s.action === "idle" || T >= s.actionUntil)) {
       const row = (world.things.owed ?? []).find((r) => r.hand === me && r.stacks > 0);
       // A PRICE THAT THE NEXT ORDER'S JOINS WAITS (the lead's B8724; asked by the shop's builder): while the shop
       // says so (`world.shop.priceJoins`, written only by the shop) he begins no take of a price, so the two go

@@ -21,12 +21,14 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
+import { CLEARING, dealsCards } from "../src/core/dealerwork";
 import { emptyWorld, type World } from "../src/core/world";
 import { indexOf } from "../src/game/cards";
 import { DEALER_HANDS_WAIT_MOST_TICKS, DEALER_TAKE_ACTION, dealerHandsBusy, dealerHandsHeld, dealerHandsWaitForTest, needsDealerHands } from "../src/game/dealerhands";
 import { cardId, handOf } from "../src/scenes/table/cards";
 import { TAKE_ACTIONS } from "../src/scenes/table/handsteps";
 import { swapWaiting } from "../src/scenes/table/index";
+import { computeServeGate } from "../src/shop/system";
 import { readTheList } from "../src/sound/testing/listread";
 
 const DEALER = config.game.dealer as "Sal";
@@ -62,6 +64,49 @@ describe("the reader of the dealer's hands", () => {
     Object.assign(w.men.Sal, { action: "idle" });
     Object.assign(w.men.Vince, { action: DEALER_TAKE_ACTION, actionSince: 700, actionUntil: 1000 });
     expect(dealerHandsHeld(w, DEALER, 800)).toBeNull();
+  });
+
+  it("B9675: reserve the exact approach/contact boundary for the game, not for an earlier exchange", () => {
+    const w = emptyWorld(config, 1);
+    w.shop.takeOff = { thing: "bought.7", since: 100 };
+    const touch = 100 + CLEARING.touchTicks, rest = 100 + CLEARING.restTicks;
+    expect(dealerHandsHeld(w, DEALER, touch - 2)).toBeNull();
+    expect(dealerHandsBusy(w, DEALER, touch - 1)).toBeNull();
+    expect(dealerHandsHeld(w, DEALER, touch - 1)).toEqual({ by: "clear", since: 100 });
+    for (const tick of [touch, touch + 1, rest - 1]) {
+      expect(dealerHandsBusy(w, DEALER, tick)).toEqual({ by: "clear", since: 100 });
+    }
+    expect(dealerHandsHeld(w, DEALER, rest)).toBeNull();
+    w.things.waitingSwap = { seat: "You", since: touch, hand: 1, freeAt: null, dealt: null };
+    expect(dealerHandsHeld(w, DEALER, rest)).toEqual({ by: "swap", since: touch });
+  });
+
+  it("B9675: the inbox, queue and puppet keep the deal reserved across steps, not a stand pat", () => {
+    const w = emptyWorld(config, 1);
+    const sal = w.men.Sal;
+    for (const [action, args, actual] of [
+      ["deal", [], true], ["deal the draw", ["You", 2], true], ["dealer draws", [3], true],
+      ["deal the draw", ["Vince", 0], false], ["dealer draws", [0], false], ["idle", [], false],
+    ] as const) {
+      const order = { action, args: [...args], ticks: 4 };
+      expect(dealsCards(order)).toBe(actual);
+      sal.inbox = [order];
+      expect(computeServeGate(w).salDealing).toBe(actual);
+      sal.inbox = [];
+      sal.queue = [order];
+      expect(computeServeGate(w).salDealing).toBe(actual);
+      sal.queue = [];
+      sal.action = action;
+      sal.args = [...args];
+      expect(computeServeGate(w).salDealing).toBe(actual);
+      sal.action = "idle";
+    }
+    w.game.pending = { actor: "Sal", what: "deal" };
+    w.tick = 200;
+    w.game.nextStepTick = 208;
+    expect(computeServeGate(w).dealImminent).toBe(true);
+    w.game.nextStepTick = 199;
+    expect(computeServeGate(w).dealImminent).toBe(false);
   });
 
   it("every step of the dealer's and a man's exchange need his hands; a man's ante, bet and show do not", () => {
@@ -132,7 +177,7 @@ const played = (seed: number, script: { tick: number; presses: string[] }[], toT
   /** The player's exchanges that waited at the table: told, dealt, and whether his five on the table were then the game's five. */
   const swaps: { since: number; dealt: number; his: boolean; five: boolean }[] = [];
   let waitingWas: number | null = null;
-  const heldTicks = { take: 0, serve: 0, swap: 0 };
+  const heldTicks = { take: 0, serve: 0, swap: 0, clear: 0 };
   while (w.tick < toTick && !w.game.over) {
     const tick = w.tick;
     // what the game reads in its step: the men's and the shop's state of the tick before (they step after it),
