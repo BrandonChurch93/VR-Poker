@@ -261,7 +261,8 @@ const measure = async (tier: "rough" | "film", seed: number, at: number) => {
         root.getObjectByName("forearm_R")?.getWorldPosition(pE);
         const reach = pS.distanceTo(wristNow) / (pS.distanceTo(pE) + pE.distanceTo(wristNow));
         // (What stands near under his hand, where his fingers are more than 50 mm over the place asked: the boxes ./pay.ts gives his arm, within 250 mm of it in the flat.)
-        if (tipAt.y - ask.hold[1] > 0.05) tickLines.push(`  ${shown} UNDER HIS HAND: ${ask.under.filter((u) => Math.hypot(u.p[0] - ask.hold[0], u.p[2] - ask.hold[2]) < 0.25).map((u) => `${(world.things.list as Thing[]).find((t) => t && t.p === u.p)?.id ?? "?"}${mm(u.p)}`).join(" ")}`);
+        if (tipAt.y - ask.hold[1] > 0.05 || process.env.MIXED_ARM) tickLines.push(`  ${shown} HIS ARM: shoulder ${mm([pS.x, pS.y, pS.z])} elbow ${mm([pE.x, pE.y, pE.z])} wrist ${mm([wristNow.x, wristNow.y, wristNow.z])}; the break's stacks seen, each with its turn about the up axis in degrees: ${seenNow.map((q) => `${q.id} ${((q.yaw * 180) / Math.PI).toFixed(0)}`).join(" ")}`);
+        if (tipAt.y - ask.hold[1] > 0.05) tickLines.push(`  ${shown} UNDER HIS HAND: ${ask.under.filter((u) => Math.hypot(u.p[0] - ask.hold[0], u.p[2] - ask.hold[2]) < 0.25).map((u) => `${(world.things.list as Thing[]).find((t) => t && t.p === u.p)?.id ?? "?"}${mm(u.p)} turned ${((yawOf(u.q as Thing["q"]) * 180) / Math.PI).toFixed(0)}`).join(" ")}`);
         askSay = `ask (${mm(ask.hold)}) share ${ask.share.toFixed(2)} under ${ask.under.length} tip ${nt.mm.toFixed(0)} ${nt.name} off (${mm([tipAt.x - ask.hold[0], tipAt.y - ask.hold[1], tipAt.z - ask.hold[2]])}) arm ${reach.toFixed(3)}`;
       }
       tickLines.push(`  ${shown} (+${shown - F}) ${a?.action ?? "none"}: ${parts.join("; ")}; wrist ${wristStep.toFixed(1)}; ${askSay}`);
@@ -270,7 +271,8 @@ const measure = async (tier: "rough" | "film", seed: number, at: number) => {
     while (world.tick < until + AFTER) {
       engine.step(1);
       const a = sal();
-      if (a && a.actionSince <= F + 2 && a.actionUntil > until) until = a.actionUntil;
+      // (The action he pays with begins on a whole step of his body after the break: +1 to +4 on these four nights. Within 8 ticks of it.)
+      if (a && a.actionSince <= F + 8 && a.actionUntil > until) until = a.actionUntil;
       read();
     }
     const pieces = [...rows.values()];
