@@ -1,8 +1,10 @@
 import { add, dot, rot, scale, sub, toLocal } from "./math";
-import type { Vec3 } from "../core/world";
+import type { Quat, Vec3 } from "../core/world";
 import type { ThingShape } from "./port";
 
 type Banded = ThingShape & { flatHalf: [number, number] };
+/** Where a lying stack lay across the felt, and how it was turned (table-port.ts, the stacks a hand shoved). */
+export interface LainAt { x: number; z: number; q: Quat }
 
 // Separating axes of two lying stacks' outlines, as each is turned. The
 // upper rests on the lower only with its underside on the lower's top and
@@ -65,14 +67,23 @@ export const pileFloor = (base: ThingShape, shapes: readonly ThingShape[]): numb
 export const exposedStack = (
   base: ThingShape, shapes: readonly ThingShape[], from: Vec3, ray: Vec3,
   eligible: (s: ThingShape) => boolean,
+  lain?: (s: ThingShape) => LainAt | undefined,
 ): ThingShape => {
   if (base.kind !== "stack" || ray[1] >= -1e-6) return base;
   const banded = (s: ThingShape): s is Banded => lyingFlat(s) && eligible(s);
   const covers = (s: Banded) => {
     const t = (s.p[1] + s.halfHeight - from[1]) / ray[1];
     if (t <= 0) return false;
-    const p = toLocal(s, add(from, scale(ray, t)));
-    return Math.abs(p[0]) <= s.flatHalf[0] && Math.abs(p[2]) <= s.flatHalf[1];
+    const at = add(from, scale(ray, t));
+    const p = toLocal(s, at);
+    if (Math.abs(p[0]) <= s.flatHalf[0] && Math.abs(p[2]) <= s.flatHalf[1]) return true;
+    // B10440: its outline as it lay before this same hand's flat shoved it (table-port.ts, the shoved): its top
+    // where it is now, its place across the felt and its turn as they were. It is still asked to be of the pile
+    // as the stacks lie NOW (`connected`, below), and the hands unit measures its reach to it where it is now.
+    const l = lain?.(s);
+    if (!l) return false;
+    const o = toLocal({ p: [l.x, s.p[1], l.z], q: l.q }, at);
+    return Math.abs(o[0]) <= s.flatHalf[0] && Math.abs(o[2]) <= s.flatHalf[1];
   };
   if (!banded(base)) return base;
   const connected = [base];
