@@ -106,8 +106,32 @@ export const SAL_OWN_CALL_TWO = {
   changeGapTicks: 2,
   /** None lying: the step of his body, from his action's first, his fingers are on the roll's top. */
   rollStep: 5,
-  /** None lying: how far under the top of the higher of the two his fingers' ends are, metres (the ante's). */
+  /**
+   * How far under PAY.cupM over the middle of the highest in his hand his fingers' ends are asked to be, metres (the
+   * ante's), on both ways. (One lying, MEASURED with his call of the six's 0.009 and `lyingTowardRollM` 0.035, both
+   * tiers: his stack that lay 60.0 mm from his nearest bone at its touch, over the bar of 60 by under 0.05.)
+   */
   gripDownM: 0.012,
+  /**
+   * One lying: how far toward where the roll lay, in the flat, from the middle of his stack that lies his fingers
+   * are asked to come down, metres (the lead's B9923: "start with the nearer half of s1 at the roll"). MEASURED on
+   * the night below: his stack that lies is turned 44 degrees about the up axis and the roll lies 15 degrees off its
+   * long side (a stack is 134 by 63 mm), so the place is about 39 mm along a 67 mm half and 10 mm across a 31.5 mm
+   * half: on the stack, on its half nearer the roll.
+   * MEASURED on night.first seed 6 (the break on 43064, tests/scene.sal.mixed-call), his hand on the middle (0):
+   * ./pay.ts `liftOver` lifts his hand on the step he comes to it (43108), 38 mm on rough and 56 on film; on that
+   * tick the test prints thirteen stacks under his hand, one on another at about (-448, 755 to 827, -330) (which
+   * part of his hand is over them is NOT READ);
+   * his stack that lay is 96.0 (rough) and 118.0 mm (film) from his nearest bone at its touch and his wrist goes
+   * 64.7 and 80.9 mm in the tick. Film, by this number: 0.020 lifted 46 mm, 0.025 43, 0.030 17, 0.035 and more none.
+   */
+  lyingTowardRollM: 0.04,
+  /**
+   * One lying: how much higher his change stands in his fingers from the tick after the two are let go, metres
+   * (half a stack). MEASURED with 0: the one of the call, going out from under his change, drawn 2.4 mm deep in
+   * the lowest of his change on its first tick out (43113), both tiers.
+   */
+  changeClearM: 0.003,
   /** How far from a pile's place of his the table may lay a stack of his change for these ways to be given, metres (the ante's). */
   pileNearM: 0.012,
   /** None lying: the performances it is measured on: the steps nothing is carried on, and the last step the two may be let go on. */
@@ -657,7 +681,8 @@ export const salOwnRollStepsOf = (move: Readonly<HandMove>, base: Readonly<HandS
       letGo: callChangeGo(plan.payGo, plan.lastTick, move.nth),
       holdAt: (tick: number): Vec3 => {
         const p = lowest(tick);
-        return [p[0], p[1] + upC, p[2]];
+        // (From the tick after the two are let go his change stands `changeClearM` higher in his fingers: clear of the one going out from under it.)
+        return [p[0], p[1] + upC + (tick > plan.payGo ? SAL_OWN_CALL_TWO.changeClearM : 0), p[2]];
       },
     };
   }
@@ -730,16 +755,23 @@ export const salOwnRollHand = (move: Readonly<HandMove>, steps: Readonly<HandSte
   const overRoll: Vec3 = [roll[0], roll[1] + ROLL_HALF_HIGH + SAL_OWN_ROLL.overRollM, roll[2]];
   // The highest of the six a roll's worth over this stack: the roll's five, or the one of his call of two and his change over it.
   if (move.of !== ROLL_WORTH + 1 && move.of !== SAL_OWN_CALL_TWO.stacks) return null;
-  const up = STACK_HIGH * ROLL_WORTH + PAY.cupM - SAL_OWN_ROLL.gripDownM;
+  const two = move.of === SAL_OWN_CALL_TWO.stacks;
+  const up = STACK_HIGH * ROLL_WORTH + PAY.cupM - (two ? SAL_OWN_CALL_TWO.gripDownM : SAL_OWN_ROLL.gripDownM);
   // His call of two: his hand is kept at the place while the last of his change stands in his fingers, past this stack's let go.
-  const until = move.of === SAL_OWN_CALL_TWO.stacks && typeof move.actionUntil === "number" ? callChangeGo(steps.letGo, move.actionUntil - 1, ROLL_WORTH - 1) : null;
+  const until = two && typeof move.actionUntil === "number" ? callChangeGo(steps.letGo, move.actionUntil - 1, ROLL_WORTH - 1) : null;
+  // His call of two: his fingers come down on the half of his stack that lies nearer the roll (SAL_OWN_CALL_TWO.lyingTowardRollM),
+  // further that way by each step of the carry from where the roll lay; the stacks go as they did.
+  const lie = move.ownLieAt as Vec3;
+  const fx = roll[0] - lie[0], fz = roll[2] - lie[2], fl = Math.hypot(fx, fz);
+  const toward = two && fl > 1e-9 ? SAL_OWN_CALL_TWO.lyingTowardRollM / fl : 0;
   return {
     since,
     ...(until !== null ? { until } : {}),
     at: (tick: number): Vec3 => {
       if (tick < five) return overRoll;
       const p = steps.holdAt(tick);
-      return [p[0], p[1] + up, p[2]];
+      const w = toward * (steps.touch > five ? Math.min(1, Math.max(0, (tick - five) / (steps.touch - five))) : 1);
+      return [p[0] + fx * w, p[1] + up, p[2] + fz * w];
     },
   };
 };
