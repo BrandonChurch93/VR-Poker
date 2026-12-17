@@ -2,13 +2,13 @@
 
 For the plan that films VR Poker (`kit/01-BRIEF.md`, What Brandon receives, 4). It says how to run `capture` at the film tier, what the camera interface is, every event the game can be told to play, what a frame costs at 1920x1080 and 3840x2160, and what is MEASURED and what is UNKNOWN.
 
-Every claim carries one of three labels. MEASURED: run on commit c0d9bd55 on the machine named in section 5, and seen (a line names its own commit where it was another). STATED: a file of the repo says so and nobody ran it for this paper. UNKNOWN: nobody has measured it.
+MEASURED means a recorded result for the revision named, not a promise about the current game. The original benchmark is from December 15, 2026 (c0d9bd55 unless otherwise noted). STATED describes the code or configuration. UNKNOWN means the test has not established the result.
 
 No final film is drawn by this plan (`kit/09-QA-GAUNTLET.md`). The final resolution is asked in the trailer's plan (`config/showcase.json`, `formats.note`).
 
 ## 1. Running `capture` at the film tier
 
-The page has three modes of play: `live`, `autopilot` and `capture` (`src/capture/api.ts`, `modeNames`). In `capture` nothing is drawn until a frame is asked for, the clock is stepped by the program, and the same take, frame, format, tier and camera give the same picture. STATED: `kit/05-ARCHITECTURE.md`, Determinism.
+Use the full recording build (`npm run build`), not the smaller player-only build. The latter only has the rough tier. In `capture` the program steps the clock and requests individual frames. Replay with the same take, frame, format, tier and camera to reproduce a picture (STATED: `src/capture/api.ts` and `kit/05-ARCHITECTURE.md`, Determinism).
 
 The numbers, from `config/showcase.json` (STATED):
 
@@ -17,7 +17,7 @@ The numbers, from `config/showcase.json` (STATED):
 | Ticks of the game a second (`clock.tickHz`) | 60 |
 | Drawn frames a second in a film (`clock.captureFps`) | 30 fps, so one frame is 2 ticks |
 | The men's pose steps a second (`clock.puppetStepHz`) | 15 |
-| Samples a frame, tier `rough` / `preview` / `film` (`tiers`) | 4 / 4 / 16 |
+| Sampling, `rough` / `preview` / `film` (`tiers`) | One pass with 4x MSAA / 4 samples / 16 samples |
 | Default seed (`seed`) | 1987 |
 | Named formats (`formats`) | `preview` 1280x720, `seatStill` 2720x1530, `sheetStill` 2400x1792; any `WIDTHxHEIGHT` from 16 to 8192 each way |
 | The eyes' upright field of view (`formats.seatFovDegrees`) | 70 degrees |
@@ -28,23 +28,25 @@ By address. Build the site (`npm ci`, then `npm run build`), serve `dist/` with 
 
 The page then waits. Everything is done through `window.vrPoker` (section 2).
 
-By the repo's tools. Each opens its own built copy of the page in `capture` in a headless browser (`tools/lib/page.mjs`), so nothing needs serving. Flags as the head of each tool gives them (STATED), except where a line says MEASURED:
+The rendering tools run a local copy in a headless browser. Recording inputs with `phase7take.mjs`, checking the result with `previewcheck.mjs` and mixing a saved take do not require a running site. The following commands are STATED unless marked MEASURED.
 
 - `npm run take -- --preset hand.whole --seed 1987`: the game run through once with no drawing; writes `out/work/takes/hand.whole.s1987.take.json`. MEASURED: 6,840 ticks, 112,307,356 characters, 17.0 s with the page load.
 - `npm run still -- --preset hand.whole --view eyes --tier film --format 1920x1080 --frame 30 --out FILE.png`: one frame, drawn alone. Flags: `--view`, `--tier`, `--format`, `--preset`, `--seed`, `--frame`, `--diagnostic`, `--out`. It prints the seconds the draw took.
 - `npm run seq -- --preset hand.whole --from 0 --to 240 --every 1 --view eyes --tier film --format 1920x1080 --name NAME`: a run of frames as PNG files in `out/work/seq/NAME/`. Also `--take FILE.take.json`, `--count n`, `--sheet`, `--cols n`.
 - `npm run clip -- --preset hand.whole --seconds 8 --view eyes --tier film --format 1920x1080 --no-captions --name NAME`: a video drawn frame by frame with its mixed sound, H.264 in MP4 with AAC, in chunks that can be stopped and run again. Also `--take`, `--from FRAME`, `--captions`, `--shipped`, `--chunk N`, `--max-chunks N`, `--fresh`, `--attached`, `--detached`, `--status NAME`.
-- Preview 01 uses `tools/phase7take.mjs`. The player operates the lighter, eats a peanut, plays through the draw and showdown, then buys and uses the extinguisher. The shop and the men must produce the events themselves. The older `tools/wholehand.mjs` starts shop gags by name and is only a diagnostic; it is not the delivery take.
+- For Preview 01 use `--call-through --ranks`. The player looks at the rankings and raises the watch, flicks the lighter, eats a peanut, then orders the extinguisher. The dealer takes payment and delivers it. The player sprays Sal and sets it down **before paying the first ante**. With seed 1987 the player then checks, trades a card, calls and shows the hand. The take continues into the next ante. Scripted wrist and finger inputs drive the play, not autoplay or named gag commands.
 
-  From one clean commit, use the same Git abbreviation on the recording and drawing machines. Keep the take and its sibling record together. Require the take command to pass before drawing. Leave off `--seconds` to draw through the end of the last line.
+  Record and draw from the same clean commit, with the same Git abbreviation. Keep the take and its sibling `.record.json` together. Use the shipped sound files. Leave off `--seconds` so the clip includes the end of the take. Keep `--attached` so the check waits for the MP4 to finish.
 
   ```bash
   export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.abbrev GIT_CONFIG_VALUE_0=12
   T=out/work/takes/preview01.wholehand.take.json
-  node tools/phase7take.mjs --seed 1987 --out "$T" &&
-    npm run clip -- --take "$T" --view eyes --tier preview --format preview --captions --shipped --name preview01.wholehand &&
+  node tools/phase7take.mjs --call-through --ranks --seed 1987 --out "$T" &&
+    npm run clip -- --take "$T" --view eyes --tier preview --format preview --captions --shipped --attached --name preview01.wholehand &&
     node tools/previewcheck.mjs --file out/work/clips/preview01.wholehand.mp4 --take-record "$T.record.json"
   ```
+
+  To rehearse without saving the take, replace `--out "$T"` with `--no-write` and run only the take command. Check for zero refused or skipped inputs and zero autoplay ticks. The take without either opening switch plays the poker moves on autoplay and buys after showdown. `--ranks` requires `--call-through`. The older `tools/wholehand.mjs` triggers gags by name. These are diagnostic alternatives, not the delivery route.
 
 - Read each line of the preview check. It inspects the frames, rate, format, duration, H.264 picture, AAC sound, captions, mix, completed hand and gags against the records. A phone-compatible file does not prove playback on a physical phone. Report that line as unmeasured until somebody tries it, even if every file check passes. Preserve the command's exit status and record any other failures separately.
 - `node tools/fit.mjs --from CLIP.mp4`: a copy of a clip, `CLIP.fit.mp4`, under `repo.maxFileMb` (50 MB, a megabyte a million bytes as `npm run keep` counts it), for a clip that `npm run keep` refuses for its size. The picture is encoded again in two passes at the bit rate that fills the limit; the count of frames, the rate and the size stay and the sound is copied, each read back from the copy, or the command fails and the copy is removed. A clip under the limit is left alone. Also `--max-mb N`, `--out FILE.mp4`. MEASURED: a 2-second preview clip of 1.30 MB to 0.75 MB under a limit of 0.8 MB, 60 frames before and after, exit 0. STATED: a whole hand at the preview format is about 74 MB before it.
@@ -53,7 +55,7 @@ By the repo's tools. Each opens its own built copy of the page in `capture` in a
 - `npm run mix -- --take FILE.take.json --out FILE.wav`: the offline mix of a take's sound events alone. Also `--from-tick N`, `--ticks N`, `--no-reverb`, `--no-duck`, `--shipped`.
 - `npm run determinism -- --preset hand.whole`: the proof that a take made twice is the same file and a frame drawn alone equals the same frame drawn in a run. MEASURED: with `--preset hand.whole` exit 0 in 64 s, every check passed (section 6).
 
-The four tools above take a preset and a seed, not a line, a gag or cards. A preset exists for every gag and every thing of the shop (section 3), so a gag or a thing bought is filmed with `--preset`. A line or a hand of chosen cards is filmed through the address and `window.vrPoker`, as `tools/lib/filming-check.mjs` does.
+Use `--preset` with `take`, `still`, `seq` or `clip` to film a named moment, gag or purchase (section 3). For a line or a hand of chosen cards, use the address and `window.vrPoker`, as in `tools/lib/filming-check.mjs`.
 
 ## 2. The camera interface
 
@@ -99,14 +101,15 @@ The camera of the game itself is the head of a seated person; a cinematic camera
 
 Each is an address parameter (`src/core/address.ts`). A value the game does not have is repaired to the nearest it has, with a note in the console; it never stops the page. The same names work in `vrPoker.makeTake({ ... })`.
 
-MEASURED (`npx tsx tools/lib/gate-plays.ts`, as the Phase 8 gate runs it, exit 0): every address this paper gives, 35 of 35, is read by the page's own reader and started by the game's own start, and stepped by ticks with no browser; among them a line, a gag, a hand of chosen cards, a thing bought and a thing used. That proves each name starts and plays; it does not prove how the piece looks.
+Run `npx tsx tools/lib/gate-plays.ts --file FILMING.md` after changing an example. It reads each distinct address, starts the game and steps it with the shipped audio timings. It checks lines and sound events, chosen cards, purchases and uses. It does not open a browser, draw a picture or prove that a player can perform every action.
 
-A preset: where the night stands when the take begins. 142 names (`src/capture/presets.ts`, `allPresetNames`; the two `phase0.*` names of the old test scene besides).
+A preset chooses where the night starts. MEASURED December 17, 2026, at eb9c2a448: `gamePresets` has 143 entries. `allPresetNames()` also includes two old test scenes (`phase0.*`), for 145 names in all.
 
 - The night: `?preset=night.first`, `?preset=night.later`, `?preset=night.later-after-bust`.
 - The moments of a hand: `?preset=hand.ante`, `?preset=hand.deal`, `?preset=hand.before-draw`, `?preset=hand.draw`, `?preset=hand.after-draw`, `?preset=hand.showdown`, `?preset=hand.pot`, and one whole hand: `?preset=hand.whole`.
 - The review hand and the keys: `?preset=review.hand`, `?preset=keys.offer`, `?preset=keys.hand`.
 - The house card: `?preset=shop.card.in-hand`, `?preset=shop.card.held`, `?preset=shop.card.where-it-lies`.
+- All eighteen shop items in rows: `?preset=show.things`. To frame the whole collection use the `shop.things` camera at frame 4.
 
 A line: `line=` and the id of any of the 657 rows of `script/lines.json` (Sal 294, Vince 174, Donnie 189). The man says it at the preset's start, with its sound row and its caption.
 
@@ -141,9 +144,11 @@ The rest of the review menu: `seed=` (0 to 4294967295), `tier=` (`rough`, `previ
 
 ## 4. The sound of a filmed piece
 
-`npm run clip` mixes the take's sound events offline to the numbers of `mix` in `config/showcase.json` and lays the mix under the picture; `npm run mix` gives the same mix alone as a WAV. STATED: the heads of `tools/clip.mjs` and `tools/mix.mjs`. How the mix is heard is UNKNOWN: nobody in the build can hear, and Brandon has not heard it (`kit/12-SOUND.md`, section 6).
+STATED: `npm run clip` mixes the take's sound events offline using `mix` in `config/showcase.json`. Use `--shipped` on both `clip` and `mix` to select the files the page plays. Without it, these tools use the source recordings. For the preview's audio alone, run `npm run mix -- --take "$T" --shipped --out out/work/preview01.wav`. UNKNOWN: a peak or duration check cannot tell you how the room sounds to a listener.
 
 ## 5. What a frame costs
+
+Historical benchmark, December 15, 2026. Measure again on the target machine and commit before scheduling a render. These are not timings of the latest build.
 
 The machine: 4 processors (Intel Xeon, 2.90 GHz), 7.8 GB of memory, no graphics card; headless Chrome for Testing 159.0.8154.6 drawing in software (SwiftShader); node 20.20.2. One frame, frame 30 of `preset=hand.deal&line=E2.02`, the eyes' view, captions off, by `node tools/lib/filming-check.mjs` (exit 0, 536 s for the three steps), on baa9cb42 with the changes that became d9651f8e:
 
@@ -172,10 +177,11 @@ What these figures are not:
 
 ## 6. MEASURED and UNKNOWN
 
-MEASURED, on commit c0d9bd55 unless the line names another:
+MEASURED December 17, 2026, on the game at eb9c2a448: all 36 distinct addresses in this guide played, including the shop collection. The check stepped 26,647 ticks with the shipped audio timings. This was a game-engine check, not a browser or headset test.
+
+Historical measurements from December 15, 2026, on c0d9bd55 unless the line names another:
 
 - A frame at 1920x1080 and at 3840x2160 in the film tier, and the free camera: section 5 and section 2 (on baa9cb42 with the changes that became d9651f8e).
-- Every address of this paper plays, 35 of 35: section 3.
 - The take of one whole hand is the same file made twice: `npm run -s determinism -- --preset hand.whole`, exit 0 in 64 s; 6,840 ticks, 112,307,356 characters, sha256 `7e79926e05d2b1522b41cd34c6b2ed3d9206ce7f38c9abf733f39014c0603626` on two fresh loads; frame 33 drawn after frame 20, at the end of a run and twice in a row is the same PNG (rough tier, 640x360). On 0854e852 (the joined top 363cec55), as the Phase 8 gate ran it: 6 of 6 checks the same; 6,840 ticks, 113,141,367 characters, sha256 `5ad15a4e4a18a16376276230ba0b3a6e5b947a1b7e5054443ba0bf70efaaab74` both times.
 - A whole scripted night in `capture`, seeds 1987, 1988 and 1989, with the sound's list read as on the page (the joined top 4095b489): 23, 16 and 17 hands; 122,309, 93,660 and 102,964 ticks; 52 cards on every tick; 654, 500 and 551 lines. One line the script lets sound once a night, the cue D2.r04, sounds 2, 4 and 3 times, so the measure exits 1 (`npx tsx tools/lib/gate-night.ts`, as the Phase 8 gate runs it). With no list read (`--timed silent`) every line has its silent length and the nights are others: 113,921, 87,740 and 96,944 ticks.
 - The stand-ins, on 0854e852 (the joined top 363cec55): `npm run parts` exit 1, 1,383 of 1,838 parts pass (on the next joined top, 4095b489: 1,397 of 1,838). The record of a still drawn at `preset=night.first` names 3 stand-ins on the page, and in the `standins` view from the seat 376,311 of 921,600 pixels are flagged.
@@ -186,4 +192,4 @@ UNKNOWN:
 - The cost of a frame on a machine with a graphics card: every measure here is software WebGL on a processor.
 - How any picture looks to an eye and how any sound is heard: a tool drew and mixed them; nobody judged them for this paper.
 - Whether a film of a whole night can be drawn in one piece: the take of one whole hand is 112 MB of text and a night is 13 to 17 times as many ticks; no take of a whole night was made through the page.
-- The stand-ins: `npm run parts` says how many parts of the game are built. A frame filmed before it says every part is built shows stand-ins.
+- Which stand-ins affect a given shot: check `npm run parts` for the build, then inspect `vrPoker.info()` and the `standins` view for that frame. An incomplete sound register does not by itself mean a visible part is missing.

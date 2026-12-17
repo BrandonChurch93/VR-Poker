@@ -126,7 +126,9 @@ A gate line is PASS, FAIL or NOT MEASURED. NOT MEASURED counts as not passed: no
 
 ## Capture
 
-Each tool opens its own built copy of the page in `capture`, where nothing is drawn until a frame is asked for and the same take and frame give the same picture.
+The rendering tools open a local copy of the recording build in `capture`. A take stores the inputs and the game state. Replay it at the same frame, format, camera and tier to reproduce a picture.
+
+For the whole-hand preview, record the rankings and watch opening with `--call-through --ranks`. The player flicks the lighter, eats a peanut, buys and uses the extinguisher, then pays the ante, checks, draws, calls and shows. Without those switches the poker moves use autoplay and the purchase comes after showdown. Keep the take and its record on the same clean revision as the clip.
 
 ```bash
 npm run take  -- --preset hand.whole --seed 1987
@@ -134,10 +136,11 @@ npm run still -- --preset night.first --view room.v1 --tier film --format 1920x1
 npm run seq   -- --preset hand.whole --every 6 --tier preview --sheet
 npm run clip  -- --preset hand.whole --seconds 8 --tier preview --format preview
 npm run mix   -- --take out/work/takes/hand.whole.s1987.take.json
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.abbrev GIT_CONFIG_VALUE_0=12
 T=out/work/takes/preview01.wholehand.take.json
-node tools/phase7take.mjs --seed 1987 --out "$T"   # actual hand inputs, three gags, shipped sound
-npm run clip -- --take "$T" --view eyes --tier preview --format preview --captions --shipped --name preview01.wholehand
-node tools/previewcheck.mjs --file out/work/clips/preview01.wholehand.mp4 --take-record "$T.record.json"
+node tools/phase7take.mjs --call-through --ranks --seed 1987 --out "$T" &&
+  npm run clip -- --take "$T" --view eyes --tier preview --format preview --captions --shipped --attached --name preview01.wholehand &&
+  node tools/previewcheck.mjs --file out/work/clips/preview01.wholehand.mp4 --take-record "$T.record.json"
 npm run compare -- --frame FRAME.png --key V1
 npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
