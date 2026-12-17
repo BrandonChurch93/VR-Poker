@@ -907,7 +907,83 @@ export interface ServingMan {
   cutOf?: { action: string; since: number } | null;
   /** What he did before the action he does now (written at every start): a "serve" that ended with his hand not yet home is read from it. */
   before?: { action: string; since: number } | null;
+  /** The starts before this one, newest first (`befores[0]` is `before`); read only for a kept arm (`serveArmKeptAt`). */
+  befores?: readonly { action: string; since: number }[] | null;
 }
+
+/**
+ * B9809, B9821 (the lead, Dec 16, 2026): the actions of the game that take his body with no date while his hand
+ * carries an order ("read a hand", "take a fold": the built body plays no part of its own for either, PLAYED.md).
+ * Only these keep his serving arm; every other action that cuts a "serve" lets the arm go as it did.
+ */
+export const SERVE_KEPT_MUSTS: readonly string[] = ["read a hand", "take a fold"];
+
+/**
+ * The ticks a kept arm goes out over once the thing is let go. Longer than a seam's SERVE_ARM_EASE_TICKS: his
+ * hand is at the end of its push, out over the table (MEASURED over 16 ticks: his wrist 62.8 and 68.6 mm a tick).
+ */
+export const SERVE_KEPT_OUT_TICKS = 24;
+
+/** The way of the order `serve` names, on its way or kept after it; null with none or by the floor. */
+const handWayOf = (things: readonly Thing[] | undefined, serve: Readonly<ShopServe> | null | undefined): ServeWay | null => {
+  const t = servedThingOf(things, serve);
+  const way = t && things ? serveWayOf(things, t) ?? keptWayOf(things, t) : null;
+  return way && !way.byFloor ? way : null;
+};
+
+/** Whether his row may name a kept arm at all: asked before anything of the world is read. */
+const mayBeKept = (man: Readonly<ServingMan>): boolean => {
+  if (man.action !== "serve" && man.cutOf?.action === "serve") return SERVE_KEPT_MUSTS.includes(man.action);
+  if (man.before && SERVE_KEPT_MUSTS.includes(man.before.action)) return true;
+  if (man.befores) for (const b of man.befores) if (b && SERVE_KEPT_MUSTS.includes(b.action)) return true;
+  return false;
+};
+
+/**
+ * B9809, B9821: HIS SERVING ARM IS KEPT ON THE THING. A "read a hand" or a "take a fold" that cuts his "serve"
+ * while the order is in his hand (the cut's tick from the way's first tick to its come-down, a way by hand) does
+ * not take that arm: the thing would go on down its way with no hand on it (MEASURED: his hold 480.5 mm off it
+ * at the come-down). The arm and the lean it needs stay the serve's until the thing is let go (the come-down and
+ * the hand's push, SERVE_PUSH_TICKS), then go out over SERVE_KEPT_OUT_TICKS. By the way's ticks alone from the
+ * cut on, whatever his row names next, so nothing steps where the must ends:
+ *  - under the must itself (`cutOf` names his "serve");
+ *  - under what follows the must, his "serve" taken up again or any other action (`before`, or `befores` down to
+ *    the must with no "serve" newer than it; the start before the must, where the row still has it, is a "serve").
+ * The share of the arm that is the serve's on `tick`: 1 whole, less on the way out, 0 where it is not kept.
+ * A pure function of his row, the shop's serve, the things and the tick. `serve` is the shop's, or the one made
+ * again from the thing's kept numbers (`serveAfterOf`) once the shop has ended it.
+ */
+export const serveArmKeptAt = (
+  man: Readonly<ServingMan>,
+  live: Readonly<ShopServe> | null | undefined,
+  things: readonly Thing[] | undefined,
+  tick: number,
+): number => {
+  if (!Number.isFinite(tick) || !mayBeKept(man)) return 0;
+  const way = handWayOf(things, live ?? serveAfterOf(things, tick));
+  return way ? keptShareAt(man, way, tick) : 0;
+};
+/** `serveArmKeptAt` on the way of the order, already found. */
+const keptShareAt = (man: Readonly<ServingMan>, way: ServeWay, tick: number): number => {
+  const inCarry = (b: { action: string; since: number } | null | undefined): boolean =>
+    !!b && SERVE_KEPT_MUSTS.includes(b.action) && b.since >= way.fromTick && b.since <= way.downTick;
+  let kept = false;
+  if (man.action !== "serve" && man.cutOf?.action === "serve") kept = inCarry({ action: man.action, since: man.actionSince });
+  else {
+    const starts = man.befores && man.befores.length > 0 ? man.befores : man.before ? [man.before] : [];
+    for (let i = 0; i < starts.length; i++) {
+      const b = starts[i];
+      if (!b || b.action === "serve") break;
+      if (!inCarry(b)) continue;
+      const older = starts[i + 1];
+      kept = !older || older.action === "serve";
+      break;
+    }
+  }
+  if (!kept) return 0;
+  const letGo = way.downTick + SERVE_PUSH_TICKS;
+  return tick <= letGo ? 1 : 1 - clamp((tick - letGo) / SERVE_KEPT_OUT_TICKS, 0, 1);
+};
 /** The serve on a tick: the plan his arm follows (null where only his trunk still leans) and the lean, radians. */
 export interface ServeLean {
   plan: ServePlan | null;
@@ -971,12 +1047,17 @@ export const serveLeanAt = (
   // 155 mm at once).
   const ended = serving || cutOf ? null : man.before?.action === "serve" ? man.before : null;
   const cut = cutOf ?? ended;
-  if (!serving && !cut) return null;
+  // B9809, B9821: his serving arm kept on a thing a must has cut in the carry (`serveArmKeptAt`).
+  const may = mayBeKept(man);
+  if (!serving && !cut && !may) return null;
   const since = Number.isFinite(man.actionSince) ? man.actionSince : tick;
   const out = serving ? 1 : 1 - smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS);
-  if (!(out > 0)) return null;
+  if (!(out > 0) && !may) return null;
   const serve = live ?? serveAfterOf(things, tick);
   if (!serve) return null;
+  const keptWay = may ? handWayOf(things, serve) : null;
+  const kept = keptWay ? keptShareAt(man, keptWay, tick) : 0;
+  if (!serving && !(kept > 0) && (!cut || !(out > 0))) return null;
   const plan = servePlanAt(serve, things, tick, c, shoulders(), palmReachM);
   if (!plan) return null;
   // B9557: his hand is free of the thing: in the reach, and in a slide once it has let the thing go over the
@@ -989,8 +1070,12 @@ export const serveLeanAt = (
     // B9557: his serving arm comes in from the tick his "serve" began (it was the plan's at once: his wrist
     // stepped 162 mm where the serve began and 256 mm where it was taken up again after his ante). The shop
     // keeps the reach until the arm is whole (src/shop/buying.ts, SERVE_REGRIP_TICKS).
-    const armIn = free ? clamp((tick - since) / SERVE_ARM_EASE_TICKS, 0, 1) : 1;
-    const leanRad = plan.leanRad * smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS);
+    // B9809: taken up again after a must that kept his arm: the arm and the lean go on from the share they were
+    // kept by on the tick it is taken up, and are whole again by the same eases (whole at once where kept whole).
+    const keptWas = keptWay ? keptShareAt(man, keptWay, since) : 0;
+    const armIn = keptWas > 0 ? keptWas + (1 - keptWas) * clamp((tick - since) / SERVE_ARM_EASE_TICKS, 0, 1) : free ? clamp((tick - since) / SERVE_ARM_EASE_TICKS, 0, 1) : 1;
+    const leanWas = smoothstep01(keptWas);
+    const leanRad = plan.leanRad * (leanWas + (1 - leanWas) * smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS));
     const lean: ServeLean = { plan: armIn < 1 ? atSeam(armIn) : plan, leanRad };
     // Both hands are ready on the unassigned tick. The table can now choose either side without
     // a one-tick reach from rest, even for a thing which must ride its hand from its first tick.
@@ -1015,7 +1100,15 @@ export const serveLeanAt = (
     }
     return lean;
   }
-  const cutSince = Number.isFinite(cut!.since) ? cut!.since : since;
+  if (kept > 0) {
+    // B9809, B9821: the drawer's plan stays null (the must's line and layers are drawn as without a serve); the
+    // arm is laid after them by `armOut`, whole to the letting go, and the lean beside it is the plan's, come in
+    // as it was coming (from the tick his "serve" began, where his row still names it), out with the arm.
+    const cameIn = cutOf && Number.isFinite(cutOf.since) ? smoothstep01((tick - cutOf.since) / SERVE_LEAN_EASE_TICKS) : 1;
+    return { plan: null, leanRad: plan.leanRad * cameIn * smoothstep01(kept), armOut: atSeam(kept) };
+  }
+  if (!cut) return null;
+  const cutSince = Number.isFinite(cut.since) ? cut.since : since;
   const wasIn = smoothstep01((since - cutSince) / SERVE_LEAN_EASE_TICKS);
   // B9557: the arm goes out the way it came in, from as far in as it was on the tick the next action began.
   const armWas = clamp((since - cutSince) / SERVE_ARM_EASE_TICKS, 0, 1);

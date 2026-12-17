@@ -32,6 +32,13 @@
 //  4. THE CONTROLS, as today: C, the cut after the come-down, gives no `armOut` whole (his arm is not kept on a thing
 //     that is down); and a LATER action that has nothing to do with a serve (the first "read a hand" or "take a
 //     fold" after the order is bought, his row naming no serve) gives no lean, no plan and no arm.
+//  1b. A and B (added with the fix): from the cut to the end of his push his left hold is within HELD_M of THE SAME
+//     CARRY UNCUT: a third man of the tier drawn on the same world, his row kept as it stood on the last tick of
+//     his "serve" before the cut. Row 1 reads the hold against the thing; this reads it against the hand that
+//     nothing cut.
+//  5. A and B (added with the fix): `serveArmKeptAt`, the pure word of ./serve.ts, is 1 from the cut to the end of
+//     his push, between 0 and 1 for SERVE_KEPT_OUT_TICKS after, 0 before the cut and after; 0 on all of C.
+// The must alone is drawn with `cutOf`, `before` and `befores` emptied.
 // THE NIGHTS ARE shop_builder's: started and pressed as tests/shop.collection-helper.ts `oneBuy` does, the list of
 // sounds NOT read (with it read the men's lines have their own lengths and the same presses give other nights).
 // SERVE_CUT_OUT=1 prints every tick.
@@ -41,7 +48,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { stillInputs, type Thing, type World } from "../src/core/world";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
-import { servedThingOf, serveLeanAt, SERVE_PUSH_TICKS, SERVE_RETURN_TICKS } from "../src/scenes/sal/built/serve";
+import { servedThingOf, serveArmKeptAt, serveLeanAt, SERVE_KEPT_OUT_TICKS, SERVE_PUSH_TICKS, SERVE_RETURN_TICKS } from "../src/scenes/sal/built/serve";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { serveWayOf } from "../src/scenes/table/bought";
 
@@ -82,6 +89,11 @@ interface Tick {
   chestOff: number;
   /** What `serveLeanAt` gives on the tick. */
   lean: string;
+  /** His left hold from the same carry UNCUT (a third man, his row still the serve's); and that man's hold from the thing. */
+  uncutOff: number;
+  uncutHold: number;
+  /** `serveArmKeptAt` on the tick, from the world alone. */
+  kept: number;
 }
 interface Read {
   from: number;
@@ -97,7 +109,7 @@ interface Read {
   later: { t: number; action: string; gave: string[] } | null;
 }
 
-const play = (c: Case, men: Record<Tier, { man: BuiltSal; alone: BuiltSal }>): Read | null => {
+const play = (c: Case, men: Record<Tier, { man: BuiltSal; alone: BuiltSal; uncut: BuiltSal }>): Read | null => {
   const night = startNight({ preset: "night.later", seed: c.seed, autoplay: true });
   const w: World = night.engine.world;
   night.setSource({
@@ -111,6 +123,7 @@ const play = (c: Case, men: Record<Tier, { man: BuiltSal; alone: BuiltSal }>): R
   const now = (): number => w.tick - night.startTick;
   const out: Read = { from: -1, down: -1, rest: -1, side: 0, cut: -1, cutBy: "", back: -1, home: -1, rows: { rough: [], film: [] }, later: null };
   let uid = "";
+  let serveRow: unknown = null;
   const bones = (m: BuiltSal) => ({
     hold: m.root.getObjectByName("sal_hold_L")!,
     left: m.root.getObjectByName("hand_L")!,
@@ -139,6 +152,8 @@ const play = (c: Case, men: Record<Tier, { man: BuiltSal; alone: BuiltSal }>): R
       out.home = out.down + SERVE_PUSH_TICKS + SERVE_RETURN_TICKS;
     }
     const t = now();
+    // The row of his serve as it stood on the last tick before the cut: the third man keeps it (THE CARRY UNCUT).
+    if (out.cut < 0 && sal.action === "serve") serveRow = { ...sal };
     if (out.cut < 0 && t <= out.home && sal.action !== "serve" && sal.cutOf?.action === "serve") {
       out.cut = t;
       out.cutBy = sal.action;
@@ -147,10 +162,13 @@ const play = (c: Case, men: Record<Tier, { man: BuiltSal; alone: BuiltSal }>): R
     if (t <= out.home + HOME_AFTER) {
       const thing: Thing | undefined = w.things.list.find((x) => x && (x.id === uid || x.data?.bought === uid));
       for (const tier of TIERS) {
-        const { man, alone } = men[tier];
+        const { man, alone, uncut } = men[tier];
+        uncut.drawAt({ ...w, men: { ...w.men, Sal: out.cut >= 0 && serveRow ? serveRow : sal } } as never, w.tick);
+        uncut.root.updateMatrixWorld(true);
+        const uncutHold = bones(uncut).hold.getWorldPosition(new THREE.Vector3());
         man.drawAt(w as never, w.tick);
         man.root.updateMatrixWorld(true);
-        alone.drawAt({ ...w, men: { ...w.men, Sal: { ...sal, cutOf: null, before: null } } } as never, w.tick);
+        alone.drawAt({ ...w, men: { ...w.men, Sal: { ...sal, cutOf: null, before: null, befores: [] } } } as never, w.tick);
         alone.root.updateMatrixWorld(true);
         const a = bones(man), b = bones(alone);
         const hold = a.hold.getWorldPosition(new THREE.Vector3());
@@ -167,6 +185,9 @@ const play = (c: Case, men: Record<Tier, { man: BuiltSal; alone: BuiltSal }>): R
           roomOff: right.distanceTo(rightAlone),
           chestOff: a.chest.worldToLocal(right.clone()).distanceTo(b.chest.worldToLocal(rightAlone.clone())),
           lean: leanWord(),
+          kept: serveArmKeptAt(sal as never, w.shop.serve, w.things.list, w.tick),
+          uncutOff: hold.distanceTo(uncutHold),
+          uncutHold: thing ? uncutHold.distanceTo(new THREE.Vector3(thing.p[0], thing.p[1], thing.p[2])) : Number.NaN,
         });
         was[tier] = { left, right };
       }
@@ -185,20 +206,21 @@ const play = (c: Case, men: Record<Tier, { man: BuiltSal; alone: BuiltSal }>): R
 let all: Promise<Map<string, Read | null>> | null = null;
 const played = (): Promise<Map<string, Read | null>> =>
   (all ??= (async () => {
-    const men = {} as Record<Tier, { man: BuiltSal; alone: BuiltSal }>;
+    const men = {} as Record<Tier, { man: BuiltSal; alone: BuiltSal; uncut: BuiltSal }>;
     for (const tier of TIERS) {
-      const man = await joinFromDisk(tier), alone = await joinFromDisk(tier);
-      for (const m of [man, alone]) {
+      const man = await joinFromDisk(tier), alone = await joinFromDisk(tier), uncut = await joinFromDisk(tier);
+      for (const m of [man, alone, uncut]) {
         seatSal(m, config);
         m.stepped = false;
       }
-      men[tier] = { man, alone };
+      men[tier] = { man, alone, uncut };
     }
     const reads = new Map<string, Read | null>();
     for (const c of CASES) reads.set(c.name, play(c, men));
     for (const tier of TIERS) {
       men[tier].man.dispose();
       men[tier].alone.dispose();
+      men[tier].uncut.dispose();
     }
     return reads;
   })());
@@ -227,8 +249,30 @@ describe.each(TIERS)("%s: a right-hand must cuts his serve with the order in his
       console.log(
         `B9809 ${tier} ${c.name} (seed ${c.seed}, ${c.item}, pressed ${c.press}): the way from ${r.from}, down ${r.down}, rest ${r.rest}, his hand home ${r.home}; "${r.cutBy}" cuts on ${r.cut}, his "serve" again on ${r.back}. HIS LEFT HOLD FROM THE THING'S MIDDLE: ${mm(base)} mm on ${r.cut - 1}; from the cut to the come-down farthest off that ${mm(Math.abs(worst.hold - base))} mm on ${worst.t} (${held.filter((x) => Math.abs(x.hold - base) > HELD_M).length} of ${held.length} ticks over ${mm(HELD_M)}). serveLeanAt on the cut: ${held[0]!.lean}; on the come-down: ${held[held.length - 1]!.lean}`,
       );
-      if (process.env.SERVE_CUT_OUT === "1") console.log(`B9809 ${tier} ${c.name} BY TICK: ${rows.map((x) => `${x.t} ${x.action} hold ${mm(x.hold)} left ${mm(x.left)} right ${mm(x.right)} room ${mm(x.roomOff)} chest ${mm(x.chestOff)} [${x.lean}]`).join("; ")}`);
+      if (process.env.SERVE_CUT_OUT === "1") console.log(`B9809 ${tier} ${c.name} BY TICK: ${rows.map((x) => `${x.t} ${x.action} hold ${mm(x.hold)} uncut ${mm(x.uncutHold)} off ${mm(x.uncutOff)} left ${mm(x.left)} right ${mm(x.right)} room ${mm(x.roomOff)} chest ${mm(x.chestOff)} [${x.lean}]`).join("; ")}`);
       expect(held.filter((x) => !(Math.abs(x.hold - base) <= HELD_M)).map((x) => `${x.t}: ${mm(Math.abs(x.hold - base))} mm`), `${tier} ${c.name}: ticks his left hold is off the thing`).toEqual([]);
+    });
+
+    it(`row 1b: from the cut to the end of his push his left hold is within ${mm(HELD_M)} mm of the same carry uncut`, async () => {
+      const { r, rows, held } = await read();
+      const push = rows.filter((x) => x.t > r.down && x.t <= r.down + SERVE_PUSH_TICKS);
+      const carry = most(held, (x) => x.uncutOff), pushed = most(push, (x) => x.uncutOff);
+      const drift = most(held, (x) => Math.abs(x.uncutHold - held[0]!.uncutHold));
+      console.log(
+        `B9809 ${tier} ${c.name}: HIS LEFT HOLD FROM THE SAME CARRY UNCUT (a third man, his row the serve's as on ${r.cut - 1}): in the carry most ${mm(carry.uncutOff)} mm on ${carry.t} (${held.filter((x) => x.uncutOff > HELD_M).length} of ${held.length} ticks over ${mm(HELD_M)}); in the push most ${mm(pushed.uncutOff)} mm on ${pushed.t} (${push.filter((x) => x.uncutOff > HELD_M).length} of ${push.length}). The uncut hold itself moves ${mm(Math.abs(drift.uncutHold - held[0]!.uncutHold))} mm against the thing in the carry.`,
+      );
+      expect(held.filter((x) => !(x.uncutOff <= HELD_M)).map((x) => `${x.t}: ${mm(x.uncutOff)} mm`), `${tier} ${c.name}: ticks of the carry his left hold is off the uncut carry`).toEqual([]);
+      expect(push.filter((x) => !(x.uncutOff <= HELD_M)).map((x) => `${x.t}: ${mm(x.uncutOff)} mm`), `${tier} ${c.name}: ticks of the push his left hold is off the uncut carry`).toEqual([]);
+    });
+
+    it("row 5: serveArmKeptAt, from the world alone, is 1 on every tick from the cut to the end of his push, and 0 before the cut and once it is out", async () => {
+      const { r, rows } = await read();
+      const bad = rows.filter((x) => {
+        const want = x.t < r.cut ? 0 : x.t <= r.down + SERVE_PUSH_TICKS ? 1 : x.t >= r.down + SERVE_PUSH_TICKS + SERVE_KEPT_OUT_TICKS ? 0 : -1;
+        return want === -1 ? !(x.kept > 0 && x.kept < 1) : x.kept !== want;
+      });
+      console.log(`B9809 ${tier} ${c.name}: serveArmKeptAt is 1 on ${rows.filter((x) => x.kept === 1).length} ticks, ${rows.find((x) => x.kept === 1)?.t ?? -1} to ${[...rows].reverse().find((x) => x.kept === 1)?.t ?? -1}; between 0 and 1 on ${rows.filter((x) => x.kept > 0 && x.kept < 1).length}`);
+      expect(bad.map((x) => `${x.t} (${x.action}): ${x.kept}`), `${tier} ${c.name}: ticks serveArmKeptAt is not as the way says`).toEqual([]);
     });
 
     it(`row 2: his left wrist steps no more than ${mm(STEP_M)} mm in a tick on the whole way`, async () => {
@@ -262,10 +306,11 @@ describe.each(TIERS)("%s: a right-hand must cuts his serve with the order in his
     console.log(
       `B9809 ${tier} C (seed 18, lighter, pressed 1830): the way from ${r.from}, down ${r.down}, rest ${r.rest}; "${r.cutBy}" cuts on ${r.cut}, his "serve" again on ${r.back}. serveLeanAt under the cut: ${[...new Set(under.map((x) => x.lean))].slice(0, 6).join(" | ")}. NO BAR: his left wrist's step most ${mm(worst.left)} mm into ${worst.t} (${worst.action}); over ${mm(STEP_M)}: ${way.filter((x) => x.left > STEP_M).map((x) => `${x.t} ${mm(x.left)}`).join(", ") || "none"}`,
     );
-    if (process.env.SERVE_CUT_OUT === "1") console.log(`B9809 ${tier} C BY TICK: ${rows.map((x) => `${x.t} ${x.action} hold ${mm(x.hold)} left ${mm(x.left)} right ${mm(x.right)} [${x.lean}]`).join("; ")}`);
+    if (process.env.SERVE_CUT_OUT === "1") console.log(`B9809 ${tier} C BY TICK: ${rows.map((x) => `${x.t} ${x.action} hold ${mm(x.hold)} uncut ${mm(x.uncutHold)} off ${mm(x.uncutOff)} left ${mm(x.left)} right ${mm(x.right)} [${x.lean}]`).join("; ")}`);
     expect(MUSTS, "the action that cuts the control's serve").toContain(r.cutBy);
     expect(r.cut, "the control's cut is after the come-down").toBeGreaterThan(r.down);
     expect(under.filter((x) => /armOut 1\.00/.test(x.lean)).map((x) => `${x.t}: ${x.lean}`), "the control's cut keeps no whole arm").toEqual([]);
+    expect(rows.filter((x) => x.kept !== 0).map((x) => `${x.t}: ${x.kept}`), "serveArmKeptAt on the control's ticks").toEqual([]);
     for (const name of ["A", "B", "C"]) {
       const later = reads.get(name)!.later;
       console.log(`B9809 ${tier} ${name}: THE LATER ACTION: ${later ? `"${later.action}" on ${later.t}, ${later.gave.length} ticks, serveLeanAt: ${[...new Set(later.gave)].join(" | ")}` : "none found"}`);
