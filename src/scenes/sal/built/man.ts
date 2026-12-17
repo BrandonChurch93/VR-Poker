@@ -561,13 +561,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const _slideOtherP = new THREE.Vector3();
   const _slideOtherQ = new THREE.Quaternion();
   const restHoldV = new THREE.Vector3();
-  // The keys (./keys.ts `KeysFrom`): his two holds as the last draw left them and that draw's tick, and the one
-  // place kept of them for the take that is on. Kept while tick follows tick; a seek has none.
-  const keysDrawn = { tick: NaN, L: new THREE.Vector3(), R: new THREE.Vector3() };
-  let keysKept: { since: number; at: [number, number, number]; tick: number } | null = null;
-  let keysLeft: { since: number; at: [number, number, number]; cut: number } | null = null;
+  // The keys (./keys.ts): nothing of one draw is kept for the next (the lead's B9620).
   // Whether this draw's plan is the keys' (its hold is asked more often, below), and the bones of each arm the
-  // rig turns, with a place to keep them as the nearest asking left them.
+  // rig turns, with a place to keep them, within the one draw, as the nearest asking left them.
   let keysMendMore = false;
   const keysArmBones = (["L", "R"] as const).reduce(
     (o, side) => {
@@ -1646,13 +1642,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const faceShift = safeTick > MAX_FACE_TICK ? Math.floor(safeTick / MAX_FACE_TICK) * MAX_FACE_TICK : 0;
     const faceTick = Math.max(0, safeTick - faceShift);
     const safeWorld = sanitizeWorld(world);
-    // The keys (./keys.ts): where his holds stand now is where the draw before this one left them.
-    const keysFollows = keysDrawn.tick === safeTick - 1;
-    if (keysFollows) {
-      body.holds.L.getWorldPosition(keysDrawn.L);
-      body.holds.R.getWorldPosition(keysDrawn.R);
-    }
-    keysDrawn.tick = safeTick;
     keysMendMore = false;
     // What the shop's things have left on him (frost, soot, wet): laid on his materials, nothing else read or moved.
     marks.paint(world as never, tick, c);
@@ -2516,18 +2505,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         // The keys the player staked and lost (./keys.ts; the lead's B9509): the same rig and the same rules again.
         const took = slid || broke ? null : keysTakeIn(worldThings, safeTick, s);
         const back = slid ?? broke ?? took;
-        if (!took || (keysKept && keysKept.since !== took.since)) keysKept = null;
-        if (took && !keysKept && keysFollows && safeTick > took.since && safeTick <= took.touch) {
-          const was = keysDrawn[took.side];
-          keysKept = { since: took.since, at: [was.x, was.y, was.z], tick: safeTick - 1 };
-        }
-        // And where the hold was drawn on the tick before a cut of the take: the yield goes out from it.
-        const keysCut = took && took.cut !== null && took.cut <= took.letGo ? took.cut : null;
-        if (!took || keysCut === null || (keysLeft && (keysLeft.since !== took.since || keysLeft.cut !== keysCut))) keysLeft = null;
-        if (took && keysCut !== null && !keysLeft && keysFollows && safeTick >= keysCut) {
-          const was = keysDrawn[took.side];
-          keysLeft = { since: took.since, at: [was.x, was.y, was.z], cut: keysCut };
-        }
         if (back) {
           body.holds.L.getWorldPosition(restHoldV);
           const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
@@ -2541,12 +2518,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           if (cL) cL.quaternion.copy(_slideCollarQ);
           if (cR) cR.quaternion.copy(_slideCollarQ2);
           leanRad = took ? keysLeanAt(took, safeTick, restShoulders, serveRig.palmReachM, s) : broke ? rollBreakLeanAt(broke, safeTick, restShoulders, serveRig.palmReachM, s) : slideBackLeanAt(slid, safeTick, restShoulders, serveRig.palmReachM, s);
-          servePlan = took ? keysPlanAt(took, safeTick, { L: holdL, R: holdR }, leanRad, s, keysKept, keysLeft) : broke ? rollBreakPlanAt(broke, safeTick, { L: holdL, R: holdR }, leanRad, s) : slideBackPlanAt(slid, safeTick, { L: holdL, R: holdR }, leanRad, s);
+          servePlan = took ? keysPlanAt(took, safeTick, { L: holdL, R: holdR }, leanRad, s) : broke ? rollBreakPlanAt(broke, safeTick, { L: holdL, R: holdR }, leanRad, s) : slideBackPlanAt(slid, safeTick, { L: holdL, R: holdR }, leanRad, s);
           isSlidePlan = servePlan !== null;
           // The keys past his arm and his lean: his chest turns, the reaching shoulder forward (./keys.ts `keysTurnAt`).
           if (took && servePlan) takeYaw = keysTurnAt(took, safeTick, restShoulders, serveRig.palmReachM, s);
           keysMendMore = took !== null && servePlan !== null;
-          slideMend = !isSlidePlan ? 0 : took ? keysMendAt(took, safeTick, s, keysKept) : broke ? rollBreakMendAt(broke, safeTick, s) : slideBackMendAt(slid, safeTick, s);
+          slideMend = !isSlidePlan ? 0 : took ? keysMendAt(took, safeTick, s) : broke ? rollBreakMendAt(broke, safeTick, s) : slideBackMendAt(slid, safeTick, s);
           rollSquare = broke && servePlan ? rollBreakSquareAt(broke, safeTick, s) : 0;
           // His other arm: toward its rest in his idle by the plan's own weight, so it plays no part of the
           // stand-in performance beside the hand on the stacks (the lead's B8391).
