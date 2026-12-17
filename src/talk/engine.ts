@@ -1244,6 +1244,8 @@ export const createTalk = (options: TalkOptions): Talk => {
   const armAnteNudges = (afterTicks: number) => {
     G.anteNudgeSeconds.forEach((seconds, i) => timer(`ante.${i}`, seconds + afterTicks / hz, "talk.ante_nudge", { count: i + 1 }));
   };
+  /** The moments that call the player's turn: block A3, and the two teaching lines said in its place on a first night. */
+  const TURN_CALLS: string[] = [...[...MOMENT.values()].filter((m) => m.block === "A3").map((m) => m.id), "E2.m02", "E2.m03"];
   /** A nudge that is still waiting when the player has done the thing is not said. */
   const dropWaiting = (moments: string[], why: string) => {
     for (const p of [...queue]) if (!p.started && moments.includes(p.moment.id)) drop(p, `not said: ${why}`);
@@ -1354,6 +1356,12 @@ export const createTalk = (options: TalkOptions): Talk => {
           if (tryWindow === "turn") tryWindow = null;
           cancel("turn.");
           dropWaiting(["B6.m01", "B6.m02", "B6.m03"], "the player has moved");
+          // The lead's word of Dec 17, 2026, 3:14 and 3:25 PM MT: Sal's call of the player's turn (block A3, and
+          // E2.m02 or E2.m03 said in its place on a first night) that has not begun when the player has moved is
+          // not said: the turn it calls is over, and a call of the amount after a fold asks him for what he can no
+          // longer do. It holds for a person and for the made-up player alike. A call that has begun is said
+          // whole, and his next turn sets its own call off anew.
+          dropWaiting(TURN_CALLS, "the turn it calls is over: the player has moved");
           if (h.move === "fold") {
             playerFolded = true;
             n.foldsInARow = (n.foldsInARow ?? 0) + 1;
