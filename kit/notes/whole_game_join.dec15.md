@@ -961,3 +961,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED, CGS 110849b0097f (CG + ownroll.ts + the one awardride clause), seed 22 whole night to 91788: exit 1, 2 assertions (Vince 41544 unregistered, the 2 top-up ticks 34074 and 34647); Sal 25098 has no row; touch bone 59.0 mm, pieces' bones most 57.1 mm, drawn steps most 45.4 mm. tsc 0; Sal's two fixtures 10 passed.
 - MEASURED, S2DT ae663d49d81f (515ea + both), whole nights: 22 exit 1 (Vince 41989 and the 2 top-up ticks), 3 exit 0, 9 exit 0.
 - Not joined to any line, nothing pushed but this note. A real headset is UNKNOWN.
+
+### 4:51 PM MT Dec 17: B10991 top-up fix, first private rows (nothing public)
+- MEASURED, FXA 9e2d434fcf58 (lead's current game + index.ts topUpThenPaid + ownroll + clause), seed 22 whole night to 91788: exit 1, one assertion left (Vince 41544 unregistered, men's); count-off runs 2 -> 0.
+- MEASURED, stamps probe seed 22 to 35000, before (CGS 110849b0097f) vs after: 50 rows each, only the two +0 rows differ (Sal table 21 -> 15, Donnie 21 -> 17, shownEarly n 1 -> 3); 40 stamp/first-drawn/rest rows identical.
+- MEASURED: my new unit test had 2 type errors and one wrong expectation (player's payment after a notice goes the player's old road, shows 3); recut as FXA2 30d54b19127d, queued. Controls on the base still running.
