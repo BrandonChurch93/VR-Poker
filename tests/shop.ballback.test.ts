@@ -232,7 +232,12 @@ const thrownAt = (man: Man, ticks = 900) => {
   const eyes = tablePort.layout(world).menEyes[man];
   hands.add([{ do: "take", hand: "left", thing: id! }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }]);
   const eventsBefore = night.set.shop.dispatchedEvents().length;
-  const hits: { tick: number; on: string; at: Vec3 }[] = [];
+  // A hit on a man is kept with the man as he stood on that tick (the lead's B10167): what he did, his cards, the hands
+  // he carried something in, and the hand and its side the catch's own rule gives for the hit there, as copies no
+  // later tick writes (frozen). The world after the ticks of
+  // this night is a later one (MEASURED on bd89d6abae: Donnie, hit on 1101 while "idle", is in "lean back" from 1835).
+  const hits: { tick: number; on: string; at: Vec3; hand: Readonly<Vec3> | null; side: "handL" | "handR" | null; was: Readonly<{ action: string; cards: string; carried: readonly string[] }> }[] = [];
+  let caught: { tick: number; man: string; hand: Vec3; since: number } | null = null;
   const landed: { tick: number; on: string; at: Vec3 }[] = [];
   const named: number[] = [];
   const backs: { tick: number; row: BallBack; freeM: number; onFelt: number; stood: { id: string; p: Vec3 }[] }[] = [];
@@ -250,7 +255,11 @@ const thrownAt = (man: Man, ticks = 900) => {
     const t = world.things.list.find((x) => x.id === id)!;
     for (const r of world.things.happened) {
       if (r.id !== id) continue;
-      if (r.what === "hit") hits.push({ tick: now, on: r.on, at: [...(r.at as Vec3)] as Vec3 });
+      if (r.what === "hit") {
+        const his = (world.men as unknown as Record<string, { action?: string; cards?: string; carried?: { hand: string }[] } | undefined>)[r.on];
+        const hand = ballCatchHand(world, r.on, r.at);
+        hits.push({ tick: now, on: r.on, at: [...(r.at as Vec3)] as Vec3, hand: hand && Object.freeze([hand[0], hand[1], hand[2]] as Vec3), side: hand && ballHandSide(world, r.on, hand), was: Object.freeze({ action: his?.action ?? "", cards: his?.cards ?? "", carried: Object.freeze((his?.carried ?? []).map((c) => c.hand)) }) });
+      }
       if (r.what === "landed") landed.push({ tick: now, on: r.on, at: [...(r.at as Vec3)] as Vec3 });
     }
     for (; heard < world.sound.events.length; heard++) {
@@ -261,6 +270,9 @@ const thrownAt = (man: Man, ticks = 900) => {
     if (awayAt < 0 && t.where === "away") awayAt = now;
     if (awayAt >= 0 && airAt < 0 && t.where !== "away") airAt = now;
     if (shopOf(world).usedUp?.includes(id!)) named.push(now);
+    // The shop's own row of the ball in a man's hand, on the first tick it is there.
+    const has = heldBallsOf(world).find((h) => h.id === id);
+    if (has && caught === null) caught = { tick: now, man: has.man, hand: [...has.hand] as Vec3, since: has.since };
     const list = drawnThings(world.things.list);
     placeHeldBallsInList(list, heldBallsOf(world), world.things.list, MAX_DRAWN_THINGS, now);
     const shown = list.find((x) => x.id === id);
@@ -276,11 +288,11 @@ const thrownAt = (man: Man, ticks = 900) => {
   }
   const events = night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => ({ event: e.event, tick: e.raisedTick }));
   const end = world.things.list.find((x) => x.id === id)!;
-  return { world, id: id!, hits, landed, named, backs, sounds, lines, drawn, way, awayAt, airAt, events, ended: end.where, endP: [...end.p] as Vec3, endAsleep: end.asleep };
+  return { world, id: id!, hits, caught, landed, named, backs, sounds, lines, drawn, way, awayAt, airAt, events, ended: end.where, endP: [...end.p] as Vec3, endAsleep: end.asleep };
 };
 const f = (p: readonly number[]) => p.map((x) => x.toFixed(2)).join(", ");
 const toldOf = (man: Man, got: ReturnType<typeof thrownAt>) =>
-  `a ball at ${man}: hit ${got.hits.map((h) => `${h.on}@${h.tick} at ${f(h.at)}`).join("; ") || "nothing"}; named ${got.named.join(", ") || "never"}; away from ${got.awayAt}; back said ${got.backs.map((b) => `@${b.tick} from ${f(b.row.p)} at ${f(b.row.v)} m/s`).join("; ") || "never"}; in the air again ${got.airAt}; events ${
+  `a ball at ${man}: hit ${got.hits.map((h) => `${h.on}@${h.tick} at ${f(h.at)}${h.on === man ? ` (he was "${h.was.action}", cards ${h.was.cards}, carried ${h.was.carried.join("") || "nothing"}, hand ${h.hand ? `${h.side} ${f(h.hand)}` : "none"})` : ""}`).join("; ") || "nothing"}; had by ${got.caught ? `${got.caught.man} from ${got.caught.since} over ${f(got.caught.hand)}` : "no man"}; named ${got.named.join(", ") || "never"}; away from ${got.awayAt}; back said ${got.backs.map((b) => `@${b.tick} from ${f(b.row.p)} at ${f(b.row.v)} m/s`).join("; ") || "never"}; in the air again ${got.airAt}; events ${
     got.events
       .filter((e) => e.event.startsWith("use.") || e.event.startsWith("hands."))
       .map((e) => `${e.event}@${e.tick}`)
@@ -519,10 +531,16 @@ describe("the catch in the real night: the player's own hand throws the bought b
     const back = got.backs[0]!;
     expect(got.airAt, told).toBe(back.tick + 1);
     expect(got.drawn.map((d) => d.tick), told).toEqual(Array.from({ length: back.tick - caughtAt + 1 }, (_, i) => caughtAt + i));
-    const hand = ballCatchHand(got.world, "Donnie", hit.at);
+    // The hand of the catch, by the catch's own rule on the tick of the hit (B10167): he is idle there and the hand is
+    // free (no cards in his left, nothing carried in it), and the shop's own row has the ball over that very hand.
+    const hand = hit.hand;
     expect(hand, told).not.toBeNull();
+    expect(hit.was.action, told).toBe("idle");
     // Over the back of his hand, toward the middle of the table (his cuff is round the hand's place: BALL_CATCH.inHandOf).
-    const side = ballHandSide(got.world, "Donnie", hand!);
+    const side = hit.side!;
+    expect(ballHandSide(got.world, "Donnie", hand!), told).toBe(side);
+    expect(side === "handL" ? hit.was.cards === "held" || hit.was.carried.includes("L") : hit.was.carried.includes("R"), told).toBe(false);
+    expect(got.caught, told).toEqual({ tick: caughtAt, man: "Donnie", hand, since: caughtAt });
     const own = BALL_CATCH.inHandOf.Donnie![side]!;
     const shownAt = ballInHandAt("Donnie", hand!, side);
     expect(shownAt[1]).toBeCloseTo(hand![1] + own.upM, 9);
@@ -604,8 +622,10 @@ describe("the catch in the real night: the player's own hand throws the bought b
     // piles next to them; no way of the 49 from the felt's edge is free to farM, and a roll from there climbed his
     // own pile and stopped at the ashtray 0.20 m on). Until the lead's B8045 he threw it. Now the short roll.
     const r = BALL_CATCH.roll;
-    const hand = ballCatchHand(got.world, "Vince", hit.at)!;
+    const hand = hit.hand!;
     expect(hand, told).not.toBeNull();
+    expect(hit.side, told).toBe("handR");
+    expect(got.caught, told).toEqual({ tick: caughtAt, man: "Vince", hand, since: caughtAt });
     expect(back.row.p[1], told).toBeCloseTo(TABLE.feltY + r.overFeltM, 9);
     expect(back.row.v[1], told).toBe(0);
     const mps = Math.hypot(back.row.v[0], back.row.v[2]);
