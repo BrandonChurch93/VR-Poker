@@ -343,7 +343,7 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       if (letGoStep < touchStep) return null;
       const squeezeTicks = clipName === "sal.action.call.2" ? Math.max(1, Math.round(0.9 * clk.tickHz) - 2) : undefined;
       // His own roll, broken for this call: the roll, its five and the stack that lies are one exchange of his hand (./ownroll.ts; B9582).
-      if (ownRoll) return salOwnRollStepsOf(move, makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), k);
+      if (ownRoll) return salOwnRollStepsOf(move, makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), k, clipName);
       // His hold is over the stack he takes up, where it lies (./pay.ts; the lead's B8339).
       return payStepsOf(makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), move);
     }
