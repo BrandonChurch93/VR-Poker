@@ -37,6 +37,8 @@ export type Night = {
   rollAway: number;
   /** the fourth price's takes: [tick, stacks' ids] */
   takes: [number, string[]][];
+  /** the fourth price's stacks settled hand to hand out of the roll (the trial's `owedHanded`; no felt take): [tick, ids] */
+  settled: [number, string[]][];
   /** ticks the dealer began "take the money" from the debit on */
   takeActions: number[];
   /** the first tick every stack of the change not gone to the pot lies in the player's pile */
@@ -79,7 +81,7 @@ export const night = async (plan: Plan, takeAway: (() => void)[]): Promise<Night
     name: "scripted",
     at: (tick) => ({ ...stillInputs(tick, config), presses: [...(due.get(tick) ?? []), ...(leaveNow && pressed < 0 ? ((pressed = tick), ['move:{"do":"leave"}']) : [])] }),
   });
-  const n: Night = { debit: ["", 0, -1], rollBroken: [], made: [], rollAway: -1, takes: [], takeActions: [], changeLying: -1, handed: null, potAwarded: -1, left: null, backs: [], afterLeave: [], keptBad: [], off: [], end: { you: -1, whole: false, rows: -1, over: false } };
+  const n: Night = { debit: ["", 0, -1], rollBroken: [], made: [], rollAway: -1, takes: [], settled: [], takeActions: [], changeLying: -1, handed: null, potAwarded: -1, left: null, backs: [], afterLeave: [], keptBad: [], off: [], end: { you: -1, whole: false, rows: -1, over: false } };
   let spends = 0;
   let salWas = "";
   let potWas = 0;
@@ -113,6 +115,8 @@ export const night = async (plan: Plan, takeAway: (() => void)[]): Promise<Night
     if (n.rollAway < 0 && roll?.where === "away") n.rollAway = T;
     const taken = w.things.owedTaken;
     if (taken?.tick === T) for (const r of w.things.owedTakes ?? []) if (r.n === 4) n.takes.push([T, [...r.things]]);
+    // Hand to hand out of the roll (the trial's own list; none without the trial): never said as a take.
+    for (const r of (w.things as { owedHanded?: { tick: number; n: number; things: string[] }[] }).owedHanded ?? []) if (r.tick === T && r.n === 4 && !n.settled.some((x) => x[0] === T)) n.settled.push([T, [...r.things]]);
     const back = w.things.owedBack;
     if (back && back.tick !== n.backs[n.backs.length - 1]?.[0]) n.backs.push([back.tick, [...back.things]]);
     const fourth = w.shop.bought.find((b) => b.uid === "bought.4");
@@ -129,7 +133,7 @@ export const night = async (plan: Plan, takeAway: (() => void)[]): Promise<Night
     const game = [...SEATS.map((s) => v.seats[s].stacks), v.potStacks];
     if (n.debit[2] >= 0 && [felt[0]! - owedStacksOf(w.things) + owedBackOf(w).length, ...felt.slice(1)].join() !== game.join()) n.off.push(T);
     const row = (w.things.owed ?? []).find((r) => r.n === 4);
-    seen.taken = n.takes.reduce((a, t) => a + t[1].length, 0);
+    seen.taken = [...n.takes, ...n.settled].reduce((a, t) => a + t[1].length, 0);
     seen.handed = w.shop.bought.length;
     seen.rowLeft = row ? row.stacks : null;
     seen.keptOpen = w.things.list.filter((t) => t && typeof t.data.kept === "number" && typeof t.data.keptDone !== "number").length;

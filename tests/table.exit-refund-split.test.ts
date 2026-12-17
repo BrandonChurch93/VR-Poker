@@ -52,7 +52,10 @@ import { describe, expect, it } from "vitest";
 import { dueOf, leave, ninth, type Plan, type Seen } from "./table.exit-refund-split.fixture";
 
 const EIGHT = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => "bought." + n);
-const TAKES = [4112, 4832, 5424, 6228, 7048, 7888, 8604, 9241];
+// The takes off the felt, and (the lead's B9853) the eighth price settled hand to hand out of the roll on 9241:
+// that one is no take. BEFORE on this trial it was said as a take and stood last in this list.
+const TAKES = [4112, 4832, 5424, 6228, 7048, 7888, 8604];
+const HANDED = [9241];
 const FIRST = ["stack.You.16", "stack.You.15"];
 const ALL = ["stack.You.1", "stack.You.15", "stack.You.16", "stack.You.17"];
 const SAME = { reached: true, spends: 9, ended: [40], pile: 4, bank: 40, bought: EIGHT, eighthIds: ["stack.You.18", "stack.You.19"], firstDrift: undefined };
@@ -63,39 +66,39 @@ const CASES: [string, Plan, Record<string, unknown>][] = [
   ["the keys time out, the refused ante taken last and alone: all four come back",
     { full: true, refusedAnte: true },
     { left: -1, refunds: [], kept: true, paid: 20, back: 4, lastPrice: [2, 1, 1], ninthIds: [FIRST, ["stack.You.1"], ["stack.You.17"]], backIds: ALL,
-      refusedStack: "stack.You.17", takes: 11, takeTicks: [...TAKES, 10448, 10748, 11048], over: 11453, pressed: -1 }],
+      refusedStack: "stack.You.17", takes: 10, handedTicks: HANDED, takeTicks: [...TAKES, 10448, 10748, 11048], over: 11453, pressed: -1 }],
   ["refused ante, left at once: three taken come back, the refused stack is never taken",
     { full: true, refusedAnte: true, at: () => true },
     { left: 10863, refunds: [40], kept: false, paid: 19, back: 3, lastPrice: [2, 1], ninthIds: [FIRST, ["stack.You.1"]], backIds: ["stack.You.1", "stack.You.15", "stack.You.16"],
-      refusedStack: "stack.You.17", takes: 10, takeTicks: [...TAKES, 10448, 10748], over: 10863, pressed: 10753 }],
+      refusedStack: "stack.You.17", takes: 9, handedTicks: HANDED, takeTicks: [...TAKES, 10448, 10748], over: 10863, pressed: 10753 }],
   ["refused ante, left after the fourth stack is taken: the refused stack last and alone, all four come back",
     { full: true, refusedAnte: true, at: (s: Seen) => ninth(s) === 4 },
     { left: 11315, refunds: [40], kept: false, paid: 20, back: 4, lastPrice: [2, 1, 1], ninthIds: [FIRST, ["stack.You.1"], ["stack.You.17"]], backIds: ALL,
-      refusedStack: "stack.You.17", takes: 11, takeTicks: [...TAKES, 10448, 10748, 11048], over: 11315, pressed: 11205 }],
+      refusedStack: "stack.You.17", takes: 10, handedTicks: HANDED, takeTicks: [...TAKES, 10448, 10748, 11048], over: 11315, pressed: 11205 }],
   ["left on the ninth price's first take: it lifts two, and those two come back",
     { full: true, at: (s: Seen) => ninth(s) >= 1 },
     { left: 10715, refunds: [40], kept: false, paid: 18, back: 2, lastPrice: [2], ninthIds: [FIRST], backIds: ["stack.You.15", "stack.You.16"],
-      refusedStack: undefined, takes: 9, takeTicks: [...TAKES, 10448], over: 10715, pressed: 10605 }],
+      refusedStack: undefined, takes: 8, handedTicks: HANDED, takeTicks: [...TAKES, 10448], over: 10715, pressed: 10605 }],
   ["left with all four taken: two and two, all four come back",
     { full: true, at: (s: Seen) => ninth(s) === 4 },
     { left: 11015, refunds: [40], kept: false, paid: 20, back: 4, lastPrice: [2, 2], ninthIds: [FIRST, ["stack.You.17", "stack.You.1"]], backIds: ALL,
-      refusedStack: undefined, takes: 10, takeTicks: [...TAKES, 10448, 10748], over: 11015, pressed: 10905 }],
+      refusedStack: undefined, takes: 9, handedTicks: HANDED, takeTicks: [...TAKES, 10448, 10748], over: 11015, pressed: 10905 }],
   ["left with all four taken and the price no longer named due: all four come back",
     { full: true, at: (s: Seen) => ninth(s) === 4 && dueOf(s.w) === undefined, open: (s: Seen) => ninth(s) === 4 },
     { left: 11027, refunds: [40], kept: false, paid: 20, back: 4, lastPrice: [2, 2], ninthIds: [FIRST, ["stack.You.17", "stack.You.1"]], backIds: ALL,
-      refusedStack: undefined, takes: 10, takeTicks: [...TAKES, 10448, 10748], over: 11027, pressed: 10928 }],
+      refusedStack: undefined, takes: 9, handedTicks: HANDED, takeTicks: [...TAKES, 10448, 10748], over: 11027, pressed: 10928 }],
   ["one stack set apart by the player, left on the first take: exactly one of the four is taken and comes back",
     { full: true, setApart: 0.07, at: (s: Seen) => ninth(s) >= 1 },
     { left: 10715, refunds: [40], kept: false, paid: 17, back: 1, lastPrice: [1], ninthIds: [["stack.You.16"]], backIds: ["stack.You.16"],
-      refusedStack: undefined, takes: 9, takeTicks: [...TAKES, 10448], over: 10715, apart: APART, pressed: 10605 }],
+      refusedStack: undefined, takes: 8, handedTicks: HANDED, takeTicks: [...TAKES, 10448], over: 10715, apart: APART, pressed: 10605 }],
   ["one stack set apart by the player, left with all four taken: one, one and two, all four come back",
     { full: true, setApart: 0.07, at: (s: Seen) => ninth(s) === 4 },
     { left: 11315, refunds: [40], kept: false, paid: 20, back: 4, lastPrice: [1, 1, 2], ninthIds: [["stack.You.16"], ["stack.You.15"], ["stack.You.17", "stack.You.1"]], backIds: ALL,
-      refusedStack: undefined, takes: 11, takeTicks: [...TAKES, 10448, 10748, 11048], over: 11315, apart: APART, pressed: 11205 }],
+      refusedStack: undefined, takes: 10, handedTicks: HANDED, takeTicks: [...TAKES, 10448, 10748, 11048], over: 11315, apart: APART, pressed: 11205 }],
   ["the refused ante is the top the dealer is aimed at; the keys time out: one, two, one, the refused last and alone",
     { full: true, refusedAnte: true, ante: "aimed" },
     { left: -1, refunds: [], kept: true, paid: 20, back: 4, lastPrice: [1, 2, 1], ninthIds: [["stack.You.15"], ["stack.You.17", "stack.You.1"], ["stack.You.16"]], backIds: ALL,
-      refusedStack: "stack.You.16", takes: 11, takeTicks: [...TAKES, 10448, 10748, 11048], over: 11453, pressed: -1 }],
+      refusedStack: "stack.You.16", takes: 10, handedTicks: HANDED, takeTicks: [...TAKES, 10448, 10748, 11048], over: 11453, pressed: -1 }],
 ];
 
 describe("scratch trial: the six full-table milestones of the exit refund, by the very stacks, and the one-stack exit by a stack set apart", () => {

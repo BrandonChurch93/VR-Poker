@@ -47,7 +47,7 @@ afterEach(() => { while (takeAway.length) takeAway.pop()!(); forgetNoSteps(); })
 const KEPT = ["stack.You.17", "stack.You.18", "stack.You.19"];
 const madeAt = (tick: number): Night["made"] => [15, 16, 17, 18, 19].map((i) => [`stack.You.${i}`, tick, i >= 17 ? "kept" : "change"]);
 const BASE: Night = {
-  debit: ["clippers", 3, 7310], rollBroken: [7310], made: madeAt(7311), rollAway: 7532, takes: [[7533, KEPT]], takeActions: [], changeLying: 7641,
+  debit: ["clippers", 3, 7310], rollBroken: [7310], made: madeAt(7311), rollAway: 7532, takes: [], settled: [[7533, KEPT]], takeActions: [], changeLying: 7641,
   handed: ["bought.4", 8055], potAwarded: -1, left: null, backs: [], afterLeave: [], keptBad: [], off: [7310], end: { you: 2, whole: true, rows: 0, over: false },
 };
 
@@ -55,7 +55,7 @@ const PLANS: [string, Plan, Night][] = [
   ["the player stays: three kept for the price, two brought out, settled as the roll goes away, no second take", { item: "clippers" }, BASE],
   ["left on the debit, the roll not yet in his hand: the three kept stacks come back, once",
     { item: "clippers", leave: (s) => s.rowLeft === 3 },
-    { ...BASE, takes: [], handed: null, left: [7312, 30], backs: [[7313, KEPT]], off: [7310, 7312], end: { you: 5, whole: true, rows: 0, over: true } }],
+    { ...BASE, takes: [], settled: [], handed: null, left: [7312, 30], backs: [[7313, KEPT]], off: [7310, 7312], end: { you: 5, whole: true, rows: 0, over: true } }],
   ["left as the roll goes away and the row is settled: the same three come back, once",
     { item: "clippers", leave: (s) => s.rollAway && s.handed === 3 },
     { ...BASE, handed: null, left: [7533, 30], backs: [[7534, KEPT]], end: { you: 5, whole: true, rows: 0, over: true } }],
@@ -64,21 +64,21 @@ const PLANS: [string, Plan, Night][] = [
     { ...BASE, left: [8056, null], end: { you: 2, whole: true, rows: 0, over: true } }],
   ["a break across the hand's end: settled while the pot lies, the pot awarded when his break ends",
     { item: "clippers", last: 5440, ticks: 7600 },
-    { ...BASE, debit: ["clippers", 3, 9853], rollBroken: [9853], made: madeAt(9854), rollAway: 10076, takes: [[10077, KEPT]], changeLying: 10185, handed: ["bought.4", 10727], potAwarded: 10256, off: [9853], end: { you: 1, whole: true, rows: 0, over: false } }],
+    { ...BASE, debit: ["clippers", 3, 9853], rollBroken: [9853], made: madeAt(9854), rollAway: 10076, takes: [], settled: [[10077, KEPT]], changeLying: 10185, handed: ["bought.4", 10727], potAwarded: 10256, off: [9853], end: { you: 1, whole: true, rows: 0, over: false } }],
   ["a break across the next hand's ante: the ante is paid from the change, never from a kept stack",
     { item: "clippers", last: 6180, ticks: 8400 },
-    { ...BASE, debit: ["clippers", 3, 10589], rollBroken: [10589], made: madeAt(10590), rollAway: 10812, takes: [[10813, KEPT]], changeLying: 10921, handed: ["bought.4", 11830], off: [10589], end: { you: 1, whole: true, rows: 0, over: false } }],
+    { ...BASE, debit: ["clippers", 3, 10589], rollBroken: [10589], made: madeAt(10590), rollAway: 10812, takes: [], settled: [[10813, KEPT]], changeLying: 10921, handed: ["bought.4", 11830], off: [10589], end: { you: 1, whole: true, rows: 0, over: false } }],
 ];
 
 const BASE2: Night = {
-  ...BASE, debit: ["clippers", 3, 8039], rollBroken: [8039], made: madeAt(8040), rollAway: 8260, takes: [[8261, KEPT]], changeLying: 8369,
+  ...BASE, debit: ["clippers", 3, 8039], rollBroken: [8039], made: madeAt(8040), rollAway: 8260, takes: [], settled: [[8261, KEPT]], changeLying: 8369,
   handed: ["bought.4", 9102], off: [8039], end: { you: 3, whole: true, rows: 0, over: false },
 };
 PLANS.push(
   ["seed 2, the player stays: three kept, two brought out, settled as the roll goes away, no second take", { item: "clippers", seed: 2 }, BASE2],
   ["seed 2, left on the debit: the three kept stacks come back, once",
     { item: "clippers", seed: 2, leave: (s) => s.rowLeft === 3 },
-    { ...BASE2, takes: [], handed: null, left: [8041, 30], backs: [[8042, KEPT]], off: [8039, 8041], end: { you: 6, whole: true, rows: 0, over: true } }],
+    { ...BASE2, takes: [], settled: [], handed: null, left: [8041, 30], backs: [[8042, KEPT]], off: [8039, 8041], end: { you: 6, whole: true, rows: 0, over: true } }],
   ["seed 2, left as the roll goes away and the row is settled: the same three come back, once",
     { item: "clippers", seed: 2, leave: (s) => s.rollAway && s.handed === 3 },
     { ...BASE2, handed: null, left: [8261, 30], backs: [[8262, KEPT]], end: { you: 6, whole: true, rows: 0, over: true } }],

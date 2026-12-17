@@ -51,6 +51,7 @@ export const leave = (plan: Plan) => {
   const w = engine.world;
   const mouse = mouseHands(config, tablePort);
   engine.setSource(mouse);
+  const handedTicks: number[] = []; // ADDED
   const spends: number[] = [], takes: number[] = [], refunds: number[] = [], ended: number[] = [];
   const drift: number[] = [], miscount: number[] = [], banks = new Set<number>();
   const paid = new Set<string>();
@@ -93,6 +94,20 @@ export const leave = (plan: Plan) => {
           }
           taken.set(r.n, [...(taken.get(r.n) ?? []), ...r.things]);
         }
+      }
+      // ADDED (the lead's B9853): a price kept out of the roll is said hand to hand in the trial's own list, never
+      // as a take off the felt. The same checks as a take's rows; its tick is kept apart from the takes' ticks.
+      for (const r of ((w.things as { owedHanded?: NonNullable<World["things"]["owedTakes"]> }).owedHanded ?? []).filter(x => x.tick === w.tick - 1)) {
+        const uid = "bought." + r.n;
+        handedTicks.push(r.tick);
+        expect(r.spent).toBe(spends[r.n - 1]);
+        expect(w.shop.bought.some(o => o.uid === uid)).toBe(false);
+        expect([...w.shop.orders, ...w.shop.held].some(o => o.uid === uid) || w.shop.serve?.uid === uid).toBe(true);
+        for (const id of r.things) {
+          expect(paid.has(id)).toBe(false);
+          paid.add(id);
+        }
+        taken.set(r.n, [...(taken.get(r.n) ?? []), ...r.things]);
       }
       const back = w.things.owedBack;
       if (back && back.tick !== backs[backs.length - 1]?.tick) backs.push({ tick: back.tick, things: [...back.things], stacks: back.stacks });
@@ -289,7 +304,7 @@ export const leave = (plan: Plan) => {
   }
   return { left, reached, spends: spends.length, takes: takes.length, refunds, ended, pile, bought, firstDrift: drift[0],
     bank: w.game.view!.seats.You.dollars, paid: paid.size, back: back.length, lastPrice, kept,
-    ninthIds, eighthIds: taken.get(8) ?? [], backIds: back.slice().sort(), refusedStack, takeTicks: takes.slice(), over, apart, pressed: when.pressed }; // ADDED
+    ninthIds, eighthIds: taken.get(8) ?? [], backIds: back.slice().sort(), refusedStack, takeTicks: takes.slice(), handedTicks, over, apart, pressed: when.pressed }; // ADDED
 };
 
 export const ninth = (s: Seen): number => s.taken.get(9)?.length ?? 0;

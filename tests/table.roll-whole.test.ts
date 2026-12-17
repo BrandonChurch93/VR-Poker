@@ -38,7 +38,7 @@ const FIVE: Night["made"] = [15, 16, 17, 18, 19].map((i) => [`stack.You.${i}`, 7
 const FIRST: [number, string[]] = [7832, ["stack.You.19", "stack.You.17", "stack.You.15"]];
 const SECOND: [number, string[]] = [8132, ["stack.You.18", "stack.You.16"]];
 const BASE: Night = {
-  debit: ["boombox", 5, 7310], rollBroken: [7310], made: FIVE, rollAway: 7532, takes: [FIRST, SECOND], takeActions: [7711], changeLying: 7641,
+  debit: ["boombox", 5, 7310], rollBroken: [7310], made: FIVE, rollAway: 7532, takes: [FIRST, SECOND], settled: [], takeActions: [7711], changeLying: 7641,
   handed: ["bought.4", 8716], potAwarded: -1, left: null, backs: [], afterLeave: [], keptBad: [], off: [7310], end: { you: 0, whole: true, rows: 0, over: false },
 };
 
@@ -62,7 +62,7 @@ const FIVE2: Night["made"] = [15, 16, 17, 18, 19].map((i) => [`stack.You.${i}`, 
 const FIRST2: [number, string[]] = [8560, ["stack.You.18", "stack.You.16", "stack.You.15"]];
 const SECOND2: [number, string[]] = [8860, ["stack.You.19", "stack.You.17"]];
 const BASE2: Night = {
-  debit: ["boombox", 5, 8039], rollBroken: [8039], made: FIVE2, rollAway: 8260, takes: [FIRST2, SECOND2], takeActions: [8439], changeLying: 8369,
+  debit: ["boombox", 5, 8039], rollBroken: [8039], made: FIVE2, rollAway: 8260, takes: [FIRST2, SECOND2], settled: [], takeActions: [8439], changeLying: 8369,
   handed: ["bought.4", 9434], potAwarded: -1, left: null, backs: [], afterLeave: [], keptBad: [], off: [8039], end: { you: 1, whole: true, rows: 0, over: false },
 };
 PLANS.push(
