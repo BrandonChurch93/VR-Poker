@@ -843,3 +843,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: T9 cooloff 8/8; G1 (span, old test) 2 red, G2 (span + test v2) 4/4; CT 269b3f5e5b (CGP + T9) tsc 0, 11 shop braid files 132 passed + 1 expected fail.
 - STOPPED: 94f6a1ec1f not staged (lengthens a row's timeout 60_000 to 120_000); reported. STAGED: CU1/CU2 (spread tests) on CT, T10, M2, S29, ABC under an inspection ref only.
 - A real headset: UNKNOWN.
+
+10:09 AM MT Dec 17. Heartbeat. Private only, nothing pushed but this note.
+- MEASURED: CT 5 Sal take-off files 13 of 14 (takeoff-slide film 2.2 mm kept red); T10 (gestures test v2, no span) 2 of 4; CT control shopdraws + spread 2 red; CU2 spread 79 of 79; CU3 (shop's d746ae319c, limit kept 60_000) 84 of 84. 94f6a1ec1f declined by the lead.
+- MEASURED: integration target IT2 be3b4e6f36 (the lead's: CGP + ante runtime + five test links); early group a on 0e9dd7162f 17 files 177 of 177. ITV2 2c9e17a9b1 = IT2 + men's 6711baf305 staged for a diagnostic read.
+- MEASURED: topupland on CGP 2 red as on O; first counted stack is a change stack of Sal's roll break riding a drawn move. All others: UNKNOWN.
+- Static reading of 338 not-run files: 76 name no changed branch, 56 early, 206 rest. A real headset: UNKNOWN.
