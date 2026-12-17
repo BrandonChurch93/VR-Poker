@@ -287,7 +287,12 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       }
       case "rest": {
         const pose = restPose(step.hand, c);
-        return [overWhatStands(world, step.hand, reach(step.hand, s[step.hand].p, pose, { gaze: [0, feltY, 0] }))];
+        const way = reach(step.hand, s[step.hand].p, pose, { gaze: [0, feltY, 0] });
+        const clear = clearReach(world, step.hand, way, "");
+        if (clear || !way.bow) return [clear ?? way];
+        // A tall bottle can block even the highest return. Try the other side
+        // of the same arc without changing the timing or drawing another reach.
+        return [clearReach(world, step.hand, { ...way, bow: scale(way.bow, -1) }, "") ?? way];
       }
       case "watch": {
         const pose = step.up ? watchPose(c, headAt) : restPose("left", c);

@@ -30,6 +30,7 @@ import type { Inputs, InputSource, Thing, Vec3, World } from "../src/core/world"
 import type { GameEvent, SeatName } from "../src/game/events";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
+import { clamp01, lerp3, qSlerp } from "../src/hands/math";
 import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { alwaysComesBack, bringBackStrays, homeOf } from "../src/scenes/table/queries";
 import { insideReach } from "../src/scenes/table/layout";
@@ -46,8 +47,8 @@ const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(a
 
 interface TableRow { tick: number; what: string; id: string; on: string | null }
 
-/** A night played on by the game's made-up player; the hands are the script's; `buy` is pressed on step 30. */
-const nightOf = (buy: string) => {
+/** The game's player plays the hand; an optional shop press is sent on step 30. */
+const nightOf = (buy?: string, pose?: (inputs: Inputs, w: Readonly<World>) => void) => {
   const night = startNight({ preset: "night.later", seed: 1987, autoplay: true });
   const world = night.engine.world as World;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
@@ -58,7 +59,8 @@ const nightOf = (buy: string) => {
     gripBlend: 1,
     at(tick: number, w: Readonly<World>): Inputs {
       const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
-      if (n === 30) inputs.presses.push(buy);
+      if (buy && n === 30) inputs.presses.push(buy);
+      pose?.(inputs, w);
       inputs.presses.push(...once.splice(0, once.length));
       n++;
       return inputs;
@@ -309,8 +311,14 @@ describe("ordinary gags of the room by the hands in a hand that is being played:
     const putInBefore = world.game.view!.seats.You.putInThisHandStacks;
     const eventsBefore = n.events().length;
     const eyes = world.men.Donnie.head as Vec3;
+    // The empty hand used to tip the whiskey on the way back from this throw.
+    // The rolling bottle then occupied the keys' home before the next throw.
+    const bottle = n.thing("whiskey_bottle");
+    const uprightAt = [...bottle.p] as Vec3;
     n.hands.add([{ do: "take", hand: "right", thing: ball.id }, { do: "toss", hand: "right", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "right" }]);
-    n.step(420);
+    const disturbed = n.step(420, () => !bottle.asleep || bottle.where !== "table" || bottle.data.tip === true || far(bottle.p, uprightAt) > 0.001);
+    expect(disturbed, `whiskey disturbed during the ball throw or return on tick ${world.tick}`).toBe(false);
+    expect(n.hands.idle()).toBe(true);
     const onAMan = n.events().slice(eventsBefore).filter((e) => e.startsWith("use.") || e.startsWith("hands."));
     return { n, world, ball, price, startDollars, from, mineBefore, putInBefore, onAMan };
   };
@@ -329,7 +337,8 @@ describe("ordinary gags of the room by the hands in a hand that is being played:
     const place: Vec3 = [home.at[0], 0, home.at[1]];
     const rowsFrom = n.rows.length;
     const stage = world.game.view!.stage;
-    n.hands.add(tossOff(hand, id));
+    const steps = tossOff(hand, id);
+    n.hands.add(t.heldBy === hand ? steps.slice(1) : steps);
     let held = 0;
     let letGo = -1;
     let furthest = 0;
@@ -395,18 +404,68 @@ describe("ordinary gags of the room by the hands in a hand that is being played:
     toPayoutAndTheNextDeal(n, price, startDollars);
   });
 
-  // In this quick succession the palm is held back. It shoves the menu across the
-  // pot without getting a grip. An on-table landing used to strand it 482 mm away.
-  it("brings the house card back within the limit even when the left hand misses its grip", () => {
+  // A blocked rest reach used to tip the whiskey into the keys' place. With a
+  // clear return the quick sequence is three actual throws, not a missed grip.
+  it("takes and returns all three things even with only half a second between returns and reaches", () => {
     const { n, world, price, startDollars } = ballAtDonnie();
-    thrownOff(n, "the car keys", "left", n.thing("keys"), 30);
-    thrownOff(n, "the ranking card", "right", n.thing("ranking_card"), 30);
+    const begin = world.tick;
+    for (const [id, hand] of [["keys", "left"], ["ranking_card", "right"], ["house_card", "left"]] as const) {
+      const t = n.thing(id);
+      const got = thrownOff(n, id, hand, t, Math.round(config.clock.tickHz / 2));
+      expect(got.held, got.said).toBeGreaterThan(0);
+      expect(got.furthest, got.said).toBeGreaterThan(0.3);
+      expect(got.letGo, got.said).toBeGreaterThan(begin);
+      expect(got.back, got.said).toBeGreaterThan(got.letGo);
+      expect(got.back - got.letGo, got.said).toBeLessThanOrEqual(RETURN_TICKS);
+      expect(t.owner).toBe("You");
+      expect(t.heldBy).toBeNull();
+      piecesAgree(n, id);
+      console.log("MEASURED quick throw:", got.said);
+    }
+    ownPlacesHeld(n, "after three quick throws");
+    gameUntouched(n, begin, world.tick, "during the quick throws");
+    toPayoutAndTheNextDeal(n, price, startDollars);
+  });
+
+  it("returns a house card shoved outside reach on the felt by an open hand, without charging for it", () => {
+    let sweep = -1;
+    const n = nightOf(undefined, (inputs, w) => {
+      const elapsed = w.tick - sweep;
+      if (sweep < 0 || elapsed >= 55) return;
+      // Reach, sweep diagonally across the menu, then withdraw. Send only
+      // input: the table decides contact, speed, landing and who returns it.
+      const hand = inputs.hands.left;
+      const f = clamp01((elapsed - 16) / 12);
+      const u = Math.min(clamp01(elapsed / 16), clamp01((55 - elapsed) / 21));
+      const to: Vec3 = [-0.004 + 0.192 * f, 0.759, 0.502 - 0.387 * f];
+      hand.wrist = { p: lerp3(hand.wrist.p, to, u), q: qSlerp(hand.wrist.q, [0, 0, 0, 1], u) };
+      hand.curl = [0, 0, 0, 0, 0];
+      hand.pinch = 0;
+      delete hand.holds;
+    });
+    const { world } = n;
+    const startDollars = SEATS.reduce((sum, s) => sum + world.game.view!.seats[s].dollars, 0);
+    // Before the deal the other hand clears the dice and lifts the rankings
+    // so the house card has a clear way through. No piece is placed by fiat.
+    n.step(20);
+    n.hands.add([{ do: "take", hand: "right", thing: "dice.0" }, { do: "put", hand: "right", at: [0.31, 0.338] }, { do: "rest", hand: "right" }]);
+    let hadDice = false;
+    expect(n.step(370, () => {
+      const die = n.thing("dice.0");
+      if (die.heldBy === "right") hadDice = true;
+      return hadDice && n.hands.idle() && die.asleep;
+    }), "the dice did not settle after being moved").toBe(true);
+    const rank = n.thing("ranking_card");
+    n.hands.add([{ do: "take", hand: "right", thing: rank.id }]);
+    expect(n.step(400, () => rank.heldBy === "right" && n.hands.idle())).toBe(true);
     const t = n.thing("house_card");
     const home = homeOf(world.things, t)!.at;
-    const begin = world.tick;
+    expect(t.owner).toBe("You");
+    expect(t.asleep).toBe(true);
+    expect(insideReach([t.p[0], t.p[2]])).toBe(true);
+    sweep = world.tick;
     const returnedBy: string[] = [];
     let outside = -1, homeAgain = -1, held = 0;
-    n.hands.add(tossOff("left", t.id));
     for (let i = 0; i < 300 + RETURN_TICKS; i++) {
       n.step(1);
       if (t.heldBy) held++;
@@ -422,17 +481,31 @@ describe("ordinary gags of the room by the hands in a hand that is being played:
       }
     }
     expect(held).toBe(0);
-    expect(outside).toBeGreaterThan(begin);
+    expect(outside).toBeGreaterThan(sweep);
     expect(returnedBy).toHaveLength(1);
     expect(MEN).toContain(returnedBy[0]);
     expect(homeAgain).toBeGreaterThan(outside);
     expect(homeAgain - outside).toBeLessThanOrEqual(RETURN_TICKS);
     console.log({ outside, returnedBy, homeAgain, ticks: homeAgain - outside, limit: RETURN_TICKS });
-    n.step(60);
+    // Don't drop the rankings across the newly returned menu. Toss them
+    // separately, still using the hand that picked them up before the sweep.
+    expect(rank.heldBy).toBe("right");
+    const separate = thrownOff(n, rank.id, "right", rank, Math.round(config.clock.tickHz / 2));
+    expect(separate.held, separate.said).toBeGreaterThan(0);
+    expect(separate.furthest, separate.said).toBeGreaterThan(0.3);
+    expect(separate.letGo, separate.said).toBeGreaterThan(homeAgain);
+    expect(separate.back, separate.said).toBeGreaterThan(separate.letGo);
+    expect(separate.back - separate.letGo, separate.said).toBeLessThanOrEqual(RETURN_TICKS);
+    expect(rank.heldBy).toBeNull();
+    console.log("MEASURED second return:", separate.said);
+    ownPlacesHeld(n, "after the two separate returns");
+    toTheDealtHand(n);
+    expect(n.rows.filter(r => r.id === t.id && r.what === "came_back")).toHaveLength(1);
+    expect(n.said.filter(e => e.kind === "money_spent")).toEqual([]);
     ownPlacesHeld(n, "after the left hand missed the house card");
-    gameUntouched(n, begin, world.tick, "while the house card came back");
+    gameUntouched(n, sweep, homeAgain, "while the house card came back");
     piecesAgree(n, "after the missed grip");
-    toPayoutAndTheNextDeal(n, price, startDollars);
+    toPayoutAndTheNextDeal(n, 0, startDollars);
   });
 });
 
