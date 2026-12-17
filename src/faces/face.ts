@@ -9,7 +9,7 @@ import { faceActAdds } from "./acts";
 import { bodyActAt } from "./body-act";
 import { witnessAt } from "./witness";
 import { lineAt, lineMood, type LineOut } from "./line";
-import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
+import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, liveOf, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { applyLidRule } from "./lids";
 import { lookMarkedAt, valuesAt } from "./performance";
@@ -149,6 +149,9 @@ export const faceAt = (input: FaceInput): Face => {
           const v = mut();
           const dt = f > lastBeat ? f - lastBeat : 0;
           const kSmile = f <= lastBeat ? 1 : 0.5 * (1 + Math.cos((Math.PI * dt) / 40));
+          // Sal's extra brow lift can arrive before the previous gesture has faded (D2.57).
+          // Ease just that floor on the line's own frame, leaving his recorded curves and jaw alone.
+          const kBrow = man === "Sal" ? kSmile * smooth01(f / Math.max(1, liveOf(c).lineEaseSeconds * perf.hz)) : kSmile;
           const kJaw = f <= lastBeat ? 1 : dt < 12 ? 0.5 * (1 + Math.cos((Math.PI * dt) / 12)) : 0;
           const fade = (1 - kSmile) * (1 - kSmile);
           for (const side of ["Left", "Right"] as const) {
@@ -160,7 +163,7 @@ export const faceAt = (input: FaceInput): Face => {
             v[chK] = Math.max(v[chK] ?? 0, kSmile * (nb[chK] ?? 0));
             const boK = `browOuterUp${side}`;
             const outerFloor = man === "Sal" ? 0.65 : (nb[boK] ?? 0);
-            if (outerFloor > 0) v[boK] = Math.max(v[boK] ?? 0, kSmile * outerFloor);
+            if (outerFloor > 0) v[boK] = Math.max(v[boK] ?? 0, kBrow * outerFloor);
           }
           const curShrug = v.mouthShrugLower ?? 0;
           v.mouthShrugLower = Math.min(curShrug, 0.05 + fade * Math.max(0, curShrug - 0.05));
@@ -171,7 +174,7 @@ export const faceAt = (input: FaceInput): Face => {
           }
           // B1667 (2): Sal high-arc laugh brows (browInnerUp 0.90, browOuterUp L/R 0.65, eased out with kSmile).
           const innerFloor = man === "Sal" ? 0.90 : (nb.browInnerUp ?? 0);
-          v.browInnerUp = Math.max(v.browInnerUp ?? 0, kSmile * innerFloor);
+          v.browInnerUp = Math.max(v.browInnerUp ?? 0, kBrow * innerFloor);
         }
       }
       // (1) Lower-lid lift at beats (eyeSquint)
