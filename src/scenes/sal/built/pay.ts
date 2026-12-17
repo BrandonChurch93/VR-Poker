@@ -25,6 +25,7 @@ import type { HandMove, HandSteps } from "../../table/handsteps";
 import { kindOf } from "../../table/kinds";
 import { stepsOnMove } from "../../table/onmove";
 import { RIGHT_CLEAR_CUSHION_M } from "./sip";
+import { salOwnRollHand } from "./ownroll";
 
 /** TUNING. */
 export const PAY = {
@@ -144,8 +145,12 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
   const off = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
   const end = Math.max(steps.touch, Math.min(off, (move.actionUntil ?? off + 1) - 1));
   if (tick < a || tick > end + PAY.outTicks) return null;
+  // HIS OWN ROLL, BROKEN FOR THIS CALL (./ownroll.ts; the lead's B9582 and B9595): his fingers are on the roll first,
+  // then on the stacks out of it, and on this stack that lies after those. Null for every other payment.
+  const own = salOwnRollHand(move, steps, k);
+  const first = own ? own.since : steps.touch;
   // In: from the action's first step, on the stack a step before the touch and still on it at the touch.
-  const arrive = Math.max(a + 1, steps.touch - k);
+  const arrive = Math.max(a + 1, first - k);
   // The short ante reach has only four body steps. A full ease puts 69% of
   // the travel into the middle pair (67 mm in a step from "call the ante").
   // Blend toward even travel, keeping the start, touch and release unchanged.
@@ -157,7 +162,8 @@ export const payHoldAt = (list: readonly Thing[] | undefined, tick: number, k: n
   if (!(share > 0)) return null;
   // The place on his body's last whole step of the action, from the touch on (before it: the place at the touch).
   const on = Math.min(tick, end);
-  const hold = steps.holdAt(Math.max(steps.touch, a + Math.floor((on - a) / k) * k));
+  const step = Math.max(first, a + Math.floor((on - a) / k) * k);
+  const hold = own ? own.at(step) : steps.holdAt(step);
   if (!hold.every(Number.isFinite)) return null;
   // Stacks of the one payment from more than one pile of his (MEASURED: call.2 since 7624, night.first, seed 1987,
   // two stacks 75 mm apart): his fingers are over the middle of where they lie, at the highest.
