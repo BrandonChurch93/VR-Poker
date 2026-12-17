@@ -207,6 +207,8 @@ interface Night {
   pleased: number[];
   cut17: { since: number; at: number; by: string; held: number }[];
   acts: Record<string, ActStat>;
+  /** The two different rows separated by a handoff, tied to the same act instance. */
+  handoffs: { act: string; since: number; from: string; to: string; at: number }[];
   /** A slow puff of Sal's with no row on his face, 36 ticks into F1.12. */
   f12snap: { men: Record<ManName, ManState>; since: number; until: number } | null;
   hits: number;
@@ -219,7 +221,7 @@ let night: Night;
 const runNight = (seed: number): Night => {
   const n = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true } as never);
   const world = n.engine.world as World;
-  const out: Night = { seed, ticks: 0, heard: new Set(), begun: {}, tellTicks: {}, puffsUnderTell: 0, laughs: [], cues: [], pleased: [], cut17: [], acts: {}, f12snap: null, hits: 0, snaps: [] };
+  const out: Night = { seed, ticks: 0, heard: new Set(), begun: {}, tellTicks: {}, puffsUnderTell: 0, laughs: [], cues: [], pleased: [], cut17: [], acts: {}, handoffs: [], f12snap: null, hits: 0, snaps: [] };
   const stat = (id: string): ActStat => (out.acts[id] ??= { begun: 0, firsts: [], due: 0, rows: 0, second: 0, busy: 0, busyThenRow: 0, maxStep: 0, why: "", lidStepOnBlink: 0, mouth: [], other: [], firstTick: [], afterHandoff: [], overBound: [], cutPeak: 0, cutWhy: "", handoffStep: 0 });
   const note = (ids: string[], step: number, why: string) => {
     const bound = boundOf(ids);
@@ -230,7 +232,7 @@ const runNight = (seed: number): Night => {
     }
   };
   const prev: Partial<Record<ManName, { tick: number; d: Record<string, number>; blink: number; ids: string[] }>> = {};
-  const inst = new Map<string, { row: number | null; busy: boolean; second: boolean }>();
+  const inst = new Map<string, { row: number | null; busy: string | null; second: boolean }>();
   let heard = 0;
   let lastHit: number | null = null;
   let on17: { since: number; until: number; tick: number; held: number } | null = null;
@@ -302,7 +304,7 @@ const runNight = (seed: number): Night => {
         const key = `${a.id}@${a.since}`;
         let it = inst.get(key);
         if (!it) {
-          it = { row: null, busy: s.lineId != null && (s.lineUntil <= s.lineSince || tick < s.lineUntil), second: false };
+          it = { row: null, busy: s.lineId != null && (s.lineUntil <= s.lineSince || tick < s.lineUntil) ? s.lineId : null, second: false };
           inst.set(key, it);
           st.begun++;
           st.firsts.push(a.since);
@@ -312,7 +314,11 @@ const runNight = (seed: number): Night => {
         if (row !== null && it.row === null) {
           it.row = row;
           st.rows++;
-          if (it.busy) st.busyThenRow++;
+          if (it.busy) {
+            st.busyThenRow++;
+            const to = rowsIn(world, m, row, row)[0]?.id;
+            if (to && to !== it.busy) out.handoffs.push({ act: a.id, since: a.since, from: it.busy, to, at: row });
+          }
           // What the act held on the tick before the row is first read (a row written on tick R is read from the drawn tick R + 1).
           const held = most(p && p.tick === tick - 1 ? p.d : d);
           if (held.v > st.cutPeak) (st.cutPeak = held.v), (st.cutWhy = `seed ${seed} tick ${tick - 1} ${held.name}, before ${rowsIn(world, m, row, row)[0]?.id} of tick ${row}`);
@@ -534,10 +540,10 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
       }
     }
     expect(rows).toBeGreaterThan(0);
-    // The successive rows of a night: he was saying one row at the act's first tick and the next began in the act
-    // (seed 1987, F1.12 from tick 54292: A5.05 to 54308, D2.106 from 54309).
+    // B10196: since the dealer's reach changed, the old 54292 puff is not in this night.
+    // Check both actual lines on one instance, not a start tick and an unrelated busy act.
     expect(nights[1987]!.acts["F1.12"]!.busyThenRow).toBeGreaterThan(0);
-    expect(nights[1987]!.acts["F1.12"]!.firsts).toContain(54292);
+    expect(nights[1987]!.handoffs).toContainEqual({ act: "F1.12", since: 101020, from: "A3.01", to: "B1.01", at: 101054 });
     console.log(`[unvoiced] MEASURED the spoken handoff, both nights: a row began in ${rows} acts (${busyThenRow} of them begun while he was saying another); the most an act held on the tick before a row ${cut.toFixed(4)} (a cut in one tick would drop that); the largest one-tick step of the 12 ticks after ${after.toFixed(4)}`);
   });
 

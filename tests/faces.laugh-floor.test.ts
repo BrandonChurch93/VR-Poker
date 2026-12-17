@@ -56,7 +56,7 @@ it.each([
   ["A10.13", 1, "the first beat"],
   ["B12.12", 61, "the first word"],
   ["E5.04", 63, "a late beat cut by the word"],
-] as const)("B10196: %s starts %i ticks before a slow puff; no jump at %s", (id, lead) => {
+] as const)("B10196: %s starts %i ticks before a slow puff; no jump at %s", (id, lead, _moment) => {
   const puff = readPerformance(JSON.parse(readFileSync("public/faces/F1.12.json", "utf8")))!;
   const line = readPerformance(JSON.parse(readFileSync(`public/faces/${id}.json`, "utf8")))!;
   const start = 113124;
