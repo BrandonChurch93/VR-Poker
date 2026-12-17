@@ -27,7 +27,7 @@ const THREE: Price[] = [
   { what: "boombox", stacks: 5, debit: 5437, felt: [[5560, [".11", ".9", ".7", ".5", ".3"], 0]], handed: [], reach: 5740, lies: 5968 },
 ];
 const HAIRSPRAY: Price = { what: "hairspray", stacks: 2, debit: 5973, felt: [[6496, [".18", ".16"], 0]], handed: [], reach: 6676, lies: 6904 };
-const ROLL = { rollBroken: [5973], breaks: [[5976, 6376]], off: [] };
+const ROLL = { rollBroken: [5973], breaks: [[5976, 6376]], off: [], handedWhere: [], handedIn: [] };
 
 /** What makes either night a witness: no tick in it. */
 const theWitness = (n: Witness, loose: boolean): void => {
