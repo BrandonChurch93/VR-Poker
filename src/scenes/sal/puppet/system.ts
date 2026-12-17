@@ -507,6 +507,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   const me = ch.name;
   /** His built rows gate the game while config.game.orderedRowsWhole is true (src/core/world.ts, ROWS_WHOLE_MEN). */
   const gatesByRows = ROWS_WHOLE_MEN.includes(me);
+  const puppetTicks = (ticks: number, k: number): number => Math.max(k, Math.floor(ticks / k) * k);
   /**
    * The tick the action he is doing ends for the GAME's orders. With `clipSteps` an action of the game is drawn
    * to the end of its performance, and `busyUntil` keeps the engine's end (a look at his cards that waits moves
@@ -516,7 +517,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // THE TOP UP WHOLE (the lead's B8233, Dec 15, 2026: "Fix the actual top-up timing; do not register a cut"):
     // the next order of the game waits in his queue until the money is on the table. MEASURED before on
     // night.first seed 1987: Vince's top up of tick 68,892 was ended by his ante 24 ticks into its 104.
-    s.action === "top up" || standsOver(s) || carriesBack(s.action, s.args) ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+    s.action === "top up" || standsOver(s) || carriesBack(s.action, s.args) || s.foldOrderedAt !== undefined ? s.actionUntil : options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
 
   /** The most ticks past his top up's end a queued order waits for the table to send its stacks. */
   const PUSH_WAIT_MOST_TICKS = 32;
@@ -593,7 +594,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   /** The rest a turn of his rides on (`ridesForTest` above), and, within one step of his, the turn his slice named when the step began. */
   // The rest itself is kept by his slice in rides.ts, where api.ts reads it too.
   let riding: RideSet | null = null;
-  const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+  const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number, foldOrderedAt?: number): void => {
     // The row he asked of the talk on this very step, for the laugh that begins with it (the record below).
     const askedNow = rawName === "laugh" ? askedRow : null;
     if (rawName === "laugh") {
@@ -748,7 +749,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // An action ends on a puppet step.
     // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
     // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
-    const engineTicks = Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
+    const engineTicks = puppetTicks(ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx), k);
     const variantSeconds = def.seconds(args, { unit: ch.unit, variant: v });
     const baseSeconds = def.seconds(args);
     const squeezed = ticks !== undefined && ticks < ticksOf(baseSeconds, ctx);
@@ -770,7 +771,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         s.actionUntil = T + Math.max(holdTicks, builtTicks);
       }
     }
-    s.busyUntil = def.kind === "game" ? T + busyTicks : null;
+    if (foldOrderedAt !== undefined) {
+      s.foldOrderedAt = foldOrderedAt;
+      s.busyUntil = Math.max(s.busyUntil ?? 0, foldOrderedAt + busyTicks);
+    } else {
+      if (s.foldOrderedAt !== undefined) delete s.foldOrderedAt;
+      s.busyUntil = def.kind === "game" ? T + busyTicks : null;
+    }
     if (options.clipSteps && name !== "idle") {
       // B520 (2): the action lasts as long as the performance drawn for it. `busyUntil` (above) is not moved.
       const steps = options.clipSteps(s, k);
@@ -1146,7 +1153,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const squeeze = totalSeconds > 0 ? runMostSeconds(seconds) / totalSeconds : 1;
       // THE RETURNS UNSQUEEZED (`carriesBack`): one after the other, each its own seconds.
       const carry = (r: (typeof musts)[number]): boolean => me === "Sal" && carriesBack(r.action as string, r.args ?? []);
-      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * (carry(r) ? 1 : squeeze), ctx) + (carry(r) ? backMoreTicks(r.args ?? [], k) : 0) }));
+      const run: ManState["queue"] = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * (carry(r) ? 1 : squeeze), ctx) + (carry(r) ? backMoreTicks(r.args ?? [], k) : 0) }));
       // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
@@ -1163,11 +1170,24 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // step without dropping it"; "never delay the game itself"): and behind a break of his that the game does not
       // wait for to its end (a fresh reach, `busyUntil` null): the order waits in his queue, the break is not cut.
       const inBreak = me === "Sal" && s.action === ROLL_BREAK_ACTION && T < s.actionUntil;
-      if (inRow || inTopUp || inTake || inBack || inBreak) {
+      // A FOLD DURING CHANGE (B9470). Only an in-play break can outlast
+      // its own game wait. Charge the fold now, not again when the hand
+      // is free. Fresh reaches have no wait and owed ones hold it to the end.
+      if (!keeps && inBreak && inTake && s.busyUntil !== null && s.busyUntil < s.actionUntil) {
+        for (const order of run) {
+          if (order.action !== "take a fold") continue;
+          order.foldOrderedAt = T;
+          s.busyUntil = Math.max(s.busyUntil, T + puppetTicks(order.ticks, k));
+        }
+      }
+      const pickingUp = s.foldOrderedAt !== undefined;
+      if (inRow || inTopUp || inTake || inBack || inBreak || (pickingUp && T < s.actionUntil)) {
         // An answer that waited behind his take (below) gives way to the game's order: the order is what he does next.
         s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
-        const all = keeps ? [...s.queue, ...run] : run;
+        // A new order on the exact step the hands free up must not
+        // displace either the fold or the order waiting behind it.
+        const all = keeps || pickingUp || s.queue.some(q => q.foldOrderedAt !== undefined) ? [...s.queue, ...run] : run;
         const lead = carry(all[0]) ? backLeadTicks(s, T, k, ch.homing) : 0;
         if (lead > 0) {
           // THE CARRY AFTER A CUT SIP (`backLeadTicks`): he rests while his hands walk home, the run waits.
@@ -1177,7 +1197,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           s.busyUntil = T + lead + k;
         } else {
           s.queue = all.slice(1);
-          start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
+          start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks, all[0].foldOrderedAt);
         }
       }
       if (cards) s.cards = cards;
@@ -1191,7 +1211,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         s.busyUntil = T + lead + k;
       } else {
         s.queue = s.queue.slice(1);
-        start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+        start(s, next.action, next.args, T, world, ctx, k, next.ticks, next.foldOrderedAt);
         standForRoll(s, me, T, world, ctx, k);
       }
       if (cards) s.cards = cards;
