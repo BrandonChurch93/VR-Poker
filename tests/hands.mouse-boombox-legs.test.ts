@@ -28,7 +28,8 @@ import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import type { Quat, Thing, Vec3, World, Inputs } from "../src/core/world";
-import { LIFT_SOLIDS, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import type { TablePort } from "../src/hands/port";
+import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { KINDS } from "../src/scenes/table/kinds";
 import { FLOOR } from "../src/scenes/table/landing";
@@ -161,10 +162,10 @@ const boomboxPoints = (rough: boolean): Float64Array => {
 
 type Held = { tick: number; p: Vec3; q: Quat };
 /** Three boomboxes bought and at rest; the `nth` (from 0) taken by the hand on its side (or the one across) with one press, then he sits back. Every tick it is in the hand. */
-const lift = (nth: number, which: "own" | "across") => {
+const lift = (nth: number, which: "own" | "across", port: TablePort = tablePort) => {
   const v1 = gameViews["room.v1"];
   const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
-  const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead });
+  const mouse = mouseHands(config, port, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead });
   const n = startNight({ preset: "night.later", seed: config.seed });
   const world = n.engine.world;
   let ticks = 0;
@@ -315,6 +316,10 @@ describe("a boombox lifted from the floor passes no leg or rail of the side tabl
     }
   });
   it("the solids the lift keeps out of are the table's own numbers, and every drawn piece of the side table, the crate and the player's chair is inside one", () => {
+    const LIFT_SOLIDS = tablePort.furniture!(startNight({ preset: "night.later", seed: config.seed }).engine.world);
+    expect(LIFT_SOLIDS.length).toBe(6);
+    expect(tablePort.furniture!(startNight({ preset: "night.later", seed: config.seed }).engine.world), "one list, made once").toBe(LIFT_SOLIDS);
+    expect(Object.isFrozen(LIFT_SOLIDS) && LIFT_SOLIDS.every((one) => Object.isFrozen(one)), "never written").toBe(true);
     const flat = (name: string) => {
       const s = LIFT_SOLIDS.find((one) => one.name === name)!;
       return { x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1 };
@@ -325,6 +330,8 @@ describe("a boombox lifted from the floor passes no leg or rail of the side tabl
     expect(flat("crate")).toEqual({ x0: CRATE.x0, x1: CRATE.x1, z0: CRATE.z0, z1: CRATE.z1 });
     expect(top("crate")).toBe(CRATE.top);
     expect(flat("chair, seat")).toEqual({ ...FLOOR.chairBuilt });
+    expect(top("chair, seat")).toBeCloseTo(0.46, 9);
+    expect(top("crate, near lip")).toBeCloseTo(0.462, 9);
     // the back is its own thin solid: nothing stands over the seat higher than the seat's board
     expect(flat("chair, back").z0).toBeGreaterThan(FLOOR.chairBuilt.z1 - 0.05);
     expect(top("chair, seat")).toBeLessThan(0.47);
@@ -358,4 +365,20 @@ describe("a boombox lifted from the floor passes no leg or rail of the side tabl
       }
     }, 300_000);
   }
+  // THE CONTROL (B9918): the keep-out is the table's furniture and nothing written in the mouse's source. On a
+  // port that names no furniture the same lift goes as it went before the mend, the speaker through the leg.
+  it("a table that names no furniture keeps the boombox out of nothing: boombox 3 goes through the near leg as it did (9.66 mm, 5 ticks)", () => {
+    const bare: TablePort = { ...tablePort, furniture: undefined };
+    const r = lift(2, "own", bare);
+    expect(r.took).toBe("right");
+    expect(r.held.length).toBe(416);
+    const rows = measure(r.held, points.rough, pieces.rough).filter((row) => row.ticks.length > 0);
+    for (const row of rows) console.log(`  MEASURED B9918 no furniture on the port: INSIDE ${named(row.piece)}: ${row.ticks.length} ticks (${row.ticks[0]} to ${row.ticks[row.ticks.length - 1]}), deepest ${row.deepest.toFixed(5)} m`);
+    console.log(`  MEASURED B9918 no furniture on the port: at the end (${r.end.p.map(f4).join(", ")}) turned (${r.end.q.map(f4).join(", ")})`);
+    expect(rows.length).toBe(1);
+    expect(rows[0]!.piece.part).toBe("table.side-table");
+    expect(rows[0]!.piece.min[2]).toBeCloseTo(0.6, 3);
+    expect(rows[0]!.ticks.length).toBe(5);
+    expect(rows[0]!.deepest).toBeCloseTo(0.00966, 4);
+  }, 300_000);
 });

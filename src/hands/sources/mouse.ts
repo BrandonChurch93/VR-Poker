@@ -15,7 +15,7 @@ import { READ_CARD_HOLDS, carriedAt, chainGripFor, facesOut, gripFor, isAimed, i
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
-import type { TablePort, ThingShape } from "../port";
+import type { TablePort, ThingShape, Upright } from "../port";
 import { exposedPrint } from "../print-pile";
 import { BODY, BOUND, STROKE_BACK } from "../reach";
 import { HAND, handPoints, jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
@@ -541,18 +541,6 @@ export const MEET = { pointM: 0.08, cutM: 0.025, flameM: 0.06, clearM: 0.01, end
 export const CIGAR_OUT = { overM: 0.05, fromM: 0.05, waitS: 0.2, restS: 0.6 };
 export const NUT = { inM: 0.045, overM: 0.07, inRimM: 0.005, downRad: (65 * Math.PI) / 180, waitS: 0.15 };
 
-/**
- * WHAT A BOOMBOX IN THE HAND MAY NOT PASS THROUGH (B9891; pastFurniture, below): upright solids from the floor to
- * `top`, in the room's metres. Scratch copies of the table's own numbers; see pastFurniture.
- */
-export const LIFT_SOLIDS: readonly { name: string; x0: number; x1: number; z0: number; z1: number; top: number }[] = [
-  { name: "side table", x0: 0.469, x1: 0.925, z0: 0.58, z1: 1.033, top: 0.74 },
-  { name: "crate", x0: -0.966, x1: -0.432, z0: 0.617, z1: 1.014, top: 0.45 },
-  { name: "crate, far lip", x0: -0.966, x1: -0.936, z0: 0.617, z1: 1.014, top: 0.462 },
-  { name: "crate, near lip", x0: -0.462, x1: -0.432, z0: 0.617, z1: 1.014, top: 0.462 },
-  { name: "chair, seat", x0: -0.22, x1: 0.22, z0: 0.68, z1: 1.11, top: 0.46 },
-  { name: "chair, back", x0: -0.22, x1: 0.22, z0: 1.067, z1: 1.11, top: 0.896 },
-];
 export const HOVER: { onArm: boolean } = {
   onArm: (() => {
     try {
@@ -920,8 +908,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * The box turned (up to 43 degrees) and went across while it was still below their tops; the slots it lies in
    * are 254 and 217 mm wide and the box is 164 by 450.
    *
-   * The box's own turned box, seen from above, may not stand over one of LIFT_SOLIDS while its underside is below
-   * that solid's top. A step that would put it there is made, in this order, without the turn; along one side
+   * The box's own turned box, seen from above, may not stand over a piece of the table's furniture (port.furniture:
+   * the real table's side table, crate and chair) while its underside is below that piece's top. A step that would put it there is made, in this order, without the turn; along one side
    * only; straight up; not at all. No step is longer than the one asked, the wrist goes no farther from its
    * shoulder than the step asked would have put it (or the arm), and a box that is inside already (taken from
    * against a thing) is put no deeper. The place and turn the hand is going to are not changed: once the box is
@@ -933,11 +921,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * step. Until the hand's turn has caught up (LIFT_TURN.caughtRad), a tick's turn is the largest of LIFT_TURN.parts
    * of the usual one that lets the box's middle go no farther than LIFT_TURN.boxStep of the wrist's top step.
    *
-   * THE NUMBERS ARE THE TABLE'S OWN, COPIED (scratch, B9900: these belong on the port, read-only): SIDE_TABLE and
-   * CRATE (src/scenes/table/layout.ts), FLOOR.chairBuilt (src/scenes/table/landing.ts). The seat's top is the
-   * built board's (0.460, 10 mm over seat.seatHeightM), the crate's two lips stand 12 mm over its top, and the
-   * chair's back is its own thin solid, not a slab over the whole seat. tests/hands.mouse-boombox-legs.test.ts
-   * holds the copies equal to the table's numbers and every drawn piece inside them.
+   * THE FURNITURE IS THE PORT'S (B9918): nothing of it is written here, and a table that names none (a test's, the
+   * fake) keeps a boombox out of nothing: the hand goes exactly as it went. tests/hands.mouse-boombox-legs.test.ts
+   * holds the real table's solids to the table's numbers and to every drawn piece, and lifts once with none.
    */
   const LIFT_CLEAR_M = 0.002;
   const LIFT_TURN = { parts: [1, 0.5, 0.25, 0.125, 0], boxStep: 1.2, caughtRad: 0.02 } as const;
@@ -959,10 +945,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return { under, flat, axes };
   };
-  /** How deep the box stands in each of LIFT_SOLIDS, seen from above (0: beside it by LIFT_CLEAR_M, or over its top). */
-  const inSolids = (centre: Vec3, q: Quat, half: Vec3): number[] => {
+  /** How deep the box stands in each piece of furniture, seen from above (0: beside it by LIFT_CLEAR_M, or over its top). */
+  const inSolids = (solids: readonly Upright[], centre: Vec3, q: Quat, half: Vec3): number[] => {
     const box = boxOver(centre, q, half);
-    return LIFT_SOLIDS.map((s) => {
+    return solids.map((s) => {
       if (box.under >= s.top - 1e-6) return 0;
       let least = Infinity;
       for (const [ax, az] of box.axes) {
@@ -995,9 +981,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       h.turnOwed = false;
       return null;
     }
+    const solids = port.furniture?.(world);
+    if (!solids || solids.length === 0) {
+      h.turnOwed = false;
+      return null;
+    }
     const half: Vec3 = box.boxHalf ?? [box.radius, box.halfHeight, box.radius];
     const middle = (p: Vec3, turn: Quat): Vec3 => add(p, rot(turn, inHand.p));
-    const at = (p: Vec3, turn: Quat): number[] => inSolids(middle(p, turn), qMul(turn, inHand.q), half);
+    const at = (p: Vec3, turn: Quat): number[] => inSolids(solids, middle(p, turn), qMul(turn, inHand.q), half);
     const was = middle(h.p, h.q);
     const now = at(h.p, h.q);
     const free = (p: Vec3, turn: Quat): boolean => at(p, turn).every((d, i) => d <= now[i]! + 1e-9);
@@ -1012,7 +1003,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const under = boxOver(was, qMul(h.q, inHand.q), half).under;
       const blocked = at(next, h.q);
       let need = 0;
-      LIFT_SOLIDS.forEach((s, i) => {
+      solids.forEach((s, i) => {
         if (blocked[i]! > now[i]! + 1e-9) need = Math.max(need, s.top + 1e-5 - under);
       });
       if (need > 0) places.push([h.p[0], h.p[1] + Math.min(top, dist(h.p, next), need), h.p[2]]);

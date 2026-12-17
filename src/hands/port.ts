@@ -41,6 +41,19 @@ export interface ThingShape {
  * turn q and its half sizes along its own axes, metres; `r` is then the least of the three (src/hands/egg.ts).
  */
 export type Solid = { kind: "ball"; name: string; c: Vec3; r: number; q?: Quat; half?: Vec3 } | { kind: "room"; name: string; min: Vec3; max: Vec3 };
+/**
+ * A PIECE OF FURNITURE BY THE PLAYER'S CHAIR, as an upright solid (the lead's B9891, B9918): from the floor to
+ * `top` over a rectangle of the floor, the room's metres. What a boombox carried in a hand may not be put through
+ * (src/hands/sources/mouse.ts, pastFurniture). No hand is kept out of it: it is not one of `solids`.
+ */
+export interface Upright {
+  name: string;
+  x0: number;
+  x1: number;
+  z0: number;
+  z1: number;
+  top: number;
+}
 
 export interface TableLayout {
   /** The top of the felt, the table's radius, and the radius of the line on the felt around the centre. */
@@ -112,6 +125,11 @@ export interface TablePort {
   /** True while one of the player's money things or cards is in a hand or still moving. */
   playerThingsBusy(world: Readonly<World>, what: "money" | "cards" | "keys"): boolean;
   solids(world: Readonly<World>): Solid[];
+  /**
+   * The furniture by the player's chair (Upright, above). Read only and the same on every tick: one list, made
+   * once, handed out as it is. A port that does not say: none, and nothing is kept out of anything.
+   */
+  furniture?(world: Readonly<World>): readonly Upright[];
   /**
    * THE OPENING A HAND CLOSES IN (the lead's B2858, 4): the id of the bowl of peanuts that stands free with this
    * wrist's grip point, as the TABLE reads it (its own stand-in point before the wrist), inside its opening; null
