@@ -3211,7 +3211,27 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const back = backToFloor(world, side, h, laidOnFelt);
     const laid = back ?? laidOnFelt;
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
-    const down = HOVER.onArm && BOUND.on ? { ...laid, p: onArm(side, laid.p, BOUND_FULL_M) } : laid;
+    const downOnFelt = HOVER.onArm && BOUND.on ? { ...laid, p: onArm(side, laid.p, BOUND_FULL_M) } : laid;
+    // HIS CASH LAID WHERE MONEY LIES IS LAID ON IT, NOT LOWERED INTO IT (the lead's B10217: "read the destination
+    // pile/support, avoid overshoot and clipping"). The table's free place for a stack may be on his own money
+    // (src/scenes/table/queries.ts: "a stack is laid on his own money and into the pot as before"), and the laid pose
+    // above is the felt's. MEASURED before this, tests/table.award-early-pickup.test.ts, T, seed 7, a hand at rest:
+    // the free place was 16.5 to 20.6 mm off the axes of 12 of his stacks (743.0 to 809.0 mm); the held stack was
+    // lowered to 751.2 mm, inside five of them over 20 ticks, and on the let-go the table stood it on top at 815.0
+    // mm, 63.8 mm up in one tick. So the table is asked where the stack let go there comes to rest (restOf, its own
+    // play), once, on the up; where that is over the felt's own height and under the place itself, the hand lays
+    // it that much higher: let go just over what it will lie on.
+    let onMoney = 0;
+    if (port.restOf && back === null && cash && (cash.kind === "stack" || cash.kind === "roll")) {
+      const now = world.hands[side].wrist;
+      const inHand = rot(qConj(now.q), sub(cash.p, now.p));
+      const lies = (isFlatCore(cash) ? gripFor(side, cash).takeAt : undefined) ?? inHand;
+      const mid = add(downOnFelt.p, rot(downOnFelt.q, lies));
+      const rest = port.restOf(world, cash.id, mid, [0, 0, 0]);
+      const low = feltY + cash.halfHeight;
+      if (rest && Math.hypot(rest[0] - mid[0], rest[2] - mid[2]) < cash.radius && rest[1] - low > ON_ANOTHER_M) onMoney = rest[1] - low;
+    }
+    const down = onMoney > 0 ? { ...downOnFelt, p: add(downOnFelt.p, [0, onMoney, 0]) } : downOnFelt;
     h.mode = "reach";
     // how far the hand rises where it has laid the thing down: PUT_UP_M, or until it is over what stands there
     const upAt = add(down.p, [0, PUT_UP_M, 0]);
@@ -3230,9 +3250,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // his glass's axis, the answer 51.00 mm off: on the straight way down to it the keys were under the glass's top
     // with their circle over the glass's on 3 ticks, 12.26 mm at the deepest.
     const across: HandPose | null = back !== null && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: onArm(side, [down.p[0], h.p[1], down.p[2]]) } : freed && laid === freed && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: [down.p[0], h.p[1], down.p[2]] } : null;
+    // (onto money with no way across given above: up where the hand is to the height it lays at, if it is under
+    // that, then across at that height, then down; so the held thing does not come at the pile from its side)
+    const upFirst: HandPose | null = !across && onMoney > 0 && h.p[1] < down.p[1] - 1e-4 ? { ...down, p: [h.p[0], down.p[1], h.p[2]] } : null;
+    const overMoney: HandPose | null = !across && onMoney > 0 ? { ...down, p: [down.p[0], Math.max(h.p[1], down.p[1]), down.p[2]] } : null;
+    const from = across ? across.p : overMoney ? overMoney.p : h.p;
     play(h, [
       ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(h.p, across.p)) }] : []),
-      { to: down, ticks: Math.max(ticks(0.15), reachTicks(across ? across.p : h.p, down.p)) },
+      ...(upFirst ? [{ to: upFirst, ticks: Math.max(1, reachTicks(h.p, upFirst.p)) }] : []),
+      ...(overMoney ? [{ to: overMoney, ticks: Math.max(1, reachTicks(upFirst ? upFirst.p : h.p, overMoney.p)) }] : []),
+      { to: down, ticks: Math.max(ticks(0.15), reachTicks(from, down.p)) },
       { ticks: ticks(0.05) },
       { to: { ...down, pinch: 0, curl: CURLS.open }, ticks: ticks(0.1), holds: null },
       // UP FIRST, THEN BACK (the lead's B1382, 6: a bet moves no other thing over 5 mm). MEASURED before this, real
