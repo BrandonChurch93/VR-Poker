@@ -1023,7 +1023,8 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
  * its own way across; null where it lies at the end of that way, and for every other thing.
  */
 export const changeLandsAt = (world: Readonly<World>, t: Thing): number | null => {
-  if (t.kind !== "stack" || t.data.mvKind !== "change_out" || t.data.spot === "pile" || t.data.mvAlone === true || typeof t.data.mvCut === "number") return null;
+  // (B10978: and a stack of a push out of his own break, by the same reading: `ownPushStack`.)
+  if (t.kind !== "stack" || !(t.data.mvKind === "change_out" || ownPushStack(t, t.data.mvKind)) || t.data.spot === "pile" || t.data.mvAlone === true || typeof t.data.mvCut === "number") return null;
   const on = stepsOnMove(world.things.list, t);
   if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER)) return null;
   const tickHz = config.clock.tickHz;
@@ -1249,7 +1250,7 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   // 32355 among stack.Vince.1, .15, .16, .17 (on 32349 .16 at 757.8 mm and .17 at 762.9 mm, 5.1 mm apart, 6.0 mm
   // thick); in a made world with a made-up giver (tests/table.ownbreak) 9. The same rule as the change's, for the
   // lower ones of its own push (`ownPushMatesUnder`), and the fall of `CHANGE_FALL` for all of them (none goes to a pile).
-  const ownPush = t.kind === "stack" && typeof t.data.mvOwn === "number" && move.kind !== "change_out" && move.kind !== "roll_in";
+  const ownPush = ownPushStack(t, move.kind);
   // (`late` is of a change stack only: a stack of an own push is read here while it "goes", as before.)
   // A refund leaves his hand in the same layered grip as change. Keep upper stacks over the
   // lower ones until their outlines separate, but never mix a refund with a roll's change.
@@ -1355,7 +1356,24 @@ export const CHANGE_DOWN_LATE_SECONDS = 1;
 const CHANGE_DOWN_M = 1e-6;
 /** A stack of a change that left the pillar for the pot, on a tick from the end of its way across to `CHANGE_DOWN_LATE_SECONDS` after. */
 const comesDownLate = (t: Readonly<Thing>, move: Readonly<HandMove>, tick: number, lands: number): boolean =>
-  t.kind === "stack" && move.kind === "change_out" && t.data.spot !== "pile" && tick - lands <= Math.ceil(CHANGE_DOWN_LATE_SECONDS * config.clock.tickHz);
+  t.kind === "stack" && t.data.spot !== "pile" && tick - lands <= Math.ceil(CHANGE_DOWN_LATE_SECONDS * config.clock.tickHz) &&
+  // (An own push's stack: only while the tick it lies is read ahead, and then only one that lies later, until that tick.)
+  (move.kind === "change_out" || (ownPushStack(t, move.kind) && (planning > 0 || (typeof t.data.mvLandsAt === "number" && tick < t.data.mvLandsAt))));
+/**
+ * A stack of a push out of a man's own break: not the roll, not its change.
+ * ITS LANDING IS PAIRED WITH ITS LOWER MATES' AS THE CHANGE'S IS (the lead's B10973 and B10978, Dec 17, 2026: "own the
+ * narrow paired own-push landing correction ... no special ID/tick"). The push's stacks leave one column on one
+ * tick, each its own way: an upper one whose way ended first lay on that tick, whatever lower mate still went on
+ * across its place. MEASURED before (the men's builder's rows, seed 22, Vince's call of four, both tiers):
+ * stack.Vince.16 (nth 1) at 795.0 mm over stack.Vince.15 (nth 0) going at 789.0 mm, and lying at 773.0 mm a tick
+ * later, 15 still going at 789.0 mm: down through it. In a made world (tests/men.ownpush-landing, made-up hand, 16
+ * let go places): 3 places with a stack lying at 749.0 mm on a tick its lower mate, whose place is under it, still
+ * went at 759.0 mm. NOW it comes down late by the change's rule (`comesDownLate`, `CHANGE_FALL`), and the tick it
+ * lies is read from the drawing on the stamp's tick and kept (`changeLandsAt`, `mvLandsAt`; rollways.ts), so a
+ * lower mate that still goes on holds it up there too. Where nothing is under it when its way ends, it is as it was.
+ */
+const ownPushStack = (t: Readonly<Thing>, kind: unknown): boolean =>
+  t.kind === "stack" && typeof t.data.mvOwn === "number" && kind !== "change_out" && kind !== "roll_in";
 /** The longest whole step of a stack of a change that comes down from over its mates: under `OVER.stepM`. */
 export const CHANGE_FALL = { stepM: 0.05 } as const;
 /** A thing as it is drawn on a tick, read once in one reading (`seen`). */

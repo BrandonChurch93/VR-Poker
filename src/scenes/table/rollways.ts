@@ -385,6 +385,28 @@ export const endChangeWaysWithHand = (list: readonly Thing[], tick: number, worl
   // it stood the tick before, and sooner than the world's own begin where his hand is sooner (never before the
   // next tick). The stacks are read again within the tick until none changes (`PLAN_PASSES` at the most). No
   // amount, owner or spot is touched: only the tick the world lays what the game has already counted.
+  // A STACK OF A PUSH OUT OF HIS OWN BREAK THAT A LOWER MATE STILL GOES ON UNDER WHEN ITS WAY ENDS (the lead's B10978,
+  // Dec 17, 2026; onmove.ts, `ownPushStack`): the tick it is drawn lying, read once on the stamp's tick and kept,
+  // as for a pot's stack of a change below. Its world's way, its let go and its way across are not touched.
+  // READ AGAIN FROM HIS HAND'S LET GO UNTIL ITS OWN WAY ENDS: the world lays an own push's stacks on its own ways, before
+  // his hand lets them go, and a stack laid ON a mate has its landing place higher than it stood on the stamp's
+  // tick. MEASURED (tests/men.ownpush-landing, let go at (-260, -40) mm): read on the stamp's tick alone,
+  // stack.Vince.18 had its place at 743.0 mm and its way's end 14 ticks after the let go; laid on stack.Vince.17
+  // it has 749.0 mm and 13, and lay a tick before 17 was under it.
+  if (world) for (const t of list) {
+    const d = t?.data;
+    if (!d || t.kind !== "stack" || typeof d.mvOwn !== "number" || d.mvKind === "change_out" || d.mvKind === "roll_in") continue;
+    if (typeof d.mvSince !== "number" || d.mvAlone === true || d.spot === "pile" || tick > Number(d.mvUntil)) continue;
+    if (d.mvKnown !== tick) {
+      const on = stepsOnMove(list, t);
+      if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER) || tick < on.steps.letGo) continue;
+      const { landsAt: _kept, ...own } = on.move;
+      if (tick >= landingTickOf(own, on.steps, config.clock.tickHz)) continue;
+    }
+    const later = changeLandsAt(world, t);
+    if (later === null) delete d.mvLandsAt;
+    else d.mvLandsAt = later;
+  }
   for (let pass = 0; pass < PLAN_PASSES; pass++) {
     let changed = false;
     for (const t of list) {

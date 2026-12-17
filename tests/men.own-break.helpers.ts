@@ -50,6 +50,10 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
   // way from his home to his roll), the clip's steps as the raise's; the paid one let go on the clip's step 15.
   // His call of one stack the same (night.first seed 5, since 48176), on vince.action.call.2 (variant 1).
   const vcall = man === "Vince" && paid[0]!.kind === "call";
+  // His call of four stacks out of his roll, none of his lying (the lead's B10922 and B10936; night.first seed 22):
+  // the call of one's exchange on the same clip and steps, the four lowest of the five the pot's in one column,
+  // the fifth his change, let go on the step the four of change are.
+  const vfour = vcall && paid[0]!.of === 4;
   const ante = vcall || man === "Vince" && paid[0]!.kind === "ante";
   const none = ante || call || man === "Donnie" && paid[0]!.kind === "bet" && paid[0]!.of === 1;
   // Donnie's raise of three stacks, one of his lying (night.first seed 9, since 24764, the break on 24762): on
@@ -57,7 +61,7 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
   // the five on step 2, his lying stack touched on step 5, the two lowest of the five over it, the three let go
   // on step 12; the three of change on the last tick of step 7, to his piles second pile first.
   const three = man === "Donnie" && paid[0]!.kind === "raise";
-  const bet = man === "Donnie", count = none ? 1 : three ? 3 : bet ? 2 : 4;
+  const bet = man === "Donnie", count = vfour ? 4 : none ? 1 : three ? 3 : bet ? 2 : 4;
   const move = vcall ? "call" : ante ? "ante" : call ? "call" : bet && !three ? "bet" : "raise", action = vcall ? "call" : ante ? "ante" : call ? "call" : bet && !three ? "push a bet" : "raise";
   const clip = vcall ? "vince.action.call.2" : ante ? "vince.action.push-a-bet.2" : call ? "donnie.action.call.3" : three ? "donnie.action.raise.1" : bet ? "donnie.action.push-a-bet.3" : "vince.action.raise.3";
   const variant = three ? 0 : ante ? 1 : 2, at = since + (ante ? 2 : 0) * k;
@@ -70,7 +74,7 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
   // go on step 8 as the four are.
   const both = bet && !none && !three && paid[0]!.kind === "bet" && paid[0]!.of === 2 && lying === 0;
   if (none ? lying !== 0 : !both && lying === 0 || bet && lying === 3 || three && lying !== 1) return false;
-  const meet = three ? 5 : bet ? 6 : 9, open = meet - 3, backAt = meet + (count - lying === 1 || both || three ? 2 : 1);
+  const meet = three ? 5 : bet ? 6 : 9, open = meet - 3, backAt = meet + (count - lying === 1 || both || three || vfour ? 2 : 1);
   const payAt = call ? 12 : ante ? 15 : meet + 7, last = three ? k - 1 : 0;
   const total = lying + 5;
   if (paid.length !== count || frames.length !== (backAt - open + 1) * k + 1 + last ||
