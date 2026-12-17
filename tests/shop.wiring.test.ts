@@ -16,6 +16,8 @@ import {
   type ItemUseAction,
   type ShopItemId,
 } from "../src/shop";
+import { SERVE_HAND_COMES_TICKS, SERVE_STEP_HOLD_MOST_TICKS } from "../src/shop/buying";
+import { computeServeGate } from "../src/shop/system";
 
 vi.setConfig({ testTimeout: 120_000 });
 
@@ -66,6 +68,43 @@ const pressOnceSource = (pressTick: number, presses: string[]): InputSource => (
     presses: tick === pressTick ? presses : [],
   }),
 });
+
+// THE PRICE BEFORE THE REACH, READ BY ITS STAGES (the lead's B9264, B9325 and B9722, Dec 16, 2026). An order is
+// asked for its price, Sal's hand takes the stacks that lie, and only then does he reach under and slide. The rows
+// below gave one window from the press to the thing (pay at the serve); they now read each stage against its own
+// number, none moved: the price spent once and before the reach, every tick from the spend to the reach kept by a
+// cause the gate names (src/shop/system.ts computeServeGate; the tick of the spend and the tick before the reach
+// are the two the gate has no word for: the table writes the price's row on the tick after the spend, and the
+// reach begins on the tick after the last cause), no price row of his left on the tick the reach begins, and the
+// reach and the slide their own length plus the ticks the shop itself counted as held for a dated step of the
+// game's (`stepHeldTicks`, SERVE_STEP_HOLD_MOST_TICKS at the most; src/shop/buying.ts).
+const SERVED_BY_TICKS = 5_400;
+const priceStagesOf = (engine: ReturnType<typeof createEngine>, shop: { buying: { queue: readonly object[] } }, item: ShopItemId) => {
+  const seen = { spent: [] as number[], reach: -1, slide: -1, bought: -1, unkept: [] as number[], causes: {} as Record<string, number>, owedAtReach: [] as string[], handAway: 0, stepHeld: 0 };
+  const tick = (): void => {
+    const w = engine.world;
+    const now = w.tick;
+    for (const h of w.game.happenings) if (h.kind === "money_spent" && h.what === item) seen.spent.push(now);
+    const o = (shop.buying.queue as readonly { itemId: string; phase: string; paid?: boolean; uid: string; stepHeldTicks?: number }[]).find((q) => q.itemId === item);
+    const gate = computeServeGate(w);
+    if (o?.phase === "reaching_under") {
+      if (seen.reach < 0) {
+        seen.reach = now;
+        seen.owedAtReach = (w.things.owed ?? []).filter((r) => r.hand === "Sal" && r.kind === "purchase" && r.stacks > 0).map((r) => `${r.what}: ${r.stacks}`);
+      }
+      if (gate.salServes !== undefined && gate.salServes !== o.uid) seen.handAway += 1;
+      seen.stepHeld = o.stepHeldTicks ?? 0;
+    }
+    if (seen.slide < 0 && o?.phase === "sliding") seen.slide = now;
+    if (seen.bought < 0 && w.shop.bought.some((b) => b.item === item)) seen.bought = now;
+    if (o?.phase === "taking_payment" && o.paid === true) {
+      const cause = gate.handTakes?.priceOwed ? "a stack of the price not yet his" : gate.handTakes?.busy ? "his hand in a take or a break" : gate.salTakesMoney ? "money owed him lies free" : gate.tableWaitsOnSal ? "the table waits on him" : gate.salDealing ? "he deals" : gate.level1TalkActive ? "a level 1 line" : null;
+      if (cause) seen.causes[cause] = (seen.causes[cause] ?? 0) + 1;
+      else seen.unkept.push(now);
+    }
+  };
+  return { seen, tick };
+};
 
 describe("Phase 6 live System + Talk wiring", () => {
   it("places shopSystem in SYSTEM_ORDER before talk and buys & uses all 18 items live", () => {
@@ -334,11 +373,28 @@ describe("Phase 6 live System + Talk wiring", () => {
     const clipBuyTick = engine.world.tick;
     engine.setSource(pressOnceSource(clipBuyTick, ["shop.buy:clippers"]));
     const linesAfterClipBuy: SpokenLine[] = [];
+    // The row stepped 400 ticks from the press and read the event inside them (pay at the serve). With the price
+    // before the reach the event is raised when the thing is his, after the price is taken: MEASURED on 77d37fbc8,
+    // pressed 4485, spent 4487, the reach 5059, the slide 5320, bought and buy.clippers raised 5399 (914 ticks).
+    // The row's 400 ticks are now listened AFTER the event, so the line it forbids is heard for where it would come.
+    const clip = priceStagesOf(engine, shop, "clippers");
+    const clipServed = stepUntil(engine, () => clip.seen.bought >= 0, SERVED_BY_TICKS, () => {
+      linesAfterClipBuy.push(...engine.world.talk.started);
+      clip.tick();
+    });
+    const clipEventSeen = set.shop.dispatchedEvents().some((e) => e.event === "buy.clippers");
     for (let i = 0; i < 400; i++) {
       engine.step(1);
       linesAfterClipBuy.push(...engine.world.talk.started);
     }
     engine.setSource(stillSource(config));
+    console.log(`MEASURED the clippers pressed on tick ${clipBuyTick}: spent on ${clip.seen.spent.join(",")}, the reach ${clip.seen.reach}, the slide ${clip.seen.slide}, bought ${clip.seen.bought} (+${clip.seen.bought - clipBuyTick}); from the spend to the reach kept by ${JSON.stringify(clip.seen.causes)}, ticks with no cause ${clip.seen.unkept.join(",")}; his hand away ${clip.seen.handAway} ticks of the reach, held for a dated step ${clip.seen.stepHeld}`);
+    expect(clipServed, `the clippers served within ${SERVED_BY_TICKS} ticks of the press`).toBe(true);
+    expect(clip.seen.spent, "the price is spent once").toHaveLength(1);
+    expect(clip.seen.spent[0], "the price before the reach").toBeLessThan(clip.seen.reach);
+    expect(clip.seen.owedAtReach, "no stack of a price is left to take on the tick the reach begins").toEqual([]);
+    expect(clip.seen.unkept, "no idle tick from the spend to the reach: the spend's own tick and the tick before the reach alone have no cause").toEqual([clip.seen.spent[0], clip.seen.reach - 1]);
+    expect(clipEventSeen, "buy.clippers is raised by the tick the thing is his").toBe(true);
     expect(set.shop.dispatchedEvents().some((e) => e.event === "buy.clippers")).toBe(true);
     expect(linesAfterClipBuy.some((l) => l.momentId === "G5.m01")).toBe(false);
 
@@ -592,10 +648,13 @@ describe("Phase 6 live System + Talk wiring", () => {
     let seenBusy = false;
     let serveTick: number | null = null;
     const servedInHisBusy: string[] = [];
+    const price = priceStagesOf(engine, shop, "boombox");
     const delivered = stepUntil(
       engine,
       () => engine.world.shop.bought.some((b) => b.item === "boombox"),
-      HIS_BODY_FREE_BY_TICKS + SERVE_BEGINS_BY_TICKS + 1 + REACH_AND_SLIDE_TICKS,
+      // The loop's end is the shop's own bound for a served order (5,400 ticks), not a new one: each stage is read
+      // against its own number below. Before (pay at the serve) the one window was the three limits and a tick.
+      SERVED_BY_TICKS,
       () => {
         const now = engine.world.tick;
         for (const h of engine.world.game.happenings) {
@@ -610,6 +669,7 @@ describe("Phase 6 live System + Talk wiring", () => {
           if (begun || spends.length > 0) servedInHisBusy.push(`tick ${now}: ${order?.phase}, ${spends.length} spent, his action "${engine.world.men.Sal.action}"`);
         } else if (freeTick === null && (seenBusy || now - buyTick > SERVE_BEGINS_BY_TICKS)) freeTick = now;
         if (serveTick === null && begun) serveTick = now;
+        price.tick();
       },
     );
     engine.setSource(stillSource(config));
@@ -624,7 +684,21 @@ describe("Phase 6 live System + Talk wiring", () => {
     expect(serveTick! - freeTick!, "the serve begins after his body is free").toBeLessThanOrEqual(SERVE_BEGINS_BY_TICKS);
     expect(delivered).toBe(true);
     expect(spends.map(({ stacks, to, what }) => ({ stacks, to, what })), "the price is spent once").toEqual([{ stacks: boomboxStacks, to: "house", what: "boombox" }]);
-    expect(boughtTick - spends[0]!.tick, "the reach and the slide after the spend").toBeLessThanOrEqual(REACH_AND_SLIDE_TICKS);
+    // THE PRICE BEFORE THE REACH (B9264): the row read "the reach and the slide after the spend" in 228 ticks, when
+    // the spend was the reach's first tick. MEASURED on 77d37fbc8: spent 4265, the reach 4573 (his hand takes the
+    // five stacks in between: 123 ticks a stack of the price not yet his, 179 his hand in the take, 4 the table
+    // waiting on him), the slide 4757 (the reach's 149 and 35 held for a dated step of the game's), bought 4836.
+    // The same 228 are read from the reach, with the ticks the shop itself counted as held; nothing else is added.
+    const seen = price.seen;
+    console.log(`MEASURED the boombox's price: spent on ${seen.spent.join(",")}, the reach ${seen.reach}, the slide ${seen.slide}, bought ${seen.bought}; from the spend to the reach kept by ${JSON.stringify(seen.causes)}, ticks with no cause ${seen.unkept.join(",")}; his hand away ${seen.handAway} ticks of the reach, held for a dated step ${seen.stepHeld}`);
+    expect(spends[0]!.tick, "the price is spent on the tick after the serve begins").toBe(serveTick! + 1);
+    expect(seen.spent, "the spend seen by the stages is that one").toEqual([spends[0]!.tick]);
+    expect(seen.spent[0], "the price before the reach").toBeLessThan(seen.reach);
+    expect(seen.owedAtReach, "no stack of a price is left to take on the tick the reach begins").toEqual([]);
+    expect(seen.unkept, "no idle tick from the spend to the reach: the spend's own tick and the tick before the reach alone have no cause").toEqual([seen.spent[0], seen.reach - 1]);
+    expect(seen.handAway, "his hand comes to the order inside the ticks the reach allows it").toBeLessThanOrEqual(SERVE_HAND_COMES_TICKS);
+    expect(seen.stepHeld, "the ticks held for a dated step of the game's, counted by the shop").toBeLessThanOrEqual(SERVE_STEP_HOLD_MOST_TICKS);
+    expect(boughtTick - seen.reach - seen.stepHeld, "the reach and the slide, the counted hold apart").toBe(REACH_AND_SLIDE_TICKS);
 
     const viewAfterBuy = engine.world.game.view!;
     const playerDollarsAfterBuy =
