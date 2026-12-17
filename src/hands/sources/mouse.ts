@@ -70,6 +70,10 @@ interface Phase {
   /** Last phase of a normal put-down, naming the only grip W may wait out. */
   putDownEnd?: string;
   floorPlace?: Vec3;
+  /** Cross the rim before descending beside the front corner of the seat. */
+  outsideFirst?: boolean;
+  /** Horizontal progress on an empty-hand approach, only if the descent needs a head start. */
+  acrossEase?: number[];
   /** The held thing's middle in the hand's own frame. Where given, the phase turns the hand ABOUT that point: the point goes the straight way from where it is to where `to` has it, and the wrist goes around it. Set by the floor return's turn alone (putDown). */
   about?: Vec3;
   /** A canceled reach stops above this label. Only a fresh matching key may press it. */
@@ -223,6 +227,41 @@ export interface MouseOptions {
 
 const doOf = (code: string): MouseDo | null => (keys.keys.find((k) => k.codes.includes(code))?.do as MouseDo | undefined) ?? null;
 const easeBoth = (u: number) => u * u * u * (u * (u * 6 - 15) + 10);
+// Leave the height, turn and arrival tick alone. Work back from the grab's
+// overhead point: each vertical step leaves only this much of 2.2 m/s for
+// travel across. Move that share earlier only where the normal ease needs it.
+const planAcross = (from: Vec3, to: Vec3, phase: Phase, hz: number, pastRim: boolean) => {
+  const across = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  if (!across) return;
+  const step = 2.2 / hz - 2e-7; // room for both ends rounded by tidy3
+  const height = (e: number) => lerp(from[1], to[1], e) + (phase.lift ?? 0) * Math.sin(Math.PI * e);
+  const schedule: number[] = [];
+  let next = 1, y = to[1], changed = false;
+  for (let i = phase.ticks - 1; i >= 0; i--) {
+    const e = easeBoth(i / phase.ticks), at = height(e);
+    const room = step * step - (y - at) ** 2;
+    if (room < 0) return;
+    // On the deep drop, cross before the fingers reach the leather. The
+    // horizontal ease has slope (2 - 6e)^2, joining the normal one halfway.
+    const ahead = pastRim && e < 0.5 ? 3 * e * (1 - 2 * e) ** 2 : 0;
+    next = Math.max(e + ahead, next - Math.sqrt(room) / across);
+    if (next > e) changed = true;
+    schedule[i] = next;
+    y = at;
+  }
+  if (changed && next === 0) phase.acrossEase = schedule;
+};
+// Carry the empty wrist out first. Leave the last 25 mm toward the player
+// for after the cuff has passed the seat. No axis doubles back.
+const outsidePoint = (from: Vec3, to: Vec3, lift: number, u: number): Vec3 => {
+  const smooth = (s: number) => { const v = clamp01(s); return v * v * (3 - 2 * v); };
+  const x = smooth(u / 0.55), y = smooth(u);
+  return tidy3([
+    lerp(from[0], to[0], x * (2 - x)),
+    lerp(from[1], to[1], y) + lift * Math.sin(Math.PI * y),
+    lerp(from[2], to[2] - 0.025, smooth(u / 0.35)) + 0.025 * smooth((u - 0.75) / 0.25),
+  ]);
+};
 /** easeBoth's steepest: how many times its mean speed it goes in the middle (15/8). */
 const EASE_BOTH_TOP = 1.875;
 /** The fastest a boombox is turned back to the turn it lay in on its way back to the floor, radians a second (half a turn a second; this unit's number). */
@@ -2250,6 +2289,25 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, lift, 0]) }, ticks: lift > 0.012 ? Math.max(ticks(0.35),reachTicks(pose.p, add(pose.p,[0,lift,0]))) : ticks(0.1), then: "carry" as Mode }]),
     ]);
+    let pastRim = false;
+    if (!back && shape.kind === "boombox" && shape.where === "floor" && over && !up && h.p[1] > feltY && over.p[1] < feltY && over.p[2] > h.p[2] + 0.025) {
+      const seat = port.furniture?.(world).find(o => o.name === "chair, seat");
+      pastRim = !!seat && over.p[1] < seat.top;
+      const layout = port.layout(world);
+      if (seat && (side === "right" ? shape.p[0] > seat.x1 : shape.p[0] < seat.x0) &&
+          shape.p[2] < seat.z0 + layout.tableRadius - (layout.feltRadius ?? layout.tableRadius)) {
+        const approach = h.line[0]!;
+        let previous = h.p;
+        for (let i = 1; i <= approach.ticks; i++) {
+          const point = outsidePoint(h.p, over.p, approach.lift ?? 0, i / approach.ticks);
+          if (dist(previous, point) > 2.2 / hz) return;
+          previous = point;
+        }
+        approach.outsideFirst = true;
+      }
+    }
+    if (!back && shape.kind === "boombox" && shape.where === "floor" && over && down && !up && !h.line[0]!.outsideFirst)
+      planAcross(h.p, over.p, h.line[0]!, hz, pastRim);
   };
   /** The wrist that puts the hand's grip point (the table's, PUSH.grip) on a thing a man holds. */
   const touchPose = (side: HandSide, shape: ThingShape): HandPose => {
@@ -3169,14 +3227,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * and falls the rest by the table's own fall. It is laid on the felt as any thing only where the pointer is over
    * the felt and the place the table gives is within the arm.
    */
-  const backToFloor = (world: Readonly<World>, side: HandSide, h: Hand, onFelt: HandPose, checking?: Vec3): HandPose | null => {
+  const backToFloor = (world: Readonly<World>, side: HandSide, h: Hand, onFelt: HandPose, checking?: Vec3, whatever = false): HandPose | null => {
     if (!HOVER.onArm || h.holds === null || !h.holds.startsWith(SERVED.id) || h.tookAt === null) return null;
     const layout = port.layout(world);
     if (!(h.tookAt[1] < layout.feltY - FLOOR_UNDER_M)) return null;
     const shape = held(world, h);
     if (!shape) return null;
     const a = aim();
-    if (!checking && Math.hypot(a[0], a[2]) <= (layout.feltRadius ?? layout.tableRadius) && dist(onFelt.p, shoulderNow(side, c)) <= ARM_FULL_M) return null;
+    if (!checking && !whatever && Math.hypot(a[0], a[2]) <= (layout.feltRadius ?? layout.tableRadius) && dist(onFelt.p, shoulderNow(side, c)) <= ARM_FULL_M) return null;
     if (shape.kind === "boombox") {
       // Reach down above the actual floor place, not straight below the shoulder.
       let place = checking ?? h.tookAt;
@@ -3283,6 +3341,91 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   /** How far under the felt's top a thing lay to have been taken from the floor, metres. */
   const FLOOR_UNDER_M = 0.1;
+  /**
+   * THE BOOMBOX IS NOT LOWERED INTO WHAT STANDS ON THE TABLE (the lead's B10765, B10793: "If it cannot be put down
+   * safely, seek a clear and reachable rail spot or return it to its original place rather than putting it through
+   * objects"; B10800: "recheck current overlaps, reachable arm, line and orientation on the tick of laying").
+   * MEASURED before this (the stock boombox, 0.45 by 0.164 m, night.later, seed 1987): a throw left it on the rail
+   * at (0.049, 0.541); taken again, held over the felt and let go at rest, the table had no free place on the felt
+   * for it in its turn (freePlace: null), the hand lowered it where the pointer had it, and it lay with its outline
+   * 43.4 mm in his glass, 30.7 in the bottle, 15 in the dice, 13 in the lighter; the glass was moved 31 mm.
+   * So where the place the hand would lower it at is not the table's own free place and its outline there comes
+   * within `clearM` of a thing of the table, it is laid aside instead, the first of these that is clear:
+   *   the place it was taken from on the table, in the turn it lay in, then as the hand holds it;
+   *   a place on the rail, the nearest about the table to where it is held, as the hand holds it, then lying along
+   *   the rail.
+   * Clear, as asked on this tick: at the place its outline `clearM` from every thing of the table whatever its
+   * height; on the way (across at the hand's height turning about its own middle, then straight down: putDown) at
+   * every `stepM` its outline `clearM` from every thing that stands over its underside, and the wrist within the
+   * arm there and at the place. None clear: a box taken from the floor goes back to the floor (backToFloor); else
+   * it is lowered as before. `seek` (release, B10811): the rail places are asked whatever the lowered place meets. A thrown box is let go before this is asked. On a table that has no freePlace call
+   * (a fake) nothing is asked, and the hand goes as it went.
+   */
+  const ASIDE = { clearM: 0.005, stepM: 0.02, railStepRad: Math.PI / 36, railSteps: 18 } as const;
+  /** Null: it is lowered as before (nothing asked, or the place is clear). Else the pose that lays it aside, or `to` null: none is clear. */
+  const asideOf = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape, laid: HandPose, seek = false): { to: HandPose | null } | null => {
+    const told = askedNow as { id: string; gave: [number, number] | null } | null;
+    if (shape.kind !== "boombox" || !shape.boxHalf || !HOVER.onArm || !told || told.id !== shape.id) return null;
+    if (rot(shape.q, [0, 1, 0])[1] < 0.999) return null;
+    const half = shape.boxHalf;
+    const own = (mid: Vec3, q: Quat) => outlineOf(mid, q, { radius: 0, flatHalf: [half[0], half[2]] });
+    const stood = everything(world).filter((o) => o.id !== shape.id && o.where === "table").map((o) => ({
+      top: o.p[1] + o.halfHeight,
+      line: outlineOf(o.p, o.q, { radius: o.radius, flatHalf: o.flatHalf ?? (o.boxHalf ? [o.boxHalf[0], o.boxHalf[2]] : undefined), rollHalf: o.rollHalf }),
+    }));
+    const meets = (mid: Vec3, q: Quat, under: number): boolean => {
+      const line = own(mid, q);
+      return stood.some((o) => o.top > under + 1e-6 && outlinesMeet(line, o.line, ASIDE.clearM));
+    };
+    // where the hand would lower it (putDown: no farther out than the bound)
+    const wrist = BOUND.on ? onArm(side, laid.p, BOUND_FULL_M) : laid.p;
+    const turned = qMul(laid.q, qConj(h.q));
+    const lowered = add(wrist, rot(turned, sub(shape.p, h.p)));
+    if (!seek && told.gave && Math.hypot(lowered[0] - told.gave[0], lowered[2] - told.gave[1]) < 1e-3) return null;
+    if (!seek && !meets(lowered, qMul(turned, shape.q), -Infinity)) return null;
+    const S = shoulderNow(side, c);
+    const full = Math.min(ARM_FULL_M, BOUND.on ? BOUND_FULL_M : Infinity) - 1e-6;
+    const arm = sub(h.p, shape.p);
+    const yaw = yawAbout(shape.q);
+    /** The hand's pose that lays the box with its middle at `place`, turned `by` about the upright from the turn it has; null where the place or the way is not clear or past the arm. */
+    const layAt = (place: Vec3, by: number): HandPose | null => {
+      const about = by !== 0 ? qAxis([0, 1, 0], by) : null;
+      if (meets(place, about ? qMul(about, shape.q) : shape.q, -Infinity)) return null;
+      const down = add([place[0], place[1] + LIFT_CLEAR_M, place[2]], about ? rot(about, arm) : arm);
+      if (!(h.p[1] > down[1] + 1e-4) || dist(down, S) > full) return null;
+      const n = Math.max(8, Math.ceil(Math.hypot(place[0] - shape.p[0], place[2] - shape.p[2]) / ASIDE.stepM));
+      for (let k = 1; k <= n; k++) {
+        const part = about ? qAxis([0, 1, 0], (by * k) / n) : null;
+        const mid: Vec3 = [shape.p[0] + ((place[0] - shape.p[0]) * k) / n, shape.p[1], shape.p[2] + ((place[2] - shape.p[2]) * k) / n];
+        if (dist(add(mid, part ? rot(part, arm) : arm), S) > full) return null;
+        if (meets(mid, part ? qMul(part, shape.q) : shape.q, shape.p[1] - half[1] - LIFT_CLEAR_M)) return null;
+      }
+      return { ...laid, p: tidy3(down), q: about ? tidyQ(qMul(about, h.q)) : h.q };
+    };
+    const layout = port.layout(world);
+    if (h.tookAt && !(h.tookAt[1] < layout.feltY - FLOOR_UNDER_M)) {
+      const off = h.tookTurn !== null ? turnOff(h.tookTurn, yaw) : 0;
+      for (const by of off !== 0 ? [off, 0] : [0]) {
+        const pose = layAt(h.tookAt, by);
+        if (pose) return { to: pose };
+      }
+    }
+    const feltR = layout.feltRadius ?? layout.tableRadius;
+    const r = (feltR + layout.tableRadius) / 2;
+    const y = layout.feltY + (layout.railRise ?? 0) + half[1];
+    const from = Math.atan2(shape.p[2], shape.p[0]);
+    if (layout.tableRadius > feltR) for (let k = 0; k <= 2 * ASIDE.railSteps; k++) {
+      const a = from + (k % 2 === 1 ? 1 : -1) * Math.ceil(k / 2) * ASIDE.railStepRad;
+      const place: Vec3 = [r * Math.cos(a), y, r * Math.sin(a)];
+      // lying along the rail: its long side across the way out from the table's middle, by the shorter turn
+      const along = turnOff(-a - Math.PI / 2, yaw), other = turnOff(-a + Math.PI / 2, yaw);
+      for (const by of [0, Math.abs(along) <= Math.abs(other) ? along : other]) {
+        const pose = layAt(place, by);
+        if (pose) return { to: pose };
+      }
+    }
+    return { to: null };
+  };
   /**
    * A THROW AT A MAN (the lead's B8530: "finish firecracker throw"; B8047: the mouse does the gags the script does).
    * MEASURED before this (mouse and keys only): a cracker pulled off the string (T) and let go with the fastest
@@ -3622,13 +3765,29 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // (the port's rowOfFan) is over the row's own middle; the line below takes the hand there at its own speed
     // and lays the fan there.
     const laidOnFelt = (servedPast ? carry(world, side, h, true, servedPast) : null) ?? fanOverRow(world, side, h) ?? freed ?? carry(world, side, h, true) ?? open;
-    const back = backToFloor(world, side, h, laidOnFelt);
-    putDown(world, side, h, laidOnFelt, freed, back, !!floorLift);
+    let back = backToFloor(world, side, h, laidOnFelt);
+    // (the boombox: not into what stands on the table. ASIDE, above)
+    const aside = !back && cash?.kind === "boombox" ? asideOf(world, side, h, cash, laidOnFelt) : null;
+    if (aside && !aside.to && floorLift) back = backToFloor(world, side, h, laidOnFelt, undefined, true);
+    // A SUPPORT HE REACHES COMES BEFORE THE FLOOR (the lead's B10811: "prioritize a reachable support if one exists ...
+    // Keep the safe return when there genuinely is no supported placement"). MEASURED before this (the stock boombox,
+    // two orders, night.later, seed 1987): lifted from the floor, the pointer stood on the felt, let go at rest: the
+    // table's free place on the felt was 841 and 848 mm from the shoulder (the arm: 560), and the box went back to
+    // the floor. So where the floor is asked for a box lifted from it and the pointer is over the felt (backToFloor's
+    // own reading of it: the pointer left on the floor beside the chair is not), a clear rail place within the arm is
+    // sought first (asideOf, every check of it on this tick); none: the floor, as before.
+    let rail: HandPose | null = null;
+    if (back && !aside && floorLift && cash) {
+      const at = aim(), lay = port.layout(world);
+      if (Math.hypot(at[0], at[2]) <= (lay.feltRadius ?? lay.tableRadius)) rail = asideOf(world, side, h, cash, laidOnFelt, true)?.to ?? null;
+    }
+    if (rail) back = null;
+    putDown(world, side, h, laidOnFelt, freed, back, !!floorLift, back ? null : (rail ?? aside?.to ?? null));
   };
-  const putDown = (world: Readonly<World>, side: HandSide, h: Hand, laidOnFelt: HandPose, freed: HandPose | null, back: HandPose | null, floorLift: boolean) => {
+  const putDown = (world: Readonly<World>, side: HandSide, h: Hand, laidOnFelt: HandPose, freed: HandPose | null, back: HandPose | null, floorLift: boolean, aside: HandPose | null = null) => {
     if (h.holds === null) return;
     const laidThing = held(world, h);
-    const laid = back ?? laidOnFelt;
+    const laid = back ?? aside ?? laidOnFelt;
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
     const downOnFelt = HOVER.onArm && BOUND.on ? { ...laid, p: onArm(side, laid.p, BOUND_FULL_M) } : laid;
     // HIS CASH LAID WHERE MONEY LIES IS LAID ON IT, NOT LOWERED INTO IT (the lead's B10217: "read the destination
@@ -3756,9 +3915,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // his glass's axis, the answer 51.00 mm off: on the straight way down to it the keys were under the glass's top
     // with their circle over the glass's on 3 ticks, 12.26 mm at the deepest.
     let across: HandPose | null = null;
-    if ((back || (freed && laid === freed)) && h.p[1] > down.p[1] + 1e-4) {
+    if ((back || aside || (freed && laid === freed)) && h.p[1] > down.p[1] + 1e-4) {
       let p: Vec3 = [down.p[0], h.p[1], down.p[2]];
       if (back) p = onArm(side, p);
+      else if (aside) p = [down.p[0], h.p[1], down.p[2]]; // (within the arm at every step of it: asked in asideOf)
       else if (floorLift) {
         // Keep the final descent vertical over a free place instead of
         // cutting through its neighbour on the way down from the rail.
@@ -3776,7 +3936,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // compact box, 16.65 degrees owed in 10 ticks: 0.64 degrees from one tick to the next).
     // MEASURED with the turn on the plain phase (the stock boombox back to its served place, 81.51 degrees owed): 10.77
     // degrees and 50.4 mm in one tick, the box's middle swung off its line by the wrist's straight way.
-    const owed = back && floorLift && laidThing ? qAngle(h.q, down.q) : 0;
+    const owed = ((back && floorLift) || aside) && laidThing ? qAngle(h.q, down.q) : 0;
     const about: Vec3 | null = owed > 1e-9 && laidThing ? rot(qConj(h.q), sub(laidThing.p, h.p)) : null;
     const turnTicks = about ? Math.ceil(Math.max((EASE_BOTH_TOP * owed) / RETURN_TURN_RAD_S, Math.sqrt((EASE_BOTH_PULL * owed) / RETURN_TURN_RAD_S2)) * hz) : 0;
     // (onto money with no way across given above: up where the hand is to the height it lays at, if it is under
@@ -4298,7 +4458,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const u = clamp01(h.lineTick / ph.ticks);
       if (ph.to && h.from) {
         const e = easeOf(ph.ease, u);
-        h.p = tidy3(add(lerp3(h.from.p, ph.to.p, e), [0, (ph.lift ?? 0) * Math.sin(Math.PI * e), 0]));
+        h.p = ph.outsideFirst ? outsidePoint(h.from.p, ph.to.p, ph.lift ?? 0, u)
+          : tidy3(add(lerp3(h.from.p, ph.to.p, e), [0, (ph.lift ?? 0) * Math.sin(Math.PI * e), 0]));
+        const across = ph.acrossEase?.[h.lineTick];
+        if (across !== undefined && across > e) {
+          h.p[0] = tidy(lerp(h.from.p[0], ph.to.p[0], across));
+          h.p[2] = tidy(lerp(h.from.p[2], ph.to.p[2], across));
+        }
         if (ph.bare) h.p = tidy3(onArm(side, h.p));
         h.q = tidyQ(qSlerp(h.from.q, ph.to.q, e));
         if (ph.about) h.p = tidy3(sub(lerp3(add(h.from.p, rot(h.from.q, ph.about)), add(ph.to.p, rot(ph.to.q, ph.about)), e), rot(h.q, ph.about)));
