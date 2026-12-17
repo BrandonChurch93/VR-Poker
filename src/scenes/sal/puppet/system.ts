@@ -208,6 +208,20 @@ const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.cal
 // night.first seed 8: the bet that breaks his roll picked variant 1, no hand's steps for the roll).
 export const OWN_BREAK_VARIANT: Readonly<Record<string, Readonly<Record<string, number>>>> = { Vince: { raise: 2, ante: 1, call: 1 }, Donnie: { "push a bet": 2, call: 2 } };
 
+/**
+ * VINCE'S RAISE OF SIX ON HIS ROLL AND HIS ONE RAIL STACK IS DRAWN AS THE CLIP OF TWO GRABS (the lead's B10691, Dec 17,
+ * 2026: "Prefer separate roll and rail touches"; men/reach.ts, the six: the first grab the rail stack's, the second
+ * at his roll). Variant 0 here. Read off the table's own stamps on the tick his action begins: a stack of his this
+ * raise takes, of six, with his own break's mark and one stack of his lying. The stream is read as ever.
+ */
+export const OWN_BREAK_SIX_VARIANT = 0;
+const ownBreakOfSix = (things: { readonly list?: readonly unknown[] } | undefined, seat: string): boolean =>
+  seat === "Vince" && !!things && Array.isArray(things.list) &&
+  (things.list as readonly ({ kind?: unknown; where?: unknown; data?: Record<string, unknown> } | null | undefined)[]).some(
+    (t) => !!t && t.kind === "stack" && t.where !== "away" && !!t.data && t.data.mvSeat === seat && t.data.mvKind === "raise" && t.data.mvOf === 6 &&
+      typeof t.data.mvOwn === "number" && t.data.mvOwnLying === 1 && typeof t.data.mvSince !== "number",
+  );
+
 /** Whether a roll of `seat`'s own waits for his hand to break it: the table's own-break mark on it, his own "roll_in", no action written on it yet, not gone alone. */
 export const ownBreakWaitsFor = (things: { readonly list?: readonly unknown[] } | undefined, seat: string): boolean =>
   !!things &&
@@ -734,7 +748,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // lead's word of 4:09 PM MT, Dec 16, 2026: "the reproducible LATEBUY seed 2 pending roll without hand steps").
     // The stream above is read as ever, so no other draw of the night moves; no tick of the game is touched.
     const ownWay = OWN_BREAK_VARIANT[ch.name]?.[name];
-    if (ownWay !== undefined && ownWay < def.variants && ownBreakWaitsFor(world.things, ch.name)) v = ownWay;
+    if (ownWay !== undefined && ownWay < def.variants && ownBreakWaitsFor(world.things, ch.name)) v = name === "raise" && ownBreakOfSix(world.things, ch.name) ? OWN_BREAK_SIX_VARIANT : ownWay;
     if (name !== "idle" && !retreat) s.lastVariant[name] = v;
     // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
     ch.flags.action(name, v);
