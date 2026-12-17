@@ -5,6 +5,8 @@
 // is held by its handle. Its three keys are on the top bar, in front of the handle. A key is pressed by the index
 // fingertip of a hand that does not hold that boombox: the fingertip comes onto the key's top and the key's use is
 // heard ONCE; the fingertip has to leave the keys before it presses again.
+// A hand that has just let the boombox go does not press it either, until LET_GO_TICKS have gone by and its
+// fingertip has been off its keys (the opening hand's finger lies over them: the lead's B9608, B9621).
 //   play   the tape plays (src/shop/items.ts, the boombox's row). Pressed while it plays: nothing, the key is down.
 //   stop   the tape stops.
 //   eject  the tape stops (the rule's own word: `tape_ejected`) and the tape's door opens with the tape standing
@@ -95,24 +97,67 @@ export const keyUnder = (world: Readonly<World>, side: HandSide): { thing: strin
   return null;
 };
 
-/** What the reading keeps between ticks: the key each hand's fingertip was on, as "<thing id>:<key>". */
-export type KeysOn = Record<HandSide, string | null>;
-export const newKeysOn = (): KeysOn => ({ left: null, right: null });
+/**
+ * The boombox a hand holds, or has let go and may not press yet: `ticks` is how many ticks of LET_GO_TICKS are left
+ * since the let-go (the whole of them while it is held).
+ */
+export interface OwnBoombox {
+  thing: string;
+  ticks: number;
+}
+/**
+ * What the reading keeps between ticks: the key each hand's fingertip was on, as "<thing id>:<key>", and in `own`
+ * the boombox each hand holds or has just let go.
+ */
+export type KeysOn = Record<HandSide, string | null> & { own: Record<HandSide, OwnBoombox | null> };
+export const newKeysOn = (): KeysOn => ({ left: null, right: null, own: { left: null, right: null } });
+
+/**
+ * THE HAND THAT OPENS PRESSES NOTHING (the lead's B9608, B9621, Dec 16, 2026). A hand that lets go of a boombox
+ * has its index finger round the handle, over the keys: on the tick it said it held nothing, a fingertip lying on a
+ * key was read as come onto it and the key's use was given (SEEN: "work boombox.stop" on the tick the hand that
+ * carried the boombox into Sal opened; tests/shop.boomkeys-held.test.ts). So a hand gives no use of the boombox it
+ * held for this many ticks after the let-go, and after them for as long as its fingertip has not been off that
+ * boombox's keys. A fifth of a second at 60 ticks a second. This builder's number, the lead's to move.
+ */
+export const LET_GO_TICKS = 12;
 
 const SIDES: readonly HandSide[] = ["left", "right"];
 
+/** The id of the boombox this hand holds; null when it holds none. */
+const heldBoombox = (world: Readonly<World>, side: HandSide): string | null => {
+  const id = world.hands?.[side]?.holds;
+  const list = world.things?.list;
+  if (typeof id !== "string" || !Array.isArray(list)) return null;
+  for (let i = 0; i < list.length; i++) if (list[i]?.id === id) return isBoombox(list[i]) ? id : null;
+  return null;
+};
+
 /**
  * The presses of this tick: one use for each fingertip that came onto a key it was not on the tick before. Play
- * pressed while the tape plays is no use (the key is down already). Writes `on` alone.
+ * pressed while the tape plays is no use (the key is down already). A hand gives no use of the boombox it holds or
+ * has just let go (LET_GO_TICKS). Writes `on` alone.
  */
 export const keysPressed = (world: Readonly<World>, on: KeysOn): ItemUseAction[] => {
   let out: ItemUseAction[] | null = null;
+  const owns = (on.own ??= { left: null, right: null });
   for (const side of SIDES) {
     const under = keyUnder(world, side);
     const name = under === null ? null : `${under.thing}:${under.key}`;
     const was = on[side];
     on[side] = name;
+    const holds = heldBoombox(world, side);
+    let own = owns[side];
+    if (holds !== null) {
+      if (own === null || own.thing !== holds) own = owns[side] = { thing: holds, ticks: LET_GO_TICKS };
+      else own.ticks = LET_GO_TICKS;
+    } else if (own !== null) {
+      if (own.ticks > 0) own.ticks--;
+      // Its ticks run out and the fingertip off its keys: the hand may press it again.
+      if (own.ticks <= 0 && (under === null || under.thing !== own.thing)) own = owns[side] = null;
+    }
     if (under === null || name === was) continue;
+    if (own !== null && under.thing === own.thing) continue;
     if (under.key === "play" && world.shop?.boomboxPlaying === true) continue;
     (out ??= []).push({ item: "boombox", kind: under.key });
   }
