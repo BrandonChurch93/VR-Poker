@@ -52,6 +52,9 @@ import { servedThingOf, serveArmKeptAt, serveLeanAt, SERVE_KEPT_OUT_TICKS, SERVE
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { serveWayOf } from "../src/scenes/table/bought";
 
+/** The rail's top as the built man reads it (man.ts, `railY`). */
+const RAIL_Y = config.seat.tableHeightM + 0.012;
+
 vi.setConfig({ testTimeout: 1_500_000 });
 const HELD_M = 0.02;
 const STEP_M = 0.06;
@@ -92,6 +95,13 @@ interface Tick {
   /** His left hold from the same carry UNCUT (a third man, his row still the serve's); and that man's hold from the thing. */
   uncutOff: number;
   uncutHold: number;
+  /** His carrying wrist from the must alone's; the other wrist's height in the room: his, the uncut carry's, the must alone's. */
+  aloneCarry: number;
+  otherY: number;
+  uncutOtherY: number;
+  aloneOtherY: number;
+  /** His other wrist from the other wrist of the same carry UNCUT. */
+  uncutOther: number;
   /** `serveArmKeptAt` on the tick, from the world alone. */
   kept: number;
 }
@@ -187,6 +197,11 @@ const play = (c: Case, men: Record<Tier, { man: BuiltSal; alone: BuiltSal; uncut
           lean: leanWord(),
           kept: serveArmKeptAt(sal as never, w.shop.serve, w.things.list, w.tick),
           uncutOff: hold.distanceTo(uncutHold),
+          aloneCarry: left.distanceTo(b.left.getWorldPosition(new THREE.Vector3())),
+          otherY: right.y,
+          uncutOtherY: bones(uncut).right.getWorldPosition(new THREE.Vector3()).y,
+          aloneOtherY: rightAlone.y,
+          uncutOther: right.distanceTo(bones(uncut).right.getWorldPosition(new THREE.Vector3())),
           uncutHold: thing ? uncutHold.distanceTo(new THREE.Vector3(thing.p[0], thing.p[1], thing.p[2])) : Number.NaN,
         });
         was[tier] = { left, right };
@@ -281,6 +296,32 @@ describe.each(TIERS)("%s: a right-hand must cuts his serve with the order in his
       const worst = most(way, (x) => x.left);
       console.log(`B9809 ${tier} ${c.name}: HIS LEFT WRIST'S STEP, ticks ${way[0]!.t} to ${way[way.length - 1]!.t}: most ${mm(worst.left)} mm into ${worst.t} (${worst.action}); over ${mm(STEP_M)}: ${way.filter((x) => x.left > STEP_M).map((x) => `${x.t} ${mm(x.left)}`).join(", ") || "none"}`);
       expect(way.filter((x) => !(x.left <= STEP_M)).map((x) => `${x.t} (${x.action}): ${mm(x.left)} mm`), `${tier} ${c.name}: ticks his left wrist steps over ${mm(STEP_M)} mm`).toEqual([]);
+    });
+
+    it(`row 3b (B9847): from the cut to the end of his push his right wrist is within ${mm(RIGHT_M)} mm of the right wrist of the same carry uncut`, async () => {
+      const { r, rows } = await read();
+      const kept = rows.filter((x) => x.t >= r.cut && x.t <= r.down + SERVE_PUSH_TICKS);
+      const worst = most(kept, (x) => x.uncutOther);
+      console.log(`B9809 ${tier} ${c.name}: HIS RIGHT WRIST FROM THE SAME CARRY UNCUT, ticks ${kept[0]!.t} to ${kept[kept.length - 1]!.t}: most ${mm(worst.uncutOther)} mm on ${worst.t} (${kept.filter((x) => x.uncutOther > RIGHT_M).length} of ${kept.length} ticks over ${mm(RIGHT_M)})`);
+      expect(kept.filter((x) => !(x.uncutOther <= RIGHT_M)).map((x) => `${x.t}: ${mm(x.uncutOther)} mm`), `${tier} ${c.name}: ticks his right wrist is off the uncut carry's`).toEqual([]);
+    });
+
+    it(`row 6 (B9862): the clear of his money is back only once his arm is out: from that tick he is the must alone again, neither wrist steps over ${mm(STEP_M)} mm, and on the kept ticks his right wrist is not under the uncut carry's over the rail`, async () => {
+      const { r, rows } = await read();
+      const out = r.down + SERVE_PUSH_TICKS + SERVE_KEPT_OUT_TICKS;
+      const kept = rows.filter((x) => x.t >= r.cut && x.t < out && x.action !== "serve");
+      // The ticks the clear is back on: his arm out, no plan (a serve taken up again has its own).
+      const back = rows.filter((x) => x.t >= out && x.action !== "serve");
+      const first = back[0];
+      const low = most(kept, (x) => x.uncutOtherY - x.otherY), lowest = kept.reduce((a, b) => (b.otherY < a.otherY ? b : a));
+      const uncutLowest = kept.reduce((a, b) => (b.uncutOtherY < a.uncutOtherY ? b : a));
+      console.log(
+        `B9809 ${tier} ${c.name}: THE CLEAR BACK: his arm out on ${out}; the first tick with the clear ${first ? `${first.t} (${first.action}): his left wrist steps ${mm(first.left)} mm into it, his right wrist ${mm(first.right)}; from the must alone there his left wrist ${mm(first.aloneCarry)} mm, his right wrist ${mm(first.roomOff)} mm` : "none in the read"}; on the ${back.length} ticks from it: steps most ${back.length ? mm(most(back, (x) => x.left).left) : "-"} and ${back.length ? mm(most(back, (x) => x.right).right) : "-"} mm, from the must alone most ${back.length ? mm(most(back, (x) => x.aloneCarry).aloneCarry) : "-"} and ${back.length ? mm(most(back, (x) => x.roomOff).roomOff) : "-"} mm (${back.filter((x) => x.lean !== "null").length} of them under a serve cut again). ON THE ${kept.length} KEPT TICKS (no clear) his right wrist's height over the rail's top (${mm(RAIL_Y)} mm): lowest ${mm(lowest.otherY - RAIL_Y)} mm on ${lowest.t}; the uncut carry's lowest ${mm(uncutLowest.uncutOtherY - RAIL_Y)} mm on ${uncutLowest.t}, the must alone's there ${mm(lowest.aloneOtherY - RAIL_Y)} mm; farthest under the uncut carry's ${mm(low.uncutOtherY - low.otherY)} mm on ${low.t}`,
+      );
+      expect(back.filter((x) => !(x.left <= STEP_M) || !(x.right <= STEP_M)).map((x) => `${x.t} (${x.action}): ${mm(x.left)} and ${mm(x.right)} mm`), `${tier} ${c.name}: ticks from the clear's return a wrist steps over ${mm(STEP_M)} mm`).toEqual([]);
+      // Where nothing of a serve is left (a serve taken up again and cut again has its own arm going out, B9557).
+      expect(back.filter((x) => x.lean === "null" && (!(x.aloneCarry <= 0.001) || !(x.roomOff <= 0.001))).map((x) => `${x.t} (${x.action}): ${mm(x.aloneCarry)} and ${mm(x.roomOff)} mm`), `${tier} ${c.name}: ticks from the clear's return he is not the must alone`).toEqual([]);
+      expect(kept.filter((x) => !(x.uncutOtherY - x.otherY <= RIGHT_M)).map((x) => `${x.t}: ${mm(x.uncutOtherY - x.otherY)} mm under`), `${tier} ${c.name}: kept ticks his right wrist is under the uncut carry's`).toEqual([]);
     });
 
     it(`row 3: under the must his right wrist is within ${mm(RIGHT_M)} mm of the must alone and steps no more than ${mm(STEP_M)} mm`, async () => {

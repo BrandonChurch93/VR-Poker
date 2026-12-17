@@ -3216,6 +3216,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // gives; his pay and the clear of his money below keep the last word. Not with his glass in that hand.
     if (serveArmOut && !servePlan && !glassCarriedNow) {
       serveRig.applyArm(serveArmOut, () => wristGuard.apply());
+      // B9847: an arm a must left on the thing (./serve.ts, `kept`) has the serve's own clearance of that hand,
+      // as the plan's block above lays it (the push's letting go rose 33.6 mm short of the uncut carry without),
+      // by the share the arm is in: none of it once the arm has left.
+      if (serveArmOut.kept && !serveArmOut.underTable) {
+        const lift = serveArmOut.releaseLift ?? (!serveArmOut.carrying || (serveArmOut.grip && serveArmOut.grip.weight < 0.99) ? 1 : 0);
+        if (lift > 0) liftBlendClearance(serveArmOut.side, 0, 0, 1, true, 0, lift * smoothstep01(serveArmOut.armIn ?? 1));
+      }
+      // And his right hand where it is the other one: kept over the felt and the rail under the lean as the plan's
+      // block keeps it (his left has its own rise over the rail above, on every tick without a plan).
+      if (serveArmOut.kept && serveArmOut.side === "L") liftBlendClearance("R", 0, 0, 1, true, 0, smoothstep01(serveArmOut.armIn ?? 1));
       // The purchase can still be crossing the rail when play interrupts. Use the
       // same clearance as the uninterrupted pose, fading with the serving arm.
       if (serveArmOut.overRail) clearCarryElbows(serveArmOut.overRail * (serveArmOut.armIn ?? 1), serveArmOut.side);
@@ -3239,7 +3249,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt,
     // and of the stacks he has won standing in his stacks' place (B3169 (3)). Not under a plan, and not while
     // the lean of a serve that ended is going out (B9633): his arm is where the serve had it, on its way home.
-    if (!servePlan && !serveLeanOut) {
+    // B9847, B9862: nor while a must has left his serving arm on the thing (`kept`), to the tick that arm is out:
+    // under the serve's lean the clear's second asking of the wrist's guard turned the hand that holds the thing
+    // (his hold 40.9 mm off the uncut carry) and moved his other arm 167.7 mm from the must's. Not brought back by
+    // a share as the arm leaves: the clear's answer is whole or nothing (whole under "read a hand" with 10 degrees
+    // of the lean left, nothing under the idle after it), and by 1 - smoothstep(armIn) his other wrist went 123.9
+    // mm in his chest's frame and stepped 114.5 mm where the must ended. Only on the ticks an arm is kept: on
+    // every other tick, a serve cut without a kept arm among them (B9557), the clear is as it was. The rail and
+    // the felt stay asked on the kept ticks (the two lifts in the block above).
+    const keptOn = !!serveArmOut?.kept && !servePlan && !glassCarriedNow;
+    if (!servePlan && !serveLeanOut && !keptOn) {
       // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first, each by
       // its share as his body steps (B3224 (2), B3246 (2); `moneyShareByStep`): the clear's swivel of his elbow
       // goes on his body's whole steps alone. A stack he has won keeps the other man's id and is read as his

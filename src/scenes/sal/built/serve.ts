@@ -291,6 +291,13 @@ export interface ServePlan {
   underTable: boolean;
   /** Elbows over the rail on a real tabletop delivery only. Includes the push and the way back. */
   overRail?: number;
+  /**
+   * B9847: on a ServeLean's `armOut` alone, where a must has cut the carry and his arm is kept on the thing
+   * (`serveArmKeptAt`): that share, 1 to the letting go and then out. Absent on every other plan, so the drawer
+   * can tell a kept arm (the serve's own clearances go on, the clear of his standing money comes back as the
+   * arm leaves) from an arm that left at the cut (B9557).
+   */
+  kept?: number;
   /** Active grip specification for closed finger posing and palm orientation (B408 #3). */
   grip?: ServeGrip;
   /** The palm can turn before an order is made, but his fingers are still free. */
@@ -1134,7 +1141,7 @@ export const serveLeanAt = (
     // arm is laid after them by `armOut`, whole to the letting go, and the lean beside it is the plan's, come in
     // as it was coming (from the tick his "serve" began, where his row still names it), out with the arm.
     const cameIn = cutOf && Number.isFinite(cutOf.since) ? smoothstep01((tick - cutOf.since) / SERVE_LEAN_EASE_TICKS) : 1;
-    return { plan: null, leanRad: plan.leanRad * cameIn * smoothstep01(kept), armOut: atSeam(kept) };
+    return { plan: null, leanRad: plan.leanRad * cameIn * smoothstep01(kept), armOut: { ...atSeam(kept), kept } };
   }
   if (!cut) return null;
   const cutSince = Number.isFinite(cut.since) ? cut.since : since;
