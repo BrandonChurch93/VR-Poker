@@ -7,6 +7,7 @@ import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import { stillInputs, type InputSource, type SoundEvent } from "../src/core/world";
 import { shell as roomShell } from "../src/scenes/room/index";
+import { moneyOf } from "../src/scenes/table/money";
 import {
   nonPotDollars,
   priceInStacks,
@@ -15,6 +16,17 @@ import {
   type ShopCategory,
   type ShopItemId,
 } from "../src/shop";
+
+// Set the bankroll once, where the table, the hands and the game all read it.
+// A game-only numbers override left the shipped 15 stacks and one roll on
+// the felt, so the second night could pay on paper without any roll to break.
+const withCash = (startStacks: number, startRolls: number) => ({
+  ...config,
+  game: {
+    ...config.game, startStacks, startRolls,
+    startMoney: startStacks * config.game.stackValue + startRolls * config.game.rollValue,
+  },
+});
 
 const assertInRoomSpatialAudio = (ev: SoundEvent, label: string): void => {
   expect(ev.at, `${label} (${ev.id} / ${ev.source}) must carry spatial coordinates`).not.toBeNull();
@@ -79,6 +91,7 @@ interface NightRunSnapshot {
   readonly shopSliceJson: string;
   readonly shopMemoryJson: string;
   readonly bankrollJson: string;
+  readonly paymentLogJson: string;
   readonly soundLogJson: string;
 }
 
@@ -89,15 +102,8 @@ const runTwoNightFullEnginePlaythrough = (
 
   for (let nightIdx = 0; nightIdx < 2; nightIdx++) {
     const seed = seeds[nightIdx];
-    const set = makeSystems({
-      numbers: (base) => ({
-        ...base,
-        startDollars: 500,
-        startStacks: 10,
-        startRolls: 8,
-        startTotalStacks: 50,
-      }),
-    });
+    const config = withCash(10, 8);
+    const set = makeSystems({ config });
 
     const pendingPresses: string[] = [];
     const scriptedSource: InputSource = {
@@ -121,6 +127,15 @@ const runTwoNightFullEnginePlaythrough = (
 
     const shopEngine = set.shop.engine();
     const plan = NIGHT_PLANS[nightIdx];
+    const mine = moneyOf(engine.world.things, "You");
+    expect(mine.filter(t => t.kind === "stack")).toHaveLength(config.game.startStacks);
+    expect(mine.filter(t => t.kind === "roll")).toHaveLength(config.game.startRolls);
+    const takes = new Map<string, string[]>();
+    const charges = new Map<string, number>();
+    const paymentLog: string[] = [];
+    let lastBreak = -1;
+    let brokeForTonic = false;
+    let lastTake = -1;
     const firedPlan = new Set<number>();
     const shopSoundsRecorded: SoundEvent[] = [];
 
@@ -263,6 +278,7 @@ const runTwoNightFullEnginePlaythrough = (
           !leaveSent &&
           handsCompleted >= 3 &&
           firedPlan.size === plan.length &&
+          engine.world.shop.bought.length === plan.length &&
           shopEngine.buying.queue.length === 0 &&
           radioResumedAfterBoombox &&
           extinguisherPhase === 3 &&
@@ -278,6 +294,19 @@ const runTwoNightFullEnginePlaythrough = (
       const shopSoundsBefore = shopEngine.sounds.length;
       engine.step(1);
       totalTicks += 1;
+      // One touch can pay several rows. The table retains its most recent
+      // take until another one, so count all rows of a touch exactly once.
+      const { owedTaken, owedTakes } = engine.world.things;
+      if (owedTaken && owedTaken.tick !== lastTake) {
+        lastTake = owedTaken.tick;
+        for (const row of owedTakes ?? []) {
+          if (row.kind !== "purchase") continue;
+          expect(row.hand).toBe("Sal");
+          expect(row.spent, row.what).toBe(charges.get(row.what));
+          paymentLog.push(JSON.stringify(row));
+          takes.set(row.what, [...(takes.get(row.what) ?? []), ...row.things]);
+        }
+      }
 
       // Capture every sound emitted by shop on this tick and audit spatial bounds + gain/rate
       if (shopEngine.sounds.length > shopSoundsBefore) {
@@ -296,7 +325,19 @@ const runTwoNightFullEnginePlaythrough = (
       let spentOnTick = false;
       let potResetByHandEnd = false;
       for (const h of engine.world.game.happenings) {
-        if (h.kind === "money_spent" && h.to === "house") spentOnTick = true;
+        if (h.kind === "roll_broken") {
+          lastBreak = h.tick;
+          paymentLog.push(JSON.stringify(h));
+        }
+        if (h.kind === "money_spent" && h.to === "house") {
+          spentOnTick = true;
+          // These two plans order each item only once. Check the debit as
+          // well as the later transfer of the actual stacks to Sal.
+          expect(charges.has(h.what), h.what).toBe(false);
+          charges.set(h.what, h.tick);
+          paymentLog.push(JSON.stringify(h));
+          if (h.what === "tonic") brokeForTonic = lastBreak === h.tick;
+        }
         if (h.kind === "hand_ended" || h.kind === "pot_ended" || h.kind === "pot_pushed") potResetByHandEnd = true;
         if (h.kind === "hand_ended") handsCompleted += 1;
       }
@@ -314,6 +355,15 @@ const runTwoNightFullEnginePlaythrough = (
       }
     }
 
+    expect(engine.world.shop.bought.map(b => b.item)).toEqual(plan.map(step => step.item));
+    expect(shopEngine.givenBack).toHaveLength(0);
+    expect(charges.size).toBe(plan.length);
+    if (seed === 2402) expect(brokeForTonic).toBe(true);
+    for (const { item } of plan) {
+      expect(takes.get(item), item).toHaveLength(priceInStacks(item, config));
+      expect(new Set(takes.get(item)).size, item).toBe(priceInStacks(item, config));
+    }
+    expect(leaveSent, `Night ${nightIdx + 1} reached the scripted exit`).toBe(true);
     expect(engine.world.game.over, `Night ${nightIdx + 1} should finish cleanly`).toBe(true);
     expect(handsCompleted).toBeGreaterThanOrEqual(3);
     expect(firedPlan.size).toBe(plan.length);
@@ -354,6 +404,7 @@ const runTwoNightFullEnginePlaythrough = (
         totalDollars: finalView.totalDollars,
         youDollars: finalView.seats.You.dollars,
       }),
+      paymentLogJson: paymentLog.join("\n"),
       soundLogJson: JSON.stringify(engine.world.sound.events),
     });
   }
@@ -385,30 +436,28 @@ describe("Pass 24 — 2-Night Full-Engine Shop Integration, Bankroll/Pot Couplin
       expect(runBNight1.shopSliceJson).toBe(runANight1.shopSliceJson);
       expect(runBNight1.shopMemoryJson).toBe(runANight1.shopMemoryJson);
       expect(runBNight1.bankrollJson).toBe(runANight1.bankrollJson);
+      expect(runBNight1.paymentLogJson).toBe(runANight1.paymentLogJson);
       expect(runBNight1.soundLogJson).toBe(runANight1.soundLogJson);
 
       expect(runBNight2.ticks).toBe(runANight2.ticks);
       expect(runBNight2.shopSliceJson).toBe(runANight2.shopSliceJson);
       expect(runBNight2.shopMemoryJson).toBe(runANight2.shopMemoryJson);
       expect(runBNight2.bankrollJson).toBe(runANight2.bankrollJson);
+      expect(runBNight2.paymentLogJson).toBe(runANight2.paymentLogJson);
       expect(runBNight2.soundLogJson).toBe(runANight2.soundLogJson);
     },
-    60_000,
+    // Two full nights plus their independent replays took 122 s on the
+    // build machine. This is only the runner's watchdog; the engine still
+    // has to leave within 70,000 ticks on each of the four runs.
+    300_000,
   );
 
   it("enforces non-pot bankroll gating mid-hand so pot dollars can never subsidize a shop purchase", () => {
     // Start player with $40 total (4 loose stacks, 0 rolls) so after ante/betting mid-hand,
     // non-pot bankroll is strictly less than a $40+ item (e.g. boombox = $50 or extinguisher = $50)
     // even while nonPotDollars + potDollars >= itemPrice.
-    const set = makeSystems({
-      numbers: (base) => ({
-        ...base,
-        startDollars: 40,
-        startStacks: 4,
-        startRolls: 0,
-        startTotalStacks: 4,
-      }),
-    });
+    const config = withCash(4, 0);
+    const set = makeSystems({ config });
 
     const pendingPresses: string[] = [];
     const scriptedSource: InputSource = {
