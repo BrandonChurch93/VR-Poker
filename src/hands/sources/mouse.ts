@@ -78,6 +78,8 @@ interface Phase {
   bare?: boolean;
   /** Once this phase is over the hand throws what it holds: a stroke of this step a tick (THROW). */
   throws?: Vec3;
+  /** A phase of an Eject press (`eject`): how many of its phases back the pressing hand keeps if the press is called off here; 0 on its way back. */
+  eject?: number;
 }
 type Mode = "free" | "reach" | "carry" | "latched" | "watch" | "press";
 /** The four turns of a held thing: face down, facing you, facing the men, face up. */
@@ -148,6 +150,8 @@ interface State {
   /** The head a tool is brought to (BROUGHT, broughtOut): its middle as last read, the tick it was last seen to move on, and how far it moved then. */
   headCame?: { man: string; p: Vec3; by: Vec3; tick: number };
   recline?: "back" | "return";
+  /** The Eject press that is on (`eject`, `ejectHeld`): the hand that carries the boombox, the boombox, and the pressing hand's whole way back. */
+  ejecting?: { side: HandSide; id: string; back: Phase[] } | null;
   watchUp: boolean;
   watchWaits?: boolean;
   /**
@@ -459,6 +463,10 @@ export const EJECT = {
   downDeg: [35, 45, 55], turnDeg: [0, -30, 30], clearM: 0.03, readyOutM: 0.2, readyUpM: 0.06,
   // With the cassette toward the player (F): past the speaker's end, up and back toward the seat.
   frontDeg: [60, 90, 120, -60, -90, -120], pastM: 0.145, upM: 0.09, backM: 0.19,
+  /** The rise in the middle of the straight way to where the hand waits, metres. */
+  wayLiftM: 0.02,
+  /** The boombox brought to him for the press and back (B9783): the carrying wrist's mean turn, degrees a second. */
+  bringDegPerS: 240,
 };
 /**
  * THE BOOMBOX'S HANDLE TAKEN FROM THE SIDE AWAY FROM ITS KEYS (the lead's B9724, B9738 and B9748, Dec 16, 2026:
@@ -473,7 +481,10 @@ export const EJECT = {
  * it was where it is within `leaveDeg` of that already, where the boombox does not stand (`upLeast`: its own up
  * against the room's), and where the turned wrist is past the reach's bound from the leaned shoulder.
  */
-export const BOOM_TAKE = { on: true, yawDeg: 180, leaveDeg: 30, upLeast: 0.95 };
+// (REJECTED, the lead's B9783, Dec 16, 2026: "keep 2bea44f as a rejected route for comparison only. Do not turn the
+// wrist backwards for Eject." MEASURED, the whole bend of the carrying wrist at the turned grasp: 171.4 degrees
+// with the second boombox in the right hand, 151.9 with the third. Off; `eject` brings the boombox to him instead.)
+export const BOOM_TAKE = { on: false, yawDeg: 180, leaveDeg: 30, upLeast: 0.95 };
 /**
  * AN EMPTY HAND KEEPS OUT OF THE BOOMBOX THE OTHER HAND HAS (the lead's B9229; `clearOfBoom` and `eject`, below).
  * The hand is read as balls: one about each of its joints and a row of them down the sleeve's line toward the elbow
@@ -1161,6 +1172,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const shape = held(world, h);
     return shape && broughtToHead(shape) ? (broughtPose(world, side, shape, base) ?? base) : base;
   };
+  /** The boombox turned to him: the wrist that has its cassette toward his head, in the grip the hand has it in; null where the grip is not settled. */
+  const boomToHim = (world: Readonly<World>, side: HandSide, shape: ThingShape, grip: ReturnType<typeof gripFor>): HandPose | null => {
+    // The fist keeps the turn it picked the handle up at. Present the cassette (+Z),
+    // not the palm, with a little of the top visible for the other hand's keys.
+    const hand = world.hands[side];
+    const box = world.hands.more?.[side]?.thing;
+    if (hand.holds !== shape.id || !box || hand.gripBlend !== 1) return null;
+    const back = qConj(hand.wrist.q);
+    const local = rot(back, sub(box.p as Vec3, hand.wrist.p));
+    const relative = qMul(back, box.q as Quat);
+    const mid: Vec3 = [headAt[0] + (side === "right" ? 0.045 : -0.045), Math.max(feltY + 0.245, headAt[1] - 0.2), headAt[2] - 0.4];
+    const face = sub(headAt, mid);
+    const upright = qFacing([-face[0], -0.42 * face[1], -face[2]], [0, -1, 0]);
+    const q = tidyQ(qMul(upright, qConj(relative)));
+    return { p: tidy3(onArm(side, wristFor(q, local, mid))), q, ...closedFor(grip) };
+  };
   const carryPlain = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
@@ -1169,20 +1196,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // turned to him: a thing that is drunk from, eaten or smoked is at his mouth, tipped as far as the key has tipped it
     if (turn === "you" && goesToMouth(shape.kind)) return mouthPose(side, c, shape, { p: headAt, q: headTurn() }, h.tip);
     if (turn === "you" && shape.kind === "boombox") {
-      // The fist keeps the turn it picked the handle up at. Present the cassette (+Z),
-      // not the palm, with a little of the top visible for the other hand's keys.
-      const hand = world.hands[side];
-      const box = world.hands.more?.[side]?.thing;
-      if (hand.holds === shape.id && box && hand.gripBlend === 1) {
-        const back = qConj(hand.wrist.q);
-        const local = rot(back, sub(box.p as Vec3, hand.wrist.p));
-        const relative = qMul(back, box.q as Quat);
-        const mid: Vec3 = [headAt[0] + (side === "right" ? 0.045 : -0.045), Math.max(feltY + 0.245, headAt[1] - 0.2), headAt[2] - 0.4];
-        const face = sub(headAt, mid);
-        const upright = qFacing([-face[0], -0.42 * face[1], -face[2]], [0, -1, 0]);
-        const q = tidyQ(qMul(upright, qConj(relative)));
-        return { p: tidy3(onArm(side, wristFor(q, local, mid))), q, ...closedFor(grip) };
-      }
+      const shown = boomToHim(world, side, shape, grip);
+      if (shown) return shown;
     }
     if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
@@ -1979,24 +1994,36 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     for (let i = 0; i + 6 < a.length; i += 7) for (let k = 0; k + 6 < b.length; k += 7) least = Math.min(least, Math.hypot(a[i] - b[k], a[i + 1] - b[k + 1], a[i + 2] - b[k + 2]));
     return least;
   };
+  type EjectBox = { p: Vec3; q: Quat; joints: number[] };
+  type EjectWay = { start: HandPose; up: HandPose; ready: HandPose; over: HandPose; on: HandPose; straight: boolean };
+  /** The boombox's body under its keys and its handle over them, in its own space (BOOM_CLEAR). */
+  const boomSolids = (half: Vec3): [Vec3, Vec3][] => [
+    [scale(half, -1), [half[0], BOOM_KEYS.topY, half[2]]],
+    [[-BOOM_CLEAR.handle.halfX, BOOM_KEYS.topY, BOOM_CLEAR.handle.z[0]], [BOOM_CLEAR.handle.halfX, half[1], BOOM_CLEAR.handle.z[1]]],
+  ];
   /**
-   * SHIFT AND T WITH THE BOOMBOX IN THE HAND: EJECT. The other hand's index fingertip comes down on the boombox's
-   * own Eject key and the shop hears that key as it hears a fingertip of the headset's hands (src/shop/boomkeys.ts:
-   * once for each coming-on). The key's place on the thing is the shop's (BOOM_KEYS), EJECT.outM toward the bar's
-   * end from the key's middle. Of EJECT's ways onto the key the finger takes the one that leaves the pressing
-   * wrist nearest its shoulder among those whose joints stay EJECT.clearM from the carrying hand's and whose wrist
-   * stays APART_M from the carrying wrist; with none such, the one farthest from the carrying hand. No way inside
-   * the reach's bound (BOUND_FULL_M) with every joint out of the boombox (B9229, below): no press.
-   * The carrying hand holds the boombox where it is until the finger is off again. MEASURED without that (the card's
-   * tap as it was, the left hand carrying): the carrying wrist went round the pressing one (APART_M), the boombox
-   * rose and fell 65 mm under the finger and the key was heard twice.
+   * Is the way of hand `by` from `a` to `b` out of the boombox at `box`, and its joints EJECT.clearM from the
+   * carrying hand's? Read at BOOM_CLEAR.wayParts parts, the joints as balls as where a hand gives way
+   * (BOOM_CLEAR.jointM). (The sleeve's line is not read: MEASURED with it read too, the right hand has no way at
+   * all to the key of a boombox the left hand carries at the picture's middle, its elbow 41 mm from the boombox's end.)
    */
-  const eject = (world: Readonly<World>, side: HandSide): void => {
-    const box = ejectBox(world, side);
-    if (!box) return;
-    const by = other(side);
+  const ejectWayClear = (by: HandSide, box: EjectBox, half: Vec3, a: HandPose, b: HandPose, lift: number): boolean => {
+    const back = qConj(box.q);
+    const solids = boomSolids(half);
+    for (let k = 1; k < BOOM_CLEAR.wayParts; k++) {
+      const e = k / BOOM_CLEAR.wayParts;
+      const at: HandPose = { p: add(lerp3(a.p, b.p, e), [0, lift * Math.sin(Math.PI * e), 0]), q: qSlerp(a.q, b.q, e), pinch: lerp(a.pinch, b.pinch, e), curl: e < 0.5 ? a.curl : b.curl };
+      if (ballsIn(handBalls(by, at, BOOM_CLEAR.jointM, null), box.p, back, solids) > 0) return false;
+      if (jointsApart(jointsOf(by, at, at.pinch, at.curl), box.joints) < EJECT.clearM) return false;
+    }
+    return true;
+  };
+  /**
+   * The way of hand `by` onto the Eject key of the boombox at `box`, the carrying wrist at `carrier`, from where the
+   * hand is (`was`); null where there is none. Read once, at the key.
+   */
+  const ejectWay = (by: HandSide, box: EjectBox, half: Vec3, carrier: Vec3, facing: boolean, was: HandPose): EjectWay | null => {
     const normal = rot(box.q, [0, 1, 0]);
-    const facing = TURNS[s[side].turn] === "you";
     // With the door facing us the handle lies across the knuckles. Come from
     // the player side onto the near lip of the key instead of through the grip.
     const point = add(box.p, rot(box.q, [BOOM_KEYS.x.eject + EJECT.outM, BOOM_KEYS.topY + BOOM_KEYS.upM, BOOM_KEYS.z + (facing ? BOOM_KEYS.deepM / 3 : 0)]));
@@ -2004,12 +2031,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // is BOOM_CLEAR.pressJointM and its margin from the body under the keys and from the handle over them, as the
     // hand waits, over the key and on it. MEASURED before this, the hands and the boombox as drawn: on the key the
     // thumb's pad, its root and the middle finger stood 169 points of skin inside the boombox, 5.6 mm, 20 ticks.)
-    const half = held(world, s[side])?.boxHalf ?? [0.225, 0.149, 0.082];
     const back = qConj(box.q);
-    const solids: [Vec3, Vec3][] = [
-      [scale(half, -1), [half[0], BOOM_KEYS.topY, half[2]]],
-      [[-BOOM_CLEAR.handle.halfX, BOOM_KEYS.topY, BOOM_CLEAR.handle.z[0]], [BOOM_CLEAR.handle.halfX, half[1], BOOM_CLEAR.handle.z[1]]],
-    ];
+    const solids = boomSolids(half);
     const inBoom = (at: HandPose): boolean => ballsIn(handBalls(by, at, BOOM_CLEAR.pressJointM, null, (joint) => joint >= 7 && joint <= 9), box.p, back, solids) > 0;
     let best: { ready: HandPose; over: HandPose; on: HandPose; clear: boolean; apart: number; far: number } | null = null;
     for (const down of EJECT.downDeg) {
@@ -2026,36 +2049,142 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // right hand carrying it 0.32 m to its own side, sat back: 1,076 points of the pressing hand's skin inside)
         if (inBoom(ready) || inBoom(over) || inBoom(on)) continue;
         const apart = Math.min(jointsApart(jointsOf(by, over, 0, CURLS.point), box.joints), jointsApart(jointsOf(by, on, 0, CURLS.point), box.joints));
-        const clear = apart >= EJECT.clearM && Math.min(dist(over.p, s[side].p), dist(on.p, s[side].p)) >= APART_M + 0.002;
+        const clear = apart >= EJECT.clearM && Math.min(dist(over.p, carrier), dist(on.p, carrier)) >= APART_M + 0.002;
         if (best === null || (clear && !best.clear) || (clear === best.clear && (clear ? far < best.far - 1e-9 : apart > best.apart + 1e-9))) best = { ready, over, on, clear, apart, far };
       }
     }
-    if (best === null) return;
-    const h = s[by];
-    // (and back the way it came, to where it was: an empty hand does not cross the boombox to its place, B9229, and
-    // MEASURED with the line ending where the hand waits, the left hand carrying: the right hand stayed there,
-    // 1.205 m up, the straight way down to its place not clear)
-    const was: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+    if (best === null) return null;
     // Facing the player, the free wrist starts under the speaker. Clear the
     // end of the case before turning the finger in. Come back the same way.
     const past = (by === "left" ? -1 : 1) * (half[0] + EJECT.pastM);
     const start: HandPose = facing ? { ...was, p: add(box.p, [past, EJECT.upM, EJECT.backM]) } : was;
-    if (facing && dist(start.p, shoulderNow(by, c)) > BOUND_FULL_M - 0.002) return;
-    const around = reachTicks(was.p, start.p);
-    const approach = Math.max(ticks(EJECT.toS), reachTicks(start.p, best.ready.p));
+    if (facing && dist(start.p, shoulderNow(by, c)) > BOUND_FULL_M - 0.002) return null;
+    // THE WAY TO WHERE THE HAND WAITS IS OUT OF THE BOOMBOX TOO (the lead's B9738: "no widening hitboxes or
+    // clipping"). MEASURED before this, a boombox in the right hand, the left hand having given way to behind it:
+    // it went from there to where it waits straight past the boombox's end, 1,073 points of its skin inside on 18
+    // ticks, 38.1 mm. Where the straight way is not clear the hand goes straight up to the height it waits at
+    // first, then across; neither clear: no way.
+    const up: HandPose = { ...start, p: [start.p[0], Math.max(start.p[1], best.ready.p[1]), start.p[2]] };
+    const straight = ejectWayClear(by, box, half, start, best.ready, EJECT.wayLiftM);
+    if (!straight && !(ejectWayClear(by, box, half, start, up, 0) && ejectWayClear(by, box, half, up, best.ready, 0))) return null;
+    return { start, up, ready: best.ready, over: best.over, on: best.on, straight };
+  };
+  /**
+   * SHIFT AND T WITH THE BOOMBOX IN THE HAND: EJECT. The other hand's index fingertip comes down on the boombox's
+   * own Eject key and the shop hears that key as it hears a fingertip of the headset's hands (src/shop/boomkeys.ts:
+   * once for each coming-on). The key's place on the thing is the shop's (BOOM_KEYS), EJECT.outM toward the bar's
+   * end from the key's middle. Of EJECT's ways onto the key the finger takes the one that leaves the pressing
+   * wrist nearest its shoulder among those whose joints stay EJECT.clearM from the carrying hand's and whose wrist
+   * stays APART_M from the carrying wrist; with none such, the one farthest from the carrying hand. No way inside
+   * the reach's bound (BOUND_FULL_M) with every joint out of the boombox (B9229, below): no press.
+   * The carrying hand holds the boombox where it is until the finger is off again. MEASURED without that (the card's
+   * tap as it was, the left hand carrying): the carrying wrist went round the pressing one (APART_M), the boombox
+   * rose and fell 65 mm under the finger and the key was heard twice.
+   *
+   * NO WAY TO THE KEY AS THE BOOMBOX IS CARRIED: IT IS BROUGHT TO HIM FOR THE PRESS (the lead's B9783 and B9790,
+   * Dec 16, 2026: "carrying the box briefly to that pose during the two-handed command then return", "your
+   * one-press pending path only for a genuine miss"). A served boombox is carried in the grip it was taken up in,
+   * and with the cuff over the keys' side every way of the finger is in the carrying hand or in the boombox
+   * (MEASURED, night.later, seed 1987: the second of three in either hand and the third). Read once, at the key:
+   * the place the carrying hand would have it at turned to him (`boomToHim`, what F shows) and the way onto the
+   * key there. With one, the pressing hand goes out past the boombox's end first (MEASURED, F alone: the boombox
+   * turned through the resting hand, 309 points of its skin inside on 8 ticks), the carrying hand brings the
+   * boombox to him, the finger presses as it does for a boombox turned to him, the boombox goes back, the hand
+   * goes back. The carrying wrist turns EJECT.bringDegPerS at the mean. No way there either: nothing moves.
+   * The press is called off (`ejectHeld`) where either hand leaves it.
+   */
+  const eject = (world: Readonly<World>, side: HandSide): void => {
+    const box = ejectBox(world, side);
+    const shape = held(world, s[side]);
+    if (!box || !shape) return;
+    const by = other(side);
+    const h = s[by];
+    const half = shape.boxHalf ?? [0.225, 0.149, 0.082];
+    // (and back the way it came, to where it was: an empty hand does not cross the boombox to its place, B9229, and
+    // MEASURED with the line ending where the hand waits, the left hand carrying: the right hand stayed there,
+    // 1.205 m up, the straight way down to its place not clear)
+    const was: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+    const facing = TURNS[s[side].turn] === "you";
+    let way = ejectWay(by, box, half, s[side].p, facing, was);
+    let bring: { to: HandPose; from: HandPose; ticks: number } | null = null;
+    let rise: HandPose | null = null;
+    if (!way && TURNS[s[side].turn] === "down") {
+      const to = boomToHim(world, side, shape, gripFor(side, shape));
+      const hand = world.hands[side];
+      const inHand = world.hands.more?.[side]?.thing;
+      if (!to || !inHand) return;
+      const back = qConj(hand.wrist.q);
+      const there: EjectBox = { p: add(to.p, rot(to.q, rot(back, sub(inHand.p as Vec3, hand.wrist.p)))), q: qMul(to.q, qMul(back, inHand.q as Quat)), joints: jointsOf(side, { p: to.p, q: to.q }, hand.pinch, hand.curl) };
+      way = ejectWay(by, there, half, to.p, true, was);
+      if (!way) return;
+      // (the hand's way out past the boombox's end is out of the boombox as it is carried now, too: straight, or
+      // straight up to that height first. MEASURED, the second boombox in the right hand: the left hand rests
+      // beside the boombox's end, having given way, and the straight way from there is not clear, the way up is)
+      if (!ejectWayClear(by, box, half, was, way.start, 0)) {
+        const over: HandPose = { ...was, p: [was.p[0], Math.max(was.p[1], way.start.p[1]), was.p[2]] };
+        if (!ejectWayClear(by, box, half, was, over, 0) || !ejectWayClear(by, box, half, over, way.start, 0)) return;
+        rise = over;
+      }
+      const from: HandPose = { p: s[side].p, q: s[side].q, pinch: s[side].pinch, curl: s[side].curl };
+      const turned = 2 * Math.acos(Math.min(1, Math.abs(from.q[0] * to.q[0] + from.q[1] * to.q[1] + from.q[2] * to.q[2] + from.q[3] * to.q[3])));
+      bring = { to, from, ticks: Math.max(reachTicks(from.p, to.p), Math.ceil((turned * 180 * hz) / (Math.PI * EJECT.bringDegPerS))) };
+    }
+    if (!way) return;
+    // The pressing hand's way there, a place at a time, and the same places back.
+    const there: { to: HandPose; ticks: number; lift?: number }[] = [];
+    if (rise) there.push({ to: rise, ticks: reachTicks(was.p, rise.p) }, { to: way.start, ticks: reachTicks(rise.p, way.start.p) });
+    else if (way.start !== was) there.push({ to: way.start, ticks: reachTicks(was.p, way.start.p) });
+    if (way.straight) there.push({ to: way.ready, ticks: Math.max(ticks(EJECT.toS), reachTicks(way.start.p, way.ready.p)), lift: EJECT.wayLiftM });
+    else there.push({ to: way.up, ticks: reachTicks(way.start.p, way.up.p) }, { to: way.ready, ticks: Math.max(ticks(EJECT.toS), reachTicks(way.up.p, way.ready.p)) });
+    there.push({ to: way.over, ticks: reachTicks(way.ready.p, way.over.p) });
+    const places = [was, ...there.map((ph) => ph.to)];
+    const back: Phase[] = [{ to: way.over, ticks: ticks(EJECT.backS), eject: 0 }];
+    for (let i = there.length - 1; i >= 0; i--) back.push({ to: places[i], ticks: there[i].ticks, tap: true, eject: 0, ...(i === 0 ? { then: "free" as Mode } : {}) });
+    const wait = bring ? bring.ticks : 0;
+    const line: Phase[] = [];
+    const outs = rise ? 2 : 1;
+    there.forEach((ph, i) => {
+      line.push({ ...ph, eject: i + 1 });
+      // (the boombox comes to him while the hand waits out past its end)
+      if (i === outs - 1 && bring) line.push({ ticks: wait, eject: outs });
+    });
+    line.push({ to: way.on, ticks: ticks(EJECT.pressS), eject: back.length }, { ticks: ticks(EJECT.holdS), eject: back.length });
+    back.forEach((ph, i) => {
+      // (and goes back before the hand does)
+      if (i === back.length - outs && bring) line.push({ ticks: wait, eject: 0 });
+      line.push(ph);
+    });
     h.mode = "reach";
-    play(h, [
-      ...(facing ? [{ to: start, ticks: around }] : []),
-      { to: best.ready, ticks: approach, lift: 0.02 },
-      { to: best.over, ticks: reachTicks(best.ready.p, best.over.p) },
-      { to: best.on, ticks: ticks(EJECT.pressS) },
-      { ticks: ticks(EJECT.holdS) },
-      { to: best.over, ticks: ticks(EJECT.backS) },
-      { to: best.ready, ticks: reachTicks(best.over.p, best.ready.p), tap: true },
-      { to: start, ticks: approach, then: facing ? undefined : "free", tap: true },
-      ...(facing ? [{ to: was, ticks: around, then: "free" as Mode, tap: true }] : []),
-    ]);
-    play(s[side], [{ ticks: h.line.reduce((n, ph) => n + ph.ticks, 0) }]);
+    play(h, line);
+    const whole = line.reduce((n, ph) => n + ph.ticks, 0);
+    if (bring) {
+      const out = there.slice(0, outs).reduce((n, ph) => n + ph.ticks, 0);
+      play(s[side], [{ ticks: out, eject: 1 }, { to: bring.to, ticks: wait, eject: 1 }, { ticks: whole - 2 * out - 2 * wait, eject: 1 }, { to: bring.from, ticks: wait, eject: 1 }, { ticks: out, eject: 1 }]);
+    } else play(s[side], [{ ticks: whole, eject: 1 }]);
+    s.ejecting = { side, id: shape.id, back };
+  };
+  /**
+   * AN EJECT PRESS IS CALLED OFF WHERE EITHER HAND LEAVES IT (the lead's B9790: "guard against release, different
+   * IDs, a second tap, leaving or resetting, and occupied hands; no stale surprise"). Each tick of a press: the
+   * carrying hand still carries that boombox on the press's own line and the other hand is still on its line,
+   * empty. Where not, the pressing hand comes away by the places it has passed, as many as it has passed, and the
+   * carrying hand's line ends (it carries by the pointer again, or does what took it off). A second Shift and T
+   * during a press starts nothing (`ejectBox`: both hands at rest).
+   */
+  const ejectHeld = (world: Readonly<World>): void => {
+    const e = s.ejecting;
+    if (!e) return;
+    const h = s[e.side];
+    const o = s[other(e.side)];
+    const carries = h.line[0]?.eject !== undefined && h.mode === "carry" && h.holds === e.id && world.hands[e.side].holds === e.id;
+    const presses = o.line[0]?.eject !== undefined && o.mode === "reach" && o.holds === null;
+    if (carries && presses) return;
+    if (presses) {
+      const keep = o.line[0].eject ?? 0;
+      play(o, keep > 0 ? e.back.slice(e.back.length - keep) : o.line.filter((ph) => ph.to !== undefined));
+    }
+    if (h.line[0]?.eject !== undefined) play(h, []);
+    s.ejecting = null;
   };
   /**
    * The wrist that has a hanging handle in the hands' own grip of it (grips.ts, chainGripFor: the handle upright
@@ -3629,6 +3758,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (event.type === "down" && s.button) s.buttonHand = s.active;
         if (event.type === "up" || event.type === "cancel") delete s.buttonHand;
       }
+      // (an Eject press that a hand has left, by this tick's keys and button too, is called off before either moves)
+      ejectHeld(world);
       // The engine advanced without this source (e.g. tracked hands). An R/L
       // key-up in the headset never reaches the mouse. Retire its old hold
       // on the skipped tick, before reading the headset's last contact.

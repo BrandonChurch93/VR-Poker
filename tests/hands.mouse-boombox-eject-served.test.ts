@@ -21,7 +21,7 @@ import { dist } from "../src/hands/math";
 import { BOUND } from "../src/hands/reach";
 import { jointsOf } from "../src/hands/skeleton";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
-import { BOOM_TAKE, EJECT, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { EJECT, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { BOOM_DOOR, doorShareOf } from "../src/shop/boomdoor";
@@ -164,8 +164,9 @@ const watch = (n: Night, held: HandSide, ticks: number, each?: (i: number) => vo
   const by = otherOf(held);
   const at0 = moreOf(n.world)[held].thing;
   const start: Vec3 | null = at0 ? [at0.p[0], at0.p[1], at0.p[2]] : null;
-  const read = { keys: new Set<string>(), onTicks: 0, comings: 0, firstOn: -1, lastOn: -1, movedOnM: 0, movedM: 0, farM: 0, apartM: Infinity, byMovedM: 0 };
+  const read = { keys: new Set<string>(), onTicks: 0, comings: 0, firstOn: -1, lastOn: -1, movedOnM: 0, movedM: 0, endM: 0, farM: 0, apartM: Infinity, byMovedM: 0, backAt: -1, heldTurnDeg: 0, heldStepM: 0, heldFarM: 0 };
   const by0: Vec3 = [...n.world.hands[by].wrist.p] as Vec3;
+  let heldWas = { p: [...n.world.hands[held].wrist.p] as Vec3, q: [...n.world.hands[held].wrist.q] };
   let was = false;
   let onAt: Vec3 | null = null;
   for (let i = 0; i < ticks; i++) {
@@ -189,11 +190,20 @@ const watch = (n: Night, held: HandSide, ticks: number, each?: (i: number) => vo
     }
     was = on;
     if (t && start) read.movedM = Math.max(read.movedM, dist(t.p as Vec3, start));
+    read.endM = t && start ? dist(t.p as Vec3, start) : Infinity;
+    // (the carrying wrist: its most turn and its most way in a tick, and its farthest from its leaned shoulder)
+    const w = n.world.hands[held].wrist;
+    read.heldTurnDeg = Math.max(read.heldTurnDeg, (2 * Math.acos(Math.min(1, Math.abs(w.q[0] * heldWas.q[0] + w.q[1] * heldWas.q[1] + w.q[2] * heldWas.q[2] + w.q[3] * heldWas.q[3]))) * 180) / Math.PI);
+    read.heldStepM = Math.max(read.heldStepM, dist(w.p, heldWas.p));
+    heldWas = { p: [...w.p] as Vec3, q: [...w.q] };
     const head = n.world.hands.head.p;
     const S = shoulderOf(by, config);
     read.farM = Math.max(read.farM, dist(n.world.hands[by].wrist.p, [S[0] + head[0] - seatHead[0], S[1] + head[1] - seatHead[1], S[2] + head[2] - seatHead[2]]));
     read.apartM = Math.min(read.apartM, handsApart(n));
     read.byMovedM = Math.max(read.byMovedM, dist(n.world.hands[by].wrist.p, by0));
+    if (dist(n.world.hands[by].wrist.p, by0) >= 0.002) read.backAt = i + 1;
+    const SH = shoulderOf(held, config);
+    read.heldFarM = Math.max(read.heldFarM, dist(w.p, [SH[0] + head[0] - seatHead[0], SH[1] + head[1] - seatHead[1], SH[2] + head[2] - seatHead[2]]));
   }
   return read;
 };
@@ -204,8 +214,21 @@ const pressT = (n: Night) => {
   n.key("tip", false);
   n.step(60);
 };
+/** The tick of a brought press the button is let go at in the row of the press called off (MEASURED: the boombox is at him, 101.6 mm from where it was, the finger on its way; it is on the key at tick 63). OWN NUMBER of that row. SEEN RED without `ejectHeld`: the hand went on, 474.7 mm from its rest against 289.9 at the let-go. */
+const LET_GO_AT = 30;
 /** The pressing takes this long at the most, ticks (MEASURED: the finger is off the key by tick 60 and the hand at its rest by 110). */
 const PRESS_TICKS = 150;
+/**
+ * A boombox BROUGHT TO HIM for the press (the lead's B9783; `eject`): the watch is this much longer, ticks, the
+ * hand going out past the boombox's end, the boombox coming to him and both going back. OWN NUMBER of these rows.
+ */
+const BROUGHT_TICKS = 240;
+/**
+ * The carrying wrist's most turn in a tick while the boombox is brought, degrees: the mean of EJECT.bringDegPerS and
+ * 1.875 times that at the middle of the line's eased way (30 u^2 (1 - u)^2 at a half). OWN BAR of these rows.
+ * (First written with 1.5, a smoothstep's middle, which the line's ease is not: MEASURED 7.44 against 6.05.)
+ */
+const BRING_DEG_A_TICK = (EJECT.bringDegPerS / config.clock.tickHz) * 1.875 + 0.05;
 
 beforeAll(async () => {
   await readTheList();
@@ -223,23 +246,30 @@ const yawOf = (n: Night, side: HandSide): number => {
   return Math.round((2 * Math.atan2(q[1], q[3]) * 180) / Math.PI);
 };
 /** Shift and T, the key down eight ticks (a quick tap of the page's keys), and the press watched to its end. */
-const eject = (n: Night, held: HandSide) => {
+const eject = (n: Night, held: HandSide, more = 0, each?: (i: number) => void) => {
   const by = otherOf(held);
   const rest: Vec3 = [...n.world.hands[by].wrist.p] as Vec3;
   const s0 = n.sounds().length;
   shiftT(n, true);
-  const read = watch(n, held, PRESS_TICKS + 120, (i) => {
+  const read = watch(n, held, PRESS_TICKS + 120 + more, (i) => {
     if (i === 8) shiftT(n, false);
+    each?.(i);
   });
   return { read, by, rest, tape: tapeSounds(n, s0) };
 };
 /** What every row holds of one press: the other hand's fingertip on Eject once, heard once, the boombox still, the wrist within the bound and back at its rest. */
-const holdsThePress = (n: Night, held: HandSide, r: ReturnType<typeof eject>, label: string) => {
+const holdsThePress = (n: Night, held: HandSide, r: ReturnType<typeof eject>, label: string, brought = false) => {
   expect([...r.read.keys], `${label}: the key the fingertip came onto`).toEqual([`${r.by}:eject`]);
   expect(r.read.comings, `${label}: comings onto the key`).toBe(1);
   expect(r.tape.filter((id) => id === "tape.buttons"), `${label}: the key heard`).toHaveLength(1);
   expect(r.read.movedOnM, `${label}: the boombox under the finger`).toBeLessThan(0.001);
-  expect(r.read.movedM, `${label}: the boombox through the press`).toBeLessThan(0.001);
+  // (as it is carried, the boombox is still through the whole press; brought to him, it is back where it was at the end)
+  if (brought) {
+    expect(r.read.movedM, `${label}: the boombox was brought to him`).toBeGreaterThan(0.05);
+    expect(r.read.heldTurnDeg, `${label}: the carrying wrist's most turn in a tick, degrees`).toBeLessThanOrEqual(BRING_DEG_A_TICK);
+    expect(r.read.heldFarM, `${label}: the carrying wrist from its shoulder`).toBeLessThanOrEqual(BOUND_M);
+  } else expect(r.read.movedM, `${label}: the boombox through the press`).toBeLessThan(0.001);
+  expect(r.read.endM, `${label}: the boombox where it was, the press over`).toBeLessThan(0.001);
   expect(r.read.farM, `${label}: the pressing wrist from its shoulder`).toBeLessThanOrEqual(BOUND_M);
   expect(n.world.hands[held].holds, `${label}: the boombox still in the hand`).toBe(n.box()!.id);
   expect(dist(n.world.hands[r.by].wrist.p, r.rest), `${label}: the pressing hand back at its rest`).toBeLessThan(0.002);
@@ -273,9 +303,13 @@ const takenOnce = (nth: number, which: "own" | "across") => {
  * ("keep that one on the red branch and name it as an open defect"): red on
  * scratch/shop_wire_builder-eject-served-on-8c9525d1 (28d19b9), where the grasp put the cuff over the keys' side
  * and every pose of the finger out of the boombox was 14.5 mm at the most from the carrying hand's joints
- * (EJECT.clearM 30 mm). With the handle taken from the side away from the keys (BOOM_TAKE, `grab`) it is a row as
- * the others are; what a press does at a grip that leaves no way is held by the row at the foot.
+ * (EJECT.clearM 30 mm). SEEN RED again Dec 16, 2026, the grasp as it was and no bringing: the second in either
+ * hand and the third, no key (3 failed, 3 passed). The grasp stays as it was (the lead's B9783: "do not turn the
+ * wrist backwards for Eject"); where there is no way to the key as the boombox is carried it is BROUGHT TO HIM for
+ * the press and taken back (`eject`). Which rows are brought is said here and held: the first boombox is pressed
+ * as it is carried, still through the whole press.
  */
+const BROUGHT = new Set(["1 own", "2 own", "1 across"]);
 const ROWS: readonly (readonly [number, "own" | "across"])[] = [[0, "own"], [1, "own"], [2, "own"], [0, "across"], [1, "across"]];
 
 describe("Shift and T on each of three served boomboxes, first take (B9701, B9709)", () => {
@@ -286,9 +320,11 @@ describe("Shift and T on each of three served boomboxes, first take (B9701, B970
       const yaw = yawOf(n, side);
       expect(n.world.shop?.tapeDoorOpen).toBe(false);
       const u0 = n.uses().length;
-      const first = eject(n, side);
+      const brought = BROUGHT.has(`${nth} ${which}`);
+      const first = eject(n, side, brought ? BROUGHT_TICKS : 0);
       console.log(`MEASURED boombox ${nth + 1} of 3, the ${side} hand, ${yaw} degrees round in the hand: first Shift and T comings ${first.read.comings}, keys [${[...first.read.keys].join(" ")}], on from tick ${first.read.firstOn} to ${first.read.lastOn}, the pressing wrist ${(first.read.farM * 1000).toFixed(0)} mm from its shoulder at the most (bound ${(BOUND_M * 1000).toFixed(0)}), the hands' joints ${(first.read.apartM * 1000).toFixed(1)} mm apart at the least (EJECT.clearM ${(EJECT.clearM * 1000).toFixed(0)}), door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"}`);
-      holdsThePress(n, side, first, "the first Shift and T");
+      console.log(`  ${brought ? "BROUGHT TO HIM" : "AS IT IS CARRIED"}: the boombox went ${(first.read.movedM * 1000).toFixed(1)} mm at the most and ended ${(first.read.endM * 1000).toFixed(2)} mm from where it was; the carrying wrist's most turn in a tick ${first.read.heldTurnDeg.toFixed(2)} degrees (bar ${BRING_DEG_A_TICK.toFixed(2)}), most way in a tick ${(first.read.heldStepM * 1000).toFixed(1)} mm, ${(first.read.heldFarM * 1000).toFixed(0)} mm from its shoulder at the most; the pressing hand back at its rest by tick ${first.read.backAt}`);
+      holdsThePress(n, side, first, "the first Shift and T", brought);
       expect(n.uses().slice(u0), "no use but the key's own").toEqual([]);
       expect(n.world.shop?.boomboxPlaying).toBe(false);
       expect(n.world.shop?.tapeDoorOpen).toBe(true);
@@ -300,29 +336,30 @@ describe("Shift and T on each of three served boomboxes, first take (B9701, B970
       pressT(n);
       expect(n.world.shop?.boomboxPlaying, "T stops").toBe(false);
       expect(n.world.shop?.tapeDoorOpen).toBe(false);
-      const again = eject(n, side);
+      const again = eject(n, side, brought ? BROUGHT_TICKS : 0);
       console.log(`MEASURED boombox ${nth + 1} of 3: second Shift and T comings ${again.read.comings}, the hands' joints ${(again.read.apartM * 1000).toFixed(1)} mm apart at the least, door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"}`);
-      holdsThePress(n, side, again, "the second Shift and T");
+      holdsThePress(n, side, again, "the second Shift and T", brought);
       expect(n.world.shop?.tapeDoorOpen).toBe(true);
       expect(doorShareOf(n.world)).toBe(1);
     }, 120_000);
   }
 
-  // THE CONTROL (B9724): a grip that leaves the finger no free way. FIXTURE, MADE UP: the second boombox taken by
-  // the left hand, the hand on its side, with the turn of the take switched off for that take (BOOM_TAKE.on), so
-  // the grasp is the one that was: -6 degrees round in the hand, the cuff over the keys' side.
-  it("a grip that leaves no free way to the key (boombox 2 of 3 in the left hand, taken as it was before BOOM_TAKE): Shift and T opens nothing, nothing is heard, the other hand stays where it rests; T plays and stops", () => {
-    BOOM_TAKE.on = false;
-    let taken: ReturnType<typeof takenOnce>;
-    try {
-      taken = takenOnce(1, "own");
-    } finally {
-      BOOM_TAKE.on = true;
-    }
+  // THE CONTROL (B9724, B9783: "if unreachable keep a real missed press"): no way to the key as the boombox is
+  // carried, and none with it brought to him. FIXTURE, MADE UP: the second boombox in the left hand, the hand on
+  // its side (no way as it is carried), and the finger's ways onto a boombox turned to him (EJECT.frontDeg) taken
+  // away for the press. Nothing moves: not the boombox, not the other hand.
+  it("no way to the key as it is carried nor brought to him (boombox 2 of 3 in the left hand; MADE UP: the ways onto a boombox turned to him taken away): Shift and T opens nothing, nothing is heard, the other hand and the boombox stay where they are; T plays and stops", () => {
+    const taken = takenOnce(1, "own");
     const { n, side } = taken;
     expect(side).toBe("left");
     const u0 = n.uses().length;
-    const r = eject(n, side);
+    const ways = EJECT.frontDeg.splice(0);
+    let r: ReturnType<typeof eject>;
+    try {
+      r = eject(n, side);
+    } finally {
+      EJECT.frontDeg.push(...ways);
+    }
     console.log(`MEASURED the control, boombox 2 of 3 in the left hand, ${yawOf(n, side)} degrees round: comings ${r.read.comings}, keys [${[...r.read.keys].join(" ")}], tape sounds [${r.tape.join(" ")}], the other wrist moved ${(r.read.byMovedM * 1000).toFixed(2)} mm, the boombox ${(r.read.movedM * 1000).toFixed(2)} mm, door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"} (share ${doorShareOf(n.world)})`);
     expect(r.read.comings, "no fingertip comes onto a key").toBe(0);
     expect(r.tape, "nothing of the tape is heard").toEqual([]);
@@ -337,5 +374,52 @@ describe("Shift and T on each of three served boomboxes, first take (B9701, B970
     expect(n.world.shop?.boomboxPlaying, "T plays").toBe(true);
     pressT(n);
     expect(n.world.shop?.boomboxPlaying, "T stops").toBe(false);
+  }, 120_000);
+
+  // THE PRESS CALLED OFF (the lead's B9790: "guard against release, different IDs, a second tap, leaving or
+  // resetting, and occupied hands; no stale surprise"). The second boombox in the left hand, brought to him.
+  it("a second Shift and T while the boombox is being brought, and a third while the finger is over the key, start nothing: one press, heard once, both back where they were", () => {
+    const { n, side } = takenOnce(1, "own");
+    const r = eject(n, side, BROUGHT_TICKS, (i) => {
+      if (i === 60 || i === 140) shiftT(n, true);
+      if (i === 68 || i === 148) shiftT(n, false);
+    });
+    console.log(`MEASURED second and third Shift and T during a brought press: comings ${r.read.comings}, tape sounds [${r.tape.join(" ")}], door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"}, the boombox ended ${(r.read.endM * 1000).toFixed(2)} mm from where it was, the pressing hand back by tick ${r.read.backAt}`);
+    holdsThePress(n, side, r, "Shift and T three times", true);
+    expect(n.world.shop?.tapeDoorOpen).toBe(true);
+  }, 120_000);
+
+  it("the button let go with the boombox brought to him and the finger on its way to the key: the pressing hand goes no farther, no key, nothing heard, the door shut, it comes away to rest empty", () => {
+    const { n, side } = takenOnce(1, "own");
+    const id = n.box()!.id;
+    const by = otherOf(side);
+    const rest: Vec3 = [...n.world.hands[by].wrist.p] as Vec3;
+    const box0: Vec3 = [...moreOf(n.world)[side].thing!.p] as Vec3;
+    let outAtLetGo = 0;
+    let boxAtLetGo = 0;
+    let outAfter = 0;
+    const r = eject(n, side, BROUGHT_TICKS, (i) => {
+      const out = dist(n.world.hands[by].wrist.p, rest);
+      if (i === LET_GO_AT) {
+        outAtLetGo = out;
+        boxAtLetGo = dist(moreOf(n.world)[side].thing!.p as Vec3, box0);
+        n.up();
+      } else if (i > LET_GO_AT) outAfter = Math.max(outAfter, out);
+    });
+    console.log(`MEASURED the button let go at tick ${LET_GO_AT} of a brought press: the boombox had gone ${(boxAtLetGo * 1000).toFixed(1)} mm toward him by then and the pressing hand ${(outAtLetGo * 1000).toFixed(1)} mm from its rest; after it the pressing hand was ${(outAfter * 1000).toFixed(1)} mm from that rest at the most (${(r.read.byMovedM * 1000).toFixed(1)} over the whole); comings ${r.read.comings}, keys [${[...r.read.keys].join(" ")}], tape sounds [${r.tape.join(" ")}], door ${n.world.shop?.tapeDoorOpen ? "open" : "shut"}; the ${side} hand holds ${n.world.hands[side].holds === id ? "the boombox" : String(n.world.hands[side].holds)}, the boombox is ${n.box()!.where}`);
+    expect(boxAtLetGo, "the boombox had left where it was carried").toBeGreaterThan(0.005);
+    expect(outAtLetGo, "the pressing hand had left its rest").toBeGreaterThan(0.05);
+    // (called off, the hand goes back by the places it has passed: never farther from where it was than it was at the let-go)
+    expect(outAfter, "the pressing hand goes no farther toward the key").toBeLessThanOrEqual(outAtLetGo + 0.001);
+    expect(r.read.comings, "no fingertip comes onto a key").toBe(0);
+    expect(r.tape, "nothing of the tape is heard").toEqual([]);
+    expect(n.world.shop?.tapeDoorOpen, "the door stays shut").toBe(false);
+    // (its rest is another now: it had given way to the boombox in the other hand, which is gone)
+    const at: Vec3 = [...n.world.hands[by].wrist.p] as Vec3;
+    n.step(30);
+    expect(dist(n.world.hands[by].wrist.p, at), "the pressing hand at rest").toBeLessThan(0.001);
+    expect(r.read.farM, "the pressing wrist from its shoulder").toBeLessThanOrEqual(BOUND_M);
+    expect(n.world.hands[by].holds).toBeNull();
+    expect(n.world.hands[side].holds, "the carrying hand let it go").toBeNull();
   }, 120_000);
 });
