@@ -459,6 +459,10 @@ export const EJECT = {
   downDeg: [35, 45, 55], turnDeg: [0, -30, 30], clearM: 0.03, readyOutM: 0.2, readyUpM: 0.06,
   // With the cassette toward the player (F): past the speaker's end, up and back toward the seat.
   frontDeg: [60, 90, 120, -60, -90, -120], pastM: 0.145, upM: 0.09, backM: 0.19,
+  // With no way among those (a boombox that lies, and so is carried, turned another way: the second and the third
+  // Sal serves): all round the key, `aroundStepDeg` at a time; the hand's way to where it waits bowed up by the
+  // least of `liftM` that keeps every joint out of the boombox, read at `wayParts` places.
+  aroundStepDeg: 10, aroundDownDeg: [45, 50, 55, 60, 65], wayParts: 8, liftM: [0.02, 0.1, 0.2, 0.3, 0.4],
 };
 /**
  * AN EMPTY HAND KEEPS OUT OF THE BOOMBOX THE OTHER HAND HAS (the lead's B9229; `clearOfBoom` and `eject`, below).
@@ -1988,31 +1992,82 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       [[-BOOM_CLEAR.handle.halfX, BOOM_KEYS.topY, BOOM_CLEAR.handle.z[0]], [BOOM_CLEAR.handle.halfX, half[1], BOOM_CLEAR.handle.z[1]]],
     ];
     const inBoom = (at: HandPose): boolean => ballsIn(handBalls(by, at, BOOM_CLEAR.pressJointM, null, (joint) => joint >= 7 && joint <= 9), box.p, back, solids) > 0;
-    let best: { ready: HandPose; over: HandPose; on: HandPose; clear: boolean; apart: number; far: number } | null = null;
+    type Way = { ready: HandPose; over: HandPose; on: HandPose; clear: boolean; apart: number; far: number };
+    const wayOf = (at: Vec3, down: number, turn: number, leastApartM = 0): Way | null => {
+      const over = ejectPose(by, at, normal, EJECT.offM, (down * Math.PI) / 180, (turn * Math.PI) / 180);
+      const on = ejectPose(by, at, normal, -EJECT.inM, (down * Math.PI) / 180, (turn * Math.PI) / 180);
+      // (beside the bar's end and over it first, then across to the key: the hand comes over the boombox, not through it)
+      const out = norm(sub(over.p, add(at, scale(normal, dot(sub(over.p, at), normal)))));
+      const ready: HandPose = { ...over, p: add(over.p, add(scale(out, EJECT.readyOutM), scale(normal, EJECT.readyUpM))) };
+      const S = shoulderNow(by, c);
+      const far = Math.max(dist(ready.p, S), dist(over.p, S), dist(on.p, S));
+      if (far > BOUND_FULL_M - 0.002) return null;
+      const apart = Math.min(jointsApart(jointsOf(by, over, 0, CURLS.point), box.joints), jointsApart(jointsOf(by, on, 0, CURLS.point), box.joints));
+      if (apart < leastApartM) return null;
+      // (a way that has a joint in the boombox is no way: MEASURED with such a way taken for want of another, the
+      // right hand carrying it 0.32 m to its own side, sat back: 1,076 points of the pressing hand's skin inside)
+      if (inBoom(ready) || inBoom(over) || inBoom(on)) return null;
+      const clear = apart >= EJECT.clearM && Math.min(dist(over.p, s[side].p), dist(on.p, s[side].p)) >= APART_M + 0.002;
+      return { ready, over, on, clear, apart, far };
+    };
+    let best: Way | null = null;
     for (const down of EJECT.downDeg) {
       for (const turn of facing ? EJECT.frontDeg : EJECT.turnDeg) {
-        const over = ejectPose(by, point, normal, EJECT.offM, (down * Math.PI) / 180, (turn * Math.PI) / 180);
-        const on = ejectPose(by, point, normal, -EJECT.inM, (down * Math.PI) / 180, (turn * Math.PI) / 180);
-        // (beside the bar's end and over it first, then across to the key: the hand comes over the boombox, not through it)
-        const out = norm(sub(over.p, add(point, scale(normal, dot(sub(over.p, point), normal)))));
-        const ready: HandPose = { ...over, p: add(over.p, add(scale(out, EJECT.readyOutM), scale(normal, EJECT.readyUpM))) };
-        const S = shoulderNow(by, c);
-        const far = Math.max(dist(ready.p, S), dist(over.p, S), dist(on.p, S));
-        if (far > BOUND_FULL_M - 0.002) continue;
-        // (a way that has a joint in the boombox is no way: MEASURED with such a way taken for want of another, the
-        // right hand carrying it 0.32 m to its own side, sat back: 1,076 points of the pressing hand's skin inside)
-        if (inBoom(ready) || inBoom(over) || inBoom(on)) continue;
-        const apart = Math.min(jointsApart(jointsOf(by, over, 0, CURLS.point), box.joints), jointsApart(jointsOf(by, on, 0, CURLS.point), box.joints));
-        const clear = apart >= EJECT.clearM && Math.min(dist(over.p, s[side].p), dist(on.p, s[side].p)) >= APART_M + 0.002;
-        if (best === null || (clear && !best.clear) || (clear === best.clear && (clear ? far < best.far - 1e-9 : apart > best.apart + 1e-9))) best = { ready, over, on, clear, apart, far };
+        const w = wayOf(point, down, turn);
+        if (w && (best === null || (w.clear && !best.clear) || (w.clear === best.clear && (w.clear ? w.far < best.far - 1e-9 : w.apart > best.apart + 1e-9)))) best = w;
       }
     }
-    if (best === null) return;
     const h = s[by];
     // (and back the way it came, to where it was: an empty hand does not cross the boombox to its place, B9229, and
     // MEASURED with the line ending where the hand waits, the left hand carrying: the right hand stayed there,
     // 1.205 m up, the straight way down to its place not clear)
     const was: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+    // NO WAY AMONG THOSE (the lead's B9672, B9709): a boombox that lay, and so is carried, turned another way than
+    // the first one. MEASURED before this (tests/hands.mouse-boombox-eject-served.test.ts): the second served
+    // boombox is 41 degrees round in the right hand and the third 73; each of the ways above had a joint in the
+    // boombox or the wrist past the bound, and Shift and T did nothing. The key is then looked for all round, and
+    // a way is taken only with every joint out of the boombox and EJECT.clearM from the carrying hand's: as the
+    // hand waits, over the key and on it, and at EJECT.wayParts places of its way from where it rests to where
+    // it waits, AS IT GOES THAT WAY (bowed up midway and turning as it goes; MEASURED with the way straight, as
+    // above: joints in the boombox at 1/8 and 2/8 of it), within the same bound. With none such there is still
+    // no press: nothing is opened without the finger (MEASURED so the second boombox in the LEFT hand, -6 degrees
+    // round: every pose out of the boombox is 14.5 mm at the most from the carrying hand's joints).
+    let allRound = false;
+    let bow = 0.02;
+    if (best === null && !facing) {
+      // (the way as the hand goes it: from where it rests to where it waits, bowed up by `lift` midway and turning
+      // as it goes, then straight in over the key; the least bow of EJECT.liftM that keeps every joint out)
+      const S = shoulderNow(by, c);
+      const liftOf = (w: Way): number | null => {
+        const free = (at: HandPose): boolean => dist(at.p, S) <= BOUND_FULL_M - 0.002 && !inBoom(at) && jointsApart(jointsOf(by, at, 0, CURLS.point), box.joints) >= EJECT.clearM;
+        for (let k = 1; k < EJECT.wayParts; k++) {
+          if (!free({ ...w.over, p: add(w.ready.p, scale(sub(w.over.p, w.ready.p), k / EJECT.wayParts)) })) return null;
+        }
+        for (const lift of EJECT.liftM) {
+          let ok = true;
+          for (let k = 1; k <= EJECT.wayParts && ok; k++) {
+            const e = k / EJECT.wayParts;
+            const p = add(add(was.p, scale(sub(w.ready.p, was.p), e)), [0, lift * Math.sin(Math.PI * e), 0]);
+            ok = free({ ...w.ready, p, q: qSlerp(was.q, w.ready.q, e) });
+          }
+          if (ok) return lift;
+        }
+        return null;
+      };
+      // (first a way that is clear; with none, the one whose wrist is the farthest from the carrying wrist)
+      let wrists = -1;
+      for (const down of EJECT.aroundDownDeg) {
+        for (let turn = -180; turn < 180; turn += EJECT.aroundStepDeg) {
+          const w = wayOf(point, down, turn, EJECT.clearM);
+          const lift = w ? liftOf(w) : null;
+          if (!w || lift === null) continue;
+          const ws = Math.min(dist(w.over.p, s[side].p), dist(w.on.p, s[side].p));
+          if (best === null || (w.clear && !best.clear) || (w.clear === best.clear && (w.clear ? w.far < best.far - 1e-9 : ws > wrists + 1e-9))) { best = w; wrists = ws; bow = lift; }
+        }
+      }
+      allRound = best !== null;
+    }
+    if (best === null) return;
     // Facing the player, the free wrist starts under the speaker. Clear the
     // end of the case before turning the finger in. Come back the same way.
     const past = (by === "left" ? -1 : 1) * (half[0] + EJECT.pastM);
@@ -2023,13 +2078,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.mode = "reach";
     play(h, [
       ...(facing ? [{ to: start, ticks: around }] : []),
-      { to: best.ready, ticks: approach, lift: 0.02 },
+      { to: best.ready, ticks: approach, lift: bow },
       { to: best.over, ticks: reachTicks(best.ready.p, best.over.p) },
       { to: best.on, ticks: ticks(EJECT.pressS) },
       { ticks: ticks(EJECT.holdS) },
       { to: best.over, ticks: ticks(EJECT.backS) },
       { to: best.ready, ticks: reachTicks(best.over.p, best.ready.p), tap: true },
-      { to: start, ticks: approach, then: facing ? undefined : "free", tap: true },
+      { to: start, ticks: approach, then: facing ? undefined : "free", tap: true, ...(allRound ? { lift: bow } : {}) },
       ...(facing ? [{ to: was, ticks: around, then: "free" as Mode, tap: true }] : []),
     ]);
     play(s[side], [{ ticks: h.line.reduce((n, ph) => n + ph.ticks, 0) }]);
