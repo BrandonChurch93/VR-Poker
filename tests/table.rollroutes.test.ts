@@ -3,7 +3,7 @@
 // no night and no hand. They show what the reading in tests/table.rollroutes.ts answers, and nothing about the game.
 // The dealer's own reading (`lacks`, `rollLacks`) is inside tests/table.awardride.test.ts and is not read here.
 import { describe, expect, it } from "vitest";
-import { heldBackLacks, ownLacks, routeOf, routesOf, type RouteRow } from "./table.rollroutes";
+import { heldBackLacks, ownLacks, ownMoneyLacks, ownOwnerFaults, routeOf, routesOf, type OwnPiece, type RouteRow } from "./table.rollroutes";
 
 const MEN = ["Sal", "Vince", "Donnie"] as const;
 const LAY = [-0.2655, 0.767, 0.008] as const;
@@ -244,5 +244,86 @@ describe("a sending the table withdrew is no break the dealer carried, by the ta
     expect(heldBackLacks(rows[0]!, rows, "Sal", MEN, 5, 600, dealerLacks)).toEqual([]);
     expect(routeOf(ownRoll({ held: wRoll().held }), "Sal", MEN)).toBe("unclassified");
     expect(routeOf(wRoll({ own: ownRoll().own }), "Sal", MEN)).toBe("unclassified");
+  });
+});
+
+// THE DEALER'S OWN ROLL (the lead's B9601, B9616 and B9617, Dec 16, 2026: "Only unspent residual change goes back to
+// its owner/spot pile. Paid stacks rest owner null/spot pot; in the call of six that's all five opened plus the
+// separate loose one. Check every one. Preserve own-break, touch, exclusion of others and change verification").
+// CONSTRUCTED rows with the numbers MEASURED on the joiner's 89ca93237e (tests/table.awardride.test.ts, seed 1987:
+// roll.Sal.0 sent 61363, touch +21, let go +24, bone 59.2 mm, four ticks where it lay; Sal.15 to Sal.19 out of the
+// roll and Sal.1 that lay, all six "call", at rest no one's in the pot). They show what the reading answers, and
+// nothing about the game.
+const SAL_LAY = [-0.155, 0.767, -0.34] as const;
+const salRoll = (over: Partial<RouteRow> = {}): RouteRow => ({ id: "roll.Sal.0", man: "Sal", kind: "roll_in", sent: 61363, letGo: 61387, steps: "hand", giver: true, grip: Array.from({ length: 4 }, (_, k) => ({ tick: 61384 + k, part: "rides", boneMm: 59.2, at: SAL_LAY })), own: { tick: 61364, owner: "Sal", fromHand: false, lay: SAL_LAY }, restOwner: "Sal", restSpot: "gone", ...over });
+const paidOut = (n: number, boneMm: number, rideBoneMm: number, over: Partial<OwnPiece> = {}): OwnPiece => ({ id: `stack.Sal.${n}`, man: "Sal", kind: "call", sent: 61363, letGo: 61400, steps: "hand", giver: true, own: { tick: 61364, owner: null, fromHand: true, lay: SAL_LAY }, restOwner: "null", restSpot: "pot", boneMm, rideBoneMm, ...over });
+const FIVE = (): OwnPiece[] => [paidOut(15, 52.8, 53.4), paidOut(16, 47.2, 47.8), paidOut(17, 41.7, 42.4), paidOut(18, 36.4, 37.2), paidOut(19, 31.3, 32.2)];
+const loose = (over: Partial<OwnPiece> = {}): OwnPiece => paidOut(1, 57.4, 57.4, { own: { tick: 61364, owner: null, fromHand: false, lay: SAL_LAY }, ...over });
+const unspent = (n: number, man = "Sal", over: Partial<OwnPiece> = {}): OwnPiece => ({ id: `stack.${man}.${n}`, man, kind: "change_out", sent: 61363, letGo: 61400, steps: "hand", giver: true, own: { tick: 61364, owner: man, fromHand: true, lay: SAL_LAY }, restOwner: man, restSpot: "pile", boneMm: 40, rideBoneMm: 41, ...over });
+
+describe("the dealer's own roll is his own break, asked all the own route asks; his stamp with the mark on anything else is still no route (B9617); CONSTRUCTED rows", () => {
+  it("POSITIVE: his own roll, with the mark, his by its id and its owner, is on the own route and lacks nothing; with no mark it is the dealer's route as it was", () => {
+    expect(routeOf(salRoll(), "Sal", MEN)).toBe("own");
+    expect(ownLacks(salRoll(), 60)).toEqual([]);
+    expect(ownOwnerFaults("Sal", "Sal", "roll.Sal.0", "Sal")).toEqual([]);
+    // NEGATIVE CONTROL, THE MARK TAKEN OFF: not on the own route. It is the dealer's, and that route asks a roll CARRIED
+    // (tests/table.awardride.test.ts, `rollLacks`: his exchange in place is "not carried in the grip" there).
+    expect(routeOf(salRoll({ own: undefined }), "Sal", MEN)).toBe("dealer");
+    expect(ownLacks(salRoll({ own: undefined }), 60)).toEqual(["no mark of an own break"]);
+  });
+
+  it("NEGATIVE CONTROLS, EXCLUSION OF OTHERS: the dealer's stamp with an own mark on another man's roll, on a roll whose owner is not read as his, on a piece of another seat, or on a withdrawn sending is UNCLASSIFIED, and OWNER names it", () => {
+    const others = [
+      salRoll({ id: "roll.Vince.0", own: { tick: 61364, owner: "Vince", fromHand: false, lay: SAL_LAY } }),
+      salRoll({ id: "roll.Vince.0" }),
+      salRoll({ own: { tick: 61364, owner: "Vince", fromHand: false, lay: SAL_LAY } }),
+      salRoll({ own: { tick: 61364, owner: null, fromHand: false, lay: SAL_LAY } }),
+      salRoll({ id: "roll.You.0", own: { tick: 61364, owner: "You", fromHand: false, lay: SAL_LAY } }),
+      salRoll({ held: { broke: 61364, ticks: 3 } }),
+      unspent(18, "Vince", { man: "Sal" }),
+    ];
+    expect(others.map((r) => routeOf(r, "Sal", MEN))).toEqual(others.map(() => "unclassified"));
+    // His own change (a stack of his, the mark, his stamp) is on the own route; a man's own stays the own route.
+    expect([routeOf(unspent(18), "Sal", MEN), routeOf(ownRoll(), "Sal", MEN), routeOf(ownChange(), "Sal", MEN)]).toEqual(["own", "own", "own"]);
+    const s = routesOf([salRoll(), ...others.map((r, k) => ({ ...r, sent: 70000 + k }))], "Sal", MEN);
+    expect([s.own.length, s.unclassified.length, s.dealer.length, s.missing, s.twice.length]).toEqual([1, 7, 0, [], 0]);
+    // OWNER (the stationary exchange's line): the dealer's stamp on another's roll, or on one with no owner read.
+    expect(ownOwnerFaults("Sal", "Sal", "roll.Vince.0", "Vince")).toEqual(["OWNER the stamp's man Sal, the roll's owner Vince", "OWNER the stamp's man is the dealer and the roll's owner is Vince: the dealer's own break is of his own roll alone", "OWNER roll.Vince.0 is not a roll of Sal's"]);
+    expect(ownOwnerFaults("Sal", "Sal", "roll.Sal.0", null)).toEqual(["OWNER the stamp's man is the dealer and the roll's owner is null: the dealer's own break is of his own roll alone"]);
+    expect(ownOwnerFaults("Sal", "Sal", "roll.Vince.0", "Sal")).toEqual(["OWNER roll.Vince.0 is not a roll of Sal's"]);
+    // A man who is not the dealer: word for word what was asked before.
+    expect(ownOwnerFaults("Vince", "Sal", "roll.Vince.0", "Vince")).toEqual([]);
+    expect(ownOwnerFaults("Vince", "Sal", "roll.Vince.0", null)).toEqual([]);
+    expect(ownOwnerFaults("Vince", "Sal", "roll.Donnie.0", "Donnie")).toEqual(["OWNER the stamp's man Vince, the roll's owner Donnie", "OWNER roll.Donnie.0 is not a roll of Vince's"]);
+  });
+
+  it("THE MONEY, POSITIVE: the call of six (all five out of the roll and the loose one paid, no one's, in the pot), and a push of three with two unspent back in his piles, lack nothing", () => {
+    expect(ownMoneyLacks(salRoll(), [...FIVE(), loose()], 5, 60)).toEqual([]);
+    expect(ownMoneyLacks(salRoll(), [...FIVE().slice(0, 3), unspent(18), unspent(19)], 5, 60)).toEqual([]);
+  });
+
+  it("THE MONEY, NEGATIVE CONTROLS: every stack is checked; each one fault is named", () => {
+    const five = (i: number, over: Partial<OwnPiece>) => FIVE().map((x, k) => (k === i ? { ...x, ...over } : x));
+    // A paid stack out of the roll back in his pile; each of the five in turn.
+    for (let i = 0; i < 5; i++) expect(ownMoneyLacks(salRoll(), [...five(i, { restOwner: "Sal", restSpot: "pile" }), loose()], 5, 60)).toEqual([`REST stack.Sal.${15 + i} (paid, out of the roll) rests owner Sal, spot pile: a paid stack is no one's, in the pot`]);
+    // The loose one back in his pile; in the pot but still his; never read to its rest.
+    expect(ownMoneyLacks(salRoll(), [...FIVE(), loose({ restOwner: "Sal", restSpot: "pile" })], 5, 60)).toEqual(["REST stack.Sal.1 (paid, it lay) rests owner Sal, spot pile: a paid stack is no one's, in the pot"]);
+    expect(ownMoneyLacks(salRoll(), [...FIVE(), loose({ restOwner: "Sal", restSpot: "pot" })], 5, 60)).toEqual(["REST stack.Sal.1 (paid, it lay) rests owner Sal, spot pot: a paid stack is no one's, in the pot"]);
+    expect(ownMoneyLacks(salRoll(), [...five(2, { restOwner: undefined, restSpot: undefined }), loose()], 5, 60)).toEqual(["REST stack.Sal.17 (paid, out of the roll) is not read to its rest"]);
+    // Unspent change in the pot, another's, or not read.
+    expect(ownMoneyLacks(salRoll(), [...FIVE().slice(0, 3), unspent(18, "Sal", { restOwner: "null", restSpot: "pot" }), unspent(19)], 5, 60)).toEqual(["REST stack.Sal.18 (unspent change) rests owner null, spot pot: unspent change is Sal's, in his piles"]);
+    expect(ownMoneyLacks(salRoll(), [...FIVE().slice(0, 3), unspent(18, "Sal", { restOwner: "Vince" }), unspent(19)], 5, 60)).toEqual(["REST stack.Sal.18 (unspent change) rests owner Vince, spot pile: unspent change is Sal's, in his piles"]);
+    expect(ownMoneyLacks(salRoll(), [...FIVE().slice(0, 3), unspent(18, "Sal", { restOwner: undefined }), unspent(19)], 5, 60)).toEqual(["REST stack.Sal.18 (unspent change) is not read to its rest"]);
+    // The count: four out of a roll worth five; six.
+    expect(ownMoneyLacks(salRoll(), [...FIVE().slice(0, 4), loose()], 5, 60)).toEqual(["COUNT 4 stacks out of the roll (paid 4, unspent 0) for a roll worth 5"]);
+    expect(ownMoneyLacks(salRoll(), [...FIVE(), unspent(20), loose()], 5, 60)).toEqual(["COUNT 6 stacks out of the roll (paid 5, unspent 1) for a roll worth 5"]);
+    // The touch: no steps of his hand; over the bar at the touch (the first cut's 61.3 / 62.6); over it on the ride alone; never touched; the loose one (65.8).
+    expect(ownMoneyLacks(salRoll(), [...five(0, { steps: "alone" }), loose()], 5, 60)).toEqual(["TOUCH stack.Sal.15 has no hand's steps (alone)"]);
+    expect(ownMoneyLacks(salRoll(), [...five(0, { boneMm: 61.3, rideBoneMm: 62.6 }), loose()], 5, 60)).toEqual(["TOUCH stack.Sal.15 no bone of Sal's within 60 mm: at its touch 61.3 mm, on its ride most 62.6 mm"]);
+    expect(ownMoneyLacks(salRoll(), [...five(4, { rideBoneMm: 60.1 }), loose()], 5, 60)).toEqual(["TOUCH stack.Sal.19 no bone of Sal's within 60 mm: at its touch 31.3 mm, on its ride most 60.1 mm"]);
+    expect(ownMoneyLacks(salRoll(), [...five(1, { boneMm: NaN, rideBoneMm: 0 }), loose()], 5, 60)).toEqual(["TOUCH stack.Sal.16 no bone of Sal's within 60 mm: at its touch NaN mm, on its ride most 0.0 mm"]);
+    expect(ownMoneyLacks(salRoll(), [...FIVE(), loose({ boneMm: 65.8, rideBoneMm: 65.8 })], 5, 60)).toEqual(["TOUCH stack.Sal.1 no bone of Sal's within 60 mm: at its touch 65.8 mm, on its ride most 65.8 mm"]);
+    // The bar itself is not widened: exactly 60 passes, as in the question asked of Vince and Donnie.
+    expect(ownMoneyLacks(salRoll(), [...five(0, { boneMm: 60, rideBoneMm: 60 }), loose()], 5, 60)).toEqual([]);
   });
 });
