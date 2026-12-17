@@ -32,6 +32,7 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import { LastSteps } from "./laststep";
 import type { WorkedUse } from "./hears";
+import { cameraAtSnap } from "./printpicture";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
@@ -849,6 +850,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           note("work", use);
           if (usableNow(engine, use.item)) {
             giveUse(engine, use, named, orders.get(heard));
+            // THE SNAP'S OWN CAMERA AT THE FLASH (the lead's B9519): the pose the snap's man was read on, kept for the print's picture.
+            if (use.item === "camera" && use.kind === "snap") {
+              const at = cameraAtSnap(world, orders.get(heard));
+              if (at) engine.noteSnapLens(at);
+            }
             // ONE ACTUAL FLICK (the lead's B8051): the hand that holds a lighter lit it on this tick. The talk's own
             // name `lighter.flick` (C9.m01) is raised once, as `peanut.eat` is, and goes to the game by the giver.
             if (use.item === "lighter" && use.kind === "flick" && engine.raiseTableName("lighter.flick")) byHands.push({ tick: safeTick, by: "work", what: "lighter.flick" });

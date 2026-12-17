@@ -144,22 +144,87 @@ export const lensOf = (camera: Readonly<Pick<Thing, "p" | "q">>): { p: Vec3; q: 
   return { p, q };
 };
 
+const isPose = (v: unknown): v is { p: Vec3; q: Quat } => {
+  const o = v as { p?: unknown; q?: unknown } | null | undefined;
+  return !!o && Array.isArray(o.p) && o.p.length === 3 && o.p.every((n) => Number.isFinite(n)) && Array.isArray(o.q) && o.q.length === 4 && o.q.every((n) => Number.isFinite(n));
+};
+
 /**
- * THE LENS A PRINT'S PICTURE IS DRAWN THROUGH, asked once, on the drawn sample that first meets the print's row
- * (src/shop/printpicture3d.ts): the lens, and the hand that holds the camera (left out of the draw). Null with no
- * camera in the room. As it was in printpicture3d.ts until Dec 16, 2026, moved here so that a row with no page can
- * ask it: the FIRST camera in the room that is not away, as it stands on the tick of the sample.
+ * THE CAMERA A SNAP IS WORKED ON, AS IT STANDS ON THE SNAP'S TICK (the lead's B9519, Dec 16, 2026: "capture the
+ * source id and lens pose at flash"). `order` is the order the hand's camera was bought on (src/shop/hears.ts gives
+ * it beside the use). The camera is that order's thing in the room where a hand holds it, else a camera a hand
+ * holds; its pose is the one the snap's man is read on (hears.ts, heldPose): the thing as the hand holds it on this
+ * tick (world.hands.more[side].thing) where the hands write one, else the thing's own row. Null with no camera in a
+ * hand: a snap no hand worked has no lens of its own to keep.
  */
-export const pictureLensOf = (world: Readonly<World>, _row: Readonly<Pick<ShopPrint, "id" | "tick">>): { lens: { p: Vec3; q: Quat }; hand: HandSide | null } | null => {
+export const cameraAtSnap = (world: Readonly<World>, order: string | undefined): { order: string | null; p: Vec3; q: Quat; hand: HandSide } | null => {
   const list = world.things?.list;
   if (!Array.isArray(list)) return null;
+  let found: Thing | null = null;
+  let side: HandSide | null = null;
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     if (!t || t.kind !== "camera" || t.where === "away") continue;
-    const lens = lensOf(t);
-    return lens === null ? null : { lens, hand: holdingHand(world, t) };
+    const hand = holdingHand(world, t);
+    if (hand === null) continue;
+    const bought = (t.data as { bought?: unknown } | undefined)?.bought;
+    if (order !== undefined && bought !== order) continue;
+    found = t;
+    side = hand;
+    break;
   }
-  return null;
+  if (found === null || side === null) return null;
+  const held = (world.hands as { more?: Partial<Record<HandSide, { thing?: unknown }>> } | undefined)?.more?.[side]?.thing;
+  const pose = isPose(held) ? held : isPose(found) ? found : null;
+  if (pose === null) return null;
+  const bought = (found.data as { bought?: unknown } | undefined)?.bought;
+  return { order: typeof bought === "string" ? bought : null, p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]], hand: side };
+};
+
+/**
+ * THE LENS A PRINT'S PICTURE IS DRAWN THROUGH, asked once, on the drawn sample that first meets the print's row
+ * (src/shop/printpicture3d.ts): the lens, and the hand that holds the camera (left out of the draw). Null with no
+ * camera to draw through.
+ *
+ * IT IS THE SNAP'S OWN CAMERA AS IT STOOD AT THE FLASH (the lead's B9519): the row of world.shop.printOut the
+ * snap wrote on its tick (src/shop/printout.ts; `since` is the print's own tick) carries the camera's pose and its
+ * hand as the shop heard the snap, and that is the lens, on whatever tick it is asked. BEFORE THIS it was the first
+ * camera in the room as it stood on the sample's tick: MEASURED Dec 16, 2026 on 97fcbe87, with two cameras bought
+ * and the newer in the hand the lens was the one on the felt, 589 mm and 176 degrees off, with no man in it under
+ * a print whose subject was Sal; and with the hand turning 3.99 degrees a tick it was the snap's on the row's
+ * first tick and 3.99 degrees late on its second (a live sample may first meet the row up to
+ * clock.maxCatchUpTicks after the snap).
+ * A snap no hand worked (a script's use) has no kept pose: then the camera the row's `from` names (its order), as
+ * it stands now; and with no such row, the first camera in the room, as before.
+ */
+export const pictureLensOf = (world: Readonly<World>, row: Readonly<Pick<ShopPrint, "id" | "tick">>): { lens: { p: Vec3; q: Quat }; hand: HandSide | null } | null => {
+  const outs = (world.shop as { printOut?: readonly { from?: unknown; since?: unknown; lens?: unknown }[] } | undefined)?.printOut;
+  let from: string | null = null;
+  if (Array.isArray(outs)) {
+    for (let i = outs.length - 1; i >= 0; i--) {
+      const out = outs[i];
+      if (!out || out.since !== row.tick) continue;
+      if (isPose(out.lens)) {
+        const lens = lensOf(out.lens);
+        const hand = (out.lens as { hand?: unknown }).hand;
+        return lens === null ? null : { lens, hand: hand === "left" || hand === "right" ? hand : null };
+      }
+      from = typeof out.from === "string" ? out.from : null;
+      break;
+    }
+  }
+  const list = world.things?.list;
+  if (!Array.isArray(list)) return null;
+  let first: Thing | null = null;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || t.kind !== "camera" || t.where === "away") continue;
+    if (from !== null && (t.data as { bought?: unknown } | undefined)?.bought === from) { first = t; break; }
+    if (first === null) first = t;
+  }
+  if (first === null) return null;
+  const lens = lensOf(first);
+  return lens === null ? null : { lens, hand: holdingHand(world, first) };
 };
 
 /**

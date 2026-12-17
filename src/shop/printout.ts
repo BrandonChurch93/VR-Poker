@@ -11,7 +11,7 @@
 // is hidden there), and from there straight to where the table has the print on that tick, eased. So it leaves the
 // camera at its end, and where the camera is in a hand and the print falls, the paper goes out and then down. From
 // outTick + 1 the print is drawn where it is. The row is for the men's and the hands' drawers too.
-import type { Thing, Vec3 } from "../core/world";
+import type { HandSide, Quat, Thing, Vec3 } from "../core/world";
 
 export const PRINT_OUT = {
   /** Ticks from the flash until the print is wholly out: 0.75 s at 60 ticks. STATED, this builder's, the lead's to move. */
@@ -25,6 +25,14 @@ export interface PrintOut {
   from: string;
   since: number;
   outTick: number;
+  /**
+   * THE SNAP'S OWN CAMERA, AS IT STOOD AT THE FLASH (the lead's B9519, Dec 16, 2026: "capture the source id and lens
+   * pose at flash, do not sample a different camera or later aim"): the pose of the camera thing the snap was worked
+   * on, as the hand held it on the snap's tick (the pose the snap's man was read on, src/shop/hears.ts), and the hand.
+   * The print's picture is drawn through this (src/shop/printpicture.ts, pictureLensOf). Absent on a snap no hand
+   * worked (a script's use): `from` still names the camera.
+   */
+  lens?: { p: Vec3; q: Quat; hand: HandSide | null };
 }
 
 const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
