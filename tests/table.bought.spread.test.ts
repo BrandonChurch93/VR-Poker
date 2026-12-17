@@ -326,6 +326,35 @@ describe("a played night", () => {
     const when: Record<string, { item: string; ordered: number; paid: number; reach: number; slide: number; bought: number }> = {};
     /** The orders the shop let go unserved (TABLE'S FULL, NO MONEY), by item and tick. */
     const denied: string[] = [];
+    /** Each thing's price: the times the shop asked the game for it, and the times the game said it was spent. */
+    const asked: Record<string, number> = {};
+    const spent: Record<string, number> = {};
+    /**
+     * What a reading of the three orders is faulted for (the lead's B10428): an order not ordered, paid for,
+     * reached for, slid and bought in that order, or bought out of the order pressed. None when all three came.
+     */
+    const faultsOf = (r: typeof when): string[] => {
+      const out: string[] = [];
+      for (const uid of UIDS) {
+        const o = r[uid];
+        if (!o) { out.push(`${uid} was never ordered`); continue; }
+        if (!(o.paid > o.ordered)) out.push(`${uid} (${o.item}): its price was not held after its order`);
+        if (!(o.reach > o.paid && o.paid > 0)) out.push(`${uid} (${o.item}): Sal did not reach under after its price was held`);
+        if (!(o.slide > o.reach && o.reach > 0)) out.push(`${uid} (${o.item}): no slide began after his reach`);
+        if (!(o.bought > o.slide && o.slide > 0)) out.push(`${uid} (${o.item}): it was not bought after its slide`);
+      }
+      for (let i = 1; i < UIDS.length; i++) {
+        const a = r[UIDS[i - 1]];
+        const b = r[UIDS[i]];
+        if (a && b && a.bought > 0 && b.bought > 0 && !(b.bought > a.bought)) out.push(`${UIDS[i]} was bought on tick ${b.bought}, no later than ${UIDS[i - 1]} on ${a.bought}`);
+      }
+      return out;
+    };
+    const copyOf = (r: typeof when): typeof when => JSON.parse(JSON.stringify(r)) as typeof when;
+    /** The reading as it stood on the tick the second order was bought, and at the row's old end of 1,800 ticks. */
+    let atSecond: typeof when | null = null;
+    let atOldEnd: typeof when | null = null;
+    const OLD_END = 30 * clock.tickHz;
     let allBoughtAt = -1;
     for (let t = 1; t <= PLAYED_MOST && allBoughtAt < 0; t++) {
       played.engine.step(1);
@@ -337,6 +366,10 @@ describe("a played night", () => {
         if (w.shop.serve.phase === "sliding" && o.slide < 0) o.slide = t;
       }
       for (const b of w.shop.bought) if (when[b.uid] && when[b.uid].bought < 0) when[b.uid].bought = t;
+      for (const sp of w.shop.spends) asked[sp.what] = (asked[sp.what] ?? 0) + 1;
+      for (const h of w.game.happenings) if (h.kind === "money_spent") spent[h.what] = (spent[h.what] ?? 0) + 1;
+      if (atSecond === null && (when[UIDS[1]]?.bought ?? -1) > 0) atSecond = copyOf(when);
+      if (t === OLD_END) atOldEnd = copyOf(when);
       for (const d of [...w.shop.full.map((x) => `${x.item} left for want of room on tick ${x.tick}`), ...w.shop.short.map((x) => `${x.item} left for want of dollars on tick ${x.tick}`)]) if (!denied.includes(d)) denied.push(d);
       const s = w.shop.serve;
       if (s && s.phase !== "sliding") {
@@ -362,14 +395,23 @@ describe("a played night", () => {
       }
       if (UIDS.every((uid) => (when[uid]?.bought ?? -1) > 0)) allBoughtAt = t;
     }
-    console.log(`MEASURED, a played night's serves: ${JSON.stringify(seen)}; by tick ${JSON.stringify(when)}; all bought on tick ${allBoughtAt} of at most ${PLAYED_MOST}`);
+    const items = script.map((line) => line.presses[0].slice("shop.buy:".length));
+    console.log(`MEASURED, a played night's serves: ${JSON.stringify(seen)}; by tick ${JSON.stringify(when)}; all bought on tick ${allBoughtAt} of at most ${PLAYED_MOST}; prices asked ${JSON.stringify(asked)}, spent ${JSON.stringify(spent)}; at the row's old end, tick ${OLD_END}: ${atOldEnd ? JSON.stringify(atOldEnd) : "not reached"}, faulted for ${JSON.stringify(atOldEnd ? faultsOf(atOldEnd) : [])}`);
     expect(denied, "orders the shop let go unserved").toEqual([]);
-    expect(UIDS.map((uid) => `${uid} ${when[uid]?.item}`), "the three orders, as pressed").toEqual(script.map((line, i) => `bought.${i + 1} ${line.presses[0].slice("shop.buy:".length)}`));
-    for (const uid of UIDS) {
-      const o = when[uid];
-      expect([o.paid > o.ordered, o.reach > o.paid, o.slide > o.reach, o.bought > o.slide], `${uid} (${o.item}): ordered ${o.ordered}, price held ${o.paid}, reach ${o.reach}, slide ${o.slide}, bought ${o.bought}`).toEqual([true, true, true, true]);
-    }
+    expect(UIDS.map((uid) => `${uid} ${when[uid]?.item}`), "the three orders, as pressed").toEqual(items.map((item, i) => `bought.${i + 1} ${item}`));
+    expect(faultsOf(when), `the three orders by tick: ${JSON.stringify(when)}`).toEqual([]);
     expect(allBoughtAt, `the three were not all bought by tick ${PLAYED_MOST}: ${JSON.stringify(when)}`).toBeGreaterThan(0);
+    expect(w.shop.bought.map((b) => `${b.uid} ${b.item}`), "the night's bought things, in the order they came").toEqual(items.map((item, i) => `bought.${i + 1} ${item}`));
+    // Each price asked of the game once and taken by the game once (B10428).
+    expect(asked, "the times the shop asked the game for each price").toEqual(Object.fromEntries(items.map((item) => [item, 1])));
+    expect(spent, "the times the game said each price was spent").toEqual(Object.fromEntries(items.map((item) => [item, 1])));
+    // THE OTHER SIDE (B10428): the same reading with the third delivery missing is faulted. It is this night's own,
+    // as it stood on the tick the second order was bought: the third had then not come.
+    expect(atSecond, "the reading on the tick the second order was bought").not.toBeNull();
+    const missing = faultsOf(atSecond!);
+    expect(missing.length, `with the third delivery missing the reading is faulted: ${JSON.stringify(atSecond)}`).toBeGreaterThan(0);
+    expect(missing.every((f) => f.startsWith(`${UIDS[2]} `)), `only the third is faulted: ${missing.join("; ")}`).toBe(true);
+    expect(missing, "the third was not bought").toContain(`${UIDS[2]} (${items[2]}): it was not bought after its slide`);
     expect(Object.keys(seen).sort()).toEqual(["bought.1", "bought.2", "bought.3"]);
     expect(seen["bought.1"].made).toBe(1);
     expect(seen["bought.2"].made).toBe(3);
