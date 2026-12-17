@@ -10,6 +10,7 @@ import { HEAD_DRAWN_SIZE, HEAD_SUM, headDrawnAt, headDrawnNextAt } from "./built
 import { lossAt, stepLoss } from "./loss";
 import ownTable from "./built/own.json";
 import { clipSteps, longestSteps, ownDrawnAt } from "./built/played";
+import { sipHeldUntil, sipWaits } from "./hold";
 import { lossOwn, ownGiver, type OwnTable } from "../men/own";
 
 // What is drawn decides the length (the lead's ruling B520 (2)): each action lasts as long as the performance
@@ -20,7 +21,16 @@ import { lossOwn, ownGiver, type OwnTable } from "../men/own";
 // B2943 (2), B2948, B3338 (1), B3369) is not written: Sal's second's wrapper (../sal/puppet/drawnhead.ts) lays a read
 // on his row, summed the first time something reads it in a tick, with the face smooth as the game's page draws it.
 // world.men.Donnie.own (the lead's B8064): where his own things are on this step, for the shop (../men/own.ts).
-const puppet = makeManSystem(DONNIE, { drawer: builtDonnie(), clipSteps, businessMayBegin: businessGate("Donnie", longestSteps, cutByHisOwnLine), own: ownGiver(ownTable as unknown as OwnTable, ownDrawnAt) });
+// B10512, B10652 (private proposal; ./hold.ts): his sip does not begin on the steps of his rest that are his swap's
+// after his ask. The pick is kept, the same sip, and begins on the first step past them.
+const gate = businessGate("Donnie", longestSteps, cutByHisOwnLine);
+const stepTicks = (ctx: { clock: { tickHz: number; puppetStepHz: number } }): number => ctx.clock.tickHz / ctx.clock.puppetStepHz;
+const puppet = makeManSystem(DONNIE, {
+  drawer: builtDonnie(), clipSteps,
+  businessMayBegin: (action, s, T, world, ctx) => !sipWaits(action, s, T, stepTicks(ctx)) && gate(action, s, T, world, ctx),
+  businessHeldUntil: (action, s, T, _world, ctx) => sipHeldUntil(action, s, T, stepTicks(ctx)),
+  own: ownGiver(ownTable as unknown as OwnTable, ownDrawnAt),
+});
 export const system = withHeadDrawn(
   {
     ...puppet,

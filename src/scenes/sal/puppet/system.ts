@@ -52,6 +52,15 @@ import { BACK_MOST, respond, type Response } from "./respond";
 import { priceWaitsFor } from "./owedfirst";
 import { tidy3 } from "./vec";
 
+// B10652: the kept pick is a key of the true slice (an addition to `ManState` by its interface, from the file that
+// alone writes it; src/core/world.ts is not this unit's to type in). `variants`: the four words of his variant
+// stream before the pick's own draw (src/core/random.ts, `StreamState`).
+declare module "../../../core/world" {
+  interface ManState {
+    heldBusiness?: { action: string; at: number; base: number; until: number; variants: [number, number, number, number] };
+  }
+}
+
 /** What takes away the steps given for a take with no body drawn (below, "WITH NO BODY DRAWN"); null when none are given. */
 let bodilessTake: (() => void) | null = null;
 
@@ -486,6 +495,13 @@ export interface ManSystemOptions {
    * begun and he waits for his next one.
    */
   businessMayBegin?: (action: string, s: Readonly<ManState>, T: number, world: Readonly<World>, ctx: Ctx) => boolean;
+  /**
+   * B10512, B10652 (private proposal): a picked business `businessMayBegin` refused is kept, not dropped, to this
+   * tick at the latest (null: dropped, as before). It begins on the first step of his rest that `businessMayBegin`
+   * lets it; nothing waits for it: his turn, a queued action, a line or a price end it unbegun. Both rules read
+   * his slice and the tick alone (never what a drawer shows), so the night is the same night drawn or not.
+   */
+  businessHeldUntil?: (action: string, s: Readonly<ManState>, T: number, world: Readonly<World>, ctx: Ctx) => number | null;
   /**
    * WHERE HIS OWN THINGS ARE (the lead's B8064, Dec 15, 2026; src/scenes/men/own.ts): given by a man whose built
    * body has a toothpick, a chain or a jacket, it answers their places in room metres for what is drawn of him
@@ -1605,6 +1621,33 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     stepCounter(world, me, T, k);
     // (A carry that waits in his queue behind his rest, `backLeadTicks`: no business of his begins before it.)
     const carryWaits = me === "Sal" && s.queue.length > 0 && carriesBack(s.queue[0].action, s.queue[0].args);
+    // B10512, B10652: the business kept from a pick that could not begin (`businessHeldUntil`). The slice carries
+    // it (`ManState.heldBusiness`, plain numbers and the action's name), so a seek reads the same night.
+    const held = s.heldBusiness;
+    if (held) {
+      const mayBegin = options.businessMayBegin;
+      const variants = ctx.random.stream(`${ch.unit}.variant`);
+      // (A slice from another build, or one written by hand: a pick that is not whole is dropped, nothing begun.)
+      const whole = mayBegin !== undefined && typeof held.action === "string" && [held.at, held.base, held.until].every(Number.isFinite)
+        && Array.isArray(held.variants) && held.variants.length === 4 && held.variants.every(Number.isFinite);
+      const turnNow = view?.turn === me;
+      const dealingNow = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
+      const rests = s.action === "idle" && s.queue.length === 0 && !carryWaits && !contest && !s.dip && !s.counter && !hasPhysical(s) && !turnNow && !dealingNow && s.lineId === null && !priceWaitsFor(world, me, ctx.config);
+      // Ended unbegun: anything of the game or of his own that came first, or its last tick. Its draw was made on
+      // its pick's tick, so no later draw of the night moves.
+      if (!whole || !rests || T > held.until || T >= s.nextBusinessAt) delete s.heldBusiness;
+      else if (mayBegin(held.action, s, T, world, ctx)) {
+        const wait = s.nextBusinessAt - held.base;
+        // The start draws its variant where the pick's tick left the stream, and the stream is put back after it.
+        const now = variants.save();
+        variants.load(held.variants);
+        start(s, held.action, [], T, world, ctx, k);
+        variants.load(now);
+        // His next business where it would have been had this one begun on its pick's tick.
+        s.nextBusinessAt = Math.max(s.actionUntil, held.at + (s.actionUntil - T) + wait);
+        delete s.heldBusiness;
+      }
+    }
     if (s.action === "idle" && !carryWaits && !contest && !s.dip && !s.counter && !hasPhysical(s) && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
       const hisTurn = view?.turn === me;
@@ -1619,7 +1662,20 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           if (roll < 0) break;
         }
         // A price his hand can reach goes before a business of his own (./owedfirst.ts; the lead's B8551).
-        if (pick && !priceWaitsFor(world, me, ctx.config) && (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx))) start(s, pick.action, [], T, world, ctx, k);
+        if (pick && !priceWaitsFor(world, me, ctx.config)) {
+          if (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx)) start(s, pick.action, [], T, world, ctx, k);
+          else {
+            const until = options.businessHeldUntil?.(pick.action, s, T, world, ctx) ?? null;
+            if (until !== null) {
+              // Its variant's draw is made now, as its start would have made it, and the stream's words before it are kept.
+              const variants = ctx.random.stream(`${ch.unit}.variant`);
+              const before = variants.save();
+              const def = safeActionOf(pick.action);
+              if (!def.variantOf && def.variants > 1) variants.int(def.variants);
+              s.heldBusiness = { action: pick.action, at: T, base: Math.max(T, s.actionUntil), until, variants: before };
+            }
+          }
+        }
       }
       const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
       s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
