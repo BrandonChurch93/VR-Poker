@@ -35,7 +35,7 @@ import { pathAt, pathEnd } from "../../table/cards";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { HandMove, HandSteps, StepsGiver } from "../../table/handsteps";
 import { FINE_PIVOTS, fineAskOf, fineBendFor, fineHoldAt, fineOwn, fineRollArgs, fineRollStepsOf, fineRoom } from "./fine";
-import { SEAT_NAMES, TABLE, pileSpots, placeOf } from "../../table/layout";
+import { LINE, SEAT_NAMES, TABLE, pileSpots, placeOf } from "../../table/layout";
 import { isPastLineOf, moneyOf, stacksWorth } from "../../table/money";
 import { MAX_LEAN_RAD, type ServePlan } from "./serve";
 import { SLIDE_BACK, slideBackEnd, slideBackShare, type SlideBack, type SlidingMan } from "./slideback";
@@ -256,6 +256,8 @@ export const rollBreakStepsOf = (move: Readonly<HandMove>): HandSteps | null => 
   const since = move.actionSince;
   const until = move.actionUntil;
   if (typeof until !== "number" || !Number.isFinite(since) || !(until > since)) return null;
+  // A break he stands for is laid by his standing body (`makeSalRollHomeGiver`): this seated plan has no step of it.
+  if (fineAskOf(move.args)?.kind === "roll") return null;
   const { grab, money, release } = rollBreakTicks(since, until);
   const road = rollBreakRoad(null);
   if (kind === ROLL_IN) {
@@ -270,14 +272,55 @@ export const rollBreakStepsOf = (move: Readonly<HandMove>): HandSteps | null => 
   if (touch >= release) return null;
   const b: Way = { touch: grab, money, letGo: release, lay: null, of: move.of, road };
   const inHand = rollBreakInHand(move.nth, move.of);
-  return {
-    touch,
-    letGo: release,
-    holdAt: (tick: number) => {
-      const h = rollBreakHoldAt(b, clamp(tick, touch, release));
-      return [h[0] + inHand[0], h[1] + inHand[1], h[2] + inHand[2]];
-    },
+  const at = (tick: number): Vec3 => {
+    const h = rollBreakHoldAt(b, clamp(tick, touch, release));
+    return [h[0] + inHand[0], h[1] + inHand[1], h[2] + inHand[2]];
   };
+  const letGo = rollBreakLetGoOf(at, touch, release, move.to);
+  return { touch, letGo, holdAt: (tick: number) => at(Math.min(tick, letGo)) };
+};
+
+/**
+ * THE LET GO OF ONE STACK OF THE CHANGE (the lead's B8845, Dec 16, 2026: "the paid piles move directly toward the
+ * pot, the refund directly to You from actual release, all supported until actual let-go"). A stack whose own
+ * landing his hand is closing on at the release is let go there, with the push, as ever (the player's). One it
+ * is then going away from (the part of the price the pot gets: its landing lies behind the push) is let go on
+ * the tick of its ride on which his hand closes on that landing the most, flat: it leaves his hand going toward
+ * where it lands. MEASURED before (wrist_guide_builder's cases on 1a6ed23a4, f310f46457): all five were let go on
+ * the one tick of the push toward the player, the pot's 117.7 to 192.9 mm from their landings and going away
+ * (to 130.1 and 202.9 mm). A stack his hand closes on at no tick of its ride: the release, as before.
+ */
+export const rollBreakLetGoOf = (at: (tick: number) => Vec3, touch: number, release: number, to: Readonly<Vec3> | null | undefined): number => {
+  if (!to || !to.every((v) => Number.isFinite(v))) return release;
+  const far = (tick: number): number => {
+    const p = at(tick);
+    return Math.hypot(p[0] - to[0], p[2] - to[2]);
+  };
+  if (far(release) < far(release - 1)) return release;
+  // The stacks of one price go together, the top with what is under it: the tick of his hand's longest step, where
+  // it closes on this landing then (one tick for every stack, whatever its own landing).
+  let fast = release;
+  let long = 0;
+  for (let t = touch + 1; t < release; t++) {
+    const a = at(t);
+    const b = at(t - 1);
+    const d = Math.hypot(a[0] - b[0], a[2] - b[2]);
+    if (d > long) {
+      long = d;
+      fast = t;
+    }
+  }
+  if (fast < release && far(fast) < far(fast - 1)) return fast;
+  let best = release;
+  let most = 0;
+  for (let t = touch + 1; t < release; t++) {
+    const closes = far(t - 1) - far(t);
+    if (closes > most) {
+      most = closes;
+      best = t;
+    }
+  }
+  return best;
 };
 
 /** Whether a stamp's action is the one laid by his standing body (./fine.ts, a roll at the player's place): then this file's seated plan is not its. */
@@ -386,6 +429,14 @@ export const rollBreakHomeArgs = (things: ThingsSlice | undefined, seat: { at: V
   const on = rollBreakHoldOnRoll(lay);
   if (fineBendFor(fineOwn(on, seat.at, seat.forward), 1, 1) === null) return null;
   const n = Math.max(1, Math.round(Number.isFinite(of) ? of : 1));
+  // A TAKE ONLY: a roll stamped anew for a fresh reach (`rollBreakAgainWaits`) whose change is not waiting on
+  // his hand (it is out already) has nothing to carry to the player: his hold stays at his in place to the let
+  // go's step and goes home from there.
+  const takeOnly = roll !== null && roll.data.mvAgain === true && typeof roll.data.handOffAgain === "number" && !rollBreakChangeIsHis(things, NaN);
+  if (takeOnly) {
+    const at = rollBreakHoldIn();
+    return fineRollArgs(n, on, at, at, at) as (string | number)[];
+  }
   const out = rollHomeHoldOut(things, n, roll !== null);
   if (!out || fineBendFor(fineOwn(out, seat.at, seat.forward), 1, 1) === null) return null;
   const out0: Vec3 = [out[0], out[1] + ROLL_HOME.downM, out[2]];
@@ -410,6 +461,16 @@ export const rollBreakHomeHolds = (things: ThingsSlice | undefined, args: readon
   }
   return false;
 };
+
+/**
+ * Whether a roll the table stamped anew for a fresh reach of his waits for his "break a roll" (table/rollways.ts,
+ * `handOffAgain` and `mvAgain`; the lead's B8982: the player carried it away from his touch, let it go, and it
+ * lies): stamped for his hand, no action written on it, not gone alone.
+ */
+export const rollBreakAgainWaits = (things: ThingsSlice | undefined): boolean =>
+  !!things &&
+  Array.isArray(things.list) &&
+  things.list.some((t) => !!t && t.kind === "roll" && t.where !== "away" && !!t.data && t.data.mvAgain === true && typeof t.data.handOffAgain === "number" && t.data.mvSeat === "Sal" && t.data.mvKind === ROLL_IN && t.data.mvAlone !== true && typeof t.data.mvSince !== "number");
 
 /** Whether the table has given his hand any stack of a broken roll's change that no action is written on yet, or that his action of `since` is written on. */
 export const rollBreakChangeIsHis = (things: ThingsSlice | undefined, since: number): boolean =>
@@ -451,7 +512,34 @@ export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forw
     // THE WAD: each stack rides where it will lie, carried by how far his hold is from its place at the let go.
     const out = ask.out ?? ask.to;
     const to = move.to;
-    if (Math.hypot(to[0] - (out[0] + ROLL_HOME.knuckles[0]), to[2] - (out[2] + ROLL_HOME.knuckles[1])) > ROLL_HOME.apartMostM) return null;
+    if (Math.hypot(to[0] - (out[0] + ROLL_HOME.knuckles[0]), to[2] - (out[2] + ROLL_HOME.knuckles[1])) > ROLL_HOME.apartMostM) {
+      // A stack that lands off his hand and not on the pot's disc (a reserve pile on the rail) is not his hand's.
+      const pot = placeOf("pot").at;
+      if (Math.hypot(to[0] - pot[0], to[2] - pot[1]) > LINE.potDiscRadius) return null;
+      // A STACK OF THE CHANGE THAT LANDS ELSEWHERE (the pot's part of a bet the roll was broken for, in play: the
+      // lead's B8953 and B8845, "the paid piles move directly toward the pot ... supported until actual let-go"):
+      // it rides over the wad under his hold, the last of the move the lowest, and is let go on the whole step of
+      // the carry on which his hand is the nearest its landing, flat: up to there his hand closes on it, after it
+      // it goes away. (Not `rollBreakLetGoOf`: MEASURED with it, seed 1987, the stack was carried 399.4 mm to the
+      // player's place and let go on +326, the short push there being the tick his hand closed the most.)
+      const over = Math.max(0, move.of - 1 - move.nth);
+      const at = (tick: number): Vec3 => {
+        const h = hold(clamp(tick, touch, letGo));
+        return [h[0] + ROLL_HOME.knuckles[0], h[1] - ROLL_HOME.overM + (over + 0.5) * STACK_HIGH, h[2] + ROLL_HOME.knuckles[1]];
+      };
+      let far = letGo;
+      let least = Infinity;
+      for (let t = touch + 1; t <= letGo; t++) {
+        if ((t - since) % k !== 0) continue;
+        const p = at(t);
+        const d = Math.hypot(p[0] - to[0], p[2] - to[2]);
+        if (d < least - 1e-9) {
+          least = d;
+          far = t;
+        }
+      }
+      return { touch, letGo: far, holdAt: (tick: number) => at(Math.min(tick, far)) };
+    }
     return {
       touch,
       letGo,

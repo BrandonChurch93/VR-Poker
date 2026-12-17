@@ -15,7 +15,7 @@ import { TABLE } from "./layout";
 import { kindOf, qLying } from "./kinds";
 import { groundAt, halfOf, stacksMeet, tipped } from "./things";
 import type { ManName } from "../../game/events";
-import { STEPS, aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
+import { STEPS, aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, stepsAnswerOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
 const fin = (v: unknown, fallback = 0): number => {
   const n = Number(v);
@@ -31,13 +31,51 @@ const fin = (v: unknown, fallback = 0): number => {
 const turnOnWay = (d: number, turns: number): number => (turns !== 0 || Math.abs(d) <= Math.PI + 1e-9 ? d : d - Math.PI * 2 * Math.round(d / (Math.PI * 2)));
 
 /** The landing place of a stamped thing: its way's end while the world still moves it, where it lies once it has landed. */
-const landingOf = (list: readonly Thing[], t: Thing): Vec3 => (t.data.path ? pathAt(list, t, pathEnd(t)).p : [t.p[0], t.p[1], t.p[2]]);
+const landingOf = (list: readonly Thing[], t: Thing): Vec3 => {
+  if (!t.data.path) return [t.p[0], t.p[1], t.p[2]];
+  const end = pathEnd(t);
+  // THE STACKS OF ONE CHANGE THAT THE WORLD LAYS BEFORE THIS ONE LIE UNDER ITS LANDING FROM THE FIRST (the lead's
+  // B8845 and B8894, Dec 16, 2026: "landed order consistent arrival after pot fall"). The way's end is on what
+  // lies there NOW (cards.ts, pathAt): a stack of the same change whose way ends sooner (or on the same tick,
+  // earlier in the world's list: `stepPaths` lays it first) does not lie yet, and this one was drawn landed in
+  // it until the world laid that one. MEASURED with the men's split release (b2a4028e8b) joined:
+  // tests/table.awardride BYHANDS=1 SEED=2, stack.You.17 and stack.You.19, one way's end, 0 apart, one whole in
+  // the other on +43; wrist_guide_builder's B8839 "5 pot, 0 player": stack.You.15 landed on tick 73 at 743 mm,
+  // 12 mm from stack.You.18 which the world lays on 74, then 749 mm on it (laid 76). Now the end is read as the
+  // world will read it: with each such stack lying at its own landing. The world's own rule decides what is
+  // under what (`pileAt`); nothing of the order is made up here. Things.ts has the same for a seat's pile
+  // (`aheadOnPile`); the pot's stacks of a change are these.
+  if (t.kind === "stack" && t.data.mvKind === "change_out") {
+    const at = list.indexOf(t);
+    const laid = new Map<Thing, Thing>();
+    list.forEach((g, i) => {
+      if (!g || g === t || g.kind !== "stack" || g.data.path !== true || g.data.mvKind !== "change_out" || g.data.mvSeat !== t.data.mvSeat || g.data.mvFirst !== t.data.mvFirst) return;
+      const ends = pathEnd(g);
+      if (!(ends < end || (ends === end && i < at))) return;
+      const p = landingOf(list, g);
+      // Each lies there turned as it will lie (the lead's B9102, Dec 16, 2026: "test whether one let-go has the same
+      // support and outline"). MEASURED before (wrist_guide_builder's B8886 run, 3 of the pot): read with the turn a
+      // mate has on the stamp's tick, the end of one stack of the three was stamped at 749 mm, one stack's height
+      // over the felt; the world laid all three on the felt at 743 mm, nothing under any, with one let go and with
+      // one for each (the same three places and turns in both).
+      laid.set(g, { ...g, p, q: qLying(fin(g.data.toYaw, 0), true), v: [0, 0, 0], where: "table", data: { ...g.data, path: false } });
+    });
+    if (laid.size > 0) return pathAt(list.map((g) => laid.get(g) ?? g), t, end).p;
+  }
+  return pathAt(list, t, end).p;
+};
 
 /**
  * A thing on a move, with the steps of the hand: null when it has no stamp, the player holds it, or no steps
  * were given. A move with no steps whose man's action was written late, at a seat with a giver, goes alone
  * (`aloneSteps`): `alone` says so.
  */
+/** Whether the giver of a stamped thing's seat has steps for its move as it is written now. Not counted in `noSteps` (handsteps.ts, stepsAnswerOf). */
+export const hasHandSteps = (list: readonly Thing[], t: Thing): boolean => {
+  if (!t.data || typeof t.data.mvSeat !== "string") return false;
+  const move = moveOf(t, landingOf(list, t));
+  return !!move && stepsAnswerOf(move) !== null;
+};
 export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove; steps: HandSteps; alone?: true } | null => {
   if (!t.data || typeof t.data.mvSeat !== "string" || t.heldBy !== null) return null;
   const move = moveOf(t, landingOf(list, t));
@@ -828,13 +866,28 @@ export interface DrawnOnMove extends Pose {
   lift?: number;
 }
 
+/** Whether the roll of the own break that stack `t` came out of (same seat, same `mvOwn`) is written with his action and not yet away. */
+const ownRollStillSeen = (list: readonly Thing[], t: Readonly<Thing>): boolean => {
+  const d = t.data;
+  if (t.kind !== "stack" || typeof d.mvOwn !== "number" || d.mvFromHand !== true) return false;
+  for (const r of list) {
+    if (!r || r.kind !== "roll" || r.data.mvOwn !== d.mvOwn || r.data.mvSeat !== d.mvSeat) continue;
+    return r.where !== "away" && r.data.mvKind === "roll_in" && r.data.mvAlone !== true && typeof r.data.mvSince === "number";
+  }
+  return false;
+};
 /**
  * Where a thing on a man's move is drawn on a tick, or null for a thing drawn where the world has it: one
  * with no stamp or no steps, one the player holds, and one that has landed and that the world has laid to
  * rest too.
  */
 export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
-  const drawn = onMoveOf(world, t, tick) ?? aloneOver(world, t, tick);
+  const first = onMoveOf(world, t, tick) ?? aloneOver(world, t, tick);
+  // NO DOUBLE DISPLAY OF A MAN'S OWN BREAK (the lead's B9038, B9047, Dec 16, 2026; money.ts, breakRoll): a stack out
+  // of his hand that is of his own break is not seen while that break's roll, written with his action, is not yet
+  // away. MEASURED (tests/table.ownbreak, a made-up giver): with the stacks' touch on the roll's let go tick the
+  // roll and the stacks were both seen for 1 tick. Seen or not only: no place, way or count is touched.
+  const drawn = first && !first.hidden && ownRollStillSeen(world.things.list, t) ? { ...first, hidden: true } : first;
   // A card put on a path from a man's hand (a fold, a discard, a gather): it is not at the path's start at
   // once. What is left of its way from the hand rides on the place (cards.ts, wayLeftOf).
   const ride = drawn ? wayLeftOf(t) : null;
@@ -920,18 +973,70 @@ const overLyingCards = (list: readonly Thing[], t: Thing, p: Vec3, q: Quat): num
   }
   return need;
 };
+/**
+ * ONE LANDING FOR A POT'S STACK THAT THE PILLAR IN HIS HAND IS STILL OVER (the lead's B9053 and B9076, Dec 16, 2026:
+ * "own the actual one-landing fix for 27090, preserving release and stack continuity").
+ * MEASURED before on the 52-tick trial 4095d25fe573 (tests/table.awardride SEED=1987 MOST_TICKS=27400, the roll
+ * broken on 27089, sent 27090): stack.You.19 let go on +35 from the top of the pillar, across in 3 ticks, lying on
+ * +38 at (-42, 749, -71) mm, 43.3 mm down in that tick, while stack.You.15 to 18 rode in his right hand at
+ * (-94, 768 to 786, -37) mm over where it lands: drawn down past all four. Held over them in the drawing alone
+ * (the trial 4c1d7e8b2584) it was past none, but the world laid it on +40 and the drawing on +45
+ * (tests/table.rollsplit, "the world's landing tick against the drawing's").
+ * NOW the tick it is first drawn lying is read once, on the stamp's tick, from the drawing itself (`changeLandsAt`)
+ * and kept on the stack (`mvLandsAt`; handsteps.ts, `landsAt`): `landingTickOf` gives it, so the world's way ends
+ * on it (rollways.ts) and every reader of the landing has one tick. Its let go and its way across are its own,
+ * as before; from the end of that way to that tick it is over the pillar and is said to go on ("goes"), not to
+ * lie. The drawing below is made from its own way (`ownMove`), so it is the same with the tick kept and without.
+ */
+const ownMove = (move: Readonly<HandMove>): HandMove => {
+  if (move.landsAt === undefined) return move as HandMove;
+  const { landsAt: _later, ...own } = move;
+  return own as HandMove;
+};
 const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<string, DrawnOnMove | null>, bare = false): DrawnOnMove | null => {
+  const d = onMoveOwn(world, t, tick, memo, bare);
+  if (!d || bare || d.part !== "landed" || !(Number(d.lift) > 0)) return d;
+  return typeof t.data.mvLandsAt === "number" && typeof t.data.mvCut !== "number" && tick < t.data.mvLandsAt ? { ...d, part: "goes" } : d;
+};
+/**
+ * The tick a pot's stack of a change is first drawn lying, where the pillar in his hand keeps it up past the end of
+ * its own way across; null where it lies at the end of that way, and for every other thing.
+ */
+export const changeLandsAt = (world: Readonly<World>, t: Thing): number | null => {
+  if (t.kind !== "stack" || t.data.mvKind !== "change_out" || t.data.spot === "pile" || t.data.mvAlone === true || typeof t.data.mvCut === "number") return null;
+  const on = stepsOnMove(world.things.list, t);
+  if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER)) return null;
+  const tickHz = config.clock.tickHz;
+  const own = landingTickOf(ownMove(on.move), on.steps, tickHz);
+  const most = own + Math.ceil(CHANGE_DOWN_LATE_SECONDS * tickHz) + 1;
+  planning++;
+  try {
+    for (let k = own; k <= most; k++) {
+      const d = onMoveOwn(world, t, k);
+      if (!d || !(Number(d.lift) > 0)) return k > own ? k : null;
+    }
+  } finally {
+    planning--;
+  }
+  return null;
+};
+/** More than 0 while `changeLandsAt` reads the drawing ahead for the tick a stack lies. */
+let planning = 0;
+const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<string, DrawnOnMove | null>, bare = false): DrawnOnMove | null => {
   const list = world.things.list;
   // His action for the move is not written yet (a puppet step at most): at a seat with a giver the thing waits where it lay.
   const waits = t.heldBy === null ? waitingForHisAction(t) : null;
   if (waits) return hasGiver(t.data.mvSeat as ManName) ? { p: waits, q: qLying(fin(t.data.fromYaw, 0), t.kind === "card" ? t.data.mvFace === true : true), part: "stands", hidden: notOutYet(t) } : null;
   const on = withNamedTouch(world, t, stepsOnMove(list, t), tick);
   if (!on) return null;
-  const { move, steps } = on;
+  const steps = on.steps;
+  const move = ownMove(on.move);
   const tickHz = config.clock.tickHz;
   const lands = landingTickOf(move, steps, tickHz);
   const worldDone = !t.data.path;
-  if (tick >= lands && worldDone) return null;
+  // One stack of a change that is still coming down from over its mates after its way across (`comesDownLate`).
+  const late = !bare && tick >= lands && comesDownLate(t, move, tick, lands);
+  if (tick >= lands && worldDone && !late) return null;
   const at = placeOnMove(move, steps, tick, tickHz);
   const isCard = t.kind === "card";
   const fromYaw = fin(t.data.fromYaw, 0);
@@ -1107,43 +1212,128 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
   // tests/table.rollbreak case 2, stack.You.19 at +55: 82.0 mm from the tick before (the bar is 60). So what it
   // was held up by is given back over the ticks after, no more in a tick than leaves its whole step under
   // `OVER.stepM` (`CHANGE_FALL`). Read tick by tick from its let go: a way of some 16 ticks, once a roll.
-  if (at.part === "goes" && t.kind === "stack" && move.kind === "change_out" && !bare) {
-    const mates = changeMatesUnder(list, t);
+  // LET GO BY ITSELF OVER THE PILLAR STILL IN HIS HAND, CLOSE TO WHERE IT LANDS (the lead's B8845, Dec 16, 2026: "the
+  // table side of split release aiming"; the men's hand is to let each of the pot's stacks go on its own tick,
+  // top first). Its way across is then a few ticks, and the pillar is still under it when that way ends: held
+  // up only while it "goes", it fell from over the pillar to where it lies in one tick. MEASURED before on
+  // 1a6ed23a4 (tests/table.rollsplit, made-up hand, 3 and 5 of the pot): stack.You.19 let go on +39, 42 mm from
+  // its landing, across in 4 ticks, 89.4 mm over its own way on +43 with the pillar under it, lying on +44:
+  // 93.9 mm in that tick (the bar is 60). Now what it was held up by is given back after its way across too, by
+  // the same rule (`CHANGE_FALL`), over where it lands: it lies when it has come down (`comesDownLate`, a second
+  // at the most after its way across).
+  // THE STACKS OF A PUSH OUT OF A MAN'S OWN BREAK ARE A PILLAR IN HIS GRIP TOO (the lead's B9080, Dec 16, 2026: "clear
+  // the live 21 post-release pair-ticks at 32349-55 ... No threshold changes"). He lets the push's stacks go on one
+  // tick from one place, the lying one the lowest (nth 0) and the ones out of his roll over it, and each went on at
+  // the height its own way asks. MEASURED before (the wrist's builder's rows, night.first seed 2, his 04e8d43407 on
+  // b39cfc87c3, Vince's raise let go on tick 32348, both tiers): 21 stack-pair ticks one in another on 32349 to
+  // 32355 among stack.Vince.1, .15, .16, .17 (on 32349 .16 at 757.8 mm and .17 at 762.9 mm, 5.1 mm apart, 6.0 mm
+  // thick); in a made world with a made-up giver (tests/table.ownbreak) 9. The same rule as the change's, for the
+  // lower ones of its own push (`ownPushMatesUnder`), and the fall of `CHANGE_FALL` for all of them (none goes to a pile).
+  const ownPush = t.kind === "stack" && typeof t.data.mvOwn === "number" && move.kind !== "change_out" && move.kind !== "roll_in";
+  // (`late` is of a change stack only: a stack of an own push is read here while it "goes", as before.)
+  if ((at.part === "goes" || late) && t.kind === "stack" && (move.kind === "change_out" || ownPush) && !bare) {
+    const mates = ownPush ? ownPushMatesUnder(list, t) : changeMatesUnder(list, t);
     if (mates.length > 0) {
       const seen = memo ?? new Map<string, DrawnOnMove | null>();
       const size = kindOf(t.kind).size;
+      // IT COMES DOWN FROM OVER A MATE ONLY FROM THE TICK AFTER IT HAS LEFT THAT MATE'S OUTLINE (the lead's B8908, Dec
+      // 16, 2026: "the actual pass-through under 50mm"). Held up only by what it is over ON the tick, it came down
+      // on the very tick it left a mate's outline: between the two ticks, on the straight way from over the mate
+      // to beside it and lower, it was drawn through the mate's edge. MEASURED before on the join with the men's
+      // 68 ticks (4c111b3517), tests/table.awardride BYHANDS=1 SEED=5, the roll broken on 21476: stack.You.19 from
+      // +62 to +63 from 6.0 mm over stack.You.18 to 26.9 mm under it (and under 17, 16, 15, all four still riding
+      // in his hand), more than 3 mm in each of them from 0.10 to 0.64 of the tick; a step of 39.7 mm, under every
+      // bar. Now a mate it was over on the tick before holds it up on this tick too, where that mate is now: it
+      // leaves the outline first and comes down after (by `CHANGE_FALL`, or at once where it goes to a pile).
+      const ownAt = (k: number): { p: Vec3; yaw: number } | null => {
+        const d = onMoveOf(world, t, k, seen, true);
+        if (!d || d.hidden || (d.part !== "goes" && d.part !== "rides")) return null;
+        return { p: d.p, yaw: Math.atan2(-2 * (d.q[0] * d.q[2] - d.q[1] * d.q[3]), 1 - 2 * (d.q[1] * d.q[1] + d.q[2] * d.q[2])) };
+      };
       const upBy = (p: Vec3, yaw: number, k: number): number => {
         let up = 0;
+        const prev = k > hadIt ? ownAt(k - 1) : null;
         for (const under of mates) {
           const was = drawnSeen(world, under, k, seen);
           if (was && was.hidden) continue;
+          // After its way across only what is still in his hand, or goes on over it to the player's piles, holds
+          // it up: one that lies, or goes to the pot as it did, has its place there from the world (which may
+          // be over it: MEASURED, 5 of the pot, the lower ones of the pillar came to lie on the top one).
+          // ONE THAT STILL GOES ON TO THE POT HOLDS IT UP TOO, WHERE IT LIES LATER (the lead's B9076, Dec 16, 2026: "then
+          // tackle 4 and 5 stack paths"). The pot's stacks leave the pillar on one tick, the top one the shortest
+          // way: its way across ended while the lower ones still went on under it, across its place, to theirs.
+          // MEASURED before on the one landing above (0722fa49c6b4, tests/table.rollsplit, his own hand, 52 ticks):
+          // 4 of the pot, stack.You.19 at 792 mm on +39, 12.0 mm over stack.You.17, and at 774 mm on +40 (on the
+          // one still in his hand), 6.0 mm under stack.You.17 and at the height of stack.You.16, both going on,
+          // their outlines over it; 5 of the pot, lying on +40, from 19.5 mm over stack.You.16 to 10.4 mm under it
+          // and from 12.0 mm over stack.You.17 to 17.9 mm under it in that tick. Such a stack has the tick it lies
+          // from the drawing (`mvLandsAt`, `changeLandsAt`), and the world lays what lies first under what lies
+          // later (rollways.ts), so it stays over them, as it was in the pillar, and lies on them. Without that
+          // tick (the world lays it on its own way's end) it is as it was.
+          const later = typeof t.data.mvLandsAt === "number" || planning > 0;
+          if (k >= lands && !(was && (was.part === "rides" || (was.part === "goes" && (under.data.spot === "pile" || later))))) continue;
           const g: Readonly<Thing> = was ? { ...under, p: was.p, q: was.q } : under;
-          if (meets(p[0], p[2], yaw, g, 0, size)) up = Math.max(up, g.p[1] + halfOf(under) + halfOf(t) - p[1]);
+          let over = meets(p[0], p[2], yaw, g, 0, size);
+          if (!over && prev) {
+            const wasBefore = drawnSeen(world, under, k - 1, seen);
+            if (!(wasBefore && wasBefore.hidden)) over = meets(prev.p[0], prev.p[2], prev.yaw, wasBefore ? { ...under, p: wasBefore.p, q: wasBefore.q } : under, 0, size);
+          }
+          if (over) up = Math.max(up, g.p[1] + halfOf(under) + halfOf(t) - p[1]);
         }
         return up;
       };
+      if (late) yawOnWay = toYaw;
       let up = upBy(at.p, yawOnWay, tick);
       if (t.data.spot !== "pile") {
         // What it was held up by on the ticks before, less what it may have come down since.
         let held = 0;
+        let lay = false;
         let before: Vec3 | null = null;
         for (let k = hadIt + 1; k <= tick; k++) {
-          const own = k === tick ? { p: at.p, yaw: yawOnWay } : bareAt(world, t, k, seen);
+          const own = k === tick ? { p: at.p, yaw: yawOnWay } : (bareAt(world, t, k, seen) ?? (k >= lands ? { p: move.to, yaw: toYaw } : null));
           if (!own) { held = 0; before = null; continue; }
           const across = before ? hyp2(own.p[0] - before[0], own.p[2] - before[2]) : 0;
           const down = before ? Math.max(0, before[1] - own.p[1]) : 0;
           const give = across < CHANGE_FALL.stepM ? Math.max(0, Math.sqrt(CHANGE_FALL.stepM * CHANGE_FALL.stepM - across * across) - down) : 0;
-          held = Math.max(k === tick ? up : upBy(own.p, own.yaw, k), held - give);
+          // The tick its way across ends: where one whole step of the rule's length brings it down, it lies on
+          // that tick as it always did (the real hand's split, MEASURED by the men's builder on his b2a4028e8b:
+          // 45.7 mm at the most, and wrist_guide_builder's proof asks it lying on that tick). Only a fall that
+          // one step cannot make goes on coming down.
+          // NOT WHILE THE PILLAR STILL IN HIS HAND IS OVER WHERE IT LANDS (the lead's B9053, Dec 16, 2026: "the first real
+          // 52 collision on 1987 tick 27090 ... without 68"). MEASURED before on the 52-tick trial 4095d25fe573
+          // (tests/table.awardride SEED=1987 MOST_TICKS=27400, the roll broken on 27089, sent 27090, his seated
+          // action +2 to +54): stack.You.19 let go at +35 from the top of the pillar, across 62 mm in 3 ticks, and on
+          // +39 lying at (-42, 749, -71) mm, 43.3 mm lower in that one tick, while stack.You.15 to 18 rode in his
+          // right hand (middle_3_R 23 to 34 mm) at (-94, 768 to 786, -37) mm, 62 mm from it in the flat: drawn down
+          // through all four. One step can make that fall, so it lay on that tick by the rule above. Now it does
+          // so only where no mate that still rides or goes on holds it up on that tick: else it stays held over
+          // them and comes down by `CHANGE_FALL` after it has left their outline, as on every tick before.
+          const overNow = k === tick ? up : upBy(own.p, own.yaw, k);
+          if (late && k === lands && overNow <= CHANGE_DOWN_M && before && hyp2(own.p[0] - before[0], own.p[2] - before[2]) ** 2 + (before[1] + held - own.p[1]) ** 2 <= CHANGE_FALL.stepM * CHANGE_FALL.stepM + 1e-12) { lay = true; break; }
+          held = Math.max(overNow, held - give);
           before = [own.p[0], own.p[1], own.p[2]];
+          // Down on a tick before this one, after its way across: it lies from then on, whatever goes over it later.
+          if (late && k >= lands && k < tick && held <= CHANGE_DOWN_M) { lay = true; break; }
         }
-        up = Math.max(up, held);
+        up = lay ? 0 : Math.max(up, held);
+      }
+      if (late) {
+        // Down and the world has laid it: it lies, and is drawn as the world has it.
+        if (up <= CHANGE_DOWN_M && worldDone) return null;
       }
       if (up > 0) at.p[1] += up;
-    }
+      if (late && up > 0) return { p: at.p, q, part: at.part, hidden: false, lift: up };
+    } else if (late && worldDone) return null;
   }
   if (onWay && at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
+/** TUNING. How long after its way across a stack of a change may still be coming down from over its mates, seconds; and under what height it is down, metres. */
+export const CHANGE_DOWN_LATE_SECONDS = 1;
+const CHANGE_DOWN_M = 1e-6;
+/** A stack of a change that left the pillar for the pot, on a tick from the end of its way across to `CHANGE_DOWN_LATE_SECONDS` after. */
+const comesDownLate = (t: Readonly<Thing>, move: Readonly<HandMove>, tick: number, lands: number): boolean =>
+  t.kind === "stack" && move.kind === "change_out" && t.data.spot !== "pile" && tick - lands <= Math.ceil(CHANGE_DOWN_LATE_SECONDS * config.clock.tickHz);
 /** The longest whole step of a stack of a change that comes down from over its mates: under `OVER.stepM`. */
 export const CHANGE_FALL = { stepM: 0.05 } as const;
 /** A thing as it is drawn on a tick, read once in one reading (`seen`). */
@@ -1170,6 +1360,21 @@ const changeMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =
         g !== t &&
         g.kind === "stack" &&
         g.data.mvKind === "change_out" &&
+        g.data.mvSeat === t.data.mvSeat &&
+        g.data.mvFirst === t.data.mvFirst &&
+        Number(g.data.mvNth) < Number(t.data.mvNth),
+    )
+    .sort((a2, b2) => Number(a2.data.mvNth) - Number(b2.data.mvNth));
+/** The stacks of the same push out of a man's own break (handsteps.ts, `ownBreak`) that were lower than `t` in his grip (a lower nth), lowest first. */
+const ownPushMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =>
+  list
+    .filter(
+      (g) =>
+        !!g &&
+        g !== t &&
+        g.kind === "stack" &&
+        g.data.mvOwn === t.data.mvOwn &&
+        g.data.mvKind === t.data.mvKind &&
         g.data.mvSeat === t.data.mvSeat &&
         g.data.mvFirst === t.data.mvFirst &&
         Number(g.data.mvNth) < Number(t.data.mvNth),

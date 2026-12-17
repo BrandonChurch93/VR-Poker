@@ -555,7 +555,7 @@ export class ShopEngine {
       this.roomThings = Array.isArray(world.things?.list) ? world.things.list : null;
       this.roomHead = world.hands?.head ?? null;
     }
-    const settled = settleTakingPayment(this.buying, tick + 1, gate, this.capOf);
+    const settled = settleTakingPayment(this.buying, tick + 1, gate, this.capOf, this.config);
     if (settled.evictedUids) this.gone.push(...settled.evictedUids);
     this.giveBack(settled.givenBack, tick + 1, gate.deferSpendToGame === true);
     for (const s of settled.sounds) this.sounds.push(s);
@@ -1434,9 +1434,16 @@ export class ShopEngine {
     let orders = 0;
     let held = 0;
     let serving: PendingServe | null = null;
+    let priceDue: string | null = null;
     for (let i = 0; i < queue.length; i++) {
       const o = queue[i];
-      if (o.phase === "queued" || o.phase === "waiting") {
+      // An order whose price his hand has yet to take (B9264) is an order still (B9321): ordered, paid, not yet
+      // reached for. It is said in `orders`, so the plate a drawing reads from the world (plate.ts, plateFromWorld)
+      // says ORDERED as the engine's own does, from the press to the tick the thing is the player's.
+      // So is one whose price is asked of the game on this tick (B9325): no serve is said before the money is
+      // away, so his body begins no serve it must leave for the take one step later.
+      if (o.phase === "taking_payment" && o.priceDueSince !== undefined && priceDue === null) priceDue = o.uid;
+      if (o.phase === "queued" || o.phase === "waiting" || o.phase === "taking_payment") {
         const row = rowAt(this.nowOrders, orders++, blankOrder);
         row.uid = o.uid;
         row.item = o.itemId;
@@ -1448,9 +1455,17 @@ export class ShopEngine {
         row.item = o.itemId;
         row.stacks = o.paidStacks;
       }
-      if (serving === null && (o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding")) serving = o;
+      // An order whose price his hand has yet to take is no serve (B9264): paid, in `held` and in `orders`, not in
+      // `serve` (the dealer takes no price in a serve). The table reads `priceDue`, below (src/scenes/table/owed.ts).
+      // The serve is the reach and the slide alone (B9325): `serve.phase` is never "taking_payment".
+      if (serving === null && (o.phase === "reaching_under" || o.phase === "sliding")) serving = o;
     }
     shop.orders = keptRows(this.nowOrders, orders, shop.orders);
+    // The order whose price lies for his hand before its reach (B9264): the table gives that price its aim at once.
+    // Written only while there is one, so that a world with none is the world it was, key for key.
+    const slice = shop as { priceDue?: string };
+    if (priceDue !== null) slice.priceDue = priceDue;
+    else if (slice.priceDue !== undefined) delete slice.priceDue;
     // The launched rocket is looked for here, before this tick's `gone` is written (the lead's B4028 (2), ONE
     // SOURCE OF TRUTH): on the step the shop first says the launch it names the rocket's order gone, by the word
     // the table already reads (world.shop.gone; src/scenes/table/bought.ts sets a thing that is in no hand

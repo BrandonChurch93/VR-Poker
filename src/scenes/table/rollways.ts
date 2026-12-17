@@ -18,10 +18,16 @@
 // none) nothing is touched and the roll goes alone as it did, that wait later. No count reads the roll after the
 // game's tick (its spot is "gone" from then), so no count and no owner changes by this.
 import type { Thing } from "../../core/world";
-import { pathEnd } from "./cards";
+import type { ClockNumbers } from "../../core/tick";
+import type { ManName, SeatName } from "../../game/events";
+import { holdPointOf, pathEnd, startPath } from "./cards";
 import { config } from "../../core/config";
-import { landingTickOf } from "./handsteps";
-import { stepsOnMove } from "./onmove";
+import { ROLL_WAIT_MOST_SECONDS, handStepsOf, keepStampThrough, landingTickOf, moveOf, rollReachOf, stampTop, unstampMove } from "./handsteps";
+import { forgetLetGo, sendBrokenRollBack } from "./letgo";
+import { rollInWaitTicks } from "./money";
+import { qLying } from "./kinds";
+import { changeLandsAt, hasHandSteps, stepsOnMove } from "./onmove";
+import type { ThingsSlice, World } from "../../core/world";
 
 export const endRollWaysWithHand = (list: readonly Thing[], tick: number): void => {
   for (const t of list) {
@@ -36,16 +42,257 @@ export const endRollWaysWithHand = (list: readonly Thing[], tick: number): void 
     // is away, in the step of the tick before that frame's, `letGo`. MEASURED before, with the men's 889fdf2a9f
     // joined (tests/table.awardride, BYHANDS=1 SEED=5, break on tick 21476, his let go +32): the way ended a tick
     // later and the roll was drawn going on alone for 1 tick, 47.5 mm from the tick before.
-    const start = Math.max(tick + 1, on.steps.letGo - long);
-    d.pathT0 = start;
-    // Too long a way to end by then (his let go is sooner than a way of that length from the next tick): its
-    // flight is made as short as it must be. Nobody sees that way: the roll is drawn by his hand until it is away.
-    const room = Math.max(1, on.steps.letGo - start);
-    if (long > room) {
-      const slide = Math.min(Math.max(0, Number(d.pathSlide)), room - 1);
-      d.pathSlide = slide;
-      d.pathFly = room - slide;
+    endAtLetGo(t, tick, on.steps.letGo, long);
+  }
+};
+
+/** Sets a roll's way that has not begun so that it ends in the step of his let go's tick (above). */
+const endAtLetGo = (t: Thing, tick: number, letGo: number, long: number): void => {
+  const d = t.data;
+  const start = Math.max(tick + 1, letGo - long);
+  d.pathT0 = start;
+  // Too long a way to end by then (his let go is sooner than a way of that length from the next tick): its
+  // flight is made as short as it must be. Nobody sees that way: the roll is drawn by his hand until it is away.
+  const room = Math.max(1, letGo - start);
+  if (long > room) {
+    const slide = Math.min(Math.max(0, Number(d.pathSlide)), room - 1);
+    d.pathSlide = slide;
+    d.pathFly = room - slide;
+  }
+};
+
+/**
+ * TUNING. How far from where the dealer's hand comes for it (the stamp's place, `move.from`) a roll in the
+ * player's hand may be on that hand's touch tick and still be handed over, in metres: the hold bar's 30 mm. It is
+ * also the most the roll is drawn to move on that tick, from the player's hand to the dealer's.
+ */
+export const HAND_OFF_M = 0.03;
+
+/**
+ * A ROLL THE GAME BREAKS WHILE THE PLAYER HOLDS IT IS HANDED TO THE DEALER'S HAND, OR GOES ONCE THE PLAYER HAS LET IT
+ * GO (the lead's B8953 and B8958, Dec 16, 2026: "genuine handoff to Sal or require release before he takes it; keep
+ * orders and money", "no detaching cash from someone still holding it").
+ *
+ * MEASURED before (tests/table.awardride HOLDROLL=1, mouse, seed 1987, with the men's c2f418f0fe: the roll held from
+ * tick 5500, broken on 6144): the table took the hold on the break's tick and the roll went from his hand to the
+ * dealer's hold alone, away at +41, no bone of the dealer within 60 mm of it on its way, 5 of the 6 pieces stamped.
+ *
+ * THE RULE, each tick, for a roll that money.ts (breakRoll) left in his hand (`handOff`):
+ *   - He holds it and the dealer's action for it is not written yet: the stamp's place follows his hand.
+ *   - He holds it on the dealer's hand's touch tick, within `HAND_OFF_M` of where that hand comes for it: his hold
+ *     ends on that tick and the roll's way to the dealer's hold begins, ending in the step of that hand's let go as
+ *     any broken roll's does: it is drawn riding the dealer's hand from the touch and is away after the let go.
+ *   - He holds it on that tick somewhere else: no handoff (`handOffMissed`, the tick), the stamp is taken off, it
+ *     stays in his hand. So too where no hand comes for it (no man built, written alone, his giver has no steps).
+ *   - He has let it go himself (his own release, index.ts), before that touch or after a miss: it falls and comes
+ *     to lie as anything he lets go does (the let-go and the strays rules; no hand can take it anew). See below.
+ * No amount, owner, order or tick of the game is touched: the roll is no money of his from the break's tick
+ * (its spot is "gone"), its change is the dealer's move as ever, and no hand can take the roll anew.
+ *
+ * AFTER A MISS THE ROLL IS NEVER SENT ALONE: HE MUST LET IT GO, IT COMES TO LIE, AND IT IS STAMPED ANEW FOR A FRESH
+ * REACH OF THE DEALER'S (the lead's B8982, Dec 16, 2026: "a real handoff still allowed on contact, never force the
+ * roll out of a moving grip. After a miss require release, settle, re-stamp for a fresh reach, no lone flight ...
+ * keep the payout tied to that break, never delay the game itself, debit twice, or let a spent roll be read as
+ * value. Keep the 600 bound").
+ * MEASURED before (tests/table.awardride EVADE=150 HOLDROLL=1, mouse, seed 1987, break on tick 6144): he carried
+ * the roll 140.5 mm off between +30 and +50; no handoff on +122; the change lay in his piles from +333 while he
+ * still held the roll it was the change of; he let go on +448 and the roll went to the dealer's hold alone.
+ * NOW:
+ *   - A MISS is the dealer's touch tick with the roll elsewhere, or his own let go before any handoff
+ *     (`handOffMissed`, the tick). The roll's stamp is taken off. If no stack of that break's change is in the
+ *     dealer's hand's grip or on its way yet, the change is HELD BACK in his hand, not out (`mvHold`, the break's
+ *     tick; handsteps.ts, stampMen): what was written of his action on those stacks is taken off, as on a piece
+ *     that waits in his queue. If one is, none is held and the change comes with that action as it does.
+ *   - Once the roll lies at rest on the table, nobody holding it (`handOffAgain`, the tick): it is stamped
+ *     "roll_in" anew from where it lies and waits there for a fresh "break a roll" of his, as a roll broken where
+ *     it lay does; the held change is stamped from the same tick, so one action of his takes the roll and brings
+ *     the one change. They wait for it whether or not it stands in his queue yet (`mvAgain`).
+ *   - THE LIMITS: the held change no later than `ROLL_WAIT_MOST_SECONDS` from the BREAK (`mvBound`) where its
+ *     roll is no longer the one left in the player's hand; while it is (in his hand, or let go and not lying
+ *     yet) the change stays held past that limit and never goes on its own (the lead's B9302; handsteps.ts,
+ *     stampMen); the roll that lies, and from then its change with it
+ *     (B9197), no later than that from the new stamp; past them the piece is written
+ *     alone and goes with no hand, as the queue rule's limit has it (`mvWaitOut`). A player who never lets the roll
+ *     go keeps it in his hand: a roll that is no money and that no count reads.
+ *
+ * LET GO OUT OF THE DEALER'S REACH, THE ROLL GOES BACK TO THE PLAYER'S ROLL PLACE FIRST (the lead's B9355, Dec 16,
+ * 2026: "W stops a roll going alone but unreached (x +400 z +200 mm) blocks change until a human does something.
+ * Own a return path for the single exact locked roll after release outside dealer reach: ordinary player roll home
+ * or nearest legitimately free collectable place visible to player, then actual collection and change. No warping
+ * in grip, no teleport or forced release, no duplicate change or gift/bet").
+ *   - With `things` given and a reading of his reach registered by the dealer's scene (handsteps.ts,
+ *     `registerRollReach`), the roll that has come to lie is asked of it BEFORE it is stamped anew. Reached: as
+ *     above. Not reached: no stamp; it stays the roll left after the miss (`handOff` kept, so its change stays held
+ *     in his hand and never goes on its own, and no hand can take the roll: money.ts, isBrokenRoll), and it is
+ *     marked ONCE (`handOffBack`, the tick) for the let-go things' own way home (letgo.ts, `sendBrokenRollBack`):
+ *     after LET_GO.restTicks a slide on the felt to the roll place of its owner, or to the free place nearest it.
+ *     Come to lie there it is asked again on each tick, and stamped anew on the first where his hand reaches.
+ *   - It is sent once. Where it still lies out of his reach after that (the roll place and all near it taken, or
+ *     a reading that reaches no place there), it lies locked and its change stays in his hand: nothing goes alone.
+ *   - With no reading registered, or no `things`: as before this rule.
+ */
+export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: ClockNumbers, things?: ThingsSlice): void => {
+  for (const t of list) {
+    const d = t?.data;
+    if (!d || t.kind !== "roll" || typeof d.handOff !== "number" || t.where === "away") continue;
+    const by = typeof d.handOffBy === "string" ? (d.handOffBy as ManName) : null;
+    const hold = holdPointOf((by ?? config.game.dealer) as SeatName);
+    if (t.heldBy === null) {
+      if (typeof d.handOffLetGo !== "number") {
+        d.handOffLetGo = tick;
+        if (typeof d.handOffMissed !== "number") missed(list, t, tick, clock);
+      }
+      // It lies: at rest on the table, on no way (what he let go may fall, be sent home, come back from the floor).
+      if (t.where !== "table" || d.path === true || t.asleep !== true) continue;
+      if (by && things && rollReachOf(by, things, t.p) === false) {
+        if (typeof d.handOffBack !== "number" && sendBrokenRollBack(t)) d.handOffBack = tick;
+        continue;
+      }
+      // His hand reaches it (or no reading is registered): it is no let-go thing on its way home from here.
+      if (d.letGoBack === true) forgetLetGo(t);
+      const broke = d.handOff;
+      delete d.handOff;
+      d.handOffAgain = tick;
+      if (!by) {
+        // No dealer's hand it could be for (a seat that breaks its own): it goes as a roll with no stamp does.
+        startPath(t, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away" });
+        continue;
+      }
+      const wait = rollInWaitTicks(clock);
+      startPath(t, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", delayTicks: wait, by: { seat: by, kind: "roll_in", nth: 0, of: 1 } });
+      t.data.mvAgain = true;
+      t.data.brokeAt = broke;
+      for (const c of list) {
+        if (!c?.data || c.kind !== "stack" || c.data.mvHold !== broke || c.data.mvSeat !== by) continue;
+        delete c.data.mvHold;
+        // ONE LIMIT FOR THE ROLL AND ITS CHANGE FROM HERE (the lead's B9197, Dec 16, 2026: "other-hand busy must not let
+        // the unpaid change depart alone before the fresh grip"). The break's own limit (`mvBound`) is taken off: the
+        // change now waits as the roll does, `ROLL_WAIT_MOST_SECONDS` from this stamp. Before, it kept the break's
+        // limit and was written alone there while the roll still waited for his hand (MEASURED by the men's builder,
+        // EVADE=150, seed 1987: break 6144, stamped anew 6600, the change alone on 6745, the dealer in "take the
+        // money" to 6848; tests/table.rollbreak 5g, made: alone +600, the roll's fresh touch +720). A re-stamp comes
+        // only before the break's limit, so nothing waits 1200 ticks from the break. A roll he never lets go: as before.
+        delete c.data.mvBound;
+        c.data.mvFirst = tick;
+        c.data.mvAgain = true;
+        c.data.pathT0 = tick + wait + Number(c.data.mvNth) * CHANGE_APART_TICKS;
+      }
+      continue;
     }
+    if (typeof d.mvSeat !== "string" || typeof d.handOffMissed === "number") continue;
+    if (typeof d.mvSince !== "number") {
+      d.mvFx = t.p[0];
+      d.mvFy = t.p[1];
+      d.mvFz = t.p[2];
+      continue;
+    }
+    if (d.mvAlone === true) continue;
+    const move = moveOf(t, hold);
+    const steps = move ? handStepsOf(move) : null;
+    if (!move || !steps || tick < steps.touch) continue;
+    const far = Math.hypot(t.p[0] - move.from[0], t.p[1] - move.from[1], t.p[2] - move.from[2]);
+    if (far > HAND_OFF_M || !(steps.letGo < Number.MAX_SAFE_INTEGER) || tick >= steps.letGo) {
+      d.handOffMissedM = far;
+      missed(list, t, tick, clock);
+      continue;
+    }
+    const stamp = Object.fromEntries(Object.entries(d).filter(([key]) => key.startsWith("mv")));
+    startPath(t, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", delayTicks: 1 });
+    Object.assign(t.data, stamp);
+    delete t.data.handOff;
+    t.data.handOffAt = tick;
+    const on = stepsOnMove(list, t);
+    endAtLetGo(t, tick, on && on.alone !== true ? on.steps.letGo : steps.letGo, pathEnd(t) - Number(t.data.pathT0));
+  }
+};
+
+/**
+ * READ ONLY, FOR THE NIGHT'S END (the whole-game joiner's ask, 4:27 PM MT Dec 16, 2026; the lead's B9326: the night's
+ * exit is his): every break whose change is still in the dealer's hand because the roll was not handed over.
+ * Nothing is written by it.
+ *   "held"  the roll is still the one the table left in the player's hand after a miss (`handOff`, `handOffMissed`:
+ *           in his hand, or let go and not lying yet); its stacks are held back (`mvHold`).
+ *   "again" the roll lies, stamped anew (`mvAgain`), and no action of the dealer's is written on it yet; its stacks
+ *           wait with it (`mvAgain`, none written).
+ * `stacks`: the ids of the stacks of that break's change that are in his hand in that state (none where the change
+ * was out before the miss). A break whose pieces his action is written on is in his hand's move and is not listed.
+ */
+export type HeldChange = { roll: string; owner: SeatName; brokeAt: number; state: "held" | "again"; rollHeldBy: string | null; stacks: string[] };
+export const heldChangeOf = (world: { readonly things: { readonly list: readonly Thing[] } }): HeldChange[] => {
+  const out: HeldChange[] = [];
+  const list = world.things.list;
+  for (const t of list) {
+    const d = t?.data;
+    if (!d || t.kind !== "roll" || t.where === "away") continue;
+    const held = typeof d.handOff === "number" && typeof d.handOffMissed === "number";
+    const again = !held && d.mvAgain === true && typeof d.brokeAt === "number" && d.mvKind === "roll_in" && typeof d.mvSince !== "number";
+    if (!held && !again) continue;
+    const brokeAt = Number(held ? d.handOff : d.brokeAt);
+    const stacks = list
+      .filter((c) => !!c?.data && c.kind === "stack" && c.where === "man" && c.data.mvKind === "change_out" && (held ? c.data.mvHold === brokeAt : c.data.brokeAt === brokeAt && c.data.mvAgain === true && typeof c.data.mvHold !== "number" && typeof c.data.mvSince !== "number"))
+      .map((c) => c.id);
+    out.push({ roll: t.id, owner: t.owner as SeatName, brokeAt, state: held ? "held" : "again", rollHeldBy: t.heldBy ?? null, stacks });
+  }
+  return out;
+};
+
+/** What the table keeps on a roll that is still to be handed over, and on the pieces of its break (above). */
+const HELD_KEYS = ["handOff", "handOffBy", "handOffMissed", "handOffMissedM", "handOffLetGo", "handOffAt", "handOffAgain", "handOffBack", "brokeAt", "mvHold", "mvBound", "mvAgain"] as const;
+
+/**
+ * FOR THE NIGHT'S END, CALLED BY ITS OWNER AFTER HE HAS SETTLED A BREAK (the whole-game joiner's yes, 4:31 PM MT
+ * Dec 16, 2026; nothing of the table calls it): the breaks of that tick that `heldChangeOf` lists are closed. The
+ * table's stamps and its ways are taken off the roll and off the listed stacks, so that no rule of the table (the
+ * hold, the stamp anew, stampMen, the hands' ways) and no later `heldChangeOf` sees them again.
+ * IT MOVES NOTHING and changes no owner, count, spot or place: a stack is left where and as the caller put it (one
+ * he left in the dealer's hand stays there, on no way), the roll stays where it is, spent as before (`spot` "gone":
+ * no money, no hand's to take; money.ts, isBrokenRoll). Returns the ids it closed, the roll first; [] where no
+ * such break is listed, so a second call does nothing.
+ */
+export const closeHeldChange = (world: { readonly things: { readonly list: readonly Thing[] } }, brokeAt: number): string[] => {
+  const closed: string[] = [];
+  for (const entry of heldChangeOf(world)) {
+    if (entry.brokeAt !== brokeAt) continue;
+    for (const id of [entry.roll, ...entry.stacks]) {
+      const t = world.things.list.find((x) => x?.id === id);
+      if (!t) continue;
+      unstampMove(t);
+      for (const key of HELD_KEYS) delete t.data[key];
+      if (t.data.path === true) t.data.path = false;
+      closed.push(id);
+    }
+  }
+  return closed;
+};
+
+/** How many ticks apart the world's ways of a change's stacks begin (money.ts, bringStacks: 1 + n * 4). */
+const CHANGE_APART_TICKS = 4;
+/** What stampMen writes of his action on a piece: taken off a stack that is held back, so that it waits anew. */
+const WRITTEN_KEYS = ["mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvWaitOut"] as const;
+
+/** A miss (above): the roll's stamp is taken off, and its change is held back in the dealer's hand if none of it is out yet. */
+const missed = (list: readonly Thing[], roll: Thing, tick: number, clock: ClockNumbers): void => {
+  const d = roll.data;
+  const broke = Number(d.handOff);
+  const seat = d.mvSeat;
+  d.handOffMissed = tick;
+  unstampMove(roll);
+  if (typeof seat !== "string") return;
+  const change = list.filter((c) => c?.data && c.kind === "stack" && c.data.mvKind === "change_out" && c.data.mvSeat === seat && c.data.brokeAt === broke);
+  const notOut = (c: Thing): boolean => {
+    if (c.where !== "man" || c.data.path !== true || !(Number(c.data.pathT0) > tick)) return false;
+    if (typeof c.data.mvSince !== "number") return true;
+    if (c.data.mvAlone === true) return false;
+    const on = stepsOnMove(list, c);
+    return !!on && on.alone !== true && on.steps.touch > tick;
+  };
+  if (change.length === 0 || !change.every(notOut)) return;
+  const bound = broke + Math.round(ROLL_WAIT_MOST_SECONDS * clock.tickHz);
+  for (const c of change) {
+    for (const key of WRITTEN_KEYS) delete c.data[key];
+    c.data.mvHold = broke;
+    c.data.mvBound = bound;
+    c.data.pathT0 = tick + 2 + Number(c.data.mvNth) * CHANGE_APART_TICKS;
   }
 };
 
@@ -84,27 +331,107 @@ export const holdRollWaysWhileQueued = (list: readonly Thing[], tick: number): v
  * player's piles, in the world and not drawn, for some 170 ticks: money that can be taken and is not seen.
  * NOW: each tick, a stack of the change that is written with his action (not alone) and has a hand's steps does not
  * begin its world's way before the tick from which that way ends on the drawn landing (handsteps.ts,
- * landingTickOf): until then it is in his hand (`where` "man"), as it is before any way of it begins. Never sooner
- * than its way was to begin. One whose way began before the stamp was written (the first leaves a tick after the
+ * landingTickOf): until then it is in his hand (`where` "man"), as it is before any way of it begins. Since B8908
+ * (below) that begin is put sooner as well as later, wherever his hand is sooner than the world's own begin, so
+ * that the world and the drawing have ONE landing tick. One whose way began before the stamp was written (the first leaves a tick after the
  * break) is put back in his hand on the stamp's tick. With no steps, or alone, nothing is touched.
  */
-export const endChangeWaysWithHand = (list: readonly Thing[], tick: number): void => {
-  for (const t of list) {
-    const d = t?.data;
-    if (!d || t.kind !== "stack" || d.mvKind !== "change_out" || d.mvFromHand !== true || d.path !== true) continue;
-    if (typeof d.mvSince !== "number" || d.mvAlone === true) continue;
+export const endChangeWaysWithHand = (list: readonly Thing[], tick: number, world?: Readonly<World>): void => {
+  // ONE LANDING FOR THE WORLD AND THE DRAWING (the lead's B8908, Dec 16, 2026: "one deterministic landing plan for
+  // world and drawing"). Where a stack lands depends on which of its mates lie there first, and that on when each
+  // way ends, which this rule sets: BEFORE, a way's begin was only ever put later, one stack after another in the
+  // list's order, so a stack timed while a mate was not yet timed kept that tick when the mate's turn changed what
+  // lies under it. MEASURED on the join with the men's b2a4028e8b: tests/table.rollsplit, the men's own hand, 5 of
+  // the pot, stack.You.15: the world laid it 2 ticks after the drawing had it lying; the made-up hand, stack.You.17,
+  // 1 tick. And a way never began sooner than the world's own begin for it (1, 4, 7 ... ticks after the break, the
+  // top stack first): the men's hand lets all the pot's stacks go on one tick, so the lowest was drawn lying
+  // before the world's own way for it could end, and the world laid it ON a mate the drawing had it under until
+  // then (the same case: stack.You.15 and stack.You.18, 12 mm apart, 6 mm the other way round on +43).
+  // NOW, until a way begins, it begins on the tick from which it ends on the drawn landing: sooner or later than
+  // it stood the tick before, and sooner than the world's own begin where his hand is sooner (never before the
+  // next tick). The stacks are read again within the tick until none changes (`PLAN_PASSES` at the most). No
+  // amount, owner or spot is touched: only the tick the world lays what the game has already counted.
+  for (let pass = 0; pass < PLAN_PASSES; pass++) {
+    let changed = false;
+    for (const t of list) {
+      const d = t?.data;
+      if (!d || t.kind !== "stack" || d.mvKind !== "change_out" || d.mvFromHand !== true || d.path !== true) continue;
+      if (typeof d.mvSince !== "number" || d.mvAlone === true) continue;
+      const begun = !(Number(d.pathT0) > tick);
+      if (begun && d.mvKnown !== tick) continue;
+      // A pot's stack the pillar in his hand is still over when its way across ends lies when the drawing has it
+      // down (the lead's B9076; onmove.ts, `changeLandsAt`): read on the stamp's tick, kept from then.
+      if (world && d.mvKnown === tick && d.spot !== "pile") {
+        const later = changeLandsAt(world, t);
+        if (later === null) delete d.mvLandsAt;
+        else d.mvLandsAt = later;
+      }
+      const on = stepsOnMove(list, t);
+      if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER)) continue;
+      const long = pathEnd(t) - Number(d.pathT0);
+      const start = landingTickOf(on.move, on.steps, config.clock.tickHz) - long;
+      if (!(start > tick) || start === Number(d.pathT0)) continue;
+      if (begun) {
+        t.p = [Number(d.fromX), Number(d.fromY), Number(d.fromZ)];
+        t.v = [0, 0, 0];
+        t.where = "man";
+      }
+      d.pathT0 = start;
+      changed = true;
+    }
+    if (!changed) break;
+  }
+};
+/** How many times at the most the stacks of a change are read again within one tick until their ways' begins agree. */
+const PLAN_PASSES = 6;
+
+/**
+ * A MAN'S OWN BREAK NO HAND HAS STEPS FOR GOES AS IT DID BEFORE THE BREAK WAS HIS HAND'S MOVE (the lead's B9069,
+ * Dec 16, 2026: "do the variant fallback at the stamp"; the wrist's builder, 12:22 PM MT: "Given only break shape
+ * data I cannot know the variant at that point"). money.ts (breakRoll) writes a registered own break as his hand's
+ * move on the break's tick, when his action and its variant are not known yet. MEASURED before this rule
+ * (tests/table.ownbreak, a giver with no steps): the roll went alone from where it lay and its five stacks came alone
+ * from there while it was still seen, 31 ticks.
+ * NOW, on the tick his action is written on the roll (handsteps.ts, stampMen; the same tick for every piece of the
+ * push): the giver is asked for the roll's move, not counted. With steps nothing is touched. With none, every piece
+ * is put as an unregistered break has it (money.ts, breakRoll and pushToPot, the branch for a man with nothing
+ * registered):
+ *   - the roll: no stamp, alone to his hold point and away, from this tick (before: from the break's tick, so up to
+ *     a puppet step later here);
+ *   - the stacks out of his hand: at his hold point, in his hand; the ones that stay go alone to his piles, begun
+ *     1, 5, 9 ... ticks after the break as before; the push's keep the push's stamp, whole, from the hold point,
+ *     their ways' begins as they stood;
+ *   - the stacks that lay: their stamp as it is, no longer of an own break.
+ * No amount, owner, spot, id or pile is touched: only where the pieces come from and whose hand is asked.
+ */
+export const revertOwnBreaksWithNoHand = (list: readonly Thing[], tick: number, clock: ClockNumbers): void => {
+  for (const roll of list) {
+    const d = roll?.data;
+    if (!d || roll.kind !== "roll" || typeof d.mvOwn !== "number" || d.mvKind !== "roll_in" || d.mvKnown !== tick || typeof d.mvSeat !== "string") continue;
+    if (d.mvAlone !== true && hasHandSteps(list, roll)) continue;
+    const seat = d.mvSeat as ManName;
+    const own = d.mvOwn;
+    const hold = holdPointOf(seat);
+    const idOf = (t: Thing): number => Number(t.id.slice(t.id.lastIndexOf(".") + 1)) || 0;
+    const group = list.filter((t) => t && t.kind === "stack" && t.data.mvOwn === own && (t.data.mvSeat === seat || t.data.brokeAt === own));
+    const five = group.filter((t) => t.data.mvFromHand === true && t.data.path === true).sort((a, b) => idOf(a) - idOf(b));
     const begun = !(Number(d.pathT0) > tick);
-    if (begun && d.mvKnown !== tick) continue;
-    const on = stepsOnMove(list, t);
-    if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER)) continue;
-    const long = pathEnd(t) - Number(d.pathT0);
-    const start = landingTickOf(on.move, on.steps, config.clock.tickHz) - long;
-    if (!(start > Number(d.pathT0)) || !(start > tick)) continue;
-    if (begun) {
-      t.p = [Number(d.fromX), Number(d.fromY), Number(d.fromZ)];
+    if (!begun) startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away" });
+    else unstampMove(roll);
+    delete roll.data.brokeAt;
+    five.forEach((t, n) => {
+      const to: [number, number] = [Number(t.data.toX), Number(t.data.toZ)];
+      const toQ = qLying(Number(t.data.toYaw));
+      const was = Number(t.data.pathT0);
+      const stays = t.data.mvKind === "change_out";
+      t.p = [hold[0], hold[1], hold[2]];
       t.v = [0, 0, 0];
       t.where = "man";
-    }
-    d.pathT0 = start;
+      if (stays) startPath(t, to, toQ, tick, clock, { delayTicks: Math.max(1, own + 1 + n * 4 - tick), waitsWith: "man" });
+      else keepStampThrough(t, () => startPath(t, to, toQ, tick, clock, { slideOnly: true, delayTicks: Math.max(1, was - tick), waitsWith: "man" }));
+      delete t.data.brokeAt;
+    });
+    for (const t of group) for (const key of ["mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvOwnLying"]) delete t.data[key];
+    stampTop(group.filter((t) => typeof t.data.mvSeat === "string").sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth)));
   }
 };
