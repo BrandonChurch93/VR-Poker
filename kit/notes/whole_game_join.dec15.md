@@ -720,3 +720,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: Q2 8dd21d3446 (local, trial only): tsc exit 0; paths 5/5 files 71 rows; price 6/8 files, failed shop.pricebeforeroom ten-orders (known from P5) and shop.takeoff-table 12 of 18 rows.
 - UNKNOWN: whether the takeoff-table rows come with Q2 or stand on P6/O (controls next); Q2 crossed and film rows.
 - MEASURED: lead's e422e3d461 (B10090) trial-merges clean onto Q2 (3 files); not built into a commit yet. g_40..g_43 not picked up: disk 1,056 MB.
+
+## Dec 17, 3:59 AM MT — heartbeat (B10108 to B10126)
+- MEASURED: Q2 8dd21d3446 crossed-input files 13/13, 160 rows; Q2 takeoff-table ten-night print equals the lead's 2e97702d96 rows. Q2 film row not run (held under 5 GiB free disk).
+- MEASURED: Q3 66de7b2ed0 (local; Q2 + e422e3d461, tree 5fee92d9a1b4): keys-deal + pricebeforeroom 13/13; price 6 of 7 files, takeoff-table 12 of 18 red with the same text as Q2; tsc exit 0.
+- MEASURED: Q0 g_04 25/25 files 267 rows; g_05 stopped at its start for the one-lane rule and started again; one lane only from here. Q2 and Q3 handed to the lead as a 5,577-byte bundle, not pushed.
+- MEASURED: src/sound/PLAYED-SHOP-MUSIC.md check exits 1 on P6 and Q2 (lead regenerates). Disk 1,100 MB free.
