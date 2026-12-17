@@ -26,7 +26,9 @@
 // THE ROWS, each tier and case:
 //  1. NO BONE INSIDE THE SOLID (under 0 mm): the penetration itself.
 //  2. EVERY BONE 20 mm CLEAR, the bar of the way home (B9643, takeoff-exit's CLEAR_M), on every age.
-// Printed: the nearest bone and its age in each part of the take-off, and every age under a bar.
+// Printed: the nearest bone and its age in each part of the take-off, and every age under a bar; beside each of
+// those HIS ACTION ALONE, the same measure of a second man of the tier drawn on the same world with nothing
+// named by the shop (no bar on it, and no row is excused by it).
 // TAKEOFF_GLASS_OUT=1 prints every age's nearest bone.
 import { describe, expect, it, vi } from "vitest";
 import * as THREE from "three";
@@ -98,6 +100,8 @@ interface Row {
   part: string;
   m: number;
   bone: string;
+  /** The same measure of a second man drawn on the same world with nothing named by the shop: HIS ACTION ALONE. */
+  alone: number;
 }
 interface Night {
   sendAge: number;
@@ -127,14 +131,18 @@ const firstNaming = (): { since: number; side: "L" | "R"; thing: string } | null
   return null;
 };
 
-const playCase = (sendAge: number, first: { since: number; side: "L" | "R"; thing: string }, men: Record<Tier, BuiltSal>): Night => {
+const playCase = (sendAge: number, first: { since: number; side: "L" | "R"; thing: string }, men: Record<Tier, { man: BuiltSal; alone: BuiltSal }>): Night => {
   const n = nightOf(sendAge);
   const s = first.side;
   const rows = { rough: [], film: [] } as Record<Tier, Row[]>;
-  const bones = {} as Record<Tier, THREE.Object3D[]>;
-  for (const tier of TIERS)
-    bones[tier] = [men[tier].root.getObjectByName(`hand_${s}`)!, ...FINGERS.flatMap((f) => [1, 2, 3].map((j) => men[tier].root.getObjectByName(`${f}_${j}_${s}`)!))];
+  const bonesOf = (m: BuiltSal): THREE.Object3D[] => [m.root.getObjectByName(`hand_${s}`)!, ...FINGERS.flatMap((f) => [1, 2, 3].map((j) => m.root.getObjectByName(`${f}_${j}_${s}`)!))];
+  const bones = {} as Record<Tier, THREE.Object3D[]>, bonesAlone = {} as Record<Tier, THREE.Object3D[]>;
+  for (const tier of TIERS) {
+    bones[tier] = bonesOf(men[tier].man);
+    bonesAlone[tier] = bonesOf(men[tier].alone);
+  }
   const was: Record<Tier, THREE.Vector3[] | null> = { rough: null, film: null };
+  const wasAlone: Record<Tier, THREE.Vector3[] | null> = { rough: null, film: null };
   const v = new THREE.Vector3();
   let glassAt = "";
   // The take-off the shop names, by its own `since`; after a call, the run back for as many ticks as the call's age.
@@ -164,12 +172,15 @@ const playCase = (sendAge: number, first: { since: number; side: "L" | "R"; thin
     const glass = w.things.list.find((t) => t.id === "glass.Sal");
     if (glass && !glassAt) glassAt = `${glass.where} at [${glass.p.map((x) => x.toFixed(3)).join(", ")}]`;
     for (const tier of TIERS) {
-      men[tier].drawAt(w as never, w.tick);
-      men[tier].root.updateMatrixWorld(true);
+      men[tier].man.drawAt(w as never, w.tick);
+      men[tier].man.root.updateMatrixWorld(true);
+      men[tier].alone.drawAt({ ...w, shop: { ...w.shop, takeOff: null } } as never, w.tick);
+      men[tier].alone.root.updateMatrixWorld(true);
       const now = bones[tier].map((b) => b.getWorldPosition(new THREE.Vector3()));
-      const before = was[tier];
-      if (part && before && glass && glass.where !== "away") {
-        let m = Infinity, bone = "";
+      const nowAlone = bonesAlone[tier].map((b) => b.getWorldPosition(new THREE.Vector3()));
+      const before = was[tier], beforeAlone = wasAlone[tier];
+      if (part && before && beforeAlone && glass && glass.where !== "away") {
+        let m = Infinity, bone = "", alone = Infinity;
         for (let i = 0; i < now.length; i++) {
           for (let k = 1; k <= 8; k++) {
             const d = fromDisc(v.lerpVectors(before[i]!, now[i]!, k / 8), glass.p, GLASS_R_M, GLASS_H_M);
@@ -177,11 +188,13 @@ const playCase = (sendAge: number, first: { since: number; side: "L" | "R"; thin
               m = d;
               bone = bones[tier][i]!.name;
             }
+            alone = Math.min(alone, fromDisc(v.lerpVectors(beforeAlone[i]!, nowAlone[i]!, k / 8), glass.p, GLASS_R_M, GLASS_H_M));
           }
         }
-        rows[tier].push({ age, part, m, bone });
+        rows[tier].push({ age, part, m, bone, alone });
       }
       was[tier] = now;
+      wasAlone[tier] = nowAlone;
     }
   }
   const log = (n.shop.takeOffLog as unknown as { tick: number; did: string; thing: string }[]).map((l) => `${l.did}@${l.tick - first.since}:${l.thing}`);
@@ -194,16 +207,21 @@ const played = (): Promise<Map<number, Night> | null> =>
     await readTheList();
     const first = firstNaming();
     if (!first) return null;
-    const men = {} as Record<Tier, BuiltSal>;
+    const men = {} as Record<Tier, { man: BuiltSal; alone: BuiltSal }>;
     for (const tier of TIERS) {
-      const man = await joinFromDisk(tier);
-      seatSal(man, config);
-      man.stepped = false;
-      men[tier] = man;
+      const man = await joinFromDisk(tier), alone = await joinFromDisk(tier);
+      for (const m of [man, alone]) {
+        seatSal(m, config);
+        m.stepped = false;
+      }
+      men[tier] = { man, alone };
     }
     const nights = new Map<number, Night>();
     for (const age of AGES) nights.set(age, playCase(age, first, men));
-    for (const tier of TIERS) men[tier].dispose();
+    for (const tier of TIERS) {
+      men[tier].man.dispose();
+      men[tier].alone.dispose();
+    }
     return nights;
   })());
 
@@ -219,7 +237,7 @@ describe.each(TIERS)("%s: the taking hand and glass.Sal on every tick of a take-
       return { night, rows, parts };
     };
     const under = (rows: Row[], bar: number): string => {
-      const out = rows.filter((r) => r.m < bar).map((r) => `${r.age} ${r.bone} ${mm(r.m)}`);
+      const out = rows.filter((r) => r.m < bar).map((r) => `${r.age} ${r.bone} ${mm(r.m)} (his action alone ${mm(r.alone)})`);
       return out.length ? out.join(", ") : "none";
     };
 
@@ -245,7 +263,7 @@ describe.each(TIERS)("%s: the taking hand and glass.Sal on every tick of a take-
     it(`row 2: every bone of the taking hand ${mm(CLEAR_M)} mm clear of the solid of glass.Sal`, async () => {
       const { rows } = await read();
       const near = rows.filter((r) => r.m < CLEAR_M);
-      expect(near.map((r) => `${r.part}, age ${r.age}: ${r.bone} ${mm(r.m)} mm`), `${tier} draw sent at age ${sendAge}: ticks a bone is under ${mm(CLEAR_M)} mm from glass.Sal`).toEqual([]);
+      expect(near.map((r) => `${r.part}, age ${r.age}: ${r.bone} ${mm(r.m)} mm (his action alone on the same tick ${mm(r.alone)})`), `${tier} draw sent at age ${sendAge}: ticks a bone is under ${mm(CLEAR_M)} mm from glass.Sal`).toEqual([]);
     });
   });
 });
