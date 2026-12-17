@@ -40,7 +40,7 @@ import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong 
 import { stepTakenOff } from "./takeoff";
 import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { keepThrownCash, thrownCashOf } from "./cashkept";
-import { oweOf, stepOwed } from "./owed";
+import { forgetHanded, oweOf, stepOwed } from "./owed";
 import { stepOwedBack } from "./owedback";
 import { stepTerminal } from "./terminal";
 import { stepBeers } from "./beer";
@@ -585,6 +585,7 @@ export const system: System = {
     delete world.things.owed;
     delete world.things.owedTaken;
     delete world.things.owedTakes;
+    forgetHanded(world.things);
     // The night's own starting money (ctx.config.game), so the felt holds what the game counts (the lead's B9736).
     setTable(world.things, ctx.config.game);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).

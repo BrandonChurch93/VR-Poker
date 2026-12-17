@@ -152,7 +152,7 @@ const trackOrders = (world: World, rows: PriceRow[], tick: number) => {
 // pile and no way. While one of a row's is open the row is held back: no aim, no "take the money" for it.
 // SETTLED AT REST: on the tick the roll is away (his hand let it go into his keeping; rollways.ts) each kept
 // stack is the house's as a take leaves it (`spot` "gone", away, what it paid written on it), the row is less
-// by them and the take is said once (`owedTakes`, the cue), as doTake says one. No stack is made or moved by it.
+// by them and it is said once (`owedHanded`; no cue, no `owedTakes`: see below). No stack is made or moved by it.
 // THE NIGHT OVER BEFORE THAT (a Leave): they are written the same way on that tick and the row is less by what
 // it still owes after settlePrices; what the game gave back of them owedback.ts brings back from his hand.
 const isKeptOpen = (t: Readonly<Thing>): boolean => t.kind === "stack" && typeof t.data.kept === "number" && typeof t.data.keptDone !== "number";
@@ -188,14 +188,21 @@ const stepKept = (world: World, rows: OwedRow[], tick: number): void => {
     row.take = null;
     row.aim = null;
     if (over) continue;
-    things.happened.push({ what: "activity", cue: "money.price", id: mine[0]!.id, at, speed: 0, on: row.hand });
     said.push({ tick, n: row.n, kind: row.kind, to: row.to, hand: row.hand, what: row.what, spent: row.spent, things: mine.slice(0, n).map((t) => t.id), at, left: row.stacks });
   }
-  if (said.length > 0) {
-    things.owedTakes = said;
-    things.owedTaken = said[0]!;
-  }
+  // HAND TO HAND IS NOT A TAKE OFF THE FELT (the lead's B9853, Dec 16, 2026: "a price out of a roll need not visibly
+  // lie and inventing a felt take is wrong"). BEFORE, on this trial: the settle was said as `owedTakes` with the cue
+  // "money.price", which the sound reads as "a stack picked up" where the top one lay and every reader of
+  // `owedTakes` counts as a touch on the player's pile; none of these stacks ever lay. NOW it is said in its own
+  // list (`owedHanded`, the same fields, that tick only) and no cue: `owedTakes` is stacks lifted off the felt and
+  // nothing else. The one sound of it is his "break a roll" (the grab of the roll), as before.
+  if (said.length > 0) (things as HandedSlice).owedHanded = said;
 };
+type HandedSlice = ThingsSlice & { owedHanded?: NonNullable<ThingsSlice["owedTakes"]> };
+/** SCRATCH TRIAL: the prices settled hand to hand out of a roll, most recent (current only when `tick` is this step). */
+export const owedHandedOf = (things: Readonly<ThingsSlice>): NonNullable<ThingsSlice["owedTakes"]> => (things as HandedSlice).owedHanded ?? [];
+/** SCRATCH TRIAL: a new night keeps none. */
+export const forgetHanded = (things: ThingsSlice): void => { delete (things as HandedSlice).owedHanded; };
 
 /** A stack of the player's pile that lies where a hand may take it. Not: what is on it. */
 const liesFree = (t: Thing): boolean =>
