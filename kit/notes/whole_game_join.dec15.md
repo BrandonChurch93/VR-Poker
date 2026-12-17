@@ -726,3 +726,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: Q3 66de7b2ed0 (local; Q2 + e422e3d461, tree 5fee92d9a1b4): keys-deal + pricebeforeroom 13/13; price 6 of 7 files, takeoff-table 12 of 18 red with the same text as Q2; tsc exit 0.
 - MEASURED: Q0 g_04 25/25 files 267 rows; g_05 stopped at its start for the one-lane rule and started again; one lane only from here. Q2 and Q3 handed to the lead as a 5,577-byte bundle, not pushed.
 - MEASURED: src/sound/PLAYED-SHOP-MUSIC.md check exits 1 on P6 and Q2 (lead regenerates). Disk 1,100 MB free.
+
+## Dec 17, 4:21 AM MT — heartbeat (B10135 to B10153)
+- MEASURED: Q3r cc3fd09230 (shop played map, blob f94eab220c4b) and Q3s 56edd5d867 (played map, blob 84679eb66858) on the Q3 trial line, local; both --checks exit 0; blobs equal to the lead's. Handed over as bundles; Q3s-on-Q1.bundle and a pack recipe sent to stereo_replay_builder (B10145).
+- MEASURED: Q0 g_05 25/25; g_06 24/25, new red tests/shop.ballback row (5) line 523; g_07 running. One lane; disk 1,096 MB; no pack, no film here.
+- STATED by stereo_replay_builder: Q3s pack built, 127 files, 146,439,127 bytes.
+- UNKNOWN: ballback on Q3s, P6, O (queued in the gap after g_07); the livesound.played files on Q3s.
