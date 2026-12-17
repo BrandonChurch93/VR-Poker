@@ -738,3 +738,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: Q4 04ef4fbf55fc (Q3s + six patches, private, local) tsc 0, 15 + 36 unit rows, shop.canvas.browser 7 of 7. Q4b d6331c42174f (Q4 + B10167 test patch) tsc 0, ballback 13 of 13.
 - Bundles handed to the lead, whole_hand_renderer, table_builder_twenty. g_08 restarted 4:36; g_11 to g_13 handed back to the lead.
 - UNKNOWN: room.shaders on Q4 (held here by disk), pack and visitor on Q4, g_08 to g_10.
+
+## Dec 17, 5:02 AM MT — heartbeat (B10187 to B10199)
+- MEASURED: Q4c b0489fe473 (tier test) 3 of 3, tsc 0; on Q4b the same file 2 of 3 red. Q5t 3cef3098f5 (table cc7eea2409 + 8a4bb7e99a) 24 of 24 rows, tsc 0. Q5 5e0e4eadbe (+ fa7731f889, 3d068849c7), both merges clean: tsc 0, 64 + 36 rows, no red. All private, local.
+- MEASURED: Q0 g_08 21 of 25 files, 4 red rows (shop.edge-cases, shop.engine-integration time-out, shop.heldback, shop.labels). g_09 running.
+- Reading: shop.labels beer row's 1.0508474 equals 0.124 / 0.118, the sealed against the opened bottle's height (adad64a06, in O, P6, Q0); runs on Q5, P6, O queued.
+- UNKNOWN: build, pack, visitor, room.shaders on Q5; g_09, g_10.
