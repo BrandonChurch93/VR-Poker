@@ -18,6 +18,8 @@
 // with the player's dollars at 0 against $10, the order gone with `buy.short` 360 ticks later). The order keeps
 // its place in the line. If his dollars are at or over the price again on a later tick, a thing is named then,
 // as for any order. The price is not set aside: dollars that go between the naming and the reach are not held.
+// Repeat the check until Sal touches the thing (B9671). Otherwise a bet during the approach can leave the
+// player both short of the price and missing a thing. A paid order remains covered even at zero dollars.
 // WHICH THING: the oldest bought thing on the table for which the table's `mayTakeOff(list, thing)` is true (the
 // table's own function says no for a thing with a card or a stack on it). None passes: nothing is named.
 // A PIECE IN A HAND (the lead's B1470, 2c): a thing of an order of which one piece is in a hand (a dart of three,
@@ -57,18 +59,20 @@
 //                 its wait runs on to the guard.
 // While the field is not null no serve begins.
 
+import { CLEARING } from "../core/dealerwork";
+
 /** The ticks of the take-off (B930, 2): all counted in ticks, as ruled. */
 export const TAKE_OFF = {
   /** How long the first order has waited for room before a thing is named. */
   waitTicks: 600,
   /** Sal's hand touches the thing at since + this. Before it the player's hands may take the thing. */
-  touchTicks: 48,
+  touchTicks: CLEARING.touchTicks,
   /** The thing does not move before since + this. */
   liftTicks: 60,
   /** The thing is away at since + this. */
   awayTicks: 196,
   /** Sal's hand is at rest at since + this. */
-  restTicks: 228,
+  restTicks: CLEARING.restTicks,
   /** A thing still standing at since + this is given up. */
   giveUpTicks: 600,
   /** After the player took the named thing, no thing is named for this long. */
@@ -114,7 +118,7 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
   readonly capWithout?: (gone: readonly T[]) => { readonly waits: boolean; readonly floor?: boolean };
   /**
    * The player's dollars are at or over the order's price on this tick, or the order is paid for (B1077, 1).
-   * False: nothing is named. Not given: taken as true.
+   * False: nothing is named and an untouched removal is called off. Not given: taken as true.
    */
   readonly covered?: boolean;
   /**
@@ -130,6 +134,8 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
   readonly serveRuns: boolean;
   /** The serve's gate: no level-1 line spoken, Sal not dealing, the night not over. */
   readonly gateOpen: boolean;
+  /** A deal needs his hands now. A line alone closes the gate but does not interrupt an approach. */
+  readonly dealing?: boolean;
   /** The guard's limit, in ticks of the order's own clock: from its press, less the ticks it stood behind (B993, 3). */
   readonly limitTicks: number;
   /** The table's list as read on this tick, or null when no room was read. */
@@ -252,8 +258,9 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
         end();
         return "order_left";
       }
-      // The cap has room for the order without this thing (B1470, 2a): it stands, and the order may begin now.
-      if (ask.roomWithoutIt === true) {
+      // Before contact, yield to an actual deal too (B9675). The item
+      // stays put and the same order, paid or not, keeps its place.
+      if (ask.roomWithoutIt === true || ask.covered === false || ask.dealing) {
         end();
         return "called_off";
       }
@@ -275,7 +282,7 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
   const first = ask.first;
   if (!first || !first.waiting || tick - first.waitingSinceTick < TAKE_OFF.waitTicks) return "none";
   if (!ask.cap.waits) return "none";
-  if (ask.serveRuns || !ask.gateOpen) return "none";
+  if (ask.serveRuns || !ask.gateOpen || ask.dealing) return "none";
   if (tick < state.notBefore || state.gaveUpFor === first.orderId) return "none";
   // An order he cannot pay for on this tick sends nothing off the felt (B1077, 1).
   if (ask.covered === false && ask.coveredButForAnte !== true) return "none";

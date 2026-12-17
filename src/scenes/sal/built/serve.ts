@@ -844,6 +844,15 @@ export interface ServeLean {
    * plan stays null on these ticks: the cutting action's line, cash, pay and rise are drawn as without a serve.
    */
   armOut?: ServePlan;
+  /**
+   * B9633: on the ticks after a "serve" that ENDED (nothing cut it) with its plan still leaning: what is left of
+   * that lean, going out over SERVE_LEAN_EASE_TICKS from the tick the next action began. Kept apart from
+   * `leanRad`, which stays 0 there: the drawer's other plans (a take-off, the slide back, the roll, the keys)
+   * begin only where `leanRad` is 0, and they begin when they did. The drawer lays this lean only where none of
+   * them has him, and holds the clear of his standing money off for those ticks as a serve's plan does
+   * (MEASURED with the clear on: his right hand lifted 155 mm at once).
+   */
+  leanOut?: number;
 }
 /**
  * B3114: THE SERVE'S LEAN ON A TICK, with no step in it at the serve's seams. A function of the world and the tick
@@ -857,7 +866,8 @@ export interface ServeLean {
  *    plan's lean goes out over SERVE_LEAN_EASE_TICKS from the tick that action began (it went at once: 108.3 mm).
  *    His serving arm goes out with it (`armOut`, B9557).
  *  - Another action has begun on a "serve" that ended with his hand not yet home (world.men.Sal.before names
- *    it; B9557): no lean, as it always was, and his serving arm goes out (`armOut`).
+ *    it; B9557): his serving arm goes out (`armOut`), and what the plan still leans goes out beside it
+ *    (`leanOut`, B9633; it went at once: MEASURED 11.95 degrees in one tick, his other wrist 103.66 mm).
  *  - Else null: he does not lean for a serve.
  *
  * `shoulders` is asked only where a plan is made.
@@ -876,8 +886,9 @@ export const serveLeanAt = (
   const cutOf = serving ? null : man.cutOf?.action === "serve" ? man.cutOf : null;
   // B9557: a "serve" that ended with his hand not yet home and the next action begun on it (`before`; no cut is
   // written then. MEASURED: his call of the ante 27 ticks after the shop ended a serve, his serving wrist went
-  // 194 mm in that tick). For his ARM alone: the lean ends with such a serve as it always did (eased out there,
-  // the clear of his standing money, which a plan holds off, lifted his other hand 155 mm at once).
+  // 194 mm in that tick). His arm goes out (`armOut`), and what is left of the lean beside it (`leanOut`, B9633:
+  // the drawer holds the clear of his standing money off while it does; with the clear on his other hand lifted
+  // 155 mm at once).
   const ended = serving || cutOf ? null : man.before?.action === "serve" ? man.before : null;
   const cut = cutOf ?? ended;
   if (!serving && !cut) return null;
@@ -908,7 +919,9 @@ export const serveLeanAt = (
   const armIn = free ? armWas * (1 - clamp((tick - since) / SERVE_ARM_EASE_TICKS, 0, 1)) : 0;
   const lean: ServeLean = { plan: null, leanRad: cutOf ? plan.leanRad * wasIn * out : 0 };
   if (armIn > 0) lean.armOut = atSeam(armIn);
-  return cutOf || lean.armOut ? lean : null;
+  // B9633: an ended serve's lean, what the plan still has of it, out by the same ease as a cut one's.
+  if (!cutOf && plan.leanRad > 0) lean.leanOut = plan.leanRad * wasIn * out;
+  return cutOf || lean.armOut || lean.leanOut ? lean : null;
 };
 
 // Scratch math objects for zero-alloc per-frame IK.

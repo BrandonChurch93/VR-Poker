@@ -2468,6 +2468,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let payBesideServe = false;
     // B9557: the serve's plan going out on the ticks another action has cut his "serve" (./serve.ts, `armOut`).
     let serveArmOut: ServePlan | null = null;
+    // B9633: the lean of a serve that ended is going out on this tick (./serve.ts, `leanOut`).
+    let serveLeanOut = false;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -2554,6 +2556,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             }
           }
         }
+      }
+      // B9633: a serve that ended with its plan still leaning, and no plan has him now: what is left of that
+      // lean goes out and does not step.
+      const leanOut = served?.leanOut ?? 0;
+      if (!servePlan && leanRad <= 0 && leanOut > 0) {
+        leanRad = leanOut;
+        serveLeanOut = true;
       }
       if (leanRad > 0) serveRig.applyLean(leanRad);
     }
@@ -3159,8 +3168,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       root.updateMatrixWorld(true);
     }
     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt,
-    // and of the stacks he has won standing in his stacks' place (B3169 (3)).
-    if (!servePlan) {
+    // and of the stacks he has won standing in his stacks' place (B3169 (3)). Not under a plan, and not while
+    // the lean of a serve that ended is going out (B9633): his arm is where the serve had it, on its way home.
+    if (!servePlan && !serveLeanOut) {
       // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first, each by
       // its share as his body steps (B3224 (2), B3246 (2); `moneyShareByStep`): the clear's swivel of his elbow
       // goes on his body's whole steps alone. A stack he has won keeps the other man's id and is read as his

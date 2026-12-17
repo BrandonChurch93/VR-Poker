@@ -14,12 +14,14 @@
 import { describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
+import { dealsCards } from "../src/core/dealerwork";
 import { stillInputs, type HandInput, type InputSource, type World } from "../src/core/world";
 import { palmPointLocal } from "../src/hands/skeleton";
 import { SHOP_ITEMS } from "../src/shop";
 import { createBuyingState, guardClockTicks, placePurchaseOrder, settleTakingPayment, stepServeQueue, type BuyingState, type PlayerWallet, type ServeCap, type ServeGate, type ServeStepOutput } from "../src/shop/buying";
 import { capCall, standingOrders } from "../src/shop/cap";
 import { TAKE_OFF } from "../src/shop/takeoff";
+import { readTheList } from "../src/sound/testing/listread";
 
 vi.setConfig({ testTimeout: 300_000 });
 
@@ -217,7 +219,8 @@ describe("shop.pricebeforeroom: a live night, the table's own mayTakeOff (the ni
   const down = (-35 * Math.PI) / 360;
   const head = { p: EYE, q: [Math.sin(down), 0, 0, Math.cos(down)] };
 
-  it("seed 1, ten orders worth the player's 200 dollars, the head on the table, the player never puts in his ante: the tenth (a boombox, his last 50 dollars, an ante of 10 called) is paid for before any thing is named for it, then a thing is taken off and it is handed over; ten prices once each, none dropped, none short, nothing given back; out of money, the keys are offered", () => {
+  it("seed 1, ten orders for $200: Sal takes the last $50, deals the keys hand, makes room once and brings the boombox", async () => {
+    await readTheList();
     const night = startNight({ mode: "live", seed: 1, byHands: true });
     const w: World = night.engine.world;
     const shop = night.set.shop.engine();
@@ -260,9 +263,18 @@ describe("shop.pricebeforeroom: a live night, the table's own mayTakeOff (the ni
     let namedWas = 0;
     let handed = -1;
     let physicalPrice = 0, lastTouch = -1, reach = -1;
+    let dealFrom = -1, dealUntil = -1;
+    const overlap: number[] = [];
     while (w.tick < 16_000 && !w.game.over && handed < 0) {
       if (presses[w.tick]) waiting.push(presses[w.tick]!);
       night.engine.step(1);
+      const sal = w.men.Sal;
+      if (sal.action === "deal") {
+        dealFrom = sal.actionSince;
+        dealUntil = sal.actionUntil;
+      }
+      if (w.shop.takeOff && (dealsCards(sal) || sal.inbox.some(dealsCards) || sal.queue.some(dealsCards) ||
+          w.game.happenings.some(h => h.kind === "deal_started" || h.kind === "deal_done"))) overlap.push(w.tick);
       for (const take of w.things.owedTakes ?? []) {
         if (take.kind !== "purchase" || take.what !== "boombox" || take.tick <= lastTouch) continue;
         expect(take.hand).toBe("Sal");
@@ -295,6 +307,10 @@ describe("shop.pricebeforeroom: a live night, the table's own mayTakeOff (the ni
     expect(lastTouch).toBeGreaterThan(last.tick);
     expect(namedForIt, "one thing makes room for the paid order").toHaveLength(1);
     const named = namedForIt[0]!;
+    expect(dealFrom).toBeGreaterThan(lastTouch);
+    expect(dealUntil).toBeGreaterThan(dealFrom);
+    expect(overlap, "neither the request nor the actual deal can share the reaching arm").toEqual([]);
+    expect(named.tick).toBeGreaterThanOrEqual(dealUntil);
     expect(named.tick, "he takes the money before taking a thing off").toBeGreaterThan(lastTouch);
     expect(named.thing, "the player keeps the dart").not.toBe(has);
     expect(w.hands.left.holds).toBe(has);

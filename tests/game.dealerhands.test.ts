@@ -21,12 +21,15 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
-import { emptyWorld, type World } from "../src/core/world";
+import { CLEARING, dealsCards } from "../src/core/dealerwork";
+import { emptyWorld, stillInputs, type World } from "../src/core/world";
 import { indexOf } from "../src/game/cards";
+import type { PlayerInput } from "../src/game/game";
 import { DEALER_HANDS_WAIT_MOST_TICKS, DEALER_TAKE_ACTION, dealerHandsBusy, dealerHandsHeld, dealerHandsWaitForTest, needsDealerHands } from "../src/game/dealerhands";
 import { cardId, handOf } from "../src/scenes/table/cards";
 import { TAKE_ACTIONS } from "../src/scenes/table/handsteps";
 import { swapWaiting } from "../src/scenes/table/index";
+import { computeServeGate } from "../src/shop/system";
 import { readTheList } from "../src/sound/testing/listread";
 
 const DEALER = config.game.dealer as "Sal";
@@ -62,6 +65,49 @@ describe("the reader of the dealer's hands", () => {
     Object.assign(w.men.Sal, { action: "idle" });
     Object.assign(w.men.Vince, { action: DEALER_TAKE_ACTION, actionSince: 700, actionUntil: 1000 });
     expect(dealerHandsHeld(w, DEALER, 800)).toBeNull();
+  });
+
+  it("B9675: reserve the exact approach/contact boundary for the game, not for an earlier exchange", () => {
+    const w = emptyWorld(config, 1);
+    w.shop.takeOff = { thing: "bought.7", since: 100 };
+    const touch = 100 + CLEARING.touchTicks, rest = 100 + CLEARING.restTicks;
+    expect(dealerHandsHeld(w, DEALER, touch - 2)).toBeNull();
+    expect(dealerHandsBusy(w, DEALER, touch - 1)).toBeNull();
+    expect(dealerHandsHeld(w, DEALER, touch - 1)).toEqual({ by: "clear", since: 100 });
+    for (const tick of [touch, touch + 1, rest - 1]) {
+      expect(dealerHandsBusy(w, DEALER, tick)).toEqual({ by: "clear", since: 100 });
+    }
+    expect(dealerHandsHeld(w, DEALER, rest)).toBeNull();
+    w.things.waitingSwap = { seat: "You", since: touch, hand: 1, freeAt: null, dealt: null };
+    expect(dealerHandsHeld(w, DEALER, rest)).toEqual({ by: "swap", since: touch });
+  });
+
+  it("B9675: the inbox, queue and puppet keep the deal reserved across steps, not a stand pat", () => {
+    const w = emptyWorld(config, 1);
+    const sal = w.men.Sal;
+    for (const [action, args, actual] of [
+      ["deal", [], true], ["deal the draw", ["You", 2], true], ["dealer draws", [3], true],
+      ["deal the draw", ["Vince", 0], false], ["dealer draws", [0], false], ["idle", [], false],
+    ] as const) {
+      const order = { action, args: [...args], ticks: 4 };
+      expect(dealsCards(order)).toBe(actual);
+      sal.inbox = [order];
+      expect(computeServeGate(w).salDealing).toBe(actual);
+      sal.inbox = [];
+      sal.queue = [order];
+      expect(computeServeGate(w).salDealing).toBe(actual);
+      sal.queue = [];
+      sal.action = action;
+      sal.args = [...args];
+      expect(computeServeGate(w).salDealing).toBe(actual);
+      sal.action = "idle";
+    }
+    w.game.pending = { actor: "Sal", what: "deal" };
+    w.tick = 200;
+    w.game.nextStepTick = 208;
+    expect(computeServeGate(w).dealImminent).toBe(true);
+    w.game.nextStepTick = 199;
+    expect(computeServeGate(w).dealImminent).toBe(false);
   });
 
   it("every step of the dealer's and a man's exchange need his hands; a man's ante, bet and show do not", () => {
@@ -109,6 +155,127 @@ describe("the player's waiting exchange is forgotten when he is no longer in tha
 });
 
 const buy = (id: string, tick: number) => ({ tick, presses: [`shop.buy:${id}`] });
+
+// B9675: keep the live game at the player's draw while a seventh order needs
+// room. Send ordinary scripted moves, not a made hand or an injected take-off.
+// The table sees the move one tick after the game, including at exact contact.
+describe("the player's draw while Sal clears the table", () => {
+  const items = ["darts", "lighter", "glass", "beer", "peanuts", "ball", "hairspray"];
+  const { touchTicks: touch, restTicks: rest } = CLEARING;
+  const cases = [
+    { age: touch - 3, move: "draw", deferred: false },
+    { age: touch - 1, move: "draw", deferred: true },
+    { age: touch, move: "draw", deferred: true },
+    { age: rest - 3, move: "draw", deferred: true },
+    { age: touch, move: "pat", deferred: false },
+    { age: touch, move: "leave", deferred: true },
+  ] as const;
+
+  it.each(cases)("$move at clearance age $age", async ({ age, move, deferred }) => {
+    await readTheList();
+    const night = startNight({ mode: "live", preset: "night.later", seed: 1, byHands: true });
+    const w = night.engine.world, shop = night.set.shop.engine();
+    const down = -35 * Math.PI / 360;
+    const tableCards = () => handOf(w.things, "You").map(t => t.id).sort();
+    const playerCards = () => w.game.view!.seats.You.cards.map(c => cardId(indexOf(c))).sort();
+    let issued = -1, sent = -1, since = -1;
+    let initial: string[] = [];
+    night.setSource({
+      name: "scripted",
+      at(tick) {
+        const input = stillInputs(tick, config);
+        input.head = {
+          p: [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3],
+          q: [Math.sin(down), 0, 0, Math.cos(down)],
+        };
+        if (tick >= 30 && tick < 30 + items.length) input.presses.push(...buy(items[tick - 30], tick).presses);
+        const play = (action: PlayerInput) => input.presses.push("move:" + JSON.stringify(action));
+        const { pending, view, stepNumber } = w.game;
+        if (sent >= 0) {
+          if (move === "leave" && tick === sent + 10) play({ do: "leave" });
+        } else if (pending?.actor === "You" && view && issued !== stepNumber) {
+          if (pending.what === "ante" || pending.what === "turn") {
+            const stacks = pending.what === "ante" ? config.game.anteStacks : view.toCallDollars / config.game.stackValue;
+            play(stacks ? { do: "push_stacks", stacks } : { do: "knock" });
+            issued = stepNumber;
+          } else if (pending.what === "draw" && w.shop.takeOff && tick - w.shop.takeOff.since === age) {
+            since = w.shop.takeOff.since;
+            sent = tick;
+            initial = tableCards();
+            play(move === "pat" ? { do: "knock" } : { do: "cards_past_line", cards: [0, 2] });
+          }
+        }
+        return input;
+      },
+    });
+
+    const swaps: [number, number][] = [], deals = new Set<number>(), left: number[] = [], charges: string[] = [];
+    let total = 0, firstFive = -1, waited = false;
+    while (!w.game.over && w.tick < (sent < 0 ? 13_000 : sent + 1800)) {
+      night.engine.step(1);
+      const { tick, things, men: { Sal } } = w;
+      const cards = things.list.filter(t => t.kind === "card");
+      if (cards.length !== 52 || new Set(cards.map(t => t.id)).size !== 52) throw Error(`Deck changed at ${tick}`);
+      if (w.shop.takeOff && dealsCards(Sal)) throw Error(`Dealing during removal at ${tick}`);
+      for (const e of w.game.happenings) {
+        if (e.kind === "move_refused") throw Error(JSON.stringify(e));
+        if (e.kind === "cards_swapped" && e.seat === "You") swaps.push([e.tick, e.count]);
+        if (e.kind === "player_left") left.push(e.tick);
+        if (e.kind === "money_spent") { charges.push(e.what); total += e.dollars; }
+      }
+      if (sent < 0) continue;
+      if (things.waitingSwap) waited = true;
+      if (Sal.action === "deal the draw" && Sal.args[0] === "You" && dealsCards(Sal)) deals.add(Sal.actionSince);
+      const held = tableCards();
+      if (firstFive < 0 && held.length === 5 && held.join() === playerCards().join()) firstFive = tick;
+      if (move === "leave" && held.some(id => !initial.includes(id))) throw Error(`Late replacement at ${tick}`);
+    }
+
+    expect(since).toBeGreaterThan(0);
+    expect(initial).toHaveLength(5);
+    expect(swaps).toEqual([[sent, move === "pat" ? 0 : 2]]);
+    expect(waited).toBe(deferred);
+    expect(w.things.waitingSwap ?? null).toBeNull();
+    expect(night.set.game.dealerHandsWaits().let).toBe(0);
+    expect(shop.takeOffLog[0]).toMatchObject({ tick: since, did: "named" });
+    if (age + 1 < touch) {
+      expect(shop.takeOffLog[1]).toMatchObject({ tick: sent + 1, did: "called_off" });
+      expect(shop.takeOffLog.some(e => e.did === "done" && e.thing === shop.takeOffLog[0].thing)).toBe(true);
+    } else {
+      expect(shop.takeOffLog[1]).toMatchObject({ tick: since + rest, did: "done" });
+    }
+    if (move === "leave") {
+      expect(left).toEqual([sent + 10]);
+      expect(w.game.over).toBe(true);
+      expect(deals.size).toBe(0);
+      expect(firstFive).toBe(-1);
+      expect(charges).toEqual(items.slice(0, -1));
+      expect(total).toBe(70);
+      return;
+    }
+    expect(left).toEqual([]);
+    expect(charges).toEqual(items);
+    expect(total).toBe(90);
+    expect(w.shop.bought).toHaveLength(items.length);
+    expect(tableCards()).toEqual(playerCards());
+    if (move === "pat") {
+      expect(deals.size).toBe(0);
+      expect(firstFive).toBe(sent + 1);
+      expect(tableCards()).toEqual(initial);
+    } else {
+      expect(deals.size).toBe(1);
+      expect(tableCards().filter(id => !initial.includes(id))).toHaveLength(2);
+      if (deferred) {
+        expect([...deals]).toEqual([since + rest]);
+        expect(firstFive).toBe(since + rest + 1);
+      } else {
+        expect([...deals][0]).toBeLessThan(since + rest);
+        expect(firstFive).toBe(sent + 2);
+      }
+    }
+  });
+});
+
 const NIGHTS = [
   { name: "seed 2", seed: 2, script: [buy("ball", 104), buy("darts", 830), buy("dice", 1556), buy("peanuts", 2282), buy("beer", 3008)],  to: 6000 },
   { name: "seed 1", seed: 1, script: [buy("ball", 67), buy("darts", 780), buy("dice", 1493), buy("peanuts", 2206), buy("beer", 2919)],  to: 6000 },
@@ -132,7 +299,7 @@ const played = (seed: number, script: { tick: number; presses: string[] }[], toT
   /** The player's exchanges that waited at the table: told, dealt, and whether his five on the table were then the game's five. */
   const swaps: { since: number; dealt: number; his: boolean; five: boolean }[] = [];
   let waitingWas: number | null = null;
-  const heldTicks = { take: 0, serve: 0, swap: 0 };
+  const heldTicks = { take: 0, serve: 0, swap: 0, clear: 0 };
   while (w.tick < toTick && !w.game.over) {
     const tick = w.tick;
     // what the game reads in its step: the men's and the shop's state of the tick before (they step after it),
