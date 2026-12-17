@@ -49,6 +49,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 592, Dec 16, 2026, 6:59:15 PM MT. Decision needed: None. Delivered directly: VR Poker - Working Look 1529 - Reading the picture of Sal, 1530 - Reading the picture of Vince, 1531 - Reading the picture of Donnie, 1532 - Sal misses the keys (1280x720 JPGs). Development pictures. The paper is right way round and dark. The logical grip of the keys is not a physical one in the loss picture. Latest finished clip attached again: VR Poker - Table Test 26 - Raising to the cap - 1280x720.mp4, silent, 424 frames at 30 fps, 14.133333 s, SHA256 14edc2abf77f9e005551939dd7a994874e4a2ac57d514ec852d9a2e43b845f32. This is a betting clip from 1ee901f5e, not a record of the pictures or a new public build.
+
 - Status 591, Dec 16, 2026, 6:39:17 PM MT. Decision needed: None. Delivered directly: VR Poker - Working Look 1525 - Aiming at Donnie (1280x720), 1526 - Donnie through the lens and 1527 - Vince through the lens (both 512x512), 1528 - Picking up the picture of Sal (582x658, the black reverse faces the player). Camera development, not the public build. VR Poker - Table Test 26 - Raising to the cap: 12,539,742 bytes, SHA256 14edc2abf77f9e005551939dd7a994874e4a2ac57d514ec852d9a2e43b845f32, silent 1280x720, 424 frames at 30 fps, 14.133333 seconds. Checked against the audit of 1ee901f5e, night.later 5, even ticks 1996 to 2842, 262 matched mouse actions over the longer 1,139-tick repeat. The player pays $20 once, Vince folds, Sal brings the pot to $100 at the cap. Donnie's call comes later, outside the clip. L stays public. No phase closed.
 
 - Status 590, Dec 16, 2026, 6:14:21 PM MT. Decision needed: None. Attached from copies: VR Poker - Working Look 1521 - Bringing the second bundle, 1522 - Sal announces the raise, 1523 - Vince folds, 1524 - At the betting cap (1280x720), plus VR Poker - Table Test 25 - Opening the bet - 1280x720, still the newest finished clip (earlier opening, 347 frames, 11.566667s silent; not the new raise). MEASURED on 1ee901f5e204, night.later 5: 262 identical mouse inputs, no keys, 1,139 ticks with displayed and booked money equal (#1794 through #2932). Player pays $10 call plus $10 raise #2443 to $170/$70 pot. Vince folds #2624; Sal pays $30 #2743, $100 at the cap. Donnie's later call #2932 makes $120 outside the clip. Stills #2306/2500/2700/2822 match all four SHA256 values in raise26-early-audit.log. These are development frames, not public L, a physical headset, or the Review 3 hand.
@@ -679,13 +681,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 6:40 PM MT
+- Tick: Dec 16, 2026, 7:00 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 246 h 11 min (open); phase 4 246 h 11 min (open); phase 5 246 h 11 min (open); phase 6 21 h 26 min (open); phase 7 21 h 26 min (open).
-- Last status: Dec 16, 2026, 6:39 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 246 h 31 min (open); phase 4 246 h 31 min (open); phase 5 246 h 31 min (open); phase 6 21 h 46 min (open); phase 7 21 h 46 min (open).
+- Last status: Dec 16, 2026, 6:59 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2827,6 +2829,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - Dec 16, 6:16 to 6:42 PM MT, B9501 to B9531 grouped. Give the actual ring its owner when the game does: a tie cannot pay the ring, a win sends it home, a loss sends it to Sal, not to whoever won the cash. Keep the stamped hand contact and sound where the hand reaches it. A cut or a missing actor has a bounded fallback, not an invented carry. B9515: put the refund gesture, change, terminal bounds and key result together on a development branch. B9516/18/21/23/27: ordered prefix for payouts and keys. Keep the cash paths' existing start and end times and measure sound against actual stack motion, not their owner field. B9510/17/19: use only the lens for a snap, prove opposite grips and movement at the flash before choosing the print pose. B9524/25/30: share real loss 38139 and win 96 between the hands, game and Sal; distinguish presence at destination from observed contact. B9520/22/26/29/31: investigate mixed change, ending, and two unread-line failures without weakening the tests. B9528: no maintenance, deletion or broad fetch of promisor objects.
 
+- Dec 16, 6:42 to 6:59 PM MT, B9532 to B9558 grouped. Require the end of a night to balance without losing the ring, including the hand following a tied stake. Keep ownership on the game tick, but test the grip where the rig is drawn. B9540: finished the authorized removal of aged identical mailed duplicates only, 84 files / 82064960 bytes; independently retained copies and receipt SHA256 5370491fe1248d5f229b618d83369b546fe2bfa8b22b4b5c62e0b074382e3c9a. Not a recurring cleanup. Preserve the original uploads. B9542/53/54: the shutter chooses the held camera, the print keeps that instant's view and faces the reader. Measure item use after actual delivery, not an elapsed guess that preceded it. B9548/51/56: test desktop re-entry after both outcomes, fix loss contact and investigate the knock/take cases. B9552/58: rerun types, hands, 17 grips, phase checks, shader pair and parts on the exact combined tree, then both emulated inputs. B9557: talk builder owns the ante-to-serve hand transition in serve.ts, not the lost-key plan. Never weaken the limit to pass the trace. No phase release or shift to polish.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -2954,6 +2958,8 @@ none
 none
 
 ## Open items
+
+- Dec 16, 6:59 PM MT. Recheck the actual fingers against the moving ring (38139); the game assigned it but Sal's hand misses it. The first serve after an ante also shows a wrist jump. Finish all shop trigger, duration and cleanup checks (1108/09), including the end of the reply, camera and clippers after delivery, and the two-men exchange count. Reassemble and run the clean gate, both inputs, every-tick grips, whole night and whole hand before freeze. The existing public wrapper still denies XR. No separate public address approved; physical Quest 3 unknown. No spending, quality pass or Look lock.
 
 - Dec 16, 6:42 PM MT. Keys moved on their mark in the scripted loss, but a real tie followed by loss on 38139 needs the actual pickup trace. The snapshot at rest is not evidence of a grab. 1100: on both tiers, full-night mixed raise has 46 exchange frames vs the old expected 21. Isolate which exchange the contract is measuring. Test 0621bf016 rake, key edge, terminal, game and visible purse together. Camera lens-only target not yet joined. Still to verify the full joined hash, real visitors, emulated hands/controllers, host budget, grips and whole-hand record. No physical Quest measurements or new hosting approval. No phase or review approval, purchases, quality work or freeze.
 
@@ -3113,6 +3119,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 6:59 PM MT. 1101 hit the disk guard at 5394 MiB, not a result. 1102 payout, terminal, key, grip and same-tick cash 61/61 across 7 files, 341.96 s. 1103 receipt for B9540. 1104 printout 1 failure, 58 pass, 3 expected failures. 1105 six failures/18 passes. 1106 timed by delivery 98 pass plus 3 expected failures in 9 files. 1107 complete 45/45 in 7 camera files, including both hands, movement, two cameras, retention and recharge. 1108 selected use/gag baseline 12 failed, 4 passed, 130 skipped. 1109 in progress at the status, budget about 4 min, serial guarded capture-span audit of all 125 events on 372b0bac8: order, actual delivery, last press, game tick, reply end versus preset end. No public deployment in this interval.
+
 - Dec 16, 6:42 PM MT. Lead 1097: 12/12 on keys, loss 13115, cue/first movement/grab 13170, down 13217, night ends 13614, owner Sal. 1098 scoped types clean. 1099 reserve halt, not a pass: all 6 physical refund paths show 0 alone, 9 owedbooks, 5 men.refund, 5 refundwait, 2 refunddark, 3 rollsplitwad and 8 keysend rows green first. 1100 on 369b26f3e: 16 passed, 2 failed (46 vs 21 both tiers), 42 not selected. 1101 running serially on clean 0621bf016 (sound.rake all 17, table and engine keys, hand grips and offer, paidsametick). Public build L unchanged.
 
 - Dec 16, 6:14 to 6:16 PM MT. Lead 1079 red; 1080 39/39, 1081 3/3, 1082 14/14 on kept keys and owed goods. 1083 8/8 on actual action stamps. 1084 caught 3 failures; 1085 5/5 and expanded 1087 7/7. 1086 street and second-siren probes: seed 3 ended tick 96648 and 96792 with 18 hands, 527 lines each. A7.05 began at 30233/30231; timing assertions unchanged. 1088 joined 29/29 (13 preview records, 9 take receipts, 7 folds). 1089 and 1090 type checks hit the 1,600 MiB RAM reserve and were stopped, no result. 1092 single-thread native and 1091 whole hand tests queued serially (type check about 30 s; rehearsal tests up to 4 min). Independent six mouse orders exhausted $200 with all six delivered and B12.19 whole; alternate Leave at 5060 after lighter payment and before delivery returned $10, showed five items, no orders, and a clean new seat with $200. These browser logs are from a71254e0f. Test 26 render and siren suite in agents' sandboxes.
@@ -3197,6 +3205,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 7:00 PM MT, checked directly. Ten running: sal_scene_second B9551 (lost key pickup); night_exit_builder B9556 (knock/take after reporting both desktop endings B9548); wrist_guide_builder B9554 (actual camera browser controls); gates_builder B9552 then B9558 (372b0bac8 gates then emulated inputs); whole_game_joiner (cash and whole nights); table_builder_twenty (keyboard and placement); shop_builder B9553 (prints and take-off); talk_builder B9557 (stamp reading and the 60 mm ante/serve transition); men_builder (two exchanges in 46 frames); shop_wire_builder (clippers on a turning man). Whole_hand_renderer idle, no freeze. Heartbeat 20 min, turn 120 min, maximum ten at once.
 
 - Dec 16, 6:41 PM MT, checked directly. Nine running: sal_scene_second (Sal's grip and actual cut case), night_exit_builder (mouse tie, Y and release), wrist_guide_builder (print face and both grips), gates_builder (shaders and both simulated inputs), whole_game_joiner (terminal and shakeout), table_builder_twentyone (payout and kept keys), shop_builder (moving camera and two cameras), talk_builder (siren and remaining talk), men_builder (own roll and mixed raise). table_builder_twenty, whole_hand_renderer and tabletest_six_fourth_renderer idle. No more than ten at once, heartbeat 20 minutes, 120 minutes per turn.
 
@@ -5157,6 +5167,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 16, 7:00 PM MT. Journal parent b5ff6cace006122e1cebf420f1ce110f047bffe2. Verified remote lead/b9527-settlement 333a2bdb7d1ca2f48a4c0561361f5bfe84dc29a5 and lead/b9542-camera-play 372b0bac8a7e1d8397578aade99dfbe681585e01 (lens-only choice 9a1f0cfa7, readable paper 63060dc75, delivery tests 5a825ac3b, shutter-time 78f55614b). Public L and main gameplay unchanged.
+
 - Dec 16, 6:42 PM MT. Status 591 journal parent 8c24d09536bdb7f66c3cd4b7ca4a8f9f2f7eb069. lead/b9502-key-ring b19ad7397da492dffba4b501f297151fda1fc864, lead/b9515-cash-keys 369b26f3e4fc483a31cb8e7221617accc67ce89c. New lead/b9527-settlement remote checked 0621bf016add6fd58d26543971d6c961e7c8489d includes 0b7cc3105a1a4baf97023eba58ad385b1a2f213f (rake observation), de08114205c56a0f659d099f8f4bbdf8e8aac818 (ordered ownership) and tests. No change to the public site or to main's gameplay.
 
 - Dec 16, 6:14 PM MT. Journal parent a782554618c16b4238d76bc71478a0af29a4ae4d. Lead fold fix 9710293dfc5a64360821855d9614f6d0d7f2caf9 over a71254e0fd026222f5d0c260e260270357d67597. lead/b9498-night-and-capture remote checked at 06e58bf2eeb90c4984c1131911679b28d66c68ae with 513af207f, 894150fe5 and receipt 616fc9b19. lead/b9468-night-tests separately at e4ddabfee53b98c9c6e30f2b954a91c0f173f240. No refund-alone promotion or new public page. Main journal only.
@@ -5269,6 +5281,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 16, 6:59:15 PM MT. Status 592 delivered directly to Brandon, routine notification suppressed, none held. After compaction checked all 14 key names and the 15 hashes in the authorized out/ copy, manifest SHA256 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83. Read rules, shared, addenda, phase files and current journal. Clock read at 7:00 PM: 0/36 h, 18 h reserved, unjudged. Ledger SHA256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc. 842 rows (841 with a charge), 501 eleven_v4 16909, 341 effects 8498. 25407 total, 407 over 25000 authorized; no new calls. Keep building the game, not a finish round.
 
 - Dec 16, 6:39:17 PM MT. Status 591 sent directly to Brandon. Routine alert suppressed. None held. Safe copy rechecked after compaction: 14/14 key names and 15 hashes including the contact sheet. Manifest 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83, Git blob 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0. Read AGENTS, progress, addenda and shared rules. Clock 0 h used of 36, 18 h held, project and lowest not judged. Audio ledger SHA256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc: 842 rows, 841 positive, 501 eleven_v4 costing 16909 plus 341 effects costing 8498. 25407 spent, 407 beyond the 25000 authorization. No new paid calls.
 
