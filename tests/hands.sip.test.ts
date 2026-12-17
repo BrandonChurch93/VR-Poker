@@ -14,11 +14,15 @@ import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import type { Vec3, World } from "../src/core/world";
-import { add, dist, dot, len, rot, scale, sub } from "../src/hands/math";
-import { USE, mouthOf } from "../src/hands/poses";
+import { gripFor, heldAs } from "../src/hands/grips";
+import { add, dist, dot, len, qAxis, qConj, qMul, rot, scale, sub } from "../src/hands/math";
+import { USE, mouthOf, mouthPose } from "../src/hands/poses";
+import { HAND, handPoints } from "../src/hands/skeleton";
 import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { kindOf } from "../src/scenes/table/kinds";
+import { PEANUT } from "../src/scenes/table/peanut";
+import { mouthPointOf, POUR } from "../src/scenes/table/pour";
 
 /** The table's bar (STATED by table twentyone, POUR.atMouthM): how near the lip point the mouth's low point is, m. */
 const SIP = { nearM: 0.09 };
@@ -114,6 +118,62 @@ const night = () => {
 const span = (r: { mm: number; lowMm: number }[]) =>
   `middle ${Math.min(...r.map((e) => e.mm)).toFixed(1)} to ${Math.max(...r.map((e) => e.mm)).toFixed(1)} mm, rim's low point ` +
   `${Math.min(...r.map((e) => e.lowMm)).toFixed(1)} to ${Math.max(...r.map((e) => e.lowMm)).toFixed(1)} mm`;
+
+describe("the tumbler at the desktop camera (B10043)", () => {
+  // Do not test depth alone. A wrist below or beside the view can be behind the near plane.
+  // Test the points of the real grip against a box enclosing the first 50 mm of the view.
+  const near = 0.05; // gamescene.ts
+  const rad = Math.PI / 180;
+  const sy = Math.tan(config.formats.seatFovDegrees * rad / 2);
+  const sx = sy * 16 / 9;
+  const clearance = ([x, y, z]: Vec3) => Math.hypot(
+    Math.max(0, Math.abs(x) - near * sx), Math.max(0, Math.abs(y) - near * sy), Math.max(0, -z - near),
+  );
+  for (const side of ["left", "right"] as const) {
+    it(`keeps the ${side} hand clear, the rim within drinking distance and the glass in the normal seat view`, () => {
+      const { systems } = makeSystems({ playerByHands: true });
+      const { world } = createEngine({ seed: 2, systems });
+      const glass = world.things.list.find(t => t.id === "glass.You")!;
+      const shape = tablePort.shape(world, glass.id)!;
+      const grip = gripFor(side, shape);
+      const sign = side === "right" ? 1 : -1;
+      let handGap = Infinity, glassGap = Infinity, wristSide = Infinity, lowestTop = Infinity, farthest = 0;
+      for (const pitch of [-61, -60, -55, -50, -45, -40, -35, -30, -25, -20, -15, -10, -5, 0]) {
+        const head = { p: world.hands.head.p, q: qMul(qAxis([0, 1, 0], sign * 21 * rad), qAxis([1, 0, 0], pitch * rad)) };
+        const view = (p: Vec3) => rot(qConj(head.q), sub(p, head.p));
+        for (let i = 0; i <= 115; i++) {
+          const wrist = mouthPose(side, config, shape, head, USE.mostRad * i / 115);
+          const held = heldAs(grip, wrist.q);
+          wristSide = Math.min(wristSide, sign * view(wrist.p)[0]);
+          const points = handPoints(side, wrist, wrist.pinch, held.curl, grip.around);
+          for (const p of [...points.knuckles, ...points.tips, points.wrist, points.palmPoint]) {
+            handGap = Math.min(handGap, clearance(view(p)));
+          }
+          const p = add(wrist.p, rot(wrist.q, held.thingInHand.p));
+          const q = qMul(wrist.q, held.thingInHand.q);
+          if (i === 0) expect(dist(mouthOf(head), p)).toBeLessThanOrEqual(PEANUT.mouthM);
+          farthest = Math.max(farthest, dist(mouthPointOf({ ...glass, p, q }), mouthOf(head)));
+          // Sample the actual vessel dimensions, not the smaller hole the drink flows through.
+          let top = -Infinity;
+          for (let j = 0; j < 24; j++) {
+            const a = j * Math.PI / 12;
+            for (const h of [-shape.halfHeight, shape.halfHeight]) {
+              const v = view(add(p, rot(q, [shape.radius * Math.cos(a), h, shape.radius * Math.sin(a)])));
+              glassGap = Math.min(glassGap, clearance(v));
+              if (-v[2] > near && Math.abs(v[0]) < -v[2] * sx) top = Math.max(top, v[1] / (-v[2] * sy));
+            }
+          }
+          if (pitch === -10) lowestTop = Math.min(lowestTop, top);
+        }
+      }
+      expect(handGap).toBeGreaterThan(HAND.tipRadius);
+      expect(glassGap).toBeGreaterThan(0);
+      expect(wristSide).toBeGreaterThan(shape.radius);
+      expect(farthest).toBeLessThanOrEqual(POUR.atMouthM);
+      expect(lowestTop).toBeGreaterThan(-1);
+    });
+  }
+});
 
 describe("sip or spill, read at the opening", () => {
   it("the bottle tipped over his glass spills; turned to him and tipped at his mouth it is drunk", () => {

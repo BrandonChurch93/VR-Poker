@@ -4,7 +4,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { CARD_LOOSE, carriedAt, gripFor, type Grip } from "./grips";
-import { add, cross, dot, len, norm, qAxis, qConj, qMul, rot, scale, sub } from "./math";
+import { add, clamp01, cross, dot, len, norm, qAxis, qConj, qMul, rot, scale, smooth, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
 import { shoulderOf } from "./sleeve";
@@ -66,8 +66,8 @@ export const wristFor = (q: Quat, local: Vec3, room: Vec3): Vec3 => sub(room, ro
  * them by its own wrist; the mouse and the script do them by these two poses, and the table does the rest by its own
  * rules (glass.ts: what a glass leans past, it loses; peanut.ts: a held peanut at the mouth is eaten).
  * `underEyesM`: the mouth is this far under the eyes by the head's own down (the table's own number, peanut.ts,
- * PEANUT.mouthUnderEyesM; tests/hands.use.test.ts holds the two to each other). `lipOutM`: the lip of a glass comes
- * this far in front of the mouth. `neckM`: the half width of a bottle's mouth (a stand-in number until the table
+ * PEANUT.mouthUnderEyesM; tests/hands.use.test.ts holds the two to each other). `lipOutM`: the bottle lip and
+ * non-drinks come this far in front of the mouth. `neckM`: the half width of a bottle's mouth (a stand-in number until the table
  * gives the necks). `mostRad`: the most a held thing is tipped. `radPerSecond`: how fast it tips and comes back.
  */
 export const USE = { underEyesM: 0.09, lipOutM: 0.02, neckM: 0.014, mostRad: (115 * Math.PI) / 180, radPerSecond: (90 * Math.PI) / 180 };
@@ -85,15 +85,35 @@ const tipAbout = (pose: HandPose, pivot: Vec3, axis: Vec3, angle: number): HandP
   const turn = qAxis(axis, angle);
   return { ...pose, q: qMul(turn, pose.q), p: add(pivot, rot(turn, sub(pose.p, pivot))) };
 };
+// A tumbler is wide enough for the opposite wall and the knuckles to pass through the eyes
+// when pivoted about the mouth. Bring the wrist round the side of the glass, not up over it.
+// Keep the low rim in the drinking zone as the base rises, below the player's line of sight.
+const glassAtMouth = (side: HandSide, shape: ThingShape, head: Pose, ahead: Vec3, tip: number): HandPose => {
+  const lookingDown = clamp01(-rot(head.q, [0, 0, -1])[1]);
+  const out = norm(add(ahead, scale(cross(ahead, [0, 1, 0]), sideX(side) * (0.38 + 0.8 * lookingDown))));
+  const right = cross(out, [0, 1, 0]);
+  const across = scale(right, sideX(side));
+  const u = clamp01(tip / USE.mostRad);
+  const dip = 0.018 * Math.sqrt(lookingDown) * Math.sin(u * Math.PI);
+  const down = -0.009 + (0.072 + 0.024 * lookingDown * (1 - lookingDown)) * u + dip;
+  const forward = 0.042 + smooth(5 * u) * (Math.sqrt(0.084 ** 2 - down ** 2) - 0.042);
+  const lip = add(mouthOf(head), rot(head.q, [0, -down, -forward]));
+  const middle = add(lip, add(scale(out, shape.radius), [0, -shape.halfHeight, 0]));
+  const grip = gripFor(side, shape);
+  const fingers = norm(sub(out, scale(across, 0.65)));
+  const palm = norm(add(scale(across, -1), scale(out, -0.65)));
+  const q = qFacing(fingers, palm);
+  return tipAbout({ p: wristFor(q, carriedAt(grip), middle), q, ...closedFor(grip) }, lip, right, tip);
+};
 /**
- * THE HELD THING AT HIS MOUTH. A glass or a bottle: upright, the near point of its rim `lipOutM` in front of the
- * mouth, and tipped by `tip` radians about that point, its top toward his face (so what it leans past runs out at
- * his mouth). Any other thing (a peanut, a cigar): its middle in front of the mouth.
+ * THE HELD THING AT HIS MOUTH. Tip the glass from the holding side. A bottle tips straight back about
+ * its near rim, `lipOutM` in front of his mouth. A peanut or cigar goes middle first, without tipping.
  */
 export const mouthPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, head: Pose, tip = 0): HandPose => {
   const mouth = mouthOf(head);
   const ahead = rot(head.q, [0, 0, -1]);
   const out = len([ahead[0], 0, ahead[2]]) > 1e-6 ? norm([ahead[0], 0, ahead[2]]) : ([0, 0, -1] as Vec3);
+  if (shape.kind === "glass") return glassAtMouth(side, shape, head, out, tip);
   const lip = add(mouth, scale(out, USE.lipOutM));
   if (!DRUNK_FROM.has(shape.kind)) return carryPose(side, c, shape, lip);
   const middle: Vec3 = add(lip, add(scale(out, lipOf(shape)), [0, -shape.halfHeight, 0]));
