@@ -72,7 +72,7 @@ import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { ROLL_WAIT_MOST_SECONDS, STEPS, hasGiver, registerHandSteps, registerRollReach, waitingForHisAction } from "../src/scenes/table/handsteps";
 import { rollBreakReachAt } from "../src/scenes/sal/built/rollbreak";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
-import { heldBackLacks, ownLacks, routesOf, type Held } from "./table.rollroutes";
+import { OUT_OF_REACH_MOST_TICKS, heldBackLacks, ownLacks, routesOf, type Held } from "./table.rollroutes";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { owedStacksOf } from "../src/scenes/table/owed";
 import { blockedPaymentOf, ghostAtNightEnd, newOwedEnd, owedAtNightEnd, readOwedEnd, type Piece } from "./table.owedend";
@@ -130,6 +130,13 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // 4:54 PM MT Dec 16, 2026: his own registration of it follows the table's commit). Registered here for the night with
     // a hand that holds the roll (HOLDHAND) only, as his scene will: seat = frameOf("Sal"). REACH_OFF=1: none registered
     // (the table as before this rule; with LAY_AT out of his reach that run MUST be red: the change never comes).
+    // MEASURED on the lead's 1ee901f5e2 (Dec 16, 2026, 6:24 PM MT): his scene now registers the same reading itself
+    // when his night begins (sal/puppet/system.ts), so leaving this one out turned nothing off: with REACH_OFF=1 the
+    // roll was still marked and sent back and the run was whole. THE CONTROL IS KEPT ALIVE HERE: with REACH_OFF=1,
+    // once the player has folded (his scene has begun), a reading that reaches every place takes his scene's place
+    // (handsteps.ts: "a second takes the first's place"; rollways.ts asks only whether it says NOT reached, so this
+    // is the table as with none registered). Nothing of the product is edited.
+    let offNoReach: () => void = () => {};
     const offReach = process.env.HOLDHAND && process.env.REACH_OFF !== "1" ? registerRollReach("Sal", (things, lay) => rollBreakReachAt(things, lay, { at: frameOf("Sal").seat, forward: frameOf("Sal").f })) : () => {};
     const handBones = {} as Record<Man, THREE.Object3D[]>;
     for (const m of MENS) {
@@ -207,7 +214,11 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           // One order at a time: the next press only after the game has said the last one's price spent.
           if (H.phase === "buying" && H.spentSeen < H.presses.length && hs.some((h) => h.kind === "money_spent" && h.to === "house")) { H.spentSeen = H.presses.length; H.nextPress = tick + Number(process.env.HOLD_BUY_EVERY ?? 40); }
           const pendingHis = w.game.pending?.actor === "You";
-          if (H.phase === "before" && H.foldTick >= 0 && hs.some((h) => h.kind === "move" && h.move === "fold" && h.seat === "You")) { H.phase = "folded"; say("he folded"); }
+          if (H.phase === "before" && H.foldTick >= 0 && hs.some((h) => h.kind === "move" && h.move === "fold" && h.seat === "You")) {
+            H.phase = "folded";
+            say("he folded");
+            if (process.env.REACH_OFF === "1") { offNoReach = registerRollReach("Sal", () => true); say("REACH_OFF=1: a reading that reaches every place is registered in his scene's place (the negative control)"); }
+          }
           if (H.phase === "folded" && ph.idle() && !pendingHis) {
             const r = w.things.list.find((t) => t && t.kind === "roll" && String(t.id).startsWith("roll.You") && t.where === "table" && t.data.spot !== "gone");
             if (r) {
@@ -841,13 +852,24 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             h.to = tick;
             if (t.where !== "man") h.out = (h.out ?? 0) + 1;
             if (dNow ? !dNow.hidden : t.where !== "man") h.seen = (h.seen ?? 0) + 1;
+            // OUT OF THE DEALER'S REACH (B9380): the table's own marks on the roll of its break, read on every tick.
+            for (const x of list) {
+              if (!x || x.kind !== "roll" || x.where === "away" || !(x.data.handOff === h.broke || x.data.brokeAt === h.broke)) continue;
+              if (typeof x.data.handOffBack === "number") h.outAt ??= x.data.handOffBack;
+              if (typeof x.data.handOffLetGo === "number") h.outLetGo ??= x.data.handOffLetGo;
+            }
             // PAST ITS LIMIT (B9302): where the roll of its break is on this tick, read off the roll itself.
             if (typeof h.bound === "number" && tick >= h.bound) {
               const rolls = list.filter((x) => x && x.kind === "roll" && x.where !== "away" && (x.data.handOff === h.broke || x.data.brokeAt === h.broke));
               h.past = (h.past ?? 0) + 1;
               if (rolls.some((x) => x.heldBy !== null)) h.pastHeld = (h.pastHeld ?? 0) + 1;
               else if (rolls.some((x) => !(x.where === "table" && x.data.path !== true && x.asleep === true))) h.pastFall = (h.pastFall ?? 0) + 1;
-              else { h.pastFree = (h.pastFree ?? 0) + 1; h.pastFreeAt = tick; }
+              else {
+                h.pastFree = (h.pastFree ?? 0) + 1;
+                h.pastFreeAt = tick;
+                if (rolls.some((x) => typeof x.data.handOffBack === "number")) h.pastOut = (h.pastOut ?? 0) + 1;
+                else h.pastBareAt = tick;
+              }
               h.pastFree ??= 0;
             }
           } else if (r.held && !r.held.after && Number(t.data.mvFirst) === r.first && typeof t.data.mvWaitOut === "number") {
@@ -973,6 +995,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     }
     offSal();
     offReach();
+    offNoReach();
     seated.leave();
     const shared = pots.filter((p) => p.to.length > 1);
     for (const s of Object.keys(open)) { const o = open[s]; if (o) off.push({ seat: s, from: o.from, to: world.tick - 1, table: o.table, game: o.game }); }
@@ -1114,6 +1137,22 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         expect.soft(again.length, "HOLDHAND: a fresh \"break a roll\" of the dealer's after he let it go").toBeGreaterThan(0);
         const roll = world.things.list.find((t) => t && t.id === H.roll)!;
         expect.soft([roll.where, moneySpotOf(roll)], "HOLDHAND: the spent roll is away at the end of the read").toEqual(["away", "gone"]);
+      }
+      // LAID OUT OF THE DEALER'S REACH (LAY_AT; the lead's B9355, B9380, B9504: "bounded proof with positive and
+      // negative controls"). Positive: with his reach read (no REACH_OFF) the table marks the roll, it goes to its
+      // place in no hand, lies and is stamped anew, in that order, no later than OUT_OF_REACH_MOST_TICKS after the
+      // left hand let it go. LAY_REACHED=1: a place given as within his reach (no mark is asked). Negative,
+      // REACH_OFF=1: nothing is marked (the run is red by the roll and the change that never come: above and below).
+      if (process.env.LAY_AT && process.env.HOLD_NEVER !== "1") {
+        const B = H.back;
+        const rel = (t: number) => (t < 0 ? "NEVER" : `+${t - H.laidTick}`);
+        console.log(`AWARDRIDE HOLDHAND LAY_AT ${process.env.LAY_AT}${process.env.REACH_OFF === "1" ? " REACH_OFF" : ""}: from the tick the left hand let it go (${H.laidTick}): marked out of the dealer's reach ${rel(B.marked)}, left for its place ${rel(B.left)} (rule "${B.rule}"), lay again ${rel(B.lay)}, stamped anew ${rel(B.again)}; on its way ${B.ticks} ticks, in a hand on ${B.inHand} of them, its longest step ${(B.stepMost * 1000).toFixed(1)} mm; the cap ${OUT_OF_REACH_MOST_TICKS} ticks`);
+        if (process.env.REACH_OFF === "1") expect.soft([B.marked, B.left], "LAY_AT with REACH_OFF=1 (negative control): no reading of his reach, the table marks nothing and sends nothing back").toEqual([-1, -1]);
+        else if (process.env.LAY_REACHED !== "1") {
+          expect.soft([B.marked > H.laidTick, B.left > B.marked, B.lay > B.left, B.again > B.lay], "LAY_AT out of his reach: marked after the let go, then left for its place, then lay again, then stamped anew").toEqual([true, true, true, true]);
+          expect.soft(B.inHand, "LAY_AT out of his reach: ticks a hand held the roll on its way back").toBe(0);
+          expect.soft(B.again < 0 ? Infinity : B.again - H.laidTick, "LAY_AT out of his reach: ticks from the left hand's let go to the roll stamped anew (the hard cap, B9380)").toBeLessThanOrEqual(OUT_OF_REACH_MOST_TICKS);
+        }
       }
     }
     if (LATEBUY) {
@@ -1423,7 +1462,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     for (const r of routes.heldback) {
       const h = r.held!;
       const next = rollRows.filter((x) => x.id === r.id && x.sent > r.sent).sort((a, b) => a.sent - b.sent)[0];
-      console.log(`AWARDRIDE WITHDRAWN ${r.id} ${r.kind} sent ${r.sent}, of the break ${h.broke}: ${r.kind === "roll_in" ? `the miss +${Number(h.missed) - r.sent}${h.missedMm === undefined ? " (no distance written: his own let go, or no hand came)" : ` at ${h.missedMm.toFixed(1)} mm`}; ticks before it ${h.ticks}, in no hand of the player's ${String(h.unheld)}, on a way ${String(h.onWay)}; whose ${String(h.owner)}` : `held back +${Number(h.from) - r.sent} to +${Number(h.to) - r.sent} (${h.ticks} ticks), its limit +${Number(h.bound) - r.sent} (${Number(h.bound) - h.broke} from the break); out of the dealer's hand ${String(h.out)}, drawn ${String(h.seen)}${typeof h.past === "number" ? `; at or past its limit ${h.past} ticks: its roll in a hand of the player's ${h.pastHeld ?? 0}, let go and not lying yet ${h.pastFall ?? 0}, neither ${h.pastFree ?? 0}${typeof h.pastFreeAt === "number" ? ` (last +${h.pastFreeAt - r.sent})` : ""}` : ""}`}; in a grip or going ${(r.grip ?? []).filter((x) => x.part === "rides" || x.part === "goes").length} ticks; its later sending ${next ? `${next.sent}${next.again ? ` stamped anew for the break ${next.again.broke}${r.kind === "roll_in" ? `, ${next.again.unheld ? "lying in no hand" : "STILL HELD"}` : ""}` : " with NO mark of a new stamp"}` : "NONE"}`);
+      console.log(`AWARDRIDE WITHDRAWN ${r.id} ${r.kind} sent ${r.sent}, of the break ${h.broke}: ${r.kind === "roll_in" ? `the miss +${Number(h.missed) - r.sent}${h.missedMm === undefined ? " (no distance written: his own let go, or no hand came)" : ` at ${h.missedMm.toFixed(1)} mm`}; ticks before it ${h.ticks}, in no hand of the player's ${String(h.unheld)}, on a way ${String(h.onWay)}; whose ${String(h.owner)}` : `held back +${Number(h.from) - r.sent} to +${Number(h.to) - r.sent} (${h.ticks} ticks), its limit +${Number(h.bound) - r.sent} (${Number(h.bound) - h.broke} from the break); out of the dealer's hand ${String(h.out)}, drawn ${String(h.seen)}${typeof h.past === "number" ? `; at or past its limit ${h.past} ticks: its roll in a hand of the player's ${h.pastHeld ?? 0}, let go and not lying yet ${h.pastFall ?? 0}, neither ${h.pastFree ?? 0}${typeof h.pastFreeAt === "number" ? ` (last +${h.pastFreeAt - r.sent})` : ""}${typeof h.outAt === "number" ? `; OUT OF THE DEALER'S REACH: the roll let go +${Number(h.outLetGo) - r.sent}, marked +${h.outAt - r.sent}, of the free ticks marked ${h.pastOut ?? 0}, not marked ${(h.pastFree ?? 0) - (h.pastOut ?? 0)}${typeof h.pastBareAt === "number" ? ` (last +${h.pastBareAt - r.sent})` : ""}; let go to the hold's end ${Number(h.to) + 1 - Number(h.outLetGo)} ticks, the cap ${OUT_OF_REACH_MOST_TICKS}` : ""}` : ""}`}; in a grip or going ${(r.grip ?? []).filter((x) => x.part === "rides" || x.part === "goes").length} ticks; its later sending ${next ? `${next.sent}${next.again ? ` stamped anew for the break ${next.again.broke}${r.kind === "roll_in" ? `, ${next.again.unheld ? "lying in no hand" : "STILL HELD"}` : ""}` : " with NO mark of a new stamp"}` : "NONE"}`);
     }
     for (const x of heldNotWhole.slice(0, SAY)) console.log(`AWARDRIDE WITHDRAWN NOT WHOLE ${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`);
     const sayIds = (rs: Row[]) => rs.map((r) => `${r.id.replace("stack.", "").replace("roll.", "roll ")} ${r.kind} ${r.man} sent ${r.sent}`).join("; ") || "-";
