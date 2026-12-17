@@ -844,3 +844,18 @@ describe("6. a playing boombox carried into Sal by the hands' own toss and let g
     expect(world.shop.boomboxPlaying, says).toBe(true);
   });
 });
+
+describe("6. the boombox thrown at Donnie and at Vince by the same throw of the wrist, playing and not (the lead's B9608)", () => {
+  const cells: readonly [Man, boolean][] = [["Donnie", false], ["Donnie", true], ["Vince", false], ["Vince", true]];
+  it.each(cells)("at %s, playing %s: no hit is written while the hand holds it, nothing of the boombox is heard worked from the throw on, and let go more than half a metre from his seat it is written hit on him with hands.throw.<man> once", (man, playing) => {
+    const got = boughtAndThrownByWrist("boombox", man, 3.6, 0.2, 1.35, playing);
+    console.log(`MEASURED 6, boombox thrown at ${man} by the wrist, playing ${String(playing)}: ${got.says}`);
+    expect(got.playedBefore, got.says).toBe(playing);
+    expect(got.wentFar, got.says).toBeGreaterThan(0.5);
+    expect(got.rowsHeld.filter((r) => r.startsWith("hit on ")), got.says).toEqual([]);
+    expect(got.byHands.filter((r) => r.startsWith("work ")), got.says).toEqual([]);
+    expect(got.playsAtLetGo, got.says).toBe(playing);
+    expect(got.rowsFree.some((r) => r.startsWith(`hit on ${man} `)), got.says).toBe(true);
+    expect(got.heard.filter(onAMan), got.says).toEqual([`hands.throw.${key(man)}`]);
+  });
+});
