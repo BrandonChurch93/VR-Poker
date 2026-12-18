@@ -32,6 +32,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Inputs, Thing, Vec3, World } from "../src/core/world";
 import { dist } from "../src/hands/math";
+import { aimAtHead, HAIR_AIM, lookUpHolding } from "./helpers/aim-at-head";
 import { graspPose } from "../src/hands/poses";
 import { BOUND, REACH } from "../src/hands/reach";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
@@ -315,14 +316,17 @@ const finish = (key: string, row: Row, n: Night) => {
 describe("each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233)", () => {
   const plain = ITEMS.filter((i) => !["peanuts", "boombox", "quarters", "dice", "clippers", "tonic"].includes(i));
   /** The guide's "Hold E and T with the clippers or tonic": the pointer kept on the man's head as drawn, E held, T twice, E let go. */
-  const brought = (n: Night, man: "Vince" | "Donnie"): string => {
-    const inPicture = n.point(n.headOf(man), 20);
+  const brought = (n: Night, man: "Vince" | "Donnie", hair = false): string => {
+    const target = () => hair ? aimAtHead(n.world, man, HAIR_AIM[man]) : n.headOf(man);
+    const inPicture = n.point(target(), 20);
+    expect(inPicture, `${man} before leaning`).toBe(true);
     n.step(10);
     n.key("lean", true);
     let nearest = Infinity;
     const track = (ticks: number) => {
-      for (let i = 0; i < ticks; i += 5) {
-        n.point(n.headOf(man), 5);
+      const stride = hair ? 1 : 5;
+      for (let i = 0; i < ticks; i += stride) {
+        expect(n.point(target(), stride), `${man} on screen at tick ${n.world.tick}`).toBe(true);
         const t = n.world.things.list.find((x) => x.id === n.ids[0]);
         const h = n.headOf(man);
         if (t) nearest = Math.min(nearest, Math.hypot(t.p[0] - h[0], t.p[1] - h[1], t.p[2] - h[2]));
@@ -375,9 +379,11 @@ describe("each of the eighteen served by Sal: taken from the seat by the guide's
     expect(took.held, "the clippers are held").not.toBeNull();
     expect(took.by, "by the hand that was asked").toBe(hand);
     expect(stillHeld, "still in the hand sat back").toBe(true);
-    const near = brought(n, man);
-    row.use.push(`E and T at ${man}: ${near}`);
-    row.use.push(`E and T at ${other}, the same hand: ${brought(n, other)}`);
+    lookUpHolding(n, man);
+    const near = brought(n, man, true);
+    row.use.push(`E and T at ${man}'s hair: ${near}`);
+    lookUpHolding(n, other, man);
+    row.use.push(`E and T at ${other}'s hair, the same hand: ${brought(n, other, true)}`);
     finish(`clippers (${hand} hand at ${man} first)`, row, n);
     expect(near, `${man}'s hair is cut by the ${hand} hand`).toContain(cue);
     // The guide says which hand reaches which man (the lead's B10261): src/hands/mouse-keys.json, "tool".

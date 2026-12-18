@@ -27,8 +27,11 @@ import { SLEEVE, shoulderOf, sleeveAim } from "../src/hands/sleeve";
 import { AIM, BROUGHT, MOUSE_LEAN, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
+import donnieHead from "../src/scenes/donnie/built/head.json";
+import { DONNIE_HEAD_NODE_Z_M, DONNIE_MUSTACHE_BOX_M } from "../src/shop/hears";
 import { workingEnd } from "../src/shop/things";
 import { readTheList } from "../src/sound/testing/listread";
+import { aimAtHead, HAIR_AIM, lookUpHolding } from "./helpers/aim-at-head";
 
 const ARM_M = SLEEVE.upperArmM + SLEEVE.forearmM;
 const MEN = ["Sal", "Vince", "Donnie"] as const;
@@ -100,18 +103,21 @@ const served = (item: string, hand: HandSide = "right") => {
   };
   let x = 0;
   let y = -0.2;
+  const go = (tx: number, ty: number, ticks: number) => {
+    const x0 = x;
+    const y0 = y;
+    for (let i = 1; i <= ticks; i++) {
+      x = x0 + ((tx - x0) * i) / ticks;
+      y = y0 + ((ty - y0) * i) / ticks;
+      mouse.push(world.tick, { type: "move", x, y });
+      step(1);
+    }
+  };
   /** The pointer goes to where the place is in the picture, over `ticks`; false where the place is not in the picture. */
   const point = (to: Readonly<Vec3>, ticks: number): boolean => {
     const s = mouse.screenOf([to[0], to[1], to[2]]);
     if (!s || Math.abs(s[0]) > 1 || Math.abs(s[1]) > 1) return false;
-    const x0 = x;
-    const y0 = y;
-    for (let i = 1; i <= ticks; i++) {
-      x = x0 + ((s[0] - x0) * i) / ticks;
-      y = y0 + ((s[1] - y0) * i) / ticks;
-      mouse.push(world.tick, { type: "move", x, y });
-      step(1);
-    }
+    go(s[0], s[1], ticks);
     return true;
   };
   const key = (what: MouseDo, down: boolean) => mouse.push(world.tick, { type: "key", code: code(what), down });
@@ -152,7 +158,7 @@ const served = (item: string, hand: HandSide = "right") => {
   };
   /** The events of use the shop has sent out so far in this night ("use...."). */
   const uses = (): string[] => night.set.shop.dispatchedEvents().map((d) => d.event).filter((e) => e.startsWith("use."));
-  return { world, mouse, side: s, id: id!, thing, inHand, step, point, key, read, pinch, headOf, uses, up: () => mouse.push(world.tick, { type: "up" }), buy: (what: string) => void (buyNext = what) };
+  return { world, mouse, side: s, id: id!, thing, inHand, step, point, go, key, read, pinch, headOf, uses, down: () => mouse.push(world.tick, { type: "down" }), up: () => mouse.push(world.tick, { type: "up" }), buy: (what: string) => void (buyNext = what) };
 };
 
 /** The button let go with the pointer on Sal's head: what became of the thing over the next `ticks`. */
@@ -373,19 +379,47 @@ describe("a tool is brought to a man's head by E, the pointer and T, the mouse a
     return Math.hypot(d[0] / egg.half[0], d[1] / egg.half[1], d[2] / egg.half[2]);
   };
   /** E goes down with the pointer on the man, the pointer stays on his head as it is drawn, T twice; then E up. */
-  const bring = (n: ReturnType<typeof served>, man: (typeof MEN)[number]) => {
+  const bring = (n: ReturnType<typeof served>, man: (typeof MEN)[number], target?: Readonly<Vec3>) => {
     const { world, side } = n;
-    expect(n.point(n.headOf(man), 20), `${man}'s head is in the picture`).toBe(true);
+    const point = () => target ? aimAtHead(world, man, target) : n.headOf(man);
+    if (target) lookUpHolding(n, man);
+    expect(n.point(point(), 20), `${man}'s head is in the picture`).toBe(true);
     n.step(10);
     const before = dist(n.inHand().p, n.headOf(man));
     const usesBefore = n.uses().length;
     const soundsBefore = world.sound.events.length;
     n.key("lean", true);
     let skin = Infinity;
+    let nearestMustache = Infinity;
+    let leastSideGapInReach = Infinity;
+    let nearestEdge = Infinity;
+    let running = false;
+    let cursor = soundsBefore;
     const track = (ticks: number) => {
-      for (let i = 0; i < ticks; i += 5) {
-        n.point(n.headOf(man), 5);
+      const stride = target ? 1 : 5;
+      for (let i = 0; i < ticks; i += stride) {
+        expect(n.point(point(), stride), `${man} on screen at tick ${world.tick}`).toBe(true);
         skin = Math.min(skin, outOf(n, man, n.inHand().p));
+        if (man === "Donnie" && target) {
+          for (; cursor < world.sound.events.length; cursor++) {
+            const row = world.sound.events[cursor]!;
+            if (row.id === "clip.buzz") running = row.action === "play";
+          }
+          if (running) {
+            const { q, p } = world.men.Donnie.headDrawn!;
+            const own = rot(qConj(q), off(n.inHand().p, p));
+            const node = own.map((x, j) => x + donnieHead.middleOwn[j]! - (j === 2 ? DONNIE_HEAD_NODE_Z_M : 0));
+            const { min, max } = DONNIE_MUSTACHE_BOX_M;
+            const gap = node.map((x, j) => Math.max(0, min[j]! - x, x - max[j]!));
+            // Reach and lateral clearance must be measured on the same tick.
+            // While the tool approaches, either alone can put it on the lip.
+            const reach = Math.hypot(...gap);
+            nearestMustache = Math.min(nearestMustache, reach);
+            if (reach <= 0.06) leastSideGapInReach = Math.min(leastSideGapInReach, gap[0]!);
+            const halfTeeth = 0.17 * 18 / 103;
+            nearestEdge = Math.min(nearestEdge, Math.hypot(gap[0]! / halfTeeth, gap[1]! / 0.06, gap[2]! / 0.06));
+          }
+        }
       }
     };
     track(120);
@@ -403,7 +437,7 @@ describe("a tool is brought to a man's head by E, the pointer and T, the mouse a
     n.step(90);
     const heard = [...n.uses().slice(usesBefore), ...world.sound.events.slice(soundsBefore).filter((e) => e.action === "play").map((e) => e.id)];
     console.log(`${n.thing().kind} in the ${side} hand at ${man} (tick ${world.tick}): the thing ${before.toFixed(3)} m from the middle of his head before E, ${near.toFixed(3)} m leaned ${leaned.toFixed(3)} m; least ${skin.toFixed(2)} of his head's half sizes (1 is the skin); heard ${heard.join(", ") || "nothing"}`);
-    return { before, near, leaned, way, skin, heard, holds, back: dist(world.hands.head.p, seatHead) };
+    return { before, near, leaned, way, skin, heard, holds, nearestMustache, leastSideGapInReach, nearestEdge, back: dist(world.hands.head.p, seatHead) };
   };
   const bounds = (n: ReturnType<typeof served>) => {
     console.log(`  wrist at most ${n.read.wristMost.toFixed(3)} m from the leaned shoulder (arm ${ARM_M} m), eyes at most ${n.read.headMost.toFixed(3)} m from the seat (most ${MOUSE_LEAN.mostM} m)`);
@@ -419,13 +453,14 @@ describe("a tool is brought to a man's head by E, the pointer and T, the mouse a
   it("the clippers in the left hand (Tab) at Vince: the lean follows the pointer to his head, T cuts his hair, the thing never in his head, he sits back with them", () => {
     const n = served("clippers", "left");
     expect(n.side).toBe("left");
-    const got = bring(n, "Vince");
+    const got = bring(n, "Vince", HAIR_AIM.Vince);
     expect(got.near).toBeLessThan(got.before - 0.3);
     expect(got.way[0], "he leans toward Vince").toBeLessThan(-0.1);
     expect(got.skin, "the thing's middle stays out of his head").toBeGreaterThan(1);
     expect(got.heard).toContain("clip.on");
     expect(got.heard).toContain("clip.cut");
     expect(got.heard).toContain("use.clippers.hair.vince");
+    expect(n.world.shop.hair.vinceHairCut).toBe(true);
     expect(got.holds).toBe(true);
     expect(got.back, "E up: he sits back").toBeLessThan(0.001);
     expect(n.world.hands[n.side].holds).toBe(n.id);
@@ -435,10 +470,13 @@ describe("a tool is brought to a man's head by E, the pointer and T, the mouse a
   it("the clippers in the right hand at Donnie, then the pointer goes to Sal with E held: T cuts at Donnie, the lean goes over with the pointer", () => {
     const n = served("clippers");
     expect(n.side).toBe("right");
-    const got = bring(n, "Donnie");
+    const got = bring(n, "Donnie", HAIR_AIM.Donnie);
     expect(got.way[0], "he leans toward Donnie").toBeGreaterThan(0.1);
     expect(got.skin).toBeGreaterThan(1);
-    expect(got.heard.some((h) => h === "use.clippers.mullet.donnie" || h === "use.clippers.mustache.donnie"), got.heard.join(",")).toBe(true);
+    expect(got.heard).toContain("use.clippers.mullet.donnie");
+    expect(got.heard).toContain("clip.cut");
+    expect(n.world.shop.hair.donnieMulletCut).toBe(true);
+    expect(n.world.shop.hair.donnieMustacheWhole).toBe(true);
     // E held, the pointer from one man to the other: the lean follows it
     const { world } = n;
     n.point(n.headOf("Donnie"), 20);
@@ -458,6 +496,50 @@ describe("a tool is brought to a man's head by E, the pointer and T, the mouse a
     expect(world.hands[n.side].holds).toBe(n.id);
     bounds(n);
   }, 300_000);
+
+  it.each([
+    // Follow the near cheek as he turns. Aiming through the middle of the
+    // head brings the blade across his mustache when he faces the player.
+    ["right", "Donnie", [0.6, 0.12, 0.7]],
+    ["right", "Donnie", [0.82, 0.12, 0.53]],
+    ["right", "Donnie", [0.68, 0.28, 0.66]],
+    ["left", "Vince", [0, 0, 0]],
+    ["left", "Vince", [0.6, -0.3, 0.7]],
+    ["left", "Vince", [-0.6, -0.3, 0.7]],
+  ] as const)("clippers in the %s hand on %s's face at %j: the motor runs, but bare skin cuts nothing", (side, man, target) => {
+    const n = served("clippers", side);
+    const got = bring(n, man, target);
+    if (man === "Donnie" && target[0] === 0.6) {
+      // Keep the failing route: inside BOTH the 60 mm sphere and half the
+      // casing width on the same tick, but outside the rounded cutting edge.
+      expect(got.nearestMustache).toBeLessThan(0.06);
+      expect(got.leastSideGapInReach).toBeLessThan(0.032);
+      expect(got.nearestEdge).toBeGreaterThan(1);
+    }
+    expect(got.heard.filter(h => h.startsWith("use.clippers."))).toEqual([`use.clippers.skin.${man.toLowerCase()}`]);
+    expect(got.heard).toContain("clip.buzz");
+    expect(got.heard).not.toContain("clip.cut");
+    expect(n.world.shop.hair.donnieMustacheWhole).toBe(true);
+    expect(n.world.shop.hair.donnieMulletCut).toBe(false);
+    expect(n.world.shop.hair.vinceHairCut).toBe(false);
+    expect(got.holds).toBe(true);
+    expect(got.skin).toBeGreaterThan(1);
+    bounds(n);
+  }, 120_000);
+
+  it("clippers in the right hand at Donnie's mustache: the mustache, not the mullet", () => {
+    const n = served("clippers", "right");
+    const got = bring(n, "Donnie", [0, -0.058 / 0.198, 0.123 / 0.142]);
+    expect(got.nearestMustache).toBeLessThan(0.032);
+    expect(got.leastSideGapInReach).toBe(0);
+    expect(got.nearestEdge).toBeLessThan(1);
+    expect(got.heard).toContain("use.clippers.mustache.donnie");
+    expect(got.heard).toContain("clip.cut");
+    expect(n.world.shop.hair.donnieMustacheWhole).toBe(false);
+    expect(n.world.shop.hair.donnieMulletCut).toBe(false);
+    expect(got.skin).toBeGreaterThan(1);
+    bounds(n);
+  }, 120_000);
 
   it("the tonic in the left hand (Tab) at Vince: T opens it and it is shaken on him", () => {
     const n = served("tonic", "left");

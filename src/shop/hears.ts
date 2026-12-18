@@ -13,9 +13,11 @@ import { HEAD_GATE_LEAN } from "../hands/head-ball";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
+import { kindOf } from "../scenes/table/kinds";
 import { eyesOf } from "../scenes/table/layout";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { isManName, secondsToTicks } from "./catalog";
+import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 import { lensOf, manInLens } from "./printpicture";
 import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
@@ -569,15 +571,20 @@ export const DONNIE_MULLET_BOX_M = { min: [-0.1285, -0.1626, -0.2523], max: [0.1
  * toward the near side of his mullet by a seated arm cut it 83 mm from its box, 97 mm from his skin; the lead's
  * B3301 (4): "a cut that sounds before the blade is at the hair is a thing he did not do".)
  */
-const inDonniesBox = (drawn: DrawnHead, at: Vec3, box: { readonly min: readonly number[]; readonly max: readonly number[] }): boolean => {
+const inDonniesBox = (drawn: DrawnHead, at: Vec3, box: { readonly min: readonly number[]; readonly max: readonly number[] }, sidewaysM = CLIPPERS_BLADE_M): boolean => {
   const d = inHeadsAxes(drawn, at);
   const m = donnieHead.middleOwn;
   const node = [d[0] + m[0]!, d[1] + m[1]!, d[2] + m[2]! - DONNIE_HEAD_NODE_Z_M];
-  return Math.hypot(...node.map((v, i) => Math.max(box.min[i]! - v, 0, v - box.max[i]!))) <= CLIPPERS_BLADE_M;
+  const gap = node.map((v, i) => Math.max(box.min[i]! - v, 0, v - box.max[i]!));
+  // Use one rounded contact envelope. The cutting edge cannot reach its
+  // full width AND its full depth at a corner of the lip. For the hanging
+  // mullet retain the original spherical distance, including at the seam.
+  const across = sidewaysM === CLIPPERS_BLADE_M ? gap[0]! : gap[0]! * (CLIPPERS_BLADE_M / sidewaysM);
+  return Math.hypot(across, gap[1]!, gap[2]!) <= CLIPPERS_BLADE_M;
 };
 /**
  * Whether a place is AT DONNIE'S MUSTACHE AS DRAWN (the lead's B3339 and B3301 (1)(b): the rule follows the head):
- * inside the box of his mustache grown by the blade (CLIPPERS_BLADE_M) on every side, the place read in his
+ * within a blade's reach of the box, never more than half the teeth's span past either end, read in his
  * head's own frame through world.men.Donnie.headDrawn (the men's builder's 8ff99f92): the turn q undone from the
  * middle p, the middle's own place (src/scenes/donnie/built/head.json, middleOwn) put back, the node's 72 mm
  * taken off. Null where his head is not given as drawn, or the place is too far from him for it to be asked.
@@ -586,20 +593,34 @@ const atDonniesMustache = (world: Readonly<World>, at: Vec3): boolean | null => 
   const drawn = drawnHeadOf(world, "Donnie", at);
   if (drawn === null) return null;
   if (drawn === FAR) return false;
-  return inDonniesBox(drawn, at, DONNIE_MUSTACHE_BOX_M);
+  return inDonniesBox(drawn, at, DONNIE_MUSTACHE_BOX_M, CLIPPERS_HALF_EDGE_M);
 };
 
 /**
  * The part of a man's hair the clippers find (src/shop/items.ts, resolveClippersCut). Donnie's is read from where
  * the clippers are when the cut is heard: at his mustache as drawn (atDonniesMustache) his mustache, else his
  * mullet. (Until Dec 8, 2026 a stand-in: within 0.1 m of world.men.Donnie.mouth, the puppet's mouth, 27.9 to
- * 337.5 mm from his mustache as drawn; src/shop/HEARS.md.) Vince's and Sal's are not yet read from the hand.
+ * 337.5 mm from his mustache as drawn; src/shop/HEARS.md.) Sal's, before the tonic, is read there too since B11136
+ * (Dec 17, 2026): his bald top or the grey at his sides, by the place in his head's own axes as drawn
+ * (./clipzone.ts, salsPartAt); where his head is not given as drawn, his sides, as before. After the tonic his
+ * head is one part, his new hair. Vince's head is one part.
  */
 const zoneOf = (man: ManName, world: Readonly<World>, at: Vec3): ClippersZone => {
+  // HAIR OR SKIN (B11140): where his head is given as drawn, a place with no hair of his in its direction
+  // (./clipzone.ts, hairAt) is his skin; where it is not given, the part named before B11140.
+  const drawn = drawnHeadOf(world, man, at);
+  const own = drawn === null || drawn === FAR ? null : inHeadsAxes(drawn, at);
+  const half = drawn === null || drawn === FAR ? null : drawn.halfM;
   if (man === "Donnie") {
-    return atDonniesMustache(world, at) === true ? "mustache" : "mullet";
+    if (atDonniesMustache(world, at) === true) return "mustache";
+    if (drawn === null || drawn === FAR || own === null || half === null) return "mullet";
+    return inDonniesBox(drawn, at, DONNIE_MULLET_BOX_M) || hairAt("Donnie", "hair", own, half) ? "mullet" : "skin";
   }
-  return man === "Vince" ? "hair" : world.shop?.hair?.salBald === false ? "newhair" : "sides";
+  if (man === "Vince") return own === null || half === null || hairAt("Vince", "hair", own, half) ? "hair" : "skin";
+  if (world.shop?.hair?.salBald === false) return own === null || half === null || hairAt("Sal", "grown", own, half) ? "newhair" : "skin";
+  if (own === null || half === null) return "sides";
+  if (hairAt("Sal", "grey", own, half)) return "sides";
+  return salsPartAt(own, half) === "bald" ? "bald" : "skin";
 };
 
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
@@ -785,23 +806,28 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           // switched on there, come there running, or come, running, from one part of him to another: Donnie's
           // mustache from his hair, or his hair from his mustache (zoneOf; the second since Dec 8, 2026, 3:00 AM
           // MT: clippers that passed his mustache on the way to his crown never cut his mullet).
+          // Sal's bald top from his sides, or his sides from his bald top, likewise (./clipzone.ts; B11136).
           // Clippers that are only near him (HEAD_REACH_M) cut nothing: B3301 (4).
           const zone = man !== null ? zoneOf(man, world, here) : null;
           const atHair = man !== null && zone !== null && (zone === "mustache" || atHairOf(world, man, here));
           const cameToHair = atHair && !mem.zoneAt.has(id);
           const was = mem.zoneAt.get(id);
-          const toOtherPart = atHair && man === "Donnie" && was !== undefined && was !== zone && (zone === "mustache" || was === "mustache");
+          const toOtherPart = atHair && man !== null && zone !== null && was !== undefined && toAnotherPart(man, was, zone);
+          // HAIR, NOT SKIN (B11140): his skin and Sal's bald top are no hair. The cut's voice is for hair alone.
+          const inHair = atHair && zone !== "skin" && zone !== "bald";
           if (man !== null && zone !== null && atHair && mem.on.has(id) && (worked || cameToHair || toOtherPart)) {
             out.push({ item: "clippers", kind: "cut", man, zone });
-            mem.cutting.add(id);
+            if (inHair) mem.cutting.add(id);
           }
           if (atHair && zone !== null) mem.zoneAt.set(id, zone);
           else mem.zoneAt.delete(id);
           // THE CUT'S VOICE ENDS WHEN THEY LEAVE HIS HAIR (the lead's B3537 (3); the list: "while the clippers are
           // in hair"). Switched off at his hair, the switch-off ends it (src/shop/items.ts).
-          if (mem.cutting.has(id) && (!atHair || !mem.on.has(id))) {
+          // Run from his hair on to his skin, never off his head, they have left his hair too (B11140): the cut's
+          // voice ends and the motor runs on.
+          if (mem.cutting.has(id) && (!inHair || !mem.on.has(id))) {
             mem.cutting.delete(id);
-            if (!atHair) out.push({ item: "clippers", kind: "left_hair" });
+            if (!inHair) out.push({ item: "clippers", kind: "left_hair" });
           }
         }
         break;
@@ -906,6 +932,10 @@ export const HEAD_MARGIN_M = 0.085;
  * src/shop/props3d.ts, buildClippers (the blade's box stands at z 0.050 and is 0.018 deep: 0.059).
  */
 export const CLIPPERS_BLADE_M = 0.06;
+// B11152. buildClippers in props3d.ts: 36 mm of metal on a 103 mm model
+// (-44 to +59). draw3d.ts scales along its length. The side switch makes
+// the whole thing wider than the teeth. Check the mesh on both tiers.
+export const CLIPPERS_HALF_EDGE_M = kindOf("clippers").size[2] * (18 / 103);
 /** A slow hand on a man has come to rest at or under this speed, metres a second: where it rests names the act. */
 export const REST_HAND_MPS = 0.1;
 /** A hand that let a thing go is not heard on a man for this long after, seconds: the follow-through of a throw is not a pat. */

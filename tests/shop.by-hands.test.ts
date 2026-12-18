@@ -27,6 +27,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Inputs, InputSource, Vec3, World } from "../src/core/world";
 import { add, dist, norm, qAxis, qMul, rot, scale, sub } from "../src/hands/math";
+import { hairAt } from "../src/shop/clipzone";
 import { HAND as SKIN, handPoints } from "../src/hands/skeleton";
 import { controllerHand, GRIP_TO_WRIST } from "../src/hands/sources/controllers";
 import { MOUSE_LEAN } from "../src/hands/sources/mouse";
@@ -116,7 +117,7 @@ const nightByHands = (press: string | null) => {
     /** A wrist led slowly to a place, the hand closed while it stays there, opened, and led back. */
     leadAndClose: (side: HandSide, to: Vec3, ticks: number, hold: number, via?: Vec3) => (lead = { side, from: n, ticks, hold, to, work: false, close: true, via }),
     /** The hand that holds a thing is led to the place and works the thing there. */
-    leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number, aim?: Man) => (lead = { side, from: n, ticks, hold, to, work: true, aim }),
+    leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number, aim?: Man, via?: Vec3) => (lead = { side, from: n, ticks, hold, to, work: true, aim, via }),
     /** The hand that holds a thing is led to the place and closes its index finger on the thing ONCE there (a switch thrown once). */
     leadAndWorkOnce: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: true, once: true }),
   };
@@ -202,6 +203,36 @@ const onDrawnHead = (world: World, man: Man, own: Vec3, past: "top" | "face" | n
   return [h!.p[0] + r[0], h!.p[1] + r[1], h!.p[2] + r[2]];
 };
 const onSalsDrawnHead = (world: World, own: Vec3, past: "top" | "face" | null = null, out = 0): Vec3 => onDrawnHead(world, "Sal", own, past, out);
+// SAL'S GREY, A MEASURED PLACE (the lead's B11140, Dec 17, 2026: "port the by-hands routes to measured, deliberate
+// targets and retain old arcs as negative/transition coverage"). His grey lies behind his ears and round the back
+// of his head and nowhere before them (src/shop/hairmap.json, the film head's mask `sides`). MEASURED Dec 17, 2026,
+// 6:35 PM MT (tests/shop.clipzone.test.ts): the left hand led from 0.3 m out to the place 135 degrees round from
+// his face on his nearer side, 0.08 m over the middle of his head, brings the clippers to (178, 142, -94) mm of
+// his head's own axes and the shop hears use.clippers.sides.sal alone: the arm of the seat reaches the fore edge of
+// his grey over his ear and no further round. The rows aim 0.1 m over the middle, the middle of the band of the
+// map that holds the most of his grey. No headset has measured it.
+const SAL_GREY_ROUND_DEG = 135;
+const SAL_GREY_UP_M = 0.1;
+/** That place of Sal's grey, `out` metres out of the skin of his head as drawn, in his head's own axes. */
+const salsGreyOwn = (world: World, out: number): Vec3 => {
+  const h = world.men.Sal.headDrawn!.halfM;
+  const me = world.hands.head.p;
+  const far = (s: 1 | -1): number => {
+    const p = onDrawnHead(world, "Sal", [s * 0.3, 0, 0]);
+    return Math.hypot(p[0] - me[0], p[1] - me[1], p[2] - me[2]);
+  };
+  const side = far(1) <= far(-1) ? 1 : -1;
+  const a = Math.asin(SAL_GREY_UP_M / h[1]);
+  const r = (SAL_GREY_ROUND_DEG * Math.PI) / 180;
+  return [side * (h[0] + out) * Math.cos(a) * Math.sin(r), (h[1] + out) * Math.sin(a), (h[2] + out) * Math.cos(a) * Math.cos(r)];
+};
+/** Where the left wrist is led so that the middle of the thing it holds, not the wrist, comes to `to`. */
+const leftWristFor = (world: World, to: Vec3): Vec3 => {
+  const wrist = world.hands.more?.left?.real?.p;
+  const held = world.hands.more?.left?.thing?.p;
+  expect(wrist && held, "the left hand's real wrist and the place of the thing it holds (world.hands.more.left)").toBeTruthy();
+  return [to[0] - (held![0] - wrist![0]), to[1] - (held![1] - wrist![1]), to[2] - (held![2] - wrist![2])];
+};
 
 // DONNIE'S HEAD'S OWN PLACES (his head's builder's measure, MEASURED by him Dec 8, 2026, 1:54 AM MT on
 // agent/head-donnie 5dc71b84, pipeline/heads/donnie/tripo/hair_box_and_nose_to_lip.json, the film head at rest), in
@@ -225,11 +256,13 @@ const inDonniesNode = (world: World, p: readonly number[]): Vec3 => {
   const m = donnieHead.middleOwn;
   return [d[0] + m[0]!, d[1] + m[1]!, d[2] + m[2]! - DONNIE_NODE_Z_M];
 };
-/** How far outside the box of his mustache a place of the room is, metres (0 inside it). */
-const outOfDonniesMustache = (world: World, p: readonly number[]): number => {
+/** Measure both distances in the moving head, independent of the shop's contact function. */
+const mustacheGaps = (world: World, p: readonly number[]) => {
   const n = inDonniesNode(world, p);
-  return Math.hypot(...n.map((v, i) => Math.max(DONNIE_MUSTACHE.min[i]! - v, 0, v - DONNIE_MUSTACHE.max[i]!)));
+  const gap = n.map((v, i) => Math.max(DONNIE_MUSTACHE.min[i]! - v, 0, v - DONNIE_MUSTACHE.max[i]!));
+  return { outM: Math.hypot(...gap), sideM: gap[0]! };
 };
+const outOfDonniesMustache = (world: World, p: readonly number[]): number => mustacheGaps(world, p).outM;
 
 /** How far past the box of his mustache a place of the room is on the axis where it is furthest past it, metres (0 inside it). */
 const pastDonniesMustache = (world: World, p: readonly number[]): number => {
@@ -580,6 +613,12 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
   // on tick 30).
   /** The row's own bar: at a cut of his mustache the middle of the clippers is no further than this from the box of his mustache as drawn, metres. */
   const CUT_AT_MUSTACHE_BAR_M = 0.06;
+  // The independent bound: a 36 mm cutting edge on a 103 mm mesh drawn
+  // 170 mm long. Subtract the transverse component to recover the distance
+  // still to cover in the sagittal plane, then test the rounded end.
+  const HALF_WIDTH_M = 0.17 * 18 / 103;
+  const touchesMustache = ({ outM, sideM }: ReturnType<typeof mustacheGaps>) =>
+    (outM ** 2 - sideM ** 2) / CUT_AT_MUSTACHE_BAR_M ** 2 + (sideM / HALF_WIDTH_M) ** 2 <= 1;
   /** Under his nose: on the middle of his face, at the middle height of his mustache there, this far before his upper lip. */
   const BEFORE_LIP_M = 0.03;
   const UNDER_NOSE: Vec3 = [0.0006, (-0.064 + -0.0762) / 2, DONNIE_UPPER_LIP.z + BEFORE_LIP_M];
@@ -674,7 +713,7 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     }
     const told = `the clippers led to (${to.map((v) => v.toFixed(3)).join(", ")}) as his head stood before the lead and kept on that place of his head as drawn (it went ${mm(headWent)} mm in the room in the row's 300 ticks), ${where}: (${node.map((v) => v.toFixed(4)).join(", ")}) of his head's own file; the shop heard: ${cuts.map((c) => c.told).join("; ") || "nothing"}`;
     console.log(`MEASURED ${told}`);
-    return { cuts, told };
+    return { cuts, told, world };
   };
 
   // THE ROW OF B2818 (2). It stood marked NOT MET with its place given from the table's eyes of the layout, then
@@ -817,7 +856,10 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     console.log(`MEASURED the heights of the clippers at each crossing, the edge at ${mm(edgeY)} mm: ${heights.join("; ")}`);
     return { on, crossings, acrossEdge, said, asked, told };
   };
-  it("running clippers shaken across the edge between Donnie's mustache and his mullet six times in 30 ticks cut each part once", () => {
+  // B11140 (Dec 17, 2026): over the top edge of his mustache is his nose, and it is his skin (src/shop/hairmap.json:
+  // no hair of his before his ears under his brow). The old arc is kept as a transition row: his mustache is cut once,
+  // his skin is heard over the edge, and his mullet is NOT cut there. Until then this row held his mullet cut once.
+  it("running clippers shaken across the top edge of Donnie's mustache six times in 30 ticks cut his mustache once; over the edge is the skin of his face: his mullet is not cut (B11140; the old arc, kept as a transition)", () => {
     const { on, acrossEdge, said, told } = shaken();
     expect(on.heard.filter(onAMan), told).toEqual([]);
     // THE SHAKE'S OWN CROSSINGS: the ticks on which the clippers' height went from one side of the edge to the other.
@@ -830,8 +872,9 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     expect(crossings[5]! - crossings[0]!, told).toBeLessThanOrEqual(30);
     const events = said.map((x) => x.event);
     expect(events.filter((e) => e === "use.clippers.mustache.donnie").length, told).toBe(1);
-    expect(events.filter((e) => e === "use.clippers.mullet.donnie").length, told).toBe(1);
-    expect(events.filter((e) => e !== "use.clippers.mustache.donnie" && e !== "use.clippers.mullet.donnie" && e !== "use.clippers.skin.donnie"), told).toEqual([]);
+    expect(events.filter((e) => e === "use.clippers.mullet.donnie").length, told).toBe(0);
+    expect(events.filter((e) => e === "use.clippers.skin.donnie").length, told).toBeGreaterThanOrEqual(1);
+    expect(events.filter((e) => e !== "use.clippers.mustache.donnie" && e !== "use.clippers.skin.donnie"), told).toEqual([]);
   });
   // ONE VOICE FOR THE CLIPPERS (the lead's B3517 (5), Dec 8, 2026, by the sound's owner's rule of 3:40 AM MT). Before:
   // each crossing that cut nothing more asked for clip.buzz again, from the man, with no key and no loop: five rows
@@ -904,7 +947,8 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
   const CUT_AT_DRAWN_HAIR_BAR_M = 0.06;
   /** Where the rows lead the wrist: metres past the top of the man's head as drawn. */
   const CROWN_PAST_TOP_M = 0;
-  const runningClippersTo = (man: Man, pastTop: number, fromOverM: number | null = null) => {
+  const runningClippersTo = (man: Man, pastTop: number, fromOverM: number | null = null, led: "wrist" | "middle" | "grey" = "wrist") => {
+    const salsGrey = led === "grey";
     const n = nightByHands("shop.buy:clippers");
     const { night, world, hands } = n;
     const before = new Set(world.things.list.map((t) => t.id));
@@ -921,44 +965,64 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     const head = world.hands.head.p;
     n.leadAndWorkOnce("left", [head[0] - 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
     const on = play(n, 2 * 30 + 30 + 10, id, "left");
-    const to = onDrawnHead(world, man, [0, 0, 0], "top", pastTop);
+    // `salsGrey` (B11140): the clippers' middle is led to the measured place of Sal's grey behind his ear, from 0.3 m
+    // out of it and back the same way.
+    // `led` "middle" (B11140): the MIDDLE OF THE CLIPPERS, not the wrist, is led to the place (the clippers stand
+    // off the wrist, and a wrist led to the top of Vince's head brings them to his brow, his skin).
+    const mid = (p: Vec3): Vec3 => (led === "middle" ? leftWristFor(world, p) : p);
+    const to = salsGrey ? leftWristFor(world, onDrawnHead(world, "Sal", salsGreyOwn(world, 0))) : mid(onDrawnHead(world, man, [0, 0, 0], "top", pastTop));
     // `fromOverM`: the wrist comes down on his crown from that far over the top of his head as drawn, and goes
     // back the same way, so that the clippers pass no other part of him.
-    const ticks = fromOverM === null ? 60 : 120;
-    n.leadTo("left", to, ticks, 60, fromOverM === null ? undefined : onDrawnHead(world, man, [0, 0, 0], "top", fromOverM));
+    const ticks = fromOverM === null && !salsGrey ? 60 : 120;
+    n.leadTo("left", to, ticks, 60, salsGrey ? leftWristFor(world, onDrawnHead(world, "Sal", salsGreyOwn(world, 0.3))) : fromOverM === null ? undefined : mid(onDrawnHead(world, man, [0, 0, 0], "top", fromOverM)));
     const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
     const soundFrom = world.sound.events.length;
     const tickFrom = world.tick;
     let seen = night.set.shop.dispatchedEvents().length;
-    const cuts: { event: string; tick: number; fromHairM: number; within: boolean; fromEyesM: number }[] = [];
+    const cuts: { event: string; tick: number; fromHairM: number; within: boolean; fromEyesM: number; own: Vec3 }[] = [];
+    const hairExits: number[] = [];
+    let touchingHair = false;
     let nearest = Infinity;
     /** How far the clippers stand from his hair, metres, and whether that is within the row's own bar. */
-    const fromHair = (p: readonly number[]): { m: number; within: boolean } => {
+    const fromHair = (p: readonly number[]): { m: number; within: boolean; own: Vec3 } => {
       const h = world.men[man].headDrawn!;
       const d = rot([-h.q[0], -h.q[1], -h.q[2], h.q[3]], [p[0]! - h.p[0], p[1]! - h.p[1], p[2]! - h.p[2]]);
       const k = Math.hypot(d[0] / h.halfM[0], d[1] / h.halfM[1], d[2] / h.halfM[2]);
       const grown = Math.hypot(d[0] / (h.halfM[0] + CUT_AT_DRAWN_HAIR_BAR_M), d[1] / (h.halfM[1] + CUT_AT_DRAWN_HAIR_BAR_M), d[2] / (h.halfM[2] + CUT_AT_DRAWN_HAIR_BAR_M));
-      return { m: k > 0 ? Math.hypot(d[0], d[1], d[2]) * (1 - 1 / k) : -Math.min(...h.halfM), within: grown <= 1 };
+      return { m: k > 0 ? Math.hypot(d[0], d[1], d[2]) * (1 - 1 / k) : -Math.min(...h.halfM), within: grown <= 1, own: d };
     };
     for (let k = 0; k < 2 * ticks + 60 + 60; k++) {
       night.engine.step(1);
       const p = world.hands.more?.left?.thing?.p ?? world.things.list.find((x) => x.id === id)!.p;
-      const { m: fromHairM, within } = fromHair(p);
+      const { m: fromHairM, within, own } = fromHair(p);
+      // Observe Donnie's hair even on ticks with no new shop event. His cheek
+      // can be in reach after the blade has already stopped cutting the mullet.
+      if (man === "Donnie") {
+        const node = inDonniesNode(world, p);
+        const fromMullet = Math.hypot(...node.map((v, i) => Math.max(DONNIE_HAIR.min[i]! - v, 0, v - DONNIE_HAIR.max[i]!)));
+        const inHair = touchesMustache(mustacheGaps(world, p)) ||
+          fromMullet <= CUT_AT_MULLET_BAR_M ||
+          (within && hairAt("Donnie", "hair", own, world.men.Donnie.headDrawn!.halfM));
+        if (touchingHair && !inHair) hairExits.push(world.tick - tickFrom);
+        touchingHair = inHair;
+      }
       nearest = Math.min(nearest, fromHairM);
       const all = night.set.shop.dispatchedEvents();
       for (const e of all.slice(seen)) {
         if (!e.event.startsWith("use.clippers.")) continue;
-        cuts.push({ event: e.event, tick: k + 1, fromHairM, within, fromEyesM: far(p, eyesOf(world, man)) });
+        cuts.push({ event: e.event, tick: e.dispatchedTick - tickFrom + 1, fromHairM, within, fromEyesM: far(p, eyesOf(world, man)), own: [own[0], own[1], own[2]] });
       }
       seen = all.length;
     }
     const mm = (m: number) => (m * 1000).toFixed(0);
-    const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in ${ticks} ticks${fromOverM === null ? "" : ` by way of ${fromOverM} m over the top of his head as drawn`} to (${to.map((v) => v.toFixed(3)).join(", ")}), ${pastTop} m past the top of ${man}'s head as drawn, and back; the clippers came at nearest ${mm(nearest)} mm from the skin of his head as drawn (under 0: inside it); the shop heard: ${cuts.map((c) => `${c.event} on the lead's tick ${c.tick}, the clippers ${mm(c.fromHairM)} mm from the skin of his head as drawn and ${mm(c.fromEyesM)} mm from his eyes of the layout`).join("; ") || "nothing"}`;
+    const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in ${ticks} ticks${fromOverM === null ? "" : ` by way of ${fromOverM} m over the top of his head as drawn`} to (${to.map((v) => v.toFixed(3)).join(", ")}), ${pastTop} m past the top of ${man}'s head as drawn, and back; the clippers came at nearest ${mm(nearest)} mm from the skin of his head as drawn (under 0: inside it); the shop heard: ${cuts.map((c) => `${c.event} on the lead's tick ${c.tick}, the clippers ${mm(c.fromHairM)} mm from the skin of his head as drawn and ${mm(c.fromEyesM)} mm from his eyes of the layout, at (${c.own.map(mm).join(", ")}) mm of his head's own axes`).join("; ") || "nothing"}`;
     console.log(`MEASURED ${told}`);
     // The cut's voice in the sound's log, by the lead's tick (as `cuts`).
-    const cutSound = world.sound.events.slice(soundFrom).filter((e) => e.id === "clip.cut").map((e) => ({ action: e.action, tick: e.tick - tickFrom, loop: e.loop, key: e.key }));
-    const toldSound = `led in ${ticks} ticks to his crown, held there 60 ticks, led back in ${ticks}; the shop heard ${cuts.map((c) => `${c.event} on the lead's tick ${c.tick}`).join(", ") || "no cut"}; in the sound's log: ${cutSound.map((r) => `clip.cut ${r.action} on the lead's tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || "no clip.cut row"}`;
-    return { on, cuts, nearest, told, cutSound, toldSound, ticks };
+    const cutSound = world.sound.events.slice(soundFrom).filter((e) => e.id === "clip.cut").map((e) => ({ action: e.action, tick: e.tick - tickFrom + 1, loop: e.loop, key: e.key }));
+    const toldSound = `led in ${ticks} ticks to ${salsGrey ? "his grey" : "his crown"}, held there 60 ticks, led back in ${ticks}; the shop heard ${cuts.map((c) => `${c.event} on the lead's tick ${c.tick}`).join(", ") || "no cut"}; in the sound's log: ${cutSound.map((r) => `clip.cut ${r.action} on the lead's tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || "no clip.cut row"}`;
+    const motor = world.sound.events.filter((e) => e.id === "clip.buzz");
+    expect(motor.map((e) => [e.action, e.key, e.loop]), toldSound).toEqual([["play", "clip.buzz", true]]);
+    return { on, cuts, nearest, told, cutSound, toldSound, ticks, world, hairExits };
   };
   // SEEN FAILING Dec 8, 2026, 12:44 AM MT, each man, before the mend: a cut was heard when the clippers came within
   // HEAD_REACH_M (0.4 m) of his eyes of the layout, 442 mm (Donnie), 416 mm (Vince) and 399 mm (Sal) from the middle
@@ -972,28 +1036,65 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
   // world.men.<man>.head; the cut heard at the skin of his head as drawn, not within 0.19 m of the stand-in).
   // Donnie's row comes down on his crown from 0.3 m over it: led straight from the lap the clippers pass his
   // mustache on the way (the row after this one).
+  // B11140 (Dec 17, 2026), MEASURED TARGETS: each crown is come down on from 0.3 m over it, so that the clippers pass
+  // no other part of him (Vince's and Sal's rows were led straight from the lap and passed his face: the rows
+  // after these keep that arc). The top of Sal's head is his bald top (use.clippers.bald.sal, B11136): his grey is
+  // the row after.
   it.each([
     ["Donnie", "use.clippers.mullet.donnie", 0.3],
-    ["Vince", "use.clippers.hair.vince", null],
-    ["Sal", "use.clippers.sides.sal", null],
+    ["Vince", "use.clippers.hair.vince", 0.3],
+    ["Sal", "use.clippers.bald.sal", 0.3],
   ] as const)("running clippers brought to %s's crown as drawn cut nothing until the blade (CLIPPERS_BLADE_M) reaches the skin of his head as drawn, and then cut it once: %s", (man, event, fromOverM) => {
-    const got = runningClippersTo(man, CROWN_PAST_TOP_M, fromOverM);
+    const got = runningClippersTo(man, CROWN_PAST_TOP_M, fromOverM, man === "Donnie" ? "wrist" : "middle");
     expect(got.on.heard.filter(onAMan), got.told).toEqual([]);
     expect(got.cuts.map((c) => c.event), got.told).toEqual([event]);
     // The row's own bar: at a cut the middle of the clippers is inside his head as drawn grown by 0.06 m.
     expect(got.cuts.every((c) => c.within), `${got.told}; the row's bar ${CUT_AT_DRAWN_HAIR_BAR_M} m past the skin of his head as drawn`).toBe(true);
+    if (man === "Sal") expect(got.world.shop.hair.salSidesCut, `${got.told}; his bald top is no hair: the grey is whole`).toBe(false);
+  });
+  // MEASURED Dec 17, 2026, 6:46 PM MT: the grey is cut on the lead's tick 103 with the clippers at (171, 157, -89) mm
+  // of his head's own axes; held there, the arm of the seat runs the blade on to (145, 170, -94) mm, his bare scalp
+  // over the grey, on tick 117, and the shop hears his skin there (use.clippers.skin.sal). The seat's arm reaches
+  // the fore edge of his grey and holds it 14 ticks. STATED: how far a player in a headset reaches is UNKNOWN.
+  it("B11140: running clippers brought to Sal's grey behind his ear (a measured place, src/shop/hairmap.json) cut nothing until the blade reaches the skin of his head as drawn, and then cut the grey, first and once: use.clippers.sides.sal; run on to his scalp over it they are heard on his skin and cut nothing more", () => {
+    const got = runningClippersTo("Sal", CROWN_PAST_TOP_M, null, "grey");
+    expect(got.on.heard.filter(onAMan), got.told).toEqual([]);
+    expect(got.cuts[0]?.event, got.told).toBe("use.clippers.sides.sal");
+    expect(got.cuts.map((c) => c.event).filter((e) => e !== "use.clippers.skin.sal"), got.told).toEqual(["use.clippers.sides.sal"]);
+    expect(got.cuts.every((c) => c.within), `${got.told}; the row's bar ${CUT_AT_DRAWN_HAIR_BAR_M} m past the skin of his head as drawn`).toBe(true);
+    expect(got.world.shop.hair.salSidesCut, got.told).toBe(true);
+  });
+  // THE OLD ARCS, KEPT AS TRANSITIONS (B11140). Led straight from the lap to his crown the clippers pass his face:
+  // the shop hears his skin there (use.clippers.skin.<man>) and cuts nothing, and then what is at his crown.
+  // Until B11140 Vince's hair was cut at his temple, 58 mm from the skin, on the lead's tick 53 (MEASURED).
+  it.each([
+    ["Vince", ["use.clippers.skin.vince", "use.clippers.hair.vince"]],
+    ["Sal", ["use.clippers.skin.sal", "use.clippers.bald.sal"]],
+  ] as const)("B11140, the old arc: running clippers led straight from the lap to %s's crown as drawn pass his face on the way: the shop hears %j, in that order, each once, and his skin cuts no hair", (man, events) => {
+    const got = runningClippersTo(man, CROWN_PAST_TOP_M);
+    expect(got.on.heard.filter(onAMan), got.told).toEqual([]);
+    expect(got.cuts.map((c) => c.event), got.told).toEqual([...events]);
+    expect(got.cuts.every((c) => c.within), `${got.told}; the row's bar ${CUT_AT_DRAWN_HAIR_BAR_M} m past the skin of his head as drawn`).toBe(true);
+    if (man === "Sal") expect(got.world.shop.hair.salSidesCut, `${got.told}; neither his face nor his bald top is hair: the grey is whole`).toBe(false);
   });
   // THE CUT'S VOICE (the lead's B3537 (3): "what the list names a loop is one looped voice with a key, and a stop row
   // when its source stops"; sound/sounds.json, clip.cut: kind loop, "while the clippers are in hair"). The same lead
   // as the rows above: to his crown, held there 60 ticks, and back. The row's own bars: the voice begins at the cut
   // and is not stopped while the wrist is held at his crown (no stop row before the lead's tick `ticks` + 60), and
   // it is stopped by the time the wrist is back over the lap (the lead's tick 2 x `ticks` + 60).
+  // B11140: Vince's crown is come down on from over it, as Donnie's. Sal's crown is his bald top, no hair and no
+  // cut's voice (the row after); his hair's row is led to the measured place of his grey behind his ear.
+  it("B11140: running clippers brought down on Sal's bald top and away again: use.clippers.bald.sal once, and no clip.cut row in the sound's log (bare scalp is no hair)", () => {
+    const got = runningClippersTo("Sal", CROWN_PAST_TOP_M, 0.3, "middle");
+    console.log(`MEASURED (Sal's bald top) ${got.toldSound}`);
+    expect(got.cuts.map((c) => c.event), got.toldSound).toEqual(["use.clippers.bald.sal"]);
+    expect(got.cutSound, got.toldSound).toEqual([]);
+  });
   it.each([
-    ["Donnie", 0.3],
-    ["Vince", null],
-    ["Sal", null],
-  ] as const)("running clippers brought to %s's crown as drawn and away again: clip.cut is one play row with loop and a key at the cut, and a stop row under that key when the clippers have left his hair (B3537 (3))", (man, fromOverM) => {
-    const got = runningClippersTo(man, CROWN_PAST_TOP_M, fromOverM);
+    ["Donnie", 0.3, "wrist"],
+    ["Vince", 0.3, "middle"],
+  ] as const)("running clippers brought to %s's crown as drawn and away again: clip.cut is one play row with loop and a key at the cut, and a stop row under that key when the clippers have left his hair (B3537 (3))", (man, fromOverM, led) => {
+    const got = runningClippersTo(man, CROWN_PAST_TOP_M, fromOverM, led);
     console.log(`MEASURED (${man}) ${got.toldSound}`);
     expect(got.cuts.length, got.toldSound).toBe(1);
     expect(got.cutSound.map((r) => r.action), got.toldSound).toEqual(["play", "stop"]);
@@ -1001,9 +1102,30 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     expect(begun!.loop, got.toldSound).toBe(true);
     expect(typeof begun!.key, got.toldSound).toBe("string");
     expect(ended!.key, got.toldSound).toBe(begun!.key);
-    expect(Math.abs(begun!.tick - got.cuts[0]!.tick), `${got.toldSound}; the voice is to begin at the cut`).toBeLessThanOrEqual(1);
+    expect(begun!.tick, got.toldSound).toBe(got.cuts[0]!.tick);
     expect(ended!.tick, `${got.toldSound}; the wrist is held at his crown until the lead's tick ${got.ticks + 60}`).toBeGreaterThanOrEqual(got.ticks + 60);
     expect(ended!.tick, `${got.toldSound}; the wrist is back over the lap on the lead's tick ${2 * got.ticks + 60}`).toBeLessThanOrEqual(2 * got.ticks + 60);
+  });
+  // SAL'S GREY (B11140): the same voice at the measured place of his grey. It begins at the cut of the grey and is
+  // stopped when the clippers have left his hair: where the arm of the seat runs the blade on to his bare scalp over
+  // the grey (the shop hears his skin there; the stop row is on that tick, the motor running on), or, if it holds
+  // the blade in the grey, when the wrist is led away as the rows above.
+  it("B11140: running clippers brought to Sal's grey behind his ear and away again: clip.cut is one play row with loop and a key at the cut of the grey, and a stop row under that key when the clippers have left his hair, on to his scalp or away; clip.buzz is not stopped", () => {
+    const got = runningClippersTo("Sal", CROWN_PAST_TOP_M, null, "grey");
+    console.log(`MEASURED (Sal's grey) ${got.toldSound}`);
+    expect(got.cuts[0]?.event, got.toldSound).toBe("use.clippers.sides.sal");
+    expect(got.cuts.map((c) => c.event).filter((e) => e !== "use.clippers.skin.sal"), got.toldSound).toEqual(["use.clippers.sides.sal"]);
+    expect(got.cutSound.map((r) => r.action), got.toldSound).toEqual(["play", "stop"]);
+    const [begun, ended] = got.cutSound;
+    expect(begun!.loop, got.toldSound).toBe(true);
+    expect(typeof begun!.key, got.toldSound).toBe("string");
+    expect(ended!.key, got.toldSound).toBe(begun!.key);
+    expect(begun!.tick, got.toldSound).toBe(got.cuts[0]!.tick);
+    const onSkin = got.cuts.find((c) => c.event === "use.clippers.skin.sal");
+    if (onSkin) expect(ended!.tick, got.toldSound).toBe(onSkin.tick);
+    else expect(ended!.tick, `${got.toldSound}; the wrist is held at his grey until the lead's tick ${got.ticks + 60}`).toBeGreaterThanOrEqual(got.ticks + 60);
+    expect(ended!.tick, `${got.toldSound}; the wrist is back over the lap on the lead's tick ${2 * got.ticks + 60}`).toBeLessThanOrEqual(2 * got.ticks + 60);
+    expect(got.world.sound.events.filter((e) => e.id === "clip.buzz" && e.action === "stop").length, got.toldSound).toBe(0);
   });
   // THE CUT'S VOICE ENDS WITH THE CLIPPERS (B3537 (1): "a looped voice never outlives its source"). The clippers
   // are bought, served, taken and switched on over the lap as in the rows of the buzz above; the cut is asked of
@@ -1062,8 +1184,25 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     const got = runningClippersTo("Donnie", CROWN_PAST_TOP_M);
     expect(got.on.heard.filter(onAMan), got.told).toEqual([]);
     const events = got.cuts.map((c) => c.event);
-    expect(events.slice(0, 2), got.told).toEqual(["use.clippers.mustache.donnie", "use.clippers.mullet.donnie"]);
-    expect(events.slice(2).every((e) => e === "use.clippers.skin.donnie"), got.told).toBe(true);
+    // B11140: between his mustache and his hair they pass the skin of his face (use.clippers.skin.donnie, no cut).
+    expect(events, got.told).toEqual(["use.clippers.mustache.donnie", "use.clippers.skin.donnie", "use.clippers.mullet.donnie", "use.clippers.skin.donnie"]);
+    const measured = `${got.toldSound}; first ticks off hair: ${got.hairExits.join(", ")}`;
+    console.log(`MEASURED ${measured}`);
+    // A skin reaction may be delayed. Neither it nor a later exit from the
+    // head can keep the cut loop alive after the geometric exit.
+    const loops = [0, 2].flatMap(i => {
+      const start = got.cuts[i]!.tick, skin = got.cuts[i + 1]!.tick;
+      const end = got.hairExits.find(t => t > start);
+      expect(end, measured).toBeDefined();
+      expect(end!, measured).toBeLessThanOrEqual(skin);
+      return [
+        { tick: start, key: "clip.cut", action: "play", loop: true },
+        { tick: end, key: "clip.cut", action: "stop", loop: false },
+      ];
+    });
+    expect(got.cutSound, measured).toEqual(loops);
+    expect(got.world.shop.hair.donnieMustacheWhole, got.told).toBe(false);
+    expect(got.world.shop.hair.donnieMulletCut, got.told).toBe(true);
     expect(got.cuts.every((c) => c.within), `${got.told}; the row's bar ${CUT_AT_DRAWN_HAIR_BAR_M} m past the skin of his head as drawn`).toBe(true);
   });
   // THE BACK OF HIS MULLET (the lead's B3452 and B3482, 5: "the mullet's tip row after the stand-ins' commit"). His
@@ -1322,9 +1461,13 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
   // THE GUARD OF THE BOX: the same place 0.1 m higher, at his forehead, is his hair and not his mustache. Until
   // Dec 8, 2026 the guard stood 0.2 m over the stand-in mouth (SEEN FAILING Dec 7, 2026, 11:05 PM MT with
   // MUSTACHE_REACH_M tried at 0.25).
-  it("the clippers run at Donnie's forehead as drawn, 0.1 m over the top of his mustache, cut his mullet and not his mustache (world.men.Donnie.headDrawn, B3339)", () => {
+  // B11140 (Dec 17, 2026): his forehead is his skin (src/shop/hairmap.json: no hair of his before his ears under his
+  // brow). The old place is kept as a negative row. Until then this row held his mullet cut there.
+  it("the clippers run at Donnie's forehead as drawn, 0.1 m over the top of his mustache, are at his skin: neither his mustache nor his mullet is cut (B11140; the old place, kept as a negative; world.men.Donnie.headDrawn, B3339)", () => {
     const got = clippersAtDonnie(FOREHEAD, `${OVER_MUSTACHE_M} m over the top of the box of his mustache, ${BEFORE_LIP_M} m before his upper lip's depth`);
-    expect(got.cuts.map((c) => c.event), got.told).toEqual(["use.clippers.mullet.donnie"]);
+    expect(got.cuts.map((c) => c.event), got.told).toEqual(["use.clippers.skin.donnie"]);
+    expect(got.world.shop.hair.donnieMulletCut, got.told).toBe(false);
+    expect(got.world.shop.hair.donnieMustacheWhole, got.told).toBe(true);
     expect(got.cuts.every((c) => c.outM > CUT_AT_MUSTACHE_BAR_M), `${got.told}; the row's bar ${CUT_AT_MUSTACHE_BAR_M} m`).toBe(true);
   });
   // THE HAND STANDS STILL AND HE TURNS (the lead's B9549, Dec 16, 2026: "Retain a test for standing still while he
@@ -1339,7 +1482,11 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
   // they pass"; src/shop/hears.ts: a cut is heard when running clippers "come, running, from one part of him to
   // another"); each part is cut once (src/shop/items.ts, resolveClippersCut), and after that the clippers raise
   // use.clippers.skin.donnie (addendum 001); no cut before the blade is at the hair (the lead's B3301 (4)).
-  it("running clippers kept under Donnie's nose until his look goes between Sal and You, then held still in the room: his turning head brings his hair to the standing blade and his mullet is cut once, when the blade is out of his mustache and at the skin of his head as drawn", () => {
+  // B11140 (Dec 17, 2026): turned 50.9 degrees (MEASURED) from under his nose, it is his cheek that comes to the
+  // standing blade, and his cheek is his skin: the shop hears use.clippers.skin.donnie there, when the blade is out
+  // of his mustache, and his mullet is NOT cut. The old arc is kept as a transition row. Until then this row held
+  // his mullet cut once there.
+  it("running clippers kept under Donnie's nose until his look goes between Sal and You, then held still in the room: his turning head brings his cheek to the standing blade: his skin is heard, when the blade is out of his mustache and at the skin of his head as drawn, and his mullet is not cut (B11140; the old arc, kept as a transition)", () => {
     const n = nightByHands("shop.buy:clippers");
     const { night, world, hands } = n;
     const before = new Set(world.things.list.map((t) => t.id));
@@ -1374,7 +1521,7 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     };
     const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
     let seen = night.set.shop.dispatchedEvents().length;
-    const cuts: { event: string; tick: number; stood: boolean; outM: number; atSkin: boolean }[] = [];
+    const cuts: { event: string; tick: number; stood: boolean; outM: number; sideM: number; atSkin: boolean }[] = [];
     /** The lead's tick from which the wrist stands, his look before and on it, his head's turn and the real wrist's place then. */
     let stoodOn: number | null = null;
     let looks = "";
@@ -1384,17 +1531,17 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     let wristWent = 0;
     let turned = 0;
     let noseWent = 0;
-    /** The first standing tick on which the blade is out of his mustache (further than the row's bar from its box) and at the skin of his head as drawn. */
+    /** First stationary tick on the skin but beyond the blade's reach or its lateral span. */
     let reached: number | null = null;
     let lookWas = world.men.Donnie.lookAt;
     for (let k = 0; k < COME + WAIT_MOST + STAND && (stoodOn === null || k < stoodOn + STAND); k++) {
       if (stoodOn === null) follow();
       night.engine.step(1);
       const p = world.hands.more?.left?.thing?.p ?? world.things.list.find((x) => x.id === id)!.p;
-      const outM = outOfDonniesMustache(world, p);
+      const gap = mustacheGaps(world, p);
       const skin = atSkin(p);
       const all = night.set.shop.dispatchedEvents();
-      for (const e of all.slice(seen)) if (e.event.startsWith("use.clippers.")) cuts.push({ event: e.event, tick: k + 1, stood: stoodOn !== null, outM, atSkin: skin });
+      for (const e of all.slice(seen)) if (e.event.startsWith("use.clippers.")) cuts.push({ event: e.event, tick: k + 1, stood: stoodOn !== null, ...gap, atSkin: skin });
       seen = all.length;
       const look = world.men.Donnie.lookAt;
       const real = world.hands.more!.left!.real!.p;
@@ -1402,7 +1549,7 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
         wristWent = Math.max(wristWent, far(real, wristThen!));
         turned = Math.max(turned, Math.abs(yawOf() - yawThen));
         noseWent = Math.max(noseWent, far(onDrawnHead(world, "Donnie", donnieOwn(UNDER_NOSE)), noseThen!));
-        if (reached === null && outM > CUT_AT_MUSTACHE_BAR_M && skin) reached = k + 1;
+        if (reached === null && !touchesMustache(gap) && skin) reached = k + 1;
       } else if (k >= COME && cuts.some((c) => c.event === "use.clippers.mustache.donnie") && ((lookWas === "Sal" && look === "You") || (lookWas === "You" && look === "Sal"))) {
         stoodOn = k + 1;
         looks = `${lookWas} to ${look}`;
@@ -1422,15 +1569,17 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     // While the hand goes with his head: his mustache, once, and nothing more.
     const kept = cuts.filter((c) => !c.stood);
     expect(kept.map((c) => c.event), told).toEqual(["use.clippers.mustache.donnie"]);
-    expect(kept.every((c) => c.outM <= CUT_AT_MUSTACHE_BAR_M), `${told}; the row's bar ${CUT_AT_MUSTACHE_BAR_M} m`).toBe(true);
-    // While the wrist stands and he turns: his mullet, once, when the blade is at it; after it his skin alone.
+    expect(kept.every(touchesMustache), told).toBe(true);
+    expect(world.shop.hair.donnieMustacheWhole, told).toBe(false);
+    // While the wrist stands and he turns: the skin of his cheek, when the blade is at it; his skin alone (B11140).
     const stood = cuts.filter((c) => c.stood);
-    expect(stood.map((c) => c.event).slice(0, 1), told).toEqual(["use.clippers.mullet.donnie"]);
-    expect(stood.slice(1).every((c) => c.event === "use.clippers.skin.donnie"), told).toBe(true);
-    expect(stood[0]!.outM, `${told}; his mullet is not cut while the blade is at his mustache (the row's bar ${CUT_AT_MUSTACHE_BAR_M} m)`).toBeGreaterThan(CUT_AT_MUSTACHE_BAR_M);
+    expect(stood.length, told).toBeGreaterThanOrEqual(1);
+    expect(stood.every((c) => c.event === "use.clippers.skin.donnie"), told).toBe(true);
+    expect(world.shop.hair.donnieMulletCut, told).toBe(false);
+    expect(touchesMustache(stood[0]!), `${told}; sideways gap ${mm(stood[0]!.sideM)} mm`).toBe(false);
     expect(stood[0]!.atSkin, `${told}; the row's bar ${CUT_AT_DRAWN_HAIR_BAR_M} m past the skin of his head as drawn`).toBe(true);
     expect(reached, told).not.toBeNull();
-    expect(stood[0]!.tick, told).toBeLessThanOrEqual(reached! + 1);
+    expect(stood[0]!.tick, told).toBe(reached);
   });
 });
 
@@ -1492,7 +1641,7 @@ describe("a held thing at Sal is at his head as drawn (src/shop/hears.ts, manAt;
     // The row is a row of a thing held within the shop's reach of his head as drawn: under 0.35 m (the row's own
     // number, not read from the shop's HEAD_REACH_M).
     expect(got.nearDrawn, got.says).toBeLessThan(0.35);
-    expect(got.heard.filter((e) => /^use\.clippers\..*\.sal$/.test(e)).length, got.says).toBeGreaterThan(0);
+    expect(got.heard.filter((e) => /^use\.clippers\..*\.sal$/.test(e)), got.says).toEqual(["use.clippers.bald.sal", "use.clippers.skin.sal"]);
     // And at no other man.
     expect(got.heard.filter((e) => /^use\.clippers\..*\.(vince|donnie)$/.test(e)), got.says).toEqual([]);
   });
@@ -1554,11 +1703,17 @@ describe("the held can and the blast on Donnie, by the hands (the lead's B8269, 
     // The clippers and the tonic are worked on his head: at the top of his head as drawn (the rows at Vince above).
     const led = world.tick;
     // The camera's lens is turned on him where it was always led (B9510: its picture is of the man in the lens).
-    n.leadAndWork("left", item === "clippers" || item === "tonic" ? onDrawnHead(world, man, [0, 0, 0], "top", 0) : short, 40, 90, AIMED.has(item) || item === "camera" ? man : undefined);
+    // B11140: Sal's hair is his grey behind his ear, a measured place (salsGreyOwn); the top of his head is his bald
+    // top (the row "worked at the top of Sal's head as drawn" keeps that place).
+    const salsGrey = item === "clippers" && man === "Sal";
+    const atGrey = (out: number) => leftWristFor(world, onDrawnHead(world, "Sal", salsGreyOwn(world, out)));
+    const to = salsGrey ? atGrey(0) : item === "clippers" || item === "tonic" ? onDrawnHead(world, man, [0, 0, 0], "top", 0) : short;
+    const worked = n.leadAndWork("left", to, salsGrey ? 120 : 40, 90, AIMED.has(item) || item === "camera" ? man : undefined, salsGrey ? atGrey(0.3) : undefined);
+    const duration = Math.max(300, 2 * worked.ticks + worked.hold);
     const heard: string[] = [...taken.heard];
     let held = 0;
     let nearDrawn = Infinity;
-    for (let i = 0; i < 300; i++) {
+    for (let i = 0; i < duration; i++) {
       const got = play(n, 1, id, "left");
       held += got.held;
       heard.push(...got.heard);
@@ -1568,7 +1723,7 @@ describe("the held can and the blast on Donnie, by the hands (the lead's B8269, 
       if (world.hands.left.holds === id) nearDrawn = Math.min(nearDrawn, Math.hypot(at[0] - mid[0], at[1] - mid[1], at[2] - mid[2]));
     }
     const marks = (world.shop as unknown as { marks?: Record<string, Record<string, unknown>> }).marks?.[man] ?? {};
-    const says = `the hand held the ${item} ${taken.held} ticks at the take and ${held} of 300 while it was led and worked at ${man}; nearest the middle of his head as drawn it stood ${(nearDrawn * 1000).toFixed(0)} mm; the shop heard: ${heard.join(", ") || "nothing"}; world.shop.marks.${man} ${JSON.stringify(marks)}; flashTick ${String((world.shop as unknown as { flashTick?: number | null }).flashTick ?? null)}`;
+    const says = `the hand held the ${item} ${taken.held} ticks at the take and ${held} of ${duration} while it was led and worked at ${man}; nearest the middle of his head as drawn it stood ${(nearDrawn * 1000).toFixed(0)} mm; the shop heard: ${heard.join(", ") || "nothing"}; world.shop.marks.${man} ${JSON.stringify(marks)}; flashTick ${String((world.shop as unknown as { flashTick?: number | null }).flashTick ?? null)}`;
     const route = `ROUTE ${item} worked at ${man}: Buy pressed on tick 31, it lay still on ${still}, the take asked on ${still + 120}, he sat at rest and the hand was led from ${led} (${waited} ticks waited for him), ${when.join(", ") || "nothing heard"}`;
     return { heard, nearDrawn, marks, world, says, route };
   };

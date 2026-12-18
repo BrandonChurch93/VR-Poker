@@ -735,7 +735,8 @@ export const CLIPPERS_CUT_KEY = "clip.cut";
  * THE CUT'S VOICE (the lead's B3537 (3)): clip.cut is a loop of the list (sound/sounds.json: "while the clippers are
  * in hair"), so it is one voice under one key, asked for at a cut that finds hair, and not again while it sounds (a
  * second part cut on the same pass, Donnie's mullet after his mustache, is the same voice). It ends
- * (stopClippersCut) when the clippers leave his hair (the use `left_hair`), are switched off, let go of or cleared,
+ * (stopClippersCut) when the clippers leave his hair, including a pass onto bare scalp before leaving his head,
+ * are switched off, let go of or cleared,
  * when the night begins anew, and on the engine's next step if the clippers do not run at all.
  */
 const startClippersCut = (recovery: RecoveryState, tick: number, source: string, sounds: ShopSoundHook[]): void => {
@@ -759,6 +760,12 @@ const resolveClippersCut = (
 ): ActionEffect => {
   const sounds: ShopSoundHook[] = [];
   const notes: string[] = ["no_injury_clippers_cut_hair_only"];
+  // Contact with a new part of the same head need not produce a left_hair edge. A bald or
+  // already clipped part ends just the cutting loop. The independent motor keeps running.
+  const bare = (event: "use.clippers.bald.sal" | "use.clippers.skin.sal" | "use.clippers.skin.vince" | "use.clippers.skin.donnie"): ActionEffect => {
+    stopClippersCut(recovery, tick, sounds);
+    return { events: [{ event, heldItem }], sounds, notes };
+  };
 
   if (man === "Donnie") {
     if (zone === "mustache" && recovery.hair.donnieMustacheWhole) {
@@ -771,7 +778,7 @@ const resolveClippersCut = (
       startClippersCut(recovery, tick, "Donnie", sounds);
       return { events: [{ event: "use.clippers.mullet.donnie", heldItem }], sounds, notes };
     }
-    return { events: [{ event: "use.clippers.skin.donnie", heldItem }], sounds, notes };
+    return bare("use.clippers.skin.donnie");
   }
 
   if (man === "Vince") {
@@ -780,7 +787,7 @@ const resolveClippersCut = (
       startClippersCut(recovery, tick, "Vince", sounds);
       return { events: [{ event: "use.clippers.hair.vince", heldItem }], sounds, notes };
     }
-    return { events: [{ event: "use.clippers.skin.vince", heldItem }], sounds, notes };
+    return bare("use.clippers.skin.vince");
   }
 
   // Sal: before tonic vs after tonic (addendum 001 §4).
@@ -790,10 +797,7 @@ const resolveClippersCut = (
       startClippersCut(recovery, tick, "Sal", sounds);
       return { events: [{ event: "use.clippers.sides.sal", heldItem }], sounds, notes };
     }
-    if (zone === "bald") {
-      return { events: [{ event: "use.clippers.bald.sal", heldItem }], sounds, notes };
-    }
-    return { events: [{ event: "use.clippers.skin.sal", heldItem }], sounds, notes };
+    return bare(zone === "bald" ? "use.clippers.bald.sal" : "use.clippers.skin.sal");
   } else {
     // Sal has tonic hair: sides/bald events are no longer raised; use newhair while hair remains, else skin.
     if ((zone === "newhair" || zone === "hair" || zone === "sides" || zone === "bald") && !recovery.hair.salNewHairCut) {
@@ -801,7 +805,7 @@ const resolveClippersCut = (
       startClippersCut(recovery, tick, "Sal", sounds);
       return { events: [{ event: "use.clippers.newhair.sal", heldItem }], sounds, notes };
     }
-    return { events: [{ event: "use.clippers.skin.sal", heldItem }], sounds, notes };
+    return bare("use.clippers.skin.sal");
   }
 };
 
