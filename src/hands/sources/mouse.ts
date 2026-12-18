@@ -787,6 +787,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const d = ray();
     const cards = port.playerCards(world);
     let best: { shape: ThingShape; t: number; off: number } | null = null;
+    let loose: { shape: ThingShape; t: number; off: number } | null = null;
     // A BOOMBOX IS POINTED AT ON ANY FACE OF ITS OWN BOX THE EYES SEE (the lead's B9696). It is 45 cm wide and 30
     // tall and its `radius` is half its depth, 8.2 cm: from the seat the third one's top lies 10 cm off the ball
     // about its middle, so the pointer on it named nothing (MEASURED, tests/hands.mouse-boombox-top.test.ts).
@@ -794,10 +795,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const boxes: { shape: ThingShape; t: number; off: number; enter: number }[] = [];
     // (the standing drinks the pointer is on by the rule below, for THE DRINK THE RAY REACHES FIRST)
     const drinks: { shape: ThingShape; t: number; off: number }[] = [];
-    const boxEnter = (shape: ThingShape): number | null => {
+    const boxEnter = (shape: ThingShape, half: Vec3): number | null => {
       const o = rot(qConj(shape.q), sub(headAt, shape.p));
       const v = rot(qConj(shape.q), d);
-      return boxEntry(o, v, shape.boxHalf!);
+      return boxEntry(o, v, half);
     };
     for (const shape of everything(world)) {
       // The row lying on the felt is taken by a press on any of its cards (each card's own rectangle and
@@ -829,8 +830,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const t = dot(to, d);
       if (t <= 0) continue;
       const off = len(sub(to, scale(d, t)));
+      // Two refused discards may land almost exactly on one another. The
+      // hidden card's centre can be closer to the ray. Test the visible
+      // surface in card coordinates, including the ends outside the usual
+      // pickup circle. No extra rim: even a narrow exposed strip is playable.
+      if (card && !card.inFan && card.onFelt && card.heldBy === null && shape.halfLength !== undefined) {
+        const at = boxEnter(shape, [shape.radius, shape.halfHeight, shape.halfLength]);
+        if (at !== null && (!loose || at < loose.t - 1e-9 || (Math.abs(at - loose.t) <= 1e-9 && shape.id < loose.shape.id))) {
+          loose = { shape, t: at, off };
+        }
+      }
       if (shape.kind === "boombox" && shape.boxHalf) {
-        const enter = boxEnter(shape);
+        const enter = boxEnter(shape, shape.boxHalf);
         if (enter === null) continue;
         boxes.push({ shape, t, off, enter });
         continue;
@@ -839,6 +850,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (shape.where === "table" && shape.kind === "glass" && standsTall(shape) && rot(shape.q, [0, 1, 0])[1] > 0.9) drinks.push({ shape, t, off });
       // the one the pointer is most squarely on (the cards of a fan overlap); then the nearer one
       if (!best || off < best.off - 1e-9 || (Math.abs(off - best.off) <= 1e-9 && (t < best.t - 1e-9 || (Math.abs(t - best.t) <= 1e-9 && shape.id < best.shape.id)))) best = { shape, t, off };
+    }
+    // Leave dealt rows, fans and prop priorities alone. A die's generous
+    // 25 mm pickup circle can cover a visible card even when the ray misses
+    // the 16 mm cube entirely. Keep a hit on the die itself, not its padding.
+    if (loose) {
+      const pick = best?.shape;
+      if (!pick || cards.some(k => k.id === pick.id && !k.inFan && k.onFelt && k.heldBy === null)) best = loose;
+      else if (pick.kind === "die" && pick.where === "table") {
+        const at = boxEnter(pick, [pick.radius, pick.halfHeight, pick.radius]);
+        if (at === null || at > loose.t) best = loose;
+      }
     }
     // The boombox whose face the ray meets first. A thing the pointer is on in its own ring, any part of which is
     // nearer the eyes than that face, keeps the press (a lighter on the floor before it); one wholly behind the
@@ -2409,11 +2431,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // shortest of 0.25, 0.15 and 0.10 s at which both stacks read 0.00 mm). MEASURED, seed 5, both stacks 0.00 mm
     // along the felt and in height at each: 0.25 s, from the button to the hold 31 ticks; 0.15 s, 25; 0.10 s, 22
     // (0.05 s, 19, read as well); it was 16 with the hand coming in level.
-    if (!over && shape.flat && shape.where === "table" && shape.p[1] - shape.halfHeight > feltY + ON_ANOTHER_M) {
+    // Two loose cards together are thinner than ON_ANOTHER_M. Come down
+    // vertically on either visible face, including the exposed edge of
+    // the lower card. A level approach pushes the other card sideways
+    // before the pinch closes. Do not change pushes or the dealt fan.
+    let cardsTop = 0;
+    if (!over && !back && !member && shape.kind === "card" && shape.where === "table" && shape.flatHalf) {
+      for (const o of everything(world)) {
+        if (o.kind !== "card" || o.id === shape.id || o.where !== "table" || !o.flatHalf) continue;
+        if (flatsMeet(shape.flatHalf, shape.p, shape.q, o.flatHalf, o.p, o.q))
+          cardsTop = Math.max(cardsTop, o.p[1] + o.halfHeight);
+      }
+    }
+    if (!over && shape.flat && shape.where === "table" && (cardsTop > 0 || shape.p[1] - shape.halfHeight > feltY + ON_ANOTHER_M)) {
       const at = add(pose.p, rot(pose.q, PUSH.grip));
       down = pose;
       downS = ON_ANOTHER_DOWN_S;
-      over = { ...pose, p: add(pose.p, [0, Math.max(ON_ANOTHER_RISE_M, shape.p[1] + shape.halfHeight + PUSH.belowM + PUSH.overM - at[1]), 0]) };
+      const top = Math.max(cardsTop, shape.p[1] + shape.halfHeight);
+      over = { ...pose, p: add(pose.p, [0, Math.max(ON_ANOTHER_RISE_M, top + PUSH.belowM + PUSH.overM - at[1]), 0]) };
     }
     // A CARD THAT IS READ, COME TO FROM ACROSS THE FELT, IS COME DOWN ON TOO (the capture's finding, Dec 16, 2026,
     // 3:29 AM MT, and the lead's B8476). MEASURED before this, the whole table, seed 1987, the mouse's own events: the
