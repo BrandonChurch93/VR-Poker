@@ -15,10 +15,10 @@
     "src/world/lights.ts": "3625d68dd122ab2bc993ec960713fadd83be09056a82a310f516979e25b49ae2",
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "a1e354a57a94af94458a1384972d810d4480c8f43fe9f210bfe60a5f208ea8b6",
-    "src/hands/built.ts": "b1fd060ad9c4d52f65ea4387aadbfe5adf8c747d31d9f4212e5ee56e2db97bce",
-    "src/hands/sleeve.ts": "fe493903a43f9caae89dd7abc1346c33adc8537ebb63c098f114c10007e9b4bb",
-    "src/scenes/sal/built/man.ts": "2a7fc66ef476f69b5b8f0e63c4f040068224bc6fc8e0088b3ea32ad69d7ab7b8",
-    "src/scenes/sal/puppet/system.ts": "4a126792adcfc2ee90c05b5c42c1e59a88a456a139af03a6ba55527a42512780",
+    "src/hands/built.ts": "9c9b417094c673f1b6171a983e3cb6d6d03b3a500dff40860755dbdcccf53f89",
+    "src/hands/sleeve.ts": "27b2c5b7df88d45a20d8bd71d02eaa90ee8c2cea12fa4203c6baa2d5610975e3",
+    "src/scenes/sal/built/man.ts": "eb8c999ff08c9d9330b1b54e82ebc7be753a9922e1b0b774caaf44bce7da4bee",
+    "src/scenes/sal/puppet/system.ts": "f7f3b0732276fae63c3a401120b6014d37f955ff20d37cd2ba65b52930f758fd",
     "src/capture/focus.ts": "8200c0bed1534ca11d8d44df15cf7fc86947b559a1c23b76dfd688614712d5eb"
   },
   "salBodymask": {
@@ -73,7 +73,7 @@
     "camera": "eyes",
     "film": {
       "left_hand": {
-        "pixels": 8390,
+        "pixels": 8394,
         "median": [
           218,
           159,
@@ -86,7 +86,7 @@
           169,
           211
         ],
-        "lumaSpread": 117
+        "lumaSpread": 118
       },
       "right_hand": {
         "pixels": 7576,
