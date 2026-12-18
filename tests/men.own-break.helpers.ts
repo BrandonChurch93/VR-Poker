@@ -78,7 +78,13 @@ export const validBreak = (paid: readonly StackRow[], frames: readonly ExchangeF
   const payAt = call ? 12 : ante ? 15 : meet + 7, last = three ? k - 1 : 0;
   const total = lying + 5;
   if (paid.length !== count || frames.length !== (backAt - open + 1) * k + 1 + last ||
-      stamp > since || since - stamp >= k || count - lying === 3 && since !== stamp) return false;
+      stamp > since || since - stamp >= k || since !== Math.ceil(stamp / k) * k) return false;
+  // (B11372, his raise of four, three out of his roll: his action begins on the first whole step of his body that is
+  // not before the break, the break's own tick when that is a whole step. It was `since !== stamp`: true of the one
+  // night it was read on (night.first seed 2, the break and his raise both on 32284). MEASURED Dec 18 on the lead's
+  // pin 6850fc676, the same night: the break on 31174, his raise since 31176, every piece tick for tick as before
+  // from his raise's first tick on. A man's state changes only on a whole step: sal/puppet/system.ts, `T % k`.
+  // B11423: the same of every shape, not of that one only. It was any of the k ticks from the break on.)
   const first = frames[0]!.pieces;
   if (first.length !== total + 1 || new Set(first.map(p => p.id)).size !== total + 1) return false;
   const roll = first.find(p => p.kind === "roll");

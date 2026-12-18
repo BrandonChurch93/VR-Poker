@@ -736,7 +736,7 @@ const stillLies = (world: Readonly<World>, g: Readonly<Thing>, tick: number, fro
  * the card lay on the felt at `from`: a thing its outline reached there it lay under or against, and it comes
  * out from under it as it lay, not up through it.
  */
-const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0, firstM: number = STEPS.goFirstStepM, firstMostM: number = Infinity, turnBy: number | null = null, ticksLeft: number = Infinity, overMoney = true, world: Readonly<World> | null = null, tick = 0, slide: SlideRise | null = null): number => {
+const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0, firstM: number = STEPS.goFirstStepM, firstMostM: number = Infinity, turnBy: number | null = null, ticksLeft: number = Infinity, overMoney = true, world: Readonly<World> | null = null, tick = 0, slide: SlideRise | null = null, underMostM: number = Infinity): number => {
   const half = halfOf(t);
   const across = acrossOf(t, from, to);
   const own = reachOf(t);
@@ -756,6 +756,7 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
   // top (`underOnWay`), it rises on its first step too (`riseBy` with no `firstMostM`: that step is
   // OVER.stepM long at the most). A piece with no such thing on its way leaves the hand level, as before.
   let firstMost = firstMostM;
+  let under = false;
   for (const on of list) {
     if (!on || on === t || on.heldBy !== null) continue;
     let g: Readonly<Thing> = on;
@@ -805,7 +806,11 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
     // the trial join, night.first of seed 2: a pot piece bound for Donnie was drawn 184.0 mm over its straight
     // way beside his whiskey bottle (280 mm high) and was still under its top.
     if (cannotClear(from, to, whole, g, reach, g.p[1] + halfOf(g) + half, lay ? -1 : firstM, firstMost, slide)) continue;
-    if (!lay && !slide && money && turnBy !== null && whole > 0 && firstMost !== Infinity && underOnWay(from, to, whole, fin(t.data.fromYaw, 0), turnBy, g, own, size, g.p[1] + halfOf(g) + half, firstM, firstMost)) firstMost = Infinity;
+    if (!lay && !slide && money && turnBy !== null && whole > 0 && !under && firstMost !== Infinity && underOnWay(from, to, whole, fin(t.data.fromYaw, 0), turnBy, g, own, size, g.p[1] + halfOf(g) + half, firstM, firstMost)) {
+      // (`underMostM`: where the hand's last step says how far that first step may rise, `heldBackOf`.)
+      firstMost = underMostM;
+      under = true;
+    }
     // Nor at the lower pieces of a pile whose top it cannot get over (`topOfPile`).
     if (isMoneyPiece(g)) {
       const top = topOfPile(list, g);
@@ -1041,6 +1046,48 @@ export const changeLandsAt = (world: Readonly<World>, t: Thing): number | null =
   }
   return null;
 };
+/**
+ * A PIECE OF MONEY THAT MUST RISE ON ITS FIRST STEP ALONE GOES THAT STEP SHORTER ACROSS (the lead's B10225 and
+ * B10241, Dec 17, 2026; the men's bar, tests/men.reach, line 115: "at the let go the stack's first step alone is
+ * no longer than its last step in the hand"). A piece a hand lets go beside a thing it is still under rises on
+ * its first step (B8157, `underOnWay`), by what is left of OVER.stepM over that step across. MEASURED on
+ * d28a2bba8b, rough, three whole nights: 9 of Vince's 205 stacks, each his last or only one, taken from his
+ * first pile and let go at 780.5 mm (one at 774.5), 21 to 31 mm short of where its outline comes over his
+ * second pile, with that pile 11 to 13 stacks high: 45.9 mm across and 35.4 mm up, 58.0 mm, after a last step
+ * in his hand of 53.8 to 56.5 mm; and what it needed was 38.5 mm (one: 44.5 mm, drawn 5.1 mm inside the pile's
+ * top stack on that tick). A rise no longer than the hand's step leaves it in the pile; so the step is
+ * shortened across instead: the longest first step across under which it rises all that the step's own most
+ * (OVER.stepM) would let it and is no longer than its last step in the hand. What it gives up across it makes
+ * up `HELD_BACK.catchUpM` a tick, and only where it has made it all up two ticks before it lands: a piece whose
+ * way alone is too short for that (a top up's stacks, 4 or 5 ticks alone: MEASURED, a rise of 19.2 mm on the
+ * second tick and one of 9.4 mm where it landed; on 5 ticks a second step 4.6 mm longer than the first) and a
+ * piece whose first step is no longer than the hand's last as it is are drawn as before: null.
+ */
+const HELD_BACK = { scanM: 0.0005, catchUpM: 0.003 } as const;
+const heldBackOf = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>, steps: HandSteps, leaves: number, lands: number, tickHz: number, start: Vec3, first: Vec3, across: number, turnBy: number, world: Readonly<World> | null, tick: number): { firstM: number; riseM: number; lagM: number } | null => {
+  if (!(across > 0)) return null;
+  const before = placeOnMove(move, steps, leaves - 1, tickHz).p;
+  const lastIn = hyp3(start[0] - before[0], start[1] - before[1], start[2] - before[2]);
+  if (!(lastIn > 0)) return null;
+  const ux = (first[0] - start[0]) / across;
+  const uz = (first[2] - start[2]) / across;
+  const stepAt = (a: number, underMostM: number): number => {
+    const p: Vec3 = [start[0] + ux * a, start[1] + (first[1] - start[1]) * (a / across), start[2] + uz * a];
+    const y = overWhatStands(list, t, start, move.to, p, false, 0, a, FIRST_RISE_FROM_HAND_M, turnBy, lands - leaves - 1, true, world, tick, null, underMostM);
+    return hyp3(ux * a, y - start[1], uz * a);
+  };
+  // As it is drawn without this: no longer than the hand's last step, nothing to do.
+  if (stepAt(across, Infinity) <= lastIn + 1e-9) return null;
+  // What it gives up it must have made up two ticks before it lands, so its last two steps down are the ones drawn
+  // before (a top up's stack goes 4 or 5 ticks alone: it is drawn as before).
+  const roomM = (lands - leaves - 3) * HELD_BACK.catchUpM;
+  for (let a = across - HELD_BACK.scanM; a >= STEPS.goLeastFirstStepM && across - a <= roomM; a -= HELD_BACK.scanM) {
+    const riseM = Math.sqrt(Math.max(0, lastIn * lastIn - a * a));
+    // (the hand's step lets it rise all that the step's own most would: the two heights are one)
+    if (riseM > 0 && Math.abs(stepAt(a, riseM) - stepAt(a, Infinity)) <= 1e-9 && stepAt(a, riseM) <= lastIn + 1e-9) return { firstM: a, riseM, lagM: across - a };
+  }
+  return null;
+};
 /** More than 0 while `changeLandsAt` reads the drawing ahead for the tick a stack lies. */
 let planning = 0;
 const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<string, DrawnOnMove | null>, bare = false): DrawnOnMove | null => {
@@ -1124,7 +1171,16 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
     const turnBy = !late ? turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0)) : null;
     // A stack that slides late rises by its own steps (`slideRiseOf`): none of them is over STEPS.goFirstStepM.
     const slide = late && !isCard && leaves >= steps.touch ? slideRiseOf(t, move, steps, leaves, lands, tickHz, firstMost) : null;
-    at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, across, firstMost, turnBy, lands - tick, !late, world, tick, slide);
+    // A PIECE OF MONEY THAT MUST RISE ON ITS FIRST STEP ALONE GOES THAT STEP SHORTER ACROSS (`heldBackOf`).
+    const back = !isCard && !late && move.cutAt === null && leaves >= steps.touch && turnBy !== null ? heldBackOf(list, t, move, steps, leaves, lands, tickHz, start, first, across, turnBy, world, tick) : null;
+    if (back) {
+      const lag = Math.max(0, back.lagM - (tick - leaves - 1) * HELD_BACK.catchUpM);
+      if (lag > 0 && across > 0) {
+        at.p[0] -= ((first[0] - start[0]) / across) * lag;
+        at.p[2] -= ((first[2] - start[2]) / across) * lag;
+      }
+    }
+    at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, back ? back.firstM : across, firstMost, turnBy, lands - tick, !late, world, tick, slide, back ? back.riseM : Infinity);
     // A piece of money gives way to the side of what it cannot go over (`sideOfTall`); not one that slides late (its step is its longest as it is).
     if (!isCard && !late && whole2(start, move.to) > 0) {
       const by = sideOfTall(list, t, start, move.to, at.p, yawOnWay, kindOf(t.kind).size);

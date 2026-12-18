@@ -1,6 +1,48 @@
 import { expect, it } from "vitest";
+import { config } from "../src/core/config";
 import { theOneExchange } from "./men.own-break.anchor";
 import { measureNight, seatMen, sumOf, type NightMeasure } from "./men.reach.helpers";
+
+// B11423. WHEN HIS ACTION BEGINS, of every exchange read below by what it is: on the first whole step of his body that
+// is not before the break (B11372's reading of the mixed raise, the helper's of every shape). The whole exchange is
+// written again with his action `late` ticks after the tick it began on and the break `gap` ticks before that: every
+// tick of it moves with his action, so nothing else of it is changed. The break may be any tick of the step before
+// (held); his action on any other tick, before the break, or a whole step on, is a miss.
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const beginsOnHisStep = (sample: Pick<NightMeasure, "rows" | "exchanges">, misses: () => number): number => {
+  const since = sample.rows[0]!.since, stamp = sample.rows[0]!.first;
+  expect(sample.rows.map(r => [r.since, r.first]), "one start and one break on every row of the push").toEqual(sample.rows.map(() => [since, stamp]));
+  expect(sample.exchanges!.map(f => [f.since, f.first]), "the same start and break on every frame").toEqual(sample.exchanges!.map(() => [since, stamp]));
+  expect([since % K, since - stamp >= 0 && since - stamp < K, Math.ceil(stamp / K) * K], "his action as it is: on a whole step, the first not before the break").toEqual([0, true, since]);
+  const begun = (late: number, gap: number) => () => {
+    for (const r of sample.rows) { r.since += late; r.touch += late; r.letGo += late; r.first = since + late - gap; }
+    for (const f of sample.exchanges!) {
+      f.since += late; f.tick += late; f.first = since + late - gap;
+      for (const p of f.pieces) {
+        p.since = since + late; p.stamp = since + late - gap;
+        if (p.touch !== undefined) p.touch += late;
+        if (p.release !== undefined) p.release += late;
+      }
+    }
+  };
+  const tried = (what: string, change: () => void, held: boolean) => {
+    const saved = structuredClone({ rows: sample.rows, exchanges: sample.exchanges });
+    change();
+    if (held) expect(misses(), what).toBe(0); else expect(misses(), what).toBeGreaterThan(0);
+    Object.assign(sample, saved);
+  };
+  for (let gap = 0; gap < K; gap++) tried(`the break ${gap} ticks before the whole step his action begins on`, begun(0, gap), true);
+  tried("begun a tick before his body's whole step", begun(-1, 1), false);
+  tried("begun two ticks before his body's whole step, on the break's own tick", begun(-2, 0), false);
+  tried("begun a tick after his body's whole step", begun(1, 1), false);
+  tried("begun a tick after his body's whole step, the break three ticks before", begun(1, 3), false);
+  tried("begun before the break", begun(0, -1), false);
+  tried("begun a whole step after the first one he could", begun(0, K), false);
+  tried("begun a whole step and a tick after the break", begun(0, K + 1), false);
+  tried("begun on the whole step after the break's own whole step", begun(K, K), false);
+  expect(misses(), "as it was read").toBe(0);
+  return since - stamp;
+};
 
 for (const tier of ["rough", "film"] as const) it("mixed raise: only the witnessed exchange admits an extra touch, " + tier, async () => {
   const seated = await seatMen(tier);
@@ -17,14 +59,18 @@ for (const tier of ["rough", "film"] as const) it("mixed raise: only the witness
     expect(measured.holdMost).toBeLessThanOrEqual(0.030);
     // B9529: the sample is Vince's exchange. The night's other one is Donnie's call out of his own roll (B9404),
     // witnessed whole: no row of his is left not at its touch's step.
+    // (B11372: both are found by what the exchange is, not by a tick written here: men.own-break.anchor.ts. On
+    // 97e3f331d9 they began on 32284 and 41524; MEASURED Dec 18 on the lead's pin 6850fc676, on 31176 and 41500.)
+    const [since, open] = theOneExchange(night, "Vince", "raise", 4, 1);
+    const [other] = theOneExchange(night, "Donnie", "call", 1, 0);
     const frames = night.exchanges!.filter(f => f.man === "Vince");
     expect(frames.length).toBe(21);
-    expect(frames.every(f => f.since === 32284)).toBe(true);
+    expect(frames.every(f => f.since === since)).toBe(true);
     const others = night.exchanges!.filter(f => f.man !== "Vince");
-    expect([others.length, others.every(f => f.man === "Donnie" && f.since === 41524)]).toEqual([25, true]);
+    expect([others.length, others.every(f => f.man === "Donnie" && f.since === other)]).toEqual([25, true]);
     expect(sumOf("Donnie", [night]).sum).toMatchObject({ rawNotAtTouchStep: 1, notAtTouchStep: 0, touchNotSeen: 0, alone: 0, over60: 0, movedBefore: 0 });
-    const exchange = frames.find(f => f.tick === 32308)!;
-    const paid = night.rows.filter(p => p.since === 32284 && p.man === "Vince");
+    const exchange = frames.find(f => f.tick === open)!;
+    const paid = night.rows.filter(p => p.since === since && p.man === "Vince");
     expect(paid.length).toBe(4);
     const miss = (what: string, change: () => void) => {
       const saved = structuredClone({ rows: night.rows, exchanges: night.exchanges });
@@ -35,7 +81,7 @@ for (const tier of ["rough", "film"] as const) it("mixed raise: only the witness
     };
     const frame = () => night.exchanges!.find(f => f.tick === exchange.tick)!;
     const piece = (kind: string, n: number) => frame().pieces.find(p => p.move === kind && p.nth === n)!;
-    const row = (n: number) => night.rows.find(p => p.man === "Vince" && p.since === 32284 && p.nth === n)!;
+    const row = (n: number) => night.rows.find(p => p.man === "Vince" && p.since === since && p.nth === n)!;
     miss("early transfer", () => { piece("raise", 1).touch!--; });
     miss("late transfer", () => { piece("raise", 2).touch!++; });
     miss("wrong layer", () => { piece("raise", 2).pos[1]! += 0.006; });
@@ -60,8 +106,40 @@ for (const tier of ["rough", "film"] as const) it("mixed raise: only the witness
     miss("lying stack late", () => { row(0).touch += 4; });
     miss("wrong clip step", () => { row(1).drawnAtTouch = "vince.action.raise.3@7"; });
     miss("other push still checked", () => {
-      night.rows.find(p => p.man === "Vince" && p.since !== 32284 && p.touch !== p.first)!.drawnAtTouch = "vince.action.raise.3@6";
+      night.rows.find(p => p.man === "Vince" && p.since !== since && p.touch !== p.first)!.drawnAtTouch = "vince.action.raise.3@6";
     });
+    // B11372. WHEN HIS RAISE BEGINS: on the first whole step of his body that is not before the break. The whole
+    // exchange is written again with his raise `late` ticks after the tick it began on and the break `gap` ticks
+    // before that: every tick of it moves with his raise, so nothing else of it is changed.
+    const k = config.clock.tickHz / config.clock.puppetStepHz, stamp = paid[0]!.first;
+    expect([since % k, since - stamp >= 0 && since - stamp < k, Math.ceil(stamp / k) * k], "his raise as it is: on a whole step, the first not before the break").toEqual([0, true, since]);
+    const begun = (late: number, gap: number) => () => {
+      for (const r of night.rows.filter(p => p.man === "Vince" && p.since === since)) { r.since += late; r.touch += late; r.letGo += late; r.first = since + late - gap; }
+      for (const f of night.exchanges!.filter(f => f.man === "Vince")) {
+        f.since += late; f.tick += late; f.first = since + late - gap;
+        for (const p of f.pieces) {
+          p.since = since + late; p.stamp = since + late - gap;
+          if (p.touch !== undefined) p.touch += late;
+          if (p.release !== undefined) p.release += late;
+        }
+      }
+    };
+    const held = (what: string, change: () => void) => {
+      const saved = structuredClone({ rows: night.rows, exchanges: night.exchanges });
+      change();
+      expect(count(night).notAtTouchStep, what).toBe(0);
+      night.rows = saved.rows;
+      night.exchanges = saved.exchanges;
+    };
+    for (let gap = 0; gap < k; gap++) held(`the break ${gap} ticks before the whole step his raise begins on`, begun(0, gap));
+    miss("begun a tick before his body's whole step", begun(-1, 1));
+    miss("begun two ticks before his body's whole step, on the break's own tick", begun(-2, 0));
+    miss("begun a tick after his body's whole step", begun(1, 1));
+    miss("begun a tick after his body's whole step, the break three ticks before", begun(1, 3));
+    miss("begun before the break", begun(0, -1));
+    miss("begun a whole step after the first one he could", begun(0, k));
+    miss("begun a whole step and a tick after the break", begun(0, k + 1));
+    miss("begun on the whole step after the break's own whole step", begun(k, k));
     miss("missing observation", () => { night.exchanges = []; });
     expect(count(night).notAtTouchStep).toBe(0);
   } finally { seated.leave(); }
@@ -69,12 +147,15 @@ for (const tier of ["rough", "film"] as const) it("mixed raise: only the witness
 
 // (Seed 1's two are found by what the exchange is, not by a tick written here: men.own-break.anchor.ts. On the Q39
 // clock they began on 28076 and 24196; MEASURED Dec 17 on a later join, on 28016 and 24200, the exchange whole.)
-for (const [man, seed, at, count] of [["Vince", 4, [21656, 21680], 4], ["Donnie", 1, { kind: "bet", lying: 1 }, 2], ["Donnie", 2, [41524, 41536], 1], ["Donnie", 1987, [32316, 32328], 1], ["Vince", 1, { kind: "ante", lying: 0 }, 1], ["Vince", 5, [48176, 48208], 1]] as const)
+// (B11423: Vince's call of seed 5 the same. It was [48176, 48208]; MEASURED Dec 18 on the lead's pin 6850fc676 it
+// began on 48172, the break on 48172, the roll open 32 ticks on as before: that distance is still asserted below.)
+for (const [man, seed, at, count] of [["Vince", 4, [21656, 21680], 4], ["Donnie", 1, { kind: "bet", lying: 1 }, 2], ["Donnie", 2, { kind: "call", lying: 0 }, 1], ["Donnie", 1987, [32316, 32328], 1], ["Vince", 1, { kind: "ante", lying: 0 }, 1], ["Vince", 5, { kind: "call", lying: 0 }, 1]] as const)
 it(man + " pays with one of five only when the whole exchange is witnessed" + (count === 1 ? (man === "Vince" ? (seed === 5 ? ": his call, none of his lying" : ": an ante, none of his lying") : seed === 2 ? ": a call, none of his lying" : ": a bet of one, none of his lying") : ""), async () => {
   const seated = await seatMen("rough");
   try {
     const night = await measureNight(seated, "night.first", seed);
     const [since, open] = "kind" in at ? theOneExchange(night, man, at.kind, count, at.lying) : at;
+    if (seed === 5) expect(open - since, "his roll open on step 8 of his call, as the two ticks written here were").toBe(8 * K);
     const sample = {
       ...night,
       rows: night.rows.filter(r => r.man === man && r.since === since),
@@ -116,6 +197,7 @@ it(man + " pays with one of five only when the whole exchange is witnessed" + (c
       miss("a pad further than 30 mm from a held stack", () => { sample.exchanges[8]!.pieces.find(p => p.move === "change_out")!.pad = 0.031; });
       miss("drawn as another " + pay, () => { sample.rows[0]!.drawnAtTouch = vince ? (pay === "call" ? "vince.action.call.1@6" : "vince.action.push-a-bet.1@6") : (pay === "call" ? "donnie.action.call.2" : "donnie.action.push-a-bet.2") + "@3"; });
     }
+    console.log(man, "seed", seed, "BEGINS: his action since", since, "the break", since - beginsOnHisStep(sample, () => observed().notAtTouchStep), "the roll open", open);
     miss("no handoff", () => { sample.exchanges = []; });
     expect(observed().notAtTouchStep).toBe(0);
   } finally { seated.leave(); }
@@ -168,6 +250,7 @@ it("Donnie pays with two of five only when the whole exchange is witnessed: a be
     miss("a pad further than 30 mm from a held stack", () => { sample.exchanges[8]!.pieces.find(p => p.move === "change_out")!.pad = 0.031; });
     miss("a pad further than 30 mm from a paid stack on its way", () => { sample.rows.find(r => r.nth === 0)!.holdMost = 0.031; });
     miss("drawn as another bet", () => { sample.rows[0]!.drawnAtTouch = "donnie.action.push-a-bet.2@3"; });
+    console.log(man, "seed 4 BEGINS: his bet since", since, "the break", since - beginsOnHisStep(sample, () => observed().notAtTouchStep), "the roll open", open);
     miss("no handoff", () => { sample.exchanges = []; });
     expect(observed().notAtTouchStep).toBe(0);
   } finally { seated.leave(); }
@@ -176,11 +259,18 @@ it("Donnie pays with two of five only when the whole exchange is witnessed: a be
 // Donnie's raise of three stacks, one of his lying (night.first seed 9: the break on tick 24762, his raise since
 // 24764): his lying stack his hand's from step 5, the two lowest of the roll's five from step 2, all three to step
 // 12; the three of change to the last tick of step 7.
+// (B11423: found by what the exchange is, not by a tick written here: men.own-break.anchor.ts. It was since 24764,
+// open 24772, the break 24762; MEASURED Dec 18 on the lead's pin 6850fc676: since 24744, open 24752, the break 24742.
+// The roll open 8 ticks on, the touches and the let go are asserted from his raise's own tick as they were; the
+// break is the frames' own, and his raise the first whole step of his body not before it.)
 it("Donnie pays with two of five over his lying stack only when the whole exchange is witnessed: a raise of three", async () => {
   const seated = await seatMen("rough");
   try {
-    const man = "Donnie", since = 24764, open = 24772;
+    const man = "Donnie";
     const night = await measureNight(seated, "night.first", 9);
+    const [since, open] = theOneExchange(night, man, "raise", 3, 1);
+    expect(open - since, "his roll open on step 2 of his raise, as the two ticks written here were").toBe(2 * K);
+    const stamp = night.exchanges!.find(f => f.man === man && f.since === since)!.first;
     const sample = {
       ...night,
       rows: night.rows.filter(r => r.man === man && r.since === since),
@@ -189,7 +279,7 @@ it("Donnie pays with two of five over his lying stack only when the whole exchan
     const observed = () => sumOf(man, [sample]).sum;
     console.log(man, "raise of three", observed(), sample.rows.map(r => [r.id, r.nth, r.touch, r.letGo, r.padTouch, r.padMost, r.holdMost, r.stepMost]));
     expect(sample.exchanges.length).toBe(28);
-    expect(sample.rows.map(r => [r.nth, r.of, r.first, r.touch, r.letGo])).toEqual([[0, 3, 24762, since + 20, since + 48], [1, 3, 24762, open, since + 48], [2, 3, 24762, open, since + 48]]);
+    expect(sample.rows.map(r => [r.nth, r.of, r.first, r.touch, r.letGo])).toEqual([[0, 3, stamp, since + 20, since + 48], [1, 3, stamp, open, since + 48], [2, 3, stamp, open, since + 48]]);
     expect(observed()).toMatchObject({ seen: 3, notAtTouchStep: 0, touchNotSeen: 0, alone: 0, over60: 0, movedBefore: 0 });
     // (read before the misses below: they change the night's own rows and frames)
     expect(sumOf(man, [night]).sum.notAtTouchStep, "the whole night").toBe(0);
@@ -224,6 +314,7 @@ it("Donnie pays with two of five over his lying stack only when the whole exchan
     miss("the change let go on its step's first tick", () => { for (const f of sample.exchanges) for (const p of f.pieces) if (p.move === "change_out") p.release = p.release! - 3; });
     miss("the change's last three ticks not seen", () => { sample.exchanges = sample.exchanges.slice(0, 25); });
     miss("drawn as another raise", () => { sample.rows[0]!.drawnAtTouch = "donnie.action.raise.2@5"; });
+    console.log(man, "seed 9 BEGINS: his raise since", since, "the break", since - beginsOnHisStep(sample, () => observed().notAtTouchStep), "the roll open", open);
     miss("no handoff", () => { sample.exchanges = []; });
     expect(observed().notAtTouchStep).toBe(0);
   } finally { seated.leave(); }
