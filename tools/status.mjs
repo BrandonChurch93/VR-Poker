@@ -12,6 +12,7 @@ import { basename, extname, join, relative } from "node:path";
 import { checkDestination, readPlan, safeInput } from "./sheet.mjs";
 import { args } from "./lib/page.mjs";
 import { root, at, config, workDir, ensureDir, mountainTime } from "./lib/paths.mjs";
+import { creditLine, remainingPhases } from "./lib/status-lines.mjs";
 
 const a = args();
 const cfg = config();
@@ -80,17 +81,9 @@ const progress = readFileSync(at("kit", "PROGRESS.md"), "utf8");
 const section = (name) => (new RegExp(`^## ${name}\\n([\\s\\S]*?)(?=^## )`, "m").exec(progress + "\n## ") || ["", ""])[1];
 const statusLine = (label) => (new RegExp(`^- ${label}: (.*)$`, "m").exec(section("Status")) || ["", "not recorded"])[1];
 const phaseLine = statusLine("Phase");
-const rows = section("Phases").split("\n").filter((l) => /^\| \d/.test(l)).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
-const remaining = rows.filter((r) => r[3] !== "done");
+const remaining = remainingPhases(section("Phases"));
 const clockLines = section("Clock").split("\n").filter((l) => /^- (Quality clock|Project score|Held back|Quality check)/.test(l)).map((l) => l.slice(2));
-let spent = 0;
 const ledger = at("audio", "LEDGER.csv");
-if (existsSync(ledger)) {
-  const body = readFileSync(ledger, "utf8").trim().split("\n");
-  const head = body[0].split(",");
-  const col = head.findIndex((h) => /running total/i.test(h));
-  if (col >= 0 && body.length > 1) spent = Number(body[body.length - 1].split(",")[col]) || 0;
-}
 const live = statusLine("Live address");
 const text = [
   "Decision needed: None",
@@ -105,7 +98,7 @@ const text = [
   "Open items: ",
   ...clockLines,
   `Live address: ${live}`,
-  `ElevenLabs credits spent: ${spent.toLocaleString("en-US")} of ${cfg.elevenlabs.authorizedCredits.toLocaleString("en-US")} explicitly authorized; ${Math.max(0, spent - cfg.elevenlabs.authorizedCredits)} over.`,
+  creditLine(existsSync(ledger) ? readFileSync(ledger, "utf8") : null, cfg.elevenlabs.authorizedCredits),
 ].join("\n");
 writeFileSync(checkDestination(join(workDir("status"), "status.txt")), text + "\n");
 console.log(made.length ? `Pictures for the status, in deliver/ (${made.length}):` : "No pictures gathered.");
