@@ -631,7 +631,10 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   for (const uid of gone) {
     for (const t of things.list) {
       // `gone` names an order (every thing of it goes) or a row of `made` (every thing it made goes).
-      if (!t || (t.data?.bought !== uid && t.data?.made !== uid) || t.where === "away") continue;
+      if (!t || (t.data?.bought !== uid && t.data?.made !== uid)) continue;
+      // The slide for a floor delivery starts under the table, still marked away. When the order
+      // is refunded before handoff, cancel this path too or the item will emerge later (B11374).
+      if (t.where === "away" && !(t.data.path === true && t.data.bought === uid)) continue;
       // An evicted order can leave a visible spill and shards; stepBroken owns their cleanup.
       if (t.data.broken === true) continue;
       // A thing in a hand is never taken out of it: the shop's rule sends away only what is out of view.
