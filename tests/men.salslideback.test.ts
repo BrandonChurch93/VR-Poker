@@ -8,8 +8,9 @@
 // from the table's own touch to its let go; no tick of the game or of the table's move has moved; the same
 // tick drawn twice gives the same hand; an autoplay night has no such plan on any tick.
 // THE PUSH (the lead's B8625, Dec 16, 2026: "the pile must start moving during a real touch, on or before
-// release"). MEASURED before, same seed and push: the hold on the pile from +47, the pile standing to +55 and
-// going alone from +56 by 55.4 mm. Now the hold goes `SLIDE_BACK.pushM` along the stacks' road from the touch
+// release"). MEASURED before, same seed and push, counted from the move of an older night whose move landed 3
+// ticks before his body's step (so 3 more than from his action): the hold on the pile from +47, the pile
+// standing to +55 and going alone from +56 by 55.4 mm; from his action's first tick +44, +52 and +53. Now the hold goes `SLIDE_BACK.pushM` along the stacks' road from the touch
 // to the let go and the stacks ride it (./handsteps.ts gives the table the plan's own place): the row reads the
 // top stack as the table DRAWS it going with his drawn hand, on the same ticks as before.
 // What is NOT here: a headset, any other seed, and a carry to the pile (the stacks leave his hand at the let
@@ -357,17 +358,25 @@ describe("Sal's right hand is on the extra the player pushed too many, as drawn 
         `his left wrist (the bone): longest step in a tick ${longestW.mm.toFixed(1)} mm (+${longestW.at}), from the touch to the let go it moves ${wristFromRest.mm.toFixed(1)} mm at the most (+${wristFromRest.at}); ` +
         `the bone of his left hand nearest the glass's wall under its rim: ${wallLeast.mm.toFixed(1)} mm outside it (+${wallLeast.at}; bones, not skin)`,
     );
-    // The game and the table, by ticks, as MEASURED before the change (the same seed and push): his action
-    // starts 3 ticks after the move and is 52 ticks long; the top stack rides his hand from +47, goes from +56.
+    // The game and the table, by ticks, counted from his action's first tick (the lead's B10881). His action
+    // begins on his body's first step at or after the move, and his body steps every
+    // tickHz / puppetStepHz ticks: from the move that is 0 up to one tick less than a step, by where the move
+    // lands. The 3 (and 55, 47, 56) once pinned here was that phase as MEASURED on an older night only, whose
+    // move landed on tick 10269; MEASURED seed 1 by hands on a12ee0750a, moves on 10224, 18118, 22440: +0, +2, +0.
+    // From his action nothing has moved: it is 52 ticks long, the top stack rides his hand from +44, goes from +53.
     expect(extra).toBe(3);
-    expect(action).toEqual({ since: 3, until: 55, args: ["You", "extra"] });
-    expect(firstRide).toBe(47);
-    expect(firstGo).toBe(56);
+    expect(action).not.toBeNull();
+    const A = action!.since;
+    const bodyStep = config.clock.tickHz / config.clock.puppetStepHz;
+    expect(A).toBe((bodyStep - (T % bodyStep)) % bodyStep);
+    expect({ long: action!.until - A, args: action!.args }).toEqual({ long: 52, args: ["You", "extra"] });
+    expect(firstRide - A).toBe(44);
+    expect(firstGo - A).toBe(53);
     expect(b.count).toBe(3);
     expect(b.side).toBe("R");
     // The plan's touch is the table's: the tick the stacks ride from.
-    expect(b.touch - T).toBe(47);
-    expect(b.letGo - T).toBe(55);
+    expect(b.touch - T - A).toBe(44);
+    expect(b.letGo - T - A).toBe(52);
     // On the stacks: the hold within 15 mm of its place over the top stack on every tick from the touch to the let go.
     expect(offOn).toBe(9);
     expect(offMost.mm).toBeLessThan(15);

@@ -72,7 +72,31 @@ export const SLIDE_BACK = {
   leanMostRad: (25 * Math.PI) / 180,
   /** His other wrist on its way to rest goes over an arc this high at the most, metres: over his glass's rim, not through it. */
   otherLiftM: 0.06,
+  /**
+   * Where the way of his hold starts and ends once his arm is the plan's whole: his hold at rest, from his
+   * shoulder as the rig measures it at rest, metres (x toward his middle). MEASURED seed 1 by hands, the tick
+   * after the move: his right hold drawn -278.9, 898.3, -502.2 mm, that shoulder -334.7, 1013.2, -815.2 mm.
+   */
+  restFromShoulderM: [0.056, -0.115, 0.313],
+  /**
+   * On the reach his arm is the plan's whole this many ticks after his action starts, by the time alone, and
+   * the way's far end has gone from his performance's hold to his hold at rest after `anchorTicks`: both inside
+   * `reachLeastTicks`. So the plan takes his hand where his performance has it, whatever it was doing (MEASURED
+   * seed 1 by hands: a sip cut by the slide back on 18120, his right hold 283 mm from its rest), and its target
+   * no longer goes by his body's whole steps from +20. MEASURED with both by the plan's share (weight whole a
+   * third of the way, about +17), that slide back: 84.5 mm in a tick at +12; before either, 63.9, 92.6 and
+   * 67.4 mm (+12, +16, +20; the men's bar 60).
+   */
+  handTicks: 8,
+  anchorTicks: 20,
 } as const;
+
+/** His hold at rest in the room, from his shoulder at rest (`SLIDE_BACK.restFromShoulderM`). */
+export const slideBackRestOf = (side: ServeSide, shoulder: Readonly<Vec3>): Vec3 => [
+  shoulder[0] + (side === "R" ? 1 : -1) * SLIDE_BACK.restFromShoulderM[0],
+  shoulder[1] + SLIDE_BACK.restFromShoulderM[1],
+  shoulder[2] + SLIDE_BACK.restFromShoulderM[2],
+];
 
 /** One slide back of the extra, as the stamps on its things say it. */
 export interface SlideBack {
@@ -281,19 +305,29 @@ export const slideBackLeanAt = (b: Readonly<SlideBack> | null, tick: number, sho
  * The plan for his arm on a tick. `holdNow` is where his performance has the hold of the plan's side on this
  * tick, before the plan; the target goes from there to the stacks and back to there, so the hand never steps
  * at either end.
+ * `shoulder` (the rig's shoulders at rest on this tick), where given: on the reach by the time (`anchorTicks`), after it by the arm's weight, the way's far end goes
+ * from his performance's hold to his hold at rest by that shoulder (`slideBackRestOf`), so once his arm is the
+ * plan's whole the target does not ride his performance's hold, which goes by his body's whole steps. MEASURED
+ * riding it, seed 1 by hands: his performance's hold stepped 55.8, 70.4 and 69.6 mm on three steps of his body
+ * (+12, +16, +20), the target 57.6, 61.4 and 50.9 mm, his right hold 66.8 mm in a tick (+16; the men's bar 60).
  */
-export const slideBackPlanAt = (b: Readonly<SlideBack> | null, tick: number, holdNow: Record<ServeSide, Vec3>, leanRad: number, man?: Readonly<SlidingMan> | null): ServePlan | null => {
+export const slideBackPlanAt = (b: Readonly<SlideBack> | null, tick: number, holdNow: Record<ServeSide, Vec3>, leanRad: number, man?: Readonly<SlidingMan> | null, shoulder?: Readonly<Record<ServeSide, Vec3>> | null): ServePlan | null => {
   if (!b) return null;
   const share = slideBackShare(b, tick, man);
   if (share <= 0) return null;
+  // The arm's weight over his performance. From the touch on: three times as fast as the target goes, so on the
+  // way home the hand is the plan's whole down to a third of it and the end is the performance's own.
+  // On the reach the weight comes in by the time (`handTicks`), and so does the far end of the way (`anchorTicks`).
+  const reaching = tick < b.touch;
+  const armWeight = reaching ? smooth((tick - b.since) / SLIDE_BACK.handTicks) : smooth(clamp(share * 3, 0, 1));
+  const anchor = reaching ? smooth((tick - b.since) / SLIDE_BACK.anchorTicks) : armWeight;
   // On the stacks at the touch; with them along their road to the let go; a short way after them, eased out.
   const at = slideBackHoldAt(b, tick);
-  const from = holdNow[b.side];
+  const now = holdNow[b.side];
+  const rest = shoulder ? slideBackRestOf(b.side, shoulder[b.side]) : null;
+  const from: Vec3 = rest ? [now[0] + (rest[0] - now[0]) * anchor, now[1] + (rest[1] - now[1]) * anchor, now[2] + (rest[2] - now[2]) * anchor] : now;
   // On the reach the hold comes over the stacks from above: a low arc, gone at the touch.
   const arc = tick < b.touch ? 0.03 * Math.sin(Math.PI * share) : 0;
   const target: Vec3 = [from[0] + (at[0] - from[0]) * share, from[1] + (at[1] - from[1]) * share + arc, from[2] + (at[2] - from[2]) * share];
-  // The arm's weight over his performance: in and out three times as fast as the target goes, so the hand is
-  // the plan's whole from a third of the way and the two ends are the performance's own.
-  const armWeight = smooth(clamp(share * 3, 0, 1));
   return { phase: "sliding", side: b.side, target, armWeight, leanRad, carrying: false, underTable: false };
 };

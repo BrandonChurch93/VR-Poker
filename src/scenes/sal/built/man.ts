@@ -561,6 +561,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const _slideCollarQ2 = new THREE.Quaternion();
   const _slideOtherP = new THREE.Vector3();
   const _slideOtherQ = new THREE.Quaternion();
+  const _slideNowP = new THREE.Vector3();
+  const _slideNowQ = new THREE.Quaternion();
   const restHoldV = new THREE.Vector3();
   // The keys (./keys.ts): nothing of one draw is kept for the next (the lead's B9620).
   // Whether this draw's plan is the keys' (its hold is asked more often, below), and the bones of each arm the
@@ -2461,6 +2463,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // The roll break (./rollbreak.ts): how much of a turn of his chest away from the arm that is out is taken off.
     let chestSq: Readonly<ChestSquare> = NO_CHEST_SQUARE;
     let slideOtherKept = false;
+    // The slide back's own: its other wrist comes to the kept place by the arm's weight (see where it is laid).
+    let slideOtherByWeight = false;
     // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
     let takeYaw = 0;
     // B9557: true where the plan is the shop serve's and his left arm serves: his right hand's way to and from
@@ -2529,7 +2533,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           if (cL) cL.quaternion.copy(_slideCollarQ);
           if (cR) cR.quaternion.copy(_slideCollarQ2);
           leanRad = took ? keysLeanAt(took, safeTick, restShoulders, serveRig.palmReachM, s) : broke ? rollBreakLeanAt(broke, safeTick, restShoulders, serveRig.palmReachM, s) : slideBackLeanAt(slid, safeTick, restShoulders, serveRig.palmReachM, s);
-          servePlan = took ? keysPlanAt(took, safeTick, { L: holdL, R: holdR }, leanRad, s) : broke ? rollBreakPlanAt(broke, safeTick, { L: holdL, R: holdR }, leanRad, s) : slideBackPlanAt(slid, safeTick, { L: holdL, R: holdR }, leanRad, s);
+          servePlan = took ? keysPlanAt(took, safeTick, { L: holdL, R: holdR }, leanRad, s) : broke ? rollBreakPlanAt(broke, safeTick, { L: holdL, R: holdR }, leanRad, s) : slideBackPlanAt(slid, safeTick, { L: holdL, R: holdR }, leanRad, s, restShoulders);
           isSlidePlan = servePlan !== null;
           // The keys past his arm and his lean: his chest turns, the reaching shoulder forward (./keys.ts `keysTurnAt`).
           if (took && servePlan) takeYaw = keysTurnAt(took, safeTick, restShoulders, serveRig.palmReachM, s);
@@ -2558,6 +2562,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               if (safeTick < back.touch) _slideOtherP.y += (took ? KEYS_TAKE.otherLiftM : SLIDE_BACK.otherLiftM) * Math.sin(Math.PI * servePlan.armWeight);
               hand.getWorldQuaternion(_slideOtherQ);
               slideOtherKept = true;
+              slideOtherByWeight = slid !== null;
             }
           }
         }
@@ -3011,6 +3016,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const arm = reachArms[servePlan.side === "L" ? 1 : 0]!;
         if (arm.hand?.parent) {
           root.updateMatrixWorld(true);
+          // The slide back's: by the arm's weight, from where the wrist stands on this tick with his look's turn
+          // of his chest and the lean on it. So with no weight (the plan's first tick, its last) it is laid
+          // where it stands and does not step. MEASURED laid at the kept place whole from the first tick, seed 1
+          // by hands, the slide back on 10224 (his look had turned his chest): his left hold 69.9 mm and that
+          // wrist's bone 73.4 mm in the tick at +1 (the men's bar 60).
+          if (slideOtherByWeight) {
+            arm.hand.getWorldPosition(_slideNowP);
+            arm.hand.getWorldQuaternion(_slideNowQ);
+            _slideOtherP.copy(_slideNowP.lerp(_slideOtherP, servePlan.armWeight));
+            _slideOtherQ.copy(_slideNowQ.slerp(_slideOtherQ, servePlan.armWeight));
+          }
           reachWrist(arm, _slideOtherP);
           arm.hand.parent.getWorldQuaternion(_riseP);
           arm.hand.quaternion.copy(_riseP.invert()).multiply(_slideOtherQ);
