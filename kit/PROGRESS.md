@@ -19,7 +19,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
-- Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 18, 2026. B11966. T7 a97f8507ea755a58f7296f7d629c4836c27df8a6 on the existing public app 12013ac6-3b27-4b2f-b869-8afb649a39be. MEASURED dist 125 files, 146554302 bytes, all 125 hashes matched T7-play.sha256. B11974 signed-out retry reached the seat; 54 initial responses match, not yet the entire app. xr-spatial-tracking denied by the surrounding page and the frame, no alternate host, Quest UNKNOWN. T6 retained in VR-Poker/out/lead-dist-T6-at-11966.
+- Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 18, 2026. B11966. T7 a97f8507ea755a58f7296f7d629c4836c27df8a6 on the existing public app 12013ac6-3b27-4b2f-b869-8afb649a39be. MEASURED dist 125 files, 146554302 bytes, all 125 hashes matched T7-play.sha256. B11984 signed-out desktop guest stepped through showdown, the next ante, Help and a new night without reloading. MEASURED 71 distinct JS and pack response bodies matched the T7 release manifest, including 23/23 packs. Not every one of the 125 files was requested. xr-spatial-tracking denied by the surrounding page and the frame, no alternate host, Quest UNKNOWN. T6 retained in VR-Poker/out/lead-dist-T6-at-11966.
 - Previous public build: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 18, 2026. T6 644929cbe96ecd6b8b929d7ec8f2700765a5bd3d on the same public app 12013ac6-3b27-4b2f-b869-8afb649a39be. B11742. MEASURED dist 127 files, 146553031 bytes, largest 8305064, all hashes matched T6-play.sha256. At 12:19 PM MT the signed-out browser tester reports HTTP 200 through the verification screen. Its entry and pack manifest hashes agree exactly with the local files. B11757: verified the signed-out hand through showdown and night two on the same document. Embedded immersive XR unavailable. No new address. S kept at VR-Poker/out/lead-dist-S-at-11742.
 - Previous public build: Dec 18, 2026, Build S d2868bde9da7818b30e2f2391c62cbfb393ae331 on the same public app 12013ac6-3b27-4b2f-b869-8afb649a39be, with R retained separately. MEASURED B11404 127 files, 146518042 bytes, site f3781492338f96cc38256f2a575c679ce3ebe9ced415f329461e06f341ad3f2f. B11413 guest receipt opening.json at 2:58 AM MT: the initial verification screen cleared, assets/index-9_cu65Un.js HTTP 200, 1063232 bytes, body SHA256 feb4475f045fc055ca0ece75aa1e52ab2e7741aaac335737258daecbe65877ab matches dist. Trusted Sit down; live t12 to 21 then 38 to 45. The containing page denies xr-spatial-tracking. Not proof of physical Quest play. B11413 signed-out desktop mouse and keyboard, stepped live after t45: one card traded, $200 to Sal, second five and Leave, fresh night without reload. Sound reached both channels in a separate visit; testing failed loads and audio restart. No new URL.
 - Prior live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 18, 2026, 12:12 AM MT. Build R 49c8cd6d98eb50cc9563817c3215aa4ab52eb505 uploaded to existing app 12013ac6-3b27-4b2f-b869-8afb649a39be. MEASURED receipt: 127 files including assets/index-BOgzxIRN.js. Staged 146506139 bytes, site 525f18325a5db85210045940867b8fbe31a98cf02efd974ba46267200e86dda5. B11322 MEASURED third.ndjson on fresh Chromium: after the wrapper's 403 and visible verification, HTTP 200 for the game's JS with R SHA256 346f3796b48bb1f623e44a32b0ceeca323bb9ece0a03df6875537804fbeb4b35. Trusted Sit down led to a live manual seat, seed 2374254806, ticks 12 to 19, Donnie E1.01, player $200, pot $0. The frame does not grant XR. B11338 Dec 18, by 12:32 AM MT: separate signed-out R desktop guest seed 2596572785 pressed through a full manual hand on a stepped clock, exchanged one, called, showed, Donnie took $160, next ante paid then Leave and Sit down on seed 1131235137 without reload. 33/33 observed totals $800. Not a real-time benchmark. P rollback in original out/lead-dist-P-at-11135. No second address or change of visibility. Physical Quest UNKNOWN. B11347: guest stereo signal measured after Sit, not a hearing check.
@@ -58,6 +58,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 818, Dec 18, 2026, 4:08 PM MT, stamped 4:08:07.299 PM. Decision needed: None. Attached VR Poker - Working Look 2347 - Ready to sit down as a guest, 2348 - At the public table, 2349 - Holding the last ante and 2350 - Eighty dollars at the draw, each 1280x720.jpg. Public T7 stepped desktop, copies in grabT/out/work/lead/Status818. Reattached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, the earlier finished preview, not T7.
 
 - Status 817, Dec 18, 2026, 3:57 PM MT, stamped 3:57:26.354 PM. Decision needed: None. Attached VR Poker - Working Look 2344 - Next ante after folding, 2345 - Night two in the same tab, 2346 - First night after a reload, each 1280x720.jpg. T7 stepped desktop run with storage refused, not the signed-out retry, in grabT/out/work/lead/Status817. All three match the capture log. Reattached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier finished recording, not T7).
 
@@ -1110,13 +1112,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 3:59 PM MT
+- Tick: Dec 18, 2026, 4:11 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 291 h 30 min (open); phase 4 291 h 30 min (open); phase 5 291 h 30 min (open); phase 6 66 h 45 min (open); phase 7 66 h 45 min (open).
-- Last status: Dec 18, 2026, 3:57 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 291 h 42 min (open); phase 4 291 h 42 min (open); phase 5 291 h 42 min (open); phase 6 66 h 57 min (open); phase 7 66 h 57 min (open).
+- Last status: Dec 18, 2026, 4:08 PM MT, 3 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4369,6 +4371,16 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11972. T6/T7 canceled discard evidence 7192a3e7a72e8d59ae44dc2abf379bfbd4dde08d2222f463dfd8c8574c74051e. Both controllers can put a fifth card back at the other hand's four and still drop it. Give shop_wire_builder only that release: one live own card, slow, close, on this side, no toss, named drop, tracking loss, invalid owner or committed discard. Keep the mouse and the free return.
 - B11973. One private clippers trial of a small turn away and 25 mm flinch with approach and recovery, same hair, actual controller travel and a stopped control. Check both hands and no double cut.
 - B11974. Signed-out retry: live966b-landing.json ready in 9.28 s after verification. MEASURED 54/54 assets HTTP 200 identical hashes and bytes, including index-ARVEWPFx.js f36d3f98071fb39d4aa10e0a1f0a3cb81bc68e3800a121b36502faae64684405. Seated still received. Spatial tracking denied on both documents, autoplay and fullscreen denied on the game frame. Check the rest of the packs and guest play, ordinary public controls only.
+- B11975. Do not ship the third free-return route: the fan and sip contacts remain red. Isolate whether a busy hand can recover by a legal path rather than adding a fourth bend. Never charge for cards.
+- B11976. Measure throwing the other always-return items off the table, no purchase or reset, with real grabs and stage transitions. Keep the timing and where each lands.
+- B11977. Test an attainable pile that covers the stack needed for service. Separate a player's free, exposed ten from money in Sal's hand. MEASURED T6 and T7 owed.ts both 08d1bd9772391ff5b7fba801e0faca9ac368a97b; lead reconciles with the private guard.
+- B11978. Compare selection at the moving fine, a tie and a glass. Review packet 69fa67fbb7984b1c56310e18d84cbbf42fbd3bdf4f98dc09b70c0e5a9575413c; U 54/54 against V 44/54 in the offered runs. No change to settled pile priority on the felt.
+- B11979. Trial W: use shown height to break a tie only where one of the two candidates is a riding fine. Test order reversed and either side by 0.1 mm. STATED deliberate closes 797 and 915 to 917 can cost a later ten. The simultaneous 796/797 arms moved the stack; do not count that as receipt proof.
+- B11980. Accept a stateless close, slow return of a live own card to the other hand's fan for testing. STATED 8 failures of 18 before, 18/18 after. Inspect the output including tracking correction and explicit placement, then repeat here. Never merge a throw, a committed trade or a dead card.
+- B11981. Real-time keyboard and pointer Help on the T7 page, paired emulator and local framed comparison, without changing permissions or publishing. No claim of actual headset play.
+- B11982. Check the outstanding whole-game gates against the exact T7 commit, including F1d, not a mixture of private branches.
+- B11983. STATED HB21 buzz plus 25 mm flinch and 45 degrees did not cut Sal's grey on either controller; at 56 degrees the left hit skin only. Check stopped and mouse controls and the source of the left-right difference. No wider hair, longer blade, forced travel or further head turn.
+- B11984. MEASURED live974-identity.json and live974.ndjson, signed out, stepped after entry. 71 unique HTTP 200 responses all agree with T7-play.sha256 (manifest SHA256 c52c6f654d89ef796b452f046368c41c9bef5c28e51466cf0c456aa153add7f7), including 23/23 packs, 96959252 bytes, 16 read separately. Not an error-free wrapper or proof of decoding every sound. Player kept five at 6299, called $20 at 7957, showed ace high at 8887, $140 pot. At 10316 Donnie $300, player $160, Vince $160 and Sal $180, total $800 before and after. Hand two at 10691, Help 10881, Leave, night two $200 hands empty. Physical Quest UNKNOWN.
 
 ## Calls by the manager
 
@@ -4497,6 +4509,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 4:11 PM MT. Signed-out T7 desktop hand and pack identities verified. Remaining: a whole night on the live address, local and hosted checks kept separate, immersive permission unavailable in both contexts, no new host approval. Hold the collection and gesture changes privately until checked together. Free returns, the moving hand and roll, keys, exact place, shop and reachable clippers, interrupted reactions, hand checks, parts, freeze, QA, review and delivery remain. No quality pass or paid audio.
 
 - Dec 18, 3:59 PM MT. Public T7 desktop rechecked to the seat. Full guest hand and pack set on this update open. Existing embedded route denies immersive tracking, no separate host approval. Receipt fix still private. Drawn price/fine aim, canceled discards and free returns, roll and keys paths, hand contacts, the shop and actions, wordless timing, complete gates, freeze and reviews outstanding. No more spending or quality work now.
 
@@ -5066,6 +5080,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 4:11 PM MT. Signed-out live974 complete. B11971 receiptT isolated19 passed in 26.02 s; 46143 seeds 6 and 1 passed in 231.97 s (580 s limit). First tsc TS2531 on nullable lineTick; explicit guard, then 54444 serialized tsc and isolated 19, allow 150 s each. B11954B in arc11954 not run yet, allow 100 s per tier. Lead lock lead-tests-b11598.lock. Only 85 MiB free, no local renders. Separate sandbox real-time Help running.
+
 - Dec 18, 3:59 PM MT. B11964 command 53290 exited zero, pricebatch 7.98 s and npm run typecheck successful, 31 extended checks 64.48 s. 74291 disk census done. B11971 combined case expected under 180 s with larger night cases timed separately; B11954B ten windows expected 50 s/tier, serialized by lead-tests-b11598.lock. 134 MiB disk free locally: no local render. Guest browser job on separate sandbox 700 s expected, 1400 s limit. No GPU job here.
 
 - Dec 18, 3:48 PM MT. Lead jobs 61252 (cadence) and 58726 (B11954A) finished; all three stock seeds ran in bounds with failures, both trajectory measurement runs complete. Next B11954B in /home/user/workspace/VR-Poker-arc11954, ten windows per tier, expected under 50 s each, and B11953 tests. Shared lock /tmp/vrp-11010.MF8yv/lead-tests-b11598.lock. Under 5 GB free, no renders on this host. Separate workers testing B11950 and B11956 to B11962.
@@ -5587,6 +5603,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 4:10 PM MT. Ten running by filtered lookup, 20 minute reports. MT limits this afternoon: seat_input_tester 5:30 show and beer; hand_preview_operator 5:20 B11979; men_builder 4:45 B11976; whole_game_joiner 4:55 B11982; table_builder_twenty 5:43 B11983; talk_builder 4:45 B11971 and payment; table_builder_twentyone 5:17 B11975; shop_wire_builder 4:58 B11980; wager_browser_tester 5:38 B11981; shop_builder 5:04 B11977 and Switch. Build only, Brandon's three Tripo men only.
 
 - Dec 18, 3:59 PM MT. Ten active by lookup. 20 minute reports, MT limits this afternoon: seat_input_tester 5:30 show and beer; hand_preview_operator 5:20 B11970; men_builder 4:45 Donnie's roll, lean-back, bowl; whole_game_joiner 4:55 T7 tests and release; table_builder_twenty 5:43 B11973; talk_builder 4:45 B11971 and independent payment; table_builder_twentyone 5:17 free return, fan, seed 38; shop_wire_builder 4:58 B11972; wager_browser_tester 5:38 B11974; shop_builder 5:04 service and Switch. Experimental lines private, no paid calls.
 
@@ -7964,6 +7982,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 4:11 PM MT. Fetched and fast-forward checked 84ce76636556ae41f67dd01f1f86b1c2ffecfdc6. Status 818 journal and clock only. Private test, reach and collection work not on main; public unchanged at T7.
+
 - Dec 18, 3:59 PM MT. Fetched d6fdd23e425104d1dcd82ff9996e24174f64d424 on main. Status 817 clock and journal only; da2b6a175 local, not the public app or main. Latest public app sourced from a97f8507e.
 
 - Dec 18, 3:48 PM MT. Fetched main 13ed4568a7fb9fa5c8f9f390dbd3bccb255f6b57. Status 816 clock and journal only. Private arc line 3f316552d plus unpromoted work. No gameplay on main.
@@ -8479,6 +8499,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026. Status 818 at 4:08 PM MT, stamp 4:08:07.299, gap 10m40.945s. Next 4:18:07.299 through 4:38:07.299 PM MT. Routine suppression, nothing held. B11975 to B11984. Checked the out/ copy verify797.iTh1Jr2F: 14 keys, 15/15 manifest entries and 16/16 objects agree with 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Rechecked AGENTS, addenda and shared rules, live evidence, agents and jobs. Direct to Brandon. No stop moved.
 
 - Dec 18, 2026. Status 817 at 3:57 PM MT, stamp 3:57:26.354, gap 10m47.557s, next 4:07:26.354 through 4:27:26.354 PM MT. Routine suppression; nothing held. B11963 to B11974. Verified via verify797.iTh1Jr2F 14 keys, 15/15 hashes and 16/16 objects against 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Rechecked AGENTS, addenda 001 to 016 and shared rules. Direct to Brandon, no new approval. Keep quality paused; no stop moved.
 
