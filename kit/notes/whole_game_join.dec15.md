@@ -966,3 +966,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED, FXA 9e2d434fcf58 (lead's current game + index.ts topUpThenPaid + ownroll + clause), seed 22 whole night to 91788: exit 1, one assertion left (Vince 41544 unregistered, men's); count-off runs 2 -> 0.
 - MEASURED, stamps probe seed 22 to 35000, before (CGS 110849b0097f) vs after: 50 rows each, only the two +0 rows differ (Sal table 21 -> 15, Donnie 21 -> 17, shownEarly n 1 -> 3); 40 stamp/first-drawn/rest rows identical.
 - MEASURED: my new unit test had 2 type errors and one wrong expectation (player's payment after a notice goes the player's old road, shows 3); recut as FXA2 30d54b19127d, queued. Controls on the base still running.
+
+### 5:06 PM MT Dec 17: B11007/B11019/B11033 private rows (nothing public)
+- MEASURED, tight Sal raise-of-two (CGF e1a359a45c5f, ownroll.ts only): takes table 972 shapes, added exactly worth 5 stacks 2 lying 1 loose 1, lost 0; wide CGW red (6 extra worths), base CGB red; lead's two Sal fixtures 10 passed; seed 22 night rows identical to the wide cut.
+- MEASURED, VF a39834977109 (current game + men's 1f61f8f945 + top-up patch + tight Sal + clause): tsc 0, seed 22 whole night exit 0, count-off runs 0; men.vincecall4 + fixtures 12 passed.
+- MEASURED: autoplay-tick, noticed-push, shortcut-tick each 1 landing-pin failure, byte-same on CG, FX-alone and FXA: inherited from the current game, not from the top-up patch. No pin changed. Parent 39021f5312 run queued.
+- MEASURED, dispatch probe seed 22 before/after: each of the top-up tick's 4 events on the game's list 1 tick, said again 0, list empty on +1, sounds 2 on +0 and 0 after in both; only the two +0 rows differ. Interrupted raise alone on CG: 1 passed, 25.72 s.
