@@ -1,6 +1,7 @@
 // Exercise the real moves reader and game. Only 25-joint or controller frames go
 // into the headset source; no holds, named landings, game calls or world writes.
 import { expect, it } from "vitest";
+import { sessionInputs } from "../src/capture/headset";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { headsetSource, noHeadsetHand, type HeadsetFrame } from "../src/core/headset";
@@ -25,7 +26,8 @@ for (const kind of ["controller", "tracked"] as const) it(kind + ": tracking los
   let current: HeadsetFrame | null = null;
   const source = () => headsetSource(() => current, stillInputs(0, config));
   let src = source();
-  n.setSource(src);
+  const sessions = sessionInputs({ get name() { return src.name; }, at: (t, world) => src.at(t, world) }, () => current);
+  n.setSource(sessions);
   const log: string[] = [], reads: string[] = [];
   const prompt = () => w.game.pending?.actor === "You" ? w.game.pending.what : null;
   const thing = (id: string) => w.things.list.find(t => t.id === id)!;
@@ -154,7 +156,6 @@ for (const kind of ["controller", "tracked"] as const) it(kind + ": tracking los
       if (i === 2) {
         expect(t.data.path).toBe(true);
         src = source();
-        n.setSource(src);
       }
       const k = Number(t.data.homeK);
       tick(closed, "gap");
@@ -181,9 +182,44 @@ for (const kind of ["controller", "tracked"] as const) it(kind + ": tracking los
       if (single) expect([a.data.spot, a.data.faceUp]).toEqual(["row", false]);
     }
   };
+  // B11157. Unlike a tracking gap, end and restart arrive between steps;
+  // the very next sample is closed over the line. For a split hand the two
+  // grips disappear together, not as a discard followed by a pat or fold.
+  const restart = (closed: Inputs, id: string) => {
+    const was = mine(), at = w.tick;
+    const state = () => [prompt(), w.game.stepNumber, reads.length, log.length, w.game.view!.seats.You.dollars];
+    const before = state();
+    const held = thing(id);
+    expect(held.heldBy).toBe("left");
+    expect(isPastLineOf("You", [held.p[0], held.p[2]])).toBe(true);
+    if (held.kind === "card") {
+      expect(w.hands.right.holds).toBe("fan.You");
+      expect(w.things.list.filter(t => t.heldBy === "right")).toHaveLength(4);
+    }
+    const last = n.engine.lastInputs!;
+    sessions.endSession(last);
+    src = headsetSource(() => current, last);
+    expect(w.tick).toBe(at);
+    tick(closed);
+    expect(w.tick).toBe(at + 1);
+    expect([w.hands.left.tracked, w.hands.right.tracked]).toEqual([false, false]);
+    expect(w.things.list.filter(t => t.heldBy === "right" || t.heldBy === "left")).toHaveLength(0);
+    for (let i = 0; i < 205; i++) {
+      tick(i < 20 ? closed : rest);
+      if (w.hands.left.holds || w.hands.right.holds) throw Error("pinched on re-entry " + w.tick);
+      expect(state()).toEqual(before);
+    }
+    expect(mine()).toEqual(was);
+    for (const j of held.kind === "card" ? was : [id]) {
+      const t = thing(j);
+      expect([t.where, t.heldBy, t.asleep, !!t.data.path, isPastLineOf("You", [t.p[0], t.p[2]])]).toEqual(["table", null, true, false, false]);
+      if (t.kind === "card") expect([t.data.spot, t.data.faceUp]).toEqual(["row", false]);
+    }
+  };
   wait(() => prompt() === "ante");
   const stack = () => [...tablePort.playerMoney(w)].filter(m => m.units === 1).sort((a,b) => b.p[1] - a.p[1])[0].id;
   const pay = stack();
+  restart(carry(act(take("left", pay)), "left", pay, .04), pay);
   for (const z of [.245, .085]) gap(carry(act(take("left", pay)), "left", pay, z, z === .245), pay, z === .085);
   release(carry(act(take("left", pay)), "left", pay, .04), "left", false);
   expect(log).toEqual(["ante_paid"]);
@@ -203,6 +239,9 @@ for (const kind of ["controller", "tracked"] as const) it(kind + ": tracking los
   }
   expect(prompt()).toBe("draw");
   const pullOne = () => act(take("right", "fan.You"), { do: "look", hand: "right" }, { do: "pull", hand: "left", card: 0 });
+  const split = pullOne(), pulled = w.hands.left.holds!;
+  expect(pulled).toMatch(/^card\./);
+  restart(carry(split, "left", pulled, .085), pulled);
   for (const z of [.245, .085]) {
     const pair = pullOne(), single = w.hands.left.holds!;
     expect(single).toMatch(/^card\./);

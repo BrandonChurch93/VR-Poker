@@ -10,9 +10,37 @@
 // emulator is not a headset). What a real Quest 3 does is UNKNOWN.
 import type * as THREE from "three";
 import type { ShowcaseConfig } from "../core/config";
-import { HEADSET_MODE, HEADSET_SPACE, headsetSessionInit, readHeadsetFrame, seatFromHead, type HeadsetFrame, type XRHeadsetFrameLike, type XRInputSourceLike } from "../core/headset";
+import { HEADSET_MODE, HEADSET_SPACE, headsetHand, headsetSessionInit, noHeadsetHand, readHeadsetFrame, seatFromHead, type HeadsetFrame, type XRHeadsetFrameLike, type XRInputSourceLike } from "../core/headset";
 import { headFromXR } from "../hands/sources/tracked";
-import type { Pose } from "../core/world";
+import type { Inputs, InputSource, Pose, World } from "../core/world";
+
+/** A new session may begin with both hands already closed and no intervening
+ * frame of missing joints. Report the break once, on the next ordinary tick,
+ * even when the next Sit down falls back to mouse hands. Never step the game
+ * on end, borrow a release from the new pose or replay the old commands. */
+export const sessionInputs = (live: InputSource, latest: () => HeadsetFrame | null) => {
+  let interrupted: Inputs | null = null;
+  return {
+    get name() { return live.name; },
+    endSession(last: Inputs | null) { interrupted = last; },
+    at(tick: number, world: Readonly<World>): Inputs {
+      if (!interrupted) return live.at(tick, world);
+      const last = interrupted;
+      interrupted = null;
+      const frame = latest();
+      const missing = noHeadsetHand();
+      return {
+        tick, head: frame?.head ?? last.head,
+        ...(frame?.headsetField ? { headsetField: frame.headsetField } : {}),
+        hands: {
+          left: headsetHand("left", missing, last.hands.left),
+          right: headsetHand("right", missing, last.hands.right),
+        },
+        presses: [],
+      };
+    },
+  };
+};
 
 export interface HeadsetSession {
   /**

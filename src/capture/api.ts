@@ -21,7 +21,7 @@ import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
 import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
 import { bodyLeftTake, bodyWithTakeHead } from "./takebody";
-import { startHeadsetSession, type HeadsetSession } from "./headset";
+import { sessionInputs, startHeadsetSession, type HeadsetSession } from "./headset";
 import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
@@ -266,7 +266,7 @@ export const createStage = (o: StageOptions) => {
       seatAgainOwed = true;
     }
   };
-  const liveSource: InputSource = {
+  const liveSource = sessionInputs({
     get name() {
       return headset && headsetHands ? headsetHands.name : ("mouse" as const);
     },
@@ -281,7 +281,7 @@ export const createStage = (o: StageOptions) => {
       const from = headset && headsetHands && headset.latest() ? headsetHands.at(tick, world) : mouse ? mouse.at(tick, world) : stillInputs(tick, config);
       return pressed.length ? { ...from, presses: [...from.presses, ...pressed.splice(0)] } : from;
     },
-  };
+  }, () => headset?.latest() ?? null);
   const startGame = (name: string, useSeed: number | null) => {
     // In live play with no preset named, what is remembered comes from the browser's storage; never in capture.
     const kept = keeper.start();
@@ -296,6 +296,8 @@ export const createStage = (o: StageOptions) => {
     const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
     mouse = liveByHands ? mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, width / height), aspect: width / height, ahead }) : null;
     headsetHands = null;
+    // A new night has no hands to recover from the previous one.
+    liveSource.endSession(null);
     if (engineMode !== "capture") night.setSource(liveByHands ? liveSource : keysSource);
     preset = night.preset;
     seed = night.seed;
@@ -965,6 +967,8 @@ export const createStage = (o: StageOptions) => {
           renderer,
           config,
           onEnd: () => {
+            liveSource.endSession(night?.engine.lastInputs ?? null);
+            pressed.length = 0;
             headset = null;
             headsetHands = null;
             seatAgainOwed = false;
@@ -991,7 +995,8 @@ export const createStage = (o: StageOptions) => {
         sampler.releaseTargets();
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
-        seatedAgainAt = -1;
+        // A watch press still on the frozen world belonged to the old space.
+        seatedAgainAt = night.engine.world.tick;
         seatAgainOwed = false;
         return api.headset.state();
       },
