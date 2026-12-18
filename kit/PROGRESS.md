@@ -58,6 +58,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 801, Dec 18, 2026, 12:58:05.940 PM MT. Decision needed: None. Attached VR Poker - Working Look 2297 Pulling one card in stereo, 2298 After letting go and 2299 The second deal. T6 local controller emulation, 896x504 JPGs, 110028 / 111371 / 116207 bytes, grabT/out/work/lead/Status801. The existing VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (195431966 bytes, 167 seconds, earlier build) went with them. None is a recording on Quest hardware.
+
 - Status 800, Dec 18, 2026, 12:47:27.753 PM MT. Decision needed: None. Attached VR Poker - Working Look 2293 Setting the glass down on desktop, 1280x720 JPG (231552 bytes) from signed-out T6. Working Looks 2294 Second glass in the right hand, 2295 Right controller drops out, 2296 Ten dollar bet after reconnecting, 896x504 JPGs (112292 / 111981 / 105329 bytes) from T6 local controller emulation. In grabT/out/work/lead/Status800. Also VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, earlier build, 195431966 bytes in Status772/latest, not a new T6 recording.
 
 - Status 799, Dec 18, 2026, 12:35:51.138 PM MT. Decision needed: None. Attached VR Poker - Working Look 2289 Reaching for the ante, 2290 King high at showdown, 2291 Next ante after Donnie wins, 2292 Fresh night without a reload. Signed-out public T6 visit live137, 1280x720 JPGs, 230873 / 236128 / 228363 / 228027 bytes in grabT/out/work/lead/Status799. Also VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (167 s, 195431966 bytes, H.264/AAC, existing preview, not a T6 recording). No new publication or spend.
@@ -1077,13 +1079,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 12:48 PM MT
+- Tick: Dec 18, 2026, 1:00 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 288 h 18 min (open); phase 4 288 h 18 min (open); phase 5 288 h 18 min (open); phase 6 63 h 34 min (open); phase 7 63 h 34 min (open).
-- Last status: Dec 18, 2026, 12:47 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 288 h 31 min (open); phase 4 288 h 31 min (open); phase 5 288 h 31 min (open); phase 6 63 h 46 min (open); phase 7 63 h 46 min (open).
+- Last status: Dec 18, 2026, 12:58 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4194,6 +4196,13 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11770. Scratch checks for frozen table knock bounds, per-night owed reach, hair map determinism and the seed 4 slap. Admit no general exception to the state check. B11758/restored22: 6 files and 18/18 passed after exact fixtures restored, not a green shard.
 - B11771 to B11773. Shop wire checks the release beside Sal, a card and both forms of the lighter. Preview checks the named release independently from the loose-cash rule. Whole-game pursues the four Sal slide and step failures and the turn of the shown cards with drawn controls. Keep exact T6 first, no pins rewritten from failures.
 
+- B11774 to B11778. Keep exact T6 before any change to the Donnie action checks, the original-versus-purchased glass and the fan and owed-first contact checks. Separate forced-side cash reach from a hand chosen by the ordinary press. Hand preview checks the envelope of a named release above the cash, also every moved tick and all the free drops; wager keeps the shader slot. No pin changed on a red result alone.
+- B11779. MEASURED on the private test copy. B11770-green.json, 27 passed, 20 filtered out. A laugh at 32464..32560 and both the action mark and slap at 32498, zero slaps with action sound off. B11779.json: 24 passed and 1 failed in 89.91 s. All 17 live sound and five table audio tests pass with regenerated PLAYED and the one geometry callback registration (owed.ts:reaches) checked by name, world isolation and a repeated payment. copy.seated still misses A1.10; investigate the ante's actual due tick against the counted payment. Keep the order, words and durations checked. Caption draw with street on and the 2 ms check remain open.
+- B11780. MEASURED, scratch only. B11751/gatherA-reg.json 28/28, but the drawn step trace of seed 7 still found 26 unaccompanied cards at the shuffle. Require a gather on keys_hand_tied, with no hand_ended or re-ante. B11780/gatherB.json 6/6 including all five ending checks. Separate B11780/gatherB-steps.trace: 26 out at 12194, gather +2, touch +26, release +62, all 52 near the drawn deck +86, shuffle +111, first new card +355. Zero unaccompanied, no missing steps. The longest drawn steps of the row and the others were 46.8 and 50.0 mm; up to 15 degrees per tick. Not the same timings as T6. Verify true held origin, touches, shuffle and stakes before accepting. No test helper in the build.
+- B11781. On the private play line only: 9cb64ef2c2b2846e9ad32ac0d431125ea5278054 records the remeasured film-lab inputs to T6, no shader or player model changes. The original lab figures and the first run are kept apart.
+- B11782 to B11784. Shop wire to address lit wick behind a closed lid during a scripted use and real releases; second table to check the vector-length changes against the original; seat input to repeat entry using the corrected capture and prove a subsequent deliberate grip separately. Status801/complete.log has card.15 traded for card.9, one check and fold, hand two at 11079 with $160 and a $50 pot. The original glass stays still in 9002 samples. The final capture helper failed (snap undefined); a saved state that checks offline does not pass re-entry.
+- B11785 to B11788. Sent the shop's five individually checked inputs, T6-shard08-inputs.tgz, c4c9dc61be600950b3c11b4df2b5afc0c6ae77c8797f80bd27ba9b68a72adfd4, not the empty archive. Checked T6 public tree 2718ce514a0ce4ebcead01770febb51d23926a7f, audio manifest, Sal and credits against whole-game's controls; measure the first differing action. B11702 is the forced cash reach, not a change to the nearer free hand for the original drink. Keep failed shoulder trial F1 out. Wager to confirm the shader slot and send the next browser views.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4321,6 +4330,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 1:01 PM MT. Verify held gather on a tie with Sal acting, including no anonymous moves and no extra stakes. The card-count check alone is not enough. Recover controller re-entry proof, establish whether the second-hand reminder belongs, pin real action timings rather than accepting red traces, finish the distributed gameplay checks and restore exact inputs. The embedded XR permission remains denied on the last public check, real headset UNKNOWN. No new publication, no quality round, no spend. GitHub fetch error during the journal sync: retry with the next commit, never overwrite.
 
 - Dec 18, 12:48 PM MT. Check the laid row's drawn 180-degree flip, the men's turns and continuity of a return from the hand. Preserve stock T6 and the bet and speech controls, complete the distributed run and separate bad fixtures from real failures. Verify the new film measurements, held-glass recovery through a second visit, cough, early slap, A1.10, offline playback and caption timing. No visual-polish work, new site or paid calls.
 
@@ -4861,6 +4872,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 1:01 PM MT. 35380, 26788, 20190, 71067 and 85992 ended. 29270 collected the missing film-step evidence (18.97 s); see B11779 and B11780. 37929 began 1:01:25 PM, seed 7 and seed 2 mouse-held checks and regular Sal gather controls with the B11780 change, under the lead test lock, 4.5 min expected, 9 min limit after lock. No rendering on the lead host.
+
 - Dec 18, 12:48 PM MT. Lead 38655 and 50376 finished (see B11765/66), 58562 and 51673 done, 17903 completed 15.82 s. 35380 from 12:47:36 under lock, exact caption test then contact trace, 5 min expected per leg. 26788 queued after it (knock/geometry/hair map/slap), 5 min expected per leg, 10 min limit after lock per leg. No local rendering. Wager returned the controlled lab run.
 
 - Dec 18, 12:37 PM MT. 71120 complete, partial red (B11758). 50376 owns the test lock from 12:33:55 PM, 8 min expected, 16 min limit after lock. Waiting: 38655, 58562, 51673 as logged at 12:33 and 17903 (restored22, six files, expect 120 s). Check with lslocks before drawing conclusions from elapsed shell time. Wager's isolated film-lab record budget five minutes actual work; no other drawing job on that machine meanwhile.
@@ -5349,6 +5362,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 1:01 PM MT. Confirmed all ten running. Seat 01/11a to 2:25, hand preview 02/15/21 to 1:55, men 03/13/11b to 2:01, whole game 04/14 extended to 2:25 for the Sal traces, table 05/19, talk 06/18/11c, second table 07/20, shop wire 08/16 and shop 10/12 to 2:01, wager 09/17 to 2:19 PM MT. Send results every 20 min. Distinguish test-time limits and missing inputs from real failures.
 
 - Dec 18, 12:48 PM MT. All ten confirmed running on the 12:32 limits and assignments. 11a seat, 11b men, 11c talk. Seat reports fold at 9169 and deal two at 11079 with $160 left and $50 on the table; second visit and files pending. Whole-game reports 11/64 on its current group, four red Sal movement files. Reports every 20 minutes. No former manager.
 
@@ -7695,6 +7710,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 1:01 PM MT. Last confirmed main 2a1a18b7bafc7dbe47137c59b0565645e291d67a. Journal only for 801. Fetch failed (CONNECT 502, retry hung more than 140 s and was stopped, bounded attempt CONNECT 503; gh API also unavailable). Hold locally until the required fetch and merge can succeed. No game files to main.
+
 - Dec 18, 12:48 PM MT. Fetched and fast-forward checked main 8eb55d2e0d3c74387e5c45f8d6a7ae6c5c27568d. Journal for 800 and B11761 to B11773 only. No game files to main before Look lock.
 
 - Dec 18, 12:37 PM MT. Fetched main 451e49ecf06bb6447dee1750af6105a07f0f8ee9 (Status 798); journal fast-forward already current. Status 799, clock, jobs and B11758 to B11760a only. Gameplay stays separate until Look lock.
@@ -8179,6 +8196,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026, 12:58:05.940 PM MT. Status 801 to Brandon directly with three controller images and the existing preview, 10m38.187s after 800. Routine notification suppressed, none held. Next window 1:08:05.940 to 1:28:05.940 PM MT. After compaction: confirmed 14 keys and 15/15 SHA sums and all 16 Git objects in the out copy against tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Reread AGENTS, journal, shared and addenda (same trees as original checkout); current brief and the Tripo-only, direct and no-quality instructions stand. Addenda 001 to 014 unchanged, no paid work. 015 clean proof and shaders at joins, 016 no wait. No former manager.
 
 - Dec 18, 2026, 12:47:27.753 PM MT. Status 800 with four JPGs and the existing whole-hand preview, 11m36.615s after 799. Routine notification suppressed; none held. Next window 12:57:27.753 to 1:17:27.753 PM MT. On resumption checked the verified reference copy only: 14 pictures, 15/15 SHA256 and 16/16 blobs to 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Clock, journal, jobs, active agents, rules and current phase read from disk or checked live. No new approvals. Scores unassigned; quality paused. Public T6 remains live, real headset UNKNOWN.
 
