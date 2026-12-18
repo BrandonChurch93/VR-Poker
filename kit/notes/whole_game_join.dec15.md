@@ -1262,3 +1262,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 3:25 PM MT B11910: MEASURED hands.letgo-named alone: 2 of 2 rows fail on pv1, pc5, pin, T6 scratches; pass on bd89d6abae0e. Row 1 = putDown's one restOf call (B10217), control M1 passes it. Row 2 = the solid hand keeps the made-up player's held stack 52.00 mm over his piles and comes down in the stroke's first two ticks; crossed control S1 passes it. Mail 2437.
 - 3:25 PM MT B11938 received: both stock bars stay; F1 (scripted.ts) proof to finish (its first run raised 1 of 2 probed let-goes: not done); row 1 as a private geometry fast path before B10217. Limit 4:55 PM MT. Nothing called MET.
+
+- 3:37 PM MT B11938: MEASURED F1b scripted.ts on T6 scratch, stock letgo-named: row 2 has 0 off-speed steps on 4 seeds, row 1 line remains; night line with own defaults identical, with the row's flags ticks 3 to 12 earlier (not identical). P1 mouse.ts fast path written, job k8e8m queued on T7 scratch. Nothing called MET. Mail 2438.
