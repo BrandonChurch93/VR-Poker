@@ -991,3 +991,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - No browser (under floor). A real headset is UNKNOWN.
 
 - 5:51 PM B11115 tests-only trial (private, nothing pushed): MEASURED 11 passed on each of 1e9e6f0057, 6cd0f35660, 39021f5312; roll payment waits 1..4 give +250..+253, all four lie +249 of Sal's action; 148 one-tick controls, missed 0. Engine's night: 64 moves on 6cd0f35660, 65 on the later trees (my earlier 68/69 counted 4 ante rows). A real headset is UNKNOWN.
+
+- 6:08 PM B11123 on 1e9e6f0057, text only: MEASURED awardride whole night seed 1987 exit 0; capture gate + recovery-close + nightover-press 52 passed; night tests 74 passed, 1 failed (out/night absent from my sparse tree). Probe, nights by desktop keys to the end: seed 96 bet/fold/leave and 1987 bet end, 52 cards every tick, referee 0; seed 96 bet t25634 table pot 19 vs game 18 on 1 tick (cause UNKNOWN yet). Men's bundle 427e2ccc53 received, not joined (3 carried rows red).
