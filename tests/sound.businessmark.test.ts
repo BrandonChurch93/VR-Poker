@@ -334,10 +334,24 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
   // table.slap started on tick 55,583. The night moved (STATED by the joiner: the dealer pushes the pot on
   // `pot_pushed`): MEASURED on the stage, seed 2 has no laugh forward in 72,000 ticks, nor seeds 3, 1987 and 1 in
   // 60,000; seed 4 has one, Sal's. The same on the bare stage: the sound listens and moves no tick.
-  it("the palm on the table in a played night (seed 4): Sal laughs forward and table.slap starts once in 33,000 ticks, at his seat, on tick 32,586", () => {
-    const world = createEngine({ seed: 4, mode: "capture", preset: "night.first", config, systems: makeSystems().systems, autoplay: true }).step(33000);
+  it("the palm on the table in a played night (seed 4): one slap at Sal's seat on the knock of his forward laugh", () => {
+    const engine = createEngine({ seed: 4, mode: "capture", preset: "night.first", config, systems: makeSystems().systems, autoplay: true });
+    const world = engine.world;
+    // An earlier poker move can move the whole laugh. Check the palm against its
+    // own 96-tick motion as well as against the action mark, not the old night clock.
+    const strikes: number[] = [];
+    while (world.tick < 33000) {
+      const tick = world.tick;
+      engine.step(1);
+      const sal = world.men.Sal;
+      if (sal.action !== "laugh" || sal.variant !== 1 || tick !== sal.actionSince + 34) continue;
+      expect(sal.actionUntil - sal.actionSince).toBe(96);
+      expect(actionMarks(world, "Sal").filter((m) => m.mark === "knock").map((m) => m.tick)).toEqual([tick]);
+      strikes.push(tick);
+    }
+    expect(strikes).toHaveLength(1);
     const slaps = (world.sound.events as SoundEvent[]).filter((e) => e.id === "table.slap");
-    expect(slaps.map((e) => `${e.tick} ${e.source} ${e.action} ${e.kind}`)).toEqual(["32586 seat:Sal play sound"]);
+    expect(slaps.map((e) => [e.tick, e.source, e.action, e.kind])).toEqual([[strikes[0], "seat:Sal", "play", "sound"]]);
     console.log(`MEASURED, night.first seed 4, 33,000 ticks: table.slap ${slaps.length}, gain ${slaps[0].gain.toFixed(3)} (${dbOf(slaps[0].gain).toFixed(1)} dB), take ${slaps[0].take}`);
   }, 120000);
 

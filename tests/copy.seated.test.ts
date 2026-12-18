@@ -66,7 +66,7 @@ const EXPECTED_SPOKEN_SEQUENCE: readonly (readonly [string, string, number])[] =
   ["A9.07", "Sal", 72],
   ["A7.13", "Sal", 136],
   ["A1.06", "Sal", 168],
-  ["A1.10", "Sal", 132],
+  // The second ante is paid before its reminder. The unpaid control below pins A1.10.
   ["A2.07", "Sal", 156],
   ["A6.27", "Donnie", 116],
   ["E2.03", "Sal", 312],
@@ -99,9 +99,23 @@ describe("the note's words after their move to src/copy.ts", () => {
     let dealOpen = "";
     let drawMarked = "";
     let stopTick = Infinity;
+    let deadline = -1;
+    const payments: number[] = [];
+    const reminders: number[] = [];
 
     for (let t = 1; t <= 10500 && t <= stopTick; t++) {
       night.engine.step(1);
+      const game = world.game;
+      if (game.view?.handNumber === 2) {
+        if (deadline < 0 && game.pending?.actor === "You" && game.pending.what === "ante") {
+          deadline = game.waitingSince + Math.round(config.game.anteNudgeSeconds[0] * config.clock.tickHz);
+          expect(game.nextNudgeTick).toBe(deadline);
+        }
+        for (const e of game.happenings) {
+          if (e.kind === "ante_paid" && e.seat === "You") payments.push(e.tick);
+          if (e.kind === "nudge_due" && e.about === "ante") reminders.push(e.tick);
+        }
+      }
       const tl = tableLine(world, config.game.stackValue);
       if (t === 1) tick1 = tl;
       if (!dealOpen && tl === BEFORE.dealOpen) dealOpen = tl;
@@ -138,8 +152,40 @@ describe("the note's words after their move to src/copy.ts", () => {
     expect(dealOpen).toBe(BEFORE.dealOpen);
     expect(drawMarked).toBe(BEFORE.drawMarked);
     expect(pageWordMismatches).toEqual([]);
+    expect(payments).toHaveLength(1);
+    expect(payments[0]).toBeLessThan(deadline);
+    expect(reminders).toEqual([]);
     expect(sequence).toEqual(EXPECTED_SPOKEN_SEQUENCE);
     expect(gotAtLinePlus5).toEqual(BEFORE.atLinePlus5);
+  }, 120000);
+
+  it("keeps Sal's exact first reminder when the same player waits on the second ante", () => {
+    const { engine } = startNight({ preset: "hand.whole", seed: config.seed });
+    const world = engine.world;
+    let deadline = -1;
+    const reminders: number[] = [];
+    while (world.tick < 10500) {
+      engine.step(1);
+      if (world.game.view?.handNumber !== 2) continue;
+      // Leave the opening hand untouched; do not push the second ante.
+      world.hands.autoplay = false;
+      const { pending, waitingSince, happenings } = world.game;
+      if (deadline < 0 && pending?.actor === "You" && pending.what === "ante") {
+        deadline = waitingSince + Math.round(config.game.anteNudgeSeconds[0] * config.clock.tickHz);
+      }
+      for (const e of happenings) {
+        if (e.kind === "ante_paid" && e.seat === "You") throw Error("Idle player paid an ante");
+        if (e.kind === "nudge_due" && e.about === "ante") reminders.push(e.tick);
+      }
+      const line = world.talk.speaking.find((s) => s.lineId === "A1.10" && s.what === "line");
+      if (!line || world.tick !== line.startTick + 5) continue;
+      expect(deadline).toBeGreaterThan(0);
+      expect(reminders).toEqual([deadline]);
+      expect([line.speaker, line.startTick, line.endTick - line.startTick]).toEqual(["Sal", deadline, 132]);
+      expect(tableLine(world, config.game.stackValue)).toBe("Hand 2, ante | pot $30 | you $190 | You: ante | Sal: One stack past the line, new guy.");
+      return;
+    }
+    throw Error("No spoken reminder for the unpaid second ante");
   }, 120000);
 
   it("the line names the player's cards only from the tick his fifth card has come to rest (B163)", () => {
