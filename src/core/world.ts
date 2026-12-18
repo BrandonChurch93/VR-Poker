@@ -398,6 +398,11 @@ export interface Before {
   span?: number;
 }
 
+/** One to eight round-ended segments of the seated torso, in room metres. Same order at both ticks. */
+export interface DrawnTrunk {
+  rods: { a: Vec3; b: Vec3; r: number }[];
+}
+
 export interface ManState {
   /** This step's drawn contact points in room metres. No point for an absent prop. */
   own?: { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
@@ -633,6 +638,13 @@ export interface ManState {
    * (tests/scene.sal.cigar-drawn.test.ts). Left out by a sum that gives none.
    */
   headDrawn?: { p: Vec3; q: [number, number, number, number]; halfM: Vec3; radiusM: number; mouth?: Vec3; cigar?: { p: Vec3; atMouth: boolean }; next?: { p: Vec3; q: [number, number, number, number]; mouth?: Vec3 } };
+  /**
+   * Like headDrawn, derived lazily by the man's system, non-enumerable and absent from takes.
+   * The table steps before the men: when stepping to t, it reads next (t) on the slice for t - 1.
+   * Neither the prediction nor the slice itself is guaranteed, e.g. on a restored first tick.
+   * A reader must keep its old collision fallback when there is no usable slice.
+   */
+  trunkDrawn?: DrawnTrunk & { next?: DrawnTrunk };
   /** What happened since the last puppet step and has not been answered yet. */
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string; when?: "cards" }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
