@@ -58,6 +58,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 804, Dec 18, 2026, 1:39:56.862 PM MT. Decision needed: None. Attached VR Poker - Working Look 2306 - Before leaving VR on hand two, 2307 - Same five after returning to VR, 2308 - Controllers back before the ante, each 896x504 JPG in grabT/out/work/lead/Status804/. Local T6 WebXR emulator, not a Quest. Attached the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (195431966 bytes), not a new recording.
+
 - Status 803, Dec 18, 2026, 1:29:34.947 PM MT. Decision needed: None. Attached VR Poker - Working Look 2304 - Regripping the second glass and 2305 - Checking after the draw, 896x504 JPGs (130107 and 123067 bytes) in grabT/out/work/lead/Status803. Local T6 WebXR jointed hands, not hardware. Also attached the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (195431966 bytes). That movie does not show this test.
 
 - Status 802, Dec 18, 2026, 1:18:27.888 PM MT. Decision needed: None. VR Poker - Working Look 2300 Showdown for the keys, 2301 Sal gathers the cards, 2302 Keys stay in the pot and 2303 A fresh deal after the tie. Four 1152x648 JPGs of the private test on 8ea048443, 231151 / 229332 / 226508 / 227929 bytes under grabT/out/work/lead/Status802. Attached with the older VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (195431966 bytes). The new tie is not in the movie or on the live T6 page.
@@ -1083,13 +1085,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 1:30 PM MT
+- Tick: Dec 18, 2026, 1:42 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 289 h 01 min (open); phase 4 289 h 01 min (open); phase 5 289 h 01 min (open); phase 6 64 h 16 min (open); phase 7 64 h 16 min (open).
-- Last status: Dec 18, 2026, 1:29 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 289 h 13 min (open); phase 4 289 h 13 min (open); phase 5 289 h 13 min (open); phase 6 64 h 28 min (open); phase 7 64 h 28 min (open).
+- Last status: Dec 18, 2026, 1:39 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -1140,6 +1142,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 18, 1:41 PM MT. MEASURED 842 closed charges, 501 eleven_v4 for 16909, 341 effects for 8498, sum 25407 of 25000 explicitly authorized (+407). SHA256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc. Prior audit in audio/records/PHASE5-GATE.md: 117 unused takes, 4162 credits. No new paid calls. The played-sound lists record the coverage gap at tape.load.
 
 - Dec 18, 1:20 PM MT. MEASURED 842 ledger entries, 501 eleven_v4 for 16909 and 341 effects for 8498. SHA256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc unchanged. The authorized amount remains 25000, not the higher number in cap. Already 407 over. paidCallsOpen=false, no new purchases. The wordless cues and tape.load are not approved substitutes.
 
@@ -4224,6 +4228,14 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11818. MEASURED B11795/split-base.json 36/36 across six files. B11795/split-award.log: heap exhaustion after 22 passes out of 43, not a pass. Change only retention of full, single-use traces on detached scratch, keep shared baselines and A, and run all 43 assertions unfiltered. Verified 16 loose historical journal blobs in pack 50a0dcc1b6b3b0538d4c516ae9e2d8aa5b461978 before removing duplicate loose storage, all 16 still readable. 87 MiB to 152 MiB available, below the 5 GB capture floor. No history rewrite.
 - B11819 and B11820. Move untouched 03 from the occupied men worker to hand preview after its present controls. Preserve the unrun part of 13. Ask talk to trace the missing Donnie F1.45 and the shorter B13 sequence with no change to lines or assertions.
 
+- B11821 to B11823. MEASURED from Status804/T6-fresh/20261218-{J-t11117,C-t3589}.log on T6, seed 2, in the local emulator. J, after the 320 mm lean: fold 9196, ante 10156 and five new cards (51,29,9,27,1). Left and re-entered at 11107, still the player's turn, hand 2, $160 left, $50 in pot. C: returned at 3579 before the first ante, $200/$30. First deliberate hold stack.You.14 visible at 3643, money unchanged at 3684. In both, origin, game, hands, money and pending action agree before, outside and back; one unavailable tracking frame and nine tracked, zero unasked presses, grips or moves. No hardware claim.
+- B11824. MEASURED B11817-full.json 100/108. All eight failures are table.restcast without the table models. Restore four exact model inputs and run that file alone, then the whole lighter control. Do not count a missing model as a pass, or modify its test to allow it.
+- B11825 and B11826. Keep SH2, LH and PIN2 (the dealer's slide back) separate from the price and lighter work. Review the test-only patch that counts face reads for the carried glass by caller. No allowance for an incidental read. Keep the other movement failures open.
+- B11827 to B11829. Take the unfiltered files one at a time where joining them hits a resource guard. Four 19 file solos reported 9 passes; this does not erase the failed group. Wager keeps the men and sheet solos. Keep F1.11 and F1.12 separate. The lead retains the check of every betting event and its time.
+- B11830. Refresh played-file lists from the generator, preserve the missing tape.load row. Use a per-night pending hand in the event harness and the fixed knock rule in the hand harness. Avoid the accidental font-size match in the hair map provenance; do not redraw or replace assets. Check generated lists, types and six whole files separately.
+- B11831 and B11832. Sixteen T6 inputs sent to table20, archive SHA256 11726bdd21748d195a352efb5a7877f1baea482448bb4328505f2c53483cd641. After receipt compared the entire duplicate local archive to originals and recovered 42 MiB. Non-render tests only there down to 5100000 KiB; RAM guards unchanged. No further assets or render waiver. v3i3 withdrawn: owner reports 30 of 147 red vs 20 on v3i1. No hip or lap fitting.
+- B11833. MEASURED B11734 and B11739. All three 307-row records have the same seat, move, amount and order SHA1 703a8bf900a08c81e787c0b92626e98ef1781bc0. Cancellation control equals T6 byte for byte. On hand 7 the player paid at 39579. Without retirement of old turn prompts Sal still called A3.10 at 39858, then B1.09 at 39948. With retirement he starts B1.09 at 39858. Hand 9 also shed an unneeded A3.07. Against 505, turning retirement off restores the first 281 exact times but there are still 3 and 4 ticks of difference from deal_started at 69168 and hand_ended at 73532 respectively. Trace those before changing a pin. No return to asking for money already paid.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4351,6 +4363,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 1:41 PM MT. The player can return to the same ante or betting turn in the emulator. Physical Quest unknown, embedded immersive permission still denied. Full awards, spare lighter, named stack, glass cancellation and hand switch, caption placement and CPU budget, final 3-4 ticks in historical betting control, movement and talk regressions and the unrun files remain. No new purchase or deployment. No closing gate passed.
 
 - Dec 18, 1:31 PM MT. Verify named lighter in the shop, game and sound, then regenerate and compare the sound indexes. Test the full award file, the candidate geometry and keyed hair inputs. Keep the partial partitions, timing overruns and genuine failures distinct: held/shown fans, contacts, Sal's movement, glass and watch, siren, wordless sounds, reserve, E4.09, shuffle and budget. Whole-game and release checks still open. The last guest check denied embedded XR; real Quest UNKNOWN. No second public host, no paid call, no quality round.
 
@@ -4897,6 +4911,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 1:41 PM MT. Under the lead lock: 64284 all 43 early-award cases, YW in progress, 1470 s limit from 1:33:32; then 46844 seated/slap narrow compiler (65 s), 99361 restcast alone and with the lighter set, 46395 B11830 compiler and six files. 76166 done, see B11824. 141 MiB free on lead: no local rendering.
+
 - Dec 18, 1:31 PM MT. 37917 and 40035 ended (B11811/B11818). 46844 full seated and sound cases finished, narrow compiler pending. 76166 lighter narrow compiler passed, Vitest in progress. 57968 has no installed /usr/bin/time and cannot start the test. 64284 is the same unfiltered B11818 using shell timing under the lead lock, expected 735 s, 1470 s limit after lock. No local render.
 
 - Dec 18, 1:20 PM MT. 37929, 90448 and the narrow 99572 ended; full typecheck exit 137. Private shader and Chromium tie jobs complete (Status802). 40035 is the B11795 smaller rerun, six controls first (535 s limit after lock), then the award file. Job 37917 queued at 1:19 PM MT behind the single local test lock: B11806, allow 175 s of work, maximum 350 s after lock. No renders on the lead host.
@@ -5391,6 +5407,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 1:41 PM MT. Confirmed ten running. Reports every 20 min; deadlines PM MT: seat_input_tester 01/11a 2:25, hand_preview_operator 02/15/21 and 03 3:29, men_builder 13/11b 3:20, whole_game_joiner 04/14 3:11, table_builder_twenty 05/19 3:20, talk_builder 06/18/11c 3:27, table_builder_twentyone 07/20 3:21, shop_wire_builder 08/16 3:32, wager_browser_tester 09/17 and 19 solos 3:09, shop_builder 10/12 3:10. Shard 13 stopped by guard at 1:39:43: 13 of 61 files finished, 23 failures of 118 tests, men.emptyhold cut, 47 unstarted. Keep Vince's contact trace and smaller groups running. 03 has not been run by men.
 
 - Dec 18, 1:31 PM MT. Ten confirmed running, 20 min reports. Deadlines MT: seat_input_tester 01/11a 2:25, hand_preview_operator 02/15/21 and reassigned 03 3:29, men_builder 13/11b and Vince contact 3:20, whole_game_joiner 04/14 3:11, table_builder_twenty 05/19 3:20, talk_builder 06/18/11c 3:27, table_builder_twentyone 07/20 3:21, shop_wire_builder 08/16 3:12, wager_browser_tester 09/17 and 19 solos 3:09, shop_builder 10/12 3:10 PM. Talk reports wordless 44/47 alone, hand preview reports five reproduced failures on 15. Verify before adopting. No additional worker.
 
@@ -7743,6 +7761,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 1:41 PM MT. Fetched and fast-forward checked main 691dd513c0c4409a198dd51308a1cf5ae138a6bb. Only Status 804 progress and clock to main. No change to the public player. Keep gameplay off main until Look lock.
+
 - Dec 18, 1:31 PM MT. Fetched and fast-forward checked main a7ec80f45620a9e3306f4b0efca388c38af4eb00. Status 803 journal and clock only to main. Gameplay stays on the separate play line pending Look lock.
 
 - Dec 18, 1:20 PM MT. Fetch and fast-forward check recovered, origin/main 2a1a18b7b, local journal 335d5ba86. Push 801 and 802 together, only kit/PROGRESS.md and kit/CLOCK.json; no game merge or force. The private play line is separate from this record.
@@ -8233,6 +8253,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026, 1:39:56.862 PM MT. Status 804 directly to Brandon, 10m21.915s after 803. Three local T6 emulator pictures and existing whole-hand preview. Routine notice suppressed, none held. Next window 1:49:56.862 to 2:09:56.862 PM MT. After compaction checked approved out copy 14/14 keys, 15/15 hashes, 16/16 blobs vs 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798; rules, addenda and shared tree IDs match journal main. Rechecked progress, kit, jobs, running owners, ledger and clock. Brandon directs, no mail to former manager.
 
 - Dec 18, 2026, 1:29:34.947 PM MT. Status 803 directly to Brandon, 11m07.059s after 802. Two T6 hand emulator views and the existing preview. Routine notice suppressed, none held. Next window 1:39:34.947 to 1:59:34.947 PM MT. After compaction: out copy 14/14 keys, 15/15 SHA-256 checks, 16/16 blobs vs tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Reviewed instructions, journal, shared rules, all addenda, phase files and owner jobs; journal and original rules trees identical. No change in directs: Tripo only, gameplay first, no former manager, no paid calls.
 
