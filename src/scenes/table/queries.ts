@@ -576,6 +576,30 @@ const keepsPastOf = (at: readonly [number, number]): ((laid: Thing) => number) |
     return out >= 0 && near >= 0 ? Math.max(SHORT_UNREAD, Math.min(out, near)) : 0;
   };
 };
+/**
+ * HIS MONEY ASKED SHORT OF HIS LINE IS ANSWERED A PLACE SHORT OF IT (the lead's B11369, Dec 18, 2026: "Aim for
+ * nearest legal same-side place for a gentle requested set-down on our side rather than suppressing bets,
+ * teleporting or zeroing motion. ... The line and 1.2s rule do not change."). The other way of keepsPastOf,
+ * above, for his stacks. MEASURED before this on 96755be839 (tests/table.money-sameside-live.test.ts: the real
+ * engine, table and mouse, seeds 2, 5 and 9, his open turn before the draw, the bound's flag off and on): he
+ * takes a stack from his pile, the pointer goes to Vince's roll at (-0.2655, 0.0080), short of his line, and the
+ * button comes up: the answer here was (-0.3025, -0.0514), 70.0 mm off and past his line (the far half of the
+ * felt); the stack came to rest there, the move reader told push_stacks 1 after game.commitSeconds and the game
+ * said bet (seeds 2 and 9) or call (seed 5), 1 stack, 10 dollars, the stack the pot's. Out of turn the game
+ * refused it and the table took the stack back to his pile. So for a stack of his asked short of his line a place
+ * past it is barred, and the bar says how far about it every place is past the line too: the answer is the
+ * nearest free place on the side he asked. The line is the game's own (money.ts, isPastLineOf, the player's:
+ * inside the ring, or on the far half of the felt), read at the thing's middle as the move reader reads it
+ * (src/hands/table-port.ts, pastTheLine). A stack asked past his line is answered as before: his bet is his.
+ * One function for every call and nothing made by it (tests/table.steady-alloc).
+ */
+const shortOfHisLine = (laid: Thing): number => {
+  const f = SEATS.You.facing;
+  const out = hyp2(laid.p[0], laid.p[2]) - LINE.radius;
+  const near = -f[0] * laid.p[0] - f[1] * laid.p[2];
+  return out >= 0 && near >= 0 ? 0 : Math.max(SHORT_UNREAD, -out, -near);
+};
+const keepsShortOf = (at: readonly [number, number]): ((laid: Thing) => number) | undefined => (isPastLineOf("You", [at[0], at[1]]) ? undefined : shortOfHisLine);
 const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM: number, tally: { rings: number; read: number } | undefined): [number, number] | null => {
   const room = Number.isFinite(roomM) && roomM > 0 ? roomM : 0;
   if (id === FAN_ID) {
@@ -640,7 +664,7 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
       const atHome = ownHome();
       if (atHome) return atHome;
     }
-    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true, ready, short: t.kind === "card" && own === "You" ? keepsPastOf(at) : undefined });
+    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true, ready, short: t.kind === "card" && own === "You" ? keepsPastOf(at) : !notMoney && own === "You" ? keepsShortOf(at) : undefined });
   }
   // One of the five let-go things (B1658, 1): only a place where the let-go leaves it. Asked within 1 mm of
   // its home, its home. Else the asked place where it stays; else the nearer of its home (where a thing let
@@ -658,7 +682,11 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
     for (let k = 0; k < 8; k++) if (rankingHomeFrom(things, t, x + room * Math.cos((k * Math.PI) / 4), z + room * Math.sin((k * Math.PI) / 4)) !== null) return true;
     return false;
   };
-  const short = (g: Thing, outline: Flat[]): number => leaves(g, outline) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0);
+  // His roll and his car keys asked short of his line: no place past it (keepsShortOf, above; B11369). MEASURED
+  // before this (the same test, rows 12 and 13): his roll asked (-0.2655, 0.0080) was answered (-0.1959, -0.0059),
+  // read push_stacks 5 and the game said his bet; his keys were answered (-0.3205, -0.0555) and read stake_keys.
+  const sameSide = (t.kind === "roll" || t.kind === "keys") && own === "You" ? keepsShortOf(at) : undefined;
+  const short = (g: Thing, outline: Flat[]): number => leaves(g, outline) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0) || (sameSide ? sameSide(g) : 0);
   // With room asked for no home is read: the asked place and the rings are one reading.
   if (room > 0) return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, roomM: room, tally, one: true, ready });
   const asked = freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, askedOnly: true, short, roomM: room, tally, one: true, ready });
