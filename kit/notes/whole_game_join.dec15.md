@@ -1281,3 +1281,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED probe poses give thumb 0.02, index 0.5, middle 1.5 mm on the 14 stood ticks and cut skin on 36 ticks between; held back per B12014. STATED: now testing a stepped fan with the turn spread over the same 13 steps (probe only, no source changed, nothing pushed but this note).
 
 - 4:51 PM MT B12014 bench finding (private test, clean T7 scratch, no source changed): MEASURED Tests 2 failed | 3 passed; stock show steps 98.4 mm / 45.2 deg a step (bars 60 / 30); turn spread over the same 13 steps 58.2 mm / 26.5 deg, left wrist 57.1 mm. Live draw path UNKNOWN. Mail 2447 sent.
+
+- 4:59 PM MT B12024 live trial of the stepped show (scratch diff V1: played.ts step map + cards.ts whole share; applied and restored on the T7 scratch): MEASURED private live finding clean T7 5 failed | 3 passed, V1 2 failed | 6 passed; held card step 58.3 mm / 26.5 deg, left wrist 57.2 mm; through a card on held ticks 0 (T7: 5). Stock rows under V1: salshowturn 1 failed, salshowplays 2 failed (pins of the stock steps). Mail 2448 sent.
