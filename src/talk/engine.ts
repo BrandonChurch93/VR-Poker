@@ -6,7 +6,7 @@ import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import { createRandom, type Stream } from "../core/random";
 import { LINE, MOMENT, MOMENT_OF_ENTRY, REPLIES, type Entry, type LineRow, type Moment } from "./data";
 import { blankView, firstNightMemory, MEN, type Happening, type HandKind, type Man, type Said, type Seat, type TableView, type TalkMemory } from "./facts";
-import { endOfWordTick, silentSeconds } from "./captions";
+import { endOfWordTick, silentSeconds, wordTimesOf } from "./captions";
 import { conditionTrue, type ConditionFacts } from "./conditions";
 import { ROWS_BY_KIND, RESUME_LINE, LOU_LINES, NUDGES_BETWEEN_MEN, type Ctx, type Fire, type TriggerRow } from "./triggers";
 import { SIREN_MOMENT, SIREN_SOUND, TUNING } from "./tuning";
@@ -164,6 +164,13 @@ interface Voice {
   cut: boolean;
   /** The game has already been told to wait for this line (block A4). */
   nudged: boolean;
+  /**
+   * Its length was taken from its loaded voice file: the sound said it was in when the row started (or on the
+   * night's first step, readAgain()) and gave the file's own seconds. False for a row said silent with its
+   * caption, whatever its silent length comes to, and it stays false if the file comes in later: the row is
+   * still the silent one. Only a row with this set is stopped by the file's own word times.
+   */
+  fromFile: boolean;
 }
 
 /** A line asked for from outside the game's rules (the address's `line`, the review menu). */
@@ -422,6 +429,8 @@ export const createTalk = (options: TalkOptions): Talk => {
   const ready = (lineId: string) => !options.lineReady || options.lineReady(lineId);
   /** The one place a line's length is read: the voice file's measured length, or the silent length of kit/11, section 6. */
   const lengthTicks = (lineId: string, silent = false) => Math.max(1, ticks((silent ? undefined : options.lineSeconds?.(lineId)) ?? silentSeconds(lineId, cfg)));
+  /** Is the length lengthTicks() gives a row started as `loaded` its voice file's own? Read where the row starts, and nowhere later. */
+  const lengthIsTheFiles = (lineId: string, loaded: boolean) => loaded && options.lineSeconds?.(lineId) !== undefined;
   /** The one place that says on which tick a sound "under the line" begins (the lead's B4741 and B4759 (2), Dec 9,
    *  2026): the EARLIER of two ticks, the line's share TUNING.underLineAt and the tick that lets the sound end with
    *  the line (the line's ticks less the sound's ticks in the talk), and never before the share
@@ -738,7 +747,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     // A line that is called while its sound is not loaded is said silent with its caption, for its silent length.
     const loaded = ready(item.lineId);
     const end = now + lengthTicks(item.lineId, !loaded);
-    speaking.push({ lineId: item.lineId, speaker: row.speaker as Man, start: now, end, level: play.level, play, under, cut: false, nudged: false });
+    speaking.push({ lineId: item.lineId, speaker: row.speaker as Man, start: now, end, level: play.level, play, under, cut: false, nudged: false, fromFile: lengthIsTheFiles(item.lineId, loaded) });
     emit(play, item, row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound", now, end);
     out[out.length - 1].speaker = row.speaker as Man;
     /** True where this row's end sets the ante nudges' clock (below). */
@@ -841,7 +850,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     const loaded = ready(a.lineId);
     const end = now + lengthTicks(a.lineId, !loaded);
     const play: Play = { seq: -1, moment: ASKED_MOMENT, level: 1, cause: a.cause, raised: a.raised, items: [], idx: 0, started: true, lastStart: now, lastEnd: end, kind: "plain", paused: false, pausedHand: 0, resumes: 0, reason: ASKED_WHY, keepUntilHand: 0, ahead: true, held: false, cutsIn: false };
-    speaking.push({ lineId: a.lineId, speaker: row.speaker as Man, start: now, end, level: 1, play, under: false, cut: false, nudged: false });
+    speaking.push({ lineId: a.lineId, speaker: row.speaker as Man, start: now, end, level: 1, play, under: false, cut: false, nudged: false, fromFile: lengthIsTheFiles(a.lineId, loaded) });
     out.push({
       what: row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound",
       lineId: a.lineId,
@@ -890,6 +899,8 @@ export const createTalk = (options: TalkOptions): Talk => {
       const old = v.end;
       const end = v.start + lengthTicks(v.lineId, false);
       v.end = end;
+      // The row is now the one said with its file, on the tick it started on.
+      v.fromFile = lengthIsTheFiles(v.lineId, true);
       said.endTick = end;
       delete said.notLoaded;
       if (!v.under && v.play.lastEnd === old) v.play.lastEnd = end;
@@ -1148,7 +1159,8 @@ export const createTalk = (options: TalkOptions): Talk => {
             }
             if (!main.cut) {
               main.cut = true;
-              main.end = endOfWordTick(main.lineId, main.start, main.end, now);
+              // A row that started with its loaded voice file stops by the file's own word times; any other by characters.
+              main.end = endOfWordTick(main.lineId, main.start, main.end, now, main.fromFile ? wordTimesOf(main.lineId) : null, cfg);
               out.push({ what: "stop", lineId: main.lineId, speaker: main.speaker, tick: main.end, endTick: main.end, moment: main.play.moment.id, level: main.level, reason: `stopped at the end of the word for a line of level ${head.level} (${head.moment.id})`, cause: main.play.cause, setOffTick: main.play.raised, lands: "", act: "" });
               if (queue.includes(main.play)) drop(main.play, "cut by a line of level 1 or 2 and dropped for the night");
             }

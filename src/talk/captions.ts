@@ -330,14 +330,39 @@ export const captionParts = (lineId: string, startTick: number, endTick: number,
   return parts;
 };
 
+/** A time of a voice file in ticks from the line's start, held to a millionth of a tick so a time that falls on a tick is that tick. */
+const wordTick = (seconds: number, hz: number): number => Math.round(seconds * hz * 1e6) / 1e6;
+
 /**
  * The tick at which a line being said can be stopped: the end of the word being said
- * (kit/11-TALK.md, section 4, Interruption). Without a voice file the words are spread evenly
- * over the line's time by characters. The caption ends on the same tick.
+ * (kit/11-TALK.md, section 4, Interruption). The caption ends on the same tick.
+ * `times`: the checked word times of a line that is being said with its voice file (wordTimesOf). With them
+ * the word is the file's own:
+ *   - a word is being said on `now` when it has begun before `now` and has not ended by it; the stop is then
+ *     the first tick on which it has ended;
+ *   - where that tick would fall after the next word has begun (the two words touch in the file and the end is
+ *     between two ticks), the stop is the tick before it, so that no part of the next word is said: at most
+ *     one tick of the word's own end is given up, and the stop is never before `now`;
+ *   - between two words, before the first and after the last, the stop is `now` itself.
+ * Without them (no list of sounds read, no checked times for the row, a line said silent with its caption)
+ * the words are spread evenly over the line's time by characters, as before the times were read.
  */
-export const endOfWordTick = (lineId: string, startTick: number, endTick: number, now: number): number => {
+export const endOfWordTick = (lineId: string, startTick: number, endTick: number, now: number, times: readonly WordTime[] | null = null, c: ShowcaseConfig = config): number => {
   const row = LINE.get(lineId);
   if (!row || row.kind !== "line" || endTick <= startTick) return Math.min(Math.max(now, startTick), endTick);
+  if (times) {
+    const hz = c.clock.tickHz;
+    const at = now - startTick;
+    for (let i = 0; i < times.length; i++) {
+      if (at <= wordTick(times[i].start, hz)) break;
+      const ends = wordTick(times[i].end, hz);
+      if (at >= ends) continue;
+      const next = i + 1 < times.length ? wordTick(times[i + 1].start, hz) : Infinity;
+      const stop = Math.ceil(ends) > next ? Math.floor(ends) : Math.ceil(ends);
+      return Math.min(endTick, Math.max(now, startTick + stop));
+    }
+    return Math.min(endTick, Math.max(now, startTick));
+  }
   const text = row.spoken;
   const at = Math.floor(((now - startTick) / (endTick - startTick)) * text.length);
   let space = text.indexOf(" ", Math.max(0, at));
