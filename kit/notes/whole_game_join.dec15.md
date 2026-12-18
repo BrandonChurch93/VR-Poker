@@ -972,3 +972,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED, VF a39834977109 (current game + men's 1f61f8f945 + top-up patch + tight Sal + clause): tsc 0, seed 22 whole night exit 0, count-off runs 0; men.vincecall4 + fixtures 12 passed.
 - MEASURED: autoplay-tick, noticed-push, shortcut-tick each 1 landing-pin failure, byte-same on CG, FX-alone and FXA: inherited from the current game, not from the top-up patch. No pin changed. Parent 39021f5312 run queued.
 - MEASURED, dispatch probe seed 22 before/after: each of the top-up tick's 4 events on the game's list 1 tick, said again 0, list empty on +1, sounds 2 on +0 and 0 after in both; only the two +0 rows differ. Interrupted raise alone on CG: 1 passed, 25.72 s.
+
+### 5:18 PM MT Dec 17: B11033/B11048 private rows (nothing public)
+- MEASURED: new private test tests/table.topup-line-once.test.ts (real night seed 22; each line between top-up and payment once on the list, both systems N and N+1, heard once, debit once): with the index.ts patch 2 passed, 20 wrong things x 2 missed 0; on the base red with 6 faults (kept 1 not 3, table pot, table count).
+- MEASURED: player's old payment rule (top-up, notice, the player's engine payment: shown 3) is the same on the base and with the patch.
+- MEASURED: autoplay-tick and noticed-push pins already red on 39021f5312, pass on 6cd0f3566; clock steps at shuffle_started (-70, -62, -68; -20), intervals same in all 18 rows. shortcut-tick red from the lead's patch (13 fewer lines said, 126 of 126 other events in order); one row's way 253 -> 250 ticks, cause UNKNOWN. No pin changed.
+- MEASURED: FXA whole night seed 3 exit 0; interrupted raise alone on CG 1 passed, 25.72 s.
