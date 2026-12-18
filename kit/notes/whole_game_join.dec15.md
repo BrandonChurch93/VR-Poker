@@ -1026,3 +1026,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 ### 9:17 PM Dec 17: B11201 (heartbeat)
 - MEASURED: OP5 (P 5550eed4ac + lead's patch, no commit) 22 patch files run: 7 files ended so far, shop.by-hands 164 passed, 2 red; the other 6 passed.
 - Queued on the one lane: first-parent search for where table.debit-tick, men.salfine and hands.letgo-named first go red; then talk.siren on OP5 and P. No source or test edit, no push but this note.
+
+### 9:31 PM Dec 17: B11201/B11209 first-red search (heartbeat)
+- MEASURED, first-parent up to P 5550eed4ac, each commit's own test: table.debit-tick last pass f116745af1, first red 9aef0d7da1 (talk: ante reminders from the dealer's wait); men.salfine last pass 2421c62240, first red merge 57a868d941 (talk: men pay before the ante warning).
+- MEASURED: OP5 patch files 22: 545 passed, 3 red (shop.by-hands 2, shop.clipzone 1); OP4 passed both files. hands.letgo-named passes on f116745af1; search still running. Siren not yet run. No source or test edit.
