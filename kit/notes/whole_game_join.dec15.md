@@ -1079,3 +1079,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 1:19 AM Dec 18, B11369 (private scratch on 96755be839, nothing joined or pushed but this note). STATED handoff: queries.ts placeNear gives his stack no line bar, so a place asked short of his line over another man's money is answered past it; moves.ts then reads it as push_stacks.
 - MEASURED, new live regression (real engine, table, mouse; 14 rows): stock 10 failed, 4 passed; trial v1 (queries.ts only, 26 changed lines, 01b693d7f8) 12 passed, 2 failed (his roll and his keys, another branch); tsc exit 0.
 - Trial v2 (adds roll and keys, a283958ab9) and the existing suites on it are running. A real headset is UNKNOWN.
+
+- 1:37 AM Dec 18, B11369/B11376 (private scratch, nothing joined). MEASURED trial v2 (queries.ts a283958ab9: his stack, roll, keys asked short of his line get no place past it): the 14 live rows 14 passed (stock 10 failed); tsc exit 0.
+- MEASURED on v2, existing files: table.freeplace 4 failed, table.namedplace 8 failed, table.steady-alloc 1 failed (0.19 MB against the 0.14 bar; the place rule called 3,170 times against 1,707); all three exit 0 on stock. hands.letgo-named 2 failed on both, same messages. Exit 0 on v2: sameplace, letgo, letgorule, mouse-freeplace, reach-two, hands.bet, betspots, betpile-men, moneydrop.
+- Lead's B11376: a two-test oracle patch is being run against v2 and stock. B11380 (his card): regression only, not started. A real headset is UNKNOWN.
