@@ -58,6 +58,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 816, Dec 18, 2026, 3:46 PM MT, stamped 3:46:38.797 PM. Decision needed: None. Attached VR Poker - Working Look 2340 - Tracking drops before the ante and 2341 - Closed hand returns empty, 896x504.jpg, then 2342 - Ten dollars still in hand and 2343 - Calling with two tens, 1024x576.jpg. T7 private controller emulator and stepped desktop from grabT/out/work/lead/Status816. All four compared to their capture hashes before sharing. Reattached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, earlier finished recording. Live T6 unchanged.
 - Status 815, Dec 18, 2026, 3:36 PM MT, stamped 3:36:27.496 PM. Decision needed: None. Attached VR Poker - Working Look 2336 - Three antes before yours, 2337 - Ten dollars in the left hand, 2338 - Reading the five cards, 2339 - Lowering the hand after checking, each 1024x576.jpg. Private T7 desktop, grabT/out/work/lead/Status815. Reattached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier finished 167 s H.264/AAC, 195431966 bytes). Public T6 unchanged.
 - Status 814, Dec 18, 2026, 3:25 PM MT, clock stamp 3:26:00.945 PM. Decision needed: None. Attached VR Poker - Working Look 2334 - Checking after the trade - 896x504.jpg and VR Poker - Working Look 2335 - Next deal after folding - 896x504.jpg (private T7 controller emulator, grabT/out/work/lead/Status814, matched the two capture hashes). Reattached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier finished 167 s H.264/AAC, 195431966 bytes). Public T6 unchanged.
 
@@ -1106,13 +1107,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 3:36 PM MT
+- Tick: Dec 18, 2026, 3:48 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 291 h 07 min (open); phase 4 291 h 07 min (open); phase 5 291 h 07 min (open); phase 6 66 h 22 min (open); phase 7 66 h 22 min (open).
-- Last status: Dec 18, 2026, 3:36 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 291 h 19 min (open); phase 4 291 h 19 min (open); phase 5 291 h 19 min (open); phase 6 66 h 34 min (open); phase 7 66 h 34 min (open).
+- Last status: Dec 18, 2026, 3:46 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4342,6 +4343,16 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11950. A clippers purchase can take a stack at 156 while a pending close on that same id resolves at 157. B11941-price-pair.tgz both hands. Finishing earlier legitimately picks the money up. Finishing later is safe. A fine has an analogous case at 797. An actual grab of Sal's money should still get his response. Hand operator to cancel stale selection narrowly and add tests for both hands and neighbouring ticks.
 - B11951. J7.pair.tgz on the standing T7 fan: carriage 9/10 to 10/10 but aim 0.997327 versus 0.999, and seed 38 clearance still fails on both. Isolate the diff, preserve the original tolerances. No combined pass.
 - B11952. MEASURED B11940 stock short pay, pay, raise end, raise run, call run, top-up pay logs total 16/16. Combined cadence hit outer 200 s limit (exit 124). Split the same stock file by seed 2/1987/3 and run each once with an independent bound, no change to the tests. Do not edit the tested code during the run.
+- B11953. Wordless bookkeeping missed a player's own show during a reaction. Received pk82.tar.xz SHA256 6ef935bc2e8b9dca052d74844cc0f124f5539433c24e2373bfbcca0e7654ef2c. STATED seed 19: player shows 45619, Vince F1.24 cut 45627, Sal A8.07 45630. Check the combined test and keep the game and script unchanged unless the stock case shows a defect.
+- B11954. Isolate the motion of the money from a fourth hand trial. MEASURED ten windows per tier, B11944-new vs B11954A, 1076 visible samples each: 124 changed, all y only; contacts 142 to 89 including 51 to 0 with rolls. No new intersecting pair at any tick. But new wrist peak 61.58/61.61 mm (rough/film) at 57264 and 69.34 on both at 59296. Not promoted. Keep stake, horizontal path, turn and timing.
+- B11955. MEASURED B11952-cadence-{2,1987,3}.log on the private line after cdffe049a with the third payer trial, not T7 clean. 155.69, 284.59, 234.29 s. 3/9, 2/9 and 7/9 failed. In break a roll, own/won penetrations 2.88/2.67 mm on seed 2, 2.72/2.97 on 1987. Seed 3 also has a won stack hit in break a roll, but its largest moves are take the keys (t100561 to 100578; left 237.46, right 33.40, elbow 70.11 mm). Separate the earlier faulty transitions from the split regression. Do not publish the split.
+- B11956. Send clean T6 to T7 patch and full 2162 src/test blob list to shop_wire_builder. Recheck both replacement paths and canceled discards. No change to replace four kept and one, or free recovery.
+- B11957. MEASURED T7 tab948.json SHA256 c5f11cc34b6d935f0c9cd0d451e85a730a5d5e5e6e2d74d03c5ba41a0c70318b. Browser tab switches at 4029 and 8479. One paid glass, stack.You.13 held through 8634, $180 left and $60 in the pot; $20 call once at 9134, show at 10122, hand two at 11835, $790 table total. Next: raise, fold and refused storage. Separate Status816/trace.log shows emulator left tracking loss 5169, closed return 5195, $190/pot $30, open 5213, by 6503 $180/$40 and five different cards. Not physical Quest or a real-time trial.
+- B11958. Whole-game owner to identify the unrun T7 gates without counting test names as passes. Stock penalties and incomplete or unmeasured checks stay on the list.
+- B11959. A static reach 139/162 mm short (HB18, STATED) does not establish that the clippers can never reach Sal's grey hair. Follow legal control and actor ranges instead of forcing contact.
+- B11960. Sent the B11956 delta to men_builder. Check interactions against kit 13 on the exact T7 actor path. Separate the actual body contact on lean-back, Donnie's roll and Vince's offer from stale pins and the sip rows. No time on head design.
+- B11961. STATED free-return attempt three: Donnie's fan and Vince's one card now clear but the second of the five to Vince still clips by 11.6 mm on two ticks. Leave it open. No fourth cap adjustment. Preserve the route for a control and test the separate no-room-at-home case.
+- B11962. Prepare a manifest comparison for unmodified T7 versus the live T6. Verify actual site bytes, host checks and browser evidence before changing even the existing address. Neither experiment is part of that candidate.
 
 ## Calls by the manager
 
@@ -4471,6 +4482,7 @@ none
 
 ## Open items
 
+- Dec 18, 3:46 PM MT. B11954 and B11955 are different faults, as are the keys reach and roll split. Keep all out of T7. Stale closes, free return, replacement, fan, actor reach, paid service, set-down and speech tests open. No freeze or all-green claim. Same public T6, XR frame denied, no extra host approval, physical headset UNKNOWN. Audio stopped, 25407 of 25000, including unused takes. Full gates, quality and reviews still due.
 - Dec 18, 3:36 PM MT. Separate pending-grab fine from roll intersections on B11944. T7 free returns, replacement, fan, ordinary rear change, named set-down speed, wrist bend, queue and speech interruptions open. Full gates, signed-out recheck, freeze, later quality and reviews remain. No funds authorized beyond 25000, 25407 already spent including 4162 unused, 23 gaps. No other address approved. Physical Quest UNKNOWN.
 - Dec 18, 3:26 PM MT. B11932 third trial under the ante wrist bound but still short of the full contact requirement. Keep failed payments on record. B11933 and B11937 card return versus replacement, B11929 ordinary cash, B11936 shop service, named put-down speed, wrist bend, clippers, full tests, signed-out recheck, freeze, later visual review and handover remain. T6 public, embedded immersive permission denied; physical Quest UNKNOWN. No more paid calls; 23 sound gaps, 25407 spent of 25000 authorized. No second address authorized.
 
@@ -5036,6 +5048,7 @@ none
 
 ## Running jobs
 
+- Dec 18, 3:48 PM MT. Lead jobs 61252 (cadence) and 58726 (B11954A) finished; all three stock seeds ran in bounds with failures, both trajectory measurement runs complete. Next B11954B in /home/user/workspace/VR-Poker-arc11954, ten windows per tier, expected under 50 s each, and B11953 tests. Shared lock /tmp/vrp-11010.MF8yv/lead-tests-b11598.lock. Under 5 GB free, no renders on this host. Separate workers testing B11950 and B11956 to B11962.
 - Dec 18, 3:36 PM MT. Lead lock in /tmp/vrp-11010.MF8yv: B11952 stock cadence (bash 61252, from 3:35:08, seed 2 then 1987 and 3, outer limits 310/490/490 s), B11944 payment replay (bash 92250, 3 of 4 complete, film trial queued). Logs in grabT/out/work/lead. Do not launch a render here (under 5 GB). Separate machines: B11948 two-stack call at live controls with stepping 600/1200 s; handoff, order, acting, card and speech controls.
 - Dec 18, 3:26 PM MT. Lead B11932c replay ended rough 12.83 s and film 14.05 s, B11940 seven stock files one at a time from 3:25:06, expected 100 s each limit 200. Short 8/8 and regular 1/1 complete. Follow with finite geometry replay 25 s limit 50 per tier, then transfer checks. No lead rendering while below 5 GB. Other machines: B11930 browser real time 890/1780 s, shop queue, acting and wordless controls, return and fan probes.
 
@@ -5555,6 +5568,7 @@ none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branc
 
 ## Running agents
 
+- Dec 18, 3:47 PM MT. Ten running by lookup, 20 min reports. PM MT limits: seat_input_tester 4:15 low call/show and tracking; hand_preview_operator 5:20 B11950 and B11955; men_builder 4:45 B11960, lean-back, roll and bowl; whole_game_joiner 4:55 B11938, B11958 and release evidence; table_builder_twenty 4:45 B11959; talk_builder 4:45 B11953; table_builder_twentyone 5:17 B11961 and fan; shop_wire_builder 4:58 B11956; wager_browser_tester 4:50 B11957 and B11962; shop_builder 5:04 paid service and Switch.
 - Dec 18, 3:36 PM MT. Ten active checked by lookup, report every 20 min. PM MT limits: seat_input_tester 4:15 low call/show and reconnect; hand_preview_operator 5:20 B11950 and B11941; men_builder 4:30 Donnie roll and Vince bowl; whole_game_joiner 4:55 B11938 named stroke and flat felt; table_builder_twenty 4:45 B11934 grey hair; talk_builder 4:45 wordless interruption; table_builder_twentyone 5:17 B11939 and B11951; shop_wire_builder 4:58 price release, discard and replacement; wager_browser_tester 4:50 B11948; shop_builder 5:04 B11936 and Switch.
 - Dec 18, 3:26 PM MT. Confirmed ten running by lookup, report every 20 min. PM MT deadlines: seat_input_tester 4:15 low call/show and real grip; hand_preview_operator 4:20 B11929 forks; men_builder 4:30 Donnie idle roll, Vince bowl; whole_game_joiner 4:55 B11938; table_builder_twenty 4:45 B11934; talk_builder 4:45 drawn probe and wordless; table_builder_twentyone 5:17 B11939 hand-aware free return and fan; shop_wire_builder 4:58 price release, discard and replacement path; wager_browser_tester 4:50 B11930; shop_builder 5:04 B11936 and Switch.
 
@@ -7928,6 +7942,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 3:48 PM MT. Fetched main 13ed4568a7fb9fa5c8f9f390dbd3bccb255f6b57. Status 816 clock and journal only. Private arc line 3f316552d plus unpromoted work. No gameplay on main.
 - Dec 18, 3:36 PM MT. Fetched main 44555a818b7f5e9ec240b0b8b2367e1ed772a82a. Status 815 clock and journal only. Lead/b11586-arc tip 3f316552df03d720617567d8181b82c2e0ccc2b7 plus local payment test. No gameplay push to main.
 - Dec 18, 3:26 PM MT. Fetched main b6c650970a671105e8659de410ad0bff7e3597cf. Status 814 journal and clock only; gameplay on lead/b11586-arc not main.
 
@@ -8441,6 +8456,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Session log
 
+- Dec 18, 2026, Status 816 sent 3:46 PM MT, stamp 3:46:38.797 PM, interval 10m11.301s. Next 3:56:38.797 to 4:16:38.797 PM MT. Routine notification suppressed, nothing held. B11953 to B11962. Rechecked all 14 keys, 15/15 SHA256 and 16/16 Git objects via verify797.iTh1Jr2F against 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Phase unchanged, no new spend, no quality time. Brandon directly.
 - Dec 18, 2026, Status 815 delivered 3:36 PM, stamped 3:36:27.496 PM MT. Gap 10m26.551s, next 3:46:27.496 to 4:06:27.496 PM. Routine suppression confirmed, none held. B11941 to B11952. Rechecked verify797.iTh1Jr2F, 14 keys, 15/15 SHA-256 and 16/16 Git objects in 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Earlier hand reattached. No phase, quality, audio expense or public site change.
 - Dec 18, 2026, Status 814 sent 3:25 PM, stamped 3:26:00.945 PM MT, gap 12m11.967s. Routine notification suppressed, none held. Next 3:36:00.945 to 3:56:00.945 PM MT. B11932 to B11940. Reverified all 14 keys on verify797.iTh1Jr2F, 15/15 SHA-256 entries and 16/16 Git objects against 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Latest finished hand reattached. No phase change, quality hours or spend.
 
