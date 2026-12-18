@@ -13,6 +13,7 @@ import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape
 import { moreOf } from "./system";
 import { handsTuning } from "./tuning";
 import { KINDS, plainRadius } from "../scenes/table/kinds";
+import { KNOCK } from "../scenes/table/queries";
 
 const SIZES: Record<string, { radius: number; halfHeight: number; flat: boolean }> = {
   card: { radius: 0.032, halfHeight: 0.0004, flat: true },
@@ -164,7 +165,10 @@ export const fakeTable = (c: ShowcaseConfig): FakeTable => {
   };
 
   const port: TablePort = {
-    layout: (): TableLayout => ({ feltY: L.feltY, tableRadius: L.tableRadius, lineRadius: L.lineRadius, menEyes: L.menEyes }),
+    layout: (): TableLayout => ({
+      feltY: L.feltY, tableRadius: L.tableRadius, lineRadius: L.lineRadius, menEyes: L.menEyes,
+      knock: { nearM: KNOCK.nearM, minSpeed: KNOCK.minSpeed },
+    }),
     shape: (world, id) => {
       const t = find(world, id);
       return t ? shapeOf(t) : null;

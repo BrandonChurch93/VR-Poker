@@ -477,7 +477,11 @@ export const realTablePort = (): TablePort => {
   const port: TablePort = {
     layout: (): TableLayout => {
       if (laid === null || laid.feltY !== TABLE.feltY || laid.tableRadius !== TABLE.radius || laid.lineRadius !== LINE.radius || laid.feltRadius !== TABLE.feltRadius || laid.railRise !== TABLE.railRise)
-        laid = deepFrozen<TableLayout>({ feltY: TABLE.feltY, tableRadius: TABLE.radius, lineRadius: LINE.radius, feltRadius: TABLE.feltRadius, railRise: TABLE.railRise, menEyes: { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") } });
+        laid = deepFrozen<TableLayout>({
+          feltY: TABLE.feltY, tableRadius: TABLE.radius, lineRadius: LINE.radius, feltRadius: TABLE.feltRadius, railRise: TABLE.railRise,
+          knock: { nearM: table.KNOCK.nearM, minSpeed: table.KNOCK.minSpeed },
+          menEyes: { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") },
+        });
       return laid;
     },
     shape: (world, id) => {

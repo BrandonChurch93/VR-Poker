@@ -67,6 +67,8 @@ export interface TableLayout {
   feltRadius?: number;
   /** Height of the leather rail above the felt (defaults to 0 when omitted). */
   railRise?: number;
+  /** The table's knock rule for a descending grip point (metres, metres/second). Omitted means unknown. */
+  knock?: { nearM: number; minSpeed: number };
   /** Where each man's eyes are, for "turned to face the men". */
   menEyes: Record<"Donnie" | "Vince" | "Sal", Vec3>;
 }

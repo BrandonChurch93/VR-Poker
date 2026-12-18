@@ -14,7 +14,7 @@ import { clearances, handsBench, underFelt } from "../src/hands/bench";
 import { autoplayHands, playerHands, type PlayerHands } from "../src/hands/player-script";
 import { trackedHands } from "../src/hands/sources/tracked";
 import { tablePort } from "../src/hands/table-port";
-import { FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, LINE, TABLE, halfOf, isPastLineOf, moneyOf, stacksWorth } from "../src/scenes/table";
+import { FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, KNOCK, LINE, TABLE, halfOf, isPastLineOf, moneyOf, stacksWorth } from "../src/scenes/table";
 
 const LONG = 90_000;
 interface Played {
@@ -81,6 +81,16 @@ const sane = (p: Played) => {
 };
 
 describe("the port over the real table", () => {
+  it("describes the table's knock on both ports without exposing the shared physics object", () => {
+    for (const real of [true, false]) {
+      const bench = handsBench({ seed: 2, real });
+      const rule = bench.table.port.layout(bench.world).knock;
+      expect(rule).toEqual({ nearM: KNOCK.nearM, minSpeed: KNOCK.minSpeed });
+      expect(rule).not.toBe(KNOCK);
+      if (real) expect(Object.isFrozen(rule)).toBe(true);
+    }
+  });
+
   it("takes the line from the table's layout data, never a number of its own", () => {
     const bench = handsBench({ seed: 2, real: true });
     expect(bench.table.port.layout(bench.world).lineRadius).toBe(LINE.radius);
