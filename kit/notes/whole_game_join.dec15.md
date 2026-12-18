@@ -1022,3 +1022,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 8:41 PM B11144/B11169 on private OP4 8e41cd404038, one worker. MEASURED: game + rules 10 files, 248 passed of 248; hands non-shop part 00: 34 files, 221 passed, 1 red of 222 (hands.aim-served, the known clippers case), 728 s. Part 01 (32 files) running; parts 02, 03 (65 files) not run: UNKNOWN. xr-sal-payment text sent in mail 2321: with the diff the pose is heard as use.clippers.skin.sal, not sides. A real headset is UNKNOWN.
 
 - 9:03 PM B11187 (limit now 9:58 PM MT): lead's OP5 delta (sha256 3fb78551…) applied in the RAM worktree on P 5550eed4ac, no commit (tree 7f7c56e15d89). MEASURED: tsc exit 0; P -> OP5: hands.aim-served 20/20 -> 27/27; table.handsteps 2 red -> 17/17; shop.xr-sal-payment 8/8 -> 2 red of 8 (new); hands.letgo-named 2, men.salfine 2, table.debit-tick 1 red on both. OP4 hands part 01 stopped for this (4 files passed, letgo-named 2 red); parts 02, 03 not run. Patch's 22 unit files and talk.siren running. A real headset is UNKNOWN.
+
+### 9:17 PM Dec 17: B11201 (heartbeat)
+- MEASURED: OP5 (P 5550eed4ac + lead's patch, no commit) 22 patch files run: 7 files ended so far, shop.by-hands 164 passed, 2 red; the other 6 passed.
+- Queued on the one lane: first-parent search for where table.debit-tick, men.salfine and hands.letgo-named first go red; then talk.siren on OP5 and P. No source or test edit, no push but this note.
