@@ -9,10 +9,11 @@ import { standInsSeen } from "../src/core/parts";
 import { cardOf, nameOf } from "../src/game/cards";
 import { LINES } from "../src/talk/data";
 import { captionParts } from "../src/talk/captions";
-import { PRESS_HELP, faceBox, playerCardsBox, system } from "../src/ui/system";
-import { boxOfPlacement, overlaps, rectOfBox, seatView, stillGood } from "../src/ui/placer";
+import { PRESS_HELP, captionsForView, faceBox, handNamePlate, playerCardsBox, system } from "../src/ui/system";
+import { boxOfPlacement, eyesView, inside, overlaps, rectOfBox, rectOfPlacement, seatView, stillGood, viewRect } from "../src/ui/placer";
 import { captionSize } from "../src/ui/cards";
-import { helpOnWrist } from "../src/ui/help";
+import { helpOnWrist, helpRectForView } from "../src/ui/help";
+import { watchPose } from "../src/hands/poses";
 import { handsTuning } from "../src/hands/tuning";
 
 const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
@@ -131,6 +132,58 @@ describe("the ui system", () => {
     expect(world.ui.handName).toBe(null);
     step(world, 4, () => {}, [PRESS_HELP]);
     expect(world.ui.handName).toBe(null);
+  });
+
+  it("keeps Sal's check instruction off king high and the wrist guide, even when a hanging line needs to move", () => {
+    // Look 2110: after cancelling Leave, the guide and the name under the row are both visible.
+    const w = fresh();
+    const row = [15, 26, 11, 45, 42];
+    const cards = row.map(cardOf);
+    w.game.started = true;
+    w.game.view = { nightOver: false, seats: { You: { cards, handName: nameOf(cards) } } } as unknown as World["game"]["view"];
+    w.things.list = row.map((id, i) => card(id, {
+      p: [(i - 2) * 0.074, 0.74015, 0.418], heldBy: null, where: "table", asleep: true, data: { spot: "row" },
+    }));
+    const head: Inputs["head"] = { p: [0, 1.2, 0.9], q: [-0.2133474, 0, 0, 0.9769764] };
+    const field = { fovXDegrees: 70.05879, fovYDegrees: 89.99997, minDepthM: 0.167628 };
+    const wrist = watchPose(config, head.p);
+    w.hands.head = head;
+    w.hands.left.wrist = { p: wrist.p, q: wrist.q };
+    w.hands.more.watch.up = true;
+    const seated = (input: Inputs) => { input.head = head; input.headsetField = field; };
+    step(w, 4881, seated, [PRESS_HELP]);
+    w.talk.speaking = [says("E2.02", "Sal", 4924, 5225)];
+    step(w, 5187, seated);
+    expect(w.ui.handName).toBe("king high");
+    const name = handNamePlate(w, config)!;
+    const view = eyesView(head, config, field);
+    const check = () => {
+      expect(w.ui.captions.map((c) => c.lineId)).toEqual(["E2.02"]);
+      // The live plate is shared between eyes. A separately placed capture view must also be clear.
+      const live = w.ui.captions[0].place!;
+      for (const x of [-0.032, 0, 0.032]) {
+        const eye = { ...view, eye: [x, head.p[1], head.p[2]] as typeof head.p };
+        const label = rectOfPlacement(eye, name)!;
+        const guide = helpRectForView(w, eye, config)!;
+        expect(inside(label, viewRect(eye))).toBe(true);
+        expect(guide).not.toBeNull();
+        for (const p of [live, captionsForView(w, eye, config)[0].place!]) {
+          const r = rectOfPlacement(eye, p)!;
+          expect(inside(r, viewRect(eye))).toBe(true);
+          expect(overlaps(r, label)).toBe(false);
+          expect(overlaps(r, guide)).toBe(false);
+        }
+      }
+    };
+    check();
+    // A previously clear plate could already be hanging when the player brings his cards under it.
+    const blocked = { ...name, sinceTick: 4924, atEdge: false };
+    w.ui.captions[0].place = blocked;
+    step(w, 5188, seated);
+    expect(w.ui.captions[0].place!.sinceTick).toBe(5188);
+    check();
+    step(w, 5189, seated, [PRESS_HELP]);
+    expect(handNamePlate(w, config)).toBeNull();
   });
 
   it("shows no caption when the captions are switched off, and keeps the switch it was started with", () => {

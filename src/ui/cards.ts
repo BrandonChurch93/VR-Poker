@@ -192,8 +192,7 @@ const handNameRows = (name: string): string[] => {
 };
 
 /** The size of a hand-name or refusal plate in capital-letter heights, matching `handNameCard`. */
-export const handNameSize = (name: string): { widthCaps: number; heightCaps: number } => {
-  const capPx = 100;
+export const handNameSize = (name: string, capPx = 100): { widthCaps: number; heightCaps: number } => {
   const rows = handNameRows(name);
   const edgeY = edgePx("soft", capPx);
   const edgeX = edgeY + Math.round(capPx * 0.75);

@@ -8,6 +8,7 @@ import type { ManName } from "../game/events";
 import { clockNumbers, look, type ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
 import { armAim, SLEEVE } from "../hands/sleeve";
+import { add, dot, len, norm, scale, sub } from "../hands/math";
 import { restPose } from "../hands/poses";
 import { watchSeat } from "../hands/watch-seat";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
@@ -16,8 +17,8 @@ import { pathAt, pathEnd, rowCardPose, startPath } from "../scenes/table/cards";
 import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
-import { captionSize, handNameSize } from "./cards";
-import { boxOfPlacement, eyesView, eyesViewInto, inside, overlaps, placeCaption, plateHiddenByTableOrRail, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, viewRect, warmupPlacer, type Box, type Placement, type PlacerInput, type Rect, type SeatView } from "./placer";
+import { capPxFor, captionSize, handNameSize } from "./cards";
+import { boxOfPlacement, capMetresFor, eyesView, eyesViewInto, inside, overlaps, placeCaption, plateHiddenByTableOrRail, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, viewRect, warmupPlacer, type Box, type Placement, type PlacerInput, type Rect, type SeatView } from "./placer";
 import { helpFoldTicks, helpRectForView } from "./help";
 import { ui } from "./tuning";
 
@@ -592,6 +593,72 @@ export const playerCardsBox = (world: Readonly<World>): Box | null => {
     box.max[i] += ui.cardPadM;
   }
   return box;
+};
+
+/** One room-space plate for the tick and the drawing. Size for the largest rounding of
+ * the lettering so the place is independent of the drawing tier and the type never shrinks. */
+export const handNamePlate = (
+  world: Readonly<World>, c: ShowcaseConfig, fan = world.ui.handName ? playerCardsBox(world) : null,
+): Pick<Placement, "p" | "q" | "widthM" | "heightM"> | null => {
+  const name = world.ui.handName;
+  if (!name || !fan || (world.ui as { refusalLine?: string | null }).refusalLine) return null;
+  const rough = handNameSize(name, capPxFor("rough", c));
+  const film = handNameSize(name, capPxFor("film", c));
+  const widthCaps = Math.max(rough.widthCaps, film.widthCaps);
+  const heightCaps = Math.max(rough.heightCaps, film.heightCaps);
+  const { p: eye, q } = world.hands.head;
+  const camUp = turn([0, 1, 0], q);
+  const ray = sub(scale(add(fan.min, fan.max), 0.5), eye);
+  const away = Math.max(len(ray), 1e-6);
+  const sight = scale(ray, 1 / away);
+  const under = sub(scale(sight, dot(camUp, sight)), camUp);
+  const down: Vec3 = dot(under, under) < 1e-8 ? [0, 0, 1] : norm(under);
+  const half = scale(sub(fan.max, fan.min), 0.5);
+  const reach = (axis: Vec3) => Math.abs(axis[0]) * half[0] + Math.abs(axis[1]) * half[1] + Math.abs(axis[2]) * half[2];
+  const near = Math.max(away - reach(sight), away / 2);
+  const reachDown = reach(down);
+  const capAt = (d: number) => capMetresFor(widthCaps, heightCaps, d, c.captions.textHeightDegrees);
+  let capM = capAt(near);
+  let drop = 0;
+  for (let i = 0; i < 4; i++) {
+    const halfHeight = heightCaps * capM / 2;
+    drop = ((reachDown + halfHeight) * near) / away + halfHeight;
+    capM = capAt(Math.hypot(near, drop));
+  }
+  const p = add(add(eye, scale(sight, near)), scale(down, drop));
+  return { p, q: turnedTo(eye, p, camUp), widthM: widthCaps * capM, heightM: heightCaps * capM };
+};
+
+const handNameRect = (world: Readonly<World>, view: SeatView, c: ShowcaseConfig, cards?: Box | null): Rect | null => {
+  const plate = handNamePlate(world, c, cards);
+  return plate ? rectOfPlacement(view, plate) : null;
+};
+
+// The shared plate is placed from the head, but the near wrist shifts farther than
+// speech in either eye. Reserve each sheet's horizontal sweep separately. Capture
+// already places for its own camera. HeadsetField gives a common cone, not IPD;
+// use a 35 mm lateral design allowance on each side, in the head's own frame.
+const liveWords = (world: Readonly<World>, view: SeatView, c: ShowcaseConfig, tick: number, cards?: Box | null) => {
+  const at = (v: SeatView) => ({
+    view: v, guide: helpRectForView(world, v, c, tick), handName: handNameRect(world, v, c, cards),
+  });
+  const centre = at(view);
+  const views = [centre];
+  if (view.minDepthM && (centre.guide || centre.handName)) {
+    const side = turn([0.035, 0, 0], view.q);
+    views.push(at({ ...view, eye: sub(view.eye, side) }), at({ ...view, eye: add(view.eye, side) }));
+  }
+  const sweep = (key: "guide" | "handName") => {
+    const rect = centre[key];
+    if (!rect || views.length === 1) return rect;
+    const out = { ...rect };
+    for (const v of views) {
+      const r = v[key];
+      if (r) { out.x0 = Math.min(out.x0, r.x0); out.x1 = Math.max(out.x1, r.x1); }
+    }
+    return out;
+  };
+  return { guide: sweep("guide"), handName: sweep("handName"), views };
 };
 
 /** Angle in degrees between the left watch dial's face normal (+y in wrist space) and the eye. */
@@ -1371,12 +1438,17 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const menuRect = menuBox ? rectOfBox(eyes, menuBox) : null;
       const rankBox = heldMenuBox(world, "ranking_card");
       const rankRect = rankBox ? rectOfBox(eyes, rankBox) : null;
-      const guide = helpRectForView(world, eyes, c, tick + 1);
+      const { guide, handName, views } = liveWords(world, eyes, c, tick + 1);
+      const onWords = (plate: Rect): boolean =>
+        !!((guide && overlaps(plate, guide)) || (handName && overlaps(plate, handName)));
       const onHeldMenu = (place: NonNullable<Caption["place"]>): boolean => {
-        if ((!menuRect && !rankRect && !guide) || tick - place.sinceTick < MENU_REHANG_MIN_TICKS) return false;
-        if (guide) {
-          const plate = rectOfPlacement(eyes, place);
-          if (plate && overlaps(plate, guide)) return true;
+        if ((!menuRect && !rankRect && !guide && !handName) || tick - place.sinceTick < MENU_REHANG_MIN_TICKS) return false;
+        if (guide || handName) {
+          // An already hanging line need not move just for entering the swept margin.
+          for (const v of views) {
+            const plate = rectOfPlacement(v.view, place);
+            if (plate && ((v.guide && overlaps(plate, v.guide)) || (v.handName && overlaps(plate, v.handName)))) return true;
+          }
           if (!menuRect && !rankRect) return false;
         }
         const pr = rectOfBox(eyes, boxOfPlacement(place));
@@ -1502,6 +1574,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           input: {
             view: eyes,
             guide,
+            handName,
             speaker: faces[MEN.indexOf(a.caption.speaker)],
             faces,
             cardsHandObstacles,
@@ -1541,6 +1614,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           if (!clearOfSteppedAndDrawnFaces(place)) return false;
           const br = rectOfBox(eyes, boxOfPlacement(place));
           if (!br) return true;
+          if (onWords(br)) return false;
           if (cards) {
             const cr = rectOfBox(eyes, cards);
             if (cr && overlaps(br, cr)) return false;
@@ -1599,7 +1673,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             const cr = rectOfPlacement(eyes, cand);
             // wholly in the view with the same room to its edges: a place at the edge is left by the next turn of the head,
             // and the plate would move twice (MEASURED, phase6.menu-in-hand's hands: moved at tick 88 and again at 89)
-            if (!cr || !inside(cr, viewEdges, clear) || (guide && overlaps(cr, guide))) continue;
+            if (!cr || !inside(cr, viewEdges, clear) || onWords(cr)) continue;
             if (hits(cr, d.input.faces) || hits(cr, menHands) || hits(cr, taken) || hits(cr, d.input.cardsHandObstacles) || hits(cr, d.input.reachObstacles) || hits(cr, d.input.softObstacles)) continue;
             if (cards && hits(cr, [cards])) continue;
             if (!ahead) {
@@ -1648,7 +1722,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
               const qDot = Math.abs(hq[0] * pre.eyeQ[0] + hq[1] * pre.eyeQ[1] + hq[2] * pre.eyeQ[2] + hq[3] * pre.eyeQ[3]);
               if (preMatchesPrev && eyeDist < 0.04 && qDot > 0.995 && stillInView(eyes, pre.place)) {
                 const pr = rectOfBox(eyes, boxOfPlacement(pre.place));
-                let blocked = !!(pr && guide && overlaps(pr, guide));
+                let blocked = !!(pr && onWords(pr));
                 if (pr) {
                   for (let i = 0; i < faces.length && !blocked; i++) {
                     const fr = rectOfBox(eyes, faces[i]);
@@ -1695,7 +1769,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                   };
                   if (stillInView(eyes, cand)) {
                     const pr = rectOfBox(eyes, boxOfPlacement(cand));
-                    let blocked = !!(pr && guide && overlaps(pr, guide));
+                    let blocked = !!(pr && onWords(pr));
                     if (pr) {
                       for (let i = 0; i < faces.length && !blocked; i++) {
                         const fr = rectOfBox(eyes, faces[i]);
@@ -1804,7 +1878,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                       return false;
                     };
                     let blocked =
-                      !!(guide && overlaps(cr, guide)) ||
+                      onWords(cr) ||
                       hitsAny(d.input.faces) ||
                       hitsAny(menHands) ||
                       hitsAny(taken) ||
@@ -1994,10 +2068,12 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const startWorld = { ...world, tick: job.startTick + 1 };
         const speakerBox = headBox(startWorld, job.speaker, c);
         const lastPlace = cache.lastSpeakerPlace.get(job.speaker) ?? null;
+        const { guide, handName } = liveWords(world, eyes, c, tick + 1, cards);
         const placed = placeCaption(
           {
             view: eyes,
-            guide: helpRectForView(world, eyes, c, tick + 1),
+            guide,
+            handName,
             speaker: speakerBox,
             faces: job.faces.length > 0 ? job.faces : MEN.map((m) => headBox(startWorld, m, c)),
             cardsHandObstacles,
@@ -2127,12 +2203,14 @@ export const captionsForView = (
   const taken: Box[] = [];
   const out: Caption[] = [];
   const guide = helpRectForView(world, view, c);
+  const handName = handNameRect(world, view, c, cards);
   for (const cap of existing) {
     const sz = captionSize(cap.text.split("\n"), c);
     const placed = placeCaption(
       {
         view,
         guide,
+        handName,
         speaker: faces[MEN.indexOf(cap.speaker)],
         faces,
         cardsHandObstacles,

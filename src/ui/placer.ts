@@ -35,6 +35,8 @@ export interface PlacerInput {
   view: SeatView;
   /** Visible wrist guide, projected from its four corners in this view. */
   guide?: Rect | null;
+  /** The hand name under the fan. The gap between it and the wrist is usable. */
+  handName?: Rect | null;
   /** The head of the man who is speaking. */
   speaker: Box;
   /** Every face that must stay clear: the three men's (the speaker's among them). */
@@ -300,6 +302,7 @@ const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: n
 
 interface ProjectedInput {
   guide?: Rect | null;
+  handName?: Rect | null;
   faces: Rect[];
   facesBB: Rect | null;
   cardsHandObstacles: Rect[];
@@ -383,6 +386,7 @@ const projectInput = (input: PlacerInput): ProjectedInput => {
     faces,
     facesBB: unionRects(faces),
     guide: input.guide,
+    handName: input.handName,
     cardsHandObstacles,
     cardsHandBB: unionRects(cardsHandObstacles),
     reachObstacles,
@@ -566,6 +570,7 @@ const clearOfProjectedFast = (
 ): boolean => {
   if (!inside(rect, edge, margin)) return false;
   if (proj.guide && overlaps(rect, proj.guide, margin)) return false;
+  if (proj.handName && overlaps(rect, proj.handName, margin)) return false;
   if (proj.speaker && overlaps(rect, proj.speaker, off)) return false;
   if (checkLegacyCards && proj.cards && overlaps(rect, proj.cards, cardOff)) return false;
   if (proj.facesBB && overlaps(rect, proj.facesBB, off)) {
@@ -1345,6 +1350,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       const reachOver = sumOver(r, area, proj.reachObstacles);
       const takenOver = over(r, area, proj.taken);
       const guideOver = proj.guide ? shared(r, proj.guide) / area : 0;
+      const nameOver = proj.handName ? shared(r, proj.handName) / area : 0;
       let cost =
         (outside > 1e-6 ? 5000 : 0) +
         outside * t.forced.outside * 100 +
@@ -1361,6 +1367,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         (cardsHandOver > 0 ? 250 : 0) +
         cardsHandOver * 200 +
         (guideOver > 0 ? 220 + 150 * guideOver : 0) +
+        (nameOver > 0 ? 800 + 400 * nameOver : 0) +
         (reachOver > 0 ? 180 : 0) +
         reachOver * 120 +
         (takenOver > 0 ? 800 : 0) +

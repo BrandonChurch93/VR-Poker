@@ -23,8 +23,7 @@ import { KINDS } from "../scenes/table/kinds";
 import type { Pixels } from "./lettering/lettering";
 import { handsTuning } from "../hands/tuning";
 import { helpOnWrist, helpSheetAt } from "./help";
-import { capMetresFor, turnedTo } from "./placer";
-import { captionRows, playerCardsBox } from "./system";
+import { captionRows, handNamePlate } from "./system";
 import { CARD_DARK_FLOOR, CARD_DARK_TINT, captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
 import { watchSeat } from "../hands/watch-seat";
 import { buildWatch3D } from "./watch3d";
@@ -385,9 +384,6 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   const axes = helpOnWrist(c);
   const onWrist = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...axes.right), new THREE.Vector3(...axes.up), new THREE.Vector3(...axes.facing)));
   const offset = new THREE.Vector3();
-  const mid = new THREE.Vector3();
-  const sight = new THREE.Vector3();
-  const down = new THREE.Vector3();
   const watchPos = new THREE.Vector3();
   const watchQuat = new THREE.Quaternion();
   const watchScale = new THREE.Vector3(1, 1, 1);
@@ -398,7 +394,6 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
 
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const u = world.ui;
-    const eye = world.hands.head.p;
 
     // The 1980s wristwatch on the back of the left wrist (visible when the wrist is raised or help is open).
     if (watch3d) watch3d.draw(world, frame);
@@ -604,40 +599,14 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         roughUnlit.addQuad(3, refusalKey, card.pixels, refusalSheet.matrix, tint);
       }
     } else if (u.handName) {
-      const fan = playerCardsBox(world);
-      if (fan) {
+      const plate = handNamePlate(world, c);
+      if (plate) {
         const handKey = `hand|${u.handName}`;
         const { texture, card } = cardOf(handKey, () => handNameCard(u.handName!, capPx));
-        mid.set((fan.min[0] + fan.max[0]) / 2, (fan.min[1] + fan.max[1]) / 2, (fan.min[2] + fan.max[2]) / 2);
-        sight.set(mid.x - eye[0], mid.y - eye[1], mid.z - eye[2]);
-        const away = Math.max(sight.length(), 1e-6);
-        sight.divideScalar(away);
-        const camUp = turnByQ([0, 1, 0], world.hands.head.q);
-        down.set(-camUp[0], -camUp[1], -camUp[2]);
-        down.addScaledVector(sight, -down.dot(sight));
-        if (down.lengthSq() < 1e-8) down.set(0, 0, 1);
-        down.normalize();
-        const half = [(fan.max[0] - fan.min[0]) / 2, (fan.max[1] - fan.min[1]) / 2, (fan.max[2] - fan.min[2]) / 2];
-        const reachDown = Math.abs(down.x) * half[0] + Math.abs(down.y) * half[1] + Math.abs(down.z) * half[2];
-        const reachNear = Math.abs(sight.x) * half[0] + Math.abs(sight.y) * half[1] + Math.abs(sight.z) * half[2];
-        const near = Math.max(away - reachNear, away / 2);
-        let capM = capMetresFor(card.widthCaps, card.heightCaps, near, c.captions.textHeightDegrees);
-        let heightM = card.heightCaps * capM;
-        let drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
-        for (let i = 0; i < 3; i++) {
-          capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
-          heightM = card.heightCaps * capM;
-          drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
-        }
-        capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
-        heightM = card.heightCaps * capM;
-        const widthM = card.widthCaps * capM;
-        mid.set(eye[0], eye[1], eye[2]).addScaledVector(sight, near).addScaledVector(down, drop);
-        const at: Vec3 = [mid.x, mid.y, mid.z];
         show(handSheet, texture, card);
-        handSheet.position.copy(mid);
-        handSheet.quaternion.fromArray(turnedTo(eye, at, camUp));
-        handSheet.scale.set(widthM, heightM, 1);
+        handSheet.position.fromArray(plate.p);
+        handSheet.quaternion.fromArray(plate.q);
+        handSheet.scale.set(plate.widthM, plate.heightM, 1);
         if (roughUnlit) {
           handSheet.updateMatrix();
           roughUnlit.addQuad(3, handKey, card.pixels, handSheet.matrix);
