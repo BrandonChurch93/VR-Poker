@@ -42,7 +42,7 @@ import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
 import { madeToRetire } from "../../shop/loose";
 import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
-import { SEATS, TABLE, type Flat } from "./layout";
+import { insideReach, SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
 import { halfOf, letFly, makeThing, radiusOf, wake } from "./things";
 import { comeBack } from "./queries";
@@ -50,6 +50,7 @@ import { forgetFloorPickup } from "./floor-pickup";
 import { START_FILL } from "./setup";
 import { comesOutAt, firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
+import serveAhead from "./serve-ahead.json";
 import { hyp2, hyp3 } from "./hyp";
 
 export const SERVE = {
@@ -157,6 +158,8 @@ export { comesOutAt };
 interface MadeRow { id: string; kind: string; count: number; from: string }
 interface ShopFeed {
   serve: { uid: string; item: string; phase: string; since: number } | null;
+  /** The orders that wait for Sal, oldest first (the shop's queue). */
+  orders?: readonly { item: string }[];
   gone: readonly string[];
   made?: readonly MadeRow[];
   /** The ids of the bought things a man takes and keeps on this tick, out of a hand or not (the shop's word of Dec 15, 2026; see `stepBought`). */
@@ -293,15 +296,62 @@ export const servePlacesOf = (item: string): readonly ServePlace[] => {
 
 /**
  * Where one order lands as the world lies: the first place of its list that is clear (landing.ts,
- * `firstClear`), or the floor. A function of the things of this tick and of nothing else: nothing is kept
- * from one tick to the next, so a world cut at any tick and played on lands the same. `tried` is how many
- * places of the list were looked at: never more than `config.table.serve.placesTriedMost`.
+ * `firstClear`), or the floor. The next order can change that choice only as described below.
+ * Nothing is kept from one tick to the next. `tried` includes every probe, even for the next order.
  */
-export const orderChoice = (list: readonly Thing[], item: string): { landing: Landing; tried: number } | null => {
+export const orderChoice = (list: readonly Thing[], item: string, waiting: readonly string[] = NONE_WAIT): { landing: Landing; tried: number } | null => {
   const kind = orderKind(item);
   if (!kind) return null;
   const choice = firstClear(list, kind, servePlacesOf(item), (at) => serveStart(kind, serveSide(at[0])));
+  if (choice.landing && waiting.length > 0) {
+    const ahead = aheadOf(list, item, kind, choice.landing, waiting[0], choice.tried);
+    if (ahead) return ahead;
+  }
   return { landing: choice.landing ?? floorLanding(kind, list), tried: choice.tried };
+};
+const NONE_WAIT: readonly string[] = [];
+/**
+ * THE PLACE AHEAD OF THE NEXT ORDER (serve-list.ts, G). Read only if the next order
+ * in the queue is named for this one in serve-ahead.json and replaces a missing usable
+ * bottle (kit/13-SHOP, Buy it again). An extra bottle with whiskey already to hand has no
+ * priority over the lighter, even when both have been ordered. This order's own choice from
+ * its list stands unless all three hold: with it lying there the waiting order finds no clear place of its own
+ * list (it would go by the floor), the written place is clear as the things lie, and with this order lying on
+ * the written place the waiting order does find a clear place of its list. A function of the things and the
+ * queue of this tick and of nothing else; with nothing waiting no line of it is run.
+ */
+const aheadRows = serveAhead.ahead as Record<string, { when: readonly string[]; place: readonly number[] } | undefined>;
+const lying = (item: string, l: { at: Flat; yaw: number }): Thing[] =>
+  boughtIds("ahead", BOUGHT[item].count).map((id, n) => {
+    const step = memberStep(item, n, l.yaw);
+    const t: Thing = { id, kind: BOUGHT[item].kind, p: [l.at[0] + step[0], TABLE.feltY, l.at[1] + step[1]], q: landingQ(l.yaw), v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, where: "table", owner: "You", data: { item } };
+    t.p[1] = TABLE.feltY + halfOf(t);
+    return t;
+  });
+const aheadOf = (list: readonly Thing[], item: string, kind: Kind, own: Landing, next: string, tried: number): { landing: Landing; tried: number } | null => {
+  const row = aheadRows[item];
+  if (!row?.when.includes(next)) return null;
+  if (next === "whiskey_bottle" && list.some((t) =>
+    t.kind === next && t.owner === "You" && t.data.broken !== true && Number(t.data.fill) > 0 &&
+    (t.heldBy !== null || (t.where === "table" && insideReach([t.p[0], t.p[2]])))
+  )) return null;
+  const nextKind = orderKind(next);
+  if (!nextKind) return null;
+  const places = servePlacesOf(next);
+  // Reserve enough for both complete lists plus the alternative. Never take an
+  // unfinished search as evidence that the next order would go by the floor.
+  if (!places.length || tried + 2 * places.length + 1 > config.table.serve.placesTriedMost) return null;
+  const finds = (l: Landing): boolean => {
+    const choice = firstClear([...list, ...lying(item, l)], nextKind, places, (at) => serveStart(nextKind, serveSide(at[0])));
+    tried += choice.tried;
+    return choice.landing !== null;
+  };
+  if (finds(own)) return { landing: own, tried };
+  const place: ServePlace = { at: [row.place[0], row.place[1]] as Flat, yaw: (row.place[2] * Math.PI) / 180, room: row.place[3] / 1000 };
+  const there = firstClear(list, kind, [place], (at) => serveStart(kind, serveSide(at[0])));
+  tried += there.tried;
+  const landing = there.landing && finds(there.landing) ? there.landing : own;
+  return { landing, tried };
 };
 
 /**
@@ -323,7 +373,7 @@ const landingsOf = (item: string, l: Landing): Landing[] =>
  * Makes the things of one order and starts each on its way, on the tick the serve begins to slide. The
  * place is chosen here, on this tick, from the world as it lies (`orderChoice`).
  */
-export const serveOrder = (things: ThingsSlice, uid: string, item: string, since: number, tick: number, clock: ClockNumbers): Thing[] => {
+export const serveOrder = (things: ThingsSlice, uid: string, item: string, since: number, tick: number, clock: ClockNumbers, waiting: readonly string[] = NONE_WAIT): Thing[] => {
   const row = BOUGHT[item];
   const group = orderKind(item);
   if (!row || !group) return [];
@@ -333,7 +383,7 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
   const made: Thing[] = [];
   const ids = boughtIds(uid, row.count);
   // The whole order leaves Sal from one place, in the hand on the side its place is on.
-  const whole = orderChoice(things.list, item)!.landing;
+  const whole = orderChoice(things.list, item, waiting)!.landing;
   const found = landingsOf(item, whole);
   const start = serveStart(group, serveSide(whole.at[0]));
   for (let n = 0; n < ids.length; n++) {
@@ -703,5 +753,7 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   // Nothing is done, and nothing is kept, on the ticks before the slide (ruling B371, 4): the place is
   // chosen on the tick the slide starts, from the world of that tick.
   if (serve.phase !== "sliding") return;
-  serveOrder(things, serve.uid, serve.item, serve.since, tick, clock);
+  // Only the very next order can matter. Do not look past intervening orders.
+  const waiting = feed.orders?.length ? [feed.orders[0].item] : NONE_WAIT;
+  serveOrder(things, serve.uid, serve.item, serve.since, tick, clock, waiting);
 };

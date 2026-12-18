@@ -37,7 +37,7 @@ import { config } from "../../core/config";
 import { emptyWorld, type Thing } from "../../core/world";
 import { BOUGHT } from "./kinds";
 import type { Flat } from "./layout";
-import { firstClear, landingFor, landingQ, roomAt, shapeAt, type Landing, type ServePlace } from "./landing";
+import { LANDING, blockersOf, comeDownOf, firstClear, gapBetween, landingFor, landingQ, roomAt, shapeAt, type Landing, type ServePlace } from "./landing";
 import { memberStep, orderKind, serveCarry, serveSide, serveStart } from "./bought";
 import { layFanDown } from "./cards";
 import { SEAT_NAMES, TABLE } from "./layout";
@@ -143,6 +143,119 @@ const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number
 };
 
 /**
+ * G. THE PLACE AHEAD OF THE NEXT ORDER (B11329, B11360, Dec 18, 2026).
+ * MEASURED before this (tests/shop.section7-livehands.test.ts row 3, and the game's own choice on T's table): the
+ * lighter bought first lay at (0.23, 0.13), the roomiest place of T's table, in the middle of the one free patch at
+ * the player's right, and with it there no place of the whiskey bottle's list was clear and the search found it no
+ * felt place at all: the bottle bought next went by the floor. No list is changed for it, and an order bought by
+ * itself lands where it did. For an order named in `AHEAD` one place more is written, to src/scenes/table/
+ * serve-ahead.json, and the serve reads it (bought.ts, `orderChoice`) only when an order of `when` is NEXT in the
+ * queue as the place is chosen. It is the roomiest of the order's A and B places that
+ *   (i) leaves every other order of the menu that has a felt place on T's table a felt place still, by the search, and
+ *   (ii) lets the orders of `when` and then of `then`, bought after it one after another in that order and each left
+ *        standing, land on the felt: by the game's own choice (`firstClear`) from their lists A to F, and one that
+ *        finds no place of its list clear, where the search then finds it; that place is added LAST in its list,
+ *        after F, so no order that found a place of A to F lands anywhere else than before;
+ * where none does, none is written.
+ */
+export const AHEAD: Readonly<Record<string, { when: readonly string[]; then: readonly string[] }>> = { lighter: { when: ["whiskey_bottle"], then: ["glass", "beer", "dice"] } };
+/** An order stood on T's felt at a place, as the game would have left it. */
+const stand = (w: ReturnType<typeof emptyWorld>, item: string, l: { at: Flat; yaw: number }): void => {
+  for (let m = 0; m < Math.max(1, Math.floor(BOUGHT[item]!.count)); m++) {
+    const step = memberStep(item, m, l.yaw);
+    const t = makeThing(w.things, BOUGHT[item]!.kind, [l.at[0] + step[0], TABLE.feltY, l.at[1] + step[1]], { q: landingQ(l.yaw), owner: "You", where: "table", data: { bought: `stood.${item}`, item } });
+    t.p[1] = TABLE.feltY + halfOf(t);
+  }
+};
+export interface AheadRow { when: string[]; place: PlaceRow }
+interface AheadMade { row: AheadRow | null; after: Map<string, PlaceRow[]> }
+const aheads = new Map<string, AheadMade>();
+export const makeAhead = (item: string): AheadRow | null => aheadMade(item).row;
+const aheadMade = (item: string): AheadMade => {
+  if (!aheads.has(item)) aheads.set(item, findAhead(item));
+  return aheads.get(item)!;
+};
+/** G (ii): the places the search finds for this order after an order of `AHEAD` on its written place and those named before this one. */
+const aheadAfter = (item: string, base: readonly PlaceRow[]): PlaceRow[] => {
+  const out: PlaceRow[] = [];
+  for (const [first, named] of Object.entries(AHEAD)) {
+    if (first === item || ![...named.when, ...named.then].includes(item)) continue;
+    for (const row of aheadMade(first).after.get(item) ?? []) {
+      if (base.length + out.length >= config.table.serve.placesTriedMost) break;
+      if (![...base, ...out].some((r) => r[0] === row[0] && r[1] === row[1] && r[2] === row[2])) out.push(row);
+    }
+  }
+  return out;
+};
+// After an ante a pile or a moving card can close the last centimetre of a route found
+// on the starting table. Keep the search winner first, then its clear axial neighbours.
+// This is entirely offline: runtime still checks the actual flight and slide on this tick.
+const aroundAfter = (list: readonly Thing[], kind: NonNullable<ReturnType<typeof orderKind>>, best: Landing): PlaceRow[] => {
+  const rows = [rowOf(kind, best)];
+  const carry = serveCarry(kind);
+  const d = LANDING.fineGridM;
+  const hands = blockersOf([], true).filter((b) => b.what.endsWith("hand at rest"));
+  for (const [dx, dz] of [[0, -d], [0, d], [-d, 0], [d, 0]] as const) {
+    const row = rowOf(kind, { at: [best.at[0] + dx, best.at[1] + dz], yaw: best.yaw });
+    const [place] = asPlaces([row]);
+    if (place.room < LANDING.clearLeastM) continue;
+    const from = carry.from(place.at);
+    const down = comeDownOf(from, place.at);
+    if (!carry.reaches?.(place.at, down, place.yaw)) continue;
+    // The near edge of the player's reach bounds the final spot, not the
+    // start of Sal's push. Check the resting hands there, not a second slide.
+    const start = shapeAt(kind, down[0], down[1], place.yaw);
+    if (hands.some((b) => gapBetween(start, b.poly) < LANDING.clearLeastM)) continue;
+    if (firstClear(list, kind, [place], carry.from).landing) rows.push(row);
+  }
+  return rows;
+};
+const findAhead = (item: string): AheadMade => {
+  const kind = orderKind(item);
+  const named = AHEAD[item];
+  if (!kind || !named) return { row: null, after: new Map() };
+  const t = emptyWorld(config, config.seed);
+  setPictureT(t.things);
+  const onT = t.things.list;
+  const others = Object.keys(BOUGHT).filter((other) => other !== item && firstOnT(other, onT)?.on === "felt");
+  for (const p of onTableList(item, onT, searchFirsts(onT)).out) {
+    const here = [shapeAt(kind, p.at[0], p.at[1], p.yaw)];
+    if (!others.every((other) => { const k = orderKind(other)!; return landingFor(onT, k, serveCarry(k), here).on === "felt"; })) continue;
+    const w = emptyWorld(config, config.seed);
+    setPictureT(w.things);
+    stand(w, item, p);
+    const after = new Map<string, PlaceRow[]>();
+    const all = [...named.when, ...named.then].every((other) => {
+      const k = orderKind(other);
+      if (!k) return true;
+      let l: { at: Flat; yaw: number } | null = firstClear(w.things.list, k, asPlaces(listAtoF(other)), (at) => serveStart(k, serveSide(at[0]))).landing ?? null;
+      if (!l) {
+        const found = landingFor(w.things.list, k, serveCarry(k));
+        if (found.on !== "felt") return false;
+        l = { at: found.at, yaw: found.yaw };
+        after.set(other, aroundAfter(w.things.list, k, found));
+      }
+      stand(w, other, l);
+      return true;
+    });
+    if (all) return { row: { when: [...named.when], place: rowOf(kind, p) }, after };
+  }
+  return { row: null, after: new Map() };
+};
+/** The second file, src/scenes/table/serve-ahead.json: the places ahead of a waiting order (G). */
+export const makeAheadFile = (): { about: string; ahead: Record<string, AheadRow> } => {
+  const ahead: Record<string, AheadRow> = {};
+  for (const item of Object.keys(AHEAD)) {
+    const row = makeAhead(item);
+    if (row) ahead[item] = row;
+  }
+  return { about: "Made by src/scenes/table/serve-list.ts (G); do not edit by hand. For an order of the menu, the place it takes instead of its list's while an order of `when` waits in the queue, where that place is clear and leaves the waiting order a clear place of its own list that the list's own choice would not: [x, z] in metres, its turn in degrees, and its room on the felt with nothing loose on it, in millimetres.", ahead };
+};
+export const aheadFileText = (file: { about: string; ahead: Record<string, AheadRow> }): string => {
+  const rows = Object.entries(file.ahead).map(([item, row]) => `    ${JSON.stringify(item)}: { "when": ${JSON.stringify(row.when)}, "place": [${row.place.join(", ")}] }`);
+  return `{\n  "about": ${JSON.stringify(file.about)},\n  "ahead": {\n${rows.join(",\n")}\n  }\n}\n`;
+};
+/**
  * F. THE FULL ROOM (the shop's builder's ask, Dec 15, 2026). The shop lets eight bought things stand in the
  * room with three orders by the floor (src/shop/cap.ts, SHOP_CAP), so a fifth order must find the felt beside
  * four. A to E are found with at most one other order standing, and a place between four is none of theirs:
@@ -198,6 +311,12 @@ const fullRoom = (item: string, base: readonly PlaceRow[]): PlaceRow[] => {
 
 /** The list of one order of the menu, as rows of the file. */
 export const makeServePlaces = (item: string): PlaceRow[] => {
+  const full = listAtoF(item);
+  if (full.length === 0) return full;
+  // G (ii): only fill unused slots. Never displace an existing A to F choice.
+  return [...full, ...aheadAfter(item, full)];
+};
+const listAtoF = (item: string): PlaceRow[] => {
   const base = listAtoE(item);
   return base.length === 0 ? base : [...base, ...fullRoom(item, base)].slice(0, config.table.serve.placesTriedMost);
 };
