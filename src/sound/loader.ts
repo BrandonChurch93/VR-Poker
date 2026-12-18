@@ -49,7 +49,7 @@ import { lineSecondsFrom, lineTimingFrom, readManifest, SET_NAMES, urlOfFile, ur
 import { TUNING } from "./tuning";
 
 export type StartState = "ready" | "cannot-decode" | "nothing-shipped";
-export type ProbeResult = "decoded" | "not decoded" | "not on the site" | "not named";
+export type ProbeResult = "decoded" | "not decoded" | "not on the site" | "not named" | "failed to load";
 export interface SoundStart {
   /**
    * "ready": a set decodes and is being loaded.
@@ -73,6 +73,9 @@ export interface LoaderDeps {
   /** A clock in seconds, by which a want is fresh or not. The page's own when not given. It times
    *  nothing of the game: only how long a wanted line is kept decoded. */
   now?(): number;
+  /** B11463: true once this loader's start is LET GO (the page is shutting down, the pack caches were cleared
+   *  since it began). From then on the start makes no request: not a first ask, not an ask again. */
+  letGo?(): boolean;
 }
 export interface LoaderOptions {
   /** Where the list lies, from the page. */
@@ -392,6 +395,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   /** How many asks of a file have failed since it last came. */
   const failures = new Map<string, number>();
   let failedAsks = 0;
+  /** B11524 (trial): the files given up after LOAD_ASKS failed asks, for `broughtBack`. */
+  const givenUp: Job[] = [];
   /** No file is asked again before this time of the loader's clock, nor while another one asked again is on its way. */
   let againNotBefore = 0;
   let askingAgain: string | null = null;
@@ -479,7 +484,24 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     return started;
   };
 
+  /** Thrown inside a start that was let go, before the request it would have made. */
+  const LET_GO = new Error("the start was let go");
   const run = async (): Promise<SoundStart> => {
+    try {
+      return await runStart();
+    } catch (e) {
+      if (e !== LET_GO) throw e;
+      // A start let go says nothing and asks nothing: the page it was for is closing or was cleared.
+      result = { state: "nothing-shipped", set: null, reason: "the start was let go (the page is closing, or its packs were cleared): nothing more is asked for", probes: [] };
+      buttonDone();
+      return result;
+    }
+  };
+  const runStart = async (): Promise<SoundStart> => {
+    /** Before every request and every wait of the start: a start that was let go stops here. */
+    const stillLive = () => {
+      if (deps.letGo?.() === true) throw LET_GO;
+    };
     const done = (r: SoundStart) => {
       result = r;
       if (r.state !== "ready") {
@@ -488,12 +510,37 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       }
       return r;
     };
-    let listBytes: ArrayBuffer | null = null;
-    try {
-      listBytes = await deps.fetchBytes(manifestUrl);
-    } catch {
-      listBytes = null;
+    // B11417: a start's own file (the list, a probe) whose ask FAILS (it throws) is not a file the site says it
+    // has not: an interrupted request, a network error, a 5xx. It is asked LOAD_ASKS times in all and no more, in
+    // this one start: once more AT ONCE (an interrupted request costs the start no time), and a last time, after
+    // the last of ASK_AGAIN_SECONDS, ONLY where the other choice is a failed start (the list; the probes when no
+    // set answered). That wait is by a timer: nothing else comes to these files again, and the start waits for
+    // them. What is not a failed ask is never asked again and never waited for: null (404, 410, the site's own
+    // page), a list that cannot be read, a decoder's no.
+    const askAtOnce = async (url: string, asks: number): Promise<{ bytes: ArrayBuffer | null; failed: boolean }> => {
+      for (let ask = 1; ; ask++) {
+        stillLive();
+        try {
+          return { bytes: await deps.fetchBytes(url), failed: false };
+        } catch (e) {
+          // The site's own no that is not a 404 (a 403, say: siteFetch marks it) is not asked again: the start
+          // takes it as it always did, as a file that is not on the site.
+          if ((e as { siteSaysNo?: unknown } | null)?.siteSaysNo === true) return { bytes: null, failed: false };
+          if (ask >= asks) return { bytes: null, failed: true };
+        }
+      }
+    };
+    const waitForLastAsk = () => {
+      stillLive();
+      return new Promise<void>((go) => setTimeout(go, (ASK_AGAIN_SECONDS[ASK_AGAIN_SECONDS.length - 1] ?? 0) * 1000));
+    };
+    let list = await askAtOnce(manifestUrl, LOAD_ASKS - 1);
+    if (list.failed) {
+      await waitForLastAsk();
+      list = await askAtOnce(manifestUrl, 1);
     }
+    if (list.failed) return done({ state: "nothing-shipped", set: null, reason: `the list of sounds, ${manifestUrl}, failed to load, asked ${LOAD_ASKS} times: the game has no sound to load`, probes: [] });
+    const listBytes = list.bytes;
     if (!listBytes) return done({ state: "nothing-shipped", set: null, reason: `the list of sounds, ${manifestUrl}, is not on the site: the game has no sound to load`, probes: [] });
     let raw: unknown;
     try {
@@ -506,39 +553,49 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     for (const p of read.problems) log(`${manifestUrl}: ${p}`);
 
     const probes: SoundStart["probes"] = [];
-    let chosen: SetName | null = null;
-    for (const name of SET_NAMES) {
-      const url = urlOfProbe(manifest, name, manifestUrl);
-      if (!url) {
-        probes.push({ set: name, url: null, result: "not named" });
-        continue;
-      }
-      let probe: ArrayBuffer | null = null;
-      try {
-        probe = await deps.fetchBytes(url);
-      } catch {
-        probe = null;
-      }
-      if (!probe) {
+    let picked: SetName | null = null;
+    const pickedSet = (): SetName | null => picked;
+    /** One set's probe, asked `asks` times at once. True: every ask failed (nothing is said of the set yet). */
+    const tryProbe = async (name: SetName, url: string, asks: number): Promise<boolean> => {
+      const probe = await askAtOnce(url, asks);
+      if (probe.failed) return true;
+      if (!probe.bytes) {
         probes.push({ set: name, url, result: "not on the site" });
-        continue;
+        return false;
       }
       try {
-        const buffer = await deps.decode(probe);
+        const buffer = await deps.decode(probe.bytes);
         if (!(buffer.length > 0)) throw new Error("empty");
         probes.push({ set: name, url, result: "decoded" });
-        chosen = name;
-        break;
+        picked = name;
       } catch {
         probes.push({ set: name, url, result: "not decoded" });
       }
+      return false;
+    };
+    const failedProbes: { name: SetName; url: string }[] = [];
+    for (const name of SET_NAMES) {
+      const url = urlOfProbe(manifest, name, manifestUrl);
+      if (!url) probes.push({ set: name, url: null, result: "not named" });
+      else if (await tryProbe(name, url, LOAD_ASKS - 1)) failedProbes.push({ name, url });
+      if (pickedSet()) break;
     }
+    // No set answered and a probe's asks failed: the last ask of each such probe, after the wait. A set that
+    // answered is taken as it is, with no wait (a probe that fell back to a working second set is a start).
+    if (!pickedSet() && failedProbes.length) await waitForLastAsk();
+    for (const { name, url } of failedProbes) {
+      if (pickedSet() || (await tryProbe(name, url, 1))) probes.push({ set: name, url, result: "failed to load" });
+    }
+    probes.sort((a, b) => SET_NAMES.indexOf(a.set) - SET_NAMES.indexOf(b.set));
+    const chosen = pickedSet();
     const told = probes.map((p) => `the ${p.set} set's probe ${p.url ?? ""} ${p.result}`.replace("  ", " ")).join("; ");
     if (chosen) {
       plan();
       const set = manifest.sets[chosen];
       return done({ state: "ready", set: chosen, reason: `the ${chosen} set is loaded (${set?.ext}${chosen === "second" ? `; ${told}` : ""})`, probes });
     }
+    // A set whose probe failed to load was never heard: that is not the browser's no, and asking again may mend it.
+    if (probes.some((p) => p.result === "failed to load")) return done({ state: "nothing-shipped", set: null, reason: `no probe file of either set came (asked ${LOAD_ASKS} times): ${told}`, probes });
     if (probes.some((p) => p.result === "not decoded")) return done({ state: "cannot-decode", set: null, reason: `this browser cannot decode the game's sound: ${told}`, probes });
     return done({ state: "nothing-shipped", set: null, reason: `no probe file of either set is on the site: ${told}`, probes });
   };
@@ -648,6 +705,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       againNotBefore = Math.max(againNotBefore, clock() + (ASK_AGAIN_SECONDS[asks - 1] ?? ASK_AGAIN_SECONDS[ASK_AGAIN_SECONDS.length - 1] ?? 0));
       if (asks >= LOAD_ASKS) {
         state.set(key, "failed");
+        givenUp.push(job);
         log(`${url} failed to load (${why}), asked ${asks} times: the game goes on without ${job.id}`);
         return;
       }
@@ -850,6 +908,23 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         const { rank } = loadRank(id, item.kind);
         (item.kind === "music" ? shelf : queue).push({ id, piece: i, file: piece.file, rank, stage: "night" });
       });
+    },
+    /** B11524 (trial). The page was brought back whole by the browser (pageshow, persisted): each file given up
+     *  after LOAD_ASKS failed asks has its asks once over (LOAD_ASKS more, and no more until the next bringing
+     *  back). NOTHING IS ASKED HERE and nothing is started: such a file is "waiting" again; a piece of music waits
+     *  on its shelf until `want` asks for it, any other file is asked when the game next wants it or the loading
+     *  next comes to it, one at a time, as every file asked again is. Not touched: a file the site says it has
+     *  not ("missing"), one not decoded, one that came, one whose asks are not yet spent. A loader let go (the
+     *  page shut down for good, the pack caches cleared since) gives nothing. */
+    broughtBack() {
+      if (deps.letGo?.() === true) return;
+      for (const job of givenUp.splice(0)) {
+        const key = keyOf(job.id, job.piece);
+        if (state.get(key) !== "failed") continue;
+        failures.delete(key);
+        state.set(key, "waiting");
+        (manifest.items[job.id]?.kind === "music" ? shelf : again).push(job);
+      }
     },
     stats(): LoaderStats {
       const all = [...state.values()];

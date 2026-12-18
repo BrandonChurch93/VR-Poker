@@ -57,6 +57,16 @@ const facesLaterPackCache = new Map<string, Promise<FacesLaterPack | null>>();
 const audioIndexCache = new Map<string, Promise<CheckedIndex | null>>();
 const audioPackBufCache = new Map<string, Promise<ArrayBuffer | null>>();
 const audioRetryAt = new Map<string, number>();
+const manifestRetryAt = new Map<string, number>();
+const manifestAsks = new Map<string, number>();
+/**
+ * B11498/B11509 (trial). The pack manifest answers that are kept as none because every ask of the page's budget
+ * FAILED (thrown, 5xx, a body cut short), with no word of the site's own among them: the only answers a pageshow
+ * (persisted) forgets. See watchPageShutdown.
+ */
+const manifestLost = new Map<string, Promise<PackManifest | null>>();
+/** The bases whose manifest the site itself answered for (not ok and below 500, its own page, not JSON, not taken): never asked afresh. */
+const manifestSaidNo = new Set<string>();
 let packGeneration = 0;
 // B2939 (i): Track how many entries belong to each pack and which keys have been handed out,
 // so a pack's ArrayBuffer is released once all of its files have been handed out.
@@ -199,17 +209,128 @@ const usableManifest = (m: PackManifest | null): m is PackManifest =>
     typeof m.faces === "string" && !!m.faces && typeof m.facesLater === "string" && !!m.facesLater &&
     typeof m.audioIndex === "string" && !!m.audioIndex && Array.isArray(m.audioPacks) && m.audioPacks.length > 0));
 
+/**
+ * B11417/B11455. How often the storage-free build asks for its pack manifest, in all, until the caches are
+ * cleared: twice at once (as it always did), and once more, no sooner than MANIFEST_ASK_AGAIN_MS after, ONLY where
+ * the last ask FAILED. The count is one for the page, whoever asks and however many ask at once.
+ */
+const MANIFEST_ASKS = 3;
+const MANIFEST_ASK_AGAIN_MS = 4000;
+
+/**
+ * One ask for the pack manifest. `failed` is true only where the request itself failed and asking again may mend
+ * it: the fetch threw (the network, a request the browser interrupted), the body was cut short, or the site
+ * answered 5xx. What the site SAYS is not a failed ask and is never asked again for: 404, 410 and any other
+ * answer that is not ok, the site's own page in the file's place, a body that is not JSON. (A manifest that reads
+ * and that the build does not take, usableManifest, is the caller's to tell: it is not a failed ask either.)
+ */
+const askManifest = async (url: string): Promise<{ m: PackManifest | null; failed: boolean }> => {
+  let res: Response;
+  try {
+    res = await fetch(url);
+  } catch {
+    return { m: null, failed: true };
+  }
+  if (!res.ok) return { m: null, failed: res.status >= 500 };
+  if ((res.headers.get("content-type") ?? "").startsWith("text/html")) return { m: null, failed: false };
+  try {
+    return { m: (await res.json()) as PackManifest, failed: false };
+  } catch (e) {
+    return { m: null, failed: !(e instanceof SyntaxError) };
+  }
+};
+
+/** The count of the times the pack caches were cleared: work begun under an older count is let go (B11463). */
+export const packsGeneration = (): number => packGeneration;
+
+/**
+ * B11463. The page shut down for good: a pagehide that does not keep the page (not `persisted`). From then on no
+ * ask is made AGAIN for anything: not the manifest's second or third, not the sound start's (src/sound/index.ts).
+ * A request the browser interrupts while the page lives is not this (it is a failed ask, asked again), and
+ * neither is a pagehide of a page the browser keeps to bring back.
+ */
+let pageShut = false;
+let shutHeardOn: unknown;
+export const watchPageShutdown = (): void => {
+  const add = (globalThis as { addEventListener?: (type: string, heard: (e: { persisted?: boolean }) => void) => void }).addEventListener;
+  if (typeof add !== "function" || add === shutHeardOn) return;
+  shutHeardOn = add;
+  add.call(globalThis, "pagehide", (e) => {
+    if (e.persisted !== true) pageShut = true;
+  });
+  // B11498/B11509 (trial). A page the browser kept and brings back whole (pageshow, persisted) after the manifest's
+  // asks were all spent on a failure of the line: that failed answer is forgotten with its count and its wait, and
+  // the NEXT request by a caller asks afresh, with the page's one budget once over (MANIFEST_ASKS). The pageshow
+  // itself asks nothing and starts nothing. Never forgotten: a manifest that came; an ask on its way or a budget
+  // not yet spent (a failure that lands after the pageshow waits for the next one); an answer the site itself
+  // gave; an answer of a cleared generation. A page that shut down for good is not asked for again whatever is
+  // told after. Two pageshows with no new spent failure between them give one fresh budget.
+  add.call(globalThis, "pageshow", (e) => {
+    if (e.persisted !== true || pageShut) return;
+    for (const [b, p] of manifestLost) {
+      if (manifestCache.get(b) !== p) continue;
+      manifestCache.delete(b);
+      manifestAsks.delete(b);
+      manifestRetryAt.delete(b);
+    }
+    manifestLost.clear();
+    // B11524 (trial): the sound's loader is told too; it asks nothing here either (src/sound/loader.ts, broughtBack).
+    for (const heard of [...broughtBackHeard]) heard();
+  });
+};
+export const pageShutDown = (): boolean => pageShut;
+/**
+ * B11524 (trial). Who is told when a page the browser kept is brought back whole (pageshow, persisted) and has not
+ * shut down for good. Told after the manifest's own forgetting, never on a pageshow that is no bringing back.
+ * Cleared with the caches: what was told of a cleared generation is told no more.
+ */
+const broughtBackHeard = new Set<() => void>();
+export const onPageBroughtBack = (heard: () => void): void => {
+  watchPageShutdown();
+  broughtBackHeard.add(heard);
+};
+
 export const getPackManifest = (base = "./"): Promise<PackManifest | null> => {
   if (!packsAvailable()) return Promise.resolve(null);
   const b = normBase(base);
   const hit = manifestCache.get(b);
   if (hit) return hit;
+  const retryAt = manifestRetryAt.get(b);
+  if (retryAt !== undefined && (pageShut || performance.now() < retryAt)) return Promise.resolve(null);
+  watchPageShutdown();
   const url = `${b}packs/manifest.json`;
-  const p = fetchJsonSafe<PackManifest>(url).then(async (first) => {
-    const m = usableManifest(first) || !embedded() ? first : await fetchJsonSafe<PackManifest>(url);
-    if (!usableManifest(m)) return null;
-    noteExpectedTotal(m);
-    return m;
+  const ask = () => {
+    manifestAsks.set(b, (manifestAsks.get(b) ?? 0) + 1);
+    return askManifest(url);
+  };
+  const p: Promise<PackManifest | null> = ask().then(async (first) => {
+    // An answer that comes after the caches were cleared is of a page that is gone: its work stops here. It asks
+    // no more, it gives nothing, and it touches neither the count nor the wait of the asks made since.
+    const stale = () => manifestCache.get(b) !== p;
+    // The storage-free build asks once more at once for a manifest it cannot use (as it always did), whatever the
+    // reason; the ask after the wait is one request.
+    const last = usableManifest(first.m) || !embedded() || stale() || pageShut || retryAt !== undefined ? first : await ask();
+    if (stale()) return null;
+    // B11498/B11509 (trial): the site's own word, at any ask of this budget, is final for a pageshow too.
+    if (!usableManifest(first.m) && !first.failed) manifestSaidNo.add(b);
+    if (!usableManifest(last.m) && !last.failed) manifestSaidNo.add(b);
+    if (!usableManifest(last.m)) {
+      // Only a FAILED ask is asked again, and only until MANIFEST_ASKS: the storage-free build has no other way
+      // to its sound and faces, so a manifest that did not COME is not kept as "no packs" for the page's life. A
+      // manifest the site says it has not, or one that is not taken, is kept as none, as it always was. The
+      // standalone site is as it was.
+      if (embedded() && last.failed && (manifestAsks.get(b) ?? 0) < MANIFEST_ASKS) {
+        manifestCache.delete(b);
+        manifestRetryAt.set(b, performance.now() + MANIFEST_ASK_AGAIN_MS);
+      } else if (last.failed && !manifestSaidNo.has(b)) {
+        // B11498/B11509 (trial): the budget is spent on failures of the line alone. Kept as none, and marked.
+        manifestLost.set(b, p);
+      }
+      return null;
+    }
+    manifestRetryAt.delete(b);
+    noteExpectedTotal(last.m);
+    return last.m;
   });
   manifestCache.set(b, p);
   return p;
@@ -452,6 +573,7 @@ export const prefetchDeferredPacks = (base = "./", maxAudioPackIndex = 3): void 
 /** Clears in-memory pack caches (for tests). */
 export const resetPackCaches = (): void => {
   packGeneration++;
+  pageShut = false;
   manifestCache.clear();
   facesRawCache.clear();
   facesPackCache.clear();
@@ -459,6 +581,11 @@ export const resetPackCaches = (): void => {
   audioIndexCache.clear();
   audioPackBufCache.clear();
   audioRetryAt.clear();
+  manifestRetryAt.clear();
+  manifestAsks.clear();
+  manifestLost.clear();
+  manifestSaidNo.clear();
+  broughtBackHeard.clear();
   audioPackServedKeys.clear();
   releaseCompletedPacks = true;
   progressReceived = 0;
