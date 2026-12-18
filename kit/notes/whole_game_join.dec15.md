@@ -1061,3 +1061,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 12:15 AM Dec 18, B11313 (private scratch, nothing joined or pushed but this note). MEASURED: held-out live-mouse test (two hands, three cases DRY / UNDER / BESIDE, no table writes) run on stock mouse.ts a96c55d5f0 and on v7 d71b786780 from Q 96755be839e9: 1 passed each, 23 s each; per-tick rows equal on both but for the line of what the hand asked (stock 1 to 2 asks, v7 none).
 - MEASURED: on B's up inItsLayer [] and pileAt 0.0 in all 3; UNDER rest (200.0, 749.0, 200.0) on A; BESIDE rest (217.2, 743.0, 160.3), 43.3 mm from its landing, equal to restOfLetGo on the last held tick; settled things awake or moved: none. Tilted obstacle by live mouse: UNKNOWN (not reached).
+
+- 12:29 AM Dec 18, B11313 (private scratch). MEASURED: a glass tipped by live mouse (bottle swept at it, let go on the way; tip true) added to the held-out test as 4 cases; stock and v7 each 2 passed (49 s each), 300 rows each, equal but for the lines of what the hand asked.
+- MEASURED: in 3 tipped cases the stack rests sharing no height with any body its outline is in and 0.0 mm over the top under it, glass not moved; in 1 (landing at the glass's end) the stack is still in the hand 400 ticks after the up, stock and v7 alike (cause UNKNOWN).
