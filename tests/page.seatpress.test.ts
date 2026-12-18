@@ -530,21 +530,24 @@ it("a late up cannot ante; a fresh drag pays once, and a tossed card comes back 
   });
 }, 240_000);
 
-it("Y outside the keys offer cannot stake; one click back lets Y stake once, then Sit down starts a fresh night", async () => {
+async function keysNight(choice: "stake" | "timeout" | "leave") {
+  const stake = choice === "stake";
   await seatedInWrapper(async (page, game) => {
     const navigations: string[] = [];
     page.on("framenavigated", frame => navigations.push(frame.url()));
     const observe = await game.evaluateHandle(() => {
       const v = (window as unknown as Desktop).vrPoker;
       let blurred = false, keys = 0, stakes = 0, ties = 0, losses = 0;
+      let matches = 0, kept = 0, left = 0, watchLeave = 0, paidAgain = 0;
       window.addEventListener("blur", e => { if (e.isTrusted) blurred = true; });
       window.addEventListener("keydown", e => { if (e.isTrusted && e.code === "KeyY") keys++; });
-      return (quiet: number) => {
+      return (quiet: number | "leave") => {
         const previous = v.state().game.stepNumber;
         for (let i = 1; i <= 8000; i++) {
           const w = v.step(1), a = w.game.view!, p = w.game.pending;
           const deck = w.things.list.filter(t => t.kind === "card");
-          if (w.hands.autoplay || !v.seated() || deck.length !== 52 || new Set(deck.map(t => t.id)).size !== 52 ||
+          const rings = w.things.list.filter(t => t.kind === "keys");
+          if (rings.length !== 1 || w.hands.autoplay || !v.seated() || deck.length !== 52 || new Set(deck.map(t => t.id)).size !== 52 ||
               new Set(deck.map(t => t.data.rank + ":" + t.data.suit)).size !== 52 ||
               Object.values(a.seats).reduce((sum, seat) => sum + seat.dollars, a.potDollars) !== 800 || a.totalDollars !== 800)
             throw Error("Lost live seat, cards or money at " + w.tick);
@@ -552,55 +555,103 @@ it("Y outside the keys offer cannot stake; one click back lets Y stake once, the
             if (e.kind === "keys_staked") stakes++;
             if (e.kind === "keys_hand_tied") ties++;
             if (e.kind === "keys_lost") losses++;
+            if (e.kind === "keys_matched") matches++;
+            if (e.kind === "keys_kept") kept++;
+            if (e.kind === "player_left") left++;
+            if (a.nightNumber === 2 && e.kind === "ante_paid" && e.seat === "You") paidAgain++;
             if (e.kind === "move_refused") throw Error("Refused move at " + w.tick);
           }
-          if (w.game.over || (quiet ? i === quiet : p?.actor === "You" && w.game.stepNumber !== previous)) {
+          if (w.hands.presses.includes("watch.leave")) watchLeave++;
+          const stop = quiet === "leave" ? a.nightOver : quiet ? i === quiet : p?.actor === "You" && w.game.stepNumber !== previous;
+          if (w.game.over || stop) {
             return { prompt: p?.what, night: a.nightNumber, hand: a.handNumber, cash: a.seats.You.dollars, pot: a.potDollars,
               hasKeys: a.player.hasKeys, over: w.game.over, reason: a.nightEndReason, nights: w.talk.memory.nightsPlayed,
+              tick: w.tick, matches, kept, left, watchLeave, paidAgain, watch: w.ui.watchUp, help: w.ui.helpOpen,
+              ring: [rings[0].id, rings[0].owner, rings[0].where, rings[0].heldBy], grips: [w.hands.left.holds, w.hands.right.holds],
               focused: document.hasFocus(), blurred, keys, stakes, ties, losses };
           }
         }
         throw Error("No next decision or farewell");
       };
     });
-    const next = (quiet = 0) => observe.evaluate((step, n) => step(n), quiet);
-    // The three hands from page.bust, with ordinary page controls and no imposed result.
+    const next = (quiet: number | "leave" = 0) => observe.evaluate((step, n) => step(n), quiet);
+    // Both deals from page.bust, with ordinary page controls and no imposed result.
     const prompt = { a: "ante", b: "turn", d: "draw", s: "show" };
-    for (const [i, hand] of ["abdbbs", "abbdbbs", "ads"].entries()) {
+    const hands = stake ? ["abdbbs", "abbdbbs", "ads"] : ["abbdbbs", "abbdbbs"];
+    for (const [i, hand] of hands.entries()) {
       for (const key of hand) {
         const at = await next();
         expect(at).toMatchObject({ hand: i + 1, prompt: prompt[key as keyof typeof prompt] });
-        if (key === "a") expect(at.cash).toBe([200, 110, 10][i]);
+        if (key === "a") expect(at.cash).toBe((stake ? [200, 110, 10] : [200, 100])[i]);
         await page.keyboard.press(key);
       }
     }
     const offer = { prompt: "stake_keys", cash: 0, hasKeys: true, stakes: 0, keys: 0 };
-    expect(await next()).toMatchObject(offer);
-    const box = (await game.locator("#view").boundingBox())!;
-    await page.mouse.click(100, 24);
-    await page.keyboard.press("y");
-    expect(await next(180)).toMatchObject({ ...offer, blurred: true, focused: false });
-    await page.mouse.click(box.x + 8, box.y + 8);
-    expect(await next(15)).toMatchObject({ ...offer, focused: true });
-    await page.keyboard.press("y");
-    for (const ties of [0, 1]) {
-      expect(await next()).toMatchObject({ prompt: "draw", hasKeys: false, stakes: 1, keys: 1, pot: 150, ties });
-      await page.keyboard.press("d");
-      expect((await next()).prompt).toBe("show");
-      await page.keyboard.press("s");
+    const start = await next();
+    expect(start).toMatchObject(offer);
+    const home = { ring: ["keys", "You", "table", null], grips: [null, null], hasKeys: true };
+    const deadline = start.tick + config.game.keysHoldSeconds * config.clock.tickHz;
+    if (choice === "timeout") {
+      await page.mouse.click(100, 24);
+      const half = Math.floor((deadline - start.tick) / 2);
+      expect(await next(half)).toMatchObject({ ...offer, blurred: true, focused: false });
+      expect(await page.evaluate(() => document.hasFocus() && document.activeElement === document.body)).toBe(true);
+      await page.evaluate(() => window.addEventListener("keydown", e => {
+        if (e.isTrusted && e.code === "KeyY") document.body.dataset.outsideY = "yes";
+      }, { once: true }));
+      await page.keyboard.press("y");
+      expect(await page.evaluate(() => document.body.dataset.outsideY)).toBe("yes");
+      expect(await next(deadline - start.tick - half - 1)).toMatchObject({ ...offer, tick: deadline - 1, kept: 0, focused: false });
+      expect(await next(1)).toMatchObject({ ...home, tick: deadline, kept: 1, reason: "kept_keys", over: false });
+    } else if (choice === "leave") {
+      await page.keyboard.press("w");
+      expect(await next(160)).toMatchObject({ ...offer, watch: true });
+      await page.keyboard.press("h");
+      expect(await next(160)).toMatchObject({ ...offer, help: true });
+      await page.keyboard.down("l");
+      const leave = await next("leave");
+      await page.keyboard.up("l");
+      expect(leave.tick).toBeLessThan(deadline);
+      expect(leave).toMatchObject({ ...home, reason: "left", watchLeave: 1, left: 1, over: false });
+    } else {
+      const box = (await game.locator("#view").boundingBox())!;
+      await page.mouse.click(100, 24);
+      await page.keyboard.press("y");
+      expect(await next(180)).toMatchObject({ ...offer, blurred: true, focused: false });
+      await page.mouse.click(box.x + 8, box.y + 8);
+      expect(await next(15)).toMatchObject({ ...offer, focused: true });
+      await page.keyboard.press("y");
+      for (const ties of [0, 1]) {
+        expect(await next()).toMatchObject({ prompt: "draw", hasKeys: false, stakes: 1, keys: 1, pot: 150, ties });
+        await page.keyboard.press("d");
+        expect((await next()).prompt).toBe("show");
+        await page.keyboard.press("s");
+      }
     }
-    expect(await next()).toMatchObject({ over: true, reason: "lost_keys_hand", stakes: 1, losses: 1, cash: 0, nights: 1 });
+    const end = await next();
+    if (stake) {
+      expect(end).toMatchObject({ over: true, reason: "lost_keys_hand", stakes: 1, losses: 1, cash: 0, nights: 1 });
+    } else {
+      const leaving = choice === "leave";
+      expect(end).toMatchObject({ ...home, over: true, reason: leaving ? "left" : "kept_keys", cash: 0, nights: 1,
+        stakes: 0, matches: 0, losses: 0, keys: 0, kept: leaving ? 0 : 1, left: leaving ? 1 : 0, watchLeave: leaving ? 1 : 0 });
+    }
     await game.waitForFunction(() => document.body.dataset.page === "first" && !(window as unknown as Desktop).vrPoker.seated());
     await game.evaluate(() => void (window as unknown as Desktop).vrPoker.step(0));
     const sit = (await game.locator("#sit").boundingBox())!;
     await page.mouse.click(sit.x + sit.width / 2, sit.y + sit.height / 2);
     await game.waitForFunction(() => (window as unknown as Desktop).vrPoker.seated());
-    expect(await next()).toMatchObject({ night: 2, hand: 1, prompt: "ante", cash: 200, hasKeys: true, nights: 1 });
+    expect(await next()).toMatchObject({ ...home, night: 2, hand: 1, prompt: "ante", cash: 200, nights: 1, watch: false, help: false });
     await page.keyboard.press("a");
-    expect(await next()).toMatchObject({ prompt: "turn", cash: 190, stakes: 1 });
+    expect(await next()).toMatchObject({ prompt: "turn", cash: 190, stakes: stake ? 1 : 0, paidAgain: 1 });
     expect(navigations).toEqual([]);
-  }, 38139);
-}, 300_000);
+  }, stake ? 38139 : 5);
+}
+
+it("Y outside the keys offer cannot stake; one click back lets Y stake once, then Sit down starts a fresh night",
+  () => keysNight("stake"), 300_000);
+it("the keys offer runs its full clock despite Y in the wrapper, then keeps the keys", () => keysNight("timeout"), 300_000);
+it("wrist Leave during the keys offer ends early without a stake or a timeout", () => keysNight("leave"), 300_000);
 
 it("tab away holding money: the stack stays on this side until a fresh drag; a real up still puts it down", async () => {
   const port = await freePort();
