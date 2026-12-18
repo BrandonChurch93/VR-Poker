@@ -913,7 +913,8 @@ export const returnLostPlay = (things: ThingsSlice, id: string, side: HandSide):
   return back.length > 0;
 };
 
-export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid, releaseTick?: number, returnLook = false): void => {
+export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid, releaseTick?: number, returnLook = false,
+  glassGuard?: () => import("../../hands/glass-arms").GlassArms): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
   if (id === FAN_ID) {
@@ -969,7 +970,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   if (!t || t.heldBy === null) return;
   if (layRankingHome(things, t, sv)) return;
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
-  if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads, releaseTick !== undefined)) return;
+  if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads, releaseTick !== undefined, glassGuard)) return;
   if (letFallToFreePlace(things, t, sv, heads)) return;
   if (letFallClearOfStacks(things, t, sv, heads)) return;
   layOnWhatLies(things, t);

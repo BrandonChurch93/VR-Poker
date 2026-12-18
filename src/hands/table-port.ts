@@ -19,6 +19,7 @@ import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND
 import * as table from "../scenes/table";
 import { fanAimIn } from "../scenes/table/fanhold";
 import { carriedGlassOf } from "../scenes/table/glasshold";
+import { glassArms } from "./glass-arms";
 import { notYetThere } from "../scenes/table/notyet";
 import { isLeavingPrice } from "../scenes/table/owed";
 import { workingEnd } from "../shop/things";
@@ -634,8 +635,11 @@ export const realTablePort = (): TablePort => {
     ...((table as unknown as { LET_GO_TAKES_PLACE?: boolean }).LET_GO_TAKES_PLACE === true ? { letGoTakesPlace: true } : {}),
     ...(typeof tableFreePlaceNear === "function" ? { freePlace: (world: Readonly<World>, id: string, at: [number, number]) => tableFreePlaceNear(world.things as World["things"], id, at) } : {}),
     standingLayTest: (world, id) => table.standingLayTest(world.things, id),
-    boughtGlassPlace: (world, id, near, reaches) =>
-      table.boughtGlassPlace(world.things.list, id, near, reaches, table.headsOf(world.men)),
+    boughtGlassPlace: (world, id, near, reaches) => {
+      const side = world.things.list.find(t => t.id === id)?.heldBy;
+      return side && table.boughtGlassPlace(world.things.list, id, near, reaches, table.headsOf(world.men),
+        "felt-first", glassArms(world, side, true)) || null;
+    },
     rowOfFan: (world) => {
       const held = heldFan(world);
       if (held.length === 0) return null;

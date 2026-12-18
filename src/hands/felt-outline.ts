@@ -1,5 +1,6 @@
 import type { Quat, Vec3 } from "../core/world";
 import { rot } from "./math";
+import { heldGlassPush, type GlassArms } from "./glass-arms";
 import type { ThingShape } from "./port";
 
 type Axis = [number, number];
@@ -76,12 +77,12 @@ export const stackLift = (centre: Vec3, { turn, shape, supports }: StackClearanc
 };
 
 /** Keep a held glass above the cash and beside a glass it reached from the side. */
-export type GlassClearance = Pick<StackClearance, "shape" | "supports">;
-export const glassPush = (centre: Vec3, { shape, supports }: GlassClearance): Vec3 | null => {
+export type GlassClearance = Pick<StackClearance, "shape" | "supports"> & { arms?: GlassArms };
+export const glassPush = (centre: Vec3, { shape, supports, arms }: GlassClearance): Vec3 | null => {
   const bottom = centre[1] - shape.halfHeight;
   let floor = bottom;
-  let aside: Vec3 | null = null;
-  let deepest = 0;
+  let aside = arms ? heldGlassPush(arms, shape.p, centre, shape.radius, shape.halfHeight) : null;
+  let deepest = aside ? Math.hypot(...aside) : 0;
   for (const t of supports) {
     const top = t.p[1] + t.halfHeight;
     const dx = centre[0] - t.p[0], dz = centre[2] - t.p[2];

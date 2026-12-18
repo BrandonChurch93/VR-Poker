@@ -26,6 +26,7 @@ import { backWhereItLies, breakRoll, bringStacks, isMoney, moneySpotOf, potOf, p
 import { loseKeys, stakeKeys, stepKeysTaken, winKeys } from "./keysend";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, returnLostPlay, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
+import { glassArms } from "../../hands/glass-arms";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
@@ -782,7 +783,8 @@ export const system: System = {
               // Check its whole outline at the turn it will have there, not the wrist's.
               const free = stake.kind === "stack" ? wholeFreeNear(things.list, stake, home.at[0], home.at[1], yawOf(home.q)) : null;
               startHomeWay(things, stake, free?.at ?? home.at, home.q);
-            } else release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined, returnLook);
+            } else release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w,
+              heads, fromHand ? safeTick : undefined, returnLook, () => glassArms(world, side));
           }
           dieLetGo(things, was.holds, mate, went ? sent : null, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, safeTick);
         }

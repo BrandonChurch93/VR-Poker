@@ -50,6 +50,7 @@ import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins,
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
+import { glassLift, type GlassArms } from "../../hands/glass-arms";
 import { hyp2, hyp3 } from "./hyp";
 import { rollTossedAt } from "./rolltoss";
 import { railFreeNear } from "./putplace";
@@ -2068,7 +2069,7 @@ const glassSpace = (t: Thing, at: Flat, q: Quat, blockers: readonly Blocker[], h
  * prefer the shorter clear path to either support, with ties going to felt. */
 export const boughtGlassPlace = (list: readonly Thing[], id: string, near: Flat,
   reaches: (centre: Vec3, overY: number) => boolean, heads?: HeadsSaid,
-  preference: "felt-first" | "nearest" = "felt-first"): { centre: Vec3; overY: number } | null => {
+  preference: "felt-first" | "nearest" = "felt-first", arms?: GlassArms): { centre: Vec3; overY: number } | null => {
   const t = list.find(g => g.id === id);
   if (!t || !boughtGlass(t) || t.heldBy === null || !near.every(Number.isFinite)) return null;
   const q = qLying(yawOf(t.q));
@@ -2087,6 +2088,11 @@ export const boughtGlassPlace = (list: readonly Thing[], id: string, near: Flat,
       if (g.top + tall + LET_GO.standClearM <= overY) continue;
       if (farFromLeg(g.at, from, at) < r + g.reach + LET_GO.standClearM)
         overY = g.top + tall + LET_GO.standClearM;
+    }
+    if (arms) {
+      const lift = glassLift(arms, t.p, centre, overY, r, tall);
+      if (lift === null) return null;
+      overY = lift;
     }
     if (heads && (headTopOnLeg(heads, from[0], t.p[1], from[1], from[0], overY, from[1], tall, r, LET_GO.sampleM) !== -Infinity ||
         headTopOnLeg(heads, from[0], overY, from[1], at[0], overY, at[1], tall, r, LET_GO.sampleM) !== -Infinity)) return null;
@@ -2118,10 +2124,10 @@ export const boughtGlassPlace = (list: readonly Thing[], id: string, near: Flat,
 /** A slow release, including loss of tracking. For an upright bought glass
  * choose the landing BEFORE lowering it: the ordinary slide avoids things
  * standing up, but would run the base through money or the house card. */
-const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): void => {
+const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid, arms?: GlassArms): void => {
   const list = things.list;
   const clear = boughtGlass(t)
-    ? boughtGlassPlace(list, t.id, [t.p[0], t.p[2]], () => true, heads, "nearest")
+    ? boughtGlassPlace(list, t.id, [t.p[0], t.p[2]], () => true, heads, "nearest", arms)
     : null;
   t.data.tip = false;
   const up = qLying(yawOf(t.q));
@@ -2229,7 +2235,7 @@ const goHomeUnlet = (things: ThingsSlice, t: Thing, why: string | null, home: Ho
  * A hand lets one of the five things go (queries.ts, release): false when `t` is none of them, and the caller
  * drops it as before. `home` is where it belongs (queries.ts, homeOf).
  */
-export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Home, clock: ClockNumbers = clockNumbers(), heads?: HeadsSaid, fromHand = false): boolean => {
+export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Home, clock: ClockNumbers = clockNumbers(), heads?: HeadsSaid, fromHand = false, glassGuard?: () => GlassArms): boolean => {
   if (!isLetGoThing(t)) return false;
   // A GLASS THROWN ON PURPOSE FLIES (the lead's B8064, Dec 15, 2026: "keep glass gentle set-down but supersede
   // B3359 for a deliberate fast throw, so a thrown drink can hit a man, splash, break"). Let go by a hand whose
@@ -2240,11 +2246,13 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   if (t.kind === "glass" && hyp3(v[0], v[1], v[2]) >= GLASS_THROW.mps) return false;
   // Check again at finger-open: a moving stack or a head can invalidate the plan.
   // Never snap a flying, tipped or tracking-lost glass to this surface.
+  const arms = boughtGlass(t) ? glassGuard?.() : undefined;
   if (fromHand && boughtGlass(t) && hyp3(...v) < 0.02 && hyp3(...w) < 0.1) {
     const at: Flat = [t.p[0], t.p[2]];
     const above = t.p[1] - halfOf(t) - groundAt(...at).y;
     const q = qLying(yawOf(t.q));
     if (above >= -1e-6 && above <= 0.0025 &&
+        (!arms || glassLift(arms, t.p, [t.p[0], t.p[1] - above, t.p[2]], t.p[1], radiusOf(t), halfOf(t)) !== null) &&
         glassSpace(t, at, q, blockersOf(things.list, false, new Set([t.id])), heads)) {
       forget(t);
       delete t.data.letGoRule;
@@ -2264,7 +2272,7 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
     return false;
   }
   if (t.kind === "glass") {
-    glassDown(things, t, heads);
+    glassDown(things, t, heads, arms);
     return true;
   }
   const st = standingOf(things.list, t);

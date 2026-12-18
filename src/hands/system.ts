@@ -7,6 +7,7 @@
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { eggDepth } from "./egg";
+import { glassArms, type GlassArms } from "./glass-arms";
 import { glassPush, outlineOf, outlinesMeet, stackLift, type GlassClearance, type StackClearance } from "./felt-outline";
 import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
@@ -263,6 +264,7 @@ const handColliderOffsets = (
   thingInHand: Pose | null,
   around = 0,
   supports?: readonly ThingShape[],
+  arms?: GlassArms,
 ): HandOffset[] => {
   const local = handPoints(side, { p: [0, 0, 0], q }, pinch, curl, around);
   const offsets: HandOffset[] = [
@@ -284,7 +286,7 @@ const handColliderOffsets = (
     } else if (heldShape.kind === "glass") {
       // A 39 mm ball misses the bottom 3.5 mm of a standing glass.
       // Constrain the clay wrist, not the controller or its throw history.
-      offsets.push({ ...held, below: heldShape.halfHeight, glass: { shape: heldShape, supports: supports ?? [] } });
+      offsets.push({ ...held, below: heldShape.halfHeight, glass: { shape: heldShape, supports: supports ?? [], arms } });
     } else offsets.push(heldShape.kind === "boombox" ? { ...held, below: heldShape.halfHeight } : held);
     // Lift the wrist WITH the fan as the outside card nears the felt or rail. The table still owns
     // the separate route around a man's head. A small allowance covers rounding of the wrist pose.
@@ -900,6 +902,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // (a thing on its way to the hand by the stroke in reverse is not yet in it: the hand is not kept out of the table by it)
     const coming = m.byStroke === true && tick + 1 - m.grabbedAt < STROKE_BACK.ticks;
     const glass = heldShape?.kind === "glass";
+    const arms = glass && isBodied(input) && world.shop.bought.some(item => item.uid === heldShape.id)
+      ? glassArms(world, side, true) : undefined;
     const supports = glass || heldShape?.kind === "stack"
       ? port.all(world).filter(t => t.where === "table" && t.id !== heldShape.id &&
           (t.kind === "stack" || t.kind === "roll" || (glass && (t.flat || t.kind === "glass"))))
@@ -916,7 +920,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const share = clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks);
       const at = (u: number) => from.map((c, i) => tidy(lerp(c, to.curl[i], u))) as FiveFingers;
       const up = (curl: FiveFingers, held: boolean) =>
-        keepOut(m.real.p, handColliderOffsets(side, m.real.q, st.pinch, curl, held ? heldShape : null, to.thingInHand, m.around ?? 0, supports), layout.feltY, layout.tableRadius, solids, rail).p[1] - m.real.p[1];
+        keepOut(m.real.p, handColliderOffsets(side, m.real.q, st.pinch, curl, held ? heldShape : null, to.thingInHand, m.around ?? 0, supports, arms), layout.feltY, layout.tableRadius, solids, rail).p[1] - m.real.p[1];
       const most = up(to.curl, true) * share;
       let u = 1;
       if (share < 1 && up(at(1), false) > most + 1e-6) {
@@ -931,7 +935,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       }
       st.curl = at(u);
     }
-    const offsetsOf = (curl: FiveFingers) => handColliderOffsets(side, m.real.q, st.pinch, curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0, supports);
+    const offsetsOf = (curl: FiveFingers) => handColliderOffsets(side, m.real.q, st.pinch, curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0, supports, arms);
     let offsets = offsetsOf(st.curl);
     let kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     // THE FINGERS CLOSE ON A THING NO FASTER THAN KEEPS THE SOLID HAND'S RISE TO CLOSE_RISE_M A TICK (the lead's
