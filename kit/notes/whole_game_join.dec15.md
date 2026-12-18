@@ -1157,3 +1157,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: C2c applied = blob 95780e62 (shop's). Gather probe, LEANED1 on, mesh cloth: C2c changes 71 carry ticks (wrist up to 111.5 mm apart, top 869.8 v 799.8 mm); cloth v glass.You least unchanged (-36.6 without TURN1, 4.4 with TURN1); bottle least 80.7 / 132.2.
 - MEASURED: whole-hand driver, bound off, seeds 2,3,4,5,7,8: same events with A3c, C2c, C2c+TURN1 (seed 5 raise red in all three, inherited). 560/640 modes running.
 - UNKNOWN: a real headset. Nothing here is called MET.
+
+### 8:15 AM Dec 18 — B11631 exact T1 (05133cef0 tarball, sha256 581ba502… verified) in a scratch folder; private
+- MEASURED: T1 as sent, frozen 633 inputs: gathered-wager test exit 0; drawn sleeve cloth v glass.You least -37.9 mm (15 ticks under 0 on the reach, 28 on the carry of stack.You.8).
+- MEASURED: T1 + TURN1 (mouse) + LEANED1 (sleeve, flag): the same test exit 0, tsc 0; with the flag on cloth v glass least 4.4 mm, 0 ticks under 0; held t11544 (deadline 11550; T1 t11537); drawn sideways most 28.8 deg (11 ticks over 25).
+- MEASURED: T1 with BOUND 560 on the same inputs: the hand goes another way (refused too_few t11535, glass or bottle disturbed t11520). UNKNOWN: a real headset. Nothing is called MET.
