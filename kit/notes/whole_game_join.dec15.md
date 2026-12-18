@@ -1216,3 +1216,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 12:05 PM MT Dec 18: MEASURED T6 644929cbe bundles' SHA256 equal the lead's; bundle verify fails here (prerequisites absent); src be1608c45691 / tests cf93f28b79bc read from the pack. Scratch pc6 is src+tests only, not a full worktree.
 - MEASURED T6: 1,459 test files, browser 92, unit 1,367 in 22 shards (mail 2404, tgz sha256 afba2a2c…). game.night red on my bench = out/night absent (fixture). topuppay cause UNKNOWN.
 - MEASURED TIE-L on b3a9a90d9: laid-row test exit 1 at stock and TIE1, exit 0 on TIE-L; held test exit 0; tsc 0. T6 runs queued. Limit now 2:00 PM MT (B11736).
+
+- 12:17 PM MT Dec 18: MEASURED TIE-L on T6 644929cbe scratch (src+tests only): tsc 0, laid-row and held tests exit 0 (exit 1 at stock), B931 + keys-endings exit 0, night event shas equal to stock. Sent as patches in mail 2405, not pushed.
+- MEASURED T6 stock scratch: game.night 23/23 with out/night linked; table.topuppay exit 1, sha 206d4472dc20, cause UNKNOWN (lead's trace). OPEN: held 1,177 mm step without the interpolation; laid-row drawn 52.6 mm.
+- T6 shards 04 and 14 running in the one lane (B11736b), hard stop 1:50 PM MT.
