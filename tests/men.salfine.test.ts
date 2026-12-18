@@ -13,10 +13,12 @@ import type { Thing, Vec3, World } from "../src/core/world";
 import { drawnTableOf } from "../src/scenes/men/drawntable.tool";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { FINE, FINE_PIVOTS, TAKE_ACTION, fineAskOf, fineBendOf, fineHoldAt, fineOwn, fineRoom, fineStepAt, fineStepsOf } from "../src/scenes/sal/built/fine";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
 import { HOME_PERFORMANCE } from "../src/scenes/sal/built/played";
 import type { BuiltSal } from "../src/scenes/sal/built/man";
 import { STEPS } from "../src/scenes/table/handsteps";
+import { moneyOf, worthOf } from "../src/scenes/table/money";
 import { drawnOnMove } from "../src/scenes/table/onmove";
 import { presetOfGag } from "../src/shop/gags";
 import { readTheList } from "../src/sound/testing/listread";
@@ -83,9 +85,11 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
     it(`${tier}: he begins one take when he is free, his palm is on the stack on the tick it changes hands, it rides his hand to his pile, and he is seated again`, async () => {
       await readTheList();
       const seated = await seatThree(tier, true);
-      const table = await drawnTableOf(tier);
+      const sal = seated.men.Sal as unknown as BuiltSal;
+      // seatThree installs only Sal's fine. The page also animates his subsequent ante.
+      const offSal = registerSalHandSteps(sal, config);
       try {
-        const sal = seated.men.Sal as unknown as BuiltSal;
+        const table = await drawnTableOf(tier);
         const root = sal.root;
         const bone = (name: string): THREE.Object3D => root.getObjectByName(name)!;
         const wp = (o: THREE.Object3D): Vec3 => o.getWorldPosition(new THREE.Vector3()).toArray() as Vec3;
@@ -131,18 +135,27 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
         const world = night.engine.world as World;
         const you = () => world.things.list.filter((t) => t && t.kind === "stack" && t.owner === "You" && t.where !== "away").length;
         const his = () => world.things.list.filter((t) => t && t.kind === "stack" && t.owner === "Sal" && t.where !== "away").length;
+        const ledger = () => [world.game.view!.seats.You.stacks, world.game.view!.seats.Sal.stacks];
+        const felt = () => [worthOf(moneyOf(world.things, "You")), worthOf(moneyOf(world.things, "Sal"))];
         let spentAt = -1;
         let had = { you: 0, sal: 0 };
         for (let n = 0; n < 3000 && spentAt < 0; n++) {
           had = { you: you(), sal: his() };
           night.engine.step(1);
-          if (world.game.happenings.some((e) => e.kind === "money_spent" && (e as { to?: string }).to === "Sal")) spentAt = world.tick;
+          const spent = world.game.happenings.filter((e) => e.kind === "money_spent");
+          if (spent.length) {
+            expect(spent).toMatchObject([{ tick: world.tick - 1, to: "Sal", what: "fine", stacks: 1, dollars: 10 }]);
+            spentAt = world.tick;
+          }
         }
         expect(spentAt, "the tick the game's money_spent to Sal is read").toBeGreaterThan(0);
+        const paid = [had.you - 1, had.sal + 1];
+        const charged = ledger();
+        expect([you(), his()]).toEqual([had.you, had.sal]);
+        expect(felt()).toEqual([charged[0]! + 1, charged[1]! - 1]);
         // The table's row of what is owed is written on the tick after the game's word is read.
-        had = { you: you(), sal: his() };
         night.engine.step(1);
-        expect((world.things.owed ?? []).map((r) => [r.hand, r.kind, r.stacks])).toEqual([["Sal", "fine", 1]]);
+        expect(world.things.owed).toMatchObject([{ hand: "Sal", kind: "fine", stacks: 1, spent: spentAt - 1, since: spentAt }]);
         // Nothing has moved on the felt for the game's word alone.
         expect([you(), his()]).toEqual([had.you, had.sal]);
 
@@ -151,6 +164,10 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
         let take: { since: number; until: number; ask: NonNullable<ReturnType<typeof fineAskOf>>; before: string } | null = null;
         let taken: { tick: number; thing: Thing; lay: Vec3 } | null = null;
         const heard: number[] = [];
+        const playerStacks = () => new Set(world.things.list.filter((t) => t && t.kind === "stack" && t.owner === "You" && t.where !== "away").map((t) => t.id));
+        let prior = playerStacks();
+        let atEnd: number[] | undefined;
+        const antes: number[] = [];
         const m = { wrist: 0, wristAt: 0, head: 0, headAt: 0, holdLeft: 0, ankle: 0, table: 0, tableAt: "", slice: 0, sliceAt: 0, stack: 0, ride: 0, rideAt: 0, atTouch: -1, atLetGo: -1, hips: 0, lastRide: -1 };
         let prev: { wrist: Vec3; head: Vec3; stack: Vec3 | null } | null = null;
         let stood: Vec3[] | null = null;
@@ -174,10 +191,35 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
             expect([s.queue.length, s.awaits.length, world.shop.serve ?? null]).toEqual([0, 0, null]);
             expect(s.busyUntil).toBe(s.actionUntil);
           }
-          if (!taken && world.things.owedTaken && world.things.owedTaken.spent >= spentAt - 2) {
-            const o = world.things.owedTaken;
-            taken = { tick: o.tick, thing: world.things.list.find((t) => t && t.id === o.things[0])!, lay: [o.at[0], o.at[1], o.at[2]] };
+          // The world is one tick past the step just processed. A take is a receipt on that step only.
+          const o = world.things.owedTaken;
+          if (o && o.tick === tick - 1) {
+            expect(taken, "only one touch changes ownership").toBeNull();
+            expect(o).toMatchObject({ n: 1, kind: "fine", to: "Sal", hand: "Sal", spent: spentAt - 1, left: 0 });
+            expect(o.things).toHaveLength(1);
+            const thing = world.things.list.find((t) => t && t.id === o.things[0])!;
+            expect(prior.has(thing.id), "this exact stack was the player's one step ago").toBe(true);
+            expect(thing.owner).toBe("Sal");
+            expect([you(), his()]).toEqual(paid);
+            expect(felt()).toEqual(charged);
+            expect(ledger()).toEqual(charged);
+            taken = { tick: o.tick, thing, lay: [...o.at] };
           }
+          if (!taken) {
+            expect([you(), his()], "no early transfer").toEqual([had.you, had.sal]);
+            prior = playerStacks();
+          }
+          if (take && tick === take.until) atEnd = [you(), his()];
+          // Keep watching through the following play. The later $10 ante is not a reversal of the fine.
+          for (const e of world.game.happenings) {
+            if (e.kind === "money_spent") throw new Error("a second spend during the fine");
+            if (e.kind === "ante_paid" && (e.seat === "Sal" || e.seat === "You")) {
+              expect(e).toMatchObject({ seat: "Sal", stacks: 1, dollars: 10, tick: tick - 1 });
+              expect(atEnd).toEqual(paid);
+              antes.push(e.tick);
+            }
+          }
+          if (taken) expect([you(), his()], `balances after the touch at step ${tick - 1}`).toEqual([had.you - 1, had.sal + 1 - antes.length]);
           sal.stepped = false;
           sal.drawAt(world, tick);
           root.updateMatrixWorld(true);
@@ -235,7 +277,7 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
             `the stack drawn ${mm(m.ride)} mm from his hold at the most while it rides (tick ${m.rideAt}), its longest step ${mm(m.stack)} mm; ` +
             `his wrist's longest step ${mm(m.wrist)} mm (tick ${m.wristAt}), his head's ${mm(m.head)} mm (tick ${m.headAt}); hold from its step's place ${mm(m.holdLeft)} mm; an ankle ${mm(m.ankle)} mm; ` +
             `into the table ${mm(m.table)} mm (${m.tableAt}); the head's slice from the drawn head ${mm(m.slice)} mm at the most (tick ${m.sliceAt}); out of the take his pelvis ${mm(m.hips)} mm from its seat; ` +
-            `the player ${had.you} stacks before and ${you()} after, Sal ${had.sal} and ${his()}.`,
+            `loose stacks You/Sal: ${had.you}/${had.sal} before, ${paid.join("/")} at touch, ${atEnd?.join("/")} at take end, ${you()}/${his()} after Sal's ante t${antes.join(",")}.`,
         );
         // One take, begun after what he was doing, played whole.
         expect(starts.filter((x) => x.action === TAKE_ACTION).length).toBe(1);
@@ -245,7 +287,11 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
         expect(taken!.tick).toBe(take!.since + st.touch * K);
         expect(heard).toEqual([taken!.tick]);
         expect(world.things.owed ?? []).toEqual([]);
-        expect([you(), his()]).toEqual([had.you - 1, had.sal + 1]);
+        expect(atEnd).toEqual(paid);
+        expect(antes, "Sal paid his own ante exactly once").toHaveLength(1);
+        expect(antes[0]).toBeGreaterThan(take!.until);
+        expect(felt()).toEqual(ledger());
+        expect(ledger()).toEqual([charged[0], charged[1]! - 1]);
         expect(taken!.thing.owner).toBe("Sal");
         // His palm is there.
         expect(m.atTouch).toBeLessThanOrEqual(STEPS.touchMostM);
@@ -261,6 +307,7 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
         expect(m.hips).toBeLessThanOrEqual(0.03);
         expect(m.slice).toBeLessThanOrEqual(BARS.headSliceM);
       } finally {
+        offSal();
         seated.leave();
       }
     });

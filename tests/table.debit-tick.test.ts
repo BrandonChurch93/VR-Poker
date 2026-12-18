@@ -34,19 +34,21 @@ import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { owedStacksOf } from "../src/scenes/table/owed";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import type { BuiltSal } from "../src/scenes/sal/built/man";
 import { readTheList } from "../src/sound/testing/listread";
 
 const SEED = 3;
 const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
-// MEASURED: [the debit's tick, its stacks, the tick the row is written, the tick of the take]
-const DEBIT: readonly [number, number, number, number] = [10592, 1, 10593, 10716];
+// Keep the exact press -> debit -> row -> touch intervals, independent of when the earlier hand finished.
+const TOUCH_AFTER_DEBIT = 124;
 
 describe("the visible balance after a debit (B9627)", () => {
-  it("the engine's night with one thing ordered late: one tick of offset at the player's seat, closed by the table's row; the stack leaves only at the dealer's touch", async () => {
+  it("the engine's night with one thing ordered late: one tick of offset at the player's seat, closed by the table's row; the stack leaves only at the dealer's touch", async ({ onTestFinished }) => {
     await readTheList();
     const seated = await seatThree("rough");
-    const offSal = registerSalHandSteps(seated.men.Sal as never, config);
-    const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true } as never);
+    const offSal = registerSalHandSteps(seated.men.Sal as unknown as BuiltSal, config);
+    onTestFinished(() => { offSal(); seated.leave(); });
+    const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
     const presses: string[] = [];
     const still = scriptedSource([], config);
     night.setSource({ name: "scripted", at: (tick, w) => { const inputs = still.at(tick, w); inputs.presses.push(...presses.splice(0)); return inputs; } });
@@ -54,7 +56,7 @@ describe("the visible balance after a debit (B9627)", () => {
     const w = engine.world as World;
     let due = -1, pressed = -1;
     const off: string[] = [], offBare: number[] = [], wrongSeat: string[] = [];
-    const debits: { tick: number; to: string; stacks: number }[] = [];
+    const debits: { tick: number; to: string; what: string; stacks: number; dollars: number }[] = [];
     const rowsAt = new Map<number, string>();
     const takes: { tick: number; n: number; kind: string; to: string; spent: number; left: number; things: string[]; cue: number }[] = [];
     const youAt = new Map<number, { game: number; table: number; owed: number; his: string }>();
@@ -63,12 +65,15 @@ describe("the visible balance after a debit (B9627)", () => {
     for (let i = 0; i < 11_400 && !w.game.over; i++) {
       engine.step(1);
       const tick = w.tick - 1;
-      const hs = w.game.happenings as { kind: string; round?: string; to?: string; stacks?: number }[];
+      const hs = w.game.happenings;
       if (pressed < 0) {
         if (hs.some((h) => h.kind === "betting_round_started" && h.round === "after_draw") && w.game.view!.handNumber >= 2) due = tick + 30;
         if (due === tick && String(w.game.view!.round) === "after_draw") { presses.push("shop.buy:lighter"); pressed = tick + 1; }
       }
-      for (const h of hs) if (h.kind === "money_spent") debits.push({ tick, to: String(h.to), stacks: Number(h.stacks) });
+      for (const h of hs) if (h.kind === "money_spent") {
+        expect(h.tick, "debit delivered on its own step").toBe(tick);
+        debits.push({ tick, to: h.to, what: h.what, stacks: h.stacks, dollars: h.dollars });
+      }
       const game = [...SEATS.map((s) => w.game.view!.seats[s].stacks), w.game.view!.potStacks];
       const table = [...SEATS.map((s) => worthOf(moneyOf(w.things, s))), worthOf(potOf(w.things))];
       const owed = owedStacksOf(w.things);
@@ -85,20 +90,21 @@ describe("the visible balance after a debit (B9627)", () => {
         if (t && t.tick === tick) takes.push({ tick, n: t.n, kind: t.kind, to: String(t.to), spent: t.spent, left: t.left, things: [...t.things], cue: w.things.happened.filter((x) => (x as { cue?: string }).cue === "money.price").length });
       }
     }
-    offSal();
-    const [D, N, R, T] = DEBIT;
+    expect(w.tick, "read through the end of the observation").toBe(11_400);
+    expect(pressed).toBeGreaterThan(0);
+    const D = pressed + 1, N = 1, R = D + 1, T = D + TOUCH_AFTER_DEBIT;
     console.log(`B9627 night: ${w.tick} ticks, the order pressed on tick ${pressed}; debits ${debits.map((d) => `t${d.tick} ${d.stacks} to ${d.to}`).join(", ") || "none"}; ticks off with the row counted ${off.length}${off.length ? `: ${off.join(" | ")}` : ""}; ticks off with the row NOT counted ${offBare.length}${offBare.length ? ` (t${offBare[0]} to t${offBare.at(-1)})` : ""}; takes ${takes.map((t) => `t${t.tick} row ${t.n} ${t.kind} to ${t.to} spent ${t.spent} left ${t.left}: ${t.things.join(",")}, cue said ${t.cue}`).join("; ") || "none"}`);
     for (const t of [D - 1, D, R, T - 1, T]) console.log(`B9627 t${t}: game You ${youAt.get(t)?.game}, felt You ${youAt.get(t)?.table}, owed ${youAt.get(t)?.owed}; rows: ${rowsAt.get(t) || "none"}`);
-    expect(pressed).toBeGreaterThan(0);
     // The one debit of the night, to the house.
-    expect(debits).toEqual([{ tick: D, to: "house", stacks: N }]);
+    expect(debits).toEqual([{ tick: D, to: "house", what: "lighter", stacks: N, dollars: 10 }]);
+    expect([youAt.get(D - 1)!.game, youAt.get(D)!.game]).toEqual([18, 17]);
     // 1. ACCOUNTING: one tick off, the debit's own, at the player's seat alone, by exactly the debit.
     expect(off.map((x) => x.split(":")[0]), "ticks the felt less what is owed is not the game's").toEqual([`t${D}`]);
     expect(wrongSeat, "ticks another seat or the pot is not the game's").toEqual([]);
     expect([youAt.get(D - 1)!.game, youAt.get(D - 1)!.table, youAt.get(D - 1)!.owed], "the tick before the debit: the game's, the felt's, owed").toEqual([youAt.get(D)!.game + N, youAt.get(D)!.game + N, 0]);
     expect([youAt.get(D)!.table - youAt.get(D)!.game, youAt.get(D)!.owed, rowsAt.get(D)], "the debit's tick: the felt over the game, owed, the table's rows").toEqual([N, 0, ""]);
     //    Closed on the next tick by the row and by nothing else: the felt's count is the same, the row is the debit.
-    expect(R).toBe(D + 1);
+    expect([...rowsAt].find(([, value]) => value !== "")?.[0]).toBe(R);
     expect([youAt.get(R)!.table, youAt.get(R)!.owed, youAt.get(R)!.game], "the next tick: the felt's, owed, the game's").toEqual([youAt.get(D)!.table, N, youAt.get(D)!.game]);
     expect(rowsAt.get(R)).toBe(`1 purchase to house stacks ${N} since ${R} spent ${D}`);
     // 2. THE STACK IS NOT THE ROW: none of the player's stacks moved, changed seat or left over those ticks.
