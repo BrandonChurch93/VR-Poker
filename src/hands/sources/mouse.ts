@@ -790,6 +790,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // about its middle, so the pointer on it named nothing (MEASURED, tests/hands.mouse-boombox-top.test.ts).
     // `enter` is how far along the ray its nearest face is met. No other kind's pick is made wider by this.
     const boxes: { shape: ThingShape; t: number; off: number; enter: number }[] = [];
+    // (the standing drinks the pointer is on by the rule below, for THE DRINK THE RAY REACHES FIRST)
+    const drinks: { shape: ThingShape; t: number; off: number }[] = [];
     const boxEnter = (shape: ThingShape): number | null => {
       const o = rot(qConj(shape.q), sub(headAt, shape.p));
       const v = rot(qConj(shape.q), d);
@@ -832,6 +834,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         continue;
       }
       if (off > Math.max(shape.radius, 0.025)) continue;
+      if (shape.where === "table" && shape.kind === "glass" && standsTall(shape) && rot(shape.q, [0, 1, 0])[1] > 0.9) drinks.push({ shape, t, off });
       // the one the pointer is most squarely on (the cards of a fan overlap); then the nearer one
       if (!best || off < best.off - 1e-9 || (Math.abs(off - best.off) <= 1e-9 && (t < best.t - 1e-9 || (Math.abs(t - best.t) <= 1e-9 && shape.id < best.shape.id)))) best = { shape, t, off };
     }
@@ -841,6 +844,58 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     boxes.sort((a, b) => a.enter - b.enter || (a.shape.id < b.shape.id ? -1 : 1));
     const box = boxes[0];
     if (box && (!best || best.t - Math.max(best.shape.radius, best.shape.halfHeight, best.shape.halfLength ?? 0) > box.enter)) best = { shape: box.shape, t: box.t, off: box.off };
+    // THE DRINK THE RAY REACHES FIRST IS NOT PASSED OVER FOR A LOW THING BEHIND IT (the lead's B11429 and B11453,
+    // Dec 18, 2026: "whether a visible ray first reaches the glass wall or cap vs the bundle"). MEASURED before this
+    // (tests/shop.rail-glass-pick.test.ts, seed 1987): the glass he paid for stood at the left rail, (-0.236, 0.095);
+    // the pointer on the middle of its rim, the ray entered the glass there, 918.5 mm from his eyes, and went on to
+    // Vince's bundle 92 mm behind it (entered at 994.4 mm). The pick takes the middle least far from the ray: the
+    // bundle's, 15.8 mm, before the glass's own, 38.8 mm of its 39.0; three presses of six took nothing. So when the
+    // thing picked lies on the table and has its top under the drink's (a bundle, a card, a lighter: MEASURED too,
+    // the lighter behind the glass at his own place was taken for the glass's rim), and a standing upright
+    // drink is itself pointed at by the rule above, and the ray meets that drink's own wall or top (its upright
+    // cylinder, at its own height: no disk at any other height) before it meets the picked thing, the drink is
+    // taken. A ray that meets the low thing first, or misses the drink's cylinder, picks as before; no thing is
+    // pointed at that was not before, and no reach is changed. A GLASS ONLY: its cylinder is the glass. A bottle's is
+    // not the bottle (the neck is thinner than the body the radius is of): MEASURED with the bottles in this rule,
+    // tests/hands.mouse-beer.test.ts went red, the opener laid by the beer was no longer taken ("the opener is taken
+    // again after it was laid: expected null not to be null"); green with the glass alone.
+    if (best && best.shape.where === "table" && drinks.length > 0) {
+      const meets = (o: ThingShape): number | null => {
+        const ox = headAt[0] - o.p[0];
+        const oz = headAt[2] - o.p[2];
+        const A = d[0] * d[0] + d[2] * d[2];
+        let t0 = 0;
+        let t1 = Infinity;
+        if (A < 1e-12) {
+          if (ox * ox + oz * oz > o.radius * o.radius) return null;
+        } else {
+          const B = 2 * (ox * d[0] + oz * d[2]);
+          const D = B * B - 4 * A * (ox * ox + oz * oz - o.radius * o.radius);
+          if (D < 0) return null;
+          t0 = (-B - Math.sqrt(D)) / (2 * A);
+          t1 = (-B + Math.sqrt(D)) / (2 * A);
+        }
+        if (Math.abs(d[1]) < 1e-9) {
+          if (Math.abs(headAt[1] - o.p[1]) > o.halfHeight) return null;
+        } else {
+          const a = (o.p[1] + o.halfHeight - headAt[1]) / d[1];
+          const b = (o.p[1] - o.halfHeight - headAt[1]) / d[1];
+          t0 = Math.max(t0, Math.min(a, b));
+          t1 = Math.min(t1, Math.max(a, b));
+        }
+        return t0 < t1 && t0 > 0 ? t0 : null;
+      };
+      const low = best.shape;
+      const lowAt = meets(low) ?? best.t;
+      let first: { shape: ThingShape; t: number; off: number; at: number } | null = null;
+      for (const g of drinks) {
+        if (low.p[1] + low.halfHeight >= g.shape.p[1] + g.shape.halfHeight) continue;
+        const at = meets(g.shape);
+        if (at === null || at >= lowAt - 1e-9) continue;
+        if (!first || at < first.at - 1e-9 || (Math.abs(at - first.at) <= 1e-9 && g.shape.id < first.shape.id)) first = { ...g, at };
+      }
+      if (first) best = { shape: first.shape, t: first.t, off: first.off };
+    }
     // B9930: the whole rim disk hides low objects beyond the bowl, full or
     // empty. The smaller nutPointed circle still decides peanut vs bowl.
     if (best && best.shape.where === "table" && best.shape.kind !== "peanut_bowl" && d[1] < -1e-6) {
@@ -3944,7 +3999,61 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const speed = len(world.hands.more[side].v);
     const open: HandPose = { p: h.p, q: h.q, pinch: 0, curl: CURLS.open };
     // (a thing Sal served, the pointer past the arm: nothing is thrown, it is laid where the arm reaches: SERVED)
-    const servedPast = HOVER.onArm && !BOUND.on && servedHeld(world, h) !== null ? laidOnArm(world, side, h) : null;
+    let servedPast = HOVER.onArm && !BOUND.on && servedHeld(world, h) !== null ? laidOnArm(world, side, h) : null;
+    // WHERE THE ARM REACHES IS NOT INTO WHAT STANDS THERE (the lead's B11402, Dec 18, 2026). MEASURED before this, the
+    // whole table, seed 1987 (tests/shop.served-laid-clear.test.ts): the whiskey bottle Sal served, held by the right
+    // hand of a man who sits back, the pointer over a clear place of the felt past the arm, (0.15, 0.2) and (0.3, 0.3):
+    // laidOnArm walks from the pointer's place toward the place before his shoulder and takes the first place the arm
+    // reaches, whatever stands there; the bottle was lowered 47 and 37 mm from the axis of his own glass and the
+    // table put the glass 38.0 and 39.7 mm aside. The table's own free place nearest was MEASURED out of the arm's
+    // reach both times (the wrist 0.574 and 0.582 m from the shoulder, the arm 0.558). So where that place is not
+    // clear of what stands (clearOfStanding, the hands' own reading), the thing is laid at the nearest place, 1 cm
+    // apart and no more than 20 cm off, that is clear of what stands, that the arm reaches, and that the table itself
+    // calls free (asked at most LAID_ASKS times, no nearer than LAID_APART_M to a place already asked; its own answer
+    // a little aside is taken if that too is clear and reached); if there is none, it is laid as before.
+    // MEASURED on the tick of the let-go: 1 ask, 1.8 ms at (0.3, 0.3); 6 asks, 12.4 ms at (0.15, 0.2).
+    if (servedPast) {
+      const laidHere = held(world, h);
+      if (laidHere && clearOfStanding(world, laidHere, servedPast, feltY) !== servedPast) {
+        const first = servedPast;
+        const S = shoulderNow(side, c);
+        const LAID_ASKS = 8;
+        const near: [number, Vec3][] = [];
+        for (let i = -20; i <= 20; i++)
+          for (let j = -20; j <= 20; j++) {
+            const far = Math.hypot(i, j) * 0.01;
+            if (far > 0.2 || far === 0) continue;
+            near.push([far, tidy3([first[0] + i * 0.01, feltY, first[2] + j * 0.01])]);
+          }
+        near.sort((p, q) => p[0] - q[0] || p[1][0] - q[1][0] || p[1][2] - q[1][2]);
+        let asked = 0;
+        const LAID_APART_M = 0.05;
+        const askedAt: Vec3[] = [];
+        const reached = (at: Vec3): boolean => {
+          const pose = carry(world, side, h, true, at);
+          return pose !== null && dist(pose.p, S) <= ARM_FULL_M - 0.002;
+        };
+        for (const [, at] of near) {
+          if (clearOfStanding(world, laidHere, at, feltY) !== at || !reached(at)) continue;
+          let to = at;
+          if (port.freePlace) {
+            // (a place the table has answered for is not asked again within LAID_APART_M of it)
+            if (askedAt.some((q) => Math.hypot(q[0] - at[0], q[2] - at[2]) < LAID_APART_M)) continue;
+            if (asked++ >= LAID_ASKS) break;
+            askedAt.push(at);
+            const free = port.freePlace(world, laidHere.id, [at[0], at[2]]);
+            if (!free) continue;
+            // (the table's answer a little aside, at the felt's edge: taken itself, if it too is clear and reached)
+            if (Math.hypot(free[0] - at[0], free[1] - at[2]) > 1e-3) {
+              to = tidy3([free[0], feltY, free[1]]);
+              if (clearOfStanding(world, laidHere, to, feltY) !== to || !reached(to)) continue;
+            }
+          }
+          servedPast = to;
+          break;
+        }
+      }
+    }
     // A PARKED POINTER DOES NOT THROW HIS CASH (PARKED; the lead's B10209: "A parked desktop pointer shouldn't turn travel
     // of the automatic reach into a throw"). MEASURED before this, tests/table.award-early-pickup.test.ts, J, seed 7: a
     // stack of the award taken, the pointer set once on a clear place 2 ticks on and not moved again, the button's up
@@ -4235,11 +4344,67 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       for (let i = 1; i <= 40 && !within(aimed); i++) aimed = tidy3([lerp(aimed[0], near[0], 0.05), feltY, lerp(aimed[2], near[2], 0.05)]);
     }
     // on bare felt: a strike that lands on his cards or his glass is no knock, so the fist goes to the bare spot nearest the aim
-    const at = bareSpotNear(port, world, side, c, aimed, (p) => p[2] >= 0.1 && p[2] <= 0.44 && Math.hypot(p[0], p[2]) <= maxR && within(p));
-    const over = knockPose(side, c, at, 0.06);
+    const onFelt = (p: Vec3): boolean => p[2] >= 0.1 && p[2] <= 0.44 && Math.hypot(p[0], p[2]) <= maxR && within(p);
+    let at = bareSpotNear(port, world, side, c, aimed, onFelt);
+    let over = knockPose(side, c, at, 0.06);
+    // THE WAY TO THE KNOCK IS KEPT CLEAR OF WHAT STANDS ON THE TABLE, as the way to a thing is (grab, the lead's B11348
+    // and B11352; B11389: "Empty hand must not push on a scheduled approach"; B11402). MEASURED before this, the whole
+    // table, seed 1987, his turn after his ante, nothing bought (tests/hands.mouse-knockway.test.ts): the pointer at
+    // rest over (0.2, 0.12), brought to (0.44, 0.12) in 6 ticks and the knock key; the empty right hand went level to
+    // over the knock and its flat took the whiskey bottle 1875 mm, off the table, broken on the floor; from (0.45, 0.05)
+    // to (0.2, 0.1) it took the bottle 854 mm across the felt. Only where the table would push with the flat on that
+    // leg (flatOn; a leg that pushes nothing is left as it was, to the bit):
+    //   the fist takes the bare spot nearest the aim whose own straight leg pushes nothing, no tick added;
+    //   where there is none, the hand goes straight up where it is, crosses with its flat PUSH.overM over the top of
+    //   every such thing and comes straight down to over the knock, if those legs push nothing and stay in the reach
+    //   (MEASURED: 24 ticks more; tests/hands.playthrough.test.ts waits 61 ticks for a knock and has 13 to spare).
+    let way: Phase[] = [{ to: over, ticks: reachTicks(h.p, over.p), lift: 0.02 }];
+    const stand = standsOn(world, null);
+    if (stand.length > 0 && flatOn(stand, h, over, 0.02).hit) {
+      // (the spots are first read flat, the grip point straight from where it is to where the knock has it over the
+      // spot, against the things as tall as the flat goes: MEASURED with the leg walked at every spot, 25.6 and
+      // 47.5 ms on the knock's tick. The leg is walked, as it is played, only to the spots that pass, WALKS at most.)
+      const from = add(h.p, rot(h.q, PUSH.grip));
+      const gripBy = sub(add(over.p, rot(over.q, PUSH.grip)), at);
+      const tall = stand.filter((o) => o.p[1] + o.halfHeight >= Math.min(from[1], at[1] + gripBy[1]) - PUSH.belowM);
+      const mayPush = (p: Vec3): boolean => {
+        const bx = p[0] + gripBy[0] - from[0];
+        const bz = p[2] + gripBy[2] - from[2];
+        const far = Math.hypot(bx, bz);
+        if (far < 1e-6) return false;
+        for (const o of tall) {
+          const room = o.radius + PUSH.radiusM + PUSH.clearM;
+          const ox = o.p[0] - from[0];
+          const oz = o.p[2] - from[2];
+          const along = (ox * bx + oz * bz) / far;
+          const aside2 = ox * ox + oz * oz - along * along;
+          if (along > 0 && aside2 <= room * room && along - Math.sqrt(room * room - aside2) < far) return true;
+        }
+        return false;
+      };
+      const WALKS = 24;
+      let walked = 0;
+      const spot = bareSpotNear(port, world, side, c, aimed, (p) => onFelt(p) && !mayPush(p) && walked++ < WALKS && !flatOn(stand, h, knockPose(side, c, p, 0.06), 0.02).hit);
+      const overSpot = knockPose(side, c, spot, 0.06);
+      if (!flatOn(stand, h, overSpot, 0.02).hit) {
+        at = spot;
+        over = overSpot;
+        way = [{ to: over, ticks: reachTicks(h.p, over.p), lift: 0.02 }];
+      } else {
+        const y = Math.max(flatOn(stand, h, over, 0).wristY, over.p[1], h.p[1]);
+        const top: HandPose = { ...over, p: tidy3([over.p[0], y, over.p[2]]) };
+        const rise: HandPose | null = h.p[1] < y - 1e-6 ? { ...over, q: h.q, p: tidy3([h.p[0], y, h.p[2]]) } : null;
+        const sh = shoulderNow(side, c);
+        // (no farther from the shoulder than the bound, or with the bound's flag off than the knock itself takes the wrist)
+        const most = BOUND.on ? BOUND_FULL_M : Math.max(ARM_FULL_M, dist(over.p, sh), dist(h.p, sh));
+        const clear = !(rise && flatOn(stand, h, rise, 0).hit) && !flatOn(stand, rise ?? h, top, 0).hit && !flatOn(stand, top, over, 0).hit;
+        if (clear && dist(top.p, sh) <= most && (!rise || dist(rise.p, sh) <= most))
+          way = [...(rise ? [{ to: rise, ticks: reachTicks(h.p, rise.p) }] : []), { to: top, ticks: reachTicks(rise ? rise.p : h.p, top.p) }, ...(top.p[1] > over.p[1] + 1e-6 ? [{ to: over, ticks: reachTicks(top.p, over.p) }] : [])];
+      }
+    }
     const into = knockPose(side, c, at, -0.006);
     play(h, [
-      { to: over, ticks: reachTicks(h.p, over.p), lift: 0.02 },
+      ...way,
       { ticks: ticks(0.05) },
       { to: into, ticks: ticks(0.08), ease: "in" },
       { to: over, ticks: ticks(0.16), ease: "out", lift: 0.004 },
@@ -4914,10 +5079,31 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // the idle hover: on the arm and clear of the other hand at every tick, and over a thing that stands
       const on = hoverStep(side, next, clearOf);
       const over = hoverOver(world, on, h.q);
-      next = hoverStep(side, over === on ? on : offStep(h.p, over), clearOf);
+      const asked = over === on ? on : offStep(h.p, over);
+      next = hoverStep(side, asked, clearOf);
       // (and no farther than a tick's top step: MEASURED before this, the left hand that had laid a stack at
       // (0.15, 0.45), 0.18 m from the right wrist, turned idle there and stepped 117.0 mm to the keep-off's edge)
       if (dist(next, h.p) > top) next = add(h.p, scale(norm(sub(next, h.p)), top));
+      // AND THE OTHER HAND'S KEEP-OFF DOES NOT SEND IT INTO A THING THAT STANDS TALL (the lead's B11402, Dec 18,
+      // 2026). That keep-off is laid on after the way round the bottle (hoverOver) and had the last word. MEASURED
+      // before this, the whole table, seed 1987 (tests/shop.paid-bottle-after-check.test.ts): the paid whiskey bottle
+      // laid by his left arm at (-0.046, 0.398), the pointer's place (0.033, 0.367), the right hand at rest: the left
+      // hand, free again after his check, was asked round the bottle to (0.050, 0.453), then out of the right
+      // hand's 0.2 m to (-0.057, 0.491), across the bottle; it went through it at 2.19 m/s on ticks 7853 to 7855
+      // and the bottle went 1.19 m, off the table's left edge, broken on the floor. So where the place asked was
+      // put aside by the other hand's keep-off, and the step as it is at last would stand in such a thing's
+      // keep-off across the felt, deeper than the hand stands in one now, the hand stays where it is this tick.
+      // (Only there. A hand the other hand's keep-off does not move goes as it did: the hand free beside the beer
+      // bottle it has laid stands inside that bottle's keep-off and must go on out of it, MEASURED red on three
+      // wider cuts, tests/hands.mouse-letgo.test.ts.)
+      if (!clearOfIt(onArm(side, asked), clearOf)) {
+        const round = hoverOver(world, next, h.q);
+        const deep = Math.hypot(round[0] - next[0], round[2] - next[2]);
+        if (deep > 0) {
+          const here = hoverOver(world, h.p, h.q);
+          if (deep > Math.hypot(here[0] - h.p[0], here[2] - h.p[2])) next = h.p;
+        }
+      }
     } else if (empty) {
       // (THE TWO DO NOT CLIMB EACH OTHER, the lead's B1552, 2. MEASURED before this, the page's seat-press row, seed
       // 2: his fan held at the pointer's place, the right wrist inside 0.2 m of the left at rest, both hands took
