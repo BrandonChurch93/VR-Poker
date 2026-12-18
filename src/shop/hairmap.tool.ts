@@ -121,7 +121,7 @@ export const hairMapOnDisk = async (tier: Tier): Promise<{ map: HairMap; counts:
     return got.rows;
   };
   const map: HairMap = {
-    about: "Made by `npx tsx src/shop/hairmap.tool.ts` from the film heads. Do not edit by hand. Where each man has hair, by the direction from the middle of his head as drawn in his head's own axes over its half sizes: rows from the lowest band of height to the highest, a row's letters round from his back by his right, his front and his left; # hair, . skin, a blank no point. Read by src/shop/clipzone.ts.",
+    about: "Made by src/shop/hairmap.tool.ts from the film heads. Do not edit by hand. Where each man has hair, by the direction from the middle of his head as drawn in his head's own axes over its half sizes: rows from the lowest band of height to the highest, a row's letters round from his back by his right, his front and his left; # hair, . skin, a blank no point. Read by src/shop/clipzone.ts.",
     up: HAIR_MAP.up,
     round: HAIR_MAP.round,
     shell: HAIR_MAP.shell,

@@ -35,6 +35,7 @@ import {
 } from "../src/scenes/table";
 import { qLying } from "../src/scenes/table/kinds";
 import { stepLiquids } from "../src/scenes/table/glass";
+import { freeTopsOf, oweOf, stepOwed, supplyOwedReach } from "../src/scenes/table/owed";
 
 const EPS = 1e-6;
 const ROOM_EPS = 1e-4;
@@ -238,6 +239,44 @@ const runChurn = (seed: number, ticks: number) => {
 };
 
 describe("Pass 18: Table & Props spatial audio placement, gain/rate bounds & sound flood audit", () => {
+  it("a dealer's reach is a per-night geometry query, not a hidden cooldown or payment", () => {
+    const setup = () => {
+      const w = emptyWorld(config, 11);
+      setTable(w.things);
+      const debt = oweOf(w.things, { to: "house", stacks: 1, what: "glass" }, 1)!;
+      return { w, debt };
+    };
+    const a = setup(), b = setup(), repeat = setup();
+    const tops = freeTopsOf(a.w.things);
+    expect(tops.length).toBeGreaterThan(1);
+    const [first, second] = [tops[0]!, tops[1]!];
+    const only = (point: Readonly<Vec3>) => (p: Readonly<Vec3>) => p.every((v, i) => v === point[i]);
+    const original = structuredClone(a.w.things);
+    supplyOwedReach(a.w.things, "Sal", only(first.p));
+    supplyOwedReach(b.w.things, "Sal", only(second.p));
+    supplyOwedReach(repeat.w.things, "Sal", only(first.p));
+    // A different man's query cannot overwrite Sal's. Registrations are not game state.
+    supplyOwedReach(a.w.things, "Vince", only(second.p));
+    expect(structuredClone(a.w.things)).toEqual(original);
+    const clock = clockNumbers();
+    for (const { w, debt } of [b, a, repeat]) {
+      const sound = structuredClone(w.sound);
+      const expected = structuredClone(w.things);
+      stepOwed(w, 1, clock);
+      expect(debt.aim).not.toBeNull();
+      expected.owed![0]!.aim = structuredClone(debt.aim);
+      expect(w.things).toEqual(expected);
+      expect(w.sound).toEqual(sound);
+    }
+    expect([a.debt.aim!.thing, b.debt.aim!.thing]).toEqual([first.id, second.id]);
+    expect(JSON.stringify(a.w.things)).toEqual(JSON.stringify(repeat.w.things));
+    supplyOwedReach(a.w.things, "Sal", only(second.p));
+    stepOwed(a.w, 2, clock);
+    stepOwed(repeat.w, 2, clock);
+    expect(a.w.things).toEqual(b.w.things);
+    expect(repeat.debt.aim!.thing).toBe(first.id);
+  });
+
   it("normal multi-hand gameplay (night.first, seed 2): all table happenings and sound events are finite, in-room, bounded, flood-free, and drop zero transitions", () => {
     const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
     const world: World = night.engine.world;
@@ -357,7 +396,9 @@ describe("Pass 18: Table & Props spatial audio placement, gain/rate bounds & sou
     // `keptOutlines` in landing.ts (the lead's B1881 (1), Dec 6, 2026: "The kept outlines: ALLOWED, one map by
     // name ... No second map without a ruling."): a thing's outline seen from above, kept per thing under its
     // kind, its id, its place and its turn; no cooldown and no sound is in it. Its rows: tests/table.keptoutlines.
-    const ALLOWED_WEAKMAPS: Record<string, string> = { seen: "things.ts", grabHoldCache: "draw.ts", thenHoldCache: "draw.ts", keptOutlines: "landing.ts" };
+    // B11779: only the per-night reach readings registered by the men's scenes (B10736,
+    // B10743). The debt, choice of stack, ticks and cooldowns must stay in the world.
+    const ALLOWED_WEAKMAPS: Record<string, string> = { seen: "things.ts", grabHoldCache: "draw.ts", thenHoldCache: "draw.ts", keptOutlines: "landing.ts", reaches: "owed.ts" };
     const tableDir = join(process.cwd(), "src", "scenes", "table");
     const tsFiles = readdirSync(tableDir).filter((f) => f.endsWith(".ts")).sort();
     const weakMapDecls: string[] = [];
@@ -374,6 +415,8 @@ describe("Pass 18: Table & Props spatial audio placement, gain/rate bounds & sou
     }
     expect(notAllowed, "a WeakMap in src/scenes/table/ that is not a named, module-level one").toEqual([]);
     expect(weakMapDecls).toContain("things.ts:seen");
+    expect(weakMapDecls).toContain("owed.ts:reaches");
+    expect(readFileSync(join(tableDir, "owed.ts"), "utf8")).toMatch(/^const reaches = new WeakMap<ThingsSlice, Map<ManName, OwedReach>>\(\);$/m);
     expect(new Set(weakMapDecls).size, "each named map made once").toBe(weakMapDecls.length);
   });
 

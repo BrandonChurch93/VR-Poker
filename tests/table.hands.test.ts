@@ -320,12 +320,18 @@ describe("the hands unit's own word of what it holds (world.hands.more)", () => 
 });
 
 describe("the table behind the hands' port (src/hands/table-port.ts, the one port)", () => {
-  it("gives the layout from the one place: the felt, the table's radius, the line's radius, the felt's own radius and the rail's rise, the men's eyes", () => {
+  it("gives the felt, table and betting line, rail, knock limits and eyes from the table's own layout", () => {
     const { world } = night();
     const layout = tablePort.layout(world);
     // The felt's radius and the rail's rise were added to the port by the hands (pass 12: the palm stays clear of the rail);
     // read here from the table's own TABLE, not typed again (the lead's ruling B356).
-    expect(layout).toEqual({ feltY: TABLE.feltY, tableRadius: config.seat.tableDiameterM / 2, lineRadius: LINE.radius, feltRadius: TABLE.feltRadius, railRise: TABLE.railRise, menEyes: { Donnie: eyesOf("Donnie"), Vince: eyesOf("Vince"), Sal: eyesOf("Sal") } });
+    expect(layout).toEqual({
+      feltY: TABLE.feltY, tableRadius: config.seat.tableDiameterM / 2, lineRadius: LINE.radius,
+      feltRadius: TABLE.feltRadius, railRise: TABLE.railRise,
+      knock: { nearM: KNOCK.nearM, minSpeed: KNOCK.minSpeed },
+      menEyes: { Donnie: eyesOf("Donnie"), Vince: eyesOf("Vince"), Sal: eyesOf("Sal") },
+    });
+    expect(Object.isFrozen(layout.knock)).toBe(true);
     const solids = tablePort.solids(world);
     expect(solids.filter((s) => s.kind === "ball").length).toBe(6);
     expect(solids.filter((s) => s.kind === "room").length).toBe(1);
