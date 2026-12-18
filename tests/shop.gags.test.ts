@@ -122,13 +122,13 @@ describe("the shop's gags", () => {
       expect(saidUntil.has(row.moment), `no line of ${row.moment} was said`).toBe(true);
       expect(saidUntil.get(row.moment)!).toBeLessThanOrEqual(endTick);
     }
-    // Delivery history, not the number of items still in the room. The last price
-    // in buy.short can instead be refunded when the player keeps the keys.
+    // Delivery history, not the number still on the floor. Only the fifth
+    // request in buy.short is unaffordable; Sal finishes the fourth in time.
     const bought = gag.steps.filter((st) => st.press.startsWith("shop.buy:")).map((st) => st.press.slice("shop.buy:".length));
-    if (name !== "buy.short") expect(night.engine.world.shop.bought.map((b) => b.item)).toEqual(bought);
+    expect(night.engine.world.shop.bought.map((b) => b.item)).toEqual(name === "buy.short" ? bought.slice(0, -1) : bought);
   });
 
-  it.each(["stake", "keep"] as const)("buy.short: four prices, one refusal, then %s the keys", (choice) => {
+  it.each(["stake", "keep", "leave"] as const)("buy.short: four prices, one refusal, then %s at the keys offer", (choice) => {
     const night = startNight({ preset: presetOfGag("buy.short") });
     const w = night.engine.world;
     const price = SHOP_ITEMS.find((i) => i.id === "boombox")!.price;
@@ -138,9 +138,9 @@ describe("the shop's gags", () => {
       if (!fourth && w.game.pending?.actor === "You" && w.game.pending.what === "stake_keys") {
         expect(w.game.view?.seats.You.dollars).toBe(0);
         expect(w.shop.bought.map((b) => b.item)).toEqual(["boombox", "boombox", "boombox"]);
-        expect(w.shop.held).toMatchObject([{ item: "boombox", stacks: price / config.game.stackValue }]);
+        expect(w.shop.held).toMatchObject([{ uid: "bought.4", item: "boombox", stacks: price / config.game.stackValue }]);
         fourth = w.shop.held[0].uid;
-        if (choice === "stake") night.setSource(scriptedSource([{ tick: w.tick, moves: [{ do: "stake_keys" }] }], config));
+        if (choice !== "keep") night.setSource(scriptedSource([{ tick: w.tick, moves: [{ do: choice === "stake" ? "stake_keys" : "leave" }] }], config));
       }
       night.engine.step(1);
     }
@@ -154,19 +154,48 @@ describe("the shop's gags", () => {
     );
     expect(w.shop.orders).toEqual([]);
     expect(w.shop.held).toEqual([]);
+    expect(w.shop.serve).toBeNull();
+    const offers = events.filter((e) => e.kind === "keys_offered");
+    expect(offers).toHaveLength(1);
     const returned = night.set.shop.engine().givenBack;
-    if (choice === "stake") {
-      expect(events.filter((e) => e.kind === "keys_staked")).toHaveLength(1);
-      expect(w.shop.bought.map((b) => b.item)).toEqual(["boombox", "boombox", "boombox", "boombox"]);
-      expect(w.shop.bought[3].uid).toBe(fourth);
-      expect(returned).toEqual([]);
-    } else {
-      expect(events.filter((e) => e.kind === "keys_kept")).toHaveLength(1);
+    const ended = events.filter((e) => e.kind === "night_ended");
+    const box = w.things.list.find((t) => t.id === fourth);
+    if (choice === "leave") {
+      // Leave immediately, while Sal still owes the player the box. The
+      // player_left and night_ended receipts describe the same single refund.
+      expect(events.filter((e) => e.kind === "keys_kept" || e.kind === "keys_staked")).toEqual([]);
+      expect(events.filter((e) => e.kind === "player_left")).toMatchObject([{ dollars: price, givenBack: price }]);
       expect(w.shop.bought.map((b) => b.item)).toEqual(["boombox", "boombox", "boombox"]);
+      expect(box).toBeUndefined();
       expect(returned).toMatchObject([{ uid: fourth, item: "boombox", dollars: price }]);
       expect(w.game.over).toBe(true);
-      expect(events.filter((e) => e.kind === "night_ended")).toMatchObject([{ reason: "kept_keys", givenBack: price, playerDollars: price }]);
+      expect(ended).toMatchObject([{ reason: "left", givenBack: price, playerDollars: price }]);
       expect(w.game.view?.seats.You.dollars).toBe(price);
+      expect(w.shop.card.dollars).toBe(price);
+      return;
+    }
+
+    expect(w.shop.bought.map((b) => b.item)).toEqual(["boombox", "boombox", "boombox", "boombox"]);
+    const delivered = w.shop.bought[3];
+    expect(delivered.uid).toBe(fourth);
+    expect(box).toMatchObject({ kind: "boombox", where: "floor" });
+    expect(returned).toEqual([]);
+    // The game stamps an event on its input tick; the shop records the
+    // resulting world tick. Compare on the latter clock, not by wall time.
+    expect(delivered.tick).toBeGreaterThan(offers[0].tick + 1);
+    if (choice === "stake") {
+      expect(events.filter((e) => e.kind === "keys_staked")).toHaveLength(1);
+      expect(events.filter((e) => e.kind === "keys_kept")).toHaveLength(0);
+    } else {
+      const kept = events.filter((e) => e.kind === "keys_kept");
+      expect(kept).toHaveLength(1);
+      expect(kept[0].tick - offers[0].tick).toBe(Math.round(config.game.keysHoldSeconds * hz));
+      expect(delivered.tick).toBeLessThan(kept[0].tick + 1);
+      expect(w.game.over).toBe(true);
+      expect(ended).toMatchObject([{ reason: "kept_keys", playerDollars: 0 }]);
+      expect(ended[0].givenBack).toBeUndefined();
+      expect(w.game.view?.seats.You.dollars).toBe(0);
+      expect(w.shop.card.dollars).toBe(0);
     }
   });
 });

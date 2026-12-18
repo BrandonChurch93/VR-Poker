@@ -34,6 +34,7 @@ import {
   pressReachesAsNow,
 } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
+import { carriedGlassOf } from "../src/scenes/table/glasshold";
 
 const LONG = 120_000;
 const hz = config.clock.tickHz;
@@ -90,24 +91,33 @@ const bench = (side: HandSide) => {
   };
   /** The pointer to the thing, the button held `ticks` ticks on it, let go, the hand left to come away. */
   const press = (id: string, ticks = 150) => {
+    // A man's own sip moves the visible target, not its place on the felt.
+    // Measure that place throughout, including when he lifts it during a
+    // press. The old unbounded-hand control deliberately can push a glass.
+    const guardGlass = HOVER.onArm && MEN_GLASSES.includes(id);
+    const glass = () => world.things.list.find((t) => t.id === id)!;
+    const rest = guardGlass ? [...glass().p] as Vec3 : null;
     // the pointer comes to the thing, and again to where it then lies: an idle hand that follows the pointer may
     // nudge a thing near the seat on its way in (MEASURED: the player's own glass, with the flag on or off)
     const aimed = aim(id);
-    const lay = [...tablePort.shape(world, id)!.p] as Vec3;
+    const lay = rest ?? [...tablePort.shape(world, id)!.p] as Vec3;
     const graspM = dist(
       graspPose(side, config, tablePort.shape(world, id)!).p,
       S,
     );
     let farthestM = fromShoulder();
     let took = false;
-    mouse.push(world.tick, { type: "down" });
-    for (let i = 0; i < ticks; i++) {
+    let pushedM = rest ? dist(glass().p, rest) : 0;
+    const step = () => {
       engine.step(1);
       farthestM = Math.max(farthestM, fromShoulder());
+      if (rest) pushedM = Math.max(pushedM, dist(glass().p, rest));
       // the keys may go to the other hand
       if (world.hands.left.holds === id || world.hands.right.holds === id)
         took = true;
-    }
+    };
+    mouse.push(world.tick, { type: "down" });
+    for (let i = 0; i < ticks; i++) step();
     mouse.push(world.tick, { type: "up" });
     for (
       let i = 0;
@@ -117,10 +127,16 @@ const bench = (side: HandSide) => {
         world.hands.right.holds !== null);
       i++
     ) {
-      engine.step(1);
-      farthestM = Math.max(farthestM, fromShoulder());
+      step();
     }
-    engine.step(40);
+    for (let i = 0; i < 40; i++) step();
+    if (rest) {
+      const carried = () => carriedGlassOf(world, glass(), world.tick);
+      // Only a verified carry may extend the observation. Do not wait out
+      // a shove, or accept an object that stays in the air indefinitely.
+      for (let i = 0; i < hz * 20 && carried(); i++) step();
+      expect(carried(), `${side} ${id}: put back after the sip`).toBeNull();
+    }
     const after = tablePort.shape(world, id);
     return {
       id,
@@ -128,7 +144,7 @@ const bench = (side: HandSide) => {
       graspM,
       farthestM,
       took,
-      movedMm: after ? dist(after.p, lay) * 1000 : Number.NaN,
+      movedMm: after ? Math.max(pushedM, dist(after.p, lay)) * 1000 : Number.NaN,
       holdsAfter: world.hands.left.holds ?? world.hands.right.holds,
     };
   };
