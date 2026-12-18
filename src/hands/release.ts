@@ -25,6 +25,7 @@ export const releaseHold = (st: HandState, m: HandMore, tick: number): void => {
   m.thing = null;
   m.thingInHand = null;
   m.thingFrom = null;
+  if (m.stackPickup) delete m.stackPickup;
   m.twoStage = false;
   if (m.byStroke !== undefined) delete m.byStroke;
   if (m.curlFrom !== undefined) delete m.curlFrom;

@@ -5573,7 +5573,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // of a reach, a laying or a stroke. A latched grip (Tab or blur) is NOT a release.
     const releasing = h.holds !== null && (h.upWaiting || h.sendTo !== null || h.stroke !== null || h.line.some(p => p.holds === null));
     const quarterFist = h.line[0]?.quarterFist;
-    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(quarterFist && quarterFist === h.holds ? { quarterFist } : {}), ...(releasing ? { releasing: true } : {}), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}), ...(h.intoFan ? { intoFan: h.intoFan } : {}) };
+    const liftStack = h.stackPress && h.tookTurn !== null && h.mode === "reach" ? h.holds : null;
+    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(liftStack ? { liftStack } : {}), ...(quarterFist && quarterFist === h.holds ? { quarterFist } : {}), ...(releasing ? { releasing: true } : {}), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}), ...(h.intoFan ? { intoFan: h.intoFan } : {}) };
   };
   const headTurn = (): Quat => {
     const cam = camera();

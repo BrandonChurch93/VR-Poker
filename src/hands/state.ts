@@ -26,6 +26,8 @@ export interface HandMore {
   /** The thing's place in the hand's frame now, and where it was at the moment of the grab: it moves from there into the grip. */
   thingInHand: Pose | null;
   thingFrom: Pose | null;
+  /** Wrist at the desktop take. Discarded once the band has turned into the carry, not rearmed on set-down. */
+  stackPickup?: { start: Vec3; liftedAt?: number };
   /** This hold began on the felt with a flat thing: two stages. */
   twoStage: boolean;
   /**

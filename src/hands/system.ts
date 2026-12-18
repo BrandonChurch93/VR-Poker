@@ -721,6 +721,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           // where the thing is in the hand at the moment of the grab; it then moves into the grip
           m.thingFrom = { p: toLocal(clay, hit.p), q: qMul(qConj(clay.q), qSafe(hit.q)) };
           m.thingInHand = copyPose(m.thingFrom);
+          if (!byStroke && hit.kind === "stack" && hit.where === "table" && hit.owner === "You" &&
+              input.holds === hit.id && input.liftStack === hit.id) {
+            m.stackPickup = { start: [...nextReal.p] };
+          }
           // a whole-hand core grip takes a thing whose own axis lies across the palm, or near enough to turn there
           m.wrapped = isWrapped(hit) && wrapAxis(side, m.thingFrom.q).angle <= WRAP_WITHIN;
           if (!m.wrapped) m.around = 0;
@@ -793,7 +797,18 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       m.openFrom = undefined;
       // Read a print upright. Turn it in its plane under the open hand, never through the thumb.
       const levelTurn = level && heldShape.kind === "print" ? as.thingInHand.q : null;
-      const turn = level ? qSlerp(from.q, levelTurn ?? flatTurnInto(from.q, as.thingInHand.q, flatMidY(heldShape) !== 0), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? (readCard ? readCardTurn(from.q, as.thingInHand.q, st.gripBlend) : qSlerp(from.q, as.thingInHand.q, k)) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : pinched ? qSlerp(from.q, bodyTurnInto(heldShape, from.q, as.thingInHand.q), kPads) : aimedQ ? qSlerp(from.q, aimedQ, k) : from.q;
+      // The mouse leaves its wrist still for the whole close. Turning the
+      // cash into the authored grip here spun a ten 21.9 degrees on the felt.
+      // Start the turn on take-off, low under the thumb, just once per take.
+      let levelBlend = st.gripBlend;
+      if (level && m.stackPickup) {
+        const take = m.stackPickup;
+        if (take.liftedAt === undefined && dist(nextReal.p, take.start) > LEVEL_LAID.fromM) take.liftedAt = tick;
+        levelBlend = take.liftedAt === undefined ? 0 : Math.min(levelBlend, (tick + 1 - take.liftedAt) / blendTicks);
+        if (levelBlend >= LEVEL_TURNED_BY) delete m.stackPickup;
+      }
+      const levelTurnShare = smooth(clamp01(levelBlend / LEVEL_TURNED_BY));
+      const turn = level ? qSlerp(from.q, levelTurn ?? flatTurnInto(from.q, as.thingInHand.q, flatMidY(heldShape) !== 0), levelTurnShare) : heldShape.flat ? (readCard ? readCardTurn(from.q, as.thingInHand.q, st.gripBlend) : qSlerp(from.q, as.thingInHand.q, k)) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : pinched ? qSlerp(from.q, bodyTurnInto(heldShape, from.q, as.thingInHand.q), kPads) : aimedQ ? qSlerp(from.q, aimedQ, k) : from.q;
       // (how far up into the level hold the thing is: LEVEL_LAID; what is under it: the felt or the rail, and every thing of the table its outline lies over)
       let levelUp = 1;
       if (level && grip.takeAt) {
@@ -806,6 +821,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           if (outlinesMeet(mine, outlineOf(t.p, t.q, t), LEVEL_LAID.besideM)) ground = Math.max(ground, t.p[1] + t.halfHeight);
         }
         levelUp = smooth(clamp01((low[1] - heldShape.halfHeight - ground - LEVEL_LAID.fromM) / LEVEL_LAID.overM));
+        if (m.stackPickup) levelUp = 0;
       }
       // A THING THE TABLE DOES NOT CALL FLAT LIES LEVEL IN THE ROOM WHERE IT LIES LOW (the car keys). The table lays a
       // flat thing flat whatever its turn at the let-go; any other falls as it is turned. MEASURED before this (the
@@ -831,7 +847,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const placeAs: Vec3 = onWay ? onWay.p : as.thingInHand.p;
       // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
       const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : kPads;
-      let placed = lerp3(from.p, placeAs, kThing);
+      let placed = lerp3(from.p, placeAs, m.stackPickup ? kThing * levelTurnShare : kThing);
       if (readCard) {
         const b = st.gripBlend;
         const up = rot(as.thingInHand.q, [0, 1, 0]);
@@ -845,7 +861,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
       // (a thing lying level in the room under a hand that is not: each finger stops at its skin where it lies now)
       // The edge pinch sweeps past the ring finger between samples of the level path on set-down.
-      const lyingAs = onWay && (turnAs !== turn || heldShape.kind === "print") ? closeLimitsHeld(side, m.thingInHand, heldShape, 0) : null;
+      const lyingAs = onWay && (m.stackPickup || turnAs !== turn || heldShape.kind === "print") ? closeLimitsHeld(side, m.thingInHand, heldShape, 0) : null;
       const want = onWay ? (lyingAs ? (onWay.curl.map((c, i) => Math.min(c, Math.max(lyingAs[i]!, 0))) as FiveFingers) : onWay.curl) : as.curl;
       const limit = st.gripBlend < 1 ? (readCard ? closeOnReadCard(side, m.thingInHand, heldShape, want) : byOutline ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : want;
       st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, want[i]), want[i], k), Math.max(limit[i], 0)))) as FiveFingers;

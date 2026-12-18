@@ -5,9 +5,11 @@ import { beforeAll, expect, it } from "vitest";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { Vec3 } from "../src/core/world";
+import type { Pose, Vec3 } from "../src/core/world";
 import type { GameEvent } from "../src/game/events";
-import { dist, rot, sub } from "../src/hands/math";
+import { copyPose, dist, qAngle, qNorm, rot, sub } from "../src/hands/math";
+import { depthInHeld } from "../src/hands/grips";
+import { shownCurls } from "../src/hands/skeleton";
 import { mouseHands } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
@@ -15,7 +17,7 @@ import actions from "./fixtures/gather-mouse.json";
 
 beforeAll(async () => { await readTheList(); });
 
-it("taking a second ten beside the glass does not buy time by pushing the cash before the grip", () => {
+it("takes the second ten beside the glass without moving it before the lift or buying extra time", () => {
   const n = startNight({ preset: "night.first", seed: 5, mode: "live", byHands: true, autoplay: false });
   const w = n.engine.world, v = gameViews["room.v1"], aspect = 1024 / 576;
   const mouse = mouseHands(config, tablePort, { ahead: sub(v.aim, v.from), aspect, fovDegrees: eyesFovDegrees(config, aspect) });
@@ -29,6 +31,8 @@ it("taking a second ten beside the glass does not buy time by pushing the cash b
   const reading = () => w.hands.reading.find(r => r.input.do === "push_stacks");
   const since = 11478, deadline = since + Math.round(config.game.commitSeconds * config.clock.tickHz);
   let lay: Vec3 | undefined;
+  let atRest: Pose | undefined, pickup: Pose | undefined;
+  let still = 0, firstMotion = 0, mostSlip = 0, mostTurn = 0, deep = 0;
   const standing: { id: string; p: Vec3; fill: unknown }[] = [];
   while (w.tick < 15895) {
     const tick = w.tick;
@@ -58,6 +62,7 @@ it("taking a second ten beside the glass does not buy time by pushing the cash b
       expect(reading()).toMatchObject({ sinceTick: since, commitTick: deadline, input: { stacks: 1 } });
       expect(across()).toEqual([first]);
       lay = [...thing(target).p];
+      atRest = copyPose(thing(target));
       for (const t of w.things.list) if (t.id === "glass.You" || t.kind === "whiskey_bottle") {
         standing.push({ id: t.id, p: [...t.p], fill: t.data.fill });
       }
@@ -69,6 +74,19 @@ it("taking a second ten beside the glass does not buy time by pushing the cash b
       if (t.where !== "table" || t.data.fill !== d.fill || dist(t.p, d.p) > 1e-6 || rot(t.q, [0, 1, 0])[1] < 0.99999) {
         firstBump ||= w.tick;
       }
+    }
+    const hand = w.hands.right, more = w.hands.more.right;
+    if (hand.holds === target && atRest) {
+      pickup ??= copyPose(more.real);
+      // Source quaternions are rounded. A dot product without normalization
+      // can report motion even for two copies of the same input.
+      if (!firstMotion && (dist(more.real.p, pickup.p) > 1e-6 || qAngle(qNorm(more.real.q), qNorm(pickup.q)) > 1e-5)) firstMotion = w.tick;
+      if (!firstMotion) {
+        still++;
+        mostSlip = Math.max(mostSlip, dist(thing(target).p, atRest.p));
+        mostTurn = Math.max(mostTurn, qAngle(qNorm(thing(target).q), qNorm(atRest.q)));
+      }
+      deep = Math.max(deep, depthInHeld("right", shownCurls(hand.pinch, hand.curl), more.thingInHand!, tablePort.shape(w, target)!, false, more.around ?? 0));
     }
     if (heldAt || w.tick > deadline) continue;
     if (w.hands.right.holds === target) {
@@ -88,6 +106,11 @@ it("taking a second ten beside the glass does not buy time by pushing the cash b
   expect.soft(firstNudge, "stack moved before the grip (world tick)").toBe(0);
   expect.soft(firstReset, "pending wager changed before the grip (world tick)").toBe(0);
   expect.soft(firstBump, "glass or bottle disturbed (world tick)").toBe(0);
+  expect(still).toBeGreaterThanOrEqual(Math.round(config.hands.checks.blendInSeconds * config.clock.tickHz));
+  expect(firstMotion).toBe(heldAt + still);
+  expect.soft(mostSlip * 1000, "cash slid under a stationary wrist (mm)").toBeLessThan(0.01);
+  expect.soft(mostTurn, "cash turned under a stationary wrist (rad)").toBeLessThan(0.0001);
+  expect.soft(deep * 1000, "skin inside the ten (mm)").toBeLessThanOrEqual(config.hands.checks.skinDeepMm);
   expect(heldAt).toBeGreaterThan(11513);
   // World counter is raw tick + 1. At 11550 the existing one-ten read
   // has not committed yet; after this it cannot be rescued by a pickup.
