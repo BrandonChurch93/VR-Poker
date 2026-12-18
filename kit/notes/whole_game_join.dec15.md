@@ -1242,3 +1242,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 1:35 PM MT heartbeat. MEASURED: B11813 scratch (T6 scratch, not committed): men.shownheld 8 of 8 rows, exit 0; join.oneglass.rough.2 whole night exit 0, 303 s, Sal within 60 degrees at 0 ticks, counted apart 316 ticks, at most 5 cards; rough.5 running.
 - MEASURED: men.salslideback red on T6 = commits 81b57e6dc, f37a588d7, 4ae39a5d92c7 (SH2, LH, PIN2) absent from T6 and the pin; 4ae39a5d92c7 passed 5 of 5 on Dec 17. Controls queued. Sent as mail 2412; patches asked by B11825.
 - UNKNOWN: a real headset. Nothing pushed but these notes; no tree changed.
+
+- 1:47 PM MT heartbeat. MEASURED (scratch, not committed): B11813 rough.5 whole night exit 0, 430 s, Sal within 60 degrees at 0 ticks, counted apart 738 ticks; B11801 patched salshow/salshowturn 13 passed, 3 todo on T6 and on bd89d6abae0e. Mails 2412 to 2415 sent.
+- MEASURED: PIN2's test alone on T6 and on the pin: 2 failed, 3 passed, his right hold's longest step 66.8 mm against the bar 60; T6 + SH2 + LH + PIN2: 5 passed, exit 0, 82 s.
+- UNKNOWN: B11834 stale-card control and tsc (queued); a real headset. Nothing pushed but these notes.
