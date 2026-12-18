@@ -76,6 +76,8 @@ export interface HandMore {
   lag: number;
   /** Closing the gap left by missing samples, not the lag from an ordinary collision. */
   recovering?: true;
+  /** This step positioned a lost or returning wrist, including the last step of the catch-up. */
+  recoveryStep?: true;
   /** Tracking returned without an open hand. Outlasts the wrist's catch-up. */
   awaitingOpen?: true;
   /** The fingers were closed the tick before (so a grab needs a fresh close, not a hand that arrives closed). */

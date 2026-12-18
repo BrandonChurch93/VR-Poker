@@ -206,7 +206,7 @@ export const isFist = (h: Pick<HandInput, "curl">) => fistOf(h.curl) >= T.grabFi
 const PINCH_INDEX_OUT_M = 0.0417;
 const indexInAtPalm = (side: HandSide, h: Pick<HandInput, "wrist" | "joints">): boolean =>
   h.joints !== null && h.joints.length >= 25 * 7 && dist(jointPlace(h.joints, JOINT["index-finger-tip"]), toRoom(h.wrist, palmPointLocal(side))) <= PINCH_INDEX_OUT_M;
-const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || fistOf(h.curl) >= T.grabFist;
+export const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || fistOf(h.curl) >= T.grabFist;
 const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.releasePinch && fistOf(h.curl) <= T.releaseFist;
 
 const same3 = (a: Vec3, b: Vec3) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
@@ -418,6 +418,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const wasTracked = st.tracked;
     const validPos = Boolean(input?.wrist) && finiteBounded3(input.wrist.p);
     st.tracked = Boolean(input?.tracked) && validPos;
+    // Before the still-hand shortcut, and before the last step clears recovering.
+    // This is the clay wrist's motion, not a measured sweep across the felt.
+    if (!st.tracked || !wasTracked || m.recovering) m.recoveryStep = true;
+    else if (m.recoveryStep) delete m.recoveryStep;
     if (!st.tracked) {
       // The source lost the hand: zero velocity, release any held prop cleanly so nothing stays
       // stuck in mid-air on tracking loss, keep the resting wrist clear of felt/rail/solids,

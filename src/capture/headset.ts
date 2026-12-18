@@ -12,6 +12,7 @@ import type * as THREE from "three";
 import type { ShowcaseConfig } from "../core/config";
 import { HEADSET_MODE, HEADSET_SPACE, headsetHand, headsetSessionInit, noHeadsetHand, readHeadsetFrame, seatFromHead, type HeadsetFrame, type XRHeadsetFrameLike, type XRInputSourceLike } from "../core/headset";
 import { headFromXR } from "../hands/sources/tracked";
+import { isClosed } from "../hands/system";
 import type { Inputs, InputSource, Pose, World } from "../core/world";
 
 /** A new session may begin with both hands already closed and no intervening
@@ -20,14 +21,35 @@ import type { Inputs, InputSource, Pose, World } from "../core/world";
  * on end, borrow a release from the new pose or replay the old commands. */
 export const sessionInputs = (live: InputSource, latest: () => HeadsetFrame | null) => {
   let interrupted: Inputs | null = null;
+  let firstXR = true;
   return {
     get name() { return live.name; },
-    endSession(last: Inputs | null) { interrupted = last; },
+    endSession(last: Inputs | null) {
+      interrupted = last;
+      firstXR = true;
+    },
     at(tick: number, world: Readonly<World>): Inputs {
-      if (!interrupted) return live.at(tick, world);
+      if (!interrupted) {
+        const next = live.at(tick, world);
+        if (!firstXR || !latest()) return next;
+        firstXR = false;
+        // Mouse ticks before the first XR pose do not count as an open hand.
+        // Only a hand that arrives shut needs the normal lost-hand latch:
+        // an idle controller can rest between release and grab thresholds.
+        const { left, right } = next.hands;
+        const guardLeft = left.tracked && isClosed(left);
+        const guardRight = right.tracked && isClosed(right);
+        if (!guardLeft && !guardRight) return next;
+        const missing = noHeadsetHand();
+        return { ...next, hands: {
+          left: guardLeft ? headsetHand("left", missing, left) : left,
+          right: guardRight ? headsetHand("right", missing, right) : right,
+        } };
+      }
       const last = interrupted;
       interrupted = null;
       const frame = latest();
+      firstXR = !frame; // This break already guards both hands if XR resumed.
       const missing = noHeadsetHand();
       return {
         tick, head: frame?.head ?? last.head,

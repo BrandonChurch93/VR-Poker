@@ -744,7 +744,11 @@ export const system: System = {
       const rawW: Vec3 = was.byGrip && more ? [more.w[0], more.w[1], more.w[2]] : [0, 0, 0];
       // What is let go leaves with the hand's motion over its last few ticks; a tick in which the hand
       // jumped is no motion at all (queries.ts, throwOf).
-      const thrown = throwOf(was.moved, rawV);
+      // Don't bank a tracking correction for a quick grab and release. A live
+      // grip already measures the source itself, even if the clay lags behind.
+      const thrown = more?.recoveryStep && (!was.byGrip || !hand.tracked)
+        ? { v: [0, 0, 0] as Vec3, record: [] }
+        : throwOf(was.moved, rawV);
       const v = clampVelocity(thrown.v, SIM.maxSpeed);
       const w = thrown.record.length > 0 ? sanitizeSpin(rawW) : ([0, 0, 0] as Vec3);
       if (was.holds !== hand.holds) {
@@ -802,8 +806,10 @@ export const system: System = {
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
         const told = world.hands.more?.knocks.find((k) => k.side === side);
         const free = was.knockTick === undefined || !Number.isFinite(was.knockTick) || safeTick < was.knockTick || safeTick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
-        if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
-        pushWith(things, was.p, now, null, clock.tickHz, world, safeTick);
+        // Still honour a real knuckle strike. An automatically repositioned
+        // wrist can't knock or shove, but must become the next starting point.
+        if (free && (told ? knockAt(things, side, told.at, told.speed) : !more?.recoveryStep && readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
+        if (!more?.recoveryStep) pushWith(things, was.p, now, null, clock.tickHz, world, safeTick);
       }
       things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
