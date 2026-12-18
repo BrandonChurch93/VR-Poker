@@ -98,6 +98,25 @@ export const PATH = {
   dragLeastSeconds: 0.25,
 } as const;
 
+/** A sideways detour belongs to one throw only, including its final slide. */
+export const clearPathBend = (t: Thing): void => {
+  if (!("bendM" in t.data)) return;
+  delete t.data.bendM;
+  delete t.data.bendAxis;
+  delete t.data.bendIn;
+  delete t.data.bendOut;
+};
+
+const bendPath = (t: Thing, p: Vec3): Vec3 => {
+  const d = t.data;
+  if (typeof d.bendM !== "number") return p;
+  const axis = d.bendAxis === 0 ? 0 : 2;
+  const from = Number(axis === 0 ? d.fromX : d.fromZ), to = Number(axis === 0 ? d.toX : d.toZ);
+  const share = Math.min(1, Math.abs(p[axis] - from) / Number(d.bendIn), Math.abs(to - p[axis]) / Number(d.bendOut));
+  p[axis === 0 ? 2 : 0] += d.bendM * share;
+  return p;
+};
+
 /**
  * Starts a thing on a computed path to a place on a surface: it flies in an arc from where it is (or slides,
  * with `slideOnly`), lands `slideM` short and slides on, slowing, to stop exactly there. The whole path is a
@@ -112,6 +131,7 @@ export const startPath = (
   options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away"; from?: Vec3; by?: MoveBy } = {},
 ) => {
   const safeTick = Number.isFinite(tick) ? tick : 0;
+  clearPathBend(t);
   // Whose hand moves it (B528): written from where the thing lies now, before anything of the way is. A way
   // that is nobody's hand's takes an older stamp off.
   if (options.by) stampMove(t, options.by, safeTick);
@@ -244,7 +264,7 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
     // the top below it on the way: the height is lifted to the top under it if the straight sum is lower.
     const y = Math.max(restY(x, z), from[1] + (endY - from[1]) * s + fin(t.data.arc, 0) * 4 * s * (1 - s));
     const yaw = fromYaw + (toYaw - fromYaw) * s;
-    return { p: [x, y, z], q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
+    return { p: bendPath(t, [x, y, z]), q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
   }
   if (slide > 0 && n < fly + slide) {
     const s = (n - fly) / slide;
@@ -256,7 +276,7 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
     // After a flight it has landed on the pile's top and slides on at that height; a thing that only slides
     // climbs onto the pile over the second half of its way.
     const y = pile > 0 ? Math.max(restY(x, z), fly > 0 ? topY : restY(x, z) + pile * Math.max(0, (e - 0.5) / 0.5)) : restY(x, z);
-    return { p: [x, y, z], q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
+    return { p: bendPath(t, [x, y, z]), q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
   }
   return { p: [to[0], topY, to[1]], q: t.kind === "card" ? qLying(rawToYaw, faceUp) : qLying(rawToYaw, true), done: true };
 };

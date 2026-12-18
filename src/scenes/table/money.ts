@@ -12,8 +12,8 @@ import { LINE, RESERVE, REST_CLEAR_M, SEATS, TABLE, moneySpots, pileSpots, type 
 import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing, stacksMeet } from "./things";
-import { holdPointOf, startPath } from "./cards";
-import { ownBreakIsByHand, stampGroup, stampMove, stampTop, unstampMove, type MoveBy, type OwnBreakShape } from "./handsteps";
+import { clearPathBend, holdPointOf, PATH, pathAt, pathEnd, startPath } from "./cards";
+import { ownBreakIsByHand, stampGroup, stampMove, stampTop, STEPS, unstampMove, type MoveBy, type OwnBreakShape } from "./handsteps";
 import { hyp2 } from "./hyp";
 import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, NO_KEYS_PLACE, inHeapRoom, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
 
@@ -67,6 +67,88 @@ export const isPastLineOf = (seat: SeatName, at: Flat): boolean => {
 
 const STACK = kindOf("stack");
 const ROLL = kindOf("roll");
+const GLASS = kindOf("glass");
+
+/**
+ * A tumbler can stand between a pile and the pot. Take only a blocked throw around
+ * it, not above the stacks following it. Plan once, after the delay and the landing
+ * place are known: picking up the tumbler in mid-throw cannot jerk the cash back.
+ */
+const clearStandingGlasses = (things: ThingsSlice, t: Thing): void => {
+  if (t.kind !== "stack") return;
+  const d = t.data;
+  const x = Number(d.fromX), z = Number(d.fromZ);
+  const dx = Number(d.toX) - x, dz = Number(d.toZ) - z;
+  const far2 = dx * dx + dz * dz;
+  if (far2 < 1e-12) return;
+  const hx = STACK.size[0] / 2, hz = STACK.size[2] / 2, corner = hyp2(hx, hz);
+  const radius = GLASS.size[0] / 2;
+  const stands = (g: Thing) => g.kind === "glass" && g.where === "table" && g.heldBy === null && !g.data.path && !g.data.tip;
+  // Cheap rejection for the many unobstructed pushes. Check *all* standing glasses
+  // on a detour, even ones outside the original throw's envelope.
+  if (!things.list.some(g => {
+    if (!stands(g)) return false;
+    const vx = g.p[0] - x, vz = g.p[2] - z;
+    const u = Math.max(0, Math.min(1, (vx * dx + vz * dz) / far2));
+    return hyp2(vx - u * dx, vz - u * dz) <= radius + corner;
+  })) return;
+  const glasses = things.list.filter(stands);
+  const first = Number(d.pathT0), last = pathEnd(t);
+  // The path as stepped, including the skid. Check the rotating rectangle at
+  // subinterval midpoints, dilated by a bound on every corner's displacement.
+  const blocked = (margin: number): Thing | "step" | null => {
+    let p = pathAt(things.list, t, first).p, angle = Number(d.fromYaw);
+    for (let tick = first + 1; tick <= last; tick++) {
+      const at = pathAt(things.list, t, tick);
+      const vx = at.p[0] - p[0], vy = at.p[1] - p[1], vz = at.p[2] - p[2];
+      const yaw = yawOf(at.q), diff = yaw - angle, turn = Math.atan2(Math.sin(diff), Math.cos(diff));
+      const horizontal = hyp2(vx, vz);
+      if (margin && hyp2(horizontal, vy) > STEPS.stepMostM) return "step";
+      const travel = horizontal + corner * Math.abs(turn);
+      for (const g of glasses) {
+        const half = (GLASS.size[1] + STACK.size[1]) / 2 + margin;
+        const gx = g.p[0] - p[0], gz = g.p[2] - p[2];
+        if (Math.min(p[1], at.p[1]) > g.p[1] + half || hyp2(gx, gz) > radius + margin + corner + horizontal) continue;
+        const n = Math.max(1, Math.ceil(travel / 0.001));
+        for (let j = 0; j < n; j++) {
+          const u = (j + 0.5) / n;
+          if (Math.abs(p[1] + u * vy - g.p[1]) > half + Math.abs(vy) / (2 * n)) continue;
+          const a = angle + turn * u, c = Math.cos(a), s = Math.sin(a);
+          const rx = gx - vx * u, rz = gz - vz * u;
+          if (hyp2(Math.max(0, Math.abs(c * rx - s * rz) - hx),
+            Math.max(0, Math.abs(s * rx + c * rz) - hz)) <= radius + margin + travel / (2 * n)) return g;
+        }
+      }
+      p = at.p;
+      angle = yaw;
+    }
+    return null;
+  };
+  const obstacle = blocked(0);
+  if (!obstacle || obstacle === "step") return;
+  const along = Math.abs(dx) >= Math.abs(dz) ? 0 : 2;
+  const span = along === 0 ? dx : dz;
+  const cross = (obstacle.p[along] - (along === 0 ? x : z)) / span;
+  const side = along === 0 ? z + dz * cross - obstacle.p[2] : x + dx * cross - obstacle.p[0];
+  const distance = Math.abs(span);
+  const before = distance * Math.max(0, Math.min(1, cross)), after = distance - before;
+  // One common offset for the parallel pieces of a payout. A bet going the
+  // other way need only move its near corner past the rim at the crossing.
+  const needed = Math.max(REST_CLEAR_M, radius + corner + 0.023 - Math.abs(side));
+  const shift = moneySpotOf(t) === "pile" ? PATH.slideM : needed;
+  const sign = side < 0 ? -1 : 1;
+  d.bendAxis = along;
+  for (const width of [2 * radius, radius, 0]) {
+    d.bendIn = Math.max(Math.min(distance / 3, 0.025), before - width);
+    d.bendOut = Math.max(Math.min(distance / 3, 0.025), after - width);
+    for (const amount of [shift, needed, needed + radius, -Math.abs(side) - corner - radius - 0.023]) {
+      d.bendM = sign * amount;
+      if (!blocked(REST_CLEAR_M)) return;
+    }
+  }
+  // Never substitute an unchecked detour or change who gets paid and when.
+  clearPathBend(t);
+};
 /**
  * How far from a pile's own spot the next stack may lie, any way, so a pile looks set down by a hand and not
  * ruled. 3 mm in a round (Dec 15, 2026; before, 4 mm each way, 5.7 at the corners): the player's two piles
@@ -638,6 +720,7 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
       const byTo = typeof t.data.potThenTo === "string" && t.data.potThenTo ? { to: t.data.potThenTo } : {};
       forgetPotWait(t);
       startPath(t, to, qLying(yaw), tick, clock, { delayTicks: k * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: landed!.length, ...byTo } } : {}) });
+      clearStandingGlasses(things, t);
       if (bySeat && kind) stamped.push(t);
     });
     if (stamped.length > 0) stampTop(stamped);
@@ -666,6 +749,7 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
     const byTo = typeof t.data.potThenTo === "string" && t.data.potThenTo ? { to: t.data.potThenTo } : {};
     forgetPotWait(t);
     startPath(t, to, qLying(yaw), tick, clock, { delayTicks: (pushes.length + k) * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: owed.length, ...byTo } } : {}) });
+    clearStandingGlasses(things, t);
     if (bySeat && kind) stamped.push(t);
   });
   if (stamped.length > 0) stampTop(stamped);
@@ -922,6 +1006,7 @@ export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockN
     t.where = was;
     startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true, delayTicks: delayTicks + late, ...(by ? { by } : {}) });
   }
+  clearStandingGlasses(things, t);
 };
 
 /** Money of the player's that lies past the line becomes the pot's where it lies (the game has taken the move). */
@@ -1077,6 +1162,7 @@ const sendBack = (things: ThingsSlice, seat: SeatName, lying: readonly Thing[], 
   }
   const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
   byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
+  for (const { t } of sends) clearStandingGlasses(things, t);
   // And of two of one pile that come to one pile the one that lay lower lands first (a stack is laid on what
   // lies at its place on the tick it arrives, things.ts `layAt`): the upper one's way begins as many ticks
   // later as that asks. The world's own way only: under a hand they are drawn on its steps.
@@ -1249,6 +1335,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   let after = 0;
   if (by) for (const t of things.list) if (t && (t.kind === "stack" || t.kind === "roll") && t.data.path === true && t.data.mvSeat === by.seat && t.data.mvKind === by.kind && Number(t.data.mvFirst) === tick) after = Math.max(after, Number(t.data.pathT0) - tick + 3);
   byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: after + k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
+  for (const { t } of sends) clearStandingGlasses(things, t);
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
   // A PAYMENT THE PLAYER TAKES OUT OF THE AIR STILL COMES TO ITS OWNER (the lead's B9112: "regrip of a payout"). Each
