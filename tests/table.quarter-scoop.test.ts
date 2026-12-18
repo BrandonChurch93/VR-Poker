@@ -19,13 +19,13 @@ const night = async(native=false)=>{
   for(let i=0;i<3000&&(w.men.Sal.action!=="idle"||w.things.waitingDeal!==null||w.things.list.some(t=>(t.kind==="card"||t.kind==="stack")&&t.data.path===true));i++)e.step(1);
   const off=pinchPointLocal("right"),wr:Vec3=[.3,1.1,.75];
   let pinch=0,buy=false,grip=0;
-  let lost=false,leftTrigger=0;
+  let lost=false,leftTrigger=0,leftGrip=0;
   const left:Vec3=[-.3,1.08,.72];
   const seat=stillInputs(w.tick,config);
   const controls=controllerHands(()=>({
     head:seat.head,
     right:{grip:lost?null:{p:sub(wr,GRIP_TO_WRIST),q:[0,0,0,1]},trigger:pinch,squeeze:grip},
-    left:{grip:{p:sub(left,GRIP_TO_WRIST),q:[0,0,0,1]},trigger:leftTrigger,squeeze:0},
+    left:{grip:{p:sub(left,GRIP_TO_WRIST),q:[0,0,0,1]},trigger:leftTrigger,squeeze:leftGrip},
   }),seat);
   e.setSource({name:native?"controllers":"scripted",at:(tick,world)=>{
     const a=native?controls.at(tick,world):stillInputs(tick,config);
@@ -94,16 +94,19 @@ const night = async(native=false)=>{
   expect([a,b].every(t=>dist(t.p,aim)<.01215),"the close is over both discs").toBe(true);
   const beforeIds=coins().map(t=>t.id);
   checking=true;
-  const leftAt=(target:Vec3)=>{
-    for(let i=0;i<100;i++){
+  const leftAt=(target:Vec3,ticks=100,speed=1,alsoRight?:Vec3)=>{
+    for(let i=0;i<ticks;i++){
       const delta=sub(target,add(left,pinchPointLocal("left")));
-      const move=scale(delta,Math.min(1,1/hz/Math.max(1e-8,Math.hypot(...delta))));
+      const move=scale(delta,Math.min(1,speed/hz/Math.max(1e-8,Math.hypot(...delta))));
       for(let j=0;j<3;j++)left[j]+=move[j]!;
-      step();
+      if(alsoRight)go(alsoRight,1,speed);
+      else step();
     }
   };
   return {w,go,step,coins,got,foreign,released,releaseTicks,beforeIds,hits,landed,
     leftAt,aim,triggerLeft:(v:number)=>{leftTrigger=v},
+    gripLeft:(v:number)=>{leftGrip=v},
+    heard:()=>set.shop.heardByHands().filter(x=>x.by==="throw"&&x.what==="quarters.throw_at_man"),
     close:(trigger:number,squeeze:number)=>{pinch=trigger;grip=squeeze},
     lose:()=>{lost=true}, most:()=>most,ended:()=>ended,dealt:()=>dealt,
     answers:()=>set.shop.dispatchedEvents().map(x=>x.event).filter(x=>x.startsWith("use.quarters.hit."))};
@@ -130,6 +133,122 @@ it.each(["pinch","fist"] as const)("one tracked hand: %s on the same pair of loo
   expect(releaseTicks.size).toBe(1);
   if(mode==="pinch")expect(most).toBe(1);
   else expect(most,"kit §5 throwing a handful requires at least two coins in one hand at once").toBeGreaterThan(1);
+},120000);
+
+const pastDeal=(n:Awaited<ReturnType<typeof night>>)=>{
+  const {w,step}=n;
+  for(let i=0;i<15000&&(n.dealt()<0||w.tick<n.dealt()+285);i++)step();
+  expect(n.ended()).toBeGreaterThan(0);
+  expect(n.dealt()).toBeGreaterThan(n.ended());
+  for(const s of ["You","Sal","Vince","Donnie"] as const){
+    expect(w.things.list.filter(t=>t.kind==="card"&&t.owner===s)).toHaveLength(5);
+    expect(worthOf(moneyOf(w.things,s))).toBe(w.game.view!.seats[s].stacks);
+  }
+  expect(worthOf(potOf(w.things))).toBe(w.game.view!.potStacks);
+  expect(n.coins().map(t=>t.id)).toEqual(n.beforeIds);
+  expect(n.coins().every(t=>t.data.quarterThrow===undefined&&t.data.quarterWith===undefined)).toBe(true);
+  console.log("checked through",n.ended(),n.dealt(),w.tick,n.heard(),n.answers());
+};
+
+// Two different controller grips. The left flight to Donnie takes six ticks
+// longer than the right. Release together, or stagger at the two sides of
+// the same-event gate (addendum 001 §4, talk.betweenCausesSeconds).
+it.each([0,83,84])("two controller groups: second release +%i ticks",async(delay)=>{
+  const n=await night(true);
+  const {w,coins,leftAt,step,aim}=n;
+  const far=coins().sort((a,b)=>Math.hypot(...sub(b.p,aim))-Math.hypot(...sub(a.p,aim)))[0]!;
+  leftAt([...far.p]);
+  n.gripLeft(1);
+  n.close(0,1);
+  for(let i=0;i<12;i++)step();
+  const left=coins().filter(t=>t.heldBy==="left"),right=coins().filter(t=>t.heldBy==="right");
+  const ids=[w.hands.left.holds,w.hands.right.holds];
+  console.log("groups",ids,left.map(t=>t.id),right.map(t=>t.id));
+  expect(left.length).toBeGreaterThan(1);
+  expect(right.length).toBeGreaterThan(1);
+  expect(ids[0]).not.toBe(ids[1]);
+  const man:Vec3=[SEATS.Donnie.at[0],1,SEATS.Donnie.at[1]];
+  const speed=3.6;
+  const start=(p:Vec3)=>sub(p,scale(norm(sub(man,p)),speed*8/config.clock.tickHz));
+  leftAt(start([.02,1.12,.56]),100,1,start([.35,1,.55]));
+  for(let i=0;i<8;i++)step();
+  if(delay===0){
+    leftAt(man,8,speed,man);
+    n.gripLeft(0);
+  }else n.go(man,8,speed);
+  n.close(0,0);
+  const releaseTick=w.tick;
+  step();
+  const check=(group:Thing[],id:string|null,tick:number)=>{for(const t of group){
+    expect(t.heldBy).toBeNull();
+    expect(t.data.quarterThrow).toBe(id);
+    expect(t.data.quarterAt).toBe(tick);
+  }};
+  check(right,ids[1]!,releaseTick);
+  if(delay===0)check(left,ids[0]!,releaseTick);
+  const hits=new Set<string>();
+  for(let i=0;i<180;i++){
+    if(delay>0&&w.tick===releaseTick+delay-8){
+      expect(left.every(t=>t.heldBy==="left")).toBe(true);
+      leftAt(man,8,speed);
+      n.gripLeft(0);
+    }
+    step();
+    if(delay>0&&w.tick===releaseTick+delay+1)check(left,ids[0]!,releaseTick+delay);
+    for(const h of w.things.happened)if(h.what==="hit"&&h.on==="Donnie")hits.add(h.id);
+  }
+  console.log("joint",releaseTick,[...hits],n.heard(),n.answers());
+  expect(hits).toEqual(new Set([...left,...right].map(t=>t.id)));
+  expect(n.heard()).toHaveLength(2);
+  const gap=n.heard()[1]!.tick-n.heard()[0]!.tick;
+  const gate=config.clock.tickHz*config.talk.betweenCausesSeconds;
+  expect(gate).toBe(90);
+  expect(gap).toBe(delay+6);
+  expect(n.answers()).toEqual(Array(gap<gate?1:2).fill("use.quarters.hit.donnie"));
+  const answers=n.answers();
+  pastDeal(n);
+  expect(n.heard()).toHaveLength(2);
+  expect(n.answers()).toEqual(answers);
+  expect(coins().every(t=>t.heldBy===null)).toBe(true);
+},120000);
+
+it("controller regrips the primary in flight while other coins still reach Donnie",async()=>{
+  const n=await night(true);
+  const {w,go,step,coins}=n;
+  n.close(0,1);
+  for(let i=0;i<12;i++)step();
+  const first=coins().find(t=>t.id===w.hands.right.holds)!;
+  const mates=coins().filter(t=>t.heldBy==="right"&&t!==first);
+  expect(mates.length).toBeGreaterThan(0);
+  const from:Vec3=[.35,1,.55];
+  const man:Vec3=[SEATS.Donnie.at[0],1,SEATS.Donnie.at[1]];
+  go(sub(from,scale(norm(sub(man,from)),30/config.clock.tickHz)),90,.8);
+  for(let i=0;i<8;i++)step();
+  go(man,10,3);
+  n.close(0,0);
+  const tick=w.tick;
+  step();
+  console.log("regrab before",tick,first.id,first.p,first.v,mates[0]!.p,w.hands.right.wrist.p);
+  n.close(1,0);
+  step();
+  console.log("regrab after",w.tick-1,w.hands.right.holds,first.p);
+  expect(w.hands.right.holds).toBe(first.id);
+  expect(first.data.quarterAt).toBe(-1);
+  for(const t of mates){
+    expect(t.where).toBe("air");
+    expect(t.data.quarterAt).toBe(tick);
+    expect(t.data.quarterThrow).toBe(first.id);
+  }
+  for(let i=0;i<180;i++)step();
+  console.log("after regrab",n.hits,n.heard(),n.answers());
+  expect(n.hits.some(x=>x.startsWith(first.id+":"))).toBe(false);
+  expect(new Set(n.hits.map(x=>x.split(":")[0]))).toEqual(new Set(mates.map(t=>t.id)));
+  expect(n.heard()).toHaveLength(1);
+  pastDeal(n);
+  expect(w.hands.right.holds).toBe(first.id);
+  expect(mates.every(t=>t.heldBy===null)).toBe(true);
+  expect(n.heard()).toHaveLength(1);
+  expect(n.answers()).toEqual(["use.quarters.hit.donnie"]);
 },120000);
 
 it.each(["hit","miss","loss","trigger","deal","both"] as const)("controller quarters: %s",async(mode)=>{

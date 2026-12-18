@@ -118,3 +118,42 @@ it("if the primary vanishes no secondary stays held or inherits a throw", () => 
   expect(second.v).toEqual([0, 0, 0]);
   expect(hit(second, "Sal", 11)).toEqual([]);
 });
+
+it.each(["sleep", "regrip"] as const)("early %s of the primary cannot replay its hit or silence a still-flying mate", mode => {
+  const { world, first, second, lift, toss, hit } = fixture();
+  lift(first, [second]);
+  toss(10);
+  expect(hit(first, "Sal", 11)).toEqual([["a", "Sal", 10]]);
+  if (mode === "sleep") {
+    first.where = "table";
+    first.asleep = true;
+    first.v = [0, 0, 0];
+    first.w = [0, 0, 0];
+  } else lift(first, []);
+  stepQuarters(world);
+  expect(first.data.quarterThrow).toBeUndefined();
+  expect(first.data.quarterAt).toBe(-1);
+  expect(second.where).toBe("air");
+  expect(second.data.quarterThrow).toBe(first.id);
+  expect(hit(first, "Vince", 12)).toEqual([]);
+  expect(hit(second, "Sal", 13)).toEqual([]);
+  expect(hit(second, "Vince", 14)).toEqual([["b", "Vince", 10]]);
+});
+
+it("passive hits after lost tracking cannot use even a same-tick lastHeld", () => {
+  const { world, hands, first, second, lift, hit } = fixture();
+  lift(first, [second]);
+  releaseQuarters(world.things, first.id, "right", null, [0, 0, 0], [0, 0, 0], []);
+  release(world.things, first.id, [0, 0, 0]);
+  hands.right.holds = null;
+  hands.right.tracked = false;
+  hands.more.right.lastHeld = first.id;
+  hands.more.right.letGoAt = 20;
+  stepQuarters(world);
+  for (const t of [first, second]) {
+    expect(t.data.quarterWith).toBeUndefined();
+    expect(t.data.quarterThrow).toBeUndefined();
+    expect(hit(t, "Vince", 20)).toEqual([]);
+    expect(hit(t, "Donnie", 24)).toEqual([]);
+  }
+});
