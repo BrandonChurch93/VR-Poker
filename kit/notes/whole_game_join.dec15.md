@@ -1162,3 +1162,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: T1 as sent, frozen 633 inputs: gathered-wager test exit 0; drawn sleeve cloth v glass.You least -37.9 mm (15 ticks under 0 on the reach, 28 on the carry of stack.You.8).
 - MEASURED: T1 + TURN1 (mouse) + LEANED1 (sleeve, flag): the same test exit 0, tsc 0; with the flag on cloth v glass least 4.4 mm, 0 ticks under 0; held t11544 (deadline 11550; T1 t11537); drawn sideways most 28.8 deg (11 ticks over 25).
 - MEASURED: T1 with BOUND 560 on the same inputs: the hand goes another way (refused too_few t11535, glass or bottle disturbed t11520). UNKNOWN: a real headset. Nothing is called MET.
+
+- 8:29 AM Dec 18 heartbeat (B11631/B11654, private, scratch folder only). MEASURED on the lead's T1 tarball (sha256 581ba502…): hands.mouse-table 6 passed (6) as sent and with TURN1+LEANED1 (flag off); drawn right sleeve cloth v glass.You least -37.9 mm (t11525) as sent, 4.4 mm with TURN1+LEANED1 on in the probe (cost: drawn wrist sideways over 25 deg on 11 more ticks, most 28.8).
+- MEASURED: BOUND on does not replay the frozen 633 (left wrist first differs t4239 at 560, t4286 at 560+80). LEANED unit test 5 passed (5) in the T1 folder with LEANED1. table21's seed 7 press probe reproduced on T1 (edge27 press takes card.6, middle press takes card.19).
+- Mail 2386 sent. Next (B11654): left sleeve v glass, shop's C2c alone on T1 before/after. UNKNOWN: a real headset. Nothing is called MET.
