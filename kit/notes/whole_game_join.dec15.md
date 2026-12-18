@@ -1220,3 +1220,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 12:17 PM MT Dec 18: MEASURED TIE-L on T6 644929cbe scratch (src+tests only): tsc 0, laid-row and held tests exit 0 (exit 1 at stock), B931 + keys-endings exit 0, night event shas equal to stock. Sent as patches in mail 2405, not pushed.
 - MEASURED T6 stock scratch: game.night 23/23 with out/night linked; table.topuppay exit 1, sha 206d4472dc20, cause UNKNOWN (lead's trace). OPEN: held 1,177 mm step without the interpolation; laid-row drawn 52.6 mm.
 - T6 shards 04 and 14 running in the one lane (B11736b), hard stop 1:50 PM MT.
+
+- 12:28 PM MT Dec 18: T6 shard 04 on stock scratch pc6, 1 of 64 files done: scene.sal.body-wholestep red, 11 of 27 tests (MEASURED; solo control queued). Shard 14 after it, hard stop 1:50 PM MT.
+- MEASURED b3a9a90d9 stock controls: other-than-held drawn step 58.0/58.0/50.1 mm and 52.6 mm at tie +306 are there before any patch. T6 controls and row-flip baseline UNKNOWN, probes queued (mails 2406, 2407).
+- Fixture gaps named to the lead: CREDITS.md, dist, pipeline/mouth scripts, 2 tools files.
