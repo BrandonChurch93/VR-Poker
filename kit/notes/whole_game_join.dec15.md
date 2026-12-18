@@ -1264,3 +1264,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 3:25 PM MT B11938 received: both stock bars stay; F1 (scripted.ts) proof to finish (its first run raised 1 of 2 probed let-goes: not done); row 1 as a private geometry fast path before B10217. Limit 4:55 PM MT. Nothing called MET.
 
 - 3:37 PM MT B11938: MEASURED F1b scripted.ts on T6 scratch, stock letgo-named: row 2 has 0 off-speed steps on 4 seeds, row 1 line remains; night line with own defaults identical, with the row's flags ticks 3 to 12 earlier (not identical). P1 mouse.ts fast path written, job k8e8m queued on T7 scratch. Nothing called MET. Mail 2438.
+
+- 3:53 PM MT B11938/B11954/B11958/B11962 heartbeat. MEASURED clean T7 scratch a97f8507e: tsc exit 0, 0 lines. First fast path P1 never fires (the laid stack is 8.6 degrees off level; the play's answer at 5 clear places was the place itself, 0.000 mm off); P2 (outlines, 20 mm) queued. F1c (stroke comes down to the stock let-go place) queued. Gate-hands, gate-night, gate-plays, parts, six shop tests queued on T7. Mails 2439, 2440. Nothing called MET.
