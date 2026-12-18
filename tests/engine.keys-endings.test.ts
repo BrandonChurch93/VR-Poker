@@ -3,73 +3,15 @@ import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { scriptedSource } from "../src/core/inputs";
 import { makeSystems } from "../src/core/systems";
-import { freshDeck } from "../src/game/cards";
-import type { Card } from "../src/game/events";
+import { LOSE_H1, TIE_KEYS, WIN_KEYS, shortBrokeConfig } from "./helpers/keys-decks";
+import { watchRedeal } from "./helpers/keys-redeal";
+import { forgetNoSteps, noSteps, registerHandSteps } from "../src/scenes/table/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { bakeSalHoldTracks, makeSalHandStepsGiver } from "../src/scenes/sal/built/handsteps";
 import { marksOf } from "../src/scenes/sal/puppet/api";
 import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { readTheList } from "../src/sound/testing/listread";
-
-const RANKS: Record<string, Card["rank"]> = {
-  "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8,
-  "9": 9, T: 10, J: 11, Q: 12, K: 13, A: 14,
-};
-
-const parseCards = (text: string): Card[] =>
-  text.trim().split(/\s+/).map((token) => ({
-    rank: RANKS[token[0]],
-    suit: token[1].toLowerCase() as Card["suit"],
-  }));
-
-const fullDeck = (prefix: Card[]): Card[] => {
-  const used = new Set(prefix.map((c) => `${c.rank}${c.suit}`));
-  const rest = freshDeck().filter((c) => !used.has(`${c.rank}${c.suit}`));
-  return [...prefix, ...rest];
-};
-
-const dealDeck = (hands: Record<"Donnie" | "You" | "Vince" | "Sal", string>): Card[] => {
-  const bySeat = {
-    Donnie: parseCards(hands.Donnie),
-    You: parseCards(hands.You),
-    Vince: parseCards(hands.Vince),
-    Sal: parseCards(hands.Sal),
-  };
-  const out: Card[] = [];
-  for (let i = 0; i < 5; i++) {
-    for (const seat of ["Donnie", "You", "Vince", "Sal"] as const) {
-      out.push(bySeat[seat][i]);
-    }
-  }
-  return fullDeck(out);
-};
-
-const LOSE_H1 = dealDeck({
-  Donnie: "AS KS QS JS TS",
-  You: "2C 4D 6H 8S 9C",
-  Vince: "3C 5D 7H 9S TC",
-  Sal: "2D 4H 6S 8C TD",
-});
-
-const TIE_KEYS = dealDeck({
-  Donnie: "AS KD QC JH TD",
-  You: "AH KC QD JS TC",
-  Vince: "2C 4D 6H 8S 9C",
-  Sal: "2D 4H 6S 8C 9D",
-});
-
-const WIN_KEYS = dealDeck({
-  Donnie: "2C 4D 6H 8S 9C",
-  You: "AS KS QS JS TS",
-  Vince: "3C 5D 7H 9S TC",
-  Sal: "2D 4H 6S 8C TD",
-});
-
-const shortBrokeConfig = () => {
-  const cfg = structuredClone(config);
-  cfg.game.startMoney = 10;
-  cfg.game.startRolls = 0;
-  cfg.game.startStacks = 1;
-  return cfg;
-};
 
 describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
   it("the last lighter at the ante: the three original stacks stay on the felt, and the winner gets all fifteen", async () => {
@@ -172,9 +114,15 @@ describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
     expect(w.room.lamp.level).toBeLessThan(levelAtEnd);
   });
 
-  it("keys tie re-deals without ending night, winning keys continues to hand 3, and later clean leave clears lastNightBust", async () => {
+  it("keys tie re-deals without ending night, winning keys continues to hand 3, and later clean leave clears lastNightBust", async ({ onTestFinished }) => {
     await readTheList();
     const cfg = shortBrokeConfig();
+    const sal = await joinFromDisk("film");
+    seatSal(sal, cfg);
+    forgetNoSteps();
+    const remove = registerHandSteps("Sal", makeSalHandStepsGiver(bakeSalHoldTracks(sal), cfg));
+    onTestFinished(() => { remove(); forgetNoSteps(); });
+    const redeal = watchRedeal("laid");
     let keysDeals = 0;
     const set = makeSystems({
       config: cfg,
@@ -205,6 +153,7 @@ describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
 
     for (let i = 0; i < 40000 && !w.game.over; i++) {
       engine.step(1);
+      redeal.tick(w);
       if (tiedAt && wonAt < 0 && !w.game.happenings.some(h => h.kind === "keys_won")) {
         if (ring.owner !== null || ring.data.spot !== "pot" || ring.p.some((n, j) => n !== tiedAt![j])) {
           throw Error("A tied hand moved or returned the stake at " + w.tick);
@@ -256,6 +205,8 @@ describe("keys and game endings end-to-end (GAUNTLET rows 7 and 8)", () => {
       }
     }
 
+    redeal.check();
+    expect(noSteps.get("Sal gather") ?? 0).toBe(0);
     expect(keysDeals).toBe(2);
     expect(wonAt).toBeGreaterThan(0);
     expect(returnedAt).toBeGreaterThan(wonAt);

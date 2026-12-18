@@ -5,7 +5,10 @@
 // move: every move is read by the move reader from what the table's things and the hands did.
 // Every tick is checked, never a sample.
 import { describe, expect, it } from "vitest";
-import { config } from "../src/core/config";
+import { config, type ShowcaseConfig } from "../src/core/config";
+import type { GameSetup } from "../src/game/system";
+import { LOSE_H1, TIE_KEYS, WIN_KEYS, shortBrokeConfig } from "./helpers/keys-decks";
+import { watchRedeal } from "./helpers/keys-redeal";
 import type { Vec3, World } from "../src/core/world";
 import type { GameEvent } from "../src/game/events";
 import type { PlayerInput } from "../src/game/game";
@@ -123,14 +126,21 @@ interface Played {
   failed: string[];
 }
 
-const playByMouse = (seed: number, recoverWith?: "left" | "right"): Played => {
-  const bench = handsBench({ seed, game: true, real: true });
+interface MouseNight {
+  cfg: ShowcaseConfig;
+  game: GameSetup;
+  done: () => boolean;
+  onTick: (world: World, mouse: ReturnType<typeof mouseHands>) => void;
+}
+const playByMouse = (seed: number, recoverWith?: "left" | "right", night?: MouseNight): Played => {
+  const cfg = night?.cfg ?? config;
+  const bench = handsBench({ seed, game: night?.game ?? true, real: true, config: cfg });
   const world = bench.world;
   const port = bench.table.port;
   world.ui.screen = "seated"; // the page sets this at "Sit down"; the keys are the hands' only then (this bench has no ui system)
-  const mouse = mouseHands(config, port);
+  const mouse = mouseHands(cfg, port);
   bench.engine.setSource(mouse);
-  const n = gameNumbers(config);
+  const n = gameNumbers(cfg);
   const player = madeUpNightPlayer(bench.engine.ctx.random, n);
   const p: Played = { world, events: [], read: [], plans: [], held: [], pushed: 0, tookTop: [], strips: [], gathered: [], ended: -1, minHands: Infinity, minHead: Infinity, maxUnder: -Infinity, poses: [], failed: [] };
   let x = 0;
@@ -140,6 +150,7 @@ const playByMouse = (seed: number, recoverWith?: "left" | "right"): Played => {
   const tick = () => {
     const w = bench.tick();
     watchWager?.();
+    night?.onTick(w, mouse);
     for (const e of w.game.happenings) {
       p.events.push({ tick: w.tick - 1, e });
       if (e.kind === "hand_ended" && p.ended < 0) p.ended = w.tick - 1;
@@ -399,17 +410,22 @@ const playByMouse = (seed: number, recoverWith?: "left" | "right"): Played => {
         });
         to([-0.25, feltY, 0.45], 0.4);
       } else aside();
+    } else if (input.do === "stake_keys" && night?.game.stackedDeck) {
+      const ring = world.things.list.find(t => t.kind === "keys")!;
+      if (grab(ring.id)) putAt(0.02, 0.05);
+      aside();
     } else if (input.do === "show") {
       if (!takeFan()) return;
       key("turn");
       key("turn"); // the faces to the men
-      run(config.game.commitSeconds + 1);
+      run(cfg.game.commitSeconds + 1);
     } else p.failed.push(`${world.tick}: no way by mouse and keys is written here for ${JSON.stringify(input)}`);
   };
 
   let step = -1;
   let tries = 0;
-  while (p.ended < 0 && world.tick < hz * 400) {
+  const done = night?.done ?? (() => p.ended >= 0);
+  while (!done() && world.tick < hz * (night ? 900 : 400)) {
     const game = world.game;
     if (!game.pending || !game.view || game.view.nightOver || game.pending.actor !== "You") {
       tick();
@@ -425,9 +441,10 @@ const playByMouse = (seed: number, recoverWith?: "left" | "right"): Played => {
     }
     const made = player.plan(game.pending, game.view, tries);
     p.plans.push(`${world.tick}: ${game.pending.what} -> ${JSON.stringify(made.input)}`);
-    if (made.input !== "keep_keys") make(made.input);
+    if (night?.game.stackedDeck && game.pending.what === "stake_keys") make({ do: "stake_keys" });
+    else if (made.input !== "keep_keys") make(made.input);
     // the commit time runs after the hand has let go; then the game answers
-    for (let i = 0; i < (config.game.commitSeconds + 2.5) * hz && world.game.stepNumber === step && p.ended < 0; i++) tick();
+    for (let i = 0; i < (cfg.game.commitSeconds + 2.5) * hz && world.game.stepNumber === step && !done(); i++) tick();
   }
   return p;
 };
@@ -451,6 +468,36 @@ const sane = (p: Played) => {
 };
 
 describe("a whole hand by mouse hands and keys on the real table, against the real game", () => {
+  it("stakes the ring once, gives up the held fan on a tie and plays the redeal by mouse", () => {
+    const redeal = watchRedeal("held");
+    let won = false;
+    const p = playByMouse(7, undefined, {
+      cfg: shortBrokeConfig(),
+      game: { stackedDeck: (hand, deal) => hand === 1 ? LOSE_H1 : hand === 2 ? (deal === 1 ? TIE_KEYS : WIN_KEYS) : null },
+      done: () => won,
+      onTick: (w, mouse) => {
+        redeal.tick(w);
+        if (w.game.happenings.some(h => h.kind === "keys_won")) won = true;
+        const tie = redeal.waiting();
+        if (tie < 0 || w.tick < tie + 3) return;
+        const state = mouse.save() as { s: Record<"left" | "right", { holds: string | null }> };
+        for (const side of ["left", "right"] as const) {
+          if (w.hands[side].holds !== null || state.s[side].holds !== null)
+            throw Error("The " + side + " hand still holds something after the tie at " + w.tick);
+        }
+        if (w.hands.moves.length || w.hands.reading.length || w.game.happenings.some(h => h.kind === "move_refused"))
+          throw Error("Unintended input during the redeal at " + w.tick);
+      },
+    });
+    expect(p.failed).toEqual([]);
+    expect(won).toBe(true);
+    const tie = redeal.check();
+    expect(p.read.filter(m => m.move.do === "stake_keys")).toHaveLength(1);
+    const after = p.read.filter(m => m.tick >= tie).map(m => m.move.do);
+    expect(after.filter(d => d === "knock" || d === "cards_past_line")).toHaveLength(1);
+    expect(after.filter(d => d === "show")).toHaveLength(1);
+  }, LONG);
+
   it("seed 2: ante, bet, three cards pinched out of the fan the other hand holds (the switch key), check by the knock key, show by the turn key: to hand_ended", () => {
     const p = playByMouse(2);
     sane(p);
