@@ -10,9 +10,11 @@
 //      `ownDrawnAt`, Sal's `headPlanAt`), not through the table's port and not through the sound: every time his
 //      glass comes back to the felt, exactly one glass.down_felt at his seat on that tick, and no other such row at a
 //      man's seat. A whole sip: on the step `back` of its performance, counted from the tick it began. A sip cut with
-//      the glass in the hand (each man has one on seed 2): one row where he has walked it home. A sip cut before its
+//      the glass in the hand: one row where he has walked it home. A sip cut before its
 //      `grab`: none.
-//   3. The sound stepped alone on a man set by hand, his glass a copy of the night's own: a whole sip is one row on
+//   3. Cuts during the lift for every man and variant, even when the night no longer picks those interruptions.
+//      Compare the sound with the first unheld tick as read from the body, not the original scheduled return.
+//   4. The sound stepped alone on a man set by hand, his glass a copy of the night's own: a whole sip is one row on
 //      its `back` step; a sip cut before `grab` none; a glass taken from his hand none; a world with no glass of his
 //      hears the puppet's mark as it did; the marks' table without the row hears nothing.
 //
@@ -104,21 +106,28 @@ describe("a man's glass set down sounds once, on the tick the glass drawn of him
     expect(STEP_TICKS).toBe(K);
   });
 
-  it("seed 2, 32,000 ticks: every glass back on the felt is one row on that tick; whole sips on their `back` step; each man's cut sip walked home is heard; sips cut before the grab are silent", () => {
+  it("seed 2, 32,000 ticks: every glass back on the felt is one row on that tick; whole sips on their `back` step; Sal's interrupted returns; no sound before a grab", () => {
     const { sips, heard } = nightOf(2, 32000);
     const done = sips.filter((x) => x.up === null || x.down !== null);
     for (const man of MEN) expect(heard.filter((e) => e.source === `seat:${man}`).map((e) => e.tick), man).toEqual(done.filter((x) => x.man === man && x.down !== null).map((x) => x.down));
     const whole = done.filter((x) => x.cutAt === null && x.down !== null);
-    const cutInHand = done.filter((x) => x.cutAt !== null && x.down !== null);
+    const cutInHand = done.filter((x) => x.cutAt !== null && x.down !== null && x.cutAt < x.down);
     const cutBefore = done.filter((x) => x.cutAt !== null && x.up === null);
     // A whole sip: the glass is back on the step `back` of its performance, counted from the tick the action began.
     for (const x of whole) expect(x.down! - x.since, `${x.man} ${x.name} of tick ${x.since}`).toBe(ROWS[x.man][x.name]!.back * K);
-    expect(whole.length).toBe(8);
-    // Cut with the glass in the hand: heard after the cut, where he has walked it home. MEASURED: one of each man.
+    expect(whole.map((x) => [x.man, x.since])).toEqual([
+      ["Donnie", 6760], ["Donnie", 10168], ["Donnie", 11564], ["Vince", 17712],
+      ["Donnie", 21496], ["Donnie", 26420], ["Vince", 26768],
+    ]);
+    // Only a cut BEFORE the glass comes down can change its return tick.
     for (const x of cutInHand) expect(x.down! > x.cutAt! && x.up! <= x.cutAt!, `${x.man} of tick ${x.since}`).toBe(true);
-    expect(cutInHand.map((x) => `${x.man} ${x.since} cut ${x.cutAt} down ${x.down}`)).toEqual(["Sal 11272 cut 11395 down 11452", "Vince 24256 cut 24363 down 24404", "Donnie 30984 cut 31031 down 31048"]);
+    expect(cutInHand.map((x) => [x.man, x.since, x.cutAt, x.down])).toEqual([
+      ["Sal", 5268, 5355, 5380], ["Sal", 10628, 10751, 10808],
+      ["Sal", 23736, 23823, 23856], ["Sal", 24456, 24607, 24688],
+    ]);
     // Cut before the grab: the glass never left the felt, and no row of his is heard until his next sip.
-    expect(cutBefore.length).toBeGreaterThan(0);
+    expect(cutBefore.map((x) => [x.man, x.since, x.cutAt])).toEqual([["Sal", 20920, 20931]]);
+    expect(whole.length + cutInHand.length + cutBefore.length).toBe(sips.length);
     for (const x of cutBefore) {
       const next = sips.find((y) => y.man === x.man && y.since > x.since)?.since ?? Infinity;
       expect(heard.filter((e) => e.source === `seat:${x.man}` && e.tick >= x.since && e.tick < next), `${x.man} of tick ${x.since}`).toEqual([]);
@@ -131,7 +140,7 @@ describe("a man's glass set down sounds once, on the tick the glass drawn of him
     const done = sips.filter((x) => x.up === null || x.down !== null);
     for (const man of MEN) expect(heard.filter((e) => e.source === `seat:${man}`).map((e) => e.tick), man).toEqual(done.filter((x) => x.man === man && x.down !== null).map((x) => x.down));
     const sal = done.filter((x) => x.man === "Sal" && x.cutAt !== null);
-    expect(sal.map((x) => [x.since, x.cutAt])).toEqual([[3476, 3643], [5344, 5443]]);
+    expect(sal.map((x) => [x.since, x.cutAt, x.down])).toEqual([[3476, 3643, 3708], [5344, 5443, 5484]]);
     for (const x of sal) expect(x.down !== null && x.down > x.cutAt!, `Sal of tick ${x.since}`).toBe(true);
     console.log(`MEASURED seed 1987, 6,000 ticks: ${heard.length} glass.down_felt rows; Sal's cut sips: ${sal.map((x) => `${short(x.name)} of ${x.since}, cut ${x.cutAt}, down ${x.down}`).join("; ")}`);
   }, 60_000);
@@ -141,7 +150,7 @@ describe("a man's glass set down sounds once, on the tick the glass drawn of him
     const glassOf = (man: Man): Thing => JSON.parse(JSON.stringify(start.things.list.find((t) => t.id === GLASS_ID[man]))) as Thing;
     for (const man of MEN) expect([glassOf(man).kind, glassOf(man).where, glassOf(man).heldBy, glassOf(man).data.on], man).toEqual(["glass", "table", null, "felt"]);
     const T = 40;
-    const run = (how: "whole" | "cut" | "taken" | "no glass" | "no row", man: Man, variant: number) => {
+    const run = (how: "whole" | "cut" | "interrupted" | "taken" | "no glass" | "no row", man: Man, variant: number) => {
       const world: World = emptyWorld(config, config.seed);
       const ctx: Ctx = { config, random: createRandom(config.seed), clock };
       const sound = createSoundSystem(how === "no row" ? { markSounds: MARK_SOUNDS.filter((row) => row.id !== "glass.down_felt") } : {});
@@ -150,16 +159,34 @@ describe("a man's glass set down sounds once, on the tick the glass drawn of him
       const name = `${man.toLowerCase()}.action.sip.${variant + 1}`;
       const row = ROWS[man][name]!;
       let mark: number | null = null;
+      const interrupt = T + (row.grab + 6) * K;
+      let returned: number | null = null;
       for (let tick = 0; tick < T + row.steps * K + 40; tick++) {
         world.tick = tick;
         const s = world.men[man];
         if (tick === T) Object.assign(s, { action: "sip", variant, args: [], actionSince: tick, actionUntil: tick + row.steps * K });
         if (tick === T) mark = actionMarks(world, man).find((m) => m.mark === "release")?.tick ?? null;
+        if (how === "interrupted" && tick === interrupt) {
+          expect(inHand(man, s, tick - 1), name).toBe(name);
+          const before = { action: "sip", variant, since: T, line: null, lineSince: 0, span: row.steps * K };
+          Object.assign(s, {
+            action: "call", variant: 0, actionSince: tick, actionUntil: tick + 52,
+            cut: true, cutOf: before, before, befores: [before], beforesLong: [before],
+          });
+          if (man === "Sal") s.homing = { ...before, cutAt: tick };
+        }
+        if (how === "interrupted" && tick >= interrupt && returned === null && !inHand(man, s, tick)) returned = tick;
         if (s.action === "sip" && (tick === s.actionUntil || (how === "cut" && tick === T + (row.grab - 1) * K))) Object.assign(s, { action: "idle", variant: 0, actionSince: tick, actionUntil: tick });
         if (how === "taken" && tick === T + (row.grab + 3) * K) Object.assign(world.things.list[0]!, { where: "hand", heldBy: "left" });
         if (tick === T + 1) expect(glassDrawnFor(world, ctx, man), `${man} ${how}`).toBe(how !== "no glass");
         if (tick === T + (row.grab + 2) * K && how !== "cut") expect(inHand(man, s, tick), `${man} v${variant} ${how}`).toBe(name);
         sound.step(world, stillInputs(tick, config), tick, ctx);
+      }
+      if (how === "interrupted") {
+        expect(returned, name).not.toBeNull();
+        expect(returned!, name).toBeGreaterThan(interrupt);
+        expect(returned!, name).toBeLessThan(T + row.back * K);
+        expect(downs(world).map((e) => [e.tick, e.source]), name).toEqual([[returned, `seat:${man}`]]);
       }
       return { row, mark, heard: downs(world).map((e) => `${e.tick - T} ${e.source}`) };
     };
@@ -169,6 +196,7 @@ describe("a man's glass set down sounds once, on the tick the glass drawn of him
         const whole = run("whole", man, variant);
         expect(whole.heard, `${man} v${variant} whole`).toEqual([`${whole.row.back * K} seat:${man}`]);
         expect(run("cut", man, variant).heard, `${man} v${variant} cut before the grab`).toEqual([]);
+        run("interrupted", man, variant);
         expect(run("taken", man, variant).heard, `${man} v${variant} glass taken`).toEqual([]);
         const bare = run("no glass", man, variant);
         expect(bare.mark).not.toBeNull();

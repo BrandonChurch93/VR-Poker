@@ -2,8 +2,8 @@
 // before a night in a capture (src/main.ts, `start`), so a line with a voice file lasts its file's length.
 // `readTheList` of src/sound/testing/listread.ts does the same in Node, for every tool and test that wants
 // the page's night. Held here: what it reads, that it fails loudly, that it leaves `fetch` as it found it,
-// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 70,585)
-// and Node's old one with `--silent-lengths` (tick 67,217). Nothing is rendered and nothing is heard.
+// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 71,325)
+// and Node's old one with `--silent-lengths` (tick 68,057). Nothing is rendered and nothing is heard.
 // The list-read numbers are the list's as it stands on this commit; they were tick 68,407 and 1,892 rows before
 // the ninth owner's Job 3 (Dec 5, 2026). The lead's rulings B544 (2) and B565 (4): only the pinned numbers change,
 // and they are written again in the same commit as every change of the list, by
@@ -211,27 +211,35 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // at the player's pile. At 66952 (silent 63844) the old 52-tick seated action becomes 400 ticks. The grab
   // moves from +16 to +120, displacing a turn to the player. Both nights lose one cloth.wool and gain one
   // cigar.draw. Only the list read adds a whole sip. No change to the audio list, end ticks or speech.
-  it("seed 2: the list read ends in tick 70,585 with 3,028 sound rows; silent lengths in tick 67,217 with 2,907; the tell draws three times, tell by tell; the cut sips' glasses are heard; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // B11459. The first difference from 2a51545c7 follows the player's first check: instead of the retired
+  // E2.02 prompt, B1.01 now starts at 5021 (silent 4781). The manifest is unchanged. Both nights on
+  // d2868bde9 and the private build agree. Check action times against the new puppet traces, not sums
+  // of historic row deltas: the dialogue also changes which optional actions are interrupted.
+  it("seed 2: the list read ends in tick 71,325 with 3,031 sound rows; silent lengths in tick 68,057 with 2,947; the tell draws three times, tell by tell; the cut sips' glasses are heard; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
     expect(first(list)).toContain(`${timedOnDisk} of ${lines.length} lines timed from the list`);
-    expect(first(list)).toContain("ends in tick 70585");
+    expect(first(list)).toContain("ends in tick 71325");
     expect(first(list)).not.toMatch(/silent lengths/i);
     expect(first(silent)).toContain("NIGHT OF SEED 2, SILENT LENGTHS");
     expect(first(silent)).toContain(`0 of ${lines.length} lines timed from the list`);
-    expect(first(silent)).toContain("ends in tick 67217");
+    expect(first(silent)).toContain("ends in tick 68057");
     expect(first(silent)).not.toMatch(/the list read/i);
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: { kind: string; key: string | null; id: string; tick: number; action?: string; source?: string }[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 3028 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2907 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71325, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 3031 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 68057, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2947 });
     const speech = (t: typeof a) => t.sound.filter(s => s.kind === "line" && !s.key?.startsWith("wordless:"));
-    expect([speech(a).length, speech(b).length]).toEqual([396, 387]);
-    expect(a.sound.filter(s => s.key?.startsWith("wordless:")).map(s => s.id)).toEqual(["F1.23", "F1.18", "F1.16", "F1.23", "F1.16", "F1.22"]);
+    expect([speech(a).length, speech(b).length]).toEqual([400, 404]);
+    expect(a.sound.filter(s => s.key?.startsWith("wordless:")).map(s => s.id)).toEqual(["F1.23", "F1.16", "F1.23", "F1.16", "F1.22"]);
     expect(b.sound.some(s => s.key?.startsWith("wordless:"))).toBe(false);
-    expect(b.sound.some(s => s.id === "money.roll" && s.tick === 44198)).toBe(true);
+    const rolls = (t: typeof a) => t.sound.filter(s => s.id === "money.roll" && s.action === "play" && s.source === "seat:Donnie").map(s => s.tick);
+    expect([rolls(a), rolls(b)]).toEqual([[47562], [45134]]);
+    const counts = (t: typeof a) => ["play", "stop", "set"].map(action => t.sound.filter(s => s.action === action).length);
+    expect([counts(a), counts(b)]).toEqual([[2406, 13, 612], [2380, 12, 555]]);
     // THE TELL'S THREE DRAWS, TELL BY TELL (B9146). The file draws again at its steps 8, 15 and 22; steps 15 to 21 are
     // not drawn, so the mark at 15 is left out and the one at 22 is played as step 15: two later draws, three in all.
     const played = await import("../src/scenes/sal/built/played");
@@ -262,25 +270,31 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
       }
       return began;
     };
-    // The ticks the old takes drew a fourth time in, and the one tell of each night cut before its step 22 in the old
-    // take too (three draws there then and now; its fourth would have been tick 11,796 and, silent, 11,976).
-    const goneList = [11388, 13344, 13900, 18428, 19212, 19636, 20036, 36292, 36676, 37080, 37408];
-    const goneSilent = [11060, 13720, 17208, 18236, 18676, 19068, 33576, 33912, 34312, 34680];
-    const sorted = (ticks: number[]) => [...ticks].sort((x, y) => x - y);
-    expect(tells(a).map(from => from + fourth)).toEqual(sorted([...goneList, 11796]));
-    expect(tells(b).map(from => from + fourth)).toEqual(sorted([...goneSilent, 11976]));
-    // THE GLASS SET DOWN (B9192): the rows a cut sip's glass walked home adds, by seat and tick; a whole sip's row
-    // moved on its tick and added none (the takes of 2eafc89b0 had 21 and 13 of them: Sal 3, Vince 4, Donnie 14; 2, 3, 8).
-    const cutList = ["5064 seat:Sal", "26372 seat:Sal", "35800 seat:Sal", "60896 seat:Sal"];
-    const cutSilent = ["11452 seat:Sal", "24404 seat:Vince", "31048 seat:Donnie", "52016 seat:Sal", "67236 seat:Vince"];
+    expect(tells(a)).toEqual([10496, 10868, 12572, 12944, 18360, 18764, 35372, 36452, 37224]);
+    expect(tells(b)).toEqual([10196, 11244, 11700, 12144, 12568, 17832, 18272, 18664, 34268, 35196]);
+    // Tells interrupted before the third draw would not appear in tells(). Check the same full window,
+    // including the tick of the old fourth draw. Do not infer a cut from a missing sound.
+    type Event = typeof a.sound[number];
+    const puffs = (rows: readonly Event[], start: number) => rows
+      .filter(s => s.id === "cigar.draw" && s.tick >= start && s.tick <= start + fourth)
+      .map(s => s.tick - start);
+    for (const start of [11276, 11688, 17984, 20484, 36888]) expect(puffs(a.sound, start)).toEqual([9]);
+    expect(puffs(a.sound, 19108)).toEqual([9, second]); // cut at +36
+    expect(puffs(b.sound, 17436)).toEqual([9, second]); // cut at +56
+    expect(puffs(a.sound, 19972)).toEqual([]); // cut at +8, first draw due at +11
+    expect([a, b].map(t => t.sound.filter(s => s.id === "cigar.draw").length)).toEqual([59, 67]);
+    // The glass was still in his hand when cut. A later interruption, AFTER the set-down, is
+    // not a second return: see 17156 and 50380 (list), 49712 (silent) in the whole-action checks.
+    const cutList = ["5064 seat:Sal", "38716 seat:Sal", "52400 seat:Donnie", "68316 seat:Sal"];
+    const cutSilent = ["5380 seat:Sal", "10808 seat:Sal", "23856 seat:Sal", "24688 seat:Sal", "37052 seat:Vince", "41052 seat:Sal", "54500 seat:Vince"];
     const glasses = (t: typeof a) => t.sound.filter(s => s.id === "glass.down_felt" && s.action === "play" && /^seat:(Sal|Vince|Donnie)$/.test(s.source ?? "")).map(s => `${s.tick} ${s.source}`);
     const bySeat = (rows: string[]) => ["Sal", "Vince", "Donnie"].map(man => rows.filter(r => r.endsWith(`:${man}`)).length);
     for (const [rows, cut] of [[glasses(a), cutList], [glasses(b), cutSilent]] as const) {
       expect(new Set(rows).size).toBe(rows.length); // no glass doubled on a tick
       for (const row of cut) expect(rows, row).toContain(row);
     }
-    // The standing break's late actions. Starts and lengths are measured from the men's actionSince and
-    // actionUntil, not inferred from sound rows. Keep even the unchanged lean and Donnie's set-down.
+    // The standing break's late actions. Starts and lengths come from actionSince and actionUntil
+    // in the independent trace, not from the rows under test.
     const { FINE, fineRollStepsOf } = await import("../src/scenes/sal/built/fine");
     const grab = fineRollStepsOf(FINE.rollTicks, STEP_TICKS).touch * STEP_TICKS;
     expect([FINE.rollTicks, grab]).toEqual([400, 120]);
@@ -293,44 +307,50 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
       const file = JSON.parse(readFileSync(join(root, "src/scenes", man, "built/glass.json"), "utf8"));
       return Number(file.performances[`${man}.action.sip.${variant}`].back) * STEP_TICKS;
     };
-    const wholeSip = 69648 + back("sal", 1);
-    expect([wholeSip, 70280 + back("donnie", 3)]).toEqual([69828, 70404]);
-    expect(glasses(a)).toContain("70404 seat:Donnie");
-    expect([bySeat(glasses(a)), bySeat(glasses(b))]).toEqual([[3 + 4 + 1, 4, 14], [2 + 2, 3 + 2, 8 + 1]]);
-    type Event = typeof a.sound[number];
+    const wholeSip = 67224 + back("sal", 3);
+    const donnie = 69716 + back("donnie", 3);
+    expect([wholeSip, donnie]).toEqual([67400, 69840]);
+    expect(glasses(a)).toContain(`${donnie} seat:Donnie`);
+    expect([bySeat(glasses(a)), bySeat(glasses(b))]).toEqual([[6, 9, 12], [8, 7, 11]]);
+    // A cut after the return must not move or repeat its sound.
+    expect(glasses(a)).toEqual(expect.arrayContaining([`${16924 + back("sal", 2)} seat:Sal`, `${50204 + back("sal", 3)} seat:Sal`]));
+    expect(glasses(b)).toContain(`${49600 + back("donnie", 2)} seat:Donnie`);
     const lateSal = (rows: readonly Event[], start: number) => rows
       .filter(r => r.tick >= start && r.source === "seat:Sal" && ["money.handle", "cloth.wool", "chair.creak", "cigar.draw", "glass.down_felt"].includes(r.id))
       .map(r => [r.tick, r.id, r.action, r.key]);
     const play = (tick: number, id: string) => [tick, id, "play", null];
     const lean = (start: number) => [play(at(start, 88), "cloth.wool"), play(at(start, 88, 0.10), "chair.creak")];
+    const listStart = 67692, silentStart = 64660;
+    const cutReturn = 68316; // sip at 68196, cut at 68287; first step no longer held
     const listTail = [
-      play(66952 + grab, "money.handle"), play(at(67456, 176), "cigar.draw"), ...lean(68616),
-      play(wholeSip, "glass.down_felt"), play(at(70320, 184), "cigar.draw"),
-      // The ordinary two-puff action is cut at 70348, before its second draw at 70400.
+      play(listStart + grab, "money.handle"), play(cutReturn, "glass.down_felt"), ...lean(69356),
+      play(at(69876, 184), "cigar.draw"), play(at(70528, 176), "cigar.draw"),
+      // The two-puff action at 69876 is cut at 69888, before its second draw.
     ];
     const silentTail = [
-      play(63844 + grab, "money.handle"), ...lean(65248), play(at(65900, 216), "cigar.draw"),
-      ...lean(66448), play(at(66864, 184), "cigar.draw"), play(66864 + again, "cigar.draw"),
+      play(silentStart + grab, "money.handle"), ...lean(65164), ...lean(66088), play(wholeSip, "glass.down_felt"),
     ];
-    expect(lateSal(a.sound, 66952)).toEqual(listTail);
-    expect(lateSal(b.sound, 63844)).toEqual(silentTail);
-    // Same-count adverse controls on copies only: old grab, wrong seat, duplicated first puff instead of second.
+    expect(lateSal(a.sound, listStart)).toEqual(listTail);
+    expect(lateSal(b.sound, silentStart)).toEqual(silentTail);
+    // Same-count controls on copies only: old grab, wrong seat, scheduled instead of actual set-down,
+    // and a duplicated first puff instead of a true second one in a complete ordinary two-puff action.
     const replace = (rows: readonly Event[], tick: number, id: string, change: Partial<Event>) =>
       rows.map(r => r.tick === tick && r.id === id && r.source === "seat:Sal" ? { ...r, ...change } : r);
-    expect(lateSal(replace(a.sound, 67072, "money.handle", { tick: 66968 }), 66952)).not.toEqual(listTail);
-    expect(lateSal(replace(a.sound, wholeSip, "glass.down_felt", { source: "seat:Donnie" }), 66952)).not.toEqual(listTail);
-    expect(lateSal(replace(b.sound, 66944, "cigar.draw", { tick: 66873 }), 63844)).not.toEqual(silentTail);
-    // THE ANTE'S RAP (B9192): each call of the second way is one table.knock at Sal's seat, 28 ticks after the action
-    // began (step 7 drawn), where the takes before had two, 13 and 88 ticks after it: 4 rows fewer each way.
-    const anteList = [8880, 29172, 44132, 57964];
-    const anteSilent = [8456, 26540, 40932, 54916];
+    expect(lateSal(replace(a.sound, listStart + grab, "money.handle", { tick: listStart + 16 }), listStart)).not.toEqual(listTail);
+    expect(lateSal(replace(b.sound, wholeSip, "glass.down_felt", { source: "seat:Donnie" }), silentStart)).not.toEqual(silentTail);
+    expect(lateSal(replace(a.sound, cutReturn, "glass.down_felt", { tick: 68196 + back("sal", 2) }), listStart)).not.toEqual(listTail);
+    const both = 14644;
+    expect(puffs(b.sound, both)).toEqual([9, again]);
+    expect(puffs(replace(b.sound, both + again, "cigar.draw", { tick: at(both, 184) }), both)).not.toEqual([9, again]);
+    // The second ante variant: one knock on step 7. No early or late duplicate from stretching the call.
+    const anteList = [8552, 27988, 44156, 58668];
+    const anteSilent = [8144, 27168, 41820, 55488];
     for (const [t, antes] of [[a, anteList], [b, anteSilent]] as const) {
-      const salKnocks = new Set(t.sound.filter(s => s.id === "table.knock" && s.action === "play" && s.source === "seat:Sal").map(s => s.tick));
-      for (const tick of antes) expect([tick - 15, tick, tick + 60].map(at => salKnocks.has(at)), `the ante's rap of tick ${tick}`).toEqual([false, true, false]);
+      const salKnocks = t.sound.filter(s => s.id === "table.knock" && s.action === "play" && s.source === "seat:Sal");
+      for (const start of antes) {
+        expect(salKnocks.filter(s => s.tick >= start && s.tick <= start + 88).map(s => s.tick - start),
+          `ante at ${start}`).toEqual([7 * STEP_TICKS]);
+      }
     }
-    const extraDraw = 1, lostTurn = 1, extraWholeSip = 1;
-    expect([3038 - goneList.length + cutList.length - anteList.length + extraDraw - lostTurn + extraWholeSip,
-      2916 - goneSilent.length + cutSilent.length - anteSilent.length + extraDraw - lostTurn]).toEqual([a.sound.length, b.sound.length]);
-    expect([a.sound.filter(s => s.id === "cigar.draw").length, b.sound.filter(s => s.id === "cigar.draw").length]).toEqual([78 - goneList.length + extraDraw, 72 - goneSilent.length + extraDraw]);
   }, 240_000);
 });
