@@ -983,3 +983,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: FXA 9e2d434fcf58 seed 1987 whole night exit 0. Landing witnesses asked of each payment's own event (tests only, LW 8683fefa8f75): 6cd0f3566 8 passed, 39021f5312 8 passed, CG 7 passed 1 failed (keys' row 253, got 250).
 - MEASURED: the 3 ticks = Sal's "turn to the player" before "break a roll" on 39021f5312 (+4), absent on CG (+1); stack travel the same. Whether it belongs UNKNOWN.
 - Lead's bundle B11088 not imported: prerequisite 46e350c47c missing here. Browser visitor not run: under the 5,120 MiB floor. A real headset is UNKNOWN.
+
+### 5:42 PM MT Dec 17 — B11091 (private, nothing pushed but this note)
+- Lead's pin 1e9e6f0057 imported. MEASURED: the three landing tests unchanged 3 failed 5 passed, off rows byte-same as aa251b7065.
+- Per-id landing witness + strict 253 control apart (tests only, LW4L d8814f12a8e7): 6cd0f3566 10 passed, 39021f5312 10 passed, lead's pin 9 passed 1 failed (strict control, 250).
+- MEASURED: 253 = 4 + 249, 250 = 1 + 249: the wait for Sal's body step (60 / 15), not travel. The +1 call = the night's last move inside the 30,000 ticks.
+- No browser (under floor). A real headset is UNKNOWN.
