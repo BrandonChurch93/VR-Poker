@@ -1058,3 +1058,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 12:03 AM Dec 18: mail 2340 sent, B11290 return with the package (patches forward/reverse, blob ids, commands, logs). MEASURED on Q: scripted v2 alone letgo-named 1 passed 1 failed; audit copy under award-early-pickup 43 passed, 27 asks, v7 bare 2, bare and answer differed 0.
 - Lane idle, RAM worktree back on Q's blobs, nothing pushed but notes. The 6 of 13, the tilted bottle and skipped predictions stay not green; a real headset is UNKNOWN.
+
+- 12:15 AM Dec 18, B11313 (private scratch, nothing joined or pushed but this note). MEASURED: held-out live-mouse test (two hands, three cases DRY / UNDER / BESIDE, no table writes) run on stock mouse.ts a96c55d5f0 and on v7 d71b786780 from Q 96755be839e9: 1 passed each, 23 s each; per-tick rows equal on both but for the line of what the hand asked (stock 1 to 2 asks, v7 none).
+- MEASURED: on B's up inItsLayer [] and pileAt 0.0 in all 3; UNDER rest (200.0, 749.0, 200.0) on A; BESIDE rest (217.2, 743.0, 160.3), 43.3 mm from its landing, equal to restOfLetGo on the last held tick; settled things awake or moved: none. Tilted obstacle by live mouse: UNKNOWN (not reached).
