@@ -995,3 +995,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 6:08 PM B11123 on 1e9e6f0057, text only: MEASURED awardride whole night seed 1987 exit 0; capture gate + recovery-close + nightover-press 52 passed; night tests 74 passed, 1 failed (out/night absent from my sparse tree). Probe, nights by desktop keys to the end: seed 96 bet/fold/leave and 1987 bet end, 52 cards every tick, referee 0; seed 96 bet t25634 table pot 19 vs game 18 on 1 tick (cause UNKNOWN yet). Men's bundle 427e2ccc53 received, not joined (3 carried rows red).
 
 - 6:20 PM B11132: seed 96 keyed night t25634 traced (move You call all in, player_all_in, stacks_returned Donnie 1 on one tick; table pot 19, game 18; stack.Donnie.4 moved a tick late). tests/table.allin-keyed-night.test.ts sent: MEASURED 1 failed on 1e9e6f0057, 1 passed on pin + the lead's call.patch (private CP2); night pin vs patch differs on 1 tick of 30,688. Two more on the pin (seed 96 and 1987 "call"): off 0 on CP2. New pin 5550eed4ac imported privately; nights and six gate-night records queued. A real headset is UNKNOWN.
+
+### 6:38 PM MT, Dec 17: B11144/B11146 on 5550eed4ac (private, text only)
+- MEASURED: keyed night seed 4 "call" stands at You:turn (hand 5, step 148): A pressed t22236 while his 4 change stacks were on the table's path (to t22297) is read as no move (moves.ts line 242); pressed again t22356 it is a push of 2.
+- MEASURED: call 2,3,5,6,7,8,11, bet 4-8, swap 96/1987/2/3 end lost_keys_hand, counts off 0, cards 52.
+- Next: private red test and a reader-only patch for the lead; then gate-hands. A real headset is UNKNOWN.
