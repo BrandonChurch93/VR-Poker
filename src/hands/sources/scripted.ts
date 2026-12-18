@@ -7,7 +7,7 @@ import type { ShowcaseConfig } from "../../core/config";
 import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { carriedAt, gripFor } from "../grips";
+import { carriedAt, gripFor, heldAs } from "../grips";
 import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
@@ -173,6 +173,35 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const sag: Phase = { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...out, p: add(out.p, [0, -give, 0]) }, ease: "both", bow: [stream.range(-0.002, 0.002), 0, stream.range(-0.002, 0.002)] };
         const back: Phase = { hand, ticks: ticks(stream.range(0.1, 0.14)), to: out, ease: "both" };
         const draw = reach(hand, pull.pose.p, out, { lift: 0.002, bow: [0, 0, 0] });
+        // Keep the times, random draws and both ends of the reach. The raised
+        // fan's grip extends fingers that the source's pinch curls away.
+        if (near && fan) {
+          const grip = gripFor(other, fan);
+          const tips = handPoints(other, near, grip.pinch, heldAs(grip, near.q).curl).tips;
+          const clear = (p: Vec3) => tips.every((tip) => dist(tip, p) >= HAND.wristRadius + HAND.tipRadius);
+          const face = rot(there.q, [0, 1, 0]);
+          if (hand === "left" && !clear(pull.pose.p)) {
+            // Pivot about the card normal; 5 mm up its centre line keeps the
+            // two thumbs apart as the three-card fan closes to two.
+            const turn = qAxis(face, (-12 * Math.PI) / 180);
+            const at = add(pull.at, rot(there.q, [0, 0, -0.005]));
+            const p = add(at, rot(turn, sub(pull.pose.p, pull.at)));
+            if (clear(p)) toCard.to = pull.pose = { ...pull.pose, p, q: qMul(turn, pull.pose.q) };
+          } else if (hand === "right") {
+            // At the opposite edge the wrist clears at the pinch but can
+            // clip the holder's thumb on the way in and out. Test the actual arc.
+            const clearsArc = (bow: Vec3) => {
+              for (let i = 1; i < toCard.ticks; i++) {
+                const u = easeBoth(i / toCard.ticks);
+                const offset = scale(add(bow, [0, toCard.lift ?? 0, 0]), Math.sin(Math.PI * u));
+                if (!clear(add(lerp3(over.p, pull.pose.p, u), offset))) return false;
+              }
+              return true;
+            };
+            const around = scale(face, 0.005);
+            if (!clearsArc([0, 0, 0]) && clearsArc(around)) toCard.bow = draw.bow = around;
+          }
+        }
         return [
           look,
           toOver,
