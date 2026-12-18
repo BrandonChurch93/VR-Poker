@@ -1177,3 +1177,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 ### 9:21 AM heartbeat (B11674, private, nothing pushed but notes)
 - MEASURED on exact T1 scratch, frozen 633, flag off: shop_builder's C4 and C2c+C3r4+C4 leave every tick row of both hands byte-equal to T1+C2c; mouse-table 6 and wager pass; right cloth still under 0 of glass.You on 43 ticks (least -38.5 mm).
 - MEASURED: the grasp of stack.You.8 turned about the stack: cloth clear only from 30 deg (drawn sideways 40.7); at the 25 bar cloth -23.3 mm. The left arm at the same stack is 73.2 mm clear. Mail 2390 sent. A real headset is UNKNOWN.
+
+### 9:35 AM heartbeat (B11679/B11682, private, nothing pushed but notes)
+- MEASURED on exact T1 scratch, frozen 633: at the press t11513 the mouse is on the left hand and the left hand is at ease (holds null, mode free, line 0); the nearer-grasp rule sends the right hand.
+- MEASURED with shop_builder's C5 (c2e029f601cb): the left hand holds stack.You.8 at t11545 (deadline 11550); right sleeve cloth 0 ticks under 0 of glass.You (least 156.8 mm in the reach), left least 73.2 mm; game events line equal to the base; mouse-table 6 pass; the original gathered-wager test fails on its right-hand reads. A real headset is UNKNOWN.
