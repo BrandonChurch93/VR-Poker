@@ -538,6 +538,39 @@ const noticedPush = (list: readonly GameEvent[]): number => {
   return i + 1;
 };
 
+// A MAN'S TOP-UP, A NOTICE, HIS OWN PAYMENT (the lead's B10970 and B10991, Dec 17, 2026: "confirm where the extra 6
+// and 4 come from and send the minimal class-wide product fix"; "Proceed on that narrow basis, including rejecting a
+// second transfer elsewhere, wrong person, player money, intervening state events, and a second man_tops_up").
+// MEASURED before, 39021f5312 with the lead's patch f20c806a57ee, the engine's night of seed 22 (tests/
+// table.awardride): on tick 34074 the game said man_tops_up (Sal, 20 stacks), line_said, move (his raise of 6),
+// turn_started; the head above took the top-up and stopped at the line, so for that one tick the table had Sal 21
+// and the pot 6 short, the game 15; on 34647 the same with Donnie's call of 4 (21, the game 17). With no line
+// between (tick 79877, and both top-ups of seed 3) the table had the game's counts on the tick. A notice moves
+// nothing on the table (`show` has no case for one). Kept narrow, all of this at once:
+//   - the head is ONE thing, a man's top-up;
+//   - after it only notices (NOTICES above), at least one: a turn, a deal, cards, a roll broken stop it;
+//   - then THAT man's own ante or move with stacks: not another man's, not the player's;
+//   - no other thing of that tick that moves money (MOVES_MONEY above: a second top-up, a second push, a payment
+//     of the player's, a pot pushed, keys, stacks returned, a roll broken, money spent, a refusal), anywhere;
+//   - nothing after his payment is shown early with it, and the roads below are not asked on such a tick.
+// With one of these not so the head goes its old road: the top-up alone, his payment a tick later, as it was.
+// Shown as of the tick after, like the head's: every stamp, way and landing is the one it was.
+const topUpThenPaid = (list: readonly GameEvent[], head: number): number => {
+  if (head !== 1) return 0;
+  const up = list[0]!;
+  if (up.kind !== "man_tops_up") return 0;
+  let i = 1;
+  while (i < list.length && NOTICES.has(list[i]!.kind)) i++;
+  if (i === 1 || i >= list.length) return 0;
+  const e = list[i]!;
+  if (!((e.kind === "ante_paid" || e.kind === "move") && e.seat === up.man && manPush(e))) return 0;
+  for (let j = 1; j < list.length; j++) {
+    const o = list[j]!;
+    if (j !== i && MOVES_MONEY.has(o.kind) && !(o.kind === "move" && o.stacks <= 0)) return 0;
+  }
+  return i + 1;
+};
+
 export const showsSystem: System = {
   name: "things.shows",
   slot: "game",
@@ -546,8 +579,10 @@ export const showsSystem: System = {
     const list = world.game.happenings;
     let k = 0;
     while (k < list.length && manPush(list[k]!)) k++;
+    const topped = topUpThenPaid(list, k);
     const noticed = k === 0 ? noticedPush(list) : 0;
-    if (noticed > 0) k = noticed;
+    if (topped > 0) k = topped;
+    else if (noticed > 0) k = noticed;
     else {
       if (k < list.length) k = paidThrough(world, k, inputs.presses);
       if (k < list.length) k = paidOutThrough(list, k);

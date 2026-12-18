@@ -78,8 +78,8 @@ export const salOwnRaiseTakes = (shape: Readonly<OwnBreakShape>): boolean =>
  * a change up by its change mates only), and stack.Sal.18/stack.Sal.19 drawn through one another; both change let
  * go one step after the four, stack.Sal.19 (the higher, the short way to his second pile) landed on +55 at 743 mm
  * while stack.Sal.18 (the lower, to his first pile) still went over that place at 751.6 mm, 57.7 mm apart in the
- * flat. So the lower goes first and is off before the higher comes down. A SHAPE WITH MORE THAN TWO OF CHANGE HAS
- * NO WAY HERE (`salOwnRaiseLyingTakes`); with one of change: NOT MEASURED.
+ * flat. So the lower goes first and is off before the higher comes down. A SHAPE WITH THREE OF CHANGE HAS NO WAY
+ * HERE (`salOwnRaiseLyingTakes`); with four (his raise of two): `twoAheadTicks` below; with one: NOT MEASURED.
  * Nothing is carried on a step his performance turns his hand on (`still`), and all is let go by `letGoBy`
  * (SAL_OWN_RAISE: the same performance, the same steps). The roll is a step earlier than in SAL_OWN_RAISE: the
  * steps before the turn are three, and the carry to his stack that lies takes them.
@@ -125,6 +125,18 @@ export const SAL_OWN_RAISE_LYING = {
    */
   farLowerAfterTicks: 1,
   /**
+   * HIS RAISE OF TWO (one of his roll's and his one that lies; four of change; the lead's B10937, Dec 17, 2026): the
+   * ticks the two of the raise are let go ahead of the lowest of his change, and the second of his change after it.
+   * MEASURED before (private trials on 515ea8524c06, tests/table.awardride SEED=22, the break on 25401): all let go
+   * on one tick: his stack that lay and stack.Sal.16 drawn 5.0 mm in one another on the next tick, stack.Sal.17 1.0
+   * and 5.0 mm in the two of the raise, stack.Sal.16 and stack.Sal.17 through one another two ticks on; the lowest
+   * of his change a tick after the raise's and the one over it (which goes with the raise's in every shape here):
+   * none in another, and the two of his first pile turned over (stack.Sal.18 landed under stack.Sal.16).
+   */
+  twoAheadTicks: 1,
+  /** What his roll is worth in that shape, in stacks: his raise of two is taken with a roll of five and no other. */
+  twoWorth: 5,
+  /**
    * The performances this way is measured on: the steps his hand is turned on, the last step the four of the raise
    * may be let go on, and how many steps after that the highest of his change is let go (it stands in his fingers
    * that long, carried no further).
@@ -143,10 +155,18 @@ const lyingReachM = (): number => nearReachM(Math.max(1, Math.round(config.clock
 
 /**
  * The shape of his raise with one lying this file has a way for: his one stack that lies, within his carry of the
- * roll, and all but one or two of his roll's stacks; no other of his on a way.
+ * roll, and all but one or two of his roll's stacks, or one of them alone (his raise of two); no other of his on a way.
  */
 export const salOwnRaiseLyingTakes = (shape: Readonly<OwnBreakShape>): boolean => {
-  if (!(shape.stacks >= shape.worth - 1 && shape.stacks <= shape.worth && shape.lying === 1 && shape.loose === 1 && shape.lyingAt.length === 1)) return false;
+  // HIS RAISE OF TWO (the lead's B10937, Dec 17, 2026: "own Sal's raise of 2 with 1 lying in sal/built/ownroll.ts
+  // ONLY"): his one stack that lies and ONE of his roll's, four of change. MEASURED before (tests/table.awardride
+  // SEED=22 on 515ea8524c06, night.first): the table's shape stacks 2, worth 5, lying 1, loose 1, the roll at
+  // (-155, 767, -340) mm, his stack that lies at (-259.5, 743, -281.9) mm; refused here, so roll.Sal.0 went alone.
+  // TIGHT (the lead's B11007): that one shape and no other: a roll worth five, two stacks. Every other count is
+  // asked as it was (all but one or two of his roll's stacks), so a four and a five are what they were.
+  const two = shape.worth === SAL_OWN_RAISE_LYING.twoWorth && shape.stacks === 2;
+  const counts = two || (shape.stacks >= shape.worth - 1 && shape.stacks <= shape.worth);
+  if (!(counts && shape.lying === 1 && shape.loose === 1 && shape.lyingAt.length === 1)) return false;
   const roll = shape.rollAt, lies = shape.lyingAt[0];
   if (!finite(roll) || !finite(lies)) return false;
   return far([roll[0], roll[1] - ROLL_HALF_HIGH + STACK_HIGH / 2, roll[2]], lies) <= lyingReachM() + 1e-9;
@@ -410,6 +430,11 @@ const raiseLyingPlanOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | 
   return { rollTouch, five, liesTouch, last, overRoll, lowest, changeGo, farWay };
 };
 
+/** His raise of two with one lying (B10937, B11007): two of the raise, a roll worth five. No other count or worth. */
+const isRaiseOfTwo = (of: number): boolean => of === 2 && rollWorth() === SAL_OWN_RAISE_LYING.twoWorth;
+/** The second of his change from below in that shape: the roll's nth 2 of five, two of his change over it. */
+const isTwosSecondChange = (nth: number, of: number): boolean => nth === 2 && of === SAL_OWN_RAISE_LYING.twoWorth && rollWorth() === SAL_OWN_RAISE_LYING.twoWorth;
+
 const raiseLyingStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> | null, k: number, clip: string): HandSteps | null => {
   const plan = raiseLyingPlanOf(move, base, k, clip);
   if (!plan) return null;
@@ -421,7 +446,7 @@ const raiseLyingStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> |
   if (move.fromHand !== true) {
     // His stack that lies: where the table's mark says it lay, and the lowest of the six.
     if (move.kind !== "raise" || move.nth !== 0 || far(move.from, move.ownLieAt as Vec3) > 1e-6) return null;
-    return { touch: plan.liesTouch, letGo: plan.last, holdAt: plan.lowest };
+    return { touch: plan.liesTouch, letGo: plan.last - (isRaiseOfTwo(move.of) ? SAL_OWN_RAISE_LYING.twoAheadTicks : 0), holdAt: plan.lowest };
   }
   if (far(move.from, move.ownRoll as Vec3) > 1e-6) return null;
   // Its place over the lowest, in stacks: the raise's out of the roll by their nth (the table has his stack that
@@ -434,10 +459,15 @@ const raiseLyingStepsOf = (move: Readonly<HandMove>, base: Readonly<HandSteps> |
     // The highest of his change stands in his fingers one step longer (`changeAfter`); one under it goes with the four.
     if (move.nth === move.of - 1) letGo = plan.changeGo;
     // THE FAR WAY: the lower of his change a tick after the four (`farLowerAfterTicks`), his hand still at the place.
+    // FOUR OF CHANGE (his raise of two): the second of his change from below (the roll's nth 2 with two over it: of
+    // no other shape taken here) a tick after the lowest, which goes with the one under the highest as ever.
+    else if (isTwosSecondChange(move.nth, move.of)) letGo = Math.min(plan.changeGo, plan.last + SAL_OWN_RAISE_LYING.twoAheadTicks);
     else if (plan.farWay) letGo = Math.min(plan.changeGo, plan.last + SAL_OWN_RAISE_LYING.farLowerAfterTicks);
   } else if (move.kind === "raise") {
     if (move.nth < 1 || move.nth >= move.of || move.of - 1 >= rollWorth()) return null;
     over = move.nth;
+    // HIS RAISE OF TWO: the two of the raise a tick ahead of his change (`twoAheadTicks`).
+    if (isRaiseOfTwo(move.of)) letGo = plan.last - SAL_OWN_RAISE_LYING.twoAheadTicks;
   } else return null;
   const up = STACK_HIGH * over;
   return {

@@ -1353,7 +1353,11 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           const payment = ownPayments.get(own);
           const shape = roll.act === "call" ? loose.length === 1 && paid.length === worth + 1 && !kept.length :
             roll.act === "ante" ? !loose.length && paid.length === 1 && kept.length === worth - 1 :
-            roll.act === "raise" && loose.length <= 1 && (paid.length === worth - 1 || (loose.length === 1 && paid.length === worth));
+            roll.act === "raise" && loose.length <= 1 && (paid.length === worth - 1 || (loose.length === 1 && paid.length === worth) ||
+              // HIS RAISE OF TWO WITH ONE LYING (the lead's B10937, Dec 17, 2026: "the genuine 2 stack payment with one
+              // lying, worth 5, one roll plus 1 loose debited and 4 distinct matching returns"): this one shape and no
+              // other. Paid 1 or 3, none loose, or 3 of change is a fault as before (distinct and matching: below).
+              (worth === 5 && loose.length === 1 && paid.length === 2 && kept.length === 4));
           const traces = all.filter((r) => r.own?.tick === own && r.man === man);
           const tracked = (id: string, kind: string) => traces.filter((r) => r.id === id && r.kind === kind && r.ownAct === roll.act).length === 1;
           if (!shape || !payment || mine.length !== worth + loose.length + 1 || traces.length !== mine.length ||
