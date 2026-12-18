@@ -1109,3 +1109,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 3:55 AM B11399 (d v3), private scratch (v2 superseded: it read a roll's disc as money under a stack on the felt). MEASURED with 63f + (a) + (d v3): tight file 8 passed (63f alone 3 failed | 5 passed); all 31 rows 31 passed; V, V6, V8, J 4 passed; tsc exit 0.
 - MEASURED wrist from the up on, 35 set-downs: 3.584 to 36.633 deg, bar 75. Lead's 3:51 mail: right-hand rows 32/33 and what the hand holds at the largest bend added to the tight file, not yet run. Mail 2363 sent 3:52.
+
+- 4:17 AM B11399 sweep of 63f + (a) + (d v3), private scratch, one worker. MEASURED: award-early-pickup whole 43 passed; arm + sleeve-end + forearm 18 passed; mouse-freeplace 4; stroke-calls 1; bet and line group 75 passed; reach-two 16 passed.
+- Still to run: letgo-named, mouse-cash, drop, fanrow, cardtoss, both oracles; then right-hand rows 32/33 on 63f alone and patched. Lead's 4:09 mail asks about ee4adebd4: I do not hold that object (UNKNOWN). Mail 2364 sent 4:08.
