@@ -780,7 +780,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       if (world.shop.peanutReplies) delete world.shop.peanutReplies;
       if (world.shop.peanutHit) delete world.shop.peanutHit;
       let returnId: string | null = null;
-      let flameOwner = world.shop.lighterThing;
+      const wasLit = world.shop.lighterLit === true;
+      const previous = world.shop.lighterThing;
+      let flameOwner = previous;
 
       // React to poker hand / night lifecycle happenings from this tick.
       let vinceGivesBack = false;
@@ -821,8 +823,17 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const p of [...inputPresses, ...handPresses, ...touchPresses, ...ownPresses]) {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
+            const litBeforePress = engine.recovery.room.lighterLit;
             handlePress(engine, p, refused, world);
-            if (!engine.recovery.room.lighterLit) flameOwner = undefined;
+            // A script can put a hand's flame out and light a new wick in this same frame.
+            // Let the hands and cigar see each change before they act. Neither the old grip
+            // nor its pending shut belongs to a new flame. A miss or a redundant flick is not a change.
+            if (litBeforePress !== engine.recovery.room.lighterLit) {
+              world.shop.lighterLit = engine.recovery.room.lighterLit;
+              delete world.shop.lighterThing;
+              flameOwner = undefined;
+              workMemory.litHeld = null;
+            }
           }
         }
       }
@@ -1041,15 +1052,13 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       }
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
-      const wasLit = world.shop.lighterLit === true;
       soundCursor = engine.syncWorld(world, soundCursor);
       // Snapshot only when the table needs to recount. Never expose the shop's mutable map to the world.
       if (world.shop.retireQuarters?.length && pendingPickups) world.shop.reservedQuarters = [...pendingPickups.keys()];
       else if (world.shop.reservedQuarters) delete world.shop.reservedQuarters;
       // The table already stepped. Mirror the hand's id only for a confirmed flame, including its first tick.
-      const previous = world.shop.lighterThing;
       if (world.shop.lighterLit && flameOwner !== undefined) world.shop.lighterThing = flameOwner;
-      else if (previous !== undefined) delete world.shop.lighterThing;
+      else if (world.shop.lighterThing !== undefined) delete world.shop.lighterThing;
       // A scripted flame has no hand id. Its first and last ticks must still move the lid.
       if (previous !== world.shop.lighterThing || wasLit !== (world.shop.lighterLit === true)) syncLighterLids(world);
       writeCoins(world.shop, coinMemory);

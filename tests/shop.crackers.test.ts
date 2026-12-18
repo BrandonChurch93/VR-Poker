@@ -23,6 +23,8 @@ describe("the string in the hand (worksHeard)", () => {
     const mem = newWorkMemory();
     const string = makeThing(world.things, "firecrackers", [0.2, TABLE.feltY + 0.2, 0.3], { id: "bought.1" });
     world.hands.right.holds = string.id;
+    string.heldBy = "right";
+    string.where = "hand";
     world.hands.right.gripBlend = 1;
     const tick = (pinch: number): string[] => worksHeard(world, pinched(pinch), mem).map((u) => `${u.item}.${u.kind}`);
     expect(tick(1)).toEqual([]); // the closing that took it works nothing
@@ -36,9 +38,15 @@ describe("the string in the hand (worksHeard)", () => {
     world.hands.left.holds = lighter.id;
     world.hands.left.gripBlend = 1;
     world.shop.lighterLit = true;
+    // A grip read on one side alone is stale: the lighter still lies on the table.
+    expect(tick(0)).toEqual([]);
+    lighter.heldBy = "left";
+    lighter.where = "hand";
     expect(tick(0)).toEqual(["firecrackers.light_string"]);
     expect(tick(1)).toEqual([]);
     world.hands.left.holds = null;
+    lighter.heldBy = null;
+    lighter.where = "table";
     // The lighter let go of with its flame up: its lid shuts (tests/shop.lightershut.test.ts). No cracker comes off the lit string.
     expect(tick(0)).toEqual(["lighter.shut"]);
     expect(tick(1)).toEqual([]);

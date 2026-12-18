@@ -139,6 +139,13 @@ export const litLighterOf = (world: Readonly<World>): Thing | null => {
   return first;
 };
 
+/** For hands-on uses the visible flame must also be in a confirmed grip. A script can light a wick on the felt. */
+export const heldLitLighterOf = (world: Readonly<World>): Thing | null => {
+  const lighter = litLighterOf(world);
+  const side = lighter?.heldBy;
+  return lighter && (side === "left" || side === "right") && world.hands?.[side]?.holds === lighter.id ? lighter : null;
+};
+
 /** The newest thing in the room that is this thing of the menu: the one a test hook's use is done with. Bought ones before the table's own. */
 export const newestThingOf = (list: readonly Thing[] | null | undefined, item: string): Thing | null => {
   if (!Array.isArray(list) || !own(BOUGHT, item)) return null;

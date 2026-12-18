@@ -23,6 +23,7 @@ import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS } from "../scenes/table/things";
 import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
 import { manInStream } from "./stream";
+import { heldLitLighterOf } from "./things";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -724,11 +725,12 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
   }
   // THE LIGHTER LET GO OF WITH ITS FLAME UP: the lid shuts (put down, dropped, thrown or gone, as the clippers stop).
   // Only a lighter a HAND held lit: a flame a script raised with no hand on a lighter is not shut by this.
+  const flame = heldLitLighterOf(world);
   if (world.shop?.lighterLit !== true) mem.litHeld = null; // missed flick or extinguished
   else if (mem.litHeld === null) {
     // An already-lit lighter (no hand flick observed). Do not let a second hold steal the first one's flame.
-    mem.litHeld = SIDES.map(heldBy).find(t => t?.kind === "lighter")?.id ?? null;
-  } else if (!SIDES.some((side) => world.hands?.[side]?.holds === mem.litHeld)) {
+    mem.litHeld = flame?.id ?? null;
+  } else if (flame?.id !== mem.litHeld) {
     mem.litHeld = null;
     out.push({ item: "lighter", kind: "shut" });
   }
@@ -761,8 +763,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     // The man it came to and has not left (LEAVE_SEAM_M): null once it stood past the seam from him.
     const cameTo = mem.at.get(id) ?? null;
     const came = man !== null && cameTo !== man;
-    const far = heldBy(other(side));
-    const inFlame = far !== null && far.kind === "lighter" && world.shop?.lighterLit === true && dist(here, placeOf(other(side), far)) <= FLAME_REACH_M;
+    // The spare is cold, even during the tick between a release and the shop confirming the shut lid.
+    const inFlame = flame !== null && flame.id === mem.litHeld && flame.heldBy === other(side) && dist(here, placeOf(other(side), flame)) <= FLAME_REACH_M;
     const before = out.length;
     // THE HAIRSPRAY AND THE EXTINGUISHER ARE AIMED (the lead's B8380; src/shop/stream.ts): the man is the one the
     // stream from the nozzle is on, as the hand holds the thing on this tick, and not the one the thing is near.
@@ -777,7 +779,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           // It can leave the hand before the first tick on which the flame is reported.
           mem.litHeld ??= id;
           out.push({ item: "lighter", kind: "flick" });
-        } else if (man !== null && world.shop?.lighterLit === true && mem.litHeld === id && (worked || came)) out.push({ item: "lighter", kind: "flame_at_man", man });
+        } else if (man !== null && flame === thing && mem.litHeld === id && (worked || came)) out.push({ item: "lighter", kind: "flame_at_man", man });
         // NOT a second closing of the index finger: the hands close it twice to flick (tests/shop.by-hands.test.ts),
         // so a closing on the lit lighter shuts nothing. The lid shuts when the hand lets go (above).
         break;

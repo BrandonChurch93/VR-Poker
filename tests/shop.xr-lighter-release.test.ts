@@ -287,7 +287,7 @@ it("mixed script: a miss then successful controller flick in one tick, then an u
 }, 30000);
 
 it("a script replaces a hand flame between two held lighters without inheriting its id", () => {
-  const { engine, w, id, trigger, take, park, scriptedFrame } = play("left", true);
+  const { engine, w, id, trigger, squeeze, take, park, scriptedFrame } = play("left", true);
   scriptedFrame("shop.buy:extinguisher");
   engine.step(1600);
   park();
@@ -296,12 +296,23 @@ it("a script replaces a hand flame between two held lighters without inheriting 
   engine.step(1);
   expect(w.shop.lighterThing).toBe(id);
   trigger.left = 0;
+  scriptedFrame(usePress({ item: "lighter", kind: "flick" }));
+  expect(w.shop.lighterThing, "an already-lit wick was not replaced").toBe(id);
   scriptedFrame(usePress({ item: "extinguisher", kind: "squeeze", men: ["Sal"] }),
     usePress({ item: "extinguisher", kind: "release" }), usePress({ item: "lighter", kind: "flick" }));
+  expect(litLighterOf(w)?.id, "on the replacement tick").toBe("lighter");
+  expect(w.shop).not.toHaveProperty("lighterThing");
   engine.step(5);
   console.log("XR-SCRIPT", JSON.stringify({ tick: w.tick, previous: id, hasOwner: "lighterThing" in w.shop, fallback: litLighterOf(w)?.id }));
   expect(w.shop).not.toHaveProperty("lighterThing");
   expect(litLighterOf(w)?.id).toBe("lighter");
   expect(litLighter(w)?.id).toBe("lighter");
   expect(w.things.list.filter(t => t.kind === "lighter" && isLighterOpen(t)).map(t => t.id)).toEqual(["lighter"]);
+  squeeze.left = 0;
+  engine.step(2);
+  expect(litLighterOf(w)?.id, "letting go of the old lighter").toBe("lighter");
+  squeeze.right = 0;
+  engine.step(1);
+  expect(w.shop.lighterLit, "letting go of the one now lit").toBe(false);
+  expect(w.things.list.filter(t => t.kind === "lighter" && isLighterOpen(t))).toEqual([]);
 }, 30000);

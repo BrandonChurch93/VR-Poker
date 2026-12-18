@@ -26,6 +26,7 @@
 import type { HandSide, Inputs, Quat, Thing, Vec3, World } from "../core/world";
 import { handsTuning } from "../hands/tuning";
 import { mouthOf } from "../scenes/table/peanut";
+import { heldLitLighterOf } from "./things";
 
 export const CIGAR = {
   /** An empty hand's wrist this near the box's middle, closing, takes a cigar out of it, metres. */
@@ -195,18 +196,15 @@ export const cigarStep = (world: Readonly<World>, inputs: Readonly<Inputs> | und
     }
   }
 
-  // LIGHT: the foot in the flame of a lit lighter a hand holds.
-  if (!state.lit && !doused && ends !== null && world.shop?.lighterLit === true) {
-    for (const side of SIDES) {
-      const lighter = heldOfKind(world, side, "lighter");
-      if (world.shop.lighterThing !== undefined && lighter?.id !== world.shop.lighterThing) continue;
-      const at = lighter === null ? null : (poseOf(world, lighter)?.p ?? null);
-      if (at === null || dist(at, ends.foot) > CIGAR.flameReachM) continue;
+  // LIGHT: only the held lighter showing a flame, never the spare in the other hand.
+  if (!state.lit && !doused && ends !== null) {
+    const lighter = heldLitLighterOf(world);
+    const at = lighter && poseOf(world, lighter)?.p;
+    if (at && dist(at, ends.foot) <= CIGAR.flameReachM) {
       state.lit = true;
       state.litTick = tick;
       out.lighted = true;
       out.cues.push({ cue: "cigar.light", id: cigar.id, at: [ends.foot[0], ends.foot[1], ends.foot[2]] });
-      break;
     }
   }
 
