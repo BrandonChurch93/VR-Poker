@@ -32,7 +32,17 @@ const mk = (autoplay: boolean) => {
   const world = night.engine.world;
   const v1 = gameViews["room.v1"];
   const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
-  const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead });
+  // Count the real searches, including retries within one button-up. Keep
+  // this wrapper local so that other nights still use the unmodified port.
+  const searches: { tick: number; id: string; at: number[]; answer: number[] | null }[] = [];
+  const mouse = mouseHands(config, {
+    ...tablePort,
+    freePlace(w, id, target) {
+      const answer = tablePort.freePlace!(w, id, target);
+      searches.push({ tick: w.tick, id, at: target, answer });
+      return answer;
+    },
+  }, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead });
   night.setSource(mouse);
   const code = (what: MouseDo) => mouseKeys.keys.find((k) => k.do === what)!.codes[0]!;
   /** Every row the table said, with its tick. */
@@ -193,7 +203,7 @@ const mk = (autoplay: boolean) => {
     step(30);
     return Math.hypot(e[0], e[1]);
   };
-  return { night, world, mouse, rows, named, moves, haps, step, go, point, key, tap, things, byId, holds, youDollars, cardDollars, take, buy, lose, aimOf, lookShift, lookTook, settledSays };
+  return { night, world, mouse, searches, rows, named, moves, haps, step, go, point, key, tap, things, byId, holds, youDollars, cardDollars, take, buy, lose, aimOf, lookShift, lookTook, settledSays };
 };
 /** What a night's things are, for one night against another: every thing that is not a card, a stack, a roll or a bill. */
 type Side = "left" | "right";
@@ -358,9 +368,15 @@ describe("a served bottle let go past the arm is laid clear of what stands", () 
     const moved = movedSince(was).filter((m) => !/^(card|stack|roll)/.test(m));
     const glass = n.byId("glass.You")!;
     say(`${P.name}: taken ${took}; the bottle ${nb.where} at ${f3(nb.p)}, upright ${rot(nb.q as never, [0, 1, 0])[1].toFixed(3)}, ${(Math.hypot(nb.p[0] - glass.p[0], nb.p[2] - glass.p[2]) * 1000).toFixed(1)} mm from the axis of his glass at ${f3(glass.p)}; moved ${moved.join("; ") || "none"}; card $${n.cardDollars()}`);
+    const asked = n.searches.filter(row => row.id === nb.id);
+    say(`bottle placements: ${JSON.stringify(asked)}`);
     expect(took, "the served bottle is taken").toBe(true);
     expect(moved, "things not money or cards moved over 1 mm").toEqual([]);
     expect([nb.where, nb.data?.broken === true, rot(nb.q as never, [0, 1, 0])[1] > 0.999], "the bottle: on the table, whole, upright").toEqual(["table", false, true]);
     expect(d0 - n.cardDollars(), "charged once, after the carry too").toBe(20);
+    expect(asked.length, "one table search for the whole bottle release").toBe(1);
+    expect(asked[0]!.answer, "a clear landing on the table").not.toBeNull();
+    const [x, z] = asked[0]!.answer!;
+    expect(Math.hypot(nb.p[0] - x!, nb.p[2] - z!), "the served bottle rests at the confirmed centre").toBeLessThan(0.001);
   });
 });

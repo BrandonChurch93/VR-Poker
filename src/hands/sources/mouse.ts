@@ -550,6 +550,17 @@ export const BROUGHT = { skinM: 0.03, middleM: 0.2, stepM: 0.005, strideTicks: 6
  * Things of the table and his own are carried as they were (the bound's flag, ../reach.ts BOUND, is the lead's).
  */
 export const SERVED = { id: "bought", stepM: 0.025 };
+
+// Offsets only, never a world or a previous landing. Visit the closest
+// centimetre first and break ties the same way for both hands.
+const layOffsets = (() => {
+  const grid: [number, number][] = [];
+  for (let i = -20; i <= 20; i++) for (let j = -20; j <= 20; j++) {
+    const r2 = i * i + j * j;
+    if (r2 > 0 && r2 <= 400) grid.push([i, j]);
+  }
+  return grid.sort(([x, z], [a, b]) => x * x + z * z - a * a - b * b || x - a || z - b);
+})();
 /** The mouse's lean (mouseHands, THE LEAN): the farthest the head goes, what it leaves between the shoulder and the place leaned to, its speed, and the head's ball. `mostM` is a stand-in number. */
 export const MOUSE_LEAN = { mostM: 0.45, easyM: 0.5, mPerSecond: 0.7, headM: 0.11 };
 /**
@@ -3436,7 +3447,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * and was answered is kept to the end of the release that asked, and the last stroke takes that answer.
    */
   let askedNow: { id: string; gave: [number, number] | null } | null = null;
-  const laidAtFree = (world: Readonly<World>, side: HandSide, h: Hand): HandPose | null => {
+  const laidAtFree = (world: Readonly<World>, side: HandSide, h: Hand, servedAt: Vec3 | null): HandPose | null => {
     if (!port.freePlace) return null;
     const shape = held(world, h);
     if (!shape || shape.kind === "fan") return null;
@@ -3470,7 +3481,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // or beside a standing prop, raising the ray can move the request by
     // several centimetres and even turn a stroke into a short placement.
     const origin = stationaryCash(h, shape);
-    let ask = origin ?? lets;
+    let ask = servedAt ?? origin ?? lets;
     if (shape.kind === "stack" && shape.owner === "You" && h.stackPress && h.mode === "carry" &&
         h.turn === 0 && h.lift <= 1e-6 && h.sendTo == null && s.moved !== undefined &&
         s.tick - s.moved >= ticks(FOLLOW_S) && Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) > 0.02) {
@@ -4075,6 +4086,47 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const place = port.boughtGlassPlace(world, shape.id, [proposed[0], proposed[2]], reaches);
     return place && { down: { ...laid, p: tidy3(at(place.centre)), q: now.q }, high: place.overY + now.p[1] - shape.p[1] };
   };
+  // B11695. Where the arm first reaches may be inside his glass.
+  // Filter exact places against one set of neighbours before asking the
+  // table for a landing. Searching rings around the unreachable pointer,
+  // then searching again for each fallback, cost seven searches on one up.
+  const besideServed = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape, first: Vec3): Vec3 => {
+    const by = stoodBy(world, shape, feltY);
+    const clear = (x: number, z: number): boolean =>
+      by.every(o => Math.hypot(x - o.p[0], z - o.p[2]) >= o.radius + shape.radius + HELD_CLEAR_M);
+    const fits = port.standingLayTest?.(world, shape.id);
+    const S = shoulderNow(side, c);
+    const layout = port.layout(world);
+    const edge = layout.feltRadius ?? layout.tableRadius;
+    const reachable = (at: Vec3): boolean => {
+      const [x, , z] = at;
+      if (x * x + z * z > edge * edge || !clear(x, z) || (fits && !fits(x, z))) return false;
+      const pose = carry(world, side, h, true, at);
+      return pose !== null && dist(pose.p, S) <= ARM_FULL_M - 0.002;
+    };
+    if (reachable(first)) return first;
+    for (const [i, j] of layOffsets) {
+      const at = tidy3([first[0] + i * 0.01, feltY, first[2] + j * 0.01]);
+      if (reachable(at)) return at;
+    }
+    // A strip between the rim, the wrist's reach and the standing glass
+    // can be narrower than the grid. Walk that arc outwards from the
+    // closest point, still asking only for exact, supported centres.
+    const radius = edge - shape.radius - HELD_CLEAR_M;
+    if (fits && radius > 0) {
+      const start = Math.atan2(first[2], first[0]);
+      const step = 0.001 / radius;
+      for (let i = 0; i <= Math.ceil(Math.PI / step); i++) {
+        for (const direction of [-1, 1]) {
+          const a = start + direction * i * step;
+          const p = tidy3([radius * Math.cos(a), feltY, radius * Math.sin(a)]);
+          if (Math.hypot(p[0] - first[0], p[2] - first[2]) > 0.2) return first;
+          if (reachable(p)) return p;
+        }
+      }
+    }
+    return first;
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
@@ -4117,7 +4169,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
     }
-    const freed = laidAtFree(world, side, h);
+    const served = HOVER.onArm && !BOUND.on ? servedHeld(world, h) : null;
+    const first = served && laidOnArm(world, side, h);
+    let servedPast = served && first ? besideServed(world, side, h, served, first) : null;
+    const freed = laidAtFree(world, side, h, servedPast);
+    // A table with no exact test can suggest a different place. Accept it
+    // only if the hand still reaches and clears what stands beside it.
+    if (served && servedPast && freed && dist(freed.p, shoulderNow(side, c)) <= ARM_FULL_M - 0.002) {
+      const told = askedNow as { id: string; gave: [number, number] | null } | null;
+      if (told?.gave) {
+        const at = tidy3([told.gave[0], feltY, told.gave[1]]);
+        if (clearOfStanding(world, served, at, feltY) === at) servedPast = at;
+      }
+    }
     // a stack, a card or the keys let go over a place past the bound: the hand goes on to its stroke and sends the thing there
     // (the place being the free one where the table gives another: MEASURED with the pointer's own place read here, the
     // table of 5014ca3f, the keys held at (0.3, 0.2), 28 mm from the whiskey bottle's axis: the pose at the pointer's
@@ -4138,62 +4202,6 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     const speed = len(world.hands.more[side].v);
     const open: HandPose = { p: h.p, q: h.q, pinch: 0, curl: CURLS.open };
-    // (a thing Sal served, the pointer past the arm: nothing is thrown, it is laid where the arm reaches: SERVED)
-    let servedPast = HOVER.onArm && !BOUND.on && servedHeld(world, h) !== null ? laidOnArm(world, side, h) : null;
-    // WHERE THE ARM REACHES IS NOT INTO WHAT STANDS THERE (the lead's B11402, Dec 18, 2026). MEASURED before this, the
-    // whole table, seed 1987 (tests/shop.served-laid-clear.test.ts): the whiskey bottle Sal served, held by the right
-    // hand of a man who sits back, the pointer over a clear place of the felt past the arm, (0.15, 0.2) and (0.3, 0.3):
-    // laidOnArm walks from the pointer's place toward the place before his shoulder and takes the first place the arm
-    // reaches, whatever stands there; the bottle was lowered 47 and 37 mm from the axis of his own glass and the
-    // table put the glass 38.0 and 39.7 mm aside. The table's own free place nearest was MEASURED out of the arm's
-    // reach both times (the wrist 0.574 and 0.582 m from the shoulder, the arm 0.558). So where that place is not
-    // clear of what stands (clearOfStanding, the hands' own reading), the thing is laid at the nearest place, 1 cm
-    // apart and no more than 20 cm off, that is clear of what stands, that the arm reaches, and that the table itself
-    // calls free (asked at most LAID_ASKS times, no nearer than LAID_APART_M to a place already asked; its own answer
-    // a little aside is taken if that too is clear and reached); if there is none, it is laid as before.
-    // MEASURED on the tick of the let-go: 1 ask, 1.8 ms at (0.3, 0.3); 6 asks, 12.4 ms at (0.15, 0.2).
-    if (servedPast) {
-      const laidHere = held(world, h);
-      if (laidHere && clearOfStanding(world, laidHere, servedPast, feltY) !== servedPast) {
-        const first = servedPast;
-        const S = shoulderNow(side, c);
-        const LAID_ASKS = 8;
-        const near: [number, Vec3][] = [];
-        for (let i = -20; i <= 20; i++)
-          for (let j = -20; j <= 20; j++) {
-            const far = Math.hypot(i, j) * 0.01;
-            if (far > 0.2 || far === 0) continue;
-            near.push([far, tidy3([first[0] + i * 0.01, feltY, first[2] + j * 0.01])]);
-          }
-        near.sort((p, q) => p[0] - q[0] || p[1][0] - q[1][0] || p[1][2] - q[1][2]);
-        let asked = 0;
-        const LAID_APART_M = 0.05;
-        const askedAt: Vec3[] = [];
-        const reached = (at: Vec3): boolean => {
-          const pose = carry(world, side, h, true, at);
-          return pose !== null && dist(pose.p, S) <= ARM_FULL_M - 0.002;
-        };
-        for (const [, at] of near) {
-          if (clearOfStanding(world, laidHere, at, feltY) !== at || !reached(at)) continue;
-          let to = at;
-          if (port.freePlace) {
-            // (a place the table has answered for is not asked again within LAID_APART_M of it)
-            if (askedAt.some((q) => Math.hypot(q[0] - at[0], q[2] - at[2]) < LAID_APART_M)) continue;
-            if (asked++ >= LAID_ASKS) break;
-            askedAt.push(at);
-            const free = port.freePlace(world, laidHere.id, [at[0], at[2]]);
-            if (!free) continue;
-            // (the table's answer a little aside, at the felt's edge: taken itself, if it too is clear and reached)
-            if (Math.hypot(free[0] - at[0], free[1] - at[2]) > 1e-3) {
-              to = tidy3([free[0], feltY, free[1]]);
-              if (clearOfStanding(world, laidHere, to, feltY) !== to || !reached(to)) continue;
-            }
-          }
-          servedPast = to;
-          break;
-        }
-      }
-    }
     // A PARKED POINTER DOES NOT THROW HIS CASH (PARKED; the lead's B10209: "A parked desktop pointer shouldn't turn travel
     // of the automatic reach into a throw"). MEASURED before this, tests/table.award-early-pickup.test.ts, J, seed 7: a
     // stack of the award taken, the pointer set once on a clear place 2 ticks on and not moved again, the button's up

@@ -207,6 +207,8 @@ export interface TablePort {
    * thing where the pointer stands, as before.
    */
   freePlace?(world: Readonly<World>, id: string, at: [number, number]): [number, number] | null;
+  /** Exact fit only, with the current neighbours. Discard at the end of the release. */
+  standingLayTest?(world: Readonly<World>, id: string): ((x: number, z: number) => boolean) | null;
   /** A stable place and crossing height for a bought glass, in metres, checked against the current grip. */
   boughtGlassPlace?(world: Readonly<World>, id: string, near: [number, number],
     reaches: (centre: Vec3, overY: number) => boolean): { centre: Vec3; overY: number } | null;

@@ -554,6 +554,29 @@ const laidOne = (t: Thing, x: number, z: number, q: Thing["q"], data: Thing["dat
 };
 
 /**
+ * Test exact centres for a carried, upright prop during one release. Prepare
+ * the neighbours and copied prop once. No ring search, home substitution,
+ * or move of a live thing: only the hand knows which centres it can reach.
+ * The chosen centre is still confirmed by the ordinary nearest-place call.
+ */
+export const standingLayTest = (things: ThingsSlice, id: string): ((x: number, z: number) => boolean) | null => {
+  const t = thingById(things, id);
+  if (!t || isFlat(t) || isMoney(t) || id === FAN_ID) return null;
+  const only = new Set([t.id]);
+  const keptFree = [fanRowOutline()];
+  const ready = standingFor(things.list, only, keptFree, 0, true);
+  const laid = laidOne(t, 0, 0, qLying(yawOf(t.q)), { ...t.data, tip: false }, false);
+  const short = isLetGoThing(t) ? letGoShortAt(things.list, t, 0, ready) : undefined;
+  const opts = { keptFree, ready, short, one: true, askedOnly: true };
+  const at: Flat = [0, 0];
+  return (x, z) => {
+    at[0] = x;
+    at[1] = z;
+    return freeBesideStanding(things.list, only, laid, at, opts) !== null;
+  };
+};
+
+/**
  * HIS CARD ASKED PAST THE LINE IS ANSWERED A PLACE PAST THE LINE (Dec 15, 2026; the lead's B1461, 3:
  * "what stands past the line is the game's own count", there of the ranking card: the table's placing must
  * not change it). A card is barred from the pot's money (B1972, 3), and since the pot's pieces lie out of one
