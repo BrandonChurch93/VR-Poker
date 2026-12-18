@@ -1152,3 +1152,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 7:46 AM Dec 18 (B11603/B11610, private scratch, nothing pushed but this note). MEASURED: R1 at 560+80 controls (BOUND.on, 0.56 + 0.08), before and after R1 the same output: seeds 2, 3, 5 reach hand_ended; seeds 4, 8 stop at fan.You not got (its grasp lies 650-664 mm out); seed 7 stops at card.22 under card.40.
 - Third try of the turn written (the place over the grasp takes only the share of the turn the arm takes within its bars); reckoned on shop_builder's rows with LEANED1: high turn 18 of 24 gives cloth least 0.9 mm, solved sideways most 24.8, drawn 24.0. In-engine run queued. A real headset is UNKNOWN.
+
+### 8:00 AM Dec 18 — B11619 C2c checked on the lead's T+A3c (private, nothing pushed but this note)
+- MEASURED: C2c applied = blob 95780e62 (shop's). Gather probe, LEANED1 on, mesh cloth: C2c changes 71 carry ticks (wrist up to 111.5 mm apart, top 869.8 v 799.8 mm); cloth v glass.You least unchanged (-36.6 without TURN1, 4.4 with TURN1); bottle least 80.7 / 132.2.
+- MEASURED: whole-hand driver, bound off, seeds 2,3,4,5,7,8: same events with A3c, C2c, C2c+TURN1 (seed 5 raise red in all three, inherited). 560/640 modes running.
+- UNKNOWN: a real headset. Nothing here is called MET.
