@@ -353,6 +353,42 @@ const beginTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState>, t
   row.usedAct = man.actionSince;
 };
 
+const takeDelay = (nth: number) => nth * 3;
+
+// B11158. A price leaves the pile at the dealer's touch. Its owner field
+// still says "You" while it rides his hand, so a reader cannot decide from
+// the owner or even "gone" alone. Match this take, not a past or diverted way.
+export const isLeavingPrice = (world: Readonly<World>, t: Thing): boolean => {
+  const d = t.data, dealer = d.mvSeat;
+  if (t.kind !== "stack" || t.owner !== "You" || t.heldBy !== null || d.spot !== "gone" ||
+      (t.where !== "air" && t.where !== "table") || d.path !== true || d.pathThen !== "away" ||
+      !isMan(dealer) || dealer !== config.game.dealer || d.mvKind !== "purchase" || d.owedKind !== "purchase" ||
+      d.homeN !== undefined || d.goN !== undefined || d.takeSince !== undefined ||
+      d.handOff !== undefined || d.handOffMissed !== undefined || d.mvHold !== undefined || d.mvAgain === true) return false;
+  const { owedRow: row, owedSpent: spent, owedTick: touch, mvNth: nth, mvOf: count } = d;
+  const man = world.men[dealer], receipts = world.things.owedTakes;
+  if (!man || !TAKE_ACTIONS.includes(man.action) || man.args[0] !== "purchase" ||
+      d.mvAction !== man.action || d.mvSince !== man.actionSince || d.mvUntil !== man.actionUntil ||
+      d.mvKnown !== touch || d.mvCut !== null || d.mvAlone || !Number.isSafeInteger(man.actionSince) ||
+      !Number.isSafeInteger(man.actionUntil) || world.tick >= man.actionUntil) return false;
+  // The action names the first receipt, not necessarily this stack's receipt:
+  // a single column can pay more than one order, starting three ticks apart.
+  if (!receipts || receipts[0]?.n !== man.args[1] || !receipts.some(r =>
+    r.tick === touch && r.n === row && r.spent === spent && r.hand === dealer &&
+    r.kind === "purchase" && r.to === "house" && r.things.includes(t.id))) return false;
+  const to = holdPointOf(dealer);
+  return typeof row === "number" && Number.isSafeInteger(row) && row > 0 && row <= world.things.made.owed &&
+    typeof spent === "number" && Number.isSafeInteger(spent) && spent >= 0 &&
+    typeof touch === "number" && Number.isSafeInteger(touch) && spent <= man.actionSince && man.actionSince < touch && touch <= world.tick &&
+    typeof count === "number" && Number.isSafeInteger(count) && count <= OWED.columnMost &&
+    typeof nth === "number" && Number.isSafeInteger(nth) && nth >= 0 && nth < count &&
+    d.mvFirst === touch && d.pathT0 === touch + takeDelay(nth) &&
+    d.fromX === d.mvFx && d.fromY === d.mvFy && d.fromZ === d.mvFz &&
+    d.toX === to[0] && d.toZ === to[2] &&
+    typeof d.pathFly === "number" && Number.isSafeInteger(d.pathFly) && d.pathFly > 0 &&
+    typeof d.pathSlide === "number" && Number.isSafeInteger(d.pathSlide) && d.pathSlide > 0 && world.tick < pathEnd(t);
+};
+
 /** The tick of his touch: the stacks change seats and begin their ways, or nothing does. */
 const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | undefined, tick: number, clock: ClockNumbers) => {
   const take = row.take!;
@@ -381,7 +417,7 @@ const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | und
     const to = landingOf(things, row, k);
     if (row.to === "house") {
       t.data.spot = "gone";
-      startPath(t, to.at, qLying(0), tick, clock, { delayTicks: k * 3, then: "away", by: { seat: row.hand, kind, nth: k, of: column.length } });
+      startPath(t, to.at, qLying(0), tick, clock, { delayTicks: takeDelay(k), then: "away", by: { seat: row.hand, kind, nth: k, of: column.length } });
       // B10294: draw.ts omits "away" even while the price rides Sal's hand. The verified touch
       // pays now; keep the path alive through the last drawn grip (step letGo publishes letGo + 1).
       // Single lighter: touch 900, away 944 before this, release 1020 (table.price-grip).
@@ -390,7 +426,7 @@ const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | und
     } else {
       t.owner = row.to;
       t.data.pile = to.pile;
-      startPath(t, to.at, qLying(to.yaw), tick, clock, { delayTicks: k * 3, by: { seat: row.hand, kind, nth: k, of: column.length } });
+      startPath(t, to.at, qLying(to.yaw), tick, clock, { delayTicks: takeDelay(k), by: { seat: row.hand, kind, nth: k, of: column.length } });
     }
     // What it paid, kept on the stack: the row, fine or price, the game's tick of the spend, the tick it was taken.
     t.data.owedRow = row.n;

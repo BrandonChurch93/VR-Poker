@@ -1,13 +1,17 @@
 // The real reader consumes a stamped desktop key once, after it has seen this tick's
 // table. No timers, browser events or renderer needed on this bench.
 import { describe, expect, it } from "vitest";
-import { config } from "../src/core/config";
+import { clockNumbers, config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { stillInputs } from "../src/core/world";
 import { gameSystem } from "../src/game/system";
 import { movesSystem } from "../src/hands/moves";
 import { pokerKeys, readShortcut } from "../src/hands/shortcuts";
 import { tablePort } from "../src/hands/table-port";
+import { holdPointOf, pathEnd, stepPaths } from "../src/scenes/table/cards";
+import { stampMen } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { isLeavingPrice, oweOf, stepOwed } from "../src/scenes/table/owed";
 import { makeThing } from "../src/scenes/table/things";
 
 const seat = (ante = config.game.anteStacks) => {
@@ -78,7 +82,134 @@ const duringBreak = () => {
   return { ...s, roll, away };
 };
 
+// Start at the instant of a successful reach. The table, not this fixture,
+// chooses the stacks, issues the receipts and stamps the paths and action.
+const collectPrice = (w: ReturnType<typeof seat>["w"], count = 1) => {
+  const touch = w.tick, since = touch - 120, clock = clockNumbers();
+  const row = oweOf(w.things, { to: "house", what: "lighter", stacks: 1, tick: since - 4 }, since - 3)!;
+  if (count > 1) oweOf(w.things, { to: "house", what: "peanuts", stacks: count - 1, tick: since - 2 }, since - 1);
+  const stacks = Array.from({ length: count }, (_, i) => makeThing(w.things, "stack",
+    [-.33, .77 - i * kindOf("stack").size[1], .31], { owner: "You", data: { spot: "pile" } }));
+  const top = stacks[0], to = holdPointOf(row.hand);
+  const actor = w.men[row.hand];
+  Object.assign(actor, { action: "take the money", actionSince: since, actionUntil: since + 300,
+    args: ["purchase", row.n, ...top.p, ...to] });
+  row.aim = { thing: top.id, at: [...top.p], of: count };
+  row.take = { since, touch, letGo: touch + 120, hold: [...top.p], things: stacks.map(t => t.id) };
+  stepOwed(w, touch, clock);
+  stampMen(stacks, w.men, touch, clock.tickHz, clock.tickHz / clock.puppetStepHz);
+  expect(w.things.owedTakes?.flatMap(r => r.things)).toEqual(stacks.map(t => t.id));
+  return { top, stacks, actor, touch };
+};
+
 describe("desktop poker keys", () => {
+  it("does not charge a stack twice while Sal lifts two prices in one column", () => {
+    const { w, issue, pay, land } = duringChange();
+    land();
+    const { stacks, touch } = collectPrice(w, 5);
+    expect(stacks.map(t => [t.data.owedRow, t.data.pathT0, t.where])).toEqual([
+      [1, touch, "air"], [2, touch + 3, "table"], [2, touch + 6, "table"],
+      [2, touch + 9, "table"], [2, touch + 12, "table"],
+    ]);
+    for (const t of stacks) expect(isLeavingPrice(w, t)).toBe(true);
+    expect(tablePort.playerThingsBusy(w, "money")).toBe(false);
+    expect(tablePort.onlyDealerChangeMoving?.(w)).toBe(false);
+    expect(issue([pay, pay])).toEqual([{ do: "push_stacks", stacks: config.game.anteStacks }]);
+    expect(issue([])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+  });
+
+  it("waits for the change, not the two price stacks already leaving", () => {
+    const { w, issue, pay, land, read, away } = duringBreak();
+    const bet = read("b");
+    const { stacks } = collectPrice(w, 2);
+    expect(issue([pay])).toEqual([]);
+    expect(w.hands.more.reader.afterChange?.press).toBe(pay);
+    away();
+    expect(issue([])).toEqual([]);
+    land();
+    expect(stacks.every(t => isLeavingPrice(w, t))).toBe(true);
+    expect(issue([])).toEqual([bet]);
+    expect(issue([])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+  });
+
+  it("a physical stake still owns the decision while a collected price is leaving", () => {
+    const { w, issue, pay, land, stack, engine } = duringChange();
+    land();
+    const { top } = collectPrice(w);
+    stack();
+    expect(issue([pay])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+    const commit = w.hands.reading[0].commitTick;
+    engine.step(commit - w.tick);
+    expect(isLeavingPrice(w, top)).toBe(true);
+    expect(issue([pay])).toEqual([{ do: "push_stacks", stacks: 1 }]);
+    expect(w.hands.more.reader.toldStacks).toBe(1);
+    expect(w.hands.more.reader.shortcutPaymentTick).toBeUndefined();
+  });
+
+  it("does not store a Call while the player is holding another stack beside a real price", () => {
+    const { w, issue, pay, land, stack } = duringChange();
+    const { top } = collectPrice(w);
+    const stake = stack();
+    stake.heldBy = "left";
+    stake.where = "hand";
+    expect(isLeavingPrice(w, top)).toBe(true);
+    expect(issue([pay])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+    land();
+    stake.heldBy = null;
+    stake.where = "table";
+    stake.p = [.22, .743, .38];
+    stake.asleep = true;
+    expect(issue([])).toEqual([]);
+    expect(w.hands.more.reader.shortcutPaymentTick).toBeUndefined();
+  });
+
+  it.each(["held", "no receipt", "pending handoff", "missed", "diverted", "wrong actor", "wrong action",
+    "different take", "cut", "alone", "late stamp", "restamped", "delayed", "different origin",
+    "inactive", "expired", "refunded", "fine", "stale path", "other stack", "wrong batch", "old receipt"])(
+    "never counts an unverified price as a completed transfer: %s", cause => {
+      const { w, issue, pay, land } = duringChange();
+      const { top, actor, touch } = collectPrice(w);
+      const d = top.data;
+      if (cause === "held") top.heldBy = "left";
+      if (cause === "no receipt") delete d.owedRow;
+      if (cause === "pending handoff") d.handOff = touch;
+      if (cause === "missed") d.handOffMissed = touch;
+      if (cause === "diverted") d.toZ = .31;
+      if (cause === "wrong actor") d.mvSeat = "Vince";
+      if (cause === "wrong action") actor.action = "deal";
+      if (cause === "different take") actor.actionSince++;
+      if (cause === "cut") d.mvCut = touch;
+      if (cause === "alone") d.mvAlone = true;
+      if (cause === "late stamp") d.mvKnown = touch + 1;
+      if (cause === "restamped") d.mvAgain = true;
+      if (cause === "delayed") d.pathT0 = touch + 1;
+      if (cause === "different origin") d.fromX = Number(d.fromX) + .01;
+      if (cause === "inactive") d.mvUntil = actor.actionUntil = touch;
+      if (cause === "expired") d.mvUntil = actor.actionUntil - 1;
+      if (cause === "refunded") d.mvKind = "refund";
+      if (cause === "fine") actor.args[0] = "fine";
+      if (cause === "stale path") d.pathFly = 0;
+      if (cause === "other stack") w.things.owedTakes![0].things = ["stack.You.999"];
+      if (cause === "wrong batch") actor.args[1] = 3;
+      if (cause === "old receipt") w.things.owedTakes![0].tick--;
+      expect(isLeavingPrice(w, top)).toBe(false);
+      expect(tablePort.playerThingsBusy(w, "money")).toBe(true);
+      expect(tablePort.onlyDealerChangeMoving?.(w)).toBe(false);
+      expect(issue([pay])).toEqual([]);
+      expect(w.hands.more.reader.afterChange).toBeUndefined();
+      land();
+      expect(issue([pay])).toEqual([]);
+      top.heldBy = null;
+      stepPaths(w.things, pathEnd(top));
+      expect(issue([])).toEqual([]);
+      expect(w.hands.more.reader.shortcutPaymentTick).toBeUndefined();
+    },
+  );
+
   it("remembers B through this spent roll and its change, not the roll alone", () => {
     const { w, issue, pay, read, roll, away, land } = duringBreak();
     const bet = read("b");

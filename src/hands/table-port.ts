@@ -20,6 +20,7 @@ import * as table from "../scenes/table";
 import { fanAimIn } from "../scenes/table/fanhold";
 import { carriedGlassOf } from "../scenes/table/glasshold";
 import { notYetThere } from "../scenes/table/notyet";
+import { isLeavingPrice } from "../scenes/table/owed";
 import { workingEnd } from "../shop/things";
 import { PRINT_PICTURE } from "../shop/printpicture";
 import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_LEAN, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
@@ -560,7 +561,7 @@ export const realTablePort = (): TablePort => {
       for (let n = 0; n < list.length; n++) {
         const t = list[n];
         const is = what === "money" ? isMoney(t) && t.owner === "You" : what === "cards" ? mine(t) : t.kind === "keys";
-        if (is && busyThing(t)) return true;
+        if (is && busyThing(t) && !(what === "money" && isLeavingPrice(world, t))) return true;
       }
       return false;
     },
@@ -568,7 +569,7 @@ export const realTablePort = (): TablePort => {
       let exchange: number | undefined;
       let returning = false, withdrawing = false;
       for (const t of world.things.list) {
-        if (t.owner !== "You" || !isMoney(t) || !busyThing(t)) continue;
+        if (t.owner !== "You" || !isMoney(t) || !busyThing(t) || isLeavingPrice(world, t)) continue;
         const d = t.data;
         // The spent roll may still be on its way out when the next turn opens.
         // It must belong to this very change, never to another payment or a missed handoff.
