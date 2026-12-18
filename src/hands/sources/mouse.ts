@@ -4023,7 +4023,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // stands low (hoverOver) and a bottle is gone round, not over: so where the step back would push (flatOn, the
     // table's own rule) the hand makes no step back, and is free where it has risen. Where it would not, the step
     // is the one it was.
-    const backM = flatOn(standsOn(world, laidThing ? laidThing.id : null), { p: add(down.p, [0, putUp, 0]), q: down.q }, { p: add(down.p, [0, putUp, 0.03]), q: down.q }, 0.006).hit ? 0 : 0.03;
+    // AND NOT BACK INTO THE THING IT HAS JUST LAID (the lead's B11358 and B11375: "Continue withdrawal independent of
+    // placement"). The held thing is not on the table when this is asked, so the rule above did not read it.
+    // MEASURED before this (tests/hands.mouse-letgo.test.ts, night.later seed 1987): the right hand laid a beer
+    // bottle (radius 30 mm, 0.740 to 0.970) from its side, the grip point 57 to 60 mm from the bottle's axis and the
+    // bottle on the seat's side of it; risen 53 mm the flat (0.838 to 0.888) was still in the bottle's height, and
+    // the step back took the bottle with it on 5 ticks, into his glass (the table's row "hit glass.You"). So the
+    // thing is read where the hand lays it: as it lies in the hand now, carried to the laid wrist (as his cash is
+    // read above). The rule, the step's ticks and its "free" are the same: a hand that makes no step back waits
+    // the step's ticks where it rose and is free on the tick it was free before.
+    const wristNow = world.hands[side].wrist;
+    const laidAt: ThingShape[] = laidThing && !laidThing.flat ? [{ ...laidThing, p: add(down.p, rot(down.q, rot(qConj(wristNow.q), sub(laidThing.p, wristNow.p)))) }] : [];
+    const backM = flatOn([...standsOn(world, laidThing ? laidThing.id : null), ...laidAt], { p: add(down.p, [0, putUp, 0]), q: down.q }, { p: add(down.p, [0, putUp, 0.03]), q: down.q }, 0.006).hit ? 0 : 0.03;
     // TO A FREE PLACE THE HAND GOES ACROSS FIRST, THEN DOWN (the lead's B1603, 3: "on the way no tick puts the thing
     // inside a standing thing"). MEASURED before this, the table of 5014ca3f, the keys held at (0.2, 0.3), 47 mm from
     // his glass's axis, the answer 51.00 mm off: on the straight way down to it the keys were under the glass's top
