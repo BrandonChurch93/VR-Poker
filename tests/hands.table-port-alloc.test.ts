@@ -30,6 +30,7 @@ import type {
 } from "../src/hands/port";
 import { realTablePort } from "../src/hands/table-port";
 import {
+  KNOCK,
   LINE,
   ROOM,
   TABLE,
@@ -83,6 +84,7 @@ const was = {
     lineRadius: LINE.radius,
     feltRadius: TABLE.feltRadius,
     railRise: TABLE.railRise,
+    knock: { nearM: KNOCK.nearM, minSpeed: KNOCK.minSpeed },
     menEyes: {
       Sal: eyesOf("Sal"),
       Vince: eyesOf("Vince"),
