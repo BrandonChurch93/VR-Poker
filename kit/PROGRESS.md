@@ -59,6 +59,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 822, Dec 18, 2026, 4:52 PM MT, stamp 4:52:55.344. Decision needed: None. Attached VR Poker - Working Look 2361 - The two hundred dollar showdown - 1280x720.jpg, 2362 - Your keys or a walk home - 1280x720.jpg, 2363 - Leaving with the keys - 1280x720.jpg, 2364 - A fresh seat for night two - 1280x720.jpg. Signed-out public T7 in a stepped desktop browser. Copies and original trace under grabT/out/work/lead/Status822. Reattached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier preview, not T7).
+
 - Status 821, Dec 18, 2026, 4:41 PM MT, stamp 4:42:00.958. Decision needed: None. Attached VR Poker - Working Look 2357 - Watch over the cards - 1024x576.jpg, 2358 - Seven high in view - 1024x576.jpg and 2359 - Sal calls the check - 1024x576.jpg (T7, local real-time desktop); 2360 - Beer delivered in stereo - 896x504.jpg (T7 tracked-joint emulator). Copies and traces: grabT/out/work/lead/Status821. Reattached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, earlier 167 s preview, not T7.
 
 - Status 820, Dec 18, 2026, 4:31 PM MT, stamp 4:31:00.178. Decision needed: None. Attached VR Poker - Working Look 2355 - Waiting for the fourth ante - 1024x576.jpg (local T7 desktop, real time) and VR Poker - Working Look 2356 - Calling twenty in stereo - 896x504.jpg (T7 controller emulator), copies in grabT/out/work/lead/Status820. Reattached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier 167 s preview, not T7).
@@ -1118,13 +1120,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 4:42 PM MT
+- Tick: Dec 18, 2026, 4:54 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 292 h 13 min (open); phase 4 292 h 13 min (open); phase 5 292 h 13 min (open); phase 6 67 h 28 min (open); phase 7 67 h 28 min (open).
-- Last status: Dec 18, 2026, 4:42 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 292 h 24 min (open); phase 4 292 h 24 min (open); phase 5 292 h 24 min (open); phase 6 67 h 40 min (open); phase 7 67 h 40 min (open).
+- Last status: Dec 18, 2026, 4:52 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4418,6 +4420,19 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B12011. Permanent B720 regression for ZB: cover the payment, the other splits and pure return, cut before touch and during carry, all original deadlines. Do not relax the 60 mm limit.
 - B12012. MEASURED Status821/desktop.json: at 5245 the wrist guide covers the cards; W lowers it at 5357 and Space checks at 5395. beer.log: order at 3994, one purchase at 4488, upright full beer by 4621, $190 with $30 pot and ante still pending. Tracking lost before the ante at 4699. Emulator only. After Status 821, lay30.log passed 30/30 in 130.84 s, strict types no diagnostics. Private c6088dd5b0a8fdddccbcb3317e015090cce340b2, after 00afc8f08b85535fe7467f415e16be008694d20d (Sal's interruption tests, B11985/serve1.log 43/43). Neither is live.
 
+- B12013. Add a B720 regression on the real two-back/three-paid hand, not a made-up payment. Reviewed B12013-B720-test.diff SHA256 f2b9c8d57f40450251755ad463c393709b3aadfb280a648d1e0a1842439bd2fa. X log: stack.You.17 moved 43.640672 mm after release at 64885. ZB remains private for interruption tests.
+- B12014. Measure Sal's showdown grip on the actual stepped wrist and cards in the scene. A smooth curve sampled in isolation is not the pass.
+- B12015. Compare X and the split grip from the same recorded hand with a cut on either side of touch and through the carry. Check stack order between ticks, not just the endpoints. No acceptance on an uncut run alone.
+- B12016. Clippers: verify the blade reaches, distinguish a real clip from desktop misses and check play after it.
+- B12017. Continue tracked input from beer and ante through Leave, the exit, and the same tab's fresh night. Track the hands and the wrist guide, not a keyboard stand-in.
+- B12018. Reserve: a final ten dollars without usable change is not a working purchase. No money moved without a hand; keep the same amounts and offer.
+- B12019. Test the reserve collision again with all three men registered, including Sal. Do not fix a result created by leaving a giver off.
+- B12020. MEASURED receiptT/out/work/lead/B12004/base-X.log: 8/9, mix1.log: 43/44. Both show the same seed 5 roll break, 21448..21500 vs the pin 21480..21532. Old word fallback on scratch only: old-words.log 21456..21508. Trace the other 24 ticks before touching an expectation. Keep the same 52 tick duration and contact checks.
+- B12021. Verify the stepped full night and count money at action boundaries. Follow the same thing through the next use: a new legal bet is not a jump at the end of the earlier transfer.
+- B12022. MEASURED depth1.log: +219, stack.You.17 and .18 intersect by 5.92 mm at 64898.37, on both bases. On ZB +224 has 7 overlapping samples on whole ticks and 12 overlapping intervals; +232 has 4 and 16. Pre-touch ordering with the hand builder; post-touch ordering and original deadlines with the lead. No gameplay on main.
+- B12023. MEASURED Status822/live988.ndjson SHA256 bde6eeeea83098426158b2ab90f6eaa0479daea8126e60a459a9a32eb2d993a6, receipt and identity. Signed-out T7 guest: 274 trusted automated inputs, 20057 stepped ticks, zero skips. Donnie's straight took $200. The player gave the other $140 away during the second ante, let 1200 ticks elapse at the keys offer, kept the keys, returned to the lobby at 20091, then sat down with $200, pot $0, seed 591949467 on the same page. $800 accounted for; neither real-time nor an all-poker night. Flow passed, verifier exited 1: 70 matching responses, 22 of 23 packs, separate post-play GET /packs/audio-0.205a805e.bin HTTP 502. Same file earlier HTTP 200 (Status818/live974-identity.json). Recheck signed out. Outer and frame disallow spatial tracking.
+- B12024. Remeasure the proposed showdown grip in the live draw including wrist and release, not just in the fitting tool. Preserve the game's events and hand times.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4545,6 +4560,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 4:54 PM MT. See B12013 to B12024. Interrupted three/two split and shared early crossing, historical roll timing, last-ten reserve, clippers, sip and showdown, full night capture, watch partly out of the two eye views while looking at the pressing finger, independent fresh audio read. Quest hardware UNKNOWN. Keep earlier open gates and sound shortfall; no paid calls, separate host or return to visual grading.
 
 - Dec 18, 4:44 PM MT. Test the split change against real booking and the three men's payments. Finish the live guest run, reserve refill, transfer after tracking loss, clippers, sip and showdown interruptions, and flare collection. Leave open the wrist guide overlap, night and hand failures, 23 stand-in sound rows and remaining whole-game gates. No separate host approval, no paid sound, no look work. Physical Quest 3 UNKNOWN.
 
@@ -5122,6 +5139,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 4:54 PM MT. B12004 mix1 and base-X complete with matching single timing failure. Scratch fallback 84933 finished, no production change. 87108 B720 on receiptT, expected 180 s, bound 330 s. Next: observed cut clocks and depth probes, 60 s per batch, smaller batches on overrun. Browser jobs on separate machines. Local disk 135 MiB free, no local render.
+
 - Dec 18, 4:44 PM MT. 57462, 70369, 44187 and 68322 finished. Local controller and service tests written to receiptT/out/work/lead/B11980 and B11985. Next B12004 split and refund controls, expected 180 s, hard bound 330 s before smaller runs. Browser and motion checks on other machines. 138 MiB free here, no render.
 
 - Dec 18, 4:32 PM MT. Controller lay-back 85768 done, strict types 64531 no errors reported. receiptT: 57462 five mouse and headset files (400 s bound), 70369 two-arm fines (175 s bound) queued on lead-tests-b11598.lock. Afterward, full Sal service file and strict types; allow 300 s and 210 s respectively. Browser work on other sandboxes. 158 MiB free on root, no local render.
@@ -5651,6 +5670,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 4:54 PM MT. Ten confirmed running, 20 minute reports. Limits PM MT: seat_input_tester 5:52 B12017, hand_preview_operator 5:55 B12013/22, men_builder 5:55 B12021, whole_game_joiner 5:55 B12014/24, table_builder_twenty 5:43 B12016, talk_builder 5:55 B12007/19, table_builder_twentyone 5:56 B12008, shop_wire_builder 5:42 B12009, wager_browser_tester 5:38 B11993/23, shop_builder 5:55 B12005/18. Tripo only, no new audio.
 
 - Dec 18, 4:43 PM MT. Ten confirmed running; reports every 20 minutes. PM MT limits: seat_input_tester 5:30 tracked beer and ante; hand_preview_operator 5:55 B12011; men_builder 5:35 B12010; whole_game_joiner 5:55 B12006; table_builder_twenty 5:43 B12002; talk_builder 5:55 B12007; table_builder_twentyone 5:56 B12008; shop_wire_builder 5:42 B12009; wager_browser_tester 5:38 B11993 signed-out T7; shop_builder 5:55 B12005. Only Brandon's Tripo men. No paid sound.
 
@@ -8036,6 +8057,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 4:54 PM MT. Fetched and checked Status 821 at 40846772fb692a027cd6237c831a53a79407ccf9 on origin/main. Status 822 only clock and journal. Private c6088dd5b plus pending split changes not part of the public player.
+
 - Dec 18, 4:44 PM MT. Status 820 on origin/main fd030fb4feca08ba39f0701f24cc21aec03ebcb2. lead/public-t7-gameplay recovery point 1a8aae2b75a2268536c8254e7ee4ee86e909f66f: first parent live T7 a97f8507ea755a58f7296f7d629c4836c27df8a6, second parent fd030fb4f, only clock and journal differ from T7. Status 821 journal and clock only on main. Trial branch local and separate.
 
 - Dec 18, 4:32 PM MT. Status 819 on origin/main 32465a123086b9a05f2bf25636b63bfa98f4cf6f. Fetch and fast-forward check current. Status 820 journal and clock only. Private lead/b11964-receipt on d36ffe14e32d9628b08d852ac1a2b4a36f8e141b, card change and separate service tests under check. Public app unchanged.
@@ -8559,6 +8582,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026. Status 822 delivered directly at 4:52 PM MT; clock stamp 4:52:55.344 PM MT, gap 10m54.386s. Routine, nothing held. Next window 5:02:55.344 to 5:22:55.344 PM MT. B12013 to B12024. Verified the approved tree again on the out/ copy: 14 keys, 15 checksums, 16 Git objects including the manifest, unchanged 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. No new authority or approval.
 
 - Dec 18, 2026. Status 821 delivered directly at 4:41 PM MT, clock stamp 4:42:00.958 PM MT, gap 11m00.780s. Routine, nothing held. Next window 4:52:00.958 to 5:12:00.958 PM MT. B12004 to B12012. Re-read the kit, clock and ten running assignments; verified verify797.iTh1Jr2F in out/: 14 named keys, 15/15 SHA256, 16/16 Git objects match 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. No new authorization or review answer.
 
