@@ -1123,7 +1123,7 @@ export const readStruck = (things: ThingsSlice, id: string, grip: Pose, tick: nu
 // ---- a push ----
 /**
  * The flat of an empty hand moving low over the table pushes what is in front of it. The pushed thing is
- * given the hand's own speed and is then the solver's: a stack drags over the felt and stops like paper as
+ * given the hand's speed (only the part into the edge of a roll) and is then the solver's: a stack drags over the felt and stops like paper as
  * soon as the hand stops or leaves it. A whole pile goes together when the hand is lower than its top.
  *
  * Two limits, for a hand that jumps (a tracked hand can move any distance in one tick):
@@ -1161,10 +1161,23 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     const wx = t.p[0] - t.v[0] / tickHz - was[0];
     const wz = t.p[2] - t.v[2] / tickHz - was[2];
     const wasAtIt = hyp2(wx, wz) <= reach + 1e-3 && t.p[1] + halfOf(t) >= was[1] - HAND.palmBelowM && t.p[1] - halfOf(t) <= was[1] + HAND.palmBelowM;
-    const speed = wasAtIt ? handSpeed : Math.min(handSpeed, HAND.easeMostSpeed, ((reach - far) * tickHz) / HAND.easeTicks);
-    // Never slower than this along the hand's way: it is pushed, not passed through.
-    const along = t.v[0] * ux + t.v[2] * uz;
-    if (along < speed) { t.v[0] = ux * speed; t.v[2] = uz * speed; }
+    // B11883: a palm brushing past the round edge must not tow a roll
+    // across the betting line. Only give it the speed into that edge.
+    // The forward test above excludes coincident centres.
+    const round = t.kind === "roll";
+    const nx = round ? dx / far : ux;
+    const nz = round ? dz / far : uz;
+    const into = round ? handSpeed * Math.min(1, ux * nx + uz * nz) : handSpeed;
+    const speed = wasAtIt ? into : Math.min(into, HAND.easeMostSpeed, ((reach - far) * tickHz) / HAND.easeTicks);
+    const along = t.v[0] * nx + t.v[2] * nz;
+    if (along < speed) {
+      // Keep the roll's own sideways motion within the same total speed limit.
+      const cap = wasAtIt ? HAND.pushMostSpeed : HAND.easeMostSpeed;
+      const room = round ? Math.sqrt(Math.max(0, cap * cap - speed * speed)) : 0;
+      const side = round ? Math.max(-room, Math.min(room, t.v[2] * nx - t.v[0] * nz)) : 0;
+      t.v[0] = nx * speed - nz * side;
+      t.v[2] = nz * speed + nx * side;
+    }
     wake(t);
     // For slipOffCard (things.ts): a thing a hand pushes on this tick goes as the hand pushes it.
     t.data.pushed = true;
