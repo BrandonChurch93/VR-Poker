@@ -10,7 +10,7 @@ import type { FanAim } from "./fanhold";
 import { carriedGlassOf, type GlassHoldWorld } from "./glasshold";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, insideReach, placeOf, rowPlace, type Flat } from "./layout";
-import { floorBoundsOf, footprintOf, gapBetween, shapeAt } from "./landing";
+import { floorBoundsOf, footprintOf, gapBetween, keptOutlineOf, shapeAt } from "./landing";
 import { forgetFloorPickup, rememberFloorPickup } from "./floor-pickup";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, pileAt, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
@@ -563,9 +563,10 @@ const laidOne = (t: Thing, x: number, z: number, q: Thing["q"], data: Thing["dat
  * read ("was not accepted after 6 tries"). So for a card asked past the line a place short of it is barred,
  * and the bar says how far about it every place is short of the line too. The line as the game counts it
  * (money.ts, isPastLineOf, the player's): inside the ring, or on the far half of the felt.
- * NOT MADE: the other way. A card asked short of the line may still be answered a place past it (MEASURED,
- * tests/table.namedplace: named (0, 0.161), the nearest free place is (0, 0.055), in the ring); barring
- * that sent the card 144 mm off against the file's bar of 10 mm over the nearest, so it is left as it was.
+ * B11380: the reverse matters too. The free place is the nearest one on the requested side. A held
+ * queen left over Vince's roll at (-0.2655, 0.008) previously came to rest at (-0.2834, -0.0741),
+ * exchanging it without a throw. The mouse asks here before opening, even with no named stroke.
+ * Do not change where the game reads a discard or fold, or the motion of a thrown card.
  */
 const keepsPastOf = (at: readonly [number, number]): ((laid: Thing) => number) | undefined => {
   if (!isPastLineOf("You", [at[0], at[1]])) return undefined;
@@ -664,7 +665,10 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
       const atHome = ownHome();
       if (atHome) return atHome;
     }
-    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true, ready, short: t.kind === "card" && own === "You" ? keepsPastOf(at) : !notMoney && own === "You" ? keepsShortOf(at) : undefined });
+    const short = own !== "You" ? undefined
+      : t.kind === "card" ? keepsPastOf(at) ?? shortOfHisLine
+      : !notMoney ? keepsShortOf(at) : undefined;
+    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true, ready, short });
   }
   // One of the five let-go things (B1658, 1): only a place where the let-go leaves it. Asked within 1 mm of
   // its home, its home. Else the asked place where it stays; else the nearer of its home (where a thing let
@@ -686,7 +690,8 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   // before this (the same test, rows 12 and 13): his roll asked (-0.2655, 0.0080) was answered (-0.1959, -0.0059),
   // read push_stacks 5 and the game said his bet; his keys were answered (-0.3205, -0.0555) and read stake_keys.
   const sameSide = (t.kind === "roll" || t.kind === "keys") && own === "You" ? keepsShortOf(at) : undefined;
-  const short = (g: Thing, outline: Flat[]): number => leaves(g, outline) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0) || (sameSide ? sameSide(g) : 0);
+  // Reject a whole arc on the wrong side before walking the nearby objects.
+  const short = (g: Thing, outline: Flat[]): number => (sameSide ? sameSide(g) : 0) || leaves(g, outline) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0);
   // With room asked for no home is read: the asked place and the rings are one reading.
   if (room > 0) return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, roomM: room, tally, one: true, ready });
   const asked = freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, askedOnly: true, short, roomM: room, tally, one: true, ready });
@@ -745,28 +750,42 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
  * NARROWED (the same day): asked of every let-fall, the put-down's rule (5 mm from every standing thing)
  * took seven standing rows' stacks away from where their hands let them go (MEASURED on the pot piles' trial, bec0ad45:
  * tests/table.cards 1, freeplace 2, moneydrop 2, rideover 2). The place is asked only where the stack, as it
- * would lie under where the hand has it, shares outline with a die that lies on the table (`overADie`):
- * the fall the red row names. Over a glass, a bottle or any other standing thing the stack falls as
- * before (tests/table.freeplace's control asks that such a fall move the thing it falls into).
+ * would lie under where the hand has it, shares outline with a die that lies on the table.
+ *
+ * B11379: a second case is a quiet release onto the TOP of a stationary object, on the player's side.
+ * The edge solver adds a sideways slip even at zero speed. In a tracked hand or controller this could
+ * turn setting down ten dollars over Vince's roll, a glass or a beer into a bet. Use the same free
+ * place as the mouse, before that kick. Keep real throws, direct side impacts and pile landings physical.
  */
-const overADie = (things: ThingsSlice, t: Thing): boolean => {
+const overStackObstacle = (things: ThingsSlice, t: Thing, speed: number): boolean => {
+  const quiet = speed < SIM.railSlipSpeed && t.owner === "You" && !isPastLineOf("You", [t.p[0], t.p[2]]);
+  const under = t.p[1] - halfOf(t);
   const own = footprintOf({ ...t, q: qLying(yawOf(t.q), true) });
   const list = things.list;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
-    if (!g || g === t || g.kind !== "die" || g.where !== "table" || g.heldBy !== null) continue;
-    const theirs = footprintOf(g);
+    if (!g || g === t || g.where !== "table" || g.heldBy !== null) continue;
+    if (g.kind !== "die" && (!quiet || !g.asleep || !isFree(g) || isFlat(g) || isBrokenRoll(g) ||
+        g.data.broken === true || under < g.p[1] + halfOf(g) - SIM.eps)) continue;
+    const theirs = keptOutlineOf(g).stand.poly;
     if (theirs.length > 0 && gapBetween(own, theirs) <= 0) return true;
   }
   return false;
 };
 const letFallToFreePlace = (things: ThingsSlice, t: Thing, v: Vec3, heads?: HeadsSaid): boolean => {
-  if (t.kind !== "stack" || !(hyp3(v[0], v[1], v[2]) < LAY_DOWN_SPEED)) return false;
+  if (t.kind !== "stack") return false;
+  const speed = hyp3(v[0], v[1], v[2]);
+  if (!(speed < LAY_DOWN_SPEED)) return false;
   if (groundAt(t.p[0], t.p[2]).name !== "felt") return false;
-  if (!overADie(things, t)) return false;
+  if (!overStackObstacle(things, t, speed)) return false;
   const place = letGoPlace(things, t.id, [t.p[0], t.p[2]]);
   if (!place || hyp2(place[0] - t.p[0], place[1] - t.p[2]) <= OWN_PLACE_M) return false;
-  return sendTo(things, t, place, qLying(yawOf(t.q), true), heads);
+  // The put-down can lie on our money or the pot. A centre on bare felt, though,
+  // does not support a corner in the stack next to it. Check the actual destination
+  // in its own layer, just as for a direct fall (B11379, beer beside the die).
+  const yaw = yawOf(t.q);
+  const free = wholeFreeNear(things.list, t, place[0], place[1], yaw);
+  return sendTo(things, t, free?.at ?? place, qLying(yaw, true), heads);
 };
 
 /**

@@ -15,6 +15,8 @@ import { indexOf } from "../../game/cards";
 import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsBusy, dealerHandsWaitForTest } from "../../game/dealerhands";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, repairTableThings, sanitizeSpin, stepFreeThings } from "./things";
+import { yawOf } from "./kinds";
+import { wholeFreeNear } from "./putplace";
 import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, startHomeWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
@@ -775,8 +777,12 @@ export const system: System = {
             const stake = lost && things.list.find(t => t.id === was.holds && t.heldBy === side && t.owner === "You" &&
               (t.kind === "keys" || (isMoney(t) && moneySpotOf(t) === "pile")));
             const home = stake && homeOf(things, stake);
-            if (stake && home) startHomeWay(things, stake, home.at, home.q);
-            else release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined, returnLook);
+            if (stake && home) {
+              // An empty hand may have nudged the other pile into the lost stack's home.
+              // Check its whole outline at the turn it will have there, not the wrist's.
+              const free = stake.kind === "stack" ? wholeFreeNear(things.list, stake, home.at[0], home.at[1], yawOf(home.q)) : null;
+              startHomeWay(things, stake, free?.at ?? home.at, home.q);
+            } else release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined, returnLook);
           }
           dieLetGo(things, was.holds, mate, went ? sent : null, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, safeTick);
         }
