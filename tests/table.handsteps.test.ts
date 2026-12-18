@@ -411,20 +411,26 @@ describe("a card that goes alone with a way from a man's hand still on it (HandM
     expect(landingTickOf({ ...held, ride: 0.0196 }, steps, clock.tickHz)).toBe(landingTickOf(held, steps, clock.tickHz));
   });
 
-  // SAL'S OWN EXCHANGE (the lead's B8764, Dec 16, 2026). The night of seed 2 has nine cards that leave a man's
-  // hand with no giver's steps before 14,000 ticks: five of Vince's and Donnie's discards, each written late and
-  // gone alone with a way from the hand on it, and the four cards Sal gives up (three at tick 6336 on, one at
-  // 12264). With his exchange as it is now (src/scenes/sal/swap.ts) his four are let go by the hand that has his
-  // fan, on the ticks of his own action: stamped alone from their very first tick, so they are no longer among
-  // the late ones. They are read here by what they DO, not by their stamp alone: each stood in his fan the tick
-  // before, starts from that very place, is in no hand on any tick of its way, goes a real way and lies on the
-  // discards. With the switch off the night is as it was: all nine go late with a way. 60 mm holds for every card.
+  // SAL'S OWN EXCHANGE (B8764, B11165). Keep both draws and the later fold in the 14,000-tick window.
+  // Card 10 changes hands between draws; 37 is discarded, redealt and folded. A count of cards would
+  // miss a swapped owner or a discard accidentally treated as a fold. Identify each move by card and
+  // starting tick and check the owner and action independently of the stamp's lateness.
+  const moves = (seat: ManName, kind: "discard" | "fold", first: number, ...cards: number[]) =>
+    cards.map((id) => [`card.${id}|${first}`, `${seat} ${kind}`] as const);
+  const lateMoves = [
+    ...moves("Donnie", "discard", 5355, 8),
+    ...moves("Vince", "discard", 5913, 35),
+    ...moves("Donnie", "discard", 10895, 11, 15, 16),
+    ...moves("Vince", "discard", 11473, 2, 5, 10),
+    ...moves("Sal", "fold", 13147, 18, 21, 24, 37, 43),
+  ];
+  const oldDiscards = [...moves("Sal", "discard", 6051, 10, 37, 51), ...moves("Sal", "discard", 11617, 4)];
   interface Ways {
     over: number;
     longest: number;
     longestAt: string;
     /** `card|first` of each card that went alone, written late, with a way from a hand on it. */
-    withWay: Set<string>;
+    withWay: Map<string, string>;
     longestWithWay: number;
     /** `card|first` of each card Sal's hand let go from his fan, with what was measured of it. */
     released: Map<string, { card: string; first: number; seenAt: number; stoodInFan: boolean; fromFanM: number; wayOnIt: boolean; heldTicks: number; wentM: number; longestM: number; landed: boolean; asked: boolean }>;
@@ -437,7 +443,7 @@ describe("a card that goes alone with a way from a man's hand still on it (HandM
     /** Per card, at the end of the tick before: whether it stood in Sal's fan in no hand's steps, and where. */
     const stood = new Map<string, { inSalFan: boolean; p: Vec3 }>();
     const going = new Map<string, string>();
-    const r: Ways = { over: 0, longest: 0, longestAt: "", withWay: new Set(), longestWithWay: 0, released: new Map() };
+    const r: Ways = { over: 0, longest: 0, longestAt: "", withWay: new Map(), longestWithWay: 0, released: new Map() };
     for (let n = 0; n < 14000 && !world.game.over; n++) {
       night.engine.step(1);
       for (const t of world.things.list as Thing[]) {
@@ -492,8 +498,13 @@ describe("a card that goes alone with a way from a man's hand still on it (HandM
         const step = b ? far(b, at) : 0;
         const on = drawn ? stepsOnMove(world.things.list, t) : null;
         const rides = !!on?.alone && typeof on.move.ride === "number" && (drawn?.way ?? 0) > 0 && drawn?.part === "goes";
-        if (rides) {
-          r.withWay.add(`${t.id}|${on!.move.first}`);
+        if (rides && on) {
+          const { seat, kind, first } = on.move;
+          const moveKey = `${t.id}|${first}`;
+          if (!r.withWay.has(moveKey)) {
+            expect(Number(t.data.mvKnown), `${moveKey} is written late`).toBeGreaterThan(first);
+            r.withWay.set(moveKey, `${seat} ${kind}`);
+          }
           r.longestWithWay = Math.max(r.longestWithWay, step);
         }
         if (step > STEPS.stepMostM) r.over += 1;
@@ -514,10 +525,10 @@ describe("a card that goes alone with a way from a man's hand still on it (HandM
     const released = [...r.released.values()];
     console.log(`A card alone with a way from the hand, MEASURED (night.first, seed 2, 14,000 ticks, givers with no answer at the three seats, dealt cards left out): steps of a card as drawn over ${STEPS.stepMostM * 1000} mm ${r.over}; the longest ${(r.longest * 1000).toFixed(1)} mm, ${r.longestAt}; ${r.withWay.size} cards went alone with a way from a hand on them, their longest step ${(r.longestWithWay * 1000).toFixed(1)} mm`);
     console.log(`Sal's cards let go from his fan, MEASURED (the same night): ${released.length}: ${released.map((x) => `${x.card} first ${x.first}, stood in his fan the tick before ${x.stoodInFan}, starts ${(x.fromFanM * 1000).toFixed(1)} mm from there, a way from his hand on it ${x.wayOnIt}, in a hand on ${x.heldTicks} ticks, went ${(x.wentM * 1000).toFixed(0)} mm, longest step ${(x.longestM * 1000).toFixed(1)} mm, lies on the discards ${x.landed}`).join("; ")}`);
-    // The five that are written late, as before.
-    expect(r.withWay.size, "cards of Vince's and Donnie's that went alone, written late, with a way from a hand").toBe(5);
+    expect(r.withWay, "both opponents' discards and Sal's later fold").toEqual(new Map(lateMoves));
     // Sal's four, each a card of its own, each told by what it did.
     expect(released.length, "cards Sal's hand let go from his fan").toBe(4);
+    expect([...r.released.keys()]).toEqual(["card.51|6052", "card.10|6053", "card.37|6054", "card.4|11620"]);
     expect(new Set(released.map((x) => x.card)).size, "they are four different cards").toBe(4);
     for (const x of released) {
       expect(x.seenAt, `${x.card}: stamped on its first tick`).toBe(x.first + 1);
@@ -530,23 +541,20 @@ describe("a card that goes alone with a way from a man's hand still on it (HandM
       expect(x.longestM, `${x.card}: no step over 60 mm`).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
       expect(x.landed, `${x.card}: lies on the discards`).toBe(true);
     }
-    // None is counted twice, and the nine are still nine.
+    // None is counted twice; switching the exchange on changes just the four discards.
     for (const key of r.released.keys()) expect(r.withWay.has(key), `${key} is not also among the late ones`).toBe(false);
-    const all = new Set([...r.withWay, ...r.released.keys()]);
-    expect(all.size).toBe(9);
-    expect(all.size, "cards that went alone with a way from a hand").toBeGreaterThan(5);
+    const all = new Set([...r.withWay.keys(), ...r.released.keys()]);
+    expect(all.size).toBe(lateMoves.length + oldDiscards.length);
     expect(noSteps.get("Sal discard") ?? 0, "none of Sal's four is a move with a hand's steps missing").toBe(0);
     expect(r.over, "steps over 60 mm").toBe(0);
   });
 
-  it("the same night with Sal's exchange switched off (as it was): all nine go alone, written late, with a way from the hand on them; none is let go from his fan", () => {
+  it("the same night with Sal's exchange switched off: all moves including his four discards are written late; none is let go from his fan", () => {
     SAL_SWAP.on = false;
     try {
       const r = readWays();
-      console.log(`The switch off, MEASURED (night.first, seed 2, 14,000 ticks): ${r.withWay.size} cards went alone with a way from a hand on them (${[...r.withWay].join(", ")}), their longest step ${(r.longestWithWay * 1000).toFixed(1)} mm; let go from his fan ${r.released.size}; steps over ${STEPS.stepMostM * 1000} mm ${r.over}`);
-      expect(r.withWay.size, "cards that went alone with a way from a hand").toBe(9);
-      expect(r.withWay.size, "cards that went alone with a way from a hand").toBeGreaterThan(5);
-      expect([...r.withWay].filter((k) => ["card.10|6335", "card.37|6335", "card.51|6335", "card.4|12262"].includes(k)).length, "Sal's four among them").toBe(4);
+      console.log(`The switch off, MEASURED (night.first, seed 2, 14,000 ticks): ${r.withWay.size} moves with a way from a hand (${[...r.withWay.keys()].join(", ")}), their longest step ${(r.longestWithWay * 1000).toFixed(1)} mm; let go from his fan ${r.released.size}; steps over ${STEPS.stepMostM * 1000} mm ${r.over}`);
+      expect(r.withWay, "the same moves plus Sal's four discards").toEqual(new Map([...lateMoves, ...oldDiscards]));
       expect(r.released.size, "cards let go from his fan").toBe(0);
       expect(r.over, "steps over 60 mm").toBe(0);
     } finally {
