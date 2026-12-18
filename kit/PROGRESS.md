@@ -57,6 +57,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 789, Dec 18, 2026, 10:48:59.529 AM MT stamp, delivered directly about 10:49. Decision needed: None. Working Looks 2249 Reaching with E, 2250 Both glasses on the felt, 2251 Checking with a knock, 2252 Five more cards. JPEG 1280x720, 120786 / 125946 / 128322 / 128777 bytes in grabT/out/work/lead/Status789. Private desktop trial, not live S. Attached again: VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (195431966 bytes, Status772/latest), not a new render.
+
 - Status 788, Dec 18, 2026, 10:38:45.061 AM MT. Decision needed: None. Attached Working Looks 2245 Glass over the cash, 2246 Opening the right hand, 2247 Before the fix, glass through the cuff, 2248 Picking it up again. Original delivered sequence, 896x504 PNG (879674 / 881434 / 882111 / 903351 bytes) in grabT/out/work/lead/Status788, before B11715. Controller emulator, not a physical Quest. Attached again: Preview 01 One Whole Hand (1280x720, 195431966 bytes, Status772/latest), not a new recording.
 
 - Status 787, Dec 18, 2026, 10:28 AM MT. Decision needed: None. Working Looks 2241 Setting the second glass down, 2242 After the knock to check and 2243 Both glasses after payout (1280x720 JPEG), 2244 Gripping the top edge of the fan (1024x576 PNG), 125946 / 128322 / 123971 / 773839 bytes in grabT/out/work/lead/Status787. Attached again: Preview 01 One Whole Hand (1280x720, 195431966 bytes, Status772/latest). The glass sequence is a desktop test with a lean on a private overlay, not a clean-commit proof or a headset.
@@ -1053,13 +1055,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 10:41 AM MT
+- Tick: Dec 18, 2026, 10:51 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 286 h 12 min (open); phase 4 286 h 12 min (open); phase 5 286 h 12 min (open); phase 6 61 h 27 min (open); phase 7 61 h 27 min (open).
-- Last status: Dec 18, 2026, 10:38 AM MT, 3 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 286 h 22 min (open); phase 4 286 h 22 min (open); phase 5 286 h 22 min (open); phase 6 61 h 37 min (open); phase 7 61 h 37 min (open).
+- Last status: Dec 18, 2026, 10:48 AM MT, 3 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4105,6 +4107,12 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11716. Late successful or failed decodes must not populate a closed page or be counted as a bad file. A closed probe must not report the page ready. MEASURED red.log 5 failures of 29; with late manifest and probe cases startup-red.log 7 of 31 failed; first line of green.log 31/31. Separate B11713 Back trace: pagehide.persisted alone does not prove a cached return. Chrome gave WebXR as the reason for not restoring, different time origins and a fresh loader. Pack 4/6 cancellations were before leaving. Keep them separate from this fix.
 - B11717. Keep N1c as control. Retest a straight last approach to a stack without lengthening the reach or shoving neighboring money. B11718. Read default browser behavior for the shipped player first; only compare the non-play worker build in private. No credit or publication change.
 
+- B11715b. MEASURED held-red.log: the opposite hand failed the 4 mm clearance, and the second grip exceeded 560 mm. Trial 2 (9a71914e0072c6821105f2079c15d13e6f4674a098ecc6809182dbddd1ecb06e sent for separate checks) held-2.log: 8/8, both hands x controller/joints x open/loss. Largest reach 520.616 mm, step 49.007 mm of 50. Restored 12 Tripo files from the same men tree 6e058b53f86ef6042cb16dca6e057697a6d1b2fc after missing-model errors. with-men.log 4/4 and home-men.log 3/3. corners-red.log: 2/4 failed. A lift entered a higher finger tested earlier, and a straight drop could cut a tangent. Sort by lower bounds and test the whole vertical segment. First four checks pass, wider run pending.
+- B11716a. Private commit 1eaaa10c853aeed3193fb79aa11946376b38c929. MEASURED green.log: page shutdown 31/31 before the larger run exhausted its 410 MiB heap, not a full pass. small.log 106/106 in seven files. Sent delta from 85f9888bdbc4 (SHA256 469eda555604aeebead555312b10c190e5b04f4a6a36443aa7e59f8c4ce9c0de) to talk_builder for larger tests. Validate portrait shutdown/recovery apart from the optional change.
+- B11718a. MEASURED p3.txt on private 421bb440d: default account-free player on accelerated game clock, trusted click and keyboard, $200 to $190 and $30 to $40 pot, watch, leave, browser Back and a fresh seat. No worker; fresh navigation, not restoration. Keep the separate real-time timeout and test ordinary Back.
+- B11719. MEASURED proof.json: seed 1987 bought.1 for $10 t3955, arrived t4508, gripped with E t6288, down t6753, ante t7026, check t8410, stand pat registered t9251, call t10863, second ante t13828. One spend, one purchase, no errors, zero drift in 7862 measured steps. No-E pickup still open. Candidate (.150,.331) m keeps Sal's landing and gives a 279.070 mm slide, estimated 558.528 mm right reach. Do not bypass occupied places or change the charge.
+- B11719a. MEASURED sal.log and sal-control.log: the longer slide ran through Sal's rough little finger 18.105 mm two ticks after landing. Old slide also failed (rough 9.189, film 9.067 mm). Test an earlier gentle start with a clean exit in both tiers, not a snap or stretched arm. B11720: recheck the initial load and take-off on a clean control separately. T5 scripted bet timing requires own replay; mouse placement separate.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4232,6 +4240,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 10:51 AM MT. Recheck full arm travel and delivery with no lean, live menu charge and ante, cash N1c, scripted wager T5 and real mouse, moving collisions and tied keys redeal. Verify late audio and portraits, shaders and ordinary Back. No paid calls, no new host. Quality still paused. Physical headset UNKNOWN.
 
 - Dec 18, 10:41 AM MT. B11714 deliver within seated reach, B11715 carry and descent past the other hand, B11716 wider sound checks, B11717 cash timing, B11718 cold packs. Keep T1 timing, moving contact, tie redeal, joined shaders, hand, parts, determinism and night checks open. Tape load and 22 wordless files not cleared. Quality paused, physical Quest UNKNOWN, no paid calls.
 
@@ -4751,6 +4761,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 10:51 AM MT. 60150, 98730, 70115 and earlier sound checks finished. 96131, serial corners, arm sweep and mouse release, grabT/out/work/lead/B11715/corners-green.log, started 10:51:09, expected 120 s, limit 240 s. Seat replay and time limit as before. Lead disk 86 MiB; no local renders below 5 GB. Remote compiler, mesh, delivery, shaders and sound checks on the agent lanes.
+
 - Dec 18, 10:41 AM MT. B11715 two local trials and independent 14-case sweep done; Tripo replay started on seat_input_tester, estimate 10:59, overrun limit 11:17:32 AM MT. B11716 command 25862, nine serial audio suites, 80 s expected, 160 s timeout, grabT/out/work/lead/B11716/green.log. No lead render below 5 GB. Disk 126 MiB free, /dev/shm 29 MiB.
 
 - Dec 18, 10:32 AM MT. 82669 ended 27/33, two affected suites on the other machine 9/9. B11703 verified-files 16.38 s and pour-now 133.53 s complete. 47055 (seat and exit, 20 s expected) exit 0, 130 tests 12.15 s; B11711 2/2. No lead render: 162 MiB free disk and 29 MiB free shared memory. New compilation and visits delegated.
@@ -5214,6 +5226,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 10:51 AM MT. Ten confirmed running, 20 min reports. AM MT: table_builder_twentyone 11:30 T5 and mouse, men_builder 11:31 Donnie arm and actions, seat_input_tester 11:57 Tripo and stereo. PM MT: table_builder_twenty 12:30 moving contact, wager_browser_tester 12:30 Back and packs, shop_builder 12:32 cash, talk_builder 12:35 heavy playback and no-cost checks, hand_preview_operator 12:45 Sal hand, shaders and browser, shop_wire_builder 12:45 B11720 load/take-off, whole_game_joiner 1:05 compiler and tied keys.
 
 - Dec 18, 10:41 AM MT. Nine running at the poll plus wager_browser_tester restarted for B11718. Reports every 20 min. AM MT: table_builder_twentyone 11:30 (T4/T5), men_builder 11:31 (drum/sip/pay and sleeves), shop_wire_builder 11:41 (portraits), seat_input_tester 11:57 (glass mesh, receipt and emulator). PM MT: table_builder_twenty 12:30 (moving contact), wager_browser_tester 12:30 (normal player versus worker), shop_builder 12:32 (N1c control), talk_builder 12:35 (decode and F1), hand_preview_operator 12:45 (glass, shaders), whole_game_joiner 1:05 (compiler, tie). Isolated and Tripo only.
 
@@ -7537,6 +7551,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 10:51 AM MT. MEASURED fetched and fast-forward checked main 993bed3e94ec1b0c6bc68b22d2beb3e913c919ad. Status 789 journal and clock only. Game remains private, live S unchanged.
+
 - Dec 18, 10:41 AM MT. MEASURED fetched and fast-forward checked main 691be484d60a7b5482e1a67cae103f754c59a498. Status 788 and clock only to main, not gameplay or assets. Live S unchanged.
 
 - Dec 18, 10:32 AM MT. Fetched and checked main a0b9ec22cf40363810f47ec590dac83bb0ba5b78. Main update is Status 787 and the clock only. Gameplay through 421bb440d497c9969f21928e039fb6a8fc799ed2 on lead/b11586-arc; no public change or Look lock.
@@ -7998,6 +8014,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026, 10:48:59.529 AM MT. Status 789, 10m14.468s after 788. Routine notification suppressed; none held. Next 10:58:59.529 to 11:18:59.529 AM MT. Clock rechecked 10:51 AM. Approved-copy SHA256 15/15 and Git 16/16 match 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. MEASURED ledger 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc: 842 rows, V4 16909, effects 8498, 25407 of 25000, 407 over. No new spending.
 
 - Dec 18, 2026, 10:38:45.061 AM MT. Status 788 delivered directly, 10m38.602s after Status 787, routine notice suppressed, none held. Next window 10:48:45.061 to 11:08:45.061 AM MT. Ordinary clock 10:40 and 10:41. All 14 names, 15 checksums and 16 Git blobs on the disposable out copy match approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Ledger SHA256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc: MEASURED 16909 V4 and 8498 effects, 25407 total, 407 above 25000, historical 4162 on unused takes included. No new spend. The build continues directly with Brandon.
 
