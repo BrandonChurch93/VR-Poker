@@ -198,6 +198,8 @@ type AskNote = { word: boolean };
 const facesAskNotes = new WeakMap<Promise<Uint8Array | null>, AskNote>();
 
 const fetchJsonSafe = async <T>(url: string, trackBytes = false, note?: AskNote): Promise<T | null> => {
+  // B11697: a page that shut down for good starts no download, a first one or one asked again.
+  if (pageShut) return null;
   try {
     const res = await fetch(url);
     if (note && res.status < 500) note.word = true;
@@ -311,7 +313,8 @@ export const getPackManifest = (base = "./"): Promise<PackManifest | null> => {
   const hit = manifestCache.get(b);
   if (hit) return hit;
   const retryAt = manifestRetryAt.get(b);
-  if (retryAt !== undefined && (pageShut || performance.now() < retryAt)) return Promise.resolve(null);
+  // B11697: the manifest's first ask too is not made by a page that shut down for good.
+  if (pageShut || (retryAt !== undefined && performance.now() < retryAt)) return Promise.resolve(null);
   watchPageShutdown();
   const url = `${b}packs/manifest.json`;
   const ask = () => {
@@ -357,6 +360,8 @@ export const needsPacks = async (base: string): Promise<boolean> =>
   embedded() || !!(await getPackManifest(base))?.compact;
 
 const fetchBytesSafe = async (url: string, reload = false, note?: AskNote): Promise<Uint8Array | null> => {
+  // B11697: a page that shut down for good starts no download, a first one or one asked again.
+  if (pageShut) return null;
   const generation = packGeneration;
   try {
     const res = reload ? await fetch(url, { cache: "reload" }) : await fetch(url);
@@ -450,10 +455,12 @@ const sharedAudio = <T>(
   const hit = cache.get(key);
   if (hit) return hit;
   const retryAt = audioRetryAt.get(key);
-  if (retryAt !== undefined && performance.now() < retryAt) return Promise.resolve(null);
+  // B11692: a page that shut down for good asks for no pack or index AGAIN (B11463's rule, as the
+  // manifest's asks keep it): not at once after an interruption, and not when a wait is over.
+  if (retryAt !== undefined && (pageShut || performance.now() < retryAt)) return Promise.resolve(null);
   const p: Promise<T | null> = load(retryAt !== undefined).then(async (first) => {
     if (cache.get(key) !== p) return null;
-    const data = first ?? (retryAt === undefined ? await load(true) : null);
+    const data = first ?? (retryAt === undefined && !pageShut ? await load(true) : null);
     if (cache.get(key) !== p) return null;
     if (data !== null) audioRetryAt.delete(key);
     else {

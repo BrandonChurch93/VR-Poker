@@ -402,6 +402,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   let askingAgain: string | null = null;
   /** Takes the first file to be asked again that `mine` names, when one may be asked now. */
   const takeAgain = (mine: (job: Job) => boolean): Job | null => {
+    // B11692: a loader let go (the page shut down for good, its packs cleared) asks for no file again.
+    if (deps.letGo?.() === true) return null;
     if (!again.length || askingAgain !== null || clock() < againNotBefore) return null;
     const job = again.find(mine);
     if (!job) return null;
@@ -638,7 +640,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   };
 
   const settle = () => {
-    if (running === 0 && demanding === 0 && decoding.size === 0 && (!queue.length || !begun)) {
+    // B11697: a loader let go waits for no file left in its queue: nothing will come to them.
+    if (running === 0 && demanding === 0 && decoding.size === 0 && (!queue.length || !begun || deps.letGo?.() === true)) {
       const waiters = idleWaiters;
       idleWaiters = [];
       for (const w of waiters) w();
@@ -653,6 +656,12 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
 
   const pump = () => {
     if (!result || result.state !== "ready" || !result.set) return;
+    // B11692: a loader let go goes on to no other file: the files on their way end, and nothing follows.
+    // B11697: and "Sit down" is held by none of them.
+    if (deps.letGo?.() === true) {
+      buttonDone();
+      return settle();
+    }
     const set = result.set;
     // One file whose fetch failed, when one may be asked again now: next, whatever its place was.
     const failed = takeAgain(() => true);
@@ -694,6 +703,12 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       why = e instanceof Error && e.message ? e.message : "its fetch failed";
     }
     if (askingAgain === key) askingAgain = null;
+    // B11703: what lands after the loader was let go is dropped here, come or failed: it is not kept,
+    // not decoded, not counted and not asked for again.
+    if (deps.letGo?.() === true) {
+      finishButton(job);
+      return;
+    }
     if (why !== null) {
       // A failed fetch: the site did not say the file is not there. It never holds "Sit down" a second time.
       const asks = (failures.get(key) ?? 0) + 1;
@@ -878,6 +893,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       }
       const existing = inFlight.get(key);
       if (existing) return existing;
+      // B11692: a loader let go makes no request for a file demanded either.
+      if (deps.letGo?.() === true) return Promise.resolve();
       let job: Job | undefined;
       const qi = queue.findIndex((j) => j.id === id && j.piece === piece);
       if (qi >= 0) job = queue.splice(qi, 1)[0];

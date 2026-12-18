@@ -218,4 +218,13 @@ describe("Donnie's F1.45 after the player's real hand pours a short drink for hi
     expect({ notLoaded: r.stats?.notLoaded, skipped: r.stats?.skipped?.length }, "rows skipped for a file not loaded, the whole night").toEqual({ notLoaded: 0, skipped: 0 });
     expect((r.never as Array<{ id: string }>).map((x) => x.id), "lines never started, the whole night").toEqual([]);
   }, 600000);
+
+  // F1.45 used to be fetched but undecoded at its cue. Preload wordless reactions too:
+  // arriving one tick after the cue must fail this check even if nothing is skipped.
+  it.skipIf(!page)("ON TIME: F1.45's file is loaded when its row is read and the player starts it on that tick", async () => {
+    const { mine } = await pageNight();
+    expect(mine.length, "one F1.45 row in the want's window after the hand's pour").toBe(1);
+    const l = mine[0]!;
+    expect({ state: l.state, heldTicks: l.heldTicks, startedAfterRead: l.startedAt === null ? null : l.startedAt - l.readAt }, "loaded, not held, started on the tick it was read").toEqual({ state: "loaded", heldTicks: 0, startedAfterRead: 0 });
+  }, 600000);
 });
