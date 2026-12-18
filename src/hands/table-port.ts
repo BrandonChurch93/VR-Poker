@@ -714,6 +714,8 @@ export const realTablePort = (): TablePort => {
       const drawn = readHeadDrawn(world?.men?.[man], read);
       return drawn.p ? [drawn.p[0], drawn.p[1], drawn.p[2]] : null;
     },
+    clearThrowArc: (world, shape, from, velocity, dt, substeps) =>
+      table.clearThrowArc(table.headsOf(world.men), from, velocity, kindOf(shape.kind), shape.halfHeight, shape.radius, dt, substeps),
     headEggOf: (world, man) => {
       const drawn = readHeadDrawn(world?.men?.[man], read);
       if (!drawn.p || drawn.kind === null) return null;

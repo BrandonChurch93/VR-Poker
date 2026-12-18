@@ -217,6 +217,8 @@ export interface TablePort {
    * head; a table that has no such reading leaves this out, and the tool is taken toward the middle of his head.
    */
   headEggOf?(world: Readonly<World>, man: "Donnie" | "Vince" | "Sal"): { p: Vec3; q: Quat; half: Vec3 } | null;
+  /** Proposed dart or ball flight against this tick's solids. No movement or collision events. */
+  clearThrowArc?(world: Readonly<World>, shape: ThingShape, from: Vec3, velocity: Vec3, dt: number, substeps: number): boolean;
   /**
    * WHERE A THING THAT IS AIMED SENDS WHAT IT SENDS (the shop's WORKING_END, src/shop/things.ts), in the thing's own
    * frame: `from` metres from its middle, `along` a unit way. Null for a thing with no such end; a table that has

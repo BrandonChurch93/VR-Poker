@@ -568,6 +568,41 @@ export const insideASolid = (p: Vec3, half: number, radius = 0, heads: readonly 
   return null;
 };
 
+/**
+ * Check the proposed free flight against the current room and the same turned heads and shoulder
+ * posts as movePiece. This is a read at release planning time, not a collision result: it neither
+ * advances a thing nor reserves the way. A man may still move into the shot during the wind-up.
+ * The velocity is in m/s and the duration in physics substeps, as in stepOne.
+ */
+export const clearThrowArc = (
+  headsSaid: HeadsSaid, from: Vec3, v: Vec3, kind: Kind, half: number, radius: number,
+  dt: number, steps: number,
+): boolean => {
+  const heads = headSolidsOf(headsSaid);
+  const keep = Math.max(0, 1 - kind.air * dt);
+  const p: Vec3 = [...from];
+  let [vx, vy, vz] = v;
+  // Leave a little room for head movement and the difference between the intended and actual grip.
+  const clearance = 0.035;
+  for (let i = 0; i < steps; i++) {
+    vx *= keep;
+    vz *= keep;
+    vy -= SIM.gravity * dt;
+    const n = Math.max(1, Math.ceil(hyp3(vx, vy, vz) * dt / SIM.pieceM));
+    for (let j = 0; j < n; j++) {
+      p[0] += vx * dt / n;
+      p[1] += vy * dt / n;
+      p[2] += vz * dt / n;
+      if (insideASolid(p, half, radius, heads) !== null) return false;
+      for (let k = 0; k < MEN_SOLIDS.length; k++) {
+        const hd = heads[k];
+        if (hd?.on && headMeets(hd, p[0], p[2], p[1] - half - clearance, p[1] + half + clearance, radius + clearance, HEAD_SLACK)) return false;
+      }
+    }
+  }
+  return true;
+};
+
 // ---- flat things lie on flat things ----
 /** No flat thing is wider than this from its middle. */
 const FAR = 0.13;

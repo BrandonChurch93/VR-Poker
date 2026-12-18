@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
-import type { HandSide, Vec3 } from "../src/core/world";
+import type { HandSide, ThingHappening, Vec3 } from "../src/core/world";
 import { dist, rot } from "../src/hands/math";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
 import { BOARD_THROW, STROKE, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
@@ -22,19 +22,22 @@ const pointOf = (row: StuckDart): Vec3 => {
   return [row.p[0] + d[0] * STICK.halfLongM, row.p[1] + d[1] * STICK.halfLongM, row.p[2] + d[2] * STICK.halfLongM];
 };
 
-/** A night in which the mouse buys darts, leans (E) to take one Sal served, and sits back with it in hand. */
-const servedDart = () => {
+type Item = "darts" | "ball";
+type Controls = { aspect?: number; switchHand?: boolean };
+const men = ["Sal", "Vince", "Donnie"] as const;
+/** Buy, lean (E), take what Sal served and sit back with it. Never inject a throw or set an object's position. */
+const served = (item: Item, { aspect = 16 / 9, switchHand = false }: Controls = {}) => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world = night.engine.world;
   const v1 = gameViews["room.v1"];
   const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
-  const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, 16 / 9), aspect: 16 / 9, ahead });
+  const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, aspect), aspect, ahead });
   let n = 0;
   night.setSource({
     name: mouse.name,
     at(tick, w) {
       const i = mouse.at(tick, w);
-      if (n === 30) i.presses.push("shop.buy:darts");
+      if (n === 30) i.presses.push(`shop.buy:${item}`);
       n++;
       return i;
     },
@@ -43,10 +46,10 @@ const servedDart = () => {
   let id: string | null = null;
   for (let i = 0; i < 2400 && id === null; i++) {
     night.engine.step(1);
-    const t = world.things.list.find((x) => !before.has(x.id) && x.kind === "dart");
+    const t = world.things.list.find((x) => !before.has(x.id) && x.kind === (item === "darts" ? "dart" : "ball"));
     if (t && t.asleep) id = t.id;
   }
-  expect(id, "a dart is served").not.toBeNull();
+  expect(id, `${item} served`).not.toBeNull();
   const read = { wristMost: 0 };
   let watch = false;
   const step = (k: number) => {
@@ -85,8 +88,16 @@ const servedDart = () => {
   const holder = (thing: string): HandSide | null =>
     world.hands.right.holds === thing ? "right" : world.hands.left.holds === thing ? "left" : null;
   const at = (thing: string) => world.things.list.find((t) => t.id === thing);
-  // Lean (E), take the served dart, sit back (E up).
+  // Lean (E), take the served item, sit back (E up).
   step(120);
+  if (switchHand) {
+    expect(mouse.active()).toBe("right");
+    key("switch", true);
+    step(1);
+    key("switch", false);
+    step(10);
+    expect(mouse.active()).toBe("left");
+  }
   point(at(id!)!.p, 24);
   step(10);
   key("lean", true);
@@ -97,7 +108,7 @@ const servedDart = () => {
   step(10);
   down();
   for (let i = 0; i < 120 && holder(id!) === null; i++) step(1);
-  expect(holder(id!), "a hand took the dart").not.toBeNull();
+  expect(holder(id!), `a hand took the served ${item}`).not.toBeNull();
   key("lean", false);
   step(90);
   watch = true;
@@ -106,10 +117,13 @@ const servedDart = () => {
       .dispatchedEvents()
       .map((d) => d.event)
       .filter((e) => e.startsWith("use."));
-  const dartSounds = (): string[] =>
-    (world.sound.events as unknown as { id: string }[]).filter((e) => e.id.startsWith("darts.")).map((e) => e.id);
+  const dartSounds = (): string[] => world.sound.events.filter((e) => e.id.startsWith("darts.")).map((e) => e.id);
   const letGoAndWatch = (thing: string, ticks = 240) => {
     const hand = holder(thing)!;
+    const startSounds = world.sound.events.length;
+    const startUses = uses().length;
+    const contacts: (ThingHappening & { tick: number })[] = [];
+    const path: { tick: number; z: number }[] = [];
     up();
     let left = -1;
     let speed = 0;
@@ -120,6 +134,10 @@ const servedDart = () => {
     for (let i = 1; i <= ticks; i++) {
       step(1);
       const t = at(thing);
+      for (const e of world.things.happened) {
+        if (e.id === thing) contacts.push({ ...e, at: [...e.at], tick: world.tick });
+      }
+      if (t && t.where === "air") path.push({ tick: world.tick, z: t.p[2] });
       if (left < 0 && world.hands[hand].holds !== thing) {
         left = i;
         speed = t ? Math.hypot(t.v[0], t.v[1], t.v[2]) : 0;
@@ -135,10 +153,14 @@ const servedDart = () => {
       }
     }
     const row = stuckDartsOf(world).find((r) => r.id === thing) ?? null;
-    return { hand, left, speed, flightTicks, movedForward, stuckTick, row };
+    const wall = contacts.find((e) => e.on === "wall");
+    const man = contacts.find((e) => men.some((name) => e.on === name));
+    const sounds = world.sound.events.slice(startSounds).filter((e) => e.kind === "sound" && e.action === "play").map((e) => e.id);
+    return { hand, left, speed, flightTicks, movedForward, stuckTick, row, wall, man, path, sounds, events: uses().slice(startUses) };
   };
   return { world, id: id!, step, point, key, down, up, holder, at, uses, dartSounds, letGoAndWatch, read };
 };
+const servedDart = () => served("darts");
 
 beforeAll(async () => {
   await readTheList();
@@ -245,4 +267,102 @@ describe("in-game mouse play of the pub dartboard from the seat (B9187)", () => 
     expect(gotFelt.speed).toBeLessThan(0.35);
     expect(stuckDartsOf(onFelt.world)).toEqual([]);
   }, 300_000);
+});
+
+describe("mouse releases on the back wall, through a man and over cover (B11407)", () => {
+  const offset = (dx: number, dy: number): Vec3 => [DARTBOARD.at[0] + dx, DARTBOARD.at[1] + dy, DARTBOARD.faceZ];
+  const aim = (item: Item, at: Vec3 | typeof men[number], controls?: Controls) => {
+    const n = served(item, controls);
+    const target = (): Vec3 => typeof at === "string" ? n.world.men[at]!.headDrawn!.p : at;
+    expect(n.point(target(), 24), "visible from the seat").toBe(true);
+    n.step(30);
+    expect(n.point(target(), 2)).toBe(true);
+    n.step(4);
+    expect(dist(n.world.hands.head.p, seatHead), "sitting back").toBeLessThan(1e-6);
+    const got = n.letGoAndWatch(n.id, 330);
+    expect(got.left).toBeGreaterThan(0);
+    expect(n.read.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
+    return got;
+  };
+  const toWall = (item: Item, target: Vec3, controls?: Controls) => {
+    const got = aim(item, target, controls);
+    expect(got.speed, "a long throw, not an auto-lock onto Sal").toBeGreaterThan(STROKE.mostSpeed + 0.5);
+    expect(got.speed).toBeLessThanOrEqual(BOARD_THROW.maxSpeed + 0.05);
+    expect(got.movedForward).toBeGreaterThanOrEqual(10);
+    expect(got.wall).toBeDefined();
+    const wall = got.wall!;
+    expect(got.man?.tick ?? Infinity, "no man intercepted the flight").toBeGreaterThan(wall.tick);
+    const miss = Math.hypot(wall.at[0] - target[0], wall.at[1] - target[1]);
+    expect(miss, "miss at first impact, metres").toBeLessThan(0.05);
+    return { ...got, wall };
+  };
+
+  const edge = DARTBOARD.radius + 0.001;
+  const plaster: [string, number, number][] = [
+    ["left of rim", -edge, 0], ["above rim", 0, edge], ["right of rim", edge, 0], ["below rim", 0, -edge],
+    ["above the crate", -0.6, 0.15], ["over the board", 0, 0.45], ["between Sal and the board", -0.196, -0.196],
+  ];
+  it.each(plaster)("dart sticks in exposed plaster %s, not in the board or a man", (_, x, y) => {
+    const got = toWall("darts", offset(x, y));
+    expect(got.row?.on).toBe("wall");
+    expect(got.sounds).toContain("darts.wall");
+    expect(got.sounds).not.toContain("darts.board");
+    expect(got.events.filter((e) => e.startsWith("use.darts."))).toEqual([]);
+  }, 300_000);
+
+  it.each([["above the crate", -0.6, 0.15], ["above the board", 0, 0.45], ["beside Sal", -0.196, -0.196]] as [string, number, number][])(
+    "ball bounces off plaster %s and travels back toward the seat", (_, x, y) => {
+      const got = toWall("ball", offset(x, y));
+      expect(got.wall.speed).toBeGreaterThanOrEqual(0.3);
+      expect(got.sounds).toContain("ball.wall");
+      const rebound = got.path.filter((p) => p.tick > got.wall.tick && p.tick <= got.wall.tick + 12);
+      expect(Math.max(...rebound.map((p) => p.z)) - got.wall.at[2]).toBeGreaterThan(0.1);
+    }, 300_000,
+  );
+
+  for (const item of ["darts", "ball"] as const) {
+    it.each([[2, 1.1], [2.3, 1.1], [-0.465, 2.45], [0.77, 2.5]])(
+      `${item}: reaches the exposed wall at (%f, %f) without clipping a man or overextending the arm`, (x, y) => {
+        const got = toWall(item, [x, y, -2]);
+        expect(got.sounds).toContain(`${item}.wall`);
+        if (item === "darts") expect(got.row?.on).toBe("wall");
+      }, 300_000,
+    );
+
+    it(`${item}: a left-hand throw on a 4:3 screen hits the same patch over the board`, () => {
+      const got = toWall(item, offset(0, 0.45), { aspect: 4 / 3, switchHand: true });
+      expect(got.hand, "the hand actually holding the item at release").toBe("left");
+      expect(got.sounds).toContain(`${item}.wall`);
+      if (item === "darts") {
+        expect(got.row?.on).toBe("wall");
+      } else {
+        const back = got.path.filter((p) => p.tick > got.wall.tick && p.tick <= got.wall.tick + 12);
+        expect(Math.max(...back.map((p) => p.z)) - got.wall.at[2]).toBeGreaterThan(0.1);
+      }
+    }, 300_000);
+
+    it.each(men)(`${item}: aiming at %s still uses the short throw`, (man) => {
+      const got = aim(item, man);
+      expect(got.speed).toBeGreaterThan(0.35);
+      expect(got.speed).toBeLessThanOrEqual(STROKE.mostSpeed + 0.05);
+      expect(got.man?.on).toBe(man);
+      expect(got.wall?.tick ?? Infinity).toBeGreaterThan(got.man!.tick);
+      // Same fixed visit on unmodified Build S: Vince has a free hand in reach, Donnie does not.
+      const response = item === "darts" ? "darts.hit" : man === "Sal" ? "ball.head" : man === "Vince" ? "ball.catch" : "ball.hit";
+      expect(got.events).toContain(`use.${response}.${man.toLowerCase()}`);
+    }, 300_000);
+
+    // Same horizontal aim as the clear case above, but the sight line now enters crates.back.2.3.
+    const notWall: [string, Vec3][] = [
+      ["crate", offset(-0.6, 0)], ["doorway", [0.765, 1.7, DARTBOARD.faceZ]], ["felt", [0.1, 0.78, 0.35]],
+    ];
+    it.each(notWall)(`${item}: a quiet release over the %s does not throw through to the plaster`, (_, target) => {
+      const got = aim(item, target);
+      expect(got.speed).toBeLessThan(0.35);
+      expect(got.man).toBeUndefined();
+      expect(got.wall).toBeUndefined();
+      expect(got.row).toBeNull();
+      expect(got.sounds).not.toContain(`${item}.wall`);
+    }, 300_000);
+  }
 });
