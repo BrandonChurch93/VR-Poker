@@ -1106,3 +1106,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 3:40 AM B11399 (d), private scratch. MEASURED RED with 63f + (a) + (d v1): tests/table.award-early-pickup 3 failed | 40 passed (V, V6, V8: 43.8 mm against the 32 mm bar; stock logs read 18.0). J passes. No test touched.
 - MEASURED with (d v1): mouse-reach-two 16, mouse-cash 14, mouse-drop 9, mouse-fanrow 2, mouse-cardtoss 19 passed; oracle namedplace 30 passed; oracle freeplace 1 failed (215.00000000000017 against 215, as on 63f); hands.letgo-named 2 failed (2 on stock).
 - (d v2) written: the twist only for a card or cash laid on the felt, never part of the way past the wrist bar. Running; UNKNOWN whether it clears V. Mail 2362 sent 3:36.
+
+- 3:55 AM B11399 (d v3), private scratch (v2 superseded: it read a roll's disc as money under a stack on the felt). MEASURED with 63f + (a) + (d v3): tight file 8 passed (63f alone 3 failed | 5 passed); all 31 rows 31 passed; V, V6, V8, J 4 passed; tsc exit 0.
+- MEASURED wrist from the up on, 35 set-downs: 3.584 to 36.633 deg, bar 75. Lead's 3:51 mail: right-hand rows 32/33 and what the hand holds at the largest bend added to the tight file, not yet run. Mail 2363 sent 3:52.
