@@ -58,6 +58,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 806, Dec 18, 2026, 2:00:39.690 PM MT. Decision needed: None. Attached VR Poker - Working Look 2311 - Arriving with closed hands - 896x504.jpg and VR Poker - Working Look 2312 - Open hand beside the second glass - 896x504.jpg, grabT/out/work/lead/Status806/. Local T6 WebXR controller emulation, not hardware. Also attached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, the earlier 167 s preview, not this run.
+
 - Status 805, Dec 18, 2026, 1:50:11.039 PM MT. Decision needed: None. Attached VR Poker - Working Look 2309 - Holding the ante after returning - 896x504.jpg and VR Poker - Working Look 2310 - Five cards after one payment - 896x504.jpg, grabT/out/work/lead/Status805/. Local T6 controller emulator. Also attached the existing VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, 167 seconds, grabT/out/work/lead/Status772/latest/. The public game is still T6, not the newer private work.
 
 - Status 804, Dec 18, 2026, 1:39:56.862 PM MT. Decision needed: None. Attached VR Poker - Working Look 2306 - Before leaving VR on hand two, 2307 - Same five after returning to VR, 2308 - Controllers back before the ante, each 896x504 JPG in grabT/out/work/lead/Status804/. Local T6 WebXR emulator, not a Quest. Attached the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (195431966 bytes), not a new recording.
@@ -1087,13 +1089,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 1:53 PM MT
+- Tick: Dec 18, 2026, 2:02 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 289 h 24 min (open); phase 4 289 h 24 min (open); phase 5 289 h 24 min (open); phase 6 64 h 39 min (open); phase 7 64 h 39 min (open).
-- Last status: Dec 18, 2026, 1:50 PM MT, 4 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 289 h 33 min (open); phase 4 289 h 33 min (open); phase 5 289 h 33 min (open); phase 6 64 h 48 min (open); phase 7 64 h 48 min (open).
+- Last status: Dec 18, 2026, 2:00 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4246,6 +4248,12 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11842 to B11844. Talk owner testing a duplicate Vince hair_ruffle. MEASURED Status805/T6-fresh/20261218-C-t4944.log: same ante t3579, guard frame 3580 then both controllers back 3581. No unsolicited moves. Grip stack.You.14 at t3684 $200/$30, release at 3742, one push_stacks(1) 3865, five cards and $190/$40 at 4944. The tracking counter bad:1 includes the single guarded tick, stays 1. No hardware inference. B11844.json: sound.shuffle 4/5. Calls 3785,7854,11804,16594,22257 instead of 3855,7922,11872,16724,22387. Explain the change before updating any pins.
 - B11845 to B11847. Joined the three slide-back changes on the private worktree for independent controls, both tiers. The test now starts at the first body step, still requires touch +44, release +52 and all movement bounds. Carry takeoff-slide separately. Lead takes the seed 3 shuffle history. Sent shop_wire_builder 18 shop bench inputs verified by Git blob at 644929cbe; SHA256 7f1ffcff165337bb2acf133a7a6d946bb5465edd3a8846d8a11c7715994e0754. Direct blob read after git archive wanted an uncached object. No render.
 
+- B11848 to B11852. MEASURED in grabT/out/work/lead: B11845-sal.json 19 passes in 3 files, private 5ae2ef135. B11848-before 2/4 before the spare correction. B11851-zero 14/15 exposed the one-sided grip in the firecracker test. Give the held objects real grips and explicitly test the stale one too. B11851-controls 20/20. B11852-related 107/108; a script replacing a hand flame in a single step could keep the old hand's identity. No broadening the interaction distance.
+- B11853 to B11859. Seed 3: on the B11739 comparison tree the actual and late-prompt-only controls agree on all five calls (3785,7854,11804,16594,22257), starts (3788,7856,11808,16596,22260), variants (0,2,0,1,2) and sound ticks. Reverting the ante reminder alone restores the previous 3855,7922,11872,16724,22387. Compare both changes as well. Keep sound tied to the hand, not the earlier reminder. B11856: isolate the old night of Donnie's sip and late drum. B11859-handoff 36/36 after clearing former flame ownership on each actual transition, not on a miss or a redundant flick. Both actions in one step now leave the new flame alone when the old grip opens.
+- B11860 to B11862. Allowed private external TMPDIR for the unchanged file-guard control, not the real raw files. MEASURED on receipts B11860-files-control and B11860-solo: tools.files 22/22, shop.onestill 21/21, table.touchtick 5/5. Still red: men.rollbreak 8/9 (32 ticks), table.salfan 1/2 (10 discard closings, needs 12), B4038 5/7 (rough lower row). B11861: T21 historical controls. B11862-control, 2:01:05 to 2:03:45 PM MT, MEASURED all 128 pass in 22 files incl mouse, controller, script, cigar, firecrackers and a spare. B11862-tsconfig noEmit exit 0 on this subset before later test edits. Private c869e2b4ce0433a79509c1e0aef88e494674b325. Not the whole compiler or whole suite.
+- B11863 and B11864. Checked 41496b3f21b0a9e06cc0772267f2528f99c0a624248bcc12713def90d105ab32, detached the two hard-linked show tests before the private v3 trial. Exact hand identity and onset under 0.0001 mm. Running independently. Paper release mark reads the marked pose instead of the underlying idle proxy. Still must be inside the same 160 mm ring; the physical toss has its own handoff. For night.first 1987 to 75000 retain BOTH the earlier order (307, 703a8bf900a08c81e787c0b92626e98ef1781bc0) and timed T6 (307, 206d4472dc203e07a644d317ad87c6e0353a39a0). Rechecked historical 505 and B11836-old timed c28d9a6ec0ce8ccddb0c9467228e7e0466829892. Retest with EVENTS_OUT.
+- B11865 to B11868. Review hand_preview_operator's B720 trace for roll.You.0 change, seed 2 t64660, three stacks .17 to .19 released t64884 before .15 and .16: inspect the 27 moving ticks separately, no relabel. Sent seat_input_tester exact T6 to c869e2b4c source and tests, B11866-t6-arc.diff SHA256 f85531501f397e6d85513cfd36956eeaae6e3d6ff3e0e9bfa6d36cb14ffc1cb3. STATED first T6 rehearsal: push_stacks while using both lighters, no conclusion without trajectory. Asked wager_browser_tester for the natural seed 3 held sip through step 14 and a separate labelled control if needed. Talk: Vince duplicate first, then compare Donnie F1.45 cut or legitimate body conflict, B13.01 matching show step vs following observation step. No paid sound.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4373,6 +4381,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 2:04 PM MT. Test against the play branch: spare in a browser, possible incidental cash crossing near the two lighters, change travelling after Sal's release, Sal's show and next step, the two time records, paper release, roll break and discard frequency. Keep the existing all-night, wrist, glass, caption, fan, talk, siren, fixture, parts and hosting checks open. Controller evidence is emulation, not a Quest. T6 unchanged on the public page. No quality round, score or new purchase. Ledger 25407 of 25000 (407 over), 117 unused takes charged 4162 of that. No further paid calls.
 
 - Dec 18, 1:53 PM MT. Recheck all-night privacy and the stale start, the spare lighter, current betting and shuffle times, Sal's return and release, Vince's wrist and the bowl, lips, fan contact, glass during cancellation and hand switches, captions, siren and voice controls. Complete unrun tests and the release gates. Embedded immersive permission unavailable on last guest check, physical Quest unknown. No further paid calls. The ledger has 842 charges: 501 V4 (16909) and 341 effects (8498), total 25407 of 25000, 407 over. The earlier purchase audit reports 117 unused takes costing 4162 of that. No further site, quality round or new approval.
 
@@ -4923,6 +4933,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 2:04 PM MT. 59614 ended (B11845 three files, 19 pass). 26152 B11862 ended 160.07 s, bound 320 s; 75699 narrow compiler exit 0 in 9 s. B11853 47903 fourth historical shuffle in the same lane, about 30 s once acquired. 50062 B11863 Sal's show queued 2:02:09, expect 170 s, bound 340 s on lane. 39816 B11864 men and topuppay queued 2:03:12, expect 213 s, bound 425 s in lane. All under grabT/out/work/lead; read receipts before reporting. No local render under free-space guard.
+
 - Dec 18, 1:53 PM MT. 64284, 46844, 99361, 46395, 87963, 25558, 84654, 86989 ended. 59614 under lead lock since 1:51:52 PM: B11839 check and B11845 compiler finished. B11845-sal.log three files from 1:52:11 PM expected about 203 s, bound 405 s. No local rendering under the disk guard.
 
 - Dec 18, 1:41 PM MT. Under the lead lock: 64284 all 43 early-award cases, YW in progress, 1470 s limit from 1:33:32; then 46844 seated/slap narrow compiler (65 s), 99361 restcast alone and with the lighter set, 46395 B11830 compiler and six files. 76166 done, see B11824. 141 MiB free on lead: no local rendering.
@@ -5421,6 +5433,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 2:04 PM MT. Ten active as of 2:01; 20 min returns, PM MT limits. seat_input_tester 01/11a, fresh controller and private lighter proof 3:55; hand_preview_operator 02/15/21, 03 and change B720 3:29; men_builder 13/11b bowl wrists 3:20; whole_game_joiner 04/14 takeoff-slide 3:11; table_builder_twenty 05/19 lips and thumb 3:20; talk_builder 06/18/11c hair_ruffle, reserve and wordless 3:27; table_builder_twentyone 07/20 history, carry and siren 3:21; shop_wire_builder 08/16 corners, paper and serve answer 3:32; wager_browser_tester 09/17 and Donnie 3:09; shop_builder 10/12 glass cancel, switch and compiler 3:10. No new agent.
 
 - Dec 18, 1:53 PM MT. Confirmed all ten running. Reports every 20 min, PM MT deadlines. seat_input_tester 01/11a and controllers 2:25; hand_preview_operator 02/15/21 and 03 3:29; men_builder 13/11b and Vince's bowl 3:20; whole_game_joiner 04/14, stale fan and takeoff 3:11; table_builder_twenty 05/19 contacts 3:20; talk_builder 06/18/11c 3:27; table_builder_twentyone 07/20 siren 3:21; shop_wire_builder 08/16 and missing bench files 3:32; wager_browser_tester 09/17 and 19 solos 3:09; shop_builder 10/12 glass switch and cancellation 3:10. Keep 03 failures and unstarted files open. Do not count a partition as the whole suite.
 
@@ -7777,6 +7791,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 2:04 PM MT. Fetched and fast-forward checked main 7bcbcadfe32d819bd644ee56caa2de6a003c9029. Status 806 journal and clock only to main. Private work through c869e2b4c, not live, no Look lock.
+
 - Dec 18, 1:53 PM MT. Fetched and fast-forward checked main ece3a9ed9eddccaa320bec3f039f8442bdf2cfc4. Only Status 805 journal and clock to main. Private work through 84eb8a487, not pushed to main, not published.
 
 - Dec 18, 1:41 PM MT. Fetched and fast-forward checked main 691dd513c0c4409a198dd51308a1cf5ae138a6bb. Only Status 804 progress and clock to main. No change to the public player. Keep gameplay off main until Look lock.
@@ -8271,6 +8287,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026, 2:00:39.690 PM MT. Status 806 delivered directly, 10m28.651s after 805. Routine suppression, none held. Next window 2:10:39.690 to 2:30:39.690 PM MT. Status806/T6-fresh/806-C.log closed t86 empty, open after loss t4849 empty, same bought.1 on deliberate regrip t4925. A harness snap error after the next deal, not proof of showdown. After compaction rechecked 14 keys, 15 SHA256 matches and all 16 blobs in out copy vs 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Re-read rules, journal, addenda and shared, checked clock and running work. Brandon directs; Tripo only, gameplay first.
 
 - Dec 18, 2026, 1:50:11.039 PM MT. Status 805 delivered to Brandon directly, 10m14.177s after 804. Two T6 controller shots plus the existing whole-hand video. Routine notice suppressed, none held. Next window 2:00:11.039 to 2:20:11.039 PM MT. After compaction rechecked the copy under out: 14 keys present, 15 SHA256 matches and 16 Git blobs equal tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Same rules, addenda and shared IDs in original and journal. Rechecked progress, clock, jobs, owners and ledger. Tripo only; gameplay first. Brandon directs, no former manager.
 
