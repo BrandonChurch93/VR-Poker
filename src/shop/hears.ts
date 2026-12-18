@@ -490,6 +490,8 @@ export interface WorkMemory {
   /** The man the held cigar cutter was at on the last tick, by hand, and the tick it last came off one. */
   cutterAt: Record<HandSide, ManName | null>;
   cutterEndedAt: Record<HandSide, number>;
+  /** Last cutter contact made by each grip. A man reaching back to the same spot is not another player action. */
+  cutterKept: Record<HandSide, Map<ManName, Vec3>>;
   /** The boombox's key each hand's index fingertip was on at the last tick (src/shop/boomkeys.ts): a press is heard once. */
   keyOn: KeysOn;
 }
@@ -513,6 +515,7 @@ export const newWorkMemory = (): WorkMemory => ({
   heldOn: { left: null, right: null },
   cutterAt: { left: null, right: null },
   cutterEndedAt: { left: -1e9, right: -1e9 },
+  cutterKept: { left: new Map(), right: new Map() },
   keyOn: newKeysOn(),
 });
 
@@ -997,6 +1000,9 @@ export const CUTTER_REACH_M = 0.08;
  * only a press). The table's own cutter (kind `cigar_cutter`) in a hand of the player's, its middle within
  * CUTTER_REACH_M of one of a man's two hands (world.men.<man>.handL, handR), of Sal's cigar or of Vince's toothpick
  * (ownPlacesOf). Heard once when it comes to him, and not again within TOUCH_AGAIN_SECONDS of leaving him.
+ * B11159: at a fine Sal reaches back to collect the next stack. Without a movement by the player this
+ * retriggered the very same fine every 408 ticks. A release or a retreat by more than the contact radius
+ * rearms the gesture. Keep the original point, not the live position of the prop or of the man's hand.
  */
 export const cutterHeard = (world: Readonly<World>, tick: number, tickHz: number, mem: WorkMemory): HandOnManAction[] => {
   const out: HandOnManAction[] = [];
@@ -1005,7 +1011,10 @@ export const cutterHeard = (world: Readonly<World>, tick: number, tickHz: number
     const id = world.hands?.[side]?.holds;
     const cutter = typeof id === "string" ? list.find((t) => t.id === id && t.kind === "cigar_cutter") : undefined;
     let man: ManName | null = null;
+    const kept = mem.cutterKept[side];
+    if (!cutter) kept.clear();
     if (cutter && isPlace(cutter.p)) {
+      for (const [name, from] of kept) if (dist(cutter.p, from) > CUTTER_REACH_M) kept.delete(name);
       let least = CUTTER_REACH_M;
       const near = (name: ManName, p: unknown) => {
         if (!isPlace(p)) return;
@@ -1022,7 +1031,10 @@ export const cutterHeard = (world: Readonly<World>, tick: number, tickHz: number
       for (const place of ownPlacesOf(world)) if (place.thing === "cigar" || place.thing === "toothpick") near(place.man, place.p);
     }
     const was = mem.cutterAt[side];
-    if (man !== null && man !== was && tick - mem.cutterEndedAt[side] >= TOUCH_AGAIN_SECONDS * tickHz) out.push({ kind: "cigar_cutter", man });
+    if (cutter && man !== null && man !== was && !kept.has(man) && tick - mem.cutterEndedAt[side] >= TOUCH_AGAIN_SECONDS * tickHz) {
+      out.push({ kind: "cigar_cutter", man });
+      kept.set(man, [...cutter.p]);
+    }
     if (man === null && was !== null) mem.cutterEndedAt[side] = tick;
     mem.cutterAt[side] = man;
   }
