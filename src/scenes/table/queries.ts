@@ -212,7 +212,8 @@ export const reachOf = (t: Thing, point: Vec3): number => reachTo(t, point);
  * A GLASS A MAN CARRIES (the lead's B8355 and B8358) the same: while he drinks it is measured in his hand
  * (glasshold.ts, `glassAimOf`), and a closing on the felt where it stood names nothing.
  */
-export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: FanAim | null = null, tick?: number): void => {
+export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: FanAim | null = null, tick?: number,
+  fineAt?: (t: Thing) => (Pose & { hidden: boolean }) | null): void => {
   let his: Thing | null = null;
   let hisAt: Vec3 | null = null;
   if (hand.holds !== null) {
@@ -222,6 +223,7 @@ export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: 
     const at = gripPointOf(hand.wrist);
     if (!Number.isFinite(at[0]) || !Number.isFinite(at[1]) || !Number.isFinite(at[2])) return;
     let best = Infinity;
+    let bestIsFine = false;
     // THE CARD UNDER THE PALM (the lead's B8372, Dec 16, 2026: "give the card actually visible under the
     // player's palm the grab unless a closer visible object is physically blocking it"). A card of a man's fan
     // is the sheet it is drawn as, turned as it is drawn (`aim.pose`), not a post about its middle: a hand on
@@ -253,9 +255,16 @@ export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: 
       // A card of a man's fan is where his body holds it on this tick, or face down in his row (fanhold.ts), and
       // not at its own place in the world, which no one sees. The card is not moved. With no place said for it
       // (no `aim`, no man, no port of his): its own place, as before.
-      const drawn = aim ? aim(t) : null;
-      const d = reachTo(drawn ? { ...t, p: drawn } : t, at);
-      if (d > HAND.grabRadiusM || d > best || (d === best && his !== null && t.p[1] <= his.p[1])) continue;
+      const fine = fineAt?.(t);
+      if (fine?.hidden) continue;
+      const drawn = fine?.p ?? aim?.(t) ?? null;
+      const d = reachTo(fine ? { ...t, p: fine.p, q: fine.q } : drawn ? { ...t, p: drawn } : t, at);
+      if (d > HAND.grabRadiusM || d > best) continue;
+      // If a riding fine ties, compare the heights at the same places we measured.
+      if (d === best && his !== null && (fine || bestIsFine
+        ? (drawn ?? t.p)[1] <= (hisAt ?? his.p)[1]
+        : t.p[1] <= his.p[1])) continue;
+      bestIsFine = !!fine;
       hisAt = drawn;
       best = d;
       his = t;

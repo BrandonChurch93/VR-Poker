@@ -22,6 +22,7 @@ import { hyp2, hyp3 } from "./hyp";
 import { qTurn } from "./kinds";
 import { fanAimIn } from "./fanhold";
 import { glassAimOf } from "./glasshold";
+import { drawnOnMove } from "./onmove";
 import { gripPointOf, sayGrabbed } from "./queries";
 import { SIM, clampInRoom, groundAt, halfOf, letFly, makeThing, radiusOf, tipped, wake } from "./things";
 
@@ -224,7 +225,14 @@ export const stepPeanuts = (world: World, tick: number, full = config.shop.peanu
     // The tick a hand closes from open: a closing on a man's own thing is told (queries.ts, sayGrabbed).
     const fan = fanAimIn(world, tick);
     const glass = glassAimOf(world, tick);
-    sayGrabbed(things, hand, (t) => fan(t) ?? glass(t), tick);
+    sayGrabbed(things, hand, (t) => fan(t) ?? glass(t), tick, t => {
+      // A collected fine can be standing in the world while it is still
+      // riding the collector's hand. Read the same tick as the cards and glass.
+      if (t.kind !== "stack" || t.data.mvKind !== "fine" || t.data.owedKind !== "fine" ||
+          t.data.owedTick !== t.data.mvFirst || t.owner !== t.data.mvSeat) return null;
+      const shown = drawnOnMove(world, t, tick);
+      return shown?.part === "rides" ? shown : null;
+    });
     if (hand.holds !== null) continue;
     const at = gripPointOf(hand.wrist);
     if (!at.every(Number.isFinite)) continue;
