@@ -1095,3 +1095,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
   MEASURED B11394: at the rest turn -22.482 deg no place of the 1 mm grid nearer than 412.0 mm is 5 mm clear (233,969 places). Bet, mouse and oracle files running. Nothing pushed but this note. A real headset is UNKNOWN.
 - 2:54 AM B11399 private scratch (a)+(b v2) on 63f1e925ddf: MEASURED 9 unmodified bet/line/let-go files 75 passed; MEASURED tests/table.award-early-pickup 1 failed | 42 passed (J), cause UNKNOWN, control on stock queued; hands.letgo-named 2 failed (2 failed on stock earlier).
   Scratch (c), the place asked at the arrival turn, is written and queued, not run. Nothing pushed but this note. A real headset is UNKNOWN.
+
+- 3:08 AM B11399 (d), private scratch, nothing landed. MEASURED on 63f1e925ddf + (a) + (d): tight file (8 rows) 2 failed | 6 passed; on 63f alone 4 failed | 4 passed. Rows 18/20/30 occupancy asserts pass with (a)+(d).
+- MEASURED: the 2 left red are my new wrist-bend assert on the card rows 30/31, 146.269 deg against the 75 bar, the same number on 63f alone and with (a)+(d). UNKNOWN yet whether my reading or the arm; being read now.
+- MEASURED: (d) alone 2 failed of rows 18/20/30 (pot money, (a)'s part). Unedited tests/table.namedplace on 63f alone 12 failed | 18 passed, so the 12 are 63f's, not (a)'s.
