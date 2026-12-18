@@ -54,6 +54,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 719, Dec 17, 2026, clock 8:45:59.505 PM MT. Decision needed: None. Delivered to Brandon. Five copies in play out/work/lead/Status719/attached: Working Looks 1988 Taking one card back in stereo, 1989 Carrying the first ten dollars, 1990 The second stack in hand, 1991 Twenty dollars called (736x184, B11172 diagnostic XRHand emulator); latest completed preview Table Test 43 Sal and the extinguisher (1280x720, 1.5 seconds, SHA256 29d8c6b026ed14d7a66a3ac614c8ee7f664f584983f7b61c4a5bf04454973858). Routine notification suppressed, none held.
+
 - Status 718, Dec 17, 2026, 8:30:29.535 PM MT. Decision needed: None. Direct to Brandon. Four copies in play out/work/lead/Status718/attached: Working Looks 1985 Splitting the same five after reconnecting, 1986 The replacement arrives, 1987 Four in hand and one on the felt (704x176; private B11168 emulator, not a headset); newest finished clip Table Test 43 Sal and the extinguisher (1280x720). Suppressed routine notification, no new hold.
 
 - Status 717, Dec 17, 2026, 8:14:03.020 PM MT. Decision needed: None. Delivered directly, five copies in play out/work/lead/Status717/attached. Working Looks 1981 Vince wins at showdown, 1982 After the payout, 1983 Help on the next hand, 1984 Leaving from the wrist guide (832x468), private desktop b6c3d6873, not the public build or a headset. Latest finished preview Table Test 43 Sal and the extinguisher, 1280x720, 45 frames at 30 fps, stereo 48 kHz, 1.50 s, SHA256 29d8c6b026ed14d7a66a3ac614c8ee7f664f584983f7b61c4a5bf04454973858. Routine notification suppressed, none held.
@@ -916,13 +918,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 17, 2026, 8:30 PM MT
+- Tick: Dec 17, 2026, 8:48 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 272 h 01 min (open); phase 4 272 h 01 min (open); phase 5 272 h 01 min (open); phase 6 47 h 16 min (open); phase 7 47 h 16 min (open).
-- Last status: Dec 17, 2026, 8:30 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 272 h 19 min (open); phase 4 272 h 19 min (open); phase 5 272 h 19 min (open); phase 6 47 h 35 min (open); phase 7 47 h 35 min (open).
+- Last status: Dec 17, 2026, 8:45 PM MT, 3 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -3508,6 +3510,12 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11164. MEASURED handoff out/work/phase7proof/B11164/red.log: fixed wrist could be fined when a man moved back into it. Trial with grip and real wrist withdrawal: 30/31, failed switch at Donnie's cheek, green.log. Require player movement before a stationary running tool counts a different part. Do not widen the cutter, change his hair map to match a test or suppress a deliberate stroke. Private source only.
 - B11169/70/71/72/73/74. Keep OP4 separate from the lead worktree and check the Sal controller route on both sides against the drawn hair. Keep the dialogue prefetch acyclic, the payment proofs separate and the chip-stack bottom above the rail. B11172 native audio first, a labelled diagnostic-only lower sample rate allowed only on a last rerun after a reserve stop; not sound or production proof. Verify the five allowed replacement items and free card return. Check the pinned no-siren nights before release. Gameplay only, no new audio purchases or second site.
 
+- B11175/76/77 (Dec 17, 8:48 PM MT). Keep the measured controller aim separate from a correct hair map. Require the cassette delivery to stand and be picked up again without going through other things. MEASURED under B11164 contacts1: 60/61; the player's slow pass from Donnie's mullet to his brow was lost. Compare travel by the hand to travel by the target on this grip; never charge repeatedly for a still hand. Recheck the actual route, not just the contact points.
+- B11178/79/80/81. Count a fine at its own transfer and an ante separately. Do not bless new tick numbers without proving the order of play. Reproduced 88.68 mm wrist step with Sal turning after a raise in film seed 22; keep 60 mm bar and all three variants. Check the first word and the stop in the player and not just the list of cues. The lead's focused speech run passed 37/37; no claim of a listening test.
+- B11182/83. Clear only still broken glass and its spills out of sight between hands. Require the desktop picture's actual angle and two valid head samples before adding the bottom of the picture as a safe edge. No free replacement. Check clearance and a real grip of a bought whiskey bottle on crowded felt and from the side, as well as the boombox.
+- B11184/85/86. Keep emulator, public and unit evidence distinct. MEASURED private B11172 diagnostic (46e350c47 + trial, seed 3199234265, non-shipping 24 kHz context): 1,417 custody samples, each 52 cards and $800 by summing seats and pot. At t8625..8626 a $20 call ($180 to $160, pot $100 to $120) passes play to Vince. New price to player t9167, not a payout. Public P, different seed 2349609619: 20 trusted events; A down t6986, $180 to $160, pot $90 to $110, Sal next through sample t7128. No interpolation across missing samples. Keep a native-rate replay on P and the next public night separate.
+- B11187/88. For independent join tests sent OP5 (51 paths, 417718 bytes, SHA256 3fb78551fef57e52ba337e932154f305466a78843c9c72fe01fef47c56fc97d2) against 5550eed4ac82b788fb36a75f84f7a4b894d713ec, not on top of OP4. It contains the contact and late-line candidates, not the unfinished Sal or shard work. Reverse apply check passes. A temporary-index write-tree could not find an unrelated promisor object; no commit from that index. For independent Sal tests authorized only read-only table model copies verified against handoff b70ff868d7aa7058e3049854cf3295517c82f48d and 355be474c1d1ccadcdd678a7dce0b8931a6f8abb. No new spend, deploy or Look lock.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3635,6 +3643,8 @@ none
 none
 
 ## Open items
+
+- Dec 17, 8:48 PM MT. Private handoff 68c1a4083, public P unchanged. Check slow and stationary contacts, controller aim and Sal payment, turn and rail clearance, cassette placement and the full replacement list, desktop shard cleanup, dialogue prefetch/word cut, siren audit, shader and joined regressions, public and simulated play. Hosted headset access and physical Quest results not demonstrated. No further paid work. MEASURED 842 ledger entries: 501 eleven_v4 rows 16,909 + 341 effects 8,498 = 25,407, 407 over 25,000. Offline plan counts 117 rows not kept costing 4,162 of the total.
 
 - Dec 17, 8:30 PM MT. Public P unchanged; no Look lock or freeze. Verify held touches, clippers switch, Sal side aim via controllers, late payment and money releases, cassette rest, prefetched speech and spoken cut points. STATED two pinned whole nights differ on b6c3d6873, check first divergence. Recheck combined build including shaders, signed-out game and XR visitor. Quest hardware UNKNOWN. No more paid calls: MEASURED 842 closed rows, 16,909 V4 + 8,498 effects = 25,407, 407 above 25,000.
 
@@ -4028,6 +4038,8 @@ none
 
 ## Running jobs
 
+- Dec 17, 8:48 PM MT. Lead B11175 geometry 2/2; B11164 contacts1 60/61, seated incomplete, neither running now. Lead B11170 78372 finished focused 37/37; 19122 broader regression started 8:44 PM, serial, in progress, nine rows need sparse audio files. Five exact files restored from HEAD, rerun affected suites separately. Local disk 368 MiB free after retiring an identical obsolete temporary check copy. No lead capture below 5 GB. Copy check 14/14 configured names, 15/15 SHA256, 16/16 matching Git blobs in tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798, all 24 guidance files match main.
+
 - Dec 17, 8:31 PM MT. Offline plan 53431 completed exit 0 after delayed polls, no calls. Lead B11164 walk 50038 and types2 95699 exit 124, inconclusive in memory pressure. Seated 44397 running (bounded); separate contacts1 23160 started 8:30:43 expected 150 s, hard stop 300 s. Next typecheck alone. No lead render under 5 GB. Checked 14 keys/15 SHA-256 sums/16 matching Git blobs from an out/ copy, approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. All 24 guidance files match main.
 
 - Dec 17, 8:15 PM MT. Lead B11169 tsc-at717.log empty, 29996 ended. B11140 78290, 240 s expected / 480 s limit, finished exit 1 in 247.53 s, two failed assertions. Disk 311 MiB, no lead capture below 5 GB. On a separate out/ copy, MEASURED all 14 keys, 15 SHA-256 sums, 16 blobs match tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. No more paid calls, ledger 25407/25000.
@@ -4349,6 +4361,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 17, 8:48 PM MT. Ten active by roster, deadlines tonight MT: talk_builder B11170/81 9:15, table_builder_twenty B11176/83 9:17, whole_hand_renderer B11174 9:25, men_builder B11171 9:35, puppet_state_investigator B11178/85 9:38, shop_wire_builder B11173/83 9:45, sal_scene_second B11179/80/88 9:49, shop_builder B11177 9:53, stereo_replay_builder B11186 9:55, whole_game_joiner B11184/87 9:58. Lead integrates and owns B11182. No cosmetics.
 
 - Dec 17, 8:30 PM MT. Ten active, due MT: shop_builder 8:33 B11164; puppet_state_investigator 8:35 B11139; sal_scene_second 8:52 B11166; table_builder_twenty 8:55 B11167; whole_game_joiner 9:08 B11169; talk_builder 9:15 B11170; whole_hand_renderer 9:25 B11174 audit; men_builder 9:35 B11171; shop_wire_builder 9:45 B11173; stereo_replay_builder 9:55 B11172. Lead owns integrated tests, src/shop/hears.ts and release.
 
@@ -6536,6 +6550,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 17, 8:48 PM MT. Status 719 journal and clock only on 221544f9f. Branch lead/b11105-coin-handoff stays separate; no Look lock or production change.
+
 - Dec 17, 8:31 PM MT. Status 718 and clock on 245edf836. Private staging at 68c1a4083; no player code in this journal commit.
 
 - Dec 17, 8:15 PM MT. MEASURED main 8da1a6cc1. Status 717 journal and clock only. Game staging line at 67b72c074, no change of the live address or Look lock.
@@ -6867,6 +6883,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 17, 8:48 PM MT. Status 719 delivered with four new pictures of the simulated call and Table Test 43. Clock 8:45:59.505 PM; Status 720 window 8:55:59.505 to 9:15:59.505 PM MT. Suppressed routine notice, no hold. Continued with verified audio fixtures, OP5, and the mouse cleanup route.
 
 - Dec 17, 8:30 PM MT. Status 718 delivered, three fresh hand-tracking pictures and Table Test 43, then stamped 8:30:29.535 PM. Status 719 window 8:40:29.535 to 9:00:29.535 PM MT. No held notice. Continue gameplay with quality paused, 0/36 h, 18 h reserved.
 
