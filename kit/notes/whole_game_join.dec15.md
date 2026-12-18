@@ -1000,3 +1000,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: keyed night seed 4 "call" stands at You:turn (hand 5, step 148): A pressed t22236 while his 4 change stacks were on the table's path (to t22297) is read as no move (moves.ts line 242); pressed again t22356 it is a push of 2.
 - MEASURED: call 2,3,5,6,7,8,11, bet 4-8, swap 96/1987/2/3 end lost_keys_hand, counts off 0, cards 52.
 - Next: private red test and a reader-only patch for the lead; then gate-hands. A real headset is UNKNOWN.
+
+- 6:56 PM MT. MEASURED: lead's private b29c85af28 has the same src tree (fdc4781b97c2) as my OP1; nothing of it pushed. OP1 tsc exit 0 on a clean tree; 5 files 36 tests passed.
+  Prompt census on that source, seeds 4, 96, 1987, 2, 3, "call" and "bet": 0 prompts over a busy roll, 1 over change (seed 4 call t22236, key kept, answered +62 ticks), 0 keys lost, counts off 0. Night lengths equal 5550eed4ac's on the 9 nights that ended there.
