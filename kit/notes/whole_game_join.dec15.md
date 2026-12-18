@@ -1010,3 +1010,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 7:27 PM MT. MEASURED on the lead's private b29c85af28, one key per prompt: a key is also lost after a shop debit. Seed 3 "call", lighter bought t8572: his A at t8725 meets the price stack in the air (stamp purchase, seat Sal, t8700-8820) and is never answered; same on 5550eed4ac.
   Of 16 nights with a buy on another seat's turn, 5 lose one key (4 over a price stack, 1 over a roll the purchase broke). 32 more nights (later presets, "bet" 22-31) lose none. No push for a wrong prompt, no second push.
   Traces sent (mails 2313, 2314). The lead holds the fixes (his B11154, B11158, B11160); his B11154 patch is applied privately here for the replay; nothing pushed but notes.
+
+- 7:40 PM B11158: lead's patch (sha256 5f812e8a…) on private trial OP3 46703a7160ba (not pushed). MEASURED: the 4 keys lost over a price stack (seed 4 bet t12860, seed 4 call t12766, seed 6 call t13486, seed 3 call t8725) each answered on the one press, +1 tick; LOST 0, stray 0, repeated 0. Remaining traces and controls running. A real headset is UNKNOWN.
