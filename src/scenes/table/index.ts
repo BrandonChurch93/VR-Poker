@@ -502,6 +502,35 @@ const paidThrough = (world: World, from: number, presses: readonly string[]): nu
 // `keys_won` and `keys_lost` are said by the game right after the push of the keys hand's pot: they go with it,
 // in the game's order (on this base the table shows nothing for them; the lead's B9502 gives them their cases).
 const NOTICES: ReadonlySet<GameEvent["kind"]> = new Set<GameEvent["kind"]>(["nudge_due", "line_said", "thing_done", "tell_shows", "tell_stops"]);
+// A short call caps the round. The excess is already the other seats' money
+// when the game publishes that call (seed 96, hand five: 18 in the pot, not
+// 19). Keep the next-step paths and stamps by showing the refunds with the
+// accepted payment, in game order. Never promote an unrelated return, a
+// purchase that emptied the player's pile, or the next turn.
+const refundedThrough = (list: readonly GameEvent[], paid: number): number => {
+  const move = list[paid - 1]!;
+  if (move.kind !== "move" || move.seat !== "You" || !move.allIn || move.move !== "call") return paid;
+  let i = paid;
+  while (i < list.length && NOTICES.has(list[i]!.kind)) {
+    if (list[i]!.tick !== move.tick || list[i]!.hand !== move.hand) return paid;
+    i++;
+  }
+  const all = list[i];
+  if (all?.kind !== "player_all_in" || all.by !== move.move || all.tick !== move.tick || all.hand !== move.hand ||
+      !Number.isInteger(all.amountStacks) || all.amountStacks < move.stacks) return paid;
+  const first = ++i;
+  const seats = new Set<ManName>();
+  while (i < list.length) {
+    const refund = list[i]!;
+    if (refund.kind !== "stacks_returned") break;
+    if (refund.tick !== move.tick || refund.hand !== move.hand || refund.seat === "You" || seats.has(refund.seat) ||
+        !Number.isInteger(refund.stacks) || refund.stacks <= 0) return paid;
+    seats.add(refund.seat);
+    i++;
+  }
+  return i > first ? i : paid;
+};
+
 const paidOutThrough = (list: readonly GameEvent[], from: number): number => {
   let k = from;
   for (let i = from; i < list.length; i++) {
@@ -585,8 +614,11 @@ export const showsSystem: System = {
     if (topped > 0) k = topped;
     else if (noticed > 0) k = noticed;
     else {
-      if (k < list.length) k = paidThrough(world, k, inputs.presses);
-      if (k < list.length) k = paidOutThrough(list, k);
+      if (k < list.length) {
+        const paid = paidThrough(world, k, inputs.presses);
+        const refunded = paid > k && paid < list.length ? refundedThrough(list, paid) : paid;
+        k = refunded > paid ? refunded : paidOutThrough(list, paid);
+      }
     }
     if (k === 0) return;
     const things = world.things;

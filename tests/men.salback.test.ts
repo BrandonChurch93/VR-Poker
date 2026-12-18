@@ -21,7 +21,7 @@
 // steps of his (it would go alone) is counted and asked to be none. The night's own deals seldom give one, so a
 // hand may be made as tests/table.awardride makes it: GIVE ("Sal=top,You=pair", the first deal of hand GIVE_HAND
 // by the game's own stackedDeck; no result, bet or order is written by this test).
-// Ticks are counted; nothing waits on wall time. Env: SEED (11), MOST_TICKS (35800), GIVE, GIVE_HAND (4).
+// Ticks are counted; nothing waits on wall time. Env: SEED (11), MOST_TICKS (35920), GIVE, GIVE_HAND (4).
 // MEASURED before the arm (the same stack, seed 11, sent on tick 35561): touch +47 by the clip's key, the let go
 // after his action's end, the hold 246.8 mm and the nearest bone 123.3 mm from the stack at the touch.
 // NOT READ HERE: whether a point of his hand stands in a stack. A headset: UNKNOWN.
@@ -138,7 +138,9 @@ describe("Sal sends money back with his hand on the stack", () => {
   });
   it(`night.first, seed ${process.env.SEED ?? 11}, both tiers: the hold at the touch, a bone of his hand at the stack on every tick to the let go, the let go inside his action, his wrist's step in the carry and on the way back`, async () => {
     const seed = Number(process.env.SEED ?? 11);
-    const MOST = Number(process.env.MOST_TICKS ?? 35800);
+    // On seed 11 the return starts at 35764. Include contact (35808), release
+    // (35812) and the walk back, not just the approach to Vince's stack.
+    const MOST = Number(process.env.MOST_TICKS ?? 35920);
     await readTheList();
     const seated = { rough: await seatThree("rough"), film: await seatThree("film", false) };
     const off = registerSalHandSteps(seated.rough.men.Sal as never, config);
@@ -240,6 +242,7 @@ describe("Sal sends money back with his hand on the stack", () => {
     }
     console.log(`MEASURED stacks of a return of several with no hand's steps of his (they go alone): ${[...alone].join("; ") || "none"}`);
     expect(all.length, "returned stacks with a hand's steps of Sal's").toBeGreaterThan(0);
+    expect(all.filter((r) => world.tick < r.end + r.back).map((r) => [r.id, r.end + r.back, world.tick]), "replay cut short before release and recovery").toEqual([]);
     expect([...alone], "stacks of a return of several that his hand does not take").toEqual([]);
     expect(all.filter((r) => !(r.touch >= r.sent && r.letGo > r.touch && r.letGo < r.until)).map((r) => `${r.id} sent ${r.sent} touch ${r.touch} let go ${r.letGo} action to ${r.until}`), "the touch after the stack is sent, the let go after the touch and inside his action").toEqual([]);
     expect(all.filter((r) => !(r.holdMm <= STEPS.touchMostM * 1000)).map((r) => `${r.id} ${r.holdMm.toFixed(1)}`), "holds over the bar at the touch").toEqual([]);
