@@ -978,3 +978,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: player's old payment rule (top-up, notice, the player's engine payment: shown 3) is the same on the base and with the patch.
 - MEASURED: autoplay-tick and noticed-push pins already red on 39021f5312, pass on 6cd0f3566; clock steps at shuffle_started (-70, -62, -68; -20), intervals same in all 18 rows. shortcut-tick red from the lead's patch (13 fewer lines said, 126 of 126 other events in order); one row's way 253 -> 250 ticks, cause UNKNOWN. No pin changed.
 - MEASURED: FXA whole night seed 3 exit 0; interrupted raise alone on CG 1 passed, 25.72 s.
+
+### 5:27 PM MT Dec 17 — B11068/B11088 (private, nothing pushed but this note)
+- MEASURED: FXA 9e2d434fcf58 seed 1987 whole night exit 0. Landing witnesses asked of each payment's own event (tests only, LW 8683fefa8f75): 6cd0f3566 8 passed, 39021f5312 8 passed, CG 7 passed 1 failed (keys' row 253, got 250).
+- MEASURED: the 3 ticks = Sal's "turn to the player" before "break a roll" on 39021f5312 (+4), absent on CG (+1); stack travel the same. Whether it belongs UNKNOWN.
+- Lead's bundle B11088 not imported: prerequisite 46e350c47c missing here. Browser visitor not run: under the 5,120 MiB floor. A real headset is UNKNOWN.
