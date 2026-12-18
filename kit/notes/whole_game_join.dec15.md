@@ -1238,3 +1238,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 1:28 PM MT heartbeat (B11797/B11801/B11813). MEASURED: the join.oneglass face red is not a hidden face: on stock T6, rough seed 2, all 64 offending ticks are Sal's five in his fan, 42 to 55 ticks after the game's hand_shown for him, marked showFrom, faceUp false, in "show his cards"; my checkout bd89d6abae0e is red the same way (seed 5 cut at 9400), so it is older than T6 (the walk's rule Dec 6, the show turn 51a193449 Dec 16).
 - MEASURED control: T6 with only dropWaiting(TURN_CALLS) left out gives bd89's seed 2 trace through the show (8308) and table.salshow 6 of 6; engine.ts put back. Seed 1's show moved 51 ticks by the ante nudge said on the game's nudge_due.
 - Scratch diffs written, not committed: an observer for the shown-and-held cards with negative controls (B11813), the show rows named by the game's event (B11801). Runs queued in my one lane. A real headset is UNKNOWN.
+
+- 1:35 PM MT heartbeat. MEASURED: B11813 scratch (T6 scratch, not committed): men.shownheld 8 of 8 rows, exit 0; join.oneglass.rough.2 whole night exit 0, 303 s, Sal within 60 degrees at 0 ticks, counted apart 316 ticks, at most 5 cards; rough.5 running.
+- MEASURED: men.salslideback red on T6 = commits 81b57e6dc, f37a588d7, 4ae39a5d92c7 (SH2, LH, PIN2) absent from T6 and the pin; 4ae39a5d92c7 passed 5 of 5 on Dec 17. Controls queued. Sent as mail 2412; patches asked by B11825.
+- UNKNOWN: a real headset. Nothing pushed but these notes; no tree changed.
