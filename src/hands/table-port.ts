@@ -83,6 +83,14 @@ const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.p
 // B8974: staked keys belong to the pot, including during a tied hand's re-deal.
 // The win gives them back where they lie. A loose set is never locked by location.
 const stakedKeys = (world: Readonly<World>, t: Thing) => t.kind === "keys" && world.game.view?.player?.hasKeys === false;
+// Hands run before stepBought. A coin already gathered will leave on this
+// step, even though it is still drawn on the felt. A cleanup request is
+// different: it must still yield to a new grip, a scoop or a turn of the head.
+const gatheredQuarter = (world: Readonly<World>, t: Thing): boolean =>
+  t.kind === "quarter" && t.heldBy === null &&
+  Array.isArray(world.shop.usedUp) && world.shop.usedUp.includes(t.id) &&
+  !(Array.isArray(world.shop.retireQuarters) && world.shop.retireQuarters.includes(t.id)) &&
+  (typeof t.data?.made === "string" || typeof t.data?.bought === "string");
 // A named bet can use the last stack even while the inactive hand is latched
 // around it. The table already processed that grip, then took the money. Invalidate
 // only the old receipt, not the piece: a NEW grab of the pot must still trigger B9.
@@ -432,7 +440,7 @@ export const realTablePort = (): TablePort => {
   // A named reverse stroke and an ordinary reach must agree. A surrendered
   // roll, staked keys and money still on its way are not available to either.
   const unavailable = (world: Readonly<World>, t: Thing): boolean =>
-    t.data?.broken === true || isBrokenRoll(t) || stakedKeys(world, t) || notYetThere(world, t);
+    t.data?.broken === true || isBrokenRoll(t) || stakedKeys(world, t) || notYetThere(world, t) || gatheredQuarter(world, t);
   const grabbableBy = (world: Readonly<World>, hand: HandSide | null): ThingShape[] => {
     const other: HandSide | null = hand === null ? null : hand === "left" ? "right" : "left";
     const out: ThingShape[] = [];
@@ -471,7 +479,7 @@ export const realTablePort = (): TablePort => {
       // (isBrokenRoll; the lead's B8733, B8758). While the table still has it held by the player (the lead's B8953
       // and B8958, Dec 16, 2026: "no detaching cash from someone still holding it"; rollways.ts, handOffHeldRolls)
       // the hand keeps it: it leaves that hand by the dealer's hand at it or by the player's own let go.
-      return t && t.data?.broken !== true && t.where !== "away" && t.where !== "man" && (!isBrokenRoll(t) || t.heldBy !== null) && !stakedKeys(world, t) && !reclaimedHold(world, t) ? seenShapeOf(world, t) : null;
+      return t && t.data?.broken !== true && t.where !== "away" && t.where !== "man" && (!isBrokenRoll(t) || t.heldBy !== null) && !stakedKeys(world, t) && !reclaimedHold(world, t) && !gatheredQuarter(world, t) ? seenShapeOf(world, t) : null;
     },
     near: (world, point, reach, hand) => {
       followShoves(world);

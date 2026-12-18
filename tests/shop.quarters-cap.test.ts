@@ -41,6 +41,9 @@
 //   A FELT HIT, THE HEAD AWAY BEFORE HIS REACH  the cap does not take it before he does: it is in the room until the
 //                              tick after his gathering names it, and his row names it; the second roll survives in full
 //   TAKEN UP AGAIN BEFORE HIS TOUCH  the player's again: he gathers nothing; in the hand it stays; let go unseen, the cap's
+//   HIS TOUCH AND THE PLAYER'S PINCH (in view)  the pinch closing on the tick his gathering names it (G): the player's,
+//                              no row of his. Closing on G+1: Donnie's, and the hand never names the missing quarter.
+//   A BUSY ARM, A SECOND HIT   wait for a free gesture, or restart the approach after the next coin lands
 //   OUT OF HIS REACH           not his: he gathers nothing; unseen at rest it is the cap's
 //   ON THE FLOOR               not his: he gathers nothing; unseen at rest it is the cap's (the floor by his seat is unseen)
 // THE RULE IS THE KIT'S: the oldest of the ones OUT OF VIEW goes. While the head turns, a newer one that leaves the view
@@ -51,7 +54,9 @@ import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import { stillInputs, type Thing, type Vec3 } from "../src/core/world";
 import { pinchPointLocal } from "../src/hands/skeleton";
+import { realTablePort } from "../src/hands/table-port";
 import { SEATS, TABLE } from "../src/scenes/table";
+import { gestureFree } from "../src/scenes/men/gesture";
 import { headSees, madeToRetire, type MadeLooseThing } from "../src/shop/buying";
 import { COINS } from "../src/shop/coins";
 
@@ -91,6 +96,14 @@ const night = () => {
   const left: { id: string; tick: number; seen: boolean; atRest: boolean; held: boolean; olderUnseen: number; seenThen: boolean }[] = [];
   /** Every tick on which a hand named a thing of world.things that has left the room. */
   const dangling: { tick: number; side: Side; id: string }[] = [];
+  /**
+   * Every row of Donnie's (world.shop.coinsTaken) as it first stood, and what is wrong with it: by src/shop/coins.ts a
+   * row names only quarters the table said hit him and no hand has had since, each at rest on the felt (not under it),
+   * in no hand, within COINS.reachM of his seat on the tick of the row, and each leaves the room on the next tick.
+   */
+  const receipts: { tick: number; ids: string[]; wrong: string[] }[] = [];
+  const hisByHit = new Set<string>();
+  let stood = new Map<string, { his: boolean; held: boolean; where: string; asleep: boolean; y: number; far: number }>();
   const step = () => {
     const before = coins().filter((t) => t.where !== "away").map((t) => ({ t, lay: [t.p[0], t.p[1], t.p[2]] as Vec3, seen: headSees(w.hands.head, t.p), atRest: t.asleep && (t.where === "table" || t.where === "floor"), held: t.heldBy !== null }));
     e.step(1);
@@ -112,6 +125,27 @@ const night = () => {
       if (h !== null && w.things.list.some((t) => t.id === h && t.where === "away")) dangling.push({ tick: w.tick, side: s, id: h });
     }
     if (w.things.happened.some((h) => h.what === "struck" && h.on === "rail")) rail = w.tick - 1;
+    for (const h of w.things.happened) if (h.what === "hit" && h.on === COINS.man) hisByHit.add(h.id);
+    for (const c of coins()) if (c.heldBy !== null) hisByHit.delete(c.id);
+    const now = new Map(coins().map((c) => [c.id, { his: hisByHit.has(c.id), held: c.heldBy !== null || SIDES.some((sd) => w.hands[sd].holds === c.id), where: c.where, asleep: c.asleep, y: c.p[1], far: Math.hypot(c.p[0] - SEATS.Donnie.at[0], c.p[2] - SEATS.Donnie.at[1]) }]));
+    for (const r of w.shop.coinsTaken ?? []) {
+      if (r.man !== COINS.man || receipts.some((x) => x.tick === r.tick)) continue;
+      // the row stands in the slice on the tick it names or the one after: each quarter as it was at the end of the tick it names
+      const then = r.tick === w.tick ? now : r.tick === w.tick - 1 ? stood : undefined, wrong: string[] = [];
+      if (!then) wrong.push(`first shown on tick ${w.tick}`);
+      for (const id of then ? r.ids : []) {
+        const c = then!.get(id);
+        if (!c) { wrong.push(`${id} is no quarter of the room`); continue; }
+        if (!c.his) wrong.push(`${id} did not hit him, or a hand has had it since`);
+        if (c.held) wrong.push(`${id} in a hand`);
+        if (!(c.where === "table" && c.asleep)) wrong.push(`${id} not at rest on the table (${c.where})`);
+        if (c.y < TABLE.feltY - 0.02) wrong.push(`${id} under the felt`);
+        if (c.far > COINS.reachM) wrong.push(`${id} out of his reach`);
+      }
+      receipts.push({ tick: r.tick, ids: [...r.ids], wrong });
+    }
+    for (const r of receipts) if (r.tick + 1 === w.tick) for (const id of r.ids) if (now.get(id)?.where !== "away") r.wrong.push(`${id} still in the room on the tick after`);
+    stood = now;
     const said = w.shop.usedUp ?? [];
     if (w.shop.retireQuarters) {
       expect(w.shop.retireQuarters.every(id => said.includes(id)), "every cleanup is also named in usedUp").toBe(true);
@@ -163,7 +197,7 @@ const night = () => {
   };
   const turn = (to: number, ticks = 120) => { const from = yaw; for (let i = 1; i <= ticks; i++) { yaw = from + ((to - from) * i) / ticks; step(); } };
   const toNextDeal = () => { ended = deal = 0; for (let i = 0; i < 18000 && !deal; i++) step(); return { ended, deal }; };
-  return { w, coins, loose, step, steps, go, reach, crack, turn, toNextDeal, left, asked, dangling, pinchTo: (v: number) => { pinch = v; }, pinchOf: (side: Side, v: number) => { if (side === "left") { leftOn = true; pinchL = v; } else pinch = v; },
+  return { w, coins, loose, step, steps, go, reach, crack, turn, toNextDeal, left, asked, dangling, receipts, pinchTo: (v: number) => { pinch = v; }, pinchOf: (side: Side, v: number) => { if (side === "left") { leftOn = true; pinchL = v; } else pinch = v; },
     /** The right hand's last three fingers: with the pinch at 1 too it is a fist (src/hands/system.ts, isFist). */
     gripTo: (v: number) => { grip = v; }, yawTo: (v: number) => { yaw = v; }, money: () => ({ asks, debited }) };
 };
@@ -419,6 +453,15 @@ const throwAtDonnie = (n: ReturnType<typeof night>, c: Thing, th: { mps: number;
   expect(hit, "the table said it hit Donnie").toBeGreaterThan(0);
   return hit;
 };
+/** Whether Donnie's arm is on its way to quarters now (world.shop.coinReach). */
+const reaching = (n: ReturnType<typeof night>): boolean => n.w.shop.coinReach !== undefined;
+/** Donnie's arm as the shop has it this tick (world.shop.coinReach: the quarters it goes to, when it set out, when it touches). */
+const hisArm = (n: ReturnType<typeof night>) => n.w.shop.coinReach;
+/** Whether Donnie is at no gesture of his own and counts no money now (the men's own state, src/scenes/men/gesture). */
+const donnieFree = (n: ReturnType<typeof night>): boolean => {
+  const d = n.w.men[COINS.man];
+  return !d.counter && gestureFree(d, n.w.tick);
+};
 /** After a throw: the quarter has come to rest. Where it lies, as the rows below tell the cases apart. */
 const comeToRest = (n: ReturnType<typeof night>, c: Thing) => {
   for (let i = 0; i < 120 && !(c.heldBy === null && c.asleep); i++) n.step();
@@ -579,6 +622,14 @@ describe("a loose quarter named to go, on the tick the table takes it (B11100, B
     expect(n.asked.filter((a) => a.tick === G).map((a) => a.id).sort(), "named on G: the first roll's nine").toEqual(o.firstIds);
     expect(n.w.shop.retireQuarters?.slice().sort(), "only his eight neighbours are conditional").toEqual(o.firstIds.filter(id => id !== c!.id));
     expect(n.left, "none gone on G").toEqual([]);
+    // While all nine are still on the felt, the mouse, both grips and a
+    // named target must agree on exactly which eight the player may save.
+    const port = realTablePort();
+    const eligible = o.firstIds.filter(id => id !== c!.id);
+    const firstRoll = (targets: { id: string }[]) => targets.map(t => t.id).filter(id => o.firstIds.includes(id)).sort();
+    expect(firstRoll(port.all(n.w)), "mouse").toEqual(eligible);
+    for (const side of SIDES) expect(firstRoll(port.near(n.w, c!.p, 3, side)), side).toEqual(eligible);
+    expect(o.firstIds.filter(id => port.shape(n.w, id) !== null), "named target").toEqual(eligible);
     // tick G+1: the head back
     n.yawTo(0);
     n.step();
@@ -606,6 +657,7 @@ describe("a loose quarter named to go, on the tick the table takes it (B11100, B
     n.yawTo(AWAY);
     n.step();
     expect(n.w.shop.reservedQuarters).toEqual([coin.id]);
+    expect(realTablePort().shape(n.w, coin.id)?.id, "a reach alone is not a completed pickup").toBe(coin.id);
     expect(n.w.shop.retireQuarters?.slice().sort()).toEqual(firstIds.filter(id => id !== coin.id));
     n.step();
     expect.soft(n.left.map(r => r.id).sort(), "eight neighbours clear during the reach").toEqual(firstIds.filter(id => id !== coin.id));
@@ -632,6 +684,7 @@ describe("a loose quarter named to go, on the tick the table takes it (B11100, B
     expect.soft(n.left.filter((l) => l.id === c!.id).map((l) => l.tick), "his quarter goes on the tick after his gathering, not before").toEqual([G + 1]);
     expect.soft(n.asked.filter((a) => a.id === c!.id).map((a) => a.tick).includes(G), "it is named on the tick of his gathering").toBe(true);
     expect.soft(takenByDonnie(n), "his row names it").toEqual([[c!.id]]);
+    expect.soft(n.receipts, "his one receipt, on G, names that quarter and no other; nothing wrong with it").toEqual([{ tick: G, ids: [c!.id], wrong: [] }]);
     expect.soft(n.left.filter((l) => l.id !== c!.id && (l.seen || !l.atRest || l.held)), "the others that went lay at rest, in no hand, unseen").toEqual([]);
     n.steps(60);
     expect(n.loose().map(t => t.id).sort(), "exactly the second roll survives").toEqual(n.coins().filter(t => rowOf(t) === o.second).map(t => t.id).sort());
@@ -645,9 +698,10 @@ describe("a loose quarter named to go, on the tick the table takes it (B11100, B
     expect(comeToRest(n, c!), "it lies at rest on the felt in his reach, in view").toEqual({ where: "table", asleep: true, onFelt: true, inReach: true, seen: true });
     n.go([c!.p[0], c!.p[1] + 0.12, c!.p[2]], 30, 1.5);
     n.go([c!.p[0], c!.p[1], c!.p[2]], 15, 0.6);
+    expect(reaching(n), "his arm is on its way").toBe(true);
     n.pinchOf("right", 1);
     for (let i = 0; i < 8 && n.w.hands.right.holds !== c!.id; i++) n.step();
-    expect([n.w.hands.right.holds, n.w.tick < G], "taken up again before his touch").toEqual([c!.id, true]);
+    expect([n.w.hands.right.holds, n.w.tick < G, reaching(n)], "taken up again before his touch; his arm is called off on that tick").toEqual([c!.id, true, false]);
     n.yawTo(AWAY);
     n.go(HOME, 60);
     for (let i = 0; i < 200 && n.w.tick < G + 60; i++) n.step();
@@ -659,7 +713,89 @@ describe("a loose quarter named to go, on the tick the table takes it (B11100, B
     for (let i = 0; i < 600 && at(c!) !== "away"; i++) { n.step(); if (rest < 0 && c!.heldBy === null && c!.asleep && at(c!) !== "away") rest = n.w.tick; }
     expect(n.asked.filter((a) => a.id === c!.id), "named once, at rest, in no hand, unseen").toEqual([{ id: c!.id, tick: rest, seen: false, atRest: true, held: false }]);
     n.steps(130);
-    expect([at(c!), takenByDonnie(n), n.loose().length, n.dangling, n.money()]).toEqual(["away", [], CAP, [], TWO]);
+    expect([at(c!), takenByDonnie(n), n.receipts, n.loose().length, n.dangling, n.money()]).toEqual(["away", [], [], CAP, [], TWO]);
+  }, 180000);
+
+  it.each([["ON THE TICK HIS GATHERING NAMES IT (G)", 0], ["ON THE TICK THE TABLE TAKES IT (G+1)", 1]] as const)(
+    "HIS TOUCH AND THE PLAYER'S PINCH, IN VIEW, %s: one of them has it; the hand never names a quarter that has left the room", (_name, late) => {
+    const o = twoRolls(1), { n } = o, [c] = o.picked;
+    const G = throwAtDonnie(n, c!, THROWS.felt, 30) + COINS.gatherTicks;
+    expect(comeToRest(n, c!), "it lies at rest on the felt in his reach, in view").toEqual({ where: "table", asleep: true, onFelt: true, inReach: true, seen: true });
+    // the open hand over it, waiting, while his arm comes
+    n.go([c!.p[0], c!.p[1] + 0.12, c!.p[2]], 30, 1.5);
+    n.go([c!.p[0], c!.p[1], c!.p[2]], 15, 0.6);
+    for (let i = 0; i < 200 && n.w.tick < G + late - 1; i++) n.step();
+    expect([n.w.tick, n.w.hands.right.holds, reaching(n) || late === 1], "the tick before the pinch closes: the hand open, his arm on its way").toEqual([G + late - 1, null, true]);
+    if (late === 1) expect([at(c!), n.asked.filter((a) => a.id === c!.id).map((a) => a.tick)], "named on G, still on the felt").toEqual(["table", [G]]);
+    n.pinchOf("right", 1);
+    const named: (string | null)[] = [], rows: string[][][] = [];
+    for (let i = 0; i < 8; i++) { n.step(); named.push(n.w.hands.right.holds); const r = takenByDonnie(n); if (r.length > 0) rows.push(r); }
+    expect.soft(n.dangling, "ticks on which the hand names a thing that has left the room").toEqual([]);
+    const players = at(c!) === "hand";
+    if (players) expect.soft([c!.heldBy, n.w.hands.right.holds, rows], "the player's: in the hand, no row of Donnie's").toEqual(["right", c!.id, []]);
+    else expect.soft([at(c!), named.includes(c!.id), rows.length > 0 && rows.every((r) => r.length === 1 && r[0]!.length === 1 && r[0]![0] === c!.id)], "Donnie's: gone, the hand never named it, his row names it").toEqual(["away", false, true]);
+    expect.soft(n.receipts, "his receipts: none if the player's, else the one on G naming that quarter; nothing wrong with it").toEqual(players ? [] : [{ tick: G, ids: [c!.id], wrong: [] }]);
+    expect.soft(players, "the player wins on G; Donnie has already committed the coin on G+1").toBe(late === 0);
+    expect.soft(n.left.filter((l) => l.id === c!.id).map((l) => l.tick)).toEqual(late === 0 ? [] : [G + 1]);
+    expect([n.left.filter((l) => l.id !== c!.id), n.money()]).toEqual([[], TWO]);
+  }, 180000);
+
+  it("HE IS AT A GESTURE OF HIS OWN WHEN IT COMES TO REST: no arm while he is busy; free, one whole approach; his one receipt names it", () => {
+    const o = twoRolls(1), { n } = o, [c] = o.picked;
+    // (762 ticks on: there he leans back at the hit, 24 ticks after it, and is busy past the tick his arm would set out)
+    n.steps(762);
+    const hit = throwAtDonnie(n, c!, THROWS.felt, 30);
+    expect(comeToRest(n, c!), "it lies at rest on the felt in his reach, in view").toEqual({ where: "table", asleep: true, onFelt: true, inReach: true, seen: true });
+    expect([donnieFree(n), reaching(n), n.w.tick >= hit + COINS.gatherTicks - COINS.approachTicks], "at rest, past the tick his arm sets out when free: he is busy, no arm").toEqual([false, false, true]);
+    let armed = 0;
+    for (let i = 0; i < 300 && !donnieFree(n); i++) { n.step(); if (!donnieFree(n) && reaching(n)) armed++; }
+    expect([armed, at(c!), c!.asleep, n.receipts, n.left], "while he is busy: no arm, it lies there, no receipt, nothing gone").toEqual([0, "table", true, [], []]);
+    const free = n.w.tick;
+    for (let i = 0; i < 8 && !reaching(n); i++) n.step();
+    const arm = hisArm(n)!;
+    expect([arm.ids, arm.touch - arm.since, arm.since >= free - 1, arm.touch + 1 > hit + COINS.gatherTicks], "free: his arm sets out to it, one whole approach, later than a free man's gathering").toEqual([[c!.id], COINS.approachTicks, true, true]);
+    for (let i = 0; i < 300 && n.w.tick < arm.touch + 2; i++) n.step();
+    expect.soft(n.receipts, "his one receipt, on the tick after his touch, names that quarter and no other; nothing wrong with it").toEqual([{ tick: arm.touch + 1, ids: [c!.id], wrong: [] }]);
+    expect([n.left.map((l) => [l.id, l.tick]), n.loose().length, n.dangling, n.money()]).toEqual([[[c!.id, arm.touch + 2]], 2 * CAP - 1, [], TWO]);
+  }, 180000);
+
+  it("A SECOND QUARTER HITS HIM WHILE HIS ARM IS ON ITS WAY, AND DROPS TO THE FLOOR: the arm is called off that tick; then one whole approach to the first; his one receipt names the first only", () => {
+    const o = twoRolls(2), { n } = o, [a, b] = o.picked;
+    // the left hand takes the second up and waits with it where a throw at him begins
+    const th = THROWS.felt, from: Vec3 = [0.35, th.fromY, 0.55], d = [SEATS.Donnie.at[0] - from[0], th.towardY - from[1], SEATS.Donnie.at[1] - from[2]], len = Math.hypot(d[0]!, d[1]!, d[2]!);
+    const u = d.map((x) => x / len), back = from.map((x, k) => x - (u[k]! * th.mps * 10) / config.clock.tickHz) as Vec3, on = from.map((x, k) => x + u[k]!) as Vec3;
+    n.reach([b!.p[0], b!.p[1], b!.p[2]], "left");
+    n.pinchOf("left", 1);
+    for (let i = 0; i < 8 && n.w.hands.left.holds !== b!.id; i++) n.step();
+    expect(n.w.hands.left.holds, "the second is in the left hand").toBe(b!.id);
+    n.go(back, 90, 0.8, "left");
+    // the right hand throws the first; it rests on the felt in his reach; his arm sets out
+    const hitA = throwAtDonnie(n, a!, THROWS.felt, 30);
+    expect(comeToRest(n, a!), "the first lies at rest on the felt in his reach, in view").toEqual({ where: "table", asleep: true, onFelt: true, inReach: true, seen: true });
+    while (n.w.tick < hitA + 45) n.step();
+    const first = hisArm(n)!;
+    expect([first?.ids, n.w.tick < first?.touch, n.w.hands.left.holds], "his arm is on its way to the first; the second still in the left hand").toEqual([[a!.id], true, b!.id]);
+    // the left hand throws the second at him
+    n.go(on, 10, th.mps, "left");
+    n.pinchOf("left", 0);
+    let hitB = -1, offOnHit = false, armedInAir = 0, restB = "";
+    for (let i = 0; i < 300 && n.w.tick < first.touch + 3; i++) {
+      if (i < 8) n.go(on, 1, th.mps, "left"); else n.go(HOME_LEFT, 1, 1, "left");
+      if (hitB < 0 && n.w.things.happened.some((h) => h.what === "hit" && h.id === b!.id && h.on === COINS.man)) { hitB = n.w.tick; offOnHit = !reaching(n); }
+      if (restB === "" && hitB > 0 && at(b!) !== "air" && at(b!) !== "hand") restB = at(b!);
+      if (hitB > 0 && restB === "" && reaching(n)) armedInAir++;
+    }
+    expect([hitB > 0 && hitB < first.touch, offOnHit, armedInAir, restB], "it hits him before his touch: the arm is off on that tick and until it first comes down; it comes down on the floor").toEqual([true, true, 0, "floor"]);
+    expect([at(a!), a!.asleep, n.receipts, n.left.filter((l) => l.id === a!.id)], "past the tick his first touch would have been: the first lies there, no receipt, not gone").toEqual(["table", true, [], []]);
+    const again = hisArm(n)!;
+    expect([again?.ids, again?.touch - again?.since, again?.since > hitB], "his arm has set out anew, to the first only, one whole approach").toEqual([[a!.id], COINS.approachTicks, true]);
+    for (let i = 0; i < 300 && n.w.tick < again.touch + 2; i++) n.go(HOME_LEFT, 1, 1, "left");
+    expect.soft(n.receipts, "his one receipt, on the tick after his touch, names the first and no other; nothing wrong with it").toEqual([{ tick: again.touch + 1, ids: [a!.id], wrong: [] }]);
+    expect.soft(n.left.filter((l) => l.id === a!.id).map((l) => l.tick), "the first goes on the tick after that").toEqual([again.touch + 2]);
+    // the second: on the floor by his seat, out of view: the cap's, never Donnie's
+    n.steps(130);
+    expect.soft(n.left.filter((l) => l.id === b!.id).map((l) => [l.seen, l.atRest, l.held]), "the second went as the cap's do: at rest, in no hand, unseen").toEqual([[false, true, false]]);
+    expect([n.receipts.length, n.left.filter((l) => l.id !== a!.id && l.id !== b!.id), n.loose().length, n.dangling, n.money()]).toEqual([1, [], 2 * CAP - 2, [], TWO]);
   }, 180000);
 
   it.each([["OUT OF HIS REACH", "far", { where: "table", asleep: true, onFelt: true, inReach: false, seen: true }], ["ON THE FLOOR", "floor", { where: "floor", asleep: true, onFelt: false, inReach: true, seen: false }]] as const)(
@@ -674,7 +810,7 @@ describe("a loose quarter named to go, on the tick the table takes it (B11100, B
     expect(n.w.tick < G - 20, "well before the tick his gathering would be").toBe(true);
     n.yawTo(AWAY);
     for (let i = 0; i < 300 && n.w.tick < G + 130; i++) watch();
-    expect(rows, "no row of Donnie's at any tick").toEqual([]);
+    expect([rows, n.receipts], "no row of Donnie's at any tick").toEqual([[], []]);
     expect(n.left.filter((l) => l.id === c!.id).map((l) => [l.seen, l.atRest, l.held]), "it went by the cap: at rest, in no hand, unseen").toEqual([[false, true, false]]);
     expect([n.left.length, n.left.filter((l) => l.seen || !l.atRest || l.held), n.loose().length, n.dangling, n.money()]).toEqual([CAP, [], CAP, [], TWO]);
   }, 180000);

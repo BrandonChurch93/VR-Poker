@@ -12,6 +12,7 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing } from "../src/core/world";
+import { realTablePort } from "../src/hands/table-port";
 import { TABLE, kindOf, makeThing, system } from "../src/scenes/table";
 
 const clock = clockNumbers();
@@ -126,6 +127,13 @@ describe("a bought thing a man takes and keeps (world.shop.taken; the shop's ask
     n.world.hands.right.holds = inHand.id;
     n.step(2);
     (n.world.shop as Word).usedUp = ["made.1.0", "made.1.2"];
+    const port = realTablePort();
+    expect(port.shape(n.world, inHand.id)?.id, "the current hold survives a stale request").toBe(inHand.id);
+    expect(port.shape(n.world, lies.id), "the loose one is already claimed").toBeNull();
+    expect(port.all(n.world).filter(t => t.kind === "quarter").map(t => t.id), "mouse").toEqual([other.id]);
+    for (const side of ["left", "right"] as const) {
+      expect(port.near(n.world, lies.p, 0.2, side).filter(t => t.kind === "quarter").map(t => t.id), side).toEqual([other.id]);
+    }
     n.step(1);
     expect(lies.where, "the named quarter on the felt").toBe("away");
     expect([inHand.where, inHand.heldBy], "the named quarter in the hand").toEqual(["hand", "right"]);
