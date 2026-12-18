@@ -1012,3 +1012,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
   Traces sent (mails 2313, 2314). The lead holds the fixes (his B11154, B11158, B11160); his B11154 patch is applied privately here for the replay; nothing pushed but notes.
 
 - 7:40 PM B11158: lead's patch (sha256 5f812e8a…) on private trial OP3 46703a7160ba (not pushed). MEASURED: the 4 keys lost over a price stack (seed 4 bet t12860, seed 4 call t12766, seed 6 call t13486, seed 3 call t8725) each answered on the one press, +1 tick; LOST 0, stray 0, repeated 0. Remaining traces and controls running. A real headset is UNKNOWN.
+
+- 7:54 PM B11158 on OP3 (private): MEASURED 18 census nights + 3 traces: LOST 0, stray 0, repeated 0; controls equal before; tsc exit 0; 70 tests passed (mail 2316; that mail said 14 nights, the count is 18). 16 more nights with peanuts on hand 3: 7 keys over a price stack, each read +1, LOST 0. Fine (gag.temper.sal.3) queued; refund, take_back, top_up UNKNOWN. A real headset is UNKNOWN.
