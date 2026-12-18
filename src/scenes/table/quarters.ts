@@ -3,6 +3,7 @@
 import type { HandInput, HandSide, Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { isFist } from "../../hands/system";
 import { handsTuning } from "../../hands/tuning";
+import { hyp3 } from "./hyp";
 import { kindOf, qTurn } from "./kinds";
 import { hold, reachOf, release, releaseTo } from "./queries";
 import { thingById, type HeadsSaid } from "./things";
@@ -18,7 +19,7 @@ export const quartersNear = (world: World, side: HandSide, id: string, input: Ha
   if (input.holds === undefined ? !isFist(input) : input.holds !== id || input.quarterFist !== id) return [];
   const other = world.hands[side === "left" ? "right" : "left"].holds;
   const reach = handsTuning.grabReachM;
-  const distance = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const distance = (a: Vec3, b: Vec3) => hyp3(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
   return world.things.list.filter(t => t !== first && t.id !== other && t.where === first.where && loose(t) &&
     distance(t.p, first.p) <= reach && reachOf(t, grip.p) <= reach);
 };

@@ -19,6 +19,7 @@
 // there is no such place, where the asked place is past the player's line (a wager's place is not changed), or
 // where the place found would be past it, off the felt, or at a thing that stands: the caller does what it did.
 import type { Thing } from "../../core/world";
+import { hyp2 } from "./hyp";
 import { KINDS, yawOf } from "./kinds";
 import { TABLE } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
@@ -149,7 +150,7 @@ export const inItsLayer = (list: readonly Thing[], self: Thing, x: number, z: nu
 /** How far from the table's middle the stack's farthest corner is at `at`, turned `yaw`. */
 const reachesOut = (at: Flat, yaw: number): number => {
   let most = 0;
-  for (const c of shapeAt(KINDS.stack!, at[0], at[1], yaw)) most = Math.max(most, Math.hypot(c[0], c[1]));
+  for (const c of shapeAt(KINDS.stack!, at[0], at[1], yaw)) most = Math.max(most, hyp2(c[0], c[1]));
   return most;
 };
 /**
@@ -180,7 +181,7 @@ export const railFreeNear = (
   list: readonly Thing[], self: Thing, yaw: number, clearAbove: (at: Flat) => boolean, work?: Work,
 ): Flat | null => {
   const [x, , z] = self.p;
-  const r = Math.hypot(x, z);
+  const r = hyp2(x, z);
   if (self.kind !== "stack" || self.owner !== "You" || self.heldBy === null ||
       !(r > TABLE.feltRadius && r <= TABLE.radius) || !Number.isFinite(yaw) || isPastLineOf("You", [x, z])) return null;
   if (work) work.read = 1;
@@ -206,7 +207,7 @@ export const railFreeNear = (
     const d = Math.min(lane, limit - 1e-9);
     if (d < inner) continue;
     const at: Flat = [d * Math.cos(angle), d * Math.sin(angle)];
-    if (Math.hypot(at[0] - x, at[1] - z) > length) continue;
+    if (hyp2(at[0] - x, at[1] - z) > length) continue;
     if (work) work.read = i + 1;
     const top = base + pileAt(list, self, at[0], at[1]);
     if (top > under + 1e-6 || !mayLie(list, self, at, yaw, top, edge)) continue;
@@ -253,7 +254,7 @@ export const wholeFreeNear = (list: readonly Thing[], self: Thing, x: number, z:
     }
     if (c.deep === 3) continue;
     for (const n of carriesClearOf(at, yaw, hit, out)) {
-      const d = Math.hypot(n[0] - x, n[1] - z);
+      const d = hyp2(n[0] - x, n[1] - z);
       if (d > far) continue;
       const key = `${n[0]},${n[1]}`;
       if (seen.has(key)) { if (out) out.same++; continue; }

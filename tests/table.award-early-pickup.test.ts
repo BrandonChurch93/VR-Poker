@@ -247,8 +247,14 @@ const play = async (aim: Aim, opt: Opt = {}): Promise<Rec> => {
   return rec;
 };
 
+// A replay holds every stack and both hands on every tick. Only the baselines
+// and the shared A pickup have more than one reader; release all other traces.
 const held = new Map<string, Promise<Rec>>();
-const once = (name: string, f: () => Promise<Rec>): Promise<Rec> => { if (!held.has(name)) held.set(name, f()); return held.get(name)!; };
+const once = (name: string, f: () => Promise<Rec>): Promise<Rec> => {
+  if (name !== "A" && name !== "first" && !name.startsWith("first.")) return f();
+  if (!held.has(name)) held.set(name, f());
+  return held.get(name)!;
+};
 const first = (seed = 7): Promise<Rec> => (seed === 7 ? once("first", () => play(null)) : once(`first.${seed}`, () => play(null, { seed })));
 const flat = (a: V3, b: V3): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
 const awardOf = (rec: Rec): One[] => rec.moves.filter((m) => m.kind === "pot" && m.sent >= rec.pushed).sort((a, b) => a.nth - b.nth);
