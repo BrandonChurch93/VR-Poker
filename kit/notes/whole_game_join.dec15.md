@@ -989,3 +989,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - Per-id landing witness + strict 253 control apart (tests only, LW4L d8814f12a8e7): 6cd0f3566 10 passed, 39021f5312 10 passed, lead's pin 9 passed 1 failed (strict control, 250).
 - MEASURED: 253 = 4 + 249, 250 = 1 + 249: the wait for Sal's body step (60 / 15), not travel. The +1 call = the night's last move inside the 30,000 ticks.
 - No browser (under floor). A real headset is UNKNOWN.
+
+- 5:51 PM B11115 tests-only trial (private, nothing pushed): MEASURED 11 passed on each of 1e9e6f0057, 6cd0f35660, 39021f5312; roll payment waits 1..4 give +250..+253, all four lie +249 of Sal's action; 148 one-tick controls, missed 0. Engine's night: 64 moves on 6cd0f35660, 65 on the later trees (my earlier 68/69 counted 4 ante rows). A real headset is UNKNOWN.
