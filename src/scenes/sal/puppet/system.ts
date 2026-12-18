@@ -42,7 +42,7 @@ import { FINE, TAKE_ACTION, fineArgs, fineAskOf, fineBendOf, fineOwn, makeSalFin
 import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakAgainWaits, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
 import { rollBreakReachAt } from "../built/rollbreak";
 
-import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
+import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, PUSH_LEAST_TICKS, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import { HOMING_STEPS, type Character } from "./character";
 import { forgetRest, keepRest, keptRest } from "./rides";
@@ -633,6 +633,16 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   /** The rest a turn of his rides on (`ridesForTest` above), and, within one step of his, the turn his slice named when the step began. */
   // The rest itself is kept by his slice in rides.ts, where api.ts reads it too.
   let riding: RideSet | null = null;
+  /**
+   * THE PAYMENT OF A RUN WHOLE (the lead's B11082; the run-out below): from its first step his slice names the tick
+   * the payment is drawn to (`whole`), for the drawers and the table's stamp, between his steps; every rule of his
+   * step reads the tick the run gave it (`short`), so it runs out, and his rest begins, where they always did.
+   */
+  let runPay: { action: string; since: number; short: number; whole: number } | null = null;
+  /** The payment whose end rides his rest now (the run-out below): on the step it ends his slice names, for the drawers, a rest come out of it. */
+  let runTail: { action: string; since: number } | null = null;
+  /** That rest named for the drawers: the step it was named on and the step it is the rest's own slice again (what the drawers go over from is kept BEFORES_LONG_STEPS). */
+  let runEase: { since: number; until: number } | null = null;
   const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number, cardOrderedAt?: number): void => {
     // The row he asked of the talk on this very step, for the laugh that begins with it (the record below).
     const askedNow = rawName === "laugh" ? askedRow : null;
@@ -827,6 +837,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // of its built row's 160. It is drawn its row's own length; what the game waits for (`busyUntil`) is not moved.
       const row = rowSeconds(ch.unit, name, v, args, me, undefined);
       if (row !== null) s.actionUntil = Math.max(s.actionUntil, T + Math.max(k, Math.floor(ticksOf(row, ctx) / k) * k));
+    }
+    runPay = null;
+    if (squeezed && ridesForTest.enabled && gatesByRows && !options.clipSteps && PUSH_LEAST_TICKS[name] !== undefined) {
+      const whole = T + puppetTicks(ticksOf(variantSeconds, ctx), k);
+      if (whole > s.actionUntil) runPay = { action: name, since: T, short: s.actionUntil, whole };
     }
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
@@ -1051,12 +1066,53 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // He rides his rest (`ridesForTest` above): a turn that has run out leaves the rest as it was; one that
     // goes on is put aside for this step, and the step reads the rest.
     riding = null;
+    if (runPay !== null && (runPay.action !== s.action || runPay.since !== s.actionSince)) runPay = null;
+    if (runPay !== null && s.actionUntil === runPay.whole) s.actionUntil = runPay.short;
     {
       const kept = keptRest(s);
+      if (runEase !== null && (!kept || kept.action !== "idle" || kept.since !== runEase.since || kept.action !== s.action || kept.since !== s.actionSince)) runEase = null;
       if (kept && (kept.action !== s.action || kept.since !== s.actionSince)) forgetRest(s);
-      else if (kept && T >= s.actionUntil) {
-        putSet(s, kept.rest);
+      else if (kept && T >= s.actionUntil && !(runEase !== null && T < runEase.until)) {
+        // THE PAYMENT OF A RUN WHOLE, ITS END (B11082, "no teleport or extra idle/release"). His rest began on the
+        // step the run gave the payment and is at home by now; drawn from it on this step his arm would go from the
+        // money to his rest in one step. For the drawers alone his slice names that rest as one come out of the
+        // payment on this step (its start, its way home, what was before it), for the ticks the rest's own way home
+        // took; nothing is started and nothing is drawn of the night's numbers, every rule of his step reads the
+        // rest as it stands, and after it the slice is the rest's again. It is named until the drawers have nothing
+        // left to go over from (BEFORES_LONG_STEPS), or to the start or the turn that comes first.
+        let ease: RideSet | null = null;
+        if (runTail !== null && runTail.action === s.action && runTail.since === s.actionSince && kept.rest.action === "idle") {
+          const rest = kept.rest as RideSet & { actionSince: number; actionUntil: number };
+          const was = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart, ...spanGiven(s.actionSince, s.actionUntil) };
+          const befores = beforesAfterStart([was, ...s.befores], T, k, ch.beforesKeepSteps);
+          const long: typeof s.beforesLong = [];
+          for (const b of [was, ...s.beforesLong]) {
+            long.push(b);
+            if (long.length >= befores.length && T - b.since >= BEFORES_LONG_STEPS * k) break;
+          }
+          ease = {
+            ...rest,
+            actionSince: T,
+            actionUntil: T + Math.max(k, rest.actionUntil - rest.actionSince),
+            from: fromOf(toldAt(s, T, ch, ctx.config)),
+            carried: [],
+            cutOf: null,
+            cut: false,
+            before: was,
+            befores,
+            beforesLong: long,
+          };
+        }
+        runTail = null;
+        runEase = null;
+        const rest = kept.rest;
+        putSet(s, rest);
         forgetRest(s);
+        if (ease !== null) {
+          keepRest(s, rest, "idle", T);
+          riding = ease;
+          runEase = { since: T, until: T + BEFORES_LONG_STEPS * k };
+        }
       } else if (kept) {
         riding = takeSet(s);
         putSet(s, kept.rest);
@@ -1501,7 +1557,20 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // An action he plays whole (`rideSteps`): it runs out here as it always did and his rest begins as it
       // always did; where its performance has steps left, they ride that rest from this step on.
       const steps = ridesForTest.enabled && options.rideSteps ? options.rideSteps(s, k) : null;
-      const whole = steps !== null && Number.isFinite(steps) ? s.actionSince + Math.floor(steps) * k : 0;
+      let whole = steps !== null && Number.isFinite(steps) ? s.actionSince + Math.floor(steps) * k : 0;
+      // THE PAYMENT OF A RUN WHOLE (the lead's B11082, Dec 17, 2026). The run's squeeze gave his payment its share
+      // (a call behind a top up: 24 ticks) and his hand's steps on the money are the performance's own (touch +20,
+      // let go later). MEASURED head 0cc6d2226, seed 9: his call 59808..59832, let go 59864, the two stacks on
+      // their way 16 and 19 ticks with no hand. It rides his rest, as the call of the ante does, to the tick it
+      // ends on when the game orders it alone: it runs out here as it always did, his rest begins as it always
+      // did, and nothing else of the night moves. Only a man whose built rows are read (ROWS_WHOLE_MEN) and who
+      // is drawn at the engine's ticks.
+      runTail = null;
+      if (whole === 0 && runPay !== null && runPay.action === s.action && runPay.since === s.actionSince && runPay.whole > T) {
+        whole = runPay.whole;
+        runTail = { action: s.action, since: s.actionSince };
+      }
+      runPay = null;
       const tail = whole > T ? { ...takeSet(s), actionUntil: whole } : null;
       start(s, "idle", [], T, world, ctx, k);
       if (tail !== null && s.action === "idle") {
@@ -1714,10 +1783,35 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // Else a turn asked for on this step begins, in his rest alone: nothing of his going, nothing of the
     // game's waiting on him. His rest is kept as it stands, and what the game reads of him (`busyUntil`, the
     // engine's end) stays the rest's.
-    if (riding !== null) {
+    if (runPay !== null && riding === null && runPay.action === s.action && runPay.since === s.actionSince && s.actionUntil === runPay.short) s.actionUntil = runPay.whole;
+    // The rest named out of a payment gives way to a turn asked on this step: the turn begins out of his rest, on the tick it begins in the same night.
+    // A TURN ASKED WHILE THAT REST IS STILL ON ITS WAY HOME (the lead's B11166, Dec 17, 2026). MEASURED on B v4 + P v6 +
+    // R v2, a turn to the player put into his inbox on the tick the ridden raise ends (seed 9 tick 30984, seed 22
+    // tick 34296): his elbow went 91.1 and 90.1 mm in that one step (asked 4, 8, 16 ticks later: 104.3, 119.2,
+    // 117.3 mm; 32 ticks later 17.4 mm), for the turn was drawn out of the rest that had been at home since the run
+    // gave the payment its end. For as long as the drawers still go over from the payment (BEFORES_STEPS) the turn
+    // begins on the same step out of the named rest as it is drawn, as it does out of the payment (below) and as the
+    // start of anything ordered of him in those ticks does (start(), "a start while he rides his rest"); the rest he
+    // rides on is the night's own, as it stands. After those steps the named rest is at home and gives way as before.
+    const easeAsked = riding !== null && runEase !== null && riding.action === "idle" && riding.actionSince === runEase.since && !!asked?.action && ridesForTest.enabled && s.action === "idle" && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0;
+    const easeGoes = easeAsked && runEase !== null && T - runEase.since < BEFORES_STEPS * k;
+    if (easeAsked && !easeGoes) {
+      riding = null;
+      runEase = null;
+      forgetRest(s);
+    }
+    // A TURN ASKED WHILE THE PAYMENT OF A RUN RIDES HIS REST (the lead's B11141). MEASURED on P v5, seed 9, a turn put
+    // into his inbox for the steps 30968 and 30980 of his raise 30928 (run out 30956, ridden to 30984): the night
+    // without the ride begins it on that step, out of his rest; with the ride it was never begun. It begins on that
+    // step here too, on the same conditions as below, and out of the payment as it is drawn: the start ends the ride
+    // (start(), "a start while he rides his rest"), as the start of anything ordered of him in those ticks does.
+    const runRides = riding !== null && runTail !== null && riding.action === runTail.action && riding.actionSince === runTail.since;
+    const turnBegins = asked?.action && ridesForTest.enabled && s.action === "idle" && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0;
+    if (riding !== null && !((runRides || easeGoes) && turnBegins)) {
       putSet(s, riding);
       riding = null;
-    } else if (asked?.action && ridesForTest.enabled && s.action === "idle" && musts.length === 0 && s.queue.length === 0 && s.awaits.length === 0) {
+    } else if (asked?.action && turnBegins) {
+      if (easeGoes) runEase = null;
       const rest = takeSet(s);
       const busy = s.busyUntil;
       const engine = (s as { engineUntil?: number }).engineUntil;

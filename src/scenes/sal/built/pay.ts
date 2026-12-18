@@ -362,19 +362,20 @@ const _none = new THREE.Vector3();
  * so the ends of his fingers are on the place asked; his hand keeps the turn the pose gives it. Returns how far
  * they are left from it, metres. Null where the body has no skin to read (he is drawn as the pose has him).
  */
-export const makePayArm = (root: THREE.Object3D): ((pay: Readonly<PayHold>) => number) | null => {
+export const makePayArm = (root: THREE.Object3D): ((pay: Readonly<PayHold>, returning?: boolean) => number) | null => {
   const half = kindOf("stack").size.map((v) => v / 2);
   const upper = root.getObjectByName("upper_arm_R");
   const fore = root.getObjectByName("forearm_R");
   const hand = root.getObjectByName("hand_R");
   const tips = makePayTips(root);
   if (!upper || !fore || !hand || !tips) return null;
-  return (pay) => {
+  return (pay, returning = false) => {
     if (!tips.at(_tips)) return 0;
     hand.getWorldPosition(_wrist);
     hand.getWorldQuaternion(_turn);
     // The wrist goes as far as the ends of his fingers have to: the hand keeps its turn, so they keep their place in it.
     _by.set(pay.hold[0], pay.hold[1], pay.hold[2]).sub(_tips).multiplyScalar(pay.share);
+    const travelY = _by.y;
     // And no further down than the highest stack standing under his hand (a pile beside the one he takes from,
     // higher than it): his hand goes with its turn, so it is read before his arm is turned.
     _by.y += tips.liftOver(pay.under, half, _by);
@@ -390,6 +391,14 @@ export const makePayArm = (root: THREE.Object3D): ((pay: Readonly<PayHold>) => n
       const more = tips.liftOver(pay.under, half, _none);
       if (more <= 0) break;
       _by.y += more;
+    }
+    // The pile lift is an extra displacement, not part of the hold. During a
+    // return the standing-prop guard takes over from it. Ease the *total* lift
+    // (including all forearm corrections) rather than scaling each iteration.
+    if (returning && pay.share < 1 && _by.y > travelY) {
+      _by.y = travelY + (_by.y - travelY) * pay.share;
+      solveArm(upper, fore, hand, _to.copy(_wrist).add(_by), _turn);
+      upper.updateMatrixWorld(true);
     }
     if (pay.share < 1 || !read) return 0;
     return _tips.distanceTo(_to.set(pay.hold[0], pay.hold[1], pay.hold[2]));

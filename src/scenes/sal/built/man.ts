@@ -3161,8 +3161,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // on his body's whole steps: with his chest still the step's own (his arms ride the live chest from the next
     // lines on, as they did), and BEFORE the clear of his standing money, which has the last word.
     let payIds: readonly string[] | null = null;
+    const outOfRaise = blendBaseAction === "raise" && (s.action === "idle" || s.action === "turn to the player" || s.action === "turn to a man");
     if (!play && (!servePlan || payBesideServe) && !fineStep && payArm && payNow) {
-      payArm(payNow);
+      payArm(payNow, outOfRaise);
       payIds = payNow.ids;
     }
     if (stepRead) {
@@ -3221,6 +3222,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               .map((m) => ({ ...m, share: moneyShareByStep(m, lastStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) }))
               .filter((m) => m.share > 0)
               .sort((x, y) => y.share - x.share);
+      // Keep the elbow arcing over the stacks while he turns away from a
+      // completed raise. The turn's own blend is zero at the start and one
+      // at the end, so there is no stored previous frame or delayed turn.
+      if (outOfRaise && s.action !== "idle" && !fineStep && !play && salStacksTopY > feltY) {
+        const u = blendChain[0]!.weight;
+        sipRig.poseRightClear(0.36, 0, 2 * u * (1 - u));
+      }
       if (way.length === 0 || clearBones.length === 0) {
         if (sipRig.clearRightStandingProps(clearWorld)) {
           wristGuard.apply();

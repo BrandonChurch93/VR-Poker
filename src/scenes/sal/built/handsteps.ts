@@ -8,11 +8,11 @@
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { Vec3 } from "../../../core/world";
-import { registerHandSteps, registerOwnBreak, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
+import { registerHandSteps, registerOwnBreak, STEPS, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
 import type { BuiltSal } from "./man";
 import { HOME_PERFORMANCE, playedFor, stepTicksOf } from "./played";
 import { makeSalFineGiver } from "./fine";
-import { paidTrack, payStepsOf } from "./pay";
+import { PAY, paidTrack, payStepsOf } from "./pay";
 import { ownCallStepsOf, takesOwnCall } from "./owncall";
 import { isSalOwnRollMove, salOwnAnteTakes, salOwnRaiseLyingTakes, salOwnRaiseTakes, salOwnRollStepsOf } from "./ownroll";
 import { DRAW_PICK, DRAW_UP, DRAW_SELF, DRAW_TO, drawOf, drawPacket, drawVariant } from "../draw";
@@ -211,6 +211,68 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
     };
   };
 
+  /**
+   * THE CUT-SHORT PAYMENT (the lead's B10930, Dec 17, 2026: "Track both give and draw to the SAME actual
+   * performance window... only for the cut-short ante/bet/call shapes, not a global retime").
+   *
+   * MEASURED (a12ee0750a, night.first, seed 3, three givers): his ante of 81696 is 52 ticks long and its clip
+   * (push-a-bet.2) lets go on step 17, +68; his call of 73056 is 52 ticks and call.3 lets go on step 14, +56.
+   * The steps said the clip's let go, the table cut the move on his action's last tick, and the stack left
+   * his hand in the middle of the carry (175 mm over the felt) and went on alone while his body was the next
+   * action's.
+   *
+   * Where the move says the tick his action ends and the clip's let go is after it, the let go is the last
+   * whole step his body shows of that action, and the carry from the touch to it goes along the clip's own way
+   * (the same places, corners and all, at an even pace): the whole of it where the carry's pace allows, else
+   * as far as that pace takes it (8 mm a tick: 224 mm in 28 ticks), and the stack is let go there. The touch is the clip's own tick, as before: his reach is not made shorter.
+   * A closed form of the move alone. Null where it does not apply (the steps are then as they were): a move
+   * that does not say its action's end, a let go inside the action, or no tick left to carry in.
+   */
+  const makeShortSteps = (pts: readonly Vec3[], move: Readonly<HandMove>, touchStep: number, letGoStep: number): HandSteps | null => {
+    const until = (move as { actionUntil?: number }).actionUntil;
+    if (typeof until !== "number" || !Number.isFinite(until) || until <= move.actionSince) return null;
+    if (!(move.actionSince + letGoStep * k > until)) return null;
+    const touch = Math.max(move.first, move.actionSince + touchStep * k);
+    const letGo = move.actionSince + Math.floor((until - 1 - move.actionSince) / k) * k;
+    const from = touch - move.actionSince;
+    if (!(letGo > touch) || !(letGoStep * k > from)) return null;
+    // The way from the touch to the clip's let go: the place at the touch, then the place on each of the clip's
+    // steps after it (the track is straight between its steps, so these are all of its corners), by distance.
+    const way: Vec3[] = [sampleTrack(pts, move.actionSince, k, move.actionSince + from)];
+    const gone: number[] = [0];
+    for (let step = Math.floor(from / k) + 1; step <= letGoStep; step++) {
+      const p = sampleTrack(pts, move.actionSince, k, move.actionSince + step * k);
+      gone.push(gone[gone.length - 1]! + dist3(way[way.length - 1]!, p));
+      way.push(p);
+    }
+    // How far along it the carry gets: the whole of it, or as far as its pace takes it in the ticks left. The pace
+    // is under both of these:
+    //   ./pay.ts, `carryPerTickM` (the headroom under the 60 mm bound on a four-tick wrist step), a hair under it
+    //     (one part in 1e9), so ./pay.ts's sharing of a carry with a leap over it, which goes straight between the
+    //     ticks' places and so across the way's corners, leaves this even pace as it is;
+    //   the table's 30 mm at the hand (`STEPS.touchMostM`): his hand stands on his body's whole steps and the stack
+    //     goes on by ticks, so on the last tick before a step the stack is k - 1 ticks of the pace ahead of his
+    //     fingers, and `cupM` under them (MEASURED at 11 mm a tick: his fingers' ends 32.8 mm from the stack at +47).
+    const pace = Math.min(PAY.carryPerTickM * (1 - 1e-9), k > 1 ? (STEPS.touchMostM - PAY.cupM) / (k - 1) : Infinity);
+    const far = Math.min(gone[gone.length - 1]!, pace * (letGo - touch));
+    if (!(far > 0)) return null;
+    // The place `m` metres along the way: on the way itself, corners and all, at an even pace.
+    const along = (m: number): Vec3 => {
+      let i = 1;
+      while (i < way.length - 1 && gone[i]! < m) i++;
+      const a = way[i - 1]!, b = way[i]!;
+      const len = gone[i]! - gone[i - 1]!;
+      const u = len > 0 ? Math.min(1, Math.max(0, (m - gone[i - 1]!) / len)) : 0;
+      return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+    };
+    return {
+      touch,
+      letGo,
+      holdAt: (tick: number): Vec3 =>
+        tick <= touch ? sampleTrack(pts, move.actionSince, k, tick) : along(tick >= letGo ? far : (far * (tick - touch)) / (letGo - touch)),
+    };
+  };
+
   return (move: Readonly<HandMove>): HandSteps | null => {
     if (move.seat !== "Sal") return null;
 
@@ -364,8 +426,22 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       if (letGoStep < touchStep) return null;
       const squeezeTicks = clipName === "sal.action.call.2" ? Math.max(1, Math.round(0.9 * clk.tickHz) - 2) : undefined;
       if (ownPush) return salOwnRollStepsOf(move, makeSteps(track, "R", move, touchStep, letGoStep), k, clipName);
+      // THE CUT-SHORT PAYMENT (the lead's B10930, Dec 17, 2026): an ante, a bet or a call whose clip lets go after
+      // his action's last tick (push-a-bet.2 at +68 and call.3 at +56 of 52) is given inside the action's own window.
+      const short = squeezeTicks === undefined && move.kind !== "raise" ? makeShortSteps(track.R, move, touchStep, letGoStep) : null;
       // His hold is over the stack he takes up, where it lies (./pay.ts; the lead's B8339).
-      return payStepsOf(makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), move);
+      // THE TOSS ON THE TICK HIS ACTION ENDS (the lead's B11141, R-b and B11141c, Dec 17, 2026). raise.3 ("tosses
+      // chips in") has its toss on step 14, +56, the tick his raise of 56 ticks ends: his body never shows that step.
+      // MEASURED head 0cc6d2226, seeds 3 and 9: on that tick the stack was drawn at that step's place, 10.3 mm back
+      // from where it was a tick before, under a slice that names his rest, and went on from there. A toss whose
+      // tick is the tick his action ends leaves his hand on the last tick of that action, from where the stack is
+      // held then: the tick ./pay.ts already has his hand on the stack to (min(let go, until - 1)). Every place of
+      // the stack and every pose of his to that tick is as it was; nothing of his action, its length or the game is
+      // read anew.
+      const tossed = heldStepOf(keys, (p) => p === "chips_toss", grabIdx + 1) === letGoStep;
+      const lastHeld = move.actionUntil !== undefined && Number.isFinite(move.actionUntil) ? move.actionUntil - 1 : NaN;
+      const paid = payStepsOf(short ?? makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), move);
+      return tossed && paid.letGo === move.actionUntil && lastHeld > paid.touch ? { ...paid, letGo: lastHeld } : paid;
     }
 
     // 5. FOLD ("fold")
