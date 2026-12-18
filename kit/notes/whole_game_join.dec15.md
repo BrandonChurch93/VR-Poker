@@ -1185,3 +1185,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 ### 9:43 AM heartbeat (B11682 done, mails 2392 and 2393; private, nothing pushed but notes)
 - MEASURED with C5 on exact T1 scratch, frozen 633: the 8 other mouse files 67 passed; sleeve to sleeve least 76.4 mm in the reach; stack.You.8 rests 6.2 mm from the base's place, turned 24.0 deg; events line equal to the base.
 - End state: no test running, queue empty, T1 scratch restored, no stock file changed. A real headset is UNKNOWN.
+
+### 9:59 AM heartbeat (B11693, private scratch, nothing pushed but notes)
+- Fresh exact T1 tarball (sha256 581ba502...) plus the lead's 17-file slice (sha256 c5243126...) in a RAM scratch folder; tsc exit 0. MEASURED so far on it: the slice's own 5 test files 72 passed; 5 keys files 24 passed; 4 reset files 25 passed; 6 game files 84 passed, 1 failed on a kept file the slice does not carry (out/night/nights.json).
+- MEASURED probe: keys offered, staked by mouse, tied, dealt again, won, hand 3 started, on the real table against the real game, no driver failure. Hostcheck and the browser determinism tool are not run on this host (no build, no browser here). A real headset is UNKNOWN.
