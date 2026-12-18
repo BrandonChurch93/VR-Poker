@@ -35,6 +35,7 @@ import { owedStacksOf } from "../src/scenes/table/owed";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { readTheList } from "../src/sound/testing/listread";
+import { landingWitness } from "./table.landing.witness";
 
 const SEED = 3;
 const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
@@ -63,6 +64,8 @@ describe("a notice before one man's push (B9614)", () => {
     const engine = night.engine;
     const w = engine.world as World;
     const off: string[] = [];
+    const spentOn: number[] = [];
+    const witness = landingWitness();
     let due = -1, pressed = -1;
     let call: { tick: number; stacks: number; his: Set<string>; ids: string[]; begun: number; lies: number } | null = null;
     for (let i = 0; i < 11_400 && !w.game.over; i++) {
@@ -82,7 +85,9 @@ describe("a notice before one man's push (B9614)", () => {
         call.ids = w.things.list.filter((t) => t.data.spot === "pot" && call!.his.has(t.id)).map((t) => t.id);
         call.begun = Math.min(...call.ids.map((id) => Number(w.things.list.find((t) => t.id === id)!.data.pathT0)));
       }
+      if (call) witness.see(w.things.list, call.ids, tick);
       if (call && call.lies < 0 && call.tick < tick && call.ids.length > 0 && call.ids.every((id) => w.things.list.find((t) => t.id === id)?.data.path !== true)) call.lies = tick;
+      if (hs.some((h) => h.kind === "money_spent")) spentOn.push(tick);
       const k = hs.findIndex((h) => h.kind === "move" && h.seat !== "You" && (h.stacks ?? 0) > 0);
       if (!call && pressed > 0 && k > 0 && hs.slice(0, k).every((h) => h.kind === "thing_done")) call = { tick, stacks: hs[k]!.stacks!, his, ids: [], begun: -1, lies: -1 };
     }
@@ -90,9 +95,21 @@ describe("a notice before one man's push (B9614)", () => {
     console.log(`B9614 night: ${w.tick} ticks, the lighter pressed on tick ${pressed}; ticks off ${off.length}${off.length ? ":\n" + off.join("\n") : ""}`);
     console.log(`B9614 the call after the notice: ${JSON.stringify(call && [call.tick, call.ids.length, call.begun, call.lies])} (${call?.ids.join(", ")})`);
     expect(pressed).toBeGreaterThan(0);
-    expect(call && [call.tick, call.ids.length, call.begun, call.lies]).toEqual(CALL);
+    // TIED TO EACH PAYMENT'S OWN EVENT (the lead's B11033 and B11068, Dec 17, 2026: "Do not move magic stamps, use
+    // the observed event, same route and landing intervals"; "not accepting any travel time"). The tick the game
+    // says a payment on is the night's clock, which a line or a shuffle elsewhere moves; what is this road's is
+    // asked of the payment's own event: its stacks, the ticks from the game's tick to its way's first, and its
+    // way's length to the tick all of them lie. The calendar above is not changed and no way's length is let go.
+    expect(call && [call.ids.length, call.begun - call.tick, call.lies - call.begun]).toEqual([CALL[1], CALL[2] - CALL[0], CALL[3] - CALL[2]]);
     expect(call!.stacks).toBe(CALL[1]);
-    expect(off.map((x) => x.split(":")[0]), "ticks off: only the buy's own money, which is not this road's").toEqual([`t${BUY_TICK}`]);
+    // EACH STACK, BY ITS ID (the lead's B11068 and B11091: "each id, count, landing, no late or detached contact";
+    // "Report timings for the actual action and each way rather than bless a new literal"). The rows are said, not
+    // held to a number; what is held is that each stack of each payment went a way, lay on its own way's end, on
+    // the table as the pot's, in no hand, and no way of a hand's piece began more than a step before its action.
+    console.log(`B11091 the call after the notice, ${call!.ids.length} stack(s), from its own tick:\n  ${witness.rows(call!.ids, call!.tick).join("\n  ")}`);
+    expect(witness.faults(call!.ids), "stacks of the call gone, late, early, detached, in a hand or before their action").toEqual([]);
+    expect(off.map((x) => x.split(":")[0]), "ticks off: only the buy's own money, which is not this road's").toEqual(spentOn.map((t) => `t${t}`));
+    expect(spentOn.length, `ticks the game said money spent on (the buy; ${BUY_TICK} when measured)`).toBe(1);
     expect(off[0]).toContain("money_spent");
   }, 900_000);
 
