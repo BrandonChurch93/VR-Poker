@@ -65,6 +65,8 @@ const manifestAsks = new Map<string, number>();
  * (persisted) forgets. See watchPageShutdown.
  */
 const manifestLost = new Map<string, Promise<PackManifest | null>>();
+/** B11579 (trial). The first faces packs kept as none because their own file failed of the line alone (getFacesPack, B). */
+const facesLost = new Map<string, Promise<FacesPack | null>>();
 /** The bases whose manifest the site itself answered for (not ok and below 500, its own page, not JSON, not taken): never asked afresh. */
 const manifestSaidNo = new Set<string>();
 let packGeneration = 0;
@@ -186,9 +188,19 @@ const baseFromUrl = (url: string): string => {
   return "./";
 };
 
-const fetchJsonSafe = async <T>(url: string, trackBytes = false): Promise<T | null> => {
+/**
+ * B11616 (trial). How the asks of ONE request for the first faces file went: `word` is set at the first ask at
+ * which the site itself answered (any status under 500, with a body that is a pack or not). One note is made per
+ * request (getFacesRaw) and is reached only through that request's own promise and the closure of getFacesPack:
+ * no other request, file, generation or reset can read or write it. Audio and every other ask pass none.
+ */
+type AskNote = { word: boolean };
+const facesAskNotes = new WeakMap<Promise<Uint8Array | null>, AskNote>();
+
+const fetchJsonSafe = async <T>(url: string, trackBytes = false, note?: AskNote): Promise<T | null> => {
   try {
     const res = await fetch(url);
+    if (note && res.status < 500) note.word = true;
     if (!res.ok) return null;
     if ((res.headers.get("content-type") ?? "").startsWith("text/html")) return null;
     if (!trackBytes) return (await res.json()) as T;
@@ -274,6 +286,9 @@ export const watchPageShutdown = (): void => {
       manifestRetryAt.delete(b);
     }
     manifestLost.clear();
+    // B11579 (trial): the same for a first faces pack lost to the line alone. Nothing is asked here.
+    for (const [b, p] of facesLost) if (facesPackCache.get(b) === p) facesPackCache.delete(b);
+    facesLost.clear();
     // B11524 (trial): the sound's loader is told too; it asks nothing here either (src/sound/loader.ts, broughtBack).
     for (const heard of [...broughtBackHeard]) heard();
   });
@@ -341,10 +356,11 @@ export const getPackManifest = (base = "./"): Promise<PackManifest | null> => {
 export const needsPacks = async (base: string): Promise<boolean> =>
   embedded() || !!(await getPackManifest(base))?.compact;
 
-const fetchBytesSafe = async (url: string, reload = false): Promise<Uint8Array | null> => {
+const fetchBytesSafe = async (url: string, reload = false, note?: AskNote): Promise<Uint8Array | null> => {
   const generation = packGeneration;
   try {
     const res = reload ? await fetch(url, { cache: "reload" }) : await fetch(url);
+    if (note && res.status < 500) note.word = true;
     if (!res.ok) return null;
     if ((res.headers.get("content-type") ?? "").toLowerCase().startsWith("text/html")) return null;
     return await readResponseBytes(res, generation);
@@ -364,7 +380,9 @@ const getFacesRaw = (base = "./"): Promise<Uint8Array | null> => {
   const b = normBase(base);
   const hit = facesRawCache.get(b);
   if (hit) return hit;
-  const p = getPackManifest(b).then((m) => (m?.faces ? fetchBytesSafe(`${b}${m.faces}`) : null));
+  const note: AskNote = { word: false };
+  const p = getPackManifest(b).then((m) => (m?.faces ? fetchBytesSafe(`${b}${m.faces}`, false, note) : null));
+  facesAskNotes.set(p, note);
   facesRawCache.set(b, p);
   return p;
 };
@@ -385,7 +403,18 @@ export const getFacesPack = (base = "./"): Promise<FacesPack | null> => {
     // One shared retry, not one request per character or per line.
     if (facesPackCache.get(b) !== p) return null;
     const m = await getPackManifest(b);
-    return m?.compact && m.faces ? validFirstPack(await fetchJsonSafe<FacesPack>(`${b}${m.faces}`, true)) : null;
+    const note = facesAskNotes.get(raw);
+    const pack = m?.compact && m.faces ? validFirstPack(await fetchJsonSafe<FacesPack>(`${b}${m.faces}`, true, note)) : null;
+    if (!pack && facesPackCache.get(b) === p) {
+      // B11579 (trial) A. Made with NO MANIFEST: this none is not kept. The next request of a caller goes to the
+      // manifest again, which answers from its own keeping (a manifest the site says it has not is none for
+      // good, there) and asks only what its own budget allows; no faces file is asked for with no manifest.
+      if (!m) facesPackCache.delete(b);
+      // B. The manifest whole, and no ask of THIS request for the pack's own file was answered by the site (each
+      // one thrown or a 5xx): kept as none, as it always was, and marked for a pageshow (persisted) to forget.
+      else if (m.compact && m.faces && note && !note.word) facesLost.set(b, p);
+    }
+    return pack;
   });
   facesPackCache.set(b, p);
   return p;
@@ -584,6 +613,7 @@ export const resetPackCaches = (): void => {
   manifestRetryAt.clear();
   manifestAsks.clear();
   manifestLost.clear();
+  facesLost.clear();
   manifestSaidNo.clear();
   broughtBackHeard.clear();
   audioPackServedKeys.clear();
