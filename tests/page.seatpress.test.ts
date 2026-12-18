@@ -530,7 +530,7 @@ it("a late up cannot ante; a fresh drag pays once, and a tossed card comes back 
   });
 }, 240_000);
 
-async function keysNight(choice: "stake" | "timeout" | "leave") {
+async function keysNight(choice: "stake" | "timeout" | "leave" | "interrupted") {
   const stake = choice === "stake";
   await seatedInWrapper(async (page, game) => {
     const navigations: string[] = [];
@@ -539,6 +539,10 @@ async function keysNight(choice: "stake" | "timeout" | "leave") {
       const v = (window as unknown as Desktop).vrPoker;
       let blurred = false, keys = 0, stakes = 0, ties = 0, losses = 0;
       let matches = 0, kept = 0, left = 0, watchLeave = 0, paidAgain = 0;
+      let won = 0, lateUp = false;
+      window.addEventListener("pointerup", e => {
+        if (blurred && e.isTrusted && e.target === document.getElementById("view")) lateUp = true;
+      });
       window.addEventListener("blur", e => { if (e.isTrusted) blurred = true; });
       window.addEventListener("keydown", e => { if (e.isTrusted && e.code === "KeyY") keys++; });
       return (quiet: number | "leave") => {
@@ -555,6 +559,7 @@ async function keysNight(choice: "stake" | "timeout" | "leave") {
             if (e.kind === "keys_staked") stakes++;
             if (e.kind === "keys_hand_tied") ties++;
             if (e.kind === "keys_lost") losses++;
+            if (e.kind === "keys_won") won += e.dollars;
             if (e.kind === "keys_matched") matches++;
             if (e.kind === "keys_kept") kept++;
             if (e.kind === "player_left") left++;
@@ -568,14 +573,14 @@ async function keysNight(choice: "stake" | "timeout" | "leave") {
               hasKeys: a.player.hasKeys, over: w.game.over, reason: a.nightEndReason, nights: w.talk.memory.nightsPlayed,
               tick: w.tick, matches, kept, left, watchLeave, paidAgain, watch: w.ui.watchUp, help: w.ui.helpOpen,
               ring: [rings[0].id, rings[0].owner, rings[0].where, rings[0].heldBy], grips: [w.hands.left.holds, w.hands.right.holds],
-              focused: document.hasFocus(), blurred, keys, stakes, ties, losses };
+              focused: document.hasFocus(), blurred, keys, stakes, ties, losses, won, lateUp, at: rings[0].p };
           }
         }
         throw Error("No next decision or farewell");
       };
     });
     const next = (quiet: number | "leave" = 0) => observe.evaluate((step, n) => step(n), quiet);
-    // Both deals from page.bust, with ordinary page controls and no imposed result.
+    // Deals from page.bust, with ordinary page controls and no imposed result.
     const prompt = { a: "ante", b: "turn", d: "draw", s: "show" };
     const hands = stake ? ["abdbbs", "abbdbbs", "ads"] : ["abbdbbs", "abbdbbs"];
     for (const [i, hand] of hands.entries()) {
@@ -591,6 +596,44 @@ async function keysNight(choice: "stake" | "timeout" | "leave") {
     expect(start).toMatchObject(offer);
     const home = { ring: ["keys", "You", "table", null], grips: [null, null], hasKeys: true };
     const deadline = start.tick + config.game.keysHoldSeconds * config.clock.tickHz;
+    if (choice === "interrupted") {
+      // Even over the line, a late release after a tab switch is not the player's decision.
+      const other = await page.context().newPage();
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send("Emulation.setFocusEmulationEnabled", { enabled: false });
+      await page.bringToFront();
+      const box = (await game.locator("#view").boundingBox())!;
+      const aim = async (p: typeof start.at) => {
+        const [x, y] = await game.evaluate(p => (window as unknown as Desktop).vrPoker.mouseAt(p)!, p);
+        await page.mouse.move(box.x + (1 + x) * box.width / 2, box.y + (1 - y) * box.height / 2, { steps: 5 });
+      };
+      await aim(start.at);
+      await next(20);
+      await page.mouse.down();
+      expect((await next(92)).grips).toEqual(["keys", null]);
+      await aim([0, config.seat.tableHeightM, 0.1]);
+      const held = { ...offer, grips: ["keys", null], matches: 0, pot: 0 };
+      const carried = await next(135);
+      expect(carried).toMatchObject({ ...held, focused: true, lateUp: false });
+      expect(Math.hypot(carried.at[0], carried.at[2])).toBeLessThan(0.16);
+      await other.bringToFront();
+      expect(await next(100)).toMatchObject({ ...held, blurred: true, focused: false });
+      await page.bringToFront();
+      await page.mouse.up();
+      await page.mouse.move(box.x + 8, box.y + 8);
+      expect(await next(240)).toMatchObject({ ...held, focused: true, lateUp: true, at: carried.at });
+      await page.keyboard.press("y");
+      const once = { night: 1, nights: 0, keys: 1, stakes: 1, matches: 3 };
+      expect(await next()).toMatchObject({ ...once, prompt: "draw", cash: 0, pot: 150, hasKeys: false, grips: [null, null] });
+      await page.keyboard.press("d");
+      expect((await next()).prompt).toBe("show");
+      await page.keyboard.press("s");
+      expect(await next()).toMatchObject({ ...once, ...home, prompt: "ante", hand: 4, won: 150, cash: 150, at: start.at });
+      await page.keyboard.press("a");
+      expect(await next()).toMatchObject({ ...once, ...home, prompt: "turn", hand: 4, cash: 140 });
+      expect(navigations).toEqual([]);
+      return;
+    }
     if (choice === "timeout") {
       await page.mouse.click(100, 24);
       const half = Math.floor((deadline - start.tick) / 2);
@@ -645,13 +688,14 @@ async function keysNight(choice: "stake" | "timeout" | "leave") {
     await page.keyboard.press("a");
     expect(await next()).toMatchObject({ prompt: "turn", cash: 190, stakes: stake ? 1 : 0, paidAgain: 1 });
     expect(navigations).toEqual([]);
-  }, stake ? 38139 : 5);
+  }, stake ? 38139 : choice === "interrupted" ? 96 : 5);
 }
 
 it("Y outside the keys offer cannot stake; one click back lets Y stake once, then Sit down starts a fresh night",
   () => keysNight("stake"), 300_000);
 it("the keys offer runs its full clock despite Y in the wrapper, then keeps the keys", () => keysNight("timeout"), 300_000);
 it("wrist Leave during the keys offer ends early without a stake or a timeout", () => keysNight("leave"), 300_000);
+it("tabbing away with the ring over the line needs a fresh stake; a win restores the keys that night", () => keysNight("interrupted"), 300_000);
 
 it("tab away holding money: the stack stays on this side until a fresh drag; a real up still puts it down", async () => {
   const port = await freePort();
