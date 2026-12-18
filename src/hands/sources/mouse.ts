@@ -2408,7 +2408,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   const meetPose = (world: Readonly<World>, side: HandSide, shape: ThingShape): HandPose | null => {
     const cuts = shape.kind === "cigar_cutter";
-    const lights = shape.kind === "lighter" && (world as { shop?: { lighterLit?: boolean } }).shop?.lighterLit === true;
+    // THE LIGHTER THAT BURNS (the lead's B10959, B10992): where the shop writes which lighter is lit
+    // (world.shop.lighterThing, B10955) only that one is brought to the cigar; a second, unlit lighter in the hand
+    // that follows the pointer is carried as any thing. A world without that line (a script's) is read as before.
+    const shop = (world as { shop?: { lighterLit?: boolean; lighterThing?: string } }).shop;
+    const lights = shape.kind === "lighter" && shop?.lighterLit === true && (shop.lighterThing === undefined || shop.lighterThing === shape.id);
     if (shape.kind === "bottle_opener") return capPose(world, side, shape);
     if (!cuts && !lights) return null;
     // the cigar the pointer is on: the one his other hand holds where it was left, else one that lies on the table
