@@ -1173,3 +1173,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 ### 9:09 AM heartbeat (B11652a/B11656, private, nothing pushed but notes)
 - MEASURED on exact T1 scratch, flag off: visible3 alone, +C2c, +TURN1+C2c: seen-card presses take the seen card (card.19 at mid/edge27, card.6 and card.22 on their seen strips); hands.mouse-table seed 7 fails 1 of 6 in all three (grab presses card.22's hidden middle, hand takes card.40); switch-draw 10, wager 1, fanrow 2 pass.
 - MEASURED T1+TURN1 and T1+TURN1+C2c with the stock sleeve: cloth least 1.2 mm from glass.You, 0 ticks under 0; drawn wrist sideways over 25 deg on 55 ticks (49 at t11522-11570, most 35.1; 6 at t13828-13833 as on T1); mouse-table 6 and wager pass. A real headset is UNKNOWN.
+
+### 9:21 AM heartbeat (B11674, private, nothing pushed but notes)
+- MEASURED on exact T1 scratch, frozen 633, flag off: shop_builder's C4 and C2c+C3r4+C4 leave every tick row of both hands byte-equal to T1+C2c; mouse-table 6 and wager pass; right cloth still under 0 of glass.You on 43 ticks (least -38.5 mm).
+- MEASURED: the grasp of stack.You.8 turned about the stack: cloth clear only from 30 deg (drawn sideways 40.7); at the 25 bar cloth -23.3 mm. The left arm at the same stack is 73.2 mm clear. Mail 2390 sent. A real headset is UNKNOWN.
