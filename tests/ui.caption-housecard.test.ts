@@ -441,6 +441,10 @@ describe("B8405: no caption over the worn card of hands in his hand, the opened 
     const night = startNight({ preset });
     const w = night.engine.world;
     const sums = newSums();
+    // The introductory G1.01 can finish before the lighter even arrives.
+    // Require the actual reply and its last visible words during this take.
+    const replies: { start: number; end: number }[] = [];
+    let lastReplyPlate = -1;
     let asks = 0;
     let over = 0;
     let forced = 0;
@@ -450,6 +454,12 @@ describe("B8405: no caption over the worn card of hands in his hand, the opened 
       readTick(w, sums, openRect, () => null);
       const view = eyesView(w.hands.head, config);
       const cr = openRect(w, view);
+      for (const l of w.talk.started) {
+        if (l.lineId === "G2.01") replies.push({ start: l.startTick, end: l.endTick });
+      }
+      if (cr && w.ui.captions.some(c => c.lineId === "G2.01" && c.place && rectOfPlacement(view, c.place))) {
+        lastReplyPlate = w.tick;
+      }
       if (!cr || w.tick % 4) continue;
       const b = viewRect(view);
       const cp = pxOf(cr, b);
@@ -470,6 +480,12 @@ describe("B8405: no caption over the worn card of hands in his hand, the opened 
       }
     }
     say("the house card open on the felt (the card's play where-it-lies)", sums);
+    expect(w.shop.bought.map(b => b.item)).toEqual(["lighter"]);
+    expect(replies).toHaveLength(1);
+    expect(replies[0]!.start).toBeGreaterThanOrEqual(w.shop.bought[0]!.tick - 1);
+    // The engine's clock has advanced one tick past the UI's last drawing.
+    expect(lastReplyPlate).toBe(replies[0]!.end);
+    expect(w.tick).toBeGreaterThan(lastReplyPlate);
     console.log(`the house card open on the felt, MEASURED: ${asks} plates asked of ${lines.length} lines from 3 faces, ${over} on the card, ${forced} forced`);
     expect(sums.heldTicks).toBeGreaterThan(600);
     expect(sums.plateTicks).toBeGreaterThan(500);

@@ -355,9 +355,10 @@ export const CARD_PLAYS: Readonly<Record<string, CardPlay>> = {
   },
   "where-it-lies": {
     what: "the right index taps the house card where it lies, then a tile, Buy and Back.",
-    // Leave the camera on the felt through Sal's answer and the end of the slide.
-    // On seed 1987 the lighter was still moving on tick 720 and landed on 776.
-    seconds: 14,
+    // Keep the card in view through Sal's answer to the purchase, not just
+    // his introduction to the menu. With the voice list, seed 1987 delivers
+    // the lighter on tick 880 and finishes the finder's-fee line on 1187.
+    seconds: 20,
     steps: [
       { do: "wait", seconds: 0.5 },
       { do: "tap", press: "shop.card.pick", hand: "right" },
