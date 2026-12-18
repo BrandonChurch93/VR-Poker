@@ -18,7 +18,7 @@ import type { ClockNumbers } from "../../core/tick";
 import type { Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { hyp4 } from "./hyp";
 import { kindOf, qTurn, qUnit } from "./kinds";
-import { wetRadiusOf, wetSpotsOf } from "./pour";
+import { tidyBrokenPours } from "./pour";
 import { comeBack, isMans } from "./queries";
 
 const at3 = (t: Thing): Vec3 => [t.p[0], t.p[1], t.p[2]];
@@ -50,43 +50,55 @@ export const BROKEN = {
   fill: { glass: 0 },
 } as const;
 
-/** Require the entire debris field behind the eyes, not just a centre outside a guessed field of view.
+/** Require the entire debris field behind the eyes or below a known desktop view.
  * brokendraw.ts: spread <= 185 mm + scaled shard < 40 mm; include lift, stereo and pose margin.
  * A missing/bad sample can leave a plausible fallback on the hands. Require both readings. */
-const unseen = (things: ThingsSlice, t: Thing, head: Pose | undefined): boolean => {
+const sight = (head: Pose | undefined, fovY?: number) => {
   if (!head || !Array.isArray(head.p) || !Array.isArray(head.q) || head.p.length !== 3 || head.q.length !== 4 ||
       !head.p.every(Number.isFinite) || !head.q.every(Number.isFinite) ||
-      !(Math.abs(hyp4(head.q[0], head.q[1], head.q[2], head.q[3]) - 1) < 0.01)) return false;
-  const [a, b, c] = qTurn(qUnit(head.q), [0, 0, 1]);
-  const behind = (x: number, y: number, z: number, r: number) =>
-    a * (x - head.p[0]) + b * (y - head.p[1]) + c * (z - head.p[2]) > r + 0.06;
-  const ground = t.p[1] - kindOf(t.kind).size[t.data.tip === true ? 0 : 1] / 2;
-  if (!behind(t.p[0], ground, t.p[2], 0.24)) return false;
-  // Setting the vessel away also removes any earlier pours it recorded, possibly across the room.
-  let clear = true;
-  if (typeof t.data.wet0L === "number") wetSpotsOf(things, (x, y, z, l, _tick, _on, from) => {
-    if (from === t && !behind(x, y, z, wetRadiusOf(l))) clear = false;
-  });
-  return clear;
+      !(Math.abs(hyp4(head.q[0], head.q[1], head.q[2], head.q[3]) - 1) < 0.01)) return null;
+  const q = qUnit(head.q);
+  const back = qTurn(q, [0, 0, 1]);
+  // gamescene.aim uses room.v1 rather than a level look for the unturned pose.
+  // Never infer a lower edge from that pose or from a headset's common field.
+  const turned = q[0] !== 0 || q[1] !== 0 || q[2] !== 0;
+  const half = turned && typeof fovY === "number" && fovY > 1 && fovY < 179 ? fovY * Math.PI / 360 : 0;
+  const bottom = half ? qTurn(q, [0, -Math.cos(half), Math.sin(half)]) : null;
+  const outside = (x: number, y: number, z: number, radius: number) => {
+    const dx = x - head.p[0], dy = y - head.p[1], dz = z - head.p[2];
+    const beyond = (n: Vec3) => n[0] * dx + n[1] * dy + n[2] * dz > radius + 0.06;
+    return beyond(back) || (bottom !== null && beyond(bottom));
+  };
+  return { outside, bounded: bottom !== null };
 };
 
 /** One tick of what is broken, after the free things have stepped and before the strays are brought back. */
-export const stepBroken = (world: World, head: Pose | undefined, tick: number, clock: ClockNumbers): void => {
+export const stepBroken = (world: World, head: Pose | undefined, tick: number, clock: ClockNumbers, desktopFovY?: number): void => {
   const things = world.things;
   for (const t of things.list) {
     if (!t || !t.data || t.data.broken !== true) continue;
     if ("fill" in t.data && t.data.fill !== 0) t.data.fill = 0;
-    if (t.where === "away" || t.where === "man" || t.heldBy !== null || t.data.path === true) continue;
+    const swept = t.where === "away";
+    if ((swept && t.data.wetPending !== true) || t.where === "man" || t.heldBy !== null || t.data.path === true) continue;
     // Preserve every physical landing and the final ground. At rest no invisible upright collider remains.
     if (t.asleep && (t.where === "table" || t.where === "floor")) t.where = "shards";
     const since = typeof t.data.brokeTick === "number" ? tick - t.data.brokeTick : Infinity;
     if (since < Math.round(BROKEN.cleanSeconds * clock.tickHz)) continue;
     if (t.kind !== "glass" || !isMans(t)) {
       const view = world.game.view;
-      if (t.where === "shards" && view?.stage === "none" && view.handNumber > 0 &&
-          unseen(things, t, head) && unseen(things, t, world.hands?.head)) t.where = "away";
+      if (!t.asleep || (!swept && t.where !== "shards") || !Number.isFinite(since) || view?.stage !== "none" || !(view.handNumber > 0)) continue;
+      const input = sight(head, desktopFovY), hands = sight(world.hands?.head, desktopFovY);
+      if (!input || !hands) continue;
+      const unseen = (x: number, y: number, z: number, r: number) => input.outside(x, y, z, r) && hands.outside(x, y, z, r);
+      if (!swept) {
+        const ground = t.p[1] - kindOf(t.kind).size[t.data.tip === true ? 0 : 1] / 2;
+        if (!unseen(t.p[0], ground, t.p[2], 0.24)) continue;
+      }
+      // The impact spill belongs to the pieces. A pour made on the way down may be on a different surface.
+      if (tidyBrokenPours(t, input.bounded && hands.bounded, unseen)) t.where = "away";
       continue;
     }
+    if (swept) continue;
     if (!comeBack(things, t, tick, clock)) continue;
     delete t.data.broken;
     delete t.data.brokeTick;

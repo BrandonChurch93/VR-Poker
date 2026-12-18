@@ -1,14 +1,16 @@
 // WHAT BREAKS (the lead's B8053, batch 5, Dec 15, 2026): src/scenes/table/things.ts (breakOn) and acts.ts
 // (stepBroken). The world alone; the things are let fly by hand. Asserted by ticks and rows. Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
+import { MeshBasicMaterial } from "three";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
-import { emptyWorld, stillInputs, type Ctx, type ThingHappening } from "../src/core/world";
+import { emptyWorld, stillInputs, type Ctx, type Pose, type ThingHappening } from "../src/core/world";
 import { BREAK, TABLE, grabbable, kindOf, letFly, makeThing, system, thingById } from "../src/scenes/table";
 import { BROKEN, stepBroken } from "../src/scenes/table/acts";
 import { hold, placeBack } from "../src/scenes/table/queries";
 import { isFree } from "../src/scenes/table/things";
 import { isBrokenVessel, makeBrokenDraw } from "../src/scenes/table/brokendraw";
+import { makePourDraw, type DrawnWet } from "../src/scenes/table/pourdraw";
 import { tablePort } from "../src/hands/table-port";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { startNight } from "../src/capture/worldtake";
@@ -97,6 +99,88 @@ describe("a glass or a bottle that comes down hard breaks (B8053, batch 5)", () 
     noPickup();
     expect(n.rows.filter(r => r.id === id && r.what === "came_back")).toEqual([]);
     expect(n.rows.filter(r => r.id === id && r.cue?.endsWith(".smash"))).toHaveLength(1);
+  });
+
+  it("uses the lower edge of a real desktop view for the whole cluster and every pour (B11182)", () => {
+    const n = night();
+    const t = thingById(n.things, "whiskey_bottle")!;
+    const ready = Math.round(BROKEN.cleanSeconds * clock.tickHz);
+    // Eye 1.2 m up, looking down 15 degrees. A 60 degree picture ends 45 degrees down.
+    const head: Pose = { p: [0, 1.2, 1], q: [-Math.sin(Math.PI / 24), 0, 0, Math.cos(Math.PI / 24)] };
+    const watching: Pose = { p: head.p, q: [-Math.sin(Math.PI / 6), 0, 0, Math.cos(Math.PI / 6)] };
+    n.world.hands.head = head;
+    n.world.game.view = { stage: "none", handNumber: 1 } as never;
+    t.p = [0, kindOf(t.kind).size[1] / 2, 0.6];
+    t.asleep = true;
+    t.where = "shards";
+    Object.assign(t.data, { broken: true, brokeTick: 0, tip: false });
+    const keep = (eye: Pose | undefined, degrees?: number, tick = ready) => {
+      stepBroken(n.world, eye, tick, clock, degrees);
+      expect(t.where).toBe("shards");
+    };
+    for (const fov of [undefined, NaN, Infinity, -1, 0, 180, 130]) keep(head, fov);
+    keep(undefined, 60);
+    keep({ p: [0, NaN, 1], q: head.q }, 60);
+    keep({ p: head.p, q: [0, 0, 0, 0] }, 60);
+    keep({ p: head.p, q: [0, 0, 0, 1] }, 60);
+    keep(head, 60, ready - 1);
+    keep(watching, 60);
+    n.world.hands.head = watching;
+    keep(head, 60);
+    n.world.hands.head = head;
+    t.asleep = false;
+    keep(head, 60);
+    t.asleep = true;
+    n.world.game.view = { stage: "none", handNumber: 0 } as never;
+    keep(head, 60);
+    n.world.game.view = { stage: "draw", handNumber: 1 } as never;
+    keep(head, 60);
+    n.world.game.view = { stage: "none", handNumber: 1 } as never;
+    t.p[2] = 0.1; // centre below the picture, but less than a shard radius below it
+    keep(head, 60);
+    t.p[2] = 0.6;
+    Object.assign(t.data, {
+      wet0L: 0.05, wet0X: 0, wet0Y: 0, wet0Z: 0.6, wet0On: "floor",
+      wet1L: 0.1, wet1X: 0, wet1Y: TABLE.feltY, wet1Z: -0.2, wet1On: "felt",
+      // Below the bottom edge by its centre, not by its whole radius.
+      wet2L: 0.1, wet2X: 0, wet2Y: 0, wet2Z: -0.1, wet2On: "floor",
+    });
+    const material = new MeshBasicMaterial(), pour = makePourDraw(material);
+    const wet = () => {
+      pour.draw(n.things, ready + 1);
+      return (pour.mesh.userData.wets as DrawnWet[]).filter(row => row.id === t.id).map(row => [row.on, ...row.at, row.litres]);
+    };
+    const original = wet();
+    expect(original).toHaveLength(3);
+    const inputs = { ...stillInputs(ready, config), head, desktopFovYDegrees: 60 };
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    system.step(n.world, { ...inputs, headsetField: { fovXDegrees: 50, fovYDegrees: 50, minDepthM: 0.2 } }, ready, ctx);
+    expect(t.where).toBe("shards"); // a common XR projection is not the outside edge of either eye
+    expect(wet()).toEqual(original);
+    system.step(n.world, { ...inputs, tick: ready + 1 }, ready + 1, ctx);
+    expect(t.where).toBe("away");
+    expect(t.data.broken).toBe(true);
+    expect(t.data.fill).toBe(0);
+    expect(wet()).toEqual(original.slice(1));
+    expect(pour.mesh.visible).toBe(true);
+    const up: Pose = { p: head.p, q: [Math.SQRT1_2, 0, 0, Math.SQRT1_2] };
+    stepBroken(n.world, up, ready + 2, clock, 60); // the hands still give the old view
+    expect(wet()).toEqual(original.slice(1));
+    n.world.hands.head = up;
+    stepBroken(n.world, undefined, ready + 3, clock, 60);
+    expect(wet()).toEqual(original.slice(1));
+    n.world.game.view = { stage: "draw", handNumber: 2 } as never;
+    stepBroken(n.world, up, ready + 4, clock, 60);
+    expect(wet()).toEqual(original.slice(1));
+    n.world.game.view = { stage: "none", handNumber: 2 } as never;
+    stepBroken(n.world, up, ready + 5, clock, 60);
+    expect(wet()).toEqual([]);
+    expect(pour.mesh.visible).toBe(false);
+    expect(t.where).toBe("away");
+    expect(t.data.wetPending).toBeUndefined();
+    expect(t.data.broken).toBe(true);
+    pour.mesh.geometry.dispose();
+    material.dispose();
   });
 
   it("a man's own glass still comes back empty; each impact uses the fill then left (B10190)", () => {

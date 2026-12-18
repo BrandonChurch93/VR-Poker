@@ -5077,7 +5077,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const h = s[side];
         fingerOff[side] = h.holds !== null && !h.squeeze && world.hands[side].holds === h.holds && Number(world.hands[side].gripBlend) >= 1 && worked(held(world, h)) !== undefined;
       }
-      return { tick: Math.max(0, s.tick), head: { p: [headAt[0], headAt[1], headAt[2]], q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+      return {
+        tick: Math.max(0, s.tick),
+        head: { p: [headAt[0], headAt[1], headAt[2]], q: tidyQ(headTurn()) },
+        // The default for aiming without a camera is not evidence of what is out of sight.
+        ...(options.fovDegrees === fovDeg ? { desktopFovYDegrees: fovDeg } : {}),
+        hands: { left: input("left"), right: input("right") }, presses: [],
+      };
     },
     save: () => JSON.parse(JSON.stringify({ s, queue })),
     load(state: unknown) {

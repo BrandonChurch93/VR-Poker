@@ -18,7 +18,7 @@
 //     does not move with the vessel or with a glass that stood on it. What lands within `WET.joinM` of a place
 //     the vessel made wet, on the same ground, adds to it; a fifth place takes the oldest's. `wetSpotsOf` is
 //     the one reading of them for the drawer, the room and the shop. A vessel taken out of the world takes its
-//     places with it (the spill is wiped up with what is cleared).
+//     places with it, except a broken vessel whose pieces were swept while an earlier pour was still in view.
 //   THE ROWS (src/core/CONTRACT.md, "An action with a thing"): one `{what:"activity"}` a pour, on the tick
 //     `POUR.saidAtL` litres have gone into one glass from a vessel in the player's hand: `pour.own` (the glass
 //     is the player's or no man's) or `pour.for` (`on` the man whose glass it is); and one `pour.overfill` a
@@ -97,18 +97,40 @@ export const WET = {
 const WET_KEYS = [0, 1, 2, 3].map((k) => ({ x: `wet${k}X`, y: `wet${k}Y`, z: `wet${k}Z`, l: `wet${k}L`, t: `wet${k}T`, on: `wet${k}On` }));
 /** How wide a wet place of so many litres is drawn and read, metres (its radius). */
 export const wetRadiusOf = (litres: number): number => (litres > 0 ? Math.min(WET.mostM, Math.max(WET.leastM, Math.sqrt((litres * 0.001) / (Math.PI * WET.depthM)))) : 0);
+type WetReader = (x: number, y: number, z: number, litres: number, tick: number, on: string, from: Thing, volumeKey: string) => void;
+const visitWet = (t: Thing, each: WetReader): void => {
+  for (const k of WET_KEYS) {
+    const litres = t.data[k.l];
+    if (typeof litres !== "number" || !(litres > 0)) continue;
+    each(num(t.data[k.x]), num(t.data[k.y]), num(t.data[k.z]), litres, num(t.data[k.t]), String(t.data[k.on] ?? ""), t, k.l);
+  }
+};
+
+/** Can the broken vessel go away? Without a measured desktop picture, keep the cluster together.
+ * With one, keep drawing any visible pours in their original slots and wipe the others separately. */
+export const tidyBrokenPours = (t: Thing, separate: boolean, unseen: (x: number, y: number, z: number, radius: number) => boolean): boolean => {
+  let remaining = false;
+  visitWet(t, (x, y, z, litres, _tick, _on, _from, volumeKey) => {
+    if (!unseen(x, y, z, wetRadiusOf(litres))) remaining = true;
+    else if (separate) t.data[volumeKey] = 0;
+  });
+  if (remaining && !separate) return false;
+  if (remaining) t.data.wetPending = true;
+  else delete t.data.wetPending;
+  return true;
+};
+
 /**
  * Every wet place there is, each given once: where (room space, on its ground), how many litres lie there, the
  * tick the last of it landed, the ground's name (things.ts, groundAt) and the vessel it came from. Nothing is made.
  */
-export const wetSpotsOf = (things: ThingsSlice, each: (x: number, y: number, z: number, litres: number, tick: number, on: string, from: Thing) => void): void => {
+export const wetSpotsOf = (things: ThingsSlice, each: WetReader): void => {
   for (const t of things.list) {
-    if (!t || t.where === "away" || typeof t.data?.wet0L !== "number") continue;
-    for (const k of WET_KEYS) {
-      const litres = t.data[k.l];
-      if (typeof litres !== "number" || !(litres > 0)) continue;
-      each(num(t.data[k.x]), num(t.data[k.y]), num(t.data[k.z]), litres, num(t.data[k.t]), String(t.data[k.on] ?? ""), t);
-    }
+    if (!t?.data) continue;
+    if (t.where === "away") {
+      if (t.data.broken !== true || t.data.wetPending !== true) continue;
+    } else if (typeof t.data.wet0L !== "number") continue;
+    visitWet(t, each);
   }
 };
 

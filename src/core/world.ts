@@ -85,6 +85,8 @@ export interface Inputs {
   head: Pose;
   /** Only present when the headset has supplied its projection. Never a browser object. */
   headsetField?: HeadsetField;
+  /** Centred vertical angle of the desktop eyes camera, only when known for this tick. */
+  desktopFovYDegrees?: number;
   hands: Record<HandSide, HandInput>;
   /**
    * Presses that are not a pose: the watch's two buttons and the house card's rows, by name

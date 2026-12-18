@@ -274,11 +274,18 @@ export const createStage = (o: StageOptions) => {
       // During the live fade the hands hold their last pose. The headset's
       // view follows the head, but a new press cannot play into another night.
       if (world.game.over && !stepped && night?.engine.lastInputs) {
-        const last = night.engine.lastInputs;
+        const { desktopFovYDegrees: _oldField, ...last } = night.engine.lastInputs;
         return { ...last, tick, head: headset?.latest()?.head ?? last.head, presses: [] };
       }
       noteSeatAgain(world);
-      const from = headset && headsetHands && headset.latest() ? headsetHands.at(tick, world) : mouse ? mouse.at(tick, world) : stillInputs(tick, config);
+      let from = headset && headsetHands && headset.latest() ? headsetHands.at(tick, world) : mouse ? mouse.at(tick, world) : stillInputs(tick, config);
+      // A headset without a current frame can fall back to the mouse. Do not mistake
+      // its projection for an eye, a named/free camera, or a resized picture.
+      if (from.desktopFovYDegrees !== undefined &&
+          (headset || free || view !== "eyes" || from.desktopFovYDegrees !== eyesFovDegrees(config, width / height))) {
+        const { desktopFovYDegrees: _mouseField, ...rest } = from;
+        from = rest;
+      }
       return pressed.length ? { ...from, presses: [...from.presses, ...pressed.splice(0)] } : from;
     },
   }, () => headset?.latest() ?? null);
