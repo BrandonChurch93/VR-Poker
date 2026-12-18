@@ -1248,3 +1248,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - UNKNOWN: B11834 stale-card control and tsc (queued); a real headset. Nothing pushed but these notes.
 
 - 2:03 PM Dec 18 heartbeat. MEASURED: men.rollbreak on the T6 scratch exit 1 (1 of 9: his action's ticks [21448, 21500] against [21480, 21532], line 299); B11790 patch on T6 scratch: table.salshow and table.salshowturn each 1 failed (8008 against 8308; '+3'). Take-off variant and controls queued, not yet run. Nothing called MET; a real headset is UNKNOWN.
+
+- 2:16 PM Dec 18 heartbeat. MEASURED on the T6 scratch: take-off variant (scratch only, hold follows the table's marked thing on the lift) film 1.2 mm at age 61 against stock 2.2, rough 0.6; stock take-off family 14 files exit 1 (takeoff-slide 1, shop.takeoff-table 12 of 18); rollbreak test blob 5df8d7bf37 9 passed, 1 failed (hand 2 shuffle 13348 against 13356). Variant family and clock controls running or queued: UNKNOWN. Nothing called MET; a real headset is UNKNOWN.
