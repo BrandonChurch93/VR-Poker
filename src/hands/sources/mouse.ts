@@ -2446,6 +2446,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // A line that pushes nothing is left as it was, to the bit; so is one whose places over the felt are past the
     // reach's bound, or whose new legs would push (ruling B1319, 4: a hand that cannot reach its thing stays low).
     let downTicks: number | null = null;
+    let acrossTicks: number | null = null;
     if (!back && !inFan && shape.where === "table") {
       const stand = standsOn(world, shape.id);
       const first: { p: Vec3; q: Quat } = up ?? h;
@@ -2463,6 +2464,54 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           up = rise;
           down = down ?? pose;
           downTicks = Math.max(ticks(downS), reachTicks(top.p, pose.p));
+        } else if (!up && !over && comesIn <= 0) {
+          // THE ONE LEG THAT WOULD PUSH, WHERE THE THREE LEGS ARE REFUSED (the lead's B11540, B11552 and B11564,
+          // Dec 18, 2026). MEASURED, night.first seed 5, a trusted trace played again input for input: the right
+          // hand at rest was sent for a stack of his 247 mm across the felt, a wager half made; the three legs above
+          // were refused (their place over the grasp is 623 mm from the shoulder), the line stayed as it was, its
+          // flat passed 78.6 mm from the axis of his own glass and 7.6 mm under its rim on tick 6, and the glass
+          // fell. Tried and not kept: the bound opened (the stack held 43 ticks after the button, 6 after the wager
+          // was read too few); the one leg lifted more (a knock of the hand on the felt at 0.73 m/s); the same
+          // slowed to 17 ticks (the empty flat pushed the stack itself 2.9 and 3.6 mm as it came in level).
+          // So the hand comes as it does to a flat thing that lies on another (above): over its grasp first, its
+          // flat PUSH.overM over the thing's own top, by the same arc OVER_LIFT_M, and then down with no way across
+          // in ON_ANOTHER_DOWN_S. Each leg takes the fewest ticks, not fewer than it would have, with which no
+          // tick's step is over 2.2 m/s and the grip point is set down, not rapped: the table's own two numbers
+          // (layout.knock) are asked of every tick. The place over the grasp is nearer the shoulder
+          // than the grasp the line already went to. An arc that would still push: the line is left as it was.
+          const at = add(pose.p, rot(pose.q, PUSH.grip));
+          const high: HandPose = { ...pose, p: tidy3(add(pose.p, [0, Math.max(ON_ANOTHER_RISE_M, shape.p[1] + shape.halfHeight + PUSH.belowM + PUSH.overM - at[1]), 0])) };
+          const layout = port.layout(world);
+          const knock = layout.knock;
+          const ground = (p: Vec3) => layout.feltY + (layout.feltRadius !== undefined && Math.hypot(p[0], p[2]) > layout.feltRadius ? (layout.railRise ?? 0) : 0);
+          /** The fewest ticks, from `least`, in which the leg goes under 2.2 m/s and raps nothing; null with none to twice `least`. */
+          const soft = (a: { p: Vec3; q: Quat }, b: HandPose, lift: number, least: number): number | null => {
+            if (!knock) return null; // No known safe descent: keep the original reach.
+            for (let n = least; n <= 2 * least; n++) {
+              let ok = true;
+              let was: Vec3 = a.p;
+              let wasG = add(a.p, rot(a.q, PUSH.grip));
+              for (let i = 1; i <= n && ok; i++) {
+                const e = easeBoth(i / n);
+                const now = tidy3(add(lerp3(a.p, b.p, e), [0, lift * Math.sin(Math.PI * e), 0]));
+                const g = add(now, rot(qSlerp(a.q, b.q, e), PUSH.grip));
+                const on = ground(g);
+                if (dist(was, now) > 2.2 / hz - 2e-7 || (wasG[1] - on > knock.nearM && g[1] - on <= knock.nearM && (wasG[1] - g[1]) * hz >= knock.minSpeed)) ok = false;
+                was = now;
+                wasG = g;
+              }
+              if (ok) return n;
+            }
+            return null;
+          };
+          const across = flatOn(stand, h, high, OVER_LIFT_M).hit ? null : soft(h, high, OVER_LIFT_M, reachTicks(h.p, high.p));
+          const fall = soft(high, pose, 0, ticks(ON_ANOTHER_DOWN_S));
+          if (across !== null && fall !== null) {
+            over = high;
+            down = pose;
+            acrossTicks = across;
+            downTicks = fall;
+          }
         }
       }
     }
@@ -2478,7 +2527,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.mode = "reach";
     play(h, [
       ...(up ? [{ to: up, ticks: reachTicks(h.p, up.p) }] : []),
-      ...(over ? [{ to: over, ticks: Math.max(reachTicks(up ? up.p : h.p, over.p), comesIn), lift: up || comesIn > 0 ? 0 : down ? OVER_LIFT_M : 0.03 }, { to: pose, ticks: downTicks ?? ticks(downS) }] : [{ to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 }]),
+      ...(over ? [{ to: over, ticks: acrossTicks ?? Math.max(reachTicks(up ? up.p : h.p, over.p), comesIn), lift: up || comesIn > 0 ? 0 : down ? OVER_LIFT_M : 0.03 }, { to: pose, ticks: downTicks ?? ticks(downS) }] : [{ to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 }]),
       { ticks: ticks(c.hands.motion.holdBeforeGrabSeconds[0]) },
       { to: { ...pose, ...closed }, ticks: ticks(0.1), holds: shape.id, ...(scoop ? { quarterFist: shape.id } : {}) },
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
