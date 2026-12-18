@@ -1259,3 +1259,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 3:11 PM MT B11912/B11915: MEASURED rough.9 alone on scratch T7 a97f8507e + the lead's walk 20d49b02f056, one worker: exit 0, 687 s, Tests 1 passed (1), 144248 ticks, lines for tick 48000 and 96000 present; scratch restored. Mail 2436 with log attached.
 - 3:11 PM MT B11910: MEASURED probe on T6 scratch: the made-up player's stack let-goes show wrist steps 49.00 and 41.63 mm (41.25 and 10.75 mm downward) in the stroke's first two ticks, then 33.33 mm; two scratch controls (waiting place not raised, no rise before step one) left that unchanged. Cause UNKNOWN yet. Nothing called MET.
+
+- 3:25 PM MT B11910: MEASURED hands.letgo-named alone: 2 of 2 rows fail on pv1, pc5, pin, T6 scratches; pass on bd89d6abae0e. Row 1 = putDown's one restOf call (B10217), control M1 passes it. Row 2 = the solid hand keeps the made-up player's held stack 52.00 mm over his piles and comes down in the stroke's first two ticks; crossed control S1 passes it. Mail 2437.
+- 3:25 PM MT B11938 received: both stock bars stay; F1 (scripted.ts) proof to finish (its first run raised 1 of 2 probed let-goes: not done); row 1 as a private geometry fast path before B10217. Limit 4:55 PM MT. Nothing called MET.
