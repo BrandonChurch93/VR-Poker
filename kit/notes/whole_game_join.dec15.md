@@ -1273,3 +1273,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 4:29 PM MT Dec 18 (B11996): MEASURED on clean T7 a97f8507e scratch: gate-night autopilot 1987 exit 0, capture seeds 2 and 5 exit 0; scene.sal.handsteps 2 failed | 8 passed (both "Test timed out in 30000ms", the play-moves rows, run alone); stock table.salshowturn 7 passed | 3 todo, nearest finger bone 27 mm from a card while his hold stands.
 - STATED: red-first rows for the two unbuilt Sal show behaviours (fingers on the fan, his hand at the lay) written as a private diff to tests/table.salshowturn.test.ts only; queued on the scratch; nothing pushed but this note.
+
+- 4:38 PM MT Dec 18 (B12006, limit 5:55 PM): MEASURED R1 red-first rows on T7 scratch 2 failed | 7 passed | 3 todo; men.salshowplays 1 failed on T7 and on T6 (hand_shown tick 28173, pin 28122); P2 had a reason not to fire in 27 of 27 probe rows.
+- STATED: lead's B12006 gives me Sal's show-hand contact pass (show action poses and private tests only, skin against cards, no game or timing change); first probe of his hand's skin points (handskin.json) against the fan queued on the scratch. Nothing pushed but this note.
