@@ -7,7 +7,7 @@
 // (?stats=1, ?mode=probe) and to see the night end. Nothing here reaches a pixel of the game or a
 // decision, and nothing here makes a sound.
 import { copy } from "../../copy";
-import { onPackProgress } from "../../core/packs";
+import { onPackProgress, onPageShutdown, pageShutDown } from "../../core/packs";
 import { siteWorker } from "../../core/release";
 import type { Page } from "../../core/world";
 import { ui } from "../tuning";
@@ -82,7 +82,7 @@ export const buildPage = (): PageHandle => {
   fetch(LOBBY_STILL_META)
     .then((r) => (r.ok ? (r.json() as Promise<Partial<LobbyStillMeta>>) : null))
     .then((meta) => {
-      if (meta?.commit) still.dataset.lobbyCommit = meta.commit;
+      if (meta?.commit && !pageShutDown()) still.dataset.lobbyCommit = meta.commit;
     })
     .catch(() => {});
   document.getElementById("view")?.setAttribute("aria-label", copy.page.pictureName);
@@ -209,7 +209,7 @@ export const buildPage = (): PageHandle => {
   const now = (): PageState => state;
   const failed = (): boolean => state === "noWebgl" || state === "failedStart" || state === "noSound";
   const fail = (kind: Failure) => {
-    if (state === "noWebgl") return;
+    if (state === "noWebgl" || pageShutDown()) return;
     if ((state === "seated" || state === "sitting") && page) {
       try {
         page.standUp();
@@ -251,7 +251,7 @@ export const buildPage = (): PageHandle => {
   // ---- Sit down ----
   const seated = (answer?: { sessionRefused?: boolean }) => {
     // Do not let a late answer hide a failed-start screen or a return to the lobby.
-    if (state !== "sitting") return;
+    if (state !== "sitting" || pageShutDown()) return;
     // B8022 (b): a session that was asked for and not given is no headset session; the probe's text must not
     // name its frames a headset's.
     if (answer?.sessionRefused) inHeadset = false;
@@ -265,7 +265,7 @@ export const buildPage = (): PageHandle => {
     page.sitDown({ headset: withHeadset }).then(seated, () => fail("failedStart"));
   };
   sit.addEventListener("click", () => {
-    if (state !== "first" || loadingSeat) return;
+    if (state !== "first" || loadingSeat || pageShutDown()) return;
     set("sitting");
     // Keep sound and requestSession on this click's stack. The one support check started at attach
     // may still be pending (or never answer). Only a known headset browser tries VR in that case.
@@ -330,6 +330,7 @@ export const buildPage = (): PageHandle => {
     }
   };
   const loop = (stamp: number) => {
+    if (pageShutDown()) return;
     if (!engineFrames) frame(stamp);
     if (state === "seated" && page) {
       let over = false;
@@ -357,7 +358,7 @@ export const buildPage = (): PageHandle => {
    * the page hears of it. Back to the state before "seated": the panel shows and "Sit down" can be pressed again.
    */
   const sessionEnded = () => {
-    if (state !== "seated" || !page) return;
+    if (state !== "seated" || !page || pageShutDown()) return;
     let over = false;
     try {
       over = page.world().game.over;
@@ -379,7 +380,9 @@ export const buildPage = (): PageHandle => {
         (can) => void (headset = can),
         () => void (headset = false),
       );
-      given.ready.catch(() => fail("failedStart"));
+      given.ready.catch(() => {
+        if (!failed()) fail("failedStart");
+      });
       if (given.buttonReady) {
         loadingSeat = true;
         sit.disabled = true;
@@ -393,7 +396,7 @@ export const buildPage = (): PageHandle => {
           loadBar.style.width = `${shownPct}%`;
         };
         const showLoad = () => {
-          if (state !== "first" || !sit.disabled) return;
+          if (state !== "first" || !sit.disabled || pageShutDown()) return;
           loadLabel.hidden = false;
           loadBar.hidden = false;
           setLoadPct(latestPct);
@@ -414,7 +417,8 @@ export const buildPage = (): PageHandle => {
             showLoad();
           }, 500);
         }
-        const finishButtonReady = () => {
+        let readyTimer: ReturnType<typeof setTimeout> | undefined;
+        const stopLoading = () => {
           if (warmTimer !== null) {
             clearTimeout(warmTimer);
             warmTimer = null;
@@ -423,7 +427,18 @@ export const buildPage = (): PageHandle => {
             unsub();
             unsub = null;
           }
+        };
+        const stopOnExit = onPageShutdown(() => {
+          stopLoading();
+          clearTimeout(readyTimer);
+          restoreLoading = null;
+        });
+        const finishButtonReady = () => {
+          stopLoading();
+          if (pageShutDown()) return;
           const done = () => {
+            stopOnExit();
+            if (pageShutDown()) return;
             loadingSeat = false;
             restoreLoading = null;
             hideLoading();
@@ -432,13 +447,13 @@ export const buildPage = (): PageHandle => {
           };
           if (!loadLabel.hidden && state === "first") {
             setLoadPct(100);
-            setTimeout(done, 20);
+            readyTimer = setTimeout(done, 20);
           } else {
             done();
           }
         };
         given.buttonReady.then(finishButtonReady, () => {
-          if (!failed()) fail("failedStart");
+          if (!pageShutDown() && !failed()) fail("failedStart");
           finishButtonReady();
         });
       }

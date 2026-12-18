@@ -265,12 +265,17 @@ export const packsGeneration = (): number => packGeneration;
  */
 let pageShut = false;
 let shutHeardOn: unknown;
+const shutdownListeners = new Set<() => void>();
 export const watchPageShutdown = (): void => {
   const add = (globalThis as { addEventListener?: (type: string, heard: (e: { persisted?: boolean }) => void) => void }).addEventListener;
   if (typeof add !== "function" || add === shutHeardOn) return;
   shutHeardOn = add;
   add.call(globalThis, "pagehide", (e) => {
-    if (e.persisted !== true) pageShut = true;
+    if (e.persisted === true || pageShut) return;
+    pageShut = true;
+    const listeners = [...shutdownListeners];
+    shutdownListeners.clear();
+    for (const heard of listeners) heard();
   });
   // B11498/B11509 (trial). A page the browser kept and brings back whole (pageshow, persisted) after the manifest's
   // asks were all spent on a failure of the line: that failed answer is forgotten with its count and its wait, and
@@ -296,6 +301,13 @@ export const watchPageShutdown = (): void => {
   });
 };
 export const pageShutDown = (): boolean => pageShut;
+/** A permanent exit can arrive while the first draw or a deferred download is still pending. */
+export const onPageShutdown = (heard: () => void): (() => void) => {
+  watchPageShutdown();
+  if (pageShut) heard();
+  else shutdownListeners.add(heard);
+  return () => shutdownListeners.delete(heard);
+};
 /**
  * B11524 (trial). Who is told when a page the browser kept is brought back whole (pageshow, persisted) and has not
  * shut down for good. Told after the manifest's own forgetting, never on a pageshow that is no bringing back.
@@ -622,6 +634,7 @@ export const resetPackCaches = (): void => {
   manifestLost.clear();
   facesLost.clear();
   manifestSaidNo.clear();
+  shutdownListeners.clear();
   broughtBackHeard.clear();
   audioPackServedKeys.clear();
   releaseCompletedPacks = true;

@@ -45,8 +45,10 @@ export interface ButtonDecodeSound {
 export const waitForButtonLines = async (
   world: Readonly<World>,
   sound: ButtonDecodeSound,
-  options: { boundMs?: number; pollMs?: number } = {},
+  options: { boundMs?: number; pollMs?: number; signal?: AbortSignal } = {},
 ): Promise<{ wanted: string[]; timedOut: boolean }> => {
+  const { signal } = options;
+  signal?.throwIfAborted();
   const ids = openingLineIds(world);
   const pending = ids.filter((id) => {
     if (sound.isLineLoaded(id)) return false;
@@ -59,20 +61,38 @@ export const waitForButtonLines = async (
 
   // Fast path: let already-resolved / microtask decodes finish without scheduling a timer.
   for (let i = 0; i < 8; i++) {
+    signal?.throwIfAborted();
     if (pending.every((id) => sound.isLineLoaded(id))) return { wanted: pending, timedOut: false };
     await Promise.resolve();
   }
+  signal?.throwIfAborted();
   if (pending.every((id) => sound.isLineLoaded(id))) return { wanted: pending, timedOut: false };
 
   const boundMs = Math.max(0, options.boundMs ?? BUTTON_DECODE_BOUND_MS);
   const pollMs = Math.max(1, options.pollMs ?? 5);
   const deadline = Date.now() + boundMs;
-  while (Date.now() < deadline) {
-    await new Promise<void>((resolve) => setTimeout(resolve, pollMs));
-    const stillPending = pending.filter((id) => !sound.isLineLoaded(id));
-    if (!stillPending.length) return { wanted: pending, timedOut: false };
-    // B2359 (6): re-want still-pending ids on every poll so a line fetched after the 96 MB decoded budget is full decodes inside the bound.
-    sound.want(stillPending);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let wake: (() => void) | undefined;
+  const stop = () => {
+    clearTimeout(timer);
+    wake?.();
+  };
+  signal?.addEventListener("abort", stop);
+  try {
+    while (Date.now() < deadline) {
+      signal?.throwIfAborted();
+      await new Promise<void>((resolve) => {
+        wake = resolve;
+        timer = setTimeout(resolve, pollMs);
+      });
+      signal?.throwIfAborted();
+      const stillPending = pending.filter((id) => !sound.isLineLoaded(id));
+      if (!stillPending.length) return { wanted: pending, timedOut: false };
+      // B2359 (6): re-want still-pending ids on every poll so a line fetched after the 96 MB decoded budget is full decodes inside the bound.
+      sound.want(stillPending);
+    }
+    return { wanted: pending, timedOut: !pending.every((id) => sound.isLineLoaded(id)) };
+  } finally {
+    signal?.removeEventListener("abort", stop);
   }
-  return { wanted: pending, timedOut: !pending.every((id) => sound.isLineLoaded(id)) };
 };

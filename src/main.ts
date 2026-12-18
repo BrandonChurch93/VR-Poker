@@ -33,10 +33,10 @@ import { useWordTimes } from "./talk/captions";
 import { LINE } from "./talk/data";
 import { mouseKeys, mouseTakesKey } from "./hands/sources/mouse";
 import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
-import { waitForButtonLines } from "./ui/page/button-decode";
+import { waitForSeat } from "./ui/page/seat-ready";
 import { faceViewerLoader, mountFace, readFaceAsk } from "./ui/faceview";
 import { prefetchGlbs } from "./core/prefetch";
-import { noteDecodeProgress, prefetchDeferredPacks } from "./core/packs";
+import { onPageShutdown, pageShutDown, prefetchDeferredPacks } from "./core/packs";
 import { preloadBakedPictures } from "./world/baked";
 
 // The headset emulator, for tests only (tools/emulator/README.md): reached by a dynamic import, only when the
@@ -82,6 +82,11 @@ const address = readAddress(location.search, {
 for (const line of address.notes) console.warn(line);
 const { mode, tier } = address;
 const livePage = isLivePage(mode);
+const opening = livePage && SOUND_IS_SHIPPED ? new AbortController() : null;
+const checkSeat = () => {
+  if (pageShutDown()) throw new DOMException("Page closed", "AbortError");
+  opening?.signal.throwIfAborted();
+};
 // With no preset named, a visitor gets the game; a capture gets the test scene the helper commands were written against.
 const preset = address.presetNamed ? address.preset : mode === "capture" ? defaultPreset : defaultGamePreset;
 // The night's seed: named in the address, or, outside capture, drawn once from the browser's own random
@@ -126,11 +131,14 @@ const makeStage = (): Api => {
       // The page is told (Page.onSessionEnd): it shows "Sit down" again.
       for (const told of sessionEnded) told();
     },
-    onFirstDrawFailed: () => {
+    onFirstDrawFailed: (error) => {
+      if (pageShutDown()) return;
+      opening?.abort(error);
       showFailedStart();
       if (noteBox) noteBox.textContent = copy.page.failedStart;
     },
     onDrawn: (w, stampMs) => {
+      if (livePage && pageShutDown()) return;
       world = w;
       // Each drawn frame's own stamp, for ?stats=1 and ?mode=probe (in a headset the page's own frames stop).
       noteFrame(stampMs);
@@ -139,7 +147,7 @@ const makeStage = (): Api => {
       if (!shown) {
         shown = true;
         showGameFrame();
-        if (livePage) {
+        if (livePage && !opening?.signal.aborted) {
           sound.beginLoading();
           void beginDeferredPortraits();
           void beginDeferredFaces();
@@ -313,7 +321,10 @@ const start = async (): Promise<Api> => {
   }
   probe.getExtension("WEBGL_lose_context")?.loseContext();
   // B6920 (1) scratch trial: let mountPage(page) mount the Sit down button and still before 3D prefetches start.
-  if (livePage) await new Promise<void>((r) => setTimeout(r, 0));
+  if (livePage) {
+    await new Promise<void>((r) => setTimeout(r, 0));
+    checkSeat();
+  }
   // B2599 (2): Start pre-baked pictures and the tier's 11 .glb fetches in parallel beside sound.prepare();
   // buildGameScene() awaits them in the exact same deterministic system order.
   if (isGamePreset(preset)) {
@@ -331,6 +342,7 @@ const start = async (): Promise<Api> => {
     // Which set of sound files this browser decodes (kit/addenda/005, road A). Nothing plays before "Sit down".
     // In live mode (B2200 (2)), queued voice/sfx clips and face performance files wait until after the first drawn frame.
     const began = await sound.prepare(livePage ? { deferLoad: true } : undefined);
+    if (livePage) checkSeat();
     if (sound.mustFail(began)) {
       if (began.state === "cannot-decode") showNoSound();
       else showFailedStart();
@@ -353,7 +365,7 @@ const start = async (): Promise<Api> => {
   // B3131 (1): First-frame asset requests have ended; start fetching deferred packs (faces + audio-1..3)
   // so the wire stays busy during first-frame shader compile/draw, while JSON parse and audio decode still
   // wait until after firstDrawEnd in onDrawn.
-  if (livePage && SOUND_IS_SHIPPED && isGamePreset(preset)) {
+  if (opening && !opening.signal.aborted && !pageShutDown() && isGamePreset(preset)) {
     prefetchDeferredPacks(import.meta.env.BASE_URL);
   }
   return api;
@@ -391,6 +403,7 @@ const faceMode = mode === "face" && faceViewer !== null;
 // In face mode no game is started: the start never answers, and nothing waits for it.
 const started = faceMode ? new Promise<Api>(() => {}) : start();
 started.catch((e) => {
+  if (pageShutDown()) return;
   const text = e instanceof Error && e.message === "no-webgl2" ? copy.noWebgl2 : e instanceof NoSoundError ? e.message : `${copy.loadFailed} ${e instanceof Error ? e.message : String(e)}`;
   if (noteBox) noteBox.textContent = text;
   // A helper command waits for window.vrPoker: it gets the failure and its words, not a page that never answers.
@@ -407,32 +420,7 @@ started.catch((e) => {
 const page: Page = {
   mode,
   ready: started,
-  buttonReady:
-    livePage && SOUND_IS_SHIPPED
-      ? (() => {
-          const poll = setInterval(() => {
-            const l = sound.stats().loader;
-            if (!l || l.files <= 0) return;
-            if (l.buttonDone) {
-              noteDecodeProgress(1);
-              return;
-            }
-            const done = l.loaded;
-            const estButton = Math.max(1, Math.round((l.files - l.onShelf) * 0.56));
-            noteDecodeProgress(Math.min(0.98, done / estButton));
-          }, 100);
-          return started.then(async (api) => {
-            try {
-              await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
-              const w = api.state() as World | null;
-              if (w) await waitForButtonLines(w, sound);
-              noteDecodeProgress(1);
-            } finally {
-              clearInterval(poll);
-            }
-          });
-        })()
-      : undefined,
+  buttonReady: opening ? waitForSeat(started, opening, sound, facesButtonReady, portraitsButtonReady) : undefined,
   // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.
   canHeadset: async () => {
     if (!livePage) return false;
@@ -440,6 +428,7 @@ const page: Page = {
     return canHeadset((navigator as unknown as { xr?: { isSessionSupported(mode: string): Promise<boolean> } }).xr);
   },
   async sitDown(options) {
+    checkSeat();
     // In the press itself, before anything is awaited: a browser lets sound start and WebXR sessions open only from a press.
     let sounds = sound.sitDown();
     if (livePage) {
@@ -449,8 +438,13 @@ const page: Page = {
     // Ask in the press, not after loading the room. Release even a late grant if anything
     // fails before the renderer can take it (ready, the next night, or its opening lines).
     const requestedSession = options?.headset ? reserveHeadset(() => navigator.xr) : null;
+    const unsubscribe = onPageShutdown(() => {
+      requestedSession?.release();
+      sound.standUp();
+    });
     try {
       const api = await started;
+      checkSeat();
       page.readyForLobby = api.readyForLobby;
       // B8399: the night before is over (its farewell said): this press starts a fresh one, before its opening lines are
       // decoded and before the session starts. A seed named in the address is played again; else a new one is drawn, as a
@@ -464,21 +458,21 @@ const page: Page = {
       }
       // B2250 (3), B2309 (3)-(4): Sit down waits until the button's share of both sound and face files is in,
       // and until started or coming opening lines finish decoding (inside the button's own bound).
-      if (livePage && SOUND_IS_SHIPPED) {
-        await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
-        const wBeforeSit = api.state() as World | null;
-        if (wBeforeSit) await waitForButtonLines(wBeforeSit, sound);
-      }
+      if (opening) await waitForSeat(started, opening, sound, facesButtonReady, portraitsButtonReady, "press");
+      checkSeat();
       let refused = false;
       if (requestedSession) {
         // The session was asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
         try {
           await api.headset.start(requestedSession);
+          if (pageShutDown()) void api.headset.end();
         } catch (e) {
+          checkSeat();
           console.warn(`VR Poker: ${copy.seated.noSession} ${e instanceof Error ? e.message : String(e)}`);
           refused = true;
         }
       }
+      checkSeat();
       api.sit();
       const w = api.state() as World;
       world = w; // Accept input at the seated boundary, even before the first onDrawn.
@@ -486,6 +480,7 @@ const page: Page = {
       const nightNumber = w.game.view?.nightNumber ?? (w.talk?.memory.nightsPlayed ?? 0) + 1;
       return { seed: w.seed, nightNumber, sessionRefused: refused };
     } finally {
+      unsubscribe();
       requestedSession?.release();
     }
   },
