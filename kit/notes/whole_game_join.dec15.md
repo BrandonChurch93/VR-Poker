@@ -1116,3 +1116,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 4:30 AM B11399 sweep ended, private scratch, nothing of the product committed. MEASURED with 63f + (a) + (d v3): letgo-named 2 failed (as stock), oracle freeplace 1 failed (as 63f); mouse-cash 14, drop 9, fanrow 2, cardtoss 19, oracle namedplace 30 passed.
 - MEASURED right-hand rows 32 (stack) and 33 (card): 2 passed on 63f alone and patched; card yaw 3.078 on 63f against 27.559 asked, 27.559 patched, 7.109 mm clear of stack.Vince.14. Tight file 10 passed patched.
 - MEASURED wrist before the up, hand holding card.42: left 146.269, right 110.394 deg, on stock, 63f and patched alike; cause UNKNOWN, printed, not asserted. Mail 2365 sent 4:30 with both patches and the test.
+
+- 4:34 AM B11447 (the wrist past 75 deg before the up), private scratch, nothing of the product changed. MEASURED by a per-tick probe: it is the mouse's pull of a card out of the held fan (mouse.ts fromFan); the hand's turn is made from the card's far edge and face, the elbow not read.
+- MEASURED: left 139.039 deg at the fan empty, 146.269 at t6477 holding card.42, under 75 from t6483; right 100.099, 110.394 at t6473, under 75 from t6476. Wrist steps 16.20 mm a tick at the most while over: no jump. Same on 63f alone.
+- MEASURED by reading: tests/hands.arm reads scripted nights, not the mouse's fan pull. Whether a ruling excepts it is UNKNOWN. Mail 2366 sent 4:34.
