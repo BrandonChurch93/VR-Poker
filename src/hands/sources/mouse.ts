@@ -124,7 +124,7 @@ interface Hand extends HandPose {
   nut: boolean;
   /** Where the thing in the hand lay when the hand was sent for it. */
   tookAt: Vec3 | null;
-  /** The turn about the upright it lay in then, radians (yawAbout, below); null where no return asks it. Read by backToFloor alone. */
+  /** Turn on pickup, in radians, for the boombox return and a stack put back without dragging. */
   tookTurn: number | null;
   /** Ticks left of a throw's follow-through: the hand goes on after the pointer before the idle hover brings it back onto the arm. */
   follow: number;
@@ -154,7 +154,7 @@ interface Hand extends HandPose {
   turnOwed?: boolean;
   /** Last pointer motion while carrying cash in this hand; survives a save and replay. */
   cashMove?: number;
-  /** Screen point at the start of a stack pickup, including its reach, before 'carry'. */
+  /** Screen point at the start of a cash pickup, before 'carry'. Keep the saved stack key for replay. */
   stackPress?: [number, number];
 }
 interface State {
@@ -1638,13 +1638,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return { p: tidy3(onArm(side, wristFor(q, local, mid))), q, ...closedFor(grip) };
   };
   const CARRY_ABOVE_FELT_M = 0.03;
-  // The ray through the top bundle can hit bare felt a hand's width
-  // behind it. With no drag, carry and release must both use the pickup
-  // coordinates. The table still decides what can safely rest there.
-  const stationaryStack = (h: Hand, shape: ThingShape): Vec3 | null =>
-    shape.kind === "stack" && shape.owner === "You" && h.tookAt && h.stackPress &&
+  // The ray through a bundle can hit felt behind it, even across the
+  // betting line. Leaning also moves that ray without a drag. Use the
+  // pickup point through the carry, placement and any last stroke.
+  // The table still decides what can safely rest there.
+  const stationaryCash = (h: Hand, shape: ThingShape): Vec3 | null =>
+    isCash(shape) && shape.owner === "You" && h.tookAt && h.stackPress &&
     h.sendTo == null && TURNS[h.turn] === "down" && h.lift <= 1e-6 &&
-    h.tookAt[1] > feltY + shape.halfHeight + CARRY_ABOVE_FELT_M &&
+    h.tookAt[1] >= feltY &&
     Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) < 1e-6 ? h.tookAt : null;
   const carryPlain = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
@@ -1674,7 +1675,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const met = meetPose(world, side, shape);
       if (met) return met;
     }
-    const asked = over ?? h.sendTo ?? stationaryStack(h, shape) ?? aim();
+    const asked = over ?? h.sendTo ?? stationaryCash(h, shape) ?? aim();
     const rise = !onFelt && shape.kind === "boombox" && h.tookAt && turn === "down" &&
       (h.tookAt[1] >= feltY || Math.hypot(asked[0], asked[2]) <= (port.layout(world).feltRadius ?? port.layout(world).tableRadius))
       ? boomLift(world) : CARRY_ABOVE_FELT_M;
@@ -1691,7 +1692,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     // tipped over the place the pointer is on (the key, poses.ts USE): what it leans past falls there
     if (!onFelt && h.tip > 1e-6 && !shape.flat) return pourPose(side, c, shape, a, y + shape.halfHeight, h.tip);
-    const pose = carryPose(side, c, shape, [a[0], y, a[2]], turn);
+    const at: Vec3 = [a[0], y, a[2]];
+    let pose = carryPose(side, c, shape, at, turn);
+    // With no drag a low stack must fit the gap it came out of. A new
+    // wrist heading can otherwise put its edge over the dice. Turn about
+    // the grip, never move the money independently of the hand.
+    if (shape.kind === "stack" && h.tookTurn != null && stationaryCash(h, shape) &&
+        h.tookAt && h.tookAt[1] <= feltY + shape.halfHeight + CARRY_ABOVE_FELT_M) {
+      const f = rot(qMul(pose.q, grip.thingInHand.q), [0, 0, 1]);
+      const delta = turnOff(h.tookTurn, Math.atan2(f[0], f[2]));
+      // The opposite orientation of the band occupies the same footprint.
+      pose = turnAtGrip(side, pose, carriedAt(grip), at, delta - Math.round(delta / Math.PI) * Math.PI);
+    }
     if (shape.kind === "stack" && !onFelt && !over && h.sendTo == null && turn === "down" && h.lift <= 1e-6)
       return besideRoll(world, side, shape, [a[0], y, a[2]], pose);
     if (!onFelt || shape.kind !== "house_card" || turn !== "down") return pose;
@@ -1705,12 +1717,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // forearm's line (sleeve.ts, elbowFor): MEASURED, square at its own place bends the left wrist 37.9 degrees and
     // the right 30.5 (18.4 and 19.7 with no turn); square at (-0.22, 0.24) would bend the right 68.5, so there the
     // card is laid part of the way to square.
-    const at: Vec3 = [a[0], y, a[2]];
     const f = rot(qMul(pose.q, grip.thingInHand.q), [0, 0, 1]);
-    const off = Math.atan2(f[0], f[2]);
+    return turnAtGrip(side, pose, carriedAt(grip), at, -Math.atan2(f[0], f[2]));
+  };
+  const turnAtGrip = (side: HandSide, pose: HandPose, local: Vec3, at: Vec3, angle: number): HandPose => {
     const turned = (share: number): HandPose => {
-      const q = qMul(qAxis([0, 1, 0], -off * share), pose.q);
-      return { ...pose, q, p: wristFor(q, carriedAt(grip), at) };
+      const q = qMul(qAxis([0, 1, 0], angle * share), pose.q);
+      return { ...pose, q, p: wristFor(q, local, at) };
     };
     const bend = (to: HandPose): number => (Math.acos(clamp(dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(side, { p: to.p, q: to.q }).elbow, to.p))), -1, 1)) * 180) / Math.PI;
     let share = 1;
@@ -2385,10 +2398,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.turn = 0;
     h.upWaiting = false;
     h.tookAt = [shape.p[0], shape.p[1], shape.p[2]];
-    h.tookTurn = shape.kind === "boombox" ? yawAbout(shape.q) : null;
+    h.tookTurn = shape.kind === "boombox" || shape.kind === "stack" ? yawAbout(shape.q) : null;
     const lift = shape.kind === "boombox" && shape.where === "table" ? boomLift(world) : 0.012;
     delete h.cashMove;
-    if (shape.kind === "stack") h.stackPress = [s.x, s.y];
+    if (isCash(shape)) h.stackPress = [s.x, s.y];
     else delete h.stackPress;
     h.mode = "reach";
     play(h, [
@@ -3300,7 +3313,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // Use the raised intersection only over the player's cash. On bare felt,
     // or beside a standing prop, raising the ray can move the request by
     // several centimetres and even turn a stroke into a short placement.
-    const origin = stationaryStack(h, shape);
+    const origin = stationaryCash(h, shape);
     let ask = origin ?? lets;
     if (shape.kind === "stack" && shape.owner === "You" && h.stackPress && h.mode === "carry" &&
         h.turn === 0 && h.lift <= 1e-6 && h.sendTo == null && s.moved !== undefined &&
@@ -3905,7 +3918,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (takesPlace() && strokes(world, h)) {
       const bare = carry(world, side, h, true);
       if (bare && dist(bare.p, shoulderNow(side, c)) > BOUND_FULL_M - 5e-7 && dist(bare.p, onArm(side, bare.p, BOUND_FULL_M)) >= STROKE.setSpeed / hz) {
-        h.sendTo = aim();
+        h.sendTo = (shape && stationaryCash(h, shape)) ?? aim();
         return;
       }
     }
@@ -3920,7 +3933,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const put = freed ?? carry(world, side, h, true);
       if (put && dist(put.p, shoulderNow(side, c)) > BOUND_FULL_M - 5e-7) {
         // (to the table's free place nearest the pointer's, where the table says one: laidAtFree, above)
-        const a = aim();
+        const a = (shape && stationaryCash(h, shape)) ?? aim();
         // (one call a tick: the laying's answer where the laying asked on this tick, askedNow above)
         const told = askedNow as { id: string; gave: [number, number] | null } | null;
         const free = told && told.id === h.holds ? told.gave : port.freePlace?.(world, h.holds, [a[0], a[2]]);
@@ -4041,7 +4054,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // higher one on the way down. After a pickup with no drag, clear
         // that edge with the hand, not a second trip after letting go.
         // Use the table's upright yaw and leave room for wrist rounding.
-        if (projected && onMoney > 0 && stationaryStack(h, cash)) {
+        if (projected && onMoney > 0 && stationaryCash(h, cash)) {
           const f = rot(projected, [0, 0, 1]);
           const flat = qAxis([0, 1, 0], Math.atan2(f[0], f[2]));
           const band = outlineOf(underHand, flat, cash);
@@ -4835,7 +4848,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const sentOver = sentLaid ? add(world.hands[side].wrist.p, rot(world.hands[side].wrist.q, sentLaid)) : null;
     const sent = sentAs && sentOver ? { ...sentAs, p: [sentOver[0], sentAs.p[1], sentOver[2]] as Vec3 } : sentAs;
     if (sent && (h.sendTo !== null || dist(to.p, shoulderNow(side, c)) > BOUND_FULL_M - 5e-7)) {
-      const a = h.sendTo ?? aim();
+      const a = h.sendTo ?? stationaryCash(h, sent) ?? aim();
       const D = Math.hypot(a[0] - sent.p[0], a[2] - sent.p[2]);
       if (D > 1e-6) {
         const u: Vec3 = [(a[0] - sent.p[0]) / D, 0, (a[2] - sent.p[2]) / D];

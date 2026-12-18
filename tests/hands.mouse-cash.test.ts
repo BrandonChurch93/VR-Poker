@@ -89,10 +89,65 @@ function atAnte(kind: "stack" | "roll", shiftAtPickup = false) {
   const face = (man: typeof men[number]) => point(w.men[man].headDrawn!.p);
   const up = () => mouse.push(w.tick, { type: "up" });
   const down = () => mouse.push(w.tick, { type: "down" });
+  const lean = (down: boolean) => mouse.push(w.tick, { type: "key", code: "KeyE", down });
   const heldStack = () => w.hands[mouse.active()].holds;
   const cancel = () => mouse.push(w.tick, { type: "cancel" });
-  return { w, money, game, table, was, rolls, key, point, face, step, down, up, cancel, side, heldStack, read, hits, events, heard, lines };
+  return { w, money, game, table, was, rolls, key, point, face, step, down, up, lean, cancel, side, heldStack, read, hits, events, heard, lines };
 }
+
+describe("the mouse must drag cash to bet it", () => {
+  for (const kind of ["roll", "stack"] as const) it(`a stationary ${kind} stays on the player's side through a lean, then can pay one ante`, () => {
+    const t = atAnte(kind);
+    const { feltY, lineRadius } = tablePort.layout(t.w);
+    // Start on bare felt, not on the tall home pile. Reach there by hand,
+    // without making up a position or moving the money in the world.
+    t.point([0.115, feltY, 0.19]);
+    t.up();
+    t.step(180);
+    expect(t.money).toMatchObject({ owner: "You", where: "table", asleep: true });
+    const place = [...t.money.p] as Vec3;
+    const radial = () => Math.hypot(t.money.p[0], t.money.p[2]);
+    expect(radial()).toBeGreaterThan(lineRadius);
+    expect(radial()).toBeLessThan(0.29);
+    expect(t.game()).toEqual(t.was);
+    const head = [...t.w.hands.head.p] as Vec3;
+    t.point(place);
+    t.lean(true);
+    t.step(90);
+    expect(dist(head, t.w.hands.head.p)).toBeGreaterThan(0.05);
+    t.point(place);
+    t.down();
+    t.step(90);
+    expect(t.side()).not.toBeNull();
+    // No move event after down. Looking through a roll to the felt is
+    // not an instruction to slide it toward the pot.
+    const drift = () => Math.hypot(t.money.p[0] - place[0], t.money.p[2] - place[2]);
+    expect.soft(drift(), `carrying at ${t.money.p} from ${place}`).toBeLessThan(0.012);
+    t.up();
+    t.step(150);
+    t.lean(false);
+    t.step(120);
+    expect(t.money).toMatchObject({ owner: "You", where: "table", asleep: true });
+    expect(radial()).toBeGreaterThan(lineRadius);
+    expect(drift(), `laid at ${t.money.p} from ${place}`).toBeLessThan(0.012);
+    expect(t.events.filter(e => ["money_spent", "ante_paid", "move", "roll_broken"].includes(e.kind))).toEqual([]);
+    expect(t.game()).toEqual(t.was);
+    expect(t.table()).toEqual(t.was);
+    t.point(t.money.p);
+    t.down();
+    t.step(90);
+    expect(t.side()).not.toBeNull();
+    t.point([-0.04, feltY, 0.09]);
+    t.up();
+    t.step(360);
+    expect(t.events.filter(e => e.kind === "ante_paid")).toHaveLength(1);
+    expect(t.events.filter(e => e.kind === "money_spent" || e.kind === "move_refused")).toEqual([]);
+    expect(t.game()[0]).toBe(t.was[0] - 1);
+    expect(t.game()[4]).toBe(t.was[4] + 1);
+    expect(t.table()).toEqual(t.game());
+    expect(t.read.totalWrong).toBe(false);
+  }, 90_000);
+});
 
 describe("the player gives only the cash carried and only with Shift+T on a man", () => {
   for (const kind of ["stack", "roll"] as const) it(`Shift+click picks up just the ${kind}, not a gift or a bet`, () => {
